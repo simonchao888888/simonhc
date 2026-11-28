@@ -771,7 +771,7 @@ async function initStore(){
   try{
     const db=window.claude&&await window.claude.use('db'); if(!db) return;
     const user=await window.claude.use('user'); const uid=user&&await user.id(); if(!uid) return;
-    const col=db.collection('data/users/'+uid+'/profiles');
+    const col=db.collection('data/users/'+uid+'/ziwei/profiles');
     setNote('連線到你的 Claude 帳號…');
     const timer=setTimeout(()=>setNote('暫時連不上帳號資料，稍後會自動更新'),10000);
     col.onSnapshot(snap=>{clearTimeout(timer);store={kind:'cloud',col};
