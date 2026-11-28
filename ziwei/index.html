@@ -145,6 +145,22 @@ table.rt{border-collapse:collapse;width:100%;min-width:820px;font-size:13px;font
 .wbar i{display:block;height:100%}
 .wbar i.pos{background:var(--lu)}.wbar i.neg{background:var(--ji)}
 .act{font:inherit;font-size:12px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:2px 4px}
+.book{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.book-head{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:flex-end}
+.book h2{font-family:var(--f-display);font-size:18px;margin:0;letter-spacing:.08em;align-self:center}
+.book-search input{width:220px;max-width:100%}
+.book-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.book-list .empty{font-size:13px}
+.bk{display:flex;align-items:stretch;border:1px solid var(--line);border-radius:5px;background:var(--bg);overflow:hidden}
+.bk.on{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.bk-open{display:flex;flex-direction:column;align-items:flex-start;gap:1px;border:0;background:transparent;color:var(--ink);padding:6px 10px;text-align:left}
+.bk-open b{font-family:var(--f-display);font-size:15px}
+.bk-open span{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.bk-open:hover b{color:var(--accent)}
+.bk-del{border:0;border-left:1px solid var(--line);background:transparent;color:var(--muted);font-size:12px;padding:0 9px}
+.bk-del:hover{color:var(--ji)}
+.bk-del.confirm{background:var(--ji);color:#fff}
+.who-name{font-family:var(--f-display);font-weight:900;font-size:24px;letter-spacing:.1em;color:var(--accent)}
 .fine{font-size:12px;color:var(--muted);margin:0}
 .btnrow{display:flex;gap:8px;flex-wrap:wrap}
 .ptag{display:inline-block;font-size:10px;font-weight:700;border-radius:2px;padding:0 3px;margin-left:4px;line-height:15px;border:1px solid var(--line);color:var(--muted)}
@@ -190,7 +206,17 @@ table.rt{border-collapse:collapse;width:100%;min-width:820px;font-size:13px;font
     <p class="sub">按宮位的「飛化」鈕，從該宮宮干飛出祿、權、科、忌四盞燈。落在財帛宮、福德宮的星會被記下，最後找出你的命定財神。</p>
   </header>
 
+  <section class="book" aria-label="命主名冊">
+    <div class="book-head">
+      <h2>命主名冊</h2>
+      <div class="fld book-search"><label for="who">找名字</label><input type="search" id="who" placeholder="輸入姓名搜尋" autocomplete="off"></div>
+      <span class="fine" id="storeNote">載入中…</span>
+    </div>
+    <ul class="book-list" id="bookList"></ul>
+  </section>
+
   <form class="input" id="f">
+    <div class="fld"><label for="pname">命主姓名</label><input type="text" id="pname" maxlength="30" placeholder="例：王小明" style="width:130px"></div>
     <div class="fld"><label for="cal">曆法</label><select id="cal"><option value="solar">國曆</option><option value="lunar">農曆</option></select></div>
     <div class="fld"><label for="date">出生日期</label><input type="date" id="date" value="1990-05-15" min="1901-01-01" max="2099-12-31"></div>
     <div class="chk" id="leapBox" hidden><input type="checkbox" id="leap"><label for="leap">閏月</label></div>
@@ -198,6 +224,8 @@ table.rt{border-collapse:collapse;width:100%;min-width:820px;font-size:13px;font
     <div class="fld"><label for="sex">性別</label><select id="sex"><option value="M">男</option><option value="F">女</option></select></div>
     <div class="fld"><label for="geng">庚干化科</label><select id="geng"><option value="太陰">太陰（常用）</option><option value="天府">天府</option></select></div>
     <button class="btn" type="submit">排盤</button>
+    <button class="btn ghost" type="button" id="saveP">儲存命主</button>
+    <span class="fine" id="saveMsg" role="status"></span>
   </form>
 
   <div class="main">
@@ -374,7 +402,7 @@ function render(){
     flyHtml=`<strong>${p.name}（${GAN[p.stem]}干）飛化：</strong>`+tg.map(t=>
       `<div class="row"><span class="bh h${t.hua}">化${HUA[t.hua]}</span>${t.star} → 入<strong${MONEY.includes(c.pal[t.to].name)?' style="color:var(--accent)"':''}>${c.pal[t.to].name}</strong></div>`).join('');
   }
-  center.innerHTML=`<h2>${c.sex==='M'?(c.yang?'陽男':'陰男'):(c.yang?'陽女':'陰女')}・${c.ju}</h2>
+  center.innerHTML=`${curName?`<div class="who-name"></div>`:''}<h2>${c.sex==='M'?(c.yang?'陽男':'陰男'):(c.yang?'陽女':'陰女')}・${c.ju}</h2>
     <dl class="kv">
       <dt>國曆</dt><dd>${ages} ${HOURS[c.hi].split(' ')[0]}</dd>
       <dt>農曆</dt><dd>${GAN[c.ys]}${ZHI[c.yb]}年 ${c.leap?'閏':''}${lu.getMonthInChinese()}月${lu.getDayInChinese()}</dd>
@@ -384,6 +412,7 @@ function render(){
     <div class="legend"><span><i style="background:var(--lu)"></i>化祿</span><span><i style="background:var(--quan)"></i>化權</span><span><i style="background:var(--ke)"></i>化科</span><span><i style="background:var(--ji)"></i>化忌</span></div>
     <div class="flyinfo">${flyHtml}</div>`;
   el.appendChild(center);
+  const wn=center.querySelector('.who-name'); if(wn) wn.textContent=curName;
   el.querySelectorAll('.fly').forEach(btn=>btn.addEventListener('click',()=>fly(+btn.dataset.b)));
   renderSide();
   renderLuck();
@@ -679,7 +708,82 @@ function renderSide(){
     <p class="fine">排序依亮燈數，同分時以化祿多者優先。${Object.keys(records).length<12?'建議按「一鍵飛化十二宮」看完整結果。':''}</p></div>`;
 }
 
-$('f').addEventListener('submit',e=>{e.preventDefault();build();});
+$('f').addEventListener('submit',e=>{e.preventDefault();curName=$('pname').value.trim();build();});
+
+/* ===== 命主名冊 ===== */
+let store={kind:'local'}, profiles=[], curName='', pendingDel=null;
+const LKEY='ziwei-profiles';
+function loadLocal(){try{return JSON.parse(localStorage.getItem(LKEY)||'[]')}catch(e){return []}}
+function saveLocal(){try{localStorage.setItem(LKEY,JSON.stringify(profiles))}catch(e){}}
+function formData(){
+  const [y,mo,d]=$('date').value.split('-').map(Number);
+  return {name:$('pname').value.trim(),cal:$('cal').value,date:$('date').value,leap:$('leap').checked,hi:+hourSel.value,sex:$('sex').value,geng:$('geng').value,updatedAt:Date.now()};
+}
+function descOf(p){return `${p.cal==='lunar'?'農曆':'國曆'} ${p.date}${p.leap?'（閏）':''}・${HOURS[p.hi].split(' ')[0]}・${p.sex==='M'?'男':'女'}`}
+function renderBook(){
+  const q=$('who').value.trim().toLowerCase(), ul=$('bookList');
+  const list=profiles.filter(p=>!q||String(p.name).toLowerCase().includes(q)).sort((a,b)=>String(a.name).localeCompare(String(b.name),'zh-Hant'));
+  ul.innerHTML='';
+  if(!profiles.length){const li=document.createElement('li');li.className='empty';li.textContent='還沒有儲存的命主。填好姓名與生辰後按「儲存命主」，之後在這裡搜尋名字就能直接開盤。';ul.appendChild(li);return}
+  if(!list.length){const li=document.createElement('li');li.className='empty';li.textContent='找不到符合的名字。';ul.appendChild(li);return}
+  list.forEach(p=>{
+    const li=document.createElement('li');li.className='bk'+(p.name===curName?' on':'');
+    const open=document.createElement('button');open.type='button';open.className='bk-open';
+    const n=document.createElement('b');n.textContent=p.name; const d=document.createElement('span');d.textContent=descOf(p);
+    open.append(n,d); open.addEventListener('click',()=>openProfile(p));
+    const del=document.createElement('button');del.type='button';del.className='bk-del';
+    if(pendingDel===p.id){del.textContent='確定刪除';del.classList.add('confirm')}else{del.textContent='刪除';del.setAttribute('aria-label','刪除 '+p.name)}
+    del.addEventListener('click',()=>{if(pendingDel===p.id) removeProfile(p); else {pendingDel=p.id;renderBook()}});
+    li.append(open,del); ul.appendChild(li);
+  });
+}
+function openProfile(p){
+  $('pname').value=p.name; $('cal').value=p.cal; $('leapBox').hidden=p.cal!=='lunar';
+  $('date').value=p.date; $('leap').checked=!!p.leap; hourSel.value=p.hi; $('sex').value=p.sex; $('geng').value=p.geng||'太陰';
+  curName=p.name; pendingDel=null; build(); $('flyAll').click(); renderBook();
+  $('chart').scrollIntoView({behavior:'smooth',block:'start'});
+}
+async function saveProfile(){
+  const f=formData(), msg=$('saveMsg');
+  if(!f.name){msg.textContent='請先填命主姓名。';$('pname').focus();return}
+  if(!f.date){msg.textContent='請先填出生日期。';return}
+  const old=profiles.find(p=>p.name===f.name);
+  try{
+    if(store.kind==='cloud'){const ref=old?store.col.doc(old.id):store.col.doc(); await ref.set(f)}
+    else{const id=old?old.id:'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+      profiles=profiles.filter(p=>p.id!==id).concat([{...f,id}]); saveLocal(); renderBook()}
+    msg.textContent=(old?'已更新 ':'已儲存 ')+f.name+'。';
+    curName=f.name; build(); renderBook();
+  }catch(e){msg.textContent='儲存失敗：'+(e&&e.message||'請稍後再試')+'。'}
+}
+async function removeProfile(p){
+  pendingDel=null;
+  try{
+    if(store.kind==='cloud') await store.col.doc(p.id).delete();
+    else{profiles=profiles.filter(x=>x.id!==p.id);saveLocal()}
+    $('saveMsg').textContent='已刪除 '+p.name+'。';
+  }catch(e){$('saveMsg').textContent='刪除失敗，請稍後再試。'}
+  renderBook();
+}
+function setNote(t){$('storeNote').textContent=t}
+async function initStore(){
+  profiles=loadLocal(); setNote('存在這台裝置的瀏覽器'); renderBook();
+  try{
+    const db=window.claude&&await window.claude.use('db'); if(!db) return;
+    const user=await window.claude.use('user'); const uid=user&&await user.id(); if(!uid) return;
+    const col=db.collection('data/users/'+uid+'/profiles');
+    setNote('連線到你的 Claude 帳號…');
+    const timer=setTimeout(()=>setNote('暫時連不上帳號資料，稍後會自動更新'),10000);
+    col.onSnapshot(snap=>{clearTimeout(timer);store={kind:'cloud',col};
+      profiles=snap.docs.map(d=>({...d.data(),id:d.id}));
+      setNote('存在你的 Claude 帳號，只有你看得到，換裝置也能用');renderBook()},
+      err=>{clearTimeout(timer);store={kind:'local'};profiles=loadLocal();setNote('帳號資料無法使用，改存在這台裝置的瀏覽器');renderBook()});
+  }catch(e){}
+}
+$('saveP').addEventListener('click',saveProfile);
+$('who').addEventListener('input',()=>{pendingDel=null;renderBook()});
+$('who').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const q=$('who').value.trim();const m=profiles.filter(p=>String(p.name).includes(q));if(m.length===1)openProfile(m[0])}});
+initStore();
 $('geng').addEventListener('change',()=>{if(chart){const keep=Object.keys(records).map(Number),a=active;records={};keep.forEach(fly);active=a;render()}});
 $('flyAll').addEventListener('click',()=>{for(let i=11;i>=0;i--) fly(m12(chart.ming-i))});
 $('clear').addEventListener('click',()=>{records={};active=null;render()});
