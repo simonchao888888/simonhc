@@ -44,29 +44,29 @@
    "house": 25500
   },
   "county": {
-   "aptN": 703,
-   "apt": 19700,
-   "perPing": 589,
+   "aptN": 713,
+   "apt": 19800,
+   "perPing": 590,
    "rooms": {
     "1": {
-     "n": 21,
+     "n": 23,
      "rent": 15000
     },
     "2": {
-     "n": 230,
+     "n": 232,
      "rent": 19000
     },
     "3": {
-     "n": 404,
+     "n": 408,
      "rent": 20000
     },
     "4+": {
-     "n": 45,
-     "rent": 32500
+     "n": 47,
+     "rent": 32000
     }
    },
-   "suiteN": 421,
-   "suite": 10800,
+   "suiteN": 426,
+   "suite": 10600,
    "houseN": 115,
    "house": 23000
   }
@@ -101,37 +101,37 @@
    "skewed": false
   },
   "zhubei": {
-   "aptN": 322,
+   "aptN": 328,
    "apt": 25000,
    "perPing": 645,
    "rooms": {
     "1": {
-     "n": 16,
+     "n": 18,
      "rent": 19000
     },
     "2": {
-     "n": 107,
+     "n": 109,
      "rent": 24000
     },
     "3": {
-     "n": 171,
-     "rent": 26600
+     "n": 172,
+     "rent": 26400
     },
     "4+": {
-     "n": 25,
+     "n": 26,
      "rent": 37800
     }
    },
-   "suiteN": 249,
-   "suite": 12600,
+   "suiteN": 252,
+   "suite": 12800,
    "houseN": 25,
    "house": 28400,
    "skewed": false
   },
   "xinfeng": {
-   "aptN": 85,
+   "aptN": 87,
    "apt": 18000,
-   "perPing": 568,
+   "perPing": 581,
    "rooms": {
     "1": {
      "n": 1,
@@ -142,15 +142,15 @@
      "rent": 18000
     },
     "3": {
-     "n": 50,
-     "rent": 18200
+     "n": 52,
+     "rent": 19200
     },
     "4+": {
      "n": 8,
      "rent": 15000
     }
    },
-   "suiteN": 47,
+   "suiteN": 49,
    "suite": 7800,
    "houseN": 23,
    "house": 25000,
@@ -185,7 +185,7 @@
    "skewed": false
   },
   "zhudong": {
-   "aptN": 103,
+   "aptN": 105,
    "apt": 17000,
    "perPing": 504,
    "rooms": {
@@ -198,12 +198,12 @@
      "rent": 17000
     },
     "3": {
-     "n": 71,
-     "rent": 17000
+     "n": 72,
+     "rent": 17100
     },
     "4+": {
-     "n": 8,
-     "rent": 18600
+     "n": 9,
+     "rent": 18500
     }
    },
    "suiteN": 4,
@@ -213,12 +213,12 @@
    "skewed": false
   },
   "guanxi": {
-   "aptN": 28,
+   "aptN": 30,
    "apt": 35000,
    "perPing": 943,
    "rooms": {
     "1": {
-     "n": 22,
+     "n": 24,
      "rent": 35000
     },
     "2": {
