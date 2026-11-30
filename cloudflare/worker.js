@@ -1,6 +1,7 @@
 // simonhc.com 的 Cloudflare Worker：直接讀 GitHub gh-pages 分支（由 deploy.yml 每次更新後自動產生）的檔案回給訪客。
 // 網站更新流程：main 有新 commit → deploy.yml 建置並推到 gh-pages → 這個 Worker 5 分鐘內讀到新版本。
 const ORIGIN = 'https://raw.githubusercontent.com/simonchao888888/simonhc/gh-pages';
+const MIRROR = 'https://cdn.jsdelivr.net/gh/simonchao888888/simonhc@gh-pages';
 const TYPES = {
   html: 'text/html; charset=utf-8', css: 'text/css; charset=utf-8', js: 'text/javascript; charset=utf-8',
   json: 'application/json; charset=utf-8', xml: 'application/xml; charset=utf-8', txt: 'text/plain; charset=utf-8',
@@ -282,15 +283,28 @@ export default {
     const hit = await cache.match(key);
     if (hit) return hit;
 
-    let upstream = await fetch(ORIGIN + encodeURI(path), { cf: { cacheTtl: 300, cacheEverything: true } });
-    let status = upstream.status;
+    const staleKey = new Request(url.origin + '/__stale' + encodeURI(path));
+    const get = (base, p) => fetch(base + encodeURI(p), { cf: { cacheTtlByStatus: { '200-299': 300, '404': 60, '400-599': 0 }, cacheEverything: true } }).catch(() => null);
+    let upstream = await get(ORIGIN, path);
+    let status = upstream ? upstream.status : 0;
     if (status !== 200) {
-      upstream = await fetch(ORIGIN + '/404.html', { cf: { cacheTtl: 300, cacheEverything: true } });
+      // raw.githubusercontent 偶爾對 Cloudflare 回 404/429/5xx（例如部署切換中或限流）：先改走 jsDelivr，再退回最後一次成功的副本
+      const alt = await get(MIRROR, path);
+      if (alt && alt.status === 200) { upstream = alt; status = 200; }
+      else {
+        const stale = await cache.match(staleKey);
+        if (stale) { const h = new Headers(stale.headers); h.set('x-served', 'stale'); return new Response(stale.body, { status: 200, headers: h }); }
+        if (status !== 404 && (!alt || alt.status !== 404)) return new Response('網站暫時連不上資料來源，請稍後再重新整理。', { status: 503, headers: { 'content-type': 'text/plain; charset=utf-8', 'retry-after': '60', 'x-upstream': String(status) } });
+        status = 404;
+      }
+    }
+    if (status !== 200) {
+      upstream = (await get(ORIGIN, '/404.html')) || (await get(MIRROR, '/404.html'));
       status = 404;
       path = '/404.html';
     }
     const ext = (path.split('.').pop() || '').toLowerCase();
-    const res = new Response(upstream.body, {
+    const res = new Response(upstream ? upstream.body : '找不到這個頁面', {
       status,
       headers: {
         'content-type': TYPES[ext] || 'application/octet-stream',
@@ -298,6 +312,10 @@ export default {
         'x-content-type-options': 'nosniff',
       },
     });
+    if (status === 200) {
+      const keep = res.clone(); const h = new Headers(keep.headers); h.set('cache-control', 'public, max-age=2592000');
+      ctx.waitUntil(cache.put(staleKey, new Response(keep.body, { status: 200, headers: h })));
+    }
     if (status === 200) ctx.waitUntil(cache.put(key, res.clone()));
     return res;
   },
