@@ -33,6 +33,8 @@
 - 年變化：近半年 vs 去年同期，縣市層級依各行政區本期成交筆數加權（組成調整）。
 
 ## 新聞快訊更新（2026-11-30 起）
-- 主要：Cloudflare Worker「simonhc」Cron Trigger 每小時第 17 分抓 Google 新聞 RSS（20 組關鍵字、近 3 天），依 fetch_news.py 相同規則分類後存 D1 `news` 表（保留 14 天），執行紀錄存 `news_runs`。
+- 主要：Cloudflare Worker「simonhc」Cron Trigger 每小時第 17 分抓新聞網站 RSS（ETtoday 房產雲／財經、中央社財經／地方、自由時報財經／地方）＋ Bing 新聞 6 組關鍵字，依新竹相關或影響新竹買方的房市政策篩選後存 D1 `news` 表（保留 14 天），執行紀錄與錯誤碼存 `news_runs`。
+- Google 新聞 RSS 會擋 Cloudflare 的請求（實測 429／503），所以 Worker 不用 Google；GitHub 備援（從 GitHub 主機抓）仍用 Google。
+- /api/news/probe 可從 Cloudflare 檢查每個來源是否連得上（快取 10 分鐘）。
 - 新聞頁載入 /news-live.js 讀 /api/news（邊緣快取 10 分鐘），在瀏覽器做「同一事件合併」（免費方案 CPU 每次 10ms，伺服器只做輕量處理，實測 20 組 RSS 解析＋分類約 0.8ms）。
 - 備援：GitHub Actions update-news.yml 每 6 小時更新靜態 news_feed.json（API 讀不到時顯示這份）。
