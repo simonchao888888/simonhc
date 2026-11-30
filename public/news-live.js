@@ -31,8 +31,12 @@
     if (e.also.length) h += '<details class="also"><summary>另有 ' + e.also.length + ' 家報導</summary>' + e.also.map(function (a) { return '<a href="' + esc(a.link) + '" rel="nofollow noopener" target="_blank">' + esc(a.source) + '</a>'; }).join('') + '</details>';
     return h + '</li>';
   }
+  // 海外房市新聞不收（伺服器已過濾，這裡再擋一次，標題提到新竹的除外）
+  var OVERSEAS = /美國|美房|聯準會|韓國|日本|東京|中國|大陸|香港|加拿大|澳洲|英國|倫敦|新加坡|越南|泰國|杜拜|歐洲|德國|冰島|紐西蘭|法國|義大利|西班牙|荷蘭|瑞士|瑞典|挪威|丹麥|芬蘭|愛爾蘭|葡萄牙|奧地利|比利時|俄羅斯|印度|馬來西亞|菲律賓|印尼|柬埔寨|墨西哥|巴西|海外|國外|全球/;
   fetch('/api/news', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
-    if (!d || !d.items || d.items.length < 5) return;
+    if (!d || !d.items) return;
+    d.items = d.items.filter(function (x) { return x.scope === 'hsinchu' || !OVERSEAS.test(x.title); });
+    if (d.items.length < 5) return;
     var ev = cluster(d.items), cols = box.querySelectorAll('.w-col');
     var hc = ev.filter(function (e) { return e.hc; }).slice(0, 12), nat = ev.filter(function (e) { return !e.hc; }).slice(0, 12);
     var used = 0;
