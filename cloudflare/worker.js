@@ -68,20 +68,6 @@ async function lpCall(env, path, body) {
   let data = {}; try { data = JSON.parse(text); } catch {}
   return { code: data.returnCode || 'http' + res.status, msg: data.returnMessage || '', info: data.info || {}, txn };
 }
-// LINE 官方帳號推播通知站長（Messaging API）。需要 Worker 變數：
-//   LINE_NOTIFY_TOKEN（機密：Channel access token (long-lived)）、LINE_NOTIFY_TO（文字：Your user ID，U 開頭）
-// 沒設定或推播失敗都不影響付款流程。
-async function lineNotify(env, text) {
-  if (!env.LINE_NOTIFY_TOKEN || !env.LINE_NOTIFY_TO) return;
-  try {
-    await fetch('https://api.line.me/v2/bot/message/push', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json', authorization: 'Bearer ' + env.LINE_NOTIFY_TOKEN },
-      body: JSON.stringify({ to: env.LINE_NOTIFY_TO, messages: [{ type: 'text', text: text.slice(0, 4900) }] }),
-    });
-  } catch {}
-}
-
 async function linepay(request, env, ctx, url) {
   const back = (q) => Response.redirect(url.origin + LP.page + 'pay/?' + q, 302);
   if (!env.DB || !env.LINEPAY_CHANNEL_ID || !env.LINEPAY_CHANNEL_SECRET) {
@@ -120,8 +106,6 @@ async function linepay(request, env, ctx, url) {
       return back('err=' + encodeURIComponent(r.code));
     }
     await env.DB.prepare("UPDATE linepay_orders SET status = 'paid', paid_at = ?2 WHERE order_id = ?1").bind(orderId, t.slice(0, 19)).run();
-    const n = await env.DB.prepare("SELECT COUNT(*) AS n FROM linepay_orders WHERE status = 'paid'").first('n');
-    ctx.waitUntil(lineNotify(env, `💰 LINE Pay 收款成功\n${LP.event}\n\n姓名：${o.name}\n手機：${o.phone}\n金額：$${o.amount}\n訂單：${orderId}\n時間：${t.slice(5, 16).replace('T', ' ')}\n\n已線上付款：${n} / ${LP.cap} 人`));
     ctx.waitUntil(fetch(NOTIFY, {
       method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json', referer: url.origin + LP.page, origin: url.origin },
       body: JSON.stringify({ _subject: `【LINE Pay 收款】${o.name} 已付 $${o.amount}（${LP.event}）`, _template: 'table', 活動: LP.event, 姓名: o.name, 手機: o.phone, 金額: o.amount, 訂單編號: orderId, LINE_Pay交易序號: txn, 付款時間: t.slice(0, 16).replace('T', ' ') }),
