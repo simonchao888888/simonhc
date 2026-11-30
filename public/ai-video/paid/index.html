@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>付款成功｜AI 短影音幼幼班 12/12（六）</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0a08">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0a08;--line:#4a3d2a;--gold:#c9a66b;--gold2:#e8d3a8;--text:#f3ece0;--muted:#b9ad98;--lp:#06c755}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg)}
+body{background:radial-gradient(1000px 500px at 80% -10%,#2a2318 0,transparent 60%),var(--bg);color:var(--text);font-family:"Noto Sans TC",system-ui,sans-serif;line-height:1.6;padding:24px 16px 48px}
+.frame{max-width:560px;margin:0 auto;border:1px solid var(--line);background:#0e0c0a;padding:40px 32px;text-align:center}
+.ok{width:64px;height:64px;border-radius:50%;background:var(--lp);display:grid;place-items:center;margin:0 auto}
+.ok svg{width:34px;height:34px}
+h1{font-family:"Noto Serif TC",serif;font-weight:900;font-size:32px;margin-top:18px}
+p{color:var(--muted);margin-top:10px;font-size:17px}
+.box{border:1px solid var(--line);background:#14120f;padding:18px 20px;margin-top:24px;text-align:left;font-size:17px}
+.box div{display:flex;justify-content:space-between;gap:12px;padding:4px 0}
+.box span{color:var(--muted)}
+.box b{color:var(--gold2);word-break:break-all;text-align:right}
+a.back{display:inline-block;margin-top:26px;color:var(--gold2)}
+@media (max-width:600px){body{padding:0 0 32px}.frame{border:0;padding:36px 18px}}
+</style>
+</head>
+<body>
+<main class="frame">
+  <div class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+  <h1>付款成功！</h1>
+  <p>已收到你的場地費，12/12（六）見！<br>LINE 也會傳付款通知給你。</p>
+  <div class="box">
+    <div><span>活動</span><b>AI 短影音幼幼班</b></div>
+    <div><span>時間</span><b>12/12（六）14:00–17:00</b></div>
+    <div><span>地點</span><b>新竹市東門街96號4樓</b></div>
+    <div><span>金額</span><b>$200（LINE Pay）</b></div>
+    <div><span>訂單編號</span><b id="o">—</b></div>
+  </div>
+  <p>建議截圖保存這個畫面。</p>
+  <a class="back" href="/ai-video/">← 回活動頁</a>
+</main>
+<script>
+var o = new URLSearchParams(location.search).get('o');
+if (o && /^[A-Z0-9]{5,40}$/.test(o)) document.getElementById('o').textContent = o;
+</script>
+</body>
+</html>

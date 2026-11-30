@@ -41,6 +41,84 @@ async function ensureTables(env) {
 }
 const bump = (env, k, v = 1, w = 0) => env.DB.prepare('INSERT INTO counters (k, visits, views) VALUES (?1, ?2, ?3) ON CONFLICT(k) DO UPDATE SET visits = visits + ?2, views = views + ?3').bind(k, v, w);
 
+// ---- LINE Pay 線上付款（AI 短影音幼幼班 /ai-video/pay/）----
+// 需要在 Cloudflare 後台 simonhc Worker → 設定 → 變數和機密 加上：
+//   LINEPAY_CHANNEL_ID（文字）、LINEPAY_CHANNEL_SECRET（機密）、LINEPAY_SANDBOX = 1（測試用，正式上線時刪掉）
+// 付款紀錄存在 D1（DB）的 linepay_orders 表；每筆付款成功也會寄信通知站長。
+const LP = { amount: 200, cap: 20, event: 'AI 短影音生成與教學｜幼幼班 12/12（六）', page: '/ai-video/' };
+let lpReady = false;
+async function lpTables(env) {
+  if (lpReady) return;
+  await env.DB.prepare('CREATE TABLE IF NOT EXISTS linepay_orders (order_id TEXT PRIMARY KEY, at TEXT NOT NULL, name TEXT NOT NULL, phone TEXT NOT NULL, amount INTEGER NOT NULL, status TEXT NOT NULL, txn TEXT, paid_at TEXT)').run();
+  lpReady = true;
+}
+async function lpCall(env, path, body) {
+  const host = env.LINEPAY_SANDBOX ? 'https://sandbox-api-pay.line.me' : 'https://api-pay.line.me';
+  const nonce = crypto.randomUUID();
+  const raw = JSON.stringify(body);
+  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(env.LINEPAY_CHANNEL_SECRET), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const sig = new Uint8Array(await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(env.LINEPAY_CHANNEL_SECRET + path + raw + nonce)));
+  const res = await fetch(host + path, {
+    method: 'POST', body: raw,
+    headers: { 'content-type': 'application/json', 'X-LINE-ChannelId': String(env.LINEPAY_CHANNEL_ID), 'X-LINE-Authorization-Nonce': nonce, 'X-LINE-Authorization': btoa(String.fromCharCode(...sig)) },
+  });
+  const text = await res.text();
+  // transactionId 是 19 位數字，超過 JavaScript 數字精度，直接從原始文字取出
+  const txn = (text.match(/"transactionId"\s*:\s*"?(\d+)/) || [])[1] || '';
+  let data = {}; try { data = JSON.parse(text); } catch {}
+  return { code: data.returnCode || 'http' + res.status, msg: data.returnMessage || '', info: data.info || {}, txn };
+}
+async function linepay(request, env, ctx, url) {
+  const back = (q) => Response.redirect(url.origin + LP.page + 'pay/?' + q, 302);
+  if (!env.DB || !env.LINEPAY_CHANNEL_ID || !env.LINEPAY_CHANNEL_SECRET) {
+    return url.pathname === '/api/linepay/confirm' ? back('err=off') : json({ ok: false, error: 'LINE Pay 付款尚未開通，請改用現場付款' }, 503);
+  }
+  await lpTables(env);
+  const t = taipei();
+  if (url.pathname === '/api/linepay/request' && request.method === 'POST') {
+    if (await limited(ctx, url.origin, 'lp/' + (await ipHash(request, t.slice(0, 10))) + '/' + t.slice(0, 15), 5, 600)) return json({ ok: false, error: '操作太頻繁，請 10 分鐘後再試' }, 429);
+    let b; try { b = await request.json(); } catch { return json({ ok: false, error: '格式錯誤' }, 400); }
+    const name = String(b.name || '').trim().slice(0, 40);
+    const phone = String(b.phone || '').replace(/[\s-]/g, '');
+    if (name.length < 1 || !/^09\d{8}$/.test(phone)) return json({ ok: false, error: '請填寫姓名與 09 開頭的 10 碼手機號碼（要和報名表填的一樣）' }, 400);
+    const paid = await env.DB.prepare("SELECT COUNT(*) AS n, COALESCE(SUM(phone = ?1), 0) AS mine FROM linepay_orders WHERE status = 'paid'").bind(phone).first();
+    if (paid.mine) return json({ ok: false, error: '這支手機號碼已經付款完成，不用重複付款囉！' }, 409);
+    if (paid.n >= LP.cap) return json({ ok: false, error: '名額已滿，謝謝你的支持！' }, 409);
+    const orderId = 'AIV' + t.slice(0, 10).replace(/-/g, '') + crypto.randomUUID().replace(/-/g, '').slice(0, 10).toUpperCase();
+    const r = await lpCall(env, '/v3/payments/request', {
+      amount: LP.amount, currency: 'TWD', orderId,
+      packages: [{ id: 'aiv', amount: LP.amount, name: 'AI 短影音幼幼班', products: [{ name: LP.event + ' 場地費', quantity: 1, price: LP.amount, imageUrl: url.origin + LP.page + 'og.jpg' }] }],
+      redirectUrls: { confirmUrl: url.origin + '/api/linepay/confirm', cancelUrl: url.origin + LP.page + 'pay/?cancel=1' },
+    });
+    if (r.code !== '0000' || !r.txn) return json({ ok: false, error: `LINE Pay 暫時無法使用（${r.code}），請稍後再試或改用現場付款` }, 502);
+    await env.DB.prepare("INSERT INTO linepay_orders (order_id, at, name, phone, amount, status, txn) VALUES (?1, ?2, ?3, ?4, ?5, 'pending', ?6)").bind(orderId, t.slice(0, 19), name, phone, LP.amount, r.txn).run();
+    const mobile = /Android|iPhone|iPad/i.test(request.headers.get('user-agent') || '');
+    return json({ ok: true, url: (mobile && r.info.paymentUrl?.app) || r.info.paymentUrl?.web });
+  }
+  if (url.pathname === '/api/linepay/confirm' && request.method === 'GET') {
+    const orderId = url.searchParams.get('orderId') || '', txn = url.searchParams.get('transactionId') || '';
+    const o = await env.DB.prepare('SELECT * FROM linepay_orders WHERE order_id = ?1').bind(orderId).first();
+    if (!o || o.txn !== txn) return back('err=order');
+    if (o.status === 'paid') return Response.redirect(url.origin + LP.page + 'paid/?o=' + orderId, 302);
+    const r = await lpCall(env, `/v3/payments/${txn}/confirm`, { amount: o.amount, currency: 'TWD' });
+    if (r.code !== '0000') {
+      await env.DB.prepare('UPDATE linepay_orders SET status = ?2 WHERE order_id = ?1').bind(orderId, 'failed:' + r.code).run();
+      return back('err=' + encodeURIComponent(r.code));
+    }
+    await env.DB.prepare("UPDATE linepay_orders SET status = 'paid', paid_at = ?2 WHERE order_id = ?1").bind(orderId, t.slice(0, 19)).run();
+    ctx.waitUntil(fetch(NOTIFY, {
+      method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json', referer: url.origin + LP.page, origin: url.origin },
+      body: JSON.stringify({ _subject: `【LINE Pay 收款】${o.name} 已付 $${o.amount}（${LP.event}）`, _template: 'table', 活動: LP.event, 姓名: o.name, 手機: o.phone, 金額: o.amount, 訂單編號: orderId, LINE_Pay交易序號: txn, 付款時間: t.slice(0, 16).replace('T', ' ') }),
+    }).catch(() => {}));
+    return Response.redirect(url.origin + LP.page + 'paid/?o=' + orderId, 302);
+  }
+  if (url.pathname === '/api/linepay/orders' && request.method === 'GET') {
+    if (!env.ADMIN_TOKEN || request.headers.get('authorization') !== 'Bearer ' + env.ADMIN_TOKEN) return json({ error: 'forbidden' }, 403);
+    return json({ orders: (await env.DB.prepare('SELECT * FROM linepay_orders ORDER BY at DESC').all()).results });
+  }
+  return json({ error: 'not-found' }, 404);
+}
+
 async function api(request, env, ctx, url) {
   if (!env.DB) return json({ error: 'stats-unavailable' }, 503);
   const t = taipei(), day = t.slice(0, 10), month = t.slice(0, 7);
@@ -131,6 +209,9 @@ async function api(request, env, ctx, url) {
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    if (url.pathname.startsWith('/api/linepay/')) {
+      try { return await linepay(request, env, ctx, url); } catch (e) { return json({ ok: false, error: '系統忙碌，請稍後再試或改用現場付款' }, 503); }
+    }
     if (url.pathname.startsWith('/api/')) {
       try { return await api(request, env, ctx, url); } catch (e) { return json({ error: 'stats-error' }, 503); }
     }
