@@ -92,15 +92,31 @@ async function newsTables(env) {
     env.DB.prepare('CREATE INDEX IF NOT EXISTS news_ts ON news (ts)'),
     env.DB.prepare('CREATE TABLE IF NOT EXISTS news_runs (id INTEGER PRIMARY KEY AUTOINCREMENT, at TEXT NOT NULL, fetched INTEGER, kept INTEGER, added INTEGER, errors INTEGER)'),
   ]);
+  try { await env.DB.prepare('ALTER TABLE news_runs ADD COLUMN note TEXT').run(); } catch (e) { /* 已有欄位 */ }
 }
 
 async function refreshNews(env) {
   await newsTables(env);
   const since = Date.now() - 3 * 864e5;
-  const got = await Promise.all(NEWS_Q.map((q) =>
-    fetch('https://news.google.com/rss/search?q=' + encodeURIComponent(q + ' when:3d') + '&hl=zh-TW&gl=TW&ceid=TW:zh-Hant',
-      { headers: { 'user-agent': 'Mozilla/5.0 (compatible; simonhc-news/1.0)' }, cf: { cacheTtl: 600 } })
-      .then((r) => (r.ok ? r.text() : null)).catch(() => null)));
+  // Google 新聞對同時大量請求會擋（第一次並行 20 組有 17 組失敗）：
+  // 每小時依序抓 7 組——3 組新竹核心關鍵字每次都抓，其餘 17 組輪流（約 4～5 小時輪完一圈），失敗重試一次
+  const hour = Math.floor(Date.now() / 3600e3);
+  const rest = NEWS_Q.slice(3), pick = NEWS_Q.slice(0, 3);
+  for (let k = 0; k < 4; k++) pick.push(rest[(hour * 4 + k) % rest.length]);
+  const got = [], codes = [];
+  for (const q of pick) {
+    let xml = null;
+    for (let tryN = 0; tryN < 2 && !xml; tryN++) {
+      if (tryN) await new Promise((r) => setTimeout(r, 1500));
+      try {
+        const r = await fetch('https://news.google.com/rss/search?q=' + encodeURIComponent(q + ' when:3d') + '&hl=zh-TW&gl=TW&ceid=TW:zh-Hant',
+          { headers: { 'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36', 'accept-language': 'zh-TW,zh;q=0.9' } });
+        if (r.ok) xml = await r.text(); else codes.push(r.status);
+      } catch (e) { codes.push('x'); }
+    }
+    got.push(xml);
+    await new Promise((r) => setTimeout(r, 400));
+  }
   const seen = new Set(), rows = [];
   let fetched = 0, errors = 0;
   for (const xml of got) {
@@ -119,7 +135,7 @@ async function refreshNews(env) {
   const res = await env.DB.batch(q);
   const added = res.slice(0, rows.length).reduce((n, r) => n + (r.meta?.changes || 0), 0);
   await env.DB.batch([
-    env.DB.prepare('INSERT INTO news_runs (at, fetched, kept, added, errors) VALUES (?1, ?2, ?3, ?4, ?5)').bind(taipei().slice(0, 16).replace('T', ' '), fetched, rows.length, added, errors),
+    env.DB.prepare('INSERT INTO news_runs (at, fetched, kept, added, errors, note) VALUES (?1, ?2, ?3, ?4, ?5, ?6)').bind(taipei().slice(0, 16).replace('T', ' '), fetched, rows.length, added, errors, codes.join(',') || null),
     env.DB.prepare('DELETE FROM news_runs WHERE id < (SELECT MAX(id) - 200 FROM news_runs)'),
   ]);
   return { fetched, kept: rows.length, added, errors };
@@ -202,7 +218,7 @@ async function api(request, env, ctx, url) {
     if (hit) return hit;
     await newsTables(env);
     const items = (await env.DB.prepare('SELECT title, link, source, ts, scope, topic FROM news WHERE ts >= ?1 ORDER BY ts DESC LIMIT 400').bind(Date.now() - 10 * 864e5).all()).results;
-    const runs = (await env.DB.prepare('SELECT at, fetched, kept, added, errors FROM news_runs ORDER BY id DESC LIMIT 24').all()).results;
+    const runs = (await env.DB.prepare('SELECT at, fetched, kept, added, errors, note FROM news_runs ORDER BY id DESC LIMIT 24').all()).results;
     const res = json({ items, runs }, 200, 'public, max-age=300');
     ctx.waitUntil(caches.default.put(key, res.clone()));
     return res;

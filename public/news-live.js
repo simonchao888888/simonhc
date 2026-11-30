@@ -35,14 +35,20 @@
     if (!d || !d.items || d.items.length < 5) return;
     var ev = cluster(d.items), cols = box.querySelectorAll('.w-col');
     var hc = ev.filter(function (e) { return e.hc; }).slice(0, 12), nat = ev.filter(function (e) { return !e.hc; }).slice(0, 12);
+    var used = 0;
     [hc, nat].forEach(function (list, i) {
       if (!cols[i]) return;
+      // 即時資料還不夠多時（例如剛開始累積），這一欄先保留建置時的靜態版
+      var staticN = cols[i].querySelectorAll('li').length;
+      if (list.length < Math.min(6, staticN)) return;
+      used++;
       var ol = cols[i].querySelector('ol') || cols[i].appendChild(document.createElement('ol'));
       ol.className = 'wire-l'; var empty = cols[i].querySelector('p.note'); if (empty) empty.remove();
       ol.innerHTML = list.length ? list.map(li).join('') : '';
     });
+    if (!used) return;
     var r = d.runs && d.runs[0], upd = box.querySelector('.w-upd');
-    if (upd && r) upd.innerHTML = '每小時自動更新（Cloudflare），最近一次 ' + esc(r.at) + '：抓到 ' + r.fetched + ' 則、符合 ' + r.kept + ' 則、新增 ' + r.added + ' 則；同一事件 ' + (d.items.length - ev.length) + ' 則已合併';
+    if (upd && r && used === 2) upd.innerHTML = '每小時自動更新（Cloudflare），最近一次 ' + esc(r.at) + '：抓到 ' + r.fetched + ' 則、符合 ' + r.kept + ' 則、新增 ' + r.added + ' 則；同一事件 ' + (d.items.length - ev.length) + ' 則已合併';
     box.setAttribute('data-live', '1');
   }).catch(function () {});
 })();
