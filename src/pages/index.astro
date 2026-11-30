@@ -66,7 +66,7 @@ const cases = guides.filter((p) => p.id.startsWith('case-'));
 const research = guides.filter((p) => ['market-2026', 'hsinchu-development', 'presale-hsinchu'].includes(p.id));
 const CON_IMG: Record<string, [string, string]> = { 'hsinchu-station': ['station-works', '資料照：新竹車站周邊施工（2021）'], 'future-heart': ['thsr-hsinchu', '資料照：高鐵新竹站現況'], 'ai-park': ['liujia', '資料照：竹北六家地區'] };
 const TI: Record<string, string> = { 'mortgage-payment': 'M6 3h12v18H6zM9 7h6M9 11h1m2 0h1m2 0h.01M9 15h1m2 0h1m2 0h.01', 'total-cost': 'M4 7h16v12H4zM4 11h16M8 15h3', affordability: 'M12 3v18M7 8h7a3 3 0 0 1 0 6H8', 'rent-vs-buy': 'M3 11 12 4l9 7M6 10v10h12V10' };
-const tools = TOOLS.slice(0, 3);
+const tools = TOOLS.slice(0, 2);
 const site = Astro.site?.href;
 const ld = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': new URL('/#site', site).href, name: '新竹房產情報站', alternateName: ['Hsinchu Real Estate Insights', 'SimonHC'], url: site, inLanguage: 'zh-TW',
   publisher: { '@id': new URL('/#org', site).href },
@@ -215,7 +215,9 @@ const ld = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': new UR
     <div class="sx-h"><h2 id="tool-h">免費房產工具</h2><a class="more" href="/tools/">全部工具</a><p>資料只在你的瀏覽器裡計算，不會上傳。</p></div>
     <div class="tools4">{tools.map((t) => (
       <a href={`/tools/${t.slug}/`}><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={TI[t.slug] ?? TI['mortgage-payment']} /></svg></span><span><b>{t.t}</b><span>{t.d}</span></span></a>
-    ))}</div>
+    ))}
+      <a href="/interior/"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zM3 12h8M11 4v12M15 12h6M15 12v8" /></svg></span><span><b>平面圖轉 2D／3D 室內設計</b><span>上傳平面圖，自動產生家具配置圖與 3D 模型，現代、日式、歐式、鄉村風一鍵切換。</span></span></a>
+    </div>
   </section>
 
   <section class="sx t-view" aria-labelledby="fd-h">
