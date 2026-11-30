@@ -4,7 +4,9 @@ import Icon from '../../components/Icon.astro';
 import Base from '../../layouts/Base.astro';
 import { TOOLS } from '../../lib/tools';
 ---
-<Base title="免費買房試算工具" description="收入負擔能力、買房總費用、房貸月付金、買房或租房比較，四個免費試算工具，資料只在瀏覽器計算。" active="tools" crumbs={[['試算工具']]}>
+<Base title="免費買房試算工具" description="收入負擔能力、買房總費用、房貸月付金、買房或租房比較，以及平面圖轉 2D／3D 室內設計，資料只在瀏覽器計算。" active="tools" crumbs={[['試算工具']]}>
   <PageBanner tone="tool" kicker="免費房產工具" title="免費買房試算工具" lead="所有計算都在你的瀏覽器裡完成，不會上傳任何資料。" />
-  <div class="grid g2">{TOOLS.map((t) => <a class="card" href={`/tools/${t.slug}/`}><h3 style="margin-top:0">{t.t}</h3><p class="note">{t.d}</p></a>)}</div>
+  <div class="grid g2">{TOOLS.map((t) => <a class="card" href={`/tools/${t.slug}/`}><h3 style="margin-top:0">{t.t}</h3><p class="note">{t.d}</p></a>)}
+    <a class="card" href="/interior/"><h3 style="margin-top:0">平面圖轉 2D／3D 室內設計</h3><p class="note">上傳建物平面圖，自動辨識房間、擺放家具，產生 2D 配置圖與 3D 模型，四種裝潢風格一鍵切換。</p></a>
+  </div>
 </Base>
