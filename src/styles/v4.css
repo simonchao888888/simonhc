@@ -408,3 +408,4 @@ body{overflow-x:clip}
 .wire-l .also a{display:inline-block;margin:4px 10px 0 0;color:var(--sub)}
 @media (max-width:760px){.w-cols{grid-template-columns:1fr}}
 .wk-v1{margin:8px 0 0;padding:10px 14px;border-left:4px solid #C8902E;background:#FFF8E8;border-radius:6px;font-size:15px}
+@media (max-width:640px){.notice5 p{flex-basis:100%}}

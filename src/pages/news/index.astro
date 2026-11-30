@@ -63,6 +63,7 @@ const lastRun = newsRuns[0];
     </div>
   </section>
 
+  <script is:inline src="/news-live.js" defer></script>
   <div class="nc-tabs" id="filter" role="tablist">
     <button class="on" data-c="all">全部新聞</button>
     {SECT.map(([n, t]) => <button class={`t-${t}`} data-c={n}>{n}</button>)}

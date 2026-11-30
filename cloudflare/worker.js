@@ -41,6 +41,90 @@ async function ensureTables(env) {
 }
 const bump = (env, k, v = 1, w = 0) => env.DB.prepare('INSERT INTO counters (k, visits, views) VALUES (?1, ?2, ?3) ON CONFLICT(k) DO UPDATE SET visits = visits + ?2, views = views + ?3').bind(k, v, w);
 
+
+// ===== 每小時新聞快訊（Cron Trigger）=====
+// GitHub 的排程常延遲，改由 Cloudflare 每小時抓 Google 新聞 RSS 標題，篩選後存進 D1。
+// 免費方案每次執行 CPU 上限 10 毫秒：這裡只做抓取、擷取標題、分類（便宜的字串處理）；
+// 「同一事件合併」比較耗運算，交給新聞頁在讀者瀏覽器做。規則與 scripts/fetch_news.py 相同。
+const NEWS_Q = ['新竹 房市', '竹北 房價', '新竹 實價登錄', '新竹 預售屋', '新竹縣 房價', '新竹市 房價', '竹科 房市', '竹東 房價',
+  '關埔 房價', '新竹 建案', '湖口 新豐 房價', '央行 理監事會 房市', '央行 信用管制', '房貸利率 五大銀行', '房貸 銀行 首購',
+  '青安3.0', '新青安', '囤房稅', '平均地權條例', '實價登錄 內政部'];
+const N_HC = /新竹|竹北|竹科|竹東|湖口|新豐|寶山|關埔|芎林|竹縣|竹市|頭前溪|台元|臺元|高鐵特區|縣治|巨城|竹苗|桃竹|二重埔|香山/;
+const N_POLICY = /央行|理監事|信用管制|限貸|青安|新青安|房貸|首購|囤房稅|房屋稅|地價稅|平均地權|房地合一|實價登錄|內政部|金管會|升息|降息|利率|預售屋合約|銀行.*(放款|撥款)|社會住宅|包租代管|打炒房|建築貸款|撥款|申貸|核貸|貸款成數|購屋成本/;
+const N_MARKET = /房市|房價|預售|中古屋|建商|成交量|買氣|購屋|房產|不動產|住宅/;
+const N_OVERSEAS = /美國|美房|聯準會|Fed|韓國|日本|東京|中國|大陸|香港|加拿大|澳洲|英國|倫敦|新加坡|越南|泰國|杜拜|惠譽|穆迪|歐洲|德國/;
+const N_OTHER = /台北|臺北|北市|新北|桃園|台中|臺中|台南|臺南|高雄|基隆|宜蘭|苗栗|彰化|雲林|嘉義|屏東|花蓮|台東|臺東|澎湖|金門|汐止|淡水|三重|板橋|林口|北士科|士林|內湖|南港|信義區|大安|沙鹿|清水|雙屯|大園|龍潭|中壢|青埔|萬大線|捷運[^\s]{0,4}線|六都|五都|雙北|北北基/;
+
+function newsClass(t) {
+  const hc = N_HC.test(t.replace(/不是.{0,4}新竹|雙北新竹以外/g, ''));
+  if (N_OVERSEAS.test(t) && !hc) return null;
+  if (N_OTHER.test(t) && !hc) return null;
+  if (hc && (N_MARKET.test(t) || N_POLICY.test(t) || /建設|捷運|輕軌|園區|重劃|都更|商圈|房/.test(t))) return ['hsinchu', '新竹房市'];
+  if (N_POLICY.test(t)) return ['national', /央行|理監事|信用管制|限貸|升息|降息/.test(t) ? '央行' : t.includes('青安') ? '青安貸款'
+    : /稅|平均地權|房地合一|實價登錄|內政部|合約/.test(t) ? '稅制與法規' : '房貸利率'];
+  return null;
+}
+const unx = (s) => s.replace(/<!\[CDATA\[|\]\]>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").trim();
+const between = (s, a, b, from = 0) => { const i = s.indexOf(a, from); if (i < 0) return ''; const j = s.indexOf(b, i + a.length); return j < 0 ? '' : s.slice(i + a.length, j); };
+
+function parseRss(xml) {
+  const out = [];
+  let i = 0;
+  while ((i = xml.indexOf('<item>', i)) >= 0) {
+    const j = xml.indexOf('</item>', i);
+    if (j < 0) break;
+    const it = xml.slice(i, j);
+    i = j;
+    let title = unx(between(it, '<title>', '</title>'));
+    const link = unx(between(it, '<link>', '</link>'));
+    const srcTag = between(it, '<source', '</source>');
+    const source = unx(srcTag.slice(srcTag.indexOf('>') + 1));
+    const ts = Date.parse(between(it, '<pubDate>', '</pubDate>'));
+    if (source && title.endsWith(' - ' + source)) title = title.slice(0, -(source.length + 3));
+    if (title && link && ts) out.push({ title, link, source, ts });
+  }
+  return out;
+}
+
+async function newsTables(env) {
+  await env.DB.batch([
+    env.DB.prepare('CREATE TABLE IF NOT EXISTS news (link TEXT PRIMARY KEY, title TEXT NOT NULL, source TEXT, ts INTEGER NOT NULL, scope TEXT NOT NULL, topic TEXT)'),
+    env.DB.prepare('CREATE INDEX IF NOT EXISTS news_ts ON news (ts)'),
+    env.DB.prepare('CREATE TABLE IF NOT EXISTS news_runs (id INTEGER PRIMARY KEY AUTOINCREMENT, at TEXT NOT NULL, fetched INTEGER, kept INTEGER, added INTEGER, errors INTEGER)'),
+  ]);
+}
+
+async function refreshNews(env) {
+  await newsTables(env);
+  const since = Date.now() - 3 * 864e5;
+  const got = await Promise.all(NEWS_Q.map((q) =>
+    fetch('https://news.google.com/rss/search?q=' + encodeURIComponent(q + ' when:3d') + '&hl=zh-TW&gl=TW&ceid=TW:zh-Hant',
+      { headers: { 'user-agent': 'Mozilla/5.0 (compatible; simonhc-news/1.0)' }, cf: { cacheTtl: 600 } })
+      .then((r) => (r.ok ? r.text() : null)).catch(() => null)));
+  const seen = new Set(), rows = [];
+  let fetched = 0, errors = 0;
+  for (const xml of got) {
+    if (!xml) { errors++; continue; }
+    for (const x of parseRss(xml)) {
+      fetched++;
+      if (x.ts < since || seen.has(x.link)) continue;
+      seen.add(x.link);
+      const c = newsClass(x.title);
+      if (c) rows.push([x.link, x.title, x.source, x.ts, c[0], c[1]]);
+    }
+  }
+  const ins = env.DB.prepare('INSERT INTO news (link, title, source, ts, scope, topic) VALUES (?1, ?2, ?3, ?4, ?5, ?6) ON CONFLICT(link) DO NOTHING');
+  const q = rows.map((r) => ins.bind(...r));
+  q.push(env.DB.prepare('DELETE FROM news WHERE ts < ?1').bind(Date.now() - 14 * 864e5));
+  const res = await env.DB.batch(q);
+  const added = res.slice(0, rows.length).reduce((n, r) => n + (r.meta?.changes || 0), 0);
+  await env.DB.batch([
+    env.DB.prepare('INSERT INTO news_runs (at, fetched, kept, added, errors) VALUES (?1, ?2, ?3, ?4, ?5)').bind(taipei().slice(0, 16).replace('T', ' '), fetched, rows.length, added, errors),
+    env.DB.prepare('DELETE FROM news_runs WHERE id < (SELECT MAX(id) - 200 FROM news_runs)'),
+  ]);
+  return { fetched, kept: rows.length, added, errors };
+}
+
 async function api(request, env, ctx, url) {
   if (!env.DB) return json({ error: 'stats-unavailable' }, 503);
   const t = taipei(), day = t.slice(0, 10), month = t.slice(0, 7);
@@ -112,6 +196,17 @@ async function api(request, env, ctx, url) {
     ctx.waitUntil(caches.default.put(key, res.clone()));
     return res;
   }
+  if (url.pathname === '/api/news' && request.method === 'GET') {
+    const key = new Request(url.origin + '/api/news#' + t.slice(0, 15));   // 邊緣快取 10 分鐘內共用
+    const hit = await caches.default.match(key);
+    if (hit) return hit;
+    await newsTables(env);
+    const items = (await env.DB.prepare('SELECT title, link, source, ts, scope, topic FROM news WHERE ts >= ?1 ORDER BY ts DESC LIMIT 400').bind(Date.now() - 10 * 864e5).all()).results;
+    const runs = (await env.DB.prepare('SELECT at, fetched, kept, added, errors FROM news_runs ORDER BY id DESC LIMIT 24').all()).results;
+    const res = json({ items, runs }, 200, 'public, max-age=300');
+    ctx.waitUntil(caches.default.put(key, res.clone()));
+    return res;
+  }
   if (url.pathname === '/api/admin/summary' && request.method === 'GET') {
     if (!env.ADMIN_TOKEN || request.headers.get('authorization') !== 'Bearer ' + env.ADMIN_TOKEN) return json({ error: 'forbidden' }, 403);
     await ensureTables(env);
@@ -119,6 +214,10 @@ async function api(request, env, ctx, url) {
     const rows = (await env.DB.prepare("SELECT k, visits, views FROM counters WHERE k LIKE ?1 OR k LIKE ?2 OR k LIKE ?3 OR k LIKE ?4 OR k LIKE ?5").bind(`s:${m}%`, `p:${m}:%`, `r:${m}:%`, `c:${m}:%`, `f:${m}:%`).all()).results;
     const fb = (await env.DB.prepare('SELECT id, at, cat, msg, email, page, status FROM feedback ORDER BY id DESC LIMIT 100').all()).results;
     return json({ month: m, rows, feedback: fb });
+  }
+  if (url.pathname === '/api/news/refresh' && request.method === 'POST') {
+    if (!env.ADMIN_TOKEN || request.headers.get('authorization') !== 'Bearer ' + env.ADMIN_TOKEN) return json({ error: 'forbidden' }, 403);
+    return json(await refreshNews(env));
   }
   if (url.pathname === '/api/stats/reset' && request.method === 'POST') {
     if (!env.ADMIN_TOKEN || request.headers.get('authorization') !== 'Bearer ' + env.ADMIN_TOKEN) return json({ error: 'forbidden' }, 403);
@@ -129,6 +228,9 @@ async function api(request, env, ctx, url) {
 }
 
 export default {
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(refreshNews(env));
+  },
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.pathname.startsWith('/api/')) {

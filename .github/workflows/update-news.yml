@@ -1,11 +1,11 @@
-# 每小時自動彙整新竹房市快訊（Google 新聞 RSS 標題，不存內文）
+# 新竹房市快訊備援（主要由 Cloudflare Worker 每小時更新 D1，新聞頁即時讀 /api/news）；這裡每 6 小時更新靜態版（Google 新聞 RSS 標題，不存內文）
 # 規則見 scripts/fetch_news.py：新竹優先、全國只收影響新竹買方的政策、排除海外與其他縣市、同事件合併
 # 每次執行都寫一筆紀錄到 src/data/news_runs.json（網站新聞頁公開顯示最近一次結果）
 # 跑完後 deploy.yml 會自動發布（workflow_run）
 name: Update news
 on:
   schedule:
-    - cron: '17 * * * *'     # 每小時第 17 分（避開整點尖峰）
+    - cron: '37 */6 * * *'   # 備援：每 6 小時（主要改由 Cloudflare Worker 每小時更新，見 cloudflare/worker.js refreshNews）
   workflow_dispatch:
 permissions:
   contents: write
