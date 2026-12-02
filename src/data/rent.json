@@ -9,71 +9,72 @@
    "B20261021",
    "B20261101",
    "B20261111",
+   "B20261121",
    "CUR"
   ],
-  "latest": "2026-10-10",
+  "latest": "2026-10-20",
   "earliest": "2025-11-11",
   "note": "由 build_rent.py 依內政部實價登錄租賃資料計算；只含住宅，排除特殊關係租約，皆為中位數。"
  },
  "regions": {
   "city": {
-   "aptN": 603,
-   "apt": 20200,
-   "perPing": 620,
+   "aptN": 617,
+   "apt": 20900,
+   "perPing": 621,
    "rooms": {
     "1": {
      "n": 12,
      "rent": 17000
     },
     "2": {
-     "n": 134,
+     "n": 136,
      "rent": 18200
     },
     "3": {
-     "n": 382,
-     "rent": 20400
+     "n": 393,
+     "rent": 21000
     },
     "4+": {
-     "n": 75,
-     "rent": 32900
+     "n": 76,
+     "rent": 33000
     }
    },
-   "suiteN": 709,
-   "suite": 9000,
-   "houseN": 56,
-   "house": 25500
+   "suiteN": 722,
+   "suite": 9100,
+   "houseN": 57,
+   "house": 26000
   },
   "county": {
-   "aptN": 713,
+   "aptN": 736,
    "apt": 19800,
-   "perPing": 590,
+   "perPing": 589,
    "rooms": {
     "1": {
      "n": 23,
      "rent": 15000
     },
     "2": {
-     "n": 232,
+     "n": 239,
      "rent": 19000
     },
     "3": {
-     "n": 408,
+     "n": 422,
      "rent": 20000
     },
     "4+": {
-     "n": 47,
+     "n": 49,
      "rent": 32000
     }
    },
-   "suiteN": 426,
-   "suite": 10600,
-   "houseN": 115,
+   "suiteN": 437,
+   "suite": 10800,
+   "houseN": 117,
    "house": 23000
   }
  },
  "districts": {
   "hukou": {
-   "aptN": 165,
+   "aptN": 167,
    "apt": 17000,
    "perPing": 540,
    "rooms": {
@@ -86,7 +87,7 @@
      "rent": 16500
     },
     "3": {
-     "n": 96,
+     "n": 98,
      "rent": 17000
     },
     "4+": {
@@ -94,14 +95,14 @@
      "rent": null
     }
    },
-   "suiteN": 97,
+   "suiteN": 99,
    "suite": 6500,
-   "houseN": 37,
+   "houseN": 38,
    "house": 20000,
    "skewed": false
   },
   "zhubei": {
-   "aptN": 328,
+   "aptN": 337,
    "apt": 25000,
    "perPing": 645,
    "rooms": {
@@ -110,39 +111,39 @@
      "rent": 19000
     },
     "2": {
-     "n": 109,
+     "n": 112,
      "rent": 24000
     },
     "3": {
-     "n": 172,
+     "n": 176,
      "rent": 26400
     },
     "4+": {
-     "n": 26,
+     "n": 28,
      "rent": 37800
     }
    },
-   "suiteN": 252,
-   "suite": 12800,
+   "suiteN": 258,
+   "suite": 13000,
    "houseN": 25,
    "house": 28400,
    "skewed": false
   },
   "xinfeng": {
-   "aptN": 87,
+   "aptN": 90,
    "apt": 18000,
-   "perPing": 581,
+   "perPing": 590,
    "rooms": {
     "1": {
      "n": 1,
      "rent": null
     },
     "2": {
-     "n": 26,
+     "n": 27,
      "rent": 18000
     },
     "3": {
-     "n": 52,
+     "n": 54,
      "rent": 19200
     },
     "4+": {
@@ -150,8 +151,8 @@
      "rent": 15000
     }
    },
-   "suiteN": 49,
-   "suite": 7800,
+   "suiteN": 50,
+   "suite": 7900,
    "houseN": 23,
    "house": 25000,
    "skewed": false
@@ -178,28 +179,28 @@
      "rent": null
     }
    },
-   "suiteN": 16,
+   "suiteN": 18,
    "suite": 13000,
    "houseN": 1,
    "house": null,
    "skewed": false
   },
   "zhudong": {
-   "aptN": 105,
-   "apt": 17000,
-   "perPing": 504,
+   "aptN": 114,
+   "apt": 17400,
+   "perPing": 516,
    "rooms": {
     "1": {
      "n": 1,
      "rent": null
     },
     "2": {
-     "n": 23,
-     "rent": 17000
+     "n": 26,
+     "rent": 17200
     },
     "3": {
-     "n": 72,
-     "rent": 17100
+     "n": 78,
+     "rent": 17400
     },
     "4+": {
      "n": 9,
@@ -208,17 +209,17 @@
    },
    "suiteN": 4,
    "suite": null,
-   "houseN": 19,
+   "houseN": 20,
    "house": 15000,
    "skewed": false
   },
   "guanxi": {
-   "aptN": 30,
+   "aptN": 32,
    "apt": 35000,
    "perPing": 943,
    "rooms": {
     "1": {
-     "n": 24,
+     "n": 26,
      "rent": 35000
     },
     "2": {
@@ -325,37 +326,37 @@
    "skewed": false
   },
   "east": {
-   "aptN": 348,
+   "aptN": 355,
    "apt": 24000,
-   "perPing": 668,
+   "perPing": 670,
    "rooms": {
     "1": {
      "n": 7,
      "rent": 19900
     },
     "2": {
-     "n": 65,
+     "n": 66,
      "rent": 22000
     },
     "3": {
-     "n": 222,
-     "rent": 23000
+     "n": 228,
+     "rent": 23400
     },
     "4+": {
      "n": 54,
      "rent": 40500
     }
    },
-   "suiteN": 449,
+   "suiteN": 457,
    "suite": 9500,
    "houseN": 21,
    "house": 27000,
    "skewed": false
   },
   "north": {
-   "aptN": 205,
-   "apt": 18200,
-   "perPing": 550,
+   "aptN": 209,
+   "apt": 18500,
+   "perPing": 549,
    "rooms": {
     "1": {
      "n": 4,
@@ -366,35 +367,35 @@
      "rent": 16800
     },
     "3": {
-     "n": 123,
-     "rent": 18200
+     "n": 126,
+     "rent": 18700
     },
     "4+": {
-     "n": 20,
+     "n": 21,
      "rent": 24000
     }
    },
-   "suiteN": 209,
+   "suiteN": 213,
    "suite": 10000,
-   "houseN": 16,
-   "house": 24500,
+   "houseN": 17,
+   "house": 25000,
    "skewed": false
   },
   "xiangshan": {
-   "aptN": 48,
-   "apt": 16800,
-   "perPing": 529,
+   "aptN": 50,
+   "apt": 16600,
+   "perPing": 519,
    "rooms": {
     "1": {
      "n": 1,
      "rent": null
     },
     "2": {
-     "n": 10,
+     "n": 11,
      "rent": 15000
     },
     "3": {
-     "n": 36,
+     "n": 37,
      "rent": 18000
     },
     "4+": {
@@ -402,7 +403,7 @@
      "rent": null
     }
    },
-   "suiteN": 50,
+   "suiteN": 51,
    "suite": 7000,
    "houseN": 17,
    "house": 27000,
