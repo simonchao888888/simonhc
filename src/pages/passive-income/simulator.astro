@@ -49,7 +49,7 @@ const data = slim();
         ['稅前淨現金流／年', fmtMoney(mt.netPre), '毛收入 − 成本'],
         ['稅後淨現金流／年', mt.netAfter != null ? fmtMoney(mt.netAfter) : '稅制待查證', '扣所得稅與補充保費'],
         ['每月稅後淨現金流', mt.netAfter != null ? fmtMoney(mt.netAfter / 12) : '—', ''],
-        ['稅前淨收益率', fmtPct(mt.yieldPre), '淨現金流 ÷ 本金'],
+        ['稅前淨收益率', fmtPct(mt.yieldEcon), mt.depr > 0 ? `已扣本金回收；現金收益率 ${fmtPct(mt.yieldPre)}` : '淨現金流 ÷ 本金'],
         ['本金回收期', sc.principalRetained ? '本金仍在' : fmtYears(mt.payback), ''],
         ['損益平衡年收入', fmtMoney(mt.breakevenGross), '固定成本 ÷（1 − 變動成本率）'],
         ['壓力情境淨現金流', fmtMoney(mt.stressedNet), `收入減少 ${g('drop')}%`],
