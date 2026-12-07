@@ -1,0 +1,38 @@
+---
+import PiShell from '../../components/PiShell.astro';
+import { research, entries, metricsById } from '../../lib/pi';
+const drafted = research.filter((r) => r.status === 'draft').length;
+const approved = entries.filter((e) => e.review === 'approved').length;
+const targets = [
+  ['第 30 天', 30, 1000, 50, 5], ['第 60 天', 60, 3000, 200, 15], ['第 90 天', 90, 10000, 500, 50],
+];
+---
+<PiShell title="商業驗證儀表板" description="被動收入研究所 90 天驗證目標與實際進度（內部用）。" noindex active="">
+  <h1>商業驗證儀表板（內部）</h1>
+  <p class="lead">目標是測試值，不是成果。實際數字只填已取得的資料；沒有資料的欄位寫「未接資料」。</p>
+  <div class="pi-tw"><table class="t"><thead><tr><th>檢核點</th><th class="n">研究內容</th><th class="n">每月訪客</th><th class="n">LINE 潛在客戶</th><th class="n">付費客戶</th></tr></thead><tbody>
+    {targets.map(([k, a, b, c, d]) => <tr><th>{k} 目標</th><td class="n">{a}</td><td class="n">{b.toLocaleString()}</td><td class="n">{c}</td><td class="n">{d}</td></tr>)}
+    <tr><th>目前實際（2026-12-07）</th><td class="n">初稿 {drafted}／已審核 {approved}</td><td class="n">未接資料</td><td class="n">0（LINE 未開通）</td><td class="n">0（未開放付費）</td></tr>
+  </tbody></table></div>
+  <h2>資料怎麼接</h2>
+  <ul class="dots">
+    <li>訪客：站上既有造訪統計（Cloudflare D1）可依 /passive-income/ 路徑細分，需在 Worker 增加路徑分組（見 docs/passive-income/deployment.md）。</li>
+    <li>轉換事件：已送到 /api/event，事件名稱 pi_quiz、pi_line、pi_compare、pi_fire、pi_sim、pi_view、pi_want_report、pi_want_course、pi_want_consult；以 /api/admin/summary（需 ADMIN_TOKEN）查看月計數。</li>
+    <li>付費意願：三個「我有興趣」按鈕的點擊數是付費需求的第一道訊號；達標後才開發金流與會員。</li>
+  </ul>
+  <h2>這台瀏覽器的事件計數（測試用）</h2>
+  <div id="loc" class="kpis"></div>
+  <h2>研究品質</h2>
+  <div class="kpis">
+    <div class="kpi"><div class="k">有 SPI 的模式</div><div class="v">{entries.filter((e) => metricsById[e.id].spi != null).length}</div></div>
+    <div class="kpi"><div class="k">含假設、不評分</div><div class="v">{entries.filter((e) => e.scenario && !e.scenario.anchored).length}</div></div>
+    <div class="kpi"><div class="k">無收益情境</div><div class="v">{entries.filter((e) => !e.scenario).length}</div></div>
+    <div class="kpi"><div class="k">C 級來源為主</div><div class="v">{entries.filter((e) => e.credibility === 'C').length}</div></div>
+  </div>
+  <p class="muted">停止條件：90 天內「我有興趣」點擊與付費客戶未達目標的一半，停止高成本功能開發，重新檢討定位。</p>
+  <script>
+    let o: Record<string, number> = {}; try { o = JSON.parse(localStorage.getItem('pi_events_v1') || '{}'); } catch {}
+    const box = document.getElementById('loc')!;
+    box.innerHTML = Object.keys(o).length ? Object.entries(o).map(([k, v]) => `<div class="kpi"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('') : '<p class="muted">這台瀏覽器尚無事件。</p>';
+  </script>
+</PiShell>

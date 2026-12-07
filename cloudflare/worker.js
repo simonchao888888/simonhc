@@ -13,7 +13,9 @@ const TYPES = {
 // 資料表見 cloudflare/visits.sql。計數用單一 SQL 的 +1 更新（原子操作），同時有人造訪也不會漏算。
 const BOT = /bot|crawl|spider|slurp|facebookexternalhit|facebookcatalog|meta-externalagent|linespider|preview|headless|lighthouse|pagespeed|curl|wget|python|httpclient|axios|node-fetch|go-http|java\//i;
 const SRC = new Set(['facebook', 'instagram', 'line', 'threads', 'google', 'other-search', 'other', 'direct']);
-const CLICK = new Set(['facebook', 'instagram', 'youtube', 'threads', 'line', 'email', 'share', 'feedback', 'leju']);
+const CLICK = new Set(['facebook', 'instagram', 'youtube', 'threads', 'line', 'email', 'share', 'feedback', 'leju',
+  // 被動收入研究所（/passive-income/）轉換事件
+  'pi_quiz', 'pi_line', 'pi_compare', 'pi_fire', 'pi_sim', 'pi_view', 'pi_want_report', 'pi_want_course', 'pi_want_consult']);
 const FB_CATS = ['房價資料錯誤', '新聞及政策補充', '重大建設補充', '社區建案補充', '生活圈資訊補充', '網站操作問題', '希望新增的功能', '其他建議'];
 const NOTIFY = 'https://formsubmit.co/ajax/simonchao888@gmail.com'; // 新回饋寄信通知站長（失敗不影響儲存）
 const cleanPath = (p) => (typeof p === 'string' && /^\/[\w\-./%~]*$/.test(p) && p.length < 120 ? p : '');

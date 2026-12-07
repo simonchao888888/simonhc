@@ -1,0 +1,101 @@
+---
+import PiShell from '../../components/PiShell.astro';
+import { entries, sources, research, metricsById, CATS, BASE, modelVersion } from '../../lib/pi';
+import { SPI_WEIGHTS, YIELD_FULL, DEFAULT_MARGINAL } from '../../lib/pi-calc.mjs';
+const used = new Set(entries.flatMap((e) => [...e.sources, ...e.facts.map((f: any) => f.src)]));
+const grades = ['A', 'B', 'C'].map((g) => [g, sources.filter((s) => s.grade === g && used.has(s.id)).length]);
+---
+<PiShell title="研究方法、評分模型與資料來源" description="Simon 被動收入研究所的研究流程、SPI／CSE／TROI／CSI／RCI 公式與級距、稅務模型、資料來源分級與 100 種研究清單進度。" active="methodology" crumbs={[['研究方法與評分']]}>
+  <h1>研究方法與評分模型</h1>
+  <p class="lead">我們只用查得到的資料。查不到的標「待查證」；用到假設的地方明寫「假設」，並且不拿假設去算分數。</p>
+
+  <h2>研究流程</h2>
+  <ol class="steps">
+    <li>建立 100 種研究清單，依類別排序，第一階段完成 30 種研究初稿。</li>
+    <li>每種模式用同一套 30 個欄位（資金、時間、成本、稅、法規、風險、案例、來源…）。</li>
+    <li>每個數字記錄來源、資料日期與查證日；來源分 A／B／C 三級。</li>
+    <li>收益情境一律「全額自有資金、不含貸款」，避免不同槓桿混合比較；公式與假設逐項公開。</li>
+    <li>只有收益錨定在可查證數據的情境才計算 SPI；含關鍵假設或非資本驅動者不評分。</li>
+    <li>研究初稿須經 Simon 審核（review：draft → approved）才可對外發布；未審核內容不自動發布。</li>
+  </ol>
+
+  <h2 id="formulas">指標公式（模型 {modelVersion}）</h2>
+  <div class="pi-tw"><table class="t"><thead><tr><th>指標</th><th>公式</th><th>說明</th></tr></thead><tbody>
+    <tr><th>稅前淨現金流</th><td>毛收入 − Σ固定成本 − Σ變動成本</td><td>成本含設備汰換準備金</td></tr>
+    <tr><th>CSE</th><td>稅前淨現金流 ÷ 本金 × 1,000,000</td><td>每 100 萬元資本的年淨現金流；非資本驅動型（課程等）不計</td></tr>
+    <tr><th>TROI 成熟期</th><td>稅前淨現金流 ÷（每月時間 × 12）</td><td>每小時淨現金流</td></tr>
+    <tr><th>TROI 全生命週期</th><td>稅前淨現金流 × N ÷（建置時間 ＋ 每月時間 × 12 × N）</td><td>N＝情境年數（多數 10 年）</td></tr>
+    <tr><th>CSI</th><td>clamp(壓力淨現金流 ÷ 基本淨現金流, 0, 1) × 100</td><td>壓力淨現金流 ＝ 毛收入 ×（1−d）− 固定成本 − 變動成本 ×（1−d）；d 為各模式壓力假設</td></tr>
+    <tr><th>RCI</th><td>（資本複製 ＋ 商業系統複製）÷ 2 × 20</td><td>兩項皆 1~5 研究員評等，分開顯示</td></tr>
+    <tr><th>本金回收期</th><td>本金 ÷ 稅後淨現金流</td><td>金融資產本金仍在，不適用</td></tr>
+    <tr><th>損益平衡年收入</th><td>固定成本 ÷（1 − 變動成本 ÷ 毛收入）</td><td></td></tr>
+  </tbody></table></div>
+
+  <h3>SPI 綜合被動收入品質指數</h3>
+  <p>SPI ＝ Σ 權重 × 分項分數（0~100）。分項：</p>
+  <div class="pi-tw"><table class="t"><thead><tr><th>分項</th><th class="n">權重</th><th>分數計算</th></tr></thead><tbody>
+    <tr><td>淨收益率</td><td class="n">{SPI_WEIGHTS.yield * 100}%</td><td>clamp(稅前淨收益率 ÷ {YIELD_FULL * 100}%, 0, 1) × 100</td></tr>
+    <tr><td>被動程度</td><td class="n">{SPI_WEIGHTS.passivity * 100}%</td><td>被動程度（1~5）× 20</td></tr>
+    <tr><td>本金安全</td><td class="n">{SPI_WEIGHTS.safety * 100}%</td><td>（6 − 本金風險）× 20</td></tr>
+    <tr><td>現金流存續</td><td class="n">{SPI_WEIGHTS.csi * 100}%</td><td>CSI</td></tr>
+    <tr><td>流動性</td><td class="n">{SPI_WEIGHTS.liquidity * 100}%</td><td>流動性（1~5）× 20</td></tr>
+    <tr><td>可複製性</td><td class="n">{SPI_WEIGHTS.rci * 100}%</td><td>RCI</td></tr>
+  </tbody></table></div>
+  <p>等級：A ≥ 70、B 55~70、C 40~55、D &lt; 40。本金風險 4 以上者等級上限為 B，避免高配息掩蓋本金大跌風險。</p>
+  <p>不評分條件：沒有收益情境、收益情境含關鍵假設（anchored＝false）、非資本驅動型。</p>
+
+  <h3 id="rubric">研究員評等規則（1~5）</h3>
+  <div class="pi-tw"><table class="t"><thead><tr><th>項目</th><th>1</th><th>3</th><th>5</th></tr></thead><tbody>
+    <tr><td>本金風險</td><td>名目本金不會虧（存款）</td><td>價格會波動或有匯率風險</td><td>可能全損（無監理、平台倒閉）</td></tr>
+    <tr><td>流動性</td><td>變現需數月以上（不動產）</td><td>可變現但有折價或等待</td><td>T+2 內可變現</td></tr>
+    <tr><td>被動程度</td><td>每月 30 小時以上親自經營</td><td>需定期處理（收租、補貨）</td><td>幾乎不需管理</td></tr>
+    <tr><td>資本複製</td><td>需千萬級資金或稀缺資產</td><td>百萬級可複製</td><td>任何金額皆可同條件複製</td></tr>
+    <tr><td>商業系統複製</td><td>高度依賴個人能力</td><td>有 SOP 但需培訓</td><td>完全標準化</td></tr>
+    <tr><td>景氣衰退風險</td><td>民生剛需、不受影響</td><td>收入下滑 10~30%</td><td>可能大幅中斷</td></tr>
+  </tbody></table></div>
+
+  <h2>稅務模型</h2>
+  <ul class="dots">
+    <li>預設綜所稅邊際稅率 {DEFAULT_MARGINAL * 100}%，模擬器可改 5%~40%。</li>
+    <li>利息：淨額 × 稅率（未扣儲蓄投資特別扣除額，偏保守）。</li>
+    <li>股利：合併計稅，毛收入 × 稅率 − min(毛收入 × 8.5%, 8 萬)。</li>
+    <li>房屋租金：（月租 − 每月免稅額）× 出租月數 ×（1 − 必要費用率）× 稅率；一般出租 43%、公益出租人免稅 1.5 萬＋43%、社宅包租代管免稅 1.5 萬＋60%。</li>
+    <li>海外債券 ETF 收益分配：以最低稅負制免稅額內計 0（待複核）。</li>
+    <li>補充保費：單次給付達 2 萬元的利息、股利、租金按 2.11% 估。</li>
+    <li>稅制尚未查證者（REITs、光電售電）只顯示稅前。</li>
+  </ul>
+
+  <h2>資料來源</h2>
+  <p>目前引用 {used.size} 筆來源（A 級 {grades[0][1]}、B 級 {grades[1][1]}、C 級 {grades[2][1]}），另有 {sources.length - used.size} 筆用於競品研究。</p>
+  <div class="pi-tw"><table class="t"><thead><tr><th>等級</th><th>來源</th><th>重點</th></tr></thead><tbody>
+    {sources.map((s) => <tr><td>{s.grade}</td><td><a href={s.url} target="_blank" rel="noopener">{s.title}</a></td><td>{s.note}</td></tr>)}
+  </tbody></table></div>
+
+  <h2 id="list">100 種研究清單</h2>
+  <p>研究初稿 {research.filter((r) => r.status === 'draft').length} 種，待研究 {research.filter((r) => r.status === 'pending').length} 種。</p>
+  <div class="grid">
+    {Object.entries(CATS).map(([k, v]) => (
+      <div class="card"><h3>{v}</h3><ul class="dots">{research.filter((r) => r.cat === k).map((r) => <li>{r.id ? <a href={BASE + r.id + '/'}>{r.name}</a> : r.name} {r.status === 'draft' ? <span class="tag warn">初稿</span> : <span class="tag na">待研究</span>}{r.id && metricsById[r.id].spi != null ? <span class="tag ok">SPI</span> : ''}</li>)}</ul></div>
+    ))}
+  </div>
+
+  <h2 id="interview">經營者訪談標準問卷</h2>
+  <p>真實案例只收錄經訪談或公開資料查證者，並標示訪談日期、樣本限制與驗證程度。問卷題目：</p>
+  <ol>
+    <li>啟動資金（含裝修、設備、押金、加盟費）與資金來源（自有／貸款比例）</li>
+    <li>過去 12 個月營業收入（可提供對帳單或報稅資料者標示「已驗證」）</li>
+    <li>真實營運成本逐項：租金、水電、人力、維修、平台抽成、稅費</li>
+    <li>人力需求：自己與外包每月時數</li>
+    <li>每月管理時間</li>
+    <li>淡旺季差異（最好月與最差月營收）</li>
+    <li>最大的失敗經驗與損失金額</li>
+    <li>實際回本時間（或預估）</li>
+    <li>擴張條件：第二家／第二間需要什麼</li>
+    <li>遇過的法規限制與處理方式</li>
+    <li>如果重來，是否願意再次投資？為什麼？</li>
+  </ol>
+  <p class="muted">驗證程度：L1 口述、L2 提供部分單據、L3 提供完整報稅或帳務資料。目前收錄 0 筆。</p>
+
+  <h2>版本紀錄</h2>
+  <ul class="dots"><li>v0.1（2026-12-07）：第一版公式；30 種研究初稿；SPI 權重 收益 20／被動 20／安全 25／CSI 15／流動 10／RCI 10；高本金風險等級上限 B。</li></ul>
+</PiShell>

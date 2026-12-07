@@ -1,0 +1,66 @@
+---
+import PiShell from '../../components/PiShell.astro';
+import { slim, CATS } from '../../lib/pi';
+const data = slim();
+---
+<PiShell title="收入模式成本及收益模擬器" description="選一種被動收入模式，帶入本站研究情境後自行修改本金、收入、各項成本、稅率與壓力假設，立即算出稅後淨現金流、回本期、損益平衡與壓力測試。" active="simulator" crumbs={[['成本收益模擬器']]}>
+  <h1>成本及收益模擬器</h1>
+  <p class="lead">先選一種模式帶入本站研究情境，再把任何一格改成你自己的數字。公式與研究頁完全相同。</p>
+  <form class="form" id="top">
+    <label>收入模式<select name="id">{Object.entries(CATS).map(([k, v]) => <optgroup label={v}>{data.filter((d) => d.cat === k).map((d) => <option value={d.id}>{d.name}{d.scenario ? '' : '（無預設情境）'}</option>)}</optgroup>)}</select></label>
+    <label>綜所稅邊際稅率<select name="m"><option value="0.05">5%</option><option value="0.12" selected>12%</option><option value="0.2">20%</option><option value="0.3">30%</option><option value="0.4">40%</option></select></label>
+  </form>
+  <p id="note" class="muted"></p>
+  <form class="form" id="sc" style="margin-top:12px"></form>
+  <div class="kpis" id="out"></div>
+  <p class="muted">稅務為簡化估算：利息與事業所得 × 邊際稅率；股利採合併計稅（8.5% 可抵減、上限 8 萬）；房屋租金扣免稅額與必要費用率後 × 邊際稅率。補充保費以毛收入 × 2.11% 估。實際稅負以國稅局核定為準。</p>
+  <script type="application/json" id="pi-data" set:html={JSON.stringify(data)} />
+  <script>
+    import { metrics, fmtMoney, fmtPct, fmtYears } from '../../lib/pi-calc.mjs';
+    const data = JSON.parse(document.getElementById('pi-data')!.textContent!);
+    const by = Object.fromEntries(data.map((d: any) => [d.id, d]));
+    const top = document.getElementById('top') as HTMLFormElement, form = document.getElementById('sc') as HTMLFormElement;
+    const out = document.getElementById('out')!, note = document.getElementById('note')!;
+    const esc = (s: string) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
+    const idSel = top.elements.namedItem('id') as HTMLSelectElement;
+    const q = new URLSearchParams(location.search).get('id'); if (q && by[q]) idSel.value = q;
+    let cur: any;
+    const blank = { anchored: false, capital: 100000, capitalItems: [['本金', 100000]], gross: 0, grossBasis: '請自行輸入', costs: [{ k: '固定成本', v: 0, kind: 'fixed', basis: '' }, { k: '變動成本', v: 0, kind: 'variable', basis: '' }], tax: { model: 'business' }, nhi: false, principalRetained: false, years: 5 };
+    function load() {
+      const d = by[idSel.value]; cur = d;
+      const sc = JSON.parse(JSON.stringify(d.scenario || blank));
+      note.innerHTML = d.scenario ? `已帶入本站研究情境：${esc(sc.grossBasis)}。${sc.anchored ? '' : '⚠ 此情境含關鍵假設。'} <a href="/passive-income/${d.id}/">看研究頁</a>` : '這個模式缺乏可查證數據，本站不提供預設情境，請輸入你自己的數字。';
+      let h = `<label>總投入本金（元）<input name="capital" type="number" step="1000" value="${sc.capital}" /></label>
+        <label>年毛收入（元）<input name="gross" type="number" step="100" value="${sc.gross}" /><span class="hint">${esc(sc.grossBasis)}</span></label>`;
+      sc.costs.forEach((c: any, i: number) => { h += `<label>${esc(c.k)}（${c.kind === 'fixed' ? '固定' : '變動'}，元／年）<input name="c${i}" type="number" step="100" value="${c.v}" /><span class="hint">${esc(c.basis || '')}</span></label>`; });
+      h += `<label>壓力測試：收入減少（%）<input name="drop" type="number" min="0" max="100" step="5" value="${Math.round((d.stress?.drop ?? 0.3) * 100)}" /><span class="hint">${esc(d.stress?.label || '')}</span></label>
+        <label>每月維護時間（小時）<input name="hours" type="number" min="0" step="0.5" value="${d.monthlyHours}" /></label>`;
+      form.innerHTML = h; form.dataset.sc = JSON.stringify(sc); calc(false);
+    }
+    function calc(track = true) {
+      const sc = JSON.parse(form.dataset.sc!);
+      const g = (n: string) => Number((form.elements.namedItem(n) as HTMLInputElement).value) || 0;
+      sc.capital = g('capital'); sc.capitalItems = [['本金', sc.capital]]; sc.gross = g('gross');
+      sc.costs.forEach((c: any, i: number) => (c.v = g('c' + i)));
+      if (sc.tax?.model === 'rent') { const ratio = sc.gross / Math.max(1, JSON.parse(form.dataset.sc!).gross); sc.tax = { ...sc.tax, monthlyRent: sc.tax.monthlyRent * ratio }; }
+      const entry = { ...cur, monthlyHours: g('hours'), stress: { ...cur.stress, drop: g('drop') / 100 } };
+      const mt: any = metrics(entry, { scenario: sc, marginal: Number((top.elements.namedItem('m') as HTMLSelectElement).value) });
+      out.innerHTML = [
+        ['稅前淨現金流／年', fmtMoney(mt.netPre), '毛收入 − 成本'],
+        ['稅後淨現金流／年', mt.netAfter != null ? fmtMoney(mt.netAfter) : '稅制待查證', '扣所得稅與補充保費'],
+        ['每月稅後淨現金流', mt.netAfter != null ? fmtMoney(mt.netAfter / 12) : '—', ''],
+        ['稅前淨收益率', fmtPct(mt.yieldPre), '淨現金流 ÷ 本金'],
+        ['本金回收期', sc.principalRetained ? '本金仍在' : fmtYears(mt.payback), ''],
+        ['損益平衡年收入', fmtMoney(mt.breakevenGross), '固定成本 ÷（1 − 變動成本率）'],
+        ['壓力情境淨現金流', fmtMoney(mt.stressedNet), `收入減少 ${g('drop')}%`],
+        ['CSI 存續指數', mt.csi.toFixed(0), '0~100'],
+        ['TROI 每小時', fmtMoney(mt.troiMature), '成熟期'],
+      ].map(([k, v, s]) => `<div class="kpi"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${s}</div></div>`).join('');
+      if (track) (window as any).piTrack?.('pi_sim');
+    }
+    top.addEventListener('change', (e) => ((e.target as HTMLElement).getAttribute('name') === 'id' ? load() : calc()));
+    form.addEventListener('input', () => calc(false));
+    form.addEventListener('change', () => calc(true));
+    load();
+  </script>
+</PiShell>

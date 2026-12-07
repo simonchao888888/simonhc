@@ -1,0 +1,104 @@
+---
+import PiShell from '../../components/PiShell.astro';
+import { entries, metricsById, slim, config, BASE, research, CATS } from '../../lib/pi';
+import { fmtMoney, fmtPct } from '../../lib/pi-calc.mjs';
+const data = slim();
+const scored = entries.filter((e) => metricsById[e.id].spi != null).length;
+const drafted = research.filter((r) => r.status === 'draft').length;
+const jsonld = { '@context': 'https://schema.org', '@type': 'WebPage', name: 'Simon 被動收入研究所', description: '台灣被動收入研究、比較、現金流試算及財務自由教育平台', inLanguage: 'zh-Hant-TW' };
+---
+<PiShell title="Simon 被動收入研究所｜台灣被動收入研究、比較與現金流試算" description="把台灣 30 種被動收入的真實淨現金流、稅費、風險與可複製性攤開比較。附財務自由計算機與成本收益模擬器，數字皆附來源。" active="home" jsonld={jsonld}>
+  <section class="pi-hero">
+    <div class="en">SIMON PASSIVE INCOME LAB</div>
+    <h1>Simon 被動收入研究所</h1>
+    <p>被動收入不是「躺著賺」。我們把每一種收入扣掉稅、成本、空租和時間之後，算出真實淨現金流，再告訴你它在壞年頭撐不撐得住。</p>
+    <p>看懂價差，先算風險。—— 全職房地產投資人 Simon 哥，2010 年起在新竹實際經手 250 間以上房屋交易。</p>
+    <div class="pills"><span>安全邊際</span><span>真實淨現金流</span><span>可複製性</span><span>風險管理</span></div>
+  </section>
+
+  <h2 id="quiz">先回答 5 個問題，找出適合你研究的收入模式</h2>
+  <p class="muted">不需要留下任何個人資料。結果只做教育性篩選與排序，不是投資建議。</p>
+  <form class="form" id="quiz-form">
+    <label>可運用本金（萬元）<input type="number" name="capital" min="0" step="1" value="100" inputmode="numeric" /><span class="hint">不含緊急預備金</span></label>
+    <label>每月可投入時間（小時）<input type="number" name="hours" min="0" step="1" value="5" inputmode="numeric" /></label>
+    <label>每月被動收入目標（元）<input type="number" name="goal" min="0" step="1000" value="10000" inputmode="numeric" /></label>
+    <label>風險承受度
+      <select name="risk"><option value="1">極低：本金不能虧</option><option value="2">低：小幅波動可接受</option><option value="3" selected>中：可接受短期虧損</option><option value="4">高：可接受大幅波動</option><option value="5">極高</option></select></label>
+    <label>最重視的收入特性
+      <select name="priority"><option value="spi">綜合品質（SPI）</option><option value="safety">本金安全</option><option value="passive">最不花時間</option><option value="cashflow">現金流最高</option><option value="liquidity">隨時能變現</option></select></label>
+    <div style="display:flex;align-items:end"><button class="btnp" type="submit">開始分析</button></div>
+  </form>
+  <div id="quiz-out" aria-live="polite"></div>
+
+  <h2>研究所目前的進度</h2>
+  <div class="kpis">
+    <div class="kpi"><div class="k">已完成研究初稿</div><div class="v">{drafted}</div><div class="s">共 {research.length} 種研究清單</div></div>
+    <div class="kpi"><div class="k">可計算 SPI 的模式</div><div class="v">{scored}</div><div class="s">其餘資料不足，不硬給分數</div></div>
+    <div class="kpi"><div class="k">資料來源</div><div class="v">{new Set(entries.flatMap((e) => e.sources)).size}</div><div class="s">每個數字附出處與查證日</div></div>
+    <div class="kpi"><div class="k">經營者訪談案例</div><div class="v">0</div><div class="s">訪談問卷已建立，不虛構案例</div></div>
+  </div>
+
+  <h2>五項品牌研究指標</h2>
+  <div class="grid">
+    <div class="card"><h3>SPI 綜合被動收入品質</h3><p>淨收益率、被動程度、本金安全、現金流存續、流動性、可複製性加權，0~100 分。關鍵數據是假設時不給分。</p></div>
+    <div class="card"><h3>CSE 資本現金流效率</h3><p>每 100 萬元自有資金，一年產生多少稅前淨現金流。</p></div>
+    <div class="card"><h3>TROI 時間現金流效率</h3><p>每投入 1 小時換到多少淨現金流，分成熟期與含建置期的全生命週期。</p></div>
+    <div class="card"><h3>CSI 現金流存續能力</h3><p>壞年頭（降息、空租、營收下滑）時，淨現金流還剩幾成。</p></div>
+    <div class="card"><h3>RCI 可複製性</h3><p>分成「資本複製」與「商業系統複製」，看能不能用錢或流程放大。</p></div>
+  </div>
+  <p><a href={BASE + 'methodology/'}>看完整公式、評分級距與版本紀錄 →</a></p>
+
+  <h2>依類別瀏覽</h2>
+  <div class="grid">
+    {Object.entries(CATS).map(([k, v]) => {
+      const list = entries.filter((e) => e.cat === k);
+      return <a class={`card cat-${k}`} href={`${BASE}library/?cat=${k}`}><span class="tag cat">{v}</span><h3>{list.length} 種</h3><p class="muted">{list.slice(0, 5).map((e) => e.name).join('、')}…</p></a>;
+    })}
+  </div>
+
+  <div class="cta" id="line">
+    <h3>想收到新的研究與試算更新？</h3>
+    {config.lineUrl
+      ? <p>加入 LINE 官方帳號，每週收到一篇被動收入研究與案例拆解。<br /><a class="btnp" href={config.lineUrl} target="_blank" rel="noopener" data-pi-ev="pi_line">加入 LINE 官方帳號</a></p>
+      : <p>LINE 官方帳號籌備中（尚未開通，不會要求你留下資料）。現在可以先追蹤 <a href="https://www.facebook.com/simonchao888/" target="_blank" rel="noopener" data-pi-ev="pi_line">Simon 哥 Facebook</a> 或 <a href="https://www.youtube.com/@simonhouse168" target="_blank" rel="noopener" data-pi-ev="pi_line">YouTube 頻道</a>。</p>}
+  </div>
+
+  <h2>你最想要哪一種進階服務？</h2>
+  <p class="muted">我們正在驗證需求，還沒有開放付費。點一下讓我們知道你的興趣（只記錄點擊次數，不收集個資）。</p>
+  <div class="grid">
+    <div class="card"><h3>專業研究報告</h3><p>單一收入模式的完整現金流模型、壓力測試與實地訪談。</p><button class="btns" type="button" data-pi-ev="pi_want_report" data-thanks>我有興趣</button></div>
+    <div class="card"><h3>被動收入與現金流實戰課程</h3><p>從定存、ETF 到收租，教你自己算淨現金流與風險。</p><button class="btns" type="button" data-pi-ev="pi_want_course" data-thanks>我有興趣</button></div>
+    <div class="card"><h3>合法不動產資產活化顧問</h3><p>既有房屋要出租、社宅包租代管還是公益出租？依你的物件試算。</p><button class="btns" type="button" data-pi-ev="pi_want_consult" data-thanks>我有興趣</button></div>
+  </div>
+
+  <script type="application/json" id="pi-data" set:html={JSON.stringify(data)} />
+  <script>
+    import { matchEntry, rankKey, fmtMoney, fmtPct } from '../../lib/pi-calc.mjs';
+    const data = JSON.parse(document.getElementById('pi-data')!.textContent!);
+    const out = document.getElementById('quiz-out')!;
+    const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
+    document.querySelectorAll('[data-thanks]').forEach((b) => b.addEventListener('click', () => { (b as HTMLButtonElement).textContent = '已收到，謝謝！'; (b as HTMLButtonElement).disabled = true; }));
+    document.getElementById('quiz-form')!.addEventListener('submit', (ev) => {
+      ev.preventDefault();
+      const f = new FormData(ev.target as HTMLFormElement);
+      const q = { capital: Number(f.get('capital')) * 10000, hours: Number(f.get('hours')), risk: Number(f.get('risk')), goal: Number(f.get('goal')), priority: String(f.get('priority')) };
+      (window as any).piTrack?.('pi_quiz');
+      const rows = data.map((e: any) => ({ e, r: matchEntry(e, q) }));
+      const fit = rows.filter((x: any) => x.r.fit).sort((a: any, b: any) => rankKey(b.e, b.e.m, q.priority) - rankKey(a.e, a.e.m, q.priority));
+      const no = rows.filter((x: any) => !x.r.fit);
+      const line = (x: any) => {
+        const m = x.e.m; const y = m.yieldPre;
+        const need = y && y > 0 ? (q.goal * 12) / y : null;
+        return `<div class="result-row"><div><a href="/passive-income/${x.e.id}/"><b>${esc(x.e.name)}</b></a> <span class="tag">${esc(x.e.catLabel)}</span>${m.spi != null ? `<span class="tag ok">SPI ${m.spi.toFixed(0)}・${m.grade}</span>` : '<span class="tag na">資料不足不評分</span>'}
+          <div class="why">${esc(x.e.summary)}</div>
+          ${need ? `<div class="why">依本站情境淨收益率 ${fmtPct(y)}，達到每月 ${fmtMoney(q.goal)} 約需本金 <b>${fmtMoney(need)}</b>（稅前、不含貸款）。</div>` : ''}
+          ${x.r.reasons.length ? `<div class="why">⚠ ${x.r.reasons.map(esc).join('；')}</div>` : ''}</div>
+          <a class="btns" href="/passive-income/${x.e.id}/">看研究</a></div>`;
+      };
+      out.innerHTML = `<h3>符合你條件的 ${fit.length} 種（依你最重視的特性排序）</h3>${fit.map(line).join('') || '<p>目前條件下沒有完全符合的模式，可放寬時間或風險條件再試。</p>'}
+        <details style="margin-top:12px"><summary>不符合條件的 ${no.length} 種與原因</summary>${no.map(line).join('')}</details>
+        <p class="muted">這是依你填的條件做的教育性篩選，不構成投資建議。<a href="/passive-income/compare/">把候選模式放進比較工具 →</a></p>`;
+      out.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  </script>
+</PiShell>

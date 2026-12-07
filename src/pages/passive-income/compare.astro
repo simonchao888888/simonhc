@@ -1,0 +1,55 @@
+---
+import PiShell from '../../components/PiShell.astro';
+import { slim, CATS } from '../../lib/pi';
+const data = slim();
+---
+<PiShell title="被動收入比較工具" description="選 2~4 種被動收入模式，並排比較淨收益率、稅後現金流、本金風險、流動性、時間與 SPI。" active="compare" crumbs={[['收入模式比較']]}>
+  <h1>收入模式比較工具</h1>
+  <p class="lead">最多選 4 種並排比較。所有情境都是不含貸款的全額自有資金試算；風險不同的模式，收益率不能單獨比高低。</p>
+  <form class="form" id="pick">
+    {[0, 1, 2, 3].map((i) => (
+      <label>模式 {i + 1}<select name={`s${i}`}><option value="">（不選）</option>
+        {Object.entries(CATS).map(([k, v]) => <optgroup label={v}>{data.filter((d) => d.cat === k).map((d) => <option value={d.id}>{d.name}</option>)}</optgroup>)}
+      </select></label>
+    ))}
+  </form>
+  <div id="cmp" class="pi-tw" style="margin-top:14px"></div>
+  <p class="muted">「—」代表資料不足、本站不估算。SPI 只在收益情境錨定於可查證數據時計算。</p>
+  <script type="application/json" id="pi-data" set:html={JSON.stringify(data)} />
+  <script>
+    import { fmtMoney, fmtPct, fmtYears } from '../../lib/pi-calc.mjs';
+    const data = JSON.parse(document.getElementById('pi-data')!.textContent!);
+    const by = Object.fromEntries(data.map((d: any) => [d.id, d]));
+    const form = document.getElementById('pick') as HTMLFormElement, box = document.getElementById('cmp')!;
+    const sel = [...form.querySelectorAll('select')];
+    const init = (new URLSearchParams(location.search).get('ids') || 'twd-deposit,high-dividend-etf,whole-unit-rental').split(',');
+    init.forEach((id, i) => { if (sel[i] && by[id]) sel[i].value = id; });
+    const L = ['', '極低', '低', '中', '高', '極高'], P = ['', '高度主動', '主動', '半被動', '被動', '高度被動'], Q = ['', '極差', '差', '中', '佳', '極佳'];
+    const rows: [string, (d: any) => string][] = [
+      ['類別', (d) => d.catLabel],
+      ['SPI 綜合品質', (d) => (d.m.spi != null ? `<b>${d.m.spi.toFixed(0)}</b>（${d.m.grade}）` : `—<br><small>${d.m.spiReason}</small>`)],
+      ['情境本金', (d) => (d.scenario ? fmtMoney(d.scenario.capital) : '—')],
+      ['稅前淨收益率', (d) => (d.m.yieldPre != null ? fmtPct(d.m.yieldPre) : '—')],
+      ['稅後淨現金流／年', (d) => (d.m.netAfter != null ? fmtMoney(d.m.netAfter) : d.m.netPre != null ? fmtMoney(d.m.netPre) + '（稅前）' : '—')],
+      ['CSE 每百萬淨現金流', (d) => (d.m.cse != null ? fmtMoney(d.m.cse) : '—')],
+      ['本金回收期', (d) => (!d.scenario ? '—' : d.scenario.principalRetained ? '本金仍在' : fmtYears(d.m.payback))],
+      ['CSI 壓力存續', (d) => (d.m.csi != null ? d.m.csi.toFixed(0) : '—')],
+      ['壓力情境', (d) => d.stress.label],
+      ['本金風險', (d) => `${d.principalRisk}／5 ${L[d.principalRisk]}`],
+      ['流動性', (d) => `${d.liquidity}／5 ${Q[d.liquidity]}`],
+      ['被動程度', (d) => `${d.passivity}／5 ${P[d.passivity]}`],
+      ['每月時間', (d) => `${d.monthlyHours} 小時`],
+      ['前期建置', (d) => `${d.setupHours} 小時`],
+      ['RCI 可複製性', (d) => `${d.m.rci.toFixed(0)}（資本 ${d.rciCapital}／系統 ${d.rciSystem}）`],
+      ['資料可信度', (d) => d.credibility + (d.scenario && !d.scenario.anchored ? '・含關鍵假設' : '')],
+    ];
+    function draw() {
+      const ds = sel.map((s) => by[s.value]).filter(Boolean);
+      if (!ds.length) { box.innerHTML = '<p style="padding:12px">請至少選一種。</p>'; return; }
+      box.innerHTML = `<table class="t"><thead><tr><th>項目</th>${ds.map((d: any) => `<th><a href="/passive-income/${d.id}/">${d.name}</a></th>`).join('')}</tr></thead><tbody>${rows.map(([k, f]) => `<tr><th>${k}</th>${ds.map((d: any) => `<td>${f(d)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+      history.replaceState(null, '', '?ids=' + ds.map((d: any) => d.id).join(','));
+    }
+    form.addEventListener('change', () => { draw(); (window as any).piTrack?.('pi_compare'); });
+    draw();
+  </script>
+</PiShell>

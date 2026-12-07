@@ -1,0 +1,602 @@
+[
+ {
+  "name": "台幣定存",
+  "cat": "finance",
+  "status": "draft",
+  "id": "twd-deposit"
+ },
+ {
+  "name": "數位帳戶高利活儲",
+  "cat": "finance",
+  "status": "draft",
+  "id": "digital-savings"
+ },
+ {
+  "name": "美元定存",
+  "cat": "finance",
+  "status": "draft",
+  "id": "usd-deposit"
+ },
+ {
+  "name": "高股息 ETF",
+  "cat": "finance",
+  "status": "draft",
+  "id": "high-dividend-etf"
+ },
+ {
+  "name": "投資等級債 ETF",
+  "cat": "finance",
+  "status": "draft",
+  "id": "ig-bond-etf"
+ },
+ {
+  "name": "股票出借（借券）",
+  "cat": "finance",
+  "status": "draft",
+  "id": "stock-lending"
+ },
+ {
+  "name": "不動產投資信託（REITs）",
+  "cat": "finance",
+  "status": "draft",
+  "id": "reits"
+ },
+ {
+  "name": "P2P 網路借貸",
+  "cat": "finance",
+  "status": "draft",
+  "id": "p2p-lending"
+ },
+ {
+  "name": "資產提領（4% 法則）",
+  "cat": "finance",
+  "status": "draft",
+  "id": "withdraw-4pct"
+ },
+ {
+  "name": "整層住宅出租（新竹）",
+  "cat": "realestate",
+  "status": "draft",
+  "id": "whole-unit-rental"
+ },
+ {
+  "name": "套房分租（自有公寓隔間）",
+  "cat": "realestate",
+  "status": "draft",
+  "id": "suite-subletting"
+ },
+ {
+  "name": "包租代管（二房東）",
+  "cat": "realestate",
+  "status": "draft",
+  "id": "sublease-master"
+ },
+ {
+  "name": "社宅包租代管（房東端）",
+  "cat": "realestate",
+  "status": "draft",
+  "id": "social-housing-lease"
+ },
+ {
+  "name": "公益出租人",
+  "cat": "realestate",
+  "status": "draft",
+  "id": "public-interest-landlord"
+ },
+ {
+  "name": "車位出租",
+  "cat": "realestate",
+  "status": "draft",
+  "id": "parking-space"
+ },
+ {
+  "name": "店面出租",
+  "cat": "realestate",
+  "status": "draft",
+  "id": "shop-rental"
+ },
+ {
+  "name": "短租旅宿（合法旅館／民宿）",
+  "cat": "realestate",
+  "status": "draft",
+  "id": "short-term-rental"
+ },
+ {
+  "name": "土地出租",
+  "cat": "realestate",
+  "status": "draft",
+  "id": "land-lease"
+ },
+ {
+  "name": "屋頂太陽光電（自建售電）",
+  "cat": "realestate",
+  "status": "draft",
+  "id": "rooftop-solar"
+ },
+ {
+  "name": "屋頂基地台出租",
+  "cat": "realestate",
+  "status": "draft",
+  "id": "telecom-tower"
+ },
+ {
+  "name": "迷你倉（自助倉儲）",
+  "cat": "realestate",
+  "status": "draft",
+  "id": "mini-storage"
+ },
+ {
+  "name": "自助洗衣店",
+  "cat": "business",
+  "status": "draft",
+  "id": "self-laundry"
+ },
+ {
+  "name": "自動販賣機",
+  "cat": "business",
+  "status": "draft",
+  "id": "vending-machine"
+ },
+ {
+  "name": "選物販賣機（夾娃娃機台）",
+  "cat": "business",
+  "status": "draft",
+  "id": "claw-machine"
+ },
+ {
+  "name": "電動車充電站（場域端）",
+  "cat": "business",
+  "status": "draft",
+  "id": "ev-charging"
+ },
+ {
+  "name": "YouTube 頻道廣告分潤",
+  "cat": "digital",
+  "status": "draft",
+  "id": "youtube-channel"
+ },
+ {
+  "name": "線上課程",
+  "cat": "digital",
+  "status": "draft",
+  "id": "online-course"
+ },
+ {
+  "name": "部落格廣告與聯盟行銷",
+  "cat": "digital",
+  "status": "draft",
+  "id": "blog-affiliate"
+ },
+ {
+  "name": "電子書與數位模板",
+  "cat": "digital",
+  "status": "draft",
+  "id": "digital-products"
+ },
+ {
+  "name": "圖庫攝影與素材授權",
+  "cat": "digital",
+  "status": "draft",
+  "id": "stock-photo"
+ },
+ {
+  "name": "市值型 ETF 配息",
+  "cat": "finance",
+  "status": "pending",
+  "id": null
+ },
+ {
+  "name": "金融股存股",
+  "cat": "finance",
+  "status": "pending",
+  "id": null
+ },
+ {
+  "name": "特別股",
+  "cat": "finance",
+  "status": "pending",
+  "id": null
+ },
+ {
+  "name": "公債直接持有",
+  "cat": "finance",
+  "status": "pending",
+  "id": null
+ },
+ {
+  "name": "儲蓄型保單",
+  "cat": "finance",
+  "status": "pending",
+  "id": null
+ },
+ {
+  "name": "年金保險",
+  "cat": "finance",
+  "status": "pending",
+  "id": null
+ },
+ {
+  "name": "海外高股息 ETF",
+  "cat": "finance",
+  "status": "pending",
+  "id": null
+ },
+ {
+  "name": "可轉債",
+  "cat": "finance",
+  "status": "pending",
+  "id": null
+ },
+ {
+  "name": "貨幣市場基金",
+  "cat": "finance",
+  "status": "pending",
+  "id": null
+ },
+ {
+  "name": "主動式 ETF 配息",
+  "cat": "finance",
+  "status": "pending",
+  "id": null
+ },
+ {
+  "name": "定期定額基金配息",
+  "cat": "finance",
+  "status": "pending",
+  "id": null
+ },
+ {
+  "name": "外幣（澳幣）定存",
+  "cat": "finance",
+  "status": "pending",
+  "id": null
+ },
+ {
+  "name": "高收益債 ETF",
+  "cat": "finance",
+  "status": "pending",
+  "id": null
+ },
+ {
+  "name": "黃金存摺（無配息，對照組）",
+  "cat": "finance",
+  "status": "pending",
+  "id": null
+ },
+ {
+  "name": "台股權證造市（排除）",
+  "cat": "finance",
+  "status": "pending",
+  "id": null
+ },
+ {
+  "name": "選擇權賣方收權利金",
+  "cat": "finance",
+  "status": "pending",
+  "id": null
+ },
+ {
+  "name": "期貨價差（排除）",
+  "cat": "finance",
+  "status": "pending",
+  "id": null
+ },
+ {
+  "name": "員工持股信託",
+  "cat": "finance",
+  "status": "pending",
+  "id": null
+ },
+ {
+  "name": "勞退自提",
+  "cat": "finance",
+  "status": "pending",
+  "id": null
+ },
+ {
+  "name": "私募基金（排除）",
+  "cat": "finance",
+  "status": "pending",
+  "id": null
+ },
+ {
+  "name": "學生宿舍出租",
+  "cat": "realestate",
+  "status": "pending",
+  "id": null
+ },
+ {
+  "name": "整棟透天分層出租",
+  "cat": "realestate",
+  "status": "pending",
+  "id": null
+ },
+ {
+  "name": "商辦出租",
+  "cat": "realestate",
+  "status": "pending",
+  "id": null
+ },
+ {
+  "name": "廠房出租",
+  "cat": "realestate",
+  "status": "pending",
+  "id": null
+ },
+ {
+  "name": "倉庫出租",
+  "cat": "realestate",
+  "status": "pending",
+  "id": null
+ },
+ {
+  "name": "廣告看板／牆面出租",
+  "cat": "realestate",
+  "status": "pending",
+  "id": null
+ },
+ {
+  "name": "共享辦公室",
+  "cat": "realestate",
+  "status": "pending",
+  "id": null
+ },
+ {
+  "name": "會議室時租",
+  "cat": "realestate",
+  "status": "pending",
+  "id": null
+ },
+ {
+  "name": "攝影棚出租",
+  "cat": "realestate",
+  "status": "pending",
+  "id": null
+ },
+ {
+  "name": "露營地",
+  "cat": "realestate",
+  "status": "pending",
+  "id": null
+ },
+ {
+  "name": "農地出租",
+  "cat": "realestate",
+  "status": "pending",
+  "id": null
+ },
+ {
+  "name": "危老都更分回出租",
+  "cat": "realestate",
+  "status": "pending",
+  "id": null
+ },
+ {
+  "name": "法拍屋整理出租",
+  "cat": "realestate",
+  "status": "pending",
+  "id": null
+ },
+ {
+  "name": "預售屋交屋後出租",
+  "cat": "realestate",
+  "status": "pending",
+  "id": null
+ },
+ {
+  "name": "長照機構租賃",
+  "cat": "realestate",
+  "status": "pending",
+  "id": null
+ },
+ {
+  "name": "社區型儲物櫃",
+  "cat": "realestate",
+  "status": "pending",
+  "id": null
+ },
+ {
+  "name": "機車位出租",
+  "cat": "realestate",
+  "status": "pending",
+  "id": null
+ },
+ {
+  "name": "團體家屋出租（待查證法規）",
+  "cat": "realestate",
+  "status": "pending",
+  "id": null
+ },
+ {
+  "name": "地上權",
+  "cat": "realestate",
+  "status": "pending",
+  "id": null
+ },
+ {
+  "name": "租賃住宅包租業（公司化）",
+  "cat": "realestate",
+  "status": "pending",
+  "id": null
+ },
+ {
+  "name": "無人商店",
+  "cat": "business",
+  "status": "pending",
+  "id": null
+ },
+ {
+  "name": "自助洗車",
+  "cat": "business",
+  "status": "pending",
+  "id": null
+ },
+ {
+  "name": "自助影印",
+  "cat": "business",
+  "status": "pending",
+  "id": null
+ },
+ {
+  "name": "投幣式按摩椅",
+  "cat": "business",
+  "status": "pending",
+  "id": null
+ },
+ {
+  "name": "共享充電寶場域",
+  "cat": "business",
+  "status": "pending",
+  "id": null
+ },
+ {
+  "name": "加盟抽成型品牌",
+  "cat": "business",
+  "status": "pending",
+  "id": null
+ },
+ {
+  "name": "代收包裹櫃",
+  "cat": "business",
+  "status": "pending",
+  "id": null
+ },
+ {
+  "name": "自助冰淇淋機",
+  "cat": "business",
+  "status": "pending",
+  "id": null
+ },
+ {
+  "name": "自助咖啡機",
+  "cat": "business",
+  "status": "pending",
+  "id": null
+ },
+ {
+  "name": "娃娃機場主（店面收租）",
+  "cat": "business",
+  "status": "pending",
+  "id": null
+ },
+ {
+  "name": "健身房會員制",
+  "cat": "business",
+  "status": "pending",
+  "id": null
+ },
+ {
+  "name": "補習班（排除：高度主動）",
+  "cat": "business",
+  "status": "pending",
+  "id": null
+ },
+ {
+  "name": "民宿代管",
+  "cat": "business",
+  "status": "pending",
+  "id": null
+ },
+ {
+  "name": "社區洗衣代收",
+  "cat": "business",
+  "status": "pending",
+  "id": null
+ },
+ {
+  "name": "寵物美容加盟",
+  "cat": "business",
+  "status": "pending",
+  "id": null
+ },
+ {
+  "name": "Podcast 贊助",
+  "cat": "digital",
+  "status": "pending",
+  "id": null
+ },
+ {
+  "name": "電子報付費訂閱",
+  "cat": "digital",
+  "status": "pending",
+  "id": null
+ },
+ {
+  "name": "Instagram 業配",
+  "cat": "digital",
+  "status": "pending",
+  "id": null
+ },
+ {
+  "name": "Threads／Facebook 內容分潤",
+  "cat": "digital",
+  "status": "pending",
+  "id": null
+ },
+ {
+  "name": "App 與小工具訂閱",
+  "cat": "digital",
+  "status": "pending",
+  "id": null
+ },
+ {
+  "name": "SaaS 微型產品",
+  "cat": "digital",
+  "status": "pending",
+  "id": null
+ },
+ {
+  "name": "軟體外掛銷售",
+  "cat": "digital",
+  "status": "pending",
+  "id": null
+ },
+ {
+  "name": "音樂授權",
+  "cat": "digital",
+  "status": "pending",
+  "id": null
+ },
+ {
+  "name": "字型與設計素材",
+  "cat": "digital",
+  "status": "pending",
+  "id": null
+ },
+ {
+  "name": "線上社群會員",
+  "cat": "digital",
+  "status": "pending",
+  "id": null
+ },
+ {
+  "name": "網站買賣（收購既有網站）",
+  "cat": "digital",
+  "status": "pending",
+  "id": null
+ },
+ {
+  "name": "域名出租",
+  "cat": "digital",
+  "status": "pending",
+  "id": null
+ },
+ {
+  "name": "LINE 貼圖",
+  "cat": "digital",
+  "status": "pending",
+  "id": null
+ },
+ {
+  "name": "Notion 與試算表模板市集",
+  "cat": "digital",
+  "status": "pending",
+  "id": null
+ },
+ {
+  "name": "付費問答平台",
+  "cat": "digital",
+  "status": "pending",
+  "id": null
+ }
+]

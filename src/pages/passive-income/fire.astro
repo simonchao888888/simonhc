@@ -1,0 +1,51 @@
+---
+import PiShell from '../../components/PiShell.astro';
+---
+<PiShell title="財務自由計算機（FIRE）" description="輸入年支出、現有資產、每月投入與報酬率，算出財務自由目標金額與需要幾年；公式公開、可自行調整提領率。" active="fire" crumbs={[['財務自由計算機']]}>
+  <h1>財務自由計算機</h1>
+  <p class="lead">目標資產 ＝（年支出 − 其他被動收入）÷ 提領率。每月投入、月複利累積，報酬率請填「扣除通膨後」的實質報酬。</p>
+  <form class="form" id="f">
+    <label>每年生活支出（萬元）<input name="exp" type="number" min="0" step="1" value="60" inputmode="numeric" /></label>
+    <label>已有的其他被動收入（萬元／年）<input name="other" type="number" min="0" step="1" value="0" inputmode="numeric" /><span class="hint">例：租金、年金</span></label>
+    <label>目前可投資資產（萬元）<input name="assets" type="number" min="0" step="1" value="200" inputmode="numeric" /></label>
+    <label>每月可投入（元）<input name="monthly" type="number" min="0" step="1000" value="30000" inputmode="numeric" /></label>
+    <label>年化實質報酬率（%）<input name="ret" type="number" min="-5" max="15" step="0.5" value="4" /><span class="hint">保守情境可用 3%</span></label>
+    <label>提領率（%）<input name="wr" type="number" min="2" max="8" step="0.25" value="4" /><span class="hint">4% 法則；台灣保守可用 3~3.5%</span></label>
+  </form>
+  <div class="kpis" id="k"></div>
+  <figure class="fig"><div id="chart"></div><figcaption>資產累積路徑（實質購買力）。虛線為財務自由目標。</figcaption></figure>
+  <h2>三種報酬率情境</h2>
+  <div class="pi-tw"><table class="t" id="sens"></table></div>
+  <p class="muted">公式：每月報酬 r ＝（1＋年報酬）^(1/12) − 1；每月資產 ＝ 上月資產 ×（1＋r）＋ 每月投入，直到達到目標。最長計算 100 年。此為確定性試算，實際報酬會波動，空頭時應降低提領。</p>
+  <script>
+    import { fire, fmtMoney } from '../../lib/pi-calc.mjs';
+    const f = document.getElementById('f') as HTMLFormElement;
+    const v = (n: string) => Number((f.elements.namedItem(n) as HTMLInputElement).value);
+    const yrs = (m: number | null) => (m == null ? '100 年內無法達成' : `${Math.floor(m / 12)} 年 ${m % 12} 個月`);
+    let tracked = false;
+    function run() {
+      const p = { annualExpense: v('exp') * 1e4, otherIncome: v('other') * 1e4, assets: v('assets') * 1e4, monthly: v('monthly'), realReturn: v('ret') / 100, withdrawRate: v('wr') / 100 };
+      if (!(p.withdrawRate > 0)) return;
+      const r = fire(p);
+      document.getElementById('k')!.innerHTML = `<div class="kpi"><div class="k">財務自由目標資產</div><div class="v">${fmtMoney(r.target)}</div><div class="s">年支出缺口 ÷ ${v('wr')}%</div></div>
+        <div class="kpi"><div class="k">預計達成時間</div><div class="v">${yrs(r.months)}</div><div class="s">實質報酬 ${v('ret')}%</div></div>
+        <div class="kpi"><div class="k">目前進度</div><div class="v">${r.target > 0 ? Math.min(100, (p.assets / r.target) * 100).toFixed(1) : '100'}%</div><div class="s">現有資產 ÷ 目標</div></div>
+        <div class="kpi"><div class="k">達成後每月可提領</div><div class="v">${fmtMoney((r.target * p.withdrawRate) / 12)}</div><div class="s">另加其他被動收入</div></div>`;
+      const pts = r.path, W = 680, H = 260, L = 70, B = 228, R = W - 16, T = 12;
+      const maxX = Math.max(1, pts[pts.length - 1].year), maxY = Math.max(r.target, ...pts.map((x) => x.assets)) * 1.05 || 1;
+      const sx = (x: number) => L + (x / maxX) * (R - L), sy = (y: number) => B - (y / maxY) * (B - T);
+      let s = `<svg viewBox="0 0 ${W} ${H}" class="pi-svg" role="img" aria-label="資產累積路徑">`;
+      for (let i = 0; i <= 4; i++) { const y = (maxY * i) / 4; s += `<line x1="${L}" x2="${R}" y1="${sy(y)}" y2="${sy(y)}" stroke="#E3E7EC"/><text x="${L - 6}" y="${sy(y) + 4}" font-size="10" fill="#5B6B7C" text-anchor="end">${fmtMoney(y)}</text>`; }
+      s += `<line x1="${L}" x2="${R}" y1="${sy(r.target)}" y2="${sy(r.target)}" stroke="#D4A04B" stroke-width="2" stroke-dasharray="6 4"/><text x="${R}" y="${sy(r.target) - 6}" font-size="12" text-anchor="end" fill="#233444" font-weight="700">目標 ${fmtMoney(r.target)}</text>`;
+      s += `<path d="${pts.map((x, i) => (i ? 'L' : 'M') + sx(x.year).toFixed(1) + ' ' + sy(x.assets).toFixed(1)).join('')}" fill="none" stroke="#2878B5" stroke-width="2"/>`;
+      pts.forEach((x) => { s += `<circle cx="${sx(x.year)}" cy="${sy(x.assets)}" r="8" fill="transparent"><title>第 ${x.year.toFixed(1)} 年：${fmtMoney(x.assets)}</title></circle>`; });
+      const step = Math.max(1, Math.ceil(maxX / 8));
+      for (let y = 0; y <= maxX; y += step) s += `<text x="${sx(y)}" y="${B + 16}" font-size="10" fill="#5B6B7C" text-anchor="middle">${y} 年</text>`;
+      document.getElementById('chart')!.innerHTML = s + '</svg>';
+      const sens = [-1, 0, 1].map((d) => { const rr = Math.max(-5, v('ret') + d); const x = fire({ ...p, realReturn: rr / 100 }); return `<tr><td>實質報酬 ${rr}%</td><td class="n">${yrs(x.months)}</td></tr>`; });
+      document.getElementById('sens')!.innerHTML = `<thead><tr><th>情境</th><th class="n">達成時間</th></tr></thead><tbody>${sens.join('')}</tbody>`;
+      if (!tracked) { tracked = true; } else (window as any).piTrack?.('pi_fire');
+    }
+    f.addEventListener('change', run); run();
+  </script>
+</PiShell>

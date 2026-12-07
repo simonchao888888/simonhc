@@ -1,0 +1,55 @@
+---
+import PiShell from '../../components/PiShell.astro';
+import { entries, metricsById, CATS, BASE, levels } from '../../lib/pi';
+import { fmtMoney, fmtPct } from '../../lib/pi-calc.mjs';
+const list = [...entries].sort((a, b) => (metricsById[b.id].spi ?? -1) - (metricsById[a.id].spi ?? -1));
+---
+<PiShell title="30 種被動收入圖文百科" description="台灣 30 種被動收入：最低資金、每月時間、本金風險、流動性、真實淨收益率與 SPI 評分，可多條件篩選。" active="library" crumbs={[['30 種收入百科']]}>
+  <h1>30 種被動收入圖文百科</h1>
+  <p class="lead">每一種都用同一套欄位研究：資金門檻、時間、稅費、法規、真實淨現金流、壓力測試與可複製性。沒有可信資料的欄位一律標「待查證」。</p>
+  <div class="filters" id="flt">
+    <label>搜尋<input type="search" name="q" placeholder="例：出租、ETF" /></label>
+    <label>類別<select name="cat"><option value="">全部</option>{Object.entries(CATS).map(([k, v]) => <option value={k}>{v}</option>)}</select></label>
+    <label>本金上限<select name="cap"><option value="">不限</option><option value="100000">10 萬內</option><option value="1000000">100 萬內</option><option value="3000000">300 萬內</option><option value="10000000">1,000 萬內</option></select></label>
+    <label>每月時間<select name="hrs"><option value="">不限</option><option value="1">1 小時內</option><option value="5">5 小時內</option><option value="15">15 小時內</option></select></label>
+    <label>本金風險上限<select name="risk"><option value="">不限</option><option value="1">極低</option><option value="2">低</option><option value="3">中</option><option value="4">高</option></select></label>
+    <label>流動性<select name="liq"><option value="">不限</option><option value="4">佳以上</option><option value="3">中以上</option></select></label>
+    <label>資料狀態<select name="data"><option value="">全部</option><option value="spi">有 SPI 評分</option><option value="na">資料不足</option></select></label>
+    <label>排序<select name="sort"><option value="spi">SPI 高到低</option><option value="yield">淨收益率高到低</option><option value="risk">本金風險低到高</option><option value="hours">時間少到多</option></select></label>
+  </div>
+  <p class="count" id="cnt" aria-live="polite"></p>
+  <div class="grid" id="cards">
+    {list.map((e) => {
+      const m = metricsById[e.id];
+      return (
+        <a class={`card cat-${e.cat}`} href={`${BASE}${e.id}/`} data-name={e.name + e.summary} data-cat={e.cat} data-cap={e.minCapital?.v ?? ''} data-hrs={e.monthlyHours} data-risk={e.principalRisk} data-liq={e.liquidity} data-spi={m.spi ?? ''} data-yield={m.yieldPre ?? ''}>
+          <span class="tag cat">{e.catLabel}</span>{m.spi != null ? <span class="tag ok">SPI {m.spi.toFixed(0)}・{m.grade}</span> : <span class="tag na">資料不足</span>}
+          <h3>{e.name}</h3>
+          <p>{e.summary}</p>
+          <p class="muted">淨收益率（稅前）{m.yieldPre != null ? fmtPct(m.yieldPre) : '待查證'}・本金風險{levels.principalRisk[e.principalRisk]}・每月約 {e.monthlyHours} 小時・最低資金 {e.minCapital?.v != null ? fmtMoney(e.minCapital.v) : '待查證'}</p>
+        </a>
+      );
+    })}
+  </div>
+  <script>
+    const box = document.getElementById('cards')!, form = document.getElementById('flt')!, cnt = document.getElementById('cnt')!;
+    const cards = [...box.querySelectorAll<HTMLElement>('a.card')];
+    const params = new URLSearchParams(location.search);
+    form.querySelectorAll<HTMLInputElement | HTMLSelectElement>('input,select').forEach((el) => { const v = params.get(el.name); if (v) el.value = v; });
+    const num = (s: string | undefined) => (s === '' || s == null ? null : Number(s));
+    function apply() {
+      const g = (n: string) => (form.querySelector(`[name=${n}]`) as HTMLInputElement).value;
+      const q = g('q').trim(), cat = g('cat'), cap = num(g('cap')), hrs = num(g('hrs')), risk = num(g('risk')), liq = num(g('liq')), data = g('data'), sort = g('sort');
+      let n = 0;
+      cards.forEach((c) => {
+        const d = c.dataset; const ok = (!q || d.name!.includes(q)) && (!cat || d.cat === cat) && (cap == null || (num(d.cap) != null && num(d.cap)! <= cap)) && (hrs == null || Number(d.hrs) <= hrs)
+          && (risk == null || Number(d.risk) <= risk) && (liq == null || Number(d.liq) >= liq) && (!data || (data === 'spi' ? d.spi !== '' : d.spi === ''));
+        c.hidden = !ok; if (ok) n++;
+      });
+      const key = (c: HTMLElement) => { const d = c.dataset; return sort === 'yield' ? -(num(d.yield) ?? -9) : sort === 'risk' ? Number(d.risk) : sort === 'hours' ? Number(d.hrs) : -(num(d.spi) ?? -1); };
+      cards.sort((a, b) => key(a) - key(b)).forEach((c) => box.appendChild(c));
+      cnt.textContent = `顯示 ${n} / ${cards.length} 種（最低資金標「待查證」者在設定本金上限時不會出現）`;
+    }
+    form.addEventListener('input', apply); apply();
+  </script>
+</PiShell>

@@ -1,0 +1,69 @@
+# 資料來源清單（data-sources.md）
+
+由 `scripts/passive_income/build_data.py` 的 sources.py 產生。等級：A＝政府／交易所／銀行牌告／平台官方；B＝主流媒體、業者公告；C＝二手內容、業者自述。查證日 2026-12-07。
+
+| 等級 | 來源 | 重點 | 用於 |
+|---|---|---|---|
+| A | [臺灣銀行 新臺幣存(放)款牌告利率](https://rate.bot.com.tw/twd) | 一年期定期儲蓄存款固定 1.725%、中華郵政一年期定儲機動 1.685%（掛牌 2026/07/12） | 台幣定存 |
+| A | [臺灣銀行 外幣存款牌告利率](https://rate.bot.com.tw/ir) | 美元一年期 1.8%（掛牌 2026/07/02） | 美元定存 |
+| A | [衛福部健保署 二代健保補充保險費簡介](https://www.nhi.gov.tw/ch/dl-26429-47de962ef1464d8f91828d4421028290-1.pdf) | 單次給付達 2 萬元扣 2.11%，單次上限以 1,000 萬元計 | 台幣定存、高股息 ETF |
+| A | [財政部稅務入口網：房屋出租租賃所得申報](https://www.etax.nat.gov.tw/etwmain/tax-info/understanding/tax-knowledge/6BWQrRM) | 租金收入可直接扣 43% 必要費用；僅土地出租只能扣地價稅 | 整層住宅出租（新竹）、套房分租（自有公寓隔間）、店面出租、土地出租 |
+| A | [財政部稅務入口網：押金設算租賃收入](https://www.etax.nat.gov.tw/etwmain/tax-info/understanding/tax-q-and-a/national/individual-income-tax/alien-tax-question/taxation-scope/vq0Ka6Z) | 押金按郵局一年期定儲固定利率設算（114 年度 1.725%） | 整層住宅出租（新竹） |
+| A | [臺北市 出租房屋租稅優惠一覽表](https://www-ws.gov.taipei/001/Upload/336/relfile/16016/4068/3ad22b1d-9504-4f75-ac4a-7acd1101d08c.pdf) | 公益出租人與社宅包租代管每屋每月 15,000 元免稅；社宅費用率 60%；租賃專法每屋每月 6,000 元免稅、費用率 53%/43% | 包租代管（二房東）、社宅包租代管（房東端）、公益出租人 |
+| A | [臺中市地方稅務局：房屋稅差別稅率（囤房稅 2.0）](https://www.etax.nat.gov.tw/etwmain/announcement/news/zV5roob) | 非自住住家用 2%~4.8%；出租且申報租賃所得達租金標準 1.5%~2.4% | 整層住宅出租（新竹） |
+| A | [新竹房產情報站：新竹租金行情與毛租金報酬率（內政部實價登錄租賃資料計算）](https://simonhc.com/rent/) | 新竹市整戶月租中位數 20,900、每坪 621 元、中古屋 35.2 萬/坪、毛報酬 2.1%；套房中位數 9,100；3 房 21,000（資料至 2026-10-20） | 整層住宅出租（新竹）、套房分租（自有公寓隔間）、包租代管（二房東）、公益出租人 |
+| A | [臺北市觀光傳播局：非法日租套房裁罰](https://www.tpedoit.gov.taipei/default.aspx) | 非法經營 10 萬~200 萬元並勒令歇業；非法刊登廣告 10 萬~150 萬元；114 年臺北裁處 352 次 | 短租旅宿（合法旅館／民宿） |
+| A | [臺北市 社會住宅包租代管第 4 期宣傳摺頁](https://www.udd.gov.taipei/assets/fqG3ogqi6Q2PE8hF8Znn1i/attachs/社會住宅包租代管第4期計畫宣傳摺頁(2023版).pdf) | 公證費補助、修繕費每年每屋最高 1 萬、包租案保險費最高 3,500 元；每月租金免稅最高 15,000 元、費用率 60% | 社宅包租代管（房東端） |
+| A | [台電：115 年度再生能源電能躉購費率及計算公式](https://branch.taipower.com.tw/files/file_pool/1/0Q135380953829401912/%285%29115%E5%B9%B4%E5%86%8D%E7%94%9F%E8%83%BD%E6%BA%90%E8%BA%89%E8%B3%BC%E8%B2%BB%E7%8E%87%E8%A8%88%E7%AE%97%E5%85%AC%E5%BC%8F.pdf) | 115 年度費率公告 | 屋頂太陽光電（自建售電） |
+| A | [臺中市 114 年獎勵屋頂設置太陽光電實施計畫](https://www.economic.taichung.gov.tw/media/1294999/114年獎勵屋頂設置太陽光電發電設備實施計畫.pdf) | 每瓩獎勵 3,000 元、每幢上限 30 萬（新竹縣市是否辦理待查證） | 屋頂太陽光電（自建售電） |
+| A | [臺中市市有房地提供設置基地臺租金計收基準表](https://www.finance.taichung.gov.tw/media/453801/附表-臺中市市有房地提供設置基地臺租金計收基準表.pdf) | 屋頂 15 平方公尺以下每月 4.5 萬元（公有房地基準，非民間行情） | 屋頂基地台出租 |
+| A | [司法院判決：公寓大廈樓頂設置基地台須頂層區分所有權人同意](https://judgment.judicial.gov.tw/FILES/TPHV/114%2c%e4%b8%8a%2c741%2c20260603%2c1.pdf) | 引電信法第 33 條、公寓大廈管理條例第 33 條 | 屋頂基地台出租 |
+| A | [司法院判決：經濟部選物販賣機認定標準](https://judgment.judicial.gov.tw/FILES/TYDM/114,桃簡,311,20250220,1.pdf) | 保證取物金額原則不超過 790 元、商品價值不少於保證取物金額 70%、不得改裝為射倖性玩法 | 選物販賣機（夾娃娃機台） |
+| A | [司法院判決：電子遊戲場業管理條例第 22 條罰則](https://judgment.judicial.gov.tw/FILES/TNDM/113,簡上,324,20250114,1.pdf) | 1 年以下有期徒刑、拘役或併科 50 萬~250 萬元罰金 | 選物販賣機（夾娃娃機台） |
+| A | [YouTube 合作夥伴計畫（官方）](https://www.youtube.com/intl/zh-TW/creators/partner-program/) | 廣告分潤：1,000 訂閱 + 12 個月 4,000 小時或 90 天 1,000 萬 Shorts 觀看 | YouTube 頻道廣告分潤 |
+| A | [Google 台灣部落格：YPP 收益分潤](https://blog.google/intl/zh-tw/products/explore-get-answers/youtube-partner-program-update/) | 長影片分潤 55%、Shorts 45% | YouTube 頻道廣告分潤 |
+| A | [Hahow 創作者中心：分潤機制](https://creator.hahow.in/income/share) | 平台自然流量老師與 Hahow 各 50%；第三方行銷管道平均系統服務費 22% | 線上課程 |
+| A | [MacroMicro 財經M平方 訂閱方案](https://en.macromicro.me/pro) | Prime 月 25 美元／年 250 美元等方案 | 競品研究 |
+| A | [App Store：CMoney 理財寶 艾蜜莉定存股](https://apps.apple.com/tw/app/%E8%89%BE%E8%9C%9C%E8%8E%89%E5%AE%9A%E5%AD%98%E8%82%A1-%E8%A8%88%E7%AE%97%E8%82%A1%E7%A5%A8%E4%BE%BF%E5%AE%9C%E5%83%B9/id1223256227) | 自動續約每月 390 元；其他 CMoney 投資 App 每月 790 元 | 競品研究 |
+| A | [BiggerPockets Pro](https://www.biggerpockets.com/pro-membership) | 年繳每月 32.5 美元、7 天試用 | 競品研究 |
+| A | [Smart Passive Income（Pat Flynn）會員方案](https://www.smartpassiveincome.com/?p=9101) | All-Access $660/年、SPI Pro $999/年 | 競品研究 |
+| A | [Money101 服務條款（商業模式）](https://www.money101.com.tw/pages/money101服務條款) | 對使用者免費，向合作金融機構收取導流費用 | 競品研究 |
+| A | [玩股網 退休存股計畫課程](https://www.wantgoo.com/laojiao/project/29) | 永久 4,800 元 | 競品研究 |
+| B | [Money101：大額定存與臺銀牌告（掛牌 2026/09/19）](https://www.money101.com.tw/blog/%E9%8C%A2%E5%AF%B6%E5%AF%B6-%E8%87%AA%E5%8B%95%E5%AE%9A%E5%AD%98-%E5%AD%98%E9%8C%A2-%E4%B8%AD%E4%BF%A1) | 臺銀一年期定存一般額度固定 1.70%、500 萬以上 0.77% | 台幣定存 |
+| B | [Money101：台幣定存與數位帳戶利率比較](https://www.money101.com.tw/blog/台幣-定存-定儲-利率) | Richart 新戶 30 萬內 3.5%、舊戶 100 萬內 1.8%（需符合條件，2026/07/02~2027/04/01） | 數位帳戶高利活儲 |
+| B | [台北富邦銀行 2026 年 11 月外幣優利定存](https://www.fubon.com/banking/event/deposit/foreign-currency-time-deposit/index.html) | 美元新資金最高年息 5.20%，限活動期間與條件 | 美元定存 |
+| B | [TVBS：股利合併計稅 vs 分開計稅](https://news.tvbs.com.tw/life/3190129) | 合併計稅可抵減 8.5%（每戶上限 8 萬）、分開計稅 28%；最低稅負制基本所得額 750 萬免稅額、稅率 20% | 高股息 ETF、投資等級債 ETF |
+| B | [口袋學堂：0056 2026 第三季配息 1.35 元](https://www.pocket.tw/school/articles/7756/) | 年化配息率約 10.27%（以 2026/07/17 收盤價 50.75 元計） | 高股息 ETF |
+| B | [今周刊：00878 歷年股利與殖利率](https://www.businesstoday.com.tw/article/category/183013/post/202608100034/) | 2025 年股利 1.77 元、年殖利率 8.17%；2026 年前三季 0.42/0.66/1.01 元 | 高股息 ETF |
+| B | [經濟日報：0056 成立以來各年度績效（Lipper）](https://udn.com/news/story/123006/9600517) | 2008 年 -48.1%、2022 年 -18.4%、2023 年 +58.0% | 高股息 ETF、資產提領（4% 法則） |
+| B | [旺得富：2025 高股息 ETF 配息下修](https://wantrich.chinatimes.com/news/20260329900002-420401) | 00919 曾單季配息縮水 0.18 元、跌幅 25% | 高股息 ETF |
+| B | [永豐金證券：00937B 股利資料](https://aiinvest.sinotrade.com.tw/Stock/Content/TW/00937B) | 截至 2026/06 近四季現金殖利率 5.81% | 投資等級債 ETF |
+| B | [口袋證券 ETF 專區：00720B](https://www.pocket.tw/main/etf-zone/00720B?market=tw) | 近 5 年含息報酬年化 -0.85%（資料時間 2026/11/12） | 投資等級債 ETF |
+| B | [數位時代：借券是什麼](https://www.bnext.com.tw/article/92457/securities-lending-guide) | 每筆借券最長 6 個月，可續借兩次 | 股票出借（借券） |
+| B | [數位時代：台灣 REITs 現況與基金架構 REITs](https://www.bnext.com.tw/article/80476/reits-and-wealth-management-center-of-asia) | 台灣 REITs 檔數與規模落後，近半數標的為辦公大樓 | 不動產投資信託（REITs） |
+| B | [旺得富：金管會提醒 P2P 平台非金融特許事業](https://wantrich.chinatimes.com/news/20251224900192-420501) | P2P 平台並非金管會核准之金融特許事業 | P2P 網路借貸 |
+| B | [聯合新聞網：網路借貸平台公會通過自律規範](https://udn.com/news/story/7239/9456091) | 公會 2025/4 成立，8 家業者加入；不得承諾保本保息 | P2P 網路借貸 |
+| B | [Money101：P2P 借貸風險](https://www.money101.com.tw/blog/p2p-%E5%80%9F%E8%B2%B8-p2p%E5%80%9F%E8%B2%B8-%E8%B2%B8%E6%AC%BE-%E9%A2%A8%E9%9A%AA-%E6%AF%94%E8%BC%83) | im.B 事件違法吸金近 25 億元 | P2P 網路借貸 |
+| B | [Smart智富：退休金 4% 法則](https://smart.businessweekly.com.tw/Event/2024/emilytalksmoney/) | 退休準備金 = 退休後每年生活費 ÷ 4% | 資產提領（4% 法則） |
+| B | [公視：內政部 2026 上半年租金統計](https://news.pts.org.tw/article/822407) | 全國租金總價中位數約 8,600 元 | 競品研究 |
+| B | [信義房屋：各縣市平面車位均價與月租](https://www.sinyi.com.tw/expertise/corporate-views/63) | 台北月租均價 2,979 元；2025 新竹縣市平面車位均價 159 萬（另見人間福報整理表） | 車位出租 |
+| B | [人間福報：實價平面車位平均價格表](https://www.peoplenews.tw/?p=14573) | 新竹縣市 2015 年 105.6 萬 → 2025 年 159 萬 | 車位出租 |
+| B | [聯合新聞網：發展觀光條例修正 非法旅宿最高 200 萬](https://udn.com/news/story/7326/8916806) | 114/4/2 修正 | 短租旅宿（合法旅館／民宿） |
+| B | [內政部：鼓勵屋主加入社宅包租代管（3 稅減免、3 費補助、3 年服務）](https://n.yam.com/Article/20241222512342) | 106~113 年 8 萬戶目標提前達標 | 社宅包租代管（房東端） |
+| B | [優分析：115 年度太陽光電費率維持 114 年第二期水準](https://uanalyze.com.tw/articles/4361140386) | 並新增 10 年以上案場汰舊換新機制 | 屋頂太陽光電（自建售電） |
+| B | [鉅亨網：114 年度躉購費率，屋頂型 1~10 瓩維持 5.7055 元](https://news.cnyes.com/news/id/5808153) | 114 年第一期屋頂型 1 瓩以上不及 10 瓩 5.7055 元/度 | 屋頂太陽光電（自建售電） |
+| B | [遠見：迷你倉如何在都會擠出高坪效](https://city.gvm.com.tw/article/72731) | 業者先租下大空間再切櫃出租，旗艦店滿租率九成以上 | 迷你倉（自助倉儲） |
+| B | [INSIDE：YPP 2027/2/1 起新頻道門檻 8,000 小時](https://www.inside.com.tw/article/42709-youtube-partner-program-feb-2027-8000-watch-hours-20m-shorts-views-accept-terms-jan-31) | 新頻道 1,000 訂閱 + 365 天 8,000 小時或 90 天 2,000 萬 Shorts 觀看 | YouTube 頻道廣告分潤 |
+| B | [天下雜誌：市場先生靠網站廣告收益財務自由](https://www.cw.com.tw/article/5118119) | 2016 年起廣告與聯盟行銷收入約與薪水相當，2017 年後超過薪水 | 部落格廣告與聯盟行銷 |
+| B | [天下雜誌：市場先生讀書會 8.6 萬人、月自然流量約 64 萬（ahrefs 估）](https://www.cw.com.tw/article/5118119) | 流量為第三方工具估計值 | 競品研究 |
+| B | [經理人：柴鼠兄弟 3 年 67 萬訂閱](https://www.managertoday.com.tw/articles/view/62506) | FIRE 實踐者 YouTube 頻道 | 競品研究 |
+| B | [財經M平方創辦介紹（數位時代）](https://www.bnext.com.tw/article/44700/return-investment-power-to-everyone-macromicro-provide-market-insight-instant-imformation) | 2015 年成立，數據導向 | 競品研究 |
+| C | [uptogo：股票出借費率、手續費與稅務](https://uptogo.com.tw/?p=1775109) | 年費率 0.01%~16%；券商手續費 20%~30%；單筆 20,001 元以上預扣 10%；屬租賃所得、不扣補充保費 | 股票出借（借券） |
+| C | [商傳媒：2026 REITs 市場分析](https://today.line.me/tw/v3/article/qoKeqq9) | 2026 年中 REITs 平均股息殖利率約 4%（美國市場） | 不動產投資信託（REITs） |
+| C | [工商時報：300 萬車位月租 7,000 元回本 42 年](https://www.ctee.com.tw/news/20251115700013-430601) | 專家個人試算 | 車位出租 |
+| C | [今周刊：包租代管啟動資金約 30 萬元（業者說法）](https://www.businesstoday.com.tw/article/category/192008/post/202507150034/) | 業者／講師自述，不代表一般結果；同頁列出 2026/08/03 包租代管業者資金缺口事件標題 | 套房分租（自有公寓隔間）、包租代管（二房東） |
+| C | [uptogo：自助洗衣店成本與回本](https://uptogo.com.tw/?p=34596) | 設備 200~320 萬、裝潢 60~100 萬、實際月營收約 6~8 萬、300 萬回本約 4~5 年 | 自助洗衣店 |
+| C | [方格子：自動販賣機成本與選址](https://vocus.cc/article/6898a22dfd89780001b87841) | 基礎型飲料機 5~10 萬、智慧型 15~30 萬；租賃 3,000~8,000 元/月 | 自動販賣機 |
+| C | [Wikipedia：Mr. Money Mustache](https://en.wikipedia.org/wiki/Mr._Money_Mustache) | 2017 年營收約 40 萬美元 | 競品研究 |
+| C | [Portfolio Visualizer 價格（第三方整理）](https://nexusfi.com/d/platforms/portfolio-visualizer) | Basic 360 美元/年 | 競品研究 |
+| C | [今周刊（廣編）：一方生活 包租代管課程](https://www.businesstoday.com.tw/article/category/192008/post/202512010028/) | 廣編稿，人數與成效為業者自述 | 競品研究 |

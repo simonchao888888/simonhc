@@ -1,0 +1,395 @@
+{
+ "_說明": "每週 3 篇；狀態流程：待審核 → 已審核 → 已排程 → 已發布。未審核不得發布。",
+ "items": [
+  {
+   "id": "twd-deposit",
+   "name": "台幣定存",
+   "plannedDate": "2026-12-13",
+   "channels": [
+    "網站",
+    "FB",
+    "LINE",
+    "短影音30",
+    "短影音60"
+   ],
+   "status": "待審核"
+  },
+  {
+   "id": "digital-savings",
+   "name": "數位帳戶高利活儲",
+   "plannedDate": "2026-12-15",
+   "channels": [
+    "網站",
+    "FB",
+    "LINE",
+    "短影音30",
+    "短影音60"
+   ],
+   "status": "待審核"
+  },
+  {
+   "id": "usd-deposit",
+   "name": "美元定存",
+   "plannedDate": "2026-12-17",
+   "channels": [
+    "網站",
+    "FB",
+    "LINE",
+    "短影音30",
+    "短影音60"
+   ],
+   "status": "待審核"
+  },
+  {
+   "id": "high-dividend-etf",
+   "name": "高股息 ETF",
+   "plannedDate": "2026-12-20",
+   "channels": [
+    "網站",
+    "FB",
+    "LINE",
+    "短影音30",
+    "短影音60"
+   ],
+   "status": "待審核"
+  },
+  {
+   "id": "ig-bond-etf",
+   "name": "投資等級債 ETF",
+   "plannedDate": "2026-12-22",
+   "channels": [
+    "網站",
+    "FB",
+    "LINE",
+    "短影音30",
+    "短影音60"
+   ],
+   "status": "待審核"
+  },
+  {
+   "id": "stock-lending",
+   "name": "股票出借（借券）",
+   "plannedDate": "2026-12-24",
+   "channels": [
+    "網站",
+    "FB",
+    "LINE",
+    "短影音30",
+    "短影音60"
+   ],
+   "status": "待審核"
+  },
+  {
+   "id": "reits",
+   "name": "不動產投資信託（REITs）",
+   "plannedDate": "2026-12-27",
+   "channels": [
+    "網站",
+    "FB",
+    "LINE",
+    "短影音30",
+    "短影音60"
+   ],
+   "status": "待審核"
+  },
+  {
+   "id": "p2p-lending",
+   "name": "P2P 網路借貸",
+   "plannedDate": "2026-12-29",
+   "channels": [
+    "網站",
+    "FB",
+    "LINE",
+    "短影音30",
+    "短影音60"
+   ],
+   "status": "待審核"
+  },
+  {
+   "id": "withdraw-4pct",
+   "name": "資產提領（4% 法則）",
+   "plannedDate": "2026-12-31",
+   "channels": [
+    "網站",
+    "FB",
+    "LINE",
+    "短影音30",
+    "短影音60"
+   ],
+   "status": "待審核"
+  },
+  {
+   "id": "whole-unit-rental",
+   "name": "整層住宅出租（新竹）",
+   "plannedDate": "2027-01-03",
+   "channels": [
+    "網站",
+    "FB",
+    "LINE",
+    "短影音30",
+    "短影音60"
+   ],
+   "status": "待審核"
+  },
+  {
+   "id": "suite-subletting",
+   "name": "套房分租（自有公寓隔間）",
+   "plannedDate": "2027-01-05",
+   "channels": [
+    "網站",
+    "FB",
+    "LINE",
+    "短影音30",
+    "短影音60"
+   ],
+   "status": "待審核"
+  },
+  {
+   "id": "sublease-master",
+   "name": "包租代管（二房東）",
+   "plannedDate": "2027-01-07",
+   "channels": [
+    "網站",
+    "FB",
+    "LINE",
+    "短影音30",
+    "短影音60"
+   ],
+   "status": "待審核"
+  },
+  {
+   "id": "social-housing-lease",
+   "name": "社宅包租代管（房東端）",
+   "plannedDate": "2027-01-10",
+   "channels": [
+    "網站",
+    "FB",
+    "LINE",
+    "短影音30",
+    "短影音60"
+   ],
+   "status": "待審核"
+  },
+  {
+   "id": "public-interest-landlord",
+   "name": "公益出租人",
+   "plannedDate": "2027-01-12",
+   "channels": [
+    "網站",
+    "FB",
+    "LINE",
+    "短影音30",
+    "短影音60"
+   ],
+   "status": "待審核"
+  },
+  {
+   "id": "parking-space",
+   "name": "車位出租",
+   "plannedDate": "2027-01-14",
+   "channels": [
+    "網站",
+    "FB",
+    "LINE",
+    "短影音30",
+    "短影音60"
+   ],
+   "status": "待審核"
+  },
+  {
+   "id": "shop-rental",
+   "name": "店面出租",
+   "plannedDate": "2027-01-17",
+   "channels": [
+    "網站",
+    "FB",
+    "LINE",
+    "短影音30",
+    "短影音60"
+   ],
+   "status": "待審核"
+  },
+  {
+   "id": "short-term-rental",
+   "name": "短租旅宿（合法旅館／民宿）",
+   "plannedDate": "2027-01-19",
+   "channels": [
+    "網站",
+    "FB",
+    "LINE",
+    "短影音30",
+    "短影音60"
+   ],
+   "status": "待審核"
+  },
+  {
+   "id": "land-lease",
+   "name": "土地出租",
+   "plannedDate": "2027-01-21",
+   "channels": [
+    "網站",
+    "FB",
+    "LINE",
+    "短影音30",
+    "短影音60"
+   ],
+   "status": "待審核"
+  },
+  {
+   "id": "rooftop-solar",
+   "name": "屋頂太陽光電（自建售電）",
+   "plannedDate": "2027-01-24",
+   "channels": [
+    "網站",
+    "FB",
+    "LINE",
+    "短影音30",
+    "短影音60"
+   ],
+   "status": "待審核"
+  },
+  {
+   "id": "telecom-tower",
+   "name": "屋頂基地台出租",
+   "plannedDate": "2027-01-26",
+   "channels": [
+    "網站",
+    "FB",
+    "LINE",
+    "短影音30",
+    "短影音60"
+   ],
+   "status": "待審核"
+  },
+  {
+   "id": "mini-storage",
+   "name": "迷你倉（自助倉儲）",
+   "plannedDate": "2027-01-28",
+   "channels": [
+    "網站",
+    "FB",
+    "LINE",
+    "短影音30",
+    "短影音60"
+   ],
+   "status": "待審核"
+  },
+  {
+   "id": "self-laundry",
+   "name": "自助洗衣店",
+   "plannedDate": "2027-01-31",
+   "channels": [
+    "網站",
+    "FB",
+    "LINE",
+    "短影音30",
+    "短影音60"
+   ],
+   "status": "待審核"
+  },
+  {
+   "id": "vending-machine",
+   "name": "自動販賣機",
+   "plannedDate": "2027-02-02",
+   "channels": [
+    "網站",
+    "FB",
+    "LINE",
+    "短影音30",
+    "短影音60"
+   ],
+   "status": "待審核"
+  },
+  {
+   "id": "claw-machine",
+   "name": "選物販賣機（夾娃娃機台）",
+   "plannedDate": "2027-02-04",
+   "channels": [
+    "網站",
+    "FB",
+    "LINE",
+    "短影音30",
+    "短影音60"
+   ],
+   "status": "待審核"
+  },
+  {
+   "id": "ev-charging",
+   "name": "電動車充電站（場域端）",
+   "plannedDate": "2027-02-07",
+   "channels": [
+    "網站",
+    "FB",
+    "LINE",
+    "短影音30",
+    "短影音60"
+   ],
+   "status": "待審核"
+  },
+  {
+   "id": "youtube-channel",
+   "name": "YouTube 頻道廣告分潤",
+   "plannedDate": "2027-02-09",
+   "channels": [
+    "網站",
+    "FB",
+    "LINE",
+    "短影音30",
+    "短影音60"
+   ],
+   "status": "待審核"
+  },
+  {
+   "id": "online-course",
+   "name": "線上課程",
+   "plannedDate": "2027-02-11",
+   "channels": [
+    "網站",
+    "FB",
+    "LINE",
+    "短影音30",
+    "短影音60"
+   ],
+   "status": "待審核"
+  },
+  {
+   "id": "blog-affiliate",
+   "name": "部落格廣告與聯盟行銷",
+   "plannedDate": "2027-02-14",
+   "channels": [
+    "網站",
+    "FB",
+    "LINE",
+    "短影音30",
+    "短影音60"
+   ],
+   "status": "待審核"
+  },
+  {
+   "id": "digital-products",
+   "name": "電子書與數位模板",
+   "plannedDate": "2027-02-16",
+   "channels": [
+    "網站",
+    "FB",
+    "LINE",
+    "短影音30",
+    "短影音60"
+   ],
+   "status": "待審核"
+  },
+  {
+   "id": "stock-photo",
+   "name": "圖庫攝影與素材授權",
+   "plannedDate": "2027-02-18",
+   "channels": [
+    "網站",
+    "FB",
+    "LINE",
+    "短影音30",
+    "短影音60"
+   ],
+   "status": "待審核"
+  }
+ ]
+}
