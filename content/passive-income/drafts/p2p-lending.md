@@ -60,3 +60,4 @@ P2P 網路借貸，到底能不能當被動收入？
 - 旺得富：金管會提醒 P2P 平台非金融特許事業：https://wantrich.chinatimes.com/news/20251224900192-420501
 - 聯合新聞網：網路借貸平台公會通過自律規範：https://udn.com/news/story/7239/9456091
 - Money101：P2P 借貸風險：https://www.money101.com.tw/blog/p2p-%E5%80%9F%E8%B2%B8-p2p%E5%80%9F%E8%B2%B8-%E8%B2%B8%E6%AC%BE-%E9%A2%A8%E9%9A%AA-%E6%AF%94%E8%BC%83
+- roo.cash：LnB 信用市集介紹：https://roo.cash/blog/?p=125753

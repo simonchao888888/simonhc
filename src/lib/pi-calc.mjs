@@ -1,6 +1,6 @@
 // Simon 被動收入研究所：確定性計算公式（網站頁面、圖表、試算器與測試共用）
 // 規則版本 v0.1（2026-12-07）。所有情境皆為「不含貸款」的全額自有資金試算，避免不同槓桿混合比較。
-export const MODEL_VERSION = 'v0.1';
+export const MODEL_VERSION = 'v0.2';
 export const DEFAULT_MARGINAL = 0.12; // 預設綜所稅邊際稅率 12%（試算器可調）
 export const NHI_RATE = 0.0211;
 export const DIV_CREDIT_RATE = 0.085, DIV_CREDIT_CAP = 80000;
@@ -45,6 +45,9 @@ export function metrics(entry, opts = {}) {
   const nhi = sc.nhi ? sc.gross * NHI_RATE : 0;
   const netAfter = tax == null ? null : netPre - tax - nhi;
   const yieldPre = sc.capital > 0 ? netPre / sc.capital : null;
+  // 本金會隨時間耗盡的資產（設備、裝修），若成本中未提列折舊，收益率需扣掉「本金回收」才不會高估
+  const depr = !sc.principalRetained && !sc.depreciationIncluded && sc.years && sc.capital > 0 ? sc.capital / sc.years : 0;
+  const yieldEcon = sc.capital > 0 ? (netPre - depr) / sc.capital : null;
   const cse = sc.capital > 0 && !sc.nonCapital ? (netPre / sc.capital) * 1e6 : null;
   const basisNet = netAfter ?? netPre;
   const payback = sc.principalRetained ? null : basisNet > 0 ? sc.capital / basisNet : Infinity;
@@ -57,12 +60,12 @@ export function metrics(entry, opts = {}) {
   const drop = entry.stress?.drop ?? 0.3;
   const stressedNet = sc.gross * (1 - drop) - ct.fixed - ct.variable * (1 - drop);
   const csi = netPre > 0 ? clamp(stressedNet / netPre, 0, 1) * 100 : 0;
-  Object.assign(out, { ...ct, netPre, tax, nhi, netAfter, yieldPre, cse, payback, breakevenGross, troiMature, troiLife, stressedNet, csi, drop, years: N });
+  Object.assign(out, { ...ct, depr, yieldEcon, netPre, tax, nhi, netAfter, yieldPre, cse, payback, breakevenGross, troiMature, troiLife, stressedNet, csi, drop, years: N });
   // SPI：只在收益錨定於可查證數據、且為資本驅動時計算，避免虛假精確
   if (!sc.anchored) { out.spi = null; out.spiReason = '收益情境含關鍵假設、尚無市場數據錨定'; return out; }
   if (sc.nonCapital) { out.spi = null; out.spiReason = '非資本驅動型，收益率不具比較意義'; return out; }
   const parts = {
-    yield: clamp((yieldPre ?? 0) / YIELD_FULL, 0, 1) * 100,
+    yield: clamp((yieldEcon ?? 0) / YIELD_FULL, 0, 1) * 100,
     passivity: entry.passivity * 20,
     safety: (6 - entry.principalRisk) * 20,
     csi,
@@ -95,7 +98,7 @@ export function rankKey(e, mt, priority) {
     case 'safety': return -e.principalRisk * 10 + e.liquidity;
     case 'passive': return e.passivity * 10 - e.monthlyHours / 10;
     case 'liquidity': return e.liquidity * 10 - e.principalRisk;
-    case 'cashflow': return mt.yieldPre ?? -1;
+    case 'cashflow': return mt.yieldEcon ?? -1;
     default: return mt.spi ?? -1;
   }
 }

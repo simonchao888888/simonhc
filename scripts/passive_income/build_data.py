@@ -10,9 +10,10 @@ from sources import SOURCES
 from entries_a import FIN
 from entries_b import RE
 from entries_c import BIZ, DIG
+import updates_20261208
 
 OUT = os.path.join(HERE, '..', '..', 'src', 'data', 'passive_income')
-VERIFIED = '2026-12-07'
+VERIFIED = '2026-12-07'  # 初次查證日；更新者另有 updated 欄位
 CATS = {'finance': '金融資產', 'realestate': '不動產', 'business': '實體事業', 'digital': '數位與知識'}
 
 PENDING = {
@@ -23,7 +24,7 @@ PENDING = {
 }
 
 def main():
-    entries = FIN + RE + BIZ + DIG
+    entries = updates_20261208.apply(FIN + RE + BIZ + DIG)
     ids = set()
     errs = []
     for e in entries:
@@ -42,7 +43,7 @@ def main():
             items = sum(v for _, v in sc['capitalItems'])
             if items != sc['capital']: errs.append(f"{e['id']}: 資本項目合計 {items} ≠ capital {sc['capital']}")
         e['catLabel'] = CATS[e['cat']]
-        e['verified'] = VERIFIED
+        e['verified'] = e.get('updated', VERIFIED)
         e['review'] = 'draft'  # draft＝研究初稿，待 Simon 審核；approved 才可對外發布
     if errs:
         print('\n'.join(errs)); sys.exit(1)

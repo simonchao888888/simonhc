@@ -1,6 +1,6 @@
 # 資料來源清單（data-sources.md）
 
-由 `scripts/passive_income/build_data.py` 的 sources.py 產生。等級：A＝政府／交易所／銀行牌告／平台官方；B＝主流媒體、業者公告；C＝二手內容、業者自述。查證日 2026-12-07。
+由 `scripts/passive_income/sources.py` 產生。等級：A＝政府／交易所／銀行牌告／平台官方／本站實價登錄計算；B＝主流媒體、業者公告；C＝二手內容、業者自述。初次查證 2026-12-07，更新 2026-12-08。
 
 | 等級 | 來源 | 重點 | 用於 |
 |---|---|---|---|
@@ -14,8 +14,8 @@
 | A | [新竹房產情報站：新竹租金行情與毛租金報酬率（內政部實價登錄租賃資料計算）](https://simonhc.com/rent/) | 新竹市整戶月租中位數 20,900、每坪 621 元、中古屋 35.2 萬/坪、毛報酬 2.1%；套房中位數 9,100；3 房 21,000（資料至 2026-10-20） | 整層住宅出租（新竹）、套房分租（自有公寓隔間）、包租代管（二房東）、公益出租人 |
 | A | [臺北市觀光傳播局：非法日租套房裁罰](https://www.tpedoit.gov.taipei/default.aspx) | 非法經營 10 萬~200 萬元並勒令歇業；非法刊登廣告 10 萬~150 萬元；114 年臺北裁處 352 次 | 短租旅宿（合法旅館／民宿） |
 | A | [臺北市 社會住宅包租代管第 4 期宣傳摺頁](https://www.udd.gov.taipei/assets/fqG3ogqi6Q2PE8hF8Znn1i/attachs/社會住宅包租代管第4期計畫宣傳摺頁(2023版).pdf) | 公證費補助、修繕費每年每屋最高 1 萬、包租案保險費最高 3,500 元；每月租金免稅最高 15,000 元、費用率 60% | 社宅包租代管（房東端） |
-| A | [台電：115 年度再生能源電能躉購費率及計算公式](https://branch.taipower.com.tw/files/file_pool/1/0Q135380953829401912/%285%29115%E5%B9%B4%E5%86%8D%E7%94%9F%E8%83%BD%E6%BA%90%E8%BA%89%E8%B3%BC%E8%B2%BB%E7%8E%87%E8%A8%88%E7%AE%97%E5%85%AC%E5%BC%8F.pdf) | 115 年度費率公告 | 屋頂太陽光電（自建售電） |
-| A | [臺中市 114 年獎勵屋頂設置太陽光電實施計畫](https://www.economic.taichung.gov.tw/media/1294999/114年獎勵屋頂設置太陽光電發電設備實施計畫.pdf) | 每瓩獎勵 3,000 元、每幢上限 30 萬（新竹縣市是否辦理待查證） | 屋頂太陽光電（自建售電） |
+| A | [台電：115 年度再生能源電能躉購費率及計算公式](https://branch.taipower.com.tw/files/file_pool/1/0Q135380953829401912/%285%29115%E5%B9%B4%E5%86%8D%E7%94%9F%E8%83%BD%E6%BA%90%E8%BA%89%E8%B3%BC%E8%B2%BB%E7%8E%87%E8%A8%88%E7%AE%97%E5%85%AC%E5%BC%8F.pdf) | 115 年度費率公告 | 競品研究 |
+| A | [臺中市 114 年獎勵屋頂設置太陽光電實施計畫](https://www.economic.taichung.gov.tw/media/1294999/114年獎勵屋頂設置太陽光電發電設備實施計畫.pdf) | 每瓩獎勵 3,000 元、每幢上限 30 萬（新竹縣市是否辦理待查證） | 競品研究 |
 | A | [臺中市市有房地提供設置基地臺租金計收基準表](https://www.finance.taichung.gov.tw/media/453801/附表-臺中市市有房地提供設置基地臺租金計收基準表.pdf) | 屋頂 15 平方公尺以下每月 4.5 萬元（公有房地基準，非民間行情） | 屋頂基地台出租 |
 | A | [司法院判決：公寓大廈樓頂設置基地台須頂層區分所有權人同意](https://judgment.judicial.gov.tw/FILES/TPHV/114%2c%e4%b8%8a%2c741%2c20260603%2c1.pdf) | 引電信法第 33 條、公寓大廈管理條例第 33 條 | 屋頂基地台出租 |
 | A | [司法院判決：經濟部選物販賣機認定標準](https://judgment.judicial.gov.tw/FILES/TYDM/114,桃簡,311,20250220,1.pdf) | 保證取物金額原則不超過 790 元、商品價值不少於保證取物金額 70%、不得改裝為射倖性玩法 | 選物販賣機（夾娃娃機台） |
@@ -29,6 +29,9 @@
 | A | [Smart Passive Income（Pat Flynn）會員方案](https://www.smartpassiveincome.com/?p=9101) | All-Access $660/年、SPI Pro $999/年 | 競品研究 |
 | A | [Money101 服務條款（商業模式）](https://www.money101.com.tw/pages/money101服務條款) | 對使用者免費，向合作金融機構收取導流費用 | 競品研究 |
 | A | [玩股網 退休存股計畫課程](https://www.wantgoo.com/laojiao/project/29) | 永久 4,800 元 | 競品研究 |
+| A | [新竹房產情報站：實價登錄原始檔計算（店面、車位、租賃住宅服務）](https://simonhc.com/rent/) | 內政部實價登錄新竹市＋新竹縣原始檔（raw-lvr 分支），租賃 2025-10~2026-10、買賣 2025-10~2026-10；中位數，排除特殊關係 | 包租代管（二房東）、社宅包租代管（房東端）、車位出租、店面出租、選物販賣機（夾娃娃機台） |
+| A | [新竹市稅務局：太陽光電設施符合條件免課房屋稅](https://www.etax.nat.gov.tw/etwmain/announcement/news/JMqlaJ0) | 僅支柱支撐、無頂蓋門窗牆壁者不課房屋稅 | 屋頂太陽光電（自建售電） |
+| A | [蝦皮分潤計畫說明](https://shopee.tw/blog/affiliate-shopee/) | 社群好友 300 位以上、審核通過可加入；完成取貨後分潤 | 部落格廣告與聯盟行銷 |
 | B | [Money101：大額定存與臺銀牌告（掛牌 2026/09/19）](https://www.money101.com.tw/blog/%E9%8C%A2%E5%AF%B6%E5%AF%B6-%E8%87%AA%E5%8B%95%E5%AE%9A%E5%AD%98-%E5%AD%98%E9%8C%A2-%E4%B8%AD%E4%BF%A1) | 臺銀一年期定存一般額度固定 1.70%、500 萬以上 0.77% | 台幣定存 |
 | B | [Money101：台幣定存與數位帳戶利率比較](https://www.money101.com.tw/blog/台幣-定存-定儲-利率) | Richart 新戶 30 萬內 3.5%、舊戶 100 萬內 1.8%（需符合條件，2026/07/02~2027/04/01） | 數位帳戶高利活儲 |
 | B | [台北富邦銀行 2026 年 11 月外幣優利定存](https://www.fubon.com/banking/event/deposit/foreign-currency-time-deposit/index.html) | 美元新資金最高年息 5.20%，限活動期間與條件 | 美元定存 |
@@ -51,13 +54,26 @@
 | B | [聯合新聞網：發展觀光條例修正 非法旅宿最高 200 萬](https://udn.com/news/story/7326/8916806) | 114/4/2 修正 | 短租旅宿（合法旅館／民宿） |
 | B | [內政部：鼓勵屋主加入社宅包租代管（3 稅減免、3 費補助、3 年服務）](https://n.yam.com/Article/20241222512342) | 106~113 年 8 萬戶目標提前達標 | 社宅包租代管（房東端） |
 | B | [優分析：115 年度太陽光電費率維持 114 年第二期水準](https://uanalyze.com.tw/articles/4361140386) | 並新增 10 年以上案場汰舊換新機制 | 屋頂太陽光電（自建售電） |
-| B | [鉅亨網：114 年度躉購費率，屋頂型 1~10 瓩維持 5.7055 元](https://news.cnyes.com/news/id/5808153) | 114 年第一期屋頂型 1 瓩以上不及 10 瓩 5.7055 元/度 | 屋頂太陽光電（自建售電） |
+| B | [鉅亨網：114 年度躉購費率，屋頂型 1~10 瓩維持 5.7055 元](https://news.cnyes.com/news/id/5808153) | 114 年第一期屋頂型 1 瓩以上不及 10 瓩 5.7055 元/度 | 競品研究 |
 | B | [遠見：迷你倉如何在都會擠出高坪效](https://city.gvm.com.tw/article/72731) | 業者先租下大空間再切櫃出租，旗艦店滿租率九成以上 | 迷你倉（自助倉儲） |
 | B | [INSIDE：YPP 2027/2/1 起新頻道門檻 8,000 小時](https://www.inside.com.tw/article/42709-youtube-partner-program-feb-2027-8000-watch-hours-20m-shorts-views-accept-terms-jan-31) | 新頻道 1,000 訂閱 + 365 天 8,000 小時或 90 天 2,000 萬 Shorts 觀看 | YouTube 頻道廣告分潤 |
 | B | [天下雜誌：市場先生靠網站廣告收益財務自由](https://www.cw.com.tw/article/5118119) | 2016 年起廣告與聯盟行銷收入約與薪水相當，2017 年後超過薪水 | 部落格廣告與聯盟行銷 |
 | B | [天下雜誌：市場先生讀書會 8.6 萬人、月自然流量約 64 萬（ahrefs 估）](https://www.cw.com.tw/article/5118119) | 流量為第三方工具估計值 | 競品研究 |
 | B | [經理人：柴鼠兄弟 3 年 67 萬訂閱](https://www.managertoday.com.tw/articles/view/62506) | FIRE 實踐者 YouTube 頻道 | 競品研究 |
 | B | [財經M平方創辦介紹（數位時代）](https://www.bnext.com.tw/article/44700/return-investment-power-to-everyone-macromicro-provide-market-insight-instant-imformation) | 2015 年成立，數據導向 | 競品研究 |
+| B | [優分析：00878 2026 Q4 配息 1.25 元創新高、全年 3.34 元](https://uanalyze.com.tw/articles/2802158245) | 以 11/2 收盤 34.8 元計單次 3.59%；2025 全年 1.77 元 | 高股息 ETF |
+| B | [優分析：0056 2026 Q4 配 1.72 元，全年 4.936 元](https://uanalyze.com.tw/articles/4016056297) | 以 10/1 收盤 56.85 元計全年約 8.68%；單季×4 為 12.1% | 高股息 ETF |
+| B | [旺得富：00878 Q4 除息，受益人逾 177 萬](https://wantrich.chinatimes.com/news/20261117900210-420101) | 除息日盤中貼息 | 高股息 ETF |
+| B | [中央社：央行 2026/9 利率連 10 凍、CPI 預估 2.03%](https://cna.com.tw/news/afe/202609170308.aspx) | 重貼現率 2%；2026 年 CPI 預測 2.03% | 台幣定存 |
+| B | [房感：2026 年度屋頂型太陽光電躉購費率（經濟部）](https://www.housefeel.com.tw/article/屋頂種電-太陽能屋頂出租-太陽能發電/) | 1~10 瓩第一、二期皆 5.6279 元/度 | 屋頂太陽光電（自建售電） |
+| B | [公視獨立特派員：屋頂光電新制與建置成本](https://news.pts.org.tw/article/820968) | 系統建置成本每瓩約 6 萬至 8 萬元 | 屋頂太陽光電（自建售電） |
+| B | [NOWnews：115 年家戶屋頂光電補助雙軌制](https://www.nownews.com/news/6842850) | 一般 3,000 元/瓩上限 30 萬；自發自用 20,000 元/瓩上限 200 萬；新竹縣 115 年受理至 11/15 | 屋頂太陽光電（自建售電） |
+| B | [經濟日報：屋頂光電維護成本](https://money.udn.com/money/amp/story/5621/9654102) | 專業清洗約每平方公尺 150~300 元，建議每半年至每季一次 | 屋頂太陽光電（自建售電） |
+| B | [Goodinfo：01002T 土銀國泰R1 股利政策](https://goodinfo.tw/tw/StockDividendPolicy.asp?STOCK_ID=01002T) | 2006~2026 平均現金股利 0.42 元、歷年平均殖利率 2.92%；股價約 12.5 元、日成交數十張 | 不動產投資信託（REITs） |
+| B | [TVBS：夾娃娃機泡沫化（2018）](https://news.tvbs.com.tw/life/948361) | 台主月營收腰斬；全台店數一年由 1,093 增至 4,395 家，新竹市成長 8.8 倍最多 | 選物販賣機（夾娃娃機台） |
+| B | [旺得富：星舟快充推出充電站加盟投資方案](https://wantrich.chinatimes.com/news/20260521900546-420101) | 全台純電小客車突破 13 萬輛；營運代管加盟模式 | 電動車充電站（場域端） |
+| B | [三立：台灣充電站「越蓋越賠」？](https://www.setn.com/ampnews/1905222) | 中小業者與停車場面臨設備折損、管理與長期虧損痛點 | 電動車充電站（場域端） |
+| B | [聯合報：蝦皮與 Meta 推 Instagram 聯盟行銷](https://udn.com/news/story/7240/9600530) | 全球逾 500 萬創作者連結 Facebook 帳號 | 部落格廣告與聯盟行銷 |
 | C | [uptogo：股票出借費率、手續費與稅務](https://uptogo.com.tw/?p=1775109) | 年費率 0.01%~16%；券商手續費 20%~30%；單筆 20,001 元以上預扣 10%；屬租賃所得、不扣補充保費 | 股票出借（借券） |
 | C | [商傳媒：2026 REITs 市場分析](https://today.line.me/tw/v3/article/qoKeqq9) | 2026 年中 REITs 平均股息殖利率約 4%（美國市場） | 不動產投資信託（REITs） |
 | C | [工商時報：300 萬車位月租 7,000 元回本 42 年](https://www.ctee.com.tw/news/20251115700013-430601) | 專家個人試算 | 車位出租 |
@@ -67,3 +83,10 @@
 | C | [Wikipedia：Mr. Money Mustache](https://en.wikipedia.org/wiki/Mr._Money_Mustache) | 2017 年營收約 40 萬美元 | 競品研究 |
 | C | [Portfolio Visualizer 價格（第三方整理）](https://nexusfi.com/d/platforms/portfolio-visualizer) | Basic 360 美元/年 | 競品研究 |
 | C | [今周刊（廣編）：一方生活 包租代管課程](https://www.businesstoday.com.tw/article/category/192008/post/202512010028/) | 廣編稿，人數與成效為業者自述 | 競品研究 |
+| C | [PRO360：太陽能回本與屋頂出租回饋](https://www.pro360.com.tw/price/solar_system) | 10 瓩年發電約 10,000 度（台北）；綠能屋頂出租回饋售電所得約 10% | 屋頂太陽光電（自建售電） |
+| C | [uptogo：台灣 YouTube RPM 區間](https://uptogo.com.tw/財經/yt-10萬點閱率多少錢？/) | 台灣大眾娛樂約 1~2 美元、Shorts 0.5~1 美元、高單價知識型可達 4.91 美元 | YouTube 頻道廣告分潤 |
+| C | [NOWnews：夾娃娃機場主與台主獲利模式](https://www.nownews.com/news/2634404) | 機台 2.5~3 萬、台位月租 4,800~5,500 元（2017 年網友說法） | 選物販賣機（夾娃娃機台） |
+| C | [夾娃娃機店產業整理（引 Taipei Times、AFP 2018）](https://maruamru777.substack.com/p/daa) | 約 30 台設店成本不到 100 萬；台位月租 3,000~10,000 元；經濟部 2024 自助選物販賣事業管理規範定義場主台主 | 選物販賣機（夾娃娃機台） |
+| C | [591：台中迷你倉月租刊登（範例）](https://rent.591.com.tw/21577250) | 寬1×高1.5×深1.5 米 2,000 元/月；寬1×高1.5×深1 米 1,400 元/月 | 迷你倉（自助倉儲） |
+| C | [收多易迷你倉 LINE 官方頁](https://page.line.me/storeasy) | 2011 年成立，台灣逾 50 個據點 | 迷你倉（自助倉儲） |
+| C | [roo.cash：LnB 信用市集介紹](https://roo.cash/blog/?p=125753) | 註冊用戶近十萬、累計申貸逾百億 | P2P 網路借貸 |

@@ -22,6 +22,7 @@ const grades = ['A', 'B', 'C'].map((g) => [g, sources.filter((s) => s.grade === 
   <h2 id="formulas">指標公式（模型 {modelVersion}）</h2>
   <div class="pi-tw"><table class="t"><thead><tr><th>指標</th><th>公式</th><th>說明</th></tr></thead><tbody>
     <tr><th>稅前淨現金流</th><td>毛收入 − Σ固定成本 − Σ變動成本</td><td>成本含設備汰換準備金</td></tr>
+    <tr><th>經濟淨收益率</th><td>（稅前淨現金流 − 本金回收）÷ 本金</td><td>本金回收 ＝ 本金 ÷ 年限，只用在會耗損、且成本未提列折舊的資產（如光電設備）；SPI 收益分項使用此值</td></tr>
     <tr><th>CSE</th><td>稅前淨現金流 ÷ 本金 × 1,000,000</td><td>每 100 萬元資本的年淨現金流；非資本驅動型（課程等）不計</td></tr>
     <tr><th>TROI 成熟期</th><td>稅前淨現金流 ÷（每月時間 × 12）</td><td>每小時淨現金流</td></tr>
     <tr><th>TROI 全生命週期</th><td>稅前淨現金流 × N ÷（建置時間 ＋ 每月時間 × 12 × N）</td><td>N＝情境年數（多數 10 年）</td></tr>
@@ -34,7 +35,7 @@ const grades = ['A', 'B', 'C'].map((g) => [g, sources.filter((s) => s.grade === 
   <h3>SPI 綜合被動收入品質指數</h3>
   <p>SPI ＝ Σ 權重 × 分項分數（0~100）。分項：</p>
   <div class="pi-tw"><table class="t"><thead><tr><th>分項</th><th class="n">權重</th><th>分數計算</th></tr></thead><tbody>
-    <tr><td>淨收益率</td><td class="n">{SPI_WEIGHTS.yield * 100}%</td><td>clamp(稅前淨收益率 ÷ {YIELD_FULL * 100}%, 0, 1) × 100</td></tr>
+    <tr><td>淨收益率</td><td class="n">{SPI_WEIGHTS.yield * 100}%</td><td>clamp(經濟淨收益率 ÷ {YIELD_FULL * 100}%, 0, 1) × 100</td></tr>
     <tr><td>被動程度</td><td class="n">{SPI_WEIGHTS.passivity * 100}%</td><td>被動程度（1~5）× 20</td></tr>
     <tr><td>本金安全</td><td class="n">{SPI_WEIGHTS.safety * 100}%</td><td>（6 − 本金風險）× 20</td></tr>
     <tr><td>現金流存續</td><td class="n">{SPI_WEIGHTS.csi * 100}%</td><td>CSI</td></tr>
@@ -97,5 +98,5 @@ const grades = ['A', 'B', 'C'].map((g) => [g, sources.filter((s) => s.grade === 
   <p class="muted">驗證程度：L1 口述、L2 提供部分單據、L3 提供完整報稅或帳務資料。目前收錄 0 筆。</p>
 
   <h2>版本紀錄</h2>
-  <ul class="dots"><li>v0.1（2026-12-07）：第一版公式；30 種研究初稿；SPI 權重 收益 20／被動 20／安全 25／CSI 15／流動 10／RCI 10；高本金風險等級上限 B。</li></ul>
+  <ul class="dots"><li>v0.2（2026-12-08）：新增「經濟淨收益率」，耗損型資產扣除本金回收後才計分（修正光電收益率高估）；新竹店面、車位、包租代管改用實價登錄原始檔；ETF、REITs、光電費率更新。</li><li>v0.1（2026-12-07）：第一版公式；30 種研究初稿；SPI 權重 收益 20／被動 20／安全 25／CSI 15／流動 10／RCI 10；高本金風險等級上限 B。</li></ul>
 </PiShell>

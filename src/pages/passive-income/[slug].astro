@@ -20,7 +20,7 @@ const related = entries.filter((x) => x.cat === e.cat && x.id !== e.id).slice(0,
 
     <div class="kpis">
       <div class="kpi"><div class="k">SPI 綜合品質</div>{m.spi != null ? <><div class="v">{m.spi.toFixed(0)} <small>{m.grade}</small></div><div class="s">{gradeLabel[m.grade]}{m.gradeCapped ? '（高本金風險，等級上限 B）' : ''}</div></> : <><div class="v">—</div><div class="s">{m.spiReason}</div></>}</div>
-      <div class="kpi"><div class="k">稅前淨收益率</div><div class="v">{m.yieldPre != null ? fmtPct(m.yieldPre) : '—'}</div><div class="s">{sc ? `情境本金 ${fmtMoney(sc.capital)}` : '待查證'}</div></div>
+      <div class="kpi"><div class="k">稅前淨收益率</div><div class="v">{m.yieldEcon != null ? fmtPct(m.yieldEcon) : '—'}</div><div class="s">{sc ? (m.depr > 0 ? `已扣本金回收；現金收益率 ${fmtPct(m.yieldPre)}` : `情境本金 ${fmtMoney(sc.capital)}`) : '待查證'}</div></div>
       <div class="kpi"><div class="k">稅後淨現金流／年</div><div class="v">{m.netAfter != null ? fmtMoney(m.netAfter) : m.netPre != null ? fmtMoney(m.netPre) : '—'}</div><div class="s">{m.netAfter != null ? `邊際稅率 ${DEFAULT_MARGINAL * 100}% 試算` : m.netPre != null ? '稅前（稅制待查證）' : '待查證'}</div></div>
       <div class="kpi"><div class="k">本金回收期</div><div class="v">{sc ? (sc.principalRetained ? '—' : fmtYears(m.payback)) : '—'}</div><div class="s">{sc?.principalRetained ? '本金仍在，不適用' : '以稅後淨現金流計'}</div></div>
       <div class="kpi"><div class="k">CSE（每百萬）</div><div class="v">{m.cse != null ? fmtMoney(m.cse) : '—'}</div><div class="s">每 100 萬元一年稅前淨現金流</div></div>
@@ -75,6 +75,7 @@ const related = entries.filter((x) => x.cat === e.cat && x.id !== e.id).slice(0,
           <tr><td>所得稅（估）</td><td class="n">{m.tax == null ? '待查證' : (m.tax >= 0 ? '−' : '+') + fmtMoney(Math.abs(m.tax))}</td><td>邊際稅率 {DEFAULT_MARGINAL * 100}%，稅制模型「{sc.tax.model}」，詳見研究方法</td></tr>
           {m.nhi > 0 && <tr><td>補充保費（估）</td><td class="n">−{fmtMoney(m.nhi)}</td><td>毛收入 × 2.11%</td></tr>}
           <tr><td><b>稅後淨現金流</b></td><td class="n"><b>{m.netAfter != null ? fmtMoney(m.netAfter) : '待查證'}</b></td><td></td></tr>
+          {m.depr > 0 && <tr><td>本金回收（設備耗損）</td><td class="n">−{fmtMoney(m.depr)}</td><td>本金 ÷ {sc.years} 年；計算經濟淨收益率用，不是現金支出</td></tr>}
         </tbody></table></div>
         <h2>損益平衡分析</h2>
         <figure class="fig"><Fragment set:html={breakeven(sc, m)} /><figcaption>損益平衡年收入 ＝ 固定成本 ÷（1 − 變動成本率）＝ {m.breakevenGross != null ? fmtMoney(m.breakevenGross) : '—'}；目前情境毛收入 {fmtMoney(sc.gross)}。</figcaption></figure>
@@ -106,6 +107,8 @@ const related = entries.filter((x) => x.cat === e.cat && x.id !== e.id).slice(0,
     <h2>實際案例</h2>
     {e.cases?.length ? <div class="grid">{e.cases.map((c: any) => <div class="card"><span class="tag">{c.type}</span><h3>{c.title}</h3><p>{c.summary}</p><p class="muted">來源：<a href={srcById[c.src].url} target="_blank" rel="noopener">{srcById[c.src].title}</a></p></div>)}</div>
       : <p class="muted">尚無經查證的經營者訪談案例。本站使用<a href={BASE + 'methodology/#interview'}>標準訪談問卷</a>蒐集中，不虛構案例。</p>}
+
+    {e.changes?.length > 0 && <><h2>更新紀錄</h2><ul class="dots">{e.changes.map((c: any) => <li><b>{c.date}</b>：{c.note}</li>)}</ul></>}
 
     <h2>常見問題</h2>
     {e.faq.map(([q, a]: string[]) => <details class="card" style="margin:8px 0"><summary><b>{q}</b></summary><p>{a}</p></details>)}

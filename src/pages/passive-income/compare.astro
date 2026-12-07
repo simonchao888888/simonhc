@@ -29,7 +29,7 @@ const data = slim();
       ['類別', (d) => d.catLabel],
       ['SPI 綜合品質', (d) => (d.m.spi != null ? `<b>${d.m.spi.toFixed(0)}</b>（${d.m.grade}）` : `—<br><small>${d.m.spiReason}</small>`)],
       ['情境本金', (d) => (d.scenario ? fmtMoney(d.scenario.capital) : '—')],
-      ['稅前淨收益率', (d) => (d.m.yieldPre != null ? fmtPct(d.m.yieldPre) : '—')],
+      ['稅前淨收益率', (d) => (d.m.yieldEcon != null ? fmtPct(d.m.yieldEcon) : '—')],
       ['稅後淨現金流／年', (d) => (d.m.netAfter != null ? fmtMoney(d.m.netAfter) : d.m.netPre != null ? fmtMoney(d.m.netPre) + '（稅前）' : '—')],
       ['CSE 每百萬淨現金流', (d) => (d.m.cse != null ? fmtMoney(d.m.cse) : '—')],
       ['本金回收期', (d) => (!d.scenario ? '—' : d.scenario.principalRetained ? '本金仍在' : fmtYears(d.m.payback))],

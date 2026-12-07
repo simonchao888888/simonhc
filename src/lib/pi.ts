@@ -20,8 +20,8 @@ export const gradeLabel: Record<string, string> = { A: '資料充足・品質佳
 /** 給前端用的精簡資料（問卷、比較、試算器） */
 export const slim = () => entries.map((e) => {
   const m = metricsById[e.id];
-  return { id: e.id, name: e.name, cat: e.cat, catLabel: e.catLabel, summary: e.summary, minCapital: e.minCapital?.v ?? null, monthlyHours: e.monthlyHours, setupHours: e.setupHours,
+  return { id: e.id, name: e.name, updated: e.updated ?? null, cat: e.cat, catLabel: e.catLabel, summary: e.summary, minCapital: e.minCapital?.v ?? null, monthlyHours: e.monthlyHours, setupHours: e.setupHours,
     principalRisk: e.principalRisk, liquidity: e.liquidity, passivity: e.passivity, rciCapital: e.rciCapital, rciSystem: e.rciSystem, recessionRisk: e.recessionRisk, skill: e.skill,
     stress: e.stress, scenario: e.scenario, credibility: e.credibility,
-    m: { spi: m.spi ?? null, grade: m.grade ?? null, yieldPre: m.yieldPre ?? null, netPre: m.netPre ?? null, netAfter: m.netAfter ?? null, payback: m.payback ?? null, csi: m.csi ?? null, cse: m.cse ?? null, troiMature: m.troiMature ?? null, rci: m.rci.score, spiReason: m.spiReason ?? null } };
+    m: { spi: m.spi ?? null, grade: m.grade ?? null, yieldPre: m.yieldPre ?? null, yieldEcon: m.yieldEcon ?? null, netPre: m.netPre ?? null, netAfter: m.netAfter ?? null, payback: m.payback ?? null, csi: m.csi ?? null, cse: m.cse ?? null, troiMature: m.troiMature ?? null, rci: m.rci.score, spiReason: m.spiReason ?? null } };
 });

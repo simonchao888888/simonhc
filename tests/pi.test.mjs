@@ -12,7 +12,7 @@ const byId = Object.fromEntries(E.map((e) => [e.id, e]));
 // ---- 公式 ----
 ok('定存利息稅', () => { const m = metrics(byId['twd-deposit']); near(m.netPre, 17000); near(m.tax, 2040); near(m.netAfter, 14960); assert.equal(m.payback, null); });
 ok('股利合併計稅抵減', () => { near(taxOf({ gross: 100000, tax: { model: 'dividend' } }, 100000, 0.12), 3500); near(taxOf({ gross: 2000000, tax: { model: 'dividend' } }, 0, 0.12), 2000000 * 0.12 - 80000); });
-ok('股利補充保費', () => { const m = metrics(byId['high-dividend-etf']); near(m.nhi, 81700 * 0.0211, 0.01); });
+ok('股利補充保費', () => { const m = metrics(byId['high-dividend-etf']); near(m.nhi, byId['high-dividend-etf'].scenario.gross * 0.0211, 0.01); });
 ok('租金 43% 與免稅額', () => {
   near(taxOf({ tax: { model: 'rent', monthlyRent: 20000, months: 12, exempt: 0, expenseRate: 0.43 } }, 0, 0.12), 20000 * 12 * 0.57 * 0.12);
   near(taxOf({ tax: { model: 'rent', monthlyRent: 15000, months: 12, exempt: 15000, expenseRate: 0.6 } }, 0, 0.12), 0);
@@ -25,6 +25,20 @@ ok('虧損模式回收期為無限', () => { assert.equal(metrics(byId['sublease
 ok('假設情境不給 SPI', () => E.forEach((e) => { const m = metrics(e); if (!e.scenario || !e.scenario.anchored || e.scenario.nonCapital) assert.equal(m.spi, null, e.id); }));
 ok('高本金風險等級上限 B', () => E.forEach((e) => { const m = metrics(e); if (e.principalRisk >= 4 && m.spi != null) assert.notEqual(m.grade, 'A', e.id); }));
 ok('SPI 0~100', () => E.forEach((e) => { const m = metrics(e); if (m.spi != null) assert.ok(m.spi >= 0 && m.spi <= 100); }));
+ok('耗損資產扣本金回收（v0.2）', () => {
+  const sc = byId['rooftop-solar'].scenario; const m = metrics(byId['rooftop-solar']);
+  near(m.depr, sc.capital / sc.years, 0.01); near(m.yieldEcon, (m.netPre - sc.capital / sc.years) / sc.capital, 1e-9);
+  assert.equal(metrics(byId['self-laundry']).depr, 0, '已提列折舊者不可重複扣');
+  assert.equal(metrics(byId['twd-deposit']).depr, 0);
+});
+ok('新竹在地統計合理範圍', () => {
+  const L = JSON.parse(fs.readFileSync(new URL('../src/data/passive_income/local_stats.json', import.meta.url))).all;
+  assert.ok(L.parking.rent.n >= 30 && L.parking.rent.median >= 1000 && L.parking.rent.median <= 8000);
+  assert.ok(L.parking.price.n >= 100 && L.parking.price.median > 500000 && L.parking.price.median < 4000000);
+  assert.ok(L.shop.rentPerPing.n >= 30 && L.shop.grossYield > 0.005 && L.shop.grossYield < 0.08);
+  assert.ok(L.rentalService['社會住宅包租轉租'].rent.n >= 100);
+});
+ok('更新紀錄格式', () => E.forEach((e) => (e.changes || []).forEach((c) => assert.ok(c.date && c.note, e.id))));
 ok('FIRE 目標與零報酬', () => {
   const r = fire({ annualExpense: 600000, assets: 0, monthly: 50000, realReturn: 0, withdrawRate: 0.04 });
   assert.equal(r.target, 15000000); assert.equal(r.months, 300);
@@ -51,7 +65,7 @@ ok('來源網址為 https', () => S.forEach((s) => assert.ok(/^https:\/\//.test(
 // ---- 建置後頁面 ----
 const dist = new URL('../dist/passive-income/', import.meta.url);
 if (fs.existsSync(dist)) {
-  const pages = ['', 'library/', 'compare/', 'simulator/', 'fire/', 'methodology/', 'dashboard/', ...E.map((e) => e.id + '/')];
+  const pages = ['', 'insights/', 'library/', 'compare/', 'simulator/', 'fire/', 'methodology/', 'dashboard/', ...E.map((e) => e.id + '/')];
   ok('頁面存在且無 NaN／undefined', () => pages.forEach((p) => {
     const h = fs.readFileSync(new URL(p + 'index.html', dist), 'utf8');
     assert.ok(!/>[^<]*\b(NaN|undefined|Infinity)\b[^<]*</.test(h.replace(/<script[\s\S]*?<\/script>/g, '')), 'NaN/undefined in ' + p);

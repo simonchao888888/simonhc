@@ -1,0 +1,102 @@
+---
+// 2026 年 12 月數據更新與分析：所有數字由資料庫與 local_stats.json 產生
+import PiShell from '../../components/PiShell.astro';
+import { entries, metricsById, BASE, srcById, levels } from '../../lib/pi';
+import { fmtMoney, fmtPct, CAT_COLORS } from '../../lib/pi-calc.mjs';
+import local from '../../data/passive_income/local_stats.json';
+import rent from '../../data/rent.json';
+const L: any = local;
+const A = L.all;
+const anchored = entries.filter((e) => metricsById[e.id].spi != null);
+const byYield = [...anchored].sort((a, b) => metricsById[b.id].yieldEcon - metricsById[a.id].yieldEcon);
+const tiers: [string, (e: any) => boolean][] = [['本金風險低（1~2）', (e) => e.principalRisk <= 2], ['本金風險中（3）', (e) => e.principalRisk === 3], ['本金風險高（4~5）', (e) => e.principalRisk >= 4]];
+const DEP = 0.017, CPI = 0.0203;
+const g = (id: string) => metricsById[id];
+const changes = entries.flatMap((e) => (e.changes || []).map((c: any) => ({ ...c, id: e.id, name: e.name })));
+const newScored = ['parking-space', 'shop-rental', 'rooftop-solar'].filter((i) => g(i).spi != null);
+const unscored = entries.filter((e) => metricsById[e.id].spi == null);
+// 長條圖（經濟淨收益率）
+const W = 680, rowH = 26, H = byYield.length * rowH + 40, Lp = 190, R = W - 70;
+const vals = byYield.map((e) => g(e.id).yieldEcon);
+const lo = Math.min(0, ...vals), hi = Math.max(...vals, 0.1);
+const sx = (v: number) => Lp + ((v - lo) / (hi - lo)) * (R - Lp);
+let svg = `<svg viewBox="0 0 ${W} ${H}" class="pi-svg" role="img" aria-label="各模式經濟淨收益率">`;
+svg += `<line x1="${sx(0)}" y1="4" x2="${sx(0)}" y2="${H - 28}" stroke="#C9D2DB"/>`;
+for (const [v, t, c] of [[DEP, '臺銀定存 1.70%', '#D4A04B'], [CPI, 'CPI 2.03%', '#C4302B']] as [number, string, string][]) {
+  svg += `<line x1="${sx(v)}" y1="4" x2="${sx(v)}" y2="${H - 28}" stroke="${c}" stroke-dasharray="4 3" stroke-width="1.5"/>`;
+}
+svg += `<text x="${sx(DEP) - 4}" y="${H - 10}" font-size="11" text-anchor="end" fill="#5B6B7C">定存 1.70%</text><text x="${sx(CPI) + 4}" y="${H - 10}" font-size="11" fill="#5B6B7C">CPI 2.03%</text>`;
+byYield.forEach((e, i) => {
+  const v = g(e.id).yieldEcon, y = 4 + i * rowH;
+  svg += `<text x="${Lp - 8}" y="${y + 16}" font-size="12" text-anchor="end" fill="#233444">${e.name.replace(/（.*?）/g, '')}</text>`;
+  svg += `<rect x="${Math.min(sx(0), sx(v))}" y="${y + 5}" width="${Math.max(2, Math.abs(sx(v) - sx(0)))}" height="15" rx="3" fill="${v < 0 ? '#C4302B' : CAT_COLORS[e.cat]}"><title>${e.name}：${fmtPct(v)}</title></rect>`;
+  svg += `<text x="${W - 4}" y="${y + 16}" font-size="12" font-weight="700" text-anchor="end" fill="#233444">${fmtPct(v)}</text>`;
+});
+svg += '</svg>';
+const hc = rent.regions;
+const localRows = [
+  ['住宅整戶出租（新竹市）', `${hc.city.apt.toLocaleString()} 元`, `${hc.city.aptN}`, '2.1%（毛）', '本站 /rent/'],
+  ['套房（新竹市）', `${hc.city.suite.toLocaleString()} 元`, `${hc.city.suiteN}`, '—', '本站 /rent/'],
+  ['店面', `${A.shop.rent.median.toLocaleString()} 元（每坪 ${A.shop.rentPerPing.median.toLocaleString()}）`, `${A.shop.rent.n}`, fmtPct(A.shop.grossYield) + '（毛）', `買賣單價樣本僅 ${A.shop.pricePerPing.n} 筆`],
+  ['車位', `${A.parking.rent.median.toLocaleString()} 元`, `${A.parking.rent.n}`, fmtPct(A.parking.grossYield) + '（毛）', `成交中位數 ${fmtMoney(A.parking.price.median)}（${A.parking.price.n} 筆）`],
+  ['社宅包租轉租', `${A.rentalService['社會住宅包租轉租'].rent.median.toLocaleString()} 元（每坪 ${A.rentalService['社會住宅包租轉租'].rentPerPing.median}）`, `${A.rentalService['社會住宅包租轉租'].rent.n}`, '—', '每坪與一般整戶 621 元相當'],
+  ['社宅代管', `${A.rentalService['社會住宅代管'].rent.median.toLocaleString()} 元（每坪 ${A.rentalService['社會住宅代管'].rentPerPing.median}）`, `${A.rentalService['社會住宅代管'].rent.n}`, '—', ''],
+  ['包租業一般轉租（多為分租房間）', `${A.rentalService['一般轉租'].rent.median.toLocaleString()} 元／間`, `${A.rentalService['一般轉租'].rent.n}`, '—', `25~75%：${A.rentalService['一般轉租'].rent.p25.toLocaleString()}~${A.rentalService['一般轉租'].rent.p75.toLocaleString()}`],
+];
+---
+<PiShell title="2026 年 12 月被動收入數據更新與分析" description="以最新配息、央行利率、光電費率與新竹實價登錄原始檔，重新計算 30 種被動收入的真實淨收益率，並依本金風險分組比較。" active="insights" crumbs={[['12 月數據分析']]}>
+  <h1>2026 年 12 月數據更新與分析</h1>
+  <p class="lead">定存的實質利率已經是負的；新竹的店面、車位、住宅出租，扣完成本後的淨收益率都落在 1.6%~1.9%，還追不上通膨；高配息 ETF 現金流最高，但今年的配息比去年多了將近一倍，不能當成常態。</p>
+
+  <div class="kpis">
+    <div class="kpi"><div class="k">臺銀一年期定存</div><div class="v">1.70%</div><div class="s">CPI 預測 2.03% → 實質約 −0.3%</div></div>
+    <div class="kpi"><div class="k">00878 2026 配息</div><div class="v">3.34 元</div><div class="s">2025 年 1.77 元（+89%）</div></div>
+    <div class="kpi"><div class="k">新竹車位毛報酬</div><div class="v">{fmtPct(A.parking.grossYield)}</div><div class="s">成交 {fmtMoney(A.parking.price.median)}、月租 {A.parking.rent.median.toLocaleString()} 元</div></div>
+    <div class="kpi"><div class="k">新竹店面毛報酬</div><div class="v">{fmtPct(A.shop.grossYield)}</div><div class="s">每坪月租 {A.shop.rentPerPing.median.toLocaleString()} 元</div></div>
+    <div class="kpi"><div class="k">可評分模式</div><div class="v">{anchored.length} / 30</div><div class="s">本次新增 {newScored.length} 種（車位、店面、光電）</div></div>
+  </div>
+
+  <h2>各模式經濟淨收益率（稅前、不含貸款）</h2>
+  <figure class="fig"><Fragment set:html={svg} /><figcaption>只列收益已錨定在可查證數據的 {anchored.length} 種。經濟淨收益率＝扣除成本（含空租、稅費、設備汰換）後的淨現金流 ÷ 本金；會耗損的設備另扣本金回收。顏色：藍＝金融、綠＝不動產、橘＝實體事業。</figcaption></figure>
+
+  <h2>依本金風險分組比較（不同風險不可直接比高低）</h2>
+  {tiers.map(([t, f]) => {
+    const list = byYield.filter(f);
+    return list.length > 0 && (
+      <>
+        <h3>{t}</h3>
+        <div class="pi-tw"><table class="t"><thead><tr><th>模式</th><th class="n">經濟淨收益率</th><th class="n">每百萬稅後現金流</th><th class="n">CSI</th><th class="n">流動性</th><th class="n">SPI</th></tr></thead><tbody>
+          {list.map((e) => { const m = g(e.id); const sc = e.scenario; return (
+            <tr><td><a href={`${BASE}${e.id}/`}>{e.name}</a></td><td class="n">{fmtPct(m.yieldEcon)}</td><td class="n">{m.netAfter != null ? fmtMoney((m.netAfter / sc.capital) * 1e6) : '稅制待查證'}</td><td class="n">{m.csi.toFixed(0)}</td><td class="n">{levels.liquidity[e.liquidity]}</td><td class="n">{m.spi.toFixed(0)}（{m.grade}）</td></tr>
+          ); })}
+        </tbody></table></div>
+      </>
+    );
+  })}
+
+  <h2>七個關鍵發現</h2>
+  <ol class="steps">
+    <li><b>定存已是負實質利率。</b>央行 2026 年 9 月維持重貼現率 2%，臺銀一年期定存 1.70%，但央行預測全年 CPI 2.03%；放 500 萬以上更只有 0.77%。定存只適合當緊急預備金。</li>
+    <li><b>新竹收租普遍贏不了定存。</b>以實價登錄計算，扣除空租、稅費與修繕後：整層住宅 {fmtPct(g('whole-unit-rental').yieldEcon)}、車位 {fmtPct(g('parking-space').yieldEcon)}、店面 {fmtPct(g('shop-rental').yieldEcon)}、社宅包租代管 {fmtPct(g('social-housing-lease').yieldEcon)}、公益出租人 {fmtPct(g('public-interest-landlord').yieldEcon)}。在新竹，不動產的回報主要來自增值與價差，不是租金現金流——這正是「看懂價差，先算風險」的意義。</li>
+    <li><b>社宅包租代管租金不比市價低。</b>新竹社宅包租轉租每坪月租 {A.rentalService['社會住宅包租轉租'].rentPerPing.median} 元，和一般整戶 621 元幾乎一樣，再加上 15,000 元免稅與修繕補助，現金流穩定度（CSI {g('social-housing-lease').csi.toFixed(0)}）是不動產類最高。已有房子要出租的屋主，應優先評估。</li>
+    <li><b>高股息 ETF 今年的配息不能當常態。</b>00878 全年配息從 1.77 元增加到 3.34 元。用 2026 年配息試算淨收益率 {fmtPct(g('high-dividend-etf').yieldEcon)}，但若配息回到 2025 年水準，現金流會少 47%；0056 在 2008 年也曾下跌 48.1%。</li>
+    <li><b>屋頂光電要用「扣本金回收」來看。</b>115 年 1~10 瓩費率 5.6279 元/度、造價每瓩 6~8 萬元，現金回收約 {g('rooftop-solar').payback.toFixed(1)} 年；設備 20 年後殘值低，扣掉本金回收後的經濟淨收益率只有 {fmtPct(g('rooftop-solar').yieldEcon)}。若能申請自發自用每瓩 2 萬元補助，結果會大幅改善。</li>
+    <li><b>二房東在新竹很難賺。</b>包租業轉租每間中位數 {A.rentalService['一般轉租'].rent.median.toLocaleString()} 元（{A.rentalService['一般轉租'].rent.n} 筆），以 3 房中位數 21,000 元承租、分租 3 間並攤提裝修後，每年仍虧約 {fmtMoney(-g('sublease-master').netPre)}；要隔出第 4 間或壓低承租成本才可能打平。</li>
+    <li><b>實體小生意的「回本期」要算進設備汰換。</b>自助洗衣店損益平衡需年營收約 {fmtMoney(g('self-laundry').breakevenGross)}；夾娃娃機場主模式帳面上很高，但數據多來自 2017~2018 年泡沫期，新竹市當時店數成長 8.8 倍居全台之冠，本站不評分。</li>
+  </ol>
+
+  <h2>新竹在地租賃行情（實價登錄原始檔計算）</h2>
+  <p class="muted">期間：租賃 {L.meta.rentPeriod[0]} ~ {L.meta.rentPeriod[1]}、買賣 {L.meta.salePeriod[0]} ~ {L.meta.salePeriod[1]}；新竹市＋新竹縣；中位數；排除特殊關係交易。</p>
+  <div class="pi-tw"><table class="t"><thead><tr><th>類型</th><th>月租中位數</th><th class="n">樣本</th><th class="n">毛報酬</th><th>備註</th></tr></thead><tbody>
+    {localRows.map((r) => <tr><td>{r[0]}</td><td>{r[1]}</td><td class="n">{r[2]}</td><td class="n">{r[3]}</td><td>{r[4]}</td></tr>)}
+  </tbody></table></div>
+
+  <h2>本次更新清單（{changes.length} 項）</h2>
+  <ul class="dots">{changes.map((c) => <li><a href={`${BASE}${c.id}/`}>{c.name}</a>：{c.note}</li>)}</ul>
+
+  <h2>仍然缺資料、不評分的 {unscored.length} 種</h2>
+  <p>{unscored.map((e) => e.name).join('、')}。這些模式缺少可查證的收益或成本統計，或資料過舊；本站寧可不給分，也不用估計值冒充市場事實。</p>
+
+  <h2>這次用到的主要來源</h2>
+  <ul class="dots">{['simonhc-local', 'cna-cbc-202609', 'uanalyze-00878q4', 'uanalyze-0056q4', 'goodinfo-01002t', 'housefeel-fit115', 'pts-solar-cost', 'nownews-solar-subsidy', 'tvbs-claw-bubble'].map((k) => <li><a href={srcById[k].url} target="_blank" rel="noopener">{srcById[k].title}</a>（{srcById[k].grade}）：{srcById[k].note}</li>)}</ul>
+</PiShell>

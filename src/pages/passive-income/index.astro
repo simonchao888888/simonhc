@@ -87,7 +87,7 @@ const jsonld = { '@context': 'https://schema.org', '@type': 'WebPage', name: 'Si
       const fit = rows.filter((x: any) => x.r.fit).sort((a: any, b: any) => rankKey(b.e, b.e.m, q.priority) - rankKey(a.e, a.e.m, q.priority));
       const no = rows.filter((x: any) => !x.r.fit);
       const line = (x: any) => {
-        const m = x.e.m; const y = m.yieldPre;
+        const m = x.e.m; const y = m.spi != null ? m.yieldEcon : null;
         const need = y && y > 0 ? (q.goal * 12) / y : null;
         return `<div class="result-row"><div><a href="/passive-income/${x.e.id}/"><b>${esc(x.e.name)}</b></a> <span class="tag">${esc(x.e.catLabel)}</span>${m.spi != null ? `<span class="tag ok">SPI ${m.spi.toFixed(0)}・${m.grade}</span>` : '<span class="tag na">資料不足不評分</span>'}
           <div class="why">${esc(x.e.summary)}</div>

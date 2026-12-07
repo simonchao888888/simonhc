@@ -6,7 +6,7 @@ import { config, BASE } from '../lib/pi';
 interface Props { title: string; description: string; crumbs?: [string, string?][]; jsonld?: object; noindex?: boolean; active?: string }
 const { title, description, crumbs = [], jsonld, noindex = false, active = '' } = Astro.props;
 const nav: [string, string, string][] = [
-  ['home', BASE, '研究所首頁'], ['library', BASE + 'library/', '30 種收入百科'], ['compare', BASE + 'compare/', '收入模式比較'],
+  ['home', BASE, '研究所首頁'], ['insights', BASE + 'insights/', '12 月數據分析'], ['library', BASE + 'library/', '30 種收入百科'], ['compare', BASE + 'compare/', '收入模式比較'],
   ['simulator', BASE + 'simulator/', '成本收益模擬器'], ['fire', BASE + 'fire/', '財務自由計算機'], ['methodology', BASE + 'methodology/', '研究方法與評分'],
 ];
 ---

@@ -15,7 +15,7 @@ generated: 2026-12-07
 - H1：YouTube 頻道廣告分潤是什麼？台灣真實淨現金流與風險一次看
 - 導言：影片上架後可長期累積觀看與廣告收入，但要先達到合作夥伴門檻，2027 年 2 月起新頻道門檻加倍。
 - H2 運作原理：加入 YouTube 合作夥伴計畫後，依觀看分得廣告與 Premium 收益；長影片分潤 55%、Shorts 45%。
-- H2 台灣現況：目前廣告分潤門檻：1,000 訂閱＋12 個月 4,000 小時或 90 天 1,000 萬次 Shorts 觀看；2027/2/1 起新頻道需 1,000 訂閱＋365 天 8,000 小時或 90 天 2,000 萬次 Shorts。台灣每千次收益（RPM）無官方公開統計。
+- H2 台灣現況：目前廣告分潤門檻：1,000 訂閱＋12 個月 4,000 小時或 90 天 1,000 萬次 Shorts 觀看；2027/2/1 起新頻道需 1,000 訂閱＋365 天 8,000 小時或 90 天 2,000 萬次 Shorts。台灣每千次收益（RPM）無官方公開統計。 二手資料估台灣大眾類頻道 RPM 約每千次 1~2 美元：10 萬次觀看約 3,000~6,000 元；理財、房地產等知識型較高。
 - H2 真實收益試算：目前缺乏可查證的收益數據，本站不估算
 - H2 稅務與法規：廣告分潤屬境外來源或其他所得，依實際給付方認定（待複核）。 著作權、廣告揭露、金融內容不得違反投顧法規。
 - H2 常見失敗原因：更新中斷；只追流量不建立信任
@@ -60,3 +60,4 @@ YouTube 頻道廣告分潤，到底能不能當被動收入？
 - YouTube 合作夥伴計畫（官方）：https://www.youtube.com/intl/zh-TW/creators/partner-program/
 - INSIDE：YPP 2027/2/1 起新頻道門檻 8,000 小時：https://www.inside.com.tw/article/42709-youtube-partner-program-feb-2027-8000-watch-hours-20m-shorts-views-accept-terms-jan-31
 - Google 台灣部落格：YPP 收益分潤：https://blog.google/intl/zh-tw/products/explore-get-answers/youtube-partner-program-update/
+- uptogo：台灣 YouTube RPM 區間：https://uptogo.com.tw/財經/yt-10萬點閱率多少錢？/

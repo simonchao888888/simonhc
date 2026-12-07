@@ -22,11 +22,11 @@ const list = [...entries].sort((a, b) => (metricsById[b.id].spi ?? -1) - (metric
     {list.map((e) => {
       const m = metricsById[e.id];
       return (
-        <a class={`card cat-${e.cat}`} href={`${BASE}${e.id}/`} data-name={e.name + e.summary} data-cat={e.cat} data-cap={e.minCapital?.v ?? ''} data-hrs={e.monthlyHours} data-risk={e.principalRisk} data-liq={e.liquidity} data-spi={m.spi ?? ''} data-yield={m.yieldPre ?? ''}>
+        <a class={`card cat-${e.cat}`} href={`${BASE}${e.id}/`} data-name={e.name + e.summary} data-cat={e.cat} data-cap={e.minCapital?.v ?? ''} data-hrs={e.monthlyHours} data-risk={e.principalRisk} data-liq={e.liquidity} data-spi={m.spi ?? ''} data-yield={m.yieldEcon ?? ''}>
           <span class="tag cat">{e.catLabel}</span>{m.spi != null ? <span class="tag ok">SPI {m.spi.toFixed(0)}・{m.grade}</span> : <span class="tag na">資料不足</span>}
           <h3>{e.name}</h3>
           <p>{e.summary}</p>
-          <p class="muted">淨收益率（稅前）{m.yieldPre != null ? fmtPct(m.yieldPre) : '待查證'}・本金風險{levels.principalRisk[e.principalRisk]}・每月約 {e.monthlyHours} 小時・最低資金 {e.minCapital?.v != null ? fmtMoney(e.minCapital.v) : '待查證'}</p>
+          <p class="muted">淨收益率（稅前）{m.yieldEcon != null ? fmtPct(m.yieldEcon) : '待查證'}・本金風險{levels.principalRisk[e.principalRisk]}・每月約 {e.monthlyHours} 小時・最低資金 {e.minCapital?.v != null ? fmtMoney(e.minCapital.v) : '待查證'}</p>
         </a>
       );
     })}
