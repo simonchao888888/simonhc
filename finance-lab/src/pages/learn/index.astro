@@ -4,6 +4,8 @@ import Icon from '../../components/Icon.astro';
 import Subscribe from '../../components/Subscribe.astro';
 import { getCollection } from 'astro:content';
 import { CATEGORIES } from '../../content.config';
+import ArticleCard from '../../components/ArticleCard.astro';
+const used = new Set<string>();
 const arts = (await getCollection('articles')).sort((a, b) => a.data.order - b.data.order);
 const ICON: Record<string, string> = { mortgage: 'home', credit: 'credit', asset: 'asset', business: 'business', basics: 'basics', tech: 'tech', risk: 'risk' };
 const DESC: Record<string, string> = {
@@ -19,7 +21,7 @@ const DESC: Record<string, string> = {
       <section style="margin-bottom:38px" id={k}>
         <div style="display:flex;gap:12px;align-items:center"><Icon name={ICON[k]} /><h2 style="margin:0"><a href={`/learn/${k}/`} style="color:inherit;text-decoration:none">{name}</a></h2></div>
         <p class="hint">{DESC[k]}</p>
-        <div class="grid g2">{list.map((a) => <a class="card" href={`/articles/${a.id}/`}><span class="badge">{a.data.level}</span><h3>{a.data.title}</h3><p>{a.data.description}</p></a>)}</div>
+        <div class="acards">{list.map((a) => <ArticleCard a={a} used={used} desc={false} />)}</div>
       </section>);
     })}
     <Subscribe source="learn-index" compact />

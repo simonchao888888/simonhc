@@ -1,0 +1,21 @@
+---
+import VizFrame from './VizFrame.astro';
+import { ind, fmtValue } from '../../lib/data';
+const fed = ind('fed_target'), cbc = ind('tw_rediscount');
+const lanes = [
+  { who: '美國聯準會（Fed）', now: fed?.value != null ? `目前目標區間 ${fmtValue(fed)}（${fed.period}）` : '目標區間資料更新中',
+    steps: [['政策工具', '聯邦資金利率目標區間、資產負債表（買賣債券）'], ['市場利率', '銀行間隔夜利率、美國公債殖利率、美元'], ['借貸條件', '房貸、企業貸款與信用卡利率'], ['經濟活動', '消費、投資、就業與物價'], ['政策目標', '充分就業與物價穩定（雙重目標）']] },
+  { who: '中華民國中央銀行', now: cbc?.value != null ? `目前重貼現率 ${fmtValue(cbc)}（自 ${cbc.period}）` : '重貼現率資料更新中',
+    steps: [['政策工具', '重貼現率、存款準備率、公開市場操作、選擇性信用管制'], ['市場利率', '金融業隔夜拆款利率、短期票券利率'], ['借貸條件', '存放款利率、房貸「指標利率＋加碼」、成數與寬限期'], ['經濟活動', '購屋與消費信用、企業投資、物價'], ['政策目標', '促進金融穩定、健全銀行業務、維護對內及對外幣值穩定，並在上述目標內協助經濟發展']] },
+];
+---
+<VizFrame id="transmission" title="貨幣政策傳導：Fed 與台灣央行的決策，怎麼影響你的房貸與存款"
+  assume="簡化示意的主要傳導管道；實際影響的幅度與時間落差，依經濟情勢與各銀行定價而不同。"
+  formula="政策利率變動 → 短期市場利率 → 銀行存放款利率與資產價格、匯率 → 借貸與支出 → 物價與就業。台灣房貸多以「指標利率＋加碼」定價，指標利率隨央行政策調整。"
+  source='美國聯準會〈Monetary Policy: What Are Its Goals? How Does It Work?〉；《中央銀行法》第 2 條；目前利率取自本站<a href="/data/">核心數據</a>（官方來源）。'>
+  <div class="tx">
+    {lanes.map((l) => <section class="tx-lane"><h4>{l.who}</h4><p class="tx-now">{l.now}</p>
+      <ol>{l.steps.map(([k, v]) => <li><b>{k}</b><span>{v}</span></li>)}</ol></section>)}
+    <div class="tx-bridge" aria-label="跨國影響"><b>跨國影響</b><span>美國利率變化會牽動美元與新台幣匯率、國際資金流動與外資進出，台灣央行決策時也會納入考量。</span></div>
+  </div>
+</VizFrame>

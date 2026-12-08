@@ -30,6 +30,9 @@ pubDate: 2026-12-08
 order: 14
 level: 進階
 reviewed: false
+theme: bonds
+cover: bd-gold-loan-coupons
+diagrams: [bond-price-yield, bond-cashflow]
 ---
 
 ## 定義

@@ -1,0 +1,32 @@
+---
+// 新聞清單（含配對引擎選出的圖片）：lead=true 時第一則為大圖頭條
+import Picture from './Picture.astro';
+import { eventImage } from '../lib/media';
+import { TIER } from '../lib/data';
+interface Props { items: any[]; used?: Set<string>; lead?: boolean; empty?: string }
+const { items, used = new Set<string>(), lead = false, empty = '目前沒有已查證的官方公告。' } = Astro.props;
+const first = lead ? items[0] : null;
+const rest = lead ? items.slice(1) : items;
+const date = (e: any) => (e.published || '').slice(0, 10);
+const badge = (e: any) => e.review_status === 'approved' ? ['green', '已人工審核'] : TIER[e.tier] ?? ['gray', ''];
+---
+{items.length === 0 ? <p class="empty">{empty}</p> : (
+<div class={lead ? 'news' : ''}>
+  {first && (
+    <a class="lead-story" href={first.url} rel="noopener external" target="_blank">
+      <Picture asset={eventImage(first, used)} sizes="(max-width: 900px) 100vw, 620px" />
+      <div class="nmeta" style="margin-top:12px"><span class="inst">{first.institution}</span><time datetime={first.published}>{date(first)}</time><span class={`badge ${badge(first)[0]}`}>{badge(first)[1]}</span></div>
+      <h3>{first.title}</h3>
+      <p class="hint" style="margin:0">{first.extract?.summary_zh || '官方公告原文連結；內容以官方原文為準。'}</p>
+    </a>)}
+  <ol class="nlist">{rest.map((e) => (
+    <li class="nitem" id={e.id}>
+      <Picture asset={eventImage(e, used)} sizes="132px" />
+      <div>
+        <div class="nmeta"><span class="inst">{e.institution}</span><time datetime={e.published}>{date(e)}</time><span class={`badge ${badge(e)[0]}`}>{badge(e)[1]}</span></div>
+        <h3><a href={e.url} rel="noopener external" target="_blank">{e.title}</a></h3>
+        {e.extract?.summary_zh && <p class="hint" style="margin:0">{e.extract.summary_zh}</p>}
+      </div>
+    </li>))}
+  </ol>
+</div>)}

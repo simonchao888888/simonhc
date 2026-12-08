@@ -38,6 +38,15 @@ jobs:
         run: npm install --no-audit --no-fund
       - if: steps.same.outputs.skip != 'true'
         run: node --test tests/*.test.mjs
+      - uses: actions/setup-python@v5
+        if: steps.same.outputs.skip != 'true'
+        with: { python-version: '3.12' }
+      - name: 產生社群分享圖（1200×630、1080×1080、1080×1920；中文字型 Noto Sans CJK）
+        if: steps.same.outputs.skip != 'true'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk >/dev/null
+          pip install --quiet pillow
+          python3 scripts/social_images.py
       - if: steps.same.outputs.skip != 'true'
         run: npm run build
         env:

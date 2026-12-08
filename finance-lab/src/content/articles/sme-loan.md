@@ -31,6 +31,9 @@ pubDate: 2026-12-08
 order: 17
 level: 入門
 reviewed: false
+theme: business
+cover: bz-cnc-milling
+diagrams: [business-financing]
 ---
 
 ## 定義

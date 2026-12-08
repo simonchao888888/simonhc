@@ -28,6 +28,8 @@ pubDate: 2026-12-08
 order: 22
 level: 入門
 reviewed: false
+theme: insurance
+cover: in-clear-umbrella
 ---
 
 ## 定義

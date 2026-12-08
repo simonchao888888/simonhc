@@ -1,0 +1,27 @@
+---
+import VizFrame from './VizFrame.astro';
+import { policyLoanPath } from '../../lib/vizmath.mjs';
+const LOAN = 400_000, RATE = 5, RES = 500_000;
+const p = policyLoanPath({ loan: LOAN, rate: RATE, reserve: RES, years: 6 });
+const f = (n: number) => n.toLocaleString('zh-TW');
+const max = 560_000;
+---
+<VizFrame id="policy-loan" title="保單借款制度：借款本息超過保單價值準備金，保單可能停效"
+  stats={[[f(RES), '保單價值準備金（元，假設）'], [f(LOAN), '借款金額（元）'], [`${RATE}%`, '借款年利率（假設）'], [`第 ${p.cross} 年`, '不繳息時本息超過保價金']]}
+  assume="借款 40 萬元、年利率 5%，利息完全不繳且每年滾入本金；為簡化假設保單價值準備金固定 50 萬元。與本站〈保單借款怎麼算〉案例相同。"
+  formula="第 t 年借款本息 ＝ 借款 ×（1 ＋ 利率）^t。本息超過保單價值準備金時，保險公司應於 30 日前書面通知，逾期未還保單停效。"
+  source="保險法第 120 條；金管會「保戶辦理保險單借款應注意事項」。"
+  table={{ head: ['年度', '借款本息（元）', '保單價值準備金（元）'], rows: p.rows.map((r) => [`第 ${r.year} 年`, f(r.balance), f(RES)]) }}>
+  <div class="pl">
+    <ol class="flow flow-mini">
+      <li><span class="flow-n">01</span><strong>保單價值準備金</strong><p>保單累積的價值，是借款的上限基礎。</p></li>
+      <li><span class="flow-n">02</span><strong>保單借款</strong><p>在可借額度內借款，隨借隨還，利息按日計算。</p></li>
+      <li><span class="flow-n">03</span><strong>利息未繳</strong><p>每滿一年經催告未繳，可併入本金複利計算。</p></li>
+      <li><span class="flow-n">04</span><strong>本息＞保價金</strong><p>保險公司 30 日前書面通知；逾期未還，保單停效。</p></li>
+    </ol>
+    <div class="pl-bars" role="img" aria-label={`借款本息由 ${f(LOAN)} 元逐年成長，第 ${p.cross} 年超過保單價值準備金 ${f(RES)} 元`}>
+      {p.rows.map((r) => <div class={`pl-bar ${r.balance > RES ? 'over' : ''}`}><span style={`height:${(r.balance / max * 100).toFixed(1)}%`}></span><small>{r.year === 0 ? '借款時' : `${r.year}年`}</small></div>)}
+      <i class="pl-line" style={`bottom:calc(22px + ${(RES / max).toFixed(4)} * (100% - 22px))`}><b>保單價值準備金 {f(RES)}</b></i>
+    </div>
+  </div>
+</VizFrame>

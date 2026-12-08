@@ -31,6 +31,9 @@ pubDate: 2026-12-08
 order: 10
 level: 進階
 reviewed: false
+theme: tech
+cover: tc-hsinchu-park-road
+diagrams: [credit-process]
 ---
 
 ## 定義

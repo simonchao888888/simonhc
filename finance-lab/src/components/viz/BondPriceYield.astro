@@ -1,0 +1,33 @@
+---
+import VizFrame from './VizFrame.astro';
+import { priceYieldCurve, bondPrice } from '../../lib/vizmath.mjs';
+const C = 2, N = 10;
+const pts = priceYieldCurve({ coupon: C, years: N, from: 0, to: 6, step: 0.1 });
+const W = 520, H = 270, L = 46, Rm = 14, T = 18, B = 34;
+const pmin = 65, pmax = 125;
+const x = (yy: number) => L + (W - L - Rm) * (yy / 6), y = (p: number) => T + (H - T - B) * (1 - (p - pmin) / (pmax - pmin));
+const at = (yy: number) => bondPrice({ coupon: C, years: N, y: yy });
+const up = (at(3) / 100 - 1) * 100, down = (at(1) / 100 - 1) * 100;
+const d = pts.map((p, i) => `${i ? 'L' : 'M'}${x(p.y).toFixed(1)},${y(p.p).toFixed(1)}`).join(' ');
+const f1 = (n: number) => n.toFixed(1);
+---
+<VizFrame id="bond-price-yield" title="債券價格與殖利率：利率上升，債券價格下跌"
+  stats={[['100.0', `殖利率 ${C}%（＝票面利率）時價格`], [f1(at(1)), '殖利率降到 1% 時價格'], [f1(at(3)), '殖利率升到 3% 時價格'], [`+${f1(down)}% / −${f1(-up)}%`, '殖利率下降／上升 1 個百分點的價格變化']]}
+  legend={[['#2457A6', '債券價格（面額 100）'], ['#B89B62', '票面利率＝殖利率的位置']]}
+  assume={`面額 100、票面利率 ${C}%、每年付息一次、剩餘 ${N} 年的固定票息債券；不考慮信用風險、稅負與交易成本。`}
+  formula="價格 P ＝ Σ 票息 ÷（1 ＋ y）^t ＋ 面額 ÷（1 ＋ y）^n，t＝1…n。曲線向下彎曲（凸性），所以利率下降時的漲幅大於利率上升時的跌幅。"
+  source="債券評價的標準現值公式（教育示意，非任何債券報價）。"
+  table={{ head: ['殖利率', '價格'], rows: [0, 1, 2, 3, 4, 5, 6].map((yy) => [`${yy}%`, f1(at(yy))]) }}>
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`殖利率從 0% 到 6% 時債券價格的曲線；殖利率 1% 時約 ${f1(at(1))}，3% 時約 ${f1(at(3))}`}>
+    {[70, 80, 90, 100, 110, 120].map((t) => <g><line x1={L} x2={W - Rm} y1={y(t)} y2={y(t)} class="grid" /><text x={L - 6} y={y(t) + 4} text-anchor="end" class="ax">{t}</text></g>)}
+    {[0, 1, 2, 3, 4, 5, 6].map((t) => <text x={x(t)} y={H - B + 16} text-anchor="middle" class="ax">{t}%</text>)}
+    <text x={W - Rm} y={H - 4} text-anchor="end" class="ax">殖利率</text>
+    <path d={d} fill="none" stroke="#2457A6" stroke-width="3" />
+    <line x1={x(C)} x2={x(C)} y1={y(pmin)} y2={y(100)} stroke="#B89B62" stroke-dasharray="4 3" />
+    <line x1={L} x2={x(C)} y1={y(100)} y2={y(100)} stroke="#B89B62" stroke-dasharray="4 3" />
+    {[1, 2, 3].map((yy) => <circle cx={x(yy)} cy={y(at(yy))} r="4.5" fill={yy === 2 ? '#B89B62' : '#10243A'} />)}
+    <text x={x(1) + 8} y={y(at(1)) - 8} class="note">{f1(at(1))}</text>
+    <text x={x(3) + 8} y={y(at(3)) - 8} class="note">{f1(at(3))}</text>
+    <text x={x(2) + 8} y={y(100) - 8} class="note">平價 100</text>
+  </svg>
+</VizFrame>

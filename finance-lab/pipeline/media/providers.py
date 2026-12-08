@@ -268,5 +268,15 @@ class AIImageProvider(Provider):
 PROVIDERS = {p.name: p for p in (CommonsProvider(), OpenverseProvider(), PexelsProvider(), UnsplashProvider(), AIImageProvider())}
 
 
+PROVIDER_NOTE = {
+    "commons": "Wikimedia Commons：開放授權，免金鑰。只收 CC0、公有領域、CC BY、CC BY-SA，並排除有人格權或商標限制的檔案。",
+    "openverse": "Openverse：開放授權圖片聚合（主要來自 Flickr、rawpixel、StockSnap），免金鑰，匿名呼叫有次數限制。",
+    "pexels": "Pexels：免費授權，需要 PEXELS_API_KEY（GitHub Secrets）。",
+    "unsplash": "Unsplash：API 條款要求即時引用其圖片網址，不適合下載到本站圖庫，因此只保留轉接器，不主動使用。",
+    "ai": "AI 圖片服務：只用於抽象主題插圖，不用於新聞、不製作需要精確數值的圖表；需要 IMAGE_AI_PROVIDER 與 IMAGE_AI_API_KEY。",
+}
+
+
 def provider_status() -> dict:
-    return {name: {"available": p.available, "needs_key": p.needs_key} for name, p in PROVIDERS.items()}
+    return {name: {"name": PROVIDER_NAME.get(name, name), "available": p.available, "needs_key": p.needs_key, "note": PROVIDER_NOTE.get(name, "")}
+            for name, p in PROVIDERS.items()}

@@ -32,6 +32,9 @@ pubDate: 2026-12-08
 order: 19
 level: 進階
 reviewed: false
+theme: business
+cover: bz-factory-line
+diagrams: [business-financing]
 ---
 
 ## 定義

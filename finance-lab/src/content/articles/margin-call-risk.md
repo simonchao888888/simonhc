@@ -28,6 +28,9 @@ pubDate: 2026-12-08
 order: 26
 level: 進階
 reviewed: false
+theme: stocks
+cover: st-red-line
+diagrams: [pledge]
 ---
 
 ## 定義

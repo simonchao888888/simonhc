@@ -1,0 +1,30 @@
+---
+import VizFrame from './VizFrame.astro';
+import { amortYearly } from '../../lib/vizmath.mjs';
+const P = 8_000_000, R = 2.2, Y = 30;
+const a = amortYearly({ principal: P, rate: R, years: Y });
+const W = 520, H = 260, L = 46, Rm = 10, T = 26, B = 30;
+const max = 400_000, y = (v: number) => T + (H - T - B) * (1 - v / max), bw = (W - L - Rm) / Y;
+const f = (n: number) => Math.round(n).toLocaleString('zh-TW');
+const s1 = a.years[0], sN = a.years[Y - 1];
+const pct = (r: any) => Math.round((r.interest / (r.interest + r.principal)) * 100);
+const paid10 = P - a.years[9].balance;
+---
+<VizFrame id="amortization" title="房貸本息平均攤還：每年繳的錢，本金與利息各占多少"
+  stats={[[f(a.monthly), '每月應繳（元）'], [f(a.totalInterest), '30 年總利息（元）'], [`${pct(s1)}%`, '第 1 年繳款中的利息占比'], [`${Math.round(paid10 / 10_000)} 萬`, `繳滿 10 年只還掉的本金（${Math.round(paid10 / P * 100)}%）`]]}
+  legend={[['#2457A6', '當年償還本金'], ['#B89B62', '當年支付利息']]}
+  assume="貸款 800 萬元、30 年、年利率 2.2% 固定、本息平均攤還、無寬限期；按月計息，金額四捨五入。與本站〈房屋貸款基礎〉案例相同。"
+  formula="每月應繳 ＝ 本金 × r ÷〔1 −（1 ＋ r）^−n〕，r＝年利率÷12，n＝總期數；每期利息＝期初餘額 × r，其餘為本金。"
+  source="消費者信用交易總費用年百分率計算標準；與本站房貸試算器同一公式。"
+  table={{ head: ['年度', '本金（元）', '利息（元）', '年底餘額（元）'], rows: a.years.filter((r) => r.year % 5 === 0 || r.year === 1).map((r) => [`第 ${r.year} 年`, f(r.principal), f(r.interest), f(r.balance)]) }}>
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`橫軸為貸款第 1 到 30 年；每年本金與利息的堆疊長條圖：第 1 年利息約 ${pct(s1)}%，第 30 年約 ${pct(sN)}%`}>
+    {[0, 100_000, 200_000, 300_000, 400_000].map((t) => <g><line x1={L} x2={W - Rm} y1={y(t)} y2={y(t)} class="grid" /><text x={L - 6} y={y(t) + 4} text-anchor="end" class="ax">{t / 10_000}萬</text></g>)}
+    {a.years.map((r, i) => (<g>
+      <rect x={L + i * bw + 1} width={bw - 2} y={y(r.principal)} height={y(0) - y(r.principal)} fill="#2457A6" />
+      <rect x={L + i * bw + 1} width={bw - 2} y={y(r.principal + r.interest)} height={y(r.principal) - y(r.principal + r.interest)} fill="#B89B62" />
+    </g>))}
+    {[1, 5, 10, 15, 20, 25, 30].map((yr) => <text x={L + (yr - .5) * bw} y={H - B + 16} text-anchor="middle" class="ax">{yr}</text>)}
+    <text x={L + .5 * bw} y={y(s1.principal + s1.interest) - 8} text-anchor="start" class="note">利息 {pct(s1)}%</text>
+    <text x={L + (Y - .5) * bw} y={y(sN.principal + sN.interest) - 8} text-anchor="end" class="note">利息 {pct(sN)}%</text>
+  </svg>
+</VizFrame>

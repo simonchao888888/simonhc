@@ -18,12 +18,59 @@ def articles() -> list[dict]:
         g = lambda k: (re.search(rf"^{k}:\s*(.+)$", fm, flags=re.M) or [None, ""])[1].strip().strip("'\"")
         summ = re.findall(r"^\s+-\s+(.+)$", fm.split("summary:", 1)[1].split("\n", 1)[1] if "summary:" in fm else "", flags=re.M)
         summ = [s.strip().strip("'\"") for s in summ][:3]
-        out.append({"slug": p.stem, "title": g("title"), "description": g("description"), "category": g("category"), "order": int(g("order") or 99), "summary": summ})
+        out.append({"slug": p.stem, "title": g("title"), "description": g("description"), "category": g("category"), "order": int(g("order") or 99), "summary": summ,
+                    "theme": g("theme") or None, "cover": g("cover") or None})
     return sorted(out, key=lambda a: a["order"])
 
 
 def pick_article(day: date, arts: list[dict]) -> dict | None:
     return arts[day.toordinal() % len(arts)] if arts else None
+
+
+def media_lib() -> dict:
+    return {a["asset_id"]: a for a in load("media.json", {"assets": []}).get("assets", [])}
+
+
+def img(a: dict | None) -> dict | None:
+    """電子報用圖片：JPEG（郵件軟體普遍支援）、附 ALT 與授權署名。"""
+    if not a:
+        return None
+    credit = "" if a.get("provider") == "brand" else f"{a.get('author') or ''}／{a.get('provider_name')}／{a.get('license_name')}".lstrip("／")
+    return {"asset_id": a["asset_id"], "url": f"{SITE}{a['storage_path']}-{a['jpeg_width']}.jpg", "alt": a["alt_text"], "credit": credit, "source": a.get("source_url")}
+
+
+def pick_images(lead: list[dict], art: dict | None) -> tuple[dict | None, dict]:
+    """封面一張＋每個新聞區塊第一則各一張（最多 3 張），避免同封信重複用圖。"""
+    from .media import matcher
+    lib = media_lib()
+    if not lib:
+        return None, {}
+    asg = load("media_assignments.json", {}).get("events", {})
+    used, per = set(), {}
+
+    def first_free(ids):
+        for i in ids:
+            if i in lib and i not in used:
+                used.add(i)
+                return lib[i]
+        return None
+
+    manual = load("media_overrides.json", {}).get("targets", {})  # 後台人工換圖優先
+
+    def cands(e):
+        auto = (asg.get(e["id"]) or {}).get("candidates") or matcher.match(e, list(lib.values()), use_ai=False)["candidates"]
+        return ([manual[f"event:{e['id']}"]] if f"event:{e['id']}" in manual else []) + auto
+
+    cover = None
+    if lead:
+        theme = (asg.get(lead[0]["id"]) or {}).get("theme") or matcher.classify(lead[0])["theme"]
+        photos = sorted((a for a in lib.values() if a["category"] == theme and a.get("tier") in (2, 3) and "banner" in a.get("roles", [])), key=lambda a: a["asset_id"])
+        cover = first_free([a["asset_id"] for a in photos] + cands(lead[0]))
+    elif art:
+        cover = first_free([art.get("cover") or ""] + [a["asset_id"] for a in lib.values() if a["category"] == (art.get("theme") or "banking") and a.get("tier") in (2, 3)])
+    for e in lead[:2]:
+        per[e["id"]] = img(first_free(cands(e)))
+    return img(cover), per
 
 
 def fmt_ind(i: dict) -> str | None:
@@ -76,9 +123,16 @@ def build(day: date | None = None) -> dict:
     ]
     label = {"daily": "", "weekly_review": "｜週末一週回顧", "knowledge_special": "｜週末知識專題"}[mode]
     lead_title = (glob_ + tw)[0]["title"] if (glob_ + tw) else (art["title"] if art else "今日金融知識")
+    leads = [x for x in (glob_[:1] + tw[:1]) if x]
+    cover, per = pick_images(leads, art)
+    for s_ in sections:
+        for x, e in zip(s_.get("items") or [], (glob_ if s_["no"] == "01" else tw if s_["no"] == "02" else [])):
+            if per.get(e["id"]):
+                x["image"] = per[e["id"]]
     subject = f"Simon 金融早報 第 {number} 期{label}：{lead_title[:40]}"
     issue = {"date": day.isoformat(), "number": number, "mode": mode, "subject": subject, "sections": sections,
-             "built_at": iso(), "web_url": f"{SITE}/newsletter/{day.isoformat()}/", "event_ids": [e["id"] for e in glob_ + tw]}
+             "built_at": iso(), "web_url": f"{SITE}/newsletter/{day.isoformat()}/", "event_ids": [e["id"] for e in glob_ + tw],
+             "cover": cover, "og_image": f"{SITE}/social/og/newsletter-{day.isoformat()}.jpg"}
     issue["html"] = render_html(issue)
     issue["text"] = render_text(issue)
     save(f"newsletters/{day.isoformat()}.json", issue)
@@ -89,13 +143,23 @@ def build(day: date | None = None) -> dict:
 E = lambda s: html.escape(str(s or ""))
 
 
+def cover_row(i: dict) -> str:
+    c = i.get("cover")
+    if not c:
+        return ""
+    cr = f'<div style="padding:4px 24px 0;color:#8A94A3;font-size:11px">封面圖片：{E(c["credit"])}</div>' if c.get("credit") else ""
+    return (f'<tr><td style="padding:0"><a href="{E(i["web_url"])}"><img src="{E(c["url"])}" width="640" alt="{E(c["alt"])}" '
+            f'style="display:block;width:100%;max-width:640px;height:auto;border:0"></a>{cr}</td></tr>')
+
+
 def render_html(i: dict) -> str:
     d = date.fromisoformat(i["date"])
     rows = []
     for s in i["sections"]:
         body = ""
         if "items" in s:
-            body = "".join(f'<p style="margin:0 0 14px"><a href="{E(x["web"])}" style="color:#10243A;font-weight:700;text-decoration:none">{E(x["title"])}</a><br><span style="color:#5A6675;font-size:13px">{E(x["institution"])}・{E(x["date"])}</span>'
+            body = "".join((f'<a href="{E(x["web"])}"><img src="{E(x["image"]["url"])}" width="592" alt="{E(x["image"]["alt"])}" style="display:block;width:100%;max-width:592px;height:auto;border:0;border-radius:6px;margin:0 0 8px"></a>' if x.get("image") else "")
+                           + f'<p style="margin:0 0 14px"><a href="{E(x["web"])}" style="color:#10243A;font-weight:700;text-decoration:none">{E(x["title"])}</a><br><span style="color:#5A6675;font-size:13px">{E(x["institution"])}・{E(x["date"])}</span>'
                            + (f'<br>{E(x["summary"])}' if x["summary"] else "")
                            + f'<br><a href="{E(x["url"])}" style="color:#2457A6;font-size:13px">官方原文</a>｜<a href="{E(x["web"])}" style="color:#2457A6;font-size:13px">網站完整內容</a></p>' for x in s["items"]) or f'<p style="color:#5A6675">{E(s["empty"])}</p>'
         elif "article" in s and s["article"]:
@@ -114,7 +178,7 @@ def render_html(i: dict) -> str:
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:16px 8px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:640px;background:#FFFFFF;border-radius:10px;overflow:hidden">
 <tr><td style="background:#10243A;padding:20px 24px;border-bottom:3px solid #B89B62"><div style="color:#B89B62;font-weight:700;font-size:13px;letter-spacing:3px">SIMON FINANCE DAILY</div><div style="color:#FFFFFF;font-size:22px;font-weight:700">Simon 金融早報</div><div style="color:#C9D3E0;font-size:13px">{d.year} 年 {d.month} 月 {d.day} 日（{WEEKDAY[d.weekday()]}）・第 {i['number']} 期・<a href="{E(i['web_url'])}" style="color:#FFFFFF">網頁版</a></div></td></tr>
-{''.join(rows)}
+{cover_row(i)}{''.join(rows)}
 <tr><td style="padding:18px 24px;background:#F4F6F9;color:#5A6675;font-size:12px;line-height:1.6">本電子報僅供金融教育參考，不構成投資、貸款、保險或稅務建議；不推薦個股、不銷售金融商品。內容經自動查證規則篩選，涉及政策變更者須經人工審核後才收錄。<br>
 你收到這封信是因為你在 finance.simonhc.com 訂閱並完成 Email 確認。<a href="{{{{PREFS_URL}}}}" style="color:#2457A6">訂閱偏好設定</a>｜<a href="{{{{UNSUB_URL}}}}" style="color:#2457A6">一鍵取消訂閱</a>｜<a href="{SITE}/privacy/" style="color:#2457A6">隱私權政策</a><br>
 營運主體：{{{{OPERATOR}}}}｜聯絡：{{{{CONTACT}}}}</td></tr>

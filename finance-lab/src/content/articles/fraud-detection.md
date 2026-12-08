@@ -32,6 +32,8 @@ pubDate: 2026-12-08
 order: 29
 level: 入門
 reviewed: false
+theme: tech
+cover: tc-network-cables
 ---
 
 ## 定義

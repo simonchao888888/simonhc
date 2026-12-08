@@ -29,6 +29,9 @@ pubDate: 2026-12-08
 order: 23
 level: 入門
 reviewed: false
+theme: realestate
+cover: re-zhubei-skyline
+diagrams: [balance-sheet]
 ---
 
 ## 定義

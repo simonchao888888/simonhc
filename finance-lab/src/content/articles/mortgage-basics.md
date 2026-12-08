@@ -29,6 +29,9 @@ pubDate: 2026-12-08
 order: 1
 level: 入門
 reviewed: false
+theme: realestate
+cover: re-shilin-apartments
+diagrams: [amortization, grace]
 ---
 
 ## 定義

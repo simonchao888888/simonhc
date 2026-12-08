@@ -29,6 +29,9 @@ pubDate: 2026-12-08
 order: 27
 level: 入門
 reviewed: false
+theme: policy
+cover: po-cbc-front
+diagrams: [transmission, bond-price-yield]
 ---
 
 ## 定義

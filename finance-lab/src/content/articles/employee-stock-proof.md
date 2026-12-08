@@ -33,6 +33,8 @@ pubDate: 2026-12-08
 order: 11
 level: 入門
 reviewed: false
+theme: tech
+cover: tc-die-macro
 ---
 
 ## 定義

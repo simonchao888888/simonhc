@@ -32,6 +32,8 @@ pubDate: 2026-12-08
 order: 16
 level: 入門
 reviewed: false
+theme: banking
+cover: re-gavel-keys
 ---
 
 ## 定義

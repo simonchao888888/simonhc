@@ -1,0 +1,18 @@
+---
+// 響應式圖片：AVIF → WebP → JPEG，固定寬高比例避免版面位移；首屏主圖用 priority（不延遲載入、優先下載）
+import { byId, srcset, jpegUrl, credit, type Asset } from '../lib/media';
+interface Props { asset: Asset | string | undefined; sizes?: string; priority?: boolean; class?: string; alt?: string; showCredit?: boolean; decorative?: boolean }
+const { sizes = '(max-width: 700px) 100vw, 50vw', priority = false, class: cls = '', alt, showCredit = false, decorative = false } = Astro.props;
+const a: Asset | undefined = typeof Astro.props.asset === 'string' ? byId[Astro.props.asset] : Astro.props.asset;
+const cr = a ? credit(a) : '';
+---
+{a && (
+  <picture class={`pic ${cls}`}>
+    <source type="image/avif" srcset={srcset(a, 'avif')} sizes={sizes} />
+    <source type="image/webp" srcset={srcset(a, 'webp')} sizes={sizes} />
+    <img src={jpegUrl(a)} width={a.width} height={a.height} alt={decorative ? '' : (alt ?? a.alt_text)}
+      loading={priority ? 'eager' : 'lazy'} decoding={priority ? 'sync' : 'async'} fetchpriority={priority ? 'high' : 'auto'}
+      style={`object-position:${a.focal[0]}% ${a.focal[1]}%`} data-asset={a.asset_id} />
+    {showCredit && cr && <span class="credit"><a href={a.source_url} rel="noopener external" target="_blank">圖片：{cr}</a></span>}
+  </picture>
+)}

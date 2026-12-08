@@ -1,0 +1,51 @@
+---
+import Base from '../../layouts/Base.astro';
+import Picture from '../../components/Picture.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import NewsList from '../../components/NewsList.astro';
+import Subscribe from '../../components/Subscribe.astro';
+import { getCollection } from 'astro:content';
+import { THEME, THEME_ORDER, themeCover, eventTheme, credit } from '../../lib/media';
+import { events } from '../../lib/data';
+import { TOOLS } from '../../lib/tools';
+import { VIZ } from '../../components/viz/index';
+export function getStaticPaths() { return THEME_ORDER.map((theme) => ({ params: { theme } })); }
+const { theme } = Astro.params as { theme: string };
+const T = THEME[theme];
+const used = new Set<string>();
+const banner = themeCover(theme, used);
+const cr = banner ? credit(banner) : '';
+const arts = (await getCollection('articles')).filter((a) => a.data.theme === theme).sort((a, b) => a.data.order - b.data.order);
+const news = events.filter((e) => e.tier === 'green' && eventTheme(e) === theme).slice(0, 6);
+const vizIds = Object.entries(VIZ).filter(([, v]) => v.theme === theme).map(([k]) => k);
+const tools = TOOLS.filter((t) => arts.some((a) => a.data.tools.includes(t.slug)));
+const invest = theme === 'stocks' || theme === 'bonds';
+const ld = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: `${T.zh}｜八大金融主題`, description: T.desc, hasPart: arts.map((a) => ({ '@type': 'Article', headline: a.data.title, url: new URL(`/articles/${a.id}/`, Astro.site).href })) };
+---
+<Base title={`${T.zh}｜八大金融主題`} description={T.desc} head={false} jsonld={ld} crumbs={[['八大金融主題', '/topics/'], [T.zh]]}
+  ogImage={`/social/og/topic-${theme}.jpg`}>
+  <section class="banner">
+    <Picture asset={banner} priority sizes="100vw" />
+    <div class="wrap">
+      <nav class="crumbs" aria-label="麵包屑"><a href="/">首頁</a> ／ <a href="/topics/">八大金融主題</a> ／ <span>{T.zh}</span></nav>
+      <span class="kicker">{T.en}</span>
+      <h1>{T.zh}</h1>
+      <p class="lead">{T.desc}</p>
+    </div>
+    {cr && <span class="credit-line"><a href={banner!.source_url} rel="noopener external" target="_blank">圖片：{cr}</a></span>}
+  </section>
+  <div class="wrap section">
+    {invest && <p class="notice">本主題的文章、圖解與圖片僅供金融教育，說明制度與計算方式，不推薦任何個股、債券或基金，也不提供買賣建議。</p>}
+    <div class="sec-head"><div><span class="eyebrow">ARTICLES</span><h2>{T.zh}相關文章</h2></div>{T.learn && <a class="more" href={`/learn/${T.learn}/`}>學習中心分類</a>}</div>
+    {arts.length ? <div class="acards">{arts.map((a) => <ArticleCard a={a} used={used} />)}</div> : <p class="empty">本主題的文章撰寫中，先看看其他主題或<a href="/learn/">融資學習中心</a>。</p>}
+    {vizIds.length > 0 && <section><div class="sec-head" style="margin-top:40px"><div><span class="eyebrow">VISUAL GUIDES</span><h2>金融圖解</h2></div></div>
+      {vizIds.map((id) => { const V = VIZ[id].C; return <V />; })}</section>}
+    <div class="sec-head" style="margin-top:40px"><div><span class="eyebrow">OFFICIAL NEWS</span><h2>相關官方資訊</h2><p>依新聞標題、發布機構與關鍵字自動歸類到本主題的已查證公告。</p></div><a class="more" href="/daily/">每日金融資訊</a></div>
+    <NewsList items={news} used={used} empty="目前沒有歸類到本主題的已查證官方公告。" />
+    {tools.length > 0 && <><div class="sec-head" style="margin-top:40px"><div><span class="eyebrow">TOOLS</span><h2>相關試算工具</h2></div></div>
+      <div class="grid">{tools.map((t) => <a class="card" href={`/tools/${t.slug}/`}><h3>{t.name}</h3><p>{t.short}</p></a>)}</div></>}
+    <nav class="chips topic-nav" aria-label="其他主題">{THEME_ORDER.filter((t) => t !== theme).map((t) => <a href={`/topics/${t}/`}>{THEME[t].zh}</a>)}</nav>
+    <div style="margin-top:36px"><Subscribe source={`topic-${theme}`} compact /></div>
+  </div>
+</Base>
+<style>.topic-nav { margin-top: 36px; } .topic-nav a { color: var(--navy); border-color: var(--line); background: #fff; backdrop-filter: none; } .topic-nav a:hover { color: var(--blue); border-color: var(--blue); }</style>

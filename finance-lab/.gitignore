@@ -8,3 +8,10 @@ __pycache__/
 .env
 pipeline/.cache/
 tests/screenshots/*.tmp
+
+# 建置時產生的社群分享圖（scripts/social_images.py），不進版控
+public/social/
+
+# 視覺回歸截圖（本機產生；比較圖另存 docs/visual/）
+tests/visual/before/
+tests/visual/after/

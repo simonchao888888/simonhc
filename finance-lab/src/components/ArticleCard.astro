@@ -1,0 +1,18 @@
+---
+import Picture from './Picture.astro';
+import { articleCover } from '../lib/media';
+import { CATEGORIES } from '../content.config';
+interface Props { a: any; used?: Set<string>; big?: boolean; sizes?: string; priority?: boolean; desc?: boolean }
+const { a, used, big = false, sizes = '(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 380px', priority = false, desc = true } = Astro.props;
+const cover = articleCover(a, used);
+const mins = Math.max(3, Math.round((a.body ?? '').length / 500));
+---
+<a class={`acard${big ? ' big' : ''}`} href={`/articles/${a.id}/`}>
+  <Picture asset={cover} sizes={sizes} priority={priority} />
+  <div class="ac-in">
+    <span class="ac-k">{CATEGORIES[a.data.category as keyof typeof CATEGORIES]}・{a.data.level}</span>
+    <h3>{a.data.title}</h3>
+    {desc && <p>{a.data.description}</p>}
+    <span class="meta">查證 {a.data.verifiedAt.toISOString().slice(0, 10)}・閱讀約 {mins} 分鐘</span>
+  </div>
+</a>

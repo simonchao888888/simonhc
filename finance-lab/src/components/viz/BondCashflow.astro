@@ -1,0 +1,27 @@
+---
+import VizFrame from './VizFrame.astro';
+import { bondCashflows } from '../../lib/vizmath.mjs';
+const F = 1_000_000, C = 2, N = 5;
+const cf = bondCashflows({ face: F, coupon: C, years: N });
+const W = 520, H = 320, L = 16, Rm = 16, mid = 196, unit = 3.2 / 1000;   // 票息每 1,000 元約 3.2 單位高；本金以斷軸表示
+const bx = (t: number) => L + 30 + t * ((W - L - Rm - 60) / N), bw = 44;
+const f = (n: number) => Math.round(n).toLocaleString('zh-TW');
+const capH = 86;
+---
+<VizFrame id="bond-cashflow" title="債券票息現金流：每年收票息，到期拿回本金"
+  stats={[[f(F), '期初投入（元）'], [f(F * C / 100), '每年票息（元）'], [f(F * C / 100 * N), `${N} 年票息合計（元）`], [f(F), '到期返還本金（元）']]}
+  legend={[['#B89B62', '票息收入'], ['#2457A6', '本金（期初付出、到期收回）']]}
+  assume={`以面額 ${f(F)} 元平價買入、票面利率 ${C}%、每年付息一次、${N} 年到期，持有到期且發行人未違約；未計稅負、手續費與再投資收益。`}
+  formula="每年票息 ＝ 面額 × 票面利率；到期現金流 ＝ 最後一期票息 ＋ 面額。期初投入與到期本金的長條以斷軸縮短，票息長條依比例繪製。"
+  source="固定票息債券的現金流結構（教育示意）。"
+  table={{ head: ['時間', '票息（元）', '本金（元）', '合計（元）'], rows: cf.map((c) => [c.t === 0 ? '期初' : `第 ${c.t} 年`, f(c.coupon), f(c.principal), f(c.coupon + c.principal)]) }}>
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`期初投入 ${f(F)} 元，第 1 到 ${N} 年每年收到票息 ${f(F * C / 100)} 元，第 ${N} 年另收回本金 ${f(F)} 元`}>
+    <line x1={L} x2={W - Rm} y1={mid} y2={mid} stroke="#10243A" stroke-width="1.5" />
+    {cf.map((c) => (<g>
+      {c.principal < 0 && <g><rect x={bx(c.t) - bw / 2} y={mid} width={bw} height={capH} fill="#2457A6" opacity=".85" /><path d={`M${bx(c.t) - bw / 2 - 3},${mid + 52} l8,-6 l8,6 l8,-6 l8,6 l8,-6 l8,6`} stroke="#fff" stroke-width="5" fill="none" /><text x={bx(c.t)} y={mid + capH + 16} text-anchor="middle" class="note">−{f(-c.principal)}</text></g>}
+      {c.principal > 0 && <g><rect x={bx(c.t) - bw / 2} y={mid - capH - c.coupon * unit} width={bw} height={capH} fill="#2457A6" opacity=".85" /><path d={`M${bx(c.t) - bw / 2 - 3},${mid - capH - c.coupon * unit + 40} l8,-6 l8,6 l8,-6 l8,6 l8,-6 l8,6`} stroke="#fff" stroke-width="5" fill="none" /><text x={bx(c.t)} y={mid - capH - c.coupon * unit - 8} text-anchor="middle" class="note">+{f(c.principal)}</text></g>}
+      {c.coupon > 0 && <g><rect x={bx(c.t) - bw / 2} y={mid - c.coupon * unit} width={bw} height={c.coupon * unit} fill="#B89B62" /><text x={bx(c.t)} y={mid - c.coupon * unit - (c.principal > 0 ? capH + 24 : 6)} text-anchor="middle" class="ax">{c.principal > 0 ? '' : `+${f(c.coupon)}`}</text></g>}
+      <text x={bx(c.t)} y={c.principal < 0 ? mid - 8 : mid + 18} text-anchor="middle" class="ax">{c.t === 0 ? '期初' : `第${c.t}年`}</text>
+    </g>))}
+  </svg>
+</VizFrame>

@@ -29,6 +29,8 @@ pubDate: 2026-12-08
 order: 24
 level: 入門
 reviewed: false
+theme: stocks
+cover: st-chart-screens
 ---
 
 ## 定義

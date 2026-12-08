@@ -1,0 +1,17 @@
+---
+import VizFrame from './VizFrame.astro';
+import Flow from './Flow.astro';
+---
+<VizFrame id="credit-process" title="銀行授信流程：從申請到貸後管理"
+  assume="一般個人與企業授信的共通流程；各銀行文件、審核層級與時間依內規不同。"
+  formula="審核依銀行公會授信準則的五項原則（5P）：借款戶（People）、資金用途（Purpose）、償還來源（Payment）、債權保障（Protection）、授信展望（Perspective）。"
+  source='中華民國銀行公會會員授信準則；財團法人金融聯合徵信中心信用報告與評分說明（見〈銀行授信制度怎麼運作？〉文末來源）。'>
+  <Flow steps={[
+    { t: '申請與文件', d: '身分、收入與財力證明、資金用途；企業另附財報與營運資料。', tag: '借款人準備' },
+    { t: '徵信', d: '查詢聯徵信用報告與評分、往來紀錄、負債與收支狀況。', tag: 'People／Payment' },
+    { t: '審核（5P）', d: '評估用途是否合理、還款來源是否穩定、擔保是否足夠。', tag: 'Purpose／Protection' },
+    { t: '核貸條件', d: '決定額度、利率（指標＋加碼）、期限、擔保與保證人。', tag: 'Perspective' },
+    { t: '對保與撥款', d: '簽約、設定抵押或質權、撥款入帳，開始計息。', tag: '契約生效' },
+    { t: '貸後管理', d: '按期繳款、覆審與擔保品追蹤；遲繳會留下信用紀錄。', tag: '持續追蹤' },
+  ]} />
+</VizFrame>

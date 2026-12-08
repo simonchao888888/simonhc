@@ -27,6 +27,8 @@ pubDate: 2026-12-08
 order: 21
 level: 入門
 reviewed: false
+theme: banking
+cover: bk-calculator-bills
 ---
 
 ## 定義
