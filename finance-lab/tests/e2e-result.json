@@ -1,7 +1,7 @@
 {
- "at": "2026-12-08T05:27:03.606Z",
+ "at": "2026-12-08T05:33:34.218Z",
  "total": 492,
- "failed": 4,
+ "failed": 0,
  "results": [
   {
    "name": "desktop / 200",
@@ -1110,8 +1110,8 @@
   },
   {
    "name": "desktop /admin/ 表單欄位皆有標籤",
-   "ok": false,
-   "info": "2"
+   "ok": true,
+   "info": "0"
   },
   {
    "name": "desktop /admin/ 無水平捲動",
@@ -1180,8 +1180,8 @@
   },
   {
    "name": "desktop /search/ 表單欄位皆有標籤",
-   "ok": false,
-   "info": "1"
+   "ok": true,
+   "info": "0"
   },
   {
    "name": "desktop /search/ 無水平捲動",
@@ -2335,8 +2335,8 @@
   },
   {
    "name": "mobile /admin/ 表單欄位皆有標籤",
-   "ok": false,
-   "info": "2"
+   "ok": true,
+   "info": "0"
   },
   {
    "name": "mobile /admin/ 無水平捲動",
@@ -2405,8 +2405,8 @@
   },
   {
    "name": "mobile /search/ 表單欄位皆有標籤",
-   "ok": false,
-   "info": "1"
+   "ok": true,
+   "info": "0"
   },
   {
    "name": "mobile /search/ 無水平捲動",

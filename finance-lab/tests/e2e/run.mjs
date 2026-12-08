@@ -18,6 +18,7 @@ for (const [vp, size] of [['desktop', { width: 1366, height: 900 }], ['mobile', 
     page.on('pageerror', (e) => errors.push(e.message));
     page.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource|api\//.test(m.text())) errors.push(m.text()); });
     const r = await page.goto(BASE + p, { waitUntil: 'load' });
+    await page.waitForTimeout(150); // 讓延遲載入的元件（Pagefind）完成初始化
     check(`${vp} ${p} 200`, r.status() === 200, String(r.status()));
     check(`${vp} ${p} 無 JS 錯誤`, errors.length === 0, errors.join(' | ').slice(0, 200));
     const a11y = await page.evaluate(() => {

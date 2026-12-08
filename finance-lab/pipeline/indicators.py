@@ -94,7 +94,7 @@ def build_one(ind: dict, prev: dict | None) -> dict:
     elif sid == "datagov_consumer_loans":
         urls = parsers.datagov_meta(fetch("https://data.gov.tw/api/v2/rest/dataset/6549", accept="application/json"))
         csv_url = next((u for u in urls if "csv" in u.lower()), urls[0])
-        rows = parsers.consumer_loans_csv(fetch(csv_url, accept="text/csv"))
+        rows = parsers.consumer_loans_csv(fetch(csv_url, accept="*/*"))  # 央行伺服器對 Accept: text/csv 回 406
         out.update(value=round(rows[-1][1] / 100, 0), period=rows[-1][0], history=[{"date": d, "v": round(v / 100, 0)} for d, v in rows[-36:]])
     else:
         raise ValueError(f"未支援的來源 {sid}")

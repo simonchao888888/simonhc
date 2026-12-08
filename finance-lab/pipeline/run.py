@@ -80,7 +80,7 @@ def probe() -> dict:
     for ds in ("9158", "6019", "6549"):
         try:
             urls = parsers.datagov_meta(fetch(f"https://data.gov.tw/api/v2/rest/dataset/{ds}", accept="application/json"))
-            head = fetch(urls[0], accept="text/csv")[:4000]
+            head = fetch(urls[0], accept="*/*")[:4000]
             for enc in ("utf-8-sig", "big5", "cp950"):
                 try:
                     txt = head.decode(enc); break
