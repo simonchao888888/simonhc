@@ -10,7 +10,8 @@ WIDTHS = [480, 960, 1600]          # 一般圖片
 HERO_WIDTHS = [480, 960, 1600, 1920]
 EMAIL_W = 960                      # 電子報與社群分享用 JPEG
 AVIF_Q, WEBP_Q, JPEG_Q = 50, 74, 80
-ENC_VERSION = 1                    # 改了尺寸或壓縮參數就加 1：檔名跟著變，瀏覽器的長效快取不會拿到舊檔
+ENC_VERSION = 1                    # 改了壓縮參數就加 1：檔名跟著變，瀏覽器的長效快取不會拿到舊檔
+PLAN_VERSION = 2                   # 改了尺寸規劃（例如來源圖不夠大時補上原生寬度）就加 1：只重做受影響的圖
 
 
 def sha256(b: bytes) -> str:
@@ -98,9 +99,10 @@ def derivatives(img: Image.Image, out_base: Path, widths: list[int]) -> dict:
     大圖降品質後仍超過大小上限時（例如滿版細字的債券掃描檔），改把該尺寸縮小 15% 再試，最多三次，不低於 960px。"""
     out_base.parent.mkdir(parents=True, exist_ok=True)
     made, sizes = [], {}
-    for w in widths:
-        if w > img.width and made:
-            continue                        # 不放大；至少保留一個尺寸
+    plan = [w for w in widths if w <= img.width]
+    if not plan or (img.width > plan[-1] * 1.25 and img.width < widths[-1]):
+        plan.append(img.width)              # 來源圖不夠做下一個尺寸時，補一個原生寬度（不放大）
+    for w in plan:
         im = img if w >= img.width else img.resize((w, round(w / img.width * img.height)), Image.Resampling.LANCZOS)
         for attempt in range(4):
             if made and im.width <= made[-1]:

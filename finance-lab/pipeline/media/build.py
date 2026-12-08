@@ -65,6 +65,18 @@ def run() -> dict:
             continue
         for c in p.lookup([e["ref"] for e in es]):
             meta[(prov, c.ref)] = c
+        if prov == "commons":
+            # 寬幅照片裁成 3:2 後，1920px 縮圖不夠做出 1600（主視覺 1920）的大圖 → 改抓 3840px 標準縮圖
+            def need(e):
+                c = meta.get((prov, e["ref"]))
+                if not c or not c.height:
+                    return False
+                top = images.HERO_WIDTHS[-1] if ("hero" in e.get("roles", []) or e["category"] == "hero") else images.WIDTHS[-1]
+                return c.width > 1920 and c.width / c.height > images.RATIO and top * (c.width / c.height) / images.RATIO > 1920
+            wide = [e["ref"] for e in es if need(e)]
+            if wide:
+                for c in p.lookup(wide, width=3840):
+                    meta[(prov, c.ref)] = c
 
     assets, seen_hash, seen_dhash = [], {}, {}
     for e in entries:
@@ -102,7 +114,8 @@ def run() -> dict:
         roles = e.get("roles", [])
         widths = images.HERO_WIDTHS if ("hero" in roles or catg == "hero") else images.WIDTHS
         old = existing.get(aid)
-        if (old and old.get("storage_path") == f"/media/{catg}/{aid}-{variant}"
+        plan = f"{box[2] - box[0]}x{box[3] - box[1]}:{','.join(map(str, widths))}:{images.PLAN_VERSION}"  # 母版大小與尺寸規劃
+        if (old and old.get("storage_path") == f"/media/{catg}/{aid}-{variant}" and old.get("plan") == plan
                 and all((PUBLIC / old["storage_path"].lstrip("/")).with_name(n).exists() for n in old.get("files", {}))
                 and all(sz <= images.budget_for(n) for n, sz in old.get("files", {}).items())):
             files, made, jpeg = old["files"], old["widths"], old["jpeg_width"]
@@ -118,7 +131,7 @@ def run() -> dict:
             "attribution": c.attribution, "usage_rights": usage_rights(lic, c.provider), "ai_generated": False, "tier": 3,
             "alt_text": e["alt"], "focal": focal, "subject": list(subject), "crop": [round(v / d * 100, 1) for v, d in zip(box, img.size * 2)], "width": top, "height": round(top / images.RATIO),
             "file_size": sum(files.values()), "files": files, "widths": made, "jpeg_width": jpeg,
-            "storage_path": f"/media/{catg}/{aid}-{variant}", "content_hash": h, "dhash": dh, "original_size": [c.width, c.height],
+            "storage_path": f"/media/{catg}/{aid}-{variant}", "plan": plan, "content_hash": h, "dhash": dh, "original_size": [c.width, c.height],
             "created_at": (old or {}).get("created_at", now), "last_used_at": (old or {}).get("last_used_at"), "usage_count": (old or {}).get("usage_count", 0),
         })
         report["ok"].append(aid)

@@ -30,7 +30,7 @@ order: 24
 level: 入門
 reviewed: false
 theme: stocks
-cover: st-chart-screens
+cover: st-wall-street
 ---
 
 ## 定義

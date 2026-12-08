@@ -167,7 +167,7 @@ def square(title: str, kicker: str, asset: dict | None, out: Path):
     ph = photo(asset)
     if ph:
         img.paste(cover(ph, W, 560, tuple(asset.get("focal", (50, 50)))), (0, 0))
-        img.paste(Image.new("RGB", (W, 560), NAVY_DEEP), (0, 0), gradient(W, 560, [(0, 40), (.7, 60), (1, 235)], False))
+        img.paste(Image.new("RGB", (W, 560), NAVY_DEEP), (0, 0), gradient(W, 560, [(0, 205), (.24, 95), (.6, 60), (1, 235)], False))
     d = ImageDraw.Draw(img)
     brand_line(d, 60, 52, 30)
     d.rectangle([0, 560, W, H], fill=NAVY)
@@ -190,7 +190,7 @@ def story(title: str, kicker: str, points: list[str], asset: dict | None, out: P
     ph = photo(asset)
     if ph:
         img.paste(cover(ph, W, 820, tuple(asset.get("focal", (50, 50)))), (0, 0))
-        img.paste(Image.new("RGB", (W, 820), NAVY), (0, 0), gradient(W, 820, [(0, 60), (.65, 70), (1, 255)], False))
+        img.paste(Image.new("RGB", (W, 820), NAVY), (0, 0), gradient(W, 820, [(0, 200), (.2, 90), (.65, 70), (1, 255)], False))
     d = ImageDraw.Draw(img)
     brand_line(d, 64, 72, 34)
     d.line([(64, 800), (170, 800)], fill=GOLD, width=7)
