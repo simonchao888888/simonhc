@@ -13,6 +13,7 @@
   function load() {
     if (!$('#kpis')) return;
     call('stats').then(function (r) { return r.json(); }).then(function (s) {
+      if (s && s.ok === false) throw new Error(s.error || '後台 API 回傳錯誤');
       $('#login').hidden = true; $('#app').hidden = false; $('#app2') && ($('#app2').hidden = false); $('#role').textContent = '角色：' + s.role + '・郵件服務：' + s.provider;
       var r = s.rates_30d || {}, t = r.total || 0;
       var k = [['有效訂閱人數', s.active], ['待確認', s.pending], ['今日新增訂閱', s.today_confirmed], ['訂閱確認率（30 天）', s.confirm_rate_30d == null ? '—' : (s.confirm_rate_30d * 100).toFixed(1) + '%'],
@@ -23,7 +24,7 @@
       $('#alerts').innerHTML = (s.alerts || []).map(function (a) { return '<div>［' + esc(a.level) + '］' + esc(a.at) + ' ' + esc(a.message) + '</div>'; }).join('') || '沒有未處理的警示。';
       $('#sw-send').checked = s.settings.send_enabled === 'true'; $('#sw-pause').checked = s.settings.pipeline_paused === 'true';
       loadLogs(); search();
-    }).catch(function (e) { var m = $('#login .msg'); m.className = 'msg err'; m.textContent = e.message === '未授權' ? 'Token 錯誤' : '連不上後台 API（Worker 尚未部署或網路問題）'; });
+    }).catch(function (e) { var m = $('#login .msg'); m.className = 'msg err'; m.textContent = e.message === '未授權' ? 'Token 錯誤' : /Failed to fetch|NetworkError|Load failed|JSON/.test(e.message) ? '連不上後台 API（Worker 尚未部署或網路問題）' : e.message; });
   }
   function loadLogs() { call('logs').then(function (r) { return r.json(); }).then(function (l) {
     $('#logs').innerHTML = '<h3>內容錯誤回報</h3>' + (l.reports.map(function (x) { return '<div>' + esc(x.at) + '［' + esc(x.category) + '］' + esc(x.page) + '：' + esc(x.message) + '</div>'; }).join('') || '無') +

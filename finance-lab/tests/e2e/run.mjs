@@ -63,6 +63,18 @@ for (const [vp, size] of [['desktop', { width: 1366, height: 900 }], ['mobile', 
   if (vp === 'mobile') { await page.goto(BASE + '/'); await page.click('.menu-btn'); check('mobile 選單可展開', await page.isVisible('#nav a[href="/learn/"]')); await page.screenshot({ path: `${OUT}mobile_menu.png` }); }
   await ctx.close();
 }
+// 訂閱表單：寄信服務尚未開放時顯示「即將開放」並停用；開放時維持可填寫
+for (const open of [false, true]) {
+  const c = await browser.newContext(); const pg = await c.newPage();
+  await c.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.fulfill({ status: 200, body: '' }));
+  await c.route('**/api/health', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true, features: { subscribe: open, report: open } }) }));
+  await pg.goto(BASE + '/'); await pg.waitForTimeout(300);
+  const f = 'form[data-source=home-hero]';
+  const disabled = await pg.isDisabled(`${f} input[name=email]`), btn = (await pg.textContent(`${f} button`)).trim();
+  if (open) check('寄信服務開放時：訂閱表單可填寫', !disabled && btn !== '即將開放', btn);
+  else check('寄信服務未開放時：訂閱表單顯示即將開放並停用', disabled && btn === '即將開放' && /即將開放/.test(await pg.textContent(`${f} .msg`)), btn);
+  await c.close();
+}
 // 內部連結檢查
 const ctx = await browser.newContext(); const page = await ctx.newPage();
 const seen = new Set(), broken = [];

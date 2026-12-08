@@ -1,10 +1,17 @@
 # Simon 金融知識研究所 Worker（finance.simonhc.com）
-# 部署前：wrangler d1 create simon-finance → 把 database_id 填到下方；secrets 用 wrangler secret put 設定（見 ../EMAIL_SETUP.md、../DEPLOYMENT.md）
+# 部署：Cloudflare Workers Builds 連結 GitHub main（根目錄 /finance-lab/worker，監看路徑 finance-lab/worker/*），push 後自動 npx wrangler deploy。
+# 資料表：Worker 第一次收到請求時自動建立（src/schema.js，由 migrations/ 產生）。
+# 內部金鑰 HASH_KEY、EMAIL_ENC_KEY：部署時缺少才自動產生（見下方 [build]）；寄信金鑰與後台密碼由 Simon 在 Cloudflare 設定（見 ../EMAIL_SETUP.md、../DEPLOYMENT.md）。
 name = "simon-finance"
 main = "src/index.js"
 account_id = "15a46f61a981ad12cdc2631cb04a5638"
 compatibility_date = "2026-11-01"
 routes = [{ pattern = "finance.simonhc.com", custom_domain = true }]
+
+# 每次 wrangler deploy 前執行：只在 Workers Builds 的 main 分支、且金鑰不存在時，於 Cloudflare 端隨機產生 HASH_KEY／EMAIL_ENC_KEY。
+# 絕不覆寫既有金鑰、不輸出金鑰值；本機 wrangler dev 不會動作。說明見 scripts/ensure-secrets.mjs。
+[build]
+command = "node scripts/ensure-secrets.mjs"
 
 [vars]
 ENVIRONMENT = "production"
