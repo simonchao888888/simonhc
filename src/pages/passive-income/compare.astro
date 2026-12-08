@@ -1,23 +1,23 @@
 ---
 import PiShell from '../../components/PiShell.astro';
-import { slim, CATS } from '../../lib/pi';
+import { slim, cats } from '../../lib/pi';
 const data = slim();
 ---
-<PiShell title="被動收入比較工具" description="選 2~4 種被動收入模式，並排比較淨收益率、稅後現金流、本金風險、流動性、時間與 SPI。" active="compare" crumbs={[['收入模式比較']]}>
+<PiShell title="被動收入比較工具" description="選 2~4 種被動收入模式，並排比較經濟淨收益率、稅後現金流、壓力測試、本金風險、流動性、時間與現金流品質指數 CQI。" active="compare" crumbs={[['收入模式比較']]}>
   <h1>收入模式比較工具</h1>
-  <p class="lead">最多選 4 種並排比較。所有情境都是不含貸款的全額自有資金試算；風險不同的模式，收益率不能單獨比高低。</p>
+  <p class="lead2">最多選 4 種並排比較。所有情境都是不含貸款的全額自有資金試算；風險不同的模式，收益率不能單獨比高低。</p>
   <form class="form" id="pick">
     {[0, 1, 2, 3].map((i) => (
       <label>模式 {i + 1}<select name={`s${i}`}><option value="">（不選）</option>
-        {Object.entries(CATS).map(([k, v]) => <optgroup label={v}>{data.filter((d) => d.cat === k).map((d) => <option value={d.id}>{d.name}</option>)}</optgroup>)}
+        {cats.filter((c) => data.some((d) => d.cat20 === c.id)).map((c) => <optgroup label={c.name}>{data.filter((d) => d.cat20 === c.id).map((d) => <option value={d.id}>{d.name}</option>)}</optgroup>)}
       </select></label>
     ))}
   </form>
   <div id="cmp" class="pi-tw" style="margin-top:14px"></div>
-  <p class="muted">「—」代表資料不足、本站不估算。SPI 只在收益情境錨定於可查證數據時計算。</p>
+  <p class="muted">「—」代表資料不足、本站不估算。CQI 只在收益情境錨定於市場數據時計算；不同收入本質（投資、租賃、營運）不應只比分數高低。</p>
   <script type="application/json" id="pi-data" set:html={JSON.stringify(data)} />
   <script>
-    import { fmtMoney, fmtPct, fmtYears } from '../../lib/pi-calc.mjs';
+    import { fmtMoney, fmtPct, fmtYears, NATURE_LABEL as NAT } from '../../lib/pi-calc.mjs';
     const data = JSON.parse(document.getElementById('pi-data')!.textContent!);
     const by = Object.fromEntries(data.map((d: any) => [d.id, d]));
     const form = document.getElementById('pick') as HTMLFormElement, box = document.getElementById('cmp')!;
@@ -26,10 +26,12 @@ const data = slim();
     init.forEach((id, i) => { if (sel[i] && by[id]) sel[i].value = id; });
     const L = ['', '極低', '低', '中', '高', '極高'], P = ['', '高度主動', '主動', '半被動', '被動', '高度被動'], Q = ['', '極差', '差', '中', '佳', '極佳'];
     const rows: [string, (d: any) => string][] = [
-      ['類別', (d) => d.catLabel],
-      ['SPI 綜合品質', (d) => (d.m.spi != null ? `<b>${d.m.spi.toFixed(0)}</b>（${d.m.grade}）` : `—<br><small>${d.m.spiReason}</small>`)],
+      ['分類', (d) => d.catLabel],
+      ['收入本質', (d) => NAT[d.nature] || d.nature],
+      ['研究狀態', (d) => d.status],
+      ['CQI 現金流品質', (d) => (d.m.cqi != null ? `<b>${d.m.cqi.toFixed(0)}</b>（${d.m.grade}）${d.m.ranked ? '' : `<br><small>未排名：${d.m.cqiReason}</small>`}` : `—<br><small>${d.m.cqiReason}</small>`)],
       ['情境本金', (d) => (d.scenario ? fmtMoney(d.scenario.capital) : '—')],
-      ['稅前淨收益率', (d) => (d.m.yieldEcon != null ? fmtPct(d.m.yieldEcon) : '—')],
+      ['經濟淨收益率（扣本金回收）', (d) => (d.m.yieldEcon != null ? fmtPct(d.m.yieldEcon) : '—')],
       ['稅後淨現金流／年', (d) => (d.m.netAfter != null ? fmtMoney(d.m.netAfter) : d.m.netPre != null ? fmtMoney(d.m.netPre) + '（稅前）' : '—')],
       ['CSE 每百萬淨現金流', (d) => (d.m.cse != null ? fmtMoney(d.m.cse) : '—')],
       ['本金回收期', (d) => (!d.scenario ? '—' : d.scenario.principalRetained ? '本金仍在' : fmtYears(d.m.payback))],

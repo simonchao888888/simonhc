@@ -1,0 +1,19 @@
+---
+import PiShell from '../../components/PiShell.astro';
+import { factcheck, srcById, entryById, BASE } from '../../lib/pi';
+const fc = factcheck;
+const tone: Record<string, string> = { 確認: 'pos', 修正: 'neg', 補充: 'gold', 改分類: 'fin', 待查證: 'na' };
+const count = (v: string) => fc.items.filter((x: any) => x.verdict === v).length;
+---
+<PiShell title="事實查核報告" description={`被動收入研究所 ${fc.date} 事實查核：${fc.items.length} 項關鍵數字的原始值、查證結果、來源與修正理由，以及實際搜尋關鍵字與尚未覆蓋的領域。`} active="fact-check" crumbs={[['事實查核']]}>
+  <h1>事實查核報告</h1>
+  <p class="lead2">{fc.date} 抽查 {fc.items.length} 項關鍵數字：確認 {count('確認')}、修正 {count('修正')}、補充 {count('補充')}、改分類 {count('改分類')}、待查證 {count('待查證')}。每項修正都改到底層資料與公式，不只改畫面。</p>
+  <div class="pi-tw"><table class="t"><thead><tr><th>#</th><th>項目</th><th>原始</th><th>查證後</th><th>結果</th><th>理由</th><th>來源</th></tr></thead><tbody>
+    {fc.items.map((x: any) => <tr><td>{x.n}</td><td>{x.entry && entryById[x.entry] ? <a href={`${BASE}${x.entry}/`}>{x.item}</a> : x.item}</td><td>{x.before}</td><td><b>{x.after}</b></td><td><span class={`tag ${tone[x.verdict]}`}>{x.verdict}</span></td><td>{x.reason}</td><td>{x.src.map((s: string) => <a href={srcById[s].url} target="_blank" rel="noopener" style="display:block">{srcById[s].title}（{srcById[s].grade}）</a>)}</td></tr>)}
+  </tbody></table></div>
+  <h2>實際搜尋關鍵字</h2>
+  <p class="lead2">我們沒有搜尋整個網際網路。以下是本次查核實際使用的關鍵字；未列出的領域不代表沒有資料。</p>
+  <ul class="dots">{fc.searches.map(([d, q]: string[]) => <li><span class="muted">{d}</span>　{q}</li>)}</ul>
+  <h2>尚未覆蓋的領域</h2>
+  <ul class="dots">{fc.notCovered.map((x: string) => <li>{x}</li>)}</ul>
+</PiShell>

@@ -1,0 +1,43 @@
+---
+import PiShell from '../../components/PiShell.astro';
+import { BASE, natureLabel } from '../../lib/pi';
+import { CALCS } from '../../lib/pi-calc.mjs';
+const list = Object.entries(CALCS) as [string, any][];
+---
+<PiShell title="12 個被動收入互動試算器" description="股息、債券、股票出借、股票質押壓力測試、房地產出租報酬、房貸槓桿、動產租賃、設備使用率、自助事業、數位產品、資產提領與財務自由計算機。所有試算共用同一套公式。" active="tools" crumbs={[['試算工具']]}>
+  <h1>互動試算工具</h1>
+  <p class="lead2">所有計算都由網站同一份公式程式（pi-calc.mjs）產生，結果分開標示收入、費用、稅、本金與借款。AI 不參與計算。預設值只是範例，請換成你自己的數字。</p>
+  <div class="toolnav">
+    {list.map(([id, c]) => <a href={`#${id}`}><b>{c.title}</b><small>{natureLabel[c.nature]}</small></a>)}
+    <a href={BASE + 'fire/'}><b>財務自由計算機</b><small>目標資產與達成年數</small></a>
+  </div>
+  {list.map(([id, c]) => (
+    <section id={id} style="scroll-margin-top:12px">
+      <h2>{c.title} <span class={`tag ${['inv', 'rent', 'op'].includes(c.nature) ? 'gold' : 'fin'}`} style="vertical-align:middle">{natureLabel[c.nature]}</span></h2>
+      <p class="lead2">{c.desc}</p>
+      <div class="calc" data-calc={id}>
+        <form class="in" onsubmit="return false">
+          {c.inputs.map(([k, label, def, step, unit]: any[]) => <label>{label}<input type="number" name={k} value={def} step={step} inputmode="decimal" /><span class="u">{unit}</span></label>)}
+          <button type="reset" class="btns">還原預設值</button>
+        </form>
+        <div class="out" aria-live="polite"></div>
+      </div>
+    </section>))}
+  <p class="muted">圖例：<span class="tag pos">綠字＝收入</span><span class="tag">灰字＝費用、稅</span><span class="tag neg">紅字＝風險指標或負值</span><span class="tag gold">棕字＝借款（負債）</span>。所有結果為教育試算，不是投資建議。</p>
+  <script>
+    import { CALCS, fmtCalc } from '../../lib/pi-calc.mjs';
+    const KIND: Record<string, string> = { income: '收入', cost: '費用', tax: '稅', principal: '本金／資產', debt: '借款', warn: '風險' };
+    for (const box of document.querySelectorAll<HTMLElement>('[data-calc]')) {
+      const id = box.dataset.calc!; const c = (CALCS as any)[id]; const form = box.querySelector('form')!; const out = box.querySelector('.out')!;
+      const run = () => {
+        const p: Record<string, number> = {};
+        for (const [k, , def] of c.inputs) { const v = parseFloat((form.elements.namedItem(k) as HTMLInputElement).value); p[k] = isFinite(v) ? v : def; }
+        out.innerHTML = c.run(p).map((r: any) => r.f === 'text' ? `<div class="r warn"><span>⚠ ${r.note}</span></div>`
+          : `<div class="r ${r.kind}"><span>${r.k}<span class="kd">${KIND[r.kind] || ''}</span></span><b>${fmtCalc(r)}</b>${r.note ? `<small>${r.note}</small>` : ''}</div>`).join('');
+      };
+      form.addEventListener('input', run); form.addEventListener('reset', () => setTimeout(run));
+      let used = false; form.addEventListener('input', () => { if (!used) { used = true; (window as any).piTrack?.('pi_sim'); } });
+      run();
+    }
+  </script>
+</PiShell>

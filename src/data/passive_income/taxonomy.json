@@ -1,0 +1,409 @@
+{
+ "groups": {
+  "A": {
+   "name": "金融資產",
+   "en": "Financial assets"
+  },
+  "B": {
+   "name": "不動產及空間",
+   "en": "Real estate & space"
+  },
+  "C": {
+   "name": "動產及設備租賃",
+   "en": "Movable assets & equipment"
+  },
+  "D": {
+   "name": "實體營運及能源",
+   "en": "Operations & energy"
+  },
+  "E": {
+   "name": "數位與商業權利",
+   "en": "Digital & rights"
+  }
+ },
+ "natures": {
+  "inv": {
+   "name": "投資收益",
+   "desc": "利息、股利、配息等資產本身產生的收益"
+  },
+  "rent": {
+   "name": "租賃/使用權收入",
+   "desc": "把資產或權利的使用權交給他人而收取的租金、權利金、借券費"
+  },
+  "op": {
+   "name": "營運利潤",
+   "desc": "需要經營、獲客、維護才能產生的事業利潤"
+  },
+  "fin": {
+   "name": "融資現金流",
+   "desc": "借來的錢。會增加負債與利息，不是收入"
+  },
+  "sale": {
+   "name": "資產出售/提領",
+   "desc": "賣掉部分資產換現金，例如 4% 提領"
+  },
+  "prin": {
+   "name": "本金返還",
+   "desc": "拿回自己投入的本金，不是獲利"
+  },
+  "inst": {
+   "name": "退休及制度給付",
+   "desc": "勞保、勞退、年金等制度性給付"
+  }
+ },
+ "ranked": [
+  "inv",
+  "rent",
+  "op"
+ ],
+ "statuses": [
+  "待研究",
+  "研究中",
+  "資料不足",
+  "待法規確認",
+  "待人工審核",
+  "已查證",
+  "已公開",
+  "已過期"
+ ],
+ "tw": {
+  "Y": "一般自然人可參與",
+  "C": "通常需公司或特許",
+  "L": "法規受限",
+  "?": "待查證"
+ },
+ "lic": {
+  "0": "一般不需執照",
+  "1": "需登記／執照／許可",
+  "?": "待查證"
+ },
+ "cats": [
+  {
+   "id": "deposits",
+   "group": "A",
+   "name": "銀行存款與貨幣市場",
+   "en": "Deposits & money market",
+   "desc": "本金波動最小的現金停泊處，收益幾乎等於利率。",
+   "color": "#2C6E9B",
+   "n": 1
+  },
+  {
+   "id": "equities",
+   "group": "A",
+   "name": "股票與基金",
+   "en": "Stocks & funds",
+   "desc": "靠企業獲利分配股利；配息不等於總報酬。",
+   "color": "#1F5A7A",
+   "n": 2
+  },
+  {
+   "id": "fixed-income",
+   "group": "A",
+   "name": "債券與固定收益",
+   "en": "Bonds & fixed income",
+   "desc": "收票息，但利率變動會讓價格上下波動。",
+   "color": "#3B6F8F",
+   "n": 3
+  },
+  {
+   "id": "lending",
+   "group": "A",
+   "name": "金融資產使用權與信用收入",
+   "en": "Securities lending & credit",
+   "desc": "出借股票或資金收取費用與利息，承擔對手違約風險。",
+   "color": "#24506B",
+   "n": 4
+  },
+  {
+   "id": "residential",
+   "group": "B",
+   "name": "住宅租賃",
+   "en": "Residential rental",
+   "desc": "最常見的收租模式；新竹多數地段租金淨收益低於定存。",
+   "color": "#2F7A5B",
+   "n": 5
+  },
+  {
+   "id": "commercial",
+   "group": "B",
+   "name": "商業及工業不動產",
+   "en": "Commercial & industrial",
+   "desc": "店面、商辦、廠房：租金較高但空置期長、門檻高。",
+   "color": "#3C6E4F",
+   "n": 6
+  },
+  {
+   "id": "land-space",
+   "group": "B",
+   "name": "土地與特殊空間",
+   "en": "Land & special space",
+   "desc": "車位、空地、屋頂基地台、廣告牆等「不是房子」的空間。",
+   "color": "#4F7A3A",
+   "n": 7
+  },
+  {
+   "id": "space-ops",
+   "group": "B",
+   "name": "空間營運及不動產證券化",
+   "en": "Space operations & REITs",
+   "desc": "包租、迷你倉、REITs：不必擁有整棟也能參與不動產現金流。",
+   "color": "#2E6B62",
+   "n": 8
+  },
+  {
+   "id": "vehicles",
+   "group": "C",
+   "name": "交通工具",
+   "en": "Vehicles & vessels",
+   "desc": "汽機車、露營車、遊艇、貨櫃：多數需要特許與高額保險。",
+   "color": "#8A5A2B",
+   "n": 9
+  },
+  {
+   "id": "industrial",
+   "group": "C",
+   "name": "工業與工程設備",
+   "en": "Industrial equipment",
+   "desc": "挖土機、堆高機、發電機：利用率決定一切。",
+   "color": "#7A4E2A",
+   "n": 10
+  },
+  {
+   "id": "pro-gear",
+   "group": "C",
+   "name": "專業設備",
+   "en": "Professional gear",
+   "desc": "相機、無人機、GPU 伺服器：折舊快、需求集中在專業客群。",
+   "color": "#946A3A",
+   "n": 11
+  },
+  {
+   "id": "consumer-rental",
+   "group": "C",
+   "name": "生活及娛樂用品",
+   "en": "Consumer goods rental",
+   "desc": "露營用品、嬰兒用品、禮服：單價低、管理與清潔成本高。",
+   "color": "#A0703F",
+   "n": 12
+  },
+  {
+   "id": "self-service",
+   "group": "D",
+   "name": "自助式商業",
+   "en": "Self-service business",
+   "desc": "洗衣、販賣機、夾娃娃機：場租與設備汰換是主要成本。",
+   "color": "#B0552F",
+   "n": 13
+  },
+  {
+   "id": "energy",
+   "group": "D",
+   "name": "能源與基礎設施",
+   "en": "Energy & infrastructure",
+   "desc": "光電、儲能、充電站：躉購費率與設備壽命決定回本。",
+   "color": "#C27A2C",
+   "n": 14
+  },
+  {
+   "id": "agri",
+   "group": "D",
+   "name": "農業與生產資產",
+   "en": "Agricultural assets",
+   "desc": "農機、溫室、冷藏設備：受天候與法規影響大，資料最少。",
+   "color": "#6F7A2E",
+   "n": 15
+  },
+  {
+   "id": "knowledge",
+   "group": "E",
+   "name": "知識及數位產品",
+   "en": "Knowledge & digital products",
+   "desc": "課程、電子書、模板：建置時間長，獲客成本常被低估。",
+   "color": "#6A4FA0",
+   "n": 16
+  },
+  {
+   "id": "software",
+   "group": "E",
+   "name": "AI與軟體",
+   "en": "AI & software",
+   "desc": "SaaS、API、外掛：可複製性最高，但維護與客服不會消失。",
+   "color": "#5A4A9A",
+   "n": 17
+  },
+  {
+   "id": "ip",
+   "group": "E",
+   "name": "智慧財產權",
+   "en": "Intellectual property",
+   "desc": "專利、版稅、素材授權：作品一次產出，權利金長期分潤。",
+   "color": "#7B4E8E",
+   "n": 18
+  },
+  {
+   "id": "traffic",
+   "group": "E",
+   "name": "流量與商業權利",
+   "en": "Traffic & business rights",
+   "desc": "YouTube、聯盟行銷、加盟權利金：流量來源與平台規則是風險。",
+   "color": "#8A4F7A",
+   "n": 19
+  },
+  {
+   "id": "special",
+   "group": "E",
+   "name": "特殊金融及制度型現金流",
+   "en": "Special & institutional",
+   "desc": "選擇權收權利金、加密資產質押、勞保年金：規則複雜，需特別小心。",
+   "color": "#4A5568",
+   "n": 20
+  }
+ ],
+ "synonyms": [
+  {
+   "keys": [
+    "股票收租",
+    "借券",
+    "出借股票",
+    "股票出借"
+   ],
+   "terms": [
+    "股票出借",
+    "借券",
+    "ETF出借"
+   ]
+  },
+  {
+   "keys": [
+    "房子收租",
+    "收租",
+    "當房東",
+    "包租公"
+   ],
+   "terms": [
+    "住宅",
+    "出租",
+    "套房",
+    "整層"
+   ]
+  },
+  {
+   "keys": [
+    "遊艇租賃",
+    "遊艇出租",
+    "租遊艇"
+   ],
+   "terms": [
+    "遊艇"
+   ]
+  },
+  {
+   "keys": [
+    "自動賺錢",
+    "自動化",
+    "躺著賺",
+    "無人"
+   ],
+   "terms": [
+    "自助",
+    "自動",
+    "無人",
+    "販賣機"
+   ]
+  },
+  {
+   "keys": [
+    "股票質借",
+    "股票質押",
+    "不限用途"
+   ],
+   "terms": [
+    "股票質押",
+    "不限用途"
+   ]
+  },
+  {
+   "keys": [
+    "存股",
+    "領股息",
+    "配息"
+   ],
+   "terms": [
+    "高股息",
+    "ETF",
+    "配息",
+    "股利"
+   ]
+  },
+  {
+   "keys": [
+    "定存",
+    "存錢",
+    "利息"
+   ],
+   "terms": [
+    "定存",
+    "活儲",
+    "存款"
+   ]
+  },
+  {
+   "keys": [
+    "怪手",
+    "挖土機"
+   ],
+   "terms": [
+    "挖土機"
+   ]
+  },
+  {
+   "keys": [
+    "光電",
+    "太陽能"
+   ],
+   "terms": [
+    "光電"
+   ]
+  },
+  {
+   "keys": [
+    "二房東",
+    "包租"
+   ],
+   "terms": [
+    "包租",
+    "轉租"
+   ]
+  },
+  {
+   "keys": [
+    "退休",
+    "提領",
+    "4%"
+   ],
+   "terms": [
+    "提領",
+    "年金",
+    "退休"
+   ]
+  },
+  {
+   "keys": [
+    "以房養老",
+    "逆向抵押"
+   ],
+   "terms": [
+    "以房養老"
+   ]
+  },
+  {
+   "keys": [
+    "被動收入",
+    "passive income"
+   ],
+   "terms": [
+    ""
+   ]
+  }
+ ]
+}

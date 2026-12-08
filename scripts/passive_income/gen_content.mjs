@@ -10,7 +10,7 @@ const schedule = [];
 const start = new Date('2026-12-14T00:00:00+08:00');
 E.forEach((e, i) => {
   const m = metrics(e); const sc = e.scenario;
-  const key = sc ? `以 ${fmtMoney(sc.capital)} 試算，稅前淨收益率 ${fmtPct(m.yieldPre)}${m.netAfter != null ? `、稅後每年約 ${fmtMoney(m.netAfter)}` : ''}${sc.anchored ? '' : '（含假設）'}` : '目前缺乏可查證的收益數據，本站不估算';
+  const key = sc ? `以 ${fmtMoney(sc.capital)} 試算，經濟淨收益率 ${fmtPct(m.yieldEcon)}${m.netAfter != null ? `、稅後每年約 ${fmtMoney(m.netAfter)}` : ''}${sc.anchored ? '' : '（含假設）'}` : '目前缺乏可查證的收益數據，本站不估算';
   const fact = e.facts[0] ? `${e.facts[0].k}：${e.facts[0].v}（${S[e.facts[0].src].title}）` : e.tw;
   const url = `https://simonhc.com/passive-income/${e.id}/`;
   const md = `---
@@ -65,6 +65,14 @@ ${e.name}，到底能不能當被動收入？
 最常見的失敗：${e.failures[0]}。
 看完整研究 👉 ${url}
 
+## 電子報摘要（Simon 現金流研究週報）
+**本週研究：${e.name}**（${e.status}）
+${e.summary}
+- 重點數字：${key}
+- 風險提醒：${e.cons[0]}；${e.failures[0]}
+- 用自己的數字算：${url}
+（以上為研究初稿，待 Simon 審核後才可寄出）
+
 ## FAQ
 ${e.faq.map(([q, a]) => `- **${q}** ${a}`).join('\n')}
 
@@ -76,7 +84,7 @@ ${[...new Set(e.sources)].map((s) => `- ${S[s].title}：${S[s].url}`).join('\n')
 `;
   fs.writeFileSync(new URL(`${e.id}.md`, out), md);
   const d = new Date(start.getTime() + Math.floor(i / 3) * 7 * 864e5 + (i % 3) * 2 * 864e5);
-  schedule.push({ id: e.id, name: e.name, plannedDate: d.toISOString().slice(0, 10), channels: ['網站', 'FB', 'LINE', '短影音30', '短影音60'], status: '待審核' });
+  schedule.push({ id: e.id, name: e.name, plannedDate: d.toISOString().slice(0, 10), channels: ['網站', 'FB', 'LINE', '電子報', '短影音30', '短影音60'], status: '待審核' });
 });
 fs.writeFileSync(new URL('content/passive-income/schedule.json', root), JSON.stringify({ _說明: '每週 3 篇；狀態流程：待審核 → 已審核 → 已排程 → 已發布。未審核不得發布。', items: schedule }, null, 1));
 console.log('drafts', E.length);

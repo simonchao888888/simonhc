@@ -1,0 +1,10 @@
+---
+import PiShell from '../../../components/PiShell.astro';
+import { BASE } from '../../../lib/pi';
+import { TOPICS } from '../../../lib/pi-topics';
+---
+<PiShell title="被動收入專題" description="台灣被動收入專題：100 萬元現金流、資產出租、借券與質押差異、遊艇出租、自助洗衣、退休現金流與 AI 數位收入。" active="topics" crumbs={[['專題']]}>
+  <h1>專題</h1>
+  <p class="lead2">專題頁的數字全部來自研究資料庫，資料更新時自動同步。</p>
+  <div class="grid">{TOPICS.map((t) => <a class="card" href={`${BASE}topics/${t.id}/`}><h3>{t.title}</h3><p class="muted">{t.desc}</p></a>)}</div>
+</PiShell>

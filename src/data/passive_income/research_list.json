@@ -180,6 +180,24 @@
   "id": "stock-photo"
  },
  {
+  "name": "相機與鏡頭出租",
+  "cat": "business",
+  "status": "draft",
+  "id": "camera-rental"
+ },
+ {
+  "name": "挖土機出租",
+  "cat": "business",
+  "status": "draft",
+  "id": "excavator-rental"
+ },
+ {
+  "name": "遊艇出租（包船）",
+  "cat": "business",
+  "status": "draft",
+  "id": "yacht-charter"
+ },
+ {
   "name": "市值型 ETF 配息",
   "cat": "finance",
   "status": "pending",

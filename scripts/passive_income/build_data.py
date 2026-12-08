@@ -10,7 +10,12 @@ from sources import SOURCES
 from entries_a import FIN
 from entries_b import RE
 from entries_c import BIZ, DIG
-import updates_20261208
+import updates_20261208, updates_20261209
+from sources_v4 import SOURCES_V4
+from taxonomy import GROUPS, NATURES, RANKED_NATURES, STATUSES, TW, LIC, CATS20, SEEDS, SYNONYMS
+from activation import ACTIVATION
+from factcheck import FACTCHECK, SEARCH_LOG, NOT_COVERED
+SOURCES.update(SOURCES_V4)
 
 OUT = os.path.join(HERE, '..', '..', 'src', 'data', 'passive_income')
 VERIFIED = '2026-12-07'  # 初次查證日；更新者另有 updated 欄位
@@ -24,7 +29,8 @@ PENDING = {
 }
 
 def main():
-    entries = updates_20261208.apply(FIN + RE + BIZ + DIG)
+    entries = updates_20261209.apply(updates_20261208.apply(FIN + RE + BIZ + DIG))
+    link = {lk: (cat, nm) for cat, rows in SEEDS.items() for (nm, en, nat, tw, lic, lk) in rows if lk}
     ids = set()
     errs = []
     for e in entries:
@@ -45,15 +51,49 @@ def main():
         e['catLabel'] = CATS[e['cat']]
         e['verified'] = e.get('updated', VERIFIED)
         e['review'] = 'draft'  # draft＝研究初稿，待 Simon 審核；approved 才可對外發布
+        if e['id'] not in link and e['id'] != 'withdraw-4pct': errs.append(f"{e['id']}: 未對應 20 大分類")
+        c20 = link.get(e['id'], ('equities', None))[0]
+        e['cat20'] = c20
+        row = next((r for r in SEEDS[c20] if r[5] == e['id']), None)
+        e.setdefault('nature', row[2] if row else 'sale')
+        e['tw20'], e['lic20'] = (row[3], row[4]) if row else ('Y', '0')
+        e.setdefault('status', '資料不足' if not e.get('scenario') else '待人工審核')
     if errs:
         print('\n'.join(errs)); sys.exit(1)
     os.makedirs(OUT, exist_ok=True)
-    srcs = [dict(id=k, title=v['t'], url=v['u'], grade=v['g'], note=v['note'], accessed=VERIFIED) for k, v in SOURCES.items()]
-    used = {s for e in entries for s in e['sources']} | {f['src'] for e in entries for f in e['facts']}
+    srcs = [dict(id=k, title=v['t'], url=v['u'], grade=v['g'], note=v['note'], accessed='2026-12-09' if k in SOURCES_V4 else VERIFIED) for k, v in SOURCES.items()]
+    used = {s for e in entries for s in e['sources']} | {f['src'] for e in entries for f in e['facts']} | {r[2] for a in ACTIVATION for r in a['rules']} | {x for f in FACTCHECK for x in f['src']}
     unused = [s['id'] for s in srcs if s['id'] not in used]
     research = [dict(name=e['name'], cat=e['cat'], status='draft', id=e['id']) for e in entries]
     for cat, names in PENDING.items():
         research += [dict(name=n, cat=cat, status='pending', id=None) for n in names]
+    E = {e['id']: e for e in entries}
+    cands, seen = [], set()
+    import re
+    for c in CATS20:
+        for (nm, en, nat, tw, lic, lk) in SEEDS[c[0]]:
+            cid = re.sub(r'[^a-z0-9]+', '-', en.lower()).strip('-')
+            while cid in seen: cid += '-2'
+            seen.add(cid)
+            cands.append(dict(id=cid, name=nm, en=en, cat20=c[0], group=c[1], nature=nat, tw=tw, lic=lic, entry=lk,
+                              status=E[lk]['status'] if lk else '待研究'))
+    tax = dict(groups={k: dict(name=v[0], en=v[1]) for k, v in GROUPS.items()},
+               natures={k: dict(name=v[0], desc=v[1]) for k, v in NATURES.items()}, ranked=RANKED_NATURES, statuses=STATUSES, tw=TW, lic=LIC,
+               cats=[dict(id=c[0], group=c[1], name=c[2], en=c[3], desc=c[4], color=c[5], n=i + 1) for i, c in enumerate(CATS20)],
+               synonyms=[dict(keys=a, terms=b) for a, b in SYNONYMS])
+    for a in ACTIVATION:
+        for r in a['rules']:
+            if r[2] not in SOURCES: errs.append(f"activation {a['id']}: 未知來源 {r[2]}")
+    for f in FACTCHECK:
+        for s_ in f['src']:
+            if s_ not in SOURCES: errs.append(f"factcheck {f['n']}: 未知來源 {s_}")
+    if errs:
+        print('\n'.join(errs)); sys.exit(1)
+    for name, obj in [('candidates', cands), ('taxonomy', tax), ('activation', ACTIVATION),
+                      ('factcheck', dict(items=FACTCHECK, searches=SEARCH_LOG, notCovered=NOT_COVERED, date='2026-12-09'))]:
+        with open(os.path.join(OUT, name + '.json'), 'w', encoding='utf-8') as f:
+            json.dump(obj, f, ensure_ascii=False, indent=1)
+    print('candidates', len(cands), 'activation', len(ACTIVATION), 'factcheck', len(FACTCHECK))
     with open(os.path.join(OUT, 'entries.json'), 'w', encoding='utf-8') as f:
         json.dump(entries, f, ensure_ascii=False, indent=1)
     with open(os.path.join(OUT, 'sources.json'), 'w', encoding='utf-8') as f:

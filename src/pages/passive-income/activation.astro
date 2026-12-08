@@ -1,0 +1,31 @@
+---
+import PiShell from '../../components/PiShell.astro';
+import { activation, srcById, BASE, natureLabel, taxonomy, entryById } from '../../lib/pi';
+const gradeCls = (g: string) => (g === 'A' ? 'src-a' : g === 'B' ? 'src-b' : 'src-c');
+const NAT = ['inv', 'rent', 'op', 'fin', 'sale', 'prin', 'inst'];
+---
+<PiShell title="資產活化及融資專區：借款不是獲利" description="股票質押、ETF 質押、保單借款、房屋增貸、理財型房貸、以房養老、退休資產提領：怎麼運作、利率實例、追繳門檻與壓力測試。融資金額不計入被動收入。" active="activation" crumbs={[['資產活化']]}>
+  <h1>資產活化及融資專區</h1>
+  <p class="lead2">這裡的工具能把資產變成現金，但<b>股票質押不是收入，借款不是獲利</b>。融資金額一律不計入被動收入，也不進收益排行榜。</p>
+  <h2>七種現金流本質，先分清楚</h2>
+  <div class="pi-tw"><table class="t"><thead><tr><th>本質</th><th>說明</th><th>本站處理方式</th></tr></thead><tbody>
+    {NAT.map((n) => <tr><td><span class={`tag ${['inv', 'rent', 'op'].includes(n) ? 'gold' : 'fin'}`}>{natureLabel[n]}</span></td><td>{taxonomy.natures[n].desc}</td><td>{['inv', 'rent', 'op'].includes(n) ? '可進入收益排行（三類分開排）' : '不列入收益排行；只做成本與風險試算'}</td></tr>)}
+  </tbody></table></div>
+
+  <h2>股票質押利差與追繳壓力測試</h2>
+  <p class="lead2">最常見的誤會是「借便宜的錢買高配息就是被動收入」。下方試算把借款、利息、利差、維持率與追繳分開列出。</p>
+  <p><a class="btnp" href={BASE + 'tools/#pledge'}>打開股票質押壓力測試</a> <a class="btns" href={BASE + 'tools/#mortgage'}>房貸槓桿試算</a> <a class="btns" href={BASE + 'tools/#withdraw'}>資產提領模擬</a></p>
+
+  <h2>12 種資產活化方式</h2>
+  {activation.map((a) => (
+    <section class="card" id={a.id} style="margin:14px 0;scroll-margin-top:10px">
+      <div><span class={`st st-${a.status}`}>{a.status}</span> <span class="tag fin">{natureLabel[a.nature]}</span></div>
+      <h3 style="font-size:20px;margin-top:6px">{a.name}</h3>
+      <p>{a.what}</p>
+      {a.rules.length > 0 ? <div class="pi-tw"><table class="t"><thead><tr><th>規則／數據</th><th>內容</th><th>來源</th></tr></thead><tbody>
+        {a.rules.map(([k, v, s]: string[]) => <tr><td>{k}</td><td><b>{v}</b></td><td><a href={srcById[s].url} target="_blank" rel="noopener">{srcById[s].title}</a> <span class={gradeCls(srcById[s].grade)}>{srcById[s].grade}</span></td></tr>)}
+      </tbody></table></div> : <p class="missing">利率、成數與規則待查證，尚未找到可信來源。</p>}
+      <p><b>主要風險：</b>{a.risks.join('；')}</p>
+      <p style="display:flex;gap:8px;flex-wrap:wrap">{a.calc && <a class="btns" href={`${BASE}tools/#${a.calc}`}>相關試算器</a>}{a.entry && entryById[a.entry] && <a class="btns" href={`${BASE}${a.entry}/`}>完整研究：{entryById[a.entry].name}</a>}</p>
+    </section>))}
+</PiShell>

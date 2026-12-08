@@ -1,0 +1,15 @@
+---
+import PiShell from '../../components/PiShell.astro';
+import PiNewsletter from '../../components/PiNewsletter.astro';
+---
+<PiShell title="Simon 現金流研究週報" description="每週一封：被動收入研究、資產活化、利率與租賃市場、稅務法規更新與風險提醒。免費、雙重確認、一鍵退訂。" active="" crumbs={[['電子報']]}>
+  <h1>Simon 現金流研究週報</h1>
+  <p id="nl-state" class="callout" hidden></p>
+  <p class="lead2">內容：最新被動收入研究、新發現的資產活化模式、金融市場與利率變化、租賃市場趨勢、法規及稅務更新、實際經營案例、風險提醒與網站互動工具。初期不收費、不阻擋基本研究內容。</p>
+  <PiNewsletter />
+  <script>
+    const s = new URLSearchParams(location.search).get('s');
+    const M: Record<string, string> = { confirmed: '訂閱完成！下一期週報會寄到你的信箱。', unsubscribed: '已退訂，之後不會再寄送週報。', invalid: '連結已失效或已使用過；如需協助請來信。' };
+    const el = document.getElementById('nl-state')!; if (s && M[s]) { el.textContent = M[s]; el.hidden = false; }
+  </script>
+</PiShell>

@@ -1,5 +1,5 @@
 // 研究頁圖表：建置時由結構化資料產生 SVG（不使用裝飾性圖片）。每個資料點附 <title> 提供滑鼠提示。
-import { CAT_COLORS, fmtMoney, costTotals } from './pi-calc.mjs';
+import { CAT_COLORS, NATURE_COLORS, fmtMoney, costTotals } from './pi-calc.mjs';
 const INK = '#233444', MUTED = '#5B6B7C', GRID = '#E3E7EC', POS = '#0E9F6E', NEG = '#C4302B', NAVY = '#122B40', GOLD = '#D4A04B';
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const T = (x, y, s, o = {}) => `<text x="${x}" y="${y}" font-size="${o.size || 12}" fill="${o.fill || INK}" text-anchor="${o.anchor || 'start'}"${o.weight ? ` font-weight="${o.weight}"` : ''}>${esc(s)}</text>`;
@@ -82,7 +82,7 @@ export function riskMatrix(all, metricsById, curId) {
     const ang = n * 2.4, rad = n ? 9 + n * 1.6 : 0;
     const cx = sx(e.principalRisk) + Math.cos(ang) * rad, cy = sy(e.passivity) + Math.sin(ang) * rad;
     const cur = e.id === curId; const mt = metricsById[e.id];
-    s += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${cur ? 9 : 5}" fill="${CAT_COLORS[e.cat]}" stroke="#fff" stroke-width="2" opacity="${cur ? 1 : 0.75}"><title>${esc(e.name)}｜本金風險 ${e.principalRisk}、被動程度 ${e.passivity}${mt?.spi != null ? `、SPI ${mt.spi.toFixed(0)}` : ''}</title></circle>`;
+    s += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${cur ? 9 : 5}" fill="${NATURE_COLORS[e.nature] || CAT_COLORS[e.cat]}" stroke="#fff" stroke-width="2" opacity="${cur ? 1 : 0.75}"><title>${esc(e.name)}｜本金風險 ${e.principalRisk}、被動程度 ${e.passivity}${mt?.cqi != null ? `、CQI ${mt.cqi.toFixed(0)}` : ''}</title></circle>`;
     if (cur) s += `<text x="${cx + 13}" y="${cy - 10}" font-size="12" font-weight="700" fill="${INK}" stroke="#fff" stroke-width="4" paint-order="stroke">${esc(e.name)}</text>`;
   });
   return s + '</svg>';

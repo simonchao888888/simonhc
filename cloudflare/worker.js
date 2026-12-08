@@ -15,7 +15,7 @@ const BOT = /bot|crawl|spider|slurp|facebookexternalhit|facebookcatalog|meta-ext
 const SRC = new Set(['facebook', 'instagram', 'line', 'threads', 'google', 'other-search', 'other', 'direct']);
 const CLICK = new Set(['facebook', 'instagram', 'youtube', 'threads', 'line', 'email', 'share', 'feedback', 'leju',
   // 被動收入研究所（/passive-income/）轉換事件
-  'pi_quiz', 'pi_line', 'pi_compare', 'pi_fire', 'pi_sim', 'pi_view', 'pi_want_report', 'pi_want_course', 'pi_want_consult']);
+  'pi_quiz', 'pi_line', 'pi_compare', 'pi_fire', 'pi_sim', 'pi_view', 'pi_want_report', 'pi_want_course', 'pi_want_consult', 'pi_search', 'pi_newsletter']);
 const FB_CATS = ['房價資料錯誤', '新聞及政策補充', '重大建設補充', '社區建案補充', '生活圈資訊補充', '網站操作問題', '希望新增的功能', '其他建議'];
 const NOTIFY = 'https://formsubmit.co/ajax/simonchao888@gmail.com'; // 新回饋寄信通知站長（失敗不影響儲存）
 const cleanPath = (p) => (typeof p === 'string' && /^\/[\w\-./%~]*$/.test(p) && p.length < 120 ? p : '');
@@ -178,6 +178,38 @@ async function api(request, env, ctx, url) {
     if (!CLICK.has(b.c)) return json({ ok: false }, 400);
     await env.DB.batch([bump(env, `c:${month}:${b.c}`)]);
     return json({ ok: true });
+  }
+  // ---- Simon 現金流研究週報：雙重確認訂閱（資料表見 cloudflare/newsletter.sql）----
+  // 寄信需要 RESEND_API_KEY 與 NEWSLETTER_FROM（wrangler secret）；未設定時只保存申請、回 mail:'not_configured'，不假裝已寄出。
+  if (url.pathname === '/api/subscribe' && request.method === 'POST') {
+    if (await limited(ctx, url.origin, 'nl/' + (await ipHash(request, day)) + '/' + t.slice(0, 13), 5, 3600)) return json({ ok: false, error: 'rate-limited' }, 429);
+    let b; try { b = await request.json(); } catch { return json({ ok: false, error: 'bad-json' }, 400); }
+    const email = String(b.email || '').trim().toLowerCase();
+    if (!/^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,}$/.test(email) || email.length > 254) return json({ ok: false, error: 'invalid-email' }, 400);
+    if (b.consent !== true) return json({ ok: false, error: 'consent-required' }, 400);
+    const token = [...crypto.getRandomValues(new Uint8Array(16))].map((x) => x.toString(16).padStart(2, '0')).join('');
+    const prev = await env.DB.prepare('SELECT status FROM nl_subscribers WHERE email = ?1').bind(email).first();
+    if (prev?.status === 'confirmed') return json({ ok: true, mail: 'already' });
+    await env.DB.prepare('INSERT INTO nl_subscribers (email, status, token, consent_at, src) VALUES (?1, \'pending\', ?2, ?3, ?4) ON CONFLICT(email) DO UPDATE SET status = \'pending\', token = ?2, consent_at = ?3, src = ?4').bind(email, token, t, cleanPath(b.src) || null).run();
+    let mail = 'not_configured';
+    if (env.RESEND_API_KEY && env.NEWSLETTER_FROM) {
+      const link = `${url.origin}/api/subscribe/confirm?token=${token}`;
+      const r = await fetch('https://api.resend.com/emails', { method: 'POST', headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, 'content-type': 'application/json' },
+        body: JSON.stringify({ from: env.NEWSLETTER_FROM, to: email, subject: '請確認訂閱 Simon 現金流研究週報', html: `<p>請點下方連結完成訂閱（7 天內有效）：</p><p><a href="${link}">確認訂閱</a></p><p>如果不是你本人申請，請忽略這封信。</p>` }) }).catch(() => null);
+      mail = r && r.ok ? 'sent' : 'failed';
+      await env.DB.prepare('INSERT INTO nl_sends (at, email, kind, ok) VALUES (?1, ?2, \'confirm\', ?3)').bind(t, email, mail === 'sent' ? 1 : 0).run();
+    }
+    return json({ ok: true, mail });
+  }
+  if (url.pathname === '/api/subscribe/confirm' && request.method === 'GET') {
+    const tok = url.searchParams.get('token') || '';
+    const r = await env.DB.prepare('UPDATE nl_subscribers SET status = \'confirmed\', confirmed_at = ?2 WHERE token = ?1 AND status = \'pending\'').bind(tok, t).run();
+    return Response.redirect(`${url.origin}/passive-income/newsletter/?s=${r.meta?.changes ? 'confirmed' : 'invalid'}`, 302);
+  }
+  if (url.pathname === '/api/unsubscribe' && (request.method === 'GET' || request.method === 'POST')) {
+    const tok = url.searchParams.get('token') || '';
+    const r = await env.DB.prepare('UPDATE nl_subscribers SET status = \'unsubscribed\', unsubscribed_at = ?2 WHERE token = ?1').bind(tok, t).run();
+    return Response.redirect(`${url.origin}/passive-income/newsletter/?s=${r.meta?.changes ? 'unsubscribed' : 'invalid'}`, 302);
   }
   if (url.pathname === '/api/feedback' && request.method === 'POST') {
     let b; try { b = await request.json(); } catch { return json({ ok: false, error: '格式錯誤' }, 400); }

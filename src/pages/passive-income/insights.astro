@@ -7,14 +7,14 @@ import local from '../../data/passive_income/local_stats.json';
 import rent from '../../data/rent.json';
 const L: any = local;
 const A = L.all;
-const anchored = entries.filter((e) => metricsById[e.id].spi != null);
+const anchored = entries.filter((e) => metricsById[e.id].cqi != null && ['inv', 'rent', 'op'].includes(e.nature));
 const byYield = [...anchored].sort((a, b) => metricsById[b.id].yieldEcon - metricsById[a.id].yieldEcon);
 const tiers: [string, (e: any) => boolean][] = [['本金風險低（1~2）', (e) => e.principalRisk <= 2], ['本金風險中（3）', (e) => e.principalRisk === 3], ['本金風險高（4~5）', (e) => e.principalRisk >= 4]];
 const DEP = 0.017, CPI = 0.0203;
 const g = (id: string) => metricsById[id];
 const changes = entries.flatMap((e) => (e.changes || []).map((c: any) => ({ ...c, id: e.id, name: e.name })));
-const newScored = ['parking-space', 'shop-rental', 'rooftop-solar'].filter((i) => g(i).spi != null);
-const unscored = entries.filter((e) => metricsById[e.id].spi == null);
+const newScored = ['parking-space', 'shop-rental', 'rooftop-solar'].filter((i) => g(i).cqi != null);
+const unscored = entries.filter((e) => metricsById[e.id].cqi == null);
 // 長條圖（經濟淨收益率）
 const W = 680, rowH = 26, H = byYield.length * rowH + 40, Lp = 190, R = W - 70;
 const vals = byYield.map((e) => g(e.id).yieldEcon);
@@ -44,13 +44,13 @@ const localRows = [
   ['包租業一般轉租（多為分租房間）', `${A.rentalService['一般轉租'].rent.median.toLocaleString()} 元／間`, `${A.rentalService['一般轉租'].rent.n}`, '—', `25~75%：${A.rentalService['一般轉租'].rent.p25.toLocaleString()}~${A.rentalService['一般轉租'].rent.p75.toLocaleString()}`],
 ];
 ---
-<PiShell title="2026 年 12 月被動收入數據更新與分析" description="以最新配息、央行利率、光電費率與新竹實價登錄原始檔，重新計算 30 種被動收入的真實淨收益率，並依本金風險分組比較。" active="insights" crumbs={[['12 月數據分析']]}>
+<PiShell title="2026 年 12 月被動收入數據更新與分析" description="以最新配息、央行利率、光電費率與新竹實價登錄原始檔，重新計算 研究資料庫中各收入模式的真實淨收益率，並依本金風險分組比較。" active="insights" crumbs={[['12 月數據分析']]}>
   <h1>2026 年 12 月數據更新與分析</h1>
   <p class="lead">定存的實質利率已經是負的；新竹的店面、車位、住宅出租，扣完成本後的淨收益率都落在 1.6%~1.9%，還追不上通膨；高配息 ETF 現金流最高，但今年的配息比去年多了將近一倍，不能當成常態。</p>
 
   <div class="kpis">
     <div class="kpi"><div class="k">臺銀一年期定存</div><div class="v">1.70%</div><div class="s">CPI 預測 2.03% → 實質約 −0.3%</div></div>
-    <div class="kpi"><div class="k">00878 2026 配息</div><div class="v">3.34 元</div><div class="s">2025 年 1.77 元（+89%）</div></div>
+    <div class="kpi"><div class="k">00878 2026 配息</div><div class="v">3.34 元</div><div class="s">2025 年 1.77 元；成分股股利僅約 0.69 元</div></div>
     <div class="kpi"><div class="k">新竹車位毛報酬</div><div class="v">{fmtPct(A.parking.grossYield)}</div><div class="s">成交 {fmtMoney(A.parking.price.median)}、月租 {A.parking.rent.median.toLocaleString()} 元</div></div>
     <div class="kpi"><div class="k">新竹店面毛報酬</div><div class="v">{fmtPct(A.shop.grossYield)}</div><div class="s">每坪月租 {A.shop.rentPerPing.median.toLocaleString()} 元</div></div>
     <div class="kpi"><div class="k">可評分模式</div><div class="v">{anchored.length} / 30</div><div class="s">本次新增 {newScored.length} 種（車位、店面、光電）</div></div>
@@ -65,9 +65,9 @@ const localRows = [
     return list.length > 0 && (
       <>
         <h3>{t}</h3>
-        <div class="pi-tw"><table class="t"><thead><tr><th>模式</th><th class="n">經濟淨收益率</th><th class="n">每百萬稅後現金流</th><th class="n">CSI</th><th class="n">流動性</th><th class="n">SPI</th></tr></thead><tbody>
+        <div class="pi-tw"><table class="t"><thead><tr><th>模式</th><th class="n">經濟淨收益率</th><th class="n">每百萬稅後現金流</th><th class="n">CSI</th><th class="n">流動性</th><th class="n">CQI</th></tr></thead><tbody>
           {list.map((e) => { const m = g(e.id); const sc = e.scenario; return (
-            <tr><td><a href={`${BASE}${e.id}/`}>{e.name}</a></td><td class="n">{fmtPct(m.yieldEcon)}</td><td class="n">{m.netAfter != null ? fmtMoney((m.netAfter / sc.capital) * 1e6) : '稅制待查證'}</td><td class="n">{m.csi.toFixed(0)}</td><td class="n">{levels.liquidity[e.liquidity]}</td><td class="n">{m.spi.toFixed(0)}（{m.grade}）</td></tr>
+            <tr><td><a href={`${BASE}${e.id}/`}>{e.name}</a></td><td class="n">{fmtPct(m.yieldEcon)}</td><td class="n">{m.netAfter != null ? fmtMoney((m.netAfter / sc.capital) * 1e6) : '稅制待查證'}</td><td class="n">{m.csi.toFixed(0)}</td><td class="n">{levels.liquidity[e.liquidity]}</td><td class="n">{m.cqi.toFixed(0)}（{m.grade}）</td></tr>
           ); })}
         </tbody></table></div>
       </>
@@ -79,7 +79,7 @@ const localRows = [
     <li><b>定存已是負實質利率。</b>央行 2026 年 9 月維持重貼現率 2%，臺銀一年期定存 1.70%，但央行預測全年 CPI 2.03%；放 500 萬以上更只有 0.77%。定存只適合當緊急預備金。</li>
     <li><b>新竹收租普遍贏不了定存。</b>以實價登錄計算，扣除空租、稅費與修繕後：整層住宅 {fmtPct(g('whole-unit-rental').yieldEcon)}、車位 {fmtPct(g('parking-space').yieldEcon)}、店面 {fmtPct(g('shop-rental').yieldEcon)}、社宅包租代管 {fmtPct(g('social-housing-lease').yieldEcon)}、公益出租人 {fmtPct(g('public-interest-landlord').yieldEcon)}。在新竹，不動產的回報主要來自增值與價差，不是租金現金流——這正是「看懂價差，先算風險」的意義。</li>
     <li><b>社宅包租代管租金不比市價低。</b>新竹社宅包租轉租每坪月租 {A.rentalService['社會住宅包租轉租'].rentPerPing.median} 元，和一般整戶 621 元幾乎一樣，再加上 15,000 元免稅與修繕補助，現金流穩定度（CSI {g('social-housing-lease').csi.toFixed(0)}）是不動產類最高。已有房子要出租的屋主，應優先評估。</li>
-    <li><b>高股息 ETF 今年的配息不能當常態。</b>00878 全年配息從 1.77 元增加到 3.34 元。用 2026 年配息試算淨收益率 {fmtPct(g('high-dividend-etf').yieldEcon)}，但若配息回到 2025 年水準，現金流會少 47%；0056 在 2008 年也曾下跌 48.1%。</li>
+    <li><b>高股息 ETF 今年的配息不能當常態。</b>00878 全年配息從 1.77 元增加到 3.34 元，但近四季來自成分股股利的部分只有約 0.69 元，其餘來自賣股價差（資本損益平準金）。本站改用 2025 年配息 ÷ 現價計算，淨收益率 {fmtPct(g('high-dividend-etf').yieldEcon)}；壓力情境（只剩成分股股利）現金流少 61%。配息不等於總報酬：同期含息報酬 71.71%，主體是股價。</li>
     <li><b>屋頂光電要用「扣本金回收」來看。</b>115 年 1~10 瓩費率 5.6279 元/度、造價每瓩 6~8 萬元，現金回收約 {g('rooftop-solar').payback.toFixed(1)} 年；設備 20 年後殘值低，扣掉本金回收後的經濟淨收益率只有 {fmtPct(g('rooftop-solar').yieldEcon)}。若能申請自發自用每瓩 2 萬元補助，結果會大幅改善。</li>
     <li><b>二房東在新竹很難賺。</b>包租業轉租每間中位數 {A.rentalService['一般轉租'].rent.median.toLocaleString()} 元（{A.rentalService['一般轉租'].rent.n} 筆），以 3 房中位數 21,000 元承租、分租 3 間並攤提裝修後，每年仍虧約 {fmtMoney(-g('sublease-master').netPre)}；要隔出第 4 間或壓低承租成本才可能打平。</li>
     <li><b>實體小生意的「回本期」要算進設備汰換。</b>自助洗衣店損益平衡需年營收約 {fmtMoney(g('self-laundry').breakevenGross)}；夾娃娃機場主模式帳面上很高，但數據多來自 2017~2018 年泡沫期，新竹市當時店數成長 8.8 倍居全台之冠，本站不評分。</li>

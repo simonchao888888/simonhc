@@ -24,7 +24,7 @@ const targets = [
   <div id="loc" class="kpis"></div>
   <h2>研究品質</h2>
   <div class="kpis">
-    <div class="kpi"><div class="k">有 SPI 的模式</div><div class="v">{entries.filter((e) => metricsById[e.id].spi != null).length}</div></div>
+    <div class="kpi"><div class="k">有 CQI 的模式</div><div class="v">{entries.filter((e) => metricsById[e.id].cqi != null).length}</div></div>
     <div class="kpi"><div class="k">含假設、不評分</div><div class="v">{entries.filter((e) => e.scenario && !e.scenario.anchored).length}</div></div>
     <div class="kpi"><div class="k">無收益情境</div><div class="v">{entries.filter((e) => !e.scenario).length}</div></div>
     <div class="kpi"><div class="k">C 級來源為主</div><div class="v">{entries.filter((e) => e.credibility === 'C').length}</div></div>

@@ -92,6 +92,24 @@
     "v": "2.03%",
     "src": "cna-cbc-202609",
     "date": "2026-09-17"
+   },
+   {
+    "k": "臺銀一年期定存（一般）",
+    "v": "固定 1.70%（掛牌 2026/11/10）",
+    "src": "bot-twd-202611",
+    "date": "2026-11-10"
+   },
+   {
+    "k": "臺銀一年期定存（500 萬元以上）",
+    "v": "固定 0.77%，大額不適用一般牌告",
+    "src": "bot-twd-202611",
+    "date": "2026-11-10"
+   },
+   {
+    "k": "補充保費",
+    "v": "單次利息達 2 萬元扣 2.11%；單次超過 1,000 萬元以 1,000 萬元計",
+    "src": "nhi-supp-pdf",
+    "date": "2026-12-09"
    }
   ],
   "scenario": {
@@ -124,7 +142,10 @@
    "m101-deposit",
    "bot-twd",
    "nhi-supp",
-   "cna-cbc-202609"
+   "cna-cbc-202609",
+   "bot-twd-202611",
+   "nhi-supp-pdf",
+   "m101-bot-large"
   ],
   "credibility": "A",
   "faq": [
@@ -141,12 +162,21 @@
    {
     "date": "2026-12-08",
     "note": "新增央行利率與通膨數據，計算實質利率約 −0.3%"
+   },
+   {
+    "date": "2026-12-09",
+    "note": "查核臺銀牌告 1.70%；新增 500 萬元以上大額利率 0.77% 與補充保費門檻"
    }
   ],
-  "updated": "2026-12-08",
+  "updated": "2026-12-09",
   "catLabel": "金融資產",
-  "verified": "2026-12-08",
-  "review": "draft"
+  "verified": "2026-12-09",
+  "review": "draft",
+  "cat20": "deposits",
+  "nature": "inv",
+  "tw20": "Y",
+  "lic20": "0",
+  "status": "待人工審核"
  },
  {
   "id": "digital-savings",
@@ -217,6 +247,18 @@
     "v": "100 萬元內 1.8%（需符合條件）",
     "src": "m101-digital",
     "date": "2026-07-02"
+   },
+   {
+    "k": "Richart 新戶優利（2026 下半年方案）",
+    "v": "30 萬元內 3.5%，活動期間 2026/7/2~2027/4/1",
+    "src": "m101-digital-2026h2",
+    "date": "2026-12-09"
+   },
+   {
+    "k": "台新官方公告",
+    "v": "新戶優利子帳戶 30 萬元內 3.5%（2026/08/04 新聞稿）",
+    "src": "tsb-richart-202608",
+    "date": "2026-08-04"
    }
   ],
   "scenario": {
@@ -229,7 +271,7 @@
     ]
    ],
    "gross": 10500,
-   "grossBasis": "30 萬 × 3.5%（新戶優惠，限活動期間）",
+   "grossBasis": "30 萬 × 3.5%（新戶優惠，活動至 2027/4/1；期滿後回到一般活儲利率）",
    "costs": [],
    "tax": {
     "model": "interest"
@@ -237,7 +279,9 @@
    "nhi": false,
    "nhiNote": "按月計息，單次未達 2 萬元",
    "principalRetained": true,
-   "years": 1
+   "years": 1,
+   "timeLimited": true,
+   "promoEnd": "2027-04-01"
   },
   "stress": {
    "drop": 0.486,
@@ -246,7 +290,9 @@
   "drawdown": "名目本金不虧損。",
   "cases": [],
   "sources": [
-   "m101-digital"
+   "m101-digital",
+   "m101-digital-2026h2",
+   "tsb-richart-202608"
   ],
   "credibility": "B",
   "faq": [
@@ -255,9 +301,21 @@
     "不適合。優惠有期限與額度，只適合當緊急預備金的停泊處。"
    ]
   ],
+  "changes": [
+   {
+    "date": "2026-12-09",
+    "note": "查核優惠額度（30 萬）與期限（至 2027/4/1）；限時優惠不列入正式排名"
+   }
+  ],
+  "updated": "2026-12-09",
   "catLabel": "金融資產",
-  "verified": "2026-12-07",
-  "review": "draft"
+  "verified": "2026-12-09",
+  "review": "draft",
+  "cat20": "deposits",
+  "nature": "inv",
+  "tw20": "Y",
+  "lic20": "0",
+  "status": "待人工審核"
  },
  {
   "id": "usd-deposit",
@@ -368,7 +426,12 @@
   ],
   "catLabel": "金融資產",
   "verified": "2026-12-07",
-  "review": "draft"
+  "review": "draft",
+  "cat20": "deposits",
+  "nature": "inv",
+  "tw20": "Y",
+  "lic20": "0",
+  "status": "待人工審核"
  },
  {
   "id": "high-dividend-etf",
@@ -378,7 +441,7 @@
   "summary": "台灣最熱門的被動收入工具，配息率高、季配或月配，但配息會變動，股價也可能大跌。",
   "how": "ETF 依指數持有一籃子高殖利率股票，把股利與收益平準金分配給受益人；配息金額每期由投信公告。",
   "income": "ETF 收益分配（股利所得、收益平準金、資本利得等組成）。",
-  "tw": "00878 2026 年四季配息 0.42／0.66／1.01／1.25 元、全年 3.34 元（2025 年 1.77 元）；0056 2026 年全年 4.936 元，以 10/1 收盤價計約 8.68%。單季×4 的「年化配息率」常被報到 12%~15%，但並不保證。",
+  "tw": "00878 2026 年四季配息 0.42／0.66／1.01／1.25 元、全年 3.34 元（2025 年 1.77 元）；0056 2026 年全年 4.936 元，以 10/1 收盤價計約 8.68%。單季×4 的「年化配息率」常被報到 12%~15%，但並不保證。 2026 年 00878 配息大增，但多數來自賣股價差（資本損益平準金），不是成分股股利；把今年配息率當成長期收益率會高估。",
   "minCapital": {
    "v": 1000,
    "note": "可零股買進"
@@ -471,6 +534,24 @@
     "v": "逾 177 萬人；Q4 除息日盤中貼息",
     "src": "wantrich-00878ex",
     "date": "2026-11-17"
+   },
+   {
+    "k": "00878 近四季來自成分股股利的配息",
+    "v": "合計約 0.69 元（每季 0.1~0.23 元）",
+    "src": "wantgoo-00878",
+    "date": "2026-11-20"
+   },
+   {
+    "k": "00878 2026 年淨值增加來源",
+    "v": "13.6 元中 12.99 元來自資本損益平準金",
+    "src": "wantgoo-00878",
+    "date": "2026-11-20"
+   },
+   {
+    "k": "00878 近 1 年含息報酬",
+    "v": "71.71%（配息只是總報酬的一部分，股價波動才是主體）",
+    "src": "pocket-00878",
+    "date": "2026-11-12"
    }
   ],
   "scenario": {
@@ -482,20 +563,22 @@
      1000000
     ]
    ],
-   "gross": 96000,
-   "grossBasis": "100 萬 × 9.60%（00878 2026 年全年配息 3.34 元 ÷ 11/2 收盤 34.8 元，非保證）",
+   "gross": 50862,
+   "grossBasis": "100 萬 × 5.09%（00878 2025 年全年配息 1.77 元 ÷ 2026/11/2 收盤 34.8 元）。2026 年配息 3.34 元多數來自已實現價差，不視為可持續收益",
    "costs": [],
    "tax": {
-    "model": "dividend"
+    "model": "dividend",
+    "taxableShare": 0.21
    },
    "nhi": true,
-   "nhiNote": "季配每次約 2 萬元，股利所得部分可能觸發 2.11% 補充保費（以全額試算，偏保守）",
+   "nhiNote": "只有股利所得（54C）部分扣補充保費；依 2026 年配息組成（成分股股利約 0.69/3.34 元）估 21%（推估，待查證各期收益分配組成）",
    "principalRetained": true,
-   "years": 10
+   "years": 10,
+   "dataYears": 1
   },
   "stress": {
-   "drop": 0.47,
-   "label": "配息回到 2025 年水準（00878 全年 1.77 元，較 2026 年少 47%）"
+   "drop": 0.61,
+   "label": "配息只剩成分股股利（近四季 0.69 元，較 1.77 元少 61%）"
   },
   "drawdown": "0056 在 2008 年下跌 48.1%、2022 年下跌 18.4%（含息）。",
   "cases": [],
@@ -508,7 +591,9 @@
    "nhi-supp",
    "uanalyze-00878q4",
    "uanalyze-0056q4",
-   "wantrich-00878ex"
+   "wantrich-00878ex",
+   "wantgoo-00878",
+   "pocket-00878"
   ],
   "credibility": "B",
   "faq": [
@@ -525,12 +610,21 @@
    {
     "date": "2026-12-08",
     "note": "情境殖利率由 2025 年 8.17% 更新為 2026 年 9.60%；壓力測試改為「配息回到 2025 年水準」（−47%）"
+   },
+   {
+    "date": "2026-12-09",
+    "note": "修正：收益情境由 9.60% 改為 5.09%（2025 配息÷現價），壓力測試改為只剩成分股股利（−61%）；稅與補充保費只計股利所得部分"
    }
   ],
-  "updated": "2026-12-08",
+  "updated": "2026-12-09",
   "catLabel": "金融資產",
-  "verified": "2026-12-08",
-  "review": "draft"
+  "verified": "2026-12-09",
+  "review": "draft",
+  "cat20": "equities",
+  "nature": "inv",
+  "tw20": "Y",
+  "lic20": "0",
+  "status": "待人工審核"
  },
  {
   "id": "ig-bond-etf",
@@ -643,7 +737,12 @@
   ],
   "catLabel": "金融資產",
   "verified": "2026-12-07",
-  "review": "draft"
+  "review": "draft",
+  "cat20": "fixed-income",
+  "nature": "inv",
+  "tw20": "Y",
+  "lic20": "0",
+  "status": "待人工審核"
  },
  {
   "id": "stock-lending",
@@ -653,7 +752,7 @@
   "summary": "把長期持有的股票借給別人收借券費，不影響領股利，是存股族的附加收入。",
   "how": "透過券商雙向借券出借整張股票，借券人按日支付年化費率；每筆最長 6 個月，可續借兩次。",
   "income": "借券費（扣除券商手續費後）。",
-  "tw": "法定年費率區間 0.01%~16%，實際費率依個股供需；券商手續費約 20%~30%。",
+  "tw": "法定年費率區間 0.01%~16%，實際費率依個股供需；券商手續費約 20%~30%。 借券需求九成以上來自外資且以議借為主，個人掛單出借不一定成交；沒有公開的「個人出借成交率」統計，所以本頁不給收益排名。",
   "minCapital": {
    "v": null,
    "note": "需持有整張股票（零股不可出借）"
@@ -720,6 +819,30 @@
     "v": "最長 6 個月，可續借兩次",
     "src": "bnext-lending",
     "date": "2026-12-07"
+   },
+   {
+    "k": "借券期間",
+    "v": "6 個月，可展延 2 次",
+    "src": "twse-sbl-2026",
+    "date": "2026-01-01"
+   },
+   {
+    "k": "借券費率上限",
+    "v": "16%（2021 年由 20% 調降）",
+    "src": "twse-sbl-2026",
+    "date": "2026-01-01"
+   },
+   {
+    "k": "2025 年借券市場",
+    "v": "成交值 13.80 兆元；議借占 98%；外資占九成以上",
+    "src": "twse-sbl-insight",
+    "date": "2026-12-09"
+   },
+   {
+    "k": "券商手續費實例",
+    "v": "凱基、元大 25%；富邦、國泰、永豐約 20%（個人整理）",
+    "src": "vocus-sbl-fee",
+    "date": "2026-03-17"
    }
   ],
   "scenario": {
@@ -757,7 +880,10 @@
   "cases": [],
   "sources": [
    "uptogo-lending",
-   "bnext-lending"
+   "bnext-lending",
+   "twse-sbl-2026",
+   "twse-sbl-insight",
+   "vocus-sbl-fee"
   ],
   "credibility": "C",
   "faq": [
@@ -766,9 +892,21 @@
     "可以，由借券人以權益補償方式支付，但課稅名義可能不同。"
    ]
   ],
+  "changes": [
+   {
+    "date": "2026-12-09",
+    "note": "以證交所資料查核期間、費率上限與市場結構；確認無個人成交率統計，維持不排名"
+   }
+  ],
+  "updated": "2026-12-09",
   "catLabel": "金融資產",
-  "verified": "2026-12-07",
-  "review": "draft"
+  "verified": "2026-12-09",
+  "review": "draft",
+  "cat20": "lending",
+  "nature": "rent",
+  "tw20": "Y",
+  "lic20": "0",
+  "status": "待人工審核"
  },
  {
   "id": "reits",
@@ -796,7 +934,7 @@
   "variableCosts": [
    "交易成本、海外匯差"
   ],
-  "tax": "台灣信託型 REITs 分配採分離課稅（稅率待複核）；美國 REITs 股利有預扣稅（待複核）。",
+  "tax": "台灣 REITs 配息採 10% 分離課稅，不併入綜所稅（C 級來源，待以不動產證券化條例條文複核）；買賣免證交稅。美國 REITs 股利有預扣稅（待複核）。",
   "law": "依不動產證券化條例；海外 REITs 依當地法規。",
   "financing": "不建議融資。",
   "capexReserve": "不需要（由 REITs 自行提列）。",
@@ -845,6 +983,24 @@
     "v": "2.92%（2006~2026，平均股利 0.42 元）",
     "src": "goodinfo-01002t",
     "date": "2026-11-12"
+   },
+   {
+    "k": "台灣 REITs 配息稅制",
+    "v": "10% 分離課稅，不併入綜所稅；免證交稅",
+    "src": "uptogo-reits",
+    "date": "2026-12-09"
+   },
+   {
+    "k": "REITs 分配規定",
+    "v": "每年分配，配息比率應為可分配收益 90% 以上",
+    "src": "twse-shl-reits",
+    "date": "2026-12-09"
+   },
+   {
+    "k": "台灣 REITs 市場規模",
+    "v": "僅剩 6 檔、占台股市值不到 0.1%、報酬率約 2%~4%",
+    "src": "kpmg-reits-2024",
+    "date": "2024-12-11"
    }
   ],
   "scenario": {
@@ -860,10 +1016,11 @@
    "grossBasis": "100 萬 × 2.92%（土銀國泰R1 01002T 2006~2026 歷年平均殖利率）",
    "costs": [],
    "tax": {
-    "model": "unknown"
+    "model": "separate",
+    "rate": 0.1
    },
    "nhi": false,
-   "nhiNote": "依 REITs 類型而定（待複核）",
+   "nhiNote": "分離課稅所得是否扣補充保費待查證，本試算未計",
    "principalRetained": true,
    "years": 10
   },
@@ -876,7 +1033,10 @@
   "sources": [
    "sun-reits",
    "bnext-reits",
-   "goodinfo-01002t"
+   "goodinfo-01002t",
+   "uptogo-reits",
+   "twse-shl-reits",
+   "kpmg-reits-2024"
   ],
   "credibility": "B",
   "faq": [
@@ -889,12 +1049,21 @@
    {
     "date": "2026-12-08",
     "note": "情境改用台灣 REITs（01002T）歷年平均殖利率 2.92%，取代美國平均 4%"
+   },
+   {
+    "date": "2026-12-09",
+    "note": "稅制由「待查證」改為 10% 分離課稅（C 級來源，頁面標示待法條複核）"
    }
   ],
-  "updated": "2026-12-08",
+  "updated": "2026-12-09",
   "catLabel": "金融資產",
-  "verified": "2026-12-08",
-  "review": "draft"
+  "verified": "2026-12-09",
+  "review": "draft",
+  "cat20": "space-ops",
+  "nature": "inv",
+  "tw20": "Y",
+  "lic20": "0",
+  "status": "待人工審核"
  },
  {
   "id": "p2p-lending",
@@ -1014,7 +1183,12 @@
   "updated": "2026-12-08",
   "catLabel": "金融資產",
   "verified": "2026-12-08",
-  "review": "draft"
+  "review": "draft",
+  "cat20": "lending",
+  "nature": "inv",
+  "tw20": "?",
+  "lic20": "0",
+  "status": "資料不足"
  },
  {
   "id": "withdraw-4pct",
@@ -1024,7 +1198,7 @@
   "summary": "FIRE 族最常用的退休現金流：用股債資產每年提領約 4% 生活費，本金靠長期報酬維持。",
   "how": "退休準備金 ＝ 年生活費 ÷ 4%；每年賣出部分資產支應生活，依市場狀況調整提領金額。",
   "income": "賣出資產的資本利得與配息（屬於提領，不是新增收入）。",
-  "tw": "4% 法則源自美國歷史回測，台灣常用於退休金試算；股市空頭初期提領會加速本金消耗（序列風險）。",
+  "tw": "4% 法則源自美國歷史回測，台灣常用於退休金試算；股市空頭初期提領會加速本金消耗（序列風險）。 4% 是「每年從資產中提領的比例」，包含賣出本金，不是資產自己產生的收益率，因此移到資產活化專區，不與收益型模式排名。",
   "minCapital": {
    "v": null,
    "note": "依生活費而定"
@@ -1125,9 +1299,21 @@
     "它是依美國歷史回測，台灣可參考但要預留現金緩衝並保守提領。"
    ]
   ],
+  "nature": "sale",
+  "changes": [
+   {
+    "date": "2026-12-09",
+    "note": "改分類為「資產出售/提領」，退出收益排行榜，移入資產活化專區"
+   }
+  ],
+  "updated": "2026-12-09",
   "catLabel": "金融資產",
-  "verified": "2026-12-07",
-  "review": "draft"
+  "verified": "2026-12-09",
+  "review": "draft",
+  "cat20": "equities",
+  "tw20": "Y",
+  "lic20": "0",
+  "status": "待人工審核"
  },
  {
   "id": "whole-unit-rental",
@@ -1309,7 +1495,12 @@
   "updated": "2026-12-08",
   "catLabel": "不動產",
   "verified": "2026-12-08",
-  "review": "draft"
+  "review": "draft",
+  "cat20": "residential",
+  "nature": "rent",
+  "tw20": "Y",
+  "lic20": "0",
+  "status": "待人工審核"
  },
  {
   "id": "suite-subletting",
@@ -1481,7 +1672,12 @@
   ],
   "catLabel": "不動產",
   "verified": "2026-12-07",
-  "review": "draft"
+  "review": "draft",
+  "cat20": "residential",
+  "nature": "rent",
+  "tw20": "Y",
+  "lic20": "0",
+  "status": "待人工審核"
  },
  {
   "id": "sublease-master",
@@ -1491,7 +1687,7 @@
   "summary": "不買房，向房東整層承租後重新裝潢、分間轉租賺價差。門檻低，但租金價差薄、法規與契約風險高。",
   "how": "承租整層房屋，經房東同意後裝修並分房轉租，自負空租與管理；正式經營包租業須依法登記。",
   "income": "轉租租金 − 付給房東的租金。",
-  "tw": "課程業者宣稱約 30 萬元可起步（業者說法，非一般結果）；2026 年 8 月有包租代管業者爆出資金缺口事件（報導標題，待查證細節）。",
+  "tw": "課程業者宣稱約 30 萬元可起步（業者說法，非一般結果）；2026 年 8 月有包租代管業者爆出資金缺口事件（報導標題，待查證細節）。 本頁計算的是「二房東（包租方）」的轉租價差，屬營運利潤；房東把房子交給包租或代管業者所收的租金是租賃收入，兩者稅制不同，請勿相加。",
   "minCapital": {
    "v": 300000,
    "note": "業者宣稱值（C 級來源）"
@@ -1579,6 +1775,18 @@
     "v": "25,500 元（30 筆）",
     "src": "simonhc-local",
     "date": "2025-10-01~2026-10-10"
+   },
+   {
+    "k": "房東端（委託包租/代管）",
+    "v": "每屋每月 6,000 元免稅；6,000~2 萬元部分費用率 53%、超過 2 萬元 43%",
+    "src": "tpe-rent-tax-pdf",
+    "date": "2026-12-09"
+   },
+   {
+    "k": "租賃專法租稅優惠期限",
+    "v": "延長至 2028/6/26",
+    "src": "ctee-lease-ext",
+    "date": "2026-12-09"
    }
   ],
   "scenario": {
@@ -1645,7 +1853,9 @@
    "bt-sublease",
    "simonhc-rent",
    "tpe-rent-tax",
-   "simonhc-local"
+   "simonhc-local",
+   "tpe-rent-tax-pdf",
+   "ctee-lease-ext"
   ],
   "credibility": "B",
   "faq": [
@@ -1658,12 +1868,21 @@
    {
     "date": "2026-12-08",
     "note": "每房轉租租金由假設 8,000 元改為新竹實價登錄中位數 9,500 元；3 房模式仍小幅虧損"
+   },
+   {
+    "date": "2026-12-09",
+    "note": "區分房東端租賃收入與二房東端營運利潤；查核租賃專法優惠延長至 2028/6/26"
    }
   ],
-  "updated": "2026-12-08",
+  "updated": "2026-12-09",
   "catLabel": "不動產",
-  "verified": "2026-12-08",
-  "review": "draft"
+  "verified": "2026-12-09",
+  "review": "draft",
+  "cat20": "space-ops",
+  "nature": "op",
+  "tw20": "Y",
+  "lic20": "1",
+  "status": "待人工審核"
  },
  {
   "id": "social-housing-lease",
@@ -1832,7 +2051,12 @@
   "updated": "2026-12-08",
   "catLabel": "不動產",
   "verified": "2026-12-08",
-  "review": "draft"
+  "review": "draft",
+  "cat20": "residential",
+  "nature": "rent",
+  "tw20": "Y",
+  "lic20": "0",
+  "status": "待人工審核"
  },
  {
   "id": "public-interest-landlord",
@@ -1842,7 +2066,7 @@
   "summary": "把房子租給有租金補貼資格的房客，就能取得公益出租人資格，享有每月 15,000 元租金免稅與房屋稅、地價稅優惠。",
   "how": "房東自行出租給經政府核定符合租金補貼資格的房客，由房客申請補貼後認定房東為公益出租人。",
   "income": "房客支付的月租金。",
-  "tw": "每屋每月租金 15,000 元以內免綜所稅，超過部分費用率 43%；房屋稅、地價稅可減徵（各縣市規定不同）。",
+  "tw": "每屋每月租金 15,000 元以內免綜所稅，超過部分費用率 43%；房屋稅、地價稅可減徵（各縣市規定不同）。 公益出租人是「租給領租金補貼房客」所適用的租稅制度，不是另一種收入模式；收入本質仍是住宅租金。",
   "minCapital": {
    "v": null,
    "note": "須已持有合法住宅"
@@ -1903,6 +2127,24 @@
     "v": "21,000 元",
     "src": "simonhc-rent",
     "date": "2026-10-20"
+   },
+   {
+    "k": "公益出租人房屋稅",
+    "v": "1.2%（同自住）",
+    "src": "tpe-rent-tax-pdf",
+    "date": "2026-12-09"
+   },
+   {
+    "k": "公益出租人地價稅",
+    "v": "2‰（依地方自治條例）",
+    "src": "tpe-rent-tax-pdf",
+    "date": "2026-12-09"
+   },
+   {
+    "k": "公益出租人綜所稅",
+    "v": "每屋每月 1.5 萬元免稅，超過部分費用率 43%（社宅包租代管為 60%）",
+    "src": "tpe-rent-tax-pdf",
+    "date": "2026-12-09"
    }
   ],
   "scenario": {
@@ -1963,7 +2205,8 @@
   "cases": [],
   "sources": [
    "tpe-rent-tax",
-   "simonhc-rent"
+   "simonhc-rent",
+   "tpe-rent-tax-pdf"
   ],
   "credibility": "A",
   "faq": [
@@ -1972,9 +2215,21 @@
     "公益出租人自己出租、租金接近市價，免稅額同為 15,000 元但費用率 43%；社宅包租代管由業者管理、費用率 60%，租金可能較低。"
    ]
   ],
+  "changes": [
+   {
+    "date": "2026-12-09",
+    "note": "以臺北市官方一覽表查核免稅額與費用率；補房屋稅 1.2%、地價稅 2‰；標註屬於租賃制度情境"
+   }
+  ],
+  "updated": "2026-12-09",
   "catLabel": "不動產",
-  "verified": "2026-12-07",
-  "review": "draft"
+  "verified": "2026-12-09",
+  "review": "draft",
+  "cat20": "residential",
+  "nature": "rent",
+  "tw20": "Y",
+  "lic20": "0",
+  "status": "待人工審核"
  },
  {
   "id": "parking-space",
@@ -2147,7 +2402,12 @@
   "updated": "2026-12-08",
   "catLabel": "不動產",
   "verified": "2026-12-08",
-  "review": "draft"
+  "review": "draft",
+  "cat20": "land-space",
+  "nature": "rent",
+  "tw20": "Y",
+  "lic20": "0",
+  "status": "待人工審核"
  },
  {
   "id": "shop-rental",
@@ -2306,7 +2566,12 @@
   "updated": "2026-12-08",
   "catLabel": "不動產",
   "verified": "2026-12-08",
-  "review": "draft"
+  "review": "draft",
+  "cat20": "commercial",
+  "nature": "rent",
+  "tw20": "Y",
+  "lic20": "0",
+  "status": "待人工審核"
  },
  {
   "id": "short-term-rental",
@@ -2412,7 +2677,12 @@
   ],
   "catLabel": "不動產",
   "verified": "2026-12-07",
-  "review": "draft"
+  "review": "draft",
+  "cat20": "residential",
+  "nature": "op",
+  "tw20": "Y",
+  "lic20": "1",
+  "status": "資料不足"
  },
  {
   "id": "land-lease",
@@ -2496,7 +2766,12 @@
   ],
   "catLabel": "不動產",
   "verified": "2026-12-07",
-  "review": "draft"
+  "review": "draft",
+  "cat20": "land-space",
+  "nature": "rent",
+  "tw20": "Y",
+  "lic20": "0",
+  "status": "資料不足"
  },
  {
   "id": "rooftop-solar",
@@ -2601,6 +2876,12 @@
     "v": "支柱支撐、無頂蓋門窗牆壁者不課",
     "src": "hc-solar-tax",
     "date": "2026-07-06"
+   },
+   {
+    "k": "116 年度躉購費率",
+    "v": "草案聽證會 2026/12/7 舉行，公告後需重新查證",
+    "src": "ltn-fit-116",
+    "date": "2026-12-09"
    }
   ],
   "scenario": {
@@ -2655,7 +2936,8 @@
    "nownews-solar-subsidy",
    "udn-solar-clean",
    "hc-solar-tax",
-   "uanalyze-fit"
+   "uanalyze-fit",
+   "ltn-fit-116"
   ],
   "credibility": "B",
   "faq": [
@@ -2676,12 +2958,22 @@
    {
     "date": "2026-12-08",
     "note": "模型 v0.2：設備 20 年後殘值低，收益率改扣除本金回收（69.3 萬 ÷ 20 年），經濟淨收益率約 1.1%"
+   },
+   {
+    "date": "2026-12-09",
+    "note": "新增 116 年度費率草案進度；設定公告後重新查證"
    }
   ],
-  "updated": "2026-12-08",
+  "updated": "2026-12-09",
+  "reverify": "116 年度躉購費率公告後",
   "catLabel": "不動產",
-  "verified": "2026-12-08",
-  "review": "draft"
+  "verified": "2026-12-09",
+  "review": "draft",
+  "cat20": "energy",
+  "nature": "op",
+  "tw20": "Y",
+  "lic20": "1",
+  "status": "待人工審核"
  },
  {
   "id": "telecom-tower",
@@ -2772,7 +3064,12 @@
   ],
   "catLabel": "不動產",
   "verified": "2026-12-07",
-  "review": "draft"
+  "review": "draft",
+  "cat20": "land-space",
+  "nature": "rent",
+  "tw20": "Y",
+  "lic20": "0",
+  "status": "資料不足"
  },
  {
   "id": "mini-storage",
@@ -2880,7 +3177,12 @@
   "updated": "2026-12-08",
   "catLabel": "不動產",
   "verified": "2026-12-08",
-  "review": "draft"
+  "review": "draft",
+  "cat20": "space-ops",
+  "nature": "op",
+  "tw20": "Y",
+  "lic20": "1",
+  "status": "資料不足"
  },
  {
   "id": "self-laundry",
@@ -3032,7 +3334,12 @@
   ],
   "catLabel": "實體事業",
   "verified": "2026-12-07",
-  "review": "draft"
+  "review": "draft",
+  "cat20": "self-service",
+  "nature": "op",
+  "tw20": "Y",
+  "lic20": "1",
+  "status": "待人工審核"
  },
  {
   "id": "vending-machine",
@@ -3171,7 +3478,12 @@
   ],
   "catLabel": "實體事業",
   "verified": "2026-12-07",
-  "review": "draft"
+  "review": "draft",
+  "cat20": "self-service",
+  "nature": "op",
+  "tw20": "Y",
+  "lic20": "?",
+  "status": "待人工審核"
  },
  {
   "id": "claw-machine",
@@ -3349,7 +3661,12 @@
   "updated": "2026-12-08",
   "catLabel": "實體事業",
   "verified": "2026-12-08",
-  "review": "draft"
+  "review": "draft",
+  "cat20": "self-service",
+  "nature": "op",
+  "tw20": "?",
+  "lic20": "1",
+  "status": "待人工審核"
  },
  {
   "id": "ev-charging",
@@ -3452,7 +3769,12 @@
   "updated": "2026-12-08",
   "catLabel": "實體事業",
   "verified": "2026-12-08",
-  "review": "draft"
+  "review": "draft",
+  "cat20": "energy",
+  "nature": "op",
+  "tw20": "Y",
+  "lic20": "?",
+  "status": "資料不足"
  },
  {
   "id": "youtube-channel",
@@ -3565,7 +3887,12 @@
   "updated": "2026-12-08",
   "catLabel": "數位與知識",
   "verified": "2026-12-08",
-  "review": "draft"
+  "review": "draft",
+  "cat20": "traffic",
+  "nature": "op",
+  "tw20": "Y",
+  "lic20": "0",
+  "status": "資料不足"
  },
  {
   "id": "online-course",
@@ -3678,7 +4005,12 @@
   ],
   "catLabel": "數位與知識",
   "verified": "2026-12-07",
-  "review": "draft"
+  "review": "draft",
+  "cat20": "knowledge",
+  "nature": "op",
+  "tw20": "Y",
+  "lic20": "0",
+  "status": "待人工審核"
  },
  {
   "id": "blog-affiliate",
@@ -3791,7 +4123,12 @@
   "updated": "2026-12-08",
   "catLabel": "數位與知識",
   "verified": "2026-12-08",
-  "review": "draft"
+  "review": "draft",
+  "cat20": "traffic",
+  "nature": "op",
+  "tw20": "Y",
+  "lic20": "0",
+  "status": "資料不足"
  },
  {
   "id": "digital-products",
@@ -3865,7 +4202,12 @@
   ],
   "catLabel": "數位與知識",
   "verified": "2026-12-07",
-  "review": "draft"
+  "review": "draft",
+  "cat20": "knowledge",
+  "nature": "op",
+  "tw20": "Y",
+  "lic20": "0",
+  "status": "資料不足"
  },
  {
   "id": "stock-photo",
@@ -3938,6 +4280,351 @@
   ],
   "catLabel": "數位與知識",
   "verified": "2026-12-07",
-  "review": "draft"
+  "review": "draft",
+  "cat20": "ip",
+  "nature": "op",
+  "tw20": "Y",
+  "lic20": "0",
+  "status": "資料不足"
+ },
+ {
+  "fixedCosts": [
+   "器材購置（折舊）",
+   "保險或損壞準備"
+  ],
+  "variableCosts": [
+   "清潔保養",
+   "託租分潤或平台抽成",
+   "交通與交付時間"
+  ],
+  "cases": [],
+  "changes": [],
+  "scenario": null,
+  "stress": {
+   "drop": 0.3,
+   "label": "利用率下降 30%"
+  },
+  "drawdown": "設備二手價格無公開統計（待查證）。",
+  "id": "camera-rental",
+  "name": "相機與鏡頭出租",
+  "en": "Camera & lens rental",
+  "cat": "business",
+  "summary": "把相機、鏡頭租給拍攝者收日租金；也可以把器材交給租賃店「託租」分潤。",
+  "how": "器材出租行以日為單位計租並收押金；個人可自行出租（風險自負）或把器材託給業者代租分潤。",
+  "income": "日租金 × 出租天數 −（清潔保養、耗損、平台或託租分潤）。器材折舊快，收益必須扣掉汰換。",
+  "tw": "台灣有多家器材出租行與託租服務；單支入門鏡頭日租約 300 元、押金 2,000 元（實例）。沒有公開的出租天數（利用率）統計。",
+  "minCapital": {
+   "v": null,
+   "note": "依器材而定（待查證）"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "待查證"
+  },
+  "setupHours": 20,
+  "monthlyHours": 8,
+  "skill": 3,
+  "tax": "個人出租動產屬租賃所得，可按 43% 減除必要費用或核實認列（待查證）；以事業經營需營業登記。",
+  "law": "一般動產出租不需特許；需自行處理押金、損壞與遲還條款（待法規確認）。",
+  "financing": "不建議貸款購買器材出租，折舊速度通常快於回本。",
+  "capexReserve": "新機款推出後租金與二手價同步下跌，需提列汰換準備。",
+  "pros": [
+   "入門門檻比不動產低",
+   "可先用自己的器材測試需求",
+   "託租可降低管理時間"
+  ],
+  "cons": [
+   "折舊快",
+   "損壞、失竊、遲還風險",
+   "需求集中在週末與活動季"
+  ],
+  "failures": [
+   "買熱門機種但當地沒有拍攝需求",
+   "押金與合約不完整導致損失",
+   "未計算汰換"
+  ],
+  "principalRisk": 3,
+  "liquidity": 3,
+  "passivity": 3,
+  "rciCapital": 3,
+  "rciSystem": 3,
+  "recessionRisk": 3,
+  "scaleCost": "每多一套器材，資金與保管成本線性增加。",
+  "steps": [
+   "先統計自己器材的閒置天數",
+   "比較出租行日租價與押金",
+   "評估託租分潤比例",
+   "用試算器輸入日租金、出租天數、汰換年限"
+  ],
+  "facts": [
+   {
+    "k": "入門鏡頭日租實例",
+    "v": "Canon RF 50mm F1.8：日租 300 元、押金 2,000 元＋證件",
+    "src": "yahoo-lens-rent",
+    "date": "2026-08-03"
+   },
+   {
+    "k": "器材託租服務",
+    "v": "台北有業者提供器材託租，讓個人閒置器材出租",
+    "src": "uptogo-gear-consign",
+    "date": "2026-12-09"
+   },
+   {
+    "k": "美國租賃市場參考",
+    "v": "Lensrentals 2025：Canon 營收市佔 26.5%，熱門為中階機與 f/2.8 標準變焦（海外資料，不可直接套用）",
+    "src": "techbang-rental",
+    "date": "2026-01-05"
+   }
+  ],
+  "sources": [
+   "yahoo-lens-rent",
+   "uptogo-gear-consign",
+   "techbang-rental"
+  ],
+  "credibility": "C",
+  "status": "資料不足",
+  "nature": "rent",
+  "faq": [
+   [
+    "相機出租一年可以賺多少？",
+    "台灣沒有公開的出租天數統計，無法給出可信的平均值。請用試算器輸入你自己的日租金與預估天數，並扣掉汰換成本。"
+   ]
+  ],
+  "missing": [
+   "器材購置價（依機種）",
+   "平均出租天數／利用率",
+   "損壞與遲還發生率"
+  ],
+  "catLabel": "實體事業",
+  "verified": "2026-12-07",
+  "review": "draft",
+  "cat20": "pro-gear",
+  "tw20": "Y",
+  "lic20": "?"
+ },
+ {
+  "fixedCosts": [
+   "購機（折舊）",
+   "保險",
+   "停放場地"
+  ],
+  "variableCosts": [
+   "駕駛薪資（含駕駛時）",
+   "燃料",
+   "運輸板車",
+   "保養維修"
+  ],
+  "cases": [],
+  "changes": [],
+  "scenario": null,
+  "stress": {
+   "drop": 0.3,
+   "label": "利用率下降 30%"
+  },
+  "drawdown": "設備二手價格無公開統計（待查證）。",
+  "id": "excavator-rental",
+  "name": "挖土機出租",
+  "en": "Excavator rental",
+  "cat": "business",
+  "summary": "把挖土機（怪手）租給工程與整地需求，按日或按月收租，多數案件含駕駛。",
+  "how": "多數需求是「含駕駛」的施工服務，純機具出租需確認承租人有合格操作人員；租金依噸數、天數與是否含駕駛而定。",
+  "income": "日租金 × 出租天數 −（駕駛薪資、燃料、運輸、保養、保險）。含駕駛時已是營運事業，不是被動收入。",
+  "tw": "平台行情：日租最低 4,000、平均 10,000、最高 20,000 元；新竹工程行 2022 年報價 20~60 型 6,000~7,000 元/日。購機價與利用率沒有公開統計。",
+  "minCapital": {
+   "v": null,
+   "note": "購機價待查證"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "待查證"
+  },
+  "setupHours": 80,
+  "monthlyHours": 40,
+  "skill": 4,
+  "tax": "以營利事業經營為常態（待查證）。",
+  "law": "操作人員需具證照；含駕駛施工涉及營造與職安規範（待法規確認）。",
+  "financing": "設備多以分期或租賃融資購入，利息會直接侵蝕利潤。",
+  "capexReserve": "重機械保養與油壓系統維修費用高，需提列。",
+  "pros": [
+   "工程需求穩定時利用率高",
+   "二手市場存在"
+  ],
+  "cons": [
+   "需駕駛與調度，主動程度高",
+   "景氣與工程淡旺季影響大",
+   "事故責任重"
+  ],
+  "failures": [
+   "只有機具、找不到穩定案源",
+   "保養不足導致停機",
+   "未投保造成重大賠償"
+  ],
+  "principalRisk": 3,
+  "liquidity": 2,
+  "passivity": 2,
+  "rciCapital": 2,
+  "rciSystem": 2,
+  "recessionRisk": 4,
+  "scaleCost": "每增加一台需要一位駕駛與調度能力。",
+  "steps": [
+   "確認當地工程案源與競爭行情",
+   "決定含駕駛或純機具",
+   "取得保險與合約範本",
+   "用設備使用率試算器算損益平衡天數"
+  ],
+  "facts": [
+   {
+    "k": "怪手出租平台行情",
+    "v": "日租最低 4,000、平均 10,000、最高 20,000 元",
+    "src": "pro360-excavator",
+    "date": "2026-12-09"
+   },
+   {
+    "k": "新竹工程行報價（2022）",
+    "v": "20~60 型 6,000~7,000 元/日；200 型 10,000；300 型 16,000",
+    "src": "kiki-excavator",
+    "date": "2022-02-10"
+   }
+  ],
+  "sources": [
+   "pro360-excavator",
+   "kiki-excavator"
+  ],
+  "credibility": "C",
+  "status": "資料不足",
+  "nature": "rent",
+  "faq": [
+   [
+    "買一台怪手出租划算嗎？",
+    "取決於你能否穩定接到案子。含駕駛出租其實是工程服務，主動程度高；請先用試算器算出損益平衡的出租天數。"
+   ]
+  ],
+  "missing": [
+   "購機價（新機、二手）",
+   "年均出租天數",
+   "保養與保險年費"
+  ],
+  "catLabel": "實體事業",
+  "verified": "2026-12-07",
+  "review": "draft",
+  "cat20": "industrial",
+  "tw20": "?",
+  "lic20": "?"
+ },
+ {
+  "fixedCosts": [
+   "泊位",
+   "保險（責任險、傷害險）",
+   "定期檢查",
+   "保養"
+  ],
+  "variableCosts": [
+   "燃料",
+   "船長與船員",
+   "清潔"
+  ],
+  "cases": [],
+  "changes": [],
+  "scenario": null,
+  "stress": {
+   "drop": 0.3,
+   "label": "利用率下降 30%"
+  },
+  "drawdown": "設備二手價格無公開統計（待查證）。",
+  "id": "yacht-charter",
+  "name": "遊艇出租（包船）",
+  "en": "Yacht charter",
+  "cat": "business",
+  "summary": "台灣遊艇只能以「非自用遊艇」登記後包船出租給特定對象，不能像客船一樣攬客載運。",
+  "how": "依船舶法，遊艇專供娛樂、不得經營載客；非自用遊艇只能包船給特定團體，且須在同一港口上下船（A 點去 A 點回）。",
+  "income": "包船收入 −（船長船員、泊位、燃料、保養、保險、檢查）。高度依賴季節與天候。",
+  "tw": "2024 年私人遊艇已有 1,100 多艘，但可攬客的非自用遊艇只有 278 艘；交通部表示會修法放寬，截至查證日未見正式鬆綁。",
+  "minCapital": {
+   "v": null,
+   "note": "購船價待查證"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "待查證"
+  },
+  "setupHours": 200,
+  "monthlyHours": 30,
+  "skill": 5,
+  "tax": "營業性質，需依營利事業課稅（待查證）。",
+  "law": "須登記為非自用遊艇並符合遊艇管理規則的檢查與保險要求；不得載客營運、限包船。",
+  "financing": "遊艇折舊與維護成本高，貸款購船的風險極高。",
+  "capexReserve": "船體、引擎保養與定期檢查費用需提列。",
+  "pros": [
+   "高端客群單價高",
+   "可結合旅行社行程"
+  ],
+  "cons": [
+   "法規限制多",
+   "天候與季節性",
+   "維護成本高、殘值不確定"
+  ],
+  "failures": [
+   "以自用遊艇私下收費出租（違法）",
+   "低估泊位與保養成本",
+   "旺季過短"
+  ],
+  "principalRisk": 5,
+  "liquidity": 1,
+  "passivity": 2,
+  "rciCapital": 1,
+  "rciSystem": 2,
+  "recessionRisk": 5,
+  "scaleCost": "每艘船都需要船長、泊位與保險。",
+  "steps": [
+   "確認非自用遊艇登記與檢查要求",
+   "洽詢泊位與保險",
+   "與旅行社合作包船行程",
+   "以保守的出航天數試算"
+  ],
+  "facts": [
+   {
+    "k": "遊艇數量（2023 年底）",
+    "v": "私人遊艇 1,100 多艘；可攬客的非自用遊艇 278 艘",
+    "src": "cna-yacht-2024",
+    "date": "2024-06-26"
+   },
+   {
+    "k": "營運限制",
+    "v": "遊艇不得經營載客；非自用遊艇只能包船出租給特定對象，A 點進 A 點出",
+    "src": "nownews-yacht",
+    "date": "2026-12-09"
+   },
+   {
+    "k": "法規",
+    "v": "遊艇管理規則：非自用遊艇定期檢查與責任保險、傷害保險",
+    "src": "law-yacht",
+    "date": "2026-12-09"
+   }
+  ],
+  "sources": [
+   "cna-yacht-2024",
+   "nownews-yacht",
+   "law-yacht"
+  ],
+  "credibility": "B",
+  "status": "待法規確認",
+  "nature": "rent",
+  "faq": [
+   [
+    "自己的遊艇可以租給朋友收費嗎？",
+    "自用遊艇只能自用或無償借給親友；收費出租必須是登記的非自用遊艇並以包船方式辦理。"
+   ]
+  ],
+  "missing": [
+   "購船價與二手殘值",
+   "年出航天數",
+   "泊位與保養年費"
+  ],
+  "catLabel": "實體事業",
+  "verified": "2026-12-07",
+  "review": "draft",
+  "cat20": "vehicles",
+  "tw20": "C",
+  "lic20": "1"
  }
 ]

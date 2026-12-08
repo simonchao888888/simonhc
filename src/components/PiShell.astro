@@ -1,21 +1,22 @@
 ---
-// 被動收入研究所共用外框：草稿橫幅、子選單、追蹤腳本、免責聲明
+// 被動收入研究所共用外框：草稿橫幅、子選單、追蹤腳本、免責聲明（V4）
 import Base from '../layouts/Base.astro';
 import '../styles/pi.css';
-import { config, BASE } from '../lib/pi';
-interface Props { title: string; description: string; crumbs?: [string, string?][]; jsonld?: object; noindex?: boolean; active?: string }
-const { title, description, crumbs = [], jsonld, noindex = false, active = '' } = Astro.props;
+import { config, BASE, modelVersion } from '../lib/pi';
+interface Props { title: string; description: string; crumbs?: [string, string?][]; jsonld?: object; noindex?: boolean; active?: string; ogImage?: string }
+const { title, description, crumbs = [], jsonld, noindex = false, active = '', ogImage } = Astro.props;
 const nav: [string, string, string][] = [
-  ['home', BASE, '研究所首頁'], ['insights', BASE + 'insights/', '12 月數據分析'], ['library', BASE + 'library/', '30 種收入百科'], ['compare', BASE + 'compare/', '收入模式比較'],
-  ['simulator', BASE + 'simulator/', '成本收益模擬器'], ['fire', BASE + 'fire/', '財務自由計算機'], ['methodology', BASE + 'methodology/', '研究方法與評分'],
+  ['home', BASE, '首頁'], ['library', BASE + 'library/', '收入百科'], ['activation', BASE + 'activation/', '資產活化'], ['tools', BASE + 'tools/', '試算工具'],
+  ['compare', BASE + 'compare/', '比較'], ['fire', BASE + 'fire/', '財務自由'], ['insights', BASE + 'insights/', '數據分析'], ['topics', BASE + 'topics/', '專題'],
+  ['methodology', BASE + 'methodology/', '研究方法'], ['fact-check', BASE + 'fact-check/', '事實查核'],
 ];
 ---
-<Base title={title} description={description} crumbs={[['被動收入研究所', BASE], ...crumbs]} jsonld={jsonld} noindex={noindex || !config.publish}>
+<Base title={title} description={description} crumbs={[['被動收入研究所', BASE], ...crumbs]} jsonld={jsonld} noindex={noindex || !config.publish} bodyClass="pi-body" ogImage={ogImage}>
   <div class="pi">
-    {!config.publish && <div class="pi-draft"><b>研究初稿・待 Simon 審核。</b>本區內容尚未正式發布，數字皆附來源與查證日期；標示「假設」的欄位是情境假設，不是市場事實。</div>}
+    {!config.publish && <div class="pi-draft"><b>研究初稿・待 Simon 審核。</b>本區尚未正式發布（不進搜尋引擎索引）。數字皆附來源與查證日期；標示「假設」的欄位是情境假設，不是市場事實。</div>}
     <nav class="pi-nav" aria-label="被動收入研究所">{nav.map(([k, u, t]) => <a href={u} class:list={{ on: k === active }} aria-current={k === active ? 'page' : undefined}>{t}</a>)}</nav>
     <slot />
-    <p class="disclaimer">本研究所內容為教育與研究用途，不構成投資、稅務或法律建議，也不推薦或銷售任何金融商品。稅務以 12% 邊際稅率為預設試算，實際依個人狀況而定。所有情境皆為不含貸款的全額自有資金試算，不同風險、槓桿與生命週期的收益不可直接相比。評分模型 v0.1，資料查證日 2026-12-07。</p>
+    <p class="disclaimer">本研究所內容為教育與研究用途，不構成投資、稅務或法律建議，也不推薦或銷售任何金融商品，不保證任何收益。稅務以 115 年度級距、預設 12% 邊際稅率試算，實際依個人狀況而定。研究情境皆為不含貸款的全額自有資金試算；借款與資產提領不是收入。評分模型 {modelVersion}（現金流品質指數 CQI），資料查證至 2026-12-09。插圖為自製情境示意，不是真實投資案例。<a href={BASE + 'privacy/'}>隱私權政策</a></p>
   </div>
   <script is:inline src="/pi-track.js" defer></script>
 </Base>

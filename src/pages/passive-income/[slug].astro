@@ -1,124 +1,149 @@
 ---
 import PiShell from '../../components/PiShell.astro';
-import { entries, metricsById, srcById, BASE, levels, stars, gradeLabel } from '../../lib/pi';
-import { fmtMoney, fmtPct, fmtYears, DEFAULT_MARGINAL } from '../../lib/pi-calc.mjs';
+import PiNewsletter from '../../components/PiNewsletter.astro';
+import { entries, metricsById, srcById, BASE, ART, levels, stars, gradeLabel, catById, natureLabel, taxonomy } from '../../lib/pi';
+import { fmtMoney, fmtPct, fmtYears, DEFAULT_MARGINAL, CQI_WEIGHTS, CQI_LABELS } from '../../lib/pi-calc.mjs';
 import { flow, capitalBar, waterfall, riskMatrix, rciBars, breakeven, stressBars } from '../../lib/pi-svg.mjs';
 export function getStaticPaths() { return entries.map((e) => ({ params: { slug: e.id }, props: { e } })); }
 const { e } = Astro.props as { e: any };
 const m = metricsById[e.id];
 const sc = e.scenario;
+const cat = catById[e.cat20];
 const gradeCls = (g: string) => (g === 'A' ? 'src-a' : g === 'B' ? 'src-b' : 'src-c');
 const allSrc = [...new Set([...e.sources, ...e.facts.map((f: any) => f.src), ...(e.cases || []).map((c: any) => c.src)])].map((id) => srcById[id]);
-const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: e.faq.map(([q, a]: string[]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
-const related = entries.filter((x) => x.cat === e.cat && x.id !== e.id).slice(0, 4);
+const CALC_BY_CAT: Record<string, string> = { deposits: 'withdraw', equities: 'dividend', 'fixed-income': 'bond', lending: 'lending', residential: 'rental', commercial: 'rental', 'land-space': 'rental', 'space-ops': 'selfservice', vehicles: 'movable', industrial: 'utilization', 'pro-gear': 'movable', 'consumer-rental': 'movable', 'self-service': 'selfservice', energy: 'selfservice', agri: 'utilization', knowledge: 'digital', software: 'digital', ip: 'digital', traffic: 'digital', special: 'dividend' };
+const calc = CALC_BY_CAT[e.cat20];
+const related = entries.filter((x) => x.cat20 === e.cat20 && x.id !== e.id).concat(entries.filter((x) => x.nature === e.nature && x.cat20 !== e.cat20 && x.id !== e.id)).slice(0, 4);
+const missing = e.missing || [];
+const pending = (v: any) => (v == null || v === '' ? '待查證' : v);
+const ld = { '@context': 'https://schema.org', '@graph': [
+  { '@type': 'Article', headline: `${e.name}：淨現金流、稅費與風險研究`, description: e.summary, inLanguage: 'zh-Hant-TW', dateModified: e.verified, author: { '@type': 'Person', name: 'Simon（趙）', url: 'https://simonhc.com/' }, publisher: { '@type': 'Organization', name: 'Simon 被動收入研究所' }, image: `https://simonhc.com${ART(e.cat20)}`, citation: allSrc.map((s: any) => s.url) },
+  { '@type': 'FAQPage', mainEntity: e.faq.map(([q, a]: string[]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+] };
+const toc = [['how', '運作原理'], ['data', '台灣數據'], ['basics', '基本條件'], ...(sc ? [['money', '收益成本'], ['stress', '壓力測試']] : []), ['risk', '風險與可複製性'], ...(m.cqi != null ? [['score', '評分拆解']] : []), ['steps', '操作步驟'], ['faq', '常見問題'], ['sources', '資料來源']];
 ---
-<PiShell title={`${e.name}：真實淨現金流、稅費與風險`} description={`${e.summary}`.slice(0, 150)} crumbs={[['30 種收入百科', BASE + 'library/'], [e.name]]} jsonld={faqLd}>
+<PiShell title={`${e.name}：真實淨現金流、稅費與風險`} description={e.summary.slice(0, 150)} active="library" crumbs={[['收入百科', BASE + 'library/'], [cat.name, `${BASE}category/${cat.id}/`], [e.name]]} jsonld={ld} ogImage={ART(e.cat20)}>
   <article data-pi-view={e.id}>
-    <span class={`tag cat cat-${e.cat}`}>{e.catLabel}</span><span class="tag">{e.en}</span><span class="tag warn">研究初稿・待審核</span><span class="tag">資料可信度 {e.credibility}</span><span class="tag">查證日 {e.verified}</span>
-    <h1 style="margin-top:8px">{e.name}</h1>
-    <p class="lead">{e.summary}</p>
+    <header class="rhead">
+      <div>
+        <p class="eyebrow">{String(cat.n).padStart(2, '0')} · {cat.name}</p>
+        <h1>{e.name}</h1>
+        <p class="sum">{e.summary}</p>
+        <div><span class={`st st-${e.status}`}>{e.status}</span> <span class={`tag ${['inv', 'rent', 'op'].includes(e.nature) ? 'gold' : 'fin'}`}>{natureLabel[e.nature]}</span><span class="tag">{e.en}</span><span class="tag">資料可信度 {e.credibility}</span><span class="tag">查證 {e.verified}</span><span class="tag">{taxonomy.tw[e.tw20]}</span>{e.lic20 === '1' && <span class="tag warn">需登記／執照</span>}</div>
+        <div style="margin-top:14px">{m.cqi != null ? <span class="cqi-badge"><small>現金流品質 CQI</small><b>{m.cqi.toFixed(0)}</b><i>{m.grade}</i><small>{m.ranked ? '正式排名' : '未達排名門檻'}</small></span> : <span class="tag na">CQI 不計分：{m.cqiReason}</span>}</div>
+        {m.cqi != null && !m.ranked && <p class="muted" style="margin:6px 0 0">未排名原因：{m.cqiReason}</p>}
+      </div>
+      <img src={ART(e.cat20)} alt={`${cat.name}情境示意插圖（自製，非真實案例）`} width="720" height="380" />
+    </header>
 
     <div class="kpis">
-      <div class="kpi"><div class="k">SPI 綜合品質</div>{m.spi != null ? <><div class="v">{m.spi.toFixed(0)} <small>{m.grade}</small></div><div class="s">{gradeLabel[m.grade]}{m.gradeCapped ? '（高本金風險，等級上限 B）' : ''}</div></> : <><div class="v">—</div><div class="s">{m.spiReason}</div></>}</div>
-      <div class="kpi"><div class="k">稅前淨收益率</div><div class="v">{m.yieldEcon != null ? fmtPct(m.yieldEcon) : '—'}</div><div class="s">{sc ? (m.depr > 0 ? `已扣本金回收；現金收益率 ${fmtPct(m.yieldPre)}` : `情境本金 ${fmtMoney(sc.capital)}`) : '待查證'}</div></div>
-      <div class="kpi"><div class="k">稅後淨現金流／年</div><div class="v">{m.netAfter != null ? fmtMoney(m.netAfter) : m.netPre != null ? fmtMoney(m.netPre) : '—'}</div><div class="s">{m.netAfter != null ? `邊際稅率 ${DEFAULT_MARGINAL * 100}% 試算` : m.netPre != null ? '稅前（稅制待查證）' : '待查證'}</div></div>
+      <div class="kpi"><div class="k">經濟淨收益率</div><div class={`v ${m.yieldEcon != null ? (m.yieldEcon >= 0.017 ? 'pos' : 'neg') : ''}`}>{m.yieldEcon != null ? fmtPct(m.yieldEcon) : '待查證'}</div><div class="s">{sc ? (m.depr > 0 ? `已扣本金回收；現金收益率 ${fmtPct(m.yieldPre)}` : `情境本金 ${fmtMoney(sc.capital)}`) : '關鍵數據不足'}</div></div>
+      <div class="kpi"><div class="k">稅後淨現金流／年</div><div class="v">{m.netAfter != null ? fmtMoney(m.netAfter) : m.netPre != null ? fmtMoney(m.netPre) : '待查證'}</div><div class="s">{m.netAfter != null ? `邊際稅率 ${DEFAULT_MARGINAL * 100}% 試算` : m.netPre != null ? '稅前（稅制待查證）' : '—'}</div></div>
       <div class="kpi"><div class="k">本金回收期</div><div class="v">{sc ? (sc.principalRetained ? '—' : fmtYears(m.payback)) : '—'}</div><div class="s">{sc?.principalRetained ? '本金仍在，不適用' : '以稅後淨現金流計'}</div></div>
-      <div class="kpi"><div class="k">CSE（每百萬）</div><div class="v">{m.cse != null ? fmtMoney(m.cse) : '—'}</div><div class="s">每 100 萬元一年稅前淨現金流</div></div>
-      <div class="kpi"><div class="k">TROI 成熟期</div><div class="v">{m.troiMature != null ? fmtMoney(m.troiMature) : '—'}</div><div class="s">每小時；全生命週期 {m.troiLife != null ? fmtMoney(m.troiLife) : '—'}</div></div>
-      <div class="kpi"><div class="k">CSI 現金流存續</div><div class="v">{m.csi != null ? m.csi.toFixed(0) : '—'}</div><div class="s">壓力情境剩餘比例（0~100）</div></div>
-      <div class="kpi"><div class="k">RCI 可複製性</div><div class="v">{m.rci.score.toFixed(0)}</div><div class="s">資本 {e.rciCapital}／系統 {e.rciSystem}（滿分 5）</div></div>
+      <div class="kpi"><div class="k">對照定存門檻</div><div class="v">{m.hurdle != null ? fmtPct(m.hurdle) : '—'}</div><div class="s">依本金風險調整的最低要求報酬</div></div>
+      <div class="kpi"><div class="k">CSI 現金流存續</div><div class="v">{m.csi != null ? m.csi.toFixed(0) : '—'}</div><div class="s">壓力情境剩餘比例</div></div>
+      <div class="kpi"><div class="k">RCI 可複製性</div><div class="v">{m.rci.score.toFixed(0)}</div><div class="s">資本 {e.rciCapital}／系統 {e.rciSystem}</div></div>
     </div>
+    {missing.length > 0 && <div class="missing"><b>缺少的關鍵資料：</b>{missing.join('、')}。在取得可信來源前，本頁不估算收益、不給評分；你可以用<a href={`${BASE}tools/#${calc}`}>試算器</a>輸入自己的數字。</div>}
 
-    <h2>商業模式運作圖</h2>
+    <nav class="toc" aria-label="本頁目錄">{toc.map(([id, t]) => <a href={`#${id}`}>{t}</a>)}</nav>
+
+    <h2 id="how">收入運作原理</h2>
     <figure class="fig"><Fragment set:html={flow(e)} /><figcaption>{e.how}</figcaption></figure>
+    <p><b>收入本質：</b>{natureLabel[e.nature]}。{taxonomy.natures[e.nature]?.desc}。<b>收入怎麼來：</b>{e.income}</p>
 
-    <h2>台灣市場現況與查證數據</h2>
+    <h2 id="data">台灣市場現況與查證數據</h2>
     <p>{e.tw}</p>
     {e.facts.length > 0 ? (
-      <div class="pi-tw"><table class="t facts"><thead><tr><th>項目</th><th>數據</th><th>來源（等級）</th><th>資料日期</th></tr></thead><tbody>
+      <div class="pi-tw"><table class="t pi-facts"><thead><tr><th>項目</th><th>數據</th><th>來源（等級）</th><th>資料日期</th></tr></thead><tbody>
         {e.facts.map((f: any) => <tr><td>{f.k}</td><td><b>{f.v}</b></td><td><a href={srcById[f.src].url} target="_blank" rel="noopener">{srcById[f.src].title}</a> <span class={gradeCls(srcById[f.src].grade)}>{srcById[f.src].grade}</span></td><td>{f.date}</td></tr>)}
       </tbody></table></div>
-    ) : <p class="muted">目前沒有可公開引用的量化數據，以下欄位以質性研究為主。</p>}
+    ) : <p class="muted">目前沒有可公開引用的量化數據。</p>}
 
-    <h2>基本條件</h2>
+    <h2 id="basics">基本條件</h2>
     <div class="pi-tw"><table class="t"><tbody>
-      <tr><th>收入來源</th><td>{e.income}</td></tr>
       <tr><th>最低資金門檻</th><td>{e.minCapital?.v != null ? fmtMoney(e.minCapital.v) : '待查證'}（{e.minCapital?.note}）</td></tr>
       <tr><th>合理資金需求</th><td>{e.typicalCapital?.v != null ? fmtMoney(e.typicalCapital.v) : '待查證'}（{e.typicalCapital?.note}）</td></tr>
-      <tr><th>前期建置時間</th><td>約 {e.setupHours} 小時（研究員估計）</td></tr>
-      <tr><th>每月維護時間</th><td>約 {e.monthlyHours} 小時（研究員估計）</td></tr>
+      <tr><th>建置時間／每月管理</th><td>約 {e.setupHours} 小時／約 {e.monthlyHours} 小時（研究員估計）</td></tr>
       <tr><th>專業門檻</th><td>{stars(e.skill)}（{e.skill}/5）</td></tr>
-      <tr><th>固定成本</th><td>{e.fixedCosts.join('、')}</td></tr>
-      <tr><th>變動成本</th><td>{e.variableCosts.join('、')}</td></tr>
+      <tr><th>固定成本</th><td>{e.fixedCosts.join('、') || '待查證'}</td></tr>
+      <tr><th>變動成本</th><td>{e.variableCosts.join('、') || '待查證'}</td></tr>
       <tr><th>稅務</th><td>{e.tax}</td></tr>
-      <tr><th>法規</th><td>{e.law}</td></tr>
-      <tr><th>融資成本</th><td>{e.financing}</td></tr>
-      <tr><th>設備汰換準備金</th><td>{e.capexReserve}</td></tr>
+      <tr><th>法規及資格</th><td>{e.law}</td></tr>
+      <tr><th>融資與槓桿</th><td>{e.financing}</td></tr>
+      <tr><th>折舊及汰換準備</th><td>{e.capexReserve}</td></tr>
+      <tr><th>資產殘值／極端情境</th><td>{e.drawdown}</td></tr>
       <tr><th>規模化成本</th><td>{e.scaleCost}</td></tr>
-      <tr><th>本金損失風險</th><td>{stars(e.principalRisk)} {levels.principalRisk[e.principalRisk]}</td></tr>
-      <tr><th>流動性</th><td>{stars(e.liquidity)} {levels.liquidity[e.liquidity]}</td></tr>
-      <tr><th>被動程度</th><td>{stars(e.passivity)} {levels.passivity[e.passivity]}</td></tr>
+      <tr><th>退出機制</th><td>{pending(e.exit)}</td></tr>
+      <tr><th>海外發展現況</th><td>{pending(e.overseas)}</td></tr>
+      <tr><th>本金風險／流動性／被動程度</th><td>{levels.principalRisk[e.principalRisk]}／{levels.liquidity[e.liquidity]}／{levels.passivity[e.passivity]}</td></tr>
       <tr><th>景氣衰退風險</th><td>{stars(e.recessionRisk)}（{e.recessionRisk}/5）</td></tr>
     </tbody></table></div>
-    <p class="muted">星等為研究員依<a href={BASE + 'methodology/#rubric'}>評分規則</a>給的主觀評等，不是市場統計。</p>
+    <p class="muted">星等為研究員依<a href={BASE + 'methodology/#rubric'}>評分規則</a>給的主觀評等，不是市場統計；「待查證」代表尚未找到可信來源。</p>
 
-    {sc ? (
+    {sc && (
       <>
-        <h2>資金投入圖</h2>
-        <figure class="fig"><Fragment set:html={capitalBar(sc)} /><figcaption>全額自有資金、不含貸款。{sc.anchored ? '' : '⚠ 本情境的關鍵數字含假設，僅示範公式。'}</figcaption></figure>
-        <h2>收益及成本拆解（年）</h2>
+        <h2 id="money">收益及成本（年）</h2>
+        <div class="two">
+          <figure class="fig"><Fragment set:html={capitalBar(sc)} /><figcaption>資金投入：全額自有資金、不含貸款。{sc.anchored ? '' : '⚠ 本情境含關鍵假設，只示範公式。'}</figcaption></figure>
+          <figure class="fig"><Fragment set:html={breakeven(sc, m)} /><figcaption>損益平衡年收入 ＝ 固定成本 ÷（1 − 變動成本率）＝ {m.breakevenGross != null ? fmtMoney(m.breakevenGross) : '—'}。</figcaption></figure>
+        </div>
         <figure class="fig"><Fragment set:html={waterfall(sc, m)} /><figcaption>毛收入依據：{sc.grossBasis}。{sc.nhiNote}</figcaption></figure>
         <div class="pi-tw"><table class="t"><thead><tr><th>項目</th><th class="n">金額／年</th><th>依據</th></tr></thead><tbody>
-          <tr><td><b>毛收入</b></td><td class="n">{fmtMoney(sc.gross)}</td><td>{sc.grossBasis}</td></tr>
-          {sc.costs.map((c: any) => <tr><td>{c.k}（{c.kind === 'fixed' ? '固定' : '變動'}）</td><td class="n">−{fmtMoney(c.v)}</td><td>{c.basis}</td></tr>)}
+          <tr class="pos"><td><b>毛收入</b></td><td class="n">{fmtMoney(sc.gross)}</td><td>{sc.grossBasis}</td></tr>
+          {sc.costs.map((c: any) => <tr class="neg"><td>{c.k}（{c.kind === 'fixed' ? '固定' : '變動'}）</td><td class="n">−{fmtMoney(c.v)}</td><td>{c.basis}</td></tr>)}
           <tr><td><b>稅前淨現金流</b></td><td class="n"><b>{fmtMoney(m.netPre)}</b></td><td>毛收入 − 成本</td></tr>
-          <tr><td>所得稅（估）</td><td class="n">{m.tax == null ? '待查證' : (m.tax >= 0 ? '−' : '+') + fmtMoney(Math.abs(m.tax))}</td><td>邊際稅率 {DEFAULT_MARGINAL * 100}%，稅制模型「{sc.tax.model}」，詳見研究方法</td></tr>
-          {m.nhi > 0 && <tr><td>補充保費（估）</td><td class="n">−{fmtMoney(m.nhi)}</td><td>毛收入 × 2.11%</td></tr>}
+          <tr><td>所得稅（估）</td><td class="n">{m.tax == null ? '待查證' : (m.tax >= 0 ? '−' : '+') + fmtMoney(Math.abs(m.tax))}</td><td>稅制模型「{sc.tax.model}」{sc.tax.taxableShare != null ? `（股利所得占 ${sc.tax.taxableShare * 100}%）` : ''}{sc.tax.rate != null ? `（分離課稅 ${sc.tax.rate * 100}%）` : ''}</td></tr>
+          {m.nhi > 0 && <tr><td>補充保費（估）</td><td class="n">−{fmtMoney(m.nhi)}</td><td>2.11%</td></tr>}
           <tr><td><b>稅後淨現金流</b></td><td class="n"><b>{m.netAfter != null ? fmtMoney(m.netAfter) : '待查證'}</b></td><td></td></tr>
-          {m.depr > 0 && <tr><td>本金回收（設備耗損）</td><td class="n">−{fmtMoney(m.depr)}</td><td>本金 ÷ {sc.years} 年；計算經濟淨收益率用，不是現金支出</td></tr>}
+          {m.depr > 0 && <tr><td>本金回收（設備耗損）</td><td class="n">−{fmtMoney(m.depr)}</td><td>本金 ÷ {sc.years} 年；經濟淨收益率要扣掉，不是現金支出</td></tr>}
         </tbody></table></div>
-        <h2>損益平衡分析</h2>
-        <figure class="fig"><Fragment set:html={breakeven(sc, m)} /><figcaption>損益平衡年收入 ＝ 固定成本 ÷（1 − 變動成本率）＝ {m.breakevenGross != null ? fmtMoney(m.breakevenGross) : '—'}；目前情境毛收入 {fmtMoney(sc.gross)}。</figcaption></figure>
-        <h2>壓力測試</h2>
-        <figure class="fig"><Fragment set:html={stressBars(m, e.stress.label)} /><figcaption>CSI ＝ 壓力情境淨現金流 ÷ 基本情境淨現金流（0~100）＝ {m.csi.toFixed(0)}。變動成本隨收入同比例下降、固定成本不變。</figcaption></figure>
-      </>
-    ) : (
-      <>
-        <h2>收益試算</h2>
-        <p class="muted">這個模式目前缺乏可查證的收益或成本數據，本站不估算淨現金流、也不給 SPI 分數，避免以假設冒充事實。你可以在<a href={BASE + 'simulator/?id=' + e.id}>成本收益模擬器</a>輸入自己的數字試算。</p>
-        <h2>壓力測試</h2><p>壓力情境：{e.stress.label}。</p>
+
+        <h2 id="stress">壓力測試</h2>
+        <figure class="fig"><Fragment set:html={stressBars(m, e.stress.label)} /><figcaption>CSI ＝ 壓力情境淨現金流 ÷ 基本情境 ＝ {m.csi.toFixed(0)}。</figcaption></figure>
+        <div class="pi-tw"><table class="t"><thead><tr><th>壓力情境</th><th class="n">年稅前淨現金流</th><th class="n">與基本情境差</th></tr></thead><tbody>
+          <tr><td>基本情境</td><td class="n">{fmtMoney(m.netPre)}</td><td class="n">—</td></tr>
+          {m.stressSuite.filter((r: any) => r.applicable).map((r: any) => <tr class={r.net < 0 ? 'neg' : ''}><td>{r.label}</td><td class="n">{fmtMoney(r.net)}</td><td class="n">{fmtMoney(r.delta)}</td></tr>)}
+        </tbody></table></div>
+        <p class="muted">法規與平台風險：{e.law}</p>
       </>
     )}
-    <p><b>極端情境（本金面）：</b>{e.drawdown}</p>
 
-    <h2>風險矩陣</h2>
-    <figure class="fig"><Fragment set:html={riskMatrix(entries, metricsById, e.id)} /><figcaption>30 種模式依本金風險與被動程度分布，大圓點為本頁。顏色代表類別：藍＝金融、綠＝不動產、橘＝實體事業、紫＝數位。</figcaption></figure>
+    <h2 id="risk">風險與可複製性</h2>
+    <div class="two">
+      <figure class="fig"><Fragment set:html={riskMatrix(entries, metricsById, e.id)} /><figcaption>全部研究依本金風險與被動程度分布，大圓點為本頁；顏色代表收入本質（藍＝投資收益、綠＝租賃、橘＝營運、灰＝提領）。</figcaption></figure>
+      <figure class="fig"><Fragment set:html={rciBars(e)} /><figcaption>資本複製：再投入同樣的錢能否得到同樣結果；商業系統複製：流程能否交給別人或標準化。</figcaption></figure>
+    </div>
+    <div class="two"><div class="card"><h3>優點</h3><ul class="dots">{e.pros.map((x: string) => <li>{x}</li>)}</ul></div><div class="card"><h3>缺點與常見失敗</h3><ul class="dots">{[...e.cons, ...e.failures].map((x: string) => <li>{x}</li>)}</ul></div></div>
 
-    <h2>優缺點比較</h2>
-    <div class="two"><div class="card"><h3>優點</h3><ul class="dots">{e.pros.map((x: string) => <li>{x}</li>)}</ul></div><div class="card"><h3>缺點</h3><ul class="dots">{e.cons.map((x: string) => <li>{x}</li>)}</ul></div></div>
-    <h3>常見失敗原因</h3><ul class="dots">{e.failures.map((x: string) => <li>{x}</li>)}</ul>
+    {m.cqi != null && (
+      <>
+        <h2 id="score">現金流品質指數（CQI）拆解</h2>
+        <div class="parts">{Object.entries(CQI_WEIGHTS).map(([k, w]) => <div><span>{CQI_LABELS[k]}（權重 {(w as number) * 100}%）<b>{m.cqiParts[k] != null ? m.cqiParts[k].toFixed(0) : '—'}</b></span><div class="bar"><i style={`width:${m.cqiParts[k] ?? 0}%`}></i></div></div>)}</div>
+        <p class="muted">淨收益效率：經濟淨收益率 {fmtPct(m.yieldEcon)} 對照風險調整門檻 {fmtPct(m.hurdle)}（定存 1.70% ＋ 本金風險每級 1.5 個百分點）。{sc?.dataYears === 1 ? '只有單一年度資料，收益分數向中性收斂一半。' : ''}{m.gradeCapped ? '本金風險高，等級上限為 B。' : ''}<a href={BASE + 'methodology/'}>完整模型說明</a></p>
+      </>
+    )}
 
-    <h2>可複製性分析</h2>
-    <figure class="fig"><Fragment set:html={rciBars(e)} /><figcaption>資本複製：再投入同樣的錢能否得到同樣結果；商業系統複製：流程能否交給別人或標準化。</figcaption></figure>
-
-    <h2>實際操作步驟</h2>
+    <h2 id="steps">實際操作流程</h2>
     <ol class="steps">{e.steps.map((s: string) => <li>{s}</li>)}</ol>
+    <div class="cta"><h3>用自己的數字算一次</h3><p>{sc ? '模擬器可改每一個收入與成本欄位；試算器用通用公式算這一類資產。' : '本頁缺少可信數據，請用試算器輸入你掌握的數字。'}</p>
+      <p style="display:flex;gap:8px;flex-wrap:wrap">{sc && <a class="btnp" href={BASE + 'simulator/?id=' + e.id}>成本收益模擬器</a>}<a class="btns" href={`${BASE}tools/#${calc}`}>打開相關試算器</a><a class="btns" href={BASE + 'compare/?ids=' + e.id}>加入比較</a></p></div>
 
     <h2>實際案例</h2>
     {e.cases?.length ? <div class="grid">{e.cases.map((c: any) => <div class="card"><span class="tag">{c.type}</span><h3>{c.title}</h3><p>{c.summary}</p><p class="muted">來源：<a href={srcById[c.src].url} target="_blank" rel="noopener">{srcById[c.src].title}</a></p></div>)}</div>
-      : <p class="muted">尚無經查證的經營者訪談案例。本站使用<a href={BASE + 'methodology/#interview'}>標準訪談問卷</a>蒐集中，不虛構案例。</p>}
+      : <p class="muted">尚無經查證的經營者案例。本站以標準訪談問卷蒐集中，不虛構案例。</p>}
 
     {e.changes?.length > 0 && <><h2>更新紀錄</h2><ul class="dots">{e.changes.map((c: any) => <li><b>{c.date}</b>：{c.note}</li>)}</ul></>}
 
-    <h2>常見問題</h2>
+    <h2 id="faq">常見問題</h2>
     {e.faq.map(([q, a]: string[]) => <details class="card" style="margin:8px 0"><summary><b>{q}</b></summary><p>{a}</p></details>)}
 
-    <h2>資料來源</h2>
-    {allSrc.length ? <ol>{allSrc.map((s: any) => <li><a href={s.url} target="_blank" rel="noopener">{s.title}</a> <span class={gradeCls(s.grade)}>{s.grade}</span>：{s.note}（查證 {s.accessed}）</li>)}</ol> : <p class="muted">尚無可引用來源，本頁為研究框架。</p>}
-    <p class="muted">審核狀態：研究初稿（AI 協助整理、待 Simon 審核）。來源等級 A＝政府／交易所／官方；B＝主流媒體、業者公告；C＝二手內容或業者自述。</p>
+    <h2 id="sources">資料來源</h2>
+    {allSrc.length ? <ol>{allSrc.map((s: any) => <li><a href={s.url} target="_blank" rel="noopener">{s.title}</a> <span class={gradeCls(s.grade)}>{s.grade}</span>：{s.note}（查證 {s.accessed}）</li>)}</ol> : <p class="muted">尚無可引用來源。</p>}
+    <p class="muted">研究作者：Simon 被動收入研究所（AI 協助整理、待 Simon 審核）。來源等級 A＝政府／交易所／官方；B＝主流媒體、金融比價；C＝部落格、業者自述或個人經驗。</p>
 
-    <div class="cta"><h3>想用自己的數字算一次？</h3><p><a class="btnp" href={BASE + 'simulator/?id=' + e.id}>用模擬器試算「{e.name}」</a> <a class="btns" href={BASE + 'compare/?ids=' + e.id}>加入比較</a></p></div>
-    {related.length > 0 && <><h2>同類別的其他模式</h2><div class="grid">{related.map((r) => <a class={`card cat-${r.cat}`} href={`${BASE}${r.id}/`}><h3>{r.name}</h3><p>{r.summary}</p></a>)}</div></>}
+    {related.length > 0 && <><h2>相關研究</h2><div class="grid">{related.map((r) => <a class="ecard" href={`${BASE}${r.id}/`}><img src={ART(r.cat20)} alt="" loading="lazy" /><div class="b"><h3>{r.name}</h3><p>{r.summary}</p></div></a>)}</div></>}
   </article>
+  <PiNewsletter />
   <script>(window as any).piTrack ? (window as any).piTrack('pi_view') : addEventListener('load', () => (window as any).piTrack?.('pi_view'));</script>
 </PiShell>

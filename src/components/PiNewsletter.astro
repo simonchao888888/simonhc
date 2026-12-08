@@ -1,0 +1,39 @@
+---
+// Simon 現金流研究週報：Email 訂閱（雙重確認）。API 由 cloudflare/worker.js 的 /api/subscribe 提供。
+import { BASE } from '../lib/pi';
+---
+<section class="news" id="newsletter" aria-labelledby="nl-h">
+  <div>
+    <p class="eyebrow">Newsletter</p>
+    <h2 id="nl-h">Simon 現金流研究週報</h2>
+    <p>每週一封：新的被動收入研究、資產活化模式、利率與租賃市場變化、稅務法規更新與風險提醒。免費，不賣金融商品，隨時一鍵退訂。</p>
+    <p class="muted" style="color:#9FB3C4">送出後會寄一封確認信，點連結才算訂閱成功（雙重確認）。我們只保存 Email、同意時間與退訂狀態，詳見<a href={BASE + 'privacy/'}>隱私權政策</a>。</p>
+  </div>
+  <form data-nl novalidate>
+    <label for="nl-email" class="sr-only" style="position:absolute;left:-9999px">Email</label>
+    <input id="nl-email" type="email" name="email" required placeholder="你的 Email" autocomplete="email" />
+    <label class="c"><input type="checkbox" name="consent" required /> <span>我同意收到 Simon 現金流研究週報，並已閱讀隱私權政策。</span></label>
+    <button class="btng" type="submit">免費訂閱</button>
+    <p class="msg" role="status" aria-live="polite"></p>
+  </form>
+</section>
+<script>
+  for (const f of document.querySelectorAll<HTMLFormElement>('form[data-nl]')) {
+    f.addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      const msg = f.querySelector('.msg') as HTMLElement;
+      const email = (f.elements.namedItem('email') as HTMLInputElement).value.trim();
+      const consent = (f.elements.namedItem('consent') as HTMLInputElement).checked;
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.textContent = '請輸入正確的 Email。'; return; }
+      if (!consent) { msg.textContent = '請勾選同意，才能寄送確認信。'; return; }
+      msg.textContent = '送出中…';
+      try {
+        const r = await fetch('/api/subscribe', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email, consent: true, src: location.pathname }) });
+        const j = await r.json().catch(() => ({}));
+        if (r.ok && j.ok) { msg.textContent = j.mail === 'sent' ? '已寄出確認信，請到信箱點連結完成訂閱。' : '已收到你的訂閱申請；確認信寄送服務尚未啟用，啟用後會補寄。'; (window as any).piTrack?.('pi_newsletter'); f.reset(); }
+        else if ([404, 405, 501].includes(r.status)) msg.textContent = '這是預覽環境，訂閱 API 尚未部署；正式上線後即可訂閱。';
+        else msg.textContent = '訂閱服務暫時無法使用（' + (j.error || r.status) + '），請稍後再試。';
+      } catch { msg.textContent = '這是預覽環境，訂閱 API 尚未部署；正式上線後即可訂閱。'; }
+    });
+  }
+</script>

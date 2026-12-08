@@ -19,13 +19,17 @@ for p in pages:
             if '?' in u: u,q=u.split('?',1); q='?'+q
             if u.endswith('/'): u+='index.html'
             return f'{attr}="{rel(depth,u)}{q}{frag}"'
-        if re.match(r'/(_astro/|pi-track\.js|favicon\.svg|site\.|visits\.)',url):
+        if re.match(r'/(_astro/|pi-art/|pi-track\.js|favicon\.svg|site\.|visits\.)',url):
             assets.add(url.split('?')[0]); return f'{attr}="{rel(depth,url[1:])}"'
         if url.startswith('/') and not url.startswith('//'): return f'{attr}="https://simonhc.com{url}" target="_top"'
         return m.group(0)
     h=re.sub(r'(href|src)="(/[^"]*)"',fix,h)
     # 前端 JS 內的站內連結
     h=h.replace('href="/passive-income/','href="'+rel(depth,'passive-income/'))
+    # 前端 JS 動態產生的 /passive-income/ 連結：點擊時改寫為相對路徑（只在預覽包使用）
+    pre='../'*depth
+    shim='<script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href^=\'/passive-income/\']");if(!a)return;e.preventDefault();var u=a.getAttribute("href").slice(1),h="",q="";if(u.indexOf("#")>=0){h=u.slice(u.indexOf("#"));u=u.slice(0,u.indexOf("#"))}if(u.indexOf("?")>=0){q=u.slice(u.indexOf("?"));u=u.slice(0,u.indexOf("?"))}if(/\\/$/.test(u))u+="index.html";location.href="'+pre+'"+u+q+h},true)</script>'
+    h=h.replace('</body>',shim+'</body>')
     os.makedirs(os.path.dirname(O+'/'+r),exist_ok=True); open(O+'/'+r,'w',encoding='utf-8').write(h)
 for a in assets:
     os.makedirs(os.path.dirname(O+a),exist_ok=True); shutil.copy(D+a,O+a)
@@ -46,13 +50,6 @@ def deps(f):
         seen.add(n); shutil.copy(D+'/_astro/'+n, O+'/_astro/'+n); deps(O+'/_astro/'+n)
 for js in glob.glob(O+'/_astro/*.js'): deps(js)
 print('chunks',seen)
-import glob,re
-for f in glob.glob('/home/claude/preview/_astro/*.js'):
-    s=open(f).read(); b=f.split('/')[-1]
-    pre='./' if b.startswith('index.') else '../'
-    s=re.sub(r'/passive-income/(\$\{[^}]+\})/', lambda m: pre+m.group(1)+'/index.html', s)
-    s=s.replace('/passive-income/compare/', pre+'compare/index.html')
-    open(f,'w').write(s)
 # artifact 不允許 _ 開頭路徑：_astro → assets
 import subprocess
 os.rename(O+'/_astro', O+'/assets')

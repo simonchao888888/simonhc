@@ -19,3 +19,8 @@
 
 ## 預覽包
 `npm run build` 後執行 `python3 scripts/passive_income/make_preview.py` 產生相對路徑的靜態包（/home/claude/preview）。
+
+## V4 預覽與電子報部署（2026-12-09）
+- 預覽：Claude 私人 artifact（相對路徑靜態包，`scripts/passive_income/make_preview.py` 產生）；每次修改後重建並重新發布同一個連結。
+- 正式上線步驟（需 Simon 授權）：1) 審核研究 2) `config.json` 設 `publish: true` 3) 合併 `feature/passive-income-v4` 到 main（deploy.yml 自動部署）。
+- 電子報：`wrangler d1 execute simonhc-visits --remote --file cloudflare/newsletter.sql`；`wrangler secret put RESEND_API_KEY`、`NEWSLETTER_FROM`；重新部署 Worker。未設定金鑰時 API 只保存申請並回 `mail: not_configured`，不假裝寄出。
