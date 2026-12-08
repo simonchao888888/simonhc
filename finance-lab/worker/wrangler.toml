@@ -1,0 +1,45 @@
+# Simon 金融知識研究所 Worker（finance.simonhc.com）
+# 部署前：wrangler d1 create simon-finance → 把 database_id 填到下方；secrets 用 wrangler secret put 設定（見 ../EMAIL_SETUP.md、../DEPLOYMENT.md）
+name = "simon-finance"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+# 正式網域綁定在 Cloudflare 後台（Workers → simon-finance → Domains & Routes → finance.simonhc.com），由站長確認後設定
+
+[vars]
+ENVIRONMENT = "production"
+SITE_URL = "https://finance.simonhc.com"
+STATIC_ORIGIN = "https://raw.githubusercontent.com/simonchao888888/simonhc/gh-pages-finance"
+EMAIL_PROVIDER = "resend"
+EMAIL_FROM = "Simon 金融早報 <daily@simonhc.com>"
+CONTACT_EMAIL = "simon.chao888@gmail.com"
+OPERATOR_NAME = "待設定"
+ALLOWED_ORIGINS = "https://finance.simonhc.com"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "simon-finance"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+migrations_dir = "migrations"
+
+[triggers]
+# UTC：23:30＝台北 07:30 寄送；每 5 分鐘接續未完成批次；每小時監控管線與清理
+crons = ["30 23 * * *", "*/5 * * * *", "0 * * * *"]
+
+# 本機與測試環境：wrangler dev --env dev（信件寫入 dev_outbox，不會寄出）
+[env.dev]
+name = "simon-finance-dev"
+[env.dev.vars]
+ENVIRONMENT = "development"
+SITE_URL = "http://localhost:8787"
+STATIC_ORIGIN = "http://localhost:4399"
+EMAIL_PROVIDER = "log"
+EMAIL_FROM = "Simon 金融早報 <daily@simonhc.com>"
+CONTACT_EMAIL = "test@example.com"
+OPERATOR_NAME = "測試營運主體"
+TEST_RECIPIENTS = "qa@example.com"
+ALLOWED_ORIGINS = "http://localhost:8787"
+[[env.dev.d1_databases]]
+binding = "DB"
+database_name = "simon-finance-dev"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"

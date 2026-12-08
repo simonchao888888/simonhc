@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="站內搜尋" description="搜尋 Simon 金融知識研究所的文章、名詞與工具。" crumbs={[['站內搜尋']]}>
+  <div class="wrap section">
+    <link href="/pagefind/pagefind-ui.css" rel="stylesheet" />
+    <div id="search"></div>
+    <noscript><p>搜尋需要啟用 JavaScript；你也可以從<a href="/learn/">學習中心</a>與<a href="/glossary/">名詞字典</a>瀏覽。</p></noscript>
+  </div>
+  <script is:inline src="/pagefind/pagefind-ui.js"></script>
+  <script is:inline>window.addEventListener('DOMContentLoaded',function(){if(window.PagefindUI){var u=new PagefindUI({element:'#search',showSubResults:true,translations:{placeholder:'搜尋文章、名詞或工具',zero_results:'找不到「[SEARCH_TERM]」的結果'}});var q=new URLSearchParams(location.search).get('q');if(q)u.triggerSearch(q);setTimeout(function(){var i=document.querySelector('#search input');if(i)i.setAttribute('aria-label','搜尋文章、名詞或工具')},50)}});</script>
+</Base>

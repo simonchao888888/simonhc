@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="內容錯誤回報" description="發現文章、數據或電子報有錯誤？告訴我們，查證後會更正並記錄修訂。" crumbs={[['內容錯誤回報']]} kicker="REPORT AN ERROR" lead="查證屬實後我們會修正內容、更新查證日期，並在修訂紀錄中註明。">
+  <div class="wrap section" style="max-width:720px">
+    <form id="rf" class="card" novalidate>
+      <div class="field"><label for="rp">頁面網址</label><input id="rp" name="page" type="text" placeholder="/articles/mortgage-basics/" /></div>
+      <div class="field"><label for="rc">問題類型</label><select id="rc" name="category" required><option value="">請選擇</option><option>數字或資料錯誤</option><option>來源連結失效</option><option>法規已更新</option><option>錯字或表達不清</option><option>網站操作問題</option><option>其他</option></select></div>
+      <div class="field"><label for="rm">說明（5–2000 字，可附官方來源網址）</label><textarea id="rm" name="message" rows="6" required minlength="5" maxlength="2000"></textarea></div>
+      <div class="field"><label for="re">聯絡 Email（選填，需要回覆時使用）</label><input id="re" name="email" type="email" autocomplete="email" /></div>
+      <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <button class="btn" type="submit">送出回報</button><p class="msg" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+  <script is:inline>
+  (function(){var API=window.FIN_API||'/api',f=document.getElementById('rf'),p=new URLSearchParams(location.search).get('page');if(p)f.page.value=p;
+    f.addEventListener('submit',function(e){e.preventDefault();var m=f.querySelector('.msg');
+      fetch(API+'/report',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({page:f.page.value,category:f.category.value,message:f.message.value,email:f.email.value,website:f.website.value})})
+      .then(function(r){return r.json()}).then(function(j){m.className='msg '+(j.ok?'ok':'err');m.textContent=j.message||j.error;if(j.ok)f.reset()}).catch(function(){m.className='msg err';m.textContent='目前無法送出，請改寄信到 simon.chao888@gmail.com。'})});})();
+  </script>
+</Base>

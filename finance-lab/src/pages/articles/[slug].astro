@@ -1,0 +1,67 @@
+---
+import Base from '../../layouts/Base.astro';
+import Chart from '../../components/Chart.astro';
+import Subscribe from '../../components/Subscribe.astro';
+import { getCollection, render } from 'astro:content';
+import { CATEGORIES } from '../../content.config';
+import { toolBySlug } from '../../lib/tools';
+import { glossary } from '../../lib/data';
+export async function getStaticPaths() {
+  const all = await getCollection('articles');
+  return all.map((a) => ({ params: { slug: a.id }, props: { a, all } }));
+}
+const { a, all } = Astro.props;
+const d = a.data;
+const { Content, headings } = await render(a);
+const toc = headings.filter((h) => h.depth === 2);
+const cat = CATEGORIES[d.category];
+const related = all.filter((x) => x.id !== a.id && (x.data.category === d.category || x.data.tags.some((t) => d.tags.includes(t)))).sort((x, y) => x.data.order - y.data.order).slice(0, 4);
+const terms = [...new Set(d.terms.map((t) => glossary.find((g: any) => g.term === t || (g.aliases || []).includes(t))).filter(Boolean))];
+const mins = Math.max(3, Math.round((a.body ?? '').length / 500));
+const ld = {
+  '@context': 'https://schema.org', '@type': 'Article', headline: d.title, description: d.description, inLanguage: 'zh-TW',
+  datePublished: d.pubDate.toISOString().slice(0, 10), dateModified: (d.updated ?? d.verifiedAt).toISOString().slice(0, 10),
+  author: { '@type': 'Organization', name: 'Simon 金融知識研究所編輯部', url: new URL('/editorial/', Astro.site).href },
+  publisher: { '@id': new URL('/#org', Astro.site).href }, mainEntityOfPage: new URL(`/articles/${a.id}/`, Astro.site).href,
+  isBasedOn: d.sources.map((s) => s.url), about: d.terms, educationalLevel: d.level, isAccessibleForFree: true,
+};
+const byline = d.reviewed ? 'Simon 審閱' : '編輯部整理（AI 輔助撰寫，尚待真人專業審閱）';
+---
+<Base title={d.title} description={d.description} crumbs={[['融資學習中心', '/learn/'], [cat, `/learn/${d.category}/`], [d.title]]} kicker={cat} jsonld={ld} ogType="article">
+  <div class="wrap artgrid">
+    <article class="prose">
+      <p class="hint">{byline}・發布 {d.pubDate.toISOString().slice(0, 10)}・<strong>查證日期 {d.verifiedAt.toISOString().slice(0, 10)}</strong>{d.updated && `・更新 ${d.updated.toISOString().slice(0, 10)}`}・閱讀約 {mins} 分鐘・<a href="/editorial/">編輯政策</a></p>
+      <div class="modes" role="group" aria-label="閱讀模式">
+        <button type="button" data-m="m30" aria-pressed="false">30 秒摘要</button>
+        <button type="button" data-m="m3" aria-pressed="true">3 分鐘圖文</button>
+        <button type="button" data-m="adv" aria-pressed="false">進階學習</button>
+      </div>
+      <section class="summary30" aria-labelledby="s30"><h2 id="s30">30 秒摘要</h2><ul>{d.summary.map((s) => <li>{s}</li>)}</ul></section>
+      <div class="body">
+        {d.chart && <Chart {...d.chart} />}
+        <Content />
+      </div>
+      <div class="notice" style="margin-top:28px">本文僅供金融教育參考，不構成投資、貸款、保險或稅務建議；文中案例數字皆為假設，實際條件以金融機構與主管機關公告為準。發現錯誤？<a href={`/report/?page=${encodeURIComponent(`/articles/${a.id}/`)}`}>回報內容錯誤</a>。</div>
+      <section style="margin-top:22px"><h2 style="border:0;padding:0">官方來源</h2><ol class="srclist">{d.sources.map((s) => <li><a href={s.url} rel="noopener external" target="_blank">{s.name}</a></li>)}</ol>
+        <p class="hint">查證日期：{d.verifiedAt.toISOString().slice(0, 10)}。修訂紀錄以本站 Git 版本歷史保存。</p></section>
+      <div style="margin-top:30px"><Subscribe source="article-end" title="每天 5 分鐘，持續看懂金融" /></div>
+    </article>
+    <aside class="side">
+      {toc.length > 2 && <div class="card"><h3>本文目錄</h3><ol style="padding-left:1.2em;margin:0;font-size:.92rem">{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol></div>}
+      {d.tools.length > 0 && <div class="card"><h3>動手試算</h3><ul>{d.tools.map((t) => toolBySlug[t] && <li><a href={`/tools/${t}/`}>{toolBySlug[t].name}</a></li>)}</ul></div>}
+      {terms.length > 0 && <div class="card"><h3>相關名詞</h3><ul>{terms.map((t: any) => <li><a href={`/glossary/#${t.slug}`}>{t.term}</a></li>)}</ul></div>}
+      <div class="card"><h3>延伸閱讀</h3><ul>{related.map((r) => <li><a href={`/articles/${r.id}/`}>{r.data.title}</a></li>)}</ul></div>
+    </aside>
+  </div>
+  <script is:inline>
+  (function(){
+    var body=document.querySelector('.prose .body'); if(!body) return;
+    var h=[].slice.call(body.querySelectorAll('h2')).find(function(x){return x.textContent.trim()==='進階學習'});
+    if(h){var adv=document.createElement('div');adv.className='adv';h.parentNode.insertBefore(adv,h);while(adv.nextSibling)adv.appendChild(adv.nextSibling);}
+    var bs=document.querySelectorAll('.modes button');
+    function set(m){document.body.dataset.mode=m;bs.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.m===m)});try{localStorage.setItem('readmode',m)}catch(e){}}
+    bs.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.m)})});
+    var m='m3';try{m=localStorage.getItem('readmode')||'m3'}catch(e){} if(location.hash&&location.hash!=='#s30')m='adv'; set(m);
+  })();
+  </script>
+</Base>

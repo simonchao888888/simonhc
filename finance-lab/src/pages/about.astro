@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import S from '../data/site.json';
+const ld = { '@context': 'https://schema.org', '@type': 'ProfilePage', mainEntity: { '@type': 'Person', name: S.founder.name, description: S.founder.bio[0], sameAs: Object.values(S.founder.links), url: new URL('/about/', Astro.site).href } };
+---
+<Base title="關於 Simon" description="Simon 金融知識研究所創辦人 Simon 哥：2010 年起在新竹全職投入房地產投資，真實交易超過 250 間，把銀行授信與融資制度整理成白話教材。" crumbs={[['關於 Simon']]} kicker="ABOUT" lead={S.founder.tagline} jsonld={ld}>
+  <div class="wrap section" style="display:grid;grid-template-columns:260px 1fr;gap:34px" id="ab">
+    <img src="/founder.jpg" alt="Simon 哥（Simon Chao）" width="260" height="325" style="border-radius:12px;object-fit:cover;aspect-ratio:4/5" />
+    <div>
+      <h2 style="margin-top:0">{S.founder.name}</h2>
+      {S.founder.bio.map((p) => <p>{p}</p>)}
+      <h3>經歷</h3><ul>{S.founder.credentials.map((c) => <li>{c}</li>)}</ul>
+      <p class="notice">{S.founder.notCredentials}</p>
+      <h3>本站原則</h3>
+      <ul><li>只做金融教育：不推薦個股、不提供買賣訊號、不代操、不銷售金融商品、不做貸款媒合或開戶導流。</li><li>數字以官方來源為準，每篇文章標示來源與查證日期。</li><li>AI 只用來輔助整理；涉及政策變更與法規解釋的內容必須經人工審核。</li><li>與任何政府或金融機構沒有合作關係。</li></ul>
+      <h3>其他頻道</h3>
+      <ul><li><a href={S.founder.links.realestate} rel="noopener">新竹房產情報站 simonhc.com</a></li><li><a href={S.founder.links.youtube} rel="noopener">YouTube</a></li><li><a href={S.founder.links.facebook} rel="noopener">Facebook</a></li><li><a href={S.founder.links.instagram} rel="noopener">Instagram</a></li></ul>
+    </div>
+  </div>
+  <style>@media (max-width: 760px) { #ab { grid-template-columns: 1fr !important; } }</style>
+</Base>

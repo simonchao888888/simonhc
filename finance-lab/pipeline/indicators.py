@@ -7,7 +7,8 @@ from .common import REG, FetchError, fetch, iso, load, log, now, save
 from .health import record
 
 FRED = "https://fred.stlouisfed.org/graph/fredgraph.csv?id={series}&cosd={start}"
-STALE_DAYS = {"daily": 7, "monthly": 70, "quarterly": 150, "event": 400}
+# 超過這個天數仍無新一期資料，就標示「資料延遲」（政策利率屬事件型：數值持續有效，以擷取時間判斷）
+STALE_DAYS = {"daily": 14, "monthly": 100, "quarterly": 200}
 
 
 def _yoy(obs: list[tuple[str, float]]) -> list[tuple[str, float]]:
@@ -94,7 +95,7 @@ def build_one(ind: dict, prev: dict | None) -> dict:
 
 
 def is_stale(ind: dict) -> bool:
-    if not ind.get("period"):
+    if not ind.get("period") or ind["freq"] == "event":
         return False
     d = date.fromisoformat(ind["period"][:10] if len(ind["period"]) >= 10 else ind["period"] + "-01")
     return (now().date() - d).days > STALE_DAYS.get(ind["freq"], 90)

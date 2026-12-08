@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import { glossary } from '../lib/data';
+import { CATEGORIES } from '../content.config';
+import { getCollection } from 'astro:content';
+const T = Object.fromEntries((await getCollection('articles')).map((a) => [a.id, a.data.title]));
+const items = [...glossary].sort((a, b) => a.term.localeCompare(b.term, 'zh-Hant-TW-u-co-stroke'));
+const ld = { '@context': 'https://schema.org', '@type': 'DefinedTermSet', name: 'Simon 金融名詞字典', hasDefinedTerm: items.slice(0, 200).map((g: any) => ({ '@type': 'DefinedTerm', name: g.term, description: g.definition, url: new URL(`/glossary/#${g.slug}`, Astro.site).href })) };
+---
+<Base title="金融名詞字典" description={`${items.length} 個融資與金融名詞的白話定義，每個詞都連到對應的教育文章。`} crumbs={[['金融名詞字典']]} kicker="GLOSSARY" lead="白話解釋融資與金融名詞，並連到完整說明的文章。" jsonld={ld}>
+  <div class="wrap section">
+    <label for="gq" class="sr">搜尋名詞</label>
+    <input id="gq" type="search" placeholder={`在 ${items.length} 個名詞中搜尋，例如：寬限期、維持率、聯徵`} style="max-width:520px;margin-bottom:18px" />
+    {items.length === 0 && <p class="empty">名詞字典建置中。</p>}
+    <dl id="glist" style="display:grid;gap:10px">
+      {items.map((g: any) => (
+        <div class="card" id={g.slug} data-k={`${g.term} ${g.en || ''} ${g.definition}`}>
+          <dt><strong style="font-size:1.05rem;color:var(--navy)">{g.term}</strong>{g.en && <span class="hint">　{g.en}</span>}　<span class="badge">{(CATEGORIES as any)[g.category] || ''}</span></dt>
+          <dd style="margin:.3em 0 0">{g.definition}{g.articles?.filter((s: string) => T[s]).length > 0 && <span class="hint">　延伸閱讀：{g.articles.filter((s: string) => T[s]).slice(0, 3).map((s: string, i: number) => <>{i > 0 && '、'}<a href={`/articles/${s}/`}>{T[s] ?? s}</a></>)}</span>}</dd>
+        </div>))}
+    </dl>
+  </div>
+  <script is:inline>
+    (function(){var q=document.getElementById('gq');q&&q.addEventListener('input',function(){var v=q.value.trim().toLowerCase();document.querySelectorAll('#glist > div').forEach(function(d){d.hidden=v&&d.dataset.k.toLowerCase().indexOf(v)<0})})})();
+  </script>
+</Base>

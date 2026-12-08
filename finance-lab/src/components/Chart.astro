@@ -1,0 +1,38 @@
+---
+// 無 JS 的 SVG 圖表（長條／折線），含文字替代表格，符合無障礙需求
+interface Series { name: string; values: (number | null)[] }
+interface Props { title: string; type: 'bar' | 'line'; unit: string; labels: string[]; series: Series[]; note?: string; height?: number }
+const { title, type, unit, labels, series, note, height = 260 } = Astro.props;
+const W = 640, H = height, L = 56, R = 16, T = 20, B = 46;
+const vals = series.flatMap((s) => s.values).filter((v): v is number => typeof v === 'number');
+const lo = Math.min(0, ...vals), hi = Math.max(...vals, 0);
+const pad = (hi - lo) * 0.08 || 1;
+const ymin = type === 'bar' ? Math.min(0, lo) : lo - pad, ymax = hi + pad;
+const y = (v: number) => T + (H - T - B) * (1 - (v - ymin) / (ymax - ymin || 1));
+const n = labels.length, bw = (W - L - R) / Math.max(n, 1);
+const x = (i: number) => L + bw * i + bw / 2;
+const COLORS = ['#2457A6', '#B89B62', '#10243A', '#6C8FC7'];
+const fmt = (v: number) => Math.abs(v) >= 1000 ? v.toLocaleString('zh-TW', { maximumFractionDigits: 0 }) : String(+v.toFixed(3));
+const ticks = Array.from({ length: 5 }, (_, i) => ymin + ((ymax - ymin) * i) / 4);
+const every = Math.ceil(n / 8);
+const id = 'c' + Math.abs([...title].reduce((a, c) => (a * 31 + c.charCodeAt(0)) | 0, 7)).toString(36);
+---
+<figure class="chartbox" aria-labelledby={`${id}-t`}>
+  <strong id={`${id}-t`}>{title}</strong>
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${title}（單位：${unit}），數值見下方表格`}>
+    {ticks.map((t) => <g><line x1={L} x2={W - R} y1={y(t)} y2={y(t)} stroke="#DCE2EA" /><text x={L - 6} y={y(t) + 4} text-anchor="end" font-size="11" fill="#5A6675">{fmt(t)}</text></g>)}
+    {type === 'bar' && series.map((s, si) => s.values.map((v, i) => typeof v === 'number' && (
+      <rect x={L + bw * i + bw * 0.15 + (bw * 0.7 / series.length) * si} width={(bw * 0.7) / series.length - 2} y={Math.min(y(v), y(0))} height={Math.abs(y(v) - y(0))} fill={COLORS[si % 4]} rx="2" />)))}
+    {type === 'line' && series.map((s, si) => {
+      const pts = s.values.map((v, i) => (typeof v === 'number' ? `${x(i)},${y(v)}` : null)).filter(Boolean);
+      return <polyline points={pts.join(' ')} fill="none" stroke={COLORS[si % 4]} stroke-width="2.4" stroke-linejoin="round" />;
+    })}
+    {labels.map((l, i) => i % every === 0 && <text x={x(i)} y={H - B + 18} text-anchor="middle" font-size="11" fill="#5A6675">{l}</text>)}
+    {series.length > 1 && series.map((s, si) => <g><rect x={L + si * 170} y={H - 14} width="12" height="12" fill={COLORS[si % 4]} /><text x={L + 16 + si * 170} y={H - 4} font-size="11.5" fill="#1B2533">{s.name}</text></g>)}
+  </svg>
+  <details><summary class="hint">查看數值表格</summary>
+    <div class="tablewrap"><table><thead><tr><th>項目</th>{series.map((s) => <th class="num">{s.name}（{unit}）</th>)}</tr></thead>
+    <tbody>{labels.map((l, i) => <tr><td>{l}</td>{series.map((s) => <td class="num">{typeof s.values[i] === 'number' ? fmt(s.values[i] as number) : '—'}</td>)}</tr>)}</tbody></table></div>
+  </details>
+  {note && <figcaption>{note}</figcaption>}
+</figure>

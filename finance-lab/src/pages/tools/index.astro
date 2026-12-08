@@ -1,0 +1,13 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import Subscribe from '../../components/Subscribe.astro';
+import { TOOLS } from '../../lib/tools';
+---
+<Base title="免費金融工具" description="8 個免費金融試算工具：房貸攤還、借款總成本比較、質押維持率、家庭現金流、寬限期、複利、通膨購買力與利率壓力測試。全部在瀏覽器本機計算。" crumbs={[['免費金融工具']]} kicker="FREE TOOLS" lead="只提供數學試算，不提供個別投資或貸款推薦。所有計算在你的瀏覽器裡完成，輸入的財務數字不會傳到伺服器。">
+  <div class="wrap section">
+    <h2>第一階段</h2><div class="grid">{TOOLS.filter((t) => t.phase === 1).map((t) => <a class="card" href={`/tools/${t.slug}/`}><Icon name="tool" /><h3>{t.name}</h3><p>{t.short}</p></a>)}</div>
+    <h2>第二階段</h2><div class="grid">{TOOLS.filter((t) => t.phase === 2).map((t) => <a class="card" href={`/tools/${t.slug}/`}><Icon name="tool" /><h3>{t.name}</h3><p>{t.short}</p></a>)}</div>
+    <div style="margin-top:30px"><Subscribe source="tools" compact /></div>
+  </div>
+</Base>

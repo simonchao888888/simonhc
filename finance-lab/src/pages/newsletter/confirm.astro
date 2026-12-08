@@ -1,0 +1,16 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base title="訂閱確認" description="Simon 金融早報訂閱確認結果。" noindex crumbs={[['電子報', '/newsletter/'], ['訂閱確認']]}>
+  <div class="wrap section" style="max-width:720px">
+    <div class="card" id="box"><p>處理中…</p></div>
+  </div>
+  <script is:inline>
+    (function(){var s=new URLSearchParams(location.search).get('status');var M={
+      ok:['訂閱完成 🎉','謝謝你完成確認。歡迎信已寄出，明天台灣時間 07:30 起會收到 Simon 金融早報。'],
+      already:['已經完成確認','這個確認連結已經使用過，你的訂閱維持有效。'],
+      expired:['確認連結已過期','確認連結的有效期限是 48 小時。請回到<a href="/newsletter/">訂閱頁</a>重新輸入 Email。'],
+      invalid:['確認連結無效','連結可能不完整或已失效。請回到<a href="/newsletter/">訂閱頁</a>重新訂閱。']}[s]||['請從確認信開啟','請點擊確認信中的連結完成訂閱。'];
+      document.getElementById('box').innerHTML='<h2 style="margin-top:0">'+M[0]+'</h2><p>'+M[1]+'</p><p><a href="/learn/">先逛逛融資學習中心 →</a></p>';})();
+  </script>
+</Base>

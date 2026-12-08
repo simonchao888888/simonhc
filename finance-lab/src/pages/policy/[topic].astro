@@ -1,0 +1,43 @@
+---
+import Base from '../../layouts/Base.astro';
+import EventList from '../../components/EventList.astro';
+import Chart from '../../components/Chart.astro';
+import Subscribe from '../../components/Subscribe.astro';
+import { eventsBy, ind, fmtValue, fmtDT, calendar, queue } from '../../lib/data';
+export function getStaticPaths() { return ['fed', 'cbc', 'fsc'].map((topic) => ({ params: { topic } })); }
+const { topic } = Astro.params as { topic: 'fed' | 'cbc' | 'fsc' };
+const META = {
+  fed: { title: '美國聯準會政策', kicker: 'FEDERAL RESERVE', ind: 'fed_target', lead: '聯準會（Fed）的利率決策會影響美元資金成本、全球利率與新台幣匯率，最後也反映在台灣的融資環境。本頁彙整 Fed 官方新聞稿與聯邦基金目標利率區間。',
+    explain: ['FOMC（聯邦公開市場委員會）每年召開 8 次例會，決定聯邦資金利率的「目標區間」。', '目標利率是一個區間（例如 3.75%–4.00%），本站不會把它改寫成單一數字。', '升息通常意味美元資金成本上升；對台灣家庭的影響是間接的，要看台灣央行與銀行的指標利率是否跟著調整。'] },
+  cbc: { title: '台灣央行政策', kicker: 'CENTRAL BANK OF THE R.O.C. (TAIWAN)', ind: 'tw_rediscount', lead: '中央銀行每季召開理監事聯席會議，決定重貼現率等政策利率，並視情況調整選擇性信用管制（例如購屋貸款成數）。這些決定直接影響台灣的房貸與企業貸款成本。',
+    explain: ['重貼現率、擔保放款融通利率、短期融通利率是央行對銀行融通的利率。', '許多機動利率房貸以銀行的指標利率（常見為定儲利率指數）加碼計算，央行調息後銀行通常會調整指標利率。', '選擇性信用管制屬於法規面的變動，本站一律列入人工審核後才發布解讀。'] },
+  fsc: { title: '台灣金融監理資訊', kicker: 'FINANCIAL SUPERVISORY COMMISSION', ind: null, lead: '金融監督管理委員會（金管會）負責銀行、證券、保險的監理。本頁彙整金管會官方新聞稿，涉及法規修正或預告的內容會先進入人工審核佇列。',
+    explain: ['法規預告與修正會影響金融商品條件、消費者保護與授信規範。', '本站只轉述官方公告內容並附原文連結，不做法律解釋；個別適用請以主管機關說明為準。'] },
+}[topic];
+const items = eventsBy(topic === 'fed' ? 'fed' : topic, 40);
+const pending = queue.filter((q) => (topic === 'fed' ? q.country === 'US' : q.topic === topic) && q.tier === 'yellow' && q.review_status === 'pending');
+const i = META.ind ? ind(META.ind) : null;
+const cal = calendar.filter((c) => (topic === 'fed' ? c.institution === 'Federal Reserve' : topic === 'cbc' ? c.institution === '中央銀行' : false));
+---
+<Base title={META.title} description={META.lead.slice(0, 150)} crumbs={[['金融政策'], [META.title]]} kicker={META.kicker} lead={META.lead}>
+  <div class="wrap section">
+    <nav aria-label="政策分類" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px">
+      <a class="btn ghost" href="/policy/fed/" aria-current={topic === 'fed' ? 'page' : undefined}>美國聯準會</a>
+      <a class="btn ghost" href="/policy/cbc/" aria-current={topic === 'cbc' ? 'page' : undefined}>台灣央行</a>
+      <a class="btn ghost" href="/policy/fsc/" aria-current={topic === 'fsc' ? 'page' : undefined}>台灣金融監理</a>
+    </nav>
+    {i && (
+      <div class="grid g2" style="align-items:start">
+        <div class={`kpi ${i.status !== 'ok' ? 'pending' : ''}`}><div class="k">{i.name}</div><div class="v">{fmtValue(i)}</div>
+          <div class="d">{topic === 'cbc' && i.extra ? `擔保放款融通利率 ${i.extra.secured}%、短期融通利率 ${i.extra.short}%・最近一次調整 ${i.period}` : `資料日期 ${i.period}`}<br />來源：<a href={i.page} rel="noopener external" target="_blank">{i.origin}</a>・擷取 {fmtDT(i.fetched_at)}</div></div>
+        {i.history?.length > 1 && <Chart title={`${i.name}歷史變動`} type="line" unit="%" labels={i.history.map((h: any) => h.date)} series={i.kind === 'range' ? [{ name: '下限', values: i.history.map((h: any) => h.lo) }, { name: '上限', values: i.history.map((h: any) => h.hi) }] : [{ name: i.name, values: i.history.map((h: any) => h.v) }]} note={`資料來源：${i.origin}；每次調整一個資料點。`} height={220} />}
+      </div>
+    )}
+    <h2>怎麼看</h2><ul>{META.explain.map((x) => <li>{x}</li>)}</ul>
+    {cal.length > 0 && <><h2>會議日程</h2><div class="tablewrap"><table><thead><tr><th>日期</th><th>事件</th><th>說明</th></tr></thead><tbody>{cal.map((c) => <tr><td>{c.start ? `${c.start}～` : ''}{c.date}</td><td>{c.title}</td><td class="hint">{c.note}</td></tr>)}</tbody></table></div></>}
+    <h2>最新官方公告</h2>
+    <EventList items={items} />
+    {pending.length > 0 && <p class="notice" style="margin-top:16px">另有 {pending.length} 則涉及政策變更或法規的公告正在人工審核中，審核完成前不會出現在本頁與電子報。</p>}
+    <div style="margin-top:30px"><Subscribe source={`policy-${topic}`} compact /></div>
+  </div>
+</Base>

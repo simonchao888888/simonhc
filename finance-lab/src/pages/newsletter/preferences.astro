@@ -1,0 +1,33 @@
+---
+import Base from '../../layouts/Base.astro';
+const TOPICS: [string, string][] = [['mortgage', '房屋融資'], ['credit', '個人信用及銀行授信'], ['asset', '資產融資'], ['business', '企業融資'], ['basics', '金融基礎知識'], ['tech', '科技業金融知識'], ['risk', '金融風險教育'], ['fed', '美國聯準會'], ['cbc', '台灣央行'], ['fsc', '台灣金融監理'], ['data', '核心數據']];
+---
+<Base title="訂閱偏好設定" description="設定你想在 Simon 金融早報看到的主題。" noindex crumbs={[['電子報', '/newsletter/'], ['訂閱偏好設定']]} lead="請從電子報底部的「訂閱偏好設定」連結開啟本頁；連結內含你的專屬驗證碼，不需要登入。">
+  <div class="wrap section" style="max-width:760px">
+    <form id="pf" class="card" hidden>
+      <p id="who" class="hint"></p>
+      <fieldset style="border:0;padding:0"><legend><strong>我特別想看的主題</strong>（每期固定內容仍會寄送，勾選的主題會優先安排）</legend>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin-top:10px">
+          {TOPICS.map(([v, l]) => <label style="font-weight:400"><input type="checkbox" name="t" value={v} style="width:auto;min-height:auto" /> {l}</label>)}
+        </div></fieldset>
+      <label style="font-weight:400;display:block;margin:14px 0"><input type="checkbox" id="wk" style="width:auto;min-height:auto" /> 週末也要收到（一週回顧或知識專題）</label>
+      <button class="btn" type="submit">儲存</button> <a href="/newsletter/unsubscribe/" id="ul">取消訂閱</a>
+      <p class="msg" role="status" aria-live="polite"></p>
+    </form>
+    <div id="nf" class="card"><p>請從電子報信件底部的「訂閱偏好設定」連結開啟本頁。若找不到信件，可以到<a href="/newsletter/unsubscribe/">取消訂閱頁</a>用 Email 申請連結。</p></div>
+  </div>
+  <script is:inline>
+  (function(){var API=window.FIN_API||'/api',t=new URLSearchParams(location.search).get('t');if(!t)return;
+    var f=document.getElementById('pf'),nf=document.getElementById('nf'),msg=f.querySelector('.msg');
+    fetch(API+'/preferences?t='+encodeURIComponent(t)).then(function(r){return r.json()}).then(function(j){
+      if(!j.ok){nf.innerHTML='<p class="msg err">'+(j.error||'連結無效')+'</p>';return}
+      nf.hidden=true;f.hidden=false;document.getElementById('who').textContent='訂閱信箱：'+j.email+'（狀態：'+({active:'訂閱中',pending:'待確認',unsubscribed:'已取消'}[j.status]||j.status)+'）';
+      f.querySelectorAll('[name=t]').forEach(function(c){c.checked=j.topics.indexOf(c.value)>=0});document.getElementById('wk').checked=j.weekend;
+
+    }).catch(function(){nf.innerHTML='<p class="msg err">目前連不上訂閱服務，請稍後再試。</p>'});
+    f.addEventListener('submit',function(e){e.preventDefault();var topics=[].map.call(f.querySelectorAll('[name=t]:checked'),function(c){return c.value});
+      fetch(API+'/preferences?t='+encodeURIComponent(t),{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({topics:topics,weekend:document.getElementById('wk').checked})})
+      .then(function(r){return r.json()}).then(function(j){msg.className='msg '+(j.ok?'ok':'err');msg.textContent=j.message||j.error}).catch(function(){msg.className='msg err';msg.textContent='儲存失敗，請稍後再試。'})});
+  })();
+  </script>
+</Base>

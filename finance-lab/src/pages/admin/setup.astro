@@ -1,0 +1,39 @@
+---
+import Base from '../../layouts/Base.astro';
+// 一次性設定中心：所有需要站長提供的設定集中在這裡。狀態由 Worker 回報「是否已設定」（布林值），從不回傳金鑰內容。
+const ITEMS: { k: string; name: string; need: string; how: string; check?: string }[] = [
+  { k: 'SITE_URL', name: '網站正式網域', need: '必要', how: '在 Cloudflare 將 finance.simonhc.com 綁到 Worker「simon-finance」（Workers → Domains & Routes），並在 wrangler.toml 的 SITE_URL 確認。', check: 'SITE_URL' },
+  { k: 'OPERATOR_NAME', name: '營運主體資訊', need: '必要（電子報與隱私權政策須揭露）', how: '公司或個人名義、聯絡地址。填入 wrangler.toml 的 OPERATOR_NAME 與 src/data/site.json 的 operator。', check: 'OPERATOR_NAME' },
+  { k: 'brand', name: '品牌 Logo 與正式形象照', need: '建議', how: '目前使用 simonhc.com 既有形象照與自繪標誌；正式 Logo 放 public/favicon.svg、照片放 public/founder.jpg。' },
+  { k: 'CONTACT_EMAIL', name: '官方聯絡 Email', need: '必要', how: '目前為 simon.chao888@gmail.com；若要改用網域信箱，修改 wrangler.toml 與 site.json。', check: 'CONTACT_EMAIL' },
+  { k: 'line', name: '官方 LINE 網址', need: '選用', how: '填入 src/data/site.json 的 operator.line。' },
+  { k: 'AI', name: 'AI API Provider 與金鑰', need: '建議（未設定時改用規則萃取，只發布官方標題與連結）', how: 'GitHub 專案 Settings → Secrets → ANTHROPIC_API_KEY（或 OPENAI_API_KEY／GEMINI_API_KEY），Variables → AI_PROVIDER。Claude 訂閱方案不含 API 額度，需另開 API 帳戶。' },
+  { k: 'AI_BUDGET', name: '每月 AI 預算上限', need: '建議', how: 'GitHub Variables → AI_DAILY_BUDGET_USD（預設每日 US$1，約每月 US$30 上限）。' },
+  { k: 'email_configured', name: '郵件服務 API 金鑰', need: '必要（未設定時無法寄確認信）', how: 'wrangler secret put RESEND_API_KEY（或 EMAIL_PROVIDER=brevo 並設定 BREVO_API_KEY）。', check: 'email_configured' },
+  { k: 'EMAIL_FROM', name: '寄件 Email', need: '必要', how: '預設 daily@simonhc.com；須先在郵件服務驗證 simonhc.com 網域。', check: 'EMAIL_FROM' },
+  { k: 'MAIL_BUDGET', name: '每月郵件預算上限', need: '建議', how: '在郵件服務後台設定方案與用量通知；本站每日寄送量 ＝ 有效訂閱人數。' },
+  { k: 'DNS', name: 'DNS 驗證狀態（SPF、DKIM、DMARC）', need: '必要', how: '在 Cloudflare DNS 新增郵件服務提供的 SPF／DKIM 紀錄，並新增 _dmarc TXT（建議先 p=none 觀察）。詳見 EMAIL_SETUP.md。' },
+  { k: 'ADMIN_ALERT_EMAIL', name: '管理者通知 Email', need: '建議', how: 'wrangler secret put ADMIN_ALERT_EMAIL；管線中斷、寄送失敗時會通知。', check: 'ADMIN_ALERT_EMAIL' },
+  { k: 'SECRETS', name: '加密與管理金鑰', need: '必要', how: 'wrangler secret put EMAIL_ENC_KEY（32 bytes base64）、HASH_KEY、ADMIN_TOKEN、RESEND_WEBHOOK_SECRET；GitHub Secrets 設定 FIN_ADMIN_TOKEN、Variables 設定 FIN_WORKER_URL。', check: 'EMAIL_ENC_KEY' },
+  { k: 'TURNSTILE_SECRET', name: '防機器人（Cloudflare Turnstile）', need: '建議', how: 'Cloudflare Turnstile 建立網站金鑰；wrangler secret put TURNSTILE_SECRET，GitHub Variables 設 FIN_TURNSTILE_SITEKEY。未設定時使用蜜罐欄位＋限流。', check: 'TURNSTILE_SECRET' },
+  { k: 'TEST_RECIPIENTS', name: '授權測試信箱', need: '必要（測試寄送只能寄到這裡）', how: 'wrangler.toml [vars] TEST_RECIPIENTS，逗號分隔。', check: 'TEST_RECIPIENTS' },
+  { k: 'deploy', name: '正式部署授權', need: '必要', how: '合併 Pull Request「feat/finance-lab」到 main，並執行 wrangler deploy（見 DEPLOYMENT.md）。合併前網站只在預覽環境運作。' },
+  { k: 'send_enabled', name: '正式電子報寄送授權', need: '必要', how: '完成上面所有必要項目、並通過 7 天排程測試後，在管理後台開啟「寄送總開關」，並於 GitHub Variables 設 FIN_SEND_ENABLED=true。', check: 'send_enabled' },
+];
+---
+<Base title="一次性設定中心" description="站長一次性設定" noindex crumbs={[['管理後台', '/admin/'], ['一次性設定中心']]} kicker="ONE-TIME SETUP" lead="所有需要站長親自完成的設定都集中在這裡。按「驗證」會向 Worker 查詢每一項是否已設定（只回報是否設定，不會顯示金鑰）。">
+  <div class="wrap section">
+    <p><button class="btn" id="vf">驗證全部設定</button> <span class="msg" id="vm"></span></p>
+    <div class="tablewrap"><table><thead><tr><th>設定項目</th><th>必要性</th><th>怎麼設定</th><th>狀態</th></tr></thead><tbody>
+      {ITEMS.map((i) => <tr><td><strong>{i.name}</strong></td><td>{i.need}</td><td class="hint">{i.how}</td><td data-check={i.check || ''}><span class="badge gray">{i.check ? '未驗證' : '人工確認'}</span></td></tr>)}
+    </tbody></table></div>
+  </div>
+  <script is:inline>
+  (function(){var API=window.FIN_API||'/api';document.getElementById('vf').addEventListener('click',function(){var t='';try{t=sessionStorage.getItem('fin_admin_token')||''}catch(e){}
+    var m=document.getElementById('vm');if(!t){m.className='msg err';m.textContent='請先到管理後台登入';return}
+    fetch(API+'/admin/setup-status',{headers:{authorization:'Bearer '+t}}).then(function(r){if(!r.ok)throw new Error(r.status===401?'Token 錯誤':'HTTP '+r.status);return r.json()}).then(function(j){
+      document.querySelectorAll('[data-check]').forEach(function(td){var k=td.dataset.check;if(!k)return;var v=j.items[k];var ok=k==='TEST_RECIPIENTS'?v>0:k==='OPERATOR_NAME'?(v&&v!=='待設定'):!!v;
+        td.innerHTML='<span class="badge '+(ok?'green':'red')+'">'+(ok?'已完成':'未設定')+'</span>'+(typeof v==='string'?'<div class="hint">'+v.replace(/[<>&]/g,'')+'</div>':'')});
+      m.className='msg ok';m.textContent='已更新（環境：'+j.items.ENVIRONMENT+'）'}).catch(function(e){m.className='msg err';m.textContent='無法驗證：'+e.message+'（Worker 尚未部署時屬正常）'})});})();
+  </script>
+</Base>

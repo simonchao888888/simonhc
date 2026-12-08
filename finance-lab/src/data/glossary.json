@@ -1,0 +1,2173 @@
+{
+  "_說明": "名詞字典；定義依本站文章整理，2026-12-08 建立",
+  "items": [
+    {
+      "term": "加碼",
+      "slug": "rate-spread",
+      "en": "Spread",
+      "definition": "貸款利率中在指標利率之上另加的幅度，反映借款人信用與產品條件，通常在契約期間不變（分段式加碼除外）。",
+      "category": "mortgage",
+      "articles": [
+        "interest-rate-risk",
+        "mortgage-basics"
+      ],
+      "see": [
+        "指標利率",
+        "分段式利率"
+      ]
+    },
+    {
+      "term": "回本期",
+      "slug": "breakeven-period",
+      "en": "Breakeven period",
+      "definition": "轉貸等決策的總成本被每月節省金額攤回所需的時間，常以「總成本 ÷ 每月省下的金額」估算。若回本前就會賣房，可能不划算。",
+      "category": "mortgage",
+      "articles": [
+        "mortgage-refinance"
+      ],
+      "see": [
+        "房屋轉貸"
+      ]
+    },
+    {
+      "term": "塗銷登記",
+      "slug": "mortgage-cancellation",
+      "en": "Cancellation of mortgage registration",
+      "definition": "債務清償後，到地政機關把不動產上的抵押權登記註銷。依土地法，塗銷登記免繳登記費。",
+      "category": "mortgage",
+      "articles": [
+        "mortgage-refinance"
+      ],
+      "see": [
+        "抵押權設定"
+      ]
+    },
+    {
+      "term": "寬限期",
+      "slug": "grace-period",
+      "en": "Grace period",
+      "definition": "貸款前幾年只繳利息、不還本金的期間。寬限期結束後開始攤還本金，月付金會跳升，總利息也會增加。",
+      "category": "mortgage",
+      "articles": [
+        "interest-rate-risk",
+        "mortgage-basics",
+        "youth-startup-loan"
+      ],
+      "see": [
+        "本息平均攤還",
+        "年金法"
+      ]
+    },
+    {
+      "term": "年金法",
+      "slug": "annuity-method",
+      "en": "Annuity method",
+      "definition": "計算每期固定攤還金額的方法，讓各期付款的現值總和等於貸款本金。本息平均攤還就是依年金法按月攤還本息。",
+      "category": "mortgage",
+      "articles": [
+        "mortgage-basics"
+      ],
+      "see": [
+        "本息平均攤還"
+      ]
+    },
+    {
+      "term": "循環動用",
+      "slug": "revolving-drawdown",
+      "en": "Revolving drawdown",
+      "definition": "在核定額度內隨借隨還，還款後額度恢復、可再次使用的動用方式。理財型房貸、循環信用貸款屬於循環動用信用商品。",
+      "category": "mortgage",
+      "articles": [
+        "revolving-mortgage"
+      ],
+      "see": [
+        "理財型房貸"
+      ]
+    },
+    {
+      "term": "房屋增貸",
+      "slug": "home-equity-top-up",
+      "en": "Home equity top-up loan",
+      "definition": "原房貸仍在償還時，以同一房屋為擔保再借出一筆資金。可借空間來自已還掉的本金或重新鑑價後的增值，並須符合銀行審核與央行規定。",
+      "category": "mortgage",
+      "articles": [
+        "home-equity-top-up"
+      ],
+      "see": [
+        "鑑價",
+        "理財型房貸",
+        "貸款成數"
+      ]
+    },
+    {
+      "term": "房屋轉貸",
+      "slug": "mortgage-refinance",
+      "en": "Mortgage refinancing",
+      "definition": "向新銀行申請房貸，用新貸款清償原銀行的房貸餘額，並把抵押權改設定給新銀行。轉貸有違約金、規費、代書費等成本，要先算回本期。",
+      "category": "mortgage",
+      "articles": [
+        "mortgage-refinance"
+      ],
+      "see": [
+        "回本期",
+        "提前清償違約金"
+      ]
+    },
+    {
+      "term": "抵押權",
+      "slug": "mortgage-right",
+      "en": "Mortgage",
+      "definition": "以不移轉占有的財產擔保債務，債務不履行時，債權人可就該財產賣得價金優先受償的權利。房貸以不動產設定抵押權。",
+      "category": "mortgage",
+      "articles": [
+        "revolving-mortgage"
+      ],
+      "see": [
+        "抵押權設定",
+        "動產抵押"
+      ]
+    },
+    {
+      "term": "抵押權設定",
+      "slug": "mortgage-registration",
+      "en": "Mortgage registration",
+      "definition": "到地政機關登記，在不動產上設定抵押權以擔保債務。登記規費依權利價值千分之一計收，另有代書費等成本。",
+      "category": "mortgage",
+      "articles": [
+        "home-equity-top-up",
+        "mortgage-refinance"
+      ],
+      "see": [
+        "抵押權",
+        "塗銷登記"
+      ]
+    },
+    {
+      "term": "指標利率",
+      "slug": "benchmark-rate",
+      "en": "Benchmark rate",
+      "definition": "機動利率貸款所連動的參考利率，例如銀行定儲利率指數或中華郵政定期儲金機動利率。指標利率變動，貸款利率會跟著調整。",
+      "category": "mortgage",
+      "articles": [
+        "interest-rate-risk",
+        "mortgage-basics"
+      ],
+      "see": [
+        "加碼",
+        "機動利率"
+      ]
+    },
+    {
+      "term": "授信利率",
+      "slug": "lending-rate",
+      "en": "Lending rate",
+      "definition": "銀行對貸款實際計收利息的年利率。理財型房貸等循環商品的廣告可用授信利率代替年百分率，因此不一定反映帳管費等費用。",
+      "category": "mortgage",
+      "articles": [
+        "revolving-mortgage"
+      ],
+      "see": [
+        "總費用年百分率",
+        "理財型房貸"
+      ]
+    },
+    {
+      "term": "提前清償違約金",
+      "slug": "prepayment-penalty",
+      "en": "Prepayment penalty",
+      "definition": "在限制清償期間內提前還款須支付的違約金，依規定應採遞減方式計收。借款人死亡或重大傷殘而須提前清償者，不得收取。",
+      "category": "mortgage",
+      "articles": [
+        "mortgage-refinance"
+      ],
+      "see": [
+        "限制清償期間"
+      ]
+    },
+    {
+      "term": "本息平均攤還",
+      "slug": "equal-payment-amortization",
+      "en": "Equal principal-and-interest payment",
+      "definition": "依年金法計算，每期繳付的本金加利息金額相同。前期利息占比高、本金還得少；利率變動時，月付金會重新計算。",
+      "category": "mortgage",
+      "articles": [
+        "interest-rate-risk",
+        "mortgage-basics",
+        "total-cost-of-borrowing"
+      ],
+      "see": [
+        "本金平均攤還",
+        "年金法",
+        "寬限期"
+      ]
+    },
+    {
+      "term": "本金平均攤還",
+      "slug": "equal-principal-amortization",
+      "en": "Equal principal payment",
+      "definition": "每期償還相同金額的本金，利息依剩餘本金計算。前期月付金較高、逐期遞減，總利息通常比本息平均攤還少。",
+      "category": "mortgage",
+      "articles": [
+        "mortgage-basics"
+      ],
+      "see": [
+        "本息平均攤還"
+      ]
+    },
+    {
+      "term": "理財型房貸",
+      "slug": "revolving-mortgage",
+      "en": "Revolving mortgage",
+      "definition": "以房屋設定抵押權擔保、可在額度內隨借隨還的循環信用額度，有動用才計息。部分產品另收帳戶管理費，比較時要把費用算進去。",
+      "category": "mortgage",
+      "articles": [
+        "revolving-mortgage"
+      ],
+      "see": [
+        "循環動用",
+        "授信利率",
+        "房屋增貸"
+      ]
+    },
+    {
+      "term": "貸款成數",
+      "slug": "loan-to-value-ratio",
+      "en": "Loan-to-value ratio",
+      "definition": "貸款金額占擔保品價值的比例，擔保品價值通常取鑑價與買賣價較低者。成數決定自備款要準備多少，上限受銀行審核與央行規定影響。",
+      "category": "mortgage",
+      "articles": [
+        "home-equity-top-up",
+        "mortgage-basics"
+      ],
+      "see": [
+        "鑑價",
+        "房屋增貸"
+      ]
+    },
+    {
+      "term": "資金用途",
+      "slug": "purpose-of-funds",
+      "en": "Purpose of funds",
+      "definition": "借款要拿來做什麼，是銀行授信 5P 審核原則之一。部分房屋增貸須切結資金用途，用途也會影響可借條件。",
+      "category": "mortgage",
+      "articles": [
+        "home-equity-top-up"
+      ],
+      "see": [
+        "5P 原則"
+      ]
+    },
+    {
+      "term": "鑑價",
+      "slug": "property-appraisal",
+      "en": "Appraisal",
+      "definition": "銀行對擔保品估算價值的程序，是決定可貸金額的基礎。申請房貸、增貸或轉貸時，銀行都會重新鑑價。",
+      "category": "mortgage",
+      "articles": [
+        "home-equity-top-up"
+      ],
+      "see": [
+        "貸款成數"
+      ]
+    },
+    {
+      "term": "限制清償期間",
+      "slug": "prepayment-restriction-period",
+      "en": "Prepayment restriction period",
+      "definition": "房貸契約中提前清償須付違約金的期間，依規定自撥款日起不得超過三年。銀行應同時提供無限制清償期間的方案供選擇。",
+      "category": "mortgage",
+      "articles": [
+        "mortgage-refinance"
+      ],
+      "see": [
+        "提前清償違約金"
+      ]
+    },
+    {
+      "term": "5P 原則",
+      "slug": "five-p-principles",
+      "en": "5P principles",
+      "definition": "銀行授信的五項審核原則：借款戶、資金用途、償還來源、債權保障與授信展望，取英文字首簡稱 5P。即使有擔保品，銀行仍優先看還款來源。",
+      "category": "credit",
+      "articles": [
+        "bank-credit-underwriting"
+      ],
+      "see": [
+        "授信",
+        "資金用途"
+      ]
+    },
+    {
+      "term": "DBR 22 倍",
+      "slug": "dbr-22",
+      "en": "Debt burden ratio (DBR) 22x",
+      "definition": "金管會規範：借款人在全體金融機構的無擔保債務歸戶總餘額除以平均月收入，不宜超過 22 倍。這是上限，不是保證可借額度。",
+      "category": "credit",
+      "articles": [
+        "personal-credit-loan",
+        "tech-income-recognition"
+      ],
+      "see": [
+        "無擔保債務",
+        "平均月收入",
+        "個人信用貸款"
+      ]
+    },
+    {
+      "term": "信用報告",
+      "slug": "credit-report",
+      "en": "Credit report",
+      "definition": "聯徵中心彙整的當事人綜合信用報告，俗稱「聯徵紀錄」，包括借款、信用卡、票據、被查詢紀錄及債務協商等註記，本人可隨時申請。",
+      "category": "credit",
+      "articles": [
+        "jcic-credit-report"
+      ],
+      "see": [
+        "聯徵中心",
+        "揭露期限",
+        "被查詢紀錄"
+      ]
+    },
+    {
+      "term": "信用評分",
+      "slug": "credit-score",
+      "en": "Credit score",
+      "definition": "聯徵中心依信用資料計算的個人信用評分，範圍 200 至 800 分，分數越高表示信用品質越佳。存款、年薪、職業不納入評分。",
+      "category": "credit",
+      "articles": [
+        "credit-risk",
+        "credit-score"
+      ],
+      "see": [
+        "固定評分",
+        "此次暫時無法評分",
+        "百分位區間"
+      ]
+    },
+    {
+      "term": "個人信用貸款",
+      "slug": "personal-loan",
+      "en": "Personal loan",
+      "definition": "銀行依借款人的收入、職業、負債與信用紀錄核貸、不需擔保品的消費性貸款，屬於無擔保授信，利率通常高於房貸。",
+      "category": "credit",
+      "articles": [
+        "personal-credit-loan"
+      ],
+      "see": [
+        "DBR 22 倍",
+        "無擔保授信",
+        "總費用年百分率"
+      ]
+    },
+    {
+      "term": "債務協商",
+      "slug": "debt-negotiation",
+      "en": "Debt negotiation",
+      "definition": "債務人與金融機構協商調整還款條件的機制，會在信用報告留下註記，可能導致信用評分暫時無法評分。有需求應直接洽詢金融機構。",
+      "category": "credit",
+      "articles": [
+        "jcic-credit-report"
+      ],
+      "see": [
+        "信用報告",
+        "代辦貸款"
+      ]
+    },
+    {
+      "term": "分段式利率",
+      "slug": "tiered-rate",
+      "en": "Tiered interest rate",
+      "definition": "貸款前幾期適用較低利率、之後調高的計價方式。比較成本時應看總費用年百分率，而不是只看首期利率。",
+      "category": "credit",
+      "articles": [
+        "personal-credit-loan"
+      ],
+      "see": [
+        "總費用年百分率",
+        "加碼"
+      ]
+    },
+    {
+      "term": "固定評分",
+      "slug": "fixed-score",
+      "en": "Fixed score",
+      "definition": "有信用不良紀錄、但仍有其他正常信用交易者，聯徵中心給予固定的 200 分。這是指定的較低分數，並非模型實際計算的評分。",
+      "category": "credit",
+      "articles": [
+        "credit-score"
+      ],
+      "see": [
+        "信用評分",
+        "此次暫時無法評分"
+      ]
+    },
+    {
+      "term": "平均月收入",
+      "slug": "average-monthly-income",
+      "en": "Average monthly income",
+      "definition": "計算 DBR 的分母，銀行依扣繳憑單、所得資料清單等文件認定借款人的實際收入。獎金、股票等變動收入如何採認，依各銀行規定。",
+      "category": "credit",
+      "articles": [
+        "personal-credit-loan",
+        "tech-income-recognition"
+      ],
+      "see": [
+        "DBR 22 倍",
+        "扣繳憑單"
+      ]
+    },
+    {
+      "term": "強制停卡",
+      "slug": "forced-card-suspension",
+      "en": "Forced card suspension",
+      "definition": "發卡機構因持卡人信用狀況強制停止信用卡使用，屬信用不良紀錄。聯徵中心一般自停卡日起揭露 5 年，未繳款且未清償者 7 年。",
+      "category": "credit",
+      "articles": [
+        "jcic-credit-report"
+      ],
+      "see": [
+        "揭露期限",
+        "固定評分"
+      ]
+    },
+    {
+      "term": "徵信",
+      "slug": "credit-investigation",
+      "en": "Credit investigation",
+      "definition": "銀行在授信前調查借款人身分、收入財力、負債與信用紀錄的程序，作為是否核貸及核貸條件的依據。",
+      "category": "credit",
+      "articles": [
+        "bank-credit-underwriting"
+      ],
+      "see": [
+        "聯徵中心",
+        "財力證明"
+      ]
+    },
+    {
+      "term": "授信",
+      "slug": "credit-extension",
+      "en": "Credit extension",
+      "definition": "銀行對客戶提供信用的業務總稱，依銀行法包括放款、透支、貼現、保證、承兌等。房貸、車貸、信貸都屬於授信。",
+      "category": "credit",
+      "articles": [
+        "bank-credit-underwriting"
+      ],
+      "see": [
+        "5P 原則",
+        "徵信"
+      ]
+    },
+    {
+      "term": "授信回存",
+      "slug": "compensating-balance",
+      "en": "Compensating balance",
+      "definition": "要求借款人把一定比率的貸款存回相關帳戶且不得動用的做法。授信準則規定銀行不得要求授信回存。",
+      "category": "credit",
+      "articles": [
+        "bank-credit-underwriting"
+      ],
+      "see": [
+        "授信"
+      ]
+    },
+    {
+      "term": "揭露期限",
+      "slug": "disclosure-period",
+      "en": "Disclosure period",
+      "definition": "信用資料在聯徵中心信用報告上揭露的期間，例如信用卡繳款資料揭露 1 年、已清償的逾期紀錄自清償日起 3 年。期滿停止揭露，債務仍在。",
+      "category": "credit",
+      "articles": [
+        "credit-risk",
+        "jcic-credit-report"
+      ],
+      "see": [
+        "信用報告",
+        "聯徵中心"
+      ]
+    },
+    {
+      "term": "擔保授信",
+      "slug": "secured-credit",
+      "en": "Secured credit",
+      "definition": "依銀行法第 12 條，以不動產或動產抵押權、動產或權利質權、信用保證機構保證等作為擔保的授信，例如房貸、車貸、股票質借。",
+      "category": "credit",
+      "articles": [
+        "bank-credit-underwriting"
+      ],
+      "see": [
+        "無擔保授信"
+      ]
+    },
+    {
+      "term": "新業務查詢",
+      "slug": "new-business-inquiry",
+      "en": "New business inquiry",
+      "definition": "金融機構因新業務申請而查詢信用報告的紀錄。信用評分只計入申請授信的新業務查詢，最近一年內每 30 天的查詢視為同一筆。",
+      "category": "credit",
+      "articles": [
+        "credit-score"
+      ],
+      "see": [
+        "新業務申請",
+        "被查詢紀錄"
+      ]
+    },
+    {
+      "term": "新業務申請",
+      "slug": "new-application",
+      "en": "New application (inquiry reason)",
+      "definition": "金融機構查詢信用報告時載明的查詢理由之一，表示你正向該機構申請新業務。其中為申請貸款而查詢者，會納入信用評分。",
+      "category": "credit",
+      "articles": [
+        "jcic-credit-report"
+      ],
+      "see": [
+        "新業務查詢",
+        "被查詢紀錄"
+      ]
+    },
+    {
+      "term": "此次暫時無法評分",
+      "slug": "score-unavailable",
+      "en": "Score temporarily unavailable",
+      "definition": "聯徵中心因信用資料不足、資料爭議中、受監護宣告等原因不給分數的結果。很少與金融機構往來的「信用小白」常屬此類。",
+      "category": "credit",
+      "articles": [
+        "credit-score"
+      ],
+      "see": [
+        "信用評分",
+        "固定評分"
+      ]
+    },
+    {
+      "term": "無擔保債務",
+      "slug": "unsecured-debt",
+      "en": "Unsecured debt",
+      "definition": "沒有擔保品的債務，例如信用卡、現金卡、信用貸款。計算 DBR 時，以全體金融機構的無擔保債務歸戶後總餘額為準。",
+      "category": "credit",
+      "articles": [
+        "personal-credit-loan"
+      ],
+      "see": [
+        "DBR 22 倍",
+        "無擔保授信"
+      ]
+    },
+    {
+      "term": "無擔保授信",
+      "slug": "unsecured-credit",
+      "en": "Unsecured credit",
+      "definition": "沒有銀行法第 12 條所列擔保的授信，例如個人信用貸款。銀行主要依借款人的收入與信用紀錄核貸。",
+      "category": "credit",
+      "articles": [
+        "bank-credit-underwriting"
+      ],
+      "see": [
+        "擔保授信",
+        "無擔保債務"
+      ]
+    },
+    {
+      "term": "百分位區間",
+      "slug": "percentile-range",
+      "en": "Percentile range",
+      "definition": "信用評分附帶的相對位置，表示分數在整體給分樣本中的區間，例如 70%～80% 代表分數至少高於 70% 的人，每季更新一次。",
+      "category": "credit",
+      "articles": [
+        "credit-score"
+      ],
+      "see": [
+        "信用評分"
+      ]
+    },
+    {
+      "term": "聯徵中心",
+      "slug": "jcic",
+      "en": "Joint Credit Information Center (JCIC)",
+      "definition": "財團法人金融聯合徵信中心的簡稱，是國內跨金融機構的信用報告機構，彙整金融機構報送的授信、信用卡、票據等資料，供機構與當事人查詢。",
+      "category": "credit",
+      "articles": [
+        "credit-risk",
+        "credit-score",
+        "jcic-credit-report"
+      ],
+      "see": [
+        "信用報告",
+        "信用評分"
+      ]
+    },
+    {
+      "term": "被查詢紀錄",
+      "slug": "inquiry-record",
+      "en": "Inquiry record",
+      "definition": "金融機構或電子支付機構查詢你的信用報告時留下的紀錄，揭露查詢日起 1 年內的資料並載明查詢理由。不明查詢可能代表個資遭冒用。",
+      "category": "credit",
+      "articles": [
+        "jcic-credit-report"
+      ],
+      "see": [
+        "新業務查詢",
+        "信用報告"
+      ]
+    },
+    {
+      "term": "貸後管理",
+      "slug": "post-loan-monitoring",
+      "en": "Post-loan monitoring",
+      "definition": "撥貸後銀行持續覆審追蹤，確認資金依計畫使用、借款人還款能力有無變化。覆審人員不得覆審自己經辦的案件。",
+      "category": "credit",
+      "articles": [
+        "bank-credit-underwriting"
+      ],
+      "see": [
+        "授信"
+      ]
+    },
+    {
+      "term": "額度使用率",
+      "slug": "credit-utilization",
+      "en": "Credit utilization",
+      "definition": "信用卡已使用金額占總額度的比例，屬於信用評分的負債類資料。即使每月全額繳清，使用率長期偏高仍可能被視為負債較重。",
+      "category": "credit",
+      "articles": [
+        "credit-score"
+      ],
+      "see": [
+        "信用評分"
+      ]
+    },
+    {
+      "term": "不限用途款項借貸",
+      "slug": "unrestricted-purpose-lending",
+      "en": "Unrestricted-purpose securities lending",
+      "definition": "證券商依證交所操作辦法，以客戶提供的有價證券為擔保、不限定資金用途的借貸業務，是股票、基金質押的常見管道。",
+      "category": "asset",
+      "articles": [
+        "margin-call-risk",
+        "stock-pledge"
+      ],
+      "see": [
+        "股票質押",
+        "擔保維持率"
+      ]
+    },
+    {
+      "term": "中央登錄公債",
+      "slug": "book-entry-government-bond",
+      "en": "Book-entry government bond",
+      "definition": "中央政府以登記形式發行的公債，由中央銀行與清算銀行以電腦登記持有人權利並發給債券存摺，沒有實體債票。",
+      "category": "asset",
+      "articles": [
+        "bond-pledge"
+      ],
+      "see": [
+        "債券質押"
+      ]
+    },
+    {
+      "term": "保單借款",
+      "slug": "policy-loan",
+      "en": "Policy loan",
+      "definition": "要保人以人壽保險契約為質，向原保險公司借款。依保險法，保費付足一年以上才可申請，可借金額以保單價值準備金或保單帳戶價值為限。",
+      "category": "asset",
+      "articles": [
+        "policy-loan"
+      ],
+      "see": [
+        "保單價值準備金",
+        "停效"
+      ]
+    },
+    {
+      "term": "保單價值準備金",
+      "slug": "policy-reserve",
+      "en": "Policy reserve",
+      "definition": "保險公司為履行未來給付責任提存、可歸屬於該保單的準備金，俗稱保價金，可理解為累積在保單裡的現金價值，是保單借款額度的基礎。",
+      "category": "asset",
+      "articles": [
+        "policy-loan"
+      ],
+      "see": [
+        "保單借款",
+        "保單帳戶價值"
+      ]
+    },
+    {
+      "term": "保單帳戶價值",
+      "slug": "policy-account-value",
+      "en": "Policy account value",
+      "definition": "投資型保單的帳戶價值，會隨投資標的漲跌而變動，是投資型保單辦理保單借款時計算可借金額的基礎。",
+      "category": "asset",
+      "articles": [
+        "policy-loan"
+      ],
+      "see": [
+        "保單價值準備金",
+        "保單借款"
+      ]
+    },
+    {
+      "term": "倉棧費",
+      "slug": "storage-fee",
+      "en": "Storage fee",
+      "definition": "當舖保管收當物品所收取的費用，依當舖業法不得超過收當金額 5%。比較當舖成本時，要與利息合併計算。",
+      "category": "asset",
+      "articles": [
+        "private-lending-pawnshop"
+      ],
+      "see": [
+        "當舖業法"
+      ]
+    },
+    {
+      "term": "停效",
+      "slug": "policy-lapse",
+      "en": "Policy lapse",
+      "definition": "保險契約效力暫時停止。保單借款本息超過保單價值準備金且未依通知返還時，保單會停效，停效期間發生事故不予理賠。",
+      "category": "asset",
+      "articles": [
+        "policy-loan"
+      ],
+      "see": [
+        "復效",
+        "保單借款"
+      ]
+    },
+    {
+      "term": "債券質押",
+      "slug": "bond-pledge",
+      "en": "Bond-backed loan",
+      "definition": "以持有的債券作為擔保向金融機構借款。借款期間債券仍屬於你、照常領息，但通常不能自由賣出。評估時要看利差與存續期間。",
+      "category": "asset",
+      "articles": [
+        "bond-pledge"
+      ],
+      "see": [
+        "利差",
+        "存續期間",
+        "質押"
+      ]
+    },
+    {
+      "term": "公司債",
+      "slug": "corporate-bond",
+      "en": "Corporate bond",
+      "definition": "企業為籌措資金發行的債券，持有人定期領息、到期領回本金。發行人信用變差時，債券價格可能大跌。",
+      "category": "asset",
+      "articles": [
+        "bond-pledge"
+      ],
+      "see": [
+        "債券質押",
+        "信用風險"
+      ]
+    },
+    {
+      "term": "利差",
+      "slug": "interest-spread",
+      "en": "Interest spread",
+      "definition": "兩個利率之間的差距。以債券質押為例，借款利率高於債券殖利率就是負利差，持有越久虧越多。",
+      "category": "asset",
+      "articles": [
+        "bond-pledge"
+      ],
+      "see": [
+        "債券質押"
+      ]
+    },
+    {
+      "term": "動產抵押",
+      "slug": "chattel-mortgage",
+      "en": "Chattel mortgage",
+      "definition": "債務人繼續占有、使用動產（例如汽車），但在動產上設定抵押權作為擔保，屬動產擔保交易的一種。",
+      "category": "asset",
+      "articles": [
+        "auto-loan"
+      ],
+      "see": [
+        "動產擔保交易",
+        "抵押權"
+      ]
+    },
+    {
+      "term": "動產擔保交易",
+      "slug": "secured-chattel-transaction",
+      "en": "Secured transaction in chattels",
+      "definition": "依動產擔保交易法以動產為擔保的交易，包括動產抵押、附條件買賣、信託占有三種，應以書面訂約，非經登記不得對抗善意第三人。",
+      "category": "asset",
+      "articles": [
+        "auto-loan"
+      ],
+      "see": [
+        "動產抵押"
+      ]
+    },
+    {
+      "term": "受益憑證",
+      "slug": "beneficiary-certificate",
+      "en": "Beneficiary certificate",
+      "definition": "表彰投資人持有共同基金受益權的憑證。基金質押時，就是以受益憑證或受益權作為擔保品。",
+      "category": "asset",
+      "articles": [
+        "fund-pledge"
+      ],
+      "see": [
+        "基金質押"
+      ]
+    },
+    {
+      "term": "基金質押",
+      "slug": "fund-pledge",
+      "en": "Fund-backed loan",
+      "definition": "以持有的共同基金作為擔保向金融機構借款。借款期間仍享有淨值變動與配息，但不能隨意贖回或轉換，淨值下跌時可能須補繳。",
+      "category": "asset",
+      "articles": [
+        "fund-pledge"
+      ],
+      "see": [
+        "受益憑證",
+        "擔保維持率",
+        "質押"
+      ]
+    },
+    {
+      "term": "境內基金",
+      "slug": "onshore-fund",
+      "en": "Onshore fund",
+      "definition": "在國內募集發行的基金。證券商不限用途款項借貸可接受的基金擔保品，限新臺幣計價、國內募集投資國內的投信基金。",
+      "category": "asset",
+      "articles": [
+        "fund-pledge"
+      ],
+      "see": [
+        "境外基金",
+        "基金質押"
+      ]
+    },
+    {
+      "term": "境外基金",
+      "slug": "offshore-fund",
+      "en": "Offshore fund",
+      "definition": "在國外註冊發行、經核准在台銷售的基金。外幣計價或境外基金不在證券商不限用途款項借貸的擔保品範圍，其他管道依業者規定。",
+      "category": "asset",
+      "articles": [
+        "fund-pledge"
+      ],
+      "see": [
+        "境內基金",
+        "基金質押"
+      ]
+    },
+    {
+      "term": "存續期間",
+      "slug": "duration",
+      "en": "Duration",
+      "definition": "衡量債券價格對利率變動敏感度的指標。例如修正存續期間約 5 年，市場利率升 1 個百分點，價格約跌 5%；期間越長，跌得越多。",
+      "category": "asset",
+      "articles": [
+        "bond-pledge"
+      ],
+      "see": [
+        "利率風險",
+        "債券質押"
+      ]
+    },
+    {
+      "term": "復效",
+      "slug": "policy-reinstatement",
+      "en": "Policy reinstatement",
+      "definition": "停效保單恢復效力。依保險法，停效之日起 6 個月內清償保費、利息及其他費用即可恢復；超過 6 個月，保險公司得要求可保證明。",
+      "category": "asset",
+      "articles": [
+        "policy-loan"
+      ],
+      "see": [
+        "停效"
+      ]
+    },
+    {
+      "term": "汽車貸款",
+      "slug": "auto-loan",
+      "en": "Auto loan",
+      "definition": "為購買車輛或以既有車輛取得資金的貸款，常以車輛設定動產抵押作為擔保。比較車貸成本時應看總費用年百分率。",
+      "category": "asset",
+      "articles": [
+        "auto-loan"
+      ],
+      "see": [
+        "動產抵押",
+        "總費用年百分率"
+      ]
+    },
+    {
+      "term": "流當",
+      "slug": "forfeited-pledge",
+      "en": "Forfeited pledge",
+      "definition": "當舖收當物品逾滿當期日五日後仍未取贖或順延質當，即成流當品，當舖得拍賣或陳列出售。",
+      "category": "asset",
+      "articles": [
+        "private-lending-pawnshop"
+      ],
+      "see": [
+        "當舖業法"
+      ]
+    },
+    {
+      "term": "當舖業法",
+      "slug": "pawnshop-act",
+      "en": "Pawnshop Act",
+      "definition": "規範當舖經營的特別法，規定年利率最高不得超過 30%、倉棧費不得超過收當金額 5%，且質當不得預扣利息及費用。",
+      "category": "asset",
+      "articles": [
+        "private-lending-pawnshop"
+      ],
+      "see": [
+        "倉棧費",
+        "流當"
+      ]
+    },
+    {
+      "term": "票面利率",
+      "slug": "coupon-rate",
+      "en": "Coupon rate",
+      "definition": "債券發行時約定、按面額計算每年利息的利率。票面利率固定，不代表債券價格不變，市場利率變動仍會影響市價。",
+      "category": "asset",
+      "articles": [
+        "bond-pledge"
+      ],
+      "see": [
+        "存續期間",
+        "利差"
+      ]
+    },
+    {
+      "term": "約定利率上限",
+      "slug": "statutory-interest-cap",
+      "en": "Statutory interest rate cap",
+      "definition": "民法第 205 條規定，約定利率超過週年 16% 者，超過部分之約定無效，債務人沒有給付義務。",
+      "category": "asset",
+      "articles": [
+        "private-lending-pawnshop"
+      ],
+      "see": [
+        "重利罪",
+        "複利"
+      ]
+    },
+    {
+      "term": "股票質押",
+      "slug": "stock-pledge",
+      "en": "Stock-backed loan",
+      "definition": "以持有的股票作為擔保品向證券商或銀行借款。借款期間股票仍屬於你，但不能自由賣出，股價下跌時可能被追繳。",
+      "category": "asset",
+      "articles": [
+        "stock-pledge"
+      ],
+      "see": [
+        "擔保維持率",
+        "追繳",
+        "不限用途款項借貸",
+        "質押"
+      ]
+    },
+    {
+      "term": "自動墊繳",
+      "slug": "automatic-premium-loan",
+      "en": "Automatic premium loan",
+      "definition": "保費逾寬限期未繳時，由保單價值準備金自動墊付保費，墊繳部分也會計息。若同時有保單借款，保價金會消耗得更快。",
+      "category": "asset",
+      "articles": [
+        "policy-loan"
+      ],
+      "see": [
+        "保單價值準備金",
+        "停效"
+      ]
+    },
+    {
+      "term": "融通成數",
+      "slug": "financing-ratio",
+      "en": "Financing ratio",
+      "definition": "以擔保品價值計算可借金額的比例。不限用途款項借貸由辦法訂上限，證券商可訂得更嚴；銀行質借依各銀行規定。",
+      "category": "asset",
+      "articles": [
+        "stock-pledge"
+      ],
+      "see": [
+        "股票質押",
+        "擔保維持率"
+      ]
+    },
+    {
+      "term": "證券金融事業",
+      "slug": "securities-finance-company",
+      "en": "Securities finance company",
+      "definition": "經營有價證券融資融券等業務的機構。投資人可將透過證券商以自己名義申購的基金，提供給證券金融事業作為擔保辦理融資。",
+      "category": "asset",
+      "articles": [
+        "fund-pledge"
+      ],
+      "see": [
+        "基金質押"
+      ]
+    },
+    {
+      "term": "重利罪",
+      "slug": "usury-offense",
+      "en": "Usury offense",
+      "definition": "刑法第 344 條規範乘他人急迫、輕率或無經驗貸以金錢，取得與原本顯不相當重利的行為。法院常把利息與各種名目費用合併計算。",
+      "category": "asset",
+      "articles": [
+        "private-lending-pawnshop"
+      ],
+      "see": [
+        "約定利率上限"
+      ]
+    },
+    {
+      "term": "401報表",
+      "slug": "vat-401-return",
+      "en": "Business tax return (Form 401)",
+      "definition": "營業人營業稅申報書的俗稱，載有各期銷售額等資料，是銀行審核中小企業貸款時常用的營收佐證。",
+      "category": "business",
+      "articles": [
+        "sme-loan"
+      ],
+      "see": [
+        "企業信用報告"
+      ]
+    },
+    {
+      "term": "中小企業認定標準",
+      "slug": "sme-criteria",
+      "en": "SME criteria",
+      "definition": "經濟部訂定的中小企業認定規範，依第 2 條主要看實收資本額新臺幣 1 億元以下，或經常僱用員工數未滿 200 人。",
+      "category": "business",
+      "articles": [
+        "sme-loan"
+      ],
+      "see": [
+        "信用保證",
+        "青年創業貸款"
+      ]
+    },
+    {
+      "term": "代位清償",
+      "slug": "subrogated-repayment",
+      "en": "Subrogated repayment",
+      "definition": "借款人違約時，由保證機構或保證人依約代為清償給銀行。代位清償只改變誰先承擔損失，借款人與保證人的債務並未消失。",
+      "category": "business",
+      "articles": [
+        "credit-guarantee-fund"
+      ],
+      "see": [
+        "信用保證",
+        "保證人"
+      ]
+    },
+    {
+      "term": "企業信用報告",
+      "slug": "business-credit-report",
+      "en": "Business credit report",
+      "definition": "聯徵中心提供的企業信用資料，包括基本資料、銀行借款、逾期催收、保證人、退票、拒絕往來等紀錄，由企業負責人申請。",
+      "category": "business",
+      "articles": [
+        "sme-loan"
+      ],
+      "see": [
+        "信用報告",
+        "聯徵中心"
+      ]
+    },
+    {
+      "term": "保證成數",
+      "slug": "guarantee-ratio",
+      "en": "Guarantee ratio",
+      "definition": "信保基金對一筆貸款承擔保證責任的比例。例如保證 8 成，代表企業違約時信保基金就 8 成負代位清償責任，其餘由銀行承擔。",
+      "category": "business",
+      "articles": [
+        "credit-guarantee-fund"
+      ],
+      "see": [
+        "信用保證",
+        "代位清償"
+      ]
+    },
+    {
+      "term": "保證手續費",
+      "slug": "guarantee-fee",
+      "en": "Guarantee fee",
+      "definition": "企業使用信保基金信用保證的成本，由承貸金融機構代為收取，依保證金額、年費率與保證期間按日計算。",
+      "category": "business",
+      "articles": [
+        "credit-guarantee-fund"
+      ],
+      "see": [
+        "信用保證"
+      ]
+    },
+    {
+      "term": "信用保證",
+      "slug": "credit-guarantee",
+      "en": "Credit guarantee",
+      "definition": "中小企業擔保品不足時，由中小企業信用保證基金向金融機構提供保證，讓銀行較願意放款。企業違約時債務並不因保證而消失。",
+      "category": "business",
+      "articles": [
+        "credit-guarantee-fund",
+        "sme-loan",
+        "youth-startup-loan"
+      ],
+      "see": [
+        "保證成數",
+        "代位清償",
+        "保證手續費"
+      ]
+    },
+    {
+      "term": "批次保證",
+      "slug": "batch-guarantee",
+      "en": "Batch guarantee",
+      "definition": "簽約金融機構依信保基金核給的批號額度承作貸款，再移送信保基金保證的方式。",
+      "category": "business",
+      "articles": [
+        "credit-guarantee-fund"
+      ],
+      "see": [
+        "間接保證",
+        "直接保證"
+      ]
+    },
+    {
+      "term": "歸戶金額",
+      "slug": "aggregated-amount",
+      "en": "Aggregated loan amount",
+      "definition": "同一借款人相關貸款合併計算的總金額。青創貸款的保證成數、保證人要求等規定，會依新增貸款歸戶金額分級適用。",
+      "category": "business",
+      "articles": [
+        "youth-startup-loan"
+      ],
+      "see": [
+        "青年創業貸款",
+        "保證成數"
+      ]
+    },
+    {
+      "term": "營運週期",
+      "slug": "operating-cycle",
+      "en": "Operating cycle",
+      "definition": "從購料付款到收回貨款所需的時間。淨營運週期＝存貨天數＋應收帳款天數－應付帳款天數，常用來估算週轉金需求。",
+      "category": "business",
+      "articles": [
+        "sme-loan"
+      ],
+      "see": [
+        "週轉金"
+      ]
+    },
+    {
+      "term": "直接保證",
+      "slug": "direct-guarantee",
+      "en": "Direct guarantee",
+      "definition": "企業直接向信保基金申請保證，取得保證書後再向金融機構借款的方式。",
+      "category": "business",
+      "articles": [
+        "credit-guarantee-fund"
+      ],
+      "see": [
+        "間接保證",
+        "批次保證"
+      ]
+    },
+    {
+      "term": "資本支出",
+      "slug": "capital-expenditure",
+      "en": "Capital expenditure",
+      "definition": "購置或修繕廠房、營業場所、機器設備、軟體等長期資產的支出，又稱資本性支出，貸款期限通常配合資產耐用年限。",
+      "category": "business",
+      "articles": [
+        "sme-loan",
+        "youth-startup-loan"
+      ],
+      "see": [
+        "週轉金"
+      ],
+      "aliases": [
+        "資本性支出"
+      ]
+    },
+    {
+      "term": "週轉金",
+      "slug": "working-capital",
+      "en": "Working capital loan",
+      "definition": "用來支付原物料、薪資、租金或應收帳款收回前資金缺口的貸款用途，又稱週轉性支出，需求常依營運週期估算。",
+      "category": "business",
+      "articles": [
+        "sme-loan",
+        "youth-startup-loan"
+      ],
+      "see": [
+        "資本支出",
+        "營運週期"
+      ],
+      "aliases": [
+        "週轉性支出"
+      ]
+    },
+    {
+      "term": "間接保證",
+      "slug": "indirect-guarantee",
+      "en": "Indirect guarantee",
+      "definition": "信保基金最主要的保證方式：企業向銀行申請貸款，銀行審核後再移送信保基金保證。",
+      "category": "business",
+      "articles": [
+        "credit-guarantee-fund"
+      ],
+      "see": [
+        "直接保證",
+        "批次保證"
+      ]
+    },
+    {
+      "term": "青年創業貸款",
+      "slug": "youth-startup-loan",
+      "en": "Youth startup loan",
+      "definition": "經濟部依《青年創業貸款要點》推動的政策性貸款，由金融機構以自有資金承貸，必要時移送信保基金保證，協助青年所創事業取得資金。",
+      "category": "business",
+      "articles": [
+        "youth-startup-loan"
+      ],
+      "see": [
+        "信用保證",
+        "週轉金",
+        "資本支出"
+      ]
+    },
+    {
+      "term": "72法則",
+      "slug": "rule-of-72",
+      "en": "Rule of 72",
+      "definition": "估算本金翻倍時間的心算公式：翻倍年數約等於 72 ÷ 年報酬率（%），適用於年利率約 2% 至 15% 的範圍。",
+      "category": "basics",
+      "articles": [
+        "interest-compounding"
+      ],
+      "see": [
+        "複利"
+      ]
+    },
+    {
+      "term": "儲蓄率",
+      "slug": "saving-rate",
+      "en": "Saving rate",
+      "definition": "儲蓄占所得的比率。家庭理財常以每月結餘 ÷ 每月收入計算，又稱結餘率；主計總處則以儲蓄占可支配所得的比率計算。",
+      "category": "basics",
+      "articles": [
+        "household-cashflow"
+      ],
+      "see": [
+        "可支配所得",
+        "現金流"
+      ]
+    },
+    {
+      "term": "內部報酬率法",
+      "slug": "irr-method",
+      "en": "Internal rate of return (IRR) method",
+      "definition": "讓「實際拿到的資金」等於「未來所有還款與費用現值」，解出折現率的計算方法，也就是求內部報酬率。總費用年百分率即依此法計算。",
+      "category": "basics",
+      "articles": [
+        "auto-loan",
+        "total-cost-of-borrowing"
+      ],
+      "see": [
+        "總費用年百分率"
+      ],
+      "aliases": [
+        "內部報酬率"
+      ]
+    },
+    {
+      "term": "利息覆蓋率",
+      "slug": "interest-coverage-ratio",
+      "en": "Interest coverage ratio",
+      "definition": "收入（例如淨租金）除以利息支出的倍數，衡量收入能否負擔利息。低於 1 倍代表收入已不足以支付利息。",
+      "category": "basics",
+      "articles": [
+        "financial-leverage"
+      ],
+      "see": [
+        "財務槓桿",
+        "利率風險"
+      ]
+    },
+    {
+      "term": "可支配所得",
+      "slug": "disposable-income",
+      "en": "Disposable income",
+      "definition": "所得總額扣除稅費、社會保險等非消費支出後，可自由用於消費與儲蓄的金額。主計總處以可支配所得減消費支出計算儲蓄。",
+      "category": "basics",
+      "articles": [
+        "household-cashflow"
+      ],
+      "see": [
+        "儲蓄率"
+      ]
+    },
+    {
+      "term": "名目年利率",
+      "slug": "nominal-annual-rate",
+      "en": "Nominal annual rate",
+      "definition": "契約上寫的年利率，不考慮一年內計息幾次。名目年利率相同時，一年內計息次數越多，有效年利率越高。",
+      "category": "basics",
+      "articles": [
+        "interest-compounding"
+      ],
+      "see": [
+        "有效年利率",
+        "總費用年百分率"
+      ]
+    },
+    {
+      "term": "單利",
+      "slug": "simple-interest",
+      "en": "Simple interest",
+      "definition": "每期利息只按原始本金計算，利息不再生利息。本利和＝本金×（1＋年利率×年數）。",
+      "category": "basics",
+      "articles": [
+        "interest-compounding"
+      ],
+      "see": [
+        "複利"
+      ]
+    },
+    {
+      "term": "固定支出",
+      "slug": "fixed-expenses",
+      "en": "Fixed expenses",
+      "definition": "金額固定、短期難以刪減的支出，例如房租、管理費、保費、學費、通訊費。",
+      "category": "basics",
+      "articles": [
+        "household-cashflow"
+      ],
+      "see": [
+        "變動支出",
+        "現金流"
+      ]
+    },
+    {
+      "term": "市價重評價",
+      "slug": "mark-to-market",
+      "en": "Mark-to-market",
+      "definition": "編資產負債表時，以「今天能賣多少」而不是「當初買多少」重新估算資產價值，例如車輛會折舊，變現價常低於購入價。",
+      "category": "basics",
+      "articles": [
+        "personal-balance-sheet"
+      ],
+      "see": [
+        "資產負債表",
+        "淨值"
+      ]
+    },
+    {
+      "term": "帳戶管理費",
+      "slug": "account-management-fee",
+      "en": "Account management fee",
+      "definition": "貸款期間依約收取的帳戶管理費用，屬期中費用，應計入總費用年百分率。部分理財型房貸即使未動用也可能要付。",
+      "category": "basics",
+      "articles": [
+        "total-cost-of-borrowing"
+      ],
+      "see": [
+        "總費用年百分率",
+        "理財型房貸"
+      ]
+    },
+    {
+      "term": "有效年利率",
+      "slug": "effective-annual-rate",
+      "en": "Effective annual rate (EAR)",
+      "definition": "把一年內複利次數考慮進去後，實際一年增加的比例，公式為（1＋名目年利率÷m）^m－1，m 為一年計息次數。",
+      "category": "basics",
+      "articles": [
+        "interest-compounding"
+      ],
+      "see": [
+        "名目年利率",
+        "複利"
+      ]
+    },
+    {
+      "term": "槓桿",
+      "slug": "leverage",
+      "en": "Leverage",
+      "definition": "以借款放大可運用資產規模的做法。資產漲跌會以倍數反映在淨值上，房價下跌時，借款比重高的家庭淨值縮水比例更大。",
+      "category": "basics",
+      "articles": [
+        "personal-balance-sheet"
+      ],
+      "see": [
+        "財務槓桿",
+        "槓桿倍數",
+        "淨值"
+      ]
+    },
+    {
+      "term": "槓桿倍數",
+      "slug": "leverage-multiple",
+      "en": "Leverage multiple",
+      "definition": "總資產除以自有資金的倍數。例如自備 300 萬元、貸款 700 萬元買 1,000 萬元的房子，槓桿倍數約 3.33 倍。",
+      "category": "basics",
+      "articles": [
+        "financial-leverage"
+      ],
+      "see": [
+        "財務槓桿",
+        "槓桿"
+      ]
+    },
+    {
+      "term": "流動資產",
+      "slug": "liquid-assets",
+      "en": "Liquid assets",
+      "definition": "能較快變成現金的資產，例如現金、存款、短期金融資產與投資性資產。流動資產占比越高，應變彈性越大。",
+      "category": "basics",
+      "articles": [
+        "personal-balance-sheet"
+      ],
+      "see": [
+        "資產負債表",
+        "流動性風險"
+      ]
+    },
+    {
+      "term": "淨值",
+      "slug": "net-worth",
+      "en": "Net worth / NAV",
+      "definition": "個人理財中指總資產減總負債，代表還清負債後剩下的財富；在基金中則指基金的資產價值，常以每單位淨值表示。",
+      "category": "basics",
+      "articles": [
+        "fund-pledge",
+        "personal-balance-sheet",
+        "stress-test"
+      ],
+      "see": [
+        "資產負債表",
+        "負債比",
+        "基金質押"
+      ]
+    },
+    {
+      "term": "現金流",
+      "slug": "cash-flow",
+      "en": "Cash flow",
+      "definition": "一段期間內實際收到與付出的現金。資產負債表是某一天的財富快照，現金流則是每月的進出流量；能否撐過意外多半先看現金流。",
+      "category": "basics",
+      "articles": [
+        "household-cashflow"
+      ],
+      "see": [
+        "資產負債表",
+        "緊急預備金"
+      ]
+    },
+    {
+      "term": "緊急預備金",
+      "slug": "emergency-fund",
+      "en": "Emergency fund",
+      "definition": "可隨時動用、用來應付收入中斷或意外支出的現金，常以「可動用現金 ÷ 每月必要支出」換算可撐幾個月。",
+      "category": "basics",
+      "articles": [
+        "household-cashflow",
+        "stress-test"
+      ],
+      "see": [
+        "現金流",
+        "壓力測試",
+        "流動性風險"
+      ]
+    },
+    {
+      "term": "總費用年百分率",
+      "slug": "apr",
+      "en": "Annual percentage rate (APR)",
+      "definition": "把貸款利息加上開辦費、帳戶管理費等必要費用，以內部報酬率法換算成的年化成本，簡稱年百分率，用來比較不同貸款的總成本。",
+      "category": "basics",
+      "articles": [
+        "auto-loan",
+        "fraud-detection",
+        "interest-compounding",
+        "personal-credit-loan",
+        "revolving-mortgage",
+        "total-cost-of-borrowing"
+      ],
+      "see": [
+        "開辦費",
+        "帳戶管理費",
+        "內部報酬率法",
+        "授信利率"
+      ],
+      "aliases": [
+        "年百分率"
+      ]
+    },
+    {
+      "term": "自有資金報酬率",
+      "slug": "return-on-equity",
+      "en": "Return on equity (ROE)",
+      "definition": "投資損益相對於自己投入資金的比率（ROE）。忽略稅費時，ROE＝槓桿倍數×資產報酬率－（槓桿倍數－1）×借款利率。",
+      "category": "basics",
+      "articles": [
+        "financial-leverage"
+      ],
+      "see": [
+        "財務槓桿",
+        "槓桿倍數"
+      ]
+    },
+    {
+      "term": "複利",
+      "slug": "compound-interest",
+      "en": "Compound interest",
+      "definition": "每期利息加回本金，下一期連同利息一起計息，俗稱「利滾利」。依民法第 207 條，借貸利息原則上不得滾入原本再生利息。",
+      "category": "basics",
+      "articles": [
+        "interest-compounding",
+        "private-lending-pawnshop"
+      ],
+      "see": [
+        "單利",
+        "有效年利率",
+        "72法則"
+      ]
+    },
+    {
+      "term": "變動支出",
+      "slug": "variable-expenses",
+      "en": "Variable expenses",
+      "definition": "金額隨生活選擇變動的支出，例如餐飲、購物、娛樂、旅遊，是家庭預算中可調整空間最大的部分。",
+      "category": "basics",
+      "articles": [
+        "household-cashflow"
+      ],
+      "see": [
+        "固定支出",
+        "現金流"
+      ]
+    },
+    {
+      "term": "負債支出比",
+      "slug": "debt-service-ratio",
+      "en": "Debt service ratio",
+      "definition": "每月負債本息支出占每月收入的比例，也常稱月負債收支比，用來看收入有多少已被借款綁住。機動利率上升時，比例會跟著提高。",
+      "category": "basics",
+      "articles": [
+        "bank-credit-underwriting",
+        "household-cashflow",
+        "interest-rate-risk",
+        "stress-test"
+      ],
+      "see": [
+        "負債比",
+        "機動利率",
+        "壓力測試"
+      ],
+      "aliases": [
+        "月負債收支比"
+      ]
+    },
+    {
+      "term": "負債比",
+      "slug": "debt-to-asset-ratio",
+      "en": "Debt-to-asset ratio",
+      "definition": "總負債除以總資產的比率，衡量資產中有多少是借來的。房價下跌時負債不變、資產縮水，負債比會上升。",
+      "category": "basics",
+      "articles": [
+        "personal-balance-sheet"
+      ],
+      "see": [
+        "資產負債表",
+        "槓桿",
+        "負債支出比"
+      ]
+    },
+    {
+      "term": "財務槓桿",
+      "slug": "financial-leverage",
+      "en": "Financial leverage",
+      "definition": "用借來的錢控制比自有資金更大的資產。槓桿會同時放大報酬與虧損，而且借款要付利息。",
+      "category": "basics",
+      "articles": [
+        "financial-leverage"
+      ],
+      "see": [
+        "槓桿倍數",
+        "槓桿",
+        "自有資金報酬率"
+      ]
+    },
+    {
+      "term": "資產負債表",
+      "slug": "balance-sheet",
+      "en": "Balance sheet",
+      "definition": "某一時點的財務快照，列出擁有的資產與欠下的負債，兩者相減即為淨值。資產以市價重新評價，負債列剩餘本金。",
+      "category": "basics",
+      "articles": [
+        "personal-balance-sheet"
+      ],
+      "see": [
+        "淨值",
+        "負債比",
+        "市價重評價"
+      ]
+    },
+    {
+      "term": "開辦費",
+      "slug": "origination-fee",
+      "en": "Origination fee",
+      "definition": "金融機構為辦理放款收取的必要費用，須計入總費用年百分率。貸款金額越小、期數越短，開辦費對年百分率的影響越明顯。",
+      "category": "basics",
+      "articles": [
+        "auto-loan",
+        "total-cost-of-borrowing"
+      ],
+      "see": [
+        "總費用年百分率"
+      ]
+    },
+    {
+      "term": "各類所得資料清單",
+      "slug": "income-data-list",
+      "en": "Income data list",
+      "definition": "財政部彙整的個人全年各類所得資料，可至財政部稅務入口網線上申請或臨櫃申請，常作為貸款收入證明。",
+      "category": "tech",
+      "articles": [
+        "tech-income-recognition"
+      ],
+      "see": [
+        "扣繳憑單"
+      ]
+    },
+    {
+      "term": "員工持股信託",
+      "slug": "employee-stock-ownership-trust",
+      "en": "Employee stock ownership trust",
+      "definition": "員工每月提存薪資、加上公司獎勵金交付信託，由受託銀行依持股會指示買進服務公司股票。員工持有信託受益權，通常依契約才能領回。",
+      "category": "tech",
+      "articles": [
+        "employee-stock-proof"
+      ],
+      "see": [
+        "員工福利儲蓄信託",
+        "財力證明"
+      ]
+    },
+    {
+      "term": "員工福利儲蓄信託",
+      "slug": "employee-welfare-savings-trust",
+      "en": "Employee welfare savings trust",
+      "definition": "員工福利信託的一類，簡稱福儲信託，信託財產可投資存款、國內外基金等。信託財產登記在受託人名下，通常無法另外拿去質押。",
+      "category": "tech",
+      "articles": [
+        "employee-stock-proof"
+      ],
+      "see": [
+        "員工持股信託"
+      ]
+    },
+    {
+      "term": "員工酬勞",
+      "slug": "employee-compensation",
+      "en": "Employee compensation (profit sharing)",
+      "definition": "公司依獲利分派給員工的酬勞，俗稱分紅，可能以現金或股票發給。以股票發放者，於交付股票日按時價計算薪資所得。",
+      "category": "tech",
+      "articles": [
+        "tech-income-recognition"
+      ],
+      "see": [
+        "時價",
+        "績效獎金"
+      ]
+    },
+    {
+      "term": "庫藏股",
+      "slug": "treasury-stock",
+      "en": "Treasury stock",
+      "definition": "公司從市場買回的自家股票。依證券交易法，為轉讓給員工而買回者，應於買回之日起五年內轉讓。",
+      "category": "tech",
+      "articles": [
+        "employee-stock-proof"
+      ],
+      "see": [
+        "限制員工權利新股"
+      ]
+    },
+    {
+      "term": "扣繳憑單",
+      "slug": "withholding-statement",
+      "en": "Withholding statement",
+      "definition": "給付單位開立的各類所得扣繳暨免扣繳憑單，記載全年給付金額與扣繳稅額，可向公司索取，是常見的收入證明。",
+      "category": "tech",
+      "articles": [
+        "tech-income-recognition"
+      ],
+      "see": [
+        "各類所得資料清單",
+        "平均月收入"
+      ]
+    },
+    {
+      "term": "既得條件",
+      "slug": "vesting-conditions",
+      "en": "Vesting conditions",
+      "definition": "員工取得限制型股票等權益前必須達成的條件，例如服務年資或績效目標。條件未達成前，股份權利受到限制。",
+      "category": "tech",
+      "articles": [
+        "employee-stock-proof"
+      ],
+      "see": [
+        "限制員工權利新股"
+      ]
+    },
+    {
+      "term": "時價",
+      "slug": "market-price",
+      "en": "Market price",
+      "definition": "計算以股票給付之所得時採用的價格。以股票發放員工酬勞者，上市櫃股票的時價為交付股票日的收盤價。",
+      "category": "tech",
+      "articles": [
+        "tech-income-recognition"
+      ],
+      "see": [
+        "員工酬勞"
+      ]
+    },
+    {
+      "term": "績效獎金",
+      "slug": "performance-bonus",
+      "en": "Performance bonus",
+      "definition": "依部門或個人績效於季度或年度發放的獎金，屬於薪資所得。金額變動較大，銀行認列收入時通常會較保守。",
+      "category": "tech",
+      "articles": [
+        "tech-income-recognition"
+      ],
+      "see": [
+        "員工酬勞",
+        "平均月收入"
+      ]
+    },
+    {
+      "term": "財力證明",
+      "slug": "proof-of-assets",
+      "en": "Proof of assets",
+      "definition": "銀行審核貸款或信用卡時，用來判斷申請人可動用資產的佐證文件，例如存款、集保存摺、不動產權狀，是否採認依各銀行規定。",
+      "category": "tech",
+      "articles": [
+        "employee-stock-proof"
+      ],
+      "see": [
+        "徵信",
+        "扣繳憑單"
+      ]
+    },
+    {
+      "term": "限制員工權利新股",
+      "slug": "restricted-stock-awards",
+      "en": "Restricted stock awards",
+      "definition": "公司發給員工、附有服務或績效等既得條件的新股，俗稱限制型股票，在既得條件達成前股份權利受有限制。",
+      "category": "tech",
+      "articles": [
+        "employee-stock-proof"
+      ],
+      "see": [
+        "既得條件",
+        "庫藏股"
+      ]
+    },
+    {
+      "term": "165反詐騙諮詢專線",
+      "slug": "anti-fraud-hotline-165",
+      "en": "165 anti-fraud hotline",
+      "definition": "內政部警政署設立的反詐騙諮詢專線。遇到可疑的投資或貸款訊息，可先撥打 165 或上 165 全民防騙網查證。",
+      "category": "risk",
+      "articles": [
+        "fraud-detection"
+      ],
+      "see": [
+        "假投資詐騙",
+        "假貸款詐騙"
+      ]
+    },
+    {
+      "term": "交割週期",
+      "slug": "settlement-cycle",
+      "en": "Settlement cycle",
+      "definition": "成交後完成款券交付所需的時間。臺灣集中市場股票的交割週期為成交日後第二個營業日（T+2），賣出後資金不是當天入帳。",
+      "category": "risk",
+      "articles": [
+        "liquidity-risk"
+      ],
+      "see": [
+        "變現"
+      ]
+    },
+    {
+      "term": "人頭帳戶",
+      "slug": "nominee-account",
+      "en": "Nominee account",
+      "definition": "被詐騙集團用來收受被害人款項的他人帳戶。交出存摺、提款卡或網銀帳密，持有人可能面臨法律責任，帳戶也可能被列為警示帳戶。",
+      "category": "risk",
+      "articles": [
+        "fraud-detection"
+      ],
+      "see": [
+        "假貸款詐騙"
+      ]
+    },
+    {
+      "term": "代辦貸款",
+      "slug": "loan-broker",
+      "en": "Loan broker",
+      "definition": "自稱可協助辦貸款或債務協商的業者。金管會提醒，代辦可能收取高額費用並衍生詐騙或個資濫用，貸款應直接向金融機構洽詢。",
+      "category": "risk",
+      "articles": [
+        "fraud-detection"
+      ],
+      "see": [
+        "假貸款詐騙",
+        "債務協商"
+      ]
+    },
+    {
+      "term": "保證人",
+      "slug": "guarantor",
+      "en": "Guarantor",
+      "definition": "與債權人約定，主債務人不履行債務時代負履行責任的人。保證資料會隨主債務人一併揭露在信用報告中。",
+      "category": "risk",
+      "articles": [
+        "credit-risk"
+      ],
+      "see": [
+        "連帶保證",
+        "先訴抗辯權"
+      ]
+    },
+    {
+      "term": "信用風險",
+      "slug": "credit-risk",
+      "en": "Credit risk",
+      "definition": "借款人不還錢的風險。對個人而言，包括自己遲繳造成信用紀錄瑕疵，以及擔任保證人時替他人承擔還款責任。",
+      "category": "risk",
+      "articles": [
+        "credit-risk"
+      ],
+      "see": [
+        "保證人",
+        "信用評分"
+      ]
+    },
+    {
+      "term": "假投資詐騙",
+      "slug": "fake-investment-scam",
+      "en": "Investment scam",
+      "definition": "假借股票、虛擬資產等投資名義騙取資金的詐騙，常見路徑是名人廣告、LINE 群組、小額獲利誘使加碼，最後拒絕出金。",
+      "category": "risk",
+      "articles": [
+        "fraud-detection"
+      ],
+      "see": [
+        "165反詐騙諮詢專線",
+        "人頭帳戶"
+      ]
+    },
+    {
+      "term": "假貸款詐騙",
+      "slug": "fake-loan-scam",
+      "en": "Loan scam",
+      "definition": "以「免審核、低利率、快速撥款」吸引有資金需求者，再要求先付手續費、保證金，或騙取存摺、提款卡與網銀帳密的詐騙。",
+      "category": "risk",
+      "articles": [
+        "fraud-detection"
+      ],
+      "see": [
+        "代辦貸款",
+        "人頭帳戶"
+      ]
+    },
+    {
+      "term": "先訴抗辯權",
+      "slug": "right-of-prior-action",
+      "en": "Right of prior action",
+      "definition": "一般保證人在債權人未就主債務人財產強制執行而無效果前，原則上可拒絕清償的權利。連帶保證人或已拋棄此權利者不得主張。",
+      "category": "risk",
+      "articles": [
+        "credit-risk"
+      ],
+      "see": [
+        "保證人",
+        "連帶保證"
+      ]
+    },
+    {
+      "term": "利率風險",
+      "slug": "interest-rate-risk",
+      "en": "Interest rate risk",
+      "definition": "利率變動造成財務結果不如預期的風險。對房貸家庭而言，利率上升使月付金增加；對債券持有人而言，利率上升使價格下跌。",
+      "category": "risk",
+      "articles": [
+        "interest-rate-risk"
+      ],
+      "see": [
+        "機動利率",
+        "存續期間",
+        "壓力測試"
+      ]
+    },
+    {
+      "term": "壓力測試",
+      "slug": "stress-test",
+      "en": "Stress test",
+      "definition": "假設「不利但可能發生」的情境，計算對財務狀況的衝擊，檢查能否撐過去。它不是預測，而是用來決定預備金與負債規模。",
+      "category": "risk",
+      "articles": [
+        "stress-test"
+      ],
+      "see": [
+        "情境分析",
+        "緊急預備金",
+        "負債支出比"
+      ]
+    },
+    {
+      "term": "存款保險",
+      "slug": "deposit-insurance",
+      "en": "Deposit insurance",
+      "definition": "要保機構經主管機關勒令停業時，由中央存款保險公司在最高保額內保障存款本金及利息的制度。存款遭詐騙或盜領不在賠付範圍。",
+      "category": "risk",
+      "articles": [
+        "liquidity-risk"
+      ],
+      "see": [
+        "流動性風險"
+      ]
+    },
+    {
+      "term": "循環信用",
+      "slug": "revolving-credit",
+      "en": "Revolving credit",
+      "definition": "信用卡帳款未全額繳清時，剩餘款項延後清償並計收循環信用利息。只繳部分金額，利息會持續累積，總成本可能遠高於預期。",
+      "category": "risk",
+      "articles": [
+        "credit-risk"
+      ],
+      "see": [
+        "額度使用率",
+        "複利"
+      ]
+    },
+    {
+      "term": "情境分析",
+      "slug": "scenario-analysis",
+      "en": "Scenario analysis",
+      "definition": "設定收入中斷、利率上升、資產下跌等情境並逐一計算影響，最後測試多個情境同時發生。幅度選擇原則是「不利但合理」。",
+      "category": "risk",
+      "articles": [
+        "stress-test"
+      ],
+      "see": [
+        "壓力測試"
+      ]
+    },
+    {
+      "term": "折價出售",
+      "slug": "fire-sale",
+      "en": "Fire sale",
+      "definition": "為了盡快取得現金，以明顯低於合理價值的價格賣出資產。急售房屋、冷門股票常需折價，是流動性風險的具體代價。",
+      "category": "risk",
+      "articles": [
+        "liquidity-risk"
+      ],
+      "see": [
+        "流動性風險",
+        "變現"
+      ]
+    },
+    {
+      "term": "擔保維持率",
+      "slug": "maintenance-ratio",
+      "en": "Collateral maintenance ratio",
+      "definition": "擔保品市值除以借款金額的比率，衡量擔保是否足夠。擔保品價格下跌使維持率跌破約定門檻時，須補繳，否則擔保品可能被處分。",
+      "category": "risk",
+      "articles": [
+        "financial-leverage",
+        "fund-pledge",
+        "margin-call-risk",
+        "stock-pledge"
+      ],
+      "see": [
+        "整戶擔保維持率",
+        "追繳",
+        "處分擔保品"
+      ]
+    },
+    {
+      "term": "整戶擔保維持率",
+      "slug": "account-maintenance-ratio",
+      "en": "Account-level maintenance ratio",
+      "definition": "以同一客戶帳戶內全部擔保品合併計算的擔保維持率，證券商每個營業日計算一次。是否追繳看整戶，不是看單一個股。",
+      "category": "risk",
+      "articles": [
+        "margin-call-risk",
+        "stock-pledge"
+      ],
+      "see": [
+        "擔保維持率",
+        "追繳"
+      ]
+    },
+    {
+      "term": "期限錯配",
+      "slug": "maturity-mismatch",
+      "en": "Maturity mismatch",
+      "definition": "用短期借款支應長期資產或需求，借款到期時可能被迫再借或賣出資產的風險，例如以信用卡循環或短期質借支應長期支出。",
+      "category": "risk",
+      "articles": [
+        "liquidity-risk"
+      ],
+      "see": [
+        "流動性風險",
+        "循環信用"
+      ]
+    },
+    {
+      "term": "機動利率",
+      "slug": "variable-rate",
+      "en": "Variable rate",
+      "definition": "隨指標利率調整的貸款利率，貸款利率＝指標利率＋加碼，依此計息也稱機動計息。指標利率上升時，月付金會跟著增加。",
+      "category": "risk",
+      "articles": [
+        "interest-rate-risk",
+        "stress-test",
+        "youth-startup-loan"
+      ],
+      "see": [
+        "指標利率",
+        "加碼",
+        "利率風險"
+      ],
+      "aliases": [
+        "機動計息"
+      ]
+    },
+    {
+      "term": "流動性風險",
+      "slug": "liquidity-risk",
+      "en": "Liquidity risk",
+      "definition": "需要現金時，資產無法及時變現或只能明顯折價賣出的風險，也包括收入與支出時間不對齊造成的資金缺口。",
+      "category": "risk",
+      "articles": [
+        "liquidity-risk"
+      ],
+      "see": [
+        "變現",
+        "折價出售",
+        "期限錯配"
+      ]
+    },
+    {
+      "term": "處分擔保品",
+      "slug": "collateral-liquidation",
+      "en": "Collateral liquidation",
+      "definition": "借款人未在期限內補足擔保差額時，貸方依約賣出擔保品以清償借款，俗稱「斷頭」。即使事後價格回升，虧損已經實現。",
+      "category": "risk",
+      "articles": [
+        "margin-call-risk",
+        "stock-pledge"
+      ],
+      "see": [
+        "追繳",
+        "擔保維持率",
+        "股票質押"
+      ],
+      "aliases": [
+        "斷頭"
+      ]
+    },
+    {
+      "term": "補繳",
+      "slug": "top-up-payment",
+      "en": "Top-up payment",
+      "definition": "收到追繳通知後，借款人以現金或增提擔保品補足差額，使擔保維持率回到約定水準。",
+      "category": "risk",
+      "articles": [
+        "margin-call-risk"
+      ],
+      "see": [
+        "追繳",
+        "擔保維持率"
+      ]
+    },
+    {
+      "term": "變現",
+      "slug": "liquidation",
+      "en": "Liquidation",
+      "definition": "把資產轉換成現金。衡量變現能力看三件事：多快能拿到現金、要折損多少、金額能不能一次到位。",
+      "category": "risk",
+      "articles": [
+        "liquidity-risk"
+      ],
+      "see": [
+        "流動性風險",
+        "折價出售"
+      ]
+    },
+    {
+      "term": "質押",
+      "slug": "pledge",
+      "en": "Pledge",
+      "definition": "把動產或股票、債券等權利提供作為債務擔保。以有價證券質押借款時，擔保品價格下跌可能引發追繳。",
+      "category": "risk",
+      "articles": [
+        "margin-call-risk"
+      ],
+      "see": [
+        "股票質押",
+        "債券質押",
+        "基金質押",
+        "擔保維持率"
+      ]
+    },
+    {
+      "term": "追繳",
+      "slug": "margin-call",
+      "en": "Margin call",
+      "definition": "擔保維持率低於約定門檻時，貸方通知借款人在期限內補足差額。未依期限補足，擔保品可能被處分。",
+      "category": "risk",
+      "articles": [
+        "financial-leverage",
+        "margin-call-risk",
+        "stock-pledge"
+      ],
+      "see": [
+        "補繳",
+        "擔保維持率",
+        "處分擔保品"
+      ]
+    },
+    {
+      "term": "連帶保證",
+      "slug": "joint-guarantee",
+      "en": "Joint and several guarantee",
+      "definition": "保證人與主債務人負連帶清償責任的保證方式。連帶保證人沒有先訴抗辯權，債權人可直接向其請求全部清償。",
+      "category": "risk",
+      "articles": [
+        "credit-risk"
+      ],
+      "see": [
+        "保證人",
+        "先訴抗辯權"
+      ]
+    }
+  ]
+}

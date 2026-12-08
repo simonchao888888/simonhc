@@ -1,0 +1,18 @@
+---
+import Base from '../../layouts/Base.astro';
+import Subscribe from '../../components/Subscribe.astro';
+import { issues } from '../../lib/data';
+---
+<Base title="訂閱 Simon 金融早報" description="Simon 金融早報：每天台灣時間 07:30，3–5 分鐘讀完全球與台灣金融政策、核心數據與一則融資知識。免費、雙重確認、一鍵退訂。" crumbs={[['電子報訂閱']]} kicker="SIMON FINANCE DAILY" lead="每天台灣時間 07:30 寄出。只收錄已查證的官方資訊；沒有重大新聞的日子，就改成一則扎實的融資知識，不會為了每天寄而湊內容。">
+  <div class="wrap section" style="display:grid;grid-template-columns:1fr 1fr;gap:30px" id="nlgrid">
+    <div>
+      <h2 style="margin-top:0">每期固定內容</h2>
+      <ol><li>全球金融政策</li><li>台灣金融政策</li><li>每日融資知識</li><li>核心金融數據</li><li>今日金融事件行事曆</li><li>Simon 金融知識筆記</li></ol>
+      <h2>我們的承諾</h2>
+      <ul><li>只需要 Email；送出後須點確認信才會開始寄送（雙重確認）。</li><li>每封信都有一鍵取消訂閱與偏好設定。</li><li>不推薦個股、不銷售金融商品、不做貸款媒合。</li><li>你的 Email 只用來寄送本電子報，不會轉作其他商業用途，也不會提供給 AI 模型。</li></ul>
+      <p><a href="/newsletter/archive/">看過去的電子報 →</a>　{issues[0] && <a href={`/newsletter/${issues[0].date}/`}>最新一期（第 {issues[0].number} 期）→</a>}</p>
+    </div>
+    <Subscribe source="newsletter-page" />
+  </div>
+  <style>@media (max-width: 800px) { #nlgrid { grid-template-columns: 1fr !important; } }</style>
+</Base>

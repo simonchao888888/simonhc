@@ -14,7 +14,8 @@ ADVICE = re.compile(r"建議(買進|賣出|加碼|減碼|布局|進場)|目標�
 POLICY = re.compile(r"利率|重貼現|升息|降息|信用管制|選擇性信用|貸款成數|法規|辦法|修正|草案|預告|federal funds|target range|FOMC|monetary policy|rule|regulation|capital requirement", re.I)
 FIN = re.compile(r"利率|房貸|貸款|授信|信用|融資|聯徵|放款|存款|資金|rate|loan|credit|mortgage|lending|liquidity|bank", re.I)
 TW_RE = re.compile(r"[一-鿿]")
-LIST_SRC = {"cbc_press": "cbc", "fsc_news": "fsc"}
+# 只收新聞稿連結（排除網站宣告、導覽等）
+LIST_PATTERN = {"cbc_list_html": r"/tw/cp-302-\d+-", "fsc_list_html": r"mcustomize=news_view\.jsp.*dataserno="}
 
 
 def collect() -> list[dict]:
@@ -24,7 +25,7 @@ def collect() -> list[dict]:
             continue
         try:
             raw = fetch(s["endpoint"], accept="application/rss+xml, application/xml, text/html")
-            items = parsers.rss(raw) if s["parser"] == "rss" else parsers.list_html(raw, s["endpoint"], must=r"(cp-|home\.jsp\?id=96&parentpath=0,2&mcustomize=news_view|dataserno=)")
+            items = parsers.rss(raw) if s["parser"] == "rss" else parsers.list_html(raw, s["endpoint"], must=LIST_PATTERN[s["parser"]])
             record(s["source_id"], True, items=len(items))
         except (FetchError, ValueError) as e:
             record(s["source_id"], False, str(e))

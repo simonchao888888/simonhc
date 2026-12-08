@@ -82,6 +82,7 @@ def _check_host(url: str) -> None:
 
 def fetch(url: str, *, timeout: int = 30, retries: int = 3, accept: str = "*/*", use_cache: bool = True, data: bytes | None = None, headers: dict | None = None) -> bytes:
     """GET/POST，含逾時、指數退避重試、ETag 快取。失敗丟出 FetchError。"""
+    url = urllib.parse.quote(url, safe=":/?&=%#,;+@~!$'()*[]")  # 中文路徑（例如央行 OpenData）轉成百分比編碼
     _check_host(url)
     CACHE.mkdir(parents=True, exist_ok=True)
     key = CACHE / sha(url)[:32]
