@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-08T23:23:42+08:00",
+ "generated_at": "2026-12-08T23:30:28+08:00",
  "count": 105,
  "assets": [
   {
@@ -65,6 +65,7 @@
    ],
    "jpeg_width": 960,
    "storage_path": "/media/hero/hero-taipei-twilight-d0a79421",
+   "plan": "1920x1280:480,960,1600,1920:2",
    "content_hash": "fc73a960cc6a333f501336ca3b7eb542423d604433b421a43beae9981d15b681",
    "dhash": "fff7f734544a4b01",
    "original_size": [
@@ -115,26 +116,30 @@
     91.5,
     100.0
    ],
-   "width": 1600,
-   "height": 1067,
-   "file_size": 653505,
+   "width": 1920,
+   "height": 1280,
+   "file_size": 1052196,
    "files": {
-    "hero-taipei-night-0c462071-480.avif": 14079,
-    "hero-taipei-night-0c462071-480.webp": 22002,
-    "hero-taipei-night-0c462071-960.avif": 53067,
-    "hero-taipei-night-0c462071-960.webp": 87184,
-    "hero-taipei-night-0c462071-1600.avif": 134478,
-    "hero-taipei-night-0c462071-1600.webp": 221330,
-    "hero-taipei-night-0c462071-960.jpg": 121365
+    "hero-taipei-night-bfd52a9e-480.avif": 13806,
+    "hero-taipei-night-bfd52a9e-480.webp": 21446,
+    "hero-taipei-night-bfd52a9e-960.avif": 48310,
+    "hero-taipei-night-bfd52a9e-960.webp": 80804,
+    "hero-taipei-night-bfd52a9e-1600.avif": 122243,
+    "hero-taipei-night-bfd52a9e-1600.webp": 203712,
+    "hero-taipei-night-bfd52a9e-1920.avif": 168159,
+    "hero-taipei-night-bfd52a9e-1920.webp": 280918,
+    "hero-taipei-night-bfd52a9e-960.jpg": 112798
    },
    "widths": [
     480,
     960,
-    1600
+    1600,
+    1920
    ],
    "jpeg_width": 960,
-   "storage_path": "/media/hero/hero-taipei-night-0c462071",
-   "content_hash": "13cde938a06104c8a6a866049787e4332cb06ab5277692fe12239a0928985842",
+   "storage_path": "/media/hero/hero-taipei-night-bfd52a9e",
+   "plan": "3264x2176:480,960,1600,1920:2",
+   "content_hash": "e7391d13641ca046aef60df95495d982ed0519192f77d258c637706841367129",
    "dhash": "0f0f0f0d6b9b8f64",
    "original_size": [
     5200,
@@ -206,6 +211,7 @@
    ],
    "jpeg_width": 960,
    "storage_path": "/media/hero/hero-taipei101-sunset-65423f79",
+   "plan": "1920x1280:480,960,1600,1920:2",
    "content_hash": "2f791f82109a74c166eff2cee94a3d8e1b036e57158d651db17823de0b204b9c",
    "dhash": "fff77396a7373196",
    "original_size": [
@@ -277,6 +283,7 @@
    ],
    "jpeg_width": 960,
    "storage_path": "/media/realestate/re-zhubei-weir-25e33d73",
+   "plan": "1690x1127:480,960,1600:2",
    "content_hash": "967fcd822e1ae41c3824930c6ab3297bb98161563d414142b2fe7327c9c4c75d",
    "dhash": "01427b3067472b29",
    "original_size": [
@@ -345,6 +352,7 @@
    ],
    "jpeg_width": 960,
    "storage_path": "/media/realestate/re-zhubei-skyline-d4f2e51a",
+   "plan": "1910x1273:480,960,1600:2",
    "content_hash": "cd578a0b8d57b958fab3f2f9c599c9b274251a35e3788002cdf6640e6b4ef6e0",
    "dhash": "05050925258f1f17",
    "original_size": [
@@ -396,15 +404,15 @@
    ],
    "width": 1600,
    "height": 1067,
-   "file_size": 979740,
+   "file_size": 979924,
    "files": {
-    "re-shilin-apartments-6a261ea4-480.avif": 22660,
-    "re-shilin-apartments-6a261ea4-480.webp": 38500,
-    "re-shilin-apartments-6a261ea4-960.avif": 76233,
-    "re-shilin-apartments-6a261ea4-960.webp": 137740,
-    "re-shilin-apartments-6a261ea4-1600.avif": 193832,
-    "re-shilin-apartments-6a261ea4-1600.webp": 329536,
-    "re-shilin-apartments-6a261ea4-960.jpg": 181239
+    "re-shilin-apartments-f4acb88d-480.avif": 22736,
+    "re-shilin-apartments-f4acb88d-480.webp": 38694,
+    "re-shilin-apartments-f4acb88d-960.avif": 76093,
+    "re-shilin-apartments-f4acb88d-960.webp": 137410,
+    "re-shilin-apartments-f4acb88d-1600.avif": 193663,
+    "re-shilin-apartments-f4acb88d-1600.webp": 330104,
+    "re-shilin-apartments-f4acb88d-960.jpg": 181224
    },
    "widths": [
     480,
@@ -412,8 +420,9 @@
     1600
    ],
    "jpeg_width": 960,
-   "storage_path": "/media/realestate/re-shilin-apartments-6a261ea4",
-   "content_hash": "3aca2c83f51bc4abf5852d109853c9a1c58197eee418abff1308b9b801a99822",
+   "storage_path": "/media/realestate/re-shilin-apartments-f4acb88d",
+   "plan": "1920x1280:480,960,1600:2",
+   "content_hash": "c40140f4844ee99213a5048766e387d9c7d3ffb1ffaf58eddecc31280cd03211",
    "dhash": "3b3bdbc3e1ed21a7",
    "original_size": [
     8192,
@@ -481,6 +490,7 @@
    ],
    "jpeg_width": 960,
    "storage_path": "/media/realestate/re-xindian-towers-46c29c26",
+   "plan": "1920x1280:480,960,1600:2",
    "content_hash": "f03a64074f2ebbdfce164fad638815478d29539ec9743611499a411314e5844f",
    "dhash": "018bcb595dd3cf9a",
    "original_size": [
@@ -549,6 +559,7 @@
    ],
    "jpeg_width": 960,
    "storage_path": "/media/realestate/re-taipei-dense-28f151d9",
+   "plan": "1914x1276:480,960,1600:2",
    "content_hash": "ca679211ddc778f19cb48ea8c545008d9061fe38adb2e77b61bf7dd466db5400",
    "dhash": "3337695c9832731b",
    "original_size": [
@@ -617,6 +628,7 @@
    ],
    "jpeg_width": 960,
    "storage_path": "/media/realestate/re-taipei-curved-46027205",
+   "plan": "1920x1280:480,960,1600:2",
    "content_hash": "2dde201bc44a28222edffbff06f98f1e5b28a868290687607e9b164773d3c10d",
    "dhash": "2be9f051332f0f6d",
    "original_size": [
@@ -685,6 +697,7 @@
    ],
    "jpeg_width": 960,
    "storage_path": "/media/realestate/re-daan-old-apartment-7ffc4a2a",
+   "plan": "1920x1280:480,960,1600:2",
    "content_hash": "c4570e646c89761ef6881333c023035886fe7a010919b2fd29aaeed13c566bc8",
    "dhash": "f2da9d999b919273",
    "original_size": [
@@ -753,6 +766,7 @@
    ],
    "jpeg_width": 960,
    "storage_path": "/media/realestate/re-hsinchu-tofu-night-cc4e42fc",
+   "plan": "1920x1280:480,960,1600:2",
    "content_hash": "2eab789535d91aa3d8cf4712cf78c72758e973660254f59d2984a24774d6b891",
    "dhash": "0716439f3e0b0b2b",
    "original_size": [
@@ -821,6 +835,7 @@
    ],
    "jpeg_width": 960,
    "storage_path": "/media/realestate/re-beitou-old-729875f5",
+   "plan": "1920x1280:480,960,1600:2",
    "content_hash": "e2309fc2ada710a0ed52efd461661b1973bf6bcf040ba63fd4ffba3b01f75a63",
    "dhash": "17ccecf4b0d4d9f2",
    "original_size": [
@@ -888,6 +903,7 @@
    ],
    "jpeg_width": 960,
    "storage_path": "/media/realestate/re-xinbeitou-b99d8c50",
+   "plan": "1920x1280:480,960,1600:2",
    "content_hash": "03c4b8a810c40be5ecdef563373e31f327812043426fa9060f537dd11d07a11e",
    "dhash": "b663e3ebeb694457",
    "original_size": [
@@ -956,6 +972,7 @@
    ],
    "jpeg_width": 960,
    "storage_path": "/media/realestate/re-facade-grid-77996e08",
+   "plan": "1920x1280:480,960,1600:2",
    "content_hash": "c4854bb51f13ce62ff5ed6f1efab98225192d5324d27a3f852772e2169da2360",
    "dhash": "f0ebe2f2626a7a72",
    "original_size": [
@@ -1024,6 +1041,7 @@
    ],
    "jpeg_width": 960,
    "storage_path": "/media/realestate/re-taipei-lane-3a3fa721",
+   "plan": "1914x1276:480,960,1600:2",
    "content_hash": "2454c1ae71b5d2e36cd7149cff4ee4a91e504744e002ceec1b62af913b458aed",
    "dhash": "8a08191b1f1e0e4f",
    "original_size": [
@@ -1092,6 +1110,7 @@
    ],
    "jpeg_width": 960,
    "storage_path": "/media/realestate/re-tamsui-river-8a3637d5",
+   "plan": "1920x1280:480,960,1600:2",
    "content_hash": "6c27301b99fda5c669d6811ca8def528a198b6b242b7ec0206c2f8b2d25b1d04",
    "dhash": "04d633310f090f0f",
    "original_size": [
@@ -1161,6 +1180,7 @@
    ],
    "jpeg_width": 960,
    "storage_path": "/media/realestate/re-gavel-keys-205784df",
+   "plan": "3999x2666:480,960,1600:2",
    "content_hash": "940a55d6fb81ee0f7d17b92e4a744e3be10a779c9c541c7d87588bef16dc89df",
    "dhash": "c364c48eedeece6c",
    "original_size": [
@@ -1229,6 +1249,7 @@
    ],
    "jpeg_width": 960,
    "storage_path": "/media/realestate/re-house-key-45aac37a",
+   "plan": "2288x1525:480,960,1600:2",
    "content_hash": "1dba86716374534339c5834409b71220b5e6d4350714679e48b7d1930e070b3b",
    "dhash": "122e58f39397976f",
    "original_size": [
@@ -1298,6 +1319,7 @@
    ],
    "jpeg_width": 960,
    "storage_path": "/media/realestate/re-construction-cranes-a5e4b1ff",
+   "plan": "1920x1280:480,960,1600:2",
    "content_hash": "7583a45c3c630e77bc21f3c57e2ce2bb0ca906b14615f21e28ccd29e313b19fb",
    "dhash": "3b1b0b376b686cd2",
    "original_size": [
@@ -1366,6 +1388,7 @@
    ],
    "jpeg_width": 960,
    "storage_path": "/media/realestate/re-construction-renai-b09e5b4e",
+   "plan": "1618x1079:480,960,1600:2",
    "content_hash": "cc4dd1eb000ae8ac57ed60c92025caae876b7880ec2190c70c6af764a7432092",
    "dhash": "3333f161e5e7670f",
    "original_size": [
@@ -1434,6 +1457,7 @@
    ],
    "jpeg_width": 960,
    "storage_path": "/media/realestate/re-old-walkup-03896ac0",
+   "plan": "1756x1171:480,960,1600:2",
    "content_hash": "c98618f942a1368dc5afd245ab2cc18d1272ce232b754dcd646c02782fd1ec49",
    "dhash": "66cc19d94b3a67ce",
    "original_size": [
@@ -1502,6 +1526,7 @@
    ],
    "jpeg_width": 960,
    "storage_path": "/media/bonds/bd-chargeurs-1000f-58fb7299",
+   "plan": "1899x1266:480,960,1600:2",
    "content_hash": "f37cd5c90427fbe8ca59efb208cd7771364c7807ea0fe3332d74c9964bc57480",
    "dhash": "497171c88955c4b2",
    "original_size": [
@@ -1569,6 +1594,7 @@
    ],
    "jpeg_width": 960,
    "storage_path": "/media/bonds/bd-swiss-transport-058c8b7b",
+   "plan": "1768x1179:480,960,1600:2",
    "content_hash": "4cc93f37441fc601e9e190541016d4d2ccf0b3425304b997f07d8ca01b50b893",
    "dhash": "aa9294b19496b6ca",
    "original_size": [
@@ -1613,29 +1639,33 @@
     50
    ],
    "crop": [
-    8.4,
+    8.5,
     0.0,
     91.6,
     100.0
    ],
-   "width": 960,
-   "height": 640,
-   "file_size": 255361,
+   "width": 1600,
+   "height": 1067,
+   "file_size": 394895,
    "files": {
-    "bd-us-savings-e-a98fb714-480.avif": 14200,
-    "bd-us-savings-e-a98fb714-480.webp": 22192,
-    "bd-us-savings-e-a98fb714-960.avif": 41588,
-    "bd-us-savings-e-a98fb714-960.webp": 64154,
-    "bd-us-savings-e-a98fb714-960.jpg": 113227
+    "bd-us-savings-e-20ed947e-480.avif": 13153,
+    "bd-us-savings-e-20ed947e-480.webp": 20320,
+    "bd-us-savings-e-20ed947e-960.avif": 36521,
+    "bd-us-savings-e-20ed947e-960.webp": 52530,
+    "bd-us-savings-e-20ed947e-1600.avif": 71371,
+    "bd-us-savings-e-20ed947e-1600.webp": 99002,
+    "bd-us-savings-e-20ed947e-960.jpg": 101998
    },
    "widths": [
     480,
-    960
+    960,
+    1600
    ],
    "jpeg_width": 960,
-   "storage_path": "/media/bonds/bd-us-savings-e-a98fb714",
-   "content_hash": "cecba9833516ca26467a6095cc5e596b93e435fd89fc2e14369d59be170a73d5",
-   "dhash": "0733212531311307",
+   "storage_path": "/media/bonds/bd-us-savings-e-20ed947e",
+   "plan": "2493x1662:480,960,1600:2",
+   "content_hash": "7daec719722ce294ef8876063d2839ec668394db602fe266aec3fdda9636ee4f",
+   "dhash": "073321253131110f",
    "original_size": [
     3000,
     1662
@@ -1701,6 +1731,7 @@
    ],
    "jpeg_width": 960,
    "storage_path": "/media/bonds/bd-gold-loan-coupons-86244ba0",
+   "plan": "1920x1280:480,960,1600:2",
    "content_hash": "69ddacb96ecd77ac421a6d5c83d45c0751c72690a5df6038f6c52ceeabeae6ba",
    "dhash": "aaacacacaca3a3aa",
    "original_size": [
@@ -1772,6 +1803,7 @@
    ],
    "jpeg_width": 960,
    "storage_path": "/media/bonds/bd-treasury-front-05a90058",
+   "plan": "1920x1280:480,960,1600:2",
    "content_hash": "fe9689d332f4d75ca09842257c98a335ad21fa5bd567bc71280bfc5c378bb7b1",
    "dhash": "366f7973db53070e",
    "original_size": [
@@ -1840,6 +1872,7 @@
    ],
    "jpeg_width": 960,
    "storage_path": "/media/bonds/bd-treasury-aerial-0d90ac5b",
+   "plan": "1920x1280:480,960,1600:2",
    "content_hash": "7802b7a9928c0d44de9a2dde2c0c94e83e8e6b5a8c2ab9eaf651ddb8ff3320e7",
    "dhash": "0040a63f216367c2",
    "original_size": [
@@ -1907,6 +1940,7 @@
    ],
    "jpeg_width": 960,
    "storage_path": "/media/bonds/bd-treasury-garden-07dddcca",
+   "plan": "1920x1280:480,960,1600:2",
    "content_hash": "42e58fa0f62dde296941f316a656562f2b4ab576de2fb46fed2bec4281e99a09",
    "dhash": "69cb9f9b3c381a96",
    "original_size": [
@@ -1977,6 +2011,7 @@
    ],
    "jpeg_width": 960,
    "storage_path": "/media/stocks/st-nyse-facade-3d12f0ae",
+   "plan": "1796x1197:480,960,1600:2",
    "content_hash": "18d677416ad6e4a8fd73741b79690f6b06f77854a28c8f8a6962abf65af28a82",
    "dhash": "bfd69967986a8a2a",
    "original_size": [
@@ -2046,6 +2081,7 @@
    ],
    "jpeg_width": 960,
    "storage_path": "/media/stocks/st-twse-display-0cba18f9",
+   "plan": "1827x1218:480,960,1600:2",
    "content_hash": "b41c3fabbcae0d9a1e11ab00cddbd3ced862822b6fa42e642b2d5feaeae099af",
    "dhash": "757f7b29e1613f3f",
    "original_size": [
@@ -2114,6 +2150,7 @@
    ],
    "jpeg_width": 960,
    "storage_path": "/media/stocks/st-wall-street-3826b753",
+   "plan": "1920x1280:480,960,1600:2",
    "content_hash": "b585d9f783d3e21b1809b5ef7574f63299b04a6cc4583a81e55e8da5bcf3b62b",
    "dhash": "2c3b4c8acac02c08",
    "original_size": [
@@ -2162,19 +2199,23 @@
     92.1,
     100.0
    ],
-   "width": 480,
-   "height": 320,
-   "file_size": 148556,
+   "width": 862,
+   "height": 575,
+   "file_size": 254337,
    "files": {
     "st-chart-screens-e8f46de7-480.avif": 18245,
     "st-chart-screens-e8f46de7-480.webp": 27976,
+    "st-chart-screens-e8f46de7-862.avif": 40703,
+    "st-chart-screens-e8f46de7-862.webp": 65078,
     "st-chart-screens-e8f46de7-862.jpg": 102335
    },
    "widths": [
-    480
+    480,
+    862
    ],
    "jpeg_width": 862,
    "storage_path": "/media/stocks/st-chart-screens-e8f46de7",
+   "plan": "862x575:480,960,1600:2",
    "content_hash": "a0b73de35fbc0b59db543c190e7db46d220cb74edbd96f50cf42ee82f2c9aa94",
    "dhash": "30303c301d1d1e1c",
    "original_size": [
@@ -2239,6 +2280,7 @@
    ],
    "jpeg_width": 960,
    "storage_path": "/media/stocks/st-chart-closeup-971c15b7",
+   "plan": "1024x683:480,960,1600:2",
    "content_hash": "7e6f7b3fbb4945208479820f4c5db3a183932aefc5495839aa34c28645fa631b",
    "dhash": "004081a9d1f161c9",
    "original_size": [
@@ -2303,6 +2345,7 @@
    ],
    "jpeg_width": 960,
    "storage_path": "/media/stocks/st-laptop-trading-d2c82d40",
+   "plan": "1024x683:480,960,1600:2",
    "content_hash": "9837f06683958d52ae3c10daebdda735825d22e1dda55547a5f3d7b0b31e9b52",
    "dhash": "c05434541c6188c0",
    "original_size": [
@@ -2368,6 +2411,7 @@
    ],
    "jpeg_width": 960,
    "storage_path": "/media/stocks/st-red-line-30cb9593",
+   "plan": "960x640:480,960,1600:2",
    "content_hash": "8a34d604045d50f671c88b3e6c311e221231fa9a4e440e7cfe5b7126a8052326",
    "dhash": "31c23a272d979c9c",
    "original_size": [
@@ -2423,13 +2467,13 @@
    "height": 1067,
    "file_size": 564234,
    "files": {
-    "bk-hydepark-lobby-9f93f7f8-480.avif": 13860,
-    "bk-hydepark-lobby-9f93f7f8-480.webp": 22102,
-    "bk-hydepark-lobby-9f93f7f8-960.avif": 46819,
-    "bk-hydepark-lobby-9f93f7f8-960.webp": 72284,
-    "bk-hydepark-lobby-9f93f7f8-1600.avif": 116850,
-    "bk-hydepark-lobby-9f93f7f8-1600.webp": 171446,
-    "bk-hydepark-lobby-9f93f7f8-960.jpg": 120873
+    "bk-hydepark-lobby-f97093ed-480.avif": 13860,
+    "bk-hydepark-lobby-f97093ed-480.webp": 22102,
+    "bk-hydepark-lobby-f97093ed-960.avif": 46819,
+    "bk-hydepark-lobby-f97093ed-960.webp": 72284,
+    "bk-hydepark-lobby-f97093ed-1600.avif": 116850,
+    "bk-hydepark-lobby-f97093ed-1600.webp": 171446,
+    "bk-hydepark-lobby-f97093ed-960.jpg": 120873
    },
    "widths": [
     480,
@@ -2437,8 +2481,9 @@
     1600
    ],
    "jpeg_width": 960,
-   "storage_path": "/media/banking/bk-hydepark-lobby-9f93f7f8",
-   "content_hash": "100a2c07d405aff76efffc4fbc3b52ab99f50de650c3c72a577982ada8f89826",
+   "storage_path": "/media/banking/bk-hydepark-lobby-f97093ed",
+   "plan": "1917x1278:480,960,1600:2",
+   "content_hash": "20f0381d92c0fe50f13b5daaf689867534f46d4b392c56b9c249dc009bb2659a",
    "dhash": "b9d909497d3cb6fb",
    "original_size": [
     4762,
@@ -2506,6 +2551,7 @@
    ],
    "jpeg_width": 960,
    "storage_path": "/media/banking/bk-vault-door-6cc0cdae",
+   "plan": "1920x1280:480,960,1600:2",
    "content_hash": "60a58d999a7ff1f3306b2b922e567cba587d9b42b3f9ac56119f269fd624f2d4",
    "dhash": "a6879797a65e0dae",
    "original_size": [
@@ -2573,6 +2619,7 @@
    ],
    "jpeg_width": 960,
    "storage_path": "/media/banking/bk-safe-boxes-c378e8a0",
+   "plan": "1920x1280:480,960,1600:2",
    "content_hash": "5a8e59036373733b7aac2ccdf618ae716da8479c01e2767d7d29fa1ff089838a",
    "dhash": "0e0e0e0e0e0f0707",
    "original_size": [
@@ -2640,6 +2687,7 @@
    ],
    "jpeg_width": 960,
    "storage_path": "/media/banking/bk-houston-national-096e0b88",
+   "plan": "1920x1280:480,960,1600:2",
    "content_hash": "1eef5bf08f73552bd613f0dce24f2641c6b616cc2aba7b23980db9b78b0e75bd",
    "dhash": "669695e4a667638a",
    "original_size": [
@@ -2708,6 +2756,7 @@
    ],
    "jpeg_width": 960,
    "storage_path": "/media/banking/bk-hall-sf-bw-d56554b0",
+   "plan": "1920x1280:480,960,1600:2",
    "content_hash": "8676ece0a6c0f5e2bbf3f1e59567fdedfe7b081bbbe26c6c05f202c423d36ee4",
    "dhash": "f031339395171f17",
    "original_size": [
@@ -2776,6 +2825,7 @@
    ],
    "jpeg_width": 960,
    "storage_path": "/media/banking/bk-hall-1929-0ed85545",
+   "plan": "1920x1280:480,960,1600:2",
    "content_hash": "549f68719475c76998f0df944893f53661f5c61abac3f973c1533f6a912baf80",
    "dhash": "070f4f5b5bbf271b",
    "original_size": [
@@ -2843,6 +2893,7 @@
    ],
    "jpeg_width": 960,
    "storage_path": "/media/banking/bk-column-capitals-3e4cf3c9",
+   "plan": "1906x1271:480,960,1600:2",
    "content_hash": "6f060f8794e332e421dbfa6b6517a5b3269c1fb9b18c9c860ef6c8577ed2f222",
    "dhash": "27141c344f035353",
    "original_size": [
@@ -2909,6 +2960,7 @@
    ],
    "jpeg_width": 960,
    "storage_path": "/media/banking/bk-calculator-bills-73424570",
+   "plan": "1024x683:480,960,1600:2",
    "content_hash": "a383d04e1939bfe442021a644297086c70bf1858836f8a664d8a8a2d321e14ab",
    "dhash": "0767272f2f237353",
    "original_size": [
@@ -2976,6 +3028,7 @@
    ],
    "jpeg_width": 960,
    "storage_path": "/media/banking/bk-bronze-clock-d042bad1",
+   "plan": "1920x1280:480,960,1600:2",
    "content_hash": "edf1395e7b12cf00e4ae4e4060b5970afa545c2387cc6f02fe369e1ef63ac49f",
    "dhash": "8c9e0e4c94a4acbc",
    "original_size": [
@@ -3045,6 +3098,7 @@
    ],
    "jpeg_width": 960,
    "storage_path": "/media/insurance/in-umbrellas-viborg-12f8d6e9",
+   "plan": "1920x1280:480,960,1600:2",
    "content_hash": "de9e677462c6514c829a736fe5ab00ad64338f212e67543f3a026cc23ea7bb41",
    "dhash": "968e4662c15a5e69",
    "original_size": [
@@ -3112,6 +3166,7 @@
    ],
    "jpeg_width": 960,
    "storage_path": "/media/insurance/in-clear-umbrella-94d60f6b",
+   "plan": "1920x1280:480,960,1600:2",
    "content_hash": "8a9ec410798a6c5c7f8d44e31547cda0b1abd42e7eaa5a43fc041a292757e322",
    "dhash": "89b9f9dcb4f4b8aa",
    "original_size": [
@@ -3157,27 +3212,31 @@
    "crop": [
     15.4,
     0.0,
-    84.6,
+    84.7,
     100.0
    ],
-   "width": 960,
-   "height": 640,
-   "file_size": 364855,
+   "width": 1600,
+   "height": 1067,
+   "file_size": 588731,
    "files": {
-    "in-blue-umbrella-4db255c7-480.avif": 19209,
-    "in-blue-umbrella-4db255c7-480.webp": 31896,
-    "in-blue-umbrella-4db255c7-960.avif": 64240,
-    "in-blue-umbrella-4db255c7-960.webp": 102830,
-    "in-blue-umbrella-4db255c7-960.jpg": 146680
+    "in-blue-umbrella-c622c2ab-480.avif": 17794,
+    "in-blue-umbrella-c622c2ab-480.webp": 28702,
+    "in-blue-umbrella-c622c2ab-960.avif": 54065,
+    "in-blue-umbrella-c622c2ab-960.webp": 83258,
+    "in-blue-umbrella-c622c2ab-1600.avif": 113713,
+    "in-blue-umbrella-c622c2ab-1600.webp": 163052,
+    "in-blue-umbrella-c622c2ab-960.jpg": 128147
    },
    "widths": [
     480,
-    960
+    960,
+    1600
    ],
    "jpeg_width": 960,
-   "storage_path": "/media/insurance/in-blue-umbrella-4db255c7",
-   "content_hash": "e11f754c6fb653a6c70b867d500707f952e1eb28a2ae3e8f47345b05fb088cfb",
-   "dhash": "0000000080244000",
+   "storage_path": "/media/insurance/in-blue-umbrella-c622c2ab",
+   "plan": "2661x1774:480,960,1600:2",
+   "content_hash": "13513ee1f93a22dec42cf0138c3c48039a3ec77643d13024ef0745e350a02859",
+   "dhash": "0000000000244000",
    "original_size": [
     4000,
     1848
@@ -3242,6 +3301,7 @@
    ],
    "jpeg_width": 960,
    "storage_path": "/media/insurance/in-floating-umbrellas-d30b8155",
+   "plan": "1918x1279:480,960,1600:2",
    "content_hash": "a9a1c38ccfada755f35cb5cf2b303edee2b48b2ed38b5a943638f213546cbc8d",
    "dhash": "170f0f6f6f0f0f1f",
    "original_size": [
@@ -3287,26 +3347,30 @@
    "crop": [
     0.0,
     0.0,
-    75.0,
+    74.9,
     100.0
    ],
-   "width": 960,
-   "height": 640,
-   "file_size": 266714,
+   "width": 1600,
+   "height": 1067,
+   "file_size": 464874,
    "files": {
-    "in-bridge-rain-2b0a7614-480.avif": 13890,
-    "in-bridge-rain-2b0a7614-480.webp": 21094,
-    "in-bridge-rain-2b0a7614-960.avif": 45151,
-    "in-bridge-rain-2b0a7614-960.webp": 71832,
-    "in-bridge-rain-2b0a7614-960.jpg": 114747
+    "in-bridge-rain-97a90a5e-480.avif": 13241,
+    "in-bridge-rain-97a90a5e-480.webp": 19668,
+    "in-bridge-rain-97a90a5e-960.avif": 39770,
+    "in-bridge-rain-97a90a5e-960.webp": 61298,
+    "in-bridge-rain-97a90a5e-1600.avif": 92291,
+    "in-bridge-rain-97a90a5e-1600.webp": 134600,
+    "in-bridge-rain-97a90a5e-960.jpg": 104006
    },
    "widths": [
     480,
-    960
+    960,
+    1600
    ],
    "jpeg_width": 960,
-   "storage_path": "/media/insurance/in-bridge-rain-2b0a7614",
-   "content_hash": "fd529f27b1f505743ad9a75c94bc29b2972fa1c82367af507ad761f9c15a378e",
+   "storage_path": "/media/insurance/in-bridge-rain-97a90a5e",
+   "plan": "2878x1919:480,960,1600:2",
+   "content_hash": "fbaa5899dae232c6a83b01b3fabc88353e8994cc6948f1eccb2f99f2d3f696fe",
    "dhash": "1f4f4f4d4f4f0f47",
    "original_size": [
     4566,
@@ -3374,6 +3438,7 @@
    ],
    "jpeg_width": 960,
    "storage_path": "/media/insurance/in-policy-1878-56fd3993",
+   "plan": "2289x1526:480,960,1600:2",
    "content_hash": "8ce4c6e37f214f9b44669a685a4a6e8d3ab6a8c8df20716e4a4379dbe98ca4c8",
    "dhash": "b8a20a8282090e08",
    "original_size": [
@@ -3440,6 +3505,7 @@
    ],
    "jpeg_width": 960,
    "storage_path": "/media/insurance/in-umbrella-above-55a7af0a",
+   "plan": "1920x1280:480,960,1600:2",
    "content_hash": "379e978663cb5522c507865c8c5f0fa3cf62379f4a94371ec9e8bbe4c8835cc0",
    "dhash": "48c0c0c3c1d150c1",
    "original_size": [
@@ -3508,6 +3574,7 @@
    ],
    "jpeg_width": 960,
    "storage_path": "/media/insurance/in-lifebuoy-frost-0e627278",
+   "plan": "1920x1280:480,960,1600:2",
    "content_hash": "13cdf920b9385f8a83cfffb1f4acd80ac5fc2997971a44db308efe78ae67bbe0",
    "dhash": "8080928d8993cc83",
    "original_size": [
@@ -3575,6 +3642,7 @@
    ],
    "jpeg_width": 960,
    "storage_path": "/media/insurance/in-lifebuoy-wharf-267988de",
+   "plan": "1920x1280:480,960,1600:2",
    "content_hash": "c91b87fa688422d1d25e79780d2e4e30596f49df990c1b1100fc3a096e2eeeb4",
    "dhash": "928c0c0c8c404cb8",
    "original_size": [
@@ -3624,23 +3692,27 @@
     90.6,
     100.0
    ],
-   "width": 960,
-   "height": 640,
-   "file_size": 302067,
+   "width": 1600,
+   "height": 1067,
+   "file_size": 500027,
    "files": {
-    "in-firemark-ina-37b63abb-480.avif": 13503,
-    "in-firemark-ina-37b63abb-480.webp": 23782,
-    "in-firemark-ina-37b63abb-960.avif": 52452,
-    "in-firemark-ina-37b63abb-960.webp": 80716,
-    "in-firemark-ina-37b63abb-960.jpg": 131614
+    "in-firemark-ina-588c5c3b-480.avif": 12629,
+    "in-firemark-ina-588c5c3b-480.webp": 22328,
+    "in-firemark-ina-588c5c3b-960.avif": 43755,
+    "in-firemark-ina-588c5c3b-960.webp": 63544,
+    "in-firemark-ina-588c5c3b-1600.avif": 106839,
+    "in-firemark-ina-588c5c3b-1600.webp": 136838,
+    "in-firemark-ina-588c5c3b-960.jpg": 114094
    },
    "widths": [
     480,
-    960
+    960,
+    1600
    ],
    "jpeg_width": 960,
-   "storage_path": "/media/insurance/in-firemark-ina-37b63abb",
-   "content_hash": "689c7707ab16eddb04ce80363f8e4e0aa3df7c09153bd829612f76b47acf5ab8",
+   "storage_path": "/media/insurance/in-firemark-ina-588c5c3b",
+   "plan": "2228x1485:480,960,1600:2",
+   "content_hash": "8f536594ee96094d3b3e483d1e9721252f6a5f1c2b103a77cae781454833c0b3",
    "dhash": "ec1d3a4d9e0e2d98",
    "original_size": [
     2747,
@@ -3707,6 +3779,7 @@
    ],
    "jpeg_width": 960,
    "storage_path": "/media/insurance/in-firemark-laclede-b69f9c5b",
+   "plan": "1920x1280:480,960,1600:2",
    "content_hash": "7d9cb715f789f072fe6b8cccc59b313973e9b36c22b3bd9b611e047ade54b225",
    "dhash": "3371ecd4d4c47033",
    "original_size": [
@@ -3759,13 +3832,13 @@
    "height": 1067,
    "file_size": 505123,
    "files": {
-    "in-berkshire-life-21918fdb-480.avif": 14027,
-    "in-berkshire-life-21918fdb-480.webp": 22562,
-    "in-berkshire-life-21918fdb-960.avif": 42590,
-    "in-berkshire-life-21918fdb-960.webp": 66592,
-    "in-berkshire-life-21918fdb-1600.avif": 97012,
-    "in-berkshire-life-21918fdb-1600.webp": 149362,
-    "in-berkshire-life-21918fdb-960.jpg": 112978
+    "in-berkshire-life-80f80849-480.avif": 14027,
+    "in-berkshire-life-80f80849-480.webp": 22562,
+    "in-berkshire-life-80f80849-960.avif": 42590,
+    "in-berkshire-life-80f80849-960.webp": 66592,
+    "in-berkshire-life-80f80849-1600.avif": 97012,
+    "in-berkshire-life-80f80849-1600.webp": 149362,
+    "in-berkshire-life-80f80849-960.jpg": 112978
    },
    "widths": [
     480,
@@ -3773,8 +3846,9 @@
     1600
    ],
    "jpeg_width": 960,
-   "storage_path": "/media/insurance/in-berkshire-life-21918fdb",
-   "content_hash": "a750ebbcfab39e346f190d4a4d100193381d8967003d16448091da5d65b0f8a1",
+   "storage_path": "/media/insurance/in-berkshire-life-80f80849",
+   "plan": "1920x1280:480,960,1600:2",
+   "content_hash": "08a62ac5e7e26ef4e8cf08e3e7bd2a68b097a650ea6577babe4d90560dc1bd58",
    "dhash": "df797c6cfcdc1c1f",
    "original_size": [
     3072,
@@ -3844,6 +3918,7 @@
    ],
    "jpeg_width": 960,
    "storage_path": "/media/tech/tc-wafer-rainbow-ecf07a2c",
+   "plan": "1917x1278:480,960,1600:2",
    "content_hash": "818030ad82d3a42f09ebd6925af7ac4833b41ffd5c63f2a4312d532d1768fc0e",
    "dhash": "479f3f3f3f3f3f9f",
    "original_size": [
@@ -3911,6 +3986,7 @@
    ],
    "jpeg_width": 960,
    "storage_path": "/media/tech/tc-wafer-white-374ad126",
+   "plan": "1920x1280:480,960,1600:2",
    "content_hash": "8eb4c92da966ea515f46ca907f74139e9aebf5615f07384415cd97e74d7c9e1a",
    "dhash": "67c2c9c1ccc9c933",
    "original_size": [
@@ -3978,6 +4054,7 @@
    ],
    "jpeg_width": 960,
    "storage_path": "/media/tech/tc-die-macro-cdf81ea7",
+   "plan": "1920x1280:480,960,1600:2",
    "content_hash": "d83b5cd91bdeec3a05e3645a5d7df39592a57fc6ed97987bacd9c860d119c468",
    "dhash": "463733398d4c4e23",
    "original_size": [
@@ -4028,15 +4105,15 @@
    ],
    "width": 1600,
    "height": 1067,
-   "file_size": 368454,
+   "file_size": 368219,
    "files": {
-    "tc-cleanroom-217a2949-480.avif": 11839,
-    "tc-cleanroom-217a2949-480.webp": 17050,
-    "tc-cleanroom-217a2949-960.avif": 32549,
-    "tc-cleanroom-217a2949-960.webp": 46638,
-    "tc-cleanroom-217a2949-1600.avif": 73367,
-    "tc-cleanroom-217a2949-1600.webp": 100974,
-    "tc-cleanroom-217a2949-960.jpg": 86037
+    "tc-cleanroom-ba831b0b-480.avif": 11803,
+    "tc-cleanroom-ba831b0b-480.webp": 17024,
+    "tc-cleanroom-ba831b0b-960.avif": 32327,
+    "tc-cleanroom-ba831b0b-960.webp": 46550,
+    "tc-cleanroom-ba831b0b-1600.avif": 73366,
+    "tc-cleanroom-ba831b0b-1600.webp": 101100,
+    "tc-cleanroom-ba831b0b-960.jpg": 86049
    },
    "widths": [
     480,
@@ -4044,8 +4121,9 @@
     1600
    ],
    "jpeg_width": 960,
-   "storage_path": "/media/tech/tc-cleanroom-217a2949",
-   "content_hash": "5e7fcee374230979cf7b72a56294783795b4e77866a8211322f41189b83a94e7",
+   "storage_path": "/media/tech/tc-cleanroom-ba831b0b",
+   "plan": "1920x1280:480,960,1600:2",
+   "content_hash": "9099695d08587f495855236f06c1a90d1a6b013960cb9859938d7ec3f8449555",
    "dhash": "337b573969cddd23",
    "original_size": [
     5760,
@@ -4112,6 +4190,7 @@
    ],
    "jpeg_width": 960,
    "storage_path": "/media/tech/tc-pcb-b5965e9b",
+   "plan": "1920x1280:480,960,1600:2",
    "content_hash": "47b60bcfcec858f7dc675803ab6a1632c14551c493e4c40b56ef5e00b15edd18",
    "dhash": "08009cc8b2f0c800",
    "original_size": [
@@ -4180,6 +4259,7 @@
    ],
    "jpeg_width": 960,
    "storage_path": "/media/tech/tc-hsinchu-park-98fb0e0f",
+   "plan": "1824x1216:480,960,1600:2",
    "content_hash": "c819ced774d0a3e44e6ea970d9366cea18cccfa03665f8631ee61213a46ae8ba",
    "dhash": "26e3b8941dd56327",
    "original_size": [
@@ -4247,6 +4327,7 @@
    ],
    "jpeg_width": 960,
    "storage_path": "/media/tech/tc-wafer-chips-aa6ea2e3",
+   "plan": "1620x1080:480,960,1600:2",
    "content_hash": "0ccd4a096812434cc1213cfdee820beeddccbaea4569ec031b20189659bc6b71",
    "dhash": "e1e4e25344c3c71f",
    "original_size": [
@@ -4315,6 +4396,7 @@
    ],
    "jpeg_width": 960,
    "storage_path": "/media/tech/tc-hsinchu-park-road-3e79e382",
+   "plan": "1920x1280:480,960,1600:2",
    "content_hash": "0049a291c793d476eb96eae0095e5534aeb4b79533300708a19a00094dae3ebc",
    "dhash": "0e8c8ecc07138309",
    "original_size": [
@@ -4384,6 +4466,7 @@
    ],
    "jpeg_width": 960,
    "storage_path": "/media/tech/tc-server-aisle-229cc731",
+   "plan": "1920x1280:480,960,1600:2",
    "content_hash": "c58519e98a6373631aed7837308a56a1c7c4922dec6277d022ebb67c9e0fa3e7",
    "dhash": "2a2e16160e0e0e1a",
    "original_size": [
@@ -4452,6 +4535,7 @@
    ],
    "jpeg_width": 960,
    "storage_path": "/media/tech/tc-network-cables-de0ab13c",
+   "plan": "1920x1280:480,960,1600:2",
    "content_hash": "5810e6af4fcf784167484672ae287e24a42c84b7a2daccaa64ef9f85cf0641ab",
    "dhash": "19999b9999995d19",
    "original_size": [
@@ -4520,6 +4604,7 @@
    ],
    "jpeg_width": 960,
    "storage_path": "/media/tech/tc-server-leds-f2c2363b",
+   "plan": "1920x1280:480,960,1600:2",
    "content_hash": "1158ea7c0806659253f89a4fbefa354ee76569634aaafd8687e741f790ca159d",
    "dhash": "1b2b2b2b2b2b2b2b",
    "original_size": [
@@ -4588,6 +4673,7 @@
    ],
    "jpeg_width": 960,
    "storage_path": "/media/tech/tc-server-blue-337eca34",
+   "plan": "1912x1275:480,960,1600:2",
    "content_hash": "eb9b6b373586a6bd7bba26867215a82143529a8125922a28fcda0f90b166d4a9",
    "dhash": "9bf3f7fbfbf777dd",
    "original_size": [
@@ -4656,6 +4742,7 @@
    ],
    "jpeg_width": 960,
    "storage_path": "/media/tech/tc-cable-trays-9a6eeac6",
+   "plan": "1600x1067:480,960,1600:2",
    "content_hash": "6fb198f4cadccf059099b35b9da63639a2fb5d063743642c899ba0043c24523e",
    "dhash": "d46940d653d1feb3",
    "original_size": [
@@ -4723,6 +4810,7 @@
    ],
    "jpeg_width": 960,
    "storage_path": "/media/tech/tc-wafer-grid-520b654b",
+   "plan": "1920x1280:480,960,1600:2",
    "content_hash": "922f8f7db05910573d23959a6a4378287057a80e9149c0c16d2ae8aaf70e4781",
    "dhash": "fccf8f9fbf39dbf7",
    "original_size": [
@@ -4793,6 +4881,7 @@
    ],
    "jpeg_width": 960,
    "storage_path": "/media/business/bz-container-ships-d2fea04c",
+   "plan": "1622x1081:480,960,1600:2",
    "content_hash": "0ed03d92f25bdf7a7e0ced40adff453131c6fecc3272c3773e23cdebd2ad6ac0",
    "dhash": "494349c8b0f2322d",
    "original_size": [
@@ -4861,6 +4950,7 @@
    ],
    "jpeg_width": 960,
    "storage_path": "/media/business/bz-kaohsiung-aerial-9150137f",
+   "plan": "1620x1080:480,960,1600:2",
    "content_hash": "81073750cb305cdc3fe299c21fb70f083fdfc99832f52231d2973d27c7b85444",
    "dhash": "1f0f1767c70767d5",
    "original_size": [
@@ -4929,6 +5019,7 @@
    ],
    "jpeg_width": 960,
    "storage_path": "/media/business/bz-kaohsiung-crane-6ef2fd94",
+   "plan": "1845x1230:480,960,1600:2",
    "content_hash": "2e934bfbeb9d532383ff49c2ffcb9ffbd14f25d0e5b9778c437f98646526828f",
    "dhash": "0616161ce0602e07",
    "original_size": [
@@ -4982,13 +5073,13 @@
    "height": 1067,
    "file_size": 657522,
    "files": {
-    "bz-car-assembly-16f7b946-480.avif": 17371,
-    "bz-car-assembly-16f7b946-480.webp": 30224,
-    "bz-car-assembly-16f7b946-960.avif": 54039,
-    "bz-car-assembly-16f7b946-960.webp": 92046,
-    "bz-car-assembly-16f7b946-1600.avif": 121112,
-    "bz-car-assembly-16f7b946-1600.webp": 199840,
-    "bz-car-assembly-16f7b946-960.jpg": 142890
+    "bz-car-assembly-76a6cded-480.avif": 17371,
+    "bz-car-assembly-76a6cded-480.webp": 30224,
+    "bz-car-assembly-76a6cded-960.avif": 54039,
+    "bz-car-assembly-76a6cded-960.webp": 92046,
+    "bz-car-assembly-76a6cded-1600.avif": 121112,
+    "bz-car-assembly-76a6cded-1600.webp": 199840,
+    "bz-car-assembly-76a6cded-960.jpg": 142890
    },
    "widths": [
     480,
@@ -4996,8 +5087,9 @@
     1600
    ],
    "jpeg_width": 960,
-   "storage_path": "/media/business/bz-car-assembly-16f7b946",
-   "content_hash": "597b051a8919113616a97fcd0e133f6c5311a874a3e8d2443229bafaeb511274",
+   "storage_path": "/media/business/bz-car-assembly-76a6cded",
+   "plan": "1920x1280:480,960,1600:2",
+   "content_hash": "0f32bc4bc4bd8459c96fe913f8fc40e9d820b3648a888b435af3cad1fd5599a9",
    "dhash": "89a89646ad9993cf",
    "original_size": [
     3375,
@@ -5065,6 +5157,7 @@
    ],
    "jpeg_width": 960,
    "storage_path": "/media/business/bz-pc-line-1983-cfebc4f5",
+   "plan": "1869x1246:480,960,1600:2",
    "content_hash": "c43157c654a3bfa81648d335f0c111614fec25a7579de44939955a98d01307c5",
    "dhash": "33177595a5674c4d",
    "original_size": [
@@ -5133,6 +5226,7 @@
    ],
    "jpeg_width": 960,
    "storage_path": "/media/business/bz-factory-line-5d80d0ff",
+   "plan": "1920x1280:480,960,1600:2",
    "content_hash": "69b89e9e8f2896aabe0d1ffd6fb428619fad3aa04109c29b75c928e85c5b1eb2",
    "dhash": "30155030a16060c0",
    "original_size": [
@@ -5201,6 +5295,7 @@
    ],
    "jpeg_width": 960,
    "storage_path": "/media/business/bz-warehouse-shelves-8025f720",
+   "plan": "1920x1280:480,960,1600:2",
    "content_hash": "f8363db0e6fce4e400fb7ef770304e31ba6d2f2ac1d2fdd666aedd76c6c356ce",
    "dhash": "a7c7cdb3729336e8",
    "original_size": [
@@ -5266,6 +5361,7 @@
    ],
    "jpeg_width": 960,
    "storage_path": "/media/business/bz-planning-laptops-b2e270f9",
+   "plan": "960x640:480,960,1600:2",
    "content_hash": "f31e202719c611d2b2ecd8666ef1804069d1399fbeead3240cf69aec7037da1a",
    "dhash": "0f0f8749171653d2",
    "original_size": [
@@ -5315,19 +5411,23 @@
     100.0,
     100.0
    ],
-   "width": 480,
-   "height": 320,
-   "file_size": 96125,
+   "width": 954,
+   "height": 636,
+   "file_size": 159912,
    "files": {
     "bz-tablet-charts-e4397618-480.avif": 9626,
     "bz-tablet-charts-e4397618-480.webp": 14616,
+    "bz-tablet-charts-e4397618-954.avif": 25095,
+    "bz-tablet-charts-e4397618-954.webp": 38692,
     "bz-tablet-charts-e4397618-954.jpg": 71883
    },
    "widths": [
-    480
+    480,
+    954
    ],
    "jpeg_width": 954,
    "storage_path": "/media/business/bz-tablet-charts-e4397618",
+   "plan": "954x636:480,960,1600:2",
    "content_hash": "2f4ede90f6d9733f129347825cbbcb5cdf55954e19ac1d15a3753f08c3dd8778",
    "dhash": "e36149996849cac8",
    "original_size": [
@@ -5393,6 +5493,7 @@
    ],
    "jpeg_width": 960,
    "storage_path": "/media/business/bz-whiteboard-plan-a18012ce",
+   "plan": "960x640:480,960,1600:2",
    "content_hash": "1687107bc94eeb2b76c8b60a8d2590afd1e31b00f723b891ec4451efd6b14c67",
    "dhash": "b75f272767676767",
    "original_size": [
@@ -5461,6 +5562,7 @@
    ],
    "jpeg_width": 960,
    "storage_path": "/media/business/bz-cnc-milling-fac75fad",
+   "plan": "1920x1280:480,960,1600:2",
    "content_hash": "219368638d2374e87dc1ea28a34798c52a40b4de21f512c40665c9347b18beb8",
    "dhash": "979a9b97d6c3d7de",
    "original_size": [
@@ -5528,6 +5630,7 @@
    ],
    "jpeg_width": 960,
    "storage_path": "/media/business/bz-cnc-gear-38b9cb95",
+   "plan": "1920x1280:480,960,1600:2",
    "content_hash": "f052c89cf06155fde7278d55daa04f47e4df4e81d9701eab70933f37a5624f38",
    "dhash": "25354c6cc3e164e0",
    "original_size": [
@@ -5567,7 +5670,7 @@
    "tier": 3,
    "alt_text": "黎明時分的歐洲央行總部與法蘭克福天際線",
    "focal": [
-    68.3,
+    68.2,
     30.0
    ],
    "subject": [
@@ -5575,28 +5678,32 @@
     30
    ],
    "crop": [
-    21.2,
+    21.3,
     0.0,
     100.0,
     100.0
    ],
-   "width": 960,
-   "height": 640,
-   "file_size": 164518,
+   "width": 1600,
+   "height": 1067,
+   "file_size": 327740,
    "files": {
-    "po-ecb-dawn-1841f4cf-480.avif": 7942,
-    "po-ecb-dawn-1841f4cf-480.webp": 10630,
-    "po-ecb-dawn-1841f4cf-960.avif": 27865,
-    "po-ecb-dawn-1841f4cf-960.webp": 43130,
-    "po-ecb-dawn-1841f4cf-960.jpg": 74951
+    "po-ecb-dawn-13f52422-480.avif": 7548,
+    "po-ecb-dawn-13f52422-480.webp": 9888,
+    "po-ecb-dawn-13f52422-960.avif": 24705,
+    "po-ecb-dawn-13f52422-960.webp": 36804,
+    "po-ecb-dawn-13f52422-1600.avif": 70680,
+    "po-ecb-dawn-13f52422-1600.webp": 110516,
+    "po-ecb-dawn-13f52422-960.jpg": 67599
    },
    "widths": [
     480,
-    960
+    960,
+    1600
    ],
    "jpeg_width": 960,
-   "storage_path": "/media/policy/po-ecb-dawn-1841f4cf",
-   "content_hash": "38d06e0f0caec416d22f8cf5c6c9335c0518867c96471eae3d996c66d1a91445",
+   "storage_path": "/media/policy/po-ecb-dawn-13f52422",
+   "plan": "3022x2015:480,960,1600:2",
+   "content_hash": "79e27b1b18f37118d836963b62d655a764fbe01aef288b9edcd9328063e63433",
    "dhash": "fe7c7c7c3e743e5e",
    "original_size": [
     6803,
@@ -5664,6 +5771,7 @@
    ],
    "jpeg_width": 960,
    "storage_path": "/media/policy/po-ecb-tower-4a98a0c6",
+   "plan": "1920x1280:480,960,1600:2",
    "content_hash": "48a0da552b83756752b6783d524e04275595268f7f120744d9481408d0aa0559",
    "dhash": "00995919597c361f",
    "original_size": [
@@ -5715,15 +5823,15 @@
    ],
    "width": 1600,
    "height": 1067,
-   "file_size": 735461,
+   "file_size": 734059,
    "files": {
-    "po-frankfurt-5c25e39f-480.avif": 13093,
-    "po-frankfurt-5c25e39f-480.webp": 21384,
-    "po-frankfurt-5c25e39f-960.avif": 53967,
-    "po-frankfurt-5c25e39f-960.webp": 93190,
-    "po-frankfurt-5c25e39f-1600.avif": 155774,
-    "po-frankfurt-5c25e39f-1600.webp": 268132,
-    "po-frankfurt-5c25e39f-960.jpg": 129921
+    "po-frankfurt-edef7713-480.avif": 13066,
+    "po-frankfurt-edef7713-480.webp": 20802,
+    "po-frankfurt-edef7713-960.avif": 54039,
+    "po-frankfurt-edef7713-960.webp": 93230,
+    "po-frankfurt-edef7713-1600.avif": 155554,
+    "po-frankfurt-edef7713-1600.webp": 267478,
+    "po-frankfurt-edef7713-960.jpg": 129890
    },
    "widths": [
     480,
@@ -5731,9 +5839,10 @@
     1600
    ],
    "jpeg_width": 960,
-   "storage_path": "/media/policy/po-frankfurt-5c25e39f",
-   "content_hash": "56ba025a0c8e144f367bedc18259a52fd17e9d1b962955e69511ef2f238b7971",
-   "dhash": "e1f072d0e571c2c0",
+   "storage_path": "/media/policy/po-frankfurt-edef7713",
+   "plan": "1704x1136:480,960,1600:2",
+   "content_hash": "8b5e553011ef0e13b7269e9746bb2349e3224d6d71a248361e62e34f59d5a959",
+   "dhash": "e5f072d0e571c2c0",
    "original_size": [
     8453,
     5000
@@ -5801,6 +5910,7 @@
    ],
    "jpeg_width": 960,
    "storage_path": "/media/policy/po-cbc-tower-2cc2b829",
+   "plan": "1920x1280:480,960,1600:2",
    "content_hash": "ca64e8c0aaa5ed7e76e6121d9e6037fdc475af4177814de7982e449d0ce9b079",
    "dhash": "070bd8b4f4d5e5e4",
    "original_size": [
@@ -5869,6 +5979,7 @@
    ],
    "jpeg_width": 960,
    "storage_path": "/media/policy/po-cbc-trees-74e4daad",
+   "plan": "1920x1280:480,960,1600:2",
    "content_hash": "1288178c01734fee8096fbb65152d14e975882db9cc84387cd58e41c530fae47",
    "dhash": "236179797bf7647f",
    "original_size": [
@@ -5936,6 +6047,7 @@
    ],
    "jpeg_width": 960,
    "storage_path": "/media/policy/po-cbc-pair-5cd0308a",
+   "plan": "1800x1200:480,960,1600:2",
    "content_hash": "4883b5c05f6700e21a4186fc16ece373cc662cbc52e664f324f5d54044a8e656",
    "dhash": "3307a6f687373f0f",
    "original_size": [
@@ -6004,6 +6116,7 @@
    ],
    "jpeg_width": 960,
    "storage_path": "/media/policy/po-cbc-front-e27f7884",
+   "plan": "1920x1280:480,960,1600:2",
    "content_hash": "351312f11464f92d72a899b0da4a3d00b6779b7b913a6c721ae92b62443836fb",
    "dhash": "dcf8d0d040563612",
    "original_size": [
@@ -6072,6 +6185,7 @@
    ],
    "jpeg_width": 960,
    "storage_path": "/media/policy/po-cbc-buildings-919300cd",
+   "plan": "1920x1280:480,960,1600:2",
    "content_hash": "d738c983b6d4e080c1ac7ed61a3d74462ecf22c2c39e7901f9101d1b30b9c4b6",
    "dhash": "1cdecf8d0f158d8e",
    "original_size": [
@@ -6140,6 +6254,7 @@
    ],
    "jpeg_width": 960,
    "storage_path": "/media/policy/po-boe-3160a7b2",
+   "plan": "1695x1130:480,960,1600:2",
    "content_hash": "a7646c6855e93087f093eb05cd81ce6a7c71e63ff922c678c89fd6a866ae6695",
    "dhash": "d8f47092e3792a2c",
    "original_size": [
@@ -6207,6 +6322,7 @@
    ],
    "jpeg_width": 960,
    "storage_path": "/media/policy/po-boe-front-86d6861d",
+   "plan": "1920x1280:480,960,1600:2",
    "content_hash": "da83e75c8f6c11c7c5d00f20b0c37c0736b35daea4b5c77eb401da638a96051d",
    "dhash": "dccef3e871337496",
    "original_size": [
@@ -6276,6 +6392,7 @@
    ],
    "jpeg_width": 960,
    "storage_path": "/media/policy/po-fed-front-dde2fd23",
+   "plan": "1920x1280:480,960,1600:2",
    "content_hash": "79ecb485fd82bd352445767ec5869847739a337ce13da0d148e9d17bd4a2837c",
    "dhash": "341c630617171733",
    "original_size": [
@@ -6344,6 +6461,7 @@
    ],
    "jpeg_width": 960,
    "storage_path": "/media/policy/po-fed-autumn-431e6e29",
+   "plan": "1920x1280:480,960,1600:2",
    "content_hash": "0593b7902e6c7abb37fc33c2e440d334f4748d994365fc3301e21f96cc4824c7",
    "dhash": "fbf1899b7b391948",
    "original_size": [
@@ -6412,6 +6530,7 @@
    ],
    "jpeg_width": 960,
    "storage_path": "/media/policy/po-fed-1937-8460a459",
+   "plan": "1920x1280:480,960,1600:2",
    "content_hash": "b211f1745e5586a0ee4c88083f14b7ee9aa7e6e854e355e72436a24d66d4c728",
    "dhash": "0b8e3f363e1fcff8",
    "original_size": [
@@ -6479,6 +6598,7 @@
    ],
    "jpeg_width": 960,
    "storage_path": "/media/policy/po-fed-atrium-089b8088",
+   "plan": "1876x1251:480,960,1600:2",
    "content_hash": "619be2e4b2acb39dcc842b90438523175a23cd6960cf618e2562ee0c18765f7b",
    "dhash": "0f8e8ecc6931cdc9",
    "original_size": [
@@ -6548,6 +6668,7 @@
    ],
    "jpeg_width": 960,
    "storage_path": "/media/policy/po-fed-boardroom-f556f458",
+   "plan": "1920x1280:480,960,1600:2",
    "content_hash": "ee24f8c97bb35510e7f68c7406976df49c8d0e215b2cc00b209326a1968c270c",
    "dhash": "8d3133d4d43b71e1",
    "original_size": [
