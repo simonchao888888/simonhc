@@ -1,0 +1,44 @@
+{
+  "_說明": "圖片探索查詢（只在功能分支執行）：每組產生一張候選縮圖總表供人工目視挑選，挑選結果寫入 catalog.json。",
+  "groups": {
+    "hero": [
+      ["commons", "Taipei 101 skyline night"], ["commons", "Xinyi District skyline"], ["commons", "Taipei skyline dusk"],
+      ["commons", "financial district skyline blue hour"], ["commons", "Hong Kong Central skyline night"], ["commons", "Singapore central business district skyline"]
+    ],
+    "realestate": [
+      ["commons", "Taipei apartment buildings"], ["commons", "Hsinchu city skyline"], ["commons", "residential buildings Taiwan"],
+      ["commons", "Zhubei residential towers"], ["commons", "Taipei residential area aerial"], ["openverse", "house keys"],
+      ["openverse", "real estate contract"], ["openverse", "mortgage house"]
+    ],
+    "bonds": [
+      ["commons", "bond certificate"], ["commons", "Treasury Building Washington"], ["commons", "government bond certificate coupons"],
+      ["openverse", "bonds finance"], ["openverse", "treasury bond"], ["openverse", "interest rates chart"]
+    ],
+    "stocks": [
+      ["commons", "Taiwan Stock Exchange"], ["commons", "stock ticker display"], ["commons", "New York Stock Exchange building facade"],
+      ["commons", "stock exchange board"], ["openverse", "stock market chart"], ["openverse", "stock market screen"]
+    ],
+    "banking": [
+      ["commons", "bank hall interior"], ["commons", "bank vault door"], ["commons", "Bank of Taiwan headquarters"],
+      ["commons", "historic bank building columns"], ["openverse", "bank building"], ["openverse", "coins stack money"]
+    ],
+    "insurance": [
+      ["commons", "umbrella rain street"], ["commons", "life insurance building"], ["openverse", "insurance"],
+      ["openverse", "insurance policy"], ["openverse", "family umbrella"], ["openverse", "health insurance"]
+    ],
+    "tech": [
+      ["commons", "Hsinchu Science Park"], ["commons", "silicon wafer"], ["commons", "semiconductor wafer"],
+      ["commons", "cleanroom semiconductor"], ["commons", "printed circuit board"], ["commons", "data center server racks"]
+    ],
+    "business": [
+      ["commons", "factory production line"], ["commons", "Kaohsiung port container"], ["commons", "CNC machine"],
+      ["commons", "warehouse logistics"], ["commons", "industrial park Taiwan"], ["openverse", "small business owner shop"]
+    ],
+    "policy": [
+      ["commons", "Marriner S. Eccles Federal Reserve Board Building"], ["commons", "European Central Bank headquarters Frankfurt"],
+      ["commons", "Central Bank of the Republic of China Taiwan building"], ["commons", "Bank of England building"],
+      ["commons", "Bank of Japan head office"], ["commons", "International Monetary Fund headquarters"],
+      ["commons", "Financial Supervisory Commission Taiwan"], ["commons", "Frankfurt skyline banking district"]
+    ]
+  }
+}
