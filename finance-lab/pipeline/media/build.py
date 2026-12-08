@@ -126,10 +126,10 @@ def run() -> dict:
     # 2) 品牌預設封面（最後一層備援）
     assets += brand.build(PUBLIC, now, existing)
 
-    # 3) 清掉不再使用的舊檔
-    keep = {Path(a["storage_path"]).name for a in assets}
+    # 3) 清掉不再使用的舊檔（只留目前圖庫紀錄裡的檔案；換裁切、換尺寸後的舊檔一併移除）
+    keep = {n for a in assets for n in a.get("files", {})}
     for f in (PUBLIC / "media").rglob("*.*"):
-        if f.suffix in (".avif", ".webp", ".jpg") and not any(f.name.startswith(k + "-") or f.name.startswith(k + ".") for k in keep):
+        if f.suffix in (".avif", ".webp", ".jpg") and f.name not in keep:
             f.unlink()
 
     for a in assets:
