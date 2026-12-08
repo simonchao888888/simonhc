@@ -39,11 +39,13 @@ jobs:
           echo "discover=$D" >> "$GITHUB_OUTPUT"; echo "build=$B" >> "$GITHUB_OUTPUT"
       - name: 探索候選圖片（只在功能分支）
         if: steps.what.outputs.discover == 'yes'
+        timeout-minutes: 30
         run: python3 -m pipeline.media.discover
       - name: 建立圖片庫（下載、轉檔、去重、授權紀錄）
         if: steps.what.outputs.build == 'yes' && hashFiles('finance-lab/pipeline/media/catalog.json') != ''
         run: python3 -m pipeline.media.build
-      - name: 保存結果
+      - name: 保存結果（前面步驟逾時也保存已完成的部分）
+        if: always()
         run: |
           git config user.name "finance-bot"; git config user.email "finance-bot@users.noreply.github.com"
           for p in media-review public/media src/data/media.json src/data/media_status.json; do [ -e "$p" ] && git add -A "$p"; done

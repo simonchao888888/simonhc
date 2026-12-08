@@ -38,7 +38,7 @@ def sheet(group: str, cands: list[dict]) -> Path:
         tag = f"#{i} {c['license']} {c['width']}x{c['height']} {c.get('quality', '')}"
         d.rectangle([x, y + TILE_H, x + TILE_W - 2, y + TILE_H + 20], fill="#10243A")
         d.text((x + 4, y + TILE_H + 3), tag[:44], fill="white", font=f)
-        time.sleep(0.15)
+        time.sleep(0.05)
     path = OUT / f"{group}.jpg"
     img.save(path, "JPEG", quality=72, optimize=True)
     return path
@@ -70,10 +70,10 @@ def run(groups: list[str] | None = None) -> None:
                 cands.append({**c.to_dict(), "query": q})
             time.sleep(0.5 if prov == "commons" else 4)
         cands.sort(key=lambda c: (c["quality"] == "", c["provider"] != "commons"))
-        cands = cands[:72]
+        cands = cands[:54]
         all_out[g] = cands
-        print(f"[{g}] 候選 {len(cands)} 張 → {sheet(g, cands).name}")
-    (OUT / "candidates.json").write_text(json.dumps(all_out, ensure_ascii=False, indent=1), "utf-8")
+        print(f"[{g}] 候選 {len(cands)} 張 → {sheet(g, cands).name}", flush=True)
+        (OUT / "candidates.json").write_text(json.dumps(all_out, ensure_ascii=False, indent=1), "utf-8")  # 每組完成就存檔
 
 
 if __name__ == "__main__":

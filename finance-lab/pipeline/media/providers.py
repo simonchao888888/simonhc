@@ -136,7 +136,8 @@ class Provider:
 
 
 class CommonsProvider(Provider):
-    """Wikimedia Commons：用 CirrusSearch 搜尋檔案，並讀取 extmetadata 的授權與作者。"""
+    """Wikimedia Commons：用 CirrusSearch 搜尋檔案，並讀取 extmetadata 的授權與作者。
+    縮圖只用 Wikimedia 建議的標準寬度（330、960、1920…），避免觸發即時產生縮圖的流量限制。"""
     name = "commons"
     API = "https://commons.wikimedia.org/w/api.php"
     QUALITY = {"Category:Featured pictures on Wikimedia Commons": "FP", "Category:Quality images": "QI", "Category:Valued images": "VI"}
@@ -166,7 +167,7 @@ class CommonsProvider(Provider):
             ))
         return out
 
-    def search(self, query: str, limit: int = 30, min_width: int = 1800, thumb_w: int = 480, **kw) -> list[Candidate]:
+    def search(self, query: str, limit: int = 30, min_width: int = 1800, thumb_w: int = 330, **kw) -> list[Candidate]:
         q = f"{query} filetype:bitmap filew:>{min_width}"
         data = self._query({
             "generator": "search", "gsrsearch": q, "gsrnamespace": "6", "gsrlimit": str(limit),
@@ -176,7 +177,7 @@ class CommonsProvider(Provider):
         pages = sorted((data.get("query") or {}).get("pages", []), key=lambda p: p.get("index", 0))
         return self._cands(pages, thumb_w)
 
-    def lookup(self, titles: list[str], width: int = 2400) -> list[Candidate]:
+    def lookup(self, titles: list[str], width: int = 1920) -> list[Candidate]:
         out = []
         for i in range(0, len(titles), 40):
             data = self._query({

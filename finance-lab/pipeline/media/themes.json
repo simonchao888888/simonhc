@@ -1,0 +1,54 @@
+{
+  "_說明": "八大視覺主題：網站（主題頁、配圖）與資料管線（新聞圖片配對引擎）共用。keywords 用於配對評分，learn 為對應的學習中心分類。",
+  "order": ["realestate", "bonds", "stocks", "banking", "insurance", "tech", "business", "policy"],
+  "themes": {
+    "realestate": {
+      "zh": "房地產", "en": "Real Estate", "desc": "住宅、城市建築、房屋契約與房貸：從成數、寬限期到轉貸，看懂買房的資金結構。",
+      "learn": "mortgage", "icon": "home",
+      "keywords": ["房貸", "房地產", "不動產", "住宅", "購屋", "房價", "建築", "寬限期", "成數", "轉貸", "增貸", "理財型房貸", "選擇性信用管制", "土地", "建商", "租屋", "mortgage", "housing", "real estate", "residential", "home loan", "property"]
+    },
+    "bonds": {
+      "zh": "債券", "en": "Bonds", "desc": "政府公債、固定收益與殖利率：債券價格為什麼和利率反向變動，票息現金流怎麼算。",
+      "learn": "asset", "icon": "doc",
+      "keywords": ["債券", "公債", "殖利率", "固定收益", "票息", "國庫券", "公司債", "債市", "存續期間", "bond", "treasury", "yield", "fixed income", "coupon", "notes", "duration"]
+    },
+    "stocks": {
+      "zh": "股票", "en": "Equities", "desc": "證券交易、股票質押與金融市場：維持率、追繳與斷頭機制的原理（不提供個股推薦）。",
+      "learn": "asset", "icon": "chart",
+      "keywords": ["股票", "股市", "證券", "質押", "維持率", "融資融券", "上市", "櫃買", "證交所", "基金", "ETF", "追繳", "斷頭", "stock", "equity", "securities", "exchange", "shares", "margin"]
+    },
+    "banking": {
+      "zh": "銀行", "en": "Banking", "desc": "銀行授信、信用評分與各類貸款：銀行怎麼審核你，借錢的總成本怎麼比。",
+      "learn": "credit", "icon": "bank",
+      "keywords": ["銀行", "授信", "信用", "貸款", "聯徵", "信貸", "存款", "放款", "金融機構", "徵信", "詐騙", "洗錢", "拆款", "商業本票", "票券", "金融業", "bank", "credit", "loan", "lending", "deposit", "supervision", "banking"]
+    },
+    "insurance": {
+      "zh": "保險", "en": "Insurance", "desc": "保單價值、家庭保障與保單借款：保單能借多少、利息怎麼算、不還會怎樣。",
+      "learn": "asset", "icon": "shield",
+      "keywords": ["保險", "保單", "壽險", "產險", "保費", "保單借款", "保障", "理賠", "保險業", "insurance", "insurer", "policy loan", "premium"]
+    },
+    "tech": {
+      "zh": "科技業", "en": "Tech Industry", "desc": "半導體、科技園區與員工持股：科技業人士的收入認定、股票獎酬與資金規劃。",
+      "learn": "tech", "icon": "chip",
+      "keywords": ["科技", "半導體", "晶片", "科學園區", "工程師", "員工持股", "股票獎酬", "庫藏股", "人工智慧", "數位", "金融科技", "資安", "technology", "semiconductor", "chip", "artificial intelligence", "digital", "fintech", "cyber"]
+    },
+    "business": {
+      "zh": "企業融資", "en": "Business Finance", "desc": "工廠、設備與創業資金：中小企業貸款、青創貸款與信用保證基金怎麼運作。",
+      "learn": "business", "icon": "factory",
+      "keywords": ["企業", "中小企業", "創業", "青創", "信保", "信用保證", "工廠", "設備", "營運資金", "貿易", "出口", "產業", "business", "SME", "enterprise", "startup", "corporate", "trade", "industry"]
+    },
+    "policy": {
+      "zh": "全球金融政策", "en": "Global Policy", "desc": "中央銀行與貨幣政策：Fed 與台灣央行的利率決策，如何一路傳導到你的房貸與存款。",
+      "learn": "basics", "icon": "globe",
+      "keywords": ["央行", "中央銀行", "貨幣政策", "利率決策", "理監事會", "聯準會", "通膨", "物價", "匯率", "外匯", "重貼現率", "升息", "降息", "金融穩定", "總體經濟", "國際收支", "federal reserve", "fomc", "central bank", "monetary policy", "inflation", "interest rate", "ecb", "rate decision", "financial stability"]
+    }
+  },
+  "institutions": {
+    "Federal Reserve Board": { "id": "fed", "country": "US", "theme": "policy" },
+    "Federal Reserve": { "id": "fed", "country": "US", "theme": "policy" },
+    "中央銀行": { "id": "cbc", "country": "TW", "theme": "policy" },
+    "金融監督管理委員會": { "id": "fsc", "country": "TW", "theme": "banking" },
+    "European Central Bank": { "id": "ecb", "country": "EU", "theme": "policy" },
+    "行政院主計總處": { "id": "dgbas", "country": "TW", "theme": "policy" }
+  }
+}
