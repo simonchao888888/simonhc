@@ -92,7 +92,7 @@ def build_one(ind: dict, prev: dict | None) -> dict:
             for dl in dict.fromkeys(re.findall(r'href="([^"]*/dl-\d+-[0-9a-f]+\.html)"', page)):
                 raw = fetch(urllib.parse.urljoin(t["url"], dl), accept="*/*")
                 if raw[:2] == b"PK":
-                    got = parsers.five_banks_from_table(parsers.xlsx_rows(raw))
+                    got = parsers.five_banks_from_table(parsers.xlsx_rows(raw), want=ym)
                     if got:
                         ym, rate = got
                         break

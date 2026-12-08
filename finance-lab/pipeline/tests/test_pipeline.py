@@ -176,6 +176,8 @@ class CbcOpenData(unittest.TestCase):
         self.assertEqual(parsers.roc_month("2025M08"), "2025-08")
         rows = [["期間", "購屋貸款", ""], ["", "金額", "利率"], ["115/09", "50,000", "2.201"], ["115/10", "52,000", "2.212"], ["*註", "", ""]]
         self.assertEqual(parsers.five_banks_from_table(rows), ("2026-10", 2.212))
+        self.assertEqual(parsers.five_banks_from_table(rows, want="2026-09"), ("2026-09", 2.201))
+        self.assertIsNone(parsers.five_banks_from_table(rows, want="2026-11"))
 
     def test_cbc_opendata_csv(self):
         raw = '"期間","消費者貸款-小計-原始值","消費者貸款-小計-年增率","消費者貸款-購置住宅貸款-原始值"\n"1988M01","-","-","-"\n"2026M09","11,000,000","3.1","9,912,345"\n'.encode()

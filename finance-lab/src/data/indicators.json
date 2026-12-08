@@ -1206,19 +1206,15 @@
    "origin": "中央銀行",
    "page": "https://www.cbc.gov.tw/tw/lp-302-1.html",
    "explain": "台銀、合庫銀、土銀、華銀、一銀當月新承做購屋貸款的加權平均利率，約於次月下旬公布。它是平均值，不等於任何個人可取得的利率。",
-   "value": 2.077,
-   "period": "2023-10",
+   "value": null,
+   "period": null,
    "source_url": "https://www.cbc.gov.tw/tw/cp-302-194209-e9729-1.html",
-   "history": [
-    {
-     "date": "2023-10",
-     "v": 2.077
-    }
-   ],
-   "status": "ok",
+   "history": [],
+   "status": "error",
    "fetched_at": "2026-12-08T13:38:39+08:00",
    "revisions": [],
-   "stale": true
+   "stale": true,
+   "note": "上一次解析抓到非當月資料列，已作廢並修正解析器，待下次擷取。"
   },
   {
    "id": "tw_mortgage_balance",

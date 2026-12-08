@@ -228,9 +228,10 @@ def xlsx_rows(raw: bytes) -> list[list[str]]:
     return rows
 
 
-def five_banks_from_table(rows: list[list[str]]) -> tuple[str, float] | None:
-    """五大銀行新承做放款表：第 1 欄期間（如 115/10 或 11510），第 2 欄購屋貸款金額，第 3 欄購屋貸款利率。取最後一期。"""
-    last = None
+def five_banks_from_table(rows: list[list[str]], want: str | None = None) -> tuple[str, float] | None:
+    """五大銀行新承做放款表：第 1 欄期間（如 115/10 或 11510），第 2 欄購屋貸款金額，第 3 欄購屋貸款利率。
+    want＝新聞稿標題的月份：只接受該月份那一列，避免抓到表格中其他期間。"""
+    found = {}
     for r in rows:
         if len(r) >= 3:
             ym = roc_month(r[0].replace(" ", ""))
@@ -239,8 +240,10 @@ def five_banks_from_table(rows: list[list[str]]) -> tuple[str, float] | None:
             except ValueError:
                 continue
             if ym and 0.5 <= v <= 10:
-                last = (ym, round(v, 3))
-    return last
+                found[ym] = round(v, 3)
+    if want:
+        return (want, found[want]) if want in found else None
+    return (max(found), found[max(found)]) if found else None
 
 
 def dgbas_cpi_yoy(raw: bytes) -> list[tuple[str, float]]:
