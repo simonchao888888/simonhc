@@ -2,6 +2,7 @@
 # 部署前：wrangler d1 create simon-finance → 把 database_id 填到下方；secrets 用 wrangler secret put 設定（見 ../EMAIL_SETUP.md、../DEPLOYMENT.md）
 name = "simon-finance"
 main = "src/index.js"
+account_id = "15a46f61a981ad12cdc2631cb04a5638"
 compatibility_date = "2026-11-01"
 routes = [{ pattern = "finance.simonhc.com", custom_domain = true }]
 
@@ -20,7 +21,7 @@ ADMIN_ALERT_EMAIL = "simon.chao888@gmail.com"
 [[d1_databases]]
 binding = "DB"
 database_name = "simon-finance"
-database_id = "REPLACE_WITH_D1_DATABASE_ID"
+database_id = "ec7772d2-db45-4f60-9420-c5e6cb57fe9c"
 migrations_dir = "migrations"
 
 [triggers]

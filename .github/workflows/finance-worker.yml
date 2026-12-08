@@ -36,7 +36,7 @@ jobs:
         run: |
           ID=$(npx wrangler d1 list --json | node -e "let d='';process.stdin.on('data',c=>d+=c).on('end',()=>{const x=JSON.parse(d).find(x=>x.name==='simon-finance');process.stdout.write(x?x.uuid:'')})")
           if [ -z "$ID" ]; then npx wrangler d1 create simon-finance >/dev/null; ID=$(npx wrangler d1 list --json | node -e "let d='';process.stdin.on('data',c=>d+=c).on('end',()=>process.stdout.write(JSON.parse(d).find(x=>x.name==='simon-finance').uuid))"); echo "已建立 D1 simon-finance"; fi
-          sed -i "s/REPLACE_WITH_D1_DATABASE_ID/$ID/" wrangler.toml
+          sed -i "s/REPLACE_WITH_D1_DATABASE_ID/$ID/" wrangler.toml  # 已填入正式 ID 時不影響
           npx wrangler d1 migrations apply simon-finance --remote
       - name: 部署 Worker（含 finance.simonhc.com 自訂網域）
         if: steps.chk.outputs.go == 'yes'

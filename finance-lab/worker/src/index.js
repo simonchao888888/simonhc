@@ -1,6 +1,7 @@
 // Simon 金融知識研究所 Worker：靜態網站 ＋ 訂閱／退訂／偏好／個資／回報 API ＋ 管理 API ＋ 寄送排程
 import * as L from './lib.js';
 import * as M from './email.js';
+import { STATEMENTS, SCHEMA_VERSION } from './schema.js';
 
 const CONSENT_VERSION = '2026-12-08';
 const TOPICS = ['mortgage', 'credit', 'asset', 'business', 'basics', 'tech', 'risk', 'fed', 'cbc', 'fsc', 'data'];
@@ -472,12 +473,26 @@ async function scheduled(event, env) {
   }
 }
 
+// 首次啟動自動建立資料表（CREATE TABLE IF NOT EXISTS，可重複執行）；每個執行個體只檢查一次
+let schemaReady = null;
+async function ensureSchema(env) {
+  if (!env.DB) throw new Error('D1 未綁定');
+  if (!schemaReady) schemaReady = (async () => {
+    const v = await env.DB.prepare("SELECT value FROM settings WHERE key='schema_version'").first().catch(() => null);
+    if (v?.value === SCHEMA_VERSION) return;
+    await env.DB.batch(STATEMENTS.map((s) => env.DB.prepare(s)));
+    await env.DB.prepare("INSERT INTO settings (key, value, updated_at) VALUES ('schema_version', ?, datetime('now')) ON CONFLICT(key) DO UPDATE SET value=excluded.value, updated_at=excluded.updated_at").bind(SCHEMA_VERSION).run();
+  })().catch((e) => { schemaReady = null; throw e; });
+  return schemaReady;
+}
+
 export default {
   async fetch(req, env, ctx) {
     const url = new URL(req.url);
     const p = url.pathname;
     try {
       if (!p.startsWith('/api/')) return serveStatic(req, env, ctx);
+      await ensureSchema(env);
       if (req.method === 'OPTIONS') return new Response(null, { status: 204 });
       if (p === '/api/health') return L.json({ ok: true, at: L.nowIso() });
       if (p === '/api/subscribe' && req.method === 'POST') return subscribe(req, env);
@@ -498,5 +513,5 @@ export default {
       return L.json({ ok: false, error: '系統暫時無法處理，請稍後再試。' }, 500);
     }
   },
-  scheduled(event, env, ctx) { ctx.waitUntil(scheduled(event, env)); },
+  scheduled(event, env, ctx) { ctx.waitUntil(ensureSchema(env).then(() => scheduled(event, env))); },
 };
