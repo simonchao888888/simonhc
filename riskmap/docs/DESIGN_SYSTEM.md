@@ -24,7 +24,7 @@
 A #0F766E（深色 #2DD4BF）、B #2563EB（#60A5FA）、C #64748B（#94A3B8）。等級徽章一律同時顯示字母＋文字，不只靠顏色。
 
 ## 字體
-Noto Sans TC（PingFang TC、微軟正黑體備援）；數字 Inter（tabular）。不載入網路字型，使用者裝置沒有時以系統字型呈現。
+Noto Sans TC（PingFang TC、微軟正黑體備援）；數字 Inter。由 Google Fonts 載入（`display=swap`，先以系統字型顯示、字型下載後替換，不阻擋文字顯示）。若日後要避免連到 Google，可改為自行託管字型檔。
 字級：H1 clamp(30px, 4.4vw, 52px)／H2 clamp(22px, 2.6vw, 30px)／內文 16px／輔助 13–14px（最小 12px 只用於標籤）。
 
 ## 間距與圓角

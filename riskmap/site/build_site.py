@@ -98,6 +98,13 @@ def choropleth(feats, counts, key, label, href=None, w=420, extra_cls=''):
 NAV = [('', '首頁', 'home'), ('map/', '互動地圖', 'map'), ('statistics/', '統計中心', 'bar-chart-3'), ('city/', '縣市資料', 'building-2'),
        ('events/', '事件資料庫', 'database'), ('guide/', '購屋查證指南', 'book-open'), ('methodology/', '資料來源', 'shield-check'), ('updates/', '更新紀錄', 'refresh-cw')]
 BNAV = [('', '首頁', 'home'), ('map/', '地圖', 'map'), ('events/', '查詢', 'search'), ('statistics/', '統計', 'bar-chart-3'), ('city/', '縣市', 'building-2')]
+CDN = {'assets/vendor/maplibre-gl.js': 'https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl.js',
+       'assets/vendor/maplibre-gl.css': 'https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl.css',
+       'assets/vendor/echarts.min.js': 'https://cdn.jsdelivr.net/npm/echarts@5.6.0/dist/echarts.min.js'}
+def vsrc(path, s):
+    # staging 預覽：第三方程式庫改由官方 npm CDN 載入同一版本；正式站自帶檔案
+    return CDN[s] if STAGING and s in CDN else rel(path, s)
+
 def layout(path, title, desc, body, crumbs=None, scripts=(), noindex=False, jsonld=None, active=None, head_extra='', main_cls='', full=False):
     canon = BASE_URL + path
     active = active if active is not None else path
@@ -113,8 +120,9 @@ def layout(path, title, desc, body, crumbs=None, scripts=(), noindex=False, json
         ld.append({'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
             {'@type': 'ListItem', 'position': i + 1, 'name': t, 'item': BASE_URL + p} for i, (p, t) in enumerate(items)]})
     full_title = title if title.endswith(BRAND) else f'{title}｜{BRAND}'
-    sc = ''.join(f'<script src="{rel(path, s)}" defer></script>' for s in scripts)
-    robots = '<meta name="robots" content="noindex,follow">' if noindex else ''
+    sc = ''.join(f'<script src="{vsrc(path, s)}" defer></script>' for s in scripts)
+    robots = '<meta name="robots" content="noindex,follow">' if (noindex or STAGING) else ''
+    if STAGING: robots += '<meta name="claude:search" content="台灣凶宅資料研究所 V2 的預覽版網站：可依縣市、鄉鎮市區或路名查詢全台有官方或新聞來源的房產歷史事故，並瀏覽互動分色地圖、統計圖表與 22 縣市資料頁。深海軍藍與青綠色的資料平台風格，類似房產事故資料庫與統計儀表板。">'
     lds = ''.join(f'<script type="application/ld+json">{J(x)}</script>' for x in ld)
     return f'''<!DOCTYPE html>
 <html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -350,7 +358,7 @@ def map_prerender(n=8):
 
 def build_map():
     path = 'map/'
-    head = f'<link rel="preload" as="style" href="{rel(path, "assets/vendor/maplibre-gl.css")}" onload="this.onload=null;this.rel=\'stylesheet\'"><noscript><link rel="stylesheet" href="{rel(path, "assets/vendor/maplibre-gl.css")}"></noscript>'
+    head = f'<link rel="preload" as="style" href="{vsrc(path, "assets/vendor/maplibre-gl.css")}" onload="this.onload=null;this.rel=\'stylesheet\'"><noscript><link rel="stylesheet" href="{vsrc(path, "assets/vendor/maplibre-gl.css")}"></noscript>'
     body = f'''<h1 class="visually-hidden">全台互動地圖</h1>
 <div class="mapapp" id="mapApp">
  <aside class="mpanel" id="mpanel" aria-label="查詢與結果">

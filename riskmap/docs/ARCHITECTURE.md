@@ -19,7 +19,7 @@
 - 純靜態多頁網站（34 頁），不依賴框架；共用 `assets/app.js`（主題、選單、工具）、`filters.js`（篩選與網址同步，事件庫與地圖共用）。
 - 地圖：MapLibre GL JS 5.24（自帶，不載入外部底圖），資料為國土測繪中心縣市／鄉鎮市區界線（mapshaper 簡化，counties 57 KB、towns 208 KB）。
 - 圖表：Apache ECharts 5.6（SVG renderer，進入畫面才繪製）。圖示：Lucide（inline SVG sprite）。
-- 字體：系統 Noto Sans TC／Inter，不載入外部字型（效能與隱私）。
+- 字體：Noto Sans TC＋Inter（Google Fonts，display=swap）；系統字型備援。這是全站唯一的外部資源（地圖、圖表、圖示皆自帶）。
 - 資料載入：`manifest.json` 版本號 → `?v=` 快取破壞；首頁只讀 `aggregates.json`（聚合），事件庫與地圖讀 `index.json`（公開欄位索引），來源細節按縣市分片 `events/<slug>.json` 延遲載入。
 
 ## 資料檔（public/risk-map/data/）
