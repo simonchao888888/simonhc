@@ -1,0 +1,30 @@
+---
+import VizFrame from './VizFrame.astro';
+import { pledgeCurve, pledgeThresholds } from '../../lib/vizmath.mjs';
+const V = 1_000_000, Lo = 600_000;
+const pts = pledgeCurve({ collateralValue: V, loan: Lo, maxDrop: 40 });
+const th = pledgeThresholds({ collateralValue: V, loan: Lo });
+const W = 520, H = 260, L = 46, Rm = 14, T = 16, B = 34;
+const x = (d: number) => L + (W - L - Rm) * (d / 40), y = (r: number) => T + (H - T - B) * (1 - (r - 90) / (180 - 90));
+const d = pts.map((p, i) => `${i ? 'L' : 'M'}${x(p.drop).toFixed(1)},${y(p.ratio).toFixed(1)}`).join(' ');
+const f1 = (n: number) => n.toFixed(1);
+---
+<VizFrame id="pledge" title="股票質押維持率：股價跌多少會被追繳"
+  stats={[[`${f1(th.initial)}%`, '借款當下維持率'], [`跌 ${Math.round(th.r130)}%`, '觸及 130% 追繳門檻'], [`跌 ${Math.round(th.r120)}%`, '觸及 120% 門檻'], ['2 個營業日', '通知後補繳期限']]}
+  legend={[['#2457A6', '擔保維持率'], ['#B3261E', '追繳門檻 130%（不限用途款項借貸現行規定）'], ['#B89B62', '120%（證交所 2026 年 11 月宣布融資融券改採的門檻）']]}
+  assume="以市值 100 萬元股票借款 60 萬元（融通 6 成）、單一股票、未追加擔保品；股價跌幅以前一營業日收盤價計。與本站〈股票質押怎麼算〉案例相同。"
+  formula="擔保維持率 ＝ 擔保品市值 ÷ 融通金額 × 100%。觸及門檻的跌幅 ＝ 1 − 門檻 × 融通金額 ÷ 原市值。"
+  source='臺灣證券交易所證券商辦理不限用途款項借貸操作辦法：低於 130% 通知於 2 個營業日內補繳至 166%，逾期得處分擔保品。是否適用新門檻以證交所與券商通知為準。'
+  table={{ head: ['股價跌幅', '維持率'], rows: [0, 10, 20, 22, 28, 30, 40].map((dd) => [`${dd}%`, `${f1((V * (1 - dd / 100)) / Lo * 100)}%`]) }}>
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`股價下跌時維持率由 ${f1(th.initial)}% 直線下降，跌約 ${Math.round(th.r130)}% 觸及 130%，跌約 ${Math.round(th.r120)}% 觸及 120%`}>
+    <rect x={x(th.r130)} y={T} width={x(40) - x(th.r130)} height={H - T - B} fill="#FBE4E2" opacity=".55" />
+    {[100, 120, 130, 140, 160, 180].map((t) => <g><line x1={L} x2={W - Rm} y1={y(t)} y2={y(t)} class="grid" /><text x={L - 6} y={y(t) + 4} text-anchor="end" class="ax">{t}%</text></g>)}
+    <line x1={L} x2={W - Rm} y1={y(130)} y2={y(130)} stroke="#B3261E" stroke-width="2" stroke-dasharray="6 4" />
+    <line x1={L} x2={W - Rm} y1={y(120)} y2={y(120)} stroke="#B89B62" stroke-width="2" stroke-dasharray="6 4" />
+    <path d={d} fill="none" stroke="#2457A6" stroke-width="3" />
+    <circle cx={x(th.r130)} cy={y(130)} r="5" fill="#B3261E" /><circle cx={x(th.r120)} cy={y(120)} r="5" fill="#B89B62" />
+    <text x={x(th.r130) + 8} y={y(130) - 8} class="note warn">追繳</text>
+    {[0, 10, 20, 30, 40].map((t) => <text x={x(t)} y={H - B + 16} text-anchor="middle" class="ax">{t ? `−${t}%` : '0%'}</text>)}
+    <text x={W - Rm} y={H - 4} text-anchor="end" class="ax">股價跌幅</text>
+  </svg>
+</VizFrame>

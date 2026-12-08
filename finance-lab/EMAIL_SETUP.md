@@ -14,9 +14,9 @@
 1. 申請 Resend 帳號 → Domains → 新增 `simonhc.com`（或子網域 `mail.simonhc.com`）。
 2. Cloudflare DNS 加入 Resend 提供的 SPF（TXT）、DKIM（CNAME/TXT）、回信 MX（若需要）。
 3. 新增 DMARC：`_dmarc.simonhc.com TXT "v=DMARC1; p=none; rua=mailto:simon.chao888@gmail.com"`，觀察 2–4 週後改 `p=quarantine`。
-4. `cd worker && npx wrangler secret put RESEND_API_KEY`。
+4. Resend → API Keys 建立金鑰（權限選 Sending access、網域限 simonhc.com）→ Cloudflare 儀表板 → Workers 和 Pages → simon-finance → 設定 → 變數和機密 → 新增 → 類型「祕密」、名稱 `RESEND_API_KEY`。儲存後 `/api/health` 的 `features.subscribe` 會變成 true，訂閱表單自動開放。
 5. Resend → Webhooks → `https://finance.simonhc.com/api/webhooks/email/resend`，事件勾 delivered、bounced、complained、opened、clicked；把 signing secret 設為 `RESEND_WEBHOOK_SECRET`。
-6. wrangler.toml `EMAIL_FROM = "Simon 金融早報 <daily@simonhc.com>"`；`TEST_RECIPIENTS` 填自己的測試信箱。
+6. wrangler.toml 已設定 `EMAIL_FROM = "Simon 金融早報 <daily@simonhc.com>"`、`TEST_RECIPIENTS = simon.chao888@gmail.com`；寄件網域若改用子網域，記得一起改 EMAIL_FROM。
 7. 後台 → 寄送測試信 → 確認 Gmail「顯示原始郵件」中 SPF/DKIM/DMARC 皆 PASS、可看到「取消訂閱」按鈕。
 
 ## 合規重點

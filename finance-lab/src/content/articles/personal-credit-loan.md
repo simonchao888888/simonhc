@@ -31,6 +31,9 @@ pubDate: 2026-12-08
 order: 6
 level: 入門
 reviewed: false
+theme: banking
+cover: bk-houston-national
+diagrams: [credit-process]
 ---
 
 ## 定義

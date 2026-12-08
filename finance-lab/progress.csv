@@ -10,6 +10,7 @@ P7,每日排程與寄送,done(待合併main),finance-pipeline.yml;Worker cron,20
 P8,核心數據與試算工具,partial,8/12指標;8/8工具;formula 24/24,2026-12-08
 P9,營運後台,done,src/pages/admin,2026-12-08
 P10,30篇文章與SEO,done(待審閱),src/content/articles;glossary 151,2026-12-08
-P11,測試資安故障復原,done,TEST_REPORT.md;browser 492/492,2026-12-08
-P12,測試部署與一次性設定,blocked-user,BLOCKERS.md 第一節,2026-12-08
-P13,正式發布與監控,not-started,需P12與7天測試,2026-12-08
+P11,測試資安故障復原,done,TEST_REPORT.md;browser 494/494;worker 14+27,2026-12-08
+P12,測試部署與一次性設定,done(寄信與後台密碼待Simon),finance.simonhc.com 已上線;BLOCKERS.md,2026-12-08
+P13,正式發布與監控,in-progress,已上線；寄信未開放；7天排程測試待開始,2026-12-08
+V5.1,品牌視覺升級與圖庫,done(待合併),MEDIA_LIBRARY.md;TEST_REPORT.md V5.1;docs/visual;browser 648/648,2026-12-08

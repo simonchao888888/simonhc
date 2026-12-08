@@ -30,6 +30,8 @@ pubDate: 2026-12-08
 order: 20
 level: 入門
 reviewed: false
+theme: banking
+cover: bk-bronze-clock
 ---
 
 ## 定義

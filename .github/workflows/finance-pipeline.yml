@@ -59,8 +59,8 @@ jobs:
             *) S=all ;;
           esac; fi
           echo "stage=$S" >> "$GITHUB_OUTPUT"
-      - name: 單元測試（失敗就不執行正式管線）
-        run: python3 -m unittest discover -s pipeline/tests -t . 
+      - name: 單元測試（失敗就不執行正式管線；圖庫測試需要 Pillow）
+        run: pip install --quiet pillow && python3 -m unittest discover -s pipeline/tests -t . 
       - name: 執行
         run: |
           case "${{ steps.st.outputs.stage }}" in

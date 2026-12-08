@@ -1,13 +1,16 @@
 ---
 // 電子報訂閱入口（初始只要求 Email；雙重確認後才會收到電子報）
-interface Props { source: string; title?: string; compact?: boolean }
-const { source, title = '訂閱 Simon 金融早報', compact = false } = Astro.props;
+interface Props { source: string; title?: string; compact?: boolean; tagline?: string; class?: string }
+const { source, title = '訂閱 Simon 金融早報', compact = false, tagline, class: cls = '' } = Astro.props;
 const sitekey = import.meta.env.PUBLIC_TURNSTILE_SITEKEY || '';
 const fid = `sub-${source}`;
 ---
-<section class="sub" aria-labelledby={`${fid}-h`}>
-  <h2 id={`${fid}-h`} style={compact ? 'font-size:1.2rem' : ''}>{title}</h2>
-  {!compact && <p>每天台灣時間 07:30，3–5 分鐘讀完：全球與台灣金融政策、核心數據、一則融資知識。免費、隨時一鍵退訂。</p>}
+<section class={`sub ${cls}`} aria-labelledby={`${fid}-h`}>
+  <div class="sub-head">
+    <h2 id={`${fid}-h`} style={compact ? 'font-size:1.2rem' : ''}>{title}</h2>
+    {!compact && <p>每天台灣時間 07:30，3–5 分鐘讀完：全球與台灣金融政策、核心數據、一則融資知識。免費、隨時一鍵退訂。</p>}
+    {compact && tagline && <p class="tagline">{tagline}</p>}
+  </div>
   <form class="subform" data-source={source} novalidate>
     <label class="sr" for={`${fid}-e`}>Email</label>
     <input id={`${fid}-e`} type="email" name="email" required autocomplete="email" inputmode="email" placeholder="you@example.com" />

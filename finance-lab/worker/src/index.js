@@ -9,7 +9,7 @@ const BATCH = 100, MAX_PER_RUN = 900;
 const site = (env) => (env.SITE_URL || 'https://finance.simonhc.com').replace(/\/$/, '');
 
 // ---------------- 靜態網站（讀 gh-pages-finance 分支）----------------
-const TYPES = { html: 'text/html; charset=utf-8', css: 'text/css; charset=utf-8', js: 'text/javascript; charset=utf-8', json: 'application/json; charset=utf-8', xml: 'application/xml; charset=utf-8', txt: 'text/plain; charset=utf-8', svg: 'image/svg+xml', png: 'image/png', jpg: 'image/jpeg', webp: 'image/webp', ico: 'image/x-icon', woff2: 'font/woff2' };
+const TYPES = { html: 'text/html; charset=utf-8', css: 'text/css; charset=utf-8', js: 'text/javascript; charset=utf-8', json: 'application/json; charset=utf-8', xml: 'application/xml; charset=utf-8', txt: 'text/plain; charset=utf-8', svg: 'image/svg+xml', png: 'image/png', jpg: 'image/jpeg', webp: 'image/webp', avif: 'image/avif', ico: 'image/x-icon', woff2: 'font/woff2' };
 async function serveStatic(req, env, ctx) {
   const url = new URL(req.url);
   let path;
@@ -22,11 +22,12 @@ async function serveStatic(req, env, ctx) {
   let res = await cache.match(key);
   if (!res) {
     const origin = env.STATIC_ORIGIN || 'https://raw.githubusercontent.com/simonchao888888/simonhc/gh-pages-finance';
-    let up = await fetch(`${origin}${encodeURI(path)}`, { cf: { cacheTtl: 300 } });
+    const hashed = path.startsWith('/media/');                 // 圖庫檔名含內容雜湊，可長期快取
+    let up = await fetch(`${origin}${encodeURI(path)}`, { cf: { cacheTtl: hashed ? 86400 : 300 } });
     let status = up.status;
     if (status === 404) { up = await fetch(`${origin}/404.html`); status = 404; }
     const ext = (path.split('.').pop() || 'html').toLowerCase();
-    res = new Response(up.body, { status, headers: { 'content-type': TYPES[ext] || 'application/octet-stream', 'cache-control': ext === 'html' || ext === 'json' ? 'public, max-age=300' : 'public, max-age=86400' } });
+    res = new Response(up.body, { status, headers: { 'content-type': TYPES[ext] || 'application/octet-stream', 'cache-control': ext === 'html' || ext === 'json' ? 'public, max-age=300' : hashed && status === 200 ? 'public, max-age=31536000, immutable' : 'public, max-age=86400' } });
     if (status === 200) ctx.waitUntil(cache.put(key, res.clone()));
   }
   // 安全標頭每次回應都重新套用（快取取回的回應不一定保留全部標頭，例如 HSTS）
@@ -399,6 +400,27 @@ async function admin(req, env, path) {
     if (!/^[0-9a-f]{12}$/.test(b.id || '') || !['approved', 'rejected'].includes(b.decision)) return L.json({ ok: false, error: 'bad request' }, 400);
     await q('INSERT INTO review_queue (event_id, decision, note, decided_by, decided_at) VALUES (?,?,?,?,?) ON CONFLICT(event_id) DO UPDATE SET decision=excluded.decision, note=excluded.note, decided_by=excluded.decided_by, decided_at=excluded.decided_at', b.id, b.decision, String(b.note || '').slice(0, 500), user.id, L.nowIso()).run();
     await audit(env, req, user.id, `review.${b.decision}`, b.id);
+    return L.json({ ok: true });
+  }
+  if (path === 'media/overrides') {
+    const rows = (await q('SELECT kind, key, value, updated_by, updated_at FROM media_overrides ORDER BY updated_at DESC').all()).results;
+    const targets = {}, categories = {};
+    for (const r of rows) (r.kind === 'target' ? targets : categories)[r.key] = r.value;
+    return L.json({ ok: true, targets, categories, items: rows });
+  }
+  if (path === 'media/override' && req.method === 'POST') {
+    if (!can('editor')) return L.json({ ok: false, error: 'forbidden' }, 403);
+    const b = await L.readJson(req);
+    const THEMES = ['realestate', 'bonds', 'stocks', 'banking', 'insurance', 'tech', 'business', 'policy'];
+    const assetRe = /^[a-z0-9][a-z0-9-]{2,79}$/;
+    const okKey = b.kind === 'target' ? /^(event:[0-9a-f]{12}|article:[a-z0-9-]{1,80}|topic:[a-z]+)$/.test(b.key || '') && (!String(b.key).startsWith('topic:') || THEMES.includes(String(b.key).slice(6)))
+      : b.kind === 'category' ? assetRe.test(b.key || '') : false;
+    const val = String(b.value ?? '');
+    const okVal = val === '' || (b.kind === 'target' ? assetRe.test(val) : THEMES.includes(val));
+    if (!okKey || !okVal) return L.json({ ok: false, error: '格式不正確：版位例如 article:mortgage-basics、event:<12 碼 id>、topic:realestate；分類須為八大主題代碼' }, 400);
+    if (val === '') await q('DELETE FROM media_overrides WHERE kind=? AND key=?', b.kind, b.key).run();
+    else await q('INSERT INTO media_overrides (kind, key, value, updated_by, updated_at) VALUES (?,?,?,?,?) ON CONFLICT(kind, key) DO UPDATE SET value=excluded.value, updated_by=excluded.updated_by, updated_at=excluded.updated_at', b.kind, b.key, val, user.id, L.nowIso()).run();
+    await audit(env, req, user.id, `media.${b.kind}${val === '' ? '.clear' : ''}`, `${b.key}=${val}`);
     return L.json({ ok: true });
   }
   if (path === 'review/decisions') {

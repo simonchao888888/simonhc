@@ -1,7 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
 // 一次性設定中心：所有需要站長提供的設定集中在這裡。狀態由 Worker 回報「是否已設定」（布林值），從不回傳金鑰內容。
-const ITEMS: { k: string; name: string; need: string; how: string; check?: string }[] = [
+const mstat = (Object.values(import.meta.glob('../../data/media_status.json', { eager: true, import: 'default' }))[0] as any) ?? { providers: {} };
+const ITEMS: { k: string; name: string; need: string; how: string; check?: string; media?: string }[] = [
   { k: 'SITE_URL', name: '網站正式網域', need: '必要', how: '在 Cloudflare 將 finance.simonhc.com 綁到 Worker「simon-finance」（Workers → Domains & Routes），並在 wrangler.toml 的 SITE_URL 確認。', check: 'SITE_URL' },
   { k: 'OPERATOR_NAME', name: '營運主體資訊', need: '必要（電子報與隱私權政策須揭露）', how: '公司或個人名義、聯絡地址。填入 wrangler.toml 的 OPERATOR_NAME 與 src/data/site.json 的 operator。', check: 'OPERATOR_NAME' },
   { k: 'brand', name: '品牌 Logo 與正式形象照', need: '建議', how: '目前使用 simonhc.com 既有形象照與自繪標誌；正式 Logo 放 public/favicon.svg、照片放 public/founder.jpg。' },
@@ -17,6 +18,9 @@ const ITEMS: { k: string; name: string; need: string; how: string; check?: strin
   { k: 'SECRETS', name: '加密與管理金鑰', need: '必要', how: 'wrangler secret put EMAIL_ENC_KEY（32 bytes base64）、HASH_KEY、ADMIN_TOKEN、RESEND_WEBHOOK_SECRET；GitHub Secrets 設定 FIN_ADMIN_TOKEN、Variables 設定 FIN_WORKER_URL。', check: 'EMAIL_ENC_KEY' },
   { k: 'TURNSTILE_SECRET', name: '防機器人（Cloudflare Turnstile）', need: '建議', how: 'Cloudflare Turnstile 建立網站金鑰；wrangler secret put TURNSTILE_SECRET，GitHub Variables 設 FIN_TURNSTILE_SITEKEY。未設定時使用蜜罐欄位＋限流。', check: 'TURNSTILE_SECRET' },
   { k: 'TEST_RECIPIENTS', name: '授權測試信箱', need: '必要（測試寄送只能寄到這裡）', how: 'wrangler.toml [vars] TEST_RECIPIENTS，逗號分隔。', check: 'TEST_RECIPIENTS' },
+  { k: 'PEXELS', name: '圖庫：Pexels API 金鑰', need: '選用（未設定時只用 Wikimedia Commons、Openverse 的開放授權圖片）', how: '到 Pexels 官網免費申請 API 金鑰；GitHub 專案 Settings → Secrets → PEXELS_API_KEY。不需付費、不會增加費用。', media: 'pexels' },
+  { k: 'UNSPLASH', name: '圖庫：Unsplash Access Key', need: '選用（目前不使用）', how: 'Unsplash API 條款要求直接引用其圖片網址，不適合下載進本站圖庫，因此只保留轉接器；若日後要用，於 GitHub Secrets 設 UNSPLASH_ACCESS_KEY。', media: 'unsplash' },
+  { k: 'IMAGE_AI', name: '圖庫：AI 圖片服務', need: '選用（只做抽象主題插圖；新聞與數據圖表一律不用 AI 圖）', how: 'GitHub Variables → IMAGE_AI_PROVIDER，Secrets → IMAGE_AI_API_KEY。會產生 API 費用，請先在服務商後台設定預算上限。', media: 'ai' },
   { k: 'deploy', name: '正式部署授權', need: '必要', how: '合併 Pull Request「feat/finance-lab」到 main，並執行 wrangler deploy（見 DEPLOYMENT.md）。合併前網站只在預覽環境運作。' },
   { k: 'send_enabled', name: '正式電子報寄送授權', need: '必要', how: '完成上面所有必要項目、並通過 7 天排程測試後，在管理後台開啟「寄送總開關」，並於 GitHub Variables 設 FIN_SEND_ENABLED=true。', check: 'send_enabled' },
 ];
@@ -25,7 +29,7 @@ const ITEMS: { k: string; name: string; need: string; how: string; check?: strin
   <div class="wrap section">
     <p><button class="btn" id="vf">驗證全部設定</button> <span class="msg" id="vm"></span></p>
     <div class="tablewrap"><table><thead><tr><th>設定項目</th><th>必要性</th><th>怎麼設定</th><th>狀態</th></tr></thead><tbody>
-      {ITEMS.map((i) => <tr><td><strong>{i.name}</strong></td><td>{i.need}</td><td class="hint">{i.how}</td><td data-check={i.check || ''}><span class="badge gray">{i.check ? '未驗證' : '人工確認'}</span></td></tr>)}
+      {ITEMS.map((i) => <tr><td><strong>{i.name}</strong></td><td>{i.need}</td><td class="hint">{i.how}</td><td data-check={i.check || ''}>{i.media ? <span class={`badge ${mstat.providers?.[i.media]?.available ? 'green' : 'gray'}`}>{mstat.providers?.[i.media]?.available ? '已設定' : '未設定'}</span> : <span class="badge gray">{i.check ? '未驗證' : '人工確認'}</span>}{i.media && <div class="hint">依上次圖庫建置</div>}</td></tr>)}
     </tbody></table></div>
   </div>
   <script is:inline>

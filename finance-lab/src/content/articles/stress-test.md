@@ -28,6 +28,8 @@ pubDate: 2026-12-08
 order: 30
 level: 進階
 reviewed: false
+theme: policy
+cover: in-bridge-rain
 ---
 
 ## 定義

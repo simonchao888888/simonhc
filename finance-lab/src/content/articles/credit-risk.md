@@ -28,6 +28,8 @@ pubDate: 2026-12-08
 order: 28
 level: 入門
 reviewed: false
+theme: banking
+cover: bk-hall-1929
 ---
 
 ## 定義

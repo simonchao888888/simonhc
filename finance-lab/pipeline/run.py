@@ -4,6 +4,7 @@ stage：indicators | events | health | newsletter | precheck | send | weekly | m
 from __future__ import annotations
 import json, os, re, sys, urllib.request
 from datetime import date, timedelta
+from .media import assign as media_assign
 from . import events, health, indicators, newsletter
 from .common import DATA, iso, load, log, now, save, sha
 
@@ -97,14 +98,15 @@ def main(argv: list[str]) -> int:
     stage = argv[0] if argv else "all"
     day = date.fromisoformat(argv[1]) if len(argv) > 1 else now().date()
     results, fails = {}, 0
-    plan = {"all": ["indicators", "events", "newsletter", "precheck", "probe"], "daily": ["indicators", "events", "newsletter", "precheck"]}.get(stage, [stage])
+    plan = {"all": ["indicators", "events", "media", "newsletter", "precheck", "probe"], "daily": ["indicators", "events", "media", "newsletter", "precheck"],
+            "events": ["events", "media"]}.get(stage, [stage])
     for st in plan:
         try:
             results[st] = {"indicators": indicators.run, "events": events.run,
                            "newsletter": lambda: {k: v for k, v in newsletter.build(day).items() if k in ("number", "mode", "subject")},
                            "precheck": lambda: precheck(day), "send": lambda: send(day),
                            "weekly": lambda: report("weekly", day), "monthly": lambda: report("monthly", day),
-                           "health": lambda: {"sources": len(health.summary())}, "probe": probe}[st]()
+                           "health": lambda: {"sources": len(health.summary())}, "probe": probe, "media": media_assign.run}[st]()
         except Exception as e:  # noqa: BLE001
             fails += 1
             log(st, "error", f"{type(e).__name__}: {e}")

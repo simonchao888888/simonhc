@@ -1,0 +1,107 @@
+---
+import Base from '../../layouts/Base.astro';
+import { assets, THEME, THEME_ORDER, srcset, credit } from '../../lib/media';
+import { events } from '../../lib/data';
+import { getCollection } from 'astro:content';
+// 圖庫管理（Media Asset Library）：搜尋、篩選、授權與使用頻率一覽；人工換圖與重新分類送到 Worker，下一次資料管線執行時套用。
+const files = import.meta.glob('../../data/media_*.json', { eager: true, import: 'default' }) as Record<string, any>;
+const usage: Record<string, { usage_count: number; last_used_at: string | null }> = files['../../data/media_usage.json'] ?? {};
+const status = files['../../data/media_status.json'] ?? { providers: {}, skipped: [] };
+const CAT = (c: string) => (c === 'hero' ? '首頁主視覺' : THEME[c]?.zh ?? c);
+const LIC = (l: string) => (l === 'brand-original' ? '品牌原創' : l.startsWith('cc-by-sa') ? 'CC BY-SA' : l.startsWith('cc-by') ? 'CC BY' : l === 'cc0' ? 'CC0' : l === 'pd' || l === 'pdm' ? '公有領域' : l === 'pexels' ? 'Pexels' : l);
+const photos = assets.filter((a) => a.provider !== 'brand');
+const byLic: Record<string, number> = {};
+for (const a of photos) byLic[LIC(a.license_type)] = (byLic[LIC(a.license_type)] || 0) + 1;
+const totalKB = Math.round(assets.reduce((s, a) => s + (a.file_size || 0), 0) / 1024);
+const sizeOf = (a: any, w: number, ext: string) => a.files?.[`${a.storage_path.split('/').pop()}-${w}.${ext}`] ?? 0;
+const over150 = photos.filter((a) => sizeOf(a, a.widths[0], 'webp') > 150 * 1024 || sizeOf(a, a.widths[0], 'avif') > 150 * 1024);
+const articles = (await getCollection('articles')).map((a) => a.id).sort();
+const cats = ['hero', ...THEME_ORDER];
+const rows = assets.map((a) => ({ a, u: usage[a.asset_id] ?? { usage_count: 0, last_used_at: null } }));
+---
+<Base title="圖庫管理" description="Media Asset Library" noindex crumbs={[['管理後台', '/admin/'], ['圖庫管理']]} kicker="MEDIA LIBRARY"
+  lead="網站所有圖片的授權、來源與使用情形。換圖與重新分類需要登入；送出後會在下一次資料管線執行、網站重新部署時生效。">
+  <div class="wrap section">
+    <div class="kpis">
+      <div class="kpi"><div class="k">授權照片</div><div class="v">{photos.length}</div><div class="d">另有品牌預設封面 {assets.length - photos.length} 張</div></div>
+      {Object.entries(byLic).map(([k, n]) => <div class="kpi"><div class="k">{k}</div><div class="v">{n}</div><div class="d">張</div></div>)}
+      <div class="kpi"><div class="k">圖庫總大小</div><div class="v">{(totalKB / 1024).toFixed(1)} MB</div><div class="d">AVIF＋WebP＋JPEG 全尺寸</div></div>
+      <div class={`kpi ${over150.length ? 'stale' : ''}`}><div class="k">縮圖超過 150KB</div><div class="v">{over150.length}</div><div class="d">最小尺寸檔案檢查</div></div>
+    </div>
+    <p class="hint">每張照片都經過授權檢查（只收 CC0、公有領域、CC BY、CC BY-SA、Pexels），以內容雜湊與感知雜湊去除重複。新聞配圖一律不用 AI 生成照片。
+      {status.skipped?.length ? `最近一次建置略過 ${status.skipped.length} 張（授權不符、下載失敗或重複）。` : ''}</p>
+
+    <h2>人工換圖與重新分類</h2>
+    <div id="mlogin" class="card"><p class="hint" style="margin:0">請先到 <a href="/admin/">管理後台</a> 登入（編輯以上權限）。</p></div>
+    <div id="mtools" class="grid g2" hidden>
+      <form class="card" id="f-target">
+        <h3 style="margin-top:0">指定版位圖片</h3>
+        <div class="field"><label for="tk">版位</label><input id="tk" list="dl-targets" required placeholder="article:mortgage-basics、topic:realestate、event:<12 碼>" /></div>
+        <div class="field"><label for="tv">圖片 ID（留空＝取消指定，回到自動配對）</label><input id="tv" list="dl-assets" placeholder="例如 re-zhubei-weir" /></div>
+        <button class="btn" type="submit">送出</button> <span class="msg"></span>
+      </form>
+      <form class="card" id="f-cat">
+        <h3 style="margin-top:0">重新分類圖片</h3>
+        <div class="field"><label for="ck">圖片 ID</label><input id="ck" list="dl-assets" required /></div>
+        <div class="field"><label for="cv">新分類（選「—」＝恢復原分類）</label><select id="cv"><option value="">—</option>{THEME_ORDER.map((t) => <option value={t}>{THEME[t].zh}</option>)}</select></div>
+        <button class="btn" type="submit">送出</button> <span class="msg"></span>
+      </form>
+    </div>
+    <div id="mcur" hidden><h3>目前的人工指定</h3><div class="tablewrap"><table><thead><tr><th>類型</th><th>版位／圖片</th><th>指定為</th><th>更新</th></tr></thead><tbody id="ov"></tbody></table></div></div>
+    <datalist id="dl-assets">{photos.map((a) => <option value={a.asset_id}>{a.alt_text}</option>)}</datalist>
+    <datalist id="dl-targets">{[...articles.map((s) => `article:${s}`), ...THEME_ORDER.map((t) => `topic:${t}`), ...events.slice(0, 40).map((e) => `event:${e.id}`)].map((v) => <option value={v} />)}</datalist>
+
+    <h2>圖庫（{assets.length}）</h2>
+    <div class="mfilter">
+      <label class="sr" for="mq">搜尋圖庫</label><input id="mq" type="search" placeholder="搜尋 ID、說明、標籤、作者…" />
+      <label class="sr" for="mc">分類</label><select id="mc"><option value="">全部分類</option>{cats.map((c) => <option value={c}>{CAT(c)}</option>)}<option value="brand">品牌預設封面</option></select>
+      <label class="sr" for="ml">授權</label><select id="ml"><option value="">全部授權</option>{[...Object.keys(byLic), '品牌原創'].map((l) => <option>{l}</option>)}</select>
+      <span class="hint" id="mn"></span>
+    </div>
+    <div class="mgrid" id="mgrid">
+      {rows.map(({ a, u }) => (
+        <article class="mcard" data-cat={a.provider === 'brand' ? 'brand' : a.category} data-lic={LIC(a.license_type)}
+          data-q={[a.asset_id, a.alt_text, a.subcategory, ...(a.tags || []), a.author, a.institution || ''].join(' ').toLowerCase()}>
+          <picture><source type="image/webp" srcset={srcset(a, 'webp')} sizes="260px" /><img src={`${a.storage_path}-${a.widths[0]}.webp`} width="480" height="320" alt={a.alt_text} loading="lazy" decoding="async" style={`object-position:${a.focal[0]}% ${a.focal[1]}%`} /></picture>
+          <div class="mc-in">
+            <code class="mc-id">{a.asset_id}</code>
+            <p class="mc-alt">{a.alt_text}</p>
+            <p class="mc-meta"><span class="badge">{CAT(a.category)}</span> {a.subcategory && <span class="badge gray">{a.subcategory}</span>} <span class={`badge ${a.provider === 'brand' ? 'yellow' : 'green'}`}>{LIC(a.license_type)}</span>
+              {a.roles?.map((r) => <span class="badge gray">{r}</span>)}</p>
+            <p class="mc-meta hint">{credit(a) || '本站自製'}{a.institution ? `・機構 ${a.institution}` : ''}{a.country ? `・${a.country}` : ''}<br />
+              使用中 {u.usage_count} 則新聞{u.last_used_at ? `・最近 ${u.last_used_at.slice(0, 10)}` : ''}・{Math.round(a.file_size / 1024)} KB・母版 {a.width}×{a.height}</p>
+            {a.provider !== 'brand' && <a class="mc-src" href={a.source_url} rel="noopener external" target="_blank">來源與授權頁面</a>}
+          </div>
+        </article>))}
+    </div>
+    {status.skipped?.length > 0 && <>
+      <h2>最近一次建置略過的圖片</h2>
+      <ul class="hint">{status.skipped.map(([id, why]: [string, string]) => <li><code>{id}</code>：{why}</li>)}</ul>
+    </>}
+    <h2>圖片來源狀態</h2>
+    <div class="tablewrap"><table><thead><tr><th>來源</th><th>狀態</th><th>說明</th></tr></thead><tbody>
+      {Object.entries(status.providers || {}).map(([k, v]: [string, any]) => <tr><td>{v.name ?? k}</td><td><span class={`badge ${v.available ? 'green' : 'gray'}`}>{v.available ? '可用' : '未啟用'}</span></td><td class="hint">{v.note ?? ''}</td></tr>)}
+    </tbody></table></div>
+    <p class="hint">Pexels、Unsplash 與 AI 圖片服務需要在 <a href="/admin/setup/">一次性設定中心</a> 填入金鑰才會啟用；未啟用時只使用 Wikimedia Commons 與 Openverse 的開放授權圖片。</p>
+  </div>
+  <script is:inline>
+  (function(){
+    var q=document.getElementById('mq'),c=document.getElementById('mc'),l=document.getElementById('ml'),n=document.getElementById('mn'),cards=[].slice.call(document.querySelectorAll('.mcard'));
+    function f(){var s=q.value.trim().toLowerCase(),k=0;cards.forEach(function(e){var ok=(!s||e.dataset.q.indexOf(s)>=0)&&(!c.value||e.dataset.cat===c.value)&&(!l.value||e.dataset.lic===l.value);e.hidden=!ok;if(ok)k++});n.textContent='顯示 '+k+' 張'}
+    [q,c,l].forEach(function(x){x.addEventListener('input',f)});f();
+    var API=window.FIN_API||'/api',t='';try{t=sessionStorage.getItem('fin_admin_token')||''}catch(e){}
+    if(!t)return;
+    document.getElementById('mlogin').hidden=true;document.getElementById('mtools').hidden=false;document.getElementById('mcur').hidden=false;
+    function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(ch){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]})}
+    function load(){fetch(API+'/admin/media/overrides',{headers:{authorization:'Bearer '+t}}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(function(j){
+      var tb=document.getElementById('ov');tb.innerHTML=(j.items||[]).map(function(r){return '<tr><td>'+(r.kind==='target'?'版位':'分類')+'</td><td><code>'+esc(r.key)+'</code></td><td><code>'+esc(r.value)+'</code></td><td class="hint">'+esc((r.updated_at||'').slice(0,16).replace('T',' '))+'</td></tr>'}).join('')||'<tr><td colspan="4" class="hint">目前沒有人工指定。</td></tr>'
+    }).catch(function(e){document.getElementById('ov').innerHTML='<tr><td colspan="4" class="hint">無法讀取（'+esc(e.message)+'）</td></tr>'})}
+    function send(form,body){var m=form.querySelector('.msg');m.className='msg';m.textContent='送出中…';
+      fetch(API+'/admin/media/override',{method:'POST',headers:{authorization:'Bearer '+t,'content-type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json().then(function(j){if(!r.ok||!j.ok)throw new Error(j.error||('HTTP '+r.status));return j})})
+        .then(function(){m.className='msg ok';m.textContent='已儲存，下一次資料管線執行後生效';load()}).catch(function(e){m.className='msg err';m.textContent='失敗：'+e.message})}
+    document.getElementById('f-target').addEventListener('submit',function(e){e.preventDefault();send(this,{kind:'target',key:document.getElementById('tk').value.trim(),value:document.getElementById('tv').value.trim()})});
+    document.getElementById('f-cat').addEventListener('submit',function(e){e.preventDefault();send(this,{kind:'category',key:document.getElementById('ck').value.trim(),value:document.getElementById('cv').value})});
+    load();
+  })();
+  </script>
+</Base>

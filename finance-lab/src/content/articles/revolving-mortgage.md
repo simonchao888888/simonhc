@@ -28,6 +28,8 @@ pubDate: 2026-12-08
 order: 2
 level: 入門
 reviewed: false
+theme: realestate
+cover: re-facade-grid
 ---
 
 ## 定義

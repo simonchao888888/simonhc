@@ -1,9 +1,18 @@
-# PROJECT_STATE（最後更新 2026-12-08 13:35 台北）
+# PROJECT_STATE（最後更新 2026-12-08 23:40 台北）
 
-- 分支：`feat/finance-lab`（simonchao888888/simonhc）；PR 待站長合併。
-- 網站：72 頁建置成功（Actions「Finance deploy」綠燈），推到 `gh-pages-finance-preview`。
-- 資料管線：Actions 分支實測成功；10 項指標有真實資料（Fed 目標區間 3.75%–4.00%、重貼現率 2%、美 CPI/PCE/失業率/非農/10 年債、美元兌新台幣、台灣 CPI 2.33%、購置住宅貸款餘額 120,947 億元）。
-- Worker：本機完整測試通過，尚未部署到 Cloudflare（需站長帳號）。
-- 電子報：第 1 期（2026-12-08）已產生、寄送前檢查通過；未寄出（無郵件服務、總開關關閉）。
-- 目前任務：等待站長完成一次性設定（BLOCKERS.md）。
-- 下一個任務：觀察購置住宅貸款餘額修正結果、probe 結果→接台灣 CPI/GDP；合併後啟動 7 天排程測試。
+## V5.1 品牌視覺升級（功能分支 `feat/finance-visual`，待合併上線）
+- 首頁主視覺改版：左側深海軍藍文字區（H1「金融知識，是你最重要的無形資產。」、搜尋、八大主題快捷、信任標語）＋右側台北天際線照片，底部玻璃質感訂閱帶；桌機、平板、手機的搜尋與訂閱都在第一屏。
+- 圖庫：97 張開放授權照片（Wikimedia Commons、Openverse）＋8 張程式繪製的品牌預設封面，每張 20 個必填欄位、作者與授權；人工目視挑選（media-review/ 縮圖總表）→ catalog.json → GitHub Actions「Finance media」自動下載、裁切、轉檔、去重。細節見 MEDIA_LIBRARY.md。
+- 新聞配圖：資料管線 media 階段（每次 events 之後）產生 media_assignments.json；同機構建築優先、不用其他機構照片、主題與標籤相關度排序、新聞不用 AI 照片；網站同頁不重複。
+- 新頁面：/topics/（八大主題）、/topics/<主題>/、/credits/（圖片來源與授權）、/admin/media/（圖庫管理）。文章 30 篇各有不重複封面；10 張以公式計算的金融圖解；電子報封面與新聞小圖；社群分享圖（建置時產生，不自動發布）。
+- Worker 新增 media_overrides（後台換圖與重新分類）與 /media/ 一年快取；合併到 main 後由 Workers Builds 自動部署。
+
+- **已上線**：https://finance.simonhc.com（2026-12-08 17:16 台北首次部署）。
+- 程式在 `main`：PR #2（上線 V0.1）、PR #3（上線修正）。之後一律從 main 開分支；**main 有變更就會自動上線**。
+- 網站：GitHub Actions「Finance deploy」建置 72 頁 → `gh-pages-finance` 分支 → Worker 從 raw.githubusercontent 讀取（Worker 與上游各快取 5 分鐘）。上線時 40 個網址實測正常（頁面 200、不存在頁面 404、API 404 為 JSON）。
+- Worker：Cloudflare **Workers Builds** 連結 GitHub main（根目錄 `/finance-lab/worker`、監看路徑 `finance-lab/worker/*`、部署命令 `npx wrangler deploy`、預覽分支建置關閉）；自訂網域 finance.simonhc.com；D1 `simon-finance`；Cron 23:30 UTC 寄送、每 5 分鐘續寄、每小時監控。PR #3 部署版本 0b325f69（Workers Builds 檢查通過）。
+- 內部金鑰 HASH_KEY／EMAIL_ENC_KEY：每次部署前由 `worker/scripts/ensure-secrets.mjs` 檢查，缺少才在 Cloudflare 端產生。PR #3 是第一次帶這個檢查的部署，**尚待確認**是否已產生（看 Cloudflare 建置紀錄的 `[ensure-secrets]` 行，或 `/api/health` 的 `features.report` 是否為 true）。
+- 電子報：寄信服務未設定（Simon 決定稍後處理）→ 訂閱表單顯示「即將開放」；寄送總開關關閉。後台密碼 ADMIN_TOKEN 也尚未設定。
+- 資料管線：17:54 在 main 手動執行一次 collect 成功（9 個來源全部正常；10/12 指標有資料，台灣 CPI 更新到 2026-11 的 2.53%）→ 自動 commit → 網站自動重建。接著手動跑一次 events 驗證：只有時間戳變動 → 不 commit → 網站略過重建（正式環境驗證通過）。**GitHub 排程本身尚未在 main 觸發**；同 repo 主站的排程實測常延遲 1–2 小時、甚至略過（見 BLOCKERS T8）。
+- 目前任務：觀察 GitHub 排程開始在 main 觸發；寄信開放前要先解決排程延遲（BLOCKERS T8 的建議做法）。
+- 下一個任務：Simon 完成寄信設定（EMAIL_SETUP.md）→ 真實寄送測試；7 天排程測試；T1、T2 台灣指標。

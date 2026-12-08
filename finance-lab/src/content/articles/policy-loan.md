@@ -32,6 +32,9 @@ pubDate: 2026-12-08
 order: 15
 level: 入門
 reviewed: false
+theme: insurance
+cover: in-policy-1878
+diagrams: [policy-loan]
 ---
 
 ## 定義

@@ -4,7 +4,7 @@ import { chromium } from 'playwright';
 import { mkdirSync, writeFileSync } from 'node:fs';
 const BASE = process.env.BASE || 'http://localhost:4399';
 const OUT = new URL('../screenshots/', import.meta.url).pathname; mkdirSync(OUT, { recursive: true });
-const PAGES = ['/', '/learn/', '/learn/mortgage/', '/articles/mortgage-basics/', '/policy/fed/', '/policy/cbc/', '/policy/fsc/', '/daily/', '/data/', '/calendar/', '/glossary/', '/tools/', '/tools/mortgage/', '/tools/loan-cost/', '/tools/pledge/', '/tools/cashflow/', '/tools/grace/', '/tools/compound/', '/tools/inflation/', '/tools/rate-stress/', '/newsletter/', '/newsletter/archive/', '/newsletter/preferences/', '/newsletter/unsubscribe/', '/guides/', '/about/', '/sources/', '/editorial/', '/privacy/', '/disclaimer/', '/report/', '/admin/', '/admin/setup/', '/search/'];
+const PAGES = ['/', '/learn/', '/learn/mortgage/', '/articles/mortgage-basics/', '/policy/fed/', '/policy/cbc/', '/policy/fsc/', '/daily/', '/data/', '/calendar/', '/glossary/', '/tools/', '/tools/mortgage/', '/tools/loan-cost/', '/tools/pledge/', '/tools/cashflow/', '/tools/grace/', '/tools/compound/', '/tools/inflation/', '/tools/rate-stress/', '/newsletter/', '/newsletter/archive/', '/newsletter/preferences/', '/newsletter/unsubscribe/', '/guides/', '/about/', '/sources/', '/editorial/', '/privacy/', '/disclaimer/', '/report/', '/admin/', '/admin/setup/', '/search/', '/topics/', '/topics/realestate/', '/topics/bonds/', '/topics/stocks/', '/topics/policy/', '/credits/', '/admin/media/', '/newsletter/2026-12-08/'];
 const SHOTS = new Set(['/', '/articles/mortgage-basics/', '/data/', '/tools/mortgage/', '/newsletter/', '/policy/cbc/', '/admin/', '/learn/']);
 const browser = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--no-sandbox'] });
 const res = []; let fail = 0;
@@ -74,6 +74,37 @@ for (const open of [false, true]) {
   if (open) check('寄信服務開放時：訂閱表單可填寫', !disabled && btn !== '即將開放', btn);
   else check('寄信服務未開放時：訂閱表單顯示即將開放並停用', disabled && btn === '即將開放' && /即將開放/.test(await pg.textContent(`${f} .msg`)), btn);
   await c.close();
+}
+// V5.1 圖片與首屏：同頁不重複、寬高齊全（不位移）、主視覺優先載入、每張照片都在授權清單、搜尋與訂閱在第一屏
+{
+  const credits = await (await fetch(BASE + '/credits/')).text();
+  for (const [vp, size] of [['desktop', { width: 1440, height: 900 }], ['tablet', { width: 834, height: 1112 }], ['mobile', { width: 390, height: 844 }]]) {
+    const c = await browser.newContext({ viewport: size, isMobile: vp === 'mobile' }); const pg = await c.newPage();
+    await c.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.fulfill({ status: 200, body: '' }));
+    for (const path of ['/', '/topics/realestate/', '/articles/mortgage-basics/', '/daily/']) {
+      await pg.goto(BASE + path, { waitUntil: 'load' });
+      const m = await pg.evaluate(() => {
+        const imgs = [...document.querySelectorAll('main img[data-asset]')];
+        const ids = imgs.map((i) => i.dataset.asset);
+        const hero = document.querySelector('.hero2 img');
+        const pos = (sel) => { const e = document.querySelector(sel); return e ? e.getBoundingClientRect().bottom + scrollY : null; };
+        let gap = Infinity; const last = new Map(); ids.forEach((id, i) => { if (last.has(id)) gap = Math.min(gap, i - last.get(id)); last.set(id, i); });
+        return { n: imgs.length, dup: ids.length - new Set(ids).size, gap, noSize: imgs.filter((i) => !i.getAttribute('width') || !i.getAttribute('height')).length,
+          ids: [...new Set(ids)], heroPri: hero ? hero.getAttribute('fetchpriority') === 'high' && hero.getAttribute('loading') === 'eager' : null,
+          search: pos('.hero2 .search'), sub: pos('.hero2 form.subform'), vh: innerHeight };
+      });
+      if (path === '/') check(`${vp} 首頁有圖片且完全不重複`, m.n > 0 && m.dup === 0, `${m.n} 張、重複 ${m.dup}`);
+      else check(`${vp} ${path} 有圖片；長清單用完圖庫才循環（重複間隔 ≥ 5 張）`, m.n > 0 && (m.dup === 0 || m.gap >= 5), `${m.n} 張、重複 ${m.dup}、最近間隔 ${m.gap}`);
+      check(`${vp} ${path} 圖片皆標寬高（不位移）`, m.noSize === 0, String(m.noSize));
+      const unlisted = m.ids.filter((id) => !id.startsWith('brand-') && !credits.includes(`id="${id}"`));
+      check(`${vp} ${path} 照片皆列於圖片來源與授權頁`, unlisted.length === 0, unlisted.join(','));
+      if (path === '/') {
+        check(`${vp} 首頁主視覺優先載入`, m.heroPri === true);
+        check(`${vp} 首頁搜尋與訂閱都在第一屏`, m.search !== null && m.sub !== null && m.search <= m.vh && m.sub <= m.vh, `搜尋 ${Math.round(m.search)}、訂閱 ${Math.round(m.sub)}、視窗 ${m.vh}`);
+      }
+    }
+    await c.close();
+  }
 }
 // 內部連結檢查
 const ctx = await browser.newContext(); const page = await ctx.newPage();

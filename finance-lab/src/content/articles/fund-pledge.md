@@ -28,6 +28,9 @@ pubDate: 2026-12-08
 order: 13
 level: 入門
 reviewed: false
+theme: stocks
+cover: st-laptop-trading
+diagrams: [pledge]
 ---
 
 ## 定義

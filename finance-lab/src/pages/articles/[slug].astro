@@ -6,6 +6,9 @@ import { getCollection, render } from 'astro:content';
 import { CATEGORIES } from '../../content.config';
 import { toolBySlug } from '../../lib/tools';
 import { glossary } from '../../lib/data';
+import Picture from '../../components/Picture.astro';
+import { articleCover, jpegUrl, credit } from '../../lib/media';
+import { VIZ } from '../../components/viz/index';
 export async function getStaticPaths() {
   const all = await getCollection('articles');
   return all.map((a) => ({ params: { slug: a.id }, props: { a, all } }));
@@ -26,8 +29,11 @@ const ld = {
   isBasedOn: d.sources.map((s) => s.url), about: d.terms, educationalLevel: d.level, isAccessibleForFree: true,
 };
 const byline = d.reviewed ? 'Simon 審閱' : '編輯部整理（AI 輔助撰寫，尚待真人專業審閱）';
+const cover = articleCover(a);
+const cr = cover ? credit(cover) : '';
+(ld as any).image = cover ? new URL(jpegUrl(cover), Astro.site).href : undefined;
 ---
-<Base title={d.title} description={d.description} crumbs={[['融資學習中心', '/learn/'], [cat, `/learn/${d.category}/`], [d.title]]} kicker={cat} jsonld={ld} ogType="article">
+<Base title={d.title} description={d.description} crumbs={[['融資學習中心', '/learn/'], [cat, `/learn/${d.category}/`], [d.title]]} kicker={cat} jsonld={ld} ogType="article" ogImage={`/social/og/${a.id}.jpg`}>
   <div class="wrap artgrid">
     <article class="prose">
       <p class="hint">{byline}・發布 {d.pubDate.toISOString().slice(0, 10)}・<strong>查證日期 {d.verifiedAt.toISOString().slice(0, 10)}</strong>{d.updated && `・更新 ${d.updated.toISOString().slice(0, 10)}`}・閱讀約 {mins} 分鐘・<a href="/editorial/">編輯政策</a></p>
@@ -36,8 +42,10 @@ const byline = d.reviewed ? 'Simon 審閱' : '編輯部整理（AI 輔助撰寫�
         <button type="button" data-m="m3" aria-pressed="true">3 分鐘圖文</button>
         <button type="button" data-m="adv" aria-pressed="false">進階學習</button>
       </div>
+      {cover && <figure class="cover"><Picture asset={cover} priority sizes="(max-width: 980px) 100vw, 760px" />{cr && <figcaption>圖片：<a href={cover.source_url} rel="noopener external" target="_blank">{cr}</a>（圖片僅為主題示意，非文中案例的實際標的）</figcaption>}</figure>}
       <section class="summary30" aria-labelledby="s30"><h2 id="s30">30 秒摘要</h2><ul>{d.summary.map((s) => <li>{s}</li>)}</ul></section>
       <div class="body">
+        {d.diagrams.map((id) => { const V = VIZ[id]?.C; return V ? <V /> : null; })}
         {d.chart && <Chart {...d.chart} />}
         <Content />
       </div>

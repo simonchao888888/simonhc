@@ -14,7 +14,7 @@
 from __future__ import annotations
 import json, subprocess, sys
 
-LOG_FILES = {"automation_log.json", "automation_jobs.json", "sources_health_view.json", "probe.json"}
+LOG_FILES = {"automation_log.json", "automation_jobs.json", "sources_health_view.json", "probe.json", "media_usage.json", "ai_usage.json"}
 TIME_KEYS = {"updated_at", "generated_at", "at", "fetched_at", "collected_at", "checked_at", "last_checked"}
 ITEM_VOLATILE = TIME_KEYS | {"score", "scores"}
 

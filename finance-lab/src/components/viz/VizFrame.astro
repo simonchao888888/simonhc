@@ -1,0 +1,17 @@
+---
+// 金融圖解外框：標題、關鍵數字、圖、圖例、假設／公式／來源、數值表格
+interface Props { id: string; title: string; kicker?: string; stats?: [string, string][]; legend?: [string, string][]; assume?: string; formula?: string; source?: string; table?: { head: string[]; rows: (string | number)[][] } }
+const { id, title, kicker = '金融圖解', stats = [], legend = [], assume, formula, source, table } = Astro.props;
+---
+<figure class="viz" id={`viz-${id}`} aria-labelledby={`viz-${id}-t`}>
+  <header class="viz-h"><span class="viz-k">{kicker}</span><h3 id={`viz-${id}-t`}>{title}</h3></header>
+  {stats.length > 0 && <ul class="viz-stats">{stats.map(([v, k]) => <li><b>{v}</b><span>{k}</span></li>)}</ul>}
+  <div class="viz-plot"><slot /></div>
+  {legend.length > 0 && <ul class="viz-legend">{legend.map(([c, n]) => <li><i style={`background:${c}`}></i>{n}</li>)}</ul>}
+  <figcaption>
+    {assume && <p><strong>假設條件：</strong>{assume}</p>}
+    {formula && <p><strong>公式：</strong>{formula}</p>}
+    {source && <p><strong>依據：</strong><Fragment set:html={source} /></p>}
+  </figcaption>
+  {table && <details><summary>查看數值表格</summary><div class="tablewrap"><table><thead><tr>{table.head.map((h) => <th>{h}</th>)}</tr></thead><tbody>{table.rows.map((r) => <tr>{r.map((c, i) => <td class={i ? 'num' : ''}>{c}</td>)}</tr>)}</tbody></table></div></details>}
+</figure>

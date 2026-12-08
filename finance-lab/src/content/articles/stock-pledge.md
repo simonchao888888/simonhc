@@ -29,6 +29,9 @@ pubDate: 2026-12-08
 order: 12
 level: 進階
 reviewed: false
+theme: stocks
+cover: st-twse-display
+diagrams: [pledge]
 ---
 
 ## 定義

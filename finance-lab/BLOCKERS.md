@@ -3,14 +3,14 @@
 ## 一、需要站長親自完成（一次性設定，也列在 /admin/setup/）
 | # | 事項 | 為什麼無法代勞 | 影響 |
 |---|---|---|---|
-| 1 | 合併 PR `feat/finance-lab` 到 main | 正式部署需站長授權 | 合併前排程不會每日執行（只在分支 push 時驗證） |
-| 2 | Cloudflare：建立 D1、設定 Worker secrets、`wrangler deploy`、綁定 finance.simonhc.com | 需要 Cloudflare 帳號登入與 DNS 權限；不可擅自修改正式 DNS | 訂閱表單、後台 API 尚無正式端點 |
-| 3 | 郵件服務帳號（建議 Resend Pro）＋ simonhc.com 寄件網域驗證（SPF/DKIM/DMARC） | 需付費方案與網域所有權驗證；不可擅自購買 | 無法寄確認信，訂閱 API 會回「即將開放」 |
+| 1 | ✅ 合併到 main（2026-12-08，PR #2、#3） | — | 已完成 |
+| 2 | ✅ Cloudflare Worker＋D1＋finance.simonhc.com（Workers Builds 自動部署）；⏳ 後台密碼 `ADMIN_TOKEN` 仍需在 Cloudflare 新增（DEPLOYMENT.md 第二節） | 後台密碼必須由本人設定與保管 | 後台與一次性設定中心目前無法登入 |
+| 3 | 郵件服務帳號（建議 Resend Pro）＋ simonhc.com 寄件網域驗證（SPF/DKIM/DMARC）＋把 `RESEND_API_KEY` 加到 Worker（Simon 決定稍後處理） | 需付費方案、網域所有權驗證與修改正式 DNS；不可擅自購買或改 DNS | 訂閱表單顯示「即將開放」，不會寄任何信 |
 | 4 | 營運主體資訊（個人或公司名稱、聯絡地址） | 法律資訊需本人提供 | 隱私權政策與電子報頁尾目前顯示「待設定」 |
 | 5 | AI API 金鑰（選用） | 需另開 API 帳戶並付費；Claude 訂閱不含 API 額度 | 目前規則萃取：只發布官方標題與連結，不產生摘要 |
-| 6 | 授權測試信箱（TEST_RECIPIENTS） | 需站長指定 | 無法寄送測試信 |
+| 6 | ✅ 授權測試信箱：`TEST_RECIPIENTS = simon.chao888@gmail.com`（wrangler.toml） | — | 寄信服務設定後即可寄測試信 |
 | 7 | 30 篇文章真人審閱 | AI 不得自行宣稱完成專業審核 | 文章標示「尚待真人專業審閱」 |
-| 8 | 7 天連續排程測試 | 需合併 main 後經過 7 天 | 測試進行中，尚不能宣稱通過 |
+| 8 | 7 天連續排程測試 | 需 main 上的排程連續運作 7 天 | 從排程第一次在 main 觸發起算，尚不能宣稱通過 |
 
 ## 二、技術上仍未解決
 | # | 問題 | 現況 | 下一步 |
@@ -22,3 +22,7 @@
 | T5 | 既有 EP53–EP72 課程 | repo、記憶與對話紀錄中都找不到課程檔案 | 請提供檔案位置後整合為文章或影音頁 |
 | T6 | 熱門內容／網站回訪統計 | 後台尚無流量資料來源 | 建議開啟 Cloudflare Web Analytics（免費、無 Cookie）後串接 |
 | T7 | 台灣央行 2026 年 12 月與 2027 年理監事會日期 | 官方尚未查到公告 | 公告後加入 calendar.json |
+| T8 | GitHub 排程不準時 | 合併後 40 分鐘仍未見排程觸發；同 repo 主站「Update news」設定每 6 小時，實際常晚 1–2 小時、一天只跑 2 次。手動執行（workflow_dispatch）則幾秒內開始。網站資料晚一點更新可接受，但 06:30 產生電子報、07:30 寄送不能依賴 GitHub 排程 | 開放寄信前：由 Worker 的 Cloudflare Cron 準時呼叫 GitHub「手動執行」API 觸發管線（需 Simon 建立只限 simonhc、Actions 寫入權限的 GitHub 細粒度 Token，存成 Worker secret），GitHub 排程保留為備援 |
+| T9 | 內部金鑰自動產生的結果 | PR #3 部署已帶入檢查，但上線驗證時瀏覽器連線中斷，尚未看到結果 | 看 Cloudflare 建置紀錄 `[ensure-secrets]` 行或 `/api/health` 的 `features.report` |
+| T10 | 官方事件照片（圖庫 tier 1） | Fed、央行、ECB 官網照片的授權條款各不相同，未逐一確認前不收錄；目前新聞配圖用 Wikimedia Commons 上已標明公有領域或 CC 授權的機構建築照片 | 逐一確認官網使用條款後，加進 catalog.json 並標 tier 1 |
+| T11 | 部分示意照片解析度只有約 1000px | Openverse 收錄的 rawpixel、StockSnap 圖片只提供約 1000px 版本（原尺寸需登入下載，不繞過），已補原生寬度並只用在小版位 | 有 Pexels 金鑰後可改用 Pexels 高解析度同類照片 |

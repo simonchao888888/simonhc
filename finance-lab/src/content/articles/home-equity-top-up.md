@@ -30,6 +30,9 @@ pubDate: 2026-12-08
 order: 3
 level: 入門
 reviewed: false
+theme: realestate
+cover: re-daan-old-apartment
+diagrams: [amortization]
 ---
 
 ## 定義

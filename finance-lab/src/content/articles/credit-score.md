@@ -32,6 +32,8 @@ pubDate: 2026-12-08
 order: 8
 level: 入門
 reviewed: false
+theme: banking
+cover: bk-column-capitals
 ---
 
 ## 定義

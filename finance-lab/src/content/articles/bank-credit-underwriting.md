@@ -29,6 +29,9 @@ pubDate: 2026-12-08
 order: 7
 level: 進階
 reviewed: false
+theme: banking
+cover: bk-hall-sf-bw
+diagrams: [credit-process]
 ---
 
 ## 定義

@@ -1,0 +1,58 @@
+# Simon 金融知識研究所｜圖片庫（Media Asset Library）
+# - 功能分支修改 pipeline/media/queries.json → 探索候選圖片，產生縮圖總表（media-review/）供人工挑選
+# - 修改 pipeline/media/catalog.json（挑選結果）→ 從授權來源下載、轉成 AVIF／WebP／JPEG 多尺寸、去重、寫入 src/data/media.json
+# 只使用允許商用與改作的授權（CC0、公有領域、CC BY、CC BY-SA、Pexels）；不使用付費圖庫、不抓 Google 圖片搜尋結果。
+name: Finance media
+on:
+  push:
+    branches: [main, 'feat/finance-visual']
+    paths: ['finance-lab/pipeline/media/**', '.github/workflows/finance-media.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: finance-media, cancel-in-progress: false }
+jobs:
+  media:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    defaults: { run: { working-directory: finance-lab } }
+    env:
+      PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+      UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}
+      IMAGE_AI_PROVIDER: ${{ vars.IMAGE_AI_PROVIDER }}
+      IMAGE_AI_API_KEY: ${{ secrets.IMAGE_AI_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0, ref: '${{ github.ref }}' }  # 取分支最新狀態（前一次排隊的建置可能已推送圖庫），避免保存時衝突
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install --quiet pillow
+      - name: 判斷這次要做什麼
+        id: what
+        run: |
+          BEFORE='${{ github.event.before }}'
+          if [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ] || ! git cat-file -e "$BEFORE" 2>/dev/null; then BEFORE=$(git merge-base origin/main HEAD); fi
+          CH=$(git diff --name-only "$BEFORE" HEAD); echo "$CH"
+          D=no; B=no
+          if [ "${{ github.ref_name }}" != "main" ] && echo "$CH" | grep -q 'pipeline/media/queries.json'; then D=yes; fi
+          if echo "$CH" | grep -qE 'pipeline/media/(catalog\.json|build\.py|images\.py)' || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then B=yes; fi
+          echo "discover=$D" >> "$GITHUB_OUTPUT"; echo "build=$B" >> "$GITHUB_OUTPUT"
+      - name: 探索候選圖片（只在功能分支）
+        if: steps.what.outputs.discover == 'yes'
+        timeout-minutes: 30
+        run: python3 -m pipeline.media.discover
+      - name: 建立圖片庫（下載、轉檔、去重、授權紀錄）
+        if: steps.what.outputs.build == 'yes' && hashFiles('finance-lab/pipeline/media/catalog.json') != ''
+        run: python3 -m pipeline.media.build
+      - name: 保存結果（前面步驟逾時也保存已完成的部分）
+        if: always()
+        run: |
+          git config user.name "finance-bot"; git config user.email "finance-bot@users.noreply.github.com"
+          for p in media-review public/media src/data/media.json src/data/media_status.json; do [ -e "$p" ] && git add -A "$p"; done
+          git diff --cached --quiet && { echo "沒有變動"; exit 0; }
+          git commit -q -m "media: 更新圖片庫 $(date -u -d '+8 hours' '+%Y-%m-%d %H:%M')"
+          for i in 1 2 3; do
+            if git pull --rebase -q origin '${{ github.ref_name }}' && git push -q origin 'HEAD:${{ github.ref_name }}'; then exit 0; fi
+            git rebase --abort 2>/dev/null || true; sleep 5
+          done
+          echo "::error::圖庫結果推送失敗（分支在建置期間有新的圖庫 commit），請重新執行這個工作流程"; exit 1

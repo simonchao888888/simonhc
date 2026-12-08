@@ -1,0 +1,29 @@
+---
+import VizFrame from './VizFrame.astro';
+const A: [string, number, string][] = [['自住房', 1500, '#10243A'], ['股票與基金', 150, '#2457A6'], ['定期存款', 100, '#6C8FC7'], ['現金與活存', 60, '#9FB6DA'], ['汽車', 50, '#C9D3E0']];
+const Lb: [string, number, string][] = [['房貸', 900, '#B89B62'], ['車貸', 30, '#D9C7A0'], ['信用卡', 5, '#EADFC6']];
+const TA = A.reduce((n, a) => n + a[1], 0), TL = Lb.reduce((n, a) => n + a[1], 0), NW = TA - TL;
+const W = 520, H = 190, L = 10, Rm = 10, bw = W - L - Rm, x = (v: number) => L + bw * (v / TA);
+const row = (items: [string, number, string][], yy: number) => { let acc = 0; return items.map(([n, v, c]) => { const r = { n, v, c, x0: x(acc), w: x(acc + v) - x(acc), y: yy }; acc += v; return r; }); };
+const r1 = row(A, 36), r2 = row([...Lb, ['淨值', NW, '#1F7A4D']], 122);
+const f = (n: number) => n.toLocaleString('zh-TW');
+const dark = ['#10243A', '#2457A6', '#1F7A4D', '#6C8FC7'];
+---
+<VizFrame id="balance-sheet" title="家庭資產負債表：擁有什麼、欠了什麼、真正剩多少"
+  stats={[[`${f(TA)} 萬`, '總資產'], [`${f(TL)} 萬`, '總負債'], [`${f(NW)} 萬`, '淨值'], [`${(TL / TA * 100).toFixed(1)}%`, '負債比（總負債÷總資產）']]}
+  legend={[...A, ...Lb, ['淨值', NW, '#1F7A4D']].map(([n, v, c]) => [c as string, `${n} ${f(v as number)} 萬`] as [string, string])}
+  assume="陳家某年 12 月 31 日的假設資產負債（單位：萬元），與本站〈個人／家庭資產負債表〉案例相同；資產以當日可變現價值估計。"
+  formula="淨值 ＝ 總資產 − 總負債；負債比 ＝ 總負債 ÷ 總資產。資產集中在自住房時，房價下跌 20% 會讓淨值減少約 32%（槓桿效果）。"
+  source="家庭財務報表的基本結構（教育示意）。"
+  table={{ head: ['項目', '金額（萬元）'], rows: [...A.map(([n, v]) => [`資產｜${n}`, f(v)]), ...Lb.map(([n, v]) => [`負債｜${n}`, f(v)]), ['淨值', f(NW)]] }}>
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`上方長條為資產合計 ${f(TA)} 萬元，下方長條為負債 ${f(TL)} 萬元加淨值 ${f(NW)} 萬元，兩者等長`}>
+    <text x={L} y={26} class="note">資產　{f(TA)} 萬</text>
+    <text x={L} y={112} class="note">負債＋淨值　{f(TA)} 萬</text>
+    {[...r1, ...r2].map((r) => <g>
+      <rect x={r.x0} y={r.y} width={Math.max(r.w - 1.5, 1)} height="46" fill={r.c} />
+      {r.w > 120 && <text x={r.x0 + 10} y={r.y + 29} class={dark.includes(r.c) ? 'ax inv' : 'ax'}>{r.n} {f(r.v)}</text>}
+    </g>)}
+    <line x1={x(TL)} x2={x(TL)} y1={116} y2={178} stroke="#10243A" stroke-dasharray="3 3" />
+    <text x={x(TL) + 6} y={186} class="ax">負債 {f(TL)} ｜ 淨值 {f(NW)}</text>
+  </svg>
+</VizFrame>

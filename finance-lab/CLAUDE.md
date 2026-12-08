@@ -4,8 +4,8 @@
 
 ## 專案是什麼
 - finance.simonhc.com：免費金融與融資教育網站＋每日「Simon 金融早報」。
-- 位置：simonhc repo 的 `finance-lab/` 子資料夾，開發分支 `feat/finance-lab`（不影響 simonhc.com 主站）。
-- 組成：Astro 靜態網站（src/）、Python 資料管線（pipeline/）、Cloudflare Worker＋D1（worker/）、GitHub Actions 排程（../.github/workflows/finance-*.yml）。
+- 位置：simonhc repo 的 `finance-lab/` 子資料夾（不影響 simonhc.com 主站）。**已上線**：main 有變更就自動部署，開發一律從 main 開新分支、經 PR 合併。
+- 組成：Astro 靜態網站（src/）、Python 資料管線（pipeline/）、Cloudflare Worker＋D1（worker/，由 Cloudflare Workers Builds 部署）、GitHub Actions 排程（../.github/workflows/finance-*.yml）。
 
 ## 不可違反的規則
 1. 只做金融教育：不推薦個股、不給買賣訊號、不代操、不賣金融商品、不做貸款媒合、不保證獲利、不虛構證照或合作關係。
@@ -22,6 +22,6 @@ npm install && npm run build                    # 網站（含 Pagefind 搜尋�
 node --test tests/*.test.mjs                    # 公式單元測試
 python3 -m unittest discover -s pipeline/tests -t .   # 管線測試（自動使用測試資料夾，不碰正式資料）
 FIN_ENV=test python3 -m pipeline.run all        # 本機乾跑管線（寫到 pipeline/.cache/test-data）
-cd worker && npm install && npm test            # Worker 端對端測試（本機 D1，信件寫入 dev_outbox）
+cd worker && npm install && npm test            # Worker 單元測試＋端對端測試（本機 D1，信件寫入 dev_outbox）
 npm i --no-save playwright && node tests/e2e/run.mjs   # 瀏覽器測試（需先在 4399 埠提供 dist/）
 ```

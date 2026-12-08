@@ -30,6 +30,8 @@ pubDate: 2026-12-08
 order: 25
 level: 入門
 reviewed: false
+theme: banking
+cover: bk-vault-door
 ---
 
 ## 定義

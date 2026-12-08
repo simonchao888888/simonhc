@@ -4,6 +4,9 @@ import Subscribe from '../../components/Subscribe.astro';
 import { getCollection } from 'astro:content';
 import { CATEGORIES } from '../../content.config';
 import { TOOLS } from '../../lib/tools';
+import ArticleCard from '../../components/ArticleCard.astro';
+import Picture from '../../components/Picture.astro';
+import { themeCover, credit } from '../../lib/media';
 export function getStaticPaths() { return Object.keys(CATEGORIES).map((cat) => ({ params: { cat } })); }
 const { cat } = Astro.params as { cat: keyof typeof CATEGORIES };
 const name = CATEGORIES[cat];
@@ -18,14 +21,25 @@ const LEAD: Record<string, string> = {
   tech: '科技業的薪資結構（底薪、獎金、分紅、員工持股）在銀行授信時怎麼被認定，以及如何準備財力證明。',
   risk: '借錢之前先算風險：流動性、利率、信用、質押追繳、詐騙辨識與財務壓力測試。',
 };
+const CAT_THEME: Record<string, string> = { mortgage: 'realestate', credit: 'banking', asset: 'stocks', business: 'business', basics: 'policy', tech: 'tech', risk: 'insurance' };
+const used = new Set<string>();
+const banner = themeCover(CAT_THEME[cat], used);
+const cr = banner ? credit(banner) : '';
 const ld = { '@context': 'https://schema.org', '@type': 'CollectionPage', name, hasPart: list.map((a) => ({ '@type': 'Article', headline: a.data.title, url: new URL(`/articles/${a.id}/`, Astro.site).href })) };
 ---
-<Base title={name} description={`${name}：${LEAD[cat]}`.slice(0, 150)} crumbs={[['融資學習中心', '/learn/'], [name]]} kicker="LEARNING CENTER" lead={LEAD[cat]} jsonld={ld}>
+<Base title={name} description={`${name}：${LEAD[cat]}`.slice(0, 150)} crumbs={[['融資學習中心', '/learn/'], [name]]} head={false} jsonld={ld}>
+  <section class="banner">
+    <Picture asset={banner} priority sizes="100vw" />
+    <div class="wrap">
+      <nav class="crumbs" aria-label="麵包屑"><a href="/">首頁</a> ／ <a href="/learn/">融資學習中心</a> ／ <span>{name}</span></nav>
+      <span class="kicker">Learning Center</span>
+      <h1>{name}</h1>
+      <p class="lead">{LEAD[cat]}</p>
+    </div>
+    {cr && <span class="credit-line"><a href={banner!.source_url} rel="noopener external" target="_blank">圖片：{cr}</a></span>}
+  </section>
   <div class="wrap section">
-    <div class="grid g2">{list.map((a) => (
-      <a class="card" href={`/articles/${a.id}/`}><span class="badge">{a.data.level}</span><h3>{a.data.title}</h3><p>{a.data.description}</p>
-        <ul class="hint" style="margin:10px 0 0;padding-left:1.1em">{a.data.summary.slice(0, 2).map((s) => <li>{s}</li>)}</ul>
-        <p class="meta">查證日期 {a.data.verifiedAt.toISOString().slice(0, 10)}</p></a>))}</div>
+    <div class="acards">{list.map((a) => <ArticleCard a={a} used={used} />)}</div>
     {tools.length > 0 && <><h2>相關試算工具</h2><div class="grid">{tools.map((t) => <a class="card" href={`/tools/${t.slug}/`}><h3>{t.name}</h3><p>{t.short}</p></a>)}</div></>}
     <div style="margin-top:36px"><Subscribe source={`learn-${cat}`} compact /></div>
   </div>

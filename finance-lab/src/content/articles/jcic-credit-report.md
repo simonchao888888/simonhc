@@ -31,6 +31,8 @@ pubDate: 2026-12-08
 order: 9
 level: 入門
 reviewed: false
+theme: banking
+cover: bk-safe-boxes
 ---
 
 ## 定義

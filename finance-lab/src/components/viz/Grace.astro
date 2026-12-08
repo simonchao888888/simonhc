@@ -1,0 +1,29 @@
+---
+import VizFrame from './VizFrame.astro';
+import { graceSeries } from '../../lib/vizmath.mjs';
+const P = 8_000_000, R = 2.2, Y = 30, G = 24;
+const s = graceSeries({ principal: P, rate: R, years: Y, graceMonths: G });
+const W = 520, H = 250, L = 46, Rm = 10, T = 20, B = 30, N = Y * 12;
+const max = 40_000, x = (m: number) => L + (W - L - Rm) * (m / N), y = (v: number) => T + (H - T - B) * (1 - v / max);
+const f = (n: number) => Math.round(n).toLocaleString('zh-TW');
+const path = (arr: number[]) => arr.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(v).toFixed(1)} L${x(i + 1).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+const sm = s.summary;
+---
+<VizFrame id="grace" title="寬限期的現金流：前 2 年只繳利息，之後月付金跳升"
+  stats={[[f(sm.graceInterestOnly), '寬限期內每月（元）'], [f(sm.afterGracePayment), '寬限期後每月（元）'], [`+${f(sm.paymentJump)}`, '月付金增加（元）'], [`+${f(sm.extraInterest)}`, '總利息多付（元）']]}
+  legend={[['#B89B62', '有 2 年寬限期'], ['#2457A6', '沒有寬限期']]}
+  assume="貸款 800 萬元、30 年、年利率 2.2% 固定；寬限期 24 個月只繳利息，之後以剩餘 28 年本息平均攤還。"
+  formula="寬限期內月付＝本金 × r；寬限期後月付＝本金 × r ÷〔1 −（1 ＋ r）^−(n−寬限期數)〕。"
+  source="與本站寬限期試算器同一公式；實際寬限期長短受央行選擇性信用管制與銀行規定影響。"
+  table={{ head: ['期間', '有寬限期（元）', '無寬限期（元）'], rows: [['第 1–24 期', f(s.withGrace[0]), f(s.noGrace[0])], ['第 25–360 期', f(s.withGrace[G]), f(s.noGrace[G])]] }}>
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`橫軸為貸款第 0 到 30 年；每月應繳金額：寬限期內 ${f(sm.graceInterestOnly)} 元，期滿跳升到 ${f(sm.afterGracePayment)} 元；無寬限期固定 ${f(sm.normalPayment)} 元`}>
+    <rect x={x(0)} y={T} width={x(G) - x(0)} height={H - T - B} fill="#F4F6F9" />
+    <text x={x(G / 2)} y={T + 14} text-anchor="middle" class="note">寬限期</text>
+    {[0, 10_000, 20_000, 30_000, 40_000].map((t) => <g><line x1={L} x2={W - Rm} y1={y(t)} y2={y(t)} class="grid" /><text x={L - 6} y={y(t) + 4} text-anchor="end" class="ax">{t / 10_000}萬</text></g>)}
+    <path d={path(s.noGrace)} fill="none" stroke="#2457A6" stroke-width="2.5" />
+    <path d={path(s.withGrace)} fill="none" stroke="#B89B62" stroke-width="3" />
+    <line x1={x(G)} x2={x(G)} y1={y(s.withGrace[0])} y2={y(s.withGrace[G])} stroke="#B3261E" stroke-width="1.5" stroke-dasharray="4 3" />
+    <text x={x(G) + 6} y={(y(s.withGrace[0]) + y(s.withGrace[G])) / 2} class="note warn">+{f(sm.paymentJump)} 元／月</text>
+    {[0, 5, 10, 15, 20, 25, 30].map((yr) => <text x={x(yr * 12)} y={H - B + 16} text-anchor="middle" class="ax">{yr}</text>)}
+  </svg>
+</VizFrame>

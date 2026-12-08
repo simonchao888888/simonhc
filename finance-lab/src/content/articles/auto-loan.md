@@ -29,6 +29,8 @@ pubDate: 2026-12-08
 order: 5
 level: 入門
 reviewed: false
+theme: banking
+cover: bz-car-assembly
 ---
 
 ## 定義

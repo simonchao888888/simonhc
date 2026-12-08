@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import Picture from '../components/Picture.astro';
+import { assets, THEME } from '../lib/media';
+const photos = assets.filter((a) => a.provider !== 'brand');
+const brand = assets.filter((a) => a.provider === 'brand');
+const groups = [...new Set(photos.map((a) => a.category))];
+const name = (c: string) => (c === 'hero' ? '首頁主視覺' : THEME[c]?.zh ?? c);
+---
+<Base title="圖片來源與授權" description="Simon 金融知識研究所使用的每張圖片：作者、來源、授權與使用條件。只使用允許商用與改作的授權圖片，不使用來源不明的圖片。" crumbs={[['圖片來源與授權']]} kicker="CREDITS" lead="本站照片來自 Wikimedia Commons、Openverse 等合法來源，逐張記錄作者、來源網址與授權；品牌插圖為本站以程式自行繪製。">
+  <div class="wrap section">
+    <div class="notice"><p style="margin:0 0 6px"><strong>使用原則</strong></p>
+      <ul style="margin:0;padding-left:1.2em">
+        <li>只使用公有領域、CC0、CC BY、CC BY-SA 或 Pexels 授權等允許商用與改作的圖片；不使用 NC（非商業）、ND（禁止改作）或授權不明的圖片，也不從 Google 圖片搜尋取用。</li>
+        <li>照片只作為主題示意，不代表文中提到的任何金融機構、商品或案例；本站與圖片中的機構沒有合作或代言關係。</li>
+        <li>CC BY-SA 圖片製作的社群分享圖，同樣以 CC BY-SA 授權分享。AI 生成圖片（若有）一律標示，且不會用來冒充真實新聞事件、人物或官方照片。</li>
+        <li>發現圖片授權或內容有誤，請由<a href="/report/?page=%2Fcredits%2F">內容錯誤回報</a>告訴我們，我們會盡快更換。</li>
+      </ul></div>
+    <p class="hint" style="margin-top:14px">共 {photos.length} 張授權照片、{brand.length} 張品牌插圖。</p>
+    {groups.map((g) => <section><h2>{name(g)}</h2>
+      <ul class="credits">{photos.filter((a) => a.category === g).map((a) => (
+        <li id={a.asset_id}><Picture asset={a} sizes="96px" />
+          <div><strong>{a.alt_text}</strong>
+            <p class="cr-file">原始檔名：{(a.title || a.asset_id).replace(/\.(jpe?g|png|tiff?)$/i, '')}</p>
+            <p>作者：{a.author || '未署名'}</p>
+            <p>來源：<a href={a.source_url} rel="noopener external" target="_blank">{a.provider_name}</a>・授權：{a.license_url ? <a href={a.license_url} rel="noopener external license" target="_blank">{a.license_name}</a> : a.license_name}</p>
+            <p>{a.usage_rights}</p></div></li>))}</ul></section>)}
+    <h2>品牌插圖</h2>
+    <ul class="credits">{brand.map((a) => <li><Picture asset={a} sizes="96px" /><div><strong>{THEME[a.category]?.zh}預設封面</strong><p>{a.usage_rights}</p></div></li>)}</ul>
+  </div>
+</Base>

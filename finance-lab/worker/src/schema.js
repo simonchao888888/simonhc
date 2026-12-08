@@ -1,5 +1,5 @@
 // 由 scripts_embed_schema.mjs 自動產生，請勿手動修改
-export const SCHEMA_VERSION = "0001_init.sql";
+export const SCHEMA_VERSION = "0001_init.sql,0002_media.sql";
 export const STATEMENTS = [
  "CREATE TABLE IF NOT EXISTS subscribers (\n  id TEXT PRIMARY KEY,\n  email_hash TEXT NOT NULL UNIQUE,\n  email_enc TEXT NOT NULL,\n  email_hint TEXT NOT NULL,                 -- 遮罩後顯示用，例如 s***@gmail.com\n  status TEXT NOT NULL CHECK (status IN ('pending','active','unsubscribed','bounced','complained','deleted')),\n  source TEXT,\n  created_at TEXT NOT NULL,\n  confirmed_at TEXT,\n  unsubscribed_at TEXT,\n  confirm_sent_count INTEGER NOT NULL DEFAULT 0,\n  last_confirm_sent_at TEXT,\n  updated_at TEXT NOT NULL\n)",
  "CREATE INDEX IF NOT EXISTS idx_sub_status ON subscribers(status)",
@@ -37,5 +37,6 @@ export const STATEMENTS = [
  "CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT NOT NULL, updated_at TEXT NOT NULL)",
  "INSERT OR IGNORE INTO settings (key, value, updated_at) VALUES ('send_enabled', 'false', datetime('now')), ('pipeline_paused', 'false', datetime('now'))",
  "CREATE TABLE IF NOT EXISTS dev_outbox (id INTEGER PRIMARY KEY AUTOINCREMENT, to_hash TEXT NOT NULL, to_hint TEXT, subject TEXT, text TEXT, headers TEXT, at TEXT NOT NULL)",
- "CREATE TABLE IF NOT EXISTS content_reports (id INTEGER PRIMARY KEY AUTOINCREMENT, page TEXT, category TEXT NOT NULL, message TEXT NOT NULL, contact_enc TEXT, status TEXT NOT NULL DEFAULT 'new', at TEXT NOT NULL)"
+ "CREATE TABLE IF NOT EXISTS content_reports (id INTEGER PRIMARY KEY AUTOINCREMENT, page TEXT, category TEXT NOT NULL, message TEXT NOT NULL, contact_enc TEXT, status TEXT NOT NULL DEFAULT 'new', at TEXT NOT NULL)",
+ "CREATE TABLE IF NOT EXISTS media_overrides (\n  kind TEXT NOT NULL CHECK (kind IN ('target', 'category')),\n  key TEXT NOT NULL,\n  value TEXT NOT NULL,\n  updated_by TEXT,\n  updated_at TEXT NOT NULL,\n  PRIMARY KEY (kind, key)\n)"
 ];

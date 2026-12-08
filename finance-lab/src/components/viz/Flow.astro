@@ -1,0 +1,7 @@
+---
+// 流程圖（HTML＋CSS，手機自動改成直式）
+interface Step { t: string; d: string; tag?: string }
+interface Props { steps: Step[]; note?: string }
+const { steps } = Astro.props;
+---
+<ol class="flow">{steps.map((s, i) => <li><span class="flow-n">{String(i + 1).padStart(2, '0')}</span><strong>{s.t}</strong><p>{s.d}</p>{s.tag && <em>{s.tag}</em>}</li>)}</ol>
