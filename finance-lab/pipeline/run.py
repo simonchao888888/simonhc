@@ -72,18 +72,39 @@ def report(kind: str, day: date) -> dict:
     return r
 
 
+def probe() -> dict:
+    """端點探勘：下載候選官方開放資料的詮釋資料與前 15 行，寫入 probe.json，供人工確認格式後撰寫解析器。"""
+    from . import parsers
+    from .common import fetch
+    out = {}
+    for ds in ("9158", "6019", "6549"):
+        try:
+            urls = parsers.datagov_meta(fetch(f"https://data.gov.tw/api/v2/rest/dataset/{ds}", accept="application/json"))
+            head = fetch(urls[0], accept="text/csv")[:4000]
+            for enc in ("utf-8-sig", "big5", "cp950"):
+                try:
+                    txt = head.decode(enc); break
+                except UnicodeDecodeError:
+                    txt = head.decode("utf-8", "replace")
+            out[ds] = {"urls": urls[:5], "head": txt.splitlines()[:15]}
+        except Exception as e:  # noqa: BLE001
+            out[ds] = {"error": str(e)[:300]}
+    save("probe.json", {"at": iso(), "datasets": out})
+    return {k: ("ok" if "head" in v else v["error"][:80]) for k, v in out.items()}
+
+
 def main(argv: list[str]) -> int:
     stage = argv[0] if argv else "all"
     day = date.fromisoformat(argv[1]) if len(argv) > 1 else now().date()
     results, fails = {}, 0
-    plan = {"all": ["indicators", "events", "newsletter", "precheck"], "daily": ["indicators", "events", "newsletter", "precheck"]}.get(stage, [stage])
+    plan = {"all": ["indicators", "events", "newsletter", "precheck", "probe"], "daily": ["indicators", "events", "newsletter", "precheck"]}.get(stage, [stage])
     for st in plan:
         try:
             results[st] = {"indicators": indicators.run, "events": events.run,
                            "newsletter": lambda: {k: v for k, v in newsletter.build(day).items() if k in ("number", "mode", "subject")},
                            "precheck": lambda: precheck(day), "send": lambda: send(day),
                            "weekly": lambda: report("weekly", day), "monthly": lambda: report("monthly", day),
-                           "health": lambda: {"sources": len(health.summary())}}[st]()
+                           "health": lambda: {"sources": len(health.summary())}, "probe": probe}[st]()
         except Exception as e:  # noqa: BLE001
             fails += 1
             log(st, "error", f"{type(e).__name__}: {e}")

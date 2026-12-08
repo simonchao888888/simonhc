@@ -77,6 +77,20 @@ def build_one(ind: dict, prev: dict | None) -> dict:
         out.update(value=rows[0]["rediscount"], period=rows[0]["date"],
                    extra={"secured": rows[0]["secured"], "short": rows[0]["short"]},
                    history=[{"date": r["date"], "v": r["rediscount"]} for r in reversed(rows[:16])])
+    elif sid == "cbc_press" and ind["id"] == "tw_mortgage_rate":
+        # 央行每月新聞稿「○○年○月五大銀行新承做放款平均利率」：從新聞列表找最新一則，讀原文取「購屋貸款」利率
+        raw = fetch("https://www.cbc.gov.tw/tw/lp-302-1.html", accept="text/html")
+        items = [i for i in parsers.list_html(raw, "https://www.cbc.gov.tw/tw/lp-302-1.html", must=r"/tw/cp-302-") if "五大銀行新承做放款" in i["title"]]
+        if not items:
+            raise ValueError("新聞列表第一頁沒有『五大銀行新承做放款』新聞稿（將沿用上次資料）")
+        t = items[0]
+        text = parsers.clean(fetch(t["url"], accept="text/html").decode("utf-8", "replace"))
+        rate = parsers.five_banks_mortgage_rate(text)
+        ym = parsers.roc_title_month(t["title"])
+        if rate is None or not ym:
+            raise ValueError(f"無法從新聞稿解析購屋貸款利率：{t['url']}")
+        hist = [h for h in (prev or {}).get("history", []) if h["date"] != ym] + [{"date": ym, "v": rate}]
+        out.update(value=rate, period=ym, source_url=t["url"], history=sorted(hist, key=lambda h: h["date"])[-36:])
     elif sid == "datagov_consumer_loans":
         urls = parsers.datagov_meta(fetch("https://data.gov.tw/api/v2/rest/dataset/6549", accept="application/json"))
         csv_url = next((u for u in urls if "csv" in u.lower()), urls[0])

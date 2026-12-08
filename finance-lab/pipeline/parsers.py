@@ -175,3 +175,20 @@ def consumer_loans_csv(raw: bytes) -> list[tuple[str, float]]:
     if not out:
         raise ValueError("CSV 沒有可用資料列")
     return sorted(out)
+
+
+def roc_title_month(title: str) -> str | None:
+    """'115年10月五大銀行新承做放款平均利率' → '2026-10'"""
+    m = re.search(r"(\d{2,3})\s*年\s*(\d{1,2})\s*月", title)
+    return f"{int(m.group(1)) + 1911:04d}-{int(m.group(2)):02d}" if m else None
+
+
+def five_banks_mortgage_rate(text: str) -> float | None:
+    """從央行新聞稿內文找購屋貸款利率，例如「購屋貸款利率為 2.198%」或「購屋貸款…年息 2.198%」。"""
+    for pat in (r"購屋貸款[^。％%]{0,40}?(\d\.\d{2,3})\s*[%％]", r"購屋貸款利率[^0-9]{0,12}(\d\.\d{2,3})"):
+        m = re.search(pat, text)
+        if m:
+            v = float(m.group(1))
+            if 0.5 <= v <= 10:
+                return v
+    return None

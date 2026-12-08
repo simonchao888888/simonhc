@@ -44,6 +44,14 @@ class Parsers(unittest.TestCase):
         self.assertEqual(len(out), 1); self.assertEqual(out[0]["published"][:10], "2026-12-18")
 
 
+class TaiwanParsers(unittest.TestCase):
+    def test_five_banks(self):
+        t = "中央銀行公布115年10月五大銀行新承做放款加權平均利率：購屋貸款利率為2.198%，較上月上升0.012個百分點"
+        self.assertEqual(parsers.five_banks_mortgage_rate(t), 2.198)
+        self.assertEqual(parsers.roc_title_month("115年10月五大銀行新承做放款平均利率"), "2026-10")
+        self.assertIsNone(parsers.five_banks_mortgage_rate("資本支出貸款利率 2.5%"))
+
+
 class Transforms(unittest.TestCase):
     def test_yoy(self):
         self.assertEqual(indicators._yoy([("2025-01-01", 100.0), ("2026-01-01", 102.7)]), [("2026-01-01", 2.7)])
