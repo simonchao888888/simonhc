@@ -5,7 +5,7 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   site: process.env.SITE_URL || 'https://finance.simonhc.com',
   trailingSlash: 'always',
-  build: { format: 'directory' },
+  build: { format: 'directory', assets: 'assets' },
   // 管理後台、訂閱流程頁、偏好設定等不送搜尋引擎
   integrations: [sitemap({ filter: (p) => !/\/(admin|newsletter\/(confirm|preferences|unsubscribe|thanks))\//.test(p) })],
 });

@@ -9,7 +9,7 @@
 - [x] P5 Fed、FRED、央行、金管會、ECB 來源接通（Actions 實測）
 - [x] P6 AI Adapter＋Schema＋預算＋規則萃取；10 項查證＋綠黃紅分級
 - [x] P7 排程 workflow＋Worker cron＋冪等＋開關
-- [x] P8 12 指標頁（8 項有真實資料）＋8 個試算工具
+- [x] P8 12 指標頁（10 項有真實資料）＋8 個試算工具
 - [x] P9 管理後台＋一次性設定中心
 - [x] P10 30 篇文章、151 名詞、SEO（meta、canonical、OG、Schema、sitemap、robots、RSS、Pagefind）
 - [x] P11 測試：公式 24、管線 28、Worker E2E 28、瀏覽器 492 項

@@ -15,10 +15,11 @@
 | cbc_press | 中央銀行 | 合法 HTML | cbc.gov.tw/tw/lp-302-1.html | ✅ 新聞稿列表（只收 cp-302） |
 | fsc_news | 金管會 | 合法 HTML | fsc.gov.tw 新聞稿列表 | ✅ |
 | ecb_press | ECB | RSS | ecb.europa.eu/rss/press.html | ✅ |
-| datagov_consumer_loans | 央行（開放平臺 6549） | 開放資料 | data.gov.tw API v2 | 修正中（HTTP 406 → 改 Accept） |
+| datagov_consumer_loans | 央行（開放平臺 6549） | 開放資料 | data.gov.tw API v2 → cbc.gov.tw EF99M01.csv | ✅ 購置住宅貸款餘額 2026-10 |
+| dgbas_opendata | 主計總處（開放平臺 6019） | 開放資料 XML | ws.dgbas.gov.tw pr0101a1m.xml | ✅ 台灣 CPI 年增率 2026-10 |
 
 ## 尚未接通（見 BLOCKERS.md）
-台灣 CPI、GDP（主計總處機器可讀端點待確認，已建立 probe 階段蒐集格式）、聯徵中心與其他引用型來源（只作文章引用，不自動擷取）。
+台灣 GDP（只找到新聞稿 PDF）、五大銀行購屋貸款利率（附件格式調整中）、聯徵中心與其他引用型來源（只作文章引用，不自動擷取）。
 
 ## 規則
 - 只連線到 Registry 列出的主機（SSRF 白名單）、僅 https、拒絕內部 IP。
