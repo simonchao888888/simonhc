@@ -1,0 +1,436 @@
+{
+ "updated_at": "2026-12-08T17:54:17+08:00",
+ "items": [
+  {
+   "id": "a6ea598a526f",
+   "url": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261204_1~02a5cfc894.en.pdf",
+   "url_key": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261204_1~02a5cfc894.en.pdf",
+   "title": "Philip R. Lane: The next decade of the EU’s economic governance framework: the role of independent fiscal institutions (IFIs)",
+   "institution": "European Central Bank",
+   "country": "EU",
+   "topic": "global",
+   "source_id": "ecb_press",
+   "published": "2026-12-04T21:00:00+08:00",
+   "collected_at": "2026-12-08T13:12:17+08:00",
+   "extract": null,
+   "scores": {
+    "financing": 30,
+    "taiwan": 40,
+    "credibility": 100,
+    "education": 40,
+    "timeliness": 70
+   },
+   "score": 50.0,
+   "method": "rule",
+   "content_hash": null,
+   "tier": "red",
+   "checks": [
+    "✗ 原文無法讀取",
+    "✓ 發布日期 2026-12-04"
+   ],
+   "newsletter_candidate": false,
+   "review_status": "blocked"
+  },
+  {
+   "id": "89da0c71f003",
+   "url": "https://www.fsc.gov.tw/ch/home.jsp?id=96&parentpath=0,2&mcustomize=news_view.jsp&dataserno=202612030002&dtable=News",
+   "url_key": "https://www.fsc.gov.tw/ch/home.jsp?dataserno=202612030002&dtable=News&id=96&mcustomize=news_view.jsp&parentpath=0%2C2",
+   "title": "金管會預告修正「公開發行公司年報應行記載事項準則」及「公司募集發行有價證......",
+   "institution": "金融監督管理委員會",
+   "country": "TW",
+   "topic": "fsc",
+   "source_id": "fsc_news",
+   "published": "2026-12-03T00:00:00+08:00",
+   "collected_at": "2026-12-08T13:12:24+08:00",
+   "extract": null,
+   "scores": {
+    "financing": 30,
+    "taiwan": 95,
+    "credibility": 100,
+    "education": 40,
+    "timeliness": 70
+   },
+   "score": 63.8,
+   "method": "rule",
+   "content_hash": "00d2dc90759ea718",
+   "tier": "yellow",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-12-03",
+    "△ 涉及政策變更或法規，需人工審核"
+   ],
+   "newsletter_candidate": false,
+   "review_status": "pending"
+  },
+  {
+   "id": "4cff4d92bfb3",
+   "url": "https://www.fsc.gov.tw/ch/home.jsp?id=96&parentpath=0,2&mcustomize=news_view.jsp&dataserno=202612030001&dtable=News",
+   "url_key": "https://www.fsc.gov.tw/ch/home.jsp?dataserno=202612030001&dtable=News&id=96&mcustomize=news_view.jsp&parentpath=0%2C2",
+   "title": "金管會為保障金融消費者權益，預告將「依虛擬資產服務法設立之虛擬資產服務商......",
+   "institution": "金融監督管理委員會",
+   "country": "TW",
+   "topic": "fsc",
+   "source_id": "fsc_news",
+   "published": "2026-12-03T00:00:00+08:00",
+   "collected_at": "2026-12-08T13:12:25+08:00",
+   "extract": null,
+   "scores": {
+    "financing": 30,
+    "taiwan": 95,
+    "credibility": 100,
+    "education": 40,
+    "timeliness": 70
+   },
+   "score": 63.8,
+   "method": "rule",
+   "content_hash": "64449a05cea05a74",
+   "tier": "yellow",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-12-03",
+    "△ 涉及政策變更或法規，需人工審核"
+   ],
+   "newsletter_candidate": false,
+   "review_status": "pending"
+  },
+  {
+   "id": "bfb1b3e16a19",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/other20261201a.htm",
+   "url_key": "https://www.federalreserve.gov/newsevents/pressreleases/other20261201a.htm",
+   "title": "Federal Reserve Board finalizes rule that will allow U.S. banks and credit unions to use intermediaries to transfer funds through the FedNow® Service, the Federal Reserve’s instant payments infrastructure",
+   "institution": "Federal Reserve Board",
+   "country": "US",
+   "topic": "fed",
+   "source_id": "fed_press_all",
+   "published": "2026-12-02T05:00:00+08:00",
+   "collected_at": "2026-12-08T13:12:28+08:00",
+   "extract": null,
+   "scores": {
+    "financing": 90,
+    "taiwan": 70,
+    "credibility": 100,
+    "education": 70,
+    "timeliness": 70
+   },
+   "score": 83.0,
+   "method": "rule",
+   "content_hash": "951e2395b3055974",
+   "tier": "yellow",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-12-02",
+    "△ 涉及政策變更或法規，需人工審核"
+   ],
+   "newsletter_candidate": false,
+   "review_status": "pending"
+  },
+  {
+   "id": "ae74dfd0ebb0",
+   "url": "https://www.fsc.gov.tw/ch/home.jsp?id=96&parentpath=0,2&mcustomize=news_view.jsp&dataserno=202612010001&dtable=News",
+   "url_key": "https://www.fsc.gov.tw/ch/home.jsp?dataserno=202612010001&dtable=News&id=96&mcustomize=news_view.jsp&parentpath=0%2C2",
+   "title": "預告修正「證券投資信託及顧問法」第5條、第37條之1條文，推動第二階段T......",
+   "institution": "金融監督管理委員會",
+   "country": "TW",
+   "topic": "fsc",
+   "source_id": "fsc_news",
+   "published": "2026-12-01T00:00:00+08:00",
+   "collected_at": "2026-12-08T13:12:34+08:00",
+   "extract": null,
+   "scores": {
+    "financing": 30,
+    "taiwan": 95,
+    "credibility": 100,
+    "education": 40,
+    "timeliness": 70
+   },
+   "score": 63.8,
+   "method": "rule",
+   "content_hash": "50f48e60285a8f9f",
+   "tier": "yellow",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-12-01",
+    "△ 涉及政策變更或法規，需人工審核"
+   ],
+   "newsletter_candidate": false,
+   "review_status": "pending"
+  },
+  {
+   "id": "ebcc18ee02d9",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261125b.htm",
+   "url_key": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261125b.htm",
+   "title": "Agencies announce dollar thresholds for applicability of truth in lending and consumer leasing rules for consumer credit and lease transactions",
+   "institution": "Federal Reserve Board",
+   "country": "US",
+   "topic": "fed",
+   "source_id": "fed_press_all",
+   "published": "2026-11-26T04:00:00+08:00",
+   "collected_at": "2026-12-08T13:28:09+08:00",
+   "extract": null,
+   "scores": {
+    "financing": 90,
+    "taiwan": 70,
+    "credibility": 100,
+    "education": 70,
+    "timeliness": 70
+   },
+   "score": 83.0,
+   "method": "rule",
+   "content_hash": "1d476377c5e35d8d",
+   "tier": "yellow",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-11-26",
+    "△ 涉及政策變更或法規，需人工審核"
+   ],
+   "newsletter_candidate": false,
+   "review_status": "pending"
+  },
+  {
+   "id": "ab3f35d76158",
+   "url": "https://www.cbc.gov.tw/tw/cp-302-195226-fa371-1.html",
+   "url_key": "https://www.cbc.gov.tw/tw/cp-302-195226-fa371-1.html",
+   "title": "預告訂定「穩定幣發行準備金繳存及查核辦法」",
+   "institution": "中央銀行",
+   "country": "TW",
+   "topic": "cbc",
+   "source_id": "cbc_press",
+   "published": "2026-11-23T00:00:00+08:00",
+   "collected_at": "2026-12-08T13:28:15+08:00",
+   "extract": null,
+   "scores": {
+    "financing": 30,
+    "taiwan": 95,
+    "credibility": 100,
+    "education": 40,
+    "timeliness": 70
+   },
+   "score": 63.8,
+   "method": "rule",
+   "content_hash": "c9252d354049835e",
+   "tier": "yellow",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-11-23",
+    "△ 涉及政策變更或法規，需人工審核"
+   ],
+   "newsletter_candidate": false,
+   "review_status": "pending"
+  },
+  {
+   "id": "fc3218ada46f",
+   "url": "https://www.cbc.gov.tw/tw/cp-302-194209-e9729-1.html",
+   "url_key": "https://www.cbc.gov.tw/tw/cp-302-194209-e9729-1.html",
+   "title": "115年10月五大銀行新承做放款平均利率",
+   "institution": "中央銀行",
+   "country": "TW",
+   "topic": "cbc",
+   "source_id": "cbc_press",
+   "published": "2026-11-16T00:00:00+08:00",
+   "collected_at": "2026-12-08T13:36:31+08:00",
+   "extract": null,
+   "scores": {
+    "financing": 90,
+    "taiwan": 95,
+    "credibility": 100,
+    "education": 70,
+    "timeliness": 70
+   },
+   "score": 89.2,
+   "method": "rule",
+   "content_hash": "886bf2163f89549c",
+   "tier": "yellow",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-11-16",
+    "△ 涉及政策變更或法規，需人工審核"
+   ],
+   "newsletter_candidate": false,
+   "review_status": "pending"
+  },
+  {
+   "id": "a0c3e1be77e8",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm",
+   "url_key": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm",
+   "title": "Federal Reserve issues FOMC statement",
+   "institution": "Federal Reserve Board",
+   "country": "US",
+   "topic": "fed",
+   "source_id": "fed_press_all",
+   "published": "2026-10-29T02:00:00+08:00",
+   "collected_at": "2026-12-08T13:36:33+08:00",
+   "extract": null,
+   "scores": {
+    "financing": 30,
+    "taiwan": 70,
+    "credibility": 100,
+    "education": 40,
+    "timeliness": 70
+   },
+   "score": 57.5,
+   "method": "rule",
+   "content_hash": "23967210609272a1",
+   "tier": "yellow",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-10-29",
+    "△ 涉及政策變更或法規，需人工審核"
+   ],
+   "newsletter_candidate": false,
+   "review_status": "pending"
+  },
+  {
+   "id": "7400cab4847e",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916b.htm",
+   "url_key": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916b.htm",
+   "title": "Federal Reserve Board and Federal Open Market Committee release economic projections from the September 15-16 FOMC meeting",
+   "institution": "Federal Reserve Board",
+   "country": "US",
+   "topic": "fed",
+   "source_id": "fed_monetary",
+   "published": "2026-09-17T02:00:00+08:00",
+   "collected_at": "2026-12-08T13:36:33+08:00",
+   "extract": null,
+   "scores": {
+    "financing": 30,
+    "taiwan": 70,
+    "credibility": 100,
+    "education": 40,
+    "timeliness": 70
+   },
+   "score": 57.5,
+   "method": "rule",
+   "content_hash": "16deb9298671f1d0",
+   "tier": "yellow",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-09-17",
+    "△ 涉及政策變更或法規，需人工審核"
+   ],
+   "newsletter_candidate": false,
+   "review_status": "pending"
+  },
+  {
+   "id": "61a7bae109af",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260709a.htm",
+   "url_key": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260709a.htm",
+   "title": "Federal Reserve announces the leadership and objectives of its task forces to advance the conduct of monetary policy",
+   "institution": "Federal Reserve Board",
+   "country": "US",
+   "topic": "fed",
+   "source_id": "fed_monetary",
+   "published": "2026-07-10T03:00:00+08:00",
+   "collected_at": "2026-12-08T13:36:34+08:00",
+   "extract": null,
+   "scores": {
+    "financing": 30,
+    "taiwan": 70,
+    "credibility": 100,
+    "education": 40,
+    "timeliness": 70
+   },
+   "score": 57.5,
+   "method": "rule",
+   "content_hash": "19dec5b95cecc447",
+   "tier": "yellow",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-07-10",
+    "△ 涉及政策變更或法規，需人工審核"
+   ],
+   "newsletter_candidate": false,
+   "review_status": "pending"
+  },
+  {
+   "id": "77728dfc3a7f",
+   "url": "https://www.cbc.gov.tw/tw/cp-302-194178-a82a7-1.html",
+   "url_key": "https://www.cbc.gov.tw/tw/cp-302-194178-a82a7-1.html",
+   "title": "115年11月2年期定期存單開標結果",
+   "institution": "中央銀行",
+   "country": "TW",
+   "topic": "cbc",
+   "source_id": "cbc_press",
+   "published": null,
+   "collected_at": "2026-12-08T13:36:35+08:00",
+   "extract": null,
+   "scores": {
+    "financing": 30,
+    "taiwan": 95,
+    "credibility": 100,
+    "education": 40,
+    "timeliness": 70
+   },
+   "score": 63.8,
+   "method": "rule",
+   "content_hash": "d8deb549d08e5b98",
+   "tier": "red",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✗ 發布日期無法確認"
+   ],
+   "newsletter_candidate": false,
+   "review_status": "blocked"
+  },
+  {
+   "id": "ebf0783aa2aa",
+   "url": "https://www.fsc.gov.tw/ch/home.jsp?id=96&parentpath=0,2&mcustomize=news_view.jsp&dataserno=202611270001&dtable=News",
+   "url_key": "https://www.fsc.gov.tw/ch/home.jsp?dataserno=202611270001&dtable=News&id=96&mcustomize=news_view.jsp&parentpath=0%2C2",
+   "title": "金管會召開115年產險業負責人座談會暨表揚典禮",
+   "institution": "金融監督管理委員會",
+   "country": "TW",
+   "topic": "fsc",
+   "source_id": "fsc_news",
+   "published": null,
+   "collected_at": "2026-12-08T13:36:36+08:00",
+   "extract": null,
+   "scores": {
+    "financing": 30,
+    "taiwan": 95,
+    "credibility": 100,
+    "education": 40,
+    "timeliness": 70
+   },
+   "score": 63.8,
+   "method": "rule",
+   "content_hash": "3cced3e31e17f331",
+   "tier": "red",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✗ 發布日期無法確認"
+   ],
+   "newsletter_candidate": false,
+   "review_status": "blocked"
+  },
+  {
+   "id": "d2c498d58dba",
+   "url": "https://www.fsc.gov.tw/ch/home.jsp?id=96&parentpath=0,2&mcustomize=news_view.jsp&dataserno=202612080001&dtable=News",
+   "url_key": "https://www.fsc.gov.tw/ch/home.jsp?dataserno=202612080001&dtable=News&id=96&mcustomize=news_view.jsp&parentpath=0%2C2",
+   "title": "預告「與境外機構合作或協助境外機構於我國境內從事電子支付機構業務相關行為......",
+   "institution": "金融監督管理委員會",
+   "country": "TW",
+   "topic": "fsc",
+   "source_id": "fsc_news",
+   "published": "2026-12-07T00:00:00+08:00",
+   "collected_at": "2026-12-08T17:54:17+08:00",
+   "extract": null,
+   "scores": {
+    "financing": 30,
+    "taiwan": 95,
+    "credibility": 100,
+    "education": 40,
+    "timeliness": 70
+   },
+   "score": 63.8,
+   "method": "rule",
+   "content_hash": "de701451523c7a57",
+   "tier": "yellow",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-12-07",
+    "△ 涉及政策變更或法規，需人工審核"
+   ],
+   "newsletter_candidate": false,
+   "review_status": "pending"
+  }
+ ]
+}

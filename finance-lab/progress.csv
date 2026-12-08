@@ -1,0 +1,15 @@
+phase,item,status,evidence,updated
+P0,環境盤點與架構決策,done,DECISIONS.md,2026-12-08
+P1,設計系統與首頁10屏,done,src/styles/fin.css;screenshots,2026-12-08
+P2,四大融資入口與文章模板,done,src/pages/learn;articles/[slug],2026-12-08
+P3,資料庫與訂閱流程,done,worker/migrations;worker-e2e 27/27,2026-12-08
+P4,郵件Adapter與電子報模板,done(待金鑰),worker/src/email.js;pipeline/newsletter.py,2026-12-08
+P5,官方來源串接,partial,sources_health.json 7來源正常,2026-12-08
+P6,AI萃取與查證,done(待金鑰),pipeline/ai.py;events.py;27 tests,2026-12-08
+P7,每日排程與寄送,done(待合併main),finance-pipeline.yml;Worker cron,2026-12-08
+P8,核心數據與試算工具,partial,8/12指標;8/8工具;formula 24/24,2026-12-08
+P9,營運後台,done,src/pages/admin,2026-12-08
+P10,30篇文章與SEO,done(待審閱),src/content/articles;glossary 151,2026-12-08
+P11,測試資安故障復原,done,TEST_REPORT.md;browser 492/492,2026-12-08
+P12,測試部署與一次性設定,blocked-user,BLOCKERS.md 第一節,2026-12-08
+P13,正式發布與監控,not-started,需P12與7天測試,2026-12-08

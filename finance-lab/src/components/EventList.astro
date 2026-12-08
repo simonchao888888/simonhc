@@ -1,0 +1,23 @@
+---
+import { TIER, fmtDT } from '../lib/data';
+interface Props { items: any[]; empty?: string }
+const { items, empty = '目前沒有已查證的官方公告。' } = Astro.props;
+---
+{items.length === 0 ? <p class="empty">{empty}</p> : (
+<ol class="evlist" style="list-style:none;padding:0;margin:0;display:grid;gap:12px">
+  {items.map((e) => {
+    const ex = e.extract || {};
+    return (
+    <li class="card" id={e.id}>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:.85rem;color:var(--muted)">
+        <span class="badge">{e.institution}</span><time datetime={e.published}>{(e.published || '').slice(0, 10)}</time>
+        <span class={`badge ${TIER[e.tier]?.[0]}`}>{e.review_status === 'approved' ? '已人工審核' : TIER[e.tier]?.[1]}</span>
+        <span>重要性 {e.score}</span>
+      </div>
+      <h3 style="margin:.4em 0 .3em;font-size:1.05rem"><a href={e.url} rel="noopener external" target="_blank">{e.title}</a></h3>
+      {ex.summary_zh ? <p style="margin:0">{ex.summary_zh}</p> : <p class="hint" style="margin:0">本則僅列出官方公告標題與原文連結（未設定 AI 萃取或尚待人工解讀）；內容請以官方原文為準。</p>}
+      {ex.financing_impact && <p style="margin:.4em 0 0"><strong>對融資與資金成本：</strong>{ex.financing_impact}</p>}
+      <p class="meta">來源：<a href={e.url} rel="noopener external" target="_blank">{e.institution} 官方原文</a>・擷取時間 {fmtDT(e.collected_at)}</p>
+    </li>);
+  })}
+</ol>)}

@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base title="取消訂閱" description="取消訂閱 Simon 金融早報。" noindex crumbs={[['電子報', '/newsletter/'], ['取消訂閱']]}>
+  <div class="wrap section" style="max-width:720px">
+    <div class="card" id="one" hidden>
+      <h2 style="margin-top:0">確定要取消訂閱 Simon 金融早報？</h2>
+      <p>按下按鈕後立即生效，之後不會再寄送電子報給你。</p>
+      <button class="btn" id="go">確認取消訂閱</button>
+      <p class="msg" role="status" aria-live="polite"></p>
+    </div>
+    <form class="card" id="req">
+      <h2 style="margin-top:0">用 Email 申請取消訂閱</h2>
+      <p>為了避免別人替你退訂，我們會寄一封確認信，點信中連結即可完成。若手邊有電子報，直接點信件底部的「一鍵取消訂閱」更快。</p>
+      <div class="field"><label for="em">Email</label><input id="em" type="email" required autocomplete="email" /></div>
+      <button class="btn ghost" type="submit">寄送取消訂閱連結</button>
+      <p class="msg" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+  <script is:inline>
+  (function(){var API=window.FIN_API||'/api',t=new URLSearchParams(location.search).get('t');
+    if(t){document.getElementById('one').hidden=false;document.getElementById('req').hidden=true;
+      document.getElementById('go').addEventListener('click',function(){var m=document.querySelector('#one .msg'),b=this;b.disabled=true;
+        fetch(API+'/unsubscribe?m=page&t='+encodeURIComponent(t),{method:'POST'}).then(function(r){return r.json()}).then(function(j){m.className='msg '+(j.ok?'ok':'err');m.textContent=j.message||j.error;if(!j.ok)b.disabled=false})
+        .catch(function(){m.className='msg err';m.textContent='目前連不上訂閱服務，請稍後再試，或直接回信告知我們。';b.disabled=false})});}
+    document.getElementById('req').addEventListener('submit',function(e){e.preventDefault();var m=this.querySelector('.msg');
+      fetch(API+'/unsubscribe-request',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:document.getElementById('em').value})})
+      .then(function(r){return r.json()}).then(function(j){m.className='msg '+(j.ok?'ok':'err');m.textContent=j.message||j.error}).catch(function(){m.className='msg err';m.textContent='目前連不上訂閱服務，請稍後再試。'})});
+  })();
+  </script>
+</Base>

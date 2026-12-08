@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import EventList from '../components/EventList.astro';
+import Subscribe from '../components/Subscribe.astro';
+import { events, eventsUpdated, queue, fmtDT, topicOf, TOPIC_NAME } from '../lib/data';
+const groups = ['cbc', 'fsc', 'fed', 'global'].map((t) => [t, events.filter((e) => topicOf(e) === t).slice(0, 15)] as const);
+const pend = queue.filter((q) => q.review_status === 'pending').length;
+const blocked = queue.filter((q) => q.tier === 'red').length;
+---
+<Base title="每日金融資訊" description="每日自動彙整 Fed、中央銀行、金管會、ECB 官方公告，經規則查證後發布；涉及政策變更的內容需人工審核。" crumbs={[['每日金融資訊']]} kicker="DAILY" lead="資料管線每 15 分鐘檢查官方來源，去重、評分、查證後才發布。本頁只列已通過規則驗證或人工審核的內容。">
+  <div class="wrap section">
+    <p class="notice">最近更新：{fmtDT(eventsUpdated)}（台灣時間）・待人工審核 {pend} 則・驗證未通過而不發布 {blocked} 則。<a href="/editorial/">查證流程說明</a></p>
+    {groups.map(([t, list]) => <section><h2>{TOPIC_NAME[t]}</h2><EventList items={list} /></section>)}
+    <div style="margin-top:30px"><Subscribe source="daily" compact /></div>
+  </div>
+</Base>

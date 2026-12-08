@@ -1,0 +1,79 @@
+---
+import Base from '../../layouts/Base.astro';
+import { queue, health, registry, jobs, autolog, aiUsage, issues, indicators, events, fmtDT } from '../../lib/data';
+const pend = queue.filter((q) => q.review_status === 'pending');
+const today = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);
+const aiToday = aiUsage.filter((r) => r.at?.startsWith(today)).reduce((s, r) => s + r.usd, 0);
+const ai30 = aiUsage.reduce((s, r) => s + (r.usd || 0), 0);
+const srcAuto = registry.sources.filter((s: any) => !['none', 'via_fred', 'pending', '-'].includes(s.parser));
+const lastJobs = jobs.slice(-12).reverse();
+const errs = autolog.filter((l) => l.status === 'error').slice(-20).reverse();
+const latest = issues[0];
+---
+<Base title="管理後台" description="Simon 金融知識研究所營運後台" noindex crumbs={[['管理後台']]} kicker="ADMIN">
+  <div class="wrap section">
+    <div id="login" class="card" style="max-width:520px">
+      <h2 style="margin-top:0">登入</h2>
+      <p class="hint">輸入管理 Token（Worker secret ADMIN_TOKEN 或 admin_users 的個人 token）。Token 只保存在這個分頁的 sessionStorage，關閉分頁即清除。</p>
+      <div class="field"><label for="tok">管理 Token</label><input id="tok" type="password" autocomplete="off" /></div>
+      <button class="btn" id="lg">登入</button><p class="msg" role="status"></p>
+    </div>
+    <div id="app" hidden>
+      <p style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn ghost" href="/admin/setup/">一次性設定中心</a><button class="btn ghost" id="lo">登出</button><span class="hint" id="role"></span></p>
+      <h2>訂閱與寄送</h2>
+      <div class="kpis" id="kpis"><div class="kpi pending"><div class="k">載入中</div></div></div>
+      <p class="hint">開信率受隱私保護機制影響（例如 Apple Mail 預先載入），僅作參考，不能視為精確閱讀人數。</p>
+      <div class="grid g2" style="margin-top:16px">
+        <div class="card"><h3>訂閱來源</h3><div id="sources" class="hint">—</div></div>
+        <div class="card"><h3>營運開關</h3>
+          <label style="font-weight:400;display:block"><input type="checkbox" id="sw-send" style="width:auto;min-height:auto" /> 寄送總開關（關閉時排程不寄送）</label>
+          <label style="font-weight:400;display:block"><input type="checkbox" id="sw-pause" style="width:auto;min-height:auto" /> 人工暫停資料管線</label>
+          <p class="hint">管線的暫停也可在 GitHub 專案 Variables 設定 FIN_PIPELINE_PAUSED=true。</p><p class="msg" id="sw-msg"></p></div>
+      </div>
+      <h3>近期寄送</h3><div class="tablewrap"><table><thead><tr><th>日期</th><th>期數</th><th>狀態</th><th class="num">對象</th><th class="num">成功</th><th class="num">失敗</th></tr></thead><tbody id="camps"></tbody></table></div>
+      <h3>系統警示</h3><div id="alerts" class="hint">—</div>
+    </div>
+
+    <h2>今日排程與資料管線</h2>
+    <div class="tablewrap"><table><thead><tr><th>時間</th><th>階段</th><th>結果</th></tr></thead><tbody>
+      {lastJobs.length ? lastJobs.map((j) => <tr><td>{fmtDT(j.at)}</td><td>{j.stage}</td><td><span class={`badge ${j.ok ? 'green' : 'red'}`}>{j.ok ? '成功' : '有錯誤'}</span> <span class="hint">{JSON.stringify(j.results).slice(0, 140)}</span></td></tr>) : <tr><td colspan="3">尚無執行紀錄</td></tr>}
+    </tbody></table></div>
+    <p class="hint">此表為網站最近一次建置時的快照；排程由 GitHub Actions「Finance pipeline」執行，寄送由 Cloudflare Worker cron 07:30 觸發。</p>
+
+    <h2>資料來源健康狀態</h2>
+    <div class="kpis">{srcAuto.map((s: any) => { const h = health[s.source_id] || {}; return (
+      <div class={`kpi ${h.health_status === 'healthy' ? '' : 'stale'}`}><div class="k">{s.institution}・{s.source_id}</div><div class="v" style="font-size:1rem">{({ healthy: '正常', degraded: '異常', down: '失效' } as any)[h.health_status] ?? '尚未執行'}</div><div class="d">最近成功 {fmtDT(h.last_success_at)}{h.retry_count ? `・連續失敗 ${h.retry_count}` : ''}</div></div>); })}</div>
+    <p class="hint">數據指標：{indicators.filter((i) => i.status === 'ok').length} 項正常、{indicators.filter((i) => i.status === 'pending').length} 項端點驗證中、{indicators.filter((i) => ['error', 'stale'].includes(i.status)).length} 項異常。</p>
+
+    <h2>待審核內容（{pend.length}）</h2>
+    <p class="hint">黃色內容需人工確認原文與解讀後才會發布。按下決定後，下一次資料管線執行時會套用。</p>
+    {pend.length ? <div style="display:grid;gap:10px">{pend.map((q) => (
+      <div class="card" data-id={q.id}><div class="hint">{q.institution}・{(q.published || '').slice(0, 10)}・重要性 {q.score}</div>
+        <h3 style="margin:.3em 0"><a href={q.url} rel="noopener external" target="_blank">{q.title}</a></h3>
+        <ul class="hint" style="margin:0 0 8px">{q.checks.map((c: string) => <li>{c}</li>)}</ul>
+        {q.extract?.summary_zh && <p>{q.extract.summary_zh}</p>}
+        <button class="btn" data-d="approved">核准發布</button> <button class="btn ghost" data-d="rejected">不發布</button> <span class="msg"></span></div>))}</div> : <p class="empty">目前沒有待審核內容。</p>}
+
+    <h2>AI 使用成本</h2>
+    <p>今日 US${aiToday.toFixed(4)}・累計 US${ai30.toFixed(4)}・呼叫 {aiUsage.length} 次。{aiUsage.length === 0 && '（尚未設定 AI 金鑰，目前使用規則萃取：只發布官方標題與連結，不產生摘要）'}</p>
+
+    <h2>電子報預覽與測試寄送</h2>
+    {latest ? <>
+      <p>最新一期：第 {latest.number} 期（{latest.date}）・寄送前檢查：{latest.precheck ? (latest.precheck.ok ? '✓ 通過' : `✗ ${latest.precheck.errors.join('；')}`) : '尚未執行'}</p>
+      <iframe title="電子報預覽" srcdoc={latest.html} style="width:100%;height:640px;border:1px solid var(--line);border-radius:10px;background:#fff" sandbox=""></iframe>
+      <div class="card" style="margin-top:12px;max-width:560px"><div class="field"><label for="tt">寄測試信到（須在 TEST_RECIPIENTS 授權清單內）</label><input id="tt" type="email" /></div><button class="btn" id="ts">寄送測試信</button><p class="msg" id="tsm"></p></div>
+      <script type="application/json" id="issue" set:html={JSON.stringify({ subject: latest.subject, html: latest.html, text: latest.text })} />
+    </> : <p class="empty">尚無電子報。</p>}
+
+    <div id="app2" hidden>
+      <h2>名單搜尋與管理</h2>
+      <div class="card"><div style="display:flex;gap:8px;flex-wrap:wrap"><input id="sq" aria-label="搜尋訂閱者 Email" type="search" placeholder="輸入完整 Email 精確搜尋，或留空列出最新 200 筆" style="flex:1 1 280px" /><select id="ss" aria-label="訂閱狀態" style="max-width:180px"><option value="">全部狀態</option><option>active</option><option>pending</option><option>unsubscribed</option><option>bounced</option><option>complained</option><option>deleted</option></select><button class="btn" id="sb">搜尋</button><button class="btn ghost" id="ex">合法名單匯出（CSV）</button></div>
+        <div class="tablewrap" style="margin-top:10px"><table><thead><tr><th>Email（遮罩）</th><th>狀態</th><th>來源</th><th>申請</th><th>確認</th><th></th></tr></thead><tbody id="subs"></tbody></table></div>
+        <p class="hint">匯出只含已完成雙重確認的有效訂閱者與同意紀錄，用途限於本電子報；每次匯出都會寫入稽核紀錄。</p></div>
+      <h2>錯誤日誌與回報</h2><div id="logs" class="hint">—</div>
+    </div>
+    <h3>資料管線錯誤（最近 20 筆，建置時快照）</h3>
+    {errs.length ? <ul class="hint">{errs.map((l) => <li>{fmtDT(l.at)}［{l.job}］{l.msg}</li>)}</ul> : <p class="hint">沒有錯誤。</p>}
+  </div>
+  <script is:inline src="/js/admin.js" defer></script>
+</Base>

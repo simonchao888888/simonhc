@@ -1,0 +1,85 @@
+# Simon 金融知識研究所｜每日自動化排程（時區 Asia/Taipei；GitHub cron 以 UTC 撰寫）
+# 正式排程只在 main 分支生效；功能分支 push 時執行一次完整管線（用真實官方來源驗證端點）。
+# 暫停：repo Variables 設 FIN_PIPELINE_PAUSED=true；寄送總開關：FIN_SEND_ENABLED=true 才會寄。
+name: Finance pipeline
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'  # 每 15 分鐘：核心官方來源（有實質新內容才 commit；否則每小時保存一次心跳）
+    - cron: '30 21 * * *'          # 05:30 擷取＋去重＋評分＋AI 萃取＋查證（含 05:45／06:00／06:15）
+    - cron: '30 22 * * *'          # 06:30 產生網站文章與電子報（07:00 排除未通過內容已內建）
+    - cron: '15 23 * * *'          # 07:15 郵件版面、來源與連結檢查
+    - cron: '30 23 * * *'          # 07:30 寄送（備援；主要由 Cloudflare Worker cron 準時觸發，同一冪等鍵不會重寄）
+    - cron: '0 0 * * *'            # 08:00 寄送紀錄與營運統計
+    - cron: '0 4 * * *'            # 12:00 台灣金融政策更新
+    - cron: '0 10 * * *'           # 18:00 當日金融資訊整理
+    - cron: '40 22 * * 0'          # 週一 06:40 金融政策週報
+    - cron: '50 22 28-31 * *'      # 每月 1 日 06:50（台北）上月回顧：UTC 月底幾天觸發，步驟內判斷台北日期是否為 1 日
+  push:
+    branches: [feat/finance-lab]
+    paths: ['finance-lab/pipeline/**', '.github/workflows/finance-pipeline.yml']
+  workflow_dispatch:
+    inputs:
+      stage: { description: 'indicators | events | newsletter | precheck | send | weekly | monthly | all', default: 'all' }
+permissions:
+  contents: write
+concurrency: { group: finance-pipeline, cancel-in-progress: false }   # 任務鎖：同時只跑一個
+jobs:
+  run:
+    if: vars.FIN_PIPELINE_PAUSED != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults: { run: { working-directory: finance-lab } }
+    env:
+      TZ: Asia/Taipei
+      AI_PROVIDER: ${{ vars.AI_PROVIDER || 'anthropic' }}
+      AI_DAILY_BUDGET_USD: ${{ vars.AI_DAILY_BUDGET_USD || '1' }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      FIN_WORKER_URL: ${{ vars.FIN_WORKER_URL }}
+      FIN_ADMIN_TOKEN: ${{ secrets.FIN_ADMIN_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: 決定階段
+        id: st
+        run: |
+          S="${{ github.event.inputs.stage }}"
+          if [ -z "$S" ]; then case "${{ github.event.schedule }}" in
+            '7,22,37,52 * * * *') S=events ;;
+            '30 21 * * *') S=collect ;;
+            '30 22 * * *') S=newsletter ;;
+            '15 23 * * *') S=precheck ;;
+            '30 23 * * *') S=send ;;
+            '0 0 * * *') S=health ;;
+            '0 4 * * *'|'0 10 * * *') S=collect ;;
+            '40 22 * * 0') S=weekly ;;
+            '50 22 28-31 * *') if [ "$(date +%d)" = "01" ]; then S=monthly; else S=skip; fi ;;
+            *) S=all ;;
+          esac; fi
+          echo "stage=$S" >> "$GITHUB_OUTPUT"
+      - name: 單元測試（失敗就不執行正式管線）
+        run: python3 -m unittest discover -s pipeline/tests -t . 
+      - name: 執行
+        run: |
+          case "${{ steps.st.outputs.stage }}" in
+            skip) echo '非每月 1 日，略過' ;;
+            collect) python3 -m pipeline.run indicators; python3 -m pipeline.run events ;;
+            send) if [ "${{ vars.FIN_SEND_ENABLED }}" = "true" ]; then python3 -m pipeline.run send; else echo "寄送總開關關閉（FIN_SEND_ENABLED≠true），不寄送"; fi ;;
+            *) python3 -m pipeline.run "${{ steps.st.outputs.stage }}" ;;
+          esac
+      - name: 保存結果（只在有變動時 commit；15 分鐘排程只有時間戳變動時，每小時最多保存一次）
+        if: always()
+        run: |
+          git config user.name "finance-bot"
+          git config user.email "finance-bot@users.noreply.github.com"
+          git add src/data
+          git diff --cached --quiet && { echo "沒有變動"; exit 0; }
+          if [ "${{ steps.st.outputs.stage }}" = "events" ] && ! python3 -m pipeline.changes; then
+            LAST=$(git log -1 --format=%ct -- src/data); AGE=$(( $(date +%s) - ${LAST:-0} ))
+            if [ "$AGE" -lt 3300 ]; then echo "距上次保存 $((AGE / 60)) 分鐘，本次不 commit（每小時保存一次執行紀錄，供監控判斷管線仍在運作）"; exit 0; fi
+            echo "保存每小時執行紀錄（心跳）"
+          fi
+          git commit -q -m "finance: ${{ steps.st.outputs.stage }} $(date '+%Y-%m-%d %H:%M')"
+          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done

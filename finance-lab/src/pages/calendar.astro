@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import { calendar } from '../lib/data';
+const today = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);
+const up = calendar.filter((c) => c.date >= today), past = calendar.filter((c) => c.date < today).reverse();
+const row = (c: any) => c;
+---
+<Base title="金融政策行事曆" description="Fed FOMC 與台灣央行理監事會等重要金融政策日程，只收錄已由官方確認日期的事件。" crumbs={[['金融政策行事曆']]} kicker="CALENDAR" lead="只收錄已從官方來源確認日期的事件。尚未公告日期的會議，會在官方公告後才加入。">
+  <div class="wrap section">
+    <h2>即將到來</h2>
+    {up.length ? <div class="tablewrap"><table><thead><tr><th>日期</th><th>事件</th><th>說明</th><th>官方來源</th></tr></thead><tbody>{up.map((c) => <tr><td style="white-space:nowrap">{c.start ? `${c.start}～` : ''}{c.date}</td><td>{c.title}</td><td class="hint">{c.note}</td><td><a href={c.url} rel="noopener external" target="_blank">連結</a></td></tr>)}</tbody></table></div> : <p class="empty">目前沒有已確認日期的事件。</p>}
+    <h2>已舉行</h2>
+    <div class="tablewrap"><table><thead><tr><th>日期</th><th>事件</th><th>說明</th></tr></thead><tbody>{past.map((c) => <tr><td style="white-space:nowrap">{c.date}</td><td>{c.title}</td><td class="hint">{c.note}</td></tr>)}</tbody></table></div>
+    <p class="hint">查證日期：{calendar[0]?.verified_at}。台灣央行 2026 年 12 月及 2027 年理監事會日期尚待央行公告。</p>
+  </div>
+</Base>

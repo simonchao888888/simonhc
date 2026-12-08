@@ -1,0 +1,2477 @@
+{
+ "at": "2026-12-08T09:39:05.985Z",
+ "total": 494,
+ "failed": 0,
+ "results": [
+  {
+   "name": "desktop / 200",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "desktop / 無 JS 錯誤",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop / 圖片皆有 alt",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop / 單一 h1",
+   "ok": true,
+   "info": "1"
+  },
+  {
+   "name": "desktop / 表單欄位皆有標籤",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "name": "desktop / 無水平捲動",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop / canonical",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /learn/ 200",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "desktop /learn/ 無 JS 錯誤",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /learn/ 圖片皆有 alt",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /learn/ 單一 h1",
+   "ok": true,
+   "info": "1"
+  },
+  {
+   "name": "desktop /learn/ 表單欄位皆有標籤",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "name": "desktop /learn/ 無水平捲動",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /learn/ canonical",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /learn/mortgage/ 200",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "desktop /learn/mortgage/ 無 JS 錯誤",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /learn/mortgage/ 圖片皆有 alt",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /learn/mortgage/ 單一 h1",
+   "ok": true,
+   "info": "1"
+  },
+  {
+   "name": "desktop /learn/mortgage/ 表單欄位皆有標籤",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "name": "desktop /learn/mortgage/ 無水平捲動",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /learn/mortgage/ canonical",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /articles/mortgage-basics/ 200",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "desktop /articles/mortgage-basics/ 無 JS 錯誤",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /articles/mortgage-basics/ 圖片皆有 alt",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /articles/mortgage-basics/ 單一 h1",
+   "ok": true,
+   "info": "1"
+  },
+  {
+   "name": "desktop /articles/mortgage-basics/ 表單欄位皆有標籤",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "name": "desktop /articles/mortgage-basics/ 無水平捲動",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /articles/mortgage-basics/ canonical",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /policy/fed/ 200",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "desktop /policy/fed/ 無 JS 錯誤",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /policy/fed/ 圖片皆有 alt",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /policy/fed/ 單一 h1",
+   "ok": true,
+   "info": "1"
+  },
+  {
+   "name": "desktop /policy/fed/ 表單欄位皆有標籤",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "name": "desktop /policy/fed/ 無水平捲動",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /policy/fed/ canonical",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /policy/cbc/ 200",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "desktop /policy/cbc/ 無 JS 錯誤",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /policy/cbc/ 圖片皆有 alt",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /policy/cbc/ 單一 h1",
+   "ok": true,
+   "info": "1"
+  },
+  {
+   "name": "desktop /policy/cbc/ 表單欄位皆有標籤",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "name": "desktop /policy/cbc/ 無水平捲動",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /policy/cbc/ canonical",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /policy/fsc/ 200",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "desktop /policy/fsc/ 無 JS 錯誤",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /policy/fsc/ 圖片皆有 alt",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /policy/fsc/ 單一 h1",
+   "ok": true,
+   "info": "1"
+  },
+  {
+   "name": "desktop /policy/fsc/ 表單欄位皆有標籤",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "name": "desktop /policy/fsc/ 無水平捲動",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /policy/fsc/ canonical",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /daily/ 200",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "desktop /daily/ 無 JS 錯誤",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /daily/ 圖片皆有 alt",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /daily/ 單一 h1",
+   "ok": true,
+   "info": "1"
+  },
+  {
+   "name": "desktop /daily/ 表單欄位皆有標籤",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "name": "desktop /daily/ 無水平捲動",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /daily/ canonical",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /data/ 200",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "desktop /data/ 無 JS 錯誤",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /data/ 圖片皆有 alt",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /data/ 單一 h1",
+   "ok": true,
+   "info": "1"
+  },
+  {
+   "name": "desktop /data/ 表單欄位皆有標籤",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "name": "desktop /data/ 無水平捲動",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /data/ canonical",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /calendar/ 200",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "desktop /calendar/ 無 JS 錯誤",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /calendar/ 圖片皆有 alt",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /calendar/ 單一 h1",
+   "ok": true,
+   "info": "1"
+  },
+  {
+   "name": "desktop /calendar/ 表單欄位皆有標籤",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "name": "desktop /calendar/ 無水平捲動",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /calendar/ canonical",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /glossary/ 200",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "desktop /glossary/ 無 JS 錯誤",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /glossary/ 圖片皆有 alt",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /glossary/ 單一 h1",
+   "ok": true,
+   "info": "1"
+  },
+  {
+   "name": "desktop /glossary/ 表單欄位皆有標籤",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "name": "desktop /glossary/ 無水平捲動",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /glossary/ canonical",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /tools/ 200",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "desktop /tools/ 無 JS 錯誤",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /tools/ 圖片皆有 alt",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /tools/ 單一 h1",
+   "ok": true,
+   "info": "1"
+  },
+  {
+   "name": "desktop /tools/ 表單欄位皆有標籤",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "name": "desktop /tools/ 無水平捲動",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /tools/ canonical",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /tools/mortgage/ 200",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "desktop /tools/mortgage/ 無 JS 錯誤",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /tools/mortgage/ 圖片皆有 alt",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /tools/mortgage/ 單一 h1",
+   "ok": true,
+   "info": "1"
+  },
+  {
+   "name": "desktop /tools/mortgage/ 表單欄位皆有標籤",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "name": "desktop /tools/mortgage/ 無水平捲動",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /tools/mortgage/ canonical",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /tools/loan-cost/ 200",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "desktop /tools/loan-cost/ 無 JS 錯誤",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /tools/loan-cost/ 圖片皆有 alt",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /tools/loan-cost/ 單一 h1",
+   "ok": true,
+   "info": "1"
+  },
+  {
+   "name": "desktop /tools/loan-cost/ 表單欄位皆有標籤",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "name": "desktop /tools/loan-cost/ 無水平捲動",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /tools/loan-cost/ canonical",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /tools/pledge/ 200",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "desktop /tools/pledge/ 無 JS 錯誤",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /tools/pledge/ 圖片皆有 alt",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /tools/pledge/ 單一 h1",
+   "ok": true,
+   "info": "1"
+  },
+  {
+   "name": "desktop /tools/pledge/ 表單欄位皆有標籤",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "name": "desktop /tools/pledge/ 無水平捲動",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /tools/pledge/ canonical",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /tools/cashflow/ 200",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "desktop /tools/cashflow/ 無 JS 錯誤",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /tools/cashflow/ 圖片皆有 alt",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /tools/cashflow/ 單一 h1",
+   "ok": true,
+   "info": "1"
+  },
+  {
+   "name": "desktop /tools/cashflow/ 表單欄位皆有標籤",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "name": "desktop /tools/cashflow/ 無水平捲動",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /tools/cashflow/ canonical",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /tools/grace/ 200",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "desktop /tools/grace/ 無 JS 錯誤",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /tools/grace/ 圖片皆有 alt",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /tools/grace/ 單一 h1",
+   "ok": true,
+   "info": "1"
+  },
+  {
+   "name": "desktop /tools/grace/ 表單欄位皆有標籤",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "name": "desktop /tools/grace/ 無水平捲動",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /tools/grace/ canonical",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /tools/compound/ 200",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "desktop /tools/compound/ 無 JS 錯誤",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /tools/compound/ 圖片皆有 alt",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /tools/compound/ 單一 h1",
+   "ok": true,
+   "info": "1"
+  },
+  {
+   "name": "desktop /tools/compound/ 表單欄位皆有標籤",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "name": "desktop /tools/compound/ 無水平捲動",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /tools/compound/ canonical",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /tools/inflation/ 200",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "desktop /tools/inflation/ 無 JS 錯誤",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /tools/inflation/ 圖片皆有 alt",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /tools/inflation/ 單一 h1",
+   "ok": true,
+   "info": "1"
+  },
+  {
+   "name": "desktop /tools/inflation/ 表單欄位皆有標籤",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "name": "desktop /tools/inflation/ 無水平捲動",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /tools/inflation/ canonical",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /tools/rate-stress/ 200",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "desktop /tools/rate-stress/ 無 JS 錯誤",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /tools/rate-stress/ 圖片皆有 alt",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /tools/rate-stress/ 單一 h1",
+   "ok": true,
+   "info": "1"
+  },
+  {
+   "name": "desktop /tools/rate-stress/ 表單欄位皆有標籤",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "name": "desktop /tools/rate-stress/ 無水平捲動",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /tools/rate-stress/ canonical",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /newsletter/ 200",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "desktop /newsletter/ 無 JS 錯誤",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /newsletter/ 圖片皆有 alt",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /newsletter/ 單一 h1",
+   "ok": true,
+   "info": "1"
+  },
+  {
+   "name": "desktop /newsletter/ 表單欄位皆有標籤",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "name": "desktop /newsletter/ 無水平捲動",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /newsletter/ canonical",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /newsletter/archive/ 200",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "desktop /newsletter/archive/ 無 JS 錯誤",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /newsletter/archive/ 圖片皆有 alt",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /newsletter/archive/ 單一 h1",
+   "ok": true,
+   "info": "1"
+  },
+  {
+   "name": "desktop /newsletter/archive/ 表單欄位皆有標籤",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "name": "desktop /newsletter/archive/ 無水平捲動",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /newsletter/archive/ canonical",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /newsletter/preferences/ 200",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "desktop /newsletter/preferences/ 無 JS 錯誤",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /newsletter/preferences/ 圖片皆有 alt",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /newsletter/preferences/ 單一 h1",
+   "ok": true,
+   "info": "1"
+  },
+  {
+   "name": "desktop /newsletter/preferences/ 表單欄位皆有標籤",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "name": "desktop /newsletter/preferences/ 無水平捲動",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /newsletter/preferences/ canonical",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /newsletter/unsubscribe/ 200",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "desktop /newsletter/unsubscribe/ 無 JS 錯誤",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /newsletter/unsubscribe/ 圖片皆有 alt",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /newsletter/unsubscribe/ 單一 h1",
+   "ok": true,
+   "info": "1"
+  },
+  {
+   "name": "desktop /newsletter/unsubscribe/ 表單欄位皆有標籤",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "name": "desktop /newsletter/unsubscribe/ 無水平捲動",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /newsletter/unsubscribe/ canonical",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /guides/ 200",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "desktop /guides/ 無 JS 錯誤",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /guides/ 圖片皆有 alt",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /guides/ 單一 h1",
+   "ok": true,
+   "info": "1"
+  },
+  {
+   "name": "desktop /guides/ 表單欄位皆有標籤",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "name": "desktop /guides/ 無水平捲動",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /guides/ canonical",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /about/ 200",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "desktop /about/ 無 JS 錯誤",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /about/ 圖片皆有 alt",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /about/ 單一 h1",
+   "ok": true,
+   "info": "1"
+  },
+  {
+   "name": "desktop /about/ 表單欄位皆有標籤",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "name": "desktop /about/ 無水平捲動",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /about/ canonical",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /sources/ 200",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "desktop /sources/ 無 JS 錯誤",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /sources/ 圖片皆有 alt",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /sources/ 單一 h1",
+   "ok": true,
+   "info": "1"
+  },
+  {
+   "name": "desktop /sources/ 表單欄位皆有標籤",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "name": "desktop /sources/ 無水平捲動",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /sources/ canonical",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /editorial/ 200",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "desktop /editorial/ 無 JS 錯誤",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /editorial/ 圖片皆有 alt",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /editorial/ 單一 h1",
+   "ok": true,
+   "info": "1"
+  },
+  {
+   "name": "desktop /editorial/ 表單欄位皆有標籤",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "name": "desktop /editorial/ 無水平捲動",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /editorial/ canonical",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /privacy/ 200",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "desktop /privacy/ 無 JS 錯誤",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /privacy/ 圖片皆有 alt",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /privacy/ 單一 h1",
+   "ok": true,
+   "info": "1"
+  },
+  {
+   "name": "desktop /privacy/ 表單欄位皆有標籤",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "name": "desktop /privacy/ 無水平捲動",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /privacy/ canonical",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /disclaimer/ 200",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "desktop /disclaimer/ 無 JS 錯誤",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /disclaimer/ 圖片皆有 alt",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /disclaimer/ 單一 h1",
+   "ok": true,
+   "info": "1"
+  },
+  {
+   "name": "desktop /disclaimer/ 表單欄位皆有標籤",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "name": "desktop /disclaimer/ 無水平捲動",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /disclaimer/ canonical",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /report/ 200",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "desktop /report/ 無 JS 錯誤",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /report/ 圖片皆有 alt",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /report/ 單一 h1",
+   "ok": true,
+   "info": "1"
+  },
+  {
+   "name": "desktop /report/ 表單欄位皆有標籤",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "name": "desktop /report/ 無水平捲動",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /report/ canonical",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /admin/ 200",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "desktop /admin/ 無 JS 錯誤",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /admin/ 圖片皆有 alt",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /admin/ 單一 h1",
+   "ok": true,
+   "info": "1"
+  },
+  {
+   "name": "desktop /admin/ 表單欄位皆有標籤",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "name": "desktop /admin/ 無水平捲動",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /admin/ canonical",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /admin/setup/ 200",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "desktop /admin/setup/ 無 JS 錯誤",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /admin/setup/ 圖片皆有 alt",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /admin/setup/ 單一 h1",
+   "ok": true,
+   "info": "1"
+  },
+  {
+   "name": "desktop /admin/setup/ 表單欄位皆有標籤",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "name": "desktop /admin/setup/ 無水平捲動",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /admin/setup/ canonical",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /search/ 200",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "desktop /search/ 無 JS 錯誤",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /search/ 圖片皆有 alt",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /search/ 單一 h1",
+   "ok": true,
+   "info": "1"
+  },
+  {
+   "name": "desktop /search/ 表單欄位皆有標籤",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "name": "desktop /search/ 無水平捲動",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /search/ canonical",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop 房貸試算器即時更新",
+   "ok": true,
+   "info": "39,512 元 ／ 第 1 期月付 → 42,160 元 ／ 第 1 期月付"
+  },
+  {
+   "name": "desktop 房貸試算 1000 萬 3% 30 年 ≈ 42,160",
+   "ok": true,
+   "info": "42,160 元 ／ 第 1 期月付"
+  },
+  {
+   "name": "desktop 試算器邊界值顯示錯誤訊息",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop 試算器不發送任何外部請求",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop 30 秒模式隱藏正文",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop 進階模式顯示進階學習",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop 3 分鐘模式隱藏進階學習",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile / 200",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "mobile / 無 JS 錯誤",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile / 圖片皆有 alt",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile / 單一 h1",
+   "ok": true,
+   "info": "1"
+  },
+  {
+   "name": "mobile / 表單欄位皆有標籤",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "name": "mobile / 無水平捲動",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile / canonical",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /learn/ 200",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "mobile /learn/ 無 JS 錯誤",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /learn/ 圖片皆有 alt",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /learn/ 單一 h1",
+   "ok": true,
+   "info": "1"
+  },
+  {
+   "name": "mobile /learn/ 表單欄位皆有標籤",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "name": "mobile /learn/ 無水平捲動",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /learn/ canonical",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /learn/mortgage/ 200",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "mobile /learn/mortgage/ 無 JS 錯誤",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /learn/mortgage/ 圖片皆有 alt",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /learn/mortgage/ 單一 h1",
+   "ok": true,
+   "info": "1"
+  },
+  {
+   "name": "mobile /learn/mortgage/ 表單欄位皆有標籤",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "name": "mobile /learn/mortgage/ 無水平捲動",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /learn/mortgage/ canonical",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /articles/mortgage-basics/ 200",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "mobile /articles/mortgage-basics/ 無 JS 錯誤",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /articles/mortgage-basics/ 圖片皆有 alt",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /articles/mortgage-basics/ 單一 h1",
+   "ok": true,
+   "info": "1"
+  },
+  {
+   "name": "mobile /articles/mortgage-basics/ 表單欄位皆有標籤",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "name": "mobile /articles/mortgage-basics/ 無水平捲動",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /articles/mortgage-basics/ canonical",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /policy/fed/ 200",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "mobile /policy/fed/ 無 JS 錯誤",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /policy/fed/ 圖片皆有 alt",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /policy/fed/ 單一 h1",
+   "ok": true,
+   "info": "1"
+  },
+  {
+   "name": "mobile /policy/fed/ 表單欄位皆有標籤",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "name": "mobile /policy/fed/ 無水平捲動",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /policy/fed/ canonical",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /policy/cbc/ 200",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "mobile /policy/cbc/ 無 JS 錯誤",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /policy/cbc/ 圖片皆有 alt",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /policy/cbc/ 單一 h1",
+   "ok": true,
+   "info": "1"
+  },
+  {
+   "name": "mobile /policy/cbc/ 表單欄位皆有標籤",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "name": "mobile /policy/cbc/ 無水平捲動",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /policy/cbc/ canonical",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /policy/fsc/ 200",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "mobile /policy/fsc/ 無 JS 錯誤",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /policy/fsc/ 圖片皆有 alt",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /policy/fsc/ 單一 h1",
+   "ok": true,
+   "info": "1"
+  },
+  {
+   "name": "mobile /policy/fsc/ 表單欄位皆有標籤",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "name": "mobile /policy/fsc/ 無水平捲動",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /policy/fsc/ canonical",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /daily/ 200",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "mobile /daily/ 無 JS 錯誤",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /daily/ 圖片皆有 alt",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /daily/ 單一 h1",
+   "ok": true,
+   "info": "1"
+  },
+  {
+   "name": "mobile /daily/ 表單欄位皆有標籤",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "name": "mobile /daily/ 無水平捲動",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /daily/ canonical",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /data/ 200",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "mobile /data/ 無 JS 錯誤",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /data/ 圖片皆有 alt",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /data/ 單一 h1",
+   "ok": true,
+   "info": "1"
+  },
+  {
+   "name": "mobile /data/ 表單欄位皆有標籤",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "name": "mobile /data/ 無水平捲動",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /data/ canonical",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /calendar/ 200",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "mobile /calendar/ 無 JS 錯誤",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /calendar/ 圖片皆有 alt",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /calendar/ 單一 h1",
+   "ok": true,
+   "info": "1"
+  },
+  {
+   "name": "mobile /calendar/ 表單欄位皆有標籤",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "name": "mobile /calendar/ 無水平捲動",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /calendar/ canonical",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /glossary/ 200",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "mobile /glossary/ 無 JS 錯誤",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /glossary/ 圖片皆有 alt",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /glossary/ 單一 h1",
+   "ok": true,
+   "info": "1"
+  },
+  {
+   "name": "mobile /glossary/ 表單欄位皆有標籤",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "name": "mobile /glossary/ 無水平捲動",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /glossary/ canonical",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /tools/ 200",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "mobile /tools/ 無 JS 錯誤",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /tools/ 圖片皆有 alt",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /tools/ 單一 h1",
+   "ok": true,
+   "info": "1"
+  },
+  {
+   "name": "mobile /tools/ 表單欄位皆有標籤",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "name": "mobile /tools/ 無水平捲動",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /tools/ canonical",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /tools/mortgage/ 200",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "mobile /tools/mortgage/ 無 JS 錯誤",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /tools/mortgage/ 圖片皆有 alt",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /tools/mortgage/ 單一 h1",
+   "ok": true,
+   "info": "1"
+  },
+  {
+   "name": "mobile /tools/mortgage/ 表單欄位皆有標籤",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "name": "mobile /tools/mortgage/ 無水平捲動",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /tools/mortgage/ canonical",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /tools/loan-cost/ 200",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "mobile /tools/loan-cost/ 無 JS 錯誤",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /tools/loan-cost/ 圖片皆有 alt",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /tools/loan-cost/ 單一 h1",
+   "ok": true,
+   "info": "1"
+  },
+  {
+   "name": "mobile /tools/loan-cost/ 表單欄位皆有標籤",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "name": "mobile /tools/loan-cost/ 無水平捲動",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /tools/loan-cost/ canonical",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /tools/pledge/ 200",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "mobile /tools/pledge/ 無 JS 錯誤",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /tools/pledge/ 圖片皆有 alt",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /tools/pledge/ 單一 h1",
+   "ok": true,
+   "info": "1"
+  },
+  {
+   "name": "mobile /tools/pledge/ 表單欄位皆有標籤",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "name": "mobile /tools/pledge/ 無水平捲動",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /tools/pledge/ canonical",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /tools/cashflow/ 200",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "mobile /tools/cashflow/ 無 JS 錯誤",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /tools/cashflow/ 圖片皆有 alt",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /tools/cashflow/ 單一 h1",
+   "ok": true,
+   "info": "1"
+  },
+  {
+   "name": "mobile /tools/cashflow/ 表單欄位皆有標籤",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "name": "mobile /tools/cashflow/ 無水平捲動",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /tools/cashflow/ canonical",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /tools/grace/ 200",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "mobile /tools/grace/ 無 JS 錯誤",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /tools/grace/ 圖片皆有 alt",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /tools/grace/ 單一 h1",
+   "ok": true,
+   "info": "1"
+  },
+  {
+   "name": "mobile /tools/grace/ 表單欄位皆有標籤",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "name": "mobile /tools/grace/ 無水平捲動",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /tools/grace/ canonical",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /tools/compound/ 200",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "mobile /tools/compound/ 無 JS 錯誤",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /tools/compound/ 圖片皆有 alt",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /tools/compound/ 單一 h1",
+   "ok": true,
+   "info": "1"
+  },
+  {
+   "name": "mobile /tools/compound/ 表單欄位皆有標籤",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "name": "mobile /tools/compound/ 無水平捲動",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /tools/compound/ canonical",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /tools/inflation/ 200",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "mobile /tools/inflation/ 無 JS 錯誤",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /tools/inflation/ 圖片皆有 alt",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /tools/inflation/ 單一 h1",
+   "ok": true,
+   "info": "1"
+  },
+  {
+   "name": "mobile /tools/inflation/ 表單欄位皆有標籤",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "name": "mobile /tools/inflation/ 無水平捲動",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /tools/inflation/ canonical",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /tools/rate-stress/ 200",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "mobile /tools/rate-stress/ 無 JS 錯誤",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /tools/rate-stress/ 圖片皆有 alt",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /tools/rate-stress/ 單一 h1",
+   "ok": true,
+   "info": "1"
+  },
+  {
+   "name": "mobile /tools/rate-stress/ 表單欄位皆有標籤",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "name": "mobile /tools/rate-stress/ 無水平捲動",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /tools/rate-stress/ canonical",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /newsletter/ 200",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "mobile /newsletter/ 無 JS 錯誤",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /newsletter/ 圖片皆有 alt",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /newsletter/ 單一 h1",
+   "ok": true,
+   "info": "1"
+  },
+  {
+   "name": "mobile /newsletter/ 表單欄位皆有標籤",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "name": "mobile /newsletter/ 無水平捲動",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /newsletter/ canonical",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /newsletter/archive/ 200",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "mobile /newsletter/archive/ 無 JS 錯誤",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /newsletter/archive/ 圖片皆有 alt",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /newsletter/archive/ 單一 h1",
+   "ok": true,
+   "info": "1"
+  },
+  {
+   "name": "mobile /newsletter/archive/ 表單欄位皆有標籤",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "name": "mobile /newsletter/archive/ 無水平捲動",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /newsletter/archive/ canonical",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /newsletter/preferences/ 200",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "mobile /newsletter/preferences/ 無 JS 錯誤",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /newsletter/preferences/ 圖片皆有 alt",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /newsletter/preferences/ 單一 h1",
+   "ok": true,
+   "info": "1"
+  },
+  {
+   "name": "mobile /newsletter/preferences/ 表單欄位皆有標籤",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "name": "mobile /newsletter/preferences/ 無水平捲動",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /newsletter/preferences/ canonical",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /newsletter/unsubscribe/ 200",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "mobile /newsletter/unsubscribe/ 無 JS 錯誤",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /newsletter/unsubscribe/ 圖片皆有 alt",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /newsletter/unsubscribe/ 單一 h1",
+   "ok": true,
+   "info": "1"
+  },
+  {
+   "name": "mobile /newsletter/unsubscribe/ 表單欄位皆有標籤",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "name": "mobile /newsletter/unsubscribe/ 無水平捲動",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /newsletter/unsubscribe/ canonical",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /guides/ 200",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "mobile /guides/ 無 JS 錯誤",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /guides/ 圖片皆有 alt",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /guides/ 單一 h1",
+   "ok": true,
+   "info": "1"
+  },
+  {
+   "name": "mobile /guides/ 表單欄位皆有標籤",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "name": "mobile /guides/ 無水平捲動",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /guides/ canonical",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /about/ 200",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "mobile /about/ 無 JS 錯誤",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /about/ 圖片皆有 alt",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /about/ 單一 h1",
+   "ok": true,
+   "info": "1"
+  },
+  {
+   "name": "mobile /about/ 表單欄位皆有標籤",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "name": "mobile /about/ 無水平捲動",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /about/ canonical",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /sources/ 200",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "mobile /sources/ 無 JS 錯誤",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /sources/ 圖片皆有 alt",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /sources/ 單一 h1",
+   "ok": true,
+   "info": "1"
+  },
+  {
+   "name": "mobile /sources/ 表單欄位皆有標籤",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "name": "mobile /sources/ 無水平捲動",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /sources/ canonical",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /editorial/ 200",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "mobile /editorial/ 無 JS 錯誤",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /editorial/ 圖片皆有 alt",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /editorial/ 單一 h1",
+   "ok": true,
+   "info": "1"
+  },
+  {
+   "name": "mobile /editorial/ 表單欄位皆有標籤",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "name": "mobile /editorial/ 無水平捲動",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /editorial/ canonical",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /privacy/ 200",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "mobile /privacy/ 無 JS 錯誤",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /privacy/ 圖片皆有 alt",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /privacy/ 單一 h1",
+   "ok": true,
+   "info": "1"
+  },
+  {
+   "name": "mobile /privacy/ 表單欄位皆有標籤",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "name": "mobile /privacy/ 無水平捲動",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /privacy/ canonical",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /disclaimer/ 200",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "mobile /disclaimer/ 無 JS 錯誤",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /disclaimer/ 圖片皆有 alt",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /disclaimer/ 單一 h1",
+   "ok": true,
+   "info": "1"
+  },
+  {
+   "name": "mobile /disclaimer/ 表單欄位皆有標籤",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "name": "mobile /disclaimer/ 無水平捲動",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /disclaimer/ canonical",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /report/ 200",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "mobile /report/ 無 JS 錯誤",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /report/ 圖片皆有 alt",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /report/ 單一 h1",
+   "ok": true,
+   "info": "1"
+  },
+  {
+   "name": "mobile /report/ 表單欄位皆有標籤",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "name": "mobile /report/ 無水平捲動",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /report/ canonical",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /admin/ 200",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "mobile /admin/ 無 JS 錯誤",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /admin/ 圖片皆有 alt",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /admin/ 單一 h1",
+   "ok": true,
+   "info": "1"
+  },
+  {
+   "name": "mobile /admin/ 表單欄位皆有標籤",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "name": "mobile /admin/ 無水平捲動",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /admin/ canonical",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /admin/setup/ 200",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "mobile /admin/setup/ 無 JS 錯誤",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /admin/setup/ 圖片皆有 alt",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /admin/setup/ 單一 h1",
+   "ok": true,
+   "info": "1"
+  },
+  {
+   "name": "mobile /admin/setup/ 表單欄位皆有標籤",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "name": "mobile /admin/setup/ 無水平捲動",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /admin/setup/ canonical",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /search/ 200",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "mobile /search/ 無 JS 錯誤",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /search/ 圖片皆有 alt",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /search/ 單一 h1",
+   "ok": true,
+   "info": "1"
+  },
+  {
+   "name": "mobile /search/ 表單欄位皆有標籤",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "name": "mobile /search/ 無水平捲動",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /search/ canonical",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile 房貸試算器即時更新",
+   "ok": true,
+   "info": "39,512 元 ／ 第 1 期月付 → 42,160 元 ／ 第 1 期月付"
+  },
+  {
+   "name": "mobile 房貸試算 1000 萬 3% 30 年 ≈ 42,160",
+   "ok": true,
+   "info": "42,160 元 ／ 第 1 期月付"
+  },
+  {
+   "name": "mobile 試算器邊界值顯示錯誤訊息",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile 試算器不發送任何外部請求",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile 30 秒模式隱藏正文",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile 進階模式顯示進階學習",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile 3 分鐘模式隱藏進階學習",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile 選單可展開",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "寄信服務未開放時：訂閱表單顯示即將開放並停用",
+   "ok": true,
+   "info": "即將開放"
+  },
+  {
+   "name": "寄信服務開放時：訂閱表單可填寫",
+   "ok": true,
+   "info": "免費訂閱"
+  },
+  {
+   "name": "內部連結（69 個）全部有效",
+   "ok": true,
+   "info": ""
+  }
+ ]
+}

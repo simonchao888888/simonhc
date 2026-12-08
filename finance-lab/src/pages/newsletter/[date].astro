@@ -1,0 +1,24 @@
+---
+import Base from '../../layouts/Base.astro';
+import Subscribe from '../../components/Subscribe.astro';
+import { issues } from '../../lib/data';
+export function getStaticPaths() { return issues.map((i) => ({ params: { date: i.date }, props: { i } })); }
+const { i } = Astro.props as { i: any };
+const W = '一二三四五六日';
+const ld = { '@context': 'https://schema.org', '@type': 'NewsArticle', headline: i.subject, datePublished: i.date, inLanguage: 'zh-TW', publisher: { '@id': new URL('/#org', Astro.site).href } };
+---
+<Base title={`Simon 金融早報 第 ${i.number} 期（${i.date}）`} description={i.subject} crumbs={[['電子報', '/newsletter/'], ['歷史存檔', '/newsletter/archive/'], [`第 ${i.number} 期`]]} kicker={`${i.date}（${W[new Date(i.date).getUTCDay() === 0 ? 6 : new Date(i.date).getUTCDay() - 1]}）`} lead={i.subject} jsonld={ld} ogType="article">
+  <div class="wrap section prose">
+    {i.sections.map((s: any) => (
+      <section>
+        <h2><span style="color:var(--gold-ink);font-size:.8em">{s.no}</span> {s.title}</h2>
+        {s.items && (s.items.length ? <ul>{s.items.map((x: any) => <li><a href={x.url} rel="noopener external" target="_blank">{x.title}</a>（{x.institution}，{x.date}）{x.summary && <p>{x.summary}</p>}</li>)}</ul> : <p class="hint">{s.empty}</p>)}
+        {s.article && <><p><a href={`/articles/${s.article.slug}/`}><strong>{s.article.title}</strong></a>（{s.article.category_name}）</p><ul>{s.article.summary.map((x: string) => <li>{x}</li>)}</ul></>}
+        {s.lines && (s.lines.length ? <ul>{s.lines.map((x: string) => <li>{x}</li>)}</ul> : <p class="hint">{s.empty}</p>)}
+        {s.calendar && (s.calendar.length ? <ul>{s.calendar.map((c: any) => <li>{c.date} {c.title}</li>)}</ul> : <p class="hint">{s.empty}</p>)}
+        {s.note && <><p><strong>{s.note.title}</strong></p><p>{s.note.body}</p>{s.note.article && <p><a href={`/articles/${s.note.article}/`}>延伸閱讀 →</a></p>}</>}
+      </section>))}
+    <p class="notice">本電子報僅供金融教育參考，不構成投資、貸款、保險或稅務建議。</p>
+    <Subscribe source="newsletter-archive" compact />
+  </div>
+</Base>

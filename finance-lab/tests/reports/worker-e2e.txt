@@ -1,0 +1,28 @@
+PASS 健康檢查
+PASS 無效 Email 被拒絕
+PASS 蜜罐欄位：回應成功但不建立訂閱、不寄信
+PASS CSRF：外站 Origin 被拒絕
+PASS 訂閱 → 建立 pending 並寄出確認信（不是正式電子報）
+PASS 10 分鐘內重複訂閱不重寄確認信（重送限制）
+PASS 未確認者不會收到電子報
+PASS 無效／竄改的確認 token 被拒
+PASS 點擊確認連結 → active，並寄歡迎信（含一鍵退訂標頭）
+PASS 確認連結只能用一次
+PASS 偏好設定：讀取與儲存
+PASS 寄送：只寄給 active，信件替換個人退訂連結
+PASS 冪等：同一期再次觸發不重複寄送
+PASS 一鍵退訂：GET 不會退訂（防掃描器預取），POST 才退訂
+PASS 退訂後：下一期不會寄給退訂者（抑制名單）
+PASS 竄改的退訂 token 被拒
+PASS 寄送總開關關閉時不寄送
+PASS 後台：沒有 token 或錯誤 token 一律 401
+PASS 測試信只能寄到授權測試信箱
+PASS Webhook：簽章錯誤 401；正確簽章的投訴事件會加入抑制名單且防重放
+PASS 投訴者再次訂閱不會收到確認信
+PASS Brevo webhook token 驗證
+PASS 內容錯誤回報：驗證欄位並儲存
+PASS 個資刪除：寄出確認信 → 點擊後刪除 Email 並加入抑制名單
+PASS 合法名單匯出：只含 active、需 owner 權限
+PASS 限流：同一 IP 10 分鐘內第 6 次訂閱被擋
+PASS 稽核紀錄有寫入
+27/27 passed

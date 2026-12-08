@@ -1,0 +1,99 @@
+---
+import '../styles/fin.css';
+import S from '../data/site.json';
+interface Props { title: string; description: string; crumbs?: [string, string?][]; jsonld?: object | object[]; noindex?: boolean; kicker?: string; lead?: string; head?: boolean; ogType?: string }
+const { title, description, crumbs = [], jsonld, noindex = false, kicker, lead, head = true, ogType = 'website' } = Astro.props;
+const HOME = `${S.name}｜${S.slogan.replace('。', '')}`;
+const full = title === 'HOME' ? HOME : `${title}｜${S.name}`;
+const pageTitle = title === 'HOME' ? S.name : title;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const nav: [string, string][] = [
+  ['/learn/', '融資學習中心'], ['/policy/fed/', '金融政策'], ['/daily/', '每日金融資訊'], ['/data/', '核心數據'],
+  ['/tools/', '免費工具'], ['/glossary/', '名詞字典'], ['/about/', '關於 Simon'],
+];
+const seg = '/' + (Astro.url.pathname.split('/')[1] || '') + '/';
+const on = (u: string) => (u === '/policy/fed/' ? seg === '/policy/' : u.startsWith(seg) && seg !== '//');
+const org = {
+  '@context': 'https://schema.org', '@type': 'Organization', '@id': new URL('/#org', Astro.site).href,
+  name: S.name, alternateName: S.nameEn, url: new URL('/', Astro.site).href, slogan: S.slogan,
+  logo: new URL('/favicon.svg', Astro.site).href,
+  founder: { '@type': 'Person', name: S.founder.name, url: new URL('/about/', Astro.site).href },
+  sameAs: Object.values(S.founder.links),
+};
+const crumbLd = crumbs.length ? {
+  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+  itemListElement: [['首頁', '/'] as [string, string?], ...crumbs].map(([name, href], i) => ({ '@type': 'ListItem', position: i + 1, name, ...(href ? { item: new URL(href, Astro.site).href } : {}) })),
+} : null;
+const lds = [org, crumbLd, ...(Array.isArray(jsonld) ? jsonld : jsonld ? [jsonld] : [])].filter(Boolean);
+const api = import.meta.env.PUBLIC_API_BASE || S.api.base;
+---
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{full}</title>
+  <meta name="description" content={description} />
+  <meta name="claude:search" content="免費金融與融資教育網站。可閱讀房貸、信用、質押、企業融資與金融風險文章，查看官方經濟數據與政策公告，使用房貸與借款試算工具，並訂閱每日金融早報。深藍與香檳金的金融研究機構風格。" />
+  <link rel="canonical" href={canonical} />
+  {noindex && <meta name="robots" content="noindex, nofollow" />}
+  <meta property="og:site_name" content={S.name} />
+  <meta property="og:type" content={ogType} />
+  <meta property="og:title" content={full} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={new URL('/og.png', Astro.site).href} />
+  <meta property="og:locale" content="zh_TW" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#10243A" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="alternate" type="application/rss+xml" title="Simon 金融早報" href="/newsletter/rss.xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" />
+  {lds.map((o) => <script type="application/ld+json" set:html={JSON.stringify(o)} />)}
+  <script is:inline define:vars={{ api }}>window.FIN_API = api;</script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到主要內容</a>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label={`${S.name} 首頁`}>
+        <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="7" fill="#B89B62"/><path d="M9 23V12l8-4 8 4v11" fill="none" stroke="#10243A" stroke-width="2.2"/><path d="M13 23v-6M17 23v-9M21 23v-4" stroke="#10243A" stroke-width="2.2"/></svg>
+        <span>{S.name}<small>{S.nameEn}</small></span>
+      </a>
+      <button class="menu-btn" aria-expanded="false" aria-controls="nav">選單</button>
+      <nav class="nav" id="nav" aria-label="主要選單">
+        {nav.map(([u, l]) => <a href={u} aria-current={on(u) ? 'page' : undefined}>{l}</a>)}
+        <a class="cta" href="/newsletter/">免費訂閱早報</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    {head && title !== 'HOME' && (
+      <div class="phead"><div class="wrap">
+        {crumbs.length > 0 && <nav class="crumbs" aria-label="麵包屑"><a href="/">首頁</a>{crumbs.map(([n, h]) => <> ／ {h ? <a href={h}>{n}</a> : <span>{n}</span>}</>)}</nav>}
+        {kicker && <div class="kicker">{kicker}</div>}
+        <h1>{pageTitle}</h1>
+        {lead && <p class="lead">{lead}</p>}
+      </div></div>
+    )}
+    <slot />
+  </main>
+  <footer class="foot">
+    <div class="wrap">
+      <div class="cols">
+        <div><h4>{S.name}</h4><p>{S.slogan}<br />免費金融與融資教育，不推薦個股、不賣金融商品、不做貸款媒合。</p></div>
+        <div><h4>學習</h4><ul><li><a href="/learn/mortgage/">房屋融資</a></li><li><a href="/learn/credit/">個人信用及銀行授信</a></li><li><a href="/learn/asset/">資產融資</a></li><li><a href="/learn/business/">企業融資</a></li><li><a href="/learn/tech/">科技業金融知識</a></li><li><a href="/learn/risk/">金融風險教育</a></li><li><a href="/guides/">免費金融指南</a></li></ul></div>
+        <div><h4>資訊</h4><ul><li><a href="/policy/fed/">美國聯準會政策</a></li><li><a href="/policy/cbc/">台灣央行政策</a></li><li><a href="/policy/fsc/">台灣金融監理</a></li><li><a href="/daily/">每日金融資訊</a></li><li><a href="/data/">核心經濟數據</a></li><li><a href="/calendar/">金融政策行事曆</a></li></ul></div>
+        <div><h4>電子報</h4><ul><li><a href="/newsletter/">訂閱 Simon 金融早報</a></li><li><a href="/newsletter/archive/">歷史存檔</a></li><li><a href="/newsletter/preferences/">訂閱偏好設定</a></li><li><a href="/newsletter/unsubscribe/">取消訂閱</a></li></ul></div>
+        <div><h4>透明度</h4><ul><li><a href="/sources/">官方資料來源</a></li><li><a href="/editorial/">編輯與查證政策</a></li><li><a href="/privacy/">隱私權政策</a></li><li><a href="/disclaimer/">金融教育免責聲明</a></li><li><a href="/report/">內容錯誤回報</a></li></ul></div>
+      </div>
+      <p class="disc">本站內容僅供金融教育參考，不構成投資、貸款、保險或稅務建議；實際條件以金融機構與主管機關公告為準。營運主體：{S.operator.entity}｜聯絡：<a href={`mailto:${S.operator.contactEmail}`}>{S.operator.contactEmail}</a>｜© {new Date().getFullYear()} {S.nameEn}</p>
+    </div>
+  </footer>
+  <script is:inline>
+    (function(){var b=document.querySelector('.menu-btn'),n=document.getElementById('nav');if(b)b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)});})();
+  </script>
+</body>
+</html>

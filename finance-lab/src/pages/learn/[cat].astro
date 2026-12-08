@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+import Subscribe from '../../components/Subscribe.astro';
+import { getCollection } from 'astro:content';
+import { CATEGORIES } from '../../content.config';
+import { TOOLS } from '../../lib/tools';
+export function getStaticPaths() { return Object.keys(CATEGORIES).map((cat) => ({ params: { cat } })); }
+const { cat } = Astro.params as { cat: keyof typeof CATEGORIES };
+const name = CATEGORIES[cat];
+const list = (await getCollection('articles')).filter((a) => a.data.category === cat).sort((a, b) => a.data.order - b.data.order);
+const tools = TOOLS.filter((t) => list.some((a) => a.data.tools.includes(t.slug)));
+const LEAD: Record<string, string> = {
+  mortgage: '房貸是多數家庭最大的一筆負債。這裡把成數、年限、寬限期、利率組成、增貸與轉貸的計算方式拆開來看。',
+  credit: '銀行怎麼決定借不借、借多少、利率多少？從授信 5P、聯徵紀錄到信用評分，一次看懂。',
+  asset: '用手上的資產借錢：股票、基金、債券質押、保單借款與汽車貸款，以及民間借貸的法律風險。',
+  business: '中小企業與新創的融資管道：銀行貸款、青年創業貸款與中小企業信用保證基金如何運作。',
+  basics: '利率、複利、總費用年百分率、家庭現金流與資產負債表——所有融資決策的共同基礎。',
+  tech: '科技業的薪資結構（底薪、獎金、分紅、員工持股）在銀行授信時怎麼被認定，以及如何準備財力證明。',
+  risk: '借錢之前先算風險：流動性、利率、信用、質押追繳、詐騙辨識與財務壓力測試。',
+};
+const ld = { '@context': 'https://schema.org', '@type': 'CollectionPage', name, hasPart: list.map((a) => ({ '@type': 'Article', headline: a.data.title, url: new URL(`/articles/${a.id}/`, Astro.site).href })) };
+---
+<Base title={name} description={`${name}：${LEAD[cat]}`.slice(0, 150)} crumbs={[['融資學習中心', '/learn/'], [name]]} kicker="LEARNING CENTER" lead={LEAD[cat]} jsonld={ld}>
+  <div class="wrap section">
+    <div class="grid g2">{list.map((a) => (
+      <a class="card" href={`/articles/${a.id}/`}><span class="badge">{a.data.level}</span><h3>{a.data.title}</h3><p>{a.data.description}</p>
+        <ul class="hint" style="margin:10px 0 0;padding-left:1.1em">{a.data.summary.slice(0, 2).map((s) => <li>{s}</li>)}</ul>
+        <p class="meta">查證日期 {a.data.verifiedAt.toISOString().slice(0, 10)}</p></a>))}</div>
+    {tools.length > 0 && <><h2>相關試算工具</h2><div class="grid">{tools.map((t) => <a class="card" href={`/tools/${t.slug}/`}><h3>{t.name}</h3><p>{t.short}</p></a>)}</div></>}
+    <div style="margin-top:36px"><Subscribe source={`learn-${cat}`} compact /></div>
+  </div>
+</Base>
