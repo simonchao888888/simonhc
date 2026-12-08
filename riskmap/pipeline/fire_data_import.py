@@ -1,0 +1,45 @@
+"""消防署官方資料 → 標準事件。
+來源一：政府資料開放平臺「火災事件資料」（資料集 13764），每列 [年,縣市,區,路,月日,起火原因,死亡,案件編號]。
+來源二：消防署「災情訊息」公告，多一欄公告編號，起火原因欄為公告類型。"""
+from . import location_normalizer as LN, event_classifier as EC
+DS13764 = 'https://data.gov.tw/dataset/13764'
+NOTICE = 'https://www.nfa.gov.tw/cht/index.php?code=list&flag=detail&ids=22&article_id={}'
+NOTICE_DATE_IS_PUBLISH = {3410, 3532}   # 公告標題沒有日期，以公告日期代替
+def to_events(rows, towns, collected='2026-12-04'):
+    out = []
+    for r in rows:
+        y, city, dist, road, md, cause, dead, no = r[:8]; art = r[8] if len(r) > 8 else None
+        rec = LN.district(city, dist, towns)
+        rd = LN.road(road)
+        if art:
+            et = EC.official_type(cause) if ('一氧化碳' in cause or '氣爆' in cause) else 'fire'
+            b, s = EC.building_from_text(cause)
+            if et == 'co' and b == 'unknown': b, s = 'unknown', 'unknown'
+            src = [dict(publisher='內政部消防署', title=f'災情訊息公告（公告編號 {art}）', url=NOTICE.format(art), date=None, kind='official_notice')]
+            eid = f'nfan-{art}'; dp = 'notice_date' if art in NOTICE_DATE_IS_PUBLISH else 'day'
+            src_label = '消防署災情訊息'
+        else:
+            et = 'fire'; b, s = 'unknown', 'unknown'
+            src = [dict(publisher='內政部消防署', title=f'火災事件資料（{y} 年，案件編號 {no}）', url=DS13764, date=None, kind='official_dataset')]
+            eid = f'nfa-{no}'; dp = 'day' if md else 'year'
+            src_label = '消防署火災事件資料'
+        date = f'{y}-{md[:2]}-{md[2:]}' if md else str(y)
+        rel = EC.relevance(b, s, cause)
+        if rel == 'unknown' and not art: rel = 'unknown'
+        prec = 'road' if rd else ('district' if rec else 'city')
+        lab = f"{LN.tw(city)}{rec['name'] if rec else ''}{rd}"
+        cav = []
+        if not art: cav.append('消防署開放資料只有街路段與起火原因，沒有建物用途，不一定發生在住宅。')
+        if not rd: cav.append('原始資料沒有街路段，只能定位到行政區。' if rec else '原始資料無法對應到鄉鎮市區。')
+        if dp == 'notice_date': cav.append('公告標題未寫事件日期，日期為公告日。')
+        if cause == '燃燒雜草': cav.append('起火原因為燃燒雜草、垃圾或掃墓，多半發生在戶外。')
+        out.append(dict(event_id=eid, event_type=et, event_date=date, date_precision=dp, year=y,
+            city_name=LN.tw(city), city_code=None, district_name=rec['name'] if rec else None, district_code=rec['code'] if rec else None,
+            public_location_label=lab, location_precision=prec, road=rd or None,
+            building_use=b, space_type=s, residential_relevance=rel, cause=cause, deaths=dead,
+            verification_level='A', source_type='official', source_label=src_label,
+            public_summary=f"{date}，{lab}發生{EC.TYPE_LABEL[et]}，{dead} 人死亡" + (f"（起火原因：{cause}）" if not art else f"（公告類型：{cause}）") + '。',
+            caveat=' '.join(cav), legal_status='not_determined', publication_status='published',
+            sources=src, related_ids=[], tags=['arson'] if cause == '縱火' else [],
+            created_at=collected, updated_at=collected, last_verified_at=collected))
+    return out
