@@ -1,0 +1,26 @@
+{
+ "updated_at": "2026-12-08T23:09:48+08:00",
+ "providers": {
+  "commons": {
+   "available": true,
+   "needs_key": null
+  },
+  "openverse": {
+   "available": true,
+   "needs_key": null
+  },
+  "pexels": {
+   "available": false,
+   "needs_key": "PEXELS_API_KEY"
+  },
+  "unsplash": {
+   "available": false,
+   "needs_key": "UNSPLASH_ACCESS_KEY"
+  },
+  "ai": {
+   "available": false,
+   "needs_key": "IMAGE_AI_API_KEY"
+  }
+ },
+ "skipped": []
+}
