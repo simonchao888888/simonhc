@@ -3,14 +3,14 @@
 ## 一、需要站長親自完成（一次性設定，也列在 /admin/setup/）
 | # | 事項 | 為什麼無法代勞 | 影響 |
 |---|---|---|---|
-| 1 | 合併 PR `feat/finance-lab` 到 main | 正式部署需站長授權 | 合併前排程不會每日執行（只在分支 push 時驗證） |
-| 2 | Cloudflare：建立 D1、設定 Worker secrets、`wrangler deploy`、綁定 finance.simonhc.com | 需要 Cloudflare 帳號登入與 DNS 權限；不可擅自修改正式 DNS | 訂閱表單、後台 API 尚無正式端點 |
-| 3 | 郵件服務帳號（建議 Resend Pro）＋ simonhc.com 寄件網域驗證（SPF/DKIM/DMARC） | 需付費方案與網域所有權驗證；不可擅自購買 | 無法寄確認信，訂閱 API 會回「即將開放」 |
+| 1 | ✅ 合併到 main（2026-12-08，PR #2、#3） | — | 已完成 |
+| 2 | ✅ Cloudflare Worker＋D1＋finance.simonhc.com（Workers Builds 自動部署）；⏳ 後台密碼 `ADMIN_TOKEN` 仍需在 Cloudflare 新增（DEPLOYMENT.md 第二節） | 後台密碼必須由本人設定與保管 | 後台與一次性設定中心目前無法登入 |
+| 3 | 郵件服務帳號（建議 Resend Pro）＋ simonhc.com 寄件網域驗證（SPF/DKIM/DMARC）＋把 `RESEND_API_KEY` 加到 Worker（Simon 決定稍後處理） | 需付費方案、網域所有權驗證與修改正式 DNS；不可擅自購買或改 DNS | 訂閱表單顯示「即將開放」，不會寄任何信 |
 | 4 | 營運主體資訊（個人或公司名稱、聯絡地址） | 法律資訊需本人提供 | 隱私權政策與電子報頁尾目前顯示「待設定」 |
 | 5 | AI API 金鑰（選用） | 需另開 API 帳戶並付費；Claude 訂閱不含 API 額度 | 目前規則萃取：只發布官方標題與連結，不產生摘要 |
-| 6 | 授權測試信箱（TEST_RECIPIENTS） | 需站長指定 | 無法寄送測試信 |
+| 6 | ✅ 授權測試信箱：`TEST_RECIPIENTS = simon.chao888@gmail.com`（wrangler.toml） | — | 寄信服務設定後即可寄測試信 |
 | 7 | 30 篇文章真人審閱 | AI 不得自行宣稱完成專業審核 | 文章標示「尚待真人專業審閱」 |
-| 8 | 7 天連續排程測試 | 需合併 main 後經過 7 天 | 測試進行中，尚不能宣稱通過 |
+| 8 | 7 天連續排程測試 | 需 main 上的排程連續運作 7 天 | 從排程第一次在 main 觸發起算，尚不能宣稱通過 |
 
 ## 二、技術上仍未解決
 | # | 問題 | 現況 | 下一步 |
@@ -22,3 +22,5 @@
 | T5 | 既有 EP53–EP72 課程 | repo、記憶與對話紀錄中都找不到課程檔案 | 請提供檔案位置後整合為文章或影音頁 |
 | T6 | 熱門內容／網站回訪統計 | 後台尚無流量資料來源 | 建議開啟 Cloudflare Web Analytics（免費、無 Cookie）後串接 |
 | T7 | 台灣央行 2026 年 12 月與 2027 年理監事會日期 | 官方尚未查到公告 | 公告後加入 calendar.json |
+| T8 | main 上的排程首次觸發 | 合併後約 30 分鐘仍未見 GitHub 排程執行（新排程常有延遲）；資料停在分支實測的 13:40 | 觀察下一個整點；若數小時仍未觸發，到 Actions 頁手動執行一次「Finance pipeline」 |
+| T9 | 內部金鑰自動產生的結果 | PR #3 部署已帶入檢查，但上線驗證時瀏覽器連線中斷，尚未看到結果 | 看 Cloudflare 建置紀錄 `[ensure-secrets]` 行或 `/api/health` 的 `features.report` |

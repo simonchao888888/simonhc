@@ -17,3 +17,9 @@
 | 2026-12-08 | 30 篇文章由 3 個子代理人平行撰寫並逐篇查證官方來源 | 加速；所有文章 reviewed=false 待真人審閱 |
 | 2026-12-08 | 搜尋用 Pagefind | 靜態全文索引、支援中文、零伺服器 |
 | 2026-12-08 | 主站 deploy.yml 加 paths-ignore | 防止金融站資料每 15 分鐘觸發主站重建 |
+| 2026-12-08 | Worker 改用 Cloudflare Workers Builds 部署（不靠 GitHub Actions＋API Token） | 用 Simon 已登入的 Cloudflare 連結 GitHub 即可，不必另建有 DNS 權限的 API Token；push 到 main 自動部署 |
+| 2026-12-08 | Workers Builds 監看路徑只設 `finance-lab/worker/*` | 資料管線與主站每天大量 commit；不限制會每次都重建、耗用免費建置分鐘數 |
+| 2026-12-08 | 資料表由 Worker 首次請求自動建立 | Workers Builds 只執行 deploy，不跑 migration；CREATE TABLE IF NOT EXISTS 可重複執行 |
+| 2026-12-08 | 內部金鑰在部署時於 Cloudflare 端自動產生（只新增、不覆寫） | 沒有人需要看到或保管這兩把金鑰；讀不到清單就不動，避免覆寫導致 Email 無法解密 |
+| 2026-12-08 | 15 分鐘排程只在有實質變動時 commit，另每小時一次心跳 | 時間戳與分數每次都會變；心跳讓 Worker 監控（3 小時門檻）知道管線仍在運作 |
+| 2026-12-08 | 寄信服務未設定時，訂閱表單直接顯示「即將開放」 | 先上線再設定寄信；不讓訪客白填 Email，也不假裝已寄出 |
