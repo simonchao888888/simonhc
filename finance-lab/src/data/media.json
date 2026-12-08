@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-08T23:09:48+08:00",
- "count": 89,
+ "generated_at": "2026-12-08T23:17:23+08:00",
+ "count": 105,
  "assets": [
   {
    "asset_id": "hero-taipei-twilight",
@@ -396,15 +396,15 @@
    ],
    "width": 1600,
    "height": 1067,
-   "file_size": 1012006,
+   "file_size": 1012366,
    "files": {
-    "re-shilin-apartments-6a261ea4-480.avif": 22660,
-    "re-shilin-apartments-6a261ea4-480.webp": 38500,
-    "re-shilin-apartments-6a261ea4-960.avif": 76233,
-    "re-shilin-apartments-6a261ea4-960.webp": 137740,
-    "re-shilin-apartments-6a261ea4-1600.avif": 193832,
-    "re-shilin-apartments-6a261ea4-1600.webp": 361802,
-    "re-shilin-apartments-6a261ea4-960.jpg": 181239
+    "re-shilin-apartments-f4acb88d-480.avif": 22736,
+    "re-shilin-apartments-f4acb88d-480.webp": 38694,
+    "re-shilin-apartments-f4acb88d-960.avif": 76093,
+    "re-shilin-apartments-f4acb88d-960.webp": 137410,
+    "re-shilin-apartments-f4acb88d-1600.avif": 193663,
+    "re-shilin-apartments-f4acb88d-1600.webp": 362546,
+    "re-shilin-apartments-f4acb88d-960.jpg": 181224
    },
    "widths": [
     480,
@@ -412,8 +412,8 @@
     1600
    ],
    "jpeg_width": 960,
-   "storage_path": "/media/realestate/re-shilin-apartments-6a261ea4",
-   "content_hash": "3aca2c83f51bc4abf5852d109853c9a1c58197eee418abff1308b9b801a99822",
+   "storage_path": "/media/realestate/re-shilin-apartments-f4acb88d",
+   "content_hash": "c40140f4844ee99213a5048766e387d9c7d3ffb1ffaf58eddecc31280cd03211",
    "dhash": "3b3bdbc3e1ed21a7",
    "original_size": [
     8192,
@@ -1103,6 +1103,280 @@
    "usage_count": 0
   },
   {
+   "asset_id": "re-gavel-keys",
+   "category": "realestate",
+   "subcategory": "交易與法律",
+   "tags": [
+    "房地產",
+    "交易",
+    "法拍",
+    "契約"
+   ],
+   "institution": null,
+   "country": null,
+   "roles": [],
+   "title": "Property Law - Gavel and Block and House Keys",
+   "source_url": "https://commons.wikimedia.org/w/index.php?curid=123024286",
+   "provider": "openverse",
+   "provider_name": "Openverse",
+   "license_type": "cc-by-2.0",
+   "license_name": "CC BY 2.0",
+   "license_url": "https://creativecommons.org/licenses/by/2.0/",
+   "author": "advokatsmart.no",
+   "attribution": "advokatsmart.no／Openverse／CC BY 2.0",
+   "usage_rights": "可商用、可修改；須署名作者、來源與授權。",
+   "ai_generated": false,
+   "tier": 3,
+   "alt_text": "房屋模型、鑰匙與法槌，象徵不動產交易與法律程序（示意）",
+   "focal": [
+    50.0,
+    55.0
+   ],
+   "subject": [
+    50,
+    55
+   ],
+   "crop": [
+    0.0,
+    0.0,
+    100.0,
+    100.0
+   ],
+   "width": 1600,
+   "height": 1067,
+   "file_size": 152866,
+   "files": {
+    "re-gavel-keys-205784df-480.avif": 5599,
+    "re-gavel-keys-205784df-480.webp": 7888,
+    "re-gavel-keys-205784df-960.avif": 12897,
+    "re-gavel-keys-205784df-960.webp": 18754,
+    "re-gavel-keys-205784df-1600.avif": 26560,
+    "re-gavel-keys-205784df-1600.webp": 37478,
+    "re-gavel-keys-205784df-960.jpg": 43690
+   },
+   "widths": [
+    480,
+    960,
+    1600
+   ],
+   "jpeg_width": 960,
+   "storage_path": "/media/realestate/re-gavel-keys-205784df",
+   "content_hash": "940a55d6fb81ee0f7d17b92e4a744e3be10a779c9c541c7d87588bef16dc89df",
+   "dhash": "c364c48eedeece6c",
+   "original_size": [
+    4000,
+    2666
+   ],
+   "created_at": "2026-12-08T23:17:23+08:00",
+   "last_used_at": null,
+   "usage_count": 0
+  },
+  {
+   "asset_id": "re-house-key",
+   "category": "realestate",
+   "subcategory": "交易與法律",
+   "tags": [
+    "交屋",
+    "購屋",
+    "房貸"
+   ],
+   "institution": null,
+   "country": null,
+   "roles": [],
+   "title": "House key",
+   "source_url": "https://commons.wikimedia.org/w/index.php?curid=691559",
+   "provider": "openverse",
+   "provider_name": "Openverse",
+   "license_type": "cc-by-sa-3.0",
+   "license_name": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "author": "",
+   "attribution": "作者不詳／Openverse／CC BY-SA 3.0",
+   "usage_rights": "可商用、可修改；須署名並以相同授權（CC BY-SA）分享改作（含加上文字的社群圖）。",
+   "ai_generated": false,
+   "tier": 3,
+   "alt_text": "一把黃銅色房屋鑰匙的特寫",
+   "focal": [
+    50.0,
+    50.0
+   ],
+   "subject": [
+    50,
+    50
+   ],
+   "crop": [
+    0.0,
+    5.5,
+    100.0,
+    94.6
+   ],
+   "width": 1600,
+   "height": 1067,
+   "file_size": 94333,
+   "files": {
+    "re-house-key-45aac37a-480.avif": 3408,
+    "re-house-key-45aac37a-480.webp": 4436,
+    "re-house-key-45aac37a-960.avif": 7498,
+    "re-house-key-45aac37a-960.webp": 10718,
+    "re-house-key-45aac37a-1600.avif": 14733,
+    "re-house-key-45aac37a-1600.webp": 22366,
+    "re-house-key-45aac37a-960.jpg": 31174
+   },
+   "widths": [
+    480,
+    960,
+    1600
+   ],
+   "jpeg_width": 960,
+   "storage_path": "/media/realestate/re-house-key-45aac37a",
+   "content_hash": "1dba86716374534339c5834409b71220b5e6d4350714679e48b7d1930e070b3b",
+   "dhash": "122e58f39397976f",
+   "original_size": [
+    2288,
+    1712
+   ],
+   "created_at": "2026-12-08T23:17:23+08:00",
+   "last_used_at": null,
+   "usage_count": 0
+  },
+  {
+   "asset_id": "re-construction-cranes",
+   "category": "realestate",
+   "subcategory": "新建案",
+   "tags": [
+    "建案",
+    "預售屋",
+    "工地",
+    "台北"
+   ],
+   "institution": null,
+   "country": "TW",
+   "roles": [],
+   "title": "An apartment building construction site near the exit 4 of MRT Housanpi Station.jpg",
+   "source_url": "https://commons.wikimedia.org/wiki/File:An_apartment_building_construction_site_near_the_exit_4_of_MRT_Housanpi_Station.jpg",
+   "provider": "commons",
+   "provider_name": "Wikimedia Commons",
+   "license_type": "cc-by-sa-4.0",
+   "license_name": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "author": "Alika113",
+   "attribution": "Alika113／Wikimedia Commons／CC BY-SA 4.0",
+   "usage_rights": "可商用、可修改；須署名並以相同授權（CC BY-SA）分享改作（含加上文字的社群圖）。",
+   "ai_generated": false,
+   "tier": 3,
+   "alt_text": "台北捷運後山埤站附近興建中的住宅大樓與塔式起重機",
+   "focal": [
+    50.0,
+    45.0
+   ],
+   "subject": [
+    50,
+    40
+   ],
+   "crop": [
+    0.0,
+    0.0,
+    100.0,
+    88.9
+   ],
+   "width": 1600,
+   "height": 1067,
+   "file_size": 470324,
+   "files": {
+    "re-construction-cranes-a5e4b1ff-480.avif": 11434,
+    "re-construction-cranes-a5e4b1ff-480.webp": 16084,
+    "re-construction-cranes-a5e4b1ff-960.avif": 39647,
+    "re-construction-cranes-a5e4b1ff-960.webp": 59208,
+    "re-construction-cranes-a5e4b1ff-1600.avif": 98983,
+    "re-construction-cranes-a5e4b1ff-1600.webp": 150726,
+    "re-construction-cranes-a5e4b1ff-960.jpg": 94242
+   },
+   "widths": [
+    480,
+    960,
+    1600
+   ],
+   "jpeg_width": 960,
+   "storage_path": "/media/realestate/re-construction-cranes-a5e4b1ff",
+   "content_hash": "7583a45c3c630e77bc21f3c57e2ce2bb0ca906b14615f21e28ccd29e313b19fb",
+   "dhash": "3b1b0b376b686cd2",
+   "original_size": [
+    4032,
+    3024
+   ],
+   "created_at": "2026-12-08T23:17:23+08:00",
+   "last_used_at": null,
+   "usage_count": 0
+  },
+  {
+   "asset_id": "re-construction-renai",
+   "category": "realestate",
+   "subcategory": "新建案",
+   "tags": [
+    "建案",
+    "台北",
+    "都更"
+   ],
+   "institution": null,
+   "country": "TW",
+   "roles": [],
+   "title": "Renai Shanghua Building construction site 20120213.jpg",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Renai_Shanghua_Building_construction_site_20120213.jpg",
+   "provider": "commons",
+   "provider_name": "Wikimedia Commons",
+   "license_type": "cc-by-3.0",
+   "license_name": "CC BY 3.0",
+   "license_url": "https://creativecommons.org/licenses/by/3.0/",
+   "author": "Tianmu Zhan",
+   "attribution": "Tianmu Zhan／Wikimedia Commons／CC BY 3.0",
+   "usage_rights": "可商用、可修改；須署名作者、來源與授權。",
+   "ai_generated": false,
+   "tier": 3,
+   "alt_text": "台北興建中的仁愛尚華大樓工地，左後方可見台北101",
+   "focal": [
+    50.0,
+    45.0
+   ],
+   "subject": [
+    50,
+    45
+   ],
+   "crop": [
+    7.9,
+    0.0,
+    92.1,
+    100.0
+   ],
+   "width": 1600,
+   "height": 1067,
+   "file_size": 596805,
+   "files": {
+    "re-construction-renai-b09e5b4e-480.avif": 13891,
+    "re-construction-renai-b09e5b4e-480.webp": 22008,
+    "re-construction-renai-b09e5b4e-960.avif": 49419,
+    "re-construction-renai-b09e5b4e-960.webp": 77048,
+    "re-construction-renai-b09e5b4e-1600.avif": 125257,
+    "re-construction-renai-b09e5b4e-1600.webp": 190354,
+    "re-construction-renai-b09e5b4e-960.jpg": 118828
+   },
+   "widths": [
+    480,
+    960,
+    1600
+   ],
+   "jpeg_width": 960,
+   "storage_path": "/media/realestate/re-construction-renai-b09e5b4e",
+   "content_hash": "cc4dd1eb000ae8ac57ed60c92025caae876b7880ec2190c70c6af764a7432092",
+   "dhash": "3333f161e5e7670f",
+   "original_size": [
+    4000,
+    2248
+   ],
+   "created_at": "2026-12-08T23:17:23+08:00",
+   "last_used_at": null,
+   "usage_count": 0
+  },
+  {
    "asset_id": "re-old-walkup",
    "category": "realestate",
    "subcategory": "老屋",
@@ -1181,9 +1455,7 @@
    ],
    "institution": null,
    "country": "FR",
-   "roles": [
-    "banner"
-   ],
+   "roles": [],
    "title": "Certificate for a 1000 francs bond, Chargeurs Réunis - Société Anonyme - Compagnie Français de Navigation a Vapeur (back).jpg",
    "source_url": "https://commons.wikimedia.org/wiki/File:Certificate_for_a_1000_francs_bond,_Chargeurs_R%C3%A9unis_-_Soci%C3%A9t%C3%A9_Anonyme_-_Compagnie_Fran%C3%A7ais_de_Navigation_a_Vapeur_(back).jpg",
    "provider": "commons",
@@ -1451,7 +1723,9 @@
    ],
    "institution": null,
    "country": "US",
-   "roles": [],
+   "roles": [
+    "banner"
+   ],
    "title": "United States Treasury Washington DC 5383075936 o.jpg",
    "source_url": "https://commons.wikimedia.org/wiki/File:United_States_Treasury_Washington_DC_5383075936_o.jpg",
    "provider": "commons",
@@ -2149,13 +2423,13 @@
    "height": 1067,
    "file_size": 564234,
    "files": {
-    "bk-hydepark-lobby-9f93f7f8-480.avif": 13860,
-    "bk-hydepark-lobby-9f93f7f8-480.webp": 22102,
-    "bk-hydepark-lobby-9f93f7f8-960.avif": 46819,
-    "bk-hydepark-lobby-9f93f7f8-960.webp": 72284,
-    "bk-hydepark-lobby-9f93f7f8-1600.avif": 116850,
-    "bk-hydepark-lobby-9f93f7f8-1600.webp": 171446,
-    "bk-hydepark-lobby-9f93f7f8-960.jpg": 120873
+    "bk-hydepark-lobby-f97093ed-480.avif": 13860,
+    "bk-hydepark-lobby-f97093ed-480.webp": 22102,
+    "bk-hydepark-lobby-f97093ed-960.avif": 46819,
+    "bk-hydepark-lobby-f97093ed-960.webp": 72284,
+    "bk-hydepark-lobby-f97093ed-1600.avif": 116850,
+    "bk-hydepark-lobby-f97093ed-1600.webp": 171446,
+    "bk-hydepark-lobby-f97093ed-960.jpg": 120873
    },
    "widths": [
     480,
@@ -2163,8 +2437,8 @@
     1600
    ],
    "jpeg_width": 960,
-   "storage_path": "/media/banking/bk-hydepark-lobby-9f93f7f8",
-   "content_hash": "100a2c07d405aff76efffc4fbc3b52ab99f50de650c3c72a577982ada8f89826",
+   "storage_path": "/media/banking/bk-hydepark-lobby-f97093ed",
+   "content_hash": "20f0381d92c0fe50f13b5daaf689867534f46d4b392c56b9c249dc009bb2659a",
    "dhash": "b9d909497d3cb6fb",
    "original_size": [
     4762,
@@ -2576,6 +2850,72 @@
     3246
    ],
    "created_at": "2026-12-08T23:09:48+08:00",
+   "last_used_at": null,
+   "usage_count": 0
+  },
+  {
+   "asset_id": "bk-calculator-bills",
+   "category": "banking",
+   "subcategory": "費用試算",
+   "tags": [
+    "利息",
+    "費用",
+    "試算",
+    "帳單"
+   ],
+   "institution": null,
+   "country": null,
+   "roles": [],
+   "title": "",
+   "source_url": "https://www.rawpixel.com/image/5945923/free-public-domain-cc0-photo",
+   "provider": "openverse",
+   "provider_name": "Openverse",
+   "license_type": "cc0",
+   "license_name": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "",
+   "attribution": "CC0 1.0（openverse）",
+   "usage_rights": "公有領域或放棄著作權：可商用、可修改，本站仍標示來源。",
+   "ai_generated": false,
+   "tier": 3,
+   "alt_text": "計算機、筆與帳單明細（示意）",
+   "focal": [
+    50.0,
+    49.9
+   ],
+   "subject": [
+    50,
+    50
+   ],
+   "crop": [
+    0.0,
+    3.5,
+    100.0,
+    96.6
+   ],
+   "width": 960,
+   "height": 640,
+   "file_size": 145284,
+   "files": {
+    "bk-calculator-bills-73424570-480.avif": 10494,
+    "bk-calculator-bills-73424570-480.webp": 14034,
+    "bk-calculator-bills-73424570-960.avif": 23331,
+    "bk-calculator-bills-73424570-960.webp": 29736,
+    "bk-calculator-bills-73424570-960.jpg": 67689
+   },
+   "widths": [
+    480,
+    960
+   ],
+   "jpeg_width": 960,
+   "storage_path": "/media/banking/bk-calculator-bills-73424570",
+   "content_hash": "a383d04e1939bfe442021a644297086c70bf1858836f8a664d8a8a2d321e14ab",
+   "dhash": "0767272f2f237353",
+   "original_size": [
+    4583,
+    3283
+   ],
+   "created_at": "2026-12-08T23:17:23+08:00",
    "last_used_at": null,
    "usage_count": 0
   },
@@ -3019,13 +3359,13 @@
    "height": 1067,
    "file_size": 341341,
    "files": {
-    "in-policy-1878-ee2ef571-480.avif": 9858,
-    "in-policy-1878-ee2ef571-480.webp": 10664,
-    "in-policy-1878-ee2ef571-960.avif": 31277,
-    "in-policy-1878-ee2ef571-960.webp": 35090,
-    "in-policy-1878-ee2ef571-1600.avif": 81984,
-    "in-policy-1878-ee2ef571-1600.webp": 89632,
-    "in-policy-1878-ee2ef571-960.jpg": 82836
+    "in-policy-1878-56fd3993-480.avif": 9858,
+    "in-policy-1878-56fd3993-480.webp": 10664,
+    "in-policy-1878-56fd3993-960.avif": 31277,
+    "in-policy-1878-56fd3993-960.webp": 35090,
+    "in-policy-1878-56fd3993-1600.avif": 81984,
+    "in-policy-1878-56fd3993-1600.webp": 89632,
+    "in-policy-1878-56fd3993-960.jpg": 82836
    },
    "widths": [
     480,
@@ -3033,78 +3373,12 @@
     1600
    ],
    "jpeg_width": 960,
-   "storage_path": "/media/insurance/in-policy-1878-ee2ef571",
-   "content_hash": "a8b4cb69d4b2f163b94ca1239a533b3fd09595f0e4967ed8580d04f2ca392d4d",
+   "storage_path": "/media/insurance/in-policy-1878-56fd3993",
+   "content_hash": "8ce4c6e37f214f9b44669a685a4a6e8d3ab6a8c8df20716e4a4379dbe98ca4c8",
    "dhash": "b8a20a8282090e08",
    "original_size": [
     2400,
     1526
-   ],
-   "created_at": "2026-12-08T23:09:48+08:00",
-   "last_used_at": null,
-   "usage_count": 0
-  },
-  {
-   "asset_id": "in-wellington-rain",
-   "category": "insurance",
-   "subcategory": "保障意象",
-   "tags": [
-    "保險"
-   ],
-   "institution": null,
-   "country": null,
-   "roles": [],
-   "title": "Umbrella in Wellington.jpg",
-   "source_url": "https://commons.wikimedia.org/wiki/File:Umbrella_in_Wellington.jpg",
-   "provider": "commons",
-   "provider_name": "Wikimedia Commons",
-   "license_type": "cc-by-sa-4.0",
-   "license_name": "CC BY-SA 4.0",
-   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-   "author": "Panamitsu",
-   "attribution": "Panamitsu／Wikimedia Commons／CC BY-SA 4.0",
-   "usage_rights": "可商用、可修改；須署名並以相同授權（CC BY-SA）分享改作（含加上文字的社群圖）。",
-   "ai_generated": false,
-   "tier": 3,
-   "alt_text": "紐西蘭威靈頓的雨天街頭，行人撐傘走過路口",
-   "focal": [
-    40.0,
-    50.0
-   ],
-   "subject": [
-    40,
-    55
-   ],
-   "crop": [
-    0.0,
-    10.6,
-    100.0,
-    99.4
-   ],
-   "width": 1600,
-   "height": 1067,
-   "file_size": 821376,
-   "files": {
-    "in-wellington-rain-9395f05b-480.avif": 15760,
-    "in-wellington-rain-9395f05b-480.webp": 26664,
-    "in-wellington-rain-9395f05b-960.avif": 61152,
-    "in-wellington-rain-9395f05b-960.webp": 104916,
-    "in-wellington-rain-9395f05b-1600.avif": 170528,
-    "in-wellington-rain-9395f05b-1600.webp": 293684,
-    "in-wellington-rain-9395f05b-960.jpg": 148672
-   },
-   "widths": [
-    480,
-    960,
-    1600
-   ],
-   "jpeg_width": 960,
-   "storage_path": "/media/insurance/in-wellington-rain-9395f05b",
-   "content_hash": "67d18146cd6d749982c31aeed46eb4a927b9fc63ac2cb334e9ddecb92c0e4704",
-   "dhash": "07271c8b67494741",
-   "original_size": [
-    4000,
-    3000
    ],
    "created_at": "2026-12-08T23:09:48+08:00",
    "last_used_at": null,
@@ -3177,53 +3451,55 @@
    "usage_count": 0
   },
   {
-   "asset_id": "in-toronto-queue",
+   "asset_id": "in-lifebuoy-frost",
    "category": "insurance",
    "subcategory": "保障意象",
    "tags": [
-    "保險"
+    "保險",
+    "保障",
+    "風險"
    ],
    "institution": null,
    "country": null,
    "roles": [],
-   "title": "Line for the 504 King outside St. Andrew station in the rain (3409993097).jpg",
-   "source_url": "https://commons.wikimedia.org/wiki/File:Line_for_the_504_King_outside_St._Andrew_station_in_the_rain_(3409993097).jpg",
+   "title": "Frost-covered lifebuoy, Lake Siskiyou.jpg",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Frost-covered_lifebuoy,_Lake_Siskiyou.jpg",
    "provider": "commons",
    "provider_name": "Wikimedia Commons",
-   "license_type": "cc-by-2.0",
-   "license_name": "CC BY 2.0",
-   "license_url": "https://creativecommons.org/licenses/by/2.0/",
-   "author": "Steve Harris from Toronto, Canada",
-   "attribution": "Steve Harris from Toronto, Canada／Wikimedia Commons／CC BY 2.0",
-   "usage_rights": "可商用、可修改；須署名作者、來源與授權。",
+   "license_type": "cc-by-sa-4.0",
+   "license_name": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "author": "Radomianin",
+   "attribution": "Radomianin／Wikimedia Commons／CC BY-SA 4.0",
+   "usage_rights": "可商用、可修改；須署名並以相同授權（CC BY-SA）分享改作（含加上文字的社群圖）。",
    "ai_generated": false,
    "tier": 3,
-   "alt_text": "多倫多雨天撐傘排隊候車的人群",
+   "alt_text": "美國加州錫斯基尤湖上，掛在繫船樁旁、覆著白霜的救生圈",
    "focal": [
-    50.0,
+    55.0,
     50.0
    ],
    "subject": [
-    50,
-    55
+    55,
+    50
    ],
    "crop": [
     0.0,
-    10.6,
+    0.2,
     100.0,
-    99.4
+    99.8
    ],
    "width": 1600,
    "height": 1067,
-   "file_size": 683760,
+   "file_size": 321654,
    "files": {
-    "in-toronto-queue-f09bb5bd-480.avif": 14099,
-    "in-toronto-queue-f09bb5bd-480.webp": 23712,
-    "in-toronto-queue-f09bb5bd-960.avif": 51820,
-    "in-toronto-queue-f09bb5bd-960.webp": 87704,
-    "in-toronto-queue-f09bb5bd-1600.avif": 138559,
-    "in-toronto-queue-f09bb5bd-1600.webp": 228910,
-    "in-toronto-queue-f09bb5bd-960.jpg": 138956
+    "in-lifebuoy-frost-0e627278-480.avif": 8267,
+    "in-lifebuoy-frost-0e627278-480.webp": 10678,
+    "in-lifebuoy-frost-0e627278-960.avif": 26980,
+    "in-lifebuoy-frost-0e627278-960.webp": 37470,
+    "in-lifebuoy-frost-0e627278-1600.avif": 69470,
+    "in-lifebuoy-frost-0e627278-1600.webp": 97646,
+    "in-lifebuoy-frost-0e627278-960.jpg": 71143
    },
    "widths": [
     480,
@@ -3231,14 +3507,213 @@
     1600
    ],
    "jpeg_width": 960,
-   "storage_path": "/media/insurance/in-toronto-queue-f09bb5bd",
-   "content_hash": "2df67707096f067488ab6199b6077d4d184fb5c44f0ca98672f67f02661144c3",
-   "dhash": "5cdfdfd795d79797",
+   "storage_path": "/media/insurance/in-lifebuoy-frost-0e627278",
+   "content_hash": "13cdf920b9385f8a83cfffb1f4acd80ac5fc2997971a44db308efe78ae67bbe0",
+   "dhash": "8080928d8993cc83",
    "original_size": [
-    2560,
-    1920
+    5293,
+    3541
    ],
-   "created_at": "2026-12-08T23:09:48+08:00",
+   "created_at": "2026-12-08T23:17:23+08:00",
+   "last_used_at": null,
+   "usage_count": 0
+  },
+  {
+   "asset_id": "in-lifebuoy-wharf",
+   "category": "insurance",
+   "subcategory": "保障意象",
+   "tags": [
+    "保險",
+    "保障"
+   ],
+   "institution": null,
+   "country": null,
+   "roles": [],
+   "title": "Darwin (AU), Stokes Hill Wharf -- 2019 -- 4362.jpg",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Darwin_(AU),_Stokes_Hill_Wharf_--_2019_--_4362.jpg",
+   "provider": "commons",
+   "provider_name": "Wikimedia Commons",
+   "license_type": "cc-by-sa-4.0",
+   "license_name": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "author": "Dietmar Rabich",
+   "attribution": "Dietmar Rabich／Wikimedia Commons／CC BY-SA 4.0",
+   "usage_rights": "可商用、可修改；須署名並以相同授權（CC BY-SA）分享改作（含加上文字的社群圖）。",
+   "ai_generated": false,
+   "tier": 3,
+   "alt_text": "澳洲達爾文 Stokes Hill 碼頭邊的救生圈與雲層",
+   "focal": [
+    50.0,
+    45.7
+   ],
+   "subject": [
+    50,
+    45
+   ],
+   "crop": [
+    0.0,
+    0.0,
+    100.0,
+    98.4
+   ],
+   "width": 1600,
+   "height": 1067,
+   "file_size": 231895,
+   "files": {
+    "in-lifebuoy-wharf-267988de-480.avif": 7109,
+    "in-lifebuoy-wharf-267988de-480.webp": 7648,
+    "in-lifebuoy-wharf-267988de-960.avif": 20514,
+    "in-lifebuoy-wharf-267988de-960.webp": 23052,
+    "in-lifebuoy-wharf-267988de-1600.avif": 52698,
+    "in-lifebuoy-wharf-267988de-1600.webp": 64100,
+    "in-lifebuoy-wharf-267988de-960.jpg": 56774
+   },
+   "widths": [
+    480,
+    960,
+    1600
+   ],
+   "jpeg_width": 960,
+   "storage_path": "/media/insurance/in-lifebuoy-wharf-267988de",
+   "content_hash": "c91b87fa688422d1d25e79780d2e4e30596f49df990c1b1100fc3a096e2eeeb4",
+   "dhash": "928c0c0c8c404cb8",
+   "original_size": [
+    6544,
+    4435
+   ],
+   "created_at": "2026-12-08T23:17:23+08:00",
+   "last_used_at": null,
+   "usage_count": 0
+  },
+  {
+   "asset_id": "in-firemark-ina",
+   "category": "insurance",
+   "subcategory": "保險史",
+   "tags": [
+    "產險",
+    "火災保險",
+    "保單"
+   ],
+   "institution": null,
+   "country": "US",
+   "roles": [],
+   "title": "Fire mark for the Insurance Company of North America in Philadelphia, Pennsylvania.jpg",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Fire_mark_for_the_Insurance_Company_of_North_America_in_Philadelphia,_Pennsylvania.jpg",
+   "provider": "commons",
+   "provider_name": "Wikimedia Commons",
+   "license_type": "pd",
+   "license_name": "Public Domain",
+   "license_url": "",
+   "author": "Unknown author Unknown author",
+   "attribution": "Unknown author Unknown author／Wikimedia Commons／Public Domain",
+   "usage_rights": "公有領域或放棄著作權：可商用、可修改，本站仍標示來源。",
+   "ai_generated": false,
+   "tier": 3,
+   "alt_text": "費城北美保險公司的火災保險標牌（歷史文物），早年釘在已投保房屋的外牆",
+   "focal": [
+    50.0,
+    50.0
+   ],
+   "subject": [
+    50,
+    50
+   ],
+   "crop": [
+    9.5,
+    0.0,
+    90.6,
+    100.0
+   ],
+   "width": 960,
+   "height": 640,
+   "file_size": 302067,
+   "files": {
+    "in-firemark-ina-37b63abb-480.avif": 13503,
+    "in-firemark-ina-37b63abb-480.webp": 23782,
+    "in-firemark-ina-37b63abb-960.avif": 52452,
+    "in-firemark-ina-37b63abb-960.webp": 80716,
+    "in-firemark-ina-37b63abb-960.jpg": 131614
+   },
+   "widths": [
+    480,
+    960
+   ],
+   "jpeg_width": 960,
+   "storage_path": "/media/insurance/in-firemark-ina-37b63abb",
+   "content_hash": "689c7707ab16eddb04ce80363f8e4e0aa3df7c09153bd829612f76b47acf5ab8",
+   "dhash": "ec1d3a4d9e0e2d98",
+   "original_size": [
+    2747,
+    1485
+   ],
+   "created_at": "2026-12-08T23:17:23+08:00",
+   "last_used_at": null,
+   "usage_count": 0
+  },
+  {
+   "asset_id": "in-firemark-laclede",
+   "category": "insurance",
+   "subcategory": "保險史",
+   "tags": [
+    "產險",
+    "互助保險"
+   ],
+   "institution": null,
+   "country": "US",
+   "roles": [],
+   "title": "Laclede Mutual Fire and Marine Insurance Company Fire Mark - DPLA - 1edaa12bf31cc2dd93169627c6859013 (page 1).jpg",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Laclede_Mutual_Fire_and_Marine_Insurance_Company_Fire_Mark_-_DPLA_-_1edaa12bf31cc2dd93169627c6859013_(page_1).jpg",
+   "provider": "commons",
+   "provider_name": "Wikimedia Commons",
+   "license_type": "pd",
+   "license_name": "Public Domain",
+   "license_url": "",
+   "author": "",
+   "attribution": "Public Domain（commons）",
+   "usage_rights": "公有領域或放棄著作權：可商用、可修改，本站仍標示來源。",
+   "ai_generated": false,
+   "tier": 3,
+   "alt_text": "美國聖路易 Laclede 互助火災及海上保險公司的握手圖案火災保險標牌（歷史文物）",
+   "focal": [
+    50.0,
+    50.0
+   ],
+   "subject": [
+    50,
+    50
+   ],
+   "crop": [
+    0.0,
+    0.0,
+    100.0,
+    100.0
+   ],
+   "width": 1600,
+   "height": 1067,
+   "file_size": 289182,
+   "files": {
+    "in-firemark-laclede-b69f9c5b-480.avif": 6322,
+    "in-firemark-laclede-b69f9c5b-480.webp": 6776,
+    "in-firemark-laclede-b69f9c5b-960.avif": 24186,
+    "in-firemark-laclede-b69f9c5b-960.webp": 28486,
+    "in-firemark-laclede-b69f9c5b-1600.avif": 73210,
+    "in-firemark-laclede-b69f9c5b-1600.webp": 91298,
+    "in-firemark-laclede-b69f9c5b-960.jpg": 58904
+   },
+   "widths": [
+    480,
+    960,
+    1600
+   ],
+   "jpeg_width": 960,
+   "storage_path": "/media/insurance/in-firemark-laclede-b69f9c5b",
+   "content_hash": "7d9cb715f789f072fe6b8cccc59b313973e9b36c22b3bd9b611e047ade54b225",
+   "dhash": "3371ecd4d4c47033",
+   "original_size": [
+    4500,
+    3000
+   ],
+   "created_at": "2026-12-08T23:17:23+08:00",
    "last_used_at": null,
    "usage_count": 0
   },
@@ -3284,13 +3759,13 @@
    "height": 1067,
    "file_size": 505123,
    "files": {
-    "in-berkshire-life-21918fdb-480.avif": 14027,
-    "in-berkshire-life-21918fdb-480.webp": 22562,
-    "in-berkshire-life-21918fdb-960.avif": 42590,
-    "in-berkshire-life-21918fdb-960.webp": 66592,
-    "in-berkshire-life-21918fdb-1600.avif": 97012,
-    "in-berkshire-life-21918fdb-1600.webp": 149362,
-    "in-berkshire-life-21918fdb-960.jpg": 112978
+    "in-berkshire-life-80f80849-480.avif": 14027,
+    "in-berkshire-life-80f80849-480.webp": 22562,
+    "in-berkshire-life-80f80849-960.avif": 42590,
+    "in-berkshire-life-80f80849-960.webp": 66592,
+    "in-berkshire-life-80f80849-1600.avif": 97012,
+    "in-berkshire-life-80f80849-1600.webp": 149362,
+    "in-berkshire-life-80f80849-960.jpg": 112978
    },
    "widths": [
     480,
@@ -3298,8 +3773,8 @@
     1600
    ],
    "jpeg_width": 960,
-   "storage_path": "/media/insurance/in-berkshire-life-21918fdb",
-   "content_hash": "a750ebbcfab39e346f190d4a4d100193381d8967003d16448091da5d65b0f8a1",
+   "storage_path": "/media/insurance/in-berkshire-life-80f80849",
+   "content_hash": "08a62ac5e7e26ef4e8cf08e3e7bd2a68b097a650ea6577babe4d90560dc1bd58",
    "dhash": "df797c6cfcdc1c1f",
    "original_size": [
     3072,
@@ -3553,15 +4028,15 @@
    ],
    "width": 1600,
    "height": 1067,
-   "file_size": 368454,
+   "file_size": 368219,
    "files": {
-    "tc-cleanroom-217a2949-480.avif": 11839,
-    "tc-cleanroom-217a2949-480.webp": 17050,
-    "tc-cleanroom-217a2949-960.avif": 32549,
-    "tc-cleanroom-217a2949-960.webp": 46638,
-    "tc-cleanroom-217a2949-1600.avif": 73367,
-    "tc-cleanroom-217a2949-1600.webp": 100974,
-    "tc-cleanroom-217a2949-960.jpg": 86037
+    "tc-cleanroom-ba831b0b-480.avif": 11803,
+    "tc-cleanroom-ba831b0b-480.webp": 17024,
+    "tc-cleanroom-ba831b0b-960.avif": 32327,
+    "tc-cleanroom-ba831b0b-960.webp": 46550,
+    "tc-cleanroom-ba831b0b-1600.avif": 73366,
+    "tc-cleanroom-ba831b0b-1600.webp": 101100,
+    "tc-cleanroom-ba831b0b-960.jpg": 86049
    },
    "widths": [
     480,
@@ -3569,8 +4044,8 @@
     1600
    ],
    "jpeg_width": 960,
-   "storage_path": "/media/tech/tc-cleanroom-217a2949",
-   "content_hash": "5e7fcee374230979cf7b72a56294783795b4e77866a8211322f41189b83a94e7",
+   "storage_path": "/media/tech/tc-cleanroom-ba831b0b",
+   "content_hash": "9099695d08587f495855236f06c1a90d1a6b013960cb9859938d7ec3f8449555",
    "dhash": "337b573969cddd23",
    "original_size": [
     5760,
@@ -3847,6 +4322,347 @@
     2448
    ],
    "created_at": "2026-12-08T23:09:48+08:00",
+   "last_used_at": null,
+   "usage_count": 0
+  },
+  {
+   "asset_id": "tc-server-aisle",
+   "category": "tech",
+   "subcategory": "資料中心",
+   "tags": [
+    "資料中心",
+    "數位",
+    "資安",
+    "金融科技"
+   ],
+   "institution": null,
+   "country": null,
+   "roles": [],
+   "title": "Racks Amravati Data Center.jpg",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Racks_Amravati_Data_Center.jpg",
+   "provider": "commons",
+   "provider_name": "Wikimedia Commons",
+   "license_type": "cc-by-sa-4.0",
+   "license_name": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "author": "PiDatacenters",
+   "attribution": "PiDatacenters／Wikimedia Commons／CC BY-SA 4.0",
+   "usage_rights": "可商用、可修改；須署名並以相同授權（CC BY-SA）分享改作（含加上文字的社群圖）。",
+   "ai_generated": false,
+   "tier": 3,
+   "alt_text": "資料中心裡整齊排列的白色伺服器機櫃走道",
+   "focal": [
+    50.0,
+    50.0
+   ],
+   "subject": [
+    50,
+    50
+   ],
+   "crop": [
+    0.0,
+    0.0,
+    100.0,
+    99.9
+   ],
+   "width": 1600,
+   "height": 1067,
+   "file_size": 984455,
+   "files": {
+    "tc-server-aisle-229cc731-480.avif": 11438,
+    "tc-server-aisle-229cc731-480.webp": 24018,
+    "tc-server-aisle-229cc731-960.avif": 55579,
+    "tc-server-aisle-229cc731-960.webp": 141370,
+    "tc-server-aisle-229cc731-1600.avif": 181802,
+    "tc-server-aisle-229cc731-1600.webp": 403814,
+    "tc-server-aisle-229cc731-960.jpg": 166434
+   },
+   "widths": [
+    480,
+    960,
+    1600
+   ],
+   "jpeg_width": 960,
+   "storage_path": "/media/tech/tc-server-aisle-229cc731",
+   "content_hash": "c58519e98a6373631aed7837308a56a1c7c4922dec6277d022ebb67c9e0fa3e7",
+   "dhash": "2a2e16160e0e0e1a",
+   "original_size": [
+    6000,
+    4004
+   ],
+   "created_at": "2026-12-08T23:17:23+08:00",
+   "last_used_at": null,
+   "usage_count": 0
+  },
+  {
+   "asset_id": "tc-network-cables",
+   "category": "tech",
+   "subcategory": "資料中心",
+   "tags": [
+    "網路",
+    "資安",
+    "數位"
+   ],
+   "institution": null,
+   "country": null,
+   "roles": [],
+   "title": "Wikimedia Foundation Servers-8055 22.jpg",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Wikimedia_Foundation_Servers-8055_22.jpg",
+   "provider": "commons",
+   "provider_name": "Wikimedia Commons",
+   "license_type": "cc-by-sa-3.0",
+   "license_name": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "author": "Victorgrigas",
+   "attribution": "Victorgrigas／Wikimedia Commons／CC BY-SA 3.0",
+   "usage_rights": "可商用、可修改；須署名並以相同授權（CC BY-SA）分享改作（含加上文字的社群圖）。",
+   "ai_generated": false,
+   "tier": 3,
+   "alt_text": "機房伺服器與彩色網路線的特寫",
+   "focal": [
+    50.0,
+    50.0
+   ],
+   "subject": [
+    50,
+    50
+   ],
+   "crop": [
+    0.0,
+    0.0,
+    100.0,
+    100.0
+   ],
+   "width": 1600,
+   "height": 1067,
+   "file_size": 309884,
+   "files": {
+    "tc-network-cables-de0ab13c-480.avif": 11536,
+    "tc-network-cables-de0ab13c-480.webp": 16826,
+    "tc-network-cables-de0ab13c-960.avif": 28760,
+    "tc-network-cables-de0ab13c-960.webp": 39556,
+    "tc-network-cables-de0ab13c-1600.avif": 56956,
+    "tc-network-cables-de0ab13c-1600.webp": 74788,
+    "tc-network-cables-de0ab13c-960.jpg": 81462
+   },
+   "widths": [
+    480,
+    960,
+    1600
+   ],
+   "jpeg_width": 960,
+   "storage_path": "/media/tech/tc-network-cables-de0ab13c",
+   "content_hash": "5810e6af4fcf784167484672ae287e24a42c84b7a2daccaa64ef9f85cf0641ab",
+   "dhash": "19999b9999995d19",
+   "original_size": [
+    5184,
+    3456
+   ],
+   "created_at": "2026-12-08T23:17:23+08:00",
+   "last_used_at": null,
+   "usage_count": 0
+  },
+  {
+   "asset_id": "tc-server-leds",
+   "category": "tech",
+   "subcategory": "資料中心",
+   "tags": [
+    "伺服器",
+    "資安",
+    "數位"
+   ],
+   "institution": null,
+   "country": null,
+   "roles": [],
+   "title": "Wikimedia Foundation Servers-8055 16.jpg",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Wikimedia_Foundation_Servers-8055_16.jpg",
+   "provider": "commons",
+   "provider_name": "Wikimedia Commons",
+   "license_type": "cc-by-sa-3.0",
+   "license_name": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "author": "Victorgrigas",
+   "attribution": "Victorgrigas／Wikimedia Commons／CC BY-SA 3.0",
+   "usage_rights": "可商用、可修改；須署名並以相同授權（CC BY-SA）分享改作（含加上文字的社群圖）。",
+   "ai_generated": false,
+   "tier": 3,
+   "alt_text": "機房伺服器前面板的藍色指示燈特寫",
+   "focal": [
+    50.0,
+    50.0
+   ],
+   "subject": [
+    50,
+    50
+   ],
+   "crop": [
+    0.0,
+    0.0,
+    100.0,
+    100.0
+   ],
+   "width": 1600,
+   "height": 1067,
+   "file_size": 240974,
+   "files": {
+    "tc-server-leds-f2c2363b-480.avif": 8894,
+    "tc-server-leds-f2c2363b-480.webp": 13220,
+    "tc-server-leds-f2c2363b-960.avif": 20815,
+    "tc-server-leds-f2c2363b-960.webp": 31040,
+    "tc-server-leds-f2c2363b-1600.avif": 41483,
+    "tc-server-leds-f2c2363b-1600.webp": 58106,
+    "tc-server-leds-f2c2363b-960.jpg": 67416
+   },
+   "widths": [
+    480,
+    960,
+    1600
+   ],
+   "jpeg_width": 960,
+   "storage_path": "/media/tech/tc-server-leds-f2c2363b",
+   "content_hash": "1158ea7c0806659253f89a4fbefa354ee76569634aaafd8687e741f790ca159d",
+   "dhash": "1b2b2b2b2b2b2b2b",
+   "original_size": [
+    5184,
+    3456
+   ],
+   "created_at": "2026-12-08T23:17:23+08:00",
+   "last_used_at": null,
+   "usage_count": 0
+  },
+  {
+   "asset_id": "tc-server-blue",
+   "category": "tech",
+   "subcategory": "資料中心",
+   "tags": [
+    "資料中心",
+    "資安",
+    "金融科技"
+   ],
+   "institution": null,
+   "country": null,
+   "roles": [],
+   "title": "BalticServers data center.jpg",
+   "source_url": "https://commons.wikimedia.org/wiki/File:BalticServers_data_center.jpg",
+   "provider": "commons",
+   "provider_name": "Wikimedia Commons",
+   "license_type": "cc-by-sa-3.0",
+   "license_name": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "author": "BalticServers.com",
+   "attribution": "BalticServers.com／Wikimedia Commons／CC BY-SA 3.0",
+   "usage_rights": "可商用、可修改；須署名並以相同授權（CC BY-SA）分享改作（含加上文字的社群圖）。",
+   "ai_generated": false,
+   "tier": 3,
+   "alt_text": "藍色燈光下的資料中心伺服器牆",
+   "focal": [
+    50.0,
+    50.0
+   ],
+   "subject": [
+    50,
+    50
+   ],
+   "crop": [
+    0.2,
+    0.0,
+    99.8,
+    100.0
+   ],
+   "width": 1600,
+   "height": 1067,
+   "file_size": 471217,
+   "files": {
+    "tc-server-blue-337eca34-480.avif": 17081,
+    "tc-server-blue-337eca34-480.webp": 23884,
+    "tc-server-blue-337eca34-960.avif": 43770,
+    "tc-server-blue-337eca34-960.webp": 64544,
+    "tc-server-blue-337eca34-1600.avif": 88764,
+    "tc-server-blue-337eca34-1600.webp": 124638,
+    "tc-server-blue-337eca34-960.jpg": 108536
+   },
+   "widths": [
+    480,
+    960,
+    1600
+   ],
+   "jpeg_width": 960,
+   "storage_path": "/media/tech/tc-server-blue-337eca34",
+   "content_hash": "eb9b6b373586a6bd7bba26867215a82143529a8125922a28fcda0f90b166d4a9",
+   "dhash": "9bf3f7fbfbf777dd",
+   "original_size": [
+    2048,
+    1360
+   ],
+   "created_at": "2026-12-08T23:17:23+08:00",
+   "last_used_at": null,
+   "usage_count": 0
+  },
+  {
+   "asset_id": "tc-cable-trays",
+   "category": "tech",
+   "subcategory": "資料中心",
+   "tags": [
+    "網路",
+    "光纖",
+    "數位"
+   ],
+   "institution": null,
+   "country": null,
+   "roles": [],
+   "title": "Comp lab cables 20171121 131906.jpg",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Comp_lab_cables_20171121_131906.jpg",
+   "provider": "commons",
+   "provider_name": "Wikimedia Commons",
+   "license_type": "cc-by-4.0",
+   "license_name": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "author": "Kbh3rd",
+   "attribution": "Kbh3rd／Wikimedia Commons／CC BY 4.0",
+   "usage_rights": "可商用、可修改；須署名作者、來源與授權。",
+   "ai_generated": false,
+   "tier": 3,
+   "alt_text": "電腦機房天花板線槽裡交錯的網路線與光纖",
+   "focal": [
+    50.0,
+    45.0
+   ],
+   "subject": [
+    50,
+    45
+   ],
+   "crop": [
+    8.3,
+    0.0,
+    91.7,
+    100.0
+   ],
+   "width": 1600,
+   "height": 1067,
+   "file_size": 845068,
+   "files": {
+    "tc-cable-trays-9a6eeac6-480.avif": 22454,
+    "tc-cable-trays-9a6eeac6-480.webp": 40540,
+    "tc-cable-trays-9a6eeac6-960.avif": 71264,
+    "tc-cable-trays-9a6eeac6-960.webp": 122316,
+    "tc-cable-trays-9a6eeac6-1600.avif": 155138,
+    "tc-cable-trays-9a6eeac6-1600.webp": 257540,
+    "tc-cable-trays-9a6eeac6-960.jpg": 175816
+   },
+   "widths": [
+    480,
+    960,
+    1600
+   ],
+   "jpeg_width": 960,
+   "storage_path": "/media/tech/tc-cable-trays-9a6eeac6",
+   "content_hash": "6fb198f4cadccf059099b35b9da63639a2fb5d063743642c899ba0043c24523e",
+   "dhash": "d46940d653d1feb3",
+   "original_size": [
+    4137,
+    2299
+   ],
+   "created_at": "2026-12-08T23:17:23+08:00",
    "last_used_at": null,
    "usage_count": 0
   },
@@ -4166,13 +4982,13 @@
    "height": 1067,
    "file_size": 657522,
    "files": {
-    "bz-car-assembly-16f7b946-480.avif": 17371,
-    "bz-car-assembly-16f7b946-480.webp": 30224,
-    "bz-car-assembly-16f7b946-960.avif": 54039,
-    "bz-car-assembly-16f7b946-960.webp": 92046,
-    "bz-car-assembly-16f7b946-1600.avif": 121112,
-    "bz-car-assembly-16f7b946-1600.webp": 199840,
-    "bz-car-assembly-16f7b946-960.jpg": 142890
+    "bz-car-assembly-76a6cded-480.avif": 17371,
+    "bz-car-assembly-76a6cded-480.webp": 30224,
+    "bz-car-assembly-76a6cded-960.avif": 54039,
+    "bz-car-assembly-76a6cded-960.webp": 92046,
+    "bz-car-assembly-76a6cded-1600.avif": 121112,
+    "bz-car-assembly-76a6cded-1600.webp": 199840,
+    "bz-car-assembly-76a6cded-960.jpg": 142890
    },
    "widths": [
     480,
@@ -4180,8 +4996,8 @@
     1600
    ],
    "jpeg_width": 960,
-   "storage_path": "/media/business/bz-car-assembly-16f7b946",
-   "content_hash": "597b051a8919113616a97fcd0e133f6c5311a874a3e8d2443229bafaeb511274",
+   "storage_path": "/media/business/bz-car-assembly-76a6cded",
+   "content_hash": "0f32bc4bc4bd8459c96fe913f8fc40e9d820b3648a888b435af3cad1fd5599a9",
    "dhash": "89a89646ad9993cf",
    "original_size": [
     3375,
@@ -4324,6 +5140,266 @@
     3848
    ],
    "created_at": "2026-12-08T23:09:48+08:00",
+   "last_used_at": null,
+   "usage_count": 0
+  },
+  {
+   "asset_id": "bz-warehouse-shelves",
+   "category": "business",
+   "subcategory": "倉儲物流",
+   "tags": [
+    "存貨",
+    "物流",
+    "營運資金"
+   ],
+   "institution": null,
+   "country": "US",
+   "roles": [],
+   "title": "20170922-OSEC-LSC-0197 (36625258914).jpg",
+   "source_url": "https://commons.wikimedia.org/wiki/File:20170922-OSEC-LSC-0197_(36625258914).jpg",
+   "provider": "commons",
+   "provider_name": "Wikimedia Commons",
+   "license_type": "pd",
+   "license_name": "Public Domain",
+   "license_url": "",
+   "author": "U.S. Department of Agriculture",
+   "attribution": "U.S. Department of Agriculture／Wikimedia Commons／Public Domain",
+   "usage_rights": "公有領域或放棄著作權：可商用、可修改，本站仍標示來源。",
+   "ai_generated": false,
+   "tier": 3,
+   "alt_text": "倉庫高架上整齊堆放的棧板貨物",
+   "focal": [
+    50.0,
+    50.0
+   ],
+   "subject": [
+    50,
+    50
+   ],
+   "crop": [
+    0.0,
+    0.0,
+    100.0,
+    99.9
+   ],
+   "width": 1600,
+   "height": 1067,
+   "file_size": 816632,
+   "files": {
+    "bz-warehouse-shelves-8025f720-480.avif": 17340,
+    "bz-warehouse-shelves-8025f720-480.webp": 29200,
+    "bz-warehouse-shelves-8025f720-960.avif": 56233,
+    "bz-warehouse-shelves-8025f720-960.webp": 99316,
+    "bz-warehouse-shelves-8025f720-1600.avif": 155608,
+    "bz-warehouse-shelves-8025f720-1600.webp": 311676,
+    "bz-warehouse-shelves-8025f720-960.jpg": 147259
+   },
+   "widths": [
+    480,
+    960,
+    1600
+   ],
+   "jpeg_width": 960,
+   "storage_path": "/media/business/bz-warehouse-shelves-8025f720",
+   "content_hash": "f8363db0e6fce4e400fb7ef770304e31ba6d2f2ac1d2fdd666aedd76c6c356ce",
+   "dhash": "a7c7cdb3729336e8",
+   "original_size": [
+    7360,
+    4912
+   ],
+   "created_at": "2026-12-08T23:17:23+08:00",
+   "last_used_at": null,
+   "usage_count": 0
+  },
+  {
+   "asset_id": "bz-planning-laptops",
+   "category": "business",
+   "subcategory": "營運規劃",
+   "tags": [
+    "創業",
+    "營運計畫",
+    "中小企業"
+   ],
+   "institution": null,
+   "country": null,
+   "roles": [],
+   "title": "Writing Papers",
+   "source_url": "https://stocksnap.io/photo/writing-papers-Y01VDYAX63",
+   "provider": "openverse",
+   "provider_name": "Openverse",
+   "license_type": "cc0",
+   "license_name": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Helloquence",
+   "attribution": "Helloquence／Openverse／CC0 1.0",
+   "usage_rights": "公有領域或放棄著作權：可商用、可修改，本站仍標示來源。",
+   "ai_generated": false,
+   "tier": 3,
+   "alt_text": "兩人在筆電前討論並手寫營運計畫（示意）",
+   "focal": [
+    50.0,
+    50.1
+   ],
+   "subject": [
+    50,
+    50
+   ],
+   "crop": [
+    0.0,
+    0.0,
+    100.0,
+    99.8
+   ],
+   "width": 960,
+   "height": 640,
+   "file_size": 140576,
+   "files": {
+    "bz-planning-laptops-b2e270f9-480.avif": 8880,
+    "bz-planning-laptops-b2e270f9-480.webp": 12792,
+    "bz-planning-laptops-b2e270f9-960.avif": 23369,
+    "bz-planning-laptops-b2e270f9-960.webp": 30736,
+    "bz-planning-laptops-b2e270f9-960.jpg": 64799
+   },
+   "widths": [
+    480,
+    960
+   ],
+   "jpeg_width": 960,
+   "storage_path": "/media/business/bz-planning-laptops-b2e270f9",
+   "content_hash": "f31e202719c611d2b2ecd8666ef1804069d1399fbeead3240cf69aec7037da1a",
+   "dhash": "0f0f8749171653d2",
+   "original_size": [
+    7360,
+    4912
+   ],
+   "created_at": "2026-12-08T23:17:23+08:00",
+   "last_used_at": null,
+   "usage_count": 0
+  },
+  {
+   "asset_id": "bz-tablet-charts",
+   "category": "business",
+   "subcategory": "營運規劃",
+   "tags": [
+    "財報",
+    "營收",
+    "企業"
+   ],
+   "institution": null,
+   "country": null,
+   "roles": [],
+   "title": "Boardroom Business",
+   "source_url": "https://stocksnap.io/photo/boardroom-business-KCIU8RWM09",
+   "provider": "openverse",
+   "provider_name": "Openverse",
+   "license_type": "cc0",
+   "license_name": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Olu Eletu",
+   "attribution": "Olu Eletu／Openverse／CC0 1.0",
+   "usage_rights": "公有領域或放棄著作權：可商用、可修改，本站仍標示來源。",
+   "ai_generated": false,
+   "tier": 3,
+   "alt_text": "西裝人士用平板電腦檢視營收圖表（示意）",
+   "focal": [
+    54.7,
+    50.0
+   ],
+   "subject": [
+    55,
+    50
+   ],
+   "crop": [
+    0.6,
+    0.0,
+    100.0,
+    100.0
+   ],
+   "width": 480,
+   "height": 320,
+   "file_size": 96125,
+   "files": {
+    "bz-tablet-charts-e4397618-480.avif": 9626,
+    "bz-tablet-charts-e4397618-480.webp": 14616,
+    "bz-tablet-charts-e4397618-954.jpg": 71883
+   },
+   "widths": [
+    480
+   ],
+   "jpeg_width": 954,
+   "storage_path": "/media/business/bz-tablet-charts-e4397618",
+   "content_hash": "2f4ede90f6d9733f129347825cbbcb5cdf55954e19ac1d15a3753f08c3dd8778",
+   "dhash": "e36149996849cac8",
+   "original_size": [
+    4928,
+    3264
+   ],
+   "created_at": "2026-12-08T23:17:23+08:00",
+   "last_used_at": null,
+   "usage_count": 0
+  },
+  {
+   "asset_id": "bz-whiteboard-plan",
+   "category": "business",
+   "subcategory": "營運規劃",
+   "tags": [
+    "創業",
+    "青創",
+    "規劃"
+   ],
+   "institution": null,
+   "country": null,
+   "roles": [],
+   "title": "Flowchart Whiteboard",
+   "source_url": "https://stocksnap.io/photo/flowchart-whiteboard-CDC8HFPYWR",
+   "provider": "openverse",
+   "provider_name": "Openverse",
+   "license_type": "cc0",
+   "license_name": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Startup Stock Photos",
+   "attribution": "Startup Stock Photos／Openverse／CC0 1.0",
+   "usage_rights": "公有領域或放棄著作權：可商用、可修改，本站仍標示來源。",
+   "ai_generated": false,
+   "tier": 3,
+   "alt_text": "在白板上畫流程圖規劃事業的人（背影）",
+   "focal": [
+    50.0,
+    50.0
+   ],
+   "subject": [
+    50,
+    50
+   ],
+   "crop": [
+    0.0,
+    0.0,
+    100.0,
+    100.0
+   ],
+   "width": 960,
+   "height": 640,
+   "file_size": 65550,
+   "files": {
+    "bz-whiteboard-plan-a18012ce-480.avif": 4741,
+    "bz-whiteboard-plan-a18012ce-480.webp": 4448,
+    "bz-whiteboard-plan-a18012ce-960.avif": 13228,
+    "bz-whiteboard-plan-a18012ce-960.webp": 13576,
+    "bz-whiteboard-plan-a18012ce-960.jpg": 29557
+   },
+   "widths": [
+    480,
+    960
+   ],
+   "jpeg_width": 960,
+   "storage_path": "/media/business/bz-whiteboard-plan-a18012ce",
+   "content_hash": "1687107bc94eeb2b76c8b60a8d2590afd1e31b00f723b891ec4451efd6b14c67",
+   "dhash": "b75f272767676767",
+   "original_size": [
+    3000,
+    2000
+   ],
+   "created_at": "2026-12-08T23:17:23+08:00",
    "last_used_at": null,
    "usage_count": 0
   },
@@ -4639,15 +5715,15 @@
    ],
    "width": 1600,
    "height": 1067,
-   "file_size": 735461,
+   "file_size": 734059,
    "files": {
-    "po-frankfurt-5c25e39f-480.avif": 13093,
-    "po-frankfurt-5c25e39f-480.webp": 21384,
-    "po-frankfurt-5c25e39f-960.avif": 53967,
-    "po-frankfurt-5c25e39f-960.webp": 93190,
-    "po-frankfurt-5c25e39f-1600.avif": 155774,
-    "po-frankfurt-5c25e39f-1600.webp": 268132,
-    "po-frankfurt-5c25e39f-960.jpg": 129921
+    "po-frankfurt-edef7713-480.avif": 13066,
+    "po-frankfurt-edef7713-480.webp": 20802,
+    "po-frankfurt-edef7713-960.avif": 54039,
+    "po-frankfurt-edef7713-960.webp": 93230,
+    "po-frankfurt-edef7713-1600.avif": 155554,
+    "po-frankfurt-edef7713-1600.webp": 267478,
+    "po-frankfurt-edef7713-960.jpg": 129890
    },
    "widths": [
     480,
@@ -4655,9 +5731,9 @@
     1600
    ],
    "jpeg_width": 960,
-   "storage_path": "/media/policy/po-frankfurt-5c25e39f",
-   "content_hash": "56ba025a0c8e144f367bedc18259a52fd17e9d1b962955e69511ef2f238b7971",
-   "dhash": "e1f072d0e571c2c0",
+   "storage_path": "/media/policy/po-frankfurt-edef7713",
+   "content_hash": "8b5e553011ef0e13b7269e9746bb2349e3224d6d71a248361e62e34f59d5a959",
+   "dhash": "e5f072d0e571c2c0",
    "original_size": [
     8453,
     5000
