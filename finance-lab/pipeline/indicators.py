@@ -1,0 +1,128 @@
+"""核心經濟數據：擷取 → 轉換 → 保留修訂版本 → 輸出 src/data/indicators.json。
+來源失效時保留上一次成功的資料，並以 stale 標記延遲狀態；絕不以模擬數據補位。"""
+from __future__ import annotations
+from datetime import date
+from . import parsers
+from .common import REG, FetchError, fetch, iso, load, log, now, save
+from .health import record
+
+FRED = "https://fred.stlouisfed.org/graph/fredgraph.csv?id={series}&cosd={start}"
+STALE_DAYS = {"daily": 7, "monthly": 70, "quarterly": 150, "event": 400}
+
+
+def _yoy(obs: list[tuple[str, float]]) -> list[tuple[str, float]]:
+    m = {d[:7]: v for d, v in obs}
+    out = []
+    for d, v in obs:
+        y, mo = int(d[:4]), d[5:7]
+        prev = m.get(f"{y - 1:04d}-{mo}")
+        if prev:
+            out.append((d, round((v / prev - 1) * 100, 2)))
+    return out
+
+
+def _diff(obs):
+    return [(obs[i][0], round(obs[i][1] - obs[i - 1][1], 1)) for i in range(1, len(obs))]
+
+
+def _monthly_last(obs):
+    m = {}
+    for d, v in obs:
+        m[d[:7]] = (d, v)
+    return [m[k] for k in sorted(m)]
+
+
+def fetch_fred(series: list[str], start: str) -> dict:
+    raw = fetch(FRED.format(series=",".join(series), start=start), accept="text/csv")
+    return parsers.fred_csv(raw)
+
+
+def build_one(ind: dict, prev: dict | None) -> dict:
+    start = f"{date.today().year - 6}-01-01"
+    out = {k: ind[k] for k in ("id", "name", "unit", "kind", "freq", "origin", "page", "explain")}
+    if ind.get("pending"):
+        out.update(status="pending", note="機器可讀的官方端點尚未完成驗證，暫不顯示數值（見 BLOCKERS.md）。")
+        return out
+    sid = ind["source_id"]
+    if sid == "fred_csv":
+        data = fetch_fred(ind["series"], start)
+        if ind["kind"] == "range":
+            lo = [(d, v) for d, v in data[ind["series"][0]] if v is not None]
+            hi = dict((d, v) for d, v in data[ind["series"][1]] if v is not None)
+            pts = [(d, v, hi.get(d)) for d, v in lo if hi.get(d) is not None]
+            changes = [p for i, p in enumerate(pts) if i == 0 or (p[1], p[2]) != (pts[i - 1][1], pts[i - 1][2])]
+            last = pts[-1]
+            out.update(value=[last[1], last[2]], period=last[0], history=[{"date": d, "lo": a, "hi": b} for d, a, b in changes[-24:]])
+        else:
+            obs = [(d, v) for d, v in data[ind["series"][0]] if v is not None]
+            if ind["freq"] == "daily":
+                hist = _monthly_last(obs)
+                last = obs[-1]
+            else:
+                hist = obs
+            if ind["transform"] == "yoy":
+                hist = _yoy(hist)
+            elif ind["transform"] == "diff":
+                hist = _diff(hist)
+            last = hist[-1] if ind["freq"] != "daily" else last
+            out.update(value=last[1], period=last[0], history=[{"date": d, "v": v} for d, v in hist[-36:]])
+    elif sid == "cbc_rates_page":
+        try:
+            rows = parsers.cbc_rates_html(fetch("https://www.cbc.gov.tw/tw/lp-370-1.html", accept="text/html"))
+            record("cbc_rates_page", True)
+        except (FetchError, ValueError) as e:
+            record("cbc_rates_page", False, str(e))
+            raise
+        out.update(value=rows[0]["rediscount"], period=rows[0]["date"],
+                   extra={"secured": rows[0]["secured"], "short": rows[0]["short"]},
+                   history=[{"date": r["date"], "v": r["rediscount"]} for r in reversed(rows[:16])])
+    elif sid == "datagov_consumer_loans":
+        urls = parsers.datagov_meta(fetch("https://data.gov.tw/api/v2/rest/dataset/6549", accept="application/json"))
+        csv_url = next((u for u in urls if "csv" in u.lower()), urls[0])
+        rows = parsers.consumer_loans_csv(fetch(csv_url, accept="text/csv"))
+        out.update(value=round(rows[-1][1] / 100, 0), period=rows[-1][0], history=[{"date": d, "v": round(v / 100, 0)} for d, v in rows[-36:]])
+    else:
+        raise ValueError(f"未支援的來源 {sid}")
+    out["status"] = "ok"
+    out["fetched_at"] = iso()
+    # 修訂紀錄：同一期數值改變時保留舊值
+    revs = (prev or {}).get("revisions", [])
+    if prev and prev.get("period") == out.get("period") and prev.get("value") != out.get("value"):
+        revs.append({"period": prev["period"], "old": prev["value"], "new": out["value"], "detected_at": iso()})
+    out["revisions"] = revs[-20:]
+    return out
+
+
+def is_stale(ind: dict) -> bool:
+    if not ind.get("period"):
+        return False
+    d = date.fromisoformat(ind["period"][:10] if len(ind["period"]) >= 10 else ind["period"] + "-01")
+    return (now().date() - d).days > STALE_DAYS.get(ind["freq"], 90)
+
+
+def run() -> dict:
+    prev = {i["id"]: i for i in load("indicators.json", {"items": []})["items"] if i.get("id")}
+    items, ok, bad = [], 0, 0
+    for ind in REG["indicators"]:
+        try:
+            x = build_one(ind, prev.get(ind["id"]))
+            if x.get("status") == "ok":
+                ok += 1
+                x["stale"] = is_stale(x)
+                if ind["source_id"] == "fred_csv":
+                    record("fred_csv", True)
+            items.append(x)
+        except Exception as e:  # noqa: BLE001 —— 單一指標失敗不影響其他指標
+            bad += 1
+            if ind["source_id"] == "fred_csv":
+                record("fred_csv", False, str(e))
+            p = prev.get(ind["id"])
+            if p and p.get("value") is not None:
+                p = {**p, "status": "stale", "error_at": iso(), "note": "最新一次擷取失敗，顯示上一次成功取得的資料。"}
+                items.append(p)
+            else:
+                items.append({**{k: ind[k] for k in ("id", "name", "unit", "kind", "freq", "origin", "page", "explain")}, "status": "error", "note": "尚未取得資料。"})
+            log("indicators", "error", f"{ind['id']}: {e}")
+    save("indicators.json", {"updated_at": iso(), "items": items})
+    log("indicators", "ok" if bad == 0 else "partial", f"成功 {ok}、失敗 {bad}")
+    return {"ok": ok, "bad": bad}

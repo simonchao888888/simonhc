@@ -1,0 +1,100 @@
+"""排程入口：python3 -m pipeline.run <stage>
+stage：indicators | events | health | newsletter | precheck | send | weekly | monthly | all
+每個階段獨立：單一來源或階段失敗不會中斷其他階段（結束碼只在全部失敗時為 1）。"""
+from __future__ import annotations
+import json, os, re, sys, urllib.request
+from datetime import date, timedelta
+from . import events, health, indicators, newsletter
+from .common import DATA, iso, load, log, now, save, sha
+
+
+def precheck(day: date) -> dict:
+    """07:15 寄送前檢查：版型、必要元素、來源連結。未通過就不寄。"""
+    p = DATA / f"newsletters/{day.isoformat()}.json"
+    if not p.exists():
+        return {"ok": False, "errors": ["今日電子報尚未產生"]}
+    i = json.loads(p.read_text("utf-8"))
+    errs = []
+    for need in ("{{UNSUB_URL}}", "{{PREFS_URL}}", "{{OPERATOR}}", "隱私權政策", "金融教育參考", "網頁版"):
+        if need not in i["html"]:
+            errs.append(f"HTML 缺少：{need}")
+    if "{{UNSUB_URL}}" not in i["text"]:
+        errs.append("純文字版缺少退訂連結")
+    if len(i["html"]) > 100_000:
+        errs.append("HTML 超過 100KB（Gmail 會截斷）")
+    urls = set(re.findall(r'href="(https://[^"]+)"', i["html"]))
+    for e in load("events.json", {"items": []})["items"]:
+        if e["id"] in i["event_ids"] and e["tier"] != "green" and e.get("review_status") != "approved":
+            errs.append(f"包含未通過驗證內容：{e['id']}")
+    words = len(re.sub(r"<[^>]+>", "", i["html"]))
+    if words > 6000:
+        errs.append("內容過長，超過 5 分鐘閱讀量")
+    i["precheck"] = {"at": iso(), "ok": not errs, "errors": errs, "links": len(urls)}
+    p.write_text(json.dumps(i, ensure_ascii=False, indent=1) + "\n", "utf-8")
+    log("precheck", "ok" if not errs else "fail", "; ".join(errs) or f"通過，{len(urls)} 個連結")
+    return i["precheck"]
+
+
+def send(day: date) -> dict:
+    """07:30 請 Worker 寄送。名單只存在 Worker（D1），這裡不會接觸任何 Email。
+    冪等鍵 issue-YYYY-MM-DD：同一期重送時 Worker 只補寄確認未成功的收件者。"""
+    p = DATA / f"newsletters/{day.isoformat()}.json"
+    i = json.loads(p.read_text("utf-8"))
+    if not i.get("precheck", {}).get("ok"):
+        log("send", "blocked", "寄送前檢查未通過，今日不寄送"); return {"sent": False}
+    base, tok = os.environ.get("FIN_WORKER_URL"), os.environ.get("FIN_ADMIN_TOKEN")
+    if not (base and tok):
+        log("send", "skipped", "未設定 FIN_WORKER_URL／FIN_ADMIN_TOKEN（一次性設定中心）"); return {"sent": False}
+    body = json.dumps({"idempotency_key": f"issue-{i['date']}", "date": i["date"], "number": i["number"], "subject": i["subject"], "html": i["html"], "text": i["text"], "web_url": i["web_url"]}).encode()
+    req = urllib.request.Request(base.rstrip("/") + "/api/admin/newsletter/send", data=body, method="POST",
+                                 headers={"authorization": f"Bearer {tok}", "content-type": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=170) as r:
+            res = json.loads(r.read())
+    except Exception as e:  # noqa: BLE001
+        log("send", "error", f"Worker 寄送呼叫失敗：{e}（不會自動重送全部名單）"); return {"sent": False}
+    log("send", "ok" if res.get("ok") else "error", json.dumps(res, ensure_ascii=False)[:400])
+    return res
+
+
+def report(kind: str, day: date) -> dict:
+    """每週一：金融政策週報；每月 1 日：上月金融政策及融資環境回顧。只彙整已發布事件與實際數據。"""
+    start = day - timedelta(days=7) if kind == "weekly" else (day.replace(day=1) - timedelta(days=1)).replace(day=1)
+    end = day - timedelta(days=1)
+    evs = [e for e in load("events.json", {"items": []})["items"] if start.isoformat() <= (e.get("published") or "")[:10] <= end.isoformat()]
+    inds = [i for i in load("indicators.json", {"items": []})["items"] if i.get("value") is not None]
+    r = {"kind": kind, "date": day.isoformat(), "period": [start.isoformat(), end.isoformat()], "built_at": iso(),
+         "title": f"金融政策{'週報' if kind == 'weekly' else '月回顧'}｜{start.isoformat()} 至 {end.isoformat()}",
+         "events": [{"id": e["id"], "title": e["title"], "institution": e["institution"], "date": (e.get("published") or "")[:10], "url": e["url"], "summary": (e.get("extract") or {}).get("summary_zh")} for e in evs],
+         "indicators": [{"name": i["name"], "value": i["value"], "unit": i["unit"], "period": i["period"]} for i in inds]}
+    save(f"reports/{kind}-{day.isoformat()}.json", r)
+    log(kind, "ok", f"{len(evs)} 則事件")
+    return r
+
+
+def main(argv: list[str]) -> int:
+    stage = argv[0] if argv else "all"
+    day = date.fromisoformat(argv[1]) if len(argv) > 1 else now().date()
+    results, fails = {}, 0
+    plan = {"all": ["indicators", "events", "newsletter", "precheck"], "daily": ["indicators", "events", "newsletter", "precheck"]}.get(stage, [stage])
+    for st in plan:
+        try:
+            results[st] = {"indicators": indicators.run, "events": events.run,
+                           "newsletter": lambda: {k: v for k, v in newsletter.build(day).items() if k in ("number", "mode", "subject")},
+                           "precheck": lambda: precheck(day), "send": lambda: send(day),
+                           "weekly": lambda: report("weekly", day), "monthly": lambda: report("monthly", day),
+                           "health": lambda: {"sources": len(health.summary())}}[st]()
+        except Exception as e:  # noqa: BLE001
+            fails += 1
+            log(st, "error", f"{type(e).__name__}: {e}")
+            results[st] = {"error": str(e)}
+    save("sources_health_view.json", {"updated_at": iso(), "items": health.summary()})
+    jobs = load("automation_jobs.json", [])
+    jobs.append({"at": iso(), "stage": stage, "day": day.isoformat(), "ok": fails == 0, "results": json.loads(json.dumps(results, default=str))})
+    save("automation_jobs.json", jobs[-200:])
+    print(json.dumps(results, ensure_ascii=False, default=str)[:3000])
+    return 1 if fails and fails == len(plan) else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
