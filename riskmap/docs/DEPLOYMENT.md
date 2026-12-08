@@ -3,13 +3,13 @@
 ## 現況
 | 環境 | 位置 | 狀態 |
 |---|---|---|
-| 正式（V1） | https://simonhc.com/risk-map/ ← `main` 80d4010（tag `risk-map-v1`） | 運作中，**未變動** |
-| V2 分支 | GitHub `risk-map-v2` | 已推送，未合併 |
+| 正式（V2） | https://simonhc.com/risk-map/ ← `main`（合併提交 92827ba，2026-12-09 06:2x 上線） | 運作中 |
+| V1 備份 | tag `risk-map-v1`（80d4010）、`riskmap/backup_v1/` | 回滾用 |
 | Staging 預覽 | Claude 私人 artifact（只有業主看得到，staging 版 noindex） | 見最終報告連結 |
 
 主站部署鏈：push `main` → GitHub Actions `deploy.yml`（`npm run build` = Astro＋`scripts/hash_assets.mjs`）→ `gh-pages` → Cloudflare Worker「simonhc」讀 raw 檔回應（約 5 分鐘快取）。`public/risk-map/` 內的檔案原樣複製，不經 Astro 處理。
 
-## 上線步驟（需業主授權）
+## 上線步驟（2026-12-09 業主同意後已執行）
 ```bash
 git checkout main && git pull
 git merge --no-ff risk-map-v2 -m "risk-map V2 上線"
@@ -26,7 +26,7 @@ git push origin main            # 觸發 deploy.yml，約 2–3 分鐘後 gh-pag
 **方法 A（建議）**：還原合併提交
 ```bash
 git checkout main && git pull
-git revert -m 1 <合併提交SHA>
+git revert -m 1 92827ba   # V2 合併提交；之後的修正提交 4a46073、618f1ec 也一併 revert
 git push origin main
 ```
 **方法 B（只還原風險地圖）**：
@@ -45,3 +45,8 @@ git commit -m "risk-map 回滾至 V1" && git push origin main
 
 ## 秘密資訊
 repo 內沒有任何 API Key、密碼或權杖（已用 `git grep -nE "(api[_-]?key|secret|token|password)\s*[:=]"` 檢查）。未來的 D1、Resend、Turnstile 金鑰一律放 Cloudflare Worker Secrets，不進 GitHub。
+
+## 上線紀錄
+- 2026-12-09：合併 V2（92827ba），正式網域驗證：30 個 sitemap 網址＋資料檔＋主站 5 頁全部 200；V1 舊連結轉址正常；台北篩選 94 筆、新竹市地圖 23 筆與資料一致；16 個統計區塊全部繪製；Console 無錯誤。
+- 修正 4a46073：首頁標題不重複品牌名、手機地圖縮放避開底部列表。
+- 修正 618f1ec：CSS／JS 以內容雜湊當版本（Worker 對資產回 `max-age=3600`，原本程式更新可能延遲一小時）。
