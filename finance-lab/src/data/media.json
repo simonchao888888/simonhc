@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-08T23:30:28+08:00",
- "count": 105,
+ "generated_at": "2026-12-08T23:45:14+08:00",
+ "count": 107,
  "assets": [
   {
    "asset_id": "hero-taipei-twilight",
@@ -5779,6 +5779,144 @@
     5276
    ],
    "created_at": "2026-12-08T23:09:48+08:00",
+   "last_used_at": null,
+   "usage_count": 0
+  },
+  {
+   "asset_id": "po-ecb-construction",
+   "category": "policy",
+   "subcategory": "歐洲央行",
+   "tags": [
+    "ecb",
+    "歐洲央行",
+    "歐元"
+   ],
+   "institution": "ecb",
+   "country": "EU",
+   "roles": [],
+   "title": "European Central Bank - building under construction - Frankfurt - Germany - 14.jpg",
+   "source_url": "https://commons.wikimedia.org/wiki/File:European_Central_Bank_-_building_under_construction_-_Frankfurt_-_Germany_-_14.jpg",
+   "provider": "commons",
+   "provider_name": "Wikimedia Commons",
+   "license_type": "cc-by-sa-3.0",
+   "license_name": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "author": "Norbert Nagel",
+   "attribution": "Norbert Nagel／Wikimedia Commons／CC BY-SA 3.0",
+   "usage_rights": "可商用、可修改；須署名並以相同授權（CC BY-SA）分享改作（含加上文字的社群圖）。",
+   "ai_generated": false,
+   "tier": 3,
+   "alt_text": "興建中的歐洲央行新總部大樓（德國法蘭克福）",
+   "focal": [
+    55.0,
+    40.0
+   ],
+   "subject": [
+    55,
+    40
+   ],
+   "crop": [
+    0.0,
+    0.0,
+    100.0,
+    99.9
+   ],
+   "width": 1600,
+   "height": 1067,
+   "file_size": 442898,
+   "files": {
+    "po-ecb-construction-0c415d55-480.avif": 9301,
+    "po-ecb-construction-0c415d55-480.webp": 13516,
+    "po-ecb-construction-0c415d55-960.avif": 32243,
+    "po-ecb-construction-0c415d55-960.webp": 52782,
+    "po-ecb-construction-0c415d55-1600.avif": 90439,
+    "po-ecb-construction-0c415d55-1600.webp": 155038,
+    "po-ecb-construction-0c415d55-960.jpg": 89579
+   },
+   "widths": [
+    480,
+    960,
+    1600
+   ],
+   "jpeg_width": 960,
+   "storage_path": "/media/policy/po-ecb-construction-0c415d55",
+   "plan": "1920x1280:480,960,1600:2",
+   "content_hash": "764e49dd4318bd993f7b53db2ba9268f1b942ced9db5d601ac86cbb5265e7df9",
+   "dhash": "1923a033b3b26a65",
+   "original_size": [
+    6000,
+    4004
+   ],
+   "created_at": "2026-12-08T23:45:14+08:00",
+   "last_used_at": null,
+   "usage_count": 0
+  },
+  {
+   "asset_id": "po-frankfurt-panorama",
+   "category": "policy",
+   "subcategory": "金融中心",
+   "tags": [
+    "法蘭克福",
+    "歐洲",
+    "歐元"
+   ],
+   "institution": null,
+   "country": "DE",
+   "roles": [],
+   "title": "Blick vom Kaiserdom über Frankfurt zur Skyline.jpg",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Blick_vom_Kaiserdom_%C3%BCber_Frankfurt_zur_Skyline.jpg",
+   "provider": "commons",
+   "provider_name": "Wikimedia Commons",
+   "license_type": "cc-by-sa-4.0",
+   "license_name": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "author": "Jörg Braukmann",
+   "attribution": "Jörg Braukmann／Wikimedia Commons／CC BY-SA 4.0",
+   "usage_rights": "可商用、可修改；須署名並以相同授權（CC BY-SA）分享改作（含加上文字的社群圖）。",
+   "ai_generated": false,
+   "tier": 3,
+   "alt_text": "從法蘭克福大教堂鐘樓眺望舊城區與金融區天際線的全景",
+   "focal": [
+    50.0,
+    45.0
+   ],
+   "subject": [
+    55,
+    45
+   ],
+   "crop": [
+    22.0,
+    0.0,
+    88.0,
+    100.0
+   ],
+   "width": 1600,
+   "height": 1067,
+   "file_size": 918390,
+   "files": {
+    "po-frankfurt-panorama-2b509af4-480.avif": 18868,
+    "po-frankfurt-panorama-2b509af4-480.webp": 33540,
+    "po-frankfurt-panorama-2b509af4-960.avif": 68636,
+    "po-frankfurt-panorama-2b509af4-960.webp": 122228,
+    "po-frankfurt-panorama-2b509af4-1600.avif": 183332,
+    "po-frankfurt-panorama-2b509af4-1600.webp": 326952,
+    "po-frankfurt-panorama-2b509af4-960.jpg": 164834
+   },
+   "widths": [
+    480,
+    960,
+    1600
+   ],
+   "jpeg_width": 960,
+   "storage_path": "/media/policy/po-frankfurt-panorama-2b509af4",
+   "plan": "2535x1690:480,960,1600:2",
+   "content_hash": "906057e1b70807bb881b700ded6f496914fbf0451e33367b66dee6650bc44b95",
+   "dhash": "e2a892f2cc828170",
+   "original_size": [
+    17500,
+    7704
+   ],
+   "created_at": "2026-12-08T23:45:14+08:00",
    "last_used_at": null,
    "usage_count": 0
   },
