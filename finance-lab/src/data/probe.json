@@ -1,11 +1,49 @@
 {
- "at": "2026-12-08T13:34:49+08:00",
+ "at": "2026-12-08T13:36:53+08:00",
  "datasets": {
   "9158": {
-   "error": "主機不在 Source Registry 白名單：ws.dgbas.gov.tw"
+   "urls": [
+    "https://ws.dgbas.gov.tw/001/Upload/461/relfile/11525/230543/pr0101a3m.xml"
+   ],
+   "head": [
+    "<?xml version=\"1.0\" encoding=\"utf-8\" ?>",
+    "<DataSet ",
+    " Sender_NAME=\"行政院主計總處\" ",
+    " Tab_NAME=\"消費者物價基本分類暨項目群指數\"> ",
+    "<Obs><Item>總指數(指數基期：民國110年=100)</Item><TIME_PERIOD>2013M01</TIME_PERIOD><FREQ>M</FREQ><TYPE>原始值</TYPE>",
+    "<Item_VALUE>93.41</Item_VALUE></Obs>",
+    "<Obs><Item>總指數(指數基期：民國110年=100)</Item><TIME_PERIOD>2013M01</TIME_PERIOD><FREQ>M</FREQ><TYPE>年增率(%)</TYPE>",
+    "<Item_VALUE>1.11</Item_VALUE></Obs>",
+    "<Obs><Item>總指數(指數基期：民國110年=100)</Item><TIME_PERIOD>2013M02</TIME_PERIOD><FREQ>M</FREQ><TYPE>原始值</TYPE>",
+    "<Item_VALUE>93.85</Item_VALUE></Obs>",
+    "<Obs><Item>總指數(指數基期：民國110年=100)</Item><TIME_PERIOD>2013M02</TIME_PERIOD><FREQ>M</FREQ><TYPE>年增率(%)</TYPE>",
+    "<Item_VALUE>2.96</Item_VALUE></Obs>",
+    "<Obs><Item>總指數(指數基期：民國110年=100)</Item><TIME_PERIOD>2013M03</TIME_PERIOD><FREQ>M</FREQ><TYPE>原始值</TYPE>",
+    "<Item_VALUE>92.5</Item_VALUE></Obs>",
+    "<Obs><Item>總指數(指數基期：民國110年=100)</Item><TIME_PERIOD>2013M03</TIME_PERIOD><FREQ>M</FREQ><TYPE>年增率(%)</TYPE>"
+   ]
   },
   "6019": {
-   "error": "主機不在 Source Registry 白名單：ws.dgbas.gov.tw"
+   "urls": [
+    "https://ws.dgbas.gov.tw/001/Upload/461/relfile/11525/230555/pr0101a1m.xml"
+   ],
+   "head": [
+    "<?xml version=\"1.0\" encoding=\"utf-8\" ?>",
+    "<DataSet ",
+    " Sender_NAME=\"行政院主計總處\" ",
+    " Tab_NAME=\"消費者物價基本分類指數\"> ",
+    "<Obs><Item>總指數(指數基期：民國110年=100)</Item><TIME_PERIOD>1981M01</TIME_PERIOD><FREQ>M</FREQ><TYPE>原始值</TYPE>",
+    "<Item_VALUE>52.95</Item_VALUE></Obs>",
+    "<Obs><Item>總指數(指數基期：民國110年=100)</Item><TIME_PERIOD>1981M01</TIME_PERIOD><FREQ>M</FREQ><TYPE>年增率(%)</TYPE>",
+    "<Item_VALUE></Item_VALUE></Obs>",
+    "<Obs><Item>總指數(指數基期：民國110年=100)</Item><TIME_PERIOD>1981M02</TIME_PERIOD><FREQ>M</FREQ><TYPE>原始值</TYPE>",
+    "<Item_VALUE>53.85</Item_VALUE></Obs>",
+    "<Obs><Item>總指數(指數基期：民國110年=100)</Item><TIME_PERIOD>1981M02</TIME_PERIOD><FREQ>M</FREQ><TYPE>年增率(%)</TYPE>",
+    "<Item_VALUE></Item_VALUE></Obs>",
+    "<Obs><Item>總指數(指數基期：民國110年=100)</Item><TIME_PERIOD>1981M03</TIME_PERIOD><FREQ>M</FREQ><TYPE>原始值</TYPE>",
+    "<Item_VALUE>54.09</Item_VALUE></Obs>",
+    "<Obs><Item>總指數(指數基期：民國110年=100)</Item><TIME_PERIOD>1981M03</TIME_PERIOD><FREQ>M</FREQ><TYPE>年增率(%)</TYPE>"
+   ]
   },
   "6549": {
    "urls": [

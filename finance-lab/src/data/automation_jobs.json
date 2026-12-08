@@ -87,5 +87,39 @@
     "6549": "ok"
    }
   }
+ },
+ {
+  "at": "2026-12-08T13:36:53+08:00",
+  "stage": "all",
+  "day": "2026-12-08",
+  "ok": true,
+  "results": {
+   "indicators": {
+    "ok": 10,
+    "bad": 1
+   },
+   "events": {
+    "green": 17,
+    "yellow": 4,
+    "red": 2,
+    "ai": 0
+   },
+   "newsletter": {
+    "number": 1,
+    "mode": "daily",
+    "subject": "Simon 金融早報 第 1 期：因應近期金融資安事件，金管會督促業者加速檢視防護並加快應變步調"
+   },
+   "precheck": {
+    "at": "2026-12-08T13:36:36+08:00",
+    "ok": true,
+    "errors": [],
+    "links": 7
+   },
+   "probe": {
+    "9158": "ok",
+    "6019": "ok",
+    "6549": "ok"
+   }
+  }
  }
 ]
