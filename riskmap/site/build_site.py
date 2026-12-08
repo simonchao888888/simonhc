@@ -34,6 +34,17 @@ def ic(n, cls='ic'): return f'<svg class="{cls}" aria-hidden="true"><use href="#
 def fmt(n): return f'{n:,}' if isinstance(n, int) else ('—' if n is None else str(n))
 
 # ---------- 連結 ----------
+import hashlib as _hl
+_AV = {}
+def av(to):
+    """資產檔的內容雜湊，作為 ?v= 快取版本（程式碼改了就換網址，不必等快取過期）。"""
+    if to not in _AV:
+        src = {'assets/vendor/maplibre-gl.js': HERE.parent / 'node_modules/maplibre-gl/dist/maplibre-gl.js',
+               'assets/vendor/maplibre-gl.css': HERE.parent / 'node_modules/maplibre-gl/dist/maplibre-gl.css',
+               'assets/vendor/echarts.min.js': HERE.parent / 'node_modules/echarts/dist/echarts.min.js'}.get(to, HERE / to)
+        _AV[to] = _hl.sha1(src.read_bytes()).hexdigest()[:10] if src.exists() else VERSION
+    return _AV[to]
+
 def rel(frm, to):
     """frm、to 皆為相對於 risk-map 根目錄的資料夾路徑（'' 或 'map/'）。"""
     depth = frm.count('/')
@@ -103,7 +114,7 @@ CDN = {'assets/vendor/maplibre-gl.js': 'https://cdn.jsdelivr.net/npm/maplibre-gl
        'assets/vendor/echarts.min.js': 'https://cdn.jsdelivr.net/npm/echarts@5.6.0/dist/echarts.min.js'}
 def vsrc(path, s):
     # staging 預覽：第三方程式庫改由官方 npm CDN 載入同一版本；正式站自帶檔案
-    return CDN[s] if STAGING and s in CDN else rel(path, s)
+    return CDN[s] if STAGING and s in CDN else f'{rel(path, s)}?v={av(s)}'
 
 def layout(path, title, desc, body, crumbs=None, scripts=(), noindex=False, jsonld=None, active=None, head_extra='', main_cls='', full=False):
     canon = BASE_URL + path
@@ -135,7 +146,7 @@ def layout(path, title, desc, body, crumbs=None, scripts=(), noindex=False, json
 <script>try{{var t=localStorage.getItem('rm-theme');if(t)document.documentElement.dataset.theme=t}}catch(e){{}}window.RM={{base:'{rel(path, '') if path else './'}'.replace('index.html',''),idx:'{"index.html" if STAGING else ""}',v:'{VERSION}'}};</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="{rel(path, 'assets/app.css')}?v={VERSION}">{head_extra}{lds}
+<link rel="stylesheet" href="{rel(path, 'assets/app.css')}?v={av('assets/app.css')}">{head_extra}{lds}
 </head><body{' class="full"' if full else ''}>{ICONS}
 <a class="skip" href="#main">跳到主要內容</a>
 <header class="hdr"><div class="wrap">
@@ -153,7 +164,7 @@ def layout(path, title, desc, body, crumbs=None, scripts=(), noindex=False, json
 </div></footer>
 <nav class="bnav" aria-label="快速導覽">{bnav}</nav>
 <div class="tip" id="tip" role="tooltip"></div>
-<script src="{rel(path, 'assets/app.js')}?v={VERSION}" defer></script>{sc}
+<script src="{rel(path, 'assets/app.js')}?v={av('assets/app.js')}" defer></script>{sc}
 {'' if STAGING else '<script src="/visits.js" defer></script>'}
 </body></html>'''
 
