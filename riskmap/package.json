@@ -13,6 +13,9 @@
   "author": "",
   "license": "ISC",
   "devDependencies": {
+    "echarts": "^5.6.0",
+    "lucide-static": "^1.89.0",
+    "maplibre-gl": "^5.24.1",
     "mapshaper": "^0.6.121",
     "playwright-core": "1.59"
   }

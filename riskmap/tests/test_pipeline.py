@@ -42,7 +42,7 @@ class PublishedData(unittest.TestCase):
     @classmethod
     def setUpClass(cls): cls.report = run.build()
     def test_counts_reconcile(self):
-        idx = json.loads((PUB / 'index.json').read_text()); agg = json.loads((PUB / 'aggregates.json').read_text())
+        idx = json.loads((PUB / 'index.json').read_text())['rows']; agg = json.loads((PUB / 'aggregates.json').read_text())
         shards = sum(len(json.loads(p.read_text())) for p in (PUB / 'events').glob('*.json'))
         self.assertEqual(len(idx), agg['totals']['events']); self.assertEqual(shards, len(idx))
         self.assertEqual(sum(c['total'] for c in agg['by_city']), len(idx))
