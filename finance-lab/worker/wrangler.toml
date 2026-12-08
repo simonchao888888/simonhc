@@ -3,7 +3,7 @@
 name = "simon-finance"
 main = "src/index.js"
 compatibility_date = "2026-11-01"
-# 正式網域綁定在 Cloudflare 後台（Workers → simon-finance → Domains & Routes → finance.simonhc.com），由站長確認後設定
+routes = [{ pattern = "finance.simonhc.com", custom_domain = true }]
 
 [vars]
 ENVIRONMENT = "production"
@@ -14,6 +14,8 @@ EMAIL_FROM = "Simon 金融早報 <daily@simonhc.com>"
 CONTACT_EMAIL = "simon.chao888@gmail.com"
 OPERATOR_NAME = "待設定"
 ALLOWED_ORIGINS = "https://finance.simonhc.com"
+TEST_RECIPIENTS = "simon.chao888@gmail.com"
+ADMIN_ALERT_EMAIL = "simon.chao888@gmail.com"
 
 [[d1_databases]]
 binding = "DB"
