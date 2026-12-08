@@ -71,6 +71,12 @@ class MatcherTest(unittest.TestCase):
         self.assertEqual(m["theme"], "tech")
         self.assertEqual(m["candidates"][0], "tech-dc-1")
 
+    def test_never_uses_other_institutions_buildings(self):
+        m = matcher.match(ev("e10", "Federal Reserve Board announces final rule", "Federal Reserve Board", "US"), LIB, use_ai=False)
+        self.assertFalse({"cbc-taipei-1", "ecb-frankfurt-1"} & set(m["candidates"]))
+        m = matcher.match(ev("e11", "Speech on monetary policy", "Some Agency", None), LIB, use_ai=False)
+        self.assertFalse({"fed-eccles-1", "fed-eccles-2", "cbc-taipei-1", "ecb-frankfurt-1"} & set(m["candidates"]))
+
     def test_never_uses_ai_generated_photos_for_news(self):
         for i in range(20):
             m = matcher.match(ev(f"x{i}", "Monetary policy decision", "European Central Bank", "EU"), LIB, use_ai=False)

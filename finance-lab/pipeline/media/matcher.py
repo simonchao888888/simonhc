@@ -68,7 +68,9 @@ def rank_images(theme: str, cls: dict, library: list[dict], key: str, k: int = 6
     usable = [a for a in library if not (for_news and (a.get("ai_generated") and a.get("provider") != "brand"))]
     official = [a for a in usable if a.get("tier") == 1 and inst and a.get("institution") == inst]
     same_inst = [a for a in usable if inst and a.get("institution") == inst and a.get("tier") in (2, 3) and a not in official]
-    pool = [a for a in usable if a.get("category") == theme and a.get("tier") in (2, 3) and a not in same_inst and "hero-only" not in a.get("roles", [])]
+    # 別的機構的照片不用（Fed 新聞不配台灣央行大樓；機構不明的新聞也不配任何機構建築）
+    pool = [a for a in usable if a.get("category") == theme and a.get("tier") in (2, 3) and a not in same_inst and "hero-only" not in a.get("roles", [])
+            and (not a.get("institution") or a.get("institution") == inst)]
 
     def score(a):
         tags = " ".join(a.get("tags") or []).lower()

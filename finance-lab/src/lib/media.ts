@@ -29,21 +29,29 @@ export const midUrl = (a: Asset, fmt = 'webp') => `${a.storage_path}-${a.widths.
 export const defaultCover = (theme: string) => byId[`brand-${theme}`] ?? assets.find((a) => a.provider === 'brand');
 
 /** 一個主題的候選圖片：授權照片優先（依 tier），品牌預設封面墊底 */
-export function themePool(theme: string, opts: { institution?: string | null; role?: string } = {}) {
-  const pool = assets.filter((a) => a.category === theme && !a.roles.includes('hero-only'));
+export function themePool(theme: string, opts: { institution?: string | null; role?: string; strict?: boolean } = {}) {
+  // strict（新聞用）：不用別的機構的照片，避免 Fed 新聞配到台灣央行大樓
+  const pool = assets.filter((a) => a.category === theme && !a.roles.includes('hero-only') && (!opts.strict || !a.institution || a.institution === opts.institution));
   const inst = opts.institution ? pool.filter((a) => a.institution === opts.institution) : [];
   const rest = pool.filter((a) => !inst.includes(a)).sort((x, y) => x.tier - y.tier);
   return [...inst, ...rest];
 }
 
-/** 依 key 穩定挑一張，避開 used（同頁去重）；挑到後自動加入 used */
-export function pick(theme: string, key: string, used?: Set<string>, opts: { institution?: string | null; preferred?: string[] } = {}) {
-  const pref = (opts.preferred || []).map((id) => byId[id]).filter(Boolean);
+/** 依 key 穩定挑一張，避開 used（同頁去重）；挑到後自動加入 used。
+ *  長清單把同主題的圖都用完時，改挑「最久以前用過」的那張，讓重複的圖彼此離得最遠。 */
+export function pick(theme: string, key: string, used?: Set<string>, opts: { institution?: string | null; preferred?: string[]; strict?: boolean } = {}) {
   const pool = themePool(theme, opts);
+  const allowed = new Set(pool.map((a) => a.asset_id));
+  const pref = (opts.preferred || []).map((id) => byId[id]).filter((a) => a && (!opts.strict || allowed.has(a.asset_id)));
   const photosFirst = pool.filter((a) => a.provider !== 'brand').sort((x, y) => (h(key + x.asset_id) % 997) - (h(key + y.asset_id) % 997));
   const order = [...pref, ...(opts.institution ? pool.filter((a) => a.institution === opts.institution && a.provider !== 'brand') : []), ...photosFirst, ...pool.filter((a) => a.provider === 'brand')];
-  const a = order.find((x) => !used || !used.has(x.asset_id)) ?? order[0] ?? defaultCover(theme);
-  if (a && used) used.add(a.asset_id);
+  let a = order.find((x) => !used || !used.has(x.asset_id));
+  if (!a && used && order.length) {
+    const age = new Map([...used].map((id, i) => [id, i] as [string, number]));
+    a = order.filter((x) => x.provider !== 'brand').reduce((best, x) => ((age.get(x.asset_id) ?? -1) < (age.get(best.asset_id) ?? -1) ? x : best), order[0]);
+  }
+  a = a ?? defaultCover(theme);
+  if (a && used) { used.delete(a.asset_id); used.add(a.asset_id); }
   return a;
 }
 
@@ -73,7 +81,7 @@ export function eventImage(e: any, used?: Set<string>) {
   const asg = ASSIGN.events?.[e.id];
   const cands: string[] = asg?.candidates ?? [];
   const theme = asg?.theme ?? (e.topic === 'fsc' ? 'banking' : 'policy');
-  return pick(theme, `event:${e.id}`, used, { preferred: cands, institution: asg?.institution ?? null });
+  return pick(theme, `event:${e.id}`, used, { preferred: cands, institution: asg?.institution ?? null, strict: true });
 }
 
 export function themeCover(theme: string, used?: Set<string>) {
