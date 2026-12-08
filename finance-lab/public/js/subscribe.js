@@ -11,6 +11,7 @@
       msg.className = 'msg';
       if (!RE.test(email) || email.length > 254) { msg.textContent = '請輸入正確的 Email。'; msg.classList.add('err'); f.email.focus(); return; }
       var ts = f.querySelector('[name="cf-turnstile-response"]');
+      if (window.FIN_PREVIEW) { msg.textContent = '這是預覽版：正式上線後，這裡會寄出確認信（雙重確認）。'; msg.classList.add('ok'); return; }
       btn.disabled = true; msg.textContent = '送出中…';
       fetch(API + '/subscribe', {
         method: 'POST', headers: { 'content-type': 'application/json' },
