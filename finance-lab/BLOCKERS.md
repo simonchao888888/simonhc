@@ -22,5 +22,5 @@
 | T5 | 既有 EP53–EP72 課程 | repo、記憶與對話紀錄中都找不到課程檔案 | 請提供檔案位置後整合為文章或影音頁 |
 | T6 | 熱門內容／網站回訪統計 | 後台尚無流量資料來源 | 建議開啟 Cloudflare Web Analytics（免費、無 Cookie）後串接 |
 | T7 | 台灣央行 2026 年 12 月與 2027 年理監事會日期 | 官方尚未查到公告 | 公告後加入 calendar.json |
-| T8 | main 上的排程首次觸發 | 合併後約 30 分鐘仍未見 GitHub 排程執行（新排程常有延遲）；資料停在分支實測的 13:40 | 觀察下一個整點；若數小時仍未觸發，到 Actions 頁手動執行一次「Finance pipeline」 |
+| T8 | GitHub 排程不準時 | 合併後 40 分鐘仍未見排程觸發；同 repo 主站「Update news」設定每 6 小時，實際常晚 1–2 小時、一天只跑 2 次。手動執行（workflow_dispatch）則幾秒內開始。網站資料晚一點更新可接受，但 06:30 產生電子報、07:30 寄送不能依賴 GitHub 排程 | 開放寄信前：由 Worker 的 Cloudflare Cron 準時呼叫 GitHub「手動執行」API 觸發管線（需 Simon 建立只限 simonhc、Actions 寫入權限的 GitHub 細粒度 Token，存成 Worker secret），GitHub 排程保留為備援 |
 | T9 | 內部金鑰自動產生的結果 | PR #3 部署已帶入檢查，但上線驗證時瀏覽器連線中斷，尚未看到結果 | 看 Cloudflare 建置紀錄 `[ensure-secrets]` 行或 `/api/health` 的 `features.report` |

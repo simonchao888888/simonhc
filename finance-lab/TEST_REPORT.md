@@ -11,6 +11,7 @@
 | Responsive / Accessibility / SEO / 連結（桌面 1366 + 手機 390） | 34 頁 × 2 尺寸：HTTP 200、無 JS 錯誤、alt、單一 h1、表單標籤、無水平捲動、canonical；試算器即時更新與邊界訊息、試算不發外部請求、三種閱讀模式、手機選單、內部連結、訂閱表單「即將開放」狀態 | **494/494** | tests/e2e-result.json、tests/screenshots/ |
 | Crawler（正式網路） | GitHub Actions 實際擷取 7 個來源、8 項指標 | 通過（購屋貸款餘額修正待驗） | src/data/sources_health.json、automation_log.json |
 | Scheduler | workflow 語法、階段對應、冪等、鎖 | 通過（YAML 驗證）；**7 天持續排程測試：尚未開始（等 main 排程第一次觸發）** | .github/workflows/finance-pipeline.yml |
+| 正式環境資料管線鏈（2026-12-08 17:54 台北） | main 手動執行 collect → 9 來源正常、commit → Finance deploy 重建並記錄 tree；再執行 events → 只有時間戳變動不 commit → Finance deploy 略過重建 | 通過 | GitHub Actions 執行紀錄 48034070145、48034584328、48034636856 |
 | 正式站上線驗證（2026-12-08 17:17 台北） | 40 個網址：頁面 200、不存在頁面 404、API 404 為 JSON；`/api/health` ok；安全標頭；首頁指標與官方事件為真實資料 | 通過；**發現訂閱 API 回 HTML 500**（缺金鑰與寄信設定）→ PR #3 修正並重新部署（Workers Builds 檢查通過，版本 0b325f69） | 本次對話的瀏覽器實測；GitHub 檢查紀錄 |
 | Failure Recovery | 無網路時全部來源失敗但管線不中斷；保留上次資料；Schema 失敗重試；郵件服務全失敗中止 | 通過（本機離線演練＋單元測試） | pipeline 乾跑紀錄 |
 
