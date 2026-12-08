@@ -145,5 +145,33 @@
   "job": "precheck",
   "status": "ok",
   "msg": "通過，7 個連結"
+ },
+ {
+  "at": "2026-12-08T13:38:41+08:00",
+  "env": "production",
+  "job": "indicators",
+  "status": "ok",
+  "msg": "成功 11、失敗 0"
+ },
+ {
+  "at": "2026-12-08T13:38:45+08:00",
+  "env": "production",
+  "job": "events",
+  "status": "ok",
+  "msg": "新增 0 則：綠 0、黃 0、紅 0；AI 萃取 0 則（AI 未設定金鑰，改用規則萃取）"
+ },
+ {
+  "at": "2026-12-08T13:38:45+08:00",
+  "env": "production",
+  "job": "newsletter",
+  "status": "ok",
+  "msg": "第 1 期（daily）已產生，事件 1 則"
+ },
+ {
+  "at": "2026-12-08T13:38:45+08:00",
+  "env": "production",
+  "job": "precheck",
+  "status": "ok",
+  "msg": "通過，7 個連結"
  }
 ]
