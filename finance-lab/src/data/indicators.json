@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-08T13:38:41+08:00",
+ "updated_at": "2026-12-08T13:40:19+08:00",
  "items": [
   {
    "id": "fed_target",
@@ -123,7 +123,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-08T13:38:18+08:00",
+   "fetched_at": "2026-12-08T13:40:00+08:00",
    "revisions": [],
    "stale": false
   },
@@ -209,7 +209,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-08T13:38:21+08:00",
+   "fetched_at": "2026-12-08T13:40:01+08:00",
    "revisions": [],
    "stale": false
   },
@@ -371,7 +371,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-08T13:38:22+08:00",
+   "fetched_at": "2026-12-08T13:40:02+08:00",
    "revisions": [],
    "stale": false
   },
@@ -533,7 +533,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-08T13:38:23+08:00",
+   "fetched_at": "2026-12-08T13:40:02+08:00",
    "revisions": [],
    "stale": false
   },
@@ -695,7 +695,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-08T13:38:24+08:00",
+   "fetched_at": "2026-12-08T13:40:02+08:00",
    "revisions": [],
    "stale": false
   },
@@ -857,7 +857,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-08T13:38:24+08:00",
+   "fetched_at": "2026-12-08T13:40:02+08:00",
    "revisions": [],
    "stale": false
   },
@@ -1019,7 +1019,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-08T13:38:24+08:00",
+   "fetched_at": "2026-12-08T13:40:02+08:00",
    "revisions": [],
    "stale": false
   },
@@ -1181,7 +1181,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-08T13:38:35+08:00",
+   "fetched_at": "2026-12-08T13:40:14+08:00",
    "revisions": [],
    "stale": false
   },
@@ -1206,15 +1206,8 @@
    "origin": "中央銀行",
    "page": "https://www.cbc.gov.tw/tw/lp-302-1.html",
    "explain": "台銀、合庫銀、土銀、華銀、一銀當月新承做購屋貸款的加權平均利率，約於次月下旬公布。它是平均值，不等於任何個人可取得的利率。",
-   "value": null,
-   "period": null,
-   "source_url": "https://www.cbc.gov.tw/tw/cp-302-194209-e9729-1.html",
-   "history": [],
    "status": "error",
-   "fetched_at": "2026-12-08T13:38:39+08:00",
-   "revisions": [],
-   "stale": true,
-   "note": "上一次解析抓到非當月資料列，已作廢並修正解析器，待下次擷取。"
+   "note": "尚未取得資料。"
   },
   {
    "id": "tw_mortgage_balance",
@@ -1374,7 +1367,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-08T13:38:41+08:00",
+   "fetched_at": "2026-12-08T13:40:18+08:00",
    "revisions": [],
    "stale": false
   },
@@ -1536,7 +1529,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-08T13:38:41+08:00",
+   "fetched_at": "2026-12-08T13:40:19+08:00",
    "revisions": [],
    "stale": true
   }
