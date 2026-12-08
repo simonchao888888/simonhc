@@ -19,7 +19,6 @@
     map.touchZoomRotate.disableRotation();
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'bottom-right');
     map.addControl(new maplibregl.FullscreenControl({ container: document.getElementById('mapApp') }), 'bottom-right');
-    map.addControl(new maplibregl.AttributionControl({ compact: true, customAttribution: '行政區界：內政部國土測繪中心｜事件：內政部消防署、新聞查證（台灣凶宅資料研究所）' }), 'bottom-right');
     const pal = () => [0, 1, 2, 3, 4, 5].map(i => css('--c' + i));
     const fillExpr = () => { const p = pal(); return ['match', ['coalesce', ['feature-state', 'c'], 0], 0, p[0], 1, p[1], 2, p[2], 3, p[3], 4, p[4], p[5]]; };
     map.on('load', () => {

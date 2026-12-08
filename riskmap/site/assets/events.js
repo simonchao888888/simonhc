@@ -3,8 +3,6 @@
   const RM = window.RM, F = RM.F, PER = 30;
   const list = document.getElementById('evList'), st = document.getElementById('evStatus'), pager = document.getElementById('evPager');
   const FEED = 'https://simonhc.com/feedback/?from=/risk-map/events/&event=';
-  const fd = document.getElementById('evFilters');
-  if (fd && innerWidth <= 900) fd.removeAttribute('open');
   F.load().then(D => {
     const s = F.read(); let B;
     const render = () => {

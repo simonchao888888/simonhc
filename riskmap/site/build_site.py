@@ -328,8 +328,8 @@ def build_events():
 <p class="eyebrow">歷史事件資料庫</p><h1>查詢歷史事件</h1>
 <p class="lede">共 {T["events"]:,} 筆。篩選條件會同步到網址，可以直接分享查詢結果。</p>
 <div class="grid" style="grid-template-columns:320px minmax(0,1fr);align-items:start" id="evGrid">
-<details class="card" style="position:sticky;top:80px" id="evFilters" open aria-label="篩選條件"><summary>{ic('sliders-horizontal','ic sm')}篩選條件<span id="f-count" class="mute" style="font-weight:400"></span><span class="fchev" style="margin-left:auto">{ic('chevron-down','ic sm')}</span></summary><div class="fbody">{filters_html('f-')}
-<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" type="button" id="f-reset">清除條件</button><button class="btn sm" type="button" id="f-share">{ic('share-2','ic sm')}複製查詢連結</button></div></div></details>
+<details class="card" style="position:sticky;top:80px" id="evFilters" aria-label="篩選條件"><summary>{ic('sliders-horizontal','ic sm')}篩選條件<span id="f-count" class="mute" style="font-weight:400"></span><span class="fchev" style="margin-left:auto">{ic('chevron-down','ic sm')}</span></summary><div class="fbody">{filters_html('f-')}
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" type="button" id="f-reset">清除條件</button><button class="btn sm" type="button" id="f-share">{ic('share-2','ic sm')}複製查詢連結</button></div></div></details><script>if(innerWidth>900)document.getElementById('evFilters').open=true</script>
 <div><div id="evStatus" aria-live="polite" style="margin-bottom:12px"><div class="sk" style="height:20px;width:40%"></div></div>
 <div id="evList" class="grid" style="gap:12px"><div class="sk" style="height:120px"></div><div class="sk" style="height:120px"></div><div class="sk" style="height:120px"></div></div>
 <nav id="evPager" style="display:flex;gap:8px;justify-content:center;margin-top:16px" aria-label="分頁"></nav></div></div>
@@ -340,9 +340,17 @@ def build_events():
         crumbs=[('events/', '歷史事件資料庫')], scripts=['assets/filters.js', 'assets/events.js']))
 
 # =================== 地圖 ===================
+def map_prerender(n=8):
+    import html as H
+    C = {c: i for i, c in enumerate(IDX['columns'])}
+    out = []
+    for r in IDX['rows'][:n]:
+        out.append(f'<button class="mitem" type="button" data-id="{H.escape(r[C["id"]])}"><small><span class="badge lv{r[C["level"]]}">{r[C["level"]]}</span> {TYPE_L[r[C["type"]]]}・{H.escape(r[C["date"]] or "")}</small><b>{H.escape(r[C["label"]])}</b><small>{REL_L[r[C["relevance"]]]}</small></button>')
+    return ''.join(out)
+
 def build_map():
     path = 'map/'
-    head = f'<link rel="stylesheet" href="{rel(path, "assets/vendor/maplibre-gl.css")}">'
+    head = f'<link rel="preload" as="style" href="{rel(path, "assets/vendor/maplibre-gl.css")}" onload="this.onload=null;this.rel=\'stylesheet\'"><noscript><link rel="stylesheet" href="{rel(path, "assets/vendor/maplibre-gl.css")}"></noscript>'
     body = f'''<h1 class="visually-hidden">全台互動地圖</h1>
 <div class="mapapp" id="mapApp">
  <aside class="mpanel" id="mpanel" aria-label="查詢與結果">
@@ -352,8 +360,8 @@ def build_map():
   <div id="m-filters" class="mfilters" hidden>{filters_html('m-').split('</div>', 1)[1]}
    <label style="display:flex;gap:8px;align-items:center;font-size:14px"><input type="checkbox" id="m-bbox"> 只列出目前地圖畫面內的事件</label>
    <div style="display:flex;gap:8px"><button class="btn sm" type="button" id="m-reset">清除條件</button></div></div>
-  <div class="mstat" id="mstat" aria-live="polite">載入中…</div>
-  <div class="mlist" id="mlist"><div class="sk" style="height:80px"></div><div class="sk" style="height:80px"></div></div>
+  <div class="mstat" id="mstat" aria-live="polite"><b class="num">{T["events"]:,}</b> 筆</div>
+  <div class="mlist" id="mlist">{map_prerender()}</div>
  </aside>
  <div class="mapwrap"><div id="map" role="application" aria-label="可縮放的全台事件分色地圖"></div>
   <div class="mtools">
@@ -367,6 +375,7 @@ def build_map():
   <div class="mtime card" id="mtime" hidden><button class="btn sm" id="m-play" type="button" aria-label="播放年度變化">▶</button><input type="range" id="m-year" min="2010" max="2026" step="1" aria-label="年份"><b id="m-yearlab" class="num"></b></div>
   <div class="mlegend card" id="mlegend"></div>
   <div class="mdetail card" id="mdetail" hidden></div>
+  <p class="mattr">行政區界：內政部國土測繪中心｜事件：內政部消防署、新聞查證（台灣凶宅資料研究所）</p>
  </div>
 </div>
 <style>
@@ -536,7 +545,7 @@ def build_misc():
     c = f'''<div class="grid g2" style="align-items:start"><div class="prose"><p class="lede">{BRAND}（{BRAND_EN}）把分散在政府公開資料與新聞中的房產歷史事故整理成可以查詢、可以查證的資料庫。</p>
 <h2>品牌標語</h2><p><b>買房之前，先查歷史。</b>品牌核心：<b>看懂價差，先算風險。</b></p>
 <h2>我們的原則</h2><ul><li>每一筆都附來源；查不到不代表沒有發生。</li><li>不公開門牌、樓層、當事人；不收錄自殺事件。</li><li>不做恐懼行銷，不提供危險排行、社區安全分數或凶宅折價率。</li><li>查詢免費，不需要留下 Email。</li></ul>
-<h2>由誰維護</h2><p>{POWERED}。Simon 哥自 2010 年起在新竹全職投資中古屋，累積真實交易 250 間以上；本站是 Simon 房產情報站的公益資料專案。</p></div>
+<h2>由誰維護</h2><p>{POWERED}。Simon 哥自 2010 年起在新竹全職投資中古屋，累積真實交易 250 間以上；本站是 Simon 房產情報站的公益資料專案。</p><h2>資料與元件授權</h2><p>事故資料：內政部消防署（政府資料開放授權條款第 1 版）與新聞查證；行政區界：內政部國土測繪中心開放資料。開源元件：MapLibre GL JS（BSD-3-Clause）、Apache ECharts（Apache-2.0）、Lucide 圖示（ISC），授權全文附於網站 assets/vendor/。</p></div>
 <div class="card"><h3>相關連結</h3><ul style="padding-left:20px"><li><a href="{MAIN}">新竹房產情報站 simonhc.com</a></li><li><a href="https://www.facebook.com/simonchao888/" rel="noopener" target="_blank">Simon 哥 Facebook 粉絲專頁</a></li><li><a href="https://www.youtube.com/@simonhouse168" rel="noopener" target="_blank">YouTube 頻道</a></li></ul></div></div>'''
     simple('about/', '關於台灣凶宅資料研究所', '台灣凶宅資料研究所（Taiwan Property Incident Observatory）的品牌理念、資料原則與維護團隊。', '關於品牌', '關於品牌', c, '關於品牌')
 
@@ -573,7 +582,7 @@ def write_all():
     vend = OUT / 'assets' / 'vendor'; vend.mkdir(parents=True, exist_ok=True)
     nm = RM / 'node_modules'
     shutil.copy(nm / 'maplibre-gl/dist/maplibre-gl.js', vend); shutil.copy(nm / 'maplibre-gl/dist/maplibre-gl.css', vend); shutil.copy(nm / 'echarts/dist/echarts.min.js', vend)
-    shutil.copy(nm / 'maplibre-gl/LICENSE.txt', vend / 'MAPLIBRE-LICENSE.txt'); shutil.copy(nm / 'echarts/LICENSE', vend / 'ECHARTS-LICENSE.txt')
+    shutil.copy(nm / 'maplibre-gl/LICENSE.txt', vend / 'MAPLIBRE-LICENSE.txt'); shutil.copy(nm / 'echarts/LICENSE', vend / 'ECHARTS-LICENSE.txt'); shutil.copy(nm / 'lucide-static/LICENSE', vend / 'LUCIDE-LICENSE.txt')
     (OUT / 'data' / 'search.json').write_text(J(build_search_index()), encoding='utf-8')
     idx_pages = [p for p, h in PAGES.items() if 'noindex' not in h[:2000] and p != '404/']
     sm = ''.join(f'<url><loc>{BASE_URL}{p}</loc><lastmod>{TODAY}</lastmod></url>' for p in sorted(idx_pages))
