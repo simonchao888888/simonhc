@@ -140,14 +140,17 @@ def datagov_meta(raw: bytes) -> list[str]:
 def roc_month(s: str) -> str | None:
     """'11408'、'114/08'、'2025-08' → '2025-08'"""
     s = s.strip()
-    m = re.match(r"^(\d{4})M(\d{2})$", s)          # 央行 OpenData：2025M08
+    y = mo = None
+    m = re.match(r"^(\d{4})M(\d{2})$", s)          # 央行／主計 OpenData：2025M08
     if m:
-        return f"{m.group(1)}-{m.group(2)}"
-    m = re.match(r"^(\d{2,3})[/-]?(\d{2})$", s)
-    if m and int(m.group(1)) < 200:
-        return f"{int(m.group(1)) + 1911:04d}-{m.group(2)}"
-    m = re.match(r"^(\d{4})[/-]?(\d{2})$", s)
-    return f"{m.group(1)}-{m.group(2)}" if m else None
+        y, mo = int(m.group(1)), int(m.group(2))
+    elif (m := re.match(r"^(\d{2,3})[/-]?(\d{2})$", s)) and 70 <= int(m.group(1)) < 200:
+        y, mo = int(m.group(1)) + 1911, int(m.group(2))
+    elif m := re.match(r"^(\d{4})[/-](\d{2})$", s):
+        y, mo = int(m.group(1)), int(m.group(2))
+    if y and 1 <= mo <= 12 and 1980 <= y <= 2100:
+        return f"{y:04d}-{mo:02d}"
+    return None
 
 
 def consumer_loans_csv(raw: bytes) -> list[tuple[str, float]]:
@@ -238,3 +241,19 @@ def five_banks_from_table(rows: list[list[str]]) -> tuple[str, float] | None:
             if ym and 0.5 <= v <= 10:
                 last = (ym, round(v, 3))
     return last
+
+
+def dgbas_cpi_yoy(raw: bytes) -> list[tuple[str, float]]:
+    """主計總處 CPI 開放資料 XML（pr0101a1m.xml）→ [(YYYY-MM, 總指數年增率%)]"""
+    root = ET.fromstring(raw)
+    out = []
+    for o in root.iter("Obs"):
+        if not (o.findtext("Item") or "").startswith("總指數") or "年增率" not in (o.findtext("TYPE") or ""):
+            continue
+        ym = roc_month(o.findtext("TIME_PERIOD") or "")
+        v = (o.findtext("Item_VALUE") or "").strip()
+        if ym and v:
+            out.append((ym, float(v)))
+    if not out:
+        raise ValueError("主計總處 CPI XML 找不到總指數年增率")
+    return sorted(out)

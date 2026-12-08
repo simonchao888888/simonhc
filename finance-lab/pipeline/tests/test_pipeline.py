@@ -180,3 +180,14 @@ class CbcOpenData(unittest.TestCase):
     def test_cbc_opendata_csv(self):
         raw = '"期間","消費者貸款-小計-原始值","消費者貸款-小計-年增率","消費者貸款-購置住宅貸款-原始值"\n"1988M01","-","-","-"\n"2026M09","11,000,000","3.1","9,912,345"\n'.encode()
         self.assertEqual(parsers.consumer_loans_csv(raw)[-1], ("2026-09", 9912345.0))
+
+
+class Dgbas(unittest.TestCase):
+    def test_cpi_xml(self):
+        raw = '<?xml version="1.0" encoding="utf-8"?><DataSet><Obs><Item>總指數(指數基期：民國110年=100)</Item><TIME_PERIOD>2026M10</TIME_PERIOD><FREQ>M</FREQ><TYPE>原始值</TYPE><Item_VALUE>110.2</Item_VALUE></Obs><Obs><Item>總指數(指數基期：民國110年=100)</Item><TIME_PERIOD>2026M10</TIME_PERIOD><FREQ>M</FREQ><TYPE>年增率(%)</TYPE><Item_VALUE>2.31</Item_VALUE></Obs><Obs><Item>食物類</Item><TIME_PERIOD>2026M10</TIME_PERIOD><TYPE>年增率(%)</TYPE><Item_VALUE>9.9</Item_VALUE></Obs></DataSet>'.encode()
+        self.assertEqual(parsers.dgbas_cpi_yoy(raw), [("2026-10", 2.31)])
+
+    def test_roc_month_rejects_bad(self):
+        self.assertIsNone(parsers.roc_month("2026"))
+        self.assertIsNone(parsers.roc_month("11513"))
+        self.assertEqual(parsers.roc_month("115/10"), "2026-10")

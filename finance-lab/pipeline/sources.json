@@ -115,10 +115,10 @@
       "rate_limit": "每日一次",
       "authorization_requirements": "無",
       "licensing_status": "政府資料開放授權條款－第1版",
-      "parser": "probe",
-      "parser_version": "0.1",
+      "parser": "dgbas_xml",
+      "parser_version": "1.0",
       "topic": "data",
-      "verification": "2026-12-08 由 data.gov.tw 資料集 9158、6019 的下載網址得知主機；格式探勘中"
+      "verification": "2026-12-08 GitHub Actions probe 讀取 data.gov.tw 6019 → ws.dgbas.gov.tw pr0101a1m.xml，欄位 Item／TIME_PERIOD／TYPE／Item_VALUE 已確認"
     },
     {
       "source_id": "datagov_cbc_rates_daily",
@@ -470,11 +470,10 @@
       "unit": "%",
       "kind": "level",
       "freq": "monthly",
-      "source_id": "dgbas",
+      "source_id": "dgbas_opendata",
       "origin": "行政院主計總處",
-      "page": "https://www.stat.gov.tw/",
+      "page": "https://data.gov.tw/dataset/6019",
       "transform": "level",
-      "pending": true,
       "explain": "台灣消費者物價較去年同月的漲幅；央行以此評估利率政策。"
     },
     {

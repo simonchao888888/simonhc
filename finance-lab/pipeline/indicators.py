@@ -100,6 +100,10 @@ def build_one(ind: dict, prev: dict | None) -> dict:
             raise ValueError(f"無法從新聞稿解析購屋貸款利率：{t['url']}")
         hist = [h for h in (prev or {}).get("history", []) if h["date"] != ym] + [{"date": ym, "v": rate}]
         out.update(value=rate, period=ym, source_url=t["url"], history=sorted(hist, key=lambda h: h["date"])[-36:])
+    elif sid == "dgbas_opendata" and ind["id"] == "tw_cpi":
+        urls = parsers.datagov_meta(fetch("https://data.gov.tw/api/v2/rest/dataset/6019", accept="application/json"))
+        rows = parsers.dgbas_cpi_yoy(fetch(urls[0], accept="*/*"))
+        out.update(value=rows[-1][1], period=rows[-1][0], history=[{"date": d, "v": v} for d, v in rows[-36:]])
     elif sid == "datagov_consumer_loans":
         urls = parsers.datagov_meta(fetch("https://data.gov.tw/api/v2/rest/dataset/6549", accept="application/json"))
         csv_url = next((u for u in urls if "csv" in u.lower()), urls[0])
@@ -133,13 +137,11 @@ def run() -> dict:
             if x.get("status") == "ok":
                 ok += 1
                 x["stale"] = is_stale(x)
-                if ind["source_id"] == "fred_csv":
-                    record("fred_csv", True)
+                record(ind["source_id"], True)
             items.append(x)
         except Exception as e:  # noqa: BLE001 —— 單一指標失敗不影響其他指標
             bad += 1
-            if ind["source_id"] == "fred_csv":
-                record("fred_csv", False, str(e))
+            record(ind["source_id"], False, str(e))
             p = prev.get(ind["id"])
             if p and p.get("value") is not None:
                 p = {**p, "status": "stale", "error_at": iso(), "note": "最新一次擷取失敗，顯示上一次成功取得的資料。"}
