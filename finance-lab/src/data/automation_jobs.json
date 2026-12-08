@@ -229,5 +229,31 @@
     "ai": 0
    }
   }
+ },
+ {
+  "at": "2026-12-09T05:46:40+08:00",
+  "stage": "indicators",
+  "day": "2026-12-09",
+  "ok": true,
+  "results": {
+   "indicators": {
+    "ok": 10,
+    "bad": 1
+   }
+  }
+ },
+ {
+  "at": "2026-12-09T05:46:44+08:00",
+  "stage": "events",
+  "day": "2026-12-09",
+  "ok": true,
+  "results": {
+   "events": {
+    "green": 0,
+    "yellow": 0,
+    "red": 0,
+    "ai": 0
+   }
+  }
  }
 ]

@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-08T17:54:09+08:00",
+ "updated_at": "2026-12-09T05:46:40+08:00",
  "items": [
   {
    "id": "fed_target",
@@ -14,7 +14,7 @@
     3.75,
     4.0
    ],
-   "period": "2026-12-07",
+   "period": "2026-12-08",
    "history": [
     {
      "date": "2020-01-01",
@@ -123,7 +123,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-08T17:53:53+08:00",
+   "fetched_at": "2026-12-09T05:46:25+08:00",
    "revisions": [],
    "stale": false
   },
@@ -209,7 +209,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-08T17:53:55+08:00",
+   "fetched_at": "2026-12-09T05:46:26+08:00",
    "revisions": [],
    "stale": false
   },
@@ -371,7 +371,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-08T17:53:55+08:00",
+   "fetched_at": "2026-12-09T05:46:26+08:00",
    "revisions": [],
    "stale": false
   },
@@ -533,7 +533,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-08T17:53:55+08:00",
+   "fetched_at": "2026-12-09T05:46:27+08:00",
    "revisions": [],
    "stale": false
   },
@@ -695,7 +695,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-08T17:53:55+08:00",
+   "fetched_at": "2026-12-09T05:46:27+08:00",
    "revisions": [],
    "stale": false
   },
@@ -857,7 +857,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-08T17:53:55+08:00",
+   "fetched_at": "2026-12-09T05:46:27+08:00",
    "revisions": [],
    "stale": false
   },
@@ -871,7 +871,7 @@
    "page": "https://fred.stlouisfed.org/series/DGS10",
    "explain": "全球長期資金成本的參考指標，也影響美元資產與債券價格。",
    "value": 5.01,
-   "period": "2026-12-04",
+   "period": "2026-12-07",
    "history": [
     {
      "date": "2024-01-31",
@@ -1014,12 +1014,12 @@
      "v": 4.93
     },
     {
-     "date": "2026-12-04",
+     "date": "2026-12-07",
      "v": 5.01
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-08T17:53:56+08:00",
+   "fetched_at": "2026-12-09T05:46:28+08:00",
    "revisions": [],
    "stale": false
   },
@@ -1181,7 +1181,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-08T17:54:03+08:00",
+   "fetched_at": "2026-12-09T05:46:35+08:00",
    "revisions": [],
    "stale": false
   },
@@ -1367,7 +1367,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-08T17:54:09+08:00",
+   "fetched_at": "2026-12-09T05:46:40+08:00",
    "revisions": [],
    "stale": false
   },
@@ -1380,13 +1380,9 @@
    "origin": "Federal Reserve H.10（經 FRED）",
    "page": "https://fred.stlouisfed.org/series/DEXTAUS",
    "explain": "1 美元可兌換的新台幣。此序列為紐約中午買入匯率，與台北外匯市場收盤價略有差異；台北收盤價以中央銀行公布為準。",
-   "value": 32.87,
-   "period": "2026-11-23",
+   "value": 33.02,
+   "period": "2026-12-04",
    "history": [
-    {
-     "date": "2023-12-29",
-     "v": 30.62
-    },
     {
      "date": "2024-01-31",
      "v": 31.29
@@ -1524,14 +1520,18 @@
      "v": 32.59
     },
     {
-     "date": "2026-11-23",
-     "v": 32.87
+     "date": "2026-11-30",
+     "v": 32.92
+    },
+    {
+     "date": "2026-12-04",
+     "v": 33.02
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-08T17:54:09+08:00",
+   "fetched_at": "2026-12-09T05:46:40+08:00",
    "revisions": [],
-   "stale": true
+   "stale": false
   }
  ]
 }

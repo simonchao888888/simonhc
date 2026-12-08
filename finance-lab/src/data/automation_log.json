@@ -236,5 +236,26 @@
   "job": "events",
   "status": "ok",
   "msg": "新增 0 則：綠 0、黃 0、紅 0；AI 萃取 0 則（AI 未設定金鑰，改用規則萃取）"
+ },
+ {
+  "at": "2026-12-09T05:46:38+08:00",
+  "env": "production",
+  "job": "indicators",
+  "status": "error",
+  "msg": "tw_mortgage_rate: 無法從新聞稿解析購屋貸款利率：https://www.cbc.gov.tw/tw/cp-302-194209-e9729-1.html"
+ },
+ {
+  "at": "2026-12-09T05:46:40+08:00",
+  "env": "production",
+  "job": "indicators",
+  "status": "partial",
+  "msg": "成功 10、失敗 1"
+ },
+ {
+  "at": "2026-12-09T05:46:44+08:00",
+  "env": "production",
+  "job": "events",
+  "status": "ok",
+  "msg": "新增 0 則：綠 0、黃 0、紅 0；AI 萃取 0 則（AI 未設定金鑰，改用規則萃取）"
  }
 ]
