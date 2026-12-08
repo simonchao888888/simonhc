@@ -35,7 +35,8 @@
       if (!view && (s.district || s.city)) fit(s.district || cBySlug[s.city]?.code);
     });
     document.addEventListener('rm-theme', () => { if (!map.isStyleLoaded()) return; map.setPaintProperty('bg', 'background-color', css('--bg')); ['town-fill', 'county-fill'].forEach(l => map.setPaintProperty(l, 'fill-color', fillExpr())); map.setPaintProperty('town-line', 'line-color', css('--card')); map.setPaintProperty('county-line', 'line-color', css('--ink')); legend(); });
-    const fit = code => { const b = bbox[code]; if (b) map.fitBounds([[b[0], b[1]], [b[2], b[3]]], { padding: 40, maxZoom: 12, duration: matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 800 }); };
+    const pad = base => { if (innerWidth > 760) return base; const p = document.getElementById('mpanel'); const top = p ? p.getBoundingClientRect().top : innerHeight; const mh = document.getElementById('map').clientHeight || innerHeight; return { top: 96, left: base, right: base, bottom: Math.max(base, Math.min(mh * 0.6, mh - (top - document.getElementById('map').getBoundingClientRect().top)) + 12) }; };
+    const fit = code => { const b = bbox[code]; if (b) map.fitBounds([[b[0], b[1]], [b[2], b[3]]], { padding: pad(40), maxZoom: 12, duration: matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 800 }); };
     let counts = { c: {}, t: {} }, brk = [];
     const breaks = vals => { const a = vals.filter(x => x > 0).sort((x, y) => x - y); if (!a.length) return []; return [...new Set([1, 2, 3, 4].map(i => a[Math.min(a.length - 1, Math.floor(a.length * i / 5))]))]; };
     const cls = n => n ? 1 + brk.filter(b => n >= b).length : 0;
@@ -129,7 +130,7 @@ ${r.caveat ? `<p class="cav" style="font-size:12px;color:var(--mute);border-left
       play = setInterval(() => { setTL(y); y++; if (y > D.maxY) { clearInterval(play); play = null; e.target.textContent = '▶'; } }, 900);
     });
     // 其他控制
-    document.querySelectorAll('[data-jump]').forEach(b => b.addEventListener('click', () => { if (b.dataset.jump === 'tw') { s.city = ''; s.district = ''; selected = null; det.hidden = true; B.sync(); setLayer('county'); update(); } map.fitBounds(BOUNDS[b.dataset.jump], { padding: 20 }); }));
+    document.querySelectorAll('[data-jump]').forEach(b => b.addEventListener('click', () => { if (b.dataset.jump === 'tw') { s.city = ''; s.district = ''; selected = null; det.hidden = true; B.sync(); setLayer('county'); update(); } map.fitBounds(BOUNDS[b.dataset.jump], { padding: pad(20) }); }));
     $('m-share').addEventListener('click', e => { writeURL(); setTimeout(() => RM.copy(location.href, e.currentTarget), 300); });
     $('m-bbox').addEventListener('change', e => { bboxOnly = e.target.checked; renderList(rowsNow()); });
     $('m-ftoggle').addEventListener('click', e => { const f = $('m-filters'); f.hidden = !f.hidden; e.currentTarget.setAttribute('aria-expanded', !f.hidden); if (innerWidth <= 760 && !f.hidden) panel.className = 'mpanel fullh'; });

@@ -119,7 +119,7 @@ def layout(path, title, desc, body, crumbs=None, scripts=(), noindex=False, json
             f'<li>{"<a href=" + chr(34) + rel(path, p) + chr(34) + ">" + E(t) + "</a>" if i < len(items) - 1 else "<span aria-current=page>" + E(t) + "</span>"}</li>' for i, (p, t) in enumerate(items)) + '</ol></nav>'
         ld.append({'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
             {'@type': 'ListItem', 'position': i + 1, 'name': t, 'item': BASE_URL + p} for i, (p, t) in enumerate(items)]})
-    full_title = title if title.endswith(BRAND) else f'{title}｜{BRAND}'
+    full_title = title if BRAND in title else f'{title}｜{BRAND}'
     sc = ''.join(f'<script src="{vsrc(path, s)}" defer></script>' for s in scripts)
     robots = '<meta name="robots" content="noindex,follow">' if (noindex or STAGING) else ''
     if STAGING: robots += '<meta name="claude:search" content="台灣凶宅資料研究所 V2 的預覽版網站：可依縣市、鄉鎮市區或路名查詢全台有官方或新聞來源的房產歷史事故，並瀏覽互動分色地圖、統計圖表與 22 縣市資料頁。深海軍藍與青綠色的資料平台風格，類似房產事故資料庫與統計儀表板。">'
