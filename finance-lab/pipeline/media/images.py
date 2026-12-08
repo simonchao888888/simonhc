@@ -72,22 +72,53 @@ def open_image(b: bytes) -> Image.Image:
     return img
 
 
+def budget(width: int) -> int:
+    """各尺寸的檔案大小上限（bytes）：縮圖 150KB、中圖 250KB、大圖與主視覺 350KB。"""
+    return 150_000 if width <= 480 else 250_000 if width <= 960 else 350_000
+
+
+def budget_for(name: str) -> int:
+    """依檔名（…-<寬度>.<副檔名>）取得大小上限。"""
+    return budget(int(name.rsplit("-", 1)[1].split(".")[0]))
+
+
+def _save(im: Image.Image, path: Path, fmt: str, quality: int, **kw) -> int:
+    """依品質存檔；超過該尺寸的大小上限就逐步降低品質（細節很多的老文件掃描檔常見），最低不低於原品質 − 24。"""
+    for q in (quality, quality - 8, quality - 16, quality - 24):
+        im.save(path, fmt, quality=q, **kw)
+        size = path.stat().st_size
+        if size <= budget(im.width):
+            break
+    return size
+
+
 def derivatives(img: Image.Image, out_base: Path, widths: list[int]) -> dict:
-    """輸出 <base>-<w>.avif／.webp，以及電子報用 <base>-960.jpg；回傳實際寬度與各檔大小。"""
+    """輸出 <base>-<w>.avif／.webp，以及電子報用 <base>-960.jpg；回傳實際寬度與各檔大小。
+
+    大圖降品質後仍超過大小上限時（例如滿版細字的債券掃描檔），改把該尺寸縮小 15% 再試，最多三次，不低於 960px。"""
     out_base.parent.mkdir(parents=True, exist_ok=True)
     made, sizes = [], {}
     for w in widths:
         if w > img.width and made:
             continue                        # 不放大；至少保留一個尺寸
         im = img if w >= img.width else img.resize((w, round(w / img.width * img.height)), Image.Resampling.LANCZOS)
-        for ext, kw in (("avif", {"quality": AVIF_Q, "speed": 6}), ("webp", {"quality": WEBP_Q, "method": 6})):
-            p = out_base.with_name(f"{out_base.name}-{im.width}.{ext}")
-            im.save(p, ext.upper(), **kw)
-            sizes[p.name] = p.stat().st_size
-        made.append(im.width)
+        for attempt in range(4):
+            if made and im.width <= made[-1]:
+                break                       # 縮到比上一個尺寸還小就不另存
+            got = {}
+            for ext, q, kw in (("avif", AVIF_Q, {"speed": 6}), ("webp", WEBP_Q, {"method": 6})):
+                fp = out_base.with_name(f"{out_base.name}-{im.width}.{ext}")
+                got[fp.name] = _save(im, fp, ext.upper(), q, **kw)
+            if all(v <= budget(im.width) for v in got.values()) or im.width <= 960 or attempt == 3:
+                sizes.update(got)
+                made.append(im.width)
+                break
+            for name in got:                # 還是太大：刪掉這組，縮小再試
+                out_base.with_name(name).unlink(missing_ok=True)
+            nw = max(960, round(im.width * 0.85))
+            im = img.resize((nw, round(nw / img.width * img.height)), Image.Resampling.LANCZOS)
     jw = min(EMAIL_W, img.width)
     jim = img if jw >= img.width else img.resize((jw, round(jw / img.width * img.height)), Image.Resampling.LANCZOS)
     jp = out_base.with_name(f"{out_base.name}-{jim.width}.jpg")
-    jim.save(jp, "JPEG", quality=JPEG_Q, optimize=True, progressive=True)
-    sizes[jp.name] = jp.stat().st_size
+    sizes[jp.name] = _save(jim, jp, "JPEG", JPEG_Q, optimize=True, progressive=True)
     return {"widths": made, "jpeg": jim.width, "sizes": sizes}

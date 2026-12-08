@@ -229,5 +229,19 @@
   "job": "events",
   "status": "ok",
   "msg": "新增 3 則：綠 2、黃 1、紅 0；AI 萃取 0 則（AI 未設定金鑰，改用規則萃取）"
+ },
+ {
+  "at": "2026-12-08T23:21:18+08:00",
+  "env": "production",
+  "job": "media",
+  "status": "ok",
+  "msg": "新聞圖片配對 60 則：banking 9、bonds 2、policy 42、realestate 2、stocks 4、tech 1"
+ },
+ {
+  "at": "2026-12-08T23:21:43+08:00",
+  "env": "production",
+  "job": "media",
+  "status": "ok",
+  "msg": "新聞圖片配對 60 則：banking 9、bonds 2、policy 42、realestate 2、stocks 4、tech 1"
  }
 ]

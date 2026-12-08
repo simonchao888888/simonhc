@@ -58,6 +58,19 @@ class MatcherTest(unittest.TestCase):
         self.assertEqual(matcher.match(ev("e4", "增額發行 10 年期中央政府建設公債開標結果", "中央銀行", "TW"), LIB, use_ai=False)["theme"], "bonds")
         self.assertEqual(matcher.match(ev("e5", "金管會督促業者加強資安防護與半導體供應鏈融資", "金融監督管理委員會", "TW"), LIB, use_ai=False)["theme"], "tech")
 
+    def test_institution_news_on_other_theme_prefers_theme_images(self):
+        # 央行發布的公債標售結果：主題是債券 → 先用債券圖片，央行大樓排在後面備用
+        m = matcher.match(ev("e8", "增額發行 10 年期中央政府建設公債開標結果", "中央銀行", "TW"), LIB, use_ai=False)
+        self.assertEqual(m["theme"], "bonds")
+        self.assertEqual(m["candidates"][0], "bonds-cert-1")
+        self.assertIn("cbc-taipei-1", m["candidates"])
+
+    def test_tag_relevance_beats_country(self):
+        lib = LIB + [asset("tech-park-tw", "tech", country="TW", tags=["科學園區"]), asset("tech-dc-1", "tech", tags=["資安", "資料中心"])]
+        m = matcher.match(ev("e9", "金管會督促業者加強資安防護", "金融監督管理委員會", "TW"), lib, use_ai=False)
+        self.assertEqual(m["theme"], "tech")
+        self.assertEqual(m["candidates"][0], "tech-dc-1")
+
     def test_never_uses_ai_generated_photos_for_news(self):
         for i in range(20):
             m = matcher.match(ev(f"x{i}", "Monetary policy decision", "European Central Bank", "EU"), LIB, use_ai=False)
@@ -130,10 +143,9 @@ class LibraryTest(unittest.TestCase):
             for name, size in a["files"].items():
                 f = ROOT / "public" / a["storage_path"].lstrip("/").rsplit("/", 1)[0] / name
                 self.assertTrue(f.exists(), f"{name} 不存在")
-                if name.endswith(("-480.avif", "-480.webp")):
-                    self.assertLess(size, 150_000, f"{name} 縮圖超過 150KB")
-                if name.endswith(("-1920.avif", "-1600.avif")):
-                    self.assertLess(size, 350_000, f"{name} 大圖超過 350KB")
+                self.assertEqual(f.stat().st_size, size, f"{name} 實際大小與紀錄不符")
+                # 縮圖 ≤150KB、中圖 ≤250KB、大圖與主視覺 ≤350KB（AVIF、WebP、電子報 JPEG 都檢查）
+                self.assertLessEqual(size, images.budget_for(name), f"{name} 超過該尺寸的大小上限")
 
     def test_no_duplicates(self):
         hashes = [a["content_hash"] for a in self.lib]

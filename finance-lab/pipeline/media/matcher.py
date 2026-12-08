@@ -73,8 +73,14 @@ def rank_images(theme: str, cls: dict, library: list[dict], key: str, k: int = 6
     def score(a):
         tags = " ".join(a.get("tags") or []).lower()
         hit = sum(1 for t in tags.split() if t and t in kw_text)
-        return (-(a.get("country") == country and country is not None), -hit, a.get("tier", 3), _h(key + a["asset_id"]))
-    ordered = official + sorted(same_inst, key=score) + sorted(pool, key=score)
+        return (-hit, -(a.get("country") == country and country is not None), a.get("tier", 3), _h(key + a["asset_id"]))
+    # 新聞主題就是機構本業（例如央行的利率決策）→ 機構建築優先；
+    # 機構發布的是其他主題（例如央行的房貸統計、公債標售）→ 先用主題圖片，機構圖片排在後面備用，畫面更貼近內容也比較不重複
+    inst_theme = next((v.get("theme") for v in THEMES["institutions"].values() if v.get("id") == inst), None)
+    if inst and inst_theme and inst_theme != theme:
+        ordered = official + sorted(pool, key=score) + sorted(same_inst, key=score)
+    else:
+        ordered = official + sorted(same_inst, key=score) + sorted(pool, key=score)
     default = [a for a in usable if a.get("tier") == 5 and a.get("category") == theme]
     out = []
     for a in ordered + default:

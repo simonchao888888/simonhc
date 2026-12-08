@@ -102,7 +102,9 @@ def run() -> dict:
         roles = e.get("roles", [])
         widths = images.HERO_WIDTHS if ("hero" in roles or catg == "hero") else images.WIDTHS
         old = existing.get(aid)
-        if old and old.get("storage_path") == f"/media/{catg}/{aid}-{variant}" and all((PUBLIC / old["storage_path"].lstrip("/")).with_name(n).exists() for n in old.get("files", {})):
+        if (old and old.get("storage_path") == f"/media/{catg}/{aid}-{variant}"
+                and all((PUBLIC / old["storage_path"].lstrip("/")).with_name(n).exists() for n in old.get("files", {}))
+                and all(sz <= images.budget_for(n) for n, sz in old.get("files", {}).items())):
             files, made, jpeg = old["files"], old["widths"], old["jpeg_width"]
         else:
             d = images.derivatives(img.crop(box), base, widths)

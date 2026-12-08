@@ -20,7 +20,8 @@ const name = (c: string) => (c === 'hero' ? '首頁主視覺' : THEME[c]?.zh ?? 
     {groups.map((g) => <section><h2>{name(g)}</h2>
       <ul class="credits">{photos.filter((a) => a.category === g).map((a) => (
         <li id={a.asset_id}><Picture asset={a} sizes="96px" />
-          <div><strong>{a.title.replace(/\.(jpe?g|png|tiff?)$/i, '')}</strong>
+          <div><strong>{a.alt_text}</strong>
+            <p class="cr-file">原始檔名：{(a.title || a.asset_id).replace(/\.(jpe?g|png|tiff?)$/i, '')}</p>
             <p>作者：{a.author || '未署名'}</p>
             <p>來源：<a href={a.source_url} rel="noopener external" target="_blank">{a.provider_name}</a>・授權：{a.license_url ? <a href={a.license_url} rel="noopener external license" target="_blank">{a.license_name}</a> : a.license_name}</p>
             <p>{a.usage_rights}</p></div></li>))}</ul></section>)}

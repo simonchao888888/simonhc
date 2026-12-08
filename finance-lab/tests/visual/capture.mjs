@@ -44,7 +44,7 @@ for (const [vname, vp] of Object.entries(VIEWS)) {
         duplicates: srcs.length - new Set(srcs).size,
         bytes, imgBytes, lcp: Math.round(window.__lcp), cls: +window.__cls.toFixed(4),
         overflowX: document.documentElement.scrollWidth > innerWidth + 1,
-        heroSearchBottom: pos('.hero form[role=search], .hero .search'), heroSubscribeBottom: pos('.hero form.subform'), viewportH: innerHeight,
+        heroSearchBottom: pos('.hero2 .search, .hero form[role=search], .hero .search'), heroSubscribeBottom: pos('.hero2 form.subform, .hero form.subform'), viewportH: innerHeight,
         h1: document.querySelector('h1')?.textContent.trim().slice(0, 40),
       };
     });
