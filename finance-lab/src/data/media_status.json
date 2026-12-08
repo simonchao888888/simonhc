@@ -1,25 +1,35 @@
 {
- "updated_at": "2026-12-08T23:17:23+08:00",
+ "updated_at": "2026-12-08T23:23:42+08:00",
  "providers": {
   "commons": {
+   "name": "Wikimedia Commons",
    "available": true,
-   "needs_key": null
+   "needs_key": null,
+   "note": "Wikimedia Commons：開放授權，免金鑰。只收 CC0、公有領域、CC BY、CC BY-SA，並排除有人格權或商標限制的檔案。"
   },
   "openverse": {
+   "name": "Openverse",
    "available": true,
-   "needs_key": null
+   "needs_key": null,
+   "note": "Openverse：開放授權圖片聚合（主要來自 Flickr、rawpixel、StockSnap），免金鑰，匿名呼叫有次數限制。"
   },
   "pexels": {
+   "name": "Pexels",
    "available": false,
-   "needs_key": "PEXELS_API_KEY"
+   "needs_key": "PEXELS_API_KEY",
+   "note": "Pexels：免費授權，需要 PEXELS_API_KEY（GitHub Secrets）。"
   },
   "unsplash": {
+   "name": "Unsplash",
    "available": false,
-   "needs_key": "UNSPLASH_ACCESS_KEY"
+   "needs_key": "UNSPLASH_ACCESS_KEY",
+   "note": "Unsplash：API 條款要求即時引用其圖片網址，不適合下載到本站圖庫，因此只保留轉接器，不主動使用。"
   },
   "ai": {
+   "name": "AI 生成",
    "available": false,
-   "needs_key": "IMAGE_AI_API_KEY"
+   "needs_key": "IMAGE_AI_API_KEY",
+   "note": "AI 圖片服務：只用於抽象主題插圖，不用於新聞、不製作需要精確數值的圖表；需要 IMAGE_AI_PROVIDER 與 IMAGE_AI_API_KEY。"
   }
  },
  "skipped": []
