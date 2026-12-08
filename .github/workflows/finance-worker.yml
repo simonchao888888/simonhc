@@ -1,17 +1,22 @@
-# 部署 Cloudflare Worker「simon-finance」＋ D1，並做寄信冒煙測試
-# 需要 GitHub Secrets：CLOUDFLARE_API_TOKEN（必要）、RESEND_API_KEY、FIN_ADMIN_TOKEN（後台登入密碼）
-# EMAIL_ENC_KEY 與 HASH_KEY 只在 Worker 尚未設定時自動產生一次（之後絕不更換，否則既有 Email 無法解密）
-name: Finance worker
+# Cloudflare Worker「simon-finance」維護工具（手動執行）
+# 部署本身由 Cloudflare Workers Builds 負責：main 有 finance-lab/worker/* 變更就自動 npx wrangler deploy，
+# 部署前也會自動補上缺少的內部金鑰（見 finance-lab/worker/scripts/ensure-secrets.mjs）。資料表由 Worker 自動建立。
+# 這個工作流程只在 Simon 選擇「用 GitHub Secrets 管理寄信金鑰」時使用：
+#   需要 GitHub Secrets：CLOUDFLARE_API_TOKEN（必要）、RESEND_API_KEY、FIN_ADMIN_TOKEN（後台登入密碼）
+# 也可以不用這個流程，直接在 Cloudflare 儀表板 → simon-finance → 設定 → 變數和機密 新增（見 finance-lab/EMAIL_SETUP.md）。
+name: Finance worker secrets
 on:
-  push:
-    branches: [main, feat/finance-lab]
-    paths: ['finance-lab/worker/**', '.github/workflows/finance-worker.yml']
   workflow_dispatch:
+    inputs:
+      smoke:
+        description: '設定完成後寄一封確認信到測試信箱（FIN_SMOKE_EMAIL，預設 Simon 的信箱）'
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency: { group: finance-worker, cancel-in-progress: false }
 jobs:
-  deploy:
+  secrets:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     defaults: { run: { working-directory: finance-lab/worker } }
@@ -25,36 +30,27 @@ jobs:
       - name: 檢查 Cloudflare 金鑰
         id: chk
         run: |
-          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then echo "尚未設定 CLOUDFLARE_API_TOKEN，略過部署"; echo "go=no" >> "$GITHUB_OUTPUT"; else echo "go=yes" >> "$GITHUB_OUTPUT"; fi
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then echo "::warning::尚未設定 GitHub Secret CLOUDFLARE_API_TOKEN，無法設定 Worker secrets"; echo "go=no" >> "$GITHUB_OUTPUT"; else echo "go=yes" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/setup-node@v4
         if: steps.chk.outputs.go == 'yes'
         with: { node-version: 22 }
       - if: steps.chk.outputs.go == 'yes'
         run: npm install --no-audit --no-fund
-      - name: D1 資料庫（不存在才建立）＋ migration
+      - name: 內部金鑰（缺少才產生；讀不到清單就不動，絕不覆寫）
+        if: steps.chk.outputs.go == 'yes'
+        run: node scripts/ensure-secrets.mjs
+        env: { ENSURE_SECRETS: '1' }
+      - name: 後台密碼與寄信金鑰（有提供才設定，值不會出現在日誌）
         if: steps.chk.outputs.go == 'yes'
         run: |
-          ID=$(npx wrangler d1 list --json | node -e "let d='';process.stdin.on('data',c=>d+=c).on('end',()=>{const x=JSON.parse(d).find(x=>x.name==='simon-finance');process.stdout.write(x?x.uuid:'')})")
-          if [ -z "$ID" ]; then npx wrangler d1 create simon-finance >/dev/null; ID=$(npx wrangler d1 list --json | node -e "let d='';process.stdin.on('data',c=>d+=c).on('end',()=>process.stdout.write(JSON.parse(d).find(x=>x.name==='simon-finance').uuid))"); echo "已建立 D1 simon-finance"; fi
-          sed -i "s/REPLACE_WITH_D1_DATABASE_ID/$ID/" wrangler.toml  # 已填入正式 ID 時不影響
-          npx wrangler d1 migrations apply simon-finance --remote
-      - name: 部署 Worker（含 finance.simonhc.com 自訂網域）
+          put() { printf '%s' "$2" | npx wrangler secret put "$1" >/dev/null 2>&1 && echo "已設定 $1" || echo "::warning::$1 設定失敗"; }
+          if [ -n "$FIN_ADMIN_TOKEN" ]; then put ADMIN_TOKEN "$FIN_ADMIN_TOKEN"; fi
+          if [ -n "$RESEND_API_KEY" ]; then put RESEND_API_KEY "$RESEND_API_KEY"; fi
+      - name: 健康檢查
         if: steps.chk.outputs.go == 'yes'
-        run: npx wrangler deploy
-      - name: 設定 secrets（加密金鑰只產生一次）
-        if: steps.chk.outputs.go == 'yes'
+        run: for i in $(seq 1 20); do curl -sf https://finance.simonhc.com/api/health && break; sleep 6; done; echo
+      - name: 冒煙測試：寄出確認信到測試信箱
+        if: steps.chk.outputs.go == 'yes' && inputs.smoke
         run: |
-          HAVE=$(npx wrangler secret list 2>/dev/null | node -e "let d='';process.stdin.on('data',c=>d+=c).on('end',()=>{try{process.stdout.write(JSON.parse(d).map(x=>x.name).join(' '))}catch{process.stdout.write('')}})")
-          echo "已存在的 secrets：$HAVE"
-          put() { printf '%s' "$2" | npx wrangler secret put "$1" >/dev/null && echo "已設定 $1"; }
-          case " $HAVE " in *" EMAIL_ENC_KEY "*) ;; *) put EMAIL_ENC_KEY "$(openssl rand -base64 32)";; esac
-          case " $HAVE " in *" HASH_KEY "*) ;; *) put HASH_KEY "$(openssl rand -base64 32)";; esac
-          [ -n "$FIN_ADMIN_TOKEN" ] && put ADMIN_TOKEN "$FIN_ADMIN_TOKEN" || true
-          [ -n "$RESEND_API_KEY" ] && put RESEND_API_KEY "$RESEND_API_KEY" || true
-      - name: 冒煙測試：健康檢查＋寄出真實確認信到測試信箱
-        if: steps.chk.outputs.go == 'yes'
-        run: |
-          for i in $(seq 1 20); do curl -sf https://finance.simonhc.com/api/health && break; sleep 6; done; echo
           curl -s -X POST https://finance.simonhc.com/api/subscribe -H 'content-type: application/json' -H 'origin: https://finance.simonhc.com' \
             --data "{\"email\":\"$SMOKE_EMAIL\",\"source\":\"smoke-test\"}"; echo
-          if [ -n "$FIN_ADMIN_TOKEN" ]; then curl -s https://finance.simonhc.com/api/admin/setup-status -H "authorization: Bearer $FIN_ADMIN_TOKEN"; echo; fi

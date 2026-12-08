@@ -12,7 +12,8 @@ const site = (env) => (env.SITE_URL || 'https://finance.simonhc.com').replace(/\
 const TYPES = { html: 'text/html; charset=utf-8', css: 'text/css; charset=utf-8', js: 'text/javascript; charset=utf-8', json: 'application/json; charset=utf-8', xml: 'application/xml; charset=utf-8', txt: 'text/plain; charset=utf-8', svg: 'image/svg+xml', png: 'image/png', jpg: 'image/jpeg', webp: 'image/webp', ico: 'image/x-icon', woff2: 'font/woff2' };
 async function serveStatic(req, env, ctx) {
   const url = new URL(req.url);
-  let path = decodeURIComponent(url.pathname);
+  let path;
+  try { path = decodeURIComponent(url.pathname); } catch { return new Response('Bad request', { status: 400 }); }
   if (path.includes('..')) return new Response('Bad request', { status: 400 });
   if (path.endsWith('/')) path += 'index.html';
   else if (!/\.[a-z0-9]+$/i.test(path)) return Response.redirect(`${url.origin}${url.pathname}/${url.search}`, 301);
@@ -25,11 +26,14 @@ async function serveStatic(req, env, ctx) {
     let status = up.status;
     if (status === 404) { up = await fetch(`${origin}/404.html`); status = 404; }
     const ext = (path.split('.').pop() || 'html').toLowerCase();
-    res = new Response(up.body, { status, headers: { 'content-type': TYPES[ext] || 'application/octet-stream', 'cache-control': ext === 'html' || ext === 'json' ? 'public, max-age=300' : 'public, max-age=86400', ...L.SEC_HEADERS } });
+    res = new Response(up.body, { status, headers: { 'content-type': TYPES[ext] || 'application/octet-stream', 'cache-control': ext === 'html' || ext === 'json' ? 'public, max-age=300' : 'public, max-age=86400' } });
     if (status === 200) ctx.waitUntil(cache.put(key, res.clone()));
   }
-  if (/^\/admin\//.test(path)) { res = new Response(res.body, res); res.headers.set('x-robots-tag', 'noindex, nofollow'); }
-  return res;
+  // 安全標頭每次回應都重新套用（快取取回的回應不一定保留全部標頭，例如 HSTS）
+  const out = new Response(res.body, res);
+  for (const [k, v] of Object.entries(L.SEC_HEADERS)) out.headers.set(k, v);
+  if (/^\/admin\//.test(path)) out.headers.set('x-robots-tag', 'noindex, nofollow');
+  return out;
 }
 
 // ---------------- 小工具 ----------------
@@ -95,7 +99,7 @@ async function subscribe(req, env) {
   const email = L.normEmail(b.email);
   if (!L.EMAIL_RE.test(email) || email.length > 254) return L.json({ ok: false, error: '請輸入正確的 Email。' }, 400);
   if (!(await verifyTurnstile(env, b.turnstile, req))) return L.json({ ok: false, error: '機器人驗證未通過，請重新整理後再試。' }, 400);
-  if (!M.configured(env)) return L.json({ ok: false, error: '電子報服務即將開放，目前尚未開始寄送確認信。' }, 503);
+  if (!M.configured(env)) return L.json({ ok: false, error: '電子報服務即將開放，目前尚未開始寄送確認信。', code: 'not_ready' }, 503);
   const source = String(b.source || 'unknown').replace(/[^\w-]/g, '').slice(0, 40);
   const eh = await L.emailHash(env, email);
   const generic = { ok: true, message: '確認信已寄出，請到信箱點擊確認連結（也請檢查垃圾郵件匣）。' };
@@ -486,28 +490,52 @@ async function ensureSchema(env) {
   return schemaReady;
 }
 
+// 需要內部金鑰的功能：HASH_KEY（雜湊與簽章）、EMAIL_ENC_KEY（Email 加密）。尚未設定時回 503，不讓請求變成 500。
+const hasKeys = (env) => !!(env.HASH_KEY && env.EMAIL_ENC_KEY);
+const features = (env) => ({ subscribe: hasKeys(env) && M.configured(env), report: hasKeys(env) });
+function notReady(env, p) {
+  const contact = env.CONTACT_EMAIL || '';
+  const error = p === '/api/subscribe' ? '電子報服務即將開放，目前尚未開始寄送確認信。'
+    : p === '/api/report' ? `回報功能即將開放${contact ? `，目前請來信 ${contact}` : ''}。`
+    : p.startsWith('/api/admin/') ? '後台尚未完成設定：Worker 缺少內部金鑰（HASH_KEY／EMAIL_ENC_KEY），請依 DEPLOYMENT.md 完成部署設定。'
+    : '此功能即將開放。';
+  return L.json({ ok: false, error, code: 'not_ready' }, 503);
+}
+
+async function api(req, env, p) {
+  if (req.method === 'OPTIONS') return new Response(null, { status: 204 });
+  await ensureSchema(env);
+  if (p === '/api/health') return L.json({ ok: true, at: L.nowIso(), features: features(env) });
+  if (!hasKeys(env)) return notReady(env, p);
+  if (p === '/api/subscribe' && req.method === 'POST') return subscribe(req, env);
+  if (p === '/api/confirm' && req.method === 'GET') return confirm(req, env);
+  if (p === '/api/unsubscribe') return oneClickUnsub(req, env);
+  if (p === '/api/unsubscribe-request' && req.method === 'POST') return unsubRequest(req, env);
+  if (p === '/api/preferences') return preferences(req, env);
+  if (p === '/api/privacy/request' && req.method === 'POST') return privacyRequest(req, env);
+  if (p === '/api/privacy/confirm') return privacyConfirm(req, env);
+  if (p === '/api/report' && req.method === 'POST') return report(req, env);
+  const wh = p.match(/^\/api\/webhooks\/email\/(resend|brevo)$/);
+  if (wh && req.method === 'POST') return webhook(req, env, wh[1]);
+  const ad = p.match(/^\/api\/admin\/(.+)$/);
+  if (ad) return admin(req, env, ad[1]);
+  return L.json({ ok: false, error: 'not found' }, 404);
+}
+
+const STATIC_ERROR = '<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>暫時無法載入｜Simon 金融知識研究所</title><body style="font-family:system-ui,sans-serif;max-width:36rem;margin:15vh auto;padding:0 1rem;line-height:1.7"><h1>網頁暫時無法載入</h1><p>請稍後重新整理。若持續發生，歡迎來信告訴我們。</p></body></html>';
+
 export default {
   async fetch(req, env, ctx) {
-    const url = new URL(req.url);
-    const p = url.pathname;
+    const p = new URL(req.url).pathname;
+    if (!p.startsWith('/api/')) {
+      try { return await serveStatic(req, env, ctx); }
+      catch (e) {
+        console.error('static error', e && e.message);
+        return new Response(STATIC_ERROR, { status: 502, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', ...L.SEC_HEADERS } });
+      }
+    }
     try {
-      if (!p.startsWith('/api/')) return serveStatic(req, env, ctx);
-      await ensureSchema(env);
-      if (req.method === 'OPTIONS') return new Response(null, { status: 204 });
-      if (p === '/api/health') return L.json({ ok: true, at: L.nowIso() });
-      if (p === '/api/subscribe' && req.method === 'POST') return subscribe(req, env);
-      if (p === '/api/confirm' && req.method === 'GET') return confirm(req, env);
-      if (p === '/api/unsubscribe') return oneClickUnsub(req, env);
-      if (p === '/api/unsubscribe-request' && req.method === 'POST') return unsubRequest(req, env);
-      if (p === '/api/preferences') return preferences(req, env);
-      if (p === '/api/privacy/request' && req.method === 'POST') return privacyRequest(req, env);
-      if (p === '/api/privacy/confirm') return privacyConfirm(req, env);
-      if (p === '/api/report' && req.method === 'POST') return report(req, env);
-      const wh = p.match(/^\/api\/webhooks\/email\/(resend|brevo)$/);
-      if (wh && req.method === 'POST') return webhook(req, env, wh[1]);
-      const ad = p.match(/^\/api\/admin\/(.+)$/);
-      if (ad) return admin(req, env, ad[1]);
-      return L.json({ ok: false, error: 'not found' }, 404);
+      return await api(req, env, p);
     } catch (e) {
       console.error('worker error', e && e.message); // 不記錄請求內容，避免個資進日誌
       return L.json({ ok: false, error: '系統暫時無法處理，請稍後再試。' }, 500);

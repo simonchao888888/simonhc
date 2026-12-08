@@ -4,7 +4,7 @@
 name: Finance pipeline
 on:
   schedule:
-    - cron: '7,22,37,52 * * * *'  # 每 15 分鐘：核心官方來源（有新內容才 commit）
+    - cron: '7,22,37,52 * * * *'  # 每 15 分鐘：核心官方來源（有實質新內容才 commit；否則每小時保存一次心跳）
     - cron: '30 21 * * *'          # 05:30 擷取＋去重＋評分＋AI 萃取＋查證（含 05:45／06:00／06:15）
     - cron: '30 22 * * *'          # 06:30 產生網站文章與電子報（07:00 排除未通過內容已內建）
     - cron: '15 23 * * *'          # 07:15 郵件版面、來源與連結檢查
@@ -69,12 +69,17 @@ jobs:
             send) if [ "${{ vars.FIN_SEND_ENABLED }}" = "true" ]; then python3 -m pipeline.run send; else echo "寄送總開關關閉（FIN_SEND_ENABLED≠true），不寄送"; fi ;;
             *) python3 -m pipeline.run "${{ steps.st.outputs.stage }}" ;;
           esac
-      - name: 保存結果（只在有變動時 commit）
+      - name: 保存結果（只在有變動時 commit；15 分鐘排程只有時間戳變動時，每小時最多保存一次）
         if: always()
         run: |
           git config user.name "finance-bot"
           git config user.email "finance-bot@users.noreply.github.com"
           git add src/data
           git diff --cached --quiet && { echo "沒有變動"; exit 0; }
+          if [ "${{ steps.st.outputs.stage }}" = "events" ] && ! python3 -m pipeline.changes; then
+            LAST=$(git log -1 --format=%ct -- src/data); AGE=$(( $(date +%s) - ${LAST:-0} ))
+            if [ "$AGE" -lt 3300 ]; then echo "距上次保存 $((AGE / 60)) 分鐘，本次不 commit（每小時保存一次執行紀錄，供監控判斷管線仍在運作）"; exit 0; fi
+            echo "保存每小時執行紀錄（心跳）"
+          fi
           git commit -q -m "finance: ${{ steps.st.outputs.stage }} $(date '+%Y-%m-%d %H:%M')"
           for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
