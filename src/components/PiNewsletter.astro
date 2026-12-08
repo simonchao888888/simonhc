@@ -31,9 +31,9 @@ import { BASE } from '../lib/pi';
         const r = await fetch('/api/subscribe', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email, consent: true, src: location.pathname }) });
         const j = await r.json().catch(() => ({}));
         if (r.ok && j.ok) { msg.textContent = j.mail === 'sent' ? '已寄出確認信，請到信箱點連結完成訂閱。' : '已收到你的訂閱申請；確認信寄送服務尚未啟用，啟用後會補寄。'; (window as any).piTrack?.('pi_newsletter'); f.reset(); }
-        else if ([404, 405, 501].includes(r.status)) msg.textContent = '這是預覽環境，訂閱 API 尚未部署；正式上線後即可訂閱。';
+        else if ([404, 405, 501].includes(r.status)) msg.textContent = '電子報訂閱即將開放（寄信服務尚未啟用），請先追蹤 Simon 的 Facebook 或 YouTube。';
         else msg.textContent = '訂閱服務暫時無法使用（' + (j.error || r.status) + '），請稍後再試。';
-      } catch { msg.textContent = '這是預覽環境，訂閱 API 尚未部署；正式上線後即可訂閱。'; }
+      } catch { msg.textContent = '電子報訂閱即將開放（寄信服務尚未啟用），請先追蹤 Simon 的 Facebook 或 YouTube。'; }
     });
   }
 </script>

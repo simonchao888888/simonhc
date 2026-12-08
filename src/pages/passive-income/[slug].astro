@@ -22,7 +22,7 @@ const ld = { '@context': 'https://schema.org', '@graph': [
 ] };
 const toc = [['how', '運作原理'], ['data', '台灣數據'], ['basics', '基本條件'], ...(sc ? [['money', '收益成本'], ['stress', '壓力測試']] : []), ['risk', '風險與可複製性'], ...(m.cqi != null ? [['score', '評分拆解']] : []), ['steps', '操作步驟'], ['faq', '常見問題'], ['sources', '資料來源']];
 ---
-<PiShell title={`${e.name}：真實淨現金流、稅費與風險`} description={e.summary.slice(0, 150)} active="library" crumbs={[['收入百科', BASE + 'library/'], [cat.name, `${BASE}category/${cat.id}/`], [e.name]]} jsonld={ld} ogImage={ART(e.cat20)}>
+<PiShell title={`${e.name}：真實淨現金流、稅費與風險`} description={e.summary.slice(0, 150)} active="library" crumbs={[['收入百科', BASE + 'library/'], [cat.name, `${BASE}category/${cat.id}/`], [e.name]]} jsonld={ld} ogImage={ART(e.cat20)} noindex={['資料不足', '待法規確認'].includes(e.status)}>
   <article data-pi-view={e.id}>
     <header class="rhead">
       <div>

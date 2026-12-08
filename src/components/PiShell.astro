@@ -13,6 +13,7 @@ const nav: [string, string, string][] = [
 ---
 <Base title={title} description={description} crumbs={[['被動收入研究所', BASE], ...crumbs]} jsonld={jsonld} noindex={noindex || !config.publish} bodyClass="pi-body" ogImage={ogImage}>
   <div class="pi">
+    {config.publish && <div class="pi-draft"><b>研究持續更新中。</b>每個數字都附來源與查證日期；標示「假設」「待查證」的欄位不是市場事實，研究狀態請見各頁標籤。</div>}
     {!config.publish && <div class="pi-draft"><b>研究初稿・待 Simon 審核。</b>本區尚未正式發布（不進搜尋引擎索引）。數字皆附來源與查證日期；標示「假設」的欄位是情境假設，不是市場事實。</div>}
     <nav class="pi-nav" aria-label="被動收入研究所">{nav.map(([k, u, t]) => <a href={u} class:list={{ on: k === active }} aria-current={k === active ? 'page' : undefined}>{t}</a>)}</nav>
     <slot />
