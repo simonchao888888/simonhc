@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-08T13:12:34+08:00",
+ "updated_at": "2026-12-08T13:28:24+08:00",
  "items": [
   {
    "id": "7441bd175b32",
@@ -520,6 +520,673 @@
    "checks": [
     "✓ 來源連結有效且可讀取",
     "✓ 發布日期 2026-11-30"
+   ],
+   "newsletter_candidate": false
+  },
+  {
+   "id": "e8aea6f9292f",
+   "url": "https://www.cbc.gov.tw/tw/cp-302-195267-87461-1.html",
+   "url_key": "https://www.cbc.gov.tw/tw/cp-302-195267-87461-1.html",
+   "title": "中央銀行券幣數位博物館推出主題特展-券幣上的人文風貌",
+   "institution": "中央銀行",
+   "country": "TW",
+   "topic": "cbc",
+   "source_id": "cbc_press",
+   "published": "2026-11-30T00:00:00+08:00",
+   "collected_at": "2026-12-08T13:28:01+08:00",
+   "extract": null,
+   "scores": {
+    "financing": 30,
+    "taiwan": 95,
+    "credibility": 100,
+    "education": 40,
+    "timeliness": 70
+   },
+   "score": 63.8,
+   "method": "rule",
+   "content_hash": "e4e059ad50547a0a",
+   "tier": "green",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-11-30"
+   ],
+   "newsletter_candidate": false
+  },
+  {
+   "id": "80347ad67e40",
+   "url": "https://www.cbc.gov.tw/tw/cp-302-195262-83102-1.html",
+   "url_key": "https://www.cbc.gov.tw/tw/cp-302-195262-83102-1.html",
+   "title": "新台幣匯率由市場供需決定；近期新台幣貶值並非台美利差所致",
+   "institution": "中央銀行",
+   "country": "TW",
+   "topic": "cbc",
+   "source_id": "cbc_press",
+   "published": "2026-11-30T00:00:00+08:00",
+   "collected_at": "2026-12-08T13:28:03+08:00",
+   "extract": null,
+   "scores": {
+    "financing": 30,
+    "taiwan": 95,
+    "credibility": 100,
+    "education": 40,
+    "timeliness": 70
+   },
+   "score": 63.8,
+   "method": "rule",
+   "content_hash": "fbbbb6ab121bda92",
+   "tier": "green",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-11-30"
+   ],
+   "newsletter_candidate": false
+  },
+  {
+   "id": "81dc3b4f1327",
+   "url": "https://www.cbc.gov.tw/tw/cp-302-195255-a7106-1.html",
+   "url_key": "https://www.cbc.gov.tw/tw/cp-302-195255-a7106-1.html",
+   "title": "115年10月全體金融機構流動準備計提情形",
+   "institution": "中央銀行",
+   "country": "TW",
+   "topic": "cbc",
+   "source_id": "cbc_press",
+   "published": "2026-11-30T00:00:00+08:00",
+   "collected_at": "2026-12-08T13:28:04+08:00",
+   "extract": null,
+   "scores": {
+    "financing": 30,
+    "taiwan": 95,
+    "credibility": 100,
+    "education": 40,
+    "timeliness": 70
+   },
+   "score": 63.8,
+   "method": "rule",
+   "content_hash": "07de87f70f995c49",
+   "tier": "green",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-11-30"
+   ],
+   "newsletter_candidate": false
+  },
+  {
+   "id": "f2e3018ce6bf",
+   "url": "https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261128~10e11f78f1.en.html",
+   "url_key": "https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261128~10e11f78f1.en.html",
+   "title": "Boris Vujčić: Interview with Kurier",
+   "institution": "European Central Bank",
+   "country": "EU",
+   "topic": "global",
+   "source_id": "ecb_press",
+   "published": "2026-11-28T16:00:00+08:00",
+   "collected_at": "2026-12-08T13:28:05+08:00",
+   "extract": null,
+   "scores": {
+    "financing": 30,
+    "taiwan": 40,
+    "credibility": 100,
+    "education": 40,
+    "timeliness": 70
+   },
+   "score": 50.0,
+   "method": "rule",
+   "content_hash": "3a6beefa524b9533",
+   "tier": "green",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-11-28"
+   ],
+   "newsletter_candidate": false
+  },
+  {
+   "id": "52093f454fd0",
+   "url": "https://www.ecb.europa.eu//press/govcdec/otherdec/2026/html/ecb.gc261127~13ecadc0f2.en.html",
+   "url_key": "https://www.ecb.europa.eu//press/govcdec/otherdec/2026/html/ecb.gc261127~13ecadc0f2.en.html",
+   "title": "Decisions taken by the Governing Council of the ECB (in addition to decisions setting interest rates)",
+   "institution": "European Central Bank",
+   "country": "EU",
+   "topic": "global",
+   "source_id": "ecb_press",
+   "published": "2026-11-27T22:00:00+08:00",
+   "collected_at": "2026-12-08T13:28:05+08:00",
+   "extract": null,
+   "scores": {
+    "financing": 70,
+    "taiwan": 40,
+    "credibility": 100,
+    "education": 70,
+    "timeliness": 70
+   },
+   "score": 68.5,
+   "method": "rule",
+   "content_hash": "41cb9def7561069a",
+   "tier": "green",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-11-27"
+   ],
+   "newsletter_candidate": false
+  },
+  {
+   "id": "6a89018ebd55",
+   "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261127~2e53af695e.en.html",
+   "url_key": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261127~2e53af695e.en.html",
+   "title": "ECB Consumer Expectations Survey results – October 2026",
+   "institution": "European Central Bank",
+   "country": "EU",
+   "topic": "global",
+   "source_id": "ecb_press",
+   "published": "2026-11-27T17:00:00+08:00",
+   "collected_at": "2026-12-08T13:28:06+08:00",
+   "extract": null,
+   "scores": {
+    "financing": 30,
+    "taiwan": 40,
+    "credibility": 100,
+    "education": 40,
+    "timeliness": 70
+   },
+   "score": 50.0,
+   "method": "rule",
+   "content_hash": "64984255dcb0a410",
+   "tier": "green",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-11-27"
+   ],
+   "newsletter_candidate": false
+  },
+  {
+   "id": "b6bca3f5683e",
+   "url": "https://www.cbc.gov.tw/tw/cp-302-195254-36e77-1.html",
+   "url_key": "https://www.cbc.gov.tw/tw/cp-302-195254-36e77-1.html",
+   "title": "115年10月銀行衍生性金融商品交易量統計",
+   "institution": "中央銀行",
+   "country": "TW",
+   "topic": "cbc",
+   "source_id": "cbc_press",
+   "published": "2026-11-27T00:00:00+08:00",
+   "collected_at": "2026-12-08T13:28:07+08:00",
+   "extract": null,
+   "scores": {
+    "financing": 30,
+    "taiwan": 95,
+    "credibility": 100,
+    "education": 40,
+    "timeliness": 70
+   },
+   "score": 63.8,
+   "method": "rule",
+   "content_hash": "9fcfb25c2aabca6a",
+   "tier": "green",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-11-27"
+   ],
+   "newsletter_candidate": false
+  },
+  {
+   "id": "d4a3912dcc38",
+   "url": "https://www.fsc.gov.tw/ch/home.jsp?id=96&parentpath=0,2&mcustomize=news_view.jsp&dataserno=202611300001&dtable=News",
+   "url_key": "https://www.fsc.gov.tw/ch/home.jsp?dataserno=202611300001&dtable=News&id=96&mcustomize=news_view.jsp&parentpath=0%2C2",
+   "title": "金融監督管理委員會證券期貨局每日新聞（115年11月30日）",
+   "institution": "金融監督管理委員會",
+   "country": "TW",
+   "topic": "fsc",
+   "source_id": "fsc_news",
+   "published": "2026-11-27T00:00:00+08:00",
+   "collected_at": "2026-12-08T13:28:09+08:00",
+   "extract": null,
+   "scores": {
+    "financing": 30,
+    "taiwan": 95,
+    "credibility": 100,
+    "education": 40,
+    "timeliness": 70
+   },
+   "score": 63.8,
+   "method": "rule",
+   "content_hash": "f0f7394688dc5b40",
+   "tier": "green",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-11-27"
+   ],
+   "newsletter_candidate": false
+  },
+  {
+   "id": "00009a421e4e",
+   "url": "https://www.ecb.europa.eu//press/accounts/2026/html/ecb.mg261126~ccf28c8071.en.html",
+   "url_key": "https://www.ecb.europa.eu//press/accounts/2026/html/ecb.mg261126~ccf28c8071.en.html",
+   "title": "Meeting of 28-29 October 2026",
+   "institution": "European Central Bank",
+   "country": "EU",
+   "topic": "global",
+   "source_id": "ecb_press",
+   "published": "2026-11-26T20:30:00+08:00",
+   "collected_at": "2026-12-08T13:28:09+08:00",
+   "extract": null,
+   "scores": {
+    "financing": 30,
+    "taiwan": 40,
+    "credibility": 100,
+    "education": 40,
+    "timeliness": 70
+   },
+   "score": 50.0,
+   "method": "rule",
+   "content_hash": "fd42607b37ebcc77",
+   "tier": "green",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-11-26"
+   ],
+   "newsletter_candidate": false
+  },
+  {
+   "id": "657383e9620a",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261125a.htm",
+   "url_key": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261125a.htm",
+   "title": "Agencies announce dollar thresholds for smaller loan exemption from appraisal requirements for higher-priced mortgage loans",
+   "institution": "Federal Reserve Board",
+   "country": "US",
+   "topic": "fed",
+   "source_id": "fed_press_all",
+   "published": "2026-11-26T04:00:00+08:00",
+   "collected_at": "2026-12-08T13:28:09+08:00",
+   "extract": null,
+   "scores": {
+    "financing": 70,
+    "taiwan": 70,
+    "credibility": 100,
+    "education": 70,
+    "timeliness": 70
+   },
+   "score": 76.0,
+   "method": "rule",
+   "content_hash": "4a21ba7c79b2f327",
+   "tier": "green",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-11-26"
+   ],
+   "newsletter_candidate": false
+  },
+  {
+   "id": "c25d2e83149d",
+   "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261125_1~6333a90f3a.en.html",
+   "url_key": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261125_1~6333a90f3a.en.html",
+   "title": "ECB and Sveriges Riksbank conclude agreement for Sweden to join T2",
+   "institution": "European Central Bank",
+   "country": "EU",
+   "topic": "global",
+   "source_id": "ecb_press",
+   "published": "2026-11-26T01:30:00+08:00",
+   "collected_at": "2026-12-08T13:28:10+08:00",
+   "extract": null,
+   "scores": {
+    "financing": 70,
+    "taiwan": 40,
+    "credibility": 100,
+    "education": 70,
+    "timeliness": 70
+   },
+   "score": 68.5,
+   "method": "rule",
+   "content_hash": "f9e97b95f615eb35",
+   "tier": "green",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-11-26"
+   ],
+   "newsletter_candidate": false
+  },
+  {
+   "id": "ee53adbaa022",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261124a.htm",
+   "url_key": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261124a.htm",
+   "title": "Minutes of the Board's discount rate meetings on October 19 and October 28, 2026",
+   "institution": "Federal Reserve Board",
+   "country": "US",
+   "topic": "fed",
+   "source_id": "fed_press_all",
+   "published": "2026-11-25T03:00:00+08:00",
+   "collected_at": "2026-12-08T13:28:10+08:00",
+   "extract": null,
+   "scores": {
+    "financing": 70,
+    "taiwan": 70,
+    "credibility": 100,
+    "education": 70,
+    "timeliness": 70
+   },
+   "score": 76.0,
+   "method": "rule",
+   "content_hash": "c3363b3f43a69a07",
+   "tier": "green",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-11-25"
+   ],
+   "newsletter_candidate": false
+  },
+  {
+   "id": "72abc70777f7",
+   "url": "https://www.cbc.gov.tw/tw/cp-302-195236-07b35-1.html",
+   "url_key": "https://www.cbc.gov.tw/tw/cp-302-195236-07b35-1.html",
+   "title": "115年10月存款不足退票概況",
+   "institution": "中央銀行",
+   "country": "TW",
+   "topic": "cbc",
+   "source_id": "cbc_press",
+   "published": "2026-11-24T00:00:00+08:00",
+   "collected_at": "2026-12-08T13:28:11+08:00",
+   "extract": null,
+   "scores": {
+    "financing": 70,
+    "taiwan": 95,
+    "credibility": 100,
+    "education": 70,
+    "timeliness": 70
+   },
+   "score": 82.2,
+   "method": "rule",
+   "content_hash": "d3bce2b9cc4e017d",
+   "tier": "green",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-11-24"
+   ],
+   "newsletter_candidate": true
+  },
+  {
+   "id": "6038bdf0f0f4",
+   "url": "https://www.cbc.gov.tw/tw/cp-302-195225-c4cf5-1.html",
+   "url_key": "https://www.cbc.gov.tw/tw/cp-302-195225-c4cf5-1.html",
+   "title": "115年10月消費者貸款及建築貸款餘額統計表",
+   "institution": "中央銀行",
+   "country": "TW",
+   "topic": "cbc",
+   "source_id": "cbc_press",
+   "published": "2026-11-24T00:00:00+08:00",
+   "collected_at": "2026-12-08T13:28:14+08:00",
+   "extract": null,
+   "scores": {
+    "financing": 70,
+    "taiwan": 95,
+    "credibility": 100,
+    "education": 70,
+    "timeliness": 70
+   },
+   "score": 82.2,
+   "method": "rule",
+   "content_hash": "32d9286e182c4c69",
+   "tier": "green",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-11-24"
+   ],
+   "newsletter_candidate": true
+  },
+  {
+   "id": "cc71ef339a3e",
+   "url": "https://www.cbc.gov.tw/tw/cp-302-195214-b712a-1.html",
+   "url_key": "https://www.cbc.gov.tw/tw/cp-302-195214-b712a-1.html",
+   "title": "115年10月份台北外匯市場概況",
+   "institution": "中央銀行",
+   "country": "TW",
+   "topic": "cbc",
+   "source_id": "cbc_press",
+   "published": "2026-11-23T00:00:00+08:00",
+   "collected_at": "2026-12-08T13:28:16+08:00",
+   "extract": null,
+   "scores": {
+    "financing": 30,
+    "taiwan": 95,
+    "credibility": 100,
+    "education": 40,
+    "timeliness": 70
+   },
+   "score": 63.8,
+   "method": "rule",
+   "content_hash": "834e1e65eb104aaf",
+   "tier": "green",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-11-23"
+   ],
+   "newsletter_candidate": false
+  },
+  {
+   "id": "6ffb3b6c56d4",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/other20261120b.htm",
+   "url_key": "https://www.federalreserve.gov/newsevents/pressreleases/other20261120b.htm",
+   "title": "Federal Reserve announces College Fed Challenge winners",
+   "institution": "Federal Reserve Board",
+   "country": "US",
+   "topic": "fed",
+   "source_id": "fed_press_all",
+   "published": "2026-11-21T05:15:00+08:00",
+   "collected_at": "2026-12-08T13:28:16+08:00",
+   "extract": null,
+   "scores": {
+    "financing": 30,
+    "taiwan": 70,
+    "credibility": 100,
+    "education": 40,
+    "timeliness": 70
+   },
+   "score": 57.5,
+   "method": "rule",
+   "content_hash": "66d2b096647063b0",
+   "tier": "green",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-11-21"
+   ],
+   "newsletter_candidate": false
+  },
+  {
+   "id": "4b9813abbbbc",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/other20261120a.htm",
+   "url_key": "https://www.federalreserve.gov/newsevents/pressreleases/other20261120a.htm",
+   "title": "Federal Reserve Board releases results from survey of senior financial officers at banks about their strategies and practices for managing reserve balances",
+   "institution": "Federal Reserve Board",
+   "country": "US",
+   "topic": "fed",
+   "source_id": "fed_press_all",
+   "published": "2026-11-20T23:00:00+08:00",
+   "collected_at": "2026-12-08T13:28:16+08:00",
+   "extract": null,
+   "scores": {
+    "financing": 70,
+    "taiwan": 70,
+    "credibility": 100,
+    "education": 70,
+    "timeliness": 70
+   },
+   "score": 76.0,
+   "method": "rule",
+   "content_hash": "36e4fcddfe618867",
+   "tier": "green",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-11-20"
+   ],
+   "newsletter_candidate": false
+  },
+  {
+   "id": "325a2d06cee1",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261119a.htm",
+   "url_key": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261119a.htm",
+   "title": "Federal Reserve Board issues enforcement action with former employee of First Security Bancorp",
+   "institution": "Federal Reserve Board",
+   "country": "US",
+   "topic": "fed",
+   "source_id": "fed_press_all",
+   "published": "2026-11-20T00:00:00+08:00",
+   "collected_at": "2026-12-08T13:28:17+08:00",
+   "extract": null,
+   "scores": {
+    "financing": 30,
+    "taiwan": 70,
+    "credibility": 100,
+    "education": 40,
+    "timeliness": 70
+   },
+   "score": 57.5,
+   "method": "rule",
+   "content_hash": "616a86f253fa0dc9",
+   "tier": "green",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-11-20"
+   ],
+   "newsletter_candidate": false
+  },
+  {
+   "id": "25f9ef7fa29e",
+   "url": "https://www.cbc.gov.tw/tw/cp-302-195215-0cac3-1.html",
+   "url_key": "https://www.cbc.gov.tw/tw/cp-302-195215-0cac3-1.html",
+   "title": "115年10月金融情況",
+   "institution": "中央銀行",
+   "country": "TW",
+   "topic": "cbc",
+   "source_id": "cbc_press",
+   "published": "2026-11-20T00:00:00+08:00",
+   "collected_at": "2026-12-08T13:28:18+08:00",
+   "extract": null,
+   "scores": {
+    "financing": 30,
+    "taiwan": 95,
+    "credibility": 100,
+    "education": 40,
+    "timeliness": 70
+   },
+   "score": 63.8,
+   "method": "rule",
+   "content_hash": "d7a23eed85d6a5d1",
+   "tier": "green",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-11-20"
+   ],
+   "newsletter_candidate": false
+  },
+  {
+   "id": "d36daeb68960",
+   "url": "https://www.cbc.gov.tw/tw/cp-302-194212-02008-1.html",
+   "url_key": "https://www.cbc.gov.tw/tw/cp-302-194212-02008-1.html",
+   "title": "新台幣匯率之參考資料",
+   "institution": "中央銀行",
+   "country": "TW",
+   "topic": "cbc",
+   "source_id": "cbc_press",
+   "published": "2026-11-20T00:00:00+08:00",
+   "collected_at": "2026-12-08T13:28:19+08:00",
+   "extract": null,
+   "scores": {
+    "financing": 30,
+    "taiwan": 95,
+    "credibility": 100,
+    "education": 40,
+    "timeliness": 70
+   },
+   "score": 63.8,
+   "method": "rule",
+   "content_hash": "3c7c4d1d78deb58e",
+   "tier": "green",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-11-20"
+   ],
+   "newsletter_candidate": false
+  },
+  {
+   "id": "a06fc0b99342",
+   "url": "https://www.cbc.gov.tw/tw/cp-302-194215-1e291-1.html",
+   "url_key": "https://www.cbc.gov.tw/tw/cp-302-194215-1e291-1.html",
+   "title": "近期台灣國際收支與外匯市場供需之說明",
+   "institution": "中央銀行",
+   "country": "TW",
+   "topic": "cbc",
+   "source_id": "cbc_press",
+   "published": "2026-11-20T00:00:00+08:00",
+   "collected_at": "2026-12-08T13:28:21+08:00",
+   "extract": null,
+   "scores": {
+    "financing": 30,
+    "taiwan": 95,
+    "credibility": 100,
+    "education": 40,
+    "timeliness": 70
+   },
+   "score": 63.8,
+   "method": "rule",
+   "content_hash": "1d62a172950fa0f8",
+   "tier": "green",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-11-20"
+   ],
+   "newsletter_candidate": false
+  },
+  {
+   "id": "ac90e5c5fd48",
+   "url": "https://www.cbc.gov.tw/tw/cp-302-194216-3ce67-1.html",
+   "url_key": "https://www.cbc.gov.tw/tw/cp-302-194216-3ce67-1.html",
+   "title": "經常帳順差國家，金融帳淨資產增加，表示該國資金淨流出",
+   "institution": "中央銀行",
+   "country": "TW",
+   "topic": "cbc",
+   "source_id": "cbc_press",
+   "published": "2026-11-20T00:00:00+08:00",
+   "collected_at": "2026-12-08T13:28:22+08:00",
+   "extract": null,
+   "scores": {
+    "financing": 70,
+    "taiwan": 95,
+    "credibility": 100,
+    "education": 70,
+    "timeliness": 70
+   },
+   "score": 82.2,
+   "method": "rule",
+   "content_hash": "f25388c146244960",
+   "tier": "green",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-11-20"
+   ],
+   "newsletter_candidate": true
+  },
+  {
+   "id": "f1766a7a5d3b",
+   "url": "https://www.cbc.gov.tw/tw/cp-302-194211-214bc-1.html",
+   "url_key": "https://www.cbc.gov.tw/tw/cp-302-194211-214bc-1.html",
+   "title": "115年第3季國際收支",
+   "institution": "中央銀行",
+   "country": "TW",
+   "topic": "cbc",
+   "source_id": "cbc_press",
+   "published": "2026-11-20T00:00:00+08:00",
+   "collected_at": "2026-12-08T13:28:24+08:00",
+   "extract": null,
+   "scores": {
+    "financing": 30,
+    "taiwan": 95,
+    "credibility": 100,
+    "education": 40,
+    "timeliness": 70
+   },
+   "score": 63.8,
+   "method": "rule",
+   "content_hash": "0bc98281beec54a7",
+   "tier": "green",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-11-20"
    ],
    "newsletter_candidate": false
   }

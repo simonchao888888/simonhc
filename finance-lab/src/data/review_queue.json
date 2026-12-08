@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-08T13:12:34+08:00",
+ "updated_at": "2026-12-08T13:28:24+08:00",
  "items": [
   {
    "id": "a6ea598a526f",
@@ -150,6 +150,68 @@
    "checks": [
     "✓ 來源連結有效且可讀取",
     "✓ 發布日期 2026-12-01",
+    "△ 涉及政策變更或法規，需人工審核"
+   ],
+   "newsletter_candidate": false,
+   "review_status": "pending"
+  },
+  {
+   "id": "ebcc18ee02d9",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261125b.htm",
+   "url_key": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261125b.htm",
+   "title": "Agencies announce dollar thresholds for applicability of truth in lending and consumer leasing rules for consumer credit and lease transactions",
+   "institution": "Federal Reserve Board",
+   "country": "US",
+   "topic": "fed",
+   "source_id": "fed_press_all",
+   "published": "2026-11-26T04:00:00+08:00",
+   "collected_at": "2026-12-08T13:28:09+08:00",
+   "extract": null,
+   "scores": {
+    "financing": 90,
+    "taiwan": 70,
+    "credibility": 100,
+    "education": 70,
+    "timeliness": 70
+   },
+   "score": 83.0,
+   "method": "rule",
+   "content_hash": "1d476377c5e35d8d",
+   "tier": "yellow",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-11-26",
+    "△ 涉及政策變更或法規，需人工審核"
+   ],
+   "newsletter_candidate": false,
+   "review_status": "pending"
+  },
+  {
+   "id": "ab3f35d76158",
+   "url": "https://www.cbc.gov.tw/tw/cp-302-195226-fa371-1.html",
+   "url_key": "https://www.cbc.gov.tw/tw/cp-302-195226-fa371-1.html",
+   "title": "預告訂定「穩定幣發行準備金繳存及查核辦法」",
+   "institution": "中央銀行",
+   "country": "TW",
+   "topic": "cbc",
+   "source_id": "cbc_press",
+   "published": "2026-11-23T00:00:00+08:00",
+   "collected_at": "2026-12-08T13:28:15+08:00",
+   "extract": null,
+   "scores": {
+    "financing": 30,
+    "taiwan": 95,
+    "credibility": 100,
+    "education": 40,
+    "timeliness": 70
+   },
+   "score": 63.8,
+   "method": "rule",
+   "content_hash": "c9252d354049835e",
+   "tier": "yellow",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-11-23",
     "△ 涉及政策變更或法規，需人工審核"
    ],
    "newsletter_candidate": false,

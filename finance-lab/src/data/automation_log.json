@@ -33,5 +33,40 @@
   "job": "precheck",
   "status": "ok",
   "msg": "通過，5 個連結"
+ },
+ {
+  "at": "2026-12-08T13:27:55+08:00",
+  "env": "production",
+  "job": "indicators",
+  "status": "error",
+  "msg": "tw_mortgage_balance: https://www.cbc.gov.tw/public/data/OpenData/%E7%B6%93%E7%A0%94%E8%99%95/EF99M01.csv → HTTP 406"
+ },
+ {
+  "at": "2026-12-08T13:27:56+08:00",
+  "env": "production",
+  "job": "indicators",
+  "status": "partial",
+  "msg": "成功 8、失敗 1"
+ },
+ {
+  "at": "2026-12-08T13:28:24+08:00",
+  "env": "production",
+  "job": "events",
+  "status": "ok",
+  "msg": "新增 25 則：綠 23、黃 2、紅 0；AI 萃取 0 則（AI 未設定金鑰，改用規則萃取）"
+ },
+ {
+  "at": "2026-12-08T13:28:24+08:00",
+  "env": "production",
+  "job": "newsletter",
+  "status": "ok",
+  "msg": "第 1 期（daily）已產生，事件 1 則"
+ },
+ {
+  "at": "2026-12-08T13:28:24+08:00",
+  "env": "production",
+  "job": "precheck",
+  "status": "ok",
+  "msg": "通過，7 個連結"
  }
 ]
