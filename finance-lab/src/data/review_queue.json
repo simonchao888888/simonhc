@@ -1,0 +1,159 @@
+{
+ "updated_at": "2026-12-08T13:12:34+08:00",
+ "items": [
+  {
+   "id": "a6ea598a526f",
+   "url": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261204_1~02a5cfc894.en.pdf",
+   "url_key": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261204_1~02a5cfc894.en.pdf",
+   "title": "Philip R. Lane: The next decade of the EU’s economic governance framework: the role of independent fiscal institutions (IFIs)",
+   "institution": "European Central Bank",
+   "country": "EU",
+   "topic": "global",
+   "source_id": "ecb_press",
+   "published": "2026-12-04T21:00:00+08:00",
+   "collected_at": "2026-12-08T13:12:17+08:00",
+   "extract": null,
+   "scores": {
+    "financing": 30,
+    "taiwan": 40,
+    "credibility": 100,
+    "education": 40,
+    "timeliness": 70
+   },
+   "score": 50.0,
+   "method": "rule",
+   "content_hash": null,
+   "tier": "red",
+   "checks": [
+    "✗ 原文無法讀取",
+    "✓ 發布日期 2026-12-04"
+   ],
+   "newsletter_candidate": false,
+   "review_status": "blocked"
+  },
+  {
+   "id": "89da0c71f003",
+   "url": "https://www.fsc.gov.tw/ch/home.jsp?id=96&parentpath=0,2&mcustomize=news_view.jsp&dataserno=202612030002&dtable=News",
+   "url_key": "https://www.fsc.gov.tw/ch/home.jsp?dataserno=202612030002&dtable=News&id=96&mcustomize=news_view.jsp&parentpath=0%2C2",
+   "title": "金管會預告修正「公開發行公司年報應行記載事項準則」及「公司募集發行有價證......",
+   "institution": "金融監督管理委員會",
+   "country": "TW",
+   "topic": "fsc",
+   "source_id": "fsc_news",
+   "published": "2026-12-03T00:00:00+08:00",
+   "collected_at": "2026-12-08T13:12:24+08:00",
+   "extract": null,
+   "scores": {
+    "financing": 30,
+    "taiwan": 95,
+    "credibility": 100,
+    "education": 40,
+    "timeliness": 70
+   },
+   "score": 63.8,
+   "method": "rule",
+   "content_hash": "00d2dc90759ea718",
+   "tier": "yellow",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-12-03",
+    "△ 涉及政策變更或法規，需人工審核"
+   ],
+   "newsletter_candidate": false,
+   "review_status": "pending"
+  },
+  {
+   "id": "4cff4d92bfb3",
+   "url": "https://www.fsc.gov.tw/ch/home.jsp?id=96&parentpath=0,2&mcustomize=news_view.jsp&dataserno=202612030001&dtable=News",
+   "url_key": "https://www.fsc.gov.tw/ch/home.jsp?dataserno=202612030001&dtable=News&id=96&mcustomize=news_view.jsp&parentpath=0%2C2",
+   "title": "金管會為保障金融消費者權益，預告將「依虛擬資產服務法設立之虛擬資產服務商......",
+   "institution": "金融監督管理委員會",
+   "country": "TW",
+   "topic": "fsc",
+   "source_id": "fsc_news",
+   "published": "2026-12-03T00:00:00+08:00",
+   "collected_at": "2026-12-08T13:12:25+08:00",
+   "extract": null,
+   "scores": {
+    "financing": 30,
+    "taiwan": 95,
+    "credibility": 100,
+    "education": 40,
+    "timeliness": 70
+   },
+   "score": 63.8,
+   "method": "rule",
+   "content_hash": "64449a05cea05a74",
+   "tier": "yellow",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-12-03",
+    "△ 涉及政策變更或法規，需人工審核"
+   ],
+   "newsletter_candidate": false,
+   "review_status": "pending"
+  },
+  {
+   "id": "bfb1b3e16a19",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/other20261201a.htm",
+   "url_key": "https://www.federalreserve.gov/newsevents/pressreleases/other20261201a.htm",
+   "title": "Federal Reserve Board finalizes rule that will allow U.S. banks and credit unions to use intermediaries to transfer funds through the FedNow® Service, the Federal Reserve’s instant payments infrastructure",
+   "institution": "Federal Reserve Board",
+   "country": "US",
+   "topic": "fed",
+   "source_id": "fed_press_all",
+   "published": "2026-12-02T05:00:00+08:00",
+   "collected_at": "2026-12-08T13:12:28+08:00",
+   "extract": null,
+   "scores": {
+    "financing": 90,
+    "taiwan": 70,
+    "credibility": 100,
+    "education": 70,
+    "timeliness": 70
+   },
+   "score": 83.0,
+   "method": "rule",
+   "content_hash": "951e2395b3055974",
+   "tier": "yellow",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-12-02",
+    "△ 涉及政策變更或法規，需人工審核"
+   ],
+   "newsletter_candidate": false,
+   "review_status": "pending"
+  },
+  {
+   "id": "ae74dfd0ebb0",
+   "url": "https://www.fsc.gov.tw/ch/home.jsp?id=96&parentpath=0,2&mcustomize=news_view.jsp&dataserno=202612010001&dtable=News",
+   "url_key": "https://www.fsc.gov.tw/ch/home.jsp?dataserno=202612010001&dtable=News&id=96&mcustomize=news_view.jsp&parentpath=0%2C2",
+   "title": "預告修正「證券投資信託及顧問法」第5條、第37條之1條文，推動第二階段T......",
+   "institution": "金融監督管理委員會",
+   "country": "TW",
+   "topic": "fsc",
+   "source_id": "fsc_news",
+   "published": "2026-12-01T00:00:00+08:00",
+   "collected_at": "2026-12-08T13:12:34+08:00",
+   "extract": null,
+   "scores": {
+    "financing": 30,
+    "taiwan": 95,
+    "credibility": 100,
+    "education": 40,
+    "timeliness": 70
+   },
+   "score": 63.8,
+   "method": "rule",
+   "content_hash": "50f48e60285a8f9f",
+   "tier": "yellow",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-12-01",
+    "△ 涉及政策變更或法規，需人工審核"
+   ],
+   "newsletter_candidate": false,
+   "review_status": "pending"
+  }
+ ]
+}

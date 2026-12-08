@@ -1,0 +1,585 @@
+{
+ "updated_at": "2026-12-08T13:12:34+08:00",
+ "items": [
+  {
+   "id": "a397b383800a",
+   "url": "https://www.cbc.gov.tw/tw/cp-307-1267-80C11-1.html",
+   "url_key": "https://www.cbc.gov.tw/tw/cp-307-1267-80C11-1.html",
+   "title": "資訊安全政策宣告",
+   "institution": "中央銀行",
+   "country": "TW",
+   "topic": "cbc",
+   "source_id": "cbc_press",
+   "published": "2026-12-08T00:00:00+08:00",
+   "collected_at": "2026-12-08T13:12:11+08:00",
+   "extract": null,
+   "scores": {
+    "financing": 30,
+    "taiwan": 95,
+    "credibility": 100,
+    "education": 40,
+    "timeliness": 100
+   },
+   "score": 65.2,
+   "method": "rule",
+   "content_hash": "e9258a7af64e7380",
+   "tier": "green",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-12-08"
+   ],
+   "newsletter_candidate": false
+  },
+  {
+   "id": "7bb251057276",
+   "url": "https://www.cbc.gov.tw/tw/cp-307-1268-ACC3A-1.html",
+   "url_key": "https://www.cbc.gov.tw/tw/cp-307-1268-ACC3A-1.html",
+   "title": "無障礙網頁快速鍵說明",
+   "institution": "中央銀行",
+   "country": "TW",
+   "topic": "cbc",
+   "source_id": "cbc_press",
+   "published": "2026-12-08T00:00:00+08:00",
+   "collected_at": "2026-12-08T13:12:13+08:00",
+   "extract": null,
+   "scores": {
+    "financing": 30,
+    "taiwan": 95,
+    "credibility": 100,
+    "education": 40,
+    "timeliness": 100
+   },
+   "score": 65.2,
+   "method": "rule",
+   "content_hash": "415a012f5e91da21",
+   "tier": "green",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-12-08"
+   ],
+   "newsletter_candidate": false
+  },
+  {
+   "id": "7441bd175b32",
+   "url": "https://www.cbc.gov.tw/tw/cp-302-195293-c62f3-1.html",
+   "url_key": "https://www.cbc.gov.tw/tw/cp-302-195293-c62f3-1.html",
+   "title": "115年11月金融業拆款市場及商業本票市場統計",
+   "institution": "中央銀行",
+   "country": "TW",
+   "topic": "cbc",
+   "source_id": "cbc_press",
+   "published": "2026-12-07T00:00:00+08:00",
+   "collected_at": "2026-12-08T13:12:14+08:00",
+   "extract": null,
+   "scores": {
+    "financing": 30,
+    "taiwan": 95,
+    "credibility": 100,
+    "education": 40,
+    "timeliness": 70
+   },
+   "score": 63.8,
+   "method": "rule",
+   "content_hash": "de20dff87ed3e723",
+   "tier": "green",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-12-07"
+   ],
+   "newsletter_candidate": false
+  },
+  {
+   "id": "55ad9ec93e2c",
+   "url": "https://www.fsc.gov.tw/ch/home.jsp?id=96&parentpath=0,2&mcustomize=news_view.jsp&dataserno=202612070004&dtable=News",
+   "url_key": "https://www.fsc.gov.tw/ch/home.jsp?dataserno=202612070004&dtable=News&id=96&mcustomize=news_view.jsp&parentpath=0%2C2",
+   "title": "因應近期金融資安事件，金管會督促業者加速檢視防護並加快應變步調",
+   "institution": "金融監督管理委員會",
+   "country": "TW",
+   "topic": "fsc",
+   "source_id": "fsc_news",
+   "published": "2026-12-07T00:00:00+08:00",
+   "collected_at": "2026-12-08T13:12:14+08:00",
+   "extract": null,
+   "scores": {
+    "financing": 70,
+    "taiwan": 95,
+    "credibility": 100,
+    "education": 70,
+    "timeliness": 70
+   },
+   "score": 82.2,
+   "method": "rule",
+   "content_hash": "2bc5b297765c1864",
+   "tier": "green",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-12-07"
+   ],
+   "newsletter_candidate": true
+  },
+  {
+   "id": "71f93db73c4d",
+   "url": "https://www.fsc.gov.tw/ch/home.jsp?id=96&parentpath=0,2&mcustomize=news_view.jsp&dataserno=202612070001&dtable=News",
+   "url_key": "https://www.fsc.gov.tw/ch/home.jsp?dataserno=202612070001&dtable=News&id=96&mcustomize=news_view.jsp&parentpath=0%2C2",
+   "title": "金管會與美國證券管理委員會(SEC)合作舉辦「SEC區域交流訓練計畫」",
+   "institution": "金融監督管理委員會",
+   "country": "TW",
+   "topic": "fsc",
+   "source_id": "fsc_news",
+   "published": "2026-12-07T00:00:00+08:00",
+   "collected_at": "2026-12-08T13:12:15+08:00",
+   "extract": null,
+   "scores": {
+    "financing": 30,
+    "taiwan": 95,
+    "credibility": 100,
+    "education": 40,
+    "timeliness": 70
+   },
+   "score": 63.8,
+   "method": "rule",
+   "content_hash": "0cbe85dcd63d457f",
+   "tier": "green",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-12-07"
+   ],
+   "newsletter_candidate": false
+  },
+  {
+   "id": "f2cef3cdd1ef",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/orders20261204a.htm",
+   "url_key": "https://www.federalreserve.gov/newsevents/pressreleases/orders20261204a.htm",
+   "title": "Federal Reserve Board announces approval of application by First Bancorp",
+   "institution": "Federal Reserve Board",
+   "country": "US",
+   "topic": "fed",
+   "source_id": "fed_press_all",
+   "published": "2026-12-05T05:30:00+08:00",
+   "collected_at": "2026-12-08T13:12:16+08:00",
+   "extract": null,
+   "scores": {
+    "financing": 30,
+    "taiwan": 70,
+    "credibility": 100,
+    "education": 40,
+    "timeliness": 70
+   },
+   "score": 57.5,
+   "method": "rule",
+   "content_hash": "abd5a08d8720b8c2",
+   "tier": "green",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-12-05"
+   ],
+   "newsletter_candidate": false
+  },
+  {
+   "id": "0483f1ea5f67",
+   "url": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261204~b7cc128979.en.html",
+   "url_key": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261204~b7cc128979.en.html",
+   "title": "Boris Vujčić: The AI opportunity for the euro area and the ECB",
+   "institution": "European Central Bank",
+   "country": "EU",
+   "topic": "global",
+   "source_id": "ecb_press",
+   "published": "2026-12-04T16:15:00+08:00",
+   "collected_at": "2026-12-08T13:12:18+08:00",
+   "extract": null,
+   "scores": {
+    "financing": 30,
+    "taiwan": 40,
+    "credibility": 100,
+    "education": 40,
+    "timeliness": 70
+   },
+   "score": 50.0,
+   "method": "rule",
+   "content_hash": "118ec5534f83cc7b",
+   "tier": "green",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-12-04"
+   ],
+   "newsletter_candidate": false
+  },
+  {
+   "id": "bdb25a560cde",
+   "url": "https://www.cbc.gov.tw/tw/cp-302-195288-2cc71-1.html",
+   "url_key": "https://www.cbc.gov.tw/tw/cp-302-195288-2cc71-1.html",
+   "title": "增額發行115年甲類第9期（10年期）中央政府建設公債開標結果",
+   "institution": "中央銀行",
+   "country": "TW",
+   "topic": "cbc",
+   "source_id": "cbc_press",
+   "published": "2026-12-04T00:00:00+08:00",
+   "collected_at": "2026-12-08T13:12:19+08:00",
+   "extract": null,
+   "scores": {
+    "financing": 30,
+    "taiwan": 95,
+    "credibility": 100,
+    "education": 40,
+    "timeliness": 70
+   },
+   "score": 63.8,
+   "method": "rule",
+   "content_hash": "a6789f6cf734ec94",
+   "tier": "green",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-12-04"
+   ],
+   "newsletter_candidate": false
+  },
+  {
+   "id": "792166ebb4f7",
+   "url": "https://www.fsc.gov.tw/ch/home.jsp?id=96&parentpath=0,2&mcustomize=news_view.jsp&dataserno=202612070003&dtable=News",
+   "url_key": "https://www.fsc.gov.tw/ch/home.jsp?dataserno=202612070003&dtable=News&id=96&mcustomize=news_view.jsp&parentpath=0%2C2",
+   "title": "金融監督管理委員會證券期貨局每日新聞（115年12月7日）",
+   "institution": "金融監督管理委員會",
+   "country": "TW",
+   "topic": "fsc",
+   "source_id": "fsc_news",
+   "published": "2026-12-04T00:00:00+08:00",
+   "collected_at": "2026-12-08T13:12:20+08:00",
+   "extract": null,
+   "scores": {
+    "financing": 30,
+    "taiwan": 95,
+    "credibility": 100,
+    "education": 40,
+    "timeliness": 70
+   },
+   "score": 63.8,
+   "method": "rule",
+   "content_hash": "650ff1f7f8f9cd30",
+   "tier": "green",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-12-04"
+   ],
+   "newsletter_candidate": false
+  },
+  {
+   "id": "8b8076f20ed9",
+   "url": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261202_2~0eb24b6429.en.html",
+   "url_key": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261202_2~0eb24b6429.en.html",
+   "title": "Boris Vujčić: Effective macroprudential policy in an uncertain world",
+   "institution": "European Central Bank",
+   "country": "EU",
+   "topic": "global",
+   "source_id": "ecb_press",
+   "published": "2026-12-03T01:30:00+08:00",
+   "collected_at": "2026-12-08T13:12:20+08:00",
+   "extract": null,
+   "scores": {
+    "financing": 30,
+    "taiwan": 40,
+    "credibility": 100,
+    "education": 40,
+    "timeliness": 70
+   },
+   "score": 50.0,
+   "method": "rule",
+   "content_hash": "caa9b7c8765d8848",
+   "tier": "green",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-12-03"
+   ],
+   "newsletter_candidate": false
+  },
+  {
+   "id": "f9fae77e678e",
+   "url": "https://www.cbc.gov.tw/tw/cp-302-195283-18c6a-1.html",
+   "url_key": "https://www.cbc.gov.tw/tw/cp-302-195283-18c6a-1.html",
+   "title": "115年11月底外匯存底",
+   "institution": "中央銀行",
+   "country": "TW",
+   "topic": "cbc",
+   "source_id": "cbc_press",
+   "published": "2026-12-03T00:00:00+08:00",
+   "collected_at": "2026-12-08T13:12:22+08:00",
+   "extract": null,
+   "scores": {
+    "financing": 30,
+    "taiwan": 95,
+    "credibility": 100,
+    "education": 40,
+    "timeliness": 70
+   },
+   "score": 63.8,
+   "method": "rule",
+   "content_hash": "4ae36b52d69fca91",
+   "tier": "green",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-12-03"
+   ],
+   "newsletter_candidate": false
+  },
+  {
+   "id": "8cbb50bae1cb",
+   "url": "https://www.fsc.gov.tw/ch/home.jsp?id=96&parentpath=0,2&mcustomize=news_view.jsp&dataserno=202612030003&dtable=News",
+   "url_key": "https://www.fsc.gov.tw/ch/home.jsp?dataserno=202612030003&dtable=News&id=96&mcustomize=news_view.jsp&parentpath=0%2C2",
+   "title": "延長公開發行公司116年1月份營運情形之公告申報期限",
+   "institution": "金融監督管理委員會",
+   "country": "TW",
+   "topic": "fsc",
+   "source_id": "fsc_news",
+   "published": "2026-12-03T00:00:00+08:00",
+   "collected_at": "2026-12-08T13:12:23+08:00",
+   "extract": null,
+   "scores": {
+    "financing": 30,
+    "taiwan": 95,
+    "credibility": 100,
+    "education": 40,
+    "timeliness": 70
+   },
+   "score": 63.8,
+   "method": "rule",
+   "content_hash": "dcfb19d47c672e97",
+   "tier": "green",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-12-03"
+   ],
+   "newsletter_candidate": false
+  },
+  {
+   "id": "01a5c416ba70",
+   "url": "https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261202~515cd68caf.en.html",
+   "url_key": "https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261202~515cd68caf.en.html",
+   "title": "Philip R. Lane: Interview with Die Zeit",
+   "institution": "European Central Bank",
+   "country": "EU",
+   "topic": "global",
+   "source_id": "ecb_press",
+   "published": "2026-12-03T00:00:00+08:00",
+   "collected_at": "2026-12-08T13:12:26+08:00",
+   "extract": null,
+   "scores": {
+    "financing": 30,
+    "taiwan": 40,
+    "credibility": 100,
+    "education": 40,
+    "timeliness": 70
+   },
+   "score": 50.0,
+   "method": "rule",
+   "content_hash": "bbe8b261f9c22bb8",
+   "tier": "green",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-12-03"
+   ],
+   "newsletter_candidate": false
+  },
+  {
+   "id": "5070fbb0b4ec",
+   "url": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261202_1~29936d0754.en.html",
+   "url_key": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261202_1~29936d0754.en.html",
+   "title": "Philip R. Lane: The euro yield curve: 2026 versus 2019",
+   "institution": "European Central Bank",
+   "country": "EU",
+   "topic": "global",
+   "source_id": "ecb_press",
+   "published": "2026-12-02T23:00:00+08:00",
+   "collected_at": "2026-12-08T13:12:27+08:00",
+   "extract": null,
+   "scores": {
+    "financing": 30,
+    "taiwan": 40,
+    "credibility": 100,
+    "education": 40,
+    "timeliness": 70
+   },
+   "score": 50.0,
+   "method": "rule",
+   "content_hash": "c048b8b30173b40d",
+   "tier": "green",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-12-02"
+   ],
+   "newsletter_candidate": false
+  },
+  {
+   "id": "ce3422f114bc",
+   "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261202~8d3afd2a05.en.html",
+   "url_key": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261202~8d3afd2a05.en.html",
+   "title": "ECB publishes new digital euro progress report",
+   "institution": "European Central Bank",
+   "country": "EU",
+   "topic": "global",
+   "source_id": "ecb_press",
+   "published": "2026-12-02T17:00:00+08:00",
+   "collected_at": "2026-12-08T13:12:27+08:00",
+   "extract": null,
+   "scores": {
+    "financing": 30,
+    "taiwan": 40,
+    "credibility": 100,
+    "education": 40,
+    "timeliness": 70
+   },
+   "score": 50.0,
+   "method": "rule",
+   "content_hash": "b9437a0f0d19f82c",
+   "tier": "green",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-12-02"
+   ],
+   "newsletter_candidate": false
+  },
+  {
+   "id": "6b888ae63706",
+   "url": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261202~325cf9f695.en.html",
+   "url_key": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261202~325cf9f695.en.html",
+   "title": "Christine Lagarde: Why financial literacy matters for Europe’s future",
+   "institution": "European Central Bank",
+   "country": "EU",
+   "topic": "global",
+   "source_id": "ecb_press",
+   "published": "2026-12-02T16:40:00+08:00",
+   "collected_at": "2026-12-08T13:12:28+08:00",
+   "extract": null,
+   "scores": {
+    "financing": 30,
+    "taiwan": 40,
+    "credibility": 100,
+    "education": 40,
+    "timeliness": 70
+   },
+   "score": 50.0,
+   "method": "rule",
+   "content_hash": "b2fef6d9c0795798",
+   "tier": "green",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-12-02"
+   ],
+   "newsletter_candidate": false
+  },
+  {
+   "id": "ced38aab4798",
+   "url": "https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261201~8bea2e3164.en.html",
+   "url_key": "https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261201~8bea2e3164.en.html",
+   "title": "Piero Cipollone: Interview with The Banker",
+   "institution": "European Central Bank",
+   "country": "EU",
+   "topic": "global",
+   "source_id": "ecb_press",
+   "published": "2026-12-01T16:00:00+08:00",
+   "collected_at": "2026-12-08T13:12:29+08:00",
+   "extract": null,
+   "scores": {
+    "financing": 70,
+    "taiwan": 40,
+    "credibility": 100,
+    "education": 70,
+    "timeliness": 70
+   },
+   "score": 68.5,
+   "method": "rule",
+   "content_hash": "d9ff9180abaa08a5",
+   "tier": "green",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-12-01"
+   ],
+   "newsletter_candidate": false
+  },
+  {
+   "id": "6cb52f3bf3d5",
+   "url": "https://www.cbc.gov.tw/tw/cp-302-195275-8418e-1.html",
+   "url_key": "https://www.cbc.gov.tw/tw/cp-302-195275-8418e-1.html",
+   "title": "115年12月364天期定期存單開標結果",
+   "institution": "中央銀行",
+   "country": "TW",
+   "topic": "cbc",
+   "source_id": "cbc_press",
+   "published": "2026-12-01T00:00:00+08:00",
+   "collected_at": "2026-12-08T13:12:31+08:00",
+   "extract": null,
+   "scores": {
+    "financing": 30,
+    "taiwan": 95,
+    "credibility": 100,
+    "education": 40,
+    "timeliness": 70
+   },
+   "score": 63.8,
+   "method": "rule",
+   "content_hash": "32be5dd7b016846a",
+   "tier": "green",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-12-01"
+   ],
+   "newsletter_candidate": false
+  },
+  {
+   "id": "08c9c274fe51",
+   "url": "https://www.fsc.gov.tw/ch/home.jsp?id=96&parentpath=0,2&mcustomize=news_view.jsp&dataserno=202612010002&dtable=News",
+   "url_key": "https://www.fsc.gov.tw/ch/home.jsp?dataserno=202612010002&dtable=News&id=96&mcustomize=news_view.jsp&parentpath=0%2C2",
+   "title": "金管會發布「金融知識普及工作第八期推動計畫」 擴大金融教育推動量能 深耕......",
+   "institution": "金融監督管理委員會",
+   "country": "TW",
+   "topic": "fsc",
+   "source_id": "fsc_news",
+   "published": "2026-12-01T00:00:00+08:00",
+   "collected_at": "2026-12-08T13:12:33+08:00",
+   "extract": null,
+   "scores": {
+    "financing": 30,
+    "taiwan": 95,
+    "credibility": 100,
+    "education": 40,
+    "timeliness": 70
+   },
+   "score": 63.8,
+   "method": "rule",
+   "content_hash": "54688bdcd5928407",
+   "tier": "green",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-12-01"
+   ],
+   "newsletter_candidate": false
+  },
+  {
+   "id": "888c997f6f5a",
+   "url": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261130~d2ee564cfe.en.html",
+   "url_key": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261130~d2ee564cfe.en.html",
+   "title": "Christine Lagarde: Hearing of the Committee on Economic and Monetary Affairs of the European Parliament",
+   "institution": "European Central Bank",
+   "country": "EU",
+   "topic": "global",
+   "source_id": "ecb_press",
+   "published": "2026-11-30T22:30:00+08:00",
+   "collected_at": "2026-12-08T13:12:34+08:00",
+   "extract": null,
+   "scores": {
+    "financing": 30,
+    "taiwan": 40,
+    "credibility": 100,
+    "education": 40,
+    "timeliness": 70
+   },
+   "score": 50.0,
+   "method": "rule",
+   "content_hash": "6a8c988090ec0bc9",
+   "tier": "green",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-11-30"
+   ],
+   "newsletter_candidate": false
+  }
+ ]
+}
