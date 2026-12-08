@@ -12,16 +12,22 @@
 - [x] P8 12 指標頁（10 項有真實資料）＋8 個試算工具
 - [x] P9 管理後台＋一次性設定中心
 - [x] P10 30 篇文章、151 名詞、SEO（meta、canonical、OG、Schema、sitemap、robots、RSS、Pagefind）
-- [x] P11 測試：公式 24、管線 28、Worker E2E 28、瀏覽器 492 項
+- [x] P11 測試：公式 24、管線 38、Worker 單元 14＋E2E 27、瀏覽器 494 項、整合 6 項
+- [x] P12 上線：main 合併、Workers Builds 自動部署、finance.simonhc.com、D1、自動建表、部署時自動補內部金鑰
+- [x] 上線修正：訂閱 500、表單「即將開放」、安全標頭、自動 commit 頻率
 
 ## 進行中
 - [ ] T1–T4 台灣指標端點（見 BLOCKERS）
-- [ ] 7 天排程測試（合併 main 後開始）
+- [ ] 確認 main 排程開始執行（BLOCKERS T8）與內部金鑰已產生（T9）
+- [ ] 7 天排程測試（從 main 排程第一次觸發起算）
 
 ## 待站長
 - [ ] BLOCKERS 第一節 1–8 項
 
 ## 下一步建議
+- [ ] 外部上線監控（例如每 3 小時檢查頁面、API、資料新鮮度的 GitHub 工作流程；需 Simon 同意新增）
+- [ ] 安全標頭補 Content-Security-Policy（先用 Report-Only 觀察）
+- [ ] Worker 偵測 EMAIL_ENC_KEY 被更換（存金鑰指紋，變更時警示）
 - [ ] Cloudflare Web Analytics → 後台熱門內容
 - [ ] Simon 審閱 30 篇文章並補實戰觀點
 - [ ] 文章 OG 圖片自動產生

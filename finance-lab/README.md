@@ -1,6 +1,6 @@
 # Simon 金融知識研究所｜Simon Financial Literacy Lab
 
-> 懂金融、懂融資、懂風險。　網址（規劃）：https://finance.simonhc.com
+> 懂金融、懂融資、懂風險。　網址：https://finance.simonhc.com（2026-12-08 上線）
 
 免費金融與融資教育網站，加上每天台灣時間 07:30 寄出的「Simon 金融早報」。內容只做教育，不推薦個股、不銷售金融商品、不做貸款媒合。
 
@@ -8,8 +8,9 @@
 - ✅ 網站 72 個頁面（規格的 29 個頁面全部完成）、30 篇核心文章、151 個名詞、8 個試算工具
 - ✅ 官方資料管線已在 GitHub Actions 實際運行：Fed／ECB RSS、央行與金管會新聞稿、FRED、央行貼放利率
 - ✅ 訂閱系統（雙重確認、一鍵退訂、偏好、個資刪除、Webhook、後台）本機端對端測試 27/27 通過
-- ⏳ 正式上線需要站長完成一次性設定（郵件服務、DNS、Cloudflare 部署、營運主體），見 BLOCKERS.md
-- ⏳ 7 天連續排程測試：合併到 main 後開始計算
+- ✅ 已上線：Cloudflare Workers Builds 自動部署 Worker，GitHub Actions 發布網站與執行資料管線
+- ⏳ 電子報：寄信服務與後台密碼待站長設定（訂閱表單目前顯示「即將開放」），見 BLOCKERS.md、EMAIL_SETUP.md
+- ⏳ 7 天連續排程測試：從 main 排程第一次觸發起算
 
 ## 資料夾
 | 路徑 | 內容 |
