@@ -1,0 +1,70 @@
+import unittest, json, sqlite3, pathlib, sys
+ROOT = pathlib.Path(__file__).resolve().parent.parent; sys.path.insert(0, str(ROOT))
+from pipeline import source_connector as SC, location_normalizer as LN, privacy_filter as PF, source_verifier as SV, run
+PUB = ROOT.parent / 'public' / 'risk-map' / 'data'
+class Notices(unittest.TestCase):
+    def row(self, t, pd): return SC.notice_to_row(dict(id=1, title=t, published=pd))
+    def test_month_day_and_count(self):
+        r, rv = self.row('【住宅火災】【7日29日02:58桃園市龜山區萬壽路一段住宅火災，已撲滅，1人死亡】', '2025-07-29')
+        self.assertEqual((r[1], r[2], r[3], r[4], r[6]), ('桃園市', '龜山區', '萬壽路一段', '0729', 1)); self.assertFalse(rv)
+    def test_age_not_counted(self):
+        r, _ = self.row('【住宅火災】【3日13:06高雄市楠梓區大學二十九路住宅火災，已撲滅，1女(80歲)明顯死亡】初(結)報', '2026-04-04'); self.assertEqual(r[6], 1)
+    def test_rescued_not_counted(self):
+        r, _ = self.row('【店面火災】【31日06:05臺中市太平區中興路店面火災，已撲滅，救出5人(2人急救無效宣告死亡，3人於加護病房治療中)】', '2025-08-01')
+        self.assertEqual((r[1], r[4], r[6]), ('台中市', '0731', 2))
+    def test_lane_removed(self):
+        r, _ = self.row('【住宅火災】【2日02:38基隆市仁愛區成功一路118巷住宅火災，已撲滅，1男明顯死亡未送醫】', '2025-01-02'); self.assertEqual(r[3], '成功一路')
+    def test_suicide_excluded(self):
+        self.assertIsNone(self.row('【火災-疑似自殺】【3日20:02臺南市北門區某處1民眾疑似自殺死亡】', '2026-12-04'))
+    def test_no_death_excluded(self):
+        self.assertIsNone(self.row('【住宅火災】【3日14:23臺北市大同區重慶北路三段205巷住宅火災，已撲滅，無傷亡】', '2026-12-04'))
+    def test_two_districts_flagged(self):
+        _, rv = self.row('【住宅火災】【6日15:54臺北市信義區大安區基隆路三段住宅火災，已撲滅，1女明顯死亡未送醫】', '2026-08-06'); self.assertTrue(rv)
+    def test_list_parser(self):
+        html = '<tr>\n<td><a href="https://www.nfa.gov.tw/cht/index.php?code=list&flag=detail&ids=22&article_id=22431" title="x">【住宅火災】【3日12:35雲林縣虎尾鎮中興路住宅火災，已撲滅，救出3男送醫皆宣告死亡】更新結報</a></td>\n<td>救災救護指揮中心</td>\n<td class="center" nowrap>115-12-04</td>\n</tr>'
+        n = SC.parse_notice_list(html); self.assertEqual(n[0]['id'], 22431); self.assertEqual(n[0]['published'], '2026-12-04')
+        self.assertEqual(SC.notice_to_row(n[0])[0][6], 3)
+class Normalize(unittest.TestCase):
+    def test_road(self):
+        self.assertEqual(LN.road('美港村美港路1巷'), '美港村美港路'); self.assertEqual(LN.road('民生路50號2樓'), '民生路')
+        self.assertEqual(LN.road('清白巷'), '清白巷'); self.assertEqual(LN.road('－'), '')
+    def test_fire_csv(self):
+        txt = '縣市,鄉_鎮_市_區,街_路段,火災案件編號,報案時間,到達時間,起火原因,死亡人數,受傷人數\n臺中市,西區,華美西街1段,E24A01A1,113-01-01 00:01,113-01-01 00:05,電氣因素,1,0\n高雄市,彌陀區,仁愛街,B24A06G1,113-01-06 06:44,x,自殺,1,0\n臺北市,萬華區,桂林路,A22A01A1,111-01-01 00:11,x,菸蒂,0,0\n'
+        self.assertEqual(SC.parse_fire_csv(txt), [[2024, '台中市', '西區', '華美西街1段', '0101', '電氣因素', 1, 'E24A01A1']])
+class Governance(unittest.TestCase):
+    def test_privacy(self):
+        e = dict(event_id='x', public_location_label='某市某路12號3樓', public_summary='', caveat='', verification_level='A', location_precision='road', publication_status='published')
+        self.assertTrue(PF.check_event(e))
+    def test_same_outlet_not_independent(self):
+        s = [dict(publisher='聯合新聞網', kind='news'), dict(publisher='聯合報', kind='news')]; self.assertEqual(SV.independent_count(s), 1)
+        s.append(dict(publisher='中央社（經中時轉載）', kind='news')); self.assertEqual(SV.independent_count(s), 2)
+class PublishedData(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls): cls.report = run.build()
+    def test_counts_reconcile(self):
+        idx = json.loads((PUB / 'index.json').read_text())['rows']; agg = json.loads((PUB / 'aggregates.json').read_text())
+        shards = sum(len(json.loads(p.read_text())) for p in (PUB / 'events').glob('*.json'))
+        self.assertEqual(len(idx), agg['totals']['events']); self.assertEqual(shards, len(idx))
+        self.assertEqual(sum(c['total'] for c in agg['by_city']), len(idx))
+        self.assertEqual(len({r[0] for r in idx}), len(idx), '事件編號重複')
+        self.assertEqual(len(self.report['merged_pairs']), agg['totals']['merged'])
+    def test_no_forbidden_and_no_review(self):
+        for p in (PUB / 'events').glob('*.json'):
+            for e in json.loads(p.read_text()):
+                self.assertEqual(PF.check_event(e), [], e['event_id'])
+                self.assertNotEqual(e['verification_level'], 'D')
+    def test_368_index(self):
+        a = json.loads((PUB / 'areas.json').read_text()); self.assertEqual((len(a['counties']), len(a['towns'])), (22, 368))
+    def test_db_constraints(self):
+        db = sqlite3.connect(':memory:'); db.executescript((ROOT / 'migrations/0001_riskmap_init.sql').read_text())
+        a = json.loads((PUB / 'areas.json').read_text())
+        for c in a['counties']: db.execute('insert into administrative_areas values (?,?,?,?,?,?)', (c['code'], 'city', c['name'], c['en'], None, c['slug']))
+        for t in a['towns']: db.execute('insert into administrative_areas values (?,?,?,?,?,?)', (t['code'], 'district', t['name'], t['en'], t['city_code'], None))
+        n = 0
+        for p in (PUB / 'events').glob('*.json'):
+            for e in json.loads(p.read_text()):
+                db.execute('insert into events values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)', (e['event_id'], e['event_type'], e['event_date'], e['date_precision'], e['year'], e['city_code'], e['district_code'], e['public_location_label'], e['location_precision'], e['building_use'], e['space_type'], e['residential_relevance'], e['verification_level'], e['source_type'], e['cause'], e['deaths'], e['public_summary'], e['caveat'], e['legal_status'], e['publication_status'], e['created_at'], e['updated_at'], e['last_verified_at']))
+                for s in e['sources']: db.execute('insert into event_sources (event_id,publisher,title,url,published_date,kind) values (?,?,?,?,?,?)', (e['event_id'], s['publisher'], s['title'], s['url'], s['date'], s['kind']))
+                n += 1
+        self.assertEqual(db.execute('select count(*) from events').fetchone()[0], n)
+if __name__ == '__main__': unittest.main(verbosity=1)

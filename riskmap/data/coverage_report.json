@@ -1,0 +1,156 @@
+{
+ "generated_at": "2026-12-09T00:48:00+08:00",
+ "data_as_of": "2026-12-04",
+ "version": "dc0e21b0c9bf",
+ "inputs": {
+  "official_rows": 1126,
+  "news_items": 37
+ },
+ "merged_pairs": [
+  [
+   "nfa-D24E26W1",
+   "hc-2024-05-cdl-fire"
+  ],
+  [
+   "nfa-D18D08H1",
+   "hc-2018-04-house-fire"
+  ],
+  [
+   "nfan-11841",
+   "new-2013-05-tianfu-co"
+  ],
+  [
+   "nfa-D22F15W1",
+   "n-2022-06-tire-shop-arson"
+  ],
+  [
+   "nfa-D14L19E1",
+   "n-2014-12-guanghua2-fire"
+  ],
+  [
+   "nfa-D19J14W1",
+   "n-2019-10-nanya-fire"
+  ],
+  [
+   "nfa-D14I04C2",
+   "n-2014-09-xida-fire"
+  ]
+ ],
+ "verification_changes": {},
+ "published": 1156,
+ "review_queue": 0,
+ "review_reasons": [],
+ "counties_processed": [
+  "南投縣",
+  "台中市",
+  "台北市",
+  "台南市",
+  "台東縣",
+  "嘉義市",
+  "嘉義縣",
+  "基隆市",
+  "宜蘭縣",
+  "屏東縣",
+  "彰化縣",
+  "新北市",
+  "新竹市",
+  "新竹縣",
+  "桃園市",
+  "澎湖縣",
+  "花蓮縣",
+  "苗栗縣",
+  "金門縣",
+  "雲林縣",
+  "高雄市"
+ ],
+ "years": [
+  2010,
+  2011,
+  2013,
+  2014,
+  2015,
+  2016,
+  2017,
+  2018,
+  2019,
+  2020,
+  2021,
+  2022,
+  2023,
+  2024,
+  2025,
+  2026
+ ],
+ "sources": [
+  {
+   "id": "nfa_fire_opendata",
+   "status": "已匯入",
+   "last_success": "2026-12-04"
+  },
+  {
+   "id": "nfa_notices",
+   "status": "已匯入（2018-01～2026-12-03）",
+   "last_success": "2026-12-04"
+  },
+  {
+   "id": "news_verified",
+   "status": "新竹市較完整，其他縣市逐步補充",
+   "last_success": "2026-12-04"
+  },
+  {
+   "id": "judicial_opendata",
+   "status": "尚未啟用（BLOCKERS）",
+   "last_success": null
+  },
+  {
+   "id": "judgment_search",
+   "status": "尚未啟用",
+   "last_success": null
+  },
+  {
+   "id": "judicial_auction",
+   "status": "尚未啟用",
+   "last_success": null
+  },
+  {
+   "id": "moi_pip",
+   "status": "未串接（與事故資料無直接關聯）",
+   "last_success": null
+  },
+  {
+   "id": "unluckyhouse",
+   "status": "僅線索",
+   "last_success": null
+  }
+ ],
+ "judicial": {
+  "source": "judicial",
+  "enabled": false,
+  "reason": "待確認司法院資料開放平台授權條款、API 帳號與可再發布範圍；裁判書中的地址已遮蔽，不能用來還原私人位置"
+ },
+ "unfinished": [
+  "1990–2012 年：沒有可合法批次取得的官方事故資料，新聞逐案回溯中",
+  "2025–2026：等待消防署開放資料年度更新",
+  "非火災命案：全國無路段層級公開資料，只能逐案查證",
+  "司法資料：待授權確認"
+ ],
+ "totals": {
+  "events": 1156,
+  "verified": 1139,
+  "A": 1126,
+  "B": 13,
+  "C": 17,
+  "official": 1126,
+  "news": 37,
+  "judicial": 0,
+  "deaths_official": 1607,
+  "counties_with_events": 21,
+  "counties": 22,
+  "districts_with_events": 296,
+  "districts": 368,
+  "located_road": 888,
+  "new_this_month": 1156,
+  "month": "2026-12",
+  "merged": 7
+ }
+}

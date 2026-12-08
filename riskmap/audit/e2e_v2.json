@@ -1,0 +1,220 @@
+{
+ "when": "2026-12-08T16:53:52.525Z",
+ "results": [
+  {
+   "name": "資料：index 筆數 = aggregates.totals.events",
+   "pass": true,
+   "detail": "1156 / 1156"
+  },
+  {
+   "name": "資料：22 縣市、368 鄉鎮市區",
+   "pass": true,
+   "detail": "22/368"
+  },
+  {
+   "name": "資料：沒有 D 級或未審核事件",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "資料：C 級只到縣市（無路段、無鄉鎮）",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "隱私：公開文字無門牌／樓層／巷弄號",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "資料：縣市分檔筆數合計 = 總數",
+   "pass": true,
+   "detail": "1156"
+  },
+  {
+   "name": "隱私：分檔沒有禁止欄位（姓名、門牌、樓層、座標、電話）",
+   "pass": true,
+   "detail": "0 檔"
+  },
+  {
+   "name": "事件庫：預設顯示全部",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "事件庫：縣市 taipei",
+   "pass": true,
+   "detail": "畫面 94／資料 94"
+  },
+  {
+   "name": "網址同步：city=taipei",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "事件庫：縣市 kinmen",
+   "pass": true,
+   "detail": "畫面 5／資料 5"
+  },
+  {
+   "name": "網址同步：city=kinmen",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "事件庫：縣市 penghu",
+   "pass": true,
+   "detail": "畫面 4／資料 4"
+  },
+  {
+   "name": "網址同步：city=penghu",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "事件庫：縣市 lienchiang",
+   "pass": true,
+   "detail": "畫面 0／資料 0"
+  },
+  {
+   "name": "網址同步：city=lienchiang",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "事件庫：縣市 hsinchu-city",
+   "pass": true,
+   "detail": "畫面 23／資料 23"
+  },
+  {
+   "name": "網址同步：city=hsinchu-city",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "事件庫：台北市鄉鎮市區選單 12 區",
+   "pass": true,
+   "detail": "12"
+  },
+  {
+   "name": "事件庫：鄉鎮市區篩選",
+   "pass": true,
+   "detail": "10"
+  },
+  {
+   "name": "事件庫：路名搜尋「基隆路」",
+   "pass": true,
+   "detail": "畫面 2／資料 2"
+  },
+  {
+   "name": "事件庫：類型＋等級組合",
+   "pass": true,
+   "detail": "11"
+  },
+  {
+   "name": "事件庫：年份區間 2020–2022",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "事件庫：無結果時顯示「不代表從未發生」",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "事件庫：每頁 30 筆",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "事件庫：無 JS 錯誤",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "分享網址還原篩選",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "地圖：WebGL canvas 出現",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "地圖：列表總數",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "地圖：離島跳轉 ph",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "地圖：離島跳轉 km",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "地圖：離島跳轉 lj",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "地圖：切換鄉鎮圖層並寫入網址",
+   "pass": true,
+   "detail": "http://localhost:8766/risk-map/map/?layer=district"
+  },
+  {
+   "name": "地圖：無 JS 錯誤",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "地圖：網址 city 參數還原",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "縣市頁：22 頁 KPI 皆與資料一致",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "統計：368 鄉鎮市區表",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "統計：圖表全部繪製",
+   "pass": true,
+   "detail": "12 張 SVG"
+  },
+  {
+   "name": "統計：CSV 下載（聚合資料）",
+   "pass": true,
+   "detail": "riskmap-county-dc0e21b0c9bf.csv"
+  },
+  {
+   "name": "統計：無 JS 錯誤",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "響應式：5 種寬度 × 7 頁無水平捲動",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "V1 舊 #f- 連結轉到新事件頁",
+   "pass": true,
+   "detail": "http://localhost:8766/risk-map/events/?id=nfa-D18D08H1"
+  },
+  {
+   "name": "深色模式切換",
+   "pass": true,
+   "detail": ""
+  }
+ ]
+}

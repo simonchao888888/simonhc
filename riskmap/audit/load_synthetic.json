@@ -1,0 +1,114 @@
+{
+ "when": "2026-12-08T16:46:06.282Z",
+ "note": "合成資料僅在測試瀏覽器內攔截替換，未寫入或發布；payload 為未壓縮大小",
+ "out": [
+  {
+   "rows": 1156,
+   "case": "events-desktop",
+   "readyMs": 325,
+   "filterMs": 69,
+   "heapMB": 4,
+   "payloadKB": 276,
+   "errors": 0
+  },
+  {
+   "rows": 1156,
+   "case": "events-mobile4x",
+   "readyMs": 750,
+   "filterMs": 178,
+   "heapMB": 5,
+   "payloadKB": 276,
+   "errors": 0
+  },
+  {
+   "rows": 1156,
+   "case": "map-desktop",
+   "readyMs": 212,
+   "filterMs": null,
+   "heapMB": 8,
+   "payloadKB": 276,
+   "errors": 0
+  },
+  {
+   "rows": 10000,
+   "case": "events-desktop",
+   "readyMs": 365,
+   "filterMs": 67,
+   "heapMB": 15,
+   "payloadKB": 2345,
+   "errors": 0
+  },
+  {
+   "rows": 10000,
+   "case": "events-mobile4x",
+   "readyMs": 901,
+   "filterMs": 181,
+   "heapMB": 16,
+   "payloadKB": 2345,
+   "errors": 0
+  },
+  {
+   "rows": 10000,
+   "case": "map-desktop",
+   "readyMs": 484,
+   "filterMs": null,
+   "heapMB": 19,
+   "payloadKB": 2345,
+   "errors": 0
+  },
+  {
+   "rows": 50000,
+   "case": "events-desktop",
+   "readyMs": 859,
+   "filterMs": 90,
+   "heapMB": 40,
+   "payloadKB": 11772,
+   "errors": 0
+  },
+  {
+   "rows": 50000,
+   "case": "events-mobile4x",
+   "readyMs": 1597,
+   "filterMs": 109,
+   "heapMB": 40,
+   "payloadKB": 11772,
+   "errors": 0
+  },
+  {
+   "rows": 50000,
+   "case": "map-desktop",
+   "readyMs": 925,
+   "filterMs": null,
+   "heapMB": 44,
+   "payloadKB": 11772,
+   "errors": 0
+  },
+  {
+   "rows": 100000,
+   "case": "events-desktop",
+   "readyMs": 1408,
+   "filterMs": 75,
+   "heapMB": 98,
+   "payloadKB": 23557,
+   "errors": 0
+  },
+  {
+   "rows": 100000,
+   "case": "events-mobile4x",
+   "readyMs": 3111,
+   "filterMs": 291,
+   "heapMB": 80,
+   "payloadKB": 23557,
+   "errors": 0
+  },
+  {
+   "rows": 100000,
+   "case": "map-desktop",
+   "readyMs": 1679,
+   "filterMs": null,
+   "heapMB": 103,
+   "payloadKB": 23557,
+   "errors": 0
+  }
+ ]
+}
