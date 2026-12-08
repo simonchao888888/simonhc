@@ -6,7 +6,7 @@
 import os, re, shutil, sys
 
 src, dst = sys.argv[1], sys.argv[2]
-SKIP = ("pagefind/", "newsletter/data/", "newsletter/rss.xml", "robots.txt", "sitemap", "status.json", "js/admin.js")
+SKIP = ("pagefind/", "search/", "newsletter/data/", "newsletter/rss.xml", "robots.txt", "sitemap", "status.json", "js/admin.js")
 shutil.rmtree(dst, ignore_errors=True)
 BANNER = ('<div role="note" style="background:#B89B62;color:#10243A;font:600 14px/1.5 system-ui,sans-serif;padding:8px 16px;text-align:center">'
           '預覽版：內容、數據與試算工具都可操作；訂閱、退訂與管理後台需正式部署（finance.simonhc.com）後啟用。</div>')
