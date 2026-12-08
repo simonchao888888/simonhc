@@ -24,3 +24,5 @@
 | T7 | 台灣央行 2026 年 12 月與 2027 年理監事會日期 | 官方尚未查到公告 | 公告後加入 calendar.json |
 | T8 | GitHub 排程不準時 | 合併後 40 分鐘仍未見排程觸發；同 repo 主站「Update news」設定每 6 小時，實際常晚 1–2 小時、一天只跑 2 次。手動執行（workflow_dispatch）則幾秒內開始。網站資料晚一點更新可接受，但 06:30 產生電子報、07:30 寄送不能依賴 GitHub 排程 | 開放寄信前：由 Worker 的 Cloudflare Cron 準時呼叫 GitHub「手動執行」API 觸發管線（需 Simon 建立只限 simonhc、Actions 寫入權限的 GitHub 細粒度 Token，存成 Worker secret），GitHub 排程保留為備援 |
 | T9 | 內部金鑰自動產生的結果 | PR #3 部署已帶入檢查，但上線驗證時瀏覽器連線中斷，尚未看到結果 | 看 Cloudflare 建置紀錄 `[ensure-secrets]` 行或 `/api/health` 的 `features.report` |
+| T10 | 官方事件照片（圖庫 tier 1） | Fed、央行、ECB 官網照片的授權條款各不相同，未逐一確認前不收錄；目前新聞配圖用 Wikimedia Commons 上已標明公有領域或 CC 授權的機構建築照片 | 逐一確認官網使用條款後，加進 catalog.json 並標 tier 1 |
+| T11 | 部分示意照片解析度只有約 1000px | Openverse 收錄的 rawpixel、StockSnap 圖片只提供約 1000px 版本（原尺寸需登入下載，不繞過），已補原生寬度並只用在小版位 | 有 Pexels 金鑰後可改用 Pexels 高解析度同類照片 |

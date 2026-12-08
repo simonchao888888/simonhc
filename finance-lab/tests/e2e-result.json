@@ -1,6 +1,6 @@
 {
- "at": "2026-12-08T09:39:05.985Z",
- "total": 494,
+ "at": "2026-12-08T15:50:27.002Z",
+ "total": 648,
  "failed": 0,
  "results": [
   {
@@ -1190,6 +1190,286 @@
   },
   {
    "name": "desktop /search/ canonical",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /topics/ 200",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "desktop /topics/ 無 JS 錯誤",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /topics/ 圖片皆有 alt",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /topics/ 單一 h1",
+   "ok": true,
+   "info": "1"
+  },
+  {
+   "name": "desktop /topics/ 表單欄位皆有標籤",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "name": "desktop /topics/ 無水平捲動",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /topics/ canonical",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /topics/realestate/ 200",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "desktop /topics/realestate/ 無 JS 錯誤",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /topics/realestate/ 圖片皆有 alt",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /topics/realestate/ 單一 h1",
+   "ok": true,
+   "info": "1"
+  },
+  {
+   "name": "desktop /topics/realestate/ 表單欄位皆有標籤",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "name": "desktop /topics/realestate/ 無水平捲動",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /topics/realestate/ canonical",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /topics/bonds/ 200",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "desktop /topics/bonds/ 無 JS 錯誤",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /topics/bonds/ 圖片皆有 alt",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /topics/bonds/ 單一 h1",
+   "ok": true,
+   "info": "1"
+  },
+  {
+   "name": "desktop /topics/bonds/ 表單欄位皆有標籤",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "name": "desktop /topics/bonds/ 無水平捲動",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /topics/bonds/ canonical",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /topics/stocks/ 200",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "desktop /topics/stocks/ 無 JS 錯誤",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /topics/stocks/ 圖片皆有 alt",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /topics/stocks/ 單一 h1",
+   "ok": true,
+   "info": "1"
+  },
+  {
+   "name": "desktop /topics/stocks/ 表單欄位皆有標籤",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "name": "desktop /topics/stocks/ 無水平捲動",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /topics/stocks/ canonical",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /topics/policy/ 200",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "desktop /topics/policy/ 無 JS 錯誤",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /topics/policy/ 圖片皆有 alt",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /topics/policy/ 單一 h1",
+   "ok": true,
+   "info": "1"
+  },
+  {
+   "name": "desktop /topics/policy/ 表單欄位皆有標籤",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "name": "desktop /topics/policy/ 無水平捲動",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /topics/policy/ canonical",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /credits/ 200",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "desktop /credits/ 無 JS 錯誤",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /credits/ 圖片皆有 alt",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /credits/ 單一 h1",
+   "ok": true,
+   "info": "1"
+  },
+  {
+   "name": "desktop /credits/ 表單欄位皆有標籤",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "name": "desktop /credits/ 無水平捲動",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /credits/ canonical",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /admin/media/ 200",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "desktop /admin/media/ 無 JS 錯誤",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /admin/media/ 圖片皆有 alt",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /admin/media/ 單一 h1",
+   "ok": true,
+   "info": "1"
+  },
+  {
+   "name": "desktop /admin/media/ 表單欄位皆有標籤",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "name": "desktop /admin/media/ 無水平捲動",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /admin/media/ canonical",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /newsletter/2026-12-08/ 200",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "desktop /newsletter/2026-12-08/ 無 JS 錯誤",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /newsletter/2026-12-08/ 圖片皆有 alt",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /newsletter/2026-12-08/ 單一 h1",
+   "ok": true,
+   "info": "1"
+  },
+  {
+   "name": "desktop /newsletter/2026-12-08/ 表單欄位皆有標籤",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "name": "desktop /newsletter/2026-12-08/ 無水平捲動",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /newsletter/2026-12-08/ canonical",
    "ok": true,
    "info": ""
   },
@@ -2419,6 +2699,286 @@
    "info": ""
   },
   {
+   "name": "mobile /topics/ 200",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "mobile /topics/ 無 JS 錯誤",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /topics/ 圖片皆有 alt",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /topics/ 單一 h1",
+   "ok": true,
+   "info": "1"
+  },
+  {
+   "name": "mobile /topics/ 表單欄位皆有標籤",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "name": "mobile /topics/ 無水平捲動",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /topics/ canonical",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /topics/realestate/ 200",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "mobile /topics/realestate/ 無 JS 錯誤",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /topics/realestate/ 圖片皆有 alt",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /topics/realestate/ 單一 h1",
+   "ok": true,
+   "info": "1"
+  },
+  {
+   "name": "mobile /topics/realestate/ 表單欄位皆有標籤",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "name": "mobile /topics/realestate/ 無水平捲動",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /topics/realestate/ canonical",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /topics/bonds/ 200",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "mobile /topics/bonds/ 無 JS 錯誤",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /topics/bonds/ 圖片皆有 alt",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /topics/bonds/ 單一 h1",
+   "ok": true,
+   "info": "1"
+  },
+  {
+   "name": "mobile /topics/bonds/ 表單欄位皆有標籤",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "name": "mobile /topics/bonds/ 無水平捲動",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /topics/bonds/ canonical",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /topics/stocks/ 200",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "mobile /topics/stocks/ 無 JS 錯誤",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /topics/stocks/ 圖片皆有 alt",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /topics/stocks/ 單一 h1",
+   "ok": true,
+   "info": "1"
+  },
+  {
+   "name": "mobile /topics/stocks/ 表單欄位皆有標籤",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "name": "mobile /topics/stocks/ 無水平捲動",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /topics/stocks/ canonical",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /topics/policy/ 200",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "mobile /topics/policy/ 無 JS 錯誤",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /topics/policy/ 圖片皆有 alt",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /topics/policy/ 單一 h1",
+   "ok": true,
+   "info": "1"
+  },
+  {
+   "name": "mobile /topics/policy/ 表單欄位皆有標籤",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "name": "mobile /topics/policy/ 無水平捲動",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /topics/policy/ canonical",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /credits/ 200",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "mobile /credits/ 無 JS 錯誤",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /credits/ 圖片皆有 alt",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /credits/ 單一 h1",
+   "ok": true,
+   "info": "1"
+  },
+  {
+   "name": "mobile /credits/ 表單欄位皆有標籤",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "name": "mobile /credits/ 無水平捲動",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /credits/ canonical",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /admin/media/ 200",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "mobile /admin/media/ 無 JS 錯誤",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /admin/media/ 圖片皆有 alt",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /admin/media/ 單一 h1",
+   "ok": true,
+   "info": "1"
+  },
+  {
+   "name": "mobile /admin/media/ 表單欄位皆有標籤",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "name": "mobile /admin/media/ 無水平捲動",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /admin/media/ canonical",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /newsletter/2026-12-08/ 200",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "mobile /newsletter/2026-12-08/ 無 JS 錯誤",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /newsletter/2026-12-08/ 圖片皆有 alt",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /newsletter/2026-12-08/ 單一 h1",
+   "ok": true,
+   "info": "1"
+  },
+  {
+   "name": "mobile /newsletter/2026-12-08/ 表單欄位皆有標籤",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "name": "mobile /newsletter/2026-12-08/ 無水平捲動",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /newsletter/2026-12-08/ canonical",
+   "ok": true,
+   "info": ""
+  },
+  {
    "name": "mobile 房貸試算器即時更新",
    "ok": true,
    "info": "39,512 元 ／ 第 1 期月付 → 42,160 元 ／ 第 1 期月付"
@@ -2469,7 +3029,217 @@
    "info": "免費訂閱"
   },
   {
-   "name": "內部連結（69 個）全部有效",
+   "name": "desktop 首頁有圖片且完全不重複",
+   "ok": true,
+   "info": "21 張、重複 0"
+  },
+  {
+   "name": "desktop / 圖片皆標寬高（不位移）",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "name": "desktop / 照片皆列於圖片來源與授權頁",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop 首頁主視覺優先載入",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop 首頁搜尋與訂閱都在第一屏",
+   "ok": true,
+   "info": "搜尋 476、訂閱 688、視窗 900"
+  },
+  {
+   "name": "desktop /topics/realestate/ 有圖片；長清單用完圖庫才循環（重複間隔 ≥ 5 張）",
+   "ok": true,
+   "info": "8 張、重複 0、最近間隔 Infinity"
+  },
+  {
+   "name": "desktop /topics/realestate/ 圖片皆標寬高（不位移）",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "name": "desktop /topics/realestate/ 照片皆列於圖片來源與授權頁",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /articles/mortgage-basics/ 有圖片；長清單用完圖庫才循環（重複間隔 ≥ 5 張）",
+   "ok": true,
+   "info": "1 張、重複 0、最近間隔 Infinity"
+  },
+  {
+   "name": "desktop /articles/mortgage-basics/ 圖片皆標寬高（不位移）",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "name": "desktop /articles/mortgage-basics/ 照片皆列於圖片來源與授權頁",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "desktop /daily/ 有圖片；長清單用完圖庫才循環（重複間隔 ≥ 5 張）",
+   "ok": true,
+   "info": "51 張、重複 18、最近間隔 5"
+  },
+  {
+   "name": "desktop /daily/ 圖片皆標寬高（不位移）",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "name": "desktop /daily/ 照片皆列於圖片來源與授權頁",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "tablet 首頁有圖片且完全不重複",
+   "ok": true,
+   "info": "21 張、重複 0"
+  },
+  {
+   "name": "tablet / 圖片皆標寬高（不位移）",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "name": "tablet / 照片皆列於圖片來源與授權頁",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "tablet 首頁主視覺優先載入",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "tablet 首頁搜尋與訂閱都在第一屏",
+   "ok": true,
+   "info": "搜尋 405、訂閱 655、視窗 1112"
+  },
+  {
+   "name": "tablet /topics/realestate/ 有圖片；長清單用完圖庫才循環（重複間隔 ≥ 5 張）",
+   "ok": true,
+   "info": "8 張、重複 0、最近間隔 Infinity"
+  },
+  {
+   "name": "tablet /topics/realestate/ 圖片皆標寬高（不位移）",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "name": "tablet /topics/realestate/ 照片皆列於圖片來源與授權頁",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "tablet /articles/mortgage-basics/ 有圖片；長清單用完圖庫才循環（重複間隔 ≥ 5 張）",
+   "ok": true,
+   "info": "1 張、重複 0、最近間隔 Infinity"
+  },
+  {
+   "name": "tablet /articles/mortgage-basics/ 圖片皆標寬高（不位移）",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "name": "tablet /articles/mortgage-basics/ 照片皆列於圖片來源與授權頁",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "tablet /daily/ 有圖片；長清單用完圖庫才循環（重複間隔 ≥ 5 張）",
+   "ok": true,
+   "info": "51 張、重複 18、最近間隔 5"
+  },
+  {
+   "name": "tablet /daily/ 圖片皆標寬高（不位移）",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "name": "tablet /daily/ 照片皆列於圖片來源與授權頁",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile 首頁有圖片且完全不重複",
+   "ok": true,
+   "info": "21 張、重複 0"
+  },
+  {
+   "name": "mobile / 圖片皆標寬高（不位移）",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "name": "mobile / 照片皆列於圖片來源與授權頁",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile 首頁主視覺優先載入",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile 首頁搜尋與訂閱都在第一屏",
+   "ok": true,
+   "info": "搜尋 356、訂閱 571、視窗 844"
+  },
+  {
+   "name": "mobile /topics/realestate/ 有圖片；長清單用完圖庫才循環（重複間隔 ≥ 5 張）",
+   "ok": true,
+   "info": "8 張、重複 0、最近間隔 Infinity"
+  },
+  {
+   "name": "mobile /topics/realestate/ 圖片皆標寬高（不位移）",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "name": "mobile /topics/realestate/ 照片皆列於圖片來源與授權頁",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /articles/mortgage-basics/ 有圖片；長清單用完圖庫才循環（重複間隔 ≥ 5 張）",
+   "ok": true,
+   "info": "1 張、重複 0、最近間隔 Infinity"
+  },
+  {
+   "name": "mobile /articles/mortgage-basics/ 圖片皆標寬高（不位移）",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "name": "mobile /articles/mortgage-basics/ 照片皆列於圖片來源與授權頁",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "mobile /daily/ 有圖片；長清單用完圖庫才循環（重複間隔 ≥ 5 張）",
+   "ok": true,
+   "info": "51 張、重複 18、最近間隔 5"
+  },
+  {
+   "name": "mobile /daily/ 圖片皆標寬高（不位移）",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "name": "mobile /daily/ 照片皆列於圖片來源與授權頁",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "內部連結（80 個）全部有效",
    "ok": true,
    "info": ""
   }

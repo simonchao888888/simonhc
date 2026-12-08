@@ -1,0 +1,905 @@
+{
+ "updated_at": "2026-12-08T23:49:20+08:00",
+ "events": {
+  "7547f1ebafbf": {
+   "theme": "policy",
+   "institution": "ecb",
+   "country": "EU",
+   "confidence": 1.0,
+   "method": "rules",
+   "candidates": [
+    "po-ecb-tower",
+    "po-ecb-construction",
+    "po-ecb-dawn",
+    "po-frankfurt-panorama",
+    "po-frankfurt",
+    "brand-policy"
+   ]
+  },
+  "5e76729b8b2c": {
+   "theme": "banking",
+   "institution": "fsc",
+   "country": "TW",
+   "confidence": 1.0,
+   "method": "rules",
+   "candidates": [
+    "bk-houston-national",
+    "bk-safe-boxes",
+    "bk-vault-door",
+    "bk-hall-1929",
+    "bk-bronze-clock",
+    "bk-calculator-bills"
+   ]
+  },
+  "7441bd175b32": {
+   "theme": "banking",
+   "institution": "cbc",
+   "country": "TW",
+   "confidence": 0.8,
+   "method": "rules",
+   "candidates": [
+    "bk-bronze-clock",
+    "bk-calculator-bills",
+    "bk-safe-boxes",
+    "bk-vault-door",
+    "bk-column-capitals",
+    "bk-houston-national"
+   ]
+  },
+  "55ad9ec93e2c": {
+   "theme": "tech",
+   "institution": "fsc",
+   "country": "TW",
+   "confidence": 0.57,
+   "method": "rules",
+   "candidates": [
+    "tc-server-leds",
+    "tc-server-aisle",
+    "tc-server-blue",
+    "tc-network-cables",
+    "tc-hsinchu-park",
+    "tc-hsinchu-park-road"
+   ]
+  },
+  "71f93db73c4d": {
+   "theme": "stocks",
+   "institution": "fsc",
+   "country": "TW",
+   "confidence": 0.57,
+   "method": "rules",
+   "candidates": [
+    "st-twse-display",
+    "st-wall-street",
+    "st-nyse-facade",
+    "st-laptop-trading",
+    "st-chart-screens",
+    "st-red-line"
+   ]
+  },
+  "f2cef3cdd1ef": {
+   "theme": "policy",
+   "institution": "fed",
+   "country": "US",
+   "confidence": 1.0,
+   "method": "rules",
+   "candidates": [
+    "po-fed-atrium",
+    "po-fed-1937",
+    "po-fed-boardroom",
+    "po-fed-front",
+    "po-fed-autumn",
+    "po-frankfurt"
+   ]
+  },
+  "0483f1ea5f67": {
+   "theme": "policy",
+   "institution": "ecb",
+   "country": "EU",
+   "confidence": 1.0,
+   "method": "rules",
+   "candidates": [
+    "po-ecb-tower",
+    "po-ecb-dawn",
+    "po-ecb-construction",
+    "po-frankfurt",
+    "po-frankfurt-panorama",
+    "brand-policy"
+   ]
+  },
+  "bdb25a560cde": {
+   "theme": "bonds",
+   "institution": "cbc",
+   "country": "TW",
+   "confidence": 0.57,
+   "method": "rules",
+   "candidates": [
+    "bd-gold-loan-coupons",
+    "bd-treasury-front",
+    "bd-us-savings-e",
+    "bd-chargeurs-1000f",
+    "bd-swiss-transport",
+    "bd-treasury-garden"
+   ]
+  },
+  "792166ebb4f7": {
+   "theme": "stocks",
+   "institution": "fsc",
+   "country": "TW",
+   "confidence": 0.8,
+   "method": "rules",
+   "candidates": [
+    "st-twse-display",
+    "st-wall-street",
+    "st-laptop-trading",
+    "st-nyse-facade",
+    "st-chart-closeup",
+    "st-chart-screens"
+   ]
+  },
+  "8b8076f20ed9": {
+   "theme": "policy",
+   "institution": "ecb",
+   "country": "EU",
+   "confidence": 1.0,
+   "method": "rules",
+   "candidates": [
+    "po-ecb-dawn",
+    "po-ecb-tower",
+    "po-ecb-construction",
+    "po-frankfurt-panorama",
+    "po-frankfurt",
+    "brand-policy"
+   ]
+  },
+  "f9fae77e678e": {
+   "theme": "policy",
+   "institution": "cbc",
+   "country": "TW",
+   "confidence": 1.0,
+   "method": "rules",
+   "candidates": [
+    "po-cbc-buildings",
+    "po-cbc-tower",
+    "po-cbc-pair",
+    "po-cbc-trees",
+    "po-cbc-front",
+    "po-frankfurt"
+   ]
+  },
+  "8cbb50bae1cb": {
+   "theme": "stocks",
+   "institution": "fsc",
+   "country": "TW",
+   "confidence": 0.57,
+   "method": "rules",
+   "candidates": [
+    "st-twse-display",
+    "st-laptop-trading",
+    "st-chart-screens",
+    "st-red-line",
+    "st-wall-street",
+    "st-nyse-facade"
+   ]
+  },
+  "01a5c416ba70": {
+   "theme": "policy",
+   "institution": "ecb",
+   "country": "EU",
+   "confidence": 1.0,
+   "method": "rules",
+   "candidates": [
+    "po-ecb-tower",
+    "po-ecb-construction",
+    "po-ecb-dawn",
+    "po-frankfurt",
+    "po-frankfurt-panorama",
+    "brand-policy"
+   ]
+  },
+  "5070fbb0b4ec": {
+   "theme": "bonds",
+   "institution": "ecb",
+   "country": "EU",
+   "confidence": 0.57,
+   "method": "rules",
+   "candidates": [
+    "bd-treasury-garden",
+    "bd-chargeurs-1000f",
+    "bd-us-savings-e",
+    "bd-treasury-aerial",
+    "bd-swiss-transport",
+    "bd-treasury-front"
+   ]
+  },
+  "ce3422f114bc": {
+   "theme": "policy",
+   "institution": "ecb",
+   "country": "EU",
+   "confidence": 0.64,
+   "method": "rules",
+   "candidates": [
+    "po-ecb-tower",
+    "po-ecb-construction",
+    "po-ecb-dawn",
+    "po-frankfurt-panorama",
+    "po-frankfurt",
+    "brand-policy"
+   ]
+  },
+  "6b888ae63706": {
+   "theme": "policy",
+   "institution": "ecb",
+   "country": "EU",
+   "confidence": 1.0,
+   "method": "rules",
+   "candidates": [
+    "po-ecb-dawn",
+    "po-ecb-construction",
+    "po-ecb-tower",
+    "po-frankfurt-panorama",
+    "po-frankfurt",
+    "brand-policy"
+   ]
+  },
+  "ced38aab4798": {
+   "theme": "banking",
+   "institution": "ecb",
+   "country": "EU",
+   "confidence": 0.57,
+   "method": "rules",
+   "candidates": [
+    "bk-hydepark-lobby",
+    "bk-safe-boxes",
+    "bk-houston-national",
+    "bk-calculator-bills",
+    "bk-column-capitals",
+    "bk-hall-1929"
+   ]
+  },
+  "6cb52f3bf3d5": {
+   "theme": "policy",
+   "institution": "cbc",
+   "country": "TW",
+   "confidence": 1.0,
+   "method": "rules",
+   "candidates": [
+    "po-cbc-trees",
+    "po-cbc-tower",
+    "po-cbc-pair",
+    "po-cbc-front",
+    "po-cbc-buildings",
+    "po-frankfurt"
+   ]
+  },
+  "08c9c274fe51": {
+   "theme": "banking",
+   "institution": "fsc",
+   "country": "TW",
+   "confidence": 1.0,
+   "method": "rules",
+   "candidates": [
+    "bk-safe-boxes",
+    "bk-hall-1929",
+    "bk-hall-sf-bw",
+    "bk-calculator-bills",
+    "bk-hydepark-lobby",
+    "bk-column-capitals"
+   ]
+  },
+  "888c997f6f5a": {
+   "theme": "policy",
+   "institution": "ecb",
+   "country": "EU",
+   "confidence": 1.0,
+   "method": "rules",
+   "candidates": [
+    "po-ecb-dawn",
+    "po-ecb-tower",
+    "po-ecb-construction",
+    "po-frankfurt-panorama",
+    "po-frankfurt",
+    "brand-policy"
+   ]
+  },
+  "e8aea6f9292f": {
+   "theme": "policy",
+   "institution": "cbc",
+   "country": "TW",
+   "confidence": 0.47,
+   "method": "rules",
+   "candidates": [
+    "po-cbc-buildings",
+    "po-cbc-pair",
+    "po-cbc-front",
+    "po-cbc-tower",
+    "po-cbc-trees",
+    "po-frankfurt-panorama"
+   ]
+  },
+  "80347ad67e40": {
+   "theme": "policy",
+   "institution": "cbc",
+   "country": "TW",
+   "confidence": 1.0,
+   "method": "rules",
+   "candidates": [
+    "po-cbc-tower",
+    "po-cbc-buildings",
+    "po-cbc-front",
+    "po-cbc-trees",
+    "po-cbc-pair",
+    "po-frankfurt-panorama"
+   ]
+  },
+  "81dc3b4f1327": {
+   "theme": "banking",
+   "institution": "cbc",
+   "country": "TW",
+   "confidence": 0.57,
+   "method": "rules",
+   "candidates": [
+    "bk-column-capitals",
+    "bk-hall-sf-bw",
+    "bk-vault-door",
+    "bk-hydepark-lobby",
+    "bk-calculator-bills",
+    "bk-houston-national"
+   ]
+  },
+  "f2e3018ce6bf": {
+   "theme": "policy",
+   "institution": "ecb",
+   "country": "EU",
+   "confidence": 1.0,
+   "method": "rules",
+   "candidates": [
+    "po-ecb-tower",
+    "po-ecb-construction",
+    "po-ecb-dawn",
+    "po-frankfurt-panorama",
+    "po-frankfurt",
+    "brand-policy"
+   ]
+  },
+  "52093f454fd0": {
+   "theme": "policy",
+   "institution": "ecb",
+   "country": "EU",
+   "confidence": 1.0,
+   "method": "rules",
+   "candidates": [
+    "po-ecb-construction",
+    "po-ecb-dawn",
+    "po-ecb-tower",
+    "po-frankfurt",
+    "po-frankfurt-panorama",
+    "brand-policy"
+   ]
+  },
+  "6a89018ebd55": {
+   "theme": "policy",
+   "institution": "ecb",
+   "country": "EU",
+   "confidence": 1.0,
+   "method": "rules",
+   "candidates": [
+    "po-ecb-dawn",
+    "po-ecb-tower",
+    "po-ecb-construction",
+    "po-frankfurt-panorama",
+    "po-frankfurt",
+    "brand-policy"
+   ]
+  },
+  "b6bca3f5683e": {
+   "theme": "banking",
+   "institution": "cbc",
+   "country": "TW",
+   "confidence": 0.57,
+   "method": "rules",
+   "candidates": [
+    "bk-vault-door",
+    "bk-bronze-clock",
+    "bk-hall-sf-bw",
+    "bk-hydepark-lobby",
+    "bk-houston-national",
+    "bk-hall-1929"
+   ]
+  },
+  "d4a3912dcc38": {
+   "theme": "stocks",
+   "institution": "fsc",
+   "country": "TW",
+   "confidence": 0.8,
+   "method": "rules",
+   "candidates": [
+    "st-twse-display",
+    "st-wall-street",
+    "st-laptop-trading",
+    "st-nyse-facade",
+    "st-chart-screens",
+    "st-chart-closeup"
+   ]
+  },
+  "00009a421e4e": {
+   "theme": "policy",
+   "institution": "ecb",
+   "country": "EU",
+   "confidence": 1.0,
+   "method": "rules",
+   "candidates": [
+    "po-ecb-tower",
+    "po-ecb-construction",
+    "po-ecb-dawn",
+    "po-frankfurt-panorama",
+    "po-frankfurt",
+    "brand-policy"
+   ]
+  },
+  "657383e9620a": {
+   "theme": "realestate",
+   "institution": "fed",
+   "country": "US",
+   "confidence": 0.36,
+   "method": "rules",
+   "candidates": [
+    "re-hsinchu-tofu-night",
+    "re-shilin-apartments",
+    "re-gavel-keys",
+    "re-beitou-old",
+    "re-zhubei-skyline",
+    "re-zhubei-weir"
+   ]
+  },
+  "c25d2e83149d": {
+   "theme": "policy",
+   "institution": "ecb",
+   "country": "EU",
+   "confidence": 0.64,
+   "method": "rules",
+   "candidates": [
+    "po-ecb-tower",
+    "po-ecb-construction",
+    "po-ecb-dawn",
+    "po-frankfurt-panorama",
+    "po-frankfurt",
+    "brand-policy"
+   ]
+  },
+  "ee53adbaa022": {
+   "theme": "policy",
+   "institution": "fed",
+   "country": "US",
+   "confidence": 1.0,
+   "method": "rules",
+   "candidates": [
+    "po-fed-autumn",
+    "po-fed-atrium",
+    "po-fed-1937",
+    "po-fed-front",
+    "po-fed-boardroom",
+    "po-frankfurt"
+   ]
+  },
+  "72abc70777f7": {
+   "theme": "banking",
+   "institution": "cbc",
+   "country": "TW",
+   "confidence": 0.57,
+   "method": "rules",
+   "candidates": [
+    "bk-vault-door",
+    "bk-hydepark-lobby",
+    "bk-houston-national",
+    "bk-calculator-bills",
+    "bk-bronze-clock",
+    "bk-column-capitals"
+   ]
+  },
+  "6038bdf0f0f4": {
+   "theme": "realestate",
+   "institution": "cbc",
+   "country": "TW",
+   "confidence": 0.36,
+   "method": "rules",
+   "candidates": [
+    "re-taipei-curved",
+    "re-xinbeitou",
+    "re-zhubei-skyline",
+    "re-taipei-lane",
+    "re-zhubei-weir",
+    "re-xindian-towers"
+   ]
+  },
+  "cc71ef339a3e": {
+   "theme": "policy",
+   "institution": "cbc",
+   "country": "TW",
+   "confidence": 1.0,
+   "method": "rules",
+   "candidates": [
+    "po-cbc-front",
+    "po-cbc-trees",
+    "po-cbc-buildings",
+    "po-cbc-tower",
+    "po-cbc-pair",
+    "po-frankfurt-panorama"
+   ]
+  },
+  "6ffb3b6c56d4": {
+   "theme": "policy",
+   "institution": "fed",
+   "country": "US",
+   "confidence": 1.0,
+   "method": "rules",
+   "candidates": [
+    "po-fed-autumn",
+    "po-fed-atrium",
+    "po-fed-front",
+    "po-fed-1937",
+    "po-fed-boardroom",
+    "po-frankfurt"
+   ]
+  },
+  "4b9813abbbbc": {
+   "theme": "policy",
+   "institution": "fed",
+   "country": "US",
+   "confidence": 0.64,
+   "method": "rules",
+   "candidates": [
+    "po-fed-boardroom",
+    "po-fed-1937",
+    "po-fed-autumn",
+    "po-fed-atrium",
+    "po-fed-front",
+    "po-frankfurt"
+   ]
+  },
+  "325a2d06cee1": {
+   "theme": "policy",
+   "institution": "fed",
+   "country": "US",
+   "confidence": 1.0,
+   "method": "rules",
+   "candidates": [
+    "po-fed-boardroom",
+    "po-fed-1937",
+    "po-fed-front",
+    "po-fed-atrium",
+    "po-fed-autumn",
+    "po-frankfurt"
+   ]
+  },
+  "25f9ef7fa29e": {
+   "theme": "policy",
+   "institution": "cbc",
+   "country": "TW",
+   "confidence": 1.0,
+   "method": "rules",
+   "candidates": [
+    "po-cbc-front",
+    "po-cbc-pair",
+    "po-cbc-buildings",
+    "po-cbc-tower",
+    "po-cbc-trees",
+    "po-frankfurt"
+   ]
+  },
+  "d36daeb68960": {
+   "theme": "policy",
+   "institution": "cbc",
+   "country": "TW",
+   "confidence": 1.0,
+   "method": "rules",
+   "candidates": [
+    "po-cbc-buildings",
+    "po-cbc-tower",
+    "po-cbc-pair",
+    "po-cbc-front",
+    "po-cbc-trees",
+    "po-frankfurt-panorama"
+   ]
+  },
+  "a06fc0b99342": {
+   "theme": "policy",
+   "institution": "cbc",
+   "country": "TW",
+   "confidence": 1.0,
+   "method": "rules",
+   "candidates": [
+    "po-cbc-buildings",
+    "po-cbc-trees",
+    "po-cbc-front",
+    "po-cbc-tower",
+    "po-cbc-pair",
+    "po-frankfurt"
+   ]
+  },
+  "ac90e5c5fd48": {
+   "theme": "policy",
+   "institution": "cbc",
+   "country": "TW",
+   "confidence": 1.0,
+   "method": "rules",
+   "candidates": [
+    "po-cbc-tower",
+    "po-cbc-front",
+    "po-cbc-buildings",
+    "po-cbc-trees",
+    "po-cbc-pair",
+    "po-frankfurt"
+   ]
+  },
+  "f1766a7a5d3b": {
+   "theme": "policy",
+   "institution": "cbc",
+   "country": "TW",
+   "confidence": 1.0,
+   "method": "rules",
+   "candidates": [
+    "po-cbc-tower",
+    "po-cbc-pair",
+    "po-cbc-trees",
+    "po-cbc-front",
+    "po-cbc-buildings",
+    "po-frankfurt"
+   ]
+  },
+  "c0c4ef66e0d9": {
+   "theme": "policy",
+   "institution": "fed",
+   "country": "US",
+   "confidence": 1.0,
+   "method": "rules",
+   "candidates": [
+    "po-fed-boardroom",
+    "po-fed-atrium",
+    "po-fed-1937",
+    "po-fed-autumn",
+    "po-fed-front",
+    "po-frankfurt-panorama"
+   ]
+  },
+  "537d1229e28d": {
+   "theme": "policy",
+   "institution": "fed",
+   "country": "US",
+   "confidence": 1.0,
+   "method": "rules",
+   "candidates": [
+    "po-fed-autumn",
+    "po-fed-atrium",
+    "po-fed-boardroom",
+    "po-fed-front",
+    "po-fed-1937",
+    "po-frankfurt-panorama"
+   ]
+  },
+  "1ee6867cdbb6": {
+   "theme": "banking",
+   "institution": "fed",
+   "country": "US",
+   "confidence": 0.53,
+   "method": "rules",
+   "candidates": [
+    "bk-houston-national",
+    "bk-hall-sf-bw",
+    "bk-vault-door",
+    "bk-hydepark-lobby",
+    "bk-bronze-clock",
+    "bk-safe-boxes"
+   ]
+  },
+  "87a784bdd611": {
+   "theme": "policy",
+   "institution": "fed",
+   "country": "US",
+   "confidence": 1.0,
+   "method": "rules",
+   "candidates": [
+    "po-fed-autumn",
+    "po-fed-1937",
+    "po-fed-boardroom",
+    "po-fed-atrium",
+    "po-fed-front",
+    "po-frankfurt"
+   ]
+  },
+  "e589a1e1c99e": {
+   "theme": "policy",
+   "institution": "fed",
+   "country": "US",
+   "confidence": 0.64,
+   "method": "rules",
+   "candidates": [
+    "po-fed-1937",
+    "po-fed-autumn",
+    "po-fed-atrium",
+    "po-fed-front",
+    "po-fed-boardroom",
+    "po-frankfurt-panorama"
+   ]
+  },
+  "83e95e3be139": {
+   "theme": "banking",
+   "institution": "cbc",
+   "country": "TW",
+   "confidence": 0.57,
+   "method": "rules",
+   "candidates": [
+    "bk-hall-sf-bw",
+    "bk-hydepark-lobby",
+    "bk-vault-door",
+    "bk-hall-1929",
+    "bk-bronze-clock",
+    "bk-column-capitals"
+   ]
+  },
+  "2bae0dc9f043": {
+   "theme": "policy",
+   "institution": "fed",
+   "country": "US",
+   "confidence": 1.0,
+   "method": "rules",
+   "candidates": [
+    "po-fed-atrium",
+    "po-fed-autumn",
+    "po-fed-front",
+    "po-fed-1937",
+    "po-fed-boardroom",
+    "po-frankfurt"
+   ]
+  },
+  "2993c3bddd49": {
+   "theme": "policy",
+   "institution": "fed",
+   "country": "US",
+   "confidence": 1.0,
+   "method": "rules",
+   "candidates": [
+    "po-fed-autumn",
+    "po-fed-front",
+    "po-fed-atrium",
+    "po-fed-1937",
+    "po-fed-boardroom",
+    "po-frankfurt"
+   ]
+  },
+  "41690a4ebc45": {
+   "theme": "policy",
+   "institution": "fed",
+   "country": "US",
+   "confidence": 0.64,
+   "method": "rules",
+   "candidates": [
+    "po-fed-boardroom",
+    "po-fed-atrium",
+    "po-fed-autumn",
+    "po-fed-front",
+    "po-fed-1937",
+    "po-frankfurt"
+   ]
+  },
+  "e2834c74f406": {
+   "theme": "policy",
+   "institution": "fed",
+   "country": "US",
+   "confidence": 0.37,
+   "method": "rules",
+   "candidates": [
+    "po-fed-autumn",
+    "po-fed-front",
+    "po-fed-atrium",
+    "po-fed-boardroom",
+    "po-fed-1937",
+    "po-frankfurt"
+   ]
+  },
+  "ca688a27006c": {
+   "theme": "policy",
+   "institution": "fed",
+   "country": "US",
+   "confidence": 1.0,
+   "method": "rules",
+   "candidates": [
+    "po-fed-autumn",
+    "po-fed-1937",
+    "po-fed-atrium",
+    "po-fed-front",
+    "po-fed-boardroom",
+    "po-frankfurt-panorama"
+   ]
+  },
+  "0d84bbab316f": {
+   "theme": "policy",
+   "institution": "fed",
+   "country": "US",
+   "confidence": 1.0,
+   "method": "rules",
+   "candidates": [
+    "po-fed-boardroom",
+    "po-fed-autumn",
+    "po-fed-atrium",
+    "po-fed-front",
+    "po-fed-1937",
+    "po-frankfurt"
+   ]
+  },
+  "08dfdbdaa9ce": {
+   "theme": "policy",
+   "institution": "fed",
+   "country": "US",
+   "confidence": 1.0,
+   "method": "rules",
+   "candidates": [
+    "po-fed-1937",
+    "po-fed-autumn",
+    "po-fed-atrium",
+    "po-fed-front",
+    "po-fed-boardroom",
+    "po-frankfurt-panorama"
+   ]
+  },
+  "f48681be97f2": {
+   "theme": "policy",
+   "institution": "fed",
+   "country": "US",
+   "confidence": 1.0,
+   "method": "rules",
+   "candidates": [
+    "po-fed-boardroom",
+    "po-fed-atrium",
+    "po-fed-autumn",
+    "po-fed-front",
+    "po-fed-1937",
+    "po-frankfurt"
+   ]
+  },
+  "dfdf8d18c6f0": {
+   "theme": "policy",
+   "institution": "fed",
+   "country": "US",
+   "confidence": 1.0,
+   "method": "rules",
+   "candidates": [
+    "po-fed-boardroom",
+    "po-fed-front",
+    "po-fed-1937",
+    "po-fed-autumn",
+    "po-fed-atrium",
+    "po-frankfurt-panorama"
+   ]
+  },
+  "5a26ae43a3fa": {
+   "theme": "policy",
+   "institution": "fed",
+   "country": "US",
+   "confidence": 1.0,
+   "method": "rules",
+   "candidates": [
+    "po-fed-1937",
+    "po-fed-boardroom",
+    "po-fed-front",
+    "po-fed-autumn",
+    "po-fed-atrium",
+    "po-frankfurt"
+   ]
+  },
+  "10d784378042": {
+   "theme": "policy",
+   "institution": "fed",
+   "country": "US",
+   "confidence": 1.0,
+   "method": "rules",
+   "candidates": [
+    "po-fed-atrium",
+    "po-fed-autumn",
+    "po-fed-boardroom",
+    "po-fed-1937",
+    "po-fed-front",
+    "po-frankfurt-panorama"
+   ]
+  }
+ }
+}
