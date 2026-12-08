@@ -1,6 +1,7 @@
 """核心經濟數據：擷取 → 轉換 → 保留修訂版本 → 輸出 src/data/indicators.json。
 來源失效時保留上一次成功的資料，並以 stale 標記延遲狀態；絕不以模擬數據補位。"""
 from __future__ import annotations
+import re, urllib.parse
 from datetime import date
 from . import parsers
 from .common import REG, FetchError, fetch, iso, load, log, now, save
@@ -84,9 +85,17 @@ def build_one(ind: dict, prev: dict | None) -> dict:
         if not items:
             raise ValueError("新聞列表第一頁沒有『五大銀行新承做放款』新聞稿（將沿用上次資料）")
         t = items[0]
-        text = parsers.clean(fetch(t["url"], accept="text/html").decode("utf-8", "replace"))
-        rate = parsers.five_banks_mortgage_rate(text)
+        page = fetch(t["url"], accept="text/html").decode("utf-8", "replace")
+        rate = parsers.five_banks_mortgage_rate(parsers.clean(page))
         ym = parsers.roc_title_month(t["title"])
+        if rate is None:  # 新聞稿內文只寫總平均，購屋貸款利率在附件表格
+            for dl in dict.fromkeys(re.findall(r'href="([^"]*/dl-\d+-[0-9a-f]+\.html)"', page)):
+                raw = fetch(urllib.parse.urljoin(t["url"], dl), accept="*/*")
+                if raw[:2] == b"PK":
+                    got = parsers.five_banks_from_table(parsers.xlsx_rows(raw))
+                    if got:
+                        ym, rate = got
+                        break
         if rate is None or not ym:
             raise ValueError(f"無法從新聞稿解析購屋貸款利率：{t['url']}")
         hist = [h for h in (prev or {}).get("history", []) if h["date"] != ym] + [{"date": ym, "v": rate}]

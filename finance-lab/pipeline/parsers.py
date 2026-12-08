@@ -140,6 +140,9 @@ def datagov_meta(raw: bytes) -> list[str]:
 def roc_month(s: str) -> str | None:
     """'11408'、'114/08'、'2025-08' → '2025-08'"""
     s = s.strip()
+    m = re.match(r"^(\d{4})M(\d{2})$", s)          # 央行 OpenData：2025M08
+    if m:
+        return f"{m.group(1)}-{m.group(2)}"
     m = re.match(r"^(\d{2,3})[/-]?(\d{2})$", s)
     if m and int(m.group(1)) < 200:
         return f"{int(m.group(1)) + 1911:04d}-{m.group(2)}"
@@ -192,3 +195,46 @@ def five_banks_mortgage_rate(text: str) -> float | None:
             if 0.5 <= v <= 10:
                 return v
     return None
+
+
+def xlsx_rows(raw: bytes) -> list[list[str]]:
+    """以標準函式庫讀取 .xlsx 第一個工作表（央行新聞稿附件）。"""
+    import zipfile
+    z = zipfile.ZipFile(io.BytesIO(raw))
+    ns = {"m": "http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
+    shared = []
+    if "xl/sharedStrings.xml" in z.namelist():
+        for si in ET.fromstring(z.read("xl/sharedStrings.xml")).findall("m:si", ns):
+            shared.append("".join(t.text or "" for t in si.iter("{%s}t" % ns["m"])))
+    sheet = sorted(n for n in z.namelist() if n.startswith("xl/worksheets/sheet"))[0]
+    rows = []
+    for r in ET.fromstring(z.read(sheet)).iter("{%s}row" % ns["m"]):
+        cells = {}
+        for c in r.findall("m:c", ns):
+            col = re.sub(r"\d", "", c.get("r", "A"))
+            idx = sum((ord(ch) - 64) * 26 ** i for i, ch in enumerate(reversed(col))) - 1
+            v = c.find("m:v", ns)
+            val = "" if v is None else v.text or ""
+            if c.get("t") == "s" and val:
+                val = shared[int(val)]
+            elif c.get("t") == "inlineStr":
+                val = "".join(t.text or "" for t in c.iter("{%s}t" % ns["m"]))
+            cells[idx] = val.strip()
+        if cells:
+            rows.append([cells.get(i, "") for i in range(max(cells) + 1)])
+    return rows
+
+
+def five_banks_from_table(rows: list[list[str]]) -> tuple[str, float] | None:
+    """五大銀行新承做放款表：第 1 欄期間（如 115/10 或 11510），第 2 欄購屋貸款金額，第 3 欄購屋貸款利率。取最後一期。"""
+    last = None
+    for r in rows:
+        if len(r) >= 3:
+            ym = roc_month(r[0].replace(" ", ""))
+            try:
+                v = float(str(r[2]).replace(",", ""))
+            except ValueError:
+                continue
+            if ym and 0.5 <= v <= 10:
+                last = (ym, round(v, 3))
+    return last

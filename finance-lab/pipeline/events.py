@@ -58,7 +58,7 @@ def rule_scores(d: dict) -> dict:
         "taiwan": 95 if d["country"] == "TW" else 70 if d["topic"] == "fed" else 40,
         "credibility": 100,  # 只收官方來源
         "education": 70 if FIN.search(text) else 40,
-        "timeliness": 100 if d.get("published", "")[:10] >= (now().date().isoformat()) else 70,
+        "timeliness": 100 if (d.get("published") or "")[:10] >= now().date().isoformat() else 70,
     }
 
 

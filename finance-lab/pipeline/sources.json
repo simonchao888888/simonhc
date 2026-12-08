@@ -104,6 +104,23 @@
       "verification": "2026-12-08 確認資料集 6549『消費者貸款及建築貸款餘額』存在、每月更新；API 回應格式待首次排程確認"
     },
     {
+      "source_id": "dgbas_opendata",
+      "priority": 1,
+      "institution": "行政院主計總處（開放資料檔）",
+      "country": "TW",
+      "source_type": "open_data",
+      "endpoint": "https://ws.dgbas.gov.tw/",
+      "update_frequency": "monthly",
+      "poll_minutes": 1440,
+      "rate_limit": "每日一次",
+      "authorization_requirements": "無",
+      "licensing_status": "政府資料開放授權條款－第1版",
+      "parser": "probe",
+      "parser_version": "0.1",
+      "topic": "data",
+      "verification": "2026-12-08 由 data.gov.tw 資料集 9158、6019 的下載網址得知主機；格式探勘中"
+    },
+    {
       "source_id": "datagov_cbc_rates_daily",
       "priority": 2,
       "institution": "中央銀行（政府資料開放平臺）",
