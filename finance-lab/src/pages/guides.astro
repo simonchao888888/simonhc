@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import Subscribe from '../components/Subscribe.astro';
+const G = [
+  { id: 'first-mortgage', title: '第一次申請房貸檢查清單', intro: '依實際申請順序整理，每一步都連到對應的原理文章與試算工具。', steps: [
+    ['盤點家庭現金流與緊急預備金', '/articles/household-cashflow/', '先確認每月結餘與可動用存款，決定能承擔的月付上限。'],
+    ['申請本人信用報告', '/articles/jcic-credit-report/', '確認聯徵紀錄沒有遲繳或錯誤資料，再開始詢價。'],
+    ['準備收入與財力證明', '/articles/tech-income-recognition/', '扣繳憑單、所得清單、薪轉紀錄；分紅與股票另備證明。'],
+    ['用試算器算月付與總利息', '/tools/mortgage/', '用不同利率、年限、寬限期試算，留意寬限期後的月付跳升。'],
+    ['比較總費用年百分率', '/articles/total-cost-of-borrowing/', '把開辦費、帳管費、火險等費用一起算進去比較。'],
+    ['做利率壓力測試', '/tools/rate-stress/', '利率上升 1%、2% 時，月付占收入比是否仍在可承受範圍。'],
+    ['看懂契約重要條款', '/articles/mortgage-basics/', '限制清償期間、提前清償違約金、利率調整方式。'],
+  ] },
+  { id: 'credit-health', title: '信用健檢指南', intro: '信用紀錄是所有融資的起點。這份指南幫你定期檢查並維護自己的信用。', steps: [
+    ['了解信用評分怎麼來', '/articles/credit-score/', '評分區間、影響因素，以及哪些資料不納入評分。'],
+    ['申請本人信用報告', '/articles/jcic-credit-report/', '透過聯徵中心官方管道申請，確認揭露期限與查詢紀錄。'],
+    ['檢查信用卡與循環信用使用', '/articles/credit-risk/', '按時全額繳款、控制額度使用率。'],
+    ['謹慎擔任保證人', '/articles/credit-risk/', '保證責任會影響你自己的信用與申貸額度。'],
+    ['辨識代辦與假貸款詐騙', '/articles/fraud-detection/', '要求先付費、交出存摺提款卡的都是警訊。'],
+  ] },
+  { id: 'pledge-safety', title: '質押借款安全手冊', intro: '用股票、基金或保單借錢前，先把最壞情境算清楚。', steps: [
+    ['弄懂維持率與追繳門檻', '/articles/stock-pledge/', '維持率 = 擔保品市值 ÷ 借款餘額，門檻依契約。'],
+    ['用試算器找出「再跌多少會被追繳」', '/tools/pledge/', '輸入市值、借款與門檻，看安全距離。'],
+    ['準備補繳資金', '/articles/margin-call-risk/', '追繳通常只有很短的期限，現金準備比判斷行情重要。'],
+    ['比較保單借款與其他管道', '/articles/policy-loan/', '利息計算方式與未還款對保障的影響。'],
+    ['做完整壓力測試', '/articles/stress-test/', '資產下跌與收入中斷同時發生時，能不能撐過去。'],
+  ] },
+];
+const ld = G.map((g) => ({ '@context': 'https://schema.org', '@type': 'HowTo', name: g.title, description: g.intro, step: g.steps.map(([n, u, t], i) => ({ '@type': 'HowToStep', position: i + 1, name: n, text: t, url: new URL(u, Astro.site).href })) }));
+---
+<Base title="免費金融指南" description="免費金融指南：第一次申請房貸檢查清單、信用健檢指南、質押借款安全手冊，可直接在網頁閱讀或列印。" crumbs={[['免費金融指南']]} kicker="FREE GUIDES" lead="可直接閱讀或列印（Ctrl/⌘ + P 存成 PDF）。不需要留 Email 也能看完整內容。" jsonld={ld}>
+  <div class="wrap section">
+    {G.map((g) => (
+      <section id={g.id} class="card" style="margin-bottom:24px">
+        <h2 style="margin-top:0">{g.title}</h2><p>{g.intro}</p>
+        <ol>{g.steps.map(([n, u, t]) => <li style="margin-bottom:8px"><a href={u}><strong>{n}</strong></a><br /><span class="hint">{t}</span></li>)}</ol>
+      </section>))}
+    <Subscribe source="guides" compact />
+  </div>
+</Base>

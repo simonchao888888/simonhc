@@ -1,0 +1,3 @@
+{ "name": "simon-finance-worker", "private": true, "type": "module",
+  "scripts": { "dev": "wrangler dev --env dev --local --port 8787", "migrate:local": "wrangler d1 migrations apply simon-finance-dev --env dev --local", "test": "bash test/run-e2e.sh" },
+  "devDependencies": { "wrangler": "^4" } }

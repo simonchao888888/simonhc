@@ -4,6 +4,7 @@ name: Deploy
 on:
   push:
     branches: [main]
+    paths-ignore: ['finance-lab/**', '.github/workflows/finance-*.yml']   # 金融知識研究所有自己的發布流程（finance-deploy.yml）
   workflow_run:            # 每週更新是機器人 push，不會觸發 push 事件，所以在它跑完後發布
     workflows: [Weekly update, Update data, Update news, Fetch images]
     types: [completed]

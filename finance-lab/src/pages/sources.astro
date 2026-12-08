@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import { registry, health, fmtDT } from '../lib/data';
+const ST: Record<string, [string, string]> = { healthy: ['green', '正常'], degraded: ['yellow', '異常（重試中）'], down: ['red', '失效'], unknown: ['gray', '尚未執行'], not_polled: ['gray', '僅供引用'] };
+const rows = registry.sources.map((s: any) => { const h = health[s.source_id] || {}; const auto = !['none', 'via_fred', 'pending', '-'].includes(s.parser); return { ...s, h, st: auto ? (h.health_status || 'unknown') : 'not_polled' }; });
+---
+<Base title="官方資料來源" description="本站所有數據與政策資訊的官方來源清單：Fed、FRED、中央銀行、金管會、ECB 等，以及每個來源最近一次成功擷取時間與健康狀態。" crumbs={[['官方資料來源']]} kicker="SOURCE REGISTRY" lead="優先順序：官方 API ＞ 官方 RSS ＞ 官方公開資料 ＞ 合法網頁擷取。不繞過付費牆、登入或反爬蟲機制；健康狀態由實際擷取結果自動寫入。">
+  <div class="wrap section">
+    {[1, 2, 3].map((p) => (
+      <section><h2>{['', '第一優先', '第二優先', '第三優先'][p]}</h2>
+      <div class="tablewrap"><table><thead><tr><th>機構</th><th>類型</th><th>端點</th><th>更新頻率</th><th>授權</th><th>狀態</th><th>最近成功</th></tr></thead><tbody>
+        {rows.filter((r: any) => r.priority === p).map((r: any) => (
+          <tr><td>{r.institution}<br /><span class="hint">{r.source_id}</span></td><td>{r.source_type}</td><td style="max-width:260px;word-break:break-all"><a href={r.endpoint.replace('{series}', 'DFEDTARU')} rel="noopener external" target="_blank">{r.endpoint.replace(/^https:\/\//, '').slice(0, 60)}</a></td><td>{r.update_frequency}<br /><span class="hint">{r.rate_limit}</span></td><td class="hint">{r.licensing_status}</td>
+          <td><span class={`badge ${ST[r.st][0]}`}>{ST[r.st][1]}</span>{r.h.last_error && <div class="hint">{r.h.last_error.slice(0, 80)}</div>}</td><td style="white-space:nowrap">{fmtDT(r.h.last_success_at)}</td></tr>))}
+      </tbody></table></div></section>))}
+    <h2>核心數據與來源對照</h2>
+    <div class="tablewrap"><table><thead><tr><th>指標</th><th>原始發布機關</th><th>取得方式</th></tr></thead><tbody>{registry.indicators.map((i: any) => <tr><td>{i.name}</td><td>{i.origin}</td><td><a href={i.page} rel="noopener external" target="_blank">{i.pending ? '端點驗證中' : i.series ? `FRED ${i.series.join('/')}` : i.source_id}</a></td></tr>)}</tbody></table></div>
+    <p class="hint">端點驗證紀錄：{registry.sources.filter((s: any) => s.verification).length} 個來源均記錄「由誰、何時、如何確認」，見 GitHub 專案 finance-lab/pipeline/sources.json。</p>
+  </div>
+</Base>

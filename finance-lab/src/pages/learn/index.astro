@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import Subscribe from '../../components/Subscribe.astro';
+import { getCollection } from 'astro:content';
+import { CATEGORIES } from '../../content.config';
+const arts = (await getCollection('articles')).sort((a, b) => a.data.order - b.data.order);
+const ICON: Record<string, string> = { mortgage: 'home', credit: 'credit', asset: 'asset', business: 'business', basics: 'basics', tech: 'tech', risk: 'risk' };
+const DESC: Record<string, string> = {
+  mortgage: '房貸結構、寬限期、理財型房貸、增貸與轉貸。', credit: '信用貸款、銀行授信流程、聯徵與信用評分。', asset: '汽車貸款、股票／基金／債券質押、保單借款與民間借貸。',
+  business: '中小企業貸款、青年創業貸款與信用保證基金。', basics: '利率與複利、貸款總費用、家庭現金流與資產負債表。', tech: '科技業薪資、分紅、員工持股在銀行眼中的樣子。', risk: '流動性、利率、信用、質押追繳、詐騙與壓力測試。',
+};
+---
+<Base title="融資學習中心" description="30 篇金融與融資教育文章：房屋融資、個人信用與銀行授信、資產融資、企業融資、金融基礎知識、科技業專區與金融風險，每篇都有 30 秒摘要、3 分鐘圖文與進階學習。" crumbs={[['融資學習中心']]} kicker="LEARNING CENTER" lead="每篇文章都有三種讀法：30 秒摘要、3 分鐘圖文、進階學習。每一篇都附官方來源與查證日期。">
+  <div class="wrap section">
+    {Object.entries(CATEGORIES).map(([k, name]) => {
+      const list = arts.filter((a) => a.data.category === k);
+      return (
+      <section style="margin-bottom:38px" id={k}>
+        <div style="display:flex;gap:12px;align-items:center"><Icon name={ICON[k]} /><h2 style="margin:0"><a href={`/learn/${k}/`} style="color:inherit;text-decoration:none">{name}</a></h2></div>
+        <p class="hint">{DESC[k]}</p>
+        <div class="grid g2">{list.map((a) => <a class="card" href={`/articles/${a.id}/`}><span class="badge">{a.data.level}</span><h3>{a.data.title}</h3><p>{a.data.description}</p></a>)}</div>
+      </section>);
+    })}
+    <Subscribe source="learn-index" compact />
+  </div>
+</Base>

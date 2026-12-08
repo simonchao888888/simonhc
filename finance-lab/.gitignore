@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.astro/
+__pycache__/
+*.pyc
+.wrangler/
+.dev.vars
+.env
+pipeline/.cache/
+tests/screenshots/*.tmp

@@ -1,0 +1,212 @@
+[
+ {
+  "at": "2026-12-08T13:12:06+08:00",
+  "env": "production",
+  "job": "indicators",
+  "status": "error",
+  "msg": "tw_mortgage_balance: https://www.cbc.gov.tw/public/data/OpenData/經研處/EF99M01.csv → UnicodeEncodeError: 'ascii' codec can't encode characters in position 26-28: ordinal not in range(128)"
+ },
+ {
+  "at": "2026-12-08T13:12:06+08:00",
+  "env": "production",
+  "job": "indicators",
+  "status": "partial",
+  "msg": "成功 8、失敗 1"
+ },
+ {
+  "at": "2026-12-08T13:12:34+08:00",
+  "env": "production",
+  "job": "events",
+  "status": "ok",
+  "msg": "新增 25 則：綠 20、黃 4、紅 1；AI 萃取 0 則（AI 未設定金鑰，改用規則萃取）"
+ },
+ {
+  "at": "2026-12-08T13:12:34+08:00",
+  "env": "production",
+  "job": "newsletter",
+  "status": "ok",
+  "msg": "第 1 期（daily）已產生，事件 1 則"
+ },
+ {
+  "at": "2026-12-08T13:12:34+08:00",
+  "env": "production",
+  "job": "precheck",
+  "status": "ok",
+  "msg": "通過，5 個連結"
+ },
+ {
+  "at": "2026-12-08T13:27:55+08:00",
+  "env": "production",
+  "job": "indicators",
+  "status": "error",
+  "msg": "tw_mortgage_balance: https://www.cbc.gov.tw/public/data/OpenData/%E7%B6%93%E7%A0%94%E8%99%95/EF99M01.csv → HTTP 406"
+ },
+ {
+  "at": "2026-12-08T13:27:56+08:00",
+  "env": "production",
+  "job": "indicators",
+  "status": "partial",
+  "msg": "成功 8、失敗 1"
+ },
+ {
+  "at": "2026-12-08T13:28:24+08:00",
+  "env": "production",
+  "job": "events",
+  "status": "ok",
+  "msg": "新增 25 則：綠 23、黃 2、紅 0；AI 萃取 0 則（AI 未設定金鑰，改用規則萃取）"
+ },
+ {
+  "at": "2026-12-08T13:28:24+08:00",
+  "env": "production",
+  "job": "newsletter",
+  "status": "ok",
+  "msg": "第 1 期（daily）已產生，事件 1 則"
+ },
+ {
+  "at": "2026-12-08T13:28:24+08:00",
+  "env": "production",
+  "job": "precheck",
+  "status": "ok",
+  "msg": "通過，7 個連結"
+ },
+ {
+  "at": "2026-12-08T13:34:36+08:00",
+  "env": "production",
+  "job": "indicators",
+  "status": "error",
+  "msg": "tw_mortgage_rate: 無法從新聞稿解析購屋貸款利率：https://www.cbc.gov.tw/tw/cp-302-194209-e9729-1.html"
+ },
+ {
+  "at": "2026-12-08T13:34:38+08:00",
+  "env": "production",
+  "job": "indicators",
+  "status": "error",
+  "msg": "tw_mortgage_balance: CSV 沒有可用資料列"
+ },
+ {
+  "at": "2026-12-08T13:34:38+08:00",
+  "env": "production",
+  "job": "indicators",
+  "status": "partial",
+  "msg": "成功 8、失敗 2"
+ },
+ {
+  "at": "2026-12-08T13:34:46+08:00",
+  "env": "production",
+  "job": "events",
+  "status": "error",
+  "msg": "TypeError: 'NoneType' object is not subscriptable"
+ },
+ {
+  "at": "2026-12-08T13:34:46+08:00",
+  "env": "production",
+  "job": "newsletter",
+  "status": "ok",
+  "msg": "第 1 期（daily）已產生，事件 1 則"
+ },
+ {
+  "at": "2026-12-08T13:34:46+08:00",
+  "env": "production",
+  "job": "precheck",
+  "status": "ok",
+  "msg": "通過，7 個連結"
+ },
+ {
+  "at": "2026-12-08T13:36:25+08:00",
+  "env": "production",
+  "job": "indicators",
+  "status": "error",
+  "msg": "tw_mortgage_rate: month must be in 1..12"
+ },
+ {
+  "at": "2026-12-08T13:36:27+08:00",
+  "env": "production",
+  "job": "indicators",
+  "status": "partial",
+  "msg": "成功 10、失敗 1"
+ },
+ {
+  "at": "2026-12-08T13:36:36+08:00",
+  "env": "production",
+  "job": "events",
+  "status": "ok",
+  "msg": "新增 23 則：綠 17、黃 4、紅 2；AI 萃取 0 則（AI 未設定金鑰，改用規則萃取）"
+ },
+ {
+  "at": "2026-12-08T13:36:36+08:00",
+  "env": "production",
+  "job": "newsletter",
+  "status": "ok",
+  "msg": "第 1 期（daily）已產生，事件 1 則"
+ },
+ {
+  "at": "2026-12-08T13:36:36+08:00",
+  "env": "production",
+  "job": "precheck",
+  "status": "ok",
+  "msg": "通過，7 個連結"
+ },
+ {
+  "at": "2026-12-08T13:38:41+08:00",
+  "env": "production",
+  "job": "indicators",
+  "status": "ok",
+  "msg": "成功 11、失敗 0"
+ },
+ {
+  "at": "2026-12-08T13:38:45+08:00",
+  "env": "production",
+  "job": "events",
+  "status": "ok",
+  "msg": "新增 0 則：綠 0、黃 0、紅 0；AI 萃取 0 則（AI 未設定金鑰，改用規則萃取）"
+ },
+ {
+  "at": "2026-12-08T13:38:45+08:00",
+  "env": "production",
+  "job": "newsletter",
+  "status": "ok",
+  "msg": "第 1 期（daily）已產生，事件 1 則"
+ },
+ {
+  "at": "2026-12-08T13:38:45+08:00",
+  "env": "production",
+  "job": "precheck",
+  "status": "ok",
+  "msg": "通過，7 個連結"
+ },
+ {
+  "at": "2026-12-08T13:40:17+08:00",
+  "env": "production",
+  "job": "indicators",
+  "status": "error",
+  "msg": "tw_mortgage_rate: 無法從新聞稿解析購屋貸款利率：https://www.cbc.gov.tw/tw/cp-302-194209-e9729-1.html"
+ },
+ {
+  "at": "2026-12-08T13:40:19+08:00",
+  "env": "production",
+  "job": "indicators",
+  "status": "partial",
+  "msg": "成功 10、失敗 1"
+ },
+ {
+  "at": "2026-12-08T13:40:23+08:00",
+  "env": "production",
+  "job": "events",
+  "status": "ok",
+  "msg": "新增 0 則：綠 0、黃 0、紅 0；AI 萃取 0 則（AI 未設定金鑰，改用規則萃取）"
+ },
+ {
+  "at": "2026-12-08T13:40:23+08:00",
+  "env": "production",
+  "job": "newsletter",
+  "status": "ok",
+  "msg": "第 1 期（daily）已產生，事件 1 則"
+ },
+ {
+  "at": "2026-12-08T13:40:23+08:00",
+  "env": "production",
+  "job": "precheck",
+  "status": "ok",
+  "msg": "通過，7 個連結"
+ }
+]

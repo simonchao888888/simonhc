@@ -1,0 +1,115 @@
+---
+import Base from '../layouts/Base.astro';
+import Subscribe from '../components/Subscribe.astro';
+import Icon from '../components/Icon.astro';
+import EventList from '../components/EventList.astro';
+import { getCollection } from 'astro:content';
+import { CATEGORIES } from '../content.config';
+import { indicators, events, issues, fmtValue, fmtDT, indicatorsUpdated } from '../lib/data';
+import { TOOLS } from '../lib/tools';
+import S from '../data/site.json';
+const arts = (await getCollection('articles')).sort((a, b) => a.data.order - b.data.order);
+const four = [
+  ['mortgage', '房屋融資', '房貸成數、寬限期、理財型房貸、增貸與轉貸怎麼算。', 'home'],
+  ['credit', '個人信用及銀行授信', '銀行怎麼審核、聯徵與信用評分怎麼看。', 'credit'],
+  ['asset', '資產融資', '股票、基金、債券質押與保單借款的成本與風險。', 'asset'],
+  ['business', '企業融資', '中小企業貸款、青創貸款與信用保證基金。', 'business'],
+];
+const latest = events.filter((e) => e.tier === 'green').slice(0, 5);
+const kpis = ['fed_target', 'tw_rediscount', 'us_10y', 'usd_twd'].map((id) => indicators.find((i) => i.id === id)).filter(Boolean);
+const popular = ['mortgage-basics', 'credit-score', 'stock-pledge', 'total-cost-of-borrowing', 'jcic-credit-report', 'fraud-detection'].map((s) => arts.find((a) => a.id === s)).filter(Boolean);
+const path = [
+  ['看懂自己的財務', '家庭現金流、資產負債表、緊急預備金', '/articles/household-cashflow/'],
+  ['看懂銀行怎麼看你', '收入認定、員工持股、聯徵與信用評分', '/learn/tech/'],
+  ['看懂借錢的成本', '房貸攤還、總費用年百分率、轉貸回本期', '/articles/total-cost-of-borrowing/'],
+  ['看懂風險', '利率風險、質押追繳、壓力測試', '/learn/risk/'],
+];
+const ld = { '@context': 'https://schema.org', '@type': 'WebSite', name: S.name, alternateName: S.nameEn, url: Astro.site?.href, inLanguage: 'zh-TW', potentialAction: { '@type': 'SearchAction', target: new URL('/search/?q={q}', Astro.site).href, 'query-input': 'required name=q' } };
+---
+<Base title="HOME" description="Simon 金融知識研究所：免費金融與融資教育。房貸、信用貸款、銀行授信、質押、企業融資與金融風險，加上每日金融政策與官方數據，每天 5 分鐘看懂。" jsonld={ld}>
+  <!-- 第一屏：品牌定位＋主要價值＋訂閱 -->
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <div class="tag">{S.slogan}</div>
+        <h1>你的專業是科技，<br />金融知識交給我們整理。</h1>
+        <p class="lead">每天 5 分鐘，掌握金融政策、銀行制度、融資知識與財務風險。</p>
+        <div class="pills"><span>免費・不需登入</span><span>只用官方資料</span><span>不推薦個股</span><span>不賣金融商品</span></div>
+        <p style="margin-top:22px"><a class="btn gold" href="/learn/">開始學習</a> <a class="btn ghost" style="color:#fff;border-color:rgba(255,255,255,.5)" href="/tools/">免費試算工具</a></p>
+      </div>
+      <Subscribe source="home-hero" />
+    </div>
+  </section>
+
+  <!-- 第二屏：四大融資學習入口 -->
+  <section class="section"><div class="wrap">
+    <span class="eyebrow">LEARN</span><h2>四大融資學習入口</h2>
+    <div class="grid">{four.map(([c, t, d, i]) => (
+      <a class="card" href={`/learn/${c}/`}><Icon name={i} /><h3>{t}</h3><p>{d}</p><p class="meta">{arts.filter((a) => a.data.category === c).length} 篇文章</p></a>))}</div>
+  </div></section>
+
+  <!-- 第三屏：今日金融政策與最新已查證資訊 -->
+  <section class="section alt"><div class="wrap">
+    <span class="eyebrow">TODAY</span><h2>今日金融政策與最新已查證資訊</h2>
+    <div class="kpis" style="margin-bottom:20px">{kpis.map((i) => (
+      <a href="/data/" class={`kpi ${i.status !== 'ok' ? 'pending' : ''}`} style="text-decoration:none;color:inherit"><div class="k">{i.name}</div><div class="v">{fmtValue(i)}</div><div class="d">{i.period ? `資料期間 ${i.period}` : i.note}</div></a>))}</div>
+    <EventList items={latest} empty="資料管線尚未取得最新的官方公告。" />
+    <p style="margin-top:14px"><a href="/daily/">看全部每日金融資訊 →</a>　<span class="hint">數據更新：{fmtDT(indicatorsUpdated)}（台灣時間）</span></p>
+  </div></section>
+
+  <!-- 第四屏：免費金融試算工具 -->
+  <section class="section"><div class="wrap">
+    <span class="eyebrow">TOOLS</span><h2>免費金融試算工具</h2>
+    <p class="hint">所有計算都在你的瀏覽器裡完成，輸入的數字不會傳到伺服器。</p>
+    <div class="grid">{TOOLS.map((t) => <a class="card" href={`/tools/${t.slug}/`}><Icon name="tool" /><h3>{t.name}</h3><p>{t.short}</p></a>)}</div>
+  </div></section>
+
+  <!-- 第五屏：科技業人士金融學習地圖 -->
+  <section class="section alt"><div class="wrap">
+    <span class="eyebrow">TECH PATH</span><h2>科技業人士金融學習地圖</h2>
+    <ol class="path">{path.map(([t, d, u]) => <li><h3 style="margin:.3em 0"><a href={u}>{t}</a></h3><p class="hint" style="margin:0">{d}</p></li>)}</ol>
+  </div></section>
+
+  <!-- 第六屏：熱門金融知識 -->
+  <section class="section"><div class="wrap">
+    <span class="eyebrow">POPULAR</span><h2>熱門金融知識</h2>
+    <div class="grid g2">{popular.map((a) => <a class="card" href={`/articles/${a!.id}/`}><span class="badge">{CATEGORIES[a!.data.category]}</span><h3>{a!.data.title}</h3><p>{a!.data.description}</p></a>)}</div>
+  </div></section>
+
+  <!-- 第七屏：免費金融指南 -->
+  <section class="section alt"><div class="wrap">
+    <span class="eyebrow">GUIDES</span><h2>免費金融指南</h2>
+    <div class="grid">
+      <a class="card" href="/guides/#first-mortgage"><Icon name="book" /><h3>第一次申請房貸檢查清單</h3><p>從財力證明到總費用比較，按順序準備。</p></a>
+      <a class="card" href="/guides/#credit-health"><Icon name="credit" /><h3>信用健檢指南</h3><p>如何申請本人信用報告、看懂評分與查詢紀錄。</p></a>
+      <a class="card" href="/guides/#pledge-safety"><Icon name="risk" /><h3>質押借款安全手冊</h3><p>維持率、追繳流程與壓力情境一次整理。</p></a>
+    </div>
+  </div></section>
+
+  <!-- 第八屏：電子報歷史內容預覽 -->
+  <section class="section"><div class="wrap">
+    <span class="eyebrow">NEWSLETTER</span><h2>電子報歷史內容</h2>
+    {issues.length ? <div class="grid g2">{issues.slice(0, 4).map((i) => <a class="card" href={`/newsletter/${i.date}/`}><span class="badge">第 {i.number} 期・{i.date}</span><h3>{i.subject.replace(/^Simon 金融早報 第 \d+ 期[^：]*：/, '')}</h3><p>{i.sections.filter((s: any) => s.items).reduce((n: number, s: any) => n + s.items.length, 0)} 則已查證政策資訊・1 則融資知識</p></a>)}</div>
+      : <p class="empty">第一期電子報產生後會出現在這裡。</p>}
+    <p style="margin-top:14px"><a href="/newsletter/archive/">電子報歷史存檔 →</a></p>
+  </div></section>
+
+  <!-- 第九屏：Simon 品牌與經歷 -->
+  <section class="section alt"><div class="wrap" style="display:grid;grid-template-columns:200px 1fr;gap:28px;align-items:center">
+    <img src="/founder.jpg" alt="Simon 哥（Simon Chao）" width="200" height="250" style="border-radius:12px;object-fit:cover;aspect-ratio:4/5" loading="lazy" />
+    <div><span class="eyebrow">ABOUT</span><h2 style="margin-top:0">關於 Simon</h2>
+      <p>{S.founder.bio[0]}</p><p>{S.founder.bio[1]}</p>
+      <p><a href="/about/">了解 Simon 與本站編輯原則 →</a></p></div>
+  </div></section>
+
+  <!-- 第十屏：官方資料來源、編輯政策、隱私權 -->
+  <section class="section"><div class="wrap">
+    <span class="eyebrow">TRUST</span><h2>資料來源、編輯與隱私</h2>
+    <div class="grid">
+      <a class="card" href="/sources/"><Icon name="globe" /><h3>官方資料來源</h3><p>Fed、FRED、中央銀行、金管會等來源清單與每個來源的健康狀態。</p></a>
+      <a class="card" href="/editorial/"><Icon name="check" /><h3>編輯與查證政策</h3><p>綠／黃／紅三級發布機制，以及 AI 在本站做什麼、不做什麼。</p></a>
+      <a class="card" href="/privacy/"><Icon name="shield" /><h3>隱私權政策</h3><p>只收 Email、雙重確認、一鍵退訂，可申請查詢或刪除個資。</p></a>
+    </div>
+  </div></section>
+</Base>
+<style>@media (max-width: 700px) { .section .wrap[style*='200px'] { grid-template-columns: 1fr !important; } }</style>

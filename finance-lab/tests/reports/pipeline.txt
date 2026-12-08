@@ -1,0 +1,36 @@
+test_invalid (pipeline.tests.test_pipeline.AISchema.test_invalid) ... ok
+test_no_key_returns_none (pipeline.tests.test_pipeline.AISchema.test_no_key_returns_none) ... ok
+test_valid (pipeline.tests.test_pipeline.AISchema.test_valid) ... ok
+test_dedupe_similar_title (pipeline.tests.test_pipeline.FactCheck.test_dedupe_similar_title) ... ok
+test_duplicate_red (pipeline.tests.test_pipeline.FactCheck.test_duplicate_red) ... ok
+test_future_date_red (pipeline.tests.test_pipeline.FactCheck.test_future_date_red) ... ok
+test_green_rule_only (pipeline.tests.test_pipeline.FactCheck.test_green_rule_only) ... ok
+test_investment_advice_red (pipeline.tests.test_pipeline.FactCheck.test_investment_advice_red) ... ok
+test_number_mismatch_red (pipeline.tests.test_pipeline.FactCheck.test_number_mismatch_red) ... ok
+test_policy_change_goes_yellow (pipeline.tests.test_pipeline.FactCheck.test_policy_change_goes_yellow) ... ok
+test_score_weights_sum (pipeline.tests.test_pipeline.FactCheck.test_score_weights_sum) ... ok
+test_unreadable_source_red (pipeline.tests.test_pipeline.FactCheck.test_unreadable_source_red) ... ok
+test_excludes_unverified_and_has_required_parts (pipeline.tests.test_pipeline.Newsletter.test_excludes_unverified_and_has_required_parts) ... [ok] newsletter: 第 1 期（daily）已產生，事件 1 則
+ok
+test_precheck_blocks_missing_unsubscribe (pipeline.tests.test_pipeline.Newsletter.test_precheck_blocks_missing_unsubscribe) ... [ok] newsletter: 第 1 期（daily）已產生，事件 1 則
+[fail] precheck: HTML 缺少：{{UNSUB_URL}}
+ok
+test_weekend_mode_and_no_fabrication (pipeline.tests.test_pipeline.Newsletter.test_weekend_mode_and_no_fabrication) ... [ok] newsletter: 第 2 期（knowledge_special）已產生，事件 0 則
+ok
+test_cbc_rates_sorted_newest_first (pipeline.tests.test_pipeline.Parsers.test_cbc_rates_sorted_newest_first) ... ok
+test_consumer_loans_roc_month (pipeline.tests.test_pipeline.Parsers.test_consumer_loans_roc_month) ... ok
+test_fred_csv_missing_values (pipeline.tests.test_pipeline.Parsers.test_fred_csv_missing_values) ... ok
+test_list_html (pipeline.tests.test_pipeline.Parsers.test_list_html) ... ok
+test_rss_and_timezone (pipeline.tests.test_pipeline.Parsers.test_rss_and_timezone) ... ok
+test_rss_invalid (pipeline.tests.test_pipeline.Parsers.test_rss_invalid) ... ok
+test_url_normalize_removes_tracking (pipeline.tests.test_pipeline.Parsers.test_url_normalize_removes_tracking) ... ok
+test_mask (pipeline.tests.test_pipeline.Security.test_mask) ... ok
+test_ssrf_blocks_unlisted_and_http (pipeline.tests.test_pipeline.Security.test_ssrf_blocks_unlisted_and_http) ... ok
+test_five_banks (pipeline.tests.test_pipeline.TaiwanParsers.test_five_banks) ... ok
+test_range_never_collapsed (pipeline.tests.test_pipeline.Transforms.test_range_never_collapsed) ... ok
+test_yoy (pipeline.tests.test_pipeline.Transforms.test_yoy) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 0.019s
+
+OK

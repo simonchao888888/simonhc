@@ -1,0 +1,195 @@
+import json, os, unittest
+from datetime import date
+from pathlib import Path
+os.environ["FIN_ENV"] = "test"
+from pipeline import ai, events, parsers, newsletter, indicators  # noqa: E402
+from pipeline.common import DATA, ALLOWED_HOSTS, FetchError, fetch, mask, save  # noqa: E402
+
+F = Path(__file__).parent / "fixtures"
+
+
+class Parsers(unittest.TestCase):
+    def test_rss_and_timezone(self):
+        items = parsers.rss((F / "fed.xml").read_bytes())
+        self.assertEqual(len(items), 2)  # 空標題、壞日期被排除
+        self.assertTrue(items[0]["published"].startswith("2026-12-10T03:00:00+08:00"))  # UTC→台北
+
+    def test_rss_invalid(self):
+        with self.assertRaises(ValueError):
+            parsers.rss(b"<html>not rss")
+
+    def test_url_normalize_removes_tracking(self):
+        a = parsers.norm_url("https://WWW.Federalreserve.gov/x.htm?utm_source=a&b=1#top")
+        self.assertEqual(a, "https://www.federalreserve.gov/x.htm?b=1")
+
+    def test_fred_csv_missing_values(self):
+        d = parsers.fred_csv((F / "fred_range.csv").read_bytes())
+        self.assertEqual(d["DFEDTARU"][-1], ("2026-01-02", None))
+        with self.assertRaises(ValueError):
+            parsers.fred_csv(b"foo,bar\n1,2\n")
+
+    def test_cbc_rates_sorted_newest_first(self):
+        rows = parsers.cbc_rates_html((F / "cbc_rates.html").read_bytes())
+        self.assertEqual(rows[0], {"date": "2024-03-22", "rediscount": 2.0, "secured": 2.375, "short": 4.25})
+        with self.assertRaises(ValueError):
+            parsers.cbc_rates_html("<html>改版</html>".encode())
+
+    def test_consumer_loans_roc_month(self):
+        rows = parsers.consumer_loans_csv((F / "loans.csv").read_bytes())
+        self.assertEqual(rows[-1], ("2025-08", 9912345.0))
+
+    def test_list_html(self):
+        raw = '<a href="/tw/cp-302-1-a.html">中央銀行理監事聯席會議決議新聞稿</a> 2026-12-18 <a href="https://evil.example/x">外站連結標題很長很長</a>'.encode()
+        out = parsers.list_html(raw, "https://www.cbc.gov.tw/tw/lp-302-1.html")
+        self.assertEqual(len(out), 1); self.assertEqual(out[0]["published"][:10], "2026-12-18")
+
+
+class TaiwanParsers(unittest.TestCase):
+    def test_five_banks(self):
+        t = "中央銀行公布115年10月五大銀行新承做放款加權平均利率：購屋貸款利率為2.198%，較上月上升0.012個百分點"
+        self.assertEqual(parsers.five_banks_mortgage_rate(t), 2.198)
+        self.assertEqual(parsers.roc_title_month("115年10月五大銀行新承做放款平均利率"), "2026-10")
+        self.assertIsNone(parsers.five_banks_mortgage_rate("資本支出貸款利率 2.5%"))
+
+
+class Transforms(unittest.TestCase):
+    def test_yoy(self):
+        self.assertEqual(indicators._yoy([("2025-01-01", 100.0), ("2026-01-01", 102.7)]), [("2026-01-01", 2.7)])
+
+    def test_range_never_collapsed(self):
+        ind = next(i for i in json.loads((Path(__file__).parents[1] / "sources.json").read_text())["indicators"] if i["id"] == "fed_target")
+        self.assertEqual(ind["kind"], "range")
+
+
+class Security(unittest.TestCase):
+    def test_ssrf_blocks_unlisted_and_http(self):
+        with self.assertRaises(FetchError):
+            fetch("https://169.254.169.254/latest/meta-data")
+        with self.assertRaises(FetchError):
+            fetch("http://www.federalreserve.gov/feeds/press_all.xml")
+        self.assertNotIn("localhost", ALLOWED_HOSTS)
+
+    def test_mask(self):
+        self.assertNotIn("a@b.com", mask("user a@b.com failed"))
+        self.assertNotIn("abcdef123456", mask("sk-ant-abcdef123456xyz"))
+
+
+class AISchema(unittest.TestCase):
+    good = {"event_name": "x", "institution": "Fed", "published_date": "2026-12-09", "effective_date": None, "source_url": "https://x",
+            "key_numbers": [{"label": "上限", "value": "3.75", "unit": "%"}], "change_before_after": None, "summary_zh": "維持 3.50% 至 3.75%",
+            "principle": "", "relevance_tw_worker": "", "relevance_tech": "", "financing_impact": "", "uncertainty": "", "terms": [], "related_articles": [],
+            "chart_data": None, "scores": {"financing": 90, "taiwan": 70, "credibility": 100, "education": 80, "timeliness": 100},
+            "involves_policy_change": True, "involves_investment_advice": False}
+
+    def test_valid(self):
+        self.assertEqual(ai.validate(self.good), [])
+
+    def test_invalid(self):
+        bad = dict(self.good); bad.pop("summary_zh"); bad["scores"] = {"financing": 120}
+        errs = ai.validate(bad)
+        self.assertTrue(any("summary_zh" in e for e in errs)); self.assertTrue(any("scores" in e for e in errs))
+
+    def test_no_key_returns_none(self):
+        for k in ("ANTHROPIC_API_KEY", "OPENAI_API_KEY", "GEMINI_API_KEY"):
+            os.environ.pop(k, None)
+        self.assertIsNone(ai.extract({"url": "https://x", "title": "t", "institution": "i"}, []))
+
+
+class FactCheck(unittest.TestCase):
+    def item(self, **ex):
+        it = {"title": "FOMC statement", "url_key": "k1", "published": "2026-12-01T00:00:00+08:00", "extract": None}
+        if ex:
+            it["extract"] = {**AISchema.good, **ex}
+        return it
+
+    def test_green_rule_only(self):
+        it = self.item(); it["title"] = "Board announces approval of application"
+        self.assertEqual(events.verify(it, "Board announces approval of application by X", [])[0], "green")
+
+    def test_policy_change_goes_yellow(self):
+        tier, _ = events.verify(self.item(summary_zh="維持 3.50 至 3.75"), "target range 3-1/2 3.50 3.75 percent", [])
+        self.assertEqual(tier, "yellow")
+
+    def test_number_mismatch_red(self):
+        tier, checks = events.verify(self.item(summary_zh="利率調升至 4.25"), "target range 3.50 3.75", [])
+        self.assertEqual(tier, "red"); self.assertTrue(any("不一致" in c for c in checks))
+
+    def test_investment_advice_red(self):
+        self.assertEqual(events.verify(self.item(summary_zh="建議買進銀行股"), "x", [])[0], "red")
+
+    def test_unreadable_source_red(self):
+        self.assertEqual(events.verify(self.item(), "", [])[0], "red")
+
+    def test_duplicate_red(self):
+        self.assertEqual(events.verify(self.item(), "FOMC statement", [{"url_key": "k1"}])[0], "red")
+
+    def test_future_date_red(self):
+        it = self.item(); it["published"] = "2999-01-01"
+        self.assertEqual(events.verify(it, "FOMC statement", [])[0], "red")
+
+    def test_dedupe_similar_title(self):
+        docs = [{"title": "中央銀行理監事聯席會議決議", "url": "https://www.cbc.gov.tw/a", "published": "2026-12-18"},
+                {"title": "中央銀行理監事聯席會議決議 ", "url": "https://www.cbc.gov.tw/b", "published": "2026-12-18"}]
+        self.assertEqual(len(events.dedupe(docs, [])), 1)
+
+    def test_score_weights_sum(self):
+        self.assertAlmostEqual(sum(events.WEIGHTS.values()), 1.0)
+        self.assertEqual(events.total({k: 100 for k in events.WEIGHTS}), 100)
+
+
+class Newsletter(unittest.TestCase):
+    def setUp(self):
+        save("events.json", {"items": [
+            {"id": "g1", "title": "已查證綠色事件", "institution": "Fed", "country": "US", "published": "2026-12-08T03:00:00+08:00", "url": "https://www.federalreserve.gov/a", "tier": "green", "newsletter_candidate": True},
+            {"id": "y1", "title": "未審核黃色事件", "institution": "央行", "country": "TW", "published": "2026-12-08T03:00:00+08:00", "url": "https://www.cbc.gov.tw/b", "tier": "yellow", "newsletter_candidate": False}]})
+        save("indicators.json", {"items": [{"name": "美國聯邦基金目標利率區間", "unit": "%", "value": [3.5, 3.75], "period": "2026-12-01", "status": "ok"}]})
+        save("calendar.json", {"items": [{"date": "2026-12-10", "title": "FOMC 會議"}]})
+        save("notes.json", {"items": [{"title": "筆記", "body": "內容"}]})
+
+    def test_excludes_unverified_and_has_required_parts(self):
+        i = newsletter.build(date(2026, 12, 8))
+        self.assertIn("已查證綠色事件", i["html"]); self.assertNotIn("未審核黃色事件", i["html"])
+        for need in ("{{UNSUB_URL}}", "{{PREFS_URL}}", "隱私權政策", "網頁版", "3.50%–3.75%"):
+            self.assertIn(need, i["html"])
+        self.assertIn("{{UNSUB_URL}}", i["text"])
+
+    def test_weekend_mode_and_no_fabrication(self):
+        save("events.json", {"items": []})
+        i = newsletter.build(date(2026, 12, 12))  # 週六、無新聞
+        self.assertEqual(i["mode"], "knowledge_special")
+        self.assertIn("沒有新的已查證", i["html"])
+
+    def test_precheck_blocks_missing_unsubscribe(self):
+        from pipeline import run
+        i = newsletter.build(date(2026, 12, 8))
+        p = DATA / "newsletters/2026-12-08.json"
+        j = json.loads(p.read_text()); j["html"] = j["html"].replace("{{UNSUB_URL}}", ""); p.write_text(json.dumps(j))
+        self.assertFalse(run.precheck(date(2026, 12, 8))["ok"])
+
+
+if __name__ == "__main__":
+    unittest.main()
+
+
+class CbcOpenData(unittest.TestCase):
+    def test_month_formats_and_five_banks_table(self):
+        self.assertEqual(parsers.roc_month("2025M08"), "2025-08")
+        rows = [["期間", "購屋貸款", ""], ["", "金額", "利率"], ["115/09", "50,000", "2.201"], ["115/10", "52,000", "2.212"], ["*註", "", ""]]
+        self.assertEqual(parsers.five_banks_from_table(rows), ("2026-10", 2.212))
+        self.assertEqual(parsers.five_banks_from_table(rows, want="2026-09"), ("2026-09", 2.201))
+        self.assertIsNone(parsers.five_banks_from_table(rows, want="2026-11"))
+
+    def test_cbc_opendata_csv(self):
+        raw = '"期間","消費者貸款-小計-原始值","消費者貸款-小計-年增率","消費者貸款-購置住宅貸款-原始值"\n"1988M01","-","-","-"\n"2026M09","11,000,000","3.1","9,912,345"\n'.encode()
+        self.assertEqual(parsers.consumer_loans_csv(raw)[-1], ("2026-09", 9912345.0))
+
+
+class Dgbas(unittest.TestCase):
+    def test_cpi_xml(self):
+        raw = '<?xml version="1.0" encoding="utf-8"?><DataSet><Obs><Item>總指數(指數基期：民國110年=100)</Item><TIME_PERIOD>2026M10</TIME_PERIOD><FREQ>M</FREQ><TYPE>原始值</TYPE><Item_VALUE>110.2</Item_VALUE></Obs><Obs><Item>總指數(指數基期：民國110年=100)</Item><TIME_PERIOD>2026M10</TIME_PERIOD><FREQ>M</FREQ><TYPE>年增率(%)</TYPE><Item_VALUE>2.31</Item_VALUE></Obs><Obs><Item>食物類</Item><TIME_PERIOD>2026M10</TIME_PERIOD><TYPE>年增率(%)</TYPE><Item_VALUE>9.9</Item_VALUE></Obs></DataSet>'.encode()
+        self.assertEqual(parsers.dgbas_cpi_yoy(raw), [("2026-10", 2.31)])
+
+    def test_roc_month_rejects_bad(self):
+        self.assertIsNone(parsers.roc_month("2026"))
+        self.assertIsNone(parsers.roc_month("11513"))
+        self.assertEqual(parsers.roc_month("115/10"), "2026-10")
