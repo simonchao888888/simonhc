@@ -29,12 +29,20 @@ def sheet(group: str, cands: list[dict]) -> Path:
     d, f = ImageDraw.Draw(img), font(14)
     for i, c in enumerate(cands):
         x, y = (i % COLS) * TILE_W, (i // COLS) * (TILE_H + 22)
-        try:
-            t = Image.open(io.BytesIO(get_bytes(c["thumb_url"], timeout=40))).convert("RGB")
+        t, err = None, None
+        for url in (c["thumb_url"], c.get("full_url")):  # Openverse 縮圖常被限流：改抓原圖再縮小
+            if not url:
+                continue
+            try:
+                t = Image.open(io.BytesIO(get_bytes(url, timeout=40))).convert("RGB")
+                break
+            except Exception as e:
+                err = e
+        if t:
             t.thumbnail((TILE_W - 4, TILE_H - 4))
             img.paste(t, (x + (TILE_W - t.width) // 2, y + (TILE_H - t.height) // 2))
-        except Exception as e:  # 縮圖失敗也保留編號，方便對照
-            d.text((x + 8, y + 80), f"thumb error {type(e).__name__}", fill="red", font=f)
+        else:  # 縮圖失敗也保留編號，方便對照
+            d.text((x + 8, y + 80), f"thumb error {type(err).__name__}", fill="red", font=f)
         tag = f"#{i} {c['license']} {c['width']}x{c['height']} {c.get('quality', '')}"
         d.rectangle([x, y + TILE_H, x + TILE_W - 2, y + TILE_H + 20], fill="#10243A")
         d.text((x + 4, y + TILE_H + 3), tag[:44], fill="white", font=f)
@@ -45,12 +53,15 @@ def sheet(group: str, cands: list[dict]) -> Path:
 
 
 def run(groups: list[str] | None = None) -> None:
-    spec = json.loads((Path(__file__).with_name("queries.json")).read_text("utf-8"))["groups"]
+    doc = json.loads((Path(__file__).with_name("queries.json")).read_text("utf-8"))
+    spec, refresh = doc["groups"], set(doc.get("refresh", []))
     OUT.mkdir(exist_ok=True)
     all_out = json.loads((OUT / "candidates.json").read_text("utf-8")) if (OUT / "candidates.json").exists() else {}
     for g, queries in spec.items():
         if groups and g not in groups:
             continue
+        if not groups and g in all_out and g not in refresh:
+            continue  # 已探索過的組別不重跑（要重跑就列進 queries.json 的 refresh）
         seen, cands = set(), []
         for prov, q in queries:
             p = PROVIDERS[prov]

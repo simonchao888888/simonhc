@@ -92,15 +92,20 @@ def run() -> dict:
         if near:
             report["skipped"].append((aid, f"與 {near} 近似重複")); continue
         seen_hash[h], seen_dhash[aid] = aid, dh
-        master = images.crop_ratio(img, tuple(e.get("focal", (50, 50))))
-        base = PUBLIC / "media" / catg / f"{aid}-{h[:8]}"
+        # 主體位置（原圖百分比）→ 3:2 母版的裁切範圍 → 主體在母版中的位置（給 CSS object-position 與社群圖）
+        subject = tuple(e.get("subject") or e.get("focal") or (50, 50))
+        box = images.crop_box(img.size, subject)
+        focal = images.focal_in_box(img.size, box, subject)
+        # 檔名含「原圖內容＋裁切＋壓縮版本」的雜湊：換裁切或壓縮參數就換檔名，長效快取不會拿到舊圖
+        variant = images.sha256(f"{h}:{box}:{images.ENC_VERSION}".encode())[:8]
+        base = PUBLIC / "media" / catg / f"{aid}-{variant}"
         roles = e.get("roles", [])
         widths = images.HERO_WIDTHS if ("hero" in roles or catg == "hero") else images.WIDTHS
         old = existing.get(aid)
-        if old and old.get("content_hash") == h and all((PUBLIC / old["storage_path"].lstrip("/")).with_name(n).exists() for n in old.get("files", {})):
+        if old and old.get("storage_path") == f"/media/{catg}/{aid}-{variant}" and all((PUBLIC / old["storage_path"].lstrip("/")).with_name(n).exists() for n in old.get("files", {})):
             files, made, jpeg = old["files"], old["widths"], old["jpeg_width"]
         else:
-            d = images.derivatives(master, base, widths)
+            d = images.derivatives(img.crop(box), base, widths)
             files, made, jpeg = d["sizes"], d["widths"], d["jpeg"]
         top = max(made)
         assets.append({
@@ -109,9 +114,9 @@ def run() -> dict:
             "title": c.title[:160], "source_url": c.source_url, "provider": c.provider, "provider_name": PROVIDER_NAME.get(c.provider, c.provider),
             "license_type": lic, "license_name": ALLOWED[lic], "license_url": LICENSE_URL.get(lic, ""), "author": c.author,
             "attribution": c.attribution, "usage_rights": usage_rights(lic, c.provider), "ai_generated": False, "tier": 3,
-            "alt_text": e["alt"], "focal": e.get("focal", [50, 50]), "width": top, "height": round(top / images.RATIO),
+            "alt_text": e["alt"], "focal": focal, "subject": list(subject), "crop": [round(v / d * 100, 1) for v, d in zip(box, img.size * 2)], "width": top, "height": round(top / images.RATIO),
             "file_size": sum(files.values()), "files": files, "widths": made, "jpeg_width": jpeg,
-            "storage_path": f"/media/{catg}/{aid}-{h[:8]}", "content_hash": h, "dhash": dh, "original_size": [c.width, c.height],
+            "storage_path": f"/media/{catg}/{aid}-{variant}", "content_hash": h, "dhash": dh, "original_size": [c.width, c.height],
             "created_at": (old or {}).get("created_at", now), "last_used_at": (old or {}).get("last_used_at"), "usage_count": (old or {}).get("usage_count", 0),
         })
         report["ok"].append(aid)

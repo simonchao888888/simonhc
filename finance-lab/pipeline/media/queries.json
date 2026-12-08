@@ -1,5 +1,6 @@
 {
-  "_說明": "圖片探索查詢（只在功能分支執行）：每組最多 54 張候選，產生一張縮圖總表供人工目視挑選，挑選結果寫入 catalog.json。",
+  "_說明": "圖片探索查詢（只在功能分支執行）：每組最多 54 張候選，產生一張縮圖總表供人工目視挑選，挑選結果寫入 catalog.json。已探索過的組別不會重跑；要重跑請把組名加進 refresh。",
+  "refresh": [],
   "groups": {
     "hero": [
       [
@@ -253,6 +254,94 @@
       [
         "commons",
         "Washington DC Federal Reserve"
+      ]
+    ],
+    "tech-more": [
+      [
+        "commons",
+        "data center server racks"
+      ],
+      [
+        "commons",
+        "server room data centre"
+      ],
+      [
+        "commons",
+        "fiber optic cables network"
+      ],
+      [
+        "openverse",
+        "data center"
+      ],
+      [
+        "openverse",
+        "mobile payment smartphone"
+      ]
+    ],
+    "business-more": [
+      [
+        "commons",
+        "industrial park Taiwan factory"
+      ],
+      [
+        "commons",
+        "warehouse shelves pallets"
+      ],
+      [
+        "commons",
+        "Taiwan machine tool factory"
+      ],
+      [
+        "openverse",
+        "small business shop owner"
+      ],
+      [
+        "openverse",
+        "business meeting office"
+      ]
+    ],
+    "insurance-more": [
+      [
+        "commons",
+        "fire insurance mark plaque"
+      ],
+      [
+        "commons",
+        "lifebuoy ring"
+      ],
+      [
+        "commons",
+        "hospital corridor"
+      ],
+      [
+        "openverse",
+        "insurance documents"
+      ],
+      [
+        "openverse",
+        "life jacket safety"
+      ]
+    ],
+    "realestate-more": [
+      [
+        "commons",
+        "construction crane residential building Taiwan"
+      ],
+      [
+        "commons",
+        "building construction site Taipei"
+      ],
+      [
+        "openverse",
+        "house keys"
+      ],
+      [
+        "openverse",
+        "real estate contract signing"
+      ],
+      [
+        "openverse",
+        "house model coins"
       ]
     ]
   }

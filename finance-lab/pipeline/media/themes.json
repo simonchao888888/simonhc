@@ -15,7 +15,7 @@
     "stocks": {
       "zh": "股票", "en": "Equities", "desc": "證券交易、股票質押與金融市場：維持率、追繳與斷頭機制的原理（不提供個股推薦）。",
       "learn": "asset", "icon": "chart",
-      "keywords": ["股票", "股市", "證券", "質押", "維持率", "融資融券", "上市", "櫃買", "證交所", "基金", "ETF", "追繳", "斷頭", "stock", "equity", "securities", "exchange", "shares", "margin"]
+      "keywords": ["股票", "股市", "證券", "證券期貨", "期貨", "質押", "維持率", "融資融券", "上市", "上市櫃", "公開發行", "櫃買", "證交所", "基金", "ETF", "追繳", "斷頭", "stock", "equity", "securities", "exchange", "shares", "margin"]
     },
     "banking": {
       "zh": "銀行", "en": "Banking", "desc": "銀行授信、信用評分與各類貸款：銀行怎麼審核你，借錢的總成本怎麼比。",

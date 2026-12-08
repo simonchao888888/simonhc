@@ -10,6 +10,7 @@ WIDTHS = [480, 960, 1600]          # 一般圖片
 HERO_WIDTHS = [480, 960, 1600, 1920]
 EMAIL_W = 960                      # 電子報與社群分享用 JPEG
 AVIF_Q, WEBP_Q, JPEG_Q = 50, 74, 80
+ENC_VERSION = 1                    # 改了尺寸或壓縮參數就加 1：檔名跟著變，瀏覽器的長效快取不會拿到舊檔
 
 
 def sha256(b: bytes) -> str:
@@ -19,7 +20,7 @@ def sha256(b: bytes) -> str:
 def dhash(img: Image.Image, size: int = 8) -> str:
     """差異雜湊：縮成 9×8 灰階，比較相鄰像素。兩張圖漢明距離 ≤ 6 視為近似重複。"""
     g = img.convert("L").resize((size + 1, size), Image.Resampling.LANCZOS)
-    px = list(g.getdata())
+    px = list(g.tobytes())
     bits = 0
     for r in range(size):
         for c in range(size):
@@ -31,17 +32,34 @@ def hamming(a: str, b: str) -> int:
     return bin(int(a, 16) ^ int(b, 16)).count("1")
 
 
-def crop_ratio(img: Image.Image, focal: tuple[float, float] = (50, 50), ratio: float = RATIO) -> Image.Image:
-    """依焦點（百分比）裁成指定比例。"""
-    w, h = img.size
-    fx, fy = focal[0] / 100, focal[1] / 100
+def crop_box(size: tuple[int, int], subject: tuple[float, float] = (50, 50), ratio: float = RATIO) -> tuple[int, int, int, int]:
+    """以主體位置（原圖百分比）為中心、裁成指定比例的範圍；碰到邊界時往內收，不留白。"""
+    w, h = size
+    fx, fy = subject[0] / 100, subject[1] / 100
     if w / h > ratio:                       # 太寬：裁左右
         nw = round(h * ratio)
         x = min(max(round(fx * w - nw / 2), 0), w - nw)
-        return img.crop((x, 0, x + nw, h))
+        return (x, 0, x + nw, h)
     nh = round(w / ratio)                   # 太高：裁上下
     y = min(max(round(fy * h - nh / 2), 0), h - nh)
-    return img.crop((0, y, w, y + nh))
+    return (0, y, w, y + nh)
+
+
+def crop_ratio(img: Image.Image, focal: tuple[float, float] = (50, 50), ratio: float = RATIO) -> Image.Image:
+    """依主體位置（百分比）裁成指定比例。"""
+    return img.crop(crop_box(img.size, focal, ratio))
+
+
+def focal_in_box(size: tuple[int, int], box: tuple[int, int, int, int], subject: tuple[float, float]) -> list[float]:
+    """主體在原圖的位置換算成在裁切後母版中的位置（百分比）。
+
+    網站用它當 CSS object-position、社群圖用它決定二次裁切：object-position X% 會把圖片 X% 處對齊版位 X% 處，
+    所以填入主體在母版中的位置，主體就一定留在畫面內。"""
+    w, h = size
+    x0, y0, x1, y1 = box
+    fx = (subject[0] / 100 * w - x0) / max(x1 - x0, 1) * 100
+    fy = (subject[1] / 100 * h - y0) / max(y1 - y0, 1) * 100
+    return [round(min(max(fx, 0.0), 100.0), 1), round(min(max(fy, 0.0), 100.0), 1)]
 
 
 def open_image(b: bytes) -> Image.Image:
