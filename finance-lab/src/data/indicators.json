@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-08T13:27:56+08:00",
+ "updated_at": "2026-12-08T13:34:38+08:00",
  "items": [
   {
    "id": "fed_target",
@@ -123,7 +123,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-08T13:27:41+08:00",
+   "fetched_at": "2026-12-08T13:34:30+08:00",
    "revisions": [],
    "stale": false
   },
@@ -209,7 +209,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-08T13:27:43+08:00",
+   "fetched_at": "2026-12-08T13:34:33+08:00",
    "revisions": [],
    "stale": false
   },
@@ -371,7 +371,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-08T13:27:43+08:00",
+   "fetched_at": "2026-12-08T13:34:33+08:00",
    "revisions": [],
    "stale": false
   },
@@ -533,7 +533,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-08T13:27:44+08:00",
+   "fetched_at": "2026-12-08T13:34:33+08:00",
    "revisions": [],
    "stale": false
   },
@@ -695,7 +695,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-08T13:27:44+08:00",
+   "fetched_at": "2026-12-08T13:34:33+08:00",
    "revisions": [],
    "stale": false
   },
@@ -857,7 +857,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-08T13:27:45+08:00",
+   "fetched_at": "2026-12-08T13:34:33+08:00",
    "revisions": [],
    "stale": false
   },
@@ -1019,7 +1019,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-08T13:27:45+08:00",
+   "fetched_at": "2026-12-08T13:34:33+08:00",
    "revisions": [],
    "stale": false
   },
@@ -1056,8 +1056,8 @@
    "origin": "中央銀行",
    "page": "https://www.cbc.gov.tw/tw/lp-302-1.html",
    "explain": "台銀、合庫銀、土銀、華銀、一銀當月新承做購屋貸款的加權平均利率，約於次月下旬公布。它是平均值，不等於任何個人可取得的利率。",
-   "status": "pending",
-   "note": "機器可讀的官方端點尚未完成驗證，暫不顯示數值（見 BLOCKERS.md）。"
+   "status": "error",
+   "note": "尚未取得資料。"
   },
   {
    "id": "tw_mortgage_balance",
@@ -1229,7 +1229,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-08T13:27:56+08:00",
+   "fetched_at": "2026-12-08T13:34:38+08:00",
    "revisions": [],
    "stale": true
   }

@@ -1,20 +1,20 @@
 {
  "fred_csv": {
-  "last_success_at": "2026-12-08T13:27:56+08:00",
+  "last_success_at": "2026-12-08T13:34:38+08:00",
   "last_error_at": null,
   "retry_count": 0,
   "health_status": "healthy",
   "last_error": null
  },
  "cbc_rates_page": {
-  "last_success_at": "2026-12-08T13:27:43+08:00",
+  "last_success_at": "2026-12-08T13:34:33+08:00",
   "last_error_at": null,
   "retry_count": 0,
   "health_status": "healthy",
   "last_error": null
  },
  "fed_press_all": {
-  "last_success_at": "2026-12-08T13:27:56+08:00",
+  "last_success_at": "2026-12-08T13:34:38+08:00",
   "last_error_at": null,
   "retry_count": 0,
   "health_status": "healthy",
@@ -22,7 +22,7 @@
   "last_items": 20
  },
  "fed_monetary": {
-  "last_success_at": "2026-12-08T13:27:56+08:00",
+  "last_success_at": "2026-12-08T13:34:38+08:00",
   "last_error_at": null,
   "retry_count": 0,
   "health_status": "healthy",
@@ -30,7 +30,7 @@
   "last_items": 15
  },
  "cbc_press": {
-  "last_success_at": "2026-12-08T13:27:57+08:00",
+  "last_success_at": "2026-12-08T13:34:39+08:00",
   "last_error_at": null,
   "retry_count": 0,
   "health_status": "healthy",
@@ -38,7 +38,7 @@
   "last_items": 20
  },
  "fsc_news": {
-  "last_success_at": "2026-12-08T13:28:00+08:00",
+  "last_success_at": "2026-12-08T13:34:41+08:00",
   "last_error_at": null,
   "retry_count": 0,
   "health_status": "healthy",
@@ -46,7 +46,7 @@
   "last_items": 14
  },
  "ecb_press": {
-  "last_success_at": "2026-12-08T13:28:00+08:00",
+  "last_success_at": "2026-12-08T13:34:42+08:00",
   "last_error_at": null,
   "retry_count": 0,
   "health_status": "healthy",

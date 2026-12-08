@@ -68,5 +68,47 @@
   "job": "precheck",
   "status": "ok",
   "msg": "通過，7 個連結"
+ },
+ {
+  "at": "2026-12-08T13:34:36+08:00",
+  "env": "production",
+  "job": "indicators",
+  "status": "error",
+  "msg": "tw_mortgage_rate: 無法從新聞稿解析購屋貸款利率：https://www.cbc.gov.tw/tw/cp-302-194209-e9729-1.html"
+ },
+ {
+  "at": "2026-12-08T13:34:38+08:00",
+  "env": "production",
+  "job": "indicators",
+  "status": "error",
+  "msg": "tw_mortgage_balance: CSV 沒有可用資料列"
+ },
+ {
+  "at": "2026-12-08T13:34:38+08:00",
+  "env": "production",
+  "job": "indicators",
+  "status": "partial",
+  "msg": "成功 8、失敗 2"
+ },
+ {
+  "at": "2026-12-08T13:34:46+08:00",
+  "env": "production",
+  "job": "events",
+  "status": "error",
+  "msg": "TypeError: 'NoneType' object is not subscriptable"
+ },
+ {
+  "at": "2026-12-08T13:34:46+08:00",
+  "env": "production",
+  "job": "newsletter",
+  "status": "ok",
+  "msg": "第 1 期（daily）已產生，事件 1 則"
+ },
+ {
+  "at": "2026-12-08T13:34:46+08:00",
+  "env": "production",
+  "job": "precheck",
+  "status": "ok",
+  "msg": "通過，7 個連結"
  }
 ]
