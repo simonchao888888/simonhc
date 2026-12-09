@@ -42,6 +42,7 @@ const articles = defineCollection({
     reviewed: z.boolean().default(false),                // 真人審閱後才改 true；AI 不得自行改
     theme: z.enum(['realestate', 'bonds', 'stocks', 'banking', 'insurance', 'tech', 'business', 'policy']).optional(), // 視覺主題（八大主題）
     cover: z.string().optional(),                        // 封面圖 asset_id（未填由配對引擎挑選）
+    flow: z.object({ title: z.string(), steps: z.array(z.object({ t: z.string(), d: z.string() })).min(3).max(8) }).optional(), // 制度流程圖
     diagrams: z.array(z.enum(['amortization', 'grace', 'bond-price-yield', 'bond-cashflow', 'pledge', 'credit-process', 'policy-loan', 'balance-sheet', 'transmission', 'business-financing'])).default([]),
   }),
 });

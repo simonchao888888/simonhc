@@ -19,8 +19,43 @@ def articles() -> list[dict]:
         summ = re.findall(r"^\s+-\s+(.+)$", fm.split("summary:", 1)[1].split("\n", 1)[1] if "summary:" in fm else "", flags=re.M)
         summ = [s.strip().strip("'\"") for s in summ][:3]
         out.append({"slug": p.stem, "title": g("title"), "description": g("description"), "category": g("category"), "order": int(g("order") or 99), "summary": summ,
-                    "theme": g("theme") or None, "cover": g("cover") or None})
+                    "theme": g("theme") or None, "cover": g("cover") or None, "case": chart_case(fm), "sources": sources_of(fm)[:2]})
     return sorted(out, key=lambda a: a["order"])
+
+
+def chart_case(fm: str) -> dict | None:
+    """文章 frontmatter 的 chart（假設案例）→ 電子報「數字案例」：標題、前 3 組數值、假設說明。"""
+    m = re.search(r"^chart:\n((?:[ ]{2}.*\n?)+)", fm, flags=re.M)
+    if not m:
+        return None
+    b = m.group(1)
+    title = re.search(r'^  title:\s*"?(.+?)"?\s*$', b, flags=re.M)
+    unit = re.search(r'^  unit:\s*"?(.+?)"?\s*$', b, flags=re.M)
+    labels = re.search(r"^  labels:\s*\[(.+)\]", b, flags=re.M)
+    vals = re.search(r"values:\s*\[([^\]]+)\]", b)
+    note = re.search(r'^  note:\s*"?(.+?)"?\s*$', b, flags=re.M)
+    if not (title and labels and vals):
+        return None
+    ls = [x.strip().strip("'\"") for x in labels.group(1).split(",")]
+    vs = [x.strip() for x in vals.group(1).split(",")]
+    u = unit.group(1) if unit else ""
+    pairs = [f"{l}：{float(v):,.10g} {u}".rstrip() for l, v in zip(ls, vs)][:3]
+    return {"title": title.group(1), "pairs": pairs, "note": note.group(1) if note else ""}
+
+
+def sources_of(fm: str) -> list[dict]:
+    return [{"name": n, "url": u} for n, u in re.findall(r'\{\s*name:\s*"([^"]+)",\s*url:\s*"([^"]+)"\s*\}', fm)]
+
+
+def pick_quiz(day: date, slug: str | None) -> dict | None:
+    items = load("quiz.json", {"items": []}).get("items", [])
+    if not items:
+        return None
+    own = [q for q in items if slug and q.get("article") == slug]
+    return own[0] if own else items[day.toordinal() % len(items)]
+
+
+MONITOR = ["fed_target", "us_10y", "us_10y2y", "tw_rediscount", "tw_mortgage_rate", "tw_interbank", "tw_m2", "usd_twd"]
 
 
 def pick_article(day: date, arts: list[dict]) -> dict | None:
@@ -82,8 +117,15 @@ def fmt_ind(i: dict) -> str | None:
         val = f"{v:,.0f} {i['unit']}"
     if i["unit"] == "新台幣／美元":
         val = f"{v:.3f}"
+    if i["unit"] == "百分點":
+        val = f"{v:+.2f} 個百分點"
     tag = "（資料延遲）" if i.get("status") == "stale" or i.get("stale") else ""
-    return f"{i['name']}：{val}（{i['period']}）{tag}"
+    if i.get("freq") == "event":  # 政策利率：標示起適用日，不把擷取日當成新數據
+        h = i.get("history") or []
+        when = f"自 {(h[-1]['date'] if h else i['period'])[:10]} 起適用"
+    else:
+        when = f"資料期間 {i['period'][:10] if i.get('freq') == 'daily' else i['period'][:7]}"
+    return f"{i['name']}：{val}（{when}）{tag}"
 
 
 def build(day: date | None = None) -> dict:
@@ -101,12 +143,16 @@ def build(day: date | None = None) -> dict:
     fresh = [e for e in events if (e.get("published") or "")[:10] >= window and e.get("newsletter_candidate")]
     glob_ = [e for e in fresh if e["country"] != "TW"][:4]
     tw = [e for e in fresh if e["country"] == "TW"][:4]
-    mode = "weekly_review" if weekend and fresh else "knowledge_special" if weekend else "daily"
+    mode = "weekly_review" if weekend and fresh else "knowledge_special" if weekend else "daily" if fresh else "knowledge_feature"
     arts = articles()
     art = pick_article(day, arts)
     upcoming = [c for c in cal if day.isoformat() <= c["date"] <= (day + timedelta(days=7)).isoformat()][:6]
     note = notes[day.toordinal() % len(notes)] if notes else None
-    data_lines = [x for x in (fmt_ind(i) for i in inds) if x][:8]
+    by = {i.get("id"): i for i in inds}
+    data_lines = [x for x in (fmt_ind(by[k]) for k in MONITOR if k in by) if x]
+    if len(data_lines) < 4:
+        data_lines = [x for x in (fmt_ind(i) for i in inds) if x][:8]
+    quiz = pick_quiz(day, art and art["slug"])
 
     def ev(e):
         ex = e.get("extract") or {}
@@ -117,11 +163,15 @@ def build(day: date | None = None) -> dict:
         {"no": "01", "title": "全球金融政策", "items": [ev(e) for e in glob_], "empty": "過去 24 小時沒有新的已查證全球金融政策公告。"},
         {"no": "02", "title": "台灣金融政策", "items": [ev(e) for e in tw], "empty": "過去 24 小時沒有新的已查證台灣金融政策公告。"},
         {"no": "03", "title": "每日融資知識", "article": art and {**art, "url": f"{SITE}/articles/{art['slug']}/", "category_name": CAT.get(art["category"], "")}},
-        {"no": "04", "title": "核心金融數據", "lines": data_lines, "url": f"{SITE}/data/", "empty": "數據擷取中，請至網站核心數據頁查看最新狀態。"},
+        {"no": "04", "title": "資金成本觀測站", "lines": data_lines, "url": f"{SITE}/data/", "empty": "數據擷取中，請至網站核心數據頁查看最新狀態。"},
         {"no": "05", "title": "金融事件行事曆", "calendar": upcoming, "url": f"{SITE}/calendar/", "empty": "未來 7 天沒有已排定的重點事件。"},
         {"no": "06", "title": "Simon 金融知識筆記", "note": note},
+        {"no": "07", "title": "今日小測驗", "quiz": quiz},
     ]
-    label = {"daily": "", "weekly_review": "｜週末一週回顧", "knowledge_special": "｜週末知識專題"}[mode]
+    if mode == "knowledge_feature":  # 沒有新的重大官方公告：以已查證教育專題為主，政策欄位明確說明
+        sections[0]["empty"] = "今天沒有新的已查證重大官方公告，本期以已查證的金融教育專題為主。"
+        sections = [sections[2], sections[0], sections[1], *sections[3:]]
+    label = {"daily": "", "weekly_review": "｜週末一週回顧", "knowledge_special": "｜週末知識專題", "knowledge_feature": "｜今日知識專題"}[mode]
     lead_title = (glob_ + tw)[0]["title"] if (glob_ + tw) else (art["title"] if art else "今日金融知識")
     leads = [x for x in (glob_[:1] + tw[:1]) if x]
     cover, per = pick_images(leads, art)
@@ -129,6 +179,8 @@ def build(day: date | None = None) -> dict:
         for x, e in zip(s_.get("items") or [], (glob_ if s_["no"] == "01" else tw if s_["no"] == "02" else [])):
             if per.get(e["id"]):
                 x["image"] = per[e["id"]]
+    for k, s_ in enumerate(sections, 1):  # 教育專題調到第一時重新編號
+        s_["no"] = f"{k:02d}"
     subject = f"Simon 金融早報 第 {number} 期{label}：{lead_title[:40]}"
     issue = {"date": day.isoformat(), "number": number, "mode": mode, "subject": subject, "sections": sections,
              "built_at": iso(), "web_url": f"{SITE}/newsletter/{day.isoformat()}/", "event_ids": [e["id"] for e in glob_ + tw],
@@ -164,13 +216,26 @@ def render_html(i: dict) -> str:
                            + f'<br><a href="{E(x["url"])}" style="color:#2457A6;font-size:13px">官方原文</a>｜<a href="{E(x["web"])}" style="color:#2457A6;font-size:13px">網站完整內容</a></p>' for x in s["items"]) or f'<p style="color:#5A6675">{E(s["empty"])}</p>'
         elif "article" in s and s["article"]:
             a = s["article"]
-            body = f'<p style="margin:0 0 6px"><b>{E(a["title"])}</b>（{E(a["category_name"])}）</p><ul style="margin:0 0 8px;padding-left:20px">' + "".join(f"<li>{E(x)}</li>" for x in a["summary"]) + f'</ul><a href="{E(a["url"])}" style="color:#2457A6">閱讀 3 分鐘完整圖文 →</a>'
+            body = f'<p style="margin:0 0 6px"><b>{E(a["title"])}</b>（{E(a["category_name"])}）</p><ul style="margin:0 0 8px;padding-left:20px">' + "".join(f"<li>{E(x)}</li>" for x in a["summary"]) + "</ul>"
+            if a.get("case"):
+                c = a["case"]
+                body += (f'<div style="background:#F4F6F9;border-radius:6px;padding:10px 12px;margin:0 0 8px"><b style="font-size:13px;color:#7A6331">數字案例</b><br><span style="font-size:14px">{E(c["title"])}</span>'
+                         + "".join(f'<br>・{E(x)}' for x in c["pairs"]) + (f'<br><span style="color:#5A6675;font-size:12px">{E(c["note"])}</span>' if c["note"] else "") + "</div>")
+            if a.get("sources"):
+                body += '<p style="margin:0 0 6px;font-size:13px;color:#5A6675">官方依據：' + "、".join(f'<a href="{E(x["url"])}" style="color:#2457A6">{E(x["name"])}</a>' for x in a["sources"]) + "</p>"
+            body += f'<a href="{E(a["url"])}" style="color:#2457A6">閱讀 3 分鐘完整圖文 →</a>'
         elif "lines" in s:
             body = ("<ul style=\"margin:0;padding-left:20px\">" + "".join(f"<li>{E(x)}</li>" for x in s["lines"]) + "</ul>" if s["lines"] else f'<p style="color:#5A6675">{E(s["empty"])}</p>') + f'<p style="margin:8px 0 0"><a href="{E(s["url"])}" style="color:#2457A6;font-size:13px">看歷史圖表與資料來源 →</a></p>'
         elif "calendar" in s:
             body = ("<ul style=\"margin:0;padding-left:20px\">" + "".join(f"<li>{E(c['date'])}（{WEEKDAY[date.fromisoformat(c['date']).weekday()]}）{E(c['title'])}</li>" for c in s["calendar"]) + "</ul>") if s["calendar"] else f'<p style="color:#5A6675">{E(s["empty"])}</p>'
         elif "note" in s and s["note"]:
             body = f'<p style="margin:0 0 6px"><b>{E(s["note"]["title"])}</b></p><p style="margin:0">{E(s["note"]["body"])}</p>' + (f'<p style="margin:6px 0 0"><a href="{SITE}/articles/{E(s["note"]["article"])}/" style="color:#2457A6;font-size:13px">延伸閱讀 →</a></p>' if s["note"].get("article") else "")
+        elif "quiz" in s and s["quiz"]:
+            q = s["quiz"]
+            body = (f'<p style="margin:0 0 6px"><b>{E(q["q"])}</b></p><ol type="A" style="margin:0 0 10px;padding-left:22px">' + "".join(f"<li>{E(o)}</li>" for o in q["options"]) + "</ol>"
+                    + f'<p style="margin:0;color:#5A6675;font-size:13px">答案：{"ABCD"[q["answer"]]}。{E(q["explain"])}</p>')
+        if not body:
+            continue
         rows.append(f'<tr><td style="padding:18px 24px;border-top:1px solid #DCE2EA"><div style="color:#7A6331;font-weight:700;font-size:12px;letter-spacing:2px">{s["no"]}</div><h2 style="margin:2px 0 10px;font-size:18px;color:#10243A">{E(s["title"])}</h2>{body}</td></tr>')
     return f"""<!DOCTYPE html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{E(i['subject'])}</title></head>
 <body style="margin:0;background:#F4F6F9;font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',Arial,sans-serif;color:#1B2533;line-height:1.7;font-size:15px">
@@ -192,13 +257,19 @@ def render_text(i: dict) -> str:
         if "items" in s:
             out += [f"・{x['title']}（{x['institution']} {x['date']}）\n  {x['summary'] or ''}\n  官方原文：{x['url']}" for x in s["items"]] or [s["empty"]]
         elif "article" in s and s["article"]:
-            a = s["article"]; out += [a["title"], *[f"・{x}" for x in a["summary"]], a["url"]]
+            a = s["article"]; out += [a["title"], *[f"・{x}" for x in a["summary"]]]
+            if a.get("case"):
+                out += [f"數字案例：{a['case']['title']}", *[f"  ・{x}" for x in a["case"]["pairs"]]]
+            out += [*[f"官方依據：{x['name']} {x['url']}" for x in a.get("sources", [])], a["url"]]
         elif "lines" in s:
             out += [f"・{x}" for x in s["lines"]] or [s["empty"]]
         elif "calendar" in s:
             out += [f"・{c['date']} {c['title']}" for c in s["calendar"]] or [s["empty"]]
         elif "note" in s and s["note"]:
             out += [s["note"]["title"], s["note"]["body"]]
+        elif "quiz" in s and s["quiz"]:
+            q = s["quiz"]
+            out += [q["q"], *[f"  {'ABCD'[k]}. {o}" for k, o in enumerate(q["options"])], f"答案：{'ABCD'[q['answer']]}。{q['explain']}"]
         out.append("")
     out += ["——", "僅供金融教育參考，不構成投資、貸款、保險或稅務建議。", "訂閱偏好：{{PREFS_URL}}", "取消訂閱：{{UNSUB_URL}}", "營運主體：{{OPERATOR}}｜聯絡：{{CONTACT}}"]
     return "\n".join(out)

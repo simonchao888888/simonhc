@@ -41,7 +41,7 @@ def fetch_fred(series: list[str], start: str) -> dict:
 
 def build_one(ind: dict, prev: dict | None) -> dict:
     start = f"{date.today().year - 6}-01-01"
-    out = {k: ind[k] for k in ("id", "name", "unit", "kind", "freq", "origin", "page", "explain")}
+    out = {k: ind[k] for k in ("id", "name", "unit", "kind", "freq", "origin", "page", "explain", "group", "release") if k in ind}
     if ind.get("pending"):
         out.update(status="pending", note="機器可讀的官方端點尚未完成驗證，暫不顯示數值（見 BLOCKERS.md）。")
         return out
@@ -88,17 +88,21 @@ def build_one(ind: dict, prev: dict | None) -> dict:
         page = fetch(t["url"], accept="text/html").decode("utf-8", "replace")
         rate = parsers.five_banks_mortgage_rate(parsers.clean(page))
         ym = parsers.roc_title_month(t["title"])
+        series = None
         if rate is None:  # 新聞稿內文只寫總平均，購屋貸款利率在附件表格
-            for dl in dict.fromkeys(re.findall(r'href="([^"]*/dl-\d+-[0-9a-f]+\.html)"', page)):
+            for dl in dict.fromkeys(re.findall(r'href="([^"]*dl-\d+-[0-9a-f]+\.html)"', page)):  # 附件連結可能是相對路徑
                 raw = fetch(urllib.parse.urljoin(t["url"], dl), accept="*/*")
                 if raw[:2] == b"PK":
-                    got = parsers.five_banks_from_table(parsers.xlsx_rows(raw), want=ym)
-                    if got:
-                        ym, rate = got
+                    table = parsers.five_banks_series(parsers.xlsx_rows(raw))
+                    if ym in table:
+                        rate = table[ym]
+                        series = table  # 附表含歷年各月，直接補齊歷史
                         break
         if rate is None or not ym:
             raise ValueError(f"無法從新聞稿解析購屋貸款利率：{t['url']}")
         hist = [h for h in (prev or {}).get("history", []) if h["date"] != ym] + [{"date": ym, "v": rate}]
+        if series:
+            hist = [{"date": d, "v": v} for d, v in sorted(series.items()) if d <= ym]
         out.update(value=rate, period=ym, source_url=t["url"], history=sorted(hist, key=lambda h: h["date"])[-36:])
     elif sid == "dgbas_opendata" and ind["id"] == "tw_cpi":
         urls = parsers.datagov_meta(fetch("https://data.gov.tw/api/v2/rest/dataset/6019", accept="application/json"))
@@ -109,6 +113,23 @@ def build_one(ind: dict, prev: dict | None) -> dict:
         csv_url = next((u for u in urls if "csv" in u.lower()), urls[0])
         rows = parsers.consumer_loans_csv(fetch(csv_url, accept="*/*"))  # 央行伺服器對 Accept: text/csv 回 406
         out.update(value=round(rows[-1][1] / 100, 0), period=rows[-1][0], history=[{"date": d, "v": round(v / 100, 0)} for d, v in rows[-36:]])
+    elif sid == "cbc_fx_api":
+        # 台北外匯市場銀行間收盤匯率（央行 OpenData API）；取不到時改用 FRED 並標註來源
+        try:
+            obs = parsers.cbc_fx_day(fetch("https://cpx.cbc.gov.tw/api/OpenData/FTDOpenData_Day", accept="application/json"))
+            out["source_url"] = "https://data.gov.tw/dataset/7232"
+        except (FetchError, ValueError) as e:
+            log("indicators", "warn", f"usd_twd 央行匯率 API 失敗，改用 FRED：{e}")
+            obs = [(d, v) for d, v in fetch_fred(ind["fallback_series"], start)[ind["fallback_series"][0]] if v is not None]
+            out.update(origin="Federal Reserve H.10（經 FRED；央行資料暫時無法取得）", source_url="https://fred.stlouisfed.org/series/DEXTAUS")
+        hist = _monthly_last(obs)
+        out.update(value=obs[-1][1], period=obs[-1][0], history=[{"date": d, "v": v} for d, v in hist[-36:]])
+    elif sid == "cbc_opendata_csv":
+        # 央行經研處 OpenData 月資料（https://www.cbc.gov.tw/public/data/OpenData/經研處/*.csv，政府資料開放授權）
+        rows = parsers.cbc_monthly_csv(fetch(ind["csv"], accept="*/*"), ind["column"])
+        k = ind.get("scale", 1)
+        rows = [(d, round(v * k, 3)) for d, v in rows]
+        out.update(value=rows[-1][1], period=rows[-1][0], source_url=ind["csv"], history=[{"date": d, "v": v} for d, v in rows[-36:]])
     else:
         raise ValueError(f"未支援的來源 {sid}")
     out["status"] = "ok"

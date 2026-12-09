@@ -11,6 +11,9 @@ import { TOOLS } from '../lib/tools';
 import { THEME, THEME_ORDER, heroAssets, themeCover, defaultCover, srcset, credit, articleCover, byId, pick } from '../lib/media';
 import { VIZ } from '../components/viz/index';
 import Transmission from '../components/viz/Transmission.astro';
+import Observatory from '../components/Observatory.astro';
+import DeepRead from '../components/DeepRead.astro';
+import CC from '../data/credit_controls.json';
 import S from '../data/site.json';
 
 const used = new Set<string>();                       // 同一頁不重複使用同一張圖
@@ -18,12 +21,17 @@ const hero = heroAssets()[0] ?? defaultCover('policy');
 if (hero) used.add(hero.asset_id);
 const arts = (await getCollection('articles')).sort((a, b) => a.data.order - b.data.order);
 const themes = THEME_ORDER.map((t) => ({ id: t, ...THEME[t], img: themeCover(t, used), n: arts.filter((a) => (a.data.theme ?? '') === t).length }));
-const latest = events.filter((e) => e.tier === 'green').slice(0, 5);
-const kpiIds = ['fed_target', 'tw_rediscount', 'us_cpi', 'tw_cpi', 'us_10y', 'usd_twd'];
-const kpis = kpiIds.map((id) => indicators.find((i) => i.id === id)).filter(Boolean);
+const latest = events.filter((e) => e.tier === 'green' || e.review_status === 'approved').slice(0, 4);
+const OBS = { global: ['fed_target', 'us_3m', 'us_2y', 'us_10y', 'us_10y2y', 'us_pce', 'usd_twd'], tw: ['tw_rediscount', 'tw_interbank', 'tw_mortgage_rate', 'tw_mortgage_balance', 'tw_m2', 'tw_10y', 'tw_npl'] };
 const featuredIds = ['mortgage-basics', 'credit-score', 'stock-pledge', 'bond-pledge', 'policy-loan'];
 const featured = featuredIds.map((s) => arts.find((a) => a.id === s)).filter(Boolean) as any[];
 const vizOrder = ['amortization', 'grace', 'bond-price-yield', 'bond-cashflow', 'pledge', 'credit-process', 'policy-loan', 'balance-sheet', 'transmission', 'business-financing'];
+const SCEN = [
+  { q: '員工持股想質押周轉，追繳線在哪？', d: '股價下跌時維持率會降，跌破門檻要補繳或被處分。先算出自己能承受的跌幅。', a: 'stock-pledge', t: 'pledge', tn: '質押維持率試算' },
+  { q: '年終與分紅入帳，該提前還房貸嗎？', d: '比較房貸利率、違約金與資金用途，算清楚提前還款實際省下多少利息。', a: 'total-cost-of-borrowing', t: 'mortgage', tn: '房貸攤還試算' },
+  { q: '收入高但多是獎金，銀行怎麼認定？', d: '本薪、獎金、員工持股在授信審核的認定方式不同，影響可貸金額與利率。', a: 'tech-income-recognition', t: 'cashflow', tn: '家庭現金流試算' },
+  { q: '寬限期到期，月付金會跳多少？', d: '寬限期只付利息，到期後本金攤還期變短，月付金往往明顯增加。', a: 'mortgage-basics', t: 'grace', tn: '寬限期試算' },
+];
 const techImg = pick('tech', 'home:techpath', used, { preferred: ['tc-wafer-chips', 'tc-die-macro', 'tc-wafer-grid'] });  // 寬幅深色晶片照，文字壓得住
 const HEAD = '金融知識，是你最重要的無形資產。';
 const SUB = '從房地產、銀行授信、債券、資產融資到全球金融政策，建立屬於自己的金融知識體系。';
@@ -56,13 +64,26 @@ const cr = hero ? credit(hero) : '';
     {cr && <span class="hero2-credit"><a href={hero!.source_url} rel="noopener external" target="_blank">主視覺圖片：{cr}</a></span>}
   </section>
 
-  <!-- 核心數據帶 -->
-  <section class="ticker" aria-label="核心金融數據">
-    <div class="wrap">{kpis.map((i: any) => (
-      <a href="/data/"><span class="k">{i.name}</span><span class={`v ${i.stale ? 'stale' : ''}`}>{fmtValue(i)}</span><span class="d">{i.period ? `資料期間 ${i.period}` : i.note}</span></a>))}</div>
-  </section>
+  <!-- 3. 全球資金成本觀測站 -->
+  <section class="section obs-sec" aria-labelledby="obs-h"><div class="wrap">
+    <div class="sec-head"><div><span class="eyebrow">FUNDING COST MONITOR</span><h2 id="obs-h">全球資金成本觀測站</h2><p>美國利率決定全球資金成本，台灣央行與銀行決定你借錢的成本。每個數字都標示資料期間、公布時程、官方來源與本站擷取時間；官方尚未公布新一期時，不會把舊數字說成最新。</p></div><a class="more" href="/data/">完整數據與歷史圖</a></div>
+    <Observatory ids={OBS} />
+    <div class="cc card" aria-labelledby="cc-h">
+      <div><span class="eyebrow">POLICY STATUS</span><h3 id="cc-h" style="margin:.1em 0 .3em">{CC.title}</h3>
+        <p class="hint" style="margin:0">自 {CC.effective} 起適用・{CC.verified_by}（{CC.verified_at}）・<a href={CC.source_url} rel="noopener external" target="_blank">{CC.source_title}</a></p></div>
+      <ul>{CC.rows.slice(0, 4).map((r) => <li><span>{r.item}</span><strong>{r.rule}</strong>{r.changed && <em>{r.changed}</em>}</li>)}</ul>
+      <p class="hint" style="margin:0">不動產貸款集中度 {CC.concentration.value}%（{CC.concentration.period}）。{CC.note} <a href="/data/#credit-controls">看全部 {CC.rows.length} 項規定 →</a></p>
+    </div>
+    <p class="hint" style="margin-top:10px">數據更新：{fmtDT(indicatorsUpdated)}（台灣時間）</p>
+  </div></section>
 
-  <!-- 八大金融主題 -->
+  <!-- 4. 今日金融深度解讀 -->
+  <section class="section alt"><div class="wrap">
+    <div class="sec-head"><div><span class="eyebrow">TODAY</span><h2>今日金融深度解讀</h2><p>Fed、中央銀行、金管會與 ECB 的官方公告，經規則查證後發布，並告訴你它和借錢、利率、資產的關係。</p></div><a class="more" href="/daily/">每日金融資訊</a></div>
+    {latest.length ? <DeepRead items={latest} used={used} /> : <p class="empty">資料管線尚未取得最新的官方公告。</p>}
+  </div></section>
+
+  <!-- 5. 八大主題圖片入口 -->
   <section class="section"><div class="wrap">
     <div class="sec-head"><div><span class="eyebrow">TOPICS</span><h2>八大金融主題</h2><p>依主題整理文章、官方資訊、金融圖解與試算工具。股票與債券內容僅供金融教育，不構成投資建議。</p></div><a class="more" href="/topics/">全部主題</a></div>
     <div class="themes">{themes.map((t) => (
@@ -72,22 +93,8 @@ const cr = hero ? credit(hero) : '';
       </a>))}</div>
   </div></section>
 
-  <!-- 今日金融政策與最新已查證資訊 -->
-  <section class="section alt"><div class="wrap">
-    <div class="sec-head"><div><span class="eyebrow">TODAY</span><h2>今日金融政策與最新已查證資訊</h2><p>每 15 分鐘檢查 Fed、中央銀行、金管會與 ECB 官方公告，經規則查證後發布；圖片依新聞主題與發布機構自動配對。</p></div><a class="more" href="/daily/">每日金融資訊</a></div>
-    <NewsList items={latest} used={used} lead empty="資料管線尚未取得最新的官方公告。" />
-    <p class="hint" style="margin-top:16px">數據更新：{fmtDT(indicatorsUpdated)}（台灣時間）</p>
-  </div></section>
-
-  <!-- 金融圖解 -->
-  <section class="section"><div class="wrap">
-    <div class="sec-head"><div><span class="eyebrow">VISUAL GUIDES</span><h2>金融圖解</h2><p>用公式算出來的圖，不是示意插畫：每張都標示假設條件、公式與依據。</p></div></div>
-    <Transmission />
-    <ul class="vizlist">{vizOrder.map((id) => <li><a href={`/articles/${VIZ[id].article}/#viz-${id}`}><Icon name={({ realestate: 'home', bonds: 'data', stocks: 'basics', banking: 'credit', insurance: 'shield', business: 'business', policy: 'policy' } as Record<string, string>)[VIZ[id].theme] ?? 'data'} />{VIZ[id].title}</a></li>)}</ul>
-  </div></section>
-
   <!-- 熱門金融知識 -->
-  <section class="section alt"><div class="wrap">
+  <section class="section"><div class="wrap">
     <div class="sec-head"><div><span class="eyebrow">POPULAR</span><h2>熱門金融知識</h2></div><a class="more" href="/learn/">融資學習中心</a></div>
     <div class="feature">
       <ArticleCard a={featured[0]} used={used} big sizes="(max-width: 900px) 100vw, 640px" />
@@ -95,27 +102,36 @@ const cr = hero ? credit(hero) : '';
     </div>
   </div></section>
 
-  <!-- 免費金融試算工具 -->
+  <!-- 6. 科技業金融情境學習 -->
+  <section class="banner" aria-labelledby="tech-h">
+    <Picture asset={techImg} sizes="100vw" />
+    <div class="wrap">
+      <span class="kicker">Tech Scenarios</span>
+      <h2 id="tech-h" style="color:#fff;margin-top:4px">科技業金融情境學習</h2>
+      <p style="color:#E6ECF3;max-width:720px;margin:.3em 0 0">工程師常遇到的四個融資情境：先看懂制度與成本，再自己做決定。本站只做教育，不做貸款媒合。</p>
+      <div class="scen">{SCEN.map((c) => (
+        <article class="scen-c"><span class="scen-q">情境</span><h3>{c.q}</h3><p>{c.d}</p>
+          <p class="scen-l"><a href={`/articles/${c.a}/`}>讀懂制度 →</a><a href={`/tools/${c.t}/`}>{c.tn}</a></p></article>))}</div>
+      <p style="margin-top:14px"><a class="btn gold" href="/learn/tech/">科技業人士金融學習地圖</a></p>
+    </div>
+  </section>
+
+  <!-- 7. 免費金融工具 -->
   <section class="section"><div class="wrap">
     <div class="sec-head"><div><span class="eyebrow">TOOLS</span><h2>免費金融試算工具</h2><p>所有計算都在你的瀏覽器裡完成，輸入的數字不會傳到伺服器。</p></div><a class="more" href="/tools/">全部工具</a></div>
     <div class="grid">{TOOLS.map((t) => <a class="card" href={`/tools/${t.slug}/`}><Icon name="tool" /><h3>{t.name}</h3><p>{t.short}</p></a>)}</div>
   </div></section>
 
-  <!-- 科技業人士金融學習地圖 -->
-  <section class="banner" aria-labelledby="tech-h">
-    <Picture asset={techImg} sizes="100vw" />
-    <div class="wrap">
-      <span class="kicker">Tech Path</span>
-      <h2 id="tech-h" style="color:#fff;margin-top:4px">科技業人士金融學習地圖</h2>
-      <ol class="path" style="margin-top:16px">
-        {[['看懂自己的財務', '家庭現金流、資產負債表、緊急預備金', '/articles/household-cashflow/'], ['看懂銀行怎麼看你', '收入認定、員工持股、聯徵與信用評分', '/learn/tech/'], ['看懂借錢的成本', '房貸攤還、總費用年百分率、轉貸回本期', '/articles/total-cost-of-borrowing/'], ['看懂風險', '利率風險、質押追繳、壓力測試', '/learn/risk/']].map(([t, d, u]) => <li><h3 style="margin:.3em 0;font-size:1.05rem"><a href={u}>{t}</a></h3><p class="hint" style="margin:0">{d}</p></li>)}
-      </ol>
-    </div>
-  </section>
+  <!-- 8. 金融知識圖解 -->
+  <section class="section alt"><div class="wrap">
+    <div class="sec-head"><div><span class="eyebrow">VISUAL GUIDES</span><h2>金融圖解</h2><p>用公式算出來的圖，不是示意插畫：每張都標示假設條件、公式與依據。</p></div></div>
+    <Transmission />
+    <ul class="vizlist">{vizOrder.map((id) => <li><a href={`/articles/${VIZ[id].article}/#viz-${id}`}><Icon name={({ realestate: 'home', bonds: 'data', stocks: 'basics', banking: 'credit', insurance: 'shield', business: 'business', policy: 'policy' } as Record<string, string>)[VIZ[id].theme] ?? 'data'} />{VIZ[id].title}</a></li>)}</ul>
+  </div></section>
 
   <!-- 電子報 -->
   <section class="section"><div class="wrap">
-    <div class="sec-head"><div><span class="eyebrow">NEWSLETTER</span><h2>Simon 金融早報</h2><p>每天台灣時間 07:30，3–5 分鐘讀完全球與台灣金融政策、核心數據與一則融資知識。</p></div><a class="more" href="/newsletter/archive/">歷史存檔</a></div>
+    <div class="sec-head"><div><span class="eyebrow">NEWSLETTER</span><h2>Simon 金融早報</h2><p>每天台灣時間 07:30，3–5 分鐘讀完全球與台灣金融政策、資金成本觀測、一則融資知識與小測驗；沒有重大新聞的日子，改送已查證的知識專題。</p></div><a class="more" href="/newsletter/archive/">歷史存檔</a></div>
     <div class="nl-grid">
     {issues.length ? <div class="acards">{issues.slice(0, 2).map((i: any) => { const img = (i.cover?.asset_id && byId[i.cover.asset_id] && !used.has(i.cover.asset_id) ? (used.add(i.cover.asset_id), byId[i.cover.asset_id]) : themeCover(i.cover_theme || 'policy', used)); return (
       <a class="acard" href={`/newsletter/${i.date}/`}><Picture asset={img} sizes="(max-width: 700px) 100vw, 380px" /><div class="ac-in"><span class="ac-k">第 {i.number} 期・{i.date}</span><h3>{i.subject.replace(/^Simon 金融早報 第 \d+ 期[^：]*：/, '')}</h3><span class="meta">{i.sections.filter((s: any) => s.items).reduce((n: number, s: any) => n + s.items.length, 0)} 則已查證政策資訊・1 則融資知識</span></div></a>); })}</div>
@@ -124,8 +140,9 @@ const cr = hero ? credit(hero) : '';
         <h3>每期你會收到</h3>
         <ol>
           <li><strong>全球與台灣金融政策</strong>：Fed、歐洲央行、台灣央行、金管會的官方公告，查證後整理重點。</li>
-          <li><strong>核心金融數據</strong>：利率、通膨、公債殖利率與匯率，附資料期間與官方來源。</li>
-          <li><strong>一則融資知識</strong>：房貸、信貸、質押等制度與試算，看懂再決定。</li>
+          <li><strong>資金成本觀測站</strong>：政策利率、公債殖利率、房貸利率、拆款利率與匯率，附資料期間與官方來源。</li>
+          <li><strong>一則融資知識＋數字案例</strong>：房貸、授信、質押等制度與試算，附官方依據。</li>
+          <li><strong>今日小測驗</strong>：一題 10 秒，檢查自己是否真的看懂。</li>
         </ol>
         <p class="hint">每天台灣時間 07:30 寄出，免費、隨時一鍵退訂。只介紹制度與官方資訊，不推薦個股、不賣金融商品。</p>
         <a class="btn gold" href="#sub-home-hero-h">免費訂閱</a>
@@ -156,5 +173,18 @@ const cr = hero ? credit(hero) : '';
   .about-home { display: grid; grid-template-columns: 200px 1fr; gap: 28px; align-items: center; }
   .about-home img { border-radius: 12px; object-fit: cover; aspect-ratio: 4 / 5; width: 200px; height: auto; }
   .banner .path li { background: rgba(255,255,255,.96); }
+  .cc { margin-top: 20px; display: grid; gap: 12px; }
+  .cc ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .cc li { background: var(--mist, #EEF2F6); border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; font-size: .86rem; }
+  .cc li strong { color: var(--navy); font-size: .95rem; }
+  .cc li em { font-style: normal; font-size: .74rem; color: var(--gold-ink); font-weight: 600; }
+  .scen { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 18px; }
+  .scen-c { background: rgba(255,255,255,.97); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; }
+  .scen-c h3 { font-size: 1rem; margin: .3em 0; }
+  .scen-c p { font-size: .88rem; margin: 0 0 .6em; color: #34404D; }
+  .scen-q { font-size: .72rem; font-weight: 700; letter-spacing: .12em; color: var(--gold-ink); }
+  .scen-l { margin-top: auto !important; display: flex; flex-wrap: wrap; gap: 4px 14px; font-weight: 600; }
+  @media (max-width: 980px) { .cc ul, .scen { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .cc ul, .scen { grid-template-columns: 1fr; } }
   @media (max-width: 700px) { .about-home { grid-template-columns: 1fr; } }
 </style>

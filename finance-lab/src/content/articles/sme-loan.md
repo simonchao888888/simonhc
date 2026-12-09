@@ -27,6 +27,7 @@ sources:
   - { name: 經濟部商工行政服務｜中小企業認定標準第 2 條相關證明文件表, url: "https://gcis.nat.gov.tw/F/t70351" }
   - { name: 財團法人中小企業信用保證基金｜企業版常見問答, url: "https://smeg.org.tw/basic/?node=10083&page=1" }
 verifiedAt: 2026-12-08
+updated: 2026-12-09
 pubDate: 2026-12-08
 order: 17
 level: 入門
@@ -34,6 +35,15 @@ reviewed: false
 theme: business
 cover: bz-cnc-milling
 diagrams: [business-financing]
+flow:
+  title: "中小企業融資流程"
+  steps:
+    - { t: "準備資料", d: "整理財務報表、稅務資料、營運計畫與資金用途說明。" }
+    - { t: "銀行徵信", d: "查詢企業與負責人聯徵紀錄，分析營收、獲利、現金流與負債比率。" }
+    - { t: "擔保與保證", d: "評估不動產等擔保品，或由銀行向中小企業信用保證基金申請保證。" }
+    - { t: "授信審議", d: "依額度與風險由銀行授信單位核決利率、期限與條件。" }
+    - { t: "簽約與動撥", d: "簽訂授信契約、辦理擔保設定後依用途動撥。" }
+    - { t: "貸後管理與續約", d: "銀行追蹤營運與繳款狀況；短期週轉額度通常需每年續約審查。" }
 ---
 
 ## 定義

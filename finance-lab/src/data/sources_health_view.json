@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-09T10:03:00+08:00",
+ "updated_at": "2026-12-09T10:27:12+08:00",
  "items": [
   {
    "source_id": "fed_press_all",
@@ -53,7 +53,7 @@
    "authorization_requirements": "無（不使用 API 金鑰的公開 CSV 下載）",
    "licensing_status": "FRED 序列多為公有領域；各序列版權註記以 FRED 頁面為準",
    "verification": "2026-12-08 以 WebFetch 讀取 DFEDTARU 確認欄位 observation_date,DFEDTARU",
-   "last_success_at": "2026-12-09T10:02:41+08:00",
+   "last_success_at": "2026-12-09T10:27:08+08:00",
    "last_error_at": null,
    "retry_count": 0,
    "health_status": "healthy"
@@ -72,7 +72,7 @@
    "authorization_requirements": "無",
    "licensing_status": "政府網站資料開放宣告",
    "verification": "2026-12-08 搜尋引擎快取確認該頁為『央行貼放利率』表格（調整日期／重貼現率／擔保放款融通利率／短期融通利率）",
-   "last_success_at": "2026-12-09T10:02:17+08:00",
+   "last_success_at": "2026-12-09T10:26:52+08:00",
    "last_error_at": null,
    "retry_count": 0,
    "health_status": "healthy"
@@ -91,7 +91,7 @@
    "authorization_requirements": "無",
    "licensing_status": "政府網站資料開放宣告",
    "verification": "主計總處發布時間表載明此為央行新聞稿網址；列表 HTML 結構待首次排程確認",
-   "last_success_at": "2026-12-09T10:02:42+08:00",
+   "last_success_at": "2026-12-09T10:27:03+08:00",
    "last_error_at": "2026-12-09T10:02:38+08:00",
    "retry_count": 0,
    "health_status": "healthy"
@@ -110,7 +110,7 @@
    "authorization_requirements": "無",
    "licensing_status": "政府資料開放授權條款－第1版",
    "verification": "2026-12-08 確認資料集 6549『消費者貸款及建築貸款餘額』存在、每月更新；API 回應格式待首次排程確認",
-   "last_success_at": "2026-12-09T10:02:40+08:00",
+   "last_success_at": "2026-12-09T10:27:05+08:00",
    "last_error_at": null,
    "retry_count": 0,
    "health_status": "healthy"
@@ -129,7 +129,7 @@
    "authorization_requirements": "無",
    "licensing_status": "政府資料開放授權條款－第1版",
    "verification": "2026-12-08 GitHub Actions probe 讀取 data.gov.tw 6019 → ws.dgbas.gov.tw pr0101a1m.xml，欄位 Item／TIME_PERIOD／TYPE／Item_VALUE 已確認",
-   "last_success_at": "2026-12-09T10:02:34+08:00",
+   "last_success_at": "2026-12-09T10:27:00+08:00",
    "last_error_at": null,
    "retry_count": 0,
    "health_status": "healthy"
@@ -399,6 +399,44 @@
    "last_error_at": null,
    "retry_count": 0,
    "health_status": "not_polled"
+  },
+  {
+   "source_id": "cbc_opendata_csv",
+   "institution": "中央銀行經濟研究處",
+   "country": "TW",
+   "source_type": "csv",
+   "endpoint": "https://www.cbc.gov.tw/public/data/OpenData/經研處/{code}.csv",
+   "priority": 1,
+   "parser": "cbc_monthly_csv",
+   "parser_version": "1.0",
+   "update_frequency": "monthly",
+   "rate_limit": "每日一次即可",
+   "authorization_requirements": "無",
+   "licensing_status": "政府資料開放授權條款-第1版",
+   "verification": "2026-12-09 於瀏覽器讀取 EG37M01／EF01M01／EF07M01／EG43M01，最新期別 2026M10（逾放比 2026M09）",
+   "last_success_at": "2026-12-09T10:27:12+08:00",
+   "last_error_at": null,
+   "retry_count": 0,
+   "health_status": "healthy"
+  },
+  {
+   "source_id": "cbc_fx_api",
+   "institution": "中央銀行外匯局（資料來源：台北外匯經紀公司）",
+   "country": "TW",
+   "source_type": "api",
+   "endpoint": "https://cpx.cbc.gov.tw/api/OpenData/FTDOpenData_Day",
+   "priority": 1,
+   "parser": "cbc_fx_day",
+   "parser_version": "1.0",
+   "update_frequency": "daily",
+   "rate_limit": "每日數次即可",
+   "authorization_requirements": "無",
+   "licensing_status": "政府資料開放授權條款-第1版（data.gov.tw 資料集 7232）",
+   "verification": "2026-12-09 於瀏覽器讀取，JSON 陣列 {日期, NTD_USD}，最新 2026-12-08 為 32.979",
+   "last_success_at": "2026-12-09T10:27:06+08:00",
+   "last_error_at": null,
+   "retry_count": 0,
+   "health_status": "healthy"
   }
  ]
 }

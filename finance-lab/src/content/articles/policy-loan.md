@@ -28,6 +28,7 @@ sources:
   - { name: 壽險公會法規資料庫｜保險單借款重要事項告知書（金管會洽悉）, url: "https://law.lia-roc.org.tw/Law/GetFile/0000253948" }
   - { name: 壽險公會法規資料庫｜壽險公司辦理保險單借款業務規範, url: "https://law.lia-roc.org.tw/Law/Content?lsid=FL047537" }
 verifiedAt: 2026-12-08
+updated: 2026-12-09
 pubDate: 2026-12-08
 order: 15
 level: 入門
@@ -35,6 +36,15 @@ reviewed: false
 theme: insurance
 cover: in-policy-1878
 diagrams: [policy-loan]
+flow:
+  title: "保單借款流程"
+  steps:
+    - { t: "確認保單價值準備金", d: "只有累積保單價值準備金的保單（如終身壽險、儲蓄險）才能借款。" }
+    - { t: "提出申請", d: "向保險公司臨櫃、網路或 App 申請，不需另外審核收入與聯徵。" }
+    - { t: "核定可借金額", d: "可借額度為保單價值準備金的一定比例，依保險公司規定。" }
+    - { t: "撥款與計息", d: "利率依保險公司公告，未繳的利息可能滾入借款本金。" }
+    - { t: "注意停效風險", d: "借款本息超過保單價值準備金時，保單可能停止效力，保障跟著中斷。" }
+    - { t: "還款", d: "可隨時部分或全部清償，還款後借款額度恢復。" }
 ---
 
 ## 定義

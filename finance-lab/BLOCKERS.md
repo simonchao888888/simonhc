@@ -10,19 +10,20 @@
 | 5 | AI API 金鑰（選用） | 需另開 API 帳戶並付費；Claude 訂閱不含 API 額度 | 目前規則萃取：只發布官方標題與連結，不產生摘要 |
 | 6 | ✅ 授權測試信箱：`TEST_RECIPIENTS = simon.chao888@gmail.com`（wrangler.toml） | — | 寄信服務設定後即可寄測試信 |
 | 7 | 30 篇文章真人審閱 | AI 不得自行宣稱完成專業審核 | 文章標示「尚待真人專業審閱」 |
+| 9 | **GH_DISPATCH_TOKEN**（V5.2 新增）：在 GitHub 建立只限 simonhc repo、權限 Actions: Read and write 的 fine-grained token，加到 Cloudflare Worker secret `GH_DISPATCH_TOKEN` | Token 代表本人帳號權限，必須本人建立 | 未設定時 Worker 不觸發管線，只靠 GitHub 內建排程（12/8 實測只觸發 2 次，06:30 電子報排程沒有執行） |
 | 8 | 7 天連續排程測試 | 需 main 上的排程連續運作 7 天 | 從排程第一次在 main 觸發起算，尚不能宣稱通過 |
 
 ## 二、技術上仍未解決
 | # | 問題 | 現況 | 下一步 |
 |---|---|---|---|
 | T1 | 台灣 GDP 機器可讀端點 | 台灣 CPI 已接通（主計總處 XML，2026-10 年增率 2.33%）；GDP 只找到新聞稿 PDF，網站顯示「端點驗證中」，不放假數字 | 尋找國民所得開放資料集或解析新聞稿 |
-| T2 | 五大銀行新承做購屋貸款利率 | 已找到央行 115 年 10 月新聞稿與 xlsx 附件，但附件表格版面與預期不同，解析器拒絕寫入非當月資料（第一次誤抓 2023-10 已作廢） | 下載附件人工確認欄位後調整 five_banks_from_table |
+| T2 | 五大銀行新承做購屋貸款利率 | ✅ 2026-12-09 已解決：依附件實際版面（1 月列為「年＋月」、其餘列只有月份）重寫解析器並補相對連結；2026-10 為 2.312%，附表歷年各月一併補齊 | — |
 | T3 | 購置住宅貸款餘額 | ✅ 已解決：改用 Accept */* 並支援 2026M10 格式，2026-10 為 120,947 億元 | — |
-| T4 | 美元兌新台幣 | 目前用 FRED（Fed H.10 紐約中午匯率，約延遲 1–2 週），頁面已註明 | 改接央行「銀行間收盤匯率」開放資料 |
+| T4 | 美元兌新台幣 | ✅ 2026-12-09 改接央行 OpenData API（台北外匯市場銀行間收盤，data.gov.tw 7232），取不到時自動改用 FRED 並在頁面註明 | — |
 | T5 | 既有 EP53–EP72 課程 | repo、記憶與對話紀錄中都找不到課程檔案 | 請提供檔案位置後整合為文章或影音頁 |
 | T6 | 熱門內容／網站回訪統計 | 後台尚無流量資料來源 | 建議開啟 Cloudflare Web Analytics（免費、無 Cookie）後串接 |
 | T7 | 台灣央行 2026 年 12 月與 2027 年理監事會日期 | 官方尚未查到公告 | 公告後加入 calendar.json |
-| T8 | GitHub 排程不準時 | 合併後 40 分鐘仍未見排程觸發；同 repo 主站「Update news」設定每 6 小時，實際常晚 1–2 小時、一天只跑 2 次。手動執行（workflow_dispatch）則幾秒內開始。網站資料晚一點更新可接受，但 06:30 產生電子報、07:30 寄送不能依賴 GitHub 排程 | 開放寄信前：由 Worker 的 Cloudflare Cron 準時呼叫 GitHub「手動執行」API 觸發管線（需 Simon 建立只限 simonhc、Actions 寫入權限的 GitHub 細粒度 Token，存成 Worker secret），GitHub 排程保留為備援 |
+| T8 | GitHub 排程不準時（V5.2：Worker 觸發程式已完成，等第 9 項 Token） | 合併後 40 分鐘仍未見排程觸發；同 repo 主站「Update news」設定每 6 小時，實際常晚 1–2 小時、一天只跑 2 次。手動執行（workflow_dispatch）則幾秒內開始。網站資料晚一點更新可接受，但 06:30 產生電子報、07:30 寄送不能依賴 GitHub 排程 | 開放寄信前：由 Worker 的 Cloudflare Cron 準時呼叫 GitHub「手動執行」API 觸發管線（需 Simon 建立只限 simonhc、Actions 寫入權限的 GitHub 細粒度 Token，存成 Worker secret），GitHub 排程保留為備援 |
 | T9 | 內部金鑰自動產生的結果 | PR #3 部署已帶入檢查，但上線驗證時瀏覽器連線中斷，尚未看到結果 | 看 Cloudflare 建置紀錄 `[ensure-secrets]` 行或 `/api/health` 的 `features.report` |
 | T10 | 官方事件照片（圖庫 tier 1） | Fed、央行、ECB 官網照片的授權條款各不相同，未逐一確認前不收錄；目前新聞配圖用 Wikimedia Commons 上已標明公有領域或 CC 授權的機構建築照片 | 逐一確認官網使用條款後，加進 catalog.json 並標 tier 1 |
 | T11 | 部分示意照片解析度只有約 1000px | Openverse 收錄的 rawpixel、StockSnap 圖片只提供約 1000px 版本（原尺寸需登入下載，不繞過），已補原生寬度並只用在小版位 | 有 Pexels 金鑰後可改用 Pexels 高解析度同類照片 |

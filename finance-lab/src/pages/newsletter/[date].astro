@@ -14,11 +14,14 @@ const ld = { '@context': 'https://schema.org', '@type': 'NewsArticle', headline:
 <Base title={`Simon 金融早報 第 ${i.number} 期（${i.date}）`} description={i.subject} crumbs={[['電子報', '/newsletter/'], ['歷史存檔', '/newsletter/archive/'], [`第 ${i.number} 期`]]} kicker={`${i.date}（${W[new Date(i.date).getUTCDay() === 0 ? 6 : new Date(i.date).getUTCDay() - 1]}）`} lead={i.subject} jsonld={ld} ogType="article" ogImage={`/social/og/newsletter-${i.date}.jpg`}>
   <div class="wrap section prose">
     {cover && <figure class="cover"><Picture asset={cover} priority sizes="(max-width: 800px) 100vw, 760px" />{cr && <figcaption>封面圖片：<a href={cover.source_url} rel="noopener external" target="_blank">{cr}</a></figcaption>}</figure>}
-    {i.sections.map((s: any) => (
+    {i.sections.filter((s: any) => s.quiz !== null).map((s: any) => (
       <section>
         <h2><span style="color:var(--gold-ink);font-size:.8em">{s.no}</span> {s.title}</h2>
         {s.items && (s.items.length ? <ul>{s.items.map((x: any) => <li>{x.image && byId[x.image.asset_id] && <Picture asset={byId[x.image.asset_id]} class="nl-thumb" sizes="(max-width: 700px) 100vw, 560px" />}<a href={x.url} rel="noopener external" target="_blank">{x.title}</a>（{x.institution}，{x.date}）{x.summary && <p>{x.summary}</p>}</li>)}</ul> : <p class="hint">{s.empty}</p>)}
-        {s.article && <><p><a href={`/articles/${s.article.slug}/`}><strong>{s.article.title}</strong></a>（{s.article.category_name}）</p><ul>{s.article.summary.map((x: string) => <li>{x}</li>)}</ul></>}
+        {s.article && <><p><a href={`/articles/${s.article.slug}/`}><strong>{s.article.title}</strong></a>（{s.article.category_name}）</p><ul>{s.article.summary.map((x: string) => <li>{x}</li>)}</ul>
+          {s.article.case && <div class="notice"><strong>數字案例：</strong>{s.article.case.title}<ul>{s.article.case.pairs.map((x: string) => <li>{x}</li>)}</ul>{s.article.case.note && <p class="hint" style="margin:0">{s.article.case.note}</p>}</div>}
+          {s.article.sources?.length > 0 && <p class="hint">官方依據：{s.article.sources.map((x: any, k: number) => <>{k > 0 && '、'}<a href={x.url} rel="noopener external" target="_blank">{x.name}</a></>)}</p>}</>}
+        {s.quiz && <><p><strong>{s.quiz.q}</strong></p><ol type="A">{s.quiz.options.map((o: string) => <li>{o}</li>)}</ol><details><summary>看答案</summary><p>答案：{'ABCD'[s.quiz.answer]}。{s.quiz.explain}</p></details></>}
         {s.lines && (s.lines.length ? <ul>{s.lines.map((x: string) => <li>{x}</li>)}</ul> : <p class="hint">{s.empty}</p>)}
         {s.calendar && (s.calendar.length ? <ul>{s.calendar.map((c: any) => <li>{c.date} {c.title}</li>)}</ul> : <p class="hint">{s.empty}</p>)}
         {s.note && <><p><strong>{s.note.title}</strong></p><p>{s.note.body}</p>{s.note.article && <p><a href={`/articles/${s.note.article}/`}>延伸閱讀 →</a></p>}</>}

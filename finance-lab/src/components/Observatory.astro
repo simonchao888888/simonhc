@@ -1,0 +1,80 @@
+---
+// 全球資金成本觀測站：每個指標都標示資料期間、公布時程、擷取（驗證）時間、狀態與歷史走勢；
+// 事件型利率（政策利率）標示「自某日起適用」，不把舊數值說成最新數據。
+import { indicators, registry, fmtValue, fmtDT, effective } from '../lib/data';
+interface Props { ids: { global: string[]; tw: string[] }; compact?: boolean }
+const { ids, compact = false } = Astro.props;
+const reg = Object.fromEntries(registry.indicators.map((i: any) => [i.id, i]));
+const pick = (list: string[]) => list.map((id) => indicators.find((i) => i.id === id)).filter(Boolean) as any[];
+const groups = [
+  { key: 'global', title: '全球資金成本', en: 'GLOBAL', items: pick(ids.global) },
+  { key: 'tw', title: '台灣融資環境', en: 'TAIWAN', items: pick(ids.tw) },
+];
+function status(i: any): [string, string] {
+  if (i.status === 'pending') return ['gray', '端點驗證中'];
+  if (i.status === 'error') return ['red', '尚未取得'];
+  if (i.status === 'stale') return ['yellow', '擷取失敗・顯示上次資料'];
+  if (i.stale) return ['yellow', '官方資料延遲'];
+  if (i.freq === 'event') return ['blue', '現行有效'];
+  return ['green', '已取得最新公布期'];
+}
+function period(i: any): string {
+  if (!i.period) return i.note ?? '';
+  if (i.freq === 'event') return `自 ${effective(i)} 起適用`;
+  return `資料期間 ${i.freq === 'daily' ? i.period.slice(0, 10) : i.period.slice(0, 7)}`;
+}
+function spark(i: any): string | null {
+  const h = (i.history ?? []).map((p: any) => (p.v ?? p.hi)).filter((v: any) => typeof v === 'number').slice(-24);
+  if (h.length < 3) return null;
+  const lo = Math.min(...h), hi = Math.max(...h), W = 120, H = 32;
+  return h.map((v: number, k: number) => `${((k / (h.length - 1)) * W).toFixed(1)},${(H - 3 - ((v - lo) / (hi - lo || 1)) * (H - 6)).toFixed(1)}`).join(' ');
+}
+const delta = (i: any) => {
+  const h = (i.history ?? []).map((p: any) => p.v).filter((v: any) => typeof v === 'number');
+  if (h.length < 2 || i.freq === 'event') return '';
+  const d = h[h.length - 1] - h[h.length - 2];
+  if (Math.abs(d) < 1e-9) return '與前期持平';
+  const u = i.unit === '%' || i.unit === '百分點' ? ' 個百分點' : i.unit === '億元' ? ' 億元' : '';
+  return `較前期 ${d > 0 ? '+' : ''}${Math.abs(d) >= 100 ? Math.round(d).toLocaleString('zh-TW') : +d.toFixed(3)}${u}`;
+};
+---
+<div class:list={['obs', { compact }]}>
+  {groups.map((g) => (
+    <section class="obs-col" aria-labelledby={`obs-${g.key}`}>
+      <h3 id={`obs-${g.key}`}><span>{g.en}</span>{g.title}</h3>
+      <ul>
+        {g.items.map((i: any) => { const [c, s] = status(i); const sp = spark(i); return (
+          <li class="obs-row">
+            <div class="obs-k"><a href={`/data/#${i.id}`}>{i.name}</a><span class={`dot ${c}`}>{s}</span></div>
+            <div class="obs-v"><strong class={i.stale || i.status === 'stale' ? 'stale' : ''}>{fmtValue(i)}</strong>{delta(i) && <small>{delta(i)}</small>}</div>
+            {sp ? <svg class="obs-sp" viewBox="0 0 120 32" preserveAspectRatio="none" role="img" aria-label={`${i.name}近 ${Math.min((i.history ?? []).length, 24)} 期走勢`}><polyline points={sp} fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" /></svg> : <span class="obs-sp" />}
+            <div class="obs-m">{period(i)}・{reg[i.id]?.release ?? ''}<br />來源：<a href={i.source_url || i.page} rel="noopener external" target="_blank">{i.origin}</a>{i.fetched_at && <>・本站擷取 {fmtDT(i.fetched_at)}</>}</div>
+          </li>); })}
+      </ul>
+    </section>
+  ))}
+</div>
+<style>
+  .obs { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .obs-col { background: #fff; border: 1px solid var(--line, #DCE2EA); border-radius: 12px; padding: 18px 20px 8px; }
+  .obs-col h3 { margin: 0 0 6px; font-size: 1.1rem; display: flex; align-items: baseline; gap: 10px; }
+  .obs-col h3 span { font-size: .72rem; letter-spacing: .14em; color: var(--gold-ink); }
+  .obs-col ul { list-style: none; margin: 0; padding: 0; }
+  .obs-row { display: grid; grid-template-columns: 1fr auto 120px; grid-template-areas: 'k v sp' 'm m m'; gap: 2px 14px; padding: 12px 0; border-top: 1px solid var(--line, #DCE2EA); align-items: center; }
+  .obs-row:first-child { border-top: 0; }
+  .obs-k { grid-area: k; display: flex; flex-direction: column; gap: 3px; font-weight: 600; font-size: .95rem; }
+  .obs-k a { color: var(--navy); text-decoration: none; }
+  .obs-k a:hover { color: var(--blue); text-decoration: underline; }
+  .obs-v { grid-area: v; text-align: right; }
+  .obs-v strong { display: block; font-size: 1.2rem; color: var(--navy); font-variant-numeric: tabular-nums; }
+  .obs-v strong.stale { color: #8A6D1F; }
+  .obs-v small { color: var(--muted, #5A6675); font-size: .76rem; }
+  .obs-sp { grid-area: sp; width: 120px; height: 32px; color: var(--blue); }
+  .obs-m { grid-area: m; font-size: .78rem; color: var(--muted, #5A6675); line-height: 1.5; }
+  .dot { font-size: .72rem; font-weight: 600; display: inline-flex; align-items: center; gap: 5px; color: var(--muted, #5A6675); }
+  .dot::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #9AA5B1; }
+  .dot.green::before { background: #2E8B57; } .dot.blue::before { background: var(--blue); }
+  .dot.yellow::before { background: #C99A1E; } .dot.red::before { background: #C0392B; }
+  @media (max-width: 900px) { .obs { grid-template-columns: 1fr; } }
+  @media (max-width: 420px) { .obs-row { grid-template-columns: 1fr auto; grid-template-areas: 'k v' 'sp sp' 'm m'; } .obs-sp { width: 100%; } }
+</style>
