@@ -190,9 +190,10 @@
    "pos": "50% 50%"
   },
   "r-whole-unit-rental": {
-   "i": 0,
-   "alt": "出租公寓室內（情境示意）",
-   "pos": "50% 50%"
+   "i": 7,
+   "alt": "明亮的住宅餐廳與客廳（情境示意）",
+   "pos": "50% 50%",
+   "from": "c-residential"
   },
   "r-suite-subletting": {
    "i": 1,

@@ -189,7 +189,7 @@ def fetch():
             old.unlink()
         for w in widths:
             h = round(im.height * w / im.width)
-            im.resize((w, h), Image.LANCZOS).save(OUT / f'{k}-{w}.webp', 'WEBP', quality=78, method=6)
+            im.resize((w, h), Image.LANCZOS).save(OUT / f'{k}-{w}.webp', 'WEBP', quality=(62 if w >= 1900 else 68 if w >= 1200 else 72), method=6)
         avg = im.resize((1, 1), Image.BOX).getpixel((0, 0))
         man[k] = dict(key=k, sig=sig, widths=widths, w=im.width, h=im.height, ratio=round(im.width / im.height, 4), color='#%02x%02x%02x' % avg,
                       alt=p['alt'], pos=p.get('pos', '50% 50%'), source=c['source'], title=c['title'], author=c['author'], license=c['license'],
