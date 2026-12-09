@@ -92,12 +92,12 @@ const chartMeta = (unit: string) => `單位：${unit} ／ 資料期間：${perio
         {(e.missing || []).length > 0 && <div class="missing"><b>缺少的關鍵資料：</b>{e.missing.join('、')}。取得可信來源前，本頁不估算收益、不給評分；可以用下方試算器輸入你自己的數字。</div>}
 
         <h2 id="flow">收入運作流程</h2>
-        <figure class="chart"><h4>{e.name}：錢怎麼流進來、流出去</h4><p class="meta">示意流程（依本研究的收入與成本項目生成）</p><Fragment set:html={flow(e)} /><p class="src">{e.how}</p></figure>
+        <figure class="chart"><h3 class="ct">{e.name}：錢怎麼流進來、流出去</h3><p class="meta">示意流程（依本研究的收入與成本項目生成）</p><Fragment set:html={flow(e)} /><p class="src">{e.how}</p></figure>
 
         {sc && <>
           <h2 id="cost">資產取得及成本拆解</h2>
-          <figure class="chart"><h4>資金投入結構</h4><p class="meta">{chartMeta('元')}</p><Fragment set:html={capitalBar(sc)} /><p class="src">{sc.anchored ? '依研究情境與查證資料。' : '⚠ 本情境含關鍵假設，只示範公式。'}</p></figure>
-          {costRows && <figure class="chart"><h4>年度成本結構</h4><p class="meta">單位：元／年 ／ 基準情境</p><Fragment set:html={stacked(costRows, { label: '年度成本結構' })} /><ul class="legend"><li><i style="background:#2370cd"></i>固定成本</li><li><i style="background:#e0692e"></i>變動成本</li><li><i style="background:#6B7785"></i>所得稅</li><li><i style="background:#b8860b"></i>本金回收</li></ul></figure>}
+          <figure class="chart"><h3 class="ct">資金投入結構</h3><p class="meta">{chartMeta('元')}</p><Fragment set:html={capitalBar(sc)} /><p class="src">{sc.anchored ? '依研究情境與查證資料。' : '⚠ 本情境含關鍵假設，只示範公式。'}</p></figure>
+          {costRows && <figure class="chart"><h3 class="ct">年度成本結構</h3><p class="meta">單位：元／年 ／ 基準情境</p><Fragment set:html={stacked(costRows, { label: '年度成本結構' })} /><ul class="legend"><li><i style="background:#2370cd"></i>固定成本</li><li><i style="background:#e0692e"></i>變動成本</li><li><i style="background:#6B7785"></i>所得稅</li><li><i style="background:#b8860b"></i>本金回收</li></ul></figure>}
           <div class="pi-tw"><table class="t"><thead><tr><th>項目</th><th class="n">金額／年</th><th>依據</th></tr></thead><tbody>
             <tr class="pos"><td><b>毛收入</b></td><td class="n">{fmtMoney(sc.gross)}</td><td>{sc.grossBasis}</td></tr>
             {sc.costs.map((c: any) => <tr class="neg"><td>{c.k}（{c.kind === 'fixed' ? '固定' : '變動'}）</td><td class="n">−{fmtMoney(c.v)}</td><td>{c.basis}</td></tr>)}
@@ -109,18 +109,18 @@ const chartMeta = (unit: string) => `單位：${unit} ／ 資料期間：${perio
           </tbody></table></div>
 
           <h2 id="charts">收益與風險分析</h2>
-          <figure class="chart"><h4>從毛收入到淨收益</h4><p class="meta">單位：元／年 ／ 基準情境</p><Fragment set:html={waterfall(sc, m)} /><p class="src">來源：{srcLine}</p></figure>
+          <figure class="chart"><h3 class="ct">從毛收入到淨收益</h3><p class="meta">單位：元／年 ／ 基準情境</p><Fragment set:html={waterfall(sc, m)} /><p class="src">來源：{srcLine}</p></figure>
           <div class="charts2">
-            {donutSegs && <figure class="chart"><h4>毛收入的去向</h4><p class="meta">單位：元／年 ／ 基準情境</p><Fragment set:html={donut(donutSegs, { center: fmtMoney(sc.gross), sub: '年毛收入', label: '毛收入的去向' })} /><ul class="legend">{donutSegs.filter((s) => s.value > 0).map((s) => <li><i style={`background:${s.color}`}></i>{s.label} {fmtMoney(s.value)}</li>)}</ul>{(m.netAfter ?? m.netPre) - m.depr < 0 && <p class="src">經濟淨收益為負（{fmtMoney((m.netAfter ?? m.netPre) - m.depr)}），收入不足以覆蓋成本與本金回收。</p>}</figure>}
-            {cum && <figure class="chart"><h4>{cum.retained ? '累積稅後淨收入（本金仍在資產中）' : '累積現金流與回本時間'}</h4><p class="meta">單位：元 ／ 年度 0～{cum.N} ／ 實線＝基準、虛線＝悲觀情境</p>
+            {donutSegs && <figure class="chart"><h3 class="ct">毛收入的去向</h3><p class="meta">單位：元／年 ／ 基準情境</p><Fragment set:html={donut(donutSegs, { center: fmtMoney(sc.gross), sub: '年毛收入', label: '毛收入的去向' })} /><ul class="legend">{donutSegs.filter((s) => s.value > 0).map((s) => <li><i style={`background:${s.color}`}></i>{s.label} {fmtMoney(s.value)}</li>)}</ul>{(m.netAfter ?? m.netPre) - m.depr < 0 && <p class="src">經濟淨收益為負（{fmtMoney((m.netAfter ?? m.netPre) - m.depr)}），收入不足以覆蓋成本與本金回收。</p>}</figure>}
+            {cum && <figure class="chart"><h3 class="ct">{cum.retained ? '累積稅後淨收入（本金仍在資產中）' : '累積現金流與回本時間'}</h3><p class="meta">單位：元 ／ 年度 0～{cum.N} ／ 實線＝基準、虛線＝悲觀情境</p>
             <Fragment set:html={lines([{ name: '基準', color: '#102C40', points: cum.base }, { name: '悲觀', color: '#B54848', points: cum.bear, dash: true }], { label: '累積現金流', xFmt: (x: number) => `第 ${x} 年`, marks: cum.payback && cum.payback <= cum.N ? [{ x: cum.payback, label: `約 ${cum.payback.toFixed(1)} 年回本` }] : [] })} />
             <ul class="legend"><li><i style="background:#102C40"></i>基準</li><li><i style="background:#B54848"></i>悲觀</li></ul>
             <p class="src">{cum.retained ? '本金仍在資產中，曲線只累計收入；資產價格變動未計入。' : cum.payback ? `基準情境約 ${cum.payback.toFixed(1)} 年拿回本金。` : '基準情境現金流不足以回本。'}</p></figure>}
           </div>
-          {util && <figure class="chart"><h4>收入達成率與淨現金流</h4><p class="meta">單位：元／年 ／ 橫軸＝實際收入相對基準情境（100%）</p>
+          {util && <figure class="chart"><h3 class="ct">收入達成率與淨現金流</h3><p class="meta">單位：元／年 ／ 橫軸＝實際收入相對基準情境（100%）</p>
             <Fragment set:html={lines([{ name: '稅前淨現金流', color: '#2370cd', points: util.pts }], { label: '收入達成率與淨現金流', xFmt: (x: number) => `${Math.round(x * 100)}%`, marks: util.breakeven && util.breakeven <= 1.2 && util.breakeven >= 0.4 ? [{ x: util.breakeven, label: `損益平衡 ${Math.round(util.breakeven * 100)}%` }] : [] })} />
             <p class="src">出租的空租率、自助事業的來客數，都會直接移動這條線。</p></figure>}
-          {sens && <figure class="chart"><h4>風險敏感度：收入與成本同時變動</h4><p class="meta">單位：元／年（稅前淨現金流）／ 綠＝獲利、紅＝虧損</p>
+          {sens && <figure class="chart"><h3 class="ct">風險敏感度：收入與成本同時變動</h3><p class="meta">單位：元／年（稅前淨現金流）／ 綠＝獲利、紅＝虧損</p>
             <Fragment set:html={heatmap(sens.rv.map((r: number) => `${r > 0 ? '+' : ''}${Math.round(r * 100)}%`), sens.cv.map((c: number) => `${c > 0 ? '+' : ''}${Math.round(c * 100)}%`), sens.grid, { label: '敏感度矩陣', rowTitle: '收入', colTitle: '成本' })} /></figure>}
         </>}
 
@@ -131,10 +131,10 @@ const chartMeta = (unit: string) => `單位：${unit} ／ 資料期間：${perio
         <p class="lead" style="margin-bottom:12px">可複製性 {Math.round(rp.score)} 分（六項加權）。資本複製能力 {rp.capital}/5：再投入同樣的錢能否得到同樣結果；商業系統複製能力 {rp.system}/5：流程能否標準化交給別人。</p>
         <div class="rcig panel">{rp.parts.map((p: any) => <div class="rci-row"><div class="top"><span>{p.label}（{Math.round(p.w * 100)}%）</span><b>{p.pending ? `${p.score.toFixed(1)}*` : p.score.toFixed(1)}/5</b></div><div class="meter"><i style={`width:${p.pts}%`}></i></div><div class="why">{p.why}</div></div>)}</div>
         <div class="charts2">
-          {m.cqi != null && <figure class="chart"><h4>現金流品質指數 CQI 八項分數</h4><p class="meta">0～100 分 ／ 權重見研究方法</p><Fragment set:html={radar(rLabels, [{ name: e.name, color: '#2370cd', values: Object.keys(CQI_WEIGHTS).map((k) => m.cqiParts[k]) }], { label: 'CQI 雷達圖' })} /><p class="src">淨收益效率對照風險調整門檻 {fmtPct(hurdleOf(e.principalRisk))}。{m.gradeCapped ? '本金風險高，等級上限 B。' : ''}</p></figure>}
+          {m.cqi != null && <figure class="chart"><h3 class="ct">現金流品質指數 CQI 八項分數</h3><p class="meta">0～100 分 ／ 權重見研究方法</p><Fragment set:html={radar(rLabels, [{ name: e.name, color: '#2370cd', values: Object.keys(CQI_WEIGHTS).map((k) => m.cqiParts[k]) }], { label: 'CQI 雷達圖' })} /><p class="src">淨收益效率對照風險調整門檻 {fmtPct(hurdleOf(e.principalRisk))}。{m.gradeCapped ? '本金風險高，等級上限 B。' : ''}</p></figure>}
           <div class="panel" style="align-self:stretch"><h3 style="margin-top:0">怎麼讀可複製性</h3><p class="caption">六項分數各 0～5：標準化程度、自動化程度、對個人時間依賴（越低越好）、新增收入邊際成本、市場擴張能力、新增資金及人力難度。標 * 者為規則推估、待查證。</p><p class="caption">可複製性高不代表收益高；只表示「再做一次」的結果比較可預期。</p></div>
         </div>
-        <figure class="chart"><h4>風險與被動程度分布</h4><p class="meta">全部 {entries.length} 份研究；大圓點為本頁</p><Fragment set:html={riskMatrix(entries, metricsById, e.id)} /><ul class="legend"><li><i style="background:#2370cd"></i>投資收益</li><li><i style="background:#0b9e7c"></i>租賃收入</li><li><i style="background:#e0692e"></i>營運利潤</li><li><i style="background:#6B7785"></i>提領／制度</li></ul></figure>
+        <figure class="chart"><h3 class="ct">風險與被動程度分布</h3><p class="meta">全部 {entries.length} 份研究；大圓點為本頁</p><Fragment set:html={riskMatrix(entries, metricsById, e.id)} /><ul class="legend"><li><i style="background:#2370cd"></i>投資收益</li><li><i style="background:#0b9e7c"></i>租賃收入</li><li><i style="background:#e0692e"></i>營運利潤</li><li><i style="background:#6B7785"></i>提領／制度</li></ul></figure>
 
         <h2 id="legal">台灣法規、稅務及執行條件</h2>
         <div class="pi-tw"><table class="t"><tbody>

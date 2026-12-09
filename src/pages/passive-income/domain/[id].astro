@@ -53,7 +53,7 @@ const jsonld = { '@context': 'https://schema.org', '@type': 'CollectionPage', na
             <div class="metrics"><div><small>經濟淨收益率</small><b>{m.yieldEcon != null ? fmtPct(m.yieldEcon) : '待查證'}</b></div><div><small>最低資金</small><b>{e.minCapital?.v != null ? fmtMoney(e.minCapital.v) : '待查證'}</b></div><div><small>本金風險</small><b>{levels.principalRisk[e.principalRisk]}</b></div></div></div>
         </a>); })}</div>
     </>}
-    {chart && <figure class="chart"><h4>{d.name}：經濟淨收益率比較</h4><p class="meta">單位：% ／ 全額自有資金、扣本金回收 ／ 資料期間 2025–2026 ／ 只列收益錨定市場數據者</p><Fragment set:html={chart} /><ul class="legend"><li><i style="background:#2370cd"></i>投資收益</li><li><i style="background:#0b9e7c"></i>租賃收入</li><li><i style="background:#e0692e"></i>營運利潤</li><li><i style="background:#6B7785"></i>提領／制度</li></ul><p class="src">來源：各研究頁查證數據；虛線為臺銀一年期定存 1.70%。</p></figure>}
+    {chart && <figure class="chart"><h3 class="ct">{d.name}：經濟淨收益率比較</h3><p class="meta">單位：% ／ 全額自有資金、扣本金回收 ／ 資料期間 2025–2026 ／ 只列收益錨定市場數據者</p><Fragment set:html={chart} /><ul class="legend"><li><i style="background:#2370cd"></i>投資收益</li><li><i style="background:#0b9e7c"></i>租賃收入</li><li><i style="background:#e0692e"></i>營運利潤</li><li><i style="background:#6B7785"></i>提領／制度</li></ul><p class="src">來源：各研究頁查證數據；虛線為臺銀一年期定存 1.70%。</p></figure>}
 
     <h2>候選模式（L1 基礎百科）</h2>
     <p class="lead">尚未深度研究的模式先提供收入原理、成本與風險；「待查證」代表還沒找到可信來源，不代表不可行。</p>

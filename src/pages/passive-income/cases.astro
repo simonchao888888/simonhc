@@ -8,6 +8,7 @@ const gradeCls = (g: string) => (g === 'A' ? 'src-a' : g === 'B' ? 'src-b' : 'sr
 ---
 <PiShell title="實戰案例：公開可查證的經營實例" description={`收錄 ${cases.length} 則公開可查證的被動收入經營實例（附來源與等級），以及案例投稿表單。本站不虛構案例、不捏造報酬率。`} active="cases" crumbs={[['實戰案例']]}>
   <header class="pagehead"><span class="eyebrow">Real cases</span><h1>實戰案例</h1><p class="lead">目前收錄 {cases.length} 則公開報導或業者揭露的實例，每則都附來源與等級。本站不虛構案例、不捏造報酬率；尚未有經 Simon 訪談審核的 L3 實戰案例。</p></header>
+  <h2>公開可查證的實例（{cases.length}）</h2>
   <div class="rgrid">
     {cases.map((c: any) => (
       <article class="icard"><div class="im"><PiImg im={entryImg(c.e)} sizes="(max-width: 860px) 100vw, 33vw" /></div>

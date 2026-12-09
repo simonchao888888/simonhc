@@ -17,10 +17,11 @@ const axes = Object.keys(CQI_WEIGHTS).map((k) => CQI_LABELS[k]);
     ))}
   </form>
   <div class="cmptools"><label class="chk"><input type="checkbox" id="onlydiff" /> 只顯示差異</label><button type="button" class="btn ghost sm" id="share">複製比較連結</button><span class="caption" id="cmpnote"></span></div>
-  <div class="cmpwrap" id="cmp" tabindex="0" aria-label="比較表，可左右捲動"></div>
-  <div class="charts2" id="cmpcharts" style="margin-top:var(--s5)">
-    <figure class="chart"><h4>經濟淨收益率（扣本金回收）</h4><p class="meta">單位：% ／ 虛線＝台幣定存 1.70% ／ 「—」者不畫</p><div id="ch-yield"></div></figure>
-    <figure class="chart"><h4>現金流品質 CQI 八項分數</h4><p class="meta">0～100 分 ／ 只畫已計分的項目</p><div id="ch-radar"></div><ul class="legend" id="lg-radar"></ul></figure>
+  <div class="cmpwrap" id="cmp" style="min-height:120vh" tabindex="0" aria-label="比較表，可左右捲動"></div>
+  <h2 style="margin-top:var(--s6)">圖表比較</h2>
+  <div class="charts2" id="cmpcharts">
+    <figure class="chart"><h3 class="ct">經濟淨收益率（扣本金回收）</h3><p class="meta">單位：% ／ 虛線＝台幣定存 1.70% ／ 「—」者不畫</p><div id="ch-yield"></div></figure>
+    <figure class="chart"><h3 class="ct">現金流品質 CQI 八項分數</h3><p class="meta">0～100 分 ／ 只畫已計分的項目</p><div id="ch-radar"></div><ul class="legend" id="lg-radar"></ul></figure>
   </div>
   <p class="caption">「—」代表資料不足、本站不估算。CQI 只在收益情境錨定於市場數據時計算；投資、租賃、營運三種本質應分開看。</p>
   <script type="application/json" id="pi-data" set:html={JSON.stringify({ data, axes })} />
@@ -56,6 +57,7 @@ const axes = Object.keys(CQI_WEIGHTS).map((k) => CQI_LABELS[k]);
       const ds = sel.map((s) => by[s.value]).filter(Boolean);
       const ids = [...new Set(ds.map((d: any) => d.id))]; setCmp(ids);
       note.textContent = `已選 ${ids.length}/4`;
+      box.style.minHeight = '';
       if (!ds.length) { box.innerHTML = '<p style="padding:12px">請至少選一種。</p>'; document.getElementById('cmpcharts')!.hidden = true; return; }
       document.getElementById('cmpcharts')!.hidden = false;
       box.innerHTML = `<table class="cmpt${diff.checked ? ' diff' : ''}"><thead><tr><th scope="col">項目</th>${ds.map((d: any) => `<th scope="col"><a href="/passive-income/${d.id}/">${d.name}</a></th>`).join('')}</tr></thead><tbody>${rows.map(([k, f]) => { const cells = ds.map((d: any) => f(d)); const same = cells.length > 1 && cells.every((c) => c === cells[0]); return `<tr class="${same ? 'same' : ''}"><th scope="row">${k}</th>${cells.map((c) => `<td>${c}</td>`).join('')}</tr>`; }).join('')}</tbody></table>`;

@@ -88,9 +88,9 @@ const icon = (d: string) => `<svg viewBox="0 0 24 24" fill="none" stroke="curren
   <aside class="ph-drawer" id="pi-drawer" aria-label="行動選單">
     <div style="display:flex;justify-content:space-between;align-items:center"><span class="eyebrow">Menu</span><button class="ibtn" type="button" data-close-menu aria-label="關閉選單"><Fragment set:html={icon(I.close)} /></button></div>
     <nav>{nav.map(([k, u, t]) => <a href={u} aria-current={k === active ? 'page' : undefined}>{t}</a>)}</nav>
-    <h4>六大資產領域</h4>
+    <p class="h4">六大資產領域</p>
     <nav>{domains.map((d) => <a href={`${BASE}domain/${d.id}/`}>{d.name}</a>)}</nav>
-    <h4>工具與研究</h4>
+    <p class="h4">工具與研究</p>
     <nav>{more.map(([u, t]) => <a href={u}>{t}</a>)}</nav>
     <p style="margin-top:20px"><a class="btn gold" href={BASE + 'newsletter/#subscribe'}>訂閱 Simon 現金流研究週報</a></p>
   </aside>
@@ -104,10 +104,10 @@ const icon = (d: string) => `<svg viewBox="0 0 24 24" fill="none" stroke="curren
           <p>讓資產替你工作，創造人生更多選擇。台灣全資產現金流百科暨資產活化研究平台：看懂價差，先算風險；不把借款當收入，不把本金返還當獲利。</p>
           <p><a href="https://www.facebook.com/simonchao888/" rel="noopener" style="display:inline">Facebook</a>・<a href="https://www.youtube.com/@simonhouse168" rel="noopener" style="display:inline">YouTube</a>・<a href="mailto:simon.chao888@gmail.com" style="display:inline">Email</a></p>
         </div>
-        <div><h4>六大領域</h4>{domains.map((d) => <a href={`${BASE}domain/${d.id}/`}>{d.name}</a>)}</div>
-        <div><h4>工具</h4><a href={BASE + 'tools/'}>試算工具</a><a href={BASE + 'compare/'}>收入比較</a><a href={BASE + 'asset-map/'}>資產活化地圖</a><a href={BASE + 'activation/'}>資產活化與融資</a><a href={BASE + 'fire/'}>財務自由計算機</a><a href={BASE + 'saved/'}>我的收藏</a></div>
-        <div><h4>研究</h4><a href={BASE + 'library/'}>收入大全</a><a href={BASE + 'methodology/'}>研究方法</a><a href={BASE + 'fact-check/'}>事實查核</a><a href={BASE + 'insights/'}>數據分析</a><a href={BASE + 'topics/'}>研究專題</a><a href={BASE + 'guide/'}>免費入門指南</a></div>
-        <div><h4>關於</h4><a href="/about/">關於 Simon</a><a href={BASE + 'cases/#submit'}>投稿真實案例</a><a href={BASE + 'image-credits/'}>圖片來源與授權</a><a href={BASE + 'privacy/'}>隱私權政策</a><a href="/">回到新竹房產情報站</a></div>
+        <div><p class="h4">六大領域</p>{domains.map((d) => <a href={`${BASE}domain/${d.id}/`}>{d.name}</a>)}</div>
+        <div><p class="h4">工具</p><a href={BASE + 'tools/'}>試算工具</a><a href={BASE + 'compare/'}>收入比較</a><a href={BASE + 'asset-map/'}>資產活化地圖</a><a href={BASE + 'activation/'}>資產活化與融資</a><a href={BASE + 'fire/'}>財務自由計算機</a><a href={BASE + 'saved/'}>我的收藏</a></div>
+        <div><p class="h4">研究</p><a href={BASE + 'library/'}>收入大全</a><a href={BASE + 'methodology/'}>研究方法</a><a href={BASE + 'fact-check/'}>事實查核</a><a href={BASE + 'insights/'}>數據分析</a><a href={BASE + 'topics/'}>研究專題</a><a href={BASE + 'guide/'}>免費入門指南</a></div>
+        <div><p class="h4">關於</p><a href="/about/">關於 Simon</a><a href={BASE + 'cases/#submit'}>投稿真實案例</a><a href={BASE + 'image-credits/'}>圖片來源與授權</a><a href={BASE + 'privacy/'}>隱私權政策</a><a href="/">回到新竹房產情報站</a></div>
       </div>
       <div class="pf-bot">
         <p>本研究所內容為教育與研究用途，不構成投資、稅務或法律建議，不推薦或銷售任何金融商品，不保證任何收益。研究情境為不含貸款的全額自有資金試算；借款與資產提領不是收入。評分模型 {modelVersion}；稅務以 115 年度級距試算。照片為開放授權素材之情境示意，不代表真實投資案例。</p>

@@ -5,6 +5,7 @@ const data = slim().map((d: any) => ({ id: d.id, name: d.name, catLabel: d.catLa
 ---
 <PiShell title="我的收藏" description="你收藏的被動收入研究（只存在這台裝置的瀏覽器，不上傳）。" active="" crumbs={[['我的收藏']]} noindex>
   <header class="pagehead"><h1>我的收藏</h1><p class="lead">收藏只存在這台裝置的瀏覽器（localStorage），不需要登入、不會上傳。</p></header>
+  <h2 class="sr">收藏清單</h2>
   <div id="favs" class="grid"></div>
   <p id="empty" class="muted" hidden>還沒有收藏。到 <a href="/passive-income/library/">收入大全</a> 點「收藏」即可加入。</p>
   <p id="favact" hidden><a class="btn" id="tocmp" href="#">把前 4 項加入比較</a></p>

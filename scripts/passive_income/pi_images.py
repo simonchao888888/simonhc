@@ -24,7 +24,7 @@ UA = {'User-Agent': 'simonhc.com passive-income image pipeline (https://simonhc.
 COMMONS = 'https://commons.wikimedia.org/w/api.php'
 OPENVERSE = 'https://api.openverse.org/v1/images/'
 OK_LICENSE = re.compile(r'^(CC0|Public domain|PD|PDM|CC BY(-SA)? ?[0-9.]*|BY(-SA)?|cc0|pdm|by(-sa)?)\b', re.I)
-WIDTHS = [640, 1280, 1920]
+WIDTHS = [640, 960, 1280, 1920]
 
 
 def get(url, tries=4, timeout=60):
@@ -189,7 +189,7 @@ def fetch():
             old.unlink()
         for w in widths:
             h = round(im.height * w / im.width)
-            im.resize((w, h), Image.LANCZOS).save(OUT / f'{k}-{w}.webp', 'WEBP', quality=(62 if w >= 1900 else 68 if w >= 1200 else 72), method=6)
+            im.resize((w, h), Image.LANCZOS).save(OUT / f'{k}-{w}.webp', 'WEBP', quality=(58 if w in (960, 1280) else 60), method=6)
         avg = im.resize((1, 1), Image.BOX).getpixel((0, 0))
         man[k] = dict(key=k, sig=sig, widths=widths, w=im.width, h=im.height, ratio=round(im.width / im.height, 4), color='#%02x%02x%02x' % avg,
                       alt=p['alt'], pos=p.get('pos', '50% 50%'), source=c['source'], title=c['title'], author=c['author'], license=c['license'],

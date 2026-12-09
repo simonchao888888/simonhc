@@ -53,7 +53,7 @@ const catName = Object.fromEntries([...cats.map((c) => [c.id, c.name]), ['activa
           </div>
         </div>
         <p class="caption" id="numnote" hidden>資金、時間、風險等數值條件只適用已有研究初稿（L2）的模式。</p>
-        <div id="list"></div>
+        <div id="list" style="min-height:120vh"></div>
         <noscript><ul>{items.map((x) => <li><a href={x.entry ? `${BASE}${x.entry}/` : `${BASE}category/${x.cat === 'activation' ? 'special' : x.cat}/`}>{x.name}</a>：{x.sum}</li>)}</ul></noscript>
       </section>
     </div>
@@ -120,6 +120,7 @@ const catName = Object.fromEntries([...cats.map((c) => [c.id, c.name]), ['activa
       $('count').textContent = `找到 ${L.length} 項（收益型 ${inc}、融資／提領／制度給付 ${L.length - inc}）`;
       const nF = Object.entries(f).filter(([, v]) => v).length; $('fcount').textContent = nF ? `(${nF})` : '';
       const F = favs(), C = cmps();
+      $('list').style.minHeight = '';
       $('list').innerHTML = !L.length ? '<p class="missing">沒有符合的項目。試試其他關鍵字，或清除篩選條件。</p>'
         : view === 'card' ? `<div class="lcards">${L.slice(0, limit).map((x: any) => card(x, F, C)).join('')}</div>${L.length > limit ? `<p style="text-align:center;margin-top:24px"><button type="button" class="btn ghost" data-more>顯示更多（還有 ${L.length - limit} 項）</button></p>` : ''}`
         : `<div class="pi-tw"><table class="t"><thead><tr><th>模式</th><th>本質</th><th class="n">資金門檻</th><th class="n">每月時間</th><th>被動程度</th><th class="n">可複製性</th><th class="n">CQI</th><th>完成度</th><th>動作</th></tr></thead><tbody>${L.map((x: any) => row(x, F, C)).join('')}</tbody></table></div><p class="caption">＊未達正式排名門檻，分數僅供參考。</p>`;

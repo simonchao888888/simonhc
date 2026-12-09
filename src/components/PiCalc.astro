@@ -18,7 +18,7 @@ const val = (k: string, d: number) => (preset[k] != null ? preset[k] : d);
   <div class="out" aria-live="polite">
     <div class="std4" data-std></div>
     <div class="rows" data-rows></div>
-    <div class="chart" style="margin:14px 0 0"><h4>情境比較</h4><p class="meta">主要變數「{c.driver[2]}」±20%；單位：元／年</p><div data-scchart></div><div class="pi-tw" style="margin-top:8px"><table class="t" data-sctable></table></div></div>
+    <div class="chart" style="margin:14px 0 0"><h3 class="ct">情境比較</h3><p class="meta">主要變數「{c.driver[2]}」±20%；單位：元／年</p><div data-scchart></div><div class="pi-tw" style="margin-top:8px"><table class="t" data-sctable></table></div></div>
     <details class="formula"><summary>查看計算公式</summary><ul>{c.formula.map((f: string) => <li><code>{f}</code></li>)}</ul><p class="caption">公式程式：src/lib/pi-calc.mjs（網頁、圖表、測試共用同一份）。結果為教育試算，不是投資建議。</p></details>
   </div>
 </div>

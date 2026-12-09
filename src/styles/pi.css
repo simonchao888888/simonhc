@@ -43,7 +43,7 @@ button{font:inherit;color:inherit}
 /* ---------- Header（研究所專屬，Sticky 64px） ---------- */
 .ph-util{background:var(--navy-deep);color:#C8D3DC;font-size:13px}
 .ph-util .wrap{display:flex;justify-content:space-between;align-items:center;min-height:32px;gap:16px}
-.ph-util a{color:#E9EEF2;text-decoration:none}.ph-util a:hover{text-decoration:underline;color:#fff}
+.ph-util a{color:#E9EEF2;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(233,238,242,.55)}.ph-util a:hover{text-decoration:underline;color:#fff}
 .ph{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line)}
 .ph .wrap{display:flex;align-items:center;gap:var(--s3);height:var(--hdr)}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--navy);flex:0 0 auto}
@@ -74,7 +74,7 @@ button{font:inherit;color:inherit}
 .ph-drawer.on{transform:none;visibility:visible}
 .ph-drawer nav a{display:block;padding:12px 4px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);font-weight:500}
 .ph-drawer nav a[aria-current=page]{color:var(--navy);font-weight:700}
-.ph-drawer h4{font-size:12.5px;color:var(--gold-ink);letter-spacing:.14em;margin:20px 0 4px;font-family:var(--f-num)}
+.ph-drawer .h4{font-size:12.5px;color:var(--gold-ink);letter-spacing:.14em;margin:20px 0 4px;font-family:var(--f-num)}
 .ph-scrim{position:fixed;inset:0;background:rgba(11,30,45,.45);z-index:85;display:none}
 .ph-scrim.on{display:block}
 
@@ -190,7 +190,7 @@ main.pi{display:block;min-height:60vh}
 .pf .wrap{padding-top:var(--s8);padding-bottom:var(--s4)}
 .pf-top{display:grid;grid-template-columns:1.4fr repeat(4,1fr);gap:var(--s4)}
 .pf .brand{color:#fff}.pf .brand small{color:#93A6B5}
-.pf h4{color:#fff;font-size:14px;letter-spacing:.06em;margin:0 0 12px}
+.pf .h4{font-weight:700;color:#fff;font-size:14px;letter-spacing:.06em;margin:0 0 12px}
 .pf a{color:#D6DEE5;text-decoration:none;display:block;padding:4px 0}
 .pf a:hover{color:#fff;text-decoration:underline}
 .pf p{color:#A9B8C4;margin:12px 0}
@@ -252,7 +252,7 @@ main.pi{display:block;min-height:60vh}
 
 /* ---------- 圖表 ---------- */
 .chart{background:#fff;border:1px solid var(--line);border-radius:var(--r2);padding:18px 20px 14px;margin:var(--s2) 0}
-.chart h4{font-size:16px;color:var(--navy);margin:0 0 2px}
+.chart h4,.chart h3.ct{font-size:16px;color:var(--navy);margin:0 0 2px}
 .chart .meta{font-size:12.5px;color:var(--ink-2);margin:0 0 10px}
 .chart svg{display:block;width:100%;height:auto}
 .chart .src{font-size:12.5px;color:var(--ink-2);margin:8px 0 0}

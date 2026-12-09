@@ -3,7 +3,8 @@
   "key": "c-agri",
   "sig": "c5b60892",
   "widths": [
-   640
+   640,
+   960
   ],
   "w": 1024,
   "h": 683,
@@ -24,6 +25,7 @@
   "sig": "1218a9c9",
   "widths": [
    640,
+   960,
    1280,
    1920
   ],
@@ -46,6 +48,7 @@
   "sig": "49b05273",
   "widths": [
    640,
+   960,
    1280,
    1920
   ],
@@ -68,6 +71,7 @@
   "sig": "a318064d",
   "widths": [
    640,
+   960,
    1280,
    1920
   ],
@@ -89,7 +93,8 @@
   "key": "c-energy",
   "sig": "2fd0f196",
   "widths": [
-   640
+   640,
+   960
   ],
   "w": 1024,
   "h": 678,
@@ -109,7 +114,8 @@
   "key": "c-equities",
   "sig": "39128578",
   "widths": [
-   640
+   640,
+   960
   ],
   "w": 1024,
   "h": 683,
@@ -129,7 +135,8 @@
   "key": "c-fixed-income",
   "sig": "107f7477",
   "widths": [
-   640
+   640,
+   960
   ],
   "w": 1024,
   "h": 768,
@@ -149,7 +156,8 @@
   "key": "c-industrial",
   "sig": "ae1d6ab3",
   "widths": [
-   640
+   640,
+   960
   ],
   "w": 1024,
   "h": 683,
@@ -170,6 +178,7 @@
   "sig": "bb152a6f",
   "widths": [
    640,
+   960,
    1280,
    1920
   ],
@@ -192,6 +201,7 @@
   "sig": "e6767c25",
   "widths": [
    640,
+   960,
    1280,
    1920
   ],
@@ -213,7 +223,8 @@
   "key": "c-land-space",
   "sig": "9f17dc19",
   "widths": [
-   640
+   640,
+   960
   ],
   "w": 960,
   "h": 540,
@@ -233,7 +244,8 @@
   "key": "c-lending",
   "sig": "f2285a2d",
   "widths": [
-   640
+   640,
+   960
   ],
   "w": 1024,
   "h": 768,
@@ -254,6 +266,7 @@
   "sig": "3121bfda",
   "widths": [
    640,
+   960,
    1280,
    1920
   ],
@@ -275,7 +288,8 @@
   "key": "c-residential",
   "sig": "42dbb164",
   "widths": [
-   640
+   640,
+   960
   ],
   "w": 960,
   "h": 640,
@@ -296,6 +310,7 @@
   "sig": "bb371998",
   "widths": [
    640,
+   960,
    1280,
    1920
   ],
@@ -317,7 +332,8 @@
   "key": "c-software",
   "sig": "f3c937c4",
   "widths": [
-   640
+   640,
+   960
   ],
   "w": 1024,
   "h": 683,
@@ -338,6 +354,7 @@
   "sig": "6f184723",
   "widths": [
    640,
+   960,
    1280,
    1920
   ],
@@ -360,6 +377,7 @@
   "sig": "02fc2b7b",
   "widths": [
    640,
+   960,
    1280,
    1920
   ],
@@ -381,7 +399,8 @@
   "key": "c-traffic",
   "sig": "7d9241d9",
   "widths": [
-   640
+   640,
+   960
   ],
   "w": 1024,
   "h": 683,
@@ -401,7 +420,8 @@
   "key": "c-vehicles",
   "sig": "316edf19",
   "widths": [
-   640
+   640,
+   960
   ],
   "w": 1024,
   "h": 630,
@@ -422,6 +442,7 @@
   "sig": "0d3ed006",
   "widths": [
    640,
+   960,
    1280,
    1920
   ],
@@ -443,7 +464,8 @@
   "key": "d-digital",
   "sig": "bea50d18",
   "widths": [
-   640
+   640,
+   960
   ],
   "w": 960,
   "h": 640,
@@ -464,6 +486,7 @@
   "sig": "381073bc",
   "widths": [
    640,
+   960,
    1280
   ],
   "w": 1300,
@@ -485,6 +508,7 @@
   "sig": "e2bc4298",
   "widths": [
    640,
+   960,
    1280,
    1920
   ],
@@ -507,6 +531,7 @@
   "sig": "e47f90ba",
   "widths": [
    640,
+   960,
    1280,
    1920
   ],
@@ -529,6 +554,7 @@
   "sig": "90b679f4",
   "widths": [
    640,
+   960,
    1280,
    1920
   ],
@@ -551,6 +577,7 @@
   "sig": "02fc2b7b",
   "widths": [
    640,
+   960,
    1280,
    1920
   ],
@@ -573,6 +600,7 @@
   "sig": "3761bfea",
   "widths": [
    640,
+   960,
    1280,
    1920
   ],
@@ -594,7 +622,8 @@
   "key": "r-blog-affiliate",
   "sig": "ad5b7de1",
   "widths": [
-   640
+   640,
+   960
   ],
   "w": 1024,
   "h": 683,
@@ -614,7 +643,8 @@
   "key": "r-camera-rental",
   "sig": "72ea0444",
   "widths": [
-   640
+   640,
+   960
   ],
   "w": 1024,
   "h": 768,
@@ -635,6 +665,7 @@
   "sig": "52249f4d",
   "widths": [
    640,
+   960,
    1280,
    1920
   ],
@@ -656,7 +687,8 @@
   "key": "r-digital-products",
   "sig": "3cb23ca3",
   "widths": [
-   640
+   640,
+   960
   ],
   "w": 960,
   "h": 640,
@@ -677,6 +709,7 @@
   "sig": "92b28b36",
   "widths": [
    640,
+   960,
    1280,
    1920
   ],
@@ -699,6 +732,7 @@
   "sig": "2634d4a4",
   "widths": [
    640,
+   960,
    1280,
    1920
   ],
@@ -721,6 +755,7 @@
   "sig": "efd00cd0",
   "widths": [
    640,
+   960,
    1280,
    1920
   ],
@@ -743,6 +778,7 @@
   "sig": "e2bc4298",
   "widths": [
    640,
+   960,
    1280,
    1920
   ],
@@ -764,7 +800,8 @@
   "key": "r-ig-bond-etf",
   "sig": "7a15a040",
   "widths": [
-   640
+   640,
+   960
   ],
   "w": 1024,
   "h": 606,
@@ -785,6 +822,7 @@
   "sig": "2f132f1a",
   "widths": [
    640,
+   960,
    1280,
    1920
   ],
@@ -807,6 +845,7 @@
   "sig": "8e9bc840",
   "widths": [
    640,
+   960,
    1280,
    1920
   ],
@@ -828,7 +867,8 @@
   "key": "r-online-course",
   "sig": "124af039",
   "widths": [
-   640
+   640,
+   960
   ],
   "w": 960,
   "h": 720,
@@ -849,6 +889,7 @@
   "sig": "349e5cd0",
   "widths": [
    640,
+   960,
    1280,
    1920
   ],
@@ -870,7 +911,8 @@
   "key": "r-parking-space",
   "sig": "27d5c4c5",
   "widths": [
-   640
+   640,
+   960
   ],
   "w": 1024,
   "h": 683,
@@ -891,6 +933,7 @@
   "sig": "696816ab",
   "widths": [
    640,
+   960,
    1280,
    1920
   ],
@@ -913,6 +956,7 @@
   "sig": "7c0d8d6a",
   "widths": [
    640,
+   960,
    1280,
    1920
   ],
@@ -934,7 +978,8 @@
   "key": "r-rooftop-solar",
   "sig": "372ec4bf",
   "widths": [
-   640
+   640,
+   960
   ],
   "w": 1024,
   "h": 520,
@@ -955,6 +1000,7 @@
   "sig": "03358555",
   "widths": [
    640,
+   960,
    1280,
    1920
   ],
@@ -977,6 +1023,7 @@
   "sig": "1218a9c9",
   "widths": [
    640,
+   960,
    1280,
    1920
   ],
@@ -998,7 +1045,8 @@
   "key": "r-short-term-rental",
   "sig": "16c0d1f9",
   "widths": [
-   640
+   640,
+   960
   ],
   "w": 960,
   "h": 640,
@@ -1019,6 +1067,7 @@
   "sig": "16aff8e7",
   "widths": [
    640,
+   960,
    1280,
    1920
   ],
@@ -1041,6 +1090,7 @@
   "sig": "56a6d154",
   "widths": [
    640,
+   960,
    1280,
    1920
   ],
@@ -1062,7 +1112,8 @@
   "key": "r-stock-photo",
   "sig": "def33049",
   "widths": [
-   640
+   640,
+   960
   ],
   "w": 1024,
   "h": 683,
@@ -1083,6 +1134,7 @@
   "sig": "420743c2",
   "widths": [
    640,
+   960,
    1280,
    1920
   ],
@@ -1105,6 +1157,7 @@
   "sig": "469ec986",
   "widths": [
    640,
+   960,
    1280,
    1920
   ],
@@ -1127,6 +1180,7 @@
   "sig": "2928a9d9",
   "widths": [
    640,
+   960,
    1280
   ],
   "w": 1911,
@@ -1148,6 +1202,7 @@
   "sig": "5610c44c",
   "widths": [
    640,
+   960,
    1280,
    1920
   ],
@@ -1170,6 +1225,7 @@
   "sig": "ef49eacb",
   "widths": [
    640,
+   960,
    1280
   ],
   "w": 1627,
@@ -1191,6 +1247,7 @@
   "sig": "b0ef4483",
   "widths": [
    640,
+   960,
    1280,
    1920
   ],
@@ -1208,31 +1265,12 @@
   "page": "https://commons.wikimedia.org/wiki/File:Carrefour_San_Min_Store_smart_vending_machines_20220528.jpg",
   "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Carrefour_San_Min_Store_smart_vending_machines_20220528.jpg/1920px-Carrefour_San_Min_Store_smart_vending_machines_20220528.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
  },
- "r-whole-unit-rental": {
-  "key": "r-whole-unit-rental",
-  "sig": "f417ed89",
-  "widths": [
-   640
-  ],
-  "w": 960,
-  "h": 640,
-  "ratio": 1.5,
-  "color": "#ac9a95",
-  "alt": "明亮的住宅餐廳與客廳（情境示意）",
-  "pos": "50% 50%",
-  "source": "stocksnap",
-  "title": "Dining Room",
-  "author": "Kelly Ishmael",
-  "license": "CC0",
-  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-  "page": "https://stocksnap.io/photo/dining-room-DYTXNUKGP2",
-  "original": "https://cdn.stocksnap.io/img-thumbs/960w/DYTXNUKGP2.jpg"
- },
  "r-withdraw-4pct": {
   "key": "r-withdraw-4pct",
   "sig": "738c68c1",
   "widths": [
-   640
+   640,
+   960
   ],
   "w": 960,
   "h": 636,
@@ -1252,7 +1290,8 @@
   "key": "r-yacht-charter",
   "sig": "e5563ee9",
   "widths": [
-   640
+   640,
+   960
   ],
   "w": 960,
   "h": 444,
@@ -1273,6 +1312,7 @@
   "sig": "890dab47",
   "widths": [
    640,
+   960,
    1280,
    1920
   ],
