@@ -46,8 +46,12 @@ def fetch_notices(pages=5):
     from . import source_connector as SC, historical_backfill as HB
     seen = {r[8] for r in load(DATA / 'raw/nfa_official_rows.json') if len(r) > 8}
     cand = []
+    down = []
     def handler(job):
-        items = SC.parse_notice_list(SC.http_get(SC.NOTICE_LIST.format(job['year'])).decode('utf-8', 'replace'))
+        if down: raise RuntimeError('略過：本次第一頁就連線失敗')
+        try: html = SC.http_get(SC.NOTICE_LIST.format(job['year'])).decode('utf-8', 'replace')
+        except Exception: down.append(1); raise
+        items = SC.parse_notice_list(html)
         for n in items:
             if n['id'] in seen: continue
             r = SC.notice_to_row(n)
@@ -62,11 +66,14 @@ def fetch_notices(pages=5):
     added = [c for c in cand if c['row'][8] not in known]
     dump(q, old)
     st = [r['status'] for r in res]
+    errs = [r.get('error') for r in res if r.get('error')]
+    parsed = sum(r.get('items') or 0 for r in res)
+    ok = bool(st) and all(x == 'ok' for x in st) and parsed > 0
     dump(DATA / 'state/last_fetch.json', dict(at=now_iso(), new_candidates=len(added), queue_total=len(old), jobs=st,
-                                              parsed_items=sum(r.get('items') or 0 for r in res),
-                                              ok=bool(st) and all(x == 'ok' for x in st) and sum(r.get('items') or 0 for r in res) > 0))
+                                              parsed_items=parsed, ok=ok, error=(errs[0] if errs else ('頁面格式可能改變：讀到 0 則公告' if not ok else None))))
     write_review_txt(old)
-    print(f'新候選 {len(added)} 筆，全部進審核佇列（不自動公開）；佇列共 {len(old)} 筆；任務結果：', st)
+    print(f'新候選 {len(added)} 筆，全部進審核佇列（不自動公開）；佇列共 {len(old)} 筆；讀到 {parsed} 則公告；任務結果：', st)
+    if errs: print('抓取錯誤：', errs[0])
     return len(added)
 def write_review_txt(queue):
     """給人看的待審清單（每次重寫）。審核後請在 JSON 加上 "status": "published" 或 "rejected"，不要刪除，避免下次又出現。"""

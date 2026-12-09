@@ -14,6 +14,7 @@ const ITEMS: { k: string; name: string; need: string; how: string; check?: strin
   { k: 'EMAIL_FROM', name: '寄件 Email', need: '必要', how: '預設 daily@simonhc.com；須先在郵件服務驗證 simonhc.com 網域。', check: 'EMAIL_FROM' },
   { k: 'MAIL_BUDGET', name: '每月郵件預算上限', need: '建議', how: '在郵件服務後台設定方案與用量通知；本站每日寄送量 ＝ 有效訂閱人數。' },
   { k: 'DNS', name: 'DNS 驗證狀態（SPF、DKIM、DMARC）', need: '必要', how: '在 Cloudflare DNS 新增郵件服務提供的 SPF／DKIM 紀錄，並新增 _dmarc TXT（建議先 p=none 觀察）。詳見 EMAIL_SETUP.md。' },
+  { k: 'GH_DISPATCH_TOKEN', name: '準時排程（GitHub 觸發權杖）', need: '必要（每日 06:00 產生電子報、07:30 寄送都靠它準時）', how: 'GitHub → Settings → Developer settings → Fine-grained tokens：只選 simonhc 這個 repo，權限 Actions：Read and write，期限 1 年。Cloudflare → Workers → simon-finance → Settings → Variables and Secrets 新增 Secret「GH_DISPATCH_TOKEN」。未設定時改靠 GitHub 內建排程，常延遲或整段略過。', check: 'GH_DISPATCH_TOKEN' },
   { k: 'ADMIN_ALERT_EMAIL', name: '管理者通知 Email', need: '建議', how: 'wrangler secret put ADMIN_ALERT_EMAIL；管線中斷、寄送失敗時會通知。', check: 'ADMIN_ALERT_EMAIL' },
   { k: 'SECRETS', name: '加密與管理金鑰', need: '必要', how: 'wrangler secret put EMAIL_ENC_KEY（32 bytes base64）、HASH_KEY、ADMIN_TOKEN、RESEND_WEBHOOK_SECRET；GitHub Secrets 設定 FIN_ADMIN_TOKEN、Variables 設定 FIN_WORKER_URL。', check: 'EMAIL_ENC_KEY' },
   { k: 'TURNSTILE_SECRET', name: '防機器人（Cloudflare Turnstile）', need: '建議', how: 'Cloudflare Turnstile 建立網站金鑰；wrangler secret put TURNSTILE_SECRET，GitHub Variables 設 FIN_TURNSTILE_SITEKEY。未設定時使用蜜罐欄位＋限流。', check: 'TURNSTILE_SECRET' },

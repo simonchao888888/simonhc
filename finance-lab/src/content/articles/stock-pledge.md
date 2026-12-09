@@ -25,6 +25,7 @@ sources:
   - { name: 臺灣證券交易所｜證券服務資料（整戶擔保維持率與追繳說明）, url: "https://www.twse.com.tw/rwd/staticFiles/product/publication/0001069227.pdf" }
   - { name: 全國法規資料庫｜證券商辦理證券業務借貸款項管理辦法, url: "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0400132" }
 verifiedAt: 2026-12-08
+updated: 2026-12-09
 pubDate: 2026-12-08
 order: 12
 level: 進階
@@ -32,6 +33,15 @@ reviewed: false
 theme: stocks
 cover: st-twse-display
 diagrams: [pledge]
+flow:
+  title: "股票質押流程"
+  steps:
+    - { t: "選擇管道", d: "可向證券商（不限用途款項借貸）或銀行（股票質借）申請，條件各自不同。" }
+    - { t: "以集保股票設質", d: "透過集保系統把股票設定質權給出借機構。" }
+    - { t: "依股價核定額度", d: "以股票市值×可貸成數計算額度，個股流動性與波動會影響成數。" }
+    - { t: "撥款與每日計算維持率", d: "維持率＝擔保品市值÷借款餘額，出借機構每日計算。" }
+    - { t: "跌破門檻追繳", d: "維持率低於約定門檻時須在期限內補繳現金或擔保品。" }
+    - { t: "未補足即處分", d: "逾期未補足，出借機構可賣出擔保股票清償；還清後解除質權。" }
 ---
 
 ## 定義

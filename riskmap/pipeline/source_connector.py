@@ -1,25 +1,26 @@
 """網路連接器（在 Mac mini 上執行；雲端預覽環境沒有對外網路）。
 共通機制：逾時、指數退避重試、速率限制、每個來源各自失敗不影響其他來源。"""
 import re, time, csv, io, json, urllib.request, urllib.error
-UA = {'User-Agent': 'simonhc-riskmap/2.0 (+https://simonhc.com/risk-map/methodology/)'}
+# 誠實標示身分的爬蟲 UA（業界慣用格式：compatible; 名稱/版本; +說明網址），不偽裝成瀏覽器
+UA = {'User-Agent': 'Mozilla/5.0 (compatible; simonhc-riskmap/2.0; +https://simonhc.com/risk-map/methodology/)'}
 def _curl(url, timeout):
     """macOS 內建 curl 使用系統憑證庫；Python 憑證設定不完整時當備援。"""
     import shutil, subprocess
     if not shutil.which('curl'): return None
     r = subprocess.run(['curl', '-fsSL', '--max-time', str(timeout), '-A', UA['User-Agent'], url], capture_output=True)
     return r.stdout if r.returncode == 0 else None
-def http_get(url, timeout=30, retries=4, min_interval=0.5, _last=[0.0]):
+def http_get(url, timeout=20, retries=3, min_interval=0.5, _last=[0.0]):
     wait = max(0.0, min_interval - (time.time() - _last[0]))
     if wait: time.sleep(wait)
     for i in range(retries):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout) as r:
                 _last[0] = time.time(); return r.read()
-        except (urllib.error.URLError, TimeoutError, OSError) as e:
+        except Exception as e:           # 憑證、逾時、連線中斷、讀取不完整等，一律改用 curl 再試
             body = _curl(url, timeout)
             if body: _last[0] = time.time(); return body
             if i == retries - 1: raise
-            time.sleep(2 ** i)            # 1, 2, 4 秒退避
+            time.sleep(2 ** i)            # 1, 2 秒退避
 # ---------- 消防署災情訊息 ----------
 import os
 NOTICE_LIST = os.environ.get('RISKMAP_NOTICE_LIST', 'https://www.nfa.gov.tw/cht/index.php?code=list&ids=22&page={}')

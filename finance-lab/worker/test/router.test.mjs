@@ -24,7 +24,7 @@ test('健康檢查回報各功能是否開放（只有布林值，不含金鑰�
   const r = await call(prodEnv(), '/api/health');
   assert.equal(r.status, 200);
   const j = await r.json();
-  assert.deepEqual(j.features, { subscribe: false, report: false });
+  assert.deepEqual(j.features, { subscribe: false, report: false, scheduler: false });
   assert.ok(!JSON.stringify(j).includes('KEY'));
 });
 
@@ -48,7 +48,7 @@ test('缺內部金鑰：錯誤回報給出聯絡信箱，後台說明缺什麼�
 test('有金鑰但尚未設定寄信服務：訂閱仍回 503，不會建立訂閱或寄信', async () => {
   const keys = { HASH_KEY: 'test-hash-key', EMAIL_ENC_KEY: Buffer.alloc(32, 7).toString('base64') };
   const h = await (await call(prodEnv(keys), '/api/health')).json();
-  assert.deepEqual(h.features, { subscribe: false, report: true });
+  assert.deepEqual(h.features, { subscribe: false, report: true, scheduler: false });
   const r = await call(prodEnv(keys), '/api/subscribe', post({ email: 'qa@example.com' }));
   assert.equal(r.status, 503);
   assert.match((await r.json()).error, /即將開放/);

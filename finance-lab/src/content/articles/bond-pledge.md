@@ -26,6 +26,7 @@ sources:
   - { name: 中央銀行｜中央登錄債券的特性, url: "https://www.cbc.gov.tw/tw/cp-751-25350-A57C8-1.html" }
   - { name: 證券櫃檯買賣中心｜中央登錄公債及地方政府債券簡介, url: "https://www.tpex.org.tw/zh-tw/bond/service/introduction/gov-bond.html" }
 verifiedAt: 2026-12-08
+updated: 2026-12-09
 pubDate: 2026-12-08
 order: 14
 level: 進階
@@ -33,6 +34,15 @@ reviewed: false
 theme: bonds
 cover: bd-gold-loan-coupons
 diagrams: [bond-price-yield, bond-cashflow]
+flow:
+  title: "債券質借流程"
+  steps:
+    - { t: "確認可質押債券", d: "債券須存放在銀行或證券商的保管帳戶，銀行評估發行人信用與流動性。" }
+    - { t: "依市值核定額度", d: "以債券市值×質借成數計算額度，成數依債券種類與評等不同。" }
+    - { t: "辦理設質", d: "透過保管機構或集保系統登記質權，債券在清償前不能任意賣出。" }
+    - { t: "撥款與計息", d: "撥款後按約定利率計息，利息通常按月或按季繳。" }
+    - { t: "定期評價", d: "銀行定期以市價重估擔保價值；利率上升使債價下跌時，可能需要補擔保。" }
+    - { t: "清償與解質", d: "還清借款後解除質權，債券恢復可自由處分。" }
 ---
 
 ## 定義

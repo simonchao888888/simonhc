@@ -2,6 +2,7 @@
 import * as L from './lib.js';
 import * as M from './email.js';
 import { STATEMENTS, SCHEMA_VERSION } from './schema.js';
+import { pipelinePlan, dispatchPipeline } from './scheduler.js';
 
 const CONSENT_VERSION = '2026-12-08';
 const TOPICS = ['mortgage', 'credit', 'asset', 'business', 'basics', 'tech', 'risk', 'fed', 'cbc', 'fsc', 'data'];
@@ -359,7 +360,7 @@ async function admin(req, env, path) {
       SITE_URL: env.SITE_URL || null, ENVIRONMENT: env.ENVIRONMENT || 'development', EMAIL_PROVIDER: M.providerName(env), email_configured: M.configured(env) && M.providerName(env) !== 'log',
       EMAIL_FROM: env.EMAIL_FROM || null, RESEND_API_KEY: has('RESEND_API_KEY'), RESEND_WEBHOOK_SECRET: has('RESEND_WEBHOOK_SECRET'), BREVO_API_KEY: has('BREVO_API_KEY'),
       EMAIL_ENC_KEY: has('EMAIL_ENC_KEY'), HASH_KEY: has('HASH_KEY'), ADMIN_TOKEN: has('ADMIN_TOKEN'), TURNSTILE_SECRET: has('TURNSTILE_SECRET'),
-      ADMIN_ALERT_EMAIL: has('ADMIN_ALERT_EMAIL'), OPERATOR_NAME: env.OPERATOR_NAME || null, CONTACT_EMAIL: env.CONTACT_EMAIL || null,
+      ADMIN_ALERT_EMAIL: has('ADMIN_ALERT_EMAIL'), GH_DISPATCH_TOKEN: has('GH_DISPATCH_TOKEN'), OPERATOR_NAME: env.OPERATOR_NAME || null, CONTACT_EMAIL: env.CONTACT_EMAIL || null,
       TEST_RECIPIENTS: (env.TEST_RECIPIENTS || '').split(',').filter(Boolean).length,
       send_enabled: (await setting(env, 'send_enabled')) === 'true', pipeline_paused: (await setting(env, 'pipeline_paused')) === 'true',
     } });
@@ -486,6 +487,12 @@ async function scheduled(event, env) {
     await env.DB.prepare('INSERT INTO automation_logs (job, status, message, at) VALUES (?,?,?,?)').bind('send', res.ok ? 'ok' : 'error', JSON.stringify(res).slice(0, 500), L.nowIso()).run();
   }
   if (cron === '0 * * * *') {
+    // 準時排程：GitHub Actions 的 cron 常延遲或略過，改由 Cloudflare 每小時觸發資料管線（需 GH_DISPATCH_TOKEN）
+    const plan = pipelinePlan(new Date(event.scheduledTime || Date.now()));
+    for (const stage of plan) {
+      const res = await dispatchPipeline(env, stage);
+      await env.DB.prepare('INSERT INTO automation_logs (job, status, message, at) VALUES (?,?,?,?)').bind(`dispatch:${stage}`, res.ok ? 'ok' : (res.skipped ? 'skipped' : 'error'), res.message, L.nowIso()).run();
+    }
     // 獨立雲端監控：管線超過 3 小時沒有更新（Mac mini 或 GitHub Actions 中斷）就通知管理者
     const r = await fetch(`${site(env)}/status.json`, { cf: { cacheTtl: 0 } }).catch(() => null);
     const j = r?.ok ? await r.json().catch(() => null) : null;
@@ -514,7 +521,7 @@ async function ensureSchema(env) {
 
 // 需要內部金鑰的功能：HASH_KEY（雜湊與簽章）、EMAIL_ENC_KEY（Email 加密）。尚未設定時回 503，不讓請求變成 500。
 const hasKeys = (env) => !!(env.HASH_KEY && env.EMAIL_ENC_KEY);
-const features = (env) => ({ subscribe: hasKeys(env) && M.configured(env), report: hasKeys(env) });
+const features = (env) => ({ subscribe: hasKeys(env) && M.configured(env), report: hasKeys(env), scheduler: !!env.GH_DISPATCH_TOKEN });
 function notReady(env, p) {
   const contact = env.CONTACT_EMAIL || '';
   const error = p === '/api/subscribe' ? '電子報服務即將開放，目前尚未開始寄送確認信。'

@@ -257,5 +257,61 @@
   "job": "events",
   "status": "ok",
   "msg": "新增 0 則：綠 0、黃 0、紅 0；AI 萃取 0 則（AI 未設定金鑰，改用規則萃取）"
+ },
+ {
+  "at": "2026-12-09T10:02:38+08:00",
+  "env": "production",
+  "job": "indicators",
+  "status": "error",
+  "msg": "tw_mortgage_rate: 無法從新聞稿解析購屋貸款利率：https://www.cbc.gov.tw/tw/cp-302-194209-e9729-1.html"
+ },
+ {
+  "at": "2026-12-09T10:02:41+08:00",
+  "env": "production",
+  "job": "indicators",
+  "status": "partial",
+  "msg": "成功 10、失敗 1"
+ },
+ {
+  "at": "2026-12-09T10:02:44+08:00",
+  "env": "production",
+  "job": "events",
+  "status": "ok",
+  "msg": "新增 0 則：綠 0、黃 0、紅 0；AI 萃取 0 則（AI 未設定金鑰，改用規則萃取）"
+ },
+ {
+  "at": "2026-12-09T10:02:45+08:00",
+  "env": "production",
+  "job": "media",
+  "status": "ok",
+  "msg": "新聞圖片配對 60 則：banking 9、bonds 2、policy 42、realestate 2、stocks 4、tech 1"
+ },
+ {
+  "at": "2026-12-09T10:02:45+08:00",
+  "env": "production",
+  "job": "newsletter",
+  "status": "ok",
+  "msg": "第 2 期（daily）已產生，事件 0 則"
+ },
+ {
+  "at": "2026-12-09T10:02:45+08:00",
+  "env": "production",
+  "job": "precheck",
+  "status": "ok",
+  "msg": "通過，5 個連結"
+ },
+ {
+  "at": "2026-12-09T10:10:09+08:00",
+  "env": "production",
+  "job": "indicators",
+  "status": "ok",
+  "msg": "成功 19、失敗 0"
+ },
+ {
+  "at": "2026-12-09T10:27:12+08:00",
+  "env": "production",
+  "job": "indicators",
+  "status": "ok",
+  "msg": "成功 19、失敗 0"
  }
 ]

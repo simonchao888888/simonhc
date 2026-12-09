@@ -42,7 +42,7 @@ git commit -m "risk-map 回滾至 V1" && git push origin main
 ```bash
 curl -fsSL https://raw.githubusercontent.com/simonchao888888/simonhc/main/riskmap/ops/install_mac.sh | bash
 ```
-安裝程式會：找到可用的 Python 3 → 建立 `~/riskmap-daily/` → 立即試跑一次並顯示結果 → 設定 launchd 每天 07:17 執行（`com.simonhc.riskmap.daily`，睡眠錯過會補跑）→ 結果寫在 `~/riskmap-daily/安裝結果.txt`（也複製一份到「下載」）。可重複執行，重跑等於修復。
+需要 Python 3.9 以上（macOS 命令列工具內建的 3.9 即可）。安裝程式會：找到可用的 Python 3 → 建立 `~/riskmap-daily/` → 立即試跑一次並顯示結果 → 設定 launchd 每天 07:17 執行（`com.simonhc.riskmap.daily`，睡眠錯過會補跑）→ 結果寫在 `~/riskmap-daily/安裝結果.txt`（也複製一份到「下載」）。可重複執行，重跑等於修復。最後一行顯示 `RISKMAP-INSTALL-OK` 才算成功；顯示 `RISKMAP-INSTALL-CHECK` 代表抓取或排程有問題（畫面與紀錄會寫原因）。
 
 每日工作（`riskmap/ops/daily_update.sh`）：
 1. 從 GitHub 下載最新程式與「已收錄事件」清單（先驗證能載入才替換；失敗就沿用現有版本）。程式修正推上 main 後，隔天自動生效。
@@ -61,3 +61,4 @@ repo 內沒有任何 API Key、密碼或權杖（已用 `git grep -nE "(api[_-]?
 - 2026-12-09：合併 V2（92827ba），正式網域驗證：30 個 sitemap 網址＋資料檔＋主站 5 頁全部 200；V1 舊連結轉址正常；台北篩選 94 筆、新竹市地圖 23 筆與資料一致；16 個統計區塊全部繪製；Console 無錯誤。
 - 修正 4a46073：首頁標題不重複品牌名、手機地圖縮放避開底部列表。
 - 修正 618f1ec：CSS／JS 以內容雜湊當版本（Worker 對資產回 `max-age=3600`，原本程式更新可能延遲一小時）。
+- 2026-12-09 10:31：Mac mini（Simon的Mac mini）每日更新安裝成功。第一次（09:50）因 bash 3.2 相容性問題失敗，修正後重跑：Python 3.9.6（/usr/bin/python3）、程式版本 6159370、試跑讀到消防署 45 則公告、新候選 0 筆、開放資料 12 個檔案無新年度、launchd 排程 `com.simonhc.riskmap.daily` 已啟用（每天 07:17）。消防署網站接受本程式的連線。

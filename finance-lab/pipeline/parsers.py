@@ -228,19 +228,41 @@ def xlsx_rows(raw: bytes) -> list[list[str]]:
     return rows
 
 
-def five_banks_from_table(rows: list[list[str]], want: str | None = None) -> tuple[str, float] | None:
-    """五大銀行新承做放款表：第 1 欄期間（如 115/10 或 11510），第 2 欄購屋貸款金額，第 3 欄購屋貸款利率。
-    want＝新聞稿標題的月份：只接受該月份那一列，避免抓到表格中其他期間。"""
-    found = {}
+def five_banks_series(rows: list[list[str]]) -> dict[str, float]:
+    """五大銀行新承做放款表 → {YYYY-MM: 購屋貸款利率}。
+
+    央行附表的月資料列：每年 1 月的期間欄寫成「年＋月」（如 1151、961），2–12 月只寫月份（2、3…），
+    最後一欄是英文月份（Jan.2026、Feb.…）；年資料列（如 114、最後一欄 2025）略過。
+    也相容「115/10」「11510」這類寫法。第 3 欄是購屋貸款利率。"""
+    found, year = {}, None
     for r in rows:
-        if len(r) >= 3:
-            ym = roc_month(r[0].replace(" ", ""))
-            try:
-                v = float(str(r[2]).replace(",", ""))
-            except ValueError:
-                continue
-            if ym and 0.5 <= v <= 10:
-                found[ym] = round(v, 3)
+        if len(r) < 3:
+            continue
+        a = str(r[0]).replace(" ", "")
+        last = str(r[-1]).strip()
+        ym = None
+        m_jan = re.match(r"Jan\.?\s*(\d{4})", last)
+        if m_jan and re.fullmatch(r"\d{3,4}", a):
+            year = int(m_jan.group(1))
+            ym = f"{year:04d}-01"
+        elif re.fullmatch(r"\d{1,2}", a) and year and re.match(r"[A-Z][a-z]{2}", last) and 2 <= int(a) <= 12:
+            ym = f"{year:04d}-{int(a):02d}"
+        elif re.fullmatch(r"\d{2,3}/\d{1,2}", a) or re.fullmatch(r"\d{5}", a):
+            ym = roc_month(a)
+        if not ym:
+            continue
+        try:
+            v = float(str(r[2]).replace(",", ""))
+        except ValueError:
+            continue
+        if 0.5 <= v <= 10:
+            found[ym] = round(v, 3)
+    return found
+
+
+def five_banks_from_table(rows: list[list[str]], want: str | None = None) -> tuple[str, float] | None:
+    """want＝新聞稿標題的月份：只接受該月份那一列，避免抓到表格中其他期間。"""
+    found = five_banks_series(rows)
     if want:
         return (want, found[want]) if want in found else None
     return (max(found), found[max(found)]) if found else None
@@ -259,4 +281,59 @@ def dgbas_cpi_yoy(raw: bytes) -> list[tuple[str, float]]:
             out.append((ym, float(v)))
     if not out:
         raise ValueError("主計總處 CPI XML 找不到總指數年增率")
+    return sorted(out)
+
+
+def cbc_monthly_csv(raw: bytes, column: str) -> list[tuple[str, float]]:
+    """央行經研處 OpenData 月資料 CSV（第一欄 "2026M10"，缺值為 "-"）→ [(YYYY-MM, 值)]。
+    column 為欄名（完全相符，或唯一包含該字串的欄）。找不到欄位就丟錯，不猜。"""
+    for enc in ("utf-8-sig", "big5", "cp950"):
+        try:
+            text = raw.decode(enc); break
+        except UnicodeDecodeError:
+            continue
+    else:
+        raise ValueError("無法辨識 CSV 編碼")
+    rd = list(csv.reader(io.StringIO(text)))
+    if not rd:
+        raise ValueError("CSV 是空的")
+    head = [c.strip() for c in rd[0]]
+    if column in head:
+        col = head.index(column)
+    else:
+        hits = [i for i, c in enumerate(head) if column in c]
+        if len(hits) != 1:
+            raise ValueError(f"CSV 欄位『{column}』找到 {len(hits)} 個")
+        col = hits[0]
+    out = []
+    for r in rd[1:]:
+        if len(r) <= col:
+            continue
+        m = re.fullmatch(r"\s*(\d{4})M(\d{2})\s*", r[0])
+        if not m:
+            continue
+        try:
+            v = float(r[col].replace(",", ""))
+        except ValueError:
+            continue  # "-" 代表尚無資料
+        out.append((f"{m.group(1)}-{m.group(2)}", v))
+    if not out:
+        raise ValueError("CSV 沒有可用資料列")
+    return sorted(out)
+
+
+def cbc_fx_day(raw: bytes) -> list[tuple[str, float]]:
+    """央行 OpenData API 銀行間收盤匯率日資料 [{"日期":"20261208","NTD_USD":"32.979"}] → [(YYYY-MM-DD, 匯率)]"""
+    import json as _json
+    rows = _json.loads(raw.decode("utf-8-sig") or "[]")
+    out = []
+    for r in rows:
+        d, v = str(r.get("日期", "")), str(r.get("NTD_USD", ""))
+        if re.fullmatch(r"\d{8}", d):
+            try:
+                out.append((f"{d[:4]}-{d[4:6]}-{d[6:]}", float(v)))
+            except ValueError:
+                continue
+    if not out:
+        raise ValueError("匯率 API 回傳沒有資料")
     return sorted(out)

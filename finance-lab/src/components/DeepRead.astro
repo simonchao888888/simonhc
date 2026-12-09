@@ -1,0 +1,75 @@
+---
+// 今日金融深度解讀：每則已查證官方公告附「為什麼重要」與「延伸學習」。
+// 有 AI 萃取（extract.summary_zh）才顯示 AI 摘要並標示；沒有時只顯示依主題規則連結的教育內容，不假裝是 AI 解讀。
+import { getCollection } from 'astro:content';
+import Picture from './Picture.astro';
+import { eventImage } from '../lib/media';
+import { TIER, topicOf, TOPIC_NAME } from '../lib/data';
+import { TOOLS } from '../lib/tools';
+interface Props { items: any[]; used?: Set<string> }
+const { items, used = new Set<string>() } = Astro.props;
+const arts = Object.fromEntries((await getCollection('articles')).map((a) => [a.id, a]));
+const WHY: Record<string, string> = {
+  cbc: '台灣央行的利率、信用管制與金融統計，會直接反映在房貸機動利率、銀行放款條件與市場資金鬆緊。',
+  fsc: '金管會訂定銀行、保險與證券業的規則，影響授信審核、質押與保單借款等借錢管道的實際做法。',
+  fed: '聯準會的利率決策影響美元資金成本、美債殖利率與新台幣匯率，最後間接影響台灣的利率環境。',
+  global: '其他主要央行的政策與發言，會影響國際資金流向與全球利率，台灣的匯率與長期利率也會受牽動。',
+};
+const RULES: [RegExp, string, string][] = [   // 標題關鍵字 → 延伸文章、試算工具
+  [/房貸|購屋|不動產|住宅|信用管制/, 'mortgage-basics', 'mortgage'],
+  [/拆款|利率|貼放|定期存單|公開市場/, 'interest-rate-risk', 'rate-stress'],
+  [/公債|債券|殖利率|國庫券/, 'bond-pledge', 'pledge'],
+  [/質押|融資融券|維持率/, 'stock-pledge', 'pledge'],
+  [/保險|保單|壽險/, 'policy-loan', 'loan-cost'],
+  [/中小企業|企業融資|信保/, 'sme-loan', 'loan-cost'],
+  [/資安|詐騙|詐欺|洗錢/, 'fraud-detection', 'cashflow'],
+  [/物價|通膨|CPI|PCE|inflation/i, 'interest-compounding', 'inflation'],
+  [/rate|FOMC|monetary|policy/i, 'interest-rate-risk', 'rate-stress'],
+];
+const DEFAULT: Record<string, [string, string]> = { cbc: ['mortgage-basics', 'mortgage'], fsc: ['bank-credit-underwriting', 'loan-cost'], fed: ['interest-rate-risk', 'rate-stress'], global: ['interest-rate-risk', 'rate-stress'] };
+const tool = (s: string) => TOOLS.find((t) => t.slug === s);
+const rows = items.map((e) => {
+  const tp = topicOf(e);
+  const hit = RULES.find(([re]) => re.test(e.title ?? ''));
+  const [a, t] = hit ? [hit[1], hit[2]] : (DEFAULT[tp] ?? ['interest-rate-risk', 'rate-stress']);
+  return { e, tp, why: WHY[tp] ?? WHY.global, art: arts[a], tool: tool(t) };
+});
+const badge = (e: any) => e.review_status === 'approved' ? ['green', '已人工審核'] : TIER[e.tier] ?? ['gray', ''];
+---
+<div class="deep">
+  {rows.map(({ e, tp, why, art, tool: tl }, k) => (
+    <article class:list={['deep-item', { first: k === 0 }]}>
+      {k === 0 && <a href={e.url} rel="noopener external" target="_blank" class="deep-img" tabindex="-1" aria-hidden="true"><Picture asset={eventImage(e, used)} sizes="(max-width: 900px) 100vw, 520px" /></a>}
+      <div class="deep-body">
+        <div class="nmeta"><span class="inst">{e.institution}</span><time datetime={e.published}>{(e.published || '').slice(0, 10)}</time><span class={`badge ${badge(e)[0]}`}>{badge(e)[1]}</span></div>
+        <h3><a href={e.url} rel="noopener external" target="_blank">{e.title}</a></h3>
+        {e.extract?.summary_zh
+          ? <p><span class="tag ai">AI 重點摘要</span>{e.extract.summary_zh}</p>
+          : <p class="hint" style="margin:.2em 0 .6em">官方公告原文；內容以發布機構原文為準。</p>}
+        <p class="deep-why"><strong>為什麼值得注意（{TOPIC_NAME[tp] ?? '國際央行'}）</strong>{why}</p>
+        <p class="deep-next"><span class="tag">延伸學習</span>
+          {art && <a href={`/articles/${art.id}/`}>{art.data.title}</a>}
+          {tl && <> ・ <a href={`/tools/${tl.slug}/`}>{tl.name}</a></>}
+        </p>
+      </div>
+    </article>
+  ))}
+</div>
+<p class="hint" style="margin-top:10px">「為什麼值得注意」與「延伸學習」是本站依公告主題與關鍵字規則連結的金融教育內容，不是 AI 生成的新聞解讀，也不構成投資建議。</p>
+<style>
+  .deep { display: grid; grid-template-columns: 1.15fr 1fr; gap: 18px 28px; }
+  .deep-item { border-top: 1px solid var(--line, #DCE2EA); padding-top: 14px; }
+  .deep-item.first { grid-row: span 3; border-top: 0; padding-top: 0; }
+  .deep-img { display: block; border-radius: 12px; overflow: hidden; margin-bottom: 12px; aspect-ratio: 16 / 9; }
+  .deep-img :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .deep-item h3 { font-size: 1.05rem; margin: .35em 0; }
+  .deep-item.first h3 { font-size: 1.3rem; }
+  .deep-item h3 a { color: var(--navy); text-decoration: none; }
+  .deep-item h3 a:hover { text-decoration: underline; }
+  .deep-why { font-size: .92rem; margin: .4em 0; }
+  .deep-why strong { display: block; font-size: .82rem; color: var(--gold-ink); }
+  .deep-next { font-size: .9rem; margin: .3em 0 0; }
+  .tag { display: inline-block; font-size: .72rem; font-weight: 700; padding: 1px 8px; border-radius: 999px; background: var(--mist, #EEF2F6); color: var(--navy); margin-right: 8px; }
+  .tag.ai { background: #E7EEF9; color: var(--blue); }
+  @media (max-width: 900px) { .deep { grid-template-columns: 1fr; } .deep-item.first { grid-row: auto; } }
+</style>

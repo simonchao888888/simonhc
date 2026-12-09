@@ -33,6 +33,7 @@ export function fmtValue(i: any): string {
   if (i.unit === '千人') return `${v > 0 ? '+' : ''}${v.toLocaleString('zh-TW', { maximumFractionDigits: 1 })} 千人`;
   if (i.unit === '億元') return `${v.toLocaleString('zh-TW', { maximumFractionDigits: 0 })} 億元`;
   if (i.unit === '新台幣／美元') return v.toFixed(3);
+  if (i.unit === '百分點') return `${v > 0 ? '+' : ''}${v.toFixed(2)} 百分點`;
   return `${v}`;
 }
 export const fmtDT = (s?: string | null) => (s ? s.replace('T', ' ').slice(0, 16) : '—');
@@ -40,3 +41,9 @@ export const topicOf = (e: any) => (e.topic === 'fed' || e.topic === 'global' ? 
 export const TOPIC_NAME: Record<string, string> = { fed: '美國聯準會', global: '國際央行', cbc: '台灣央行', fsc: '台灣金融監理' };
 export const TIER: Record<string, [string, string]> = { green: ['green', '已通過規則驗證'], yellow: ['yellow', '待人工審核'], red: ['red', '驗證未通過'] };
 export function eventsBy(topic: string, n = 50) { return events.filter((e) => topicOf(e) === topic).slice(0, n); }
+
+// 事件型利率（政策利率）的「起適用日」：歷史只保留每次調整，最後一筆就是現行數值開始適用的日期
+export function effective(i: any): string {
+  const h = i?.history ?? [];
+  return (h.length ? h[h.length - 1].date : i?.period ?? '').slice(0, 10);
+}

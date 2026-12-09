@@ -2,7 +2,7 @@
   "scripts": {
     "dev": "wrangler dev --env dev --local --port 8787",
     "migrate:local": "wrangler d1 migrations apply simon-finance-dev --env dev --local",
-    "test": "node --test test/router.test.mjs test/secrets.test.mjs && bash test/run-e2e.sh",
+    "test": "node --test test/router.test.mjs test/secrets.test.mjs test/scheduler.test.mjs && bash test/run-e2e.sh",
     "test:unit": "node --test test/router.test.mjs test/secrets.test.mjs"
   },
   "devDependencies": { "wrangler": "^4" } }

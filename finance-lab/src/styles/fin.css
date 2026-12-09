@@ -131,6 +131,7 @@ td.num, th.num { text-align: right; font-family: 'Inter', var(--font); }
 .badge.yellow { background: #FBF1D3; color: var(--yellow); }
 .badge.red { background: #FBE4E2; color: var(--red); }
 .badge.gray { background: #ECEFF3; color: var(--muted); }
+.badge.blue { background: #E7EEF9; color: var(--blue); }
 .notice { border: 1px solid var(--line); border-left: 4px solid var(--gold); background: #FCFAF5; padding: 14px 18px; border-radius: 8px; font-size: .93rem; color: var(--ink); }
 .notice.warn { border-left-color: var(--yellow); background: #FFFBEF; }
 .empty { border: 1.5px dashed #B8C2CF; border-radius: var(--radius); padding: 22px; color: var(--muted); text-align: center; background: #fff; }
