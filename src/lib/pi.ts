@@ -56,12 +56,12 @@ export type Domain = { id: string; name: string; en: string; cats: string[]; ext
 export const domains: Domain[] = [
   { id: 'finance', name: '金融資產收益', en: 'Financial assets', cats: ['deposits', 'equities', 'fixed-income', 'lending'], extra: ['加密資產質押（Staking）', '加密資產借貸', 'DeFi 流動性挖礦', '驗證節點', '備兌買權（Covered call）', '現金擔保賣權', '選擇權收益型ETF'], desc: '存款、股票、債券與借券：用資本換取利息、股利與使用費。', img: 'd-finance' },
   { id: 'property', name: '不動產與空間收益', en: 'Real estate & space', cats: ['residential', 'commercial', 'land-space', 'space-ops'], desc: '住宅、店面、車位、屋頂、廣告牆與 REITs：租金來自空間使用權。', img: 'd-property' },
-  { id: 'transport', name: '交通工具出租', en: 'Vehicles & vessels', cats: ['vehicles'], desc: '汽車、露營車、遊艇、貨櫃：利用率、保險與折舊決定成敗。', img: 'c-vehicles' },
-  { id: 'equipment', name: '設備與生活資產出租', en: 'Equipment & lifestyle rental', cats: ['industrial', 'pro-gear', 'consumer-rental'], desc: '工程機具、半導體設備、GPU 算力、相機與生活用品：使用權出租，汰換是主要成本。', img: 'd-movable' },
+  { id: 'transport', name: '交通工具出租', en: 'Vehicles & vessels', cats: ['vehicles'], desc: '汽車、露營車、遊艇、貨櫃：利用率、保險與折舊決定成敗。', img: 'd-transport' },
+  { id: 'equipment', name: '設備與生活資產出租', en: 'Equipment & lifestyle rental', cats: ['industrial', 'pro-gear', 'consumer-rental'], desc: '工程機具、半導體設備、GPU 算力、相機與生活用品：使用權出租，汰換是主要成本。', img: 'd-equipment' },
   { id: 'automation', name: '自動化及委外營運事業', en: 'Automated businesses', cats: ['self-service'], desc: '自助洗衣、洗車、停車場、販賣機：場租、補貨與設備汰換是主要成本。', img: 'd-automation' },
   { id: 'energy', name: '能源與生產資產', en: 'Energy & production', cats: ['energy', 'agri'], desc: '屋頂光電、儲能、充電站、溫室與農機：看設備壽命與長期費率。', img: 'd-energy' },
   { id: 'digital', name: '數位產品與智慧財產', en: 'Digital products & IP', cats: ['knowledge', 'software', 'traffic'], desc: '課程、AI SaaS、API、模板與內容流量：邊際成本低，但獲客與維護不會消失。', img: 'd-digital' },
-  { id: 'equity', name: '企業股權與商業權利', en: 'Equity & commercial rights', cats: ['ip'], extra: ['企業股權（被動持股）', '私募股權', '加盟權利金', '經營權授權', '農業企業股權'], desc: '專利、商標、版稅授權與合法股權分紅、契約分潤：收入來自權利，不是勞務。', img: 'c-ip' },
+  { id: 'equity', name: '企業股權與商業權利', en: 'Equity & commercial rights', cats: ['ip'], extra: ['企業股權（被動持股）', '私募股權', '加盟權利金', '經營權授權', '農業企業股權'], desc: '專利、商標、版稅授權與合法股權分紅、契約分潤：收入來自權利，不是勞務。', img: 'd-equity' },
 ];
 /** 兩個獨立中心：融資（借款，不是收入）與退休提領（本金與制度給付） */
 export const centers = [
