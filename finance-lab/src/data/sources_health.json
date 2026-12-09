@@ -14,7 +14,7 @@
   "last_error": null
  },
  "fed_press_all": {
-  "last_success_at": "2026-12-10T01:36:41+08:00",
+  "last_success_at": "2026-12-10T04:45:05+08:00",
   "last_error_at": null,
   "retry_count": 0,
   "health_status": "healthy",
@@ -22,7 +22,7 @@
   "last_items": 20
  },
  "fed_monetary": {
-  "last_success_at": "2026-12-10T01:36:41+08:00",
+  "last_success_at": "2026-12-10T04:45:05+08:00",
   "last_error_at": null,
   "retry_count": 0,
   "health_status": "healthy",
@@ -30,7 +30,7 @@
   "last_items": 15
  },
  "cbc_press": {
-  "last_success_at": "2026-12-10T01:36:42+08:00",
+  "last_success_at": "2026-12-10T04:45:07+08:00",
   "last_error_at": "2026-12-09T10:02:38+08:00",
   "retry_count": 0,
   "health_status": "healthy",
@@ -38,7 +38,7 @@
   "last_items": 20
  },
  "fsc_news": {
-  "last_success_at": "2026-12-10T01:36:45+08:00",
+  "last_success_at": "2026-12-10T04:45:10+08:00",
   "last_error_at": null,
   "retry_count": 0,
   "health_status": "healthy",
@@ -46,7 +46,7 @@
   "last_items": 14
  },
  "ecb_press": {
-  "last_success_at": "2026-12-10T01:36:45+08:00",
+  "last_success_at": "2026-12-10T04:45:11+08:00",
   "last_error_at": null,
   "retry_count": 0,
   "health_status": "healthy",
