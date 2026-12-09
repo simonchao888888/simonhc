@@ -4,7 +4,7 @@ name: PI images
 on:
   workflow_dispatch:
   push:
-    branches: ['feature/passive-income-v5']
+    branches: ['feature/passive-income-v5', 'feature/passive-income-v6']
     paths: ['scripts/passive_income/image_queries.json', 'scripts/passive_income/image_picks.json', 'scripts/passive_income/pi_images.py', '.github/workflows/pi-images.yml']
 permissions:
   contents: write
