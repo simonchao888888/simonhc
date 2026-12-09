@@ -1,5 +1,5 @@
 {
- "when": "2026-12-08T22:26:52.070Z",
+ "when": "2026-12-09T11:07:46.616Z",
  "results": [
   {
    "name": "資料：index 筆數 = aggregates.totals.events",
@@ -137,6 +137,51 @@
    "detail": ""
   },
   {
+   "name": "資料視圖 residential",
+   "pass": true,
+   "detail": "66"
+  },
+  {
+   "name": "資料視圖 unknown_use",
+   "pass": true,
+   "detail": "1046"
+  },
+  {
+   "name": "資料視圖 non_residential",
+   "pass": true,
+   "detail": "44"
+  },
+  {
+   "name": "「全部」預設把已確認住宅相關排最前面",
+   "pass": true,
+   "detail": "nfan-22431"
+  },
+  {
+   "name": "三個視圖加總 = 全部",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "每筆事件都有預先產生的證據卡頁面",
+   "pass": true,
+   "detail": "缺 0"
+  },
+  {
+   "name": "證據卡的來源數與資料一致（不靠 JavaScript）",
+   "pass": true,
+   "detail": "不符 0"
+  },
+  {
+   "name": "證據卡無門牌／樓層；單一來源事件一律 noindex",
+   "pass": true,
+   "detail": "可索引 18 頁"
+  },
+  {
+   "name": "證據卡頁：7 個證據維度、無水平捲動、無 JS 錯誤",
+   "pass": true,
+   "detail": ""
+  },
+  {
    "name": "地圖：WebGL canvas 出現",
    "pass": true,
    "detail": ""
@@ -189,12 +234,47 @@
   {
    "name": "統計：圖表全部繪製",
    "pass": true,
-   "detail": "12 張 SVG"
+   "detail": "14 張 SVG"
   },
   {
-   "name": "統計：CSV 下載（聚合資料）",
+   "name": "統計：CSV 下載（聚合資料＋篩選條件與版本）",
    "pass": true,
-   "detail": "riskmap-county-dc0e21b0c9bf.csv"
+   "detail": "riskmap-county-ad2c8ce1ff80.csv"
+  },
+  {
+   "name": "統計：四大研究分類、20 張圖表卡",
+   "pass": true,
+   "detail": "20"
+  },
+  {
+   "name": "統計：瀏覽器重算結果 = pipeline 統計（交叉驗證）",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "統計：交叉篩選 縣市",
+   "pass": true,
+   "detail": "23"
+  },
+  {
+   "name": "統計：交叉篩選 縣市×資料視圖",
+   "pass": true,
+   "detail": "12"
+  },
+  {
+   "name": "統計：全站區塊標示不隨篩選變動",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "統計：篩選無結果時顯示「不代表沒有發生」",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "統計：清除篩選還原",
+   "pass": true,
+   "detail": ""
   },
   {
    "name": "統計：無 JS 錯誤",
@@ -202,7 +282,77 @@
    "detail": ""
   },
   {
-   "name": "響應式：5 種寬度 × 7 頁無水平捲動",
+   "name": "統計：篩選網址可還原",
+   "pass": true,
+   "detail": "87"
+  },
+  {
+   "name": "首頁：事實列數字與資料一致",
+   "pass": true,
+   "detail": "1,156 | 66 | 296/368 | 2026-12-04"
+  },
+  {
+   "name": "首頁：22 縣市卡片",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "首頁：分類入口數字與資料一致",
+   "pass": true,
+   "detail": "66|1,046|44|0"
+  },
+  {
+   "name": "首頁：無 JS 錯誤",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "縣市頁：住宅相關與三類數字",
+   "pass": true,
+   "detail": "12+7+4"
+  },
+  {
+   "name": "地圖：資料視圖篩選",
+   "pass": true,
+   "detail": "66"
+  },
+  {
+   "name": "研究報告：致死火災合計與資料一致",
+   "pass": true,
+   "detail": "1072/1532"
+  },
+  {
+   "name": "新頁面：研究報告中心 2 份報告",
+   "pass": true,
+   "detail": "2"
+  },
+  {
+   "name": "新頁面：司法研究 9 個主題",
+   "pass": true,
+   "detail": "9"
+  },
+  {
+   "name": "新頁面：政策頁 5 個章節",
+   "pass": true,
+   "detail": "5"
+  },
+  {
+   "name": "新頁面：回報頁 7 種通報類型",
+   "pass": true,
+   "detail": "7"
+  },
+  {
+   "name": "司法研究：尚無資料時不可索引、明示 0 筆",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "站內連結：38 頁、285 個連結目標全部存在",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "響應式：5 種寬度 × 15 頁無水平捲動",
    "pass": true,
    "detail": ""
   },

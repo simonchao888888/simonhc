@@ -9,6 +9,7 @@
   RM.geo = name => cache['g' + name] || (cache['g' + name] = fetch(RM.base + 'geo/' + name + '?v=' + RM.v).then(r => r.json()));
   RM.TYPE = { fire: '致死火災', co: '一氧化碳中毒', gas: '瓦斯氣爆', homicide: '刑事命案', other: '其他非自然死亡' };
   RM.LV = { A: 'A 官方紀錄', B: 'B 多方查證', C: 'C 單一來源' };
+  RM.VIEW = { residential: '已確認住宅相關', unknown_use: '建物用途不明', non_residential: '非住宅／公共空間／戶外' };
   RM.REL = { confirmed: '住宅（已確認）', likely: '可能涉及住宅', unknown: '建物用途不明', not_residential: '非住宅／戶外' };
   RM.SRC = { official: '官方紀錄', news: '新聞查證', 'official+news': '官方＋新聞' };
   RM.copy = async (text, btn) => {

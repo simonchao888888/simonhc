@@ -1,0 +1,120 @@
+[
+ {
+  "news_id": "hc-2024-05-cdl-fire",
+  "official_id": "nfa-D24E26W1",
+  "features": {
+   "date_diff": 0,
+   "road": true,
+   "district": true,
+   "deaths": null,
+   "news_deaths": null,
+   "official_deaths": 2,
+   "n_candidates": 1,
+   "verdict": "auto_merge"
+  },
+  "action": "merged",
+  "basis": "auto：兩邊路名相符、日期相差 ≤1 天、類型相容、候選唯一"
+ },
+ {
+  "news_id": "hc-2018-04-house-fire",
+  "official_id": "nfa-D18D08H1",
+  "features": {
+   "date_diff": 0,
+   "road": true,
+   "district": true,
+   "deaths": null,
+   "news_deaths": null,
+   "official_deaths": 1,
+   "n_candidates": 1,
+   "verdict": "auto_merge"
+  },
+  "action": "merged",
+  "basis": "auto：兩邊路名相符、日期相差 ≤1 天、類型相容、候選唯一"
+ },
+ {
+  "news_id": "new-2013-05-tianfu-co",
+  "official_id": "nfan-11841",
+  "features": {
+   "date_diff": 0,
+   "road": true,
+   "district": true,
+   "deaths": true,
+   "news_deaths": 2,
+   "official_deaths": 2,
+   "n_candidates": 1,
+   "verdict": "auto_merge"
+  },
+  "action": "merged",
+  "basis": "auto：兩邊路名相符、日期相差 ≤1 天、類型相容、候選唯一"
+ },
+ {
+  "news_id": "n-2022-06-tire-shop-arson",
+  "official_id": "nfa-D22F15W1",
+  "features": {
+   "date_diff": 0,
+   "road": true,
+   "district": true,
+   "deaths": true,
+   "news_deaths": 8,
+   "official_deaths": 8,
+   "n_candidates": 1,
+   "verdict": "auto_merge"
+  },
+  "action": "merged",
+  "basis": "auto：兩邊路名相符、日期相差 ≤1 天、類型相容、候選唯一"
+ },
+ {
+  "news_id": "n-2014-12-guanghua2-fire",
+  "official_id": "nfa-D14L19E1",
+  "features": {
+   "date_diff": 0,
+   "road": null,
+   "district": null,
+   "deaths": true,
+   "news_deaths": 2,
+   "official_deaths": 2,
+   "n_candidates": 1,
+   "verdict": "needs_review"
+  },
+  "action": "merged",
+  "basis": "人工核准：同一天、同為新竹市火災；新聞記載 2 名女童罹難，官方紀錄 2 人死亡，人數相符；新聞路名光華二街位於北區，與官方行政區一致；當日新竹市僅此一筆官方致死火災。",
+  "reviewed_by": "Claude（依來源文字複核，待業主確認）",
+  "reviewed_at": "2026-12-09"
+ },
+ {
+  "news_id": "n-2019-10-nanya-fire",
+  "official_id": "nfa-D19J14W1",
+  "features": {
+   "date_diff": 0,
+   "road": null,
+   "district": null,
+   "deaths": true,
+   "news_deaths": 1,
+   "official_deaths": 1,
+   "n_candidates": 1,
+   "verdict": "needs_review"
+  },
+  "action": "merged",
+  "basis": "人工核准：新聞原始紀錄的路名為湳雅街，與官方紀錄路名相同；同一天；新聞記載 1 名女房客不治，官方紀錄 1 人死亡。（新聞因只剩 1 家獨立媒體被降為單一來源、公開欄位不含路名，故無法自動比對。）",
+  "reviewed_by": "Claude（依來源文字複核，待業主確認）",
+  "reviewed_at": "2026-12-09"
+ },
+ {
+  "news_id": "n-2014-09-xida-fire",
+  "official_id": "nfa-D14I04C2",
+  "features": {
+   "date_diff": 0,
+   "road": null,
+   "district": null,
+   "deaths": null,
+   "news_deaths": null,
+   "official_deaths": 1,
+   "n_candidates": 1,
+   "verdict": "needs_review"
+  },
+  "action": "kept_separate",
+  "basis": "人工駁回：新聞標題為「1 命危 3 人嗆傷」，沒有記載死亡；雙方都沒有路名與行政區可比對，只有同縣市同日期，證據不足。V2 的合併撤銷。",
+  "reviewed_by": "Claude（依來源文字複核，待業主確認）",
+  "reviewed_at": "2026-12-09"
+ }
+]

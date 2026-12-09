@@ -4,8 +4,9 @@ from .common import dump
 PUBLIC_FIELDS = ['event_id','event_type','event_date','date_precision','year','city_code','city_name','district_code','district_name',
  'public_location_label','location_precision','building_use','space_type','residential_relevance','cause','deaths','verification_level',
  'source_type','source_label','public_summary','caveat','legal_status','publication_status','sources','related_ids','tags',
- 'created_at','updated_at','last_verified_at']
-INDEX_COLUMNS = ['id','year','date','slug','district_code','label','type','level','relevance','deaths','source_type','cause','related','summary','caveat','date_precision','location_precision','city','district','building','space','n_sources']
+ 'created_at','updated_at','last_verified_at','view','evidence','merged_from']
+EV_DIMS = ('fact','independence','date','location','residential','cause','judicial')   # index.json 的 ev 欄：七個維度各一碼 c/p/u/n
+INDEX_COLUMNS = ['id','year','date','slug','district_code','label','type','level','relevance','deaths','source_type','cause','related','summary','caveat','date_precision','location_precision','city','district','building','space','n_sources','view','ev']
 def publish(out, events, stats, areas, sources, cov, generated_at):
     by_slug = {}
     for e in events:
@@ -18,7 +19,8 @@ def publish(out, events, stats, areas, sources, cov, generated_at):
     files['index.json'] = dict(columns=INDEX_COLUMNS, rows=[[e['event_id'], e['year'], e['event_date'], areas['counties'][e['city_name']]['slug'], e['district_code'],
         e['public_location_label'], e['event_type'], e['verification_level'], e['residential_relevance'], e['deaths'], e['source_type'],
         e.get('cause'), e['related_ids'], e['public_summary'], e['caveat'], e['date_precision'], e['location_precision'], e['city_name'],
-        e['district_name'], e['building_use'], e['space_type'], len(e['sources'])] for e in sorted(events, key=lambda x: x['event_date'] or '', reverse=True)])
+        e['district_name'], e['building_use'], e['space_type'], len(e['sources']), e['view'],
+        ''.join(e['evidence'][k]['value'][0] for k in EV_DIMS)] for e in sorted(events, key=lambda x: x['event_date'] or '', reverse=True)])
     files['aggregates.json'] = stats
     files['areas.json'] = dict(counties=[{k: v for k, v in c.items() if k != 'towns'} | dict(towns=c['towns']) for c in areas['counties'].values()],
                                towns=list(areas['towns'].values()))

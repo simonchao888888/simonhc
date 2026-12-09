@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-09T00:48:00+08:00",
+ "generated_at": "2026-12-09T18:57:59+08:00",
  "data_as_of": "2026-12-04",
- "version": "dc0e21b0c9bf",
+ "version": "ad2c8ce1ff80",
  "inputs": {
   "official_rows": 1126,
   "news_items": 37
@@ -30,16 +30,22 @@
   [
    "nfa-D19J14W1",
    "n-2019-10-nanya-fire"
-  ],
-  [
-   "nfa-D14I04C2",
-   "n-2014-09-xida-fire"
   ]
  ],
- "verification_changes": {},
+ "merge_pending": 0,
+ "withdrawn": [
+  "n-2014-09-xida-fire"
+ ],
+ "verification_changes": {
+  "n-2019-10-nanya-fire": [
+   "獨立新聞來源不足 2 家，B 降為 C"
+  ]
+ },
  "published": 1156,
- "review_queue": 0,
- "review_reasons": [],
+ "review_queue": 1,
+ "review_reasons": [
+  "n-2014-09-xida-fire: 未核准事件不得進入公開資料"
+ ],
  "counties_processed": [
   "南投縣",
   "台中市",
@@ -141,7 +147,7 @@
   "B": 13,
   "C": 17,
   "official": 1126,
-  "news": 37,
+  "news": 36,
   "judicial": 0,
   "deaths_official": 1607,
   "counties_with_events": 21,
@@ -151,6 +157,10 @@
   "located_road": 888,
   "new_this_month": 1156,
   "month": "2026-12",
-  "merged": 7
+  "merged": 6,
+  "view_residential": 66,
+  "view_unknown_use": 1046,
+  "view_non_residential": 44,
+  "judicial_cases": 0
  }
 }

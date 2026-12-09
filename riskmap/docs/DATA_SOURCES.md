@@ -1,6 +1,6 @@
 # DATA_SOURCES（SOURCE_REGISTRY）
 
-資料版本 `dc0e21b0c9bf`，資料整理至 2026-12-04。本檔由 `docs/gen_docs.py` 從 `public/risk-map/data/sources.json` 產生，請勿手改。
+資料版本 `b06b494b34d6`，資料整理至 2026-12-04。本檔由 `docs/gen_docs.py` 從 `public/risk-map/data/sources.json` 產生，請勿手改。
 
 | ID | 來源 | 取得方式 | 期間 | 更新頻率 | 授權 | robots／存取限制 | 已知限制 | 需登入 | 可再散布 | 敏感 | 狀態 | 最後成功 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|

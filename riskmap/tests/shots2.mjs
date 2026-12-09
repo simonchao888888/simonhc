@@ -8,7 +8,7 @@ for (const [name, p] of list) for (const [w, h] of sizes) {
   const pg = await b.newPage({ viewport: { width: w, height: h } });
   await pg.goto(BASE + p, { waitUntil: 'networkidle' }); await pg.waitForTimeout(1500);
   if (full) { await pg.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 600) { scrollTo(0, y); await new Promise(r => setTimeout(r, 120)); } scrollTo(0, 0); }); await pg.waitForTimeout(800); }
-  await pg.screenshot({ path: `screenshots/v2/${name}-${w}.png`, fullPage: full });
+  await pg.screenshot({ path: `screenshots/${process.env.SHOT_DIR||"v2"}/${name}-${w}.png`, fullPage: full });
   const sw = await pg.evaluate(() => document.documentElement.scrollWidth); if (sw > w) console.log('OVERFLOW', name, w, sw);
   await pg.close();
 }
