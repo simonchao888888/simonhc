@@ -1,8 +1,8 @@
 {
   "_說明": "品牌與營運主體設定。營運主體為 Simon Chao 個人經營（V5.3）；如改以公司名義經營，修改 operator 並同步 worker/wrangler.toml 的 OPERATOR_NAME。",
   "name": "Simon 金融知識研究所",
-  "nameEn": "Simon Financial Literacy Lab",
-  "slogan": "懂金融、懂融資、懂風險。",
+  "nameEn": "Simon Financial Leverage Lab",
+  "slogan": "看懂借錢的工具，掌握資金的成本，理解槓桿的風險。",
   "domain": "finance.simonhc.com",
   "newsletter": {
     "name": "Simon 金融早報",
@@ -43,5 +43,14 @@
   "api": {
     "_說明": "訂閱與後台 API 的網址；正式上線後 Worker 綁在同網域 /api/，預覽環境可用 PUBLIC_API_BASE 覆寫",
     "base": "/api"
-  }
+  },
+  "mission": "建立台灣最完整、最具專業性、最具視覺化教育價值的融資與金融槓桿知識分享平台；永久維持免費基礎金融教育。",
+  "principles": [
+    "不提供個別投資推薦",
+    "不銷售金融商品",
+    "不從事貸款媒合",
+    "不收取貸款推薦佣金",
+    "不保證核貸",
+    "不鼓勵過度負債"
+  ]
 }

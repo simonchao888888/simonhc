@@ -187,6 +187,8 @@ class Newsletter(unittest.TestCase):
         save("quiz.json", {"items": [{"id": "q1", "article": "", "q": "測驗題目", "options": ["甲", "乙"], "answer": 1, "explain": "解說"}]})
         save("indicators.json", {"items": [{"id": "tw_rediscount", "name": "台灣央行重貼現率", "unit": "%", "freq": "event", "value": 2.0, "period": "2026-12-09", "status": "ok",
                                             "history": [{"date": "2024-03-22", "v": 2.0}]}]})
+        save("instruments.json", {"items": [{"instrument_id": "pawn-gold", "name_zh_tw": "黃金典當", "name_en": "Gold Pawn", "summary": "以黃金質當。", "contract_type": "質當", "risk_dimensions": ["流當"], "is_funding_source": True},
+                                             {"instrument_id": "fake-loan", "name_zh_tw": "假貸款", "name_en": "Loan Scams", "summary": "詐騙。", "contract_type": "詐騙", "risk_dimensions": ["財產損失"], "is_funding_source": False}]})
         i = newsletter.build(date(2026, 12, 9))  # 週三、沒有新聞
         self.assertEqual(i["mode"], "knowledge_feature")
         self.assertEqual(i["sections"][0]["title"], "每日融資知識")  # 教育專題放第一
@@ -195,6 +197,10 @@ class Newsletter(unittest.TestCase):
         self.assertIn("測驗題目", i["html"]); self.assertIn("答案：B", i["text"])
         self.assertIn("自 2024-03-22 起適用", i["html"])  # 政策利率不把擷取日當成新數據
         self.assertNotIn("2026-12-09 起適用", i["html"])
+        titles = [x["title"] for x in i["sections"]]
+        self.assertEqual(titles[1], "每日一種融資工具"); self.assertIn("金融槓桿風險提醒", titles)
+        self.assertIn("黃金典當", i["html"]); self.assertNotIn("假貸款", i["html"])  # 高風險警示只在每月 1 日以防詐主題出現
+        self.assertEqual([x["no"] for x in i["sections"]], [f"{k:02d}" for k in range(1, len(i["sections"]) + 1)])
 
     def test_precheck_blocks_missing_unsubscribe(self):
         from pipeline import run

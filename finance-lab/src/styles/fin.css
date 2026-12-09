@@ -141,7 +141,7 @@ td.num, th.num { text-align: right; font-family: 'Inter', var(--font); }
 @media (max-width: 980px) { .artgrid { grid-template-columns: 1fr; } }
 .prose { max-width: 760px; }
 .prose h2 { padding-top: .2em; border-top: 1px solid var(--line); padding-top: 1em; }
-.prose table { margin: 1em 0; }
+.prose table { margin: 1em 0; display: block; max-width: 100%; overflow-x: auto; }
 .prose blockquote { margin: 1em 0; padding: 10px 16px; border-left: 4px solid var(--gold); background: var(--mist); }
 .prose code { background: var(--mist); padding: 1px 5px; border-radius: 4px; font-size: .92em; }
 .summary30 { background: var(--mist); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 20px 6px; margin: 0 0 22px; }
@@ -463,3 +463,4 @@ h1, h2 { letter-spacing: .005em; }
 .nl-grid .acard:only-child .ac-in { justify-content: center; padding: 22px 24px; }
 .nl-grid .acard:only-child h3 { font-size: 1.2rem; }
 @media (max-width: 640px) { .nl-grid .acard:only-child { flex-direction: column; } .nl-grid .acard:only-child .pic { width: 100%; aspect-ratio: 16 / 10; min-height: 0; } }
+.prose { min-width: 0; overflow-wrap: anywhere; }

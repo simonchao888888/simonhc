@@ -1,0 +1,53 @@
+---
+import Base from '../../layouts/Base.astro';
+import CategoryArt from '../../components/CategoryArt.astro';
+import { getCollection } from 'astro:content';
+import { FIN_CATS, INSTRUMENTS, ARTICLE_MAP } from '../../lib/financing';
+import { toolBySlug } from '../../lib/tools';
+export function getStaticPaths() { return FIN_CATS.map((c) => ({ params: { cat: c.id }, props: { c } })); }
+const { c } = Astro.props;
+const items = INSTRUMENTS.filter((i) => i.category === c.id);
+const all = Object.fromEntries((await getCollection('articles')).map((a) => [a.id, a]));
+const arts = (ARTICLE_MAP[c.id] ?? []).map((s) => all[s]).filter(Boolean);
+const tools = [...new Set(items.flatMap((i) => i.related_calculators))].map((s) => toolBySlug[s]).filter(Boolean);
+const srcs = [...new Map(items.flatMap((i) => i.official_source_urls).map((s: any) => [s.url, s])).values()];
+const warn = c.id === 'high-risk';
+const LEASE_PHASES = [
+  { phase: '第一階段', who: '中租、裕融、和潤、日盛台駿 4 家上市集團旗下業者（最終 13 家）', notice: '2025-06-30 公告（金管法字第 11401940061 號）', eff: '2025-09-15', src: 'https://www.feb.gov.tw/ch/home.jsp?id=53&parentpath=0&mcustomize=news_view.jsp&dataserno=202506260004&dtable=News' },
+  { phase: '第二階段', who: '金融機構轉投資的 13 家業者：永豐金租賃、一銀租賃、凱基租賃、台中銀租賃事業、華南國際租賃、國票金租賃、陽信國際租賃、臺灣企銀國際租賃、板信國際租賃、合作金庫資產管理、台新大安租賃、中國信託資融、聯邦國際租賃', notice: '2026-02-24 預告（金管法字第 11501908422 號）', eff: '2026-03-15', src: 'https://www.fsc.gov.tw/ch/home.jsp?id=97&parentpath=0,2&mcustomize=multimessage_view.jsp&dataserno=202602240002&aplistdn=ou=noticelaw,ou=chlaw,ou=ap_root,o=fsc,c=tw&dtable=NoticeLaw' },
+  { phase: '第三階段', who: '臺北市租賃商業同業公會其餘會員業者（依媒體報導 12 家，官方公告原文本站核對中）', notice: '2026 年預告（尚未查證公告文號）', eff: '2026-09-15（依媒體報導）', src: '' },
+];
+---
+<Base title={`${c.name}｜台灣融資百科`} description={`${c.desc}整理 ${items.length} 種工具的契約、法律依據、成本與風險。`} crumbs={[['融資百科', '/financing/'], [c.name]]} kicker={c.en.toUpperCase()} lead={c.desc}>
+  <div class="wrap section">
+    <div class="cat-hero"><CategoryArt id={c.id} label={c.name} height={200} /></div>
+    {warn && <div class="notice" style="border-left:4px solid #C0392B;margin-top:16px"><strong>這一類不是資金來源。</strong>本頁只教你辨識高風險借貸與求助。遇到暴力或恐嚇討債請撥 <strong>110</strong>；疑似詐騙請撥 <strong>165</strong>；法律問題可洽<a href="https://www.laf.org.tw/" rel="noopener external" target="_blank">法律扶助基金會</a>。本站不提供任何放款業者聯絡方式或申請連結。</div>}
+    {c.id === 'pawn' && <section class="card" style="margin-top:16px"><h2 style="margin-top:0;font-size:1.15rem">當舖業法重點（2026-12-10 核對全國法規資料庫原文）</h2>
+      <div class="tablewrap"><table><thead><tr><th>條文</th><th>規定</th></tr></thead><tbody>
+        <tr><td>第 11 條</td><td>營業場所明顯處揭示許可證、利率與利息計算方式；以年率為準的利率最高不得超過 30%。</td></tr>
+        <tr><td>第 14 條</td><td>應開立當票，記載質當物、質當金額、利率及費用、滿當期日等。</td></tr>
+        <tr><td>第 19 條</td><td>一個月內取贖以一個月計；逾月後最初 5 日不計，超過 5 日以半個月計，超過 15 日以一個月計；不得預扣利息及費用。</td></tr>
+        <tr><td>第 20 條</td><td>除利息及倉棧費外不得收取其他費用；倉棧費最高不得超過收當金額 5%。</td></tr>
+        <tr><td>第 21 條</td><td>滿當期限不得少於 3 個月；滿期後 5 日內仍得取贖或付息順延；屆期不取贖，所有權移轉於當舖業。</td></tr>
+        <tr><td>第 22 條</td><td>應登記持當人與收當物品；流當物得拍賣或陳列出售。</td></tr>
+      </tbody></table></div>
+      <p class="hint">30% 是當舖業法對合法當舖的特別規定，不是一般民間借貸的利率上限（民法第 205 條為週年 16%）。本站不提供當舖推薦名單；可向當地直轄市、縣（市）政府查詢業者是否取得許可。</p></section>}
+    {c.id === 'leasing' && <section class="card" style="margin-top:16px"><h2 style="margin-top:0;font-size:1.15rem">非銀行融資公司研究中心：金保法分階段納管</h2>
+      <p>金管會將融資租賃業者「以自然人為對象之應收帳款收買、分期付款買賣或具類似融資性質業務」，分階段公告為金融消費者保護法第 3 條第 1 項之金融服務業。本站不列出任何業者的利率、核貸成數或核准機率；公司基本資料請查<a href="https://mops.twse.com.tw/" rel="noopener external" target="_blank">公開資訊觀測站</a>與各公司官方網站。</p>
+      <div class="tablewrap"><table><thead><tr><th>階段</th><th>業者</th><th>公告</th><th>生效</th></tr></thead><tbody>
+        {LEASE_PHASES.map((p) => <tr><td>{p.phase}</td><td>{p.who}</td><td>{p.src ? <a href={p.src} rel="noopener external" target="_blank">{p.notice}</a> : p.notice}</td><td>{p.eff}</td></tr>)}
+      </tbody></table></div>
+      <p class="hint">融資租賃公司是依法設立的公司，與地下錢莊完全不同。已納管業者須以年利率及總費用年百分率揭露成本、不得拒絕提前清償、融資金額不得逾越標的物價值、不得要求簽發空白本票或不當催收。</p></section>}
+    <h2 style="margin-top:28px">{warn ? '風險類型' : '資金工具'}（{items.length}）</h2>
+    <div class="grid">{items.map((i) => (
+      <a class="card" href={`/instruments/${i.instrument_id}/`} style="text-decoration:none;color:inherit">
+        <span class="eyebrow">{i.name_en}</span><h3 style="margin:.2em 0">{i.name_zh_tw}</h3><p style="font-size:.9rem">{i.summary}</p>
+        <p class="hint" style="margin:0">契約：{i.contract_type}</p></a>))}</div>
+    {arts.length > 0 && <><h2>知識文章</h2><ul class="links">{arts.map((a) => <li><a href={`/articles/${a.id}/`}>{a.data.title}</a></li>)}</ul></>}
+    {tools.length > 0 && <><h2>相關試算工具</h2><ul class="links">{tools.map((t: any) => <li><a href={`/tools/${t.slug}/`}>{t.name}</a>：{t.short}</li>)}</ul></>}
+    <h2>官方來源</h2>
+    <ul class="links">{srcs.map((s: any) => <li><a href={s.url} rel="noopener external" target="_blank">{s.name}</a></li>)}</ul>
+    <p class="hint">查證日期：2026-12-10。制度事實已核對法源；內容尚待真人專業審閱。本站不提供投資建議、不做貸款媒合、不保證核貸。</p>
+  </div>
+</Base>
+<style>.cat-hero { border-radius: 14px; overflow: hidden; } .links li { margin: .35em 0; }</style>

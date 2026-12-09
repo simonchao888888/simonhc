@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { INSTRUMENTS, catById, FIELD_LABELS, UNV } from '../../lib/financing';
+import { toolBySlug } from '../../lib/tools';
+export function getStaticPaths() { return INSTRUMENTS.map((i) => ({ params: { id: i.instrument_id }, props: { i } })); }
+const { i } = Astro.props;
+const c = catById[i.category];
+const all = Object.fromEntries((await getCollection('articles')).map((a) => [a.id, a]));
+const val = (v: any) => (Array.isArray(v) ? v.join('、') : v);
+const ld = { '@context': 'https://schema.org', '@type': 'DefinedTerm', name: i.name_zh_tw, alternateName: i.name_en, description: i.summary, inDefinedTermSet: 'https://finance.simonhc.com/financing/' };
+---
+<Base title={`${i.name_zh_tw}｜${c.name}｜台灣融資百科`} description={i.summary} crumbs={[['融資百科', '/financing/'], [c.name, `/financing/${c.id}/`], [i.name_zh_tw]]} kicker={i.name_en.toUpperCase()} lead={i.summary} jsonld={ld}>
+  <div class="wrap section" style="max-width:920px">
+    {!i.is_funding_source && <div class="notice" style="border-left:4px solid #C0392B"><strong>風險警示：這不是資金來源。</strong>遇到暴力或恐嚇討債撥 110；疑似詐騙撥 165；法律問題洽<a href="https://www.laf.org.tw/" rel="noopener external" target="_blank">法律扶助基金會</a>。</div>}
+    <div class="tablewrap"><table class="reg"><tbody>
+      <tr><th>分類</th><td><a href={`/financing/${c.id}/`}>{c.name}</a></td></tr>
+      {FIELD_LABELS.map(([k, l]) => <tr><th>{l}</th><td class:list={{ unv: String(val(i[k])).includes(UNV) }}>{val(i[k])}</td></tr>)}
+      <tr><th>風險面向</th><td>{i.risk_dimensions.join('、')}</td></tr>
+      <tr><th>現金流試算</th><td>{i.related_calculators.map((s: string) => toolBySlug[s]).filter(Boolean).map((t: any, k: number) => <>{k > 0 && '、'}<a href={`/tools/${t.slug}/`}>{t.name}</a></>)}</td></tr>
+    </tbody></table></div>
+    {i.related_articles.length > 0 && <><h2>延伸閱讀</h2><ul>{i.related_articles.map((s: string) => all[s]).filter(Boolean).map((a: any) => <li><a href={`/articles/${a.id}/`}>{a.data.title}</a></li>)}</ul></>}
+    <h2>官方來源</h2><ul>{i.official_source_urls.map((s: any) => <li><a href={s.url} rel="noopener external" target="_blank">{s.name}</a></li>)}</ul>
+    <p class="hint">查證日期：{i.verified_at}｜審閱狀態：{i.review_status === 'warning-only' ? '風險教育內容' : '法源已核對，待真人專業審閱'}｜修訂紀錄：{i.revision_history.map((r: any) => `${r.date} ${r.note}`).join('；')}</p>
+    <p class="hint">標示「{UNV}」的欄位代表本站尚未找到可靠的公開資料，不會以推測補上。本站不提供任何業者的利率、核貸成數或核准機率，不做貸款媒合。</p>
+  </div>
+</Base>
+<style>
+  .reg th { width: 9em; white-space: nowrap; text-align: left; vertical-align: top; color: var(--navy); }
+  .reg td.unv { color: #8A6D1F; }
+</style>

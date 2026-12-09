@@ -24,7 +24,7 @@ const ld = { '@context': 'https://schema.org', '@type': 'NewsArticle', headline:
         {s.quiz && <><p><strong>{s.quiz.q}</strong></p><ol type="A">{s.quiz.options.map((o: string) => <li>{o}</li>)}</ol><details><summary>看答案</summary><p>答案：{'ABCD'[s.quiz.answer]}。{s.quiz.explain}</p></details></>}
         {s.lines && (s.lines.length ? <ul>{s.lines.map((x: string) => <li>{x}</li>)}</ul> : <p class="hint">{s.empty}</p>)}
         {s.calendar && (s.calendar.length ? <ul>{s.calendar.map((c: any) => <li>{c.date} {c.title}</li>)}</ul> : <p class="hint">{s.empty}</p>)}
-        {s.note && <><p><strong>{s.note.title}</strong></p><p>{s.note.body}</p>{s.note.article && <p><a href={`/articles/${s.note.article}/`}>延伸閱讀 →</a></p>}</>}
+        {s.note && <><p><strong>{s.note.title}</strong></p><p>{s.note.body}</p>{s.note.article && <p><a href={`/articles/${s.note.article}/`}>延伸閱讀 →</a></p>}{s.note.url && <p><a href={s.note.url.replace("https://finance.simonhc.com", "")}>看完整說明與試算 →</a></p>}</>}
       </section>))}
     <p class="notice">本電子報僅供金融教育參考，不構成投資、貸款、保險或稅務建議。</p>
     <Subscribe source="newsletter-archive" compact />
