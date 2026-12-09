@@ -12,6 +12,6 @@
 | 8 | 台灣凶宅網等民間網站 | Cloudflare CAPTCHA；不得繞過；內容需逐筆查證 | 只當線索，人工查證後才收錄 | 業主手動瀏覽並提供線索，或取得網站授權 |
 | 9 | 每萬人比率 | 需要與事件年度一致的各縣市人口分母 | 不計算，圖表顯示「尚未提供」 | 匯入內政部戶政司各年人口統計（可做，需確認口徑） |
 | 10 | 律師審閱 | 需要專業法律意見 | LEGAL_REVIEW_CHECKLIST 已列出待確認項 | 業主委託律師 |
-| 11 | Mac mini 每日排程 | Claude 不能在終端機打字，安裝要業主貼一行指令 | 一行安裝程式已完成並在模擬環境通過（成功、重複、網站失敗、GitHub 失敗四種情況）；解析器已用 2026-12-09 消防署實際公告驗證 | 在 Mac mini 終端機貼上 DEPLOYMENT.md 的一行指令（約 1 分鐘） |
+| 11 | ~~Mac mini 每日排程~~ | **已完成（2026-12-09 10:31）** | 每天 07:17 自動抓消防署公告進審核佇列；首次真機試跑讀到 45 則公告 | 收到「新增待審核事件」通知時交給 Claude 審核 |
 | 12 | Safari／WebKit 實機測試 | 雲端環境無法安裝 WebKit | Chromium 5 種尺寸完整測試 | 業主用 iPhone Safari 開 staging／正式站看一次 |
 | 13 | Google Search Console | 需要業主帳號 | sitemap 與 robots 已準備 | 上線後提交 `https://simonhc.com/risk-map/sitemap.xml` |
