@@ -1,7 +1,8 @@
 // 被動收入研究所測試：公式、資料驗證、建置後頁面檢查。用法：npm run build && node tests/pi.test.mjs
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { metrics, taxOf, fire, costTotals, CALCS, efficiencyScore, hurdleOf, CQI_WEIGHTS, PLEDGE_CALL, REPL_WEIGHTS, replOf, scenarios, calcScenarios, cumulative } from '../src/lib/pi-calc.mjs';
+import { metrics, taxOf, fire, costTotals, CALCS, efficiencyScore, hurdleOf, CQI_WEIGHTS, PLEDGE_CALL, REPL_WEIGHTS, replOf, scenarios, calcScenarios, cumulative, dciOf, piOf, DCI_RANK_MIN, GRADE_LABEL, BENCHMARK, RISK_FREE, perMillion, scaleToCapital, goalPlan, scaleSim, gradeOf } from '../src/lib/pi-calc.mjs';
+const MK = JSON.parse(fs.readFileSync(new URL('../src/data/passive_income/market.json', import.meta.url)));
 const C = JSON.parse(fs.readFileSync(new URL('../src/data/passive_income/candidates.json', import.meta.url)));
 const TX = JSON.parse(fs.readFileSync(new URL('../src/data/passive_income/taxonomy.json', import.meta.url)));
 const ACT = JSON.parse(fs.readFileSync(new URL('../src/data/passive_income/activation.json', import.meta.url)));
@@ -12,6 +13,8 @@ const R = JSON.parse(fs.readFileSync(new URL('../src/data/passive_income/researc
 let n = 0; const ok = (name, fn) => { fn(); n++; };
 const near = (a, b, eps = 0.5) => assert.ok(Math.abs(a - b) <= eps, `${a} ≠ ${b}`);
 const byId = Object.fromEntries(E.map((e) => [e.id, e]));
+const SRC = Object.fromEntries(S.map((x) => [x.id, x]));
+const MS = (e) => metrics(e, { sources: SRC });
 
 // ---- 公式 ----
 ok('定存利息稅', () => { const m = metrics(byId['twd-deposit']); near(m.netPre, 17000); near(m.tax, 2040); near(m.netAfter, 14960); assert.equal(m.payback, null); });
@@ -26,14 +29,14 @@ ok('租金 43% 與免稅額', () => {
 });
 ok('成本分類', () => { const c = costTotals({ costs: [{ v: 10, kind: 'fixed' }, { v: 5, kind: 'variable' }] }); assert.deepEqual(c, { fixed: 10, variable: 5, total: 15 }); });
 ok('損益平衡', () => { const m = metrics({ ...byId['self-laundry'] }); const fixed = 360000 + 60000 + 216667; near(m.breakevenGross, fixed / (1 - 252000 / 840000), 1); });
-ok('CSI 範圍', () => E.forEach((e) => { const m = metrics(e); if (m.hasScenario) assert.ok(m.csi >= 0 && m.csi <= 100); }));
+ok('CSI 範圍；基準淨現金流 ≤ 0 時為不適用（null）', () => E.forEach((e) => { const m = metrics(e); if (!m.hasScenario) return; if (m.netPre > 0) assert.ok(m.csi >= 0 && m.csi <= 100, e.id); else assert.equal(m.csi, null, e.id); }));
 ok('虧損模式回收期為無限', () => { assert.equal(metrics(byId['sublease-master']).payback, Infinity); });
 ok('假設情境不給 CQI', () => E.forEach((e) => { const m = metrics(e); if (!e.scenario || !e.scenario.anchored || e.scenario.nonCapital) assert.equal(m.cqi, null, e.id); }));
 ok('高本金風險等級上限 B', () => E.forEach((e) => { const m = metrics(e); if (e.principalRisk >= 4 && m.cqi != null) assert.notEqual(m.grade, 'A', e.id); }));
 ok('CQI 0~100、權重合計 1', () => { near(Object.values(CQI_WEIGHTS).reduce((a, b) => a + b, 0), 1, 1e-9); E.forEach((e) => { const m = metrics(e); if (m.cqi != null) assert.ok(m.cqi >= 0 && m.cqi <= 100); }); });
 ok('收益效率：達門檻 50 分、單年資料收斂', () => { near(efficiencyScore(hurdleOf(1), 1), 50, 1e-9); near(efficiencyScore(hurdleOf(2) + 0.03, 2), 100, 1e-9); near(efficiencyScore(hurdleOf(2) + 0.03, 2, 1), 75, 1e-9); });
-ok('正式排名門檻', () => E.forEach((e) => { const m = metrics(e); if (m.ranked) { assert.ok(e.scenario.anchored && ['A', 'B'].includes(e.credibility) && ['inv', 'rent', 'op'].includes(e.nature) && !e.scenario.timeLimited, e.id); } }));
-ok('提領與限時優惠不排名', () => { assert.equal(metrics(byId['withdraw-4pct']).ranked, false); assert.equal(metrics(byId['digital-savings']).ranked, false); assert.equal(byId['withdraw-4pct'].nature, 'sale'); });
+ok('正式排名資料資格（V1.0）', () => E.forEach((e) => { const m = MS(e); if (m.ranked) { assert.ok(e.scenario.anchored && m.dci.score >= DCI_RANK_MIN && m.dci.recentAB && m.netPre > 0 && ['inv', 'rent', 'op'].includes(e.nature) && !e.scenario.timeLimited, e.id); } }));
+ok('提領與限時優惠不排名', () => { assert.equal(MS(byId['withdraw-4pct']).ranked, false); assert.equal(MS(byId['digital-savings']).ranked, false); assert.equal(byId['withdraw-4pct'].nature, 'sale'); });
 ok('高股息 ETF 用可持續配息', () => { const sc = byId['high-dividend-etf'].scenario; near(sc.gross / sc.capital, 1.77 / 34.8, 1e-4); });
 ok('壓力測試套組', () => E.forEach((e) => { const m = metrics(e); if (m.hasScenario) { assert.ok(m.stressSuite.length >= 3); m.stressSuite.forEach((r) => { if (r.applicable && r.net != null) assert.ok(Number.isFinite(r.net), e.id + r.k); }); } }));
 ok('耗損資產扣本金回收（v0.2）', () => {
@@ -82,15 +85,42 @@ ok('每筆必要欄位', () => E.forEach((e) => {
 }));
 ok('來源都存在', () => E.forEach((e) => { [...e.sources, ...e.facts.map((f) => f.src), ...(e.cases || []).map((c) => c.src)].forEach((s) => assert.ok(sid.has(s), `${e.id}:${s}`)); }));
 ok('有 CQI 者至少一筆查證數據', () => E.forEach((e) => { if (metrics(e).cqi != null) assert.ok(e.facts.length > 0, e.id); }));
-ok('情境數字有限', () => E.forEach((e) => { const m = metrics(e); if (m.hasScenario) for (const k of ['netPre', 'yieldPre', 'csi', 'troiMature']) assert.ok(Number.isFinite(m[k]), `${e.id}.${k}`); }));
+ok('情境數字有限（不適用者為 null，不得為 Infinity／NaN）', () => E.forEach((e) => { const m = metrics(e); if (m.hasScenario) for (const k of ['netPre', 'yieldPre', 'csi', 'troiMature', 'troiLife']) assert.ok(m[k] === null || Number.isFinite(m[k]), `${e.id}.${k}`); }));
+// ---- V6：評分模型 V1.0、極端值與回歸 ----
+ok('TROI：管理時間為 0 時不除以零', () => { const e = structuredClone(byId['twd-deposit']); e.monthlyHours = 0; e.setupHours = 0; const m = metrics(e); assert.equal(m.troiMature, null); assert.equal(m.troiLife, null); });
+ok('CSI：淨現金流為負時不給分數', () => { const e = structuredClone(byId['whole-unit-rental']); e.scenario.gross = 1000; const m = metrics(e); assert.ok(m.netPre < 0); assert.equal(m.csi, null); assert.equal(m.cqiParts?.stability ?? 0, 0); });
+ok('CSI：淨現金流為 0 時不給分數', () => { const e = structuredClone(byId['whole-unit-rental']); e.scenario.gross = costTotals(e.scenario).total; const m = metrics(e); near(m.netPre, 0, 1e-6); assert.equal(m.csi, null); });
+ok('折舊不重複扣除：成本已含汰換者不另扣本金回收', () => E.forEach((e) => { const sc = e.scenario; if (!sc) return; const m = metrics(e); if (sc.depreciationIncluded) assert.equal(m.depr, 0, e.id); if (sc.principalRetained) assert.equal(m.depr, 0, e.id); }));
+ok('固定／變動成本分類完整', () => E.forEach((e) => (e.scenario?.costs || []).forEach((c) => assert.ok(['fixed', 'variable'].includes(c.kind), `${e.id}:${c.k}`))));
+ok('CQI 文字等級與 DCI 等級不使用同一套字母', () => { assert.deepEqual(Object.values(GRADE_LABEL), ['優質', '良好', '普通', '偏弱']); E.forEach((e) => { const m = MS(e); assert.ok(['高', '中', '低'].includes(m.dci.level)); if (m.cqi != null) assert.ok(GRADE_LABEL[m.grade] === m.gradeLabel); }); });
+ok('DCI 範圍 0～100；未經人工審核者審核分為 0', () => E.forEach((e) => { const d = dciOf(e, SRC); assert.ok(d.score >= 0 && d.score <= 100, e.id); assert.equal(d.parts.review, e.reviewed === true ? 100 : 0); }));
+ok('沒有研究被自行標示為已審核', () => E.forEach((e) => { assert.notEqual(e.reviewed, true, e.id); assert.equal(e.review, 'draft', e.id); }));
+ok('PI 範圍 0～100，工時越多分數越低', () => { E.forEach((e) => { const p = piOf(e).score; assert.ok(p >= 0 && p <= 100); }); const a = structuredClone(byId['twd-deposit']); const b = structuredClone(a); b.monthlyHours = 40; assert.ok(piOf(a).score > piOf(b).score); });
+ok('比較基準可更新且與資料一致', () => { assert.equal(RISK_FREE, BENCHMARK.rate); assert.ok(SRC[BENCHMARK.src], '基準來源存在'); assert.ok(byId['twd-deposit'].facts.some((f) => f.src === BENCHMARK.src && f.v.includes((BENCHMARK.rate * 100).toFixed(2))), '基準利率對應查證事實'); });
+ok('定存研究揭露存款保險與通膨', () => ['twd-deposit', 'usd-deposit', 'digital-savings'].forEach((id) => { const t = JSON.stringify(byId[id]); assert.ok(t.includes('300 萬') && t.includes('CPI'), id); }));
+ok('外幣存款揭露匯率風險', () => assert.ok(byId['usd-deposit'].cons.some((c) => c.includes('匯率'))));
+ok('gradeOf 邊界', () => { assert.equal(gradeOf(70), 'A'); assert.equal(gradeOf(69.99), 'B'); assert.equal(gradeOf(55), 'B'); assert.equal(gradeOf(40), 'C'); assert.equal(gradeOf(39.9), 'D'); assert.equal(gradeOf(null), null); });
+// ---- 百萬本金、規劃器、規模化 ----
+ok('每百萬：定存＝稅後 1.70% × (1 − 12%)', () => { const e = byId['twd-deposit']; const pm = perMillion(e, metrics(e)); near(pm.year, 1e6 * 0.017 * 0.88, 1); near(pm.month * 12, pm.year, 1e-6); });
+ok('每百萬：非資本驅動不換算', () => E.forEach((e) => { if (e.scenario?.nonCapital || !e.scenario) assert.equal(perMillion(e, metrics(e)), null, e.id); }));
+ok('本金換算：低於門檻標示 below', () => { const e = byId['whole-unit-rental']; const pm = perMillion(e, metrics(e)); const r = scaleToCapital(pm, 100000); assert.equal(r.below, pm.minCapital != null && 100000 < pm.minCapital); near(scaleToCapital(pm, 2e6).year, pm.year * 2, 1e-6); });
+ok('規劃器：收益率法＝月需求×12÷收益率', () => { const g = goalPlan({ target: 50000, years: 0, inflation: 2, cashYield: 5, withdrawRate: 4, expReturn: 5, assets: 0, monthlySave: 0, interruptMonths: 6 }); near(g.byYield, 12e6, 1); near(g.byWithdraw, 15e6, 1); near(g.buffer, 300000, 1); });
+ok('規劃器：通膨與累積', () => { const g = goalPlan({ target: 100000, years: 10, inflation: 2, cashYield: 4, withdrawRate: 4, expReturn: 0, assets: 1e6, monthlySave: 10000, interruptMonths: 0 }); near(g.targetFuture, 100000 * 1.02 ** 10, 1); near(g.end, 1e6 + 10000 * 12 * 10, 1); assert.ok(g.gap > 0); });
+ok('規劃器極端值：報酬率 0、年數 0、目標 0 不產生 NaN', () => { for (const p of [{ target: 0, years: 0 }, { target: 1e6, years: 40, expReturn: 0 }, { target: 30000, years: 5, cashYield: 0.5, withdrawRate: 2 }]) { const g = goalPlan({ inflation: 2, cashYield: 4, withdrawRate: 4, expReturn: 5, assets: 0, monthlySave: 0, interruptMonths: 0, ...p }); for (const k of ['targetFuture', 'end', 'gap', 'buffer']) assert.ok(Number.isFinite(g[k]), k); } });
+ok('規模化：不假設線性（飽和後每單位現金流下降）', () => { const R = scaleSim({ unitCapital: 3e6, unitRevenue: 70000, unitCost: 45000, unitHours: 20, util: 60, saturation: 6, satDecay: 0.5, staffEvery: 4, staffCost: 40000, overhead: 15000, ltv: 0, loanRate: 3 }); const per = (n) => R.find((r) => r.n === n).perUnit; assert.ok(per(20) < per(1)); assert.ok(R.find((r) => r.n === 20).monthlyNet < 20 * R[0].monthlyNet); R.forEach((r) => Object.values(r).forEach((v) => assert.ok(v === null || Number.isFinite(v)))); });
+ok('規模化：無飽和、無人力時為線性', () => { const R = scaleSim({ unitCapital: 1e6, unitRevenue: 10000, unitCost: 4000, unitHours: 1, util: 80, saturation: 0, satDecay: 0, staffEvery: 0, staffCost: 0, overhead: 0, ltv: 0, loanRate: 0 }, [1, 5, 10]); near(R[1].monthlyNet, 5 * R[0].monthlyNet, 1e-6); near(R[2].monthlyNet, 10 * R[0].monthlyNet, 1e-6); });
+ok('規模化：融資利息', () => { const R = scaleSim({ unitCapital: 1e6, unitRevenue: 10000, unitCost: 0, unitHours: 1, util: 80, saturation: 0, satDecay: 0, staffEvery: 0, staffCost: 0, overhead: 0, ltv: 50, loanRate: 3.6 }, [1]); near(R[0].interest, 1500, 1e-6); near(R[0].equity, 5e5); });
+// ---- 市場行情資料 ----
+ok('市場行情每筆都有來源、日期、更新週期，且數值來自查證事實', () => { assert.ok(MK.items.length >= 25); MK.items.forEach((x) => { assert.ok(x.src && x.url && x.date && x.cadence > 0 && ['A', 'B', 'C'].includes(x.grade), x.id); const f = byId[x.entry].facts.find((f) => f.k === x.fact); assert.ok(f && f.src === x.src, x.id); }); });
+ok('回歸：V5 排名項目維持可計算', () => ['twd-deposit', 'social-housing-lease', 'parking-space', 'rooftop-solar'].forEach((id) => { const m = MS(id && byId[id]); assert.ok(m.cqi != null && m.ranked, id); }));
 ok('成本皆附依據', () => E.forEach((e) => (e.scenario?.costs || []).forEach((c) => assert.ok(c.basis && c.kind, `${e.id}:${c.k}`))));
 ok('來源網址為 https', () => S.forEach((s) => assert.ok(/^https:\/\//.test(s.url), s.id)));
 
 // ---- 建置後頁面 ----
 const dist = new URL('../dist/passive-income/', import.meta.url);
 if (fs.existsSync(dist)) {
-  const DOMS = ['finance', 'property', 'movable', 'automation', 'energy', 'digital', 'special'];
-  const pages = ['', 'insights/', 'library/', 'compare/', 'simulator/', 'fire/', 'methodology/', 'dashboard/', 'tools/', 'activation/', 'fact-check/', 'privacy/', 'newsletter/', 'topics/', 'asset-map/', 'cases/', 'guide/', 'saved/', 'image-credits/', ...DOMS.map((d) => 'domain/' + d + '/'), ...TX.cats.map((c) => 'category/' + c.id + '/'), ...E.map((e) => e.id + '/')];
+  const DOMS = ['finance', 'property', 'transport', 'equipment', 'automation', 'energy', 'digital', 'equity'];
+  const pages = ['', 'insights/', 'library/', 'compare/', 'simulator/', 'fire/', 'methodology/', 'dashboard/', 'tools/', 'activation/', 'fact-check/', 'privacy/', 'newsletter/', 'topics/', 'asset-map/', 'cases/', 'guide/', 'saved/', 'image-credits/', 'million/', 'goal/', 'scale/', 'market/', 'my/', 'retirement/', ...DOMS.map((d) => 'domain/' + d + '/'), ...TX.cats.map((c) => 'category/' + c.id + '/'), ...E.map((e) => e.id + '/')];
   ok('頁面存在且無 NaN／undefined', () => pages.forEach((p) => {
     const h = fs.readFileSync(new URL(p + 'index.html', dist), 'utf8');
     assert.ok(!/>[^<]*\b(NaN|undefined|Infinity)\b[^<]*</.test(h.replace(/<script[\s\S]*?<\/script>/g, '')), 'NaN/undefined in ' + p);
@@ -105,7 +135,7 @@ if (fs.existsSync(dist)) {
   }));
   ok('首頁 15 區塊與統計來自資料庫', () => {
     const h = fs.readFileSync(new URL('index.html', dist), 'utf8');
-    for (const k of ['六大資產領域', '依資金門檻探索', '熱門收入研究', '我的資產活化地圖', '收入模式比較', '現金流試算工具', '最新研究及更新', '真實經營案例', 'Simon 現金流研究週報', 'Simon 與研究方法']) assert.ok(h.includes(k), k);
+    const order = ['研究完成度與可信度', '八大資產領域', '每 100 萬元本金', '依本金、時間及風險探索', '我的資產活化地圖', '最新市場行情', '熱門收入研究', '真實經營案例', '財務自由規劃器', '收入模式比較', '個人現金流儀表板', 'Simon 現金流研究週報', 'Simon 與研究方法']; let pos = -1; for (const k of order) { const i = h.indexOf(k, pos + 1); assert.ok(i > pos, '首頁順序：' + k); pos = i; }
     assert.ok(!/最佳投資/.test(h.replace(/不標示「最佳投資」|不會標示「最佳投資」|不是最佳投資/g, '')), '不得標示最佳投資');
     assert.ok(h.includes(`<b>${C.length}</b>`) && h.includes(`<b>${E.length}</b>`), '統計數字');
   });

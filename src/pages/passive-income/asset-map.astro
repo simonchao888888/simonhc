@@ -3,6 +3,9 @@ import PiShell from '../../components/PiShell.astro';
 import PiImg from '../../components/PiImg.astro';
 import map from '../../data/passive_income/asset_map.json';
 import { BASE, img, entryById, activation, catById } from '../../lib/pi';
+import { relGraph } from '../../lib/pi-charts.mjs';
+import { CALCS } from '../../lib/pi-calc.mjs';
+const CALC_OF: Record<string, string[]> = { house: ['rental', 'mortgage'], shop: ['rental'], land: ['rental'], roof: [], stock: ['dividend', 'lending', 'pledge'], etf: ['dividend', 'pledge'], bond: ['bond'], fund: ['dividend'], car: ['movable'], yacht: ['yacht'], machine: ['utilization'], instrument: ['movable'], skill: ['digital'], software: ['digital'], ip: ['digital'] };
 const actById = Object.fromEntries(activation.map((a: any) => [a.id, a]));
 const ORDER = ['inv', 'rent', 'op', 'fin', 'wd', 'sell'];
 const TONE: Record<string, string> = { inv: 'gold', rent: 'gold', op: 'gold', fin: 'fin', wd: 'fin', sell: '' };
@@ -26,6 +29,8 @@ const assets = (map as any).assets.map((a: any) => ({ ...a, im: img(a.img, 'spec
     {assets.map((a: any) => (
       <section class="mapres" data-for={a.id} hidden>
         <h2>{a.name}：可以怎麼產生現金流</h2>
+        <figure class="chart amap-graph"><h3 class="ct">{a.name}的活化方式關聯圖</h3><p class="meta">藍／綠／橘＝收入（投資、租賃、營運）；灰＝融資（借款）；金＝提領；棕＝出售。底線者可點進研究。</p><Fragment set:html={relGraph(a, (map as any).kinds)} /></figure>
+        {(CALC_OF[a.id] || []).length > 0 && <p class="chips" style="margin-top:8px"><span class="caption">相關試算：</span>{CALC_OF[a.id].filter((c) => (CALCS as any)[c]).map((c) => <a class="chip" href={`${BASE}tools/#${c}`}>{(CALCS as any)[c].title}</a>)}</p>}
         <div class="mapcol">
           {a.groups.map((g: any) => (
             <div class={`mg mg-${g.k}`}><h3><span class={`pill ${TONE[g.k]}`}>{g.label}</span></h3><ul>

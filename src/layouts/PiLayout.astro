@@ -1,7 +1,7 @@
 ---
 // Simon 被動收入研究所 V5：獨立品牌版型（專屬 Header／Footer，不使用母網站導覽）
 import '../styles/pi.css';
-import { config, BASE, modelVersion, cats, domains } from '../lib/pi';
+import { config, BASE, modelVersion, cats, domains, centers } from '../lib/pi';
 interface Props { title: string; description: string; crumbs?: [string, string?][]; jsonld?: object | object[]; noindex?: boolean; active?: string; ogImage?: string; ogType?: string; preload?: { href: string; srcset?: string; sizes?: string } }
 const { title, description, crumbs = [], jsonld, noindex = false, active = '', ogImage, ogType = 'website', preload } = Astro.props;
 const BRAND = 'Simon 被動收入研究所';
@@ -10,11 +10,12 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const og = new URL(ogImage ?? '/pi-og.jpg', Astro.site).href;
 const robots = noindex || !config.publish ? 'noindex, follow' : 'index, follow, max-image-preview:large';
 const nav: [string, string, string][] = [
-  ['home', BASE, '首頁'], ['library', BASE + 'library/', '收入大全'], ['activation', BASE + 'activation/', '資產活化'], ['compare', BASE + 'compare/', '收入比較'],
-  ['tools', BASE + 'tools/', '試算工具'], ['cases', BASE + 'cases/', '實戰案例'], ['newsletter', BASE + 'newsletter/', '研究週報'],
+  ['library', BASE + 'library/', '收入大全'], ['million', BASE + 'million/', '百萬本金比較'], ['activation', BASE + 'asset-map/', '資產活化'], ['goal', BASE + 'goal/', '財務自由規劃'],
+  ['tools', BASE + 'tools/', '試算工具'], ['market', BASE + 'market/', '市場行情'], ['cases', BASE + 'cases/', '實戰案例'], ['newsletter', BASE + 'newsletter/', '研究週報'],
 ];
 const more: [string, string][] = [
-  [BASE + 'asset-map/', '我的資產活化地圖'], [BASE + 'guide/', '免費被動收入入門指南'], [BASE + 'fire/', '財務自由計算機'], [BASE + 'topics/', '研究專題'],
+  [BASE + 'my/', '個人現金流儀表板'], [BASE + 'compare/', '收入模式比較'], [BASE + 'scale/', '規模化模擬器'], [BASE + 'activation/', '資產融資中心'], [BASE + 'retirement/', '退休與資產提領中心'],
+  [BASE + 'guide/', '免費被動收入入門指南'], [BASE + 'fire/', '財務自由計算機（FIRE）'], [BASE + 'topics/', '研究專題'],
   [BASE + 'insights/', '數據分析'], [BASE + 'methodology/', '研究方法與評分模型'], [BASE + 'fact-check/', '事實查核報告'], [BASE + 'saved/', '我的收藏'],
 ];
 const crumbLd = crumbs.length ? { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [[BRAND, BASE], ...crumbs].map(([name, href], i) => ({ '@type': 'ListItem', position: i + 1, name, ...(href ? { item: new URL(href, Astro.site).href } : {}) })) } : null;
@@ -88,7 +89,7 @@ const icon = (d: string) => `<svg viewBox="0 0 24 24" fill="none" stroke="curren
   <aside class="ph-drawer" id="pi-drawer" aria-label="行動選單">
     <div style="display:flex;justify-content:space-between;align-items:center"><span class="eyebrow">Menu</span><button class="ibtn" type="button" data-close-menu aria-label="關閉選單"><Fragment set:html={icon(I.close)} /></button></div>
     <nav>{nav.map(([k, u, t]) => <a href={u} aria-current={k === active ? 'page' : undefined}>{t}</a>)}</nav>
-    <p class="h4">六大資產領域</p>
+    <p class="h4">八大資產領域</p>
     <nav>{domains.map((d) => <a href={`${BASE}domain/${d.id}/`}>{d.name}</a>)}</nav>
     <p class="h4">工具與研究</p>
     <nav>{more.map(([u, t]) => <a href={u}>{t}</a>)}</nav>
@@ -104,8 +105,8 @@ const icon = (d: string) => `<svg viewBox="0 0 24 24" fill="none" stroke="curren
           <p>讓資產替你工作，創造人生更多選擇。台灣全資產現金流百科暨資產活化研究平台：看懂價差，先算風險；不把借款當收入，不把本金返還當獲利。</p>
           <p><a href="https://www.facebook.com/simonchao888/" rel="noopener" style="display:inline">Facebook</a>・<a href="https://www.youtube.com/@simonhouse168" rel="noopener" style="display:inline">YouTube</a>・<a href="mailto:simon.chao888@gmail.com" style="display:inline">Email</a></p>
         </div>
-        <div><p class="h4">六大領域</p>{domains.map((d) => <a href={`${BASE}domain/${d.id}/`}>{d.name}</a>)}</div>
-        <div><p class="h4">工具</p><a href={BASE + 'tools/'}>試算工具</a><a href={BASE + 'compare/'}>收入比較</a><a href={BASE + 'asset-map/'}>資產活化地圖</a><a href={BASE + 'activation/'}>資產活化與融資</a><a href={BASE + 'fire/'}>財務自由計算機</a><a href={BASE + 'saved/'}>我的收藏</a></div>
+        <div><p class="h4">八大領域</p>{domains.map((d) => <a href={`${BASE}domain/${d.id}/`}>{d.name}</a>)}{centers.map((c) => <a href={BASE + c.href}>{c.name}</a>)}</div>
+        <div><p class="h4">工具</p><a href={BASE + "million/"}>百萬本金比較</a><a href={BASE + "goal/"}>財務自由規劃器</a><a href={BASE + "scale/"}>規模化模擬器</a><a href={BASE + "market/"}>市場行情</a><a href={BASE + "my/"}>個人現金流儀表板</a><a href={BASE + 'tools/'}>試算工具</a><a href={BASE + 'compare/'}>收入比較</a><a href={BASE + 'asset-map/'}>資產活化地圖</a><a href={BASE + 'activation/'}>資產活化與融資</a><a href={BASE + 'fire/'}>財務自由計算機</a><a href={BASE + 'saved/'}>我的收藏</a></div>
         <div><p class="h4">研究</p><a href={BASE + 'library/'}>收入大全</a><a href={BASE + 'methodology/'}>研究方法</a><a href={BASE + 'fact-check/'}>事實查核</a><a href={BASE + 'insights/'}>數據分析</a><a href={BASE + 'topics/'}>研究專題</a><a href={BASE + 'guide/'}>免費入門指南</a></div>
         <div><p class="h4">關於</p><a href="/about/">關於 Simon</a><a href={BASE + 'cases/#submit'}>投稿真實案例</a><a href={BASE + 'image-credits/'}>圖片來源與授權</a><a href={BASE + 'privacy/'}>隱私權政策</a><a href="/">回到新竹房產情報站</a></div>
       </div>

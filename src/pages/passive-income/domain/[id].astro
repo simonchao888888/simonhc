@@ -1,17 +1,19 @@
 ---
 import PiLayout from '../../../layouts/PiLayout.astro';
 import PiImg from '../../../components/PiImg.astro';
-import { entries, metricsById, candidates, catById, BASE, domains, specialEntry, natureLabel, entryImg, catImg, domainImg, activation, levels } from '../../../lib/pi';
+import { entries, metricsById, candidates, catById, BASE, domains, specialEntry, natureLabel, entryImg, catImg, domainImg, activation, levels, candsOfDomain } from '../../../lib/pi';
 import { fmtPct, fmtMoney } from '../../../lib/pi-calc.mjs';
 import { hbars, NATURE_COLOR } from '../../../lib/pi-charts.mjs';
-export function getStaticPaths() { return [...domains, specialEntry].map((d) => ({ params: { id: d.id } })); }
-const d = [...domains, specialEntry].find((x) => x.id === Astro.params.id)!;
+export function getStaticPaths() { return domains.map((d) => ({ params: { id: d.id } })); }
+const d = domains.find((x) => x.id === Astro.params.id)!;
 const isSpecial = d.id === 'special';
-const ents = entries.filter((e) => d.cats.includes(e.cat20) || (isSpecial && ['sale', 'inst', 'fin'].includes(e.nature)));
-const cands = candidates.filter((c) => d.cats.includes(c.cat20));
+// V6：舊的「特殊」領域改為兩個中心；保留網址並導向退休提領中心
+const cands = isSpecial ? candsOfDomain('retirement') : candsOfDomain(d.id);
+const candEntryIds = new Set(cands.map((c) => c.entry).filter(Boolean));
+const ents = entries.filter((e) => (!isSpecial && d.cats.includes(e.cat20)) || candEntryIds.has(e.id) || (isSpecial && ['sale', 'inst', 'fin'].includes(e.nature)));
 const scored = ents.filter((e) => metricsById[e.id].yieldEcon != null && metricsById[e.id].anchored).sort((a, b) => metricsById[b.id].yieldEcon - metricsById[a.id].yieldEcon);
 const chart = scored.length ? hbars(scored.map((e) => ({ label: e.name, value: metricsById[e.id].yieldEcon, color: NATURE_COLOR[e.nature] })), { label: `${d.name}：經濟淨收益率`, refs: [{ value: 0.017, label: '定存 1.70%' }] }) : null;
-const im = domainImg(d.id);
+const im = isSpecial ? domainImg('finance') : domainImg(d.id);
 const jsonld = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: `${d.name}｜被動收入領域`, description: d.desc, inLanguage: 'zh-Hant-TW' };
 ---
 <PiLayout title={`${d.name}：被動收入模式與研究`} description={`${d.name}（${d.en}）：${d.desc} 共 ${cands.length} 項候選、${ents.length} 份研究。`} active="library" crumbs={[['收入大全', BASE + 'library/'], [d.name]]} jsonld={jsonld} ogImage={im.src} preload={{ href: im.src, srcset: im.srcset, sizes: '(max-width: 1100px) 100vw, 50vw' }}>

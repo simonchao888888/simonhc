@@ -137,3 +137,29 @@ export function flowSteps(steps, { label = '流程圖' } = {}) {
   });
   return svg(W, H, label, body);
 }
+
+/** 資產活化關聯圖：中心＝資產，第二層＝收入本質（收益／營運／融資／提領／出售），第三層＝具體方式；可連到研究頁 */
+const KIND_STYLE = { inv: ['#E3ECF8', '#2370cd'], rent: ['#E1F2EC', '#0b7a60'], op: ['#FBE9DF', '#B5521E'], fin: ['#EEF0F2', '#4E5A62'], wd: ['#F6EEDF', '#7E5A1F'], sell: ['#F1EDE6', '#6B5B45'] };
+export function relGraph(asset, kinds, { base = '/passive-income/' } = {}) {
+  const groups = Object.keys(kinds).map((k) => ({ k, label: kinds[k], items: asset.options.filter((o) => o.kind === k) })).filter((g) => g.items.length);
+  const total = groups.reduce((s, g) => s + g.items.length, 0);
+  const W = 760, H = Math.max(420, 150 + total * 26), cx = 120, cy = H / 2;
+  let body = '', y = 30;
+  const gx = 330, lx = 470;
+  groups.forEach((g) => {
+    const [bg, fg] = KIND_STYLE[g.k] || KIND_STYLE.fin;
+    const h = g.items.length * 26, gy = y + h / 2 - 4;
+    body += `<path d="M${cx + 70},${cy} C${cx + 150},${cy} ${gx - 90},${gy} ${gx - 70},${gy}" fill="none" stroke="${fg}" stroke-opacity=".45" stroke-width="2"/>`;
+    body += `<rect x="${gx - 70}" y="${gy - 17}" width="140" height="34" rx="17" fill="${bg}" stroke="${fg}" stroke-opacity=".6"/><text x="${gx}" y="${gy + 5}" text-anchor="middle" font-size="13" font-weight="700" fill="${fg}">${esc(g.label.replace(/（.*）/, ''))}</text>`;
+    g.items.forEach((o, i) => {
+      const oy = y + i * 26 + 8;
+      body += `<path d="M${gx + 70},${gy} C${gx + 100},${gy} ${lx - 30},${oy} ${lx - 6},${oy}" fill="none" stroke="${fg}" stroke-opacity=".3"/>`;
+      const href = o.ref?.startsWith('e:') ? `${base}${o.ref.slice(2)}/` : o.ref?.startsWith('a:') ? `${base}activation/#${o.ref.slice(2)}` : o.candEntry ? `${base}${o.candEntry}/` : o.candCat ? `${base}category/${o.candCat}/` : null;
+      const txt = `<circle cx="${lx}" cy="${oy}" r="4" fill="${fg}"/><text x="${lx + 10}" y="${oy + 4.5}" font-size="13" fill="${href ? fg : '#5B6770'}"${href ? ' text-decoration="underline"' : ''}>${esc(o.name)}${href ? '' : '（待研究）'}</text>`;
+      body += href ? `<a href="${href}">${txt}</a>` : txt;
+    });
+    y += h + 18;
+  });
+  body = `<circle cx="${cx}" cy="${cy}" r="70" fill="#102C40"/><text x="${cx}" y="${cy + 6}" text-anchor="middle" font-size="18" font-weight="700" fill="#fff">${esc(asset.name)}</text>` + body;
+  return svg(W, Math.max(H, y + 10), `${asset.name}的活化方式關聯圖`, body);
+}

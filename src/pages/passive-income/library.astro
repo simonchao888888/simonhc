@@ -1,16 +1,16 @@
 ---
 import PiLayout from '../../layouts/PiLayout.astro';
-import { candidates, cats, taxonomy, activation, entryById, metricsById, BASE, natureLabel, domains, domainOf, img, levels } from '../../lib/pi';
+import { candidates, cats, taxonomy, activation, entryById, metricsById, BASE, natureLabel, domains, domainOf, img, levels, domainIdOfCand, centers } from '../../lib/pi';
 import { replOf } from '../../lib/pi-calc.mjs';
 const items = [
   ...candidates.map((c) => {
     const e = c.entry ? entryById[c.entry] : null; const m = e ? metricsById[e.id] : null;
     const pic = e ? img('r-' + e.id, c.cat20) : img('c-' + c.cat20, c.cat20);
-    return { key: e ? e.id : 'c:' + c.id, id: c.id, name: c.name, en: c.en, cat: c.cat20, dom: domainOf(c.cat20).id, nature: e?.nature || c.nature, tw: c.tw, lic: c.lic, status: c.status, level: (c as any).level,
+    return { key: e ? e.id : 'c:' + c.id, id: c.id, name: c.name, en: c.en, cat: c.cat20, dom: domainIdOfCand(c), nature: e?.nature || c.nature, tw: c.tw, lic: c.lic, status: c.status, level: (c as any).level,
       entry: c.entry, sum: e?.summary ?? (c as any).how ?? '', cap: e?.minCapital?.v ?? null, hours: e?.monthlyHours ?? null, risk: e?.principalRisk ?? null, liq: e?.liquidity ?? null, passive: e?.passivity ?? null,
-      rci: e ? Math.round(replOf(e).score) : null, cred: e?.credibility ?? null, cqi: m?.cqi ?? null, ranked: m?.ranked ?? false, img: pic.small, own: !!e && pic.photo };
+      rci: e ? Math.round(replOf(e).score) : null, cred: m?.dci ? m.dci.level : null, dci: m?.dci ? Math.round(m.dci.score) : null, cqi: m?.cqi ?? null, ranked: m?.ranked ?? false, img: pic.small, own: !!e && pic.photo };
   }),
-  ...activation.map((a) => ({ key: 'a:' + a.id, id: a.id, name: a.name, en: '', cat: 'activation', dom: 'special', nature: a.nature, tw: '?', lic: '?', status: a.status, level: '—', entry: null, act: a.id, sum: a.what,
+  ...activation.map((a) => ({ key: 'a:' + a.id, id: a.id, name: a.name, en: '', cat: 'activation', dom: 'financing', nature: a.nature, tw: '?', lic: '?', status: a.status, level: '—', entry: null, act: a.id, sum: a.what,
     cap: null, hours: null, risk: null, liq: null, passive: null, rci: null, cred: null, cqi: null, ranked: false, img: img('c-lending', 'lending').small, own: false })),
 ];
 const catName = Object.fromEntries([...cats.map((c) => [c.id, c.name]), ['activation', '資產活化（融資／提領）']]);
@@ -24,7 +24,7 @@ const catName = Object.fromEntries([...cats.map((c) => [c.id, c.name]), ['activa
       <aside class="fpanel" id="fpanel" aria-label="篩選條件">
         <div class="fhead"><h2>篩選條件</h2><button type="button" class="btn ghost sm" id="fclose">完成</button></div>
         <form id="ff">
-          <label for="f-dom">資產領域</label><select id="f-dom" name="dom"><option value="">全部</option>{domains.map((d) => <option value={d.id}>{d.name}</option>)}<option value="special">退休、融資與提領</option></select>
+          <label for="f-dom">資產領域</label><select id="f-dom" name="dom"><option value="">全部</option>{domains.map((d) => <option value={d.id}>{d.name}</option>)}{centers.map((c) => <option value={c.id}>{c.name}</option>)}</select>
           <label for="f-cat">資產分類</label><select id="f-cat" name="cat"><option value="">全部</option>{cats.map((c) => <option value={c.id}>{c.n}. {c.name}</option>)}<option value="activation">資產活化</option></select>
           <label for="f-cap">資金門檻</label><select id="f-cap" name="cap"><option value="">不限</option><option value="100000">10 萬內</option><option value="500000">50 萬內</option><option value="1000000">100 萬內</option><option value="3000000">300 萬內</option><option value="10000000">1,000 萬內</option></select>
           <label for="f-passive">被動程度</label><select id="f-passive" name="passive"><option value="">不限</option><option value="3">半被動以上</option><option value="4">被動以上</option></select>
@@ -37,7 +37,7 @@ const catName = Object.fromEntries([...cats.map((c) => [c.id, c.name]), ['activa
           <label for="f-tw">台灣市場可行性</label><select id="f-tw" name="tw"><option value="">不限</option>{Object.entries(taxonomy.tw).map(([k, v]) => <option value={k}>{v as string}</option>)}</select>
           <label for="f-level">研究完成度</label><select id="f-level" name="level"><option value="">全部</option><option value="L2">L2 研究初稿（有試算）</option><option value="L1">L1 基礎百科</option></select>
           <label for="f-status">研究狀態</label><select id="f-status" name="status"><option value="">全部</option>{taxonomy.statuses.map((s: string) => <option value={s}>{s}</option>)}</select>
-          <label for="f-cred">資料可信度</label><select id="f-cred" name="cred"><option value="">不限</option><option value="A">A</option><option value="AB">A 或 B</option></select>
+          <label for="f-cred">資料可信度 DCI</label><select id="f-cred" name="cred"><option value="">不限</option><option value="高">高（70 以上）</option><option value="中">中以上（50 以上）</option></select>
           <p style="margin:16px 0 0"><button class="btn ghost sm" type="reset" style="width:100%">清除全部條件</button></p>
         </form>
       </aside>
@@ -107,7 +107,7 @@ const catName = Object.fromEntries([...cats.map((c) => [c.id, c.name]), ['activa
         if (T.size) { const hay = norm(x.name + x.en + D.catName[x.cat] + x.sum + D.nature[x.nature]); if (![...T].some((t) => hay.includes(t))) return false; }
         if (f.dom && x.dom !== f.dom) return false; if (f.cat && x.cat !== f.cat) return false; if (f.nature && x.nature !== f.nature) return false;
         if (f.tw && x.tw !== f.tw) return false; if (f.lic && x.lic !== f.lic) return false; if (f.status && x.status !== f.status) return false; if (f.level && x.level !== f.level) return false;
-        if (f.cred && !(f.cred === 'A' ? x.cred === 'A' : ['A', 'B'].includes(x.cred))) return false;
+        if (f.cred && !(f.cred === '高' ? x.cred === '高' : ['高', '中'].includes(x.cred))) return false;
         if (f.cap && !(x.cap != null && x.cap <= +f.cap)) return false; if (f.hours && !(x.hours != null && x.hours <= +f.hours)) return false;
         if (f.risk && !(x.risk != null && x.risk <= +f.risk)) return false; if (f.liq && !(x.liq != null && x.liq >= +f.liq)) return false;
         if (f.rci && !(x.rci != null && x.rci >= +f.rci)) return false; if (f.passive && !(x.passive != null && x.passive >= +f.passive)) return false;

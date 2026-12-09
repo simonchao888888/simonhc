@@ -1,0 +1,30 @@
+---
+import PiShell from '../../components/PiShell.astro';
+import PiImg from '../../components/PiImg.astro';
+import { BASE, candsOfDomain, activation, entryById, metricsById, natureLabel, img, domainImg } from '../../lib/pi';
+import { fmtPct, fmtMoney } from '../../lib/pi-calc.mjs';
+import { flowSteps } from '../../lib/pi-charts.mjs';
+const cands = candsOfDomain('retirement');
+const acts = activation.filter((a) => ['retirement-withdrawal', 'reverse-mortgage', 'policy-loan'].includes(a.id));
+const w = entryById['withdraw-4pct'], wm = metricsById['withdraw-4pct'];
+const hero = domainImg('finance');
+const im = img('d-special', 'special');
+const chart = flowSteps([{ label: '累積資產', sub: '工作期投入', tone: 'neutral' }, { label: '資產產生收益', sub: '股息、利息、租金', tone: 'in' }, { label: '不足時賣出', sub: '本金返還，不是收入', tone: 'debt' }, { label: '制度給付', sub: '勞保、勞退、國民年金', tone: 'in' }, { label: '每月生活費', sub: '扣稅與通膨後', tone: 'out' }], { label: '退休現金流的四個來源' });
+---
+<PiShell title="退休與資產提領中心" description="勞保老年年金、勞退月退休金、國民年金、商業年金保險、4% 提領與以房養老：把制度給付、資產收益、本金提領與借款分開看。" active="goal" crumbs={[['退休與資產提領中心']]} bleed>
+  <section class="hero sm"><div class="wrap"><div><span class="eyebrow">Retirement & withdrawal</span><h1>退休後的每月現金，<br />有四種不同來源。</h1><p class="sub">制度給付（勞保、勞退、國民年金）、資產收益（股息、租金）、本金提領（賣出資產）與借款（以房養老、保單借款）性質完全不同。本中心把它們分開，不混成一個「被動收入」。</p><div class="ctas"><a class="btn" href={BASE + 'goal/'}>用財務自由規劃器試算</a><a class="btn ghost" href={BASE + 'activation/'}>資產融資中心</a></div></div><figure class="ph-img" style="margin:0"><PiImg im={im} eager sizes="(max-width: 1100px) 100vw, 50vw" credit /></figure></div></section>
+  <div class="wrap" style="padding-bottom:var(--s8)">
+    <figure class="chart"><h3 class="ct">退休現金流的四種來源</h3><p class="meta">示意流程：綠＝收入或給付、金＝本金返還或借款、紅＝支出</p><Fragment set:html={chart} /></figure>
+    <h2 class="sec-t">本金提領：4% 法則</h2>
+    {w && <div class="split" style="align-items:start"><div><p class="lead">{w.summary}</p><p>本站把 4% 提領歸類為「{natureLabel[w.nature]}」：領到的錢有一部分是你自己的本金，不列入收益排行。</p><p><a class="btn sm" href={`${BASE}${w.id}/`}>看完整研究</a></p></div>
+      <div class="corem"><div><small>經濟淨收益率（情境）</small><b>{wm.yieldEcon != null ? fmtPct(wm.yieldEcon) : '—'}</b><span>含資產價格變動假設</span></div><div><small>情境本金</small><b>{w.scenario ? fmtMoney(w.scenario.capital) : '—'}</b></div><div><small>資料可信度</small><b>{wm.dci ? `${Math.round(wm.dci.score)}・${wm.dci.level}` : '—'}</b></div></div></div>}
+    <h2 class="sec-t">制度給付與年金（L1 基礎百科）</h2>
+    <p class="caption">以下為制度說明，請領資格與金額依勞動部、勞保局最新規定；本站尚未完成深度研究，不提供個人試算。</p>
+    <div class="pi-tw"><table class="t"><thead><tr><th scope="col">項目</th><th scope="col">說明</th><th scope="col">本質</th><th scope="col">研究狀態</th></tr></thead><tbody>
+      {cands.map((c: any) => <tr><th scope="row">{c.name}</th><td>{c.how}</td><td><span class="pill fin">{natureLabel[c.nature]}</span></td><td><span class={`st st-${c.status}`}>{c.level}・{c.status}</span></td></tr>)}
+    </tbody></table></div>
+    <h2 class="sec-t">以資產換現金（借款，不是收入）</h2>
+    <div class="grid">{acts.map((a: any) => <a class="card" href={`${BASE}activation/#${a.id}`}><span class="pill fin">{natureLabel[a.nature]}</span> <span class={`st st-${a.status}`}>{a.status}</span><h3 style="margin-top:8px">{a.name}</h3><p class="muted">{a.what}</p></a>)}</div>
+    <div class="callout" style="margin-top:var(--s5)">本中心為一般教育資訊，不是退休規劃或保險商品建議。勞保、勞退與國民年金請以勞動部與勞保局公告為準；年金保險請比較保單條款與解約費用，必要時諮詢合格專業人員。</div>
+  </div>
+</PiShell>

@@ -39,7 +39,7 @@ const axes = Object.keys(CQI_WEIGHTS).map((k) => CQI_LABELS[k]);
     const L = ['', '極低', '低', '中', '高', '極高'], P = ['', '高度主動', '主動', '半被動', '被動', '高度被動'], Q = ['', '極差', '差', '中', '佳', '極佳'];
     const rows: [string, (d: any) => string][] = [
       ['分類', (d) => d.catLabel], ['收入本質', (d) => NAT[d.nature] || d.nature], ['研究狀態', (d) => d.status],
-      ['CQI 現金流品質', (d) => (d.m.cqi != null ? `<b>${d.m.cqi.toFixed(0)}</b>（${d.m.grade}）${d.m.ranked ? '' : `<br><small>未排名：${d.m.cqiReason}</small>`}` : `—<br><small>${d.m.cqiReason || ''}</small>`)],
+      ['CQI 現金流品質', (d) => (d.m.cqi != null ? `<b>${d.m.cqi.toFixed(0)}</b>（${d.m.gradeLabel}）${d.m.ranked ? '' : `<br><small>未排名：${d.m.cqiReason}</small>`}` : `—<br><small>${d.m.cqiReason || ''}</small>`)],
       ['最低資金門檻', (d) => (d.minCapital != null ? fmtMoney(d.minCapital) : '待查證')],
       ['情境本金', (d) => (d.scenario ? fmtMoney(d.scenario.capital) : '—')],
       ['經濟淨收益率', (d) => (d.m.yieldEcon != null ? fmtPct(d.m.yieldEcon) : '—')],
@@ -51,7 +51,8 @@ const axes = Object.keys(CQI_WEIGHTS).map((k) => CQI_LABELS[k]);
       ['本金風險', (d) => `${d.principalRisk}／5 ${L[d.principalRisk]}`], ['流動性', (d) => `${d.liquidity}／5 ${Q[d.liquidity]}`], ['被動程度', (d) => `${d.passivity}／5 ${P[d.passivity]}`],
       ['每月時間', (d) => `${d.monthlyHours} 小時`], ['前期建置', (d) => `${d.setupHours} 小時`], ['專業門檻', (d) => `${d.skill}／5`],
       ['可複製性', (d) => `${d.repl}（資本 ${d.rciCapital}／系統 ${d.rciSystem}）`],
-      ['資料可信度', (d) => d.credibility + (d.scenario && !d.scenario.anchored ? '・含關鍵假設' : '')],
+      ['被動程度 PI', (d) => `${d.m.pi}`],
+      ['資料可信度 DCI', (d) => `${d.m.dci}・${d.m.dciLevel}` + (d.scenario && !d.scenario.anchored ? '<br><small>含關鍵假設</small>' : '')],
     ];
     function draw() {
       const ds = sel.map((s) => by[s.value]).filter(Boolean);

@@ -1,0 +1,36 @@
+---
+import PiShell from '../../components/PiShell.astro';
+import { market, marketAuto, marketAutoUpdated, BASE, isStale, entryById } from '../../lib/pi';
+import { lines } from '../../lib/pi-charts.mjs';
+const groups = [...new Set(market.items.map((x) => x.group))];
+const gradeLv: Record<string, string> = { A: '高（官方／交易所）', B: '中（主流媒體／比價）', C: '低（二手整理／業者）' };
+const PT: Record<string, string> = { 牌告: '牌告價', 成交: '成交價', 開價: '開價／報價', 統計: '統計值', 配息: '配息紀錄' };
+const staleN = market.items.filter((x) => isStale(x.date, x.cadence)).length;
+const autoCharts = marketAuto.filter((x) => ['tw_cpi', 'tw_mortgage_rate', 'tw_10y'].includes(x.id) && Array.isArray(x.history)).map((x) => ({ x, svg: lines([{ name: x.name, color: '#102C40', points: x.history.slice(-24).map((h: any, i: number) => [i, h.v ?? h.hi ?? h.value]) }], { label: x.name, xFmt: (i: number) => x.history.slice(-24)[i]?.date ?? '', yFmt: (v: number) => v.toFixed(2) + '%' }) }));
+const fmtAuto = (x: any) => (Array.isArray(x.value) ? `${x.value[0]}%–${x.value[1]}%` : x.value == null ? '待更新' : `${x.value}${x.unit === '%' ? '%' : ' ' + x.unit}`);
+const ld = { '@context': 'https://schema.org', '@type': 'Dataset', name: '台灣被動收入市場行情資料庫', description: '銀行定存利率、ETF 配息與含息報酬、股票出借、各縣市租金、車位、遊艇、設備出租、自助事業及能源設備的查證行情，附來源、資料日期、擷取日期、樣本數、統計方法與可信度。', inLanguage: 'zh-Hant-TW', dateModified: market.built, creator: { '@type': 'Organization', name: 'Simon 被動收入研究所' } };
+---
+<PiShell title="台灣被動收入市場行情中心" description={`${market.items.length} 筆人工查證行情＋${marketAuto.length} 項自動更新指標：定存利率、ETF 配息、股票出借、各縣市租金、車位、遊艇、設備出租、自助事業與能源設備；每筆附來源、日期、樣本數、統計方法與可信度。`} active="market" crumbs={[['市場行情']]} jsonld={ld}>
+  <header class="pagehead"><span class="eyebrow">Market data</span><h1>台灣被動收入市場行情</h1>
+    <p class="lead">兩層資料：<b>自動更新層</b>讀取中央銀行與主計總處公開資料，排程更新並保留版本；<b>人工查證層</b>每筆都對應到某份研究的查證數據，附資料日期、擷取日期、樣本數、統計方法與可信度。資料不足時寫「待查證」，不自行填平均值。</p></header>
+
+  <h2>自動更新指標</h2>
+  <p class="caption">資料管線最後更新：{marketAutoUpdated.replace('T', ' ').slice(0, 16)}（台北時間）。來源由「Simon 金融知識研究所」資料管線每日抓取，含重試、異常偵測與修訂紀錄。</p>
+  <div class="mauto">
+    {marketAuto.map((x) => <div class="panel"><small>{x.name}</small><b>{fmtAuto(x)}</b><span>{x.period}・{x.origin}{x.stale ? '・⚠ 已過期待更新' : ''}</span><a href={x.page} target="_blank" rel="noopener">原始資料</a></div>)}
+  </div>
+  {autoCharts.length > 0 && <div class="charts2" style="margin-top:var(--s3)">{autoCharts.map(({ x, svg }) => <figure class="chart"><h3 class="ct">{x.name}：近 24 期</h3><p class="meta">單位：% ／ 來源：{x.origin}</p><Fragment set:html={svg} /></figure>)}</div>}
+
+  <h2 style="margin-top:var(--s6)">人工查證行情（{market.items.length} 筆）</h2>
+  <p class="caption">{staleN > 0 ? `${staleN} 筆已超過更新週期，標示「需重新查證」。` : '全部在更新週期內。'}可信度依來源等級：A＝官方／交易所、B＝主流媒體與比價、C＝二手整理或業者說法。</p>
+  <nav class="chips" aria-label="行情分類">{groups.map((g) => <a href={`#g-${groups.indexOf(g)}`}>{g}</a>)}</nav>
+  {groups.map((g, gi) => (
+    <section id={`g-${gi}`} style="scroll-margin-top:90px">
+      <h3 style="margin-top:var(--s5)">{g}</h3>
+      <div class="pi-tw"><table class="t mkt"><thead><tr><th scope="col">項目</th><th scope="col">數值</th><th scope="col">地區／規格</th><th scope="col">價格類型・方法</th><th scope="col" class="n">樣本數</th><th scope="col">資料日期／擷取日期</th><th scope="col">來源・可信度</th><th scope="col">更新週期</th></tr></thead><tbody>
+        {market.items.filter((x) => x.group === g).map((x) => { const st = isStale(x.date, x.cadence); return (
+          <tr><th scope="row"><a href={`${BASE}${x.entry}/`}>{x.item}</a><br /><small>研究：{entryById[x.entry]?.name}</small></th><td><b>{x.value}</b></td><td>{x.region}<br /><small>{x.spec}</small></td><td>{PT[x.price_type] ?? x.price_type}<br /><small>{x.method}</small></td><td class="n">{x.sample ?? '未揭露'}</td><td style="white-space:nowrap">{x.date}<br /><small>擷取 {x.fetched}</small></td><td><a href={x.url} target="_blank" rel="noopener">{x.srcTitle}</a><br /><small>{gradeLv[x.grade]}</small></td><td>{x.cadence} 天{st && <><br /><span class="pill warn">需重新查證</span></>}</td></tr>); })}
+      </tbody></table></div>
+    </section>))}
+  <div class="callout" style="margin-top:var(--s5)"><b>資料規則：</b>優先採用官方公開資料、合法 API 與授權資訊；遵守網站使用條款與個資規定，不爬取需要登入或禁止擷取的網站。自動更新失敗時沿用上一版並標示過期，不以推估值取代。新竹租金與車位行情來自本站母網站整理的實價登錄資料。</div>
+</PiShell>

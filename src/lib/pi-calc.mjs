@@ -2,14 +2,18 @@
 // 模型 v0.3（2026-12-09）：現金流品質指數 CQI（Cash-flow Quality Index），取代 v0.2 的 SPI（避免與海外品牌縮寫撞名）。
 // 模型 v0.4（2026-12-09）：可複製性改為六項拆解（標準化、自動化、時間依賴、邊際成本、市場擴張、資金人力難度）。
 // 所有情境皆為「不含貸款」的全額自有資金試算；槓桿情境只在房貸槓桿試算器中另外比較。
-export const MODEL_VERSION = 'v0.4';
+// 模型 V1.0（2026-12-09）：四個獨立核心維度 CQI（現金流品質）／RCI（可複製性）／PI（被動程度）／DCI（資料可信度）；
+// CQI 等級改用文字（優質／良好／普通／偏弱），與 DCI（高／中／低）及來源等級（A／B／C）分開，避免混淆；正式排名需通過資料資格檢查。
+export const MODEL_VERSION = 'V1.0';
 export const DEFAULT_MARGINAL = 0.12; // 115 年度所得淨額 61~138 萬元級距
 export const TAX_BRACKETS_115 = [[610000, 0.05], [1380000, 0.12], [2770000, 0.2], [5190000, 0.3], [Infinity, 0.4]];
 export const NHI_RATE = 0.0211, NHI_THRESHOLD = 20000, NHI_CAP = 10000000;
 export const DIV_CREDIT_RATE = 0.085, DIV_CREDIT_CAP = 80000, DIV_SEPARATE_RATE = 0.28;
 export const RENT_EXPENSE = 0.43;
-export const RISK_FREE = 0.017; // 臺銀一年期定存固定 1.70%（掛牌 2026/11/10）
-export const RISK_PREMIUM_STEP = 0.015; // 本金風險每高一級，要求多 1.5 個百分點
+// 比較基準：可更新（src/data/passive_income/benchmark.json 同步此值，測試會檢查兩者一致）
+export const BENCHMARK = { rate: 0.017, label: '臺灣銀行一年期定存固定利率', date: '2026-11-10', src: 'bot-twd-202611' };
+export const RISK_FREE = BENCHMARK.rate;
+export const RISK_PREMIUM_STEP = 0.015; // 本站假設（非市場事實）：本金風險每高一級，要求多 1.5 個百分點
 export const PLEDGE_CALL = 1.3; // 擔保維持率追繳門檻 130%
 export const CQI_WEIGHTS = { safety: 0.2, stability: 0.15, replicability: 0.2, passivity: 0.15, efficiency: 0.1, entry: 0.05, liquidity: 0.05, resilience: 0.1 };
 export const CQI_LABELS = { safety: '本金安全性', stability: '現金流穩定性', replicability: '可複製性', passivity: '被動程度', efficiency: '淨收益效率', entry: '進入門檻友善度', liquidity: '資產流動性', resilience: '抗景氣衰退' };
@@ -57,7 +61,8 @@ export function metrics(entry, opts = {}) {
   const m = opts.marginal ?? DEFAULT_MARGINAL;
   const sc = opts.scenario || entry.scenario;
   const nature = entry.nature || 'inv';
-  const out = { hasScenario: !!sc, anchored: !!sc?.anchored, rci: rciOf(entry), nature, ranked: false };
+  const out = { hasScenario: !!sc, anchored: !!sc?.anchored, rci: rciOf(entry), nature, ranked: false, pi: piOf(entry) };
+  if (opts.sources) out.dci = dciOf(entry, opts.sources, opts.asOf);
   if (!sc) { out.cqi = null; out.cqiReason = '關鍵數據不足，暫不試算'; return out; }
   const ct = costTotals(sc);
   const netPre = sc.gross - ct.total;
@@ -74,20 +79,23 @@ export function metrics(entry, opts = {}) {
   const payback = sc.principalRetained ? null : basisNet > 0 ? sc.capital / basisNet : Infinity;
   const varRatio = sc.gross > 0 ? ct.variable / sc.gross : 0;
   const breakevenGross = varRatio < 1 ? ct.fixed / (1 - varRatio) : null;
-  const yearHours = Math.max(entry.monthlyHours * 12, 1);
-  const troiMature = netPre / yearHours;
+  const yearHours = entry.monthlyHours * 12;
+  // 管理時間為零時 TROI 不適用（不除以零、不給極端值）
+  const troiMature = yearHours > 0 ? netPre / yearHours : null;
   const N = sc.years || 10;
-  const troiLife = (netPre * N) / (entry.setupHours + entry.monthlyHours * 12 * N);
+  const lifeHours = (entry.setupHours || 0) + yearHours * N;
+  const troiLife = lifeHours > 0 ? (netPre * N) / lifeHours : null;
   const drop = entry.stress?.drop ?? 0.3;
   const stressedNet = sc.gross * (1 - drop) - ct.fixed - ct.variable * (1 - drop);
-  const csi = netPre > 0 ? clamp(stressedNet / netPre, 0, 1) * 100 : 0;
+  // 基準淨現金流 ≤ 0 時，「壓力後保留比率」沒有意義：CSI 標示為不適用（null），CQI 穩定性以 0 分計
+  const csi = netPre > 0 ? clamp(stressedNet / netPre, 0, 1) * 100 : null;
   Object.assign(out, { ...ct, depr, yieldEcon, netPre, tax, nhi, netAfter, yieldPre, cse, payback, breakevenGross, troiMature, troiLife, stressedNet, csi, drop, years: N });
   out.stressSuite = stressSuite(entry, sc, ct, netPre);
   if (sc.nonCapital) { out.cqi = null; out.cqiReason = '非資本驅動型，收益率不具比較意義'; return out; }
   if (!sc.anchored) { out.cqi = null; out.cqiReason = '收益情境含關鍵假設、尚無市場數據錨定，不計分'; return out; }
   const parts = {
     safety: (6 - entry.principalRisk) * 20,
-    stability: csi,
+    stability: csi ?? 0,
     replicability: replOf(entry).score,
     passivity: entry.passivity * 20,
     efficiency: efficiencyScore(yieldEcon, entry.principalRisk, sc.dataYears ?? 5),
@@ -100,9 +108,14 @@ export function metrics(entry, opts = {}) {
   out.cqi = sum(Object.entries(CQI_WEIGHTS).map(([k, w]) => (parts[k] ?? 0) * w));
   out.grade = gradeOf(out.cqi);
   if (entry.principalRisk >= 4 && out.grade === 'A') { out.grade = 'B'; out.gradeCapped = true; }
-  // 正式排名門檻：收益錨定市場數據、可信度 A/B、屬收益型本質、非限時優惠
+  out.gradeLabel = GRADE_LABEL[out.grade];
+  // 正式排名資料資格檢查：收益錨定市場數據、DCI ≥ 55、近 24 個月內至少 1 筆 A/B 級來源數據、屬收益型本質、非限時優惠、基準淨現金流 > 0
   const why = [];
-  if (!['A', 'B'].includes(entry.credibility)) why.push('資料可信度未達 B');
+  if (out.dci) {
+    if (out.dci.score < DCI_RANK_MIN) why.push(`資料可信度 DCI ${Math.round(out.dci.score)} 未達 ${DCI_RANK_MIN}`);
+    if (!out.dci.recentAB) why.push('近 24 個月內沒有 A／B 級來源數據');
+  } else if (!['A', 'B'].includes(entry.credibility)) why.push('資料可信度未達 B');
+  if (!(netPre > 0)) why.push('基準淨現金流 ≤ 0');
   if (!RANKED_NATURES.includes(nature)) why.push(`收入本質為「${NATURE_LABEL[nature]}」，不屬收益型`);
   if (sc.timeLimited) why.push('限時優惠，期滿後收益不同');
   out.ranked = why.length === 0;
@@ -189,6 +202,34 @@ export function sensitivity(e) {
 }
 
 export const rciOf = (e) => ({ capital: e.rciCapital, system: e.rciSystem, score: ((e.rciCapital + e.rciSystem) / 2) * 20 });
+export const GRADE_LABEL = { A: '優質', B: '良好', C: '普通', D: '偏弱' };
+export const DCI_RANK_MIN = 55;
+const SRC_PTS = { A: 100, B: 70, C: 35 };
+const monthsBetween = (a, b) => (new Date(b) - new Date(a)) / (30.44 * 864e5);
+/** DCI 資料可信度（0～100）：來源權威性 30%、資料期間 20%、樣本數 15%、可重現性 20%、人工審核 15% */
+export function dciOf(entry, sources, asOf = '2026-12-09') {
+  const facts = (entry.facts || []).filter((f) => sources[f.src]);
+  const grades = facts.map((f) => sources[f.src].grade);
+  const authority = grades.length ? sum(grades.map((g) => SRC_PTS[g] ?? 0)) / grades.length : 0;
+  const yrs = entry.scenario?.dataYears;
+  const period = yrs == null ? (facts.length ? 40 : 0) : yrs >= 5 ? 100 : yrs >= 3 ? 75 : yrs >= 2 ? 55 : 35;
+  const sample = clamp(facts.length / 6, 0, 1) * 100;
+  const repro = !entry.scenario ? 0 : entry.scenario.anchored ? 100 : 40;
+  const review = entry.reviewed === true ? 100 : 0; // 只有 Simon 人工審核後才會為 true；本站不自行標示
+  const parts = { authority, period, sample, repro, review };
+  const score = authority * 0.3 + period * 0.2 + sample * 0.15 + repro * 0.2 + review * 0.15;
+  const recentAB = facts.some((f) => ['A', 'B'].includes(sources[f.src].grade) && f.date && monthsBetween(f.date, asOf) <= 24);
+  return { score, level: score >= 70 ? '高' : score >= 50 ? '中' : '低', parts, recentAB, n: facts.length };
+}
+export const DCI_LABELS = { authority: '來源權威性（30%）', period: '資料期間（20%）', sample: '樣本數（15%）', repro: '可重現性（20%）', review: '人工審核（15%）' };
+/** PI 被動程度（0～100）：研究員評等 40%、實際管理工時 40%、專業與創辦人依賴 20% */
+export function piOf(e) {
+  const h = e.monthlyHours ?? 0;
+  const hours = h <= 0.5 ? 100 : h <= 2 ? 85 : h <= 5 ? 70 : h <= 10 ? 55 : h <= 20 ? 35 : h <= 40 ? 20 : 10;
+  const rated = (e.passivity ?? 1) * 20;
+  const dep = clamp((6 - (e.skill ?? 3)) * 20, 0, 100);
+  return { score: rated * 0.4 + hours * 0.4 + dep * 0.2, parts: { rated, hours, dep } };
+}
 export const gradeOf = (s) => (s == null ? null : s >= 70 ? 'A' : s >= 55 ? 'B' : s >= 40 ? 'C' : 'D');
 
 export function rankKey(e, mt, priority) {
@@ -428,4 +469,64 @@ export function fmtCalc(r) {
     case 'x1': return v == null ? '無法損益平衡' : (Math.round(v * 10) / 10).toLocaleString('zh-TW');
     default: return fmtMoney(v);
   }
+}
+
+// ───────── V6：百萬本金比較、反向財務自由規劃、規模化模擬（網頁、圖表與測試共用） ─────────
+/** 每 100 萬元本金的年度淨現金流（稅後優先；稅制待查證時用稅前並標示）。非資本驅動或無情境者回傳 null */
+export function perMillion(e, m) {
+  const sc = e.scenario;
+  if (!sc || sc.nonCapital || !(sc.capital > 0) || m.netPre == null) return null;
+  const afterTax = m.netAfter != null;
+  const net = afterTax ? m.netAfter : m.netPre;
+  const econ = net - (m.depr || 0);
+  return { year: (net / sc.capital) * 1e6, month: (net / sc.capital) * 1e6 / 12, econYear: (econ / sc.capital) * 1e6, afterTax, minCapital: e.minCapital?.v ?? null, capital: sc.capital, retained: !!sc.principalRetained };
+}
+/** 依使用者本金換算（線性換算只在「最低資金門檻以上」才顯示；低於門檻回傳 below=true） */
+export function scaleToCapital(pm, capital) {
+  if (!pm) return null;
+  const below = pm.minCapital != null && capital < pm.minCapital;
+  return { below, year: (pm.year * capital) / 1e6, month: (pm.month * capital) / 1e6, econYear: (pm.econYear * capital) / 1e6 };
+}
+
+/** 反向財務自由規劃：目標月收入 → 所需資產（現金收益率法 vs 可持續提領率法）、累積路徑與中斷壓力 */
+export function goalPlan(p) {
+  const target = Math.max(0, p.target); // 今日幣值的每月目標
+  const years = Math.max(0, p.years | 0);
+  const infl = p.inflation / 100;
+  const targetFuture = target * Math.pow(1 + infl, years); // 達成當年的名目月需求
+  const byYield = p.cashYield > 0 ? (targetFuture * 12) / (p.cashYield / 100) : null; // 只靠配息／租金：本金不動
+  const byWithdraw = p.withdrawRate > 0 ? (targetFuture * 12) / (p.withdrawRate / 100) : null; // 允許賣出資產
+  const r = p.expReturn / 100;
+  const path = [];
+  let a = Math.max(0, p.assets);
+  for (let y = 0; y <= years; y++) { path.push([y, a]); a = a * (1 + r) + p.monthlySave * 12; }
+  const end = path[path.length - 1][1];
+  // 收入中斷：以達成時「現金收益率」產生的現金流為準，中斷 n 個月需要多少緩衝金
+  const buffer = targetFuture * Math.max(0, p.interruptMonths);
+  const need = byWithdraw ?? byYield ?? 0;
+  const gap = need - end;
+  // 每年要存多少才能在 years 年後達標（年金終值公式）
+  const fvFactor = r === 0 ? years : (Math.pow(1 + r, years) - 1) / r;
+  const fvAssets = Math.max(0, p.assets) * Math.pow(1 + r, years);
+  const monthlyNeeded = years > 0 && fvFactor > 0 ? Math.max(0, (need - fvAssets) / fvFactor / 12) : null;
+  return { targetFuture, byYield, byWithdraw, path, end, gap, buffer, monthlyNeeded, need };
+}
+export const GOAL_PRESETS = [30000, 50000, 100000, 200000, 500000, 1000000];
+
+/** 規模化模擬：1 → N 個單位；不假設線性複製（市場飽和、管理人力階梯、固定總部成本） */
+export function scaleSim(p, Ns = [1, 2, 3, 5, 8, 10, 15, 20]) {
+  return Ns.map((n) => {
+    const sat = p.saturation > 0 && n > p.saturation ? Math.pow(p.saturation / n, p.satDecay) : 1; // 超過市場容量後，每單位營收打折
+    const util = Math.min(1, (p.util / 100) * sat);
+    const rev = n * p.unitRevenue * util / (p.util / 100 || 1); // unitRevenue 是在基準使用率下的月營收
+    const staff = p.staffEvery > 0 ? Math.floor((n - 1) / p.staffEvery) : 0; // 每 k 個單位要多一位管理人員
+    const opCost = n * p.unitCost + staff * p.staffCost + (n > 1 ? p.overhead : 0);
+    const capital = n * p.unitCapital;
+    const debt = capital * (p.ltv / 100);
+    const interest = (debt * (p.loanRate / 100)) / 12;
+    const monthlyNet = rev - opCost - interest;
+    const hours = n * p.unitHours * (staff > 0 ? 0.6 : 1) + staff * 10; // 有人力後，每單位時數降低，但多了管理時數
+    const equity = capital - debt;
+    return { n, capital, equity, debt, rev, opCost, interest, monthlyNet, hours, staff, util, capEff: equity > 0 ? (monthlyNet * 12) / equity : null, perUnit: monthlyNet / n, breakevenUtil: rev > 0 ? (opCost + interest) / (rev / util) : null };
+  });
 }

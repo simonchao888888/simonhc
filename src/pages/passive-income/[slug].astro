@@ -3,8 +3,8 @@ import PiLayout from '../../layouts/PiLayout.astro';
 import PiImg from '../../components/PiImg.astro';
 import PiCalc from '../../components/PiCalc.astro';
 import PiNewsletter from '../../components/PiNewsletter.astro';
-import { entries, metricsById, srcById, BASE, levels, catById, natureLabel, taxonomy, entryImg, domainOf } from '../../lib/pi';
-import { fmtMoney, fmtPct, fmtYears, DEFAULT_MARGINAL, CQI_WEIGHTS, CQI_LABELS, replOf, scenarios, cumulative, utilCurve, sensitivity, costTotals, hurdleOf } from '../../lib/pi-calc.mjs';
+import { entries, metricsById, srcById, BASE, levels, catById, natureLabel, taxonomy, entryImg, domainOf, cqiText, dciText } from '../../lib/pi';
+import { fmtMoney, fmtPct, fmtYears, DEFAULT_MARGINAL, CQI_WEIGHTS, CQI_LABELS, replOf, scenarios, cumulative, utilCurve, sensitivity, costTotals, hurdleOf, DCI_LABELS, BENCHMARK } from '../../lib/pi-calc.mjs';
 import { flow, capitalBar, waterfall, riskMatrix } from '../../lib/pi-svg.mjs';
 import { donut, stacked, lines, radar, heatmap } from '../../lib/pi-charts.mjs';
 export function getStaticPaths() { return entries.map((e) => ({ params: { slug: e.id }, props: { e } })); }
@@ -72,8 +72,9 @@ const chartMeta = (unit: string) => `單位：${unit} ／ 資料期間：${perio
       <span class="eyebrow">{dom.name} · {cat.name}</span>
       <h1>{e.name}</h1>
       <p class="lead" style="margin-bottom:12px">{e.summary}</p>
-      <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center"><span class={`pill ${isInc ? 'gold' : 'fin'}`}>{natureLabel[e.nature]}</span><span class={`st st-${e.status}`}>{e.status}</span><span class="pill">資料可信度 {e.credibility}</span><span class="pill">{taxonomy.tw[e.tw20]}</span>{e.lic20 === '1' && <span class="pill warn">需登記／執照</span>}<span class="caption">更新 {e.verified}・研究整理：Simon 被動收入研究所（AI 協助）・待 Simon 審核</span></div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center"><span class={`pill ${isInc ? 'gold' : 'fin'}`}>{natureLabel[e.nature]}</span><span class={`st st-${e.status}`}>{e.status}</span><span class="pill">資料可信度 DCI {dciText(m)}</span><span class="pill">{taxonomy.tw[e.tw20]}</span>{e.lic20 === '1' && <span class="pill warn">需登記／執照</span>}<span class="caption">更新 {e.verified}・研究整理：Simon 被動收入研究所（AI 協助）・待 Simon 審核</span></div>
     </header>
+    <p class="draftbar" role="note"><b>研究初稿</b>：AI 協助整理、尚未經 Simon 人工審核，不是正式研究報告。數字皆附來源與日期，缺資料處標示「待查證」。</p>
     <div class="rlayout">
       <article class="rmain">
         <section class="summary1" id="summary"><h2>一分鐘研究摘要</h2><ul>{summary.map(([k, v]) => <li><b>{k}：</b>{v}</li>)}</ul></section>
@@ -82,12 +83,12 @@ const chartMeta = (unit: string) => `單位：${unit} ／ 資料期間：${perio
         <div class="corem">
           <div><small>最低資金門檻</small><b>{e.minCapital?.v != null ? fmtMoney(e.minCapital.v) : '待查證'}</b></div>
           <div><small>每月管理時間</small><b>{e.monthlyHours} 小時</b><span>建置約 {e.setupHours} 小時</span></div>
-          <div><small>被動程度</small><b>{levels.passivity[e.passivity]}</b><span>{e.passivity}/5</span></div>
+          <div><small>被動程度 PI</small><b>{Math.round(m.pi.score)}</b><span>{levels.passivity[e.passivity]}・每月 {e.monthlyHours} 小時</span></div>
           <div><small>淨收益（年）</small><b class={m.netAfter != null ? (m.netAfter >= 0 ? 'pos' : 'neg') : ''}>{m.netAfter != null ? fmtMoney(m.netAfter) : m.netPre != null ? fmtMoney(m.netPre) : '待查證'}</b><span>{m.netAfter != null ? '稅後' : m.netPre != null ? '稅前（稅制待查證）' : '缺少可信數據'}</span></div>
           <div><small>經濟淨收益率</small><b class={m.yieldEcon != null ? (m.yieldEcon >= 0.017 ? 'pos' : 'neg') : ''}>{m.yieldEcon != null ? fmtPct(m.yieldEcon) : '待查證'}</b><span>{m.depr > 0 ? '已扣本金回收' : '對照定存 1.70%'}</span></div>
           <div><small>可複製性</small><b>{Math.round(rp.score)}</b><span>資本 {rp.capital}／系統 {rp.system}（滿分 5）</span></div>
           <div><small>資產流動性</small><b>{levels.liquidity[e.liquidity]}</b><span>本金風險：{levels.principalRisk[e.principalRisk]}</span></div>
-          <div><small>現金流品質 CQI</small><b>{m.cqi != null ? `${m.cqi.toFixed(0)}・${m.grade}` : '不計分'}</b><span>{m.cqi != null ? (m.ranked ? '已達正式排名門檻' : '未排名：' + m.cqiReason) : m.cqiReason}</span></div>
+          <div><small>現金流品質 CQI</small><b>{cqiText(m)}</b><span>{m.cqi != null ? (m.ranked ? '已達正式排名門檻' : '未排名：' + m.cqiReason) : m.cqiReason}</span></div>
         </div>
         {(e.missing || []).length > 0 && <div class="missing"><b>缺少的關鍵資料：</b>{e.missing.join('、')}。取得可信來源前，本頁不估算收益、不給評分；可以用下方試算器輸入你自己的數字。</div>}
 
@@ -135,6 +136,12 @@ const chartMeta = (unit: string) => `單位：${unit} ／ 資料期間：${perio
           <div class="panel" style="align-self:stretch"><h3 style="margin-top:0">怎麼讀可複製性</h3><p class="caption">六項分數各 0～5：標準化程度、自動化程度、對個人時間依賴（越低越好）、新增收入邊際成本、市場擴張能力、新增資金及人力難度。標 * 者為規則推估、待查證。</p><p class="caption">可複製性高不代表收益高；只表示「再做一次」的結果比較可預期。</p></div>
         </div>
         <figure class="chart"><h3 class="ct">風險與被動程度分布</h3><p class="meta">全部 {entries.length} 份研究；大圓點為本頁</p><Fragment set:html={riskMatrix(entries, metricsById, e.id)} /><ul class="legend"><li><i style="background:#2370cd"></i>投資收益</li><li><i style="background:#0b9e7c"></i>租賃收入</li><li><i style="background:#e0692e"></i>營運利潤</li><li><i style="background:#6B7785"></i>提領／制度</li></ul></figure>
+
+        <h3 style="margin-top:var(--s5)">資料可信度 DCI：{dciText(m)}</h3>
+        <div class="pi-tw"><table class="t"><thead><tr><th scope="col">構面</th><th scope="col" class="n">分數</th><th scope="col">依據</th></tr></thead><tbody>
+          {m.dci && Object.entries(m.dci.parts).map(([k, v]: [string, any]) => <tr><td>{DCI_LABELS[k]}</td><td class="n">{Math.round(v)}</td><td>{k === 'authority' ? `${m.dci.n} 筆查證數據的來源等級平均（A＝100、B＝70、C＝35）` : k === 'period' ? (sc?.dataYears ? `收益資料涵蓋 ${sc.dataYears} 年` : '未提供多年度資料') : k === 'sample' ? `${m.dci.n} 筆查證數據（6 筆以上為滿分）` : k === 'repro' ? (sc ? (sc.anchored ? '收益情境錨定市場數據，可重現' : '收益情境含關鍵假設') : '沒有收益情境') : '尚未經 Simon 人工審核（審核後才會給分）'}</td></tr>)}
+        </tbody></table></div>
+        <p class="caption">CQI（現金流品質）、RCI（可複製性）、PI（被動程度）、DCI（資料可信度）是四個獨立維度，不互相加總；CQI 也不代表是否適合你。淨收益效率以{BENCHMARK.label} {(BENCHMARK.rate * 100).toFixed(2)}%（{BENCHMARK.date}）為比較基準，每級風險加 1.5 個百分點為本站假設，不是市場事實。</p>
 
         <h2 id="legal">台灣法規、稅務及執行條件</h2>
         <div class="pi-tw"><table class="t"><tbody>
@@ -185,9 +192,11 @@ const chartMeta = (unit: string) => `單位：${unit} ／ 資料期間：${perio
             <dt>經濟淨收益率</dt><dd>{m.yieldEcon != null ? fmtPct(m.yieldEcon) : '待查證'}</dd>
             <dt>淨收益（年）</dt><dd>{m.netAfter != null ? fmtMoney(m.netAfter) : m.netPre != null ? fmtMoney(m.netPre) : '待查證'}</dd>
             <dt>回本期</dt><dd>{sc ? (sc.principalRetained ? '本金仍在' : fmtYears(m.payback)) : '—'}</dd>
-            <dt>CQI</dt><dd>{m.cqi != null ? `${m.cqi.toFixed(0)}・${m.grade}` : '不計分'}</dd>
+            <dt>CQI 現金流品質</dt><dd>{cqiText(m)}</dd>
+            <dt>PI 被動程度</dt><dd>{Math.round(m.pi.score)}</dd>
             <dt>可複製性</dt><dd>{Math.round(rp.score)}</dd>
-            <dt>資料可信度</dt><dd>{e.credibility}</dd>
+            <dt>DCI 資料可信度</dt><dd>{dciText(m)}</dd>
+            <dt>審核狀態</dt><dd>研究初稿・未經 Simon 審核</dd>
             <dt>更新</dt><dd>{e.verified}</dd>
           </dl>
           <div style="display:grid;gap:8px;margin-top:16px">

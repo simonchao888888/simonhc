@@ -1,0 +1,71 @@
+---
+import PiShell from '../../components/PiShell.astro';
+import { BASE, marketAuto } from '../../lib/pi';
+import { GOAL_PRESETS, RISK_FREE } from '../../lib/pi-calc.mjs';
+const cpi = marketAuto.find((x) => x.id === 'tw_cpi');
+const F: [string, string, number, number, number, number, string][] = [
+  // [id, label, default, step, min, max, unit]
+  ['target', '目標每月被動收入（今日幣值）', 50000, 5000, 10000, 1000000, '元'],
+  ['years', '幾年後達成', 15, 1, 0, 40, '年'],
+  ['assets', '目前可投資資產', 3000000, 100000, 0, 100000000, '元'],
+  ['monthlySave', '每月可再投入', 30000, 1000, 0, 500000, '元'],
+  ['expReturn', '累積期年報酬率假設', 5, 0.5, 0, 12, '%'],
+  ['inflation', '通膨假設', 2, 0.1, 0, 6, '%'],
+  ['cashYield', '現金收益率（只領配息／租金，本金不動）', 4.5, 0.1, 0.5, 10, '%'],
+  ['withdrawRate', '可持續提領率（允許逐步賣出資產）', 4, 0.1, 2, 8, '%'],
+  ['interruptMonths', '收入中斷情境（月）', 6, 1, 0, 36, '個月'],
+];
+---
+<PiShell title="財務自由規劃器：月收入目標需要多少資產？" description="以目標月收入反推所需資產：3 萬、5 萬、10 萬、20 萬、50 萬、100 萬元。區分現金收益率與可持續提領率，含通膨、累積路徑、目標差距與收入中斷壓力測試。" active="goal" crumbs={[['財務自由規劃器']]}>
+  <header class="pagehead"><span class="eyebrow">Reverse FIRE planner</span><h1>想每月多 5 萬元被動收入，需要多少資產？</h1>
+    <p class="lead">從目標月收入倒推。兩種算法要分清楚：<b>現金收益率</b>只花配息與租金、本金不動；<b>可持續提領率</b>允許逐年賣出部分資產。後者需要的本金較少，但本金會變動。</p></header>
+  <div class="chips" role="group" aria-label="快速選擇目標">{GOAL_PRESETS.map((v) => <button type="button" class="chip" data-goal={v}>每月 {v >= 10000 ? `${v / 10000} 萬` : v}</button>)}</div>
+  <div class="goal">
+    <form class="panel gform" id="gf" onsubmit="return false">
+      {F.map(([id, label, def, step, min, max, unit]) => (
+        <label class="gi"><span>{label}</span><span class="row"><input type="range" name={id} min={min} max={max} step={step} value={def} aria-label={label} /><input type="number" name={id + '_n'} min={min} max={max} step={step} value={def} aria-label={`${label}（數字）`} /><small>{unit}</small></span></label>))}
+      <p class="caption">{cpi ? `參考：台灣 CPI 年增率 ${cpi.value}%（${cpi.period}，${cpi.origin}，自動更新）；` : ''}臺銀一年期定存 {(RISK_FREE * 100).toFixed(2)}%。報酬率與收益率為你的假設，不是本站預測。</p>
+    </form>
+    <div>
+      <div class="std4" id="gout"></div>
+      <figure class="chart"><h3 class="ct">資產累積路徑 vs. 需要的資產</h3><p class="meta">單位：元 ／ 名目金額 ／ 實線＝依假設累積、虛線＝提領法目標、點線＝收益率法目標</p><div id="gchart"></div>
+        <ul class="legend"><li><i style="background:#102C40"></i>預估資產</li><li><i style="background:#B99B60"></i>提領率法目標</li><li><i style="background:#0b9e7c"></i>收益率法目標</li></ul></figure>
+      <figure class="chart"><h3 class="ct">壓力測試：報酬率較差時</h3><p class="meta">單位：元 ／ 同樣存款，年報酬率 −2 個百分點、−4 個百分點的期末資產</p><div id="gstress"></div></figure>
+      <div class="formula"><b>公式（全部公開）</b><ul class="dots"><li>達成時月需求 ＝ 今日目標 ×（1 ＋ 通膨）^年數</li><li>收益率法所需資產 ＝ 月需求 × 12 ÷ 現金收益率</li><li>提領率法所需資產 ＝ 月需求 × 12 ÷ 可持續提領率</li><li>累積：資產 ×（1 ＋ 報酬率）＋ 每月投入 × 12，逐年計算</li><li>每月還需投入 ＝（所需資產 − 現有資產終值）÷ 年金終值係數 ÷ 12</li><li>中斷緩衝金 ＝ 月需求 × 中斷月數</li></ul></div>
+    </div>
+  </div>
+  <div class="callout" style="margin-top:var(--s4)">4% 提領率來自美國歷史資料的研究，不保證適用台灣與未來市場；高股息 ETF 的配息也可能包含資本利得與收益平準金，不等於「本金不動」。更完整的退休現金流請看 <a href={BASE + 'retirement/'}>退休與資產提領中心</a>，原有的 <a href={BASE + 'fire/'}>FIRE 計算機</a> 仍保留。</div>
+  <script>
+    import { goalPlan, fmtMoney } from '../../lib/pi-calc.mjs';
+    import { lines, hbars } from '../../lib/pi-charts.mjs';
+    const f = document.getElementById('gf') as HTMLFormElement;
+    const ids = ['target', 'years', 'assets', 'monthlySave', 'expReturn', 'inflation', 'cashYield', 'withdrawRate', 'interruptMonths'];
+    const q = new URLSearchParams(location.search);
+    const set = (id: string, v: string) => { (f.elements.namedItem(id) as HTMLInputElement).value = v; (f.elements.namedItem(id + '_n') as HTMLInputElement).value = v; };
+    ids.forEach((id) => { if (q.get(id)) set(id, q.get(id)!); });
+    const get = () => Object.fromEntries(ids.map((id) => [id, +(f.elements.namedItem(id) as HTMLInputElement).value]));
+    const box = (k: string, v: string, s = '') => `<div><small>${k}</small><b>${v}</b><span>${s}</span></div>`;
+    let tracked = false;
+    function draw() {
+      const p: any = get(), g = goalPlan(p);
+      document.getElementById('gout')!.innerHTML =
+        box('達成時月需求（名目）', fmtMoney(g.targetFuture), `今日 ${fmtMoney(p.target)}，通膨 ${p.inflation}%`) +
+        box('收益率法所需資產', g.byYield ? fmtMoney(g.byYield) : '—', `本金不動，現金收益率 ${p.cashYield}%`) +
+        box('提領率法所需資產', g.byWithdraw ? fmtMoney(g.byWithdraw) : '—', `允許賣出，提領率 ${p.withdrawRate}%`) +
+        box(g.gap > 0 ? '目標差距' : '預估已達標', fmtMoney(Math.abs(g.gap)), `${p.years} 年後預估資產 ${fmtMoney(g.end)}`) +
+        box('每月還需投入', g.monthlyNeeded != null ? fmtMoney(g.monthlyNeeded) : '—', '以提領率法目標計') +
+        box('收入中斷緩衝金', fmtMoney(g.buffer), `${p.interruptMonths} 個月生活費，建議放在高流動性資產`);
+      const ref = [{ name: '預估資產', color: '#102C40', points: g.path },
+        ...(g.byWithdraw ? [{ name: '提領率法目標', color: '#B99B60', dash: true, points: g.path.map(([x]: number[]) => [x, g.byWithdraw]) }] : []),
+        ...(g.byYield ? [{ name: '收益率法目標', color: '#0b9e7c', dash: true, points: g.path.map(([x]: number[]) => [x, g.byYield]) }] : [])];
+      document.getElementById('gchart')!.innerHTML = p.years > 0 ? lines(ref, { label: '資產累積路徑', xFmt: (x: number) => `第 ${x} 年` }) : '<p class="muted">年數為 0：直接比較現有資產與目標。</p>';
+      const st = [0, -2, -4].map((d) => { const gg = goalPlan({ ...p, expReturn: Math.max(0, p.expReturn + d) }); return { label: d === 0 ? `基準 ${p.expReturn}%` : `${d} 個百分點（${Math.max(0, p.expReturn + d)}%）`, value: gg.end, color: gg.end >= g.need ? '#26745E' : '#B54848', note: gg.end >= g.need ? '達標' : `差 ${fmtMoney(g.need - gg.end)}` }; });
+      document.getElementById('gstress')!.innerHTML = hbars(st, { label: '報酬率壓力測試', fmt: (v: number) => fmtMoney(v), refs: [{ value: g.need, label: '目標' }] });
+      history.replaceState(null, '', '?' + ids.map((id) => `${id}=${p[id]}`).join('&'));
+      if (!tracked) { tracked = true; } else (window as any).piTrack?.('pi_goal');
+    }
+    f.addEventListener('input', (ev) => { const t = ev.target as HTMLInputElement; const base = t.name.replace(/_n$/, ''); set(base, t.value); draw(); });
+    document.querySelectorAll<HTMLButtonElement>('[data-goal]').forEach((b) => b.addEventListener('click', () => { set('target', b.dataset.goal!); draw(); }));
+    draw();
+  </script>
+</PiShell>
