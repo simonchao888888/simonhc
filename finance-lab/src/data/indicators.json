@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-09T10:10:09+08:00",
+ "updated_at": "2026-12-09T10:27:12+08:00",
  "items": [
   {
    "id": "fed_target",
@@ -10,6 +10,7 @@
    "origin": "Federal Reserve（FOMC）",
    "page": "https://fred.stlouisfed.org/series/DFEDTARU",
    "explain": "聯準會以『區間』設定聯邦資金利率目標（例如 3.50%–3.75%），本站一律以上下限呈現，不改寫成單一利率。它影響美元資金成本、全球利率與匯率，也間接影響台灣的資金環境。",
+   "release": "FOMC 會後公布（每年 8 次，台灣時間清晨）",
    "value": [
     3.75,
     4.0
@@ -123,7 +124,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-09T10:09:47+08:00",
+   "fetched_at": "2026-12-09T10:26:50+08:00",
    "revisions": [],
    "stale": false
   },
@@ -136,6 +137,7 @@
    "origin": "中央銀行",
    "page": "https://www.cbc.gov.tw/tw/lp-370-1.html",
    "explain": "央行對銀行融通的政策利率之一，通常在每季理監事會調整。調升時銀行資金成本上升，機動利率房貸的指標利率往往隨之調整。",
+   "release": "央行每季理監事會後公布（3、6、9、12 月）",
    "value": 2.0,
    "period": "2024-03-22",
    "extra": {
@@ -209,7 +211,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-09T10:09:48+08:00",
+   "fetched_at": "2026-12-09T10:26:52+08:00",
    "revisions": [],
    "stale": false
   },
@@ -222,6 +224,7 @@
    "origin": "U.S. BLS（經 FRED）",
    "page": "https://fred.stlouisfed.org/series/CPIAUCSL",
    "explain": "消費者物價指數相較去年同月的漲幅。注意：聯準會的 2% 通膨目標是用 PCE 物價指數衡量，不是 CPI；CPI 公布較早、走勢與 PCE 相近，市場常拿來預估 PCE，兩者數字通常不同。",
+   "release": "BLS 每月中旬公布上月資料",
    "value": 3.72,
    "period": "2026-09-01",
    "history": [
@@ -371,7 +374,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-09T10:09:49+08:00",
+   "fetched_at": "2026-12-09T10:26:52+08:00",
    "revisions": [],
    "stale": false
   },
@@ -384,6 +387,7 @@
    "origin": "U.S. BEA（經 FRED）",
    "page": "https://fred.stlouisfed.org/series/PCEPI",
    "explain": "個人消費支出（PCE）物價指數年增率。聯準會的長期通膨目標是「PCE 物價年增 2%」（2012 年起正式寫入長期目標聲明）；決策時也常參考剔除食品與能源的核心 PCE。",
+   "release": "BEA 每月下旬公布上月資料",
    "value": 3.84,
    "period": "2026-10-01",
    "history": [
@@ -533,7 +537,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-09T10:09:50+08:00",
+   "fetched_at": "2026-12-09T10:26:52+08:00",
    "revisions": [],
    "stale": false
   },
@@ -546,6 +550,7 @@
    "origin": "U.S. BLS（經 FRED）",
    "page": "https://fred.stlouisfed.org/series/UNRATE",
    "explain": "勞動市場冷熱的核心指標；失業率上升通常增加降息討論。",
+   "release": "BLS 每月第一個週五公布",
    "value": 4.0,
    "period": "2026-11-01",
    "history": [
@@ -695,7 +700,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-09T10:09:51+08:00",
+   "fetched_at": "2026-12-09T10:26:53+08:00",
    "revisions": [],
    "stale": false
   },
@@ -708,6 +713,7 @@
    "origin": "U.S. BLS（經 FRED）",
    "page": "https://fred.stlouisfed.org/series/PAYEMS",
    "explain": "非農業部門就業人數較上月的增減（千人）。數字會在後續月份修訂，本站保留修訂版本。",
+   "release": "BLS 每月第一個週五公布",
    "value": -6.0,
    "period": "2026-11-01",
    "history": [
@@ -857,7 +863,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-09T10:09:51+08:00",
+   "fetched_at": "2026-12-09T10:26:53+08:00",
    "revisions": [],
    "stale": false
   },
@@ -870,6 +876,7 @@
    "origin": "U.S. Treasury（經 FRED）",
    "page": "https://fred.stlouisfed.org/series/DGS10",
    "explain": "全球長期資金成本的參考指標，也影響美元資產與債券價格。",
+   "release": "每個美國交易日收盤後更新",
    "value": 5.01,
    "period": "2026-12-07",
    "history": [
@@ -1019,7 +1026,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-09T10:09:51+08:00",
+   "fetched_at": "2026-12-09T10:26:53+08:00",
    "revisions": [],
    "stale": false
   },
@@ -1032,6 +1039,7 @@
    "origin": "行政院主計總處",
    "page": "https://data.gov.tw/dataset/6019",
    "explain": "台灣消費者物價較去年同月的漲幅；央行以此評估利率政策。",
+   "release": "主計總處每月 5 日前後公布上月資料",
    "value": 2.53,
    "period": "2026-11",
    "history": [
@@ -1181,7 +1189,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-09T10:09:58+08:00",
+   "fetched_at": "2026-12-09T10:27:00+08:00",
    "revisions": [],
    "stale": false
   },
@@ -1194,6 +1202,7 @@
    "origin": "行政院主計總處",
    "page": "https://www.stat.gov.tw/",
    "explain": "實質 GDP 較去年同季的成長率。",
+   "release": "主計總處每季公布",
    "status": "pending",
    "note": "機器可讀的官方端點尚未完成驗證，暫不顯示數值（見 BLOCKERS.md）。"
   },
@@ -1206,6 +1215,7 @@
    "origin": "中央銀行",
    "page": "https://www.cbc.gov.tw/tw/lp-302-1.html",
    "explain": "台銀、合庫銀、土銀、華銀、一銀當月新承做購屋貸款的加權平均利率，約於次月下旬公布。它是平均值，不等於任何個人可取得的利率。",
+   "release": "央行每月下旬公布上月資料",
    "value": 2.312,
    "period": "2026-10",
    "source_url": "https://www.cbc.gov.tw/tw/cp-302-194209-e9729-1.html",
@@ -1356,7 +1366,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-09T10:10:01+08:00",
+   "fetched_at": "2026-12-09T10:27:03+08:00",
    "revisions": [],
    "stale": false
   },
@@ -1369,6 +1379,7 @@
    "origin": "中央銀行",
    "page": "https://data.gov.tw/dataset/6549",
    "explain": "全體金融機構購置住宅貸款的期底餘額（原始單位百萬元，本站換算為億元）。",
+   "release": "央行每月下旬公布上月底資料",
    "value": 120947.0,
    "period": "2026-10",
    "history": [
@@ -1518,7 +1529,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-09T10:10:02+08:00",
+   "fetched_at": "2026-12-09T10:27:05+08:00",
    "revisions": [],
    "stale": false
   },
@@ -1528,31 +1539,33 @@
    "unit": "新台幣／美元",
    "kind": "level",
    "freq": "daily",
-   "origin": "Federal Reserve H.10（經 FRED）",
-   "page": "https://fred.stlouisfed.org/series/DEXTAUS",
-   "explain": "1 美元可兌換的新台幣。此序列為紐約中午買入匯率，與台北外匯市場收盤價略有差異；台北收盤價以中央銀行公布為準。",
-   "value": 33.02,
-   "period": "2026-12-04",
+   "origin": "中央銀行（台北外匯市場銀行間收盤）",
+   "page": "https://www.cbc.gov.tw/tw/lp-2151-1.html",
+   "explain": "1 美元在台北外匯市場銀行間交易的收盤價（新台幣）。數字變大代表新台幣貶值。若央行資料暫時取不到，改用 Fed H.10 紐約中午匯率並在頁面註明。",
+   "release": "每個台北外匯市場營業日收盤後更新",
+   "source_url": "https://data.gov.tw/dataset/7232",
+   "value": 32.979,
+   "period": "2026-12-08",
    "history": [
     {
      "date": "2024-01-31",
-     "v": 31.29
+     "v": 31.301
     },
     {
      "date": "2024-02-29",
-     "v": 31.62
+     "v": 31.577
     },
     {
      "date": "2024-03-29",
-     "v": 31.93
+     "v": 31.99
     },
     {
      "date": "2024-04-30",
-     "v": 32.58
+     "v": 32.542
     },
     {
      "date": "2024-05-31",
-     "v": 32.48
+     "v": 32.42
     },
     {
      "date": "2024-06-28",
@@ -1560,127 +1573,127 @@
     },
     {
      "date": "2024-07-31",
-     "v": 32.69
+     "v": 32.836
     },
     {
      "date": "2024-08-30",
-     "v": 31.95
+     "v": 31.94
     },
     {
      "date": "2024-09-30",
-     "v": 31.65
+     "v": 31.651
     },
     {
-     "date": "2024-10-31",
-     "v": 32.01
+     "date": "2024-10-30",
+     "v": 32.031
     },
     {
      "date": "2024-11-29",
-     "v": 32.5
+     "v": 32.457
     },
     {
      "date": "2024-12-31",
-     "v": 32.79
+     "v": 32.781
     },
     {
-     "date": "2025-01-31",
-     "v": 32.85
+     "date": "2025-01-24",
+     "v": 32.682
     },
     {
-     "date": "2025-02-28",
-     "v": 32.89
+     "date": "2025-02-27",
+     "v": 32.82
     },
     {
      "date": "2025-03-31",
-     "v": 33.19
+     "v": 33.182
     },
     {
      "date": "2025-04-30",
-     "v": 31.96
+     "v": 32.017
     },
     {
-     "date": "2025-05-30",
-     "v": 29.87
+     "date": "2025-05-29",
+     "v": 29.929
     },
     {
      "date": "2025-06-30",
-     "v": 29.18
+     "v": 29.902
     },
     {
      "date": "2025-07-31",
-     "v": 29.91
+     "v": 29.916
     },
     {
      "date": "2025-08-29",
-     "v": 30.59
+     "v": 30.605
     },
     {
      "date": "2025-09-30",
-     "v": 30.46
+     "v": 30.469
     },
     {
      "date": "2025-10-31",
-     "v": 30.75
+     "v": 30.749
     },
     {
      "date": "2025-11-28",
-     "v": 31.37
+     "v": 31.408
     },
     {
      "date": "2025-12-31",
-     "v": 31.37
+     "v": 31.438
     },
     {
      "date": "2026-01-30",
-     "v": 31.51
+     "v": 31.468
     },
     {
-     "date": "2026-02-27",
-     "v": 31.35
+     "date": "2026-02-26",
+     "v": 31.251
     },
     {
      "date": "2026-03-31",
-     "v": 32.05
+     "v": 31.98
     },
     {
      "date": "2026-04-30",
-     "v": 31.61
+     "v": 31.648
     },
     {
      "date": "2026-05-29",
-     "v": 31.37
+     "v": 31.384
     },
     {
      "date": "2026-06-30",
-     "v": 31.85
+     "v": 31.837
     },
     {
      "date": "2026-07-31",
-     "v": 32.27
+     "v": 32.292
     },
     {
      "date": "2026-08-31",
-     "v": 31.67
+     "v": 31.666
     },
     {
      "date": "2026-09-30",
-     "v": 31.85
+     "v": 31.852
     },
     {
      "date": "2026-10-30",
-     "v": 32.59
+     "v": 32.478
     },
     {
      "date": "2026-11-30",
-     "v": 32.92
+     "v": 32.946
     },
     {
-     "date": "2026-12-04",
-     "v": 33.02
+     "date": "2026-12-08",
+     "v": 32.979
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-09T10:10:03+08:00",
+   "fetched_at": "2026-12-09T10:27:06+08:00",
    "revisions": [],
    "stale": false
   },
@@ -1694,6 +1707,7 @@
    "page": "https://fred.stlouisfed.org/series/DGS3MO",
    "explain": "短天期公債殖利率，貼近聯邦資金利率，反映市場對近期政策利率的預期。",
    "group": "curve",
+   "release": "每個美國交易日收盤後更新",
    "value": 4.37,
    "period": "2026-12-07",
    "history": [
@@ -1843,7 +1857,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-09T10:10:03+08:00",
+   "fetched_at": "2026-12-09T10:27:07+08:00",
    "revisions": [],
    "stale": false
   },
@@ -1857,6 +1871,7 @@
    "page": "https://fred.stlouisfed.org/series/DGS2",
    "explain": "對聯準會未來一兩年利率路徑最敏感的天期。",
    "group": "curve",
+   "release": "每個美國交易日收盤後更新",
    "value": 4.79,
    "period": "2026-12-07",
    "history": [
@@ -2006,7 +2021,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-09T10:10:03+08:00",
+   "fetched_at": "2026-12-09T10:27:07+08:00",
    "revisions": [],
    "stale": false
   },
@@ -2020,6 +2035,7 @@
    "page": "https://fred.stlouisfed.org/series/DGS30",
    "explain": "超長天期資金成本，受通膨預期與財政供給影響。",
    "group": "curve",
+   "release": "每個美國交易日收盤後更新",
    "value": 5.37,
    "period": "2026-12-07",
    "history": [
@@ -2169,7 +2185,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-09T10:10:04+08:00",
+   "fetched_at": "2026-12-09T10:27:07+08:00",
    "revisions": [],
    "stale": false
   },
@@ -2183,6 +2199,7 @@
    "page": "https://fred.stlouisfed.org/series/T10Y2Y",
    "explain": "10 年期減 2 年期殖利率。為負值稱為『殖利率曲線倒掛』，歷史上常出現在景氣放緩之前，但不是精準的衰退時鐘。",
    "group": "curve",
+   "release": "每個美國交易日收盤後更新",
    "value": 0.18,
    "period": "2026-12-08",
    "history": [
@@ -2332,7 +2349,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-09T10:10:04+08:00",
+   "fetched_at": "2026-12-09T10:27:08+08:00",
    "revisions": [],
    "stale": false
   },
@@ -2346,6 +2363,7 @@
    "page": "https://data.gov.tw/dataset/10808",
    "explain": "銀行之間隔夜借錢的加權平均利率，是台灣短期資金鬆緊最直接的溫度計，通常貼近央行政策利率走勢。",
    "group": "tw",
+   "release": "央行每月下旬公布上月月均",
    "value": 0.811,
    "period": "2026-10",
    "source_url": "https://www.cbc.gov.tw/public/data/OpenData/經研處/EG37M01.csv",
@@ -2496,7 +2514,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-09T10:10:06+08:00",
+   "fetched_at": "2026-12-09T10:27:09+08:00",
    "revisions": [],
    "stale": false
   },
@@ -2510,6 +2528,7 @@
    "page": "https://www.cbc.gov.tw/tw/lp-302-1.html",
    "explain": "M2（現金＋各類存款等）日平均餘額較去年同月的成長率，反映市場資金的寬鬆程度。央行每月約 23 日公布。",
    "group": "tw",
+   "release": "央行每月 23 日前後公布上月資料",
    "value": 7.11,
    "period": "2026-10",
    "source_url": "https://www.cbc.gov.tw/public/data/OpenData/經研處/EF01M01.csv",
@@ -2660,7 +2679,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-09T10:10:07+08:00",
+   "fetched_at": "2026-12-09T10:27:10+08:00",
    "revisions": [],
    "stale": false
   },
@@ -2674,6 +2693,7 @@
    "page": "https://www.banking.gov.tw/",
    "explain": "逾期放款占放款總額的比率，衡量銀行資產品質。比率愈低代表借款人整體還款狀況愈好；它是全體平均，不代表個別銀行。",
    "group": "tw",
+   "release": "金管會／央行每月公布，約落後 1–2 個月",
    "value": 0.15,
    "period": "2026-09",
    "source_url": "https://www.cbc.gov.tw/public/data/OpenData/經研處/EF07M01.csv",
@@ -2824,7 +2844,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-09T10:10:08+08:00",
+   "fetched_at": "2026-12-09T10:27:11+08:00",
    "revisions": [],
    "stale": false
   },
@@ -2838,6 +2858,7 @@
    "page": "https://www.cbc.gov.tw/tw/lp-523-1.html",
    "explain": "台灣長期無風險利率的參考，影響壽險、債券基金與長天期放款定價。",
    "group": "tw",
+   "release": "央行每月公布上月資料",
    "value": 2.001,
    "period": "2026-10",
    "source_url": "https://www.cbc.gov.tw/public/data/OpenData/經研處/EG43M01.csv",
@@ -2988,7 +3009,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-09T10:10:09+08:00",
+   "fetched_at": "2026-12-09T10:27:12+08:00",
    "revisions": [],
    "stale": false
   }
