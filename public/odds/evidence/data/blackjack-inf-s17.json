@@ -1,0 +1,243 @@
+{
+ "researchId": "blackjack-inf-s17",
+ "siteVersion": "V3.1",
+ "buildTime": "2026-12-09T16:32:56.388Z",
+ "sourceCommit": "bef917acda93c74865ddad21a238eed8f2210f39",
+ "game": "21 點",
+ "bet": "最佳策略（莊家軟 17 停牌）",
+ "ruleVersion": "S17・無限副牌・天生 21 點 3:2・莊家偷看底牌・任意兩張可加倍・分牌一次（不可再分）・分牌後可加倍・分 A 只補一張・不可投降",
+ "rules": [
+  "目標是點數比莊家接近 21 且不爆牌。",
+  "天生 21 點（首兩張 A＋10 點牌）本模型付 3:2；部分桌付 6:5，數學結果完全不同。",
+  "莊家在軟 17 的處理分為 S17（停）與 H17（補牌）；本站兩版都計算。",
+  "本模型：莊家明牌為 A 或 10 時先偷看底牌，莊家天生 21 點時只輸初始下注。",
+  "本模型：任意兩張可加倍、可分牌一次（不可再分）、分牌後可加倍、分 A 每手只補一張、不可投降、不買保險。"
+ ],
+ "officialRule": "本站研究模型（非特定場館官方規則）；規則條件逐條列於上方",
+ "settlementUnit": "每局初始下注 1 單位（加倍、分牌的追加投入計入淨損益）",
+ "denominator": "每局初始下注 1 單位；無限副牌下每張牌點數 A–9 機率各 1/13、10 點牌 4/13",
+ "method": "精確計算（非模擬）：src/engine/blackjack.ts 以「狀態機率表」推進莊家分布、由高點數往低點數求最佳行動；python/blackjack_inf.py 以遞迴方式獨立實作。兩者輸出的期望值分數與 10 種淨損益的機率逐位相同。S17 版本另與公開文獻的無限副牌表格三列數值一致：只停／要牌 −2.421%、加倍 −1.087%、分牌一次 −0.570%。",
+ "methodKind": "精確求解",
+ "formulas": [
+  {
+   "title": "通用定義",
+   "tex": "EV = Σ P(結果) × 淨損益；HE = −EV ÷ 初始下注；RTP = 1 − HE（以初始投入為分母）"
+  },
+  {
+   "title": "天生 21 點（無限副牌）",
+   "tex": "P = 2 · (1/13) · (4/13) = 8/169"
+  },
+  {
+   "title": "莊家最終點數",
+   "tex": "f(總點, 軟/硬) 遞迴至 ≥17（H17 版本軟 17 續補）或爆牌；明牌 A/10 時以「非天生 21 點」為條件"
+  },
+  {
+   "title": "最佳行動",
+   "tex": "V(手牌) = max{ 停牌, 要牌, 加倍, 分牌 }，每一項都是對莊家條件分布的精確期望值"
+  },
+  {
+   "title": "整局期望值",
+   "tex": "EV = Σ_明牌 P(明牌) · [ P(莊天生21)·(−1 + P(玩家天生21)) + P(非天生21)·E[最佳策略] ]"
+  }
+ ],
+ "inputs": [
+  {
+   "outcome": "淨 -4",
+   "netPerInitialUnit": "-4",
+   "probabilityExact": "1771725582931379/8650415919381337933"
+  },
+  {
+   "outcome": "淨 -3",
+   "netPerInitialUnit": "-3",
+   "probabilityExact": "963307151308303309856638/542800770374370512771595361"
+  },
+  {
+   "outcome": "淨 -2",
+   "netPerInitialUnit": "-2",
+   "probabilityExact": "243854929569704390590803009778605110/5756130429098929077956071497934208653"
+  },
+  {
+   "outcome": "淨 -1",
+   "netPerInitialUnit": "-1",
+   "probabilityExact": "2500072478141451768136557509044783151/5756130429098929077956071497934208653"
+  },
+  {
+   "outcome": "淨 0",
+   "netPerInitialUnit": "0",
+   "probabilityExact": "509166822696954828760189869952738449/5756130429098929077956071497934208653"
+  },
+  {
+   "outcome": "淨 +1",
+   "netPerInitialUnit": "1",
+   "probabilityExact": "1880632068351243169374413372099520864/5756130429098929077956071497934208653"
+  },
+  {
+   "outcome": "天生 21 點（淨 +1.5）",
+   "netPerInitialUnit": "3/2",
+   "probabilityExact": "1288/28561"
+  },
+  {
+   "outcome": "淨 +2",
+   "netPerInitialUnit": "2",
+   "probabilityExact": "336284190807774555157550039957038067/5756130429098929077956071497934208653"
+  },
+  {
+   "outcome": "淨 +3",
+   "netPerInitialUnit": "3",
+   "probabilityExact": "93125681611215663964420/41753905413413116367045797"
+  },
+  {
+   "outcome": "淨 +4",
+   "netPerInitialUnit": "4",
+   "probabilityExact": "3466010497795295/8650415919381337933"
+  }
+ ],
+ "results": {
+  "evExact": "-40248916821673328324125295/7056410014866816666030739693",
+  "houseEdgeExact": "40248916821673328324125295/7056410014866816666030739693",
+  "ev": -0.005703880122735893,
+  "houseEdge": 0.005703880122735893,
+  "rtp": 0.9942961198772641,
+  "pWin": 0.43286751467322293,
+  "pLoss": 0.4786760424145444,
+  "pPush": 0.08845644291223269,
+  "sd": 1.1451476804769312
+ },
+ "crossCheck": {
+  "method": "TypeScript × Python（Fraction）",
+  "status": "一致",
+  "detail": "期望值分數與 10 種淨損益的機率逐位相同。"
+ },
+ "publishedComparisons": [
+  {
+   "sourceId": "bodhi-bj",
+   "locator": "6.3.1 表格「Hit/Stand/Double/Split (1 split only)」",
+   "metric": "莊家優勢",
+   "claimedPct": 0.57,
+   "digits": 3,
+   "source": "https://bodhi-root.github.io/gambling-stats-bookdown/blackjack.html",
+   "ours": 0.57,
+   "match": true
+  }
+ ],
+ "sources": [
+  {
+   "id": "bodhi-bj",
+   "title": "Gambling Stats — Chapter 6 Blackjack",
+   "publisher": "bodhi-root（GitHub Pages 公開筆記）",
+   "url": "https://bodhi-root.github.io/gambling-stats-bookdown/blackjack.html",
+   "type": "第三方研究",
+   "accessed": "2026-12-10",
+   "support": {
+    "checked": "2026-12-10",
+    "verdict": "部分支持",
+    "locator": "6.3.1 Expected Returns 表格",
+    "claim": "無限副牌：−2.421%、−1.087%、−0.570%（分牌一次）三列與本站 S17 模型一致；原文未寫明 S17／DAS 等條件",
+    "method": "以網頁讀取工具取得原文後逐項比對"
+   }
+  },
+  {
+   "id": "uci-thorp",
+   "title": "Finding the Edge: The Work and Insights of Edward O. Thorp",
+   "publisher": "UC Irvine Libraries",
+   "url": "https://exhibits.lib.uci.edu/thorp/winning",
+   "type": "學術/圖書館",
+   "accessed": "2026-12-09",
+   "support": null
+  }
+ ],
+ "programs": [
+  "src/engine/blackjack.ts",
+  "python/blackjack_inf.py"
+ ],
+ "tests": {
+  "runAt": "2026-12-09T16:32:56.044Z",
+  "passed": 8,
+  "total": 8,
+  "results": [
+   {
+    "name": "TypeScript 型別檢查",
+    "command": "npx tsc --noEmit",
+    "passed": true,
+    "detail": "0 個型別錯誤",
+    "durationMs": 7644
+   },
+   {
+    "name": "TypeScript 數學引擎單元測試（Vitest）",
+    "command": "npx vitest run",
+    "passed": true,
+    "detail": "45/45 項通過",
+    "durationMs": 3709
+   },
+   {
+    "name": "Python 數學測試（pytest）",
+    "command": "python3 -m pytest -q python/",
+    "passed": true,
+    "detail": "11 項通過",
+    "durationMs": 7704
+   },
+   {
+    "name": "Python Fraction 交叉核算（31 項）重新計算並比對",
+    "command": "python3 python/oi_math.py",
+    "passed": true,
+    "detail": "31 項，與網站使用的 python-crosscheck.json 完全相同",
+    "durationMs": 774
+   },
+   {
+    "name": "21 點無限副牌模型（Python）重新計算並比對",
+    "command": "python3 python/blackjack_inf.py",
+    "passed": true,
+    "detail": "S17 莊家優勢 0.570388%、H17 0.789211%，與已發布資料相同",
+    "durationMs": 2956
+   },
+   {
+    "name": "三張撲克 Ante/Play C 求解器重新編譯、執行並比對",
+    "command": "cc -O2 python/tcp_solver.c && ./tcp_solver",
+    "passed": true,
+    "detail": "表 A 期望值分子 -13733780 ÷ 407170400，與已發布資料相同",
+    "durationMs": 2068
+   },
+   {
+    "name": "三張撲克 Ante/Play Python（numpy）獨立重算並比對 C 結果",
+    "command": "python3 python/tcp_check.py",
+    "passed": true,
+    "detail": "C 與 Python 結果完全一致",
+    "durationMs": 1059
+   },
+   {
+    "name": "電子撲克 C 求解器重新編譯、執行並比對",
+    "command": "cc -O2 python/vp_solver.c && ./vp_solver",
+    "passed": true,
+    "detail": "9/6 返還率 0.995439044、8/5 0.972984338，與已發布資料相同",
+    "durationMs": 7047
+   }
+  ]
+ },
+ "grade": "A",
+ "status": "條件式成立",
+ "audited": "2026-12-10",
+ "limitations": [
+  "無限副牌模型：牌靴中已發出的牌不影響後續機率；6–8 副牌的真實數值會略有不同，仍未確認。",
+  "最佳策略以「總點數＋是否軟牌」為依據（無限副牌下即為最佳）；未研究算牌或牌靴深度變化，本站也不提供任何現場下注指令。",
+  "未包含投降、再分牌、6:5 派彩、歐式不偷看底牌（ENHC）等規則。",
+  "無限副牌模型：每張牌的機率不受已發出的牌影響，與 6–8 副牌的真實牌靴有小幅差異；6–8 副牌的精確值仍未確認。"
+ ],
+ "corrections": [
+  {
+   "date": "2026-12-09",
+   "text": "移除舊版通用「21 點勝率」欄位，改為仍未確認。"
+  },
+  {
+   "date": "2026-12-10",
+   "text": "V3.1：完成無限副牌最佳策略模型（S17／H17），雙語言實作逐位一致。"
+  },
+  {
+   "date": "2026-12-10",
+   "text": "V3.1｜21 點：仍未確認 → 無限副牌最佳策略：S17 莊家優勢 0.5704%、H17 0.7892%（A 級，條件式成立）（完成 TypeScript／Python 雙實作精確模型，S17 版本與公開文獻表格三列一致；6／8 副牌仍未確認。）"
+  },
+  {
+   "date": "2026-12-09",
+   "text": "V2.0｜21 點：通用勝率欄位 → 仍未確認（依決策與規則而定，完成策略模型前不發布。）"
+  }
+ ]
+}

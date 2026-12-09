@@ -1,0 +1,161 @@
+{
+ "researchId": "roulette-eu-straight",
+ "siteVersion": "V3.1",
+ "buildTime": "2026-12-09T16:32:56.388Z",
+ "sourceCommit": "bef917acda93c74865ddad21a238eed8f2210f39",
+ "game": "輪盤",
+ "bet": "單號（35:1）",
+ "ruleVersion": "歐式單零",
+ "rules": [
+  "號碼 1–36 加上 0（單零）、0 與 00（雙零）、或 0/00/000（三零）。",
+  "單號付 35:1、雙號 17:1、街注 11:1、角注 8:1、六號線 5:1、打 2:1、紅黑等 1:1。",
+  "外圍注開出零時預設全輸；法式規則可能退一半或入獄。"
+ ],
+ "officialRule": "各司法管轄區規則不同；本頁以標準派彩建模，法式規則版本分別列出",
+ "settlementUnit": "每轉初始下注 1 單位",
+ "denominator": "單零 37、雙零 38、三零 39 個等機率號碼格",
+ "method": "封閉公式＋精確分數；自動化測試同時驗證 P(淨贏)＋P(淨輸)＋P(打平)＝1。",
+ "methodKind": "封閉公式",
+ "formulas": [
+  {
+   "title": "通用定義",
+   "tex": "EV = Σ P(結果) × 淨損益；HE = −EV ÷ 初始下注；RTP = 1 − HE（以初始投入為分母）"
+  },
+  {
+   "title": "任一注型（覆蓋 k 格、淨派彩 b:1）",
+   "tex": "EV = (k·(b+1) − N) ÷ N",
+   "note": "標準派彩下 k·(b+1) = 36，因此 EV = −(N−36)/N。"
+  },
+  {
+   "title": "La Partage",
+   "tex": "EV = 18/37 − 18/37 − ½·1/37 = −1/74"
+  },
+  {
+   "title": "En Prison（單次）",
+   "tex": "EV = −(1/37)·(19/37) = −19/1369"
+  }
+ ],
+ "inputs": [
+  {
+   "outcome": "命中（1 個號碼）",
+   "netPerInitialUnit": "35",
+   "probabilityExact": "1/37"
+  },
+  {
+   "outcome": "未命中",
+   "netPerInitialUnit": "-1",
+   "probabilityExact": "36/37"
+  }
+ ],
+ "results": {
+  "evExact": "-1/37",
+  "houseEdgeExact": "1/37",
+  "ev": -0.02702702702702703,
+  "houseEdge": 0.02702702702702703,
+  "rtp": 0.9729729729729729,
+  "pWin": 0.02702702702702703,
+  "pLoss": 0.9729729729729729,
+  "pPush": 0,
+  "sd": 5.837837837837838
+ },
+ "crossCheck": {
+  "method": "TypeScript × Python（Fraction）",
+  "status": "一致",
+  "detail": "兩套實作的莊家優勢分數逐位相同：1/37"
+ },
+ "publishedComparisons": [],
+ "sources": [
+  {
+   "id": "ma-rules-index",
+   "title": "Table Games Rules（核准遊戲規則索引）",
+   "publisher": "Massachusetts Gaming Commission",
+   "url": "https://massgaming.com/regulations/table-games-rules/",
+   "type": "官方規則",
+   "accessed": "2026-12-09",
+   "support": null
+  }
+ ],
+ "programs": [
+  "src/engine/games.ts",
+  "python/oi_math.py"
+ ],
+ "tests": {
+  "runAt": "2026-12-09T16:32:56.044Z",
+  "passed": 8,
+  "total": 8,
+  "results": [
+   {
+    "name": "TypeScript 型別檢查",
+    "command": "npx tsc --noEmit",
+    "passed": true,
+    "detail": "0 個型別錯誤",
+    "durationMs": 7644
+   },
+   {
+    "name": "TypeScript 數學引擎單元測試（Vitest）",
+    "command": "npx vitest run",
+    "passed": true,
+    "detail": "45/45 項通過",
+    "durationMs": 3709
+   },
+   {
+    "name": "Python 數學測試（pytest）",
+    "command": "python3 -m pytest -q python/",
+    "passed": true,
+    "detail": "11 項通過",
+    "durationMs": 7704
+   },
+   {
+    "name": "Python Fraction 交叉核算（31 項）重新計算並比對",
+    "command": "python3 python/oi_math.py",
+    "passed": true,
+    "detail": "31 項，與網站使用的 python-crosscheck.json 完全相同",
+    "durationMs": 774
+   },
+   {
+    "name": "21 點無限副牌模型（Python）重新計算並比對",
+    "command": "python3 python/blackjack_inf.py",
+    "passed": true,
+    "detail": "S17 莊家優勢 0.570388%、H17 0.789211%，與已發布資料相同",
+    "durationMs": 2956
+   },
+   {
+    "name": "三張撲克 Ante/Play C 求解器重新編譯、執行並比對",
+    "command": "cc -O2 python/tcp_solver.c && ./tcp_solver",
+    "passed": true,
+    "detail": "表 A 期望值分子 -13733780 ÷ 407170400，與已發布資料相同",
+    "durationMs": 2068
+   },
+   {
+    "name": "三張撲克 Ante/Play Python（numpy）獨立重算並比對 C 結果",
+    "command": "python3 python/tcp_check.py",
+    "passed": true,
+    "detail": "C 與 Python 結果完全一致",
+    "durationMs": 1059
+   },
+   {
+    "name": "電子撲克 C 求解器重新編譯、執行並比對",
+    "command": "cc -O2 python/vp_solver.c && ./vp_solver",
+    "passed": true,
+    "detail": "9/6 返還率 0.995439044、8/5 0.972984338，與已發布資料相同",
+    "durationMs": 7047
+   }
+  ]
+ },
+ "grade": "A",
+ "status": "條件式成立",
+ "audited": "2026-12-09",
+ "limitations": [
+  "假設輪盤公平且各格機率相等；實體設備偏差不在研究範圍內。"
+ ],
+ "corrections": [
+  {
+   "date": "2026-12-09",
+   "text": "En Prison 拆分為「單次入獄」與「1/74 版本」兩個規則版本，不再共用 1.35%。"
+  },
+  {
+   "date": "2026-12-09",
+   "text": "V2.0｜輪盤 En Prison：與 La Partage 共用 1.35% → 單次入獄版本 19/1369 ≈ 1.388%；1/74 版本另列（規則版本不同導致數值不同。）"
+  }
+ ]
+}

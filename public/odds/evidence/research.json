@@ -1,0 +1,6895 @@
+{
+ "siteVersion": "V3.1",
+ "buildTime": "2026-12-09T16:32:56.388Z",
+ "sourceCommit": "bef917acda93c74865ddad21a238eed8f2210f39",
+ "stats": {
+  "topicsTotal": 58,
+  "topicsComplete": 24,
+  "topicsPartial": 11,
+  "topicsInProgress": 7,
+  "topicsCatalog": 16,
+  "categories": 10,
+  "fullGames": 11,
+  "records": 48,
+  "formalRecords": 38,
+  "fullMetrics": 38,
+  "partialMetrics": 0,
+  "dualImpl": 36,
+  "dualTsPy": 33,
+  "dualCPy": 3,
+  "mismatches": 0,
+  "cSolver": 5,
+  "grades": {
+   "S": 15,
+   "A": 23,
+   "B": 0,
+   "C": 0,
+   "D": 10
+  },
+  "unconfirmed": 10,
+  "claimsChecked": 5,
+  "claimsMatched": 5,
+  "sources": 45,
+  "sourcesTextChecked": 12,
+  "tools": 12,
+  "lessonsPublished": 6,
+  "lessonsTotal": 30,
+  "corrections": 18,
+  "lastUpdate": "2026-12-10"
+ },
+ "records": [
+  {
+   "researchId": "baccarat-8d-banker",
+   "siteVersion": "V3.1",
+   "buildTime": "2026-12-09T16:32:56.388Z",
+   "sourceCommit": "bef917acda93c74865ddad21a238eed8f2210f39",
+   "game": "百家樂",
+   "bet": "莊注（抽佣 5%）",
+   "ruleVersion": "8 副牌・美國麻州規則（205 CMR 147）抽牌表",
+   "rules": [
+    "牌面點數：A＝1、2–9 依面值、10/J/Q/K＝0；合計只取個位數。",
+    "首兩張任一方為 8 或 9（天生牌）時，雙方都不補牌。",
+    "閒家 0–5 點補第三張，6–7 點停牌。",
+    "閒家停牌時，莊家 0–5 點補牌、6–7 點停牌。",
+    "閒家補牌時，莊家依「莊家點數 × 閒家第三張」補牌表決定（見研究模式）。",
+    "莊注勝出時通常抽取 5% 佣金；和局時莊、閒注退回。"
+   ],
+   "officialRule": "Massachusetts Gaming Commission《Rules of the Game: Baccarat》2024-04-11 版（6–8 副牌、和局至少 8:1）",
+   "settlementUnit": "每一局（含和局退回）的初始下注 1 單位",
+   "denominator": "416 × 415 × 414 × 413 × 412 × 411 = 4,998,398,275,503,360 種 6 張牌排列（未用到的牌位以剩餘牌數延伸，統一分母）",
+   "method": "精確枚舉：依序列舉閒 1、閒 2、莊 1、莊 2 與可能的第三張牌，所有權重以 BigInt 整數計算、以分數保存，最後才轉成小數。另以 Python Fraction 機率樹獨立重算，兩者分數逐位相同。",
+   "methodKind": "精確枚舉",
+   "formulas": [
+    {
+     "title": "通用定義",
+     "tex": "EV = Σ P(結果) × 淨損益；HE = −EV ÷ 初始下注；RTP = 1 − HE（以初始投入為分母）"
+    },
+    {
+     "title": "莊注期望值",
+     "tex": "EV = 0.95·P(莊勝) − 1·P(閒勝) + 0·P(和)",
+     "note": "和局淨損益為 0，不可以「排除和局」後再當成分母，否則會得到不同口徑的 1.17%。"
+    },
+    {
+     "title": "莊家優勢",
+     "tex": "HE = −EV ÷ 1（初始下注）"
+    },
+    {
+     "title": "和注 8:1",
+     "tex": "EV = 8·P(和) − 1·(1 − P(和))"
+    },
+    {
+     "title": "組合權重",
+     "tex": "w = Π 剩餘牌數ᵢ ；P = w ÷ 4,998,398,275,503,360"
+    }
+   ],
+   "inputs": [
+    {
+     "outcome": "莊勝（扣 5% 佣金）",
+     "netPerInitialUnit": "19/20",
+     "probabilityExact": "8954111587648/19524993263685"
+    },
+    {
+     "outcome": "閒勝",
+     "netPerInitialUnit": "-1",
+     "probabilityExact": "8712962041376/19524993263685"
+    },
+    {
+     "outcome": "和局（退回）",
+     "netPerInitialUnit": "0",
+     "probabilityExact": "619306544887/6508331087895"
+    }
+   ],
+   "results": {
+    "evExact": "-114753351728/10847218479825",
+    "houseEdgeExact": "114753351728/10847218479825",
+    "ev": -0.010579057842472012,
+    "houseEdge": 0.010579057842472012,
+    "rtp": 0.989420942157528,
+    "pWin": 0.45859742263276293,
+    "pLoss": 0.4462466093435969,
+    "pPush": 0.0951559680236402,
+    "sd": 0.9273720217932127
+   },
+   "crossCheck": {
+    "method": "TypeScript × Python（Fraction）",
+    "status": "一致",
+    "detail": "兩套實作的莊家優勢分數逐位相同：114753351728/10847218479825"
+   },
+   "publishedComparisons": [],
+   "sources": [
+    {
+     "id": "ma-baccarat",
+     "title": "Rules of the Game: Baccarat（2024-04-11 版）",
+     "publisher": "Massachusetts Gaming Commission",
+     "url": "https://massgaming.com/wp-content/uploads/RULES-Baccarat-4-11-2024.pdf",
+     "type": "官方規則",
+     "accessed": "2026-12-09",
+     "support": {
+      "checked": "2026-12-09",
+      "verdict": "支持",
+      "locator": "補牌表、派彩條文；Sec. 8(a)(2) 另列人工審稿",
+      "claim": "8 副牌補牌規則、和局至少 8:1、EZ 旁注派彩",
+      "method": "以網頁讀取工具取得原文後逐項比對"
+     }
+    },
+    {
+     "id": "ma-205cmr147",
+     "title": "205 CMR 147.00 Uniform Standards of Rules of the Games",
+     "publisher": "Commonwealth of Massachusetts",
+     "url": "https://www.mass.gov/doc/205-cmr-147-uniform-standards-of-rules-of-the-games/download",
+     "type": "官方規則",
+     "accessed": "2026-12-09",
+     "support": null
+    },
+    {
+     "id": "woo",
+     "title": "Wizard of Odds",
+     "publisher": "Wizard of Odds",
+     "url": "https://wizardofodds.com/",
+     "type": "第三方研究",
+     "accessed": "2026-12-09",
+     "support": null
+    }
+   ],
+   "programs": [
+    "src/engine/baccarat.ts",
+    "python/oi_math.py"
+   ],
+   "tests": {
+    "runAt": "2026-12-09T16:32:56.044Z",
+    "passed": 8,
+    "total": 8,
+    "results": [
+     {
+      "name": "TypeScript 型別檢查",
+      "command": "npx tsc --noEmit",
+      "passed": true,
+      "detail": "0 個型別錯誤",
+      "durationMs": 7644
+     },
+     {
+      "name": "TypeScript 數學引擎單元測試（Vitest）",
+      "command": "npx vitest run",
+      "passed": true,
+      "detail": "45/45 項通過",
+      "durationMs": 3709
+     },
+     {
+      "name": "Python 數學測試（pytest）",
+      "command": "python3 -m pytest -q python/",
+      "passed": true,
+      "detail": "11 項通過",
+      "durationMs": 7704
+     },
+     {
+      "name": "Python Fraction 交叉核算（31 項）重新計算並比對",
+      "command": "python3 python/oi_math.py",
+      "passed": true,
+      "detail": "31 項，與網站使用的 python-crosscheck.json 完全相同",
+      "durationMs": 774
+     },
+     {
+      "name": "21 點無限副牌模型（Python）重新計算並比對",
+      "command": "python3 python/blackjack_inf.py",
+      "passed": true,
+      "detail": "S17 莊家優勢 0.570388%、H17 0.789211%，與已發布資料相同",
+      "durationMs": 2956
+     },
+     {
+      "name": "三張撲克 Ante/Play C 求解器重新編譯、執行並比對",
+      "command": "cc -O2 python/tcp_solver.c && ./tcp_solver",
+      "passed": true,
+      "detail": "表 A 期望值分子 -13733780 ÷ 407170400，與已發布資料相同",
+      "durationMs": 2068
+     },
+     {
+      "name": "三張撲克 Ante/Play Python（numpy）獨立重算並比對 C 結果",
+      "command": "python3 python/tcp_check.py",
+      "passed": true,
+      "detail": "C 與 Python 結果完全一致",
+      "durationMs": 1059
+     },
+     {
+      "name": "電子撲克 C 求解器重新編譯、執行並比對",
+      "command": "cc -O2 python/vp_solver.c && ./vp_solver",
+      "passed": true,
+      "detail": "9/6 返還率 0.995439044、8/5 0.972984338，與已發布資料相同",
+      "durationMs": 7047
+     }
+    ]
+   },
+   "grade": "S",
+   "status": "官方規則＋獨立精確計算",
+   "audited": "2026-12-09",
+   "limitations": [
+    "只計算整副牌從頭發起的「平均」機率；未計算牌靴進行中的條件機率。",
+    "佣金四捨五入規則（例如進位到 0.25 美元）未納入。",
+    "旁注派彩以列出的官方或常見版本為準，其他場館可能不同。"
+   ],
+   "corrections": [
+    {
+     "date": "2026-12-09",
+     "text": "原 AP04 版本將 Demo 基準值列為「已驗證」；V2.0 改為以官方規則＋雙語言精確枚舉取得 S 級後才發布。"
+    },
+    {
+     "date": "2026-12-09",
+     "text": "V2.0｜百家樂 8 副牌：Demo 基準值（待驗證） → S 級：麻州官方規則＋TypeScript／Python 雙實作精確枚舉（核對 MGC 2024-04-11 規則全文的補牌表與派彩後，兩套獨立實作結果逐位相同。）"
+    },
+    {
+     "date": "2026-12-09",
+     "text": "V2.0｜麻州百家樂規則 Panda 8 條文：— → 列入人工審稿（Sec. 8(a)(2) 對 Panda 8 時閒注結算的文字與其他段落不一致；不影響 Panda 8 旁注本身。）"
+    }
+   ]
+  },
+  {
+   "researchId": "baccarat-8d-player",
+   "siteVersion": "V3.1",
+   "buildTime": "2026-12-09T16:32:56.388Z",
+   "sourceCommit": "bef917acda93c74865ddad21a238eed8f2210f39",
+   "game": "百家樂",
+   "bet": "閒注",
+   "ruleVersion": "8 副牌・美國麻州規則（205 CMR 147）抽牌表",
+   "rules": [
+    "牌面點數：A＝1、2–9 依面值、10/J/Q/K＝0；合計只取個位數。",
+    "首兩張任一方為 8 或 9（天生牌）時，雙方都不補牌。",
+    "閒家 0–5 點補第三張，6–7 點停牌。",
+    "閒家停牌時，莊家 0–5 點補牌、6–7 點停牌。",
+    "閒家補牌時，莊家依「莊家點數 × 閒家第三張」補牌表決定（見研究模式）。",
+    "莊注勝出時通常抽取 5% 佣金；和局時莊、閒注退回。"
+   ],
+   "officialRule": "Massachusetts Gaming Commission《Rules of the Game: Baccarat》2024-04-11 版（6–8 副牌、和局至少 8:1）",
+   "settlementUnit": "每一局（含和局退回）的初始下注 1 單位",
+   "denominator": "416 × 415 × 414 × 413 × 412 × 411 = 4,998,398,275,503,360 種 6 張牌排列（未用到的牌位以剩餘牌數延伸，統一分母）",
+   "method": "精確枚舉：依序列舉閒 1、閒 2、莊 1、莊 2 與可能的第三張牌，所有權重以 BigInt 整數計算、以分數保存，最後才轉成小數。另以 Python Fraction 機率樹獨立重算，兩者分數逐位相同。",
+   "methodKind": "精確枚舉",
+   "formulas": [
+    {
+     "title": "通用定義",
+     "tex": "EV = Σ P(結果) × 淨損益；HE = −EV ÷ 初始下注；RTP = 1 − HE（以初始投入為分母）"
+    },
+    {
+     "title": "莊注期望值",
+     "tex": "EV = 0.95·P(莊勝) − 1·P(閒勝) + 0·P(和)",
+     "note": "和局淨損益為 0，不可以「排除和局」後再當成分母，否則會得到不同口徑的 1.17%。"
+    },
+    {
+     "title": "莊家優勢",
+     "tex": "HE = −EV ÷ 1（初始下注）"
+    },
+    {
+     "title": "和注 8:1",
+     "tex": "EV = 8·P(和) − 1·(1 − P(和))"
+    },
+    {
+     "title": "組合權重",
+     "tex": "w = Π 剩餘牌數ᵢ ；P = w ÷ 4,998,398,275,503,360"
+    }
+   ],
+   "inputs": [
+    {
+     "outcome": "閒勝",
+     "netPerInitialUnit": "1",
+     "probabilityExact": "8712962041376/19524993263685"
+    },
+    {
+     "outcome": "莊勝",
+     "netPerInitialUnit": "-1",
+     "probabilityExact": "8954111587648/19524993263685"
+    },
+    {
+     "outcome": "和局（退回）",
+     "netPerInitialUnit": "0",
+     "probabilityExact": "619306544887/6508331087895"
+    }
+   ],
+   "results": {
+    "evExact": "-241149546272/19524993263685",
+    "houseEdgeExact": "241149546272/19524993263685",
+    "ev": -0.012350813289166136,
+    "houseEdge": 0.012350813289166136,
+    "rtp": 0.9876491867108339,
+    "pWin": 0.4462466093435969,
+    "pLoss": 0.45859742263276293,
+    "pPush": 0.0951559680236402,
+    "sd": 0.9511527161226299
+   },
+   "crossCheck": {
+    "method": "TypeScript × Python（Fraction）",
+    "status": "一致",
+    "detail": "兩套實作的莊家優勢分數逐位相同：241149546272/19524993263685"
+   },
+   "publishedComparisons": [],
+   "sources": [
+    {
+     "id": "ma-baccarat",
+     "title": "Rules of the Game: Baccarat（2024-04-11 版）",
+     "publisher": "Massachusetts Gaming Commission",
+     "url": "https://massgaming.com/wp-content/uploads/RULES-Baccarat-4-11-2024.pdf",
+     "type": "官方規則",
+     "accessed": "2026-12-09",
+     "support": {
+      "checked": "2026-12-09",
+      "verdict": "支持",
+      "locator": "補牌表、派彩條文；Sec. 8(a)(2) 另列人工審稿",
+      "claim": "8 副牌補牌規則、和局至少 8:1、EZ 旁注派彩",
+      "method": "以網頁讀取工具取得原文後逐項比對"
+     }
+    },
+    {
+     "id": "woo",
+     "title": "Wizard of Odds",
+     "publisher": "Wizard of Odds",
+     "url": "https://wizardofodds.com/",
+     "type": "第三方研究",
+     "accessed": "2026-12-09",
+     "support": null
+    }
+   ],
+   "programs": [
+    "src/engine/baccarat.ts",
+    "python/oi_math.py"
+   ],
+   "tests": {
+    "runAt": "2026-12-09T16:32:56.044Z",
+    "passed": 8,
+    "total": 8,
+    "results": [
+     {
+      "name": "TypeScript 型別檢查",
+      "command": "npx tsc --noEmit",
+      "passed": true,
+      "detail": "0 個型別錯誤",
+      "durationMs": 7644
+     },
+     {
+      "name": "TypeScript 數學引擎單元測試（Vitest）",
+      "command": "npx vitest run",
+      "passed": true,
+      "detail": "45/45 項通過",
+      "durationMs": 3709
+     },
+     {
+      "name": "Python 數學測試（pytest）",
+      "command": "python3 -m pytest -q python/",
+      "passed": true,
+      "detail": "11 項通過",
+      "durationMs": 7704
+     },
+     {
+      "name": "Python Fraction 交叉核算（31 項）重新計算並比對",
+      "command": "python3 python/oi_math.py",
+      "passed": true,
+      "detail": "31 項，與網站使用的 python-crosscheck.json 完全相同",
+      "durationMs": 774
+     },
+     {
+      "name": "21 點無限副牌模型（Python）重新計算並比對",
+      "command": "python3 python/blackjack_inf.py",
+      "passed": true,
+      "detail": "S17 莊家優勢 0.570388%、H17 0.789211%，與已發布資料相同",
+      "durationMs": 2956
+     },
+     {
+      "name": "三張撲克 Ante/Play C 求解器重新編譯、執行並比對",
+      "command": "cc -O2 python/tcp_solver.c && ./tcp_solver",
+      "passed": true,
+      "detail": "表 A 期望值分子 -13733780 ÷ 407170400，與已發布資料相同",
+      "durationMs": 2068
+     },
+     {
+      "name": "三張撲克 Ante/Play Python（numpy）獨立重算並比對 C 結果",
+      "command": "python3 python/tcp_check.py",
+      "passed": true,
+      "detail": "C 與 Python 結果完全一致",
+      "durationMs": 1059
+     },
+     {
+      "name": "電子撲克 C 求解器重新編譯、執行並比對",
+      "command": "cc -O2 python/vp_solver.c && ./vp_solver",
+      "passed": true,
+      "detail": "9/6 返還率 0.995439044、8/5 0.972984338，與已發布資料相同",
+      "durationMs": 7047
+     }
+    ]
+   },
+   "grade": "S",
+   "status": "官方規則＋獨立精確計算",
+   "audited": "2026-12-09",
+   "limitations": [
+    "只計算整副牌從頭發起的「平均」機率；未計算牌靴進行中的條件機率。",
+    "佣金四捨五入規則（例如進位到 0.25 美元）未納入。",
+    "旁注派彩以列出的官方或常見版本為準，其他場館可能不同。"
+   ],
+   "corrections": [
+    {
+     "date": "2026-12-09",
+     "text": "原 AP04 版本將 Demo 基準值列為「已驗證」；V2.0 改為以官方規則＋雙語言精確枚舉取得 S 級後才發布。"
+    },
+    {
+     "date": "2026-12-09",
+     "text": "V2.0｜百家樂 8 副牌：Demo 基準值（待驗證） → S 級：麻州官方規則＋TypeScript／Python 雙實作精確枚舉（核對 MGC 2024-04-11 規則全文的補牌表與派彩後，兩套獨立實作結果逐位相同。）"
+    },
+    {
+     "date": "2026-12-09",
+     "text": "V2.0｜麻州百家樂規則 Panda 8 條文：— → 列入人工審稿（Sec. 8(a)(2) 對 Panda 8 時閒注結算的文字與其他段落不一致；不影響 Panda 8 旁注本身。）"
+    }
+   ]
+  },
+  {
+   "researchId": "baccarat-8d-tie8",
+   "siteVersion": "V3.1",
+   "buildTime": "2026-12-09T16:32:56.388Z",
+   "sourceCommit": "bef917acda93c74865ddad21a238eed8f2210f39",
+   "game": "百家樂",
+   "bet": "和注 8:1",
+   "ruleVersion": "8 副牌・美國麻州規則（205 CMR 147）抽牌表",
+   "rules": [
+    "牌面點數：A＝1、2–9 依面值、10/J/Q/K＝0；合計只取個位數。",
+    "首兩張任一方為 8 或 9（天生牌）時，雙方都不補牌。",
+    "閒家 0–5 點補第三張，6–7 點停牌。",
+    "閒家停牌時，莊家 0–5 點補牌、6–7 點停牌。",
+    "閒家補牌時，莊家依「莊家點數 × 閒家第三張」補牌表決定（見研究模式）。",
+    "莊注勝出時通常抽取 5% 佣金；和局時莊、閒注退回。"
+   ],
+   "officialRule": "Massachusetts Gaming Commission《Rules of the Game: Baccarat》2024-04-11 版（6–8 副牌、和局至少 8:1）",
+   "settlementUnit": "每一局（含和局退回）的初始下注 1 單位",
+   "denominator": "416 × 415 × 414 × 413 × 412 × 411 = 4,998,398,275,503,360 種 6 張牌排列（未用到的牌位以剩餘牌數延伸，統一分母）",
+   "method": "精確枚舉：依序列舉閒 1、閒 2、莊 1、莊 2 與可能的第三張牌，所有權重以 BigInt 整數計算、以分數保存，最後才轉成小數。另以 Python Fraction 機率樹獨立重算，兩者分數逐位相同。",
+   "methodKind": "精確枚舉",
+   "formulas": [
+    {
+     "title": "通用定義",
+     "tex": "EV = Σ P(結果) × 淨損益；HE = −EV ÷ 初始下注；RTP = 1 − HE（以初始投入為分母）"
+    },
+    {
+     "title": "莊注期望值",
+     "tex": "EV = 0.95·P(莊勝) − 1·P(閒勝) + 0·P(和)",
+     "note": "和局淨損益為 0，不可以「排除和局」後再當成分母，否則會得到不同口徑的 1.17%。"
+    },
+    {
+     "title": "莊家優勢",
+     "tex": "HE = −EV ÷ 1（初始下注）"
+    },
+    {
+     "title": "和注 8:1",
+     "tex": "EV = 8·P(和) − 1·(1 − P(和))"
+    },
+    {
+     "title": "組合權重",
+     "tex": "w = Π 剩餘牌數ᵢ ；P = w ÷ 4,998,398,275,503,360"
+    }
+   ],
+   "inputs": [
+    {
+     "outcome": "和局",
+     "netPerInitialUnit": "8",
+     "probabilityExact": "619306544887/6508331087895"
+    },
+    {
+     "outcome": "非和局",
+     "netPerInitialUnit": "-1",
+     "probabilityExact": "5889024543008/6508331087895"
+    }
+   ],
+   "results": {
+    "evExact": "-103841353768/723147898655",
+    "houseEdgeExact": "103841353768/723147898655",
+    "ev": -0.14359628778723826,
+    "houseEdge": 0.14359628778723826,
+    "rtp": 0.8564037122127617,
+    "pWin": 0.0951559680236402,
+    "pLoss": 0.9048440319763598,
+    "pPush": 0,
+    "sd": 2.6408722217523244
+   },
+   "crossCheck": {
+    "method": "TypeScript × Python（Fraction）",
+    "status": "一致",
+    "detail": "兩套實作的莊家優勢分數逐位相同：103841353768/723147898655"
+   },
+   "publishedComparisons": [],
+   "sources": [
+    {
+     "id": "ma-baccarat",
+     "title": "Rules of the Game: Baccarat（2024-04-11 版）",
+     "publisher": "Massachusetts Gaming Commission",
+     "url": "https://massgaming.com/wp-content/uploads/RULES-Baccarat-4-11-2024.pdf",
+     "type": "官方規則",
+     "accessed": "2026-12-09",
+     "support": {
+      "checked": "2026-12-09",
+      "verdict": "支持",
+      "locator": "補牌表、派彩條文；Sec. 8(a)(2) 另列人工審稿",
+      "claim": "8 副牌補牌規則、和局至少 8:1、EZ 旁注派彩",
+      "method": "以網頁讀取工具取得原文後逐項比對"
+     }
+    }
+   ],
+   "programs": [
+    "src/engine/baccarat.ts",
+    "python/oi_math.py"
+   ],
+   "tests": {
+    "runAt": "2026-12-09T16:32:56.044Z",
+    "passed": 8,
+    "total": 8,
+    "results": [
+     {
+      "name": "TypeScript 型別檢查",
+      "command": "npx tsc --noEmit",
+      "passed": true,
+      "detail": "0 個型別錯誤",
+      "durationMs": 7644
+     },
+     {
+      "name": "TypeScript 數學引擎單元測試（Vitest）",
+      "command": "npx vitest run",
+      "passed": true,
+      "detail": "45/45 項通過",
+      "durationMs": 3709
+     },
+     {
+      "name": "Python 數學測試（pytest）",
+      "command": "python3 -m pytest -q python/",
+      "passed": true,
+      "detail": "11 項通過",
+      "durationMs": 7704
+     },
+     {
+      "name": "Python Fraction 交叉核算（31 項）重新計算並比對",
+      "command": "python3 python/oi_math.py",
+      "passed": true,
+      "detail": "31 項，與網站使用的 python-crosscheck.json 完全相同",
+      "durationMs": 774
+     },
+     {
+      "name": "21 點無限副牌模型（Python）重新計算並比對",
+      "command": "python3 python/blackjack_inf.py",
+      "passed": true,
+      "detail": "S17 莊家優勢 0.570388%、H17 0.789211%，與已發布資料相同",
+      "durationMs": 2956
+     },
+     {
+      "name": "三張撲克 Ante/Play C 求解器重新編譯、執行並比對",
+      "command": "cc -O2 python/tcp_solver.c && ./tcp_solver",
+      "passed": true,
+      "detail": "表 A 期望值分子 -13733780 ÷ 407170400，與已發布資料相同",
+      "durationMs": 2068
+     },
+     {
+      "name": "三張撲克 Ante/Play Python（numpy）獨立重算並比對 C 結果",
+      "command": "python3 python/tcp_check.py",
+      "passed": true,
+      "detail": "C 與 Python 結果完全一致",
+      "durationMs": 1059
+     },
+     {
+      "name": "電子撲克 C 求解器重新編譯、執行並比對",
+      "command": "cc -O2 python/vp_solver.c && ./vp_solver",
+      "passed": true,
+      "detail": "9/6 返還率 0.995439044、8/5 0.972984338，與已發布資料相同",
+      "durationMs": 7047
+     }
+    ]
+   },
+   "grade": "S",
+   "status": "官方規則＋獨立精確計算",
+   "audited": "2026-12-09",
+   "limitations": [
+    "只計算整副牌從頭發起的「平均」機率；未計算牌靴進行中的條件機率。",
+    "佣金四捨五入規則（例如進位到 0.25 美元）未納入。",
+    "旁注派彩以列出的官方或常見版本為準，其他場館可能不同。",
+    "麻州規則為「至少 8:1」；8:1 為最低派彩版本。"
+   ],
+   "corrections": [
+    {
+     "date": "2026-12-09",
+     "text": "原 AP04 版本將 Demo 基準值列為「已驗證」；V2.0 改為以官方規則＋雙語言精確枚舉取得 S 級後才發布。"
+    },
+    {
+     "date": "2026-12-09",
+     "text": "V2.0｜百家樂 8 副牌：Demo 基準值（待驗證） → S 級：麻州官方規則＋TypeScript／Python 雙實作精確枚舉（核對 MGC 2024-04-11 規則全文的補牌表與派彩後，兩套獨立實作結果逐位相同。）"
+    },
+    {
+     "date": "2026-12-09",
+     "text": "V2.0｜麻州百家樂規則 Panda 8 條文：— → 列入人工審稿（Sec. 8(a)(2) 對 Panda 8 時閒注結算的文字與其他段落不一致；不影響 Panda 8 旁注本身。）"
+    }
+   ]
+  },
+  {
+   "researchId": "baccarat-8d-tie9",
+   "siteVersion": "V3.1",
+   "buildTime": "2026-12-09T16:32:56.388Z",
+   "sourceCommit": "bef917acda93c74865ddad21a238eed8f2210f39",
+   "game": "百家樂",
+   "bet": "和注 9:1",
+   "ruleVersion": "8 副牌・和局淨派彩 9:1 版本",
+   "rules": [
+    "牌面點數：A＝1、2–9 依面值、10/J/Q/K＝0；合計只取個位數。",
+    "首兩張任一方為 8 或 9（天生牌）時，雙方都不補牌。",
+    "閒家 0–5 點補第三張，6–7 點停牌。",
+    "閒家停牌時，莊家 0–5 點補牌、6–7 點停牌。",
+    "閒家補牌時，莊家依「莊家點數 × 閒家第三張」補牌表決定（見研究模式）。",
+    "莊注勝出時通常抽取 5% 佣金；和局時莊、閒注退回。"
+   ],
+   "officialRule": "Massachusetts Gaming Commission《Rules of the Game: Baccarat》2024-04-11 版（6–8 副牌、和局至少 8:1）",
+   "settlementUnit": "每一局（含和局退回）的初始下注 1 單位",
+   "denominator": "416 × 415 × 414 × 413 × 412 × 411 = 4,998,398,275,503,360 種 6 張牌排列（未用到的牌位以剩餘牌數延伸，統一分母）",
+   "method": "精確枚舉：依序列舉閒 1、閒 2、莊 1、莊 2 與可能的第三張牌，所有權重以 BigInt 整數計算、以分數保存，最後才轉成小數。另以 Python Fraction 機率樹獨立重算，兩者分數逐位相同。",
+   "methodKind": "精確枚舉",
+   "formulas": [
+    {
+     "title": "通用定義",
+     "tex": "EV = Σ P(結果) × 淨損益；HE = −EV ÷ 初始下注；RTP = 1 − HE（以初始投入為分母）"
+    },
+    {
+     "title": "莊注期望值",
+     "tex": "EV = 0.95·P(莊勝) − 1·P(閒勝) + 0·P(和)",
+     "note": "和局淨損益為 0，不可以「排除和局」後再當成分母，否則會得到不同口徑的 1.17%。"
+    },
+    {
+     "title": "莊家優勢",
+     "tex": "HE = −EV ÷ 1（初始下注）"
+    },
+    {
+     "title": "和注 8:1",
+     "tex": "EV = 8·P(和) − 1·(1 − P(和))"
+    },
+    {
+     "title": "組合權重",
+     "tex": "w = Π 剩餘牌數ᵢ ；P = w ÷ 4,998,398,275,503,360"
+    }
+   ],
+   "inputs": [
+    {
+     "outcome": "和局",
+     "netPerInitialUnit": "9",
+     "probabilityExact": "619306544887/6508331087895"
+    },
+    {
+     "outcome": "非和局",
+     "netPerInitialUnit": "-1",
+     "probabilityExact": "5889024543008/6508331087895"
+    }
+   ],
+   "results": {
+    "evExact": "-63053127805/1301666217579",
+    "houseEdgeExact": "63053127805/1301666217579",
+    "ev": -0.04844031976359809,
+    "houseEdge": 0.04844031976359809,
+    "rtp": 0.9515596802364019,
+    "pWin": 0.0951559680236402,
+    "pLoss": 0.9048440319763598,
+    "pPush": 0,
+    "sd": 2.9343024686136934
+   },
+   "crossCheck": {
+    "method": "TypeScript × Python（Fraction）",
+    "status": "一致",
+    "detail": "兩套實作的莊家優勢分數逐位相同：63053127805/1301666217579"
+   },
+   "publishedComparisons": [],
+   "sources": [
+    {
+     "id": "wiki-baccarat",
+     "title": "Baccarat",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Baccarat",
+     "type": "第三方研究",
+     "accessed": "2026-12-09",
+     "support": null
+    }
+   ],
+   "programs": [
+    "src/engine/baccarat.ts",
+    "python/oi_math.py"
+   ],
+   "tests": {
+    "runAt": "2026-12-09T16:32:56.044Z",
+    "passed": 8,
+    "total": 8,
+    "results": [
+     {
+      "name": "TypeScript 型別檢查",
+      "command": "npx tsc --noEmit",
+      "passed": true,
+      "detail": "0 個型別錯誤",
+      "durationMs": 7644
+     },
+     {
+      "name": "TypeScript 數學引擎單元測試（Vitest）",
+      "command": "npx vitest run",
+      "passed": true,
+      "detail": "45/45 項通過",
+      "durationMs": 3709
+     },
+     {
+      "name": "Python 數學測試（pytest）",
+      "command": "python3 -m pytest -q python/",
+      "passed": true,
+      "detail": "11 項通過",
+      "durationMs": 7704
+     },
+     {
+      "name": "Python Fraction 交叉核算（31 項）重新計算並比對",
+      "command": "python3 python/oi_math.py",
+      "passed": true,
+      "detail": "31 項，與網站使用的 python-crosscheck.json 完全相同",
+      "durationMs": 774
+     },
+     {
+      "name": "21 點無限副牌模型（Python）重新計算並比對",
+      "command": "python3 python/blackjack_inf.py",
+      "passed": true,
+      "detail": "S17 莊家優勢 0.570388%、H17 0.789211%，與已發布資料相同",
+      "durationMs": 2956
+     },
+     {
+      "name": "三張撲克 Ante/Play C 求解器重新編譯、執行並比對",
+      "command": "cc -O2 python/tcp_solver.c && ./tcp_solver",
+      "passed": true,
+      "detail": "表 A 期望值分子 -13733780 ÷ 407170400，與已發布資料相同",
+      "durationMs": 2068
+     },
+     {
+      "name": "三張撲克 Ante/Play Python（numpy）獨立重算並比對 C 結果",
+      "command": "python3 python/tcp_check.py",
+      "passed": true,
+      "detail": "C 與 Python 結果完全一致",
+      "durationMs": 1059
+     },
+     {
+      "name": "電子撲克 C 求解器重新編譯、執行並比對",
+      "command": "cc -O2 python/vp_solver.c && ./vp_solver",
+      "passed": true,
+      "detail": "9/6 返還率 0.995439044、8/5 0.972984338，與已發布資料相同",
+      "durationMs": 7047
+     }
+    ]
+   },
+   "grade": "A",
+   "status": "條件式成立",
+   "audited": "2026-12-09",
+   "limitations": [
+    "只計算整副牌從頭發起的「平均」機率；未計算牌靴進行中的條件機率。",
+    "佣金四捨五入規則（例如進位到 0.25 美元）未納入。",
+    "旁注派彩以列出的官方或常見版本為準，其他場館可能不同。",
+    "9:1 版本未取得特定司法管轄區官方文件。"
+   ],
+   "corrections": [
+    {
+     "date": "2026-12-09",
+     "text": "原 AP04 版本將 Demo 基準值列為「已驗證」；V2.0 改為以官方規則＋雙語言精確枚舉取得 S 級後才發布。"
+    },
+    {
+     "date": "2026-12-09",
+     "text": "V2.0｜百家樂 8 副牌：Demo 基準值（待驗證） → S 級：麻州官方規則＋TypeScript／Python 雙實作精確枚舉（核對 MGC 2024-04-11 規則全文的補牌表與派彩後，兩套獨立實作結果逐位相同。）"
+    },
+    {
+     "date": "2026-12-09",
+     "text": "V2.0｜麻州百家樂規則 Panda 8 條文：— → 列入人工審稿（Sec. 8(a)(2) 對 Panda 8 時閒注結算的文字與其他段落不一致；不影響 Panda 8 旁注本身。）"
+    }
+   ]
+  },
+  {
+   "researchId": "baccarat-8d-ezBanker",
+   "siteVersion": "V3.1",
+   "buildTime": "2026-12-09T16:32:56.388Z",
+   "sourceCommit": "bef917acda93c74865ddad21a238eed8f2210f39",
+   "game": "百家樂",
+   "bet": "EZ 免佣莊注",
+   "ruleVersion": "8 副牌・EZ Baccarat（莊三張 7 點平手）",
+   "rules": [
+    "牌面點數：A＝1、2–9 依面值、10/J/Q/K＝0；合計只取個位數。",
+    "首兩張任一方為 8 或 9（天生牌）時，雙方都不補牌。",
+    "閒家 0–5 點補第三張，6–7 點停牌。",
+    "閒家停牌時，莊家 0–5 點補牌、6–7 點停牌。",
+    "閒家補牌時，莊家依「莊家點數 × 閒家第三張」補牌表決定（見研究模式）。",
+    "莊注勝出時通常抽取 5% 佣金；和局時莊、閒注退回。"
+   ],
+   "officialRule": "Massachusetts Gaming Commission《Rules of the Game: Baccarat》2024-04-11 版（6–8 副牌、和局至少 8:1）",
+   "settlementUnit": "每一局（含和局退回）的初始下注 1 單位",
+   "denominator": "416 × 415 × 414 × 413 × 412 × 411 = 4,998,398,275,503,360 種 6 張牌排列（未用到的牌位以剩餘牌數延伸，統一分母）",
+   "method": "精確枚舉：依序列舉閒 1、閒 2、莊 1、莊 2 與可能的第三張牌，所有權重以 BigInt 整數計算、以分數保存，最後才轉成小數。另以 Python Fraction 機率樹獨立重算，兩者分數逐位相同。",
+   "methodKind": "精確枚舉",
+   "formulas": [
+    {
+     "title": "通用定義",
+     "tex": "EV = Σ P(結果) × 淨損益；HE = −EV ÷ 初始下注；RTP = 1 − HE（以初始投入為分母）"
+    },
+    {
+     "title": "莊注期望值",
+     "tex": "EV = 0.95·P(莊勝) − 1·P(閒勝) + 0·P(和)",
+     "note": "和局淨損益為 0，不可以「排除和局」後再當成分母，否則會得到不同口徑的 1.17%。"
+    },
+    {
+     "title": "莊家優勢",
+     "tex": "HE = −EV ÷ 1（初始下注）"
+    },
+    {
+     "title": "和注 8:1",
+     "tex": "EV = 8·P(和) − 1·(1 − P(和))"
+    },
+    {
+     "title": "組合權重",
+     "tex": "w = Π 剩餘牌數ᵢ ；P = w ÷ 4,998,398,275,503,360"
+    }
+   ],
+   "inputs": [
+    {
+     "outcome": "莊勝（非三張 7 點）",
+     "netPerInitialUnit": "1",
+     "probabilityExact": "8514138887144/19524993263685"
+    },
+    {
+     "outcome": "莊三張 7 點勝出（平手退回）",
+     "netPerInitialUnit": "0",
+     "probabilityExact": "19129247848/848912750595"
+    },
+    {
+     "outcome": "閒勝",
+     "netPerInitialUnit": "-1",
+     "probabilityExact": "8712962041376/19524993263685"
+    },
+    {
+     "outcome": "和局（退回）",
+     "netPerInitialUnit": "0",
+     "probabilityExact": "619306544887/6508331087895"
+    }
+   ],
+   "results": {
+    "evExact": "-66274384744/6508331087895",
+    "houseEdgeExact": "66274384744/6508331087895",
+    "ev": -0.010183007571213655,
+    "houseEdge": 0.010183007571213655,
+    "rtp": 0.9898169924287863,
+    "pWin": 0.4360636017723832,
+    "pLoss": 0.4462466093435969,
+    "pPush": 0.11768978888401999,
+    "sd": 0.9392584934259497
+   },
+   "crossCheck": {
+    "method": "TypeScript × Python（Fraction）",
+    "status": "一致",
+    "detail": "兩套實作的莊家優勢分數逐位相同：66274384744/6508331087895"
+   },
+   "publishedComparisons": [],
+   "sources": [
+    {
+     "id": "ma-baccarat",
+     "title": "Rules of the Game: Baccarat（2024-04-11 版）",
+     "publisher": "Massachusetts Gaming Commission",
+     "url": "https://massgaming.com/wp-content/uploads/RULES-Baccarat-4-11-2024.pdf",
+     "type": "官方規則",
+     "accessed": "2026-12-09",
+     "support": {
+      "checked": "2026-12-09",
+      "verdict": "支持",
+      "locator": "補牌表、派彩條文；Sec. 8(a)(2) 另列人工審稿",
+      "claim": "8 副牌補牌規則、和局至少 8:1、EZ 旁注派彩",
+      "method": "以網頁讀取工具取得原文後逐項比對"
+     }
+    },
+    {
+     "id": "nv-ez",
+     "title": "EZ Baccarat Progressive – Version 5（Rules of Play）",
+     "publisher": "Nevada Gaming Control Board",
+     "url": "https://www.gaming.nv.gov/siteassets/content/divisions/technology/rules-of-play/ez-baccarat-progressive---version-5.pdf",
+     "type": "官方規則",
+     "accessed": "2026-12-09",
+     "support": null
+    }
+   ],
+   "programs": [
+    "src/engine/baccarat.ts",
+    "python/oi_math.py"
+   ],
+   "tests": {
+    "runAt": "2026-12-09T16:32:56.044Z",
+    "passed": 8,
+    "total": 8,
+    "results": [
+     {
+      "name": "TypeScript 型別檢查",
+      "command": "npx tsc --noEmit",
+      "passed": true,
+      "detail": "0 個型別錯誤",
+      "durationMs": 7644
+     },
+     {
+      "name": "TypeScript 數學引擎單元測試（Vitest）",
+      "command": "npx vitest run",
+      "passed": true,
+      "detail": "45/45 項通過",
+      "durationMs": 3709
+     },
+     {
+      "name": "Python 數學測試（pytest）",
+      "command": "python3 -m pytest -q python/",
+      "passed": true,
+      "detail": "11 項通過",
+      "durationMs": 7704
+     },
+     {
+      "name": "Python Fraction 交叉核算（31 項）重新計算並比對",
+      "command": "python3 python/oi_math.py",
+      "passed": true,
+      "detail": "31 項，與網站使用的 python-crosscheck.json 完全相同",
+      "durationMs": 774
+     },
+     {
+      "name": "21 點無限副牌模型（Python）重新計算並比對",
+      "command": "python3 python/blackjack_inf.py",
+      "passed": true,
+      "detail": "S17 莊家優勢 0.570388%、H17 0.789211%，與已發布資料相同",
+      "durationMs": 2956
+     },
+     {
+      "name": "三張撲克 Ante/Play C 求解器重新編譯、執行並比對",
+      "command": "cc -O2 python/tcp_solver.c && ./tcp_solver",
+      "passed": true,
+      "detail": "表 A 期望值分子 -13733780 ÷ 407170400，與已發布資料相同",
+      "durationMs": 2068
+     },
+     {
+      "name": "三張撲克 Ante/Play Python（numpy）獨立重算並比對 C 結果",
+      "command": "python3 python/tcp_check.py",
+      "passed": true,
+      "detail": "C 與 Python 結果完全一致",
+      "durationMs": 1059
+     },
+     {
+      "name": "電子撲克 C 求解器重新編譯、執行並比對",
+      "command": "cc -O2 python/vp_solver.c && ./vp_solver",
+      "passed": true,
+      "detail": "9/6 返還率 0.995439044、8/5 0.972984338，與已發布資料相同",
+      "durationMs": 7047
+     }
+    ]
+   },
+   "grade": "S",
+   "status": "官方規則＋獨立精確計算",
+   "audited": "2026-12-09",
+   "limitations": [
+    "只計算整副牌從頭發起的「平均」機率；未計算牌靴進行中的條件機率。",
+    "佣金四捨五入規則（例如進位到 0.25 美元）未納入。",
+    "旁注派彩以列出的官方或常見版本為準，其他場館可能不同。"
+   ],
+   "corrections": [
+    {
+     "date": "2026-12-09",
+     "text": "原 AP04 版本將 Demo 基準值列為「已驗證」；V2.0 改為以官方規則＋雙語言精確枚舉取得 S 級後才發布。"
+    },
+    {
+     "date": "2026-12-09",
+     "text": "V2.0｜百家樂 8 副牌：Demo 基準值（待驗證） → S 級：麻州官方規則＋TypeScript／Python 雙實作精確枚舉（核對 MGC 2024-04-11 規則全文的補牌表與派彩後，兩套獨立實作結果逐位相同。）"
+    },
+    {
+     "date": "2026-12-09",
+     "text": "V2.0｜麻州百家樂規則 Panda 8 條文：— → 列入人工審稿（Sec. 8(a)(2) 對 Panda 8 時閒注結算的文字與其他段落不一致；不影響 Panda 8 旁注本身。）"
+    }
+   ]
+  },
+  {
+   "researchId": "baccarat-8d-dragon7",
+   "siteVersion": "V3.1",
+   "buildTime": "2026-12-09T16:32:56.388Z",
+   "sourceCommit": "bef917acda93c74865ddad21a238eed8f2210f39",
+   "game": "百家樂",
+   "bet": "Dragon 7（40:1）",
+   "ruleVersion": "8 副牌・EZ Baccarat 旁注",
+   "rules": [
+    "牌面點數：A＝1、2–9 依面值、10/J/Q/K＝0；合計只取個位數。",
+    "首兩張任一方為 8 或 9（天生牌）時，雙方都不補牌。",
+    "閒家 0–5 點補第三張，6–7 點停牌。",
+    "閒家停牌時，莊家 0–5 點補牌、6–7 點停牌。",
+    "閒家補牌時，莊家依「莊家點數 × 閒家第三張」補牌表決定（見研究模式）。",
+    "莊注勝出時通常抽取 5% 佣金；和局時莊、閒注退回。"
+   ],
+   "officialRule": "Massachusetts Gaming Commission《Rules of the Game: Baccarat》2024-04-11 版（6–8 副牌、和局至少 8:1）",
+   "settlementUnit": "每一局（含和局退回）的初始下注 1 單位",
+   "denominator": "416 × 415 × 414 × 413 × 412 × 411 = 4,998,398,275,503,360 種 6 張牌排列（未用到的牌位以剩餘牌數延伸，統一分母）",
+   "method": "精確枚舉：依序列舉閒 1、閒 2、莊 1、莊 2 與可能的第三張牌，所有權重以 BigInt 整數計算、以分數保存，最後才轉成小數。另以 Python Fraction 機率樹獨立重算，兩者分數逐位相同。",
+   "methodKind": "精確枚舉",
+   "formulas": [
+    {
+     "title": "通用定義",
+     "tex": "EV = Σ P(結果) × 淨損益；HE = −EV ÷ 初始下注；RTP = 1 − HE（以初始投入為分母）"
+    },
+    {
+     "title": "莊注期望值",
+     "tex": "EV = 0.95·P(莊勝) − 1·P(閒勝) + 0·P(和)",
+     "note": "和局淨損益為 0，不可以「排除和局」後再當成分母，否則會得到不同口徑的 1.17%。"
+    },
+    {
+     "title": "莊家優勢",
+     "tex": "HE = −EV ÷ 1（初始下注）"
+    },
+    {
+     "title": "和注 8:1",
+     "tex": "EV = 8·P(和) − 1·(1 − P(和))"
+    },
+    {
+     "title": "組合權重",
+     "tex": "w = Π 剩餘牌數ᵢ ；P = w ÷ 4,998,398,275,503,360"
+    }
+   ],
+   "inputs": [
+    {
+     "outcome": "莊三張 7 點勝出",
+     "netPerInitialUnit": "40",
+     "probabilityExact": "19129247848/848912750595"
+    },
+    {
+     "outcome": "其他",
+     "netPerInitialUnit": "-1",
+     "probabilityExact": "829783502747/848912750595"
+    }
+   ],
+   "results": {
+    "evExact": "-64613588827/848912750595",
+    "houseEdgeExact": "64613588827/848912750595",
+    "ev": -0.07611334472442846,
+    "houseEdge": 0.07611334472442846,
+    "rtp": 0.9238866552755716,
+    "pWin": 0.02253382086037979,
+    "pLoss": 0.9774661791396202,
+    "pPush": 0,
+    "sd": 6.084881783116426
+   },
+   "crossCheck": {
+    "method": "TypeScript × Python（Fraction）",
+    "status": "一致",
+    "detail": "兩套實作的莊家優勢分數逐位相同：64613588827/848912750595"
+   },
+   "publishedComparisons": [],
+   "sources": [
+    {
+     "id": "ma-baccarat",
+     "title": "Rules of the Game: Baccarat（2024-04-11 版）",
+     "publisher": "Massachusetts Gaming Commission",
+     "url": "https://massgaming.com/wp-content/uploads/RULES-Baccarat-4-11-2024.pdf",
+     "type": "官方規則",
+     "accessed": "2026-12-09",
+     "support": {
+      "checked": "2026-12-09",
+      "verdict": "支持",
+      "locator": "補牌表、派彩條文；Sec. 8(a)(2) 另列人工審稿",
+      "claim": "8 副牌補牌規則、和局至少 8:1、EZ 旁注派彩",
+      "method": "以網頁讀取工具取得原文後逐項比對"
+     }
+    },
+    {
+     "id": "nv-ez",
+     "title": "EZ Baccarat Progressive – Version 5（Rules of Play）",
+     "publisher": "Nevada Gaming Control Board",
+     "url": "https://www.gaming.nv.gov/siteassets/content/divisions/technology/rules-of-play/ez-baccarat-progressive---version-5.pdf",
+     "type": "官方規則",
+     "accessed": "2026-12-09",
+     "support": null
+    }
+   ],
+   "programs": [
+    "src/engine/baccarat.ts",
+    "python/oi_math.py"
+   ],
+   "tests": {
+    "runAt": "2026-12-09T16:32:56.044Z",
+    "passed": 8,
+    "total": 8,
+    "results": [
+     {
+      "name": "TypeScript 型別檢查",
+      "command": "npx tsc --noEmit",
+      "passed": true,
+      "detail": "0 個型別錯誤",
+      "durationMs": 7644
+     },
+     {
+      "name": "TypeScript 數學引擎單元測試（Vitest）",
+      "command": "npx vitest run",
+      "passed": true,
+      "detail": "45/45 項通過",
+      "durationMs": 3709
+     },
+     {
+      "name": "Python 數學測試（pytest）",
+      "command": "python3 -m pytest -q python/",
+      "passed": true,
+      "detail": "11 項通過",
+      "durationMs": 7704
+     },
+     {
+      "name": "Python Fraction 交叉核算（31 項）重新計算並比對",
+      "command": "python3 python/oi_math.py",
+      "passed": true,
+      "detail": "31 項，與網站使用的 python-crosscheck.json 完全相同",
+      "durationMs": 774
+     },
+     {
+      "name": "21 點無限副牌模型（Python）重新計算並比對",
+      "command": "python3 python/blackjack_inf.py",
+      "passed": true,
+      "detail": "S17 莊家優勢 0.570388%、H17 0.789211%，與已發布資料相同",
+      "durationMs": 2956
+     },
+     {
+      "name": "三張撲克 Ante/Play C 求解器重新編譯、執行並比對",
+      "command": "cc -O2 python/tcp_solver.c && ./tcp_solver",
+      "passed": true,
+      "detail": "表 A 期望值分子 -13733780 ÷ 407170400，與已發布資料相同",
+      "durationMs": 2068
+     },
+     {
+      "name": "三張撲克 Ante/Play Python（numpy）獨立重算並比對 C 結果",
+      "command": "python3 python/tcp_check.py",
+      "passed": true,
+      "detail": "C 與 Python 結果完全一致",
+      "durationMs": 1059
+     },
+     {
+      "name": "電子撲克 C 求解器重新編譯、執行並比對",
+      "command": "cc -O2 python/vp_solver.c && ./vp_solver",
+      "passed": true,
+      "detail": "9/6 返還率 0.995439044、8/5 0.972984338，與已發布資料相同",
+      "durationMs": 7047
+     }
+    ]
+   },
+   "grade": "S",
+   "status": "官方規則＋獨立精確計算",
+   "audited": "2026-12-09",
+   "limitations": [
+    "只計算整副牌從頭發起的「平均」機率；未計算牌靴進行中的條件機率。",
+    "佣金四捨五入規則（例如進位到 0.25 美元）未納入。",
+    "旁注派彩以列出的官方或常見版本為準，其他場館可能不同。"
+   ],
+   "corrections": [
+    {
+     "date": "2026-12-09",
+     "text": "原 AP04 版本將 Demo 基準值列為「已驗證」；V2.0 改為以官方規則＋雙語言精確枚舉取得 S 級後才發布。"
+    },
+    {
+     "date": "2026-12-09",
+     "text": "V2.0｜百家樂 8 副牌：Demo 基準值（待驗證） → S 級：麻州官方規則＋TypeScript／Python 雙實作精確枚舉（核對 MGC 2024-04-11 規則全文的補牌表與派彩後，兩套獨立實作結果逐位相同。）"
+    },
+    {
+     "date": "2026-12-09",
+     "text": "V2.0｜麻州百家樂規則 Panda 8 條文：— → 列入人工審稿（Sec. 8(a)(2) 對 Panda 8 時閒注結算的文字與其他段落不一致；不影響 Panda 8 旁注本身。）"
+    }
+   ]
+  },
+  {
+   "researchId": "baccarat-8d-panda8",
+   "siteVersion": "V3.1",
+   "buildTime": "2026-12-09T16:32:56.388Z",
+   "sourceCommit": "bef917acda93c74865ddad21a238eed8f2210f39",
+   "game": "百家樂",
+   "bet": "Panda 8（25:1）",
+   "ruleVersion": "8 副牌・EZ Baccarat 旁注",
+   "rules": [
+    "牌面點數：A＝1、2–9 依面值、10/J/Q/K＝0；合計只取個位數。",
+    "首兩張任一方為 8 或 9（天生牌）時，雙方都不補牌。",
+    "閒家 0–5 點補第三張，6–7 點停牌。",
+    "閒家停牌時，莊家 0–5 點補牌、6–7 點停牌。",
+    "閒家補牌時，莊家依「莊家點數 × 閒家第三張」補牌表決定（見研究模式）。",
+    "莊注勝出時通常抽取 5% 佣金；和局時莊、閒注退回。"
+   ],
+   "officialRule": "Massachusetts Gaming Commission《Rules of the Game: Baccarat》2024-04-11 版（6–8 副牌、和局至少 8:1）",
+   "settlementUnit": "每一局（含和局退回）的初始下注 1 單位",
+   "denominator": "416 × 415 × 414 × 413 × 412 × 411 = 4,998,398,275,503,360 種 6 張牌排列（未用到的牌位以剩餘牌數延伸，統一分母）",
+   "method": "精確枚舉：依序列舉閒 1、閒 2、莊 1、莊 2 與可能的第三張牌，所有權重以 BigInt 整數計算、以分數保存，最後才轉成小數。另以 Python Fraction 機率樹獨立重算，兩者分數逐位相同。",
+   "methodKind": "精確枚舉",
+   "formulas": [
+    {
+     "title": "通用定義",
+     "tex": "EV = Σ P(結果) × 淨損益；HE = −EV ÷ 初始下注；RTP = 1 − HE（以初始投入為分母）"
+    },
+    {
+     "title": "莊注期望值",
+     "tex": "EV = 0.95·P(莊勝) − 1·P(閒勝) + 0·P(和)",
+     "note": "和局淨損益為 0，不可以「排除和局」後再當成分母，否則會得到不同口徑的 1.17%。"
+    },
+    {
+     "title": "莊家優勢",
+     "tex": "HE = −EV ÷ 1（初始下注）"
+    },
+    {
+     "title": "和注 8:1",
+     "tex": "EV = 8·P(和) − 1·(1 − P(和))"
+    },
+    {
+     "title": "組合權重",
+     "tex": "w = Π 剩餘牌數ᵢ ；P = w ÷ 4,998,398,275,503,360"
+    }
+   ],
+   "inputs": [
+    {
+     "outcome": "閒三張 8 點勝出",
+     "netPerInitialUnit": "25",
+     "probabilityExact": "674456106496/19524993263685"
+    },
+    {
+     "outcome": "其他",
+     "netPerInitialUnit": "-1",
+     "probabilityExact": "18850537157189/19524993263685"
+    }
+   ],
+   "results": {
+    "evExact": "-153010345753/1501922558745",
+    "houseEdgeExact": "153010345753/1501922558745",
+    "ev": -0.10187632169321352,
+    "houseEdge": 0.10187632169321352,
+    "rtp": 0.8981236783067864,
+    "pWin": 0.03454321839641487,
+    "pLoss": 0.9654567816035852,
+    "pPush": 0,
+    "sd": 4.74811430932756
+   },
+   "crossCheck": {
+    "method": "TypeScript × Python（Fraction）",
+    "status": "一致",
+    "detail": "兩套實作的莊家優勢分數逐位相同：153010345753/1501922558745"
+   },
+   "publishedComparisons": [],
+   "sources": [
+    {
+     "id": "ma-baccarat",
+     "title": "Rules of the Game: Baccarat（2024-04-11 版）",
+     "publisher": "Massachusetts Gaming Commission",
+     "url": "https://massgaming.com/wp-content/uploads/RULES-Baccarat-4-11-2024.pdf",
+     "type": "官方規則",
+     "accessed": "2026-12-09",
+     "support": {
+      "checked": "2026-12-09",
+      "verdict": "支持",
+      "locator": "補牌表、派彩條文；Sec. 8(a)(2) 另列人工審稿",
+      "claim": "8 副牌補牌規則、和局至少 8:1、EZ 旁注派彩",
+      "method": "以網頁讀取工具取得原文後逐項比對"
+     }
+    },
+    {
+     "id": "nv-ez",
+     "title": "EZ Baccarat Progressive – Version 5（Rules of Play）",
+     "publisher": "Nevada Gaming Control Board",
+     "url": "https://www.gaming.nv.gov/siteassets/content/divisions/technology/rules-of-play/ez-baccarat-progressive---version-5.pdf",
+     "type": "官方規則",
+     "accessed": "2026-12-09",
+     "support": null
+    },
+    {
+     "id": "lva-ez",
+     "title": "EZ Baccarat（Question of the Day）",
+     "publisher": "Las Vegas Advisor",
+     "url": "https://www.lasvegasadvisor.com/question/ez-baccarat/",
+     "type": "第三方研究",
+     "accessed": "2026-12-09",
+     "support": null
+    }
+   ],
+   "programs": [
+    "src/engine/baccarat.ts",
+    "python/oi_math.py"
+   ],
+   "tests": {
+    "runAt": "2026-12-09T16:32:56.044Z",
+    "passed": 8,
+    "total": 8,
+    "results": [
+     {
+      "name": "TypeScript 型別檢查",
+      "command": "npx tsc --noEmit",
+      "passed": true,
+      "detail": "0 個型別錯誤",
+      "durationMs": 7644
+     },
+     {
+      "name": "TypeScript 數學引擎單元測試（Vitest）",
+      "command": "npx vitest run",
+      "passed": true,
+      "detail": "45/45 項通過",
+      "durationMs": 3709
+     },
+     {
+      "name": "Python 數學測試（pytest）",
+      "command": "python3 -m pytest -q python/",
+      "passed": true,
+      "detail": "11 項通過",
+      "durationMs": 7704
+     },
+     {
+      "name": "Python Fraction 交叉核算（31 項）重新計算並比對",
+      "command": "python3 python/oi_math.py",
+      "passed": true,
+      "detail": "31 項，與網站使用的 python-crosscheck.json 完全相同",
+      "durationMs": 774
+     },
+     {
+      "name": "21 點無限副牌模型（Python）重新計算並比對",
+      "command": "python3 python/blackjack_inf.py",
+      "passed": true,
+      "detail": "S17 莊家優勢 0.570388%、H17 0.789211%，與已發布資料相同",
+      "durationMs": 2956
+     },
+     {
+      "name": "三張撲克 Ante/Play C 求解器重新編譯、執行並比對",
+      "command": "cc -O2 python/tcp_solver.c && ./tcp_solver",
+      "passed": true,
+      "detail": "表 A 期望值分子 -13733780 ÷ 407170400，與已發布資料相同",
+      "durationMs": 2068
+     },
+     {
+      "name": "三張撲克 Ante/Play Python（numpy）獨立重算並比對 C 結果",
+      "command": "python3 python/tcp_check.py",
+      "passed": true,
+      "detail": "C 與 Python 結果完全一致",
+      "durationMs": 1059
+     },
+     {
+      "name": "電子撲克 C 求解器重新編譯、執行並比對",
+      "command": "cc -O2 python/vp_solver.c && ./vp_solver",
+      "passed": true,
+      "detail": "9/6 返還率 0.995439044、8/5 0.972984338，與已發布資料相同",
+      "durationMs": 7047
+     }
+    ]
+   },
+   "grade": "S",
+   "status": "官方規則＋獨立精確計算",
+   "audited": "2026-12-09",
+   "limitations": [
+    "只計算整副牌從頭發起的「平均」機率；未計算牌靴進行中的條件機率。",
+    "佣金四捨五入規則（例如進位到 0.25 美元）未納入。",
+    "旁注派彩以列出的官方或常見版本為準，其他場館可能不同。",
+    "麻州規則 Sec. 8(a)(2) 對 Panda 8 時閒注結算的文字有內部不一致，已列入人工審稿。本站以「閒注照常 1:1」建模，不影響 Panda 8 旁注本身。"
+   ],
+   "corrections": [
+    {
+     "date": "2026-12-09",
+     "text": "原 AP04 版本將 Demo 基準值列為「已驗證」；V2.0 改為以官方規則＋雙語言精確枚舉取得 S 級後才發布。"
+    },
+    {
+     "date": "2026-12-09",
+     "text": "V2.0｜百家樂 8 副牌：Demo 基準值（待驗證） → S 級：麻州官方規則＋TypeScript／Python 雙實作精確枚舉（核對 MGC 2024-04-11 規則全文的補牌表與派彩後，兩套獨立實作結果逐位相同。）"
+    },
+    {
+     "date": "2026-12-09",
+     "text": "V2.0｜麻州百家樂規則 Panda 8 條文：— → 列入人工審稿（Sec. 8(a)(2) 對 Panda 8 時閒注結算的文字與其他段落不一致；不影響 Panda 8 旁注本身。）"
+    }
+   ]
+  },
+  {
+   "researchId": "baccarat-8d-playerPair",
+   "siteVersion": "V3.1",
+   "buildTime": "2026-12-09T16:32:56.388Z",
+   "sourceCommit": "bef917acda93c74865ddad21a238eed8f2210f39",
+   "game": "百家樂",
+   "bet": "閒對子（11:1）",
+   "ruleVersion": "8 副牌・前兩張同牌面",
+   "rules": [
+    "牌面點數：A＝1、2–9 依面值、10/J/Q/K＝0；合計只取個位數。",
+    "首兩張任一方為 8 或 9（天生牌）時，雙方都不補牌。",
+    "閒家 0–5 點補第三張，6–7 點停牌。",
+    "閒家停牌時，莊家 0–5 點補牌、6–7 點停牌。",
+    "閒家補牌時，莊家依「莊家點數 × 閒家第三張」補牌表決定（見研究模式）。",
+    "莊注勝出時通常抽取 5% 佣金；和局時莊、閒注退回。"
+   ],
+   "officialRule": "Massachusetts Gaming Commission《Rules of the Game: Baccarat》2024-04-11 版（6–8 副牌、和局至少 8:1）",
+   "settlementUnit": "每一局（含和局退回）的初始下注 1 單位",
+   "denominator": "416 × 415 × 414 × 413 × 412 × 411 = 4,998,398,275,503,360 種 6 張牌排列（未用到的牌位以剩餘牌數延伸，統一分母）",
+   "method": "精確枚舉：依序列舉閒 1、閒 2、莊 1、莊 2 與可能的第三張牌，所有權重以 BigInt 整數計算、以分數保存，最後才轉成小數。另以 Python Fraction 機率樹獨立重算，兩者分數逐位相同。",
+   "methodKind": "精確枚舉",
+   "formulas": [
+    {
+     "title": "通用定義",
+     "tex": "EV = Σ P(結果) × 淨損益；HE = −EV ÷ 初始下注；RTP = 1 − HE（以初始投入為分母）"
+    },
+    {
+     "title": "莊注期望值",
+     "tex": "EV = 0.95·P(莊勝) − 1·P(閒勝) + 0·P(和)",
+     "note": "和局淨損益為 0，不可以「排除和局」後再當成分母，否則會得到不同口徑的 1.17%。"
+    },
+    {
+     "title": "莊家優勢",
+     "tex": "HE = −EV ÷ 1（初始下注）"
+    },
+    {
+     "title": "和注 8:1",
+     "tex": "EV = 8·P(和) − 1·(1 − P(和))"
+    },
+    {
+     "title": "組合權重",
+     "tex": "w = Π 剩餘牌數ᵢ ；P = w ÷ 4,998,398,275,503,360"
+    }
+   ],
+   "inputs": [
+    {
+     "outcome": "閒前兩張同牌面",
+     "netPerInitialUnit": "11",
+     "probabilityExact": "31/415"
+    },
+    {
+     "outcome": "其他",
+     "netPerInitialUnit": "-1",
+     "probabilityExact": "384/415"
+    }
+   ],
+   "results": {
+    "evExact": "-43/415",
+    "houseEdgeExact": "43/415",
+    "ev": -0.1036144578313253,
+    "houseEdge": 0.1036144578313253,
+    "rtp": 0.8963855421686747,
+    "pWin": 0.0746987951807229,
+    "pLoss": 0.925301204819277,
+    "pPush": 0,
+    "sd": 3.154856488941306
+   },
+   "crossCheck": {
+    "method": "TypeScript × Python（Fraction）",
+    "status": "一致",
+    "detail": "兩套實作的莊家優勢分數逐位相同：43/415"
+   },
+   "publishedComparisons": [],
+   "sources": [
+    {
+     "id": "woo",
+     "title": "Wizard of Odds",
+     "publisher": "Wizard of Odds",
+     "url": "https://wizardofodds.com/",
+     "type": "第三方研究",
+     "accessed": "2026-12-09",
+     "support": null
+    }
+   ],
+   "programs": [
+    "src/engine/baccarat.ts",
+    "python/oi_math.py"
+   ],
+   "tests": {
+    "runAt": "2026-12-09T16:32:56.044Z",
+    "passed": 8,
+    "total": 8,
+    "results": [
+     {
+      "name": "TypeScript 型別檢查",
+      "command": "npx tsc --noEmit",
+      "passed": true,
+      "detail": "0 個型別錯誤",
+      "durationMs": 7644
+     },
+     {
+      "name": "TypeScript 數學引擎單元測試（Vitest）",
+      "command": "npx vitest run",
+      "passed": true,
+      "detail": "45/45 項通過",
+      "durationMs": 3709
+     },
+     {
+      "name": "Python 數學測試（pytest）",
+      "command": "python3 -m pytest -q python/",
+      "passed": true,
+      "detail": "11 項通過",
+      "durationMs": 7704
+     },
+     {
+      "name": "Python Fraction 交叉核算（31 項）重新計算並比對",
+      "command": "python3 python/oi_math.py",
+      "passed": true,
+      "detail": "31 項，與網站使用的 python-crosscheck.json 完全相同",
+      "durationMs": 774
+     },
+     {
+      "name": "21 點無限副牌模型（Python）重新計算並比對",
+      "command": "python3 python/blackjack_inf.py",
+      "passed": true,
+      "detail": "S17 莊家優勢 0.570388%、H17 0.789211%，與已發布資料相同",
+      "durationMs": 2956
+     },
+     {
+      "name": "三張撲克 Ante/Play C 求解器重新編譯、執行並比對",
+      "command": "cc -O2 python/tcp_solver.c && ./tcp_solver",
+      "passed": true,
+      "detail": "表 A 期望值分子 -13733780 ÷ 407170400，與已發布資料相同",
+      "durationMs": 2068
+     },
+     {
+      "name": "三張撲克 Ante/Play Python（numpy）獨立重算並比對 C 結果",
+      "command": "python3 python/tcp_check.py",
+      "passed": true,
+      "detail": "C 與 Python 結果完全一致",
+      "durationMs": 1059
+     },
+     {
+      "name": "電子撲克 C 求解器重新編譯、執行並比對",
+      "command": "cc -O2 python/vp_solver.c && ./vp_solver",
+      "passed": true,
+      "detail": "9/6 返還率 0.995439044、8/5 0.972984338，與已發布資料相同",
+      "durationMs": 7047
+     }
+    ]
+   },
+   "grade": "A",
+   "status": "條件式成立",
+   "audited": "2026-12-09",
+   "limitations": [
+    "只計算整副牌從頭發起的「平均」機率；未計算牌靴進行中的條件機率。",
+    "佣金四捨五入規則（例如進位到 0.25 美元）未納入。",
+    "旁注派彩以列出的官方或常見版本為準，其他場館可能不同。",
+    "11:1 為常見派彩，未取得官方文件。"
+   ],
+   "corrections": [
+    {
+     "date": "2026-12-09",
+     "text": "原 AP04 版本將 Demo 基準值列為「已驗證」；V2.0 改為以官方規則＋雙語言精確枚舉取得 S 級後才發布。"
+    },
+    {
+     "date": "2026-12-09",
+     "text": "V2.0｜百家樂 8 副牌：Demo 基準值（待驗證） → S 級：麻州官方規則＋TypeScript／Python 雙實作精確枚舉（核對 MGC 2024-04-11 規則全文的補牌表與派彩後，兩套獨立實作結果逐位相同。）"
+    },
+    {
+     "date": "2026-12-09",
+     "text": "V2.0｜麻州百家樂規則 Panda 8 條文：— → 列入人工審稿（Sec. 8(a)(2) 對 Panda 8 時閒注結算的文字與其他段落不一致；不影響 Panda 8 旁注本身。）"
+    }
+   ]
+  },
+  {
+   "researchId": "roulette-eu-even",
+   "siteVersion": "V3.1",
+   "buildTime": "2026-12-09T16:32:56.388Z",
+   "sourceCommit": "bef917acda93c74865ddad21a238eed8f2210f39",
+   "game": "輪盤",
+   "bet": "紅／黑（1:1）",
+   "ruleVersion": "歐式單零・遇零全輸",
+   "rules": [
+    "號碼 1–36 加上 0（單零）、0 與 00（雙零）、或 0/00/000（三零）。",
+    "單號付 35:1、雙號 17:1、街注 11:1、角注 8:1、六號線 5:1、打 2:1、紅黑等 1:1。",
+    "外圍注開出零時預設全輸；法式規則可能退一半或入獄。"
+   ],
+   "officialRule": "各司法管轄區規則不同；本頁以標準派彩建模，法式規則版本分別列出",
+   "settlementUnit": "每轉初始下注 1 單位",
+   "denominator": "單零 37、雙零 38、三零 39 個等機率號碼格",
+   "method": "封閉公式＋精確分數；自動化測試同時驗證 P(淨贏)＋P(淨輸)＋P(打平)＝1。",
+   "methodKind": "封閉公式",
+   "formulas": [
+    {
+     "title": "通用定義",
+     "tex": "EV = Σ P(結果) × 淨損益；HE = −EV ÷ 初始下注；RTP = 1 − HE（以初始投入為分母）"
+    },
+    {
+     "title": "任一注型（覆蓋 k 格、淨派彩 b:1）",
+     "tex": "EV = (k·(b+1) − N) ÷ N",
+     "note": "標準派彩下 k·(b+1) = 36，因此 EV = −(N−36)/N。"
+    },
+    {
+     "title": "La Partage",
+     "tex": "EV = 18/37 − 18/37 − ½·1/37 = −1/74"
+    },
+    {
+     "title": "En Prison（單次）",
+     "tex": "EV = −(1/37)·(19/37) = −19/1369"
+    }
+   ],
+   "inputs": [
+    {
+     "outcome": "命中顏色",
+     "netPerInitialUnit": "1",
+     "probabilityExact": "18/37"
+    },
+    {
+     "outcome": "未命中（含開出零）",
+     "netPerInitialUnit": "-1",
+     "probabilityExact": "19/37"
+    }
+   ],
+   "results": {
+    "evExact": "-1/37",
+    "houseEdgeExact": "1/37",
+    "ev": -0.02702702702702703,
+    "houseEdge": 0.02702702702702703,
+    "rtp": 0.9729729729729729,
+    "pWin": 0.48648648648648646,
+    "pLoss": 0.5135135135135135,
+    "pPush": 0,
+    "sd": 0.9996347031841583
+   },
+   "crossCheck": {
+    "method": "TypeScript × Python（Fraction）",
+    "status": "一致",
+    "detail": "兩套實作的莊家優勢分數逐位相同：1/37"
+   },
+   "publishedComparisons": [],
+   "sources": [
+    {
+     "id": "ma-rules-index",
+     "title": "Table Games Rules（核准遊戲規則索引）",
+     "publisher": "Massachusetts Gaming Commission",
+     "url": "https://massgaming.com/regulations/table-games-rules/",
+     "type": "官方規則",
+     "accessed": "2026-12-09",
+     "support": null
+    }
+   ],
+   "programs": [
+    "src/engine/games.ts",
+    "python/oi_math.py"
+   ],
+   "tests": {
+    "runAt": "2026-12-09T16:32:56.044Z",
+    "passed": 8,
+    "total": 8,
+    "results": [
+     {
+      "name": "TypeScript 型別檢查",
+      "command": "npx tsc --noEmit",
+      "passed": true,
+      "detail": "0 個型別錯誤",
+      "durationMs": 7644
+     },
+     {
+      "name": "TypeScript 數學引擎單元測試（Vitest）",
+      "command": "npx vitest run",
+      "passed": true,
+      "detail": "45/45 項通過",
+      "durationMs": 3709
+     },
+     {
+      "name": "Python 數學測試（pytest）",
+      "command": "python3 -m pytest -q python/",
+      "passed": true,
+      "detail": "11 項通過",
+      "durationMs": 7704
+     },
+     {
+      "name": "Python Fraction 交叉核算（31 項）重新計算並比對",
+      "command": "python3 python/oi_math.py",
+      "passed": true,
+      "detail": "31 項，與網站使用的 python-crosscheck.json 完全相同",
+      "durationMs": 774
+     },
+     {
+      "name": "21 點無限副牌模型（Python）重新計算並比對",
+      "command": "python3 python/blackjack_inf.py",
+      "passed": true,
+      "detail": "S17 莊家優勢 0.570388%、H17 0.789211%，與已發布資料相同",
+      "durationMs": 2956
+     },
+     {
+      "name": "三張撲克 Ante/Play C 求解器重新編譯、執行並比對",
+      "command": "cc -O2 python/tcp_solver.c && ./tcp_solver",
+      "passed": true,
+      "detail": "表 A 期望值分子 -13733780 ÷ 407170400，與已發布資料相同",
+      "durationMs": 2068
+     },
+     {
+      "name": "三張撲克 Ante/Play Python（numpy）獨立重算並比對 C 結果",
+      "command": "python3 python/tcp_check.py",
+      "passed": true,
+      "detail": "C 與 Python 結果完全一致",
+      "durationMs": 1059
+     },
+     {
+      "name": "電子撲克 C 求解器重新編譯、執行並比對",
+      "command": "cc -O2 python/vp_solver.c && ./vp_solver",
+      "passed": true,
+      "detail": "9/6 返還率 0.995439044、8/5 0.972984338，與已發布資料相同",
+      "durationMs": 7047
+     }
+    ]
+   },
+   "grade": "A",
+   "status": "條件式成立",
+   "audited": "2026-12-09",
+   "limitations": [
+    "假設輪盤公平且各格機率相等；實體設備偏差不在研究範圍內。"
+   ],
+   "corrections": [
+    {
+     "date": "2026-12-09",
+     "text": "En Prison 拆分為「單次入獄」與「1/74 版本」兩個規則版本，不再共用 1.35%。"
+    },
+    {
+     "date": "2026-12-09",
+     "text": "V2.0｜輪盤 En Prison：與 La Partage 共用 1.35% → 單次入獄版本 19/1369 ≈ 1.388%；1/74 版本另列（規則版本不同導致數值不同。）"
+    }
+   ]
+  },
+  {
+   "researchId": "roulette-eu-straight",
+   "siteVersion": "V3.1",
+   "buildTime": "2026-12-09T16:32:56.388Z",
+   "sourceCommit": "bef917acda93c74865ddad21a238eed8f2210f39",
+   "game": "輪盤",
+   "bet": "單號（35:1）",
+   "ruleVersion": "歐式單零",
+   "rules": [
+    "號碼 1–36 加上 0（單零）、0 與 00（雙零）、或 0/00/000（三零）。",
+    "單號付 35:1、雙號 17:1、街注 11:1、角注 8:1、六號線 5:1、打 2:1、紅黑等 1:1。",
+    "外圍注開出零時預設全輸；法式規則可能退一半或入獄。"
+   ],
+   "officialRule": "各司法管轄區規則不同；本頁以標準派彩建模，法式規則版本分別列出",
+   "settlementUnit": "每轉初始下注 1 單位",
+   "denominator": "單零 37、雙零 38、三零 39 個等機率號碼格",
+   "method": "封閉公式＋精確分數；自動化測試同時驗證 P(淨贏)＋P(淨輸)＋P(打平)＝1。",
+   "methodKind": "封閉公式",
+   "formulas": [
+    {
+     "title": "通用定義",
+     "tex": "EV = Σ P(結果) × 淨損益；HE = −EV ÷ 初始下注；RTP = 1 − HE（以初始投入為分母）"
+    },
+    {
+     "title": "任一注型（覆蓋 k 格、淨派彩 b:1）",
+     "tex": "EV = (k·(b+1) − N) ÷ N",
+     "note": "標準派彩下 k·(b+1) = 36，因此 EV = −(N−36)/N。"
+    },
+    {
+     "title": "La Partage",
+     "tex": "EV = 18/37 − 18/37 − ½·1/37 = −1/74"
+    },
+    {
+     "title": "En Prison（單次）",
+     "tex": "EV = −(1/37)·(19/37) = −19/1369"
+    }
+   ],
+   "inputs": [
+    {
+     "outcome": "命中（1 個號碼）",
+     "netPerInitialUnit": "35",
+     "probabilityExact": "1/37"
+    },
+    {
+     "outcome": "未命中",
+     "netPerInitialUnit": "-1",
+     "probabilityExact": "36/37"
+    }
+   ],
+   "results": {
+    "evExact": "-1/37",
+    "houseEdgeExact": "1/37",
+    "ev": -0.02702702702702703,
+    "houseEdge": 0.02702702702702703,
+    "rtp": 0.9729729729729729,
+    "pWin": 0.02702702702702703,
+    "pLoss": 0.9729729729729729,
+    "pPush": 0,
+    "sd": 5.837837837837838
+   },
+   "crossCheck": {
+    "method": "TypeScript × Python（Fraction）",
+    "status": "一致",
+    "detail": "兩套實作的莊家優勢分數逐位相同：1/37"
+   },
+   "publishedComparisons": [],
+   "sources": [
+    {
+     "id": "ma-rules-index",
+     "title": "Table Games Rules（核准遊戲規則索引）",
+     "publisher": "Massachusetts Gaming Commission",
+     "url": "https://massgaming.com/regulations/table-games-rules/",
+     "type": "官方規則",
+     "accessed": "2026-12-09",
+     "support": null
+    }
+   ],
+   "programs": [
+    "src/engine/games.ts",
+    "python/oi_math.py"
+   ],
+   "tests": {
+    "runAt": "2026-12-09T16:32:56.044Z",
+    "passed": 8,
+    "total": 8,
+    "results": [
+     {
+      "name": "TypeScript 型別檢查",
+      "command": "npx tsc --noEmit",
+      "passed": true,
+      "detail": "0 個型別錯誤",
+      "durationMs": 7644
+     },
+     {
+      "name": "TypeScript 數學引擎單元測試（Vitest）",
+      "command": "npx vitest run",
+      "passed": true,
+      "detail": "45/45 項通過",
+      "durationMs": 3709
+     },
+     {
+      "name": "Python 數學測試（pytest）",
+      "command": "python3 -m pytest -q python/",
+      "passed": true,
+      "detail": "11 項通過",
+      "durationMs": 7704
+     },
+     {
+      "name": "Python Fraction 交叉核算（31 項）重新計算並比對",
+      "command": "python3 python/oi_math.py",
+      "passed": true,
+      "detail": "31 項，與網站使用的 python-crosscheck.json 完全相同",
+      "durationMs": 774
+     },
+     {
+      "name": "21 點無限副牌模型（Python）重新計算並比對",
+      "command": "python3 python/blackjack_inf.py",
+      "passed": true,
+      "detail": "S17 莊家優勢 0.570388%、H17 0.789211%，與已發布資料相同",
+      "durationMs": 2956
+     },
+     {
+      "name": "三張撲克 Ante/Play C 求解器重新編譯、執行並比對",
+      "command": "cc -O2 python/tcp_solver.c && ./tcp_solver",
+      "passed": true,
+      "detail": "表 A 期望值分子 -13733780 ÷ 407170400，與已發布資料相同",
+      "durationMs": 2068
+     },
+     {
+      "name": "三張撲克 Ante/Play Python（numpy）獨立重算並比對 C 結果",
+      "command": "python3 python/tcp_check.py",
+      "passed": true,
+      "detail": "C 與 Python 結果完全一致",
+      "durationMs": 1059
+     },
+     {
+      "name": "電子撲克 C 求解器重新編譯、執行並比對",
+      "command": "cc -O2 python/vp_solver.c && ./vp_solver",
+      "passed": true,
+      "detail": "9/6 返還率 0.995439044、8/5 0.972984338，與已發布資料相同",
+      "durationMs": 7047
+     }
+    ]
+   },
+   "grade": "A",
+   "status": "條件式成立",
+   "audited": "2026-12-09",
+   "limitations": [
+    "假設輪盤公平且各格機率相等；實體設備偏差不在研究範圍內。"
+   ],
+   "corrections": [
+    {
+     "date": "2026-12-09",
+     "text": "En Prison 拆分為「單次入獄」與「1/74 版本」兩個規則版本，不再共用 1.35%。"
+    },
+    {
+     "date": "2026-12-09",
+     "text": "V2.0｜輪盤 En Prison：與 La Partage 共用 1.35% → 單次入獄版本 19/1369 ≈ 1.388%；1/74 版本另列（規則版本不同導致數值不同。）"
+    }
+   ]
+  },
+  {
+   "researchId": "roulette-fr-partage",
+   "siteVersion": "V3.1",
+   "buildTime": "2026-12-09T16:32:56.388Z",
+   "sourceCommit": "bef917acda93c74865ddad21a238eed8f2210f39",
+   "game": "輪盤",
+   "bet": "紅／黑（La Partage）",
+   "ruleVersion": "法式單零・遇零退半",
+   "rules": [
+    "號碼 1–36 加上 0（單零）、0 與 00（雙零）、或 0/00/000（三零）。",
+    "單號付 35:1、雙號 17:1、街注 11:1、角注 8:1、六號線 5:1、打 2:1、紅黑等 1:1。",
+    "外圍注開出零時預設全輸；法式規則可能退一半或入獄。"
+   ],
+   "officialRule": "各司法管轄區規則不同；本頁以標準派彩建模，法式規則版本分別列出",
+   "settlementUnit": "每轉初始下注 1 單位",
+   "denominator": "單零 37、雙零 38、三零 39 個等機率號碼格",
+   "method": "封閉公式＋精確分數；自動化測試同時驗證 P(淨贏)＋P(淨輸)＋P(打平)＝1。",
+   "methodKind": "封閉公式",
+   "formulas": [
+    {
+     "title": "通用定義",
+     "tex": "EV = Σ P(結果) × 淨損益；HE = −EV ÷ 初始下注；RTP = 1 − HE（以初始投入為分母）"
+    },
+    {
+     "title": "任一注型（覆蓋 k 格、淨派彩 b:1）",
+     "tex": "EV = (k·(b+1) − N) ÷ N",
+     "note": "標準派彩下 k·(b+1) = 36，因此 EV = −(N−36)/N。"
+    },
+    {
+     "title": "La Partage",
+     "tex": "EV = 18/37 − 18/37 − ½·1/37 = −1/74"
+    },
+    {
+     "title": "En Prison（單次）",
+     "tex": "EV = −(1/37)·(19/37) = −19/1369"
+    }
+   ],
+   "inputs": [
+    {
+     "outcome": "命中顏色",
+     "netPerInitialUnit": "1",
+     "probabilityExact": "18/37"
+    },
+    {
+     "outcome": "未命中",
+     "netPerInitialUnit": "-1",
+     "probabilityExact": "18/37"
+    },
+    {
+     "outcome": "開出 0：退還一半",
+     "netPerInitialUnit": "-1/2",
+     "probabilityExact": "1/37"
+    }
+   ],
+   "results": {
+    "evExact": "-1/74",
+    "houseEdgeExact": "1/74",
+    "ev": -0.013513513513513513,
+    "houseEdge": 0.013513513513513513,
+    "rtp": 0.9864864864864865,
+    "pWin": 0.48648648648648646,
+    "pLoss": 0.5135135135135135,
+    "pPush": 0,
+    "sd": 0.98972072560003
+   },
+   "crossCheck": {
+    "method": "TypeScript × Python（Fraction）",
+    "status": "一致",
+    "detail": "兩套實作的莊家優勢分數逐位相同：1/74"
+   },
+   "publishedComparisons": [],
+   "sources": [
+    {
+     "id": "woo",
+     "title": "Wizard of Odds",
+     "publisher": "Wizard of Odds",
+     "url": "https://wizardofodds.com/",
+     "type": "第三方研究",
+     "accessed": "2026-12-09",
+     "support": null
+    }
+   ],
+   "programs": [
+    "src/engine/games.ts",
+    "python/oi_math.py"
+   ],
+   "tests": {
+    "runAt": "2026-12-09T16:32:56.044Z",
+    "passed": 8,
+    "total": 8,
+    "results": [
+     {
+      "name": "TypeScript 型別檢查",
+      "command": "npx tsc --noEmit",
+      "passed": true,
+      "detail": "0 個型別錯誤",
+      "durationMs": 7644
+     },
+     {
+      "name": "TypeScript 數學引擎單元測試（Vitest）",
+      "command": "npx vitest run",
+      "passed": true,
+      "detail": "45/45 項通過",
+      "durationMs": 3709
+     },
+     {
+      "name": "Python 數學測試（pytest）",
+      "command": "python3 -m pytest -q python/",
+      "passed": true,
+      "detail": "11 項通過",
+      "durationMs": 7704
+     },
+     {
+      "name": "Python Fraction 交叉核算（31 項）重新計算並比對",
+      "command": "python3 python/oi_math.py",
+      "passed": true,
+      "detail": "31 項，與網站使用的 python-crosscheck.json 完全相同",
+      "durationMs": 774
+     },
+     {
+      "name": "21 點無限副牌模型（Python）重新計算並比對",
+      "command": "python3 python/blackjack_inf.py",
+      "passed": true,
+      "detail": "S17 莊家優勢 0.570388%、H17 0.789211%，與已發布資料相同",
+      "durationMs": 2956
+     },
+     {
+      "name": "三張撲克 Ante/Play C 求解器重新編譯、執行並比對",
+      "command": "cc -O2 python/tcp_solver.c && ./tcp_solver",
+      "passed": true,
+      "detail": "表 A 期望值分子 -13733780 ÷ 407170400，與已發布資料相同",
+      "durationMs": 2068
+     },
+     {
+      "name": "三張撲克 Ante/Play Python（numpy）獨立重算並比對 C 結果",
+      "command": "python3 python/tcp_check.py",
+      "passed": true,
+      "detail": "C 與 Python 結果完全一致",
+      "durationMs": 1059
+     },
+     {
+      "name": "電子撲克 C 求解器重新編譯、執行並比對",
+      "command": "cc -O2 python/vp_solver.c && ./vp_solver",
+      "passed": true,
+      "detail": "9/6 返還率 0.995439044、8/5 0.972984338，與已發布資料相同",
+      "durationMs": 7047
+     }
+    ]
+   },
+   "grade": "A",
+   "status": "條件式成立",
+   "audited": "2026-12-09",
+   "limitations": [
+    "假設輪盤公平且各格機率相等；實體設備偏差不在研究範圍內。"
+   ],
+   "corrections": [
+    {
+     "date": "2026-12-09",
+     "text": "En Prison 拆分為「單次入獄」與「1/74 版本」兩個規則版本，不再共用 1.35%。"
+    },
+    {
+     "date": "2026-12-09",
+     "text": "V2.0｜輪盤 En Prison：與 La Partage 共用 1.35% → 單次入獄版本 19/1369 ≈ 1.388%；1/74 版本另列（規則版本不同導致數值不同。）"
+    }
+   ]
+  },
+  {
+   "researchId": "roulette-fr-prison",
+   "siteVersion": "V3.1",
+   "buildTime": "2026-12-09T16:32:56.388Z",
+   "sourceCommit": "bef917acda93c74865ddad21a238eed8f2210f39",
+   "game": "輪盤",
+   "bet": "紅／黑（En Prison）",
+   "ruleVersion": "法式單零・單次入獄、再遇零即輸",
+   "rules": [
+    "號碼 1–36 加上 0（單零）、0 與 00（雙零）、或 0/00/000（三零）。",
+    "單號付 35:1、雙號 17:1、街注 11:1、角注 8:1、六號線 5:1、打 2:1、紅黑等 1:1。",
+    "外圍注開出零時預設全輸；法式規則可能退一半或入獄。"
+   ],
+   "officialRule": "各司法管轄區規則不同；本頁以標準派彩建模，法式規則版本分別列出",
+   "settlementUnit": "每筆初始下注 1 單位（可能跨兩轉）",
+   "denominator": "單零 37、雙零 38、三零 39 個等機率號碼格",
+   "method": "封閉公式＋精確分數；自動化測試同時驗證 P(淨贏)＋P(淨輸)＋P(打平)＝1。",
+   "methodKind": "封閉公式",
+   "formulas": [
+    {
+     "title": "通用定義",
+     "tex": "EV = Σ P(結果) × 淨損益；HE = −EV ÷ 初始下注；RTP = 1 − HE（以初始投入為分母）"
+    },
+    {
+     "title": "任一注型（覆蓋 k 格、淨派彩 b:1）",
+     "tex": "EV = (k·(b+1) − N) ÷ N",
+     "note": "標準派彩下 k·(b+1) = 36，因此 EV = −(N−36)/N。"
+    },
+    {
+     "title": "La Partage",
+     "tex": "EV = 18/37 − 18/37 − ½·1/37 = −1/74"
+    },
+    {
+     "title": "En Prison（單次）",
+     "tex": "EV = −(1/37)·(19/37) = −19/1369"
+    }
+   ],
+   "inputs": [
+    {
+     "outcome": "命中顏色",
+     "netPerInitialUnit": "1",
+     "probabilityExact": "18/37"
+    },
+    {
+     "outcome": "未命中",
+     "netPerInitialUnit": "-1",
+     "probabilityExact": "18/37"
+    },
+    {
+     "outcome": "開出 0 → 入獄後命中，退回本金",
+     "netPerInitialUnit": "0",
+     "probabilityExact": "18/1369"
+    },
+    {
+     "outcome": "開出 0 → 入獄後未命中或再開 0",
+     "netPerInitialUnit": "-1",
+     "probabilityExact": "19/1369"
+    }
+   ],
+   "results": {
+    "evExact": "-19/1369",
+    "houseEdgeExact": "19/1369",
+    "ev": -0.013878743608473338,
+    "houseEdge": 0.013878743608473338,
+    "rtp": 0.9861212563915267,
+    "pWin": 0.48648648648648646,
+    "pLoss": 0.5003652300949598,
+    "pPush": 0.013148283418553688,
+    "sd": 0.9933071514175746
+   },
+   "crossCheck": {
+    "method": "TypeScript × Python（Fraction）",
+    "status": "一致",
+    "detail": "兩套實作的莊家優勢分數逐位相同：19/1369"
+   },
+   "publishedComparisons": [],
+   "sources": [
+    {
+     "id": "woo",
+     "title": "Wizard of Odds",
+     "publisher": "Wizard of Odds",
+     "url": "https://wizardofodds.com/",
+     "type": "第三方研究",
+     "accessed": "2026-12-09",
+     "support": null
+    }
+   ],
+   "programs": [
+    "src/engine/games.ts",
+    "python/oi_math.py"
+   ],
+   "tests": {
+    "runAt": "2026-12-09T16:32:56.044Z",
+    "passed": 8,
+    "total": 8,
+    "results": [
+     {
+      "name": "TypeScript 型別檢查",
+      "command": "npx tsc --noEmit",
+      "passed": true,
+      "detail": "0 個型別錯誤",
+      "durationMs": 7644
+     },
+     {
+      "name": "TypeScript 數學引擎單元測試（Vitest）",
+      "command": "npx vitest run",
+      "passed": true,
+      "detail": "45/45 項通過",
+      "durationMs": 3709
+     },
+     {
+      "name": "Python 數學測試（pytest）",
+      "command": "python3 -m pytest -q python/",
+      "passed": true,
+      "detail": "11 項通過",
+      "durationMs": 7704
+     },
+     {
+      "name": "Python Fraction 交叉核算（31 項）重新計算並比對",
+      "command": "python3 python/oi_math.py",
+      "passed": true,
+      "detail": "31 項，與網站使用的 python-crosscheck.json 完全相同",
+      "durationMs": 774
+     },
+     {
+      "name": "21 點無限副牌模型（Python）重新計算並比對",
+      "command": "python3 python/blackjack_inf.py",
+      "passed": true,
+      "detail": "S17 莊家優勢 0.570388%、H17 0.789211%，與已發布資料相同",
+      "durationMs": 2956
+     },
+     {
+      "name": "三張撲克 Ante/Play C 求解器重新編譯、執行並比對",
+      "command": "cc -O2 python/tcp_solver.c && ./tcp_solver",
+      "passed": true,
+      "detail": "表 A 期望值分子 -13733780 ÷ 407170400，與已發布資料相同",
+      "durationMs": 2068
+     },
+     {
+      "name": "三張撲克 Ante/Play Python（numpy）獨立重算並比對 C 結果",
+      "command": "python3 python/tcp_check.py",
+      "passed": true,
+      "detail": "C 與 Python 結果完全一致",
+      "durationMs": 1059
+     },
+     {
+      "name": "電子撲克 C 求解器重新編譯、執行並比對",
+      "command": "cc -O2 python/vp_solver.c && ./vp_solver",
+      "passed": true,
+      "detail": "9/6 返還率 0.995439044、8/5 0.972984338，與已發布資料相同",
+      "durationMs": 7047
+     }
+    ]
+   },
+   "grade": "A",
+   "status": "條件式成立",
+   "audited": "2026-12-09",
+   "limitations": [
+    "假設輪盤公平且各格機率相等；實體設備偏差不在研究範圍內。",
+    "常見引用的 1.35%（1/74）對應 La Partage 或「多次入獄」規則；單次入獄且再遇零即輸時為 19/1369 ≈ 1.388%。"
+   ],
+   "corrections": [
+    {
+     "date": "2026-12-09",
+     "text": "En Prison 拆分為「單次入獄」與「1/74 版本」兩個規則版本，不再共用 1.35%。"
+    },
+    {
+     "date": "2026-12-09",
+     "text": "V2.0｜輪盤 En Prison：與 La Partage 共用 1.35% → 單次入獄版本 19/1369 ≈ 1.388%；1/74 版本另列（規則版本不同導致數值不同。）"
+    }
+   ]
+  },
+  {
+   "researchId": "roulette-us-even",
+   "siteVersion": "V3.1",
+   "buildTime": "2026-12-09T16:32:56.388Z",
+   "sourceCommit": "bef917acda93c74865ddad21a238eed8f2210f39",
+   "game": "輪盤",
+   "bet": "紅／黑（1:1）",
+   "ruleVersion": "美式雙零・遇零全輸",
+   "rules": [
+    "號碼 1–36 加上 0（單零）、0 與 00（雙零）、或 0/00/000（三零）。",
+    "單號付 35:1、雙號 17:1、街注 11:1、角注 8:1、六號線 5:1、打 2:1、紅黑等 1:1。",
+    "外圍注開出零時預設全輸；法式規則可能退一半或入獄。"
+   ],
+   "officialRule": "各司法管轄區規則不同；本頁以標準派彩建模，法式規則版本分別列出",
+   "settlementUnit": "每轉初始下注 1 單位",
+   "denominator": "單零 37、雙零 38、三零 39 個等機率號碼格",
+   "method": "封閉公式＋精確分數；自動化測試同時驗證 P(淨贏)＋P(淨輸)＋P(打平)＝1。",
+   "methodKind": "封閉公式",
+   "formulas": [
+    {
+     "title": "通用定義",
+     "tex": "EV = Σ P(結果) × 淨損益；HE = −EV ÷ 初始下注；RTP = 1 − HE（以初始投入為分母）"
+    },
+    {
+     "title": "任一注型（覆蓋 k 格、淨派彩 b:1）",
+     "tex": "EV = (k·(b+1) − N) ÷ N",
+     "note": "標準派彩下 k·(b+1) = 36，因此 EV = −(N−36)/N。"
+    },
+    {
+     "title": "La Partage",
+     "tex": "EV = 18/37 − 18/37 − ½·1/37 = −1/74"
+    },
+    {
+     "title": "En Prison（單次）",
+     "tex": "EV = −(1/37)·(19/37) = −19/1369"
+    }
+   ],
+   "inputs": [
+    {
+     "outcome": "命中顏色",
+     "netPerInitialUnit": "1",
+     "probabilityExact": "9/19"
+    },
+    {
+     "outcome": "未命中（含開出零）",
+     "netPerInitialUnit": "-1",
+     "probabilityExact": "10/19"
+    }
+   ],
+   "results": {
+    "evExact": "-1/19",
+    "houseEdgeExact": "1/19",
+    "ev": -0.052631578947368425,
+    "houseEdge": 0.052631578947368425,
+    "rtp": 0.9473684210526315,
+    "pWin": 0.47368421052631576,
+    "pLoss": 0.5263157894736842,
+    "pPush": 0,
+    "sd": 0.9986139979479092
+   },
+   "crossCheck": {
+    "method": "TypeScript × Python（Fraction）",
+    "status": "一致",
+    "detail": "兩套實作的莊家優勢分數逐位相同：1/19"
+   },
+   "publishedComparisons": [],
+   "sources": [
+    {
+     "id": "ma-rules-index",
+     "title": "Table Games Rules（核准遊戲規則索引）",
+     "publisher": "Massachusetts Gaming Commission",
+     "url": "https://massgaming.com/regulations/table-games-rules/",
+     "type": "官方規則",
+     "accessed": "2026-12-09",
+     "support": null
+    }
+   ],
+   "programs": [
+    "src/engine/games.ts",
+    "python/oi_math.py"
+   ],
+   "tests": {
+    "runAt": "2026-12-09T16:32:56.044Z",
+    "passed": 8,
+    "total": 8,
+    "results": [
+     {
+      "name": "TypeScript 型別檢查",
+      "command": "npx tsc --noEmit",
+      "passed": true,
+      "detail": "0 個型別錯誤",
+      "durationMs": 7644
+     },
+     {
+      "name": "TypeScript 數學引擎單元測試（Vitest）",
+      "command": "npx vitest run",
+      "passed": true,
+      "detail": "45/45 項通過",
+      "durationMs": 3709
+     },
+     {
+      "name": "Python 數學測試（pytest）",
+      "command": "python3 -m pytest -q python/",
+      "passed": true,
+      "detail": "11 項通過",
+      "durationMs": 7704
+     },
+     {
+      "name": "Python Fraction 交叉核算（31 項）重新計算並比對",
+      "command": "python3 python/oi_math.py",
+      "passed": true,
+      "detail": "31 項，與網站使用的 python-crosscheck.json 完全相同",
+      "durationMs": 774
+     },
+     {
+      "name": "21 點無限副牌模型（Python）重新計算並比對",
+      "command": "python3 python/blackjack_inf.py",
+      "passed": true,
+      "detail": "S17 莊家優勢 0.570388%、H17 0.789211%，與已發布資料相同",
+      "durationMs": 2956
+     },
+     {
+      "name": "三張撲克 Ante/Play C 求解器重新編譯、執行並比對",
+      "command": "cc -O2 python/tcp_solver.c && ./tcp_solver",
+      "passed": true,
+      "detail": "表 A 期望值分子 -13733780 ÷ 407170400，與已發布資料相同",
+      "durationMs": 2068
+     },
+     {
+      "name": "三張撲克 Ante/Play Python（numpy）獨立重算並比對 C 結果",
+      "command": "python3 python/tcp_check.py",
+      "passed": true,
+      "detail": "C 與 Python 結果完全一致",
+      "durationMs": 1059
+     },
+     {
+      "name": "電子撲克 C 求解器重新編譯、執行並比對",
+      "command": "cc -O2 python/vp_solver.c && ./vp_solver",
+      "passed": true,
+      "detail": "9/6 返還率 0.995439044、8/5 0.972984338，與已發布資料相同",
+      "durationMs": 7047
+     }
+    ]
+   },
+   "grade": "A",
+   "status": "條件式成立",
+   "audited": "2026-12-09",
+   "limitations": [
+    "假設輪盤公平且各格機率相等；實體設備偏差不在研究範圍內。"
+   ],
+   "corrections": [
+    {
+     "date": "2026-12-09",
+     "text": "En Prison 拆分為「單次入獄」與「1/74 版本」兩個規則版本，不再共用 1.35%。"
+    },
+    {
+     "date": "2026-12-09",
+     "text": "V2.0｜輪盤 En Prison：與 La Partage 共用 1.35% → 單次入獄版本 19/1369 ≈ 1.388%；1/74 版本另列（規則版本不同導致數值不同。）"
+    }
+   ]
+  },
+  {
+   "researchId": "roulette-us-topline",
+   "siteVersion": "V3.1",
+   "buildTime": "2026-12-09T16:32:56.388Z",
+   "sourceCommit": "bef917acda93c74865ddad21a238eed8f2210f39",
+   "game": "輪盤",
+   "bet": "五號線 0-00-1-2-3（6:1）",
+   "ruleVersion": "美式雙零",
+   "rules": [
+    "號碼 1–36 加上 0（單零）、0 與 00（雙零）、或 0/00/000（三零）。",
+    "單號付 35:1、雙號 17:1、街注 11:1、角注 8:1、六號線 5:1、打 2:1、紅黑等 1:1。",
+    "外圍注開出零時預設全輸；法式規則可能退一半或入獄。"
+   ],
+   "officialRule": "各司法管轄區規則不同；本頁以標準派彩建模，法式規則版本分別列出",
+   "settlementUnit": "每轉初始下注 1 單位",
+   "denominator": "單零 37、雙零 38、三零 39 個等機率號碼格",
+   "method": "封閉公式＋精確分數；自動化測試同時驗證 P(淨贏)＋P(淨輸)＋P(打平)＝1。",
+   "methodKind": "封閉公式",
+   "formulas": [
+    {
+     "title": "通用定義",
+     "tex": "EV = Σ P(結果) × 淨損益；HE = −EV ÷ 初始下注；RTP = 1 − HE（以初始投入為分母）"
+    },
+    {
+     "title": "任一注型（覆蓋 k 格、淨派彩 b:1）",
+     "tex": "EV = (k·(b+1) − N) ÷ N",
+     "note": "標準派彩下 k·(b+1) = 36，因此 EV = −(N−36)/N。"
+    },
+    {
+     "title": "La Partage",
+     "tex": "EV = 18/37 − 18/37 − ½·1/37 = −1/74"
+    },
+    {
+     "title": "En Prison（單次）",
+     "tex": "EV = −(1/37)·(19/37) = −19/1369"
+    }
+   ],
+   "inputs": [
+    {
+     "outcome": "命中（5 個號碼）",
+     "netPerInitialUnit": "6",
+     "probabilityExact": "5/38"
+    },
+    {
+     "outcome": "未命中",
+     "netPerInitialUnit": "-1",
+     "probabilityExact": "33/38"
+    }
+   ],
+   "results": {
+    "evExact": "-3/38",
+    "houseEdgeExact": "3/38",
+    "ev": -0.07894736842105263,
+    "houseEdge": 0.07894736842105263,
+    "rtp": 0.9210526315789473,
+    "pWin": 0.13157894736842105,
+    "pLoss": 0.868421052631579,
+    "pPush": 0,
+    "sd": 2.3662270539646286
+   },
+   "crossCheck": {
+    "method": "TypeScript × Python（Fraction）",
+    "status": "一致",
+    "detail": "兩套實作的莊家優勢分數逐位相同：3/38"
+   },
+   "publishedComparisons": [],
+   "sources": [
+    {
+     "id": "ma-rules-index",
+     "title": "Table Games Rules（核准遊戲規則索引）",
+     "publisher": "Massachusetts Gaming Commission",
+     "url": "https://massgaming.com/regulations/table-games-rules/",
+     "type": "官方規則",
+     "accessed": "2026-12-09",
+     "support": null
+    }
+   ],
+   "programs": [
+    "src/engine/games.ts",
+    "python/oi_math.py"
+   ],
+   "tests": {
+    "runAt": "2026-12-09T16:32:56.044Z",
+    "passed": 8,
+    "total": 8,
+    "results": [
+     {
+      "name": "TypeScript 型別檢查",
+      "command": "npx tsc --noEmit",
+      "passed": true,
+      "detail": "0 個型別錯誤",
+      "durationMs": 7644
+     },
+     {
+      "name": "TypeScript 數學引擎單元測試（Vitest）",
+      "command": "npx vitest run",
+      "passed": true,
+      "detail": "45/45 項通過",
+      "durationMs": 3709
+     },
+     {
+      "name": "Python 數學測試（pytest）",
+      "command": "python3 -m pytest -q python/",
+      "passed": true,
+      "detail": "11 項通過",
+      "durationMs": 7704
+     },
+     {
+      "name": "Python Fraction 交叉核算（31 項）重新計算並比對",
+      "command": "python3 python/oi_math.py",
+      "passed": true,
+      "detail": "31 項，與網站使用的 python-crosscheck.json 完全相同",
+      "durationMs": 774
+     },
+     {
+      "name": "21 點無限副牌模型（Python）重新計算並比對",
+      "command": "python3 python/blackjack_inf.py",
+      "passed": true,
+      "detail": "S17 莊家優勢 0.570388%、H17 0.789211%，與已發布資料相同",
+      "durationMs": 2956
+     },
+     {
+      "name": "三張撲克 Ante/Play C 求解器重新編譯、執行並比對",
+      "command": "cc -O2 python/tcp_solver.c && ./tcp_solver",
+      "passed": true,
+      "detail": "表 A 期望值分子 -13733780 ÷ 407170400，與已發布資料相同",
+      "durationMs": 2068
+     },
+     {
+      "name": "三張撲克 Ante/Play Python（numpy）獨立重算並比對 C 結果",
+      "command": "python3 python/tcp_check.py",
+      "passed": true,
+      "detail": "C 與 Python 結果完全一致",
+      "durationMs": 1059
+     },
+     {
+      "name": "電子撲克 C 求解器重新編譯、執行並比對",
+      "command": "cc -O2 python/vp_solver.c && ./vp_solver",
+      "passed": true,
+      "detail": "9/6 返還率 0.995439044、8/5 0.972984338，與已發布資料相同",
+      "durationMs": 7047
+     }
+    ]
+   },
+   "grade": "A",
+   "status": "條件式成立",
+   "audited": "2026-12-09",
+   "limitations": [
+    "假設輪盤公平且各格機率相等；實體設備偏差不在研究範圍內。"
+   ],
+   "corrections": [
+    {
+     "date": "2026-12-09",
+     "text": "En Prison 拆分為「單次入獄」與「1/74 版本」兩個規則版本，不再共用 1.35%。"
+    },
+    {
+     "date": "2026-12-09",
+     "text": "V2.0｜輪盤 En Prison：與 La Partage 共用 1.35% → 單次入獄版本 19/1369 ≈ 1.388%；1/74 版本另列（規則版本不同導致數值不同。）"
+    }
+   ]
+  },
+  {
+   "researchId": "roulette-3z-even",
+   "siteVersion": "V3.1",
+   "buildTime": "2026-12-09T16:32:56.388Z",
+   "sourceCommit": "bef917acda93c74865ddad21a238eed8f2210f39",
+   "game": "輪盤",
+   "bet": "紅／黑（1:1）",
+   "ruleVersion": "三零輪盤・遇零全輸",
+   "rules": [
+    "號碼 1–36 加上 0（單零）、0 與 00（雙零）、或 0/00/000（三零）。",
+    "單號付 35:1、雙號 17:1、街注 11:1、角注 8:1、六號線 5:1、打 2:1、紅黑等 1:1。",
+    "外圍注開出零時預設全輸；法式規則可能退一半或入獄。"
+   ],
+   "officialRule": "各司法管轄區規則不同；本頁以標準派彩建模，法式規則版本分別列出",
+   "settlementUnit": "每轉初始下注 1 單位",
+   "denominator": "單零 37、雙零 38、三零 39 個等機率號碼格",
+   "method": "封閉公式＋精確分數；自動化測試同時驗證 P(淨贏)＋P(淨輸)＋P(打平)＝1。",
+   "methodKind": "封閉公式",
+   "formulas": [
+    {
+     "title": "通用定義",
+     "tex": "EV = Σ P(結果) × 淨損益；HE = −EV ÷ 初始下注；RTP = 1 − HE（以初始投入為分母）"
+    },
+    {
+     "title": "任一注型（覆蓋 k 格、淨派彩 b:1）",
+     "tex": "EV = (k·(b+1) − N) ÷ N",
+     "note": "標準派彩下 k·(b+1) = 36，因此 EV = −(N−36)/N。"
+    },
+    {
+     "title": "La Partage",
+     "tex": "EV = 18/37 − 18/37 − ½·1/37 = −1/74"
+    },
+    {
+     "title": "En Prison（單次）",
+     "tex": "EV = −(1/37)·(19/37) = −19/1369"
+    }
+   ],
+   "inputs": [
+    {
+     "outcome": "命中顏色",
+     "netPerInitialUnit": "1",
+     "probabilityExact": "6/13"
+    },
+    {
+     "outcome": "未命中（含開出零）",
+     "netPerInitialUnit": "-1",
+     "probabilityExact": "7/13"
+    }
+   ],
+   "results": {
+    "evExact": "-1/13",
+    "houseEdgeExact": "1/13",
+    "ev": -0.07692307692307693,
+    "houseEdge": 0.07692307692307693,
+    "rtp": 0.9230769230769231,
+    "pWin": 0.46153846153846156,
+    "pLoss": 0.5384615384615384,
+    "pPush": 0,
+    "sd": 0.9970370305242863
+   },
+   "crossCheck": {
+    "method": "TypeScript × Python（Fraction）",
+    "status": "一致",
+    "detail": "兩套實作的莊家優勢分數逐位相同：1/13"
+   },
+   "publishedComparisons": [],
+   "sources": [],
+   "programs": [
+    "src/engine/games.ts",
+    "python/oi_math.py"
+   ],
+   "tests": {
+    "runAt": "2026-12-09T16:32:56.044Z",
+    "passed": 8,
+    "total": 8,
+    "results": [
+     {
+      "name": "TypeScript 型別檢查",
+      "command": "npx tsc --noEmit",
+      "passed": true,
+      "detail": "0 個型別錯誤",
+      "durationMs": 7644
+     },
+     {
+      "name": "TypeScript 數學引擎單元測試（Vitest）",
+      "command": "npx vitest run",
+      "passed": true,
+      "detail": "45/45 項通過",
+      "durationMs": 3709
+     },
+     {
+      "name": "Python 數學測試（pytest）",
+      "command": "python3 -m pytest -q python/",
+      "passed": true,
+      "detail": "11 項通過",
+      "durationMs": 7704
+     },
+     {
+      "name": "Python Fraction 交叉核算（31 項）重新計算並比對",
+      "command": "python3 python/oi_math.py",
+      "passed": true,
+      "detail": "31 項，與網站使用的 python-crosscheck.json 完全相同",
+      "durationMs": 774
+     },
+     {
+      "name": "21 點無限副牌模型（Python）重新計算並比對",
+      "command": "python3 python/blackjack_inf.py",
+      "passed": true,
+      "detail": "S17 莊家優勢 0.570388%、H17 0.789211%，與已發布資料相同",
+      "durationMs": 2956
+     },
+     {
+      "name": "三張撲克 Ante/Play C 求解器重新編譯、執行並比對",
+      "command": "cc -O2 python/tcp_solver.c && ./tcp_solver",
+      "passed": true,
+      "detail": "表 A 期望值分子 -13733780 ÷ 407170400，與已發布資料相同",
+      "durationMs": 2068
+     },
+     {
+      "name": "三張撲克 Ante/Play Python（numpy）獨立重算並比對 C 結果",
+      "command": "python3 python/tcp_check.py",
+      "passed": true,
+      "detail": "C 與 Python 結果完全一致",
+      "durationMs": 1059
+     },
+     {
+      "name": "電子撲克 C 求解器重新編譯、執行並比對",
+      "command": "cc -O2 python/vp_solver.c && ./vp_solver",
+      "passed": true,
+      "detail": "9/6 返還率 0.995439044、8/5 0.972984338，與已發布資料相同",
+      "durationMs": 7047
+     }
+    ]
+   },
+   "grade": "A",
+   "status": "條件式成立",
+   "audited": "2026-12-09",
+   "limitations": [
+    "假設輪盤公平且各格機率相等；實體設備偏差不在研究範圍內。",
+    "三零輪盤的實際派彩未取得官方文件，以標準派彩建模。"
+   ],
+   "corrections": [
+    {
+     "date": "2026-12-09",
+     "text": "En Prison 拆分為「單次入獄」與「1/74 版本」兩個規則版本，不再共用 1.35%。"
+    },
+    {
+     "date": "2026-12-09",
+     "text": "V2.0｜輪盤 En Prison：與 La Partage 共用 1.35% → 單次入獄版本 19/1369 ≈ 1.388%；1/74 版本另列（規則版本不同導致數值不同。）"
+    }
+   ]
+  },
+  {
+   "researchId": "bigsix-co-1",
+   "siteVersion": "V3.1",
+   "buildTime": "2026-12-09T16:32:56.388Z",
+   "sourceCommit": "bef917acda93c74865ddad21a238eed8f2210f39",
+   "game": "大六輪",
+   "bet": "$1（1:1）",
+   "ruleVersion": "美國科羅拉多州 Rule 27・54 格（23/15/8/4/2/1/1）",
+   "rules": [
+    "轉輪 54 格：$1×23、$2×15、$5×8、$10×4、$20×2、Joker×1、Logo（旗幟）×1（科羅拉多、馬里蘭官方規則）。",
+    "押中符號依面額付款：$1 付 1:1、$2 付 2:1、$5 付 5:1、$10 付 10:1、$20 付 20:1。",
+    "科羅拉多州規則 Joker／Logo 付 45:1；部分場館付 40:1。"
+   ],
+   "officialRule": "Colorado Division of Gaming Rule 27；Maryland Big Six Standard Rules",
+   "settlementUnit": "每轉初始下注 1 單位",
+   "denominator": "54 個等機率格",
+   "method": "封閉公式＋精確分數；格數由馬里蘭官方排列順序逐格計數驗證（54 格），Python 獨立重算一致。",
+   "methodKind": "封閉公式",
+   "formulas": [
+    {
+     "title": "通用定義",
+     "tex": "EV = Σ P(結果) × 淨損益；HE = −EV ÷ 初始下注；RTP = 1 − HE（以初始投入為分母）"
+    },
+    {
+     "title": "押 k 格、付 b:1",
+     "tex": "EV = [k·(b+1) − 54] ÷ 54",
+     "note": "$1：(23·2 − 54)/54 = −8/54；$5：(8·6 − 54)/54 = −6/54。"
+    }
+   ],
+   "inputs": [
+    {
+     "outcome": "停在 $1（23 格）",
+     "netPerInitialUnit": "1",
+     "probabilityExact": "23/54"
+    },
+    {
+     "outcome": "停在其他格",
+     "netPerInitialUnit": "-1",
+     "probabilityExact": "31/54"
+    }
+   ],
+   "results": {
+    "evExact": "-4/27",
+    "houseEdgeExact": "4/27",
+    "ev": -0.14814814814814817,
+    "houseEdge": 0.14814814814814817,
+    "rtp": 0.8518518518518519,
+    "pWin": 0.42592592592592593,
+    "pLoss": 0.5740740740740741,
+    "pPush": 0,
+    "sd": 0.988965179468051
+   },
+   "crossCheck": {
+    "method": "TypeScript × Python（Fraction）",
+    "status": "一致",
+    "detail": "兩套實作的莊家優勢分數逐位相同：4/27"
+   },
+   "publishedComparisons": [],
+   "sources": [
+    {
+     "id": "co-rule27",
+     "title": "Rule 27 – Big Six Wheel（Limited Gaming Regulations）",
+     "publisher": "Colorado Division of Gaming",
+     "url": "https://sbg.colorado.gov/sites/sbg/files/Rule27%20061421.pdf",
+     "type": "官方規則",
+     "accessed": "2026-12-09",
+     "support": {
+      "checked": "2026-12-09",
+      "verdict": "支持",
+      "locator": "Rule 27（Big Six Wheel）格數與派彩",
+      "claim": "54 格（23/15/8/4/2/1/1），Joker／Logo 45:1",
+      "method": "以網頁讀取工具取得原文後逐項比對"
+     }
+    },
+    {
+     "id": "md-bigsix",
+     "title": "Big Six Standard Rules",
+     "publisher": "Maryland Lottery and Gaming",
+     "url": "https://www.mdgaming.com/wp-content/uploads/2016/06/Big-Six-Standard-Rules-Final.pdf",
+     "type": "官方規則",
+     "accessed": "2026-12-09",
+     "support": {
+      "checked": "2026-12-09",
+      "verdict": "支持",
+      "locator": "Big Six Standard Rules 輪盤格數",
+      "claim": "54 格配置與科羅拉多一致",
+      "method": "以網頁讀取工具取得原文後逐項比對"
+     }
+    },
+    {
+     "id": "pa-bigsix",
+     "title": "58 Pa. Code § 619a.1 Big Six Wheel physical characteristics",
+     "publisher": "Pennsylvania Code（Justia 轉載）",
+     "url": "https://regulations.justia.com/states/pennsylvania/title-58/part-vii/subpart-k/chapter-619a/section-619a-1",
+     "type": "官方規則",
+     "accessed": "2026-12-09",
+     "support": null
+    }
+   ],
+   "programs": [
+    "src/engine/games.ts",
+    "python/oi_math.py"
+   ],
+   "tests": {
+    "runAt": "2026-12-09T16:32:56.044Z",
+    "passed": 8,
+    "total": 8,
+    "results": [
+     {
+      "name": "TypeScript 型別檢查",
+      "command": "npx tsc --noEmit",
+      "passed": true,
+      "detail": "0 個型別錯誤",
+      "durationMs": 7644
+     },
+     {
+      "name": "TypeScript 數學引擎單元測試（Vitest）",
+      "command": "npx vitest run",
+      "passed": true,
+      "detail": "45/45 項通過",
+      "durationMs": 3709
+     },
+     {
+      "name": "Python 數學測試（pytest）",
+      "command": "python3 -m pytest -q python/",
+      "passed": true,
+      "detail": "11 項通過",
+      "durationMs": 7704
+     },
+     {
+      "name": "Python Fraction 交叉核算（31 項）重新計算並比對",
+      "command": "python3 python/oi_math.py",
+      "passed": true,
+      "detail": "31 項，與網站使用的 python-crosscheck.json 完全相同",
+      "durationMs": 774
+     },
+     {
+      "name": "21 點無限副牌模型（Python）重新計算並比對",
+      "command": "python3 python/blackjack_inf.py",
+      "passed": true,
+      "detail": "S17 莊家優勢 0.570388%、H17 0.789211%，與已發布資料相同",
+      "durationMs": 2956
+     },
+     {
+      "name": "三張撲克 Ante/Play C 求解器重新編譯、執行並比對",
+      "command": "cc -O2 python/tcp_solver.c && ./tcp_solver",
+      "passed": true,
+      "detail": "表 A 期望值分子 -13733780 ÷ 407170400，與已發布資料相同",
+      "durationMs": 2068
+     },
+     {
+      "name": "三張撲克 Ante/Play Python（numpy）獨立重算並比對 C 結果",
+      "command": "python3 python/tcp_check.py",
+      "passed": true,
+      "detail": "C 與 Python 結果完全一致",
+      "durationMs": 1059
+     },
+     {
+      "name": "電子撲克 C 求解器重新編譯、執行並比對",
+      "command": "cc -O2 python/vp_solver.c && ./vp_solver",
+      "passed": true,
+      "detail": "9/6 返還率 0.995439044、8/5 0.972984338，與已發布資料相同",
+      "durationMs": 7047
+     }
+    ]
+   },
+   "grade": "S",
+   "status": "官方規則＋獨立精確計算",
+   "audited": "2026-12-09",
+   "limitations": [
+    "假設轉輪公平、各格機率相等。",
+    "各場館實際派彩請以現場公告為準。"
+   ],
+   "corrections": [
+    {
+     "date": "2026-12-09",
+     "text": "V3.0 新增研究；發現第三方常見的 24 格 $1 配置與三個州的官方規則不同，兩者分列。"
+    },
+    {
+     "date": "2026-12-09",
+     "text": "V3.0｜大六輪（新增）：— → 科羅拉多 54 格（23/15/8/4/2/1/1）S 級；24 格 $1 版本另列（查核發現第三方常見的 24 格版本與科羅拉多、馬里蘭、賓州官方規則不同。）"
+    }
+   ]
+  },
+  {
+   "researchId": "bigsix-co-2",
+   "siteVersion": "V3.1",
+   "buildTime": "2026-12-09T16:32:56.388Z",
+   "sourceCommit": "bef917acda93c74865ddad21a238eed8f2210f39",
+   "game": "大六輪",
+   "bet": "$2（2:1）",
+   "ruleVersion": "美國科羅拉多州 Rule 27・54 格（23/15/8/4/2/1/1）",
+   "rules": [
+    "轉輪 54 格：$1×23、$2×15、$5×8、$10×4、$20×2、Joker×1、Logo（旗幟）×1（科羅拉多、馬里蘭官方規則）。",
+    "押中符號依面額付款：$1 付 1:1、$2 付 2:1、$5 付 5:1、$10 付 10:1、$20 付 20:1。",
+    "科羅拉多州規則 Joker／Logo 付 45:1；部分場館付 40:1。"
+   ],
+   "officialRule": "Colorado Division of Gaming Rule 27；Maryland Big Six Standard Rules",
+   "settlementUnit": "每轉初始下注 1 單位",
+   "denominator": "54 個等機率格",
+   "method": "封閉公式＋精確分數；格數由馬里蘭官方排列順序逐格計數驗證（54 格），Python 獨立重算一致。",
+   "methodKind": "封閉公式",
+   "formulas": [
+    {
+     "title": "通用定義",
+     "tex": "EV = Σ P(結果) × 淨損益；HE = −EV ÷ 初始下注；RTP = 1 − HE（以初始投入為分母）"
+    },
+    {
+     "title": "押 k 格、付 b:1",
+     "tex": "EV = [k·(b+1) − 54] ÷ 54",
+     "note": "$1：(23·2 − 54)/54 = −8/54；$5：(8·6 − 54)/54 = −6/54。"
+    }
+   ],
+   "inputs": [
+    {
+     "outcome": "停在 $2（15 格）",
+     "netPerInitialUnit": "2",
+     "probabilityExact": "5/18"
+    },
+    {
+     "outcome": "停在其他格",
+     "netPerInitialUnit": "-1",
+     "probabilityExact": "13/18"
+    }
+   ],
+   "results": {
+    "evExact": "-1/6",
+    "houseEdgeExact": "1/6",
+    "ev": -0.16666666666666666,
+    "houseEdge": 0.16666666666666666,
+    "rtp": 0.8333333333333334,
+    "pWin": 0.2777777777777778,
+    "pLoss": 0.7222222222222222,
+    "pPush": 0,
+    "sd": 1.3437096247164249
+   },
+   "crossCheck": {
+    "method": "TypeScript × Python（Fraction）",
+    "status": "一致",
+    "detail": "兩套實作的莊家優勢分數逐位相同：1/6"
+   },
+   "publishedComparisons": [],
+   "sources": [
+    {
+     "id": "co-rule27",
+     "title": "Rule 27 – Big Six Wheel（Limited Gaming Regulations）",
+     "publisher": "Colorado Division of Gaming",
+     "url": "https://sbg.colorado.gov/sites/sbg/files/Rule27%20061421.pdf",
+     "type": "官方規則",
+     "accessed": "2026-12-09",
+     "support": {
+      "checked": "2026-12-09",
+      "verdict": "支持",
+      "locator": "Rule 27（Big Six Wheel）格數與派彩",
+      "claim": "54 格（23/15/8/4/2/1/1），Joker／Logo 45:1",
+      "method": "以網頁讀取工具取得原文後逐項比對"
+     }
+    },
+    {
+     "id": "md-bigsix",
+     "title": "Big Six Standard Rules",
+     "publisher": "Maryland Lottery and Gaming",
+     "url": "https://www.mdgaming.com/wp-content/uploads/2016/06/Big-Six-Standard-Rules-Final.pdf",
+     "type": "官方規則",
+     "accessed": "2026-12-09",
+     "support": {
+      "checked": "2026-12-09",
+      "verdict": "支持",
+      "locator": "Big Six Standard Rules 輪盤格數",
+      "claim": "54 格配置與科羅拉多一致",
+      "method": "以網頁讀取工具取得原文後逐項比對"
+     }
+    }
+   ],
+   "programs": [
+    "src/engine/games.ts",
+    "python/oi_math.py"
+   ],
+   "tests": {
+    "runAt": "2026-12-09T16:32:56.044Z",
+    "passed": 8,
+    "total": 8,
+    "results": [
+     {
+      "name": "TypeScript 型別檢查",
+      "command": "npx tsc --noEmit",
+      "passed": true,
+      "detail": "0 個型別錯誤",
+      "durationMs": 7644
+     },
+     {
+      "name": "TypeScript 數學引擎單元測試（Vitest）",
+      "command": "npx vitest run",
+      "passed": true,
+      "detail": "45/45 項通過",
+      "durationMs": 3709
+     },
+     {
+      "name": "Python 數學測試（pytest）",
+      "command": "python3 -m pytest -q python/",
+      "passed": true,
+      "detail": "11 項通過",
+      "durationMs": 7704
+     },
+     {
+      "name": "Python Fraction 交叉核算（31 項）重新計算並比對",
+      "command": "python3 python/oi_math.py",
+      "passed": true,
+      "detail": "31 項，與網站使用的 python-crosscheck.json 完全相同",
+      "durationMs": 774
+     },
+     {
+      "name": "21 點無限副牌模型（Python）重新計算並比對",
+      "command": "python3 python/blackjack_inf.py",
+      "passed": true,
+      "detail": "S17 莊家優勢 0.570388%、H17 0.789211%，與已發布資料相同",
+      "durationMs": 2956
+     },
+     {
+      "name": "三張撲克 Ante/Play C 求解器重新編譯、執行並比對",
+      "command": "cc -O2 python/tcp_solver.c && ./tcp_solver",
+      "passed": true,
+      "detail": "表 A 期望值分子 -13733780 ÷ 407170400，與已發布資料相同",
+      "durationMs": 2068
+     },
+     {
+      "name": "三張撲克 Ante/Play Python（numpy）獨立重算並比對 C 結果",
+      "command": "python3 python/tcp_check.py",
+      "passed": true,
+      "detail": "C 與 Python 結果完全一致",
+      "durationMs": 1059
+     },
+     {
+      "name": "電子撲克 C 求解器重新編譯、執行並比對",
+      "command": "cc -O2 python/vp_solver.c && ./vp_solver",
+      "passed": true,
+      "detail": "9/6 返還率 0.995439044、8/5 0.972984338，與已發布資料相同",
+      "durationMs": 7047
+     }
+    ]
+   },
+   "grade": "S",
+   "status": "官方規則＋獨立精確計算",
+   "audited": "2026-12-09",
+   "limitations": [
+    "假設轉輪公平、各格機率相等。",
+    "各場館實際派彩請以現場公告為準。"
+   ],
+   "corrections": [
+    {
+     "date": "2026-12-09",
+     "text": "V3.0 新增研究；發現第三方常見的 24 格 $1 配置與三個州的官方規則不同，兩者分列。"
+    },
+    {
+     "date": "2026-12-09",
+     "text": "V3.0｜大六輪（新增）：— → 科羅拉多 54 格（23/15/8/4/2/1/1）S 級；24 格 $1 版本另列（查核發現第三方常見的 24 格版本與科羅拉多、馬里蘭、賓州官方規則不同。）"
+    }
+   ]
+  },
+  {
+   "researchId": "bigsix-co-5",
+   "siteVersion": "V3.1",
+   "buildTime": "2026-12-09T16:32:56.388Z",
+   "sourceCommit": "bef917acda93c74865ddad21a238eed8f2210f39",
+   "game": "大六輪",
+   "bet": "$5（5:1）",
+   "ruleVersion": "美國科羅拉多州 Rule 27・54 格（23/15/8/4/2/1/1）",
+   "rules": [
+    "轉輪 54 格：$1×23、$2×15、$5×8、$10×4、$20×2、Joker×1、Logo（旗幟）×1（科羅拉多、馬里蘭官方規則）。",
+    "押中符號依面額付款：$1 付 1:1、$2 付 2:1、$5 付 5:1、$10 付 10:1、$20 付 20:1。",
+    "科羅拉多州規則 Joker／Logo 付 45:1；部分場館付 40:1。"
+   ],
+   "officialRule": "Colorado Division of Gaming Rule 27；Maryland Big Six Standard Rules",
+   "settlementUnit": "每轉初始下注 1 單位",
+   "denominator": "54 個等機率格",
+   "method": "封閉公式＋精確分數；格數由馬里蘭官方排列順序逐格計數驗證（54 格），Python 獨立重算一致。",
+   "methodKind": "封閉公式",
+   "formulas": [
+    {
+     "title": "通用定義",
+     "tex": "EV = Σ P(結果) × 淨損益；HE = −EV ÷ 初始下注；RTP = 1 − HE（以初始投入為分母）"
+    },
+    {
+     "title": "押 k 格、付 b:1",
+     "tex": "EV = [k·(b+1) − 54] ÷ 54",
+     "note": "$1：(23·2 − 54)/54 = −8/54；$5：(8·6 − 54)/54 = −6/54。"
+    }
+   ],
+   "inputs": [
+    {
+     "outcome": "停在 $5（8 格）",
+     "netPerInitialUnit": "5",
+     "probabilityExact": "4/27"
+    },
+    {
+     "outcome": "停在其他格",
+     "netPerInitialUnit": "-1",
+     "probabilityExact": "23/27"
+    }
+   ],
+   "results": {
+    "evExact": "-1/9",
+    "houseEdgeExact": "1/9",
+    "ev": -0.1111111111111111,
+    "houseEdge": 0.1111111111111111,
+    "rtp": 0.8888888888888888,
+    "pWin": 0.14814814814814817,
+    "pLoss": 0.8518518518518519,
+    "pPush": 0,
+    "sd": 2.1314806770278754
+   },
+   "crossCheck": {
+    "method": "TypeScript × Python（Fraction）",
+    "status": "一致",
+    "detail": "兩套實作的莊家優勢分數逐位相同：1/9"
+   },
+   "publishedComparisons": [],
+   "sources": [
+    {
+     "id": "co-rule27",
+     "title": "Rule 27 – Big Six Wheel（Limited Gaming Regulations）",
+     "publisher": "Colorado Division of Gaming",
+     "url": "https://sbg.colorado.gov/sites/sbg/files/Rule27%20061421.pdf",
+     "type": "官方規則",
+     "accessed": "2026-12-09",
+     "support": {
+      "checked": "2026-12-09",
+      "verdict": "支持",
+      "locator": "Rule 27（Big Six Wheel）格數與派彩",
+      "claim": "54 格（23/15/8/4/2/1/1），Joker／Logo 45:1",
+      "method": "以網頁讀取工具取得原文後逐項比對"
+     }
+    },
+    {
+     "id": "md-bigsix",
+     "title": "Big Six Standard Rules",
+     "publisher": "Maryland Lottery and Gaming",
+     "url": "https://www.mdgaming.com/wp-content/uploads/2016/06/Big-Six-Standard-Rules-Final.pdf",
+     "type": "官方規則",
+     "accessed": "2026-12-09",
+     "support": {
+      "checked": "2026-12-09",
+      "verdict": "支持",
+      "locator": "Big Six Standard Rules 輪盤格數",
+      "claim": "54 格配置與科羅拉多一致",
+      "method": "以網頁讀取工具取得原文後逐項比對"
+     }
+    }
+   ],
+   "programs": [
+    "src/engine/games.ts",
+    "python/oi_math.py"
+   ],
+   "tests": {
+    "runAt": "2026-12-09T16:32:56.044Z",
+    "passed": 8,
+    "total": 8,
+    "results": [
+     {
+      "name": "TypeScript 型別檢查",
+      "command": "npx tsc --noEmit",
+      "passed": true,
+      "detail": "0 個型別錯誤",
+      "durationMs": 7644
+     },
+     {
+      "name": "TypeScript 數學引擎單元測試（Vitest）",
+      "command": "npx vitest run",
+      "passed": true,
+      "detail": "45/45 項通過",
+      "durationMs": 3709
+     },
+     {
+      "name": "Python 數學測試（pytest）",
+      "command": "python3 -m pytest -q python/",
+      "passed": true,
+      "detail": "11 項通過",
+      "durationMs": 7704
+     },
+     {
+      "name": "Python Fraction 交叉核算（31 項）重新計算並比對",
+      "command": "python3 python/oi_math.py",
+      "passed": true,
+      "detail": "31 項，與網站使用的 python-crosscheck.json 完全相同",
+      "durationMs": 774
+     },
+     {
+      "name": "21 點無限副牌模型（Python）重新計算並比對",
+      "command": "python3 python/blackjack_inf.py",
+      "passed": true,
+      "detail": "S17 莊家優勢 0.570388%、H17 0.789211%，與已發布資料相同",
+      "durationMs": 2956
+     },
+     {
+      "name": "三張撲克 Ante/Play C 求解器重新編譯、執行並比對",
+      "command": "cc -O2 python/tcp_solver.c && ./tcp_solver",
+      "passed": true,
+      "detail": "表 A 期望值分子 -13733780 ÷ 407170400，與已發布資料相同",
+      "durationMs": 2068
+     },
+     {
+      "name": "三張撲克 Ante/Play Python（numpy）獨立重算並比對 C 結果",
+      "command": "python3 python/tcp_check.py",
+      "passed": true,
+      "detail": "C 與 Python 結果完全一致",
+      "durationMs": 1059
+     },
+     {
+      "name": "電子撲克 C 求解器重新編譯、執行並比對",
+      "command": "cc -O2 python/vp_solver.c && ./vp_solver",
+      "passed": true,
+      "detail": "9/6 返還率 0.995439044、8/5 0.972984338，與已發布資料相同",
+      "durationMs": 7047
+     }
+    ]
+   },
+   "grade": "S",
+   "status": "官方規則＋獨立精確計算",
+   "audited": "2026-12-09",
+   "limitations": [
+    "假設轉輪公平、各格機率相等。",
+    "各場館實際派彩請以現場公告為準。"
+   ],
+   "corrections": [
+    {
+     "date": "2026-12-09",
+     "text": "V3.0 新增研究；發現第三方常見的 24 格 $1 配置與三個州的官方規則不同，兩者分列。"
+    },
+    {
+     "date": "2026-12-09",
+     "text": "V3.0｜大六輪（新增）：— → 科羅拉多 54 格（23/15/8/4/2/1/1）S 級；24 格 $1 版本另列（查核發現第三方常見的 24 格版本與科羅拉多、馬里蘭、賓州官方規則不同。）"
+    }
+   ]
+  },
+  {
+   "researchId": "bigsix-co-10",
+   "siteVersion": "V3.1",
+   "buildTime": "2026-12-09T16:32:56.388Z",
+   "sourceCommit": "bef917acda93c74865ddad21a238eed8f2210f39",
+   "game": "大六輪",
+   "bet": "$10（10:1）",
+   "ruleVersion": "美國科羅拉多州 Rule 27・54 格（23/15/8/4/2/1/1）",
+   "rules": [
+    "轉輪 54 格：$1×23、$2×15、$5×8、$10×4、$20×2、Joker×1、Logo（旗幟）×1（科羅拉多、馬里蘭官方規則）。",
+    "押中符號依面額付款：$1 付 1:1、$2 付 2:1、$5 付 5:1、$10 付 10:1、$20 付 20:1。",
+    "科羅拉多州規則 Joker／Logo 付 45:1；部分場館付 40:1。"
+   ],
+   "officialRule": "Colorado Division of Gaming Rule 27；Maryland Big Six Standard Rules",
+   "settlementUnit": "每轉初始下注 1 單位",
+   "denominator": "54 個等機率格",
+   "method": "封閉公式＋精確分數；格數由馬里蘭官方排列順序逐格計數驗證（54 格），Python 獨立重算一致。",
+   "methodKind": "封閉公式",
+   "formulas": [
+    {
+     "title": "通用定義",
+     "tex": "EV = Σ P(結果) × 淨損益；HE = −EV ÷ 初始下注；RTP = 1 − HE（以初始投入為分母）"
+    },
+    {
+     "title": "押 k 格、付 b:1",
+     "tex": "EV = [k·(b+1) − 54] ÷ 54",
+     "note": "$1：(23·2 − 54)/54 = −8/54；$5：(8·6 − 54)/54 = −6/54。"
+    }
+   ],
+   "inputs": [
+    {
+     "outcome": "停在 $10（4 格）",
+     "netPerInitialUnit": "10",
+     "probabilityExact": "2/27"
+    },
+    {
+     "outcome": "停在其他格",
+     "netPerInitialUnit": "-1",
+     "probabilityExact": "25/27"
+    }
+   ],
+   "results": {
+    "evExact": "-5/27",
+    "houseEdgeExact": "5/27",
+    "ev": -0.18518518518518517,
+    "houseEdge": 0.18518518518518517,
+    "rtp": 0.8148148148148149,
+    "pWin": 0.07407407407407408,
+    "pLoss": 0.9259259259259259,
+    "pPush": 0,
+    "sd": 2.8808054048340828
+   },
+   "crossCheck": {
+    "method": "TypeScript × Python（Fraction）",
+    "status": "一致",
+    "detail": "兩套實作的莊家優勢分數逐位相同：5/27"
+   },
+   "publishedComparisons": [],
+   "sources": [
+    {
+     "id": "co-rule27",
+     "title": "Rule 27 – Big Six Wheel（Limited Gaming Regulations）",
+     "publisher": "Colorado Division of Gaming",
+     "url": "https://sbg.colorado.gov/sites/sbg/files/Rule27%20061421.pdf",
+     "type": "官方規則",
+     "accessed": "2026-12-09",
+     "support": {
+      "checked": "2026-12-09",
+      "verdict": "支持",
+      "locator": "Rule 27（Big Six Wheel）格數與派彩",
+      "claim": "54 格（23/15/8/4/2/1/1），Joker／Logo 45:1",
+      "method": "以網頁讀取工具取得原文後逐項比對"
+     }
+    },
+    {
+     "id": "md-bigsix",
+     "title": "Big Six Standard Rules",
+     "publisher": "Maryland Lottery and Gaming",
+     "url": "https://www.mdgaming.com/wp-content/uploads/2016/06/Big-Six-Standard-Rules-Final.pdf",
+     "type": "官方規則",
+     "accessed": "2026-12-09",
+     "support": {
+      "checked": "2026-12-09",
+      "verdict": "支持",
+      "locator": "Big Six Standard Rules 輪盤格數",
+      "claim": "54 格配置與科羅拉多一致",
+      "method": "以網頁讀取工具取得原文後逐項比對"
+     }
+    }
+   ],
+   "programs": [
+    "src/engine/games.ts",
+    "python/oi_math.py"
+   ],
+   "tests": {
+    "runAt": "2026-12-09T16:32:56.044Z",
+    "passed": 8,
+    "total": 8,
+    "results": [
+     {
+      "name": "TypeScript 型別檢查",
+      "command": "npx tsc --noEmit",
+      "passed": true,
+      "detail": "0 個型別錯誤",
+      "durationMs": 7644
+     },
+     {
+      "name": "TypeScript 數學引擎單元測試（Vitest）",
+      "command": "npx vitest run",
+      "passed": true,
+      "detail": "45/45 項通過",
+      "durationMs": 3709
+     },
+     {
+      "name": "Python 數學測試（pytest）",
+      "command": "python3 -m pytest -q python/",
+      "passed": true,
+      "detail": "11 項通過",
+      "durationMs": 7704
+     },
+     {
+      "name": "Python Fraction 交叉核算（31 項）重新計算並比對",
+      "command": "python3 python/oi_math.py",
+      "passed": true,
+      "detail": "31 項，與網站使用的 python-crosscheck.json 完全相同",
+      "durationMs": 774
+     },
+     {
+      "name": "21 點無限副牌模型（Python）重新計算並比對",
+      "command": "python3 python/blackjack_inf.py",
+      "passed": true,
+      "detail": "S17 莊家優勢 0.570388%、H17 0.789211%，與已發布資料相同",
+      "durationMs": 2956
+     },
+     {
+      "name": "三張撲克 Ante/Play C 求解器重新編譯、執行並比對",
+      "command": "cc -O2 python/tcp_solver.c && ./tcp_solver",
+      "passed": true,
+      "detail": "表 A 期望值分子 -13733780 ÷ 407170400，與已發布資料相同",
+      "durationMs": 2068
+     },
+     {
+      "name": "三張撲克 Ante/Play Python（numpy）獨立重算並比對 C 結果",
+      "command": "python3 python/tcp_check.py",
+      "passed": true,
+      "detail": "C 與 Python 結果完全一致",
+      "durationMs": 1059
+     },
+     {
+      "name": "電子撲克 C 求解器重新編譯、執行並比對",
+      "command": "cc -O2 python/vp_solver.c && ./vp_solver",
+      "passed": true,
+      "detail": "9/6 返還率 0.995439044、8/5 0.972984338，與已發布資料相同",
+      "durationMs": 7047
+     }
+    ]
+   },
+   "grade": "S",
+   "status": "官方規則＋獨立精確計算",
+   "audited": "2026-12-09",
+   "limitations": [
+    "假設轉輪公平、各格機率相等。",
+    "各場館實際派彩請以現場公告為準。"
+   ],
+   "corrections": [
+    {
+     "date": "2026-12-09",
+     "text": "V3.0 新增研究；發現第三方常見的 24 格 $1 配置與三個州的官方規則不同，兩者分列。"
+    },
+    {
+     "date": "2026-12-09",
+     "text": "V3.0｜大六輪（新增）：— → 科羅拉多 54 格（23/15/8/4/2/1/1）S 級；24 格 $1 版本另列（查核發現第三方常見的 24 格版本與科羅拉多、馬里蘭、賓州官方規則不同。）"
+    }
+   ]
+  },
+  {
+   "researchId": "bigsix-co-20",
+   "siteVersion": "V3.1",
+   "buildTime": "2026-12-09T16:32:56.388Z",
+   "sourceCommit": "bef917acda93c74865ddad21a238eed8f2210f39",
+   "game": "大六輪",
+   "bet": "$20（20:1）",
+   "ruleVersion": "美國科羅拉多州 Rule 27・54 格（23/15/8/4/2/1/1）",
+   "rules": [
+    "轉輪 54 格：$1×23、$2×15、$5×8、$10×4、$20×2、Joker×1、Logo（旗幟）×1（科羅拉多、馬里蘭官方規則）。",
+    "押中符號依面額付款：$1 付 1:1、$2 付 2:1、$5 付 5:1、$10 付 10:1、$20 付 20:1。",
+    "科羅拉多州規則 Joker／Logo 付 45:1；部分場館付 40:1。"
+   ],
+   "officialRule": "Colorado Division of Gaming Rule 27；Maryland Big Six Standard Rules",
+   "settlementUnit": "每轉初始下注 1 單位",
+   "denominator": "54 個等機率格",
+   "method": "封閉公式＋精確分數；格數由馬里蘭官方排列順序逐格計數驗證（54 格），Python 獨立重算一致。",
+   "methodKind": "封閉公式",
+   "formulas": [
+    {
+     "title": "通用定義",
+     "tex": "EV = Σ P(結果) × 淨損益；HE = −EV ÷ 初始下注；RTP = 1 − HE（以初始投入為分母）"
+    },
+    {
+     "title": "押 k 格、付 b:1",
+     "tex": "EV = [k·(b+1) − 54] ÷ 54",
+     "note": "$1：(23·2 − 54)/54 = −8/54；$5：(8·6 − 54)/54 = −6/54。"
+    }
+   ],
+   "inputs": [
+    {
+     "outcome": "停在 $20（2 格）",
+     "netPerInitialUnit": "20",
+     "probabilityExact": "1/27"
+    },
+    {
+     "outcome": "停在其他格",
+     "netPerInitialUnit": "-1",
+     "probabilityExact": "26/27"
+    }
+   ],
+   "results": {
+    "evExact": "-2/9",
+    "houseEdgeExact": "2/9",
+    "ev": -0.2222222222222222,
+    "houseEdge": 0.2222222222222222,
+    "rtp": 0.7777777777777778,
+    "pWin": 0.03703703703703704,
+    "pLoss": 0.9629629629629629,
+    "pPush": 0,
+    "sd": 3.9659040661277216
+   },
+   "crossCheck": {
+    "method": "TypeScript × Python（Fraction）",
+    "status": "一致",
+    "detail": "兩套實作的莊家優勢分數逐位相同：2/9"
+   },
+   "publishedComparisons": [],
+   "sources": [
+    {
+     "id": "co-rule27",
+     "title": "Rule 27 – Big Six Wheel（Limited Gaming Regulations）",
+     "publisher": "Colorado Division of Gaming",
+     "url": "https://sbg.colorado.gov/sites/sbg/files/Rule27%20061421.pdf",
+     "type": "官方規則",
+     "accessed": "2026-12-09",
+     "support": {
+      "checked": "2026-12-09",
+      "verdict": "支持",
+      "locator": "Rule 27（Big Six Wheel）格數與派彩",
+      "claim": "54 格（23/15/8/4/2/1/1），Joker／Logo 45:1",
+      "method": "以網頁讀取工具取得原文後逐項比對"
+     }
+    },
+    {
+     "id": "md-bigsix",
+     "title": "Big Six Standard Rules",
+     "publisher": "Maryland Lottery and Gaming",
+     "url": "https://www.mdgaming.com/wp-content/uploads/2016/06/Big-Six-Standard-Rules-Final.pdf",
+     "type": "官方規則",
+     "accessed": "2026-12-09",
+     "support": {
+      "checked": "2026-12-09",
+      "verdict": "支持",
+      "locator": "Big Six Standard Rules 輪盤格數",
+      "claim": "54 格配置與科羅拉多一致",
+      "method": "以網頁讀取工具取得原文後逐項比對"
+     }
+    }
+   ],
+   "programs": [
+    "src/engine/games.ts",
+    "python/oi_math.py"
+   ],
+   "tests": {
+    "runAt": "2026-12-09T16:32:56.044Z",
+    "passed": 8,
+    "total": 8,
+    "results": [
+     {
+      "name": "TypeScript 型別檢查",
+      "command": "npx tsc --noEmit",
+      "passed": true,
+      "detail": "0 個型別錯誤",
+      "durationMs": 7644
+     },
+     {
+      "name": "TypeScript 數學引擎單元測試（Vitest）",
+      "command": "npx vitest run",
+      "passed": true,
+      "detail": "45/45 項通過",
+      "durationMs": 3709
+     },
+     {
+      "name": "Python 數學測試（pytest）",
+      "command": "python3 -m pytest -q python/",
+      "passed": true,
+      "detail": "11 項通過",
+      "durationMs": 7704
+     },
+     {
+      "name": "Python Fraction 交叉核算（31 項）重新計算並比對",
+      "command": "python3 python/oi_math.py",
+      "passed": true,
+      "detail": "31 項，與網站使用的 python-crosscheck.json 完全相同",
+      "durationMs": 774
+     },
+     {
+      "name": "21 點無限副牌模型（Python）重新計算並比對",
+      "command": "python3 python/blackjack_inf.py",
+      "passed": true,
+      "detail": "S17 莊家優勢 0.570388%、H17 0.789211%，與已發布資料相同",
+      "durationMs": 2956
+     },
+     {
+      "name": "三張撲克 Ante/Play C 求解器重新編譯、執行並比對",
+      "command": "cc -O2 python/tcp_solver.c && ./tcp_solver",
+      "passed": true,
+      "detail": "表 A 期望值分子 -13733780 ÷ 407170400，與已發布資料相同",
+      "durationMs": 2068
+     },
+     {
+      "name": "三張撲克 Ante/Play Python（numpy）獨立重算並比對 C 結果",
+      "command": "python3 python/tcp_check.py",
+      "passed": true,
+      "detail": "C 與 Python 結果完全一致",
+      "durationMs": 1059
+     },
+     {
+      "name": "電子撲克 C 求解器重新編譯、執行並比對",
+      "command": "cc -O2 python/vp_solver.c && ./vp_solver",
+      "passed": true,
+      "detail": "9/6 返還率 0.995439044、8/5 0.972984338，與已發布資料相同",
+      "durationMs": 7047
+     }
+    ]
+   },
+   "grade": "S",
+   "status": "官方規則＋獨立精確計算",
+   "audited": "2026-12-09",
+   "limitations": [
+    "假設轉輪公平、各格機率相等。",
+    "各場館實際派彩請以現場公告為準。"
+   ],
+   "corrections": [
+    {
+     "date": "2026-12-09",
+     "text": "V3.0 新增研究；發現第三方常見的 24 格 $1 配置與三個州的官方規則不同，兩者分列。"
+    },
+    {
+     "date": "2026-12-09",
+     "text": "V3.0｜大六輪（新增）：— → 科羅拉多 54 格（23/15/8/4/2/1/1）S 級；24 格 $1 版本另列（查核發現第三方常見的 24 格版本與科羅拉多、馬里蘭、賓州官方規則不同。）"
+    }
+   ]
+  },
+  {
+   "researchId": "bigsix-co-joker45",
+   "siteVersion": "V3.1",
+   "buildTime": "2026-12-09T16:32:56.388Z",
+   "sourceCommit": "bef917acda93c74865ddad21a238eed8f2210f39",
+   "game": "大六輪",
+   "bet": "Joker（45:1）（45:1）",
+   "ruleVersion": "美國科羅拉多州 Rule 27・54 格（23/15/8/4/2/1/1）",
+   "rules": [
+    "轉輪 54 格：$1×23、$2×15、$5×8、$10×4、$20×2、Joker×1、Logo（旗幟）×1（科羅拉多、馬里蘭官方規則）。",
+    "押中符號依面額付款：$1 付 1:1、$2 付 2:1、$5 付 5:1、$10 付 10:1、$20 付 20:1。",
+    "科羅拉多州規則 Joker／Logo 付 45:1；部分場館付 40:1。"
+   ],
+   "officialRule": "Colorado Division of Gaming Rule 27；Maryland Big Six Standard Rules",
+   "settlementUnit": "每轉初始下注 1 單位",
+   "denominator": "54 個等機率格",
+   "method": "封閉公式＋精確分數；格數由馬里蘭官方排列順序逐格計數驗證（54 格），Python 獨立重算一致。",
+   "methodKind": "封閉公式",
+   "formulas": [
+    {
+     "title": "通用定義",
+     "tex": "EV = Σ P(結果) × 淨損益；HE = −EV ÷ 初始下注；RTP = 1 − HE（以初始投入為分母）"
+    },
+    {
+     "title": "押 k 格、付 b:1",
+     "tex": "EV = [k·(b+1) − 54] ÷ 54",
+     "note": "$1：(23·2 − 54)/54 = −8/54；$5：(8·6 − 54)/54 = −6/54。"
+    }
+   ],
+   "inputs": [
+    {
+     "outcome": "停在 Joker（45:1）（1 格）",
+     "netPerInitialUnit": "45",
+     "probabilityExact": "1/54"
+    },
+    {
+     "outcome": "停在其他格",
+     "netPerInitialUnit": "-1",
+     "probabilityExact": "53/54"
+    }
+   ],
+   "results": {
+    "evExact": "-4/27",
+    "houseEdgeExact": "4/27",
+    "ev": -0.14814814814814817,
+    "houseEdge": 0.14814814814814817,
+    "rtp": 0.8518518518518519,
+    "pWin": 0.01851851851851852,
+    "pLoss": 0.9814814814814815,
+    "pPush": 0,
+    "sd": 6.20157509086859
+   },
+   "crossCheck": {
+    "method": "TypeScript × Python（Fraction）",
+    "status": "一致",
+    "detail": "兩套實作的莊家優勢分數逐位相同：4/27"
+   },
+   "publishedComparisons": [],
+   "sources": [
+    {
+     "id": "co-rule27",
+     "title": "Rule 27 – Big Six Wheel（Limited Gaming Regulations）",
+     "publisher": "Colorado Division of Gaming",
+     "url": "https://sbg.colorado.gov/sites/sbg/files/Rule27%20061421.pdf",
+     "type": "官方規則",
+     "accessed": "2026-12-09",
+     "support": {
+      "checked": "2026-12-09",
+      "verdict": "支持",
+      "locator": "Rule 27（Big Six Wheel）格數與派彩",
+      "claim": "54 格（23/15/8/4/2/1/1），Joker／Logo 45:1",
+      "method": "以網頁讀取工具取得原文後逐項比對"
+     }
+    }
+   ],
+   "programs": [
+    "src/engine/games.ts",
+    "python/oi_math.py"
+   ],
+   "tests": {
+    "runAt": "2026-12-09T16:32:56.044Z",
+    "passed": 8,
+    "total": 8,
+    "results": [
+     {
+      "name": "TypeScript 型別檢查",
+      "command": "npx tsc --noEmit",
+      "passed": true,
+      "detail": "0 個型別錯誤",
+      "durationMs": 7644
+     },
+     {
+      "name": "TypeScript 數學引擎單元測試（Vitest）",
+      "command": "npx vitest run",
+      "passed": true,
+      "detail": "45/45 項通過",
+      "durationMs": 3709
+     },
+     {
+      "name": "Python 數學測試（pytest）",
+      "command": "python3 -m pytest -q python/",
+      "passed": true,
+      "detail": "11 項通過",
+      "durationMs": 7704
+     },
+     {
+      "name": "Python Fraction 交叉核算（31 項）重新計算並比對",
+      "command": "python3 python/oi_math.py",
+      "passed": true,
+      "detail": "31 項，與網站使用的 python-crosscheck.json 完全相同",
+      "durationMs": 774
+     },
+     {
+      "name": "21 點無限副牌模型（Python）重新計算並比對",
+      "command": "python3 python/blackjack_inf.py",
+      "passed": true,
+      "detail": "S17 莊家優勢 0.570388%、H17 0.789211%，與已發布資料相同",
+      "durationMs": 2956
+     },
+     {
+      "name": "三張撲克 Ante/Play C 求解器重新編譯、執行並比對",
+      "command": "cc -O2 python/tcp_solver.c && ./tcp_solver",
+      "passed": true,
+      "detail": "表 A 期望值分子 -13733780 ÷ 407170400，與已發布資料相同",
+      "durationMs": 2068
+     },
+     {
+      "name": "三張撲克 Ante/Play Python（numpy）獨立重算並比對 C 結果",
+      "command": "python3 python/tcp_check.py",
+      "passed": true,
+      "detail": "C 與 Python 結果完全一致",
+      "durationMs": 1059
+     },
+     {
+      "name": "電子撲克 C 求解器重新編譯、執行並比對",
+      "command": "cc -O2 python/vp_solver.c && ./vp_solver",
+      "passed": true,
+      "detail": "9/6 返還率 0.995439044、8/5 0.972984338，與已發布資料相同",
+      "durationMs": 7047
+     }
+    ]
+   },
+   "grade": "S",
+   "status": "官方規則＋獨立精確計算",
+   "audited": "2026-12-09",
+   "limitations": [
+    "假設轉輪公平、各格機率相等。",
+    "各場館實際派彩請以現場公告為準。",
+    "科羅拉多州規則 Joker／Logo 付 45:1；若場館付 40:1，莊家優勢為 13/54 ≈ 24.07%。"
+   ],
+   "corrections": [
+    {
+     "date": "2026-12-09",
+     "text": "V3.0 新增研究；發現第三方常見的 24 格 $1 配置與三個州的官方規則不同，兩者分列。"
+    },
+    {
+     "date": "2026-12-09",
+     "text": "V3.0｜大六輪（新增）：— → 科羅拉多 54 格（23/15/8/4/2/1/1）S 級；24 格 $1 版本另列（查核發現第三方常見的 24 格版本與科羅拉多、馬里蘭、賓州官方規則不同。）"
+    }
+   ]
+  },
+  {
+   "researchId": "bigsix-alt-1",
+   "siteVersion": "V3.1",
+   "buildTime": "2026-12-09T16:32:56.388Z",
+   "sourceCommit": "bef917acda93c74865ddad21a238eed8f2210f39",
+   "game": "大六輪",
+   "bet": "$1（1:1）",
+   "ruleVersion": "常見第三方版本・54 格中 24 格 $1",
+   "rules": [
+    "轉輪 54 格：$1×23、$2×15、$5×8、$10×4、$20×2、Joker×1、Logo（旗幟）×1（科羅拉多、馬里蘭官方規則）。",
+    "押中符號依面額付款：$1 付 1:1、$2 付 2:1、$5 付 5:1、$10 付 10:1、$20 付 20:1。",
+    "科羅拉多州規則 Joker／Logo 付 45:1；部分場館付 40:1。"
+   ],
+   "officialRule": "Colorado Division of Gaming Rule 27；Maryland Big Six Standard Rules",
+   "settlementUnit": "每轉初始下注 1 單位",
+   "denominator": "54 個等機率格",
+   "method": "封閉公式＋精確分數；格數由馬里蘭官方排列順序逐格計數驗證（54 格），Python 獨立重算一致。",
+   "methodKind": "封閉公式",
+   "formulas": [
+    {
+     "title": "通用定義",
+     "tex": "EV = Σ P(結果) × 淨損益；HE = −EV ÷ 初始下注；RTP = 1 − HE（以初始投入為分母）"
+    },
+    {
+     "title": "押 k 格、付 b:1",
+     "tex": "EV = [k·(b+1) − 54] ÷ 54",
+     "note": "$1：(23·2 − 54)/54 = −8/54；$5：(8·6 − 54)/54 = −6/54。"
+    }
+   ],
+   "inputs": [
+    {
+     "outcome": "停在 $1（24 格）",
+     "netPerInitialUnit": "1",
+     "probabilityExact": "4/9"
+    },
+    {
+     "outcome": "停在其他格",
+     "netPerInitialUnit": "-1",
+     "probabilityExact": "5/9"
+    }
+   ],
+   "results": {
+    "evExact": "-1/9",
+    "houseEdgeExact": "1/9",
+    "ev": -0.1111111111111111,
+    "houseEdge": 0.1111111111111111,
+    "rtp": 0.8888888888888888,
+    "pWin": 0.4444444444444444,
+    "pLoss": 0.5555555555555556,
+    "pPush": 0,
+    "sd": 0.9938079899999065
+   },
+   "crossCheck": {
+    "method": "TypeScript × Python（Fraction）",
+    "status": "一致",
+    "detail": "兩套實作的莊家優勢分數逐位相同：1/9"
+   },
+   "publishedComparisons": [],
+   "sources": [],
+   "programs": [
+    "src/engine/games.ts",
+    "python/oi_math.py"
+   ],
+   "tests": {
+    "runAt": "2026-12-09T16:32:56.044Z",
+    "passed": 8,
+    "total": 8,
+    "results": [
+     {
+      "name": "TypeScript 型別檢查",
+      "command": "npx tsc --noEmit",
+      "passed": true,
+      "detail": "0 個型別錯誤",
+      "durationMs": 7644
+     },
+     {
+      "name": "TypeScript 數學引擎單元測試（Vitest）",
+      "command": "npx vitest run",
+      "passed": true,
+      "detail": "45/45 項通過",
+      "durationMs": 3709
+     },
+     {
+      "name": "Python 數學測試（pytest）",
+      "command": "python3 -m pytest -q python/",
+      "passed": true,
+      "detail": "11 項通過",
+      "durationMs": 7704
+     },
+     {
+      "name": "Python Fraction 交叉核算（31 項）重新計算並比對",
+      "command": "python3 python/oi_math.py",
+      "passed": true,
+      "detail": "31 項，與網站使用的 python-crosscheck.json 完全相同",
+      "durationMs": 774
+     },
+     {
+      "name": "21 點無限副牌模型（Python）重新計算並比對",
+      "command": "python3 python/blackjack_inf.py",
+      "passed": true,
+      "detail": "S17 莊家優勢 0.570388%、H17 0.789211%，與已發布資料相同",
+      "durationMs": 2956
+     },
+     {
+      "name": "三張撲克 Ante/Play C 求解器重新編譯、執行並比對",
+      "command": "cc -O2 python/tcp_solver.c && ./tcp_solver",
+      "passed": true,
+      "detail": "表 A 期望值分子 -13733780 ÷ 407170400，與已發布資料相同",
+      "durationMs": 2068
+     },
+     {
+      "name": "三張撲克 Ante/Play Python（numpy）獨立重算並比對 C 結果",
+      "command": "python3 python/tcp_check.py",
+      "passed": true,
+      "detail": "C 與 Python 結果完全一致",
+      "durationMs": 1059
+     },
+     {
+      "name": "電子撲克 C 求解器重新編譯、執行並比對",
+      "command": "cc -O2 python/vp_solver.c && ./vp_solver",
+      "passed": true,
+      "detail": "9/6 返還率 0.995439044、8/5 0.972984338，與已發布資料相同",
+      "durationMs": 7047
+     }
+    ]
+   },
+   "grade": "A",
+   "status": "條件式成立",
+   "audited": "2026-12-09",
+   "limitations": [
+    "假設轉輪公平、各格機率相等。",
+    "各場館實際派彩請以現場公告為準。",
+    "多個第三方網站引用 24 格 $1 的版本；與科羅拉多、馬里蘭、賓州官方的 23 格不同，屬「版本不同，均可能成立」。"
+   ],
+   "corrections": [
+    {
+     "date": "2026-12-09",
+     "text": "V3.0 新增研究；發現第三方常見的 24 格 $1 配置與三個州的官方規則不同，兩者分列。"
+    },
+    {
+     "date": "2026-12-09",
+     "text": "V3.0｜大六輪（新增）：— → 科羅拉多 54 格（23/15/8/4/2/1/1）S 級；24 格 $1 版本另列（查核發現第三方常見的 24 格版本與科羅拉多、馬里蘭、賓州官方規則不同。）"
+    }
+   ]
+  },
+  {
+   "researchId": "sicbo-small",
+   "siteVersion": "V3.1",
+   "buildTime": "2026-12-09T16:32:56.388Z",
+   "sourceCommit": "bef917acda93c74865ddad21a238eed8f2210f39",
+   "game": "骰寶",
+   "bet": "小（圍骰通殺）",
+   "ruleVersion": "3 顆骰・216 種結果",
+   "rules": [
+    "小：總和 4–10 且非圍骰，付 1:1；大：11–17 且非圍骰，付 1:1。",
+    "單骰號碼：出現 1 顆付 1:1、2 顆付 2:1、3 顆付 3:1。",
+    "全圍、指定圍骰、點數注的派彩依場館派彩表而定。"
+   ],
+   "officialRule": "尚未取得特定司法管轄區派彩表官方文件",
+   "settlementUnit": "每局初始下注 1 單位",
+   "denominator": "216 種三骰排列",
+   "method": "列舉 216 種結果並逐一結算；結果以精確分數保存。",
+   "methodKind": "精確枚舉",
+   "formulas": [
+    {
+     "title": "通用定義",
+     "tex": "EV = Σ P(結果) × 淨損益；HE = −EV ÷ 初始下注；RTP = 1 − HE（以初始投入為分母）"
+    },
+    {
+     "title": "大小",
+     "tex": "P(小) = 105/216；EV = 105/216 − 111/216 = −6/216"
+    },
+    {
+     "title": "單骰",
+     "tex": "EV = [75·1 + 15·2 + 1·3 − 125] ÷ 216 = −17/216"
+    }
+   ],
+   "inputs": [
+    {
+     "outcome": "未中",
+     "netPerInitialUnit": "-1",
+     "probabilityExact": "37/72"
+    },
+    {
+     "outcome": "淨派彩 1",
+     "netPerInitialUnit": "1",
+     "probabilityExact": "35/72"
+    }
+   ],
+   "results": {
+    "evExact": "-1/36",
+    "houseEdgeExact": "1/36",
+    "ev": -0.027777777777777776,
+    "houseEdge": 0.027777777777777776,
+    "rtp": 0.9722222222222222,
+    "pWin": 0.4861111111111111,
+    "pLoss": 0.513888888888889,
+    "pPush": 0,
+    "sd": 0.9996141230803656
+   },
+   "crossCheck": {
+    "method": "TypeScript × Python（Fraction）",
+    "status": "一致",
+    "detail": "兩套實作的莊家優勢分數逐位相同：1/36"
+   },
+   "publishedComparisons": [],
+   "sources": [],
+   "programs": [
+    "src/engine/games.ts",
+    "python/oi_math.py"
+   ],
+   "tests": {
+    "runAt": "2026-12-09T16:32:56.044Z",
+    "passed": 8,
+    "total": 8,
+    "results": [
+     {
+      "name": "TypeScript 型別檢查",
+      "command": "npx tsc --noEmit",
+      "passed": true,
+      "detail": "0 個型別錯誤",
+      "durationMs": 7644
+     },
+     {
+      "name": "TypeScript 數學引擎單元測試（Vitest）",
+      "command": "npx vitest run",
+      "passed": true,
+      "detail": "45/45 項通過",
+      "durationMs": 3709
+     },
+     {
+      "name": "Python 數學測試（pytest）",
+      "command": "python3 -m pytest -q python/",
+      "passed": true,
+      "detail": "11 項通過",
+      "durationMs": 7704
+     },
+     {
+      "name": "Python Fraction 交叉核算（31 項）重新計算並比對",
+      "command": "python3 python/oi_math.py",
+      "passed": true,
+      "detail": "31 項，與網站使用的 python-crosscheck.json 完全相同",
+      "durationMs": 774
+     },
+     {
+      "name": "21 點無限副牌模型（Python）重新計算並比對",
+      "command": "python3 python/blackjack_inf.py",
+      "passed": true,
+      "detail": "S17 莊家優勢 0.570388%、H17 0.789211%，與已發布資料相同",
+      "durationMs": 2956
+     },
+     {
+      "name": "三張撲克 Ante/Play C 求解器重新編譯、執行並比對",
+      "command": "cc -O2 python/tcp_solver.c && ./tcp_solver",
+      "passed": true,
+      "detail": "表 A 期望值分子 -13733780 ÷ 407170400，與已發布資料相同",
+      "durationMs": 2068
+     },
+     {
+      "name": "三張撲克 Ante/Play Python（numpy）獨立重算並比對 C 結果",
+      "command": "python3 python/tcp_check.py",
+      "passed": true,
+      "detail": "C 與 Python 結果完全一致",
+      "durationMs": 1059
+     },
+     {
+      "name": "電子撲克 C 求解器重新編譯、執行並比對",
+      "command": "cc -O2 python/vp_solver.c && ./vp_solver",
+      "passed": true,
+      "detail": "9/6 返還率 0.995439044、8/5 0.972984338，與已發布資料相同",
+      "durationMs": 7047
+     }
+    ]
+   },
+   "grade": "A",
+   "status": "條件式成立",
+   "audited": "2026-12-09",
+   "limitations": [
+    "派彩表為假設版本，使用者應以場館公告為準。"
+   ],
+   "corrections": []
+  },
+  {
+   "researchId": "sicbo-single",
+   "siteVersion": "V3.1",
+   "buildTime": "2026-12-09T16:32:56.388Z",
+   "sourceCommit": "bef917acda93c74865ddad21a238eed8f2210f39",
+   "game": "骰寶",
+   "bet": "單骰號碼（1/2/3 倍）",
+   "ruleVersion": "3 顆骰・216 種結果",
+   "rules": [
+    "小：總和 4–10 且非圍骰，付 1:1；大：11–17 且非圍骰，付 1:1。",
+    "單骰號碼：出現 1 顆付 1:1、2 顆付 2:1、3 顆付 3:1。",
+    "全圍、指定圍骰、點數注的派彩依場館派彩表而定。"
+   ],
+   "officialRule": "尚未取得特定司法管轄區派彩表官方文件",
+   "settlementUnit": "每局初始下注 1 單位",
+   "denominator": "216 種三骰排列",
+   "method": "列舉 216 種結果並逐一結算；結果以精確分數保存。",
+   "methodKind": "精確枚舉",
+   "formulas": [
+    {
+     "title": "通用定義",
+     "tex": "EV = Σ P(結果) × 淨損益；HE = −EV ÷ 初始下注；RTP = 1 − HE（以初始投入為分母）"
+    },
+    {
+     "title": "大小",
+     "tex": "P(小) = 105/216；EV = 105/216 − 111/216 = −6/216"
+    },
+    {
+     "title": "單骰",
+     "tex": "EV = [75·1 + 15·2 + 1·3 − 125] ÷ 216 = −17/216"
+    }
+   ],
+   "inputs": [
+    {
+     "outcome": "淨派彩 3",
+     "netPerInitialUnit": "3",
+     "probabilityExact": "1/216"
+    },
+    {
+     "outcome": "淨派彩 2",
+     "netPerInitialUnit": "2",
+     "probabilityExact": "5/72"
+    },
+    {
+     "outcome": "淨派彩 1",
+     "netPerInitialUnit": "1",
+     "probabilityExact": "25/72"
+    },
+    {
+     "outcome": "未中",
+     "netPerInitialUnit": "-1",
+     "probabilityExact": "125/216"
+    }
+   ],
+   "results": {
+    "evExact": "-17/216",
+    "houseEdgeExact": "17/216",
+    "ev": -0.07870370370370369,
+    "houseEdge": 0.07870370370370369,
+    "rtp": 0.9212962962962963,
+    "pWin": 0.42129629629629634,
+    "pLoss": 0.5787037037037037,
+    "pPush": 0,
+    "sd": 1.1131828679034232
+   },
+   "crossCheck": {
+    "method": "TypeScript × Python（Fraction）",
+    "status": "一致",
+    "detail": "兩套實作的莊家優勢分數逐位相同：17/216"
+   },
+   "publishedComparisons": [],
+   "sources": [],
+   "programs": [
+    "src/engine/games.ts",
+    "python/oi_math.py"
+   ],
+   "tests": {
+    "runAt": "2026-12-09T16:32:56.044Z",
+    "passed": 8,
+    "total": 8,
+    "results": [
+     {
+      "name": "TypeScript 型別檢查",
+      "command": "npx tsc --noEmit",
+      "passed": true,
+      "detail": "0 個型別錯誤",
+      "durationMs": 7644
+     },
+     {
+      "name": "TypeScript 數學引擎單元測試（Vitest）",
+      "command": "npx vitest run",
+      "passed": true,
+      "detail": "45/45 項通過",
+      "durationMs": 3709
+     },
+     {
+      "name": "Python 數學測試（pytest）",
+      "command": "python3 -m pytest -q python/",
+      "passed": true,
+      "detail": "11 項通過",
+      "durationMs": 7704
+     },
+     {
+      "name": "Python Fraction 交叉核算（31 項）重新計算並比對",
+      "command": "python3 python/oi_math.py",
+      "passed": true,
+      "detail": "31 項，與網站使用的 python-crosscheck.json 完全相同",
+      "durationMs": 774
+     },
+     {
+      "name": "21 點無限副牌模型（Python）重新計算並比對",
+      "command": "python3 python/blackjack_inf.py",
+      "passed": true,
+      "detail": "S17 莊家優勢 0.570388%、H17 0.789211%，與已發布資料相同",
+      "durationMs": 2956
+     },
+     {
+      "name": "三張撲克 Ante/Play C 求解器重新編譯、執行並比對",
+      "command": "cc -O2 python/tcp_solver.c && ./tcp_solver",
+      "passed": true,
+      "detail": "表 A 期望值分子 -13733780 ÷ 407170400，與已發布資料相同",
+      "durationMs": 2068
+     },
+     {
+      "name": "三張撲克 Ante/Play Python（numpy）獨立重算並比對 C 結果",
+      "command": "python3 python/tcp_check.py",
+      "passed": true,
+      "detail": "C 與 Python 結果完全一致",
+      "durationMs": 1059
+     },
+     {
+      "name": "電子撲克 C 求解器重新編譯、執行並比對",
+      "command": "cc -O2 python/vp_solver.c && ./vp_solver",
+      "passed": true,
+      "detail": "9/6 返還率 0.995439044、8/5 0.972984338，與已發布資料相同",
+      "durationMs": 7047
+     }
+    ]
+   },
+   "grade": "A",
+   "status": "條件式成立",
+   "audited": "2026-12-09",
+   "limitations": [
+    "派彩表為假設版本，使用者應以場館公告為準。"
+   ],
+   "corrections": []
+  },
+  {
+   "researchId": "sicbo-anytriple30",
+   "siteVersion": "V3.1",
+   "buildTime": "2026-12-09T16:32:56.388Z",
+   "sourceCommit": "bef917acda93c74865ddad21a238eed8f2210f39",
+   "game": "骰寶",
+   "bet": "全圍（30:1）",
+   "ruleVersion": "示例派彩表（非特定場館）",
+   "rules": [
+    "小：總和 4–10 且非圍骰，付 1:1；大：11–17 且非圍骰，付 1:1。",
+    "單骰號碼：出現 1 顆付 1:1、2 顆付 2:1、3 顆付 3:1。",
+    "全圍、指定圍骰、點數注的派彩依場館派彩表而定。"
+   ],
+   "officialRule": "尚未取得特定司法管轄區派彩表官方文件",
+   "settlementUnit": "每局初始下注 1 單位",
+   "denominator": "216 種三骰排列",
+   "method": "列舉 216 種結果並逐一結算；結果以精確分數保存。",
+   "methodKind": "精確枚舉",
+   "formulas": [
+    {
+     "title": "通用定義",
+     "tex": "EV = Σ P(結果) × 淨損益；HE = −EV ÷ 初始下注；RTP = 1 − HE（以初始投入為分母）"
+    },
+    {
+     "title": "大小",
+     "tex": "P(小) = 105/216；EV = 105/216 − 111/216 = −6/216"
+    },
+    {
+     "title": "單骰",
+     "tex": "EV = [75·1 + 15·2 + 1·3 − 125] ÷ 216 = −17/216"
+    }
+   ],
+   "inputs": [
+    {
+     "outcome": "淨派彩 30",
+     "netPerInitialUnit": "30",
+     "probabilityExact": "1/36"
+    },
+    {
+     "outcome": "未中",
+     "netPerInitialUnit": "-1",
+     "probabilityExact": "35/36"
+    }
+   ],
+   "results": {
+    "evExact": "-5/36",
+    "houseEdgeExact": "5/36",
+    "ev": -0.1388888888888889,
+    "houseEdge": 0.1388888888888889,
+    "rtp": 0.8611111111111112,
+    "pWin": 0.027777777777777776,
+    "pLoss": 0.9722222222222222,
+    "pPush": 0,
+    "sd": 5.094402035446892
+   },
+   "crossCheck": {
+    "method": "TypeScript × Python（Fraction）",
+    "status": "一致",
+    "detail": "兩套實作的莊家優勢分數逐位相同：5/36"
+   },
+   "publishedComparisons": [],
+   "sources": [],
+   "programs": [
+    "src/engine/games.ts",
+    "python/oi_math.py"
+   ],
+   "tests": {
+    "runAt": "2026-12-09T16:32:56.044Z",
+    "passed": 8,
+    "total": 8,
+    "results": [
+     {
+      "name": "TypeScript 型別檢查",
+      "command": "npx tsc --noEmit",
+      "passed": true,
+      "detail": "0 個型別錯誤",
+      "durationMs": 7644
+     },
+     {
+      "name": "TypeScript 數學引擎單元測試（Vitest）",
+      "command": "npx vitest run",
+      "passed": true,
+      "detail": "45/45 項通過",
+      "durationMs": 3709
+     },
+     {
+      "name": "Python 數學測試（pytest）",
+      "command": "python3 -m pytest -q python/",
+      "passed": true,
+      "detail": "11 項通過",
+      "durationMs": 7704
+     },
+     {
+      "name": "Python Fraction 交叉核算（31 項）重新計算並比對",
+      "command": "python3 python/oi_math.py",
+      "passed": true,
+      "detail": "31 項，與網站使用的 python-crosscheck.json 完全相同",
+      "durationMs": 774
+     },
+     {
+      "name": "21 點無限副牌模型（Python）重新計算並比對",
+      "command": "python3 python/blackjack_inf.py",
+      "passed": true,
+      "detail": "S17 莊家優勢 0.570388%、H17 0.789211%，與已發布資料相同",
+      "durationMs": 2956
+     },
+     {
+      "name": "三張撲克 Ante/Play C 求解器重新編譯、執行並比對",
+      "command": "cc -O2 python/tcp_solver.c && ./tcp_solver",
+      "passed": true,
+      "detail": "表 A 期望值分子 -13733780 ÷ 407170400，與已發布資料相同",
+      "durationMs": 2068
+     },
+     {
+      "name": "三張撲克 Ante/Play Python（numpy）獨立重算並比對 C 結果",
+      "command": "python3 python/tcp_check.py",
+      "passed": true,
+      "detail": "C 與 Python 結果完全一致",
+      "durationMs": 1059
+     },
+     {
+      "name": "電子撲克 C 求解器重新編譯、執行並比對",
+      "command": "cc -O2 python/vp_solver.c && ./vp_solver",
+      "passed": true,
+      "detail": "9/6 返還率 0.995439044、8/5 0.972984338，與已發布資料相同",
+      "durationMs": 7047
+     }
+    ]
+   },
+   "grade": "A",
+   "status": "條件式成立",
+   "audited": "2026-12-09",
+   "limitations": [
+    "派彩表為假設版本，使用者應以場館公告為準。",
+    "派彩表因場館而異（常見 24:1 或 30:1），此處為假設版本。"
+   ],
+   "corrections": []
+  },
+  {
+   "researchId": "craps-pass",
+   "siteVersion": "V3.1",
+   "buildTime": "2026-12-09T16:32:56.388Z",
+   "sourceCommit": "bef917acda93c74865ddad21a238eed8f2210f39",
+   "game": "花旗骰",
+   "bet": "Pass Line",
+   "ruleVersion": "標準 Craps",
+   "rules": [
+    "出場擲（come-out）擲出 7 或 11：Pass 贏；2、3、12：Pass 輸。",
+    "擲出 4、5、6、8、9、10 成為「點數」，之後先擲出點數則 Pass 贏，先擲出 7 則輸。",
+    "Don't Pass 大致相反，但出場擲 12 為平手（Bar 12）。"
+   ],
+   "officialRule": "以標準 Craps 規則建模；Field 派彩依場館",
+   "settlementUnit": "每筆完整結算的初始下注 1 單位",
+   "denominator": "36 種雙骰結果＋點數階段的條件機率",
+   "method": "封閉公式＋精確分數。",
+   "methodKind": "封閉公式",
+   "formulas": [
+    {
+     "title": "通用定義",
+     "tex": "EV = Σ P(結果) × 淨損益；HE = −EV ÷ 初始下注；RTP = 1 − HE（以初始投入為分母）"
+    },
+    {
+     "title": "Pass Line 勝率",
+     "tex": "P = 8/36 + Σ P(點數ₖ)·wₖ/(wₖ+6) = 244/495"
+    },
+    {
+     "title": "莊家優勢",
+     "tex": "HE = 1 − 2·244/495 = 7/495 ≈ 1.414%"
+    }
+   ],
+   "inputs": [
+    {
+     "outcome": "贏",
+     "netPerInitialUnit": "1",
+     "probabilityExact": "244/495"
+    },
+    {
+     "outcome": "輸",
+     "netPerInitialUnit": "-1",
+     "probabilityExact": "251/495"
+    }
+   ],
+   "results": {
+    "evExact": "-7/495",
+    "houseEdgeExact": "7/495",
+    "ev": -0.01414141414141414,
+    "houseEdge": 0.01414141414141414,
+    "rtp": 0.9858585858585859,
+    "pWin": 0.49292929292929294,
+    "pLoss": 0.5070707070707071,
+    "pPush": 0,
+    "sd": 0.9999000052035609
+   },
+   "crossCheck": {
+    "method": "TypeScript × Python（Fraction）",
+    "status": "一致",
+    "detail": "兩套實作的莊家優勢分數逐位相同：7/495"
+   },
+   "publishedComparisons": [],
+   "sources": [
+    {
+     "id": "ma-rules-index",
+     "title": "Table Games Rules（核准遊戲規則索引）",
+     "publisher": "Massachusetts Gaming Commission",
+     "url": "https://massgaming.com/regulations/table-games-rules/",
+     "type": "官方規則",
+     "accessed": "2026-12-09",
+     "support": null
+    }
+   ],
+   "programs": [
+    "src/engine/games.ts",
+    "python/oi_math.py"
+   ],
+   "tests": {
+    "runAt": "2026-12-09T16:32:56.044Z",
+    "passed": 8,
+    "total": 8,
+    "results": [
+     {
+      "name": "TypeScript 型別檢查",
+      "command": "npx tsc --noEmit",
+      "passed": true,
+      "detail": "0 個型別錯誤",
+      "durationMs": 7644
+     },
+     {
+      "name": "TypeScript 數學引擎單元測試（Vitest）",
+      "command": "npx vitest run",
+      "passed": true,
+      "detail": "45/45 項通過",
+      "durationMs": 3709
+     },
+     {
+      "name": "Python 數學測試（pytest）",
+      "command": "python3 -m pytest -q python/",
+      "passed": true,
+      "detail": "11 項通過",
+      "durationMs": 7704
+     },
+     {
+      "name": "Python Fraction 交叉核算（31 項）重新計算並比對",
+      "command": "python3 python/oi_math.py",
+      "passed": true,
+      "detail": "31 項，與網站使用的 python-crosscheck.json 完全相同",
+      "durationMs": 774
+     },
+     {
+      "name": "21 點無限副牌模型（Python）重新計算並比對",
+      "command": "python3 python/blackjack_inf.py",
+      "passed": true,
+      "detail": "S17 莊家優勢 0.570388%、H17 0.789211%，與已發布資料相同",
+      "durationMs": 2956
+     },
+     {
+      "name": "三張撲克 Ante/Play C 求解器重新編譯、執行並比對",
+      "command": "cc -O2 python/tcp_solver.c && ./tcp_solver",
+      "passed": true,
+      "detail": "表 A 期望值分子 -13733780 ÷ 407170400，與已發布資料相同",
+      "durationMs": 2068
+     },
+     {
+      "name": "三張撲克 Ante/Play Python（numpy）獨立重算並比對 C 結果",
+      "command": "python3 python/tcp_check.py",
+      "passed": true,
+      "detail": "C 與 Python 結果完全一致",
+      "durationMs": 1059
+     },
+     {
+      "name": "電子撲克 C 求解器重新編譯、執行並比對",
+      "command": "cc -O2 python/vp_solver.c && ./vp_solver",
+      "passed": true,
+      "detail": "9/6 返還率 0.995439044、8/5 0.972984338，與已發布資料相同",
+      "durationMs": 7047
+     }
+    ]
+   },
+   "grade": "A",
+   "status": "條件式成立",
+   "audited": "2026-12-09",
+   "limitations": [
+    "未計算 Odds 加注（無莊家優勢但會改變總投入與波動）。"
+   ],
+   "corrections": []
+  },
+  {
+   "researchId": "craps-dontpass",
+   "siteVersion": "V3.1",
+   "buildTime": "2026-12-09T16:32:56.388Z",
+   "sourceCommit": "bef917acda93c74865ddad21a238eed8f2210f39",
+   "game": "花旗骰",
+   "bet": "Don't Pass（Bar 12）",
+   "ruleVersion": "標準 Craps・12 點平手",
+   "rules": [
+    "出場擲（come-out）擲出 7 或 11：Pass 贏；2、3、12：Pass 輸。",
+    "擲出 4、5、6、8、9、10 成為「點數」，之後先擲出點數則 Pass 贏，先擲出 7 則輸。",
+    "Don't Pass 大致相反，但出場擲 12 為平手（Bar 12）。"
+   ],
+   "officialRule": "以標準 Craps 規則建模；Field 派彩依場館",
+   "settlementUnit": "每筆初始下注 1 單位（含平手）",
+   "denominator": "36 種雙骰結果＋點數階段的條件機率",
+   "method": "封閉公式＋精確分數。",
+   "methodKind": "封閉公式",
+   "formulas": [
+    {
+     "title": "通用定義",
+     "tex": "EV = Σ P(結果) × 淨損益；HE = −EV ÷ 初始下注；RTP = 1 − HE（以初始投入為分母）"
+    },
+    {
+     "title": "Pass Line 勝率",
+     "tex": "P = 8/36 + Σ P(點數ₖ)·wₖ/(wₖ+6) = 244/495"
+    },
+    {
+     "title": "莊家優勢",
+     "tex": "HE = 1 − 2·244/495 = 7/495 ≈ 1.414%"
+    }
+   ],
+   "inputs": [
+    {
+     "outcome": "贏",
+     "netPerInitialUnit": "1",
+     "probabilityExact": "949/1980"
+    },
+    {
+     "outcome": "輸",
+     "netPerInitialUnit": "-1",
+     "probabilityExact": "244/495"
+    },
+    {
+     "outcome": "12 點平手（Bar 12）",
+     "netPerInitialUnit": "0",
+     "probabilityExact": "1/36"
+    }
+   ],
+   "results": {
+    "evExact": "-3/220",
+    "houseEdgeExact": "3/220",
+    "ev": -0.013636363636363636,
+    "houseEdge": 0.013636363636363636,
+    "rtp": 0.9863636363636363,
+    "pWin": 0.47929292929292927,
+    "pLoss": 0.49292929292929294,
+    "pPush": 0.027777777777777776,
+    "sd": 0.9859189986043474
+   },
+   "crossCheck": {
+    "method": "TypeScript × Python（Fraction）",
+    "status": "一致",
+    "detail": "兩套實作的莊家優勢分數逐位相同：3/220"
+   },
+   "publishedComparisons": [],
+   "sources": [
+    {
+     "id": "ma-rules-index",
+     "title": "Table Games Rules（核准遊戲規則索引）",
+     "publisher": "Massachusetts Gaming Commission",
+     "url": "https://massgaming.com/regulations/table-games-rules/",
+     "type": "官方規則",
+     "accessed": "2026-12-09",
+     "support": null
+    }
+   ],
+   "programs": [
+    "src/engine/games.ts",
+    "python/oi_math.py"
+   ],
+   "tests": {
+    "runAt": "2026-12-09T16:32:56.044Z",
+    "passed": 8,
+    "total": 8,
+    "results": [
+     {
+      "name": "TypeScript 型別檢查",
+      "command": "npx tsc --noEmit",
+      "passed": true,
+      "detail": "0 個型別錯誤",
+      "durationMs": 7644
+     },
+     {
+      "name": "TypeScript 數學引擎單元測試（Vitest）",
+      "command": "npx vitest run",
+      "passed": true,
+      "detail": "45/45 項通過",
+      "durationMs": 3709
+     },
+     {
+      "name": "Python 數學測試（pytest）",
+      "command": "python3 -m pytest -q python/",
+      "passed": true,
+      "detail": "11 項通過",
+      "durationMs": 7704
+     },
+     {
+      "name": "Python Fraction 交叉核算（31 項）重新計算並比對",
+      "command": "python3 python/oi_math.py",
+      "passed": true,
+      "detail": "31 項，與網站使用的 python-crosscheck.json 完全相同",
+      "durationMs": 774
+     },
+     {
+      "name": "21 點無限副牌模型（Python）重新計算並比對",
+      "command": "python3 python/blackjack_inf.py",
+      "passed": true,
+      "detail": "S17 莊家優勢 0.570388%、H17 0.789211%，與已發布資料相同",
+      "durationMs": 2956
+     },
+     {
+      "name": "三張撲克 Ante/Play C 求解器重新編譯、執行並比對",
+      "command": "cc -O2 python/tcp_solver.c && ./tcp_solver",
+      "passed": true,
+      "detail": "表 A 期望值分子 -13733780 ÷ 407170400，與已發布資料相同",
+      "durationMs": 2068
+     },
+     {
+      "name": "三張撲克 Ante/Play Python（numpy）獨立重算並比對 C 結果",
+      "command": "python3 python/tcp_check.py",
+      "passed": true,
+      "detail": "C 與 Python 結果完全一致",
+      "durationMs": 1059
+     },
+     {
+      "name": "電子撲克 C 求解器重新編譯、執行並比對",
+      "command": "cc -O2 python/vp_solver.c && ./vp_solver",
+      "passed": true,
+      "detail": "9/6 返還率 0.995439044、8/5 0.972984338，與已發布資料相同",
+      "durationMs": 7047
+     }
+    ]
+   },
+   "grade": "A",
+   "status": "條件式成立",
+   "audited": "2026-12-09",
+   "limitations": [
+    "未計算 Odds 加注（無莊家優勢但會改變總投入與波動）。"
+   ],
+   "corrections": []
+  },
+  {
+   "researchId": "craps-any7",
+   "siteVersion": "V3.1",
+   "buildTime": "2026-12-09T16:32:56.388Z",
+   "sourceCommit": "bef917acda93c74865ddad21a238eed8f2210f39",
+   "game": "花旗骰",
+   "bet": "Any 7（4:1）",
+   "ruleVersion": "標準 Craps",
+   "rules": [
+    "出場擲（come-out）擲出 7 或 11：Pass 贏；2、3、12：Pass 輸。",
+    "擲出 4、5、6、8、9、10 成為「點數」，之後先擲出點數則 Pass 贏，先擲出 7 則輸。",
+    "Don't Pass 大致相反，但出場擲 12 為平手（Bar 12）。"
+   ],
+   "officialRule": "以標準 Craps 規則建模；Field 派彩依場館",
+   "settlementUnit": "每擲初始下注 1 單位",
+   "denominator": "36 種雙骰結果＋點數階段的條件機率",
+   "method": "封閉公式＋精確分數。",
+   "methodKind": "封閉公式",
+   "formulas": [
+    {
+     "title": "通用定義",
+     "tex": "EV = Σ P(結果) × 淨損益；HE = −EV ÷ 初始下注；RTP = 1 − HE（以初始投入為分母）"
+    },
+    {
+     "title": "Pass Line 勝率",
+     "tex": "P = 8/36 + Σ P(點數ₖ)·wₖ/(wₖ+6) = 244/495"
+    },
+    {
+     "title": "莊家優勢",
+     "tex": "HE = 1 − 2·244/495 = 7/495 ≈ 1.414%"
+    }
+   ],
+   "inputs": [
+    {
+     "outcome": "擲出 7",
+     "netPerInitialUnit": "4",
+     "probabilityExact": "1/6"
+    },
+    {
+     "outcome": "其他",
+     "netPerInitialUnit": "-1",
+     "probabilityExact": "5/6"
+    }
+   ],
+   "results": {
+    "evExact": "-1/6",
+    "houseEdgeExact": "1/6",
+    "ev": -0.16666666666666666,
+    "houseEdge": 0.16666666666666666,
+    "rtp": 0.8333333333333334,
+    "pWin": 0.16666666666666666,
+    "pLoss": 0.8333333333333334,
+    "pPush": 0,
+    "sd": 1.863389981249825
+   },
+   "crossCheck": {
+    "method": "TypeScript × Python（Fraction）",
+    "status": "一致",
+    "detail": "兩套實作的莊家優勢分數逐位相同：1/6"
+   },
+   "publishedComparisons": [],
+   "sources": [
+    {
+     "id": "ma-rules-index",
+     "title": "Table Games Rules（核准遊戲規則索引）",
+     "publisher": "Massachusetts Gaming Commission",
+     "url": "https://massgaming.com/regulations/table-games-rules/",
+     "type": "官方規則",
+     "accessed": "2026-12-09",
+     "support": null
+    }
+   ],
+   "programs": [
+    "src/engine/games.ts",
+    "python/oi_math.py"
+   ],
+   "tests": {
+    "runAt": "2026-12-09T16:32:56.044Z",
+    "passed": 8,
+    "total": 8,
+    "results": [
+     {
+      "name": "TypeScript 型別檢查",
+      "command": "npx tsc --noEmit",
+      "passed": true,
+      "detail": "0 個型別錯誤",
+      "durationMs": 7644
+     },
+     {
+      "name": "TypeScript 數學引擎單元測試（Vitest）",
+      "command": "npx vitest run",
+      "passed": true,
+      "detail": "45/45 項通過",
+      "durationMs": 3709
+     },
+     {
+      "name": "Python 數學測試（pytest）",
+      "command": "python3 -m pytest -q python/",
+      "passed": true,
+      "detail": "11 項通過",
+      "durationMs": 7704
+     },
+     {
+      "name": "Python Fraction 交叉核算（31 項）重新計算並比對",
+      "command": "python3 python/oi_math.py",
+      "passed": true,
+      "detail": "31 項，與網站使用的 python-crosscheck.json 完全相同",
+      "durationMs": 774
+     },
+     {
+      "name": "21 點無限副牌模型（Python）重新計算並比對",
+      "command": "python3 python/blackjack_inf.py",
+      "passed": true,
+      "detail": "S17 莊家優勢 0.570388%、H17 0.789211%，與已發布資料相同",
+      "durationMs": 2956
+     },
+     {
+      "name": "三張撲克 Ante/Play C 求解器重新編譯、執行並比對",
+      "command": "cc -O2 python/tcp_solver.c && ./tcp_solver",
+      "passed": true,
+      "detail": "表 A 期望值分子 -13733780 ÷ 407170400，與已發布資料相同",
+      "durationMs": 2068
+     },
+     {
+      "name": "三張撲克 Ante/Play Python（numpy）獨立重算並比對 C 結果",
+      "command": "python3 python/tcp_check.py",
+      "passed": true,
+      "detail": "C 與 Python 結果完全一致",
+      "durationMs": 1059
+     },
+     {
+      "name": "電子撲克 C 求解器重新編譯、執行並比對",
+      "command": "cc -O2 python/vp_solver.c && ./vp_solver",
+      "passed": true,
+      "detail": "9/6 返還率 0.995439044、8/5 0.972984338，與已發布資料相同",
+      "durationMs": 7047
+     }
+    ]
+   },
+   "grade": "A",
+   "status": "條件式成立",
+   "audited": "2026-12-09",
+   "limitations": [
+    "未計算 Odds 加注（無莊家優勢但會改變總投入與波動）。"
+   ],
+   "corrections": []
+  },
+  {
+   "researchId": "tcp-pairplus-40-30-6-4-1",
+   "siteVersion": "V3.1",
+   "buildTime": "2026-12-09T16:32:56.388Z",
+   "sourceCommit": "bef917acda93c74865ddad21a238eed8f2210f39",
+   "game": "三張撲克",
+   "bet": "Pair Plus",
+   "ruleVersion": "派彩表 40-30-6-4-1",
+   "rules": [
+    "Pair Plus：對子以上即依派彩表付款，與莊家牌無關。",
+    "三張牌排序：同花順 > 三條 > 順子 > 同花 > 對子 > 高牌（三張牌時順子比同花稀有）；A-K-Q 為最大順子、A-2-3 為最小順子（馬里蘭規則 Ch.6）。",
+    "Ante/Play：看牌後選擇下與 Ante 等額的 Play 跟注，或放棄並輸掉 Ante（Ch.11 §B–C）。",
+    "莊家需 Q 高以上才「達標」；未達標時 Ante 付 1:1、Play 退回；達標時比牌，玩家勝則 Ante、Play 各付 1:1，莊家勝則兩注皆輸，平手退回（Ch.11 §D(3)）。",
+    "Ante Bonus：只要有下 Play，不論是否勝過莊家，依表 A（5-4-1）、B（5-3-1）或 C（4-3-1）支付同花順／三條／順子（Ch.12 §B）。"
+   ],
+   "officialRule": "Maryland Lottery and Gaming《Three Card Poker Standard Rules》v1.4（Ch.6、Ch.11、Ch.12）",
+   "settlementUnit": "每局初始下注 1 單位",
+   "denominator": "Pair Plus：C(52,3) = 22,100；Ante/Play：22,100 × C(49,3) = 22,100 × 18,424 = 407,170,400 種組合",
+   "method": "Pair Plus：TypeScript 與 Python 各自列舉 22,100 手牌。Ante/Play：C 語言求解器（python/tcp_solver.c，約 2 秒）枚舉 407,170,400 種組合，逐手決定是否跟注；Python＋numpy（python/tcp_check.py）以不同的牌型判斷寫法獨立重算，期望值分子逐位相同。",
+   "methodKind": "精確枚舉",
+   "formulas": [
+    {
+     "title": "通用定義",
+     "tex": "EV = Σ P(結果) × 淨損益；HE = −EV ÷ 初始下注；RTP = 1 − HE（以初始投入為分母）"
+    },
+    {
+     "title": "Pair Plus EV",
+     "tex": "EV = Σ 派彩ₖ·Nₖ/22100 − 16440/22100"
+    },
+    {
+     "title": "單手跟注期望值",
+     "tex": "E[跟注 | 手牌 h] = Σ_莊家牌 [未達標·(1+B) + 勝·(2+B) + 負·(B−2) + 平·B] ÷ 18,424",
+     "note": "B 為該手牌的 Ante Bonus 倍數；不跟注的淨損益固定為 −1。"
+    },
+    {
+     "title": "最佳策略",
+     "tex": "跟注 ⇔ E[跟注 | h] > −1（精確整數比較）→ 結果為 Q-6-4 以上"
+    },
+    {
+     "title": "以總投入計",
+     "tex": "HE_總投入 = −EV ÷ (1 + P(跟注))，P(跟注) = 14,900/22,100"
+    }
+   ],
+   "inputs": [
+    {
+     "outcome": "同花順",
+     "netPerInitialUnit": "40",
+     "probabilityExact": "12/5525"
+    },
+    {
+     "outcome": "三條",
+     "netPerInitialUnit": "30",
+     "probabilityExact": "1/425"
+    },
+    {
+     "outcome": "順子",
+     "netPerInitialUnit": "6",
+     "probabilityExact": "36/1105"
+    },
+    {
+     "outcome": "同花",
+     "netPerInitialUnit": "4",
+     "probabilityExact": "274/5525"
+    },
+    {
+     "outcome": "對子",
+     "netPerInitialUnit": "1",
+     "probabilityExact": "72/425"
+    },
+    {
+     "outcome": "高牌（輸）",
+     "netPerInitialUnit": "-1",
+     "probabilityExact": "822/1105"
+    }
+   ],
+   "results": {
+    "evExact": "-128/5525",
+    "houseEdgeExact": "128/5525",
+    "ev": -0.02316742081447964,
+    "houseEdge": 0.02316742081447964,
+    "rtp": 0.9768325791855204,
+    "pWin": 0.25610859728506785,
+    "pLoss": 0.7438914027149321,
+    "pPush": 0,
+    "sd": 2.9106462273278852
+   },
+   "crossCheck": {
+    "method": "TypeScript × Python（Fraction）",
+    "status": "一致",
+    "detail": "兩套實作的莊家優勢分數逐位相同：128/5525"
+   },
+   "publishedComparisons": [],
+   "sources": [],
+   "programs": [
+    "src/engine/games.ts",
+    "python/oi_math.py",
+    "python/tcp_solver.c",
+    "python/tcp_check.py"
+   ],
+   "tests": {
+    "runAt": "2026-12-09T16:32:56.044Z",
+    "passed": 8,
+    "total": 8,
+    "results": [
+     {
+      "name": "TypeScript 型別檢查",
+      "command": "npx tsc --noEmit",
+      "passed": true,
+      "detail": "0 個型別錯誤",
+      "durationMs": 7644
+     },
+     {
+      "name": "TypeScript 數學引擎單元測試（Vitest）",
+      "command": "npx vitest run",
+      "passed": true,
+      "detail": "45/45 項通過",
+      "durationMs": 3709
+     },
+     {
+      "name": "Python 數學測試（pytest）",
+      "command": "python3 -m pytest -q python/",
+      "passed": true,
+      "detail": "11 項通過",
+      "durationMs": 7704
+     },
+     {
+      "name": "Python Fraction 交叉核算（31 項）重新計算並比對",
+      "command": "python3 python/oi_math.py",
+      "passed": true,
+      "detail": "31 項，與網站使用的 python-crosscheck.json 完全相同",
+      "durationMs": 774
+     },
+     {
+      "name": "21 點無限副牌模型（Python）重新計算並比對",
+      "command": "python3 python/blackjack_inf.py",
+      "passed": true,
+      "detail": "S17 莊家優勢 0.570388%、H17 0.789211%，與已發布資料相同",
+      "durationMs": 2956
+     },
+     {
+      "name": "三張撲克 Ante/Play C 求解器重新編譯、執行並比對",
+      "command": "cc -O2 python/tcp_solver.c && ./tcp_solver",
+      "passed": true,
+      "detail": "表 A 期望值分子 -13733780 ÷ 407170400，與已發布資料相同",
+      "durationMs": 2068
+     },
+     {
+      "name": "三張撲克 Ante/Play Python（numpy）獨立重算並比對 C 結果",
+      "command": "python3 python/tcp_check.py",
+      "passed": true,
+      "detail": "C 與 Python 結果完全一致",
+      "durationMs": 1059
+     },
+     {
+      "name": "電子撲克 C 求解器重新編譯、執行並比對",
+      "command": "cc -O2 python/vp_solver.c && ./vp_solver",
+      "passed": true,
+      "detail": "9/6 返還率 0.995439044、8/5 0.972984338，與已發布資料相同",
+      "durationMs": 7047
+     }
+    ]
+   },
+   "grade": "A",
+   "status": "條件式成立",
+   "audited": "2026-12-09",
+   "limitations": [
+    "Pair Plus 派彩表依場館，本站列出的兩版未取得特定場館官方文件。",
+    "Ante/Play 依馬里蘭州 Standard Rules v1.4；其他司法管轄區的 Ante Bonus 表或 Six Card Bonus 未納入。",
+    "假設單一玩家與莊家對局，不研究玩家之間交換牌資訊（屬違規行為）。"
+   ],
+   "corrections": [
+    {
+     "date": "2026-12-10",
+     "text": "V3.1：Ante/Play 由「仍未確認」改為官方規則＋C／Python 雙實作精確枚舉（S 級）。"
+    },
+    {
+     "date": "2026-12-10",
+     "text": "V3.1｜三張撲克 Ante/Play：仍未確認 → 表 A 3.3730%、表 B 3.6083%、表 C 3.8255%（以 Ante 計，S 級）（依馬里蘭州官方規則完成 407,170,400 種組合的 C／Python 雙實作精確枚舉，最佳跟注門檻為 Q-6-4。）"
+    }
+   ]
+  },
+  {
+   "researchId": "tcp-pairplus-40-30-6-3-1",
+   "siteVersion": "V3.1",
+   "buildTime": "2026-12-09T16:32:56.388Z",
+   "sourceCommit": "bef917acda93c74865ddad21a238eed8f2210f39",
+   "game": "三張撲克",
+   "bet": "Pair Plus",
+   "ruleVersion": "派彩表 40-30-6-3-1",
+   "rules": [
+    "Pair Plus：對子以上即依派彩表付款，與莊家牌無關。",
+    "三張牌排序：同花順 > 三條 > 順子 > 同花 > 對子 > 高牌（三張牌時順子比同花稀有）；A-K-Q 為最大順子、A-2-3 為最小順子（馬里蘭規則 Ch.6）。",
+    "Ante/Play：看牌後選擇下與 Ante 等額的 Play 跟注，或放棄並輸掉 Ante（Ch.11 §B–C）。",
+    "莊家需 Q 高以上才「達標」；未達標時 Ante 付 1:1、Play 退回；達標時比牌，玩家勝則 Ante、Play 各付 1:1，莊家勝則兩注皆輸，平手退回（Ch.11 §D(3)）。",
+    "Ante Bonus：只要有下 Play，不論是否勝過莊家，依表 A（5-4-1）、B（5-3-1）或 C（4-3-1）支付同花順／三條／順子（Ch.12 §B）。"
+   ],
+   "officialRule": "Maryland Lottery and Gaming《Three Card Poker Standard Rules》v1.4（Ch.6、Ch.11、Ch.12）",
+   "settlementUnit": "每局初始下注 1 單位",
+   "denominator": "Pair Plus：C(52,3) = 22,100；Ante/Play：22,100 × C(49,3) = 22,100 × 18,424 = 407,170,400 種組合",
+   "method": "Pair Plus：TypeScript 與 Python 各自列舉 22,100 手牌。Ante/Play：C 語言求解器（python/tcp_solver.c，約 2 秒）枚舉 407,170,400 種組合，逐手決定是否跟注；Python＋numpy（python/tcp_check.py）以不同的牌型判斷寫法獨立重算，期望值分子逐位相同。",
+   "methodKind": "精確枚舉",
+   "formulas": [
+    {
+     "title": "通用定義",
+     "tex": "EV = Σ P(結果) × 淨損益；HE = −EV ÷ 初始下注；RTP = 1 − HE（以初始投入為分母）"
+    },
+    {
+     "title": "Pair Plus EV",
+     "tex": "EV = Σ 派彩ₖ·Nₖ/22100 − 16440/22100"
+    },
+    {
+     "title": "單手跟注期望值",
+     "tex": "E[跟注 | 手牌 h] = Σ_莊家牌 [未達標·(1+B) + 勝·(2+B) + 負·(B−2) + 平·B] ÷ 18,424",
+     "note": "B 為該手牌的 Ante Bonus 倍數；不跟注的淨損益固定為 −1。"
+    },
+    {
+     "title": "最佳策略",
+     "tex": "跟注 ⇔ E[跟注 | h] > −1（精確整數比較）→ 結果為 Q-6-4 以上"
+    },
+    {
+     "title": "以總投入計",
+     "tex": "HE_總投入 = −EV ÷ (1 + P(跟注))，P(跟注) = 14,900/22,100"
+    }
+   ],
+   "inputs": [
+    {
+     "outcome": "同花順",
+     "netPerInitialUnit": "40",
+     "probabilityExact": "12/5525"
+    },
+    {
+     "outcome": "三條",
+     "netPerInitialUnit": "30",
+     "probabilityExact": "1/425"
+    },
+    {
+     "outcome": "順子",
+     "netPerInitialUnit": "6",
+     "probabilityExact": "36/1105"
+    },
+    {
+     "outcome": "同花",
+     "netPerInitialUnit": "3",
+     "probabilityExact": "274/5525"
+    },
+    {
+     "outcome": "對子",
+     "netPerInitialUnit": "1",
+     "probabilityExact": "72/425"
+    },
+    {
+     "outcome": "高牌（輸）",
+     "netPerInitialUnit": "-1",
+     "probabilityExact": "822/1105"
+    }
+   ],
+   "results": {
+    "evExact": "-402/5525",
+    "houseEdgeExact": "402/5525",
+    "ev": -0.07276018099547513,
+    "houseEdge": 0.07276018099547513,
+    "rtp": 0.9272398190045249,
+    "pWin": 0.25610859728506785,
+    "pLoss": 0.7438914027149321,
+    "pPush": 0,
+    "sd": 2.849553443057313
+   },
+   "crossCheck": {
+    "method": "TypeScript × Python（Fraction）",
+    "status": "一致",
+    "detail": "兩套實作的莊家優勢分數逐位相同：402/5525"
+   },
+   "publishedComparisons": [],
+   "sources": [],
+   "programs": [
+    "src/engine/games.ts",
+    "python/oi_math.py",
+    "python/tcp_solver.c",
+    "python/tcp_check.py"
+   ],
+   "tests": {
+    "runAt": "2026-12-09T16:32:56.044Z",
+    "passed": 8,
+    "total": 8,
+    "results": [
+     {
+      "name": "TypeScript 型別檢查",
+      "command": "npx tsc --noEmit",
+      "passed": true,
+      "detail": "0 個型別錯誤",
+      "durationMs": 7644
+     },
+     {
+      "name": "TypeScript 數學引擎單元測試（Vitest）",
+      "command": "npx vitest run",
+      "passed": true,
+      "detail": "45/45 項通過",
+      "durationMs": 3709
+     },
+     {
+      "name": "Python 數學測試（pytest）",
+      "command": "python3 -m pytest -q python/",
+      "passed": true,
+      "detail": "11 項通過",
+      "durationMs": 7704
+     },
+     {
+      "name": "Python Fraction 交叉核算（31 項）重新計算並比對",
+      "command": "python3 python/oi_math.py",
+      "passed": true,
+      "detail": "31 項，與網站使用的 python-crosscheck.json 完全相同",
+      "durationMs": 774
+     },
+     {
+      "name": "21 點無限副牌模型（Python）重新計算並比對",
+      "command": "python3 python/blackjack_inf.py",
+      "passed": true,
+      "detail": "S17 莊家優勢 0.570388%、H17 0.789211%，與已發布資料相同",
+      "durationMs": 2956
+     },
+     {
+      "name": "三張撲克 Ante/Play C 求解器重新編譯、執行並比對",
+      "command": "cc -O2 python/tcp_solver.c && ./tcp_solver",
+      "passed": true,
+      "detail": "表 A 期望值分子 -13733780 ÷ 407170400，與已發布資料相同",
+      "durationMs": 2068
+     },
+     {
+      "name": "三張撲克 Ante/Play Python（numpy）獨立重算並比對 C 結果",
+      "command": "python3 python/tcp_check.py",
+      "passed": true,
+      "detail": "C 與 Python 結果完全一致",
+      "durationMs": 1059
+     },
+     {
+      "name": "電子撲克 C 求解器重新編譯、執行並比對",
+      "command": "cc -O2 python/vp_solver.c && ./vp_solver",
+      "passed": true,
+      "detail": "9/6 返還率 0.995439044、8/5 0.972984338，與已發布資料相同",
+      "durationMs": 7047
+     }
+    ]
+   },
+   "grade": "A",
+   "status": "條件式成立",
+   "audited": "2026-12-09",
+   "limitations": [
+    "Pair Plus 派彩表依場館，本站列出的兩版未取得特定場館官方文件。",
+    "Ante/Play 依馬里蘭州 Standard Rules v1.4；其他司法管轄區的 Ante Bonus 表或 Six Card Bonus 未納入。",
+    "假設單一玩家與莊家對局，不研究玩家之間交換牌資訊（屬違規行為）。"
+   ],
+   "corrections": [
+    {
+     "date": "2026-12-10",
+     "text": "V3.1：Ante/Play 由「仍未確認」改為官方規則＋C／Python 雙實作精確枚舉（S 級）。"
+    },
+    {
+     "date": "2026-12-10",
+     "text": "V3.1｜三張撲克 Ante/Play：仍未確認 → 表 A 3.3730%、表 B 3.6083%、表 C 3.8255%（以 Ante 計，S 級）（依馬里蘭州官方規則完成 407,170,400 種組合的 C／Python 雙實作精確枚舉，最佳跟注門檻為 Q-6-4。）"
+    }
+   ]
+  },
+  {
+   "researchId": "tcp-ante-A",
+   "siteVersion": "V3.1",
+   "buildTime": "2026-12-09T16:32:56.388Z",
+   "sourceCommit": "bef917acda93c74865ddad21a238eed8f2210f39",
+   "game": "三張撲克",
+   "bet": "Ante＋Play（Ante Bonus 表 A：5-4-1）",
+   "ruleVersion": "馬里蘭州 Standard Rules v1.4・Q 高達標・Ante Bonus 表 A",
+   "rules": [
+    "Pair Plus：對子以上即依派彩表付款，與莊家牌無關。",
+    "三張牌排序：同花順 > 三條 > 順子 > 同花 > 對子 > 高牌（三張牌時順子比同花稀有）；A-K-Q 為最大順子、A-2-3 為最小順子（馬里蘭規則 Ch.6）。",
+    "Ante/Play：看牌後選擇下與 Ante 等額的 Play 跟注，或放棄並輸掉 Ante（Ch.11 §B–C）。",
+    "莊家需 Q 高以上才「達標」；未達標時 Ante 付 1:1、Play 退回；達標時比牌，玩家勝則 Ante、Play 各付 1:1，莊家勝則兩注皆輸，平手退回（Ch.11 §D(3)）。",
+    "Ante Bonus：只要有下 Play，不論是否勝過莊家，依表 A（5-4-1）、B（5-3-1）或 C（4-3-1）支付同花順／三條／順子（Ch.12 §B）。"
+   ],
+   "officialRule": "Maryland Lottery and Gaming《Three Card Poker Standard Rules》v1.4（Ch.6、Ch.11、Ch.12）",
+   "settlementUnit": "每局初始 Ante 1 單位（跟注時再投入 Play 1 單位）",
+   "denominator": "Pair Plus：C(52,3) = 22,100；Ante/Play：22,100 × C(49,3) = 22,100 × 18,424 = 407,170,400 種組合",
+   "method": "Pair Plus：TypeScript 與 Python 各自列舉 22,100 手牌。Ante/Play：C 語言求解器（python/tcp_solver.c，約 2 秒）枚舉 407,170,400 種組合，逐手決定是否跟注；Python＋numpy（python/tcp_check.py）以不同的牌型判斷寫法獨立重算，期望值分子逐位相同。",
+   "methodKind": "精確求解",
+   "formulas": [
+    {
+     "title": "通用定義",
+     "tex": "EV = Σ P(結果) × 淨損益；HE = −EV ÷ 初始下注；RTP = 1 − HE（以初始投入為分母）"
+    },
+    {
+     "title": "Pair Plus EV",
+     "tex": "EV = Σ 派彩ₖ·Nₖ/22100 − 16440/22100"
+    },
+    {
+     "title": "單手跟注期望值",
+     "tex": "E[跟注 | 手牌 h] = Σ_莊家牌 [未達標·(1+B) + 勝·(2+B) + 負·(B−2) + 平·B] ÷ 18,424",
+     "note": "B 為該手牌的 Ante Bonus 倍數；不跟注的淨損益固定為 −1。"
+    },
+    {
+     "title": "最佳策略",
+     "tex": "跟注 ⇔ E[跟注 | h] > −1（精確整數比較）→ 結果為 Q-6-4 以上"
+    },
+    {
+     "title": "以總投入計",
+     "tex": "HE_總投入 = −EV ÷ (1 + P(跟注))，P(跟注) = 14,900/22,100"
+    }
+   ],
+   "inputs": [
+    {
+     "outcome": "淨 0",
+     "netPerInitialUnit": "0",
+     "probabilityExact": "7788/12724075"
+    },
+    {
+     "outcome": "淨 +1",
+     "netPerInitialUnit": "1",
+     "probabilityExact": "4047789/20358520"
+    },
+    {
+     "outcome": "淨 +2",
+     "netPerInitialUnit": "2",
+     "probabilityExact": "11387587/50896300"
+    },
+    {
+     "outcome": "淨 +3",
+     "netPerInitialUnit": "3",
+     "probabilityExact": "2244113/101792600"
+    },
+    {
+     "outcome": "淨 +5",
+     "netPerInitialUnit": "5",
+     "probabilityExact": "18069/25448150"
+    },
+    {
+     "outcome": "淨 +6",
+     "netPerInitialUnit": "6",
+     "probabilityExact": "232993/101792600"
+    },
+    {
+     "outcome": "淨 +7",
+     "netPerInitialUnit": "7",
+     "probabilityExact": "154261/101792600"
+    },
+    {
+     "outcome": "淨 -2",
+     "netPerInitialUnit": "-2",
+     "probabilityExact": "5695427/25448150"
+    },
+    {
+     "outcome": "淨 -1",
+     "netPerInitialUnit": "-1",
+     "probabilityExact": "16615413/50896300"
+    }
+   ],
+   "results": {
+    "evExact": "-686689/20358520",
+    "houseEdgeExact": "686689/20358520",
+    "ev": -0.03372980943604938,
+    "houseEdge": 0.03372980943604938,
+    "rtp": 0.9662701905639506,
+    "pWin": 0.44912657698103786,
+    "pLoss": 0.5502613549511458,
+    "pPush": 0.000612068067816324,
+    "sd": 1.63925275414103
+   },
+   "crossCheck": {
+    "method": "C × Python（numpy）",
+    "status": "一致",
+    "detail": "期望值分子 -13733780 ÷ 407,170,400 兩套實作相同。"
+   },
+   "publishedComparisons": [
+    {
+     "sourceId": "woo-tcp",
+     "locator": "Ante Bonus 表 1（5-4-1）",
+     "metric": "莊家優勢",
+     "claimedPct": 3.37,
+     "digits": 2,
+     "source": "https://wizardofodds.com/games/three-card-poker/",
+     "ours": 3.37,
+     "match": true
+    }
+   ],
+   "sources": [
+    {
+     "id": "md-tcp",
+     "title": "Three Card Poker Standard Rules（Version 1.4）",
+     "publisher": "Maryland Lottery and Gaming Control Agency",
+     "url": "https://www.mdgaming.com/wp-content/uploads/2026/04/Three-Card-Poker-Standard-Rules-Version-1.4-accessible.pdf",
+     "type": "官方規則",
+     "accessed": "2026-12-10",
+     "support": {
+      "checked": "2026-12-10",
+      "verdict": "支持",
+      "locator": "Ch.6 §B、§D；Ch.11 §B–D(3)；Ch.12 §B",
+      "claim": "牌型順序、A-2-3 最小順子、Q 高達標、Ante/Play 結算、Ante Bonus 表 A/B/C（5-4-1、5-3-1、4-3-1）",
+      "method": "以網頁讀取工具取得原文後逐項比對"
+     }
+    },
+    {
+     "id": "ma-tcp",
+     "title": "Rules of the Game: Three Card Poker（2018-07-26 版）",
+     "publisher": "Massachusetts Gaming Commission",
+     "url": "https://massgaming.com/wp-content/uploads/Three-Card-Poker-7-26-18.pdf",
+     "type": "官方規則",
+     "accessed": "2026-12-10",
+     "support": {
+      "checked": "2026-12-10",
+      "verdict": "部分支持",
+      "locator": "Sec. 3、10(b)、11(a)(1)",
+      "claim": "牌型順序、不跟注輸掉 Ante、Q 高達標；平手結算與 Ante Bonus 表在讀取的文字中不完整",
+      "method": "以網頁讀取工具取得原文後逐項比對"
+     }
+    },
+    {
+     "id": "woo-tcp",
+     "title": "Three Card Poker",
+     "publisher": "Wizard of Odds",
+     "url": "https://wizardofodds.com/games/three-card-poker/",
+     "type": "第三方研究",
+     "accessed": "2026-12-10",
+     "support": {
+      "checked": "2026-12-10",
+      "verdict": "支持",
+      "locator": "Ante Bonus 表格",
+      "claim": "5-4-1 為 3.37%（風險元素 2.01%）、5-3-1 為 3.61%、4-3-1 為 3.83%；Q-6-4 以上跟注",
+      "method": "以網頁讀取工具取得原文後逐項比對"
+     }
+    }
+   ],
+   "programs": [
+    "src/engine/games.ts",
+    "python/oi_math.py",
+    "python/tcp_solver.c",
+    "python/tcp_check.py"
+   ],
+   "tests": {
+    "runAt": "2026-12-09T16:32:56.044Z",
+    "passed": 8,
+    "total": 8,
+    "results": [
+     {
+      "name": "TypeScript 型別檢查",
+      "command": "npx tsc --noEmit",
+      "passed": true,
+      "detail": "0 個型別錯誤",
+      "durationMs": 7644
+     },
+     {
+      "name": "TypeScript 數學引擎單元測試（Vitest）",
+      "command": "npx vitest run",
+      "passed": true,
+      "detail": "45/45 項通過",
+      "durationMs": 3709
+     },
+     {
+      "name": "Python 數學測試（pytest）",
+      "command": "python3 -m pytest -q python/",
+      "passed": true,
+      "detail": "11 項通過",
+      "durationMs": 7704
+     },
+     {
+      "name": "Python Fraction 交叉核算（31 項）重新計算並比對",
+      "command": "python3 python/oi_math.py",
+      "passed": true,
+      "detail": "31 項，與網站使用的 python-crosscheck.json 完全相同",
+      "durationMs": 774
+     },
+     {
+      "name": "21 點無限副牌模型（Python）重新計算並比對",
+      "command": "python3 python/blackjack_inf.py",
+      "passed": true,
+      "detail": "S17 莊家優勢 0.570388%、H17 0.789211%，與已發布資料相同",
+      "durationMs": 2956
+     },
+     {
+      "name": "三張撲克 Ante/Play C 求解器重新編譯、執行並比對",
+      "command": "cc -O2 python/tcp_solver.c && ./tcp_solver",
+      "passed": true,
+      "detail": "表 A 期望值分子 -13733780 ÷ 407170400，與已發布資料相同",
+      "durationMs": 2068
+     },
+     {
+      "name": "三張撲克 Ante/Play Python（numpy）獨立重算並比對 C 結果",
+      "command": "python3 python/tcp_check.py",
+      "passed": true,
+      "detail": "C 與 Python 結果完全一致",
+      "durationMs": 1059
+     },
+     {
+      "name": "電子撲克 C 求解器重新編譯、執行並比對",
+      "command": "cc -O2 python/vp_solver.c && ./vp_solver",
+      "passed": true,
+      "detail": "9/6 返還率 0.995439044、8/5 0.972984338，與已發布資料相同",
+      "durationMs": 7047
+     }
+    ]
+   },
+   "grade": "S",
+   "status": "官方規則＋獨立精確計算",
+   "audited": "2026-12-10",
+   "limitations": [
+    "Pair Plus 派彩表依場館，本站列出的兩版未取得特定場館官方文件。",
+    "Ante/Play 依馬里蘭州 Standard Rules v1.4；其他司法管轄區的 Ante Bonus 表或 Six Card Bonus 未納入。",
+    "假設單一玩家與莊家對局，不研究玩家之間交換牌資訊（屬違規行為）。",
+    "跟注門檻由求解器逐手比較得出，結果為 Q-6-4 以上跟注；以 Ante 計的莊家優勢與 Wizard of Odds 公布的 3.37% 一致。"
+   ],
+   "corrections": [
+    {
+     "date": "2026-12-10",
+     "text": "V3.1：Ante/Play 由「仍未確認」改為官方規則＋C／Python 雙實作精確枚舉（S 級）。"
+    },
+    {
+     "date": "2026-12-10",
+     "text": "V3.1｜三張撲克 Ante/Play：仍未確認 → 表 A 3.3730%、表 B 3.6083%、表 C 3.8255%（以 Ante 計，S 級）（依馬里蘭州官方規則完成 407,170,400 種組合的 C／Python 雙實作精確枚舉，最佳跟注門檻為 Q-6-4。）"
+    }
+   ]
+  },
+  {
+   "researchId": "tcp-ante-B",
+   "siteVersion": "V3.1",
+   "buildTime": "2026-12-09T16:32:56.388Z",
+   "sourceCommit": "bef917acda93c74865ddad21a238eed8f2210f39",
+   "game": "三張撲克",
+   "bet": "Ante＋Play（Ante Bonus 表 B：5-3-1）",
+   "ruleVersion": "馬里蘭州 Standard Rules v1.4・Q 高達標・Ante Bonus 表 B",
+   "rules": [
+    "Pair Plus：對子以上即依派彩表付款，與莊家牌無關。",
+    "三張牌排序：同花順 > 三條 > 順子 > 同花 > 對子 > 高牌（三張牌時順子比同花稀有）；A-K-Q 為最大順子、A-2-3 為最小順子（馬里蘭規則 Ch.6）。",
+    "Ante/Play：看牌後選擇下與 Ante 等額的 Play 跟注，或放棄並輸掉 Ante（Ch.11 §B–C）。",
+    "莊家需 Q 高以上才「達標」；未達標時 Ante 付 1:1、Play 退回；達標時比牌，玩家勝則 Ante、Play 各付 1:1，莊家勝則兩注皆輸，平手退回（Ch.11 §D(3)）。",
+    "Ante Bonus：只要有下 Play，不論是否勝過莊家，依表 A（5-4-1）、B（5-3-1）或 C（4-3-1）支付同花順／三條／順子（Ch.12 §B）。"
+   ],
+   "officialRule": "Maryland Lottery and Gaming《Three Card Poker Standard Rules》v1.4（Ch.6、Ch.11、Ch.12）",
+   "settlementUnit": "每局初始 Ante 1 單位（跟注時再投入 Play 1 單位）",
+   "denominator": "Pair Plus：C(52,3) = 22,100；Ante/Play：22,100 × C(49,3) = 22,100 × 18,424 = 407,170,400 種組合",
+   "method": "Pair Plus：TypeScript 與 Python 各自列舉 22,100 手牌。Ante/Play：C 語言求解器（python/tcp_solver.c，約 2 秒）枚舉 407,170,400 種組合，逐手決定是否跟注；Python＋numpy（python/tcp_check.py）以不同的牌型判斷寫法獨立重算，期望值分子逐位相同。",
+   "methodKind": "精確求解",
+   "formulas": [
+    {
+     "title": "通用定義",
+     "tex": "EV = Σ P(結果) × 淨損益；HE = −EV ÷ 初始下注；RTP = 1 − HE（以初始投入為分母）"
+    },
+    {
+     "title": "Pair Plus EV",
+     "tex": "EV = Σ 派彩ₖ·Nₖ/22100 − 16440/22100"
+    },
+    {
+     "title": "單手跟注期望值",
+     "tex": "E[跟注 | 手牌 h] = Σ_莊家牌 [未達標·(1+B) + 勝·(2+B) + 負·(B−2) + 平·B] ÷ 18,424",
+     "note": "B 為該手牌的 Ante Bonus 倍數；不跟注的淨損益固定為 −1。"
+    },
+    {
+     "title": "最佳策略",
+     "tex": "跟注 ⇔ E[跟注 | h] > −1（精確整數比較）→ 結果為 Q-6-4 以上"
+    },
+    {
+     "title": "以總投入計",
+     "tex": "HE_總投入 = −EV ÷ (1 + P(跟注))，P(跟注) = 14,900/22,100"
+    }
+   ],
+   "inputs": [
+    {
+     "outcome": "淨 0",
+     "netPerInitialUnit": "0",
+     "probabilityExact": "7788/12724075"
+    },
+    {
+     "outcome": "淨 +1",
+     "netPerInitialUnit": "1",
+     "probabilityExact": "20239773/101792600"
+    },
+    {
+     "outcome": "淨 +2",
+     "netPerInitialUnit": "2",
+     "probabilityExact": "1626739/7270900"
+    },
+    {
+     "outcome": "淨 +3",
+     "netPerInitialUnit": "3",
+     "probabilityExact": "2244113/101792600"
+    },
+    {
+     "outcome": "淨 +4",
+     "netPerInitialUnit": "4",
+     "probabilityExact": "258/363545"
+    },
+    {
+     "outcome": "淨 +5",
+     "netPerInitialUnit": "5",
+     "probabilityExact": "4162/2544815"
+    },
+    {
+     "outcome": "淨 +6",
+     "netPerInitialUnit": "6",
+     "probabilityExact": "9507/14541800"
+    },
+    {
+     "outcome": "淨 +7",
+     "netPerInitialUnit": "7",
+     "probabilityExact": "154261/101792600"
+    },
+    {
+     "outcome": "淨 -2",
+     "netPerInitialUnit": "-2",
+     "probabilityExact": "5695427/25448150"
+    },
+    {
+     "outcome": "淨 -1",
+     "netPerInitialUnit": "-1",
+     "probabilityExact": "16615413/50896300"
+    }
+   ],
+   "results": {
+    "evExact": "-3672957/101792600",
+    "houseEdgeExact": "3672957/101792600",
+    "ev": -0.03608275061251997,
+    "houseEdge": 0.03608275061251997,
+    "rtp": 0.96391724938748,
+    "pWin": 0.44912657698103786,
+    "pLoss": 0.5502613549511458,
+    "pPush": 0.000612068067816324,
+    "sd": 1.6317436699054557
+   },
+   "crossCheck": {
+    "method": "C × Python（numpy）",
+    "status": "一致",
+    "detail": "期望值分子 -14691828 ÷ 407,170,400 兩套實作相同。"
+   },
+   "publishedComparisons": [
+    {
+     "sourceId": "woo-tcp",
+     "locator": "Ante Bonus 表 4（5-3-1）",
+     "metric": "莊家優勢",
+     "claimedPct": 3.61,
+     "digits": 2,
+     "source": "https://wizardofodds.com/games/three-card-poker/",
+     "ours": 3.61,
+     "match": true
+    }
+   ],
+   "sources": [
+    {
+     "id": "md-tcp",
+     "title": "Three Card Poker Standard Rules（Version 1.4）",
+     "publisher": "Maryland Lottery and Gaming Control Agency",
+     "url": "https://www.mdgaming.com/wp-content/uploads/2026/04/Three-Card-Poker-Standard-Rules-Version-1.4-accessible.pdf",
+     "type": "官方規則",
+     "accessed": "2026-12-10",
+     "support": {
+      "checked": "2026-12-10",
+      "verdict": "支持",
+      "locator": "Ch.6 §B、§D；Ch.11 §B–D(3)；Ch.12 §B",
+      "claim": "牌型順序、A-2-3 最小順子、Q 高達標、Ante/Play 結算、Ante Bonus 表 A/B/C（5-4-1、5-3-1、4-3-1）",
+      "method": "以網頁讀取工具取得原文後逐項比對"
+     }
+    },
+    {
+     "id": "woo-tcp",
+     "title": "Three Card Poker",
+     "publisher": "Wizard of Odds",
+     "url": "https://wizardofodds.com/games/three-card-poker/",
+     "type": "第三方研究",
+     "accessed": "2026-12-10",
+     "support": {
+      "checked": "2026-12-10",
+      "verdict": "支持",
+      "locator": "Ante Bonus 表格",
+      "claim": "5-4-1 為 3.37%（風險元素 2.01%）、5-3-1 為 3.61%、4-3-1 為 3.83%；Q-6-4 以上跟注",
+      "method": "以網頁讀取工具取得原文後逐項比對"
+     }
+    }
+   ],
+   "programs": [
+    "src/engine/games.ts",
+    "python/oi_math.py",
+    "python/tcp_solver.c",
+    "python/tcp_check.py"
+   ],
+   "tests": {
+    "runAt": "2026-12-09T16:32:56.044Z",
+    "passed": 8,
+    "total": 8,
+    "results": [
+     {
+      "name": "TypeScript 型別檢查",
+      "command": "npx tsc --noEmit",
+      "passed": true,
+      "detail": "0 個型別錯誤",
+      "durationMs": 7644
+     },
+     {
+      "name": "TypeScript 數學引擎單元測試（Vitest）",
+      "command": "npx vitest run",
+      "passed": true,
+      "detail": "45/45 項通過",
+      "durationMs": 3709
+     },
+     {
+      "name": "Python 數學測試（pytest）",
+      "command": "python3 -m pytest -q python/",
+      "passed": true,
+      "detail": "11 項通過",
+      "durationMs": 7704
+     },
+     {
+      "name": "Python Fraction 交叉核算（31 項）重新計算並比對",
+      "command": "python3 python/oi_math.py",
+      "passed": true,
+      "detail": "31 項，與網站使用的 python-crosscheck.json 完全相同",
+      "durationMs": 774
+     },
+     {
+      "name": "21 點無限副牌模型（Python）重新計算並比對",
+      "command": "python3 python/blackjack_inf.py",
+      "passed": true,
+      "detail": "S17 莊家優勢 0.570388%、H17 0.789211%，與已發布資料相同",
+      "durationMs": 2956
+     },
+     {
+      "name": "三張撲克 Ante/Play C 求解器重新編譯、執行並比對",
+      "command": "cc -O2 python/tcp_solver.c && ./tcp_solver",
+      "passed": true,
+      "detail": "表 A 期望值分子 -13733780 ÷ 407170400，與已發布資料相同",
+      "durationMs": 2068
+     },
+     {
+      "name": "三張撲克 Ante/Play Python（numpy）獨立重算並比對 C 結果",
+      "command": "python3 python/tcp_check.py",
+      "passed": true,
+      "detail": "C 與 Python 結果完全一致",
+      "durationMs": 1059
+     },
+     {
+      "name": "電子撲克 C 求解器重新編譯、執行並比對",
+      "command": "cc -O2 python/vp_solver.c && ./vp_solver",
+      "passed": true,
+      "detail": "9/6 返還率 0.995439044、8/5 0.972984338，與已發布資料相同",
+      "durationMs": 7047
+     }
+    ]
+   },
+   "grade": "S",
+   "status": "官方規則＋獨立精確計算",
+   "audited": "2026-12-10",
+   "limitations": [
+    "Pair Plus 派彩表依場館，本站列出的兩版未取得特定場館官方文件。",
+    "Ante/Play 依馬里蘭州 Standard Rules v1.4；其他司法管轄區的 Ante Bonus 表或 Six Card Bonus 未納入。",
+    "假設單一玩家與莊家對局，不研究玩家之間交換牌資訊（屬違規行為）。"
+   ],
+   "corrections": [
+    {
+     "date": "2026-12-10",
+     "text": "V3.1：Ante/Play 由「仍未確認」改為官方規則＋C／Python 雙實作精確枚舉（S 級）。"
+    },
+    {
+     "date": "2026-12-10",
+     "text": "V3.1｜三張撲克 Ante/Play：仍未確認 → 表 A 3.3730%、表 B 3.6083%、表 C 3.8255%（以 Ante 計，S 級）（依馬里蘭州官方規則完成 407,170,400 種組合的 C／Python 雙實作精確枚舉，最佳跟注門檻為 Q-6-4。）"
+    }
+   ]
+  },
+  {
+   "researchId": "tcp-ante-C",
+   "siteVersion": "V3.1",
+   "buildTime": "2026-12-09T16:32:56.388Z",
+   "sourceCommit": "bef917acda93c74865ddad21a238eed8f2210f39",
+   "game": "三張撲克",
+   "bet": "Ante＋Play（Ante Bonus 表 C：4-3-1）",
+   "ruleVersion": "馬里蘭州 Standard Rules v1.4・Q 高達標・Ante Bonus 表 C",
+   "rules": [
+    "Pair Plus：對子以上即依派彩表付款，與莊家牌無關。",
+    "三張牌排序：同花順 > 三條 > 順子 > 同花 > 對子 > 高牌（三張牌時順子比同花稀有）；A-K-Q 為最大順子、A-2-3 為最小順子（馬里蘭規則 Ch.6）。",
+    "Ante/Play：看牌後選擇下與 Ante 等額的 Play 跟注，或放棄並輸掉 Ante（Ch.11 §B–C）。",
+    "莊家需 Q 高以上才「達標」；未達標時 Ante 付 1:1、Play 退回；達標時比牌，玩家勝則 Ante、Play 各付 1:1，莊家勝則兩注皆輸，平手退回（Ch.11 §D(3)）。",
+    "Ante Bonus：只要有下 Play，不論是否勝過莊家，依表 A（5-4-1）、B（5-3-1）或 C（4-3-1）支付同花順／三條／順子（Ch.12 §B）。"
+   ],
+   "officialRule": "Maryland Lottery and Gaming《Three Card Poker Standard Rules》v1.4（Ch.6、Ch.11、Ch.12）",
+   "settlementUnit": "每局初始 Ante 1 單位（跟注時再投入 Play 1 單位）",
+   "denominator": "Pair Plus：C(52,3) = 22,100；Ante/Play：22,100 × C(49,3) = 22,100 × 18,424 = 407,170,400 種組合",
+   "method": "Pair Plus：TypeScript 與 Python 各自列舉 22,100 手牌。Ante/Play：C 語言求解器（python/tcp_solver.c，約 2 秒）枚舉 407,170,400 種組合，逐手決定是否跟注；Python＋numpy（python/tcp_check.py）以不同的牌型判斷寫法獨立重算，期望值分子逐位相同。",
+   "methodKind": "精確求解",
+   "formulas": [
+    {
+     "title": "通用定義",
+     "tex": "EV = Σ P(結果) × 淨損益；HE = −EV ÷ 初始下注；RTP = 1 − HE（以初始投入為分母）"
+    },
+    {
+     "title": "Pair Plus EV",
+     "tex": "EV = Σ 派彩ₖ·Nₖ/22100 − 16440/22100"
+    },
+    {
+     "title": "單手跟注期望值",
+     "tex": "E[跟注 | 手牌 h] = Σ_莊家牌 [未達標·(1+B) + 勝·(2+B) + 負·(B−2) + 平·B] ÷ 18,424",
+     "note": "B 為該手牌的 Ante Bonus 倍數；不跟注的淨損益固定為 −1。"
+    },
+    {
+     "title": "最佳策略",
+     "tex": "跟注 ⇔ E[跟注 | h] > −1（精確整數比較）→ 結果為 Q-6-4 以上"
+    },
+    {
+     "title": "以總投入計",
+     "tex": "HE_總投入 = −EV ÷ (1 + P(跟注))，P(跟注) = 14,900/22,100"
+    }
+   ],
+   "inputs": [
+    {
+     "outcome": "淨 0",
+     "netPerInitialUnit": "0",
+     "probabilityExact": "7788/12724075"
+    },
+    {
+     "outcome": "淨 +1",
+     "netPerInitialUnit": "1",
+     "probabilityExact": "20239773/101792600"
+    },
+    {
+     "outcome": "淨 +2",
+     "netPerInitialUnit": "2",
+     "probabilityExact": "5693647/25448150"
+    },
+    {
+     "outcome": "淨 +3",
+     "netPerInitialUnit": "3",
+     "probabilityExact": "320553/14541800"
+    },
+    {
+     "outcome": "淨 +4",
+     "netPerInitialUnit": "4",
+     "probabilityExact": "18069/25448150"
+    },
+    {
+     "outcome": "淨 +5",
+     "netPerInitialUnit": "5",
+     "probabilityExact": "232993/101792600"
+    },
+    {
+     "outcome": "淨 +6",
+     "netPerInitialUnit": "6",
+     "probabilityExact": "154261/101792600"
+    },
+    {
+     "outcome": "淨 -2",
+     "netPerInitialUnit": "-2",
+     "probabilityExact": "5695427/25448150"
+    },
+    {
+     "outcome": "淨 -1",
+     "netPerInitialUnit": "-1",
+     "probabilityExact": "16615413/50896300"
+    }
+   ],
+   "results": {
+    "evExact": "-778809/20358520",
+    "houseEdgeExact": "778809/20358520",
+    "ev": -0.03825469631387743,
+    "houseEdge": 0.03825469631387743,
+    "rtp": 0.9617453036861227,
+    "pWin": 0.44912657698103786,
+    "pLoss": 0.5502613549511458,
+    "pPush": 0.000612068067816324,
+    "sd": 1.6234280482933803
+   },
+   "crossCheck": {
+    "method": "C × Python（numpy）",
+    "status": "一致",
+    "detail": "期望值分子 -15576180 ÷ 407,170,400 兩套實作相同。"
+   },
+   "publishedComparisons": [
+    {
+     "sourceId": "woo-tcp",
+     "locator": "Ante Bonus 表 2（4-3-1）",
+     "metric": "莊家優勢",
+     "claimedPct": 3.83,
+     "digits": 2,
+     "source": "https://wizardofodds.com/games/three-card-poker/",
+     "ours": 3.83,
+     "match": true
+    }
+   ],
+   "sources": [
+    {
+     "id": "md-tcp",
+     "title": "Three Card Poker Standard Rules（Version 1.4）",
+     "publisher": "Maryland Lottery and Gaming Control Agency",
+     "url": "https://www.mdgaming.com/wp-content/uploads/2026/04/Three-Card-Poker-Standard-Rules-Version-1.4-accessible.pdf",
+     "type": "官方規則",
+     "accessed": "2026-12-10",
+     "support": {
+      "checked": "2026-12-10",
+      "verdict": "支持",
+      "locator": "Ch.6 §B、§D；Ch.11 §B–D(3)；Ch.12 §B",
+      "claim": "牌型順序、A-2-3 最小順子、Q 高達標、Ante/Play 結算、Ante Bonus 表 A/B/C（5-4-1、5-3-1、4-3-1）",
+      "method": "以網頁讀取工具取得原文後逐項比對"
+     }
+    },
+    {
+     "id": "woo-tcp",
+     "title": "Three Card Poker",
+     "publisher": "Wizard of Odds",
+     "url": "https://wizardofodds.com/games/three-card-poker/",
+     "type": "第三方研究",
+     "accessed": "2026-12-10",
+     "support": {
+      "checked": "2026-12-10",
+      "verdict": "支持",
+      "locator": "Ante Bonus 表格",
+      "claim": "5-4-1 為 3.37%（風險元素 2.01%）、5-3-1 為 3.61%、4-3-1 為 3.83%；Q-6-4 以上跟注",
+      "method": "以網頁讀取工具取得原文後逐項比對"
+     }
+    }
+   ],
+   "programs": [
+    "src/engine/games.ts",
+    "python/oi_math.py",
+    "python/tcp_solver.c",
+    "python/tcp_check.py"
+   ],
+   "tests": {
+    "runAt": "2026-12-09T16:32:56.044Z",
+    "passed": 8,
+    "total": 8,
+    "results": [
+     {
+      "name": "TypeScript 型別檢查",
+      "command": "npx tsc --noEmit",
+      "passed": true,
+      "detail": "0 個型別錯誤",
+      "durationMs": 7644
+     },
+     {
+      "name": "TypeScript 數學引擎單元測試（Vitest）",
+      "command": "npx vitest run",
+      "passed": true,
+      "detail": "45/45 項通過",
+      "durationMs": 3709
+     },
+     {
+      "name": "Python 數學測試（pytest）",
+      "command": "python3 -m pytest -q python/",
+      "passed": true,
+      "detail": "11 項通過",
+      "durationMs": 7704
+     },
+     {
+      "name": "Python Fraction 交叉核算（31 項）重新計算並比對",
+      "command": "python3 python/oi_math.py",
+      "passed": true,
+      "detail": "31 項，與網站使用的 python-crosscheck.json 完全相同",
+      "durationMs": 774
+     },
+     {
+      "name": "21 點無限副牌模型（Python）重新計算並比對",
+      "command": "python3 python/blackjack_inf.py",
+      "passed": true,
+      "detail": "S17 莊家優勢 0.570388%、H17 0.789211%，與已發布資料相同",
+      "durationMs": 2956
+     },
+     {
+      "name": "三張撲克 Ante/Play C 求解器重新編譯、執行並比對",
+      "command": "cc -O2 python/tcp_solver.c && ./tcp_solver",
+      "passed": true,
+      "detail": "表 A 期望值分子 -13733780 ÷ 407170400，與已發布資料相同",
+      "durationMs": 2068
+     },
+     {
+      "name": "三張撲克 Ante/Play Python（numpy）獨立重算並比對 C 結果",
+      "command": "python3 python/tcp_check.py",
+      "passed": true,
+      "detail": "C 與 Python 結果完全一致",
+      "durationMs": 1059
+     },
+     {
+      "name": "電子撲克 C 求解器重新編譯、執行並比對",
+      "command": "cc -O2 python/vp_solver.c && ./vp_solver",
+      "passed": true,
+      "detail": "9/6 返還率 0.995439044、8/5 0.972984338，與已發布資料相同",
+      "durationMs": 7047
+     }
+    ]
+   },
+   "grade": "S",
+   "status": "官方規則＋獨立精確計算",
+   "audited": "2026-12-10",
+   "limitations": [
+    "Pair Plus 派彩表依場館，本站列出的兩版未取得特定場館官方文件。",
+    "Ante/Play 依馬里蘭州 Standard Rules v1.4；其他司法管轄區的 Ante Bonus 表或 Six Card Bonus 未納入。",
+    "假設單一玩家與莊家對局，不研究玩家之間交換牌資訊（屬違規行為）。"
+   ],
+   "corrections": [
+    {
+     "date": "2026-12-10",
+     "text": "V3.1：Ante/Play 由「仍未確認」改為官方規則＋C／Python 雙實作精確枚舉（S 級）。"
+    },
+    {
+     "date": "2026-12-10",
+     "text": "V3.1｜三張撲克 Ante/Play：仍未確認 → 表 A 3.3730%、表 B 3.6083%、表 C 3.8255%（以 Ante 計，S 級）（依馬里蘭州官方規則完成 407,170,400 種組合的 C／Python 雙實作精確枚舉，最佳跟注門檻為 Q-6-4。）"
+    }
+   ]
+  },
+  {
+   "researchId": "blackjack-inf-s17",
+   "siteVersion": "V3.1",
+   "buildTime": "2026-12-09T16:32:56.388Z",
+   "sourceCommit": "bef917acda93c74865ddad21a238eed8f2210f39",
+   "game": "21 點",
+   "bet": "最佳策略（莊家軟 17 停牌）",
+   "ruleVersion": "S17・無限副牌・天生 21 點 3:2・莊家偷看底牌・任意兩張可加倍・分牌一次（不可再分）・分牌後可加倍・分 A 只補一張・不可投降",
+   "rules": [
+    "目標是點數比莊家接近 21 且不爆牌。",
+    "天生 21 點（首兩張 A＋10 點牌）本模型付 3:2；部分桌付 6:5，數學結果完全不同。",
+    "莊家在軟 17 的處理分為 S17（停）與 H17（補牌）；本站兩版都計算。",
+    "本模型：莊家明牌為 A 或 10 時先偷看底牌，莊家天生 21 點時只輸初始下注。",
+    "本模型：任意兩張可加倍、可分牌一次（不可再分）、分牌後可加倍、分 A 每手只補一張、不可投降、不買保險。"
+   ],
+   "officialRule": "本站研究模型（非特定場館官方規則）；規則條件逐條列於上方",
+   "settlementUnit": "每局初始下注 1 單位（加倍、分牌的追加投入計入淨損益）",
+   "denominator": "每局初始下注 1 單位；無限副牌下每張牌點數 A–9 機率各 1/13、10 點牌 4/13",
+   "method": "精確計算（非模擬）：src/engine/blackjack.ts 以「狀態機率表」推進莊家分布、由高點數往低點數求最佳行動；python/blackjack_inf.py 以遞迴方式獨立實作。兩者輸出的期望值分數與 10 種淨損益的機率逐位相同。S17 版本另與公開文獻的無限副牌表格三列數值一致：只停／要牌 −2.421%、加倍 −1.087%、分牌一次 −0.570%。",
+   "methodKind": "精確求解",
+   "formulas": [
+    {
+     "title": "通用定義",
+     "tex": "EV = Σ P(結果) × 淨損益；HE = −EV ÷ 初始下注；RTP = 1 − HE（以初始投入為分母）"
+    },
+    {
+     "title": "天生 21 點（無限副牌）",
+     "tex": "P = 2 · (1/13) · (4/13) = 8/169"
+    },
+    {
+     "title": "莊家最終點數",
+     "tex": "f(總點, 軟/硬) 遞迴至 ≥17（H17 版本軟 17 續補）或爆牌；明牌 A/10 時以「非天生 21 點」為條件"
+    },
+    {
+     "title": "最佳行動",
+     "tex": "V(手牌) = max{ 停牌, 要牌, 加倍, 分牌 }，每一項都是對莊家條件分布的精確期望值"
+    },
+    {
+     "title": "整局期望值",
+     "tex": "EV = Σ_明牌 P(明牌) · [ P(莊天生21)·(−1 + P(玩家天生21)) + P(非天生21)·E[最佳策略] ]"
+    }
+   ],
+   "inputs": [
+    {
+     "outcome": "淨 -4",
+     "netPerInitialUnit": "-4",
+     "probabilityExact": "1771725582931379/8650415919381337933"
+    },
+    {
+     "outcome": "淨 -3",
+     "netPerInitialUnit": "-3",
+     "probabilityExact": "963307151308303309856638/542800770374370512771595361"
+    },
+    {
+     "outcome": "淨 -2",
+     "netPerInitialUnit": "-2",
+     "probabilityExact": "243854929569704390590803009778605110/5756130429098929077956071497934208653"
+    },
+    {
+     "outcome": "淨 -1",
+     "netPerInitialUnit": "-1",
+     "probabilityExact": "2500072478141451768136557509044783151/5756130429098929077956071497934208653"
+    },
+    {
+     "outcome": "淨 0",
+     "netPerInitialUnit": "0",
+     "probabilityExact": "509166822696954828760189869952738449/5756130429098929077956071497934208653"
+    },
+    {
+     "outcome": "淨 +1",
+     "netPerInitialUnit": "1",
+     "probabilityExact": "1880632068351243169374413372099520864/5756130429098929077956071497934208653"
+    },
+    {
+     "outcome": "天生 21 點（淨 +1.5）",
+     "netPerInitialUnit": "3/2",
+     "probabilityExact": "1288/28561"
+    },
+    {
+     "outcome": "淨 +2",
+     "netPerInitialUnit": "2",
+     "probabilityExact": "336284190807774555157550039957038067/5756130429098929077956071497934208653"
+    },
+    {
+     "outcome": "淨 +3",
+     "netPerInitialUnit": "3",
+     "probabilityExact": "93125681611215663964420/41753905413413116367045797"
+    },
+    {
+     "outcome": "淨 +4",
+     "netPerInitialUnit": "4",
+     "probabilityExact": "3466010497795295/8650415919381337933"
+    }
+   ],
+   "results": {
+    "evExact": "-40248916821673328324125295/7056410014866816666030739693",
+    "houseEdgeExact": "40248916821673328324125295/7056410014866816666030739693",
+    "ev": -0.005703880122735893,
+    "houseEdge": 0.005703880122735893,
+    "rtp": 0.9942961198772641,
+    "pWin": 0.43286751467322293,
+    "pLoss": 0.4786760424145444,
+    "pPush": 0.08845644291223269,
+    "sd": 1.1451476804769312
+   },
+   "crossCheck": {
+    "method": "TypeScript × Python（Fraction）",
+    "status": "一致",
+    "detail": "期望值分數與 10 種淨損益的機率逐位相同。"
+   },
+   "publishedComparisons": [
+    {
+     "sourceId": "bodhi-bj",
+     "locator": "6.3.1 表格「Hit/Stand/Double/Split (1 split only)」",
+     "metric": "莊家優勢",
+     "claimedPct": 0.57,
+     "digits": 3,
+     "source": "https://bodhi-root.github.io/gambling-stats-bookdown/blackjack.html",
+     "ours": 0.57,
+     "match": true
+    }
+   ],
+   "sources": [
+    {
+     "id": "bodhi-bj",
+     "title": "Gambling Stats — Chapter 6 Blackjack",
+     "publisher": "bodhi-root（GitHub Pages 公開筆記）",
+     "url": "https://bodhi-root.github.io/gambling-stats-bookdown/blackjack.html",
+     "type": "第三方研究",
+     "accessed": "2026-12-10",
+     "support": {
+      "checked": "2026-12-10",
+      "verdict": "部分支持",
+      "locator": "6.3.1 Expected Returns 表格",
+      "claim": "無限副牌：−2.421%、−1.087%、−0.570%（分牌一次）三列與本站 S17 模型一致；原文未寫明 S17／DAS 等條件",
+      "method": "以網頁讀取工具取得原文後逐項比對"
+     }
+    },
+    {
+     "id": "uci-thorp",
+     "title": "Finding the Edge: The Work and Insights of Edward O. Thorp",
+     "publisher": "UC Irvine Libraries",
+     "url": "https://exhibits.lib.uci.edu/thorp/winning",
+     "type": "學術/圖書館",
+     "accessed": "2026-12-09",
+     "support": null
+    }
+   ],
+   "programs": [
+    "src/engine/blackjack.ts",
+    "python/blackjack_inf.py"
+   ],
+   "tests": {
+    "runAt": "2026-12-09T16:32:56.044Z",
+    "passed": 8,
+    "total": 8,
+    "results": [
+     {
+      "name": "TypeScript 型別檢查",
+      "command": "npx tsc --noEmit",
+      "passed": true,
+      "detail": "0 個型別錯誤",
+      "durationMs": 7644
+     },
+     {
+      "name": "TypeScript 數學引擎單元測試（Vitest）",
+      "command": "npx vitest run",
+      "passed": true,
+      "detail": "45/45 項通過",
+      "durationMs": 3709
+     },
+     {
+      "name": "Python 數學測試（pytest）",
+      "command": "python3 -m pytest -q python/",
+      "passed": true,
+      "detail": "11 項通過",
+      "durationMs": 7704
+     },
+     {
+      "name": "Python Fraction 交叉核算（31 項）重新計算並比對",
+      "command": "python3 python/oi_math.py",
+      "passed": true,
+      "detail": "31 項，與網站使用的 python-crosscheck.json 完全相同",
+      "durationMs": 774
+     },
+     {
+      "name": "21 點無限副牌模型（Python）重新計算並比對",
+      "command": "python3 python/blackjack_inf.py",
+      "passed": true,
+      "detail": "S17 莊家優勢 0.570388%、H17 0.789211%，與已發布資料相同",
+      "durationMs": 2956
+     },
+     {
+      "name": "三張撲克 Ante/Play C 求解器重新編譯、執行並比對",
+      "command": "cc -O2 python/tcp_solver.c && ./tcp_solver",
+      "passed": true,
+      "detail": "表 A 期望值分子 -13733780 ÷ 407170400，與已發布資料相同",
+      "durationMs": 2068
+     },
+     {
+      "name": "三張撲克 Ante/Play Python（numpy）獨立重算並比對 C 結果",
+      "command": "python3 python/tcp_check.py",
+      "passed": true,
+      "detail": "C 與 Python 結果完全一致",
+      "durationMs": 1059
+     },
+     {
+      "name": "電子撲克 C 求解器重新編譯、執行並比對",
+      "command": "cc -O2 python/vp_solver.c && ./vp_solver",
+      "passed": true,
+      "detail": "9/6 返還率 0.995439044、8/5 0.972984338，與已發布資料相同",
+      "durationMs": 7047
+     }
+    ]
+   },
+   "grade": "A",
+   "status": "條件式成立",
+   "audited": "2026-12-10",
+   "limitations": [
+    "無限副牌模型：牌靴中已發出的牌不影響後續機率；6–8 副牌的真實數值會略有不同，仍未確認。",
+    "最佳策略以「總點數＋是否軟牌」為依據（無限副牌下即為最佳）；未研究算牌或牌靴深度變化，本站也不提供任何現場下注指令。",
+    "未包含投降、再分牌、6:5 派彩、歐式不偷看底牌（ENHC）等規則。",
+    "無限副牌模型：每張牌的機率不受已發出的牌影響，與 6–8 副牌的真實牌靴有小幅差異；6–8 副牌的精確值仍未確認。"
+   ],
+   "corrections": [
+    {
+     "date": "2026-12-09",
+     "text": "移除舊版通用「21 點勝率」欄位，改為仍未確認。"
+    },
+    {
+     "date": "2026-12-10",
+     "text": "V3.1：完成無限副牌最佳策略模型（S17／H17），雙語言實作逐位一致。"
+    },
+    {
+     "date": "2026-12-10",
+     "text": "V3.1｜21 點：仍未確認 → 無限副牌最佳策略：S17 莊家優勢 0.5704%、H17 0.7892%（A 級，條件式成立）（完成 TypeScript／Python 雙實作精確模型，S17 版本與公開文獻表格三列一致；6／8 副牌仍未確認。）"
+    },
+    {
+     "date": "2026-12-09",
+     "text": "V2.0｜21 點：通用勝率欄位 → 仍未確認（依決策與規則而定，完成策略模型前不發布。）"
+    }
+   ]
+  },
+  {
+   "researchId": "blackjack-inf-h17",
+   "siteVersion": "V3.1",
+   "buildTime": "2026-12-09T16:32:56.388Z",
+   "sourceCommit": "bef917acda93c74865ddad21a238eed8f2210f39",
+   "game": "21 點",
+   "bet": "最佳策略（莊家軟 17 補牌）",
+   "ruleVersion": "H17・無限副牌・天生 21 點 3:2・莊家偷看底牌・任意兩張可加倍・分牌一次（不可再分）・分牌後可加倍・分 A 只補一張・不可投降",
+   "rules": [
+    "目標是點數比莊家接近 21 且不爆牌。",
+    "天生 21 點（首兩張 A＋10 點牌）本模型付 3:2；部分桌付 6:5，數學結果完全不同。",
+    "莊家在軟 17 的處理分為 S17（停）與 H17（補牌）；本站兩版都計算。",
+    "本模型：莊家明牌為 A 或 10 時先偷看底牌，莊家天生 21 點時只輸初始下注。",
+    "本模型：任意兩張可加倍、可分牌一次（不可再分）、分牌後可加倍、分 A 每手只補一張、不可投降、不買保險。"
+   ],
+   "officialRule": "本站研究模型（非特定場館官方規則）；規則條件逐條列於上方",
+   "settlementUnit": "每局初始下注 1 單位（加倍、分牌的追加投入計入淨損益）",
+   "denominator": "每局初始下注 1 單位；無限副牌下每張牌點數 A–9 機率各 1/13、10 點牌 4/13",
+   "method": "精確計算（非模擬）：src/engine/blackjack.ts 以「狀態機率表」推進莊家分布、由高點數往低點數求最佳行動；python/blackjack_inf.py 以遞迴方式獨立實作。兩者輸出的期望值分數與 10 種淨損益的機率逐位相同。S17 版本另與公開文獻的無限副牌表格三列數值一致：只停／要牌 −2.421%、加倍 −1.087%、分牌一次 −0.570%。",
+   "methodKind": "精確求解",
+   "formulas": [
+    {
+     "title": "通用定義",
+     "tex": "EV = Σ P(結果) × 淨損益；HE = −EV ÷ 初始下注；RTP = 1 − HE（以初始投入為分母）"
+    },
+    {
+     "title": "天生 21 點（無限副牌）",
+     "tex": "P = 2 · (1/13) · (4/13) = 8/169"
+    },
+    {
+     "title": "莊家最終點數",
+     "tex": "f(總點, 軟/硬) 遞迴至 ≥17（H17 版本軟 17 續補）或爆牌；明牌 A/10 時以「非天生 21 點」為條件"
+    },
+    {
+     "title": "最佳行動",
+     "tex": "V(手牌) = max{ 停牌, 要牌, 加倍, 分牌 }，每一項都是對莊家條件分布的精確期望值"
+    },
+    {
+     "title": "整局期望值",
+     "tex": "EV = Σ_明牌 P(明牌) · [ P(莊天生21)·(−1 + P(玩家天生21)) + P(非天生21)·E[最佳策略] ]"
+    }
+   ],
+   "inputs": [
+    {
+     "outcome": "淨 -4",
+     "netPerInitialUnit": "-4",
+     "probabilityExact": "312932596879533925/1461920290375446110677"
+    },
+    {
+     "outcome": "淨 -3",
+     "netPerInitialUnit": "-3",
+     "probabilityExact": "994391924165596474883348/542800770374370512771595361"
+    },
+    {
+     "outcome": "淨 -2",
+     "netPerInitialUnit": "-2",
+     "probabilityExact": "256778073578016722754216214845810266/5756130429098929077956071497934208653"
+    },
+    {
+     "outcome": "淨 -1",
+     "netPerInitialUnit": "-1",
+     "probabilityExact": "2496187934856143187599371307766747749/5756130429098929077956071497934208653"
+    },
+    {
+     "outcome": "淨 0",
+     "netPerInitialUnit": "0",
+     "probabilityExact": "505129891292129581403843588815065603/5756130429098929077956071497934208653"
+    },
+    {
+     "outcome": "淨 +1",
+     "netPerInitialUnit": "1",
+     "probabilityExact": "1859833538150241102686253041004349234/5756130429098929077956071497934208653"
+    },
+    {
+     "outcome": "天生 21 點（淨 +1.5）",
+     "netPerInitialUnit": "3/2",
+     "probabilityExact": "1288/28561"
+    },
+    {
+     "outcome": "淨 +2",
+     "netPerInitialUnit": "2",
+     "probabilityExact": "351246264603213989635334506638361244/5756130429098929077956071497934208653"
+    },
+    {
+     "outcome": "淨 +3",
+     "netPerInitialUnit": "3",
+     "probabilityExact": "1245117112445714766834748/542800770374370512771595361"
+    },
+    {
+     "outcome": "淨 +4",
+     "netPerInitialUnit": "4",
+     "probabilityExact": "607667122770860200/1461920290375446110677"
+    }
+   ],
+   "results": {
+    "evExact": "-723969078487133148158936419/91733330193268616658399616009",
+    "houseEdgeExact": "723969078487133148158936419/91733330193268616658399616009",
+    "ev": -0.00789210505016919,
+    "houseEdge": 0.00789210505016919,
+    "rtp": 0.9921078949498308,
+    "pWin": 0.43193207625217794,
+    "pLoss": 0.48031280813429295,
+    "pPush": 0.08775511561352914,
+    "sd": 1.152344530363896
+   },
+   "crossCheck": {
+    "method": "TypeScript × Python（Fraction）",
+    "status": "一致",
+    "detail": "期望值分數與 10 種淨損益的機率逐位相同。"
+   },
+   "publishedComparisons": [],
+   "sources": [
+    {
+     "id": "uci-thorp",
+     "title": "Finding the Edge: The Work and Insights of Edward O. Thorp",
+     "publisher": "UC Irvine Libraries",
+     "url": "https://exhibits.lib.uci.edu/thorp/winning",
+     "type": "學術/圖書館",
+     "accessed": "2026-12-09",
+     "support": null
+    }
+   ],
+   "programs": [
+    "src/engine/blackjack.ts",
+    "python/blackjack_inf.py"
+   ],
+   "tests": {
+    "runAt": "2026-12-09T16:32:56.044Z",
+    "passed": 8,
+    "total": 8,
+    "results": [
+     {
+      "name": "TypeScript 型別檢查",
+      "command": "npx tsc --noEmit",
+      "passed": true,
+      "detail": "0 個型別錯誤",
+      "durationMs": 7644
+     },
+     {
+      "name": "TypeScript 數學引擎單元測試（Vitest）",
+      "command": "npx vitest run",
+      "passed": true,
+      "detail": "45/45 項通過",
+      "durationMs": 3709
+     },
+     {
+      "name": "Python 數學測試（pytest）",
+      "command": "python3 -m pytest -q python/",
+      "passed": true,
+      "detail": "11 項通過",
+      "durationMs": 7704
+     },
+     {
+      "name": "Python Fraction 交叉核算（31 項）重新計算並比對",
+      "command": "python3 python/oi_math.py",
+      "passed": true,
+      "detail": "31 項，與網站使用的 python-crosscheck.json 完全相同",
+      "durationMs": 774
+     },
+     {
+      "name": "21 點無限副牌模型（Python）重新計算並比對",
+      "command": "python3 python/blackjack_inf.py",
+      "passed": true,
+      "detail": "S17 莊家優勢 0.570388%、H17 0.789211%，與已發布資料相同",
+      "durationMs": 2956
+     },
+     {
+      "name": "三張撲克 Ante/Play C 求解器重新編譯、執行並比對",
+      "command": "cc -O2 python/tcp_solver.c && ./tcp_solver",
+      "passed": true,
+      "detail": "表 A 期望值分子 -13733780 ÷ 407170400，與已發布資料相同",
+      "durationMs": 2068
+     },
+     {
+      "name": "三張撲克 Ante/Play Python（numpy）獨立重算並比對 C 結果",
+      "command": "python3 python/tcp_check.py",
+      "passed": true,
+      "detail": "C 與 Python 結果完全一致",
+      "durationMs": 1059
+     },
+     {
+      "name": "電子撲克 C 求解器重新編譯、執行並比對",
+      "command": "cc -O2 python/vp_solver.c && ./vp_solver",
+      "passed": true,
+      "detail": "9/6 返還率 0.995439044、8/5 0.972984338，與已發布資料相同",
+      "durationMs": 7047
+     }
+    ]
+   },
+   "grade": "A",
+   "status": "條件式成立",
+   "audited": "2026-12-10",
+   "limitations": [
+    "無限副牌模型：牌靴中已發出的牌不影響後續機率；6–8 副牌的真實數值會略有不同，仍未確認。",
+    "最佳策略以「總點數＋是否軟牌」為依據（無限副牌下即為最佳）；未研究算牌或牌靴深度變化，本站也不提供任何現場下注指令。",
+    "未包含投降、再分牌、6:5 派彩、歐式不偷看底牌（ENHC）等規則。",
+    "無限副牌模型；H17 版本尚未找到可逐列對照的公開表格，只有雙語言實作互相驗證。"
+   ],
+   "corrections": [
+    {
+     "date": "2026-12-09",
+     "text": "移除舊版通用「21 點勝率」欄位，改為仍未確認。"
+    },
+    {
+     "date": "2026-12-10",
+     "text": "V3.1：完成無限副牌最佳策略模型（S17／H17），雙語言實作逐位一致。"
+    },
+    {
+     "date": "2026-12-10",
+     "text": "V3.1｜21 點：仍未確認 → 無限副牌最佳策略：S17 莊家優勢 0.5704%、H17 0.7892%（A 級，條件式成立）（完成 TypeScript／Python 雙實作精確模型，S17 版本與公開文獻表格三列一致；6／8 副牌仍未確認。）"
+    },
+    {
+     "date": "2026-12-09",
+     "text": "V2.0｜21 點：通用勝率欄位 → 仍未確認（依決策與規則而定，完成策略模型前不發布。）"
+    }
+   ]
+  },
+  {
+   "researchId": "video-poker-job-9-6",
+   "siteVersion": "V3.1",
+   "buildTime": "2026-12-09T16:32:56.388Z",
+   "sourceCommit": "bef917acda93c74865ddad21a238eed8f2210f39",
+   "game": "電子撲克",
+   "bet": "Jacks or Better 9/6（最佳策略、最大投注）",
+   "ruleVersion": "9/6 派彩表・皇家同花順 800",
+   "rules": [
+    "發 5 張牌（單副 52 張），可保留任意張數後補牌一次，共 32 種保留方式。",
+    "依最終牌型對照派彩表；J 以上一對才有派彩。",
+    "最大投注時皇家同花順每單位付 800（4000／5），否則較低。"
+   ],
+   "officialRule": "派彩表依機台；本站使用公開常見的 9/6 與 8/5 派彩表",
+   "settlementUnit": "每手投入 1 單位（無追加投入）；2,598,960 種起手牌 × 32 種保留",
+   "denominator": "起手牌 C(52,5) = 2,598,960；每種保留的補牌組合 C(47, 5−k)",
+   "method": "C 語言精確求解（python/vp_solver.c，約 4 秒）：第一步計算 2,598,960 種最終牌型的派彩並累加到每個子集合；第二步對每手起手牌的 32 種保留以包含排除原理求期望值並取最大。結果與 DataGenetics 公布的 99.543904% 一致。",
+   "methodKind": "精確求解",
+   "formulas": [
+    {
+     "title": "通用定義",
+     "tex": "EV = Σ P(結果) × 淨損益；HE = −EV ÷ 初始下注；RTP = 1 − HE（以初始投入為分母）"
+    },
+    {
+     "title": "每種保留的期望派彩",
+     "tex": "E[派彩 | 保留 H] = Σ_{S⊆D} (−1)^{|S|} · T(H∪S) ÷ C(47, 5−|H|)",
+     "note": "T(X) 為「包含 X 的所有五張牌」的派彩總和；D 為棄掉的牌。包含排除原理排除了補到棄牌的情況。"
+    },
+    {
+     "title": "最佳策略返還率",
+     "tex": "RTP = (1 / 2,598,960) · Σ_起手牌 max_H E[派彩 | 保留 H]"
+    },
+    {
+     "title": "發牌即皇家同花順",
+     "tex": "P = 4 / 2,598,960 ≈ 1 / 649,740"
+    }
+   ],
+   "inputs": [
+    {
+     "outcome": "無牌型（付 0）",
+     "netPerInitialUnit": "-1",
+     "probabilityExact": "453011458079/830551271550"
+    },
+    {
+     "outcome": "J 以上一對（付 1）",
+     "netPerInitialUnit": "0",
+     "probabilityExact": "59407956819/276850423850"
+    },
+    {
+     "outcome": "兩對（付 2）",
+     "netPerInitialUnit": "1",
+     "probabilityExact": "71581837893/553700847700"
+    },
+    {
+     "outcome": "三條（付 3）",
+     "netPerInitialUnit": "2",
+     "probabilityExact": "41222307509/553700847700"
+    },
+    {
+     "outcome": "順子（付 4）",
+     "netPerInitialUnit": "3",
+     "probabilityExact": "1332366463/118650181650"
+    },
+    {
+     "outcome": "同花（付 6）",
+     "netPerInitialUnit": "5",
+     "probabilityExact": "304937203/27685042385"
+    },
+    {
+     "outcome": "葫蘆（付 9）",
+     "netPerInitialUnit": "8",
+     "probabilityExact": "6374318961/553700847700"
+    },
+    {
+     "outcome": "四條（付 25）",
+     "netPerInitialUnit": "24",
+     "probabilityExact": "30421943/12876763900"
+    },
+    {
+     "outcome": "同花順（付 50）",
+     "netPerInitialUnit": "49",
+     "probabilityExact": "15131134/138425211925"
+    },
+    {
+     "outcome": "皇家同花順（付 800）",
+     "netPerInitialUnit": "799",
+     "probabilityExact": "979191/39550060550"
+    }
+   ],
+   "results": {
+    "evExact": "-7576216117/1661102543100",
+    "houseEdgeExact": "7576216117/1661102543100",
+    "ev": -0.004560956304877503,
+    "houseEdge": 0.004560956304877503,
+    "rtp": 0.9954390436951225,
+    "pWin": 0.2399802996412618,
+    "pLoss": 0.5454346692330941,
+    "pPush": 0.21458503112564406,
+    "sd": 4.417541898735727
+   },
+   "crossCheck": {
+    "method": "C 求解器（單一實作）",
+    "status": "僅第三方對照",
+    "detail": "尚無第二套獨立實作；返還率與第三方公布值對照一致，見下方「第三方公布值對照」。"
+   },
+   "publishedComparisons": [
+    {
+     "sourceId": "datagenetics-vp",
+     "locator": "9/6 Jacks or Better 最佳策略返還率",
+     "metric": "RTP",
+     "claimedPct": 99.543904,
+     "digits": 6,
+     "source": "https://datagenetics.com/blog/july32019/index.html",
+     "ours": 99.543904,
+     "match": true
+    }
+   ],
+   "sources": [
+    {
+     "id": "datagenetics-vp",
+     "title": "Video Poker Strategy",
+     "publisher": "DataGenetics",
+     "url": "https://datagenetics.com/blog/july32019/index.html",
+     "type": "第三方研究",
+     "accessed": "2026-12-09",
+     "support": {
+      "checked": "2026-12-09",
+      "verdict": "支持",
+      "locator": "9/6 Jacks or Better 返還率",
+      "claim": "99.543904%，與本站求解器 0.995439044 一致",
+      "method": "以網頁讀取工具取得原文後逐項比對"
+     }
+    },
+    {
+     "id": "arxiv-vp",
+     "title": "arXiv:1602.04171 — Jacks or Better 的最佳條件期望值研究",
+     "publisher": "arXiv",
+     "url": "https://arxiv.org/abs/1602.04171",
+     "type": "學術/圖書館",
+     "accessed": "2026-12-09",
+     "support": null
+    }
+   ],
+   "programs": [
+    "python/vp_solver.c"
+   ],
+   "tests": {
+    "runAt": "2026-12-09T16:32:56.044Z",
+    "passed": 8,
+    "total": 8,
+    "results": [
+     {
+      "name": "TypeScript 型別檢查",
+      "command": "npx tsc --noEmit",
+      "passed": true,
+      "detail": "0 個型別錯誤",
+      "durationMs": 7644
+     },
+     {
+      "name": "TypeScript 數學引擎單元測試（Vitest）",
+      "command": "npx vitest run",
+      "passed": true,
+      "detail": "45/45 項通過",
+      "durationMs": 3709
+     },
+     {
+      "name": "Python 數學測試（pytest）",
+      "command": "python3 -m pytest -q python/",
+      "passed": true,
+      "detail": "11 項通過",
+      "durationMs": 7704
+     },
+     {
+      "name": "Python Fraction 交叉核算（31 項）重新計算並比對",
+      "command": "python3 python/oi_math.py",
+      "passed": true,
+      "detail": "31 項，與網站使用的 python-crosscheck.json 完全相同",
+      "durationMs": 774
+     },
+     {
+      "name": "21 點無限副牌模型（Python）重新計算並比對",
+      "command": "python3 python/blackjack_inf.py",
+      "passed": true,
+      "detail": "S17 莊家優勢 0.570388%、H17 0.789211%，與已發布資料相同",
+      "durationMs": 2956
+     },
+     {
+      "name": "三張撲克 Ante/Play C 求解器重新編譯、執行並比對",
+      "command": "cc -O2 python/tcp_solver.c && ./tcp_solver",
+      "passed": true,
+      "detail": "表 A 期望值分子 -13733780 ÷ 407170400，與已發布資料相同",
+      "durationMs": 2068
+     },
+     {
+      "name": "三張撲克 Ante/Play Python（numpy）獨立重算並比對 C 結果",
+      "command": "python3 python/tcp_check.py",
+      "passed": true,
+      "detail": "C 與 Python 結果完全一致",
+      "durationMs": 1059
+     },
+     {
+      "name": "電子撲克 C 求解器重新編譯、執行並比對",
+      "command": "cc -O2 python/vp_solver.c && ./vp_solver",
+      "passed": true,
+      "detail": "9/6 返還率 0.995439044、8/5 0.972984338，與已發布資料相同",
+      "durationMs": 7047
+     }
+    ]
+   },
+   "grade": "A",
+   "status": "條件式成立",
+   "audited": "2026-12-10",
+   "limitations": [
+    "派彩表為常見版本，未取得特定機台或司法管轄區的官方派彩文件。",
+    "未計算玩家策略錯誤造成的損失。",
+    "其他變體（Deuces Wild、Bonus Poker）尚未求解。",
+    "派彩表為常見公開版本，未取得特定機台官方文件。返還率與 DataGenetics 公布值一致；多個保留方式期望值相同時取第一個，淨贏／淨輸／打平分布可能隨取捨規則有極小差異（返還率不受影響）。"
+   ],
+   "corrections": [
+    {
+     "date": "2026-12-09",
+     "text": "V3.0：由第三方 C 級數字升級為本站獨立精確求解（A 級）。"
+    },
+    {
+     "date": "2026-12-10",
+     "text": "V3.1｜電子撲克 Jacks or Better：只有返還率（浮點數），淨贏／淨輸／打平與標準差未計算 → 返還率改以精確分數保存，並補齊最終牌型分布、淨贏／淨輸／打平與標準差（求解器改用 128 位元整數累加，並以精確比較選擇最佳保留。）"
+    },
+    {
+     "date": "2026-12-09",
+     "text": "V3.0｜電子撲克 Jacks or Better：9/6 返還率 99.54%（第三方 C 級，本站未計算） → 本站 C 語言求解器：9/6 = 99.5439044%、8/5 = 97.2984338%（A 級）（完成 2,598,960 手 × 32 種保留的精確求解，與 DataGenetics 公布值一致。）"
+    }
+   ]
+  },
+  {
+   "researchId": "video-poker-job-8-5",
+   "siteVersion": "V3.1",
+   "buildTime": "2026-12-09T16:32:56.388Z",
+   "sourceCommit": "bef917acda93c74865ddad21a238eed8f2210f39",
+   "game": "電子撲克",
+   "bet": "Jacks or Better 8/5（最佳策略、最大投注）",
+   "ruleVersion": "8/5 派彩表・皇家同花順 800",
+   "rules": [
+    "發 5 張牌（單副 52 張），可保留任意張數後補牌一次，共 32 種保留方式。",
+    "依最終牌型對照派彩表；J 以上一對才有派彩。",
+    "最大投注時皇家同花順每單位付 800（4000／5），否則較低。"
+   ],
+   "officialRule": "派彩表依機台；本站使用公開常見的 9/6 與 8/5 派彩表",
+   "settlementUnit": "每手投入 1 單位（無追加投入）；2,598,960 種起手牌 × 32 種保留",
+   "denominator": "起手牌 C(52,5) = 2,598,960；每種保留的補牌組合 C(47, 5−k)",
+   "method": "C 語言精確求解（python/vp_solver.c，約 4 秒）：第一步計算 2,598,960 種最終牌型的派彩並累加到每個子集合；第二步對每手起手牌的 32 種保留以包含排除原理求期望值並取最大。結果與 DataGenetics 公布的 99.543904% 一致。",
+   "methodKind": "精確求解",
+   "formulas": [
+    {
+     "title": "通用定義",
+     "tex": "EV = Σ P(結果) × 淨損益；HE = −EV ÷ 初始下注；RTP = 1 − HE（以初始投入為分母）"
+    },
+    {
+     "title": "每種保留的期望派彩",
+     "tex": "E[派彩 | 保留 H] = Σ_{S⊆D} (−1)^{|S|} · T(H∪S) ÷ C(47, 5−|H|)",
+     "note": "T(X) 為「包含 X 的所有五張牌」的派彩總和；D 為棄掉的牌。包含排除原理排除了補到棄牌的情況。"
+    },
+    {
+     "title": "最佳策略返還率",
+     "tex": "RTP = (1 / 2,598,960) · Σ_起手牌 max_H E[派彩 | 保留 H]"
+    },
+    {
+     "title": "發牌即皇家同花順",
+     "tex": "P = 4 / 2,598,960 ≈ 1 / 649,740"
+    }
+   ],
+   "inputs": [
+    {
+     "outcome": "無牌型（付 0）",
+     "netPerInitialUnit": "-1",
+     "probabilityExact": "82303461659/151009322100"
+    },
+    {
+     "outcome": "J 以上一對（付 1）",
+     "netPerInitialUnit": "0",
+     "probabilityExact": "8506056961/39550060550"
+    },
+    {
+     "outcome": "兩對（付 2）",
+     "netPerInitialUnit": "1",
+     "probabilityExact": "6508421733/50336440700"
+    },
+    {
+     "outcome": "三條（付 3）",
+     "netPerInitialUnit": "2",
+     "probabilityExact": "15298733/205454860"
+    },
+    {
+     "outcome": "順子（付 4）",
+     "netPerInitialUnit": "3",
+     "probabilityExact": "23183471/2063481420"
+    },
+    {
+     "outcome": "同花（付 5）",
+     "netPerInitialUnit": "4",
+     "probabilityExact": "18108612989/1661102543100"
+    },
+    {
+     "outcome": "葫蘆（付 8）",
+     "netPerInitialUnit": "7",
+     "probabilityExact": "6375132693/553700847700"
+    },
+    {
+     "outcome": "四條（付 25）",
+     "netPerInitialUnit": "24",
+     "probabilityExact": "30426359/12876763900"
+    },
+    {
+     "outcome": "同花順（付 50）",
+     "netPerInitialUnit": "49",
+     "probabilityExact": "1354859/12584110175"
+    },
+    {
+     "outcome": "皇家同花順（付 800）",
+     "netPerInitialUnit": "799",
+     "probabilityExact": "5907439/237300363300"
+    }
+   ],
+   "results": {
+    "evExact": "-44875785673/1661102543100",
+    "houseEdgeExact": "44875785673/1661102543100",
+    "ev": -0.027015662494412562,
+    "houseEdge": 0.027015662494412562,
+    "rtp": 0.9729843375055874,
+    "pWin": 0.2399069666977262,
+    "pLoss": 0.5450223901044848,
+    "pPush": 0.21507064319778899,
+    "sd": 4.395822881283448
+   },
+   "crossCheck": {
+    "method": "C 求解器（單一實作）",
+    "status": "僅第三方對照",
+    "detail": "尚無第二套獨立實作；返還率與第三方公布值對照一致，見下方「第三方公布值對照」。"
+   },
+   "publishedComparisons": [],
+   "sources": [
+    {
+     "id": "datagenetics-vp",
+     "title": "Video Poker Strategy",
+     "publisher": "DataGenetics",
+     "url": "https://datagenetics.com/blog/july32019/index.html",
+     "type": "第三方研究",
+     "accessed": "2026-12-09",
+     "support": {
+      "checked": "2026-12-09",
+      "verdict": "支持",
+      "locator": "9/6 Jacks or Better 返還率",
+      "claim": "99.543904%，與本站求解器 0.995439044 一致",
+      "method": "以網頁讀取工具取得原文後逐項比對"
+     }
+    }
+   ],
+   "programs": [
+    "python/vp_solver.c"
+   ],
+   "tests": {
+    "runAt": "2026-12-09T16:32:56.044Z",
+    "passed": 8,
+    "total": 8,
+    "results": [
+     {
+      "name": "TypeScript 型別檢查",
+      "command": "npx tsc --noEmit",
+      "passed": true,
+      "detail": "0 個型別錯誤",
+      "durationMs": 7644
+     },
+     {
+      "name": "TypeScript 數學引擎單元測試（Vitest）",
+      "command": "npx vitest run",
+      "passed": true,
+      "detail": "45/45 項通過",
+      "durationMs": 3709
+     },
+     {
+      "name": "Python 數學測試（pytest）",
+      "command": "python3 -m pytest -q python/",
+      "passed": true,
+      "detail": "11 項通過",
+      "durationMs": 7704
+     },
+     {
+      "name": "Python Fraction 交叉核算（31 項）重新計算並比對",
+      "command": "python3 python/oi_math.py",
+      "passed": true,
+      "detail": "31 項，與網站使用的 python-crosscheck.json 完全相同",
+      "durationMs": 774
+     },
+     {
+      "name": "21 點無限副牌模型（Python）重新計算並比對",
+      "command": "python3 python/blackjack_inf.py",
+      "passed": true,
+      "detail": "S17 莊家優勢 0.570388%、H17 0.789211%，與已發布資料相同",
+      "durationMs": 2956
+     },
+     {
+      "name": "三張撲克 Ante/Play C 求解器重新編譯、執行並比對",
+      "command": "cc -O2 python/tcp_solver.c && ./tcp_solver",
+      "passed": true,
+      "detail": "表 A 期望值分子 -13733780 ÷ 407170400，與已發布資料相同",
+      "durationMs": 2068
+     },
+     {
+      "name": "三張撲克 Ante/Play Python（numpy）獨立重算並比對 C 結果",
+      "command": "python3 python/tcp_check.py",
+      "passed": true,
+      "detail": "C 與 Python 結果完全一致",
+      "durationMs": 1059
+     },
+     {
+      "name": "電子撲克 C 求解器重新編譯、執行並比對",
+      "command": "cc -O2 python/vp_solver.c && ./vp_solver",
+      "passed": true,
+      "detail": "9/6 返還率 0.995439044、8/5 0.972984338，與已發布資料相同",
+      "durationMs": 7047
+     }
+    ]
+   },
+   "grade": "A",
+   "status": "條件式成立",
+   "audited": "2026-12-10",
+   "limitations": [
+    "派彩表為常見版本，未取得特定機台或司法管轄區的官方派彩文件。",
+    "未計算玩家策略錯誤造成的損失。",
+    "其他變體（Deuces Wild、Bonus Poker）尚未求解。",
+    "同 9/6 版本的限制。"
+   ],
+   "corrections": [
+    {
+     "date": "2026-12-09",
+     "text": "V3.0：由第三方 C 級數字升級為本站獨立精確求解（A 級）。"
+    },
+    {
+     "date": "2026-12-10",
+     "text": "V3.1｜電子撲克 Jacks or Better：只有返還率（浮點數），淨贏／淨輸／打平與標準差未計算 → 返還率改以精確分數保存，並補齊最終牌型分布、淨贏／淨輸／打平與標準差（求解器改用 128 位元整數累加，並以精確比較選擇最佳保留。）"
+    },
+    {
+     "date": "2026-12-09",
+     "text": "V3.0｜電子撲克 Jacks or Better：9/6 返還率 99.54%（第三方 C 級，本站未計算） → 本站 C 語言求解器：9/6 = 99.5439044%、8/5 = 97.2984338%（A 級）（完成 2,598,960 手 × 32 種保留的精確求解，與 DataGenetics 公布值一致。）"
+    }
+   ]
+  },
+  {
+   "researchId": "fish-prawn-crab",
+   "siteVersion": "V3.1",
+   "buildTime": "2026-12-09T16:32:56.388Z",
+   "sourceCommit": "bef917acda93c74865ddad21a238eed8f2210f39",
+   "game": "魚蝦蟹",
+   "bet": "單一圖案（1/2/3 倍）",
+   "ruleVersion": "3 顆骰・6 種圖案",
+   "rules": [
+    "押一個圖案；三顆骰子中出現 1、2、3 個時分別付 1:1、2:1、3:1，沒有出現則輸。",
+    "216 種結果中：沒出現 125 種、出現 1 個 75 種、2 個 15 種、3 個 1 種。"
+   ],
+   "officialRule": "民間遊戲，無統一官方規則",
+   "settlementUnit": "每局初始下注 1 單位",
+   "denominator": "216 種三骰結果",
+   "method": "與骰寶單骰共用列舉模組；Python 以 itertools.product 獨立重算，分數相同。",
+   "methodKind": "精確枚舉",
+   "formulas": [
+    {
+     "title": "通用定義",
+     "tex": "EV = Σ P(結果) × 淨損益；HE = −EV ÷ 初始下注；RTP = 1 − HE（以初始投入為分母）"
+    },
+    {
+     "title": "期望值",
+     "tex": "EV = (75·1 + 15·2 + 1·3 − 125)/216 = −17/216"
+    }
+   ],
+   "inputs": [
+    {
+     "outcome": "淨派彩 3",
+     "netPerInitialUnit": "3",
+     "probabilityExact": "1/216"
+    },
+    {
+     "outcome": "淨派彩 2",
+     "netPerInitialUnit": "2",
+     "probabilityExact": "5/72"
+    },
+    {
+     "outcome": "淨派彩 1",
+     "netPerInitialUnit": "1",
+     "probabilityExact": "25/72"
+    },
+    {
+     "outcome": "未中",
+     "netPerInitialUnit": "-1",
+     "probabilityExact": "125/216"
+    }
+   ],
+   "results": {
+    "evExact": "-17/216",
+    "houseEdgeExact": "17/216",
+    "ev": -0.07870370370370369,
+    "houseEdge": 0.07870370370370369,
+    "rtp": 0.9212962962962963,
+    "pWin": 0.42129629629629634,
+    "pLoss": 0.5787037037037037,
+    "pPush": 0,
+    "sd": 1.1131828679034232
+   },
+   "crossCheck": {
+    "method": "TypeScript × Python（Fraction）",
+    "status": "一致",
+    "detail": "兩套實作的莊家優勢分數逐位相同：17/216"
+   },
+   "publishedComparisons": [],
+   "sources": [],
+   "programs": [
+    "src/engine/games.ts",
+    "python/oi_math.py"
+   ],
+   "tests": {
+    "runAt": "2026-12-09T16:32:56.044Z",
+    "passed": 8,
+    "total": 8,
+    "results": [
+     {
+      "name": "TypeScript 型別檢查",
+      "command": "npx tsc --noEmit",
+      "passed": true,
+      "detail": "0 個型別錯誤",
+      "durationMs": 7644
+     },
+     {
+      "name": "TypeScript 數學引擎單元測試（Vitest）",
+      "command": "npx vitest run",
+      "passed": true,
+      "detail": "45/45 項通過",
+      "durationMs": 3709
+     },
+     {
+      "name": "Python 數學測試（pytest）",
+      "command": "python3 -m pytest -q python/",
+      "passed": true,
+      "detail": "11 項通過",
+      "durationMs": 7704
+     },
+     {
+      "name": "Python Fraction 交叉核算（31 項）重新計算並比對",
+      "command": "python3 python/oi_math.py",
+      "passed": true,
+      "detail": "31 項，與網站使用的 python-crosscheck.json 完全相同",
+      "durationMs": 774
+     },
+     {
+      "name": "21 點無限副牌模型（Python）重新計算並比對",
+      "command": "python3 python/blackjack_inf.py",
+      "passed": true,
+      "detail": "S17 莊家優勢 0.570388%、H17 0.789211%，與已發布資料相同",
+      "durationMs": 2956
+     },
+     {
+      "name": "三張撲克 Ante/Play C 求解器重新編譯、執行並比對",
+      "command": "cc -O2 python/tcp_solver.c && ./tcp_solver",
+      "passed": true,
+      "detail": "表 A 期望值分子 -13733780 ÷ 407170400，與已發布資料相同",
+      "durationMs": 2068
+     },
+     {
+      "name": "三張撲克 Ante/Play Python（numpy）獨立重算並比對 C 結果",
+      "command": "python3 python/tcp_check.py",
+      "passed": true,
+      "detail": "C 與 Python 結果完全一致",
+      "durationMs": 1059
+     },
+     {
+      "name": "電子撲克 C 求解器重新編譯、執行並比對",
+      "command": "cc -O2 python/vp_solver.c && ./vp_solver",
+      "passed": true,
+      "detail": "9/6 返還率 0.995439044、8/5 0.972984338，與已發布資料相同",
+      "durationMs": 7047
+     }
+    ]
+   },
+   "grade": "A",
+   "status": "條件式成立",
+   "audited": "2026-12-09",
+   "limitations": [
+    "未納入地方性派彩變體。",
+    "民間遊戲沒有統一官方規則。"
+   ],
+   "corrections": []
+  }
+ ]
+}

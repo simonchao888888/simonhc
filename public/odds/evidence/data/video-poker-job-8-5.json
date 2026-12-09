@@ -1,0 +1,213 @@
+{
+ "researchId": "video-poker-job-8-5",
+ "siteVersion": "V3.1",
+ "buildTime": "2026-12-09T16:32:56.388Z",
+ "sourceCommit": "bef917acda93c74865ddad21a238eed8f2210f39",
+ "game": "電子撲克",
+ "bet": "Jacks or Better 8/5（最佳策略、最大投注）",
+ "ruleVersion": "8/5 派彩表・皇家同花順 800",
+ "rules": [
+  "發 5 張牌（單副 52 張），可保留任意張數後補牌一次，共 32 種保留方式。",
+  "依最終牌型對照派彩表；J 以上一對才有派彩。",
+  "最大投注時皇家同花順每單位付 800（4000／5），否則較低。"
+ ],
+ "officialRule": "派彩表依機台；本站使用公開常見的 9/6 與 8/5 派彩表",
+ "settlementUnit": "每手投入 1 單位（無追加投入）；2,598,960 種起手牌 × 32 種保留",
+ "denominator": "起手牌 C(52,5) = 2,598,960；每種保留的補牌組合 C(47, 5−k)",
+ "method": "C 語言精確求解（python/vp_solver.c，約 4 秒）：第一步計算 2,598,960 種最終牌型的派彩並累加到每個子集合；第二步對每手起手牌的 32 種保留以包含排除原理求期望值並取最大。結果與 DataGenetics 公布的 99.543904% 一致。",
+ "methodKind": "精確求解",
+ "formulas": [
+  {
+   "title": "通用定義",
+   "tex": "EV = Σ P(結果) × 淨損益；HE = −EV ÷ 初始下注；RTP = 1 − HE（以初始投入為分母）"
+  },
+  {
+   "title": "每種保留的期望派彩",
+   "tex": "E[派彩 | 保留 H] = Σ_{S⊆D} (−1)^{|S|} · T(H∪S) ÷ C(47, 5−|H|)",
+   "note": "T(X) 為「包含 X 的所有五張牌」的派彩總和；D 為棄掉的牌。包含排除原理排除了補到棄牌的情況。"
+  },
+  {
+   "title": "最佳策略返還率",
+   "tex": "RTP = (1 / 2,598,960) · Σ_起手牌 max_H E[派彩 | 保留 H]"
+  },
+  {
+   "title": "發牌即皇家同花順",
+   "tex": "P = 4 / 2,598,960 ≈ 1 / 649,740"
+  }
+ ],
+ "inputs": [
+  {
+   "outcome": "無牌型（付 0）",
+   "netPerInitialUnit": "-1",
+   "probabilityExact": "82303461659/151009322100"
+  },
+  {
+   "outcome": "J 以上一對（付 1）",
+   "netPerInitialUnit": "0",
+   "probabilityExact": "8506056961/39550060550"
+  },
+  {
+   "outcome": "兩對（付 2）",
+   "netPerInitialUnit": "1",
+   "probabilityExact": "6508421733/50336440700"
+  },
+  {
+   "outcome": "三條（付 3）",
+   "netPerInitialUnit": "2",
+   "probabilityExact": "15298733/205454860"
+  },
+  {
+   "outcome": "順子（付 4）",
+   "netPerInitialUnit": "3",
+   "probabilityExact": "23183471/2063481420"
+  },
+  {
+   "outcome": "同花（付 5）",
+   "netPerInitialUnit": "4",
+   "probabilityExact": "18108612989/1661102543100"
+  },
+  {
+   "outcome": "葫蘆（付 8）",
+   "netPerInitialUnit": "7",
+   "probabilityExact": "6375132693/553700847700"
+  },
+  {
+   "outcome": "四條（付 25）",
+   "netPerInitialUnit": "24",
+   "probabilityExact": "30426359/12876763900"
+  },
+  {
+   "outcome": "同花順（付 50）",
+   "netPerInitialUnit": "49",
+   "probabilityExact": "1354859/12584110175"
+  },
+  {
+   "outcome": "皇家同花順（付 800）",
+   "netPerInitialUnit": "799",
+   "probabilityExact": "5907439/237300363300"
+  }
+ ],
+ "results": {
+  "evExact": "-44875785673/1661102543100",
+  "houseEdgeExact": "44875785673/1661102543100",
+  "ev": -0.027015662494412562,
+  "houseEdge": 0.027015662494412562,
+  "rtp": 0.9729843375055874,
+  "pWin": 0.2399069666977262,
+  "pLoss": 0.5450223901044848,
+  "pPush": 0.21507064319778899,
+  "sd": 4.395822881283448
+ },
+ "crossCheck": {
+  "method": "C 求解器（單一實作）",
+  "status": "僅第三方對照",
+  "detail": "尚無第二套獨立實作；返還率與第三方公布值對照一致，見下方「第三方公布值對照」。"
+ },
+ "publishedComparisons": [],
+ "sources": [
+  {
+   "id": "datagenetics-vp",
+   "title": "Video Poker Strategy",
+   "publisher": "DataGenetics",
+   "url": "https://datagenetics.com/blog/july32019/index.html",
+   "type": "第三方研究",
+   "accessed": "2026-12-09",
+   "support": {
+    "checked": "2026-12-09",
+    "verdict": "支持",
+    "locator": "9/6 Jacks or Better 返還率",
+    "claim": "99.543904%，與本站求解器 0.995439044 一致",
+    "method": "以網頁讀取工具取得原文後逐項比對"
+   }
+  }
+ ],
+ "programs": [
+  "python/vp_solver.c"
+ ],
+ "tests": {
+  "runAt": "2026-12-09T16:32:56.044Z",
+  "passed": 8,
+  "total": 8,
+  "results": [
+   {
+    "name": "TypeScript 型別檢查",
+    "command": "npx tsc --noEmit",
+    "passed": true,
+    "detail": "0 個型別錯誤",
+    "durationMs": 7644
+   },
+   {
+    "name": "TypeScript 數學引擎單元測試（Vitest）",
+    "command": "npx vitest run",
+    "passed": true,
+    "detail": "45/45 項通過",
+    "durationMs": 3709
+   },
+   {
+    "name": "Python 數學測試（pytest）",
+    "command": "python3 -m pytest -q python/",
+    "passed": true,
+    "detail": "11 項通過",
+    "durationMs": 7704
+   },
+   {
+    "name": "Python Fraction 交叉核算（31 項）重新計算並比對",
+    "command": "python3 python/oi_math.py",
+    "passed": true,
+    "detail": "31 項，與網站使用的 python-crosscheck.json 完全相同",
+    "durationMs": 774
+   },
+   {
+    "name": "21 點無限副牌模型（Python）重新計算並比對",
+    "command": "python3 python/blackjack_inf.py",
+    "passed": true,
+    "detail": "S17 莊家優勢 0.570388%、H17 0.789211%，與已發布資料相同",
+    "durationMs": 2956
+   },
+   {
+    "name": "三張撲克 Ante/Play C 求解器重新編譯、執行並比對",
+    "command": "cc -O2 python/tcp_solver.c && ./tcp_solver",
+    "passed": true,
+    "detail": "表 A 期望值分子 -13733780 ÷ 407170400，與已發布資料相同",
+    "durationMs": 2068
+   },
+   {
+    "name": "三張撲克 Ante/Play Python（numpy）獨立重算並比對 C 結果",
+    "command": "python3 python/tcp_check.py",
+    "passed": true,
+    "detail": "C 與 Python 結果完全一致",
+    "durationMs": 1059
+   },
+   {
+    "name": "電子撲克 C 求解器重新編譯、執行並比對",
+    "command": "cc -O2 python/vp_solver.c && ./vp_solver",
+    "passed": true,
+    "detail": "9/6 返還率 0.995439044、8/5 0.972984338，與已發布資料相同",
+    "durationMs": 7047
+   }
+  ]
+ },
+ "grade": "A",
+ "status": "條件式成立",
+ "audited": "2026-12-10",
+ "limitations": [
+  "派彩表為常見版本，未取得特定機台或司法管轄區的官方派彩文件。",
+  "未計算玩家策略錯誤造成的損失。",
+  "其他變體（Deuces Wild、Bonus Poker）尚未求解。",
+  "同 9/6 版本的限制。"
+ ],
+ "corrections": [
+  {
+   "date": "2026-12-09",
+   "text": "V3.0：由第三方 C 級數字升級為本站獨立精確求解（A 級）。"
+  },
+  {
+   "date": "2026-12-10",
+   "text": "V3.1｜電子撲克 Jacks or Better：只有返還率（浮點數），淨贏／淨輸／打平與標準差未計算 → 返還率改以精確分數保存，並補齊最終牌型分布、淨贏／淨輸／打平與標準差（求解器改用 128 位元整數累加，並以精確比較選擇最佳保留。）"
+  },
+  {
+   "date": "2026-12-09",
+   "text": "V3.0｜電子撲克 Jacks or Better：9/6 返還率 99.54%（第三方 C 級，本站未計算） → 本站 C 語言求解器：9/6 = 99.5439044%、8/5 = 97.2984338%（A 級）（完成 2,598,960 手 × 32 種保留的精確求解，與 DataGenetics 公布值一致。）"
+  }
+ ]
+}
