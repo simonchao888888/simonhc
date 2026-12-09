@@ -4,7 +4,7 @@ from .common import dump
 PUBLIC_FIELDS = ['event_id','event_type','event_date','date_precision','year','city_code','city_name','district_code','district_name',
  'public_location_label','location_precision','building_use','space_type','residential_relevance','cause','deaths','verification_level',
  'source_type','source_label','public_summary','caveat','legal_status','publication_status','sources','related_ids','tags',
- 'created_at','updated_at','last_verified_at','view','evidence','merged_from']
+ 'created_at','updated_at','last_verified_at','view','evidence','merged_from','registry','community']
 EV_DIMS = ('fact','independence','date','location','residential','cause','judicial')   # index.json 的 ev 欄：七個維度各一碼 c/p/u/n
 INDEX_COLUMNS = ['id','year','date','slug','district_code','label','type','level','relevance','deaths','source_type','cause','related','summary','caveat','date_precision','location_precision','city','district','building','space','n_sources','view','ev']
 def publish(out, events, stats, areas, sources, cov, generated_at):
@@ -32,6 +32,6 @@ def publish(out, events, stats, areas, sources, cov, generated_at):
         versions[name] = hashlib.sha256(txt.encode()).hexdigest()[:10]
         (out / name).parent.mkdir(parents=True, exist_ok=True); (out / name).write_text(txt, encoding='utf-8')
     manifest = dict(version=hashlib.sha256(''.join(sorted(versions.values())).encode()).hexdigest()[:12], generated_at=generated_at,
-                    data_as_of='2026-12-04', files=versions, totals=stats['totals'])
+                    data_as_of=max(e['last_verified_at'] for e in events), files=versions, totals=stats['totals'])
     dump(out / 'manifest.json', manifest)
     return manifest

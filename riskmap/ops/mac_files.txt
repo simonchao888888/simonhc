@@ -12,6 +12,7 @@ riskmap/pipeline/location_normalizer.py
 riskmap/pipeline/news_ingestion.py
 riskmap/pipeline/privacy_filter.py
 riskmap/pipeline/public_data_publisher.py
+riskmap/pipeline/registry_import.py
 riskmap/pipeline/review_queue.py
 riskmap/pipeline/run.py
 riskmap/pipeline/source_connector.py

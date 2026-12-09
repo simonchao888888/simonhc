@@ -1,6 +1,6 @@
 """事件類型、建物用途、空間類型、住宅關聯性分類。只依原始資料文字判斷，判斷不了就標 unknown，不推測。"""
 import re
-TYPE_LABEL = {'fire':'致死火災','co':'一氧化碳中毒','gas':'瓦斯氣爆','homicide':'刑事命案','other':'其他非自然死亡'}
+TYPE_LABEL = {'fire':'致死火災','co':'一氧化碳中毒','gas':'瓦斯氣爆','homicide':'刑事命案','other':'其他非自然死亡','disclosed':'交易揭露的非自然死亡'}
 def official_type(cause):
     if '一氧化碳' in cause: return 'co'
     if '氣爆' in cause: return 'gas'

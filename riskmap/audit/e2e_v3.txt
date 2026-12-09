@@ -1,12 +1,13 @@
-PASS  資料：index 筆數 = aggregates.totals.events  — 1156 / 1156
+PASS  資料：index 筆數 = aggregates.totals.events  — 1462 / 1462
 PASS  資料：22 縣市、368 鄉鎮市區  — 22/368
 PASS  資料：沒有 D 級或未審核事件
 PASS  資料：C 級只到縣市（無路段、無鄉鎮）
-PASS  隱私：公開文字無門牌／樓層／巷弄號
-PASS  資料：縣市分檔筆數合計 = 總數  — 1156
-PASS  隱私：分檔沒有禁止欄位（姓名、門牌、樓層、座標、電話）  — 0 檔
+PASS  隱私：實價登錄以外的公開文字無門牌／樓層／巷弄號
+PASS  實價登錄：只有 registry 來源使用門牌精度，且不列入事件年份  — 306 筆
+PASS  資料：縣市分檔筆數合計 = 總數  — 1462
+PASS  隱私：分檔沒有禁止欄位（姓名、座標、電話；門牌樓層只在實價登錄紀錄內），自殺方式用語已遮蔽  — 0 檔
 PASS  事件庫：預設顯示全部
-PASS  事件庫：縣市 taipei  — 畫面 94／資料 94
+PASS  事件庫：縣市 taipei  — 畫面 107／資料 107
 PASS  網址同步：city=taipei
 PASS  事件庫：縣市 kinmen  — 畫面 5／資料 5
 PASS  網址同步：city=kinmen
@@ -14,25 +15,25 @@ PASS  事件庫：縣市 penghu  — 畫面 4／資料 4
 PASS  網址同步：city=penghu
 PASS  事件庫：縣市 lienchiang  — 畫面 0／資料 0
 PASS  網址同步：city=lienchiang
-PASS  事件庫：縣市 hsinchu-city  — 畫面 23／資料 23
+PASS  事件庫：縣市 hsinchu-city  — 畫面 28／資料 28
 PASS  網址同步：city=hsinchu-city
 PASS  事件庫：台北市鄉鎮市區選單 12 區  — 12
 PASS  事件庫：鄉鎮市區篩選  — 10
-PASS  事件庫：路名搜尋「基隆路」  — 畫面 2／資料 2
+PASS  事件庫：路名搜尋「基隆路」  — 畫面 3／資料 3
 PASS  事件庫：類型＋等級組合  — 11
 PASS  事件庫：年份區間 2020–2022
 PASS  事件庫：無結果時顯示「不代表從未發生」
 PASS  事件庫：每頁 30 筆
 PASS  事件庫：無 JS 錯誤
 PASS  分享網址還原篩選
-PASS  資料視圖 residential  — 66
-PASS  資料視圖 unknown_use  — 1046
-PASS  資料視圖 non_residential  — 44
+PASS  資料視圖 residential  — 345
+PASS  資料視圖 unknown_use  — 1064
+PASS  資料視圖 non_residential  — 53
 PASS  「全部」預設把已確認住宅相關排最前面  — nfan-22431
 PASS  三個視圖加總 = 全部
 PASS  每筆事件都有預先產生的證據卡頁面  — 缺 0
 PASS  證據卡的來源數與資料一致（不靠 JavaScript）  — 不符 0
-PASS  證據卡無門牌／樓層；單一來源事件一律 noindex  — 可索引 18 頁
+PASS  證據卡：非實價登錄無門牌／樓層；實價登錄卡有登錄表與求助資訊且 noindex；單一來源一律 noindex  — 可索引 18 頁
 PASS  證據卡頁：7 個證據維度、無水平捲動、無 JS 錯誤
 PASS  地圖：WebGL canvas 出現
 PASS  地圖：列表總數
@@ -45,22 +46,26 @@ PASS  地圖：網址 city 參數還原
 PASS  縣市頁：22 頁 KPI 皆與資料一致
 PASS  統計：368 鄉鎮市區表
 PASS  統計：圖表全部繪製  — 14 張 SVG
-PASS  統計：CSV 下載（聚合資料＋篩選條件與版本）  — riskmap-county-ad2c8ce1ff80.csv
+PASS  統計：CSV 下載（聚合資料＋篩選條件與版本）  — riskmap-county-f9912d1b5eee.csv
 PASS  統計：四大研究分類、20 張圖表卡  — 20
 PASS  統計：瀏覽器重算結果 = pipeline 統計（交叉驗證）
-PASS  統計：交叉篩選 縣市  — 23
-PASS  統計：交叉篩選 縣市×資料視圖  — 12
+PASS  統計：交叉篩選 縣市  — 28
+PASS  統計：交叉篩選 縣市×資料視圖  — 17
 PASS  統計：全站區塊標示不隨篩選變動
 PASS  統計：篩選無結果時顯示「不代表沒有發生」
 PASS  統計：清除篩選還原
 PASS  統計：無 JS 錯誤
 PASS  統計：篩選網址可還原  — 87
-PASS  首頁：事實列數字與資料一致  — 1,156 | 66 | 296/368 | 2026-12-04
+PASS  事件庫：資料來源＝實價登錄備註  — 306
+PASS  證據卡：實價登錄紀錄表列數 = 交易筆數、來源數相同  — 2
+PASS  證據卡：交易日期標示、未列事件日期
+PASS  證據卡：新聞有寫社區名稱時顯示並附依據
+PASS  首頁：事實列數字與資料一致  — 1,462 | 345 | 301/368 | 2026-12-09
 PASS  首頁：22 縣市卡片
-PASS  首頁：分類入口數字與資料一致  — 66|1,046|44|0
+PASS  首頁：分類入口數字與資料一致  — 345|1,064|53|306|0
 PASS  首頁：無 JS 錯誤
-PASS  縣市頁：住宅相關與三類數字  — 12+7+4
-PASS  地圖：資料視圖篩選  — 66
+PASS  縣市頁：住宅相關與三類數字  — 17+7+4
+PASS  地圖：資料視圖篩選  — 345
 PASS  研究報告：致死火災合計與資料一致  — 1072/1532
 PASS  新頁面：研究報告中心 2 份報告  — 2
 PASS  新頁面：司法研究 9 個主題  — 9
@@ -72,4 +77,4 @@ PASS  響應式：5 種寬度 × 15 頁無水平捲動
 PASS  V1 舊 #f- 連結轉到新事件頁  — http://localhost:8766/risk-map/events/?id=nfa-D18D08H1
 PASS  深色模式切換
 
-73/73 passed
+78/78 passed

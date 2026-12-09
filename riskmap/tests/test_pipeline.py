@@ -35,6 +35,25 @@ class Governance(unittest.TestCase):
     def test_privacy(self):
         e = dict(event_id='x', public_location_label='某市某路12號3樓', public_summary='', caveat='', verification_level='A', location_precision='road', publication_status='published')
         self.assertTrue(PF.check_event(e))
+    def test_privacy_registry_only(self):
+        base = dict(event_id='x', public_location_label='某市某路12號3樓', public_summary='', caveat='', verification_level='A', location_precision='address', publication_status='published')
+        ok = dict(base, source_type='registry', sources=[dict(kind='official_registry')])
+        self.assertFalse(PF.check_event(ok), '政府登錄資料可以照原文顯示門牌')
+        self.assertTrue(PF.check_event(dict(base, source_type='registry', sources=[dict(kind='news')])), '來源不是政府登錄資料就不能用 registry')
+        self.assertTrue(PF.check_event(dict(base, source_type='news', sources=[dict(kind='news')])), '新聞事件不得出現門牌')
+        self.assertTrue(PF.check_event(dict(base, public_location_label='某市某路', community=dict(name='某社區5號'), source_type='news', sources=[])), '社區名稱欄不得夾帶門牌')
+    def test_registry_import(self):
+        from pipeline import registry_import as RI
+        self.assertEqual(RI.half('臺北市１２號Ａ棟，三樓'), '台北市12號A棟，三樓')
+        self.assertNotIn('燒炭', RI.public_note('曾發生燒炭自殺')); self.assertIn('意外墜樓', RI.public_note('凶宅：意外墜樓'))
+        towns = {('桃園市', '蘆竹區'): dict(name='蘆竹區', code='x')}
+        self.assertEqual(RI.district('桃園市', '蘆竹鄉', towns)['name'], '蘆竹區')
+        rows = [dict(serial='S1', kind='sale', season='110S1', city='桃園市', dist='蘆竹鄉', target='房地', addr='六福路２１０號', trade_date='2021-01-05', floor='六層', floors='六層', btype='公寓(5樓含以下無電梯)', use='住家用', built=None, area_m2=None, price=100, note='凶宅', label='D'),
+                dict(serial='S2', kind='sale', season='112S1', city='桃園市', dist='蘆竹鄉', target='房地', addr='六福路210號', trade_date='2023-01-05', floor='六層', floors='六層', btype='公寓(5樓含以下無電梯)', use='住家用', built=None, area_m2=None, price=90, note='疑似凶宅', label='S')]
+        ev = RI.to_events(dict(rows=rows), towns)
+        self.assertEqual(len(ev), 1, '同一門牌合併'); e = ev[0]
+        self.assertEqual((e['public_location_label'], e['year'], e['date_precision'], e['event_date'], e['residential_relevance'], e['tags']), ('桃園市蘆竹區六福路210號', None, 'transaction_date', '2023-01-05', 'confirmed', []))
+        self.assertEqual(len(e['registry']), 2); self.assertFalse(PF.check_event(e))
     def test_same_outlet_not_independent(self):
         s = [dict(publisher='聯合新聞網', kind='news'), dict(publisher='聯合報', kind='news')]; self.assertEqual(SV.independent_count(s), 1)
         s.append(dict(publisher='中央社（經中時轉載）', kind='news')); self.assertEqual(SV.independent_count(s), 2)
@@ -48,6 +67,18 @@ class PublishedData(unittest.TestCase):
         self.assertEqual(sum(c['total'] for c in agg['by_city']), len(idx))
         self.assertEqual(len({r[0] for r in idx}), len(idx), '事件編號重複')
         self.assertEqual(len(self.report['merged_pairs']), agg['totals']['merged'])
+    def test_address_only_from_registry(self):
+        import re
+        pat = re.compile(r'\d+\s*號|\d+\s*樓(?!梯)')
+        for p in (PUB / 'events').glob('*.json'):
+            for e in json.loads(p.read_text()):
+                if e['source_type'] == 'registry':
+                    self.assertEqual(e['location_precision'], 'address'); self.assertTrue(e['registry']); self.assertIsNone(e['year'])
+                    self.assertTrue(all(s['kind'] == 'official_registry' for s in e['sources']))
+                    for x in e['registry']: self.assertIsNone(re.search(r'(?<!意外)(?<!不慎)(燒炭|上吊|自縊|跳樓|墜樓|仰藥|喝農藥)', x['note']), x['note'])
+                else:
+                    self.assertNotEqual(e['location_precision'], 'address')
+                    self.assertIsNone(pat.search(e['public_location_label'] + e['public_summary']), e['event_id'])
     def test_no_forbidden_and_no_review(self):
         for p in (PUB / 'events').glob('*.json'):
             for e in json.loads(p.read_text()):
