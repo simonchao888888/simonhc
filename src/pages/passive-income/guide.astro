@@ -1,0 +1,23 @@
+---
+import PiShell from '../../components/PiShell.astro';
+import { BASE, entries, candidates, metricsById } from '../../lib/pi';
+const ranked = entries.filter((e) => metricsById[e.id]?.ranked).length;
+const ch = [
+  ['先分清楚七種現金流本質', '真正收益、租賃收入、營運利潤才是「收入」；融資是負債、提領是拿回本金、出售是一次性、制度給付另計。很多「月領」其實是在領自己的錢。', 'methodology/'],
+  ['用經濟淨收益率，而不是毛收益率', '毛收入扣掉固定與變動成本、稅、補充保費，再扣本金回收（設備耗損、折舊），剩下的才是經濟淨收益。設備型生意最常在這裡算錯。', 'tools/'],
+  ['看風險調整後的門檻', '本金風險越高，要求的收益率越高。本站以定存利率加上每級風險溢酬作為門檻，低於門檻的模式就算看起來賺錢，也只是承擔了沒被補償的風險。', 'methodology/'],
+  ['做三種情境與壓力測試', '悲觀、基準、樂觀三種情境一起看；再測試空租、降價、利率上升、設備故障。只看樂觀情境是最常見的失敗原因。', 'simulator/'],
+  ['評估可複製性', '同樣的錢再投一次能否得到同樣結果？流程能否交給別人？可複製性低的模式，規模化成本會快速上升。', 'compare/'],
+  ['借款與質押：先算維持率', '股票質押、房屋增貸可以活化資產，但借款不是收入。先算擔保維持率、利率上升後的利差，再決定要不要用。', 'activation/'],
+  ['從自己已有的資產開始', '先盤點房屋、股票、設備、技能等現有資產，用資產地圖找出能真正產生收入的方式，比從零開始更低風險。', 'asset-map/'],
+];
+---
+<PiShell title="免費指南：被動收入真實淨現金流 7 步驟" description="免費、免留 Email：用 7 個步驟判斷一個被動收入模式是否真的賺錢——現金流本質、經濟淨收益率、風險門檻、情境壓力測試、可複製性、借款與資產盤點。" active="" crumbs={[['免費指南']]}>
+  <header class="pagehead"><span class="eyebrow">Free guide</span><h1>被動收入真實淨現金流：7 步驟判斷法</h1><p class="lead">免費、不需留 Email。這是本站研究 {candidates.length} 種候選模式、完成 {entries.length} 份研究初稿時使用的同一套方法（其中 {ranked} 份達正式排名門檻）。</p>
+    <p><button type="button" class="btn ghost sm" onclick="window.print()">列印／另存 PDF</button></p></header>
+  <ol class="guide">
+    {ch.map(([t, d, href], i) => <li><h2><span class="n">{i + 1}</span>{t}</h2><p>{d}</p><a class="more" href={BASE + href}>延伸閱讀與工具</a></li>)}
+  </ol>
+  <div class="callout">本指南為一般教育資訊，不是投資、稅務或法律建議。稅務與法規以主管機關最新公告為準，重大決定請諮詢合格專業人員。</div>
+  <p style="margin-top:var(--s4)"><a class="btn gold" href={BASE + 'newsletter/'}>想每週收到新研究？看研究週報</a></p>
+</PiShell>

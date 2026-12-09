@@ -1,0 +1,685 @@
+{
+ "kinds": {
+  "inv": "真正收益",
+  "rent": "租賃收入",
+  "op": "營運利潤",
+  "fin": "融資（借款，不是收入）",
+  "wd": "本金提領／返還（不是獲利）",
+  "sell": "資產出售（一次性）"
+ },
+ "assets": [
+  {
+   "id": "house",
+   "name": "房屋",
+   "img": "r-whole-unit-rental",
+   "options": [
+    {
+     "name": "整層出租",
+     "kind": "rent",
+     "ref": "e:whole-unit-rental",
+     "cand": null,
+     "candEntry": null,
+     "candCat": null
+    },
+    {
+     "name": "套房分租",
+     "kind": "rent",
+     "ref": "e:suite-subletting",
+     "cand": null,
+     "candEntry": null,
+     "candCat": null
+    },
+    {
+     "name": "公益出租人（租稅優惠）",
+     "kind": "rent",
+     "ref": "e:public-interest-landlord",
+     "cand": null,
+     "candEntry": null,
+     "candCat": null
+    },
+    {
+     "name": "社宅包租代管",
+     "kind": "rent",
+     "ref": "e:social-housing-lease",
+     "cand": null,
+     "candEntry": null,
+     "candCat": null
+    },
+    {
+     "name": "合法旅宿（需登記）",
+     "kind": "op",
+     "ref": "e:short-term-rental",
+     "cand": null,
+     "candEntry": null,
+     "candCat": null
+    },
+    {
+     "name": "房屋增貸",
+     "kind": "fin",
+     "ref": "a:home-equity",
+     "cand": null,
+     "candEntry": null,
+     "candCat": null
+    },
+    {
+     "name": "理財型房貸",
+     "kind": "fin",
+     "ref": "a:heloc",
+     "cand": null,
+     "candEntry": null,
+     "candCat": null
+    },
+    {
+     "name": "以房養老",
+     "kind": "fin",
+     "ref": "a:reverse-mortgage",
+     "cand": null,
+     "candEntry": null,
+     "candCat": null
+    },
+    {
+     "name": "售後回租",
+     "kind": "fin",
+     "ref": "a:sale-leaseback",
+     "cand": null,
+     "candEntry": null,
+     "candCat": null
+    },
+    {
+     "name": "出售房屋",
+     "kind": "sell",
+     "ref": null,
+     "cand": null,
+     "candEntry": null,
+     "candCat": null
+    }
+   ]
+  },
+  {
+   "id": "shop",
+   "name": "店面",
+   "img": "r-shop-rental",
+   "options": [
+    {
+     "name": "店面出租",
+     "kind": "rent",
+     "ref": "e:shop-rental",
+     "cand": null,
+     "candEntry": null,
+     "candCat": null
+    },
+    {
+     "name": "廣告牆面出租",
+     "kind": "rent",
+     "ref": "c:廣告牆面出租",
+     "cand": "billboard-wall",
+     "candEntry": null,
+     "candCat": "land-space"
+    },
+    {
+     "name": "自營自助事業",
+     "kind": "op",
+     "ref": "e:self-laundry",
+     "cand": null,
+     "candEntry": null,
+     "candCat": null
+    },
+    {
+     "name": "房屋增貸",
+     "kind": "fin",
+     "ref": "a:home-equity",
+     "cand": null,
+     "candEntry": null,
+     "candCat": null
+    },
+    {
+     "name": "售後回租",
+     "kind": "fin",
+     "ref": "a:sale-leaseback",
+     "cand": null,
+     "candEntry": null,
+     "candCat": null
+    },
+    {
+     "name": "出售店面",
+     "kind": "sell",
+     "ref": null,
+     "cand": null,
+     "candEntry": null,
+     "candCat": null
+    }
+   ]
+  },
+  {
+   "id": "land",
+   "name": "土地",
+   "img": "r-land-lease",
+   "options": [
+    {
+     "name": "空地出租",
+     "kind": "rent",
+     "ref": "e:land-lease",
+     "cand": null,
+     "candEntry": null,
+     "candCat": null
+    },
+    {
+     "name": "停車位出租",
+     "kind": "rent",
+     "ref": "e:parking-space",
+     "cand": null,
+     "candEntry": null,
+     "candCat": null
+    },
+    {
+     "name": "光電場地出租",
+     "kind": "rent",
+     "ref": "c:光電場地出租（屋頂/土地租給業者）",
+     "cand": "solar-site-lease",
+     "candEntry": null,
+     "candCat": "land-space"
+    },
+    {
+     "name": "地上權設定",
+     "kind": "rent",
+     "ref": "c:地上權設定",
+     "cand": "surface-rights",
+     "candEntry": null,
+     "candCat": "land-space"
+    },
+    {
+     "name": "出售土地",
+     "kind": "sell",
+     "ref": null,
+     "cand": null,
+     "candEntry": null,
+     "candCat": null
+    }
+   ]
+  },
+  {
+   "id": "roof",
+   "name": "屋頂",
+   "img": "r-rooftop-solar",
+   "options": [
+    {
+     "name": "自建屋頂光電售電",
+     "kind": "op",
+     "ref": "e:rooftop-solar",
+     "cand": null,
+     "candEntry": null,
+     "candCat": null
+    },
+    {
+     "name": "屋頂租給光電業者",
+     "kind": "rent",
+     "ref": "c:光電場地出租（屋頂/土地租給業者）",
+     "cand": "solar-site-lease",
+     "candEntry": null,
+     "candCat": "land-space"
+    },
+    {
+     "name": "屋頂基地台",
+     "kind": "rent",
+     "ref": "e:telecom-tower",
+     "cand": null,
+     "candEntry": null,
+     "candCat": null
+    },
+    {
+     "name": "廣告看板",
+     "kind": "rent",
+     "ref": "c:廣告牆面出租",
+     "cand": "billboard-wall",
+     "candEntry": null,
+     "candCat": "land-space"
+    }
+   ]
+  },
+  {
+   "id": "stock",
+   "name": "股票",
+   "img": "c-equities",
+   "options": [
+    {
+     "name": "領取股利",
+     "kind": "inv",
+     "ref": "c:台股個股配息",
+     "cand": "taiwan-stock-dividends",
+     "candEntry": null,
+     "candCat": "equities"
+    },
+    {
+     "name": "股票出借（借券）",
+     "kind": "rent",
+     "ref": "e:stock-lending",
+     "cand": null,
+     "candEntry": null,
+     "candCat": null
+    },
+    {
+     "name": "備兌買權",
+     "kind": "inv",
+     "ref": "c:備兌買權（Covered call）",
+     "cand": "covered-call",
+     "candEntry": null,
+     "candCat": "special"
+    },
+    {
+     "name": "股票質押",
+     "kind": "fin",
+     "ref": "a:stock-pledge",
+     "cand": null,
+     "candEntry": null,
+     "candCat": null
+    },
+    {
+     "name": "定期賣股提領",
+     "kind": "wd",
+     "ref": "a:retirement-withdrawal",
+     "cand": null,
+     "candEntry": null,
+     "candCat": null
+    },
+    {
+     "name": "出售股票",
+     "kind": "sell",
+     "ref": null,
+     "cand": null,
+     "candEntry": null,
+     "candCat": null
+    }
+   ]
+  },
+  {
+   "id": "etf",
+   "name": "ETF",
+   "img": "r-high-dividend-etf",
+   "options": [
+    {
+     "name": "ETF 配息",
+     "kind": "inv",
+     "ref": "e:high-dividend-etf",
+     "cand": null,
+     "candEntry": null,
+     "candCat": null
+    },
+    {
+     "name": "ETF 出借",
+     "kind": "rent",
+     "ref": "c:ETF出借",
+     "cand": "etf-lending",
+     "candEntry": null,
+     "candCat": "lending"
+    },
+    {
+     "name": "ETF 質押",
+     "kind": "fin",
+     "ref": "a:etf-pledge",
+     "cand": null,
+     "candEntry": null,
+     "candCat": null
+    },
+    {
+     "name": "4% 提領",
+     "kind": "wd",
+     "ref": "e:withdraw-4pct",
+     "cand": null,
+     "candEntry": null,
+     "candCat": null
+    },
+    {
+     "name": "出售 ETF",
+     "kind": "sell",
+     "ref": null,
+     "cand": null,
+     "candEntry": null,
+     "candCat": null
+    }
+   ]
+  },
+  {
+   "id": "bond",
+   "name": "債券",
+   "img": "r-ig-bond-etf",
+   "options": [
+    {
+     "name": "領取票息",
+     "kind": "inv",
+     "ref": "e:ig-bond-etf",
+     "cand": null,
+     "candEntry": null,
+     "candCat": null
+    },
+    {
+     "name": "債券出借",
+     "kind": "rent",
+     "ref": "c:債券出借",
+     "cand": "bond-lending",
+     "candEntry": null,
+     "candCat": "lending"
+    },
+    {
+     "name": "債券質押",
+     "kind": "fin",
+     "ref": "a:bond-pledge",
+     "cand": null,
+     "candEntry": null,
+     "candCat": null
+    },
+    {
+     "name": "到期還本",
+     "kind": "wd",
+     "ref": null,
+     "cand": null,
+     "candEntry": null,
+     "candCat": null
+    },
+    {
+     "name": "出售債券",
+     "kind": "sell",
+     "ref": null,
+     "cand": null,
+     "candEntry": null,
+     "candCat": null
+    }
+   ]
+  },
+  {
+   "id": "fund",
+   "name": "基金",
+   "img": "c-fixed-income",
+   "options": [
+    {
+     "name": "基金配息",
+     "kind": "inv",
+     "ref": "c:月配息基金",
+     "cand": "monthly-distribution-fund",
+     "candEntry": null,
+     "candCat": "equities"
+    },
+    {
+     "name": "基金質押",
+     "kind": "fin",
+     "ref": "a:fund-pledge",
+     "cand": null,
+     "candEntry": null,
+     "candCat": null
+    },
+    {
+     "name": "定期贖回提領",
+     "kind": "wd",
+     "ref": "a:retirement-withdrawal",
+     "cand": null,
+     "candEntry": null,
+     "candCat": null
+    },
+    {
+     "name": "贖回基金",
+     "kind": "sell",
+     "ref": null,
+     "cand": null,
+     "candEntry": null,
+     "candCat": null
+    }
+   ]
+  },
+  {
+   "id": "car",
+   "name": "汽車",
+   "img": "c-vehicles",
+   "options": [
+    {
+     "name": "汽車出租（需特許）",
+     "kind": "rent",
+     "ref": "c:汽車出租",
+     "cand": "car-rental",
+     "candEntry": null,
+     "candCat": "vehicles"
+    },
+    {
+     "name": "設備（動產）抵押融資",
+     "kind": "fin",
+     "ref": "a:equipment-mortgage",
+     "cand": null,
+     "candEntry": null,
+     "candCat": null
+    },
+    {
+     "name": "出售汽車",
+     "kind": "sell",
+     "ref": null,
+     "cand": null,
+     "candEntry": null,
+     "candCat": null
+    }
+   ]
+  },
+  {
+   "id": "yacht",
+   "name": "遊艇",
+   "img": "r-yacht-charter",
+   "options": [
+    {
+     "name": "包船出租（需非自用遊艇登記）",
+     "kind": "rent",
+     "ref": "e:yacht-charter",
+     "cand": null,
+     "candEntry": null,
+     "candCat": null
+    },
+    {
+     "name": "出售遊艇",
+     "kind": "sell",
+     "ref": null,
+     "cand": null,
+     "candEntry": null,
+     "candCat": null
+    }
+   ]
+  },
+  {
+   "id": "machine",
+   "name": "機械設備",
+   "img": "r-excavator-rental",
+   "options": [
+    {
+     "name": "設備出租",
+     "kind": "rent",
+     "ref": "e:excavator-rental",
+     "cand": null,
+     "candEntry": null,
+     "candCat": null
+    },
+    {
+     "name": "設備抵押融資",
+     "kind": "fin",
+     "ref": "a:equipment-mortgage",
+     "cand": null,
+     "candEntry": null,
+     "candCat": null
+    },
+    {
+     "name": "售後回租",
+     "kind": "fin",
+     "ref": "a:sale-leaseback",
+     "cand": null,
+     "candEntry": null,
+     "candCat": null
+    },
+    {
+     "name": "出售設備",
+     "kind": "sell",
+     "ref": null,
+     "cand": null,
+     "candEntry": null,
+     "candCat": null
+    }
+   ]
+  },
+  {
+   "id": "instrument",
+   "name": "專業儀器",
+   "img": "r-camera-rental",
+   "options": [
+    {
+     "name": "器材出租",
+     "kind": "rent",
+     "ref": "e:camera-rental",
+     "cand": null,
+     "candEntry": null,
+     "candCat": null
+    },
+    {
+     "name": "交給租賃店託租",
+     "kind": "rent",
+     "ref": "c:器材託租（交給租賃店代租）",
+     "cand": "consignment-gear-rental",
+     "candEntry": null,
+     "candCat": "pro-gear"
+    },
+    {
+     "name": "測量儀器出租",
+     "kind": "rent",
+     "ref": "c:測量儀器出租",
+     "cand": "survey-instrument-rental",
+     "candEntry": null,
+     "candCat": "industrial"
+    },
+    {
+     "name": "出售器材",
+     "kind": "sell",
+     "ref": null,
+     "cand": null,
+     "candEntry": null,
+     "candCat": null
+    }
+   ]
+  },
+  {
+   "id": "skill",
+   "name": "知識技能",
+   "img": "r-online-course",
+   "options": [
+    {
+     "name": "線上課程",
+     "kind": "op",
+     "ref": "e:online-course",
+     "cand": null,
+     "candEntry": null,
+     "candCat": null
+    },
+    {
+     "name": "電子書與模板",
+     "kind": "op",
+     "ref": "e:digital-products",
+     "cand": null,
+     "candEntry": null,
+     "candCat": null
+    },
+    {
+     "name": "YouTube 頻道",
+     "kind": "op",
+     "ref": "e:youtube-channel",
+     "cand": null,
+     "candEntry": null,
+     "candCat": null
+    },
+    {
+     "name": "付費電子報",
+     "kind": "op",
+     "ref": "c:付費電子報",
+     "cand": "paid-newsletter",
+     "candEntry": null,
+     "candCat": "knowledge"
+    }
+   ]
+  },
+  {
+   "id": "software",
+   "name": "軟體",
+   "img": "c-software",
+   "options": [
+    {
+     "name": "SaaS 訂閱",
+     "kind": "op",
+     "ref": "c:SaaS 訂閱",
+     "cand": "saas",
+     "candEntry": null,
+     "candCat": "software"
+    },
+    {
+     "name": "API 收費",
+     "kind": "op",
+     "ref": "c:API 收費",
+     "cand": "paid-api",
+     "candEntry": null,
+     "candCat": "software"
+    },
+    {
+     "name": "白牌授權",
+     "kind": "rent",
+     "ref": "c:白牌軟體",
+     "cand": "white-label-software",
+     "candEntry": null,
+     "candCat": "software"
+    },
+    {
+     "name": "出售軟體",
+     "kind": "sell",
+     "ref": null,
+     "cand": null,
+     "candEntry": null,
+     "candCat": null
+    }
+   ]
+  },
+  {
+   "id": "ip",
+   "name": "智慧財產權",
+   "img": "c-ip",
+   "options": [
+    {
+     "name": "專利授權",
+     "kind": "rent",
+     "ref": "c:專利授權",
+     "cand": "patent-licensing",
+     "candEntry": null,
+     "candCat": "ip"
+    },
+    {
+     "name": "商標授權",
+     "kind": "rent",
+     "ref": "c:商標授權",
+     "cand": "trademark-licensing",
+     "candEntry": null,
+     "candCat": "ip"
+    },
+    {
+     "name": "音樂或書籍版稅",
+     "kind": "rent",
+     "ref": "c:書籍版稅",
+     "cand": "book-royalties",
+     "candEntry": null,
+     "candCat": "ip"
+    },
+    {
+     "name": "圖庫攝影",
+     "kind": "op",
+     "ref": "e:stock-photo",
+     "cand": null,
+     "candEntry": null,
+     "candCat": null
+    },
+    {
+     "name": "出售權利",
+     "kind": "sell",
+     "ref": null,
+     "cand": null,
+     "candEntry": null,
+     "candCat": null
+    }
+   ]
+  }
+ ]
+}

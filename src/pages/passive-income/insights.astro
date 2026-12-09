@@ -67,7 +67,7 @@ const localRows = [
         <h3>{t}</h3>
         <div class="pi-tw"><table class="t"><thead><tr><th>模式</th><th class="n">經濟淨收益率</th><th class="n">每百萬稅後現金流</th><th class="n">CSI</th><th class="n">流動性</th><th class="n">CQI</th></tr></thead><tbody>
           {list.map((e) => { const m = g(e.id); const sc = e.scenario; return (
-            <tr><td><a href={`${BASE}${e.id}/`}>{e.name}</a></td><td class="n">{fmtPct(m.yieldEcon)}</td><td class="n">{m.netAfter != null ? fmtMoney((m.netAfter / sc.capital) * 1e6) : '稅制待查證'}</td><td class="n">{m.csi.toFixed(0)}</td><td class="n">{levels.liquidity[e.liquidity]}</td><td class="n">{m.cqi.toFixed(0)}（{m.grade}）</td></tr>
+            <tr><td><a href={`${BASE}${e.id}/`}>{e.name}</a></td><td class="n">{fmtPct(m.yieldEcon)}</td><td class="n">{m.netAfter != null ? fmtMoney((m.netAfter / sc.capital) * 1e6) : '稅制待查證'}</td><td class="n">{m.csi != null ? m.csi.toFixed(0) : '不適用'}</td><td class="n">{levels.liquidity[e.liquidity]}</td><td class="n">{m.cqi.toFixed(0)}（{m.grade}）</td></tr>
           ); })}
         </tbody></table></div>
       </>

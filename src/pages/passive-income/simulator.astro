@@ -53,8 +53,8 @@ const data = slim();
         ['本金回收期', sc.principalRetained ? '本金仍在' : fmtYears(mt.payback), ''],
         ['損益平衡年收入', fmtMoney(mt.breakevenGross), '固定成本 ÷（1 − 變動成本率）'],
         ['壓力情境淨現金流', fmtMoney(mt.stressedNet), `收入減少 ${g('drop')}%`],
-        ['CSI 存續指數', mt.csi.toFixed(0), '0~100'],
-        ['TROI 每小時', fmtMoney(mt.troiMature), '成熟期'],
+        ['CSI 存續指數', mt.csi != null ? mt.csi.toFixed(0) : '不適用', mt.csi != null ? '0~100' : '基準淨現金流 ≤ 0'],
+        ['TROI 每小時', mt.troiMature != null ? fmtMoney(mt.troiMature) : '不適用', mt.troiMature != null ? '成熟期' : '管理時間為 0'],
       ].map(([k, v, s]) => `<div class="kpi"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${s}</div></div>`).join('');
       if (track) (window as any).piTrack?.('pi_sim');
     }

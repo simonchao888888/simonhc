@@ -10,12 +10,19 @@ from sources import SOURCES
 from entries_a import FIN
 from entries_b import RE
 from entries_c import BIZ, DIG
-import updates_20261208, updates_20261209
+import updates_20261208, updates_20261209, updates_20261209_v6
 from sources_v4 import SOURCES_V4
 from taxonomy import GROUPS, NATURES, RANKED_NATURES, STATUSES, TW, LIC, CATS20, SEEDS, SYNONYMS
 from activation import ACTIVATION
 from factcheck import FACTCHECK, SEARCH_LOG, NOT_COVERED
+from l1 import CAT as L1CAT, HOW as L1HOW
+from asset_map import KINDS as AM_KINDS, ASSETS as AM_ASSETS
+from market import M as MARKET, AUTO as MARKET_AUTO
+from cases_db import CASES, FIELDS as CASE_FIELDS, TYPES as CASE_TYPES
+from cases_v61 import SOURCES_V61
 SOURCES.update(SOURCES_V4)
+SOURCES.update(updates_20261209_v6.SOURCES_V6)
+SOURCES.update(SOURCES_V61)
 
 OUT = os.path.join(HERE, '..', '..', 'src', 'data', 'passive_income')
 VERIFIED = '2026-12-07'  # 初次查證日；更新者另有 updated 欄位
@@ -29,7 +36,7 @@ PENDING = {
 }
 
 def main():
-    entries = updates_20261209.apply(updates_20261208.apply(FIN + RE + BIZ + DIG))
+    entries = updates_20261209_v6.apply(updates_20261209.apply(updates_20261208.apply(FIN + RE + BIZ + DIG)))
     link = {lk: (cat, nm) for cat, rows in SEEDS.items() for (nm, en, nat, tw, lic, lk) in rows if lk}
     ids = set()
     errs = []
@@ -61,8 +68,8 @@ def main():
     if errs:
         print('\n'.join(errs)); sys.exit(1)
     os.makedirs(OUT, exist_ok=True)
-    srcs = [dict(id=k, title=v['t'], url=v['u'], grade=v['g'], note=v['note'], accessed='2026-12-09' if k in SOURCES_V4 else VERIFIED) for k, v in SOURCES.items()]
-    used = {s for e in entries for s in e['sources']} | {f['src'] for e in entries for f in e['facts']} | {r[2] for a in ACTIVATION for r in a['rules']} | {x for f in FACTCHECK for x in f['src']}
+    srcs = [dict(id=k, title=v['t'], url=v['u'], grade=v['g'], note=v['note'], accessed='2026-12-09' if (k in SOURCES_V4 or k in updates_20261209_v6.SOURCES_V6 or k in SOURCES_V61) else VERIFIED) for k, v in SOURCES.items()]
+    used = {s for e in entries for s in e['sources']} | {f['src'] for e in entries for f in e['facts']} | {r[2] for a in ACTIVATION for r in a['rules']} | {x for f in FACTCHECK for x in f['src']} | {c['src'] for c in CASES} | {c['src2'] for c in CASES if c.get('src2')}
     unused = [s['id'] for s in srcs if s['id'] not in used]
     research = [dict(name=e['name'], cat=e['cat'], status='draft', id=e['id']) for e in entries]
     for cat, names in PENDING.items():
@@ -75,12 +82,52 @@ def main():
             cid = re.sub(r'[^a-z0-9]+', '-', en.lower()).strip('-')
             while cid in seen: cid += '-2'
             seen.add(cid)
+            l1c = L1CAT[c[0]]
+            how = E[lk]['summary'] if lk else L1HOW.get(nm)
+            level = 'L2' if lk else ('L1' if how else 'L0')
             cands.append(dict(id=cid, name=nm, en=en, cat20=c[0], group=c[1], nature=nat, tw=tw, lic=lic, entry=lk,
-                              status=E[lk]['status'] if lk else '待研究'))
+                              status=E[lk]['status'] if lk else '待研究', level=level, how=how, cost=l1c[0], risk=l1c[1], qual=l1c[2]))
     tax = dict(groups={k: dict(name=v[0], en=v[1]) for k, v in GROUPS.items()},
                natures={k: dict(name=v[0], desc=v[1]) for k, v in NATURES.items()}, ranked=RANKED_NATURES, statuses=STATUSES, tw=TW, lic=LIC,
                cats=[dict(id=c[0], group=c[1], name=c[2], en=c[3], desc=c[4], color=c[5], n=i + 1) for i, c in enumerate(CATS20)],
                synonyms=[dict(keys=a, terms=b) for a, b in SYNONYMS])
+    missing_l1 = [c['name'] for c in cands if c['level'] == 'L0']
+    if missing_l1: errs.append('L1 缺少收入原理：' + '、'.join(missing_l1))
+    byname = {c['name']: c for c in cands}
+    actids = {a['id'] for a in ACTIVATION}
+    amap = []
+    for aid, name, imgk, opts in AM_ASSETS:
+        oo = []
+        for (on, kind, ref) in opts:
+            if kind not in AM_KINDS: errs.append(f'asset-map {aid}: 未知本質 {kind}')
+            if ref and ref.startswith('e:') and ref[2:] not in E: errs.append(f'asset-map {aid}: 未知研究 {ref}')
+            if ref and ref.startswith('a:') and ref[2:] not in actids: errs.append(f'asset-map {aid}: 未知活化 {ref}')
+            if ref and ref.startswith('c:') and ref[2:] not in byname: errs.append(f'asset-map {aid}: 未知候選 {ref}')
+            cref = byname.get(ref[2:]) if ref and ref.startswith('c:') else None
+            oo.append(dict(name=on, kind=kind, ref=ref, cand=cref['id'] if cref else None, candEntry=cref['entry'] if cref else None, candCat=cref['cat20'] if cref else None))
+        amap.append(dict(id=aid, name=name, img=imgk, options=oo))
+    # 市場行情：每筆必須對應研究中的查證事實，來源與日期由事實帶入（不另填數字來源）
+    market = []
+    for r in MARKET:
+        e_ = E.get(r['entry'])
+        f_ = next((f for f in (e_ or {}).get('facts', []) if f['k'] == r['fact']), None)
+        if not f_: errs.append(f"market {r['id']}: 找不到研究 {r['entry']} 的事實「{r['fact']}」"); continue
+        num_ok = r['num'] is None or (str(r['num']).rstrip('0').rstrip('.') in f_['v'].replace(',', '')) or (f"{r['num']:,}" in f_['v'])
+        if not num_ok: errs.append(f"market {r['id']}: 數值 {r['num']} 不在事實「{f_['v']}」中")
+        src_ = SOURCES[f_['src']]
+        market.append(dict(r, src=f_['src'], srcTitle=src_['t'], url=src_['u'], grade=src_['g'], date=f_['date'], fetched=next((x['accessed'] for x in srcs if x['id'] == f_['src']), VERIFIED)))
+    cases_out = []
+    for c in CASES:
+        if c['src'] not in SOURCES: errs.append(f"case {c['id']}: 未知來源 {c['src']}")
+        if c['entry'] not in E: errs.append(f"case {c['id']}: 未知研究 {c['entry']}")
+        if c['type'] not in CASE_TYPES: errs.append(f"case {c['id']}: 類型錯誤")
+        if c.get('src2') and c['src2'] not in SOURCES: errs.append(f"case {c['id']}: 未知來源 {c['src2']}")
+        for k in ('cap', 'gross', 'net'):
+            if k in c and not (isinstance(c[k], (int, float)) and c[k] > 0): errs.append(f"case {c['id']}: {k} 數值錯誤")
+        if any(k in c for k in ('gross', 'net')) and not ('cap' in c and c.get('basis')): errs.append(f"case {c['id']}: 有收益數字但缺本金或換算說明")
+        s_ = SOURCES.get(c['src'], {}); s2 = SOURCES.get(c.get('src2'), {})
+        extra = dict(src2Title=s2.get('t'), url2=s2.get('u'), grade2=s2.get('g')) if s2 else {}
+        cases_out.append(dict(c, srcTitle=s_.get('t'), url=s_.get('u'), grade=s_.get('g'), overseas=bool(c.get('overseas')), **extra, license='引用摘要並連回原文；未轉載全文與圖片'))
     for a in ACTIVATION:
         for r in a['rules']:
             if r[2] not in SOURCES: errs.append(f"activation {a['id']}: 未知來源 {r[2]}")
@@ -90,7 +137,10 @@ def main():
     if errs:
         print('\n'.join(errs)); sys.exit(1)
     for name, obj in [('candidates', cands), ('taxonomy', tax), ('activation', ACTIVATION),
-                      ('factcheck', dict(items=FACTCHECK, searches=SEARCH_LOG, notCovered=NOT_COVERED, date='2026-12-09'))]:
+                      ('factcheck', dict(items=FACTCHECK, searches=SEARCH_LOG, notCovered=NOT_COVERED, date='2026-12-09')),
+                      ('asset_map', dict(kinds=AM_KINDS, assets=amap)),
+                      ('market', dict(items=market, auto=MARKET_AUTO, built='2026-12-09')),
+                      ('cases', dict(items=cases_out, fields=CASE_FIELDS, types=CASE_TYPES))]:
         with open(os.path.join(OUT, name + '.json'), 'w', encoding='utf-8') as f:
             json.dump(obj, f, ensure_ascii=False, indent=1)
     print('candidates', len(cands), 'activation', len(ACTIVATION), 'factcheck', len(FACTCHECK))

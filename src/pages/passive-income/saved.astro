@@ -1,0 +1,26 @@
+---
+import PiShell from '../../components/PiShell.astro';
+import { slim } from '../../lib/pi';
+const data = slim().map((d: any) => ({ id: d.id, name: d.name, catLabel: d.catLabel, summary: d.summary, status: d.status }));
+---
+<PiShell title="我的收藏" description="你收藏的被動收入研究（只存在這台裝置的瀏覽器，不上傳）。" active="" crumbs={[['我的收藏']]} noindex>
+  <header class="pagehead"><h1>我的收藏</h1><p class="lead">收藏只存在這台裝置的瀏覽器（localStorage），不需要登入、不會上傳。</p></header>
+  <h2 class="sr">收藏清單</h2>
+  <div id="favs" class="grid"></div>
+  <p id="empty" class="muted" hidden>還沒有收藏。到 <a href="/passive-income/library/">收入大全</a> 點「收藏」即可加入。</p>
+  <p id="favact" hidden><a class="btn" id="tocmp" href="#">把前 4 項加入比較</a></p>
+  <script type="application/json" id="pi-data" set:html={JSON.stringify(data)} />
+  <script>
+    import { favs, toggleFav } from '../../lib/pi-store';
+    const by = Object.fromEntries(JSON.parse(document.getElementById('pi-data')!.textContent!).map((d: any) => [d.id, d]));
+    const box = document.getElementById('favs')!;
+    function draw() {
+      const ids = favs().filter((id) => by[id]);
+      document.getElementById('empty')!.hidden = ids.length > 0; document.getElementById('favact')!.hidden = ids.length < 2;
+      (document.getElementById('tocmp') as HTMLAnchorElement).href = '/passive-income/compare/?ids=' + ids.slice(0, 4).join(',');
+      box.innerHTML = ids.map((id) => { const d = by[id]; return `<div class="card"><span class="st st-${d.status}">${d.status}</span><h3 style="margin-top:6px"><a href="/passive-income/${d.id}/">${d.name}</a></h3><p class="caption">${d.catLabel}</p><p>${d.summary}</p><button type="button" class="btn ghost sm" data-rm="${d.id}">移除收藏</button></div>`; }).join('');
+    }
+    box.addEventListener('click', (ev) => { const b = (ev.target as HTMLElement).closest<HTMLButtonElement>('[data-rm]'); if (b) { toggleFav(b.dataset.rm!); draw(); } });
+    draw();
+  </script>
+</PiShell>

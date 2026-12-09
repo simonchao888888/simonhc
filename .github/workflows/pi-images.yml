@@ -1,0 +1,30 @@
+# 被動收入研究所 V5 圖片：搜尋開放授權候選圖（discover）→ 人工挑選 → 下載轉檔（fetch）
+# 只在功能分支上、圖片清單或挑選結果有變動時執行；產物提交回同一分支。
+name: PI images
+on:
+  workflow_dispatch:
+  push:
+    branches: ['feature/passive-income-v5', 'feature/passive-income-v6']
+    paths: ['scripts/passive_income/image_queries.json', 'scripts/passive_income/image_picks.json', 'scripts/passive_income/pi_images.py', '.github/workflows/pi-images.yml']
+permissions:
+  contents: write
+concurrency:
+  group: pi-images-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  images:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: '${{ github.ref_name }}' }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -q "pillow>=11.3"
+      - run: python3 scripts/passive_income/pi_images.py auto
+      - name: 提交圖片與清單
+        run: |
+          for f in public/pi-img src/data/passive_income/image_manifest.json scripts/passive_income/image_candidates.json docs/passive-income/image-candidates; do [ -e "$f" ] && git add -A "$f"; done
+          git diff --cached --quiet && exit 0
+          git -c user.name=data-bot -c user.email=data-bot@users.noreply.github.com commit -qm "pi-images: 更新候選圖／圖片素材"
+          git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}"

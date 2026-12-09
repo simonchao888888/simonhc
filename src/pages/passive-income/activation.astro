@@ -1,31 +1,75 @@
 ---
 import PiShell from '../../components/PiShell.astro';
-import { activation, srcById, BASE, natureLabel, taxonomy, entryById } from '../../lib/pi';
+import PiCalc from '../../components/PiCalc.astro';
+import PiForm from '../../components/PiForm.astro';
+import PiImg from '../../components/PiImg.astro';
+import { activation, srcById, BASE, natureLabel, taxonomy, entryById, img } from '../../lib/pi';
+import { fmtMoney, fmtPct, PLEDGE_CALL } from '../../lib/pi-calc.mjs';
+import { flowSteps, heatmap, hbars } from '../../lib/pi-charts.mjs';
 const gradeCls = (g: string) => (g === 'A' ? 'src-a' : g === 'B' ? 'src-b' : 'src-c');
 const NAT = ['inv', 'rent', 'op', 'fin', 'sale', 'prin', 'inst'];
+const hero = img('d-finance', 'lending');
+// 維持率熱力圖：股價跌幅 × 借款成數 → 擔保維持率 = (1 − 跌幅) ÷ 成數
+const drops = [0, 10, 20, 30, 40, 50], ltvs = [30, 40, 50, 60];
+const grid = drops.map((d) => ltvs.map((l) => (1 - d / 100) / (l / 100)));
+const colorOf = (v: number) => (v < PLEDGE_CALL ? '#F2D4D4' : v < 1.66 ? '#F6E7C8' : '#D7EADF');
+// 利率壓力：200 萬擔保、5 成借 100 萬、再投入 5%；利率採本站查證過的實例
+const loan = 1000000, reinvest = 0.05;
+const rates = [['銀行質借起（2.95%）', 0.0295], ['元大證金 2026/7 起（3.92%）', 0.0392], ['利率再升 1 碼後（4.17%）', 0.0417], ['富邦證券牌告（6.4%）', 0.064]] as const;
+const spreadItems = rates.map(([label, r]) => ({ label, value: loan * (reinvest - r), color: loan * (reinvest - r) >= 0 ? '#0b9e7c' : '#B54848', note: `借 100 萬 × (5% − ${(r * 100).toFixed(2)}%)` }));
+// 借款 vs 真實收益：同樣 200 萬擔保股票
+const realItems = [
+  { label: '擔保股票本身的股息（假設 5%）', value: 100000, color: '#2370cd', note: '真正收益（屬於你的資產）' },
+  { label: '借到的現金（5 成）', value: 1000000, color: '#b8860b', note: '負債，要還，不是收入' },
+  { label: '借款再投入的毛收益（5%）', value: 50000, color: '#6B7785', note: '尚未扣利息' },
+  { label: '扣 3.92% 利息後的真實利差', value: loan * (reinvest - 0.0392), color: '#0b9e7c', note: '這才是槓桿多賺的部分' },
+];
 ---
-<PiShell title="資產活化及融資專區：借款不是獲利" description="股票質押、ETF 質押、保單借款、房屋增貸、理財型房貸、以房養老、退休資產提領：怎麼運作、利率實例、追繳門檻與壓力測試。融資金額不計入被動收入。" active="activation" crumbs={[['資產活化']]}>
-  <h1>資產活化及融資專區</h1>
-  <p class="lead2">這裡的工具能把資產變成現金，但<b>股票質押不是收入，借款不是獲利</b>。融資金額一律不計入被動收入，也不進收益排行榜。</p>
-  <h2>七種現金流本質，先分清楚</h2>
-  <div class="pi-tw"><table class="t"><thead><tr><th>本質</th><th>說明</th><th>本站處理方式</th></tr></thead><tbody>
-    {NAT.map((n) => <tr><td><span class={`tag ${['inv', 'rent', 'op'].includes(n) ? 'gold' : 'fin'}`}>{natureLabel[n]}</span></td><td>{taxonomy.natures[n].desc}</td><td>{['inv', 'rent', 'op'].includes(n) ? '可進入收益排行（三類分開排）' : '不列入收益排行；只做成本與風險試算'}</td></tr>)}
-  </tbody></table></div>
+<PiShell title="資產活化及融資專區：借款不是獲利" description="股票質押、ETF 質押、保單借款、房屋增貸、理財型房貸、以房養老、退休資產提領：怎麼運作、利率實例、追繳門檻、利差與壓力測試。融資金額不計入被動收入。" active="activation" crumbs={[['資產活化']]} bleed>
+  <section class="hero sm"><div class="wrap"><div><span class="eyebrow">資產活化・融資・提領</span><h1>借款不是收入，<br />質押不是獲利。</h1><p class="sub">這裡的工具能把資產變成現金，但本站一律把借款、利息、本金返還與真正收益分開列。融資金額不計入被動收入，也不進收益排行。</p><div class="ctas"><a class="btn" href="#pledge">打開利差模擬器</a><a class="btn ghost" href="#request">提出活化諮詢</a></div></div><figure class="ph-img" style="margin:0"><PiImg im={hero} eager sizes="(max-width: 1100px) 100vw, 50vw" credit /></figure></div></section>
+  <div class="wrap" style="padding-bottom:var(--s8)">
+    <h2 class="sec-t">股票質押怎麼運作</h2>
+    <figure class="chart"><h3 class="ct">股票質押的資金流向</h3><p class="meta">示意流程：金色＝借款（負債）、綠＝收入、紅＝支出／風險</p>
+      <Fragment set:html={flowSteps([{ label: '持有股票', sub: '仍在你名下', tone: 'neutral' }, { label: '設定擔保', sub: '券商或銀行', tone: 'neutral' }, { label: '取得借款', sub: '負債，不是收入', tone: 'debt' }, { label: '再投入', sub: '收益 − 利息＝利差', tone: 'in' }, { label: '每日計算維持率', sub: '低於 130% 追繳', tone: 'out' }], { label: '股票質押流程' })} />
+      <p class="src">追繳門檻與期限：<a href={srcById['bnext-pledge-compare']?.url} target="_blank" rel="noopener">{srcById['bnext-pledge-compare']?.title}</a></p></figure>
 
-  <h2>股票質押利差與追繳壓力測試</h2>
-  <p class="lead2">最常見的誤會是「借便宜的錢買高配息就是被動收入」。下方試算把借款、利息、利差、維持率與追繳分開列出。</p>
-  <p><a class="btnp" href={BASE + 'tools/#pledge'}>打開股票質押壓力測試</a> <a class="btns" href={BASE + 'tools/#mortgage'}>房貸槓桿試算</a> <a class="btns" href={BASE + 'tools/#withdraw'}>資產提領模擬</a></p>
+    <div class="charts2">
+      <figure class="chart"><h3 class="ct">擔保維持率：股價跌幅 × 借款成數</h3><p class="meta">單位：% ／ 紅＝低於 130% 會被追繳、黃＝低於 166%（安全邊際不足）、綠＝相對安全</p>
+        <Fragment set:html={heatmap(drops.map((d) => `下跌 ${d}%`), ltvs.map((l) => `成數 ${l}%`), grid, { label: '擔保維持率熱力圖', fmt: (v: number) => `${Math.round(v * 100)}%`, rowTitle: '股價', colTitle: '借款成數', colorOf })} />
+        <p class="src">公式：維持率 ＝ 擔保市值 ÷ 借款。以 5 成借款為例，股價跌 {Math.round((1 - PLEDGE_CALL * 0.5) * 100)}% 就跌破 130%。</p></figure>
+      <figure class="chart"><h3 class="ct">利率上升時的利差（借 100 萬、再投入 5%）</h3><p class="meta">單位：元／年 ／ 利率實例見下方來源，再投入收益率 5% 為假設</p>
+        <Fragment set:html={hbars(spreadItems, { label: '利率壓力下的年利差', fmt: (v: number) => fmtMoney(v) })} />
+        <p class="src">利率實例：<a href={srcById['m101-pledge']?.url} target="_blank" rel="noopener">{srcById['m101-pledge']?.title}</a>。再投入收益率是假設，實際可能更低甚至虧損。</p></figure>
+    </div>
+    <figure class="chart"><h3 class="ct">同樣 200 萬股票：借款金額與真實收益差多少</h3><p class="meta">單位：元（借款為一次性金額，其他為每年）／ 股息與再投入收益率 5% 為假設</p>
+      <Fragment set:html={hbars(realItems, { label: '借款與真實收益比較', fmt: (v: number) => fmtMoney(v) })} />
+      <p class="src">借到 100 萬聽起來很多，但真正多出來的只有利差約 {fmtMoney(loan * (reinvest - 0.0392))}／年，而且要承擔追繳與斷頭風險。</p></figure>
 
-  <h2>12 種資產活化方式</h2>
-  {activation.map((a) => (
-    <section class="card" id={a.id} style="margin:14px 0;scroll-margin-top:10px">
-      <div><span class={`st st-${a.status}`}>{a.status}</span> <span class="tag fin">{natureLabel[a.nature]}</span></div>
-      <h3 style="font-size:20px;margin-top:6px">{a.name}</h3>
-      <p>{a.what}</p>
-      {a.rules.length > 0 ? <div class="pi-tw"><table class="t"><thead><tr><th>規則／數據</th><th>內容</th><th>來源</th></tr></thead><tbody>
-        {a.rules.map(([k, v, s]: string[]) => <tr><td>{k}</td><td><b>{v}</b></td><td><a href={srcById[s].url} target="_blank" rel="noopener">{srcById[s].title}</a> <span class={gradeCls(srcById[s].grade)}>{srcById[s].grade}</span></td></tr>)}
-      </tbody></table></div> : <p class="missing">利率、成數與規則待查證，尚未找到可信來源。</p>}
-      <p><b>主要風險：</b>{a.risks.join('；')}</p>
-      <p style="display:flex;gap:8px;flex-wrap:wrap">{a.calc && <a class="btns" href={`${BASE}tools/#${a.calc}`}>相關試算器</a>}{a.entry && entryById[a.entry] && <a class="btns" href={`${BASE}${a.entry}/`}>完整研究：{entryById[a.entry].name}</a>}</p>
-    </section>))}
+    <h2 class="sec-t" id="pledge">利差模擬器與追繳壓力測試</h2>
+    <PiCalc id="pledge" preset={{}} presetNote="預設為示範值；利率可改成你的券商或銀行實際報價。" />
+
+    <h2 class="sec-t">七種現金流本質，先分清楚</h2>
+    <div class="pi-tw"><table class="t"><thead><tr><th>本質</th><th>說明</th><th>本站處理方式</th></tr></thead><tbody>
+      {NAT.map((n) => <tr><td><span class={`pill ${['inv', 'rent', 'op'].includes(n) ? 'gold' : 'fin'}`}>{natureLabel[n]}</span></td><td>{taxonomy.natures[n].desc}</td><td>{['inv', 'rent', 'op'].includes(n) ? '可進入收益排行（三類分開排）' : '不列入收益排行；只做成本與風險試算'}</td></tr>)}
+    </tbody></table></div>
+
+    <h2 class="sec-t">{activation.length} 種資產活化方式</h2>
+    <div class="actlist">
+    {activation.map((a: any) => (
+      <section class="card" id={a.id} style="scroll-margin-top:90px">
+        <div style="display:flex;gap:6px;flex-wrap:wrap"><span class={`st st-${a.status}`}>{a.status}</span> <span class="pill fin">{natureLabel[a.nature]}</span></div>
+        <h3 style="margin-top:8px">{a.name}</h3>
+        <p>{a.what}</p>
+        {a.rules.length > 0 ? <div class="pi-tw"><table class="t"><thead><tr><th>規則／數據</th><th>內容</th><th>來源</th></tr></thead><tbody>
+          {a.rules.map(([k, v, s]: string[]) => <tr><td>{k}</td><td><b>{v}</b></td><td><a href={srcById[s].url} target="_blank" rel="noopener">{srcById[s].title}</a> <span class={gradeCls(srcById[s].grade)}>{srcById[s].grade}</span></td></tr>)}
+        </tbody></table></div> : <p class="missing">利率、成數與規則待查證，尚未找到可信來源。</p>}
+        <p><b>主要風險：</b>{a.risks.join('；')}</p>
+        <p style="display:flex;gap:8px;flex-wrap:wrap">{a.calc && <a class="btn ghost sm" href={`${BASE}tools/#${a.calc}`}>相關試算器</a>}{a.entry && entryById[a.entry] && <a class="btn ghost sm" href={`${BASE}${a.entry}/`}>完整研究：{entryById[a.entry].name}</a>}</p>
+      </section>))}
+    </div>
+
+    <h2 class="sec-t" id="request">資產活化諮詢需求</h2>
+    <PiForm id="actform" tag="資產活化諮詢" title="告訴 Simon 你想活化哪種資產" intro="填寫後 Simon 會整理成研究題目或回覆一般資訊；不需要訂閱、不收費。" submit="送出諮詢需求"
+      fields={[['asset', '資產類型', 'select', ['股票／ETF', '房屋', '土地', '保單', '車輛／設備', '其他'], true], ['scale', '大約規模', 'select', ['100 萬以下', '100～500 萬', '500～2,000 萬', '2,000 萬以上', '不方便透露']], ['goal', '想解決的問題', 'select', ['增加現金流', '短期週轉', '退休提領', '降低風險', '還不確定']], ['note', '補充說明', 'textarea', [], true]]} />
+  </div>
 </PiShell>

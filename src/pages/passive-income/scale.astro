@@ -1,0 +1,66 @@
+---
+import PiShell from '../../components/PiShell.astro';
+import { BASE } from '../../lib/pi';
+const F: [string, string, number, number, number, number, string][] = [
+  ['unitCapital', '每單位本金', 3000000, 100000, 0, 50000000, '元'],
+  ['unitRevenue', '每單位月營收（基準使用率下）', 70000, 1000, 0, 2000000, '元'],
+  ['unitCost', '每單位月營運成本（場租、耗材、維修、汰換準備）', 45000, 1000, 0, 2000000, '元'],
+  ['unitHours', '每單位每月管理時間', 20, 1, 0, 200, '小時'],
+  ['util', '基準使用率', 60, 1, 5, 100, '%'],
+  ['saturation', '市場可容納單位數（超過後營收遞減）', 6, 1, 0, 50, '個'],
+  ['satDecay', '飽和遞減強度', 0.5, 0.1, 0, 2, ''],
+  ['staffEvery', '每幾個單位需要多一位管理人員', 4, 1, 0, 20, '個'],
+  ['staffCost', '每位管理人員月成本', 40000, 1000, 0, 200000, '元'],
+  ['overhead', '多據點後的固定總部成本（月）', 15000, 1000, 0, 500000, '元'],
+  ['ltv', '融資成數', 0, 5, 0, 80, '%'],
+  ['loanRate', '貸款年利率', 3, 0.1, 0, 12, '%'],
+];
+const presets = {
+  laundry: { label: '自助洗衣店（示範）', v: { unitCapital: 3000000, unitRevenue: 70000, unitCost: 45000, unitHours: 20, util: 60, saturation: 6, satDecay: 0.5, staffEvery: 4, staffCost: 40000, overhead: 15000, ltv: 0, loanRate: 3 } },
+  parking: { label: '車位出租（示範）', v: { unitCapital: 1600000, unitRevenue: 3000, unitCost: 300, unitHours: 0.5, util: 95, saturation: 30, satDecay: 0.3, staffEvery: 0, staffCost: 0, overhead: 0, ltv: 0, loanRate: 3 } },
+  vending: { label: '販賣機（示範）', v: { unitCapital: 150000, unitRevenue: 12000, unitCost: 8500, unitHours: 6, util: 70, saturation: 15, satDecay: 0.6, staffEvery: 10, staffCost: 35000, overhead: 5000, ltv: 0, loanRate: 3 } },
+};
+---
+<PiShell title="規模化模擬器：從 1 個單位擴張到 20 個" description="模擬自助洗衣、車位、販賣機等可複製收入模式從 1 擴張到 5、10、20 個單位：總投入、每月淨現金流、管理時間、資本效率與損益平衡。納入市場飽和、管理人力與總部成本，不假設線性複製。" active="tools" crumbs={[['試算工具', BASE + 'tools/'], ['規模化模擬器']]}>
+  <header class="pagehead"><span class="eyebrow">Scaling simulator</span><h1>多開幾間就會多賺幾倍嗎？</h1>
+    <p class="lead">可複製性高的模式也有上限：市場會飽和、單位多了需要請人、總部有固定成本、借錢要付利息。這個模擬器把這些因素一起算。預設值是示範假設，請換成你自己的數字。</p></header>
+  <div class="chips" role="group" aria-label="示範情境">{Object.entries(presets).map(([k, p]) => <button type="button" class="chip" data-preset={k}>{p.label}</button>)}</div>
+  <div class="goal">
+    <form class="panel gform" id="sf" onsubmit="return false">
+      {F.map(([id, label, def, step, min, max, unit]) => (
+        <label class="gi"><span>{label}</span><span class="row"><input type="range" name={id} min={min} max={max} step={step} value={def} aria-label={label} /><input type="number" name={id + '_n'} min={min} max={max} step={step} value={def} aria-label={`${label}（數字）`} /><small>{unit}</small></span></label>))}
+    </form>
+    <div>
+      <h2 class="sr">模擬結果</h2>
+      <div class="std4" id="sout"></div>
+      <figure class="chart"><h3 class="ct">單位數 vs. 每月淨現金流</h3><p class="meta">單位：元／月 ／ 實線＝總淨現金流、虛線＝每單位平均</p><div id="schart"></div>
+        <ul class="legend"><li><i style="background:#102C40"></i>總淨現金流</li><li><i style="background:#e0692e"></i>每單位平均</li></ul></figure>
+      <div class="pi-tw"><table class="t" id="stable"><thead><tr><th scope="col" class="n">單位數</th><th scope="col" class="n">總投入本金</th><th scope="col" class="n">每月淨現金流</th><th scope="col" class="n">每單位</th><th scope="col" class="n">管理時間／月</th><th scope="col" class="n">管理人員</th><th scope="col" class="n">資本效率（年）</th><th scope="col" class="n">損益平衡使用率</th></tr></thead><tbody></tbody></table></div>
+      <div class="formula"><b>模型（全部公開）</b><ul class="dots"><li>超過市場容量 S 後，每單位營收 ×（S ÷ N）^遞減強度</li><li>管理人員 ＝ ⌊（N − 1）÷ 每人負責單位數⌋；有人力後每單位時數 × 0.6，另加每人 10 小時管理</li><li>每月淨現金流 ＝ 營收 − 單位成本 × N − 人力 − 總部成本（N &gt; 1）− 利息</li><li>資本效率 ＝ 年淨現金流 ÷ 自有資金；損益平衡使用率 ＝（成本＋利息）÷ 滿載營收</li><li>未計稅、未計設備殘值與汰換時點；融資只計利息，不計本金攤還</li></ul></div>
+    </div>
+  </div>
+  <script>
+    import { scaleSim, fmtMoney, fmtPct } from '../../lib/pi-calc.mjs';
+    import { lines } from '../../lib/pi-charts.mjs';
+    const P: any = JSON.parse(document.getElementById('sp')!.textContent!);
+    const f = document.getElementById('sf') as HTMLFormElement;
+    const ids = [...f.querySelectorAll<HTMLInputElement>('input[type=range]')].map((i) => i.name);
+    const set = (id: string, v: any) => { (f.elements.namedItem(id) as HTMLInputElement).value = v; (f.elements.namedItem(id + '_n') as HTMLInputElement).value = v; };
+    const get = () => Object.fromEntries(ids.map((id) => [id, +(f.elements.namedItem(id) as HTMLInputElement).value]));
+    const box = (k: string, v: string, s = '') => `<div><small>${k}</small><b>${v}</b><span>${s}</span></div>`;
+    function draw() {
+      const p: any = get(), R = scaleSim(p, [1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20]);
+      const best = R.reduce((a: any, b: any) => (b.monthlyNet > a.monthlyNet ? b : a));
+      const r1 = R[0], r5 = R.find((r: any) => r.n === 5)!, r20 = R[R.length - 1];
+      document.getElementById('sout')!.innerHTML = box('1 個單位', fmtMoney(r1.monthlyNet) + '／月', `${r1.hours} 小時／月`) + box('5 個單位', fmtMoney(r5.monthlyNet) + '／月', `是 1 個單位的 ${r1.monthlyNet ? (r5.monthlyNet / r1.monthlyNet).toFixed(1) : '—'} 倍（線性應為 5 倍）`) +
+        box('20 個單位', fmtMoney(r20.monthlyNet) + '／月', `總投入 ${fmtMoney(r20.capital)}`) + box('模型中的最高點', `${best.n} 個單位`, `每月 ${fmtMoney(best.monthlyNet)}；超過後擴張反而降低現金流`);
+      document.getElementById('schart')!.innerHTML = lines([{ name: '總淨現金流', color: '#102C40', points: R.map((r: any) => [r.n, r.monthlyNet]) }, { name: '每單位平均', color: '#e0692e', dash: true, points: R.map((r: any) => [r.n, r.perUnit]) }], { label: '規模化模擬', xFmt: (x: number) => `${x} 個` });
+      (document.getElementById('stable') as HTMLTableElement).tBodies[0].innerHTML = R.map((r: any) => `<tr${r.n === best.n ? ' class="pos"' : ''}><td class="n">${r.n}</td><td class="n">${fmtMoney(r.capital)}</td><td class="n">${fmtMoney(r.monthlyNet)}</td><td class="n">${fmtMoney(r.perUnit)}</td><td class="n">${Math.round(r.hours)}</td><td class="n">${r.staff}</td><td class="n">${r.capEff != null ? fmtPct(r.capEff) : '—'}</td><td class="n">${r.breakevenUtil != null ? Math.round(r.breakevenUtil * 100) + '%' : '—'}</td></tr>`).join('');
+    }
+    f.addEventListener('input', (ev) => { const t = ev.target as HTMLInputElement; set(t.name.replace(/_n$/, ''), t.value); draw(); });
+    f.addEventListener('change', () => (window as any).piTrack?.('pi_scale'));
+    document.querySelectorAll<HTMLButtonElement>('[data-preset]').forEach((b) => b.addEventListener('click', () => { Object.entries(P[b.dataset.preset!].v).forEach(([k, v]) => set(k, v)); draw(); }));
+    draw();
+  </script>
+  <script type="application/json" id="sp" set:html={JSON.stringify(presets)} />
+</PiShell>

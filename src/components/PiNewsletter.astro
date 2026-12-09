@@ -1,20 +1,22 @@
 ---
-// Simon 現金流研究週報：Email 訂閱（雙重確認）。API 由 cloudflare/worker.js 的 /api/subscribe 提供。
-import { BASE } from '../lib/pi';
+// Simon 現金流研究週報：Email 訂閱（明確同意＋雙重確認＋一鍵退訂）。
+// 寄信服務（Resend）尚未啟用前，表單會如實顯示「確認信尚未開始寄送」，不會假裝訂閱成功。
+import { BASE, config } from '../lib/pi';
 ---
-<section class="news" id="newsletter" aria-labelledby="nl-h">
+<section class="news" id="subscribe" aria-labelledby="nl-h">
   <div>
-    <p class="eyebrow">Newsletter</p>
+    <span class="eyebrow on-dark">Weekly research</span>
     <h2 id="nl-h">Simon 現金流研究週報</h2>
-    <p>每週一封：新的被動收入研究、資產活化模式、利率與租賃市場變化、稅務法規更新與風險提醒。免費，不賣金融商品，隨時一鍵退訂。</p>
-    <p class="muted" style="color:#9FB3C4">送出後會寄一封確認信，點連結才算訂閱成功（雙重確認）。我們只保存 Email、同意時間與退訂狀態，詳見<a href={BASE + 'privacy/'}>隱私權政策</a>。</p>
+    <p>每週一封：新研究、資產活化模式、利率與租賃市場變化、稅務法規更新與風險提醒。免費，不賣金融商品，基礎研究不需要留 Email 就能閱讀。</p>
+    <p class="note">送出後寄確認信，點連結才算訂閱（雙重確認）；每封信都能一鍵退訂。只保存 Email、同意時間與退訂狀態，詳見<a href={BASE + 'privacy/'}>隱私權政策</a>。{config.lineUrl ? <> 也可以加入 <a href={config.lineUrl} rel="noopener">LINE 官方帳號</a>。</> : ' LINE 官方帳號籌備中。'}</p>
   </div>
   <form data-nl novalidate>
-    <label for="nl-email" class="sr-only" style="position:absolute;left:-9999px">Email</label>
+    <label for="nl-email" class="sr">Email</label>
     <input id="nl-email" type="email" name="email" required placeholder="你的 Email" autocomplete="email" />
     <label class="c"><input type="checkbox" name="consent" required /> <span>我同意收到 Simon 現金流研究週報，並已閱讀隱私權政策。</span></label>
-    <button class="btng" type="submit">免費訂閱</button>
+    <button class="btn gold" type="submit">免費訂閱</button>
     <p class="msg" role="status" aria-live="polite"></p>
+    <p class="note">目前狀態：寄信服務設定中，確認信尚未開始寄送；送出後會顯示實際結果。</p>
   </form>
 </section>
 <script>
@@ -30,10 +32,9 @@ import { BASE } from '../lib/pi';
       try {
         const r = await fetch('/api/subscribe', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email, consent: true, src: location.pathname }) });
         const j = await r.json().catch(() => ({}));
-        if (r.ok && j.ok) { msg.textContent = j.mail === 'sent' ? '已寄出確認信，請到信箱點連結完成訂閱。' : '已收到你的訂閱申請；確認信寄送服務尚未啟用，啟用後會補寄。'; (window as any).piTrack?.('pi_newsletter'); f.reset(); }
-        else if ([404, 405, 501].includes(r.status)) msg.textContent = '電子報訂閱即將開放（寄信服務尚未啟用），請先追蹤 Simon 的 Facebook 或 YouTube。';
-        else msg.textContent = '訂閱服務暫時無法使用（' + (j.error || r.status) + '），請稍後再試。';
-      } catch { msg.textContent = '電子報訂閱即將開放（寄信服務尚未啟用），請先追蹤 Simon 的 Facebook 或 YouTube。'; }
+        if (r.ok && j.ok) { msg.textContent = j.mail === 'sent' ? '已寄出確認信，請到信箱點連結完成訂閱。' : '已收到申請；寄信服務啟用後會寄出確認信。'; (window as any).piTrack?.('pi_newsletter'); f.reset(); }
+        else msg.textContent = '電子報訂閱即將開放（寄信服務尚未啟用），目前沒有保存你的 Email。';
+      } catch { msg.textContent = '電子報訂閱即將開放（寄信服務尚未啟用），目前沒有保存你的 Email。'; }
     });
   }
 </script>

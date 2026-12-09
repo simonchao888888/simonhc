@@ -1,8 +1,10 @@
 riskmap/pipeline/__init__.py
 riskmap/pipeline/administrative_areas.py
 riskmap/pipeline/common.py
+riskmap/pipeline/data_audit.py
 riskmap/pipeline/event_classifier.py
 riskmap/pipeline/event_deduplicator.py
+riskmap/pipeline/evidence.py
 riskmap/pipeline/fire_data_import.py
 riskmap/pipeline/historical_backfill.py
 riskmap/pipeline/judicial_ingestion.py

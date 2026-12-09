@@ -1,0 +1,66 @@
+---
+import PiShell from '../../components/PiShell.astro';
+import { entries, metricsById, BASE, natureLabel, levels } from '../../lib/pi';
+import { perMillion, fmtMoney, fmtPct, NATURE_LABEL } from '../../lib/pi-calc.mjs';
+// 只收「資本驅動、有收益情境」的研究；非資本驅動（課程、YouTube）與缺數據者列在下方，不硬算
+const rows = entries.map((e) => { const m = metricsById[e.id]; const pm = perMillion(e, m); return pm ? {
+  id: e.id, name: e.name, nature: e.nature, natureLabel: natureLabel[e.nature], pm, risk: e.principalRisk, liq: e.liquidity, hours: e.monthlyHours,
+  vol: e.recessionRisk, tax: e.scenario.tax?.model ?? 'unknown', taxNote: pm.afterTax ? '稅後（邊際稅率 12% 試算）' : '稅前（稅制待查證）',
+  dci: Math.round(m.dci?.score ?? 0), dciLevel: m.dci?.level ?? '—', anchored: !!e.scenario.anchored, minCap: e.minCapital?.v ?? null, capital: e.scenario.capital,
+  limited: !!e.scenario.timeLimited } : null; }).filter(Boolean) as any[];
+const skipped = entries.filter((e) => !rows.some((r) => r.id === e.id));
+const TAXN: Record<string, string> = { interest: '利息所得', dividend: '股利（合併計稅）', separate: '分離課稅', rent: '租賃所得', business: '營利所得', other: '其他所得', overseas: '海外所得', none: '免稅', unknown: '待查證' };
+const data = rows.map((r) => ({ ...r, taxLabel: TAXN[r.tax] ?? r.tax }));
+---
+<PiShell title="每 100 萬元本金能創造多少現金流？" description={`把 ${rows.length} 種有收益情境的收入模式換算成「每 100 萬元本金」的年度與每月淨現金流，並同時列出本金風險、流動性、管理工時、收益波動、稅務假設與資料可信度。不排名、不標示最佳。`} active="million" crumbs={[['百萬本金比較']]}>
+  <header class="pagehead"><span class="eyebrow">Cash flow per NT$1M</span><h1>每 100 萬元本金，一年能拿回多少？</h1>
+    <p class="lead">把不同收入模式換算成同一個本金單位，才看得出「收益率」背後代表多少現金。但收入本質、風險與時間都不同，這張表<strong>不排名、不標示最佳</strong>；請一起看右邊的風險欄位。</p></header>
+  <div class="panel mctl">
+    <label for="cap">我的本金<output id="capout">100 萬元</output></label>
+    <input id="cap" type="range" min="100000" max="30000000" step="100000" value="1000000" />
+    <div class="chips" role="group" aria-label="快速選擇本金">{[30, 100, 300, 500, 1000, 3000].map((v) => <button type="button" class="chip" data-cap={v * 1e4}>{v >= 1000 ? `${v / 1000},000` : v} 萬</button>)}</div>
+    <div class="mfilters">
+      <label>收入本質<select id="fnat"><option value="">全部</option><option value="inv">投資收益</option><option value="rent">租賃／使用權</option><option value="op">營運利潤</option><option value="other">提領／制度</option></select></label>
+      <label>本金風險最多<select id="frisk"><option value="5">全部</option><option value="2">低以下</option><option value="3">中以下</option></select></label>
+      <label>排序<select id="fsort"><option value="name">依收入本質分組</option><option value="hours">管理工時少→多</option><option value="risk">本金風險低→高</option><option value="dci">資料可信度高→低</option></select></label>
+      <label class="chk"><input type="checkbox" id="fanch" checked /> 只看收益錨定市場數據（取消勾選會加入含假設的情境）</label>
+    </div>
+  </div>
+  <p class="caption" id="mnote" aria-live="polite"></p>
+  <h2 class="sr">換算結果</h2>
+  <div class="charts2" style="grid-template-columns:1fr">
+    <figure class="chart"><h3 class="ct">依你的本金：每月淨現金流</h3><p class="meta">單位：元／月 ／ 全額自有資金、不含貸款 ／ 長條顏色＝收入本質，不代表好壞 ／ 低於最低資金門檻者以灰色標示</p><div id="mchart"></div>
+      <ul class="legend"><li><i style="background:#2370cd"></i>投資收益</li><li><i style="background:#0b9e7c"></i>租賃收入</li><li><i style="background:#e0692e"></i>營運利潤</li><li><i style="background:#6B7785"></i>提領／其他</li><li><i style="background:#C9CFD3"></i>本金低於門檻</li></ul></figure>
+  </div>
+  <div class="pi-tw"><table class="t mt" id="mtable"><thead><tr><th scope="col">收入模式</th><th scope="col">本質</th><th scope="col" class="n">每 100 萬／年</th><th scope="col" class="n">每 100 萬／月</th><th scope="col" class="n">你的本金／月</th><th scope="col">本金風險</th><th scope="col">流動性</th><th scope="col" class="n">管理工時／月</th><th scope="col">收益波動</th><th scope="col">稅務假設</th><th scope="col">資料可信度</th></tr></thead><tbody></tbody></table></div>
+  <div class="callout" style="margin-top:var(--s4)"><b>怎麼讀：</b>「每 100 萬元」是用研究情境（例如 1,088 萬元的房子）等比例換算；很多模式有最低資金門檻，本金不足時無法真的只投 100 萬。經濟淨收益＝淨現金流再扣本金回收（設備耗損）。收益波動以「景氣衰退時的收入風險」1～5 表示。投資收益、租賃收入與營運利潤的風險結構不同，請分開比較。</div>
+  {skipped.length > 0 && <><h2 style="margin-top:var(--s6)">沒有列入換算的研究（{skipped.length}）</h2><p class="lead">非資本驅動（課程、YouTube 等）或缺少可信收益數據，本站不硬算每百萬收益。</p>
+    <ul class="chips">{skipped.map((e) => <li><a href={`${BASE}${e.id}/`}>{e.name}</a></li>)}</ul></>}
+  <script type="application/json" id="pi-data" set:html={JSON.stringify(data)} />
+  <script>
+    import { fmtMoney, scaleToCapital } from '../../lib/pi-calc.mjs';
+    import { hbars } from '../../lib/pi-charts.mjs';
+    const D = JSON.parse(document.getElementById('pi-data')!.textContent!);
+    const $ = (id: string) => document.getElementById(id) as any;
+    const COL: Record<string, string> = { inv: '#2370cd', rent: '#0b9e7c', op: '#e0692e' };
+    const R = ['', '極低', '低', '中', '高', '極高'], Q = ['', '極差', '差', '中', '佳', '極佳'];
+    const q = new URLSearchParams(location.search); if (q.get('cap')) $('cap').value = q.get('cap');
+    let first = true;
+    function draw() {
+      const cap = +$('cap').value; $('capout').textContent = fmtMoney(cap);
+      const nat = $('fnat').value, risk = +$('frisk').value, anch = $('fanch').checked, sort = $('fsort').value;
+      let L = D.filter((r: any) => (!nat || (nat === 'other' ? !['inv', 'rent', 'op'].includes(r.nature) : r.nature === nat)) && r.risk <= risk && (!anch || r.anchored));
+      const ORD: Record<string, number> = { inv: 0, rent: 1, op: 2 };
+      L = L.sort((a: any, b: any) => sort === 'hours' ? a.hours - b.hours : sort === 'risk' ? a.risk - b.risk : sort === 'dci' ? b.dci - a.dci : (ORD[a.nature] ?? 3) - (ORD[b.nature] ?? 3) || a.name.localeCompare(b.name, 'zh-Hant'));
+      const S = L.map((r: any) => ({ r, s: scaleToCapital(r.pm, cap) }));
+      $('mchart').innerHTML = S.length ? hbars(S.map(({ r, s }: any) => ({ label: r.name, value: s.month, color: s.below ? '#C9CFD3' : COL[r.nature] || '#6B7785', note: (s.below ? `低於最低資金門檻 ${fmtMoney(r.minCap)}；` : '') + r.taxNote + (r.pm.econYear < r.pm.year - 1 ? `；扣本金回收後每月 ${fmtMoney(s.econYear / 12)}` : '') })), { label: '依本金換算的每月淨現金流', fmt: (v: number) => fmtMoney(v) }) : '<p class="muted">沒有符合條件的研究。</p>';
+      $('mtable').tBodies[0].innerHTML = S.map(({ r, s }: any) => `<tr><th scope="row"><a href="/passive-income/${r.id}/">${r.name}</a>${r.limited ? '<br><small>限時優惠</small>' : ''}${r.anchored ? '' : '<br><small>含關鍵假設</small>'}</th><td>${r.natureLabel}</td><td class="n">${fmtMoney(r.pm.year)}<br><small>經濟 ${fmtMoney(r.pm.econYear)}</small></td><td class="n">${fmtMoney(r.pm.month)}</td><td class="n">${s.below ? `<small>本金低於門檻 ${fmtMoney(r.minCap)}</small>` : fmtMoney(s.month)}</td><td>${r.risk}／5 ${R[r.risk]}</td><td>${r.liq}／5 ${Q[r.liq]}</td><td class="n">${r.hours}</td><td>${r.vol}／5</td><td>${r.taxLabel}<br><small>${r.taxNote}</small></td><td>${r.dci}・${r.dciLevel}</td></tr>`).join('');
+      $('mnote').textContent = `依本金 ${fmtMoney(cap)} 換算 ${S.length} 項研究。`;
+      if (!first) history.replaceState(null, '', '?cap=' + cap); first = false;
+    }
+    document.querySelectorAll<HTMLButtonElement>('[data-cap]').forEach((b) => b.addEventListener('click', () => { $('cap').value = b.dataset.cap; draw(); }));
+    ['cap', 'fnat', 'frisk', 'fsort', 'fanch'].forEach((id) => $(id).addEventListener('input', draw));
+    $('cap').addEventListener('change', () => (window as any).piTrack?.('pi_million'));
+    draw();
+  </script>
+</PiShell>

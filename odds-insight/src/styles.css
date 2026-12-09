@@ -1,0 +1,79 @@
+/*
+VOICE   國際金融研究機構 × 數學教育 × 高端知識媒體：冷靜、精確、可驗證。
+IDEA    一份可以操作的研究年報：每個數字都附分母、規則版本與證據評級。
+PICTURE 原創 SVG 研究圖版——機率分布、輪盤幾何、骰子組合與座標網格。
+COLOUR  Midnight Navy 為主場，Champagne Gold 作識別，Data Blue／Analytical Green 為數據，Risk Red 專用於風險。
+TYPE    Noto Sans TC＋Inter；所有數據以 IBM Plex Mono 右對齊。
+*/
+@import 'tailwindcss';
+
+@theme {
+  --color-bg: var(--bg);
+  --color-bg2: var(--bg2);
+  --color-panel: var(--panel);
+  --color-panel2: var(--panel2);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-mute: var(--mute);
+  --color-gold: var(--gold);
+  --color-blue: var(--blue);
+  --color-green: var(--green);
+  --color-red: var(--red);
+  --color-s1: var(--s1);
+  --color-s2: var(--s2);
+  --color-s3: var(--s3);
+  --color-s4: var(--s4);
+  --font-sans: Inter, 'Noto Sans TC', system-ui, -apple-system, 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root, :root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #080f1c; --bg2: #0c1626; --panel: #121f32; --panel2: #152336; --line: #22324a;
+  --ink: #f5f3ef; --mute: #94a3b8; --gold: #c8ad75; --blue: #4d8ed8; --green: #329d91; --red: #d66a6a;
+  --s1: #5b9be6; --s2: #c9902c; --s3: #2fb5a4; --s4: #a97fe0; --on-gold: #0b1424;
+  --art-bg1: #0e1a2c; --art-bg2: #152336; --art-grid: rgba(200, 173, 117, 0.07); --art-card: #f5f3ef; --art-card-ink: #152336;
+  --art-line: rgba(148, 163, 184, 0.45); --art-ink: #f5f3ef; --art-felt: #1d4f4a;
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f5f3ef; --bg2: #ece8e0; --panel: #ffffff; --panel2: #faf8f4; --line: #dcd6ca;
+  --ink: #0b1424; --mute: #566174; --gold: #8a6a2c; --blue: #2f6fbf; --green: #00897b; --red: #b04545;
+  --s1: #2f6fbf; --s2: #b07d1f; --s3: #00897b; --s4: #7b55b5; --on-gold: #ffffff;
+  --art-bg1: #152336; --art-bg2: #0e1a2c; --art-grid: rgba(200, 173, 117, 0.09); --art-card: #f5f3ef; --art-card-ink: #152336;
+  --art-line: rgba(148, 163, 184, 0.5); --art-ink: #f5f3ef; --art-felt: #1d4f4a;
+}
+
+@layer base {
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-padding-top: 84px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-sans); font-size: 16px; line-height: 1.65; overflow-x: clip; -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { text-wrap: balance; line-height: 1.15; letter-spacing: 0.01em; }
+p { text-wrap: pretty; }
+a { color: inherit; }
+.num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.formula { font-family: var(--font-mono); font-size: 14px; background: var(--bg2); border: 1px solid var(--line); border-left: 3px solid var(--gold); border-radius: 8px; padding: 10px 14px; overflow-x: auto; white-space: pre-wrap; }
+.scroll-x { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 4px; }
+input, select, textarea, button { font: inherit; color: inherit; }
+input[type='number'], input[type='text'], input[type='email'], select, textarea { font-size: 16px; background: var(--bg2); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; min-height: 42px; }
+input[type='range'] { accent-color: var(--gold); width: 100%; height: 28px; }
+input[type='checkbox'] { accent-color: var(--gold); width: 18px; height: 18px; }
+table { border-collapse: collapse; width: 100%; }
+th { font-weight: 600; text-align: left; color: var(--mute); font-size: 13px; }
+td, th { padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+td.r, th.r { text-align: right; }
+@media (max-width: 640px) {
+  table.stack thead { display: none; }
+  table.stack tr { display: grid; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  table.stack td { border: 0; padding: 3px 0 3px 7.5em; position: relative; text-align: left !important; }
+  table.stack td::before { content: attr(data-l); position: absolute; left: 0; width: 7em; color: var(--mute); font-size: 13px; }
+  table.stack td:empty { display: none; }
+}
+.fade-in { animation: fi 0.35s ease both; }
+@keyframes fi { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+}
+html[data-age-ok] .age-gate { display: none; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+.prose-oi p { margin: 0 0 1em; }
+.prose-oi h2, .prose-oi h3 { font-size: 21px; font-weight: 700; margin: 1.6em 0 0.6em; }

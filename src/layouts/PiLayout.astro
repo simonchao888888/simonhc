@@ -1,0 +1,149 @@
+---
+// Simon 被動收入研究所 V5：獨立品牌版型（專屬 Header／Footer，不使用母網站導覽）
+import '../styles/pi.css';
+import { config, BASE, modelVersion, cats, domains, centers } from '../lib/pi';
+interface Props { title: string; description: string; crumbs?: [string, string?][]; jsonld?: object | object[]; noindex?: boolean; active?: string; ogImage?: string; ogType?: string; preload?: { href: string; srcset?: string; sizes?: string } }
+const { title, description, crumbs = [], jsonld, noindex = false, active = '', ogImage, ogType = 'website', preload } = Astro.props;
+const BRAND = 'Simon 被動收入研究所';
+const fullTitle = title === BRAND ? `${BRAND}｜台灣全資產現金流百科` : `${title}｜${BRAND}`;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const og = new URL(ogImage ?? '/pi-og.jpg', Astro.site).href;
+const robots = noindex || !config.publish ? 'noindex, follow' : 'index, follow, max-image-preview:large';
+const nav: [string, string, string][] = [
+  ['library', BASE + 'library/', '收入大全'], ['million', BASE + 'million/', '百萬本金比較'], ['activation', BASE + 'asset-map/', '資產活化'], ['goal', BASE + 'goal/', '財務自由規劃'],
+  ['tools', BASE + 'tools/', '試算工具'], ['market', BASE + 'market/', '市場行情'], ['cases', BASE + 'cases/', '實戰案例'], ['newsletter', BASE + 'newsletter/', '研究週報'],
+];
+const more: [string, string][] = [
+  [BASE + 'my/', '個人現金流儀表板'], [BASE + 'compare/', '收入模式比較'], [BASE + 'scale/', '規模化模擬器'], [BASE + 'activation/', '資產融資中心'], [BASE + 'retirement/', '退休與資產提領中心'],
+  [BASE + 'guide/', '免費被動收入入門指南'], [BASE + 'fire/', '財務自由計算機（FIRE）'], [BASE + 'topics/', '研究專題'],
+  [BASE + 'insights/', '數據分析'], [BASE + 'methodology/', '研究方法與評分模型'], [BASE + 'fact-check/', '事實查核報告'], [BASE + 'saved/', '我的收藏'],
+];
+const crumbLd = crumbs.length ? { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [[BRAND, BASE], ...crumbs].map(([name, href], i) => ({ '@type': 'ListItem', position: i + 1, name, ...(href ? { item: new URL(href, Astro.site).href } : {}) })) } : null;
+const orgLd = { '@context': 'https://schema.org', '@type': 'Organization', '@id': new URL(BASE + '#org', Astro.site).href, name: BRAND, alternateName: 'Simon Passive Income Lab', url: new URL(BASE, Astro.site).href, logo: new URL('/pi-favicon.svg', Astro.site).href, slogan: '讓資產替你工作，創造人生更多選擇。', founder: { '@type': 'Person', name: 'Simon Chao', url: new URL('/about/', Astro.site).href }, sameAs: ['https://www.facebook.com/simonchao888/', 'https://www.youtube.com/@simonhouse168'] };
+const lds = [orgLd, ...(crumbLd ? [crumbLd] : []), ...(jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : [])];
+const I = {
+  search: 'M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13zM20 20l-4.8-4.8',
+  heart: 'M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z',
+  menu: 'M4 7h16M4 12h16M4 17h16', close: 'M6 6l12 12M18 6L6 18',
+};
+const icon = (d: string) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+---
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  <meta name="robots" content={robots} />
+  <link rel="canonical" href={canonical} />
+  <meta name="theme-color" content="#102C40" />
+  <meta property="og:type" content={ogType} />
+  <meta property="og:site_name" content={BRAND} />
+  <meta property="og:locale" content="zh_TW" />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={og} />
+  <meta property="og:image:alt" content={`${title}｜${BRAND}`} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="/pi-favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  {preload && <link rel="preload" as="image" href={preload.href} imagesrcset={preload.srcset} imagesizes={preload.sizes} fetchpriority="high" />}
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" /></noscript>
+  {lds.map((o) => <script type="application/ld+json" set:html={JSON.stringify(o)} />)}
+</head>
+<body class="pi5">
+  <a class="skip" href="#main">跳到主要內容</a>
+  <div class="ph-util"><div class="wrap">
+    <a href="/">← 回到新竹房產情報站</a>
+    <span class="hide-s">研究持續更新・資料查證至 2026-12-09・<a href={BASE + 'methodology/'}>研究方法</a></span>
+  </div></div>
+  <header class="ph">
+    <div class="wrap">
+      <a class="brand" href={BASE} aria-label={`${BRAND} 首頁`}>
+        <span class="mk" aria-hidden="true">S</span>
+        <span class="tx"><b>被動收入研究所</b><small>Simon Passive Income Lab</small></span>
+      </a>
+      <nav class="ph-nav" aria-label="研究所主選單">
+        {nav.map(([k, u, t]) => <a href={u} aria-current={k === active ? 'page' : undefined}>{t}</a>)}
+      </nav>
+      <div class="ph-act">
+        <button class="ibtn" type="button" data-open-search aria-label="全站搜尋"><Fragment set:html={icon(I.search)} /><span class="hide-m">搜尋</span></button>
+        <a class="ibtn hide-m" href={BASE + 'saved/'} aria-label="我的收藏"><Fragment set:html={icon(I.heart)} /><span class="badge" data-fav-count hidden>0</span></a>
+        <a class="btn-sub hide-m" href={BASE + 'newsletter/#subscribe'}>訂閱週報</a>
+        <button class="ibtn ph-menu-btn" type="button" data-open-menu aria-label="開啟選單" aria-expanded="false" aria-controls="pi-drawer"><Fragment set:html={icon(I.menu)} /></button>
+      </div>
+    </div>
+  </header>
+  <div class="ph-search" data-search role="dialog" aria-modal="true" aria-label="全站搜尋">
+    <form action={BASE + 'library/'} method="get" role="search">
+      <label for="pi-q">搜尋收入模式、資產或關鍵字</label>
+      <div class="row"><input id="pi-q" name="q" type="search" placeholder="例如：股票收租、遊艇出租、自助洗衣、股票質押" autocomplete="off" /><button class="btn" type="submit">搜尋</button></div>
+      <div class="hints chips">{['借券', '房子收租', '挖土機', '光電', '以房養老', 'REITs'].map((q) => <a href={`${BASE}library/?q=${encodeURIComponent(q)}`}>{q}</a>)}</div>
+    </form>
+  </div>
+  <div class="ph-scrim" data-scrim></div>
+  <aside class="ph-drawer" id="pi-drawer" aria-label="行動選單">
+    <div style="display:flex;justify-content:space-between;align-items:center"><span class="eyebrow">Menu</span><button class="ibtn" type="button" data-close-menu aria-label="關閉選單"><Fragment set:html={icon(I.close)} /></button></div>
+    <nav>{nav.map(([k, u, t]) => <a href={u} aria-current={k === active ? 'page' : undefined}>{t}</a>)}</nav>
+    <p class="h4">八大資產領域</p>
+    <nav>{domains.map((d) => <a href={`${BASE}domain/${d.id}/`}>{d.name}</a>)}</nav>
+    <p class="h4">工具與研究</p>
+    <nav>{more.map(([u, t]) => <a href={u}>{t}</a>)}</nav>
+    <p style="margin-top:20px"><a class="btn gold" href={BASE + 'newsletter/#subscribe'}>訂閱 Simon 現金流研究週報</a></p>
+  </aside>
+  {crumbs.length > 0 && <nav class="crumbs wrap" aria-label="麵包屑"><ol><li><a href={BASE}>研究所首頁</a></li>{crumbs.map(([n, h], i) => <li>{h && i < crumbs.length - 1 ? <a href={h}>{n}</a> : <span aria-current={i === crumbs.length - 1 ? 'page' : undefined}>{n}</span>}</li>)}</ol></nav>}
+  <main id="main" class="pi"><slot /></main>
+  <footer class="pf">
+    <div class="wrap">
+      <div class="pf-top">
+        <div>
+          <a class="brand" href={BASE}><span class="mk" aria-hidden="true">S</span><span class="tx"><b>被動收入研究所</b><small>Simon Passive Income Lab</small></span></a>
+          <p>讓資產替你工作，創造人生更多選擇。台灣全資產現金流百科暨資產活化研究平台：看懂價差，先算風險；不把借款當收入，不把本金返還當獲利。</p>
+          <p><a href="https://www.facebook.com/simonchao888/" rel="noopener" style="display:inline">Facebook</a>・<a href="https://www.youtube.com/@simonhouse168" rel="noopener" style="display:inline">YouTube</a>・<a href="mailto:simon.chao888@gmail.com" style="display:inline">Email</a></p>
+        </div>
+        <div><p class="h4">八大領域</p>{domains.map((d) => <a href={`${BASE}domain/${d.id}/`}>{d.name}</a>)}{centers.map((c) => <a href={BASE + c.href}>{c.name}</a>)}</div>
+        <div><p class="h4">工具</p><a href={BASE + "million/"}>百萬本金比較</a><a href={BASE + "goal/"}>財務自由規劃器</a><a href={BASE + "scale/"}>規模化模擬器</a><a href={BASE + "market/"}>市場行情</a><a href={BASE + "my/"}>個人現金流儀表板</a><a href={BASE + 'tools/'}>試算工具</a><a href={BASE + 'compare/'}>收入比較</a><a href={BASE + 'asset-map/'}>資產活化地圖</a><a href={BASE + 'activation/'}>資產活化與融資</a><a href={BASE + 'fire/'}>財務自由計算機</a><a href={BASE + 'saved/'}>我的收藏</a></div>
+        <div><p class="h4">研究</p><a href={BASE + 'library/'}>收入大全</a><a href={BASE + 'methodology/'}>研究方法</a><a href={BASE + 'fact-check/'}>事實查核</a><a href={BASE + 'insights/'}>數據分析</a><a href={BASE + 'topics/'}>研究專題</a><a href={BASE + 'guide/'}>免費入門指南</a></div>
+        <div><p class="h4">關於</p><a href="/about/">關於 Simon</a><a href={BASE + 'cases/#submit'}>投稿真實案例</a><a href={BASE + 'image-credits/'}>圖片來源與授權</a><a href={BASE + 'privacy/'}>隱私權政策</a><a href="/">回到新竹房產情報站</a></div>
+      </div>
+      <div class="pf-bot">
+        <p>本研究所內容為教育與研究用途，不構成投資、稅務或法律建議，不推薦或銷售任何金融商品，不保證任何收益。研究情境為不含貸款的全額自有資金試算；借款與資產提領不是收入。評分模型 {modelVersion}；稅務以 115 年度級距試算。照片為開放授權素材之情境示意，不代表真實投資案例。</p>
+        <p>© 2026 Simon 被動收入研究所</p>
+      </div>
+    </div>
+  </footer>
+  <div class="tip" role="tooltip" data-tipbox></div>
+  <script is:inline src="/pi-track.js" defer></script>
+  <script is:inline src="/visits.js" defer></script>
+  <script>
+    import { favCount } from '../lib/pi-store';
+    const $ = (s: string) => document.querySelector(s) as HTMLElement | null;
+    const search = $('[data-search]')!, drawer = $('#pi-drawer')!, scrim = $('[data-scrim]')!, menuBtn = $('[data-open-menu]') as HTMLButtonElement;
+    const openSearch = () => { search.classList.add('on'); (search.querySelector('input') as HTMLInputElement).focus(); };
+    const closeAll = () => { search.classList.remove('on'); drawer.classList.remove('on'); scrim.classList.remove('on'); menuBtn?.setAttribute('aria-expanded', 'false'); };
+    document.querySelectorAll('[data-open-search]').forEach((b) => b.addEventListener('click', openSearch));
+    search.addEventListener('click', (e) => { if (e.target === search) closeAll(); });
+    menuBtn?.addEventListener('click', () => { drawer.classList.add('on'); scrim.classList.add('on'); menuBtn.setAttribute('aria-expanded', 'true'); (drawer.querySelector('a') as HTMLElement)?.focus(); });
+    $('[data-close-menu]')?.addEventListener('click', closeAll); scrim.addEventListener('click', closeAll);
+    addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAll(); if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test((e.target as HTMLElement).tagName)) { e.preventDefault(); openSearch(); } });
+    const badge = () => { const n = favCount(); document.querySelectorAll<HTMLElement>('[data-fav-count]').forEach((b) => { b.textContent = String(n); b.hidden = n === 0; }); };
+    badge(); addEventListener('pi:fav', badge);
+    // 圖表 tooltip：滑鼠移入或點擊帶 data-tip 的圖形元素
+    const tip = $('[data-tipbox]')!;
+    const show = (el: Element, x: number, y: number) => { tip.textContent = el.getAttribute('data-tip'); tip.style.display = 'block'; const w = tip.offsetWidth; tip.style.left = Math.min(innerWidth - w - 8, x + 12) + 'px'; tip.style.top = y + 14 + 'px'; };
+    document.addEventListener('pointermove', (e) => { const el = (e.target as Element).closest?.('[data-tip]'); if (el) show(el, e.clientX, e.clientY); else tip.style.display = 'none'; });
+    document.addEventListener('click', (e) => { const el = (e.target as Element).closest?.('[data-tip]'); if (el) show(el, (e as MouseEvent).clientX, (e as MouseEvent).clientY); });
+    // 研究頁目錄：捲動時標示目前章節
+    const toc = document.querySelectorAll<HTMLAnchorElement>('.rtoc a');
+    if (toc.length && 'IntersectionObserver' in window) {
+      const map = new Map([...toc].map((a) => [a.getAttribute('href')!.slice(1), a]));
+      const io = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { toc.forEach((a) => a.classList.remove('on')); map.get(en.target.id)?.classList.add('on'); } }), { rootMargin: '-20% 0px -70% 0px' });
+      map.forEach((_, id) => { const s = document.getElementById(id); if (s) io.observe(s); });
+    }
+  </script>
+</body>
+</html>
