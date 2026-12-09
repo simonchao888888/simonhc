@@ -142,18 +142,87 @@ ok('縣市頁：22 頁 KPI 皆與資料一致', !results.some(r => r.name.starts
   ok('統計：圖表全部繪製', n >= 12, `${n} 張 SVG`);
   const [dl] = await Promise.all([pg.waitForEvent('download'), pg.locator('.dl[data-chart="county"]').click()]);
   const txt = fs.readFileSync(await dl.path(), 'utf8');
-  ok('統計：CSV 下載（聚合資料）', txt.split('\n').length === 23 && !/路/.test(txt), dl.suggestedFilename());
+  const L = txt.split('\n');
+  ok('統計：CSV 下載（聚合資料＋篩選條件與版本）', L.length === 26 && !/路/.test(L.slice(0, 23).join('')) && /篩選條件.*全部已公開事件/.test(L[24]) && /資料版本/.test(L[25]), dl.suggestedFilename());
+  ok('統計：四大研究分類、20 張圖表卡', await pg.locator('.sgroup[id^="g-"]:not(#g-towns)').count() === 4 && await pg.locator('.card[id^="c-"]').count() === 20, `${await pg.locator('.card[id^="c-"]').count()}`);
+  // 瀏覽器端重算的統計必須與 pipeline 產生的 aggregates.json 一致
+  const mism = await pg.evaluate(async () => {
+    const A = await RM.json('aggregates.json'), D = RM.statsDerive(), out = [], srt = o => Object.fromEntries(Object.entries(o).sort());
+    const eq = (n, a, b) => { if (JSON.stringify(a) !== JSON.stringify(b)) out.push(n); };
+    ['by_type', 'by_source', 'by_precision', 'by_relevance', 'by_view', 'by_verification', 'by_cause'].forEach(k => eq(k, srt(A[k]), srt(D[k])));
+    eq('year', A.by_year, D.by_year);
+    ['events', 'verified', 'A', 'B', 'C', 'official', 'news', 'districts_with_events', 'located_road'].forEach(k => eq('T.' + k, A.totals[k], D.totals[k]));
+    const c = n => srt(Object.fromEntries(n.map(x => [x.name, [x.total, x.A, x.B, x.C]]))); eq('city', c(A.by_city), c(D.by_city));
+    const t = n => srt(Object.fromEntries(n.map(x => [x.code, [x.total, x.A, x.B, x.news, x.road]]))); eq('town', t(A.by_town), t(D.by_town));
+    Object.keys(A.by_evidence).forEach(k => eq('ev.' + k, srt(A.by_evidence[k]), srt(D.by_evidence[k])));
+    return out;
+  });
+  ok('統計：瀏覽器重算結果 = pipeline 統計（交叉驗證）', mism.length === 0, mism.join(','));
+  const kpi0 = async () => num(await pg.locator('[data-chart="kpi"] .kpi b').first().textContent());
+  await pg.selectOption('#sf-city', '新竹市'); await pg.waitForTimeout(500);
+  const hc = rows.filter(r => r[C.city] === '新竹市');
+  ok('統計：交叉篩選 縣市', await kpi0() === hc.length && /city=/.test(pg.url()), `${hc.length}`);
+  await pg.selectOption('#sf-view', 'residential'); await pg.waitForTimeout(500);
+  const hcr = hc.filter(r => r[C.view] === 'residential').length;
+  ok('統計：交叉篩選 縣市×資料視圖', await kpi0() === hcr && (await pg.locator('#c-county .fcond').textContent()).includes('新竹市・已確認住宅相關'), `${hcr}`);
+  ok('統計：全站區塊標示不隨篩選變動', (await pg.locator('#c-progress .fcond').textContent()).includes('不適用'));
+  await pg.selectOption('#sf-type', 'other'); await pg.selectOption('#sf-city', '連江縣'); await pg.waitForTimeout(500);
+  ok('統計：篩選無結果時顯示「不代表沒有發生」', /不代表沒有發生/.test(await pg.locator('.chart[data-chart="county"]').textContent()));
+  await pg.click('#sf-reset'); await pg.waitForTimeout(500);
+  ok('統計：清除篩選還原', await kpi0() === rows.length && !/city=/.test(pg.url()));
   ok('統計：無 JS 錯誤', pg.errs.length === 0, pg.errs.join(' | '));
   await pg.close();
+  const pg2 = await page('statistics/?city=' + encodeURIComponent('台北市') + '&view=unknown_use');
+  const tp = rows.filter(r => r[C.city] === '台北市' && r[C.view] === 'unknown_use').length;
+  ok('統計：篩選網址可還原', num(await pg2.locator('[data-chart="kpi"] .kpi b').first().textContent()) === tp && await pg2.inputValue('#sf-city') === '台北市', `${tp}`); await pg2.close();
+}
+// 5b. 首頁、縣市頁與新頁面
+{
+  const pg = await page('');
+  const fb = await pg.locator('.factband b').allTextContents();
+  ok('首頁：事實列數字與資料一致', num(fb[0]) === rows.length && num(fb[1]) === agg.totals.view_residential && fb[2].replace(/\s/g, '') === `${agg.totals.districts_with_events}/${agg.totals.districts}`, fb.join(' | '));
+  ok('首頁：22 縣市卡片', await pg.locator('.ccard').count() === 22);
+  const hv = await pg.locator('.hviews a b').allTextContents();
+  ok('首頁：分類入口數字與資料一致', num(hv[0]) === agg.totals.view_residential && num(hv[1]) === agg.totals.view_unknown_use && num(hv[2]) === agg.totals.view_non_residential && num(hv[3]) === 0, hv.join('|'));
+  ok('首頁：無 JS 錯誤', pg.errs.length === 0, pg.errs.join(' | ')); await pg.close();
+  const cp = await page('city/hsinchu-city/');
+  const k2 = num(await cp.locator('.kpi b').nth(1).textContent()), v3 = (await cp.locator('.vgrid.v3 .vcell b').allTextContents()).map(num);
+  const hc = rows.filter(r => r[C.slug] === 'hsinchu-city'), cnt = v => hc.filter(r => r[C.view] === v).length;
+  ok('縣市頁：住宅相關與三類數字', k2 === cnt('residential') && v3.join() === [cnt('residential'), cnt('unknown_use'), cnt('non_residential')].join() && v3.reduce((a, b) => a + b, 0) === hc.length, v3.join('+')); await cp.close();
+  const mp = await page('map/?view=residential'); await mp.waitForTimeout(1500);
+  ok('地圖：資料視圖篩選', num(await mp.locator('#mstat').textContent()) === agg.totals.view_residential, `${agg.totals.view_residential}`); await mp.close();
+  const fires = rows.filter(r => r[C.type] === 'fire' && r[C.year] >= 2013 && r[C.year] <= 2024 && r[C.source_type].includes('official') && r[C.id].startsWith('nfa-'));
+  const rp = await page('research/fatal-fires-2013-2024/');
+  const tot = (await rp.locator('.tbl tbody tr:last-child td').allTextContents()).map(num);
+  ok('研究報告：致死火災合計與資料一致', tot[0] === fires.length && tot[1] === fires.reduce((a, r) => a + (r[C.deaths] || 0), 0) && await rp.locator('.cite').count() === 1, tot.join('/')); await rp.close();
+  for (const [p, sel, n, name] of [['research/', '.rlist a', 2, '研究報告中心 2 份報告'], ['legal/', '.tbl >> nth=0 >> tbody tr', 9, '司法研究 9 個主題'], ['policy/', 'h2', 5, '政策頁 5 個章節'], ['report/', '.tbl tbody tr', 7, '回報頁 7 種通報類型']]) {
+    const x = await page(p); const c = await x.locator(sel).count(); ok(`新頁面：${name}`, c >= n && x.errs.length === 0, `${c}`); await x.close();
+  }
+  const lg = await page('legal/'); ok('司法研究：尚無資料時不可索引、明示 0 筆', /noindex/.test(await lg.locator('meta[name="robots"]').getAttribute('content') || '') && /目前 0 筆/.test(await lg.locator('main').textContent())); await lg.close();
+}
+// 5c. 站內連結（事件證據卡以外的所有頁面）
+{
+  const root = new URL('../../public/risk-map/', import.meta.url); const pages = []; const seen = new Set(); let broken = [];
+  const walk = d => fs.readdirSync(new URL(d, root), { withFileTypes: true }).forEach(e => { if (e.isDirectory()) { if (!['data', 'assets', 'geo', 'event'].includes(e.name) || d) walk(d + e.name + '/'); } else if (e.name === 'index.html') pages.push(d); });
+  walk('');
+  for (const d of pages) {
+    const h = fs.readFileSync(new URL(d + 'index.html', root), 'utf8');
+    for (const m of h.matchAll(/(?:href|src)="([^"#?]+)[^"]*"/g)) {
+      const u = m[1]; if (/^(https?:|mailto:|data:|\/\/)/.test(u) || u.startsWith('/')) continue;
+      const t = new URL(u, new URL(d, root)); const f = t.pathname.endsWith('/') ? new URL('index.html', t) : t; const key = f.pathname;
+      if (seen.has(key)) continue; seen.add(key); if (!fs.existsSync(f)) broken.push(d + ' → ' + u);
+    }
+  }
+  ok(`站內連結：${pages.length} 頁、${seen.size} 個連結目標全部存在`, broken.length === 0, broken.slice(0, 5).join(' ; '));
 }
 // 6. 響應式：無水平捲動
 for (const [w, h] of [[1920, 1080], [1440, 900], [768, 1024], [390, 844], [360, 740]]) {
-  for (const p of ['', 'map/', 'events/', 'statistics/', 'city/taipei/', 'guide/', 'methodology/']) {
+  for (const p of ['', 'map/', 'events/', 'statistics/', 'city/taipei/', 'guide/', 'methodology/', 'research/', 'research/fatal-fires-2013-2024/', 'research/data-quality-2026-12/', 'policy/', 'legal/', 'report/', 'updates/', 'city/']) {
     const pg = await page(p, w, h); const sw = await pg.evaluate(() => document.documentElement.scrollWidth);
     if (sw > w) ok(`無水平捲動 ${w} ${p}`, false, `${sw}`); await pg.close();
   }
 }
-ok('響應式：5 種寬度 × 7 頁無水平捲動', !results.some(r => r.name.startsWith('無水平捲動') && !r.pass));
+ok('響應式：5 種寬度 × 15 頁無水平捲動', !results.some(r => r.name.startsWith('無水平捲動') && !r.pass));
 // 7. V1 舊連結轉址
 {
   const pg = await page('#f-D18D08H1'); await pg.waitForTimeout(800);

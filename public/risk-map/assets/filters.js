@@ -53,10 +53,10 @@
       sel.disabled = !c;
       sel.innerHTML = '<option value="">全部鄉鎮市區</option>' + (c ? c.towns.map(code => towns[code]).sort((a, b) => a.name.localeCompare(b.name, 'zh-Hant')).map(t => `<option value="${t.code}">${RM.esc(t.name)}</option>`).join('') : '');
     };
-    const sync = () => { ['q', 'city', 'type', 'y0', 'y1', 'src', 'lvl', 'rel'].forEach(k => { const el = $(k); if (el) el.value = s[k] || ''; }); fillD(); $('district').value = s.district || ''; };
+    const sync = () => { ['q', 'city', 'type', 'y0', 'y1', 'src', 'lvl', 'rel', 'view'].forEach(k => { const el = $(k); if (el) el.value = s[k] || ''; }); fillD(); $('district').value = s.district || ''; };
     sync();
     let tm;
-    ['city', 'district', 'type', 'y0', 'y1', 'src', 'lvl', 'rel'].forEach(k => $(k) && $(k).addEventListener('change', e => {
+    ['city', 'district', 'type', 'y0', 'y1', 'src', 'lvl', 'rel', 'view'].forEach(k => $(k) && $(k).addEventListener('change', e => {
       s[k] = e.target.value; if (k === 'city') { s.district = ''; fillD(); } delete s.id; s.page = ''; onChange();
     }));
     $('q') && $('q').addEventListener('input', e => { clearTimeout(tm); tm = setTimeout(() => { s.q = e.target.value.trim(); delete s.id; s.page = ''; onChange(); }, 180); });

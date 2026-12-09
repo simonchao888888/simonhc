@@ -52,6 +52,8 @@ def build(events, counties, towns, today):
     return dict(totals=totals, by_city=list(by_city.values()), by_town=list(by_town.values()), by_year=year_rows,
         by_view=dict(C(e.get('view') for e in events)), by_view_city={n: dict(C(e.get('view') for e in events if e['city_name'] == n)) for n in by_city},
         by_evidence={k: dict(C(e['evidence'][k]['value'] for e in events)) for k in ('fact','independence','date','location','residential','cause','judicial')} if events and 'evidence' in events[0] else {},
+        by_verified_month=dict(sorted(C((e.get('last_verified_at') or '')[:7] for e in events).items())),
+        by_news_pub_year=dict(sorted(C(str(x['date'])[:4] for e in events for x in e['sources'] if x['kind'] == 'news' and x.get('date') and str(x['date'])[:4].isdigit()).items())),
         by_type=dict(types), by_verification=dict(ver), by_precision=dict(prec), by_relevance=dict(rel), by_source=dict(src),
         by_cause=dict(cause.most_common()), by_created_month=dict(sorted(created.items())),
         year_city={str(y): dict(v) for y, v in sorted(ym.items())})
