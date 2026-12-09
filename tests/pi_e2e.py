@@ -92,6 +92,51 @@ async def main():
         await pg.goto(BASE + 'newsletter/', wait_until='networkidle')
         check('週報顯示尚未開始寄送', '尚未開始寄送' in await pg.content())
 
+        # V6：百萬本金比較
+        await pg.goto(BASE + 'million/', wait_until='networkidle')
+        t1 = await pg.locator('#mtable tbody').inner_text()
+        await pg.click('[data-cap="5000000"]'); await pg.wait_for_timeout(150)
+        t2 = await pg.locator('#mtable tbody').inner_text()
+        check('百萬比較：調整本金後結果更新', t1 != t2 and '500 萬' in await pg.locator('#capout').inner_text())
+        check('百萬比較：不出現最佳投資字樣', '最佳投資' not in (await pg.content()).replace('不標示最佳', ''))
+        th = await pg.locator('#mtable thead').inner_text()
+        check('百萬比較：同時列出風險、流動性、工時、波動、稅務、可信度', all(k in th for k in ['本金風險', '流動性', '管理工時', '收益波動', '稅務假設', '資料可信度']))
+        # 財務自由規劃器
+        await pg.goto(BASE + 'goal/', wait_until='networkidle')
+        await pg.click('[data-goal="100000"]'); await pg.wait_for_timeout(150)
+        g = await pg.locator('#gout').inner_text()
+        check('規劃器：選 10 萬目標後分開顯示收益率法與提領率法', '收益率法所需資產' in g and '提領率法所需資產' in g and 'target=100000' in pg.url)
+        check('規劃器：累積與壓力圖表', await pg.locator('#gchart svg').count() == 1 and await pg.locator('#gstress svg').count() == 1)
+        # 規模化模擬器
+        await pg.goto(BASE + 'scale/', wait_until='networkidle')
+        a1 = await pg.locator('#sout').inner_text()
+        await pg.click('[data-preset=parking]'); await pg.wait_for_timeout(150)
+        check('規模化：切換情境後結果更新', a1 != await pg.locator('#sout').inner_text() and await pg.locator('#stable tbody tr').count() == 11)
+        # 市場行情
+        await pg.goto(BASE + 'market/', wait_until='networkidle')
+        check('市場行情：自動指標與人工查證行情', await pg.locator('.mauto .panel').count() >= 5 and await pg.locator('table.mkt tbody tr').count() >= 25)
+        # 個人儀表板
+        await pg.goto(BASE + 'my/', wait_until='networkidle')
+        f = pg.locator('form[data-add=incomes]')
+        await f.locator('input[name=name]').fill('套房租金'); await f.locator('input[name=monthly]').fill('12000'); await f.locator('button').click()
+        await pg.wait_for_timeout(100)
+        k = await pg.locator('#kpi').inner_text()
+        check('儀表板：新增收入後計算淨現金流與集中度', '1.2 萬' in k and '100' in k, k[:80])
+        await pg.reload(wait_until='networkidle')
+        check('儀表板：資料保存在本機（重新整理後仍在）', '套房租金' in await pg.locator('#t-incomes').inner_text())
+        # 資產關聯圖、案例篩選、內容工作台
+        await pg.goto(BASE + 'asset-map/?a=stock', wait_until='networkidle')
+        check('資產活化關聯圖', await pg.locator('.mapres:visible .amap-graph svg').count() == 1)
+        await pg.goto(BASE + 'cases/', wait_until='networkidle')
+        await pg.click('[data-t=失敗]'); await pg.wait_for_timeout(100)
+        vis = await pg.locator('.case:visible .pill').all_inner_texts()
+        check('案例篩選：只顯示失敗案例', vis and all(v == '失敗' for v in vis), str(vis))
+        await pg.goto(BASE + 'studio/', wait_until='networkidle')
+        check('內容工作台不被收錄且標示草稿', 'noindex' in await pg.content() and await pg.locator('summary:has-text("草稿・待審核")').count() >= 30)
+        # 研究頁：四維度標示
+        await pg.goto(BASE + 'twd-deposit/', wait_until='networkidle')
+        rp = await pg.locator('.raside').inner_text()
+        check('研究頁：CQI／PI／DCI 分開且標示未審核', all(x in rp for x in ['CQI 現金流品質', 'PI 被動程度', 'DCI 資料可信度', '未經 Simon 審核']) and '優質' in rp)
         check('全部頁面無 JS 錯誤', not errs, '; '.join(errs)[:200])
 
         # 手機：比較表可橫向捲動、首欄固定
@@ -103,6 +148,14 @@ async def main():
         check('手機比較表橫向捲動＋首欄 sticky', sw and pos == 'sticky', f'{sw} {pos}')
         ow = await mp.evaluate('document.documentElement.scrollWidth')
         check('手機頁面無水平溢出', ow <= 390, str(ow))
+        for path in ['', 'million/', 'goal/', 'scale/', 'market/', 'my/', 'retirement/']:
+            await mp.goto(BASE + path, wait_until='networkidle')
+            w = await mp.evaluate('document.documentElement.scrollWidth')
+            check(f'手機 390 無溢出：/{path}', w <= 390, str(w))
+        d = await b.new_context(viewport={'width': 1280, 'height': 800}); dp = await d.new_page()
+        await dp.goto(BASE, wait_until='networkidle')
+        hh = await dp.evaluate("document.querySelector('.ph').getBoundingClientRect().height")
+        check('1280 寬導覽不換行', hh <= 80, str(hh))
         await b.close()
 
     ok = sum(1 for r in results if r[1])

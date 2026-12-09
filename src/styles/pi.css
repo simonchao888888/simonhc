@@ -564,3 +564,4 @@ table.mt small,table.mkt small{color:var(--ink-2);font-weight:400}
 .case[hidden]{display:none}
 .chip[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
 @media(max-width:860px){.caselist{grid-template-columns:1fr}.casekv{grid-template-columns:96px 1fr}}
+.goal>*{min-width:0}
