@@ -334,5 +334,26 @@
   "job": "media",
   "status": "ok",
   "msg": "新聞圖片配對 60 則：banking 9、bonds 2、policy 42、realestate 2、stocks 4、tech 1"
+ },
+ {
+  "at": "2026-12-09T15:02:43+08:00",
+  "env": "production",
+  "job": "indicators",
+  "status": "ok",
+  "msg": "成功 19、失敗 0"
+ },
+ {
+  "at": "2026-12-09T15:02:47+08:00",
+  "env": "production",
+  "job": "events",
+  "status": "ok",
+  "msg": "新增 0 則：綠 0、黃 0、紅 0；AI 萃取 0 則（AI 未設定金鑰，改用規則萃取）"
+ },
+ {
+  "at": "2026-12-09T15:02:47+08:00",
+  "env": "production",
+  "job": "media",
+  "status": "ok",
+  "msg": "新聞圖片配對 60 則：banking 9、bonds 2、policy 42、realestate 2、stocks 4、tech 1"
  }
 ]
