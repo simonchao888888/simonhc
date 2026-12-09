@@ -357,6 +357,23 @@
       "parser_version": "-",
       "topic": "global",
       "verification": "第三優先，尚未建立自動擷取"
+    },
+    {
+      "source_id": "cbc_opendata_csv",
+      "priority": 1,
+      "institution": "中央銀行經濟研究處",
+      "country": "TW",
+      "source_type": "csv",
+      "endpoint": "https://www.cbc.gov.tw/public/data/OpenData/經研處/{code}.csv",
+      "update_frequency": "monthly",
+      "poll_minutes": 1440,
+      "rate_limit": "每日一次即可",
+      "authorization_requirements": "無",
+      "licensing_status": "政府資料開放授權條款-第1版",
+      "parser": "cbc_monthly_csv",
+      "parser_version": "1.0",
+      "topic": "data",
+      "verification": "2026-12-09 於瀏覽器讀取 EG37M01／EF01M01／EF07M01／EG43M01，最新期別 2026M10（逾放比 2026M09）"
     }
   ],
   "indicators": [
@@ -527,6 +544,130 @@
       "page": "https://fred.stlouisfed.org/series/DEXTAUS",
       "transform": "level",
       "explain": "1 美元可兌換的新台幣。此序列為紐約中午買入匯率，與台北外匯市場收盤價略有差異；台北收盤價以中央銀行公布為準。"
+    },
+    {
+      "id": "us_3m",
+      "name": "美國 3 個月期公債殖利率",
+      "unit": "%",
+      "kind": "level",
+      "freq": "daily",
+      "source_id": "fred_csv",
+      "series": [
+        "DGS3MO"
+      ],
+      "origin": "U.S. Treasury（經 FRED）",
+      "page": "https://fred.stlouisfed.org/series/DGS3MO",
+      "transform": "level",
+      "group": "curve",
+      "explain": "短天期公債殖利率，貼近聯邦資金利率，反映市場對近期政策利率的預期。"
+    },
+    {
+      "id": "us_2y",
+      "name": "美國 2 年期公債殖利率",
+      "unit": "%",
+      "kind": "level",
+      "freq": "daily",
+      "source_id": "fred_csv",
+      "series": [
+        "DGS2"
+      ],
+      "origin": "U.S. Treasury（經 FRED）",
+      "page": "https://fred.stlouisfed.org/series/DGS2",
+      "transform": "level",
+      "group": "curve",
+      "explain": "對聯準會未來一兩年利率路徑最敏感的天期。"
+    },
+    {
+      "id": "us_30y",
+      "name": "美國 30 年期公債殖利率",
+      "unit": "%",
+      "kind": "level",
+      "freq": "daily",
+      "source_id": "fred_csv",
+      "series": [
+        "DGS30"
+      ],
+      "origin": "U.S. Treasury（經 FRED）",
+      "page": "https://fred.stlouisfed.org/series/DGS30",
+      "transform": "level",
+      "group": "curve",
+      "explain": "超長天期資金成本，受通膨預期與財政供給影響。"
+    },
+    {
+      "id": "us_10y2y",
+      "name": "美債 10 年減 2 年利差",
+      "unit": "百分點",
+      "kind": "level",
+      "freq": "daily",
+      "source_id": "fred_csv",
+      "series": [
+        "T10Y2Y"
+      ],
+      "origin": "Federal Reserve Bank of St. Louis（FRED）",
+      "page": "https://fred.stlouisfed.org/series/T10Y2Y",
+      "transform": "level",
+      "group": "curve",
+      "explain": "10 年期減 2 年期殖利率。為負值稱為『殖利率曲線倒掛』，歷史上常出現在景氣放緩之前，但不是精準的衰退時鐘。"
+    },
+    {
+      "id": "tw_interbank",
+      "name": "台灣金融業隔夜拆款利率（月均）",
+      "unit": "%",
+      "kind": "level",
+      "freq": "monthly",
+      "source_id": "cbc_opendata_csv",
+      "csv": "https://www.cbc.gov.tw/public/data/OpenData/經研處/EG37M01.csv",
+      "column": "隔夜-加權平均-原始值(%)",
+      "origin": "中央銀行",
+      "page": "https://data.gov.tw/dataset/10808",
+      "transform": "level",
+      "group": "tw",
+      "explain": "銀行之間隔夜借錢的加權平均利率，是台灣短期資金鬆緊最直接的溫度計，通常貼近央行政策利率走勢。"
+    },
+    {
+      "id": "tw_m2",
+      "name": "台灣 M2 貨幣總計數年增率",
+      "unit": "%",
+      "kind": "level",
+      "freq": "monthly",
+      "source_id": "cbc_opendata_csv",
+      "csv": "https://www.cbc.gov.tw/public/data/OpenData/經研處/EF01M01.csv",
+      "column": "貨幣總計數-M2-日平均-年增率",
+      "origin": "中央銀行",
+      "page": "https://www.cbc.gov.tw/tw/lp-302-1.html",
+      "transform": "level",
+      "group": "tw",
+      "explain": "M2（現金＋各類存款等）日平均餘額較去年同月的成長率，反映市場資金的寬鬆程度。央行每月約 23 日公布。"
+    },
+    {
+      "id": "tw_npl",
+      "name": "本國銀行逾放比率",
+      "unit": "%",
+      "kind": "level",
+      "freq": "monthly",
+      "source_id": "cbc_opendata_csv",
+      "csv": "https://www.cbc.gov.tw/public/data/OpenData/經研處/EF07M01.csv",
+      "column": "本國銀行逾放比率",
+      "origin": "中央銀行（資料來自金管會）",
+      "page": "https://www.banking.gov.tw/",
+      "transform": "level",
+      "group": "tw",
+      "explain": "逾期放款占放款總額的比率，衡量銀行資產品質。比率愈低代表借款人整體還款狀況愈好；它是全體平均，不代表個別銀行。"
+    },
+    {
+      "id": "tw_10y",
+      "name": "台灣 10 年期政府公債殖利率（月）",
+      "unit": "%",
+      "kind": "level",
+      "freq": "monthly",
+      "source_id": "cbc_opendata_csv",
+      "csv": "https://www.cbc.gov.tw/public/data/OpenData/經研處/EG43M01.csv",
+      "column": "政府公債-10年期(%)",
+      "origin": "中央銀行",
+      "page": "https://www.cbc.gov.tw/tw/lp-523-1.html",
+      "transform": "level",
+      "group": "tw",
+      "explain": "台灣長期無風險利率的參考，影響壽險、債券基金與長天期放款定價。"
     }
   ]
 }

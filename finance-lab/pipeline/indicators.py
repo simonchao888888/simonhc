@@ -41,7 +41,7 @@ def fetch_fred(series: list[str], start: str) -> dict:
 
 def build_one(ind: dict, prev: dict | None) -> dict:
     start = f"{date.today().year - 6}-01-01"
-    out = {k: ind[k] for k in ("id", "name", "unit", "kind", "freq", "origin", "page", "explain")}
+    out = {k: ind[k] for k in ("id", "name", "unit", "kind", "freq", "origin", "page", "explain", "group") if k in ind}
     if ind.get("pending"):
         out.update(status="pending", note="機器可讀的官方端點尚未完成驗證，暫不顯示數值（見 BLOCKERS.md）。")
         return out
@@ -113,6 +113,12 @@ def build_one(ind: dict, prev: dict | None) -> dict:
         csv_url = next((u for u in urls if "csv" in u.lower()), urls[0])
         rows = parsers.consumer_loans_csv(fetch(csv_url, accept="*/*"))  # 央行伺服器對 Accept: text/csv 回 406
         out.update(value=round(rows[-1][1] / 100, 0), period=rows[-1][0], history=[{"date": d, "v": round(v / 100, 0)} for d, v in rows[-36:]])
+    elif sid == "cbc_opendata_csv":
+        # 央行經研處 OpenData 月資料（https://www.cbc.gov.tw/public/data/OpenData/經研處/*.csv，政府資料開放授權）
+        rows = parsers.cbc_monthly_csv(fetch(ind["csv"], accept="*/*"), ind["column"])
+        k = ind.get("scale", 1)
+        rows = [(d, round(v * k, 3)) for d, v in rows]
+        out.update(value=rows[-1][1], period=rows[-1][0], source_url=ind["csv"], history=[{"date": d, "v": v} for d, v in rows[-36:]])
     else:
         raise ValueError(f"未支援的來源 {sid}")
     out["status"] = "ok"

@@ -201,3 +201,16 @@ class Dgbas(unittest.TestCase):
         self.assertIsNone(parsers.roc_month("2026"))
         self.assertIsNone(parsers.roc_month("11513"))
         self.assertEqual(parsers.roc_month("115/10"), "2026-10")
+
+
+def test_cbc_monthly_csv_real_layout():
+    from pipeline import parsers
+    raw = ('"月","股票市場股價指數(民國５５年=１００)(１９６６=１００）-億元","本國銀行逾放比率-億元","消費者物價指數年增率"\n'
+           '"1991M01","-","-","-"\n"2026M09","46911","0.15","2.74"\n"2026M10","47715","-","2.33"\n').encode("utf-8")
+    rows = parsers.cbc_monthly_csv(raw, "本國銀行逾放比率")
+    assert rows == [("2026-09", 0.15)]  # 2026M10 為 "-"：不得當作最新一期
+    raw2 = '"月","隔夜-加權平均-原始值(%)","1週-加權平均-原始值(%)"\n"2026M09","0.817","1.34"\n"2026M10","0.811","1.23"\n'.encode("big5")
+    assert parsers.cbc_monthly_csv(raw2, "隔夜-加權平均-原始值(%)")[-1] == ("2026-10", 0.811)
+    import pytest
+    with pytest.raises(ValueError):
+        parsers.cbc_monthly_csv(raw2, "加權平均")  # 兩欄都符合：不猜

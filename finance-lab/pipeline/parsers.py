@@ -282,3 +282,41 @@ def dgbas_cpi_yoy(raw: bytes) -> list[tuple[str, float]]:
     if not out:
         raise ValueError("主計總處 CPI XML 找不到總指數年增率")
     return sorted(out)
+
+
+def cbc_monthly_csv(raw: bytes, column: str) -> list[tuple[str, float]]:
+    """央行經研處 OpenData 月資料 CSV（第一欄 "2026M10"，缺值為 "-"）→ [(YYYY-MM, 值)]。
+    column 為欄名（完全相符，或唯一包含該字串的欄）。找不到欄位就丟錯，不猜。"""
+    for enc in ("utf-8-sig", "big5", "cp950"):
+        try:
+            text = raw.decode(enc); break
+        except UnicodeDecodeError:
+            continue
+    else:
+        raise ValueError("無法辨識 CSV 編碼")
+    rd = list(csv.reader(io.StringIO(text)))
+    if not rd:
+        raise ValueError("CSV 是空的")
+    head = [c.strip() for c in rd[0]]
+    if column in head:
+        col = head.index(column)
+    else:
+        hits = [i for i, c in enumerate(head) if column in c]
+        if len(hits) != 1:
+            raise ValueError(f"CSV 欄位『{column}』找到 {len(hits)} 個")
+        col = hits[0]
+    out = []
+    for r in rd[1:]:
+        if len(r) <= col:
+            continue
+        m = re.fullmatch(r"\s*(\d{4})M(\d{2})\s*", r[0])
+        if not m:
+            continue
+        try:
+            v = float(r[col].replace(",", ""))
+        except ValueError:
+            continue  # "-" 代表尚無資料
+        out.append((f"{m.group(1)}-{m.group(2)}", v))
+    if not out:
+        raise ValueError("CSV 沒有可用資料列")
+    return sorted(out)
