@@ -27,7 +27,7 @@ OK_LICENSE = re.compile(r'^(CC0|Public domain|PD|PDM|CC BY(-SA)? ?[0-9.]*|BY(-SA
 WIDTHS = [640, 1280, 1920]
 
 
-def get(url, tries=3, timeout=60):
+def get(url, tries=4, timeout=60):
     for i in range(tries):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout) as r:
@@ -35,7 +35,8 @@ def get(url, tries=3, timeout=60):
         except Exception as e:  # noqa: BLE001
             if i == tries - 1:
                 raise
-            time.sleep(2 + i * 3)
+            wait = 20 * (i + 1) if '429' in str(e) else 2 + i * 3  # 429 流量限制：退避久一點
+            time.sleep(wait)
             print('  retry', url[:90], e, file=sys.stderr)
 
 
@@ -109,7 +110,7 @@ def discover():
         for q in qs:
             titles += commons_search(q)
         titles = list(dict.fromkeys(titles))[:24]
-        info = commons_info(titles, 400)
+        info = commons_info(titles, 330)  # Wikimedia 標準縮圖寬度，避免即時轉檔被限流
         lst = [info[t] for t in titles if t in info][:6]
         ov = openverse(qs[0]) + (openverse(qs[1]) if len(qs) > 1 else [])
         time.sleep(3)
@@ -133,7 +134,8 @@ def discover():
             for i, c in enumerate(lst):
                 x = 4 + i * (TW + 4)
                 try:
-                    im = Image.open(io.BytesIO(get(c['thumb'], tries=2, timeout=40))).convert('RGB')
+                    time.sleep(0.8)
+                    im = Image.open(io.BytesIO(get(c['thumb'], timeout=40))).convert('RGB')
                     im = ImageOps.fit(im, (TW, TH))
                 except Exception as e:  # noqa: BLE001
                     im = Image.new('RGB', (TW, TH), '#ddd')
@@ -149,7 +151,7 @@ def discover():
 
 def big_url(c):
     if c['source'] == 'wikimedia':
-        info = commons_info(['File:' + c['title']], 2400)
+        info = commons_info(['File:' + c['title']], 1920)  # 標準尺寸
         v = next(iter(info.values()), None)
         return v['thumb'] if v else None
     url = c.get('url') or c['thumb']

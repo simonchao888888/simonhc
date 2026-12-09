@@ -24,7 +24,7 @@ jobs:
       - run: python3 scripts/passive_income/pi_images.py auto
       - name: 提交圖片與清單
         run: |
-          git add -A public/pi-img src/data/passive_income/image_manifest.json scripts/passive_income/image_candidates.json docs/passive-income/image-candidates 2>/dev/null || true
+          for f in public/pi-img src/data/passive_income/image_manifest.json scripts/passive_income/image_candidates.json docs/passive-income/image-candidates; do [ -e "$f" ] && git add -A "$f"; done
           git diff --cached --quiet && exit 0
           git -c user.name=data-bot -c user.email=data-bot@users.noreply.github.com commit -qm "pi-images: 更新候選圖／圖片素材"
           git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}"
