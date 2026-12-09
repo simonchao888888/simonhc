@@ -1,6 +1,21 @@
 {
- "updated_at": "2026-12-08T23:49:20+08:00",
+ "updated_at": "2026-12-10T01:36:46+08:00",
  "events": {
+  "94000af7f011": {
+   "theme": "banking",
+   "institution": "ecb",
+   "country": "EU",
+   "confidence": 0.57,
+   "method": "rules",
+   "candidates": [
+    "bk-hall-1929",
+    "bk-hall-sf-bw",
+    "bk-calculator-bills",
+    "bk-column-capitals",
+    "bk-safe-boxes",
+    "bk-vault-door"
+   ]
+  },
   "7547f1ebafbf": {
    "theme": "policy",
    "institution": "ecb",

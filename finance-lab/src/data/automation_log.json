@@ -362,5 +362,26 @@
   "job": "precheck",
   "status": "ok",
   "msg": "通過，7 個連結"
+ },
+ {
+  "at": "2026-12-10T01:36:41+08:00",
+  "env": "production",
+  "job": "indicators",
+  "status": "ok",
+  "msg": "成功 19、失敗 0"
+ },
+ {
+  "at": "2026-12-10T01:36:46+08:00",
+  "env": "production",
+  "job": "events",
+  "status": "ok",
+  "msg": "新增 1 則：綠 1、黃 0、紅 0；AI 萃取 0 則（AI 未設定金鑰，改用規則萃取）"
+ },
+ {
+  "at": "2026-12-10T01:36:46+08:00",
+  "env": "production",
+  "job": "media",
+  "status": "ok",
+  "msg": "新聞圖片配對 61 則：banking 10、bonds 2、policy 42、realestate 2、stocks 4、tech 1"
  }
 ]

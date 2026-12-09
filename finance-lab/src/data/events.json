@@ -1,6 +1,35 @@
 {
- "updated_at": "2026-12-09T15:02:47+08:00",
+ "updated_at": "2026-12-10T01:36:46+08:00",
  "items": [
+  {
+   "id": "94000af7f011",
+   "url": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261209~e64049f200.en.html",
+   "url_key": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261209~e64049f200.en.html",
+   "title": "Frank Elderson: Bank resilience in the age of AI and emerging risks to cryptography",
+   "institution": "European Central Bank",
+   "country": "EU",
+   "topic": "global",
+   "source_id": "ecb_press",
+   "published": "2026-12-10T01:30:00+08:00",
+   "collected_at": "2026-12-10T01:36:46+08:00",
+   "extract": null,
+   "scores": {
+    "financing": 70,
+    "taiwan": 40,
+    "credibility": 100,
+    "education": 70,
+    "timeliness": 100
+   },
+   "score": 70.0,
+   "method": "rule",
+   "content_hash": "f3be4174b3de4728",
+   "tier": "green",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-12-10"
+   ],
+   "newsletter_candidate": false
+  },
   {
    "id": "7547f1ebafbf",
    "url": "https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261208~e1478da05e.en.html",
