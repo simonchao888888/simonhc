@@ -374,6 +374,23 @@
       "parser_version": "1.0",
       "topic": "data",
       "verification": "2026-12-09 於瀏覽器讀取 EG37M01／EF01M01／EF07M01／EG43M01，最新期別 2026M10（逾放比 2026M09）"
+    },
+    {
+      "source_id": "cbc_fx_api",
+      "priority": 1,
+      "institution": "中央銀行外匯局（資料來源：台北外匯經紀公司）",
+      "country": "TW",
+      "source_type": "api",
+      "endpoint": "https://cpx.cbc.gov.tw/api/OpenData/FTDOpenData_Day",
+      "update_frequency": "daily",
+      "poll_minutes": 360,
+      "rate_limit": "每日數次即可",
+      "authorization_requirements": "無",
+      "licensing_status": "政府資料開放授權條款-第1版（data.gov.tw 資料集 7232）",
+      "parser": "cbc_fx_day",
+      "parser_version": "1.0",
+      "topic": "data",
+      "verification": "2026-12-09 於瀏覽器讀取，JSON 陣列 {日期, NTD_USD}，最新 2026-12-08 為 32.979"
     }
   ],
   "indicators": [
@@ -547,15 +564,18 @@
       "unit": "新台幣／美元",
       "kind": "level",
       "freq": "daily",
-      "source_id": "fred_csv",
+      "source_id": "cbc_fx_api",
       "series": [
         "DEXTAUS"
       ],
-      "origin": "Federal Reserve H.10（經 FRED）",
-      "page": "https://fred.stlouisfed.org/series/DEXTAUS",
+      "origin": "中央銀行（台北外匯市場銀行間收盤）",
+      "page": "https://www.cbc.gov.tw/tw/lp-2151-1.html",
       "transform": "level",
-      "explain": "1 美元可兌換的新台幣。此序列為紐約中午買入匯率，與台北外匯市場收盤價略有差異；台北收盤價以中央銀行公布為準。",
-      "release": "Fed H.10 每週更新上週每日資料"
+      "explain": "1 美元在台北外匯市場銀行間交易的收盤價（新台幣）。數字變大代表新台幣貶值。若央行資料暫時取不到，改用 Fed H.10 紐約中午匯率並在頁面註明。",
+      "release": "每個台北外匯市場營業日收盤後更新",
+      "fallback_series": [
+        "DEXTAUS"
+      ]
     },
     {
       "id": "us_3m",

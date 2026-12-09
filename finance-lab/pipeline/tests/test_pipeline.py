@@ -214,6 +214,14 @@ class Dgbas(unittest.TestCase):
         self.assertEqual(parsers.roc_month("115/10"), "2026-10")
 
 
+class CbcFx(unittest.TestCase):
+    def test_day_api(self):
+        raw = '[{"日期":"20261207","NTD_USD":"32.955"},{"日期":"20261208","NTD_USD":"32.979"},{"日期":"bad","NTD_USD":"1"}]'.encode()
+        self.assertEqual(parsers.cbc_fx_day(raw)[-1], ("2026-12-08", 32.979))
+        with self.assertRaises(ValueError):
+            parsers.cbc_fx_day(b"[]")
+
+
 class CbcMonthlyCsv(unittest.TestCase):
     def test_real_layout(self):
         raw = ('"月","股票市場股價指數(民國５５年=１００)(１９６６=１００）-億元","本國銀行逾放比率-億元","消費者物價指數年增率"\n'

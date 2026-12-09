@@ -113,6 +113,17 @@ def build_one(ind: dict, prev: dict | None) -> dict:
         csv_url = next((u for u in urls if "csv" in u.lower()), urls[0])
         rows = parsers.consumer_loans_csv(fetch(csv_url, accept="*/*"))  # 央行伺服器對 Accept: text/csv 回 406
         out.update(value=round(rows[-1][1] / 100, 0), period=rows[-1][0], history=[{"date": d, "v": round(v / 100, 0)} for d, v in rows[-36:]])
+    elif sid == "cbc_fx_api":
+        # 台北外匯市場銀行間收盤匯率（央行 OpenData API）；取不到時改用 FRED 並標註來源
+        try:
+            obs = parsers.cbc_fx_day(fetch("https://cpx.cbc.gov.tw/api/OpenData/FTDOpenData_Day", accept="application/json"))
+            out["source_url"] = "https://data.gov.tw/dataset/7232"
+        except (FetchError, ValueError) as e:
+            log("indicators", "warn", f"usd_twd 央行匯率 API 失敗，改用 FRED：{e}")
+            obs = [(d, v) for d, v in fetch_fred(ind["fallback_series"], start)[ind["fallback_series"][0]] if v is not None]
+            out.update(origin="Federal Reserve H.10（經 FRED；央行資料暫時無法取得）", source_url="https://fred.stlouisfed.org/series/DEXTAUS")
+        hist = _monthly_last(obs)
+        out.update(value=obs[-1][1], period=obs[-1][0], history=[{"date": d, "v": v} for d, v in hist[-36:]])
     elif sid == "cbc_opendata_csv":
         # 央行經研處 OpenData 月資料（https://www.cbc.gov.tw/public/data/OpenData/經研處/*.csv，政府資料開放授權）
         rows = parsers.cbc_monthly_csv(fetch(ind["csv"], accept="*/*"), ind["column"])

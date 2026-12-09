@@ -320,3 +320,20 @@ def cbc_monthly_csv(raw: bytes, column: str) -> list[tuple[str, float]]:
     if not out:
         raise ValueError("CSV 沒有可用資料列")
     return sorted(out)
+
+
+def cbc_fx_day(raw: bytes) -> list[tuple[str, float]]:
+    """央行 OpenData API 銀行間收盤匯率日資料 [{"日期":"20261208","NTD_USD":"32.979"}] → [(YYYY-MM-DD, 匯率)]"""
+    import json as _json
+    rows = _json.loads(raw.decode("utf-8-sig") or "[]")
+    out = []
+    for r in rows:
+        d, v = str(r.get("日期", "")), str(r.get("NTD_USD", ""))
+        if re.fullmatch(r"\d{8}", d):
+            try:
+                out.append((f"{d[:4]}-{d[4:6]}-{d[6:]}", float(v)))
+            except ValueError:
+                continue
+    if not out:
+        raise ValueError("匯率 API 回傳沒有資料")
+    return sorted(out)
