@@ -58,6 +58,16 @@ curl -fsSL https://raw.githubusercontent.com/simonchao888888/simonhc/main/riskma
 repo 內沒有任何 API Key、密碼或權杖（已用 `git grep -nE "(api[_-]?key|secret|token|password)\s*[:=]"` 檢查）。未來的 D1、Resend、Turnstile 金鑰一律放 Cloudflare Worker Secrets，不進 GitHub。
 
 ## 上線紀錄
+
+### V3.0 上線（2026-12-09 19:30，業主於對話中同意）
+- 合併提交 `6eb7488`（分支 `risk-map-v3` 的 Sprint 1＋2 併入 main）；合併前的 main 是 `4ad1998`。只變更 `public/risk-map/` 與 `riskmap/`。
+- 上線後在正式網域檢查（2026-12-09 19:40 前後，以瀏覽器從 simonhc.com 直接讀取，略過快取）：
+  - sitemap 52 個網址＋新頁面、證據卡樣本、資料檔、主站 4 頁，共 64 個網址全部回應 200。
+  - 資料版本 `ad2c8ce1ff80`；事件 1,156 筆；三類資料 66／1,046／44；index.json 已有 `ev` 欄。
+  - 首頁事實列、分類入口、22 張縣市卡的數字與資料一致。
+  - 統計中心以網址 `?city=新竹市&view=residential` 開啟：顯示 12 筆、20 張圖表卡、14 張圖表與 6 個表格區塊全部繪出。
+- 回復方式：`git revert -m 1 6eb7488` 後推送 main；或 `git checkout 4ad1998 -- public/risk-map` 後提交。（本機已建立 tag `risk-map-v2.2-pre-v3`，但這個環境推不上標籤，請以上面的提交編號為準。）
+- 尚未在正式網域測試：Safari／WebKit、真實手機。
 - 2026-12-09：合併 V2（92827ba），正式網域驗證：30 個 sitemap 網址＋資料檔＋主站 5 頁全部 200；V1 舊連結轉址正常；台北篩選 94 筆、新竹市地圖 23 筆與資料一致；16 個統計區塊全部繪製；Console 無錯誤。
 - 修正 4a46073：首頁標題不重複品牌名、手機地圖縮放避開底部列表。
 - 修正 618f1ec：CSS／JS 以內容雜湊當版本（Worker 對資產回 `max-age=3600`，原本程式更新可能延遲一小時）。

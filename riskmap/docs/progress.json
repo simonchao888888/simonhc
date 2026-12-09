@@ -2,7 +2,7 @@
   "project": "台灣凶宅資料研究所 V3（Taiwan Property Incident Observatory）",
   "updated": "2026-12-09",
   "branch": "risk-map-v3",
-  "production": "V2 在線上（main）；V3 Sprint 1＋2 在分支 risk-map-v3，尚未上線，等業主同意",
+  "production": "V3.0 已上線（main 6eb7488，2026-12-09 19:30）；回復點為 main 4ad1998（V2）",
   "data": {
     "events": 1156,
     "A": 1126,
@@ -107,6 +107,7 @@
     "sprint2": "done（首頁重構、統計四大分類與交叉篩選、研究報告中心、政策頁、縣市頁）",
     "self_score": 61.5,
     "deferred": "Mac mini 多時段排程（業主指示延後）",
-    "blocked": "BLOCKERS 14–19"
+    "blocked": "BLOCKERS 14–19",
+    "live": "2026-12-09，正式網域 64 個網址檢查全部 200"
   }
 }
