@@ -16,7 +16,7 @@ def http_get(url, timeout=20, retries=3, min_interval=0.5, _last=[0.0]):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout) as r:
                 _last[0] = time.time(); return r.read()
-        except (urllib.error.URLError, TimeoutError, OSError) as e:
+        except Exception as e:           # 憑證、逾時、連線中斷、讀取不完整等，一律改用 curl 再試
             body = _curl(url, timeout)
             if body: _last[0] = time.time(); return body
             if i == retries - 1: raise
