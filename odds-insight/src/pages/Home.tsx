@@ -3,29 +3,46 @@ import { Link, useSeo } from '../lib/router';
 import { Art, HeroArt } from '../components/art';
 import { Btn, GradeBadge, Notice, Panel, Section, StatusPill, Wrap, fmtPct } from '../components/ui';
 import { CATEGORIES, GAMES, RESULT_META } from '../data/games';
-import { computeAll, RESULT_SPECS } from '../engine/registry';
-import { compute } from '../engine/registry';
+import { compute, computeAll } from '../engine/registry';
 import { TOOLS } from '../components/tools';
 import { LESSONS } from '../data/courses';
-import { ARTICLES, CHANGELOG, LOYALTY, MYTHS, REGIONS } from '../data/content';
-import { SOURCES } from '../data/sources';
-import py from '../data/python-crosscheck.json';
+import { ARTICLES, LOYALTY, MYTHS, REGIONS } from '../data/content';
 import { NewsletterForm } from './media';
+import { researchStats } from '../data/research-db';
 import { ArrowRight, Search, FlaskConical, Scale, ShieldCheck } from 'lucide-react';
 
-export function siteStats() {
-  const topics = CATEGORIES.flatMap((c) => c.topics);
-  const results = computeAll();
-  const sGrade = results.filter((r) => RESULT_META[r.id]?.grade === 'S').length;
-  const unconf = GAMES.reduce((s, g) => s + g.unconfirmed.length, 0);
-  const pyMatch = Object.entries(py as Record<string, { exact: string }>).filter(([id, v]) => compute(id).a.houseEdge.toString() === v.exact).length;
-  const dates = [...results.map((r) => RESULT_META[r.id]?.audited ?? ''), ...SOURCES.map((s) => s.accessed), ...CHANGELOG.map((c) => c.date)].sort();
-  return {
-    categories: CATEGORIES.length, topics: topics.length, topicsDone: topics.filter((t) => t.status === '研究完成').length,
-    ruleVersions: RESULT_SPECS.length, unconfirmed: unconf, sGrade, results: results.length,
-    tools: TOOLS.length, lessonsPublished: LESSONS.filter((l) => l.published).length, lessonsTotal: LESSONS.length,
-    lastUpdate: dates[dates.length - 1], sources: SOURCES.length, pyMatch, pyTotal: Object.keys(py).length, corrections: CHANGELOG.length,
-  };
+/** 舊名稱相容：首頁統計一律來自 data/research-db.ts 的 researchStats()。 */
+export const siteStats = researchStats;
+
+function EditorialFocus() {
+  const bj = compute('blackjack-inf-s17').a, tcp = compute('tcp-ante-A').a, vp96 = compute('video-poker-job-9-6').a;
+  const items = [
+    { id: 'blackjack-inf-s17', k: '21 點・無限副牌模型', t: '最佳策略下，莊家優勢 0.5704%', d: `淨贏 ${fmtPct(bj.pWin.toNumber(), 2)}、淨輸 ${fmtPct(bj.pLoss.toNumber(), 2)}、打平 ${fmtPct(bj.pPush.toNumber(), 2)}；TypeScript 與 Python 兩套程式逐位一致。` },
+    { id: 'tcp-ante-A', k: '三張撲克・Ante/Play', t: `4 億種組合枚舉：莊家優勢 ${fmtPct(tcp.houseEdge.toNumber(), 2)}`, d: '依馬里蘭州官方規則，C 與 Python 雙實作；最佳跟注門檻由程式算出為 Q-6-4。' },
+    { id: 'video-poker-job-9-6', k: '電子撲克・9/6 Jacks or Better', t: `返還率 ${fmtPct(vp96.rtp.toNumber(), 4)} 改以精確分數保存`, d: `補齊淨贏 ${fmtPct(vp96.pWin.toNumber(), 2)}、打平 ${fmtPct(vp96.pPush.toNumber(), 2)} 與標準差 ${vp96.sd.toFixed(3)}。` },
+  ];
+  return (
+    <section className="border-b border-line">
+      <Wrap className="grid gap-10 py-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:py-14">
+        <div>
+          <div className="font-[Inter] text-xs font-semibold tracking-[0.28em] text-gold">RESEARCH FOCUS・V3.1</div>
+          <h2 className="mt-3 text-[30px] font-bold leading-tight sm:text-[36px]">從「仍未確認」，<br />到可以自己重算。</h2>
+          <p className="mt-4 text-[16px] leading-relaxed text-mute">這一期完成三項研究。每一個數字都附規則版本、原文出處、精確分數與第二套程式的比對結果；研究程式可以下載，在自己的電腦上重跑。</p>
+          <div className="mt-6 flex flex-wrap gap-3"><Btn to="/evidence">研究證據中心<ArrowRight size={16} /></Btn><Btn to="/changelog" variant="ghost">本期修正紀錄</Btn></div>
+        </div>
+        <ol className="divide-y divide-line border-y border-line">
+          {items.map((x, i) => (
+            <li key={x.id} className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-3 py-5">
+              <span className="num pt-1 text-sm text-gold">{String(i + 1).padStart(2, '0')}</span>
+              <div><div className="text-xs tracking-wide text-mute">{x.k}</div>
+                <Link to={`/evidence/${x.id}`} className="mt-1 block text-[19px] font-semibold leading-snug hover:text-gold">{x.t}</Link>
+                <p className="mt-1.5 text-sm text-mute">{x.d}</p></div>
+            </li>
+          ))}
+        </ol>
+      </Wrap>
+    </section>
+  );
 }
 
 export default function Home() {
@@ -51,7 +68,7 @@ export default function Home() {
             </div>
             <Panel className="mt-8 grid max-w-xl grid-cols-[auto_minmax(0,1fr)] items-center gap-4 p-4">
               <div className="text-center"><div className="num text-[28px] font-semibold">{fmtPct(banker.a.pWin.toNumber(), 2)}</div><div className="text-xs text-mute">莊注勝率</div></div>
-              <div className="border-l border-line pl-4 text-sm">8 副牌百家樂莊注的勝率最高，但扣除 5% 佣金後，每下注 1 元的長期期望值是 <b className="num text-red">{banker.a.ev.toNumber().toFixed(4)}</b>。<GradeBadge g="S" compact /></div>
+              <div className="border-l border-line pl-4 text-sm">在 8 副牌百家樂的莊、閒、和三個主注中，莊注的勝率最高，但扣除 5% 佣金後，每下注 1 元的長期期望值是 <b className="num text-red">{banker.a.ev.toNumber().toFixed(4)}</b>。<GradeBadge g="S" compact /></div>
             </Panel>
           </div>
           <div className="aspect-[640/520] w-full"><HeroArt /></div>
@@ -61,21 +78,23 @@ export default function Home() {
       {/* 02 Dashboard */}
       <section className="border-b border-line bg-bg2">
         <Wrap className="py-8">
-          <div className="mb-5 flex flex-wrap items-baseline justify-between gap-2"><h2 className="text-lg font-semibold">研究資料庫現況</h2><span className="text-sm text-mute">即時由資料庫計算・最近更新 <span className="num">{st.lastUpdate}</span></span></div>
+          <div className="mb-5 flex flex-wrap items-baseline justify-between gap-2"><h2 className="text-lg font-semibold">研究資料庫現況 <Link to="/methodology" className="ml-1 align-middle text-xs font-normal text-gold hover:underline">統計口徑說明</Link></h2><span className="text-sm text-mute">即時由資料庫計算・最近更新 <span className="num">{st.lastUpdate}</span></span></div>
           <div className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-3 lg:grid-cols-6">
             {[
-              ['已收錄遊戲分類', `${st.categories}`, `${st.topics} 個研究主題，${st.topicsDone} 個完成`],
-              ['已建立規則版本', `${st.ruleVersions}`, `另有 ${st.unconfirmed} 項列為仍未確認`],
-              ['完成獨立驗證', `${st.sGrade}`, `S 級研究（共 ${st.results} 項計算結果）`],
-              ['已上線互動工具', `${st.tools}`, '全部使用虛擬數值'],
-              ['已發布課程', `${st.lessonsPublished}`, `共 ${st.lessonsTotal} 堂，其餘未發布`],
-              ['雙實作逐位比對', `${st.pyMatch}/${st.pyTotal}`, 'TypeScript × Python'],
+              ['研究主題', `${st.topicsTotal}`, `${st.topicsComplete} 個完成・${st.topicsPartial} 個部分完成（${st.categories} 大分類）`],
+              ['研究資料', `${st.records}`, `${st.formalRecords} 筆已計算・${st.unconfirmed} 筆仍未確認`],
+              ['完整數學指標', `${st.fullMetrics}`, st.partialMetrics ? `另有 ${st.partialMetrics} 筆只有部分指標` : '已計算的資料全部具備 7 項指標'],
+              ['雙實作逐位一致', `${st.dualImpl}/${st.formalRecords}`, `TS×Python ${st.dualTsPy}・C×Python ${st.dualCPy}`],
+              ['證據評級 S 級', `${st.grades.S}`, `A 級 ${st.grades.A}・未確認（D）${st.grades.D}`],
+              ['互動工具', `${st.tools}`, `已發布課程 ${st.lessonsPublished}／${st.lessonsTotal} 堂`],
             ].map(([l, v, s]) => (
               <div key={l} className="bg-panel p-4"><div className="text-[13px] text-mute">{l}</div><div className="num mt-1 text-[30px] font-semibold text-gold">{v}</div><div className="mt-0.5 text-xs text-mute">{s}</div></div>
             ))}
           </div>
         </Wrap>
       </section>
+
+      <EditorialFocus />
 
       {/* 03 Categories */}
       <Section kicker="ODDS MATH・全球遊戲數學資料庫" title="十大遊戲研究分類" lead="目錄存在不代表研究已完成。每一類都標示實際完成的主題數與證據狀態。" action={<Btn variant="ghost" to="/games">全部遊戲<ArrowRight size={16} /></Btn>}>
@@ -115,7 +134,7 @@ export default function Home() {
           <div>
             <div className="font-[Inter] text-xs font-semibold tracking-[0.24em] text-gold">ODDS INTELLIGENCE TERMINAL</div>
             <h2 className="mt-2 text-[26px] font-bold sm:text-[32px]">勝算數據研究終端</h2>
-            <p className="mt-3 text-mute">{st.results + 2} 項已計算結果與 {st.unconfirmed} 項仍未確認項目，用同一套 20 個欄位呈現：規則版本、結算單位、淨贏／淨輸／打平、期望值、莊家優勢、RTP、波動率、分母、公式、方法、來源、查核日期、證據評級、研究限制與修正歷史。</p>
+            <p className="mt-3 text-mute">{st.formalRecords} 筆已計算結果與 {st.unconfirmed} 筆仍未確認項目，用同一套 20 個欄位呈現：規則版本、結算單位、淨贏／淨輸／打平、期望值、莊家優勢、RTP、波動率、分母、公式、方法、來源、查核日期、證據評級、研究限制與修正歷史。</p>
             <Btn to="/terminal" className="mt-6">打開研究終端<ArrowRight size={16} /></Btn>
           </div>
           <div className="overflow-hidden rounded-xl border border-line bg-[#060b15] p-4 font-mono text-[12.5px] leading-relaxed text-[#c9d4e3]" aria-hidden="true">
@@ -186,7 +205,7 @@ export default function Home() {
             <p className="mt-3 text-mute">每一份研究都經過規則正規化、獨立數學核算與官方來源驗證。三份 AI 答案一致但與獨立核算不符，判定仍是錯誤。</p>
             <div className="mt-6 grid grid-cols-3 gap-4">
               <div><div className="num text-[28px] font-semibold text-gold">{st.sources}</div><div className="text-xs text-mute">已登錄原始來源</div></div>
-              <div><div className="num text-[28px] font-semibold text-gold">{st.pyMatch}/{st.pyTotal}</div><div className="text-xs text-mute">雙語言逐位一致</div></div>
+              <div><div className="num text-[28px] font-semibold text-gold">{st.dualImpl}/{st.formalRecords}</div><div className="text-xs text-mute">雙實作逐位一致</div></div>
               <div><div className="num text-[28px] font-semibold text-gold">{st.corrections}</div><div className="text-xs text-mute">公開修正紀錄</div></div>
             </div>
             <div className="mt-6 flex flex-wrap gap-3"><Btn to="/audit"><ShieldCheck size={16} />審核中心</Btn><Btn variant="ghost" to="/methodology">研究方法</Btn><Btn variant="ghost" to="/changelog">修正紀錄</Btn></div>
@@ -271,7 +290,7 @@ function MythsInteractive() {
           <input id="hm-p" type="range" min={50} max={99} value={p} onChange={(e) => setP(Number(e.target.value))} />
           <div className="mt-4 grid grid-cols-2 gap-4"><div><div className="text-xs text-mute">每局期望值</div><div className={`num text-[32px] font-semibold ${ev < 0 ? 'text-red' : 'text-green'}`}>{ev.toFixed(2)}</div></div><div><div className="text-xs text-mute">損益兩平勝率</div><div className="num text-[32px] font-semibold text-gold">90.91%</div></div></div>
           <div className="mt-4 h-3 overflow-hidden rounded bg-bg2"><div className="h-3 rounded-r" style={{ width: `${((p - 50) / 49) * 100}%`, background: ev < 0 ? 'var(--red)' : 'var(--green)' }} /></div>
-          <p className="mt-4 text-sm text-mute">勝率要超過 90.91%，期望值才會轉正。在那之前，「大部分時間都在贏」與「長期一定虧」同時成立。</p>
+          <p className="mt-4 text-sm text-mute">勝率要超過 90.91%，期望值才會轉正。在那之前，「大部分時間都在贏」與「長期期望值為負」可以同時成立。</p>
         </>) : (() => { const m = MYTHS.find((x) => x.id === open)!; return (<>
           <div className="text-sm font-semibold text-gold">數學說明</div>
           <p className="mt-3 text-[17px]">{m.truth}</p>

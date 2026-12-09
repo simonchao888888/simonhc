@@ -1,9 +1,10 @@
 {
   "name": "odds-insight",
-  "version": "2.0.0",
+  "version": "3.1.0",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite-node scripts/gen-precomputed.ts && vite build && vite build --ssr src/entry-server.tsx && node scripts/prerender.mjs",
+    "build": "node scripts/build.mjs",
+    "evidence": "node scripts/run-evidence.mjs",
     "test": "vitest run",
     "preview": "vite preview",
     "build:single": "SINGLE=1 vite build"

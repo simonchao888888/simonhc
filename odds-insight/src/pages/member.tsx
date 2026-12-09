@@ -33,9 +33,11 @@ export function Membership() {
             );
           })}
         </div>
+        <Panel className="mt-8 p-6"><h2 className="text-lg font-bold">永遠不放在付費牆後面</h2>
+          <ul className="mt-3 grid gap-2 text-sm sm:grid-cols-2">{['基礎研究數據與精確計算結果', '原始來源、章節與原文核對紀錄', '風險揭露與成癮求助資訊', '重大修正與全部修正紀錄', '研究程式與 JSON／CSV 資料', '研究限制與「仍未確認」清單'].map((x) => <li key={x} className="flex gap-2"><Check size={18} className="mt-0.5 shrink-0 text-green" />{x}</li>)}</ul></Panel>
         <div className="mt-8 grid gap-5 lg:grid-cols-2">
           <Panel className="p-6"><h2 className="text-xl font-bold">勝算學院課程</h2><p className="mt-2 text-sm text-mute">基礎課程 <span className="num">NT$2,980</span>、進階研究課程 <span className="num">NT$9,800</span>（測試價格）。6 堂免費課程永久開放。</p><Btn variant="ghost" to="/academy" className="mt-4">查看課程</Btn></Panel>
-          <Panel className="p-6"><h2 className="text-xl font-bold">B2B 企業及教育授權</h2><p className="mt-2 text-sm text-mute">統計教材、數學研究工具、資料庫與教育授權。歡迎學校、媒體與研究單位洽詢（正式聯絡管道建置中）。</p></Panel>
+          <Panel className="p-6"><h2 className="text-xl font-bold">教育機構授權</h2><p className="mt-2 text-sm text-mute">課堂使用的機率統計教材、習題與研究工具授權，可依課綱客製題目。研究數據本身免費公開，授權費用只涵蓋教材整理、課程設計與客製研究（測試方案，正式聯絡管道建置中）。</p></Panel>
         </div>
         <Panel className="mt-8 p-6"><h2 className="mb-2 text-lg font-bold">我們不做的營收模式</h2><p className="text-sm text-mute">不設計娛樂城代理、博弈導流佣金、代客投注，或依玩家投注量分潤的營收模式。詳見 <Link to="/legal" className="text-gold hover:underline">法律及利益揭露</Link>。</p></Panel>
       </Wrap>

@@ -45,6 +45,13 @@ export const RESULT_META: Record<string, { grade: Grade; status: VerifyStatus; s
   'tcp-pairplus-40-30-6-4-1': { grade: 'A', status: '條件式成立', sources: [], audited: '2026-12-09' },
   'tcp-pairplus-40-30-6-3-1': { grade: 'A', status: '條件式成立', sources: [], audited: '2026-12-09' },
   'fish-prawn-crab': { grade: 'A', status: '條件式成立', sources: [], audited: '2026-12-09' },
+  'tcp-ante-A': { grade: 'S', status: '官方規則＋獨立精確計算', sources: ['md-tcp', 'ma-tcp', 'woo-tcp'], audited: '2026-12-10', note: '跟注門檻由求解器逐手比較得出，結果為 Q-6-4 以上跟注；以 Ante 計的莊家優勢與 Wizard of Odds 公布的 3.37% 一致。' },
+  'tcp-ante-B': { grade: 'S', status: '官方規則＋獨立精確計算', sources: ['md-tcp', 'woo-tcp'], audited: '2026-12-10' },
+  'tcp-ante-C': { grade: 'S', status: '官方規則＋獨立精確計算', sources: ['md-tcp', 'woo-tcp'], audited: '2026-12-10' },
+  'blackjack-inf-s17': { grade: 'A', status: '條件式成立', sources: ['bodhi-bj', 'uci-thorp'], audited: '2026-12-10', note: '無限副牌模型：每張牌的機率不受已發出的牌影響，與 6–8 副牌的真實牌靴有小幅差異；6–8 副牌的精確值仍未確認。' },
+  'blackjack-inf-h17': { grade: 'A', status: '條件式成立', sources: ['uci-thorp'], audited: '2026-12-10', note: '無限副牌模型；H17 版本尚未找到可逐列對照的公開表格，只有雙語言實作互相驗證。' },
+  'video-poker-job-9-6': { grade: 'A', status: '條件式成立', sources: ['datagenetics-vp', 'arxiv-vp'], audited: '2026-12-10', note: '派彩表為常見公開版本，未取得特定機台官方文件。返還率與 DataGenetics 公布值一致；多個保留方式期望值相同時取第一個，淨贏／淨輸／打平分布可能隨取捨規則有極小差異（返還率不受影響）。' },
+  'video-poker-job-8-5': { grade: 'A', status: '條件式成立', sources: ['datagenetics-vp'], audited: '2026-12-10', note: '同 9/6 版本的限制。' },
 };
 
 export interface Topic { name: string; slug?: string; status: '研究完成' | '部分完成' | '研究中' | '目錄' }
@@ -54,13 +61,13 @@ export const CATEGORIES: Category[] = [
   { slug: 'baccarat', zh: '百家樂', en: 'Baccarat', art: 'baccarat', blurb: '固定補牌規則下的有限牌組組合數學，最適合入門「勝率 ≠ 期望值」。', topics: [
     { name: '標準百家樂（8 副牌）', slug: 'baccarat', status: '研究完成' }, { name: '六副牌版本', slug: 'baccarat', status: '研究完成' }, { name: 'EZ Baccarat 免佣', slug: 'baccarat', status: '研究完成' }, { name: 'Dragon 7 / Panda 8 旁注', slug: 'baccarat', status: '研究完成' }, { name: 'Super 6 免佣', status: '部分完成' }, { name: '迷你百家樂', status: '目錄' }, { name: '龍虎', status: '研究中' }, { name: '對子旁注', slug: 'baccarat', status: '部分完成' } ] },
   { slug: 'blackjack', zh: '21 點', en: 'Blackjack', art: 'blackjack', blurb: '玩家決策會改變期望值，必須以完整策略模型計算，不能套用固定勝率。', topics: [
-    { name: '莊家最終點數分布', slug: 'blackjack', status: '部分完成' }, { name: '天生 21 點機率', slug: 'blackjack', status: '研究完成' }, { name: '基本策略莊家優勢', status: '研究中' }, { name: 'Spanish 21', status: '目錄' }, { name: 'Pontoon', status: '目錄' }, { name: 'S17 / H17 規則差異', slug: 'blackjack', status: '部分完成' } ] },
+    { name: '莊家最終點數分布', slug: 'blackjack', status: '研究完成' }, { name: '天生 21 點機率', slug: 'blackjack', status: '研究完成' }, { name: '最佳策略莊家優勢（無限副牌）', slug: 'blackjack', status: '研究完成' }, { name: '6／8 副牌精確莊家優勢', status: '研究中' }, { name: 'Spanish 21', status: '目錄' }, { name: 'Pontoon', status: '目錄' }, { name: 'S17 / H17 規則差異', slug: 'blackjack', status: '研究完成' } ] },
   { slug: 'roulette', zh: '輪盤', en: 'Roulette', art: 'roulette', blurb: '單零、雙零、三零與法式規則，用最簡單的分數看懂莊家優勢從哪來。', topics: [
     { name: '大六輪 Big Six Wheel', slug: 'big-six', status: '研究完成' }, { name: '歐式單零', slug: 'roulette', status: '研究完成' }, { name: '美式雙零', slug: 'roulette', status: '研究完成' }, { name: '三零輪盤', slug: 'roulette', status: '研究完成' }, { name: 'La Partage', slug: 'roulette', status: '研究完成' }, { name: 'En Prison', slug: 'roulette', status: '研究完成' } ] },
   { slug: 'dice', zh: '骰子遊戲', en: 'Dice Games', art: 'dice', blurb: '216 種三骰結果與 36 種雙骰結果，可以完整枚舉、逐一驗證。', topics: [
     { name: '骰寶（大小、單骰、圍骰）', slug: 'sic-bo', status: '研究完成' }, { name: 'Craps', slug: 'craps', status: '研究完成' }, { name: 'Bac Bo', status: '研究中' }, { name: '魚蝦蟹', slug: 'fish-prawn-crab', status: '研究完成' } ] },
   { slug: 'poker', zh: '撲克', en: 'Poker', art: 'poker', blurb: '對莊遊戲可算莊家優勢；玩家對玩家的撲克則看抽水與賽局理論。', topics: [
-    { name: '三張撲克 Pair Plus', slug: 'three-card-poker', status: '研究完成' }, { name: '三張撲克 Ante/Play', status: '研究中' }, { name: '德州撲克起手牌機率與抽水', slug: 'texas-holdem', status: '研究完成' }, { name: '奧馬哈', status: '目錄' }, { name: '加勒比撲克', status: '目錄' }, { name: '牌九撲克', status: '目錄' } ] },
+    { name: '三張撲克 Pair Plus', slug: 'three-card-poker', status: '研究完成' }, { name: '三張撲克 Ante/Play', slug: 'three-card-poker', status: '研究完成' }, { name: '德州撲克起手牌機率與抽水', slug: 'texas-holdem', status: '研究完成' }, { name: '奧馬哈', status: '目錄' }, { name: '加勒比撲克', status: '目錄' }, { name: '牌九撲克', status: '目錄' } ] },
   { slug: 'electronic', zh: '電子遊戲', en: 'Electronic Games', art: 'electronic', blurb: 'RTP 是長期理論值；電子撲克依賴最佳策略，老虎機則取決於未公開的派彩設定。', topics: [
     { name: 'Jacks or Better 9/6、8/5', slug: 'video-poker', status: '研究完成' }, { name: '五張牌型發牌機率', slug: 'video-poker', status: '研究完成' }, { name: 'Deuces Wild', status: '目錄' }, { name: 'Bonus Poker', status: '目錄' }, { name: '老虎機 RTP 與波動', slug: 'slots', status: '部分完成' }, { name: '累積獎池', status: '研究中' } ] },
   { slug: 'japan', zh: '日本遊技機', en: 'Pachinko & Pachislot', art: 'pachinko', blurb: '柏青哥、柏青嫂與公營競技屬不同法律框架，本站先建立制度研究，不發布未經查證的出玉率。', topics: [
@@ -208,38 +215,40 @@ export const GAMES: GameRecord[] = [
   },
   {
     slug: 'three-card-poker', zh: '三張撲克', en: 'Three Card Poker', category: 'poker', art: 'poker', depth: 'full',
-    summary: 'Pair Plus 注只看自己的三張牌，C(52,3) = 22,100 種組合可完整枚舉。',
+    summary: 'Pair Plus 只看自己的三張牌（22,100 種組合）；Ante/Play 要和莊家比牌，本站以 C 語言枚舉全部 407,170,400 種玩家×莊家組合，並以 Python 獨立重算。',
     origin: '1990 年代由 Derek Webb 設計並推廣的對莊撲克遊戲。',
     history: '派彩表在不同場館有多種版本，同花派彩 4 或 3 就讓莊家優勢相差約 5 個百分點。',
     culture: '在美國與英國賭場普及；亞洲部分場館也有提供。',
-    rules: ['Pair Plus：對子以上即依派彩表付款，與莊家牌無關。', '三張牌排序：同花順 > 三條 > 順子 > 同花 > 對子 > 高牌（三張牌時順子比同花稀有）。'],
-    variants: [{ name: '40-30-6-4-1', region: '常見', diff: '優勢 2.32%' }, { name: '40-30-6-3-1', region: '常見', diff: '優勢 7.28%' }],
-    settlement: '每局為一個結算單位。', resultIds: ['tcp-pairplus-40-30-6-4-1', 'tcp-pairplus-40-30-6-3-1'],
-    denominator: 'C(52,3) = 22,100 種組合',
-    formulas: [{ title: 'Pair Plus EV', tex: 'EV = Σ 派彩ₖ·Nₖ/22100 − 16440/22100' }],
-    method: '程式完整列舉 22,100 手牌並分類，測試確認每類數量。',
+    rules: ['Pair Plus：對子以上即依派彩表付款，與莊家牌無關。', '三張牌排序：同花順 > 三條 > 順子 > 同花 > 對子 > 高牌（三張牌時順子比同花稀有）；A-K-Q 為最大順子、A-2-3 為最小順子（馬里蘭規則 Ch.6）。', 'Ante/Play：看牌後選擇下與 Ante 等額的 Play 跟注，或放棄並輸掉 Ante（Ch.11 §B–C）。', '莊家需 Q 高以上才「達標」；未達標時 Ante 付 1:1、Play 退回；達標時比牌，玩家勝則 Ante、Play 各付 1:1，莊家勝則兩注皆輸，平手退回（Ch.11 §D(3)）。', 'Ante Bonus：只要有下 Play，不論是否勝過莊家，依表 A（5-4-1）、B（5-3-1）或 C（4-3-1）支付同花順／三條／順子（Ch.12 §B）。'],
+    variants: [{ name: 'Pair Plus 40-30-6-4-1', region: '常見', diff: '莊家優勢 2.32%' }, { name: 'Pair Plus 40-30-6-3-1', region: '常見', diff: '莊家優勢 7.28%' }, { name: 'Ante Bonus 表 A／B／C', region: '馬里蘭州（場館擇一）', diff: '以 Ante 計 3.3730%／3.6083%／3.8255%' }],
+    settlement: '每局為一個結算單位。Ante/Play 的莊家優勢以「初始 Ante 1 單位」為分母；跟注時總投入變成 2 單位，因此另列「以平均總投入計」的數值，兩者不可混用。', resultIds: ['tcp-pairplus-40-30-6-4-1', 'tcp-pairplus-40-30-6-3-1', 'tcp-ante-A', 'tcp-ante-B', 'tcp-ante-C'],
+    denominator: 'Pair Plus：C(52,3) = 22,100；Ante/Play：22,100 × C(49,3) = 22,100 × 18,424 = 407,170,400 種組合',
+    formulas: [{ title: 'Pair Plus EV', tex: 'EV = Σ 派彩ₖ·Nₖ/22100 − 16440/22100' }, { title: '單手跟注期望值', tex: 'E[跟注 | 手牌 h] = Σ_莊家牌 [未達標·(1+B) + 勝·(2+B) + 負·(B−2) + 平·B] ÷ 18,424', note: 'B 為該手牌的 Ante Bonus 倍數；不跟注的淨損益固定為 −1。' }, { title: '最佳策略', tex: '跟注 ⇔ E[跟注 | h] > −1（精確整數比較）→ 結果為 Q-6-4 以上' }, { title: '以總投入計', tex: 'HE_總投入 = −EV ÷ (1 + P(跟注))，P(跟注) = 14,900/22,100' }],
+    method: 'Pair Plus：TypeScript 與 Python 各自列舉 22,100 手牌。Ante/Play：C 語言求解器（python/tcp_solver.c，約 2 秒）枚舉 407,170,400 種組合，逐手決定是否跟注；Python＋numpy（python/tcp_check.py）以不同的牌型判斷寫法獨立重算，期望值分子逐位相同。',
     mistakes: ['以五張撲克的牌型排名套用到三張撲克。'],
-    limitations: ['Ante/Play 需要莊家資格與玩家策略的完整枚舉（約 4 億種組合），尚未完成。'],
-    sources: [], officialRule: '派彩表依場館', audited: '2026-12-09', grade: 'A', corrections: [], lessons: ['house-edge'],
-    unconfirmed: [{ item: 'Ante/Play 莊家優勢', missing: '需完整枚舉玩家 22,100 × 莊家 18,424 種組合並納入 Q-6-4 策略；尚未實作。' }],
+    limitations: ['Pair Plus 派彩表依場館，本站列出的兩版未取得特定場館官方文件。', 'Ante/Play 依馬里蘭州 Standard Rules v1.4；其他司法管轄區的 Ante Bonus 表或 Six Card Bonus 未納入。', '假設單一玩家與莊家對局，不研究玩家之間交換牌資訊（屬違規行為）。'],
+    sources: ['md-tcp', 'ma-tcp', 'woo-tcp'], officialRule: 'Maryland Lottery and Gaming《Three Card Poker Standard Rules》v1.4（Ch.6、Ch.11、Ch.12）', audited: '2026-12-10', grade: 'S',
+    corrections: [{ date: '2026-12-10', text: 'V3.1：Ante/Play 由「仍未確認」改為官方規則＋C／Python 雙實作精確枚舉（S 級）。' }], lessons: ['house-edge'],
+    unconfirmed: [],
   },
   {
-    slug: 'blackjack', zh: '21 點', en: 'Blackjack', category: 'blackjack', art: 'blackjack', depth: 'partial',
-    summary: '玩家每一步的決策都會改變期望值。在完成完整策略模型以前，本站不發布任何「21 點勝率」或莊家優勢數字。',
+    slug: 'blackjack', zh: '21 點', en: 'Blackjack', category: 'blackjack', art: 'blackjack', depth: 'full',
+    summary: '玩家每一步的決策都會改變期望值，所以必須先選定規則版本、再求最佳策略。本站以「無限副牌」模型，用 TypeScript 與 Python 兩套獨立程式精確求出最佳策略下的期望值與完整輸贏分布。',
     origin: '與法國的 Vingt-et-un 有關，20 世紀在美國賭場定型。',
     history: '1962 年 Edward O. Thorp 出版《Beat the Dealer》，以電腦計算證明有限牌組的條件機率會讓期望值隨牌靴變動，促使賭場增加牌副數與調整規則。',
     culture: '是「規則差異會實質改變數學」的經典例子：S17/H17、3:2/6:5 派彩、可否加倍與分牌都會影響結果。',
-    rules: ['目標是點數比莊家接近 21 且不爆牌。', '天生 21 點（A＋10 點牌）通常付 3:2，部分桌付 6:5。', '莊家在 17 點的處理分為 S17（停）與 H17（軟 17 補牌）。'],
-    variants: [{ name: 'S17 / H17', region: '各地', diff: '莊家爆牌率與最終分布不同（見下表）' }, { name: '3:2 / 6:5 天生 21', region: '各地', diff: '對玩家期望值影響顯著（尚未量化發布）' }, { name: 'Spanish 21、Pontoon', region: '各地', diff: '牌組與規則不同，需獨立建模' }],
-    settlement: '一手牌可能因分牌、加倍產生多筆追加投入，必須以「初始下注」與「總投入」分別建模，不可混用。',
-    resultIds: [], denominator: '依策略模型而定（尚未完成）',
-    formulas: [{ title: '天生 21 點（d 副牌）', tex: 'P = 2 · (4d/52d) · (16d/(52d−1))' }, { title: '莊家分布（無限副牌近似）', tex: 'f(總點, 軟/硬) 遞迴至 ≥17 或爆牌' }],
-    method: '已完成：天生 21 點精確機率、無限副牌莊家最終點數分布（遞迴）。未完成：玩家完整策略期望值。',
-    mistakes: ['「21 點勝率約 42%」——這種數字缺少規則、策略、分母與平手處理，無法驗證。', '把分牌後的兩手輸贏當成一筆初始下注的結果。'],
-    limitations: ['莊家分布採無限副牌近似，與 6–8 副牌結果有微小差異。'],
-    sources: ['uci-thorp'], officialRule: '尚未選定基準規則版本', audited: '2026-12-09', grade: 'D', corrections: [{ date: '2026-12-09', text: '移除舊版通用「21 點勝率」欄位，改為仍未確認。' }],
+    rules: ['目標是點數比莊家接近 21 且不爆牌。', '天生 21 點（首兩張 A＋10 點牌）本模型付 3:2；部分桌付 6:5，數學結果完全不同。', '莊家在軟 17 的處理分為 S17（停）與 H17（補牌）；本站兩版都計算。', '本模型：莊家明牌為 A 或 10 時先偷看底牌，莊家天生 21 點時只輸初始下注。', '本模型：任意兩張可加倍、可分牌一次（不可再分）、分牌後可加倍、分 A 每手只補一張、不可投降、不買保險。'],
+    variants: [{ name: 'S17（無限副牌）', region: '模型', diff: '本站求解：莊家優勢 0.5704%' }, { name: 'H17（無限副牌）', region: '模型', diff: '本站求解：莊家優勢 0.7892%' }, { name: '6／8 副牌、再分牌、投降、6:5', region: '各地', diff: '仍未確認（需有限牌組模型）' }],
+    settlement: '一局可能因加倍、分牌產生追加投入。本站的期望值與莊家優勢以「初始下注 1 單位」為分母，追加投入的輸贏計入淨損益；淨贏／淨輸／打平以「整局淨損益」的正負判斷（分牌後一贏一輸視為打平）。',
+    resultIds: ['blackjack-inf-s17', 'blackjack-inf-h17'], denominator: '每局初始下注 1 單位；無限副牌下每張牌點數 A–9 機率各 1/13、10 點牌 4/13',
+    formulas: [{ title: '天生 21 點（無限副牌）', tex: 'P = 2 · (1/13) · (4/13) = 8/169' }, { title: '莊家最終點數', tex: 'f(總點, 軟/硬) 遞迴至 ≥17（H17 版本軟 17 續補）或爆牌；明牌 A/10 時以「非天生 21 點」為條件' }, { title: '最佳行動', tex: 'V(手牌) = max{ 停牌, 要牌, 加倍, 分牌 }，每一項都是對莊家條件分布的精確期望值' }, { title: '整局期望值', tex: 'EV = Σ_明牌 P(明牌) · [ P(莊天生21)·(−1 + P(玩家天生21)) + P(非天生21)·E[最佳策略] ]' }],
+    method: '精確計算（非模擬）：src/engine/blackjack.ts 以「狀態機率表」推進莊家分布、由高點數往低點數求最佳行動；python/blackjack_inf.py 以遞迴方式獨立實作。兩者輸出的期望值分數與 10 種淨損益的機率逐位相同。S17 版本另與公開文獻的無限副牌表格三列數值一致：只停／要牌 −2.421%、加倍 −1.087%、分牌一次 −0.570%。',
+    mistakes: ['「21 點勝率約 42%」——這種數字缺少規則、策略、分母與平手處理，無法驗證。本站的淨贏機率 43.29% 是「整局淨損益為正」的機率，條件寫在規則版本中。', '把分牌後的兩手輸贏當成兩筆獨立的初始下注。', '把無限副牌的數值直接當成 6 副牌或 8 副牌的精確值。'],
+    limitations: ['無限副牌模型：牌靴中已發出的牌不影響後續機率；6–8 副牌的真實數值會略有不同，仍未確認。', '最佳策略以「總點數＋是否軟牌」為依據（無限副牌下即為最佳）；未研究算牌或牌靴深度變化，本站也不提供任何現場下注指令。', '未包含投降、再分牌、6:5 派彩、歐式不偷看底牌（ENHC）等規則。'],
+    sources: ['bodhi-bj', 'uci-thorp'], officialRule: '本站研究模型（非特定場館官方規則）；規則條件逐條列於上方', audited: '2026-12-10', grade: 'A',
+    corrections: [{ date: '2026-12-09', text: '移除舊版通用「21 點勝率」欄位，改為仍未確認。' }, { date: '2026-12-10', text: 'V3.1：完成無限副牌最佳策略模型（S17／H17），雙語言實作逐位一致。' }],
     lessons: ['ap-history', 'blackjack-decision'],
-    unconfirmed: [{ item: '基本策略莊家優勢', missing: '需選定規則版本（牌副數、S17/H17、DAS、投降、再分牌）並完成組合相依策略枚舉。' }, { item: '「勝率」', missing: '需定義是否含平手、是否以初始下注或每手為分母。' }],
+    unconfirmed: [{ item: '6／8 副牌精確莊家優勢', missing: '需有限牌組的組合相依（composition-dependent）計算，並逐一指定再分牌、投降等規則。' }, { item: '6:5 派彩與投降版本', missing: '需另外建立規則版本並重跑雙實作。' }],
   },
   {
     slug: 'video-poker', zh: '電子撲克', en: 'Video Poker (Jacks or Better)', category: 'electronic', art: 'electronic', depth: 'full',
@@ -250,7 +259,7 @@ export const GAMES: GameRecord[] = [
     rules: ['發 5 張牌（單副 52 張），可保留任意張數後補牌一次，共 32 種保留方式。', '依最終牌型對照派彩表；J 以上一對才有派彩。', '最大投注時皇家同花順每單位付 800（4000／5），否則較低。'],
     variants: [{ name: '9/6 Jacks or Better', region: '各地', diff: '本站求解：99.5439%' }, { name: '8/5 Jacks or Better', region: '各地', diff: '本站求解：97.2984%' }, { name: 'Deuces Wild、Bonus Poker', region: '各地', diff: '尚未求解' }],
     settlement: '每手為一個結算單位，返還率以「每投入 1 單位（最大投注）」計；本遊戲沒有追加投入，初始投入＝總投入。',
-    resultIds: [],
+    resultIds: ['video-poker-job-9-6', 'video-poker-job-8-5'],
     denominator: '起手牌 C(52,5) = 2,598,960；每種保留的補牌組合 C(47, 5−k)',
     formulas: [{ title: '每種保留的期望派彩', tex: 'E[派彩 | 保留 H] = Σ_{S⊆D} (−1)^{|S|} · T(H∪S) ÷ C(47, 5−|H|)', note: 'T(X) 為「包含 X 的所有五張牌」的派彩總和；D 為棄掉的牌。包含排除原理排除了補到棄牌的情況。' }, { title: '最佳策略返還率', tex: 'RTP = (1 / 2,598,960) · Σ_起手牌 max_H E[派彩 | 保留 H]' }, { title: '發牌即皇家同花順', tex: 'P = 4 / 2,598,960 ≈ 1 / 649,740' }],
     method: 'C 語言精確求解（python/vp_solver.c，約 4 秒）：第一步計算 2,598,960 種最終牌型的派彩並累加到每個子集合；第二步對每手起手牌的 32 種保留以包含排除原理求期望值並取最大。結果與 DataGenetics 公布的 99.543904% 一致。',
@@ -349,5 +358,5 @@ export const gameBySlug = (s: string) => GAMES.find((g) => g.slug === s);
 /** 研究終端顯示用的地區欄位 */
 export const GAME_REGION: Record<string, string> = {
   baccarat: '美國麻州（MGC 官方規則）', roulette: '歐式／美式／法式（通用規則）', 'big-six': '美國科羅拉多、馬里蘭（官方規則）', 'sic-bo': '亞洲常見（派彩表為假設版本）',
-  craps: '美國（通用規則）', 'three-card-poker': '各地（派彩表依場館）', 'fish-prawn-crab': '華人與東南亞（民間遊戲）',
+  craps: '美國（通用規則）', 'three-card-poker': '美國馬里蘭州（Ante/Play 官方規則）；Pair Plus 依場館', blackjack: '研究模型（無限副牌）', 'video-poker': '各地（派彩表依機台）', 'fish-prawn-crab': '華人與東南亞（民間遊戲）',
 };

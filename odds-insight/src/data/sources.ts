@@ -2,8 +2,26 @@
 export type SourceType = '官方規則' | '官方機關' | '學術/圖書館' | '第三方研究' | '新聞媒體' | '官方會員條款';
 export interface Source {
   id: string; title: string; publisher: string; url: string; type: SourceType;
-  accessed: string; usedFor: string; status: '有效' | '待人工點閱' | '內容有疑義';
+  accessed: string; usedFor: string; status: '有效' | '待人工點閱' | '內容有疑義' | '已被官方來源取代';
 }
+
+/** 原文支持度：不只檢查網址存在，而是記錄「原文的哪一段支持哪一個數字或規則」。 */
+export interface SourceSupport { checked: string; verdict: '支持' | '部分支持' | '不支持'; locator: string; claim: string; method: string }
+const READ = '以網頁讀取工具取得原文後逐項比對';
+export const SOURCE_SUPPORT: Record<string, SourceSupport> = {
+  'md-tcp': { checked: '2026-12-10', verdict: '支持', locator: 'Ch.6 §B、§D；Ch.11 §B–D(3)；Ch.12 §B', claim: '牌型順序、A-2-3 最小順子、Q 高達標、Ante/Play 結算、Ante Bonus 表 A/B/C（5-4-1、5-3-1、4-3-1）', method: READ },
+  'ma-tcp': { checked: '2026-12-10', verdict: '部分支持', locator: 'Sec. 3、10(b)、11(a)(1)', claim: '牌型順序、不跟注輸掉 Ante、Q 高達標；平手結算與 Ante Bonus 表在讀取的文字中不完整', method: READ },
+  'woo-tcp': { checked: '2026-12-10', verdict: '支持', locator: 'Ante Bonus 表格', claim: '5-4-1 為 3.37%（風險元素 2.01%）、5-3-1 為 3.61%、4-3-1 為 3.83%；Q-6-4 以上跟注', method: READ },
+  'bodhi-bj': { checked: '2026-12-10', verdict: '部分支持', locator: '6.3.1 Expected Returns 表格', claim: '無限副牌：−2.421%、−1.087%、−0.570%（分牌一次）三列與本站 S17 模型一致；原文未寫明 S17／DAS 等條件', method: READ },
+  'hilton-terms': { checked: '2026-12-10', verdict: '支持', locator: 'General 第 17 條（Effective Date: July 15, 2026）', claim: '任何連續 24 個月無 (a)–(d) 活動即沒收全部點數；5 年後可由 Hilton 決定移除會籍', method: READ },
+  'hilton-faq': { checked: '2026-12-10', verdict: '支持', locator: 'FAQ「What is the Point Expiration Policy?」', claim: '帳戶連續 24 個月無活動，點數全數到期', method: READ },
+  'marriott-terms': { checked: '2026-12-10', verdict: '支持', locator: 'Section 1.4 Qualifying Activity and Account Inactivity（Updated October 2026）', claim: '連續 24 個月無 Qualifying Activity 即沒收；贈送、轉讓、收到點數不算活動', method: READ },
+  'hyatt-pr': { checked: '2026-12-10', verdict: '部分支持', locator: '2020 年新聞稿', claim: '一般政策為 24 個月無活動即沒收；屬舊版說明，現行條款原文未讀取成功', method: READ },
+  'co-rule27': { checked: '2026-12-09', verdict: '支持', locator: 'Rule 27（Big Six Wheel）格數與派彩', claim: '54 格（23/15/8/4/2/1/1），Joker／Logo 45:1', method: READ },
+  'md-bigsix': { checked: '2026-12-09', verdict: '支持', locator: 'Big Six Standard Rules 輪盤格數', claim: '54 格配置與科羅拉多一致', method: READ },
+  'ma-baccarat': { checked: '2026-12-09', verdict: '支持', locator: '補牌表、派彩條文；Sec. 8(a)(2) 另列人工審稿', claim: '8 副牌補牌規則、和局至少 8:1、EZ 旁注派彩', method: READ },
+  'datagenetics-vp': { checked: '2026-12-09', verdict: '支持', locator: '9/6 Jacks or Better 返還率', claim: '99.543904%，與本站求解器 0.995439044 一致', method: READ },
+};
 
 export const SOURCES: Source[] = [
   { id: 'ma-baccarat', title: 'Rules of the Game: Baccarat（2024-04-11 版）', publisher: 'Massachusetts Gaming Commission', url: 'https://massgaming.com/wp-content/uploads/RULES-Baccarat-4-11-2024.pdf', type: '官方規則', accessed: '2026-12-09', usedFor: '6–8 副牌、閒 1:1、莊抽佣 5%、和局至少 8:1、完整補牌表、Dragon 7 40:1、Panda 8 25:1', status: '有效' },
@@ -28,8 +46,8 @@ export const SOURCES: Source[] = [
   { id: 'focus-jp', title: "Japan's integrated resorts: why Osaka's MGM casino matters for 2027 licences", publisher: 'Focus Gaming News', url: 'https://focusgn.com/asia-pacific/japan-integrated-resorts-mgm-osaka-2027-licence', type: '新聞媒體', accessed: '2026-12-09', usedFor: '日本カジノ管理委員会 2020-01-07 設立、IR 上限 3 處、賭場面積 ≤ 3%', status: '有效' },
   { id: 'mohw-1925', title: '安心專線 1925 正式單軌啟用', publisher: '衛生福利部', url: 'https://mohw.gov.tw/cp-16-50587-1.html', type: '官方機關', accessed: '2026-12-09', usedFor: '24 小時免付費心理諮詢專線 1925', status: '有效' },
   { id: 'ltn-powerlotto', title: '威力彩開獎與各獎項派彩報導', publisher: '自由時報', url: 'https://news.ltn.com.tw/news/society/breakingnews/3613059', type: '新聞媒體', accessed: '2026-12-09', usedFor: '威力彩參獎至普獎固定獎金金額（尚未核對台灣彩券官方規則全文）', status: '有效' },
-  { id: 'tpg-expire', title: 'Expiring rewards', publisher: 'The Points Guy', url: 'https://thepointsguy.com/news/expiring-rewards/', type: '第三方研究', accessed: '2026-12-09', usedFor: 'Marriott Bonvoy / Hilton Honors / World of Hyatt 點數 24 個月無活動到期', status: '有效' },
-  { id: 'nw-expire', title: 'When Do Your Hotel Points Expire?', publisher: 'NerdWallet', url: 'https://www.nerdwallet.com/travel/learn/hotel-points-expire', type: '第三方研究', accessed: '2026-12-09', usedFor: '列 Hilton Honors 為 15 個月 —— 與其他來源不一致', status: '內容有疑義' },
+  { id: 'tpg-expire', title: 'Expiring rewards', publisher: 'The Points Guy', url: 'https://thepointsguy.com/news/expiring-rewards/', type: '第三方研究', accessed: '2026-12-09', usedFor: 'V3.0 曾用於酒店點數效期；V3.1 起 Hilton、Marriott 改以官方條款為依據，本文只保留為歷史紀錄', status: '已被官方來源取代' },
+  { id: 'nw-expire', title: 'When Do Your Hotel Points Expire?', publisher: 'NerdWallet', url: 'https://www.nerdwallet.com/travel/learn/hotel-points-expire', type: '第三方研究', accessed: '2026-12-09', usedFor: '曾列 Hilton Honors 為 15 個月，與 Hilton 官方條款（24 個月）不符；V3.1 起不再採用', status: '已被官方來源取代' },
   { id: 'mbs-tnc', title: 'Sands LifeStyle Membership Programme – Terms and Conditions', publisher: 'Marina Bay Sands', url: 'https://marinabaysands.com/sands-lifestyle/terms-and-conditions.html', type: '官方會員條款', accessed: '2026-12-09', usedFor: '新加坡濱海灣金沙會員計畫條款；18 歲以上可申請', status: '有效' },
   { id: 'mbs-faq', title: 'Sands LifeStyle FAQ', publisher: 'Marina Bay Sands', url: 'https://www.marinabaysands.com/sands-rewards-lifestyle/srl-faq.html', type: '官方會員條款', accessed: '2026-12-09', usedFor: '申請資格、Resort Dollars 使用範圍', status: '有效' },
   { id: 'sands-macao-tnc', title: 'Sands Rewards Membership Terms & Conditions', publisher: 'Venetian Macau Limited', url: 'https://assets.sandsresortsmacao.cn/content/dam/sandsrewardsclub/tnc/src_membership_tnc_en.pdf', type: '官方會員條款', accessed: '2026-12-09', usedFor: '澳門金沙 Sands Rewards 會員條款', status: '有效' },
@@ -40,9 +58,17 @@ export const SOURCES: Source[] = [
   { id: 'mgm', title: 'MGM Resorts 官方網站', publisher: 'MGM Resorts International', url: 'https://www.mgmresorts.com/', type: '官方會員條款', accessed: '2026-12-09', usedFor: 'MGM Rewards 官方入口（條款細節尚未逐項查核）', status: '待人工點閱' },
   { id: 'caesars', title: 'Caesars 官方網站', publisher: 'Caesars Entertainment', url: 'https://www.caesars.com/', type: '官方會員條款', accessed: '2026-12-09', usedFor: 'Caesars Rewards 官方入口（條款細節尚未逐項查核）', status: '待人工點閱' },
   { id: 'marriott', title: 'Marriott Bonvoy 官方網站', publisher: 'Marriott International', url: 'https://www.marriott.com/', type: '官方會員條款', accessed: '2026-12-09', usedFor: '官方入口（條款原文待逐項查核）', status: '待人工點閱' },
-  { id: 'hilton', title: 'Hilton Honors 官方網站', publisher: 'Hilton', url: 'https://www.hilton.com/', type: '官方會員條款', accessed: '2026-12-09', usedFor: '官方入口（點數效期來源分歧，待核對原文）', status: '待人工點閱' },
+  { id: 'hilton', title: 'Hilton Honors 官方網站', publisher: 'Hilton', url: 'https://www.hilton.com/', type: '官方會員條款', accessed: '2026-12-09', usedFor: '官方入口；點數效期改引用條款原文（hilton-terms）', status: '有效' },
   { id: 'hyatt', title: 'World of Hyatt 官方網站', publisher: 'Hyatt', url: 'https://www.hyatt.com/', type: '官方會員條款', accessed: '2026-12-09', usedFor: '官方入口（條款原文待逐項查核）', status: '待人工點閱' },
   { id: 'moj-law', title: '全國法規資料庫', publisher: '法務部', url: 'https://law.moj.gov.tw/', type: '官方機關', accessed: '2026-12-09', usedFor: '台灣刑法賭博罪、公益彩券發行條例、運動彩券發行條例、離島建設條例的官方條文入口（逐條核對中）', status: '待人工點閱' },
+  { id: 'md-tcp', title: 'Three Card Poker Standard Rules（Version 1.4）', publisher: 'Maryland Lottery and Gaming Control Agency', url: 'https://www.mdgaming.com/wp-content/uploads/2026/04/Three-Card-Poker-Standard-Rules-Version-1.4-accessible.pdf', type: '官方規則', accessed: '2026-12-10', usedFor: '三張撲克牌型、Ante/Play 結算、Ante Bonus 表 A/B/C', status: '有效' },
+  { id: 'ma-tcp', title: 'Rules of the Game: Three Card Poker（2018-07-26 版）', publisher: 'Massachusetts Gaming Commission', url: 'https://massgaming.com/wp-content/uploads/Three-Card-Poker-7-26-18.pdf', type: '官方規則', accessed: '2026-12-10', usedFor: '牌型順序、不跟注輸掉 Ante、莊家 Q 高達標（交叉比對）', status: '有效' },
+  { id: 'woo-tcp', title: 'Three Card Poker', publisher: 'Wizard of Odds', url: 'https://wizardofodds.com/games/three-card-poker/', type: '第三方研究', accessed: '2026-12-10', usedFor: 'Ante Bonus 三種表的莊家優勢公開值（對照用）', status: '有效' },
+  { id: 'bodhi-bj', title: 'Gambling Stats — Chapter 6 Blackjack', publisher: 'bodhi-root（GitHub Pages 公開筆記）', url: 'https://bodhi-root.github.io/gambling-stats-bookdown/blackjack.html', type: '第三方研究', accessed: '2026-12-10', usedFor: '無限副牌各行動組合的期望值表（對照用）', status: '有效' },
+  { id: 'hilton-terms', title: 'Hilton Honors Terms & Conditions（Effective July 15, 2026）', publisher: 'Hilton', url: 'https://www.hilton.com/en/hilton-honors/terms/', type: '官方會員條款', accessed: '2026-12-10', usedFor: '點數沒收（General 第 17 條）', status: '有效' },
+  { id: 'hilton-faq', title: 'Hilton Honors Support FAQ', publisher: 'Hilton', url: 'https://www.hilton.com/en/hilton-honors/support-faq/', type: '官方會員條款', accessed: '2026-12-10', usedFor: '點數到期政策（與條款一致）', status: '有效' },
+  { id: 'marriott-terms', title: 'Marriott Bonvoy Loyalty Program Terms & Conditions（Updated October 2026）', publisher: 'Marriott International', url: 'https://www.marriott.com/en-us/loyalty/terms/default.mi', type: '官方會員條款', accessed: '2026-12-10', usedFor: '點數沒收（Section 1.4）', status: '有效' },
+  { id: 'hyatt-pr', title: 'World of Hyatt 新聞稿（點數沒收政策說明）', publisher: 'Hyatt Newsroom', url: 'https://newsroom.hyatt.com/news-releases?item=124003', type: '官方會員條款', accessed: '2026-12-10', usedFor: '24 個月無活動沒收點數的一般政策（2020 年說明，現行條款待核對）', status: '待人工點閱' },
 ];
 
 export const sourceById = (id: string) => SOURCES.find((s) => s.id === id);

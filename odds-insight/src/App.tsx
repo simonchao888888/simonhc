@@ -11,6 +11,7 @@ import { Membership, Dashboard } from './pages/member';
 import { Methodology, Sources, Changelog, About, Responsible, Legal } from './pages/info';
 import Admin from './pages/admin';
 import Terminal from './pages/terminal';
+import { EvidenceCenter, EvidenceDetail } from './pages/evidence';
 import { Wrap, Btn } from './components/ui';
 
 type R = [string, (p: Record<string, string>) => ReactNode];
@@ -19,6 +20,8 @@ export const ROUTES: R[] = [
   ['/', () => <Home />],
   ['/math', () => <MathHub />],
   ['/terminal', () => <Terminal />],
+  ['/evidence', () => <EvidenceCenter />],
+  ['/evidence/:id', (p) => <EvidenceDetail id={p.id} />],
   ['/games', () => <Games />],
   ['/games/:slug', (p) => <GameDetail slug={p.slug} />],
   ['/rules', () => <Rules />],

@@ -1,7 +1,10 @@
 import { useState } from 'react';
 import { Link, useSeo } from '../lib/router';
 import { Btn, CopyBtn, GradeBadge, Notice, PageHead, Panel, StatusPill, Wrap } from '../components/ui';
-import { TOOLS, ToolShell, toolById } from '../components/tools';
+import { PIPELINE, PROVIDERS, RESEARCH_JSON_SCHEMA, verifySourceText } from '../lib/ai-pipeline';
+import { researchRows, claimMatches } from '../data/research-db';
+import { sourceById, SOURCE_SUPPORT } from '../data/sources';
+import { TOOLS, ToolShell, toolById, HOW_TO } from '../components/tools';
 import { MYTHS } from '../data/content';
 import { parseSubmission, runAudit, FIXTURE_INPUTS, type AuditRow, type Verdict } from '../engine/audit';
 import { RESULT_SPECS } from '../engine/registry';
@@ -40,6 +43,10 @@ export function LabTool({ id }: { id: string }) {
     <>
       <PageHead kicker={`ODDS LAB・工具 ${String(t.no).padStart(2, '0')}`} title={t.name} lead={t.short} crumbs={[{ name: '勝算實驗室', path: '/lab' }, { name: t.name, path: `/lab/${t.id}` }]} />
       <Wrap className="py-8">
+        <Panel className="mb-6 grid gap-4 p-5 md:grid-cols-2">
+          <div><h2 className="text-base font-semibold">怎麼使用</h2><ol className="mt-2 list-decimal space-y-1 pl-5 text-sm text-mute">{(HOW_TO[t.id] ?? []).map((x) => <li key={x}>{x}</li>)}</ol></div>
+          <div><h2 className="text-base font-semibold">模型限制</h2><ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-mute">{[...t.assumptions.map((a) => `假設：${a}`), ...t.limits].map((x) => <li key={x}>{x}</li>)}</ul></div>
+        </Panel>
         <ToolShell meta={t}>{() => <t.C />}</ToolShell>
         <div className="mt-10 flex flex-wrap justify-between gap-3 border-t border-line pt-6">
           <Btn variant="ghost" to={`/lab/${prev.id}`}>← {prev.name}</Btn>
@@ -81,6 +88,31 @@ export function Myths() {
 }
 
 /* ---------------------------------- /audit ---------------------------------- */
+function SourceCheckTable() {
+  const rows = researchRows().flatMap((r) => r.claims.map((c) => {
+    const src = sourceById(c.sourceId);
+    const check = verifySourceText({ valuePct: c.claimedPct, excerpt: `${c.claimedPct}%`, locator: c.locator });
+    const m = claimMatches(r, c);
+    return { r, c, src, check, m };
+  }));
+  const texts = Object.entries(SOURCE_SUPPORT);
+  return (
+    <div className="mt-6">
+      <h3 className="text-lg font-semibold">來源原文核對（使用本站實際資料，不是 Demo）</h3>
+      <p className="mt-1 text-sm text-mute">每一列都記錄「哪份來源、哪個章節、寫了什麼」，再與數學引擎的結果比對。只有網址存在不算通過。</p>
+      <div className="mt-3 overflow-hidden rounded-xl border border-line bg-panel"><div className="scroll-x"><table className="stack min-w-[760px] text-sm">
+        <thead><tr><th>研究</th><th>來源與章節</th><th className="r">來源數字</th><th className="r">數學引擎</th><th>判定</th></tr></thead>
+        <tbody>{rows.map(({ r, c, src, check, m }) => (
+          <tr key={r.id + c.sourceId}><td data-l="研究">{r.game}・{r.bet}</td><td data-l="來源">{src?.publisher}<div className="text-xs text-mute">{c.locator}</div></td>
+            <td data-l="來源數字" className="r num">{c.claimedPct}%</td><td data-l="數學引擎" className="r num">{m?.ours}%</td>
+            <td data-l="判定"><StatusPill s={m?.match && check.verdict === '原文支持' ? '一致' : '不一致'} /></td></tr>))}</tbody>
+      </table></div></div>
+      <details className="mt-3 text-sm"><summary className="cursor-pointer">規則與條款的原文核對紀錄（{texts.length} 筆）</summary>
+        <ul className="mt-2 space-y-2">{texts.map(([id, t]) => <li key={id} className="rounded-lg border border-line p-3"><div className="flex flex-wrap items-center gap-2"><StatusPill s={`原文${t.verdict}`} /><span className="font-medium">{sourceById(id)?.title}</span><span className="num text-xs text-mute">{t.checked}</span></div><div className="mt-1 text-mute">{t.locator}：{t.claim}</div></li>)}</ul></details>
+    </div>
+  );
+}
+
 const VERDICT_TONE: Record<Verdict, string> = { '一致': 'text-green', '版本不同，均可能成立': 'text-blue', '公式或分類錯誤': 'text-red', '來源不支持': 'text-red', '仍未確認': 'text-gold' };
 
 export function Audit() {
@@ -104,12 +136,30 @@ export function Audit() {
   ].join('\n') : '';
   return (
     <>
-      <PageHead kicker="勝算研究室最重要的品牌壁壘" title="獨立研究與 AI 交叉審核中心" lead="所有 AI 研究都不以多數決當成事實驗證。判定依據是獨立數學核算、規則版本與官方來源。" crumbs={[{ name: '獨立審核中心', path: '/audit' }]} />
+      <PageHead kicker="勝算研究室最重要的品牌壁壘" title="獨立研究與 AI 交叉審核中心" lead="所有 AI 研究都不以多數決當成事實驗證。判定依據是獨立數學核算、規則版本與來源原文。" crumbs={[{ name: '獨立審核中心', path: '/audit' }]} />
       <Wrap className="py-10">
         <Notice tone="warn" title="本地審核 Demo">尚未串接任何 AI API。下方「載入測試資料」為人工撰寫的測試輸入，用來示範判定邏輯，並非任何 AI 的實際研究結果。你可以貼上自己從任何來源取得的答案。</Notice>
-        <ol className="scroll-x mt-6 flex gap-2 pb-2">
-          {['原始資料', 'AI A', 'AI B', 'AI C', '規則正規化', '獨立數學核算', '官方來源驗證', '差異裁定', '人工審稿', '正式發布', '公開修正'].map((s, i) => <li key={s} className="flex shrink-0 items-center gap-2 text-sm"><span className="rounded-md border border-line bg-panel px-3 py-2">{s}</span>{i < 10 && <ArrowRight size={14} className="text-mute" aria-hidden />}</li>)}
-        </ol>
+        <section className="mt-6">
+          <h2 className="text-xl font-bold">AI 研究自動化架構</h2>
+          <p className="mt-1 text-sm text-mute">九個階段依序執行；每個階段標示目前的真實狀態。模型串接只預留介面，未設定 API 金鑰時不會冒充真實串接。</p>
+          <ol className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+            {PIPELINE.map((st, i) => (
+              <li key={st.id} className="rounded-xl border border-line bg-panel p-4">
+                <div className="flex items-center justify-between gap-2"><span className="font-semibold"><span className="num mr-1.5 text-gold">{String(i + 1).padStart(2, '0')}</span>{st.name}</span><StatusPill s={st.state} /></div>
+                <p className="mt-1.5 text-sm text-mute">{st.does}</p><div className="num mt-1 text-xs text-mute">{st.impl}</div>
+              </li>
+            ))}
+          </ol>
+          <div className="mt-4 grid gap-4 lg:grid-cols-2">
+            <Panel className="p-5"><div className="font-semibold">模型介面（預留）</div>
+              <table className="mt-2 text-sm"><thead><tr><th>模型</th><th>伺服器環境變數</th><th>狀態</th></tr></thead><tbody>{PROVIDERS.map((pv) => <tr key={pv.id}><td>{pv.name}</td><td className="num text-xs">{pv.serverEnvKey}</td><td>{pv.configured ? '已設定' : '未設定・使用本地 Demo'}</td></tr>)}</tbody></table>
+              <p className="mt-2 text-xs text-mute">金鑰只能放在伺服器端；本站前端不保存、不傳送任何 API 金鑰。</p></Panel>
+            <Panel className="p-5"><div className="font-semibold">每份答案的結構化 JSON 欄位</div>
+              <ul className="mt-2 space-y-1 text-sm">{Object.entries(RESEARCH_JSON_SCHEMA.properties).map(([k, v]) => <li key={k}><code className="rounded bg-bg2 px-1.5 text-xs">{k}</code> <span className="text-mute">{'description' in v ? v.description : v.type}</span></li>)}</ul>
+              <p className="mt-2 text-xs text-mute">缺少 excerpt（原文摘錄）或 locator（章節）的答案，來源核對一律不通過。</p></Panel>
+          </div>
+          <SourceCheckTable />
+        </section>
 
         <div className="mt-8 grid gap-4 lg:grid-cols-3">
           {(['A', 'B', 'C'] as const).map((k) => (

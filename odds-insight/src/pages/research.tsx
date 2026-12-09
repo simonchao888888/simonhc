@@ -9,6 +9,7 @@ import { LESSONS } from '../data/courses';
 import { compute, computeAll, RESULT_SPECS, resultsForGame, type ComputedResult } from '../engine/registry';
 import { dealerDistribution, naturalBlackjack, powerLottoTiers, LOTTERY_JACKPOTS, FIVE_CARD_HANDS, HOLDEM_FACTS, C } from '../engine/games';
 import py from '../data/python-crosscheck.json';
+import { researchRows, type CrossCheck } from '../data/research-db';
 import { Q } from '../engine/rational';
 import vpData from '../data/vp-solver.json';
 const VP = vpData as unknown as Record<'9/6' | '8/5', { rtp: number; house_edge: number }>;
@@ -16,6 +17,7 @@ import { NotFound } from './media';
 import { Bookmark, BookmarkCheck, CheckCircle2, ArrowRight } from 'lucide-react';
 
 const PY = py as Record<string, { exact: string; pct: string }>;
+const XC: Record<string, CrossCheck | null> = Object.fromEntries(researchRows().filter((r) => r.formal).map((r) => [r.id, r.crossCheck]));
 
 /* ---------------------------------- /math ---------------------------------- */
 export function MathHub() {
@@ -128,10 +130,10 @@ function ResultCard({ r, mode }: { r: ComputedResult; mode: 'basic' | 'research'
           <thead><tr><th>結果</th><th className="r">機率（小數）</th><th className="r">淨損益</th><th className="r">貢獻</th></tr></thead>
           <tbody>{r.outcomes.map((o) => <tr key={o.label}><td>{o.label}</td><td className="r num">{o.p.toNumber().toFixed(10)}</td><td className="r num">{o.net.toString()}</td><td className="r num">{o.p.mul(o.net).toNumber().toFixed(8)}</td></tr>)}</tbody>
         </table>
-        <div className="mt-2 text-xs text-mute">精確莊家優勢：<span className="num break-all">{a.houseEdge.toString()}</span>・分母：{r.denominator}・{r.method === 'exact-enumeration' ? '精確枚舉' : '封閉公式'}</div></div>
+        <div className="mt-2 text-xs text-mute">精確莊家優勢：<span className="num break-all">{a.houseEdge.toString()}</span>・分母：{r.denominator}・{(r.method === 'exact-enumeration' ? '精確枚舉' : r.method === 'exact-solver' ? '精確求解' : '封閉公式')}</div></div>
       )}
       {m.note && <p className="mt-3 text-xs text-mute">註：{m.note}</p>}
-      <div className="mt-3 flex flex-wrap items-center gap-3 text-xs"><StatusPill s={m.status} /><span className="text-mute">審核 {m.audited}</span>{PY[r.id] && <span className="inline-flex items-center gap-1 text-green"><CheckCircle2 size={13} />Python 獨立核算一致</span>}<Link to={`/rules/${r.id}`} className="ml-auto text-gold hover:underline">規則版本詳細 →</Link></div>
+      <div className="mt-3 flex flex-wrap items-center gap-3 text-xs"><StatusPill s={m.status} /><span className="text-mute">審核 {m.audited}</span>{XC[r.id]?.status === '一致' && <span className="inline-flex items-center gap-1 text-green"><CheckCircle2 size={13} />{XC[r.id]!.method} 一致</span>}<Link to={`/evidence/${r.id}`} className="text-gold hover:underline">研究證據 →</Link><Link to={`/rules/${r.id}`} className="ml-auto text-gold hover:underline">規則版本詳細 →</Link></div>
     </Panel>
   );
 }
@@ -146,7 +148,7 @@ function Special({ slug, mode }: { slug: string; mode: 'basic' | 'research' }) {
         <p className="mb-4 text-sm text-mute">這是莊家的分布，不是玩家勝率。天生 21 點機率（6 副牌）精確值：<span className="num">{fmtPct(naturalBlackjack(6).toNumber())}</span>。</p>
         <div className="scroll-x"><table className="min-w-[620px] text-[13px]"><thead><tr><th>莊家明牌</th><th className="r">S17 爆牌</th><th className="r">H17 爆牌</th>{mode === 'research' && <><th className="r">S17 17 點</th><th className="r">S17 20 點</th><th className="r">S17 天生 21</th></>}</tr></thead>
           <tbody>{rows.map(({ u, s, h }) => <tr key={u}><td className="num">{u === 1 ? 'A' : u === 10 ? '10/J/Q/K' : u}</td><td className="r num">{fmtPct(s.bust, 2)}</td><td className="r num">{fmtPct(h.bust, 2)}</td>{mode === 'research' && <><td className="r num">{fmtPct(s['17'], 2)}</td><td className="r num">{fmtPct(s['20'], 2)}</td><td className="r num">{fmtPct(s.BJ, 2)}</td></>}</tr>)}</tbody></table></div>
-        <p className="mt-3 text-xs text-mute">證據：A 級條件式（無限副牌假設）。未做 peek 條件化。</p>
+        <p className="mt-3 text-xs text-mute">此表是莊家「未偷看底牌前」的完整分布（含天生 21 點），用來理解規則；上方玩家期望值已依偷看底牌規則做條件化。</p>
       </Panel>
     );
   }
@@ -301,7 +303,7 @@ export function Rules() {
       <Wrap className="py-10">
         <div className="overflow-hidden rounded-xl border border-line bg-panel"><div className="scroll-x"><table className="stack min-w-[880px] text-sm">
           <thead><tr><th>規則版本 ID</th><th>遊戲／玩法</th><th>規則版本</th><th>計算分母</th><th>方法</th><th className="r">莊家優勢</th><th>評級</th></tr></thead>
-          <tbody>{all.map((r) => <tr key={r.id}><td data-l="ID"><Link to={`/rules/${r.id}`} className="num text-[13px] text-gold hover:underline">{r.id}</Link></td><td data-l="玩法">{gameBySlug(r.gameSlug)?.zh}・{r.bet}</td><td data-l="版本" className="text-mute">{r.ruleVersion}</td><td data-l="分母" className="text-mute">{r.denominator}</td><td data-l="方法">{r.method === 'exact-enumeration' ? '精確枚舉' : '封閉公式'}</td><td data-l="莊家優勢" className="r num">{fmtPct(r.a.houseEdge.toNumber())}</td><td data-l="評級"><GradeBadge g={RESULT_META[r.id].grade} compact /></td></tr>)}</tbody>
+          <tbody>{all.map((r) => <tr key={r.id}><td data-l="ID"><Link to={`/rules/${r.id}`} className="num text-[13px] text-gold hover:underline">{r.id}</Link></td><td data-l="玩法">{gameBySlug(r.gameSlug)?.zh}・{r.bet}</td><td data-l="版本" className="text-mute">{r.ruleVersion}</td><td data-l="分母" className="text-mute">{r.denominator}</td><td data-l="方法">{(r.method === 'exact-enumeration' ? '精確枚舉' : r.method === 'exact-solver' ? '精確求解' : '封閉公式')}</td><td data-l="莊家優勢" className="r num">{fmtPct(r.a.houseEdge.toNumber())}</td><td data-l="評級"><GradeBadge g={RESULT_META[r.id].grade} compact /></td></tr>)}</tbody>
         </table></div></div>
         <h2 className="mb-3 mt-12 text-2xl font-bold">仍未確認的規則版本（{pending.length}）</h2>
         <div className="grid gap-3 md:grid-cols-2">{pending.map((p) => <Panel key={p.item} className="p-4"><div className="flex items-center justify-between gap-2"><Link to={`/games/${p.game.slug}`} className="font-semibold hover:text-gold">{p.game.zh}・{p.item}</Link><StatusPill s="仍未確認" /></div><p className="mt-1 text-sm text-mute">{p.missing}</p></Panel>)}</div>
@@ -323,7 +325,7 @@ export function RuleDetail({ id }: { id: string }) {
         <div className="space-y-6">
           <ResultCard r={r} mode="research" />
           <Panel className="p-5"><div className="mb-2 font-semibold">研究資料欄位</div>
-            <dl className="grid gap-x-6 gap-y-2 text-sm sm:grid-cols-2">{[['地區／規則依據', g.officialRule], ['生效／查核日期', m.audited], ['完整結算單位', r.denominator], ['玩家決策假設', g.slug === 'blackjack' ? '需策略模型' : '無玩家決策（固定規則）'], ['派彩定義', '淨派彩（已扣除本金）'], ['計算方式', r.method === 'exact-enumeration' ? '精確枚舉（BigInt 分數）' : '封閉公式（精確分數）'], ['證據評級', `${m.grade} 級・${m.status}`], ['修正歷史', g.corrections.length ? `${g.corrections.length} 筆` : '無']].map(([k, v]) => <div key={k}><dt className="text-xs text-mute">{k}</dt><dd className="m-0">{v}</dd></div>)}</dl>
+            <dl className="grid gap-x-6 gap-y-2 text-sm sm:grid-cols-2">{[['地區／規則依據', g.officialRule], ['生效／查核日期', m.audited], ['完整結算單位', r.denominator], ['玩家決策假設', ({ blackjack: '最佳策略：每個決策取期望值最高的行動（精確比較）', 'three-card-poker': r.id.startsWith('tcp-ante') ? '最佳跟注策略：Q-6-4 以上跟注（由求解器逐手得出）' : '無玩家決策（固定規則）', 'video-poker': '每手 32 種保留中取期望值最高者' } as Record<string, string>)[g.slug] ?? '無玩家決策（固定規則）'], ['派彩定義', '淨派彩（已扣除本金）'], ['計算方式', r.method === 'exact-enumeration' ? '精確枚舉（BigInt 分數）' : '封閉公式（精確分數）'], ['證據評級', `${m.grade} 級・${m.status}`], ['修正歷史', g.corrections.length ? `${g.corrections.length} 筆` : '無']].map(([k, v]) => <div key={k}><dt className="text-xs text-mute">{k}</dt><dd className="m-0">{v}</dd></div>)}</dl>
           </Panel>
         </div>
         <div className="space-y-5">

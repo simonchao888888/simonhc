@@ -2,6 +2,7 @@
 // - 正式網站（https://simonhc.com/odds/…）使用真實路徑，每一頁都有預渲染的靜態 HTML，可直接開啟、重新整理與被搜尋引擎讀取。
 // - 其他環境（單檔預覽、Claude Artifact）退回 hash 路由：/games/baccarat ⇄ #games--baccarat。
 import { useEffect, useState, type MouseEvent, type ReactNode } from 'react';
+import { publishGate } from '../data/publish';
 
 export const BASE = '/odds';
 export const SITE = 'https://simonhc.com';
@@ -111,6 +112,9 @@ export function jsonLd(s: Seo) {
   return out;
 }
 
+/** 是否可索引：頁面自身的 noindex 與正式發布清單（品質閘門）兩者都要通過。 */
+export const isIndexable = (s: Seo) => !s.noindex && publishGate(s.path).indexable;
+
 /** Server-side collector: the prerender script reads this after renderToString. */
 export const seoSink: { current: Seo | null } = { current: null };
 
@@ -126,7 +130,7 @@ export function useSeo(s: Seo) {
     document.title = fullTitle(s.title);
     meta('name', 'description', s.description);
     // 單檔預覽與 Demo 頁一律 noindex；正式網站的已發布內容才允許索引
-    meta('name', 'robots', !pathMode() || s.noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large');
+    meta('name', 'robots', !pathMode() || !isIndexable(s) ? 'noindex, follow' : 'index, follow, max-image-preview:large');
     meta('property', 'og:title', fullTitle(s.title));
     meta('property', 'og:description', s.description);
     meta('property', 'og:type', s.type === 'Article' ? 'article' : 'website');

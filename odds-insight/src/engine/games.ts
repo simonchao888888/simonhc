@@ -194,10 +194,13 @@ export const PAIR_PLUS_TABLES: Record<string, [number, number, number, number, n
   '40-25-6-3-1': [40, 25, 6, 3, 1],
   '35-33-6-4-1': [35, 33, 6, 4, 1],
 };
+/** 22,100 手三張牌的分類次數快照（避免每次載入頁面都重新列舉 22,100 手）。 */
+export const THREE_CARD_COUNTS = { total: 22100, sf: 48, trips: 52, straight: 720, flush: 1096, pair: 3744, high: 16440 };
+
 export function pairPlusOutcomes(table: keyof typeof PAIR_PLUS_TABLES | string): Outcome[] {
   const t = PAIR_PLUS_TABLES[table];
   if (!t) throw new Error('未知 Pair Plus 派彩表');
-  const k = enumerateThreeCard();
+  const k = THREE_CARD_COUNTS; // 由 enumerateThreeCard() 完整列舉得出；engine.test.ts 每次測試都重新列舉比對
   const P = (n: number) => Q.of(n, k.total);
   return [
     { label: '同花順', p: P(k.sf), net: Q.of(t[0]) },

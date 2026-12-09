@@ -1,5 +1,11 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { Link, navigate } from '../lib/router';
+import { Link, navigate, usePath, pathMode } from '../lib/router';
+import { publishGate } from '../data/publish';
+import { CATEGORIES } from '../data/games';
+import { RESULT_META } from '../data/games';
+import { SOURCES } from '../data/sources';
+import { CHANGELOG } from '../data/content';
+import { buildLabel } from '../lib/version';
 import { useStore, setState, hydrateStore } from '../lib/store';
 import { LogoFull, LogoMark } from './art';
 import { Btn, Wrap } from './ui';
@@ -7,7 +13,7 @@ import { Menu, X, Sun, Moon, User, ChevronDown, ShieldAlert } from 'lucide-react
 
 export const NAV = [
   { id: 'math', label: '勝算數學', en: 'ODDS MATH', items: [
-    { to: '/terminal', t: '勝算數據研究終端', d: 'ODDS INTELLIGENCE TERMINAL' }, { to: '/math', t: '勝算數學總覽', d: '核心研究資料庫' }, { to: '/games', t: '全球遊戲百科', d: '10 大類、57 個研究主題' }, { to: '/rules', t: '規則版本資料庫', d: '每個數字背後的規則' },
+    { to: '/terminal', t: '勝算數據研究終端', d: 'ODDS INTELLIGENCE TERMINAL' }, { to: '/evidence', t: '研究證據中心', d: '公式、來源章節、程式與測試紀錄' }, { to: '/math', t: '勝算數學總覽', d: '核心研究資料庫' }, { to: '/games', t: '全球遊戲百科', d: `${CATEGORIES.length} 大類、${CATEGORIES.reduce((n, c) => n + c.topics.length, 0)} 個研究主題` }, { to: '/rules', t: '規則版本資料庫', d: '每個數字背後的規則' },
     { to: '/research', t: '數學研究報告', d: '可重現的推導' }, { to: '/advantage-play', t: 'AP 理論研究', d: '歷史、定義與界線' }, { to: '/compare', t: '數據比較中心', d: '規則差異並排比較' } ] },
   { id: 'lab', label: '勝算實驗室', en: 'ODDS LAB', items: [
     { to: '/lab', t: '互動數學工具', d: '12 個虛擬實驗' }, { to: '/myths', t: '博弈迷思破解', d: '用數學拆解說法' }, { to: '/audit', t: '獨立審核中心', d: 'AI 交叉審核 Demo' } ] },
@@ -157,9 +163,21 @@ export function Layout({ children, path }: { children: ReactNode; path: string }
   );
 }
 
+function FooterMeta() {
+  const path = usePath();
+  const gate = pathMode() ? publishGate(path) : { indexable: false, reason: '單檔預覽版' };
+  const last = [...Object.values(RESULT_META).map((m) => m.audited), ...SOURCES.map((s) => s.accessed), ...CHANGELOG.map((c) => c.date)].sort().pop();
+  return (
+    <span className="sm:text-right">
+      <Link to="/changelog" className="hover:text-ink">版本 {buildLabel()}</Link>・資料最近查核 <span className="num">{last}</span>
+      <br className="hidden sm:block" />・本頁{gate.indexable ? '開放搜尋引擎索引' : `不開放索引（${gate.reason}）`}
+    </span>
+  );
+}
+
 function Footer() {
   const cols = [
-    { t: '研究', l: [['/terminal', '數據研究終端'], ['/math', '勝算數學'], ['/games', '遊戲百科'], ['/rules', '規則資料庫'], ['/research', '研究報告'], ['/compare', '數據比較']] },
+    { t: '研究', l: [['/terminal', '數據研究終端'], ['/evidence', '研究證據中心'], ['/math', '勝算數學'], ['/games', '遊戲百科'], ['/rules', '規則資料庫'], ['/research', '研究報告'], ['/compare', '數據比較']] },
     { t: '工具與教育', l: [['/lab', '勝算實驗室'], ['/myths', '迷思破解'], ['/audit', '獨立審核'], ['/academy', '勝算學院'], ['/weekly', '勝算週報']] },
     { t: '旅遊與情報', l: [['/travel', '勝算旅遊'], ['/loyalty', '會員經濟'], ['/travel/cost', '旅遊成本核算'], ['/intelligence', '全球情報'], ['/global', '全球文化']] },
     { t: '信任與制度', l: [['/methodology', '研究方法'], ['/sources', '原始資料來源'], ['/changelog', '公開修正紀錄'], ['/about', '關於與品牌'], ['/responsible-gaming', '責任遊戲'], ['/legal', '法律及利益揭露'], ['/membership', '會員方案'], ['/admin', '管理後台 Demo']] },
@@ -179,7 +197,7 @@ function Footer() {
       </Wrap>
       <div className="border-t border-line"><Wrap className="flex flex-col gap-2 py-5 text-xs text-mute sm:flex-row sm:justify-between">
         <span>© 2026 勝算研究室 ODDS INSIGHT・成人數學教育與研究平台・不提供真實金錢博弈、投注指令或獲利保證。</span>
-        <span>Demo 版本 V2.0・全站 noindex・資料查核日 2026-12-09</span>
+        <FooterMeta />
       </Wrap></div>
     </footer>
   );

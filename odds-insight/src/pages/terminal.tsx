@@ -4,64 +4,20 @@ import { useMemo, useState, type ReactNode } from 'react';
 import { Link, useSeo } from '../lib/router';
 import { GradeBadge, PageHead, Panel, SourceLinks, StatusPill, Tabs, Wrap, fmtPct } from '../components/ui';
 import { SplitBar } from '../components/charts';
-import { computeAll } from '../engine/registry';
-import { GAMES, GAME_REGION, RESULT_META, gameBySlug, type Grade } from '../data/games';
+import { GAMES } from '../data/games';
+import { researchRows, researchStats, claimMatches, U, type ResearchRow } from '../data/research-db';
 import { sourceById } from '../data/sources';
-import vp from '../data/vp-solver.json';
-import py from '../data/python-crosscheck.json';
 import { Search } from 'lucide-react';
 
-const PY = py as Record<string, { exact: string; pct: string }>;
-const U = '仍未確認';
-
-export interface TerminalRow {
-  id: string; game: string; gameSlug: string; bet: string; region: string; ruleVersion: string; unit: string;
-  pWin: number | null; pLoss: number | null; pPush: number | null; ev: number | null; he: number | null; rtp: number | null;
-  payout: string; sd: number | null; denominator: string; formula: string; method: string; methodKind: '精確枚舉' | '封閉公式' | '精確求解' | '—';
-  sources: string[]; audited: string; grade: Grade; status: string; limits: string[]; corrections: { date: string; text: string }[]; exact?: string; crossCheck?: string; note?: string;
-}
-
-export function terminalRows(): TerminalRow[] {
-  const rows: TerminalRow[] = computeAll().map((r) => {
-    const g = gameBySlug(r.gameSlug)!;
-    const m = RESULT_META[r.id];
-    const wins = r.outcomes.filter((o) => o.net.n > 0n);
-    return {
-      id: r.id, game: g.zh, gameSlug: g.slug, bet: r.bet, region: GAME_REGION[g.slug] ?? '通用', ruleVersion: r.ruleVersion, unit: r.denominator,
-      pWin: r.a.pWin.toNumber(), pLoss: r.a.pLoss.toNumber(), pPush: r.a.pPush.toNumber(), ev: r.a.ev.toNumber(), he: r.a.houseEdge.toNumber(), rtp: r.a.rtp.toNumber(),
-      payout: wins.map((o) => `${o.label}：淨 ${o.net.toString()}:1`).join('；'), sd: r.a.sd, denominator: r.denominator,
-      formula: 'EV = Σ P(結果) × 淨損益；HE = −EV ÷ 初始下注；RTP = 1 − HE（初始投入＝總投入）', method: g.method,
-      methodKind: r.method === 'exact-enumeration' ? '精確枚舉' : '封閉公式', sources: m.sources, audited: m.audited, grade: m.grade, status: m.status,
-      limits: g.limitations, corrections: g.corrections, exact: r.a.houseEdge.toString(), crossCheck: PY[r.id]?.exact === r.a.houseEdge.toString() ? '一致' : '未核算', note: m.note,
-    };
-  });
-  const v = gameBySlug('video-poker')!;
-  for (const t of ['9/6', '8/5'] as const) {
-    const d = vp[t];
-    rows.push({
-      id: `video-poker-job-${t.replace('/', '-')}`, game: v.zh, gameSlug: v.slug, bet: `Jacks or Better ${t}（最佳策略、最大投注）`, region: '各地（派彩表依機台）', ruleVersion: `${t} 派彩表・皇家同花順 800`, unit: '每手初始下注 1 單位（無追加投入）',
-      pWin: null, pLoss: null, pPush: null, ev: d.rtp - 1, he: d.house_edge, rtp: d.rtp,
-      payout: t === '9/6' ? '葫蘆 9、同花 6、順子 4、三條 3、兩對 2、J 以上一對 1' : '葫蘆 8、同花 5、順子 4、三條 3、兩對 2、J 以上一對 1', sd: null,
-      denominator: '2,598,960 種起手牌 × 32 種保留', formula: 'RTP = (1/2,598,960) Σ max_H E[派彩 | 保留 H]', method: v.method, methodKind: '精確求解',
-      sources: v.sources, audited: v.audited, grade: 'A', status: '條件式成立', limits: v.limitations, corrections: v.corrections, crossCheck: '與 DataGenetics 公布值一致',
-      note: '淨贏／淨輸／打平機率與標準差需在求解器中另外記錄最佳策略下的結果分布，尚未計算。',
-    });
-  }
-  for (const g of GAMES) for (const u of g.unconfirmed) {
-    rows.push({
-      id: `${g.slug}-pending-${u.item}`, game: g.zh, gameSlug: g.slug, bet: u.item, region: GAME_REGION[g.slug] ?? '—', ruleVersion: U, unit: U,
-      pWin: null, pLoss: null, pPush: null, ev: null, he: null, rtp: null, payout: U, sd: null, denominator: U, formula: '—', method: u.missing, methodKind: '—',
-      sources: g.sources, audited: g.audited, grade: 'D', status: '仍未確認', limits: [u.missing], corrections: [],
-    });
-  }
-  return rows;
-}
+type TerminalRow = ResearchRow;
+export { researchRows as terminalRows };
 
 const num = (x: number | null, f: (v: number) => ReactNode) => (x === null ? <span className="text-mute">{U}</span> : f(x));
 
 export default function Terminal() {
   useSeo({ title: 'ODDS INTELLIGENCE TERMINAL 勝算數據研究終端', description: '所有遊戲研究資料的統一格式：規則版本、結算單位、淨贏率、淨輸率、打平率、期望值、莊家優勢、RTP、波動率、分母、公式、方法、來源、查核日期與證據評級。', path: '/terminal', type: 'Dataset', breadcrumb: [{ name: '勝算數據研究終端', path: '/terminal' }] });
-  const rows = useMemo(terminalRows, []);
+  const rows = useMemo(researchRows, []);
+  const st = useMemo(researchStats, []);
   const [mode, setMode] = useState<'pro' | 'basic'>('pro');
   const [q, setQ] = useState('');
   const [game, setGame] = useState('all');
@@ -70,11 +26,10 @@ export default function Terminal() {
   const shown = rows.filter((r) => (game === 'all' || r.gameSlug === game) && (grade === 'all' || r.grade === grade) && (r.game + r.bet + r.ruleVersion + r.id).toLowerCase().includes(q.toLowerCase()));
   const cur = rows.find((r) => r.id === sel) ?? shown[0];
   const pick = (id: string) => { setSel(id); if (window.innerWidth < 1280) setTimeout(() => document.getElementById('terminal-detail')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 0); };
-  const counts = { all: rows.length, verified: rows.filter((r) => r.grade === 'S').length, pending: rows.filter((r) => r.status === '仍未確認').length };
   return (
     <>
       <PageHead kicker="ODDS INTELLIGENCE TERMINAL" title="勝算數據研究終端" lead="每一列研究資料都用同一套 20 個欄位呈現，未確認的數值一律標示「仍未確認」。依遊戲排列，不是投注推薦榜單。" crumbs={[{ name: '勝算數據研究終端', path: '/terminal' }]}
-        right={<div className="grid grid-cols-3 gap-px overflow-hidden rounded-xl border border-line bg-line text-center"><div className="bg-panel px-4 py-3"><div className="num text-2xl text-gold">{counts.all}</div><div className="text-xs text-mute">研究資料</div></div><div className="bg-panel px-4 py-3"><div className="num text-2xl text-gold">{counts.verified}</div><div className="text-xs text-mute">S 級</div></div><div className="bg-panel px-4 py-3"><div className="num text-2xl text-gold">{counts.pending}</div><div className="text-xs text-mute">仍未確認</div></div></div>} />
+        right={<div className="grid grid-cols-4 gap-px overflow-hidden rounded-xl border border-line bg-line text-center">{[[st.records, '研究資料'], [st.formalRecords, '已計算'], [st.grades.S, 'S 級'], [st.unconfirmed, '仍未確認']].map(([v, l]) => <div key={l} className="bg-panel px-3 py-3"><div className="num text-2xl text-gold">{v}</div><div className="text-xs text-mute">{l}</div></div>)}</div>} />
       <Wrap className="py-6">
         <div className="mb-4 grid gap-3 lg:grid-cols-[minmax(0,1fr)_auto_auto_auto]">
           <label className="relative"><span className="sr-only">搜尋研究資料</span><Search size={16} className="absolute left-3 top-3.5 text-mute" aria-hidden /><input type="text" className="w-full !pl-9" placeholder="搜尋遊戲、玩法、規則版本或 ID" value={q} onChange={(e) => setQ(e.target.value)} /></label>
@@ -83,7 +38,17 @@ export default function Terminal() {
           <Tabs label="顯示模式" value={mode} onChange={setMode} items={[{ id: 'basic', label: '初學者' }, { id: 'pro', label: '專業研究' }]} />
         </div>
         <div className="grid grid-cols-1 gap-5 xl:grid-cols-[minmax(0,7.5fr)_minmax(0,4.5fr)]">
-          <div className="overflow-hidden rounded-xl border border-line bg-panel">
+          <ul className="space-y-2 sm:hidden" aria-label="研究資料（手機版）">
+            {shown.map((r) => (
+              <li key={r.id}><button onClick={() => pick(r.id)} aria-pressed={cur?.id === r.id} className={`w-full rounded-xl border p-3 text-left ${cur?.id === r.id ? 'border-gold bg-gold/10' : 'border-line bg-panel'}`}>
+                <div className="flex items-start justify-between gap-2"><div className="font-medium">{r.game}・{r.bet}</div><GradeBadge g={r.grade} compact /></div>
+                {mode === 'pro' && <div className="mt-0.5 text-[11.5px] text-mute">{r.ruleVersion}</div>}
+                <div className="mt-2 grid grid-cols-4 gap-1 text-center text-[12px]">{([['淨贏', r.pWin], ['淨輸', r.pLoss], ['打平', r.pPush], ['莊家優勢', r.he]] as const).map(([l, v]) => <div key={l}><div className="text-mute">{l}</div><div className="num">{v === null ? '未確認' : fmtPct(v, 2)}</div></div>)}</div>
+              </button></li>
+            ))}
+            {!shown.length && <li className="py-8 text-center text-mute">沒有符合條件的研究資料。</li>}
+          </ul>
+          <div className="hidden overflow-hidden rounded-xl border border-line bg-panel sm:block">
             <div className="scroll-x max-h-[70vh] overflow-y-auto">
               <table className="min-w-[600px] text-[13px]">
                 <thead className="sticky top-0 z-10 bg-panel2"><tr><th>遊戲・玩法・規則版本</th><th className="r">淨贏</th><th className="r">淨輸</th><th className="r">打平</th><th className="r">莊家優勢</th>{mode === 'pro' && <><th className="r">RTP</th><th className="r">σ</th></>}<th>評級</th></tr></thead>
@@ -132,14 +97,15 @@ function Detail({ r, mode }: { r: TerminalRow; mode: 'pro' | 'basic' }) {
         {field('計算分母', r.denominator)}
         {mode === 'pro' && field('數學公式', <span className="formula block !py-1.5 text-[12px]">{r.formula}</span>)}
         {field('計算方法', <>{r.methodKind !== '—' && <StatusPill s={r.methodKind} />} <span className="text-mute">{mode === 'pro' ? r.method : ''}</span></>)}
-        {r.crossCheck && field('獨立核算', r.crossCheck)}
+        {field('獨立核算', r.crossCheck ? <><StatusPill s={r.crossCheck.status} /> <span className="text-mute">{r.crossCheck.method}</span>{mode === 'pro' && <div className="mt-1 break-all text-[12px] text-mute">{r.crossCheck.detail}</div>}</> : <span className="text-mute">{r.formal ? '未核算' : U}</span>)}
+        {r.claims.length > 0 && field('第三方對照', <ul className="space-y-1">{r.claims.map((c) => { const m = claimMatches(r, c); return <li key={c.sourceId + c.locator}>{sourceById(c.sourceId)?.publisher}：{c.metric} {c.claimedPct}% → 本站 {m?.ours}%（{m?.match ? '一致' : '不一致'}）</li>; })}</ul>)}
         {field('原始資料來源', r.sources.length ? <SourceLinks ids={r.sources.filter((s) => sourceById(s))} /> : <span className="text-mute">純數學推導（條件如上）</span>)}
         {field('查核日期', <span className="num whitespace-normal break-all">{r.audited}</span>)}
         {field('證據評級', <>{r.grade} 級・{r.status}</>)}
         {field('研究限制', <ul className="list-disc pl-4 text-mute">{r.limits.map((l) => <li key={l}>{l}</li>)}{r.note && <li>{r.note}</li>}</ul>)}
         {field('修正歷史', r.corrections.length ? <ul className="space-y-1">{r.corrections.map((c) => <li key={c.text}><span className="num text-mute">{c.date}</span> {c.text}</li>)}</ul> : <span className="text-mute">無</span>)}
       </dl>
-      <div className="mt-3 flex gap-3 text-sm">{!r.id.includes('pending') && !r.id.startsWith('video') && <Link to={`/rules/${r.id}`} className="text-gold hover:underline">規則版本頁 →</Link>}<Link to="/changelog" className="text-mute hover:text-ink">全站修正紀錄 →</Link></div>
+      <div className="mt-3 flex flex-wrap gap-3 text-sm">{r.formal && <><Link to={`/evidence/${r.id}`} className="text-gold hover:underline">研究證據 →</Link><Link to={`/rules/${r.id}`} className="text-gold hover:underline">規則版本頁 →</Link></>}<Link to="/changelog" className="text-mute hover:text-ink">全站修正紀錄 →</Link></div>
     </Panel>
   );
 }
