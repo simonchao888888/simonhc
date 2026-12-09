@@ -5,7 +5,11 @@
 # 解除安裝：bash ~/riskmap-daily/uninstall.sh
 set -euo pipefail
 BASE="${RISKMAP_HOME:-$HOME/riskmap-daily}"
-RAW="${RISKMAP_RAW:-https://raw.githubusercontent.com/simonchao888888/simonhc/main}"
+if [ -n "${RISKMAP_RAW:-}" ]; then RAW="$RISKMAP_RAW"; else
+  # 鎖定 main 最新一個提交，避免 GitHub 快取在推送後幾分鐘內混到新舊檔案
+  SHA="$(curl -fsSL --max-time 20 -H 'Accept: application/vnd.github.sha' https://api.github.com/repos/simonchao888888/simonhc/commits/main 2>/dev/null || true)"
+  if [[ "$SHA" =~ ^[0-9a-f]{40}$ ]]; then RAW="https://raw.githubusercontent.com/simonchao888888/simonhc/$SHA"; else RAW="https://raw.githubusercontent.com/simonchao888888/simonhc/main"; fi
+fi
 LABEL="com.simonhc.riskmap.daily"
 PLIST="$HOME/Library/LaunchAgents/$LABEL.plist"
 say() { printf '\n▶ %s\n' "$1"; }
@@ -37,7 +41,7 @@ UN
 chmod +x "$BASE/uninstall.sh"
 
 say "3/5 立即試跑一次（更新程式 + 抓消防署最新公告）"
-bash "$BASE/daily_update.sh" </dev/null || true
+RISKMAP_RAW="$RAW" bash "$BASE/daily_update.sh" </dev/null || true
 LAST="$(ls -1t "$BASE/logs"/*.log | head -1)"
 tail -n 25 "$LAST"
 

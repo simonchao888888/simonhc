@@ -6,12 +6,17 @@
 # 4. 有新候選事件或發生錯誤時，跳出 macOS 通知
 set -uo pipefail
 BASE="${RISKMAP_HOME:-$HOME/riskmap-daily}"
-RAW="${RISKMAP_RAW:-https://raw.githubusercontent.com/simonchao888888/simonhc/main}"
+if [ -n "${RISKMAP_RAW:-}" ]; then RAW="$RISKMAP_RAW"; else
+  # 鎖定 main 最新一個提交，避免 GitHub 快取在推送後幾分鐘內混到新舊檔案
+  SHA="$(curl -fsSL --max-time 20 -H 'Accept: application/vnd.github.sha' https://api.github.com/repos/simonchao888888/simonhc/commits/main 2>/dev/null || true)"
+  if [[ "$SHA" =~ ^[0-9a-f]{40}$ ]]; then RAW="https://raw.githubusercontent.com/simonchao888888/simonhc/$SHA"; else RAW="https://raw.githubusercontent.com/simonchao888888/simonhc/main"; fi
+fi
 PY="$(cat "$BASE/python_path" 2>/dev/null || command -v python3)"
 mkdir -p "$BASE/logs"
 LOG="$BASE/logs/$(date +%Y-%m-%d).log"
 exec >>"$LOG" 2>&1
 echo "===== $(date '+%F %T') 開始 ====="
+echo "程式來源：$RAW"
 notify() { command -v osascript >/dev/null && osascript -e "display notification \"$1\" with title \"台灣凶宅資料研究所\"" >/dev/null 2>&1 || true; }
 
 # ---- 1. 自我更新（先下載到暫存，Python 能載入才替換）----
