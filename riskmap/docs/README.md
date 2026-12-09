@@ -25,6 +25,8 @@ python3 site/build_site.py               # 網頁 → public/risk-map/
 python3 docs/gen_docs.py                 # 由資料重新產生 DATA_SOURCES／DATA_COVERAGE／DATABASE_SCHEMA
 python3 -m unittest tests.test_pipeline  # 16 個資料測試
 node tests/e2e.mjs http://localhost:8766/risk-map/   # 43 項功能測試（需先在 public/ 起本機伺服器）
+python3 -m unittest tests.test_ops_scripts  # Mac 每日更新腳本靜態檢查（6 項）
+bash tests/ops_e2e.sh                    # Mac 每日更新安裝程式端對端模擬（23 項）
 ```
 本機預覽：`cd public && python3 -m http.server 8766`，開 http://localhost:8766/risk-map/
 

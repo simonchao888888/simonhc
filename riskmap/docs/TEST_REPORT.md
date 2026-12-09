@@ -52,7 +52,15 @@
 ## 6. 去重合併清單（7 組，官方為主）
 nfa-D24E26W1 ↔ hc-2024-05-cdl-fire｜nfa-D18D08H1 ↔ hc-2018-04-house-fire｜nfan-11841 ↔ new-2013-05-tianfu-co｜nfa-D22F15W1 ↔ n-2022-06-tire-shop-arson｜nfa-D14L19E1 ↔ n-2014-12-guanghua2-fire｜nfa-D19J14W1 ↔ n-2019-10-nanya-fire｜nfa-D14I04C2 ↔ n-2014-09-xida-fire
 
-## 7. 未測試／限制
+## 7. Mac 每日更新腳本（`ops/install_mac.sh`、`ops/daily_update.sh`）
+- **2026-12-09 首次在 Mac mini 安裝失敗**：第 1 步印出後即中止，訊息 `bash: line 28: PY?: unbound variable`。原因：macOS 內建 bash 3.2 在 UTF-8 語系下，把緊接在 `$PY` 後面的全形括號「（」的第一個位元組（0xEF）當成變數名稱的一部分；先前只用 bash 5（Linux）測試，沒有重現。
+- 修正：所有變數改寫為 `${VAR}`；不再使用 here-string 與 `=~`；`mktemp` 改用明確樣板；通知文字改以參數傳給 AppleScript（外部資料不會被當成程式碼）；抓取第一頁失敗就不再重試其餘頁面（失敗時 4 秒內結束）；錯誤原因寫入紀錄；Python 最低版本改為 3.9（與完整管線一致）。
+- 靜態檢查 `python3 -m unittest tests.test_ops_scripts` — 6/6：變數一律加大括號、沒有 bash 4 以後的語法、`bash -n`、檔案清單涵蓋所有管線模組、通知以參數傳遞。
+- 端對端模擬 `bash tests/ops_e2e.sh` — 23/23：以 ISO-8859-1 語系重現 macOS 的位元組分類（**舊版腳本在此環境於同一行以同樣訊息失敗，新版通過**），搭配 Python 3.9、假的 `launchctl`／`osascript` 與本機假消防署頁面，涵蓋：全新安裝、重複安裝、launchd 式環境（無語系、系統 PATH）、消防署連不上、GitHub 連不上、惡意檔名不會被執行。
+- 管線單元測試另在 Python 3.9 執行 16/16。
+- 限制：沙箱取不到真正的 bash 3.2 與 macOS，以上是行為模擬；真機結果見 DEPLOYMENT.md「上線紀錄」。
+
+## 8. 未測試／限制
 - Safari／WebKit：雲端環境無法安裝（BLOCKERS #12）。
 - 真實手機 GPU 效能：以 SwiftShader 模擬，真機通常更快。
 - Mac mini 每日抓取的線上連線：雲端無法連到消防署網站，只測解析器（BLOCKERS #11）。
