@@ -1,8 +1,8 @@
 # 勝算研究室 ODDS INSIGHT V3.1 驗收報告
 
 - 正式網站：https://simonhc.com/odds/
-- 版本：V3.1（第二輪獨立審核修正），原始碼 commit `bef917a`，建置 2026-12-10 00:32（台北）
-- 測試紀錄：2026-12-10 00:32（台北）實際執行 8 組，8 組通過（`src/data/test-evidence.json`）
+- 版本：V3.1（第二輪獨立審核修正），原始碼 commit `50e38b4`，建置 2026-12-10 00:45（台北）
+- 測試紀錄：2026-12-10 00:45（台北）實際執行 8 組，8 組通過（`src/data/test-evidence.json`）
 - 評分：**88／100**（V3.0 為 86）。**未達 95 分**，扣分原因見第 6 節。
 
 ## 1. P0「帶斜線網址仍顯示載入中」查證結果
@@ -131,11 +131,11 @@ V3.1 的 172 個 HTML 全部含 `data-ssr`，不含「載入中」的檔案數�
 
 - **發布順序：**
   1. `npm run evidence` 實際執行測試。
-  2. 提交原始碼 commit `bef917a`。
-  3. `OI_COMMIT=bef917a… npm run build`。
+  2. 提交原始碼 commit `50e38b4`。
+  3. `OI_COMMIT=50e38b4… npm run build`。
   4. 把 `dist/` 複製到 `public/odds/`，並保留舊的 JS 檔。
   5. push，由 deploy.yml 自動發布。
-- **回滾：** 在 GitHub 撤銷 V3.1 的兩筆 commit（原始碼 `bef917a` 與部署 commit），push 後數分鐘內恢復 V3.0。
+- **回滾：** 在 GitHub 撤銷 V3.1 的四筆 commit（`bef917a`、`ab04a2a`、`50e38b4` 與最後的部署 commit），push 後數分鐘內恢復 V3.0。
 - **未做的事：**
   - 沒有啟用收款、寄信或蒐集付款資料。
   - 沒有修改 Cloudflare Worker 或 DNS。
