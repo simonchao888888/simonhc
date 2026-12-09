@@ -1,7 +1,7 @@
 // 被動收入研究所測試：公式、資料驗證、建置後頁面檢查。用法：npm run build && node tests/pi.test.mjs
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { metrics, taxOf, fire, costTotals, CALCS, efficiencyScore, hurdleOf, CQI_WEIGHTS, PLEDGE_CALL } from '../src/lib/pi-calc.mjs';
+import { metrics, taxOf, fire, costTotals, CALCS, efficiencyScore, hurdleOf, CQI_WEIGHTS, PLEDGE_CALL, REPL_WEIGHTS, replOf, scenarios, calcScenarios, cumulative } from '../src/lib/pi-calc.mjs';
 const C = JSON.parse(fs.readFileSync(new URL('../src/data/passive_income/candidates.json', import.meta.url)));
 const TX = JSON.parse(fs.readFileSync(new URL('../src/data/passive_income/taxonomy.json', import.meta.url)));
 const ACT = JSON.parse(fs.readFileSync(new URL('../src/data/passive_income/activation.json', import.meta.url)));
@@ -57,7 +57,12 @@ ok('FIRE 目標與零報酬', () => {
   const never = fire({ annualExpense: 1e7, assets: 0, monthly: 0, realReturn: 0, withdrawRate: 0.04 }); assert.equal(never.months, null);
 });
 ok('FIRE 月複利', () => { const r = fire({ annualExpense: 40000, assets: 100000, monthly: 0, realReturn: 0.1, withdrawRate: 0.04 }); assert.ok(r.months > 0 && r.path.at(-1).assets >= 1000000); });
-ok('12 試算器（11＋FIRE）預設值皆有限', () => { assert.equal(Object.keys(CALCS).length, 11); for (const [k, c] of Object.entries(CALCS)) { const p = Object.fromEntries(c.inputs.map((i) => [i[0], i[2]])); for (const r of c.run(p)) if (r.f !== 'text' && r.v != null) assert.ok(Number.isFinite(r.v), k + ':' + r.k); } });
+ok('14 試算器（13＋FIRE）預設值皆有限且在範圍內', () => { assert.equal(Object.keys(CALCS).length, 13); for (const [k, c] of Object.entries(CALCS)) { const p = Object.fromEntries(c.inputs.map((i) => [i[0], i[2]])); c.inputs.forEach((i) => assert.ok(i[2] >= i[5] && i[2] <= i[6], k + ':' + i[0])); const rows = c.run(p); for (const r of rows) if (r.f !== 'text' && r.v != null) assert.ok(Number.isFinite(r.v), k + ':' + r.k); const st = c.std(p, rows); for (const x of ['rev', 'op', 'econ']) assert.ok(st[x] == null || Number.isFinite(st[x]), k + ':' + x); assert.ok(c.formula.length > 0 && c.driver, k); } });
+ok('試算情境：驅動因子 ±20%、悲觀 ≤ 基準 ≤ 樂觀', () => { for (const k of Object.keys(CALCS)) { const p = Object.fromEntries(CALCS[k].inputs.map((i) => [i[0], i[2]])); const sc = calcScenarios(k, p); if (sc.length === 3) { const v = sc.map((x) => x.econ ?? x.op); assert.ok(v[0] <= v[1] + 1e-6 && v[1] <= v[2] + 1e-6, k + ':' + v.join(',')); } } });
+ok('存款試算', () => { const r = CALCS.deposit.run(Object.fromEntries(CALCS.deposit.inputs.map((i) => [i[0], i[2]]))); assert.ok(r.length > 0); });
+ok('可複製性六項權重 20/20/20/15/15/10', () => { near(Object.values(REPL_WEIGHTS).reduce((a, b) => a + b, 0), 1, 1e-9); assert.deepEqual(Object.values(REPL_WEIGHTS).map((w) => Math.round(w * 100)).sort((a, b) => b - a), [20, 20, 20, 15, 15, 10]); E.forEach((e) => { const r = replOf(e); assert.equal(r.parts.length, 6); assert.ok(r.score >= 0 && r.score <= 100, e.id); }); });
+ok('三情境：無資料依據的樂觀情境標示為假設', () => E.forEach((e) => { if (!e.scenario) return; const sc = scenarios(e, metrics(e)); assert.equal(sc.length, 3); assert.ok(sc[0].net <= sc[1].net + 1e-6 && sc[1].net <= sc[2].net + 1e-6, e.id); if (!e.upside) assert.ok(sc[2].assumed, e.id); }));
+ok('累積現金流有限', () => E.forEach((e) => { if (!e.scenario) return; const c = cumulative(e, metrics(e)); if (c) c.base.forEach(([x, y]) => assert.ok(Number.isFinite(y), e.id)); }));
 ok('質押：維持率與追繳', () => { const r = CALCS.pledge.run({ collateral: 1e6, ltv: 60, loanRate: 4, reinvest: 5, shock: 25, rateUp: 1 }); const g = (k) => r.find((x) => x.k.startsWith(k)).v; near(g('初始擔保維持率'), 1e6 / 6e5, 1e-9); near(g('股價下跌多少'), 1 - PLEDGE_CALL * 0.6, 1e-9); assert.ok(r.find((x) => x.k.startsWith('借款金額')).kind === 'debt'); });
 ok('動產租賃扣折舊', () => { const r = CALCS.movable.run({ cost: 100000, life: 4, residual: 20, daily: 1000, days: 50, perRent: 0, share: 0, insurance: 0 }); near(r.find((x) => x.k.startsWith('經濟淨收益（')).v, 50000 - 20000, 1e-9); });
 ok('提領：零報酬 25 年耗盡', () => { const r = CALCS.withdraw.run({ assets: 1e6, rate: 4, ret: 0, crash: 0 }); assert.equal(r[1].v, 25); });
@@ -84,7 +89,8 @@ ok('來源網址為 https', () => S.forEach((s) => assert.ok(/^https:\/\//.test(
 // ---- 建置後頁面 ----
 const dist = new URL('../dist/passive-income/', import.meta.url);
 if (fs.existsSync(dist)) {
-  const pages = ['', 'insights/', 'library/', 'compare/', 'simulator/', 'fire/', 'methodology/', 'dashboard/', 'tools/', 'activation/', 'fact-check/', 'privacy/', 'newsletter/', 'topics/', ...TX.cats.map((c) => 'category/' + c.id + '/'), ...E.map((e) => e.id + '/')];
+  const DOMS = ['finance', 'property', 'movable', 'automation', 'energy', 'digital', 'special'];
+  const pages = ['', 'insights/', 'library/', 'compare/', 'simulator/', 'fire/', 'methodology/', 'dashboard/', 'tools/', 'activation/', 'fact-check/', 'privacy/', 'newsletter/', 'topics/', 'asset-map/', 'cases/', 'guide/', 'saved/', 'image-credits/', ...DOMS.map((d) => 'domain/' + d + '/'), ...TX.cats.map((c) => 'category/' + c.id + '/'), ...E.map((e) => e.id + '/')];
   ok('頁面存在且無 NaN／undefined', () => pages.forEach((p) => {
     const h = fs.readFileSync(new URL(p + 'index.html', dist), 'utf8');
     assert.ok(!/>[^<]*\b(NaN|undefined|Infinity)\b[^<]*</.test(h.replace(/<script[\s\S]*?<\/script>/g, '')), 'NaN/undefined in ' + p);
@@ -92,16 +98,25 @@ if (fs.existsSync(dist)) {
   }));
   ok('研究頁含來源與圖表', () => E.forEach((e) => {
     const h = fs.readFileSync(new URL(e.id + '/index.html', dist), 'utf8');
-    assert.ok(h.includes('收入運作原理') && h.includes('風險矩陣') && h.includes('可複製性分析') && h.includes('/pi-art/'), e.id);
-    if (e.scenario) assert.ok(h.includes('壓力測試') && h.includes('收益及成本'), e.id);
+    for (const k of ['一分鐘研究摘要', '核心指標', '收入運作流程', '優缺點比較', '可複製性評分與理由', '台灣法規、稅務及執行條件', '真實案例', '實際執行步驟', '常見問題', '資料來源及研究限制', 'class="cover"', 'class="raside"']) assert.ok(h.includes(k), e.id + ':' + k);
+    if (e.scenario) for (const k of ['資產取得及成本拆解', '收益與風險分析', '悲觀、基準與樂觀情境', '單位：']) assert.ok(h.includes(k), e.id + ':' + k);
+    assert.ok(h.includes('creativeWorkStatus') && h.includes('"author"'), e.id + ' 作者與審核狀態');
     assert.ok(h.includes('FAQPage') && h.includes('"Article"'), e.id + ' 結構化資料');
   }));
   ok('首頁 15 區塊與統計來自資料庫', () => {
     const h = fs.readFileSync(new URL('index.html', dist), 'utf8');
-    for (const k of ['20 大資產分類', '依你的條件探索', '現金流品質排行', '收入模式比較工具', '資產活化專區', '財務自由計算機', '最新研究與資料更新', 'Simon 現金流研究週報', 'Simon 與研究方法']) assert.ok(h.includes(k), k);
+    for (const k of ['六大資產領域', '依資金門檻探索', '熱門收入研究', '我的資產活化地圖', '收入模式比較', '現金流試算工具', '最新研究及更新', '真實經營案例', 'Simon 現金流研究週報', 'Simon 與研究方法']) assert.ok(h.includes(k), k);
+    assert.ok(!/最佳投資/.test(h.replace(/不標示「最佳投資」|不會標示「最佳投資」|不是最佳投資/g, '')), '不得標示最佳投資');
     assert.ok(h.includes(`<b>${C.length}</b>`) && h.includes(`<b>${E.length}</b>`), '統計數字');
   });
   ok('分類頁 20 張插圖存在', () => TX.cats.forEach((c) => assert.ok(fs.existsSync(new URL('../dist/pi-art/' + c.id + '.svg', import.meta.url)), c.id)));
+  ok('V5 頁面：資產地圖 15 種、比較最多 4 項、表單送 /api/feedback、週報誠實狀態', () => {
+    const am = fs.readFileSync(new URL('asset-map/index.html', dist), 'utf8'); assert.equal((am.match(/class="asset"/g) || []).length, 15);
+    const act = fs.readFileSync(new URL('activation/index.html', dist), 'utf8'); assert.ok(act.includes('擔保維持率') && act.includes('piform'), 'activation');
+    const cs = fs.readFileSync(new URL('cases/index.html', dist), 'utf8'); assert.ok(cs.includes('piform') && cs.includes('id="submit"'));
+    const nl = fs.readFileSync(new URL('newsletter/index.html', dist), 'utf8'); assert.ok(nl.includes('尚未開始寄送'), '週報狀態需誠實');
+    const lib = fs.readFileSync(new URL('library/index.html', dist), 'utf8'); assert.ok((lib.match(/<select/g) || []).length >= 12, '篩選條件 ≥12');
+  });
   ok('不暗示 SPI', () => pages.forEach((p) => { const h = fs.readFileSync(new URL(p + 'index.html', dist), 'utf8'); assert.ok(!/SPI 綜合/.test(h), p); }));
 } else console.log('（未建置，略過頁面檢查）');
 console.log(`pi: ok（${n} 項）`);
