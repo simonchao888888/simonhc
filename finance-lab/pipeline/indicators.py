@@ -88,17 +88,21 @@ def build_one(ind: dict, prev: dict | None) -> dict:
         page = fetch(t["url"], accept="text/html").decode("utf-8", "replace")
         rate = parsers.five_banks_mortgage_rate(parsers.clean(page))
         ym = parsers.roc_title_month(t["title"])
+        series = None
         if rate is None:  # 新聞稿內文只寫總平均，購屋貸款利率在附件表格
-            for dl in dict.fromkeys(re.findall(r'href="([^"]*/dl-\d+-[0-9a-f]+\.html)"', page)):
+            for dl in dict.fromkeys(re.findall(r'href="([^"]*dl-\d+-[0-9a-f]+\.html)"', page)):  # 附件連結可能是相對路徑
                 raw = fetch(urllib.parse.urljoin(t["url"], dl), accept="*/*")
                 if raw[:2] == b"PK":
-                    got = parsers.five_banks_from_table(parsers.xlsx_rows(raw), want=ym)
-                    if got:
-                        ym, rate = got
+                    table = parsers.five_banks_series(parsers.xlsx_rows(raw))
+                    if ym in table:
+                        rate = table[ym]
+                        series = table  # 附表含歷年各月，直接補齊歷史
                         break
         if rate is None or not ym:
             raise ValueError(f"無法從新聞稿解析購屋貸款利率：{t['url']}")
         hist = [h for h in (prev or {}).get("history", []) if h["date"] != ym] + [{"date": ym, "v": rate}]
+        if series:
+            hist = [{"date": d, "v": v} for d, v in sorted(series.items()) if d <= ym]
         out.update(value=rate, period=ym, source_url=t["url"], history=sorted(hist, key=lambda h: h["date"])[-36:])
     elif sid == "dgbas_opendata" and ind["id"] == "tw_cpi":
         urls = parsers.datagov_meta(fetch("https://data.gov.tw/api/v2/rest/dataset/6019", accept="application/json"))

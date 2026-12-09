@@ -228,19 +228,41 @@ def xlsx_rows(raw: bytes) -> list[list[str]]:
     return rows
 
 
-def five_banks_from_table(rows: list[list[str]], want: str | None = None) -> tuple[str, float] | None:
-    """五大銀行新承做放款表：第 1 欄期間（如 115/10 或 11510），第 2 欄購屋貸款金額，第 3 欄購屋貸款利率。
-    want＝新聞稿標題的月份：只接受該月份那一列，避免抓到表格中其他期間。"""
-    found = {}
+def five_banks_series(rows: list[list[str]]) -> dict[str, float]:
+    """五大銀行新承做放款表 → {YYYY-MM: 購屋貸款利率}。
+
+    央行附表的月資料列：每年 1 月的期間欄寫成「年＋月」（如 1151、961），2–12 月只寫月份（2、3…），
+    最後一欄是英文月份（Jan.2026、Feb.…）；年資料列（如 114、最後一欄 2025）略過。
+    也相容「115/10」「11510」這類寫法。第 3 欄是購屋貸款利率。"""
+    found, year = {}, None
     for r in rows:
-        if len(r) >= 3:
-            ym = roc_month(r[0].replace(" ", ""))
-            try:
-                v = float(str(r[2]).replace(",", ""))
-            except ValueError:
-                continue
-            if ym and 0.5 <= v <= 10:
-                found[ym] = round(v, 3)
+        if len(r) < 3:
+            continue
+        a = str(r[0]).replace(" ", "")
+        last = str(r[-1]).strip()
+        ym = None
+        m_jan = re.match(r"Jan\.?\s*(\d{4})", last)
+        if m_jan and re.fullmatch(r"\d{3,4}", a):
+            year = int(m_jan.group(1))
+            ym = f"{year:04d}-01"
+        elif re.fullmatch(r"\d{1,2}", a) and year and re.match(r"[A-Z][a-z]{2}", last) and 2 <= int(a) <= 12:
+            ym = f"{year:04d}-{int(a):02d}"
+        elif re.fullmatch(r"\d{2,3}/\d{1,2}", a) or re.fullmatch(r"\d{5}", a):
+            ym = roc_month(a)
+        if not ym:
+            continue
+        try:
+            v = float(str(r[2]).replace(",", ""))
+        except ValueError:
+            continue
+        if 0.5 <= v <= 10:
+            found[ym] = round(v, 3)
+    return found
+
+
+def five_banks_from_table(rows: list[list[str]], want: str | None = None) -> tuple[str, float] | None:
+    """want＝新聞稿標題的月份：只接受該月份那一列，避免抓到表格中其他期間。"""
+    found = five_banks_series(rows)
     if want:
         return (want, found[want]) if want in found else None
     return (max(found), found[max(found)]) if found else None

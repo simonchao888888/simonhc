@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import S from '../data/site.json';
 const ld = { '@context': 'https://schema.org', '@type': 'ProfilePage', mainEntity: { '@type': 'Person', name: S.founder.name, description: S.founder.bio[0], sameAs: Object.values(S.founder.links), url: new URL('/about/', Astro.site).href } };
 ---
-<Base title="關於 Simon" description="Simon 金融知識研究所創辦人 Simon 哥：2010 年起在新竹全職投入房地產投資，真實交易超過 250 間，把銀行授信與融資制度整理成白話教材。" crumbs={[['關於 Simon']]} kicker="ABOUT" lead={S.founder.tagline} jsonld={ld}>
+<Base title="關於 Simon" description="Simon 金融知識研究所創辦人 Simon 哥：2010 年開始在新竹投資房地產、2025 年起全職，真實交易超過 250 間，把銀行授信與融資制度整理成白話教材。" crumbs={[['關於 Simon']]} kicker="ABOUT" lead={S.founder.tagline} jsonld={ld}>
   <div class="wrap section" style="display:grid;grid-template-columns:260px 1fr;gap:34px" id="ab">
     <img src="/founder.jpg" alt="Simon 哥（Simon Chao）" width="260" height="325" style="border-radius:12px;object-fit:cover;aspect-ratio:4/5" />
     <div>

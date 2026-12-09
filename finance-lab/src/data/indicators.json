@@ -221,7 +221,7 @@
    "freq": "monthly",
    "origin": "U.S. BLS（經 FRED）",
    "page": "https://fred.stlouisfed.org/series/CPIAUCSL",
-   "explain": "消費者物價指數相較去年同月的漲幅。通膨高於聯準會 2% 目標時，降息空間通常較小。",
+   "explain": "消費者物價指數相較去年同月的漲幅。注意：聯準會的 2% 通膨目標是用 PCE 物價指數衡量，不是 CPI；CPI 公布較早、走勢與 PCE 相近，市場常拿來預估 PCE，兩者數字通常不同。",
    "value": 3.72,
    "period": "2026-09-01",
    "history": [
@@ -383,7 +383,7 @@
    "freq": "monthly",
    "origin": "U.S. BEA（經 FRED）",
    "page": "https://fred.stlouisfed.org/series/PCEPI",
-   "explain": "個人消費支出物價指數，是聯準會 2% 通膨目標採用的衡量方式。",
+   "explain": "個人消費支出（PCE）物價指數年增率。聯準會的長期通膨目標是「PCE 物價年增 2%」（2012 年起正式寫入長期目標聲明）；決策時也常參考剔除食品與能源的核心 PCE。",
    "value": 3.84,
    "period": "2026-10-01",
    "history": [

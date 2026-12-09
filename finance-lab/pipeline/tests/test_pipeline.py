@@ -179,6 +179,14 @@ class CbcOpenData(unittest.TestCase):
         self.assertEqual(parsers.five_banks_from_table(rows, want="2026-09"), ("2026-09", 2.201))
         self.assertIsNone(parsers.five_banks_from_table(rows, want="2026-11"))
 
+    def test_five_banks_real_attachment_layout(self):
+        # 央行 115/11/20 附表實際格式：1 月寫「1151」、2–12 月只寫月份、最後一欄英文月份；年資料列要略過
+        rows = [["民國年/月", "購屋貸款", "", "Yearormonth"], ["114", "769449", "2.282944", "2025"],
+                ["1151", "56766", "2.327", "Jan.2026"], ["2", "36764", "2.322000000000", "Feb."],
+                ["10", "72789", "2.311999999999", "Oct."], ["較上月增減", "3006", "-3.0", "MonthonMonth"]]
+        self.assertEqual(parsers.five_banks_from_table(rows, want="2026-10"), ("2026-10", 2.312))
+        self.assertEqual(parsers.five_banks_series(rows), {"2026-01": 2.327, "2026-02": 2.322, "2026-10": 2.312})
+
     def test_cbc_opendata_csv(self):
         raw = '"期間","消費者貸款-小計-原始值","消費者貸款-小計-年增率","消費者貸款-購置住宅貸款-原始值"\n"1988M01","-","-","-"\n"2026M09","11,000,000","3.1","9,912,345"\n'.encode()
         self.assertEqual(parsers.consumer_loans_csv(raw)[-1], ("2026-09", 9912345.0))
