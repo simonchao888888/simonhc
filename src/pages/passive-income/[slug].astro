@@ -3,7 +3,7 @@ import PiLayout from '../../layouts/PiLayout.astro';
 import PiImg from '../../components/PiImg.astro';
 import PiCalc from '../../components/PiCalc.astro';
 import PiNewsletter from '../../components/PiNewsletter.astro';
-import { entries, metricsById, srcById, BASE, levels, catById, natureLabel, taxonomy, entryImg, domainOf, cqiText, dciText } from '../../lib/pi';
+import { entries, metricsById, srcById, BASE, levels, catById, natureLabel, taxonomy, entryImg, domainOf, cqiText, dciText, casesOf, caseAnalysis, caseTypeCls, caseFields } from '../../lib/pi';
 import { fmtMoney, fmtPct, fmtYears, DEFAULT_MARGINAL, CQI_WEIGHTS, CQI_LABELS, replOf, scenarios, cumulative, utilCurve, sensitivity, costTotals, hurdleOf, DCI_LABELS, BENCHMARK } from '../../lib/pi-calc.mjs';
 import { flow, capitalBar, waterfall, riskMatrix } from '../../lib/pi-svg.mjs';
 import { donut, stacked, lines, radar, heatmap } from '../../lib/pi-charts.mjs';
@@ -14,7 +14,8 @@ const ct = sc ? costTotals(sc) : null;
 const rp = replOf(e), scen = sc ? scenarios(e, m) : null, cum = sc ? cumulative(e, m) : null, util = sc ? utilCurve(e, m) : null, sens = sc ? sensitivity(e) : null;
 const isInc = ['inv', 'rent', 'op'].includes(e.nature);
 const gradeCls = (g: string) => (g === 'A' ? 'src-a' : g === 'B' ? 'src-b' : 'src-c');
-const allSrc = [...new Set([...e.sources, ...e.facts.map((f: any) => f.src), ...(e.cases || []).map((c: any) => c.src), ...(e.upside?.src ? [e.upside.src] : [])])].map((id) => srcById[id]).filter(Boolean);
+const cs = casesOf(e.id);
+const allSrc = [...new Set([...cs.flatMap((c: any) => [c.src, c.src2].filter(Boolean)), ...e.sources, ...e.facts.map((f: any) => f.src), ...(e.cases || []).map((c: any) => c.src), ...(e.upside?.src ? [e.upside.src] : [])])].map((id) => srcById[id]).filter(Boolean);
 const period = (() => { const ds = e.facts.map((f: any) => f.date).filter(Boolean).sort(); return ds.length ? `${ds[0].slice(0, 7)} ～ ${ds[ds.length - 1].slice(0, 7)}` : '待查證'; })();
 const srcLine = (() => { const g = [...new Set(e.facts.map((f: any) => srcById[f.src]?.title).filter(Boolean))].slice(0, 2); return g.length ? g.join('；') : '研究情境假設'; })();
 const cap = sc?.capital, yld = sc && sc.capital > 0 ? +(sc.gross / sc.capital * 100).toFixed(2) : null;
@@ -167,9 +168,25 @@ const chartMeta = (unit: string) => `單位：${unit} ／ 資料期間：${perio
           <p class="caption">悲觀＝本研究的壓力情境；樂觀＝有資料依據者採用資料，否則以收入 +10% 示範並標示為假設。</p>
         </>}
 
-        <h2 id="cases">真實案例</h2>
-        {e.cases?.length ? <div class="grid">{e.cases.map((c: any) => <div class="card"><span class="pill">{c.type}</span><h3 style="margin-top:8px">{c.title}</h3><p>{c.summary}</p><p class="caption">來源：<a href={srcById[c.src].url} target="_blank" rel="noopener">{srcById[c.src].title}</a></p></div>)}</div>
-          : <p class="muted">尚無經查證的經營者案例。本站以標準訪談問卷蒐集中，不虛構案例；<a href={BASE + 'cases/#submit'}>你也可以投稿</a>。</p>}
+        <h2 id="cases">真實案例與實測分析</h2>
+        {cs.length ? <>
+          <p class="lead" style="font-size:1rem">全網查到 {cs.length} 則公開、可查證的案例（{[...new Set(cs.map((c: any) => c.type))].map((t) => `${t} ${cs.filter((c: any) => c.type === t).length}`).join('、')}）。數字只取自來源本文；沒有揭露的寫「未揭露」。{cs.some((c: any) => c.overseas) ? '標示「海外」的案例，移植到台灣前要重新驗證租金、費率與法規。' : ''}</p>
+          <div class="caselite">{cs.map((c: any) => { const a = caseAnalysis(c, e, m); const pct = (v: number) => (v * 100).toFixed(1) + '%'; const mx = Math.max(a.cv ?? 0, a.sv ?? 0) || 1; return (
+            <article class="panel cl">
+              <div><span class={`pill ${caseTypeCls(c.type)}`}>{c.type}</span>{c.overseas && <span class="pill">海外</span>} <span class="caption">{c.year}</span></div>
+              <h3>{c.title}</h3>
+              <dl class="casekv">{caseFields.filter(([k]) => c[k] && c[k] !== '未揭露').map(([k, label]) => <><dt>{label}</dt><dd>{c[k]}</dd></>)}</dl>
+              {a.cv != null && <div class="cmp" role="img" aria-label={`案例${a.kind === 'net' ? '淨' : '毛'}收益率 ${pct(a.cv)}${a.sv != null ? `，本站基準 ${pct(a.sv)}` : ''}`}>
+                <div class="cmp-row"><span>案例{a.kind === 'net' ? '年淨收益率' : '年毛收益率'}</span><i style={`width:${Math.max(2, a.cv / mx * 100)}%`} class="c1"></i><b>{pct(a.cv)}</b></div>
+                {a.sv != null && <div class="cmp-row"><span>本站基準情境</span><i style={`width:${Math.max(2, a.sv / mx * 100)}%`} class="c2"></i><b>{pct(a.sv)}</b></div>}
+                <p class="caption">換算方式：{c.basis}；本站基準為稅前、全額自有資金。</p>
+              </div>}
+              {a.verdict && <p><strong>本站分析：</strong>{a.verdict}</p>}
+              <p class="caption">來源：<a href={c.url} target="_blank" rel="noopener">{c.srcTitle}</a>{c.url2 && <>；<a href={c.url2} target="_blank" rel="noopener">{c.src2Title}</a></>}（引用摘要並連回原文）</p>
+            </article>); })}</div>
+          <div class="panel" style="margin-top:var(--s4)"><h3>從案例看可複製條件</h3><ul>{cs.map((c: any) => <li><b>{c.type}｜</b>{c.replicable}</li>)}</ul><p class="caption">以上皆為公開資料整理，不是 Simon 訪談或審核的 L3 實戰案例；<a href={BASE + 'cases/#submit'}>歡迎投稿你的經營數據</a>。</p></div>
+        </> : <p class="muted">全網搜尋後，尚未找到數字揭露完整、可查證的台灣案例，本站不虛構。<a href={BASE + 'cases/#submit'}>你也可以投稿</a>。</p>}
+        {e.cases?.length ? <p class="caption">研究初稿原有引用：{e.cases.map((c: any) => <><a href={srcById[c.src].url} target="_blank" rel="noopener">{c.title}</a>　</>)}</p> : null}
 
         <h2 id="steps">實際執行步驟</h2>
         <ol class="steps">{e.steps.map((s: string) => <li>{s}</li>)}</ol>

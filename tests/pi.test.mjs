@@ -83,6 +83,19 @@ ok('每筆必要欄位', () => E.forEach((e) => {
   for (const k of ['pros', 'cons', 'failures', 'steps', 'faq']) assert.ok(e[k].length > 0, `${e.id}.${k}`);
   assert.equal(e.review, 'draft');
 }));
+const CS = JSON.parse(fs.readFileSync(new URL('../src/data/passive_income/cases.json', import.meta.url)));
+ok('V6.1 案例資料完整', () => {
+  assert.ok(CS.items.length >= 35, '案例 ≥35'); assert.deepEqual(CS.types, ['成功', '實測', '試算', '失敗', '警訊']);
+  const ids = new Set(); CS.items.forEach((c) => {
+    assert.ok(!ids.has(c.id), '重複 ' + c.id); ids.add(c.id);
+    assert.ok(CS.types.includes(c.type), c.id); assert.ok(byId[c.entry], c.id + ' 研究不存在'); assert.ok(SRC[c.src] && c.url === SRC[c.src].url, c.id + ' 來源');
+    if (c.src2) assert.ok(SRC[c.src2] && c.url2 === SRC[c.src2].url, c.id + ' 第二來源');
+    if (c.net != null || c.gross != null) { assert.ok(c.cap > 0 && c.basis, c.id + ' 缺本金或換算說明'); }
+    CS.fields.forEach(([k]) => assert.ok(typeof c[k] === 'string' && c[k].length, c.id + ' 缺欄位 ' + k));
+  });
+  assert.ok(new Set(CS.items.map((c) => c.entry)).size >= 22, '涵蓋 ≥22 個研究');
+  assert.ok(CS.items.filter((c) => c.overseas).every((c) => /台灣|移植|另驗證/.test(c.replicable)), '海外案例需標示移植條件');
+});
 ok('來源都存在', () => E.forEach((e) => { [...e.sources, ...e.facts.map((f) => f.src), ...(e.cases || []).map((c) => c.src)].forEach((s) => assert.ok(sid.has(s), `${e.id}:${s}`)); }));
 ok('有 CQI 者至少一筆查證數據', () => E.forEach((e) => { if (metrics(e).cqi != null) assert.ok(e.facts.length > 0, e.id); }));
 ok('情境數字有限（不適用者為 null，不得為 Infinity／NaN）', () => E.forEach((e) => { const m = metrics(e); if (m.hasScenario) for (const k of ['netPre', 'yieldPre', 'csi', 'troiMature', 'troiLife']) assert.ok(m[k] === null || Number.isFinite(m[k]), `${e.id}.${k}`); }));
@@ -143,6 +156,8 @@ if (fs.existsSync(dist)) {
   ok('V5 頁面：資產地圖 15 種、比較最多 4 項、表單送 /api/feedback、週報誠實狀態', () => {
     const am = fs.readFileSync(new URL('asset-map/index.html', dist), 'utf8'); assert.equal((am.match(/class="asset"/g) || []).length, 15);
     const act = fs.readFileSync(new URL('activation/index.html', dist), 'utf8'); assert.ok(act.includes('擔保維持率') && act.includes('piform'), 'activation');
+    CS.items.forEach((c) => { const h = fs.readFileSync(new URL(c.entry + '/index.html', dist), 'utf8'); assert.ok(h.includes('真實案例與實測分析') && h.includes(c.title.replace(/&/g, '&amp;')), c.entry + ' 研究頁缺案例 ' + c.id); });
+    { const h = fs.readFileSync(new URL('rooftop-solar/index.html', dist), 'utf8'); assert.ok(h.includes('本站分析') && h.includes('12.3%'), '研究頁案例分析'); }
     const cs = fs.readFileSync(new URL('cases/index.html', dist), 'utf8'); assert.ok(cs.includes('piform') && cs.includes('id="submit"'));
     const nl = fs.readFileSync(new URL('newsletter/index.html', dist), 'utf8'); assert.ok(nl.includes('尚未開始寄送'), '週報狀態需誠實');
     const lib = fs.readFileSync(new URL('library/index.html', dist), 'utf8'); assert.ok((lib.match(/<select/g) || []).length >= 12, '篩選條件 ≥12');

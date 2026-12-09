@@ -18,9 +18,11 @@ from factcheck import FACTCHECK, SEARCH_LOG, NOT_COVERED
 from l1 import CAT as L1CAT, HOW as L1HOW
 from asset_map import KINDS as AM_KINDS, ASSETS as AM_ASSETS
 from market import M as MARKET, AUTO as MARKET_AUTO
-from cases_db import CASES, FIELDS as CASE_FIELDS
+from cases_db import CASES, FIELDS as CASE_FIELDS, TYPES as CASE_TYPES
+from cases_v61 import SOURCES_V61
 SOURCES.update(SOURCES_V4)
 SOURCES.update(updates_20261209_v6.SOURCES_V6)
+SOURCES.update(SOURCES_V61)
 
 OUT = os.path.join(HERE, '..', '..', 'src', 'data', 'passive_income')
 VERIFIED = '2026-12-07'  # 初次查證日；更新者另有 updated 欄位
@@ -66,8 +68,8 @@ def main():
     if errs:
         print('\n'.join(errs)); sys.exit(1)
     os.makedirs(OUT, exist_ok=True)
-    srcs = [dict(id=k, title=v['t'], url=v['u'], grade=v['g'], note=v['note'], accessed='2026-12-09' if (k in SOURCES_V4 or k in updates_20261209_v6.SOURCES_V6) else VERIFIED) for k, v in SOURCES.items()]
-    used = {s for e in entries for s in e['sources']} | {f['src'] for e in entries for f in e['facts']} | {r[2] for a in ACTIVATION for r in a['rules']} | {x for f in FACTCHECK for x in f['src']}
+    srcs = [dict(id=k, title=v['t'], url=v['u'], grade=v['g'], note=v['note'], accessed='2026-12-09' if (k in SOURCES_V4 or k in updates_20261209_v6.SOURCES_V6 or k in SOURCES_V61) else VERIFIED) for k, v in SOURCES.items()]
+    used = {s for e in entries for s in e['sources']} | {f['src'] for e in entries for f in e['facts']} | {r[2] for a in ACTIVATION for r in a['rules']} | {x for f in FACTCHECK for x in f['src']} | {c['src'] for c in CASES} | {c['src2'] for c in CASES if c.get('src2')}
     unused = [s['id'] for s in srcs if s['id'] not in used]
     research = [dict(name=e['name'], cat=e['cat'], status='draft', id=e['id']) for e in entries]
     for cat, names in PENDING.items():
@@ -118,9 +120,14 @@ def main():
     for c in CASES:
         if c['src'] not in SOURCES: errs.append(f"case {c['id']}: 未知來源 {c['src']}")
         if c['entry'] not in E: errs.append(f"case {c['id']}: 未知研究 {c['entry']}")
-        if c['type'] not in ('成功', '失敗', '警訊'): errs.append(f"case {c['id']}: 類型錯誤")
-        s_ = SOURCES.get(c['src'], {})
-        cases_out.append(dict(c, srcTitle=s_.get('t'), url=s_.get('u'), grade=s_.get('g'), license='引用摘要並連回原文；未轉載全文與圖片'))
+        if c['type'] not in CASE_TYPES: errs.append(f"case {c['id']}: 類型錯誤")
+        if c.get('src2') and c['src2'] not in SOURCES: errs.append(f"case {c['id']}: 未知來源 {c['src2']}")
+        for k in ('cap', 'gross', 'net'):
+            if k in c and not (isinstance(c[k], (int, float)) and c[k] > 0): errs.append(f"case {c['id']}: {k} 數值錯誤")
+        if any(k in c for k in ('gross', 'net')) and not ('cap' in c and c.get('basis')): errs.append(f"case {c['id']}: 有收益數字但缺本金或換算說明")
+        s_ = SOURCES.get(c['src'], {}); s2 = SOURCES.get(c.get('src2'), {})
+        extra = dict(src2Title=s2.get('t'), url2=s2.get('u'), grade2=s2.get('g')) if s2 else {}
+        cases_out.append(dict(c, srcTitle=s_.get('t'), url=s_.get('u'), grade=s_.get('g'), overseas=bool(c.get('overseas')), **extra, license='引用摘要並連回原文；未轉載全文與圖片'))
     for a in ACTIVATION:
         for r in a['rules']:
             if r[2] not in SOURCES: errs.append(f"activation {a['id']}: 未知來源 {r[2]}")
@@ -133,7 +140,7 @@ def main():
                       ('factcheck', dict(items=FACTCHECK, searches=SEARCH_LOG, notCovered=NOT_COVERED, date='2026-12-09')),
                       ('asset_map', dict(kinds=AM_KINDS, assets=amap)),
                       ('market', dict(items=market, auto=MARKET_AUTO, built='2026-12-09')),
-                      ('cases', dict(items=cases_out, fields=CASE_FIELDS))]:
+                      ('cases', dict(items=cases_out, fields=CASE_FIELDS, types=CASE_TYPES))]:
         with open(os.path.join(OUT, name + '.json'), 'w', encoding='utf-8') as f:
             json.dump(obj, f, ensure_ascii=False, indent=1)
     print('candidates', len(cands), 'activation', len(ACTIVATION), 'factcheck', len(FACTCHECK))

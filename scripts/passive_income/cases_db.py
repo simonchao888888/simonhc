@@ -27,5 +27,8 @@ CASES = [
       capital=N, assumption='電動車快速成長帶來充電需求', revenue=N, costs='設備折損、管理成本（報導）', hours=N, cashflow='部分中小業者與停車場長期虧損（報導）', residual='充電設備技術汰換快，殘值低',
       why='使用率不足以覆蓋設備折舊與電費基本費', warning='加盟方案只強調車輛成長、未提供站點使用率實績', replicable='需取得高使用率場址與電價條件'),
 ]
+from cases_v61 import CASES_V61
+CASES += CASES_V61
+TYPES = ['成功', '實測', '試算', '失敗', '警訊']
 FIELDS = [('capital', '初始本金'), ('assumption', '原始投資假設'), ('revenue', '實際營收'), ('costs', '固定及變動成本'), ('hours', '管理時間'), ('cashflow', '現金流'),
           ('residual', '資產殘值'), ('why', '成功或失敗原因'), ('warning', '早期預警訊號'), ('replicable', '可複製條件')]

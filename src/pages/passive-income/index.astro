@@ -13,7 +13,7 @@ const ranks = rankings();
 const popular = Object.values(ranks).flatMap((l: any) => l.slice(0, 2)).slice(0, 6);
 const updates = entries.flatMap((e) => (e.changes || []).map((c: any) => ({ ...c, e }))).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 6);
 import casesRaw from '../../data/passive_income/cases.json';
-const cases = (casesRaw as any).items.slice(0, 6).map((c: any) => ({ title: `【${c.type}】${c.title}`, summary: c.why, src: c.src, e: entryById[c.entry] }));
+const cases = (() => { const pick: any[] = [], seen = new Set(); for (const t of ['成功', '實測', '失敗', '警訊']) for (const c of (casesRaw as any).items) if (c.type === t && !seen.has(c.entry) && pick.filter((p) => p.type === t).length < (t === '成功' || t === '實測' ? 2 : 1)) { pick.push(c); seen.add(c.entry); } return pick; })().map((c: any) => ({ title: `【${c.type}】${c.title}`, summary: c.why, src: c.src, e: entryById[c.entry] }));
 const bands: [string, number][] = [['10 萬以內', 1e5], ['50 萬以內', 5e5], ['100 萬以內', 1e6], ['300 萬以內', 3e6], ['1,000 萬以內', 1e7]];
 const capN = (v: number) => entries.filter((e) => e.minCapital?.v != null && e.minCapital.v <= v).length;
 const dstat = (d: { id: string }) => { const cs = candsOfDomain(d.id); return { r: cs.filter((c) => c.entry).length, c: cs.length, reps: [...cs.filter((c) => c.entry).map((c) => c.name), ...cs.filter((c) => !c.entry).map((c) => c.name)].slice(0, 3) }; };

@@ -98,3 +98,31 @@ export const marketAuto = (market.auto.map((id) => (indRaw as any).items.find((x
 export const marketAutoUpdated = (indRaw as any).updated_at as string;
 export const DAY = 864e5;
 export const isStale = (date: string, cadence: number, asOf = '2026-12-09') => (new Date(asOf).getTime() - new Date(String(date).slice(0, 10)).getTime()) / DAY > cadence;
+
+// V6.1 全網真實案例：依研究條目取出，並與本站基準情境比較（只用來源揭露或明確換算的數字）
+import casesRaw from '../data/passive_income/cases.json';
+export const allCases = (casesRaw as any).items as any[];
+export const CASE_TYPES = (casesRaw as any).types as string[];
+export const caseFields = (casesRaw as any).fields as [string, string][];
+export const caseTypeCls = (t: string) => (t === '成功' ? 'gold' : t === '失敗' ? 'warn' : t === '實測' ? 'pos' : t === '試算' ? 'na' : 'fin');
+export const casesOf = (id: string) => allCases.filter((c) => c.entry === id).sort((a, b) => (+!!b.cap - +!!a.cap) || CASE_TYPES.indexOf(a.type) - CASE_TYPES.indexOf(b.type));
+export function caseAnalysis(c: any, e: any, m: any) {
+  const caseNet = c.cap && c.net ? c.net / c.cap : null;
+  const caseGross = c.cap && c.gross ? c.gross / c.cap : null;
+  const sc = e.scenario;
+  const studyNet = m?.yieldPre ?? null;
+  const studyGross = sc && sc.capital > 0 ? sc.gross / sc.capital : null;
+  const kind = caseNet != null ? 'net' : caseGross != null ? 'gross' : null;
+  const cv = kind === 'net' ? caseNet : caseGross, sv = kind === 'net' ? studyNet : studyGross;
+  let verdict = '';
+  const k = kind === 'net' ? '淨' : '毛', pc = (v: number) => (v * 100).toFixed(1) + '%';
+  const why = String(c.why || '').replace(/[。；;]+$/, ''), os = c.overseas ? '；海外案例的租金、費率與市場條件不同，不能直接移植到台灣' : '';
+  if (cv != null && sv != null) {
+    const r = sv > 0 ? cv / sv : null;
+    verdict = r == null ? `本站台灣基準情境為 ${pc(sv)}（稅前），案例為 ${pc(cv)}。差距主要來自：${why}${os}。`
+      : r >= 1.3 ? `案例${k}收益率比本站基準高約 ${Math.round((r - 1) * 100)}%。可能原因：${why}${os}。個案條件不一定適用一般人，試算請以本站基準為主。`
+      : r <= 0.7 ? `案例${k}收益率比本站基準低約 ${Math.round((1 - r) * 100)}%：本站基準可能偏樂觀，或案例條件較差${os}。試算時建議以較低值為準。`
+      : `案例與本站基準相近（差距在 ±30% 內），本站情境的假設大致合理${os}。`;
+  } else if (cv != null) verdict = `本研究尚無可計算的基準情境，僅列出案例數字供參考${os}。`;
+  return { kind, cv, sv, verdict };
+}
