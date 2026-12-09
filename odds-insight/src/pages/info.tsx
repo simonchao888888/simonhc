@@ -31,7 +31,7 @@ export function Methodology() {
       <Section className="border-t border-line" title="每筆研究資料的必要欄位">
         <div className="flex flex-wrap gap-2">{['地區', '規則版本', '生效日期', '完整結算單位', '玩家決策假設', '派彩定義', '計算分母', '計算方式', '原始資料來源', '證據評級', '驗證狀態', '查核時間', '修正歷史'].map((f) => <span key={f} className="rounded-md border border-line bg-panel px-3 py-1.5 text-sm">{f}</span>)}</div>
         <div className="mt-8 grid gap-4 md:grid-cols-2">
-          <Panel className="p-5"><div className="mb-2 font-semibold">數學引擎的保護措施</div><ul className="list-disc space-y-1 pl-5 text-sm text-mute"><li>淨損益扣除全部投入；有派彩 ≠ 有獲利</li><li>不混用初始投入與總投入；追加投入獨立建模</li><li>精確枚舉與模擬估計分開顯示</li><li>保留原始計算精度（分數），最後才轉小數</li><li>蒙地卡羅一律記錄隨機種子與標準誤</li><li>32 項自動化測試（Vitest）＋ 4 項 Python 測試（Pytest）</li></ul></Panel>
+          <Panel className="p-5"><div className="mb-2 font-semibold">數學引擎的保護措施</div><ul className="list-disc space-y-1 pl-5 text-sm text-mute"><li>淨損益扣除全部投入；有派彩 ≠ 有獲利</li><li>不混用初始投入與總投入；追加投入獨立建模</li><li>精確枚舉與模擬估計分開顯示</li><li>保留原始計算精度（分數），最後才轉小數</li><li>蒙地卡羅一律記錄隨機種子與標準誤</li><li>36 項自動化測試（Vitest）＋ 6 項 Python 測試（Pytest），另有 Playwright 端對端測試</li><li>全部已發布結果皆有 Python 第二實作逐位比對；電子撲克由 C 語言求解器獨立計算</li></ul></Panel>
           <Panel className="p-5"><div className="mb-2 font-semibold">我們不做的事</div><ul className="list-disc space-y-1 pl-5 text-sm text-mute"><li>不為湊數量捏造機率、派彩或研究報告</li><li>不把不同遊戲的數字做成投注推薦榜單</li><li>不為依賴決策或派彩表的遊戲（21 點、電子撲克、老虎機）填入通用固定勝率</li><li>不把未來目標冒充現有成果</li></ul></Panel>
         </div>
       </Section>
@@ -61,15 +61,16 @@ export function Changelog() {
   useSeo({ title: '公開修正紀錄', description: '所有研究數據的修正、規則版本拆分與來源分歧，公開前後差異與原因。', path: '/changelog', breadcrumb: [{ name: '公開修正紀錄', path: '/changelog' }] });
   return (
     <>
-      <PageHead kicker="TRUST" title="公開修正紀錄" lead="重大修正紀錄永遠不放在付費牆後。" crumbs={[{ name: '公開修正紀錄', path: '/changelog' }]} />
+      <PageHead kicker="TRUST" title="公開修正紀錄" lead="每次更新都保留原數據、修正數據、修正原因、來源、查核日期與版本。重大修正紀錄永遠不放在付費牆後。" crumbs={[{ name: '公開修正紀錄', path: '/changelog' }]} />
       <Wrap className="max-w-[920px] py-10">
         <ol className="relative border-l border-line pl-6">
           {CHANGELOG.map((c) => (
             <li key={c.scope + c.after} className="mb-8">
               <span className={`absolute -left-[7px] mt-1.5 h-3.5 w-3.5 rounded-full border-2 ${c.severity === '重大' ? 'border-red bg-red' : 'border-gold bg-bg'}`} />
-              <div className="flex flex-wrap items-center gap-2 text-sm"><span className="num text-mute">{c.date}</span><StatusPill s={c.severity === '重大' ? '重大修正' : '一般修正'} /><span className="font-semibold">{c.scope}</span></div>
+              <div className="flex flex-wrap items-center gap-2 text-sm"><span className="num text-mute">{c.date}</span><span className="num rounded border border-line px-1.5 text-xs">{c.version}</span><StatusPill s={c.severity === '重大' ? '重大修正' : '一般修正'} /><span className="font-semibold">{c.scope}</span></div>
               <div className="mt-2 grid gap-2 sm:grid-cols-2"><div className="rounded-lg border border-line p-3 text-sm"><div className="text-xs text-mute">修正前</div>{c.before}</div><div className="rounded-lg border border-gold/40 p-3 text-sm"><div className="text-xs text-gold">修正後</div>{c.after}</div></div>
               <p className="mt-2 text-sm text-mute">原因：{c.reason}</p>
+              {c.sources.length > 0 && <div className="mt-1 text-xs text-mute">來源：{c.sources.map((id) => SOURCES.find((s) => s.id === id)).filter(Boolean).map((s) => <a key={s!.id} href={s!.url} target="_blank" rel="noopener noreferrer" className="mr-3 text-blue hover:underline">{s!.publisher}</a>)}</div>}
             </li>
           ))}
         </ol>
@@ -107,9 +108,9 @@ export function About() {
         <div className="mt-6 grid gap-3 md:grid-cols-3">
           <Panel className="p-5"><div className="text-xs text-mute">中文</div><div className="mt-1 text-2xl font-bold" style={{ fontFamily: "'Noto Sans TC'" }}>Noto Sans TC 勝算研究室</div></Panel>
           <Panel className="p-5"><div className="text-xs text-mute">英文</div><div className="mt-1 font-[Inter] text-2xl font-semibold">Inter — Odds Insight</div></Panel>
-          <Panel className="p-5"><div className="text-xs text-mute">數據</div><div className="num mt-1 text-2xl">IBM Plex Mono 1.0579%</div></Panel>
+          <Panel className="p-5"><div className="text-xs text-mute">數據</div><div className="mt-1 font-mono text-2xl">IBM Plex Mono 1.0579%</div></Panel>
         </div>
-        <p className="mt-4 text-xs text-mute">圖表系列色經 CVD（色覺差異）驗證器檢查：深色 #5B9BE6 / #C9902C / #2FB5A4 / #A97FE0，淺色 #2F6FBF / #B07D1F / #00897B / #7B55B5。風險紅只用於風險，不作為一般資料系列。</p>
+        <p className="mt-4 text-xs text-mute">圖表系列色經 CVD（色覺差異）驗證器檢查：深色 #5B9BE6 / #C9902C / #2FB5A4 / #A97FE0，淺色 #2F6FBF / #B07D1F / #00897B / #7B55B5。風險紅只用於風險，不作為一般資料系列；深色底上的風險紅文字使用提亮版 #D66A6A，以符合 WCAG AA 對比。</p>
       </Section>
       <Section className="border-t border-line" title="母品牌與六大產品線">
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{lines.map(([e, z, d]) => <Panel key={e} className="p-5"><div className="font-[Inter] text-xs font-semibold tracking-[0.2em] text-gold">{e}</div><div className="mt-1 text-lg font-bold">{z}</div><div className="text-sm text-mute">{d}</div></Panel>)}</div>

@@ -240,3 +240,31 @@ describe('TypeScript 與 Python 兩套獨立實作逐位比對', () => {
     }
   });
 });
+
+import vp from '../data/vp-solver.json';
+import { RESULT_SPECS as ALL_SPECS } from './registry';
+describe('大六輪與電子撲克', () => {
+  it('科羅拉多 54 格：$1 = 8/54、$5 = 6/54、Joker 45:1 = 8/54；第三方 24 格版本 $1 = 6/54', () => {
+    expect(compute('bigsix-co-1').a.houseEdge.eq(Q.of(8, 54))).toBe(true);
+    expect(compute('bigsix-co-5').a.houseEdge.eq(Q.of(6, 54))).toBe(true);
+    expect(compute('bigsix-co-joker45').a.houseEdge.eq(Q.of(8, 54))).toBe(true);
+    expect(compute('bigsix-alt-1').a.houseEdge.eq(Q.of(6, 54))).toBe(true);
+  });
+  it('Jacks or Better 求解器：9/6 = 99.5439%、8/5 = 97.30%，起手牌分類合計 2,598,960', () => {
+    expect(vp['9/6'].rtp).toBeCloseTo(0.995439, 6);
+    expect(vp['8/5'].rtp).toBeCloseTo(0.972984, 6);
+    expect(Object.values(vp.dealt_categories).reduce((a, b) => a + b, 0)).toBe(2598960);
+  });
+  it('每一個已發布結果都有 Python 獨立核算（覆蓋率 100%）', () => {
+    for (const s of ALL_SPECS) expect(Object.keys(py), s.id).toContain(s.id);
+  });
+});
+
+import { enumerateBaccaratLive } from './baccarat';
+describe('預先計算快照', () => {
+  it('百家樂 8 副牌快照與重新精確枚舉的結果逐項相同', () => {
+    const live = enumerateBaccaratLive(8), snap = enumerateBaccarat(8);
+    for (const k of ['total', 'banker', 'player', 'tie', 'bankerWin3Card7', 'playerWin3Card8', 'bankerWinWith6'] as const) expect(snap[k]).toBe(live[k]);
+    expect(snap.tieByTotal).toEqual(live.tieByTotal);
+  });
+});

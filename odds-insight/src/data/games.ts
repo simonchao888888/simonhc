@@ -29,6 +29,13 @@ export const RESULT_META: Record<string, { grade: Grade; status: VerifyStatus; s
   'roulette-us-even': { grade: 'A', status: '條件式成立', sources: ['ma-rules-index'], audited: '2026-12-09' },
   'roulette-us-topline': { grade: 'A', status: '條件式成立', sources: ['ma-rules-index'], audited: '2026-12-09' },
   'roulette-3z-even': { grade: 'A', status: '條件式成立', sources: [], audited: '2026-12-09', note: '三零輪盤的實際派彩未取得官方文件，以標準派彩建模。' },
+  'bigsix-co-1': { grade: 'S', status: '官方規則＋獨立精確計算', sources: ['co-rule27', 'md-bigsix', 'pa-bigsix'], audited: '2026-12-09' },
+  'bigsix-co-2': { grade: 'S', status: '官方規則＋獨立精確計算', sources: ['co-rule27', 'md-bigsix'], audited: '2026-12-09' },
+  'bigsix-co-5': { grade: 'S', status: '官方規則＋獨立精確計算', sources: ['co-rule27', 'md-bigsix'], audited: '2026-12-09' },
+  'bigsix-co-10': { grade: 'S', status: '官方規則＋獨立精確計算', sources: ['co-rule27', 'md-bigsix'], audited: '2026-12-09' },
+  'bigsix-co-20': { grade: 'S', status: '官方規則＋獨立精確計算', sources: ['co-rule27', 'md-bigsix'], audited: '2026-12-09' },
+  'bigsix-co-joker45': { grade: 'S', status: '官方規則＋獨立精確計算', sources: ['co-rule27'], audited: '2026-12-09', note: '科羅拉多州規則 Joker／Logo 付 45:1；若場館付 40:1，莊家優勢為 13/54 ≈ 24.07%。' },
+  'bigsix-alt-1': { grade: 'A', status: '條件式成立', sources: [], audited: '2026-12-09', note: '多個第三方網站引用 24 格 $1 的版本；與科羅拉多、馬里蘭、賓州官方的 23 格不同，屬「版本不同，均可能成立」。' },
   'sicbo-small': { grade: 'A', status: '條件式成立', sources: [], audited: '2026-12-09' },
   'sicbo-single': { grade: 'A', status: '條件式成立', sources: [], audited: '2026-12-09' },
   'sicbo-anytriple30': { grade: 'A', status: '條件式成立', sources: [], audited: '2026-12-09', note: '派彩表因場館而異（常見 24:1 或 30:1），此處為假設版本。' },
@@ -49,17 +56,17 @@ export const CATEGORIES: Category[] = [
   { slug: 'blackjack', zh: '21 點', en: 'Blackjack', art: 'blackjack', blurb: '玩家決策會改變期望值，必須以完整策略模型計算，不能套用固定勝率。', topics: [
     { name: '莊家最終點數分布', slug: 'blackjack', status: '部分完成' }, { name: '天生 21 點機率', slug: 'blackjack', status: '研究完成' }, { name: '基本策略莊家優勢', status: '研究中' }, { name: 'Spanish 21', status: '目錄' }, { name: 'Pontoon', status: '目錄' }, { name: 'S17 / H17 規則差異', slug: 'blackjack', status: '部分完成' } ] },
   { slug: 'roulette', zh: '輪盤', en: 'Roulette', art: 'roulette', blurb: '單零、雙零、三零與法式規則，用最簡單的分數看懂莊家優勢從哪來。', topics: [
-    { name: '歐式單零', slug: 'roulette', status: '研究完成' }, { name: '美式雙零', slug: 'roulette', status: '研究完成' }, { name: '三零輪盤', slug: 'roulette', status: '研究完成' }, { name: 'La Partage', slug: 'roulette', status: '研究完成' }, { name: 'En Prison', slug: 'roulette', status: '研究完成' } ] },
+    { name: '大六輪 Big Six Wheel', slug: 'big-six', status: '研究完成' }, { name: '歐式單零', slug: 'roulette', status: '研究完成' }, { name: '美式雙零', slug: 'roulette', status: '研究完成' }, { name: '三零輪盤', slug: 'roulette', status: '研究完成' }, { name: 'La Partage', slug: 'roulette', status: '研究完成' }, { name: 'En Prison', slug: 'roulette', status: '研究完成' } ] },
   { slug: 'dice', zh: '骰子遊戲', en: 'Dice Games', art: 'dice', blurb: '216 種三骰結果與 36 種雙骰結果，可以完整枚舉、逐一驗證。', topics: [
     { name: '骰寶（大小、單骰、圍骰）', slug: 'sic-bo', status: '研究完成' }, { name: 'Craps', slug: 'craps', status: '研究完成' }, { name: 'Bac Bo', status: '研究中' }, { name: '魚蝦蟹', slug: 'fish-prawn-crab', status: '研究完成' } ] },
   { slug: 'poker', zh: '撲克', en: 'Poker', art: 'poker', blurb: '對莊遊戲可算莊家優勢；玩家對玩家的撲克則看抽水與賽局理論。', topics: [
-    { name: '三張撲克 Pair Plus', slug: 'three-card-poker', status: '研究完成' }, { name: '三張撲克 Ante/Play', status: '研究中' }, { name: '德州撲克起手牌機率', slug: 'texas-holdem', status: '研究完成' }, { name: '奧馬哈', status: '目錄' }, { name: '加勒比撲克', status: '目錄' }, { name: '牌九撲克', status: '目錄' } ] },
+    { name: '三張撲克 Pair Plus', slug: 'three-card-poker', status: '研究完成' }, { name: '三張撲克 Ante/Play', status: '研究中' }, { name: '德州撲克起手牌機率與抽水', slug: 'texas-holdem', status: '研究完成' }, { name: '奧馬哈', status: '目錄' }, { name: '加勒比撲克', status: '目錄' }, { name: '牌九撲克', status: '目錄' } ] },
   { slug: 'electronic', zh: '電子遊戲', en: 'Electronic Games', art: 'electronic', blurb: 'RTP 是長期理論值；電子撲克依賴最佳策略，老虎機則取決於未公開的派彩設定。', topics: [
-    { name: 'Jacks or Better 9/6', slug: 'video-poker', status: '部分完成' }, { name: '五張牌型發牌機率', slug: 'video-poker', status: '研究完成' }, { name: 'Deuces Wild', status: '目錄' }, { name: 'Bonus Poker', status: '目錄' }, { name: '老虎機 RTP 與波動', slug: 'slots', status: '部分完成' }, { name: '累積獎池', status: '研究中' } ] },
+    { name: 'Jacks or Better 9/6、8/5', slug: 'video-poker', status: '研究完成' }, { name: '五張牌型發牌機率', slug: 'video-poker', status: '研究完成' }, { name: 'Deuces Wild', status: '目錄' }, { name: 'Bonus Poker', status: '目錄' }, { name: '老虎機 RTP 與波動', slug: 'slots', status: '部分完成' }, { name: '累積獎池', status: '研究中' } ] },
   { slug: 'japan', zh: '日本遊技機', en: 'Pachinko & Pachislot', art: 'pachinko', blurb: '柏青哥、柏青嫂與公營競技屬不同法律框架，本站先建立制度研究，不發布未經查證的出玉率。', topics: [
     { name: '柏青哥制度與分類', slug: 'pachinko', status: '部分完成' }, { name: '柏青嫂', status: '目錄' }, { name: '日本公營競技', status: '研究中' }, { name: '日本 IR 制度', slug: 'pachinko', status: '部分完成' } ] },
   { slug: 'lottery', zh: '彩券', en: 'Lottery', art: 'lottery', blurb: '中獎機率可以精確計算；總返還率則取決於獎金分配規則與累積獎金。', topics: [
-    { name: '威力彩', slug: 'lottery-tw', status: '部分完成' }, { name: '大樂透', slug: 'lottery-tw', status: '部分完成' }, { name: '今彩539', slug: 'lottery-tw', status: '部分完成' }, { name: 'Powerball', slug: 'lottery-tw', status: '部分完成' }, { name: 'EuroMillions', slug: 'lottery-tw', status: '部分完成' }, { name: '刮刮樂', status: '目錄' }, { name: 'Keno', status: '目錄' } ] },
+    { name: '威力彩', slug: 'lottery-tw', status: '研究完成' }, { name: '大樂透', slug: 'lottery-tw', status: '部分完成' }, { name: '今彩539', slug: 'lottery-tw', status: '部分完成' }, { name: 'Powerball', slug: 'lottery-tw', status: '部分完成' }, { name: 'EuroMillions', slug: 'lottery-tw', status: '部分完成' }, { name: '刮刮樂', status: '目錄' }, { name: 'Keno', status: '目錄' } ] },
   { slug: 'sports', zh: '競技與浮動派彩', en: 'Sports & Pari-mutuel', art: 'sports', blurb: '賠率內含抽成（overround）；共同獎池則由主辦方先抽取固定比例。', topics: [
     { name: '賠率與隱含機率', slug: 'sports-odds', status: '部分完成' }, { name: '共同獎池（Pari-mutuel）', slug: 'sports-odds', status: '部分完成' }, { name: '賽馬', status: '目錄' }, { name: '競輪', status: '目錄' }, { name: '競艇', status: '目錄' }, { name: '預測模型與統計誤差', status: '研究中' } ] },
   { slug: 'asian', zh: '亞洲傳統遊戲', en: 'Asian Traditional Games', art: 'asian', blurb: '許多傳統遊戲有地區規則差異；結構相同者（如魚蝦蟹與骰寶單骰）可直接共用數學模型。', topics: [
@@ -144,6 +151,25 @@ export const GAMES: GameRecord[] = [
     unconfirmed: [],
   },
   {
+    slug: 'big-six', zh: '大六輪', en: 'Big Six Wheel', category: 'roulette', art: 'bigsix', depth: 'full',
+    summary: '直立轉輪分成 54 格。美國多州官方規則規定的格數配置，讓每一種注的莊家優勢都能用一個簡單分數算出——而且差異很大。',
+    origin: '源自 19 世紀美國嘉年華與遊樂場的「Wheel of Fortune」類轉輪遊戲。',
+    history: '現代賭場版本由各州監管機關規定格數與排列順序；科羅拉多、馬里蘭與賓州的規則都採 54 格、23 格 $1 的配置。',
+    culture: '常見的「每格派彩看起來很接近真實機率」是錯覺：$1 格付 1:1，但只有 23/54 的機率。',
+    rules: ['轉輪 54 格：$1×23、$2×15、$5×8、$10×4、$20×2、Joker×1、Logo（旗幟）×1（科羅拉多、馬里蘭官方規則）。', '押中符號依面額付款：$1 付 1:1、$2 付 2:1、$5 付 5:1、$10 付 10:1、$20 付 20:1。', '科羅拉多州規則 Joker／Logo 付 45:1；部分場館付 40:1。'],
+    variants: [{ name: '科羅拉多 Rule 27（23/15/8/4/2/1/1，Joker 45:1）', region: '美國科羅拉多', diff: '本頁基準版本' }, { name: '24 格 $1 版本', region: '第三方網站常見', diff: '$1 注優勢由 14.81% 變為 11.11%' }, { name: 'Joker 付 40:1', region: '部分場館', diff: '優勢由 14.81% 升為 24.07%' }],
+    settlement: '每轉一次為一個結算單位，沒有平手。',
+    resultIds: ['bigsix-co-1', 'bigsix-co-2', 'bigsix-co-5', 'bigsix-co-10', 'bigsix-co-20', 'bigsix-co-joker45', 'bigsix-alt-1'],
+    denominator: '54 個等機率格',
+    formulas: [{ title: '押 k 格、付 b:1', tex: 'EV = [k·(b+1) − 54] ÷ 54', note: '$1：(23·2 − 54)/54 = −8/54；$5：(8·6 − 54)/54 = −6/54。' }],
+    method: '封閉公式＋精確分數；格數由馬里蘭官方排列順序逐格計數驗證（54 格），Python 獨立重算一致。',
+    mistakes: ['「$1 格最多，所以押 $1 最划算」——在官方配置下 $5 注的莊家優勢（11.11%）反而最低。', '把第三方網站的 24 格版本數字套用到所有賭場——各州規定可能不同。'],
+    limitations: ['假設轉輪公平、各格機率相等。', '各場館實際派彩請以現場公告為準。'],
+    sources: ['co-rule27', 'md-bigsix', 'pa-bigsix'], officialRule: 'Colorado Division of Gaming Rule 27；Maryland Big Six Standard Rules', audited: '2026-12-09', grade: 'S',
+    corrections: [{ date: '2026-12-09', text: 'V3.0 新增研究；發現第三方常見的 24 格 $1 配置與三個州的官方規則不同，兩者分列。' }],
+    lessons: ['house-edge', 'roulette-probability'], unconfirmed: [],
+  },
+  {
     slug: 'sic-bo', zh: '骰寶', en: 'Sic Bo', category: 'dice', art: 'dice', depth: 'full',
     summary: '三顆骰子共 6³ = 216 種等機率結果，每一種注型都能完整枚舉。',
     origin: '源自中國的傳統骰子遊戲，在澳門與東南亞賭場普及。',
@@ -216,23 +242,27 @@ export const GAMES: GameRecord[] = [
     unconfirmed: [{ item: '基本策略莊家優勢', missing: '需選定規則版本（牌副數、S17/H17、DAS、投降、再分牌）並完成組合相依策略枚舉。' }, { item: '「勝率」', missing: '需定義是否含平手、是否以初始下注或每手為分母。' }],
   },
   {
-    slug: 'video-poker', zh: '電子撲克', en: 'Video Poker (Jacks or Better)', category: 'electronic', art: 'electronic', depth: 'partial',
-    summary: '發牌機率可以精確計算；返還率取決於派彩表與「每一手都採最佳保留策略」。',
+    slug: 'video-poker', zh: '電子撲克', en: 'Video Poker (Jacks or Better)', category: 'electronic', art: 'electronic', depth: 'full',
+    summary: '牌組與派彩表公開，因此可以求出每一手的最佳保留方式。本站以 C 語言求解器對全部 2,598,960 種起手牌、每手 32 種保留方式精確計算返還率。',
     origin: '1970 年代後期隨電子遊戲機技術出現，1980 年代普及。',
-    history: '因為牌組與派彩表公開，電子撲克是少數可以完整求出最佳策略的機台遊戲。',
-    culture: '「9/6」指葫蘆付 9、同花付 6；派彩表每降一級返還率就下降約 1 個百分點。',
-    rules: ['發 5 張牌，可保留任意張數後補牌一次（共 32 種保留方式）。', '依最終牌型對照派彩表。'],
-    variants: [{ name: '9/6 Jacks or Better', region: '各地', diff: '第三方資料：最佳策略 99.54%' }, { name: '8/5 Jacks or Better', region: '各地', diff: '第三方資料：約 97.3%' }],
-    settlement: '每手為一個結算單位，返還率以「每投入 1 單位」計。', resultIds: [],
-    denominator: '起手牌 C(52,5) = 2,598,960；每手 32 種保留方式 × 補牌組合',
-    formulas: [{ title: '發牌即皇家同花順', tex: 'P = 4 / 2,598,960 ≈ 1 / 649,740' }, { title: '最佳策略返還率', tex: 'RTP = (1/2,598,960) Σ max_hold E[派彩 | 保留]' }],
-    method: '已完成：五張牌型的精確發牌機率。未完成：最佳策略返還率的獨立計算（目前僅列第三方數值，C 級）。',
-    mistakes: ['把 99.54% 當成任何人都能拿到的返還率——那是每一手都採最佳策略、最大投注的理論值。'],
-    limitations: ['本站尚未獨立重算 99.54%。'], sources: ['datagenetics-vp', 'arxiv-vp'], officialRule: '派彩表依機台', audited: '2026-12-09', grade: 'C', corrections: [], lessons: ['rtp'],
-    unconfirmed: [{ item: '9/6 JoB 返還率 99.54%', missing: '本站獨立最佳策略求解器尚未完成，目前為第三方資料。' }],
+    history: '因為牌組與派彩表公開，電子撲克是少數可以完整求出最佳策略的機台遊戲；學術文獻也以同樣的方式分析最佳條件期望值。',
+    culture: '「9/6」指葫蘆付 9、同花付 6；派彩表每降一級返還率就下降約 1 個百分點。返還率假設「每一手都採最佳策略、最大投注」，實際玩家通常低於此值。',
+    rules: ['發 5 張牌（單副 52 張），可保留任意張數後補牌一次，共 32 種保留方式。', '依最終牌型對照派彩表；J 以上一對才有派彩。', '最大投注時皇家同花順每單位付 800（4000／5），否則較低。'],
+    variants: [{ name: '9/6 Jacks or Better', region: '各地', diff: '本站求解：99.5439%' }, { name: '8/5 Jacks or Better', region: '各地', diff: '本站求解：97.2984%' }, { name: 'Deuces Wild、Bonus Poker', region: '各地', diff: '尚未求解' }],
+    settlement: '每手為一個結算單位，返還率以「每投入 1 單位（最大投注）」計；本遊戲沒有追加投入，初始投入＝總投入。',
+    resultIds: [],
+    denominator: '起手牌 C(52,5) = 2,598,960；每種保留的補牌組合 C(47, 5−k)',
+    formulas: [{ title: '每種保留的期望派彩', tex: 'E[派彩 | 保留 H] = Σ_{S⊆D} (−1)^{|S|} · T(H∪S) ÷ C(47, 5−|H|)', note: 'T(X) 為「包含 X 的所有五張牌」的派彩總和；D 為棄掉的牌。包含排除原理排除了補到棄牌的情況。' }, { title: '最佳策略返還率', tex: 'RTP = (1 / 2,598,960) · Σ_起手牌 max_H E[派彩 | 保留 H]' }, { title: '發牌即皇家同花順', tex: 'P = 4 / 2,598,960 ≈ 1 / 649,740' }],
+    method: 'C 語言精確求解（python/vp_solver.c，約 4 秒）：第一步計算 2,598,960 種最終牌型的派彩並累加到每個子集合；第二步對每手起手牌的 32 種保留以包含排除原理求期望值並取最大。結果與 DataGenetics 公布的 99.543904% 一致。',
+    mistakes: ['把 99.54% 當成任何人都能拿到的返還率——那是每一手都採最佳策略、最大投注的理論值。', '只投 1 枚硬幣也期待同樣的返還率——皇家同花順的額外獎勵只在最大投注時成立。'],
+    limitations: ['派彩表為常見版本，未取得特定機台或司法管轄區的官方派彩文件。', '未計算玩家策略錯誤造成的損失。', '其他變體（Deuces Wild、Bonus Poker）尚未求解。'],
+    sources: ['datagenetics-vp', 'arxiv-vp'], officialRule: '派彩表依機台；本站使用公開常見的 9/6 與 8/5 派彩表', audited: '2026-12-09', grade: 'A',
+    corrections: [{ date: '2026-12-09', text: 'V3.0：由第三方 C 級數字升級為本站獨立精確求解（A 級）。' }],
+    lessons: ['rtp', 'electronic-rtp'],
+    unconfirmed: [{ item: 'Deuces Wild、Bonus Poker 返還率', missing: '求解器需加入萬用牌與各變體派彩表後才能發布。' }],
   },
   {
-    slug: 'lottery-tw', zh: '彩券（威力彩・大樂透・今彩539）', en: 'Lottery', category: 'lottery', art: 'lottery', depth: 'partial',
+    slug: 'lottery-tw', zh: '彩券（威力彩・大樂透・今彩539）', en: 'Lottery', category: 'lottery', art: 'lottery', depth: 'full',
     summary: '頭獎機率是純組合數學，可以精確計算；但含累積獎金的總返還率取決於獎金分配規則與銷售額。',
     origin: '台灣公益彩券依《公益彩券發行條例》發行；國際上的 Powerball、EuroMillions 屬跨州／跨國樂透。',
     history: '威力彩採兩區選號（38 選 6、8 選 1）；頭獎與貳獎為浮動獎金，其餘多為固定獎金。',
@@ -249,7 +279,7 @@ export const GAMES: GameRecord[] = [
     unconfirmed: [{ item: '威力彩含頭獎總返還率', missing: '需要官方獎金分配比例、當期銷售額與累積獎金。' }],
   },
   {
-    slug: 'texas-holdem', zh: '德州撲克', en: "Texas Hold'em", category: 'poker', art: 'poker', depth: 'partial',
+    slug: 'texas-holdem', zh: '德州撲克', en: "Texas Hold'em", category: 'poker', art: 'poker', depth: 'full',
     summary: '玩家之間對戰，賭場不參與輸贏而收取抽水（rake）。「莊家優勢」不適用；長期結果取決於技術差距與抽水。',
     origin: '20 世紀初起源於美國德州，2000 年代因電視轉播與線上撲克快速普及。',
     history: '賽局理論（GTO）研究讓撲克成為人工智慧與決策科學的重要研究對象。',
@@ -258,21 +288,21 @@ export const GAMES: GameRecord[] = [
     variants: [{ name: '奧馬哈', region: '各地', diff: '每人 4 張底牌，必須用 2 張' }],
     settlement: '每手牌為一個結算單位；抽水從底池扣除。', resultIds: [],
     denominator: 'C(52,2) = 1,326 種起手牌',
-    formulas: [{ title: '口袋對子', tex: 'P = 13·C(4,2)/1326 = 1/17' }, { title: '翻牌中三條（持口袋對）', tex: 'P = 1 − C(48,3)/C(50,3) ≈ 11.76%' }],
-    method: '組合數學精確計算。', mistakes: ['把短期贏錢當成技術優勢的證據——需要大量樣本與信賴區間。'], limitations: ['不提供即時牌局決策建議。'],
-    sources: [], officialRule: '—', audited: '2026-12-09', grade: 'A', corrections: [], lessons: ['monte-carlo'], unconfirmed: [],
+    formulas: [{ title: '口袋對子', tex: 'P = 13·C(4,2)/1326 = 1/17' }, { title: '翻牌中三條（持口袋對）', tex: 'P = 1 − C(48,3)/C(50,3) ≈ 11.76%' }, { title: '抽水對玩家群體的影響', tex: '所有玩家淨損益總和 = −Σ 抽水（扣除費用後為負和）', note: '個別玩家的期望值取決於技術差距，無法用單一數字表示。' }],
+    method: '組合數學精確計算；抽水只以公式說明，不發布任何場館的費率。', mistakes: ['把短期贏錢當成技術優勢的證據——需要大量樣本與信賴區間。', '以為撲克「沒有莊家優勢」就沒有成本——抽水讓所有玩家的總和為負。'], limitations: ['不提供即時牌局決策建議。', '未取得任何場館或比賽的抽水與費用資料。'],
+    sources: [], officialRule: '—', audited: '2026-12-09', grade: 'A', corrections: [], lessons: ['monte-carlo'], unconfirmed: [{ item: '特定場館的抽水比例與上限', missing: '需要場館公告的費率表；玩家對玩家遊戲在取得費用資料前不發布期望值。' }],
   },
   {
-    slug: 'fish-prawn-crab', zh: '魚蝦蟹', en: 'Hoo Hey How', category: 'asian', art: 'asian', depth: 'partial',
+    slug: 'fish-prawn-crab', zh: '魚蝦蟹', en: 'Hoo Hey How', category: 'asian', art: 'asian', depth: 'full',
     summary: '三顆骰子、六種圖案，出現 k 個付 k:1。數學結構與骰寶的「單骰號碼」完全相同。',
     origin: '流行於華人與東南亞地區的傳統骰子遊戲，常見於農曆新年。',
     history: '各地圖案略有不同（魚、蝦、蟹、雞、葫蘆、錢幣等），但數學結構一致。',
     culture: '家庭場合的「莊家」若採 k:1 派彩，長期平均每注約獲得 7.87% 的優勢。',
-    rules: ['押一個圖案；三顆骰子中出現 1、2、3 個時分別付 1:1、2:1、3:1，沒有出現則輸。'],
-    variants: [], settlement: '每局為一個結算單位。', resultIds: ['fish-prawn-crab'],
+    rules: ['押一個圖案；三顆骰子中出現 1、2、3 個時分別付 1:1、2:1、3:1，沒有出現則輸。', '216 種結果中：沒出現 125 種、出現 1 個 75 種、2 個 15 種、3 個 1 種。'],
+    variants: [{ name: '骰寶單骰號碼', region: '澳門等', diff: '數學結構完全相同' }, { name: 'Chuck-a-luck', region: '英美', diff: '同構（部分版本三同付 10:1，未取得官方文件）' }], settlement: '每局為一個結算單位，無平手。', resultIds: ['fish-prawn-crab'],
     denominator: '216 種三骰結果',
     formulas: [{ title: '期望值', tex: 'EV = (75·1 + 15·2 + 1·3 − 125)/216 = −17/216' }],
-    method: '與骰寶單骰共用列舉模組。', mistakes: ['「三顆骰子，所以中的機率是一半」。'], limitations: ['未納入地方性派彩變體。'],
+    method: '與骰寶單骰共用列舉模組；Python 以 itertools.product 獨立重算，分數相同。', mistakes: ['「三顆骰子，所以中的機率是一半」——至少出現一個的機率是 91/216 ≈ 42.1%。', '「押三個不同圖案就穩贏」——每一注各自都是 −17/216 的期望值，加總後仍為負。'], limitations: ['未納入地方性派彩變體。', '民間遊戲沒有統一官方規則。'],
     sources: [], officialRule: '民間遊戲，無統一官方規則', audited: '2026-12-09', grade: 'A', corrections: [], lessons: ['probability-basics'], unconfirmed: [],
   },
   {
@@ -315,3 +345,9 @@ export const GAMES: GameRecord[] = [
 ];
 
 export const gameBySlug = (s: string) => GAMES.find((g) => g.slug === s);
+
+/** 研究終端顯示用的地區欄位 */
+export const GAME_REGION: Record<string, string> = {
+  baccarat: '美國麻州（MGC 官方規則）', roulette: '歐式／美式／法式（通用規則）', 'big-six': '美國科羅拉多、馬里蘭（官方規則）', 'sic-bo': '亞洲常見（派彩表為假設版本）',
+  craps: '美國（通用規則）', 'three-card-poker': '各地（派彩表依場館）', 'fish-prawn-crab': '華人與東南亞（民間遊戲）',
+};

@@ -78,7 +78,7 @@ function Quiz({ slug, qs }: { slug: string; qs: QuizQ[] }) {
 
 export function LessonPage({ slug }: { slug: string }) {
   const l = lessonBySlug(slug);
-  useSeo({ title: l ? `第 ${l.no} 堂：${l.title}` : '找不到課程', description: l?.summary ?? '', path: `/academy/${slug}`, type: 'Course', breadcrumb: [{ name: '勝算學院', path: '/academy' }, { name: l?.title ?? '', path: `/academy/${slug}` }] });
+  useSeo({ title: l ? `第 ${l.no} 堂：${l.title}` : '找不到課程', description: l?.summary ?? '', path: `/academy/${slug}`, type: 'Course', noindex: !l?.published, breadcrumb: [{ name: '勝算學院', path: '/academy' }, { name: l?.title ?? '', path: `/academy/${slug}` }] });
   const progress = useStore((s) => s.progress);
   if (!l) return <NotFound />;
   const idx = LESSONS.indexOf(l);
@@ -104,7 +104,7 @@ export function LessonPage({ slug }: { slug: string }) {
         <Wrap className="max-w-[920px] py-10">
           <article className="prose-oi text-[17px]">
             {l.sections!.map((s) => (
-              <section key={s.h}><h3>{s.h}</h3>{s.p.map((p, i) => <p key={i}>{p}</p>)}{s.formula && <div className="formula mb-4">{s.formula}</div>}</section>
+              <section key={s.h}><h2>{s.h}</h2>{s.p.map((p, i) => <p key={i}>{p}</p>)}{s.formula && <div className="formula mb-4">{s.formula}</div>}</section>
             ))}
           </article>
           {tool && <section className="mt-10"><h2 className="mb-1 text-2xl font-bold">互動實驗：{tool.name}</h2><p className="mb-5 text-mute">{tool.short}</p><ToolShell meta={tool}>{() => <tool.C />}</ToolShell></section>}

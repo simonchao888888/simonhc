@@ -109,6 +109,24 @@ export default function Home() {
         </Wrap>
       </section>
 
+      {/* Terminal teaser */}
+      <section className="border-b border-line">
+        <Wrap className="grid gap-6 py-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center">
+          <div>
+            <div className="font-[Inter] text-xs font-semibold tracking-[0.24em] text-gold">ODDS INTELLIGENCE TERMINAL</div>
+            <h2 className="mt-2 text-[26px] font-bold sm:text-[32px]">勝算數據研究終端</h2>
+            <p className="mt-3 text-mute">{st.results + 2} 項已計算結果與 {st.unconfirmed} 項仍未確認項目，用同一套 20 個欄位呈現：規則版本、結算單位、淨贏／淨輸／打平、期望值、莊家優勢、RTP、波動率、分母、公式、方法、來源、查核日期、證據評級、研究限制與修正歷史。</p>
+            <Btn to="/terminal" className="mt-6">打開研究終端<ArrowRight size={16} /></Btn>
+          </div>
+          <div className="overflow-hidden rounded-xl border border-line bg-[#060b15] p-4 font-mono text-[12.5px] leading-relaxed text-[#c9d4e3]" aria-hidden="true">
+            <div className="mb-2 flex justify-between text-[11px] text-[#7d8ba1]"><span>ODDS INSIGHT › TERMINAL</span><span>2026-12-09</span></div>
+            {[['baccarat-8d-banker', '45.8597', '1.0579', 'S'], ['roulette-eu-even', '48.6486', '2.7027', 'A'], ['bigsix-co-5', '14.8148', '11.1111', 'S'], ['craps-pass', '49.2929', '1.4141', 'A'], ['video-poker-job-9-6', '—', '0.4561', 'A'], ['blackjack-pending', '仍未確認', '仍未確認', 'D']].map(([id, w, h, g]) => (
+              <div key={id} className="grid grid-cols-[minmax(0,1fr)_5.5rem_5.5rem_1.5rem] gap-2 border-t border-[#1b2638] py-1"><span className="truncate">{id}</span><span className="text-right">{w}</span><span className="text-right text-[#e0c88f]">{h}</span><span className="text-right">{g}</span></div>
+            ))}
+          </div>
+        </Wrap>
+      </section>
+
       {/* 05 Myths */}
       <Section kicker="勝算迷思破解" title="五個最常見的數學誤會" action={<Btn variant="ghost" to="/myths">迷思破解專區<ArrowRight size={16} /></Btn>}>
         <MythsInteractive />

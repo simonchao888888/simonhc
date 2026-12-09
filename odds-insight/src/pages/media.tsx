@@ -8,6 +8,18 @@ import { GAMES } from '../data/games';
 import { ArticlesAndNewsletter } from './Home';
 import { Bookmark, BookmarkCheck, Lock } from 'lucide-react';
 
+const TOPIC_CLUSTERS: { t: string; links: [string, string][] }[] = [
+  { t: '博弈數學', links: [['/math', '勝算數學：引擎的五條定義'], ['/terminal', '勝算數據研究終端'], ['/games/baccarat', '百家樂組合數學研究']] },
+  { t: '遊戲機率', links: [['/games/roulette', '輪盤：零格與規則版本'], ['/games/big-six', '大六輪：官方 54 格配置'], ['/games/sic-bo', '骰寶：216 種結果']] },
+  { t: '期望值', links: [['/academy/win-rate-vs-ev', '課程：勝率與期望值'], ['/lab/ev', '工具：期望值計算器'], ['/research/banker-45-percent', '文章：勝率 45.86% 的莊注']] },
+  { t: 'RTP', links: [['/academy/rtp', '課程：RTP 理論返還率'], ['/lab/rtp', '工具：RTP 與命中率'], ['/games/video-poker', '電子撲克：最佳策略返還率']] },
+  { t: '統計風險', links: [['/academy/volatility', '課程：波動率及風險'], ['/lab/confidence', '工具：樣本數及信賴區間'], ['/lab/ruin', '工具：資金耗盡風險']] },
+  { t: '全球文化', links: [['/global', '全球文化研究'], ['/intelligence', '全球博弈情報'], ['/research/en-prison', '文章：En Prison 的版本差異']] },
+  { t: '會員經濟', links: [['/loyalty', '全球會員經濟資料卡'], ['/travel/hotels', '酒店與度假村會員'], ['/travel/cruises', '郵輪會員']] },
+  { t: '旅遊成本', links: [['/travel/cost', '工具：真實旅遊成本核算'], ['/research/free-room', '文章：免費房間的真實價格'], ['/travel/airlines', '航空哩程每點價值']] },
+  { t: '迷思破解', links: [['/myths', '博弈迷思破解'], ['/lab/streak', '工具：連續虧損機率'], ['/research/three-ai', '文章：三份 AI 答案都一樣？']] },
+];
+
 const TOPICS = ['博弈數學與機率', '迷思破解', '全球會員制度更新', '產業與監管觀察', '課程與工具更新'];
 
 export function NewsletterForm({ compact = false }: { compact?: boolean }) {
@@ -65,7 +77,7 @@ export function Weekly() {
 }
 
 export function Newsletter() {
-  useSeo({ title: '訂閱勝算研究電子報', description: '每週研究摘要、迷思破解與修正公告。', path: '/newsletter', breadcrumb: [{ name: '電子報訂閱', path: '/newsletter' }] });
+  useSeo({ title: '訂閱勝算研究電子報', description: '每週研究摘要、迷思破解與修正公告。', path: '/newsletter', noindex: true, breadcrumb: [{ name: '電子報訂閱', path: '/newsletter' }] });
   const subs = useStore((s) => s.newsletter);
   return (
     <>
@@ -89,6 +101,16 @@ export function ResearchList() {
     <>
       <PageHead kicker="ODDS MATH" title="數學研究報告" lead="遊戲研究報告附完整推導與規則版本；研究文章由報告延伸而來。" crumbs={[{ name: '數學研究報告', path: '/research' }]} />
       <Wrap className="py-10">
+        <h2 className="mb-2 text-2xl font-bold">主題內容群組</h2>
+        <p className="mb-5 text-mute">每個主題串連研究報告、互動工具與課程，方便從任何一頁延伸閱讀。</p>
+        <div className="mb-12 grid gap-3 md:grid-cols-3">
+          {TOPIC_CLUSTERS.map((c) => (
+            <Panel key={c.t} className="p-5">
+              <div className="font-semibold">{c.t}</div>
+              <ul className="mt-2 space-y-1.5 text-sm">{c.links.map(([to, name]) => <li key={to}><Link to={to} className="text-mute hover:text-gold">{name}</Link></li>)}</ul>
+            </Panel>
+          ))}
+        </div>
         <h2 className="mb-4 text-2xl font-bold">遊戲研究報告</h2>
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {GAMES.map((g) => (
@@ -116,7 +138,7 @@ export function ArticlePage({ slug }: { slug: string }) {
   const a = ARTICLES.find((x) => x.slug === slug);
   const user = useStore((s) => s.user);
   const bm = useStore((s) => s.bookmarks);
-  useSeo({ title: a?.title ?? '找不到研究', description: a?.dek ?? '', path: `/research/${slug}`, type: 'Article', modified: a?.date, breadcrumb: [{ name: '數學研究報告', path: '/research' }, { name: a?.title ?? '', path: `/research/${slug}` }] });
+  useSeo({ title: a?.title ?? '找不到研究', description: a?.dek ?? '', path: `/research/${slug}`, type: 'Article', modified: a?.date, noindex: !a || a.status !== '已發布', author: a?.author, breadcrumb: [{ name: '數學研究報告', path: '/research' }, { name: a?.title ?? '', path: `/research/${slug}` }] });
   if (!a) return <NotFound />;
   const locked = a.premium && (!user || user.plan === 'free');
   const id = `article:${a.slug}`;
@@ -143,7 +165,7 @@ export function ArticlePage({ slug }: { slug: string }) {
 }
 
 export function NotFound() {
-  useSeo({ title: '找不到頁面', description: '此頁面不存在或已移動。', path: '/404' });
+  useSeo({ title: '找不到頁面', description: '此頁面不存在或已移動。', path: '/404', noindex: true });
   return (
     <Wrap className="py-24 text-center">
       <div className="num text-[64px] font-semibold text-gold">404</div>

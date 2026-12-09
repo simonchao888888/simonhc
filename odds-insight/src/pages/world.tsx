@@ -4,7 +4,7 @@ import { Link, useSeo } from '../lib/router';
 import { Art } from '../components/art';
 import { Btn, Notice, PageHead, Panel, Section, SourceLinks, StatusPill, Tabs, Wrap } from '../components/ui';
 import { ToolShell, toolById } from '../components/tools';
-import { LOYALTY, REGIONS, type LoyaltyProgram } from '../data/content';
+import { LOYALTY, REGIONS, type LoyaltyProgram, type LoyaltyField } from '../data/content';
 import { sourceById } from '../data/sources';
 import { ArrowRight } from 'lucide-react';
 
@@ -79,6 +79,15 @@ export function Travel() {
   );
 }
 
+/** 官方會員制度研究資料卡：固定五個欄位（福利、資格、條款、效期、額外費用）＋其他已查核欄位；沒有資料就標示待查核。 */
+function cardRows(p: LoyaltyProgram): LoyaltyField[] {
+  const find = (keys: string[]) => p.fields.find((f) => keys.some((k) => f.label.includes(k)));
+  const pick = (label: string, keys: string[]): LoyaltyField => { const f = find(keys); return f ? { ...f, label } : { label, value: '尚未逐項核對官方條款原文', check: '待查核' }; };
+  const std = [pick('福利', ['回饋', '權益', '等級', '入會優惠']), pick('資格', ['資格', '年齡']), pick('條款', ['條款', '名稱', '互惠']), pick('效期', ['效期', '期限', '期間']), pick('額外費用', ['稅', '費', '船艙'])];
+  const used = new Set(std.map((x) => x.value));
+  return [...std, ...p.fields.filter((f) => !used.has(f.value))];
+}
+
 function ProgramCard({ p }: { p: LoyaltyProgram }) {
   const counts = { '已查核': 0, '來源分歧': 0, '待查核': 0 };
   p.fields.forEach((f) => counts[f.check]++);
@@ -90,7 +99,7 @@ function ProgramCard({ p }: { p: LoyaltyProgram }) {
           <div className="flex flex-wrap items-center gap-2"><h3 className="text-xl font-bold">{p.name}</h3><StatusPill s={p.type} />{p.gaming ? <StatusPill s="含博弈消費" /> : <StatusPill s="非博弈" />}</div>
           <div className="mt-1 text-sm text-mute">{p.operator}・{p.region}・查核 <span className="num">{p.checked}</span></div>
           <p className="mt-3 text-[15px]">{p.intro}</p>
-          <dl className="mt-4 space-y-2 text-sm">{p.fields.map((f) => <div key={f.label} className="grid gap-1 border-t border-line pt-2 sm:grid-cols-[7.5rem_minmax(0,1fr)_auto]"><dt className="text-mute">{f.label}</dt><dd className="m-0">{f.value}</dd><StatusPill s={f.check} /></div>)}</dl>
+          <dl className="mt-4 space-y-2 text-sm">{cardRows(p).map((f) => <div key={f.label} className="grid gap-1 border-t border-line pt-2 sm:grid-cols-[6.5rem_minmax(0,1fr)_auto]"><dt className="text-mute">{f.label}</dt><dd className="m-0">{f.value}</dd><StatusPill s={f.check} /></div>)}</dl>
           <div className="mt-4 text-xs text-mute">已查核 {counts['已查核']}・來源分歧 {counts['來源分歧']}・待查核 {counts['待查核']}</div>
           <div className="mt-3"><SourceLinks ids={p.sources} /></div>
         </div>
@@ -105,13 +114,17 @@ export function Loyalty({ filter, title, path }: { filter?: LoyaltyProgram['type
   const pth = path ?? '/loyalty';
   useSeo({ title: title ?? '全球會員經濟', description: '賭場度假村、郵輪、酒店、航空與信用卡會員制度研究，逐欄標示已查核、來源分歧或待查核。', path: pth, breadcrumb: [{ name: '勝算旅遊', path: '/travel' }, { name: title ?? '全球會員經濟', path: pth }] });
   const [t, setT] = useState<string>('all');
-  const list = LOYALTY.filter((l) => (!filter || filter.includes(l.type)) && (t === 'all' || l.type === t));
-  const types = [...new Set(LOYALTY.filter((l) => !filter || filter.includes(l.type)).map((l) => l.type))];
+  const BUCKETS = ['美國', '澳門', '新加坡', '歐洲', '日本', '國際郵輪', '全球'] as const;
+  const base = LOYALTY.filter((l) => !filter || filter.includes(l.type));
+  const list = base.filter((l) => t === 'all' || l.bucket === t);
+  const types: readonly string[] = filter ? [] : BUCKETS;
   return (
     <>
       <PageHead kicker="ODDS TRAVEL" title={title ?? '全球會員經濟'} lead="每一個欄位都標示查核狀態。會員權益會隨時間與地區改變，實際以官方條款為準。" crumbs={[{ name: '勝算旅遊', path: '/travel' }, { name: title ?? '全球會員經濟', path: pth }]} />
       <Wrap className="py-8">
-        {types.length > 1 && <div className="mb-6"><Tabs label="類型" value={t} onChange={setT} items={[{ id: 'all', label: '全部' }, ...types.map((x) => ({ id: x, label: x }))]} /></div>}
+        {types.length > 1 && <div className="mb-6"><Tabs label="地區" value={t} onChange={setT} items={[{ id: 'all', label: `全部 ${base.length}` }, ...types.map((x) => ({ id: x, label: `${x} ${base.filter((l) => l.bucket === x).length}` }))]} /></div>}
+        {t === '歐洲' && <div className="mb-5"><Notice title="歐洲：研究中">歐洲賭場多為各國國營或特許經營，會員制度以單一場館為主；尚未取得可逐欄核對的官方條款，因此不建立資料卡。全球連鎖酒店會員（適用歐洲）見「全球」分頁。</Notice></div>}
+        {t === '日本' && <div className="mb-5"><Notice title="日本：尚無賭場會員制度">日本首座 IR（大阪）目標 2030 年秋季開業，目前沒有可研究的賭場會員條款。柏青哥與公營競技不屬會員經濟研究範圍。</Notice></div>}
         <Notice tone="warn">本站不提供「如何取得等級」「需要多少博弈消費才能拿到優惠」之類的反推計算或建議。</Notice>
         <div className="mt-6 space-y-5">{list.map((p) => <ProgramCard key={p.id} p={p} />)}</div>
         <Panel className="mt-8 p-5"><div className="mb-2 font-semibold">每個會員制度的標準研究欄位</div><div className="flex flex-wrap gap-2">{STANDARD_FIELDS.map((f) => <span key={f} className="rounded-md border border-line px-2 py-1 text-xs text-mute">{f}</span>)}</div><p className="mt-3 text-xs text-mute">尚未填入的欄位不會以推測值補上。</p></Panel>

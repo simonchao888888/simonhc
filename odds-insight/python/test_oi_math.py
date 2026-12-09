@@ -29,3 +29,18 @@ def test_dice_exact():
     assert e["sicbo-small"] == F(6, 216)
     assert e["sicbo-single"] == F(17, 216)
     assert e["craps-pass"] == F(7, 495)
+
+
+def test_big_six_and_three_card():
+    from oi_math import big_six_edges, three_card_edges
+    b = big_six_edges()
+    assert b["bigsix-co-1"] == F(8, 54) and b["bigsix-co-joker45"] == F(8, 54) and b["bigsix-alt-1"] == F(6, 54)
+    assert three_card_edges()["tcp-pairplus-40-30-6-4-1"] == F(512, 22100)
+
+
+def test_video_poker_solver_matches_published():
+    import json, pathlib
+    d = json.loads((pathlib.Path(__file__).parent.parent / "src/data/vp-solver.json").read_text())
+    assert round(d["9/6"]["rtp"] * 100, 4) == 99.5439
+    assert round(d["8/5"]["rtp"] * 100, 2) == 97.30
+    assert sum(d["dealt_categories"].values()) == 2598960

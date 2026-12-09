@@ -4,6 +4,7 @@
 // 「組合數」慣例一致，可直接逐列比對。
 import { Q } from './rational';
 import type { Outcome } from './core';
+import snap from '../data/baccarat-8d.json';
 
 export interface BaccaratCounts {
   decks: number;
@@ -34,9 +35,21 @@ export function bankerDraws(bankerTotal: number, p3: number | null): boolean {
   return false;
 }
 
+/** 8 副牌使用建置時產生的快照（由 scripts/gen-precomputed.ts 以同一枚舉程式產生，測試會比對）。 */
 export function enumerateBaccarat(decks = 8): BaccaratCounts {
   const hit = cache.get(decks);
   if (hit) return hit;
+  if (decks === 8) {
+    const s = snap as Record<string, unknown>;
+    const r: BaccaratCounts = { decks: 8, total: BigInt(s.total as string), banker: BigInt(s.banker as string), player: BigInt(s.player as string), tie: BigInt(s.tie as string), bankerWin3Card7: BigInt(s.bankerWin3Card7 as string), playerWin3Card8: BigInt(s.playerWin3Card8 as string), bankerWinWith6: BigInt(s.bankerWinWith6 as string), tieByTotal: (s.tieByTotal as string[]).map((x) => BigInt(x)) };
+    cache.set(8, r);
+    return r;
+  }
+  return enumerateBaccaratLive(decks);
+}
+
+/** 實際執行精確枚舉（不使用快照）。 */
+export function enumerateBaccaratLive(decks = 8): BaccaratCounts {
   if (!Number.isInteger(decks) || decks < 1 || decks > 16) throw new Error('牌副數需為 1–16 的整數');
   const counts = [16 * decks, ...Array(9).fill(4 * decks)] as number[];
   const N = 52 * decks;
@@ -120,7 +133,7 @@ export function enumerateBaccarat(decks = 8): BaccaratCounts {
     }
     put(p1);
   }
-  cache.set(decks, r);
+  if (decks !== 8) cache.set(decks, r);
   return r;
 }
 

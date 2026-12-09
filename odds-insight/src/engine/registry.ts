@@ -1,7 +1,7 @@
 // 研究結果登錄表：所有在網站上顯示的數學結果都由此即時計算，不在 UI 內寫死。
 import { analyze, type Outcome, type BetAnalysis } from './core';
 import { baccaratOutcomes, type BaccaratBetId } from './baccarat';
-import { rouletteBet, rouletteEvenMoney, sicBoOutcomes, crapsOutcomes, pairPlusOutcomes } from './games';
+import { rouletteBet, rouletteEvenMoney, sicBoOutcomes, crapsOutcomes, pairPlusOutcomes, bigSixOutcomes, BIG_SIX_CO } from './games';
 
 export type Method = 'exact-enumeration' | 'closed-form' | 'simulation' | 'third-party';
 
@@ -36,6 +36,8 @@ export const RESULT_SPECS: ResultSpec[] = [
   { id: 'roulette-us-even', gameSlug: 'roulette', bet: '紅／黑（1:1）', ruleVersion: '美式雙零・遇零全輸', denominator: '每轉初始下注 1 單位', method: 'closed-form', build: () => rouletteEvenMoney('double') },
   { id: 'roulette-us-topline', gameSlug: 'roulette', bet: '五號線 0-00-1-2-3（6:1）', ruleVersion: '美式雙零', denominator: '每轉初始下注 1 單位', method: 'closed-form', build: () => rouletteBet('double', 5, 6) },
   { id: 'roulette-3z-even', gameSlug: 'roulette', bet: '紅／黑（1:1）', ruleVersion: '三零輪盤・遇零全輸', denominator: '每轉初始下注 1 單位', method: 'closed-form', build: () => rouletteEvenMoney('triple') },
+  ...BIG_SIX_CO.map((s): ResultSpec => ({ id: `bigsix-co-${s.id}`, gameSlug: 'big-six', bet: `${s.zh}（${s.pay}:1）`, ruleVersion: '美國科羅拉多州 Rule 27・54 格（23/15/8/4/2/1/1）', denominator: '每轉初始下注 1 單位', method: 'closed-form', build: () => bigSixOutcomes(s) })),
+  { id: 'bigsix-alt-1', gameSlug: 'big-six', bet: '$1（1:1）', ruleVersion: '常見第三方版本・54 格中 24 格 $1', denominator: '每轉初始下注 1 單位', method: 'closed-form', build: () => bigSixOutcomes({ id: 'alt', zh: '$1', count: 24, pay: 1 }) },
   { id: 'sicbo-small', gameSlug: 'sic-bo', bet: '小（圍骰通殺）', ruleVersion: '3 顆骰・216 種結果', denominator: '每局初始下注 1 單位', method: 'exact-enumeration', build: () => sicBoOutcomes('small') },
   { id: 'sicbo-single', gameSlug: 'sic-bo', bet: '單骰號碼（1/2/3 倍）', ruleVersion: '3 顆骰・216 種結果', denominator: '每局初始下注 1 單位', method: 'exact-enumeration', build: () => sicBoOutcomes('single') },
   { id: 'sicbo-anytriple30', gameSlug: 'sic-bo', bet: '全圍（30:1）', ruleVersion: '示例派彩表（非特定場館）', denominator: '每局初始下注 1 單位', method: 'exact-enumeration', build: () => sicBoOutcomes('anyTriple') },

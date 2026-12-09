@@ -30,7 +30,7 @@ TYPE    Noto Sans TC＋Inter；所有數據以 IBM Plex Mono 右對齊。
 :root, :root[data-theme='dark'] {
   color-scheme: dark;
   --bg: #080f1c; --bg2: #0c1626; --panel: #121f32; --panel2: #152336; --line: #22324a;
-  --ink: #f5f3ef; --mute: #94a3b8; --gold: #c8ad75; --blue: #5b9be6; --green: #2fb5a4; --red: #d66a6a;
+  --ink: #f5f3ef; --mute: #94a3b8; --gold: #c8ad75; --blue: #4d8ed8; --green: #329d91; --red: #d66a6a;
   --s1: #5b9be6; --s2: #c9902c; --s3: #2fb5a4; --s4: #a97fe0; --on-gold: #0b1424;
   --art-bg1: #0e1a2c; --art-bg2: #152336; --art-grid: rgba(200, 173, 117, 0.07); --art-card: #f5f3ef; --art-card-ink: #152336;
   --art-line: rgba(148, 163, 184, 0.45); --art-ink: #f5f3ef; --art-felt: #1d4f4a;
@@ -73,6 +73,7 @@ td.r, th.r { text-align: right; }
 .fade-in { animation: fi 0.35s ease both; }
 @keyframes fi { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 }
+html[data-age-ok] .age-gate { display: none; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 .prose-oi p { margin: 0 0 1em; }
-.prose-oi h3 { font-size: 20px; margin: 1.6em 0 0.6em; }
+.prose-oi h2, .prose-oi h3 { font-size: 21px; font-weight: 700; margin: 1.6em 0 0.6em; }

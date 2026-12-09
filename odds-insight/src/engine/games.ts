@@ -53,6 +53,20 @@ export const ROULETTE_BETS = [
   { id: 'even', zh: '紅／黑、單／雙、大／小', cover: 18, payout: 1 },
 ] as const;
 
+/* ------------------------------- 大六輪 Big Six ------------------------------- */
+export interface WheelSpot { id: string; zh: string; count: number; pay: number }
+/** 美國科羅拉多州 Rule 27／馬里蘭州規則：54 格（23×$1、15×$2、8×$5、4×$10、2×$20、Joker、Logo）；Joker／Logo 付 45:1（科羅拉多）。 */
+export const BIG_SIX_CO: WheelSpot[] = [
+  { id: '1', zh: '$1', count: 23, pay: 1 }, { id: '2', zh: '$2', count: 15, pay: 2 }, { id: '5', zh: '$5', count: 8, pay: 5 },
+  { id: '10', zh: '$10', count: 4, pay: 10 }, { id: '20', zh: '$20', count: 2, pay: 20 }, { id: 'joker45', zh: 'Joker（45:1）', count: 1, pay: 45 },
+];
+export function bigSixOutcomes(spot: WheelSpot, total = 54): Outcome[] {
+  return [
+    { label: `停在 ${spot.zh}（${spot.count} 格）`, p: Q.of(spot.count, total), net: Q.of(spot.pay) },
+    { label: '停在其他格', p: Q.of(total - spot.count, total), net: Q.of(-1) },
+  ];
+}
+
 /* --------------------------------- 骰子 --------------------------------- */
 export type Dice3 = [number, number, number];
 export function allDice3(): Dice3[] {

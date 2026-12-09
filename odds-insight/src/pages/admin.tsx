@@ -27,7 +27,7 @@ function repurpose(slug: string) {
 }
 
 export default function Admin() {
-  useSeo({ title: '管理後台 Demo', description: '研究資料、規則版本、來源、課程、文章、會員與電子報管理（Demo）。', path: '/admin', breadcrumb: [{ name: '管理後台', path: '/admin' }] });
+  useSeo({ title: '管理後台 Demo', description: '研究資料、規則版本、來源、課程、文章、會員與電子報管理（Demo）。', path: '/admin', noindex: true, breadcrumb: [{ name: '管理後台', path: '/admin' }] });
   const user = useStore((s) => s.user);
   const subs = useStore((s) => s.newsletter);
   const edits = useStore((s) => s.adminEdits);

@@ -86,7 +86,10 @@ def baccarat(decks: int = 8) -> dict[str, F]:
 
 def baccarat_edges(decks: int = 8) -> dict[str, F]:
     r = baccarat(decks)
+    per, n = 4 * decks, 52 * decks
+    pair = F(13 * per * (per - 1), n * (n - 1))
     return {
+        "baccarat-8d-playerPair": -(pair * 11 - (1 - pair)),
         "baccarat-8d-banker": -(r["banker"] * F(19, 20) - r["player"]),
         "baccarat-8d-player": -(r["player"] - r["banker"]),
         "baccarat-8d-tie8": -(r["tie"] * 8 - (1 - r["tie"])),
@@ -99,6 +102,8 @@ def baccarat_edges(decks: int = 8) -> dict[str, F]:
 
 def roulette_edges() -> dict[str, F]:
     return {
+        "roulette-eu-straight": -(F(1, 37) * 35 - F(36, 37)),
+        "roulette-us-topline": -(F(5, 38) * 6 - F(33, 38)),
         "roulette-eu-even": F(1, 37),
         "roulette-us-even": F(2, 38),
         "roulette-3z-even": F(3, 39),
@@ -114,15 +119,48 @@ def dice_edges() -> dict[str, F]:
     single_ev = sum(F(r.count(1)) if 1 in r else F(-1) for r in rolls) / 216
     ways = {s: 6 - abs(s - 7) for s in range(2, 13)}
     p_pass = F(8, 36) + sum(F(ways[pt], 36) * F(ways[pt], ways[pt] + 6) for pt in (4, 5, 6, 8, 9, 10))
+    trip = sum(1 for r in rolls if len(set(r)) == 1)
+    dp_win = sum(F(ways[pt], 36) * F(6, ways[pt] + 6) for pt in (4, 5, 6, 8, 9, 10)) + F(3, 36)
+    dp_lose = sum(F(ways[pt], 36) * F(ways[pt], ways[pt] + 6) for pt in (4, 5, 6, 8, 9, 10)) + F(8, 36)
     return {
+        "sicbo-anytriple30": -(F(trip, 216) * 30 - F(216 - trip, 216)),
+        "fish-prawn-crab": -single_ev,
+        "craps-dontpass": -(dp_win - dp_lose),
+        "craps-any7": -(F(6, 36) * 4 - F(30, 36)),
         "sicbo-small": -(F(small, 216) - F(216 - small, 216)),
         "sicbo-single": -single_ev,
         "craps-pass": -(p_pass - (1 - p_pass)),
     }
 
 
+def three_card_edges() -> dict[str, F]:
+    from itertools import combinations
+    cats = {"sf": 0, "trips": 0, "straight": 0, "flush": 0, "pair": 0, "high": 0}
+    for hand in combinations(range(52), 3):
+        rk = sorted(c % 13 for c in hand)
+        fl = len({c // 13 for c in hand}) == 1
+        tr = rk[0] == rk[2]
+        pr = not tr and (rk[0] == rk[1] or rk[1] == rk[2])
+        st = not pr and not tr and (rk[2] - rk[0] == 2 or rk == [0, 1, 12])
+        key = "sf" if st and fl else "trips" if tr else "straight" if st else "flush" if fl else "pair" if pr else "high"
+        cats[key] += 1
+    out = {}
+    for name, t in (("40-30-6-4-1", (40, 30, 6, 4, 1)), ("40-30-6-3-1", (40, 30, 6, 3, 1))):
+        ev = F(sum(n * p for n, p in zip((cats["sf"], cats["trips"], cats["straight"], cats["flush"], cats["pair"]), t)) - cats["high"], 22100)
+        out[f"tcp-pairplus-{name}"] = -ev
+    return out
+
+
+def big_six_edges() -> dict[str, F]:
+    """Colorado / Maryland 54-section wheel: 23×$1, 15×$2, 8×$5, 4×$10, 2×$20, 1 joker, 1 logo."""
+    wheel = {"1": (23, 1), "2": (15, 2), "5": (8, 5), "10": (4, 10), "20": (2, 20), "joker45": (1, 45)}
+    out = {f"bigsix-co-{k}": -(F(n, 54) * pay - F(54 - n, 54)) for k, (n, pay) in wheel.items()}
+    out["bigsix-alt-1"] = -(F(24, 54) - F(30, 54))   # third-party 24×$1 version
+    return out
+
+
 def report() -> dict[str, dict[str, str]]:
-    allr = {**baccarat_edges(8), **roulette_edges(), **dice_edges()}
+    allr = {**baccarat_edges(8), **roulette_edges(), **dice_edges(), **three_card_edges(), **big_six_edges()}
     return {k: {"exact": f"{v.numerator}/{v.denominator}", "pct": f"{float(v) * 100:.6f}"} for k, v in allr.items()}
 
 

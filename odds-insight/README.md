@@ -46,11 +46,3 @@ Demo 使用 hash 路由（`/games/baccarat` ⇄ `#games--baccarat`），可在�
 
 AI API、電子郵件寄送、金流、伺服器端帳號與權限、資料庫（PostgreSQL）。
 所有相關介面都明確標示為 Demo，未偽裝成已串接。
-
-## 發布到 simonhc.com/odds/
-
-```bash
-cd odds-insight && npm install && npm test && SINGLE=1 npx vite build
-cp dist-single/index.html ../public/odds/index.html
-git add -A && git commit -m "odds: 更新勝算研究室" && git push   # deploy.yml 會自動發布
-```

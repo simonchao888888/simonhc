@@ -1,13 +1,13 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { Link, navigate } from '../lib/router';
-import { useStore, setState } from '../lib/store';
+import { useStore, setState, hydrateStore } from '../lib/store';
 import { LogoFull, LogoMark } from './art';
 import { Btn, Wrap } from './ui';
 import { Menu, X, Sun, Moon, User, ChevronDown, ShieldAlert } from 'lucide-react';
 
 export const NAV = [
   { id: 'math', label: '勝算數學', en: 'ODDS MATH', items: [
-    { to: '/math', t: '勝算數學總覽', d: '核心研究資料庫' }, { to: '/games', t: '全球遊戲百科', d: '10 大類、56 個研究主題' }, { to: '/rules', t: '規則版本資料庫', d: '每個數字背後的規則' },
+    { to: '/terminal', t: '勝算數據研究終端', d: 'ODDS INTELLIGENCE TERMINAL' }, { to: '/math', t: '勝算數學總覽', d: '核心研究資料庫' }, { to: '/games', t: '全球遊戲百科', d: '10 大類、57 個研究主題' }, { to: '/rules', t: '規則版本資料庫', d: '每個數字背後的規則' },
     { to: '/research', t: '數學研究報告', d: '可重現的推導' }, { to: '/advantage-play', t: 'AP 理論研究', d: '歷史、定義與界線' }, { to: '/compare', t: '數據比較中心', d: '規則差異並排比較' } ] },
   { id: 'lab', label: '勝算實驗室', en: 'ODDS LAB', items: [
     { to: '/lab', t: '互動數學工具', d: '12 個虛擬實驗' }, { to: '/myths', t: '博弈迷思破解', d: '用數學拆解說法' }, { to: '/audit', t: '獨立審核中心', d: 'AI 交叉審核 Demo' } ] },
@@ -61,13 +61,15 @@ export function LoginModal({ onClose }: { onClose: () => void }) {
 
 function AgeGate() {
   const ok = useStore((s) => s.ageOk);
-  if (ok) return null;
+  const ready = useStore((s) => s.ready);
+  // 預渲染時就輸出提示（避免 hydrate 後才出現造成延遲繪製）；已同意的訪客由 <html data-age-ok> 的 CSS 立即隱藏
+  if (ready && ok) return null;
   return (
-    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-gold/40 bg-panel/95 backdrop-blur">
+    <div className="age-gate fixed inset-x-0 bottom-0 z-40 border-t border-gold/40 bg-panel/95 backdrop-blur">
       <Wrap className="flex flex-col gap-3 py-4 sm:flex-row sm:items-center">
         <ShieldAlert className="hidden shrink-0 text-gold sm:block" aria-hidden />
         <p className="text-sm"><b>成人數學教育內容提示：</b>本站以數學、統計與制度研究為目的，不提供真實金錢博弈、投注指令或任何獲利保證。所有實驗使用虛擬數值。內容適合 18 歲以上讀者。</p>
-        <div className="flex shrink-0 gap-2"><Btn onClick={() => setState({ ageOk: true })}>我已了解</Btn><Btn variant="ghost" to="/responsible-gaming">責任遊戲</Btn></div>
+        <div className="flex shrink-0 gap-2"><Btn onClick={() => { try { document.documentElement.setAttribute('data-age-ok', ''); } catch { /* ignore */ } setState({ ageOk: true }); }}>我已了解</Btn><Btn variant="ghost" to="/responsible-gaming">責任遊戲</Btn></div>
       </Wrap>
     </div>
   );
@@ -79,7 +81,9 @@ export function Layout({ children, path }: { children: ReactNode; path: string }
   const [login, setLogin] = useState(false);
   const user = useStore((s) => s.user);
   const theme = useStore((s) => s.theme);
-  useEffect(() => { document.documentElement.setAttribute('data-theme', theme); }, [theme]);
+  const ready = useStore((s) => s.ready);
+  useEffect(() => { hydrateStore(); }, []);
+  useEffect(() => { if (ready) document.documentElement.setAttribute('data-theme', theme); }, [theme, ready]);
   useEffect(() => { setOpen(false); setMenu(null); }, [path]);
   useEffect(() => {
     const on = (e: KeyboardEvent) => { if (e.key === 'Escape') { setMenu(null); setOpen(false); } };
@@ -91,7 +95,7 @@ export function Layout({ children, path }: { children: ReactNode; path: string }
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-gold focus:px-3 focus:py-2 focus:text-[#0b1424]">跳到主要內容</a>
       <header className="sticky top-0 z-30 border-b border-line bg-bg/90 backdrop-blur">
         <Wrap className="flex h-[68px] items-center gap-4">
-          <Link to="/" ariaLabel="勝算研究室首頁" className="shrink-0"><LogoFull /></Link>
+          <Link to="/" ariaLabel="勝算研究室 ODDS INSIGHT 首頁" className="shrink-0"><LogoFull /></Link>
           <nav className="ml-4 hidden flex-1 items-center gap-1 xl:flex" aria-label="主要導覽" onMouseLeave={() => setMenu(null)}>
             {NAV.map((n) => (
               <div key={n.id} className="relative" onMouseEnter={() => setMenu(n.id)}>
@@ -151,7 +155,7 @@ export function Layout({ children, path }: { children: ReactNode; path: string }
 
 function Footer() {
   const cols = [
-    { t: '研究', l: [['/math', '勝算數學'], ['/games', '遊戲百科'], ['/rules', '規則資料庫'], ['/research', '研究報告'], ['/compare', '數據比較']] },
+    { t: '研究', l: [['/terminal', '數據研究終端'], ['/math', '勝算數學'], ['/games', '遊戲百科'], ['/rules', '規則資料庫'], ['/research', '研究報告'], ['/compare', '數據比較']] },
     { t: '工具與教育', l: [['/lab', '勝算實驗室'], ['/myths', '迷思破解'], ['/audit', '獨立審核'], ['/academy', '勝算學院'], ['/weekly', '勝算週報']] },
     { t: '旅遊與情報', l: [['/travel', '勝算旅遊'], ['/loyalty', '會員經濟'], ['/travel/cost', '旅遊成本核算'], ['/intelligence', '全球情報'], ['/global', '全球文化']] },
     { t: '信任與制度', l: [['/methodology', '研究方法'], ['/sources', '原始資料來源'], ['/changelog', '公開修正紀錄'], ['/about', '關於與品牌'], ['/responsible-gaming', '責任遊戲'], ['/legal', '法律及利益揭露'], ['/membership', '會員方案'], ['/admin', '管理後台 Demo']] },

@@ -84,7 +84,7 @@ export function Myths() {
 const VERDICT_TONE: Record<Verdict, string> = { '一致': 'text-green', '版本不同，均可能成立': 'text-blue', '公式或分類錯誤': 'text-red', '來源不支持': 'text-red', '仍未確認': 'text-gold' };
 
 export function Audit() {
-  useSeo({ title: '獨立研究與 AI 交叉審核中心', description: '原始資料 → AI A/B/C 獨立研究 → 規則正規化 → 獨立數學核算 → 官方來源驗證 → 差異裁定 → 人工審稿 → 發布與公開修正。', path: '/audit', breadcrumb: [{ name: '獨立審核中心', path: '/audit' }] });
+  useSeo({ title: '獨立研究與 AI 交叉審核中心', description: '原始資料 → AI A/B/C 獨立研究 → 規則正規化 → 獨立數學核算 → 官方來源驗證 → 差異裁定 → 人工審稿 → 發布與公開修正。', path: '/audit', noindex: true, breadcrumb: [{ name: '獨立審核中心', path: '/audit' }] });
   const [inputs, setInputs] = useState({ A: '', B: '', C: '' });
   const [rows, setRows] = useState<AuditRow[] | null>(null);
   const [err, setErr] = useState('');

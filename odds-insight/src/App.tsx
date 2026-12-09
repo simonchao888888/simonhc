@@ -10,6 +10,7 @@ import { Weekly, Newsletter, ResearchList, ArticlePage, NotFound } from './pages
 import { Membership, Dashboard } from './pages/member';
 import { Methodology, Sources, Changelog, About, Responsible, Legal } from './pages/info';
 import Admin from './pages/admin';
+import Terminal from './pages/terminal';
 import { Wrap, Btn } from './components/ui';
 
 type R = [string, (p: Record<string, string>) => ReactNode];
@@ -17,6 +18,7 @@ type R = [string, (p: Record<string, string>) => ReactNode];
 export const ROUTES: R[] = [
   ['/', () => <Home />],
   ['/math', () => <MathHub />],
+  ['/terminal', () => <Terminal />],
   ['/games', () => <Games />],
   ['/games/:slug', (p) => <GameDetail slug={p.slug} />],
   ['/rules', () => <Rules />],
@@ -64,6 +66,7 @@ class Boundary extends Component<{ children: ReactNode; path: string }, { err: E
 
 export default function App() {
   const path = usePath();
+  if (path === '/404') return <Layout path={path}><NotFound /></Layout>;
   let page: ReactNode = <NotFound />;
   for (const [pat, render] of ROUTES) {
     const m = match(pat, path);

@@ -5,9 +5,18 @@ import { useState, type ReactNode } from 'react';
 export type ArtKey =
   | 'baccarat' | 'blackjack' | 'roulette' | 'dice' | 'poker' | 'electronic' | 'pachinko' | 'lottery' | 'sports' | 'asian'
   | 'hotel' | 'cruise' | 'airline' | 'audit' | 'region-usa' | 'region-europe' | 'region-asia' | 'region-taiwan'
-  | 'curve' | 'grid' | 'cards' | 'wheel' | 'ledger';
+  | 'curve' | 'grid' | 'cards' | 'wheel' | 'ledger' | 'bigsix';
 
 const G = 'var(--gold)', IV = 'var(--art-ink)', BL = 'var(--blue)', GR = 'var(--green)', RD = 'var(--red)';
+
+const HOTEL_WIN = (() => {
+  const d = ['', ''];
+  [[60, 90, 60], [130, 50, 70], [210, 70, 55], [275, 30, 75]].forEach(([x, top, w], i) => {
+    for (let r = 0; r < Math.floor((210 - top) / 18); r++) for (let c = 0; c < Math.floor(w / 15); c++) d[(r * 7 + c * 3 + i) % 5 === 0 ? 1 : 0] += `M${x + 6 + c * 15} ${top + 10 + r * 18}h8v9h-8z`;
+  });
+  return d;
+})();
+const GRID = [...Array.from({ length: 9 }, (_, i) => `M${i * 50} 0V250`), ...Array.from({ length: 6 }, (_, i) => `M0 ${i * 50}H400`)].join('');
 
 function Frame({ children, label, tone = 0 }: { children: ReactNode; label: string; tone?: number }) {
   const id = `g${tone}`;
@@ -25,10 +34,7 @@ function Frame({ children, label, tone = 0 }: { children: ReactNode; label: stri
       </defs>
       <rect width="400" height="250" fill={`url(#${id})`} />
       <rect width="400" height="250" fill={`url(#${id}l)`} />
-      <g stroke="var(--art-grid)" strokeWidth="1">
-        {Array.from({ length: 9 }, (_, i) => <line key={`v${i}`} x1={i * 50} y1="0" x2={i * 50} y2="250" />)}
-        {Array.from({ length: 6 }, (_, i) => <line key={`h${i}`} x1="0" y1={i * 50} x2="400" y2={i * 50} />)}
-      </g>
+      <path d={GRID} stroke="var(--art-grid)" strokeWidth="1" fill="none" />
       {children}
     </svg>
   );
@@ -112,7 +118,7 @@ const ART: Record<ArtKey, () => ReactNode> = {
     <text x="200" y="230" textAnchor="middle" fontFamily="IBM Plex Mono" fontSize="12" fill={IV} opacity=".8">RTP ≠ 命中率</text></>),
   pachinko: () => (<>
     <rect x="120" y="20" width="160" height="210" rx="16" fill="var(--art-card)" stroke={G} strokeWidth="1.5" />
-    {Array.from({ length: 8 }, (_, r) => Array.from({ length: 7 }, (_, c) => <circle key={`${r}-${c}`} cx={140 + c * 20 + (r % 2) * 10} cy={50 + r * 20} r="2.2" fill="var(--art-card-ink)" opacity=".55" />))}
+    <path fill="var(--art-card-ink)" opacity=".55" d={Array.from({ length: 56 }, (_, k) => { const r = Math.floor(k / 7), c = k % 7, x = 140 + c * 20 + (r % 2) * 10, y = 50 + r * 20; return `M${x - 2.2} ${y}a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0 -4.4 0`; }).join('')} />
     <path d="M200 40 C 215 70, 185 100, 205 130 S 190 180, 200 200" fill="none" stroke={G} strokeWidth="2" strokeDasharray="3 4" />
     <circle cx="200" cy="200" r="7" fill="#F5F3EF" stroke={G} /></>),
   lottery: () => (<>{[3, 12, 19, 24, 31, 38].map((n, i) => (
@@ -128,9 +134,8 @@ const ART: Record<ArtKey, () => ReactNode> = {
     <text x="200" y="215" textAnchor="middle" fontFamily="IBM Plex Mono" fontSize="12" fill={IV} opacity=".8">17 / 216 ≈ 7.87%</text></>),
   hotel: () => (<>
     <path d={bell(200, 238, 400, 60)} fill="var(--art-felt)" opacity=".35" />
-    {[[60, 90, 60], [130, 50, 70], [210, 70, 55], [275, 30, 75]].map(([x, top, w], i) => (
-      <g key={i}><rect x={x} y={top} width={w} height={230 - top} fill="var(--art-card)" stroke="var(--art-line)" />
-        {Array.from({ length: Math.floor((210 - top) / 18) }, (_, r) => Array.from({ length: Math.floor(w / 15) }, (_, c) => <rect key={`${r}${c}`} x={x + 6 + c * 15} y={top + 10 + r * 18} width="8" height="9" fill={(r * 7 + c * 3 + i) % 5 === 0 ? G : 'var(--art-bg2)'} opacity=".9" />))}</g>))}
+    {[[60, 90, 60], [130, 50, 70], [210, 70, 55], [275, 30, 75]].map(([x, top, w]) => <rect key={x} x={x} y={top} width={w} height={230 - top} fill="var(--art-card)" stroke="var(--art-line)" />)}
+    <path d={HOTEL_WIN[0]} fill="var(--art-bg2)" opacity=".9" /><path d={HOTEL_WIN[1]} fill={G} opacity=".9" />
     <line x1="0" y1="230" x2="400" y2="230" stroke={G} strokeWidth="1.5" /></>),
   cruise: () => (<>
     <circle cx="320" cy="60" r="26" fill={G} opacity=".8" />
@@ -155,8 +160,32 @@ const ART: Record<ArtKey, () => ReactNode> = {
   grid: () => (<>{Array.from({ length: 6 }, (_, r) => Array.from({ length: 6 }, (_, c) => <rect key={`${r}${c}`} x={110 + c * 30} y={35 + r * 30} width="26" height="26" rx="4" fill={r + c === 5 ? G : 'var(--art-card)'} stroke="var(--art-line)" opacity={r + c === 5 ? 1 : 0.8} />))}<text x="200" y="232" textAnchor="middle" fontFamily="IBM Plex Mono" fontSize="12" fill={IV} opacity=".8">6 / 36 = 1/6</text></>),
   cards: () => (<><Card x={150} y={120} r={-8} n="4" /><Card x={210} y={118} r={6} n="5" accent /><text x="200" y="222" textAnchor="middle" fontFamily="IBM Plex Mono" fontSize="12" fill={IV} opacity=".8">128/416 · 127/415 · …</text></>),
   wheel: () => <Roulette cx={200} cy={125} r={92} />,
+  bigsix: () => <BigSix />,
   ledger: () => (<><rect x="110" y="40" width="180" height="170" rx="8" fill="var(--art-card)" stroke="var(--art-line)" />{[0, 1, 2, 3, 4, 5].map((i) => <g key={i}><rect x="126" y={62 + i * 22} width={70 + ((i * 37) % 50)} height="6" rx="3" fill="var(--art-card-ink)" opacity=".35" /><rect x="236" y={62 + i * 22} width="38" height="6" rx="3" fill={i === 5 ? G : BL} opacity=".8" /></g>)}<line x1="126" y1="190" x2="274" y2="190" stroke={G} strokeWidth="1.5" /></>),
 };
+
+// 大六輪：直立轉輪、54 格（依馬里蘭官方排列順序），頂端指針
+const BIGSIX_ORDER = 'J 1 2 1 5 2 1 10 1 5 1 2 1 20 1 2 1 5 2 1 10 1 2 5 1 2 1 L 2 5 2 1 2 1 10 1 5 1 2 1 20 1 2 1 5 2 1 10 1 2 5 1 2 1'.split(' ');
+const BIGSIX_COLOR: Record<string, string> = { '1': 'var(--art-card)', '2': '#4D8ED8', '5': '#329D91', '10': '#C8AD75', '20': '#A97FE0', J: '#C85D5D', L: '#C85D5D' };
+function BigSix() {
+  const cx = 200, cy = 132, R = 104, r0 = 58, n = 54;
+  const pt = (a: number, rr: number) => `${(cx + Math.cos(a) * rr).toFixed(2)},${(cy + Math.sin(a) * rr).toFixed(2)}`;
+  return (
+    <g>
+      <rect x="194" y="128" width="12" height="118" rx="3" fill="var(--art-bg1)" stroke="var(--art-line)" />
+      <circle cx={cx + 5} cy={cy + 7} r={R + 8} fill="rgba(0,0,0,.3)" />
+      <circle cx={cx} cy={cy} r={R + 8} fill="var(--art-bg2)" stroke={G} strokeWidth="2" />
+      {BIGSIX_ORDER.map((v, i) => {
+        const a0 = (i / n) * Math.PI * 2 - Math.PI / 2 - Math.PI / n, a1 = a0 + (Math.PI * 2) / n;
+        return <path key={i} d={`M${pt(a0, r0)}L${pt(a0, R)}A${R},${R} 0 0 1 ${pt(a1, R)}L${pt(a1, r0)}A${r0},${r0} 0 0 0 ${pt(a0, r0)}Z`} fill={BIGSIX_COLOR[v]} stroke="var(--art-bg2)" strokeWidth="1" />;
+      })}
+      <circle cx={cx} cy={cy} r={r0 - 2} fill="var(--art-bg1)" stroke={G} strokeWidth="1.5" />
+      <text x={cx} y={cy - 4} textAnchor="middle" fontFamily="IBM Plex Mono, monospace" fontSize="15" fill={IV}>54</text>
+      <text x={cx} y={cy + 14} textAnchor="middle" fontFamily="IBM Plex Mono, monospace" fontSize="10" fill={IV} opacity=".7">23·15·8·4·2·1·1</text>
+      <path d={`M${cx - 9} 14 L${cx + 9} 14 L${cx} 32 Z`} fill={G} />
+    </g>
+  );
+}
 
 function Globe({ lon, lat, label }: { lon: number; lat: number; label: string }) {
   const R = 95, cx = 200, cy = 128;
@@ -173,10 +202,7 @@ function Globe({ lon, lat, label }: { lon: number; lat: number; label: string })
     <g>
       <circle cx={cx + 5} cy={cy + 7} r={R} fill="rgba(0,0,0,.3)" />
       <circle cx={cx} cy={cy} r={R} fill="var(--art-card)" stroke={G} strokeWidth="1.5" />
-      <g fill="none" stroke="var(--art-line)" strokeWidth=".9">
-        {[-60, -30, 0, 30, 60].map((la) => <path key={la} d={line(Array.from({ length: 73 }, (_, i) => proj(-180 + i * 5, la)))} />)}
-        {Array.from({ length: 12 }, (_, k) => <path key={k} d={line(Array.from({ length: 37 }, (_, i) => proj(-180 + k * 30, -90 + i * 5)))} />)}
-      </g>
+      <path fill="none" stroke="var(--art-line)" strokeWidth=".9" d={[...[-60, -30, 0, 30, 60].map((la) => line(Array.from({ length: 73 }, (_, i) => proj(-180 + i * 5, la)))), ...Array.from({ length: 12 }, (_, k) => line(Array.from({ length: 37 }, (_, i) => proj(-180 + k * 30, -90 + i * 5))))].join('')} />
       <circle cx={cx} cy={cy} r="9" fill={G} opacity=".35" /><circle cx={cx} cy={cy} r="4.5" fill={G} />
       <text x="200" y="244" textAnchor="middle" fontFamily="IBM Plex Mono" fontSize="11" letterSpacing="3" fill={IV} opacity=".7">{label}</text>
     </g>
@@ -211,7 +237,7 @@ export function HeroArt() {
         <linearGradient id="harea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="var(--gold)" stopOpacity=".35" /><stop offset="1" stopColor="var(--gold)" stopOpacity="0" /></linearGradient>
       </defs>
       <rect width={W} height={H} fill="url(#hglow)" />
-      <g stroke="var(--line)" strokeOpacity=".5">{Array.from({ length: 13 }, (_, i) => <line key={i} x1={40 + i * 46.6} y1="40" x2={40 + i * 46.6} y2="470" />)}{Array.from({ length: 10 }, (_, i) => <line key={`h${i}`} x1="40" y1={40 + i * 47.8} x2={W - 40} y2={40 + i * 47.8} />)}</g>
+      <path stroke="var(--line)" strokeOpacity=".5" fill="none" d={[...Array.from({ length: 13 }, (_, i) => `M${(40 + i * 46.6).toFixed(1)} 40V470`), ...Array.from({ length: 10 }, (_, i) => `M40 ${(40 + i * 47.8).toFixed(1)}H${W - 40}`)].join('')} />
       <g transform="translate(486 150)" opacity=".95"><Roulette cx={0} cy={0} r={100} /></g>
       <path d={`M${sx(-4)},${sy(0)} ` + pts.map(([x, y]) => `L${sx(x).toFixed(1)},${sy(y).toFixed(1)}`).join(' ') + ` L${sx(4)},${sy(0)} Z`} fill="url(#harea)" />
       <path d={pts.map(([x, y], i) => `${i ? 'L' : 'M'}${sx(x).toFixed(1)},${sy(y).toFixed(1)}`).join(' ')} fill="none" stroke="var(--gold)" strokeWidth="2.5" />

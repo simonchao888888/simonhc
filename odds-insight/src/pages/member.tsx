@@ -9,7 +9,7 @@ import { GAMES } from '../data/games';
 import { Check, LogOut, Trash2 } from 'lucide-react';
 
 export function Membership() {
-  useSeo({ title: '會員方案', description: '免費會員、Insight Plus 研究會員、Insight Pro 專業會員與 B2B 教育授權（測試價格）。', path: '/membership', breadcrumb: [{ name: '會員方案', path: '/membership' }] });
+  useSeo({ title: '會員方案', description: '免費會員、Insight Plus 研究會員、Insight Pro 專業會員與 B2B 教育授權（測試價格）。', path: '/membership', noindex: true, breadcrumb: [{ name: '會員方案', path: '/membership' }] });
   const user = useStore((s) => s.user);
   const [login, setLogin] = useState(false);
   const [notice, setNotice] = useState('');
@@ -45,7 +45,7 @@ export function Membership() {
 }
 
 export function Dashboard() {
-  useSeo({ title: '個人研究中心', description: '收藏、學習紀錄、會員方案與電子報（Demo）。', path: '/dashboard', breadcrumb: [{ name: '個人研究中心', path: '/dashboard' }] });
+  useSeo({ title: '個人研究中心', description: '收藏、學習紀錄、會員方案與電子報（Demo）。', path: '/dashboard', noindex: true, breadcrumb: [{ name: '個人研究中心', path: '/dashboard' }] });
   const s = useStore((x) => x);
   const [login, setLogin] = useState(false);
   if (!s.user) return (

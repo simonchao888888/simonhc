@@ -3,13 +3,17 @@ import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { viteSingleFile } from 'vite-plugin-singlefile';
 
-// SINGLE=1 builds one self-contained HTML file (used for the hosted preview).
-// Without it, a normal multi-asset build is produced for regular hosting.
+// 三種建置：
+//   npm run build          → dist/：正式網站（base /odds/），再由 scripts/prerender.mjs 產生每頁靜態 HTML
+//   SINGLE=1 npx vite build → dist-single/index.html：單檔預覽（hash 路由，可放在 Claude Artifact）
+//   vite build --ssr        → dist-ssr/：預渲染用的 Node 端程式
 const single = process.env.SINGLE === '1';
 
-export default defineConfig({
+export default defineConfig(({ isSsrBuild }) => ({
   plugins: [react(), tailwindcss(), ...(single ? [viteSingleFile()] : [])],
-  base: './',
-  build: { outDir: single ? 'dist-single' : 'dist', chunkSizeWarningLimit: 2000 },
+  base: single ? './' : '/odds/',
+  build: isSsrBuild
+    ? { outDir: 'dist-ssr', emptyOutDir: true }
+    : { outDir: single ? 'dist-single' : 'dist', chunkSizeWarningLimit: 2000, emptyOutDir: true },
   test: { include: ['src/**/*.test.ts'] },
-});
+}));

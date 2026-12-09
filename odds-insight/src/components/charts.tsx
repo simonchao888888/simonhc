@@ -3,9 +3,11 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 
 function useWidth<T extends HTMLElement>() {
   const ref = useRef<T>(null);
-  const [w, setW] = useState(600);
+  // 實際寬度量到之前不繪製 SVG（避免預設寬度撐開手機版面造成版面位移）
+  const [w, setW] = useState(0);
   useEffect(() => {
     if (!ref.current) return;
+    setW(Math.max(240, Math.floor(ref.current.getBoundingClientRect().width)));
     const ro = new ResizeObserver(([e]) => setW(Math.max(240, Math.floor(e.contentRect.width))));
     ro.observe(ref.current);
     return () => ro.disconnect();
@@ -45,7 +47,7 @@ export function LineChart({ series, xLabel, yLabel, height = 300, xMax, zero = t
   return (
     <figure className="m-0">
       <div ref={ref} className="relative w-full" style={{ height }}>
-        <svg width={W} height={height} className="block" onMouseLeave={() => setHover(null)}
+        {W > 0 && <svg width={W} height={height} className="block" onMouseLeave={() => setHover(null)}
           onMouseMove={(e) => { const r = (e.currentTarget as SVGSVGElement).getBoundingClientRect(); const i = Math.round(((e.clientX - r.left - m.l) / iw) * (n - 1)); setHover(i >= 0 && i < n ? i : null); }}>
           {yt.map((v) => <g key={v}><line x1={m.l} x2={W - m.r} y1={Y(v)} y2={Y(v)} stroke="var(--line)" strokeDasharray={v === 0 ? '' : '2 4'} /><text x={m.l - 6} y={Y(v) + 4} textAnchor="end" fontSize="11" fill="var(--mute)" className="num">{fmtY(v)}</text></g>)}
           {xt.map((v) => <text key={v} x={X((v / xs) * (n - 1))} y={height - 12} textAnchor="middle" fontSize="11" fill="var(--mute)" className="num">{fmtX(v)}</text>)}
@@ -54,7 +56,7 @@ export function LineChart({ series, xLabel, yLabel, height = 300, xMax, zero = t
           ))}
           {hover !== null && <line x1={X(hover)} x2={X(hover)} y1={m.t} y2={m.t + ih} stroke="var(--mute)" strokeOpacity=".5" />}
           {hover !== null && named.map((s, si) => s.data[hover] !== undefined && <circle key={si} cx={X(hover)} cy={Y(s.data[hover])} r="4.5" fill={s.color ?? SERIES[si % 4]} stroke="var(--panel)" strokeWidth="2" />)}
-        </svg>
+        </svg>}
         {hover !== null && named.length > 0 && (
           <div className="pointer-events-none absolute top-2 rounded-md border border-line bg-panel2 px-2.5 py-1.5 text-xs shadow-lg" style={{ left: Math.min(W - 170, Math.max(0, X(hover) + 10)) }}>
             <div className="mb-0.5 text-mute">{xLabel ?? 'x'}：<span className="num">{fmtX((hover / (n - 1)) * xs)}</span></div>
@@ -102,7 +104,7 @@ export function Histogram({ bins, labels, height = 220, highlight, fmtV = (v: nu
   return (
     <figure className="m-0">
       <div ref={ref} className="relative w-full" style={{ height }}>
-        <svg width={W} height={height} className="block" onMouseLeave={() => setHover(null)}>
+        {W > 0 && <svg width={W} height={height} className="block" onMouseLeave={() => setHover(null)}>
           {bins.map((b, i) => {
             const h = (b / M) * ih;
             return (
@@ -114,7 +116,7 @@ export function Histogram({ bins, labels, height = 220, highlight, fmtV = (v: nu
             );
           })}
           <line x1={m.l} x2={W - m.r} y1={m.t + ih} y2={m.t + ih} stroke="var(--line)" />
-        </svg>
+        </svg>}
         {hover !== null && <div className="pointer-events-none absolute top-1 rounded-md border border-line bg-panel2 px-2.5 py-1 text-xs shadow" style={{ left: Math.min(W - 140, Math.max(0, m.l + hover * bw)) }}>{labels[hover]}：<span className="num">{fmtV(bins[hover])}</span></div>}
       </div>
       {caption && <figcaption className="mt-1 text-xs text-mute">{caption}</figcaption>}

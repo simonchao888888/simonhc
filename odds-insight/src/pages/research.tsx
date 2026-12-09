@@ -10,6 +10,8 @@ import { compute, computeAll, RESULT_SPECS, resultsForGame, type ComputedResult 
 import { dealerDistribution, naturalBlackjack, powerLottoTiers, LOTTERY_JACKPOTS, FIVE_CARD_HANDS, HOLDEM_FACTS, C } from '../engine/games';
 import py from '../data/python-crosscheck.json';
 import { Q } from '../engine/rational';
+import vpData from '../data/vp-solver.json';
+const VP = vpData as unknown as Record<'9/6' | '8/5', { rtp: number; house_edge: number }>;
 import { NotFound } from './media';
 import { Bookmark, BookmarkCheck, CheckCircle2, ArrowRight } from 'lucide-react';
 
@@ -38,7 +40,7 @@ export function MathHub() {
         <div className="grid gap-6 lg:grid-cols-2">
           <Panel className="p-5"><BarList rows={grades.map(({ g, n }) => ({ label: <span className="flex items-center gap-2"><GradeBadge g={g} compact />{GRADE_INFO[g].desc}</span>, value: n, tone: g === 'S' ? 'gold' : g === 'D' ? 'red' : 'blue' }))} format={(v) => `${v}`} unit=" 項" /></Panel>
           <div className="grid gap-3 sm:grid-cols-2">
-            {[['/games', '全球遊戲百科', '10 大類、56 個研究主題'], ['/rules', '規則版本資料庫', `${RESULT_SPECS.length} 個已計算的規則版本`], ['/research', '數學研究報告', '可重現推導'], ['/compare', '數據比較中心', '規則差異並排'], ['/advantage-play', 'AP 理論研究', '歷史與定義'], ['/methodology', '研究方法', '流程與評級']].map(([to, t, d]) => (
+            {[['/games', '全球遊戲百科', `${CATEGORIES.length} 大類、${CATEGORIES.flatMap((c) => c.topics).length} 個研究主題`], ['/rules', '規則版本資料庫', `${RESULT_SPECS.length} 個已計算的規則版本`], ['/research', '數學研究報告', '可重現推導'], ['/compare', '數據比較中心', '規則差異並排'], ['/advantage-play', 'AP 理論研究', '歷史與定義'], ['/methodology', '研究方法', '流程與評級']].map(([to, t, d]) => (
               <Link key={to} to={to} className="group rounded-xl border border-line bg-panel p-4 hover:border-gold"><div className="font-semibold group-hover:text-gold">{t}</div><div className="text-sm text-mute">{d}</div></Link>
             ))}
           </div>
@@ -50,25 +52,44 @@ export function MathHub() {
 
 /* ---------------------------------- /games ---------------------------------- */
 export function Games() {
-  useSeo({ title: '全球遊戲百科', description: '10 大類、56 個研究主題的全球遊戲數學目錄，標示每個主題的實際研究狀態。', path: '/games', breadcrumb: [{ name: '全球遊戲百科', path: '/games' }] });
+  useSeo({ title: '全球遊戲百科', description: `${CATEGORIES.length} 大類、${CATEGORIES.flatMap((c) => c.topics).length} 個研究主題的全球遊戲數學目錄；${GAMES.filter((g) => g.depth === 'full').length} 份完整研究，並標示每個主題的實際研究狀態。`, path: '/games', breadcrumb: [{ name: '全球遊戲百科', path: '/games' }] });
   const [cat, setCat] = useState('all');
   const [q, setQ] = useState('');
+  const [st, setSt] = useState('all');
+  const topicsAll = CATEGORIES.flatMap((c) => c.topics);
   const cats = CATEGORIES.filter((c) => cat === 'all' || c.slug === cat);
+  const full = GAMES.filter((g) => g.depth === 'full');
+  const STATUSES = ['研究完成', '部分完成', '研究中', '目錄'] as const;
   return (
     <>
-      <PageHead kicker="ODDS MATH" title="全球遊戲百科" lead="第一階段目錄：10 大類、56 個研究主題。不為了湊數量而捏造機率、派彩或研究報告——未完成的主題會明確標示。" crumbs={[{ name: '全球遊戲百科', path: '/games' }]} />
+      <PageHead kicker="ODDS MATH" title="全球遊戲百科" lead={`第一階段目錄：${CATEGORIES.length} 大類、${topicsAll.length} 個研究主題。不為了湊數量而捏造機率、派彩或研究報告——未完成的主題會明確標示。`} crumbs={[{ name: '全球遊戲百科', path: '/games' }]}>
+        <div className="mt-5 flex flex-wrap gap-2 text-sm">{STATUSES.map((x) => <StatusPill key={x} s={`${x} ${topicsAll.filter((t) => t.status === x).length}`} />)}</div>
+      </PageHead>
       <Wrap className="py-8">
-        <div className="mb-6 flex flex-col gap-3 sm:flex-row">
-          <input type="text" aria-label="搜尋遊戲" placeholder="搜尋，例如：輪盤、EZ、威力彩" className="flex-1" value={q} onChange={(e) => setQ(e.target.value)} />
+        <section className="mb-12">
+          <div className="mb-4 flex flex-wrap items-end justify-between gap-3"><h2 className="text-2xl font-bold">{full.length} 份完整研究報告</h2><Link to="/terminal" className="text-sm text-gold hover:underline">在研究終端查看全部數據 →</Link></div>
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+            {full.map((g) => (
+              <Link key={g.slug} to={`/games/${g.slug}`} className="group overflow-hidden rounded-xl border border-line bg-panel hover:border-gold">
+                <Art k={g.art} label={`${g.zh}主題圖`} className="aspect-[16/10]" />
+                <div className="p-3"><div className="font-semibold group-hover:text-gold">{g.zh}</div><div className="mt-1.5 flex items-center gap-2"><GradeBadge g={g.grade} compact /><span className="text-xs text-mute">{g.resultIds.length ? `${g.resultIds.length} 個規則版本` : '組合數學'}</span></div></div>
+              </Link>
+            ))}
+          </div>
+        </section>
+        <h2 className="mb-4 text-2xl font-bold">研究目錄</h2>
+        <div className="mb-6 grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto_auto]">
+          <input type="text" aria-label="搜尋遊戲" placeholder="搜尋，例如：輪盤、EZ、威力彩" value={q} onChange={(e) => setQ(e.target.value)} />
           <select aria-label="分類" value={cat} onChange={(e) => setCat(e.target.value)}><option value="all">全部分類</option>{CATEGORIES.map((c) => <option key={c.slug} value={c.slug}>{c.zh}</option>)}</select>
+          <select aria-label="研究狀態" value={st} onChange={(e) => setSt(e.target.value)}><option value="all">全部狀態</option>{STATUSES.map((x) => <option key={x} value={x}>{x}</option>)}</select>
         </div>
         <div className="space-y-10">
           {cats.map((c) => {
-            const topics = c.topics.filter((t) => (c.zh + t.name).toLowerCase().includes(q.toLowerCase()));
+            const topics = c.topics.filter((t) => (st === 'all' || t.status === st) && (c.zh + t.name).toLowerCase().includes(q.toLowerCase()));
             if (!topics.length) return null;
             return (
               <section key={c.slug} className="grid gap-5 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
-                <div><Art k={c.art} label={`${c.zh}主題圖`} className="aspect-[16/10] rounded-xl" /><h2 className="mt-3 text-2xl font-bold">{c.zh} <span className="font-[Inter] text-sm font-normal text-mute">{c.en}</span></h2><p className="mt-1 text-sm text-mute">{c.blurb}</p></div>
+                <div><Art k={c.art} label={`${c.zh}主題圖`} className="aspect-[16/10] rounded-xl" /><h3 className="mt-3 text-2xl font-bold">{c.zh} <span className="font-[Inter] text-sm font-normal text-mute">{c.en}</span></h3><p className="mt-1 text-sm text-mute">{c.blurb}</p></div>
                 <div className="overflow-hidden rounded-xl border border-line bg-panel">
                   {topics.map((t) => (
                     <div key={t.name} className="flex min-h-[52px] items-center justify-between gap-3 border-b border-line px-4 py-2 last:border-0">
@@ -153,10 +174,21 @@ function Special({ slug, mode }: { slug: string; mode: 'basic' | 'research' }) {
     const h = FIVE_CARD_HANDS();
     const rows: [string, typeof h.royal][] = [['皇家同花順', h.royal], ['同花順', h.straightFlush], ['四條', h.quads], ['葫蘆', h.fullHouse], ['同花', h.flush], ['順子', h.straight], ['三條', h.trips], ['兩對', h.twoPair], ['一對', h.pair], ['無牌型', h.nothing]];
     return (
-      <Panel className="p-5"><div className="mb-3 font-semibold">發牌即成牌型的精確機率（C(52,5) = {C(52, 5).toLocaleString()}）</div>
-        <div className="scroll-x"><table className="min-w-[440px] text-[13px]"><thead><tr><th>牌型</th><th className="r">組合數</th><th className="r">機率</th></tr></thead><tbody>{rows.map(([n, q]) => <tr key={n}><td>{n}</td><td className="r num">{q.mul(Q.of(h.total)).toString()}</td><td className="r num">{fmtPct(q.toNumber(), 5)}</td></tr>)}</tbody></table></div>
-        <Notice tone="warn" title="第三方數字（C 級）">9/6 Jacks or Better 最佳策略返還率 99.54%（DataGenetics：99.543904%）。本站最佳策略求解器尚未完成，因此不給予 S/A 級。</Notice>
-      </Panel>
+      <div className="space-y-4">
+        <div className="grid gap-4 lg:grid-cols-2">
+          {(['9/6', '8/5'] as const).map((t) => (
+            <Panel key={t} className="p-5">
+              <div className="flex items-start justify-between gap-2"><div><div className="text-[17px] font-semibold">Jacks or Better {t}</div><div className="text-sm text-mute">最佳策略・最大投注（皇家同花順 800）</div></div><GradeBadge g="A" compact /></div>
+              <dl className="mt-4 grid grid-cols-2 gap-4 text-sm"><div><dt className="text-xs text-mute">理論返還率</dt><dd className="num m-0 text-[22px] font-semibold">{fmtPct(VP[t].rtp, 4)}</dd></div><div><dt className="text-xs text-mute">莊家優勢</dt><dd className="num m-0 text-[22px] font-semibold">{fmtPct(VP[t].house_edge, 4)}</dd></div></dl>
+              <p className="mt-3 text-xs text-mute">本站 C 語言求解器精確計算（2,598,960 手 × 32 種保留）。{t === '9/6' ? '與 DataGenetics 公布的 99.543904% 一致。' : '與常見引用的約 97.30% 一致。'}淨贏／淨輸／打平機率尚未記錄，顯示為仍未確認。</p>
+            </Panel>
+          ))}
+        </div>
+        <Panel className="p-5"><div className="mb-3 font-semibold">發牌即成牌型的精確機率（C(52,5) = {C(52, 5).toLocaleString()}）</div>
+          <div className="scroll-x"><table className="min-w-[440px] text-[13px]"><thead><tr><th>牌型</th><th className="r">組合數</th><th className="r">機率</th></tr></thead><tbody>{rows.map(([n, q]) => <tr key={n}><td>{n}</td><td className="r num">{q.mul(Q.of(h.total)).toString()}</td><td className="r num">{fmtPct(q.toNumber(), 5)}</td></tr>)}</tbody></table></div>
+          {mode === 'research' && <p className="mt-3 text-xs text-mute">求解器原始碼：python/vp_solver.c（C 語言、約 4 秒）。</p>}
+        </Panel>
+      </div>
     );
   }
   if (slug === 'texas-holdem') {
@@ -170,7 +202,7 @@ export function GameDetail({ slug }: { slug: string }) {
   const g = gameBySlug(slug);
   const [mode, setMode] = useState<'basic' | 'research'>('basic');
   const bm = useStore((s) => s.bookmarks);
-  useSeo({ title: g ? `${g.zh}數學研究` : '找不到遊戲', description: g?.summary ?? '', path: `/games/${slug}`, type: 'Article', modified: g?.audited, breadcrumb: [{ name: '全球遊戲百科', path: '/games' }, { name: g?.zh ?? '', path: `/games/${slug}` }] });
+  useSeo({ title: g ? `${g.zh}數學研究` : '找不到遊戲', description: g?.summary ?? '', path: `/games/${slug}`, type: 'Article', modified: g?.audited, noindex: !g, breadcrumb: [{ name: '全球遊戲百科', path: '/games' }, { name: g?.zh ?? '', path: `/games/${slug}` }] });
   const results = useMemo(() => (g ? resultsForGame(g.slug).filter((r) => g.resultIds.includes(r.id)) : []), [g]);
   if (!g) return <NotFound />;
   const cat = CATEGORIES.find((c) => c.slug === g.category);
@@ -244,6 +276,8 @@ export function GameDetail({ slug }: { slug: string }) {
           </section>
         )}
 
+        <Notice tone="warn" title="研究免責聲明">本頁為數學與統計教育內容，所有數字為長期理論值，不構成投注建議。負期望值的玩法不會因任何方法而變成穩定獲利。</Notice>
+
         <section id="sources" className="grid gap-8 lg:grid-cols-3">
           <div className="lg:col-span-2"><h2 className="mb-3 text-2xl font-bold">原始資料與官方規則</h2><SourceLinks ids={g.sources} /></div>
           <div className="space-y-6">
@@ -278,7 +312,7 @@ export function Rules() {
 
 export function RuleDetail({ id }: { id: string }) {
   const spec = RESULT_SPECS.find((s) => s.id === id);
-  useSeo({ title: spec ? `${spec.bet}｜${spec.ruleVersion}` : '找不到規則版本', description: spec ? `${spec.bet} 在 ${spec.ruleVersion} 下的完整結算機率、期望值與莊家優勢。` : '', path: `/rules/${id}`, type: 'Dataset', breadcrumb: [{ name: '規則版本資料庫', path: '/rules' }, { name: id, path: `/rules/${id}` }] });
+  useSeo({ title: spec ? `${spec.bet}｜${spec.ruleVersion}` : '找不到規則版本', description: spec ? `${spec.bet} 在 ${spec.ruleVersion} 下的完整結算機率、期望值與莊家優勢。` : '', path: `/rules/${id}`, type: 'Dataset', noindex: !spec, breadcrumb: [{ name: '規則版本資料庫', path: '/rules' }, { name: id, path: `/rules/${id}` }] });
   if (!spec) return <NotFound />;
   const r = compute(id), m = RESULT_META[id], g = gameBySlug(r.gameSlug)!;
   const json = JSON.stringify({ id, game: g.en, bet: r.bet, ruleVersion: r.ruleVersion, denominator: r.denominator, method: r.method, outcomes: r.outcomes.map((o) => ({ label: o.label, p: o.p.toString(), net: o.net.toString() })), houseEdge: r.a.houseEdge.toString(), grade: m.grade, audited: m.audited, sources: m.sources }, null, 2);
@@ -341,14 +375,14 @@ export function AdvantagePlay() {
       <PageHead kicker="ODDS MATH・AP 理論研究" title="優勢玩家理論：歷史、定義與界線" lead="本專區以歷史、數學原理與風險教育呈現。不提供現場漏洞利用、規避監管、操弄設備或任何實際投注最佳化指令。" crumbs={[{ name: 'AP 理論研究', path: '/advantage-play' }]} />
       <Wrap className="grid gap-10 py-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
         <article className="prose-oi text-[16.5px]">
-          <h3>1962：一本數學書改變了賭場規則</h3>
+          <h2>1962：一本數學書改變了賭場規則</h2>
           <p>Edward O. Thorp 在 1961 年於《美國國家科學院院刊》（PNAS）發表研究，隔年出版《Beat the Dealer》，以 IBM 704 計算證明：21 點在牌靴未重洗時，剩餘牌組成分會改變下一手的期望值。這是「有限牌組條件機率」最著名的應用。</p>
           <p>賭場的回應是規則層面的：增加牌副數、提早洗牌、調整派彩。從研究的角度看，這段歷史最重要的意義是「規則決定數學」——規則一變，原本的結論就不再成立。</p>
-          <h3>正期望值的數學定義</h3>
+          <h2>正期望值的數學定義</h2>
           <p>若一筆下注的期望值 EV = Σ P(i)·淨損益(i) &gt; 0，稱為正期望值。但正期望值不等於無風險：在有限資金下，仍可能在優勢顯現之前先輸光（見工具 10「資金耗盡風險」）。Thorp 也是最早把 Kelly 準則（最大化對數財富的期望成長率）帶入實務研究的人之一；在本站，它只作為數學史與風險教育的內容。</p>
-          <h3>估計誤差與可重現性</h3>
+          <h2>估計誤差與可重現性</h2>
           <p>許多「優勢」宣稱來自小樣本。若 1,000 局的勝率是 51%，95% 信賴區間大約是 47.9% 到 54.1%——同時包含有優勢與沒有優勢的情況。歷史研究要能被重現，必須公開規則版本、樣本、計算方式與限制。</p>
-          <h3>累積獎池理論</h3>
+          <h2>累積獎池理論</h2>
           <p>當累積獎池增加，固定投注的期望值會上升，理論上可能出現 EV &gt; 0 的時點；但頭獎機率極低，任何個人在有生之年都可能遇不到，且多人中獎時需平分。這是「正期望值但極高波動」的典型例子。</p>
         </article>
         <div className="space-y-5">
