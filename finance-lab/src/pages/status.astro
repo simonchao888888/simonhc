@@ -1,0 +1,60 @@
+---
+// 排程健康狀態：公開頁面，只顯示執行時間與成敗，不顯示任何訂閱者資料或金鑰。
+import Base from '../layouts/Base.astro';
+import { jobs, indicators, indicatorsUpdated, eventsUpdated, issues, health, fmtDT } from '../lib/data';
+const built = new Date();
+const ageH = (s?: string | null) => (s ? Math.round((built.getTime() - new Date(s).getTime()) / 36e5 * 10) / 10 : null);
+const recent = [...jobs].reverse().slice(0, 12);
+const lastIssue = issues[0];
+const okInd = indicators.filter((i) => i.status === 'ok' && !i.stale).length;
+const staleInd = indicators.filter((i) => i.status === 'stale' || i.stale);
+const src = Object.entries(health).map(([k, v]: [string, any]) => ({ id: k, ...v })).sort((a, b) => a.id.localeCompare(b.id));
+const SCHEDULE = [
+  ['05:00', '全部擷取：官方公告、核心數據、圖片配對、電子報草稿與檢查', 'Cloudflare Worker 整點觸發 → GitHub Actions'],
+  ['06:00', '每日更新：數據、公告、網站內容與當日電子報（週一加週報、每月 1 日加月報）', 'Cloudflare Worker 整點觸發 → GitHub Actions'],
+  ['07:00–23:00 每小時', '擷取 Fed、央行、金管會、ECB 新公告', 'Cloudflare Worker 整點觸發 → GitHub Actions'],
+  ['每 15 分鐘', '官方公告擷取（備援）', 'GitHub Actions 內建排程（可能延遲）'],
+  ['07:30', '寄送電子報（寄送總開關開啟且通過檢查才寄）', 'Cloudflare Worker cron，獨立於本站與 Claude 運作'],
+  ['12:00、18:00', '午間與傍晚數據、公告更新', 'Cloudflare Worker 整點觸發 → GitHub Actions'],
+];
+---
+<Base title="排程健康狀態" description="Simon 金融知識研究所自動化排程的執行紀錄、資料新鮮度與服務狀態。" crumbs={[['排程健康狀態']]} kicker="STATUS" lead="所有排程都在雲端執行（Cloudflare Worker 與 GitHub Actions），不依賴任何人開著電腦或對話視窗。本頁在每次網站建置時更新；服務狀態欄位由瀏覽器即時查詢。">
+  <div class="wrap section">
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+      <div class="kpi"><div class="k">最近一次管線執行</div><div class="v" style="font-size:1.1rem">{fmtDT(recent[0]?.at)}</div><div class="d">{recent[0] ? `${recent[0].stage}・${recent[0].ok ? '成功' : '有錯誤'}` : '尚無紀錄'}</div></div>
+      <div class="kpi"><div class="k">官方公告更新</div><div class="v" style="font-size:1.1rem">{fmtDT(eventsUpdated)}</div><div class="d">建置時距今 {ageH(eventsUpdated) ?? '—'} 小時</div></div>
+      <div class="kpi"><div class="k">核心數據</div><div class="v" style="font-size:1.1rem">{okInd} / {indicators.length} 項正常</div><div class="d">擷取 {fmtDT(indicatorsUpdated)}{staleInd.length > 0 && `・${staleInd.length} 項延遲`}</div></div>
+      <div class="kpi"><div class="k">最新一期電子報</div><div class="v" style="font-size:1.1rem">{lastIssue ? `第 ${lastIssue.number} 期` : '—'}</div><div class="d">{lastIssue ? `${lastIssue.date}・產生於 ${fmtDT(lastIssue.built_at)}` : '尚未產生'}</div></div>
+    </div>
+
+    <h2>服務狀態（即時）</h2>
+    <div class="tablewrap"><table id="svc"><thead><tr><th>項目</th><th>狀態</th></tr></thead><tbody>
+      <tr><td>電子報訂閱與寄送（Email 服務）</td><td data-f="subscribe">查詢中…</td></tr>
+      <tr><td>內容錯誤回報</td><td data-f="report">查詢中…</td></tr>
+      <tr><td>準時排程觸發（Cloudflare → GitHub）</td><td data-f="scheduler">查詢中…</td></tr>
+    </tbody></table></div>
+    <p class="hint">「未啟用」代表該功能需要的金鑰或設定尚未完成，本站不會假裝功能已上線。</p>
+
+    <h2>每日排程（台灣時間）</h2>
+    <div class="tablewrap"><table><thead><tr><th>時間</th><th>工作</th><th>由誰觸發</th></tr></thead><tbody>
+      {SCHEDULE.map(([t, w, b]) => <tr><td style="white-space:nowrap">{t}</td><td>{w}</td><td>{b}</td></tr>)}
+    </tbody></table></div>
+
+    <h2>最近執行紀錄</h2>
+    <div class="tablewrap"><table><thead><tr><th>時間</th><th>階段</th><th>結果</th></tr></thead><tbody>
+      {recent.map((j: any) => <tr><td>{fmtDT(j.at)}</td><td>{j.stage}</td><td><span class={`badge ${j.ok ? 'green' : 'red'}`}>{j.ok ? '成功' : '有錯誤'}</span></td></tr>)}
+    </tbody></table></div>
+
+    <h2>資料來源健康度</h2>
+    <div class="tablewrap"><table><thead><tr><th>來源</th><th>狀態</th><th>最近成功</th></tr></thead><tbody>
+      {src.map((s: any) => <tr><td>{s.id}</td><td><span class={`badge ${s.health_status === 'healthy' ? 'green' : s.health_status === 'degraded' ? 'yellow' : 'red'}`}>{s.health_status}</span></td><td>{fmtDT(s.last_success_at)}</td></tr>)}
+    </tbody></table></div>
+    <p class="hint">本頁建置時間：{fmtDT(built.toISOString())}（UTC）。機器可讀版本：<a href="/status.json">/status.json</a>。</p>
+  </div>
+  <script>
+    const L: Record<string, [string, string]> = { true: ['green', '已啟用'], false: ['gray', '未啟用（待設定）'] };
+    fetch('/api/health').then((r) => r.json()).then((h) => {
+      document.querySelectorAll<HTMLElement>('#svc [data-f]').forEach((td) => { const [c, t] = L[String(!!h.features?.[td.dataset.f!])]; td.innerHTML = `<span class="badge ${c}">${t}</span>`; });
+    }).catch(() => document.querySelectorAll<HTMLElement>('#svc [data-f]').forEach((td) => { td.textContent = '無法連線到服務（請稍後再試）'; }));
+  </script>
+</Base>

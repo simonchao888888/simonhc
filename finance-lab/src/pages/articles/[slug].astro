@@ -9,6 +9,7 @@ import { glossary } from '../../lib/data';
 import Picture from '../../components/Picture.astro';
 import { articleCover, jpegUrl, credit } from '../../lib/media';
 import { VIZ } from '../../components/viz/index';
+import Flow from '../../components/viz/Flow.astro';
 export async function getStaticPaths() {
   const all = await getCollection('articles');
   return all.map((a) => ({ params: { slug: a.id }, props: { a, all } }));
@@ -45,13 +46,14 @@ const cr = cover ? credit(cover) : '';
       {cover && <figure class="cover"><Picture asset={cover} priority sizes="(max-width: 980px) 100vw, 760px" />{cr && <figcaption>圖片：<a href={cover.source_url} rel="noopener external" target="_blank">{cr}</a>（圖片僅為主題示意，非文中案例的實際標的）</figcaption>}</figure>}
       <section class="summary30" aria-labelledby="s30"><h2 id="s30">30 秒摘要</h2><ul>{d.summary.map((s) => <li>{s}</li>)}</ul></section>
       <div class="body">
+        {d.flow && <section class="flowbox" aria-labelledby="flow-h"><h2 id="flow-h">{d.flow.title}</h2><Flow steps={d.flow.steps} /><p class="hint">流程為一般制度說明，各機構實際作業順序與條件以其規定為準。</p></section>}
         {d.diagrams.map((id) => { const V = VIZ[id]?.C; return V ? <V /> : null; })}
         {d.chart && <Chart {...d.chart} />}
         <Content />
       </div>
       <div class="notice" style="margin-top:28px">本文僅供金融教育參考，不構成投資、貸款、保險或稅務建議；文中案例數字皆為假設，實際條件以金融機構與主管機關公告為準。發現錯誤？<a href={`/report/?page=${encodeURIComponent(`/articles/${a.id}/`)}`}>回報內容錯誤</a>。</div>
       <section style="margin-top:22px"><h2 style="border:0;padding:0">官方來源</h2><ol class="srclist">{d.sources.map((s) => <li><a href={s.url} rel="noopener external" target="_blank">{s.name}</a></li>)}</ol>
-        <p class="hint">查證日期：{d.verifiedAt.toISOString().slice(0, 10)}。修訂紀錄以本站 Git 版本歷史保存。</p></section>
+        <p class="hint">查證日期：{d.verifiedAt.toISOString().slice(0, 10)}{d.updated && `；最近修訂：${d.updated.toISOString().slice(0, 10)}`}。修訂紀錄以本站 Git 版本歷史保存。</p></section>
       <div style="margin-top:30px"><Subscribe source="article-end" title="每天 5 分鐘，持續看懂金融" /></div>
     </article>
     <aside class="side">

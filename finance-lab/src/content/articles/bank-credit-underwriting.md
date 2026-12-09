@@ -25,6 +25,7 @@ sources:
   - { name: "財團法人金融聯合徵信中心－個人信用評分組成", url: "https://www.jcic.org.tw/main_ch/List.aspx?uid=1555&pid=1555" }
   - { name: "金融監督管理委員會新聞稿－金融機構可向金管會申請試辦「財務評估模型」取代現行辦理無擔保授信業務之月收入評估方式", url: "https://www.fsc.gov.tw/ch/home.jsp?id=2&parentpath=0&mcustomize=news_view.jsp&dataserno=202408080002&dtable=News" }
 verifiedAt: 2026-12-08
+updated: 2026-12-09
 pubDate: 2026-12-08
 order: 7
 level: 進階
@@ -32,6 +33,15 @@ reviewed: false
 theme: banking
 cover: bk-hall-sf-bw
 diagrams: [credit-process]
+flow:
+  title: "銀行授信審核流程"
+  steps:
+    - { t: "申請與資料蒐集", d: "借款人填寫申請書並提供身分、收入、財務與用途資料。" }
+    - { t: "聯徵與徵信調查", d: "查詢聯徵中心信用報告，核對收入與負債，必要時實地訪查。" }
+    - { t: "5P 評估", d: "從借款人、資金用途、還款來源、債權保障與未來展望五個面向評估風險。" }
+    - { t: "擔保品鑑價", d: "有擔保授信由銀行或委外估價，決定擔保品可貸價值。" }
+    - { t: "授信審議", d: "依金額與風險分層，由分行、區域或總行授信單位核決。" }
+    - { t: "核貸、動撥與貸後管理", d: "通知核貸條件、簽約後撥款，之後持續追蹤繳款與財務狀況。" }
 ---
 
 ## 定義

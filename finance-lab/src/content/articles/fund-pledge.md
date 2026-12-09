@@ -24,6 +24,7 @@ sources:
   - { name: 臺灣集中保管結算所｜114 年度成果新聞稿（基金融資擔保服務上線）, url: "https://www.tdcc.com.tw/portal/zh/news/content/4028c0b49b3616c3019c03803d26016b" }
   - { name: 臺灣證券交易所｜證券業務借貸款項與不限用途款項借貸介紹簡報, url: "https://www.twse.com.tw/staticFiles/news/event/ff8080816cf6d42a016cfb70a1490025.pdf" }
 verifiedAt: 2026-12-08
+updated: 2026-12-09
 pubDate: 2026-12-08
 order: 13
 level: 入門
@@ -31,6 +32,15 @@ reviewed: false
 theme: stocks
 cover: st-laptop-trading
 diagrams: [pledge]
+flow:
+  title: "基金質借流程"
+  steps:
+    - { t: "確認可質借基金", d: "向銷售基金的銀行確認哪些基金可質借，通常需由該行保管。" }
+    - { t: "依淨值核定額度", d: "以基金淨值×質借成數計算額度，股票型、債券型、貨幣型成數不同。" }
+    - { t: "辦理設質與撥款", d: "基金單位設定質權後撥款，質押期間不得贖回。" }
+    - { t: "持續評價", d: "銀行依淨值重估擔保價值，市場下跌時擔保價值同步減少。" }
+    - { t: "追繳或處分", d: "擔保維持比率不足時須補足，否則銀行可贖回基金清償。" }
+    - { t: "清償與解質", d: "還清本息後解除質權，基金恢復可自由贖回。" }
 ---
 
 ## 定義

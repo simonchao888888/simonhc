@@ -2,12 +2,32 @@
 import Base from '../layouts/Base.astro';
 import Chart from '../components/Chart.astro';
 import Subscribe from '../components/Subscribe.astro';
-import { indicators, indicatorsUpdated, fmtValue, fmtDT } from '../lib/data';
+import { indicators, indicatorsUpdated, fmtValue, fmtDT, registry, effective } from '../lib/data';
+import CC from '../data/credit_controls.json';
+const rel = Object.fromEntries(registry.indicators.map((i: any) => [i.id, i.release]));
+const N = indicators.filter((i) => i.value != null).length;
+const CURVE = [['us_3m', '3 個月'], ['us_2y', '2 年'], ['us_10y', '10 年'], ['us_30y', '30 年']].map(([id, l]) => [indicators.find((i) => i.id === id), l] as [any, string]).filter(([i]) => i?.history?.length);
+const ago = (i: any, n: number) => i.history[Math.max(0, i.history.length - 1 - n)];
+const curveOk = CURVE.length === 4;
+const curveLbl = curveOk ? [`最新（${CURVE[0][0].period.slice(0, 10)}）`, `約一年前（${ago(CURVE[0][0], 12).date.slice(0, 7)} 月底）`] : [];
+const per = (i: any) => i.value == null ? i.note : i.freq === 'event' ? `自 ${effective(i)} 起適用（數值擷取於 ${i.period.slice(0, 10)}）` : `資料期間 ${i.period}`;
 const ds = { '@context': 'https://schema.org', '@type': 'Dataset', name: 'Simon 金融知識研究所核心經濟數據', description: '美國聯邦基金目標利率區間、台灣重貼現率、美國 CPI／PCE／失業率／非農就業／10 年期公債殖利率、台灣購置住宅貸款餘額與美元兌新台幣匯率等官方數據彙整。', isAccessibleForFree: true, creator: { '@type': 'Organization', name: 'Simon 金融知識研究所' } };
 ---
-<Base title="核心經濟數據" description="12 項與資金成本相關的核心經濟數據：真實數值、歷史圖表、資料期間、發布來源與金融教育解釋，資料由官方來源自動擷取。" crumbs={[['核心經濟數據']]} kicker="DATA" lead="12 項與資金成本最相關的指標。所有數值都由程式自動從官方來源擷取；擷取失敗時保留上一次成功的資料並標示延遲，絕不以模擬數據補位。" jsonld={ds}>
+<Base title="核心經濟數據" description={`${N} 項與資金成本相關的核心經濟數據：真實數值、歷史圖表、資料期間、發布來源與金融教育解釋，資料由官方來源自動擷取。`} crumbs={[['核心經濟數據']]} kicker="DATA" lead={`${N} 項與資金成本最相關的指標：全球利率、殖利率曲線與台灣融資環境。所有數值都由程式自動從官方來源擷取；擷取失敗時保留上一次成功的資料並標示延遲，絕不以模擬數據補位。`} jsonld={ds}>
   <div class="wrap section">
     <p class="notice">最近一次擷取：{fmtDT(indicatorsUpdated)}（台灣時間）。「資料期間」是指標本身所屬的日期或月份；官方發布時間通常晚於資料期間。</p>
+    {curveOk && <section class="card" id="yield-curve" style="margin-top:20px" aria-labelledby="h-curve">
+      <h2 id="h-curve" style="margin:0;font-size:1.15rem">美國公債殖利率曲線</h2>
+      <Chart title="美國公債殖利率曲線：最新 vs 約一年前" type="line" unit="%" labels={CURVE.map(([, l]) => l)} series={[{ name: curveLbl[0], values: CURVE.map(([i]) => i.value) }, { name: curveLbl[1], values: CURVE.map(([i]) => ago(i, 12).v) }]} height={220} />
+      <p style="margin:.6em 0 0"><strong>怎麼看：</strong>橫軸是借錢的期限，縱軸是該期限的殖利率。曲線向右上方傾斜代表借愈久利率愈高（常態）；短天期高於長天期稱為「倒掛」。目前 10 年減 2 年利差為 {fmtValue(indicators.find((i) => i.id === 'us_10y2y'))}。資料來源：U.S. Treasury（經 FRED）。</p>
+    </section>}
+    <section class="card" id="credit-controls" style="margin-top:20px" aria-labelledby="h-cc">
+      <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline"><h2 id="h-cc" style="margin:0;font-size:1.15rem">{CC.title}</h2><span class="badge blue">自 {CC.effective} 起適用</span></div>
+      <div class="tablewrap"><table style="margin-top:10px"><thead><tr><th>貸款項目</th><th>現行規定</th><th>最近調整</th></tr></thead>
+        <tbody>{CC.rows.map((r) => <tr><td>{r.item}</td><td>{r.rule}</td><td>{r.changed || '—'}</td></tr>)}</tbody></table></div>
+      <p class="hint" style="margin:.6em 0 0">{CC.note} 不動產貸款集中度：{CC.concentration.value}%（{CC.concentration.period}）—{CC.concentration.note}</p>
+      <p class="hint" style="margin:.3em 0 0">查證：{CC.verified_by}，{CC.verified_at}。來源：<a href={CC.source_url} rel="noopener external" target="_blank">{CC.source_title}</a>。</p>
+    </section>
     <div style="display:grid;gap:20px;margin-top:20px">
     {indicators.map((i) => (
       <section class="card" id={i.id} aria-labelledby={`h-${i.id}`}>
@@ -20,11 +40,12 @@ const ds = { '@context': 'https://schema.org', '@type': 'Dataset', name: 'Simon 
         </div>
         <div style="display:grid;grid-template-columns:minmax(220px,1fr) 2fr;gap:20px;margin-top:10px" class="dgrid">
           <div>
-            <div class="kpi" style="border-left-color:var(--gold)"><div class="v">{fmtValue(i)}</div><div class="d">{i.value != null ? `資料期間 ${i.period}` : i.note}</div></div>
+            <div class="kpi" style="border-left-color:var(--gold)"><div class="v">{fmtValue(i)}</div><div class="d">{per(i)}</div></div>
             <dl style="font-size:.88rem;margin:12px 0 0;display:grid;grid-template-columns:auto 1fr;gap:4px 10px">
               <dt class="hint">單位</dt><dd style="margin:0">{i.unit}</dd>
               <dt class="hint">頻率</dt><dd style="margin:0">{({ daily: '每日', monthly: '每月', quarterly: '每季', event: '會議決議時' } as any)[i.freq]}</dd>
-              <dt class="hint">來源</dt><dd style="margin:0"><a href={i.page} rel="noopener external" target="_blank">{i.origin}</a></dd>
+              {rel[i.id] && <><dt class="hint">公布時程</dt><dd style="margin:0">{rel[i.id]}</dd></>}
+              <dt class="hint">來源</dt><dd style="margin:0"><a href={i.source_url || i.page} rel="noopener external" target="_blank">{i.origin}</a></dd>
               <dt class="hint">擷取時間</dt><dd style="margin:0">{fmtDT(i.fetched_at)}</dd>
               {i.revisions?.length > 0 && <><dt class="hint">修訂</dt><dd style="margin:0">{i.revisions.map((r: any) => `${r.period}：${r.old} → ${r.new}`).join('；')}</dd></>}
             </dl>

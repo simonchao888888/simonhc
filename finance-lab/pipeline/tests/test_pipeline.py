@@ -159,6 +159,20 @@ class Newsletter(unittest.TestCase):
         self.assertEqual(i["mode"], "knowledge_special")
         self.assertIn("沒有新的已查證", i["html"])
 
+    def test_weekday_without_news_is_education_feature_with_quiz(self):
+        save("events.json", {"items": []})
+        save("quiz.json", {"items": [{"id": "q1", "article": "", "q": "測驗題目", "options": ["甲", "乙"], "answer": 1, "explain": "解說"}]})
+        save("indicators.json", {"items": [{"id": "tw_rediscount", "name": "台灣央行重貼現率", "unit": "%", "freq": "event", "value": 2.0, "period": "2026-12-09", "status": "ok",
+                                            "history": [{"date": "2024-03-22", "v": 2.0}]}]})
+        i = newsletter.build(date(2026, 12, 9))  # 週三、沒有新聞
+        self.assertEqual(i["mode"], "knowledge_feature")
+        self.assertEqual(i["sections"][0]["title"], "每日融資知識")  # 教育專題放第一
+        self.assertEqual([x["no"] for x in i["sections"]][:2], ["01", "02"])
+        self.assertIn("今天沒有新的已查證重大官方公告", i["html"])
+        self.assertIn("測驗題目", i["html"]); self.assertIn("答案：B", i["text"])
+        self.assertIn("自 2024-03-22 起適用", i["html"])  # 政策利率不把擷取日當成新數據
+        self.assertNotIn("2026-12-09 起適用", i["html"])
+
     def test_precheck_blocks_missing_unsubscribe(self):
         from pipeline import run
         i = newsletter.build(date(2026, 12, 8))
@@ -166,9 +180,6 @@ class Newsletter(unittest.TestCase):
         j = json.loads(p.read_text()); j["html"] = j["html"].replace("{{UNSUB_URL}}", ""); p.write_text(json.dumps(j))
         self.assertFalse(run.precheck(date(2026, 12, 8))["ok"])
 
-
-if __name__ == "__main__":
-    unittest.main()
 
 
 class CbcOpenData(unittest.TestCase):
@@ -203,14 +214,16 @@ class Dgbas(unittest.TestCase):
         self.assertEqual(parsers.roc_month("115/10"), "2026-10")
 
 
-def test_cbc_monthly_csv_real_layout():
-    from pipeline import parsers
-    raw = ('"月","股票市場股價指數(民國５５年=１００)(１９６６=１００）-億元","本國銀行逾放比率-億元","消費者物價指數年增率"\n'
-           '"1991M01","-","-","-"\n"2026M09","46911","0.15","2.74"\n"2026M10","47715","-","2.33"\n').encode("utf-8")
-    rows = parsers.cbc_monthly_csv(raw, "本國銀行逾放比率")
-    assert rows == [("2026-09", 0.15)]  # 2026M10 為 "-"：不得當作最新一期
-    raw2 = '"月","隔夜-加權平均-原始值(%)","1週-加權平均-原始值(%)"\n"2026M09","0.817","1.34"\n"2026M10","0.811","1.23"\n'.encode("big5")
-    assert parsers.cbc_monthly_csv(raw2, "隔夜-加權平均-原始值(%)")[-1] == ("2026-10", 0.811)
-    import pytest
-    with pytest.raises(ValueError):
-        parsers.cbc_monthly_csv(raw2, "加權平均")  # 兩欄都符合：不猜
+class CbcMonthlyCsv(unittest.TestCase):
+    def test_real_layout(self):
+        raw = ('"月","股票市場股價指數(民國５５年=１００)(１９６６=１００）-億元","本國銀行逾放比率-億元","消費者物價指數年增率"\n'
+               '"1991M01","-","-","-"\n"2026M09","46911","0.15","2.74"\n"2026M10","47715","-","2.33"\n').encode("utf-8")
+        self.assertEqual(parsers.cbc_monthly_csv(raw, "本國銀行逾放比率"), [("2026-09", 0.15)])  # 2026M10 為 "-"：不得當作最新一期
+        raw2 = '"月","隔夜-加權平均-原始值(%)","1週-加權平均-原始值(%)"\n"2026M09","0.817","1.34"\n"2026M10","0.811","1.23"\n'.encode("big5")
+        self.assertEqual(parsers.cbc_monthly_csv(raw2, "隔夜-加權平均-原始值(%)")[-1], ("2026-10", 0.811))
+        with self.assertRaises(ValueError):
+            parsers.cbc_monthly_csv(raw2, "加權平均")  # 兩欄都符合：不猜
+
+
+if __name__ == "__main__":
+    unittest.main()

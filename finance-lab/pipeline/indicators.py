@@ -41,7 +41,7 @@ def fetch_fred(series: list[str], start: str) -> dict:
 
 def build_one(ind: dict, prev: dict | None) -> dict:
     start = f"{date.today().year - 6}-01-01"
-    out = {k: ind[k] for k in ("id", "name", "unit", "kind", "freq", "origin", "page", "explain", "group") if k in ind}
+    out = {k: ind[k] for k in ("id", "name", "unit", "kind", "freq", "origin", "page", "explain", "group", "release") if k in ind}
     if ind.get("pending"):
         out.update(status="pending", note="機器可讀的官方端點尚未完成驗證，暫不顯示數值（見 BLOCKERS.md）。")
         return out

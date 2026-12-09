@@ -391,7 +391,8 @@
       "origin": "Federal Reserve（FOMC）",
       "page": "https://fred.stlouisfed.org/series/DFEDTARU",
       "transform": "level",
-      "explain": "聯準會以『區間』設定聯邦資金利率目標（例如 3.50%–3.75%），本站一律以上下限呈現，不改寫成單一利率。它影響美元資金成本、全球利率與匯率，也間接影響台灣的資金環境。"
+      "explain": "聯準會以『區間』設定聯邦資金利率目標（例如 3.50%–3.75%），本站一律以上下限呈現，不改寫成單一利率。它影響美元資金成本、全球利率與匯率，也間接影響台灣的資金環境。",
+      "release": "FOMC 會後公布（每年 8 次，台灣時間清晨）"
     },
     {
       "id": "tw_rediscount",
@@ -404,7 +405,8 @@
       "origin": "中央銀行",
       "page": "https://www.cbc.gov.tw/tw/lp-370-1.html",
       "transform": "level",
-      "explain": "央行對銀行融通的政策利率之一，通常在每季理監事會調整。調升時銀行資金成本上升，機動利率房貸的指標利率往往隨之調整。"
+      "explain": "央行對銀行融通的政策利率之一，通常在每季理監事會調整。調升時銀行資金成本上升，機動利率房貸的指標利率往往隨之調整。",
+      "release": "央行每季理監事會後公布（3、6、9、12 月）"
     },
     {
       "id": "us_cpi",
@@ -419,7 +421,8 @@
       "origin": "U.S. BLS（經 FRED）",
       "page": "https://fred.stlouisfed.org/series/CPIAUCSL",
       "transform": "yoy",
-      "explain": "消費者物價指數相較去年同月的漲幅。注意：聯準會的 2% 通膨目標是用 PCE 物價指數衡量，不是 CPI；CPI 公布較早、走勢與 PCE 相近，市場常拿來預估 PCE，兩者數字通常不同。"
+      "explain": "消費者物價指數相較去年同月的漲幅。注意：聯準會的 2% 通膨目標是用 PCE 物價指數衡量，不是 CPI；CPI 公布較早、走勢與 PCE 相近，市場常拿來預估 PCE，兩者數字通常不同。",
+      "release": "BLS 每月中旬公布上月資料"
     },
     {
       "id": "us_pce",
@@ -434,7 +437,8 @@
       "origin": "U.S. BEA（經 FRED）",
       "page": "https://fred.stlouisfed.org/series/PCEPI",
       "transform": "yoy",
-      "explain": "個人消費支出（PCE）物價指數年增率。聯準會的長期通膨目標是「PCE 物價年增 2%」（2012 年起正式寫入長期目標聲明）；決策時也常參考剔除食品與能源的核心 PCE。"
+      "explain": "個人消費支出（PCE）物價指數年增率。聯準會的長期通膨目標是「PCE 物價年增 2%」（2012 年起正式寫入長期目標聲明）；決策時也常參考剔除食品與能源的核心 PCE。",
+      "release": "BEA 每月下旬公布上月資料"
     },
     {
       "id": "us_unrate",
@@ -449,7 +453,8 @@
       "origin": "U.S. BLS（經 FRED）",
       "page": "https://fred.stlouisfed.org/series/UNRATE",
       "transform": "level",
-      "explain": "勞動市場冷熱的核心指標；失業率上升通常增加降息討論。"
+      "explain": "勞動市場冷熱的核心指標；失業率上升通常增加降息討論。",
+      "release": "BLS 每月第一個週五公布"
     },
     {
       "id": "us_payrolls",
@@ -464,7 +469,8 @@
       "origin": "U.S. BLS（經 FRED）",
       "page": "https://fred.stlouisfed.org/series/PAYEMS",
       "transform": "diff",
-      "explain": "非農業部門就業人數較上月的增減（千人）。數字會在後續月份修訂，本站保留修訂版本。"
+      "explain": "非農業部門就業人數較上月的增減（千人）。數字會在後續月份修訂，本站保留修訂版本。",
+      "release": "BLS 每月第一個週五公布"
     },
     {
       "id": "us_10y",
@@ -479,7 +485,8 @@
       "origin": "U.S. Treasury（經 FRED）",
       "page": "https://fred.stlouisfed.org/series/DGS10",
       "transform": "level",
-      "explain": "全球長期資金成本的參考指標，也影響美元資產與債券價格。"
+      "explain": "全球長期資金成本的參考指標，也影響美元資產與債券價格。",
+      "release": "每個美國交易日收盤後更新"
     },
     {
       "id": "tw_cpi",
@@ -491,7 +498,8 @@
       "origin": "行政院主計總處",
       "page": "https://data.gov.tw/dataset/6019",
       "transform": "level",
-      "explain": "台灣消費者物價較去年同月的漲幅；央行以此評估利率政策。"
+      "explain": "台灣消費者物價較去年同月的漲幅；央行以此評估利率政策。",
+      "release": "主計總處每月 5 日前後公布上月資料"
     },
     {
       "id": "tw_gdp",
@@ -504,7 +512,8 @@
       "page": "https://www.stat.gov.tw/",
       "transform": "level",
       "pending": true,
-      "explain": "實質 GDP 較去年同季的成長率。"
+      "explain": "實質 GDP 較去年同季的成長率。",
+      "release": "主計總處每季公布"
     },
     {
       "id": "tw_mortgage_rate",
@@ -516,7 +525,8 @@
       "origin": "中央銀行",
       "page": "https://www.cbc.gov.tw/tw/lp-302-1.html",
       "transform": "level",
-      "explain": "台銀、合庫銀、土銀、華銀、一銀當月新承做購屋貸款的加權平均利率，約於次月下旬公布。它是平均值，不等於任何個人可取得的利率。"
+      "explain": "台銀、合庫銀、土銀、華銀、一銀當月新承做購屋貸款的加權平均利率，約於次月下旬公布。它是平均值，不等於任何個人可取得的利率。",
+      "release": "央行每月下旬公布上月資料"
     },
     {
       "id": "tw_mortgage_balance",
@@ -528,7 +538,8 @@
       "origin": "中央銀行",
       "page": "https://data.gov.tw/dataset/6549",
       "transform": "level",
-      "explain": "全體金融機構購置住宅貸款的期底餘額（原始單位百萬元，本站換算為億元）。"
+      "explain": "全體金融機構購置住宅貸款的期底餘額（原始單位百萬元，本站換算為億元）。",
+      "release": "央行每月下旬公布上月底資料"
     },
     {
       "id": "usd_twd",
@@ -543,7 +554,8 @@
       "origin": "Federal Reserve H.10（經 FRED）",
       "page": "https://fred.stlouisfed.org/series/DEXTAUS",
       "transform": "level",
-      "explain": "1 美元可兌換的新台幣。此序列為紐約中午買入匯率，與台北外匯市場收盤價略有差異；台北收盤價以中央銀行公布為準。"
+      "explain": "1 美元可兌換的新台幣。此序列為紐約中午買入匯率，與台北外匯市場收盤價略有差異；台北收盤價以中央銀行公布為準。",
+      "release": "Fed H.10 每週更新上週每日資料"
     },
     {
       "id": "us_3m",
@@ -559,7 +571,8 @@
       "page": "https://fred.stlouisfed.org/series/DGS3MO",
       "transform": "level",
       "group": "curve",
-      "explain": "短天期公債殖利率，貼近聯邦資金利率，反映市場對近期政策利率的預期。"
+      "explain": "短天期公債殖利率，貼近聯邦資金利率，反映市場對近期政策利率的預期。",
+      "release": "每個美國交易日收盤後更新"
     },
     {
       "id": "us_2y",
@@ -575,7 +588,8 @@
       "page": "https://fred.stlouisfed.org/series/DGS2",
       "transform": "level",
       "group": "curve",
-      "explain": "對聯準會未來一兩年利率路徑最敏感的天期。"
+      "explain": "對聯準會未來一兩年利率路徑最敏感的天期。",
+      "release": "每個美國交易日收盤後更新"
     },
     {
       "id": "us_30y",
@@ -591,7 +605,8 @@
       "page": "https://fred.stlouisfed.org/series/DGS30",
       "transform": "level",
       "group": "curve",
-      "explain": "超長天期資金成本，受通膨預期與財政供給影響。"
+      "explain": "超長天期資金成本，受通膨預期與財政供給影響。",
+      "release": "每個美國交易日收盤後更新"
     },
     {
       "id": "us_10y2y",
@@ -607,7 +622,8 @@
       "page": "https://fred.stlouisfed.org/series/T10Y2Y",
       "transform": "level",
       "group": "curve",
-      "explain": "10 年期減 2 年期殖利率。為負值稱為『殖利率曲線倒掛』，歷史上常出現在景氣放緩之前，但不是精準的衰退時鐘。"
+      "explain": "10 年期減 2 年期殖利率。為負值稱為『殖利率曲線倒掛』，歷史上常出現在景氣放緩之前，但不是精準的衰退時鐘。",
+      "release": "每個美國交易日收盤後更新"
     },
     {
       "id": "tw_interbank",
@@ -622,7 +638,8 @@
       "page": "https://data.gov.tw/dataset/10808",
       "transform": "level",
       "group": "tw",
-      "explain": "銀行之間隔夜借錢的加權平均利率，是台灣短期資金鬆緊最直接的溫度計，通常貼近央行政策利率走勢。"
+      "explain": "銀行之間隔夜借錢的加權平均利率，是台灣短期資金鬆緊最直接的溫度計，通常貼近央行政策利率走勢。",
+      "release": "央行每月下旬公布上月月均"
     },
     {
       "id": "tw_m2",
@@ -637,7 +654,8 @@
       "page": "https://www.cbc.gov.tw/tw/lp-302-1.html",
       "transform": "level",
       "group": "tw",
-      "explain": "M2（現金＋各類存款等）日平均餘額較去年同月的成長率，反映市場資金的寬鬆程度。央行每月約 23 日公布。"
+      "explain": "M2（現金＋各類存款等）日平均餘額較去年同月的成長率，反映市場資金的寬鬆程度。央行每月約 23 日公布。",
+      "release": "央行每月 23 日前後公布上月資料"
     },
     {
       "id": "tw_npl",
@@ -652,7 +670,8 @@
       "page": "https://www.banking.gov.tw/",
       "transform": "level",
       "group": "tw",
-      "explain": "逾期放款占放款總額的比率，衡量銀行資產品質。比率愈低代表借款人整體還款狀況愈好；它是全體平均，不代表個別銀行。"
+      "explain": "逾期放款占放款總額的比率，衡量銀行資產品質。比率愈低代表借款人整體還款狀況愈好；它是全體平均，不代表個別銀行。",
+      "release": "金管會／央行每月公布，約落後 1–2 個月"
     },
     {
       "id": "tw_10y",
@@ -667,7 +686,8 @@
       "page": "https://www.cbc.gov.tw/tw/lp-523-1.html",
       "transform": "level",
       "group": "tw",
-      "explain": "台灣長期無風險利率的參考，影響壽險、債券基金與長天期放款定價。"
+      "explain": "台灣長期無風險利率的參考，影響壽險、債券基金與長天期放款定價。",
+      "release": "央行每月公布上月資料"
     }
   ]
 }
