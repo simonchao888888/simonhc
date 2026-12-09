@@ -1,0 +1,51 @@
+---
+import PiShell from '../../components/PiShell.astro';
+import PiImg from '../../components/PiImg.astro';
+import map from '../../data/passive_income/asset_map.json';
+import { BASE, img, entryById, activation, catById } from '../../lib/pi';
+const actById = Object.fromEntries(activation.map((a: any) => [a.id, a]));
+const ORDER = ['inv', 'rent', 'op', 'fin', 'wd', 'sell'];
+const TONE: Record<string, string> = { inv: 'gold', rent: 'gold', op: 'gold', fin: 'fin', wd: 'fin', sell: '' };
+const link = (o: any) => {
+  if (o.ref?.startsWith('e:')) { const e = entryById[o.ref.slice(2)]; return e ? { href: `${BASE}${e.id}/`, tag: '完整研究' } : null; }
+  if (o.ref?.startsWith('a:')) { const a = actById[o.ref.slice(2)]; return a ? { href: `${BASE}activation/#${a.id}`, tag: '活化專區' } : null; }
+  if (o.ref?.startsWith('c:')) { const c = catById[o.ref.slice(2)]; return c ? { href: `${BASE}category/${c.id}/`, tag: '分類百科' } : null; }
+  if (o.candEntry) return { href: `${BASE}${o.candEntry}/`, tag: '完整研究' };
+  if (o.candCat) return { href: `${BASE}category/${o.candCat}/`, tag: '分類百科' };
+  return null;
+};
+const assets = (map as any).assets.map((a: any) => ({ ...a, im: img(a.img, 'special'), groups: ORDER.map((k) => ({ k, label: (map as any).kinds[k], items: a.options.filter((o: any) => o.kind === k).map((o: any) => ({ ...o, link: link(o) })) })).filter((g) => g.items.length) }));
+---
+<PiShell title="資產地圖：我的資產能創造哪些現金流？" description="選擇你擁有的資產（房屋、店面、土地、股票、ETF、債券、汽車、遊艇、設備、技能、軟體、智慧財產等 15 種），系統依規則列出可以產生的收入、融資方式與提領方式，並清楚區分收入與借款。" active="library" crumbs={[['資產地圖']]}>
+  <header class="pagehead"><span class="eyebrow">Asset map</span><h1>我的資產能做什麼？</h1><p class="lead">選擇你擁有的資產，系統依規則列出可以「真正產生收入」的方式，並把融資、提領與出售分開標示。可以複選。</p></header>
+  <div class="assets" role="group" aria-label="選擇資產">
+    {assets.map((a: any) => <button type="button" class="asset" data-a={a.id} aria-pressed="false"><span class="im"><PiImg im={a.im} sizes="(max-width: 600px) 50vw, 200px" /></span><span class="nm">{a.name}</span></button>)}
+  </div>
+  <p class="caption" id="mapnote" aria-live="polite">尚未選擇資產。</p>
+  <div id="mapres">
+    {assets.map((a: any) => (
+      <section class="mapres" data-for={a.id} hidden>
+        <h2>{a.name}：可以怎麼產生現金流</h2>
+        <div class="mapcol">
+          {a.groups.map((g: any) => (
+            <div class={`mg mg-${g.k}`}><h3><span class={`pill ${TONE[g.k]}`}>{g.label}</span></h3><ul>
+              {g.items.map((o: any) => <li>{o.link ? <a href={o.link.href}>{o.name}</a> : <span>{o.name}</span>}{o.link ? <small> · {o.link.tag}</small> : <small> · 待研究</small>}</li>)}
+            </ul></div>))}
+        </div>
+      </section>))}
+  </div>
+  <div class="callout" style="margin-top:var(--s5)"><b>判斷規則：</b>真正收益、租賃收入、營運利潤才算被動收入；融資是負債、提領是拿回自己的本金、出售是一次性。地圖只列出「可行方式」，不代表適合你，也不是投資建議。</div>
+  <script>
+    const btns = [...document.querySelectorAll<HTMLButtonElement>('.asset')], note = document.getElementById('mapnote')!;
+    const sync = () => {
+      const on = btns.filter((b) => b.getAttribute('aria-pressed') === 'true').map((b) => b.dataset.a!);
+      document.querySelectorAll<HTMLElement>('.mapres').forEach((s) => { s.hidden = !on.includes(s.dataset.for!); });
+      note.textContent = on.length ? `已選 ${on.length} 種資產。` : '尚未選擇資產。';
+      history.replaceState(null, '', on.length ? '?a=' + on.join(',') : location.pathname);
+    };
+    btns.forEach((b) => b.addEventListener('click', () => { b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true')); sync(); (window as any).piTrack?.('pi_assetmap', { a: b.dataset.a }); }));
+    const init = (new URLSearchParams(location.search).get('a') || '').split(',').filter(Boolean);
+    btns.forEach((b) => { if (init.includes(b.dataset.a!)) b.setAttribute('aria-pressed', 'true'); });
+    sync();
+  </script>
+</PiShell>

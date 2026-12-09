@@ -1,12 +1,21 @@
 ---
 import PiShell from '../../components/PiShell.astro';
 import PiNewsletter from '../../components/PiNewsletter.astro';
+import { BASE, entries } from '../../lib/pi';
+const latest = [...entries].sort((a, b) => (b.verified || '').localeCompare(a.verified || '')).slice(0, 5);
 ---
-<PiShell title="Simon 現金流研究週報" description="每週一封：被動收入研究、資產活化、利率與租賃市場、稅務法規更新與風險提醒。免費、雙重確認、一鍵退訂。" active="" crumbs={[['電子報']]}>
-  <h1>Simon 現金流研究週報</h1>
+<PiShell title="Simon 現金流研究週報" description="每週一封：被動收入研究、資產活化、利率與租賃市場、稅務法規更新與風險提醒。免費、雙重確認、一鍵退訂。可直接在網頁閱讀。" active="newsletter" crumbs={[['研究週報']]}>
+  <header class="pagehead"><span class="eyebrow">Weekly</span><h1>Simon 現金流研究週報</h1><p class="lead">每週整理最新研究、資產活化、利率與租賃市場、稅務法規更新與風險提醒。不需訂閱也能在這裡閱讀網頁版。</p></header>
   <p id="nl-state" class="callout" hidden></p>
-  <p class="lead2">內容：最新被動收入研究、新發現的資產活化模式、金融市場與利率變化、租賃市場趨勢、法規及稅務更新、實際經營案例、風險提醒與網站互動工具。初期不收費、不阻擋基本研究內容。</p>
-  <PiNewsletter />
+  <article class="panel weekly">
+    <span class="caption">網頁版・{new Date().toISOString().slice(0, 10)} 建置</span>
+    <h2>本週研究更新</h2>
+    <ul class="dots">{latest.map((e) => <li><a href={`${BASE}${e.id}/`}>{e.name}</a>：{e.summary}<small class="caption">（查證 {e.verified}）</small></li>)}</ul>
+    <h2>這週的提醒</h2>
+    <ul class="dots"><li>股票質押與增貸拿到的錢是負債，請先算擔保維持率與利率上升後的利差：<a href={BASE + 'activation/'}>資產活化專區</a>。</li><li>設備型生意（自助洗衣、挖土機出租等）請一定扣掉本金回收，否則會把拿回自己的錢誤當獲利：<a href={BASE + 'tools/'}>試算工具</a>。</li></ul>
+    <p class="caption">過往週報將在寄信服務啟用後於此存檔。</p>
+  </article>
+  <div style="margin-top:var(--s5)"><PiNewsletter /></div>
   <script>
     const s = new URLSearchParams(location.search).get('s');
     const M: Record<string, string> = { confirmed: '訂閱完成！下一期週報會寄到你的信箱。', unsubscribed: '已退訂，之後不會再寄送週報。', invalid: '連結已失效或已使用過；如需協助請來信。' };

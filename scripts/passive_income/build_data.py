@@ -15,6 +15,8 @@ from sources_v4 import SOURCES_V4
 from taxonomy import GROUPS, NATURES, RANKED_NATURES, STATUSES, TW, LIC, CATS20, SEEDS, SYNONYMS
 from activation import ACTIVATION
 from factcheck import FACTCHECK, SEARCH_LOG, NOT_COVERED
+from l1 import CAT as L1CAT, HOW as L1HOW
+from asset_map import KINDS as AM_KINDS, ASSETS as AM_ASSETS
 SOURCES.update(SOURCES_V4)
 
 OUT = os.path.join(HERE, '..', '..', 'src', 'data', 'passive_income')
@@ -75,12 +77,30 @@ def main():
             cid = re.sub(r'[^a-z0-9]+', '-', en.lower()).strip('-')
             while cid in seen: cid += '-2'
             seen.add(cid)
+            l1c = L1CAT[c[0]]
+            how = E[lk]['summary'] if lk else L1HOW.get(nm)
+            level = 'L2' if lk else ('L1' if how else 'L0')
             cands.append(dict(id=cid, name=nm, en=en, cat20=c[0], group=c[1], nature=nat, tw=tw, lic=lic, entry=lk,
-                              status=E[lk]['status'] if lk else '待研究'))
+                              status=E[lk]['status'] if lk else '待研究', level=level, how=how, cost=l1c[0], risk=l1c[1], qual=l1c[2]))
     tax = dict(groups={k: dict(name=v[0], en=v[1]) for k, v in GROUPS.items()},
                natures={k: dict(name=v[0], desc=v[1]) for k, v in NATURES.items()}, ranked=RANKED_NATURES, statuses=STATUSES, tw=TW, lic=LIC,
                cats=[dict(id=c[0], group=c[1], name=c[2], en=c[3], desc=c[4], color=c[5], n=i + 1) for i, c in enumerate(CATS20)],
                synonyms=[dict(keys=a, terms=b) for a, b in SYNONYMS])
+    missing_l1 = [c['name'] for c in cands if c['level'] == 'L0']
+    if missing_l1: errs.append('L1 缺少收入原理：' + '、'.join(missing_l1))
+    byname = {c['name']: c for c in cands}
+    actids = {a['id'] for a in ACTIVATION}
+    amap = []
+    for aid, name, imgk, opts in AM_ASSETS:
+        oo = []
+        for (on, kind, ref) in opts:
+            if kind not in AM_KINDS: errs.append(f'asset-map {aid}: 未知本質 {kind}')
+            if ref and ref.startswith('e:') and ref[2:] not in E: errs.append(f'asset-map {aid}: 未知研究 {ref}')
+            if ref and ref.startswith('a:') and ref[2:] not in actids: errs.append(f'asset-map {aid}: 未知活化 {ref}')
+            if ref and ref.startswith('c:') and ref[2:] not in byname: errs.append(f'asset-map {aid}: 未知候選 {ref}')
+            cref = byname.get(ref[2:]) if ref and ref.startswith('c:') else None
+            oo.append(dict(name=on, kind=kind, ref=ref, cand=cref['id'] if cref else None, candEntry=cref['entry'] if cref else None, candCat=cref['cat20'] if cref else None))
+        amap.append(dict(id=aid, name=name, img=imgk, options=oo))
     for a in ACTIVATION:
         for r in a['rules']:
             if r[2] not in SOURCES: errs.append(f"activation {a['id']}: 未知來源 {r[2]}")
@@ -90,7 +110,8 @@ def main():
     if errs:
         print('\n'.join(errs)); sys.exit(1)
     for name, obj in [('candidates', cands), ('taxonomy', tax), ('activation', ACTIVATION),
-                      ('factcheck', dict(items=FACTCHECK, searches=SEARCH_LOG, notCovered=NOT_COVERED, date='2026-12-09'))]:
+                      ('factcheck', dict(items=FACTCHECK, searches=SEARCH_LOG, notCovered=NOT_COVERED, date='2026-12-09')),
+                      ('asset_map', dict(kinds=AM_KINDS, assets=amap))]:
         with open(os.path.join(OUT, name + '.json'), 'w', encoding='utf-8') as f:
             json.dump(obj, f, ensure_ascii=False, indent=1)
     print('candidates', len(cands), 'activation', len(ACTIVATION), 'factcheck', len(FACTCHECK))

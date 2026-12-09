@@ -1,23 +1,9 @@
 ---
-// 被動收入研究所共用外框：草稿橫幅、子選單、追蹤腳本、免責聲明（V4）
-import Base from '../layouts/Base.astro';
-import '../styles/pi.css';
-import { config, BASE, modelVersion } from '../lib/pi';
-interface Props { title: string; description: string; crumbs?: [string, string?][]; jsonld?: object; noindex?: boolean; active?: string; ogImage?: string }
-const { title, description, crumbs = [], jsonld, noindex = false, active = '', ogImage } = Astro.props;
-const nav: [string, string, string][] = [
-  ['home', BASE, '首頁'], ['library', BASE + 'library/', '收入百科'], ['activation', BASE + 'activation/', '資產活化'], ['tools', BASE + 'tools/', '試算工具'],
-  ['compare', BASE + 'compare/', '比較'], ['fire', BASE + 'fire/', '財務自由'], ['insights', BASE + 'insights/', '數據分析'], ['topics', BASE + 'topics/', '專題'],
-  ['methodology', BASE + 'methodology/', '研究方法'], ['fact-check', BASE + 'fact-check/', '事實查核'],
-];
+// 相容 V4 頁面的外框：改用 V5 獨立版型，內容置於 .wrap 容器
+import PiLayout from '../layouts/PiLayout.astro';
+interface Props { title: string; description: string; crumbs?: [string, string?][]; jsonld?: object | object[]; noindex?: boolean; active?: string; ogImage?: string; bleed?: boolean; preload?: { href: string; srcset?: string; sizes?: string } }
+const { bleed = false, ...p } = Astro.props;
 ---
-<Base title={title} description={description} crumbs={[['被動收入研究所', BASE], ...crumbs]} jsonld={jsonld} noindex={noindex || !config.publish} bodyClass="pi-body" ogImage={ogImage}>
-  <div class="pi">
-    {config.publish && <div class="pi-draft"><b>研究持續更新中。</b>每個數字都附來源與查證日期；標示「假設」「待查證」的欄位不是市場事實，研究狀態請見各頁標籤。</div>}
-    {!config.publish && <div class="pi-draft"><b>研究初稿・待 Simon 審核。</b>本區尚未正式發布（不進搜尋引擎索引）。數字皆附來源與查證日期；標示「假設」的欄位是情境假設，不是市場事實。</div>}
-    <nav class="pi-nav" aria-label="被動收入研究所">{nav.map(([k, u, t]) => <a href={u} class:list={{ on: k === active }} aria-current={k === active ? 'page' : undefined}>{t}</a>)}</nav>
-    <slot />
-    <p class="disclaimer">本研究所內容為教育與研究用途，不構成投資、稅務或法律建議，也不推薦或銷售任何金融商品，不保證任何收益。稅務以 115 年度級距、預設 12% 邊際稅率試算，實際依個人狀況而定。研究情境皆為不含貸款的全額自有資金試算；借款與資產提領不是收入。評分模型 {modelVersion}（現金流品質指數 CQI），資料查證至 2026-12-09。插圖為自製情境示意，不是真實投資案例。<a href={BASE + 'privacy/'}>隱私權政策</a></p>
-  </div>
-  <script is:inline src="/pi-track.js" defer></script>
-</Base>
+<PiLayout {...p}>
+  {bleed ? <slot /> : <div class="wrap" style="padding-bottom:var(--s8)"><slot /></div>}
+</PiLayout>

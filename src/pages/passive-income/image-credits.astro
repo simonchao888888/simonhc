@@ -1,0 +1,11 @@
+---
+import PiShell from '../../components/PiShell.astro';
+import { manifest } from '../../lib/pi';
+const list = Object.values(manifest as Record<string, any>).sort((a, b) => a.key.localeCompare(b.key));
+---
+<PiShell title="圖片來源與授權" description="本站所有照片的來源、作者與開放授權（CC0、公眾領域、CC BY、CC BY-SA）清單。" active="" crumbs={[['圖片授權']]}>
+  <header class="pagehead"><h1>圖片來源與授權</h1><p class="lead">本站照片皆取自 Wikimedia Commons 與 Openverse 的開放授權圖庫（CC0、公眾領域、CC BY、CC BY-SA），未使用盜連或未授權圖片；照片為主題情境示意，不代表真實案例現場。沒有合適照片的主題改用本站自繪插圖。共 {list.length} 張。</p></header>
+  {list.length ? <div class="pi-tw"><table class="t"><thead><tr><th>用途</th><th>圖片</th><th>作者</th><th>授權</th></tr></thead><tbody>
+    {list.map((m: any) => <tr><td><code>{m.key}</code><br /><small>{m.alt}</small></td><td><a href={m.page} target="_blank" rel="noopener">{m.title}</a></td><td>{m.author || '未署名'}</td><td>{m.license_url ? <a href={m.license_url} target="_blank" rel="noopener">{m.license}</a> : m.license}</td></tr>)}
+  </tbody></table></div> : <p class="muted">照片處理中，目前全站使用本站自繪插圖。</p>}
+</PiShell>

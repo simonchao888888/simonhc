@@ -1,0 +1,46 @@
+---
+// 共用表單：送到全站既有的 /api/feedback（已上線、存 D1 並寄信通知 Simon）。
+// fields: [name, label, type('text'|'textarea'|'select'|'number'), options?, required?]
+interface Props { id: string; tag: string; title: string; intro: string; fields: [string, string, string, string[]?, boolean?][]; submit?: string; cat?: string }
+const { id, tag, title, intro, fields, submit = '送出', cat = '其他建議' } = Astro.props;
+---
+<form class="form piform panel" id={id} data-tag={tag} data-cat={cat} novalidate>
+  <h3>{title}</h3>
+  <p class="caption" style="margin:0 0 12px">{intro}</p>
+  <div class="ff">
+    {fields.map(([n, label, type, opts, req]) => (
+      <label class={type === 'textarea' ? 'wide' : ''}>{label}{req && <span aria-hidden="true" style="color:var(--neg)"> *</span>}
+        {type === 'textarea' ? <textarea name={n} rows="4" required={req} maxlength="1500"></textarea>
+          : type === 'select' ? <select name={n} required={req}><option value="">請選擇</option>{(opts || []).map((o) => <option>{o}</option>)}</select>
+          : <input name={n} type={type} required={req} inputmode={type === 'number' ? 'numeric' : undefined} />}
+      </label>))}
+    <label class="wide">回覆 Email（選填，只用來回覆這次問題）<input name="email" type="email" autocomplete="email" /></label>
+    <input name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px" />
+  </div>
+  <p class="caption">送出內容會存到 Simon 的回饋信箱；請勿填寫身分證號、帳號、密碼等個資。本站不提供個別投資建議，回覆僅為一般資訊。</p>
+  <button class="btn" type="submit">{submit}</button>
+  <p class="fmsg" role="status" aria-live="polite"></p>
+</form>
+<script>
+  document.querySelectorAll<HTMLFormElement>('form.piform').forEach((f) => {
+    const t0 = Date.now(), out = f.querySelector('.fmsg') as HTMLElement, btn = f.querySelector('button[type=submit]') as HTMLButtonElement, label0 = btn.textContent;
+    f.addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      const miss = [...f.querySelectorAll<HTMLInputElement>('[required]')].find((el) => !el.value.trim());
+      if (miss) { out.className = 'fmsg err'; out.textContent = '請填寫標示 * 的欄位。'; miss.focus(); return; }
+      const fd = new FormData(f), lines: string[] = [];
+      f.querySelectorAll<HTMLElement>('label').forEach((lb) => { const el = lb.querySelector<HTMLInputElement>('input,select,textarea'); if (el && el.name !== 'email' && el.value.trim()) lines.push(`${lb.firstChild?.textContent?.trim()}：${el.value.trim()}`); });
+      const msg = `【被動收入研究所｜${f.dataset.tag}】\n` + lines.join('\n');
+      btn.disabled = true; btn.textContent = '送出中…'; out.className = 'fmsg'; out.textContent = '';
+      try {
+        const r = await fetch('/api/feedback', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ cat: f.dataset.cat, msg, email: fd.get('email'), page: location.pathname, hp: fd.get('website'), t: t0 }) });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok || !j.ok) throw new Error(j.error || '送出失敗');
+        f.reset(); out.className = 'fmsg ok'; out.textContent = '已收到，謝謝！Simon 會在整理後回覆（若有留 Email）。';
+        (window as any).piTrack?.('pi_form', { tag: f.dataset.tag });
+      } catch (err: any) {
+        out.className = 'fmsg err'; out.textContent = (err?.message && err.message !== 'Failed to fetch' ? err.message : '目前無法連線（預覽版不會真的送出）') + '，也可以來信 simon.chao888@gmail.com。';
+      } finally { btn.disabled = false; btn.textContent = label0; }
+    });
+  });
+</script>

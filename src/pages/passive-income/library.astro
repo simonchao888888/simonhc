@@ -1,110 +1,143 @@
 ---
-import PiShell from '../../components/PiShell.astro';
-import { candidates, cats, taxonomy, activation, entryById, metricsById, BASE, natureLabel } from '../../lib/pi';
+import PiLayout from '../../layouts/PiLayout.astro';
+import { candidates, cats, taxonomy, activation, entryById, metricsById, BASE, natureLabel, domains, domainOf, img, levels } from '../../lib/pi';
+import { replOf } from '../../lib/pi-calc.mjs';
 const items = [
   ...candidates.map((c) => {
     const e = c.entry ? entryById[c.entry] : null; const m = e ? metricsById[e.id] : null;
-    return { id: c.id, name: c.name, en: c.en, cat: c.cat20, nature: e?.nature || c.nature, tw: c.tw, lic: c.lic, status: c.status, entry: c.entry,
-      cap: e?.minCapital?.v ?? null, hours: e?.monthlyHours ?? null, risk: e?.principalRisk ?? null, liq: e?.liquidity ?? null, passive: e?.passivity ?? null,
-      rci: e ? (e.rciCapital + e.rciSystem) / 2 : null, cred: e?.credibility ?? null, cqi: m?.cqi ?? null, ranked: m?.ranked ?? false, sum: e?.summary ?? '' };
+    const pic = e ? img('r-' + e.id, c.cat20) : img('c-' + c.cat20, c.cat20);
+    return { key: e ? e.id : 'c:' + c.id, id: c.id, name: c.name, en: c.en, cat: c.cat20, dom: domainOf(c.cat20).id, nature: e?.nature || c.nature, tw: c.tw, lic: c.lic, status: c.status, level: (c as any).level,
+      entry: c.entry, sum: e?.summary ?? (c as any).how ?? '', cap: e?.minCapital?.v ?? null, hours: e?.monthlyHours ?? null, risk: e?.principalRisk ?? null, liq: e?.liquidity ?? null, passive: e?.passivity ?? null,
+      rci: e ? Math.round(replOf(e).score) : null, cred: e?.credibility ?? null, cqi: m?.cqi ?? null, ranked: m?.ranked ?? false, img: pic.small, own: !!e && pic.photo };
   }),
-  ...activation.map((a) => ({ id: 'act-' + a.id, name: a.name, en: '', cat: 'activation', nature: a.nature, tw: '?', lic: '?', status: a.status, entry: null, act: a.id, cap: null, hours: null, risk: null, liq: null, passive: null, rci: null, cred: null, cqi: null, ranked: false, sum: a.what })),
+  ...activation.map((a) => ({ key: 'a:' + a.id, id: a.id, name: a.name, en: '', cat: 'activation', dom: 'special', nature: a.nature, tw: '?', lic: '?', status: a.status, level: '—', entry: null, act: a.id, sum: a.what,
+    cap: null, hours: null, risk: null, liq: null, passive: null, rci: null, cred: null, cqi: null, ranked: false, img: img('c-lending', 'lending').small, own: false })),
 ];
 const catName = Object.fromEntries([...cats.map((c) => [c.id, c.name]), ['activation', '資產活化（融資／提領）']]);
 ---
-<PiShell title="被動收入百科：搜尋與篩選" description={`搜尋 ${candidates.length} 項被動收入候選模式與資產活化方式：依資產類型、收入本質、資金、時間、風險、流動性、台灣可行性與研究進度篩選。`} active="library" crumbs={[['收入百科']]}>
-  <h1>被動收入百科</h1>
-  <p class="lead2">{candidates.length} 項候選模式＋{activation.length} 種資產活化方式。中英文與同義詞都能搜（例如「股票收租」會找到股票出借）。灰色狀態代表還沒研究，不代表不好。</p>
-  <form class="searchbox light" id="qf" role="search" style="margin-bottom:12px"><input id="q" type="search" placeholder="搜尋：借券、露營車、REITs、passive income…" aria-label="搜尋" /><button type="submit">搜尋</button></form>
-  <details class="fwrap" id="fwrap" open><summary class="btns" style="margin-bottom:8px">篩選條件（12 項）</summary><form class="filters" id="ff">
-    <label>資產類型<select name="cat"><option value="">全部</option>{cats.map((c) => <option value={c.id}>{c.n}. {c.name}</option>)}<option value="activation">資產活化</option></select></label>
-    <label>收入本質<select name="nature"><option value="">全部</option>{Object.entries(natureLabel).map(([k, v]) => <option value={k}>{v}</option>)}</select></label>
-    <label>資金門檻<select name="cap"><option value="">不限</option><option value="100000">10 萬內</option><option value="500000">50 萬內</option><option value="1000000">100 萬內</option><option value="3000000">300 萬內</option><option value="10000000">1,000 萬內</option></select></label>
-    <label>每月管理時間<select name="hours"><option value="">不限</option><option value="1">1 小時內</option><option value="5">5 小時內</option><option value="20">20 小時內</option><option value="60">60 小時內</option></select></label>
-    <label>本金風險上限<select name="risk"><option value="">不限</option><option value="1">極低</option><option value="2">低以下</option><option value="3">中以下</option><option value="4">高以下</option></select></label>
-    <label>流動性<select name="liq"><option value="">不限</option><option value="3">中以上</option><option value="4">佳以上</option></select></label>
-    <label>可複製性<select name="rci"><option value="">不限</option><option value="3">中以上</option><option value="4">高</option></select></label>
-    <label>被動程度<select name="passive"><option value="">不限</option><option value="3">半被動以上</option><option value="4">被動以上</option></select></label>
-    <label>台灣可行性<select name="tw"><option value="">不限</option>{Object.entries(taxonomy.tw).map(([k, v]) => <option value={k}>{v as string}</option>)}</select></label>
-    <label>執照／登記<select name="lic"><option value="">不限</option>{Object.entries(taxonomy.lic).map(([k, v]) => <option value={k}>{v as string}</option>)}</select></label>
-    <label>研究完成度<select name="status"><option value="">全部</option>{taxonomy.statuses.map((s: string) => <option value={s}>{s}</option>)}</select></label>
-    <label>資料可信度<select name="cred"><option value="">不限</option><option value="A">A</option><option value="AB">A 或 B</option></select></label>
-    <label>排序<select name="sort"><option value="">分類順序</option><option value="cqi">現金流品質 CQI</option><option value="cap">資金門檻低到高</option><option value="hours">管理時間少到多</option></select></label>
-    <label style="justify-content:end"><button class="btns" type="reset">清除條件</button></label>
-  </form></details>
-  <p class="count" id="count" aria-live="polite"></p>
-  <p class="muted" id="numnote" hidden>數值條件（資金、時間、風險等）只適用已有研究初稿的模式；尚未研究的候選不會出現在結果中。</p>
-  <div class="rlist" id="list"></div>
-  <div class="cmpbar" id="cmpbar" role="region" aria-label="比較清單"><span id="cmptxt"></span><span><button class="btns" id="cmpclr" type="button" style="min-height:38px">清除</button> <a class="btng" id="cmpgo" href="#">並排比較</a></span></div>
-  <script is:inline type="application/json" id="pi-items" set:html={JSON.stringify({ items, catName, nature: natureLabel, tw: taxonomy.tw, lic: taxonomy.lic, syn: taxonomy.synonyms, base: BASE })} />
+<PiLayout title="收入大全：被動收入百科搜尋與篩選" description={`搜尋 ${candidates.length} 種被動收入候選模式與 ${activation.length} 種資產活化方式：依資產分類、資金門檻、被動程度、管理時間、收入本質、風險、流動性、可複製性與研究完成度篩選。`} active="library" crumbs={[['收入大全']]}>
+  <div class="wrap">
+    <header class="pagehead"><span class="eyebrow">Income encyclopedia</span><h1>收入大全</h1><p class="lead">{candidates.length} 種候選收入模式＋{activation.length} 種資產活化方式。中英文與同義詞都能搜，例如「股票收租」會找到股票出借；搜尋「股票質押」會導向資產活化專區，因為借款不是收入。</p>
+      <form class="searchbar" id="qf" role="search" style="max-width:760px"><label class="sr" for="q">搜尋</label><input id="q" type="search" placeholder="搜尋：借券、露營車、REITs、passive income…" /><button type="submit">搜尋</button></form>
+    </header>
+    <div class="lib">
+      <aside class="fpanel" id="fpanel" aria-label="篩選條件">
+        <div class="fhead"><h2>篩選條件</h2><button type="button" class="btn ghost sm" id="fclose">完成</button></div>
+        <form id="ff">
+          <label for="f-dom">資產領域</label><select id="f-dom" name="dom"><option value="">全部</option>{domains.map((d) => <option value={d.id}>{d.name}</option>)}<option value="special">退休、融資與提領</option></select>
+          <label for="f-cat">資產分類</label><select id="f-cat" name="cat"><option value="">全部</option>{cats.map((c) => <option value={c.id}>{c.n}. {c.name}</option>)}<option value="activation">資產活化</option></select>
+          <label for="f-cap">資金門檻</label><select id="f-cap" name="cap"><option value="">不限</option><option value="100000">10 萬內</option><option value="500000">50 萬內</option><option value="1000000">100 萬內</option><option value="3000000">300 萬內</option><option value="10000000">1,000 萬內</option></select>
+          <label for="f-passive">被動程度</label><select id="f-passive" name="passive"><option value="">不限</option><option value="3">半被動以上</option><option value="4">被動以上</option></select>
+          <label for="f-hours">每月管理時間</label><select id="f-hours" name="hours"><option value="">不限</option><option value="1">1 小時內</option><option value="5">5 小時內</option><option value="20">20 小時內</option><option value="60">60 小時內</option></select>
+          <label for="f-nature">收入本質</label><select id="f-nature" name="nature"><option value="">全部</option>{Object.entries(natureLabel).map(([k, v]) => <option value={k}>{v}</option>)}</select>
+          <label for="f-risk">本金風險上限</label><select id="f-risk" name="risk"><option value="">不限</option><option value="1">極低</option><option value="2">低以下</option><option value="3">中以下</option><option value="4">高以下</option></select>
+          <label for="f-liq">資產流動性</label><select id="f-liq" name="liq"><option value="">不限</option><option value="3">中以上</option><option value="4">佳以上</option></select>
+          <label for="f-rci">可複製性</label><select id="f-rci" name="rci"><option value="">不限</option><option value="60">60 分以上</option><option value="75">75 分以上</option></select>
+          <label for="f-lic">專業資格／執照</label><select id="f-lic" name="lic"><option value="">不限</option>{Object.entries(taxonomy.lic).map(([k, v]) => <option value={k}>{v as string}</option>)}</select>
+          <label for="f-tw">台灣市場可行性</label><select id="f-tw" name="tw"><option value="">不限</option>{Object.entries(taxonomy.tw).map(([k, v]) => <option value={k}>{v as string}</option>)}</select>
+          <label for="f-level">研究完成度</label><select id="f-level" name="level"><option value="">全部</option><option value="L2">L2 研究初稿（有試算）</option><option value="L1">L1 基礎百科</option></select>
+          <label for="f-status">研究狀態</label><select id="f-status" name="status"><option value="">全部</option>{taxonomy.statuses.map((s: string) => <option value={s}>{s}</option>)}</select>
+          <label for="f-cred">資料可信度</label><select id="f-cred" name="cred"><option value="">不限</option><option value="A">A</option><option value="AB">A 或 B</option></select>
+          <p style="margin:16px 0 0"><button class="btn ghost sm" type="reset" style="width:100%">清除全部條件</button></p>
+        </form>
+      </aside>
+      <section aria-label="搜尋結果">
+        <div id="finbanner" class="finbanner" hidden><span><b>你搜尋的是融資或資產活化。</b>股票質押、借款都不是收入，會增加負債與追繳風險。</span><a class="btn gold sm" href={BASE + 'activation/'}>前往資產活化專區</a></div>
+        <div class="libbar">
+          <p class="count" id="count" aria-live="polite" style="margin:0"></p>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+            <button class="btn ghost sm fbtn" type="button" id="fopen" aria-controls="fpanel">篩選 <span id="fcount"></span></button>
+            <label class="sr" for="sort">排序</label>
+            <select id="sort" class="btn ghost sm" style="font-weight:500"><option value="">分類順序</option><option value="cqi">現金流品質 CQI</option><option value="rci">可複製性</option><option value="cap">資金門檻低到高</option><option value="hours">管理時間少到多</option></select>
+            <div class="seg" role="group" aria-label="顯示方式"><button type="button" data-view="card" aria-pressed="true">卡片</button><button type="button" data-view="table" aria-pressed="false">表格</button></div>
+          </div>
+        </div>
+        <p class="caption" id="numnote" hidden>資金、時間、風險等數值條件只適用已有研究初稿（L2）的模式。</p>
+        <div id="list"></div>
+        <noscript><ul>{items.map((x) => <li><a href={x.entry ? `${BASE}${x.entry}/` : `${BASE}category/${x.cat === 'activation' ? 'special' : x.cat}/`}>{x.name}</a>：{x.sum}</li>)}</ul></noscript>
+      </section>
+    </div>
+  </div>
+  <div class="cmpbar" id="cmpbar" role="region" aria-label="比較清單"><span id="cmptxt"></span><button class="btn ghost sm" id="cmpclr" type="button">清除</button><a class="btn gold sm" id="cmpgo" href="#">並排比較</a></div>
+  <script is:inline type="application/json" id="pi-items" set:html={JSON.stringify({ items, catName, nature: natureLabel, tw: taxonomy.tw, lic: taxonomy.lic, syn: taxonomy.synonyms, base: BASE, passive: levels.passivity })} />
   <script>
+    import { favs, toggleFav, cmps, toggleCmp, setCmp } from '../../lib/pi-store';
+    import { fmtMoney } from '../../lib/pi-calc.mjs';
     const D = JSON.parse(document.getElementById('pi-items')!.textContent!);
     const $ = (id: string) => document.getElementById(id)!;
-    const ff = $('ff') as HTMLFormElement, qi = $('q') as HTMLInputElement;
+    const ff = $('ff') as HTMLFormElement, qi = $('q') as HTMLInputElement, sortSel = $('sort') as HTMLSelectElement;
     const P = new URLSearchParams(location.search);
     qi.value = P.get('q') || '';
     for (const el of Array.from(ff.elements) as HTMLSelectElement[]) if (el.name && P.get(el.name)) el.value = P.get(el.name)!;
-    const sel = new Set<string>();
-    const esc = (s: string) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
+    if (P.get('sort')) sortSel.value = P.get('sort')!;
+    let view = P.get('view') === 'table' ? 'table' : 'card';
+    const esc = (s: any) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
     const norm = (s: string) => String(s || '').toLowerCase().replace(/\s+/g, '');
+    const FIN = /質押|質借|借款|貸款|增貸|以房養老|保單借|融資|售後回租|不限用途/;
     function terms(q: string) {
       const t = new Set<string>(); const n = norm(q); if (!n) return t; t.add(n);
-      // 同義詞：完全相同，或關鍵詞 ≥ 3 字且被包含（避免「收租」把「股票收租」帶到房子）
       for (const s of D.syn) if (s.keys.some((k: string) => n === norm(k) || (norm(k).length >= 3 && n.includes(norm(k))))) { if (s.terms.includes('')) return new Set<string>(); s.terms.forEach((x: string) => t.add(norm(x))); }
       return t;
     }
+    const isInc = (n: string) => ['inv', 'rent', 'op'].includes(n);
+    const href = (x: any) => x.entry ? `${D.base}${x.entry}/` : x.act ? `${D.base}activation/#${x.act}` : `${D.base}category/${x.cat}/#${x.id}`;
+    function card(x: any, F: string[], C: string[]) {
+      const fav = F.includes(x.key), cmp = C.includes(x.key);
+      return `<article class="lcard"><div class="im"><img src="${x.img}" alt="" loading="lazy" decoding="async" width="640" height="400">${x.own ? '' : '<span class="ill">分類示意圖</span>'}</div>
+        <div class="bd"><div style="display:flex;gap:6px;flex-wrap:wrap"><span class="pill ${isInc(x.nature) ? 'gold' : 'fin'}">${esc(D.nature[x.nature])}</span><span class="st st-${esc(x.status)}">${esc(x.level)}・${esc(x.status)}</span></div>
+          <h3><a href="${href(x)}">${esc(x.name)}</a></h3><p>${esc(x.sum)}</p>
+          <dl><dt>資金門檻</dt><dd>${x.cap != null ? esc(fmtMoney(x.cap)) : '待查證'}</dd><dt>被動程度</dt><dd>${x.passive != null ? esc(D.passive[x.passive]) : '待查證'}</dd><dt>可複製性</dt><dd>${x.rci != null ? x.rci + ' 分' : '待查證'}</dd><dt>分類</dt><dd>${esc(D.catName[x.cat])}</dd></dl></div>
+        <div class="acts"><button type="button" data-fav="${x.key}" aria-pressed="${fav}">${fav ? '已收藏' : '收藏'}</button>${x.entry ? `<button type="button" data-cmp="${x.key}" aria-pressed="${cmp}">${cmp ? '已加入比較' : '加入比較'}</button>` : ''}</div></article>`;
+    }
+    function row(x: any, F: string[], C: string[]) {
+      const fav = F.includes(x.key), cmp = C.includes(x.key);
+      return `<tr><td><a href="${href(x)}"><b>${esc(x.name)}</b></a><br><span class="caption">${esc(D.catName[x.cat])}</span></td><td><span class="pill ${isInc(x.nature) ? 'gold' : 'fin'}">${esc(D.nature[x.nature])}</span></td>
+        <td class="n">${x.cap != null ? esc(fmtMoney(x.cap)) : '—'}</td><td class="n">${x.hours != null ? x.hours + ' 時' : '—'}</td><td>${x.passive != null ? esc(D.passive[x.passive]) : '待查證'}</td><td class="n">${x.rci != null ? x.rci : '—'}</td>
+        <td class="n">${x.cqi != null ? x.cqi.toFixed(0) + (x.ranked ? '' : '＊') : '—'}</td><td><span class="st st-${esc(x.status)}">${esc(x.level)}</span></td>
+        <td style="white-space:nowrap"><button type="button" class="btn ghost sm" data-fav="${x.key}" aria-pressed="${fav}">${fav ? '已收藏' : '收藏'}</button> ${x.entry ? `<button type="button" class="btn ghost sm" data-cmp="${x.key}" aria-pressed="${cmp}">${cmp ? '比較中' : '比較'}</button>` : ''}</td></tr>`;
+    }
     function render() {
       const f = Object.fromEntries(new FormData(ff)) as Record<string, string>;
-      const T = terms(qi.value);
-      const numF = ['cap', 'hours', 'risk', 'liq', 'rci', 'passive'].some((k) => f[k]);
-      $('numnote').hidden = !numF;
+      const T = terms(qi.value), fin = FIN.test(qi.value);
+      $('finbanner').hidden = !fin;
+      $('numnote').hidden = !['cap', 'hours', 'risk', 'liq', 'rci', 'passive'].some((k) => f[k]);
       let L = D.items.filter((x: any) => {
         if (T.size) { const hay = norm(x.name + x.en + D.catName[x.cat] + x.sum + D.nature[x.nature]); if (![...T].some((t) => hay.includes(t))) return false; }
-        if (f.cat && x.cat !== f.cat) return false;
-        if (f.nature && x.nature !== f.nature) return false;
-        if (f.tw && x.tw !== f.tw) return false;
-        if (f.lic && x.lic !== f.lic) return false;
-        if (f.status && x.status !== f.status) return false;
+        if (f.dom && x.dom !== f.dom) return false; if (f.cat && x.cat !== f.cat) return false; if (f.nature && x.nature !== f.nature) return false;
+        if (f.tw && x.tw !== f.tw) return false; if (f.lic && x.lic !== f.lic) return false; if (f.status && x.status !== f.status) return false; if (f.level && x.level !== f.level) return false;
         if (f.cred && !(f.cred === 'A' ? x.cred === 'A' : ['A', 'B'].includes(x.cred))) return false;
-        if (f.cap && !(x.cap != null && x.cap <= +f.cap)) return false;
-        if (f.hours && !(x.hours != null && x.hours <= +f.hours)) return false;
-        if (f.risk && !(x.risk != null && x.risk <= +f.risk)) return false;
-        if (f.liq && !(x.liq != null && x.liq >= +f.liq)) return false;
-        if (f.rci && !(x.rci != null && x.rci >= +f.rci)) return false;
-        if (f.passive && !(x.passive != null && x.passive >= +f.passive)) return false;
+        if (f.cap && !(x.cap != null && x.cap <= +f.cap)) return false; if (f.hours && !(x.hours != null && x.hours <= +f.hours)) return false;
+        if (f.risk && !(x.risk != null && x.risk <= +f.risk)) return false; if (f.liq && !(x.liq != null && x.liq >= +f.liq)) return false;
+        if (f.rci && !(x.rci != null && x.rci >= +f.rci)) return false; if (f.passive && !(x.passive != null && x.passive >= +f.passive)) return false;
         return true;
       });
-      const key: Record<string, (x: any) => number> = { cqi: (x) => -(x.cqi ?? -1), cap: (x) => x.cap ?? 9e12, hours: (x) => x.hours ?? 9e9 };
-      if (key[f.sort]) L = [...L].sort((a, b) => key[f.sort](a) - key[f.sort](b));
-      const inc = L.filter((x: any) => ['inv', 'rent', 'op'].includes(x.nature)).length;
+      const key: Record<string, (x: any) => number> = { cqi: (x) => -(x.cqi ?? -1), rci: (x) => -(x.rci ?? -1), cap: (x) => x.cap ?? 9e12, hours: (x) => x.hours ?? 9e9 };
+      if (fin) L = [...L].sort((a, b) => (a.cat === 'activation' ? 0 : 1) - (b.cat === 'activation' ? 0 : 1));
+      else if (key[sortSel.value]) L = [...L].sort((a, b) => key[sortSel.value](a) - key[sortSel.value](b));
+      const inc = L.filter((x: any) => isInc(x.nature)).length;
       $('count').textContent = `找到 ${L.length} 項（收益型 ${inc}、融資／提領／制度給付 ${L.length - inc}）`;
-      $('list').innerHTML = L.map((x: any) => {
-        const href = x.entry ? `${D.base}${x.entry}/` : x.act ? `${D.base}activation/#${x.act}` : `${D.base}category/${x.cat}/#${x.id}`;
-        const isInc = ['inv', 'rent', 'op'].includes(x.nature);
-        return `<article class="ritem"><div class="row"><span class="st st-${esc(x.status)}">${esc(x.status)}</span><span class="tag ${isInc ? 'gold' : 'fin'}">${esc(D.nature[x.nature])}</span></div>
-          <h3><a href="${href}">${esc(x.name)}</a></h3>${x.en ? `<span class="en">${esc(x.en)}</span>` : ''}
-          <div class="row"><span class="tag">${esc(D.catName[x.cat])}</span>${x.tw !== '?' ? `<span class="tag">${esc(D.tw[x.tw])}</span>` : ''}${x.lic === '1' ? '<span class="tag warn">需登記／執照</span>' : ''}${x.cqi != null ? `<span class="tag ${x.ranked ? 'pos' : 'na'}">CQI ${x.cqi.toFixed(0)}${x.ranked ? '' : '・未排名'}</span>` : ''}</div>
-          ${x.sum ? `<p class="muted" style="margin:0">${esc(x.sum)}</p>` : ''}
-          ${x.entry ? `<label class="cmp"><input type="checkbox" data-cmp="${x.entry}" ${sel.has(x.entry) ? 'checked' : ''}> 加入比較</label>` : ''}</article>`;
-      }).join('') || '<p class="muted">沒有符合的項目。試試其他關鍵字或清除條件。</p>';
-      const qs = new URLSearchParams(); if (qi.value) qs.set('q', qi.value); for (const [k, v] of Object.entries(f)) if (v) qs.set(k, v);
+      const nF = Object.entries(f).filter(([, v]) => v).length; $('fcount').textContent = nF ? `(${nF})` : '';
+      const F = favs(), C = cmps();
+      $('list').innerHTML = !L.length ? '<p class="missing">沒有符合的項目。試試其他關鍵字，或清除篩選條件。</p>'
+        : view === 'card' ? `<div class="lcards">${L.map((x: any) => card(x, F, C)).join('')}</div>`
+        : `<div class="pi-tw"><table class="t"><thead><tr><th>模式</th><th>本質</th><th class="n">資金門檻</th><th class="n">每月時間</th><th>被動程度</th><th class="n">可複製性</th><th class="n">CQI</th><th>完成度</th><th>動作</th></tr></thead><tbody>${L.map((x: any) => row(x, F, C)).join('')}</tbody></table></div><p class="caption">＊未達正式排名門檻，分數僅供參考。</p>`;
+      const qs = new URLSearchParams(); if (qi.value) qs.set('q', qi.value); for (const [k, v] of Object.entries(f)) if (v) qs.set(k, v); if (sortSel.value) qs.set('sort', sortSel.value); if (view === 'table') qs.set('view', 'table');
       history.replaceState(null, '', '?' + qs.toString());
+      document.querySelectorAll('[data-view]').forEach((b) => b.setAttribute('aria-pressed', String((b as HTMLElement).dataset.view === view)));
     }
-    function upd() {
-      $('cmpbar').classList.toggle('on', sel.size > 0);
-      $('cmptxt').textContent = `已選 ${sel.size}/4 項` + (sel.size < 2 ? '（至少選 2 項）' : '');
-      ($('cmpgo') as HTMLAnchorElement).href = `${D.base}compare/?ids=${[...sel].join(',')}`;
-    }
-    $('list').addEventListener('change', (ev) => {
-      const t = ev.target as HTMLInputElement; const id = t.dataset.cmp; if (!id) return;
-      if (t.checked) { if (sel.size >= 4) { t.checked = false; $('cmptxt').textContent = '最多比較 4 項'; return; } sel.add(id); } else sel.delete(id);
-      upd();
+    function bar() { const C = cmps(); $('cmpbar').classList.toggle('on', C.length > 0); $('cmptxt').textContent = `已選 ${C.length}/4 項` + (C.length < 2 ? '（至少 2 項）' : ''); ($('cmpgo') as HTMLAnchorElement).href = `${D.base}compare/?ids=${C.join(',')}`; }
+    $('list').addEventListener('click', (ev) => {
+      const b = (ev.target as HTMLElement).closest('button'); if (!b) return;
+      if (b.dataset.fav) { const on = toggleFav(b.dataset.fav); b.setAttribute('aria-pressed', String(on)); b.textContent = on ? '已收藏' : '收藏'; (window as any).piTrack?.('pi_fav'); }
+      if (b.dataset.cmp) { const r = toggleCmp(b.dataset.cmp); if (!r.ok) { $('cmptxt').textContent = '最多比較 4 項'; $('cmpbar').classList.add('on'); return; } const on = r.list.includes(b.dataset.cmp); b.setAttribute('aria-pressed', String(on)); b.textContent = on ? (view === 'card' ? '已加入比較' : '比較中') : (view === 'card' ? '加入比較' : '比較'); bar(); }
     });
-    $('cmpclr').addEventListener('click', () => { sel.clear(); upd(); render(); });
-    ff.addEventListener('change', render); ff.addEventListener('reset', () => setTimeout(render));
+    document.querySelectorAll('[data-view]').forEach((b) => b.addEventListener('click', () => { view = (b as HTMLElement).dataset.view!; render(); }));
+    $('cmpclr').addEventListener('click', () => { setCmp([]); bar(); render(); });
+    const fp = $('fpanel');
+    $('fopen').addEventListener('click', () => fp.classList.add('on')); $('fclose').addEventListener('click', () => fp.classList.remove('on'));
+    ff.addEventListener('change', render); ff.addEventListener('reset', () => setTimeout(render)); sortSel.addEventListener('change', render);
     ($('qf') as HTMLFormElement).addEventListener('submit', (e) => { e.preventDefault(); render(); (window as any).piTrack?.('pi_search'); });
     qi.addEventListener('input', render);
-    if (innerWidth < 760 && ![...new URLSearchParams(location.search).keys()].some((k) => k !== 'q')) ($('fwrap') as HTMLDetailsElement).open = false;
-    render(); upd();
+    render(); bar();
   </script>
-</PiShell>
+</PiLayout>

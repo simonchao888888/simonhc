@@ -1,53 +1,52 @@
 ---
-import PiShell from '../../../components/PiShell.astro';
-import { cats, taxonomy, candByCat, entriesByCat, metricsById, BASE, ART, natureLabel, levels } from '../../../lib/pi';
+import PiLayout from '../../../layouts/PiLayout.astro';
+import PiImg from '../../../components/PiImg.astro';
+import { cats, taxonomy, candByCat, entriesByCat, metricsById, BASE, natureLabel, levels, catImg, entryImg, domainOf } from '../../../lib/pi';
 import { fmtPct, fmtMoney } from '../../../lib/pi-calc.mjs';
 export function getStaticPaths() { return cats.map((c) => ({ params: { slug: c.id } })); }
 const c = cats.find((x) => x.id === Astro.params.slug)!;
-const group = taxonomy.groups[c.group];
-const ents = entriesByCat(c.id);
-const cands = candByCat(c.id);
-const idx = cats.indexOf(c);
-const prev = cats[(idx + cats.length - 1) % cats.length], next = cats[(idx + 1) % cats.length];
-const byStatus = taxonomy.statuses.map((s: string) => [s, cands.filter((x) => x.status === s).length]).filter((x: any) => x[1] > 0);
-const jsonld = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: `${c.name}｜被動收入分類`, description: c.desc, inLanguage: 'zh-Hant-TW', isPartOf: { '@type': 'WebSite', name: 'Simon 被動收入研究所' } };
+const dom = domainOf(c.id);
+const ents = entriesByCat(c.id), cands = candByCat(c.id);
+const idx = cats.indexOf(c), prev = cats[(idx + cats.length - 1) % cats.length], next = cats[(idx + 1) % cats.length];
+const im = catImg(c.id);
+const jsonld = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: `${c.name}｜被動收入分類`, description: c.desc, inLanguage: 'zh-Hant-TW' };
 ---
-<PiShell title={`${c.name}：被動收入模式與研究`} description={`${c.name}（${c.en}）：${c.desc} 共 ${cands.length} 項候選、${ents.length} 份研究初稿。`} active="library" crumbs={[['收入百科', BASE + 'library/'], [c.name]]} jsonld={jsonld} ogImage={ART(c.id)}>
-  <header class="rhead">
-    <div>
-      <p class="eyebrow">{c.group} · {group.name} · {String(c.n).padStart(2, '0')}</p>
-      <h1>{c.name}</h1>
-      <p class="sum">{c.desc}</p>
-      <p class="muted">{c.en}・候選 {cands.length} 項・研究初稿 {ents.length} 份</p>
-      <div>{byStatus.map(([s, n]: any) => <span class={`st st-${s}`} style="margin:0 6px 6px 0">{s} {n}</span>)}</div>
-    </div>
-    <img src={ART(c.id)} alt={`${c.name}情境示意插圖（自製）`} width="720" height="380" />
-  </header>
-
-  <h2>研究初稿</h2>
-  {ents.length === 0 ? <p class="missing">這個分類還沒有完成的研究初稿。下方候選清單已列出研究順序；資料不足的模式不會用假數字補上。</p> :
-  <div class="grid">{ents.map((e) => { const m = metricsById[e.id]; return (
-    <a class="card" href={`${BASE}${e.id}/`} style={`--tone:${c.color}`}>
-      <span class={`st st-${e.status}`}>{e.status}</span> <span class="tag gold">{natureLabel[e.nature]}</span>
-      <h3>{e.name}</h3><p class="muted">{e.summary}</p>
-      <div class="kpis" style="margin:8px 0 0">
-        <div class="kpi"><div class="k">經濟淨收益率</div><div class={`v ${m.yieldEcon != null ? (m.yieldEcon >= 0 ? 'pos' : 'neg') : ''}`}>{m.yieldEcon != null ? fmtPct(m.yieldEcon) : '待查證'}</div></div>
-        <div class="kpi"><div class="k">CQI</div><div class="v">{m.cqi != null ? m.cqi.toFixed(0) + ' ' + m.grade : '—'}</div><div class="s">{m.ranked ? '正式排名' : '未排名'}</div></div>
-        <div class="kpi"><div class="k">本金風險</div><div class="v" style="font-size:18px">{levels.principalRisk[e.principalRisk]}</div></div>
+<PiLayout title={`${c.name}：被動收入模式、成本與風險`} description={`${c.name}（${c.en}）：${c.desc} 共 ${cands.length} 項候選、${ents.length} 份研究。`} active="library" crumbs={[['收入大全', BASE + 'library/'], [dom.name, `${BASE}domain/${dom.id}/`], [c.name]]} jsonld={jsonld} ogImage={im.src} preload={{ href: im.src, srcset: im.srcset, sizes: '(max-width: 1100px) 100vw, 50vw' }}>
+  <section class="hero" style="border-bottom:0;background:transparent">
+    <div class="wrap" style="padding-top:var(--s4);padding-bottom:var(--s5)">
+      <div>
+        <span class="eyebrow">{String(c.n).padStart(2, '0')} · {c.en}</span>
+        <h1 style="font-size:clamp(30px,3.4vw,46px)">{c.name}</h1>
+        <p class="sub">{c.desc}</p>
+        <dl class="kv" style="max-width:420px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px">
+          <dt>候選模式</dt><dd>{cands.length}</dd><dt>研究初稿（L2）</dt><dd>{ents.length}</dd><dt>常見成本</dt><dd style="font-family:inherit;font-weight:500;text-align:right">{cands[0]?.cost}</dd>
+        </dl>
       </div>
-    </a>); })}</div>}
+      <figure class="ph-img" style="margin:0;aspect-ratio:16/11"><PiImg im={im} eager sizes="(max-width: 1100px) 100vw, 50vw" credit /></figure>
+    </div>
+  </section>
+  <div class="wrap">
+    {ents.length > 0 ? <>
+      <h2 style="margin-top:var(--s4)">研究初稿</h2>
+      <div class="rgrid">{ents.map((e) => { const m = metricsById[e.id]; return (
+        <a class="icard" href={`${BASE}${e.id}/`}>
+          <div class="im"><PiImg im={entryImg(e)} sizes="(max-width: 860px) 100vw, 33vw" /></div>
+          <div class="bd"><div class="chiprow"><span class={`pill ${['inv', 'rent', 'op'].includes(e.nature) ? 'gold' : 'fin'}`}>{natureLabel[e.nature]}</span><span class={`st st-${e.status}`}>{e.status}</span></div><h3>{e.name}</h3><p>{e.summary}</p>
+            <div class="metrics"><div><small>經濟淨收益率</small><b>{m.yieldEcon != null ? fmtPct(m.yieldEcon) : '待查證'}</b></div><div><small>最低資金</small><b>{e.minCapital?.v != null ? fmtMoney(e.minCapital.v) : '待查證'}</b></div><div><small>被動程度</small><b>{levels.passivity[e.passivity]}</b></div></div></div>
+        </a>); })}</div>
+    </> : <div class="missing" style="margin-top:var(--s4)">這個分類還沒有完成深度研究。下方先提供每個模式的基礎百科（收入原理、成本、風險與資格提示），不以假數字填補。</div>}
 
-  <h2>候選研究清單</h2>
-  <p class="lead2">台灣可行性與執照欄位是初判，用來排研究順序；「待查證」代表我們還沒找到可信來源，不代表不可行。</p>
-  <div class="pi-tw"><table class="t">
-    <thead><tr><th>模式</th><th>收入本質</th><th>台灣可行性</th><th>執照／登記</th><th>研究狀態</th></tr></thead>
-    <tbody>{cands.map((x) => <tr id={x.id}><td>{x.entry ? <a href={`${BASE}${x.entry}/`}><b>{x.name}</b></a> : <b>{x.name}</b>}<br /><span class="muted">{x.en}</span></td>
-      <td><span class={`tag ${['inv', 'rent', 'op'].includes(x.nature) ? 'gold' : 'fin'}`}>{natureLabel[x.nature]}</span></td>
-      <td>{taxonomy.tw[x.tw]}</td><td>{taxonomy.lic[x.lic]}</td><td><span class={`st st-${x.status}`}>{x.status}</span></td></tr>)}</tbody>
-  </table></div>
+    <h2>全部候選模式（基礎百科）</h2>
+    <p class="lead">共同的成本與風險：{cands[0]?.cost}；主要風險：{cands[0]?.risk}。資格提示：{cands[0]?.qual}</p>
+    <div class="pi-tw"><table class="t">
+      <thead><tr><th>模式</th><th>收入原理</th><th>收入本質</th><th>台灣可行性</th><th>執照／登記</th><th>研究</th></tr></thead>
+      <tbody>{cands.map((x) => <tr id={x.id}><td style="min-width:150px">{x.entry ? <a href={`${BASE}${x.entry}/`}><b>{x.name}</b></a> : <b>{x.name}</b>}<br /><span class="caption">{x.en}</span></td><td style="min-width:240px">{x.how}</td>
+        <td><span class={`pill ${['inv', 'rent', 'op'].includes(x.nature) ? 'gold' : 'fin'}`}>{natureLabel[x.nature]}</span></td><td>{taxonomy.tw[x.tw]}</td><td>{taxonomy.lic[x.lic]}</td><td><span class={`st st-${x.status}`}>{x.level}・{x.status}</span></td></tr>)}</tbody>
+    </table></div>
 
-  <nav class="two" style="margin-top:28px" aria-label="分類切換">
-    <a class="ecard" href={`${BASE}category/${prev.id}/`}><img src={ART(prev.id)} alt="" loading="lazy" /><div class="b"><span class="muted">上一類</span><h3>{prev.name}</h3></div></a>
-    <a class="ecard" href={`${BASE}category/${next.id}/`}><img src={ART(next.id)} alt="" loading="lazy" /><div class="b"><span class="muted">下一類</span><h3>{next.name}</h3></div></a>
-  </nav>
-</PiShell>
+    <nav class="two" style="margin-top:var(--s5)" aria-label="分類切換">
+      <a class="icard" href={`${BASE}category/${prev.id}/`} style="flex-direction:row"><div class="im" style="flex:0 0 38%;aspect-ratio:auto"><PiImg im={catImg(prev.id)} sizes="200px" /></div><div class="bd"><span class="caption">上一類</span><h3>{prev.name}</h3></div></a>
+      <a class="icard" href={`${BASE}category/${next.id}/`} style="flex-direction:row"><div class="im" style="flex:0 0 38%;aspect-ratio:auto"><PiImg im={catImg(next.id)} sizes="200px" /></div><div class="bd"><span class="caption">下一類</span><h3>{next.name}</h3></div></a>
+    </nav>
+  </div>
+</PiLayout>

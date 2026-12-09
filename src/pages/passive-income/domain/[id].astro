@@ -1,0 +1,64 @@
+---
+import PiLayout from '../../../layouts/PiLayout.astro';
+import PiImg from '../../../components/PiImg.astro';
+import { entries, metricsById, candidates, catById, BASE, domains, specialEntry, natureLabel, entryImg, catImg, domainImg, activation, levels } from '../../../lib/pi';
+import { fmtPct, fmtMoney } from '../../../lib/pi-calc.mjs';
+import { hbars, NATURE_COLOR } from '../../../lib/pi-charts.mjs';
+export function getStaticPaths() { return [...domains, specialEntry].map((d) => ({ params: { id: d.id } })); }
+const d = [...domains, specialEntry].find((x) => x.id === Astro.params.id)!;
+const isSpecial = d.id === 'special';
+const ents = entries.filter((e) => d.cats.includes(e.cat20) || (isSpecial && ['sale', 'inst', 'fin'].includes(e.nature)));
+const cands = candidates.filter((c) => d.cats.includes(c.cat20));
+const scored = ents.filter((e) => metricsById[e.id].yieldEcon != null && metricsById[e.id].anchored).sort((a, b) => metricsById[b.id].yieldEcon - metricsById[a.id].yieldEcon);
+const chart = scored.length ? hbars(scored.map((e) => ({ label: e.name, value: metricsById[e.id].yieldEcon, color: NATURE_COLOR[e.nature] })), { label: `${d.name}：經濟淨收益率`, refs: [{ value: 0.017, label: '定存 1.70%' }] }) : null;
+const im = domainImg(d.id);
+const jsonld = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: `${d.name}｜被動收入領域`, description: d.desc, inLanguage: 'zh-Hant-TW' };
+---
+<PiLayout title={`${d.name}：被動收入模式與研究`} description={`${d.name}（${d.en}）：${d.desc} 共 ${cands.length} 項候選、${ents.length} 份研究。`} active="library" crumbs={[['收入大全', BASE + 'library/'], [d.name]]} jsonld={jsonld} ogImage={im.src} preload={{ href: im.src, srcset: im.srcset, sizes: '(max-width: 1100px) 100vw, 50vw' }}>
+  <section class="hero" style="border-bottom:0;background:transparent">
+    <div class="wrap" style="padding-top:var(--s4);padding-bottom:var(--s5)">
+      <div>
+        <span class="eyebrow">{d.en}</span>
+        <h1 style="font-size:clamp(30px,3.6vw,48px)">{d.name}</h1>
+        <p class="sub">{d.desc}</p>
+        <div class="stats" style="grid-template-columns:repeat(3,1fr)">
+          <div><b>{d.cats.length}</b><span>細分類</span></div><div><b>{ents.length}</b><span>研究初稿</span></div><div><b>{cands.length}</b><span>候選模式</span></div>
+        </div>
+      </div>
+      <figure class="ph-img" style="margin:0;aspect-ratio:16/11"><PiImg im={im} eager sizes="(max-width: 1100px) 100vw, 50vw" credit /></figure>
+    </div>
+  </section>
+  <div class="wrap">
+    {!isSpecial && <>
+      <h2>細分類</h2>
+      <div class="rgrid">{d.cats.map((c) => { const cat = catById[c]; return (
+        <a class="icard" href={`${BASE}category/${c}/`}>
+          <div class="im"><PiImg im={catImg(c)} sizes="(max-width: 860px) 100vw, 33vw" /></div>
+          <div class="bd"><span class="eyebrow">{String(cat.n).padStart(2, '0')} · {cat.en}</span><h3>{cat.name}</h3><p>{cat.desc}</p>
+            <div class="ft"><span>研究 <b>{entries.filter((e) => e.cat20 === c).length}</b>・候選 <b>{candidates.filter((x) => x.cat20 === c).length}</b></span><span class="go">查看 →</span></div></div>
+        </a>); })}</div>
+    </>}
+    {isSpecial && <>
+      <div class="callout"><b>這一區大多「不是收入」。</b>勞保年金與勞退是制度給付；以房養老、股票質押是借款；4% 提領是賣出資產。它們能產生現金流，但本站不與收益型模式一起排名。</div>
+      <h2>資產活化與融資</h2>
+      <div class="grid">{activation.map((a) => <a class="card" href={`${BASE}activation/#${a.id}`} style="--tone:#7E5A1F"><span class="pill fin">{natureLabel[a.nature]}</span> <span class={`st st-${a.status}`}>{a.status}</span><h3 style="margin-top:8px">{a.name}</h3><p class="muted">{a.what}</p></a>)}</div>
+    </>}
+
+    {ents.length > 0 && <>
+      <h2>已完成研究</h2>
+      <div class="rgrid">{ents.map((e) => { const m = metricsById[e.id]; return (
+        <a class="icard" href={`${BASE}${e.id}/`}>
+          <div class="im"><PiImg im={entryImg(e)} sizes="(max-width: 860px) 100vw, 33vw" /></div>
+          <div class="bd"><div class="chiprow"><span class={`pill ${['inv', 'rent', 'op'].includes(e.nature) ? 'gold' : 'fin'}`}>{natureLabel[e.nature]}</span><span class={`st st-${e.status}`}>{e.status}</span></div><h3>{e.name}</h3><p>{e.summary}</p>
+            <div class="metrics"><div><small>經濟淨收益率</small><b>{m.yieldEcon != null ? fmtPct(m.yieldEcon) : '待查證'}</b></div><div><small>最低資金</small><b>{e.minCapital?.v != null ? fmtMoney(e.minCapital.v) : '待查證'}</b></div><div><small>本金風險</small><b>{levels.principalRisk[e.principalRisk]}</b></div></div></div>
+        </a>); })}</div>
+    </>}
+    {chart && <figure class="chart"><h4>{d.name}：經濟淨收益率比較</h4><p class="meta">單位：% ／ 全額自有資金、扣本金回收 ／ 資料期間 2025–2026 ／ 只列收益錨定市場數據者</p><Fragment set:html={chart} /><ul class="legend"><li><i style="background:#2370cd"></i>投資收益</li><li><i style="background:#0b9e7c"></i>租賃收入</li><li><i style="background:#e0692e"></i>營運利潤</li><li><i style="background:#6B7785"></i>提領／制度</li></ul><p class="src">來源：各研究頁查證數據；虛線為臺銀一年期定存 1.70%。</p></figure>}
+
+    <h2>候選模式（L1 基礎百科）</h2>
+    <p class="lead">尚未深度研究的模式先提供收入原理、成本與風險；「待查證」代表還沒找到可信來源，不代表不可行。</p>
+    <div class="pi-tw"><table class="t"><thead><tr><th>模式</th><th>收入原理</th><th>本質</th><th>研究</th></tr></thead><tbody>
+      {cands.map((c) => <tr><td style="min-width:150px">{c.entry ? <a href={`${BASE}${c.entry}/`}><b>{c.name}</b></a> : <a href={`${BASE}category/${c.cat20}/#${c.id}`}><b>{c.name}</b></a>}</td><td>{c.how}</td><td><span class={`pill ${['inv', 'rent', 'op'].includes(c.nature) ? 'gold' : 'fin'}`}>{natureLabel[c.nature]}</span></td><td><span class={`st st-${c.status}`}>{c.level}・{c.status}</span></td></tr>)}
+    </tbody></table></div>
+  </div>
+</PiLayout>

@@ -1,0 +1,23 @@
+---
+import PiShell from '../../components/PiShell.astro';
+import PiForm from '../../components/PiForm.astro';
+import PiImg from '../../components/PiImg.astro';
+import { entries, srcById, BASE, entryImg } from '../../lib/pi';
+const cases = entries.flatMap((e) => (e.cases || []).map((c: any) => ({ ...c, e })));
+const gradeCls = (g: string) => (g === 'A' ? 'src-a' : g === 'B' ? 'src-b' : 'src-c');
+---
+<PiShell title="實戰案例：公開可查證的經營實例" description={`收錄 ${cases.length} 則公開可查證的被動收入經營實例（附來源與等級），以及案例投稿表單。本站不虛構案例、不捏造報酬率。`} active="cases" crumbs={[['實戰案例']]}>
+  <header class="pagehead"><span class="eyebrow">Real cases</span><h1>實戰案例</h1><p class="lead">目前收錄 {cases.length} 則公開報導或業者揭露的實例，每則都附來源與等級。本站不虛構案例、不捏造報酬率；尚未有經 Simon 訪談審核的 L3 實戰案例。</p></header>
+  <div class="rgrid">
+    {cases.map((c: any) => (
+      <article class="icard"><div class="im"><PiImg im={entryImg(c.e)} sizes="(max-width: 860px) 100vw, 33vw" /></div>
+        <div class="bd"><span class="pill gold" style="align-self:flex-start">{c.type}</span><h3>{c.title}</h3><p>{c.summary}</p>
+          <p class="caption" style="margin:0">研究：<a href={`${BASE}${c.e.id}/`}>{c.e.name}</a></p>
+          <p class="caption" style="margin:0">來源：<a href={srcById[c.src].url} target="_blank" rel="noopener">{srcById[c.src].title}</a> <span class={gradeCls(srcById[c.src].grade)}>{srcById[c.src].grade}</span></p></div></article>))}
+  </div>
+  <p class="caption">圖片為該研究主題的情境示意，不是案例本人或現場。</p>
+  <h2 id="submit" style="margin-top:var(--s7)">投稿你的經營案例</h2>
+  <p class="lead">你正在經營出租、自助店、設備租賃或數位產品嗎？歡迎分享真實數字。Simon 會先聯繫確認，經你同意、去識別化後才可能刊登。</p>
+  <PiForm id="caseform" tag="案例投稿" title="案例投稿" intro="請盡量提供可查證的數字（投入、每月收入、成本、經營時間）；刊登前一定會再與你確認。" submit="送出案例"
+    fields={[['model', '收入模式', 'text', [], true], ['region', '所在縣市', 'text'], ['capital', '初始投入（大約）', 'text'], ['monthly', '每月營收／淨收入（大約）', 'text'], ['hours', '每月花多少時間', 'text'], ['story', '經營過程、成本與踩過的坑', 'textarea', [], true]]} />
+</PiShell>

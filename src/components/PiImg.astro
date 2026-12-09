@@ -1,0 +1,7 @@
+---
+// 響應式圖片：WebP 多尺寸 srcset、延遲載入、主色占位避免版面空白；授權標示可選
+interface Props { im: ReturnType<typeof import('../lib/pi').img>; sizes?: string; eager?: boolean; credit?: boolean; alt?: string; cls?: string }
+const { im, sizes = '(max-width: 860px) 100vw, 33vw', eager = false, credit = false, alt, cls } = Astro.props;
+---
+<img class={cls} src={im.src} srcset={im.srcset} sizes={im.srcset ? sizes : undefined} width={im.w} height={im.h} alt={alt ?? im.alt} loading={eager ? 'eager' : 'lazy'} decoding="async" fetchpriority={eager ? 'high' : undefined} style={`background:${im.color};object-position:${im.pos}`} />
+{credit && <span class="credit">{im.photo ? <>圖：{im.page ? <a href={im.page} rel="noopener" target="_blank">{im.credit}</a> : im.credit}</> : im.credit}</span>}
