@@ -1210,25 +1210,23 @@
  },
  "r-whole-unit-rental": {
   "key": "r-whole-unit-rental",
-  "sig": "d6f68da3",
+  "sig": "f417ed89",
   "widths": [
-   640,
-   1280,
-   1920
+   640
   ],
-  "w": 1920,
-  "h": 1440,
-  "ratio": 1.3333,
-  "color": "#6b5f55",
-  "alt": "出租公寓室內（情境示意）",
+  "w": 960,
+  "h": 640,
+  "ratio": 1.5,
+  "color": "#ac9a95",
+  "alt": "明亮的住宅餐廳與客廳（情境示意）",
   "pos": "50% 50%",
-  "source": "wikimedia",
-  "title": "Hotel room interior at apartment hotel Ona Cala Pí Club, Mallorca, Spain.jpg",
-  "author": "JIP",
-  "license": "CC BY-SA 3.0",
-  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Hotel_room_interior_at_apartment_hotel_Ona_Cala_P%C3%AD_Club,_Mallorca,_Spain.jpg",
-  "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Hotel_room_interior_at_apartment_hotel_Ona_Cala_P%C3%AD_Club%2C_Mallorca%2C_Spain.jpg/1920px-Hotel_room_interior_at_apartment_hotel_Ona_Cala_P%C3%AD_Club%2C_Mallorca%2C_Spain.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  "source": "stocksnap",
+  "title": "Dining Room",
+  "author": "Kelly Ishmael",
+  "license": "CC0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "page": "https://stocksnap.io/photo/dining-room-DYTXNUKGP2",
+  "original": "https://cdn.stocksnap.io/img-thumbs/960w/DYTXNUKGP2.jpg"
  },
  "r-withdraw-4pct": {
   "key": "r-withdraw-4pct",
