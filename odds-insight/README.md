@@ -10,7 +10,7 @@ npm install
 npm run dev          # 開發伺服器
 npm test             # 32 項數學與功能測試（Vitest）
 npm run build        # 型別檢查＋一般多檔建置 → dist/
-SINGLE=1 npx vite build   # 單一 HTML 檔建置 → dist-single/index.html
+npm run build:single     # 單一 HTML 檔（hash 路由預覽版）→ dist-single/index.html
 python3 -m pytest python -q   # Python 獨立核算測試（只需標準函式庫＋pytest）
 python3 python/oi_math.py > src/data/python-crosscheck.json   # 重新產生交叉核算檔
 ```
@@ -46,3 +46,15 @@ Demo 使用 hash 路由（`/games/baccarat` ⇄ `#games--baccarat`），可在�
 
 AI API、電子郵件寄送、金流、伺服器端帳號與權限、資料庫（PostgreSQL）。
 所有相關介面都明確標示為 Demo，未偽裝成已串接。
+
+## 發布到 simonhc.com/odds/（V3.0：真實路徑＋預渲染）
+
+```bash
+cd odds-insight && npm install && npm test && python3 -m pytest python -q
+npm run build                      # dist/：126 個預渲染頁面、sitemap.xml、og.png
+rm -rf ../public/odds && mkdir -p ../public/odds && cp -r dist/. ../public/odds/
+git add -A && git commit -m "odds: 更新勝算研究室" && git push   # deploy.yml 自動發布
+```
+
+回滾：`git revert <commit>` 後 push，deploy.yml 會在數分鐘內重新發布上一版。
+V3.0 驗收報告見 `docs/REPORT-V3.md`。

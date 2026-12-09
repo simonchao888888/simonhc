@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, navigate } from '../lib/router';
 import { useStore, setState, hydrateStore } from '../lib/store';
 import { LogoFull, LogoMark } from './art';
@@ -79,6 +79,10 @@ export function Layout({ children, path }: { children: ReactNode; path: string }
   const [open, setOpen] = useState(false);
   const [menu, setMenu] = useState<string | null>(null);
   const [login, setLogin] = useState(false);
+  // 首次載入（預渲染內容）不做淡入動畫，只在站內換頁時使用
+  const [animate, setAnimate] = useState(false);
+  const first = useRef(path);
+  useEffect(() => { if (path !== first.current) setAnimate(true); }, [path]);
   const user = useStore((s) => s.user);
   const theme = useStore((s) => s.theme);
   const ready = useStore((s) => s.ready);
@@ -145,7 +149,7 @@ export function Layout({ children, path }: { children: ReactNode; path: string }
           </div>
         )}
       </header>
-      <main id="main" className="fade-in" key={path}>{children}</main>
+      <main id="main" className={animate ? 'fade-in' : undefined} key={path}>{children}</main>
       <Footer />
       <AgeGate />
       {login && <LoginModal onClose={() => setLogin(false)} />}
