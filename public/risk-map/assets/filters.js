@@ -32,6 +32,7 @@
     if (s.y1 && (!r.year || r.year > +s.y1)) return false;
     if (s.src === 'official' && !r.src.includes('official')) return false;
     if (s.src === 'news' && !r.src.includes('news')) return false;
+    if (s.src === 'registry' && r.src !== 'registry') return false;
     if (s.src === 'both' && r.src !== 'official+news') return false;
     if (s.lvl && !s.lvl.includes(r.level)) return false;
     if (s.rel && r.rel !== s.rel) return false;

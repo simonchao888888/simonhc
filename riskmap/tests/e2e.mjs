@@ -24,12 +24,16 @@ ok('資料：index 筆數 = aggregates.totals.events', rows.length === agg.total
 ok('資料：22 縣市、368 鄉鎮市區', areas.counties.length === 22 && areas.towns.length === 368, `${areas.counties.length}/${areas.towns.length}`);
 ok('資料：沒有 D 級或未審核事件', rows.every(r => ['A', 'B', 'C'].includes(r[C.level])));
 ok('資料：C 級只到縣市（無路段、無鄉鎮）', rows.filter(r => r[C.level] === 'C').every(r => r[C.location_precision] === 'city' && !r[C.district_code]));
-const bad = rows.filter(r => /\d+\s*號|\d+\s*樓|\d+\s*[巷弄]/.test(r[C.label] + r[C.summary]));
-ok('隱私：公開文字無門牌／樓層／巷弄號', bad.length === 0, bad.slice(0, 3).map(r => r[C.id]).join(','));
+const isReg = r => r[C.source_type] === 'registry';
+const bad = rows.filter(r => !isReg(r) && /\d+\s*號|\d+\s*樓|\d+\s*[巷弄]/.test(r[C.label] + r[C.summary]));
+ok('隱私：實價登錄以外的公開文字無門牌／樓層／巷弄號', bad.length === 0, bad.slice(0, 3).map(r => r[C.id]).join(','));
+const regRows = rows.filter(isReg);
+ok('實價登錄：只有 registry 來源使用門牌精度，且不列入事件年份', regRows.length > 0 && rows.every(r => (r[C.location_precision] === 'address') === isReg(r)) && regRows.every(r => r[C.year] === null && r[C.date_precision] === 'transaction_date' && r[C.type] === 'disclosed'), `${regRows.length} 筆`);
 const shards = fs.readdirSync(new URL('events/', DATA)).filter(f => f.endsWith('.json'));
-let shardN = 0, forb = 0; for (const f of shards) { const j = JSON.parse(fs.readFileSync(new URL('events/' + f, DATA))); const L = Array.isArray(j) ? j : (j.events || Object.values(j)); shardN += L.length; const s = JSON.stringify(j); if (/"(victim|name_of|address|floor|unit|lat|lng|latitude|longitude|phone)"/.test(s)) forb++; }
+let shardN = 0, forb = 0; for (const f of shards) { const j = JSON.parse(fs.readFileSync(new URL('events/' + f, DATA))); const L = Array.isArray(j) ? j : (j.events || Object.values(j)); shardN += L.length; const s = JSON.stringify(L.map(e => ({ ...e, registry: undefined }))); if (/"(victim|name_of|address|floor|unit|lat|lng|latitude|longitude|phone)":/.test(s)) forb++;
+  if (L.some(e => (e.registry || []).some(x => /燒炭|上吊|自縊|跳樓|仰藥|喝農藥/.test(x.note)) || (e.registry && e.source_type !== 'registry'))) forb++; }
 ok('資料：縣市分檔筆數合計 = 總數', shardN === rows.length, `${shardN}`);
-ok('隱私：分檔沒有禁止欄位（姓名、門牌、樓層、座標、電話）', forb === 0, `${forb} 檔`);
+ok('隱私：分檔沒有禁止欄位（姓名、座標、電話；門牌樓層只在實價登錄紀錄內），自殺方式用語已遮蔽', forb === 0, `${forb} 檔`);
 
 // 2. 事件資料庫篩選（每一項與資料計算比對）
 {
@@ -94,12 +98,13 @@ ok('隱私：分檔沒有禁止欄位（姓名、門牌、樓層、座標、電�
     if (!fs.existsSync(f)) { miss++; continue; }
     const h = fs.readFileSync(f, 'utf8'); const main = h.slice(h.indexOf('<main'), h.indexOf('</main>'));
     if ((main.match(/class="esrc"[\s\S]*?<\/ul>/) || [''])[0].split('<li>').length - 1 !== r[C.n_sources]) nosrc++;
-    if (/\d+\s*號|\d+\s*樓(?!梯)|\d+\s*[巷弄]/.test(main.replace(/<a [^>]*>[\s\S]*?<\/a>/g, ''))) badpriv++;
+    if (!isReg(r) && /\d+\s*號|\d+\s*樓(?!梯)|\d+\s*[巷弄]/.test(main.replace(/<a [^>]*>[\s\S]*?<\/a>/g, ''))) badpriv++;
+    if (isReg(r) && (!/實價登錄紀錄/.test(main) || !/1925/.test(main) || !/name="robots" content="noindex/.test(h))) badpriv++;
     if (!/name="robots" content="noindex/.test(h)) { idxN++; if (r[C.level] === 'C') badpriv++; }
   }
   ok('每筆事件都有預先產生的證據卡頁面', miss === 0, `缺 ${miss}`);
   ok('證據卡的來源數與資料一致（不靠 JavaScript）', nosrc === 0, `不符 ${nosrc}`);
-  ok('證據卡無門牌／樓層；單一來源事件一律 noindex', badpriv === 0, `可索引 ${idxN} 頁`);
+  ok('證據卡：非實價登錄無門牌／樓層；實價登錄卡有登錄表與求助資訊且 noindex；單一來源一律 noindex', badpriv === 0, `可索引 ${idxN} 頁`);
   const ep = await page('event/nfa-D22F15W1/', 360, 740);
   ok('證據卡頁：7 個證據維度、無水平捲動、無 JS 錯誤', await ep.locator('.etbl tbody tr').count() === 7 && await ep.evaluate(() => document.documentElement.scrollWidth) <= 360 && ep.errs.length === 0);
   await ep.close();
@@ -151,7 +156,7 @@ ok('縣市頁：22 頁 KPI 皆與資料一致', !results.some(r => r.name.starts
     const eq = (n, a, b) => { if (JSON.stringify(a) !== JSON.stringify(b)) out.push(n); };
     ['by_type', 'by_source', 'by_precision', 'by_relevance', 'by_view', 'by_verification', 'by_cause'].forEach(k => eq(k, srt(A[k]), srt(D[k])));
     eq('year', A.by_year, D.by_year);
-    ['events', 'verified', 'A', 'B', 'C', 'official', 'news', 'districts_with_events', 'located_road'].forEach(k => eq('T.' + k, A.totals[k], D.totals[k]));
+    ['events', 'verified', 'A', 'B', 'C', 'official', 'news', 'registry', 'districts_with_events', 'located_road'].forEach(k => eq('T.' + k, A.totals[k], D.totals[k]));
     const c = n => srt(Object.fromEntries(n.map(x => [x.name, [x.total, x.A, x.B, x.C]]))); eq('city', c(A.by_city), c(D.by_city));
     const t = n => srt(Object.fromEntries(n.map(x => [x.code, [x.total, x.A, x.B, x.news, x.road]]))); eq('town', t(A.by_town), t(D.by_town));
     Object.keys(A.by_evidence).forEach(k => eq('ev.' + k, srt(A.by_evidence[k]), srt(D.by_evidence[k])));
@@ -176,6 +181,17 @@ ok('縣市頁：22 頁 KPI 皆與資料一致', !results.some(r => r.name.starts
   const tp = rows.filter(r => r[C.city] === '台北市' && r[C.view] === 'unknown_use').length;
   ok('統計：篩選網址可還原', num(await pg2.locator('[data-chart="kpi"] .kpi b').first().textContent()) === tp && await pg2.inputValue('#sf-city') === '台北市', `${tp}`); await pg2.close();
 }
+// 5a. 實價登錄備註
+{
+  const pg = await page('events/?src=registry');
+  ok('事件庫：資料來源＝實價登錄備註', await evCount(pg) === regRows.length && (await pg.locator('#evStatus').textContent()).includes('實價登錄備註'), `${regRows.length}`); await pg.close();
+  const multi = JSON.parse(fs.readFileSync(new URL('events/taipei.json', DATA))).find(e => (e.registry || []).length > 1);
+  const ep = await page('event/' + multi.event_id + '/');
+  ok('證據卡：實價登錄紀錄表列數 = 交易筆數、來源數相同', await ep.locator('h2:has-text("實價登錄紀錄") ~ .tbl-wrap >> nth=0 >> tbody tr').count() === multi.registry.length && await ep.locator('.esrc li').count() === multi.registry.length, `${multi.registry.length}`);
+  ok('證據卡：交易日期標示、未列事件日期', (await ep.locator('.efacts dt').first().textContent()) === '交易日期' && /事件發生日期沒有記載/.test(await ep.locator('.efacts dd').first().textContent())); await ep.close();
+  const cp = await page('event/nfa-D24E26W1/');
+  ok('證據卡：新聞有寫社區名稱時顯示並附依據', /晴空匯/.test(await cp.locator('.efacts').textContent()) && /依據：中央社/.test(await cp.locator('.efacts').textContent())); await cp.close();
+}
 // 5b. 首頁、縣市頁與新頁面
 {
   const pg = await page('');
@@ -183,7 +199,7 @@ ok('縣市頁：22 頁 KPI 皆與資料一致', !results.some(r => r.name.starts
   ok('首頁：事實列數字與資料一致', num(fb[0]) === rows.length && num(fb[1]) === agg.totals.view_residential && fb[2].replace(/\s/g, '') === `${agg.totals.districts_with_events}/${agg.totals.districts}`, fb.join(' | '));
   ok('首頁：22 縣市卡片', await pg.locator('.ccard').count() === 22);
   const hv = await pg.locator('.hviews a b').allTextContents();
-  ok('首頁：分類入口數字與資料一致', num(hv[0]) === agg.totals.view_residential && num(hv[1]) === agg.totals.view_unknown_use && num(hv[2]) === agg.totals.view_non_residential && num(hv[3]) === 0, hv.join('|'));
+  ok('首頁：分類入口數字與資料一致', num(hv[0]) === agg.totals.view_residential && num(hv[1]) === agg.totals.view_unknown_use && num(hv[2]) === agg.totals.view_non_residential && num(hv[3]) === agg.totals.registry && num(hv[4]) === 0, hv.join('|'));
   ok('首頁：無 JS 錯誤', pg.errs.length === 0, pg.errs.join(' | ')); await pg.close();
   const cp = await page('city/hsinchu-city/');
   const k2 = num(await cp.locator('.kpi b').nth(1).textContent()), v3 = (await cp.locator('.vgrid.v3 .vcell b').allTextContents()).map(num);

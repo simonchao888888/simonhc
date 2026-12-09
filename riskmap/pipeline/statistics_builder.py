@@ -10,9 +10,9 @@ def build(events, counties, towns, today):
     C = collections.Counter
     by_city = {}
     for c in counties.values():
-        by_city[c['name']] = dict(code=c['code'], slug=c['slug'], name=c['name'], total=0, A=0, B=0, C=0, official=0, news=0, judicial=0,
+        by_city[c['name']] = dict(code=c['code'], slug=c['slug'], name=c['name'], total=0, A=0, B=0, C=0, official=0, news=0, registry=0, judicial=0,
             deaths=0, road=0, district=0, city_only=0, years=C(), types=C(), relevance=C(), earliest=None, latest=None)
-    by_town = {t['code']: dict(code=t['code'], name=t['name'], city=t['city'], total=0, A=0, B=0, C=0, official=0, news=0, road=0, earliest=None, latest=None) for t in towns.values()}
+    by_town = {t['code']: dict(code=t['code'], name=t['name'], city=t['city'], total=0, A=0, B=0, C=0, official=0, news=0, registry=0, road=0, earliest=None, latest=None) for t in towns.values()}
     years, types, ver, prec, rel, cause, src, ym, created = C(), C(), C(), C(), C(), C(), C(), collections.defaultdict(C), C()
     for e in events:
         b = by_city[e['city_name']]
@@ -20,7 +20,8 @@ def build(events, counties, towns, today):
         if 'official' in e['source_type']: b['official'] += 1
         if 'news' in e['source_type']: b['news'] += 1
         b['deaths'] += e['deaths'] or 0
-        b[{'road':'road','landmark':'road','district':'district','city':'city_only'}[e['location_precision']]] += 1
+        b[{'address':'road','road':'road','landmark':'road','district':'district','city':'city_only'}[e['location_precision']]] += 1
+        if e['source_type'] == 'registry': b['registry'] += 1
         if e['year']:
             b['years'][e['year']] += 1
             b['earliest'] = min(filter(None, [b['earliest'], e['year']])); b['latest'] = max(filter(None, [b['latest'], e['year']]))
@@ -29,7 +30,8 @@ def build(events, counties, towns, today):
             t = by_town[e['district_code']]; t['total'] += 1; t[e['verification_level']] += 1
             if 'official' in e['source_type']: t['official'] += 1
             if 'news' in e['source_type']: t['news'] += 1
-            if e['location_precision'] in ('road','landmark'): t['road'] += 1
+            if e['location_precision'] in ('address','road','landmark'): t['road'] += 1
+            if e['source_type'] == 'registry': t['registry'] += 1
             if e['year']:
                 t['earliest'] = min(filter(None, [t['earliest'], e['year']])); t['latest'] = max(filter(None, [t['latest'], e['year']]))
         years[e['year']] += 1; types[e['event_type']] += 1; ver[e['verification_level']] += 1; prec[e['location_precision']] += 1
@@ -40,11 +42,11 @@ def build(events, counties, towns, today):
         b['years'] = dict(sorted(b['years'].items())); b['types'] = dict(b['types']); b['relevance'] = dict(b['relevance'])
     month = today[:7]
     totals = dict(events=len(events), verified=ver['A'] + ver['B'], A=ver['A'], B=ver['B'], C=ver['C'],
-        official=sum(1 for e in events if 'official' in e['source_type']), news=sum(1 for e in events if 'news' in e['source_type']), judicial=0,
+        official=sum(1 for e in events if 'official' in e['source_type']), news=sum(1 for e in events if 'news' in e['source_type']), registry=src['registry'], judicial=0,
         deaths_official=sum(e['deaths'] or 0 for e in events if 'official' in e['source_type']),
         counties_with_events=sum(1 for b in by_city.values() if b['total']), counties=len(by_city),
         districts_with_events=sum(1 for t in by_town.values() if t['total']), districts=len(by_town),
-        located_road=prec['road'] + prec['landmark'], new_this_month=created.get(month, 0), month=month,
+        located_road=prec['road'] + prec['landmark'] + prec['address'], located_address=prec['address'], new_this_month=created.get(month, 0), month=month,
         merged=sum(1 for e in events if e.get('merged_from')),
         view_residential=sum(1 for e in events if e.get('view') == 'residential'), view_unknown_use=sum(1 for e in events if e.get('view') == 'unknown_use'),
         view_non_residential=sum(1 for e in events if e.get('view') == 'non_residential'), judicial_cases=0)
@@ -65,6 +67,6 @@ def coverage(stats, today):
         rows.append(dict(district_code=t['code'], city=t['city'], district=t['name'], events=t['total'], verified=t['A'] + t['B'],
             official=t['official'], news=t['news'], judicial=0, earliest_year=t['earliest'], latest_year=t['latest'],
             road_located_share=round(t['road'] / t['total'], 2) if t['total'] else None, unverified=t['C']))
-    return dict(generated=today, last_collected='2026-12-04', common_gaps=COMMON_GAPS,
-                source_status=dict(nfa_fire_opendata='已匯入 2013–2024', nfa_notices='已匯入 2018-01～2026-12-03', news='部分縣市', judicial='未啟用'),
+    return dict(generated=today, last_collected='2026-12-09', common_gaps=COMMON_GAPS,
+                source_status=dict(lvr_registry='已匯入 101S3–115S3 備註揭露', nfa_fire_opendata='已匯入 2013–2024', nfa_notices='已匯入 2018-01～2026-12-03', news='部分縣市', judicial='未啟用'),
                 rows=rows)

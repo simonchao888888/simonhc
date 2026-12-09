@@ -14,9 +14,11 @@
     "districts_with_events": 296,
     "data_as_of": "2026-12-04",
     "version": "dc0e21b0c9bf",
-    "view_residential": 66,
-    "view_unknown_use": 1046,
-    "view_non_residential": 44
+    "view_residential": 345,
+    "view_unknown_use": 1064,
+    "view_non_residential": 53,
+    "published_events": 1462,
+    "registry_events": 306
   },
   "phases": [
     {
@@ -89,17 +91,10 @@
     }
   ],
   "tests": {
-    "unit": "25/25",
+    "unit": "28/28",
     "ops_e2e": "23/23",
-    "e2e": "73/73",
-    "lighthouse_mobile": {
-      "home": 97,
-      "statistics": 91,
-      "city": 100,
-      "research": 100,
-      "accessibility": 100,
-      "seo": 100
-    }
+    "e2e": "78/78",
+    "audit": "1462: ok 1385 / warn 77 / fail 0"
   },
   "rollback": "git revert -m 1 <合併提交> 或 git checkout risk-map-v1 -- public/risk-map（見 DEPLOYMENT.md）",
   "v3": {
@@ -108,6 +103,7 @@
     "self_score": 61.5,
     "deferred": "Mac mini 多時段排程（業主指示延後）",
     "blocked": "BLOCKERS 14–19",
-    "live": "2026-12-09，正式網域 64 個網址檢查全部 200"
+    "live": "2026-12-09，正式網域 64 個網址檢查全部 200",
+    "v3_1": "done（實價登錄備註揭露 306 筆；地址與自殺政策變更，業主決定）"
   }
 }

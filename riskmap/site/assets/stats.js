@@ -3,8 +3,8 @@
   const RM = window.RM;
   const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
   const ORDER = ['台北市', '新北市', '桃園市', '台中市', '台南市', '高雄市', '基隆市', '新竹市', '新竹縣', '苗栗縣', '彰化縣', '南投縣', '雲林縣', '嘉義市', '嘉義縣', '屏東縣', '宜蘭縣', '花蓮縣', '台東縣', '澎湖縣', '金門縣', '連江縣'];
-  const PREC = { road: '路段', landmark: '地標', district: '鄉鎮市區', city: '縣市' };
-  const TYPE = { fire: '致死火災', co: '一氧化碳中毒', gas: '瓦斯氣爆', homicide: '刑事命案', other: '其他非自然死亡' };
+  const PREC = { address: '門牌或地號', road: '路段', landmark: '地標', district: '鄉鎮市區', city: '縣市' };
+  const TYPE = { fire: '致死火災', co: '一氧化碳中毒', gas: '瓦斯氣爆', homicide: '刑事命案', other: '其他非自然死亡', disclosed: '交易揭露的非自然死亡' };
   const VIEW = { residential: '已確認住宅相關', unknown_use: '建物用途不明', non_residential: '非住宅／公共空間／戶外' };
   const DIMS = [['fact', '事件事實'], ['independence', '來源獨立性'], ['date', '日期精度'], ['location', '地理定位'], ['residential', '住宅關聯性'], ['cause', '原因調查'], ['judicial', '司法認定']];
   const VALS = [['c', 'confirmed', '已確認'], ['p', 'partial', '部分確認'], ['u', 'unknown', '未知'], ['n', 'na', '不適用']];
@@ -26,7 +26,7 @@
       DIMS.forEach(([k]) => ev[k] = {});
       rows.forEach(r => {
         const b = city[r.city]; b.total++; b[r.level]++;
-        if (r.code && town[r.code]) { const t = town[r.code]; t.total++; t[r.level]++; if (r.src.includes('news')) t.news++; if (r.lprec === 'road' || r.lprec === 'landmark') t.road++; }
+        if (r.code && town[r.code]) { const t = town[r.code]; t.total++; t[r.level]++; if (r.src.includes('news')) t.news++; if (r.lprec === 'road' || r.lprec === 'landmark' || r.lprec === 'address') t.road++; }
         if (r.year) { inc(years, r.year); (yc[r.year] || (yc[r.year] = {}))[r.city] = ((yc[r.year] || {})[r.city] || 0) + 1; }
         inc(D.by_type, r.type); inc(D.by_source, r.src); inc(D.by_precision, r.lprec); inc(D.by_relevance, r.rel); inc(D.by_view, r.view); inc(D.by_verification, r.level);
         if (r.cause && r.src.includes('official') && r.type === 'fire' && !r.id.startsWith('nfan')) inc(cause, r.cause);
@@ -37,7 +37,7 @@
         by_year: Object.keys(years).map(Number).sort((a, b) => a - b).map(y => ({ year: y, count: years[y], scope: scope(y) })), year_city: yc,
         by_cause: Object.fromEntries(Object.entries(cause).sort((a, b) => b[1] - a[1])),
         totals: { events: rows.length, verified: (V.A || 0) + (V.B || 0), A: V.A || 0, B: V.B || 0, C: V.C || 0, official: rows.filter(r => r.src.includes('official')).length, news: rows.filter(r => r.src.includes('news')).length,
-          judicial: 0, districts_with_events: Object.values(town).filter(t => t.total).length, located_road: (D.by_precision.road || 0) + (D.by_precision.landmark || 0) } };
+          judicial: 0, districts_with_events: Object.values(town).filter(t => t.total).length, located_road: (D.by_precision.road || 0) + (D.by_precision.landmark || 0) + (D.by_precision.address || 0), registry: D.by_source.registry || 0 } };
     };
     RM.statsDerive = () => derive(ROWS);   // 供測試比對
     const sel = { city: '', view: '', type: '' };
@@ -58,7 +58,7 @@
       series: [{ type: 'bar', barMaxWidth: 60, data: d.map(x => x[1]), itemStyle: { color: css(color), borderRadius: [4, 4, 0, 0] }, label: { show: true, position: 'top', color: css('--mute') } }] });
     const DEF = {
       kpi() {
-        csv.kpi = [['指標', '數值'], ['已收錄事件', T.events], ['已確認住宅相關', A.by_view.residential || 0], ['已查證（A+B）', T.verified], ['A 官方紀錄', T.A], ['B 多方查證', T.B], ['C 單一來源', T.C], ['可定位到路段', T.located_road], ['有紀錄的鄉鎮市區', T.districts_with_events], ['官方來源件數', T.official], ['新聞來源件數', T.news], ['司法資料', 0]];
+        csv.kpi = [['指標', '數值'], ['已收錄事件', T.events], ['已確認住宅相關', A.by_view.residential || 0], ['已查證（A+B）', T.verified], ['A 官方紀錄', T.A], ['B 多方查證', T.B], ['C 單一來源', T.C], ['可定位到路段或門牌', T.located_road], ['有紀錄的鄉鎮市區', T.districts_with_events], ['消防署官方來源件數', T.official], ['實價登錄備註件數', T.registry], ['新聞來源件數', T.news], ['司法資料', 0]];
         html('kpi', '<div class="grid g4">' + csv.kpi.slice(1, 9).map(([k, v]) => `<div class="card kpi" style="box-shadow:none"><b class="num">${RM.fmt(v)}</b><span>${k}</span></div>`).join('') + '</div>');
       },
       county() {
@@ -86,7 +86,7 @@
             markArea: part.length ? { silent: true, itemStyle: { color: 'rgba(217,119,6,.08)' }, label: { color: css('--warn'), fontSize: 11 }, data: [[{ name: '不完整年度', xAxis: String(part[0].year) }, { xAxis: String(part[part.length - 1].year) }]] } : undefined }] };
       },
       month() {
-        const cnt = {}; FR.forEach(r => { const d = r.date; if (d && r.dprec !== 'year' && d.length >= 7) inc(cnt, d.slice(0, 7)); });
+        const cnt = {}; FR.forEach(r => { const d = r.date; if (d && r.dprec !== 'year' && r.dprec !== 'transaction_date' && d.length >= 7) inc(cnt, d.slice(0, 7)); });
         const end = (Object.keys(A0.by_created_month).sort().pop() || '2026-12').slice(0, 7); let [y, m] = end.split('-').map(Number); const M = [];
         for (let i = 0; i < 60; i++) { M.unshift(`${y}-${String(m).padStart(2, '0')}`); if (--m === 0) { m = 12; y--; } }
         csv.month = [['事件發生月份', '件數']].concat(M.map(k => [k, cnt[k] || 0]));
@@ -95,10 +95,11 @@
           graphic: [{ type: 'text', left: 8, top: 4, style: { text: '近 60 個月的事件發生月份。淺色＝2025 年起，只有重大事件公告，不完整。', fill: css('--mute'), fontSize: 12, width: Math.max(200, (document.querySelector('.chart[data-chart="month"]').clientWidth || 300) - 24), overflow: 'break', lineHeight: 18 } }] };
       },
       dates() {
-        const ys = FR.map(r => r.year).filter(Boolean), full = FR.filter(r => r.dprec === 'day').length, part = FR.length - full;
+        const ys = FR.map(r => r.year).filter(Boolean), full = FR.filter(r => r.dprec === 'day').length, TX = FR.filter(r => r.dprec === 'transaction_date'), part = FR.length - full - TX.length, txd = TX.map(r => r.date).filter(Boolean).sort();
         const rng = o => { const k = Object.keys(o).filter(Boolean).sort(); return k.length ? (k[0] === k[k.length - 1] ? k[0] : k[0] + ' ～ ' + k[k.length - 1]) : '—'; };
         const sum = o => Object.values(o).reduce((a, b) => a + b, 0);
-        const R = [['事件發生日期', '事故實際發生的日期。趨勢圖與地圖時間軸都用這個日期。', ys.length ? Math.min(...ys) + ' ～ ' + Math.max(...ys) : '—', `${RM.fmt(FR.length)} 筆事件（${RM.fmt(full)} 筆精確到日，${RM.fmt(part)} 筆只到年或月）`, true],
+        const R = [['事件發生日期', '事故實際發生的日期。趨勢圖與地圖時間軸都用這個日期。', ys.length ? Math.min(...ys) + ' ～ ' + Math.max(...ys) : '—', `${RM.fmt(FR.length - TX.length)} 筆事件（${RM.fmt(full)} 筆精確到日，${RM.fmt(part)} 筆只到年或月）`, true],
+          ['交易日期（實價登錄）', '實價登錄備註只有交易日期，事件發生日期沒有記載；這些紀錄不列入年份與月份趨勢圖。', txd.length ? txd[0].slice(0, 7) + ' ～ ' + txd[txd.length - 1].slice(0, 7) : '—', `${RM.fmt(TX.length)} 筆`, true],
           ['新聞發布日期', '新聞來源刊出的日期，可能晚於事件發生日，不用來畫事件趨勢。', rng(A0.by_news_pub_year), `${RM.fmt(sum(A0.by_news_pub_year))} 則有發布日期的新聞來源`, false],
           ['本站收錄日期', '資料進入本站資料庫的日期。集中在同一個月代表「一次匯入」，不代表事件變多。', rng(A0.by_created_month), Object.entries(A0.by_created_month).map(([k, v]) => `${k} 收錄 ${RM.fmt(v)} 筆`).join('、'), false],
           ['最後查證日期', '本站最近一次核對來源的日期。', rng(A0.by_verified_month), Object.entries(A0.by_verified_month).map(([k, v]) => `${k} 查證 ${RM.fmt(v)} 筆`).join('、'), false]];
@@ -130,7 +131,7 @@
         html('judicial', `<p style="margin:0 0 10px"><b>尚未收錄任何裁判資料。</b>研究架構與欄位已公開，取得司法院資料開放平台帳號並完成人工審閱後才會收錄；不以 AI 推測判決結果。</p><div style="display:flex;flex-wrap:wrap;gap:8px">${topics.map(t => `<span class="tag">${RM.esc(t)}　0</span>`).join('')}</div><p style="margin:12px 0 0"><a href="../legal/">看司法實證研究架構</a></p>`);
       },
       source() {
-        const d = [{ name: '司法資料', value: 0 }, { name: '新聞查證', value: A.by_source.news || 0 }, { name: '官方＋新聞（合併）', value: A.by_source['official+news'] || 0 }, { name: '官方紀錄', value: A.by_source.official || 0 }];
+        const d = [{ name: '司法資料', value: 0 }, { name: '新聞查證', value: A.by_source.news || 0 }, { name: '實價登錄備註', value: A.by_source.registry || 0 }, { name: '官方＋新聞（合併）', value: A.by_source['official+news'] || 0 }, { name: '消防署官方紀錄', value: A.by_source.official || 0 }];
         csv.source = [['來源組合', '件數']].concat(d.slice().reverse().map(x => [x.name, x.value]));
         return T.events ? hbars(d) : none('source');
       },

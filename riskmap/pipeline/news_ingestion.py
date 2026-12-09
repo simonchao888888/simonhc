@@ -42,6 +42,7 @@ def to_events(items, towns, default_city='新竹市', collected='2026-12-04'):
             verification_level=lvl, source_type='news', source_label='新聞查證',
             public_summary=e['summary'], caveat=' '.join(cav), legal_status='not_determined', publication_status='published',
             sources=[dict(publisher=s_[0], title=s_[1], url=s_[2], date=(s_[3] if s_[3] not in ('—','') else None), kind=('official_notice' if re.search(r'消防署|消防局|地檢署|檢察署|政府|警察局', s_[0]) else 'news')) for s_ in e['src']],
+            community=(e.get('community') if lvl == 'B' else None),   # 社區名稱：只收來源報導有寫的；單一來源（C 級）不顯示
             related_ids=[], tags=['arson'] if '縱火' in e.get('kind','') else [],
             created_at=collected, updated_at=collected, last_verified_at=collected))
     return out

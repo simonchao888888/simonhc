@@ -41,10 +41,10 @@ CREATE TABLE administrative_areas (code TEXT PRIMARY KEY, level TEXT NOT NULL CH
 CREATE TABLE source_registry (id TEXT PRIMARY KEY, name TEXT NOT NULL, url TEXT, access TEXT, period TEXT, frequency TEXT, license TEXT,
   robots TEXT, limits TEXT, auth TEXT, redistribution INTEGER, sensitive INTEGER, status TEXT, last_success TEXT, last_error TEXT);
 CREATE TABLE events (
-  event_id TEXT PRIMARY KEY, event_type TEXT NOT NULL CHECK (event_type IN ('fire','co','gas','homicide','other')),
-  event_date TEXT, date_precision TEXT NOT NULL CHECK (date_precision IN ('day','month','year','notice_date','unknown')), year INTEGER,
+  event_id TEXT PRIMARY KEY, event_type TEXT NOT NULL CHECK (event_type IN ('fire','co','gas','homicide','other','disclosed')),
+  event_date TEXT, date_precision TEXT NOT NULL CHECK (date_precision IN ('day','month','year','notice_date','transaction_date','unknown')), year INTEGER,
   city_code TEXT NOT NULL REFERENCES administrative_areas(code), district_code TEXT REFERENCES administrative_areas(code),
-  public_location_label TEXT NOT NULL, location_precision TEXT NOT NULL CHECK (location_precision IN ('road','landmark','district','city')),
+  public_location_label TEXT NOT NULL, location_precision TEXT NOT NULL CHECK (location_precision IN ('address','road','landmark','district','city')),
   building_use TEXT NOT NULL DEFAULT 'unknown', space_type TEXT NOT NULL DEFAULT 'unknown',
   residential_relevance TEXT NOT NULL CHECK (residential_relevance IN ('confirmed','likely','unknown','not_residential')),
   verification_level TEXT NOT NULL CHECK (verification_level IN ('A','B','C','D')), source_type TEXT NOT NULL,
@@ -58,7 +58,7 @@ CREATE INDEX idx_events_district ON events(district_code);
 CREATE INDEX idx_events_pub ON events(publication_status, verification_level);
 CREATE TABLE event_sources (id INTEGER PRIMARY KEY AUTOINCREMENT, event_id TEXT NOT NULL REFERENCES events(event_id) ON DELETE CASCADE,
   source_id TEXT REFERENCES source_registry(id), publisher TEXT NOT NULL, title TEXT, url TEXT, published_date TEXT,
-  kind TEXT NOT NULL CHECK (kind IN ('official_dataset','official_notice','news','judicial')), independent_group TEXT, retrieved_at TEXT);
+  kind TEXT NOT NULL CHECK (kind IN ('official_dataset','official_notice','official_registry','news','judicial')), independent_group TEXT, retrieved_at TEXT);
 -- 私人位置與公開資料分離：event_locations 只存內部查證用的資訊，不同步到公開資料
 CREATE TABLE event_locations (event_id TEXT PRIMARY KEY REFERENCES events(event_id) ON DELETE CASCADE, road TEXT, landmark TEXT,
   internal_note TEXT, geocode_precision TEXT, reviewed_by TEXT, reviewed_at TEXT);

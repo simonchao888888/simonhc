@@ -15,12 +15,12 @@
       if (s.id) cond.push('單筆事件');
       if (s.city) cond.push(B.counties[s.city]?.name); if (s.district) cond.push(B.towns[s.district]?.name);
       if (s.q) cond.push(`「${s.q}」`); if (s.type) cond.push(RM.TYPE[s.type]); if (s.y0 || s.y1) cond.push(`${s.y0 || '不限'}–${s.y1 || '不限'} 年`);
-      if (s.src) cond.push({ official: '官方紀錄', news: '新聞查證', both: '官方＋新聞' }[s.src]); if (s.lvl) cond.push('等級 ' + s.lvl); if (s.rel) cond.push(RM.REL[s.rel]); if (s.view) cond.push(RM.VIEW[s.view]);
+      if (s.src) cond.push({ official: '消防署官方紀錄', registry: '實價登錄備註', news: '新聞查證', both: '官方＋新聞' }[s.src]); if (s.lvl) cond.push('等級 ' + s.lvl); if (s.rel) cond.push(RM.REL[s.rel]); if (s.view) cond.push(RM.VIEW[s.view]);
       st.innerHTML = `<b class="num">${RM.fmt(L.length)}</b> 筆符合條件${cond.length ? '（' + RM.esc(cond.filter(Boolean).join('、')) + '）' : ''}` + (s.id ? ` <button class="btn sm" type="button" id="showAll">顯示全部事件</button>` : '');
       const fc = document.getElementById('f-count'); if (fc) fc.textContent = cond.length ? `（已套用 ${cond.length} 項）` : '';
       const sa = document.getElementById('showAll'); sa && sa.addEventListener('click', () => { delete s.id; render(); });
       if (!L.length) {
-        list.innerHTML = `<div class="empty"><b>目前資料庫尚未收錄符合條件的事件，不代表該房屋或區域從未發生事故。</b><br>本站不收錄自殺事件，2013 年以前沒有官方資料，單一來源事件只顯示到縣市。請同時向屋主索取建物現況確認書。</div>`;
+        list.innerHTML = `<div class="empty"><b>目前資料庫尚未收錄符合條件的事件，不代表該房屋或區域從未發生事故。</b><br>實價登錄備註只涵蓋 2012 年以後有成交且有填寫的房屋；消防署資料只有 2013 年以後；單一來源的新聞事件只顯示到縣市。請同時向屋主索取建物現況確認書。</div>`;
         pager.innerHTML = ''; return;
       }
       list.innerHTML = L.slice((page - 1) * PER, page * PER).map(card).join('');
@@ -29,7 +29,7 @@
       if (s.id && L.length === 1) { const d = list.querySelector('details'); if (d) { d.open = true; loadSrc(d); } }
     };
     const card = r => {
-      const dateNote = { day: '', month: '（月份）', year: '（僅知年份）', notice_date: '（公告日）', unknown: '' }[r.dprec] || '';
+      const dateNote = { day: '', month: '（月份）', year: '（僅知年份）', notice_date: '（公告日）', transaction_date: '（交易日）', unknown: '' }[r.dprec] || '';
       return `<article class="ev" id="${RM.esc(r.id)}"><div class="meta"><span class="badge lv${r.level}">${RM.LV[r.level]}</span><span>${RM.TYPE[r.type]}</span>
 <span><svg class="ic sm" aria-hidden="true"><use href="#i-calendar"/></svg> ${RM.esc(r.date || '日期不明')}${dateNote}</span><span class="tag v-${r.view}">${RM.VIEW[r.view]}</span><span class="tag">${RM.SRC[r.src] || r.src}</span></div>
 <div class="loc">${RM.esc(r.label)}</div><p>${RM.esc(r.summary)}</p>${r.caveat ? `<div class="cav">${RM.esc(r.caveat)}</div>` : ''}
@@ -44,7 +44,7 @@
       RM.json('events/' + d.dataset.slug + '.json').then(evs => {
         const e = evs.find(x => x.event_id === d.dataset.id);
         d.querySelector('.srcs').innerHTML = e ? `<ul>${e.sources.map(s => `<li>${s.url ? `<a href="${RM.esc(s.url)}" target="_blank" rel="noopener">${RM.esc(s.publisher)}｜${RM.esc(s.title)}</a>` : RM.esc(s.publisher + '｜' + s.title)}${s.date ? ` <small>${RM.esc(s.date)}</small>` : ''}</li>`).join('')}</ul>
-<p style="font-size:12px;color:var(--mute);margin:0">住宅關聯性：${RM.REL[e.residential_relevance]}｜定位精度：${{ road: '路段', landmark: '地標', district: '鄉鎮市區', city: '縣市' }[e.location_precision]}｜最後查證：${RM.esc(e.last_verified_at)}</p>` : '<p>找不到來源資料。</p>';
+<p style="font-size:12px;color:var(--mute);margin:0">住宅關聯性：${RM.REL[e.residential_relevance]}｜定位精度：${{ address: '門牌或地號', road: '路段', landmark: '地標', district: '鄉鎮市區', city: '縣市' }[e.location_precision]}｜最後查證：${RM.esc(e.last_verified_at)}</p>` : '<p>找不到來源資料。</p>';
       }).catch(() => { d.querySelector('.srcs').innerHTML = '<p>來源載入失敗，請重新整理。</p>'; delete d.dataset.loaded; });
     };
     list.addEventListener('toggle', e => { if (e.target.tagName === 'DETAILS' && e.target.open) loadSrc(e.target); }, true);
