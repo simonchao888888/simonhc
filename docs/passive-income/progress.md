@@ -1,5 +1,22 @@
 # 進度紀錄（progress.md）
 
+## 2026-12-09（第 4 次工作：V5 Premium Asset Intelligence Platform）
+
+### 實際成果與證據
+| 成果 | 證據 |
+|---|---|
+| 獨立品牌版頭版尾、設計系統 | `PiLayout.astro`、`pi.css`、`docs/passive-income/v5/design-system.md` |
+| 60 張開放授權照片（WebP 四種寬度） | `image_manifest.json`、`/image-credits/`、`v5/image-licenses.md` |
+| 首頁、六大領域頁、分類頁、收入大全（14 篩選、分頁、收藏、比較） | 截圖 `screenshots/v5/` |
+| 研究頁 A–Q（70/30、9 種圖表、試算器、三情境、可複製性 6 項） | `src/pages/passive-income/[slug].astro` |
+| 13 種試算器（新增存款、遊艇） | `pi-calc.mjs` v0.4 |
+| 新頁：資產地圖、案例＋投稿、免費指南、我的收藏、圖片授權、週報網頁版；活化中心與比較頁重寫 | dist 54 個目錄、87 頁 |
+| 測試 | pi.test 50/50、e2e 25/25、Lighthouse 17 頁（`v5/report.md`） |
+
+### 限制
+- L2 33/100、L3 0/30 未達標；電子報寄信、LINE 未啟用；首頁行動版 LCP 3.2 s（本機、字型無法載入）。
+- 尚未部署到正式站（V5 規定需人工授權）。
+
 ## 2026-12-08（第 2 次工作：網路數據更新與分析）
 
 ### 實際成果與證據
