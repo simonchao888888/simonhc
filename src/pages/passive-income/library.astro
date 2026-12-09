@@ -42,6 +42,7 @@ const catName = Object.fromEntries([...cats.map((c) => [c.id, c.name]), ['activa
         </form>
       </aside>
       <section aria-label="搜尋結果">
+        <h2 class="sr">搜尋結果</h2>
         <div id="finbanner" class="finbanner" hidden><span><b>你搜尋的是融資或資產活化。</b>股票質押、借款都不是收入，會增加負債與追繳風險。</span><a class="btn gold sm" href={BASE + 'activation/'}>前往資產活化專區</a></div>
         <div class="libbar">
           <p class="count" id="count" aria-live="polite" style="margin:0"></p>

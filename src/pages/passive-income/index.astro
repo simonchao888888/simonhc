@@ -21,7 +21,7 @@ const cmpIds = ['twd-deposit', 'high-dividend-etf', 'whole-unit-rental', 'roofto
 const L1 = candidates.filter((c: any) => c.level === 'L1').length, L2 = entries.length, ranked = entries.filter((e) => metricsById[e.id].ranked).length;
 const pmIds = ['twd-deposit', 'usd-deposit', 'high-dividend-etf', 'reits', 'whole-unit-rental', 'parking-space', 'social-housing-lease', 'rooftop-solar'];
 const NC: Record<string, string> = { inv: '#2370cd', rent: '#0b9e7c', op: '#e0692e' };
-const pmChart = hbars(pmIds.map((id) => { const e = entryById[id]; const pm = perMillion(e, metricsById[id]); return pm ? { label: e.name, value: pm.month, color: NC[e.nature] ?? '#6B7785', note: pm.afterTax ? '稅後' : '稅前' } : null; }).filter(Boolean) as any[], { label: '每 100 萬元本金的每月淨現金流', fmt: (v: number) => fmtMoney(v) });
+const pmChart = hbars(pmIds.map((id) => { const e = entryById[id]; const pm = perMillion(e, metricsById[id]); return pm ? { label: e.name, value: pm.month, color: NC[e.nature] ?? '#6B7785', note: (pm.afterTax ? '稅後' : '稅前') + (pm.econYear < pm.year - 1 ? `；扣本金回收後每月 ${fmtMoney(pm.econYear / 12)}` : '') } : null; }).filter(Boolean) as any[], { label: '每 100 萬元本金的每月淨現金流', fmt: (v: number) => fmtMoney(v) });
 const mItems = ['bot-1y', '00878-2026', 'hc-rent-unit', 'hc-park-rent', 'fit-115', 'excavator-day'].map((id) => market.items.find((x: any) => x.id === id)).filter(Boolean) as any[];
 const autos = marketAuto.filter((x) => ['tw_cpi', 'tw_mortgage_rate', 'usd_twd', 'tw_10y'].includes(x.id));
 const cmpChart = hbars(cmpIds.map((id) => ({ label: entryById[id].name, value: metricsById[id].yieldEcon })), { label: '經濟淨收益率比較', refs: [{ value: 0.017, label: '定存 1.70%' }] });
@@ -89,7 +89,7 @@ const jsonld = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Si
         <h3 class="ct">每 100 萬元本金：每月淨現金流</h3>
         <p class="meta">單位：元／月 ／ 全額自有資金 ／ 顏色＝收入本質（藍投資、綠租賃），不代表好壞</p>
         <Fragment set:html={pmChart} />
-        <p class="src">來源：各研究頁查證數據；稅後以邊際稅率 12% 試算。</p>
+        <p class="src">來源：各研究頁查證數據；稅後以邊際稅率 12% 試算。屋頂光電等設備型收入含本金回收，扣除後的經濟淨收益明顯較低（滑過長條可看）。</p>
       </figure>
       <div>
         <span class="eyebrow">Per NT$1M</span><h2 id="pm" style="margin-top:6px">每 100 萬元本金，一年拿回多少？</h2>

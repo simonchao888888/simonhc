@@ -31,6 +31,7 @@ const presets = {
         <label class="gi"><span>{label}</span><span class="row"><input type="range" name={id} min={min} max={max} step={step} value={def} aria-label={label} /><input type="number" name={id + '_n'} min={min} max={max} step={step} value={def} aria-label={`${label}（數字）`} /><small>{unit}</small></span></label>))}
     </form>
     <div>
+      <h2 class="sr">模擬結果</h2>
       <div class="std4" id="sout"></div>
       <figure class="chart"><h3 class="ct">單位數 vs. 每月淨現金流</h3><p class="meta">單位：元／月 ／ 實線＝總淨現金流、虛線＝每單位平均</p><div id="schart"></div>
         <ul class="legend"><li><i style="background:#102C40"></i>總淨現金流</li><li><i style="background:#e0692e"></i>每單位平均</li></ul></figure>

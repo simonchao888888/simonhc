@@ -27,6 +27,7 @@ const F: [string, string, number, number, number, number, string][] = [
       <p class="caption">{cpi ? `參考：台灣 CPI 年增率 ${cpi.value}%（${cpi.period}，${cpi.origin}，自動更新）；` : ''}臺銀一年期定存 {(RISK_FREE * 100).toFixed(2)}%。報酬率與收益率為你的假設，不是本站預測。</p>
     </form>
     <div>
+      <h2 class="sr">規劃結果</h2>
       <div class="std4" id="gout"></div>
       <figure class="chart"><h3 class="ct">資產累積路徑 vs. 需要的資產</h3><p class="meta">單位：元 ／ 名目金額 ／ 實線＝依假設累積、虛線＝提領法目標、點線＝收益率法目標</p><div id="gchart"></div>
         <ul class="legend"><li><i style="background:#102C40"></i>預估資產</li><li><i style="background:#B99B60"></i>提領率法目標</li><li><i style="background:#0b9e7c"></i>收益率法目標</li></ul></figure>

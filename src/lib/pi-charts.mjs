@@ -11,7 +11,8 @@ const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<
 const svg = (w, h, label, body) => `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(label)}" ${FONT}><title>${esc(label)}</title>${body}</svg>`;
 const t = (x, y, s, o = '') => `<text x="${x}" y="${y}" font-size="13" fill="${SUB}" ${o}>${esc(s)}</text>`;
 const niceMax = (v) => { if (v <= 0) return 1; const p = Math.pow(10, Math.floor(Math.log10(v))); const n = v / p; return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10) * p; };
-const ticks = (min, max, n = 4) => { const span = niceMax((max - min) / n); const a = Math.floor(min / span) * span; const out = []; for (let v = a; v <= max + span * 0.001; v += span) out.push(+v.toFixed(10)); return out; };
+// 刻度一定涵蓋最大值（最後一格 ≥ max），避免長條超出座標軸
+const ticks = (min, max, n = 4) => { const span = niceMax((max - min) / n) || 1; const a = Math.floor(min / span) * span; const out = []; for (let v = a, i = 0; i < 50; v += span, i++) { out.push(+v.toFixed(10)); if (v >= max - span * 0.001) break; } return out; };
 
 /** 環形圖：segments [{label, value, color}]，value 為正數；center 為中心文字 */
 export function donut(segments, { center = '', sub = '', label = '環形圖' } = {}) {

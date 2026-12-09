@@ -8,24 +8,25 @@ const ATYPES = ['存款', '股票／ETF', '債券', '不動產', '車位', '設�
 <PiShell title="個人現金流儀表板" description="記錄你的資產、收入來源、貸款與財務目標，計算收入集中度、每月實際淨現金流與壓力測試。資料只存在你的瀏覽器，可匯出與清除，不上傳。" active="" crumbs={[['個人現金流儀表板']]} noindex>
   <header class="pagehead"><span class="eyebrow">My cash-flow dashboard</span><h1>我的現金流儀表板</h1>
     <p class="lead">資料<b>只存在這台裝置的瀏覽器</b>，不需要登入、不會上傳到本站或任何第三方。可以匯出成檔案備份，也可以一鍵清除。請不要輸入身分證、帳號或密碼。</p></header>
-  <div class="std4" id="kpi"></div>
+  <h2 class="sr">現金流摘要</h2>
+  <div class="std4" id="kpi" style="min-height:150px"></div>
   <div class="charts2" style="margin-top:var(--s3)">
-    <figure class="chart"><h3 class="ct">每月收入來源</h3><p class="meta">單位：元／月 ／ 依收入本質上色</p><div id="c-inc"></div></figure>
-    <figure class="chart"><h3 class="ct">壓力測試</h3><p class="meta">單位：元／月（淨現金流）</p><div id="c-stress"></div></figure>
+    <figure class="chart"><h3 class="ct">每月收入來源</h3><p class="meta">單位：元／月 ／ 依收入本質上色</p><div id="c-inc"><p class="muted">新增收入來源後顯示。</p></div></figure>
+    <figure class="chart"><h3 class="ct">壓力測試</h3><p class="meta">單位：元／月（淨現金流）</p><div id="c-stress"><p class="muted">新增資料後顯示。</p></div></figure>
   </div>
-  <figure class="chart"><h3 class="ct">每月淨現金流紀錄</h3><p class="meta">單位：元 ／ 按「記錄本月」保存當月快照</p><div id="c-hist"></div></figure>
+  <figure class="chart"><h3 class="ct">每月淨現金流紀錄</h3><p class="meta">單位：元 ／ 按「記錄本月」保存當月快照</p><div id="c-hist"><p class="muted">按「記錄本月快照」保存至少兩個月後顯示趨勢。</p></div></figure>
   <div class="dash3">
     <section class="panel"><h2>資產</h2><table class="t" id="t-assets"><thead><tr><th>名稱</th><th>類別</th><th class="n">市值</th><th></th></tr></thead><tbody></tbody></table>
-      <form class="mini" data-add="assets"><input name="name" placeholder="例如：竹北套房" required maxlength="40" /><select name="type">{ATYPES.map((t) => <option>{t}</option>)}</select><input name="value" type="number" min="0" step="10000" placeholder="市值（元）" required /><button class="btn sm" type="submit">新增</button></form></section>
+      <form class="mini" data-add="assets"><input name="name" placeholder="例如：竹北套房" aria-label="例如：竹北套房" required maxlength="40" /><select name="type" aria-label="資產類別">{ATYPES.map((t) => <option>{t}</option>)}</select><input name="value" type="number" min="0" step="10000" placeholder="市值（元）" aria-label="市值（元）" required /><button class="btn sm" type="submit">新增</button></form></section>
     <section class="panel"><h2>收入來源</h2><table class="t" id="t-incomes"><thead><tr><th>名稱</th><th>本質</th><th class="n">每月實收</th><th></th></tr></thead><tbody></tbody></table>
-      <form class="mini" data-add="incomes"><input name="name" placeholder="例如：套房租金" required maxlength="40" /><select name="kind">{KINDS.map(([k, t]) => <option value={k}>{t}</option>)}</select><input name="monthly" type="number" min="0" step="100" placeholder="每月實收（元）" required /><button class="btn sm" type="submit">新增</button></form></section>
+      <form class="mini" data-add="incomes"><input name="name" placeholder="例如：套房租金" aria-label="例如：套房租金" required maxlength="40" /><select name="kind" aria-label="收入本質">{KINDS.map(([k, t]) => <option value={k}>{t}</option>)}</select><input name="monthly" type="number" min="0" step="100" placeholder="每月實收（元）" aria-label="每月實收（元）" required /><button class="btn sm" type="submit">新增</button></form></section>
     <section class="panel"><h2>貸款</h2><table class="t" id="t-loans"><thead><tr><th>名稱</th><th class="n">餘額</th><th class="n">年利率</th><th class="n">每月還款</th><th></th></tr></thead><tbody></tbody></table>
-      <form class="mini" data-add="loans"><input name="name" placeholder="例如：房貸" required maxlength="40" /><input name="balance" type="number" min="0" step="10000" placeholder="餘額" required /><input name="rate" type="number" min="0" max="30" step="0.01" placeholder="年利率 %" required /><input name="payment" type="number" min="0" step="100" placeholder="每月還款（本＋息）" required /><button class="btn sm" type="submit">新增</button></form></section>
+      <form class="mini" data-add="loans"><input name="name" placeholder="例如：房貸" aria-label="例如：房貸" required maxlength="40" /><input name="balance" type="number" min="0" step="10000" placeholder="餘額" aria-label="餘額" required /><input name="rate" type="number" min="0" max="30" step="0.01" placeholder="年利率 %" aria-label="年利率 %" required /><input name="payment" type="number" min="0" step="100" placeholder="每月還款（本＋息）" aria-label="每月還款（本＋息）" required /><button class="btn sm" type="submit">新增</button></form></section>
     <section class="panel"><h2>目標與觀察清單</h2>
       <label class="gi"><span>每月被動收入目標（元）</span><input id="goal" type="number" min="0" step="1000" /></label>
       <h3 style="margin-top:16px">收藏的研究</h3><ul class="dots" id="favs"></ul>
       <h3 style="margin-top:16px">自訂觀察清單</h3><ul class="dots" id="watch"></ul>
-      <form class="mini" data-add="watch"><input name="text" placeholder="例如：觀察竹北車位租金" required maxlength="60" /><button class="btn sm" type="submit">加入</button></form></section>
+      <form class="mini" data-add="watch"><input name="text" placeholder="例如：觀察竹北車位租金" aria-label="例如：觀察竹北車位租金" required maxlength="60" /><button class="btn sm" type="submit">加入</button></form></section>
   </div>
   <div class="cmptools" style="margin-top:var(--s4)"><button class="btn" type="button" id="snap">記錄本月快照</button><button class="btn ghost" type="button" id="exp">匯出 JSON</button><button class="btn ghost" type="button" id="csv">匯出 CSV</button><label class="btn ghost" style="cursor:pointer">匯入<input type="file" id="imp" accept="application/json" hidden /></label><button class="btn ghost" type="button" id="clr">清除全部資料</button><span class="caption" id="dmsg" aria-live="polite"></span></div>
   <p class="caption">計算說明：淨現金流＝收入合計 − 貸款每月還款；其中貸款「本金」部分是還自己的債，不是費用，因此另列「利息成本」。收入集中度＝最大一項收入占比；超過 50% 代表高度集中。壓力測試：最大收入中斷、所有浮動利率貸款利率 +1 個百分點、租賃與營運收入 −30%。雲端同步需要另行隱私與安全審查，目前不提供。</p>

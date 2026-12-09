@@ -1,5 +1,12 @@
 # 進度紀錄（progress.md）
 
+## 2026-12-09（第 5 次工作：V6 Taiwan Cash Flow Intelligence Platform）
+- 分支 `feature/passive-income-v6`；備份 `backup/pi-v5-live-20261209`。
+- 完成：評分模型 V1.0（CQI／RCI／PI／DCI）、排名資料資格、CSI／TROI 邊界、八大領域＋兩中心、首頁 16 區塊、百萬本金比較、財務自由規劃器、規模化模擬器、市場行情中心、案例資料庫、個人儀表板、資產關聯圖、內容工作台、會員需求調查、事件追蹤擴充。
+- 證據：pi.test 74/74、e2e 46/46、失效連結 0、Lighthouse 15 頁、截圖 55 張（`v6/report.md`）。
+- 未達標：L2 33/100、L3 0/30、電子報寄信未測、首頁 LCP 2.9 s；自評 78/100。
+- 尚未部署（需授權）。
+
 ## 2026-12-09（第 4 次工作：V5 Premium Asset Intelligence Platform）
 
 ### 實際成果與證據
