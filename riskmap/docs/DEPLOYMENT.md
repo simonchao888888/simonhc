@@ -42,7 +42,7 @@ git commit -m "risk-map 回滾至 V1" && git push origin main
 ```bash
 curl -fsSL https://raw.githubusercontent.com/simonchao888888/simonhc/main/riskmap/ops/install_mac.sh | bash
 ```
-安裝程式會：找到可用的 Python 3 → 建立 `~/riskmap-daily/` → 立即試跑一次並顯示結果 → 設定 launchd 每天 07:17 執行（`com.simonhc.riskmap.daily`，睡眠錯過會補跑）→ 結果寫在 `~/riskmap-daily/安裝結果.txt`（也複製一份到「下載」）。可重複執行，重跑等於修復。
+需要 Python 3.9 以上（macOS 命令列工具內建的 3.9 即可）。安裝程式會：找到可用的 Python 3 → 建立 `~/riskmap-daily/` → 立即試跑一次並顯示結果 → 設定 launchd 每天 07:17 執行（`com.simonhc.riskmap.daily`，睡眠錯過會補跑）→ 結果寫在 `~/riskmap-daily/安裝結果.txt`（也複製一份到「下載」）。可重複執行，重跑等於修復。最後一行顯示 `RISKMAP-INSTALL-OK` 才算成功；顯示 `RISKMAP-INSTALL-CHECK` 代表抓取或排程有問題（畫面與紀錄會寫原因）。
 
 每日工作（`riskmap/ops/daily_update.sh`）：
 1. 從 GitHub 下載最新程式與「已收錄事件」清單（先驗證能載入才替換；失敗就沿用現有版本）。程式修正推上 main 後，隔天自動生效。
