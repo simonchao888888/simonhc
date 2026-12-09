@@ -171,7 +171,7 @@ body[data-mode='m3'] .prose .adv { display: none; }
 .foot { background: var(--navy); color: #C9D3E0; padding: 40px 0 26px; margin-top: 40px; border-top: 3px solid var(--gold); font-size: .92rem; }
 .foot a { color: #E6ECF3; }
 .foot .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 24px; }
-.foot h4 { color: #fff; margin: 0 0 8px; font-size: .95rem; }
+.foot h4, .foot .fh { color: #fff; margin: 0 0 8px; font-size: .95rem; }
 .foot ul { list-style: none; padding: 0; margin: 0; }
 .foot li { margin: 5px 0; }
 .foot .disc { border-top: 1px solid rgba(255,255,255,.15); margin-top: 26px; padding-top: 16px; font-size: .84rem; color: #AFBccb; }

@@ -85,3 +85,27 @@ test('rateStress：加碼 1% 月付上升、負擔率計算', () => {
 });
 
 test('irr：已知現金流', () => near(C.irr([-100, 110]), 0.1, 1e-7));
+
+// V5.3 極端值與錯誤處理
+test('極端值：40 年、20% 高利率仍為有限正數，總還款 > 本金', () => {
+  const p = C.pmt(10_000_000, 20, 480); assert.ok(Number.isFinite(p) && p > 10_000_000 * 0.2 / 12);
+});
+test('極端值：本金 10 億元不溢位', () => assert.ok(Number.isFinite(C.pmt(1e9, 2.2, 360))));
+test('零利率：寬限期不增加利息', () => {
+  const g = C.grace({ principal: 1_200_000, rate: 0, years: 10, graceMonths: 24 });
+  near(g.extraInterest, 0, 1e-6); near(g.graceInterestOnly, 0, 1e-9);
+});
+test('零利率：壓力測試基準月付 = 本金 / 期數', () => {
+  const s = C.rateStress({ principal: 3_600_000, rate: 0, years: 30, income: 100_000 });
+  near(s.base, 10_000, 1e-6); assert.ok(s.rows[1].diff > 0);
+});
+test('錯誤處理：非數字或負數輸入拒絕，不回傳 NaN', () => {
+  for (const bad of [NaN, -1, Infinity]) {
+    let threw = false, v;
+    try { v = C.pmt(bad, 2, 360); } catch { threw = true; }
+    assert.ok(threw || (Number.isFinite(v) && v >= 0), `pmt(${bad}) 回傳 ${v}`);
+  }
+});
+test('質押：市值為 0 時給出清楚錯誤訊息而不是除以零', () => {
+  assert.throws(() => C.pledge({ collateralValue: 0, loan: 1_000_000 }), /市值與借款須大於 0/);
+});

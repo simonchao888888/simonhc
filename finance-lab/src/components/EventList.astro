@@ -9,7 +9,8 @@ const { items, empty = '目前沒有已查證的官方公告。', used = new Set
 {items.length === 0 ? <p class="empty">{empty}</p> : (
 <ol class="evlist">
   {items.map((e) => {
-    const ex = e.extract || {};
+    const ex = (!e.needs_review_extract && e.extract) || {};
+    const v = e.verification;
     return (
     <li class="card evitem" id={e.id}>
       <Picture asset={eventImage(e, used)} sizes="(max-width: 600px) 96px, 150px" />
@@ -19,9 +20,25 @@ const { items, empty = '目前沒有已查證的官方公告。', used = new Set
           <span class={`badge ${TIER[e.tier]?.[0]}`}>{e.review_status === 'approved' ? '已人工審核' : TIER[e.tier]?.[1]}</span>
           <span>重要性 {e.score}</span>
         </div>
-        <h3><a href={e.url} rel="noopener external" target="_blank">{e.title}</a></h3>
-        {ex.summary_zh ? <p style="margin:0">{ex.summary_zh}</p> : <p class="hint" style="margin:0">本則僅列出官方公告標題與原文連結（未設定 AI 萃取或尚待人工解讀）；內容請以官方原文為準。</p>}
-        {ex.financing_impact && <p style="margin:.4em 0 0"><strong>對融資與資金成本：</strong>{ex.financing_impact}</p>}
+        <h3><a href={e.url} rel="noopener external" target="_blank">{ex.title_zh || e.title}</a></h3>
+        {ex.title_zh && ex.title_zh !== e.title && <p class="hint" style="margin:-.2em 0 .4em">原文標題：{e.title}</p>}
+        {ex.summary_zh ? <p style="margin:0"><span class="aitag">AI 重點摘要・已通過數字查證</span>{ex.summary_zh}</p> : <p class="hint" style="margin:0">本則僅列出官方公告標題與原文連結（未設定 AI 萃取或尚待人工解讀）；內容請以官方原文為準。</p>}
+        {ex.summary_zh && (
+          <details class="exd"><summary>完整解讀</summary>
+            <dl>
+              {ex.background && <><dt>事件背景</dt><dd>{ex.background}</dd></>}
+              {ex.change_before_after && <><dt>政策前後差異</dt><dd>{ex.change_before_after}</dd></>}
+              {ex.key_numbers?.length > 0 && <><dt>重要數字</dt><dd><ul>{ex.key_numbers.map((n: any) => <li>{n.label}：{n.value}{n.unit ? ` ${n.unit}` : ''}</li>)}</ul></dd></>}
+              {ex.principle && <><dt>金融原理</dt><dd>{ex.principle}</dd></>}
+              {ex.relevance_tw_worker && <><dt>與台灣受薪族的關聯</dt><dd>{ex.relevance_tw_worker}</dd></>}
+              {ex.relevance_tech && <><dt>與科技業人士的關聯</dt><dd>{ex.relevance_tech}</dd></>}
+              {ex.financing_impact && <><dt>對融資與資金成本</dt><dd>{ex.financing_impact}</dd></>}
+              {(ex.related_articles?.length > 0 || ex.related_tools?.length > 0) && <><dt>延伸學習</dt><dd>{(ex.related_articles ?? []).map((a: string) => <a href={`/articles/${a}/`} style="margin-right:12px">相關文章</a>)}{(ex.related_tools ?? []).map((t: string) => <a href={`/tools/${t}/`} style="margin-right:12px">相關工具</a>)}</dd></>}
+              {ex.uncertainty && <><dt>不確定性</dt><dd>{ex.uncertainty}</dd></>}
+            </dl>
+            {v && <div class="vchk"><p><strong>規則驗證</strong></p><ul>{v.rules.map((c: string) => <li>{c}</li>)}</ul><p><strong>事實查證</strong></p><ul>{v.facts.map((c: string) => <li>{c}</li>)}</ul></div>}
+            <p class="hint">AI 只整理官方原文，數字已與原文逐字比對；解讀僅供金融教育，以官方原文為準。</p>
+          </details>)}
         <p class="meta">來源：<a href={e.url} rel="noopener external" target="_blank">{e.institution} 官方原文</a>・擷取時間 {fmtDT(e.collected_at)}</p>
       </div>
     </li>);
@@ -31,6 +48,10 @@ const { items, empty = '目前沒有已查證的官方公告。', used = new Set
   .evlist { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
   .evitem { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 16px; align-items: start; padding: 14px; }
   .evitem :global(.pic) { aspect-ratio: 4 / 3; border-radius: 8px; }
+  .aitag { display: inline-block; font-size: .72rem; font-weight: 700; background: #E7EEF9; color: var(--blue); border-radius: 999px; padding: 1px 8px; margin-right: 8px; }
+  .exd { margin-top: .5em; font-size: .92rem; } .exd summary { cursor: pointer; color: var(--blue); font-weight: 600; }
+  .exd dt { font-weight: 700; color: var(--navy); margin-top: .5em; } .exd dd { margin: 0; } .exd ul { margin: .2em 0; padding-left: 1.2em; }
+  .vchk { background: var(--mist, #EEF2F6); border-radius: 8px; padding: 8px 12px; margin-top: 8px; font-size: .85rem; } .vchk p { margin: .2em 0; }
   .evitem h3 { margin: .35em 0 .3em; font-size: 1.04rem; line-height: 1.45; }
   @media (max-width: 600px) { .evitem { grid-template-columns: 96px minmax(0, 1fr); gap: 12px; } }
 </style>

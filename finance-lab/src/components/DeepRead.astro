@@ -43,8 +43,8 @@ const badge = (e: any) => e.review_status === 'approved' ? ['green', '已人工�
       <div class="deep-body">
         <div class="nmeta"><span class="inst">{e.institution}</span><time datetime={e.published}>{(e.published || '').slice(0, 10)}</time><span class={`badge ${badge(e)[0]}`}>{badge(e)[1]}</span></div>
         <h3><a href={e.url} rel="noopener external" target="_blank">{e.title}</a></h3>
-        {e.extract?.summary_zh
-          ? <p><span class="tag ai">AI 重點摘要</span>{e.extract.summary_zh}</p>
+        {!e.needs_review_extract && e.extract?.summary_zh
+          ? <p><span class="tag ai">AI 重點摘要・已通過數字查證</span>{e.extract.summary_zh} <a href={`/daily/#${e.id}`}>完整解讀 →</a></p>
           : <p class="hint" style="margin:.2em 0 .6em">官方公告原文；內容以發布機構原文為準。</p>}
         <p class="deep-why"><strong>為什麼值得注意（{TOPIC_NAME[tp] ?? '國際央行'}）</strong>{why}</p>
         <p class="deep-next"><span class="tag">延伸學習</span>

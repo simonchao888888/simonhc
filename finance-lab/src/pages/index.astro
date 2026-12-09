@@ -32,6 +32,12 @@ const SCEN = [
   { q: '收入高但多是獎金，銀行怎麼認定？', d: '本薪、獎金、員工持股在授信審核的認定方式不同，影響可貸金額與利率。', a: 'tech-income-recognition', t: 'cashflow', tn: '家庭現金流試算' },
   { q: '寬限期到期，月付金會跳多少？', d: '寬限期只付利息，到期後本金攤還期變短，月付金往往明顯增加。', a: 'mortgage-basics', t: 'grace', tn: '寬限期試算' },
 ];
+const PATHS = [
+  { q: '我準備買房', theme: 'realestate', d: '成數、年限、寬限期、利率組成與信用管制，先算月付金再看房。', links: [['房貸基礎', '/articles/mortgage-basics/'], ['寬限期圖解', '/articles/mortgage-basics/#viz-grace'], ['房貸攤還試算', '/tools/mortgage/']] },
+  { q: '我是科技業上班族', theme: 'tech', d: '薪資、分紅、RSU、ESPP、員工持股與聯徵，銀行怎麼認定你的收入與財力。', links: [['收入怎麼被認定', '/articles/tech-income-recognition/'], ['RSU 與 ESPP', '/articles/tech-rsu-espp/'], ['家庭現金流試算', '/tools/cashflow/']] },
+  { q: '我想了解資產融資', theme: 'stocks', d: '股票、債券、基金質押與保單借款：維持率、追繳與停效風險。', links: [['股票質押', '/articles/stock-pledge/'], ['質押維持率圖解', '/articles/stock-pledge/#viz-pledge'], ['質押維持率試算', '/tools/pledge/']] },
+  { q: '我準備創業', theme: 'business', d: '離職後授信條件的變化、青創貸款、信用保證與現金流準備。', links: [['離職創業後的授信差異', '/articles/career-to-startup-credit/'], ['企業融資圖解', '/articles/sme-loan/#viz-business-financing'], ['借款總成本比較', '/tools/loan-cost/']] },
+].map((p) => ({ ...p, img: pick(p.theme, `path:${p.theme}`, used) }));
 const techImg = pick('tech', 'home:techpath', used, { preferred: ['tc-wafer-chips', 'tc-die-macro', 'tc-wafer-grid'] });  // 寬幅深色晶片照，文字壓得住
 const HEAD = '金融知識，是你最重要的無形資產。';
 const SUB = '從房地產、銀行授信、債券、資產融資到全球金融政策，建立屬於自己的金融知識體系。';
@@ -81,6 +87,17 @@ const cr = hero ? credit(hero) : '';
   <section class="section alt"><div class="wrap">
     <div class="sec-head"><div><span class="eyebrow">TODAY</span><h2>今日金融深度解讀</h2><p>Fed、中央銀行、金管會與 ECB 的官方公告，經規則查證後發布，並告訴你它和借錢、利率、資產的關係。</p></div><a class="more" href="/daily/">每日金融資訊</a></div>
     {latest.length ? <DeepRead items={latest} used={used} /> : <p class="empty">資料管線尚未取得最新的官方公告。</p>}
+  </div></section>
+
+  <!-- 4b. 四大情境入口 -->
+  <section class="section" aria-labelledby="paths-h"><div class="wrap">
+    <div class="sec-head"><div><span class="eyebrow">START HERE</span><h2 id="paths-h">從你的情況開始</h2><p>選一個最接近你的情境，依序看懂制度、圖解與試算。本站只做金融教育，不提供貸款額度保證或金融商品推薦。</p></div></div>
+    <div class="paths">{PATHS.map((p) => (
+      <article class="path-c">
+        <Picture asset={p.img} sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 290px" />
+        <div class="path-in"><h3>{p.q}</h3><p>{p.d}</p>
+          <ul>{p.links.map(([t, u]) => <li><a href={u}>{t}</a></li>)}</ul></div>
+      </article>))}</div>
   </div></section>
 
   <!-- 5. 八大主題圖片入口 -->
@@ -178,13 +195,20 @@ const cr = hero ? credit(hero) : '';
   .cc li { background: var(--mist, #EEF2F6); border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; font-size: .86rem; }
   .cc li strong { color: var(--navy); font-size: .95rem; }
   .cc li em { font-style: normal; font-size: .74rem; color: var(--gold-ink); font-weight: 600; }
+  .paths { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .path-c { background: #fff; border: 1px solid var(--line, #DCE2EA); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+  .path-c :global(.pic) { aspect-ratio: 16 / 10; }
+  .path-in { padding: 14px 16px 16px; }
+  .path-in h3 { margin: 0 0 .3em; font-size: 1.1rem; }
+  .path-in p { margin: 0 0 .6em; font-size: .9rem; color: #34404D; }
+  .path-in ul { margin: 0; padding-left: 1.1em; font-size: .92rem; font-weight: 600; }
   .scen { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 18px; }
   .scen-c { background: rgba(255,255,255,.97); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; }
   .scen-c h3 { font-size: 1rem; margin: .3em 0; }
   .scen-c p { font-size: .88rem; margin: 0 0 .6em; color: #34404D; }
   .scen-q { font-size: .72rem; font-weight: 700; letter-spacing: .12em; color: var(--gold-ink); }
   .scen-l { margin-top: auto !important; display: flex; flex-wrap: wrap; gap: 4px 14px; font-weight: 600; }
-  @media (max-width: 980px) { .cc ul, .scen { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 560px) { .cc ul, .scen { grid-template-columns: 1fr; } }
+  @media (max-width: 980px) { .paths, .cc ul, .scen { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .paths, .cc ul, .scen { grid-template-columns: 1fr; } }
   @media (max-width: 700px) { .about-home { grid-template-columns: 1fr; } }
 </style>

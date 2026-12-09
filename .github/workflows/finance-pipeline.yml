@@ -76,7 +76,7 @@ jobs:
         run: |
           git config user.name "finance-bot"
           git config user.email "finance-bot@users.noreply.github.com"
-          git add src/data
+          git add src/data docs/DATA_VERIFICATION.md
           git diff --cached --quiet && { echo "沒有變動"; exit 0; }
           if [ "${{ steps.st.outputs.stage }}" = "events" ] && ! python3 -m pipeline.changes; then
             LAST=$(git log -1 --format=%ct -- src/data); AGE=$(( $(date +%s) - ${LAST:-0} ))

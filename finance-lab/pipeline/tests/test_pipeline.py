@@ -75,7 +75,7 @@ class Security(unittest.TestCase):
 
 
 class AISchema(unittest.TestCase):
-    good = {"event_name": "x", "institution": "Fed", "published_date": "2026-12-09", "effective_date": None, "source_url": "https://x",
+    good = {"title_zh": "聯準會維持利率", "background": "", "related_tools": [], "event_name": "x", "institution": "Fed", "published_date": "2026-12-09", "effective_date": None, "source_url": "https://x",
             "key_numbers": [{"label": "上限", "value": "3.75", "unit": "%"}], "change_before_after": None, "summary_zh": "維持 3.50% 至 3.75%",
             "principle": "", "relevance_tw_worker": "", "relevance_tech": "", "financing_impact": "", "uncertainty": "", "terms": [], "related_articles": [],
             "chart_data": None, "scores": {"financing": 90, "taiwan": 70, "credibility": 100, "education": 80, "timeliness": 100},
@@ -88,6 +88,19 @@ class AISchema(unittest.TestCase):
         bad = dict(self.good); bad.pop("summary_zh"); bad["scores"] = {"financing": 120}
         errs = ai.validate(bad)
         self.assertTrue(any("summary_zh" in e for e in errs)); self.assertTrue(any("scores" in e for e in errs))
+
+    def test_mock_provider_end_to_end(self):
+        """以替身 Provider 驗證：輸出經 Schema 驗證、相關文章／工具只留站內存在的項目、記錄用量。"""
+        os.environ["ANTHROPIC_API_KEY"] = "test-key-not-real"
+        out = {**self.good, "related_articles": ["mortgage-basics", "not-exist"], "related_tools": ["mortgage", "fake-tool"]}
+        orig = ai._call
+        ai._call = lambda prompt, system=None: (json.dumps(out, ensure_ascii=False), 1000, 300)
+        try:
+            r = ai.extract({"url": "https://www.federalreserve.gov/x", "title": "FOMC", "institution": "Fed", "text": "target range 3.50 3.75"}, ["mortgage-basics"])
+        finally:
+            ai._call = orig; os.environ.pop("ANTHROPIC_API_KEY", None)
+        self.assertEqual(r["related_articles"], ["mortgage-basics"]); self.assertEqual(r["related_tools"], ["mortgage"])
+        self.assertIn("_meta", r)
 
     def test_no_key_returns_none(self):
         for k in ("ANTHROPIC_API_KEY", "OPENAI_API_KEY", "GEMINI_API_KEY"):
@@ -113,6 +126,16 @@ class FactCheck(unittest.TestCase):
     def test_number_mismatch_red(self):
         tier, checks = events.verify(self.item(summary_zh="利率調升至 4.25"), "target range 3.50 3.75", [])
         self.assertEqual(tier, "red"); self.assertTrue(any("不一致" in c for c in checks))
+
+    def test_rules_and_facts_recorded_separately(self):
+        it = self.item(summary_zh="維持 3.50 至 3.75")
+        events.verify(it, "target range 3.50 3.75 percent", [])
+        self.assertTrue(it["verification"]["rules"]); self.assertTrue(it["verification"]["facts"])
+        self.assertTrue(all("原文" in c or "數字" in c for c in it["verification"]["facts"]))
+
+    def test_background_number_mismatch_red(self):
+        tier, _ = events.verify(self.item(background="去年升息 5 碼至 5.50"), "target range 3.50 3.75", [])
+        self.assertEqual(tier, "red")
 
     def test_investment_advice_red(self):
         self.assertEqual(events.verify(self.item(summary_zh="建議買進銀行股"), "x", [])[0], "red")
@@ -231,6 +254,19 @@ class CbcMonthlyCsv(unittest.TestCase):
         self.assertEqual(parsers.cbc_monthly_csv(raw2, "隔夜-加權平均-原始值(%)")[-1], ("2026-10", 0.811))
         with self.assertRaises(ValueError):
             parsers.cbc_monthly_csv(raw2, "加權平均")  # 兩欄都符合：不猜
+
+
+
+
+class Freshness(unittest.TestCase):
+    def test_stale_by_frequency_and_override(self):
+        from datetime import timedelta
+        today = indicators.now().date()
+        old = (today - timedelta(days=120)).strftime("%Y-%m")
+        self.assertTrue(indicators.is_stale({"freq": "monthly", "period": old}))
+        self.assertFalse(indicators.is_stale({"freq": "monthly", "period": old, "stale_days": 160}))
+        self.assertTrue(indicators.is_stale({"freq": "daily", "period": (today - timedelta(days=11)).isoformat()}))
+        self.assertFalse(indicators.is_stale({"freq": "event", "period": "2024-03-22"}))  # 政策利率持續有效，不以期間判斷
 
 
 if __name__ == "__main__":

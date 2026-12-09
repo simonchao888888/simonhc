@@ -6,11 +6,13 @@
 | 1 | ✅ 合併到 main（2026-12-08，PR #2、#3） | — | 已完成 |
 | 2 | ✅ Cloudflare Worker＋D1＋finance.simonhc.com（Workers Builds 自動部署）；⏳ 後台密碼 `ADMIN_TOKEN` 仍需在 Cloudflare 新增（DEPLOYMENT.md 第二節） | 後台密碼必須由本人設定與保管 | 後台與一次性設定中心目前無法登入 |
 | 3 | 郵件服務帳號（建議 Resend Pro）＋ simonhc.com 寄件網域驗證（SPF/DKIM/DMARC）＋把 `RESEND_API_KEY` 加到 Worker（Simon 決定稍後處理） | 需付費方案、網域所有權驗證與修改正式 DNS；不可擅自購買或改 DNS | 訂閱表單顯示「即將開放」，不會寄任何信 |
-| 4 | 營運主體資訊（個人或公司名稱、聯絡地址） | 法律資訊需本人提供 | 隱私權政策與電子報頁尾目前顯示「待設定」 |
+| 4 | ✅ 營運主體：Simon Chao（個人經營）（V5.3）。若改以公司名義經營，請提供公司名稱與地址 | — | 已顯示於頁尾、隱私權政策與電子報 |
 | 5 | AI API 金鑰（選用） | 需另開 API 帳戶並付費；Claude 訂閱不含 API 額度 | 目前規則萃取：只發布官方標題與連結，不產生摘要 |
 | 6 | ✅ 授權測試信箱：`TEST_RECIPIENTS = simon.chao888@gmail.com`（wrangler.toml） | — | 寄信服務設定後即可寄測試信 |
 | 7 | 30 篇文章真人審閱 | AI 不得自行宣稱完成專業審核 | 文章標示「尚待真人專業審閱」 |
 | 9 | **GH_DISPATCH_TOKEN**（V5.2 新增）：在 GitHub 建立只限 simonhc repo、權限 Actions: Read and write 的 fine-grained token，加到 Cloudflare Worker secret `GH_DISPATCH_TOKEN` | Token 代表本人帳號權限，必須本人建立 | 未設定時 Worker 不觸發管線，只靠 GitHub 內建排程（12/8 實測只觸發 2 次，06:30 電子報排程沒有執行） |
+| 10 | 品牌網域信箱（例如 hello@simonhc.com 聯絡信箱、daily@simonhc.com 寄件信箱）：可用 Cloudflare Email Routing（免費）轉寄到 Gmail；寄件信箱需搭配郵件服務完成 SPF／DKIM／DMARC | 需修改正式 DNS 與郵件帳號，必須本人操作 | 目前聯絡信箱為個人 Gmail |
+| 11 | Simon 介紹「17 年科技產業專案業務經驗」請本人再確認（V5.3 規格提供） | 品牌資料須由本人確認 | 已上線於首頁與關於頁 |
 | 8 | 7 天連續排程測試 | 需 main 上的排程連續運作 7 天 | 從排程第一次在 main 觸發起算，尚不能宣稱通過 |
 
 ## 二、技術上仍未解決

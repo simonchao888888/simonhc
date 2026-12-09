@@ -17,7 +17,7 @@ const badge = (e: any) => e.review_status === 'approved' ? ['green', '已人工�
       <Picture asset={eventImage(first, used)} sizes="(max-width: 900px) 100vw, 620px" />
       <div class="nmeta" style="margin-top:12px"><span class="inst">{first.institution}</span><time datetime={first.published}>{date(first)}</time><span class={`badge ${badge(first)[0]}`}>{badge(first)[1]}</span></div>
       <h3>{first.title}</h3>
-      <p class="hint" style="margin:0">{first.extract?.summary_zh || '官方公告原文連結；內容以官方原文為準。'}</p>
+      <p class="hint" style="margin:0">{(!first.needs_review_extract && first.extract?.summary_zh) || '官方公告原文連結；內容以官方原文為準。'}</p>
     </a>)}
   <ol class="nlist">{rest.map((e) => (
     <li class="nitem" id={e.id}>
@@ -25,7 +25,7 @@ const badge = (e: any) => e.review_status === 'approved' ? ['green', '已人工�
       <div>
         <div class="nmeta"><span class="inst">{e.institution}</span><time datetime={e.published}>{date(e)}</time><span class={`badge ${badge(e)[0]}`}>{badge(e)[1]}</span></div>
         <h3><a href={e.url} rel="noopener external" target="_blank">{e.title}</a></h3>
-        {e.extract?.summary_zh && <p class="hint" style="margin:0">{e.extract.summary_zh}</p>}
+        {!e.needs_review_extract && e.extract?.summary_zh && <p class="hint" style="margin:0">{e.extract.summary_zh}</p>}
       </div>
     </li>))}
   </ol>

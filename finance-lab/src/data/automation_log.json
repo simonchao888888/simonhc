@@ -313,5 +313,19 @@
   "job": "indicators",
   "status": "ok",
   "msg": "成功 19、失敗 0"
+ },
+ {
+  "at": "2026-12-09T10:54:17+08:00",
+  "env": "production",
+  "job": "media",
+  "status": "ok",
+  "msg": "新聞圖片配對 60 則：banking 9、bonds 2、policy 42、realestate 2、stocks 4、tech 1"
+ },
+ {
+  "at": "2026-12-09T10:59:58+08:00",
+  "env": "production",
+  "job": "media",
+  "status": "ok",
+  "msg": "新聞圖片配對 60 則：banking 9、bonds 2、policy 42、realestate 2、stocks 4、tech 1"
  }
 ]

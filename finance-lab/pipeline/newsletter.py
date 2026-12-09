@@ -98,9 +98,7 @@ def pick_images(lead: list[dict], art: dict | None) -> tuple[dict | None, dict]:
 
     cover = None
     if lead:
-        theme = (asg.get(lead[0]["id"]) or {}).get("theme") or matcher.classify(lead[0])["theme"]
-        photos = sorted((a for a in lib.values() if a["category"] == theme and a.get("tier") in (2, 3) and "banner" in a.get("roles", [])), key=lambda a: a["asset_id"])
-        cover = first_free([a["asset_id"] for a in photos] + cands(lead[0]))
+        cover = first_free(cands(lead[0]))  # V5.3：封面也只用配對引擎 80 分以上的候選（或品牌插圖）
     elif art:
         cover = first_free([art.get("cover") or ""] + [a["asset_id"] for a in lib.values() if a["category"] == (art.get("theme") or "banking") and a.get("tier") in (2, 3)])
     for e in lead[:2]:
@@ -155,8 +153,8 @@ def build(day: date | None = None) -> dict:
     quiz = pick_quiz(day, art and art["slug"])
 
     def ev(e):
-        ex = e.get("extract") or {}
-        return {"title": e["title"], "institution": e["institution"], "date": (e.get("published") or "")[:10], "url": e["url"],
+        ex = (not e.get("needs_review_extract") and e.get("extract")) or {}
+        return {"title": ex.get("title_zh") or e["title"], "institution": e["institution"], "date": (e.get("published") or "")[:10], "url": e["url"],
                 "summary": ex.get("summary_zh"), "impact": ex.get("financing_impact"), "web": f"{SITE}/daily/#{e['id']}"}
 
     sections = [

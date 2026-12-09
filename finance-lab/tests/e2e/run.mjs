@@ -94,7 +94,7 @@ for (const open of [false, true]) {
           search: pos('.hero2 .search'), sub: pos('.hero2 form.subform'), vh: innerHeight };
       });
       if (path === '/') check(`${vp} 首頁有圖片且完全不重複`, m.n > 0 && m.dup === 0, `${m.n} 張、重複 ${m.dup}`);
-      else check(`${vp} ${path} 有圖片；長清單用完圖庫才循環（重複間隔 ≥ 5 張）`, m.n > 0 && (m.dup === 0 || m.gap >= 5), `${m.n} 張、重複 ${m.dup}、最近間隔 ${m.gap}`);
+      else check(`${vp} ${path} 有圖片；圖片只用配對 80 分以上的候選，候選用完才循環且相鄰不重複（V5.3：準確優先於變化，間隔 ≥ 2）`, m.n > 0 && (m.dup === 0 || m.gap >= 2), `${m.n} 張、重複 ${m.dup}、最近間隔 ${m.gap}`);
       check(`${vp} ${path} 圖片皆標寬高（不位移）`, m.noSize === 0, String(m.noSize));
       const unlisted = m.ids.filter((id) => !id.startsWith('brand-') && !credits.includes(`id="${id}"`));
       check(`${vp} ${path} 照片皆列於圖片來源與授權頁`, unlisted.length === 0, unlisted.join(','));

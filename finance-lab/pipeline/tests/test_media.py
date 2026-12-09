@@ -59,11 +59,11 @@ class MatcherTest(unittest.TestCase):
         self.assertEqual(matcher.match(ev("e5", "金管會督促業者加強資安防護與半導體供應鏈融資", "金融監督管理委員會", "TW"), LIB, use_ai=False)["theme"], "tech")
 
     def test_institution_news_on_other_theme_prefers_theme_images(self):
-        # 央行發布的公債標售結果：主題是債券 → 先用債券圖片，央行大樓排在後面備用
+        # V5.3：台灣央行的公債標售 → 國家不明的債券圖片不到 80 分，改用發布機構（台灣央行）大樓
         m = matcher.match(ev("e8", "增額發行 10 年期中央政府建設公債開標結果", "中央銀行", "TW"), LIB, use_ai=False)
         self.assertEqual(m["theme"], "bonds")
-        self.assertEqual(m["candidates"][0], "bonds-cert-1")
-        self.assertIn("cbc-taipei-1", m["candidates"])
+        self.assertEqual(m["candidates"][0], "cbc-taipei-1")
+        self.assertNotIn("bonds-cert-1", m["candidates"])
 
     def test_tag_relevance_beats_country(self):
         lib = LIB + [asset("tech-park-tw", "tech", country="TW", tags=["科學園區"]), asset("tech-dc-1", "tech", tags=["資安", "資料中心"])]
@@ -86,7 +86,23 @@ class MatcherTest(unittest.TestCase):
         m1 = matcher.match(ev("e6", "央行公布外匯存底", "中央銀行", "TW"), LIB, use_ai=False)
         m2 = matcher.match(ev("e6", "央行公布外匯存底", "中央銀行", "TW"), LIB, use_ai=False)
         self.assertEqual(m1["candidates"], m2["candidates"])
-        self.assertEqual(m1["candidates"][-1], "brand-policy")
+        self.assertNotIn("brand-policy", m1["candidates"])  # 有 80 分以上的照片時不用品牌插圖
+        only_foreign = [a for a in LIB if a["country"] in ("US", "EU") or a["tier"] == 5]
+        m3 = matcher.match(ev("e6b", "央行公布外匯存底", "中央銀行", "TW"), only_foreign, use_ai=False)
+        self.assertEqual(m3["candidates"], ["brand-policy"]); self.assertEqual(m3.get("fallback"), "brand")
+
+    def test_v53_country_institution_era_exclusions(self):
+        lib = LIB + [asset("bk-us-hall", "banking", country="US", tags=["銀行"]),
+                     asset("bd-soviet", "bonds", tags=["債券"]) | {"title": "Облигация 1928"},
+                     asset("re-hsinchu-night", "realestate", country="TW", tags=["新竹", "住宅"])]
+        m = matcher.match(ev("v1", "金管會發布銀行業資本適足規定", "金融監督管理委員會", "TW", "銀行"), lib, use_ai=False)
+        self.assertNotIn("bk-us-hall", m["candidates"])          # 台灣金管會新聞不用美國銀行照片
+        m = matcher.match(ev("v2", "中央政府公債標售結果", "中央銀行", "TW", "債券"), lib, use_ai=False)
+        self.assertNotIn("bd-soviet", m["candidates"])           # 不用歷史外國債券
+        m = matcher.match(ev("v3", "Agencies issue mortgage rule for home loans", "Federal Reserve Board", "US", "房貸 住宅"), lib, use_ai=False)
+        self.assertNotIn("re-hsinchu-night", m["candidates"])    # 美國房貸政策不用新竹夜景
+        for c in m.get("scored", []):
+            self.assertGreaterEqual(c["score"], 80)
 
     def test_unknown_institution_falls_back_to_policy(self):
         m = matcher.match(ev("e7", "Speech", "Some Agency", None), LIB, use_ai=False)

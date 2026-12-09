@@ -71,51 +71,77 @@ def numbers_in(s: str) -> set[str]:
 
 
 def verify(item: dict, source_text: str, existing: list[dict]) -> tuple[str, list[str]]:
-    """回傳 (tier, 檢查紀錄)。tier：green／yellow／red。"""
-    checks, red = [], False
+    """回傳 (tier, 檢查紀錄)。tier：green／yellow／red。
+    兩段分開記錄在 item["verification"]：rules＝格式與發布規則（來源、日期、重複、推薦字眼）；
+    facts＝事實查證（AI 萃取的數字、摘要是否逐字對得上官方原文）。"""
+    rules, facts, red = [], [], False
     src_nums = numbers_in(source_text) | numbers_in(item["title"])
-    # 1 & 10 來源存在、連結有效
     if not source_text:
-        checks.append("✗ 原文無法讀取"); red = True
+        rules.append("✗ 原文無法讀取"); red = True
     else:
-        checks.append("✓ 來源連結有效且可讀取")
-    # 2 發布日期
+        rules.append("✓ 來源連結有效且可讀取")
     pub = item.get("published") or ""
     if not re.match(r"\d{4}-\d{2}-\d{2}", pub) or pub[:10] > now().date().isoformat():
-        checks.append("✗ 發布日期無法確認"); red = True
+        rules.append("✗ 發布日期無法確認"); red = True
     else:
-        checks.append(f"✓ 發布日期 {pub[:10]}")
+        rules.append(f"✓ 發布日期 {pub[:10]}")
     ex = item.get("extract")
     if ex:
-        # 3 生效日期
         if ex.get("effective_date") and not re.match(r"\d{4}-\d{2}-\d{2}", ex["effective_date"]):
-            checks.append("✗ 生效日期格式錯誤"); red = True
-        # 4、5 關鍵數字與百分比逐字比對
+            rules.append("✗ 生效日期格式錯誤"); red = True
+        bad = 0
         for n in ex.get("key_numbers", []):
             v = str(n.get("value", "")).replace(",", "")
             if v and not any(x in src_nums for x in numbers_in(v)):
-                checks.append(f"✗ 數字 {n.get('value')} 未出現在原文"); red = True
-        # 7 摘要中的數字都必須能在原文找到
-        stray = numbers_in(ex.get("summary_zh", "")) - src_nums - {str(now().year), str(now().year - 1)}
+                facts.append(f"✗ 數字 {n.get('value')} 未出現在原文"); red = True; bad += 1
+        if ex.get("key_numbers") and not bad:
+            facts.append(f"✓ {len(ex['key_numbers'])} 個關鍵數字都能在原文找到")
+        stray = set()
+        for k in ("summary_zh", "background", "change_before_after", "financing_impact", "title_zh"):
+            stray |= numbers_in(ex.get(k) or "") - src_nums - {str(now().year), str(now().year - 1)}
         if stray:
-            checks.append(f"✗ 摘要數字與原文不一致：{', '.join(sorted(stray))[:80]}"); red = True
+            facts.append(f"✗ 摘要或背景的數字與原文不一致：{', '.join(sorted(stray))[:80]}"); red = True
         else:
-            checks.append("✓ 摘要數字與原文一致")
-        # 8 投資推薦
+            facts.append("✓ 摘要、背景與影響說明中的數字都與原文一致")
         if ex.get("involves_investment_advice") or ADVICE.search(json.dumps(ex, ensure_ascii=False)):
-            checks.append("✗ 涉及投資推薦"); red = True
-    elif ADVICE.search(item["title"]):
-        checks.append("✗ 標題涉及投資推薦"); red = True
-    # 9 重複
+            rules.append("✗ 涉及投資推薦"); red = True
+    else:
+        facts.append("— 未做 AI 萃取：只發布官方標題與原文連結，沒有需要查證的摘要")
+        if ADVICE.search(item["title"]):
+            rules.append("✗ 標題涉及投資推薦"); red = True
     if any(e["url_key"] == item["url_key"] for e in existing):
-        checks.append("✗ 重複發布"); red = True
+        rules.append("✗ 重複發布"); red = True
+    item["verification"] = {"rules": rules, "facts": facts}
+    checks = rules + facts
     if red:
         return "red", checks
-    # 6 適用範圍、法規解釋、政策變更 → 人工審核
     if (ex and ex.get("involves_policy_change")) or POLICY.search(item["title"]):
         checks.append("△ 涉及政策變更或法規，需人工審核")
         return "yellow", checks
     return "green", checks
+
+
+def backfill(events: list[dict], slugs: list[str], n: int = 8) -> int:
+    """處理佇列：已發布但還沒有 AI 萃取的近期公告，每次補做最多 n 則；
+    補做結果必須重新通過事實查證，否則保留原狀（只顯示標題與原文連結）。"""
+    if not ai.available():
+        return 0
+    done = 0
+    for e in [x for x in events if not x.get("extract")][:n]:
+        text = source_text(e["url"])
+        ex = ai.extract({**e, "text": text}, slugs) if text else None
+        if not ex:
+            continue
+        trial = {**e, "extract": ex}
+        tier, checks = verify(trial, text, [])
+        if tier == "red":
+            log("events", "warn", f"AI 補萃取未通過事實查證，保留原狀：{e['url']}")
+            continue
+        e.update(extract=ex, method="ai", checks=checks, verification=trial["verification"])
+        if tier == "yellow" and e.get("review_status") != "approved":
+            e["needs_review_extract"] = True  # 已發布的公告不撤下，但 AI 解讀待人工確認前不顯示
+        done += 1
+    return done
 
 
 def source_text(url: str) -> str:
@@ -173,6 +199,7 @@ def run(max_new: int = 25) -> dict:
         else:
             item["review_status"] = "pending" if tier == "yellow" else "blocked"
             queue.append(item)
+    counts["backfill"] = backfill(events, slugs)
     # 套用人工審核決定：通過的黃色內容才移到已發布
     dec = apply_decisions(queue)
     for q in list(queue):
