@@ -61,10 +61,11 @@
 | `r-twd-deposit` | 銀行大樓外觀（情境示意） | [Taipei Taiwan Central-Bank-of-the-Republic-of-Chin](https://commons.wikimedia.org/wiki/File:Taipei_Taiwan_Central-Bank-of-the-Republic-of-China-02.jpg) | CEphoto, Uwe Aranas | CC BY-SA 3.0 |
 | `r-usd-deposit` | 美元紙鈔（情境示意） | [US banknotes including large denominations.png](https://commons.wikimedia.org/wiki/File:US_banknotes_including_large_denominations.png) | Federal Reserve | Public domain |
 | `r-vending-machine` | 自動販賣機（情境示意） | [Carrefour San Min Store smart vending machines 202](https://commons.wikimedia.org/wiki/File:Carrefour_San_Min_Store_smart_vending_machines_20220528.jpg) | 玄史生 | CC0 |
+| `r-whole-unit-rental` | 明亮的住宅餐廳與客廳（情境示意） | [Dining Room](https://stocksnap.io/photo/dining-room-DYTXNUKGP2) | Kelly Ishmael | CC0 |
 | `r-withdraw-4pct` | 存錢筒與計算機（情境示意） | [Piggy Bank](https://stocksnap.io/photo/piggy-bank-ZLEVSWFWZC) | Artsy Crafty | CC0 |
 | `r-yacht-charter` | 海灣上的帆船（情境示意） | [Sail Boats](https://stocksnap.io/photo/sail-boats-QX7KLDWFP2) | Mike Moloney | CC0 |
 | `r-youtube-channel` | 架在腳架上的攝影機（情境示意） | [Videography Apparatus.jpg](https://commons.wikimedia.org/wiki/File:Videography_Apparatus.jpg) | alMalsamo Produções | CC BY-SA 2.0 |
 
-共 60 張。`r-whole-unit-rental` 已改選 c-residential #7（CC0），由 GitHub Actions 重新下載轉檔中。
+共 61 張。
 
 CC BY／CC BY-SA 圖片在網站圖上以小字標示作者與授權（`.credit`），並在圖片授權頁列出原頁連結。
