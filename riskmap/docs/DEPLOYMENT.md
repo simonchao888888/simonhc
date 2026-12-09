@@ -37,11 +37,22 @@ git commit -m "risk-map 回滾至 V1" && git push origin main
 ```
 `riskmap/backup_v1/index.html` 與 `og.jpg` 另有備份（SHA256SUMS 可驗證）。回滾後 Worker 快取約 5 分鐘內更新；如需立即生效，在 Cloudflare 後台對 `/risk-map/*` 清除快取。
 
-## 每日資料更新（Mac mini）
-- 腳本：`riskmap/ops/daily_update.sh`（只抓消防署新公告到審核佇列，**不自動公開、不 push**）。
-- 排程：`riskmap/ops/com.simonhc.riskmap.daily.plist`（launchd，每天 07:17）。安裝步驟寫在 plist 註解。
-- 審核後發布：`python3 -m pipeline.run build && python3 site/build_site.py && python3 docs/gen_docs.py`，執行測試，再 commit／push（正式發布仍需人工確認）。
-- 建議節奏：每日抓取→佇列；每週人工審核一次並發布；每月 `docs/gen_docs.py` 更新涵蓋率、檢查來源健康度。
+## 每日資料更新（Mac）
+在負責每日更新的 Mac（建議 Mac mini）打開「終端機」，貼上一行：
+```bash
+curl -fsSL https://raw.githubusercontent.com/simonchao888888/simonhc/main/riskmap/ops/install_mac.sh | bash
+```
+安裝程式會：找到可用的 Python 3 → 建立 `~/riskmap-daily/` → 立即試跑一次並顯示結果 → 設定 launchd 每天 07:17 執行（`com.simonhc.riskmap.daily`，睡眠錯過會補跑）→ 結果寫在 `~/riskmap-daily/安裝結果.txt`（也複製一份到「下載」）。可重複執行，重跑等於修復。
+
+每日工作（`riskmap/ops/daily_update.sh`）：
+1. 從 GitHub 下載最新程式與「已收錄事件」清單（先驗證能載入才替換；失敗就沿用現有版本）。程式修正推上 main 後，隔天自動生效。
+2. 抓消防署災情訊息最新 3 頁 → 新的致死事件只寫入 `review_queue_candidates.json` 與 `~/riskmap-daily/待審核清單.txt`，**不自動公開、不推送任何東西**；自殺與無死亡公告自動排除；已收錄或已在佇列的不重複加入。
+3. 每週一檢查消防署火災開放資料是否出了新年度檔案（目前收錄到 2024）。
+4. 有新候選或抓取失敗時跳出 macOS 通知；紀錄保留 30 天（`~/riskmap-daily/logs/`）。
+
+審核與發布：把待審清單交給 Claude（或自行查看公告連結）→ 確認後在佇列 JSON 該筆加上 `"status": "published"` 或 `"rejected"`（不要刪除，避免隔天又出現）→ 已確認事件加入 `riskmap/data/raw/nfa_official_rows.json` → `python3 -m pipeline.run build && python3 site/build_site.py && python3 docs/gen_docs.py` → 測試 → commit／push（正式發布仍需人工確認）。
+
+解除安裝：`bash ~/riskmap-daily/uninstall.sh`。
 
 ## 秘密資訊
 repo 內沒有任何 API Key、密碼或權杖（已用 `git grep -nE "(api[_-]?key|secret|token|password)\s*[:=]"` 檢查）。未來的 D1、Resend、Turnstile 金鑰一律放 Cloudflare Worker Secrets，不進 GitHub。

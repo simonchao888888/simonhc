@@ -31,7 +31,7 @@ node tests/e2e.mjs http://localhost:8766/risk-map/   # 43 項功能測試（需�
 Staging 版（全部連結指向 index.html，可在檔案預覽環境瀏覽）：`python3 site/build_site.py --staging --out /tmp/staging/risk-map`
 
 ## 每日更新
-`python3 -m pipeline.run fetch-notices`：讀消防署災情訊息公告 → 新事件只進 `data/review_queue_candidates.json`，**不會自動公開**；人工審核後再 `build`。排程方式見 DEPLOYMENT.md。
+Mac 一行安裝：`curl -fsSL https://raw.githubusercontent.com/simonchao888888/simonhc/main/riskmap/ops/install_mac.sh | bash`（每天 07:17 抓消防署公告 → 審核佇列，**不會自動公開**；每週檢查開放資料新年度）。細節見 DEPLOYMENT.md。
 
 ## 文件索引
 AUDIT_V1・PRD_V2・ARCHITECTURE・DESIGN_SYSTEM・DATA_SOURCES・DATA_COVERAGE・DATA_GOVERNANCE・DATABASE_SCHEMA・API_SPEC・DEPLOYMENT・COST_ESTIMATION・LEGAL_REVIEW_CHECKLIST・UI_REVIEW・TEST_REPORT・BLOCKERS・CHANGELOG・progress.json

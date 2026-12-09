@@ -59,10 +59,44 @@ def fetch_notices(pages=5):
     old = load(q) if q.exists() else []
     known = {c['row'][8] for c in old}
     old += [c for c in cand if c['row'][8] not in known]
+    added = [c for c in cand if c['row'][8] not in known]
     dump(q, old)
-    print(f'新候選 {len(cand)} 筆，全部進審核佇列（不自動公開）；任務結果：', [r['status'] for r in res])
+    st = [r['status'] for r in res]
+    dump(DATA / 'state/last_fetch.json', dict(at=now_iso(), new_candidates=len(added), queue_total=len(old), jobs=st,
+                                              parsed_items=sum(r.get('items') or 0 for r in res),
+                                              ok=bool(st) and all(x == 'ok' for x in st) and sum(r.get('items') or 0 for r in res) > 0))
+    write_review_txt(old)
+    print(f'新候選 {len(added)} 筆，全部進審核佇列（不自動公開）；佇列共 {len(old)} 筆；任務結果：', st)
+    return len(added)
+def write_review_txt(queue):
+    """給人看的待審清單（每次重寫）。審核後請在 JSON 加上 "status": "published" 或 "rejected"，不要刪除，避免下次又出現。"""
+    from .fire_data_import import NOTICE as url
+    pend = [c for c in queue if c.get('status') not in ('published', 'rejected')]
+    lines = [f'台灣凶宅資料研究所｜待審核候選事件（{now_iso()[:16]}）', f'待審 {len(pend)} 筆；這些事件尚未公開，需人工確認後才會上網站。', '']
+    for c in pend:
+        r = c['row']
+        lines += [f"- {c['published']}｜{r[1]}{r[2]}{r[3]}｜{r[5]}｜死亡 {r[6] or '待確認'}{'｜需特別確認' if c.get('needs_review') else ''}", f"  {c['title']}", f'  {url.format(r[8])}', '']
+    (DATA.parent / '待審核清單.txt').write_text('\n'.join(lines), encoding='utf-8')
+def check_opendata():
+    """檢查消防署火災開放資料是否出了新年度檔案（目前已匯入 2013–2024）。"""
+    import re
+    from . import source_connector as SC
+    res = SC.opendata_resources()
+    names = sorted({(d or u or '').strip() for d, u in res})
+    def newer(n):
+        ys = [int(y) for y in re.findall(r'(?<!\d)(\d{3,4})(?!\d)', n)]
+        return any(114 <= y <= 200 or 2025 <= y <= 2100 for y in ys)
+    st = DATA / 'state/opendata_seen.json'
+    old = set(load(st)) if st.exists() else set()
+    fresh = [n for n in names if n not in old and newer(n)]
+    dump(st, sorted(old | set(names)))
+    dump(DATA / 'state/last_opendata.json', dict(at=now_iso(), files=len(names), new_year_files=fresh))
+    print(f'消防署火災開放資料：共 {len(names)} 個檔案；' + (f'發現新年度檔案 {len(fresh)} 個：' + '、'.join(fresh) if fresh else '沒有新年度檔案'))
+    return fresh
 if __name__ == '__main__':
     cmd = sys.argv[1] if len(sys.argv) > 1 else 'build'
     if cmd == 'build':
         r = build(); print({k: r[k] for k in ('published', 'review_queue', 'merged_pairs', 'verification_changes')}); print(r['totals'])
     elif cmd == 'fetch-notices': fetch_notices(int(sys.argv[2]) if len(sys.argv) > 2 else 5)
+    elif cmd == 'check-opendata': check_opendata()
+    else: sys.exit(f'未知指令：{cmd}（可用：build、fetch-notices、check-opendata）')

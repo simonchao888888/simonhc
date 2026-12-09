@@ -2,6 +2,12 @@
 共通機制：逾時、指數退避重試、速率限制、每個來源各自失敗不影響其他來源。"""
 import re, time, csv, io, json, urllib.request, urllib.error
 UA = {'User-Agent': 'simonhc-riskmap/2.0 (+https://simonhc.com/risk-map/methodology/)'}
+def _curl(url, timeout):
+    """macOS 內建 curl 使用系統憑證庫；Python 憑證設定不完整時當備援。"""
+    import shutil, subprocess
+    if not shutil.which('curl'): return None
+    r = subprocess.run(['curl', '-fsSL', '--max-time', str(timeout), '-A', UA['User-Agent'], url], capture_output=True)
+    return r.stdout if r.returncode == 0 else None
 def http_get(url, timeout=30, retries=4, min_interval=0.5, _last=[0.0]):
     wait = max(0.0, min_interval - (time.time() - _last[0]))
     if wait: time.sleep(wait)
@@ -9,11 +15,14 @@ def http_get(url, timeout=30, retries=4, min_interval=0.5, _last=[0.0]):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout) as r:
                 _last[0] = time.time(); return r.read()
-        except (urllib.error.URLError, TimeoutError) as e:
+        except (urllib.error.URLError, TimeoutError, OSError) as e:
+            body = _curl(url, timeout)
+            if body: _last[0] = time.time(); return body
             if i == retries - 1: raise
             time.sleep(2 ** i)            # 1, 2, 4 秒退避
 # ---------- 消防署災情訊息 ----------
-NOTICE_LIST = 'https://www.nfa.gov.tw/cht/index.php?code=list&ids=22&page={}'
+import os
+NOTICE_LIST = os.environ.get('RISKMAP_NOTICE_LIST', 'https://www.nfa.gov.tw/cht/index.php?code=list&ids=22&page={}')
 ROW = re.compile(r'<tr>\s*<td><a href="[^"]*article_id=(\d+)"[^>]*>([^<]+)</a></td>[\s\S]*?(\d{3})-(\d\d)-(\d\d)')
 def parse_notice_list(html):
     return [dict(id=int(m[1]), title=m[2].replace('\u200b', '').strip(), published=f'{int(m[3]) + 1911}-{m[4]}-{m[5]}') for m in ROW.finditer(html)]
@@ -42,7 +51,7 @@ def notice_to_row(n):
     row = [y, (m[3] if m else '').replace('臺', '台'), m[4] if m else '', road, f'{mo:02d}{day:02d}', cat, dead or None, '', n['id']]
     return row, review
 # ---------- 消防署火災開放資料 ----------
-DATASET_API = 'https://data.gov.tw/api/v2/rest/dataset/13764'
+DATASET_API = os.environ.get('RISKMAP_DATASET_API', 'https://data.gov.tw/api/v2/rest/dataset/13764')
 def opendata_resources():
     d = json.loads(http_get(DATASET_API))
     return [(r.get('resourceDescription'), r.get('resourceDownloadUrl')) for r in d['result']['distribution']]
