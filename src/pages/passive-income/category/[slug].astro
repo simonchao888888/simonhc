@@ -49,4 +49,5 @@ const jsonld = { '@context': 'https://schema.org', '@type': 'CollectionPage', na
       <a class="icard" href={`${BASE}category/${next.id}/`} style="flex-direction:row"><div class="im" style="flex:0 0 38%;aspect-ratio:auto"><PiImg im={catImg(next.id)} sizes="200px" /></div><div class="bd"><span class="caption">下一類</span><h3>{next.name}</h3></div></a>
     </nav>
   </div>
+  <script>addEventListener('load', () => (window as any).piTrack?.('pi_cat_view'));</script>
 </PiLayout>

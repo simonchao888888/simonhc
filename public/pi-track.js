@@ -12,6 +12,9 @@
       else fetch('/api/event', { method: 'POST', body: body, headers: { 'content-type': 'application/json' }, keepalive: true }).catch(function () {});
     } catch (e) {}
   };
+  // 回訪：距離上次造訪超過 12 小時記一次（只存時間戳於本機）
+  try { var LV = 'pi_last_visit', now = Date.now(), last = +localStorage.getItem(LV) || 0; if (last && now - last > 432e5) window.piTrack('pi_return'); localStorage.setItem(LV, String(now)); } catch (e) {}
+  window.addEventListener('pi:fav', function () { window.piTrack('pi_fav'); });
   document.addEventListener('click', function (ev) {
     var el = ev.target.closest && ev.target.closest('[data-pi-ev]');
     if (el) window.piTrack(el.getAttribute('data-pi-ev'));

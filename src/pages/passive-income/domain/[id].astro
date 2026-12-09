@@ -63,4 +63,5 @@ const jsonld = { '@context': 'https://schema.org', '@type': 'CollectionPage', na
       {cands.map((c) => <tr><td style="min-width:150px">{c.entry ? <a href={`${BASE}${c.entry}/`}><b>{c.name}</b></a> : <a href={`${BASE}category/${c.cat20}/#${c.id}`}><b>{c.name}</b></a>}</td><td>{c.how}</td><td><span class={`pill ${['inv', 'rent', 'op'].includes(c.nature) ? 'gold' : 'fin'}`}>{natureLabel[c.nature]}</span></td><td><span class={`st st-${c.status}`}>{c.level}・{c.status}</span></td></tr>)}
     </tbody></table></div>
   </div>
+  <script>addEventListener('load', () => (window as any).piTrack?.('pi_cat_view'));</script>
 </PiLayout>

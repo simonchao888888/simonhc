@@ -1,0 +1,31 @@
+---
+import PiShell from '../../components/PiShell.astro';
+import PiForm from '../../components/PiForm.astro';
+import { BASE } from '../../lib/pi';
+const plans = [
+  { id: 'free', name: '免費會員', price: '0 元', ev: 'pi_newsletter', items: ['全部百科與研究初稿', '全部試算工具與比較', '收藏與個人儀表板（本機儲存）', '研究週報'], cta: '目前就能使用', href: BASE + 'my/' },
+  { id: 'pro', name: 'Pro 會員（構想中）', price: '299 元／月（測試價格）', ev: 'pi_pay_299', items: ['進階試算：多資產組合、貸款與稅務情境', '研究報告 PDF 匯出', '雲端同步儀表板（需另行隱私審查）', '市場行情變動通知'], cta: '我有興趣', href: '#survey' },
+  { id: 'research', name: '研究會員（構想中）', price: '699 元／月（測試價格）', ev: 'pi_pay_699', items: ['Pro 全部功能', '每月深度研究（L3 實戰研究）', '經營者訪談完整版', '研究資料下載（CSV）'], cta: '我有興趣', href: '#survey' },
+];
+---
+<PiShell title="會員方案需求調查" description="Simon 被動收入研究所會員方案構想：免費會員、Pro 299 元／月、研究會員 699 元／月（測試價格）。目前只做需求調查，不收費、不扣款。" active="" crumbs={[['會員方案需求調查']]}>
+  <header class="pagehead"><span class="eyebrow">Membership・demand test</span><h1>會員方案：先問你，再決定做不做</h1>
+    <p class="lead">研究所目前<b>完全免費</b>。下面兩個付費方案只是構想，價格是測試價；<b>不會收費、不會要求信用卡</b>。按「我有興趣」只會匿名記一次點擊，幫助我們判斷值不值得做。</p></header>
+  <div class="plans">
+    {plans.map((p) => (
+      <section class={`panel plan ${p.id}`}><h2>{p.name}</h2><p class="price">{p.price}</p><ul class="dots">{p.items.map((x) => <li>{x}</li>)}</ul><a class={`btn ${p.id === 'free' ? 'ghost' : ''}`} href={p.href} data-pi-ev={p.ev}>{p.cta}</a></section>))}
+  </div>
+  <p class="caption">本站不提供個人化金融商品推薦，也不銷售任何金融商品；未來若推出顧問服務，僅限一般資訊與資產活化規劃討論，涉及法律與稅務問題會請合格專業人員確認。</p>
+  <h2 id="survey" style="margin-top:var(--s6)">付費意願調查（約 1 分鐘）</h2>
+  <PiForm id="payform" tag="付費意願調查" title="你會為哪些功能付費？" intro="匿名填寫即可；留 Email 只用來通知調查結果。" submit="送出調查"
+    fields={[['plan', '最有興趣的方案', 'select', ['免費就夠', 'Pro 299 元／月', '研究會員 699 元／月', '單次購買研究報告', '一對一顧問'], true], ['price', '你覺得合理的月費', 'select', ['不會付費', '100 元以下', '100～299 元', '300～699 元', '700 元以上']], ['feature', '最想要的功能', 'textarea', [], true]]} />
+  <h2 style="margin-top:var(--s6)">資產活化顧問服務（需求登記）</h2>
+  <PiForm id="consultform" tag="顧問諮詢需求" title="想找 Simon 討論資產活化？" intro="目前只登記需求、評估是否開設，不收費、不承諾回覆時間。" submit="登記需求"
+    fields={[['asset', '想討論的資產', 'select', ['房屋／店面', '土地', '股票／ETF', '設備／車輛', '其他'], true], ['topic', '想討論的問題', 'textarea', [], true]]} />
+</PiShell>
+<style>
+  .plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3)}
+  .plan{display:flex;flex-direction:column;gap:8px}.plan h2{font-size:20px;margin:0}.plan .price{font-family:var(--f-num);font-size:24px;color:var(--navy);font-weight:700;margin:0}
+  .plan ul{flex:1}.plan.pro{border-top:4px solid var(--gold)}
+  @media(max-width:860px){.plans{grid-template-columns:1fr}}
+</style>

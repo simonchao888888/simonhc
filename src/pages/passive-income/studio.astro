@@ -1,0 +1,33 @@
+---
+import PiShell from '../../components/PiShell.astro';
+import { entries, metricsById, srcById, BASE } from '../../lib/pi';
+import { drafts, cardSvg } from '../../lib/pi-content';
+const list = entries.map((e) => ({ e, d: drafts(e, metricsById[e.id], srcById) }));
+const readyN = list.filter((x) => x.d.ready).length;
+---
+<PiShell title="內容工作台（內部）" description="研究資料自動產生的 Facebook 貼文、短影音腳本、電子報摘要、研究圖卡與 SEO 摘要草稿；全部需經人工審核後才可發布。" active="" crumbs={[['內容工作台']]} noindex>
+  <header class="pagehead"><span class="eyebrow">Content studio・internal</span><h1>內容工作台：研究 → 社群草稿</h1>
+    <p class="lead">每份研究自動產生 5 種草稿：Facebook 貼文、30～60 秒短影音腳本、電子報摘要、研究重點圖卡、SEO 摘要。依規則樣板產生，不使用付費 AI，<b>不會自動發文</b>。只有收益錨定市場數據、且有 A／B 級來源的研究標示「可進入審核」（{readyN}／{list.length}）。</p></header>
+  <div class="callout">發布前檢查：① 數字與研究頁一致 ② 來源日期仍有效 ③ 沒有暗示保證收益或「最佳投資」④ Simon 確認語氣與個人經歷描述。本頁不對外連結、不被搜尋引擎收錄。</div>
+  {list.map(({ e, d }) => (
+    <details class="panel studio" id={e.id}>
+      <summary><b>{e.name}</b> <span class={`pill ${d.ready ? 'gold' : 'warn'}`}>{d.ready ? '可進入審核' : '資料不足，暫不發布'}</span> <span class="pill">草稿・待審核</span></summary>
+      <div class="studio-grid">
+        <div>
+          <h3>Facebook 貼文</h3><textarea readonly rows="12">{d.facebook}</textarea>
+          <h3>電子報摘要</h3><textarea readonly rows="4">{d.newsletter}</textarea>
+          <h3>SEO 摘要</h3><p><b>{d.seo.title}</b><br /><span class="caption">{d.seo.description}</span></p>
+          <h3>短影音腳本（60 秒）</h3>
+          <table class="t"><thead><tr><th>時間</th><th>畫面</th><th>口白</th></tr></thead><tbody>{d.video.map((r) => <tr><td style="white-space:nowrap">{r.t}</td><td>{r.v}</td><td>{r.s}</td></tr>)}</tbody></table>
+        </div>
+        <div><h3>研究重點圖卡（1080×1350）</h3><div class="card-prev"><Fragment set:html={cardSvg(d.card)} /></div><p><a href={`${BASE}${e.id}/`}>研究頁</a></p></div>
+      </div>
+    </details>))}
+</PiShell>
+<style>
+  .studio{margin:12px 0}.studio summary{cursor:pointer;display:flex;gap:8px;align-items:center;flex-wrap:wrap;min-height:44px}
+  .studio-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;margin-top:12px}
+  .studio textarea{width:100%;font:inherit;font-size:14px;padding:10px;border:1px solid var(--line);border-radius:var(--r1);background:#fff}
+  .studio h3{font-size:16px;margin:14px 0 6px}.card-prev svg{width:100%;height:auto;border:1px solid var(--line);border-radius:var(--r1)}
+  @media(max-width:860px){.studio-grid{grid-template-columns:1fr}}
+</style>

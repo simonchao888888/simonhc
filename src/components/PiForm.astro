@@ -37,7 +37,7 @@ const { id, tag, title, intro, fields, submit = '送出', cat = '其他建議' }
         const j = await r.json().catch(() => ({}));
         if (!r.ok || !j.ok) throw new Error(j.error || '送出失敗');
         f.reset(); out.className = 'fmsg ok'; out.textContent = '已收到，謝謝！Simon 會在整理後回覆（若有留 Email）。';
-        (window as any).piTrack?.('pi_form', { tag: f.dataset.tag });
+        (window as any).piTrack?.(({ '資產活化諮詢': 'pi_activation_req', '案例投稿': 'pi_case_submit', '顧問諮詢需求': 'pi_want_consult', '付費意願調查': 'pi_pay_intent' } as Record<string, string>)[f.dataset.tag!] || 'pi_form');
       } catch (err: any) {
         out.className = 'fmsg err'; out.textContent = (err?.message && err.message !== 'Failed to fetch' ? err.message : '目前無法連線（預覽版不會真的送出）') + '，也可以來信 simon.chao888@gmail.com。';
       } finally { btn.disabled = false; btn.textContent = label0; }

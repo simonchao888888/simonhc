@@ -1,13 +1,29 @@
 ---
 import PiShell from '../../components/PiShell.astro';
 import { entries, sources, candidates, cats, candByCat, metricsById, BASE, modelVersion } from '../../lib/pi';
-import { CQI_WEIGHTS, RISK_FREE, RISK_PREMIUM_STEP, DEFAULT_MARGINAL, TAX_BRACKETS_115 } from '../../lib/pi-calc.mjs';
+import { CQI_WEIGHTS, RISK_FREE, RISK_PREMIUM_STEP, DEFAULT_MARGINAL, TAX_BRACKETS_115, DCI_RANK_MIN, BENCHMARK, REPL_WEIGHTS, REPL_LABELS } from '../../lib/pi-calc.mjs';
 const used = new Set(entries.flatMap((e) => [...e.sources, ...e.facts.map((f: any) => f.src)]));
 const grades = ['A', 'B', 'C'].map((g) => [g, sources.filter((s) => s.grade === g && used.has(s.id)).length]);
 ---
 <PiShell title="研究方法、評分模型與資料來源" description="Simon 被動收入研究所的研究流程、CQI 現金流品質指數、CSE／TROI／CSI／RCI 公式、正式排名門檻、壓力測試、稅務模型與資料來源分級。" active="methodology" crumbs={[['研究方法與評分']]}>
   <h1>研究方法與評分模型</h1>
   <p class="lead2">我們只用查得到的資料。查不到的標「待查證」；用到假設的地方明寫「假設」，並且不拿假設去算分數。</p>
+
+  <h2 id="v1">評分模型 V1.0：四個獨立核心維度</h2>
+  <p>四個維度分開呈現、<b>不互相加總</b>，也都不代表「是否適合你」或投資推薦。</p>
+  <div class="pi-tw"><table class="t"><thead><tr><th scope="col">維度</th><th scope="col">回答的問題</th><th scope="col">組成</th><th scope="col">標示方式</th></tr></thead><tbody>
+    <tr><th scope="row">CQI 現金流品質</th><td>這筆現金流穩不穩、安不安全、效率如何？</td><td>本金安全、穩定性、可複製性、被動程度、淨收益效率、進入門檻、流動性、抗衰退（權重見下方公式）</td><td>0～100＋文字等級：優質（≥70）／良好（≥55）／普通（≥40）／偏弱</td></tr>
+    <tr><th scope="row">RCI 可複製性</th><td>再做一次能不能得到同樣結果？</td><td>資本複製能力與商業系統複製能力；六項拆解：{Object.entries(REPL_WEIGHTS).map(([k, w]) => `${REPL_LABELS[k]} ${Math.round((w as number) * 100)}%`).join('、')}</td><td>0～100</td></tr>
+    <tr><th scope="row">PI 被動程度</th><td>實際要花多少時間與心力？</td><td>研究員評等 40%（客服、維修、委外程度）、實際管理工時 40%、專業與創辦人依賴 20%</td><td>0～100</td></tr>
+    <tr><th scope="row">DCI 資料可信度</th><td>這些數字有多可信？</td><td>來源權威性 30%、資料期間 20%、樣本數 15%、可重現性 20%、人工審核 15%（未經 Simon 審核者此項為 0）</td><td>0～100＋高（≥70）／中（≥50）／低</td></tr>
+  </tbody></table></div>
+  <p class="caption">為避免混淆，CQI 不再使用 A／B／C／D 字母；A／B／C 只用在「資料來源等級」（A 官方、B 主流媒體與比價、C 二手整理）。</p>
+  <h3>正式排名資料資格</h3>
+  <ul class="dots"><li>收益情境錨定市場數據（不是假設）</li><li>DCI ≥ {DCI_RANK_MIN}</li><li>近 24 個月內至少 1 筆 A／B 級來源數據</li><li>基準淨現金流 &gt; 0</li><li>收入本質屬投資收益、租賃收入或營運利潤（融資、提領、制度給付不排名）</li><li>非限時優惠</li></ul>
+  <h3>比較基準與假設</h3>
+  <p>淨收益效率以「{BENCHMARK.label} {(BENCHMARK.rate * 100).toFixed(2)}%（{BENCHMARK.date}）」為基準，資料更新時只需改一處，測試會檢查與查證事實一致。本金風險每高一級要求多 {(RISK_PREMIUM_STEP * 100).toFixed(1)} 個百分點是<b>本站假設</b>，不是市場統計。定存的風險另外揭露存款保險上限（同一家銀行本金加利息合計 300 萬元）、通膨與外幣匯率。</p>
+  <h3>邊界條件</h3>
+  <ul class="dots"><li>基準淨現金流 ≤ 0：壓力存續指數 CSI 標示「不適用」，CQI 穩定性以 0 分計</li><li>管理時間為 0：TROI（每小時淨收益）標示「不適用」，不除以零</li><li>成本已含汰換準備或折舊者，不再另扣本金回收，避免重複扣除</li><li>網頁、試算器、圖表與測試使用同一份計算引擎（src/lib/pi-calc.mjs）</li></ul>
 
   <h2>研究流程</h2>
   <ol class="steps">
@@ -99,5 +115,5 @@ const grades = ['A', 'B', 'C'].map((g) => [g, sources.filter((s) => s.grade === 
   <p class="muted">驗證程度：L1 口述、L2 提供部分單據、L3 提供完整報稅或帳務資料。目前收錄 0 筆。</p>
 
   <h2>版本紀錄</h2>
-  <ul class="dots"><li>v0.3（2026-12-09）：SPI 改為 CQI，權重改為本金安全 20／穩定 15／可複製 20／被動 15／收益效率 10／門檻 5／流動 5／抗衰退 10；收益分數改用風險調整門檻；新增正式排名門檻、收入本質分開排名、多維壓力測試；高股息 ETF 改以可持續配息計算、只對股利所得計稅；REITs 稅制 10% 分離課稅；4% 法則改列資產提領。</li><li>v0.2（2026-12-08）：新增「經濟淨收益率」，耗損型資產扣除本金回收後才計分（修正光電收益率高估）；新竹店面、車位、包租代管改用實價登錄原始檔；ETF、REITs、光電費率更新。</li><li>v0.1（2026-12-07）：第一版公式；30 種研究初稿；SPI 權重 收益 20／被動 20／安全 25／CSI 15／流動 10／RCI 10；高本金風險等級上限 B。</li></ul>
+  <ul class="dots"><li>V1.0（2026-12-09）：四個獨立維度 CQI／RCI／PI／DCI；CQI 改文字等級；排名改為資料資格檢查（DCI、近期 A／B 來源、淨現金流為正）；CSI 與 TROI 邊界修正；比較基準可更新；定存補上存保與通膨。</li><li>v0.3（2026-12-09）：SPI 改為 CQI，權重改為本金安全 20／穩定 15／可複製 20／被動 15／收益效率 10／門檻 5／流動 5／抗衰退 10；收益分數改用風險調整門檻；新增正式排名門檻、收入本質分開排名、多維壓力測試；高股息 ETF 改以可持續配息計算、只對股利所得計稅；REITs 稅制 10% 分離課稅；4% 法則改列資產提領。</li><li>v0.2（2026-12-08）：新增「經濟淨收益率」，耗損型資產扣除本金回收後才計分（修正光電收益率高估）；新竹店面、車位、包租代管改用實價登錄原始檔；ETF、REITs、光電費率更新。</li><li>v0.1（2026-12-07）：第一版公式；30 種研究初稿；SPI 權重 收益 20／被動 20／安全 25／CSI 15／流動 10／RCI 10；高本金風險等級上限 B。</li></ul>
 </PiShell>

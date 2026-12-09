@@ -217,6 +217,6 @@ const chartMeta = (unit: string) => `單位：${unit} ／ 資料期間：${perio
     const fb = document.querySelector<HTMLButtonElement>('[data-fav]'), cb = document.querySelector<HTMLButtonElement>('[data-cmp]'), msg = document.querySelector('[data-cmpmsg]') as HTMLElement;
     if (fb) { const id = fb.dataset.fav!; const set = (on: boolean) => { fb.setAttribute('aria-pressed', String(on)); fb.textContent = on ? '已收藏' : '收藏這份研究'; }; set(isFav(id)); fb.addEventListener('click', () => set(toggleFav(id))); }
     if (cb) { const id = cb.dataset.cmp!; const set = () => { const on = cmps().includes(id); cb.setAttribute('aria-pressed', String(on)); cb.textContent = on ? '已加入比較' : '加入比較'; msg.innerHTML = cmps().length ? `比較清單 ${cmps().length}/4：<a href="/passive-income/compare/?ids=${cmps().join(',')}">前往比較</a>` : ''; }; set(); cb.addEventListener('click', () => { const r = toggleCmp(id); if (!r.ok) msg.textContent = '比較清單已滿（最多 4 項）'; else set(); }); }
-    (window as any).piTrack?.('pi_view');
+    addEventListener('load', () => (window as any).piTrack?.('pi_view'));
   </script>
 </PiLayout>

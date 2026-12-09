@@ -2,23 +2,30 @@
 import PiShell from '../../components/PiShell.astro';
 import PiForm from '../../components/PiForm.astro';
 import PiImg from '../../components/PiImg.astro';
-import { entries, srcById, BASE, entryImg } from '../../lib/pi';
-const cases = entries.flatMap((e) => (e.cases || []).map((c: any) => ({ ...c, e })));
+import casesRaw from '../../data/passive_income/cases.json';
+import { BASE, entryImg, entryById } from '../../lib/pi';
+const { items, fields } = casesRaw as { items: any[]; fields: [string, string][] };
+const T = ['成功', '失敗', '警訊'];
+const N = (t: string) => items.filter((c) => c.type === t).length;
 const gradeCls = (g: string) => (g === 'A' ? 'src-a' : g === 'B' ? 'src-b' : 'src-c');
 ---
-<PiShell title="實戰案例：公開可查證的經營實例" description={`收錄 ${cases.length} 則公開可查證的被動收入經營實例（附來源與等級），以及案例投稿表單。本站不虛構案例、不捏造報酬率。`} active="cases" crumbs={[['實戰案例']]}>
-  <header class="pagehead"><span class="eyebrow">Real cases</span><h1>實戰案例</h1><p class="lead">目前收錄 {cases.length} 則公開報導或業者揭露的實例，每則都附來源與等級。本站不虛構案例、不捏造報酬率；尚未有經 Simon 訪談審核的 L3 實戰案例。</p></header>
-  <h2>公開可查證的實例（{cases.length}）</h2>
-  <div class="rgrid">
-    {cases.map((c: any) => (
-      <article class="icard"><div class="im"><PiImg im={entryImg(c.e)} sizes="(max-width: 860px) 100vw, 33vw" /></div>
-        <div class="bd"><span class="pill gold" style="align-self:flex-start">{c.type}</span><h3>{c.title}</h3><p>{c.summary}</p>
-          <p class="caption" style="margin:0">研究：<a href={`${BASE}${c.e.id}/`}>{c.e.name}</a></p>
-          <p class="caption" style="margin:0">來源：<a href={srcById[c.src].url} target="_blank" rel="noopener">{srcById[c.src].title}</a> <span class={gradeCls(srcById[c.src].grade)}>{srcById[c.src].grade}</span></p></div></article>))}
+<PiShell title="真實成功與失敗案例資料庫" description={`${items.length} 則公開可查證的被動收入成功、失敗與警訊案例：初始本金、原始假設、實際營收、成本、管理時間、現金流、殘值、成敗原因、早期預警訊號與可複製條件。不虛構經營者或獲利。`} active="cases" crumbs={[['實戰案例']]}>
+  <header class="pagehead"><span class="eyebrow">Real cases</span><h1>真實成功與失敗案例</h1><p class="lead">目前收錄 {items.length} 則：成功 {N('成功')}、失敗 {N('失敗')}、警訊 {N('警訊')}。全部來自公開報導、政府公告或法院判決；來源沒有揭露的欄位寫「未揭露」，本站不推估、不虛構。經 Simon 訪談並審核的 L3 案例目前 0 則。</p></header>
+  <div class="chips" role="group" aria-label="篩選案例類型"><button type="button" class="chip" data-t="" aria-pressed="true">全部</button>{T.map((t) => <button type="button" class="chip" data-t={t} aria-pressed="false">{t}（{N(t)}）</button>)}</div>
+  <div class="caselist">
+    {items.map((c) => { const e = entryById[c.entry]; return (
+      <article class="case panel" data-type={c.type}>
+        <div class="case-hd"><div class="im"><PiImg im={entryImg(e)} sizes="160px" /></div><div><span class={`pill ${c.type === '成功' ? 'gold' : c.type === '失敗' ? 'warn' : 'fin'}`}>{c.type}</span> <span class="caption">{c.year}・研究：<a href={`${BASE}${e.id}/`}>{e.name}</a></span><h2>{c.title}</h2></div></div>
+        <dl class="casekv">{fields.map(([k, label]) => <><dt>{label}</dt><dd class={c[k] === '未揭露' ? 'muted' : ''}>{c[k]}</dd></>)}<dt>資料來源及授權</dt><dd><a href={c.url} target="_blank" rel="noopener">{c.srcTitle}</a> <span class={gradeCls(c.grade)}>{c.grade}</span><br /><small>{c.license}</small></dd></dl>
+      </article>); })}
   </div>
   <p class="caption">圖片為該研究主題的情境示意，不是案例本人或現場。</p>
-  <h2 id="submit" style="margin-top:var(--s7)">投稿你的經營案例</h2>
-  <p class="lead">你正在經營出租、自助店、設備租賃或數位產品嗎？歡迎分享真實數字。Simon 會先聯繫確認，經你同意、去識別化後才可能刊登。</p>
-  <PiForm id="caseform" tag="案例投稿" title="案例投稿" intro="請盡量提供可查證的數字（投入、每月收入、成本、經營時間）；刊登前一定會再與你確認。" submit="送出案例"
-    fields={[['model', '收入模式', 'text', [], true], ['region', '所在縣市', 'text'], ['capital', '初始投入（大約）', 'text'], ['monthly', '每月營收／淨收入（大約）', 'text'], ['hours', '每月花多少時間', 'text'], ['story', '經營過程、成本與踩過的坑', 'textarea', [], true]]} />
+  <h2 id="submit" style="margin-top:var(--s7)">投稿你的經營案例（成功或失敗都歡迎）</h2>
+  <p class="lead">審核流程：收到投稿 → Simon 聯繫確認並請你提供可查證資料（例如帳單、報表截圖，敏感資訊請遮蔽）→ 你同意刊登範圍與去識別化方式 → 刊登並標示「經營者提供・已查證項目」。未經你同意不會刊登。</p>
+  <PiForm id="caseform" tag="案例投稿" title="案例投稿" intro="請盡量提供實際數字；不知道的欄位可以空白。" submit="送出案例"
+    fields={[['model', '收入模式', 'text', [], true], ['type', '案例類型', 'select', ['成功', '失敗', '仍在經營、尚難判斷'], true], ['region', '所在縣市', 'text'], ['capital', '初始本金（大約）', 'text'], ['assumption', '當初的投資假設', 'textarea'], ['monthly', '實際每月營收', 'text'], ['cost', '每月固定與變動成本', 'text'], ['hours', '每月花多少時間', 'text'], ['residual', '目前設備或資產殘值', 'text'], ['story', '成功或失敗原因、早期警訊', 'textarea', [], true]]} />
+  <script>
+    const bs = [...document.querySelectorAll<HTMLButtonElement>('[data-t]')];
+    bs.forEach((b) => b.addEventListener('click', () => { bs.forEach((x) => x.setAttribute('aria-pressed', String(x === b))); document.querySelectorAll<HTMLElement>('.case').forEach((c) => { c.hidden = !!b.dataset.t && c.dataset.type !== b.dataset.t; }); }));
+  </script>
 </PiShell>

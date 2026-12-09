@@ -18,6 +18,7 @@ from factcheck import FACTCHECK, SEARCH_LOG, NOT_COVERED
 from l1 import CAT as L1CAT, HOW as L1HOW
 from asset_map import KINDS as AM_KINDS, ASSETS as AM_ASSETS
 from market import M as MARKET, AUTO as MARKET_AUTO
+from cases_db import CASES, FIELDS as CASE_FIELDS
 SOURCES.update(SOURCES_V4)
 SOURCES.update(updates_20261209_v6.SOURCES_V6)
 
@@ -113,6 +114,13 @@ def main():
         if not num_ok: errs.append(f"market {r['id']}: 數值 {r['num']} 不在事實「{f_['v']}」中")
         src_ = SOURCES[f_['src']]
         market.append(dict(r, src=f_['src'], srcTitle=src_['t'], url=src_['u'], grade=src_['g'], date=f_['date'], fetched=next((x['accessed'] for x in srcs if x['id'] == f_['src']), VERIFIED)))
+    cases_out = []
+    for c in CASES:
+        if c['src'] not in SOURCES: errs.append(f"case {c['id']}: 未知來源 {c['src']}")
+        if c['entry'] not in E: errs.append(f"case {c['id']}: 未知研究 {c['entry']}")
+        if c['type'] not in ('成功', '失敗', '警訊'): errs.append(f"case {c['id']}: 類型錯誤")
+        s_ = SOURCES.get(c['src'], {})
+        cases_out.append(dict(c, srcTitle=s_.get('t'), url=s_.get('u'), grade=s_.get('g'), license='引用摘要並連回原文；未轉載全文與圖片'))
     for a in ACTIVATION:
         for r in a['rules']:
             if r[2] not in SOURCES: errs.append(f"activation {a['id']}: 未知來源 {r[2]}")
@@ -124,7 +132,8 @@ def main():
     for name, obj in [('candidates', cands), ('taxonomy', tax), ('activation', ACTIVATION),
                       ('factcheck', dict(items=FACTCHECK, searches=SEARCH_LOG, notCovered=NOT_COVERED, date='2026-12-09')),
                       ('asset_map', dict(kinds=AM_KINDS, assets=amap)),
-                      ('market', dict(items=market, auto=MARKET_AUTO, built='2026-12-09'))]:
+                      ('market', dict(items=market, auto=MARKET_AUTO, built='2026-12-09')),
+                      ('cases', dict(items=cases_out, fields=CASE_FIELDS))]:
         with open(os.path.join(OUT, name + '.json'), 'w', encoding='utf-8') as f:
             json.dump(obj, f, ensure_ascii=False, indent=1)
     print('candidates', len(cands), 'activation', len(ACTIVATION), 'factcheck', len(FACTCHECK))
