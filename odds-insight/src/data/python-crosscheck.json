@@ -1,0 +1,62 @@
+{
+  "baccarat-8d-banker": {
+    "exact": "114753351728/10847218479825",
+    "pct": "1.057906"
+  },
+  "baccarat-8d-player": {
+    "exact": "241149546272/19524993263685",
+    "pct": "1.235081"
+  },
+  "baccarat-8d-tie8": {
+    "exact": "103841353768/723147898655",
+    "pct": "14.359629"
+  },
+  "baccarat-8d-tie9": {
+    "exact": "63053127805/1301666217579",
+    "pct": "4.844032"
+  },
+  "baccarat-8d-ezBanker": {
+    "exact": "66274384744/6508331087895",
+    "pct": "1.018301"
+  },
+  "baccarat-8d-dragon7": {
+    "exact": "64613588827/848912750595",
+    "pct": "7.611334"
+  },
+  "baccarat-8d-panda8": {
+    "exact": "153010345753/1501922558745",
+    "pct": "10.187632"
+  },
+  "roulette-eu-even": {
+    "exact": "1/37",
+    "pct": "2.702703"
+  },
+  "roulette-us-even": {
+    "exact": "1/19",
+    "pct": "5.263158"
+  },
+  "roulette-3z-even": {
+    "exact": "1/13",
+    "pct": "7.692308"
+  },
+  "roulette-fr-partage": {
+    "exact": "1/74",
+    "pct": "1.351351"
+  },
+  "roulette-fr-prison": {
+    "exact": "19/1369",
+    "pct": "1.387874"
+  },
+  "sicbo-small": {
+    "exact": "1/36",
+    "pct": "2.777778"
+  },
+  "sicbo-single": {
+    "exact": "17/216",
+    "pct": "7.870370"
+  },
+  "craps-pass": {
+    "exact": "7/495",
+    "pct": "1.414141"
+  }
+}

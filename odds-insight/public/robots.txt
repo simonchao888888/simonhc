@@ -1,0 +1,4 @@
+# Demo 階段：全站不允許索引。正式上線前改為 Allow 並保留 Sitemap。
+User-agent: *
+Disallow: /
+Sitemap: https://odds-insight.example/sitemap.xml
