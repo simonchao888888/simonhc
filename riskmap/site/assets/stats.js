@@ -67,11 +67,11 @@
       },
       coverage() {
         const rows = {}; COV.rows.forEach(r => { const c = rows[r.city] || (rows[r.city] = { d: 0, w: 0, ev: 0, road: 0, ver: 0, news: 0 }); c.d++; if (r.events) c.w++; c.ev += r.events; c.road += Math.round((r.road_located_share || 0) * r.events); c.ver += r.verified; c.news += r.news; });
-        const metrics = ['有紀錄的鄉鎮市區 %', '可定位到路段 %', 'A+B 查證 %'];
+        const metrics = ['有收錄紀錄的行政區比例 %', '可定位到路段 %', 'A+B 查證 %'];
         const data = []; csv.coverage = [['縣市', ...metrics, '新聞查證件數']];
         ORDER.forEach((n, yi) => { const c = rows[n]; const v = [c.d ? c.w / c.d * 100 : 0, c.ev ? c.road / c.ev * 100 : 0, c.ev ? c.ver / c.ev * 100 : 0]; v.forEach((x, xi) => data.push([xi, yi, Math.round(x)])); csv.coverage.push([n, ...v.map(Math.round), c.news]); });
         return { ...base(), tooltip: { formatter: p => `${ORDER[p.value[1]]}・${metrics[p.value[0]]}：${p.value[2]}%` }, grid: { left: 8, right: 8, top: 40, bottom: 8, containLabel: true },
-          xAxis: { type: 'category', data: metrics, position: 'top', ...axis(), axisLabel: { color: css('--mute'), interval: 0, fontSize: innerWidth > 600 ? 12 : 11, formatter: v => innerWidth > 600 ? v : v.replace(' %', '').replace('有紀錄的鄉鎮市區', '有紀錄鄉鎮\n市區').replace('可定位到路段', '可定位\n到路段') }, splitArea: { show: false } }, yAxis: { type: 'category', data: ORDER, inverse: true, ...axis() },
+          xAxis: { type: 'category', data: metrics, position: 'top', ...axis(), axisLabel: { color: css('--mute'), interval: 0, fontSize: innerWidth > 600 ? 12 : 11, formatter: v => innerWidth > 600 ? v : v.replace(' %', '').replace('有收錄紀錄的行政區比例', '有收錄紀錄\n行政區比例').replace('可定位到路段', '可定位\n到路段') }, splitArea: { show: false } }, yAxis: { type: 'category', data: ORDER, inverse: true, ...axis() },
           visualMap: { show: false, min: 0, max: 100, inRange: { color: [css('--c0'), css('--c2'), css('--c4')] } },
           series: [{ type: 'heatmap', data, label: { show: true, color: css('--ink'), formatter: p => p.value[2] + '%' }, itemStyle: { borderColor: css('--card'), borderWidth: 2 } }] };
       },

@@ -4,7 +4,7 @@
   預設輸出到 simonhc/public/risk-map/（正式網址 https://simonhc.com/risk-map/）
   --staging：站內連結改成明確的 index.html（給 Claude 預覽頁使用）
 資料一律讀 public/risk-map/data/（由 pipeline.run build 產生），頁面上的每個數字都來自這份資料。"""
-import json, math, html, pathlib, shutil, sys, re, datetime
+import re, json, math, html, pathlib, shutil, sys, re, datetime
 HERE = pathlib.Path(__file__).resolve().parent
 RM = HERE.parent
 SITE_ROOT = RM.parent / 'public' / 'risk-map'
@@ -27,6 +27,11 @@ TYPE_L = {'fire':'致死火災','co':'一氧化碳中毒','gas':'瓦斯氣爆','
 LV_L = {'A':'A 官方紀錄','B':'B 多方查證','C':'C 單一來源'}
 REL_L = {'confirmed':'住宅（已確認）','likely':'可能涉及住宅','unknown':'建物用途不明','not_residential':'非住宅／戶外'}
 PREC_L = {'road':'路段','landmark':'地標','district':'鄉鎮市區','city':'縣市'}
+VIEW_L = {'residential':'已確認住宅相關','unknown_use':'建物用途不明','non_residential':'非住宅／公共空間／戶外'}
+VIEW_D = {'residential':'來源明確記載事故發生在住宅內','unknown_use':'官方或新聞紀錄沒有記載建物用途，不一定是住宅','non_residential':'來源記載為店面、工廠、公共空間或戶外'}
+DIM_L = [('fact','事件事實'),('independence','來源獨立性'),('date','日期精度'),('location','地理定位'),('residential','住宅關聯性'),('cause','原因調查'),('judicial','司法認定')]
+VAL_L = {'confirmed':'已確認','partial':'部分確認','unknown':'未知','na':'不適用'}
+SRC_KIND_L = {'official_dataset':'官方開放資料','official_notice':'官方公告','news':'新聞報導','judicial':'司法資料'}
 DATA_AS_OF = MAN['data_as_of']; VERSION = MAN['version']
 TODAY = datetime.date.today().isoformat()
 ICONS = (HERE / 'assets/icons.svg.txt').read_text(encoding='utf-8')
@@ -170,6 +175,9 @@ def layout(path, title, desc, body, crumbs=None, scripts=(), noindex=False, json
 
 PAGES = {}
 def page(path, html_):
+    if path.startswith('event/'):   # 事件頁沒有動態產生的圖示：只保留用到的圖示，並去掉行首空白，縮小 1,000 多頁的體積
+        used = set(re.findall(r'href="#i-([a-z0-9-]+)"', html_))
+        html_ = html_.replace(ICONS, re.sub(r'<symbol id="i-([a-z0-9-]+)"[\s\S]*?</symbol>', lambda m: m[0] if m[1] in used else '', ICONS))
     PAGES[path] = html_
 
 def kpis(path):
@@ -183,13 +191,20 @@ def kpis(path):
     ]
     return '<div class="grid g3 kpis">' + ''.join(f'<div class="card kpi"><b class="num">{fmt(v)}</b><span>{t}</span><small>{s}</small></div>' for v, t, s in items) + '</div>'
 
+def views_block(path):
+    cells = [('', T['events'], '全部已收錄事件', '以下三類加總；不等於全台實際事故數')]
+    for k in ('residential', 'unknown_use', 'non_residential'): cells.append((f'?view={k}', T['view_' + k], VIEW_L[k], VIEW_D[k]))
+    h = ''.join(f'<a class="card vcell" href="{rel(path, "events/")}{q}"><b class="num">{fmt(v)}</b><span>{t}</span><small>{d}</small></a>' for q, v, t, d in cells)
+    h += f'<a class="card vcell" href="{rel(path, "legal/")}"><b class="num">{fmt(T["judicial_cases"])}</b><span>司法實證研究</span><small>裁判書研究尚未收錄資料；案件數不等於事故數</small></a>'
+    return f'<h2 style="margin-top:32px">這些紀錄不都是「凶宅」</h2><p class="lede">官方致死火災紀錄多數沒有記載建物用途。本站把事件分成三類分開呈現，查詢時預設把已確認住宅相關的排在最前面。</p><div class="vgrid">{h}</div>'
+
 def ev_card(r, path, show_city=True):
     g = lambda c: r[COLS[c]]
     lv = g('level')
-    meta = f'<span class="badge lv{lv}">{LV_L[lv]}</span><span>{E(TYPE_L[g("type")])}</span><span>{ic("calendar","ic sm")} {E(g("date") or "日期不明")}</span><span class="tag">{REL_L[g("relevance")]}</span>'
+    meta = f'<span class="badge lv{lv}">{LV_L[lv]}</span><span>{E(TYPE_L[g("type")])}</span><span>{ic("calendar","ic sm")} {E(g("date") or "日期不明")}</span><span class="tag v-{g("view")}">{VIEW_L[g("view")]}</span>'
     cav = f'<div class="cav">{E(g("caveat"))}</div>' if g('caveat') else ''
-    href = rel(path, 'events/') + '?id=' + g('id')
-    return f'<article class="ev"><div class="meta">{meta}</div><div class="loc">{E(g("label"))}</div><p>{E(g("summary"))}</p>{cav}<div class="act"><a class="btn sm" href="{href}">{ic("list","ic sm")}查看來源（{g("n_sources")}）</a></div></article>'
+    href = rel(path, f"event/{g('id')}/")
+    return f'<article class="ev"><div class="meta">{meta}</div><div class="loc">{E(g("label"))}</div><p>{E(g("summary"))}</p>{cav}<div class="act"><a class="btn sm" href="{href}">{ic("list","ic sm")}證據卡與來源（{g("n_sources")}）</a></div></article>'
 
 def year_bars(years, path=''):
     mx = max([y['count'] for y in years] + [1])
@@ -232,6 +247,7 @@ def build_home():
 <section class="blk"><div class="wrap">
  <div class="sec-head"><div><p class="eyebrow">即時資料</p><h2>目前資料庫收錄狀況</h2></div><p>所有數字都由同一份公開資料計算，資料版本 {VERSION}。</p></div>
  {kpis(path)}
+ {views_block(path)}
  <p class="note" style="margin-top:16px"><b>請注意：</b>收錄數不是全台實際凶宅總數，也不是事故發生率。2013–2024 年為消防署完整火災資料；2025 年起只有消防署重大事件公告；非火災命案目前以新聞逐案查證。</p>
 </div></section>
 <section class="blk"><div class="wrap">
@@ -349,7 +365,9 @@ def build_events():
 <div class="grid" style="grid-template-columns:320px minmax(0,1fr);align-items:start" id="evGrid">
 <details class="card" style="position:sticky;top:80px" id="evFilters" aria-label="篩選條件"><summary>{ic('sliders-horizontal','ic sm')}篩選條件<span id="f-count" class="mute" style="font-weight:400"></span><span class="fchev" style="margin-left:auto">{ic('chevron-down','ic sm')}</span></summary><div class="fbody">{filters_html('f-')}
 <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" type="button" id="f-reset">清除條件</button><button class="btn sm" type="button" id="f-share">{ic('share-2','ic sm')}複製查詢連結</button></div></div></details><script>if(innerWidth>900)document.getElementById('evFilters').open=true</script>
-<div><div id="evStatus" aria-live="polite" style="margin-bottom:12px"><div class="sk" style="height:20px;width:40%"></div></div>
+<div><div class="vtabs" id="vtabs" role="tablist" aria-label="資料視圖"><button type="button" role="tab" data-view="">全部 <b>{T["events"]:,}</b></button><button type="button" role="tab" data-view="residential">已確認住宅相關 <b>{T["view_residential"]:,}</b></button><button type="button" role="tab" data-view="unknown_use">建物用途不明 <b>{T["view_unknown_use"]:,}</b></button><button type="button" role="tab" data-view="non_residential">非住宅／公共空間／戶外 <b>{T["view_non_residential"]:,}</b></button></div>
+<p class="mute" style="font-size:13px;margin:0 0 12px">「全部」會把已確認住宅相關的事件排在最前面，其次是用途不明，最後是非住宅。</p>
+<div id="evStatus" aria-live="polite" style="margin-bottom:12px"><div class="sk" style="height:20px;width:40%"></div></div>
 <div id="evList" class="grid" style="gap:12px"><div class="sk" style="height:120px"></div><div class="sk" style="height:120px"></div><div class="sk" style="height:120px"></div></div>
 <nav id="evPager" style="display:flex;gap:8px;justify-content:center;margin-top:16px" aria-label="分頁"></nav></div></div>
 <noscript><p class="note">此頁需要 JavaScript 進行篩選。各縣市的事件也可以在<a href="{rel(path, 'city/')}">縣市資料頁</a>瀏覽。</p></noscript>
@@ -357,6 +375,47 @@ def build_events():
 <style>@media (max-width:900px){{#evGrid{{grid-template-columns:minmax(0,1fr)!important}}#evFilters{{position:static!important}}}}</style>'''
     page(path, layout(path, '歷史事件資料庫｜全台凶宅與房產事故查詢', f'依縣市、鄉鎮市區、路名、年份、事件類型、資料來源與查證等級查詢全台 {T["events"]:,} 筆房產歷史事故紀錄。', body,
         crumbs=[('events/', '歷史事件資料庫')], scripts=['assets/filters.js', 'assets/events.js']))
+
+# =================== 事件證據卡（每筆事件一個預先產生的 HTML 頁）===================
+def build_event_pages():
+    n_index = 0
+    for c in COUNTIES:
+        f = SITE_ROOT / 'data' / 'events' / f"{c['slug']}.json"
+        if not f.exists(): continue
+        for e in json.loads(f.read_text(encoding='utf-8')):
+            eid = e['event_id']; path = f'event/{eid}/'
+            dn = {'day': '', 'month': '（只知道月份）', 'year': '（只知道年份）', 'notice_date': '（公告日，事件日期未載明）'}.get(e['date_precision'], '')
+            dims = ''.join(f'<tr><th scope="row">{n}</th><td><span class="ev-val ev-{e["evidence"][k]["value"]}">{VAL_L[e["evidence"][k]["value"]]}</span></td><td>{E(e["evidence"][k]["note"])}</td></tr>' for k, n in DIM_L)
+            srcs = ''.join(f'<li><span class="tag">{SRC_KIND_L.get(s_["kind"], s_["kind"])}</span> <a href="{E(s_["url"])}" target="_blank" rel="noopener nofollow">{E(s_["publisher"])}｜{E(s_["title"])}</a>{(" <small>" + E(s_["date"]) + "</small>") if s_.get("date") else ""}</li>' for s_ in e['sources'])
+            merged = f'<p class="mute" style="font-size:13px">本筆由官方紀錄與新聞查證紀錄合併而成（原始識別碼：{E("、".join(e["merged_from"]))}），只計算一次。</p>' if e.get('merged_from') else ''
+            cav = f'<div class="note"><b>資料限制：</b>{E(e["caveat"])}</div>' if e.get('caveat') else ''
+            area_q = ('district=' + e['district_code']) if e.get('district_code') else ('city=' + c['slug'])
+            body = f'''<section class="blk" style="padding-top:24px"><div class="wrap" style="max-width:880px">
+<p class="eyebrow">事件證據卡</p><h1 style="font-size:clamp(24px,3.4vw,36px)">{E(e["public_location_label"])}</h1>
+<p class="lede">{E(e["public_summary"])}</p>
+<div class="card ecard"><dl class="efacts">
+<div><dt>事件日期</dt><dd>{E(e["event_date"] or "不明")}{dn}</dd></div>
+<div><dt>公開位置</dt><dd>{E(e["public_location_label"])}<small>精度：{PREC_L[e["location_precision"]]}（不含門牌、樓層）</small></dd></div>
+<div><dt>事件類型</dt><dd>{TYPE_L[e["event_type"]]}</dd></div>
+<div><dt>資料視圖</dt><dd><span class="tag v-{e["view"]}">{VIEW_L[e["view"]]}</span><small>{VIEW_D[e["view"]]}</small></dd></div>
+<div><dt>最後查證</dt><dd>{E(e["last_verified_at"])}</dd></div>
+<div><dt>紀錄版本</dt><dd>更新 {E(e["updated_at"])}<small>首次收錄 {E(e["created_at"])}</small></dd></div>
+</dl></div>
+<h2>證據狀態</h2>
+<p class="mute" style="font-size:14px">每個項目依來源實際記載判定，不是 AI 評分。官方來源不代表每個欄位都已查證。</p>
+<div class="tblwrap"><table class="tbl etbl"><thead><tr><th>項目</th><th>狀態</th><th>依據</th></tr></thead><tbody>{dims}</tbody></table></div>
+<h2>原始來源（{len(e["sources"])}）</h2><ul class="esrc">{srcs}</ul>{merged}{cav}
+<div class="note"><b>法律認定：</b>未經法律認定。收錄紀錄不等於這個地點是法律上的凶宅；是否構成交易上應告知的情形，須依個案與契約判斷。</div>
+<p class="mute" style="font-size:13px">事件識別碼：<code>{E(eid)}</code>。這個網址固定不變，可以引用。</p>
+<div class="act" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px"><a class="btn" href="{rel(path, "events/")}?{area_q}">{ic("list","ic sm")}同區其他事件</a><a class="btn" href="{rel(path, "map/")}?{area_q}">{ic("map","ic sm")}地圖上看</a><a class="btn" href="{MAIN}feedback/?from=/risk-map/event/{E(eid)}/&event={E(eid)}">{ic("message-square-warning","ic sm")}回報錯誤或申請更正</a></div>
+</div></section>'''
+            # 只有「官方＋新聞」或兩家以上獨立媒體、且不是單一來源的事件才開放搜尋引擎索引
+            index = e['evidence']['independence']['value'] == 'confirmed' and e['verification_level'] != 'C'
+            n_index += index
+            title = f'{e["public_location_label"]} {e["event_date"] or ""} {TYPE_L[e["event_type"]]}｜事件證據卡'
+            page(path, layout(path, title, f'{e["public_summary"]} 來源 {len(e["sources"])} 個；{VIEW_L[e["view"]]}；未經法律認定。'[:150], body,
+                 crumbs=[('events/', '歷史事件資料庫'), (path, e['public_location_label'])], noindex=not index, active='events/'))
+    return n_index
 
 # =================== 地圖 ===================
 def map_prerender(n=8):
@@ -441,7 +500,7 @@ CHARTS = [
  ('month', '每月事件數與資料新增', '依事件發生月份計算近 60 個月；只有年份的事件不列入。資料收錄月份另列於圖上與 CSV。'),
  ('type', '事件類型分布', '致死火災、一氧化碳中毒、瓦斯氣爆、刑事命案與其他非自然死亡。'),
  ('source', '官方、新聞及司法資料占比', '依事件的來源組合。司法資料尚未收錄。'),
- ('coverage', '各縣市資料涵蓋率矩陣', '每個縣市：有紀錄的鄉鎮市區比例、可定位到路段比例、A+B 查證比例、新聞查證件數。'),
+ ('coverage', '各縣市收錄狀況矩陣', '注意：這是「有收錄紀錄的行政區比例」，不是真實事件的完整率。每個縣市：有紀錄的鄉鎮市區比例、可定位到路段比例、A+B 查證比例、新聞查證件數。'),
  ('heat', '年份與縣市交叉熱力圖', '每格為該縣市該年份的已收錄事件數。'),
  ('level', '查證等級統計', 'A 官方紀錄、B 兩個以上獨立來源、C 單一來源（只顯示到縣市）。D 級不公開。'),
  ('precision', '地理定位精度統計', '公開資料最細只到路段或地標；不提供門牌與座標。'),
@@ -584,7 +643,7 @@ def build_search_index():
                 r=[[slug, city, road, n] for (slug, road), (n, city) in roads.items()])
 
 def write_all():
-    build_home(); build_cities(); build_events(); build_map(); build_stats(); build_guide(); build_methodology(); build_misc(); build_404()
+    build_home(); build_cities(); build_events(); build_event_pages(); build_map(); build_stats(); build_guide(); build_methodology(); build_misc(); build_404()
     keep = {'data', 'geo', 'og.jpg'}
     if OUT.exists():
         for p in OUT.iterdir():

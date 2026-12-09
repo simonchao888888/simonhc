@@ -1,5 +1,14 @@
 # CHANGELOG（風險地圖）
 
+## V3.0 Sprint 1（2026-12-09，分支 `risk-map-v3`，待上線）
+- 全資料庫稽核：1,156 筆 × 15 項檢查，輸出 `audit/DATA_AUDIT.csv`／`.json` 與 DATA_AUDIT_REPORT.md。
+- 資料修正：下架 1 筆沒有死亡事實的新聞紀錄並撤銷其合併；修正 1 個失效來源連結；轉載平台不再算獨立來源。
+- 去重引擎重建：沒有路名證據不自動合併；人工決定檔可撤銷；merge log；標註樣本評估。
+- 資料視圖：已確認住宅相關 66／建物用途不明 1,046／非住宅 44，首頁與事件庫分開呈現。
+- 證據維度（7 項，四種狀態）與每筆事件的預先產生證據卡頁面（固定網址 `/risk-map/event/<識別碼>/`；單一來源事件不開放索引）。
+- 統計指標正名為「有收錄紀錄的行政區比例」。
+- Mac mini 每日更新實際啟用（AUTOMATION_REPORT.md）。
+
 ## V2.0（2026-12-09，分支 `risk-map-v2`，待上線）
 - 品牌：台灣凶宅資料研究所／Taiwan Property Incident Observatory，Powered by Simon 房產情報站。
 - 資訊架構：34 頁（30 頁可索引），新增 sitemap、BreadcrumbList、OG 圖。

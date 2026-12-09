@@ -45,9 +45,13 @@ def build(events, counties, towns, today):
         counties_with_events=sum(1 for b in by_city.values() if b['total']), counties=len(by_city),
         districts_with_events=sum(1 for t in by_town.values() if t['total']), districts=len(by_town),
         located_road=prec['road'] + prec['landmark'], new_this_month=created.get(month, 0), month=month,
-        merged=sum(1 for e in events if e.get('merged_from')))
+        merged=sum(1 for e in events if e.get('merged_from')),
+        view_residential=sum(1 for e in events if e.get('view') == 'residential'), view_unknown_use=sum(1 for e in events if e.get('view') == 'unknown_use'),
+        view_non_residential=sum(1 for e in events if e.get('view') == 'non_residential'), judicial_cases=0)
     year_rows = [dict(year=y, count=years[y], scope=year_scope(y)) for y in sorted(k for k in years if k)]
     return dict(totals=totals, by_city=list(by_city.values()), by_town=list(by_town.values()), by_year=year_rows,
+        by_view=dict(C(e.get('view') for e in events)), by_view_city={n: dict(C(e.get('view') for e in events if e['city_name'] == n)) for n in by_city},
+        by_evidence={k: dict(C(e['evidence'][k]['value'] for e in events)) for k in ('fact','independence','date','location','residential','cause','judicial')} if events and 'evidence' in events[0] else {},
         by_type=dict(types), by_verification=dict(ver), by_precision=dict(prec), by_relevance=dict(rel), by_source=dict(src),
         by_cause=dict(cause.most_common()), by_created_month=dict(sorted(created.items())),
         year_city={str(y): dict(v) for y, v in sorted(ym.items())})

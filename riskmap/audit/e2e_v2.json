@@ -1,5 +1,5 @@
 {
- "when": "2026-12-08T22:26:52.070Z",
+ "when": "2026-12-09T10:19:12.892Z",
  "results": [
   {
    "name": "資料：index 筆數 = aggregates.totals.events",
@@ -137,6 +137,51 @@
    "detail": ""
   },
   {
+   "name": "資料視圖 residential",
+   "pass": true,
+   "detail": "66"
+  },
+  {
+   "name": "資料視圖 unknown_use",
+   "pass": true,
+   "detail": "1046"
+  },
+  {
+   "name": "資料視圖 non_residential",
+   "pass": true,
+   "detail": "44"
+  },
+  {
+   "name": "「全部」預設把已確認住宅相關排最前面",
+   "pass": true,
+   "detail": "nfan-22431"
+  },
+  {
+   "name": "三個視圖加總 = 全部",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "每筆事件都有預先產生的證據卡頁面",
+   "pass": true,
+   "detail": "缺 0"
+  },
+  {
+   "name": "證據卡的來源數與資料一致（不靠 JavaScript）",
+   "pass": true,
+   "detail": "不符 0"
+  },
+  {
+   "name": "證據卡無門牌／樓層；單一來源事件一律 noindex",
+   "pass": true,
+   "detail": "可索引 18 頁"
+  },
+  {
+   "name": "證據卡頁：7 個證據維度、無水平捲動、無 JS 錯誤",
+   "pass": true,
+   "detail": ""
+  },
+  {
    "name": "地圖：WebGL canvas 出現",
    "pass": true,
    "detail": ""
@@ -194,7 +239,7 @@
   {
    "name": "統計：CSV 下載（聚合資料）",
    "pass": true,
-   "detail": "riskmap-county-dc0e21b0c9bf.csv"
+   "detail": "riskmap-county-b06b494b34d6.csv"
   },
   {
    "name": "統計：無 JS 錯誤",

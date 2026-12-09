@@ -1,5 +1,83 @@
 {
- "generated_at": "2026-12-09T00:48:00+08:00",
- "count": 0,
- "items": []
+ "generated_at": "2026-12-09T18:20:22+08:00",
+ "count": 1,
+ "items": [
+  {
+   "event": {
+    "event_id": "n-2014-09-xida-fire",
+    "event_type": "fire",
+    "event_date": "2014-09-04",
+    "date_precision": "day",
+    "year": 2014,
+    "city_name": "新竹市",
+    "city_code": "10018",
+    "district_name": null,
+    "district_code": null,
+    "public_location_label": "新竹市",
+    "location_precision": "city",
+    "road": null,
+    "building_use": "mixed",
+    "space_type": "unknown",
+    "residential_relevance": "likely",
+    "cause": null,
+    "deaths": null,
+    "verification_level": "C",
+    "source_type": "news",
+    "source_label": "新聞查證",
+    "public_summary": "凌晨透天厝火警，一名住戶傷重。",
+    "caveat": "只有單一新聞來源，依公開政策只顯示到縣市。",
+    "legal_status": "not_determined",
+    "publication_status": "withdrawn",
+    "sources": [
+     {
+      "publisher": "中國時報",
+      "title": "竹市住宅半夜竄火 1命危3人嗆傷",
+      "url": "https://chinatimes.com/realtimenews/20140904002006-260501",
+      "date": "2014-09-04",
+      "kind": "news"
+     }
+    ],
+    "related_ids": [],
+    "tags": [],
+    "created_at": "2026-12-04",
+    "updated_at": "2026-12-04",
+    "last_verified_at": "2026-12-04",
+    "withdraw_reason": "唯一來源的標題為「1 命危 3 人嗆傷」，沒有記載死亡結果，不符合收錄條件（須有死亡事實）。退回待查證，找到記載死亡的來源才可重新公開。",
+    "view": "unknown_use",
+    "evidence": {
+     "fact": {
+      "value": "partial",
+      "note": "單一媒體報導，尚無第二個獨立來源"
+     },
+     "independence": {
+      "value": "partial",
+      "note": "只有單一媒體來源"
+     },
+     "date": {
+      "value": "confirmed",
+      "note": "精確到日"
+     },
+     "location": {
+      "value": "partial",
+      "note": "只到縣市"
+     },
+     "residential": {
+      "value": "partial",
+      "note": "住商混合，可能涉及住宅"
+     },
+     "cause": {
+      "value": "partial",
+      "note": "依媒體報導的初步調查"
+     },
+     "judicial": {
+      "value": "unknown",
+      "note": "尚未查得相關裁判；收錄紀錄不等於法律上的凶宅認定"
+     }
+    }
+   },
+   "reasons": [
+    "n-2014-09-xida-fire: 未核准事件不得進入公開資料"
+   ]
+  }
+ ]
 }

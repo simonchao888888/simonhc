@@ -74,6 +74,36 @@ ok('隱私：分檔沒有禁止欄位（姓名、門牌、樓層、座標、電�
   ok('分享網址還原篩選', await evCount(pg) === rows.filter(r => r[C.slug] === 'kinmen' && r[C.type] === 'fire').length && await pg.inputValue('#f-city') === 'kinmen');
   await pg.close();
 }
+// 2b. V3：資料視圖與事件證據卡
+{
+  const pg = await page('events/');
+  for (const v of ['residential', 'unknown_use', 'non_residential']) {
+    await pg.click(`#vtabs [data-view="${v}"]`); await pg.waitForTimeout(250);
+    const exp = rows.filter(r => r[C.view] === v).length;
+    ok(`資料視圖 ${v}`, await evCount(pg) === exp && pg.url().includes('view=' + v) && exp === agg.totals['view_' + v], `${exp}`);
+  }
+  await pg.click('#vtabs [data-view=""]'); await pg.waitForTimeout(250);
+  const first = await pg.locator('#evList .ev').first().getAttribute('id');
+  ok('「全部」預設把已確認住宅相關排最前面', rows.find(r => r[C.id] === first)[C.view] === 'residential', first);
+  ok('三個視圖加總 = 全部', ['residential', 'unknown_use', 'non_residential'].reduce((a, v) => a + agg.totals['view_' + v], 0) === rows.length);
+  await pg.close();
+  const evRoot = new URL('../../public/risk-map/event/', import.meta.url);
+  let miss = 0, nosrc = 0, badpriv = 0, idxN = 0;
+  for (const r of rows) {
+    const f = new URL(encodeURIComponent(r[C.id]) + '/index.html', evRoot);
+    if (!fs.existsSync(f)) { miss++; continue; }
+    const h = fs.readFileSync(f, 'utf8'); const main = h.slice(h.indexOf('<main'), h.indexOf('</main>'));
+    if ((main.match(/class="esrc"[\s\S]*?<\/ul>/) || [''])[0].split('<li>').length - 1 !== r[C.n_sources]) nosrc++;
+    if (/\d+\s*號|\d+\s*樓(?!梯)|\d+\s*[巷弄]/.test(main.replace(/<a [^>]*>[\s\S]*?<\/a>/g, ''))) badpriv++;
+    if (!/name="robots" content="noindex/.test(h)) { idxN++; if (r[C.level] === 'C') badpriv++; }
+  }
+  ok('每筆事件都有預先產生的證據卡頁面', miss === 0, `缺 ${miss}`);
+  ok('證據卡的來源數與資料一致（不靠 JavaScript）', nosrc === 0, `不符 ${nosrc}`);
+  ok('證據卡無門牌／樓層；單一來源事件一律 noindex', badpriv === 0, `可索引 ${idxN} 頁`);
+  const ep = await page('event/nfa-D22F15W1/', 360, 740);
+  ok('證據卡頁：7 個證據維度、無水平捲動、無 JS 錯誤', await ep.locator('.etbl tbody tr').count() === 7 && await ep.evaluate(() => document.documentElement.scrollWidth) <= 360 && ep.errs.length === 0);
+  await ep.close();
+}
 // 3. 地圖
 {
   const pg = await page('map/');
