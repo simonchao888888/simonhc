@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-10T18:42:49+08:00",
+ "updated_at": "2026-12-11T03:11:28+08:00",
  "items": [
   {
    "id": "fed_target",
@@ -124,7 +124,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-10T18:42:25+08:00",
+   "fetched_at": "2026-12-11T03:11:02+08:00",
    "revisions": [],
    "stale": false
   },
@@ -211,7 +211,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-10T18:42:27+08:00",
+   "fetched_at": "2026-12-11T03:11:04+08:00",
    "revisions": [],
    "stale": false
   },
@@ -225,13 +225,9 @@
    "page": "https://fred.stlouisfed.org/series/CPIAUCSL",
    "explain": "消費者物價指數相較去年同月的漲幅。注意：聯準會的 2% 通膨目標是用 PCE 物價指數衡量，不是 CPI；CPI 公布較早、走勢與 PCE 相近，市場常拿來預估 PCE，兩者數字通常不同。",
    "release": "BLS 每月中旬公布上月資料",
-   "value": 3.72,
-   "period": "2026-09-01",
+   "value": 3.73,
+   "period": "2026-11-01",
    "history": [
-    {
-     "date": "2023-09-01",
-     "v": 3.69
-    },
     {
      "date": "2023-10-01",
      "v": 3.25
@@ -371,10 +367,14 @@
     {
      "date": "2026-09-01",
      "v": 3.72
+    },
+    {
+     "date": "2026-11-01",
+     "v": 3.73
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-10T18:42:27+08:00",
+   "fetched_at": "2026-12-11T03:11:04+08:00",
    "revisions": [],
    "stale": false
   },
@@ -537,7 +537,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-10T18:42:27+08:00",
+   "fetched_at": "2026-12-11T03:11:05+08:00",
    "revisions": [],
    "stale": false
   },
@@ -700,7 +700,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-10T18:42:27+08:00",
+   "fetched_at": "2026-12-11T03:11:06+08:00",
    "revisions": [],
    "stale": false
   },
@@ -863,7 +863,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-10T18:42:28+08:00",
+   "fetched_at": "2026-12-11T03:11:06+08:00",
    "revisions": [],
    "stale": false
   },
@@ -1026,7 +1026,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-10T18:42:28+08:00",
+   "fetched_at": "2026-12-11T03:11:06+08:00",
    "revisions": [],
    "stale": false
   },
@@ -1189,7 +1189,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-10T18:42:36+08:00",
+   "fetched_at": "2026-12-11T03:11:13+08:00",
    "revisions": [],
    "stale": false
   },
@@ -1366,7 +1366,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-10T18:42:40+08:00",
+   "fetched_at": "2026-12-11T03:11:16+08:00",
    "revisions": [],
    "stale": false
   },
@@ -1529,7 +1529,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-10T18:42:41+08:00",
+   "fetched_at": "2026-12-11T03:11:18+08:00",
    "revisions": [],
    "stale": false
   },
@@ -1693,7 +1693,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-10T18:42:44+08:00",
+   "fetched_at": "2026-12-11T03:11:21+08:00",
    "revisions": [],
    "stale": false
   },
@@ -1857,7 +1857,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-10T18:42:44+08:00",
+   "fetched_at": "2026-12-11T03:11:21+08:00",
    "revisions": [],
    "stale": false
   },
@@ -2021,7 +2021,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-10T18:42:44+08:00",
+   "fetched_at": "2026-12-11T03:11:21+08:00",
    "revisions": [],
    "stale": false
   },
@@ -2185,7 +2185,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-10T18:42:44+08:00",
+   "fetched_at": "2026-12-11T03:11:22+08:00",
    "revisions": [],
    "stale": false
   },
@@ -2349,7 +2349,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-10T18:42:44+08:00",
+   "fetched_at": "2026-12-11T03:11:23+08:00",
    "revisions": [],
    "stale": false
   },
@@ -2514,7 +2514,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-10T18:42:45+08:00",
+   "fetched_at": "2026-12-11T03:11:25+08:00",
    "revisions": [],
    "stale": false
   },
@@ -2679,7 +2679,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-10T18:42:47+08:00",
+   "fetched_at": "2026-12-11T03:11:26+08:00",
    "revisions": [],
    "stale": false
   },
@@ -2844,9 +2844,9 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-10T18:42:48+08:00",
+   "fetched_at": "2026-12-11T03:11:27+08:00",
    "revisions": [],
-   "stale": false
+   "stale": true
   },
   {
    "id": "tw_10y",
@@ -3009,7 +3009,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-10T18:42:49+08:00",
+   "fetched_at": "2026-12-11T03:11:28+08:00",
    "revisions": [],
    "stale": false
   }

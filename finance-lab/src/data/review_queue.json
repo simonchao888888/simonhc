@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-10T18:42:52+08:00",
+ "updated_at": "2026-12-11T03:11:33+08:00",
  "items": [
   {
    "id": "a6ea598a526f",
@@ -427,6 +427,37 @@
    "checks": [
     "✓ 來源連結有效且可讀取",
     "✓ 發布日期 2026-12-07",
+    "△ 涉及政策變更或法規，需人工審核"
+   ],
+   "newsletter_candidate": false,
+   "review_status": "pending"
+  },
+  {
+   "id": "9ce4ebd9066d",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261210a.htm",
+   "url_key": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261210a.htm",
+   "title": "Agencies issue final rules to modernize the regulatory capital framework and maintain the strength of the banking system",
+   "institution": "Federal Reserve Board",
+   "country": "US",
+   "topic": "fed",
+   "source_id": "fed_press_all",
+   "published": "2026-12-11T00:45:00+08:00",
+   "collected_at": "2026-12-11T03:11:33+08:00",
+   "extract": null,
+   "scores": {
+    "financing": 90,
+    "taiwan": 70,
+    "credibility": 100,
+    "education": 70,
+    "timeliness": 100
+   },
+   "score": 84.5,
+   "method": "rule",
+   "content_hash": "e05be7b823d1345e",
+   "tier": "yellow",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-12-11",
     "△ 涉及政策變更或法規，需人工審核"
    ],
    "newsletter_candidate": false,
