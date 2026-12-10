@@ -642,5 +642,19 @@
     "changed": false
    }
   }
+ },
+ {
+  "at": "2026-12-10T19:19:04+08:00",
+  "stage": "precheck",
+  "day": "2026-12-10",
+  "ok": true,
+  "results": {
+   "precheck": {
+    "ok": false,
+    "errors": [
+     "今日電子報尚未產生"
+    ]
+   }
+  }
  }
 ]
