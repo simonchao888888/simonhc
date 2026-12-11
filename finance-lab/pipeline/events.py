@@ -2,6 +2,7 @@
 輸出 src/data/events.json（已發布＝綠色、已審核通過的黃色）與 review_queue.json（黃色待審、紅色禁止）。"""
 from __future__ import annotations
 import json, os, re, urllib.request
+from datetime import datetime
 from difflib import SequenceMatcher
 from pathlib import Path
 from . import ai, parsers
@@ -36,19 +37,71 @@ def collect() -> list[dict]:
     return docs
 
 
+def _day(s: str | None):
+    try:
+        return datetime.fromisoformat((s or "")[:10]).date()
+    except ValueError:
+        return None
+
+
 def dedupe(docs: list[dict], known: list[dict]) -> list[dict]:
+    """網址相同一定是重複；標題相似只在發布日相差 3 天內才視為同一則。
+    （修正 2026-12：每次 FOMC 聲明標題都是「Federal Reserve issues FOMC statement」、央行每季決議新聞稿標題也相同，
+    舊規則只比標題，導致 10/29 之後的 FOMC 升息聲明全部被當成重複而漏收。）"""
     seen_urls = {e["url_key"] for e in known}
-    seen_titles = [e["title"] for e in known[-400:]]
+    seen = [(e["title"], _day(e.get("published"))) for e in known[-400:]]
     out = []
     for d in sorted(docs, key=lambda x: x.get("published") or "", reverse=True):
         d["url_key"] = parsers.norm_url(d["url"])
         if d["url_key"] in seen_urls:
             continue
-        if any(SequenceMatcher(None, d["title"], t).ratio() > 0.92 for t in seen_titles):
+        dd = _day(d.get("published"))
+        if any(SequenceMatcher(None, d["title"], t).ratio() > 0.92 and (dd is None or td is None or abs((dd - td).days) <= 3) for t, td in seen):
             continue
-        seen_urls.add(d["url_key"]); seen_titles.append(d["title"])
+        seen_urls.add(d["url_key"]); seen.append((d["title"], dd))
         out.append(d)
     return out
+
+
+# ───── 官方利率決議：規則擷取（不靠 AI），數字逐字取自官方原文 ─────
+_FRAC = {"": 0.0, "1/4": 0.25, "1/2": 0.5, "3/4": 0.75, "1/8": 0.125, "3/8": 0.375, "5/8": 0.625, "7/8": 0.875}
+
+
+def _num(txt: str) -> float:
+    if txt.strip() in _FRAC:
+        return _FRAC[txt.strip()]
+    m = re.fullmatch(r"(\d+)(?:-(\d/\d))?", txt.strip())
+    if m:
+        return int(m.group(1)) + _FRAC.get(m.group(2) or "", 0.0)
+    return float(txt)
+
+
+def rate_decision(item: dict, text: str) -> dict | None:
+    """FOMC 聲明或央行理監事會決議 → {bank, action, lo, hi / rate, change_bp, vote, effective, quote}；擷取不到就回 None（不猜）。"""
+    t = text or ""
+    if item.get("source_id", "").startswith("fed") and re.search(r"FOMC statement", item["title"], re.I):
+        m = re.search(r"decided to (raise|lower|maintain)\s+the target range for the federal funds rate(?: by ([\d/\-]+) percentage point)?\s+(?:at|to)\s+([\d\-/]+) to ([\d\-/]+) percent", t)
+        if not m:
+            return None
+        act = {"raise": "升息", "lower": "降息", "maintain": "維持不變"}[m.group(1)]
+        by = m.group(2)
+        vote = re.search(r"statement for release by a (\d+-\d+) vote", t)
+        return {"bank": "Fed", "action": act, "lo": _num(m.group(3)), "hi": _num(m.group(4)), "change_bp": round(_num(by) * 100 * (1 if m.group(1) == "raise" else -1)) if by else 0,
+                "vote": vote.group(1) if vote else None, "quote": m.group(0)[:220], "published": (item.get("published") or "")[:10]}
+    if item.get("source_id", "").startswith("cbc") and "理監事" in item["title"]:
+        m = re.search(r"重貼現率、擔保放款融通利率及短期融通利率[，,]?\s*分別(調升|調降|維持)(?:年息)?\s*([\d.]+)%、([\d.]+)%及([\d.]+)%", t)
+        if not m:
+            return None
+        return {"bank": "CBC", "action": {"調升": "升息", "調降": "降息", "維持": "維持不變"}[m.group(1)], "rate": float(m.group(2)), "quote": m.group(0)[:220], "published": (item.get("published") or "")[:10]}
+    return None
+
+
+def decision_summary(f: dict) -> str:
+    if f["bank"] == "Fed":
+        chg = f"{'調升' if f['change_bp'] > 0 else '調降'} {abs(f['change_bp'])} 個基點（{abs(f['change_bp']) / 100:g} 個百分點）" if f["change_bp"] else "維持不變"
+        vote = f"，投票 {f['vote']}" if f.get("vote") else ""
+        return f"聯準會 FOMC 宣布聯邦資金利率目標區間{chg}，新區間為 {f['lo']:.2f}%–{f['hi']:.2f}%{vote}。"
+    return f"中央銀行理監事會決議重貼現率{f['action'] if f['action'] != '升息' else '調升'}，現為年息 {f['rate']:g}%。"
 
 
 def rule_scores(d: dict) -> dict:
@@ -191,6 +244,14 @@ def run(max_new: int = 25) -> dict:
             "method": "ai" if ex else "rule", "content_hash": sha(text)[:16] if text else None,
         }
         tier, checks = verify(item, text, known)
+        dec_ = rate_decision(item, text)
+        if dec_ and tier == "yellow":
+            # 央行利率決議是官方事實公告：以規則擷取的決議數字（逐字取自原文）直接發布；AI 或人工的「解讀」仍走審核
+            tier = "green"; checks.append(f"✓ 官方利率決議：規則擷取「{dec_['quote'][:80]}…」，數字逐字取自原文，直接發布")
+            item["verification"]["rules"].append("✓ 央行利率決議屬官方事實公告，直接發布")
+        if dec_:
+            item.update(decision=dec_, decision_summary=decision_summary(dec_), importance="rate_decision")
+            item["score"] = max(item["score"], 95)
         item.update(tier=tier, checks=checks, newsletter_candidate=item["score"] >= THRESHOLD and tier == "green")
         known.append(item)
         counts[tier] += 1
@@ -199,6 +260,15 @@ def run(max_new: int = 25) -> dict:
         else:
             item["review_status"] = "pending" if tier == "yellow" else "blocked"
             queue.append(item)
+    # 之前因「政策變更需人工審核」卡在佇列的官方利率決議：重新以規則擷取，成功就發布
+    for q in [q for q in queue if q.get("tier") == "yellow" and q.get("review_status") == "pending"]:
+        text = source_text(q["url"])
+        d_ = rate_decision(q, text)
+        if d_:
+            q.update(tier="green", decision=d_, decision_summary=decision_summary(d_), importance="rate_decision", review_status="auto-official",
+                     newsletter_candidate=True, score=max(q.get("score", 0), 95))
+            q.setdefault("checks", []).append("✓ 官方利率決議：規則擷取，數字逐字取自原文")
+            events.append(q); queue.remove(q); counts["green"] += 1
     counts["backfill"] = backfill(events, slugs)
     # 套用人工審核決定：通過的黃色內容才移到已發布
     dec = apply_decisions(queue)

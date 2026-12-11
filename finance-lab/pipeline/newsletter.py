@@ -163,6 +163,7 @@ def build(day: date | None = None) -> dict:
     # 只收綠色（或已審核通過）且 ≥80 分的事件；週末放寬到 7 天做一週回顧
     window = (day - timedelta(days=7)).isoformat() if weekend else since
     fresh = [e for e in events if (e.get("published") or "")[:10] >= window and e.get("newsletter_candidate")]
+    fresh.sort(key=lambda e: (e.get("importance") != "rate_decision", ))  # 央行利率決議永遠排第一（穩定排序，其餘維持時間順序）
     glob_ = [e for e in fresh if e["country"] != "TW"][:4]
     tw = [e for e in fresh if e["country"] == "TW"][:4]
     mode = "weekly_review" if weekend and fresh else "knowledge_special" if weekend else "daily" if fresh else "knowledge_feature"
@@ -179,7 +180,7 @@ def build(day: date | None = None) -> dict:
     def ev(e):
         ex = (not e.get("needs_review_extract") and e.get("extract")) or {}
         return {"title": ex.get("title_zh") or e["title"], "institution": e["institution"], "date": (e.get("published") or "")[:10], "url": e["url"],
-                "summary": ex.get("summary_zh"), "impact": ex.get("financing_impact"), "web": f"{SITE}/daily/#{e['id']}"}
+                "summary": e.get("decision_summary") or ex.get("summary_zh"), "impact": ex.get("financing_impact"), "web": f"{SITE}/daily/#{e['id']}"}
 
     sections = [
         {"no": "01", "title": "全球金融政策", "items": [ev(e) for e in glob_], "empty": "過去 24 小時沒有新的已查證全球金融政策公告。"},
@@ -194,7 +195,7 @@ def build(day: date | None = None) -> dict:
         sections[0]["empty"] = "今天沒有新的已查證重大官方公告，本期以已查證的金融教育專題為主。"
         sections = [sections[2], sections[0], sections[1], *sections[3:]]
     label = {"daily": "", "weekly_review": "｜週末一週回顧", "knowledge_special": "｜週末知識專題", "knowledge_feature": "｜今日知識專題"}[mode]
-    lead_title = (glob_ + tw)[0]["title"] if (glob_ + tw) else (art["title"] if art else "今日金融知識")
+    lead_title = ((glob_ + tw)[0].get("decision_summary") or (glob_ + tw)[0]["title"]) if (glob_ + tw) else (art["title"] if art else "今日金融知識")
     leads = [x for x in (glob_[:1] + tw[:1]) if x]
     cover, per = pick_images(leads, art)
     for s_ in sections:

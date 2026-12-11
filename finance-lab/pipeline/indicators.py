@@ -52,6 +52,25 @@ def code_of(ind: dict) -> str:
     return CODES.get(ind["source_id"], ind["source_id"])
 
 
+def _apply_fomc(out: dict) -> None:
+    """FRED 的目標區間序列通常晚 1–2 天更新。若本站已收錄更新的 FOMC 聲明（規則擷取、數字逐字取自原文），
+    以聲明為準，並註明來源；生效日為聲明隔日（Fed 慣例：effective 次一日）。"""
+    from datetime import date, timedelta
+    evs = [e for e in load("events.json", {"items": []})["items"] if (e.get("decision") or {}).get("bank") == "Fed"]
+    if not evs:
+        return
+    d = max(evs, key=lambda e: e["decision"]["published"])["decision"]
+    try:
+        eff = (date.fromisoformat(d["published"]) + timedelta(days=1)).isoformat()
+    except ValueError:
+        return
+    hist = out.get("history") or []
+    if hist and eff > hist[-1]["date"] and [d["lo"], d["hi"]] != out.get("value"):
+        hist.append({"date": eff, "lo": d["lo"], "hi": d["hi"]})
+        out.update(value=[d["lo"], d["hi"]], period=eff, history=hist[-24:],
+                   note=f"依 {d['published']} FOMC 聲明更新（FRED 尚未更新此序列）：{d['quote'][:120]}")
+
+
 def build_one(ind: dict, prev: dict | None) -> dict:
     start = f"{date.today().year - 6}-01-01"
     out = {k: ind[k] for k in ("id", "name", "unit", "kind", "freq", "origin", "page", "explain", "group", "release") if k in ind}
@@ -69,6 +88,8 @@ def build_one(ind: dict, prev: dict | None) -> dict:
             changes = [p for i, p in enumerate(pts) if i == 0 or (p[1], p[2]) != (pts[i - 1][1], pts[i - 1][2])]
             last = pts[-1]
             out.update(value=[last[1], last[2]], period=last[0], history=[{"date": d, "lo": a, "hi": b} for d, a, b in changes[-24:]])
+            if ind["id"] == "fed_target":
+                _apply_fomc(out)
         else:
             obs = [(d, v) for d, v in data[ind["series"][0]] if v is not None]
             if ind["freq"] == "daily":

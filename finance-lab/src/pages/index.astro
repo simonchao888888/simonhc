@@ -29,7 +29,11 @@ const hero = heroAssets()[0] ?? defaultCover('policy');
 if (hero) used.add(hero.asset_id);
 const arts = (await getCollection('articles')).sort((a, b) => a.data.order - b.data.order);
 const themes = THEME_ORDER.map((t) => ({ id: t, ...THEME[t], img: themeCover(t, used), n: arts.filter((a) => (a.data.theme ?? '') === t).length }));
-const latest = events.filter((e) => e.tier === 'green' || e.review_status === 'approved').slice(0, 4);
+const pub = events.filter((e) => e.tier === 'green' || e.review_status === 'approved');
+// 近 14 天的央行利率決議（FOMC、台灣央行理監事會）一律排在最前面，其他依發布時間
+const recentCut = new Date(Date.now() - 14 * 864e5).toISOString().slice(0, 10);
+const decisions = pub.filter((e) => e.importance === 'rate_decision' && (e.published || '') >= recentCut);
+const latest = [...decisions, ...pub.filter((e) => !decisions.includes(e))].slice(0, 4);
 const OBS = { global: ['fed_target', 'us_3m', 'us_2y', 'us_10y', 'us_10y2y', 'us_pce', 'usd_twd'], tw: ['tw_rediscount', 'tw_interbank', 'tw_mortgage_rate', 'tw_mortgage_balance', 'tw_m2', 'tw_10y', 'tw_npl'] };
 const featuredIds = ['mortgage-basics', 'credit-score', 'stock-pledge', 'bond-pledge', 'policy-loan'];
 const featured = featuredIds.map((s) => arts.find((a) => a.id === s)).filter(Boolean) as any[];

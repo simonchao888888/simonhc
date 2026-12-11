@@ -22,7 +22,8 @@ const { items, empty = '目前沒有已查證的官方公告。', used = new Set
         </div>
         <h3><a href={e.url} rel="noopener external" target="_blank">{ex.title_zh || e.title}</a></h3>
         {ex.title_zh && ex.title_zh !== e.title && <p class="hint" style="margin:-.2em 0 .4em">原文標題：{e.title}</p>}
-        {ex.summary_zh ? <p style="margin:0"><span class="aitag">AI 重點摘要・已通過數字查證</span>{ex.summary_zh}</p> : <p class="hint" style="margin:0">本則僅列出官方公告標題與原文連結（未設定 AI 萃取或尚待人工解讀）；內容請以官方原文為準。</p>}
+        {e.decision_summary && <p style="margin:0 0 .4em"><span class="aitag" style="background:var(--navy);color:#fff">官方利率決議</span><strong>{e.decision_summary}</strong><br /><span class="hint">規則擷取，數字逐字取自官方原文。</span></p>}
+        {e.decision_summary ? null : ex.summary_zh ? <p style="margin:0"><span class="aitag">AI 重點摘要・已通過數字查證</span>{ex.summary_zh}</p> : <p class="hint" style="margin:0">本則僅列出官方公告標題與原文連結（未設定 AI 萃取或尚待人工解讀）；內容請以官方原文為準。</p>}
         {ex.summary_zh && (
           <details class="exd"><summary>完整解讀</summary>
             <dl>

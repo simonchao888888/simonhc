@@ -275,5 +275,31 @@ class Freshness(unittest.TestCase):
         self.assertFalse(indicators.is_stale({"freq": "event", "period": "2024-03-22"}))  # 政策利率持續有效，不以期間判斷
 
 
+class RateDecisions(unittest.TestCase):
+    FOMC = ("The Federal Open Market Committee approved the following statement for release by a 12-0 vote: ... The Committee decided to raise the target range "
+            "for the federal funds rate by 1/4 percentage point to 4 to 4-1/4 percent, in support of the Federal Reserve's dual mandate.")
+
+    def test_fomc_hike_parsed_verbatim(self):
+        f = events.rate_decision({"source_id": "fed_monetary", "title": "Federal Reserve issues FOMC statement", "published": "2026-12-09"}, self.FOMC)
+        self.assertEqual((f["action"], f["lo"], f["hi"], f["change_bp"], f["vote"]), ("升息", 4.0, 4.25, 25, "12-0"))
+        self.assertIn("4.00%–4.25%", events.decision_summary(f)); self.assertIn("25 個基點", events.decision_summary(f))
+
+    def test_fomc_hold_and_unparseable(self):
+        f = events.rate_decision({"source_id": "fed_monetary", "title": "Federal Reserve issues FOMC statement"}, "the Committee decided to maintain the target range for the federal funds rate at 3-3/4 to 4 percent.")
+        self.assertEqual((f["action"], f["lo"], f["hi"], f["change_bp"]), ("維持不變", 3.75, 4.0, 0))
+        self.assertIsNone(events.rate_decision({"source_id": "fed_monetary", "title": "Federal Reserve issues FOMC statement"}, "no decision text"))  # 擷取不到不猜
+
+    def test_cbc_hold(self):
+        f = events.rate_decision({"source_id": "cbc_press", "title": "中央銀行理監事聯席會議決議新聞稿"}, "本行重貼現率、擔保放款融通利率及短期融通利率，分別維持年息2%、2.375%及4.25%。")
+        self.assertEqual((f["action"], f["rate"]), ("維持不變", 2.0))
+
+    def test_same_title_different_meeting_not_duplicate(self):
+        known = [{"url_key": "fed/oct", "title": "Federal Reserve issues FOMC statement", "published": "2026-10-28T14:00"}]
+        docs = [{"url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm", "title": "Federal Reserve issues FOMC statement", "published": "2026-12-09T14:00"},
+                {"url": "https://example.gov/x2", "title": "Federal Reserve issues FOMC statement", "published": "2026-10-29T09:00"}]
+        out = events.dedupe(docs, known)
+        self.assertEqual([d["published"][:10] for d in out], ["2026-12-09"])  # 12/9 不同會議要收；10/29 同一則轉載要擋
+
+
 if __name__ == "__main__":
     unittest.main()

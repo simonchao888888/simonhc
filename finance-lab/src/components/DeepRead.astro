@@ -34,6 +34,11 @@ const rows = items.map((e) => {
   const [a, t] = hit ? [hit[1], hit[2]] : (DEFAULT[tp] ?? ['interest-rate-risk', 'rate-stress']);
   return { e, tp, why: WHY[tp] ?? WHY.global, art: arts[a], tool: tool(t) };
 });
+const DEC_WHY: Record<string, string> = {
+  升息: '聯準會升息代表美元的短期資金成本上升：美債殖利率、美元計價借款與美元存款利率通常跟著反應，也會影響新台幣匯率與國際資金流向。台灣的房貸與信貸利率主要跟著台灣央行的政策利率與銀行指標利率，不會因 Fed 升息自動調整，但台灣央行決策時會把美國利率與匯率納入考量。',
+  降息: '聯準會降息代表美元的短期資金成本下降：美債殖利率、美元存款利率通常跟著反應，也會影響新台幣匯率。台灣的房貸與信貸利率主要跟著台灣央行與銀行指標利率，不會自動同步調整。',
+  維持不變: '利率維持不變時，市場關注的是聲明用字與經濟預測透露的下一步方向。對台灣借款人來說，影響主要透過匯率與市場預期，而不是直接改變你的貸款利率。',
+};
 const badge = (e: any) => e.review_status === 'approved' ? ['green', '已人工審核'] : TIER[e.tier] ?? ['gray', ''];
 ---
 <div class="deep">
@@ -43,9 +48,13 @@ const badge = (e: any) => e.review_status === 'approved' ? ['green', '已人工�
       <div class="deep-body">
         <div class="nmeta"><span class="inst">{e.institution}</span><time datetime={e.published}>{(e.published || '').slice(0, 10)}</time><span class={`badge ${badge(e)[0]}`}>{badge(e)[1]}</span></div>
         <h3><a href={e.url} rel="noopener external" target="_blank">{e.title}</a></h3>
-        {!e.needs_review_extract && e.extract?.summary_zh
+        {e.decision_summary && <div class="decbox"><span class="tag dec">官方利率決議</span><strong>{e.decision_summary}</strong>
+          <p class="hint" style="margin:.3em 0 0">規則擷取，數字逐字取自官方原文：「{e.decision.quote.slice(0, 140)}…」</p>
+          <p style="margin:.5em 0 0;font-size:.92rem"><strong>對你的影響：</strong>{DEC_WHY[e.decision.action]}</p>
+          <p style="margin:.4em 0 0;font-size:.9rem"><a href="/#obs-h">看資金成本觀測站</a> ・ <a href="/tools/rate-stress/">利率壓力測試</a> ・ <a href="/articles/interest-rate-risk/">利率風險</a></p></div>}
+        {!e.decision_summary && !e.needs_review_extract && e.extract?.summary_zh
           ? <p><span class="tag ai">AI 重點摘要・已通過數字查證</span>{e.extract.summary_zh} <a href={`/daily/#${e.id}`}>完整解讀 →</a></p>
-          : <p class="hint" style="margin:.2em 0 .6em">官方公告原文；內容以發布機構原文為準。</p>}
+          : !e.decision_summary && <p class="hint" style="margin:.2em 0 .6em">官方公告原文；內容以發布機構原文為準。</p>}
         <p class="deep-why"><strong>為什麼值得注意（{TOPIC_NAME[tp] ?? '國際央行'}）</strong>{why}</p>
         <p class="deep-next"><span class="tag">延伸學習</span>
           {art && <a href={`/articles/${art.id}/`}>{art.data.title}</a>}
@@ -70,6 +79,8 @@ const badge = (e: any) => e.review_status === 'approved' ? ['green', '已人工�
   .deep-why strong { display: block; font-size: .82rem; color: var(--gold-ink); }
   .deep-next { font-size: .9rem; margin: .3em 0 0; }
   .tag { display: inline-block; font-size: .72rem; font-weight: 700; padding: 1px 8px; border-radius: 999px; background: var(--mist, #EEF2F6); color: var(--navy); margin-right: 8px; }
+  .decbox { background: #FFF8E8; border: 1px solid #E8D9B5; border-radius: 10px; padding: 12px 14px; margin: .4em 0 .6em; }
+  .tag.dec { background: var(--navy); color: #fff; }
   .tag.ai { background: #E7EEF9; color: var(--blue); }
   @media (max-width: 900px) { .deep { grid-template-columns: 1fr; } .deep-item.first { grid-row: auto; } }
 </style>
