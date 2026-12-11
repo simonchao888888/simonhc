@@ -90,6 +90,9 @@ export function eventImage(e: any, used?: Set<string>) {
       a = c.reduce((best, x) => ((age.get(x.asset_id) ?? -1) < (age.get(best.asset_id) ?? -1) ? x : best), c[0]);
     }
     a = a ?? defaultCover(theme);
+    // 與上一張相同（候選只有一張）時改用品牌分類插圖，避免相鄰重複
+    const last = used ? [...used].pop() : undefined;
+    if (a && last === a.asset_id && a.provider !== 'brand') a = defaultCover(theme) ?? a;
     if (a && used) { used.delete(a.asset_id); used.add(a.asset_id); }
     return a;
   }
