@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-11T17:53:33+08:00",
+ "updated_at": "2026-12-11T19:03:35+08:00",
  "items": [
   {
    "source_id": "fed_press_all",
@@ -15,7 +15,7 @@
    "authorization_requirements": "無",
    "licensing_status": "美國聯邦政府公開資訊（public domain）",
    "verification": "2026-12-08 以 WebFetch 讀取確認為 RSS 2.0（最新一則 2026-12-04）",
-   "last_success_at": "2026-12-11T17:53:28+08:00",
+   "last_success_at": "2026-12-11T19:03:31+08:00",
    "last_error_at": null,
    "retry_count": 0,
    "health_status": "healthy"
@@ -34,7 +34,7 @@
    "authorization_requirements": "無",
    "licensing_status": "public domain",
    "verification": "依 Fed RSS 清單命名規則設定，待首次排程執行確認",
-   "last_success_at": "2026-12-11T17:53:28+08:00",
+   "last_success_at": "2026-12-11T19:03:31+08:00",
    "last_error_at": null,
    "retry_count": 0,
    "health_status": "healthy"
@@ -53,7 +53,7 @@
    "authorization_requirements": "無（不使用 API 金鑰的公開 CSV 下載）",
    "licensing_status": "FRED 序列多為公有領域；各序列版權註記以 FRED 頁面為準",
    "verification": "2026-12-08 以 WebFetch 讀取 DFEDTARU 確認欄位 observation_date,DFEDTARU",
-   "last_success_at": "2026-12-11T17:53:22+08:00",
+   "last_success_at": "2026-12-11T19:03:25+08:00",
    "last_error_at": null,
    "retry_count": 0,
    "health_status": "healthy"
@@ -72,7 +72,7 @@
    "authorization_requirements": "無",
    "licensing_status": "政府網站資料開放宣告",
    "verification": "2026-12-08 搜尋引擎快取確認該頁為『央行貼放利率』表格（調整日期／重貼現率／擔保放款融通利率／短期融通利率）",
-   "last_success_at": "2026-12-11T17:53:07+08:00",
+   "last_success_at": "2026-12-11T19:03:09+08:00",
    "last_error_at": null,
    "retry_count": 0,
    "health_status": "healthy"
@@ -91,7 +91,7 @@
    "authorization_requirements": "無",
    "licensing_status": "政府網站資料開放宣告",
    "verification": "主計總處發布時間表載明此為央行新聞稿網址；列表 HTML 結構待首次排程確認",
-   "last_success_at": "2026-12-11T17:53:29+08:00",
+   "last_success_at": "2026-12-11T19:03:32+08:00",
    "last_error_at": "2026-12-09T10:02:38+08:00",
    "retry_count": 0,
    "health_status": "healthy"
@@ -110,7 +110,7 @@
    "authorization_requirements": "無",
    "licensing_status": "政府資料開放授權條款－第1版",
    "verification": "2026-12-08 確認資料集 6549『消費者貸款及建築貸款餘額』存在、每月更新；API 回應格式待首次排程確認",
-   "last_success_at": "2026-12-11T17:53:19+08:00",
+   "last_success_at": "2026-12-11T19:03:23+08:00",
    "last_error_at": null,
    "retry_count": 0,
    "health_status": "healthy"
@@ -129,7 +129,7 @@
    "authorization_requirements": "無",
    "licensing_status": "政府資料開放授權條款－第1版",
    "verification": "2026-12-08 GitHub Actions probe 讀取 data.gov.tw 6019 → ws.dgbas.gov.tw pr0101a1m.xml，欄位 Item／TIME_PERIOD／TYPE／Item_VALUE 已確認",
-   "last_success_at": "2026-12-11T17:53:14+08:00",
+   "last_success_at": "2026-12-11T19:03:17+08:00",
    "last_error_at": null,
    "retry_count": 0,
    "health_status": "healthy"
@@ -167,7 +167,7 @@
    "authorization_requirements": "無",
    "licensing_status": "政府網站資料開放宣告",
    "verification": "2026-12-08 搜尋確認為金管會『新聞稿』列表頁；列表 HTML 結構待首次排程確認",
-   "last_success_at": "2026-12-11T17:53:31+08:00",
+   "last_success_at": "2026-12-11T19:03:34+08:00",
    "last_error_at": null,
    "retry_count": 0,
    "health_status": "healthy"
@@ -338,7 +338,7 @@
    "authorization_requirements": "無",
    "licensing_status": "ECB 資料可引用並註明出處",
    "verification": "ECB 官方 RSS 位址，待首次排程確認",
-   "last_success_at": "2026-12-11T17:53:31+08:00",
+   "last_success_at": "2026-12-11T19:03:35+08:00",
    "last_error_at": null,
    "retry_count": 0,
    "health_status": "healthy"
@@ -414,7 +414,7 @@
    "authorization_requirements": "無",
    "licensing_status": "政府資料開放授權條款-第1版",
    "verification": "2026-12-09 於瀏覽器讀取 EG37M01／EF01M01／EF07M01／EG43M01，最新期別 2026M10（逾放比 2026M09）",
-   "last_success_at": "2026-12-11T17:53:27+08:00",
+   "last_success_at": "2026-12-11T19:03:31+08:00",
    "last_error_at": null,
    "retry_count": 0,
    "health_status": "healthy"
@@ -433,7 +433,7 @@
    "authorization_requirements": "無",
    "licensing_status": "政府資料開放授權條款-第1版（data.gov.tw 資料集 7232）",
    "verification": "2026-12-09 於瀏覽器讀取，JSON 陣列 {日期, NTD_USD}，最新 2026-12-08 為 32.979",
-   "last_success_at": "2026-12-11T17:53:21+08:00",
+   "last_success_at": "2026-12-11T19:03:25+08:00",
    "last_error_at": null,
    "retry_count": 0,
    "health_status": "healthy"
