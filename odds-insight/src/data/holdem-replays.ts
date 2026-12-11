@@ -28,7 +28,7 @@ export const REPLAYS: Replay[] = [
     slug: '1988-chan-seidel', year: 1988, event: '1988 WSOP 主賽事・最後一手',
     title: '陳強 vs. Erik Seidel：翻牌就成順子，對手卻以為自己領先',
     question: '翻牌後只剩極少數牌能救，對手為什麼還敢全下？',
-    one: '翻牌三張一開，Seidel 的勝率就從約四成掉到幾乎為零，但他看不到對手的牌，只看到自己有頂對。',
+    one: '翻牌前 Seidel 其實略占上風，但翻牌三張一開，他的勝率就從五成多掉到只剩約 3%。他看不到對手的牌，只看到自己有頂對。',
     players: [
       { name: '陳強（Johnny Chan）', cards: ['Jc', '9c'], note: '連續第二年衝擊世界冠軍' },
       { name: 'Erik Seidel', cards: ['Qc', '7h'], note: '第一次參加大型錦標賽' },
