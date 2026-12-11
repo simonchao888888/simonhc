@@ -21661,5 +21661,808 @@
   "tw20": "Y",
   "lic20": "0",
   "status": "資料不足"
+ },
+ {
+  "id": "website-ads",
+  "seed": "網站廣告",
+  "name": "網站廣告收入",
+  "en": "Website Ads",
+  "cat20": "traffic",
+  "summary": "AdSense 透過 Google Ads 的展示廣告，發布商約保留 68%；但台灣中文內容廣告單價低，一位方格子創作者一個月 7,734 次瀏覽只有 25 元廣告收入。",
+  "how": "經營內容網站或部落格，放置聯播網廣告按曝光或點擊收益。",
+  "income": "廣告分潤。",
+  "tw": "Google：透過 Google Ads 購買的展示廣告，發布商約保留 68% 收益，並改為按曝光（eCPM）付費；分潤結構改為發布商取得買方平台扣費後的 80%。方格子創作者自述 7,734 次瀏覽、廣告收入 25 元（約 300 次瀏覽 1 元）。",
+  "minCapital": {
+   "v": 0,
+   "note": "主機與網域"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "—"
+  },
+  "setupHours": 300,
+  "monthlyHours": 30,
+  "skill": 3,
+  "fixedCosts": [
+   "主機",
+   "網域"
+  ],
+  "variableCosts": [
+   "內容製作"
+  ],
+  "tax": "廣告、分潤收入屬執行業務或其他所得，持續經營應辦營業登記；海外平台收入依規定申報。",
+  "law": "個資法（追蹤 Cookie 告知）；著作權法。",
+  "financing": "不需要。",
+  "capexReserve": "—",
+  "pros": [
+   "內容長期累積流量"
+  ],
+  "cons": [
+   "中文廣告單價低",
+   "搜尋演算法與 AI 摘要分流"
+  ],
+  "failures": [
+   "演算法更新流量腰斬",
+   "抄襲內容被停權"
+  ],
+  "scaleCost": "低。",
+  "steps": [
+   "選擇高價值主題",
+   "累積長青內容",
+   "廣告與聯盟分潤並用"
+  ],
+  "facts": [
+   {
+    "k": "AdSense 分潤",
+    "v": "約保留 68%；按曝光付費",
+    "src": "google-adsense-rev",
+    "date": "2026-12-11"
+   },
+   {
+    "k": "分潤結構",
+    "v": "買方扣費後 80% 給發布商",
+    "src": "google-adsense-2023",
+    "date": "2023-11-02"
+   },
+   {
+    "k": "台灣中文內容例",
+    "v": "7,734 次瀏覽 25 元",
+    "src": "vocus-ad-share-case",
+    "date": "2026-12-11"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.5,
+   "label": "搜尋演算法更新"
+  },
+  "drawdown": "—",
+  "sources": [
+   "google-adsense-rev",
+   "google-adsense-2023",
+   "vocus-ad-share-case"
+  ],
+  "credibility": "A",
+  "principalRisk": 1,
+  "liquidity": 3,
+  "passivity": 3,
+  "rciCapital": 1,
+  "rciSystem": 4,
+  "recessionRisk": 3,
+  "faq": [
+   [
+    "網站放廣告能養活自己嗎？",
+    "中文內容廣告單價低，需要非常大的流量，多數網站要搭配聯盟分潤或自有產品。"
+   ]
+  ],
+  "cat": "digital",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "數位與知識",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "op",
+  "tw20": "Y",
+  "lic20": "0",
+  "status": "資料不足"
+ },
+ {
+  "id": "e-commerce-revenue-share",
+  "seed": "電商分潤",
+  "name": "電商聯盟分潤",
+  "en": "E-commerce Affiliate",
+  "cat20": "traffic",
+  "summary": "蝦皮分潤計畫需社群 300 位好友並經審核，買家取貨完成才計分潤；與 YouTube 合作分潤最高 13.5% 另可疊加賣家分潤。",
+  "how": "在部落格、影片、社群分享電商商品連結，按成交取得佣金。",
+  "income": "成交佣金。",
+  "tw": "蝦皮分潤計畫 2023 年推出，已有 10 萬賣家開通分潤；與 YouTube Shopping 合作的創作者分潤最高 13.5%，可再疊加賣家分潤。加入條件為任一社群 300 位好友並通過審核，買家取貨完成才計分潤。截至 2026 年 3 月全球逾 500 萬創作者將 Facebook 連結蝦皮聯盟。",
+  "minCapital": {
+   "v": 0,
+   "note": "—"
+  },
+  "typicalCapital": {
+   "v": 0,
+   "note": "—"
+  },
+  "setupHours": 40,
+  "monthlyHours": 20,
+  "skill": 2,
+  "fixedCosts": [
+   "無"
+  ],
+  "variableCosts": [
+   "無"
+  ],
+  "tax": "廣告、分潤收入屬執行業務或其他所得，持續經營應辦營業登記；海外平台收入依規定申報。",
+  "law": "公平交易法（廣告不實）；推薦須揭露合作關係。",
+  "financing": "不需要。",
+  "capexReserve": "—",
+  "pros": [
+   "零成本",
+   "長尾內容可持續分潤"
+  ],
+  "cons": [
+   "佣金比例由平台決定",
+   "退貨取消不計"
+  ],
+  "failures": [
+   "只貼連結沒有內容價值",
+   "未揭露分潤被檢舉"
+  ],
+  "scaleCost": "低。",
+  "steps": [
+   "選擇自己真正使用的商品",
+   "製作比較與教學內容",
+   "揭露分潤關係"
+  ],
+  "facts": [
+   {
+    "k": "分潤上限",
+    "v": "YouTube 合作最高 13.5% 另可疊加賣家分潤",
+    "src": "technews-shopee-yt",
+    "date": "2026-01-29"
+   },
+   {
+    "k": "加入門檻",
+    "v": "社群 300 位好友並經審核；取貨完成計分潤",
+    "src": "shopee-affiliate-blog",
+    "date": "2026-12-11"
+   },
+   {
+    "k": "創作者規模",
+    "v": "全球逾 500 萬創作者連結 Facebook",
+    "src": "inside-shopee-ig",
+    "date": "2026-12-11"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.4,
+   "label": "平台調降佣金"
+  },
+  "drawdown": "—",
+  "sources": [
+   "technews-shopee-yt",
+   "shopee-affiliate-blog",
+   "inside-shopee-ig"
+  ],
+  "credibility": "B",
+  "principalRisk": 1,
+  "liquidity": 3,
+  "passivity": 3,
+  "rciCapital": 1,
+  "rciSystem": 4,
+  "recessionRisk": 3,
+  "faq": [
+   [
+    "分潤連結要揭露嗎？",
+    "建議清楚揭露合作與分潤關係，避免誤導消費者。"
+   ]
+  ],
+  "cat": "digital",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "數位與知識",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "op",
+  "tw20": "Y",
+  "lic20": "0",
+  "status": "資料不足"
+ },
+ {
+  "id": "podcast",
+  "seed": "Podcast",
+  "name": "Podcast",
+  "en": "Podcast",
+  "cat20": "traffic",
+  "summary": "SoundOn 統計 61% 節目 10 集內停更；Firstory 2024 年廣告分潤創作者總收入約 380 萬元、付費訂閱累計逾 2,800 萬元，收入集中在少數節目。",
+  "how": "定期製作節目，以動態廣告、業配、付費訂閱、贊助獲利。",
+  "income": "廣告分潤、業配、訂閱。",
+  "tw": "Firstory：2024 年動態廣告交易金額年增 70%，創作者透過廣告分潤總收入突破 380 萬元；付費訂閱創作者累計收入逾 2,800 萬元。影音 Podcast 約占 30%，七成用戶習慣在 YouTube 看 Podcast。SoundOn 統計 61% 節目 10 集內就停更。",
+  "minCapital": {
+   "v": null,
+   "note": "麥克風與錄音環境"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "—"
+  },
+  "setupHours": 40,
+  "monthlyHours": 30,
+  "skill": 3,
+  "fixedCosts": [
+   "託管平台（部分免費）"
+  ],
+  "variableCosts": [
+   "剪輯"
+  ],
+  "tax": "廣告、分潤收入屬執行業務或其他所得，持續經營應辦營業登記；海外平台收入依規定申報。",
+  "law": "著作權法（配樂授權）；廣告揭露。",
+  "financing": "不需要。",
+  "capexReserve": "—",
+  "pros": [
+   "建立信任與個人品牌"
+  ],
+  "cons": [
+   "需要持續更新",
+   "收入高度集中"
+  ],
+  "failures": [
+   "10 集內停更",
+   "使用未授權音樂"
+  ],
+  "scaleCost": "低。",
+  "steps": [
+   "固定更新節奏",
+   "同步做影音版上 YouTube",
+   "累積後再開訂閱"
+  ],
+  "facts": [
+   {
+    "k": "廣告分潤總額",
+    "v": "2024 年 Firstory 創作者約 380 萬元",
+    "src": "firstory-2025-report",
+    "date": "2026-12-11"
+   },
+   {
+    "k": "訂閱",
+    "v": "累計逾 2,800 萬元",
+    "src": "firstory-2025-report",
+    "date": "2026-12-11"
+   },
+   {
+    "k": "影音化",
+    "v": "影音 Podcast 約 30%；七成在 YouTube 看",
+    "src": "newslens-firstory-mid2025",
+    "date": "2026-12-11"
+   },
+   {
+    "k": "停更率",
+    "v": "61% 節目 10 集內停更",
+    "src": "bnext-podcast-61pct",
+    "date": "2026-12-11"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.5,
+   "label": "停更或熱度下降"
+  },
+  "drawdown": "—",
+  "sources": [
+   "firstory-2025-report",
+   "newslens-firstory-mid2025",
+   "bnext-podcast-61pct",
+   "bnext-podcast-2024"
+  ],
+  "credibility": "B",
+  "principalRisk": 1,
+  "liquidity": 3,
+  "passivity": 3,
+  "rciCapital": 1,
+  "rciSystem": 4,
+  "recessionRisk": 3,
+  "faq": [
+   [
+    "Podcast 能當被動收入嗎？",
+    "需要持續更新，舊集數雖可長尾收聽，但收入主要來自持續經營。"
+   ]
+  ],
+  "cat": "digital",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "數位與知識",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "op",
+  "tw20": "Y",
+  "lic20": "0",
+  "status": "資料不足"
+ },
+ {
+  "id": "domain-leasing",
+  "seed": "網域出租",
+  "name": "網域出租與租購",
+  "en": "Domain Leasing",
+  "cat20": "traffic",
+  "summary": "優質網域可透過 Afternic、Sedo 以租購（Lease to Own）分期出售，平台佣金 15~25%；多數網域沒有買家，持有成本是每年續約費。",
+  "how": "持有具商業價值的網域，以出售、出租或分期租購方式變現。",
+  "income": "租購分期款或售價。",
+  "tw": "Afternic 標準佣金 25%（使用核准 DNS 為 15%），租購依期數折扣；Sedo 市集 15%、經 MLS 網路 20%。Afternic 表示其頂尖賣家 3/4 使用租購。台灣中文網域租賃市場查無公開數據。",
+  "minCapital": {
+   "v": null,
+   "note": "網域註冊與購入"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "—"
+  },
+  "setupHours": 40,
+  "monthlyHours": 3,
+  "skill": 3,
+  "fixedCosts": [
+   "網域續約費"
+  ],
+  "variableCosts": [
+   "平台佣金"
+  ],
+  "tax": "廣告、分潤收入屬執行業務或其他所得，持續經營應辦營業登記；海外平台收入依規定申報。",
+  "law": "商標法（不得搶註他人商標網域）；網域爭議處理辦法。",
+  "financing": "不建議。",
+  "capexReserve": "—",
+  "pros": [
+   "持有成本低",
+   "租購可分期收款"
+  ],
+  "cons": [
+   "多數網域賣不掉",
+   "商標爭議"
+  ],
+  "failures": [
+   "囤積侵害商標的網域被收回"
+  ],
+  "scaleCost": "低。",
+  "steps": [
+   "只投資通用詞網域",
+   "避免他人商標",
+   "上架主要市集並開啟租購"
+  ],
+  "facts": [
+   {
+    "k": "Afternic 佣金",
+    "v": "25%（核准 DNS 15%）",
+    "src": "afternic-fees",
+    "date": "2026-12-11"
+   },
+   {
+    "k": "Sedo 佣金",
+    "v": "市集 15%、MLS 20%",
+    "src": "spaceship-domain-lease",
+    "date": "2026-12-11"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.8,
+   "label": "無買家"
+  },
+  "drawdown": "續約費沉沒。",
+  "sources": [
+   "afternic-fees",
+   "spaceship-domain-lease"
+  ],
+  "credibility": "B",
+  "principalRisk": 1,
+  "liquidity": 3,
+  "passivity": 3,
+  "rciCapital": 1,
+  "rciSystem": 4,
+  "recessionRisk": 3,
+  "faq": [
+   [
+    "買網域等漲價可行嗎？",
+    "多數網域沒有買家，只有少數通用詞網域有交易，且需避開他人商標。"
+   ]
+  ],
+  "cat": "digital",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "數位與知識",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "rent",
+  "tw20": "Y",
+  "lic20": "0",
+  "status": "資料不足"
+ },
+ {
+  "id": "franchise-royalties",
+  "seed": "加盟權利金",
+  "name": "加盟權利金",
+  "en": "Franchise Royalties",
+  "cat20": "traffic",
+  "summary": "品牌主收取加盟金與權利金需先有可複製的獲利模式；公平會要求締約前揭露費用、強制採購、終止條件等，並給至少 5 天審閱期，違者已有開罰案例。",
+  "how": "將商標與經營技術授權加盟店，收取加盟金、月權利金或供貨利潤，並提供輔導。",
+  "income": "加盟金、權利金、供貨利潤。",
+  "tw": "公平會規範：締約前須揭露加盟權利金與其他費用的項目、金額、計算方式、返還條件，授權的智財權、營業區域方案、契約終止條件等，並給予至少 5 天契約審閱期。2025 年 11 月公平會以加盟資訊不透明罰手搖飲品牌 20 萬元；2017 年罰美廉社 70 萬元。",
+  "minCapital": {
+   "v": null,
+   "note": "直營店驗證與總部建置"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "—"
+  },
+  "setupHours": 2000,
+  "monthlyHours": 100,
+  "skill": 5,
+  "fixedCosts": [
+   "總部人力",
+   "輔導"
+  ],
+  "variableCosts": [
+   "法務"
+  ],
+  "tax": "營利事業所得、營業稅。",
+  "law": "公平交易法第 25 條與公平會加盟資訊揭露處理原則；商標法。",
+  "financing": "—",
+  "capexReserve": "—",
+  "pros": [
+   "品牌成熟後可擴張"
+  ],
+  "cons": [
+   "加盟主糾紛",
+   "品牌風險",
+   "高度主動經營"
+  ],
+  "failures": [
+   "模式未驗證就開放加盟",
+   "資訊揭露不足被罰"
+  ],
+  "scaleCost": "高。",
+  "steps": [
+   "先驗證直營店獲利",
+   "準備完整加盟揭露書面",
+   "註冊商標",
+   "給足審閱期"
+  ],
+  "facts": [
+   {
+    "k": "揭露義務",
+    "v": "費用、智財、區域、終止條件；至少 5 天審閱期",
+    "src": "leeandli-franchise",
+    "date": "2026-12-11"
+   },
+   {
+    "k": "開罰案例",
+    "v": "2025/11 手搖飲品牌 20 萬元",
+    "src": "cna-franchise-fine-2025",
+    "date": "2025-11-26"
+   },
+   {
+    "k": "開罰案例",
+    "v": "2017 美廉社 70 萬元",
+    "src": "cna-franchise-fine-2017",
+    "date": "2017-11-22"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.4,
+   "label": "加盟主退出"
+  },
+  "drawdown": "—",
+  "sources": [
+   "leeandli-franchise",
+   "cna-franchise-fine-2025",
+   "cna-franchise-fine-2017",
+   "twba-franchise-def"
+  ],
+  "credibility": "A",
+  "principalRisk": 3,
+  "liquidity": 2,
+  "passivity": 1,
+  "rciCapital": 4,
+  "rciSystem": 5,
+  "recessionRisk": 3,
+  "faq": [
+   [
+    "收加盟權利金是被動收入嗎？",
+    "總部需持續輔導、供貨與管理加盟店，屬高度主動的事業。"
+   ]
+  ],
+  "cat": "digital",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "數位與知識",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "op",
+  "tw20": "C",
+  "lic20": "1",
+  "status": "資料不足"
+ },
+ {
+  "id": "operating-rights-licensing",
+  "seed": "經營權授權",
+  "name": "經營權委託與授權",
+  "en": "Operating Rights Licensing",
+  "cat20": "traffic",
+  "summary": "把既有場地或事業的經營權交給他人經營、收取權利金；政府促參 OT 是最常見的公開範例，採固定或級距式權利金，區位決定績效。",
+  "how": "所有權人以委託經營或 OT 方式，將場館、停車場、店舖的營運交給經營者，收取固定或按營收計算的權利金。",
+  "income": "經營權利金。",
+  "tw": "財政部促參權利金參考原則：促參核心在提升公共服務，非以收權利金為目的，依現金流、報酬率、費率與土地租金負擔評估。臺北市停車場 OT 多採級距式權利金，區位是營運績效最重要因素，營運資產所有權屬主辦機關。民間委託經營的權利金行情查無公開統計。",
+  "minCapital": {
+   "v": null,
+   "note": "既有場地或事業"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "—"
+  },
+  "setupHours": 100,
+  "monthlyHours": 5,
+  "skill": 4,
+  "fixedCosts": [
+   "稅費"
+  ],
+  "variableCosts": [
+   "履約管理"
+  ],
+  "tax": "權利金屬租賃或權利金所得；依契約性質課稅。",
+  "law": "民法、促進民間參與公共建設法（公部門案件）；委託經營契約。",
+  "financing": "—",
+  "capexReserve": "資產返還時的修繕。",
+  "pros": [
+   "所有權人接近被動"
+  ],
+  "cons": [
+   "經營者績效影響資產",
+   "返還與修繕爭議"
+  ],
+  "failures": [
+   "經營者欠繳權利金",
+   "契約未約定返還狀態"
+  ],
+  "scaleCost": "—",
+  "steps": [
+   "約定固定＋營收級距權利金",
+   "約定營運績效與稽核",
+   "約定資產返還與保證金"
+  ],
+  "facts": [
+   {
+    "k": "權利金原則",
+    "v": "非以收權利金為目的；依現金流與報酬率評估",
+    "src": "mof-ppp-royalty",
+    "date": "2026-12-11"
+   },
+   {
+    "k": "停車場 OT",
+    "v": "級距式權利金；區位為績效關鍵",
+    "src": "taipei-ot-parking",
+    "date": "2026-12-11"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.4,
+   "label": "經營者績效下滑"
+  },
+  "drawdown": "—",
+  "sources": [
+   "mof-ppp-royalty",
+   "taipei-ot-parking"
+  ],
+  "credibility": "B",
+  "principalRisk": 2,
+  "liquidity": 1,
+  "passivity": 4,
+  "rciCapital": 2,
+  "rciSystem": 3,
+  "recessionRisk": 3,
+  "faq": [
+   [
+    "委託別人經營我的店要注意什麼？",
+    "約定權利金計算、績效稽核、保證金與返還狀態，避免資產被耗損。"
+   ]
+  ],
+  "cat": "digital",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "數位與知識",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "rent",
+  "tw20": "?",
+  "lic20": "?",
+  "status": "資料不足"
+ },
+ {
+  "id": "private-company-equity",
+  "seed": "企業股權（被動持股）",
+  "name": "未上市企業股權（被動持股）",
+  "en": "Private Company Equity",
+  "cat20": "traffic",
+  "summary": "入股未上市公司當小股東，流動性極低、資訊不透明；一般投資人透過創櫃板一年累計認購上限 15 萬元，就是因為風險高。未上市股票詐騙常見。",
+  "how": "以增資認股、股權群募或創櫃板認購方式，持有未上市公司股份，等待股利或出場。",
+  "income": "股利、出場資本利得。",
+  "tw": "創櫃板規則：一般投資人最近一年透過創櫃板認購所有公司股票累計上限 15 萬元；股權性質群眾募資平台由合格證券商經營並設資訊揭露專區。未上市公司股利與出場報酬查無可信統計。",
+  "minCapital": {
+   "v": null,
+   "note": "依認購金額"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "—"
+  },
+  "setupHours": 40,
+  "monthlyHours": 1,
+  "skill": 4,
+  "fixedCosts": [
+   "無"
+  ],
+  "variableCosts": [
+   "交易稅費"
+  ],
+  "tax": "股利依股利所得課稅；未上市股票交易依所得稅法與證券交易稅規定。",
+  "law": "公司法、證券交易法；非法招攬未上市股票可能涉詐欺或違反證交法。",
+  "financing": "不建議借錢入股。",
+  "capexReserve": "—",
+  "pros": [
+   "早期可能高成長"
+  ],
+  "cons": [
+   "流動性極低",
+   "小股東資訊權有限",
+   "可能歸零"
+  ],
+  "failures": [
+   "買到詐騙推銷的未上市股票",
+   "公司增資稀釋或倒閉"
+  ],
+  "scaleCost": "—",
+  "steps": [
+   "只透過受監管管道",
+   "設定可完全損失的上限",
+   "了解股東權利與退出方式"
+  ],
+  "facts": [
+   {
+    "k": "一般投資人上限",
+    "v": "創櫃板一年累計 15 萬元",
+    "src": "ctyeh-gisa-limit",
+    "date": "2026-12-11"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 1.0,
+   "label": "公司倒閉"
+  },
+  "drawdown": "可能全部損失。",
+  "sources": [
+   "ctyeh-gisa-limit"
+  ],
+  "credibility": "C",
+  "principalRisk": 5,
+  "liquidity": 1,
+  "passivity": 5,
+  "rciCapital": 3,
+  "rciSystem": 1,
+  "recessionRisk": 4,
+  "faq": [
+   [
+    "有人推銷即將上市的股票可信嗎？",
+    "主動推銷未上市股票是常見詐騙手法，應透過受監管管道查證。"
+   ]
+  ],
+  "cat": "digital",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "數位與知識",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "inv",
+  "tw20": "Y",
+  "lic20": "0",
+  "status": "資料不足"
+ },
+ {
+  "id": "private-equity",
+  "seed": "私募股權",
+  "name": "私募股權基金",
+  "en": "Private Equity Fund",
+  "cat20": "traffic",
+  "summary": "私募股權基金限符合資格的投資人（如高資產客戶），2026 年 11 月金管會放寬 99 人上限並開放銀行銷售券商管理的私募股權基金；一般人無法直接參與，鎖定期長。",
+  "how": "以合格投資人身分認購私募股權基金，由普通合夥人投資未上市企業，數年後出場分配。",
+  "income": "出場分配（資本利得）。",
+  "tw": "金管會 2026 年 11 月放寬未具證境外基金及私募股權基金 99 人限制，並開放銀行與證券商合作銷售私募股權基金（限高資產客戶等條件）。私募股權基金與私募證券投資信託基金原限符合資格投資人、上限 99 人。台灣私募股權基金報酬的公開統計查無。",
+  "minCapital": {
+   "v": null,
+   "note": "合格投資人門檻"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "—"
+  },
+  "setupHours": 20,
+  "monthlyHours": 1,
+  "skill": 4,
+  "fixedCosts": [
+   "管理費"
+  ],
+  "variableCosts": [
+   "績效費"
+  ],
+  "tax": "依基金型態與分配性質課稅。",
+  "law": "證券投資信託及顧問法、高資產客戶相關規範。",
+  "financing": "不建議。",
+  "capexReserve": "—",
+  "pros": [
+   "參與未上市成長"
+  ],
+  "cons": [
+   "鎖定期長",
+   "費用高",
+   "資訊不透明"
+  ],
+  "failures": [
+   "把非合格投資人產品當作保證收益"
+  ],
+  "scaleCost": "—",
+  "steps": [
+   "確認自身是否符合合格投資人",
+   "了解鎖定期與費用",
+   "只透過受監管機構"
+  ],
+  "facts": [
+   {
+    "k": "2026 法規鬆綁",
+    "v": "放寬 99 人上限；開放銀行銷售",
+    "src": "ltn-pe-99-2026",
+    "date": "2026-11-10"
+   },
+   {
+    "k": "原規定",
+    "v": "限符合資格投資人、99 人",
+    "src": "wantrich-pe-99",
+    "date": "2026-01-20"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.4,
+   "label": "出場延宕"
+  },
+  "drawdown": "可能大幅虧損。",
+  "sources": [
+   "ltn-pe-99-2026",
+   "wantrich-pe-99"
+  ],
+  "credibility": "A",
+  "principalRisk": 4,
+  "liquidity": 1,
+  "passivity": 5,
+  "rciCapital": 4,
+  "rciSystem": 1,
+  "recessionRisk": 4,
+  "faq": [
+   [
+    "一般人可以買私募股權基金嗎？",
+    "原則上限符合資格的投資人；有人向一般大眾兜售私募基金應提高警覺。"
+   ]
+  ],
+  "cat": "digital",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "數位與知識",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "inv",
+  "tw20": "C",
+  "lic20": "1",
+  "status": "資料不足"
  }
 ]
