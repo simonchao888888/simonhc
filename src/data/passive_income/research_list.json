@@ -1116,6 +1116,66 @@
   "id": "workflow-licensing"
  },
  {
+  "name": "LINE 貼圖",
+  "cat": "digital",
+  "status": "draft",
+  "id": "line-stickers"
+ },
+ {
+  "name": "書籍版稅",
+  "cat": "digital",
+  "status": "draft",
+  "id": "book-royalties"
+ },
+ {
+  "name": "音樂版稅",
+  "cat": "digital",
+  "status": "draft",
+  "id": "music-royalties"
+ },
+ {
+  "name": "專利授權",
+  "cat": "digital",
+  "status": "draft",
+  "id": "patent-licensing"
+ },
+ {
+  "name": "技術移轉",
+  "cat": "digital",
+  "status": "draft",
+  "id": "technology-transfer"
+ },
+ {
+  "name": "商標授權",
+  "cat": "digital",
+  "status": "draft",
+  "id": "trademark-licensing"
+ },
+ {
+  "name": "角色 IP 授權",
+  "cat": "digital",
+  "status": "draft",
+  "id": "character-ip-licensing"
+ },
+ {
+  "name": "字型授權",
+  "cat": "digital",
+  "status": "draft",
+  "id": "font-licensing"
+ },
+ {
+  "name": "工業設計授權",
+  "cat": "digital",
+  "status": "draft",
+  "id": "industrial-design-licensing"
+ },
+ {
+  "name": "影片素材授權",
+  "cat": "digital",
+  "status": "draft",
+  "id": "stock-footage"
+ },
+ {
   "name": "市值型 ETF 配息",
   "cat": "finance",
   "status": "pending",

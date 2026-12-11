@@ -644,7 +644,7 @@
      "kind": "rent",
      "ref": "c:專利授權",
      "cand": "patent-licensing",
-     "candEntry": null,
+     "candEntry": "patent-licensing",
      "candCat": "ip"
     },
     {
@@ -652,7 +652,7 @@
      "kind": "rent",
      "ref": "c:商標授權",
      "cand": "trademark-licensing",
-     "candEntry": null,
+     "candEntry": "trademark-licensing",
      "candCat": "ip"
     },
     {
@@ -660,7 +660,7 @@
      "kind": "rent",
      "ref": "c:書籍版稅",
      "cand": "book-royalties",
-     "candEntry": null,
+     "candEntry": "book-royalties",
      "candCat": "ip"
     },
     {
