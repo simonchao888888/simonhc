@@ -6,9 +6,10 @@
    "pos": "50% 50%"
   },
   "d-finance": {
-   "i": 3,
-   "alt": "證券市場行情看板（情境示意）",
-   "pos": "50% 50%"
+   "i": 0,
+   "alt": "台北的辦公大樓（情境示意）",
+   "pos": "50% 50%",
+   "from": "v7:r-high-dividend-etf"
   },
   "d-property": {
    "i": 4,
@@ -51,10 +52,10 @@
    "pos": "50% 50%"
   },
   "c-fixed-income": {
-   "i": 7,
-   "alt": "簽署文件的手（情境示意）",
+   "i": 0,
+   "alt": "附有利息票的債券憑證（情境示意）",
    "pos": "50% 50%",
-   "from": "c-lending"
+   "from": "v7:c-fixed-income"
   },
   "c-lending": {
    "i": 6,
@@ -67,9 +68,10 @@
    "pos": "50% 50%"
   },
   "c-commercial": {
-   "i": 4,
-   "alt": "街邊店面與人潮（情境示意）",
-   "pos": "50% 50%"
+   "i": 0,
+   "alt": "貼出招租告示的店面（情境示意）",
+   "pos": "50% 50%",
+   "from": "v7:c-commercial"
   },
   "c-land-space": {
    "i": 7,
@@ -77,10 +79,10 @@
    "pos": "50% 50%"
   },
   "c-space-ops": {
-   "i": 3,
-   "alt": "空拍停車場車位（情境示意）",
+   "i": 6,
+   "alt": "台北夜間的商辦與城市天際線（情境示意）",
    "pos": "50% 50%",
-   "from": "c-land-space"
+   "from": "v7:r-reits"
   },
   "c-vehicles": {
    "i": 6,
@@ -118,10 +120,10 @@
    "pos": "50% 50%"
   },
   "c-knowledge": {
-   "i": 5,
-   "alt": "在筆電上打字的雙手（情境示意）",
+   "i": 3,
+   "alt": "電子書閱讀器與包裝（情境示意）",
    "pos": "50% 50%",
-   "from": "d-digital"
+   "from": "v7:r-digital-products"
   },
   "c-software": {
    "i": 6,
@@ -139,10 +141,10 @@
    "pos": "50% 50%"
   },
   "c-special": {
-   "i": 1,
-   "alt": "一起散步的退休長者（情境示意）",
+   "i": 6,
+   "alt": "坐在公園長椅上的退休夫妻（情境示意）",
    "pos": "50% 50%",
-   "from": "d-special"
+   "from": "v7:c-special"
   },
   "r-twd-deposit": {
    "i": 0,
@@ -165,9 +167,10 @@
    "pos": "50% 50%"
   },
   "r-ig-bond-etf": {
-   "i": 6,
-   "alt": "美國財政部大樓老照片（情境示意）",
-   "pos": "50% 50%"
+   "i": 4,
+   "alt": "附息票的債券憑證（情境示意）",
+   "pos": "50% 50%",
+   "from": "v7:c-fixed-income"
   },
   "r-stock-lending": {
    "i": 4,
@@ -176,8 +179,9 @@
   },
   "r-reits": {
    "i": 1,
-   "alt": "商業大樓與停車場（情境示意）",
-   "pos": "50% 50%"
+   "alt": "台北市區的商辦大樓（情境示意）",
+   "pos": "50% 50%",
+   "from": "v7:r-reits"
   },
   "r-p2p-lending": {
    "i": 4,
@@ -190,10 +194,10 @@
    "pos": "50% 50%"
   },
   "r-whole-unit-rental": {
-   "i": 7,
-   "alt": "明亮的住宅餐廳與客廳（情境示意）",
+   "i": 0,
+   "alt": "出租公寓的室內（情境示意）",
    "pos": "50% 50%",
-   "from": "c-residential"
+   "from": "v7:r-whole-unit-rental"
   },
   "r-suite-subletting": {
    "i": 1,
@@ -206,9 +210,10 @@
    "pos": "50% 50%"
   },
   "r-public-interest-landlord": {
-   "i": 1,
-   "alt": "陽台種滿植物的老公寓（情境示意）",
-   "pos": "50% 50%"
+   "i": 3,
+   "alt": "台灣的老公寓大樓（情境示意）",
+   "pos": "50% 50%",
+   "from": "v7:r-public-interest-landlord"
   },
   "r-short-term-rental": {
    "i": 7,
@@ -227,10 +232,10 @@
    "pos": "50% 50%"
   },
   "r-land-lease": {
-   "i": 1,
-   "alt": "空拍綠地與建築（情境示意）",
+   "i": 0,
+   "alt": "山腳下的稻田與農地（情境示意）",
    "pos": "50% 50%",
-   "from": "c-land-space"
+   "from": "v7:r-land-lease"
   },
   "r-rooftop-solar": {
    "i": 6,
@@ -238,9 +243,10 @@
    "pos": "50% 50%"
   },
   "r-telecom-tower": {
-   "i": 0,
-   "alt": "通訊鐵塔（情境示意）",
-   "pos": "50% 50%"
+   "i": 1,
+   "alt": "大樓屋頂上的行動通訊天線（情境示意）",
+   "pos": "50% 50%",
+   "from": "v7:r-telecom-tower"
   },
   "r-mini-storage": {
    "i": 5,
@@ -281,10 +287,10 @@
    "pos": "50% 50%"
   },
   "r-online-course": {
-   "i": 6,
-   "alt": "在筆電前工作的雙手（情境示意）",
+   "i": 0,
+   "alt": "用筆電上課與操作的學員（情境示意）",
    "pos": "50% 50%",
-   "from": "d-digital"
+   "from": "v7:c-knowledge"
   },
   "r-blog-affiliate": {
    "i": 7,
@@ -292,14 +298,16 @@
    "pos": "50% 50%"
   },
   "r-digital-products": {
-   "i": 6,
-   "alt": "工作桌與螢幕（情境示意）",
-   "pos": "50% 50%"
+   "i": 0,
+   "alt": "電子書閱讀器（情境示意）",
+   "pos": "50% 50%",
+   "from": "v7:r-digital-products"
   },
   "r-stock-photo": {
    "i": 6,
-   "alt": "山谷與道路風景（情境示意）",
-   "pos": "50% 50%"
+   "alt": "手持相機拍照（情境示意）",
+   "pos": "50% 50%",
+   "from": "v7:r-stock-photo"
   },
   "r-camera-rental": {
    "i": 6,
@@ -312,9 +320,10 @@
    "pos": "50% 50%"
   },
   "r-yacht-charter": {
-   "i": 7,
-   "alt": "海灣上的帆船（情境示意）",
-   "pos": "50% 50%"
+   "i": 1,
+   "alt": "停泊在港內的遊艇（情境示意）",
+   "pos": "50% 50%",
+   "from": "v7:r-yacht-charter"
   },
   "d-transport": {
    "i": 7,

@@ -20,9 +20,11 @@ from asset_map import KINDS as AM_KINDS, ASSETS as AM_ASSETS
 from market import M as MARKET, AUTO as MARKET_AUTO
 from cases_db import CASES, FIELDS as CASE_FIELDS, TYPES as CASE_TYPES
 from cases_v61 import SOURCES_V61
+from bond_rates import SOURCES_BOND, COUPON, EXTRA_SRC, apply as bond_apply
 SOURCES.update(SOURCES_V4)
 SOURCES.update(updates_20261209_v6.SOURCES_V6)
 SOURCES.update(SOURCES_V61)
+SOURCES.update(SOURCES_BOND)
 
 OUT = os.path.join(HERE, '..', '..', 'src', 'data', 'passive_income')
 VERIFIED = '2026-12-07'  # 初次查證日；更新者另有 updated 欄位
@@ -36,7 +38,7 @@ PENDING = {
 }
 
 def main():
-    entries = updates_20261209_v6.apply(updates_20261209.apply(updates_20261208.apply(FIN + RE + BIZ + DIG)))
+    entries = bond_apply(updates_20261209_v6.apply(updates_20261209.apply(updates_20261208.apply(FIN + RE + BIZ + DIG))))
     link = {lk: (cat, nm) for cat, rows in SEEDS.items() for (nm, en, nat, tw, lic, lk) in rows if lk}
     ids = set()
     errs = []
@@ -68,8 +70,8 @@ def main():
     if errs:
         print('\n'.join(errs)); sys.exit(1)
     os.makedirs(OUT, exist_ok=True)
-    srcs = [dict(id=k, title=v['t'], url=v['u'], grade=v['g'], note=v['note'], accessed='2026-12-09' if (k in SOURCES_V4 or k in updates_20261209_v6.SOURCES_V6 or k in SOURCES_V61) else VERIFIED) for k, v in SOURCES.items()]
-    used = {s for e in entries for s in e['sources']} | {f['src'] for e in entries for f in e['facts']} | {r[2] for a in ACTIVATION for r in a['rules']} | {x for f in FACTCHECK for x in f['src']} | {c['src'] for c in CASES} | {c['src2'] for c in CASES if c.get('src2')}
+    srcs = [dict(id=k, title=v['t'], url=v['u'], grade=v['g'], note=v['note'], accessed='2026-12-09' if (k in SOURCES_V4 or k in updates_20261209_v6.SOURCES_V6 or k in SOURCES_V61 or k in SOURCES_BOND) else VERIFIED) for k, v in SOURCES.items()]
+    used = {s for e in entries for s in e['sources']} | {f['src'] for e in entries for f in e['facts']} | {r[2] for a in ACTIVATION for r in a['rules']} | {x for f in FACTCHECK for x in f['src']} | {c['src'] for c in CASES} | {x for v in COUPON.values() for x in [v[1]]} | set(EXTRA_SRC.values()) | {c['src2'] for c in CASES if c.get('src2')}
     unused = [s['id'] for s in srcs if s['id'] not in used]
     research = [dict(name=e['name'], cat=e['cat'], status='draft', id=e['id']) for e in entries]
     for cat, names in PENDING.items():
@@ -86,7 +88,8 @@ def main():
             how = E[lk]['summary'] if lk else L1HOW.get(nm)
             level = 'L2' if lk else ('L1' if how else 'L0')
             cands.append(dict(id=cid, name=nm, en=en, cat20=c[0], group=c[1], nature=nat, tw=tw, lic=lic, entry=lk,
-                              status=E[lk]['status'] if lk else '待研究', level=level, how=how, cost=l1c[0], risk=l1c[1], qual=l1c[2]))
+                              status=E[lk]['status'] if lk else '待研究', level=level, how=how, cost=l1c[0], risk=l1c[1], qual=l1c[2],
+                              **({'coupon': dict(text=COUPON[cid][0], src=[COUPON[cid][1]] + ([EXTRA_SRC[cid]] if cid in EXTRA_SRC else []), date='2026-12-11')} if cid in COUPON else {})))
     tax = dict(groups={k: dict(name=v[0], en=v[1]) for k, v in GROUPS.items()},
                natures={k: dict(name=v[0], desc=v[1]) for k, v in NATURES.items()}, ranked=RANKED_NATURES, statuses=STATUSES, tw=TW, lic=LIC,
                cats=[dict(id=c[0], group=c[1], name=c[2], en=c[3], desc=c[4], color=c[5], n=i + 1) for i, c in enumerate(CATS20)],

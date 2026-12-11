@@ -129,11 +129,11 @@
  },
  {
   "id": "pocket-00720b",
-  "title": "口袋證券 ETF 專區：00720B",
+  "title": "口袋證券：元大投資級公司債（00720B）前十大持債",
   "url": "https://www.pocket.tw/main/etf-zone/00720B?market=tw",
-  "grade": "B",
-  "note": "近 5 年含息報酬年化 -0.85%（資料時間 2026/11/12）",
-  "accessed": "2026-12-07"
+  "grade": "C",
+  "note": "AT&T 3.5%、Boeing 7.008%、Amgen 5.65% 等",
+  "accessed": "2026-12-09"
  },
  {
   "id": "uptogo-lending",
@@ -1245,6 +1245,94 @@
   "url": "https://news.pts.org.tw/article/598322",
   "grade": "B",
   "note": "中途下船可能違反船舶法規定",
+  "accessed": "2026-12-09"
+ },
+ {
+  "id": "cbc-gb-10y-11509",
+  "title": "中央銀行：115 年甲類第 9 期（10 年期）中央政府建設公債開標結果",
+  "url": "https://www.cbc.gov.tw/tw/cp-302-193051-3d59b-1.html",
+  "grade": "A",
+  "note": "票面利率年息 2.0000%，115-10-23 發行",
+  "accessed": "2026-12-09"
+ },
+ {
+  "id": "cbc-gb-30y-11510",
+  "title": "中央銀行：115 年甲類第 10 期（30 年期）中央政府建設公債開標結果",
+  "url": "https://www.cbc.gov.tw/tw/cp-302-194134-b338b-1.html",
+  "grade": "A",
+  "note": "票面利率年息 2.2500%，115-11-09 發行",
+  "accessed": "2026-12-09"
+ },
+ {
+  "id": "primerates-ust10-202611",
+  "title": "美國財政部 2026 年 11 月 10 年期公債標售：票面利率 5.000%",
+  "url": "https://primerates.com/treasury-42-billion-10-year-notes-5-020-percent-stop-out/",
+  "grade": "C",
+  "note": "得標殖利率 5.020%，票面 5.000%，2036-11-15 到期",
+  "accessed": "2026-12-09"
+ },
+ {
+  "id": "udn-tsmc-bond-11503",
+  "title": "經濟日報：台積電 115 年度第 3 期無擔保公司債（綠色債券）",
+  "url": "https://money.udn.com/money/story/5612/9644841",
+  "grade": "B",
+  "note": "5 年期固定年利率 2.03%、10 年期 2.1%",
+  "accessed": "2026-12-09"
+ },
+ {
+  "id": "wantrich-esun-bank-bond",
+  "title": "旺得富：玉山銀行 114 年第三期無擔保一般順位金融債券",
+  "url": "https://wantrich.chinatimes.com/news/20251104900419-420101",
+  "grade": "B",
+  "note": "5 年期，固定利率，票面利率 1.65%",
+  "accessed": "2026-12-09"
+ },
+ {
+  "id": "udn-cathay-sub-2026",
+  "title": "經濟日報：國泰人壽 2026 年度第一期無擔保累積次順位公司債",
+  "url": "https://money.udn.com/money/story/5613/9677487",
+  "grade": "B",
+  "note": "10 年期 3.70%、15 年期 3.85%",
+  "accessed": "2026-12-09"
+ },
+ {
+  "id": "udn-hy-etf-coupon",
+  "title": "經濟日報：國內 9 檔非投資級債 ETF 平均票面利率皆在 7.8% 以上",
+  "url": "https://money.udn.com/money/story/5618/9618679",
+  "grade": "B",
+  "note": "最高 9.8%（00988B），最低 7.8%",
+  "accessed": "2026-12-09"
+ },
+ {
+  "id": "pocket-00679b",
+  "title": "口袋證券：元大美債 20 年（00679B）前十大持債",
+  "url": "https://www.pocket.tw/main/etf-zone/00679B?market=tw",
+  "grade": "C",
+  "note": "美國公債票面 4.25%～4.75%",
+  "accessed": "2026-12-09"
+ },
+ {
+  "id": "pocket-00870b",
+  "title": "口袋證券：元大 15 年 EM 主權債（00870B）前十大持債",
+  "url": "https://www.pocket.tw/main/etf-zone/00870B?market=tw",
+  "grade": "C",
+  "note": "秘魯 5.625%、卡達 5.103%、匈牙利 6.75% 等",
+  "accessed": "2026-12-09"
+ },
+ {
+  "id": "wantrich-cb-0pct",
+  "title": "旺得富：科嶠國內第二、三次無擔保轉換公司債，票面利率 0%",
+  "url": "https://wantrich.chinatimes.com/news/20260907900540-420101",
+  "grade": "B",
+  "note": "國內可轉債票面利率多為 0%",
+  "accessed": "2026-12-09"
+ },
+ {
+  "id": "ishares-mbb",
+  "title": "iShares MBS ETF（MBB）基金資料",
+  "url": "https://www.ishares.com/us/products/239465/",
+  "grade": "B",
+  "note": "加權平均票面利率 3.67%（2026-12-07）",
   "accessed": "2026-12-09"
  }
 ]

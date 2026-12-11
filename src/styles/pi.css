@@ -582,3 +582,6 @@ table.mt small,table.mkt small{color:var(--ink-2);font-weight:400}
 .launch{background:#FBF6EA;border-top:1px solid #E8DCC0;border-bottom:1px solid #E8DCC0}
 .launch .wrap{padding-top:18px;padding-bottom:18px}.launch p{margin:0;font-size:15px;line-height:1.8;color:#3B4B58}
 .launch .launch-t{font-weight:700;color:var(--navy);margin-bottom:4px;font-size:16px}
+/* 債券宣示利率 */
+.coupon{margin:8px 0 0;padding:8px 10px;background:#F3F6F9;border-left:3px solid var(--navy);border-radius:4px;font-size:14px;line-height:1.6}
+.coupon .caption{display:block;font-size:12px}
