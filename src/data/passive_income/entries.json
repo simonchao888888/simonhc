@@ -9985,5 +9985,1112 @@
   "tw20": "Y",
   "lic20": "?",
   "status": "資料不足"
+ },
+ {
+  "id": "office-rental",
+  "seed": "商辦出租",
+  "name": "商辦出租",
+  "en": "Office Leasing",
+  "cat20": "commercial",
+  "summary": "台北 A 辦租金開價每坪約 3,564 元、空置率 7.73%；新大樓吸走七成需求，屋齡 25 年以上的老大樓面臨降租壓力，2028 年新供給高峰。",
+  "how": "持有辦公大樓樓層或整棟，與企業簽 3~5 年租約，房東負責大樓管理與公共設施。",
+  "income": "辦公室月租金（另收管理費）。",
+  "tw": "國泰辦公室租金指數 2026 Q3：台北 A 辦開價每坪 3,564 元、議價率 10.53%、空置率 7.73%；B 辦每坪 2,128 元、空置率 4.76%。仲量聯行：核心商業區平均租金 3,293 元、空置率 5.8%，成交逾七成在新大樓。瑞普萊坊預估新供給大量釋出，全市空置率可能升破 10%。",
+  "minCapital": {
+   "v": null,
+   "note": "一層商辦多為數千萬至數億元"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "依標的"
+  },
+  "setupHours": 100,
+  "monthlyHours": 4,
+  "skill": 4,
+  "fixedCosts": [
+   "房屋稅地價稅",
+   "大樓管理與維修",
+   "保險"
+  ],
+  "variableCosts": [
+   "空置",
+   "免租期與裝修補貼"
+  ],
+  "tax": "個人出租：租賃所得扣 43% 必要費用併入綜所稅；承租人為企業時可能代扣 10%。以公司經營：營利事業所得稅。",
+  "law": "土地使用分區與建物用途須為辦公；消防與公安申報。",
+  "financing": "商用不動產貸款成數與利率通常比住宅差。",
+  "capexReserve": "空調、電梯、外牆更新。",
+  "pros": [
+   "租約長、租客多為企業",
+   "租金單價高"
+  ],
+  "cons": [
+   "新舊大樓兩極化",
+   "空置期長（找租客動輒半年以上）",
+   "總價高、流動性差"
+  ],
+  "failures": [
+   "持有老舊大樓，被新大樓搶走租客",
+   "低估免租期與裝修補貼"
+  ],
+  "principalRisk": 3,
+  "liquidity": 1,
+  "passivity": 4,
+  "rciCapital": 2,
+  "rciSystem": 4,
+  "recessionRisk": 4,
+  "scaleCost": "低：每層合約管理相近。",
+  "steps": [
+   "比較目標商圈租金與空置率",
+   "檢查屋齡、節能與綠建築認證",
+   "估算議價率與免租期",
+   "保守估空置期"
+  ],
+  "facts": [
+   {
+    "k": "台北 A 辦租金與空置",
+    "v": "開價每坪 3,564 元、議價率 10.53%、空置率 7.73%（2026 Q3）",
+    "src": "udn-cathay-office-3q26",
+    "date": "2026-11-01"
+   },
+   {
+    "k": "核心商業區",
+    "v": "平均租金 3,293 元、空置率 5.8%；成交逾七成在新大樓",
+    "src": "jll-taipei-3q26",
+    "date": "2026-11-06"
+   },
+   {
+    "k": "新供給風險",
+    "v": "全市空置率可能升破 10%，老舊大樓降租",
+    "src": "udn-replus-2026",
+    "date": "2026-07-01"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.4,
+   "label": "租客退租，空置 1 年加降租"
+  },
+  "drawdown": "空置期全部成本自付；老舊大樓價格修正。",
+  "sources": [
+   "udn-cathay-office-3q26",
+   "jll-taipei-3q26",
+   "udn-replus-2026"
+  ],
+  "credibility": "B",
+  "faq": [
+   [
+    "商辦投報率多少？",
+    "要看買價。本站查到的是租金與空置率，沒有可靠的近期商辦成交單價統計可對應，所以不放試算。"
+   ]
+  ],
+  "cat": "realestate",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "不動產",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "rent",
+  "tw20": "Y",
+  "lic20": "0",
+  "status": "資料不足"
+ },
+ {
+  "id": "factory-rental",
+  "seed": "廠房出租",
+  "name": "廠房出租",
+  "en": "Factory Leasing",
+  "cat20": "commercial",
+  "summary": "AI 擴廠潮讓 2026 前三季全台廠房交易額達 1,491 億元、年增 218%；出租廠房需求強，但標的動輒上千坪、資金門檻極高。",
+  "how": "持有工業區廠房與土地，租給製造業者長期使用，通常約定由承租人負擔部分維修。",
+  "income": "廠房月租金。",
+  "tw": "世邦魏理仕：2026 前三季全台廠房交易額 1,491 億元，年增 218%、創歷年新高。工業地產買方需求最大的是倉儲物流業（約兩成），科技業需地 2 千坪起、廠房 1,200 坪以上。公開報導中沒有可代表的廠房租金統計。",
+  "minCapital": {
+   "v": null,
+   "note": "工業地產多為數億元等級"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "依標的"
+  },
+  "setupHours": 100,
+  "monthlyHours": 2,
+  "skill": 4,
+  "fixedCosts": [
+   "地價稅房屋稅",
+   "保險"
+  ],
+  "variableCosts": [
+   "空置",
+   "設備與結構修繕"
+  ],
+  "tax": "個人出租：租賃所得扣 43% 必要費用併入綜所稅；承租人為企業時可能代扣 10%。以公司經營：營利事業所得稅。",
+  "law": "工業區土地使用管制；工廠登記；環保與消防。",
+  "financing": "工業地產貸款依銀行評估。",
+  "capexReserve": "屋頂、結構、電力設備。",
+  "pros": [
+   "租約長、租客黏著（搬遷成本高）",
+   "AI 與科技擴廠需求強"
+  ],
+  "cons": [
+   "總價極高",
+   "租客產業單一時受景氣影響",
+   "污染或違規使用風險"
+  ],
+  "failures": [
+   "沒調查承租人環保紀錄",
+   "產業景氣反轉，大面積廠房難找下一個租客"
+  ],
+  "principalRisk": 3,
+  "liquidity": 1,
+  "passivity": 4,
+  "rciCapital": 1,
+  "rciSystem": 4,
+  "recessionRisk": 4,
+  "scaleCost": "低。",
+  "steps": [
+   "確認土地使用分區與工廠登記",
+   "調查承租人信用與環保紀錄",
+   "約定修繕與原狀回復責任",
+   "保守估計空置期"
+  ],
+  "facts": [
+   {
+    "k": "2026 前三季廠房交易",
+    "v": "1,491 億元、年增 218%",
+    "src": "mw-cbre-factory-2026",
+    "date": "2026-10-15"
+   },
+   {
+    "k": "工業地產需求",
+    "v": "倉儲物流約兩成；科技業需地 2 千坪起",
+    "src": "udn-industrial-2026",
+    "date": "2026-02-10"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.5,
+   "label": "承租企業撤廠，空置 1 年"
+  },
+  "drawdown": "依景氣，工業地價格亦可能修正。",
+  "sources": [
+   "mw-cbre-factory-2026",
+   "udn-industrial-2026"
+  ],
+  "credibility": "B",
+  "faq": [
+   [
+    "一般人能投資廠房嗎？",
+    "直接持有門檻是數億元；一般人較實際的方式是透過持有工業或物流資產的 REITs。"
+   ]
+  ],
+  "cat": "realestate",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "不動產",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "rent",
+  "tw20": "Y",
+  "lic20": "0",
+  "status": "資料不足"
+ },
+ {
+  "id": "logistics-warehouse",
+  "seed": "物流倉庫出租",
+  "name": "物流倉庫出租",
+  "en": "Logistics Warehouse",
+  "cat20": "commercial",
+  "summary": "桃園是全台物流樞紐，新建倉庫租金每坪每月約 700~900 元；2010~2026 物流開發投資 1,074 億元，主要買家是壽險與 REITs。",
+  "how": "開發或持有大型倉庫，以長約租給電商、第三方物流或零售業者。",
+  "income": "倉庫租金。",
+  "tw": "瑞普萊坊：2010~2026 年台灣重要物流不動產開發投資 1,074 億元，桃園占 73%；壽險與 REITs 投資約 615 億元（57%）。高力國際（2023）：桃園機場周邊新建倉庫租金每坪最高破 900 元、國道 1 號沿線 700~800 元。",
+  "minCapital": {
+   "v": null,
+   "note": "多為數億至數十億元"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "依規模"
+  },
+  "setupHours": 200,
+  "monthlyHours": 2,
+  "skill": 4,
+  "fixedCosts": [
+   "地價稅房屋稅",
+   "保險"
+  ],
+  "variableCosts": [
+   "空置"
+  ],
+  "tax": "個人出租：租賃所得扣 43% 必要費用併入綜所稅；承租人為企業時可能代扣 10%。以公司經營：營利事業所得稅。",
+  "law": "工業或倉儲用地、消防（高架倉儲要求高）。",
+  "financing": "大型開發需專案融資。",
+  "capexReserve": "屋頂、消防、月台設備。",
+  "pros": [
+   "電商長期成長",
+   "租約長",
+   "機構投資人積極收購，退場容易"
+  ],
+  "cons": [
+   "門檻極高",
+   "大量新供給可能壓低租金",
+   "消防要求高"
+  ],
+  "failures": [
+   "區位離交流道太遠",
+   "新供給大量釋出時才進場"
+  ],
+  "principalRisk": 3,
+  "liquidity": 1,
+  "passivity": 4,
+  "rciCapital": 1,
+  "rciSystem": 4,
+  "recessionRisk": 3,
+  "scaleCost": "低。",
+  "steps": [
+   "評估交流道、港口與機場距離",
+   "調查區域新供給",
+   "確認消防與高架倉儲規範",
+   "以長約鎖定主力租客"
+  ],
+  "facts": [
+   {
+    "k": "物流不動產投資",
+    "v": "2010~2026 年 1,074 億元，桃園占 73%；壽險與 REITs 占 57%",
+    "src": "udn-replus-2026",
+    "date": "2026-07-01"
+   },
+   {
+    "k": "桃園倉庫租金",
+    "v": "機場周邊新建倉最高每坪破 900 元；國道 1 號沿線 700~800 元（2023）",
+    "src": "wantrich-colliers-warehouse",
+    "date": "2023-07-11"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.3,
+   "label": "新供給湧入，租金與出租率下滑"
+  },
+  "drawdown": "依市場。",
+  "sources": [
+   "udn-replus-2026",
+   "wantrich-colliers-warehouse"
+  ],
+  "credibility": "B",
+  "faq": [
+   [
+    "倉庫租金 900 元是 2026 年行情嗎？",
+    "那是 2023 年的報導，本站沒有查到更新的公開統計，實際行情請向商仲詢價。"
+   ]
+  ],
+  "cat": "realestate",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "不動產",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "rent",
+  "tw20": "Y",
+  "lic20": "0",
+  "status": "資料不足"
+ },
+ {
+  "id": "cold-chain-storage",
+  "seed": "冷鏈倉儲",
+  "name": "冷鏈倉儲",
+  "en": "Cold-chain Storage",
+  "cat20": "commercial",
+  "summary": "冷凍冷藏倉庫建置與電費成本高，美國 2026 上半年冷鏈倉儲出現 2007 年來首次負吸納、空置率 7.7%；台灣查不到公開的租金與空置統計。",
+  "how": "建置具冷凍冷藏設備的倉庫，租給食品、生鮮、醫藥業者，或提供代存代管服務。",
+  "income": "倉儲租金或按板位、按天收費。",
+  "tw": "台灣冷鏈倉儲租金與空置率查無公開統計。國際參考：Newmark 報告 2026 上半年美國冷鏈倉儲淨吸納約 -5,600 萬立方呎（2007 年以來首次為負），空置率 7.7%，老舊設施占空置的 68%——海外數據不能直接套用台灣。",
+  "minCapital": {
+   "v": null,
+   "note": "冷凍設備與建物投資大（未查到台灣公開數字）"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "依規模"
+  },
+  "setupHours": 300,
+  "monthlyHours": 20,
+  "skill": 5,
+  "fixedCosts": [
+   "電費（高）",
+   "設備維護",
+   "保險"
+  ],
+  "variableCosts": [
+   "空置",
+   "設備故障損失"
+  ],
+  "tax": "多以公司經營，營利事業所得稅。",
+  "law": "食品安全衛生、工廠或倉儲登記、消防與冷媒規範。",
+  "financing": "多需專案融資。",
+  "capexReserve": "冷凍機組約 10~15 年更新（假設）。",
+  "pros": [
+   "專業門檻形成進入障礙",
+   "生鮮電商需求"
+  ],
+  "cons": [
+   "電費與設備成本高",
+   "故障造成貨損賠償",
+   "美國已出現供過於求"
+  ],
+  "failures": [
+   "設備故障導致客戶貨品損壞",
+   "老舊設施被新倉取代"
+  ],
+  "principalRisk": 4,
+  "liquidity": 1,
+  "passivity": 1,
+  "rciCapital": 1,
+  "rciSystem": 2,
+  "recessionRisk": 3,
+  "scaleCost": "高。",
+  "steps": [
+   "評估周邊食品業者需求",
+   "取得設備與電費報價",
+   "投保貨物責任險",
+   "建立 24 小時監控"
+  ],
+  "facts": [
+   {
+    "k": "美國冷鏈倉儲（海外參考）",
+    "v": "2026 上半年淨吸納 -5,600 萬立方呎、空置率 7.7%；老舊設施占空置 68%",
+    "src": "mhl-coldstorage-2026",
+    "date": "2026-08-01"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.4,
+   "label": "主要客戶退租、電價上漲"
+  },
+  "drawdown": "設備專用性高，轉售困難。",
+  "sources": [
+   "mhl-coldstorage-2026"
+  ],
+  "credibility": "C",
+  "faq": [
+   [
+    "台灣冷鏈倉儲好做嗎？",
+    "本站查不到台灣公開的租金與空置數據；它比較像營運事業而不是被動收租，需要專業團隊。"
+   ]
+  ],
+  "cat": "realestate",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "不動產",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "op",
+  "tw20": "C",
+  "lic20": "1",
+  "status": "資料不足"
+ },
+ {
+  "id": "coworking-space",
+  "seed": "共享辦公室",
+  "name": "共享辦公室（經營者端）",
+  "en": "Coworking Space",
+  "cat20": "commercial",
+  "summary": "承租大面積辦公室再切成座位與小辦公室出租；台北專屬座位每月約 5,350 元起、彈性會籍 2,580 元起，獲利取決於出租率與包租成本。",
+  "how": "經營者以長約承租整層辦公室、裝修成共享空間，按座位、會籍、小時或私人辦公室向會員收費。",
+  "income": "座位與辦公室月費、會議室時租、虛擬辦公室。",
+  "tw": "Regus 台北：專屬辦公桌每月每人 5,350 元起、共享會籍每月 2,580 元起、日租 980 元起。Wezoo 列出台北、台中、新竹 20 個據點，每月起價 1,550 元到 75 萬元不等。WeWork 2019 年進入台北時流動座位每月 11,900 元起。",
+  "minCapital": {
+   "v": null,
+   "note": "裝修與押租依面積，數百萬元起"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "依規模"
+  },
+  "setupHours": 400,
+  "monthlyHours": 60,
+  "skill": 5,
+  "fixedCosts": [
+   "包租租金",
+   "人力",
+   "清潔網路"
+  ],
+  "variableCosts": [
+   "行銷",
+   "空座"
+  ],
+  "tax": "營利事業所得稅；營業稅。",
+  "law": "承租辦公室用途、消防；招牌與營業登記。",
+  "financing": "多需股權資金。",
+  "capexReserve": "裝修與家具每 5~7 年更新（假設）。",
+  "pros": [
+   "可做出比整層出租更高的坪效",
+   "需求來自新創與自由工作者"
+  ],
+  "cons": [
+   "高度主動經營",
+   "長約包租、短約出租，期限錯配",
+   "景氣差時會員流失快"
+  ],
+  "failures": [
+   "長約包租後出租率不足，像 WeWork 一樣負擔不起租金",
+   "低估人力與行銷"
+  ],
+  "principalRisk": 4,
+  "liquidity": 1,
+  "passivity": 1,
+  "rciCapital": 2,
+  "rciSystem": 3,
+  "recessionRisk": 4,
+  "scaleCost": "高：每個據點都要裝修與團隊。",
+  "steps": [
+   "先算損益平衡出租率",
+   "爭取包租的免租期與退出條款",
+   "混合座位、小辦公室與會議室",
+   "建立線上預約"
+  ],
+  "facts": [
+   {
+    "k": "Regus 台北價格",
+    "v": "專屬座位每月 5,350 元起；會籍 2,580 元起；日租 980 元起",
+    "src": "regus-coworking-tpe",
+    "date": "2026-12-11"
+   },
+   {
+    "k": "台灣據點與價格區間",
+    "v": "20 個據點、每月起價 1,550~756,770 元",
+    "src": "wezoo-tw-2026",
+    "date": "2026-10-12"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.3,
+   "label": "出租率下滑 30%"
+  },
+  "drawdown": "裝修投入難回收。",
+  "sources": [
+   "regus-coworking-tpe",
+   "wezoo-tw-2026"
+  ],
+  "credibility": "B",
+  "faq": [
+   [
+    "共享辦公室算被動收入嗎？",
+    "不算，是需要團隊的營運事業。屋主比較被動的做法是把整層租給共享辦公品牌。"
+   ]
+  ],
+  "cat": "realestate",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "不動產",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "op",
+  "tw20": "Y",
+  "lic20": "1",
+  "status": "資料不足"
+ },
+ {
+  "id": "business-center",
+  "seed": "商務中心",
+  "name": "商務中心（虛擬辦公室＋小辦公室）",
+  "en": "Business Center",
+  "cat20": "commercial",
+  "summary": "提供私人小辦公室、登記地址、秘書與會議室的服務型辦公空間，台北私人辦公室每月約 2 萬元起；需要櫃台人力，屬營運事業。",
+  "how": "承租或持有辦公樓層，隔成可立即使用的小辦公室，加上公司登記地址、代收郵件、會議室等服務收費。",
+  "income": "辦公室月租、虛擬辦公室、會議室與服務費。",
+  "tw": "Regus 台北（台北 101 等中心）：私人辦公室低至每月 21,250 元、日租辦公室 6,980 元起；會議室每小時 780 元起。",
+  "minCapital": {
+   "v": null,
+   "note": "裝修與押租，數百萬元起"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "依規模"
+  },
+  "setupHours": 300,
+  "monthlyHours": 50,
+  "skill": 4,
+  "fixedCosts": [
+   "租金",
+   "櫃台人力"
+  ],
+  "variableCosts": [
+   "空置"
+  ],
+  "tax": "營利事業所得稅；營業稅。",
+  "law": "提供公司登記地址須配合主管機關查核規定。",
+  "financing": "多需自有資金。",
+  "capexReserve": "裝修更新。",
+  "pros": [
+   "服務收入多元",
+   "客戶黏著（登記地址不易更換）"
+  ],
+  "cons": [
+   "需要人力與服務品質",
+   "與國際品牌競爭"
+  ],
+  "failures": [
+   "登記地址被不法公司利用、遭主管機關查處"
+  ],
+  "principalRisk": 3,
+  "liquidity": 1,
+  "passivity": 1,
+  "rciCapital": 2,
+  "rciSystem": 3,
+  "recessionRisk": 3,
+  "scaleCost": "高。",
+  "steps": [
+   "選交通便利商辦",
+   "規劃小辦公室與會議室比例",
+   "建立地址登記與 KYC 流程",
+   "線上預約與收費"
+  ],
+  "facts": [
+   {
+    "k": "Regus 台北價格",
+    "v": "私人辦公室每月 21,250 元起；日租辦公室 6,980 元起",
+    "src": "regus-office-tpe",
+    "date": "2026-12-11"
+   },
+   {
+    "k": "會議室",
+    "v": "每小時 780 元起",
+    "src": "regus-meeting-tpe",
+    "date": "2026-12-11"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.3,
+   "label": "出租率下滑"
+  },
+  "drawdown": "裝修投入難回收。",
+  "sources": [
+   "regus-office-tpe",
+   "regus-meeting-tpe"
+  ],
+  "credibility": "B",
+  "faq": [
+   [
+    "虛擬辦公室有法律風險嗎？",
+    "若承租者是空殼或詐騙公司，提供地址的業者可能被調查；務必做好客戶身分確認。"
+   ]
+  ],
+  "cat": "realestate",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "不動產",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "op",
+  "tw20": "Y",
+  "lic20": "1",
+  "status": "資料不足"
+ },
+ {
+  "id": "photo-studio-rental",
+  "seed": "攝影棚出租",
+  "name": "攝影棚出租（時租）",
+  "en": "Photo Studio Rental",
+  "cat20": "commercial",
+  "summary": "把空間佈置成棚拍場景按小時出租，台北報價約每小時 1,000~1,800 元；收入看檔期利用率與節日主題換景。",
+  "how": "承租或持有空間，裝設無縫牆、燈光與場景，透過預約平台或社群按小時出租給攝影師、網紅與品牌。",
+  "income": "時租費（夜間、節日主題另計）。",
+  "tw": "PRO360 台北攝影棚報價例：每小時 1,000 元、1,800 元；平台列出約 81 家攝影棚出租業者。業者常以萬聖節、聖誕節等主題棚提高檔期利用率。",
+  "minCapital": {
+   "v": null,
+   "note": "裝修、燈光與場景，數十萬元起（未查到統計）"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "依規模"
+  },
+  "setupHours": 150,
+  "monthlyHours": 30,
+  "skill": 3,
+  "fixedCosts": [
+   "租金",
+   "水電"
+  ],
+  "variableCosts": [
+   "換景道具",
+   "平台抽成"
+  ],
+  "tax": "營業登記，營利事業所得稅或執行業務所得。",
+  "law": "商業空間使用；消防。",
+  "financing": "不建議。",
+  "capexReserve": "燈光與道具汰換。",
+  "pros": [
+   "空間可同時做多種用途（拍攝、課程、活動）",
+   "節日主題可拉高單價"
+  ],
+  "cons": [
+   "檔期不穩定",
+   "需要現場管理與清潔",
+   "競爭者多"
+  ],
+  "failures": [
+   "只有一種場景，客人拍一次就不回來",
+   "沒有線上預約，檔期空轉"
+  ],
+  "principalRisk": 3,
+  "liquidity": 2,
+  "passivity": 2,
+  "rciCapital": 3,
+  "rciSystem": 3,
+  "recessionRisk": 3,
+  "scaleCost": "中。",
+  "steps": [
+   "評估目標客群（人像、商品、網紅）",
+   "上架預約平台並經營社群",
+   "規劃主題換景",
+   "自助門鎖降低人力"
+  ],
+  "facts": [
+   {
+    "k": "台北攝影棚時租報價",
+    "v": "例：每小時 1,000 元、1,800 元；約 81 家業者",
+    "src": "pro360-studio",
+    "date": "2026-01-14"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.4,
+   "label": "檔期利用率下滑"
+  },
+  "drawdown": "裝修難回收。",
+  "sources": [
+   "pro360-studio"
+  ],
+  "credibility": "C",
+  "faq": [
+   [
+    "攝影棚一個月能租多少小時？",
+    "沒有公開的利用率統計，收入差異極大；建議先以兼用空間試營運，用預約數據判斷。"
+   ]
+  ],
+  "cat": "realestate",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "不動產",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "op",
+  "tw20": "Y",
+  "lic20": "?",
+  "status": "資料不足"
+ },
+ {
+  "id": "meeting-room-by-the-hour",
+  "seed": "會議室時租",
+  "name": "會議室時租",
+  "en": "Hourly Meeting Room",
+  "cat20": "commercial",
+  "summary": "把會議室上架到場地平台按小時出租，國際品牌台北每小時 780 元起；適合本來就有空間的人活化閒置時段。",
+  "how": "將自有或承租的會議空間上架預約平台，配備投影、白板與網路，按小時或時段收費。",
+  "income": "時租或時段場地費。",
+  "tw": "Regus 台北會議室每小時 780 元起；國網中心等機關以 3 小時為一時段計費。場地平台 mySpace 有全台 250 個以上合作場地，並推出「確定開課再付場租」模式。",
+  "minCapital": {
+   "v": null,
+   "note": "已有空間者僅需設備；新承租需押租與裝修"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "依空間"
+  },
+  "setupHours": 40,
+  "monthlyHours": 10,
+  "skill": 2,
+  "fixedCosts": [
+   "租金或持有成本",
+   "網路與設備"
+  ],
+  "variableCosts": [
+   "平台抽成",
+   "清潔"
+  ],
+  "tax": "營業登記，營利事業所得或租賃所得（依經營型態）。",
+  "law": "商業空間使用與消防。",
+  "financing": "不建議。",
+  "capexReserve": "投影與音響設備。",
+  "pros": [
+   "活化閒置空間",
+   "可用智慧門鎖自助化"
+  ],
+  "cons": [
+   "平日白天以外需求低",
+   "平台競爭壓價"
+  ],
+  "failures": [
+   "只靠一個平台",
+   "沒有自助化，每次都要人到場"
+  ],
+  "principalRisk": 2,
+  "liquidity": 2,
+  "passivity": 3,
+  "rciCapital": 4,
+  "rciSystem": 4,
+  "recessionRisk": 3,
+  "scaleCost": "中。",
+  "steps": [
+   "評估周邊企業與講師需求",
+   "上架多個預約平台",
+   "導入智慧門鎖與線上付款",
+   "設定時段與清潔規則"
+  ],
+  "facts": [
+   {
+    "k": "Regus 會議室價格",
+    "v": "每小時 780 元起",
+    "src": "regus-meeting-tpe",
+    "date": "2026-12-11"
+   },
+   {
+    "k": "場地平台規模",
+    "v": "mySpace 全台 250 個以上合作場地",
+    "src": "myspace-platform",
+    "date": "2026-10-31"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.4,
+   "label": "預約率下滑"
+  },
+  "drawdown": "依空間取得方式。",
+  "sources": [
+   "regus-meeting-tpe",
+   "myspace-platform"
+  ],
+  "credibility": "C",
+  "faq": [
+   [
+    "會議室時租能當主要收入嗎？",
+    "比較適合當閒置空間的加值收入；若專門承租來做，利用率要很高才能打平租金。"
+   ]
+  ],
+  "cat": "realestate",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "不動產",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "op",
+  "tw20": "Y",
+  "lic20": "?",
+  "status": "資料不足"
+ },
+ {
+  "id": "classroom-rental",
+  "seed": "教室時租",
+  "name": "教室時租",
+  "en": "Classroom Rental",
+  "cat20": "commercial",
+  "summary": "提供上課、講座與工作坊用的教室按時段出租，機關場地常以 3 小時為一時段收費（例：120 人階梯教室每時段 3,000 元）。",
+  "how": "將教室上架場地平台或與講師合作，按小時或時段收費，部分採與講師拆帳。",
+  "income": "時段場地費（或課程拆帳）。",
+  "tw": "國網中心新竹 120 人階梯教室每時段（3 小時）3,000 元；淡江大學台北校園以 4 小時為一時段計價。場地平台 mySpace 推出講師確定開課再付場租的模式。",
+  "minCapital": {
+   "v": null,
+   "note": "桌椅投影設備；新承租需押租"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "依空間"
+  },
+  "setupHours": 40,
+  "monthlyHours": 10,
+  "skill": 2,
+  "fixedCosts": [
+   "租金",
+   "設備"
+  ],
+  "variableCosts": [
+   "清潔",
+   "平台抽成"
+  ],
+  "tax": "依經營型態。",
+  "law": "補習班須另依補習及進修教育法立案；單純場地出租須注意不得涉及未立案補習。",
+  "financing": "不建議。",
+  "capexReserve": "投影與桌椅。",
+  "pros": [
+   "晚上與週末需求較高",
+   "可與講師合作增加使用率"
+  ],
+  "cons": [
+   "淡旺季明顯",
+   "公部門與學校場地價格低、競爭強"
+  ],
+  "failures": [
+   "定價高於學校與公部門場地，乏人問津"
+  ],
+  "principalRisk": 2,
+  "liquidity": 2,
+  "passivity": 3,
+  "rciCapital": 4,
+  "rciSystem": 4,
+  "recessionRisk": 3,
+  "scaleCost": "中。",
+  "steps": [
+   "調查周邊講師與補教需求",
+   "比較公部門場地價格",
+   "上架平台並經營講師關係",
+   "自助化門禁"
+  ],
+  "facts": [
+   {
+    "k": "機關場地收費例",
+    "v": "新竹 120 人階梯教室每時段 3,000 元（3 小時一時段）",
+    "src": "nchc-venue-fee",
+    "date": "2025-03-18"
+   },
+   {
+    "k": "平台合作模式",
+    "v": "講師確定開課再付場租",
+    "src": "myspace-platform",
+    "date": "2026-10-31"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.4,
+   "label": "課程減少"
+  },
+  "drawdown": "依空間取得方式。",
+  "sources": [
+   "nchc-venue-fee",
+   "myspace-platform"
+  ],
+  "credibility": "B",
+  "faq": [
+   [
+    "教室出租需要立案嗎？",
+    "單純出租場地不用，但若你自己招生上課，就可能需要依補習及進修教育法立案。"
+   ]
+  ],
+  "cat": "realestate",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "不動產",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "op",
+  "tw20": "Y",
+  "lic20": "?",
+  "status": "資料不足"
+ },
+ {
+  "id": "cloud-kitchen",
+  "seed": "雲端廚房",
+  "name": "雲端廚房（共享廚房出租）",
+  "en": "Cloud Kitchen",
+  "cat20": "commercial",
+  "summary": "只做外送的廚房，外送平台抽成 30%~38% 吃掉大半毛利；業者實例：千元餐點扣完成本只剩不到 50 元，順利時淨利僅 3%~5%。",
+  "how": "經營者建置多個廚房單元出租給外送餐飲品牌，或自營多個虛擬品牌只接外送訂單。",
+  "income": "廚房單元租金（出租者）或外送營收（自營者）。",
+  "tw": "外送平台抽成：Uber Eats 約 30%~35%、foodpanda 約 32%~38%。數位時代報導雲端廚房 3 SQUARE 開幕半年即收攤：千元餐點扣抽成實拿 650 元，再扣租金、食材、人力後不到 50 元；學者估算順利時淨利 3%~5% 已很勉強。",
+  "minCapital": {
+   "v": null,
+   "note": "廚房設備與裝修，數百萬元起（未查到統計）"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "依規模"
+  },
+  "setupHours": 300,
+  "monthlyHours": 60,
+  "skill": 4,
+  "fixedCosts": [
+   "租金",
+   "設備維護",
+   "人力"
+  ],
+  "variableCosts": [
+   "平台抽成 30%~38%",
+   "食材",
+   "包材"
+  ],
+  "tax": "營利事業所得稅、營業稅。",
+  "law": "食品安全衛生管理法、餐飲業登記、消防與油煙排放。",
+  "financing": "不建議。",
+  "capexReserve": "廚房設備汰換。",
+  "pros": [
+   "不需黃金店面",
+   "可同時經營多個品牌"
+  ],
+  "cons": [
+   "抽成極高",
+   "完全依賴平台演算法",
+   "食安與油煙法規嚴"
+  ],
+  "failures": [
+   "只做外送卻沒調整售價，抽成吃光利潤",
+   "共享廚房出租率不足"
+  ],
+  "principalRisk": 4,
+  "liquidity": 1,
+  "passivity": 1,
+  "rciCapital": 2,
+  "rciSystem": 2,
+  "recessionRisk": 3,
+  "scaleCost": "高。",
+  "steps": [
+   "用平台抽成後的實收重算毛利",
+   "外送菜單另行定價",
+   "確認油煙與消防合規",
+   "先用既有廚房試做虛擬品牌"
+  ],
+  "facts": [
+   {
+    "k": "雲端廚房成本結構",
+    "v": "抽成 30~35%、食材 30~35%、人事 25~28%、租金 7~9%、包材 3~5%；淨利 3~5% 已很勉強",
+    "src": "bnext-3square",
+    "date": "2022-01-01"
+   },
+   {
+    "k": "失敗案例",
+    "v": "3 SQUARE 開幕半年收攤：千元餐點實賺不到 50 元",
+    "src": "bnext-3square",
+    "date": "2022-01-01"
+   },
+   {
+    "k": "外送平台抽成",
+    "v": "Uber Eats 30~35%、foodpanda 32~38%、foodomo 25~35%",
+    "src": "uptogo-delivery-fee",
+    "date": "2026-12-11"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.3,
+   "label": "訂單量下滑 30%"
+  },
+  "drawdown": "設備與裝修難回收。",
+  "sources": [
+   "bnext-3square",
+   "uptogo-delivery-fee"
+  ],
+  "credibility": "B",
+  "faq": [
+   [
+    "出租共享廚房比自己做外送好嗎？",
+    "出租者收的是固定租金、風險較小，但要找得到穩定承租的品牌；3 SQUARE 的例子顯示整個模式的獲利空間很薄。"
+   ]
+  ],
+  "cat": "realestate",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "不動產",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "op",
+  "tw20": "Y",
+  "lic20": "1",
+  "status": "資料不足"
+ },
+ {
+  "id": "office-factory-rental",
+  "seed": "廠辦出租",
+  "name": "廠辦出租",
+  "en": "Office-factory Leasing",
+  "cat20": "commercial",
+  "summary": "科技園區內可辦公也可輕製造的廠辦，內湖科技園區 2026 Q3 平均空置率 10.3%，租金每坪每月約 1,030~1,540 元，屋齡與規格分化明顯。",
+  "how": "持有科技園區廠辦樓層，租給科技、研發或輕製造企業。",
+  "income": "廠辦租金。",
+  "tw": "戴德梁行 2026 Q3：內湖科技園區廠辦平均空置率由 11.1% 降至 10.3%；西湖段、文德段、舊宗段平均租金每坪每月 1,540 元、1,090 元、1,030 元，空置率 5.5%、8.5%、16.8%。南港、北士科新供給增加，不同屋齡規格表現可能分化。",
+  "minCapital": {
+   "v": null,
+   "note": "一層廠辦多為數千萬元以上"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "依標的"
+  },
+  "setupHours": 100,
+  "monthlyHours": 3,
+  "skill": 4,
+  "fixedCosts": [
+   "稅費",
+   "管理費"
+  ],
+  "variableCosts": [
+   "空置"
+  ],
+  "tax": "個人出租：租賃所得扣 43% 必要費用併入綜所稅；承租人為企業時可能代扣 10%。以公司經營：營利事業所得稅。",
+  "law": "工業區或科技產業專用區的使用限制（不得作純住宅）。",
+  "financing": "商用貸款。",
+  "capexReserve": "空調電力設備。",
+  "pros": [
+   "租金比 A 辦低、需求面廣",
+   "企業長約"
+  ],
+  "cons": [
+   "使用分區限制多",
+   "新供給競爭",
+   "老廠辦規格落後"
+  ],
+  "failures": [
+   "買到違規作住宅使用的廠辦",
+   "區段空置率高（如舊宗段 16.8%）"
+  ],
+  "principalRisk": 3,
+  "liquidity": 1,
+  "passivity": 4,
+  "rciCapital": 2,
+  "rciSystem": 4,
+  "recessionRisk": 3,
+  "scaleCost": "低。",
+  "steps": [
+   "確認土地使用分區與允許用途",
+   "比較區段租金與空置率",
+   "檢查電力與樓板載重規格",
+   "保守估空置期"
+  ],
+  "facts": [
+   {
+    "k": "內科廠辦空置率",
+    "v": "10.3%（2026 Q3，前季 11.1%）",
+    "src": "udn-cushman-neihu-3q26",
+    "date": "2026-11-01"
+   },
+   {
+    "k": "內科廠辦租金",
+    "v": "西湖段 1,540、文德段 1,090、舊宗段 1,030 元（每坪每月）",
+    "src": "udn-cushman-neihu-3q26",
+    "date": "2026-11-01"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.4,
+   "label": "空置一年"
+  },
+  "drawdown": "依景氣。",
+  "sources": [
+   "udn-cushman-neihu-3q26"
+  ],
+  "credibility": "B",
+  "faq": [
+   [
+    "廠辦可以拿來住嗎？",
+    "不行。廠辦位於工業或科技產業專用區，作住宅使用屬違規。"
+   ]
+  ],
+  "cat": "realestate",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "不動產",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "rent",
+  "tw20": "Y",
+  "lic20": "0",
+  "status": "資料不足"
  }
 ]

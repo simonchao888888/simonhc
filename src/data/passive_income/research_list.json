@@ -480,6 +480,72 @@
   "id": "townhouse-split-rental"
  },
  {
+  "name": "商辦出租",
+  "cat": "realestate",
+  "status": "draft",
+  "id": "office-rental"
+ },
+ {
+  "name": "廠房出租",
+  "cat": "realestate",
+  "status": "draft",
+  "id": "factory-rental"
+ },
+ {
+  "name": "物流倉庫出租",
+  "cat": "realestate",
+  "status": "draft",
+  "id": "logistics-warehouse"
+ },
+ {
+  "name": "冷鏈倉儲",
+  "cat": "realestate",
+  "status": "draft",
+  "id": "cold-chain-storage"
+ },
+ {
+  "name": "共享辦公室（經營者端）",
+  "cat": "realestate",
+  "status": "draft",
+  "id": "coworking-space"
+ },
+ {
+  "name": "商務中心（虛擬辦公室＋小辦公室）",
+  "cat": "realestate",
+  "status": "draft",
+  "id": "business-center"
+ },
+ {
+  "name": "攝影棚出租（時租）",
+  "cat": "realestate",
+  "status": "draft",
+  "id": "photo-studio-rental"
+ },
+ {
+  "name": "會議室時租",
+  "cat": "realestate",
+  "status": "draft",
+  "id": "meeting-room-by-the-hour"
+ },
+ {
+  "name": "教室時租",
+  "cat": "realestate",
+  "status": "draft",
+  "id": "classroom-rental"
+ },
+ {
+  "name": "雲端廚房（共享廚房出租）",
+  "cat": "realestate",
+  "status": "draft",
+  "id": "cloud-kitchen"
+ },
+ {
+  "name": "廠辦出租",
+  "cat": "realestate",
+  "status": "draft",
+  "id": "office-factory-rental"
+ },
+ {
   "name": "市值型 ETF 配息",
   "cat": "finance",
   "status": "pending",
