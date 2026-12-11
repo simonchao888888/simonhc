@@ -384,6 +384,72 @@
   "id": "mortgage-note"
  },
  {
+  "name": "加密資產質押（Staking）",
+  "cat": "finance",
+  "status": "draft",
+  "id": "crypto-staking"
+ },
+ {
+  "name": "加密資產借貸（交易所理財）",
+  "cat": "finance",
+  "status": "draft",
+  "id": "crypto-lending"
+ },
+ {
+  "name": "DeFi 流動性挖礦",
+  "cat": "finance",
+  "status": "draft",
+  "id": "defi-yield"
+ },
+ {
+  "name": "驗證節點（自行運行）",
+  "cat": "finance",
+  "status": "draft",
+  "id": "validator-node"
+ },
+ {
+  "name": "備兌買權（自己操作）",
+  "cat": "finance",
+  "status": "draft",
+  "id": "covered-call"
+ },
+ {
+  "name": "現金擔保賣權",
+  "cat": "finance",
+  "status": "draft",
+  "id": "cash-secured-put"
+ },
+ {
+  "name": "選擇權收益型 ETF（掩護性買權 ETF）",
+  "cat": "finance",
+  "status": "draft",
+  "id": "option-income-etf"
+ },
+ {
+  "name": "商業年金保險（利變年金）",
+  "cat": "finance",
+  "status": "draft",
+  "id": "commercial-annuity"
+ },
+ {
+  "name": "勞退新制月退休金",
+  "cat": "finance",
+  "status": "draft",
+  "id": "labor-pension-monthly"
+ },
+ {
+  "name": "勞保老年年金",
+  "cat": "finance",
+  "status": "draft",
+  "id": "labor-insurance-old-age-pension"
+ },
+ {
+  "name": "國民年金老年年金",
+  "cat": "finance",
+  "status": "draft",
+  "id": "national-pension"
+ },
+ {
   "name": "市值型 ETF 配息",
   "cat": "finance",
   "status": "pending",

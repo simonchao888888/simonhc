@@ -4,3 +4,4 @@ import entries_d1  # noqa 金融：存款、股票、債券
 import entries_d1b  # noqa 金融：股票與基金
 import entries_d1c  # noqa 金融：債券
 import entries_d1d  # noqa 金融：借貸
+import entries_d2  # noqa 特殊收益與年金

@@ -8308,5 +8308,1150 @@
   "tw20": "?",
   "lic20": "?",
   "status": "資料不足"
+ },
+ {
+  "id": "crypto-staking",
+  "seed": "加密資產質押（Staking）",
+  "name": "加密資產質押（Staking）",
+  "en": "Crypto Staking",
+  "cat20": "special",
+  "summary": "把以太坊等權益證明幣質押給網路換取獎勵，2026 年以太坊質押毛收益率約 2.6%~2.8%，但幣價一年漲跌數十%，收益完全被價格波動蓋過。",
+  "how": "持幣者把代幣鎖進網路（自己跑驗證者需 32 ETH，或透過交易所、流動性質押協議），參與共識取得新發行的代幣與手續費。",
+  "income": "以幣計價的質押獎勵（扣平台抽成）。",
+  "tw": "Bitwise 報告：2026 Q3 末以太坊質押量約 4,380 萬枚、占供應 35.9%，毛質押收益率由 2.81% 降到 2.63%；Lido 收 10% 獎勵費、交易所佣金 10%~35%。台灣虛擬資產服務法 2026/6 三讀，最快 2027 年施行。",
+  "minCapital": {
+   "v": null,
+   "note": "透過交易所可小額；自己跑驗證者需 32 ETH"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "依幣價"
+  },
+  "setupHours": 5,
+  "monthlyHours": 1,
+  "skill": 4,
+  "fixedCosts": [
+   "無"
+  ],
+  "variableCosts": [
+   "平台或協議抽成 10%~35%"
+  ],
+  "tax": "個人虛擬資產所得課稅方式在台灣尚無明確專法規範（待查證），可能屬其他所得或財產交易所得。",
+  "law": "虛擬資產服務法 2026/6/30 三讀，VASP 改許可制（含借貸商），最快 2027 年第 1 季施行；施行前國內業者為洗錢防制登記制，境外平台不受台灣監理。",
+  "financing": "不建議。",
+  "capexReserve": "不需要。",
+  "pros": [
+   "持幣同時取得以幣計價收益",
+   "交易所或流動性質押可小額參與"
+  ],
+  "cons": [
+   "幣價波動遠大於收益率",
+   "平台倒閉或被駭可能全損",
+   "質押越多收益率越低"
+  ],
+  "failures": [
+   "把 3% 質押收益當穩定收入，忽略幣價下跌 50%",
+   "把幣放在無監理的境外平台"
+  ],
+  "principalRisk": 5,
+  "liquidity": 3,
+  "passivity": 5,
+  "rciCapital": 4,
+  "rciSystem": 4,
+  "recessionRisk": 4,
+  "scaleCost": "零。",
+  "steps": [
+   "只用可承受全損的資金",
+   "比較平台抽成與解除質押時間",
+   "優先選擇國內已登記業者",
+   "以台幣計算總報酬（含幣價）"
+  ],
+  "facts": [
+   {
+    "k": "以太坊毛質押收益率",
+    "v": "2.63%（2026 Q3，前季 2.81%）",
+    "src": "blocktempo-eth-staking",
+    "date": "2026-10-20"
+   },
+   {
+    "k": "平台抽成",
+    "v": "Lido 10%；交易所 10%~35%",
+    "src": "datawallet-eth-platforms",
+    "date": "2026-10-02"
+   },
+   {
+    "k": "台灣監理",
+    "v": "虛擬資產服務法 2026/6/30 三讀，許可制",
+    "src": "udn-vasp-law",
+    "date": "2026-06-30"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.6,
+   "label": "幣價下跌 60%"
+  },
+  "drawdown": "加密資產歷史上曾多次下跌 70% 以上。",
+  "sources": [
+   "blocktempo-eth-staking",
+   "datawallet-eth-platforms",
+   "udn-vasp-law"
+  ],
+  "credibility": "B",
+  "faq": [
+   [
+    "為什麼不放試算？",
+    "質押收益以幣計價，台幣報酬幾乎完全取決於幣價，用 2.6% 收益率試算會嚴重誤導。"
+   ]
+  ],
+  "cat": "finance",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "金融資產",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "inv",
+  "tw20": "?",
+  "lic20": "?",
+  "status": "資料不足"
+ },
+ {
+  "id": "crypto-lending",
+  "seed": "加密資產借貸",
+  "name": "加密資產借貸（交易所理財）",
+  "en": "Crypto Lending",
+  "cat20": "special",
+  "summary": "把加密資產或穩定幣借給交易所或借款人收息；台灣借貸業務 2027 年後才納入許可制，過去平台倒閉（凍結提領）是最大風險。",
+  "how": "使用者把幣存入平台的「理財」或借貸產品，平台再借給融資交易者或機構，支付利息。",
+  "income": "以幣計價的利息。",
+  "tw": "虛擬資產服務法把「借貸商」列為 7 類 VASP 之一，借貸業務屬投資型金融商品，業者須做 KYC、適合度評估並揭露風險；目前國內 11 家業者為登記制，許可制最快 2027 年施行。",
+  "minCapital": {
+   "v": null,
+   "note": "依平台"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "依平台"
+  },
+  "setupHours": 3,
+  "monthlyHours": 1,
+  "skill": 3,
+  "fixedCosts": [
+   "無"
+  ],
+  "variableCosts": [
+   "平台費用"
+  ],
+  "tax": "尚無明確規範（待查證）。",
+  "law": "虛擬資產服務法 2026/6/30 三讀，VASP 改許可制（含借貸商），最快 2027 年第 1 季施行；施行前國內業者為洗錢防制登記制，境外平台不受台灣監理。",
+  "financing": "不建議。",
+  "capexReserve": "不需要。",
+  "pros": [
+   "穩定幣借貸可避開幣價波動（但有脫鉤風險）"
+  ],
+  "cons": [
+   "平台倒閉、凍結提領",
+   "利率不透明",
+   "法規保護尚未完備"
+  ],
+  "failures": [
+   "把大部分資產放在單一平台",
+   "追逐異常高利率"
+  ],
+  "principalRisk": 5,
+  "liquidity": 2,
+  "passivity": 5,
+  "rciCapital": 4,
+  "rciSystem": 4,
+  "recessionRisk": 4,
+  "scaleCost": "零。",
+  "steps": [
+   "確認平台是否完成國內登記或取得許可",
+   "了解資產是否分離保管",
+   "分散平台",
+   "只放可承受損失的金額"
+  ],
+  "facts": [
+   {
+    "k": "VASP 類別",
+    "v": "交換、交易平台、移轉、保管、承銷、借貸及其他 7 類",
+    "src": "udn-vasp-law",
+    "date": "2026-06-30"
+   },
+   {
+    "k": "借貸業務規範",
+    "v": "屬投資型商品，須 KYC、適合度評估與風險揭露；國內 11 家業者登記",
+    "src": "ctee-vasp-fcpa",
+    "date": "2026-12-04"
+   },
+   {
+    "k": "施行時程",
+    "v": "最快 2027 年第 1 季底前施行",
+    "src": "udn-vasp-timeline",
+    "date": "2026-07-01"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 1.0,
+   "label": "平台倒閉，資產無法提領"
+  },
+  "drawdown": "可能全損。",
+  "sources": [
+   "udn-vasp-law",
+   "ctee-vasp-fcpa",
+   "udn-vasp-timeline"
+  ],
+  "credibility": "B",
+  "faq": [
+   [
+    "國內交易所的借貸利率多少？",
+    "各平台、各幣種、天天變動，沒有可代表的公開統計，本頁不提供試算。"
+   ]
+  ],
+  "cat": "finance",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "金融資產",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "inv",
+  "tw20": "L",
+  "lic20": "?",
+  "status": "資料不足"
+ },
+ {
+  "id": "defi-yield",
+  "seed": "DeFi 流動性挖礦",
+  "name": "DeFi 流動性挖礦",
+  "en": "DeFi Liquidity Mining",
+  "cat20": "special",
+  "summary": "把幣存進去中心化交易協議當流動性，賺交易手續費與獎勵代幣；高年化數字背後有無常損失、合約漏洞與獎勵代幣崩跌三重風險。",
+  "how": "使用者提供兩種代幣組成流動性池，交易者在池中換幣支付手續費，協議另發獎勵代幣給流動性提供者。",
+  "income": "交易手續費分成與獎勵代幣。",
+  "tw": "台灣目前沒有針對 DeFi 協議的監理；虛擬資產服務法規範的是國內服務商（VASP），使用者直接連接鏈上協議不受其保護。以太坊網路本身的基礎質押收益約 2.6%~2.8%，DeFi 標榜遠高於此的年化數字通常來自獎勵代幣補貼。",
+  "minCapital": {
+   "v": null,
+   "note": "依協議與手續費"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "依協議"
+  },
+  "setupHours": 20,
+  "monthlyHours": 8,
+  "skill": 5,
+  "fixedCosts": [
+   "鏈上手續費（Gas）"
+  ],
+  "variableCosts": [
+   "換幣滑價"
+  ],
+  "tax": "尚無明確規範（待查證）。",
+  "law": "DeFi 協議不受台灣 VASP 監理；遇駭或詐騙難以求償。",
+  "financing": "不建議。",
+  "capexReserve": "不需要。",
+  "pros": [
+   "24 小時運作",
+   "可自行保管資產"
+  ],
+  "cons": [
+   "無常損失：幣價變動時比單純持有虧",
+   "智能合約被駭、項目方捲款",
+   "獎勵代幣常持續貶值"
+  ],
+  "failures": [
+   "只看顯示的年化百分比",
+   "連接惡意合約授權被盜"
+  ],
+  "principalRisk": 5,
+  "liquidity": 3,
+  "passivity": 2,
+  "rciCapital": 3,
+  "rciSystem": 2,
+  "recessionRisk": 5,
+  "scaleCost": "低，但風險隨金額放大。",
+  "steps": [
+   "只用極小比例、可全損的資金",
+   "只用經過稽核、運作多年的協議",
+   "定期撤銷不必要的錢包授權",
+   "以台幣計算淨報酬"
+  ],
+  "facts": [
+   {
+    "k": "以太坊基礎質押收益（參考基準）",
+    "v": "約 2.63%~2.78%（2026）",
+    "src": "blocktempo-eth-staking",
+    "date": "2026-10-20"
+   },
+   {
+    "k": "台灣監理範圍",
+    "v": "虛擬資產服務法規範國內服務商，不含鏈上協議",
+    "src": "udn-vasp-law",
+    "date": "2026-06-30"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.8,
+   "label": "獎勵代幣崩跌加上無常損失"
+  },
+  "drawdown": "可能全損。",
+  "sources": [
+   "blocktempo-eth-staking",
+   "udn-vasp-law"
+  ],
+  "credibility": "C",
+  "faq": [
+   [
+    "DeFi 年化 20% 是真的嗎？",
+    "顯示數字多半包含會持續貶值的獎勵代幣，還沒扣無常損失；本站找不到可信的長期淨報酬統計，所以不試算。"
+   ]
+  ],
+  "cat": "finance",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "金融資產",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "inv",
+  "tw20": "L",
+  "lic20": "?",
+  "status": "資料不足"
+ },
+ {
+  "id": "validator-node",
+  "seed": "驗證節點",
+  "name": "驗證節點（自行運行）",
+  "en": "Running a Validator Node",
+  "cat20": "special",
+  "summary": "自己跑以太坊驗證者需要 32 ETH、24 小時在線的機器與技術能力，全包收益約 3.3%~3.8%，但離線或操作錯誤會被罰。",
+  "how": "在自己的伺服器上運行共識與執行客戶端，質押 32 ETH 成為驗證者，參與出塊與驗證取得獎勵（含 MEV）。",
+  "income": "質押獎勵與 MEV。",
+  "tw": "2026 年以太坊基礎 APR 約 2.78%，運行 MEV-Boost 的節點全包約 3.3%~3.8%；需要 32 ETH；2026/7 入場排隊約 250 萬 ETH、等待超過 43 天（業界報導）。",
+  "minCapital": {
+   "v": null,
+   "note": "32 ETH（以台幣計依幣價）＋硬體"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "依幣價"
+  },
+  "setupHours": 40,
+  "monthlyHours": 5,
+  "skill": 5,
+  "fixedCosts": [
+   "電費、網路",
+   "硬體折舊"
+  ],
+  "variableCosts": [
+   "無"
+  ],
+  "tax": "尚無明確規範（待查證）。",
+  "law": "屬自行參與區塊鏈網路，不在 VASP 監理範圍。",
+  "financing": "不建議。",
+  "capexReserve": "硬體約 3~5 年汰換（假設）。",
+  "pros": [
+   "不需交給平台、沒有抽成",
+   "全包收益高於委託質押"
+  ],
+  "cons": [
+   "32 ETH 門檻高",
+   "離線或雙重簽署會被罰沒",
+   "幣價波動"
+  ],
+  "failures": [
+   "機器斷線長時間未發現",
+   "金鑰管理不當被盜"
+  ],
+  "principalRisk": 5,
+  "liquidity": 2,
+  "passivity": 2,
+  "rciCapital": 3,
+  "rciSystem": 2,
+  "recessionRisk": 4,
+  "scaleCost": "每 32 ETH 一個驗證者，邊際成本低。",
+  "steps": [
+   "評估是否真的需要自行運行（委託質押較簡單）",
+   "準備穩定硬體與網路",
+   "妥善保管提款金鑰",
+   "設定監控與告警"
+  ],
+  "facts": [
+   {
+    "k": "2026 質押收益",
+    "v": "基礎 APR 約 2.78%；含 MEV 約 3.3%~3.8%；門檻 32 ETH",
+    "src": "kucoin-eth-2026",
+    "date": "2026-05-31"
+   },
+   {
+    "k": "質押規模",
+    "v": "約 4,380 萬 ETH、占供應 35.9%（2026 Q3）",
+    "src": "blocktempo-eth-staking",
+    "date": "2026-10-20"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.6,
+   "label": "幣價下跌 60%"
+  },
+  "drawdown": "幣價可下跌 70% 以上。",
+  "sources": [
+   "kucoin-eth-2026",
+   "blocktempo-eth-staking"
+  ],
+  "credibility": "C",
+  "faq": [
+   [
+    "跑節點比交易所質押好嗎？",
+    "收益較高、不被抽成，但門檻 32 ETH，還要自己承擔機器與操作風險；多數人用委託質押就夠。"
+   ]
+  ],
+  "cat": "finance",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "金融資產",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "op",
+  "tw20": "?",
+  "lic20": "?",
+  "status": "資料不足"
+ },
+ {
+  "id": "covered-call",
+  "seed": "備兌買權（Covered call）",
+  "name": "備兌買權（自己操作）",
+  "en": "Covered Call Writing",
+  "cat20": "special",
+  "summary": "持有股票同時賣出買權收權利金，盤整時多一筆收入，大漲時漲幅被鎖住、大跌時權利金只能小幅緩衝。",
+  "how": "持有現股（或 ETF），在期交所賣出對應的買權，收取權利金；到期股價高於履約價時須以履約價交出持股或結算差價。",
+  "income": "選擇權權利金。",
+  "tw": "證交所說明掩護性買權的損益：上漲時只能拿到履約價以下的漲幅加權利金；盤整時保留權利金；下跌時權利金只能部分抵銷跌幅。2026 年 4 月起已有 3 檔主動式 ETF 採此策略。",
+  "minCapital": {
+   "v": null,
+   "note": "依標的股票與選擇權保證金規定"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "依標的"
+  },
+  "setupHours": 20,
+  "monthlyHours": 6,
+  "skill": 5,
+  "fixedCosts": [
+   "無"
+  ],
+  "variableCosts": [
+   "選擇權手續費與期交稅"
+  ],
+  "tax": "選擇權交易所得目前停徵證券交易所得稅（待複核）；期交稅依規定課徵。",
+  "law": "期貨交易法；需開期貨帳戶並簽署風險預告書。",
+  "financing": "不建議。",
+  "capexReserve": "不需要。",
+  "pros": [
+   "持股不動也能多收權利金",
+   "盤整市場效果最好"
+  ],
+  "cons": [
+   "大漲時錯過漲幅",
+   "下跌時保護有限",
+   "需要每月操作與判斷履約價"
+  ],
+  "failures": [
+   "在大多頭賣太近的買權，持股被叫走",
+   "以為權利金能抵擋股災"
+  ],
+  "principalRisk": 4,
+  "liquidity": 4,
+  "passivity": 2,
+  "rciCapital": 3,
+  "rciSystem": 2,
+  "recessionRisk": 4,
+  "scaleCost": "中：部位越大管理越複雜。",
+  "steps": [
+   "開立期貨帳戶並了解保證金",
+   "選擇與持股相關性高的選擇權",
+   "設定履約價與到期規則",
+   "記錄每月權利金與被履約損益"
+  ],
+  "facts": [
+   {
+    "k": "掩護性買權損益特性",
+    "v": "上漲受限、盤整收權利金、下跌僅部分緩衝",
+    "src": "twse-covered-call",
+    "date": "2026-06-01"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.3,
+   "label": "股價下跌 30%，權利金僅抵銷一小部分"
+  },
+  "drawdown": "與持有標的相近，僅略少。",
+  "sources": [
+   "twse-covered-call"
+  ],
+  "credibility": "A",
+  "faq": [
+   [
+    "自己做跟買 ETF 差在哪？",
+    "自己做可以完全控制履約價與標的，但每月要操作；ETF 由經理人處理，但要付經理費。"
+   ]
+  ],
+  "cat": "finance",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "金融資產",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "inv",
+  "tw20": "Y",
+  "lic20": "0",
+  "status": "資料不足"
+ },
+ {
+  "id": "cash-secured-put",
+  "seed": "現金擔保賣權",
+  "name": "現金擔保賣權",
+  "en": "Cash-secured Put",
+  "cat20": "special",
+  "summary": "準備好買股的全額現金，賣出賣權收權利金；股價沒跌就賺權利金，跌破履約價就得用較高價格買進股票。",
+  "how": "帳上保留足額現金，賣出某股票的賣權；到期前股價低於履約價，賣方須依履約價買進（或結算差價）。",
+  "income": "選擇權權利金。",
+  "tw": "台灣個股選擇權與指數選擇權皆可交易，但個股選擇權流動性較低；權利金取決於波動度與距離履約價遠近，沒有固定收益率。證交所說明賣出選擇權策略時提醒：權利金不是無風險收益。",
+  "minCapital": {
+   "v": null,
+   "note": "依履約價×股數的全額現金"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "依標的"
+  },
+  "setupHours": 20,
+  "monthlyHours": 6,
+  "skill": 5,
+  "fixedCosts": [
+   "無"
+  ],
+  "variableCosts": [
+   "選擇權手續費與期交稅"
+  ],
+  "tax": "選擇權交易所得目前停徵證券交易所得稅（待複核）。",
+  "law": "期貨交易法。",
+  "financing": "絕對不要用槓桿（裸賣賣權可能損失遠超過權利金）。",
+  "capexReserve": "不需要。",
+  "pros": [
+   "等待買點時多收權利金",
+   "現金全額擔保，不會被斷頭"
+  ],
+  "cons": [
+   "股災時被迫在高價接股",
+   "個股選擇權流動性差",
+   "需要持續操作"
+  ],
+  "failures": [
+   "沒有全額現金就賣賣權（變成裸賣）",
+   "在崩跌前大量賣出"
+  ],
+  "principalRisk": 4,
+  "liquidity": 3,
+  "passivity": 2,
+  "rciCapital": 3,
+  "rciSystem": 2,
+  "recessionRisk": 4,
+  "scaleCost": "中。",
+  "steps": [
+   "只對真的願意長期持有的股票操作",
+   "保留全額現金",
+   "選擇流動性足夠的合約",
+   "記錄每次權利金與接股成本"
+  ],
+  "facts": [
+   {
+    "k": "賣出選擇權風險",
+    "v": "權利金並非無風險收益；下跌時需承擔標的跌價",
+    "src": "twse-covered-call",
+    "date": "2026-06-01"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.3,
+   "label": "股價大跌，被迫以履約價接股"
+  },
+  "drawdown": "接股後與持股相同。",
+  "sources": [
+   "twse-covered-call"
+  ],
+  "credibility": "B",
+  "faq": [
+   [
+    "為什麼不給年化報酬？",
+    "權利金隨市場波動度每天變動，台灣個股選擇權流動性差異也大，沒有可代表的公開統計。"
+   ]
+  ],
+  "cat": "finance",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "金融資產",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "inv",
+  "tw20": "Y",
+  "lic20": "0",
+  "status": "資料不足"
+ },
+ {
+  "id": "option-income-etf",
+  "seed": "選擇權收益型ETF",
+  "name": "選擇權收益型 ETF（掩護性買權 ETF）",
+  "en": "Covered Call ETF",
+  "cat20": "special",
+  "summary": "2026 年起台灣出現多檔掩護性買權主動式 ETF，年化配息率逾 10%~15%，但配息含權利金、11 月股災時多檔跌破發行價。",
+  "how": "ETF 持有台股組合並賣出買權收權利金，把股利與權利金一起月配給投資人。",
+  "income": "月配息（股利＋權利金）。",
+  "tw": "主動中信台灣收益（00406A）首次配 0.128 元、年化 15.73%，2026/9~11 每月 0.138 元；摩根台灣鑫收益（00401A）8~11 月每月 0.121~0.138 元。2026/11 台股兩天重挫逾 3,500 點，多檔跌破 10 元發行價。證交所自 2026/7/1 起要求揭露配息中的權利金占比。",
+  "minCapital": {
+   "v": 100,
+   "note": "可零股"
+  },
+  "typicalCapital": {
+   "v": 1000000,
+   "note": "以 100 萬元試算"
+  },
+  "setupHours": 2,
+  "monthlyHours": 0.3,
+  "skill": 2,
+  "fixedCosts": [
+   "經理費（內扣）"
+  ],
+  "variableCosts": [
+   "買賣手續費"
+  ],
+  "tax": "配息中股利部分依股利課稅；權利金部分依公告所得類別（待複核）。",
+  "law": "證券投資信託及顧問法；權利金占比須揭露。",
+  "financing": "不建議。",
+  "capexReserve": "不需要。",
+  "pros": [
+   "月配、配息率高",
+   "盤整與小跌時有緩衝"
+  ],
+  "cons": [
+   "大漲時落後大盤",
+   "大跌時仍會破發",
+   "產品新、缺乏長期紀錄"
+  ],
+  "failures": [
+   "以為 15% 配息是報酬率",
+   "在高點重押"
+  ],
+  "principalRisk": 4,
+  "liquidity": 5,
+  "passivity": 5,
+  "rciCapital": 5,
+  "rciSystem": 5,
+  "recessionRisk": 4,
+  "scaleCost": "零。",
+  "steps": [
+   "看配息中權利金占比",
+   "比較含息總報酬與大盤",
+   "了解各檔策略差異（週選、月選、履約價）",
+   "控制比例"
+  ],
+  "facts": [
+   {
+    "k": "00406A 首次配息",
+    "v": "0.128 元、年化 15.73%（2026/7）",
+    "src": "udn-00406a",
+    "date": "2026-07-15"
+   },
+   {
+    "k": "近期配息",
+    "v": "00406A 2026/9~11 每月 0.138 元；00401A 0.121~0.138 元",
+    "src": "uanalyze-00406a-11",
+    "date": "2026-11-17"
+   },
+   {
+    "k": "揭露規範",
+    "v": "2026/7/1 起須揭露權利金占比",
+    "src": "udn-premium-disclosure",
+    "date": "2026-08-11"
+   }
+  ],
+  "scenario": {
+   "anchored": true,
+   "capital": 1000000,
+   "capitalItems": [
+    [
+     "ETF 本金",
+     1000000
+    ]
+   ],
+   "gross": 165600,
+   "grossBasis": "假設以 10 元買進、每月 0.138 元（00406A 2026/9~11 配息）× 12；配息率不等於報酬率",
+   "costs": [],
+   "tax": {
+    "model": "unknown"
+   },
+   "nhi": true,
+   "nhiNote": "每月約 1.38 萬元，未達單次 2 萬元（金額更大時可能達門檻）",
+   "principalRetained": false,
+   "years": 5
+  },
+  "stress": {
+   "drop": 0.4,
+   "label": "股災後權利金與淨值同步下降"
+  },
+  "drawdown": "2026/11 多檔跌破發行價。",
+  "sources": [
+   "udn-00406a",
+   "uanalyze-00406a-11",
+   "udn-premium-disclosure",
+   "twse-covered-call"
+  ],
+  "credibility": "B",
+  "faq": [
+   [
+    "16% 配息可以一直領嗎？",
+    "權利金隨波動度變化，盤勢平靜時權利金會變少；而且配息後淨值會下降，請看含息總報酬。"
+   ]
+  ],
+  "cat": "finance",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "金融資產",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "inv",
+  "tw20": "Y",
+  "lic20": "0",
+  "status": "待人工審核"
+ },
+ {
+  "id": "commercial-annuity",
+  "seed": "商業年金保險",
+  "name": "商業年金保險（利變年金）",
+  "en": "Commercial Annuity",
+  "cat20": "special",
+  "summary": "向壽險公司買年金，累積期按宣告利率累積、到期後按月或按年領；宣告利率（新台幣約 2%、外幣約 4%）不是保證利率，也不是報酬率。",
+  "how": "繳保費進入累積期，保單價值準備金按宣告利率累積；年金給付開始後依年金表按期給付，部分保證給付一定期間。",
+  "income": "年金給付（含保證期間）。",
+  "tw": "富邦人壽 115/6 外幣利率變動型即期年金（乙型）宣告利率 4.00%，115/5 新台幣利變年金（甲型）2.00%。金管會：2025 年利變型新契約保費 3,231 億元，宣告利率非保證、不等於報酬率，計算基礎是扣除附加費用後的純保費。",
+  "minCapital": {
+   "v": null,
+   "note": "依商品"
+  },
+  "typicalCapital": {
+   "v": 1000000,
+   "note": "以 100 萬元說明"
+  },
+  "setupHours": 5,
+  "monthlyHours": 0,
+  "skill": 2,
+  "fixedCosts": [
+   "附加費用（內扣）"
+  ],
+  "variableCosts": [
+   "解約費用（前幾年）"
+  ],
+  "tax": "年金給付屬保險給付，依所得稅與遺贈稅相關規定（待複核）；外幣保單有匯率風險。",
+  "law": "保險法；金管會規範不得以宣告利率與其他金融商品比較作為銷售訴求。",
+  "financing": "不建議。",
+  "capexReserve": "不需要。",
+  "pros": [
+   "可轉移長壽風險（活越久領越多）",
+   "給付穩定"
+  ],
+  "cons": [
+   "宣告利率會調降",
+   "前幾年解約有費用",
+   "外幣保單有匯率風險"
+  ],
+  "failures": [
+   "用「保費×宣告利率」計算收益，高估",
+   "把年金險當定存"
+  ],
+  "principalRisk": 2,
+  "liquidity": 1,
+  "passivity": 5,
+  "rciCapital": 4,
+  "rciSystem": 5,
+  "recessionRisk": 1,
+  "scaleCost": "零。",
+  "steps": [
+   "先確認自己的需求是長壽保障還是投資",
+   "看附加費用與解約費用",
+   "看保證給付期間",
+   "外幣保單評估匯率"
+  ],
+  "facts": [
+   {
+    "k": "宣告利率範例",
+    "v": "外幣即期年金 4.00%（115/6）；新台幣利變年金 2.00%（115/5）",
+    "src": "fubon-annuity-rates",
+    "date": "2026-06-01"
+   },
+   {
+    "k": "金管會提醒",
+    "v": "宣告利率非保證利率、不等於投資報酬率；2025 年利變型新契約保費 3,231 億元",
+    "src": "wantrich-annuity-fsc",
+    "date": "2026-03-26"
+   },
+   {
+    "k": "計算方式",
+    "v": "按宣告利率累積保單價值準備金，不是總保費×宣告利率",
+    "src": "udn-annuity-not-deposit",
+    "date": "2026-01-01"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.3,
+   "label": "宣告利率調降"
+  },
+  "drawdown": "解約時可能拿回少於所繳保費。",
+  "sources": [
+   "fubon-annuity-rates",
+   "wantrich-annuity-fsc",
+   "udn-annuity-not-deposit"
+  ],
+  "credibility": "A",
+  "faq": [
+   [
+    "4% 宣告利率等於每年賺 4%？",
+    "不是。宣告利率作用在扣除附加費用後的純保費與保單價值上，且會調整；實際給付請看保單試算表。"
+   ]
+  ],
+  "cat": "finance",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "金融資產",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "inst",
+  "tw20": "Y",
+  "lic20": "0",
+  "status": "資料不足"
+ },
+ {
+  "id": "labor-pension-monthly",
+  "seed": "勞退月退休金",
+  "name": "勞退新制月退休金",
+  "en": "Labor Pension (New Scheme) Monthly",
+  "cat20": "special",
+  "summary": "雇主每月提繳 6% 到個人專戶，60 歲且年資滿 15 年可選月領，領到平均餘命為止；自提 6% 可全額扣除所得、退休金約翻倍。",
+  "how": "個人專戶由勞動基金運用局投資，收益按年分配；退休時依專戶金額、平均餘命與利率算出月退休金，按季發給。",
+  "income": "月退休金（專戶本金與收益分期領回）。",
+  "tw": "勞動部試算：25 歲到 65 歲、提繳工資 3 萬元、基金報酬 6.09%、薪資成長 1.44%，專戶約 433 萬元；加自提 6% 約 866 萬元。114 年度勞退新制基金收益率 15.6%。月領期間專戶繼續分配收益，並有不低於 2 年定存利率的保證收益。",
+  "minCapital": {
+   "v": null,
+   "note": "不需投入：雇主提繳；自提為工資 6% 以內"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "依專戶累積金額"
+  },
+  "setupHours": 1,
+  "monthlyHours": 0,
+  "skill": 1,
+  "fixedCosts": [
+   "無"
+  ],
+  "variableCosts": [
+   "無"
+  ],
+  "tax": "自提部分當年度全額自綜合所得扣除；領取時屬退職所得，在定額免稅範圍內免稅（以當年度公告為準）。",
+  "law": "勞工退休金條例。",
+  "financing": "不適用。",
+  "capexReserve": "不需要。",
+  "pros": [
+   "專戶屬於勞工本人",
+   "有保證收益下限",
+   "自提可節稅"
+  ],
+  "cons": [
+   "60 歲前不能動用",
+   "月領金額隨收益與平均餘命調整",
+   "年資未滿 15 年只能一次領"
+  ],
+  "failures": [
+   "沒有自提，錯過節稅與複利",
+   "以為公司倒了就領不到"
+  ],
+  "principalRisk": 1,
+  "liquidity": 1,
+  "passivity": 5,
+  "rciCapital": 5,
+  "rciSystem": 5,
+  "recessionRisk": 2,
+  "scaleCost": "不適用。",
+  "steps": [
+   "上勞保局查專戶餘額",
+   "評估自提 6%",
+   "60 歲前決定一次領或月領",
+   "用勞保局整合試算查預估金額"
+  ],
+  "facts": [
+   {
+    "k": "勞動部試算",
+    "v": "25~65 歲、提繳 3 萬：約 433 萬元；加自提約 866 萬元",
+    "src": "mol-lp-calc",
+    "date": "2025-01-01"
+   },
+   {
+    "k": "114 年度基金收益率",
+    "v": "15.6%，平均每人分紅近 6 萬元",
+    "src": "tvbs-lp-2026",
+    "date": "2026-03-03"
+   },
+   {
+    "k": "月領機制",
+    "v": "按平均餘命分期、期間續分收益、保證收益不低於 2 年定存",
+    "src": "nownews-lp-monthly",
+    "date": "2026-01-01"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.2,
+   "label": "基金收益不佳，月領金額下調"
+  },
+  "drawdown": "專戶有保證收益下限。",
+  "sources": [
+   "mol-lp-calc",
+   "tvbs-lp-2026",
+   "nownews-lp-monthly"
+  ],
+  "credibility": "A",
+  "faq": [
+   [
+    "勞退月領是投資收益嗎？",
+    "本質是自己專戶裡的錢分期領回，加上期間的收益分配，不是額外的被動收入；但它是最確定的退休現金流之一。"
+   ]
+  ],
+  "cat": "finance",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "金融資產",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "inst",
+  "tw20": "Y",
+  "lic20": "0",
+  "status": "資料不足"
+ },
+ {
+  "id": "labor-insurance-old-age-pension",
+  "seed": "勞保老年年金",
+  "name": "勞保老年年金",
+  "en": "Labor Insurance Old-age Pension",
+  "cat20": "special",
+  "summary": "勞保年資滿 15 年、65 歲退保即可按月領，平均月投保薪資 45,800 元、年資 30 年每月約 21,297 元，活越久領越多並隨物價調整。",
+  "how": "依平均月投保薪資（最高 60 個月平均）與年資，以 A 式（×0.775%＋3,000）或 B 式（×1.55%）擇優按月給付。",
+  "income": "按月年金（終身）。",
+  "tw": "2026 年起 1962 年以後出生者法定請領年齡為 65 歲；每提前 1 年減 4%（最多 5 年）、每延後 1 年加 4%（最多 20%）。例：平均月投保薪資 4 萬、年資 30 年月領 18,600 元；45,800 元月領約 21,297 元。",
+  "minCapital": {
+   "v": null,
+   "note": "不需投入：勞保保費依投保薪資由勞雇政府分擔"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "依年資與投保薪資"
+  },
+  "setupHours": 1,
+  "monthlyHours": 0,
+  "skill": 1,
+  "fixedCosts": [
+   "勞保保費（工作期間）"
+  ],
+  "variableCosts": [
+   "無"
+  ],
+  "tax": "勞保老年給付免納所得稅。",
+  "law": "勞工保險條例。",
+  "financing": "不適用。",
+  "capexReserve": "不需要。",
+  "pros": [
+   "終身給付、隨物價調整",
+   "國家社會保險"
+  ],
+  "cons": [
+   "要等到 65 歲",
+   "勞保基金財務壓力（制度可能改革）",
+   "提前請領永久減額"
+  ],
+  "failures": [
+   "為了早領提前退保，被永久減給 20%",
+   "沒計算月領與一次領差異"
+  ],
+  "principalRisk": 2,
+  "liquidity": 1,
+  "passivity": 5,
+  "rciCapital": 5,
+  "rciSystem": 5,
+  "recessionRisk": 1,
+  "scaleCost": "不適用。",
+  "steps": [
+   "上勞保局查年資與平均投保薪資",
+   "用整合試算比較 60/65/70 歲請領",
+   "確認是否符合舊制一次領資格",
+   "退保後申請"
+  ],
+  "facts": [
+   {
+    "k": "計算公式",
+    "v": "A 式：×年資×0.775%＋3,000；B 式：×年資×1.55%，擇優",
+    "src": "bt-lip-formula",
+    "date": "2026-08-16"
+   },
+   {
+    "k": "請領年齡與增減",
+    "v": "2026 年起 65 歲；提前每年減 4%、延後每年加 4%，最多 20%",
+    "src": "wantrich-lip-65",
+    "date": "2025-11-16"
+   },
+   {
+    "k": "試算例",
+    "v": "45,800 元投保薪資可月領 21,297 元",
+    "src": "storm-lip-2026",
+    "date": "2026-07-24"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.2,
+   "label": "提前 5 年請領，永久減給 20%"
+  },
+  "drawdown": "不適用。",
+  "sources": [
+   "bt-lip-formula",
+   "wantrich-lip-65",
+   "storm-lip-2026"
+  ],
+  "credibility": "B",
+  "faq": [
+   [
+    "勞保會倒嗎？",
+    "勞保是政府辦理的社會保險，政府負最後支付責任；但制度未來可能調整費率或給付，請以勞動部公告為準。"
+   ]
+  ],
+  "cat": "finance",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "金融資產",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "inst",
+  "tw20": "Y",
+  "lic20": "0",
+  "status": "資料不足"
+ },
+ {
+  "id": "national-pension",
+  "seed": "國民年金",
+  "name": "國民年金老年年金",
+  "en": "National Pension",
+  "cat20": "special",
+  "summary": "沒有參加勞保、公保等的人由國保保障，65 歲起按月領；2026 年月投保金額 21,103 元，年資 15 年每月約 6,107 元，自付保費每月 1,329 元。",
+  "how": "25~65 歲無其他社會保險者加保國保，65 歲起依 A 式（月投保金額×年資×0.65%＋加計金額）或 B 式（×1.3%）擇優按月給付。",
+  "income": "按月年金（終身）。",
+  "tw": "115/1/1 起國保月投保金額 21,103 元；年資 15 年 A 式月領 6,107 元、B 式 4,115 元；年資 17 年約 6,381 元。一般被保險人每月自付保費 1,329 元（保費 2,216 元的 60%）。已領勞保老年年金者，國保只能按 B 式；請求權 5 年。",
+  "minCapital": {
+   "v": null,
+   "note": "不需投入本金：按月繳保費"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "依年資"
+  },
+  "setupHours": 1,
+  "monthlyHours": 0,
+  "skill": 1,
+  "fixedCosts": [
+   "國保保費（每月自付 1,329 元，一般身分）"
+  ],
+  "variableCosts": [
+   "無"
+  ],
+  "tax": "國民年金給付免納所得稅。",
+  "law": "國民年金法。",
+  "financing": "不適用。",
+  "capexReserve": "不需要。",
+  "pros": [
+   "政府補助 40% 保費",
+   "終身給付、隨投保金額調整",
+   "家管與待業期間也有年資"
+  ],
+  "cons": [
+   "給付金額有限",
+   "沒繳保費年資不算"
+  ],
+  "failures": [
+   "欠繳保費導致年資不足",
+   "忘記 5 年請求權"
+  ],
+  "principalRisk": 1,
+  "liquidity": 1,
+  "passivity": 5,
+  "rciCapital": 5,
+  "rciSystem": 5,
+  "recessionRisk": 1,
+  "scaleCost": "不適用。",
+  "steps": [
+   "查國保年資與欠費",
+   "補繳 10 年內欠費",
+   "65 歲前收到通知書後寄回帳戶",
+   "與勞保年金合併規劃"
+  ],
+  "facts": [
+   {
+    "k": "2026 年老年年金（年資 15 年）",
+    "v": "A 式 6,107 元、B 式 4,115 元，擇優",
+    "src": "ettoday-np-2026",
+    "date": "2026-01-30"
+   },
+   {
+    "k": "保費",
+    "v": "月投保金額 21,103×10.5%，一般被保險人自付 60%＝1,329 元",
+    "src": "cw-np-2026",
+    "date": "2026-01-01"
+   },
+   {
+    "k": "與勞保同領",
+    "v": "已領勞保老年年金者國保只能按 B 式；請求權 5 年",
+    "src": "bnext-np-2026",
+    "date": "2026-08-28"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.0,
+   "label": "給付由法律規定，不受市場影響"
+  },
+  "drawdown": "不適用。",
+  "sources": [
+   "ettoday-np-2026",
+   "cw-np-2026",
+   "bnext-np-2026"
+  ],
+  "credibility": "B",
+  "faq": [
+   [
+    "繳國保划算嗎？",
+    "以年資 15 年計，自付保費約 24 萬元（1,329×180），65 歲後每月約 6 千元，大約 3~4 年就領回自付部分，之後越領越多。"
+   ]
+  ],
+  "cat": "finance",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "金融資產",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "inst",
+  "tw20": "Y",
+  "lic20": "0",
+  "status": "資料不足"
  }
 ]
