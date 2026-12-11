@@ -14,9 +14,9 @@ import { Menu, X, Sun, Moon, User, ChevronDown, ShieldAlert } from 'lucide-react
 export const NAV = [
   { id: 'math', label: '勝算數學', en: 'ODDS MATH', items: [
     { to: '/terminal', t: '勝算數據研究終端', d: 'ODDS INTELLIGENCE TERMINAL' }, { to: '/evidence', t: '研究證據中心', d: '公式、來源章節、程式與測試紀錄' }, { to: '/math', t: '勝算數學總覽', d: '核心研究資料庫' }, { to: '/games', t: '全球遊戲百科', d: `${CATEGORIES.length} 大類、${CATEGORIES.reduce((n, c) => n + c.topics.length, 0)} 個研究主題` }, { to: '/rules', t: '規則版本資料庫', d: '每個數字背後的規則' },
-    { to: '/research', t: '數學研究報告', d: '可重現的推導' }, { to: '/advantage-play', t: 'AP 理論研究', d: '歷史、定義與界線' }, { to: '/compare', t: '數據比較中心', d: '規則差異並排比較' } ] },
+    { to: '/research', t: '數學研究報告', d: '可重現的推導' }, { to: '/advantage-play', t: '優勢玩家研究', d: '12 個經典案例與界線' }, { to: '/compare', t: '數據比較中心', d: '規則差異並排比較' } ] },
   { id: 'lab', label: '勝算實驗室', en: 'ODDS LAB', items: [
-    { to: '/lab', t: '互動數學實驗', d: '先猜再驗證' }, { to: '/myths', t: '博弈迷思破解', d: '用數學拆解說法' }, { to: '/audit', t: '獨立審核中心', d: 'AI 交叉審核 Demo' } ] },
+    { to: '/lab', t: '互動數學實驗', d: '先猜再驗證' }, { to: '/holdem-replay', t: '德州牌局復刻', d: '世界大賽名局逐街勝率' }, { to: '/myths', t: '博弈迷思破解', d: '用數學拆解說法' }, { to: '/audit', t: '獨立審核中心', d: 'AI 交叉審核 Demo' } ] },
   { id: 'intel', label: '勝算情報', en: 'ODDS INTEL', items: [
     { to: '/intelligence', t: '全球博弈情報', d: '監管、制度與產業' }, { to: '/global', t: '全球文化研究', d: '地區與遊戲文化' } ] },
   { id: 'travel', label: '勝算旅遊', en: 'ODDS TRAVEL', items: [

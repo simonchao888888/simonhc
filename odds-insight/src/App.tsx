@@ -13,6 +13,8 @@ import Admin from './pages/admin';
 import Terminal from './pages/terminal';
 import { EvidenceCenter, EvidenceDetail } from './pages/evidence';
 import { AskHub, AskDetail, DictionaryHub, TermPage } from './pages/ask';
+import { ApCaseDetail } from './pages/advantage';
+import { HoldemHub, HoldemReplay, HoldemSandbox } from './pages/holdem';
 import { Wrap, Btn } from './components/ui';
 
 type R = [string, (p: Record<string, string>) => ReactNode];
@@ -35,6 +37,10 @@ export const ROUTES: R[] = [
   ['/research', () => <ResearchList />],
   ['/research/:slug', (p) => <ArticlePage slug={p.slug} />],
   ['/advantage-play', () => <AdvantagePlay />],
+  ['/advantage-play/:slug', (p) => <ApCaseDetail slug={p.slug} />],
+  ['/holdem-replay', () => <HoldemHub />],
+  ['/holdem-replay/custom', () => <HoldemSandbox />],
+  ['/holdem-replay/:slug', (p) => <HoldemReplay slug={p.slug} />],
   ['/compare', () => <Compare />],
   ['/lab', () => <Lab />],
   ['/lab/:tool', (p) => <LabTool id={p.tool} />],

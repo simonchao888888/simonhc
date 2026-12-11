@@ -65,6 +65,21 @@ await step('電子撲克 C 求解器重新編譯、執行並比對', 'cc -O2 pyt
   return { passed: sameJson(fresh, saved), detail: `9/6 返還率 ${fresh['9/6'].rtp}、8/5 ${fresh['8/5'].rtp}，與已發布資料${sameJson(fresh, saved) ? '相同' : '不同'}` };
 });
 
+await step('德州撲克經典牌局 C 求解器（21 組 5 張演算法）重新編譯、執行並比對', 'cc -O2 python/holdem_solver.c && ./holdem < python/holdem-hands.txt', () => {
+  sh(`cc -O2 -o ${tmp}/holdem python/holdem_solver.c`);
+  const fresh = JSON.parse(sh(`${tmp}/holdem < python/holdem-hands.txt`));
+  const saved = JSON.parse(readFileSync('src/data/holdem-replays.json', 'utf8'));
+  const known = [1302540, 1098240, 123552, 54912, 10200, 5108, 3744, 624, 40];
+  const okCats = sameJson(fresh.five_card_categories, known), okHands = sameJson(fresh.hands, saved);
+  return { passed: okCats && okHands, detail: `5 張牌型組合數${okCats ? '等於' : '不等於'}公認數字；${Object.keys(fresh.hands).length} 手牌 × 4 個時點與網站快照${okHands ? '完全相同' : '不同'}` };
+});
+
+await step('德州撲克經典牌局 Python（第三套寫法）重算翻牌後各街並比對', 'python3 python/holdem_check.py', () => {
+  const out = sh('python3 python/holdem_check.py python/holdem-hands.txt src/data/holdem-replays.json');
+  const last = out.trim().split('\n').pop();
+  return { passed: last.includes('完全一致'), detail: last };
+});
+
 const ver = (c) => { try { return sh(c).split('\n')[0].trim(); } catch { return '未知'; } };
 const evidence = {
   runAt: new Date().toISOString(),

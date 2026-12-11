@@ -22,7 +22,7 @@ function TestRun() {
       <ul className="mt-3 divide-y divide-line text-sm">
         {tests.results.map((t) => (
           <li key={t.name} className="flex flex-wrap items-start justify-between gap-2 py-2">
-            <div><div className="font-medium">{t.name}</div><div className="num text-xs text-mute">{t.command}</div></div>
+            <div className="min-w-0"><div className="font-medium">{t.name}</div><div className="num break-all text-xs text-mute">{t.command}</div></div>
             <div className="text-right"><StatusPill s={t.passed ? '通過' : '失敗'} /><div className="mt-0.5 text-xs text-mute">{t.detail}（{(t.durationMs / 1000).toFixed(1)} 秒）</div></div>
           </li>
         ))}
