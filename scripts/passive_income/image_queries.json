@@ -425,6 +425,236 @@
    "house keys handover",
    "landlord handing keys tenant",
    "apartment keys"
+  ],
+  "p8:room-rental": [
+   "rented bedroom interior",
+   "small bedroom apartment",
+   "student room interior"
+  ],
+  "p8:student-housing": [
+   "student dormitory building",
+   "university dormitory room",
+   "student residence hall"
+  ],
+  "p8:corporate-dormitory": [
+   "worker dormitory building",
+   "factory dormitory",
+   "staff dormitory room"
+  ],
+  "p8:co-living": [
+   "co-living space shared kitchen",
+   "coliving common area",
+   "shared apartment kitchen"
+  ],
+  "p8:townhouse-split-rental": [
+   "Taiwanese townhouse street",
+   "row houses Taiwan",
+   "townhouse facade Taipei"
+  ],
+  "p8:office-rental": [
+   "office building lobby",
+   "empty office space for lease",
+   "modern office interior"
+  ],
+  "p8:factory-rental": [
+   "factory building exterior",
+   "industrial factory building Taiwan",
+   "empty factory floor"
+  ],
+  "p8:logistics-warehouse": [
+   "logistics warehouse loading dock",
+   "distribution center warehouse",
+   "warehouse racks pallets"
+  ],
+  "p8:cold-chain-storage": [
+   "cold storage warehouse interior",
+   "refrigerated warehouse",
+   "cold room storage"
+  ],
+  "p8:coworking-space": [
+   "coworking space",
+   "shared office desks",
+   "coworking interior"
+  ],
+  "p8:business-center": [
+   "business center reception",
+   "serviced office",
+   "executive suite office"
+  ],
+  "p8:photo-studio-rental": [
+   "photo studio lighting",
+   "photography studio backdrop",
+   "studio softbox"
+  ],
+  "p8:meeting-room-by-the-hour": [
+   "meeting room table",
+   "conference room",
+   "small meeting room"
+  ],
+  "p8:classroom-rental": [
+   "empty classroom",
+   "training room chairs",
+   "seminar room"
+  ],
+  "p8:cloud-kitchen": [
+   "commercial kitchen",
+   "restaurant kitchen stainless",
+   "ghost kitchen"
+  ],
+  "p8:office-factory-rental": [
+   "industrial office building",
+   "light industrial building",
+   "business park building"
+  ],
+  "p8:farmland-lease": [
+   "farmland Taiwan",
+   "vegetable farm field",
+   "agricultural field rows"
+  ],
+  "p8:building-land-lease": [
+   "vacant lot city",
+   "empty land plot",
+   "construction site vacant lot"
+  ],
+  "p8:industrial-land-lease": [
+   "industrial park land",
+   "industrial estate",
+   "industrial zone aerial"
+  ],
+  "p8:billboard-wall": [
+   "billboard on building",
+   "advertising billboard",
+   "building wall advertisement"
+  ],
+  "p8:solar-site-lease": [
+   "solar farm field",
+   "ground solar array",
+   "solar panels land"
+  ],
+  "p8:self-service-lockers": [
+   "parcel lockers",
+   "self service lockers",
+   "smart lockers"
+  ],
+  "p8:shared-studio": [
+   "music rehearsal studio",
+   "dance studio mirror",
+   "recording studio room"
+  ],
+  "p8:car-rental": [
+   "rental car fleet",
+   "car rental lot",
+   "rental cars parked"
+  ],
+  "p8:luxury-car-rental": [
+   "luxury sports car",
+   "Porsche parked",
+   "luxury car showroom"
+  ],
+  "p8:scooter-rental": [
+   "scooter rental Taiwan",
+   "rental scooters parked",
+   "motor scooters parked Taipei"
+  ],
+  "p8:campervan-rental": [
+   "campervan",
+   "motorhome RV",
+   "camper van road"
+  ],
+  "p8:e-bike-rental": [
+   "electric bicycle rental",
+   "e-bike",
+   "bike sharing station"
+  ],
+  "p8:truck-rental": [
+   "box truck",
+   "moving truck rental",
+   "delivery truck"
+  ],
+  "p8:vessel-leasing": [
+   "cargo ship",
+   "bulk carrier ship",
+   "container ship at sea"
+  ],
+  "p8:container-leasing": [
+   "shipping containers stacked",
+   "container yard",
+   "intermodal containers"
+  ],
+  "p8:aircraft-leasing": [
+   "commercial airplane parked",
+   "airliner on tarmac",
+   "aircraft apron"
+  ],
+  "p8:forklift-rental": [
+   "forklift warehouse",
+   "forklift truck",
+   "forklift pallet"
+  ],
+  "p8:crane-rental": [
+   "mobile crane",
+   "truck crane lifting",
+   "construction crane"
+  ],
+  "p8:aerial-work-platform": [
+   "scissor lift",
+   "boom lift",
+   "aerial work platform"
+  ],
+  "p8:generator-rental": [
+   "diesel generator",
+   "portable generator set",
+   "mobile generator trailer"
+  ],
+  "p8:air-compressor-rental": [
+   "portable air compressor",
+   "air compressor",
+   "towable compressor"
+  ],
+  "p8:cnc-machine-leasing": [
+   "CNC machine",
+   "CNC milling machine",
+   "machining center"
+  ],
+  "p8:semiconductor-tool-leasing": [
+   "semiconductor cleanroom",
+   "wafer fab equipment",
+   "cleanroom semiconductor tool"
+  ],
+  "p8:survey-instrument-rental": [
+   "total station surveying",
+   "surveying instrument tripod",
+   "land surveyor theodolite"
+  ],
+  "p8:scaffolding-rental": [
+   "scaffolding building",
+   "construction scaffolding",
+   "scaffold facade"
+  ],
+  "p8:lens-rental": [
+   "camera lenses",
+   "telephoto lens",
+   "lens collection"
+  ],
+  "p8:drone-rental": [
+   "drone quadcopter",
+   "DJI drone flying",
+   "camera drone"
+  ],
+  "p8:pa-system-rental": [
+   "PA speakers stage",
+   "sound system concert",
+   "loudspeaker stack"
+  ],
+  "p8:lighting-rental": [
+   "stage lighting",
+   "concert lights rig",
+   "event lighting"
+  ],
+  "p8:computer-rental": [
+   "laptops on desk",
+   "computer lab",
+   "rows of laptops"
   ]
  }
 }
