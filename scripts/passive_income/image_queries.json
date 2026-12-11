@@ -655,6 +655,236 @@
    "laptops on desk",
    "computer lab",
    "rows of laptops"
+  ],
+  "p8:gpu-compute-rental": [
+   "GPU server",
+   "data center server rack",
+   "graphics cards server"
+  ],
+  "p8:server-rental": [
+   "server room racks",
+   "data center corridor",
+   "rack servers"
+  ],
+  "p8:medical-equipment-leasing": [
+   "hospital medical equipment",
+   "MRI scanner",
+   "ultrasound machine"
+  ],
+  "p8:rehab-aid-rental": [
+   "wheelchair",
+   "hospital bed home care",
+   "mobility aids"
+  ],
+  "p8:consignment-gear-rental": [
+   "equipment rental shop",
+   "tool rental store",
+   "rental shop shelves"
+  ],
+  "p8:camping-gear-rental": [
+   "camping tent gear",
+   "camping equipment",
+   "tent campsite"
+  ],
+  "p8:sports-gear-rental": [
+   "ski rental shop",
+   "surfboard rental",
+   "bike rental shop"
+  ],
+  "p8:golf-club-rental": [
+   "golf clubs bag",
+   "golf club set",
+   "golf bag course"
+  ],
+  "p8:baby-gear-rental": [
+   "baby stroller",
+   "baby car seat",
+   "pram stroller"
+  ],
+  "p8:appliance-rental": [
+   "washing machine refrigerator appliances",
+   "home appliances",
+   "refrigerator kitchen"
+  ],
+  "p8:furniture-rental": [
+   "furnished apartment living room",
+   "sofa furniture",
+   "furniture showroom"
+  ],
+  "p8:instrument-rental": [
+   "musical instruments shop",
+   "violin",
+   "guitar rental"
+  ],
+  "p8:game-console-rental": [
+   "video game console",
+   "game controller",
+   "PlayStation console"
+  ],
+  "p8:luxury-bag-rental": [
+   "luxury handbag",
+   "designer handbag",
+   "handbags display"
+  ],
+  "p8:wedding-dress-rental": [
+   "wedding dress shop",
+   "bridal gowns",
+   "wedding dresses display"
+  ],
+  "p8:event-equipment-rental": [
+   "event tent chairs",
+   "banquet tables chairs",
+   "event setup marquee"
+  ],
+  "p8:diy-tool-rental": [
+   "power tools",
+   "drill tools workshop",
+   "tool library"
+  ],
+  "p8:self-service-car-wash": [
+   "self service car wash bay",
+   "coin car wash",
+   "car wash wand"
+  ],
+  "p8:automated-coffee-kiosk": [
+   "coffee vending kiosk",
+   "robot coffee kiosk",
+   "self service coffee machine"
+  ],
+  "p8:water-refill-station": [
+   "water vending machine",
+   "water refill station",
+   "drinking water dispenser kiosk"
+  ],
+  "p8:ice-vending": [
+   "ice vending machine",
+   "bagged ice machine",
+   "ice house kiosk"
+  ],
+  "p8:unmanned-store": [
+   "unmanned convenience store",
+   "self checkout store",
+   "cashierless store"
+  ],
+  "p8:self-service-pet-wash": [
+   "dog wash station",
+   "pet grooming self service",
+   "dog bath tub"
+  ],
+  "p8:self-service-parking-lot": [
+   "parking lot payment machine",
+   "surface parking lot",
+   "parking meter lot"
+  ],
+  "p8:power-bank-kiosk-host": [
+   "power bank rental station",
+   "phone charging station kiosk",
+   "shared power bank"
+  ],
+  "p8:ground-mounted-solar": [
+   "ground mounted solar farm",
+   "solar power station",
+   "photovoltaic field"
+  ],
+  "p8:aquavoltaics": [
+   "floating solar",
+   "solar panels over fish pond",
+   "fishery solar"
+  ],
+  "p8:energy-storage": [
+   "battery energy storage system",
+   "grid battery containers",
+   "lithium battery storage"
+  ],
+  "p8:battery-swap-site-lease": [
+   "Gogoro battery swap station",
+   "battery swapping station",
+   "scooter battery station"
+  ],
+  "p8:small-hydro": [
+   "small hydropower plant",
+   "mini hydro",
+   "hydroelectric weir"
+  ],
+  "p8:wind-project": [
+   "wind turbines",
+   "wind farm",
+   "offshore wind turbines"
+  ],
+  "p8:farm-machinery-rental": [
+   "tractor field",
+   "combine harvester",
+   "rice transplanter"
+  ],
+  "p8:greenhouse-lease": [
+   "greenhouse interior",
+   "plastic greenhouse",
+   "glasshouse plants"
+  ],
+  "p8:smart-farm-equipment": [
+   "agricultural drone spraying",
+   "smart farm sensors",
+   "vertical farm LED"
+  ],
+  "p8:cold-storage-rental": [
+   "cold storage room",
+   "walk-in freezer",
+   "refrigerated storage boxes"
+  ],
+  "p8:aquaculture-facility": [
+   "fish farm ponds",
+   "aquaculture tanks",
+   "fish pond aerators"
+  ],
+  "p8:agri-processing-equipment": [
+   "food processing machine",
+   "rice mill machine",
+   "agricultural processing plant"
+  ],
+  "p8:irrigation-equipment": [
+   "irrigation sprinkler field",
+   "drip irrigation",
+   "center pivot irrigation"
+  ],
+  "p8:drying-equipment": [
+   "grain dryer",
+   "rice drying machine",
+   "grain drying silo"
+  ],
+  "p8:e-book": [
+   "ebook reader reading",
+   "kindle ebook",
+   "reading tablet"
+  ],
+  "p8:design-assets": [
+   "graphic designer working",
+   "design tablet",
+   "designer illustration"
+  ],
+  "p8:music-royalties": [
+   "recording studio mixing",
+   "vinyl records",
+   "music production"
+  ],
+  "p8:book-royalties": [
+   "books on shelf",
+   "bookstore",
+   "printed books"
+  ],
+  "p8:stock-footage": [
+   "video camera filming",
+   "cinema camera",
+   "filming videographer"
+  ],
+  "p8:line-stickers": [
+   "smartphone messaging app",
+   "phone chat",
+   "mobile phone hand"
+  ],
+  "p8:podcast": [
+   "podcast microphone",
+   "podcast recording",
+   "studio microphone"
   ]
  }
 }
