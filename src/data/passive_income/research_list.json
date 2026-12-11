@@ -720,6 +720,66 @@
   "id": "scaffolding-rental"
  },
  {
+  "name": "相機鏡頭出租",
+  "cat": "business",
+  "status": "draft",
+  "id": "lens-rental"
+ },
+ {
+  "name": "無人機出租",
+  "cat": "business",
+  "status": "draft",
+  "id": "drone-rental"
+ },
+ {
+  "name": "音響設備出租",
+  "cat": "business",
+  "status": "draft",
+  "id": "pa-system-rental"
+ },
+ {
+  "name": "燈光設備出租",
+  "cat": "business",
+  "status": "draft",
+  "id": "lighting-rental"
+ },
+ {
+  "name": "電腦出租（含企業 DaaS）",
+  "cat": "business",
+  "status": "draft",
+  "id": "computer-rental"
+ },
+ {
+  "name": "GPU 算力出租",
+  "cat": "business",
+  "status": "draft",
+  "id": "gpu-compute-rental"
+ },
+ {
+  "name": "伺服器出租（主機代管與 VPS）",
+  "cat": "business",
+  "status": "draft",
+  "id": "server-rental"
+ },
+ {
+  "name": "醫療設備租賃",
+  "cat": "business",
+  "status": "draft",
+  "id": "medical-equipment-leasing"
+ },
+ {
+  "name": "長照輔具租賃（特約單位）",
+  "cat": "business",
+  "status": "draft",
+  "id": "rehab-aid-rental"
+ },
+ {
+  "name": "器材託租（交給租賃店代租）",
+  "cat": "business",
+  "status": "draft",
+  "id": "consignment-gear-rental"
+ },
+ {
   "name": "市值型 ETF 配息",
   "cat": "finance",
   "status": "pending",
