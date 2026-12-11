@@ -590,7 +590,7 @@
      "kind": "op",
      "ref": "c:付費電子報",
      "cand": "paid-newsletter",
-     "candEntry": null,
+     "candEntry": "paid-newsletter",
      "candCat": "knowledge"
     }
    ]
@@ -605,7 +605,7 @@
      "kind": "op",
      "ref": "c:SaaS 訂閱",
      "cand": "saas",
-     "candEntry": null,
+     "candEntry": "saas",
      "candCat": "software"
     },
     {
@@ -613,7 +613,7 @@
      "kind": "op",
      "ref": "c:API 收費",
      "cand": "paid-api",
-     "candEntry": null,
+     "candEntry": "paid-api",
      "candCat": "software"
     },
     {
@@ -621,7 +621,7 @@
      "kind": "rent",
      "ref": "c:白牌軟體",
      "cand": "white-label-software",
-     "candEntry": null,
+     "candEntry": "white-label-software",
      "candCat": "software"
     },
     {
@@ -644,7 +644,7 @@
      "kind": "rent",
      "ref": "c:專利授權",
      "cand": "patent-licensing",
-     "candEntry": null,
+     "candEntry": "patent-licensing",
      "candCat": "ip"
     },
     {
@@ -652,7 +652,7 @@
      "kind": "rent",
      "ref": "c:商標授權",
      "cand": "trademark-licensing",
-     "candEntry": null,
+     "candEntry": "trademark-licensing",
      "candCat": "ip"
     },
     {
@@ -660,7 +660,7 @@
      "kind": "rent",
      "ref": "c:書籍版稅",
      "cand": "book-royalties",
-     "candEntry": null,
+     "candEntry": "book-royalties",
      "candCat": "ip"
     },
     {

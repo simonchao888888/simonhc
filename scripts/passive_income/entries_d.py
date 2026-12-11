@@ -15,3 +15,7 @@ import entries_d5b  # noqa 消費品出租
 import entries_d6  # noqa 自助設備
 import entries_d6b  # noqa 能源
 import entries_d7  # noqa 農業
+import entries_d8  # noqa 知識產品
+import entries_d8b  # noqa 軟體
+import entries_d9  # noqa 智慧財產
+import entries_d9b  # noqa 流量與權益

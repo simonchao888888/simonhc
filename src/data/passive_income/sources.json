@@ -3374,5 +3374,621 @@
   "grade": "A",
   "note": "自民國 72 年推動管路灌溉補助，改善旱田灌溉、節省用水",
   "accessed": "2026-12-11"
+ },
+ {
+  "id": "vocus-salon-terms",
+  "title": "方格子：沙龍與數位商品服務條款",
+  "url": "https://vocus.cc/terms/salon",
+  "grade": "A",
+  "note": "數位商品付款後 7 日內可存取；創作者須於最後一筆訂單後 30 日內確保檔案可下載",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "vocus-monetize-2025",
+  "title": "方格子：vocus 多元變現方法",
+  "url": "https://vocus.cc/article/6879f63ffd89780001e4bf03",
+  "grade": "B",
+  "note": "會員訂閱、數位商品、贊助、廣告分潤；2023 年 5 月推出沙龍",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "vocus-ad-share-case",
+  "title": "方格子：普普文創營收分析（創作者自述）",
+  "url": "https://vocus.cc/article/65d01fcefd8978000128445b",
+  "grade": "C",
+  "note": "一個月 7,734 次瀏覽、廣告收入 25 元，約 300 次瀏覽 1 元",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "cna-vocus-2021",
+  "title": "中央社：方格子作者人數成長（2021）",
+  "url": "https://www.cna.com.tw/news/ahel/202106050023.aspx",
+  "grade": "A",
+  "note": "2020 年底作者 2 萬人；付費讀者年增 1.72 倍",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "inside-vocus-2020",
+  "title": "INSIDE：方格子 2020 付費訂閱報告",
+  "url": "https://www.inside.com.tw/article/22256-Vocus-2020-report",
+  "grade": "B",
+  "note": "訂閱制成功門檻高：須持續如期發表，且多需先有知名度",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "bnext-readmoo-selfpub",
+  "title": "數位時代：Kindle 繁中自出版與 Readmoo 自出版",
+  "url": "https://www.bnext.com.tw/article/53410/ebook-direct-publishing",
+  "grade": "B",
+  "note": "Readmoo 合作出版社逾 1,700 家，自助出版成長；平板讀者 80% 訂閱暢讀方案",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "kobo-kwl-zh",
+  "title": "Kobo Writing Life 說明",
+  "url": "https://help.kobo.com/hc/zh-tw/articles/360017771754-%E4%BB%80%E9%BA%BC%E6%98%AF-Kobo-Writing-Life",
+  "grade": "A",
+  "note": "免費自出版平台，可經銷至 200 多個國家地區",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "bnext-tw-ebook-share",
+  "title": "數位時代：台灣電子書市占 1% 跳升 3%",
+  "url": "https://www.bnext.com.tw/categories/ebooks?page=2",
+  "grade": "B",
+  "note": "台灣電子書市占率 2016 年 1%、2017 年 3%",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "sellfy-gumroad-2026",
+  "title": "Sellfy：Gumroad 費用（2026）",
+  "url": "https://sellfy.com/blog/gumroad-pricing/",
+  "grade": "B",
+  "note": "直接銷售 10% + 0.5 美元，另加刷卡處理費；Discover 市集 30%",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "roo-gumroad-payout",
+  "title": "Gumroad 2026 最低提領門檻變更",
+  "url": "https://roo.beehiiv.com/p/gumroad-fees-2026",
+  "grade": "C",
+  "note": "2026 年 3 月標準最低提領由 10 美元提高至 100 美元（依帳戶驗證狀態）",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "notion-marketplace-fee",
+  "title": "Notion：在 Marketplace 販售模板",
+  "url": "https://www.notion.com/help/selling-on-marketplace",
+  "grade": "A",
+  "note": "Notion 收取 10% + 0.40 美元／筆；須申請審核（可能數月）並以 Stripe 收款",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "promptbase-fee",
+  "title": "CartMango：PromptBase 賣家費用（2026）",
+  "url": "https://cartmango.com/sell-ai-prompts/",
+  "grade": "C",
+  "note": "PromptBase 市集成交抽 20%、自帶連結 0%；餘額 30 美元才能提領；中位價約 5.99 美元",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "substack-fee-2026",
+  "title": "Substack 費用說明（2026）",
+  "url": "https://www.lilachbullock.com/substack-fees-and-creator-payout-explained/",
+  "grade": "C",
+  "note": "Substack 抽付費訂閱 10%，另加 Stripe 2.9% + 0.30 美元與 0.7% 帳單費",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "sacra-substack-gmv",
+  "title": "Sacra：Substack 營收規模",
+  "url": "https://sacra.com/chat/h/b2078b3c-73db-4106-a93c-6586eda8ada3/",
+  "grade": "C",
+  "note": "2025 年中約 4.5 億美元 GMV、500 萬付費訂閱",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "envato-earnings-2026",
+  "title": "Envato：作者收益說明",
+  "url": "https://help.author.envato.com/hc/en-us/articles/360000472943",
+  "grade": "A",
+  "note": "收益 = 售價 - 買家費 - 預扣稅 - 作者費；Elements 以訂閱分潤",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "freemius-envato-50",
+  "title": "Freemius：Envato 2026/7 起統一 50% 作者費",
+  "url": "https://freemius.com/blog/envato-alternatives-wordpress-sellers/",
+  "grade": "C",
+  "note": "2026/7/1 起取消獨家層級，所有作者統一 50% 作者費",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "anps-envato-drop",
+  "title": "AnpsThemes：Envato 新費率後收入下降",
+  "url": "https://anpsthemes.com/?p=1261",
+  "grade": "C",
+  "note": "同一筆 59 美元銷售，作者收入由 41.13 降至 23.49 美元（約 -43%）",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "ltn-fsc-illegal-advisor",
+  "title": "自由財經：金管會提醒付費投資群組違法（2023）",
+  "url": "https://ec.ltn.com.tw/article/breakingnews/4210469",
+  "grade": "A",
+  "note": "未經核准經營投顧業務，可處 5 年以下徒刑，併科 100 萬至 5,000 萬元罰金",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "judicial-pressplay-report",
+  "title": "台中地院：平台每日股市報告非法投顧案",
+  "url": "https://judgment.judicial.gov.tw/FILES/TCDM/111%2c%e9%87%91%e8%a8%b4%2c1723%2c20230802%2c1.pdf",
+  "grade": "A",
+  "note": "以月費 888、1,588 元提供個股分析與推介，收取權利金 1,856 萬元，被起訴非法經營投顧",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "judicial-advisor-def",
+  "title": "基隆地院：非法經營證券投資顧問業務判決（2026）",
+  "url": "https://data.judicial.gov.tw/opendl/JDocFile/KLDM/115%2c%e5%9f%ba%e9%87%91%e7%b0%a1%2c33%2c20260309%2c1.pdf",
+  "grade": "A",
+  "note": "收取報酬對有價證券提供分析意見或推介建議，未經許可即屬違法",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "apple-sbp",
+  "title": "Apple：App Store Small Business Program",
+  "url": "https://developer.apple.com/app-store/small-business-program/?page=2",
+  "grade": "A",
+  "note": "前一年收益 100 萬美元以下可適用 15% 抽成；超過門檻當年後續交易恢復標準費率",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "revenuecat-google-15",
+  "title": "RevenueCat：Google Play 15% 服務費級距",
+  "url": "https://www.revenuecat.com/blog/engineering/small-business-program",
+  "grade": "B",
+  "note": "Google 每年前 100 萬美元收益抽 15%，超過部分 30%；自動續訂訂閱從第一天 15%",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "rapidapi-fee",
+  "title": "Rapid（RapidAPI）：Payouts and Finance",
+  "url": "https://docs.rapidapi.com/docs/payouts-and-finance",
+  "grade": "A",
+  "note": "API Hub 所有付款收取 25% 市集費（舊版文件為 20%），PayPal 提領費另計",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "trustpilot-rapidapi-25",
+  "title": "Trustpilot：RapidAPI 供應商評論（2026/3）",
+  "url": "https://nl.trustpilot.com/review/rapidapi.com",
+  "grade": "C",
+  "note": "供應商反映費用由 20% 調升至 25%，事前未獲通知",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "n8n-paid-templates",
+  "title": "n8n 官方文件：建立與販售模板",
+  "url": "https://docs.n8n.io/contribute/create-templates",
+  "grade": "A",
+  "note": "須 3 個模板通過審核成為認證創作者後，才能販售付費模板",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "n8n-community-paid",
+  "title": "n8n 社群：付費模板是否有人買",
+  "url": "https://community.n8n.io/t/do-people-actually-pay-for-n8n-templates-or-only-for-someone-to-set-them-up/326627?tl=en",
+  "grade": "C",
+  "note": "社群回覆：『模板＋設定服務』比單純模板好賣得多",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "n8n-affiliate",
+  "title": "n8n 推薦計畫",
+  "url": "https://n8n.io/affiliates",
+  "grade": "A",
+  "note": "推薦 n8n Cloud 訂閱前 12 個月 30% 佣金",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "webflow-template-95",
+  "title": "Webflow：模板創作者計畫更新",
+  "url": "https://webflow.com/blog/template-creator-enhancements",
+  "grade": "A",
+  "note": "Webflow Marketplace 付費模板創作者分得 95%",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "framer-creator",
+  "title": "Framer：Creator Program",
+  "url": "https://www.framer.com/help/articles/how-the-creator-program-works/",
+  "grade": "A",
+  "note": "付費模板創作者保留 100% 銷售收入，另有推薦訂閱佣金",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "freemius-pricing",
+  "title": "Freemius：Our Pricing",
+  "url": "https://freemius.com/help/documentation/getting-started/our-pricing.md",
+  "grade": "A",
+  "note": "基本抽成 4.7%（依月營收遞減），WordPress 產品另加 2.3%；金流費另計",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "freemius-microsaas-2025",
+  "title": "Freemius：2025 State of Micro-SaaS",
+  "url": "https://freemius.com/blog/state-of-micro-saas-2025/",
+  "grade": "B",
+  "note": "有 AI 功能的 SaaS 58% 達損益兩平、無 AI 功能 59%；年繳方案降低流失 30%",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "cws-payments-deprecated",
+  "title": "Chrome for Developers：Chrome Web Store payments deprecation",
+  "url": "https://developer.chrome.com/webstore/cws-payments-deprecation",
+  "grade": "A",
+  "note": "Chrome Web Store 內建付款已停用，須改用第三方金流",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "cws-monetize-disclose",
+  "title": "Chromium Extensions 論壇：第三方收費須揭露（2026）",
+  "url": "https://groups.google.com/a/chromium.org/g/chromium-extensions/c/LUeUGdbQVHk/m/AjH424g2AAAJ",
+  "grade": "B",
+  "note": "可使用第三方服務收費，但須在商店頁揭露付費牆",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "ltn-pdpa-fine",
+  "title": "自由時報：個資法修正罰鍰最高 1,500 萬元（2023）",
+  "url": "https://news.ltn.com.tw/amp/news/politics/breakingnews/4302756",
+  "grade": "A",
+  "note": "企業未盡安全維護義務 2 萬至 200 萬元；情節重大 15 萬至 1,500 萬元；意圖營利違法利用個資最重 5 年徒刑",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "lia-pdpa-2025",
+  "title": "個人資料保護法（114/11/11 修正公布）",
+  "url": "https://law.lia-roc.org.tw/Law/Content?lsid=FL010627",
+  "grade": "A",
+  "note": "主管機關改為個人資料保護委員會；新增外洩通報義務等條文，施行日期由行政院定之",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "bnext-line-sticker-2024",
+  "title": "數位時代：LINE 貼圖事業部解密",
+  "url": "https://www.bnext.com.tw/article/81761/line-stickers",
+  "grade": "B",
+  "note": "分潤：先扣商店 30%，剩 70% 創作者與 LINE 各半；2024 年台灣 TOP10 創作者平均累計銷售額 15.2 億日圓",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "uptogo-line-sticker",
+  "title": "LINE 貼圖收入真相整理",
+  "url": "https://uptogo.com.tw/財經/貼圖收入/",
+  "grade": "C",
+  "note": "創作者實拿約售價 35%；一位創作者 14 個月售出 4,000 多組、分配收益約 13.8 萬日圓（約 2.8 萬元）",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "uptogo-line-tax",
+  "title": "LINE 貼圖上架與日本所得稅",
+  "url": "https://uptogo.com.tw/商業/賴貼圖賺錢/",
+  "grade": "C",
+  "note": "未提交租稅協定預扣日本所得稅 20.42%，通過可降至 10%；PayPal 收款",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "yam-taicca-character-2026",
+  "title": "文策院：臺灣圖像角色消費與市場研究（2026 講座）",
+  "url": "https://n.yam.com/Article/20260125906930",
+  "grade": "B",
+  "note": "逾九成民眾認識至少一個台灣圖像角色；68% 從 LINE 貼圖認識；近一年購買者中 56% 買貼圖",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "uptogo-book-royalty",
+  "title": "實體書作者版稅整理",
+  "url": "https://uptogo.com.tw/?p=1649805",
+  "grade": "C",
+  "note": "台灣傳統出版新手作者版稅通常為定價 10%；賣 3,000 本、定價 300 元約 9 萬元",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "ctee-book-market-2025",
+  "title": "工商時報：新書出版量下降近 10%（2025）",
+  "url": "https://www.ctee.com.tw/news/20251210701319-431401",
+  "grade": "B",
+  "note": "文策院統計全台新書出版量下降近 10%",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "judicial-selfpub-35",
+  "title": "板橋簡易庭：自費出版契約（定價 35%）",
+  "url": "https://judgment.judicial.gov.tw/FILES/PCEV/114%2c%e6%9d%bf%e5%b0%8f%2c217%2c20250612%2c1.pdf",
+  "grade": "A",
+  "note": "自費出版作者負擔印製，實際銷售所得以定價 35% 計；初版 3,000 本退書 816 本",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "tipo-must-concert",
+  "title": "智慧局：MÜST 演唱會使用報酬率決定",
+  "url": "https://www.tipo.gov.tw/wSite/public/Attachment/006/f1746582440663.pdf",
+  "grade": "A",
+  "note": "營利演唱會以收入扣稅後 2.2% 按 MÜST 曲目比例計費",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "tipo-karaoke-rate",
+  "title": "智慧局：電腦伴唱機共同使用報酬率",
+  "url": "https://www.tipo.gov.tw/wSite/public/Attachment/006/f1746511748382.pdf",
+  "grade": "A",
+  "note": "營利伴唱機三團體費率合計 9,400 元（MÜST 5,000、ACMA 2,000、TMCA 2,400）",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "tipo-must-catalog",
+  "title": "智慧局：集管團體費率審議紀錄",
+  "url": "https://www.tipo.gov.tw/wSite/public/Attachment/0/f1748402539150.pdf",
+  "grade": "A",
+  "note": "MÜST 公告管理約 1,700 萬首；集管費率依利用率與管理數量審議",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "udn-ntust-ip-2026",
+  "title": "聯合新聞網：台科大智財收益創新高（2026/03）",
+  "url": "https://udn.com/news/story/6928/9382566",
+  "grade": "B",
+  "note": "113 年度智財權收益 1.3 億元；專利包裹授權或讓與逾 6,000 萬元",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "ntu-tt-rule",
+  "title": "臺大研究發展成果及技術移轉管理辦法",
+  "url": "https://sec.ntu.edu.tw/001/Upload/18/relfile/9762/24963/e28d4fa2-a62d-47b9-b69f-699011f7f242.pdf",
+  "grade": "A",
+  "note": "技轉收入含簽約金、授權金、衍生利益金或股權",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "cmu-nstc-tt-bonus",
+  "title": "國科會技術移轉獎勵金作業要點（學校）",
+  "url": "https://regulation.cmu.edu.tw/doc/202512021155521.pdf",
+  "grade": "A",
+  "note": "授權金與衍生利益金總額逾 100 萬元可申請國科會技轉獎勵金",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "moj-patent-fee",
+  "title": "專利規費收費辦法",
+  "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?PCODE=J0070012",
+  "grade": "A",
+  "note": "發明專利年費第 10 年以上每年 1.6 萬元；設計專利第 1~3 年 800 元、4~6 年 2,000 元、7 年以上 3,000 元",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "tipo-fee-list",
+  "title": "智慧局：專利規費清單",
+  "url": "https://www.tipo.gov.tw/wSite/public/Attachment/0/f1744351548171.pdf",
+  "grade": "A",
+  "note": "發明申請 3,500 元、實體審查 7,000 元；發明年費 1~3 年 2,500、4~6 年 5,000、7~9 年 8,000；自然人與中小企業可減免",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "moj-tm-fee",
+  "title": "商標規費收費標準（114/06/18 修正）",
+  "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?PCODE=J0070005",
+  "grade": "A",
+  "note": "第 1~34 類商品 20 個以下每類 3,000 元，超過每個加 200 元",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "pond5-sell",
+  "title": "Pond5：Sell Your Media",
+  "url": "https://www.pond5.com/sell-your-media",
+  "grade": "A",
+  "note": "影片獨家 40%、非獨家 30% 版稅",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "cyberstock-pond5-2026",
+  "title": "Pond5 與 Shutterstock 影片收益比較（2026）",
+  "url": "https://cyberstock.lol/blog/pond5-vs-shutterstock-earnings-2026",
+  "grade": "C",
+  "note": "Pond5 2025 年 1 月調降版稅；Shutterstock 影片版稅 15%~40% 依累計下載級距",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "ithome-justfont-cost",
+  "title": "iThome：justfont 字型開發成本",
+  "url": "https://www.ithome.com.tw/news/98683",
+  "grade": "B",
+  "note": "5 人團隊每月人事 30 萬元以上；13,000 字字型需兩年以上",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "justfont-license-models",
+  "title": "justfont 部落格：字型授權模式比較",
+  "url": "https://blog.justfont.com/?p=8259",
+  "grade": "B",
+  "note": "年租例：華康珍藏基本版 1,800 元、網路影音 24,000 元；文鼎 iFontCloud 標準 4,900、進階 9,800 元",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "wj-justfont-crowd",
+  "title": "世界日報：金萱字型募資逾 2,500 萬元",
+  "url": "https://www.worldjournal.com/wj/amp/story/121221/9457261",
+  "grade": "B",
+  "note": "金萱募資逾 2,500 萬元；台灣約 15 年幾乎沒有新設計字型",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "inside-justfont-b2c",
+  "title": "INSIDE：justfont 九成營收來自 B2C",
+  "url": "https://www.inside.com.tw/feature/side-chat/40387-side-chat-e388",
+  "grade": "B",
+  "note": "國際字型公司多以 B2B 授權為主；justfont 約九成營收來自一般消費者；AI 衝擊",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "firstory-2025-report",
+  "title": "Firstory：2025 年度 Podcast 趨勢報告",
+  "url": "https://firstory.substack.com/p/echo-572025-podcast-podcast",
+  "grade": "B",
+  "note": "2024 年動態廣告交易金額年增 70%；廣告分潤創作者總收入突破 380 萬元；付費訂閱創作者累計收入逾 2,800 萬元",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "newslens-firstory-mid2025",
+  "title": "關鍵評論網：Firstory 2025 年中報告",
+  "url": "https://www.thenewslens.com/article/256471",
+  "grade": "B",
+  "note": "影音 Podcast 約占 30%；七成用戶習慣在 YouTube 看 Podcast",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "bnext-podcast-61pct",
+  "title": "數位時代：61% 節目 10 集內停更",
+  "url": "https://www.bnext.com.tw/article/70075/podcast-dai-soundon",
+  "grade": "B",
+  "note": "SoundOn 統計 61% 節目 10 集內停更（標題資訊）",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "bnext-podcast-2024",
+  "title": "數位時代：台通與 SoundOn 解密 Podcast 突破口",
+  "url": "https://www.bnext.com.tw/article/79912/podcast-economy-marketing",
+  "grade": "B",
+  "note": "眾多創作者面臨賺不到錢的窘境；平台演算法不利搜尋",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "google-adsense-rev",
+  "title": "Google：AdSense 收益分潤說明",
+  "url": "https://support.google.com/adsense/answer/180195",
+  "grade": "A",
+  "note": "透過 Google Ads 購買的展示廣告，發布商約保留 68% 收益；以 eCPM 支付",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "google-adsense-2023",
+  "title": "Google Blog：AdSense 分潤結構更新",
+  "url": "https://blog.google/products/adsense/evolving-how-publishers-monetize-with-adsense/",
+  "grade": "A",
+  "note": "改為買方與賣方分開計費，發布商取得買方平台扣費後的 80%；改為按曝光付費",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "technews-shopee-yt",
+  "title": "科技新報：YouTube Shopping 聯盟計畫與蝦皮（2026/01）",
+  "url": "https://technews.tw/2026/01/29/youtube-shopping-affiliate-program-is-available-to-eligible-creators-in-taiwan/",
+  "grade": "B",
+  "note": "蝦皮分潤計畫 2023 年推出；10 萬賣家開通分潤；YouTube 合作創作者分潤最高 13.5% 另可疊加賣家分潤",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "shopee-affiliate-blog",
+  "title": "蝦皮：分潤計畫說明",
+  "url": "https://shopee.tw/blog/affiliate-shopee/",
+  "grade": "A",
+  "note": "社群平台有 300 位好友並通過審核可加入；買家取貨完成才計分潤",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "inside-shopee-ig",
+  "title": "INSIDE：蝦皮與 Meta 推 Instagram 聯盟計畫（2026）",
+  "url": "https://www.inside.com.tw/article/41717-shopee-meta-instagram-affiliate",
+  "grade": "B",
+  "note": "截至 2026 年 3 月全球逾 500 萬創作者將 Facebook 帳號連結蝦皮聯盟",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "leeandli-franchise",
+  "title": "理律：公平會加盟業主資訊揭露規範",
+  "url": "https://www.leeandli.com/TW/Newsletters/1970.htm",
+  "grade": "B",
+  "note": "須揭露加盟權利金與費用項目、計算方式、返還條件、智財權、區域經營方案、終止條件等；至少 5 天契約審閱期",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "cna-franchise-fine-2025",
+  "title": "中央社：公平會罰手搖飲加盟資訊不透明 20 萬元（2025/11）",
+  "url": "https://www.cna.com.tw/news/afe/202511260339.aspx",
+  "grade": "A",
+  "note": "未揭露開業前費用、營運期間費用、強制採購、終止條件等，違反公平交易法第 25 條",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "cna-franchise-fine-2017",
+  "title": "中央社：公平會罰美廉社加盟資訊揭露不足 70 萬元",
+  "url": "https://www.cna.com.tw/news/afe/201711220191.aspx",
+  "grade": "A",
+  "note": "未揭露統配機制與最低配送量等，處 70 萬元",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "twba-franchise-def",
+  "title": "全國律師：加盟重要資訊揭露處分分析",
+  "url": "https://twba.org.tw/upload/article/20221215/102a8bcf73644ead863024e2f20ca1a7/102a8bcf73644ead863024e2f20ca1a7.pdf",
+  "grade": "B",
+  "note": "加盟關係：加盟業主授權商標或經營技術並協助經營，加盟店支付對價的繼續性關係",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "ctyeh-gisa-limit",
+  "title": "創櫃板與股權群募規則整理",
+  "url": "https://ctyeh.com/finance/15066",
+  "grade": "C",
+  "note": "一般投資人一年內透過創櫃板認購累計上限 15 萬元；股權群募平台須設資訊揭露專區",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "ltn-pe-99-2026",
+  "title": "自由財經：金管會鬆綁私募基金 99 人上限（2026/11）",
+  "url": "https://ec.ltn.com.tw/article/breakingnews/5636173",
+  "grade": "A",
+  "note": "放寬未具證境外基金及私募股權基金 99 人限制；開放銀行銷售券商管理的私募股權基金（限高資產客戶等條件）",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "wantrich-pe-99",
+  "title": "旺得富：投信業倡議放寬私募 99 人（2026/01）",
+  "url": "https://wantrich.chinatimes.com/news/20260120900667-420501",
+  "grade": "B",
+  "note": "私募股權基金與私募證券投資信託基金限符合資格投資人，原有 99 人上限",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "afternic-fees",
+  "title": "Afternic：Pricing and Fees",
+  "url": "https://www.afternic.com/legal/agreements/pricing-and-fees",
+  "grade": "A",
+  "note": "標準佣金 25%（使用核准 DNS 15%）；租購（Lease to Own）依期數折扣",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "spaceship-domain-lease",
+  "title": "Spaceship：網域租購說明",
+  "url": "https://www.spaceship.com/hi/blog/domain-name-leasing/",
+  "grade": "C",
+  "note": "Sedo 市集 15%、經 MLS 網路 20%；Afternic 15%／25%",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "mof-ppp-royalty",
+  "title": "財政部：促參案件權利金設定及調整參考原則",
+  "url": "https://dga.nttu.edu.tw/var/file/8/1008/attach/7/pta_79741_9837014_61138.pdf",
+  "grade": "A",
+  "note": "促參核心在提升公共服務，非以收取權利金為目的；依現金流、報酬率、費率、租金負擔評估",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "taipei-ot-parking",
+  "title": "臺北市：停車場 OT 案特性整理",
+  "url": "https://www-ws.gov.taipei/001/Upload/public/Attachment/73239595444.pdf",
+  "grade": "A",
+  "note": "多採級距式權利金；區位是停車場營運績效最重要因素；營運資產所有權屬主辦機關",
+  "accessed": "2026-12-11"
  }
 ]

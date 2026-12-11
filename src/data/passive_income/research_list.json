@@ -1008,6 +1008,222 @@
   "id": "agribusiness-equity"
  },
  {
+  "name": "電子書自出版",
+  "cat": "digital",
+  "status": "draft",
+  "id": "e-book"
+ },
+ {
+  "name": "付費電子報",
+  "cat": "digital",
+  "status": "draft",
+  "id": "paid-newsletter"
+ },
+ {
+  "name": "會員制知識庫",
+  "cat": "digital",
+  "status": "draft",
+  "id": "membership-knowledge-base"
+ },
+ {
+  "name": "Notion 模板",
+  "cat": "digital",
+  "status": "draft",
+  "id": "notion-templates"
+ },
+ {
+  "name": "AI 提示詞包",
+  "cat": "digital",
+  "status": "draft",
+  "id": "ai-prompt-packs"
+ },
+ {
+  "name": "設計素材",
+  "cat": "digital",
+  "status": "draft",
+  "id": "design-assets"
+ },
+ {
+  "name": "簡報模板",
+  "cat": "digital",
+  "status": "draft",
+  "id": "slide-templates"
+ },
+ {
+  "name": "付費研究報告",
+  "cat": "digital",
+  "status": "draft",
+  "id": "research-reports"
+ },
+ {
+  "name": "SaaS 訂閱軟體",
+  "cat": "digital",
+  "status": "draft",
+  "id": "saas"
+ },
+ {
+  "name": "手機 App",
+  "cat": "digital",
+  "status": "draft",
+  "id": "mobile-app"
+ },
+ {
+  "name": "瀏覽器擴充功能",
+  "cat": "digital",
+  "status": "draft",
+  "id": "browser-extension"
+ },
+ {
+  "name": "WordPress 外掛",
+  "cat": "digital",
+  "status": "draft",
+  "id": "wordpress-plugin"
+ },
+ {
+  "name": "網站模板",
+  "cat": "digital",
+  "status": "draft",
+  "id": "website-templates"
+ },
+ {
+  "name": "白牌軟體授權",
+  "cat": "digital",
+  "status": "draft",
+  "id": "white-label-software"
+ },
+ {
+  "name": "付費 API",
+  "cat": "digital",
+  "status": "draft",
+  "id": "paid-api"
+ },
+ {
+  "name": "資料庫授權",
+  "cat": "digital",
+  "status": "draft",
+  "id": "data-licensing"
+ },
+ {
+  "name": "AI Agent 服務",
+  "cat": "digital",
+  "status": "draft",
+  "id": "ai-agent"
+ },
+ {
+  "name": "自動化工作流程授權",
+  "cat": "digital",
+  "status": "draft",
+  "id": "workflow-licensing"
+ },
+ {
+  "name": "LINE 貼圖",
+  "cat": "digital",
+  "status": "draft",
+  "id": "line-stickers"
+ },
+ {
+  "name": "書籍版稅",
+  "cat": "digital",
+  "status": "draft",
+  "id": "book-royalties"
+ },
+ {
+  "name": "音樂版稅",
+  "cat": "digital",
+  "status": "draft",
+  "id": "music-royalties"
+ },
+ {
+  "name": "專利授權",
+  "cat": "digital",
+  "status": "draft",
+  "id": "patent-licensing"
+ },
+ {
+  "name": "技術移轉",
+  "cat": "digital",
+  "status": "draft",
+  "id": "technology-transfer"
+ },
+ {
+  "name": "商標授權",
+  "cat": "digital",
+  "status": "draft",
+  "id": "trademark-licensing"
+ },
+ {
+  "name": "角色 IP 授權",
+  "cat": "digital",
+  "status": "draft",
+  "id": "character-ip-licensing"
+ },
+ {
+  "name": "字型授權",
+  "cat": "digital",
+  "status": "draft",
+  "id": "font-licensing"
+ },
+ {
+  "name": "工業設計授權",
+  "cat": "digital",
+  "status": "draft",
+  "id": "industrial-design-licensing"
+ },
+ {
+  "name": "影片素材授權",
+  "cat": "digital",
+  "status": "draft",
+  "id": "stock-footage"
+ },
+ {
+  "name": "網站廣告收入",
+  "cat": "digital",
+  "status": "draft",
+  "id": "website-ads"
+ },
+ {
+  "name": "電商聯盟分潤",
+  "cat": "digital",
+  "status": "draft",
+  "id": "e-commerce-revenue-share"
+ },
+ {
+  "name": "Podcast",
+  "cat": "digital",
+  "status": "draft",
+  "id": "podcast"
+ },
+ {
+  "name": "網域出租與租購",
+  "cat": "digital",
+  "status": "draft",
+  "id": "domain-leasing"
+ },
+ {
+  "name": "加盟權利金",
+  "cat": "digital",
+  "status": "draft",
+  "id": "franchise-royalties"
+ },
+ {
+  "name": "經營權委託與授權",
+  "cat": "digital",
+  "status": "draft",
+  "id": "operating-rights-licensing"
+ },
+ {
+  "name": "未上市企業股權（被動持股）",
+  "cat": "digital",
+  "status": "draft",
+  "id": "private-company-equity"
+ },
+ {
+  "name": "私募股權基金",
+  "cat": "digital",
+  "status": "draft",
+  "id": "private-equity"
+ },
+ {
   "name": "市值型 ETF 配息",
   "cat": "finance",
   "status": "pending",
