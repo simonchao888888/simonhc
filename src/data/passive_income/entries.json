@@ -16441,6 +16441,12 @@
     "v": "全台約 400 間",
     "src": "cw-claw-2023",
     "date": "2026-12-11"
+   },
+   {
+    "k": "自助洗衣回本",
+    "v": "投入 300~700 萬元、5~8 年回本",
+    "src": "tvbs-laundry-roi",
+    "date": "2026-12-11"
    }
   ],
   "scenario": null,
@@ -16453,7 +16459,8 @@
    "substack-claw-machine",
    "pts-unmanned-store",
    "cw-claw-2023",
-   "bnext-laundry-count"
+   "bnext-laundry-count",
+   "tvbs-laundry-roi"
   ],
   "credibility": "B",
   "principalRisk": 3,
@@ -17061,7 +17068,8 @@
    "taipei-fit-113-solar",
    "uanalyze-fit-115-solar",
    "ltn-fit-116-draft",
-   "twreporter-pv-land"
+   "twreporter-pv-land",
+   "lawinsider-npa-pv-lease"
   ],
   "credibility": "A",
   "principalRisk": 3,

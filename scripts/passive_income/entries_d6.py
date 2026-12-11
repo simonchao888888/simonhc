@@ -56,9 +56,10 @@ R(id="unmanned-store", seed="無人商店", name="無人商店（含夾娃娃機
   steps=["先算店租與最低出租率", "選擇非熱潮型剛需業態", "裝設監控與遠端管理"],
   facts=[F("場主分租", "機台月租約 3,000~10,000 元；店租 5~7 萬元", "substack-claw-machine"),
          F("無人店成本", "Amazon 2026 初關店；故障等費用每月 5,000~15,000 美元", "pts-unmanned-store"),
-         F("大型夾娃娃機店", "全台約 400 間", "cw-claw-2023")],
+         F("大型夾娃娃機店", "全台約 400 間", "cw-claw-2023"),
+         F("自助洗衣回本", "投入 300~700 萬元、5~8 年回本", "tvbs-laundry-roi")],
   scenario=None, stress=dict(drop=0.5, label="熱潮退去"), drawdown="機台二手價低。",
-  sources=["substack-claw-machine", "pts-unmanned-store", "cw-claw-2023", "bnext-laundry-count"], credibility="B", **C,
+  sources=["substack-claw-machine", "pts-unmanned-store", "cw-claw-2023", "bnext-laundry-count", "tvbs-laundry-roi"], credibility="B", **C,
   faq=[["當夾娃娃機場主穩嗎？", "收入取決於台主出租率，熱潮退去時店租仍要付，屬高波動。"]])
 
 R(id="self-service-pet-wash", seed="自助寵物洗澡", name="自助寵物洗澡", en="Self-Service Pet Wash", cat20="self-service",

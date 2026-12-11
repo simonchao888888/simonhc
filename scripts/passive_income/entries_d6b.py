@@ -20,7 +20,7 @@ R(id="ground-mounted-solar", seed="地面光電", name="地面型太陽光電", 
          F("115 年度太陽光電費率", "全年維持 114 年第二期水準", "uanalyze-fit-115-solar", "2025-11-28"),
          F("專區推動困難", "不利耕作區 8 年併網面積僅 18%", "twreporter-pv-land")],
   scenario=None, stress=dict(drop=0.2, label="發電量低於預期與設備故障"), drawdown="設備殘值低，以 20 年現金流回收。",
-  sources=["taipei-fit-113-solar", "uanalyze-fit-115-solar", "ltn-fit-116-draft", "twreporter-pv-land"], credibility="A", **C,
+  sources=["taipei-fit-113-solar", "uanalyze-fit-115-solar", "ltn-fit-116-draft", "twreporter-pv-land", "lawinsider-npa-pv-lease"], credibility="A", **C,
   faq=[["個人可以投資地面型光電嗎？", "大型案場多由開發商主導；個人較常見的是出租土地、屋頂或認購公民電廠。"]])
 
 R(id="aquavoltaics", seed="合規漁電共生", name="合規漁電共生（魚塭地主）", en="Aquavoltaics", cat20="energy",
