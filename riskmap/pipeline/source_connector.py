@@ -29,12 +29,13 @@ def parse_notice_list(html):
     return [dict(id=int(m[1]), title=m[2].replace('\u200b', '').strip(), published=f'{int(m[3]) + 1911}-{m[4]}-{m[5]}') for m in ROW.finditer(html)]
 DEATH = re.compile(r'死亡|身亡|罹難|不治|殉職'); NO_DEATH = re.compile(r'無死亡|無人死亡|無傷亡')
 BUILDING = re.compile(r'^【[^】]*(住宅|店面|診所|宮廟|工廠|餐飲|公寓|大樓|一氧化碳|CO中毒|氣爆|旅館|宿舍)')
-EXCLUDE = re.compile(r'自殺|自焚|燒炭')
+# 業主 2026-12-11 起自殺相關事件納入（類型標「自殺相關」）；標題裡的方式用語在 row 內改寫成「自殺」
+SUICIDE = re.compile(r'自殺|自焚|燒炭')
 HEAD = re.compile(r'^(?:(\d+)[月日])?(\d+)日(?:\d\d:\d\d)?(.{2}[縣市])(.{1,3}?[區鄉鎮市])(.*?)(?:「|某|住宅|火災|店面|宮廟|工廠|餐飲|診所|氣爆|一氧化碳|CO)')
 def notice_to_row(n):
     """回傳 (row, needs_review) 或 None。row 格式同 nfa_official_rows：[年,縣市,區,路,月日,類型,死亡,'',公告編號]"""
     t = n['title']
-    if not DEATH.search(t) or NO_DEATH.search(t) or not BUILDING.search(t) or EXCLUDE.search(t): return None
+    if not DEATH.search(t) or NO_DEATH.search(t) or not BUILDING.search(t): return None
     cat = re.match(r'^【([^】]+)】', t)[1]
     body = (re.match(r'^【[^】]+】【([^】]+)】', t) or [None, ''])[1]
     m = HEAD.match(body)
@@ -49,6 +50,7 @@ def notice_to_row(n):
     clean = re.sub(r'[(（]\d+歲[)）]', '', body); dead = 0
     for mm in re.finditer(r'(?<!\d)(\d+)(?![\d歲])\s*(?:人|男|女|名)?[^，、；(（\d]{0,12}?(?:死亡|身亡|殉職)', clean): dead += int(mm[1])
     review = (not m) or dead == 0 or bool(re.search(r'區|生機', road))
+    if SUICIDE.search(t): cat = '自殺'
     row = [y, (m[3] if m else '').replace('臺', '台'), m[4] if m else '', road, f'{mo:02d}{day:02d}', cat, dead or None, '', n['id']]
     return row, review
 # ---------- 消防署火災開放資料 ----------
@@ -57,11 +59,12 @@ def opendata_resources():
     d = json.loads(http_get(DATASET_API))
     return [(r.get('resourceDescription'), r.get('resourceDownloadUrl')) for r in d['result']['distribution']]
 def parse_fire_csv(text):
-    """回傳 [年,縣市,區,路,月日,起火原因,死亡,案件編號]，只留死亡 ≥1、非自殺。"""
+    """回傳 [年,縣市,區,路,月日,起火原因,死亡,案件編號]，只留死亡 ≥1；起火原因為自殺／自焚者統一寫「自殺」。"""
     sep = '\t' if '\t' in text.split('\n', 1)[0] else ','
     rows = []
     for c in csv.reader(io.StringIO(text), delimiter=sep):
-        if len(c) < 9 or not c[7].strip().isdigit() or int(c[7]) < 1 or re.search(r'自殺|自焚', c[6]): continue
+        if len(c) < 9 or not c[7].strip().isdigit() or int(c[7]) < 1: continue
+        if re.search(r'自殺|自焚', c[6]): c[6] = '自殺'
         m = re.match(r'^[A-Za-z]+(\d\d)', c[3].strip()); y = 2000 + int(m[1]) if m else None
         t = c[4].strip(); mm = re.match(r'^\d+-(\d\d)-(\d\d)', t) or re.match(r'^(\d\d):(\d\d)', t)
         rows.append([y, c[0].strip().replace('臺', '台'), c[1].strip(), c[2].strip(), (mm[1] + mm[2]) if mm else '', c[6].strip(), int(c[7]), c[3].strip()])

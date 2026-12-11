@@ -4,7 +4,7 @@
   const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
   const ORDER = ['台北市', '新北市', '桃園市', '台中市', '台南市', '高雄市', '基隆市', '新竹市', '新竹縣', '苗栗縣', '彰化縣', '南投縣', '雲林縣', '嘉義市', '嘉義縣', '屏東縣', '宜蘭縣', '花蓮縣', '台東縣', '澎湖縣', '金門縣', '連江縣'];
   const PREC = { address: '門牌或地號', road: '路段', landmark: '地標', district: '鄉鎮市區', city: '縣市' };
-  const TYPE = { fire: '致死火災', co: '一氧化碳中毒', gas: '瓦斯氣爆', homicide: '刑事命案', other: '其他非自然死亡', disclosed: '交易揭露的非自然死亡' };
+  const TYPE = { fire: '致死火災', co: '一氧化碳中毒', gas: '瓦斯氣爆', homicide: '刑事命案', suicide: '自殺相關', other: '其他非自然死亡', disclosed: '交易揭露的非自然死亡' };
   const VIEW = { residential: '已確認住宅相關', unknown_use: '建物用途不明', non_residential: '非住宅／公共空間／戶外' };
   const DIMS = [['fact', '事件事實'], ['independence', '來源獨立性'], ['date', '日期精度'], ['location', '地理定位'], ['residential', '住宅關聯性'], ['cause', '原因調查'], ['judicial', '司法認定']];
   const VALS = [['c', 'confirmed', '已確認'], ['p', 'partial', '部分確認'], ['u', 'unknown', '未知'], ['n', 'na', '不適用']];

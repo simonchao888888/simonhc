@@ -30,7 +30,22 @@ class Normalize(unittest.TestCase):
         self.assertEqual(LN.road('清白巷'), '清白巷'); self.assertEqual(LN.road('－'), '')
     def test_fire_csv(self):
         txt = '縣市,鄉_鎮_市_區,街_路段,火災案件編號,報案時間,到達時間,起火原因,死亡人數,受傷人數\n臺中市,西區,華美西街1段,E24A01A1,113-01-01 00:01,113-01-01 00:05,電氣因素,1,0\n高雄市,彌陀區,仁愛街,B24A06G1,113-01-06 06:44,x,自殺,1,0\n臺北市,萬華區,桂林路,A22A01A1,111-01-01 00:11,x,菸蒂,0,0\n'
-        self.assertEqual(SC.parse_fire_csv(txt), [[2024, '台中市', '西區', '華美西街1段', '0101', '電氣因素', 1, 'E24A01A1']])
+        self.assertEqual(SC.parse_fire_csv(txt), [[2024, '台中市', '西區', '華美西街1段', '0101', '電氣因素', 1, 'E24A01A1'], [2024, '高雄市', '彌陀區', '仁愛街', '0106', '自殺', 1, 'B24A06G1']])
+        # 自殺／自焚原因統一寫「自殺」，不留方式
+        self.assertEqual(SC.parse_fire_csv(txt.replace(',自殺,', ',自殺-其他-燒炭,'))[1][5], '自殺')
+
+    def test_suicide_type_and_no_method_in_public(self):
+        import json, re
+        from pipeline import event_classifier as EC
+        self.assertEqual(EC.official_type('自殺'), 'suicide')
+        self.assertEqual(EC.news_type({'type': '自殺', 'kind': '住宅'}), 'suicide')
+        d = json.load(open(ROOT / '../public/risk-map/data/index.json'))
+        C = {c: i for i, c in enumerate(d['columns'])}
+        rows = [r for r in d['rows'] if r[C['type']] == 'suicide']
+        self.assertGreater(len(rows), 300)
+        for r in rows:
+            for k in ('label', 'summary', 'caveat', 'cause'):
+                self.assertIsNone(re.search(r'(?<!意外)(?<!不慎)(燒炭|上吊|自縊|跳樓|仰藥|喝農藥|割腕|自焚)', str(r[C[k]] or '')), r)
 class Governance(unittest.TestCase):
     def test_privacy(self):
         e = dict(event_id='x', public_location_label='某市某路12號3樓', public_summary='', caveat='', verification_level='A', location_precision='road', publication_status='published')
