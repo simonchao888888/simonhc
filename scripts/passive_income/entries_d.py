@@ -9,3 +9,4 @@ import entries_d3  # noqa 住宅
 import entries_d3b  # noqa 商用
 import entries_d3c  # noqa 土地與空間
 import entries_d4  # noqa 交通工具
+import entries_d4b  # noqa 工業設備

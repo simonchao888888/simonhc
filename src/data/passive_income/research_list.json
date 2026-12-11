@@ -666,6 +666,60 @@
   "id": "aircraft-leasing"
  },
  {
+  "name": "堆高機出租",
+  "cat": "business",
+  "status": "draft",
+  "id": "forklift-rental"
+ },
+ {
+  "name": "吊車出租",
+  "cat": "business",
+  "status": "draft",
+  "id": "crane-rental"
+ },
+ {
+  "name": "高空作業車出租",
+  "cat": "business",
+  "status": "draft",
+  "id": "aerial-work-platform"
+ },
+ {
+  "name": "發電機出租",
+  "cat": "business",
+  "status": "draft",
+  "id": "generator-rental"
+ },
+ {
+  "name": "空壓機出租",
+  "cat": "business",
+  "status": "draft",
+  "id": "air-compressor-rental"
+ },
+ {
+  "name": "CNC 工具機租賃（融資租賃）",
+  "cat": "business",
+  "status": "draft",
+  "id": "cnc-machine-leasing"
+ },
+ {
+  "name": "半導體設備租賃",
+  "cat": "business",
+  "status": "draft",
+  "id": "semiconductor-tool-leasing"
+ },
+ {
+  "name": "測量儀器出租",
+  "cat": "business",
+  "status": "draft",
+  "id": "survey-instrument-rental"
+ },
+ {
+  "name": "鷹架與施工架出租",
+  "cat": "business",
+  "status": "draft",
+  "id": "scaffolding-rental"
+ },
+ {
   "name": "市值型 ETF 配息",
   "cat": "finance",
   "status": "pending",
