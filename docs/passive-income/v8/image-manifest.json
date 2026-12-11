@@ -1,0 +1,1626 @@
+{
+ "twd-time-deposit": {
+  "income_name": "台幣定存",
+  "expected_visual_subject": "台幣定存的實際資產或營運場景",
+  "image_key": "r-twd-deposit",
+  "image": "/pi-img/r-twd-deposit-640.webp",
+  "kind": "research",
+  "audit_status": "PASS"
+ },
+ "foreign-currency-deposit": {
+  "income_name": "外幣定存",
+  "expected_visual_subject": "外幣定存的實際資產或營運場景",
+  "image_key": "r-usd-deposit",
+  "image": "/pi-img/r-usd-deposit-640.webp",
+  "kind": "research",
+  "audit_status": "PASS"
+ },
+ "high-yield-savings": {
+  "income_name": "高利活儲（數位帳戶）",
+  "expected_visual_subject": "高利活儲（數位帳戶）的實際資產或營運場景",
+  "image_key": "r-digital-savings",
+  "image": "/pi-img/r-digital-savings-640.webp",
+  "kind": "research",
+  "audit_status": "PASS"
+ },
+ "money-market-fund": {
+  "income_name": "貨幣市場基金",
+  "expected_visual_subject": "貨幣市場基金的收入流程（金融或權利類抽象概念，以自製流程圖呈現）",
+  "image_key": "f-money-market-fund",
+  "image": "/pi-img/f-money-market-fund.svg",
+  "kind": "flow",
+  "audit_status": "PASS"
+ },
+ "commercial-paper": {
+  "income_name": "短期票券",
+  "expected_visual_subject": "短期票券的收入流程（金融或權利類抽象概念，以自製流程圖呈現）",
+  "image_key": "f-commercial-paper",
+  "image": "/pi-img/f-commercial-paper.svg",
+  "kind": "flow",
+  "audit_status": "PASS"
+ },
+ "negotiable-cd": {
+  "income_name": "可轉讓定存單",
+  "expected_visual_subject": "可轉讓定存單的收入流程（金融或權利類抽象概念，以自製流程圖呈現）",
+  "image_key": "f-negotiable-cd",
+  "image": "/pi-img/f-negotiable-cd.svg",
+  "kind": "flow",
+  "audit_status": "PASS"
+ },
+ "repurchase-agreement": {
+  "income_name": "附買回交易（RP）",
+  "expected_visual_subject": "附買回交易（RP）的收入流程（金融或權利類抽象概念，以自製流程圖呈現）",
+  "image_key": "f-repurchase-agreement",
+  "image": "/pi-img/f-repurchase-agreement.svg",
+  "kind": "flow",
+  "audit_status": "PASS"
+ },
+ "post-office-time-savings": {
+  "income_name": "郵局定期儲金",
+  "expected_visual_subject": "郵局定期儲金的收入流程（金融或權利類抽象概念，以自製流程圖呈現）",
+  "image_key": "f-post-office-time-savings",
+  "image": "/pi-img/f-post-office-time-savings.svg",
+  "kind": "flow",
+  "audit_status": "PASS"
+ },
+ "taiwan-stock-dividends": {
+  "income_name": "台股個股配息",
+  "expected_visual_subject": "台股個股配息的收入流程（金融或權利類抽象概念，以自製流程圖呈現）",
+  "image_key": "f-taiwan-stock-dividends",
+  "image": "/pi-img/f-taiwan-stock-dividends.svg",
+  "kind": "flow",
+  "audit_status": "PASS"
+ },
+ "us-stock-dividends": {
+  "income_name": "美股個股配息",
+  "expected_visual_subject": "美股個股配息的收入流程（金融或權利類抽象概念，以自製流程圖呈現）",
+  "image_key": "f-us-stock-dividends",
+  "image": "/pi-img/f-us-stock-dividends.svg",
+  "kind": "flow",
+  "audit_status": "PASS"
+ },
+ "high-dividend-etf": {
+  "income_name": "高股息ETF",
+  "expected_visual_subject": "高股息ETF的實際資產或營運場景",
+  "image_key": "r-high-dividend-etf",
+  "image": "/pi-img/r-high-dividend-etf-640.webp",
+  "kind": "research",
+  "audit_status": "PASS"
+ },
+ "market-cap-etf": {
+  "income_name": "市值型ETF",
+  "expected_visual_subject": "市值型ETF的收入流程（金融或權利類抽象概念，以自製流程圖呈現）",
+  "image_key": "f-market-cap-etf",
+  "image": "/pi-img/f-market-cap-etf.svg",
+  "kind": "flow",
+  "audit_status": "PASS"
+ },
+ "overseas-etf": {
+  "income_name": "海外ETF",
+  "expected_visual_subject": "海外ETF的收入流程（金融或權利類抽象概念，以自製流程圖呈現）",
+  "image_key": "f-overseas-etf",
+  "image": "/pi-img/f-overseas-etf.svg",
+  "kind": "flow",
+  "audit_status": "PASS"
+ },
+ "preferred-stock": {
+  "income_name": "特別股",
+  "expected_visual_subject": "特別股的收入流程（金融或權利類抽象概念，以自製流程圖呈現）",
+  "image_key": "f-preferred-stock",
+  "image": "/pi-img/f-preferred-stock.svg",
+  "kind": "flow",
+  "audit_status": "PASS"
+ },
+ "monthly-distribution-fund": {
+  "income_name": "月配息基金",
+  "expected_visual_subject": "月配息基金的收入流程（金融或權利類抽象概念，以自製流程圖呈現）",
+  "image_key": "f-monthly-distribution-fund",
+  "image": "/pi-img/f-monthly-distribution-fund.svg",
+  "kind": "flow",
+  "audit_status": "PASS"
+ },
+ "multi-asset-fund": {
+  "income_name": "多重資產基金",
+  "expected_visual_subject": "多重資產基金的收入流程（金融或權利類抽象概念，以自製流程圖呈現）",
+  "image_key": "f-multi-asset-fund",
+  "image": "/pi-img/f-multi-asset-fund.svg",
+  "kind": "flow",
+  "audit_status": "PASS"
+ },
+ "infrastructure-fund": {
+  "income_name": "基礎建設基金",
+  "expected_visual_subject": "基礎建設基金的收入流程（金融或權利類抽象概念，以自製流程圖呈現）",
+  "image_key": "f-infrastructure-fund",
+  "image": "/pi-img/f-infrastructure-fund.svg",
+  "kind": "flow",
+  "audit_status": "PASS"
+ },
+ "business-development-company": {
+  "income_name": "BDC 商業發展公司",
+  "expected_visual_subject": "BDC 商業發展公司的收入流程（金融或權利類抽象概念，以自製流程圖呈現）",
+  "image_key": "f-business-development-company",
+  "image": "/pi-img/f-business-development-company.svg",
+  "kind": "flow",
+  "audit_status": "PASS"
+ },
+ "government-bond": {
+  "income_name": "政府公債",
+  "expected_visual_subject": "政府公債的收入流程（金融或權利類抽象概念，以自製流程圖呈現）",
+  "image_key": "f-government-bond",
+  "image": "/pi-img/f-government-bond.svg",
+  "kind": "flow",
+  "audit_status": "PASS"
+ },
+ "us-treasury": {
+  "income_name": "美國公債",
+  "expected_visual_subject": "美國公債的收入流程（金融或權利類抽象概念，以自製流程圖呈現）",
+  "image_key": "f-us-treasury",
+  "image": "/pi-img/f-us-treasury.svg",
+  "kind": "flow",
+  "audit_status": "PASS"
+ },
+ "corporate-bond": {
+  "income_name": "公司債",
+  "expected_visual_subject": "公司債的收入流程（金融或權利類抽象概念，以自製流程圖呈現）",
+  "image_key": "f-corporate-bond",
+  "image": "/pi-img/f-corporate-bond.svg",
+  "kind": "flow",
+  "audit_status": "PASS"
+ },
+ "bank-bond": {
+  "income_name": "金融債",
+  "expected_visual_subject": "金融債的收入流程（金融或權利類抽象概念，以自製流程圖呈現）",
+  "image_key": "f-bank-bond",
+  "image": "/pi-img/f-bank-bond.svg",
+  "kind": "flow",
+  "audit_status": "PASS"
+ },
+ "investment-grade-bond": {
+  "income_name": "投資等級債",
+  "expected_visual_subject": "投資等級債的實際資產或營運場景",
+  "image_key": "r-ig-bond-etf",
+  "image": "/pi-img/r-ig-bond-etf-640.webp",
+  "kind": "research",
+  "audit_status": "PASS"
+ },
+ "high-yield-bond": {
+  "income_name": "非投資等級債",
+  "expected_visual_subject": "非投資等級債的收入流程（金融或權利類抽象概念，以自製流程圖呈現）",
+  "image_key": "f-high-yield-bond",
+  "image": "/pi-img/f-high-yield-bond.svg",
+  "kind": "flow",
+  "audit_status": "PASS"
+ },
+ "bond-etf": {
+  "income_name": "債券ETF",
+  "expected_visual_subject": "債券ETF的收入流程（金融或權利類抽象概念，以自製流程圖呈現）",
+  "image_key": "f-bond-etf",
+  "image": "/pi-img/f-bond-etf.svg",
+  "kind": "flow",
+  "audit_status": "PASS"
+ },
+ "emerging-market-debt": {
+  "income_name": "新興市場債",
+  "expected_visual_subject": "新興市場債的收入流程（金融或權利類抽象概念，以自製流程圖呈現）",
+  "image_key": "f-emerging-market-debt",
+  "image": "/pi-img/f-emerging-market-debt.svg",
+  "kind": "flow",
+  "audit_status": "PASS"
+ },
+ "convertible-bond": {
+  "income_name": "可轉債",
+  "expected_visual_subject": "可轉債的收入流程（金融或權利類抽象概念，以自製流程圖呈現）",
+  "image_key": "f-convertible-bond",
+  "image": "/pi-img/f-convertible-bond.svg",
+  "kind": "flow",
+  "audit_status": "PASS"
+ },
+ "mortgage-backed-securities": {
+  "income_name": "MBS 房貸抵押證券",
+  "expected_visual_subject": "MBS 房貸抵押證券的收入流程（金融或權利類抽象概念，以自製流程圖呈現）",
+  "image_key": "f-mortgage-backed-securities",
+  "image": "/pi-img/f-mortgage-backed-securities.svg",
+  "kind": "flow",
+  "audit_status": "PASS"
+ },
+ "stock-lending": {
+  "income_name": "股票出借（借券）",
+  "expected_visual_subject": "股票持倉、證券交易、股票借貸流程",
+  "image_key": "r-stock-lending",
+  "image": "/pi-img/r-stock-lending-640.webp",
+  "kind": "research",
+  "audit_status": "GENERIC"
+ },
+ "settlement-lending": {
+  "income_name": "交割借券",
+  "expected_visual_subject": "交割借券的收入流程（金融或權利類抽象概念，以自製流程圖呈現）",
+  "image_key": "f-settlement-lending",
+  "image": "/pi-img/f-settlement-lending.svg",
+  "kind": "flow",
+  "audit_status": "PASS"
+ },
+ "short-cover-lending": {
+  "income_name": "券差出借",
+  "expected_visual_subject": "券差出借的收入流程（金融或權利類抽象概念，以自製流程圖呈現）",
+  "image_key": "f-short-cover-lending",
+  "image": "/pi-img/f-short-cover-lending.svg",
+  "kind": "flow",
+  "audit_status": "PASS"
+ },
+ "etf-lending": {
+  "income_name": "ETF出借",
+  "expected_visual_subject": "ETF出借的收入流程（金融或權利類抽象概念，以自製流程圖呈現）",
+  "image_key": "f-etf-lending",
+  "image": "/pi-img/f-etf-lending.svg",
+  "kind": "flow",
+  "audit_status": "PASS"
+ },
+ "bond-lending": {
+  "income_name": "債券出借",
+  "expected_visual_subject": "債券出借的收入流程（金融或權利類抽象概念，以自製流程圖呈現）",
+  "image_key": "f-bond-lending",
+  "image": "/pi-img/f-bond-lending.svg",
+  "kind": "flow",
+  "audit_status": "PASS"
+ },
+ "private-lending": {
+  "income_name": "合法民間借貸",
+  "expected_visual_subject": "合法民間借貸的收入流程（金融或權利類抽象概念，以自製流程圖呈現）",
+  "image_key": "f-private-lending",
+  "image": "/pi-img/f-private-lending.svg",
+  "kind": "flow",
+  "audit_status": "PASS"
+ },
+ "p2p-lending": {
+  "income_name": "P2P借貸",
+  "expected_visual_subject": "P2P借貸的實際資產或營運場景",
+  "image_key": "r-p2p-lending",
+  "image": "/pi-img/r-p2p-lending-640.webp",
+  "kind": "research",
+  "audit_status": "GENERIC"
+ },
+ "private-credit": {
+  "income_name": "私募信貸",
+  "expected_visual_subject": "私募信貸的收入流程（金融或權利類抽象概念，以自製流程圖呈現）",
+  "image_key": "f-private-credit",
+  "image": "/pi-img/f-private-credit.svg",
+  "kind": "flow",
+  "audit_status": "PASS"
+ },
+ "receivables-financing": {
+  "income_name": "應收帳款融資",
+  "expected_visual_subject": "應收帳款融資的收入流程（金融或權利類抽象概念，以自製流程圖呈現）",
+  "image_key": "f-receivables-financing",
+  "image": "/pi-img/f-receivables-financing.svg",
+  "kind": "flow",
+  "audit_status": "PASS"
+ },
+ "mortgage-note": {
+  "income_name": "抵押債權（設定抵押放款）",
+  "expected_visual_subject": "抵押債權（設定抵押放款）的收入流程（金融或權利類抽象概念，以自製流程圖呈現）",
+  "image_key": "f-mortgage-note",
+  "image": "/pi-img/f-mortgage-note.svg",
+  "kind": "flow",
+  "audit_status": "PASS"
+ },
+ "whole-unit-rental": {
+  "income_name": "整層住宅出租",
+  "expected_visual_subject": "住宅公寓、居住空間",
+  "image_key": "r-whole-unit-rental",
+  "image": "/pi-img/r-whole-unit-rental-640.webp",
+  "kind": "research",
+  "audit_status": "PASS"
+ },
+ "studio-rental": {
+  "income_name": "套房出租",
+  "expected_visual_subject": "套房出租的實際資產或營運場景",
+  "image_key": "r-suite-subletting",
+  "image": "/pi-img/r-suite-subletting-640.webp",
+  "kind": "research",
+  "audit_status": "PASS"
+ },
+ "room-rental": {
+  "income_name": "雅房出租",
+  "expected_visual_subject": "雅房出租的實際資產或營運場景",
+  "image_key": "c-residential",
+  "image": "/pi-img/c-residential-640.webp",
+  "kind": "category",
+  "audit_status": "GENERIC"
+ },
+ "student-housing": {
+  "income_name": "學生宿舍",
+  "expected_visual_subject": "學生宿舍的實際資產或營運場景",
+  "image_key": "c-residential",
+  "image": "/pi-img/c-residential-640.webp",
+  "kind": "category",
+  "audit_status": "GENERIC"
+ },
+ "corporate-dormitory": {
+  "income_name": "企業宿舍",
+  "expected_visual_subject": "企業宿舍的實際資產或營運場景",
+  "image_key": "c-residential",
+  "image": "/pi-img/c-residential-640.webp",
+  "kind": "category",
+  "audit_status": "GENERIC"
+ },
+ "co-living": {
+  "income_name": "共居住宅",
+  "expected_visual_subject": "共居住宅的實際資產或營運場景",
+  "image_key": "c-residential",
+  "image": "/pi-img/c-residential-640.webp",
+  "kind": "category",
+  "audit_status": "GENERIC"
+ },
+ "social-housing-lease": {
+  "income_name": "社宅包租代管（房東端）",
+  "expected_visual_subject": "社宅包租代管（房東端）的實際資產或營運場景",
+  "image_key": "r-social-housing-lease",
+  "image": "/pi-img/r-social-housing-lease-640.webp",
+  "kind": "research",
+  "audit_status": "PASS"
+ },
+ "licensed-short-term-stay": {
+  "income_name": "合法旅宿（民宿、旅館）",
+  "expected_visual_subject": "合法旅宿（民宿、旅館）的實際資產或營運場景",
+  "image_key": "r-short-term-rental",
+  "image": "/pi-img/r-short-term-rental-640.webp",
+  "kind": "research",
+  "audit_status": "PASS"
+ },
+ "public-interest-landlord": {
+  "income_name": "公益出租人",
+  "expected_visual_subject": "公益出租人的實際資產或營運場景",
+  "image_key": "r-public-interest-landlord",
+  "image": "/pi-img/r-public-interest-landlord-640.webp",
+  "kind": "research",
+  "audit_status": "PASS"
+ },
+ "townhouse-split-rental": {
+  "income_name": "整棟透天分層出租",
+  "expected_visual_subject": "整棟透天分層出租的實際資產或營運場景",
+  "image_key": "c-residential",
+  "image": "/pi-img/c-residential-640.webp",
+  "kind": "category",
+  "audit_status": "GENERIC"
+ },
+ "shop-rental": {
+  "income_name": "店面出租",
+  "expected_visual_subject": "商業店面、街道商圈",
+  "image_key": "r-shop-rental",
+  "image": "/pi-img/r-shop-rental-640.webp",
+  "kind": "research",
+  "audit_status": "PASS"
+ },
+ "office-rental": {
+  "income_name": "商辦出租",
+  "expected_visual_subject": "商辦出租的實際資產或營運場景",
+  "image_key": "c-commercial",
+  "image": "/pi-img/c-commercial-640.webp",
+  "kind": "category",
+  "audit_status": "GENERIC"
+ },
+ "factory-rental": {
+  "income_name": "廠房出租",
+  "expected_visual_subject": "廠房出租的實際資產或營運場景",
+  "image_key": "c-commercial",
+  "image": "/pi-img/c-commercial-640.webp",
+  "kind": "category",
+  "audit_status": "GENERIC"
+ },
+ "logistics-warehouse": {
+  "income_name": "物流倉庫出租",
+  "expected_visual_subject": "物流倉庫出租的實際資產或營運場景",
+  "image_key": "c-commercial",
+  "image": "/pi-img/c-commercial-640.webp",
+  "kind": "category",
+  "audit_status": "GENERIC"
+ },
+ "cold-chain-storage": {
+  "income_name": "冷鏈倉儲",
+  "expected_visual_subject": "冷鏈倉儲的實際資產或營運場景",
+  "image_key": "c-commercial",
+  "image": "/pi-img/c-commercial-640.webp",
+  "kind": "category",
+  "audit_status": "GENERIC"
+ },
+ "coworking-space": {
+  "income_name": "共享辦公室",
+  "expected_visual_subject": "共享辦公室的實際資產或營運場景",
+  "image_key": "c-commercial",
+  "image": "/pi-img/c-commercial-640.webp",
+  "kind": "category",
+  "audit_status": "GENERIC"
+ },
+ "business-center": {
+  "income_name": "商務中心",
+  "expected_visual_subject": "商務中心的實際資產或營運場景",
+  "image_key": "c-commercial",
+  "image": "/pi-img/c-commercial-640.webp",
+  "kind": "category",
+  "audit_status": "GENERIC"
+ },
+ "photo-studio-rental": {
+  "income_name": "攝影棚出租",
+  "expected_visual_subject": "攝影棚出租的實際資產或營運場景",
+  "image_key": "c-commercial",
+  "image": "/pi-img/c-commercial-640.webp",
+  "kind": "category",
+  "audit_status": "GENERIC"
+ },
+ "meeting-room-by-the-hour": {
+  "income_name": "會議室時租",
+  "expected_visual_subject": "會議室時租的實際資產或營運場景",
+  "image_key": "c-commercial",
+  "image": "/pi-img/c-commercial-640.webp",
+  "kind": "category",
+  "audit_status": "GENERIC"
+ },
+ "classroom-rental": {
+  "income_name": "教室時租",
+  "expected_visual_subject": "教室時租的實際資產或營運場景",
+  "image_key": "c-commercial",
+  "image": "/pi-img/c-commercial-640.webp",
+  "kind": "category",
+  "audit_status": "GENERIC"
+ },
+ "cloud-kitchen": {
+  "income_name": "雲端廚房",
+  "expected_visual_subject": "雲端廚房的實際資產或營運場景",
+  "image_key": "c-commercial",
+  "image": "/pi-img/c-commercial-640.webp",
+  "kind": "category",
+  "audit_status": "GENERIC"
+ },
+ "office-factory-rental": {
+  "income_name": "廠辦出租",
+  "expected_visual_subject": "廠辦出租的實際資產或營運場景",
+  "image_key": "c-commercial",
+  "image": "/pi-img/c-commercial-640.webp",
+  "kind": "category",
+  "audit_status": "GENERIC"
+ },
+ "farmland-lease": {
+  "income_name": "農地出租",
+  "expected_visual_subject": "農地出租的實際資產或營運場景",
+  "image_key": "c-land-space",
+  "image": "/pi-img/c-land-space-640.webp",
+  "kind": "category",
+  "audit_status": "GENERIC"
+ },
+ "building-land-lease": {
+  "income_name": "建地出租",
+  "expected_visual_subject": "建地出租的實際資產或營運場景",
+  "image_key": "c-land-space",
+  "image": "/pi-img/c-land-space-640.webp",
+  "kind": "category",
+  "audit_status": "GENERIC"
+ },
+ "industrial-land-lease": {
+  "income_name": "工業地出租",
+  "expected_visual_subject": "工業地出租的實際資產或營運場景",
+  "image_key": "c-land-space",
+  "image": "/pi-img/c-land-space-640.webp",
+  "kind": "category",
+  "audit_status": "GENERIC"
+ },
+ "surface-rights": {
+  "income_name": "地上權設定",
+  "expected_visual_subject": "地上權設定的收入流程（金融或權利類抽象概念，以自製流程圖呈現）",
+  "image_key": "f-surface-rights",
+  "image": "/pi-img/f-surface-rights.svg",
+  "kind": "flow",
+  "audit_status": "PASS"
+ },
+ "parking-space": {
+  "income_name": "汽機車位出租",
+  "expected_visual_subject": "汽機車位出租的實際資產或營運場景",
+  "image_key": "r-parking-space",
+  "image": "/pi-img/r-parking-space-640.webp",
+  "kind": "research",
+  "audit_status": "PASS"
+ },
+ "rooftop-telecom-site": {
+  "income_name": "屋頂基地台",
+  "expected_visual_subject": "屋頂電信基地台及天線",
+  "image_key": "r-telecom-tower",
+  "image": "/pi-img/r-telecom-tower-640.webp",
+  "kind": "research",
+  "audit_status": "PASS"
+ },
+ "billboard-wall": {
+  "income_name": "廣告牆面出租",
+  "expected_visual_subject": "廣告牆面出租的實際資產或營運場景",
+  "image_key": "c-land-space",
+  "image": "/pi-img/c-land-space-640.webp",
+  "kind": "category",
+  "audit_status": "GENERIC"
+ },
+ "solar-site-lease": {
+  "income_name": "光電場地出租（屋頂/土地租給業者）",
+  "expected_visual_subject": "光電場地出租（屋頂/土地租給業者）的收入流程（金融或權利類抽象概念，以自製流程圖呈現）",
+  "image_key": "f-solar-site-lease",
+  "image": "/pi-img/f-solar-site-lease.svg",
+  "kind": "flow",
+  "audit_status": "PASS"
+ },
+ "vacant-land-lease": {
+  "income_name": "空地出租（停車、資材場）",
+  "expected_visual_subject": "空地出租（停車、資材場）的實際資產或營運場景",
+  "image_key": "r-land-lease",
+  "image": "/pi-img/r-land-lease-640.webp",
+  "kind": "research",
+  "audit_status": "PASS"
+ },
+ "master-lease-sublet": {
+  "income_name": "包租轉租（二房東）",
+  "expected_visual_subject": "包租轉租（二房東）的實際資產或營運場景",
+  "image_key": "r-sublease-master",
+  "image": "/pi-img/r-sublease-master-640.webp",
+  "kind": "research",
+  "audit_status": "PASS"
+ },
+ "rental-management-service": {
+  "income_name": "代管服務",
+  "expected_visual_subject": "代管服務的收入流程（金融或權利類抽象概念，以自製流程圖呈現）",
+  "image_key": "f-rental-management-service",
+  "image": "/pi-img/f-rental-management-service.svg",
+  "kind": "flow",
+  "audit_status": "PASS"
+ },
+ "mini-storage": {
+  "income_name": "迷你倉",
+  "expected_visual_subject": "獨立儲物單元及迷你倉走道",
+  "image_key": "r-mini-storage",
+  "image": "/pi-img/r-mini-storage-640.webp",
+  "kind": "research",
+  "audit_status": "GENERIC"
+ },
+ "self-service-lockers": {
+  "income_name": "自助寄物櫃",
+  "expected_visual_subject": "自助寄物櫃的實際資產或營運場景",
+  "image_key": "c-space-ops",
+  "image": "/pi-img/c-space-ops-640.webp",
+  "kind": "category",
+  "audit_status": "GENERIC"
+ },
+ "shared-studio": {
+  "income_name": "共享工作室",
+  "expected_visual_subject": "共享工作室的實際資產或營運場景",
+  "image_key": "c-space-ops",
+  "image": "/pi-img/c-space-ops-640.webp",
+  "kind": "category",
+  "audit_status": "GENERIC"
+ },
+ "taiwan-reits": {
+  "income_name": "台灣REITs",
+  "expected_visual_subject": "台灣REITs的實際資產或營運場景",
+  "image_key": "r-reits",
+  "image": "/pi-img/r-reits-640.webp",
+  "kind": "research",
+  "audit_status": "PASS"
+ },
+ "overseas-reits": {
+  "income_name": "海外REITs",
+  "expected_visual_subject": "海外REITs的收入流程（金融或權利類抽象概念，以自製流程圖呈現）",
+  "image_key": "f-overseas-reits",
+  "image": "/pi-img/f-overseas-reits.svg",
+  "kind": "flow",
+  "audit_status": "PASS"
+ },
+ "real-estate-fund": {
+  "income_name": "不動產基金",
+  "expected_visual_subject": "不動產基金的收入流程（金融或權利類抽象概念，以自製流程圖呈現）",
+  "image_key": "f-real-estate-fund",
+  "image": "/pi-img/f-real-estate-fund.svg",
+  "kind": "flow",
+  "audit_status": "PASS"
+ },
+ "car-rental": {
+  "income_name": "汽車出租",
+  "expected_visual_subject": "出租汽車、租賃車隊",
+  "image_key": "c-vehicles",
+  "image": "/pi-img/c-vehicles-640.webp",
+  "kind": "category",
+  "audit_status": "GENERIC"
+ },
+ "luxury-car-rental": {
+  "income_name": "豪華車出租",
+  "expected_visual_subject": "豪華車出租的實際資產或營運場景",
+  "image_key": "c-vehicles",
+  "image": "/pi-img/c-vehicles-640.webp",
+  "kind": "category",
+  "audit_status": "GENERIC"
+ },
+ "scooter-rental": {
+  "income_name": "機車出租",
+  "expected_visual_subject": "機車出租的實際資產或營運場景",
+  "image_key": "c-vehicles",
+  "image": "/pi-img/c-vehicles-640.webp",
+  "kind": "category",
+  "audit_status": "GENERIC"
+ },
+ "campervan-rental": {
+  "income_name": "露營車出租",
+  "expected_visual_subject": "RV、Motorhome、Campervan",
+  "image_key": "c-vehicles",
+  "image": "/pi-img/c-vehicles-640.webp",
+  "kind": "category",
+  "audit_status": "GENERIC"
+ },
+ "e-bike-rental": {
+  "income_name": "電動自行車出租",
+  "expected_visual_subject": "電動自行車出租的實際資產或營運場景",
+  "image_key": "c-vehicles",
+  "image": "/pi-img/c-vehicles-640.webp",
+  "kind": "category",
+  "audit_status": "GENERIC"
+ },
+ "truck-rental": {
+  "income_name": "貨車出租",
+  "expected_visual_subject": "貨車出租的實際資產或營運場景",
+  "image_key": "c-vehicles",
+  "image": "/pi-img/c-vehicles-640.webp",
+  "kind": "category",
+  "audit_status": "GENERIC"
+ },
+ "yacht-charter": {
+  "income_name": "遊艇出租（包船）",
+  "expected_visual_subject": "休閒遊艇、包船、碼頭",
+  "image_key": "r-yacht-charter",
+  "image": "/pi-img/r-yacht-charter-640.webp",
+  "kind": "research",
+  "audit_status": "PASS"
+ },
+ "vessel-leasing": {
+  "income_name": "船舶出租",
+  "expected_visual_subject": "船舶出租的實際資產或營運場景",
+  "image_key": "c-vehicles",
+  "image": "/pi-img/c-vehicles-640.webp",
+  "kind": "category",
+  "audit_status": "GENERIC"
+ },
+ "container-leasing": {
+  "income_name": "貨櫃出租",
+  "expected_visual_subject": "貨櫃出租的實際資產或營運場景",
+  "image_key": "c-vehicles",
+  "image": "/pi-img/c-vehicles-640.webp",
+  "kind": "category",
+  "audit_status": "GENERIC"
+ },
+ "aircraft-leasing": {
+  "income_name": "航空器出租",
+  "expected_visual_subject": "航空器出租的實際資產或營運場景",
+  "image_key": "c-vehicles",
+  "image": "/pi-img/c-vehicles-640.webp",
+  "kind": "category",
+  "audit_status": "GENERIC"
+ },
+ "excavator-rental": {
+  "income_name": "挖土機出租",
+  "expected_visual_subject": "履帶式液壓挖土機",
+  "image_key": "r-excavator-rental",
+  "image": "/pi-img/r-excavator-rental-640.webp",
+  "kind": "research",
+  "audit_status": "PASS"
+ },
+ "forklift-rental": {
+  "income_name": "堆高機出租",
+  "expected_visual_subject": "倉儲堆高機及貨物搬運",
+  "image_key": "c-industrial",
+  "image": "/pi-img/c-industrial-640.webp",
+  "kind": "category",
+  "audit_status": "GENERIC"
+ },
+ "crane-rental": {
+  "income_name": "吊車出租",
+  "expected_visual_subject": "起重機及吊裝設備",
+  "image_key": "c-industrial",
+  "image": "/pi-img/c-industrial-640.webp",
+  "kind": "category",
+  "audit_status": "GENERIC"
+ },
+ "aerial-work-platform": {
+  "income_name": "高空作業車出租",
+  "expected_visual_subject": "高空作業車出租的實際資產或營運場景",
+  "image_key": "c-industrial",
+  "image": "/pi-img/c-industrial-640.webp",
+  "kind": "category",
+  "audit_status": "GENERIC"
+ },
+ "generator-rental": {
+  "income_name": "發電機出租",
+  "expected_visual_subject": "發電機出租的實際資產或營運場景",
+  "image_key": "c-industrial",
+  "image": "/pi-img/c-industrial-640.webp",
+  "kind": "category",
+  "audit_status": "GENERIC"
+ },
+ "air-compressor-rental": {
+  "income_name": "空壓機出租",
+  "expected_visual_subject": "空壓機出租的實際資產或營運場景",
+  "image_key": "c-industrial",
+  "image": "/pi-img/c-industrial-640.webp",
+  "kind": "category",
+  "audit_status": "GENERIC"
+ },
+ "cnc-machine-leasing": {
+  "income_name": "CNC 工具機出租",
+  "expected_visual_subject": "CNC 工具機出租的實際資產或營運場景",
+  "image_key": "c-industrial",
+  "image": "/pi-img/c-industrial-640.webp",
+  "kind": "category",
+  "audit_status": "GENERIC"
+ },
+ "semiconductor-tool-leasing": {
+  "income_name": "半導體設備租賃",
+  "expected_visual_subject": "無塵室及半導體製程設備",
+  "image_key": "c-industrial",
+  "image": "/pi-img/c-industrial-640.webp",
+  "kind": "category",
+  "audit_status": "GENERIC"
+ },
+ "survey-instrument-rental": {
+  "income_name": "測量儀器出租",
+  "expected_visual_subject": "測量儀器出租的實際資產或營運場景",
+  "image_key": "c-industrial",
+  "image": "/pi-img/c-industrial-640.webp",
+  "kind": "category",
+  "audit_status": "GENERIC"
+ },
+ "scaffolding-rental": {
+  "income_name": "鷹架出租",
+  "expected_visual_subject": "鷹架出租的實際資產或營運場景",
+  "image_key": "c-industrial",
+  "image": "/pi-img/c-industrial-640.webp",
+  "kind": "category",
+  "audit_status": "GENERIC"
+ },
+ "camera-rental": {
+  "income_name": "相機出租",
+  "expected_visual_subject": "專業相機、鏡頭及攝影器材",
+  "image_key": "r-camera-rental",
+  "image": "/pi-img/r-camera-rental-640.webp",
+  "kind": "research",
+  "audit_status": "PASS"
+ },
+ "lens-rental": {
+  "income_name": "鏡頭出租",
+  "expected_visual_subject": "鏡頭出租的實際資產或營運場景",
+  "image_key": "c-pro-gear",
+  "image": "/pi-img/c-pro-gear-640.webp",
+  "kind": "category",
+  "audit_status": "GENERIC"
+ },
+ "drone-rental": {
+  "income_name": "無人機出租",
+  "expected_visual_subject": "無人機出租的實際資產或營運場景",
+  "image_key": "c-pro-gear",
+  "image": "/pi-img/c-pro-gear-640.webp",
+  "kind": "category",
+  "audit_status": "GENERIC"
+ },
+ "pa-system-rental": {
+  "income_name": "音響出租",
+  "expected_visual_subject": "音響出租的實際資產或營運場景",
+  "image_key": "c-pro-gear",
+  "image": "/pi-img/c-pro-gear-640.webp",
+  "kind": "category",
+  "audit_status": "GENERIC"
+ },
+ "lighting-rental": {
+  "income_name": "燈光設備出租",
+  "expected_visual_subject": "燈光設備出租的實際資產或營運場景",
+  "image_key": "c-pro-gear",
+  "image": "/pi-img/c-pro-gear-640.webp",
+  "kind": "category",
+  "audit_status": "GENERIC"
+ },
+ "computer-rental": {
+  "income_name": "電腦出租",
+  "expected_visual_subject": "電腦出租的實際資產或營運場景",
+  "image_key": "c-pro-gear",
+  "image": "/pi-img/c-pro-gear-640.webp",
+  "kind": "category",
+  "audit_status": "GENERIC"
+ },
+ "gpu-compute-rental": {
+  "income_name": "GPU 算力出租",
+  "expected_visual_subject": "GPU 伺服器、資料中心、運算硬體",
+  "image_key": "c-pro-gear",
+  "image": "/pi-img/c-pro-gear-640.webp",
+  "kind": "category",
+  "audit_status": "GENERIC"
+ },
+ "server-rental": {
+  "income_name": "伺服器出租",
+  "expected_visual_subject": "伺服器出租的實際資產或營運場景",
+  "image_key": "c-pro-gear",
+  "image": "/pi-img/c-pro-gear-640.webp",
+  "kind": "category",
+  "audit_status": "GENERIC"
+ },
+ "medical-equipment-leasing": {
+  "income_name": "醫療設備租賃",
+  "expected_visual_subject": "醫療設備租賃的實際資產或營運場景",
+  "image_key": "c-pro-gear",
+  "image": "/pi-img/c-pro-gear-640.webp",
+  "kind": "category",
+  "audit_status": "GENERIC"
+ },
+ "rehab-aid-rental": {
+  "income_name": "復健輔具出租",
+  "expected_visual_subject": "復健輔具出租的實際資產或營運場景",
+  "image_key": "c-pro-gear",
+  "image": "/pi-img/c-pro-gear-640.webp",
+  "kind": "category",
+  "audit_status": "GENERIC"
+ },
+ "consignment-gear-rental": {
+  "income_name": "器材託租（交給租賃店代租）",
+  "expected_visual_subject": "器材託租（交給租賃店代租）的實際資產或營運場景",
+  "image_key": "c-pro-gear",
+  "image": "/pi-img/c-pro-gear-640.webp",
+  "kind": "category",
+  "audit_status": "GENERIC"
+ },
+ "camping-gear-rental": {
+  "income_name": "露營用品出租",
+  "expected_visual_subject": "露營用品出租的實際資產或營運場景",
+  "image_key": "c-consumer-rental",
+  "image": "/pi-img/c-consumer-rental-640.webp",
+  "kind": "category",
+  "audit_status": "GENERIC"
+ },
+ "sports-gear-rental": {
+  "income_name": "運動器材出租",
+  "expected_visual_subject": "運動器材出租的實際資產或營運場景",
+  "image_key": "c-consumer-rental",
+  "image": "/pi-img/c-consumer-rental-640.webp",
+  "kind": "category",
+  "audit_status": "GENERIC"
+ },
+ "golf-club-rental": {
+  "income_name": "高爾夫球具出租",
+  "expected_visual_subject": "高爾夫球具出租的實際資產或營運場景",
+  "image_key": "c-consumer-rental",
+  "image": "/pi-img/c-consumer-rental-640.webp",
+  "kind": "category",
+  "audit_status": "GENERIC"
+ },
+ "baby-gear-rental": {
+  "income_name": "嬰兒用品出租",
+  "expected_visual_subject": "嬰兒用品出租的實際資產或營運場景",
+  "image_key": "c-consumer-rental",
+  "image": "/pi-img/c-consumer-rental-640.webp",
+  "kind": "category",
+  "audit_status": "GENERIC"
+ },
+ "appliance-rental": {
+  "income_name": "家電出租",
+  "expected_visual_subject": "家電出租的實際資產或營運場景",
+  "image_key": "c-consumer-rental",
+  "image": "/pi-img/c-consumer-rental-640.webp",
+  "kind": "category",
+  "audit_status": "GENERIC"
+ },
+ "furniture-rental": {
+  "income_name": "家具出租",
+  "expected_visual_subject": "家具出租的實際資產或營運場景",
+  "image_key": "c-consumer-rental",
+  "image": "/pi-img/c-consumer-rental-640.webp",
+  "kind": "category",
+  "audit_status": "GENERIC"
+ },
+ "instrument-rental": {
+  "income_name": "樂器出租",
+  "expected_visual_subject": "樂器出租的實際資產或營運場景",
+  "image_key": "c-consumer-rental",
+  "image": "/pi-img/c-consumer-rental-640.webp",
+  "kind": "category",
+  "audit_status": "GENERIC"
+ },
+ "game-console-rental": {
+  "income_name": "電玩主機出租",
+  "expected_visual_subject": "電玩主機出租的實際資產或營運場景",
+  "image_key": "c-consumer-rental",
+  "image": "/pi-img/c-consumer-rental-640.webp",
+  "kind": "category",
+  "audit_status": "GENERIC"
+ },
+ "luxury-bag-rental": {
+  "income_name": "精品包出租",
+  "expected_visual_subject": "精品包出租的實際資產或營運場景",
+  "image_key": "c-consumer-rental",
+  "image": "/pi-img/c-consumer-rental-640.webp",
+  "kind": "category",
+  "audit_status": "GENERIC"
+ },
+ "wedding-dress-rental": {
+  "income_name": "婚紗禮服出租",
+  "expected_visual_subject": "婚紗禮服出租的實際資產或營運場景",
+  "image_key": "c-consumer-rental",
+  "image": "/pi-img/c-consumer-rental-640.webp",
+  "kind": "category",
+  "audit_status": "GENERIC"
+ },
+ "event-equipment-rental": {
+  "income_name": "活動設備出租",
+  "expected_visual_subject": "活動設備出租的實際資產或營運場景",
+  "image_key": "c-consumer-rental",
+  "image": "/pi-img/c-consumer-rental-640.webp",
+  "kind": "category",
+  "audit_status": "GENERIC"
+ },
+ "diy-tool-rental": {
+  "income_name": "DIY 工具出租",
+  "expected_visual_subject": "DIY 工具出租的實際資產或營運場景",
+  "image_key": "c-consumer-rental",
+  "image": "/pi-img/c-consumer-rental-640.webp",
+  "kind": "category",
+  "audit_status": "GENERIC"
+ },
+ "self-service-laundry": {
+  "income_name": "自助洗衣",
+  "expected_visual_subject": "商用洗衣機及烘衣機",
+  "image_key": "r-self-laundry",
+  "image": "/pi-img/r-self-laundry-640.webp",
+  "kind": "research",
+  "audit_status": "PASS"
+ },
+ "self-service-car-wash": {
+  "income_name": "自助洗車",
+  "expected_visual_subject": "自助洗車設備及洗車空間",
+  "image_key": "c-self-service",
+  "image": "/pi-img/c-self-service-640.webp",
+  "kind": "category",
+  "audit_status": "GENERIC"
+ },
+ "vending-machine": {
+  "income_name": "自動販賣機",
+  "expected_visual_subject": "自動販賣設備",
+  "image_key": "r-vending-machine",
+  "image": "/pi-img/r-vending-machine-640.webp",
+  "kind": "research",
+  "audit_status": "PASS"
+ },
+ "claw-machine": {
+  "income_name": "夾娃娃機（選物販賣機）",
+  "expected_visual_subject": "夾娃娃機（選物販賣機）的實際資產或營運場景",
+  "image_key": "r-claw-machine",
+  "image": "/pi-img/r-claw-machine-640.webp",
+  "kind": "research",
+  "audit_status": "PASS"
+ },
+ "automated-coffee-kiosk": {
+  "income_name": "自動咖啡機",
+  "expected_visual_subject": "自動咖啡機的實際資產或營運場景",
+  "image_key": "c-self-service",
+  "image": "/pi-img/c-self-service-640.webp",
+  "kind": "category",
+  "audit_status": "GENERIC"
+ },
+ "water-refill-station": {
+  "income_name": "飲水站",
+  "expected_visual_subject": "飲水站的實際資產或營運場景",
+  "image_key": "c-self-service",
+  "image": "/pi-img/c-self-service-640.webp",
+  "kind": "category",
+  "audit_status": "GENERIC"
+ },
+ "ice-vending": {
+  "income_name": "製冰機",
+  "expected_visual_subject": "製冰機的實際資產或營運場景",
+  "image_key": "c-self-service",
+  "image": "/pi-img/c-self-service-640.webp",
+  "kind": "category",
+  "audit_status": "GENERIC"
+ },
+ "unmanned-store": {
+  "income_name": "無人商店",
+  "expected_visual_subject": "無人商店的實際資產或營運場景",
+  "image_key": "c-self-service",
+  "image": "/pi-img/c-self-service-640.webp",
+  "kind": "category",
+  "audit_status": "GENERIC"
+ },
+ "self-service-pet-wash": {
+  "income_name": "自助寵物洗澡",
+  "expected_visual_subject": "自助寵物洗澡的實際資產或營運場景",
+  "image_key": "c-self-service",
+  "image": "/pi-img/c-self-service-640.webp",
+  "kind": "category",
+  "audit_status": "GENERIC"
+ },
+ "self-service-parking-lot": {
+  "income_name": "自助停車場",
+  "expected_visual_subject": "自助停車場的實際資產或營運場景",
+  "image_key": "c-self-service",
+  "image": "/pi-img/c-self-service-640.webp",
+  "kind": "category",
+  "audit_status": "GENERIC"
+ },
+ "power-bank-kiosk-host": {
+  "income_name": "共享充電寶場域",
+  "expected_visual_subject": "共享充電寶場域的實際資產或營運場景",
+  "image_key": "c-self-service",
+  "image": "/pi-img/c-self-service-640.webp",
+  "kind": "category",
+  "audit_status": "GENERIC"
+ },
+ "rooftop-solar-fit": {
+  "income_name": "屋頂光電（自建躉售）",
+  "expected_visual_subject": "屋頂太陽能板及發電設備",
+  "image_key": "r-rooftop-solar",
+  "image": "/pi-img/r-rooftop-solar-640.webp",
+  "kind": "research",
+  "audit_status": "PASS"
+ },
+ "ground-mounted-solar": {
+  "income_name": "地面光電",
+  "expected_visual_subject": "地面光電的實際資產或營運場景",
+  "image_key": "c-energy",
+  "image": "/pi-img/c-energy-640.webp",
+  "kind": "category",
+  "audit_status": "GENERIC"
+ },
+ "aquavoltaics": {
+  "income_name": "合規漁電共生",
+  "expected_visual_subject": "合規漁電共生的實際資產或營運場景",
+  "image_key": "c-energy",
+  "image": "/pi-img/c-energy-640.webp",
+  "kind": "category",
+  "audit_status": "GENERIC"
+ },
+ "energy-storage": {
+  "income_name": "儲能",
+  "expected_visual_subject": "電池儲能系統",
+  "image_key": "c-energy",
+  "image": "/pi-img/c-energy-640.webp",
+  "kind": "category",
+  "audit_status": "GENERIC"
+ },
+ "ev-charging": {
+  "income_name": "充電站",
+  "expected_visual_subject": "電動車充電設備",
+  "image_key": "r-ev-charging",
+  "image": "/pi-img/r-ev-charging-640.webp",
+  "kind": "research",
+  "audit_status": "PASS"
+ },
+ "battery-swap-site-lease": {
+  "income_name": "換電站場地出租",
+  "expected_visual_subject": "換電站場地出租的實際資產或營運場景",
+  "image_key": "c-energy",
+  "image": "/pi-img/c-energy-640.webp",
+  "kind": "category",
+  "audit_status": "GENERIC"
+ },
+ "small-hydro": {
+  "income_name": "小型水力",
+  "expected_visual_subject": "小型水力的實際資產或營運場景",
+  "image_key": "c-energy",
+  "image": "/pi-img/c-energy-640.webp",
+  "kind": "category",
+  "audit_status": "GENERIC"
+ },
+ "wind-project": {
+  "income_name": "風力專案",
+  "expected_visual_subject": "風力專案的實際資產或營運場景",
+  "image_key": "c-energy",
+  "image": "/pi-img/c-energy-640.webp",
+  "kind": "category",
+  "audit_status": "GENERIC"
+ },
+ "energy-performance-contract": {
+  "income_name": "節能績效合約（ESCO）",
+  "expected_visual_subject": "節能績效合約（ESCO）的收入流程（金融或權利類抽象概念，以自製流程圖呈現）",
+  "image_key": "f-energy-performance-contract",
+  "image": "/pi-img/f-energy-performance-contract.svg",
+  "kind": "flow",
+  "audit_status": "PASS"
+ },
+ "renewable-energy-certificates": {
+  "income_name": "再生能源憑證",
+  "expected_visual_subject": "再生能源憑證的收入流程（金融或權利類抽象概念，以自製流程圖呈現）",
+  "image_key": "f-renewable-energy-certificates",
+  "image": "/pi-img/f-renewable-energy-certificates.svg",
+  "kind": "flow",
+  "audit_status": "PASS"
+ },
+ "farm-machinery-rental": {
+  "income_name": "農機出租",
+  "expected_visual_subject": "農機出租的實際資產或營運場景",
+  "image_key": "c-agri",
+  "image": "/pi-img/c-agri-640.webp",
+  "kind": "category",
+  "audit_status": "GENERIC"
+ },
+ "greenhouse-lease": {
+  "income_name": "溫室出租",
+  "expected_visual_subject": "溫室出租的實際資產或營運場景",
+  "image_key": "c-agri",
+  "image": "/pi-img/c-agri-640.webp",
+  "kind": "category",
+  "audit_status": "GENERIC"
+ },
+ "smart-farm-equipment": {
+  "income_name": "智慧農業設備",
+  "expected_visual_subject": "智慧農業設備的實際資產或營運場景",
+  "image_key": "c-agri",
+  "image": "/pi-img/c-agri-640.webp",
+  "kind": "category",
+  "audit_status": "GENERIC"
+ },
+ "cold-storage-rental": {
+  "income_name": "冷藏設備出租",
+  "expected_visual_subject": "冷藏設備出租的實際資產或營運場景",
+  "image_key": "c-agri",
+  "image": "/pi-img/c-agri-640.webp",
+  "kind": "category",
+  "audit_status": "GENERIC"
+ },
+ "orchard-rights": {
+  "income_name": "果園經營權",
+  "expected_visual_subject": "果園經營權的收入流程（金融或權利類抽象概念，以自製流程圖呈現）",
+  "image_key": "f-orchard-rights",
+  "image": "/pi-img/f-orchard-rights.svg",
+  "kind": "flow",
+  "audit_status": "PASS"
+ },
+ "aquaculture-facility": {
+  "income_name": "養殖設施",
+  "expected_visual_subject": "養殖設施的實際資產或營運場景",
+  "image_key": "c-agri",
+  "image": "/pi-img/c-agri-640.webp",
+  "kind": "category",
+  "audit_status": "GENERIC"
+ },
+ "agri-processing-equipment": {
+  "income_name": "農產加工設備",
+  "expected_visual_subject": "農產加工設備的實際資產或營運場景",
+  "image_key": "c-agri",
+  "image": "/pi-img/c-agri-640.webp",
+  "kind": "category",
+  "audit_status": "GENERIC"
+ },
+ "irrigation-equipment": {
+  "income_name": "灌溉設備",
+  "expected_visual_subject": "灌溉設備的實際資產或營運場景",
+  "image_key": "c-agri",
+  "image": "/pi-img/c-agri-640.webp",
+  "kind": "category",
+  "audit_status": "GENERIC"
+ },
+ "drying-equipment": {
+  "income_name": "乾燥設備",
+  "expected_visual_subject": "乾燥設備的實際資產或營運場景",
+  "image_key": "c-agri",
+  "image": "/pi-img/c-agri-640.webp",
+  "kind": "category",
+  "audit_status": "GENERIC"
+ },
+ "agribusiness-equity": {
+  "income_name": "農業企業股權",
+  "expected_visual_subject": "農業企業股權的收入流程（金融或權利類抽象概念，以自製流程圖呈現）",
+  "image_key": "f-agribusiness-equity",
+  "image": "/pi-img/f-agribusiness-equity.svg",
+  "kind": "flow",
+  "audit_status": "PASS"
+ },
+ "online-course": {
+  "income_name": "線上課程",
+  "expected_visual_subject": "教學錄製、知識產品及課程介面",
+  "image_key": "r-online-course",
+  "image": "/pi-img/r-online-course-640.webp",
+  "kind": "research",
+  "audit_status": "PASS"
+ },
+ "e-book": {
+  "income_name": "電子書",
+  "expected_visual_subject": "電子書的實際資產或營運場景",
+  "image_key": "c-knowledge",
+  "image": "/pi-img/c-knowledge-640.webp",
+  "kind": "category",
+  "audit_status": "GENERIC"
+ },
+ "spreadsheet-templates": {
+  "income_name": "Excel 模板",
+  "expected_visual_subject": "Excel 模板的實際資產或營運場景",
+  "image_key": "r-digital-products",
+  "image": "/pi-img/r-digital-products-640.webp",
+  "kind": "research",
+  "audit_status": "PASS"
+ },
+ "notion-templates": {
+  "income_name": "Notion 模板",
+  "expected_visual_subject": "Notion 模板的收入流程（金融或權利類抽象概念，以自製流程圖呈現）",
+  "image_key": "f-notion-templates",
+  "image": "/pi-img/f-notion-templates.svg",
+  "kind": "flow",
+  "audit_status": "PASS"
+ },
+ "slide-templates": {
+  "income_name": "簡報模板",
+  "expected_visual_subject": "簡報模板的收入流程（金融或權利類抽象概念，以自製流程圖呈現）",
+  "image_key": "f-slide-templates",
+  "image": "/pi-img/f-slide-templates.svg",
+  "kind": "flow",
+  "audit_status": "PASS"
+ },
+ "design-assets": {
+  "income_name": "設計素材",
+  "expected_visual_subject": "設計素材的實際資產或營運場景",
+  "image_key": "c-knowledge",
+  "image": "/pi-img/c-knowledge-640.webp",
+  "kind": "category",
+  "audit_status": "GENERIC"
+ },
+ "ai-prompt-packs": {
+  "income_name": "AI 提示詞包",
+  "expected_visual_subject": "AI 提示詞包的收入流程（金融或權利類抽象概念，以自製流程圖呈現）",
+  "image_key": "f-ai-prompt-packs",
+  "image": "/pi-img/f-ai-prompt-packs.svg",
+  "kind": "flow",
+  "audit_status": "PASS"
+ },
+ "research-reports": {
+  "income_name": "研究報告",
+  "expected_visual_subject": "研究報告的收入流程（金融或權利類抽象概念，以自製流程圖呈現）",
+  "image_key": "f-research-reports",
+  "image": "/pi-img/f-research-reports.svg",
+  "kind": "flow",
+  "audit_status": "PASS"
+ },
+ "paid-newsletter": {
+  "income_name": "付費電子報",
+  "expected_visual_subject": "付費電子報的收入流程（金融或權利類抽象概念，以自製流程圖呈現）",
+  "image_key": "f-paid-newsletter",
+  "image": "/pi-img/f-paid-newsletter.svg",
+  "kind": "flow",
+  "audit_status": "PASS"
+ },
+ "membership-knowledge-base": {
+  "income_name": "會員知識庫",
+  "expected_visual_subject": "會員知識庫的收入流程（金融或權利類抽象概念，以自製流程圖呈現）",
+  "image_key": "f-membership-knowledge-base",
+  "image": "/pi-img/f-membership-knowledge-base.svg",
+  "kind": "flow",
+  "audit_status": "PASS"
+ },
+ "saas": {
+  "income_name": "SaaS 訂閱",
+  "expected_visual_subject": "SaaS 訂閱的收入流程（金融或權利類抽象概念，以自製流程圖呈現）",
+  "image_key": "f-saas",
+  "image": "/pi-img/f-saas.svg",
+  "kind": "flow",
+  "audit_status": "PASS"
+ },
+ "ai-agent": {
+  "income_name": "AI Agent 服務",
+  "expected_visual_subject": "AI Agent 服務的收入流程（金融或權利類抽象概念，以自製流程圖呈現）",
+  "image_key": "f-ai-agent",
+  "image": "/pi-img/f-ai-agent.svg",
+  "kind": "flow",
+  "audit_status": "PASS"
+ },
+ "paid-api": {
+  "income_name": "API 收費",
+  "expected_visual_subject": "API 收費的收入流程（金融或權利類抽象概念，以自製流程圖呈現）",
+  "image_key": "f-paid-api",
+  "image": "/pi-img/f-paid-api.svg",
+  "kind": "flow",
+  "audit_status": "PASS"
+ },
+ "wordpress-plugin": {
+  "income_name": "WordPress 外掛",
+  "expected_visual_subject": "WordPress 外掛的收入流程（金融或權利類抽象概念，以自製流程圖呈現）",
+  "image_key": "f-wordpress-plugin",
+  "image": "/pi-img/f-wordpress-plugin.svg",
+  "kind": "flow",
+  "audit_status": "PASS"
+ },
+ "mobile-app": {
+  "income_name": "APP",
+  "expected_visual_subject": "APP的收入流程（金融或權利類抽象概念，以自製流程圖呈現）",
+  "image_key": "f-mobile-app",
+  "image": "/pi-img/f-mobile-app.svg",
+  "kind": "flow",
+  "audit_status": "PASS"
+ },
+ "browser-extension": {
+  "income_name": "瀏覽器擴充功能",
+  "expected_visual_subject": "瀏覽器擴充功能的收入流程（金融或權利類抽象概念，以自製流程圖呈現）",
+  "image_key": "f-browser-extension",
+  "image": "/pi-img/f-browser-extension.svg",
+  "kind": "flow",
+  "audit_status": "PASS"
+ },
+ "website-templates": {
+  "income_name": "網站模板",
+  "expected_visual_subject": "網站模板的收入流程（金融或權利類抽象概念，以自製流程圖呈現）",
+  "image_key": "f-website-templates",
+  "image": "/pi-img/f-website-templates.svg",
+  "kind": "flow",
+  "audit_status": "PASS"
+ },
+ "data-licensing": {
+  "income_name": "資料庫授權",
+  "expected_visual_subject": "資料庫授權的收入流程（金融或權利類抽象概念，以自製流程圖呈現）",
+  "image_key": "f-data-licensing",
+  "image": "/pi-img/f-data-licensing.svg",
+  "kind": "flow",
+  "audit_status": "PASS"
+ },
+ "white-label-software": {
+  "income_name": "白牌軟體",
+  "expected_visual_subject": "白牌軟體的收入流程（金融或權利類抽象概念，以自製流程圖呈現）",
+  "image_key": "f-white-label-software",
+  "image": "/pi-img/f-white-label-software.svg",
+  "kind": "flow",
+  "audit_status": "PASS"
+ },
+ "workflow-licensing": {
+  "income_name": "工作流程授權",
+  "expected_visual_subject": "工作流程授權的收入流程（金融或權利類抽象概念，以自製流程圖呈現）",
+  "image_key": "f-workflow-licensing",
+  "image": "/pi-img/f-workflow-licensing.svg",
+  "kind": "flow",
+  "audit_status": "PASS"
+ },
+ "patent-licensing": {
+  "income_name": "專利授權",
+  "expected_visual_subject": "專利授權的收入流程（金融或權利類抽象概念，以自製流程圖呈現）",
+  "image_key": "f-patent-licensing",
+  "image": "/pi-img/f-patent-licensing.svg",
+  "kind": "flow",
+  "audit_status": "PASS"
+ },
+ "trademark-licensing": {
+  "income_name": "商標授權",
+  "expected_visual_subject": "商標授權的收入流程（金融或權利類抽象概念，以自製流程圖呈現）",
+  "image_key": "f-trademark-licensing",
+  "image": "/pi-img/f-trademark-licensing.svg",
+  "kind": "flow",
+  "audit_status": "PASS"
+ },
+ "music-royalties": {
+  "income_name": "音樂版稅",
+  "expected_visual_subject": "音樂版稅的實際資產或營運場景",
+  "image_key": "c-ip",
+  "image": "/pi-img/c-ip-640.webp",
+  "kind": "category",
+  "audit_status": "GENERIC"
+ },
+ "book-royalties": {
+  "income_name": "書籍版稅",
+  "expected_visual_subject": "書籍版稅的實際資產或營運場景",
+  "image_key": "c-ip",
+  "image": "/pi-img/c-ip-640.webp",
+  "kind": "category",
+  "audit_status": "GENERIC"
+ },
+ "stock-photography": {
+  "income_name": "圖庫攝影",
+  "expected_visual_subject": "攝影、素材創作及圖庫授權情境",
+  "image_key": "r-stock-photo",
+  "image": "/pi-img/r-stock-photo-640.webp",
+  "kind": "research",
+  "audit_status": "PASS"
+ },
+ "stock-footage": {
+  "income_name": "影片素材授權",
+  "expected_visual_subject": "影片素材授權的實際資產或營運場景",
+  "image_key": "c-ip",
+  "image": "/pi-img/c-ip-640.webp",
+  "kind": "category",
+  "audit_status": "GENERIC"
+ },
+ "font-licensing": {
+  "income_name": "字型授權",
+  "expected_visual_subject": "字型授權的收入流程（金融或權利類抽象概念，以自製流程圖呈現）",
+  "image_key": "f-font-licensing",
+  "image": "/pi-img/f-font-licensing.svg",
+  "kind": "flow",
+  "audit_status": "PASS"
+ },
+ "character-ip-licensing": {
+  "income_name": "角色 IP 授權",
+  "expected_visual_subject": "角色 IP 授權的收入流程（金融或權利類抽象概念，以自製流程圖呈現）",
+  "image_key": "f-character-ip-licensing",
+  "image": "/pi-img/f-character-ip-licensing.svg",
+  "kind": "flow",
+  "audit_status": "PASS"
+ },
+ "industrial-design-licensing": {
+  "income_name": "工業設計授權",
+  "expected_visual_subject": "工業設計授權的收入流程（金融或權利類抽象概念，以自製流程圖呈現）",
+  "image_key": "f-industrial-design-licensing",
+  "image": "/pi-img/f-industrial-design-licensing.svg",
+  "kind": "flow",
+  "audit_status": "PASS"
+ },
+ "technology-transfer": {
+  "income_name": "技術移轉",
+  "expected_visual_subject": "技術移轉的收入流程（金融或權利類抽象概念，以自製流程圖呈現）",
+  "image_key": "f-technology-transfer",
+  "image": "/pi-img/f-technology-transfer.svg",
+  "kind": "flow",
+  "audit_status": "PASS"
+ },
+ "line-stickers": {
+  "income_name": "LINE 貼圖",
+  "expected_visual_subject": "LINE 貼圖的實際資產或營運場景",
+  "image_key": "c-ip",
+  "image": "/pi-img/c-ip-640.webp",
+  "kind": "category",
+  "audit_status": "GENERIC"
+ },
+ "youtube-channel": {
+  "income_name": "YouTube 頻道",
+  "expected_visual_subject": "YouTube 頻道的實際資產或營運場景",
+  "image_key": "r-youtube-channel",
+  "image": "/pi-img/r-youtube-channel-640.webp",
+  "kind": "research",
+  "audit_status": "PASS"
+ },
+ "website-ads": {
+  "income_name": "網站廣告",
+  "expected_visual_subject": "網站廣告的收入流程（金融或權利類抽象概念，以自製流程圖呈現）",
+  "image_key": "f-website-ads",
+  "image": "/pi-img/f-website-ads.svg",
+  "kind": "flow",
+  "audit_status": "PASS"
+ },
+ "affiliate-marketing": {
+  "income_name": "聯盟行銷",
+  "expected_visual_subject": "聯盟行銷的實際資產或營運場景",
+  "image_key": "r-blog-affiliate",
+  "image": "/pi-img/r-blog-affiliate-640.webp",
+  "kind": "research",
+  "audit_status": "PASS"
+ },
+ "podcast": {
+  "income_name": "Podcast",
+  "expected_visual_subject": "Podcast的實際資產或營運場景",
+  "image_key": "c-traffic",
+  "image": "/pi-img/c-traffic-640.webp",
+  "kind": "category",
+  "audit_status": "GENERIC"
+ },
+ "domain-leasing": {
+  "income_name": "網域出租",
+  "expected_visual_subject": "網域出租的收入流程（金融或權利類抽象概念，以自製流程圖呈現）",
+  "image_key": "f-domain-leasing",
+  "image": "/pi-img/f-domain-leasing.svg",
+  "kind": "flow",
+  "audit_status": "PASS"
+ },
+ "e-commerce-revenue-share": {
+  "income_name": "電商分潤",
+  "expected_visual_subject": "電商分潤的收入流程（金融或權利類抽象概念，以自製流程圖呈現）",
+  "image_key": "f-e-commerce-revenue-share",
+  "image": "/pi-img/f-e-commerce-revenue-share.svg",
+  "kind": "flow",
+  "audit_status": "PASS"
+ },
+ "private-company-equity": {
+  "income_name": "企業股權（被動持股）",
+  "expected_visual_subject": "企業股權（被動持股）的收入流程（金融或權利類抽象概念，以自製流程圖呈現）",
+  "image_key": "f-private-company-equity",
+  "image": "/pi-img/f-private-company-equity.svg",
+  "kind": "flow",
+  "audit_status": "PASS"
+ },
+ "private-equity": {
+  "income_name": "私募股權",
+  "expected_visual_subject": "私募股權的收入流程（金融或權利類抽象概念，以自製流程圖呈現）",
+  "image_key": "f-private-equity",
+  "image": "/pi-img/f-private-equity.svg",
+  "kind": "flow",
+  "audit_status": "PASS"
+ },
+ "franchise-royalties": {
+  "income_name": "加盟權利金",
+  "expected_visual_subject": "加盟權利金的收入流程（金融或權利類抽象概念，以自製流程圖呈現）",
+  "image_key": "f-franchise-royalties",
+  "image": "/pi-img/f-franchise-royalties.svg",
+  "kind": "flow",
+  "audit_status": "PASS"
+ },
+ "operating-rights-licensing": {
+  "income_name": "經營權授權",
+  "expected_visual_subject": "經營權授權的收入流程（金融或權利類抽象概念，以自製流程圖呈現）",
+  "image_key": "f-operating-rights-licensing",
+  "image": "/pi-img/f-operating-rights-licensing.svg",
+  "kind": "flow",
+  "audit_status": "PASS"
+ },
+ "crypto-staking": {
+  "income_name": "加密資產質押（Staking）",
+  "expected_visual_subject": "加密資產質押（Staking）的收入流程（金融或權利類抽象概念，以自製流程圖呈現）",
+  "image_key": "f-crypto-staking",
+  "image": "/pi-img/f-crypto-staking.svg",
+  "kind": "flow",
+  "audit_status": "PASS"
+ },
+ "crypto-lending": {
+  "income_name": "加密資產借貸",
+  "expected_visual_subject": "加密資產借貸的收入流程（金融或權利類抽象概念，以自製流程圖呈現）",
+  "image_key": "f-crypto-lending",
+  "image": "/pi-img/f-crypto-lending.svg",
+  "kind": "flow",
+  "audit_status": "PASS"
+ },
+ "defi-yield": {
+  "income_name": "DeFi 流動性挖礦",
+  "expected_visual_subject": "DeFi 流動性挖礦的收入流程（金融或權利類抽象概念，以自製流程圖呈現）",
+  "image_key": "f-defi-yield",
+  "image": "/pi-img/f-defi-yield.svg",
+  "kind": "flow",
+  "audit_status": "PASS"
+ },
+ "validator-node": {
+  "income_name": "驗證節點",
+  "expected_visual_subject": "驗證節點的收入流程（金融或權利類抽象概念，以自製流程圖呈現）",
+  "image_key": "f-validator-node",
+  "image": "/pi-img/f-validator-node.svg",
+  "kind": "flow",
+  "audit_status": "PASS"
+ },
+ "covered-call": {
+  "income_name": "備兌買權（Covered call）",
+  "expected_visual_subject": "備兌買權（Covered call）的收入流程（金融或權利類抽象概念，以自製流程圖呈現）",
+  "image_key": "f-covered-call",
+  "image": "/pi-img/f-covered-call.svg",
+  "kind": "flow",
+  "audit_status": "PASS"
+ },
+ "cash-secured-put": {
+  "income_name": "現金擔保賣權",
+  "expected_visual_subject": "現金擔保賣權的收入流程（金融或權利類抽象概念，以自製流程圖呈現）",
+  "image_key": "f-cash-secured-put",
+  "image": "/pi-img/f-cash-secured-put.svg",
+  "kind": "flow",
+  "audit_status": "PASS"
+ },
+ "option-income-etf": {
+  "income_name": "選擇權收益型ETF",
+  "expected_visual_subject": "選擇權收益型ETF的收入流程（金融或權利類抽象概念，以自製流程圖呈現）",
+  "image_key": "f-option-income-etf",
+  "image": "/pi-img/f-option-income-etf.svg",
+  "kind": "flow",
+  "audit_status": "PASS"
+ },
+ "commercial-annuity": {
+  "income_name": "商業年金保險",
+  "expected_visual_subject": "商業年金保險的收入流程（金融或權利類抽象概念，以自製流程圖呈現）",
+  "image_key": "f-commercial-annuity",
+  "image": "/pi-img/f-commercial-annuity.svg",
+  "kind": "flow",
+  "audit_status": "PASS"
+ },
+ "labor-pension-monthly": {
+  "income_name": "勞退月退休金",
+  "expected_visual_subject": "勞退月退休金的收入流程（金融或權利類抽象概念，以自製流程圖呈現）",
+  "image_key": "f-labor-pension-monthly",
+  "image": "/pi-img/f-labor-pension-monthly.svg",
+  "kind": "flow",
+  "audit_status": "PASS"
+ },
+ "labor-insurance-old-age-pension": {
+  "income_name": "勞保老年年金",
+  "expected_visual_subject": "勞保老年年金的收入流程（金融或權利類抽象概念，以自製流程圖呈現）",
+  "image_key": "f-labor-insurance-old-age-pension",
+  "image": "/pi-img/f-labor-insurance-old-age-pension.svg",
+  "kind": "flow",
+  "audit_status": "PASS"
+ },
+ "national-pension": {
+  "income_name": "國民年金",
+  "expected_visual_subject": "國民年金的收入流程（金融或權利類抽象概念，以自製流程圖呈現）",
+  "image_key": "f-national-pension",
+  "image": "/pi-img/f-national-pension.svg",
+  "kind": "flow",
+  "audit_status": "PASS"
+ }
+}

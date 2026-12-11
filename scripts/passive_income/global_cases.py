@@ -14,7 +14,7 @@ METRIC_TYPES = {
     'gross_yield': '毛收益率', 'net_cash_yield': '淨現金收益率', 'economic_net_yield': '經濟淨收益率', 'cash_on_cash_return': '現金對現金報酬',
     'ROIC': '投入資本報酬率（ROIC）', 'ROE': '股東權益報酬率（ROE）', 'IRR': '內部報酬率（IRR）', 'net_profit_margin': '淨利率',
     'operating_margin': '營業利益率', 'EBITDA_margin': 'EBITDA 利潤率', 'royalty_rate': '版稅／分潤比例', 'utilization_rate': '使用率',
-    'dividend_yield': '股息殖利率', 'total_return': '總報酬', 'annualized_return': '年化報酬', 'revenue_share': '平台分潤比例',
+    'dividend_yield': '股息殖利率', 'total_return': '總報酬', 'annualized_return': '年化報酬', 'revenue_share': '平台分潤比例', 'cost_ratio': '成本占營收比',
 }
 APPLICABILITY = ['台灣已有成熟市場', '台灣已有市場但規模有限', '可研究移植，仍需驗證', '存在重大法規限制', '目前不具充分可行性', '資料不足']
 COUNTRIES = {'US': ('美國', '🇺🇸'), 'JP': ('日本', '🇯🇵'), 'AU': ('澳洲', '🇦🇺'), 'GLOBAL': ('全球', '🌐'), 'TW': ('台灣', '🇹🇼'), 'GR': ('希臘等地中海', '🇬🇷')}
@@ -107,9 +107,9 @@ GLOBAL_CASES = [
  C(case_id='us-cla-laundromat-2023', entry_id='self-service-laundry', case_name='美國自助洗衣產業調查：單店營收中位數 33.5 萬美元', country='US', operator_name='Coin Laundry Association 會員', operator_type='產業調查（377 家業者）',
    business_model='自助洗衣店', asset_type='洗衣店（中位數 2,740 平方呎、62 台機器）', reporting_period='2023 年營運數據（2024 調查）', original_currency='USD',
    gross_revenue=335_000, fixed_costs=48_000, utilization_rate=None, source_type='產業調查', evidence_type='D', source='cla-survey-2024',
-   metrics=[M('operating_margin', 27.0, '營業淨利（中位數）', '營業額', '2023', pre_tax=True, incl_dep=None, note='稅前、未扣債務利息與業主薪資'),
-            M('operating_margin', 18.0, '店租（中位數）', '營業額', '2023', note='店租占營收比，非利潤率'),
-            M('operating_margin', 20.0, '水電瓦斯（中位數）', '營業額', '2023', note='水電占營收比，非利潤率')],
+   metrics=[M('operating_margin', 27.0, '營業淨利（中位數）', '營業額', '2023', pre_tax=True, incl_dep=None, note='未扣債務利息與業主薪資'),
+            M('cost_ratio', 18.0, '店租（中位數）', '營業額', '2023', note='店租占營收比'),
+            M('cost_ratio', 20.0, '水電瓦斯（中位數）', '營業額', '2023', note='水電占營收比')],
    calculation_method='店租 48,000 美元＝月租中位數 4,000 美元 ×12（本站換算）。各比例均為報告的中位數。',
    case_limitations='回覆率只有 6%，樣本為協會會員，可能偏向經營較好的業者；報告沒有設備投資金額，因此無法算投資報酬率。',
    taiwan_applicability='台灣已有市場但規模有限', taiwan_notes='台灣自助洗衣店密度高、單價較低（洗一次約 60–100 元），美國的營收規模不可直接套用；本站台灣基準情境另行試算。'),

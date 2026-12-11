@@ -609,6 +609,246 @@
    "alt": "桌上的筆記型電腦（情境示意）",
    "pos": "50% 50%",
    "from": "p8:computer-rental"
+  },
+  "k-gpu-compute-rental": {
+   "i": 1,
+   "alt": "GPU 伺服器（情境示意）",
+   "pos": "50% 50%",
+   "from": "p8:gpu-compute-rental"
+  },
+  "k-server-rental": {
+   "i": 4,
+   "alt": "機櫃中的伺服器（情境示意）",
+   "pos": "50% 50%",
+   "from": "p8:server-rental"
+  },
+  "k-medical-equipment-leasing": {
+   "i": 0,
+   "alt": "醫療監視器設備（情境示意）",
+   "pos": "50% 50%",
+   "from": "p8:medical-equipment-leasing"
+  },
+  "k-rehab-aid-rental": {
+   "i": 6,
+   "alt": "輪椅（情境示意）",
+   "pos": "50% 50%",
+   "from": "p8:rehab-aid-rental"
+  },
+  "k-camping-gear-rental": {
+   "i": 6,
+   "alt": "露營帳篷（情境示意）",
+   "pos": "50% 50%",
+   "from": "p8:camping-gear-rental"
+  },
+  "k-sports-gear-rental": {
+   "i": 1,
+   "alt": "滑雪用品租借店（情境示意）",
+   "pos": "50% 50%",
+   "from": "p8:sports-gear-rental"
+  },
+  "k-golf-club-rental": {
+   "i": 0,
+   "alt": "高爾夫球桿（情境示意）",
+   "pos": "50% 50%",
+   "from": "p8:golf-club-rental"
+  },
+  "k-appliance-rental": {
+   "i": 1,
+   "alt": "陳列洗衣機的家電行（情境示意）",
+   "pos": "50% 50%",
+   "from": "p8:appliance-rental"
+  },
+  "k-instrument-rental": {
+   "i": 1,
+   "alt": "電吉他（情境示意）",
+   "pos": "50% 50%",
+   "from": "p8:instrument-rental"
+  },
+  "k-game-console-rental": {
+   "i": 1,
+   "alt": "遊戲主機（情境示意）",
+   "pos": "50% 50%",
+   "from": "p8:game-console-rental"
+  },
+  "k-luxury-bag-rental": {
+   "i": 6,
+   "alt": "名牌手提包（情境示意）",
+   "pos": "50% 50%",
+   "from": "p8:luxury-bag-rental"
+  },
+  "k-wedding-dress-rental": {
+   "i": 7,
+   "alt": "婚紗店展示的禮服（情境示意）",
+   "pos": "50% 50%",
+   "from": "p8:wedding-dress-rental"
+  },
+  "k-event-equipment-rental": {
+   "i": 6,
+   "alt": "宴會桌椅與布置（情境示意）",
+   "pos": "50% 50%",
+   "from": "p8:event-equipment-rental"
+  },
+  "k-diy-tool-rental": {
+   "i": 0,
+   "alt": "電動工具與手工具（情境示意）",
+   "pos": "50% 50%",
+   "from": "p8:diy-tool-rental"
+  },
+  "k-self-service-car-wash": {
+   "i": 4,
+   "alt": "自助洗車場的洗車格（情境示意）",
+   "pos": "50% 50%",
+   "from": "p8:self-service-car-wash"
+  },
+  "k-automated-coffee-kiosk": {
+   "i": 0,
+   "alt": "自助咖啡機台（情境示意）",
+   "pos": "50% 50%",
+   "from": "p8:automated-coffee-kiosk"
+  },
+  "k-water-refill-station": {
+   "i": 3,
+   "alt": "飲水販賣機（情境示意）",
+   "pos": "50% 50%",
+   "from": "p8:water-refill-station"
+  },
+  "k-ice-vending": {
+   "i": 1,
+   "alt": "冰塊販賣機（情境示意）",
+   "pos": "50% 50%",
+   "from": "p8:ice-vending"
+  },
+  "k-self-service-pet-wash": {
+   "i": 0,
+   "alt": "自助寵物洗澡站（情境示意）",
+   "pos": "50% 50%",
+   "from": "p8:self-service-pet-wash"
+  },
+  "k-self-service-parking-lot": {
+   "i": 4,
+   "alt": "平面停車場（情境示意）",
+   "pos": "50% 50%",
+   "from": "p8:self-service-parking-lot"
+  },
+  "k-power-bank-kiosk-host": {
+   "i": 1,
+   "alt": "行動電源租借機（情境示意）",
+   "pos": "50% 50%",
+   "from": "p8:power-bank-kiosk-host"
+  },
+  "k-ground-mounted-solar": {
+   "i": 5,
+   "alt": "地面型太陽能電廠（情境示意）",
+   "pos": "50% 50%",
+   "from": "p8:ground-mounted-solar"
+  },
+  "k-aquavoltaics": {
+   "i": 1,
+   "alt": "水面型太陽能（情境示意）",
+   "pos": "50% 50%",
+   "from": "p8:aquavoltaics"
+  },
+  "k-battery-swap-site-lease": {
+   "i": 1,
+   "alt": "機車電池交換站（情境示意）",
+   "pos": "50% 50%",
+   "from": "p8:battery-swap-site-lease"
+  },
+  "k-small-hydro": {
+   "i": 0,
+   "alt": "小型水力發電廠（情境示意）",
+   "pos": "50% 50%",
+   "from": "p8:small-hydro"
+  },
+  "k-wind-project": {
+   "i": 5,
+   "alt": "風力發電機組（情境示意）",
+   "pos": "50% 50%",
+   "from": "p8:wind-project"
+  },
+  "k-farm-machinery-rental": {
+   "i": 3,
+   "alt": "農用曳引機（情境示意）",
+   "pos": "50% 50%",
+   "from": "p8:farm-machinery-rental"
+  },
+  "k-greenhouse-lease": {
+   "i": 3,
+   "alt": "溫室內部（情境示意）",
+   "pos": "50% 50%",
+   "from": "p8:greenhouse-lease"
+  },
+  "k-smart-farm-equipment": {
+   "i": 1,
+   "alt": "噴灑作業的農業無人機（情境示意）",
+   "pos": "50% 50%",
+   "from": "p8:smart-farm-equipment"
+  },
+  "k-aquaculture-facility": {
+   "i": 1,
+   "alt": "養殖魚塭空拍（情境示意）",
+   "pos": "50% 50%",
+   "from": "p8:aquaculture-facility"
+  },
+  "k-agri-processing-equipment": {
+   "i": 4,
+   "alt": "食品加工機械（情境示意）",
+   "pos": "50% 50%",
+   "from": "p8:agri-processing-equipment"
+  },
+  "k-irrigation-equipment": {
+   "i": 5,
+   "alt": "中心樞軸灌溉設備（情境示意）",
+   "pos": "50% 50%",
+   "from": "p8:irrigation-equipment"
+  },
+  "k-drying-equipment": {
+   "i": 0,
+   "alt": "穀物乾燥與倉儲設備（情境示意）",
+   "pos": "50% 50%",
+   "from": "p8:drying-equipment"
+  },
+  "k-e-book": {
+   "i": 6,
+   "alt": "電子書閱讀器（情境示意）",
+   "pos": "50% 50%",
+   "from": "p8:e-book"
+  },
+  "k-design-assets": {
+   "i": 6,
+   "alt": "設計師在電腦前工作（情境示意）",
+   "pos": "50% 50%",
+   "from": "p8:design-assets"
+  },
+  "k-music-royalties": {
+   "i": 4,
+   "alt": "音樂製作工作室（情境示意）",
+   "pos": "50% 50%",
+   "from": "p8:music-royalties"
+  },
+  "k-book-royalties": {
+   "i": 6,
+   "alt": "書架上的書（情境示意）",
+   "pos": "50% 50%",
+   "from": "p8:book-royalties"
+  },
+  "k-stock-footage": {
+   "i": 2,
+   "alt": "戶外攝影師拍攝影片（情境示意）",
+   "pos": "50% 50%",
+   "from": "p8:stock-footage"
+  },
+  "k-line-stickers": {
+   "i": 1,
+   "alt": "手機聊天畫面（情境示意）",
+   "pos": "50% 50%",
+   "from": "p8:line-stickers"
+  },
+  "k-podcast": {
+   "i": 2,
+   "alt": "Podcast 錄音室麥克風（情境示意）",
+   "pos": "50% 50%",
+   "from": "p8:podcast"
   }
  }
 }

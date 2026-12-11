@@ -538,6 +538,55 @@
   "w": 1200,
   "h": 750
  },
+ "solar-site-lease": {
+  "file": "/pi-img/f-solar-site-lease.svg",
+  "subject": "光電場地出租（屋頂/土地租給業者）收入流程圖：出租土地或屋頂→業者建置光電並售電→固定租金",
+  "license": "本站自製",
+  "w": 1200,
+  "h": 750
+ },
+ "consignment-gear-rental": {
+  "file": "/pi-img/f-consignment-gear-rental.svg",
+  "subject": "器材託租（交給租賃店代租）收入流程圖：寄放閒置器材→租借平台代為出租→出租分潤",
+  "license": "本站自製",
+  "w": 1200,
+  "h": 750
+ },
+ "baby-gear-rental": {
+  "file": "/pi-img/f-baby-gear-rental.svg",
+  "subject": "嬰兒用品出租收入流程圖：購置嬰兒用品→短期出租給家長→租金",
+  "license": "本站自製",
+  "w": 1200,
+  "h": 750
+ },
+ "furniture-rental": {
+  "file": "/pi-img/f-furniture-rental.svg",
+  "subject": "家具出租收入流程圖：購置家具→出租給租屋族或企業→月租金",
+  "license": "本站自製",
+  "w": 1200,
+  "h": 750
+ },
+ "unmanned-store": {
+  "file": "/pi-img/f-unmanned-store.svg",
+  "subject": "無人商店收入流程圖：承租店面→無人收銀與監控系統→商品銷售毛利",
+  "license": "本站自製",
+  "w": 1200,
+  "h": 750
+ },
+ "energy-storage": {
+  "file": "/pi-img/f-energy-storage.svg",
+  "subject": "儲能收入流程圖：投資電池系統→參與電力輔助服務→容量費與電價差",
+  "license": "本站自製",
+  "w": 1200,
+  "h": 750
+ },
+ "cold-storage-rental": {
+  "file": "/pi-img/f-cold-storage-rental.svg",
+  "subject": "冷藏設備出租收入流程圖：出租冷藏空間→農產與食品業者寄存→月租金",
+  "license": "本站自製",
+  "w": 1200,
+  "h": 750
+ },
  "rental-management-service": {
   "file": "/pi-img/f-rental-management-service.svg",
   "subject": "代管服務收入流程圖：取得代管物件→代收租與修繕→管理費",
