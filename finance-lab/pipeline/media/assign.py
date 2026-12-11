@@ -48,7 +48,8 @@ def run() -> dict:
     out = {}
     for e in events:
         m = matcher.match(e, lib, use_ai=True)
-        out[e["id"]] = {k: m[k] for k in ("theme", "institution", "country", "confidence", "method", "candidates")}
+        out[e["id"]] = {**{k: m[k] for k in ("theme", "institution", "country", "confidence", "method", "candidates")},
+                        "top_score": (m.get("scored") or [{}])[0].get("score"), "fallback": m.get("fallback")}
     changed = out != prev.get("events")
     data = {"updated_at": prev.get("updated_at") if not changed else iso(), "events": out}
     if changed or not prev:

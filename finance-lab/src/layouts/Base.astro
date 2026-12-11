@@ -8,11 +8,11 @@ const full = title === 'HOME' ? HOME : `${title}｜${S.name}`;
 const pageTitle = title === 'HOME' ? S.name : title;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const nav: [string, string][] = [
-  ['/learn/', '融資學習中心'], ['/topics/', '八大主題'], ['/policy/fed/', '金融政策'], ['/daily/', '每日金融資訊'], ['/data/', '核心數據'],
+  ['/financing/', '融資百科'], ['/learn/', '學習中心'], ['/lab/', '槓桿實驗室'], ['/daily/', '每日金融'], ['/data/', '資金成本'],
   ['/tools/', '免費工具'], ['/glossary/', '名詞字典'], ['/about/', '關於 Simon'],
 ];
 const seg = '/' + (Astro.url.pathname.split('/')[1] || '') + '/';
-const on = (u: string) => (u === '/policy/fed/' ? seg === '/policy/' : u.startsWith(seg) && seg !== '//');
+const on = (u: string) => (u === '/financing/' ? seg === '/financing/' || seg === '/instruments/' : u.startsWith(seg) && seg !== '//');
 const ogAbs = new URL(ogImage, Astro.site).href;
 const org = {
   '@context': 'https://schema.org', '@type': 'Organization', '@id': new URL('/#org', Astro.site).href,
@@ -88,11 +88,11 @@ const api = import.meta.env.PUBLIC_API_BASE || S.api.base;
   <footer class="foot">
     <div class="wrap">
       <div class="cols">
-        <div><h4>{S.name}</h4><p>{S.slogan}<br />免費金融與融資教育，不推薦個股、不賣金融商品、不做貸款媒合。</p></div>
-        <div><h4>學習</h4><ul><li><a href="/topics/">八大金融主題</a></li><li><a href="/learn/mortgage/">房屋融資</a></li><li><a href="/learn/credit/">個人信用及銀行授信</a></li><li><a href="/learn/asset/">資產融資</a></li><li><a href="/learn/business/">企業融資</a></li><li><a href="/learn/tech/">科技業金融知識</a></li><li><a href="/learn/risk/">金融風險教育</a></li><li><a href="/guides/">免費金融指南</a></li></ul></div>
-        <div><h4>資訊</h4><ul><li><a href="/policy/fed/">美國聯準會政策</a></li><li><a href="/policy/cbc/">台灣央行政策</a></li><li><a href="/policy/fsc/">台灣金融監理</a></li><li><a href="/daily/">每日金融資訊</a></li><li><a href="/data/">核心經濟數據</a></li><li><a href="/calendar/">金融政策行事曆</a></li></ul></div>
-        <div><h4>電子報</h4><ul><li><a href="/newsletter/">訂閱 Simon 金融早報</a></li><li><a href="/newsletter/archive/">歷史存檔</a></li><li><a href="/newsletter/preferences/">訂閱偏好設定</a></li><li><a href="/newsletter/unsubscribe/">取消訂閱</a></li></ul></div>
-        <div><h4>透明度</h4><ul><li><a href="/sources/">官方資料來源</a></li><li><a href="/editorial/">編輯與查證政策</a></li><li><a href="/privacy/">隱私權政策</a></li><li><a href="/disclaimer/">金融教育免責聲明</a></li><li><a href="/report/">內容錯誤回報</a></li><li><a href="/credits/">圖片來源與授權</a></li><li><a href="/status/">排程健康狀態</a></li></ul></div>
+        <div><h2 class="fh">{S.name}</h2><p>{S.slogan}<br />免費金融與融資教育，不推薦個股、不賣金融商品、不做貸款媒合。</p></div>
+        <div><h2 class="fh">學習</h2><ul><li><a href="/financing/">融資百科（十二大分類）</a></li><li><a href="/lab/">金融槓桿風險實驗室</a></li><li><a href="/topics/">八大金融主題</a></li><li><a href="/learn/mortgage/">房屋融資</a></li><li><a href="/learn/credit/">個人信用及銀行授信</a></li><li><a href="/learn/asset/">資產融資</a></li><li><a href="/learn/business/">企業融資</a></li><li><a href="/learn/tech/">科技業金融知識</a></li><li><a href="/learn/risk/">金融風險教育</a></li><li><a href="/guides/">免費金融指南</a></li></ul></div>
+        <div><h2 class="fh">資訊</h2><ul><li><a href="/policy/fed/">美國聯準會政策</a></li><li><a href="/policy/cbc/">台灣央行政策</a></li><li><a href="/policy/fsc/">台灣金融監理</a></li><li><a href="/daily/">每日金融資訊</a></li><li><a href="/data/">核心經濟數據</a></li><li><a href="/calendar/">金融政策行事曆</a></li></ul></div>
+        <div><h2 class="fh">電子報</h2><ul><li><a href="/newsletter/">訂閱 Simon 金融早報</a></li><li><a href="/newsletter/archive/">歷史存檔</a></li><li><a href="/newsletter/preferences/">訂閱偏好設定</a></li><li><a href="/newsletter/unsubscribe/">取消訂閱</a></li></ul></div>
+        <div><h2 class="fh">透明度</h2><ul><li><a href="/sources/">官方資料來源</a></li><li><a href="/editorial/">編輯與查證政策</a></li><li><a href="/privacy/">隱私權政策</a></li><li><a href="/disclaimer/">金融教育免責聲明</a></li><li><a href="/report/">內容錯誤回報</a></li><li><a href="/credits/">圖片來源與授權</a></li><li><a href="/status/">排程健康狀態</a></li></ul></div>
       </div>
       <p class="disc">本站內容僅供金融教育參考，不構成投資、貸款、保險或稅務建議；實際條件以金融機構與主管機關公告為準。營運主體：{S.operator.entity}｜聯絡：<a href={`mailto:${S.operator.contactEmail}`}>{S.operator.contactEmail}</a>｜© {new Date().getFullYear()} {S.nameEn}</p>
     </div>

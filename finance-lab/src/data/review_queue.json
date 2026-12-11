@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-11T19:44:44+08:00",
+ "updated_at": "2026-12-11T22:58:20+08:00",
  "items": [
   {
    "id": "a6ea598a526f",
@@ -249,37 +249,6 @@
    "review_status": "pending"
   },
   {
-   "id": "a0c3e1be77e8",
-   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm",
-   "url_key": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm",
-   "title": "Federal Reserve issues FOMC statement",
-   "institution": "Federal Reserve Board",
-   "country": "US",
-   "topic": "fed",
-   "source_id": "fed_press_all",
-   "published": "2026-10-29T02:00:00+08:00",
-   "collected_at": "2026-12-08T13:36:33+08:00",
-   "extract": null,
-   "scores": {
-    "financing": 30,
-    "taiwan": 70,
-    "credibility": 100,
-    "education": 40,
-    "timeliness": 70
-   },
-   "score": 57.5,
-   "method": "rule",
-   "content_hash": "23967210609272a1",
-   "tier": "yellow",
-   "checks": [
-    "✓ 來源連結有效且可讀取",
-    "✓ 發布日期 2026-10-29",
-    "△ 涉及政策變更或法規，需人工審核"
-   ],
-   "newsletter_candidate": false,
-   "review_status": "pending"
-  },
-  {
    "id": "7400cab4847e",
    "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916b.htm",
    "url_key": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916b.htm",
@@ -458,6 +427,47 @@
    "checks": [
     "✓ 來源連結有效且可讀取",
     "✓ 發布日期 2026-12-11",
+    "△ 涉及政策變更或法規，需人工審核"
+   ],
+   "newsletter_candidate": false,
+   "review_status": "pending"
+  },
+  {
+   "id": "0d2431297979",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209b.htm",
+   "url_key": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209b.htm",
+   "title": "Federal Reserve Board and Federal Open Market Committee release economic projections from the December 8-9 FOMC meeting",
+   "institution": "Federal Reserve Board",
+   "country": "US",
+   "topic": "fed",
+   "source_id": "fed_press_all",
+   "published": "2026-12-10T03:00:00+08:00",
+   "collected_at": "2026-12-11T22:58:10+08:00",
+   "extract": null,
+   "scores": {
+    "financing": 30,
+    "taiwan": 70,
+    "credibility": 100,
+    "education": 40,
+    "timeliness": 70
+   },
+   "score": 57.5,
+   "method": "rule",
+   "content_hash": "d7890b221fd85084",
+   "verification": {
+    "rules": [
+     "✓ 來源連結有效且可讀取",
+     "✓ 發布日期 2026-12-10"
+    ],
+    "facts": [
+     "— 未做 AI 萃取：只發布官方標題與原文連結，沒有需要查證的摘要"
+    ]
+   },
+   "tier": "yellow",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-12-10",
+    "— 未做 AI 萃取：只發布官方標題與原文連結，沒有需要查證的摘要",
     "△ 涉及政策變更或法規，需人工審核"
    ],
    "newsletter_candidate": false,

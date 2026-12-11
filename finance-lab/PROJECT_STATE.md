@@ -1,4 +1,14 @@
-# PROJECT_STATE（最後更新 2026-12-09 10:30 台北）
+# PROJECT_STATE（最後更新 2026-12-10 00:25 台北）
+
+## V6.0 融資百科（同一分支 `feat/finance-v53`，PR #7 一併包含 V5.3＋V6.0）
+- 十二大分類、60 種工具資料庫、20 套工具、槓桿實驗室、四個專區已完成並測試；誠實評分 84/100。
+- 資料庫來源：research/instruments.py（修改後執行 `python3 research/instruments.py` 重新產生 JSON）。
+
+
+## V5.3 品質衝刺（功能分支 `feat/finance-v53`）
+- V5.2（PR #6）已於 2026-12-09 10:35 合併上線並驗證。
+- V5.3 內容見 CHANGELOG 0.4.0、TEST_REPORT「V5.3」、docs/DATA_VERIFICATION.md、docs/IMAGE_MATCHING.md。誠實評分 84/100。
+
 
 ## V5.2 營運品質升級（功能分支 `feat/finance-v52`，待 Simon 合併上線）
 - V5.1（PR #5）已於 2026-12-08 合併上線並驗證。

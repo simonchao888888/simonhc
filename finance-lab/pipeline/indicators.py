@@ -4,12 +4,12 @@ from __future__ import annotations
 import re, urllib.parse
 from datetime import date
 from . import parsers
-from .common import REG, FetchError, fetch, iso, load, log, now, save
+from .common import DATA, REG, ROOT, FetchError, fetch, iso, load, log, now, save
 from .health import record
 
 FRED = "https://fred.stlouisfed.org/graph/fredgraph.csv?id={series}&cosd={start}"
 # 超過這個天數仍無新一期資料，就標示「資料延遲」（政策利率屬事件型：數值持續有效，以擷取時間判斷）
-STALE_DAYS = {"daily": 14, "monthly": 100, "quarterly": 200}
+STALE_DAYS = {"daily": 10, "monthly": 100, "quarterly": 200}  # 個別指標可在 sources.json 以 stale_days 覆寫（例如逾放比官方本來就落後 2 個月）
 
 
 def _yoy(obs: list[tuple[str, float]]) -> list[tuple[str, float]]:
@@ -39,9 +39,42 @@ def fetch_fred(series: list[str], start: str) -> dict:
     return parsers.fred_csv(raw)
 
 
+CODES = {"cbc_fx_api": "央行 OpenData FTDOpenData_Day（備援 FRED DEXTAUS）", "cbc_press": "央行新聞稿附表：五大銀行新承做放款利率—購屋貸款",
+         "cbc_rates_page": "央行貼放利率頁：重貼現率", "dgbas_opendata": "主計總處 CPI 開放資料（data.gov.tw 6019）：總指數年增率",
+         "datagov_consumer_loans": "央行 EF99M01.csv：消費者貸款-購置住宅貸款-原始值"}
+
+
+def code_of(ind: dict) -> str:
+    if ind["source_id"] == "fred_csv":
+        return "FRED " + ", ".join(ind["series"])
+    if ind.get("csv"):
+        return f'央行 {ind["csv"].rsplit("/", 1)[-1]}：{ind["column"]}'
+    return CODES.get(ind["source_id"], ind["source_id"])
+
+
+def _apply_fomc(out: dict) -> None:
+    """FRED 的目標區間序列通常晚 1–2 天更新。若本站已收錄更新的 FOMC 聲明（規則擷取、數字逐字取自原文），
+    以聲明為準，並註明來源；生效日為聲明隔日（Fed 慣例：effective 次一日）。"""
+    from datetime import date, timedelta
+    evs = [e for e in load("events.json", {"items": []})["items"] if (e.get("decision") or {}).get("bank") == "Fed"]
+    if not evs:
+        return
+    d = max(evs, key=lambda e: e["decision"]["published"])["decision"]
+    try:
+        eff = (date.fromisoformat(d["published"]) + timedelta(days=1)).isoformat()
+    except ValueError:
+        return
+    hist = out.get("history") or []
+    if hist and eff > hist[-1]["date"] and [d["lo"], d["hi"]] != out.get("value"):
+        hist.append({"date": eff, "lo": d["lo"], "hi": d["hi"]})
+        out.update(value=[d["lo"], d["hi"]], period=eff, history=hist[-24:],
+                   note=f"依 {d['published']} FOMC 聲明更新（FRED 尚未更新此序列）：{d['quote'][:120]}")
+
+
 def build_one(ind: dict, prev: dict | None) -> dict:
     start = f"{date.today().year - 6}-01-01"
     out = {k: ind[k] for k in ("id", "name", "unit", "kind", "freq", "origin", "page", "explain", "group", "release") if k in ind}
+    out["series_code"] = code_of(ind)
     if ind.get("pending"):
         out.update(status="pending", note="機器可讀的官方端點尚未完成驗證，暫不顯示數值（見 BLOCKERS.md）。")
         return out
@@ -55,6 +88,8 @@ def build_one(ind: dict, prev: dict | None) -> dict:
             changes = [p for i, p in enumerate(pts) if i == 0 or (p[1], p[2]) != (pts[i - 1][1], pts[i - 1][2])]
             last = pts[-1]
             out.update(value=[last[1], last[2]], period=last[0], history=[{"date": d, "lo": a, "hi": b} for d, a, b in changes[-24:]])
+            if ind["id"] == "fed_target":
+                _apply_fomc(out)
         else:
             obs = [(d, v) for d, v in data[ind["series"][0]] if v is not None]
             if ind["freq"] == "daily":
@@ -146,7 +181,7 @@ def is_stale(ind: dict) -> bool:
     if not ind.get("period") or ind["freq"] == "event":
         return False
     d = date.fromisoformat(ind["period"][:10] if len(ind["period"]) >= 10 else ind["period"] + "-01")
-    return (now().date() - d).days > STALE_DAYS.get(ind["freq"], 90)
+    return (now().date() - d).days > ind.get("stale_days", STALE_DAYS.get(ind["freq"], 90))
 
 
 def run() -> dict:
@@ -157,7 +192,7 @@ def run() -> dict:
             x = build_one(ind, prev.get(ind["id"]))
             if x.get("status") == "ok":
                 ok += 1
-                x["stale"] = is_stale(x)
+                x["stale"] = is_stale({**x, **({"stale_days": ind["stale_days"]} if "stale_days" in ind else {})})
                 record(ind["source_id"], True)
             items.append(x)
         except Exception as e:  # noqa: BLE001 —— 單一指標失敗不影響其他指標
@@ -172,4 +207,10 @@ def run() -> dict:
             log("indicators", "error", f"{ind['id']}: {e}")
     save("indicators.json", {"updated_at": iso(), "items": items})
     log("indicators", "ok" if bad == 0 else "partial", f"成功 {ok}、失敗 {bad}")
+    try:  # 每次擷取後重新產生數據查證報告
+        from . import data_report
+        if DATA.resolve() == (ROOT / "src/data").resolve():
+            data_report.main()
+    except Exception as e:  # noqa: BLE001
+        log("indicators", "warn", f"數據查證報告產生失敗：{e}")
     return {"ok": ok, "bad": bad}

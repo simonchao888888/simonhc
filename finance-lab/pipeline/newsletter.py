@@ -55,6 +55,30 @@ def pick_quiz(day: date, slug: str | None) -> dict | None:
     return own[0] if own else items[day.toordinal() % len(items)]
 
 
+LEVERAGE_TIPS = [
+    {"title": "槓桿倍數＝總資產 ÷ 自有資金", "body": "5 倍槓桿代表資產下跌 20% 自有資金就歸零。先算出你的倍數，再決定能承受多大的波動。", "url": f"{SITE}/tools/leverage/"},
+    {"title": "短期債務比例越高，再融資風險越大", "body": "1 年內到期的借款越多，越依賴「借新還舊」。利率上升或銀行緊縮時，最先出問題的就是短債。", "url": f"{SITE}/tools/debt-maturity/"},
+    {"title": "擔保品下跌時，追繳不等你", "body": "股票或債券質押的維持率跌破門檻就要補繳，否則可能被處分。先算出擔保品再跌多少會被追繳。", "url": f"{SITE}/tools/pledge/"},
+    {"title": "利率上升 1 個百分點，月付增加多少？", "body": "機動利率借款的月付會跟著利率走。用壓力測試看月付占收入比例是否仍在可承受範圍。", "url": f"{SITE}/tools/rate-stress/"},
+    {"title": "複合風險比單一風險可怕", "body": "資產下跌、利率上升、收入減少常常同時發生。壓力測試請一起看，而不是只看一種情境。", "url": f"{SITE}/lab/"},
+]
+
+
+def pick_instrument(day: date) -> dict | None:
+    """每日一種融資工具：依日期輪播 60 種資金工具（高風險警示類只在每月 1 日以防詐主題出現）"""
+    items = load("instruments.json", {"items": []}).get("items", [])
+    pool = [i for i in items if i.get("is_funding_source")]
+    if not pool:
+        return None
+    if day.day == 1:
+        warn = [i for i in items if not i.get("is_funding_source")]
+        if warn:
+            pool = warn
+    i = pool[day.toordinal() % len(pool)]
+    return {"title": f"{i['name_zh_tw']}（{i['name_en']}）", "body": f"{i['summary']} 契約類型：{i['contract_type']}。主要風險：{'、'.join(i['risk_dimensions'])}。",
+            "url": f"{SITE}/instruments/{i['instrument_id']}/"}
+
+
 MONITOR = ["fed_target", "us_10y", "us_10y2y", "tw_rediscount", "tw_mortgage_rate", "tw_interbank", "tw_m2", "usd_twd"]
 
 
@@ -98,9 +122,7 @@ def pick_images(lead: list[dict], art: dict | None) -> tuple[dict | None, dict]:
 
     cover = None
     if lead:
-        theme = (asg.get(lead[0]["id"]) or {}).get("theme") or matcher.classify(lead[0])["theme"]
-        photos = sorted((a for a in lib.values() if a["category"] == theme and a.get("tier") in (2, 3) and "banner" in a.get("roles", [])), key=lambda a: a["asset_id"])
-        cover = first_free([a["asset_id"] for a in photos] + cands(lead[0]))
+        cover = first_free(cands(lead[0]))  # V5.3：封面也只用配對引擎 80 分以上的候選（或品牌插圖）
     elif art:
         cover = first_free([art.get("cover") or ""] + [a["asset_id"] for a in lib.values() if a["category"] == (art.get("theme") or "banking") and a.get("tier") in (2, 3)])
     for e in lead[:2]:
@@ -141,6 +163,7 @@ def build(day: date | None = None) -> dict:
     # 只收綠色（或已審核通過）且 ≥80 分的事件；週末放寬到 7 天做一週回顧
     window = (day - timedelta(days=7)).isoformat() if weekend else since
     fresh = [e for e in events if (e.get("published") or "")[:10] >= window and e.get("newsletter_candidate")]
+    fresh.sort(key=lambda e: (e.get("importance") != "rate_decision", ))  # 央行利率決議永遠排第一（穩定排序，其餘維持時間順序）
     glob_ = [e for e in fresh if e["country"] != "TW"][:4]
     tw = [e for e in fresh if e["country"] == "TW"][:4]
     mode = "weekly_review" if weekend and fresh else "knowledge_special" if weekend else "daily" if fresh else "knowledge_feature"
@@ -155,9 +178,9 @@ def build(day: date | None = None) -> dict:
     quiz = pick_quiz(day, art and art["slug"])
 
     def ev(e):
-        ex = e.get("extract") or {}
-        return {"title": e["title"], "institution": e["institution"], "date": (e.get("published") or "")[:10], "url": e["url"],
-                "summary": ex.get("summary_zh"), "impact": ex.get("financing_impact"), "web": f"{SITE}/daily/#{e['id']}"}
+        ex = (not e.get("needs_review_extract") and e.get("extract")) or {}
+        return {"title": ex.get("title_zh") or e["title"], "institution": e["institution"], "date": (e.get("published") or "")[:10], "url": e["url"],
+                "summary": e.get("decision_summary") or ex.get("summary_zh"), "impact": ex.get("financing_impact"), "web": f"{SITE}/daily/#{e['id']}"}
 
     sections = [
         {"no": "01", "title": "全球金融政策", "items": [ev(e) for e in glob_], "empty": "過去 24 小時沒有新的已查證全球金融政策公告。"},
@@ -172,14 +195,19 @@ def build(day: date | None = None) -> dict:
         sections[0]["empty"] = "今天沒有新的已查證重大官方公告，本期以已查證的金融教育專題為主。"
         sections = [sections[2], sections[0], sections[1], *sections[3:]]
     label = {"daily": "", "weekly_review": "｜週末一週回顧", "knowledge_special": "｜週末知識專題", "knowledge_feature": "｜今日知識專題"}[mode]
-    lead_title = (glob_ + tw)[0]["title"] if (glob_ + tw) else (art["title"] if art else "今日金融知識")
+    lead_title = ((glob_ + tw)[0].get("decision_summary") or (glob_ + tw)[0]["title"]) if (glob_ + tw) else (art["title"] if art else "今日金融知識")
     leads = [x for x in (glob_[:1] + tw[:1]) if x]
     cover, per = pick_images(leads, art)
     for s_ in sections:
         for x, e in zip(s_.get("items") or [], (glob_ if s_["no"] == "01" else tw if s_["no"] == "02" else [])):
             if per.get(e["id"]):
                 x["image"] = per[e["id"]]
-    for k, s_ in enumerate(sections, 1):  # 教育專題調到第一時重新編號
+    inst = pick_instrument(day)
+    if inst:  # V6.0：每日一種融資工具（放在第 2 欄）＋金融槓桿風險提醒（放在測驗前）
+        sections.insert(1, {"no": "", "title": "每日一種融資工具", "note": inst})
+    qi = next((k for k, x in enumerate(sections) if "quiz" in x), len(sections))
+    sections.insert(qi, {"no": "", "title": "金融槓桿風險提醒", "note": LEVERAGE_TIPS[day.toordinal() % len(LEVERAGE_TIPS)]})
+    for k, s_ in enumerate(sections, 1):  # 重新編號
         s_["no"] = f"{k:02d}"
     subject = f"Simon 金融早報 第 {number} 期{label}：{lead_title[:40]}"
     issue = {"date": day.isoformat(), "number": number, "mode": mode, "subject": subject, "sections": sections,
@@ -229,7 +257,7 @@ def render_html(i: dict) -> str:
         elif "calendar" in s:
             body = ("<ul style=\"margin:0;padding-left:20px\">" + "".join(f"<li>{E(c['date'])}（{WEEKDAY[date.fromisoformat(c['date']).weekday()]}）{E(c['title'])}</li>" for c in s["calendar"]) + "</ul>") if s["calendar"] else f'<p style="color:#5A6675">{E(s["empty"])}</p>'
         elif "note" in s and s["note"]:
-            body = f'<p style="margin:0 0 6px"><b>{E(s["note"]["title"])}</b></p><p style="margin:0">{E(s["note"]["body"])}</p>' + (f'<p style="margin:6px 0 0"><a href="{SITE}/articles/{E(s["note"]["article"])}/" style="color:#2457A6;font-size:13px">延伸閱讀 →</a></p>' if s["note"].get("article") else "")
+            body = f'<p style="margin:0 0 6px"><b>{E(s["note"]["title"])}</b></p><p style="margin:0">{E(s["note"]["body"])}</p>' + (f'<p style="margin:6px 0 0"><a href="{SITE}/articles/{E(s["note"]["article"])}/" style="color:#2457A6;font-size:13px">延伸閱讀 →</a></p>' if s["note"].get("article") else "") + (f'<p style="margin:6px 0 0"><a href="{E(s["note"]["url"])}" style="color:#2457A6;font-size:13px">看完整說明與試算 →</a></p>' if s["note"].get("url") else "")
         elif "quiz" in s and s["quiz"]:
             q = s["quiz"]
             body = (f'<p style="margin:0 0 6px"><b>{E(q["q"])}</b></p><ol type="A" style="margin:0 0 10px;padding-left:22px">' + "".join(f"<li>{E(o)}</li>" for o in q["options"]) + "</ol>"
@@ -266,7 +294,7 @@ def render_text(i: dict) -> str:
         elif "calendar" in s:
             out += [f"・{c['date']} {c['title']}" for c in s["calendar"]] or [s["empty"]]
         elif "note" in s and s["note"]:
-            out += [s["note"]["title"], s["note"]["body"]]
+            out += [s["note"]["title"], s["note"]["body"], *([s["note"]["url"]] if s["note"].get("url") else [])]
         elif "quiz" in s and s["quiz"]:
             q = s["quiz"]
             out += [q["q"], *[f"  {'ABCD'[k]}. {o}" for k, o in enumerate(q["options"])], f"答案：{'ABCD'[q['answer']]}。{q['explain']}"]

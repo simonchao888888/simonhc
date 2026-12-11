@@ -543,7 +543,8 @@
       "page": "https://www.cbc.gov.tw/tw/lp-302-1.html",
       "transform": "level",
       "explain": "台銀、合庫銀、土銀、華銀、一銀當月新承做購屋貸款的加權平均利率，約於次月下旬公布。它是平均值，不等於任何個人可取得的利率。",
-      "release": "央行每月下旬公布上月資料"
+      "release": "央行每月下旬公布上月資料",
+      "stale_days": 95
     },
     {
       "id": "tw_mortgage_balance",
@@ -556,7 +557,8 @@
       "page": "https://data.gov.tw/dataset/6549",
       "transform": "level",
       "explain": "全體金融機構購置住宅貸款的期底餘額（原始單位百萬元，本站換算為億元）。",
-      "release": "央行每月下旬公布上月底資料"
+      "release": "央行每月下旬公布上月底資料",
+      "stale_days": 95
     },
     {
       "id": "usd_twd",
@@ -659,7 +661,8 @@
       "transform": "level",
       "group": "tw",
       "explain": "銀行之間隔夜借錢的加權平均利率，是台灣短期資金鬆緊最直接的溫度計，通常貼近央行政策利率走勢。",
-      "release": "央行每月下旬公布上月月均"
+      "release": "央行每月下旬公布上月月均",
+      "stale_days": 95
     },
     {
       "id": "tw_m2",
@@ -675,7 +678,8 @@
       "transform": "level",
       "group": "tw",
       "explain": "M2（現金＋各類存款等）日平均餘額較去年同月的成長率，反映市場資金的寬鬆程度。央行每月約 23 日公布。",
-      "release": "央行每月 23 日前後公布上月資料"
+      "release": "央行每月 23 日前後公布上月資料",
+      "stale_days": 95
     },
     {
       "id": "tw_npl",
@@ -691,7 +695,8 @@
       "transform": "level",
       "group": "tw",
       "explain": "逾期放款占放款總額的比率，衡量銀行資產品質。比率愈低代表借款人整體還款狀況愈好；它是全體平均，不代表個別銀行。",
-      "release": "金管會／央行每月公布，約落後 1–2 個月"
+      "release": "金管會／央行每月公布，約落後 1–2 個月",
+      "stale_days": 135
     },
     {
       "id": "tw_10y",
@@ -707,7 +712,8 @@
       "transform": "level",
       "group": "tw",
       "explain": "台灣長期無風險利率的參考，影響壽險、債券基金與長天期放款定價。",
-      "release": "央行每月公布上月資料"
+      "release": "央行每月公布上月資料",
+      "stale_days": 95
     }
   ]
 }
