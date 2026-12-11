@@ -100,7 +100,8 @@ def decision_summary(f: dict) -> str:
     if f["bank"] == "Fed":
         chg = f"{'調升' if f['change_bp'] > 0 else '調降'} {abs(f['change_bp'])} 個基點（{abs(f['change_bp']) / 100:g} 個百分點）" if f["change_bp"] else "維持不變"
         vote = f"，投票 {f['vote']}" if f.get("vote") else ""
-        return f"聯準會 FOMC 宣布聯邦資金利率目標區間{chg}，新區間為 {f['lo']:.2f}%–{f['hi']:.2f}%{vote}。"
+        rng = f"新區間為 {f['lo']:.2f}%–{f['hi']:.2f}%" if f["change_bp"] else f"維持在 {f['lo']:.2f}%–{f['hi']:.2f}%"
+        return f"聯準會 FOMC 宣布聯邦資金利率目標區間{chg if f['change_bp'] else '不變'}，{rng}{vote}。"
     return f"中央銀行理監事會決議重貼現率{f['action'] if f['action'] != '升息' else '調升'}，現為年息 {f['rate']:g}%。"
 
 
@@ -269,6 +270,9 @@ def run(max_new: int = 25) -> dict:
                      newsletter_candidate=True, score=max(q.get("score", 0), 95))
             q.setdefault("checks", []).append("✓ 官方利率決議：規則擷取，數字逐字取自原文")
             events.append(q); queue.remove(q); counts["green"] += 1
+    for e in events:  # 摘要文字規則更新時，重算既有決議的摘要（數字不變）
+        if e.get("decision"):
+            e["decision_summary"] = decision_summary(e["decision"])
     counts["backfill"] = backfill(events, slugs)
     # 套用人工審核決定：通過的黃色內容才移到已發布
     dec = apply_decisions(queue)
