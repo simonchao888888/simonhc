@@ -450,6 +450,36 @@
   "id": "national-pension"
  },
  {
+  "name": "雅房出租",
+  "cat": "realestate",
+  "status": "draft",
+  "id": "room-rental"
+ },
+ {
+  "name": "學生套房出租（大學周邊）",
+  "cat": "realestate",
+  "status": "draft",
+  "id": "student-housing"
+ },
+ {
+  "name": "企業宿舍出租（含移工宿舍）",
+  "cat": "realestate",
+  "status": "draft",
+  "id": "corporate-dormitory"
+ },
+ {
+  "name": "共居住宅（共生公寓）",
+  "cat": "realestate",
+  "status": "draft",
+  "id": "co-living"
+ },
+ {
+  "name": "整棟透天分層出租",
+  "cat": "realestate",
+  "status": "draft",
+  "id": "townhouse-split-rental"
+ },
+ {
   "name": "市值型 ETF 配息",
   "cat": "finance",
   "status": "pending",
