@@ -4,7 +4,7 @@ from vlib import R, F, cap
 C = dict(principalRisk=3, liquidity=1, passivity=4, rciCapital=4, rciSystem=4, recessionRisk=1)
 ELEC = "售電收入屬營利事業所得；個人設置屋頂型小型案場另有規定，請洽國稅局。"
 
-R(id="ground-mounted-solar", seed="地面型光電", name="地面型太陽光電", en="Ground-Mounted Solar", cat20="energy",
+R(id="ground-mounted-solar", seed="地面光電", name="地面型太陽光電", en="Ground-Mounted Solar", cat20="energy",
   summary="地面型光電以 20 年躉購（FIT）售電，115 年度費率維持 114 年第二期水準；真正難關是土地取得、農地法規與併網，專區推動 8 年併網面積僅 18%。",
   how="自行或與開發商合作，在合法區位設置光電並與台電簽 20 年躉購契約，或轉供售給企業。",
   income="售電收入（FIT 或綠電轉供）。",

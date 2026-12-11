@@ -900,6 +900,54 @@
   "id": "water-refill-station"
  },
  {
+  "name": "地面型太陽光電",
+  "cat": "business",
+  "status": "draft",
+  "id": "ground-mounted-solar"
+ },
+ {
+  "name": "合規漁電共生（魚塭地主）",
+  "cat": "business",
+  "status": "draft",
+  "id": "aquavoltaics"
+ },
+ {
+  "name": "儲能參與電力交易",
+  "cat": "business",
+  "status": "draft",
+  "id": "energy-storage"
+ },
+ {
+  "name": "再生能源憑證（T-REC）",
+  "cat": "business",
+  "status": "draft",
+  "id": "renewable-energy-certificates"
+ },
+ {
+  "name": "小型水力發電",
+  "cat": "business",
+  "status": "draft",
+  "id": "small-hydro"
+ },
+ {
+  "name": "風力發電專案",
+  "cat": "business",
+  "status": "draft",
+  "id": "wind-project"
+ },
+ {
+  "name": "節能績效保證合約（ESCO）",
+  "cat": "business",
+  "status": "draft",
+  "id": "energy-performance-contract"
+ },
+ {
+  "name": "換電站場地出租",
+  "cat": "business",
+  "status": "draft",
+  "id": "battery-swap-site-lease"
+ },
+ {
   "name": "市值型 ETF 配息",
   "cat": "finance",
   "status": "pending",
