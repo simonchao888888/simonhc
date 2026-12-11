@@ -612,6 +612,60 @@
   "id": "real-estate-fund"
  },
  {
+  "name": "汽車出租（租賃業）",
+  "cat": "business",
+  "status": "draft",
+  "id": "car-rental"
+ },
+ {
+  "name": "豪華車出租",
+  "cat": "business",
+  "status": "draft",
+  "id": "luxury-car-rental"
+ },
+ {
+  "name": "機車出租",
+  "cat": "business",
+  "status": "draft",
+  "id": "scooter-rental"
+ },
+ {
+  "name": "露營車出租",
+  "cat": "business",
+  "status": "draft",
+  "id": "campervan-rental"
+ },
+ {
+  "name": "電動自行車與電動三輪車出租",
+  "cat": "business",
+  "status": "draft",
+  "id": "e-bike-rental"
+ },
+ {
+  "name": "小貨車出租",
+  "cat": "business",
+  "status": "draft",
+  "id": "truck-rental"
+ },
+ {
+  "name": "船舶與遊艇出租",
+  "cat": "business",
+  "status": "draft",
+  "id": "vessel-leasing"
+ },
+ {
+  "name": "貨櫃出租",
+  "cat": "business",
+  "status": "draft",
+  "id": "container-leasing"
+ },
+ {
+  "name": "航空器租賃",
+  "cat": "business",
+  "status": "draft",
+  "id": "aircraft-leasing"
+ },
+ {
   "name": "市值型 ETF 配息",
   "cat": "finance",
   "status": "pending",

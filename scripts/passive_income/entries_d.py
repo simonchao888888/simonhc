@@ -8,3 +8,4 @@ import entries_d2  # noqa 特殊收益與年金
 import entries_d3  # noqa 住宅
 import entries_d3b  # noqa 商用
 import entries_d3c  # noqa 土地與空間
+import entries_d4  # noqa 交通工具
