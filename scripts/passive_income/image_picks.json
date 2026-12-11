@@ -52,7 +52,7 @@
    "pos": "50% 50%"
   },
   "c-fixed-income": {
-   "i": 0,
+   "i": 1,
    "alt": "附有利息票的債券憑證（情境示意）",
    "pos": "50% 50%",
    "from": "v7:c-fixed-income"
@@ -167,7 +167,7 @@
    "pos": "50% 50%"
   },
   "r-ig-bond-etf": {
-   "i": 4,
+   "i": 0,
    "alt": "附息票的債券憑證（情境示意）",
    "pos": "50% 50%",
    "from": "v7:c-fixed-income"
