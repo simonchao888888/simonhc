@@ -605,7 +605,7 @@
      "kind": "op",
      "ref": "c:SaaS 訂閱",
      "cand": "saas",
-     "candEntry": null,
+     "candEntry": "saas",
      "candCat": "software"
     },
     {
@@ -613,7 +613,7 @@
      "kind": "op",
      "ref": "c:API 收費",
      "cand": "paid-api",
-     "candEntry": null,
+     "candEntry": "paid-api",
      "candCat": "software"
     },
     {
@@ -621,7 +621,7 @@
      "kind": "rent",
      "ref": "c:白牌軟體",
      "cand": "white-label-software",
-     "candEntry": null,
+     "candEntry": "white-label-software",
      "candCat": "software"
     },
     {

@@ -3534,5 +3534,125 @@
   "grade": "A",
   "note": "收取報酬對有價證券提供分析意見或推介建議，未經許可即屬違法",
   "accessed": "2026-12-11"
+ },
+ {
+  "id": "apple-sbp",
+  "title": "Apple：App Store Small Business Program",
+  "url": "https://developer.apple.com/app-store/small-business-program/?page=2",
+  "grade": "A",
+  "note": "前一年收益 100 萬美元以下可適用 15% 抽成；超過門檻當年後續交易恢復標準費率",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "revenuecat-google-15",
+  "title": "RevenueCat：Google Play 15% 服務費級距",
+  "url": "https://www.revenuecat.com/blog/engineering/small-business-program",
+  "grade": "B",
+  "note": "Google 每年前 100 萬美元收益抽 15%，超過部分 30%；自動續訂訂閱從第一天 15%",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "rapidapi-fee",
+  "title": "Rapid（RapidAPI）：Payouts and Finance",
+  "url": "https://docs.rapidapi.com/docs/payouts-and-finance",
+  "grade": "A",
+  "note": "API Hub 所有付款收取 25% 市集費（舊版文件為 20%），PayPal 提領費另計",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "trustpilot-rapidapi-25",
+  "title": "Trustpilot：RapidAPI 供應商評論（2026/3）",
+  "url": "https://nl.trustpilot.com/review/rapidapi.com",
+  "grade": "C",
+  "note": "供應商反映費用由 20% 調升至 25%，事前未獲通知",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "n8n-paid-templates",
+  "title": "n8n 官方文件：建立與販售模板",
+  "url": "https://docs.n8n.io/contribute/create-templates",
+  "grade": "A",
+  "note": "須 3 個模板通過審核成為認證創作者後，才能販售付費模板",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "n8n-community-paid",
+  "title": "n8n 社群：付費模板是否有人買",
+  "url": "https://community.n8n.io/t/do-people-actually-pay-for-n8n-templates-or-only-for-someone-to-set-them-up/326627?tl=en",
+  "grade": "C",
+  "note": "社群回覆：『模板＋設定服務』比單純模板好賣得多",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "n8n-affiliate",
+  "title": "n8n 推薦計畫",
+  "url": "https://n8n.io/affiliates",
+  "grade": "A",
+  "note": "推薦 n8n Cloud 訂閱前 12 個月 30% 佣金",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "webflow-template-95",
+  "title": "Webflow：模板創作者計畫更新",
+  "url": "https://webflow.com/blog/template-creator-enhancements",
+  "grade": "A",
+  "note": "Webflow Marketplace 付費模板創作者分得 95%",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "framer-creator",
+  "title": "Framer：Creator Program",
+  "url": "https://www.framer.com/help/articles/how-the-creator-program-works/",
+  "grade": "A",
+  "note": "付費模板創作者保留 100% 銷售收入，另有推薦訂閱佣金",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "freemius-pricing",
+  "title": "Freemius：Our Pricing",
+  "url": "https://freemius.com/help/documentation/getting-started/our-pricing.md",
+  "grade": "A",
+  "note": "基本抽成 4.7%（依月營收遞減），WordPress 產品另加 2.3%；金流費另計",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "freemius-microsaas-2025",
+  "title": "Freemius：2025 State of Micro-SaaS",
+  "url": "https://freemius.com/blog/state-of-micro-saas-2025/",
+  "grade": "B",
+  "note": "有 AI 功能的 SaaS 58% 達損益兩平、無 AI 功能 59%；年繳方案降低流失 30%",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "cws-payments-deprecated",
+  "title": "Chrome for Developers：Chrome Web Store payments deprecation",
+  "url": "https://developer.chrome.com/webstore/cws-payments-deprecation",
+  "grade": "A",
+  "note": "Chrome Web Store 內建付款已停用，須改用第三方金流",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "cws-monetize-disclose",
+  "title": "Chromium Extensions 論壇：第三方收費須揭露（2026）",
+  "url": "https://groups.google.com/a/chromium.org/g/chromium-extensions/c/LUeUGdbQVHk/m/AjH424g2AAAJ",
+  "grade": "B",
+  "note": "可使用第三方服務收費，但須在商店頁揭露付費牆",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "ltn-pdpa-fine",
+  "title": "自由時報：個資法修正罰鍰最高 1,500 萬元（2023）",
+  "url": "https://news.ltn.com.tw/amp/news/politics/breakingnews/4302756",
+  "grade": "A",
+  "note": "企業未盡安全維護義務 2 萬至 200 萬元；情節重大 15 萬至 1,500 萬元；意圖營利違法利用個資最重 5 年徒刑",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "lia-pdpa-2025",
+  "title": "個人資料保護法（114/11/11 修正公布）",
+  "url": "https://law.lia-roc.org.tw/Law/Content?lsid=FL010627",
+  "grade": "A",
+  "note": "主管機關改為個人資料保護委員會；新增外洩通報義務等條文，施行日期由行政院定之",
+  "accessed": "2026-12-11"
  }
 ]
