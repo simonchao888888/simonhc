@@ -13,3 +13,4 @@ import entries_d4b  # noqa 工業設備
 import entries_d5  # noqa 專業器材
 import entries_d5b  # noqa 消費品出租
 import entries_d6  # noqa 自助設備
+import entries_d6b  # noqa 能源
