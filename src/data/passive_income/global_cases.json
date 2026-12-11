@@ -310,7 +310,7 @@
     "management_hours"
    ],
    "income_name": "汽車出租",
-   "research_entry": null,
+   "research_entry": "car-rental",
    "country_name": "美國",
    "flag": "🇺🇸",
    "evidence_label": "平台官方歷史數據",
@@ -408,7 +408,7 @@
     "management_hours"
    ],
    "income_name": "露營車出租",
-   "research_entry": null,
+   "research_entry": "campervan-rental",
    "country_name": "美國",
    "flag": "🇺🇸",
    "evidence_label": "平台宣傳或收益估算",
@@ -709,7 +709,7 @@
     "management_hours"
    ],
    "income_name": "自助停車場",
-   "research_entry": null,
+   "research_entry": "self-service-parking-lot",
    "country_name": "日本",
    "flag": "🇯🇵",
    "evidence_label": "上市公司整體營運數據",
@@ -918,7 +918,7 @@
     "management_hours"
    ],
    "income_name": "地面光電",
-   "research_entry": null,
+   "research_entry": "ground-mounted-solar",
    "country_name": "美國",
    "flag": "🇺🇸",
    "evidence_label": "產業調查統計",
@@ -1003,7 +1003,7 @@
     "management_hours"
    ],
    "income_name": "儲能",
-   "research_entry": null,
+   "research_entry": "energy-storage",
    "country_name": "美國",
    "flag": "🇺🇸",
    "evidence_label": "產業調查統計",
@@ -1207,7 +1207,7 @@
     "management_hours"
    ],
    "income_name": "貨櫃出租",
-   "research_entry": null,
+   "research_entry": "container-leasing",
    "country_name": "全球",
    "flag": "🌐",
    "evidence_label": "上市公司整體營運數據",
@@ -1385,7 +1385,7 @@
     "management_hours"
    ],
    "income_name": "GPU 算力出租",
-   "research_entry": null,
+   "research_entry": "gpu-compute-rental",
    "country_name": "美國",
    "flag": "🇺🇸",
    "evidence_label": "公開租賃開價",
@@ -1698,7 +1698,7 @@
     "management_hours"
    ],
    "income_name": "無人商店",
-   "research_entry": null,
+   "research_entry": "unmanned-store",
    "country_name": "美國",
    "flag": "🇺🇸",
    "evidence_label": "上市公司整體營運數據",
@@ -1793,7 +1793,7 @@
     "management_hours"
    ],
    "income_name": "自助洗車",
-   "research_entry": null,
+   "research_entry": "self-service-car-wash",
    "country_name": "美國",
    "flag": "🇺🇸",
    "evidence_label": "上市公司整體營運數據",

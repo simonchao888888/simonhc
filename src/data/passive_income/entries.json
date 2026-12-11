@@ -12222,5 +12222,6611 @@
   "tw20": "?",
   "lic20": "?",
   "status": "資料不足"
+ },
+ {
+  "id": "car-rental",
+  "seed": "汽車出租",
+  "name": "汽車出租（租賃業）",
+  "en": "Car Rental",
+  "cat20": "vehicles",
+  "summary": "在台灣把車子租給別人開必須是立案的小客車租賃業、掛租賃牌照；個人自用車出租屬違規。美國 Turo 平台每車年均收入約 1 萬美元，但不能直接搬到台灣。",
+  "how": "成立租賃公司或行號、取得小客車租賃業許可與租賃牌照，依日租、月租或長租出租給自駕者。",
+  "income": "租金收入。",
+  "tw": "依汽車運輸業管理規則，小客車租賃業分甲、乙、丙種：甲種限公司組織並可在機場車站設櫃；丙種限一年以上長租；租賃車行照須註記「租賃自用」。國際參考：Turo 美國每車年均收入 10,868 美元（不含車貸、清潔、維修、折舊）。",
+  "minCapital": {
+   "v": null,
+   "note": "依汽車運輸業審核細則的資本額與車輛數規定"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "依車隊規模"
+  },
+  "setupHours": 200,
+  "monthlyHours": 40,
+  "skill": 4,
+  "fixedCosts": [
+   "牌照稅燃料稅",
+   "保險",
+   "停車場",
+   "人力"
+  ],
+  "variableCosts": [
+   "維修",
+   "清潔",
+   "事故"
+  ],
+  "tax": "營利事業所得稅、營業稅。",
+  "law": "汽車運輸業管理規則：以小客車租給他人自行使用屬「小客車租賃業」特許，須申請立案並使用租賃車牌；個人把自用車拿來營業出租屬違規營業。",
+  "financing": "車輛多以分期或融資租賃取得，利息成本高。",
+  "capexReserve": "車輛 3~5 年汰換，折舊是最大成本。",
+  "pros": [
+   "旅遊與商務需求穩",
+   "長租企業客戶穩定"
+  ],
+  "cons": [
+   "特許門檻高",
+   "折舊與事故風險",
+   "與大型租車公司競爭"
+  ],
+  "failures": [
+   "個人用自用車私下出租被開罰",
+   "低估折舊與事故理賠"
+  ],
+  "principalRisk": 4,
+  "liquidity": 2,
+  "passivity": 2,
+  "rciCapital": 2,
+  "rciSystem": 3,
+  "recessionRisk": 4,
+  "scaleCost": "中：每增一台車都要資金與管理。",
+  "steps": [
+   "確認甲乙丙種資格與資本額規定",
+   "取得租賃牌照",
+   "建立訂車、驗車與理賠流程",
+   "以實際出租率估算折舊"
+  ],
+  "facts": [
+   {
+    "k": "租賃業分類",
+    "v": "甲種（公司、可設機場櫃）、乙種、丙種（1 年以上長租）",
+    "src": "tpe-rental-car-99",
+    "date": "2024-01-01"
+   },
+   {
+    "k": "特許規定",
+    "v": "小客車租賃業須向中央公路主管機關申請，資本額與車輛依審核細則",
+    "src": "moj-auto-transport-rules",
+    "date": "2024-01-01"
+   },
+   {
+    "k": "美國 Turo 每車年均收入（海外參考）",
+    "v": "10,868 美元，不含車貸、清潔、維修與折舊",
+    "src": "turo-passive",
+    "date": "2023-06-30"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.4,
+   "label": "出租率下滑加事故維修"
+  },
+  "drawdown": "車輛逐年折舊，二手殘值隨車況下降。",
+  "sources": [
+   "tpe-rental-car-99",
+   "moj-auto-transport-rules",
+   "turo-passive"
+  ],
+  "credibility": "A",
+  "faq": [
+   [
+    "可以把自己的車放到 P2P 平台出租嗎？",
+    "在台灣，以小客車出租給他人自行使用屬小客車租賃業，需立案與租賃牌照，個人自用車出租屬違規營業。"
+   ]
+  ],
+  "cat": "business",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "實體事業",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "rent",
+  "tw20": "C",
+  "lic20": "1",
+  "status": "資料不足"
+ },
+ {
+  "id": "luxury-car-rental",
+  "seed": "豪華車出租",
+  "name": "豪華車出租",
+  "en": "Luxury Car Rental",
+  "cat20": "vehicles",
+  "summary": "單價高的跑車、豪華房車出租，日租金高但車價、保險與折舊更高；同樣須是立案租賃業，事故一次就可能吃掉一年獲利。",
+  "how": "以租賃業身分購入豪華車，提供婚禮、拍攝、商務接待等短租。",
+  "income": "高單價日租金。",
+  "tw": "法規與一般汽車出租相同：須依汽車運輸業管理規則立案為小客車租賃業並掛租賃牌照；租車人自駕須有有效駕照，業者應驗明身分。台灣豪華車租賃市場價格查無公開統計。",
+  "minCapital": {
+   "v": null,
+   "note": "車價數百萬元起＋立案資本"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "依車款"
+  },
+  "setupHours": 200,
+  "monthlyHours": 30,
+  "skill": 4,
+  "fixedCosts": [
+   "高額保險",
+   "牌照稅",
+   "室內停車"
+  ],
+  "variableCosts": [
+   "維修（原廠零件貴）",
+   "事故"
+  ],
+  "tax": "營利事業所得稅、營業稅。",
+  "law": "汽車運輸業管理規則：以小客車租給他人自行使用屬「小客車租賃業」特許，須申請立案並使用租賃車牌；個人把自用車拿來營業出租屬違規營業。",
+  "financing": "多以融資購車，利率與折舊雙重壓力。",
+  "capexReserve": "豪華車折舊快，殘值波動大。",
+  "pros": [
+   "客單價高",
+   "可接婚禮、拍攝等特殊需求"
+  ],
+  "cons": [
+   "事故與詐騙風險高（租車變賣）",
+   "保險費用極高",
+   "需求不穩"
+  ],
+  "failures": [
+   "沒有嚴格查核租車人身分，車輛被侵占",
+   "保險不足以覆蓋事故"
+  ],
+  "principalRisk": 5,
+  "liquidity": 2,
+  "passivity": 2,
+  "rciCapital": 1,
+  "rciSystem": 2,
+  "recessionRisk": 5,
+  "scaleCost": "高。",
+  "steps": [
+   "立案與牌照",
+   "嚴格 KYC 與高額押金",
+   "投保足額險種",
+   "以婚禮、商拍等 B2B 客源為主"
+  ],
+  "facts": [
+   {
+    "k": "租賃業規定",
+    "v": "租車人須持有效駕照；業者應驗明身分",
+    "src": "tpe-rental-car-99",
+    "date": "2024-01-01"
+   },
+   {
+    "k": "特許規定",
+    "v": "須申請小客車租賃業",
+    "src": "moj-auto-transport-rules",
+    "date": "2024-01-01"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.5,
+   "label": "一次重大事故"
+  },
+  "drawdown": "豪華車二手價可能一年跌 20% 以上（依車款，待查證）。",
+  "sources": [
+   "tpe-rental-car-99",
+   "moj-auto-transport-rules"
+  ],
+  "credibility": "A",
+  "faq": [
+   [
+    "豪華車出租賺錢嗎？",
+    "查無台灣公開的營運數據；單價高但折舊、保險與事故風險也高，不適合當被動收入。"
+   ]
+  ],
+  "cat": "business",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "實體事業",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "rent",
+  "tw20": "C",
+  "lic20": "1",
+  "status": "資料不足"
+ },
+ {
+  "id": "scooter-rental",
+  "seed": "機車出租",
+  "name": "機車出租",
+  "en": "Scooter Rental",
+  "cat20": "vehicles",
+  "summary": "觀光區機車出租需求穩，但消費爭議多（車損求償、收費名目）；交通部訂有定型化契約應記載事項，業者的損壞求償有上限。",
+  "how": "在車站、觀光區設點出租燃油或電動機車，按時或按日收費，提供安全帽與保險。",
+  "income": "時租或日租租金。",
+  "tw": "交通部「機車租賃定型化契約應記載及不得記載事項」適用傳統與共享機車：保證金須無息返還、取車 5 分鐘內不符約定可免費退、車損求償以相當租金比例為上限。消保處指出常見爭議是以零件損壞求償、車況不良與巧立名目收費。",
+  "minCapital": {
+   "v": null,
+   "note": "車輛與店面"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "依車隊"
+  },
+  "setupHours": 100,
+  "monthlyHours": 60,
+  "skill": 3,
+  "fixedCosts": [
+   "店租",
+   "保險",
+   "牌照稅"
+  ],
+  "variableCosts": [
+   "維修",
+   "油電"
+  ],
+  "tax": "營利事業所得稅、營業稅。",
+  "law": "機車租賃定型化契約應記載及不得記載事項；強制險。",
+  "financing": "不建議。",
+  "capexReserve": "機車約 3~5 年汰換（假設）。",
+  "pros": [
+   "觀光區需求明確",
+   "單車成本低"
+  ],
+  "cons": [
+   "淡旺季明顯",
+   "消費爭議多",
+   "需人力顧店"
+  ],
+  "failures": [
+   "違反定型化契約規定被消保官處理",
+   "車況不佳發生事故"
+  ],
+  "principalRisk": 3,
+  "liquidity": 2,
+  "passivity": 1,
+  "rciCapital": 3,
+  "rciSystem": 3,
+  "recessionRisk": 3,
+  "scaleCost": "中。",
+  "steps": [
+   "選擇觀光或車站點位",
+   "依定型化契約應記載事項擬約",
+   "建立車況拍照與驗車流程",
+   "投保責任險"
+  ],
+  "facts": [
+   {
+    "k": "定型化契約重點",
+    "v": "保證金無息返還；5 分鐘內不符可免費退；損壞求償有上限",
+    "src": "ey-scooter-contract",
+    "date": "2024-01-26"
+   },
+   {
+    "k": "常見爭議",
+    "v": "零件損壞求償、車況不良、巧立名目收費",
+    "src": "hlc-scooter-dispute",
+    "date": "2026-12-11"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.4,
+   "label": "淡季加天候不佳"
+  },
+  "drawdown": "車輛殘值低。",
+  "sources": [
+   "ey-scooter-contract",
+   "hlc-scooter-dispute"
+  ],
+  "credibility": "A",
+  "faq": [
+   [
+    "機車出租需要立案嗎？",
+    "需辦營業登記並依各地方規定；契約必須符合交通部應記載及不得記載事項。"
+   ]
+  ],
+  "cat": "business",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "實體事業",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "rent",
+  "tw20": "C",
+  "lic20": "1",
+  "status": "資料不足"
+ },
+ {
+  "id": "campervan-rental",
+  "seed": "露營車出租",
+  "name": "露營車出租",
+  "en": "Campervan Rental",
+  "cat20": "vehicles",
+  "summary": "台灣露營車日租約 3,200~7,000 元，但原裝露營車新車 300 多萬元、合法停放場地少；美國 Outdoorsy 每晚 125~175 美元的數字不能直接套用。",
+  "how": "以租賃業身分購入或改裝露營車，透過平台或官網短租給自駕旅客。",
+  "income": "日租金（含設備）。",
+  "tw": "台灣露營車日租參考：輕巧改裝車 3,200~4,500 元、原廠車 5,000~6,000 元、含衛浴豪華改裝約 7,000 元。原裝露營車新車 300 多萬元、改裝最便宜十幾萬元；自走式露營車屬特種車，新車領牌滿一年就要定期檢驗。出租給他人自駕仍需租賃業資格。美國 Outdoorsy：Class B 每晚 125~175 美元、平台抽成約 20%。",
+  "minCapital": {
+   "v": null,
+   "note": "車輛 100 萬~300 多萬元（依改裝或原裝）＋立案"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "依車款"
+  },
+  "setupHours": 150,
+  "monthlyHours": 30,
+  "skill": 4,
+  "fixedCosts": [
+   "保險",
+   "停放場地",
+   "定期檢驗"
+  ],
+  "variableCosts": [
+   "清潔與備品",
+   "維修"
+  ],
+  "tax": "營利事業所得稅、營業稅。",
+  "law": "汽車運輸業管理規則：以小客車租給他人自行使用屬「小客車租賃業」特許，須申請立案並使用租賃車牌；個人把自用車拿來營業出租屬違規營業。 露營車屬特種車，須定期檢驗。",
+  "financing": "不建議。",
+  "capexReserve": "車體與設備折舊。",
+  "pros": [
+   "假日需求強、客單價高",
+   "可搭配營地方案"
+  ],
+  "cons": [
+   "平日空置",
+   "清潔與交接費時",
+   "停放與檢驗成本"
+  ],
+  "failures": [
+   "沒有租賃業資格私下出租",
+   "只靠週末，全年出租率太低"
+  ],
+  "principalRisk": 4,
+  "liquidity": 2,
+  "passivity": 2,
+  "rciCapital": 2,
+  "rciSystem": 3,
+  "recessionRisk": 4,
+  "scaleCost": "中高。",
+  "steps": [
+   "確認租賃業與特種車規範",
+   "估算一年實際可出租天數",
+   "建立清潔交接 SOP",
+   "與營地合作套裝方案"
+  ],
+  "facts": [
+   {
+    "k": "台灣露營車日租",
+    "v": "約 3,200~7,000 元（依車型）",
+    "src": "uptogo-camper-rent",
+    "date": "2026-12-11"
+   },
+   {
+    "k": "取得成本",
+    "v": "原裝新車 300 多萬元；改裝最便宜十幾萬元",
+    "src": "tnl-camper-cost",
+    "date": "2026-12-11"
+   },
+   {
+    "k": "車輛規範",
+    "v": "屬特種車；新車領牌滿一年需定期檢驗",
+    "src": "tvbs-camper-law",
+    "date": "2026-01-01"
+   },
+   {
+    "k": "美國 Outdoorsy（海外參考）",
+    "v": "Class B 每晚 125~175 美元、抽成約 20%",
+    "src": "outdoorsy-guide",
+    "date": "2026-12-11"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.4,
+   "label": "平日空置、雨季取消"
+  },
+  "drawdown": "改裝車二手殘值不確定。",
+  "sources": [
+   "uptogo-camper-rent",
+   "tnl-camper-cost",
+   "tvbs-camper-law",
+   "outdoorsy-guide"
+  ],
+  "credibility": "B",
+  "faq": [
+   [
+    "露營車一年能租幾天？",
+    "台灣沒有公開統計；假日集中，平日常空置，建議以每年 60~100 天保守估算並自行驗證。"
+   ]
+  ],
+  "cat": "business",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "實體事業",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "rent",
+  "tw20": "?",
+  "lic20": "1",
+  "status": "資料不足"
+ },
+ {
+  "id": "e-bike-rental",
+  "seed": "電動自行車出租",
+  "name": "電動自行車與電動三輪車出租",
+  "en": "E-bike Rental",
+  "cat20": "vehicles",
+  "summary": "觀光區電動自行車出租需投保強制險、領牌，並在租借前教導操作；台東池上、關山約 800 輛電動三輪車每年 50 起以上事故，2025 年起須驗車掛牌。",
+  "how": "在觀光景點出租電動輔助自行車、微型電動二輪車或電動三輪車，按時收費。",
+  "income": "時租租金。",
+  "tw": "微型電動二輪車須投保強制險並領牌；出租人租借前須教導操作方法，未教導可罰 600~1,200 元。台東縣 2025/6 起規定營業用三輪電動車須出廠證明、驗車掛牌、強制險，違者罰 1,200~3,600 元；池上、關山約 800 輛、每年 50 起以上事故。",
+  "minCapital": {
+   "v": null,
+   "note": "車輛與場地"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "依車隊"
+  },
+  "setupHours": 60,
+  "monthlyHours": 40,
+  "skill": 2,
+  "fixedCosts": [
+   "保險",
+   "場地"
+  ],
+  "variableCosts": [
+   "電池與維修"
+  ],
+  "tax": "營利事業所得稅、營業稅。",
+  "law": "道路交通管理處罰條例；自行車與微型電動二輪車租賃定型化契約；地方自治條例。",
+  "financing": "不建議。",
+  "capexReserve": "電池約 2~3 年更換（假設）。",
+  "pros": [
+   "觀光需求",
+   "車輛單價低"
+  ],
+  "cons": [
+   "事故責任",
+   "天候影響大",
+   "地方法規收緊"
+  ],
+  "failures": [
+   "未掛牌、未保險被罰",
+   "沒有教導操作導致事故"
+  ],
+  "principalRisk": 3,
+  "liquidity": 2,
+  "passivity": 1,
+  "rciCapital": 3,
+  "rciSystem": 3,
+  "recessionRisk": 3,
+  "scaleCost": "中。",
+  "steps": [
+   "確認地方對電動車出租的規定",
+   "投保強制險與責任險",
+   "建立租前教學與安全說明",
+   "規劃電池充電與保養"
+  ],
+  "facts": [
+   {
+    "k": "微型電動二輪車出租規範",
+    "v": "須強制險、領牌；租前須教導操作（違者 600~1,200 元）",
+    "src": "ey-ebike-contract",
+    "date": "2026-12-11"
+   },
+   {
+    "k": "台東電動三輪車新制",
+    "v": "約 800 輛、每年 50 起以上事故；須驗車掛牌與強制險",
+    "src": "tvbs-taitung-trike",
+    "date": "2025-06-25"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.4,
+   "label": "雨季與淡季"
+  },
+  "drawdown": "車輛殘值低。",
+  "sources": [
+   "ey-ebike-contract",
+   "tvbs-taitung-trike"
+  ],
+  "credibility": "A",
+  "faq": [
+   [
+    "電動三輪車出租要掛牌嗎？",
+    "台東縣 2025 年起規定營業用三輪電動車須驗車掛牌並投保強制險；其他縣市請以地方規定為準。"
+   ]
+  ],
+  "cat": "business",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "實體事業",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "rent",
+  "tw20": "?",
+  "lic20": "?",
+  "status": "資料不足"
+ },
+ {
+  "id": "truck-rental",
+  "seed": "貨車出租",
+  "name": "小貨車出租",
+  "en": "Truck Rental",
+  "cat20": "vehicles",
+  "summary": "小貨車租賃業可用公司或行號經營，但車子只能租給客人自己開、不得代僱司機；搬家與小型商家是主要需求。",
+  "how": "立案為小貨車租賃業，購置小貨車出租給租車人自駕。",
+  "income": "日租或月租租金。",
+  "tw": "依汽車運輸業管理規則：小貨車租賃業得以公司或行號經營；營業車輛由租車人自行駕駛，出租人不得代僱駕駛人；行照註記租賃自用小貨車。",
+  "minCapital": {
+   "v": null,
+   "note": "依審核細則"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "依車隊"
+  },
+  "setupHours": 150,
+  "monthlyHours": 30,
+  "skill": 3,
+  "fixedCosts": [
+   "牌照稅燃料稅",
+   "保險",
+   "停車場"
+  ],
+  "variableCosts": [
+   "維修",
+   "事故"
+  ],
+  "tax": "營利事業所得稅、營業稅。",
+  "law": "汽車運輸業管理規則：小貨車租賃業不得代僱駕駛。",
+  "financing": "車輛融資。",
+  "capexReserve": "車輛 5~8 年汰換（假設）。",
+  "pros": [
+   "搬家、商家需求穩",
+   "車種單純"
+  ],
+  "cons": [
+   "事故與超載責任",
+   "與搬家公司、貨運平台競爭"
+  ],
+  "failures": [
+   "違規代僱司機變成貨運業",
+   "租車人超載肇事"
+  ],
+  "principalRisk": 3,
+  "liquidity": 2,
+  "passivity": 2,
+  "rciCapital": 2,
+  "rciSystem": 3,
+  "recessionRisk": 3,
+  "scaleCost": "中。",
+  "steps": [
+   "立案取得小貨車租賃業許可",
+   "驗明租車人駕照",
+   "約定超載與違規責任",
+   "投保"
+  ],
+  "facts": [
+   {
+    "k": "小貨車租賃業規定",
+    "v": "可為公司或行號；不得代僱駕駛人",
+    "src": "tpe-rental-car-99",
+    "date": "2024-01-01"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.3,
+   "label": "淡季出租率下滑"
+  },
+  "drawdown": "車輛折舊。",
+  "sources": [
+   "tpe-rental-car-99",
+   "moj-auto-transport-rules"
+  ],
+  "credibility": "A",
+  "faq": [
+   [
+    "可以出租貨車加司機嗎？",
+    "不行。小貨車租賃業不得代僱駕駛人，附司機屬汽車貨運業，需另外立案。"
+   ]
+  ],
+  "cat": "business",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "實體事業",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "rent",
+  "tw20": "C",
+  "lic20": "1",
+  "status": "資料不足"
+ },
+ {
+  "id": "vessel-leasing",
+  "seed": "船舶出租",
+  "name": "船舶與遊艇出租",
+  "en": "Vessel & Yacht Leasing",
+  "cat20": "vehicles",
+  "summary": "遊艇代管出租（業主買船交給業者出租）的國際案例：業主分得 65% 或每年拿到船價 8%，但扣費用後平均只剩總租金收入的 30%。",
+  "how": "業主購買船舶交給租賃或包船業者經營，按約定比例分潤或收固定回報，合約期滿取回船舶。",
+  "income": "出租分潤或固定回報。",
+  "tw": "台灣船舶出租與遊艇包船的公開營運數據有限。國際參考：Dream Yacht 業主分潤 65%／公司 35%，部分方案每年回報為船價 8%；Cruising World 引述歷史數據，每年至少出租 22 週時，扣佣金與費用後業主平均拿到總租金收入的 30%。本站另有「遊艇出租」完整研究頁。",
+  "minCapital": {
+   "v": null,
+   "note": "船價數百萬至數千萬元"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "依船型"
+  },
+  "setupHours": 100,
+  "monthlyHours": 5,
+  "skill": 4,
+  "fixedCosts": [
+   "保險",
+   "泊位",
+   "保養"
+  ],
+  "variableCosts": [
+   "維修"
+  ],
+  "tax": "依經營型態。",
+  "law": "船舶法、遊艇與動力小船管理規則；營業用遊艇須合法登記。",
+  "financing": "船舶貸款條件差。",
+  "capexReserve": "船體與引擎大修。",
+  "pros": [
+   "國際有成熟代管模式"
+  ],
+  "cons": [
+   "船舶折舊快",
+   "季節性強",
+   "台灣營業規範嚴"
+  ],
+  "failures": [
+   "只看 8% 保證回報，忽略合約到期後的船價",
+   "代管公司經營不善"
+  ],
+  "principalRisk": 4,
+  "liquidity": 1,
+  "passivity": 3,
+  "rciCapital": 1,
+  "rciSystem": 2,
+  "recessionRisk": 4,
+  "scaleCost": "高。",
+  "steps": [
+   "確認營業用船舶登記與保險",
+   "讀清楚代管合約的費用與分潤",
+   "估算合約到期船價",
+   "比較直接包船的成本"
+  ],
+  "facts": [
+   {
+    "k": "代管分潤（海外參考）",
+    "v": "業主 65%／公司 35%；部分方案每年船價 8%",
+    "src": "cw-dream-yacht",
+    "date": "2026-12-11"
+   },
+   {
+    "k": "扣費後業主收入（海外參考）",
+    "v": "每年出租至少 22 週時，業主平均得總租金收入的 30%",
+    "src": "cw-perf-30pct",
+    "date": "2026-12-11"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.4,
+   "label": "出租週數不足"
+  },
+  "drawdown": "船舶二手價折價大。",
+  "sources": [
+   "cw-dream-yacht",
+   "cw-perf-30pct"
+  ],
+  "credibility": "C",
+  "faq": [
+   [
+    "和本站的遊艇出租頁有什麼不同？",
+    "本頁概括一般船舶出租；遊艇包船的完整試算請看「遊艇出租」研究頁。"
+   ]
+  ],
+  "cat": "business",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "實體事業",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "rent",
+  "tw20": "C",
+  "lic20": "1",
+  "status": "資料不足"
+ },
+ {
+  "id": "container-leasing",
+  "seed": "貨櫃出租",
+  "name": "貨櫃出租",
+  "en": "Container Leasing",
+  "cat20": "vehicles",
+  "summary": "全球最大貨櫃租賃商 Triton 2025 年平均使用率 98.1%，是企業級的長約租賃生意；台灣個人直接投資貨櫃出租的合法管道與數據都很少。",
+  "how": "租賃公司購買貨櫃，以長約租給航運公司，按日收租並在租期後轉售舊櫃。",
+  "income": "貨櫃租金與舊櫃出售。",
+  "tw": "國際參考：Triton International 2025 年平均使用率 98.1%（2024 年 98.6%），年底 97.1%。台灣個人投資貨櫃出租的公開管道有限，市面上「認購貨櫃保證收租」類商品須特別小心是否為非法吸金。",
+  "minCapital": {
+   "v": null,
+   "note": "企業級；個人管道有限"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "不適用一般人"
+  },
+  "setupHours": 50,
+  "monthlyHours": 1,
+  "skill": 4,
+  "fixedCosts": [
+   "管理費（若透過業者）"
+  ],
+  "variableCosts": [
+   "空置"
+  ],
+  "tax": "依經營型態。",
+  "law": "銀行法禁止非法吸金；保證高額固定收益的投資方案須查證合法性。",
+  "financing": "不適用。",
+  "capexReserve": "貨櫃約 13~15 年使用年限（業界一般說法，待查證）。",
+  "pros": [
+   "產業使用率高、長約"
+  ],
+  "cons": [
+   "個人難以直接參與",
+   "保證收租商品詐騙風險"
+  ],
+  "failures": [
+   "投入號稱保證收租的貨櫃認購方案，實為吸金"
+  ],
+  "principalRisk": 4,
+  "liquidity": 1,
+  "passivity": 4,
+  "rciCapital": 2,
+  "rciSystem": 4,
+  "recessionRisk": 3,
+  "scaleCost": "不適用。",
+  "steps": [
+   "想參與者可研究上市租賃公司",
+   "對保證收租方案查證公司與金流",
+   "不要投入來路不明的認購計畫"
+  ],
+  "facts": [
+   {
+    "k": "Triton 使用率（海外參考）",
+    "v": "2025 平均 98.1%、年底 97.1%",
+    "src": "triton-20f-2025",
+    "date": "2026-03-01"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.3,
+   "label": "航運景氣反轉、使用率下滑"
+  },
+  "drawdown": "依景氣。",
+  "sources": [
+   "triton-20f-2025"
+  ],
+  "credibility": "B",
+  "faq": [
+   [
+    "網路上的貨櫃認購保證年收 10% 可信嗎？",
+    "請高度警覺。正規貨櫃租賃是企業長約生意，保證高額固定收益的個人方案常是非法吸金。"
+   ]
+  ],
+  "cat": "business",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "實體事業",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "rent",
+  "tw20": "?",
+  "lic20": "?",
+  "status": "資料不足"
+ },
+ {
+  "id": "aircraft-leasing",
+  "seed": "航空器出租",
+  "name": "航空器租賃",
+  "en": "Aircraft Leasing",
+  "cat20": "vehicles",
+  "summary": "全球最大飛機租賃商 AerCap 2025 年租賃營收 73.7 億美元、續租率 87%，是需要數十億美元資本的企業生意；一般人只能透過股票參與。",
+  "how": "租賃公司購買飛機與引擎，以 6~12 年長約租給航空公司，並在適當時機出售飛機賺取處分利益。",
+  "income": "飛機租金與資產出售利益。",
+  "tw": "國際參考：AerCap 2025 年基本租金 66.79 億美元、總租賃營收 73.69 億美元、資產出售利益 8.19 億美元；2026 Q1 ROE 18%、續租率 87%。台灣一般投資人無直接參與管道。",
+  "minCapital": {
+   "v": null,
+   "note": "企業級"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "不適用一般人"
+  },
+  "setupHours": 10,
+  "monthlyHours": 0.5,
+  "skill": 4,
+  "fixedCosts": [
+   "不適用"
+  ],
+  "variableCosts": [
+   "不適用"
+  ],
+  "tax": "透過海外股票參與時為海外所得與股息預扣稅。",
+  "law": "民航法規；國際租賃與擔保公約。",
+  "financing": "不適用。",
+  "capexReserve": "不適用。",
+  "pros": [
+   "長約、航空需求長期成長",
+   "飛機供給吃緊支撐租金"
+  ],
+  "cons": [
+   "一般人無法直接參與",
+   "航空業危機時（如疫情）租金延遲"
+  ],
+  "failures": [
+   "把租賃公司股票當成固定收益"
+  ],
+  "principalRisk": 4,
+  "liquidity": 4,
+  "passivity": 5,
+  "rciCapital": 4,
+  "rciSystem": 4,
+  "recessionRisk": 4,
+  "scaleCost": "不適用。",
+  "steps": [
+   "若有興趣，研究上市飛機租賃公司財報",
+   "注意股價波動與航空景氣"
+  ],
+  "facts": [
+   {
+    "k": "AerCap 2025 租賃營收（海外參考）",
+    "v": "基本租金 66.79 億美元、總租賃營收 73.69 億美元",
+    "src": "aercap-fy2025",
+    "date": "2026-02-06"
+   },
+   {
+    "k": "AerCap 2026 Q1",
+    "v": "ROE 18%、續租率 87%",
+    "src": "aercap-q1-2026",
+    "date": "2026-04-29"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.4,
+   "label": "航空危機、租金延遲"
+  },
+  "drawdown": "疫情期間飛機租賃股大跌（幅度待查證）。",
+  "sources": [
+   "aercap-fy2025",
+   "aercap-q1-2026"
+  ],
+  "credibility": "A",
+  "faq": [
+   [
+    "一般人能投資飛機出租嗎？",
+    "沒有直接管道；可以研究上市的飛機租賃公司股票，但那是股票風險，不是固定租金收入。"
+   ]
+  ],
+  "cat": "business",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "實體事業",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "rent",
+  "tw20": "C",
+  "lic20": "1",
+  "status": "資料不足"
+ },
+ {
+  "id": "forklift-rental",
+  "seed": "堆高機出租",
+  "name": "堆高機出租",
+  "en": "Forklift Rental",
+  "cat20": "industrial",
+  "summary": "工廠與倉庫的堆高機長租需求穩，電動堆高機長租每月約 5,800~7,599 元起；出租方要負責保養維修，2026/7 起操作人員資格要求更嚴。",
+  "how": "購置堆高機（含電池），以月租或長約租給工廠倉庫，租金含定期保養與非人為損壞維修；短期出工則需貨車載運。",
+  "income": "月租金或出工費。",
+  "tw": "電動堆高機長租每月約 5,800~7,599 元（未稅）起，含保養維修；堆高機本身約 35~70 萬元，若做短期出工還需 6.5 噸以上載運大貨車（約 220~250 萬元），基本出工費約 3,000 元。荷重 1 公噸以上堆高機操作人員須持技術士證。",
+  "minCapital": {
+   "v": 350000,
+   "note": "單台堆高機下限（業者說法）"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "依車隊"
+  },
+  "setupHours": 80,
+  "monthlyHours": 15,
+  "skill": 3,
+  "fixedCosts": [
+   "保險",
+   "保養人力"
+  ],
+  "variableCosts": [
+   "電池更換",
+   "零件"
+  ],
+  "tax": "營利事業所得稅、營業稅。",
+  "law": "職業安全衛生法第 24 條：115/7/1 起堆高機（1 公噸以上）、高空工作車、移動式起重機（0.5~3 公噸）等其他特定機械，操作人員須為認可訓練或技能檢定合格者；3 公噸以上移動式起重機屬危險性機械，須檢查合格證。",
+  "financing": "可用融資租賃取得設備。",
+  "capexReserve": "電池與車體約 5~8 年汰換（假設）。",
+  "pros": [
+   "倉儲物流需求穩、長約",
+   "租賃可轉嫁客戶保養負擔，形成黏著"
+  ],
+  "cons": [
+   "需要維修團隊",
+   "客戶操作不當造成損壞"
+  ],
+  "failures": [
+   "只租車不做保養，客戶流失",
+   "承租人無證操作出事連帶糾紛"
+  ],
+  "scaleCost": "中：每台都需保養。",
+  "steps": [
+   "鎖定倉儲物流與工廠客戶",
+   "建立定期保養與替代車服務",
+   "合約約定操作人員資格與人為損壞責任",
+   "電池壽命納入租金"
+  ],
+  "facts": [
+   {
+    "k": "電動堆高機長租行情",
+    "v": "每月約 5,800~7,599 元（未稅）起，含保養",
+    "src": "uptogo-forklift-rent",
+    "date": "2026-12-11"
+   },
+   {
+    "k": "設備與出工成本",
+    "v": "堆高機約 35~70 萬元；載運大貨車約 220~250 萬元；出工費約 3,000 元",
+    "src": "uptogo-forklift-cost",
+    "date": "2026-12-11"
+   },
+   {
+    "k": "操作資格",
+    "v": "1 公噸以上須技術士證",
+    "src": "tc-forklift-guide",
+    "date": "2026-12-11"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.3,
+   "label": "客戶減產退租"
+  },
+  "drawdown": "中古堆高機殘值依車況。",
+  "sources": [
+   "uptogo-forklift-rent",
+   "uptogo-forklift-cost",
+   "tc-forklift-guide",
+   "mol-special-machine-2026"
+  ],
+  "credibility": "B",
+  "principalRisk": 3,
+  "liquidity": 2,
+  "passivity": 2,
+  "rciCapital": 2,
+  "rciSystem": 3,
+  "recessionRisk": 4,
+  "faq": [
+   [
+    "一台堆高機出租多久能回本？",
+    "以每月約 6,000~7,600 元長租、車價 35~70 萬元粗估約 5~10 年，還沒扣保養與電池；實際要看出租率，本頁不做精算。"
+   ]
+  ],
+  "cat": "business",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "實體事業",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "rent",
+  "tw20": "?",
+  "lic20": "?",
+  "status": "資料不足"
+ },
+ {
+  "id": "crane-rental",
+  "seed": "吊車出租",
+  "name": "吊車出租",
+  "en": "Crane Rental",
+  "cat20": "industrial",
+  "summary": "移動式起重機出租多半連同操作手一起出工，3 公噸以上屬危險性機械、須檢查合格證；本質是工程服務業，不是被動收租。",
+  "how": "購置吊車並僱用合格操作手，承接工地吊掛作業，按趟、按時或按日收費。",
+  "income": "出工費。",
+  "tw": "吊升荷重 3 公噸以上移動式起重機屬危險性機械，須檢查合格證並由合格操作及吊掛人員作業；0.5~3 公噸者 2026/7/1 起操作人員也須認可訓練。國際參考：Herc 設備租賃營收 37.7 億美元、EBITDA 42%，但淨利只有 100 萬美元，說明重資產租賃的折舊與利息壓力。",
+  "minCapital": {
+   "v": null,
+   "note": "車輛數百萬至數千萬元"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "依噸位"
+  },
+  "setupHours": 200,
+  "monthlyHours": 100,
+  "skill": 5,
+  "fixedCosts": [
+   "操作手薪資",
+   "保險",
+   "定期檢查"
+  ],
+  "variableCosts": [
+   "油料",
+   "維修"
+  ],
+  "tax": "營利事業所得稅、營業稅。",
+  "law": "職業安全衛生法第 24 條：115/7/1 起堆高機（1 公噸以上）、高空工作車、移動式起重機（0.5~3 公噸）等其他特定機械，操作人員須為認可訓練或技能檢定合格者；3 公噸以上移動式起重機屬危險性機械，須檢查合格證。",
+  "financing": "多以融資取得，利息與折舊沉重。",
+  "capexReserve": "大修與檢查。",
+  "pros": [
+   "工程需求",
+   "專業門檻"
+  ],
+  "cons": [
+   "高度主動、需操作手",
+   "工安事故責任重",
+   "折舊大"
+  ],
+  "failures": [
+   "操作手不足或證照不符",
+   "吊掛事故"
+  ],
+  "scaleCost": "高。",
+  "steps": [
+   "取得危險性機械檢查合格證",
+   "僱用合格操作與吊掛人員",
+   "投保工程責任險",
+   "建立派工系統"
+  ],
+  "facts": [
+   {
+    "k": "危險性機械",
+    "v": "吊升荷重 3 公噸以上移動式起重機須檢查合格證",
+    "src": "ntnu-danger-machine",
+    "date": "2026-12-11"
+   },
+   {
+    "k": "2026 新規",
+    "v": "0.5~3 公噸移動式起重機操作人員須認可訓練合格",
+    "src": "mol-special-machine-2026",
+    "date": "2026-07-01"
+   },
+   {
+    "k": "美國 Herc（海外參考）",
+    "v": "設備租賃營收 37.7 億美元、調整後 EBITDA 42%，但淨利僅 100 萬美元",
+    "src": "herc-8k-2025",
+    "date": "2026-02-01"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.4,
+   "label": "營建景氣下滑"
+  },
+  "drawdown": "重機具二手價波動。",
+  "sources": [
+   "ntnu-danger-machine",
+   "mol-special-machine-2026",
+   "herc-8k-2025"
+  ],
+  "credibility": "A",
+  "principalRisk": 4,
+  "liquidity": 1,
+  "passivity": 1,
+  "rciCapital": 1,
+  "rciSystem": 2,
+  "recessionRisk": 4,
+  "faq": [
+   [
+    "吊車可以只租車不附司機嗎？",
+    "可以以設備租賃方式出租，但使用方仍須由合格人員操作；實務上多數附操作手。"
+   ]
+  ],
+  "cat": "business",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "實體事業",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "rent",
+  "tw20": "C",
+  "lic20": "1",
+  "status": "資料不足"
+ },
+ {
+  "id": "aerial-work-platform",
+  "seed": "高空作業車出租",
+  "name": "高空作業車出租",
+  "en": "Aerial Work Platform Rental",
+  "cat20": "industrial",
+  "summary": "剪刀車、直臂車等高空作業車是美國設備租賃龍頭的主力產品；台灣 2026/7 起高空工作車操作人員須認可訓練，出租方要確認使用方資格。",
+  "how": "購置高空作業車，以日、週、月租給工程、裝修與設備維護業者，負責運送與保養。",
+  "income": "租金與運送費。",
+  "tw": "高空工作車（車載式及自走式）列為職業安全衛生法其他特定機械，2026/7/1 起操作人員須認可訓練或技能檢定合格；訓練課程 16 小時。國際參考：United Rentals 2025 年營收 160.99 億美元、調整後 EBITDA 率 45.5%、ROIC 11.7%。",
+  "minCapital": {
+   "v": null,
+   "note": "單台數十萬至數百萬元"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "依機種"
+  },
+  "setupHours": 100,
+  "monthlyHours": 20,
+  "skill": 3,
+  "fixedCosts": [
+   "保險",
+   "保養"
+  ],
+  "variableCosts": [
+   "運送",
+   "維修"
+  ],
+  "tax": "營利事業所得稅、營業稅。",
+  "law": "職業安全衛生法第 24 條：115/7/1 起堆高機（1 公噸以上）、高空工作車、移動式起重機（0.5~3 公噸）等其他特定機械，操作人員須為認可訓練或技能檢定合格者；3 公噸以上移動式起重機屬危險性機械，須檢查合格證。",
+  "financing": "融資租賃取得設備。",
+  "capexReserve": "液壓與電池系統。",
+  "pros": [
+   "裝修、廠務、展場需求廣",
+   "可短租可長租"
+  ],
+  "cons": [
+   "運送成本",
+   "使用方操作風險"
+  ],
+  "failures": [
+   "出租給無資格人員操作發生墜落",
+   "設備閒置率高"
+  ],
+  "scaleCost": "中。",
+  "steps": [
+   "選擇需求最大的剪刀車規格起步",
+   "合約要求使用方提供合格人員",
+   "建立運送與保養流程",
+   "追蹤設備使用率"
+  ],
+  "facts": [
+   {
+    "k": "操作資格",
+    "v": "高空工作車列為其他特定機械，操作人員須認可訓練合格（2026/7/1 起）",
+    "src": "mol-special-machine-2026",
+    "date": "2026-07-01"
+   },
+   {
+    "k": "美國 United Rentals（海外參考）",
+    "v": "2025 營收 160.99 億美元、淨利率 15.5%、調整後 EBITDA 45.5%、ROIC 11.7%",
+    "src": "uri-ar-2025",
+    "date": "2026-02-01"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.3,
+   "label": "工程淡季"
+  },
+  "drawdown": "設備二手價依機況。",
+  "sources": [
+   "mol-special-machine-2026",
+   "uri-ar-2025"
+  ],
+  "credibility": "A",
+  "principalRisk": 3,
+  "liquidity": 2,
+  "passivity": 2,
+  "rciCapital": 2,
+  "rciSystem": 3,
+  "recessionRisk": 4,
+  "faq": [
+   [
+    "個人能經營高空作業車出租嗎？",
+    "可以以行號或公司經營，但要有運送與保養能力，並確認承租方操作人員資格。"
+   ]
+  ],
+  "cat": "business",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "實體事業",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "rent",
+  "tw20": "?",
+  "lic20": "?",
+  "status": "資料不足"
+ },
+ {
+  "id": "generator-rental",
+  "seed": "發電機出租",
+  "name": "發電機出租",
+  "en": "Generator Rental",
+  "cat20": "industrial",
+  "summary": "活動、工地、停電備援都要臨時電力；全球發電機租賃市場約 62 億美元、年成長 4.7%，台灣多以活動與工程設備商兼營。",
+  "how": "出租各尺寸發電機，按日或按活動計價，常與帳篷、音響等活動設備一起出租並負責運送架設。",
+  "income": "日租金與運送架設費。",
+  "tw": "全球發電機租賃市場 2024 年約 62 億美元，預估 2033 年 93.7 億美元（年複合 4.7%）。台灣需求常見於活動與工程：例如活動場地一次需求發電機 1~2 台搭配帳篷與音響。台灣租金行情查無公開統計。",
+  "minCapital": {
+   "v": null,
+   "note": "依發電機容量，數萬至數十萬元"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "依規模"
+  },
+  "setupHours": 50,
+  "monthlyHours": 20,
+  "skill": 3,
+  "fixedCosts": [
+   "倉儲",
+   "保養"
+  ],
+  "variableCosts": [
+   "運送",
+   "燃料（依約）"
+  ],
+  "tax": "營利事業所得稅、營業稅。",
+  "law": "電氣安全；活動場地用電規範。",
+  "financing": "不建議。",
+  "capexReserve": "引擎大修。",
+  "pros": [
+   "活動與災害時需求急",
+   "可與活動設備搭售"
+  ],
+  "cons": [
+   "需求集中在假日與活動季",
+   "噪音與廢氣規範"
+  ],
+  "failures": [
+   "設備故障導致活動停擺被求償"
+  ],
+  "scaleCost": "中。",
+  "steps": [
+   "與活動、工程公司建立合作",
+   "建立出租前測試與備機",
+   "約定燃料與運送費",
+   "保險"
+  ],
+  "facts": [
+   {
+    "k": "全球市場規模（海外參考）",
+    "v": "2024 年 62 億美元，預估 2033 年 93.7 億美元",
+    "src": "gii-generator-rental",
+    "date": "2026-01-01"
+   },
+   {
+    "k": "台灣需求例",
+    "v": "活動需求同時租帳篷、音響與發電機",
+    "src": "pro360-equipment-cases",
+    "date": "2026-07-09"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.4,
+   "label": "活動淡季"
+  },
+  "drawdown": "設備殘值低。",
+  "sources": [
+   "gii-generator-rental",
+   "pro360-equipment-cases"
+  ],
+  "credibility": "C",
+  "principalRisk": 3,
+  "liquidity": 2,
+  "passivity": 2,
+  "rciCapital": 2,
+  "rciSystem": 3,
+  "recessionRisk": 4,
+  "faq": [
+   [
+    "發電機出租適合單獨做嗎？",
+    "單做需求不穩，多數業者搭配活動或工程設備一起出租。"
+   ]
+  ],
+  "cat": "business",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "實體事業",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "rent",
+  "tw20": "Y",
+  "lic20": "?",
+  "status": "資料不足"
+ },
+ {
+  "id": "air-compressor-rental",
+  "seed": "空壓機出租",
+  "name": "空壓機出租",
+  "en": "Air Compressor Rental",
+  "cat20": "industrial",
+  "summary": "工廠與工地使用的空壓機出租，附有空氣槽者屬第二種壓力容器，有檢查與管理規定；多由設備商以租代售經營。",
+  "how": "出租空壓機給工廠或工地，長租含保養，短租按日計價。",
+  "income": "租金。",
+  "tw": "空氣壓縮機的空氣槽多屬第二種壓力容器，須依規定管理與檢查。台灣空壓機租金行情查無公開統計，多由設備代理商兼營出租或以租代售。",
+  "minCapital": {
+   "v": null,
+   "note": "依機型"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "依規模"
+  },
+  "setupHours": 60,
+  "monthlyHours": 15,
+  "skill": 3,
+  "fixedCosts": [
+   "保養人力"
+  ],
+  "variableCosts": [
+   "維修",
+   "運送"
+  ],
+  "tax": "營利事業所得稅、營業稅。",
+  "law": "壓力容器相關檢查規定（第二種壓力容器）。",
+  "financing": "不建議。",
+  "capexReserve": "主機大修。",
+  "pros": [
+   "工廠長租穩定",
+   "設備壽命長"
+  ],
+  "cons": [
+   "需專業維修",
+   "市場由代理商主導"
+  ],
+  "failures": [
+   "保養不當造成客戶停線"
+  ],
+  "scaleCost": "中。",
+  "steps": [
+   "鎖定特定產業客戶",
+   "建立保養與備機",
+   "確認壓力容器檢查責任歸屬"
+  ],
+  "facts": [
+   {
+    "k": "壓力容器",
+    "v": "空氣壓縮機空氣槽屬第二種壓力容器",
+    "src": "ntnu-danger-machine",
+    "date": "2026-12-11"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.3,
+   "label": "工廠減產"
+  },
+  "drawdown": "依設備。",
+  "sources": [
+   "ntnu-danger-machine"
+  ],
+  "credibility": "C",
+  "principalRisk": 3,
+  "liquidity": 2,
+  "passivity": 2,
+  "rciCapital": 2,
+  "rciSystem": 3,
+  "recessionRisk": 4,
+  "faq": [
+   [
+    "為什麼資料這麼少？",
+    "空壓機出租多由代理商內部經營，查不到公開的租金與出租率統計；本頁只列出可查證的法規重點。"
+   ]
+  ],
+  "cat": "business",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "實體事業",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "rent",
+  "tw20": "Y",
+  "lic20": "?",
+  "status": "資料不足"
+ },
+ {
+  "id": "cnc-machine-leasing",
+  "seed": "CNC 工具機出租",
+  "name": "CNC 工具機租賃（融資租賃）",
+  "en": "CNC Machine Leasing",
+  "cat20": "industrial",
+  "summary": "工具機多以融資租賃方式提供給中小企業，龍頭中租-KY 2025 年營收 975.67 億元、延滯率 4.8%；個人幾乎無法直接經營，只能透過租賃公司股票參與。",
+  "how": "租賃公司買進機器設備，以分期租賃方式提供給工廠，賺取利差；工廠違約時取回設備處分。",
+  "income": "租賃利息與手續費。",
+  "tw": "中租-KY 2025 年營收 975.67 億元、稅後淨利 198.09 億元，延滯率 4.8%（台灣 3.6%）；2026 Q1 延滯率升至 5.1%（台灣 4.1%）。業務涵蓋中小企業設備融資、營建機具、醫療設備、飛機船舶融資等。",
+  "minCapital": {
+   "v": null,
+   "note": "企業級（融資租賃公司）"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "不適用一般人"
+  },
+  "setupHours": 10,
+  "monthlyHours": 0.5,
+  "skill": 4,
+  "fixedCosts": [
+   "不適用"
+  ],
+  "variableCosts": [
+   "不適用"
+  ],
+  "tax": "透過股票參與為股利所得。",
+  "law": "融資租賃業 2025/9 起分階段納入金融消費者保護法。",
+  "financing": "不適用。",
+  "capexReserve": "不適用。",
+  "pros": [
+   "產業成熟、需求穩"
+  ],
+  "cons": [
+   "個人無法直接經營",
+   "景氣差時延滯率上升"
+  ],
+  "failures": [
+   "私下把機器租給熟人工廠，違約後設備難回收"
+  ],
+  "principalRisk": 4,
+  "liquidity": 4,
+  "passivity": 5,
+  "rciCapital": 4,
+  "rciSystem": 4,
+  "recessionRisk": 4,
+  "scaleCost": "不適用。",
+  "steps": [
+   "想參與者研究上市租賃公司",
+   "觀察延滯率與配息率",
+   "注意景氣循環"
+  ],
+  "facts": [
+   {
+    "k": "中租-KY 2025",
+    "v": "營收 975.67 億元、淨利 198.09 億元、延滯率 4.8%",
+    "src": "ctee-chailease-2025",
+    "date": "2026-03-09"
+   },
+   {
+    "k": "2026 Q1 延滯率",
+    "v": "5.1%（台灣 4.1%）",
+    "src": "wantrich-chailease-1q26",
+    "date": "2026-05-12"
+   },
+   {
+    "k": "業務範圍",
+    "v": "中小企業融資、營建機具、醫療設備、飛機船舶等",
+    "src": "udn-chailease-biz",
+    "date": "2026-05-26"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.3,
+   "label": "延滯率上升"
+  },
+  "drawdown": "依股價。",
+  "sources": [
+   "ctee-chailease-2025",
+   "wantrich-chailease-1q26",
+   "udn-chailease-biz"
+  ],
+  "credibility": "B",
+  "faq": [
+   [
+    "個人可以買工具機租給工廠嗎？",
+    "法律上可以簽租賃契約，但違約回收與設備處分風險高，實務上多由租賃公司承作。"
+   ]
+  ],
+  "cat": "business",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "實體事業",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "rent",
+  "tw20": "?",
+  "lic20": "?",
+  "status": "資料不足"
+ },
+ {
+  "id": "semiconductor-tool-leasing",
+  "seed": "半導體設備租賃",
+  "name": "半導體設備租賃",
+  "en": "Semiconductor Equipment Leasing",
+  "cat20": "industrial",
+  "summary": "半導體設備動輒上億元，租賃多由大型融資租賃公司與原廠承作；個人沒有參與管道，本頁說明產業樣貌與風險。",
+  "how": "租賃公司或原廠以融資租賃方式提供設備給晶圓廠或封測廠，分期收款，到期由承租人買回或歸還。",
+  "income": "租賃利息。",
+  "tw": "台灣融資租賃龍頭中租-KY 的業務以中小企業設備融資為主，2026 Q1 台灣延滯率 4.1%。半導體設備租賃查無公開的市場規模與報酬統計；2026 年廠房交易熱絡（前三季 1,491 億元）反映科技擴產需求。",
+  "minCapital": {
+   "v": null,
+   "note": "企業級"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "不適用一般人"
+  },
+  "setupHours": 5,
+  "monthlyHours": 0.2,
+  "skill": 5,
+  "fixedCosts": [
+   "不適用"
+  ],
+  "variableCosts": [
+   "不適用"
+  ],
+  "tax": "不適用。",
+  "law": "融資租賃與出口管制（部分先進設備受國際管制）。",
+  "financing": "不適用。",
+  "capexReserve": "不適用。",
+  "pros": [
+   "產業成長"
+  ],
+  "cons": [
+   "一般人無法參與",
+   "技術汰換快、二手價值不確定"
+  ],
+  "failures": [
+   "誤信「半導體設備投資保證收益」類吸金方案"
+  ],
+  "principalRisk": 5,
+  "liquidity": 1,
+  "passivity": 5,
+  "rciCapital": 1,
+  "rciSystem": 3,
+  "recessionRisk": 4,
+  "scaleCost": "不適用。",
+  "steps": [
+   "一般人可透過租賃公司或半導體設備商股票間接參與",
+   "對保證收益的設備投資方案提高警覺"
+  ],
+  "facts": [
+   {
+    "k": "融資租賃延滯率",
+    "v": "中租-KY 2026 Q1 台灣 4.1%",
+    "src": "wantrich-chailease-1q26",
+    "date": "2026-05-12"
+   },
+   {
+    "k": "科技擴廠",
+    "v": "2026 前三季廠房交易 1,491 億元",
+    "src": "mw-cbre-factory-2026",
+    "date": "2026-10-15"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.5,
+   "label": "技術汰換、設備殘值大跌"
+  },
+  "drawdown": "不適用。",
+  "sources": [
+   "wantrich-chailease-1q26",
+   "mw-cbre-factory-2026"
+  ],
+  "credibility": "C",
+  "faq": [
+   [
+    "有人推銷半導體設備投資年收 12%，可信嗎？",
+    "一般人沒有正規管道直接投資半導體設備租賃，保證高收益的方案請先查證是否涉及非法吸金。"
+   ]
+  ],
+  "cat": "business",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "實體事業",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "rent",
+  "tw20": "C",
+  "lic20": "1",
+  "status": "資料不足"
+ },
+ {
+  "id": "survey-instrument-rental",
+  "seed": "測量儀器出租",
+  "name": "測量儀器出租",
+  "en": "Survey Instrument Rental",
+  "cat20": "industrial",
+  "summary": "全站儀、GNSS 接收器、雷射掃描儀等測量儀器單價高、工程案短期需要，由儀器代理商與專業租賃行出租；需要校正與維修能力。",
+  "how": "購置測量儀器，按日、週、月出租給測量公司、營造廠與學校，並提供校正與技術支援。",
+  "income": "租金。",
+  "tw": "台灣測量儀器出租多由代理商兼營，租金行情查無公開統計。國際設備租賃龍頭以一般工程設備為主，測量儀器屬利基市場。",
+  "minCapital": {
+   "v": null,
+   "note": "單台數十萬至上百萬元"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "依設備"
+  },
+  "setupHours": 60,
+  "monthlyHours": 15,
+  "skill": 4,
+  "fixedCosts": [
+   "校正費用",
+   "保險"
+  ],
+  "variableCosts": [
+   "維修"
+  ],
+  "tax": "營利事業所得稅、營業稅。",
+  "law": "依設備型式；部分無線設備須型式認證。",
+  "financing": "不建議。",
+  "capexReserve": "技術更新快。",
+  "pros": [
+   "工程案短期需求明確",
+   "專業門檻"
+  ],
+  "cons": [
+   "技術汰換快",
+   "損壞維修貴"
+  ],
+  "failures": [
+   "設備被摔壞或遺失",
+   "未定期校正導致客戶測量錯誤"
+  ],
+  "scaleCost": "中。",
+  "steps": [
+   "鎖定測量公司與營造廠",
+   "建立校正紀錄",
+   "高額押金與保險",
+   "追蹤技術更新"
+  ],
+  "facts": [
+   {
+    "k": "美國 United Rentals（海外參考）",
+    "v": "2025 營收 160.99 億美元、淨利率 15.5%、調整後 EBITDA 45.5%、ROIC 11.7%",
+    "src": "uri-ar-2025",
+    "date": "2026-02-01"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.3,
+   "label": "工程淡季"
+  },
+  "drawdown": "二手儀器折價快。",
+  "sources": [
+   "uri-ar-2025"
+  ],
+  "credibility": "C",
+  "principalRisk": 3,
+  "liquidity": 2,
+  "passivity": 2,
+  "rciCapital": 2,
+  "rciSystem": 3,
+  "recessionRisk": 4,
+  "faq": [
+   [
+    "為什麼這頁數據少？",
+    "測量儀器出租屬利基市場，查不到台灣公開的租金或規模統計；本站不會用猜的數字填補。"
+   ]
+  ],
+  "cat": "business",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "實體事業",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "rent",
+  "tw20": "Y",
+  "lic20": "?",
+  "status": "資料不足"
+ },
+ {
+  "id": "scaffolding-rental",
+  "seed": "鷹架出租",
+  "name": "鷹架與施工架出租",
+  "en": "Scaffolding Rental",
+  "cat20": "industrial",
+  "summary": "鷹架出租多連同搭設拆除一起承包，裝修、外牆與設備維修都有需求；施工架涉及高處作業安全，責任重。",
+  "how": "出租移動式或固定式鷹架，並提供運送、搭設與拆除，按天數或面積計價。",
+  "income": "租金與搭拆工資。",
+  "tw": "PRO360 台北需求案例：室內裝修用移動式鷹架租 1 天、冷氣室外機維修用固定式鷹架租 15 天、教堂挑高 10 公尺更換燈泡等。高處作業屬職業安全衛生法規管範圍，施工架搭設與使用須符合營造安全規範。",
+  "minCapital": {
+   "v": null,
+   "note": "材料與運輸車"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "依規模"
+  },
+  "setupHours": 60,
+  "monthlyHours": 40,
+  "skill": 3,
+  "fixedCosts": [
+   "倉儲",
+   "車輛"
+  ],
+  "variableCosts": [
+   "搭拆人力",
+   "材料損耗"
+  ],
+  "tax": "營利事業所得稅、營業稅。",
+  "law": "職業安全衛生法與營造安全衛生設施標準（施工架）。",
+  "financing": "不建議。",
+  "capexReserve": "材料鏽蝕汰換。",
+  "pros": [
+   "需求廣、小案多",
+   "材料壽命長"
+  ],
+  "cons": [
+   "搭拆需要人力",
+   "高處墜落責任"
+  ],
+  "failures": [
+   "搭設不當發生墜落",
+   "材料遺失"
+  ],
+  "scaleCost": "中。",
+  "steps": [
+   "區分純出租與承包搭拆",
+   "建立搭設檢查表",
+   "投保營造綜合險",
+   "盤點材料"
+  ],
+  "facts": [
+   {
+    "k": "台北需求案例",
+    "v": "移動式鷹架租 1 天、固定式鷹架租 15 天等",
+    "src": "pro360-equipment-cases",
+    "date": "2026-07-09"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.3,
+   "label": "裝修淡季"
+  },
+  "drawdown": "材料殘值低。",
+  "sources": [
+   "pro360-equipment-cases"
+  ],
+  "credibility": "C",
+  "principalRisk": 3,
+  "liquidity": 2,
+  "passivity": 2,
+  "rciCapital": 2,
+  "rciSystem": 3,
+  "recessionRisk": 4,
+  "faq": [
+   [
+    "鷹架出租算被動收入嗎？",
+    "通常連搭拆一起做，屬工程服務業；只出租材料較被動，但需求與議價力較低。"
+   ]
+  ],
+  "cat": "business",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "實體事業",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "rent",
+  "tw20": "?",
+  "lic20": "?",
+  "status": "資料不足"
+ },
+ {
+  "id": "lens-rental",
+  "seed": "鏡頭出租",
+  "name": "相機鏡頭出租",
+  "en": "Lens Rental",
+  "cat20": "pro-gear",
+  "summary": "入門鏡頭日租約 300 元、押金 2,000 元加證件；收入看熱門鏡頭的出租天數，損壞、遺失與詐騙是主要風險。本站另有「攝影器材出租」完整試算頁。",
+  "how": "購入熱門鏡頭，透過門市、網站或託租店出租，按日計價並收押金與證件。",
+  "income": "日租金。",
+  "tw": "例：Canon RF 50mm F1.8 日租 300 元、押金 2,000 元加證件。美國 Lensrentals 2025 年 Canon 營收市佔 26.5%，熱門為中階機與 f/2.8 標準變焦（海外資料）。也有業者提供器材託租，讓個人閒置器材上架出租。",
+  "minCapital": {
+   "v": null,
+   "note": "單支鏡頭數千至數萬元"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "依器材"
+  },
+  "setupHours": 30,
+  "monthlyHours": 10,
+  "skill": 3,
+  "fixedCosts": [
+   "清潔保養",
+   "保險"
+  ],
+  "variableCosts": [
+   "損壞維修"
+  ],
+  "tax": "營業登記後為營利事業所得；偶發出租屬租賃所得。",
+  "law": "一般動產出租，不需特許；長期經營須營業登記。",
+  "financing": "不建議。",
+  "capexReserve": "新機種推出後舊鏡頭租金下降。",
+  "pros": [
+   "器材保值度相對高",
+   "可先用自己的器材試水溫"
+  ],
+  "cons": [
+   "損壞與遺失",
+   "熱門與冷門鏡頭出租率差異大"
+  ],
+  "failures": [
+   "沒有核對證件被詐騙",
+   "買冷門鏡頭沒人租"
+  ],
+  "scaleCost": "中。",
+  "steps": [
+   "從熱門標準鏡起步",
+   "收押金與雙證件",
+   "出租前後拍照記錄",
+   "追蹤每支鏡頭出租天數"
+  ],
+  "facts": [
+   {
+    "k": "入門鏡頭日租例",
+    "v": "Canon RF 50mm F1.8 日租 300 元、押金 2,000 元＋證件",
+    "src": "yahoo-lens-rent",
+    "date": "2026-12-08"
+   },
+   {
+    "k": "美國市場參考",
+    "v": "Lensrentals 2025 Canon 營收市佔 26.5%",
+    "src": "techbang-rental",
+    "date": "2026-12-08"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.4,
+   "label": "出租天數減少 40%"
+  },
+  "drawdown": "二手鏡頭折價。",
+  "sources": [
+   "yahoo-lens-rent",
+   "techbang-rental",
+   "uptogo-gear-consign"
+  ],
+  "credibility": "B",
+  "principalRisk": 3,
+  "liquidity": 2,
+  "passivity": 2,
+  "rciCapital": 3,
+  "rciSystem": 3,
+  "recessionRisk": 3,
+  "faq": [
+   [
+    "鏡頭出租和攝影器材出租頁有何不同？",
+    "本頁聚焦鏡頭；完整的相機與鏡頭出租試算請看「攝影器材出租」研究頁。"
+   ]
+  ],
+  "cat": "business",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "實體事業",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "rent",
+  "tw20": "Y",
+  "lic20": "?",
+  "status": "資料不足"
+ },
+ {
+  "id": "drone-rental",
+  "seed": "無人機出租",
+  "name": "無人機出租",
+  "en": "Drone Rental",
+  "cat20": "pro-gear",
+  "summary": "空拍機出租要先面對民航法：250 公克以上須註冊、法人所有不論重量都要註冊，操作人須有操作證；出租前要確認租用人資格。",
+  "how": "購入空拍或農用無人機，以日租出租給拍攝或作業團隊，或搭配飛手提供服務。",
+  "income": "日租金或飛行服務費。",
+  "tw": "民航法遙控無人機專章：250 公克以上須註冊（法人、學校、政府所有不論重量皆須註冊），操作人須經測驗取得操作證；飛行高度不得超過 400 呎、日落後不得飛、不得在人群上空。民航局 2026 年研議放寬基本級操作證至 25 公斤並新增農漁、自動飛行註記。",
+  "minCapital": {
+   "v": null,
+   "note": "消費級數萬元、農用機數十萬元"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "依機型"
+  },
+  "setupHours": 40,
+  "monthlyHours": 10,
+  "skill": 4,
+  "fixedCosts": [
+   "註冊與保險"
+  ],
+  "variableCosts": [
+   "墜機維修"
+  ],
+  "tax": "營利事業所得。",
+  "law": "民用航空法遙控無人機專章；個資與隱私法規。",
+  "financing": "不建議。",
+  "capexReserve": "機型汰換快（約 2~3 年，假設）。",
+  "pros": [
+   "拍攝與農業應用需求成長"
+  ],
+  "cons": [
+   "墜機損失高",
+   "租用人違規飛行的連帶風險"
+  ],
+  "failures": [
+   "出租給無操作證者違規飛行",
+   "沒投保第三人責任險"
+  ],
+  "scaleCost": "中。",
+  "steps": [
+   "完成機體註冊",
+   "確認承租人操作證等級",
+   "投保第三人責任險",
+   "設定墜機賠償條款"
+  ],
+  "facts": [
+   {
+    "k": "註冊與操作證",
+    "v": "250 公克以上須註冊；操作人須取得操作證；高度 400 呎以下、日落後禁飛",
+    "src": "techbang-drone-law",
+    "date": "2026-12-11"
+   },
+   {
+    "k": "法人所有無人機",
+    "v": "不分重量皆應註冊",
+    "src": "caa-drone-school",
+    "date": "2020-06-01"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.5,
+   "label": "墜機一次"
+  },
+  "drawdown": "機型更新快，二手價跌快。",
+  "sources": [
+   "techbang-drone-law",
+   "caa-drone-school"
+  ],
+  "credibility": "A",
+  "principalRisk": 3,
+  "liquidity": 2,
+  "passivity": 2,
+  "rciCapital": 3,
+  "rciSystem": 3,
+  "recessionRisk": 3,
+  "faq": [
+   [
+    "出租無人機要幫客人註冊嗎？",
+    "機體由所有人（出租方）註冊；操作證由實際操作的人持有，出租前要確認。"
+   ]
+  ],
+  "cat": "business",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "實體事業",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "rent",
+  "tw20": "?",
+  "lic20": "?",
+  "status": "資料不足"
+ },
+ {
+  "id": "pa-system-rental",
+  "seed": "音響出租",
+  "name": "音響設備出租",
+  "en": "PA System Rental",
+  "cat20": "pro-gear",
+  "summary": "活動音響出租常與帳篷、舞台、發電機一起報價，並附音控人員；需求集中在節慶與假日，屬活動服務業。",
+  "how": "購置喇叭、混音器、麥克風，出租給活動、婚禮、廟會，多數附運送架設與音控人員。",
+  "income": "設備租金與音控人力費。",
+  "tw": "PRO360 台北活動需求案例中，主辦單位常一次報價帳篷、桌椅、簡易音響一組加音控一位、發電機等，音控人員需另外報價。音響出租價格查無公開統計。",
+  "minCapital": {
+   "v": null,
+   "note": "一套基本音響數萬至數十萬元"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "依規模"
+  },
+  "setupHours": 40,
+  "monthlyHours": 40,
+  "skill": 3,
+  "fixedCosts": [
+   "倉儲",
+   "車輛"
+  ],
+  "variableCosts": [
+   "人力",
+   "器材損耗"
+  ],
+  "tax": "營利事業所得、營業稅。",
+  "law": "一般動產出租；活動噪音管制。",
+  "financing": "不建議。",
+  "capexReserve": "喇叭與線材汰換。",
+  "pros": [
+   "活動需求多",
+   "可搭配其他活動設備提高客單價"
+  ],
+  "cons": [
+   "高度需要人力",
+   "假日集中"
+  ],
+  "failures": [
+   "器材在戶外淋雨損壞",
+   "只出租不附音控，客人操作不當"
+  ],
+  "scaleCost": "中。",
+  "steps": [
+   "從婚禮或小型活動套組起步",
+   "建立音控人員名單",
+   "與帳篷、舞台業者合作",
+   "器材進出庫檢查"
+  ],
+  "facts": [
+   {
+    "k": "台北活動設備需求例",
+    "v": "簡易音響一組＋音控一位、發電機、帳篷一起報價",
+    "src": "pro360-equipment-cases",
+    "date": "2026-07-09"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.4,
+   "label": "活動淡季"
+  },
+  "drawdown": "器材殘值低。",
+  "sources": [
+   "pro360-equipment-cases"
+  ],
+  "credibility": "C",
+  "principalRisk": 3,
+  "liquidity": 2,
+  "passivity": 2,
+  "rciCapital": 3,
+  "rciSystem": 3,
+  "recessionRisk": 3,
+  "faq": [
+   [
+    "音響出租算被動收入嗎？",
+    "多半要附音控人員，屬活動服務業，被動程度低。"
+   ]
+  ],
+  "cat": "business",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "實體事業",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "rent",
+  "tw20": "Y",
+  "lic20": "?",
+  "status": "資料不足"
+ },
+ {
+  "id": "lighting-rental",
+  "seed": "燈光設備出租",
+  "name": "燈光設備出租",
+  "en": "Lighting Equipment Rental",
+  "cat20": "pro-gear",
+  "summary": "攝影、影片與舞台燈光出租，客戶包括攝影棚、短影音團隊與活動公司；單價中等、需要專業知識協助客戶選燈。",
+  "how": "出租 LED 攝影燈、柔光箱、舞台燈，按日或按檔期計價，可附燈光技術人員。",
+  "income": "日租金與技術人員費。",
+  "tw": "台灣燈光出租市場查無公開統計；需求常與攝影棚出租、活動設備出租一起出現（台北攝影棚時租約 1,000~1,800 元）。",
+  "minCapital": {
+   "v": null,
+   "note": "數萬至數十萬元"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "依規模"
+  },
+  "setupHours": 40,
+  "monthlyHours": 20,
+  "skill": 3,
+  "fixedCosts": [
+   "倉儲"
+  ],
+  "variableCosts": [
+   "損壞"
+  ],
+  "tax": "營利事業所得、營業稅。",
+  "law": "一般動產出租；舞台燈光須注意用電安全。",
+  "financing": "不建議。",
+  "capexReserve": "LED 技術更新。",
+  "pros": [
+   "短影音與網紅需求成長",
+   "可與攝影棚合作"
+  ],
+  "cons": [
+   "技術汰換",
+   "需要專業"
+  ],
+  "failures": [
+   "器材淘汰快"
+  ],
+  "scaleCost": "中。",
+  "steps": [
+   "鎖定攝影棚與短影音團隊",
+   "提供套組方案",
+   "建立檢查與保養流程"
+  ],
+  "facts": [
+   {
+    "k": "相關需求（攝影棚時租）",
+    "v": "台北攝影棚時租約 1,000~1,800 元",
+    "src": "pro360-studio",
+    "date": "2026-01-14"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.4,
+   "label": "拍攝案減少"
+  },
+  "drawdown": "器材殘值低。",
+  "sources": [
+   "pro360-studio"
+  ],
+  "credibility": "C",
+  "principalRisk": 3,
+  "liquidity": 2,
+  "passivity": 2,
+  "rciCapital": 3,
+  "rciSystem": 3,
+  "recessionRisk": 3,
+  "faq": [
+   [
+    "為什麼沒有燈光租金行情？",
+    "查不到可信的公開統計，本站不以猜測數字填補，請直接向 2~3 家業者詢價。"
+   ]
+  ],
+  "cat": "business",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "實體事業",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "rent",
+  "tw20": "Y",
+  "lic20": "?",
+  "status": "資料不足"
+ },
+ {
+  "id": "computer-rental",
+  "seed": "電腦出租",
+  "name": "電腦出租（含企業 DaaS）",
+  "en": "Computer Rental",
+  "cat20": "pro-gear",
+  "summary": "文書筆電長租月租約 500~900 元，展場、考試等短租以檔期計；企業端則轉向「電腦即服務」，靠維運服務而不是硬體賺錢。",
+  "how": "購置電腦設備，以短租（日、檔期）或長租（1~5 年）出租，長租常含維修、備用機與汰換服務。",
+  "income": "租金與服務費。",
+  "tw": "市場行情：文書型短租約每日 80 元起、檔期 1,500~2,000 元，長租月租約 500~900 元；電競機展場 1~2 天 4,000~5,000 元起；Mac 檔期 5,000 元起、押金 3~5 萬元。企業 DaaS 服務含新機租賃、備用機、前置設定、設備管理與報廢。",
+  "minCapital": {
+   "v": null,
+   "note": "每台 2~5 萬元以上"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "依規模"
+  },
+  "setupHours": 60,
+  "monthlyHours": 20,
+  "skill": 3,
+  "fixedCosts": [
+   "倉儲",
+   "技術人員"
+  ],
+  "variableCosts": [
+   "維修",
+   "資料抹除"
+  ],
+  "tax": "營利事業所得、營業稅。",
+  "law": "一般動產出租；回收設備須做資料抹除（個資保護）。",
+  "financing": "可融資租賃取得設備。",
+  "capexReserve": "電腦 3~4 年汰換（假設）。",
+  "pros": [
+   "企業與活動需求穩",
+   "長租現金流穩"
+  ],
+  "cons": [
+   "電腦折舊快",
+   "需要技術服務"
+  ],
+  "failures": [
+   "回收未抹除資料洩漏個資",
+   "長租價格低於折舊"
+  ],
+  "scaleCost": "中。",
+  "steps": [
+   "區分短租活動與企業長租市場",
+   "建立映像檔部署與資料抹除流程",
+   "以折舊年限反推最低月租",
+   "提供備用機"
+  ],
+  "facts": [
+   {
+    "k": "電腦租金行情",
+    "v": "文書長租月租 500~900 元；短租約 80 元/日起；Mac 檔期 5,000 元起",
+    "src": "uptogo-pc-rent",
+    "date": "2026-12-11"
+   },
+   {
+    "k": "企業 DaaS",
+    "v": "含新機租賃、備用機、前置設定、設備管理與報廢",
+    "src": "ithome-daas",
+    "date": "2025-01-01"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.3,
+   "label": "企業縮減人力退租"
+  },
+  "drawdown": "電腦殘值快速下降。",
+  "sources": [
+   "uptogo-pc-rent",
+   "ithome-daas"
+  ],
+  "credibility": "B",
+  "principalRisk": 3,
+  "liquidity": 2,
+  "passivity": 2,
+  "rciCapital": 3,
+  "rciSystem": 3,
+  "recessionRisk": 3,
+  "faq": [
+   [
+    "月租 700 元一台電腦划算嗎？",
+    "以一台 2.5 萬元、用 3 年計，每月折舊約 700 元，還沒算維修與資金成本；長租要靠服務費才賺得到。"
+   ]
+  ],
+  "cat": "business",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "實體事業",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "rent",
+  "tw20": "Y",
+  "lic20": "?",
+  "status": "資料不足"
+ },
+ {
+  "id": "gpu-compute-rental",
+  "seed": "GPU 算力出租",
+  "name": "GPU 算力出租",
+  "en": "GPU Compute Rental",
+  "cat20": "pro-gear",
+  "summary": "H100 每 GPU 小時租價約 2.20~12.29 美元、買一張約 2.5~3.5 萬美元；租價隨供需大幅波動，電力、機房與技術汰換才是真正的成本。",
+  "how": "購置 GPU 伺服器放在機房，透過雲端平台或直接合約按小時出租算力給 AI 團隊。",
+  "income": "GPU 時租。",
+  "tw": "國際參考：H100 購買價約 2.5~3.5 萬美元（不含伺服器），租用每 GPU 小時 2.20~12.29 美元；一年期合約均價 2025/10 每小時 1.70 美元、2026/3 升至 2.35 美元。台灣個人經營須考量機房電費與散熱，查無台灣公開租價統計。",
+  "minCapital": {
+   "v": null,
+   "note": "單張 GPU 約 2.5~3.5 萬美元＋伺服器與機房"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "依規模"
+  },
+  "setupHours": 200,
+  "monthlyHours": 30,
+  "skill": 5,
+  "fixedCosts": [
+   "機房與電費",
+   "網路"
+  ],
+  "variableCosts": [
+   "維修"
+  ],
+  "tax": "營利事業所得、營業稅；海外平台收入另有稅務。",
+  "law": "出口管制（高階 GPU 受美國規範）；資料保護。",
+  "financing": "不建議。",
+  "capexReserve": "GPU 技術 2~3 年一代，殘值下滑快。",
+  "pros": [
+   "AI 需求成長",
+   "可透過平台接單"
+  ],
+  "cons": [
+   "租價波動大",
+   "電費與散熱成本高",
+   "新一代 GPU 推出後租價下跌"
+  ],
+  "failures": [
+   "在租價高點買設備，之後租價腰斬",
+   "低估電費"
+  ],
+  "principalRisk": 5,
+  "liquidity": 2,
+  "passivity": 3,
+  "rciCapital": 2,
+  "rciSystem": 3,
+  "recessionRisk": 4,
+  "scaleCost": "高。",
+  "steps": [
+   "用保守租價（低於當前市價）試算回本",
+   "確認機房電力與散熱",
+   "了解出口管制",
+   "評估技術汰換時程"
+  ],
+  "facts": [
+   {
+    "k": "H100 價格與租價（海外參考）",
+    "v": "購買 2.5~3.5 萬美元；租用 2.20~12.29 美元/小時",
+    "src": "spheron-h100",
+    "date": "2026-01-01"
+   },
+   {
+    "k": "一年期合約均價變化（海外參考）",
+    "v": "2025/10 每小時 1.70 美元 → 2026/3 2.35 美元",
+    "src": "cryptobriefing-h100",
+    "date": "2026-03-01"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.5,
+   "label": "新一代 GPU 上市，租價腰斬"
+  },
+  "drawdown": "GPU 殘值可能 2~3 年內大幅下滑。",
+  "sources": [
+   "spheron-h100",
+   "cryptobriefing-h100"
+  ],
+  "credibility": "B",
+  "faq": [
+   [
+    "買 GPU 出租能回本嗎？",
+    "取決於買價、租價與電費；租價半年內可以上漲近四成，也可能在新卡上市後腰斬，請以保守租價試算。"
+   ]
+  ],
+  "cat": "business",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "實體事業",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "rent",
+  "tw20": "?",
+  "lic20": "?",
+  "status": "資料不足"
+ },
+ {
+  "id": "server-rental",
+  "seed": "伺服器出租",
+  "name": "伺服器出租（主機代管與 VPS）",
+  "en": "Server Rental",
+  "cat20": "pro-gear",
+  "summary": "把伺服器放在機房出租給網站與企業，屬 IT 服務業：價格戰激烈、需要 24 小時維運，與大型雲端業者正面競爭。",
+  "how": "購置伺服器放入機房，以實體主機出租、虛擬主機（VPS）或主機代管方式按月收費。",
+  "income": "月租費與代管費。",
+  "tw": "台灣伺服器出租價格查無可信的公開統計；企業端趨勢是把設備轉為服務（DaaS、雲端），硬體出租業者必須提供維運與資安服務才能競爭。",
+  "minCapital": {
+   "v": null,
+   "note": "伺服器與機房費用"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "依規模"
+  },
+  "setupHours": 150,
+  "monthlyHours": 40,
+  "skill": 5,
+  "fixedCosts": [
+   "機房機櫃與頻寬",
+   "維運人力"
+  ],
+  "variableCosts": [
+   "硬體故障"
+  ],
+  "tax": "營利事業所得、營業稅。",
+  "law": "個資法、資安規範；客戶內容違法時的處理責任。",
+  "financing": "不建議。",
+  "capexReserve": "伺服器 4~5 年汰換（假設）。",
+  "pros": [
+   "月費現金流",
+   "客戶黏著"
+  ],
+  "cons": [
+   "與大型雲端競爭",
+   "24 小時維運",
+   "資安責任"
+  ],
+  "failures": [
+   "客戶網站被駭或從事違法內容",
+   "硬體故障無備援"
+  ],
+  "principalRisk": 4,
+  "liquidity": 2,
+  "passivity": 2,
+  "rciCapital": 2,
+  "rciSystem": 3,
+  "recessionRisk": 3,
+  "scaleCost": "中高。",
+  "steps": [
+   "選定利基市場（遊戲、在地企業）",
+   "建立備援與監控",
+   "訂立使用條款",
+   "資安保險"
+  ],
+  "facts": [
+   {
+    "k": "企業 IT 趨勢",
+    "v": "設備即服務（DaaS）把資本支出轉為營運支出",
+    "src": "ithome-daas",
+    "date": "2025-01-01"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.3,
+   "label": "客戶轉向大型雲端"
+  },
+  "drawdown": "硬體折舊。",
+  "sources": [
+   "ithome-daas"
+  ],
+  "credibility": "C",
+  "faq": [
+   [
+    "伺服器出租資料為什麼這麼少？",
+    "台灣中小業者多未公開價格與營運數據，本站查不到可信統計，不以猜測補上。"
+   ]
+  ],
+  "cat": "business",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "實體事業",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "rent",
+  "tw20": "?",
+  "lic20": "?",
+  "status": "資料不足"
+ },
+ {
+  "id": "medical-equipment-leasing",
+  "seed": "醫療設備租賃",
+  "name": "醫療設備租賃",
+  "en": "Medical Equipment Leasing",
+  "cat20": "pro-gear",
+  "summary": "診所與醫院的醫療設備多以融資租賃取得，由中租等租賃公司承作；醫療器材有查驗登記與維護規範，個人很難直接經營。",
+  "how": "租賃公司購入醫療設備租給診所，分期收款；或設備商以租代售。",
+  "income": "租賃利息與服務費。",
+  "tw": "中租-KY 業務含醫療設備融資，2025 年營收 975.67 億元、延滯率 4.8%。醫療器材須有查驗登記字號，出租單位也須處理清潔消毒與產品責任保險（長照輔具租賃範本即要求）。",
+  "minCapital": {
+   "v": null,
+   "note": "企業級"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "不適用一般人"
+  },
+  "setupHours": 50,
+  "monthlyHours": 5,
+  "skill": 5,
+  "fixedCosts": [
+   "不適用"
+  ],
+  "variableCosts": [
+   "不適用"
+  ],
+  "tax": "依經營型態。",
+  "law": "醫療器材管理法；融資租賃納入金融消費者保護法。",
+  "financing": "不適用。",
+  "capexReserve": "不適用。",
+  "pros": [
+   "醫療需求穩定"
+  ],
+  "cons": [
+   "法規門檻高",
+   "設備專業維護"
+  ],
+  "failures": [
+   "出租未經查驗登記的器材"
+  ],
+  "principalRisk": 3,
+  "liquidity": 1,
+  "passivity": 3,
+  "rciCapital": 2,
+  "rciSystem": 3,
+  "recessionRisk": 2,
+  "scaleCost": "不適用。",
+  "steps": [
+   "一般人可透過租賃公司股票間接參與",
+   "居家醫療輔具則可參考復健輔具租賃頁"
+  ],
+  "facts": [
+   {
+    "k": "融資租賃業者業務",
+    "v": "含醫療設備融資",
+    "src": "udn-chailease-biz",
+    "date": "2026-05-26"
+   },
+   {
+    "k": "租賃單位要求（輔具範本）",
+    "v": "須登錄清冊、購入證明、產品責任保險與清潔消毒流程",
+    "src": "mohw-aid-rental-plan",
+    "date": "2026-01-01"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.3,
+   "label": "診所倒閉違約"
+  },
+  "drawdown": "不適用。",
+  "sources": [
+   "udn-chailease-biz",
+   "mohw-aid-rental-plan"
+  ],
+  "credibility": "B",
+  "faq": [
+   [
+    "個人可以出租醫療設備給診所嗎？",
+    "法律上不禁止簽租約，但醫療器材的查驗登記、維護與責任重，實務上由設備商或租賃公司承作。"
+   ]
+  ],
+  "cat": "business",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "實體事業",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "rent",
+  "tw20": "C",
+  "lic20": "1",
+  "status": "資料不足"
+ },
+ {
+  "id": "rehab-aid-rental",
+  "seed": "復健輔具出租",
+  "name": "長照輔具租賃（特約單位）",
+  "en": "Assistive Device Rental",
+  "cat20": "pro-gear",
+  "summary": "長照 3.0 自 2026/7 起推動智慧科技輔具全租賃（每 3 年 6 萬元），傳統輪椅月租約 450 元、電動輪椅 2,500~3,500 元；需成為縣市特約單位並做清潔消毒。",
+  "how": "成為縣市長照輔具租賃特約單位，出租輪椅、氣墊床、照顧床等給長照個案，政府依額度給付、個案部分負擔。",
+  "income": "輔具月租（政府給付＋個案自付）。",
+  "tw": "衛福部 115/7/1 起推「長照 3.0 智慧科技輔具全租賃」：每 3 年 6 萬元額度，首批 5 大面向 17 件，與原有每 3 年 4 萬元傳統輔具額度二擇一。114 年使用輔具及無障礙改善服務者約 13.97 萬人。高雄特約價：輕量化輪椅月租約 450~1,000 元、電動輪椅 2,500~3,500 元。",
+  "minCapital": {
+   "v": null,
+   "note": "輔具採購與清消設備"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "依品項"
+  },
+  "setupHours": 120,
+  "monthlyHours": 30,
+  "skill": 3,
+  "fixedCosts": [
+   "倉儲與清消",
+   "產品責任保險"
+  ],
+  "variableCosts": [
+   "運送",
+   "維修"
+  ],
+  "tax": "營利事業所得、營業稅。",
+  "law": "長照服務特約、醫療器材查驗登記、產品責任保險。",
+  "financing": "不建議。",
+  "capexReserve": "輔具耗損與汰換。",
+  "pros": [
+   "政策推動租賃取代購買",
+   "需求隨高齡化成長"
+  ],
+  "cons": [
+   "特約與核銷行政繁瑣",
+   "清消與運送人力"
+  ],
+  "failures": [
+   "清消不確實引發感染爭議",
+   "未投保產品責任險"
+  ],
+  "principalRisk": 2,
+  "liquidity": 2,
+  "passivity": 2,
+  "rciCapital": 3,
+  "rciSystem": 3,
+  "recessionRisk": 1,
+  "scaleCost": "中。",
+  "steps": [
+   "向縣市申請長照輔具租賃特約",
+   "建立輔具清冊與清消 SOP",
+   "投保產品責任險",
+   "與照管中心建立轉介"
+  ],
+  "facts": [
+   {
+    "k": "智慧科技輔具全租賃",
+    "v": "115/7/1 起，每 3 年 6 萬元；與傳統 4 萬元額度二擇一",
+    "src": "storm-ltc-rental-2026",
+    "date": "2026-07-09"
+   },
+   {
+    "k": "使用人數",
+    "v": "114 年使用輔具及無障礙改善服務 13.97 萬人",
+    "src": "storm-ltc-users",
+    "date": "2026-07-02"
+   },
+   {
+    "k": "特約租金例（高雄）",
+    "v": "輪椅 B 款月租 450~1,000 元；電動輪椅 2,500~3,500 元",
+    "src": "kcg-aid-rental-2026",
+    "date": "2026-01-21"
+   },
+   {
+    "k": "特約要求",
+    "v": "輔具清冊、購入證明、產品責任保險、清消流程",
+    "src": "mohw-aid-rental-plan",
+    "date": "2026-01-01"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.2,
+   "label": "給付制度調整"
+  },
+  "drawdown": "輔具殘值低。",
+  "sources": [
+   "storm-ltc-rental-2026",
+   "storm-ltc-users",
+   "kcg-aid-rental-2026",
+   "mohw-aid-rental-plan"
+  ],
+  "credibility": "A",
+  "faq": [
+   [
+    "一般人可以出租輪椅嗎？",
+    "可以私下出租，但要接政府長照給付就必須成為縣市特約單位，並符合清消與保險要求。"
+   ]
+  ],
+  "cat": "business",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "實體事業",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "rent",
+  "tw20": "?",
+  "lic20": "?",
+  "status": "資料不足"
+ },
+ {
+  "id": "consignment-gear-rental",
+  "seed": "器材託租（交給租賃店代租）",
+  "name": "器材託租（交給租賃店代租）",
+  "en": "Gear Consignment Rental",
+  "cat20": "pro-gear",
+  "summary": "把自己閒置的相機、鏡頭交給租賃店代為出租、按比例分潤，不用自己處理客人；但器材損耗與分潤條件要看清楚。",
+  "how": "與租賃店簽託租合約，器材放店內上架出租，租金依約分成，器材損壞依店家保險或約定處理。",
+  "income": "租金分潤。",
+  "tw": "台北有業者提供攝影器材託租服務，讓個人閒置器材上架出租；入門鏡頭日租約 300 元（Canon RF 50mm F1.8）。分潤比例與損壞責任依各店合約，查無公開統一標準。",
+  "minCapital": {
+   "v": 0,
+   "note": "使用既有閒置器材"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "依器材"
+  },
+  "setupHours": 3,
+  "monthlyHours": 0.5,
+  "skill": 1,
+  "fixedCosts": [
+   "無"
+  ],
+  "variableCosts": [
+   "器材折舊"
+  ],
+  "tax": "租賃所得。",
+  "law": "民法租賃與委託契約。",
+  "financing": "不適用。",
+  "capexReserve": "不需要。",
+  "pros": [
+   "幾乎不用管理",
+   "閒置器材變現金流"
+  ],
+  "cons": [
+   "分潤比例由店家決定",
+   "器材損耗加速",
+   "熱門器材才租得出去"
+  ],
+  "failures": [
+   "合約沒寫清楚損壞賠償",
+   "託租冷門器材一年租不到幾次"
+  ],
+  "principalRisk": 2,
+  "liquidity": 2,
+  "passivity": 5,
+  "rciCapital": 4,
+  "rciSystem": 4,
+  "recessionRisk": 3,
+  "scaleCost": "不適用。",
+  "steps": [
+   "比較 2~3 家託租店的分潤與保險",
+   "確認損壞與遺失的賠償方式",
+   "定期查看出租紀錄",
+   "器材貶值前適時賣出"
+  ],
+  "facts": [
+   {
+    "k": "託租服務",
+    "v": "台北有業者提供器材託租",
+    "src": "uptogo-gear-consign",
+    "date": "2026-12-08"
+   },
+   {
+    "k": "入門鏡頭日租例",
+    "v": "日租 300 元、押金 2,000 元",
+    "src": "yahoo-lens-rent",
+    "date": "2026-12-08"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.5,
+   "label": "器材冷門、出租次數少"
+  },
+  "drawdown": "器材本身二手價下降。",
+  "sources": [
+   "uptogo-gear-consign",
+   "yahoo-lens-rent"
+  ],
+  "credibility": "C",
+  "faq": [
+   [
+    "託租分潤大約多少？",
+    "各店不同，查無公開統一標準；簽約前務必問清楚分潤比例、保險與損壞責任。"
+   ]
+  ],
+  "cat": "business",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "實體事業",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "rent",
+  "tw20": "Y",
+  "lic20": "0",
+  "status": "資料不足"
+ },
+ {
+  "id": "camping-gear-rental",
+  "seed": "露營用品出租",
+  "name": "露營裝備出租",
+  "en": "Camping Gear Rental",
+  "cat20": "consumer-rental",
+  "summary": "帳篷從 3,000 元到十幾萬元都有，品牌帳出租約 1,800 元起；假日與連假集中，清潔晾乾與損壞是最大成本。",
+  "how": "購入帳篷、天幕、睡袋、桌椅等組合，按次出租或與營地合作「免搭帳」方案。",
+  "income": "每次出租租金。",
+  "tw": "台北露營裝備出租店：高檔品牌帳篷（Coleman、Snow Peak）出租約 1,800 元起，也有業者提供含場地的懶人露營。帳篷售價從 3,000 元到十幾萬元，對消費者來說租借不一定比較划算，主要適合純體驗。",
+  "minCapital": {
+   "v": null,
+   "note": "一組基本裝備數萬元"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "依組數"
+  },
+  "setupHours": 40,
+  "monthlyHours": 20,
+  "skill": 2,
+  "fixedCosts": [
+   "倉儲"
+  ],
+  "variableCosts": [
+   "清潔晾乾",
+   "損壞"
+  ],
+  "tax": "營業登記後為營利事業所得、營業稅；偶發個人出租屬租賃所得。",
+  "law": "一般動產出租不需特許；以經營為業須營業登記，並遵守消費者保護法定型化契約規定。",
+  "financing": "不建議。",
+  "capexReserve": "帳篷約 3~5 年汰換（假設）。",
+  "pros": [
+   "露營風氣帶動需求",
+   "可與營地合作"
+  ],
+  "cons": [
+   "假日集中、平日閒置",
+   "清潔晾乾耗工"
+  ],
+  "failures": [
+   "雨天退租後裝備發霉",
+   "損壞責任沒約定"
+  ],
+  "scaleCost": "中。",
+  "steps": [
+   "從入門家庭套組起步",
+   "與營地或露營車業者合作",
+   "建立清潔晾乾 SOP",
+   "訂明損壞賠償"
+  ],
+  "facts": [
+   {
+    "k": "品牌帳出租價",
+    "v": "約 1,800 元起",
+    "src": "beauty321-camping-rent",
+    "date": "2026-12-11"
+   },
+   {
+    "k": "帳篷售價區間",
+    "v": "3,000 元到十幾萬元",
+    "src": "edh-camping-gear",
+    "date": "2026-12-11"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.4,
+   "label": "雨季與淡季"
+  },
+  "drawdown": "裝備殘值低。",
+  "sources": [
+   "beauty321-camping-rent",
+   "edh-camping-gear"
+  ],
+  "credibility": "C",
+  "principalRisk": 3,
+  "liquidity": 2,
+  "passivity": 2,
+  "rciCapital": 3,
+  "rciSystem": 3,
+  "recessionRisk": 3,
+  "faq": [
+   [
+    "露營裝備出租賺得到錢嗎？",
+    "查無公開營運數據；收入集中在連假，平日幾乎閒置，建議搭配營地套裝提高使用率。"
+   ]
+  ],
+  "cat": "business",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "實體事業",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "rent",
+  "tw20": "Y",
+  "lic20": "?",
+  "status": "資料不足"
+ },
+ {
+  "id": "sports-gear-rental",
+  "seed": "運動器材出租",
+  "name": "運動器材出租（自行車、SUP 等）",
+  "en": "Sports Gear Rental",
+  "cat20": "consumer-rental",
+  "summary": "自行車道與海邊景點的運動器材出租，自行車時租幾十元起、SUP 每小時 350~600 元；交通部定型化契約要求揭示保險與承租條件。",
+  "how": "在景點設點出租自行車、SUP、衝浪板等，按時或按日收費，提供安全裝備與簡單教學。",
+  "income": "時租租金。",
+  "tw": "台中后豐、東豐、潭雅神自行車道 2025 年逾 800 萬人次、沿線 30 餘家租車業者，糾紛多為車況、保險歸責與費用，市府 2026 年推定型化契約範本。交通部自行車租賃應記載事項（2026/8 修正）要求揭示保險與承租條件、取車 5 分鐘內有異可免費退。SUP 租借約每小時 350~600 元。",
+  "minCapital": {
+   "v": null,
+   "note": "器材與店面"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "依規模"
+  },
+  "setupHours": 60,
+  "monthlyHours": 50,
+  "skill": 2,
+  "fixedCosts": [
+   "店租",
+   "保險"
+  ],
+  "variableCosts": [
+   "維修"
+  ],
+  "tax": "營業登記後為營利事業所得、營業稅；偶發個人出租屬租賃所得。",
+  "law": "交通部自行車租賃定型化契約應記載及不得記載事項；水域活動依地方自治條例。",
+  "financing": "不建議。",
+  "capexReserve": "器材汰換。",
+  "pros": [
+   "景點人流大",
+   "器材單價低"
+  ],
+  "cons": [
+   "天候與季節影響大",
+   "安全責任"
+  ],
+  "failures": [
+   "未揭示保險，發生事故糾紛",
+   "車況不佳"
+  ],
+  "scaleCost": "中。",
+  "steps": [
+   "選擇人流景點",
+   "依定型化契約擬約並投保",
+   "每日檢查器材",
+   "提供安全說明"
+  ],
+  "facts": [
+   {
+    "k": "台中自行車道",
+    "v": "2025 年逾 800 萬人次、30 餘家業者；糾紛多為車況與保險",
+    "src": "udn-tc-bike-rent",
+    "date": "2026-01-14"
+   },
+   {
+    "k": "定型化契約",
+    "v": "須揭示保險與承租條件；5 分鐘內有異可免費退",
+    "src": "ey-bike-contract-2026",
+    "date": "2026-08-27"
+   },
+   {
+    "k": "SUP 租金",
+    "v": "每小時約 350~600 元",
+    "src": "ctyeh-sup-rent",
+    "date": "2026-05-22"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.5,
+   "label": "颱風季與冬季"
+  },
+  "drawdown": "器材殘值低。",
+  "sources": [
+   "udn-tc-bike-rent",
+   "ey-bike-contract-2026",
+   "ctyeh-sup-rent"
+  ],
+  "credibility": "A",
+  "principalRisk": 3,
+  "liquidity": 2,
+  "passivity": 2,
+  "rciCapital": 3,
+  "rciSystem": 3,
+  "recessionRisk": 3,
+  "faq": [
+   [
+    "運動器材出租要保險嗎？",
+    "交通部規定自行車租賃契約須揭示所投保的責任保險項目，水域活動也建議投保公共意外責任險。"
+   ]
+  ],
+  "cat": "business",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "實體事業",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "rent",
+  "tw20": "Y",
+  "lic20": "?",
+  "status": "資料不足"
+ },
+ {
+  "id": "golf-club-rental",
+  "seed": "高爾夫球具出租",
+  "name": "高爾夫球具出租",
+  "en": "Golf Club Rental",
+  "cat20": "consumer-rental",
+  "summary": "多由球場或練習場附帶出租球桿給初學者與旅客；台灣球場以會員制為主，獨立經營球具出租的市場很小、查無公開租金統計。",
+  "how": "球場或練習場備有租用球桿組，按場次收費；或專門業者出租給國外旅客與初學者。",
+  "income": "租桿費。",
+  "tw": "台灣高爾夫球場多為山地型、會員制（會員證百萬元以上）；高爾夫教學一堂約 1,000~3,000 元。球具出租價格查無可信的公開統計，多由球場自行訂價。",
+  "minCapital": {
+   "v": null,
+   "note": "球具每套數萬元起"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "依套數"
+  },
+  "setupHours": 20,
+  "monthlyHours": 10,
+  "skill": 2,
+  "fixedCosts": [
+   "保管"
+  ],
+  "variableCosts": [
+   "損壞"
+  ],
+  "tax": "營業登記後為營利事業所得、營業稅；偶發個人出租屬租賃所得。",
+  "law": "一般動產出租不需特許；以經營為業須營業登記，並遵守消費者保護法定型化契約規定。",
+  "financing": "不建議。",
+  "capexReserve": "球具汰換。",
+  "pros": [
+   "客單價高"
+  ],
+  "cons": [
+   "市場小，多由球場掌握",
+   "需與球場合作才有客源"
+  ],
+  "failures": [
+   "沒有球場合作，找不到客人"
+  ],
+  "scaleCost": "低。",
+  "steps": [
+   "與練習場或球場合作",
+   "鎖定初學者與觀光客",
+   "建立損壞賠償規則"
+  ],
+  "facts": [
+   {
+    "k": "高爾夫課程費用（相關行情）",
+    "v": "約 1,000~3,000 元／堂",
+    "src": "pro360-golf-lesson",
+    "date": "2026-12-11"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.4,
+   "label": "雨季與淡季"
+  },
+  "drawdown": "球具折舊。",
+  "sources": [
+   "pro360-golf-lesson"
+  ],
+  "credibility": "C",
+  "principalRisk": 3,
+  "liquidity": 2,
+  "passivity": 2,
+  "rciCapital": 3,
+  "rciSystem": 3,
+  "recessionRisk": 3,
+  "faq": [
+   [
+    "為什麼沒有租桿價格？",
+    "台灣多由球場自行訂價，查不到可信的公開統計，本站不以猜測數字填補。"
+   ]
+  ],
+  "cat": "business",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "實體事業",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "rent",
+  "tw20": "Y",
+  "lic20": "?",
+  "status": "資料不足"
+ },
+ {
+  "id": "baby-gear-rental",
+  "seed": "嬰兒用品出租",
+  "name": "嬰兒用品出租",
+  "en": "Baby Gear Rental",
+  "cat20": "consumer-rental",
+  "summary": "嬰兒推車、汽座、遊戲床使用期短，出租需求明確：推車 30 天約 1,970~3,190 元、押金數千元；清潔消毒與安全檢查是核心成本。",
+  "how": "購入嬰兒推車、汽座、遊戲床等，按日、月出租並宅配，歸還後清潔消毒。",
+  "income": "租金。",
+  "tw": "例：居品租市推車租金 1 日 600 元、30 日 1,970 元、90 日 4,730 元；高階款 30 日 3,190 元、押金 7,200 元。少子化下單一家庭使用期短，租賃可降低父母一次性支出。",
+  "minCapital": {
+   "v": null,
+   "note": "每件數千至數萬元"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "依品項"
+  },
+  "setupHours": 60,
+  "monthlyHours": 30,
+  "skill": 2,
+  "fixedCosts": [
+   "倉儲",
+   "清消設備"
+  ],
+  "variableCosts": [
+   "物流",
+   "損耗"
+  ],
+  "tax": "營業登記後為營利事業所得、營業稅；偶發個人出租屬租賃所得。",
+  "law": "一般動產出租不需特許；以經營為業須營業登記，並遵守消費者保護法定型化契約規定。 嬰幼兒用品須符合商品安全標示與檢驗。",
+  "financing": "不建議。",
+  "capexReserve": "安全相關品項（汽座）有使用年限。",
+  "pros": [
+   "需求明確、短期使用",
+   "可宅配全台"
+  ],
+  "cons": [
+   "少子化",
+   "安全與衛生責任高"
+  ],
+  "failures": [
+   "清消不確實",
+   "汽座超過使用年限仍出租"
+  ],
+  "scaleCost": "中。",
+  "steps": [
+   "選擇高單價短期使用品項",
+   "建立清潔消毒紀錄",
+   "檢查安全檢驗標章與年限",
+   "以押金控管損壞"
+  ],
+  "facts": [
+   {
+    "k": "推車租金例",
+    "v": "1 日 600 元、30 日 1,970 元、90 日 4,730 元",
+    "src": "yahoo-baby-rent",
+    "date": "2026-10-18"
+   },
+   {
+    "k": "高階推車租金與押金",
+    "v": "30 日 3,190 元、押金 7,200 元",
+    "src": "yahoo-baby-rent2",
+    "date": "2026-10-21"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.3,
+   "label": "出生數下滑"
+  },
+  "drawdown": "二手價低。",
+  "sources": [
+   "yahoo-baby-rent",
+   "yahoo-baby-rent2"
+  ],
+  "credibility": "C",
+  "principalRisk": 3,
+  "liquidity": 2,
+  "passivity": 2,
+  "rciCapital": 3,
+  "rciSystem": 3,
+  "recessionRisk": 3,
+  "faq": [
+   [
+    "推車出租多久回本？",
+    "以 30 日 1,970 元、推車售價數千元估算，一台出租 3~4 個月可能回本，但還沒扣清消、物流與空檔；本頁不做精算。"
+   ]
+  ],
+  "cat": "business",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "實體事業",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "rent",
+  "tw20": "Y",
+  "lic20": "?",
+  "status": "資料不足"
+ },
+ {
+  "id": "appliance-rental",
+  "seed": "家電出租",
+  "name": "家電出租（以租代買）",
+  "en": "Appliance Rental",
+  "cat20": "consumer-rental",
+  "summary": "家電租賃在台灣由通路與品牌推動：冷氣月租 525 元起、冰箱 369 元起，含保養、期滿歸租戶；LG 推出半年訂單數成長 410%。",
+  "how": "出租全新家電，按月收費並提供定期清潔保養與保固，合約期滿家電歸租戶所有（類似分期）。",
+  "income": "月租金。",
+  "tw": "486 團購：全新機月租冷氣 525 元起、冰箱 369 元起、洗衣機 479 元起，含保養、期滿歸租戶。LG 2024/10 在台推出家電租賃，約半年訂單成長 410%，並與物業管理業者合作。OVO 家電月付 299 元起、免押金。",
+  "minCapital": {
+   "v": null,
+   "note": "家電採購與服務團隊"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "依規模"
+  },
+  "setupHours": 100,
+  "monthlyHours": 30,
+  "skill": 3,
+  "fixedCosts": [
+   "保養技師",
+   "倉儲"
+  ],
+  "variableCosts": [
+   "呆帳",
+   "維修"
+  ],
+  "tax": "營業登記後為營利事業所得、營業稅；偶發個人出租屬租賃所得。",
+  "law": "以租代買可能涉及分期付款買賣；融資性質業務已納入金融消費者保護法。",
+  "financing": "需資金周轉（先付家電款、分期回收）。",
+  "capexReserve": "不適用（期滿歸租戶）。",
+  "pros": [
+   "租屋族與新婚族需求",
+   "房東可配家電提高出租力"
+  ],
+  "cons": [
+   "本質近似分期，資金占用大",
+   "呆帳風險"
+  ],
+  "failures": [
+   "租戶中途不繳，回收舊家電價值低"
+  ],
+  "scaleCost": "中高。",
+  "steps": [
+   "釐清是租賃還是分期銷售",
+   "建立信用審核",
+   "與房東或物業管理合作",
+   "安排保養服務"
+  ],
+  "facts": [
+   {
+    "k": "家電月租例",
+    "v": "冷氣 525 元起、冰箱 369 元起、洗衣機 479 元起",
+    "src": "wantrich-486-rental",
+    "date": "2026-06-27"
+   },
+   {
+    "k": "品牌成長",
+    "v": "LG 推出約半年訂單成長 410%",
+    "src": "lg-rental-2025",
+    "date": "2025-03-24"
+   },
+   {
+    "k": "免押金方案",
+    "v": "月付 299 元起",
+    "src": "line-ovo-rental",
+    "date": "2025-03-26"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.2,
+   "label": "呆帳率上升"
+  },
+  "drawdown": "回收家電殘值低。",
+  "sources": [
+   "wantrich-486-rental",
+   "lg-rental-2025",
+   "line-ovo-rental"
+  ],
+  "credibility": "B",
+  "principalRisk": 3,
+  "liquidity": 2,
+  "passivity": 2,
+  "rciCapital": 3,
+  "rciSystem": 3,
+  "recessionRisk": 3,
+  "faq": [
+   [
+    "房東可以用家電租賃嗎？",
+    "可以，部分物業管理業者與品牌合作，讓房東或租客以月付方式配置家電。"
+   ]
+  ],
+  "cat": "business",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "實體事業",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "rent",
+  "tw20": "Y",
+  "lic20": "?",
+  "status": "資料不足"
+ },
+ {
+  "id": "furniture-rental",
+  "seed": "家具出租",
+  "name": "家具出租",
+  "en": "Furniture Rental",
+  "cat20": "consumer-rental",
+  "summary": "家具出租在台灣仍是小眾，多由品牌或租賃平台搭配家電、搬家服務；物流與損耗成本高，查無公開營運數據。",
+  "how": "出租沙發、床架、書桌等，按月收費並負責搬運組裝，租期結束回收整新再出租。",
+  "income": "月租金。",
+  "tw": "國際家具品牌（如 IKEA、MUJI）已推出租賃服務；台灣家具租賃查無公開的租金與規模統計。家電租賃市場（全球 2024 年約 726.8 億美元）常與家具租賃並列討論。",
+  "minCapital": {
+   "v": null,
+   "note": "家具與物流"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "依規模"
+  },
+  "setupHours": 80,
+  "monthlyHours": 30,
+  "skill": 3,
+  "fixedCosts": [
+   "倉儲",
+   "物流"
+  ],
+  "variableCosts": [
+   "整新與損耗"
+  ],
+  "tax": "營業登記後為營利事業所得、營業稅；偶發個人出租屬租賃所得。",
+  "law": "一般動產出租不需特許；以經營為業須營業登記，並遵守消費者保護法定型化契約規定。",
+  "financing": "不建議。",
+  "capexReserve": "家具 3~5 年汰換（假設）。",
+  "pros": [
+   "外派、短租族需求"
+  ],
+  "cons": [
+   "搬運組裝成本高",
+   "回收整新困難"
+  ],
+  "failures": [
+   "物流成本吃掉租金"
+  ],
+  "scaleCost": "中高。",
+  "steps": [
+   "鎖定外派、短租公寓",
+   "與包租代管業者合作",
+   "選耐用易清潔款式"
+  ],
+  "facts": [
+   {
+    "k": "相關市場",
+    "v": "全球家電租賃市場 2024 年約 726.8 億美元；家具品牌也推租賃服務",
+    "src": "line-ovo-rental",
+    "date": "2025-03-26"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.3,
+   "label": "出租率不足"
+  },
+  "drawdown": "二手家具殘值低。",
+  "sources": [
+   "line-ovo-rental"
+  ],
+  "credibility": "C",
+  "principalRisk": 3,
+  "liquidity": 2,
+  "passivity": 2,
+  "rciCapital": 3,
+  "rciSystem": 3,
+  "recessionRisk": 3,
+  "faq": [
+   [
+    "家具出租適合個人經營嗎？",
+    "物流與整新成本高，個人較實際的做法是出租附家具的房子，而不是單獨出租家具。"
+   ]
+  ],
+  "cat": "business",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "實體事業",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "rent",
+  "tw20": "Y",
+  "lic20": "?",
+  "status": "資料不足"
+ },
+ {
+  "id": "instrument-rental",
+  "seed": "樂器出租",
+  "name": "樂器出租（鋼琴等）",
+  "en": "Musical Instrument Rental",
+  "cat20": "consumer-rental",
+  "summary": "直立鋼琴全新 10~40 萬元、二手 10 萬元內，學琴家庭常先租後買；搬運一次 2,000~5,000 元、調音保養是固定成本。",
+  "how": "出租鋼琴、小提琴等樂器給學琴初期的家庭，按月收費，常附租轉買方案。",
+  "income": "月租金（或租轉買價差）。",
+  "tw": "直立式鋼琴全新約 10~40 萬元、二手 10 萬元內；電鋼琴全新 10 萬元內。同縣市搬鋼琴約 2,000~5,000 元／次。鋼琴月租行情查無公開統計，多由樂器行自訂。",
+  "minCapital": {
+   "v": null,
+   "note": "二手直立琴約 10 萬元內起"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "依數量"
+  },
+  "setupHours": 40,
+  "monthlyHours": 10,
+  "skill": 3,
+  "fixedCosts": [
+   "倉儲（溫濕度）",
+   "調音"
+  ],
+  "variableCosts": [
+   "搬運"
+  ],
+  "tax": "營業登記後為營利事業所得、營業稅；偶發個人出租屬租賃所得。",
+  "law": "一般動產出租不需特許；以經營為業須營業登記，並遵守消費者保護法定型化契約規定。",
+  "financing": "不建議。",
+  "capexReserve": "鋼琴保值性佳，但需定期調音整理。",
+  "pros": [
+   "學琴家庭有試用需求",
+   "鋼琴保值"
+  ],
+  "cons": [
+   "搬運成本高",
+   "需專業調音"
+  ],
+  "failures": [
+   "搬運費吃掉短期租金",
+   "沒約定損壞責任"
+  ],
+  "scaleCost": "中。",
+  "steps": [
+   "與音樂教室或鋼琴老師合作",
+   "設計租轉買方案",
+   "約定搬運與調音費用",
+   "保留維護紀錄"
+  ],
+  "facts": [
+   {
+    "k": "鋼琴價格",
+    "v": "直立式全新 10~40 萬元、二手 10 萬元內",
+    "src": "pro360-piano",
+    "date": "2026-12-11"
+   },
+   {
+    "k": "搬運費",
+    "v": "同縣市 2,000~5,000 元／次",
+    "src": "pro360-piano-moving",
+    "date": "2026-12-11"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.3,
+   "label": "學琴人數減少"
+  },
+  "drawdown": "鋼琴二手價相對穩定。",
+  "sources": [
+   "pro360-piano",
+   "pro360-piano-moving"
+  ],
+  "credibility": "C",
+  "principalRisk": 3,
+  "liquidity": 2,
+  "passivity": 2,
+  "rciCapital": 3,
+  "rciSystem": 3,
+  "recessionRisk": 3,
+  "faq": [
+   [
+    "鋼琴出租怎麼定價？",
+    "查無公開月租統計；可用二手琴價、搬運與調音成本反推最低租期與租金。"
+   ]
+  ],
+  "cat": "business",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "實體事業",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "rent",
+  "tw20": "Y",
+  "lic20": "?",
+  "status": "資料不足"
+ },
+ {
+  "id": "game-console-rental",
+  "seed": "電玩主機出租",
+  "name": "電玩主機出租",
+  "en": "Game Console Rental",
+  "cat20": "consumer-rental",
+  "summary": "主機出租面對電信綁約（月租 1,399 元 0 元拿 Switch 2）與遊戲片月租 100~200 元的競爭；海外有 PS5 月租方案，台灣個人經營空間有限。",
+  "how": "出租遊戲主機與遊戲片，按日或按月計費，常見於活動或短期體驗。",
+  "income": "租金。",
+  "tw": "台灣電信以綁約方式（月租 1,399 元方案 0 元取得 Switch 2 同捆組）推動主機；網拍有 Switch 遊戲片月租 100~200 元。海外：英國 PS5 數位版彈性月租 21.95 英鎊、日本 GEO 推短期租借。",
+  "minCapital": {
+   "v": null,
+   "note": "主機約 1~2 萬元起"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "依數量"
+  },
+  "setupHours": 20,
+  "monthlyHours": 10,
+  "skill": 2,
+  "fixedCosts": [
+   "無"
+  ],
+  "variableCosts": [
+   "損壞與遺失"
+  ],
+  "tax": "營業登記後為營利事業所得、營業稅；偶發個人出租屬租賃所得。",
+  "law": "一般動產出租不需特許；以經營為業須營業登記，並遵守消費者保護法定型化契約規定。 遊戲軟體出租須注意著作權授權（不得出租盜版）。",
+  "financing": "不建議。",
+  "capexReserve": "主機世代更新。",
+  "pros": [
+   "活動與短期需求"
+  ],
+  "cons": [
+   "電信綁約與二手市場競爭",
+   "損壞遺失"
+  ],
+  "failures": [
+   "出租未授權或盜版遊戲",
+   "主機被侵占"
+  ],
+  "scaleCost": "中。",
+  "steps": [
+   "鎖定活動、尾牙等短期需求",
+   "收押金與證件",
+   "只出租正版遊戲"
+  ],
+  "facts": [
+   {
+    "k": "電信綁約競爭",
+    "v": "月租 1,399 元方案 0 元取得 Switch 2",
+    "src": "wantrich-op-switch2",
+    "date": "2025-07-11"
+   },
+   {
+    "k": "遊戲片月租",
+    "v": "30 天 100~200 元",
+    "src": "yahoo-switch-game-rent",
+    "date": "2026-06-28"
+   },
+   {
+    "k": "海外主機月租",
+    "v": "英國 PS5 數位版月租 21.95 英鎊",
+    "src": "toypeople-ps5-rent",
+    "date": "2026-12-11"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.5,
+   "label": "新主機上市，舊機需求下降"
+  },
+  "drawdown": "舊主機殘值快速下滑。",
+  "sources": [
+   "wantrich-op-switch2",
+   "yahoo-switch-game-rent",
+   "toypeople-ps5-rent"
+  ],
+  "credibility": "C",
+  "principalRisk": 3,
+  "liquidity": 2,
+  "passivity": 2,
+  "rciCapital": 3,
+  "rciSystem": 3,
+  "recessionRisk": 3,
+  "faq": [
+   [
+    "出租遊戲片合法嗎？",
+    "出租正版實體遊戲片一般可行，但須注意授權條款；出租盜版屬違法。"
+   ]
+  ],
+  "cat": "business",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "實體事業",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "rent",
+  "tw20": "Y",
+  "lic20": "?",
+  "status": "資料不足"
+ },
+ {
+  "id": "luxury-bag-rental",
+  "seed": "精品包出租",
+  "name": "精品包出租",
+  "en": "Luxury Bag Rental",
+  "cat20": "consumer-rental",
+  "summary": "歐美有精品包訂閱制（紐約平台每月 800 美元輪租愛馬仕），台灣查無具規模的公開業者數據；仿冒、損壞與詐騙風險極高。",
+  "how": "購入或代管名牌包，按日或訂閱制出租，收高額押金與身分驗證。",
+  "income": "租金或訂閱費。",
+  "tw": "海外參考：紐約 Vivrelle 邀請制會員每月 800 美元輪租愛馬仕包；英國 By Rotation 讓用戶出租自己的精品包，柏金包日租可達 500 美元。台灣精品租賃查無具規模業者的公開營運數據。",
+  "minCapital": {
+   "v": null,
+   "note": "每個包數萬至數十萬元"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "依數量"
+  },
+  "setupHours": 40,
+  "monthlyHours": 15,
+  "skill": 4,
+  "fixedCosts": [
+   "保險",
+   "保管"
+  ],
+  "variableCosts": [
+   "清潔保養",
+   "損壞"
+  ],
+  "tax": "營業登記後為營利事業所得、營業稅；偶發個人出租屬租賃所得。",
+  "law": "一般動產出租不需特許；以經營為業須營業登記，並遵守消費者保護法定型化契約規定。",
+  "financing": "不建議。",
+  "capexReserve": "款式退流行影響價值。",
+  "pros": [
+   "客單價高",
+   "名牌包保值度相對高"
+  ],
+  "cons": [
+   "詐騙侵占",
+   "仿冒調包",
+   "需求不穩"
+  ],
+  "failures": [
+   "租客以假包調包",
+   "沒有嚴格身分驗證被侵占"
+  ],
+  "scaleCost": "中。",
+  "steps": [
+   "建立嚴格身分驗證與高押金",
+   "出租前後拍照與鑑定紀錄",
+   "投保",
+   "從經典款起步"
+  ],
+  "facts": [
+   {
+    "k": "海外精品租借",
+    "v": "Vivrelle 每月 800 美元輪租愛馬仕；By Rotation 柏金包日租可達 500 美元",
+    "src": "udn-birkin-rent",
+    "date": "2026-05-28"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.6,
+   "label": "一次被調包或侵占"
+  },
+  "drawdown": "包款退流行時價值下降。",
+  "sources": [
+   "udn-birkin-rent"
+  ],
+  "credibility": "C",
+  "principalRisk": 3,
+  "liquidity": 2,
+  "passivity": 2,
+  "rciCapital": 3,
+  "rciSystem": 3,
+  "recessionRisk": 3,
+  "faq": [
+   [
+    "台灣有精品包出租市場嗎？",
+    "查不到具規模業者的公開數據；海外有訂閱制平台，但模式能否在台灣獲利仍未有公開案例。"
+   ]
+  ],
+  "cat": "business",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "實體事業",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "rent",
+  "tw20": "Y",
+  "lic20": "?",
+  "status": "資料不足"
+ },
+ {
+  "id": "wedding-dress-rental",
+  "seed": "婚紗禮服出租",
+  "name": "婚紗與禮服出租",
+  "en": "Wedding Dress Rental",
+  "cat20": "consumer-rental",
+  "summary": "雙北單租一套婚紗約 1.5~3 萬元（網友經驗），一般禮服租借需求多在 2,000~5,000 元；修改、清潔與款式更新是主要成本。",
+  "how": "購入或訂製婚紗與禮服，按次出租並提供試穿、修改與清潔，常與婚紗攝影、新秘合作。",
+  "income": "單次租金。",
+  "tw": "網友分享雙北單租婚紗約 1.5~3 萬元、拍照與宴客各租一次即 3~6 萬元；PRO360 禮服租借需求預算多在 2,000~5,000 元，業者報價例 3,000 元／次。",
+  "minCapital": {
+   "v": null,
+   "note": "禮服庫存數十萬元起"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "依規模"
+  },
+  "setupHours": 150,
+  "monthlyHours": 60,
+  "skill": 4,
+  "fixedCosts": [
+   "店租",
+   "人力"
+  ],
+  "variableCosts": [
+   "乾洗修改",
+   "款式更新"
+  ],
+  "tax": "營業登記後為營利事業所得、營業稅；偶發個人出租屬租賃所得。",
+  "law": "一般動產出租不需特許；以經營為業須營業登記，並遵守消費者保護法定型化契約規定。",
+  "financing": "不建議。",
+  "capexReserve": "禮服 2~3 年退流行（假設）。",
+  "pros": [
+   "客單價高",
+   "可與婚攝、新秘合作"
+  ],
+  "cons": [
+   "結婚對數下滑",
+   "高度人力",
+   "款式汰換快"
+  ],
+  "failures": [
+   "款式老舊無人租",
+   "清潔損壞糾紛"
+  ],
+  "scaleCost": "中高。",
+  "steps": [
+   "鎖定客群（婚紗、晚禮服、伴娘服）",
+   "與婚攝新秘合作導客",
+   "建立清潔修改流程",
+   "定期汰換款式"
+  ],
+  "facts": [
+   {
+    "k": "雙北婚紗單租行情（網友經驗）",
+    "v": "約 1.5~3 萬元／套",
+    "src": "dcard-wedding-rent",
+    "date": "2026-12-11"
+   },
+   {
+    "k": "禮服租借需求",
+    "v": "預算 2,000~5,000 元；報價例 3,000 元",
+    "src": "pro360-dress-rent",
+    "date": "2026-10-12"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.3,
+   "label": "結婚對數下滑"
+  },
+  "drawdown": "禮服殘值低。",
+  "sources": [
+   "dcard-wedding-rent",
+   "pro360-dress-rent"
+  ],
+  "credibility": "C",
+  "principalRisk": 3,
+  "liquidity": 2,
+  "passivity": 2,
+  "rciCapital": 3,
+  "rciSystem": 3,
+  "recessionRisk": 3,
+  "faq": [
+   [
+    "婚紗出租算被動收入嗎？",
+    "需要試穿、修改、清潔與門市服務，屬高度主動的服務業。"
+   ]
+  ],
+  "cat": "business",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "實體事業",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "op",
+  "tw20": "Y",
+  "lic20": "1",
+  "status": "資料不足"
+ },
+ {
+  "id": "event-equipment-rental",
+  "seed": "活動設備出租",
+  "name": "活動設備出租（帳篷、桌椅）",
+  "en": "Event Equipment Rental",
+  "cat20": "consumer-rental",
+  "summary": "帳篷、桌椅、舞台、發電機常一起出租給廟會、市集與企業活動，旺季集中在節慶；屬活動服務業，運送搭設人力是核心。",
+  "how": "出租帳篷、桌椅、舞台、充氣拱門等，含運送、搭設與拆除，按活動報價。",
+  "income": "活動設備租金與搭拆費。",
+  "tw": "PRO360 台北需求案例：中元普渡一次租 14 頂帳篷；兒童活動一次需 8 米舞台、22 頂 3 米帳篷、80 張塑膠椅、40 張折疊桌、發電機 2 台與簡易音響。",
+  "minCapital": {
+   "v": null,
+   "note": "設備與貨車"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "依規模"
+  },
+  "setupHours": 80,
+  "monthlyHours": 60,
+  "skill": 3,
+  "fixedCosts": [
+   "倉儲",
+   "貨車"
+  ],
+  "variableCosts": [
+   "人力",
+   "損耗"
+  ],
+  "tax": "營業登記後為營利事業所得、營業稅；偶發個人出租屬租賃所得。",
+  "law": "一般動產出租不需特許；以經營為業須營業登記，並遵守消費者保護法定型化契約規定。 戶外活動搭設須注意公共安全與風雨。",
+  "financing": "不建議。",
+  "capexReserve": "帳篷布料與桌椅汰換。",
+  "pros": [
+   "節慶與企業活動需求穩",
+   "可整包報價"
+  ],
+  "cons": [
+   "高度人力",
+   "天候風險"
+  ],
+  "failures": [
+   "帳篷搭設不穩遇強風傷人",
+   "旺季人力不足"
+  ],
+  "scaleCost": "中。",
+  "steps": [
+   "從廟會與社區活動起步",
+   "建立搭設安全 SOP",
+   "投保公共意外責任險",
+   "整合舞台、音響、發電機"
+  ],
+  "facts": [
+   {
+    "k": "活動需求例",
+    "v": "8 米舞台、22 頂帳篷、80 張椅、發電機 2 台",
+    "src": "pro360-equipment-cases",
+    "date": "2026-07-06"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.4,
+   "label": "雨季取消活動"
+  },
+  "drawdown": "設備殘值低。",
+  "sources": [
+   "pro360-equipment-cases"
+  ],
+  "credibility": "C",
+  "principalRisk": 3,
+  "liquidity": 2,
+  "passivity": 2,
+  "rciCapital": 3,
+  "rciSystem": 3,
+  "recessionRisk": 3,
+  "faq": [
+   [
+    "活動設備出租適合當被動收入嗎？",
+    "不適合，運送搭設需要人力；較被動的是把設備委由活動公司代租分潤。"
+   ]
+  ],
+  "cat": "business",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "實體事業",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "rent",
+  "tw20": "Y",
+  "lic20": "?",
+  "status": "資料不足"
+ },
+ {
+  "id": "diy-tool-rental",
+  "seed": "DIY 工具出租",
+  "name": "DIY 與專業工具出租",
+  "en": "Tool Rental",
+  "cat20": "consumer-rental",
+  "summary": "專業品牌有正式工具租賃價目（例：充電式鑿破機未滿 3 天 2,888 元、一個月 9,721 元）；一般 DIY 工具單價低，出租不易賺錢。",
+  "how": "出租電鑽、鑿破機、切割鋸等工具，按天數或週月計價，收押金。",
+  "income": "工具租金。",
+  "tw": "Hilti 工具租賃價目：充電式鑿破機 TE 500-22 未滿 3 天 2,888 元、一週 4,813 元、一個月 9,721 元；充電式切割鋸 DSH 600-22 未滿 3 天 2,813 元。DIY 小工具單價低，消費者多直接購買。",
+  "minCapital": {
+   "v": null,
+   "note": "專業工具每支數萬元"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "依品項"
+  },
+  "setupHours": 30,
+  "monthlyHours": 15,
+  "skill": 3,
+  "fixedCosts": [
+   "倉儲"
+  ],
+  "variableCosts": [
+   "耗材與維修"
+  ],
+  "tax": "營業登記後為營利事業所得、營業稅；偶發個人出租屬租賃所得。",
+  "law": "一般動產出租不需特許；以經營為業須營業登記，並遵守消費者保護法定型化契約規定。",
+  "financing": "不建議。",
+  "capexReserve": "電池與耗材。",
+  "pros": [
+   "專業工具單價高、短期需求明確"
+  ],
+  "cons": [
+   "損壞率高",
+   "原廠已有租賃服務競爭"
+  ],
+  "failures": [
+   "出租小工具，租金不夠付物流"
+  ],
+  "scaleCost": "中。",
+  "steps": [
+   "選高單價、低頻使用的專業工具",
+   "收押金並檢查",
+   "與裝修業者合作"
+  ],
+  "facts": [
+   {
+    "k": "專業工具租賃價目",
+    "v": "鑿破機未滿 3 天 2,888 元、一個月 9,721 元",
+    "src": "hilti-rent-price",
+    "date": "2026-12-11"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.4,
+   "label": "裝修淡季"
+  },
+  "drawdown": "工具殘值低。",
+  "sources": [
+   "hilti-rent-price"
+  ],
+  "credibility": "B",
+  "principalRisk": 3,
+  "liquidity": 2,
+  "passivity": 2,
+  "rciCapital": 3,
+  "rciSystem": 3,
+  "recessionRisk": 3,
+  "faq": [
+   [
+    "什麼工具值得出租？",
+    "單價高、一般人一年只用幾次的專業工具（鑿破、切割、地板研磨），而不是電鑽等小工具。"
+   ]
+  ],
+  "cat": "business",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "實體事業",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "rent",
+  "tw20": "Y",
+  "lic20": "?",
+  "status": "資料不足"
+ },
+ {
+  "id": "self-service-car-wash",
+  "seed": "自助洗車",
+  "name": "自助洗車場",
+  "en": "Self-Service Car Wash",
+  "cat20": "self-service",
+  "summary": "24 小時無人洗車場，有業者改為計時收費（汽車 30 分鐘 60 元、日上限 200 元）；場地決定成敗，廢水排放是最大合規風險。",
+  "how": "承租或自有空地，設置洗車設備、排水與油水分離設施，以投幣或計時收費。",
+  "income": "洗車費。",
+  "tw": "桃園有自助洗車場改為計時收費：汽車前 30 分鐘 60 元、之後每 15 分鐘 20 元、4 小時上限 200 元，設備暢用，用來防止占位聊天。台灣洗車場營收與回本查無具代表性的公開統計；海外個人經驗指出一個工位白天最多約 20 台，場地與廢水排放合規是關鍵。",
+  "minCapital": {
+   "v": null,
+   "note": "設備、土木與排水工程"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "依工位數"
+  },
+  "setupHours": 200,
+  "monthlyHours": 20,
+  "skill": 3,
+  "fixedCosts": [
+   "場租",
+   "水電",
+   "設備保養"
+  ],
+  "variableCosts": [
+   "清潔劑"
+  ],
+  "tax": "營利事業所得與營業稅（自動販賣多採小規模營業人或統一發票）。",
+  "law": "須符合水污染防治法廢水排放規定、土地使用分區與建築法規。",
+  "financing": "設備可分期。",
+  "capexReserve": "高壓設備與幫浦定期汰換。",
+  "pros": [
+   "無人營運",
+   "24 小時"
+  ],
+  "cons": [
+   "場地取得難",
+   "廢水排放合規",
+   "設備故障"
+  ],
+  "failures": [
+   "土地分區不允許",
+   "廢水未處理被檢舉"
+  ],
+  "scaleCost": "中高。",
+  "steps": [
+   "確認土地分區與排水許可",
+   "車流量實地計數",
+   "設置油水分離",
+   "設計計時或投幣收費"
+  ],
+  "facts": [
+   {
+    "k": "計時收費例",
+    "v": "汽車前 30 分鐘 60 元、4 小時上限 200 元",
+    "src": "udn-carwash-timed",
+    "date": "2026-12-11"
+   },
+   {
+    "k": "產能與合規（海外經驗）",
+    "v": "一工位白天最多約 20 台；廢水排放有合規風險",
+    "src": "v2ex-carwash-cn",
+    "date": "2026-12-11"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.3,
+   "label": "雨季與競爭"
+  },
+  "drawdown": "設備殘值低。",
+  "sources": [
+   "udn-carwash-timed",
+   "v2ex-carwash-cn"
+  ],
+  "credibility": "C",
+  "principalRisk": 3,
+  "liquidity": 2,
+  "passivity": 3,
+  "rciCapital": 3,
+  "rciSystem": 3,
+  "recessionRisk": 2,
+  "faq": [
+   [
+    "自助洗車場要多少錢？",
+    "查無可信的台灣公開投資統計；投資額主要看工位數、排水工程與土地成本。"
+   ]
+  ],
+  "cat": "business",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "實體事業",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "op",
+  "tw20": "Y",
+  "lic20": "1",
+  "status": "資料不足"
+ },
+ {
+  "id": "self-service-parking-lot",
+  "seed": "自助停車場",
+  "name": "空地自助停車場",
+  "en": "Unmanned Parking Lot",
+  "cat20": "self-service",
+  "summary": "地主常把空地交給停車場業者經營，主要目的是活化土地、避免空地稅而非高報酬；取得停車場登記證可申請地價稅特別稅率。",
+  "how": "地主自行申請或委由停車場業者（拆帳或固定租金）設置柵欄、車牌辨識與繳費機。",
+  "income": "停車費或業者支付的租金／拆帳。",
+  "tw": "台中重劃區地主以碎石、圍籬作暫時性使用，改作停車場與倉儲；台中小型車停車位 2023 年 14.76 萬個、2024 年 18.19 萬個。房仲指出空地作停車場主要是避免空地稅。須取得停車場登記證，無證營業罰 3 千至 1.5 萬元；有登記證可申請 10‰ 地價稅特別稅率。",
+  "minCapital": {
+   "v": null,
+   "note": "柵欄、繳費機與鋪面"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "依面積"
+  },
+  "setupHours": 100,
+  "monthlyHours": 5,
+  "skill": 2,
+  "fixedCosts": [
+   "地價稅",
+   "系統費"
+  ],
+  "variableCosts": [
+   "維修"
+  ],
+  "tax": "停車費收入為營業收入；地價稅可依停車場登記申請特別稅率。",
+  "law": "停車場法、利用空地申請設置臨時路外停車場辦法。",
+  "financing": "不建議為此買地。",
+  "capexReserve": "鋪面與設備。",
+  "pros": [
+   "土地活化、可隨時改作他用",
+   "委託業者幾乎被動"
+  ],
+  "cons": [
+   "報酬通常不高",
+   "需登記證"
+  ],
+  "failures": [
+   "未取得登記證被罰",
+   "地段無停車需求"
+  ],
+  "scaleCost": "低。",
+  "steps": [
+   "確認土地使用分區",
+   "比較自營與委託業者拆帳",
+   "申請停車場登記證",
+   "申請地價稅特別稅率"
+  ],
+  "facts": [
+   {
+    "k": "台中停車位成長",
+    "v": "2023 年 14.76 萬→2024 年 18.19 萬",
+    "src": "ctee-tc-parking",
+    "date": "2025-07-31"
+   },
+   {
+    "k": "無證罰則",
+    "v": "3 千至 1.5 萬元",
+    "src": "8891-parking-law",
+    "date": "2026-12-11"
+   },
+   {
+    "k": "地價稅特別稅率",
+    "v": "取得登記證可申請 10‰",
+    "src": "taishu-parking-tax",
+    "date": "2026-12-11"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.3,
+   "label": "附近新增停車場"
+  },
+  "drawdown": "土地本身價值為主。",
+  "sources": [
+   "ctee-tc-parking",
+   "8891-parking-law",
+   "tvbs-cheap-parking",
+   "taishu-parking-tax"
+  ],
+  "credibility": "B",
+  "principalRisk": 2,
+  "liquidity": 2,
+  "passivity": 4,
+  "rciCapital": 2,
+  "rciSystem": 2,
+  "recessionRisk": 2,
+  "faq": [
+   [
+    "空地做停車場划算嗎？",
+    "多數案例的目的是活化與節稅，而非高報酬；收益要以停車需求與委託拆帳試算。"
+   ]
+  ],
+  "cat": "business",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "實體事業",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "op",
+  "tw20": "Y",
+  "lic20": "1",
+  "status": "資料不足"
+ },
+ {
+  "id": "unmanned-store",
+  "seed": "無人商店",
+  "name": "無人商店（含夾娃娃機店）",
+  "en": "Unmanned Store",
+  "cat20": "self-service",
+  "summary": "台灣最普遍的無人店是夾娃娃機與自助洗衣；Amazon 2026 年初關閉 70 多家無人店，學者指故障等費用每月可達數千美元。",
+  "how": "以自動販賣、選物販賣機台或自助結帳經營，場主出租機台給台主或自行營運。",
+  "income": "商品銷售或機台分租租金。",
+  "tw": "夾娃娃機店場主把機台分租給台主，月租約 3,000~10,000 元，但場主要承擔每月 5~7 萬元店租；全台約 400 間大型夾娃娃機店。自助洗衣店 2023 年底約 2,815 家，已多於超市。Amazon 2026 年初關閉全美 70 多家無人店，學者指出故障等費用每月約 5,000~15,000 美元。",
+  "minCapital": {
+   "v": null,
+   "note": "店租押金與機台"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "依業態"
+  },
+  "setupHours": 120,
+  "monthlyHours": 30,
+  "skill": 3,
+  "fixedCosts": [
+   "店租",
+   "電費",
+   "監控"
+  ],
+  "variableCosts": [
+   "補貨",
+   "故障"
+  ],
+  "tax": "營利事業所得與營業稅（自動販賣多採小規模營業人或統一發票）。",
+  "law": "選物販賣機須依經濟部自助選物販賣事業管理規範；食品販售另依食安法。",
+  "financing": "不建議。",
+  "capexReserve": "機台汰換。",
+  "pros": [
+   "人力需求低"
+  ],
+  "cons": [
+   "熱潮退去風險",
+   "竊盜破壞",
+   "店租固定"
+  ],
+  "failures": [
+   "跟風展店後台主退租，場主仍付店租"
+  ],
+  "scaleCost": "中。",
+  "steps": [
+   "先算店租與最低出租率",
+   "選擇非熱潮型剛需業態",
+   "裝設監控與遠端管理"
+  ],
+  "facts": [
+   {
+    "k": "場主分租",
+    "v": "機台月租約 3,000~10,000 元；店租 5~7 萬元",
+    "src": "substack-claw-machine",
+    "date": "2026-12-11"
+   },
+   {
+    "k": "無人店成本",
+    "v": "Amazon 2026 初關店；故障等費用每月 5,000~15,000 美元",
+    "src": "pts-unmanned-store",
+    "date": "2026-12-11"
+   },
+   {
+    "k": "大型夾娃娃機店",
+    "v": "全台約 400 間",
+    "src": "cw-claw-2023",
+    "date": "2026-12-11"
+   },
+   {
+    "k": "自助洗衣回本",
+    "v": "投入 300~700 萬元、5~8 年回本",
+    "src": "tvbs-laundry-roi",
+    "date": "2026-12-11"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.5,
+   "label": "熱潮退去"
+  },
+  "drawdown": "機台二手價低。",
+  "sources": [
+   "substack-claw-machine",
+   "pts-unmanned-store",
+   "cw-claw-2023",
+   "bnext-laundry-count",
+   "tvbs-laundry-roi"
+  ],
+  "credibility": "B",
+  "principalRisk": 3,
+  "liquidity": 2,
+  "passivity": 3,
+  "rciCapital": 3,
+  "rciSystem": 3,
+  "recessionRisk": 2,
+  "faq": [
+   [
+    "當夾娃娃機場主穩嗎？",
+    "收入取決於台主出租率，熱潮退去時店租仍要付，屬高波動。"
+   ]
+  ],
+  "cat": "business",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "實體事業",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "op",
+  "tw20": "Y",
+  "lic20": "1",
+  "status": "資料不足"
+ },
+ {
+  "id": "self-service-pet-wash",
+  "seed": "自助寵物洗澡",
+  "name": "自助寵物洗澡",
+  "en": "Self-Service Pet Wash",
+  "cat20": "self-service",
+  "summary": "提供設備讓飼主自行幫寵物洗澡吹乾；台灣有地方 SBIR 計畫投入，但查無具規模業者的公開營收或回本數據。",
+  "how": "設置寵物洗澡槽、吹水機、烘乾箱與淨水設備，以投幣、掃碼按時收費。",
+  "income": "使用費。",
+  "tw": "高雄 SBIR 計畫有業者開發寵物自助洗店的淨水、數位支付與雲端管理。查無台灣自助寵物洗澡的公開營收、使用率與回本統計，本頁不提供估算。",
+  "minCapital": {
+   "v": null,
+   "note": "設備與店面"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "依規模"
+  },
+  "setupHours": 120,
+  "monthlyHours": 30,
+  "skill": 3,
+  "fixedCosts": [
+   "店租",
+   "水電"
+  ],
+  "variableCosts": [
+   "清潔",
+   "耗材"
+  ],
+  "tax": "營利事業所得與營業稅（自動販賣多採小規模營業人或統一發票）。",
+  "law": "營業登記；排水與噪音須符合地方規定。",
+  "financing": "不建議。",
+  "capexReserve": "設備汰換。",
+  "pros": [
+   "養寵人口成長",
+   "無人化"
+  ],
+  "cons": [
+   "清潔衛生（毛髮、排泄）需天天處理",
+   "使用頻率不明"
+  ],
+  "failures": [
+   "環境髒亂評價下滑",
+   "排水堵塞"
+  ],
+  "scaleCost": "中。",
+  "steps": [
+   "評估周邊養寵密度",
+   "設計清潔與排水",
+   "比較與自助洗衣複合"
+  ],
+  "facts": [
+   {
+    "k": "研發計畫",
+    "v": "地方 SBIR 計畫導入淨水、數位支付與雲端管理",
+    "src": "sbir-pet-wash",
+    "date": "2026-12-11"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.4,
+   "label": "使用率不足"
+  },
+  "drawdown": "設備殘值低。",
+  "sources": [
+   "sbir-pet-wash"
+  ],
+  "credibility": "C",
+  "principalRisk": 3,
+  "liquidity": 2,
+  "passivity": 3,
+  "rciCapital": 3,
+  "rciSystem": 3,
+  "recessionRisk": 2,
+  "faq": [
+   [
+    "自助寵物洗澡能賺錢嗎？",
+    "查無公開營運數據，不宜用加盟商話術估算；建議先實地觀察同業使用率。"
+   ]
+  ],
+  "cat": "business",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "實體事業",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "op",
+  "tw20": "Y",
+  "lic20": "1",
+  "status": "資料不足"
+ },
+ {
+  "id": "power-bank-kiosk-host",
+  "seed": "共享充電寶場域",
+  "name": "共享行動電源場域",
+  "en": "Power Bank Kiosk Host",
+  "cat20": "self-service",
+  "summary": "店家提供空間與電源放置共享行動電源站；平台公開說明不向店家收費、也不付電費租金與分潤，對場主而言不是收入來源。",
+  "how": "與共享行動電源平台合作，在店內放置租借站，換取導客、螢幕廣告與服務加值。",
+  "income": "一般無直接收入（以導客與服務價值交換）。",
+  "tw": "ChargeSPOT 全台逾 12,000 站、370 萬會員，熱門站每天逾百次租借。數位時代報導，平台不向店家收費，也不支付電費、租金與分潤，而是提供 30 秒螢幕廣告讓店家宣傳。",
+  "minCapital": {
+   "v": 0,
+   "note": "提供空間與插座"
+  },
+  "typicalCapital": {
+   "v": 0,
+   "note": "不需投資"
+  },
+  "setupHours": 2,
+  "monthlyHours": 0,
+  "skill": 1,
+  "fixedCosts": [
+   "電費（少量）"
+  ],
+  "variableCosts": [
+   "無"
+  ],
+  "tax": "無收入則無稅；若有分潤合約另計。",
+  "law": "依平台合約。",
+  "financing": "不需要。",
+  "capexReserve": "無。",
+  "pros": [
+   "零成本",
+   "導客"
+  ],
+  "cons": [
+   "通常沒有現金收入"
+  ],
+  "failures": [
+   "誤以為是被動收入"
+  ],
+  "scaleCost": "—",
+  "steps": [
+   "確認合約是否有分潤",
+   "評估導客價值"
+  ],
+  "facts": [
+   {
+    "k": "平台規模",
+    "v": "逾 12,000 站、370 萬會員",
+    "src": "bnext-chargespot-2025",
+    "date": "2026-12-11"
+   },
+   {
+    "k": "店家合作模式",
+    "v": "不收費、不付電費租金與分潤",
+    "src": "bnext-chargespot-host",
+    "date": "2026-12-11"
+   },
+   {
+    "k": "收費（2020）",
+    "v": "每小時 12 元、一天最高 36 元",
+    "src": "bnext-chargespot-fee",
+    "date": "2026-12-11"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0,
+   "label": "不適用"
+  },
+  "drawdown": "無。",
+  "sources": [
+   "bnext-chargespot-2025",
+   "bnext-chargespot-host",
+   "bnext-chargespot-fee"
+  ],
+  "credibility": "B",
+  "principalRisk": 1,
+  "liquidity": 5,
+  "passivity": 5,
+  "rciCapital": 1,
+  "rciSystem": 1,
+  "recessionRisk": 1,
+  "faq": [
+   [
+    "放共享行動電源能分潤嗎？",
+    "依公開報導，主要平台不付店家分潤或電費；請以實際合約為準，不要預期有現金收入。"
+   ]
+  ],
+  "cat": "business",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "實體事業",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "rent",
+  "tw20": "Y",
+  "lic20": "0",
+  "status": "資料不足"
+ },
+ {
+  "id": "automated-coffee-kiosk",
+  "seed": "自動咖啡機",
+  "name": "自動咖啡販賣機",
+  "en": "Automated Coffee Kiosk",
+  "cat20": "self-service",
+  "summary": "品牌咖啡販賣機加盟價約 42 萬元一台（約實體店 1/10），滷味販賣機 60 萬元；競爭對手是滿街超商咖啡，點位與補料是關鍵。",
+  "how": "加盟或購買自動咖啡機，設於辦公大樓、學校、加油站等點位，與場主拆帳或付租金，定期補豆奶與清潔。",
+  "income": "每杯銷售毛利。",
+  "tw": "黑沃 AI 咖啡販賣機每台加盟價 42 萬元，業者稱約實體店的 1/10；丐幫滷味販賣機 60 萬元，業者指物流與系統完成後接近被動。台灣咖啡市場競爭激烈，超商與連鎖咖啡密度高。",
+  "minCapital": {
+   "v": null,
+   "note": "機台約 42 萬元起（品牌加盟）"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "依台數"
+  },
+  "setupHours": 40,
+  "monthlyHours": 20,
+  "skill": 2,
+  "fixedCosts": [
+   "點位租金或拆帳",
+   "電費"
+  ],
+  "variableCosts": [
+   "原料",
+   "清潔"
+  ],
+  "tax": "營利事業所得與營業稅（自動販賣多採小規模營業人或統一發票）。",
+  "law": "販售食品須食品業者登錄並符合食安法；鮮奶需冷藏管理。",
+  "financing": "不建議借貸。",
+  "capexReserve": "機台維修。",
+  "pros": [
+   "24 小時",
+   "不需店員"
+  ],
+  "cons": [
+   "超商咖啡競爭",
+   "鮮奶效期與清潔"
+  ],
+  "failures": [
+   "點位人流不足",
+   "清潔不足被檢舉"
+  ],
+  "scaleCost": "中。",
+  "steps": [
+   "試算每日最低杯數",
+   "與場主談拆帳",
+   "建立補料清潔排程",
+   "完成食品業者登錄"
+  ],
+  "facts": [
+   {
+    "k": "咖啡販賣機加盟價",
+    "v": "每台 42 萬元",
+    "src": "bnext-hwc-vending",
+    "date": "2026-12-11"
+   },
+   {
+    "k": "餐飲販賣機",
+    "v": "滷味販賣機 60 萬元，約實體門市 6 成",
+    "src": "foodnext-vending",
+    "date": "2026-12-11"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.4,
+   "label": "點位人流下滑"
+  },
+  "drawdown": "機台殘值低。",
+  "sources": [
+   "bnext-hwc-vending",
+   "foodnext-vending"
+  ],
+  "credibility": "B",
+  "principalRisk": 3,
+  "liquidity": 2,
+  "passivity": 3,
+  "rciCapital": 3,
+  "rciSystem": 3,
+  "recessionRisk": 2,
+  "faq": [
+   [
+    "一台咖啡機一天要賣多少杯？",
+    "查無公開營運數據；用加盟價、原料成本與拆帳自行試算損益兩平杯數。"
+   ]
+  ],
+  "cat": "business",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "實體事業",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "op",
+  "tw20": "Y",
+  "lic20": "?",
+  "status": "資料不足"
+ },
+ {
+  "id": "ice-vending",
+  "seed": "製冰機",
+  "name": "自動製冰販賣機",
+  "en": "Ice Vending",
+  "cat20": "self-service",
+  "summary": "美國有自動製冰販賣機被當作被動收入推廣，但數據多來自設備商；台灣查無同類業者的公開營收，且販售冰塊屬食品，衛生管理要求高。",
+  "how": "設置自動製冰並裝袋的販賣機，接水電後全天販售。",
+  "income": "冰塊銷售。",
+  "tw": "商用製冰機在台售價約 1.8 萬元（非販賣型）。美國設備商文章稱水成本約 7 美分、一袋冰賣 2~3 美元，屬廣告性質。台灣自動製冰販賣機查無公開營收數據。",
+  "minCapital": {
+   "v": null,
+   "note": "販賣型設備價格未查得"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "—"
+  },
+  "setupHours": 60,
+  "monthlyHours": 10,
+  "skill": 3,
+  "fixedCosts": [
+   "點位",
+   "電費"
+  ],
+  "variableCosts": [
+   "濾心",
+   "清潔"
+  ],
+  "tax": "營利事業所得與營業稅（自動販賣多採小規模營業人或統一發票）。",
+  "law": "冰塊屬食品，須符合食安法與食用冰塊衛生標準。",
+  "financing": "不建議。",
+  "capexReserve": "冷凍系統維修。",
+  "pros": [
+   "夏季需求"
+  ],
+  "cons": [
+   "台灣超商冰塊普及",
+   "食品衛生責任"
+  ],
+  "failures": [
+   "微生物超標",
+   "冬季需求驟降"
+  ],
+  "scaleCost": "中。",
+  "steps": [
+   "確認食用冰塊衛生法規",
+   "鎖定釣魚、露營、活動點位",
+   "定期送驗"
+  ],
+  "facts": [
+   {
+    "k": "商用製冰機售價",
+    "v": "約 18,170 元",
+    "src": "momo-ice-machine",
+    "date": "2026-12-11"
+   },
+   {
+    "k": "美國設備商說法",
+    "v": "水成本約 7 美分、冰袋 2~3 美元（廣告性質）",
+    "src": "rw-ice-vending-us",
+    "date": "2026-12-11"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.6,
+   "label": "冬季"
+  },
+  "drawdown": "設備殘值低。",
+  "sources": [
+   "momo-ice-machine",
+   "rw-ice-vending-us"
+  ],
+  "credibility": "C",
+  "principalRisk": 3,
+  "liquidity": 2,
+  "passivity": 3,
+  "rciCapital": 3,
+  "rciSystem": 3,
+  "recessionRisk": 2,
+  "faq": [
+   [
+    "美國的製冰機被動收入能複製到台灣嗎？",
+    "台灣超商冰塊普及且有食品衛生規範，美國設備商數據不能當作台灣報酬。"
+   ]
+  ],
+  "cat": "business",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "實體事業",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "op",
+  "tw20": "?",
+  "lic20": "?",
+  "status": "資料不足"
+ },
+ {
+  "id": "water-refill-station",
+  "seed": "飲水站",
+  "name": "自動加水站",
+  "en": "Water Refill Station",
+  "cat20": "self-service",
+  "summary": "加水站受飲用水管理條例、食安法與地方自治條例管理：須食品業者登錄、投保產品責任險、出水口水質送驗、定期換濾心並保存紀錄。",
+  "how": "設置逆滲透淨水與自動販水設備，民眾自備容器投幣加水。",
+  "income": "販水收入。",
+  "tw": "標準檢驗局研究指出加水站多為自動販賣、缺少人為管理，計量準確度涉及消費爭議。各縣市以自治條例管理：須水源供應許可、出水口水質送認證實驗室檢驗、定期換濾心並保存紀錄一年；台東縣要求食品業者登錄與投保產品責任險。營收查無公開統計。",
+  "minCapital": {
+   "v": null,
+   "note": "淨水與販水設備"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "依規模"
+  },
+  "setupHours": 60,
+  "monthlyHours": 15,
+  "skill": 3,
+  "fixedCosts": [
+   "點位",
+   "水電",
+   "水質檢驗"
+  ],
+  "variableCosts": [
+   "濾心"
+  ],
+  "tax": "營利事業所得與營業稅（自動販賣多採小規模營業人或統一發票）。",
+  "law": "飲用水管理條例、食品安全衛生管理法、各縣市加水站管理自治條例。",
+  "financing": "不建議。",
+  "capexReserve": "RO 膜與濾心定期更換。",
+  "pros": [
+   "民生剛需",
+   "無人化"
+  ],
+  "cons": [
+   "法規與檢驗成本",
+   "自來水與瓶裝水競爭"
+  ],
+  "failures": [
+   "未換濾心水質不合格被勒令停業"
+  ],
+  "scaleCost": "中。",
+  "steps": [
+   "查詢所在縣市自治條例",
+   "申請水源許可與食品業者登錄",
+   "投保產品責任險",
+   "建立濾心與檢驗紀錄"
+  ],
+  "facts": [
+   {
+    "k": "地方管理要求",
+    "v": "水源許可、出水口送驗、濾心紀錄保存一年",
+    "src": "kcg-water-station-rule",
+    "date": "2026-12-11"
+   },
+   {
+    "k": "衛生局要求",
+    "v": "食品業者登錄、產品責任險、定期換濾心",
+    "src": "fda-water-station",
+    "date": "2026-12-11"
+   },
+   {
+    "k": "計量爭議",
+    "v": "多為自動販賣缺少管理",
+    "src": "bsmi-water-station",
+    "date": "2026-12-11"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.3,
+   "label": "水質事件"
+  },
+  "drawdown": "設備殘值低。",
+  "sources": [
+   "kcg-water-station-rule",
+   "fda-water-station",
+   "bsmi-water-station"
+  ],
+  "credibility": "A",
+  "principalRisk": 3,
+  "liquidity": 2,
+  "passivity": 3,
+  "rciCapital": 3,
+  "rciSystem": 3,
+  "recessionRisk": 2,
+  "faq": [
+   [
+    "開加水站要申請什麼？",
+    "依縣市自治條例，通常需水源許可、水質檢驗、食品業者登錄與產品責任險。"
+   ]
+  ],
+  "cat": "business",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "實體事業",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "op",
+  "tw20": "?",
+  "lic20": "?",
+  "status": "資料不足"
+ },
+ {
+  "id": "ground-mounted-solar",
+  "seed": "地面光電",
+  "name": "地面型太陽光電",
+  "en": "Ground-Mounted Solar",
+  "cat20": "energy",
+  "summary": "地面型光電以 20 年躉購（FIT）售電，115 年度費率維持 114 年第二期水準；真正難關是土地取得、農地法規與併網，專區推動 8 年併網面積僅 18%。",
+  "how": "自行或與開發商合作，在合法區位設置光電並與台電簽 20 年躉購契約，或轉供售給企業。",
+  "income": "售電收入（FIT 或綠電轉供）。",
+  "tw": "113 年度地面型 FIT 第一期 3.7635、第二期 3.7236 元／度；115 年度太陽光電費率全年維持 114 年第二期水準並新增 10 年以上案場汰舊換新機制；116 年度草案維持既有費率。報導者調查不利耕作區光電推動 8 年併網面積僅 18%。個人多以出租土地參與，見「光電場址出租」。",
+  "minCapital": {
+   "v": null,
+   "note": "每 MW 建置成本未查得可信公開值"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "—"
+  },
+  "setupHours": 500,
+  "monthlyHours": 5,
+  "skill": 5,
+  "fixedCosts": [
+   "維運",
+   "保險",
+   "土地租金"
+  ],
+  "variableCosts": [
+   "清洗",
+   "逆變器更換"
+  ],
+  "tax": "售電收入屬營利事業所得；個人設置屋頂型小型案場另有規定，請洽國稅局。",
+  "law": "電業法、再生能源發展條例、再生能源發電設備設置管理辦法、農業用地容許使用規定、環社檢核。",
+  "financing": "光電專案融資常見，但需完整許可與併網。",
+  "capexReserve": "逆變器約 10 年更換（假設）；模組回收費用依經濟部公告。",
+  "pros": [
+   "20 年躉購、現金流穩定",
+   "與景氣相關性低"
+  ],
+  "cons": [
+   "土地與許可難",
+   "颱風與鹽害",
+   "政策變動"
+  ],
+  "failures": [
+   "區位不合法被拒",
+   "併網延宕",
+   "颱風損壞"
+  ],
+  "scaleCost": "高。",
+  "steps": [
+   "先確認區位合法與環社檢核",
+   "取得同意備案與併網容量",
+   "評估 FIT 或轉供",
+   "投保颱風與財損"
+  ],
+  "facts": [
+   {
+    "k": "113 年度地面型 FIT",
+    "v": "第一期 3.7635、第二期 3.7236 元／度",
+    "src": "taipei-fit-113-solar",
+    "date": "2024-03-05"
+   },
+   {
+    "k": "115 年度太陽光電費率",
+    "v": "全年維持 114 年第二期水準",
+    "src": "uanalyze-fit-115-solar",
+    "date": "2025-11-28"
+   },
+   {
+    "k": "專區推動困難",
+    "v": "不利耕作區 8 年併網面積僅 18%",
+    "src": "twreporter-pv-land",
+    "date": "2026-12-11"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.2,
+   "label": "發電量低於預期與設備故障"
+  },
+  "drawdown": "設備殘值低，以 20 年現金流回收。",
+  "sources": [
+   "taipei-fit-113-solar",
+   "uanalyze-fit-115-solar",
+   "ltn-fit-116-draft",
+   "twreporter-pv-land",
+   "lawinsider-npa-pv-lease"
+  ],
+  "credibility": "A",
+  "principalRisk": 3,
+  "liquidity": 1,
+  "passivity": 4,
+  "rciCapital": 4,
+  "rciSystem": 4,
+  "recessionRisk": 1,
+  "faq": [
+   [
+    "個人可以投資地面型光電嗎？",
+    "大型案場多由開發商主導；個人較常見的是出租土地、屋頂或認購公民電廠。"
+   ]
+  ],
+  "cat": "business",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "實體事業",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "op",
+  "tw20": "C",
+  "lic20": "1",
+  "status": "資料不足"
+ },
+ {
+  "id": "aquavoltaics",
+  "seed": "合規漁電共生",
+  "name": "合規漁電共生（魚塭地主）",
+  "en": "Aquavoltaics",
+  "cat20": "energy",
+  "summary": "魚塭地主出租給光電業者，業者受訪稱一年一公頃租金可能 40 萬元；但須地主、養殖戶雙重同意，產量維持 7 成，且須連續 3 年不中斷放養。",
+  "how": "地主與光電業者簽 20 年以內租約（權利金＋租金），業者設置光電，原養殖戶優先承租繼續養殖。",
+  "income": "土地租金與權利金。",
+  "tw": "報導者引述業者：地主出租漁電共生一年一公頃租金可能 40 萬元；雲林地主稱 2 甲地一個月收租 3~5 萬元。室外型僅能在專區、遮蔽率 4 成以下、產量須維持 7 成；漁業署 2023 年函示須連續 3 年不中斷放養，導致大量案件被退。須取得地主與養殖戶雙重同意，原養殖漁民有優先承租權。",
+  "minCapital": {
+   "v": 0,
+   "note": "地主出租土地不需投資"
+  },
+  "typicalCapital": {
+   "v": 0,
+   "note": "—"
+  },
+  "setupHours": 40,
+  "monthlyHours": 1,
+  "skill": 3,
+  "fixedCosts": [
+   "地價稅"
+  ],
+  "variableCosts": [
+   "無"
+  ],
+  "tax": "租金屬租賃所得；農地轉作設施可能影響農地免稅資格，請洽地政與稅務機關。",
+  "law": "申請農業用地作農業設施容許使用審查辦法、漁電共生專區與環社檢核規定。",
+  "financing": "不需要。",
+  "capexReserve": "無（設備屬業者）。",
+  "pros": [
+   "20 年租金",
+   "地主幾乎被動"
+  ],
+  "cons": [
+   "政策反覆",
+   "養殖事實認定",
+   "與養殖戶的利益衝突"
+  ],
+  "failures": [
+   "未達連續放養要求被退件",
+   "業者倒閉、租約糾紛"
+  ],
+  "scaleCost": "—",
+  "steps": [
+   "確認土地在漁電共生專區",
+   "確認連續 3 年放養事實",
+   "取得養殖戶同意",
+   "租約公證並約定履約保證與復原責任"
+  ],
+  "facts": [
+   {
+    "k": "租金（業者受訪）",
+    "v": "一年一公頃可能 40 萬元",
+    "src": "twreporter-fishery-rent",
+    "date": "2026-12-11"
+   },
+   {
+    "k": "政策限制",
+    "v": "遮蔽率 4 成以下、產量 7 成、連續 3 年放養",
+    "src": "twreporter-fishery-pv",
+    "date": "2026-12-11"
+   },
+   {
+    "k": "雙重同意",
+    "v": "地主與養殖戶皆須同意；原漁民優先承租",
+    "src": "cna-fishery-tenant",
+    "date": "2022-06-13"
+   },
+   {
+    "k": "租期上限",
+    "v": "最長 20 年",
+    "src": "kcg-fishery-contract",
+    "date": "2026-12-11"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.5,
+   "label": "政策變動案件無法通過"
+  },
+  "drawdown": "土地價值為主。",
+  "sources": [
+   "twreporter-fishery-rent",
+   "twreporter-fishery-pv",
+   "cna-fishery-tenant",
+   "kcg-fishery-contract"
+  ],
+  "credibility": "A",
+  "principalRisk": 2,
+  "liquidity": 1,
+  "passivity": 5,
+  "rciCapital": 1,
+  "rciSystem": 3,
+  "recessionRisk": 1,
+  "faq": [
+   [
+    "漁電共生租金一公頃多少？",
+    "業者受訪說法約一年 40 萬元，但各案差異大；請以合約與履約保證為準。"
+   ]
+  ],
+  "cat": "business",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "實體事業",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "op",
+  "tw20": "C",
+  "lic20": "1",
+  "status": "資料不足"
+ },
+ {
+  "id": "energy-storage",
+  "seed": "儲能",
+  "name": "儲能參與電力交易",
+  "en": "Battery Energy Storage",
+  "cat20": "energy",
+  "summary": "台電電力交易平台 2026/8/15 開放日前輔助服務市場，E-dReg 容量已達約 1,341MW；參與需合格交易人員，收益隨供給增加可能下滑，屬專業法人戰場。",
+  "how": "建置併網型儲能，透過合格交易者參與調頻與備轉輔助服務，賺取容量費與電能費。",
+  "income": "輔助服務容量與效能費。",
+  "tw": "電力交易平台 2026/8/15 起開放日前輔助服務市場予民間；E-dReg 容量達 1,341.3MW。台達儲能上線不到一個月入帳 200 萬元（企業案例）。參與輔助服務須取得專業人員資格證明，至少 3 人。海外電池儲能成本可參考 NREL ATB。",
+  "minCapital": {
+   "v": null,
+   "note": "MW 級設備"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "—"
+  },
+  "setupHours": 600,
+  "monthlyHours": 10,
+  "skill": 5,
+  "fixedCosts": [
+   "維運",
+   "保險",
+   "場地"
+  ],
+  "variableCosts": [
+   "電池衰退"
+  ],
+  "tax": "售電收入屬營利事業所得；個人設置屋頂型小型案場另有規定，請洽國稅局。",
+  "law": "電業法、電力交易平台規則、消防法規（儲能櫃）。",
+  "financing": "專案融資。",
+  "capexReserve": "電池衰退與更換。",
+  "pros": [
+   "政策開放市場",
+   "與景氣低相關"
+  ],
+  "cons": [
+   "供給增加使價格下滑",
+   "火災風險",
+   "高技術門檻"
+  ],
+  "failures": [
+   "收益模型以早期高價計算",
+   "儲能火災"
+  ],
+  "scaleCost": "高。",
+  "steps": [
+   "了解輔助服務規則與價格歷史",
+   "與合格交易者合作",
+   "評估電池衰退與保險"
+  ],
+  "facts": [
+   {
+    "k": "市場開放",
+    "v": "2026/8/15 開放日前輔助服務；E-dReg 約 1,341.3MW",
+    "src": "wistock-power-market",
+    "date": "2026-08-15"
+   },
+   {
+    "k": "合格交易者",
+    "v": "須至少 3 人取得專業資格",
+    "src": "bnext-etp-qualified",
+    "date": "2026-12-11"
+   },
+   {
+    "k": "企業案例",
+    "v": "台達儲能上線不到一個月入帳 200 萬元",
+    "src": "bnext-delta-storage",
+    "date": "2026-12-11"
+   },
+   {
+    "k": "海外成本參考",
+    "v": "NREL ATB 電池儲能",
+    "src": "nrel-atb-bess-2025",
+    "date": "2026-12-11"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.5,
+   "label": "輔助服務價格下滑"
+  },
+  "drawdown": "電池殘值隨衰退下降。",
+  "sources": [
+   "wistock-power-market",
+   "bnext-etp-qualified",
+   "bnext-delta-storage",
+   "nrel-atb-bess-2025"
+  ],
+  "credibility": "B",
+  "principalRisk": 3,
+  "liquidity": 1,
+  "passivity": 4,
+  "rciCapital": 4,
+  "rciSystem": 4,
+  "recessionRisk": 1,
+  "faq": [
+   [
+    "個人可以投資儲能嗎？",
+    "直接建置門檻高；個人較常透過上市公司股票間接參與，但那是股權投資而非儲能收益。"
+   ]
+  ],
+  "cat": "business",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "實體事業",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "op",
+  "tw20": "C",
+  "lic20": "1",
+  "status": "資料不足"
+ },
+ {
+  "id": "renewable-energy-certificates",
+  "seed": "再生能源憑證",
+  "name": "再生能源憑證（T-REC）",
+  "en": "Renewable Energy Certificates",
+  "cat20": "energy",
+  "summary": "1 張 T-REC 代表 1,000 度綠電、只能轉讓一次；生質能憑證一張約 2,800 元（台糖案例）。憑證是發電者的附加收入，不是一般人可買來增值的投資品。",
+  "how": "自有綠電（如自用光電）向國家再生能源憑證中心申請憑證，再出售給需要的企業。",
+  "income": "憑證出售收入。",
+  "tw": "T-REC 累計發放突破 1,000 萬張，2024 年發放 320.4 萬張；1 張為 1,000 度，只能轉讓一次。台糖生質能憑證一張約 2,800 元、2026 年約可產出 1 萬張。公有土地光電 3 成綠電專售中小企業，媒合底價每度 4.3 元。",
+  "minCapital": {
+   "v": null,
+   "note": "需先有自用綠電設備"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "—"
+  },
+  "setupHours": 40,
+  "monthlyHours": 2,
+  "skill": 4,
+  "fixedCosts": [
+   "查核費用"
+  ],
+  "variableCosts": [
+   "無"
+  ],
+  "tax": "出售憑證收入應申報所得。",
+  "law": "再生能源憑證實施辦法；憑證中心審查與電量查核。",
+  "financing": "不需要。",
+  "capexReserve": "—",
+  "pros": [
+   "發電設備的附加收入"
+  ],
+  "cons": [
+   "不能單獨投資",
+   "只能轉讓一次、無二級市場"
+  ],
+  "failures": [
+   "把憑證當投資品買賣"
+  ],
+  "scaleCost": "—",
+  "steps": [
+   "確認自用綠電設備可申請",
+   "完成設備查核與電量回傳",
+   "透過平台或售電業媒合買家"
+  ],
+  "facts": [
+   {
+    "k": "憑證規格",
+    "v": "1 張 = 1,000 度；只能轉讓一次",
+    "src": "ltn-trec-10m",
+    "date": "2025-11-05"
+   },
+   {
+    "k": "價格案例",
+    "v": "生質能憑證一張約 2,800 元",
+    "src": "cna-taisugar-trec",
+    "date": "2026-01-05"
+   },
+   {
+    "k": "中小企綠電底價",
+    "v": "每度 4.3 元",
+    "src": "technews-sme-green",
+    "date": "2026-12-11"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.3,
+   "label": "憑證價格下滑"
+  },
+  "drawdown": "—",
+  "sources": [
+   "ltn-trec-10m",
+   "cna-taisugar-trec",
+   "technews-sme-green"
+  ],
+  "credibility": "A",
+  "principalRisk": 2,
+  "liquidity": 2,
+  "passivity": 4,
+  "rciCapital": 3,
+  "rciSystem": 3,
+  "recessionRisk": 2,
+  "faq": [
+   [
+    "一般人能買 T-REC 賺價差嗎？",
+    "不行，憑證只能轉讓一次，是用電企業宣告綠電使用的工具，不是可交易的金融商品。"
+   ]
+  ],
+  "cat": "business",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "實體事業",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "op",
+  "tw20": "?",
+  "lic20": "?",
+  "status": "資料不足"
+ },
+ {
+  "id": "small-hydro",
+  "seed": "小型水力",
+  "name": "小型水力發電",
+  "en": "Small Hydro",
+  "cat20": "energy",
+  "summary": "115 年度小水力 FIT 1~100 瓩 4.9548 元／度；但水權、河川地許可與防洪審查複雜，個人投資案例極少。",
+  "how": "利用灌溉渠道、落差設置小型水力機組，與台電簽躉購契約。",
+  "income": "售電收入。",
+  "tw": "115 年度小水力躉購費率：1~100 瓩 4.9548 元、100~500 瓩 4.8936 元、500~20,000 瓩 4.2285 元／度。台灣小水力多由水利會（農田水利署）、台電或專業業者在渠道設置，個人投資公開案例查無。",
+  "minCapital": {
+   "v": null,
+   "note": "未查得可信公開值"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "—"
+  },
+  "setupHours": 800,
+  "monthlyHours": 10,
+  "skill": 5,
+  "fixedCosts": [
+   "維運",
+   "水權費"
+  ],
+  "variableCosts": [
+   "清淤"
+  ],
+  "tax": "售電收入屬營利事業所得；個人設置屋頂型小型案場另有規定，請洽國稅局。",
+  "law": "水利法（水權）、河川管理辦法、電業法、再生能源發展條例。",
+  "financing": "專案融資。",
+  "capexReserve": "機組大修。",
+  "pros": [
+   "24 小時發電、FIT 較高"
+  ],
+  "cons": [
+   "水權與許可極難",
+   "枯水期",
+   "颱風洪水"
+  ],
+  "failures": [
+   "水權取得失敗",
+   "颱風毀損"
+  ],
+  "scaleCost": "高。",
+  "steps": [
+   "確認水權與河川地使用",
+   "與農田水利署或專業業者合作",
+   "評估枯水期發電量"
+  ],
+  "facts": [
+   {
+    "k": "115 年度小水力 FIT",
+    "v": "1~100 瓩 4.9548、100~500 瓩 4.8936、500 瓩以上 4.2285 元",
+    "src": "taipower-fit-115",
+    "date": "2026-01-02"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.4,
+   "label": "枯水年"
+  },
+  "drawdown": "設備殘值低。",
+  "sources": [
+   "taipower-fit-115"
+  ],
+  "credibility": "A",
+  "principalRisk": 3,
+  "liquidity": 1,
+  "passivity": 4,
+  "rciCapital": 4,
+  "rciSystem": 4,
+  "recessionRisk": 1,
+  "faq": [
+   [
+    "自家旁邊有溪可以做小水力嗎？",
+    "須取得水權與河川地使用許可並符合防洪規定，個人極難自行完成。"
+   ]
+  ],
+  "cat": "business",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "實體事業",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "op",
+  "tw20": "C",
+  "lic20": "1",
+  "status": "資料不足"
+ },
+ {
+  "id": "wind-project",
+  "seed": "風力專案",
+  "name": "風力發電專案",
+  "en": "Wind Project",
+  "cat20": "energy",
+  "summary": "離岸風電 20 年保價收購已於 115 年度退場，陸域風力 30 瓩以上 FIT 約 2.13 元／度；屬大型開發商與機構資金的領域，一般人無直接參與管道。",
+  "how": "開發商取得場址、環評與併網後建置風機，售電給台電或企業。",
+  "income": "售電收入。",
+  "tw": "115 年度陸域風力 30 瓩以上 2.1299 元／度（具 LVRT/HVRT）、1~30 瓩 7.4110 元；離岸風電 20 年保價收購首度退場。116 年度草案新增浮動式離岸 8.4266 元。",
+  "minCapital": {
+   "v": null,
+   "note": "大型專案"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "—"
+  },
+  "setupHours": 2000,
+  "monthlyHours": 0,
+  "skill": 5,
+  "fixedCosts": [
+   "維運"
+  ],
+  "variableCosts": [
+   "—"
+  ],
+  "tax": "售電收入屬營利事業所得；個人設置屋頂型小型案場另有規定，請洽國稅局。",
+  "law": "電業法、環評、海域使用許可。",
+  "financing": "國際專案融資。",
+  "capexReserve": "—",
+  "pros": [
+   "長期購售電契約"
+  ],
+  "cons": [
+   "個人無法參與",
+   "開發風險極高"
+  ],
+  "failures": [
+   "以「風電投資」名義的非法吸金"
+  ],
+  "scaleCost": "極高。",
+  "steps": [
+   "個人若想參與，只考慮受監管的公開市場標的",
+   "提防私募型「綠能投資」吸金"
+  ],
+  "facts": [
+   {
+    "k": "115 年度陸域風電 FIT",
+    "v": "30 瓩以上 2.1299 元；1~30 瓩 7.4110 元",
+    "src": "taipower-fit-115",
+    "date": "2026-01-02"
+   },
+   {
+    "k": "離岸 FIT 退場",
+    "v": "115 年度首度不見離岸風電保價收購",
+    "src": "ctee-fit-115",
+    "date": "2026-01-03"
+   },
+   {
+    "k": "浮動式草案",
+    "v": "116 年度草案 8.4266 元",
+    "src": "ltn-fit-116-draft",
+    "date": "2026-12-11"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.3,
+   "label": "風況不佳"
+  },
+  "drawdown": "—",
+  "sources": [
+   "taipower-fit-115",
+   "ctee-fit-115",
+   "ltn-fit-116-draft"
+  ],
+  "credibility": "A",
+  "principalRisk": 4,
+  "liquidity": 1,
+  "passivity": 4,
+  "rciCapital": 5,
+  "rciSystem": 5,
+  "recessionRisk": 1,
+  "faq": [
+   [
+    "有人邀我投資風電保證年息，可信嗎？",
+    "風電專案由大型開發商與金融機構出資，私下保證收益的邀約要高度警覺是否為非法吸金。"
+   ]
+  ],
+  "cat": "business",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "實體事業",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "op",
+  "tw20": "C",
+  "lic20": "1",
+  "status": "資料不足"
+ },
+ {
+  "id": "energy-performance-contract",
+  "seed": "節能績效合約（ESCO）",
+  "name": "節能績效保證合約（ESCO）",
+  "en": "Energy Performance Contract",
+  "cat20": "energy",
+  "summary": "能源技術服務業先投資節能工程，再從客戶省下的電費分期回收；2026 年 9 月新制節電獎勵每度 2~4 元、中小企加成最高 5.5 元。屬專業工程服務，不是被動收入。",
+  "how": "ESCO 診斷客戶用電、投資更換設備，簽績效保證或效益分享合約，按節省電費分期收款。",
+  "income": "節能效益分享與政府獎勵金。",
+  "tw": "經濟部 2026 年 9 月修正節能服務業獎勵：節電度數獎勵每度 2~4 元、中小企業加成最高 5.5 元；新增節電率專案，達標給專案經費 15%，每家每年上限 1 億元。補助要點要求契約容量 100 瓩以上、節能率不低於 10%，並須節能績效量測與驗證工程師參與。2022 年 ESCO 業者業務含效益分享者僅約 11.51%。",
+  "minCapital": {
+   "v": null,
+   "note": "工程墊資"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "—"
+  },
+  "setupHours": 500,
+  "monthlyHours": 40,
+  "skill": 5,
+  "fixedCosts": [
+   "工程師",
+   "M&V"
+  ],
+  "variableCosts": [
+   "設備"
+  ],
+  "tax": "營利事業所得；獎勵金依稅法認列。",
+  "law": "能源管理法、節能服務業獎勵要點、節能績效保證補助要點。",
+  "financing": "需工程墊資能力。",
+  "capexReserve": "—",
+  "pros": [
+   "政府獎勵",
+   "長約"
+  ],
+  "cons": [
+   "高度專業",
+   "量測驗證爭議",
+   "客戶倒閉風險"
+  ],
+  "failures": [
+   "節能量認定爭議",
+   "客戶中途解約"
+  ],
+  "scaleCost": "中高。",
+  "steps": [
+   "取得能源技術服務業登記與 M&V 工程師",
+   "從契約容量 100 瓩以上客戶起步",
+   "申請獎勵與補助"
+  ],
+  "facts": [
+   {
+    "k": "節電獎勵",
+    "v": "每度 2~4 元，中小企加成最高 5.5 元；每家每年上限 1 億元",
+    "src": "wantrich-esco-2026",
+    "date": "2026-09-03"
+   },
+   {
+    "k": "補助門檻",
+    "v": "契約容量 100 瓩以上、節能率 ≥10%",
+    "src": "chcg-espc-rule",
+    "date": "2026-12-11"
+   },
+   {
+    "k": "效益分享比例",
+    "v": "ESCO 業務含效益分享約 11.51%（2022）",
+    "src": "bw-espc-share",
+    "date": "2026-12-11"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.3,
+   "label": "客戶用電型態改變"
+  },
+  "drawdown": "—",
+  "sources": [
+   "wantrich-esco-2026",
+   "chcg-espc-rule",
+   "bw-espc-share"
+  ],
+  "credibility": "A",
+  "principalRisk": 3,
+  "liquidity": 1,
+  "passivity": 1,
+  "rciCapital": 4,
+  "rciSystem": 5,
+  "recessionRisk": 3,
+  "faq": [
+   [
+    "ESCO 適合個人投資嗎？",
+    "這是專業工程服務業，需技術人員與墊資能力，不屬於被動收入。"
+   ]
+  ],
+  "cat": "business",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "實體事業",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "op",
+  "tw20": "C",
+  "lic20": "1",
+  "status": "資料不足"
+ },
+ {
+  "id": "battery-swap-site-lease",
+  "seed": "換電站場地出租",
+  "name": "換電站場地出租",
+  "en": "Battery Swap Site Lease",
+  "cat20": "energy",
+  "summary": "Gogoro 逾 2,700 座換電站，多設於超商、超市、加油站；大型通路以標案招租（中油案例），一般小地主的租金行情查無公開資料。",
+  "how": "將店面騎樓、停車場或空地一角出租給換電業者放置換電站，收取租金或分潤。",
+  "income": "場地租金。",
+  "tw": "Gogoro Network 已建置逾 2,700 座換電站，平均每四家全聯就有一座。中油以標案出租換電站點位：2021 年光陽標到 146 站、Gogoro 因出價低僅 48 站，38 站被拆除。個人場地租金行情查無公開資料。",
+  "minCapital": {
+   "v": 0,
+   "note": "提供場地"
+  },
+  "typicalCapital": {
+   "v": 0,
+   "note": "—"
+  },
+  "setupHours": 10,
+  "monthlyHours": 0,
+  "skill": 1,
+  "fixedCosts": [
+   "電力契約（依約）"
+  ],
+  "variableCosts": [
+   "無"
+  ],
+  "tax": "租金屬租賃所得。",
+  "law": "依租約；設置需符合建築與消防規定。",
+  "financing": "不需要。",
+  "capexReserve": "無。",
+  "pros": [
+   "幾乎被動"
+  ],
+  "cons": [
+   "業者選點嚴格",
+   "租金不透明",
+   "合約到期可能撤站"
+  ],
+  "failures": [
+   "換約時被拆站"
+  ],
+  "scaleCost": "—",
+  "steps": [
+   "評估路口車流",
+   "主動聯繫換電業者",
+   "約定電費負擔與撤站條件"
+  ],
+  "facts": [
+   {
+    "k": "換電站規模",
+    "v": "逾 2,700 座；每四家全聯就有一座",
+    "src": "wantrich-gogoro-2700",
+    "date": "2025-07-08"
+   },
+   {
+    "k": "通路標案",
+    "v": "中油標案光陽 146 站、Gogoro 48 站",
+    "src": "bnext-gogoro-cpc",
+    "date": "2026-12-11"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 1.0,
+   "label": "合約到期撤站"
+  },
+  "drawdown": "無。",
+  "sources": [
+   "wantrich-gogoro-2700",
+   "bnext-gogoro-cpc"
+  ],
+  "credibility": "B",
+  "principalRisk": 1,
+  "liquidity": 3,
+  "passivity": 5,
+  "rciCapital": 1,
+  "rciSystem": 2,
+  "recessionRisk": 2,
+  "faq": [
+   [
+    "換電站場地租金多少？",
+    "查無公開行情；大型通路以標案決定，個人場地需與業者議約。"
+   ]
+  ],
+  "cat": "business",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "實體事業",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "rent",
+  "tw20": "Y",
+  "lic20": "0",
+  "status": "資料不足"
+ },
+ {
+  "id": "farm-machinery-rental",
+  "seed": "農機出租",
+  "name": "農機出租與代耕",
+  "en": "Farm Machinery Rental",
+  "cat20": "agri",
+  "summary": "台灣農機多以「代耕」形式出租（機器＋操作手），政府補助購機 1/3~1/2；代耕收入集中在插秧、收割季，屬季節性主動工作。",
+  "how": "購買曳引機、插秧機、收穫機等，登錄公所代耕平台，接受農民委託作業按面積收費。",
+  "income": "代耕費。",
+  "tw": "農糧署農機補助：一般農機 1/3、電動農機 1/2 為原則；已補助約 5,000 台大型農事服務機械，2024~2025 年輔導 50 個農機農事團。公所登錄願意代耕的農機所有人供農民查詢。116~119 年農機示範體系編列 92 億元，包含大型農機共享服務。代耕費率查無全國統一公開表。",
+  "minCapital": {
+   "v": null,
+   "note": "大型農機數十萬至數百萬元"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "—"
+  },
+  "setupHours": 100,
+  "monthlyHours": 60,
+  "skill": 4,
+  "fixedCosts": [
+   "保養",
+   "保險",
+   "存放"
+  ],
+  "variableCosts": [
+   "油料",
+   "人力"
+  ],
+  "tax": "農民出售自產農產品一般免營業稅；代耕、出租設備屬勞務或租賃收入，依所得稅法申報。",
+  "law": "農機使用證；補助農機須標示補助字樣並依規定使用。",
+  "financing": "政策性農貸。",
+  "capexReserve": "農機大修與汰換。",
+  "pros": [
+   "政府補助",
+   "缺工使代耕需求高"
+  ],
+  "cons": [
+   "高度季節性",
+   "需操作技術",
+   "天候"
+  ],
+  "failures": [
+   "收割季集中無法消化訂單",
+   "機械故障延誤"
+  ],
+  "scaleCost": "中高。",
+  "steps": [
+   "申請補助並取得農機使用證",
+   "登錄公所代耕平台",
+   "加入農機農事團"
+  ],
+  "facts": [
+   {
+    "k": "農機補助比例",
+    "v": "一般 1/3、電動 1/2",
+    "src": "chcg-farm-machine-2023",
+    "date": "2026-12-11"
+   },
+   {
+    "k": "補助規模",
+    "v": "約 5,000 台大型農事服務機械；50 個農機農事團",
+    "src": "udn-farm-machine-2026",
+    "date": "2026-12-11"
+   },
+   {
+    "k": "政策預算",
+    "v": "116~119 年農機示範體系 92 億元",
+    "src": "cna-moa-152b",
+    "date": "2026-10-22"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.4,
+   "label": "休耕或天災"
+  },
+  "drawdown": "農機殘值中等。",
+  "sources": [
+   "chcg-farm-machine-2023",
+   "udn-farm-machine-2026",
+   "chcg-custom-farming",
+   "cna-moa-152b"
+  ],
+  "credibility": "A",
+  "principalRisk": 3,
+  "liquidity": 1,
+  "passivity": 2,
+  "rciCapital": 3,
+  "rciSystem": 4,
+  "recessionRisk": 2,
+  "faq": [
+   [
+    "沒有務農可以買農機出租嗎？",
+    "補助多要求農民身分；非農民買農機出租要自負全額並需操作人力。"
+   ]
+  ],
+  "cat": "business",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "實體事業",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "rent",
+  "tw20": "?",
+  "lic20": "?",
+  "status": "資料不足"
+ },
+ {
+  "id": "greenhouse-lease",
+  "seed": "溫室出租",
+  "name": "溫網室出租",
+  "en": "Greenhouse Lease",
+  "cat20": "agri",
+  "summary": "結構型鋼骨溫網室造價基準每公頃 1,800 萬元、簡易式 900 萬元，政府補助 1/2；出租給農民可收租，但補助設施通常限制轉租與用途。",
+  "how": "在農地上興建溫網室，自行種植或出租給專業農民，收取設施與土地租金。",
+  "income": "溫室租金。",
+  "tw": "農業部溫網室造價基準：加強型水平棚架網室每公頃 250 萬元、簡易式塑膠布 900 萬元、結構型鋼骨 1,800 萬元，補助 50%。結構加強型溫網室至 114 年輔導 2,912 公頃。補助設施須取得產銷履歷或有機驗證；溫室出租租金行情查無公開統計。",
+  "minCapital": {
+   "v": null,
+   "note": "每公頃 250~1,800 萬元（造價基準）"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "—"
+  },
+  "setupHours": 300,
+  "monthlyHours": 5,
+  "skill": 3,
+  "fixedCosts": [
+   "保險",
+   "披覆更新"
+  ],
+  "variableCosts": [
+   "颱風修繕"
+  ],
+  "tax": "租金屬租賃所得。",
+  "law": "農業用地作農業設施容許使用；補助設施有管理年限與用途限制。",
+  "financing": "政策性專案農貸、農業信用保證基金。",
+  "capexReserve": "塑膠布披覆數年更換。",
+  "pros": [
+   "青農需求",
+   "政府補助"
+  ],
+  "cons": [
+   "颱風損壞",
+   "補助設施限制",
+   "租金行情不透明"
+  ],
+  "failures": [
+   "颱風倒塌",
+   "違反補助管理年限規定被追繳"
+  ],
+  "scaleCost": "高。",
+  "steps": [
+   "確認土地可容許設施",
+   "評估補助條件與轉租限制",
+   "投保農業保險",
+   "與承租農民約定修繕責任"
+  ],
+  "facts": [
+   {
+    "k": "溫網室造價基準",
+    "v": "每公頃 250 萬／900 萬／1,800 萬元；補助 50%",
+    "src": "moa-greenhouse-cost-114",
+    "date": "2026-12-11"
+   },
+   {
+    "k": "輔導面積",
+    "v": "至 114 年 2,912 公頃",
+    "src": "cna-moa-152b",
+    "date": "2026-10-22"
+   },
+   {
+    "k": "配套農貸",
+    "v": "可申請專案農貸與信保",
+    "src": "chcg-facility-loan",
+    "date": "2026-12-11"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.5,
+   "label": "颱風損毀"
+  },
+  "drawdown": "設施殘值低。",
+  "sources": [
+   "moa-greenhouse-cost-114",
+   "cna-moa-152b",
+   "chcg-facility-loan",
+   "tc-facility-115"
+  ],
+  "credibility": "A",
+  "principalRisk": 3,
+  "liquidity": 1,
+  "passivity": 2,
+  "rciCapital": 3,
+  "rciSystem": 4,
+  "recessionRisk": 2,
+  "faq": [
+   [
+    "蓋溫室出租回本要多久？",
+    "查無公開租金行情，本頁不估算；請以造價基準、補助與在地租金自行試算。"
+   ]
+  ],
+  "cat": "business",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "實體事業",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "rent",
+  "tw20": "?",
+  "lic20": "?",
+  "status": "資料不足"
+ },
+ {
+  "id": "aquaculture-facility",
+  "seed": "養殖設施",
+  "name": "魚塭與養殖設施出租",
+  "en": "Aquaculture Facility Lease",
+  "cat20": "agri",
+  "summary": "一般魚塭出租給漁民每公頃一年約 3~4 萬元（七股案例），出租給光電業者則達 30~40 萬元；後者受漁電共生政策嚴格限制。",
+  "how": "地主將魚塭出租給養殖戶，或與漁電共生業者合作。",
+  "income": "魚塭租金。",
+  "tw": "七股魚塭租給漁民一公頃一年約 3~4 萬元，光電業者進場後漲到約 30 萬元；遠見報導租給光電每公頃 30~40 萬元，約原租金 10 倍。漁電共生須地主與養殖戶雙重同意，詳見「合規漁電共生」頁。",
+  "minCapital": {
+   "v": 0,
+   "note": "自有魚塭出租"
+  },
+  "typicalCapital": {
+   "v": 0,
+   "note": "—"
+  },
+  "setupHours": 20,
+  "monthlyHours": 1,
+  "skill": 2,
+  "fixedCosts": [
+   "地價稅"
+  ],
+  "variableCosts": [
+   "無"
+  ],
+  "tax": "租金屬租賃所得。",
+  "law": "農地農用；養殖登記。",
+  "financing": "不需要。",
+  "capexReserve": "堤岸與水路維護。",
+  "pros": [
+   "被動收租"
+  ],
+  "cons": [
+   "一般養殖租金低",
+   "地層下陷與海水入侵"
+  ],
+  "failures": [
+   "承租人棄養致土地荒廢"
+  ],
+  "scaleCost": "—",
+  "steps": [
+   "透過農會或漁會媒合",
+   "約定養殖事實與環境復原",
+   "評估漁電共生可行性"
+  ],
+  "facts": [
+   {
+    "k": "一般魚塭租金",
+    "v": "一公頃 3~4 萬元漲至 30 萬元（七股）",
+    "src": "newslens-qigu-rent",
+    "date": "2026-12-11"
+   },
+   {
+    "k": "光電租金",
+    "v": "每公頃 30~40 萬元，約漁民租金 10 倍",
+    "src": "gvm-qigu-fishpond",
+    "date": "2018-02-27"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.3,
+   "label": "養殖戶退租"
+  },
+  "drawdown": "土地價值為主。",
+  "sources": [
+   "newslens-qigu-rent",
+   "gvm-qigu-fishpond"
+  ],
+  "credibility": "B",
+  "principalRisk": 2,
+  "liquidity": 1,
+  "passivity": 4,
+  "rciCapital": 1,
+  "rciSystem": 2,
+  "recessionRisk": 2,
+  "faq": [
+   [
+    "魚塭出租一公頃多少？",
+    "一般養殖約數萬元，光電用途可達數十萬元，但後者須符合漁電共生規定。"
+   ]
+  ],
+  "cat": "business",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "實體事業",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "op",
+  "tw20": "?",
+  "lic20": "1",
+  "status": "資料不足"
+ },
+ {
+  "id": "cold-storage-rental",
+  "seed": "冷藏設備出租",
+  "name": "冷藏冷凍倉出租",
+  "en": "Cold Storage Rental",
+  "cat20": "agri",
+  "summary": "法院判決揭露的冷凍獨立倉租金約每坪每月 2,950 元，且合約訂有電價連動條款；電費與設備故障是最大營運風險。",
+  "how": "建置冷藏或冷凍庫，按坪或按棧板出租給農產品、食品業者。",
+  "income": "倉儲租金。",
+  "tw": "豐原簡易庭判決中，冷凍獨立倉 18 坪每坪每月 2,950 元，合約約定電價每累積漲 5% 租金調 3%。農科園區國際保鮮物流中心有 1,347 棧板冷藏、7,800 棧板冷凍，建置經費近 6 億元。農產品貯運損耗常達 15~25%，冷鏈需求明確。",
+  "minCapital": {
+   "v": null,
+   "note": "冷凍庫板與機組"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "—"
+  },
+  "setupHours": 200,
+  "monthlyHours": 20,
+  "skill": 4,
+  "fixedCosts": [
+   "電費",
+   "維修"
+  ],
+  "variableCosts": [
+   "除霜與耗材"
+  ],
+  "tax": "營利事業所得、營業稅。",
+  "law": "倉儲業登記；食品倉儲須符合食品良好衛生規範。",
+  "financing": "設備融資。",
+  "capexReserve": "壓縮機與庫板。",
+  "pros": [
+   "冷鏈需求成長",
+   "長約客戶"
+  ],
+  "cons": [
+   "電費占比高",
+   "斷電導致貨損賠償"
+  ],
+  "failures": [
+   "停電貨損",
+   "電價上漲吃掉利潤"
+  ],
+  "scaleCost": "高。",
+  "steps": [
+   "在合約加入電價連動條款",
+   "投保貨物與營業中斷險",
+   "設置備援電力與監控"
+  ],
+  "facts": [
+   {
+    "k": "冷凍倉租金（判決）",
+    "v": "每坪每月 2,950 元；電價每漲 5% 租金調 3%",
+    "src": "judicial-cold-rent",
+    "date": "2023-11-23"
+   },
+   {
+    "k": "公共冷鏈中心",
+    "v": "1,347 棧板冷藏、7,800 棧板冷凍；近 6 億元",
+    "src": "cna-agri-coldchain",
+    "date": "2022-08-01"
+   },
+   {
+    "k": "農產損耗",
+    "v": "貯運損耗常達 15~25%",
+    "src": "moa-coldchain-loss",
+    "date": "2026-12-11"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.3,
+   "label": "電價上漲"
+  },
+  "drawdown": "設備殘值低。",
+  "sources": [
+   "judicial-cold-rent",
+   "cna-agri-coldchain",
+   "moa-coldchain-loss"
+  ],
+  "credibility": "A",
+  "principalRisk": 3,
+  "liquidity": 1,
+  "passivity": 2,
+  "rciCapital": 3,
+  "rciSystem": 4,
+  "recessionRisk": 2,
+  "faq": [
+   [
+    "冷凍倉怎麼避免電價風險？",
+    "可參考判決案例在租約中加入電價連動調租條款。"
+   ]
+  ],
+  "cat": "business",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "實體事業",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "rent",
+  "tw20": "?",
+  "lic20": "?",
+  "status": "資料不足"
+ },
+ {
+  "id": "drying-equipment",
+  "seed": "乾燥設備",
+  "name": "穀物乾燥設備代烘",
+  "en": "Grain Drying Service",
+  "cat20": "agri",
+  "summary": "稻穀乾燥一年只用兩期、每期至多一個月，農業部指出個別購機不划算，多由農會集中設置；政府補助烘乾費每公斤乾穀 2 元。",
+  "how": "設置循環式乾燥機，受託烘乾稻穀、玉米，按重量收費。",
+  "income": "代烘費。",
+  "tw": "農業部說明乾燥作業一年僅兩次、每次至多一個月，以農會集中設置較划算。公糧濕穀收購補助烘乾、包裝及堆疊費每公斤乾穀 2 元。后里農會更新 216 公噸乾燥機與集塵設備共 2,458 萬元，舊設備每年維修逾 100 萬元。濕度高時烘乾由約 20 小時延長至 30 小時，每百台斤成本增加至少 30 元。",
+  "minCapital": {
+   "v": null,
+   "note": "千萬元級"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "—"
+  },
+  "setupHours": 400,
+  "monthlyHours": 40,
+  "skill": 4,
+  "fixedCosts": [
+   "維修",
+   "人力"
+  ],
+  "variableCosts": [
+   "燃料",
+   "電費"
+  ],
+  "tax": "農民出售自產農產品一般免營業稅；代耕、出租設備屬勞務或租賃收入，依所得稅法申報。",
+  "law": "依空污與噪音規定；公糧業者另有規範。",
+  "financing": "政府補助（以農會為主）。",
+  "capexReserve": "設備老化維修高。",
+  "pros": [
+   "缺乾燥量能的地區有需求"
+  ],
+  "cons": [
+   "一年使用時間短",
+   "多由農會經營"
+  ],
+  "failures": [
+   "設備閒置率高",
+   "燃料成本上漲"
+  ],
+  "scaleCost": "高。",
+  "steps": [
+   "評估周邊稻作面積與既有乾燥量能",
+   "與農會或糧商合作"
+  ],
+  "facts": [
+   {
+    "k": "使用期",
+    "v": "一年兩次、每次至多一個月",
+    "src": "moa-dryer-center",
+    "date": "2026-12-11"
+   },
+   {
+    "k": "烘乾補助",
+    "v": "每公斤乾穀 2 元",
+    "src": "moa-wet-paddy",
+    "date": "2026-12-11"
+   },
+   {
+    "k": "設備成本例",
+    "v": "216 公噸乾燥機與集塵 2,458 萬元",
+    "src": "ltn-houli-dryer",
+    "date": "2026-12-11"
+   },
+   {
+    "k": "濕穀成本",
+    "v": "每百台斤增加至少 30 元",
+    "src": "udn-chc-dryer-cost",
+    "date": "2026-12-11"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.4,
+   "label": "休耕或稻作減少"
+  },
+  "drawdown": "設備殘值低。",
+  "sources": [
+   "moa-dryer-center",
+   "moa-wet-paddy",
+   "ltn-houli-dryer",
+   "udn-chc-dryer-cost"
+  ],
+  "credibility": "A",
+  "principalRisk": 3,
+  "liquidity": 1,
+  "passivity": 2,
+  "rciCapital": 3,
+  "rciSystem": 4,
+  "recessionRisk": 2,
+  "faq": [
+   [
+    "個人投資乾燥機划算嗎？",
+    "農業部指出一年僅用約兩個月，個別購機不划算，多由農會集中設置。"
+   ]
+  ],
+  "cat": "business",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "實體事業",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "rent",
+  "tw20": "?",
+  "lic20": "?",
+  "status": "資料不足"
+ },
+ {
+  "id": "orchard-rights",
+  "seed": "果園經營權",
+  "name": "果園出租與果樹認養",
+  "en": "Orchard Lease & Tree Adoption",
+  "cat20": "agri",
+  "summary": "果園可透過農地銀行出租，或以果樹認養收費（公所案例每棵每年 100 元）；租金行情查無統一統計，果樹需專業管理。",
+  "how": "地主出租果園給專業果農，或推出果樹認養、採果體驗收費。",
+  "income": "租金或認養費。",
+  "tw": "農地出租可透過農會農地銀行媒合（小地主大佃農）；吉安鄉公所開放芭樂樹認養，每棵每年 100 元、自行照護。農業部果樹廢園每公頃補助 15 萬元、轉作新植田間管理費每公頃 20 萬元。果園租金行情查無公開統計。",
+  "minCapital": {
+   "v": 0,
+   "note": "自有果園"
+  },
+  "typicalCapital": {
+   "v": 0,
+   "note": "—"
+  },
+  "setupHours": 40,
+  "monthlyHours": 5,
+  "skill": 3,
+  "fixedCosts": [
+   "地價稅"
+  ],
+  "variableCosts": [
+   "管理"
+  ],
+  "tax": "租金屬租賃所得；認養費視為銷售或服務收入。",
+  "law": "農業發展條例、耕地三七五減租條例（新訂約須注意租約類型）。",
+  "financing": "不需要。",
+  "capexReserve": "—",
+  "pros": [
+   "土地活化"
+  ],
+  "cons": [
+   "果樹需專業照顧",
+   "天災"
+  ],
+  "failures": [
+   "承租人管理不當致果樹死亡"
+  ],
+  "scaleCost": "—",
+  "steps": [
+   "透過農地銀行簽訂合法租約",
+   "約定果樹維護責任",
+   "評估認養或體驗經營"
+  ],
+  "facts": [
+   {
+    "k": "農地出租媒合",
+    "v": "農會農地銀行；親屬間不得適用",
+    "src": "tc-small-landlord",
+    "date": "2026-12-11"
+   },
+   {
+    "k": "果樹認養例",
+    "v": "每棵每年 100 元",
+    "src": "udn-fruit-tree-adopt",
+    "date": "2026-12-11"
+   },
+   {
+    "k": "廢園轉作補助",
+    "v": "廢園 15 萬元／公頃、轉作 20 萬元／公頃",
+    "src": "tc-orchard-renewal-115",
+    "date": "2026-12-11"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.5,
+   "label": "颱風寒害"
+  },
+  "drawdown": "土地價值為主。",
+  "sources": [
+   "tc-small-landlord",
+   "udn-fruit-tree-adopt",
+   "tc-orchard-renewal-115"
+  ],
+  "credibility": "A",
+  "principalRisk": 2,
+  "liquidity": 1,
+  "passivity": 3,
+  "rciCapital": 1,
+  "rciSystem": 3,
+  "recessionRisk": 2,
+  "faq": [
+   [
+    "出租果園要注意什麼？",
+    "使用合法租約類型並約定果樹維護與返還狀態，避免日後糾紛。"
+   ]
+  ],
+  "cat": "business",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "實體事業",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "rent",
+  "tw20": "?",
+  "lic20": "?",
+  "status": "資料不足"
+ },
+ {
+  "id": "smart-farm-equipment",
+  "seed": "智慧農業設備",
+  "name": "智慧農業設備（租賃或服務）",
+  "en": "Smart Farm Equipment",
+  "cat20": "agri",
+  "summary": "農業部累計開發逾 250 項智農技術、2026 年規劃 60 億元智能韌性設施；智農設備以專業技服業者為主，個人投資出租的公開案例查無。",
+  "how": "以設備租賃、代操作或訂閱服務提供環控、監測、自動化設備給農民。",
+  "income": "設備租金或服務費。",
+  "tw": "農業部累計開發逾 250 項智農技術，「農務 e 把抓」導入逾 3.6 萬家農場；116~119 年智能韌性設施計畫編列 60 億元。農業部提及以設備租賃、代耕等服務模式輸出整體解決方案。溫網室環控系統補助每組最高 15 萬元。",
+  "minCapital": {
+   "v": null,
+   "note": "依設備"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "—"
+  },
+  "setupHours": 300,
+  "monthlyHours": 30,
+  "skill": 5,
+  "fixedCosts": [
+   "技術人員"
+  ],
+  "variableCosts": [
+   "維修"
+  ],
+  "tax": "營利事業所得。",
+  "law": "依設備類別；無人機另依民航法規。",
+  "financing": "—",
+  "capexReserve": "技術汰換快。",
+  "pros": [
+   "政策支持"
+  ],
+  "cons": [
+   "高度專業",
+   "農民付費意願有限"
+  ],
+  "failures": [
+   "設備不適合在地環境"
+  ],
+  "scaleCost": "高。",
+  "steps": [
+   "從自身專業領域切入",
+   "與農業試驗場所合作驗證",
+   "結合政府補助方案"
+  ],
+  "facts": [
+   {
+    "k": "智農技術",
+    "v": "累計逾 250 項；農務 e 把抓逾 3.6 萬家農場",
+    "src": "moa-smart-agri-2025",
+    "date": "2026-12-11"
+   },
+   {
+    "k": "政策預算",
+    "v": "智能韌性設施 60 億元（116~119 年）",
+    "src": "cna-moa-152b",
+    "date": "2026-10-22"
+   },
+   {
+    "k": "環控補助",
+    "v": "溫室環控系統每組最高 15 萬元",
+    "src": "moa-greenhouse-cost-114",
+    "date": "2026-12-11"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.4,
+   "label": "補助政策變動"
+  },
+  "drawdown": "設備殘值低。",
+  "sources": [
+   "moa-smart-agri-2025",
+   "cna-moa-152b",
+   "moa-greenhouse-cost-114"
+  ],
+  "credibility": "A",
+  "principalRisk": 3,
+  "liquidity": 1,
+  "passivity": 2,
+  "rciCapital": 3,
+  "rciSystem": 4,
+  "recessionRisk": 2,
+  "faq": [
+   [
+    "智慧農業可以當被動收入嗎？",
+    "目前多為專業技服業者的主動經營，沒有可信的個人被動出租案例。"
+   ]
+  ],
+  "cat": "business",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "實體事業",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "op",
+  "tw20": "?",
+  "lic20": "?",
+  "status": "資料不足"
+ },
+ {
+  "id": "irrigation-equipment",
+  "seed": "灌溉設備",
+  "name": "灌溉設備",
+  "en": "Irrigation Equipment",
+  "cat20": "agri",
+  "summary": "管路灌溉自民國 72 年起由政府補助農民設置；灌溉設備主要是農民自用的節水投資，出租市場查無公開資料。",
+  "how": "設置管路灌溉、滴灌、水養液系統，自用或提供給承租農民。",
+  "income": "節水節工效益；出租收入查無案例。",
+  "tw": "農業部農田水利署自民國 72 年起推動管路灌溉設施補助，改善旱田灌溉並節水；水養液供應系統補助每組最高 10.5 萬元。灌溉設備出租的公開案例與行情查無。",
+  "minCapital": {
+   "v": null,
+   "note": "依面積"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "—"
+  },
+  "setupHours": 60,
+  "monthlyHours": 5,
+  "skill": 3,
+  "fixedCosts": [
+   "維護"
+  ],
+  "variableCosts": [
+   "水電"
+  ],
+  "tax": "—",
+  "law": "水利法；農田水利設施使用規定。",
+  "financing": "政府補助。",
+  "capexReserve": "管線維修。",
+  "pros": [
+   "政府補助",
+   "提高農地出租價值"
+  ],
+  "cons": [
+   "不是獨立收入來源"
+  ],
+  "failures": [
+   "把灌溉設備當投資商品"
+  ],
+  "scaleCost": "—",
+  "steps": [
+   "向農田水利署管理處申請補助",
+   "設置於自有或出租農地提升價值"
+  ],
+  "facts": [
+   {
+    "k": "管路灌溉補助",
+    "v": "自民國 72 年推動",
+    "src": "moa-pipe-irrigation",
+    "date": "2026-12-11"
+   },
+   {
+    "k": "水養液系統補助",
+    "v": "每組最高 10.5 萬元",
+    "src": "moa-greenhouse-cost-114",
+    "date": "2026-12-11"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.2,
+   "label": "乾旱限水"
+  },
+  "drawdown": "—",
+  "sources": [
+   "moa-pipe-irrigation",
+   "moa-greenhouse-cost-114"
+  ],
+  "credibility": "A",
+  "principalRisk": 3,
+  "liquidity": 1,
+  "passivity": 2,
+  "rciCapital": 3,
+  "rciSystem": 4,
+  "recessionRisk": 2,
+  "faq": [
+   [
+    "灌溉設備能出租賺錢嗎？",
+    "查無公開出租案例；比較實際的是作為農地出租的加值設施。"
+   ]
+  ],
+  "cat": "business",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "實體事業",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "rent",
+  "tw20": "?",
+  "lic20": "?",
+  "status": "資料不足"
+ },
+ {
+  "id": "agri-processing-equipment",
+  "seed": "農產加工設備",
+  "name": "農產加工設備（代工）",
+  "en": "Agri-Processing Equipment",
+  "cat20": "agri",
+  "summary": "農產品貯運損耗常達 15~25%，加工可延長保存與提高價值；但加工屬食品製造，須工廠或食品業者登錄與食安規範，屬主動經營。",
+  "how": "設置截切、乾燥、包裝等加工設備，替農民或合作社代工收費。",
+  "income": "代工費。",
+  "tw": "農產品貯運損耗常達 15~25%；農科園區國際保鮮物流中心設有日處理 10 噸的加工包裝空間。代工收費行情查無公開統計。",
+  "minCapital": {
+   "v": null,
+   "note": "依設備"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "—"
+  },
+  "setupHours": 400,
+  "monthlyHours": 80,
+  "skill": 4,
+  "fixedCosts": [
+   "廠房",
+   "人力"
+  ],
+  "variableCosts": [
+   "包材",
+   "能源"
+  ],
+  "tax": "營利事業所得、營業稅。",
+  "law": "食品安全衛生管理法、工廠管理輔導法（或農業設施容許規定）、HACCP（依品項）。",
+  "financing": "設備融資。",
+  "capexReserve": "設備維修。",
+  "pros": [
+   "提高農產附加價值"
+  ],
+  "cons": [
+   "食安責任",
+   "產季集中"
+  ],
+  "failures": [
+   "未合法登記被罰",
+   "淡季閒置"
+  ],
+  "scaleCost": "高。",
+  "steps": [
+   "確認土地與工廠登記",
+   "完成食品業者登錄",
+   "與合作社簽代工契約"
+  ],
+  "facts": [
+   {
+    "k": "農產損耗",
+    "v": "貯運損耗常達 15~25%",
+    "src": "moa-coldchain-loss",
+    "date": "2026-12-11"
+   },
+   {
+    "k": "公共加工量能",
+    "v": "日處理 10 噸加工包裝空間",
+    "src": "cna-agri-coldchain",
+    "date": "2022-08-01"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.4,
+   "label": "產季不佳"
+  },
+  "drawdown": "設備殘值低。",
+  "sources": [
+   "moa-coldchain-loss",
+   "cna-agri-coldchain"
+  ],
+  "credibility": "B",
+  "principalRisk": 3,
+  "liquidity": 1,
+  "passivity": 2,
+  "rciCapital": 3,
+  "rciSystem": 4,
+  "recessionRisk": 2,
+  "faq": [
+   [
+    "農產加工能被動經營嗎？",
+    "需要人力與食安管理，屬主動製造業。"
+   ]
+  ],
+  "cat": "business",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "實體事業",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "op",
+  "tw20": "?",
+  "lic20": "1",
+  "status": "資料不足"
+ },
+ {
+  "id": "agribusiness-equity",
+  "seed": "農業企業股權",
+  "name": "農業企業股權",
+  "en": "Agribusiness Equity",
+  "cat20": "agri",
+  "summary": "投資農業企業股權（上市櫃或私人農企業），報酬來自股利與增值，非農業經營收入；私人農企業股權流動性極低，且常見「認養／投資保證收益」詐騙。",
+  "how": "透過證券市場買進農業相關上市櫃公司，或以增資方式入股私人農企業。",
+  "income": "股利、資本利得。",
+  "tw": "政府 116~119 年投入 152 億元於設施與農機，帶動農業產業升級，但這不等於個別農企業的獲利。私人農企業入股報酬查無可信公開統計；以「果樹認養保證回收」「農場投資保證年息」名義的集資，需警覺是否涉及非法吸金。",
+  "minCapital": {
+   "v": null,
+   "note": "依標的"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "—"
+  },
+  "setupHours": 20,
+  "monthlyHours": 2,
+  "skill": 3,
+  "fixedCosts": [
+   "無"
+  ],
+  "variableCosts": [
+   "交易成本"
+  ],
+  "tax": "股利依股利所得課稅；未上市股票交易另依規定。",
+  "law": "證券交易法；非法吸金依銀行法處罰。",
+  "financing": "不建議。",
+  "capexReserve": "—",
+  "pros": [
+   "可間接參與農業"
+  ],
+  "cons": [
+   "私人股權流動性極低",
+   "農業受天災與價格波動"
+  ],
+  "failures": [
+   "保證收益的農業投資詐騙"
+  ],
+  "scaleCost": "—",
+  "steps": [
+   "優先考慮受監管市場標的",
+   "查證任何保證收益集資的合法性"
+  ],
+  "facts": [
+   {
+    "k": "政策投資",
+    "v": "116~119 年設施與農機 152 億元",
+    "src": "cna-moa-152b",
+    "date": "2026-10-22"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.4,
+   "label": "農產價格崩跌"
+  },
+  "drawdown": "股價可大幅下跌。",
+  "sources": [
+   "cna-moa-152b"
+  ],
+  "credibility": "C",
+  "principalRisk": 4,
+  "liquidity": 2,
+  "passivity": 5,
+  "rciCapital": 2,
+  "rciSystem": 1,
+  "recessionRisk": 3,
+  "faq": [
+   [
+    "有人推銷農場投資保證年息，可信嗎？",
+    "保證收益的農業集資需高度警覺；合法股權投資沒有保證報酬。"
+   ]
+  ],
+  "cat": "business",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "實體事業",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "inv",
+  "tw20": "?",
+  "lic20": "?",
+  "status": "資料不足"
  }
 ]

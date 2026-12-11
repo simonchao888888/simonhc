@@ -612,6 +612,402 @@
   "id": "real-estate-fund"
  },
  {
+  "name": "汽車出租（租賃業）",
+  "cat": "business",
+  "status": "draft",
+  "id": "car-rental"
+ },
+ {
+  "name": "豪華車出租",
+  "cat": "business",
+  "status": "draft",
+  "id": "luxury-car-rental"
+ },
+ {
+  "name": "機車出租",
+  "cat": "business",
+  "status": "draft",
+  "id": "scooter-rental"
+ },
+ {
+  "name": "露營車出租",
+  "cat": "business",
+  "status": "draft",
+  "id": "campervan-rental"
+ },
+ {
+  "name": "電動自行車與電動三輪車出租",
+  "cat": "business",
+  "status": "draft",
+  "id": "e-bike-rental"
+ },
+ {
+  "name": "小貨車出租",
+  "cat": "business",
+  "status": "draft",
+  "id": "truck-rental"
+ },
+ {
+  "name": "船舶與遊艇出租",
+  "cat": "business",
+  "status": "draft",
+  "id": "vessel-leasing"
+ },
+ {
+  "name": "貨櫃出租",
+  "cat": "business",
+  "status": "draft",
+  "id": "container-leasing"
+ },
+ {
+  "name": "航空器租賃",
+  "cat": "business",
+  "status": "draft",
+  "id": "aircraft-leasing"
+ },
+ {
+  "name": "堆高機出租",
+  "cat": "business",
+  "status": "draft",
+  "id": "forklift-rental"
+ },
+ {
+  "name": "吊車出租",
+  "cat": "business",
+  "status": "draft",
+  "id": "crane-rental"
+ },
+ {
+  "name": "高空作業車出租",
+  "cat": "business",
+  "status": "draft",
+  "id": "aerial-work-platform"
+ },
+ {
+  "name": "發電機出租",
+  "cat": "business",
+  "status": "draft",
+  "id": "generator-rental"
+ },
+ {
+  "name": "空壓機出租",
+  "cat": "business",
+  "status": "draft",
+  "id": "air-compressor-rental"
+ },
+ {
+  "name": "CNC 工具機租賃（融資租賃）",
+  "cat": "business",
+  "status": "draft",
+  "id": "cnc-machine-leasing"
+ },
+ {
+  "name": "半導體設備租賃",
+  "cat": "business",
+  "status": "draft",
+  "id": "semiconductor-tool-leasing"
+ },
+ {
+  "name": "測量儀器出租",
+  "cat": "business",
+  "status": "draft",
+  "id": "survey-instrument-rental"
+ },
+ {
+  "name": "鷹架與施工架出租",
+  "cat": "business",
+  "status": "draft",
+  "id": "scaffolding-rental"
+ },
+ {
+  "name": "相機鏡頭出租",
+  "cat": "business",
+  "status": "draft",
+  "id": "lens-rental"
+ },
+ {
+  "name": "無人機出租",
+  "cat": "business",
+  "status": "draft",
+  "id": "drone-rental"
+ },
+ {
+  "name": "音響設備出租",
+  "cat": "business",
+  "status": "draft",
+  "id": "pa-system-rental"
+ },
+ {
+  "name": "燈光設備出租",
+  "cat": "business",
+  "status": "draft",
+  "id": "lighting-rental"
+ },
+ {
+  "name": "電腦出租（含企業 DaaS）",
+  "cat": "business",
+  "status": "draft",
+  "id": "computer-rental"
+ },
+ {
+  "name": "GPU 算力出租",
+  "cat": "business",
+  "status": "draft",
+  "id": "gpu-compute-rental"
+ },
+ {
+  "name": "伺服器出租（主機代管與 VPS）",
+  "cat": "business",
+  "status": "draft",
+  "id": "server-rental"
+ },
+ {
+  "name": "醫療設備租賃",
+  "cat": "business",
+  "status": "draft",
+  "id": "medical-equipment-leasing"
+ },
+ {
+  "name": "長照輔具租賃（特約單位）",
+  "cat": "business",
+  "status": "draft",
+  "id": "rehab-aid-rental"
+ },
+ {
+  "name": "器材託租（交給租賃店代租）",
+  "cat": "business",
+  "status": "draft",
+  "id": "consignment-gear-rental"
+ },
+ {
+  "name": "露營裝備出租",
+  "cat": "business",
+  "status": "draft",
+  "id": "camping-gear-rental"
+ },
+ {
+  "name": "運動器材出租（自行車、SUP 等）",
+  "cat": "business",
+  "status": "draft",
+  "id": "sports-gear-rental"
+ },
+ {
+  "name": "高爾夫球具出租",
+  "cat": "business",
+  "status": "draft",
+  "id": "golf-club-rental"
+ },
+ {
+  "name": "嬰兒用品出租",
+  "cat": "business",
+  "status": "draft",
+  "id": "baby-gear-rental"
+ },
+ {
+  "name": "家電出租（以租代買）",
+  "cat": "business",
+  "status": "draft",
+  "id": "appliance-rental"
+ },
+ {
+  "name": "家具出租",
+  "cat": "business",
+  "status": "draft",
+  "id": "furniture-rental"
+ },
+ {
+  "name": "樂器出租（鋼琴等）",
+  "cat": "business",
+  "status": "draft",
+  "id": "instrument-rental"
+ },
+ {
+  "name": "電玩主機出租",
+  "cat": "business",
+  "status": "draft",
+  "id": "game-console-rental"
+ },
+ {
+  "name": "精品包出租",
+  "cat": "business",
+  "status": "draft",
+  "id": "luxury-bag-rental"
+ },
+ {
+  "name": "婚紗與禮服出租",
+  "cat": "business",
+  "status": "draft",
+  "id": "wedding-dress-rental"
+ },
+ {
+  "name": "活動設備出租（帳篷、桌椅）",
+  "cat": "business",
+  "status": "draft",
+  "id": "event-equipment-rental"
+ },
+ {
+  "name": "DIY 與專業工具出租",
+  "cat": "business",
+  "status": "draft",
+  "id": "diy-tool-rental"
+ },
+ {
+  "name": "自助洗車場",
+  "cat": "business",
+  "status": "draft",
+  "id": "self-service-car-wash"
+ },
+ {
+  "name": "空地自助停車場",
+  "cat": "business",
+  "status": "draft",
+  "id": "self-service-parking-lot"
+ },
+ {
+  "name": "無人商店（含夾娃娃機店）",
+  "cat": "business",
+  "status": "draft",
+  "id": "unmanned-store"
+ },
+ {
+  "name": "自助寵物洗澡",
+  "cat": "business",
+  "status": "draft",
+  "id": "self-service-pet-wash"
+ },
+ {
+  "name": "共享行動電源場域",
+  "cat": "business",
+  "status": "draft",
+  "id": "power-bank-kiosk-host"
+ },
+ {
+  "name": "自動咖啡販賣機",
+  "cat": "business",
+  "status": "draft",
+  "id": "automated-coffee-kiosk"
+ },
+ {
+  "name": "自動製冰販賣機",
+  "cat": "business",
+  "status": "draft",
+  "id": "ice-vending"
+ },
+ {
+  "name": "自動加水站",
+  "cat": "business",
+  "status": "draft",
+  "id": "water-refill-station"
+ },
+ {
+  "name": "地面型太陽光電",
+  "cat": "business",
+  "status": "draft",
+  "id": "ground-mounted-solar"
+ },
+ {
+  "name": "合規漁電共生（魚塭地主）",
+  "cat": "business",
+  "status": "draft",
+  "id": "aquavoltaics"
+ },
+ {
+  "name": "儲能參與電力交易",
+  "cat": "business",
+  "status": "draft",
+  "id": "energy-storage"
+ },
+ {
+  "name": "再生能源憑證（T-REC）",
+  "cat": "business",
+  "status": "draft",
+  "id": "renewable-energy-certificates"
+ },
+ {
+  "name": "小型水力發電",
+  "cat": "business",
+  "status": "draft",
+  "id": "small-hydro"
+ },
+ {
+  "name": "風力發電專案",
+  "cat": "business",
+  "status": "draft",
+  "id": "wind-project"
+ },
+ {
+  "name": "節能績效保證合約（ESCO）",
+  "cat": "business",
+  "status": "draft",
+  "id": "energy-performance-contract"
+ },
+ {
+  "name": "換電站場地出租",
+  "cat": "business",
+  "status": "draft",
+  "id": "battery-swap-site-lease"
+ },
+ {
+  "name": "農機出租與代耕",
+  "cat": "business",
+  "status": "draft",
+  "id": "farm-machinery-rental"
+ },
+ {
+  "name": "溫網室出租",
+  "cat": "business",
+  "status": "draft",
+  "id": "greenhouse-lease"
+ },
+ {
+  "name": "魚塭與養殖設施出租",
+  "cat": "business",
+  "status": "draft",
+  "id": "aquaculture-facility"
+ },
+ {
+  "name": "冷藏冷凍倉出租",
+  "cat": "business",
+  "status": "draft",
+  "id": "cold-storage-rental"
+ },
+ {
+  "name": "穀物乾燥設備代烘",
+  "cat": "business",
+  "status": "draft",
+  "id": "drying-equipment"
+ },
+ {
+  "name": "果園出租與果樹認養",
+  "cat": "business",
+  "status": "draft",
+  "id": "orchard-rights"
+ },
+ {
+  "name": "智慧農業設備（租賃或服務）",
+  "cat": "business",
+  "status": "draft",
+  "id": "smart-farm-equipment"
+ },
+ {
+  "name": "灌溉設備",
+  "cat": "business",
+  "status": "draft",
+  "id": "irrigation-equipment"
+ },
+ {
+  "name": "農產加工設備（代工）",
+  "cat": "business",
+  "status": "draft",
+  "id": "agri-processing-equipment"
+ },
+ {
+  "name": "農業企業股權",
+  "cat": "business",
+  "status": "draft",
+  "id": "agribusiness-equity"
+ },
+ {
   "name": "市值型 ETF 配息",
   "cat": "finance",
   "status": "pending",
