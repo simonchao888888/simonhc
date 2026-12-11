@@ -11,3 +11,4 @@ import entries_d3c  # noqa 土地與空間
 import entries_d4  # noqa 交通工具
 import entries_d4b  # noqa 工業設備
 import entries_d5  # noqa 專業器材
+import entries_d5b  # noqa 消費品出租

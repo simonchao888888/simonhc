@@ -780,6 +780,78 @@
   "id": "consignment-gear-rental"
  },
  {
+  "name": "露營裝備出租",
+  "cat": "business",
+  "status": "draft",
+  "id": "camping-gear-rental"
+ },
+ {
+  "name": "運動器材出租（自行車、SUP 等）",
+  "cat": "business",
+  "status": "draft",
+  "id": "sports-gear-rental"
+ },
+ {
+  "name": "高爾夫球具出租",
+  "cat": "business",
+  "status": "draft",
+  "id": "golf-club-rental"
+ },
+ {
+  "name": "嬰兒用品出租",
+  "cat": "business",
+  "status": "draft",
+  "id": "baby-gear-rental"
+ },
+ {
+  "name": "家電出租（以租代買）",
+  "cat": "business",
+  "status": "draft",
+  "id": "appliance-rental"
+ },
+ {
+  "name": "家具出租",
+  "cat": "business",
+  "status": "draft",
+  "id": "furniture-rental"
+ },
+ {
+  "name": "樂器出租（鋼琴等）",
+  "cat": "business",
+  "status": "draft",
+  "id": "instrument-rental"
+ },
+ {
+  "name": "電玩主機出租",
+  "cat": "business",
+  "status": "draft",
+  "id": "game-console-rental"
+ },
+ {
+  "name": "精品包出租",
+  "cat": "business",
+  "status": "draft",
+  "id": "luxury-bag-rental"
+ },
+ {
+  "name": "婚紗與禮服出租",
+  "cat": "business",
+  "status": "draft",
+  "id": "wedding-dress-rental"
+ },
+ {
+  "name": "活動設備出租（帳篷、桌椅）",
+  "cat": "business",
+  "status": "draft",
+  "id": "event-equipment-rental"
+ },
+ {
+  "name": "DIY 與專業工具出租",
+  "cat": "business",
+  "status": "draft",
+  "id": "diy-tool-rental"
+ },
+ {
   "name": "市值型 ETF 配息",
   "cat": "finance",
   "status": "pending",
