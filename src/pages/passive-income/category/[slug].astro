@@ -11,7 +11,7 @@ const idx = cats.indexOf(c), prev = cats[(idx + cats.length - 1) % cats.length],
 const im = catImg(c.id);
 const jsonld = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: `${c.name}｜被動收入分類`, description: c.desc, inLanguage: 'zh-Hant-TW' };
 ---
-<PiLayout title={`${c.name}：被動收入模式、成本與風險`} description={`${c.name}（${c.en}）：${c.desc} 共 ${cands.length} 項候選、${ents.length} 份研究。`} active="library" crumbs={[['收入大全', BASE + 'library/'], [dom.name, `${BASE}domain/${dom.id}/`], [c.name]]} jsonld={jsonld} ogImage={im.src} preload={{ href: im.src, srcset: im.srcset, sizes: '(max-width: 1100px) 100vw, 50vw' }}>
+<PiLayout title={`${c.name}：被動收入模式、成本與風險`} description={`${c.name}（${c.en}）：${c.desc} 共 ${cands.length} 項候選、${ents.length} 份研究。`} active="library" crumbs={[['收入大全', BASE + 'library/'], [dom.name, `${BASE}domain/${dom.id}/`], [c.name]]} jsonld={jsonld} preload={{ href: im.src, srcset: im.srcset, sizes: '(max-width: 1100px) 100vw, 50vw' }}>
   <section class="hero" style="border-bottom:0;background:transparent">
     <div class="wrap" style="padding-top:var(--s4);padding-bottom:var(--s5)">
       <div>

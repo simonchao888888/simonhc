@@ -1,4 +1,5 @@
 ---
+import { social, parent, brandById, fbShare, href as bhref } from '../../lib/brands';
 import PiLayout from '../../layouts/PiLayout.astro';
 import PiImg from '../../components/PiImg.astro';
 import PiCalc from '../../components/PiCalc.astro';
@@ -15,6 +16,10 @@ const rp = replOf(e), scen = sc ? scenarios(e, m) : null, cum = sc ? cumulative(
 const isInc = ['inv', 'rent', 'op'].includes(e.nature);
 const gradeCls = (g: string) => (g === 'A' ? 'src-a' : g === 'B' ? 'src-b' : 'src-c');
 const cs = casesOf(e.id);
+const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
+const rb = dom?.id === 'finance' ? brandById['finance'] : dom?.id === 'property' ? brandById['hsinchu'] : null; // 只在內容真正相關時導流
+const rbText = dom?.id === 'finance' ? '想先弄懂股票出借、債券與融資的基本觀念，可以看金融知識研究所。' : '想看新竹各區的實價與租金行情，可以到新竹房產情報站。';
+const rbUrl = dom?.id === 'property' ? '/rent/' : rb?.canonical_url;
 const allSrc = [...new Set([...cs.flatMap((c: any) => [c.src, c.src2].filter(Boolean)), ...e.sources, ...e.facts.map((f: any) => f.src), ...(e.cases || []).map((c: any) => c.src), ...(e.upside?.src ? [e.upside.src] : [])])].map((id) => srcById[id]).filter(Boolean);
 const period = (() => { const ds = e.facts.map((f: any) => f.date).filter(Boolean).sort(); return ds.length ? `${ds[0].slice(0, 7)} ～ ${ds[ds.length - 1].slice(0, 7)}` : '待查證'; })();
 const srcLine = (() => { const g = [...new Set(e.facts.map((f: any) => srcById[f.src]?.title).filter(Boolean))].slice(0, 2); return g.length ? g.join('；') : '研究情境假設'; })();
@@ -66,7 +71,7 @@ const ld = [{ '@context': 'https://schema.org', '@type': 'Article', headline: `$
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: e.faq.map(([q, a]: string[]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }];
 const chartMeta = (unit: string) => `單位：${unit} ／ 資料期間：${period} ／ 全額自有資金、不含貸款`;
 ---
-<PiLayout title={`${e.name}：真實淨現金流、稅費與風險`} description={e.summary.slice(0, 150)} active="library" crumbs={[['收入大全', BASE + 'library/'], [dom.name, `${BASE}domain/${dom.id}/`], [cat.name, `${BASE}category/${cat.id}/`], [e.name]]} jsonld={ld} ogImage={cover.src} ogType="article" noindex={['資料不足', '待法規確認'].includes(e.status)} preload={{ href: cover.src, srcset: cover.srcset, sizes: '100vw' }}>
+<PiLayout title={`${e.name}：真實淨現金流、稅費與風險`} description={e.summary.slice(0, 150)} active="library" crumbs={[['收入大全', BASE + 'library/'], [dom.name, `${BASE}domain/${dom.id}/`], [cat.name, `${BASE}category/${cat.id}/`], [e.name]]} jsonld={ld} ogImage={`/passive-income/og/${e.id}.jpg`} ogType="article" ogType="article" noindex={['資料不足', '待法規確認'].includes(e.status)} preload={{ href: cover.src, srcset: cover.srcset, sizes: '100vw' }}>
   <section class="cover"><PiImg im={cover} eager sizes="100vw" credit /></section>
   <div class="wrap" data-pi-view={e.id}>
     <header class="pagehead">
@@ -200,6 +205,17 @@ const chartMeta = (unit: string) => `單位：${unit} ／ 資料期間：${perio
         <p class="caption">來源等級 A＝政府、交易所與官方；B＝主流媒體、金融比價；C＝部落格、業者自述或個人經驗。更新紀錄：{(e.changes || []).map((c: any) => `${c.date} ${c.note}`).join('；') || '—'}</p>
 
         {related.length > 0 && <><h2>相關收入模式</h2><div class="rgrid">{related.map((r) => <a class="icard" href={`${BASE}${r.id}/`}><div class="im"><PiImg im={entryImg(r)} sizes="(max-width: 860px) 100vw, 25vw" /></div><div class="bd"><span class="pill gold" style="align-self:flex-start">{natureLabel[r.nature]}</span><h3>{r.name}</h3><p>{r.summary}</p></div></a>)}</div></>}
+        <section class="follow" aria-labelledby="follow-h">
+          <h2 id="follow-h">追蹤、分享與回報</h2>
+          <div class="follow-g">
+            <a class="fl" href={social.facebook} target="_blank" rel="me noopener" data-ev="facebook_click"><b>追蹤 Simon 哥</b><span>新研究與房市觀察會先在 Facebook 公告</span></a>
+            <a class="fl" href={fbShare(pageUrl)} target="_blank" rel="noopener" data-ev="share"><b>分享本篇研究</b><span>用 Facebook 分享這一頁</span></a>
+            <a class="fl" href={related[0] ? `${BASE}${related[0].id}/` : BASE + 'library/'}><b>閱讀相關研究</b><span>{related[0] ? related[0].name : '收入大全'}</span></a>
+            <a class="fl" href={bhref(parent.hub_url)} data-ev="brand_switch"><b>回到品牌中心</b><span>SIMON HC 旗下品牌與創辦人</span></a>
+          </div>
+          {rb && rb.status === 'live' && <p class="caption" style="margin-top:12px">{rbText}<a href={bhref(rbUrl)} data-ev="brand_switch">{rb.brand_name} →</a></p>}
+          <p class="caption">發現數字或來源有誤？<a href={`/report/?url=${encodeURIComponent(Astro.url.pathname)}`}>回報這篇研究的錯誤</a>，確認後會修正並記錄在更新紀錄。</p>
+        </section>
       </article>
 
       <aside class="raside" aria-label="研究摘要與工具">

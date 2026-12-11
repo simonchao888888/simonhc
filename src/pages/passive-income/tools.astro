@@ -6,7 +6,7 @@ import { CALCS } from '../../lib/pi-calc.mjs';
 const list = Object.entries(CALCS) as [string, any][];
 const jsonld = { '@context': 'https://schema.org', '@type': 'WebPage', name: '被動收入互動試算工具', description: '股息、債券、股票出借、股票質押、出租報酬、房貸槓桿、動產租賃、設備出租、自助洗衣、數位產品、遊艇包船、資產提領與財務自由計算機。' };
 ---
-<PiLayout title="現金流試算工具（13 種）" description="股息、債券、股票出借、股票質押壓力測試、房地產出租、房貸槓桿、動產租賃、設備出租使用率、自助洗衣店、數位產品、遊艇包船、資產提領與財務自由計算機。滑桿即時試算、情境比較、公式公開。" active="tools" crumbs={[['試算工具']]} jsonld={jsonld}>
+<PiLayout title={`現金流試算工具（${list.length + 1} 種）`} description="股息、債券、股票出借、股票質押壓力測試、房地產出租、房貸槓桿、動產租賃、設備出租使用率、自助洗衣店、數位產品、遊艇包船、資產提領與財務自由計算機。滑桿即時試算、情境比較、公式公開。" active="tools" crumbs={[['試算工具']]} jsonld={jsonld}>
   <div class="wrap">
     <header class="pagehead"><span class="eyebrow">Calculators</span><h1>現金流試算工具</h1>
       <p class="lead">{list.length + 1} 種工具共用同一份公式程式。拖曳滑桿或直接輸入，結果與情境圖即時更新；每個工具都分開顯示營業收入、營運淨現金流、經濟淨收益與本金返還，借款另外標示為負債。AI 不參與任何計算。</p>

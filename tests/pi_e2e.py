@@ -90,7 +90,8 @@ async def main():
         check('表單必填檢查', '請填寫' in await pg.locator('#caseform .fmsg').inner_text())
         # 電子報誠實狀態
         await pg.goto(BASE + 'newsletter/', wait_until='networkidle')
-        check('週報顯示尚未開始寄送', '尚未開始寄送' in await pg.content())
+        h = await pg.content()
+        check('週報顯示尚未開放訂閱且不收 Email', '尚未開放訂閱' in h and await pg.locator('#subscribe input[type=email]').count() == 0)
 
         # V6：百萬本金比較
         await pg.goto(BASE + 'million/', wait_until='networkidle')

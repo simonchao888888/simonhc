@@ -1,4 +1,5 @@
 ---
+import BrandRoute from '../../components/BrandRoute.astro';
 import Icon from '../../components/Icon.astro';
 import PageBanner from '../../components/PageBanner.astro';
 import Base from '../../layouts/Base.astro';
@@ -66,4 +67,5 @@ const latest = ratePts.at(-1)!;
   <h2>延伸</h2>
   <p><a class="tag" href="/news/">新竹房市新聞判讀</a><a class="tag" href="/tools/mortgage-payment/">利率變動試算</a><a class="tag" href="/guide/grace-period/">寬限期要不要用</a></p>
   <Fragment set:html={DISCLAIMER} />
+  <BrandRoute from="/policy/" />
 </Base>

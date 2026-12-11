@@ -1,0 +1,59 @@
+---
+// SIMON HC 母品牌導覽列：放在各子網站自己的 Header 之上，不取代子網站的導覽。資料來自 brand-registry.json。
+import { parent, social, divisions, liveBrands, href } from '../lib/brands';
+interface Props { current?: string; back?: [string, string] }
+const { current, back } = Astro.props;
+---
+<div class="hcbar">
+  <div class="hcbar-in">
+    <a class="hc-logo" href={href(parent.hub_url)} data-ev="brand_switch" title="SIMON HC 品牌中心"><span class="hc-mk" aria-hidden="true">HC</span><b>SIMON HC</b><span class="hc-tag">{parent.tagline}</span></a>
+    {back && <a class="hc-back" href={back[0]}>{back[1]}</a>}
+    <div class="hc-act">
+      <details class="hc-mega">
+        <summary>探索品牌<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" /></svg></summary>
+        <div class="hc-panel" role="group" aria-label="SIMON HC 旗下品牌">
+          {divisions.map((d) => { const bs = liveBrands.filter((b) => b.category === d.id); return bs.length ? (
+            <div class="hc-col"><p class="hc-div">{d.name}<span>{d.zh}</span></p>
+              {bs.map((b) => <a href={href(b.canonical_url)} aria-current={b.brand_id === current ? 'page' : undefined} data-ev="brand_switch"><b>{b.brand_name}{b.age_notice && <em>{b.age_notice}</em>}</b><span>{b.description}</span></a>)}
+            </div>) : null; })}
+          <div class="hc-col hc-more"><a class="hc-hub" href={href(parent.hub_url)} data-ev="brand_switch">所有品牌與創辦人介紹 →</a></div>
+        </div>
+      </details>
+      <a class="hc-l" href={href(parent.founder_url)}>關於 Simon</a>
+      <a class="hc-l hc-fb" href={social.facebook} target="_blank" rel="me noopener" data-ev="facebook_click">Facebook</a>
+      <a class="hc-l hc-hubl" href={href(parent.hub_url)} data-ev="brand_switch">品牌中心</a>
+    </div>
+  </div>
+</div>
+<script>
+  // 點外面或按 Esc 收合品牌選單
+  for (const d of document.querySelectorAll<HTMLDetailsElement>('.hc-mega')) {
+    document.addEventListener('click', (e) => { if (d.open && !d.contains(e.target as Node)) d.open = false; });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && d.open) { d.open = false; d.querySelector('summary')?.focus(); } });
+  }
+</script>
+<style is:global>
+  .hcbar{background:#0B1F33;color:#E9E4D8;font-size:13px;position:relative;z-index:60;font-family:inherit}
+  .hcbar-in{max-width:1440px;margin:0 auto;padding:0 clamp(16px,3vw,40px);min-height:40px;display:flex;align-items:center;gap:16px}
+  .hcbar a{color:#E9E4D8;text-decoration:none}.hcbar a:hover{color:#fff;text-decoration:underline}
+  .hc-logo{display:flex;align-items:center;gap:8px;white-space:nowrap}.hc-logo b{letter-spacing:.12em;font-weight:800}
+  .hc-mk{display:inline-grid;place-items:center;width:22px;height:22px;border:1px solid #C9A96E;color:#C9A96E;font-size:10px;font-weight:800;border-radius:3px;letter-spacing:0}
+  .hc-tag{color:#A9B4BF;font-size:12px}.hc-back{color:#C9D2DA!important;white-space:nowrap}
+  .hc-act{margin-left:auto;display:flex;align-items:center;gap:4px}
+  .hc-l{padding:10px 10px;white-space:nowrap}
+  .hc-mega>summary{list-style:none;cursor:pointer;padding:10px 12px;display:flex;align-items:center;gap:6px;white-space:nowrap;border-radius:4px}
+  .hc-mega>summary::-webkit-details-marker{display:none}.hc-mega>summary svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.6;transition:transform .2s}
+  .hc-mega[open]>summary{background:#16324D}.hc-mega[open]>summary svg{transform:rotate(180deg)}
+  .hc-mega>summary:focus-visible,.hcbar a:focus-visible{outline:2px solid #C9A96E;outline-offset:2px}
+  .hc-panel{position:absolute;left:0;right:0;top:100%;background:#FBF9F4;color:#14283B;box-shadow:0 18px 40px rgba(11,31,51,.18);border-top:2px solid #C9A96E;
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px 28px;padding:24px max(clamp(16px,3vw,40px),calc((100vw - 1440px)/2 + 40px))}
+  .hc-panel a{color:#14283B;display:block;padding:10px 12px;border-radius:6px}.hc-panel a:hover{background:#F1ECE0;text-decoration:none;color:#0B1F33}
+  .hc-panel a b{display:flex;gap:6px;align-items:center;font-size:15px}.hc-panel a span{display:block;color:#4E5D6B;font-size:13px;line-height:1.55;margin-top:2px}
+  .hc-panel a em{font-style:normal;font-size:11px;border:1px solid #9A7B42;color:#7A5E2C;border-radius:3px;padding:0 4px}
+  .hc-panel a[aria-current=page]{background:#F1ECE0}
+  .hc-div{margin:0 0 4px 12px;font-size:12px;letter-spacing:.08em;color:#9A7B42;font-weight:700}.hc-div span{color:#4E5D6B;font-weight:500;margin-left:8px;letter-spacing:0}
+  .hc-more{align-self:end}.hc-hub{font-weight:700;color:#0B1F33!important}
+  @media (max-width:820px){.hc-tag,.hc-hubl,.hc-back{display:none}.hc-l{padding:10px 8px}
+    .hc-panel{grid-template-columns:1fr;max-height:calc(100vh - 60px);overflow:auto;padding:16px}}
+  @media (max-width:400px){.hc-fb{display:none}}
+</style>
