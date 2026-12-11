@@ -1,0 +1,10 @@
+"""V9 完整研究頁彙整（各分批檔案）。"""
+from vlib import NEW, V9
+import entries_d1  # noqa 金融：存款、股票、債券
+import entries_d1b  # noqa 金融：股票與基金
+import entries_d1c  # noqa 金融：債券
+import entries_d1d  # noqa 金融：借貸
+import entries_d2  # noqa 特殊收益與年金
+import entries_d3  # noqa 住宅
+import entries_d3b  # noqa 商用
+import entries_d3c  # noqa 土地與空間

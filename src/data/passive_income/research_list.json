@@ -198,6 +198,420 @@
   "id": "yacht-charter"
  },
  {
+  "name": "郵局定期儲金",
+  "cat": "finance",
+  "status": "draft",
+  "id": "post-office-time-savings"
+ },
+ {
+  "name": "貨幣市場基金",
+  "cat": "finance",
+  "status": "draft",
+  "id": "money-market-fund"
+ },
+ {
+  "name": "短期票券（商業本票）",
+  "cat": "finance",
+  "status": "draft",
+  "id": "commercial-paper"
+ },
+ {
+  "name": "可轉讓定存單（NCD）",
+  "cat": "finance",
+  "status": "draft",
+  "id": "negotiable-cd"
+ },
+ {
+  "name": "附買回交易（RP）",
+  "cat": "finance",
+  "status": "draft",
+  "id": "repurchase-agreement"
+ },
+ {
+  "name": "台股個股配息（存股）",
+  "cat": "finance",
+  "status": "draft",
+  "id": "taiwan-stock-dividends"
+ },
+ {
+  "name": "市值型 ETF（如 0050）",
+  "cat": "finance",
+  "status": "draft",
+  "id": "market-cap-etf"
+ },
+ {
+  "name": "美股個股配息",
+  "cat": "finance",
+  "status": "draft",
+  "id": "us-stock-dividends"
+ },
+ {
+  "name": "海外 ETF（複委託）",
+  "cat": "finance",
+  "status": "draft",
+  "id": "overseas-etf"
+ },
+ {
+  "name": "特別股",
+  "cat": "finance",
+  "status": "draft",
+  "id": "preferred-stock"
+ },
+ {
+  "name": "月配息基金",
+  "cat": "finance",
+  "status": "draft",
+  "id": "monthly-distribution-fund"
+ },
+ {
+  "name": "多重資產基金／股債平衡 ETF",
+  "cat": "finance",
+  "status": "draft",
+  "id": "multi-asset-fund"
+ },
+ {
+  "name": "基礎建設基金",
+  "cat": "finance",
+  "status": "draft",
+  "id": "infrastructure-fund"
+ },
+ {
+  "name": "BDC 商業發展公司",
+  "cat": "finance",
+  "status": "draft",
+  "id": "business-development-company"
+ },
+ {
+  "name": "政府公債（直接持有）",
+  "cat": "finance",
+  "status": "draft",
+  "id": "government-bond"
+ },
+ {
+  "name": "美國公債（直接持有）",
+  "cat": "finance",
+  "status": "draft",
+  "id": "us-treasury"
+ },
+ {
+  "name": "公司債（國內）",
+  "cat": "finance",
+  "status": "draft",
+  "id": "corporate-bond"
+ },
+ {
+  "name": "金融債",
+  "cat": "finance",
+  "status": "draft",
+  "id": "bank-bond"
+ },
+ {
+  "name": "非投資等級債（高收益債）",
+  "cat": "finance",
+  "status": "draft",
+  "id": "high-yield-bond"
+ },
+ {
+  "name": "長天期美債 ETF（如 00679B）",
+  "cat": "finance",
+  "status": "draft",
+  "id": "bond-etf"
+ },
+ {
+  "name": "新興市場債",
+  "cat": "finance",
+  "status": "draft",
+  "id": "emerging-market-debt"
+ },
+ {
+  "name": "可轉債（CB）",
+  "cat": "finance",
+  "status": "draft",
+  "id": "convertible-bond"
+ },
+ {
+  "name": "MBS 房貸抵押證券",
+  "cat": "finance",
+  "status": "draft",
+  "id": "mortgage-backed-securities"
+ },
+ {
+  "name": "交割借券（出借給交割需求）",
+  "cat": "finance",
+  "status": "draft",
+  "id": "settlement-lending"
+ },
+ {
+  "name": "券差出借（參加標借）",
+  "cat": "finance",
+  "status": "draft",
+  "id": "short-cover-lending"
+ },
+ {
+  "name": "ETF 出借",
+  "cat": "finance",
+  "status": "draft",
+  "id": "etf-lending"
+ },
+ {
+  "name": "債券出借",
+  "cat": "finance",
+  "status": "draft",
+  "id": "bond-lending"
+ },
+ {
+  "name": "合法民間借貸",
+  "cat": "finance",
+  "status": "draft",
+  "id": "private-lending"
+ },
+ {
+  "name": "私募信貸基金",
+  "cat": "finance",
+  "status": "draft",
+  "id": "private-credit"
+ },
+ {
+  "name": "應收帳款融資（P2B 平台）",
+  "cat": "finance",
+  "status": "draft",
+  "id": "receivables-financing"
+ },
+ {
+  "name": "抵押債權（設定抵押放款）",
+  "cat": "finance",
+  "status": "draft",
+  "id": "mortgage-note"
+ },
+ {
+  "name": "加密資產質押（Staking）",
+  "cat": "finance",
+  "status": "draft",
+  "id": "crypto-staking"
+ },
+ {
+  "name": "加密資產借貸（交易所理財）",
+  "cat": "finance",
+  "status": "draft",
+  "id": "crypto-lending"
+ },
+ {
+  "name": "DeFi 流動性挖礦",
+  "cat": "finance",
+  "status": "draft",
+  "id": "defi-yield"
+ },
+ {
+  "name": "驗證節點（自行運行）",
+  "cat": "finance",
+  "status": "draft",
+  "id": "validator-node"
+ },
+ {
+  "name": "備兌買權（自己操作）",
+  "cat": "finance",
+  "status": "draft",
+  "id": "covered-call"
+ },
+ {
+  "name": "現金擔保賣權",
+  "cat": "finance",
+  "status": "draft",
+  "id": "cash-secured-put"
+ },
+ {
+  "name": "選擇權收益型 ETF（掩護性買權 ETF）",
+  "cat": "finance",
+  "status": "draft",
+  "id": "option-income-etf"
+ },
+ {
+  "name": "商業年金保險（利變年金）",
+  "cat": "finance",
+  "status": "draft",
+  "id": "commercial-annuity"
+ },
+ {
+  "name": "勞退新制月退休金",
+  "cat": "finance",
+  "status": "draft",
+  "id": "labor-pension-monthly"
+ },
+ {
+  "name": "勞保老年年金",
+  "cat": "finance",
+  "status": "draft",
+  "id": "labor-insurance-old-age-pension"
+ },
+ {
+  "name": "國民年金老年年金",
+  "cat": "finance",
+  "status": "draft",
+  "id": "national-pension"
+ },
+ {
+  "name": "雅房出租",
+  "cat": "realestate",
+  "status": "draft",
+  "id": "room-rental"
+ },
+ {
+  "name": "學生套房出租（大學周邊）",
+  "cat": "realestate",
+  "status": "draft",
+  "id": "student-housing"
+ },
+ {
+  "name": "企業宿舍出租（含移工宿舍）",
+  "cat": "realestate",
+  "status": "draft",
+  "id": "corporate-dormitory"
+ },
+ {
+  "name": "共居住宅（共生公寓）",
+  "cat": "realestate",
+  "status": "draft",
+  "id": "co-living"
+ },
+ {
+  "name": "整棟透天分層出租",
+  "cat": "realestate",
+  "status": "draft",
+  "id": "townhouse-split-rental"
+ },
+ {
+  "name": "商辦出租",
+  "cat": "realestate",
+  "status": "draft",
+  "id": "office-rental"
+ },
+ {
+  "name": "廠房出租",
+  "cat": "realestate",
+  "status": "draft",
+  "id": "factory-rental"
+ },
+ {
+  "name": "物流倉庫出租",
+  "cat": "realestate",
+  "status": "draft",
+  "id": "logistics-warehouse"
+ },
+ {
+  "name": "冷鏈倉儲",
+  "cat": "realestate",
+  "status": "draft",
+  "id": "cold-chain-storage"
+ },
+ {
+  "name": "共享辦公室（經營者端）",
+  "cat": "realestate",
+  "status": "draft",
+  "id": "coworking-space"
+ },
+ {
+  "name": "商務中心（虛擬辦公室＋小辦公室）",
+  "cat": "realestate",
+  "status": "draft",
+  "id": "business-center"
+ },
+ {
+  "name": "攝影棚出租（時租）",
+  "cat": "realestate",
+  "status": "draft",
+  "id": "photo-studio-rental"
+ },
+ {
+  "name": "會議室時租",
+  "cat": "realestate",
+  "status": "draft",
+  "id": "meeting-room-by-the-hour"
+ },
+ {
+  "name": "教室時租",
+  "cat": "realestate",
+  "status": "draft",
+  "id": "classroom-rental"
+ },
+ {
+  "name": "雲端廚房（共享廚房出租）",
+  "cat": "realestate",
+  "status": "draft",
+  "id": "cloud-kitchen"
+ },
+ {
+  "name": "廠辦出租",
+  "cat": "realestate",
+  "status": "draft",
+  "id": "office-factory-rental"
+ },
+ {
+  "name": "農地出租",
+  "cat": "realestate",
+  "status": "draft",
+  "id": "farmland-lease"
+ },
+ {
+  "name": "建地出租（短期與標租）",
+  "cat": "realestate",
+  "status": "draft",
+  "id": "building-land-lease"
+ },
+ {
+  "name": "工業地出租",
+  "cat": "realestate",
+  "status": "draft",
+  "id": "industrial-land-lease"
+ },
+ {
+  "name": "地上權設定（地主端）",
+  "cat": "realestate",
+  "status": "draft",
+  "id": "surface-rights"
+ },
+ {
+  "name": "廣告牆面與屋頂看板出租",
+  "cat": "realestate",
+  "status": "draft",
+  "id": "billboard-wall"
+ },
+ {
+  "name": "屋頂或土地出租給光電業者",
+  "cat": "realestate",
+  "status": "draft",
+  "id": "solar-site-lease"
+ },
+ {
+  "name": "租賃代管服務（經營代管業）",
+  "cat": "realestate",
+  "status": "draft",
+  "id": "rental-management-service"
+ },
+ {
+  "name": "自助寄物櫃",
+  "cat": "realestate",
+  "status": "draft",
+  "id": "self-service-lockers"
+ },
+ {
+  "name": "共享工作室（美業等）",
+  "cat": "realestate",
+  "status": "draft",
+  "id": "shared-studio"
+ },
+ {
+  "name": "海外 REITs",
+  "cat": "realestate",
+  "status": "draft",
+  "id": "overseas-reits"
+ },
+ {
+  "name": "不動產基金（私募／REITs 基金）",
+  "cat": "realestate",
+  "status": "draft",
+  "id": "real-estate-fund"
+ },
+ {
   "name": "市值型 ETF 配息",
   "cat": "finance",
   "status": "pending",

@@ -113,7 +113,7 @@
      "kind": "rent",
      "ref": "c:廣告牆面出租",
      "cand": "billboard-wall",
-     "candEntry": null,
+     "candEntry": "billboard-wall",
      "candCat": "land-space"
     },
     {
@@ -176,7 +176,7 @@
      "kind": "rent",
      "ref": "c:光電場地出租（屋頂/土地租給業者）",
      "cand": "solar-site-lease",
-     "candEntry": null,
+     "candEntry": "solar-site-lease",
      "candCat": "land-space"
     },
     {
@@ -184,7 +184,7 @@
      "kind": "rent",
      "ref": "c:地上權設定",
      "cand": "surface-rights",
-     "candEntry": null,
+     "candEntry": "surface-rights",
      "candCat": "land-space"
     },
     {
@@ -215,7 +215,7 @@
      "kind": "rent",
      "ref": "c:光電場地出租（屋頂/土地租給業者）",
      "cand": "solar-site-lease",
-     "candEntry": null,
+     "candEntry": "solar-site-lease",
      "candCat": "land-space"
     },
     {
@@ -231,7 +231,7 @@
      "kind": "rent",
      "ref": "c:廣告牆面出租",
      "cand": "billboard-wall",
-     "candEntry": null,
+     "candEntry": "billboard-wall",
      "candCat": "land-space"
     }
    ]
@@ -246,7 +246,7 @@
      "kind": "inv",
      "ref": "c:台股個股配息",
      "cand": "taiwan-stock-dividends",
-     "candEntry": null,
+     "candEntry": "taiwan-stock-dividends",
      "candCat": "equities"
     },
     {
@@ -262,7 +262,7 @@
      "kind": "inv",
      "ref": "c:備兌買權（Covered call）",
      "cand": "covered-call",
-     "candEntry": null,
+     "candEntry": "covered-call",
      "candCat": "special"
     },
     {
@@ -309,7 +309,7 @@
      "kind": "rent",
      "ref": "c:ETF出借",
      "cand": "etf-lending",
-     "candEntry": null,
+     "candEntry": "etf-lending",
      "candCat": "lending"
     },
     {
@@ -356,7 +356,7 @@
      "kind": "rent",
      "ref": "c:債券出借",
      "cand": "bond-lending",
-     "candEntry": null,
+     "candEntry": "bond-lending",
      "candCat": "lending"
     },
     {
@@ -395,7 +395,7 @@
      "kind": "inv",
      "ref": "c:月配息基金",
      "cand": "monthly-distribution-fund",
-     "candEntry": null,
+     "candEntry": "monthly-distribution-fund",
      "candCat": "equities"
     },
     {

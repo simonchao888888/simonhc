@@ -1542,5 +1542,925 @@
   "grade": "C",
   "note": "年底 548 個據點、會員約 230 萬",
   "accessed": "2026-12-09"
+ },
+ {
+  "id": "bt-post-2026",
+  "title": "今周刊：郵局線上轉定存限額降為 100 萬（2026/03/01）",
+  "url": "https://www.businesstoday.com.tw/article/category/183012/post/202603010003/",
+  "grade": "B",
+  "note": "3/14 起網路與行動郵局綜存轉定期單筆、每日、每月併計上限 100 萬；活存約 0.83%、超過 100 萬部分不計息；一年期定儲固定 1.725%",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "ctee-post-2026",
+  "title": "旺得富：中華郵政儲金 7.47 兆、線上轉定存改限 100 萬（2026/01/19）",
+  "url": "https://wantrich.chinatimes.com/news/20260119900031-420501",
+  "grade": "B",
+  "note": "114/11 底儲金約 7.47 兆，活存 3.04 兆、定存 4.42 兆；一年期定期儲金固定 1.725%",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "etax-interest-wh",
+  "title": "財政部稅務入口網：利息所得如何辦理扣繳（1507）",
+  "url": "https://www.etax.nat.gov.tw/etwmain/tax-info/understanding/tax-q-and-a/national/individual-income-tax/withheld-rule/rule/MEnzAxN",
+  "grade": "A",
+  "note": "短期票券利息、證券化受益證券利息、公債公司債金融債利息、上述標的附條件交易利息：居住者按 10% 扣繳且不併入綜所稅、不適用儲蓄投資特別扣除",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "yahoo-mmf-firstbank",
+  "title": "Yahoo 股市：第一金台灣貨幣市場基金基本資料（2026/02/06）",
+  "url": "https://tw.stock.yahoo.com/fund/F0HKG05WYC:FO/basic-info",
+  "grade": "B",
+  "note": "近一年報酬 1.51%；管理費 0.05%；最低認購 100 萬元；規模約 764 億元",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "yahoo-mmf-union",
+  "title": "Yahoo 股市：聯邦貨幣市場基金基本資料（2026/01/20）",
+  "url": "https://tw.stock.yahoo.com/fund/basic-info/F0HKG05X3J:FO",
+  "grade": "B",
+  "note": "近一年報酬 1.50%；管理費 0.10%；最低認購 3,000 元",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "yahoo-mmf-cathay",
+  "title": "Yahoo 股市：國泰台灣貨幣市場基金（2025/12/10）",
+  "url": "https://tw.stock.yahoo.com/fund/summary/F0HKG05X0G:FO",
+  "grade": "B",
+  "note": "一年 1.48%、三年年化 1.32%、五年年化 0.92%、十年年化 0.63%；銀行存款、短票與附買回合計須達淨資產 70% 以上",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "udn-cp-202606",
+  "title": "經濟日報：商業本票成交量、利率走揚（2026/6 金融統計）",
+  "url": "https://money.udn.com/money/story/5613/9620524",
+  "grade": "B",
+  "note": "2026/6 CP 成交 5.0865 兆創新高；30 天期 CP 初級市場發行利率 1.95%，2008/12 以來新高；隔夜拆款 0.823%",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "cbc-repo-faq",
+  "title": "中央銀行：如何以中央登錄債券承作附條件交易",
+  "url": "https://www.cbc.gov.tw/tw/cp-751-25358-7CF96-1.html",
+  "grade": "A",
+  "note": "附買回＝投資人向債券自營商買入債券並約定日期由自營商以約定價格買回；附條件交易憑證不得轉讓，證券商信用影響權益",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "uptogo-rp-calc",
+  "title": "uptogo：票券附買回（RP）交易與中途解約利息試算",
+  "url": "https://uptogo.com.tw/?p=1716107",
+  "grade": "C",
+  "note": "示範：1,000 萬、30 天、年利率 0.6% 稅前利息 4,932 元，扣 10% 後 4,439 元（示範利率，非市場報價）；可中途解約按實際天數計息",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "ba-ncd-rules",
+  "title": "銀行公會：銀行發行可轉讓定期存單作業要點（銀行局法規檢索轉載）",
+  "url": "https://homepage.ntu.edu.tw/~yitingli/file/Money%20and%20Banking/NCD_rules.pdf",
+  "grade": "A",
+  "note": "面額以 10 萬元為單位；存期最短 1 個月、最長 1 年；不得中途提取；逾期提取停止計息",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "udn-fx-ncd",
+  "title": "經濟日報：台灣企銀外幣 NCD（集保帳戶維護費年費率萬分之 0.9）",
+  "url": "https://money.udn.com/money/story/5613/9267925",
+  "grade": "B",
+  "note": "外幣 NCD 不能中途解約但可洽票券商議價轉讓；需開短期票券劃撥帳戶；集保年費率萬分之 0.9",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "ctee-fin-div-2026",
+  "title": "旺得富：13 家金控 2026 股利政策全數公告，現金股息總額 3,422 億元（2026/06/21）",
+  "url": "https://wantrich.chinatimes.com/news/20260621900040-420101",
+  "grade": "B",
+  "note": "富邦金 4.25 元全現金、國泰金 3.5 元、中信金 2.5 元、兆豐金 1.75 元（殖利率破 4%）",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "bt-fin-yield-2026",
+  "title": "今周刊（工商時報授權）：13 家金控現金殖利率（2026/03/30）",
+  "url": "https://www.businesstoday.com.tw/article/category/183017/post/202603300028/",
+  "grade": "B",
+  "note": "13 家金控現金股息殖利率都在 3.22% 以上，3 檔逾 4.72%、7 檔逾 4%（含預估）",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "pocket-0050-2026",
+  "title": "口袋學堂：0050 2026 配息頻率與年化報酬（2026/07/31）",
+  "url": "https://www.pocket.tw/school/articles/5178/",
+  "grade": "B",
+  "note": "半年配；2025 全年配息 3.06 元、殖利率約 2.06%；2026/6 規模約 2.17 兆、受益人 317 萬；台積電權重約 58%",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "pocket-0050-202607",
+  "title": "口袋學堂：一張 0050 配息多少錢（2026/07/21）",
+  "url": "https://www.pocket.tw/school/report/ETF/3681/",
+  "grade": "B",
+  "note": "2026 年 1 月配 1 元、7 月配 0.6 元；現金殖利率長期約 1%~2%",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "pocket-us-tax-2026",
+  "title": "口袋學堂：台灣人投資美股要繳稅嗎（2026/01/19）",
+  "url": "https://www.pocket.tw/school/articles/3703/",
+  "grade": "B",
+  "note": "現金股利預扣 30%（ADR 依母國，如台積電 ADR 約 21%）；填 W-8BEN 價差美國免稅；海外所得未達 100 萬免申報",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "udn-subbroker-tax",
+  "title": "經濟日報：華南永昌證券複委託稅務攻略（2026）",
+  "url": "https://money.udn.com/money/story/5607/9514196",
+  "grade": "B",
+  "note": "複委託股息不扣二代健保補充保費；美債 ETF 的合格利息所得可退稅；台美租稅協定若通過預扣稅可望降至 15% 或 10%",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "fool-sp500-yield",
+  "title": "The Motley Fool：Is Ares Capital a Buy, Sell, or Hold in 2026",
+  "url": "https://www.nasdaq.com/articles/ares-capital-buy-sell-or-hold-2026",
+  "grade": "B",
+  "note": "ARCC 殖利率 9.6%；S&P 500 殖利率約 1.1%",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "fool-arcc-2026",
+  "title": "The Motley Fool：2 Predictions for Ares Capital in 2026（2026/02/18）",
+  "url": "https://www.fool.com/investing/2026/02/18/2-predictions-for-ares-capital-in-2026",
+  "grade": "B",
+  "note": "ARCC 殖利率 9.9%；2025 年放款平均利率由 11.1% 降至 10.4%，降息使高配息更難維持",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "fool-arcc-q2-2026",
+  "title": "The Motley Fool：Ares Capital Earned $0.50 a Share and Is Paying Out $0.48（2026/08/09）",
+  "url": "https://www.fool.com/investing/2026/08/09/ares-capital-earned-050-a-share-and-is-paying-out/",
+  "grade": "B",
+  "note": "2026 Q2 每股淨投資收益 0.50 美元、配息 0.48 美元，緩衝很薄；殖利率約 9.9%",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "findbillion-pref",
+  "title": "FindBillion：台股特別股詳細列表（2026/06/30）",
+  "url": "https://www.findbillion.com/twstock/preferred_stock/detail",
+  "grade": "B",
+  "note": "列出各特別股收盤價、發行價、是否已收回、距回收日、是否累積股利、有無轉換權；例：台泥乙特收 45.6 元、發行價 50 元",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "twse-equalization",
+  "title": "臺灣證券交易所專欄：收益平準金機制是騙局嗎（陳彥行教授）",
+  "url": "https://www.twse.com.tw/market_insights/zh/detail/8a8216d69bde495d019bde98ed150007",
+  "grade": "A",
+  "note": "配息本質是從基金帳戶提款、配息後淨值同步下降；金管會要求優先以股利、利息、已實現資本利得配息；證交所要求在公開資訊觀測站揭露配息來源占比",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "cardu-fsc-2014",
+  "title": "卡優新聞網：金管會警告投信勿以保證配息率行銷（2014/12/11）",
+  "url": "https://www.cardu.com.tw/news/detail.php?ns_pk=24718&nt_pk=7",
+  "grade": "B",
+  "note": "證期局：短期以本金配息尚可，常態化須修正配息預期；不得以保證配息率為行銷主軸",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "bw-alliance-mdist",
+  "title": "Smart 智富：配息型與累積型報酬差異（2024/10/28）",
+  "url": "https://smart.businessweekly.com.tw/Reading/IndepArticle.aspx?id=6016892",
+  "grade": "B",
+  "note": "以安聯收益成長基金為例，2014~2024 累積型長期報酬明顯高於穩定月收型；前 10 大主動式基金中 8 檔為配息型",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "ltn-00981t",
+  "title": "自由時報：凱基 00981T 雙核收息債股平衡 ETF 第 4 次配息（2026/04/07）",
+  "url": "https://ec.ltn.com.tw/article/breakingnews/5395683",
+  "grade": "B",
+  "note": "月配 0.057 元，以 10.98 元計年化配息率 6.2%",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "mdj-fsitc-infra",
+  "title": "MoneyDJ：第一金全球水電瓦斯及基礎建設收益基金 B 配息（台幣）配息紀錄",
+  "url": "https://m.moneydj.com/a5.aspx?a=acnc74",
+  "grade": "B",
+  "note": "2024/10~2026/09 每月年化配息率約 5.49%~5.51%；年化配息率＝每單位配息÷除息前一日淨值×12",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "yahoo-fsitc-infra",
+  "title": "Yahoo 股市：第一金全球水電瓦斯及基礎建設收益基金（新台幣 N、美元）",
+  "url": "https://tw.stock.yahoo.com/fund/basic-info/F00000ZJY5:FO",
+  "grade": "B",
+  "note": "管理費 1.80%、最低認購 10 萬元；美元級別三年年化 7.11%、五年年化 5.94%（2026/01/22）",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "cbc-gb-howto",
+  "title": "中央銀行：中央登錄債券的特性與購買方式",
+  "url": "https://www.cbc.gov.tw/tw/cp-751-25350-A57C8-1.html",
+  "grade": "A",
+  "note": "公債年期多為 2、5、10、20、30 年；小額投資人 150 萬元以下可洽指定郵局或證券經紀商預約申購，以 10 萬元為購買單位；發行後可向銀行、證券、票券公司公債部門購買",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "tpex-gb-intro",
+  "title": "櫃買中心：中央登錄公債及地方政府債券簡介",
+  "url": "https://www.tpex.org.tw/zh-tw/bond/service/introduction/gov-bond.html",
+  "grade": "A",
+  "note": "營業處所議價最小交易單位面額 1 萬元；等殖成交系統比對系統面額 10 萬元",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "setn-small-fx-bond",
+  "title": "三立新聞：櫃買中心小額外國債券制度上路（2025/08/10）",
+  "url": "https://www.setn.com/news/1701835",
+  "grade": "B",
+  "note": "證券商可用低於最小交易面額的金額與投資人交易特定外國債券，降低海外債門檻；證券商須申請核准",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "smart-00679b-2022",
+  "title": "Smart 智富：布局美債 ETF（怪老子，2022/07/01）",
+  "url": "https://smart.businessweekly.com.tw/Magazine/detail.aspx?id=7006114",
+  "grade": "B",
+  "note": "00679B 從最高 54.6 元跌至 2022/6/13 的 34 元，跌幅 37.7%；00697B 跌 20.1%",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "bnext-00679b-2026",
+  "title": "數位時代：美債殖利率飆高，00679B 受益人數一年少 11 萬（2026/08）",
+  "url": "https://www.bnext.com.tw/article/91901/us-treasury-yield-19-year-high-bond-etf",
+  "grade": "B",
+  "note": "美國 30 年期公債殖利率 2026/8/17 升至 5.31%（2007 年以來新高）；00679B 受益人數由 2025/8 的 35.3 萬降至 2026/8/14 的 23.5 萬",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "udn-00679b-tax",
+  "title": "聯合新聞網：00679B 規模首破 2,000 億（元大投信說明）",
+  "url": "https://udn.com/news/story/7239/7900118",
+  "grade": "B",
+  "note": "美債 ETF 配息屬海外所得，適用最低稅負制，750 萬元內免稅（自然人），不論金額都免二代健保補充保費",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "ft-moodys-default-2026",
+  "title": "First Trust 引述 Moody's：全球投機級違約率（2026/05/06）",
+  "url": "https://www.ftportfolios.com/retail/blogs/investmentinsights/index.aspx?ID=8490&Print=Y",
+  "grade": "B",
+  "note": "2026/3 底全球投機級 12 個月違約率 4.2%（歷史平均 4.2%）、美國 5.0%；基準情境預估 2026/12 全球降至 2.8%、美國 3.2%",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "uanalyze-00981d",
+  "title": "優分析（鉅亨網）：非投等債違約率下修、00981D 年化配息率逾 8%（2026/04/13）",
+  "url": "https://uanalyze.com.tw/articles/3560350484",
+  "grade": "B",
+  "note": "主動中信非投等債 ETF（00981D）每單位配 0.07 元，年化配息率逾 8%",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "twse-settle-lend-2012",
+  "title": "臺灣證券交易所：交割借券系統投資人出借說明（2012）",
+  "url": "https://www.twse.com.tw/staticFiles/news/event/event_download_20120928170719_01.pdf",
+  "grade": "A",
+  "note": "有集保劃撥帳戶者均可申請出借；證券一次只出借一天、出借期間仍可賣出；委託書費率 0.01%~7.00%；出借收入次日撥入",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "twse-sbl-60",
+  "title": "臺灣證券交易所 60 週年特刊：有價證券借貸制度",
+  "url": "https://www.twse.com.tw/staticFiles/product/publication/twse60/html/240/",
+  "grade": "A",
+  "note": "借券期間不得逾 6 個月（可續借 2 次）；出借人未取得的股息由借券人權益補償；出借人可請求提前還券",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "twse-sbl-2025",
+  "title": "臺灣證券交易所市場觀察：2025 年借券市場發展",
+  "url": "https://www.twse.com.tw/market_insights/zh/detail/8a8216d69d2e8217019d71907dc70152",
+  "grade": "A",
+  "note": "2025 年借券成交值 13.80 兆元（年增 10.96%）；2025 年底整體借券餘額 2.41 兆元（年增 32%）",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "twse-shortcover",
+  "title": "臺灣證券交易所股東會資訊：標借和議借",
+  "url": "https://shl.twse.com.tw/page/library/trade/16.html",
+  "grade": "A",
+  "note": "證金公司因融資償還或轉融券產生短差，次一營業日辦理標借；最高標借單價以申請日開盤競價基準 7% 為限；標借時間 9:00~12:10",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "uptogo-shortcover",
+  "title": "uptogo：標借、議借與標購流程",
+  "url": "https://uptogo.com.tw/?p=1680364",
+  "grade": "C",
+  "note": "標借對象為證金公司並繳足擔保金，證金無法還券時證交所動用擔保金買回；出借人需透過營業員填標單",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "uptogo-lending-rate",
+  "title": "uptogo：股票出借費率影響因素",
+  "url": "https://uptogo.com.tw/?p=1775110",
+  "grade": "C",
+  "note": "台積電、0050、00878 等券源充沛標的借券費率約 0.5%~3%；有利空或避險需求時可達 5% 以上；可設定 0.01%~16%",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "udn-00679b-lending",
+  "title": "經濟日報：元大 ETF 導入海外證券出借，00679B 率先運用（2026）",
+  "url": "https://money.udn.com/money/story/5607/9755726",
+  "grade": "B",
+  "note": "00679B 與道富銀行合作出借持債；2026 上半年全球證券借貸收入 88 億美元、年增 33%；跨國債券 ETF 規模 2.8 兆（7 月底）",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "legispedia-16pct",
+  "title": "法律百科：民間借貸利率上限與計算",
+  "url": "https://www.legis-pedia.com/article/98/pdf",
+  "grade": "B",
+  "note": "民法第 205 條：約定利率超過週年 16% 部分無效（2021/7/20 起）；以借款實得金額計算利率，預扣利息不算本金；合法當舖上限 30%",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "judgment-16pct",
+  "title": "臺中地院 113 年度訴字判決（抵押借款、利息以 16% 計）",
+  "url": "https://judgment.judicial.gov.tw/FILES/CHDV/113%2c%e8%a8%b4%2c1044%2c20241122%2c1.pdf",
+  "grade": "A",
+  "note": "約定 18% 時超過 16% 部分無效；以抵押權設定契約、本票、借據等證明借款",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "udn-pc-gating-2026",
+  "title": "聯合新聞網：全球私募信貸爆雷潮，台灣曝險（2026/04）",
+  "url": "https://udn.com/news/story/7239/9419756",
+  "grade": "B",
+  "note": "Blue Owl、Blackstone BCRED、BlackRock 等限制或遞延贖回；國銀不得投資私募基金；台灣僅一檔 OBU 產品踩雷約 2.5 億元",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "udn-pc-redemption",
+  "title": "經濟日報（彭博）：私募信貸贖回限制困住逾 46 億美元",
+  "url": "https://money.udn.com/money/story/5599/9406002",
+  "grade": "B",
+  "note": "半流動性產品多把每季贖回限制在淨資產 5% 或 7%；本季申請撤出約 130 億美元、僅能贖回約三分之二",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "ctee-private-99",
+  "title": "工商時報：私募基金 99 人上限可望鬆綁（2026/04/14）",
+  "url": "https://ctee.com.tw/news/20260414700072-430301",
+  "grade": "B",
+  "note": "境內私募基金與未具證券投資信託基金性質境外基金一檔最多 99 位投資人；金管會評估鬆綁",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "bnext-bznk-2025",
+  "title": "數位時代：Bznk 以金融科技協助中小企業現金流（2025/05）",
+  "url": "https://www.bnext.com.tw/article/83226/bznk202505",
+  "grade": "B",
+  "note": "支票貼現、應收帳款融資、專案融資；年化利率 5~12%；已媒合逾 30 億元、近 4,000 件，違約率 0.5% 以下（業者自述）",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "bnext-bznk-bank",
+  "title": "數位時代：遠銀聯手 Bznk 企業募資平台",
+  "url": "https://www.bnext.com.tw/article/57041/bankee-team-up-with-bznk",
+  "grade": "B",
+  "note": "投資人資金暫存遠銀、由銀行控管金流；中小企業交貨後常需 3~9 個月才收到貨款",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "cmoney-2nd-lien",
+  "title": "CMoney：二胎房貸為什麼利率高（受償順序與法拍風險）",
+  "url": "https://www.cmoney.tw/notes/note-detail.aspx?nid=353269",
+  "grade": "C",
+  "note": "拍賣價款先扣稅費、優先清償第一順位，剩餘才輪第二順位；法拍每次流標底價打八折，第二拍後二順位幾乎拿不到錢",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "roo-2nd-lien-rates",
+  "title": "袋鼠金融：各銀行二胎房貸利率比較",
+  "url": "https://roo.cash/blog/?p=13664",
+  "grade": "C",
+  "note": "銀行二胎利率：玉山約 3.27%~9.88%、國泰世華約 3.45% 起、台新約 3.92%~14%",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "storm-lip-2026",
+  "title": "風傳媒：勞保月領還是一次領划算（2026/07/24）",
+  "url": "https://www.storm.mg/article/11151229",
+  "grade": "B",
+  "note": "投保薪資 45,800 元可月領 21,297 元；年資滿 15 年且達法定請領年齡並退保可請領老年年金",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "wantrich-lip-65",
+  "title": "旺得富：勞保老年年金請領年齡 2026 年起為 65 歲（2025/11/16）",
+  "url": "https://wantrich.chinatimes.com/news/20251116900094-420501",
+  "grade": "B",
+  "note": "1962 年以後出生者 65 歲請領全額；每提前 1 年減 4%、最多 5 年；每延後 1 年加 4%、最多 20%",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "bt-lip-formula",
+  "title": "今周刊：勞保老年年金與勞退整理（2026/08/16）",
+  "url": "https://www.businesstoday.com.tw/article/category/183012/post/202608160013/",
+  "grade": "B",
+  "note": "A 式：平均月投保薪資×年資×0.775%+3,000；B 式：×1.55%，擇優；平均月投保薪資取最高 60 個月；例：4 萬、30 年月領 18,600 元",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "nownews-lp-monthly",
+  "title": "NOWnews：勞退新制月退休金計算與請領（2026）",
+  "url": "https://www.nownews.com/news/6892488",
+  "grade": "B",
+  "note": "依年金生命表、平均餘命、利率計算，按季發給至平均餘命屆滿；領取期間專戶持續參與收益分配並享 2 年定存利率保證；60 歲請領約可領 24 年",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "mol-lp-calc",
+  "title": "勞動部：勞退新制試算範例",
+  "url": "https://www.mol.gov.tw/1607/1632/1633/85739/",
+  "grade": "A",
+  "note": "25 歲至 65 歲、提繳工資 3 萬、基金報酬 6.09%、薪資成長 1.44%：專戶約 433 萬元；加自提 6% 約 866 萬元",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "tvbs-lp-2026",
+  "title": "TVBS：2026 勞退分紅入帳（114 年度收益 15.6%）",
+  "url": "https://news.tvbs.com.tw/money/3140067",
+  "grade": "B",
+  "note": "114 年度勞退新制基金收益率 15.6%、平均每人分紅近 6 萬元；雇主至少提繳 6%，勞工可自提至 6% 並全額扣除所得",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "ettoday-np-2026",
+  "title": "ETtoday：國民年金老年給付 2026 年調升（2026/02）",
+  "url": "https://finance.ettoday.net/news/3111721",
+  "grade": "B",
+  "note": "115/1/1 起月投保金額 21,103 元；年資 15 年 A 式月領 6,107 元、B 式 4,115 元，擇優發給",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "cw-np-2026",
+  "title": "天下雜誌：國民年金 2026 保費與請領資格",
+  "url": "https://www.cw.com.tw/article/5140466",
+  "grade": "B",
+  "note": "保費＝21,103×10.5%，一般被保險人自付 60% 即每月 1,329 元；65 歲起可領老年年金",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "bnext-np-2026",
+  "title": "數位時代：國保老年年金新制上路（2026/08）",
+  "url": "https://www.bnext.com.tw/article/92112/national-pension-old-age-2026",
+  "grade": "B",
+  "note": "年資 17 年約可領 6,381 元；已領勞保老年年金者國保只能按 B 式；請求權 5 年",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "udn-annuity-not-deposit",
+  "title": "聯合新聞網：保險小百科—利變型年金險非定存替代品",
+  "url": "https://udn.com/news/story/7239/9508521",
+  "grade": "B",
+  "note": "利變年金於給付開始日前按宣告利率累積保單價值準備金，不是總保費×宣告利率；金管會提醒不宜視為定存替代",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "wantrich-annuity-fsc",
+  "title": "旺得富：金管會五大示警利變型保險（2026/03/26）",
+  "url": "https://wantrich.chinatimes.com/news/20260326900697-420501",
+  "grade": "B",
+  "note": "2025 年利變型新契約保費 3,231 億元；宣告利率非保證利率、不等於投資報酬率；計算基礎為扣除附加費用後的純保費",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "fubon-annuity-rates",
+  "title": "富邦人壽：利率變動型年金保險宣告利率（115/6）",
+  "url": "https://www.fubon.com/life/product/interest-rate/annuity-rate-change/rate-change/?page=2&",
+  "grade": "A",
+  "note": "115/6 外幣利率變動型即期年金（乙型）宣告利率 4.00%；115/5 新台幣利變年金（甲型）2.00%",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "blocktempo-eth-staking",
+  "title": "動區動趨：以太坊質押量創 4,380 萬枚（Bitwise Q4 2026 報告）",
+  "url": "https://www.blocktempo.com/ethereum-staking-record-43-8m-eth-q3-2026/",
+  "grade": "B",
+  "note": "2026 Q3 末質押約 4,380 萬 ETH、占供應量 35.9%；毛質押收益率由 2.81% 降至 2.63%",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "datawallet-eth-platforms",
+  "title": "Datawallet：2026 以太坊質押平台比較",
+  "url": "https://www.datawallet.com/zh/crypto/best-ethereum-staking-platforms",
+  "grade": "C",
+  "note": "Lido 約 2.2% APR、收 10% 獎勵費；交易所質押約 1.71%~2.33%，佣金 10%~35%；2026/9/30 運營方安全事件致部分獎勵放棄",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "kucoin-eth-2026",
+  "title": "KuCoin Blog：Ethereum Staking in 2026",
+  "url": "https://www.kucoin.com/blog/ethereum-staking-in-2026-yield-trends-validator-queue-dynamics-and-mev-impact-exlained",
+  "grade": "C",
+  "note": "2026/5 基礎 APR 約 2.78%，加 MEV 約 3.3%~3.8%；自行運行驗證者需 32 ETH；收益隨質押量增加而下降",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "udn-vasp-law",
+  "title": "聯合新聞網：虛擬資產服務法三讀（2026/06/30）",
+  "url": "https://udn.com/news/story/7239/9598149",
+  "grade": "B",
+  "note": "VASP 分交換、交易平台、移轉、保管、承銷、借貸及其他 7 類；許可制；既存業者施行後 12 個月內申請、21 個月內取照",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "udn-vasp-timeline",
+  "title": "聯合新聞網：金管會虛擬資產監理時程",
+  "url": "https://udn.com/news/story/7243/9598750",
+  "grade": "B",
+  "note": "最快 2027 年第 1 季底前完成子法並施行；2028 年第 1 季底前完成虛擬資產衍生性商品規劃",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "ctee-vasp-fcpa",
+  "title": "工商時報：VASP 納入金融消費者保護法（2026/12/04）",
+  "url": "https://ctee.com.tw/news/20261204700088-430301",
+  "grade": "B",
+  "note": "目前 11 家業者完成登記；虛擬資產借貸業務屬投資型商品，業者須做 KYC 與適合度評估並揭露風險；施行日配合專法",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "twse-covered-call",
+  "title": "臺灣證券交易所專欄：ETF 運用賣出選擇權策略介紹",
+  "url": "https://www.twse.com.tw/market_insights/zh/detail/8a8216d69f96ff79019fb6884ed20099",
+  "grade": "A",
+  "note": "2026 年 4 月起 3 檔上市主動式 ETF 採掩護性買權；上漲時漲幅被履約價限制，盤整時保留權利金，下跌時權利金只能部分抵銷",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "udn-00406a",
+  "title": "聯合新聞網：00406A 首次配息年化 15.73%（2026/07/15）",
+  "url": "https://udn.com/news/story/7239/9629643",
+  "grade": "B",
+  "note": "每單位配 0.128 元，以 9.76 元計年化配息率 15.73%",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "uanalyze-00406a-11",
+  "title": "優分析：00406A 最新配息 0.138 元、破發考驗（2026/11/17）",
+  "url": "https://uanalyze.com.tw/articles/3253659829",
+  "grade": "B",
+  "note": "00406A 2026/9~11 每月 0.138 元；00401A 2026/8~11 配 0.121~0.138 元；權利金只能提供有限緩衝",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "udn-premium-disclosure",
+  "title": "經濟日報：主動式 ETF 須揭露賣出選擇權權利金占比",
+  "url": "https://money.udn.com/money/story/5607/9683227",
+  "grade": "B",
+  "note": "2026/7/1 起主動式 ETF 收益分配公告須揭露賣出選擇權權利金占比",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "udn-tpe-rent-2026h1",
+  "title": "經濟日報：台北市 12 區套房、雅房租金（內政部租補資料 2026 上半年）",
+  "url": "https://money.udn.com/money/story/5621/9700782",
+  "grade": "B",
+  "note": "台北市獨立套房租金中位數 1.5 萬元；分租套雅房 9,800 元（去年 9,300 元）；分租套雅房最高松山區 1.2 萬；士林、北投、中正、文山、萬華在萬元以下；樣本為租補申請者，行情偏低",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "pts-moi-rent-2026h1",
+  "title": "公視新聞：內政部 2026 上半年租金統計",
+  "url": "https://news.pts.org.tw/article/822407",
+  "grade": "A",
+  "note": "全國租金總價中位數約 8,600 元、較上期增 1.2%；逾 8 成行政區未上漲；新成屋租金約比中古屋高 2 成；樣本 83.3 萬件租補租約",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "udn-univ-rent-2026",
+  "title": "經濟日報：雙北 10 大學周邊套房租金（永慶，實價登錄）",
+  "url": "https://money.udn.com/money/amp/story/5621/9595887",
+  "grade": "B",
+  "note": "台大、師大、北科大周邊 1 公里套房平均月租破 2 萬；輔大 7,520 元最低；淡江約 10,267 元、單坪 778 元",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "ltn-h1-6rooms",
+  "title": "自由時報：住宅單層隔 6 間或逾 10 床位視為公眾建物（2018/06/10）",
+  "url": "https://ec.ltn.com.tw/article/breakingnews/2453395",
+  "grade": "B",
+  "note": "單層隔間 6 間以上或 10 床以上改列 H-1（宿舍）；隔間須不燃材料；300㎡以上每 2 年、未達每 4 年申報公安；違者依建築法罰 6~30 萬，嚴重可拆除",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "tpe-h1-class",
+  "title": "臺北市法規：建築物使用類組 H-1（宿舍等）",
+  "url": "https://www.laws.taipei.gov.tw/law/File/0000396169",
+  "grade": "A",
+  "note": "H-1 包含客房 6 間以上民宿、宿舍、未達 500㎡招待所等",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "pts-migrant-dorm",
+  "title": "公視新聞：勞動部擬修移工宿舍標準（每人 3.2→4.6㎡）",
+  "url": "https://news.pts.org.tw/article/400709",
+  "grade": "B",
+  "note": "勞動部曾擬將外國人生活照顧計畫書每人居住面積由 3.2㎡提高至 4.6㎡、衛浴由 15 人一間改為 6 人一間；仲介稱雇主成本增三到四成",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "cy-migrant-dorm",
+  "title": "監察院調查報告：外籍勞工住宿安全",
+  "url": "https://cybsbox.cy.gov.tw/CYBSBoxSSL/edoc/download/70506",
+  "grade": "A",
+  "note": "勞動部專案檢查 70 家：34 家未納入或不符公共安全檢查申報（48.6%）、17 家不符生活照顧服務計畫書、11 家消防有疑慮",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "cw-coliving-2021",
+  "title": "天下雜誌：建商為何做不賺錢的租屋生意（璞園、忠泰共居）",
+  "url": "https://www.cw.com.tw/article/5119155",
+  "grade": "B",
+  "note": "璞園董事長：知道這賺不到錢，是在想 20 年後的事；玖樓等以老公寓改造共居",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "tnl-9floor",
+  "title": "關鍵評論網：玖樓整棟式共生公寓",
+  "url": "https://www.thenewslens.com/article/126449",
+  "grade": "B",
+  "note": "玖樓 2015 年由台大畢業生創立，以二房東模式改造老屋；萬華整棟式共生公寓",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "housefeel-coliving-2026",
+  "title": "好房網：共生宅是什麼、台灣有哪些（2026/11）",
+  "url": "https://www.housefeel.com.tw/article/共生宅-青銀共居-長照-全齡宅-共生公寓/",
+  "grade": "B",
+  "note": "共生宅強調共享空間與社群；類型含青年共生公寓、健康共生宅、青銀共居；衛福部規劃長照型共生宅試辦",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "udn-cathay-office-3q26",
+  "title": "經濟日報：國泰辦公室租金指數 2026 Q3",
+  "url": "https://money.udn.com/money/story/5621/9837680",
+  "grade": "B",
+  "note": "台北 A 辦租金開價每坪 3,564 元、議價率 10.53%、空置率 7.73%；B 辦每坪 2,128 元、空置率 4.76%",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "jll-taipei-3q26",
+  "title": "仲量聯行：2026 Q3 台北市 A 級辦公市場",
+  "url": "https://www.jll.com/zh-tw/newsroom/3q26-taipei-commercial-real-estate-market-report-leasing",
+  "grade": "B",
+  "note": "核心商業區平均租金每坪每月 3,293 元（年增 2.3%）、空置率 5.8%；南港空置率 17.1%；成交逾七成在新大樓",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "udn-replus-2026",
+  "title": "聯合新聞網：瑞普萊坊 2026 商用不動產年中報告",
+  "url": "https://udn.com/news/story/7241/9651489",
+  "grade": "B",
+  "note": "2010~2026 物流不動產開發投資 1,074 億元、桃園占 73%；壽險與 REITs 投資約 615 億元（57%）；台北商辦空置率預期升破 10%，老舊大樓面臨降租",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "udn-cushman-neihu-3q26",
+  "title": "經濟日報：戴德梁行 2026 Q3 北市 A 辦與內科廠辦",
+  "url": "https://money.udn.com/money/story/5621/9800118",
+  "grade": "B",
+  "note": "內科廠辦空置率 10.3%；西湖段、文德段、舊宗段平均租金每坪每月 1,540、1,090、1,030 元；2028 年台北辦公新供給高峰",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "udn-industrial-2026",
+  "title": "經濟日報：科技業搶地擴廠，1 月工業地產逾 70 億（2026）",
+  "url": "https://money.udn.com/money/story/5621/9322329",
+  "grade": "B",
+  "note": "工業地產買方最大需求為倉儲物流業（約兩成）；倉儲物流需地 5 千~1 萬坪，科技業 2 千坪起、廠房 1,200 坪以上",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "mw-cbre-factory-2026",
+  "title": "理財周刊：世邦魏理仕—2026 前三季廠房交易 1,491 億元",
+  "url": "https://www.moneyweekly.com.tw/_Article?AID=261465",
+  "grade": "B",
+  "note": "2026 前三季全台廠房交易 1,491 億元，年增 218%，創歷年新高",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "wantrich-colliers-warehouse",
+  "title": "旺得富：高力國際—桃園倉儲物流租金（2023）",
+  "url": "https://wantrich.chinatimes.com/news/20230711900394-420101",
+  "grade": "B",
+  "note": "桃園機場周邊新建倉庫成交租金每坪每月最高破 900 元；國道 1 號沿線 700~800 元；桃園倉儲需求缺口逾 10 萬坪",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "mhl-coldstorage-2026",
+  "title": "MH&L：Newmark 美國冷鏈倉儲 2026 上半年",
+  "url": "https://www.mhlnews.com/warehousing/news/55401866/cold-storage-logs-first-negative-net-absorption-since-2007",
+  "grade": "B",
+  "note": "2026 上半年美國冷鏈倉儲淨吸納 -5,600 萬立方呎（2007 年以來首次為負），空置率 7.7%；老舊設施占空置 68%",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "regus-coworking-tpe",
+  "title": "Regus：台北共享辦公空間價格",
+  "url": "https://www.regus.com/zh-hk/taiwan/taipei-city/coworking",
+  "grade": "B",
+  "note": "專屬辦公桌每月每人 5,350 元起；日租共享 980 元起；會籍每月 2,580 元起",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "regus-meeting-tpe",
+  "title": "Regus：台北會議室價格",
+  "url": "https://www.regus.com/zh-tw/taiwan/taipei-city/meeting-rooms",
+  "grade": "B",
+  "note": "會議室、面試間、訓練室每小時 780 元起",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "regus-office-tpe",
+  "title": "Regus：台北私人辦公室（台北 101 等中心）",
+  "url": "https://www.regus.com/zh-hk/taiwan/taipei-city/meeting-rooms",
+  "grade": "B",
+  "note": "私人辦公室低至每月 21,250 元；日租辦公室 6,980 元起",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "wezoo-tw-2026",
+  "title": "Wezoo：台灣共享辦公室 20 個據點費用（2026/10）",
+  "url": "https://wezoo.com/insights/shared-office-taiwan",
+  "grade": "B",
+  "note": "台北、台中、新竹 20 個據點；房型 1~54 人；每月起價 1,550~756,770 元",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "pro360-studio",
+  "title": "PRO360：攝影棚出租報價（台北）",
+  "url": "https://www.pro360.com.tw/nearme/photostudio_rental",
+  "grade": "C",
+  "note": "台北攝影棚報價例：每小時 1,000 元、1,800 元；全台約 81 家攝影棚出租業者",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "nchc-venue-fee",
+  "title": "國網中心：場地租借收費標準（2025/03）",
+  "url": "https://www.nchc.org.tw/UploadImage/PageEdit/639180708583569427.pdf",
+  "grade": "A",
+  "note": "以 3 小時為一時段計費；新竹 120 人階梯教室每時段 3,000 元",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "myspace-platform",
+  "title": "mySpace 我的空間：場地租借平台",
+  "url": "https://vocus.cc/user/67f264b6fd8978000184cb76",
+  "grade": "C",
+  "note": "全台 250 個以上合作場地；推出講師「確定開課再付場租」合作模式；新夥伴前 10 筆免抽佣",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "bnext-3square",
+  "title": "數位時代：雲端廚房 3 SQUARE 開幕半年收攤",
+  "url": "https://www.bnext.com.tw/article/68250/3-square--close-rea",
+  "grade": "B",
+  "note": "千元餐點扣平台抽成實拿 650 元，扣租金食材人力後不到 50 元；外送抽成 30~35%、食材 30~35%、人事 25~28%、租金 7~9%、包材 3~5%，淨利 3~5% 已很勉強",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "uptogo-delivery-fee",
+  "title": "uptogo：Uber Eats、foodpanda 抽成比較",
+  "url": "https://uptogo.com.tw/?p=1715412",
+  "grade": "C",
+  "note": "Uber Eats 抽成約 30%~35%、foodpanda 約 32%~38%、foodomo 約 25%~35%；Uber Eats 月費 500 元",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "moa-small-landlord",
+  "title": "農業部：推動小地主大佃農（老農出租獎勵）",
+  "url": "https://www.moa.gov.tw/ws.php?id=2502563",
+  "grade": "A",
+  "note": "農保年資滿 5 年且 65 歲以上農民出租農地給大佃農，每公頃每月 2,000 元、上限 3 公頃（每年最多 7.2 萬元）",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "tpe-farm-lease-template",
+  "title": "小地主大專業農農業用地租賃契約書範本",
+  "url": "https://www.laws.taipei.gov.tw/lawatt/Law/A040270041037800-20231115-5000-002.pdf",
+  "grade": "A",
+  "note": "依農業發展條例第 20 條訂約，不適用耕地三七五減租條例；租金以每年每公頃計",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "vocus-farm-2029",
+  "title": "農視窗：小地主大專業農預算編到 2029 年（2026/11）",
+  "url": "https://vocus.cc/user/@agri_window",
+  "grade": "C",
+  "note": "引述上下游新聞：預算編列到 2029 年，2030 年後是否續發農糧署回應「滾動檢討」",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "mof-lease-bid",
+  "title": "財政部：國有非公用土地標租作業規定",
+  "url": "https://law-out.mof.gov.tw/LawContent.aspx?id=GL009767",
+  "grade": "A",
+  "note": "標租收訂約權利金與年租金；基地權利金底價＝當期申報地價總額 5%×出租年期",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "ltn-surface-rights-2026",
+  "title": "自由時報：國產署公告 14 宗地上權招標（2026/07/06）",
+  "url": "https://ec.ltn.com.tw/article/breakingnews/5495712",
+  "grade": "B",
+  "note": "14 宗約 4.53 公頃，權利金底價 34.7 億元，存續 70 年，地租年息率 3.5%",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "wantrich-surface-101",
+  "title": "旺得富：台北 101 旁陸保廠 C 基地地上權 101 億元得標（2026/01/19）",
+  "url": "https://wantrich.chinatimes.com/news/20260119900669-420501",
+  "grade": "B",
+  "note": "底價 66.81 億元、溢價 51.17% 由凱基人壽得標；存續 70 年；地租年息率 3.5%（1% 隨申報地價調整）；前十大地上權案前九案為金融壽險業",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "udn-roof-tax-2026",
+  "title": "經濟日報：屋頂出租裝太陽能板仍可適用自用住宅地價稅（2026）",
+  "url": "https://money.udn.com/money/amp/story/5621/9833592",
+  "grade": "B",
+  "note": "外牆廣告、屋頂廣告鐵架、基地台或太陽能板出租，不涉及變更房屋內部使用者仍可適用自用住宅千分之 2 地價稅率（一般 千分之 10）",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "pts-rooftop-pv-2026",
+  "title": "公視：屋頂光電新制 2026/8/1 上路",
+  "url": "https://news.pts.org.tw/article/820968",
+  "grade": "B",
+  "note": "太陽光電累計裝置 2026 年 15.68 GW；新增建面積 1,000㎡以上須設光電；建置成本每瓩約 6~8 萬元；中南部多要求 100% 區權人同意",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "pts-school-roof-pv",
+  "title": "公視：公有屋頂出租光電（僑平國小一年租金回饋約十萬元內）",
+  "url": "https://news.pts.org.tw/article/796877",
+  "grade": "B",
+  "note": "2025 年底屋頂光電 9.9 GW；嘉義僑平國小出租屋頂一年回饋約十萬元以內；小案場每 kW 建置成本 5~6 萬元",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "udn-lease-mgmt-2025",
+  "title": "經濟日報：包租代管戶數破 10 萬戶（租服全聯會 2025 調查）",
+  "url": "https://money.udn.com/money/story/5621/9234223",
+  "grade": "B",
+  "note": "租屋人口逾 300 萬；租服業會員申請 2,829 家、年增 29%；包租代管戶數破 10 萬",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "nownews-lease-mgmt",
+  "title": "NOWnews：代管業與包租業差異",
+  "url": "https://www.nownews.com/news/6889965",
+  "grade": "B",
+  "note": "代管業受房東委託管理、租約由房東與租客簽；包租業承租再轉租、自負空置風險；社宅包租代管須同租金轉租，收入來自媒合與管理服務費",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "uptogo-locker-nangang",
+  "title": "uptogo：南港車站置物櫃價格（收多易快存櫃）",
+  "url": "https://uptogo.com.tw/居家/南港置物櫃多少錢？/",
+  "grade": "C",
+  "note": "XS 日租 90~100 元、S3 日租 150~190 元、L 型日租 490~560 元；時租 10~150 元",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "forest-locker-contract",
+  "title": "林業保育署：車站自動儲物櫃場地租賃契約範本",
+  "url": "https://afrch.forest.gov.tw/File.aspx?fno=201734",
+  "grade": "A",
+  "note": "業者承租車站場地經營自動儲物櫃，不得轉租；契約消滅後 10 日內拆除；以履約保證金擔保",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "udn-family-locker",
+  "title": "聯合新聞網：全家超商寄物服務收費",
+  "url": "https://udn.com/news/story/120915/8698064",
+  "grade": "B",
+  "note": "常溫 1 天 20 元、3 天 30 元；冷藏冷凍 1 天 30 元、3 天 40 元——超商寄物為低價競爭者",
+  "accessed": "2026-12-11"
+ },
+ {
+  "id": "591-beauty-share",
+  "title": "591 租屋：台北松山美業共享空間（獨立工作室）",
+  "url": "https://rent.591.com.tw/rent-detail-21578512.html",
+  "grade": "C",
+  "note": "8 間房型、月租 12,500~18,000 元，含水電與公共空間管理",
+  "accessed": "2026-12-11"
  }
 ]

@@ -87,7 +87,11 @@ export function img(key: string, fallbackCat?: string) {
   const c = fallbackCat ?? 'equities';
   return { photo: false, src: ART(c), small: ART(c), srcset: undefined, w: 720, h: 380, alt: `${catById[c]?.name ?? ''}示意插圖`, color: '#E8EEF2', pos: '50% 50%', credit: '自製示意插圖', page: undefined, license_url: undefined };
 }
-export const entryImg = (e: any) => img('r-' + e.id, e.cat20);
+export const entryImg = (e: any): any => {
+  if (manifest['r-' + e.id]) return img('r-' + e.id, e.cat20);
+  const c = (candidates as any[]).find((x) => x.entry === e.id);
+  return c ? candImg(c) : img('r-' + e.id, e.cat20);
+};
 export const catImg = (c: string) => img('c-' + c, c);
 export const domainImg = (d: string) => { const x = domains.find((y) => y.id === d); return img(x?.img ?? 'd-' + d, x?.cats[0] ?? 'special'); };
 
