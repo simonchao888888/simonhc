@@ -339,6 +339,276 @@
    "i": 3,
    "alt": "空無一人的會議室（情境示意）",
    "pos": "50% 50%"
+  },
+  "k-room-rental": {
+   "i": 0,
+   "alt": "出租雅房的臥室（情境示意）",
+   "pos": "50% 50%",
+   "from": "p8:room-rental"
+  },
+  "k-student-housing": {
+   "i": 0,
+   "alt": "學生宿舍大樓（情境示意）",
+   "pos": "50% 50%",
+   "from": "p8:student-housing"
+  },
+  "k-corporate-dormitory": {
+   "i": 6,
+   "alt": "簡易員工宿舍建築（歷史照片）（情境示意）",
+   "pos": "50% 50%",
+   "from": "p8:corporate-dormitory"
+  },
+  "k-co-living": {
+   "i": 6,
+   "alt": "共居住宅的共用客廳與餐桌（情境示意）",
+   "pos": "50% 50%",
+   "from": "p8:coworking-space"
+  },
+  "k-townhouse-split-rental": {
+   "i": 1,
+   "alt": "台灣街屋透天厝（情境示意）",
+   "pos": "50% 50%",
+   "from": "p8:townhouse-split-rental"
+  },
+  "k-office-rental": {
+   "i": 6,
+   "alt": "辦公大樓大廳（情境示意）",
+   "pos": "50% 50%",
+   "from": "p8:office-rental"
+  },
+  "k-factory-rental": {
+   "i": 4,
+   "alt": "現代廠房建築（情境示意）",
+   "pos": "50% 50%",
+   "from": "p8:factory-rental"
+  },
+  "k-logistics-warehouse": {
+   "i": 2,
+   "alt": "堆滿貨物的物流倉庫（情境示意）",
+   "pos": "50% 50%",
+   "from": "p8:logistics-warehouse"
+  },
+  "k-cold-chain-storage": {
+   "i": 2,
+   "alt": "冷藏庫內部（情境示意）",
+   "pos": "50% 50%",
+   "from": "p8:cold-chain-storage"
+  },
+  "k-coworking-space": {
+   "i": 5,
+   "alt": "共享辦公空間（情境示意）",
+   "pos": "50% 50%",
+   "from": "p8:coworking-space"
+  },
+  "k-business-center": {
+   "i": 5,
+   "alt": "商務中心接待櫃台（情境示意）",
+   "pos": "50% 50%",
+   "from": "p8:office-rental"
+  },
+  "k-photo-studio-rental": {
+   "i": 4,
+   "alt": "攝影棚的燈具與背景（情境示意）",
+   "pos": "50% 50%",
+   "from": "p8:photo-studio-rental"
+  },
+  "k-meeting-room-by-the-hour": {
+   "i": 5,
+   "alt": "小型會議室（情境示意）",
+   "pos": "50% 50%",
+   "from": "p8:meeting-room-by-the-hour"
+  },
+  "k-classroom-rental": {
+   "i": 7,
+   "alt": "附投影幕的教室（情境示意）",
+   "pos": "50% 50%",
+   "from": "p8:classroom-rental"
+  },
+  "k-cloud-kitchen": {
+   "i": 5,
+   "alt": "廚房設備（情境示意）",
+   "pos": "50% 50%",
+   "from": "p8:cloud-kitchen"
+  },
+  "k-office-factory-rental": {
+   "i": 5,
+   "alt": "工業區辦公建築（情境示意）",
+   "pos": "50% 50%",
+   "from": "p8:office-factory-rental"
+  },
+  "k-farmland-lease": {
+   "i": 0,
+   "alt": "種滿作物的農地（情境示意）",
+   "pos": "50% 50%",
+   "from": "p8:farmland-lease"
+  },
+  "k-building-land-lease": {
+   "i": 5,
+   "alt": "待開發的建地（情境示意）",
+   "pos": "50% 50%",
+   "from": "p8:building-land-lease"
+  },
+  "k-industrial-land-lease": {
+   "i": 2,
+   "alt": "工業區空拍（情境示意）",
+   "pos": "50% 50%",
+   "from": "p8:industrial-land-lease"
+  },
+  "k-billboard-wall": {
+   "i": 7,
+   "alt": "城市街頭的廣告看板（情境示意）",
+   "pos": "50% 50%",
+   "from": "p8:billboard-wall"
+  },
+  "k-self-service-lockers": {
+   "i": 4,
+   "alt": "自助取件櫃（情境示意）",
+   "pos": "50% 50%",
+   "from": "p8:self-service-lockers"
+  },
+  "k-shared-studio": {
+   "i": 3,
+   "alt": "排練室（情境示意）",
+   "pos": "50% 50%",
+   "from": "p8:shared-studio"
+  },
+  "k-car-rental": {
+   "i": 4,
+   "alt": "租車公司停車場的出租車（情境示意）",
+   "pos": "50% 50%",
+   "from": "p8:car-rental"
+  },
+  "k-luxury-car-rental": {
+   "i": 1,
+   "alt": "紅色豪華跑車（情境示意）",
+   "pos": "50% 50%",
+   "from": "p8:luxury-car-rental"
+  },
+  "k-scooter-rental": {
+   "i": 1,
+   "alt": "共享機車（情境示意）",
+   "pos": "50% 50%",
+   "from": "p8:scooter-rental"
+  },
+  "k-campervan-rental": {
+   "i": 2,
+   "alt": "露營車（情境示意）",
+   "pos": "50% 50%",
+   "from": "p8:campervan-rental"
+  },
+  "k-e-bike-rental": {
+   "i": 0,
+   "alt": "共享電動自行車（情境示意）",
+   "pos": "50% 50%",
+   "from": "p8:e-bike-rental"
+  },
+  "k-truck-rental": {
+   "i": 1,
+   "alt": "小型廂型貨車（情境示意）",
+   "pos": "50% 50%",
+   "from": "p8:truck-rental"
+  },
+  "k-vessel-leasing": {
+   "i": 6,
+   "alt": "海上的貨櫃船（情境示意）",
+   "pos": "50% 50%",
+   "from": "p8:vessel-leasing"
+  },
+  "k-container-leasing": {
+   "i": 6,
+   "alt": "堆疊的海運貨櫃（情境示意）",
+   "pos": "50% 50%",
+   "from": "p8:container-leasing"
+  },
+  "k-aircraft-leasing": {
+   "i": 7,
+   "alt": "停機坪上的客機（情境示意）",
+   "pos": "50% 50%",
+   "from": "p8:aircraft-leasing"
+  },
+  "k-forklift-rental": {
+   "i": 1,
+   "alt": "堆高機（情境示意）",
+   "pos": "50% 50%",
+   "from": "p8:forklift-rental"
+  },
+  "k-crane-rental": {
+   "i": 0,
+   "alt": "卡車吊車（情境示意）",
+   "pos": "50% 50%",
+   "from": "p8:crane-rental"
+  },
+  "k-aerial-work-platform": {
+   "i": 0,
+   "alt": "剪刀式高空作業車（情境示意）",
+   "pos": "50% 50%",
+   "from": "p8:aerial-work-platform"
+  },
+  "k-generator-rental": {
+   "i": 2,
+   "alt": "移動式發電機（情境示意）",
+   "pos": "50% 50%",
+   "from": "p8:generator-rental"
+  },
+  "k-air-compressor-rental": {
+   "i": 1,
+   "alt": "空氣壓縮機（情境示意）",
+   "pos": "50% 50%",
+   "from": "p8:air-compressor-rental"
+  },
+  "k-cnc-machine-leasing": {
+   "i": 5,
+   "alt": "CNC 銑床加工（情境示意）",
+   "pos": "50% 50%",
+   "from": "p8:cnc-machine-leasing"
+  },
+  "k-semiconductor-tool-leasing": {
+   "i": 0,
+   "alt": "無塵室中的半導體設備（情境示意）",
+   "pos": "50% 50%",
+   "from": "p8:semiconductor-tool-leasing"
+  },
+  "k-survey-instrument-rental": {
+   "i": 6,
+   "alt": "全站儀測量儀器（情境示意）",
+   "pos": "50% 50%",
+   "from": "p8:survey-instrument-rental"
+  },
+  "k-scaffolding-rental": {
+   "i": 4,
+   "alt": "建築外牆鷹架（情境示意）",
+   "pos": "50% 50%",
+   "from": "p8:scaffolding-rental"
+  },
+  "k-lens-rental": {
+   "i": 1,
+   "alt": "攝影鏡頭（情境示意）",
+   "pos": "50% 50%",
+   "from": "p8:lens-rental"
+  },
+  "k-drone-rental": {
+   "i": 7,
+   "alt": "空拍機（情境示意）",
+   "pos": "50% 50%",
+   "from": "p8:drone-rental"
+  },
+  "k-pa-system-rental": {
+   "i": 2,
+   "alt": "舞台音響設備（情境示意）",
+   "pos": "50% 50%",
+   "from": "p8:pa-system-rental"
+  },
+  "k-lighting-rental": {
+   "i": 6,
+   "alt": "舞台燈光（情境示意）",
+   "pos": "50% 50%",
+   "from": "p8:lighting-rental"
+  },
+  "k-computer-rental": {
+   "i": 4,
+   "alt": "桌上的筆記型電腦（情境示意）",
+   "pos": "50% 50%",
+   "from": "p8:computer-rental"
   }
  }
 }

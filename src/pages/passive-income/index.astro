@@ -1,4 +1,6 @@
 ---
+import { globalStats } from '../../lib/pi-global';
+const gst = globalStats();
 import PiLayout from '../../layouts/PiLayout.astro';
 import PiImg from '../../components/PiImg.astro';
 import PiNewsletter from '../../components/PiNewsletter.astro';
@@ -138,6 +140,21 @@ const jsonld = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Si
         {autos.map((x) => <div class="panel"><small>{x.name}</small><b>{Array.isArray(x.value) ? `${x.value[0]}–${x.value[1]}%` : `${x.value}${x.unit === '%' ? '%' : ''}`}</b><span>{x.period}・{x.origin}・自動更新</span></div>)}
         {mItems.map((x) => <div class="panel"><small>{x.item}</small><b style="font-size:19px">{x.value}</b><span>{x.date}・{x.region}・來源等級 {x.grade}</span></div>)}
       </div>
+    </div>
+  </section>
+
+  <section class="sec tight gr-home" aria-labelledby="gr">
+    <div class="wrap">
+      <div class="sh"><div><span class="eyebrow">Global Research</span><h2 id="gr">全球被動收入實證研究</h2><p class="lead">從美國設備出租、日本停車場、澳洲自助洗衣，到全球數位資產，研究真實商業模式與台灣可行性。</p></div><a class="btn ghost" href={BASE + 'global/'}>看國際案例資料庫</a></div>
+      <div class="gr-stats">
+        <a href={BASE + 'global/#coverage'}><b>{gst.countries}</b><span>已搜尋國家與地區</span></a>
+        <a href={BASE + 'global/'}><b>{gst.intlCases}</b><span>國際實證資料</span></a>
+        <a href={BASE + 'global/'}><b>{gst.companyReports}</b><span>企業財報</span></a>
+        <a href={BASE + 'global/'}><b>{gst.surveys}</b><span>產業調查與政府基準</span></a>
+        <a href={BASE + 'global/'}><b>{gst.withReturn}</b><span>國際資料含報酬指標的模式</span></a>
+        <a href={BASE + 'global/'}><b>{gst.transplant}</b><span>已做台灣移植分析的模式</span></a>
+      </div>
+      <p class="caption">數字由資料庫即時計算；海外收入換算新台幣不代表台灣可以做到相同收入。</p>
     </div>
   </section>
 

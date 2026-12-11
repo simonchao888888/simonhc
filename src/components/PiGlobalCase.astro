@@ -1,0 +1,21 @@
+---
+// V8 全球案例卡片：國家、證據類型、期間、本金／營收／淨現金流（有才顯示）、財務指標與類型、台灣適用性、原始來源。
+import { fmtCur, fmtTwd, BASE } from '../lib/pi';
+interface Props { g: any; showEntry?: boolean }
+const { g, showEntry = false } = Astro.props;
+const rows: [string, any, string][] = [['投入本金／資產成本', g.acquisition_cost ?? g.initial_capital, 'acquisition_cost'], ['營業收入', g.gross_revenue ?? g.rental_revenue, 'gross_revenue'], ['營運淨現金流', g.operating_cash_flow, 'operating_cash_flow'], ['淨利', g.net_profit, 'net_profit']];
+const appCls = /成熟/.test(g.taiwan_applicability) ? 'gold' : /重大法規|不具/.test(g.taiwan_applicability) ? 'warn' : 'fin';
+---
+<article class="gcase panel" data-country={g.country} data-evidence={g.evidence_type} data-metrics={g.metrics.map((m: any) => m.metric_type).join(' ')} data-cat={g.entry_id}>
+  <p class="gc-top"><span class="gc-flag" aria-hidden="true">{g.flag}</span><b>{g.country_name}</b><span class="pill">{g.evidence_type}・{g.evidence_label}</span><span class="caption">{g.reporting_period}</span>{g.outcome !== '營運中' && <span class="pill warn">{g.outcome}</span>}</p>
+  <h3>{g.case_name}</h3>
+  {showEntry && <p class="caption">收入模式：{g.research_entry ? <a href={`${BASE}${g.research_entry}/`}>{g.income_name}</a> : g.income_name}</p>}
+  <p class="caption">{g.operator_name}・{g.business_model}{g.asset_count ? `・${g.asset_count}` : ''}</p>
+  <dl class="gc-num">{rows.map(([label, v, k]) => <div><dt>{label}</dt><dd>{fmtCur(v, g.original_currency)}{g.twd?.[k] != null && <span class="gc-twd" data-twd>（約 {fmtTwd(g.twd[k])}）</span>}</dd></div>)}</dl>
+  {g.metrics.length > 0 && <table class="gc-m"><caption class="sr-only">財務指標</caption><thead><tr><th scope="col">指標類型</th><th scope="col">數值</th><th scope="col">分子／分母</th></tr></thead>
+    <tbody>{g.metrics.map((m: any) => <tr><th scope="row">{m.label}<span class="caption" style="display:block">{m.metric_type}</span></th><td class="num">{m.value}%</td><td class="caption">{m.numerator} ÷ {m.denominator}・{m.period}{m.pre_tax ? '・稅前' : '・稅後'}{m.incl_depreciation === false ? '・未扣折舊' : m.incl_depreciation ? '・已扣折舊' : ''}{m.note ? `・${m.note}` : ''}</td></tr>)}</tbody></table>}
+  <p class="gc-lim"><b>限制：</b>{g.case_limitations}</p>
+  <p class="gc-tw"><span class={`pill ${appCls}`}>台灣適用性：{g.taiwan_applicability}</span> {g.taiwan_notes}</p>
+  {g.missing_fields.length > 0 && <p class="caption">未揭露欄位 {g.missing_fields.length} 項（以 null 記錄，不以 0 代替）。</p>}
+  <p class="caption">來源：<a href={g.source_url} target="_blank" rel="noopener">{g.source_title}</a>{g.source2_url && <>；<a href={g.source2_url} target="_blank" rel="noopener">{g.source2_title}</a></>}・{g.accessed_at} 查證・{g.review_status}{g.fx && <>・匯率 1 {g.fx.currency}＝{g.fx.rate} 新台幣（{g.fx.date}，{g.fx.source}；未做通膨調整，換算不代表台灣可取得相同收入）</>}</p>
+</article>

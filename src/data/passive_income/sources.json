@@ -1334,5 +1334,213 @@
   "grade": "B",
   "note": "加權平均票面利率 3.67%（2026-12-07）",
   "accessed": "2026-12-09"
+ },
+ {
+  "id": "uri-ar-2025",
+  "title": "United Rentals 2025 Annual Report（含 10-K）",
+  "url": "https://s21.q4cdn.com/336331232/files/doc_financials/2025/ar/United-Rentals-Inc-2025-Annual-Report.pdf",
+  "grade": "A",
+  "note": "總營收 160.99 億美元、淨利率 15.5%、調整後 EBITDA 利潤率 45.5%、ROIC 11.7%、設備原始成本 224.8 億美元、1,768 個據點",
+  "accessed": "2026-12-09"
+ },
+ {
+  "id": "herc-8k-2025",
+  "title": "Herc Holdings 2025 全年財報新聞稿（SEC 8-K）",
+  "url": "https://www.sec.gov/Archives/edgar/data/0001364479/000136447926000049/herc2025q4-pressrelease.htm",
+  "grade": "A",
+  "note": "設備租賃營收 37.7 億美元、調整後 EBITDA 18.18 億美元（42%）、淨利 100 萬美元",
+  "accessed": "2026-12-09"
+ },
+ {
+  "id": "herc-10k-2025",
+  "title": "Herc Holdings 2025 Form 10-K",
+  "url": "https://www.sec.gov/Archives/edgar/data/0001364479/000136447926000050/hri-20251231.htm",
+  "grade": "A",
+  "note": "租賃設備折舊 8.56 億美元、直接營運成本 16.02 億美元",
+  "accessed": "2026-12-09"
+ },
+ {
+  "id": "turo-passive",
+  "title": "Turo：Earn passive income with Turo（Hands-off hosting）",
+  "url": "https://turo.com/us/en/car-rental/united-states/host-hub/resources/earn-passive-income",
+  "grade": "B",
+  "note": "每車年均收入 10,868 美元（2020/1–2023/6、車價 1–10 萬美元、2018–2024 年式）；不含車貸、清潔、停車、維修、事故與折舊",
+  "accessed": "2026-12-09"
+ },
+ {
+  "id": "outdoorsy-guide",
+  "title": "Outdoorsy：How much can you make renting your RV",
+  "url": "https://ca.outdoorsy.com/blog/how-much-can-you-make-renting-your-rv-a-realistic-income-guide",
+  "grade": "C",
+  "note": "平台抽成約 20%；Class B 露營車每晚 125–175 美元、出租 60 晚約 6,000–8,400 美元（扣抽成、未扣費用）",
+  "accessed": "2026-12-09"
+ },
+ {
+  "id": "airbnb-2025-us",
+  "title": "Airbnb：Hosts and guests boost US economy by a record $93B in 2025",
+  "url": "https://news.airbnb.com/hosts-and-guests-boost-us-economy-by-a-record-93b-in-2025",
+  "grade": "B",
+  "note": "美國典型房東 2025 年約賺 15,600 美元額外收入；未說明是中位數或平均；平台內部資料",
+  "accessed": "2026-12-09"
+ },
+ {
+  "id": "cla-survey-2024",
+  "title": "Coin Laundry Association 2024 Laundry Industry Survey",
+  "url": "https://member.laundryassociation.org/hubfs/IndustrySurvey24.pdf?hsLang=en",
+  "grade": "B",
+  "note": "377 份有效樣本、回覆率 6%；2023 年單店營收中位數 33.5 萬美元、營業淨利率中位數 27%（稅前、未扣債務與業主薪資）",
+  "accessed": "2026-12-09"
+ },
+ {
+  "id": "park24-tanshin-2025",
+  "title": "パーク24 2025年10月期 決算短信（東證）",
+  "url": "https://www2.jpx.co.jp/disc/46660/081220251210517379_tse-acedjpsm-46660-20251215346660-ixbrl.htm",
+  "grade": "A",
+  "note": "連結營收 4,061.68 億日圓、營業利益 375.61 億日圓",
+  "accessed": "2026-12-09"
+ },
+ {
+  "id": "park24-segment",
+  "title": "the-shashi：パーク24 セグメント業績（取自有價證券報告書）",
+  "url": "https://the-shashi.com/tse/4666/financials/segment/",
+  "grade": "C",
+  "note": "2025/10 期國內停車事業營收 1,936 億日圓、區段利益 376 億日圓；海外停車 ▲14 億日圓",
+  "accessed": "2026-12-09"
+ },
+ {
+  "id": "adobe-royalty",
+  "title": "Adobe Stock 投稿者版稅比例（官方說明）",
+  "url": "https://helpx.adobe.com/tw/stock/contributor/payments-earnings/royalties-pricing/royalty-rates-assets.html",
+  "grade": "A",
+  "note": "標準素材 33%、影片 35%；大型訂閱每次下載最低 0.33–0.38 美元；2026-11-13 更新",
+  "accessed": "2026-12-09"
+ },
+ {
+  "id": "nrel-atb-pv-2024",
+  "title": "NREL Annual Technology Baseline 2024：Utility-Scale PV",
+  "url": "https://atb.nlr.gov/electricity/2024/2023/utility-scale_pv",
+  "grade": "A",
+  "note": "2023 年隔夜資本成本約 1,560 美元/kWac、固定維運 22 美元/kWac-年、容量因數 21.4%–34.0%；不可直接套用住宅屋頂",
+  "accessed": "2026-12-09"
+ },
+ {
+  "id": "nrel-atb-bess-2025",
+  "title": "NREL Annual Technology Baseline 2025：Utility-Scale Battery Storage",
+  "url": "https://atb.nlr.gov/electricity/2025/utility-scale_battery_storage",
+  "grade": "A",
+  "note": "60MW 4 小時電池，2023→2035 中情境資本成本下降 45%",
+  "accessed": "2026-12-09"
+ },
+ {
+  "id": "psa-4q25",
+  "title": "Public Storage 2025 第四季與全年財報",
+  "url": "https://s1.q4cdn.com/588671402/files/doc_financials/2025/q4/20260212-Public-Storage-Reports-Results-for-the-Fourth-Quarter-ended-December-31-2025-FINAL-with-links.pdf",
+  "grade": "A",
+  "note": "同店 2025 全年毛利率（未扣間接成本）78.2%、同店 NOI 28.29 億美元",
+  "accessed": "2026-12-09"
+ },
+ {
+  "id": "psa-occupancy",
+  "title": "Public Storage 2025 財報（Business Wire 轉載）",
+  "url": "https://www.businesswire.com/news/home/20260212066179/en",
+  "grade": "B",
+  "note": "同店 2,565 處、全年平均出租率 92.0%（2024 年 92.4%）",
+  "accessed": "2026-12-09"
+ },
+ {
+  "id": "triton-20f-2025",
+  "title": "Triton International 2025 Form 20-F",
+  "url": "https://www.sec.gov/Archives/edgar/data/1660734/000166073426000005/trtn-20251231.htm",
+  "grade": "A",
+  "note": "2025 平均使用率 98.1%（2024 年 98.6%），年底 97.1%",
+  "accessed": "2026-12-09"
+ },
+ {
+  "id": "nareit-oct-2026",
+  "title": "Nareit：REITs Rebounded in October（2026-11-09）",
+  "url": "https://www.reit.com/news/blog/market-commentary/reits-rebounded-october-leading-broader-equities",
+  "grade": "A",
+  "note": "FTSE Nareit All Equity REITs 股息殖利率 3.77%（2026-10 月底）",
+  "accessed": "2026-12-09"
+ },
+ {
+  "id": "spheron-h100",
+  "title": "Spheron：NVIDIA H100 GPU Price 2026（買斷 vs 租用）",
+  "url": "https://www.spheron.network/blog/h100-price-per-hour-2026/",
+  "grade": "C",
+  "note": "H100 購買 2.5–3.5 萬美元（不含伺服器）、租用每 GPU 小時 2.20–12.29 美元",
+  "accessed": "2026-12-09"
+ },
+ {
+  "id": "cryptobriefing-h100",
+  "title": "Crypto Briefing：H100 租價半年上漲（引用 SemiAnalysis）",
+  "url": "https://cryptobriefing.com/nvidia-h100-gpu-rental-costs-surge/",
+  "grade": "C",
+  "note": "H100 一年期合約均價 2025/10 每 GPU 小時 1.70 美元 → 2026/3 2.35 美元",
+  "accessed": "2026-12-09"
+ },
+ {
+  "id": "cw-dream-yacht",
+  "title": "Cruising World（贊助內容）：Is Charter Ownership for Me?",
+  "url": "https://www.cruisingworld.com/sponsored-post/is-chart-ownership-for-me/",
+  "grade": "C",
+  "note": "Dream Performance 分潤 業主 65%／公司 35%；部分方案每年收入為船價 8%",
+  "accessed": "2026-12-09"
+ },
+ {
+  "id": "cw-perf-30pct",
+  "title": "Cruising World：Charter Ownership（Dream Yacht 歷史數據）",
+  "url": "https://www.cruisingworld.com/?p=49180",
+  "grade": "C",
+  "note": "每年至少出租 22 週時，扣佣金與費用後業主平均拿到總租金收入的 30%",
+  "accessed": "2026-12-09"
+ },
+ {
+  "id": "udemy-share",
+  "title": "Udemy：Updating subscription terms（官方講師公告）",
+  "url": "https://teach.udemy.com/?p=32821",
+  "grade": "A",
+  "note": "訂閱分潤 2024 年 20%、2025 年 17.5%、2026 年 15%；市集分潤 37% 不變",
+  "accessed": "2026-12-09"
+ },
+ {
+  "id": "udemy-coupon",
+  "title": "Udemy 說明中心：Instructor revenue share",
+  "url": "https://support.udemy.com/hc/fr/articles/229605008",
+  "grade": "A",
+  "note": "講師自己的優惠碼或推薦連結售出，講師拿 97%",
+  "accessed": "2026-12-09"
+ },
+ {
+  "id": "geekwire-amazon-go",
+  "title": "GeekWire：Amazon closing all Amazon Fresh and Go stores",
+  "url": "https://geekwire.com/2026/amazon-closing-all-amazon-fresh-and-go-stores-to-focus-on-whole-foods-and-grocery-delivery",
+  "grade": "B",
+  "note": "57 家 Amazon Fresh 與 15 家 Amazon Go 全數關閉，共 72 家",
+  "accessed": "2026-12-09"
+ },
+ {
+  "id": "techcrunch-amazon-go",
+  "title": "TechCrunch：Amazon is closing its physical Amazon Go and Amazon Fresh stores",
+  "url": "https://techcrunch.com/2026/01/27/amazon-is-closing-its-physical-amazon-go-and-amazon-fresh-stores",
+  "grade": "B",
+  "note": "2024 年關店時表示租金成本下經濟效益做不起來",
+  "accessed": "2026-12-09"
+ },
+ {
+  "id": "mcw-fy2025",
+  "title": "Mister Car Wash 2025 第四季與全年財報（IWA 轉載）",
+  "url": "https://www.carwash.org/car-wash-news/mister-car-wash-announces-fourth-quarter-and-full-year-2025-results",
+  "grade": "B",
+  "note": "全年淨營收 10.517 億美元、調整後 EBITDA 3.454 億美元",
+  "accessed": "2026-12-09"
+ },
+ {
+  "id": "mcw-locations",
+  "title": "Stock Titan：Mister Car Wash 2025 財報摘要",
+  "url": "https://www.stocktitan.net/news/MCW/mister-car-wash-announces-fourth-quarter-and-full-year-2025-05p9nn5ckmu8.html",
+  "grade": "C",
+  "note": "年底 548 個據點、會員約 230 萬",
+  "accessed": "2026-12-09"
  }
 ]

@@ -1,0 +1,78 @@
+---
+import PiLayout from '../../../layouts/PiLayout.astro';
+import PiGlobalCase from '../../../components/PiGlobalCase.astro';
+import { globalCases, globalDb, BASE, candidates, domainOf } from '../../../lib/pi';
+import { globalStats } from '../../../lib/pi-global';
+const st = globalStats();
+const countries = [...new Set(globalCases.map((g) => g.country))].map((c) => [c, globalDb.countries[c]]);
+const evid = [...new Set(globalCases.map((g) => g.evidence_type))].sort();
+const mtypes = [...new Set(globalCases.flatMap((g) => g.metrics.map((m: any) => m.metric_type)))];
+const byType = mtypes.map((t) => [t, globalCases.flatMap((g) => g.metrics.filter((m: any) => m.metric_type === t).map((m: any) => ({ g, m })))]).filter(([, l]: any) => l.length) as [string, any[]][];
+const candName = Object.fromEntries(candidates.map((c) => [c.id, c.name]));
+const log = Object.entries(globalDb.search_log as Record<string, any>);
+---
+<PiLayout title="全球被動收入實證研究｜國際案例資料庫" description={`從美國設備出租、日本停車場、澳洲自助洗衣到全球數位資產：${st.intlCases} 則國際實證資料，標明證據類型、財務指標類型與台灣適用性。`} active="global" crumbs={[['全球實證研究']]}>
+  <section class="sec">
+    <div class="wrap">
+      <p class="eyebrow">Global Research</p>
+      <h1>全球被動收入實證研究</h1>
+      <p class="lead">從美國設備出租、日本停車場、澳洲自助洗衣，到全球數位資產，研究真實商業模式與台灣可行性。每一筆都標明證據類型：企業財報不當成個人案例、平台抽成不當成淨利率、海外報酬不當成台灣報酬。</p>
+      <div class="stats">
+        <div><b>{st.countries}</b><span>已實際搜尋的國家與地區</span></div>
+        <div><b>{st.intlCases}</b><span>國際實證資料</span></div>
+        <div><b>{st.companyReports}</b><span>企業財報</span></div>
+        <div><b>{st.surveys}</b><span>產業調查與政府技術基準</span></div>
+        <div><b>{st.withReturn}</b><span>國際資料含報酬類指標的模式</span></div>
+        <div><b>{st.transplant}</b><span>已做台灣移植分析的模式</span></div>
+      </div>
+      <p class="caption">統計由資料庫即時計算。另有 {st.searched} 種模式留有國際搜尋紀錄；全部 {st.total} 種模式中，其餘尚未完成國際搜尋，見 <a href="#coverage">覆蓋矩陣</a>。研究目標是每種模式 3 筆獨立證據（共 609 筆），這是目標，不是完成數量。</p>
+    </div>
+  </section>
+  <section class="sec tight" aria-labelledby="flt-h">
+    <div class="wrap">
+      <h2 id="flt-h">篩選國際案例</h2>
+      <div class="gfilter" role="group" aria-label="篩選">
+        <label>國家<select data-f="country"><option value="">全部</option>{countries.map(([c, x]: any) => <option value={c}>{x.flag} {x.name}</option>)}</select></label>
+        <label>證據類型<select data-f="evidence"><option value="">全部</option>{evid.map((e) => <option value={e}>{e}・{globalDb.evidence[e]}</option>)}</select></label>
+        <label>財務指標<select data-f="metrics"><option value="">全部</option>{mtypes.map((t) => <option value={t}>{globalDb.metric_types[t]}</option>)}</select></label>
+        <label class="chk"><input type="checkbox" data-twd checked /> 顯示新台幣換算</label>
+        <span class="caption" data-count aria-live="polite"></span>
+      </div>
+      <div class="glist">{globalCases.map((g) => <PiGlobalCase g={g} showEntry />)}</div>
+    </div>
+  </section>
+  <section class="sec" aria-labelledby="cmp-h">
+    <div class="wrap">
+      <h2 id="cmp-h">國際市場比較（依指標類型分開）</h2>
+      <p class="lead" style="font-size:1rem">只有同一種指標才放在同一張表；利潤率、分潤比例、使用率與殖利率意義完全不同，不互相排名。目前資料的期間與定義不完全一致，所以不製作跨國報酬率排行圖。</p>
+      {byType.map(([t, list]) => <div class="tscroll"><table class="tbl"><caption>{globalDb.metric_types[t]}（{t}）</caption>
+        <thead><tr><th scope="col">國家</th><th scope="col">收入模式</th><th scope="col">案例</th><th scope="col">數值</th><th scope="col">計算基礎</th><th scope="col">期間</th><th scope="col">證據</th></tr></thead>
+        <tbody>{list.map(({ g, m }: any) => <tr><td>{g.flag} {g.country_name}</td><td>{candName[g.entry_id]}</td><td>{g.operator_name}</td><td class="num">{m.value}%</td><td class="caption">{m.numerator} ÷ {m.denominator}{m.note ? `（${m.note}）` : ''}</td><td>{m.period}</td><td>{g.evidence_type}</td></tr>)}</tbody></table></div>)}
+    </div>
+  </section>
+  <section class="sec tight" id="coverage" aria-labelledby="cov-h">
+    <div class="wrap">
+      <h2 id="cov-h">國際搜尋紀錄</h2>
+      <p class="caption">只列出實際執行過的搜尋（日期、市場、關鍵字）。沒列出的模式代表尚未做國際搜尋，不代表沒有資料。完整矩陣：<a href="/passive-income/data/global-research-coverage.csv">global-research-coverage.csv</a>。</p>
+      <div class="tscroll"><table class="tbl"><thead><tr><th scope="col">收入模式</th><th scope="col">已搜尋市場</th><th scope="col">搜尋關鍵字</th><th scope="col">日期</th></tr></thead>
+        <tbody>{log.map(([k, l]) => <tr><td>{candName[k]}</td><td>{l.markets.map((m: string) => globalDb.countries[m]?.name ?? m).join('、')}</td><td class="caption">{l.queries.join('／')}</td><td>{l.date}</td></tr>)}</tbody></table></div>
+    </div>
+  </section>
+</PiLayout>
+<script>
+  const sel = [...document.querySelectorAll<HTMLSelectElement>('[data-f]')];
+  const cards = [...document.querySelectorAll<HTMLElement>('.gcase')];
+  const cnt = document.querySelector('[data-count]')!;
+  const run = () => { let n = 0; for (const c of cards) { const ok = sel.every((s) => !s.value || (s.dataset.f === 'metrics' ? (c.dataset.metrics || '').split(' ').includes(s.value) : c.dataset[s.dataset.f!] === s.value)); c.hidden = !ok; if (ok) n++; } cnt.textContent = `顯示 ${n} 筆`; };
+  sel.forEach((s) => s.addEventListener('change', run)); run();
+  document.querySelector<HTMLInputElement>('input[data-twd]')?.addEventListener('change', (e) => document.body.classList.toggle('hide-twd', !(e.target as HTMLInputElement).checked));
+</script>
+<style>
+  .stats{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin:20px 0 8px}.stats div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px}
+  .stats b{display:block;font-size:30px;color:var(--navy);font-variant-numeric:tabular-nums}.stats span{font-size:13px;color:#5B6B78}
+  .gfilter{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:12px 0 20px}.gfilter label{display:flex;flex-direction:column;font-size:13px;gap:4px}
+  .gfilter select{min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:#fff;font:inherit}.gfilter .chk{flex-direction:row;align-items:center;min-height:44px}
+  .glist{display:grid;gap:16px}.tscroll{overflow-x:auto;margin:16px 0}.tbl{width:100%;border-collapse:collapse;font-size:14px}.tbl caption{text-align:left;font-weight:700;padding:6px 0;color:var(--navy)}
+  .tbl th,.tbl td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}.tbl .num{font-weight:700;font-variant-numeric:tabular-nums}
+  @media(max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}}
+</style>

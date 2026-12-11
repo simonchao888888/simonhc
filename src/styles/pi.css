@@ -585,3 +585,16 @@ table.mt small,table.mkt small{color:var(--ink-2);font-weight:400}
 /* 債券宣示利率 */
 .coupon{margin:8px 0 0;padding:8px 10px;background:#F3F6F9;border-left:3px solid var(--navy);border-radius:4px;font-size:14px;line-height:1.6}
 .coupon .caption{display:block;font-size:12px}
+/* V8 全球案例 */
+.gcase h3{margin:6px 0 4px}.gc-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0}.gc-flag{font-size:22px;line-height:1}
+.gc-num{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}.gc-num div{background:#F6F8F9;border-radius:8px;padding:10px 12px}
+.gc-num dt{font-size:12px;color:#5B6B78}.gc-num dd{margin:2px 0 0;font-weight:700;font-variant-numeric:tabular-nums}.gc-twd{display:block;font-weight:400;font-size:12px;color:#5B6B78}
+.gc-m{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0 10px}.gc-m th,.gc-m td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}.gc-m .num{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+.gc-lim,.gc-tw{font-size:14px;margin:8px 0}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.hide-twd [data-twd]{display:none}
+@media(max-width:700px){.gc-num{grid-template-columns:1fr 1fr}}
+/* V8 收入模式縮圖 */
+.cthumb{width:120px;aspect-ratio:16/10;object-fit:cover;border-radius:6px;display:block;margin-bottom:6px;background:#E8EEF2}
+.gr-stats{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin:16px 0 8px}.gr-stats a{display:block;background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;text-decoration:none;color:inherit}
+.gr-stats a:hover{border-color:#B99B60}.gr-stats b{display:block;font-size:28px;color:var(--navy);font-variant-numeric:tabular-nums}.gr-stats span{font-size:13px;color:#5B6B78}
+@media(max-width:900px){.gr-stats{grid-template-columns:repeat(2,1fr)}}

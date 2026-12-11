@@ -20,11 +20,13 @@ from asset_map import KINDS as AM_KINDS, ASSETS as AM_ASSETS
 from market import M as MARKET, AUTO as MARKET_AUTO
 from cases_db import CASES, FIELDS as CASE_FIELDS, TYPES as CASE_TYPES
 from cases_v61 import SOURCES_V61
+import global_cases as GC
 from bond_rates import SOURCES_BOND, COUPON, EXTRA_SRC, apply as bond_apply
 SOURCES.update(SOURCES_V4)
 SOURCES.update(updates_20261209_v6.SOURCES_V6)
 SOURCES.update(SOURCES_V61)
 SOURCES.update(SOURCES_BOND)
+SOURCES.update(GC.SOURCES_GLOBAL)
 
 OUT = os.path.join(HERE, '..', '..', 'src', 'data', 'passive_income')
 VERIFIED = '2026-12-07'  # 初次查證日；更新者另有 updated 欄位
@@ -70,8 +72,8 @@ def main():
     if errs:
         print('\n'.join(errs)); sys.exit(1)
     os.makedirs(OUT, exist_ok=True)
-    srcs = [dict(id=k, title=v['t'], url=v['u'], grade=v['g'], note=v['note'], accessed='2026-12-09' if (k in SOURCES_V4 or k in updates_20261209_v6.SOURCES_V6 or k in SOURCES_V61 or k in SOURCES_BOND) else VERIFIED) for k, v in SOURCES.items()]
-    used = {s for e in entries for s in e['sources']} | {f['src'] for e in entries for f in e['facts']} | {r[2] for a in ACTIVATION for r in a['rules']} | {x for f in FACTCHECK for x in f['src']} | {c['src'] for c in CASES} | {x for v in COUPON.values() for x in [v[1]]} | set(EXTRA_SRC.values()) | {c['src2'] for c in CASES if c.get('src2')}
+    srcs = [dict(id=k, title=v['t'], url=v['u'], grade=v['g'], note=v['note'], accessed='2026-12-09' if (k in SOURCES_V4 or k in updates_20261209_v6.SOURCES_V6 or k in SOURCES_V61 or k in SOURCES_BOND or k in GC.SOURCES_GLOBAL) else VERIFIED) for k, v in SOURCES.items()]
+    used = {s for e in entries for s in e['sources']} | {f['src'] for e in entries for f in e['facts']} | {r[2] for a in ACTIVATION for r in a['rules']} | {x for f in FACTCHECK for x in f['src']} | {c['src'] for c in CASES} | {x for v in COUPON.values() for x in [v[1]]} | set(EXTRA_SRC.values()) | {c['source'] for c in GC.GLOBAL_CASES} | {c['src2'] for c in GC.GLOBAL_CASES if c['src2']} | {c['src2'] for c in CASES if c.get('src2')}
     unused = [s['id'] for s in srcs if s['id'] not in used]
     research = [dict(name=e['name'], cat=e['cat'], status='draft', id=e['id']) for e in entries]
     for cat, names in PENDING.items():
@@ -139,6 +141,28 @@ def main():
             if s_ not in SOURCES: errs.append(f"factcheck {f['n']}: 未知來源 {s_}")
     if errs:
         print('\n'.join(errs)); sys.exit(1)
+    # V8 全球實證案例
+    cid_set = {c['id'] for c in cands}; centry = {c['id']: c['entry'] for c in cands}; cname = {c['id']: c['name'] for c in cands}
+    gout = []
+    for g in GC.GLOBAL_CASES:
+        if g['entry_id'] not in cid_set: errs.append(f"global {g['case_id']}: 未知收入模式 {g['entry_id']}")
+        for k in (g['source'], g['src2']):
+            if k and k not in SOURCES: errs.append(f"global {g['case_id']}: 未知來源 {k}")
+        if g['evidence_type'] not in GC.EVIDENCE: errs.append(f"global {g['case_id']}: 證據類型錯誤")
+        if g['taiwan_applicability'] not in GC.APPLICABILITY: errs.append(f"global {g['case_id']}: 適用性分類錯誤")
+        for f in ('gross_revenue', 'net_profit', 'acquisition_cost'):
+            if g[f] == 0: errs.append(f"global {g['case_id']}: {f} 不可用 0 代替未知")
+        s1 = SOURCES[g['source']]; s2 = SOURCES.get(g['src2']) if g['src2'] else None
+        fx = GC.FX.get(g['original_currency'])
+        twd = {f: round(g[f] * fx['rate']) for f in ('gross_revenue', 'rental_revenue', 'net_profit', 'acquisition_cost', 'operating_cash_flow', 'depreciation', 'variable_costs', 'fixed_costs') if fx and isinstance(g[f], (int, float))}
+        gout.append(dict(g, income_name=cname.get(g['entry_id']), research_entry=centry.get(g['entry_id']), country_name=GC.COUNTRIES[g['country']][0], flag=GC.COUNTRIES[g['country']][1],
+                         evidence_label=GC.EVIDENCE[g['evidence_type']], source_title=s1['t'], source_url=s1['u'], source_grade=s1['g'],
+                         source2_title=s2['t'] if s2 else None, source2_url=s2['u'] if s2 else None,
+                         metrics=[dict(m, label=GC.METRIC_TYPES[m['metric_type']]) for m in g['metrics']],
+                         fx=dict(fx, currency=g['original_currency'], inflation_adjusted=False) if fx else None, twd=twd or None))
+    search_log = {k: dict(markets=v[0], queries=v[1], date='2026-12-11') for k, v in GC.SEARCH_LOG.items()}
+    open(os.path.join(OUT, 'global_cases.json'), 'w').write(json.dumps(dict(items=gout, evidence=GC.EVIDENCE, metric_types=GC.METRIC_TYPES, applicability=GC.APPLICABILITY,
+        countries={k: dict(name=v[0], flag=v[1]) for k, v in GC.COUNTRIES.items()}, search_log=search_log, fx=GC.FX, updated='2026-12-11'), ensure_ascii=False, indent=1))
     for name, obj in [('candidates', cands), ('taxonomy', tax), ('activation', ACTIVATION),
                       ('factcheck', dict(items=FACTCHECK, searches=SEARCH_LOG, notCovered=NOT_COVERED, date='2026-12-09')),
                       ('asset_map', dict(kinds=AM_KINDS, assets=amap)),
