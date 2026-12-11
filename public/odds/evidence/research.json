@@ -1,7 +1,7 @@
 {
- "siteVersion": "V3.1",
- "buildTime": "2026-12-09T16:45:16.328Z",
- "sourceCommit": "50e38b44e19be4b474d4be6451dcea922debcff2",
+ "siteVersion": "V4.1",
+ "buildTime": "2026-12-11T13:32:16.548Z",
+ "sourceCommit": "38e42101111dca58b9c366f2c8a441e7d546c26f",
  "stats": {
   "topicsTotal": 58,
   "topicsComplete": 24,
@@ -34,15 +34,15 @@
   "tools": 12,
   "lessonsPublished": 6,
   "lessonsTotal": 30,
-  "corrections": 18,
-  "lastUpdate": "2026-12-10"
+  "corrections": 21,
+  "lastUpdate": "2026-12-11"
  },
  "records": [
   {
    "researchId": "baccarat-8d-banker",
-   "siteVersion": "V3.1",
-   "buildTime": "2026-12-09T16:45:16.328Z",
-   "sourceCommit": "50e38b44e19be4b474d4be6451dcea922debcff2",
+   "siteVersion": "V4.1",
+   "buildTime": "2026-12-11T13:32:16.548Z",
+   "sourceCommit": "38e42101111dca58b9c366f2c8a441e7d546c26f",
    "game": "百家樂",
    "bet": "莊注（抽佣 5%）",
    "ruleVersion": "8 副牌・美國麻州規則（205 CMR 147）抽牌表",
@@ -156,7 +156,7 @@
     "python/oi_math.py"
    ],
    "tests": {
-    "runAt": "2026-12-09T16:45:15.921Z",
+    "runAt": "2026-12-11T13:32:16.235Z",
     "passed": 8,
     "total": 8,
     "results": [
@@ -165,56 +165,56 @@
       "command": "npx tsc --noEmit",
       "passed": true,
       "detail": "0 個型別錯誤",
-      "durationMs": 7586
+      "durationMs": 10210
      },
      {
       "name": "TypeScript 數學引擎單元測試（Vitest）",
       "command": "npx vitest run",
       "passed": true,
-      "detail": "45/45 項通過",
-      "durationMs": 4833
+      "detail": "57/57 項通過",
+      "durationMs": 5927
      },
      {
       "name": "Python 數學測試（pytest）",
       "command": "python3 -m pytest -q python/",
       "passed": true,
       "detail": "11 項通過",
-      "durationMs": 8565
+      "durationMs": 10960
      },
      {
       "name": "Python Fraction 交叉核算（31 項）重新計算並比對",
       "command": "python3 python/oi_math.py",
       "passed": true,
       "detail": "31 項，與網站使用的 python-crosscheck.json 完全相同",
-      "durationMs": 1030
+      "durationMs": 1080
      },
      {
       "name": "21 點無限副牌模型（Python）重新計算並比對",
       "command": "python3 python/blackjack_inf.py",
       "passed": true,
       "detail": "S17 莊家優勢 0.570388%、H17 0.789211%，與已發布資料相同",
-      "durationMs": 2329
+      "durationMs": 2717
      },
      {
       "name": "三張撲克 Ante/Play C 求解器重新編譯、執行並比對",
       "command": "cc -O2 python/tcp_solver.c && ./tcp_solver",
       "passed": true,
       "detail": "表 A 期望值分子 -13733780 ÷ 407170400，與已發布資料相同",
-      "durationMs": 2063
+      "durationMs": 2014
      },
      {
       "name": "三張撲克 Ante/Play Python（numpy）獨立重算並比對 C 結果",
       "command": "python3 python/tcp_check.py",
       "passed": true,
       "detail": "C 與 Python 結果完全一致",
-      "durationMs": 1249
+      "durationMs": 1072
      },
      {
       "name": "電子撲克 C 求解器重新編譯、執行並比對",
       "command": "cc -O2 python/vp_solver.c && ./vp_solver",
       "passed": true,
       "detail": "9/6 返還率 0.995439044、8/5 0.972984338，與已發布資料相同",
-      "durationMs": 8557
+      "durationMs": 9499
      }
     ]
    },
@@ -243,9 +243,9 @@
   },
   {
    "researchId": "baccarat-8d-player",
-   "siteVersion": "V3.1",
-   "buildTime": "2026-12-09T16:45:16.328Z",
-   "sourceCommit": "50e38b44e19be4b474d4be6451dcea922debcff2",
+   "siteVersion": "V4.1",
+   "buildTime": "2026-12-11T13:32:16.548Z",
+   "sourceCommit": "38e42101111dca58b9c366f2c8a441e7d546c26f",
    "game": "百家樂",
    "bet": "閒注",
    "ruleVersion": "8 副牌・美國麻州規則（205 CMR 147）抽牌表",
@@ -350,7 +350,7 @@
     "python/oi_math.py"
    ],
    "tests": {
-    "runAt": "2026-12-09T16:45:15.921Z",
+    "runAt": "2026-12-11T13:32:16.235Z",
     "passed": 8,
     "total": 8,
     "results": [
@@ -359,56 +359,56 @@
       "command": "npx tsc --noEmit",
       "passed": true,
       "detail": "0 個型別錯誤",
-      "durationMs": 7586
+      "durationMs": 10210
      },
      {
       "name": "TypeScript 數學引擎單元測試（Vitest）",
       "command": "npx vitest run",
       "passed": true,
-      "detail": "45/45 項通過",
-      "durationMs": 4833
+      "detail": "57/57 項通過",
+      "durationMs": 5927
      },
      {
       "name": "Python 數學測試（pytest）",
       "command": "python3 -m pytest -q python/",
       "passed": true,
       "detail": "11 項通過",
-      "durationMs": 8565
+      "durationMs": 10960
      },
      {
       "name": "Python Fraction 交叉核算（31 項）重新計算並比對",
       "command": "python3 python/oi_math.py",
       "passed": true,
       "detail": "31 項，與網站使用的 python-crosscheck.json 完全相同",
-      "durationMs": 1030
+      "durationMs": 1080
      },
      {
       "name": "21 點無限副牌模型（Python）重新計算並比對",
       "command": "python3 python/blackjack_inf.py",
       "passed": true,
       "detail": "S17 莊家優勢 0.570388%、H17 0.789211%，與已發布資料相同",
-      "durationMs": 2329
+      "durationMs": 2717
      },
      {
       "name": "三張撲克 Ante/Play C 求解器重新編譯、執行並比對",
       "command": "cc -O2 python/tcp_solver.c && ./tcp_solver",
       "passed": true,
       "detail": "表 A 期望值分子 -13733780 ÷ 407170400，與已發布資料相同",
-      "durationMs": 2063
+      "durationMs": 2014
      },
      {
       "name": "三張撲克 Ante/Play Python（numpy）獨立重算並比對 C 結果",
       "command": "python3 python/tcp_check.py",
       "passed": true,
       "detail": "C 與 Python 結果完全一致",
-      "durationMs": 1249
+      "durationMs": 1072
      },
      {
       "name": "電子撲克 C 求解器重新編譯、執行並比對",
       "command": "cc -O2 python/vp_solver.c && ./vp_solver",
       "passed": true,
       "detail": "9/6 返還率 0.995439044、8/5 0.972984338，與已發布資料相同",
-      "durationMs": 8557
+      "durationMs": 9499
      }
     ]
    },
@@ -437,9 +437,9 @@
   },
   {
    "researchId": "baccarat-8d-tie8",
-   "siteVersion": "V3.1",
-   "buildTime": "2026-12-09T16:45:16.328Z",
-   "sourceCommit": "50e38b44e19be4b474d4be6451dcea922debcff2",
+   "siteVersion": "V4.1",
+   "buildTime": "2026-12-11T13:32:16.548Z",
+   "sourceCommit": "38e42101111dca58b9c366f2c8a441e7d546c26f",
    "game": "百家樂",
    "bet": "和注 8:1",
    "ruleVersion": "8 副牌・美國麻州規則（205 CMR 147）抽牌表",
@@ -530,7 +530,7 @@
     "python/oi_math.py"
    ],
    "tests": {
-    "runAt": "2026-12-09T16:45:15.921Z",
+    "runAt": "2026-12-11T13:32:16.235Z",
     "passed": 8,
     "total": 8,
     "results": [
@@ -539,56 +539,56 @@
       "command": "npx tsc --noEmit",
       "passed": true,
       "detail": "0 個型別錯誤",
-      "durationMs": 7586
+      "durationMs": 10210
      },
      {
       "name": "TypeScript 數學引擎單元測試（Vitest）",
       "command": "npx vitest run",
       "passed": true,
-      "detail": "45/45 項通過",
-      "durationMs": 4833
+      "detail": "57/57 項通過",
+      "durationMs": 5927
      },
      {
       "name": "Python 數學測試（pytest）",
       "command": "python3 -m pytest -q python/",
       "passed": true,
       "detail": "11 項通過",
-      "durationMs": 8565
+      "durationMs": 10960
      },
      {
       "name": "Python Fraction 交叉核算（31 項）重新計算並比對",
       "command": "python3 python/oi_math.py",
       "passed": true,
       "detail": "31 項，與網站使用的 python-crosscheck.json 完全相同",
-      "durationMs": 1030
+      "durationMs": 1080
      },
      {
       "name": "21 點無限副牌模型（Python）重新計算並比對",
       "command": "python3 python/blackjack_inf.py",
       "passed": true,
       "detail": "S17 莊家優勢 0.570388%、H17 0.789211%，與已發布資料相同",
-      "durationMs": 2329
+      "durationMs": 2717
      },
      {
       "name": "三張撲克 Ante/Play C 求解器重新編譯、執行並比對",
       "command": "cc -O2 python/tcp_solver.c && ./tcp_solver",
       "passed": true,
       "detail": "表 A 期望值分子 -13733780 ÷ 407170400，與已發布資料相同",
-      "durationMs": 2063
+      "durationMs": 2014
      },
      {
       "name": "三張撲克 Ante/Play Python（numpy）獨立重算並比對 C 結果",
       "command": "python3 python/tcp_check.py",
       "passed": true,
       "detail": "C 與 Python 結果完全一致",
-      "durationMs": 1249
+      "durationMs": 1072
      },
      {
       "name": "電子撲克 C 求解器重新編譯、執行並比對",
       "command": "cc -O2 python/vp_solver.c && ./vp_solver",
       "passed": true,
       "detail": "9/6 返還率 0.995439044、8/5 0.972984338，與已發布資料相同",
-      "durationMs": 8557
+      "durationMs": 9499
      }
     ]
    },
@@ -618,9 +618,9 @@
   },
   {
    "researchId": "baccarat-8d-tie9",
-   "siteVersion": "V3.1",
-   "buildTime": "2026-12-09T16:45:16.328Z",
-   "sourceCommit": "50e38b44e19be4b474d4be6451dcea922debcff2",
+   "siteVersion": "V4.1",
+   "buildTime": "2026-12-11T13:32:16.548Z",
+   "sourceCommit": "38e42101111dca58b9c366f2c8a441e7d546c26f",
    "game": "百家樂",
    "bet": "和注 9:1",
    "ruleVersion": "8 副牌・和局淨派彩 9:1 版本",
@@ -705,7 +705,7 @@
     "python/oi_math.py"
    ],
    "tests": {
-    "runAt": "2026-12-09T16:45:15.921Z",
+    "runAt": "2026-12-11T13:32:16.235Z",
     "passed": 8,
     "total": 8,
     "results": [
@@ -714,56 +714,56 @@
       "command": "npx tsc --noEmit",
       "passed": true,
       "detail": "0 個型別錯誤",
-      "durationMs": 7586
+      "durationMs": 10210
      },
      {
       "name": "TypeScript 數學引擎單元測試（Vitest）",
       "command": "npx vitest run",
       "passed": true,
-      "detail": "45/45 項通過",
-      "durationMs": 4833
+      "detail": "57/57 項通過",
+      "durationMs": 5927
      },
      {
       "name": "Python 數學測試（pytest）",
       "command": "python3 -m pytest -q python/",
       "passed": true,
       "detail": "11 項通過",
-      "durationMs": 8565
+      "durationMs": 10960
      },
      {
       "name": "Python Fraction 交叉核算（31 項）重新計算並比對",
       "command": "python3 python/oi_math.py",
       "passed": true,
       "detail": "31 項，與網站使用的 python-crosscheck.json 完全相同",
-      "durationMs": 1030
+      "durationMs": 1080
      },
      {
       "name": "21 點無限副牌模型（Python）重新計算並比對",
       "command": "python3 python/blackjack_inf.py",
       "passed": true,
       "detail": "S17 莊家優勢 0.570388%、H17 0.789211%，與已發布資料相同",
-      "durationMs": 2329
+      "durationMs": 2717
      },
      {
       "name": "三張撲克 Ante/Play C 求解器重新編譯、執行並比對",
       "command": "cc -O2 python/tcp_solver.c && ./tcp_solver",
       "passed": true,
       "detail": "表 A 期望值分子 -13733780 ÷ 407170400，與已發布資料相同",
-      "durationMs": 2063
+      "durationMs": 2014
      },
      {
       "name": "三張撲克 Ante/Play Python（numpy）獨立重算並比對 C 結果",
       "command": "python3 python/tcp_check.py",
       "passed": true,
       "detail": "C 與 Python 結果完全一致",
-      "durationMs": 1249
+      "durationMs": 1072
      },
      {
       "name": "電子撲克 C 求解器重新編譯、執行並比對",
       "command": "cc -O2 python/vp_solver.c && ./vp_solver",
       "passed": true,
       "detail": "9/6 返還率 0.995439044、8/5 0.972984338，與已發布資料相同",
-      "durationMs": 8557
+      "durationMs": 9499
      }
     ]
    },
@@ -793,9 +793,9 @@
   },
   {
    "researchId": "baccarat-8d-ezBanker",
-   "siteVersion": "V3.1",
-   "buildTime": "2026-12-09T16:45:16.328Z",
-   "sourceCommit": "50e38b44e19be4b474d4be6451dcea922debcff2",
+   "siteVersion": "V4.1",
+   "buildTime": "2026-12-11T13:32:16.548Z",
+   "sourceCommit": "38e42101111dca58b9c366f2c8a441e7d546c26f",
    "game": "百家樂",
    "bet": "EZ 免佣莊注",
    "ruleVersion": "8 副牌・EZ Baccarat（莊三張 7 點平手）",
@@ -905,7 +905,7 @@
     "python/oi_math.py"
    ],
    "tests": {
-    "runAt": "2026-12-09T16:45:15.921Z",
+    "runAt": "2026-12-11T13:32:16.235Z",
     "passed": 8,
     "total": 8,
     "results": [
@@ -914,56 +914,56 @@
       "command": "npx tsc --noEmit",
       "passed": true,
       "detail": "0 個型別錯誤",
-      "durationMs": 7586
+      "durationMs": 10210
      },
      {
       "name": "TypeScript 數學引擎單元測試（Vitest）",
       "command": "npx vitest run",
       "passed": true,
-      "detail": "45/45 項通過",
-      "durationMs": 4833
+      "detail": "57/57 項通過",
+      "durationMs": 5927
      },
      {
       "name": "Python 數學測試（pytest）",
       "command": "python3 -m pytest -q python/",
       "passed": true,
       "detail": "11 項通過",
-      "durationMs": 8565
+      "durationMs": 10960
      },
      {
       "name": "Python Fraction 交叉核算（31 項）重新計算並比對",
       "command": "python3 python/oi_math.py",
       "passed": true,
       "detail": "31 項，與網站使用的 python-crosscheck.json 完全相同",
-      "durationMs": 1030
+      "durationMs": 1080
      },
      {
       "name": "21 點無限副牌模型（Python）重新計算並比對",
       "command": "python3 python/blackjack_inf.py",
       "passed": true,
       "detail": "S17 莊家優勢 0.570388%、H17 0.789211%，與已發布資料相同",
-      "durationMs": 2329
+      "durationMs": 2717
      },
      {
       "name": "三張撲克 Ante/Play C 求解器重新編譯、執行並比對",
       "command": "cc -O2 python/tcp_solver.c && ./tcp_solver",
       "passed": true,
       "detail": "表 A 期望值分子 -13733780 ÷ 407170400，與已發布資料相同",
-      "durationMs": 2063
+      "durationMs": 2014
      },
      {
       "name": "三張撲克 Ante/Play Python（numpy）獨立重算並比對 C 結果",
       "command": "python3 python/tcp_check.py",
       "passed": true,
       "detail": "C 與 Python 結果完全一致",
-      "durationMs": 1249
+      "durationMs": 1072
      },
      {
       "name": "電子撲克 C 求解器重新編譯、執行並比對",
       "command": "cc -O2 python/vp_solver.c && ./vp_solver",
       "passed": true,
       "detail": "9/6 返還率 0.995439044、8/5 0.972984338，與已發布資料相同",
-      "durationMs": 8557
+      "durationMs": 9499
      }
     ]
    },
@@ -992,9 +992,9 @@
   },
   {
    "researchId": "baccarat-8d-dragon7",
-   "siteVersion": "V3.1",
-   "buildTime": "2026-12-09T16:45:16.328Z",
-   "sourceCommit": "50e38b44e19be4b474d4be6451dcea922debcff2",
+   "siteVersion": "V4.1",
+   "buildTime": "2026-12-11T13:32:16.548Z",
+   "sourceCommit": "38e42101111dca58b9c366f2c8a441e7d546c26f",
    "game": "百家樂",
    "bet": "Dragon 7（40:1）",
    "ruleVersion": "8 副牌・EZ Baccarat 旁注",
@@ -1094,7 +1094,7 @@
     "python/oi_math.py"
    ],
    "tests": {
-    "runAt": "2026-12-09T16:45:15.921Z",
+    "runAt": "2026-12-11T13:32:16.235Z",
     "passed": 8,
     "total": 8,
     "results": [
@@ -1103,56 +1103,56 @@
       "command": "npx tsc --noEmit",
       "passed": true,
       "detail": "0 個型別錯誤",
-      "durationMs": 7586
+      "durationMs": 10210
      },
      {
       "name": "TypeScript 數學引擎單元測試（Vitest）",
       "command": "npx vitest run",
       "passed": true,
-      "detail": "45/45 項通過",
-      "durationMs": 4833
+      "detail": "57/57 項通過",
+      "durationMs": 5927
      },
      {
       "name": "Python 數學測試（pytest）",
       "command": "python3 -m pytest -q python/",
       "passed": true,
       "detail": "11 項通過",
-      "durationMs": 8565
+      "durationMs": 10960
      },
      {
       "name": "Python Fraction 交叉核算（31 項）重新計算並比對",
       "command": "python3 python/oi_math.py",
       "passed": true,
       "detail": "31 項，與網站使用的 python-crosscheck.json 完全相同",
-      "durationMs": 1030
+      "durationMs": 1080
      },
      {
       "name": "21 點無限副牌模型（Python）重新計算並比對",
       "command": "python3 python/blackjack_inf.py",
       "passed": true,
       "detail": "S17 莊家優勢 0.570388%、H17 0.789211%，與已發布資料相同",
-      "durationMs": 2329
+      "durationMs": 2717
      },
      {
       "name": "三張撲克 Ante/Play C 求解器重新編譯、執行並比對",
       "command": "cc -O2 python/tcp_solver.c && ./tcp_solver",
       "passed": true,
       "detail": "表 A 期望值分子 -13733780 ÷ 407170400，與已發布資料相同",
-      "durationMs": 2063
+      "durationMs": 2014
      },
      {
       "name": "三張撲克 Ante/Play Python（numpy）獨立重算並比對 C 結果",
       "command": "python3 python/tcp_check.py",
       "passed": true,
       "detail": "C 與 Python 結果完全一致",
-      "durationMs": 1249
+      "durationMs": 1072
      },
      {
       "name": "電子撲克 C 求解器重新編譯、執行並比對",
       "command": "cc -O2 python/vp_solver.c && ./vp_solver",
       "passed": true,
       "detail": "9/6 返還率 0.995439044、8/5 0.972984338，與已發布資料相同",
-      "durationMs": 8557
+      "durationMs": 9499
      }
     ]
    },
@@ -1181,9 +1181,9 @@
   },
   {
    "researchId": "baccarat-8d-panda8",
-   "siteVersion": "V3.1",
-   "buildTime": "2026-12-09T16:45:16.328Z",
-   "sourceCommit": "50e38b44e19be4b474d4be6451dcea922debcff2",
+   "siteVersion": "V4.1",
+   "buildTime": "2026-12-11T13:32:16.548Z",
+   "sourceCommit": "38e42101111dca58b9c366f2c8a441e7d546c26f",
    "game": "百家樂",
    "bet": "Panda 8（25:1）",
    "ruleVersion": "8 副牌・EZ Baccarat 旁注",
@@ -1292,7 +1292,7 @@
     "python/oi_math.py"
    ],
    "tests": {
-    "runAt": "2026-12-09T16:45:15.921Z",
+    "runAt": "2026-12-11T13:32:16.235Z",
     "passed": 8,
     "total": 8,
     "results": [
@@ -1301,56 +1301,56 @@
       "command": "npx tsc --noEmit",
       "passed": true,
       "detail": "0 個型別錯誤",
-      "durationMs": 7586
+      "durationMs": 10210
      },
      {
       "name": "TypeScript 數學引擎單元測試（Vitest）",
       "command": "npx vitest run",
       "passed": true,
-      "detail": "45/45 項通過",
-      "durationMs": 4833
+      "detail": "57/57 項通過",
+      "durationMs": 5927
      },
      {
       "name": "Python 數學測試（pytest）",
       "command": "python3 -m pytest -q python/",
       "passed": true,
       "detail": "11 項通過",
-      "durationMs": 8565
+      "durationMs": 10960
      },
      {
       "name": "Python Fraction 交叉核算（31 項）重新計算並比對",
       "command": "python3 python/oi_math.py",
       "passed": true,
       "detail": "31 項，與網站使用的 python-crosscheck.json 完全相同",
-      "durationMs": 1030
+      "durationMs": 1080
      },
      {
       "name": "21 點無限副牌模型（Python）重新計算並比對",
       "command": "python3 python/blackjack_inf.py",
       "passed": true,
       "detail": "S17 莊家優勢 0.570388%、H17 0.789211%，與已發布資料相同",
-      "durationMs": 2329
+      "durationMs": 2717
      },
      {
       "name": "三張撲克 Ante/Play C 求解器重新編譯、執行並比對",
       "command": "cc -O2 python/tcp_solver.c && ./tcp_solver",
       "passed": true,
       "detail": "表 A 期望值分子 -13733780 ÷ 407170400，與已發布資料相同",
-      "durationMs": 2063
+      "durationMs": 2014
      },
      {
       "name": "三張撲克 Ante/Play Python（numpy）獨立重算並比對 C 結果",
       "command": "python3 python/tcp_check.py",
       "passed": true,
       "detail": "C 與 Python 結果完全一致",
-      "durationMs": 1249
+      "durationMs": 1072
      },
      {
       "name": "電子撲克 C 求解器重新編譯、執行並比對",
       "command": "cc -O2 python/vp_solver.c && ./vp_solver",
       "passed": true,
       "detail": "9/6 返還率 0.995439044、8/5 0.972984338，與已發布資料相同",
-      "durationMs": 8557
+      "durationMs": 9499
      }
     ]
    },
@@ -1380,9 +1380,9 @@
   },
   {
    "researchId": "baccarat-8d-playerPair",
-   "siteVersion": "V3.1",
-   "buildTime": "2026-12-09T16:45:16.328Z",
-   "sourceCommit": "50e38b44e19be4b474d4be6451dcea922debcff2",
+   "siteVersion": "V4.1",
+   "buildTime": "2026-12-11T13:32:16.548Z",
+   "sourceCommit": "38e42101111dca58b9c366f2c8a441e7d546c26f",
    "game": "百家樂",
    "bet": "閒對子（11:1）",
    "ruleVersion": "8 副牌・前兩張同牌面",
@@ -1467,7 +1467,7 @@
     "python/oi_math.py"
    ],
    "tests": {
-    "runAt": "2026-12-09T16:45:15.921Z",
+    "runAt": "2026-12-11T13:32:16.235Z",
     "passed": 8,
     "total": 8,
     "results": [
@@ -1476,56 +1476,56 @@
       "command": "npx tsc --noEmit",
       "passed": true,
       "detail": "0 個型別錯誤",
-      "durationMs": 7586
+      "durationMs": 10210
      },
      {
       "name": "TypeScript 數學引擎單元測試（Vitest）",
       "command": "npx vitest run",
       "passed": true,
-      "detail": "45/45 項通過",
-      "durationMs": 4833
+      "detail": "57/57 項通過",
+      "durationMs": 5927
      },
      {
       "name": "Python 數學測試（pytest）",
       "command": "python3 -m pytest -q python/",
       "passed": true,
       "detail": "11 項通過",
-      "durationMs": 8565
+      "durationMs": 10960
      },
      {
       "name": "Python Fraction 交叉核算（31 項）重新計算並比對",
       "command": "python3 python/oi_math.py",
       "passed": true,
       "detail": "31 項，與網站使用的 python-crosscheck.json 完全相同",
-      "durationMs": 1030
+      "durationMs": 1080
      },
      {
       "name": "21 點無限副牌模型（Python）重新計算並比對",
       "command": "python3 python/blackjack_inf.py",
       "passed": true,
       "detail": "S17 莊家優勢 0.570388%、H17 0.789211%，與已發布資料相同",
-      "durationMs": 2329
+      "durationMs": 2717
      },
      {
       "name": "三張撲克 Ante/Play C 求解器重新編譯、執行並比對",
       "command": "cc -O2 python/tcp_solver.c && ./tcp_solver",
       "passed": true,
       "detail": "表 A 期望值分子 -13733780 ÷ 407170400，與已發布資料相同",
-      "durationMs": 2063
+      "durationMs": 2014
      },
      {
       "name": "三張撲克 Ante/Play Python（numpy）獨立重算並比對 C 結果",
       "command": "python3 python/tcp_check.py",
       "passed": true,
       "detail": "C 與 Python 結果完全一致",
-      "durationMs": 1249
+      "durationMs": 1072
      },
      {
       "name": "電子撲克 C 求解器重新編譯、執行並比對",
       "command": "cc -O2 python/vp_solver.c && ./vp_solver",
       "passed": true,
       "detail": "9/6 返還率 0.995439044、8/5 0.972984338，與已發布資料相同",
-      "durationMs": 8557
+      "durationMs": 9499
      }
     ]
    },
@@ -1555,9 +1555,9 @@
   },
   {
    "researchId": "roulette-eu-even",
-   "siteVersion": "V3.1",
-   "buildTime": "2026-12-09T16:45:16.328Z",
-   "sourceCommit": "50e38b44e19be4b474d4be6451dcea922debcff2",
+   "siteVersion": "V4.1",
+   "buildTime": "2026-12-11T13:32:16.548Z",
+   "sourceCommit": "38e42101111dca58b9c366f2c8a441e7d546c26f",
    "game": "輪盤",
    "bet": "紅／黑（1:1）",
    "ruleVersion": "歐式單零・遇零全輸",
@@ -1635,7 +1635,7 @@
     "python/oi_math.py"
    ],
    "tests": {
-    "runAt": "2026-12-09T16:45:15.921Z",
+    "runAt": "2026-12-11T13:32:16.235Z",
     "passed": 8,
     "total": 8,
     "results": [
@@ -1644,56 +1644,56 @@
       "command": "npx tsc --noEmit",
       "passed": true,
       "detail": "0 個型別錯誤",
-      "durationMs": 7586
+      "durationMs": 10210
      },
      {
       "name": "TypeScript 數學引擎單元測試（Vitest）",
       "command": "npx vitest run",
       "passed": true,
-      "detail": "45/45 項通過",
-      "durationMs": 4833
+      "detail": "57/57 項通過",
+      "durationMs": 5927
      },
      {
       "name": "Python 數學測試（pytest）",
       "command": "python3 -m pytest -q python/",
       "passed": true,
       "detail": "11 項通過",
-      "durationMs": 8565
+      "durationMs": 10960
      },
      {
       "name": "Python Fraction 交叉核算（31 項）重新計算並比對",
       "command": "python3 python/oi_math.py",
       "passed": true,
       "detail": "31 項，與網站使用的 python-crosscheck.json 完全相同",
-      "durationMs": 1030
+      "durationMs": 1080
      },
      {
       "name": "21 點無限副牌模型（Python）重新計算並比對",
       "command": "python3 python/blackjack_inf.py",
       "passed": true,
       "detail": "S17 莊家優勢 0.570388%、H17 0.789211%，與已發布資料相同",
-      "durationMs": 2329
+      "durationMs": 2717
      },
      {
       "name": "三張撲克 Ante/Play C 求解器重新編譯、執行並比對",
       "command": "cc -O2 python/tcp_solver.c && ./tcp_solver",
       "passed": true,
       "detail": "表 A 期望值分子 -13733780 ÷ 407170400，與已發布資料相同",
-      "durationMs": 2063
+      "durationMs": 2014
      },
      {
       "name": "三張撲克 Ante/Play Python（numpy）獨立重算並比對 C 結果",
       "command": "python3 python/tcp_check.py",
       "passed": true,
       "detail": "C 與 Python 結果完全一致",
-      "durationMs": 1249
+      "durationMs": 1072
      },
      {
       "name": "電子撲克 C 求解器重新編譯、執行並比對",
       "command": "cc -O2 python/vp_solver.c && ./vp_solver",
       "passed": true,
       "detail": "9/6 返還率 0.995439044、8/5 0.972984338，與已發布資料相同",
-      "durationMs": 8557
+      "durationMs": 9499
      }
     ]
    },
@@ -1716,9 +1716,9 @@
   },
   {
    "researchId": "roulette-eu-straight",
-   "siteVersion": "V3.1",
-   "buildTime": "2026-12-09T16:45:16.328Z",
-   "sourceCommit": "50e38b44e19be4b474d4be6451dcea922debcff2",
+   "siteVersion": "V4.1",
+   "buildTime": "2026-12-11T13:32:16.548Z",
+   "sourceCommit": "38e42101111dca58b9c366f2c8a441e7d546c26f",
    "game": "輪盤",
    "bet": "單號（35:1）",
    "ruleVersion": "歐式單零",
@@ -1796,7 +1796,7 @@
     "python/oi_math.py"
    ],
    "tests": {
-    "runAt": "2026-12-09T16:45:15.921Z",
+    "runAt": "2026-12-11T13:32:16.235Z",
     "passed": 8,
     "total": 8,
     "results": [
@@ -1805,56 +1805,56 @@
       "command": "npx tsc --noEmit",
       "passed": true,
       "detail": "0 個型別錯誤",
-      "durationMs": 7586
+      "durationMs": 10210
      },
      {
       "name": "TypeScript 數學引擎單元測試（Vitest）",
       "command": "npx vitest run",
       "passed": true,
-      "detail": "45/45 項通過",
-      "durationMs": 4833
+      "detail": "57/57 項通過",
+      "durationMs": 5927
      },
      {
       "name": "Python 數學測試（pytest）",
       "command": "python3 -m pytest -q python/",
       "passed": true,
       "detail": "11 項通過",
-      "durationMs": 8565
+      "durationMs": 10960
      },
      {
       "name": "Python Fraction 交叉核算（31 項）重新計算並比對",
       "command": "python3 python/oi_math.py",
       "passed": true,
       "detail": "31 項，與網站使用的 python-crosscheck.json 完全相同",
-      "durationMs": 1030
+      "durationMs": 1080
      },
      {
       "name": "21 點無限副牌模型（Python）重新計算並比對",
       "command": "python3 python/blackjack_inf.py",
       "passed": true,
       "detail": "S17 莊家優勢 0.570388%、H17 0.789211%，與已發布資料相同",
-      "durationMs": 2329
+      "durationMs": 2717
      },
      {
       "name": "三張撲克 Ante/Play C 求解器重新編譯、執行並比對",
       "command": "cc -O2 python/tcp_solver.c && ./tcp_solver",
       "passed": true,
       "detail": "表 A 期望值分子 -13733780 ÷ 407170400，與已發布資料相同",
-      "durationMs": 2063
+      "durationMs": 2014
      },
      {
       "name": "三張撲克 Ante/Play Python（numpy）獨立重算並比對 C 結果",
       "command": "python3 python/tcp_check.py",
       "passed": true,
       "detail": "C 與 Python 結果完全一致",
-      "durationMs": 1249
+      "durationMs": 1072
      },
      {
       "name": "電子撲克 C 求解器重新編譯、執行並比對",
       "command": "cc -O2 python/vp_solver.c && ./vp_solver",
       "passed": true,
       "detail": "9/6 返還率 0.995439044、8/5 0.972984338，與已發布資料相同",
-      "durationMs": 8557
+      "durationMs": 9499
      }
     ]
    },
@@ -1877,9 +1877,9 @@
   },
   {
    "researchId": "roulette-fr-partage",
-   "siteVersion": "V3.1",
-   "buildTime": "2026-12-09T16:45:16.328Z",
-   "sourceCommit": "50e38b44e19be4b474d4be6451dcea922debcff2",
+   "siteVersion": "V4.1",
+   "buildTime": "2026-12-11T13:32:16.548Z",
+   "sourceCommit": "38e42101111dca58b9c366f2c8a441e7d546c26f",
    "game": "輪盤",
    "bet": "紅／黑（La Partage）",
    "ruleVersion": "法式單零・遇零退半",
@@ -1962,7 +1962,7 @@
     "python/oi_math.py"
    ],
    "tests": {
-    "runAt": "2026-12-09T16:45:15.921Z",
+    "runAt": "2026-12-11T13:32:16.235Z",
     "passed": 8,
     "total": 8,
     "results": [
@@ -1971,56 +1971,56 @@
       "command": "npx tsc --noEmit",
       "passed": true,
       "detail": "0 個型別錯誤",
-      "durationMs": 7586
+      "durationMs": 10210
      },
      {
       "name": "TypeScript 數學引擎單元測試（Vitest）",
       "command": "npx vitest run",
       "passed": true,
-      "detail": "45/45 項通過",
-      "durationMs": 4833
+      "detail": "57/57 項通過",
+      "durationMs": 5927
      },
      {
       "name": "Python 數學測試（pytest）",
       "command": "python3 -m pytest -q python/",
       "passed": true,
       "detail": "11 項通過",
-      "durationMs": 8565
+      "durationMs": 10960
      },
      {
       "name": "Python Fraction 交叉核算（31 項）重新計算並比對",
       "command": "python3 python/oi_math.py",
       "passed": true,
       "detail": "31 項，與網站使用的 python-crosscheck.json 完全相同",
-      "durationMs": 1030
+      "durationMs": 1080
      },
      {
       "name": "21 點無限副牌模型（Python）重新計算並比對",
       "command": "python3 python/blackjack_inf.py",
       "passed": true,
       "detail": "S17 莊家優勢 0.570388%、H17 0.789211%，與已發布資料相同",
-      "durationMs": 2329
+      "durationMs": 2717
      },
      {
       "name": "三張撲克 Ante/Play C 求解器重新編譯、執行並比對",
       "command": "cc -O2 python/tcp_solver.c && ./tcp_solver",
       "passed": true,
       "detail": "表 A 期望值分子 -13733780 ÷ 407170400，與已發布資料相同",
-      "durationMs": 2063
+      "durationMs": 2014
      },
      {
       "name": "三張撲克 Ante/Play Python（numpy）獨立重算並比對 C 結果",
       "command": "python3 python/tcp_check.py",
       "passed": true,
       "detail": "C 與 Python 結果完全一致",
-      "durationMs": 1249
+      "durationMs": 1072
      },
      {
       "name": "電子撲克 C 求解器重新編譯、執行並比對",
       "command": "cc -O2 python/vp_solver.c && ./vp_solver",
       "passed": true,
       "detail": "9/6 返還率 0.995439044、8/5 0.972984338，與已發布資料相同",
-      "durationMs": 8557
+      "durationMs": 9499
      }
     ]
    },
@@ -2043,9 +2043,9 @@
   },
   {
    "researchId": "roulette-fr-prison",
-   "siteVersion": "V3.1",
-   "buildTime": "2026-12-09T16:45:16.328Z",
-   "sourceCommit": "50e38b44e19be4b474d4be6451dcea922debcff2",
+   "siteVersion": "V4.1",
+   "buildTime": "2026-12-11T13:32:16.548Z",
+   "sourceCommit": "38e42101111dca58b9c366f2c8a441e7d546c26f",
    "game": "輪盤",
    "bet": "紅／黑（En Prison）",
    "ruleVersion": "法式單零・單次入獄、再遇零即輸",
@@ -2133,7 +2133,7 @@
     "python/oi_math.py"
    ],
    "tests": {
-    "runAt": "2026-12-09T16:45:15.921Z",
+    "runAt": "2026-12-11T13:32:16.235Z",
     "passed": 8,
     "total": 8,
     "results": [
@@ -2142,56 +2142,56 @@
       "command": "npx tsc --noEmit",
       "passed": true,
       "detail": "0 個型別錯誤",
-      "durationMs": 7586
+      "durationMs": 10210
      },
      {
       "name": "TypeScript 數學引擎單元測試（Vitest）",
       "command": "npx vitest run",
       "passed": true,
-      "detail": "45/45 項通過",
-      "durationMs": 4833
+      "detail": "57/57 項通過",
+      "durationMs": 5927
      },
      {
       "name": "Python 數學測試（pytest）",
       "command": "python3 -m pytest -q python/",
       "passed": true,
       "detail": "11 項通過",
-      "durationMs": 8565
+      "durationMs": 10960
      },
      {
       "name": "Python Fraction 交叉核算（31 項）重新計算並比對",
       "command": "python3 python/oi_math.py",
       "passed": true,
       "detail": "31 項，與網站使用的 python-crosscheck.json 完全相同",
-      "durationMs": 1030
+      "durationMs": 1080
      },
      {
       "name": "21 點無限副牌模型（Python）重新計算並比對",
       "command": "python3 python/blackjack_inf.py",
       "passed": true,
       "detail": "S17 莊家優勢 0.570388%、H17 0.789211%，與已發布資料相同",
-      "durationMs": 2329
+      "durationMs": 2717
      },
      {
       "name": "三張撲克 Ante/Play C 求解器重新編譯、執行並比對",
       "command": "cc -O2 python/tcp_solver.c && ./tcp_solver",
       "passed": true,
       "detail": "表 A 期望值分子 -13733780 ÷ 407170400，與已發布資料相同",
-      "durationMs": 2063
+      "durationMs": 2014
      },
      {
       "name": "三張撲克 Ante/Play Python（numpy）獨立重算並比對 C 結果",
       "command": "python3 python/tcp_check.py",
       "passed": true,
       "detail": "C 與 Python 結果完全一致",
-      "durationMs": 1249
+      "durationMs": 1072
      },
      {
       "name": "電子撲克 C 求解器重新編譯、執行並比對",
       "command": "cc -O2 python/vp_solver.c && ./vp_solver",
       "passed": true,
       "detail": "9/6 返還率 0.995439044、8/5 0.972984338，與已發布資料相同",
-      "durationMs": 8557
+      "durationMs": 9499
      }
     ]
    },
@@ -2215,9 +2215,9 @@
   },
   {
    "researchId": "roulette-us-even",
-   "siteVersion": "V3.1",
-   "buildTime": "2026-12-09T16:45:16.328Z",
-   "sourceCommit": "50e38b44e19be4b474d4be6451dcea922debcff2",
+   "siteVersion": "V4.1",
+   "buildTime": "2026-12-11T13:32:16.548Z",
+   "sourceCommit": "38e42101111dca58b9c366f2c8a441e7d546c26f",
    "game": "輪盤",
    "bet": "紅／黑（1:1）",
    "ruleVersion": "美式雙零・遇零全輸",
@@ -2295,7 +2295,7 @@
     "python/oi_math.py"
    ],
    "tests": {
-    "runAt": "2026-12-09T16:45:15.921Z",
+    "runAt": "2026-12-11T13:32:16.235Z",
     "passed": 8,
     "total": 8,
     "results": [
@@ -2304,56 +2304,56 @@
       "command": "npx tsc --noEmit",
       "passed": true,
       "detail": "0 個型別錯誤",
-      "durationMs": 7586
+      "durationMs": 10210
      },
      {
       "name": "TypeScript 數學引擎單元測試（Vitest）",
       "command": "npx vitest run",
       "passed": true,
-      "detail": "45/45 項通過",
-      "durationMs": 4833
+      "detail": "57/57 項通過",
+      "durationMs": 5927
      },
      {
       "name": "Python 數學測試（pytest）",
       "command": "python3 -m pytest -q python/",
       "passed": true,
       "detail": "11 項通過",
-      "durationMs": 8565
+      "durationMs": 10960
      },
      {
       "name": "Python Fraction 交叉核算（31 項）重新計算並比對",
       "command": "python3 python/oi_math.py",
       "passed": true,
       "detail": "31 項，與網站使用的 python-crosscheck.json 完全相同",
-      "durationMs": 1030
+      "durationMs": 1080
      },
      {
       "name": "21 點無限副牌模型（Python）重新計算並比對",
       "command": "python3 python/blackjack_inf.py",
       "passed": true,
       "detail": "S17 莊家優勢 0.570388%、H17 0.789211%，與已發布資料相同",
-      "durationMs": 2329
+      "durationMs": 2717
      },
      {
       "name": "三張撲克 Ante/Play C 求解器重新編譯、執行並比對",
       "command": "cc -O2 python/tcp_solver.c && ./tcp_solver",
       "passed": true,
       "detail": "表 A 期望值分子 -13733780 ÷ 407170400，與已發布資料相同",
-      "durationMs": 2063
+      "durationMs": 2014
      },
      {
       "name": "三張撲克 Ante/Play Python（numpy）獨立重算並比對 C 結果",
       "command": "python3 python/tcp_check.py",
       "passed": true,
       "detail": "C 與 Python 結果完全一致",
-      "durationMs": 1249
+      "durationMs": 1072
      },
      {
       "name": "電子撲克 C 求解器重新編譯、執行並比對",
       "command": "cc -O2 python/vp_solver.c && ./vp_solver",
       "passed": true,
       "detail": "9/6 返還率 0.995439044、8/5 0.972984338，與已發布資料相同",
-      "durationMs": 8557
+      "durationMs": 9499
      }
     ]
    },
@@ -2376,9 +2376,9 @@
   },
   {
    "researchId": "roulette-us-topline",
-   "siteVersion": "V3.1",
-   "buildTime": "2026-12-09T16:45:16.328Z",
-   "sourceCommit": "50e38b44e19be4b474d4be6451dcea922debcff2",
+   "siteVersion": "V4.1",
+   "buildTime": "2026-12-11T13:32:16.548Z",
+   "sourceCommit": "38e42101111dca58b9c366f2c8a441e7d546c26f",
    "game": "輪盤",
    "bet": "五號線 0-00-1-2-3（6:1）",
    "ruleVersion": "美式雙零",
@@ -2456,7 +2456,7 @@
     "python/oi_math.py"
    ],
    "tests": {
-    "runAt": "2026-12-09T16:45:15.921Z",
+    "runAt": "2026-12-11T13:32:16.235Z",
     "passed": 8,
     "total": 8,
     "results": [
@@ -2465,56 +2465,56 @@
       "command": "npx tsc --noEmit",
       "passed": true,
       "detail": "0 個型別錯誤",
-      "durationMs": 7586
+      "durationMs": 10210
      },
      {
       "name": "TypeScript 數學引擎單元測試（Vitest）",
       "command": "npx vitest run",
       "passed": true,
-      "detail": "45/45 項通過",
-      "durationMs": 4833
+      "detail": "57/57 項通過",
+      "durationMs": 5927
      },
      {
       "name": "Python 數學測試（pytest）",
       "command": "python3 -m pytest -q python/",
       "passed": true,
       "detail": "11 項通過",
-      "durationMs": 8565
+      "durationMs": 10960
      },
      {
       "name": "Python Fraction 交叉核算（31 項）重新計算並比對",
       "command": "python3 python/oi_math.py",
       "passed": true,
       "detail": "31 項，與網站使用的 python-crosscheck.json 完全相同",
-      "durationMs": 1030
+      "durationMs": 1080
      },
      {
       "name": "21 點無限副牌模型（Python）重新計算並比對",
       "command": "python3 python/blackjack_inf.py",
       "passed": true,
       "detail": "S17 莊家優勢 0.570388%、H17 0.789211%，與已發布資料相同",
-      "durationMs": 2329
+      "durationMs": 2717
      },
      {
       "name": "三張撲克 Ante/Play C 求解器重新編譯、執行並比對",
       "command": "cc -O2 python/tcp_solver.c && ./tcp_solver",
       "passed": true,
       "detail": "表 A 期望值分子 -13733780 ÷ 407170400，與已發布資料相同",
-      "durationMs": 2063
+      "durationMs": 2014
      },
      {
       "name": "三張撲克 Ante/Play Python（numpy）獨立重算並比對 C 結果",
       "command": "python3 python/tcp_check.py",
       "passed": true,
       "detail": "C 與 Python 結果完全一致",
-      "durationMs": 1249
+      "durationMs": 1072
      },
      {
       "name": "電子撲克 C 求解器重新編譯、執行並比對",
       "command": "cc -O2 python/vp_solver.c && ./vp_solver",
       "passed": true,
       "detail": "9/6 返還率 0.995439044、8/5 0.972984338，與已發布資料相同",
-      "durationMs": 8557
+      "durationMs": 9499
      }
     ]
    },
@@ -2537,9 +2537,9 @@
   },
   {
    "researchId": "roulette-3z-even",
-   "siteVersion": "V3.1",
-   "buildTime": "2026-12-09T16:45:16.328Z",
-   "sourceCommit": "50e38b44e19be4b474d4be6451dcea922debcff2",
+   "siteVersion": "V4.1",
+   "buildTime": "2026-12-11T13:32:16.548Z",
+   "sourceCommit": "38e42101111dca58b9c366f2c8a441e7d546c26f",
    "game": "輪盤",
    "bet": "紅／黑（1:1）",
    "ruleVersion": "三零輪盤・遇零全輸",
@@ -2607,7 +2607,7 @@
     "python/oi_math.py"
    ],
    "tests": {
-    "runAt": "2026-12-09T16:45:15.921Z",
+    "runAt": "2026-12-11T13:32:16.235Z",
     "passed": 8,
     "total": 8,
     "results": [
@@ -2616,56 +2616,56 @@
       "command": "npx tsc --noEmit",
       "passed": true,
       "detail": "0 個型別錯誤",
-      "durationMs": 7586
+      "durationMs": 10210
      },
      {
       "name": "TypeScript 數學引擎單元測試（Vitest）",
       "command": "npx vitest run",
       "passed": true,
-      "detail": "45/45 項通過",
-      "durationMs": 4833
+      "detail": "57/57 項通過",
+      "durationMs": 5927
      },
      {
       "name": "Python 數學測試（pytest）",
       "command": "python3 -m pytest -q python/",
       "passed": true,
       "detail": "11 項通過",
-      "durationMs": 8565
+      "durationMs": 10960
      },
      {
       "name": "Python Fraction 交叉核算（31 項）重新計算並比對",
       "command": "python3 python/oi_math.py",
       "passed": true,
       "detail": "31 項，與網站使用的 python-crosscheck.json 完全相同",
-      "durationMs": 1030
+      "durationMs": 1080
      },
      {
       "name": "21 點無限副牌模型（Python）重新計算並比對",
       "command": "python3 python/blackjack_inf.py",
       "passed": true,
       "detail": "S17 莊家優勢 0.570388%、H17 0.789211%，與已發布資料相同",
-      "durationMs": 2329
+      "durationMs": 2717
      },
      {
       "name": "三張撲克 Ante/Play C 求解器重新編譯、執行並比對",
       "command": "cc -O2 python/tcp_solver.c && ./tcp_solver",
       "passed": true,
       "detail": "表 A 期望值分子 -13733780 ÷ 407170400，與已發布資料相同",
-      "durationMs": 2063
+      "durationMs": 2014
      },
      {
       "name": "三張撲克 Ante/Play Python（numpy）獨立重算並比對 C 結果",
       "command": "python3 python/tcp_check.py",
       "passed": true,
       "detail": "C 與 Python 結果完全一致",
-      "durationMs": 1249
+      "durationMs": 1072
      },
      {
       "name": "電子撲克 C 求解器重新編譯、執行並比對",
       "command": "cc -O2 python/vp_solver.c && ./vp_solver",
       "passed": true,
       "detail": "9/6 返還率 0.995439044、8/5 0.972984338，與已發布資料相同",
-      "durationMs": 8557
+      "durationMs": 9499
      }
     ]
    },
@@ -2689,9 +2689,9 @@
   },
   {
    "researchId": "bigsix-co-1",
-   "siteVersion": "V3.1",
-   "buildTime": "2026-12-09T16:45:16.328Z",
-   "sourceCommit": "50e38b44e19be4b474d4be6451dcea922debcff2",
+   "siteVersion": "V4.1",
+   "buildTime": "2026-12-11T13:32:16.548Z",
+   "sourceCommit": "38e42101111dca58b9c366f2c8a441e7d546c26f",
    "game": "大六輪",
    "bet": "$1（1:1）",
    "ruleVersion": "美國科羅拉多州 Rule 27・54 格（23/15/8/4/2/1/1）",
@@ -2791,7 +2791,7 @@
     "python/oi_math.py"
    ],
    "tests": {
-    "runAt": "2026-12-09T16:45:15.921Z",
+    "runAt": "2026-12-11T13:32:16.235Z",
     "passed": 8,
     "total": 8,
     "results": [
@@ -2800,56 +2800,56 @@
       "command": "npx tsc --noEmit",
       "passed": true,
       "detail": "0 個型別錯誤",
-      "durationMs": 7586
+      "durationMs": 10210
      },
      {
       "name": "TypeScript 數學引擎單元測試（Vitest）",
       "command": "npx vitest run",
       "passed": true,
-      "detail": "45/45 項通過",
-      "durationMs": 4833
+      "detail": "57/57 項通過",
+      "durationMs": 5927
      },
      {
       "name": "Python 數學測試（pytest）",
       "command": "python3 -m pytest -q python/",
       "passed": true,
       "detail": "11 項通過",
-      "durationMs": 8565
+      "durationMs": 10960
      },
      {
       "name": "Python Fraction 交叉核算（31 項）重新計算並比對",
       "command": "python3 python/oi_math.py",
       "passed": true,
       "detail": "31 項，與網站使用的 python-crosscheck.json 完全相同",
-      "durationMs": 1030
+      "durationMs": 1080
      },
      {
       "name": "21 點無限副牌模型（Python）重新計算並比對",
       "command": "python3 python/blackjack_inf.py",
       "passed": true,
       "detail": "S17 莊家優勢 0.570388%、H17 0.789211%，與已發布資料相同",
-      "durationMs": 2329
+      "durationMs": 2717
      },
      {
       "name": "三張撲克 Ante/Play C 求解器重新編譯、執行並比對",
       "command": "cc -O2 python/tcp_solver.c && ./tcp_solver",
       "passed": true,
       "detail": "表 A 期望值分子 -13733780 ÷ 407170400，與已發布資料相同",
-      "durationMs": 2063
+      "durationMs": 2014
      },
      {
       "name": "三張撲克 Ante/Play Python（numpy）獨立重算並比對 C 結果",
       "command": "python3 python/tcp_check.py",
       "passed": true,
       "detail": "C 與 Python 結果完全一致",
-      "durationMs": 1249
+      "durationMs": 1072
      },
      {
       "name": "電子撲克 C 求解器重新編譯、執行並比對",
       "command": "cc -O2 python/vp_solver.c && ./vp_solver",
       "passed": true,
       "detail": "9/6 返還率 0.995439044、8/5 0.972984338，與已發布資料相同",
-      "durationMs": 8557
+      "durationMs": 9499
      }
     ]
    },
@@ -2873,9 +2873,9 @@
   },
   {
    "researchId": "bigsix-co-2",
-   "siteVersion": "V3.1",
-   "buildTime": "2026-12-09T16:45:16.328Z",
-   "sourceCommit": "50e38b44e19be4b474d4be6451dcea922debcff2",
+   "siteVersion": "V4.1",
+   "buildTime": "2026-12-11T13:32:16.548Z",
+   "sourceCommit": "38e42101111dca58b9c366f2c8a441e7d546c26f",
    "game": "大六輪",
    "bet": "$2（2:1）",
    "ruleVersion": "美國科羅拉多州 Rule 27・54 格（23/15/8/4/2/1/1）",
@@ -2966,7 +2966,7 @@
     "python/oi_math.py"
    ],
    "tests": {
-    "runAt": "2026-12-09T16:45:15.921Z",
+    "runAt": "2026-12-11T13:32:16.235Z",
     "passed": 8,
     "total": 8,
     "results": [
@@ -2975,56 +2975,56 @@
       "command": "npx tsc --noEmit",
       "passed": true,
       "detail": "0 個型別錯誤",
-      "durationMs": 7586
+      "durationMs": 10210
      },
      {
       "name": "TypeScript 數學引擎單元測試（Vitest）",
       "command": "npx vitest run",
       "passed": true,
-      "detail": "45/45 項通過",
-      "durationMs": 4833
+      "detail": "57/57 項通過",
+      "durationMs": 5927
      },
      {
       "name": "Python 數學測試（pytest）",
       "command": "python3 -m pytest -q python/",
       "passed": true,
       "detail": "11 項通過",
-      "durationMs": 8565
+      "durationMs": 10960
      },
      {
       "name": "Python Fraction 交叉核算（31 項）重新計算並比對",
       "command": "python3 python/oi_math.py",
       "passed": true,
       "detail": "31 項，與網站使用的 python-crosscheck.json 完全相同",
-      "durationMs": 1030
+      "durationMs": 1080
      },
      {
       "name": "21 點無限副牌模型（Python）重新計算並比對",
       "command": "python3 python/blackjack_inf.py",
       "passed": true,
       "detail": "S17 莊家優勢 0.570388%、H17 0.789211%，與已發布資料相同",
-      "durationMs": 2329
+      "durationMs": 2717
      },
      {
       "name": "三張撲克 Ante/Play C 求解器重新編譯、執行並比對",
       "command": "cc -O2 python/tcp_solver.c && ./tcp_solver",
       "passed": true,
       "detail": "表 A 期望值分子 -13733780 ÷ 407170400，與已發布資料相同",
-      "durationMs": 2063
+      "durationMs": 2014
      },
      {
       "name": "三張撲克 Ante/Play Python（numpy）獨立重算並比對 C 結果",
       "command": "python3 python/tcp_check.py",
       "passed": true,
       "detail": "C 與 Python 結果完全一致",
-      "durationMs": 1249
+      "durationMs": 1072
      },
      {
       "name": "電子撲克 C 求解器重新編譯、執行並比對",
       "command": "cc -O2 python/vp_solver.c && ./vp_solver",
       "passed": true,
       "detail": "9/6 返還率 0.995439044、8/5 0.972984338，與已發布資料相同",
-      "durationMs": 8557
+      "durationMs": 9499
      }
     ]
    },
@@ -3048,9 +3048,9 @@
   },
   {
    "researchId": "bigsix-co-5",
-   "siteVersion": "V3.1",
-   "buildTime": "2026-12-09T16:45:16.328Z",
-   "sourceCommit": "50e38b44e19be4b474d4be6451dcea922debcff2",
+   "siteVersion": "V4.1",
+   "buildTime": "2026-12-11T13:32:16.548Z",
+   "sourceCommit": "38e42101111dca58b9c366f2c8a441e7d546c26f",
    "game": "大六輪",
    "bet": "$5（5:1）",
    "ruleVersion": "美國科羅拉多州 Rule 27・54 格（23/15/8/4/2/1/1）",
@@ -3141,7 +3141,7 @@
     "python/oi_math.py"
    ],
    "tests": {
-    "runAt": "2026-12-09T16:45:15.921Z",
+    "runAt": "2026-12-11T13:32:16.235Z",
     "passed": 8,
     "total": 8,
     "results": [
@@ -3150,56 +3150,56 @@
       "command": "npx tsc --noEmit",
       "passed": true,
       "detail": "0 個型別錯誤",
-      "durationMs": 7586
+      "durationMs": 10210
      },
      {
       "name": "TypeScript 數學引擎單元測試（Vitest）",
       "command": "npx vitest run",
       "passed": true,
-      "detail": "45/45 項通過",
-      "durationMs": 4833
+      "detail": "57/57 項通過",
+      "durationMs": 5927
      },
      {
       "name": "Python 數學測試（pytest）",
       "command": "python3 -m pytest -q python/",
       "passed": true,
       "detail": "11 項通過",
-      "durationMs": 8565
+      "durationMs": 10960
      },
      {
       "name": "Python Fraction 交叉核算（31 項）重新計算並比對",
       "command": "python3 python/oi_math.py",
       "passed": true,
       "detail": "31 項，與網站使用的 python-crosscheck.json 完全相同",
-      "durationMs": 1030
+      "durationMs": 1080
      },
      {
       "name": "21 點無限副牌模型（Python）重新計算並比對",
       "command": "python3 python/blackjack_inf.py",
       "passed": true,
       "detail": "S17 莊家優勢 0.570388%、H17 0.789211%，與已發布資料相同",
-      "durationMs": 2329
+      "durationMs": 2717
      },
      {
       "name": "三張撲克 Ante/Play C 求解器重新編譯、執行並比對",
       "command": "cc -O2 python/tcp_solver.c && ./tcp_solver",
       "passed": true,
       "detail": "表 A 期望值分子 -13733780 ÷ 407170400，與已發布資料相同",
-      "durationMs": 2063
+      "durationMs": 2014
      },
      {
       "name": "三張撲克 Ante/Play Python（numpy）獨立重算並比對 C 結果",
       "command": "python3 python/tcp_check.py",
       "passed": true,
       "detail": "C 與 Python 結果完全一致",
-      "durationMs": 1249
+      "durationMs": 1072
      },
      {
       "name": "電子撲克 C 求解器重新編譯、執行並比對",
       "command": "cc -O2 python/vp_solver.c && ./vp_solver",
       "passed": true,
       "detail": "9/6 返還率 0.995439044、8/5 0.972984338，與已發布資料相同",
-      "durationMs": 8557
+      "durationMs": 9499
      }
     ]
    },
@@ -3223,9 +3223,9 @@
   },
   {
    "researchId": "bigsix-co-10",
-   "siteVersion": "V3.1",
-   "buildTime": "2026-12-09T16:45:16.328Z",
-   "sourceCommit": "50e38b44e19be4b474d4be6451dcea922debcff2",
+   "siteVersion": "V4.1",
+   "buildTime": "2026-12-11T13:32:16.548Z",
+   "sourceCommit": "38e42101111dca58b9c366f2c8a441e7d546c26f",
    "game": "大六輪",
    "bet": "$10（10:1）",
    "ruleVersion": "美國科羅拉多州 Rule 27・54 格（23/15/8/4/2/1/1）",
@@ -3316,7 +3316,7 @@
     "python/oi_math.py"
    ],
    "tests": {
-    "runAt": "2026-12-09T16:45:15.921Z",
+    "runAt": "2026-12-11T13:32:16.235Z",
     "passed": 8,
     "total": 8,
     "results": [
@@ -3325,56 +3325,56 @@
       "command": "npx tsc --noEmit",
       "passed": true,
       "detail": "0 個型別錯誤",
-      "durationMs": 7586
+      "durationMs": 10210
      },
      {
       "name": "TypeScript 數學引擎單元測試（Vitest）",
       "command": "npx vitest run",
       "passed": true,
-      "detail": "45/45 項通過",
-      "durationMs": 4833
+      "detail": "57/57 項通過",
+      "durationMs": 5927
      },
      {
       "name": "Python 數學測試（pytest）",
       "command": "python3 -m pytest -q python/",
       "passed": true,
       "detail": "11 項通過",
-      "durationMs": 8565
+      "durationMs": 10960
      },
      {
       "name": "Python Fraction 交叉核算（31 項）重新計算並比對",
       "command": "python3 python/oi_math.py",
       "passed": true,
       "detail": "31 項，與網站使用的 python-crosscheck.json 完全相同",
-      "durationMs": 1030
+      "durationMs": 1080
      },
      {
       "name": "21 點無限副牌模型（Python）重新計算並比對",
       "command": "python3 python/blackjack_inf.py",
       "passed": true,
       "detail": "S17 莊家優勢 0.570388%、H17 0.789211%，與已發布資料相同",
-      "durationMs": 2329
+      "durationMs": 2717
      },
      {
       "name": "三張撲克 Ante/Play C 求解器重新編譯、執行並比對",
       "command": "cc -O2 python/tcp_solver.c && ./tcp_solver",
       "passed": true,
       "detail": "表 A 期望值分子 -13733780 ÷ 407170400，與已發布資料相同",
-      "durationMs": 2063
+      "durationMs": 2014
      },
      {
       "name": "三張撲克 Ante/Play Python（numpy）獨立重算並比對 C 結果",
       "command": "python3 python/tcp_check.py",
       "passed": true,
       "detail": "C 與 Python 結果完全一致",
-      "durationMs": 1249
+      "durationMs": 1072
      },
      {
       "name": "電子撲克 C 求解器重新編譯、執行並比對",
       "command": "cc -O2 python/vp_solver.c && ./vp_solver",
       "passed": true,
       "detail": "9/6 返還率 0.995439044、8/5 0.972984338，與已發布資料相同",
-      "durationMs": 8557
+      "durationMs": 9499
      }
     ]
    },
@@ -3398,9 +3398,9 @@
   },
   {
    "researchId": "bigsix-co-20",
-   "siteVersion": "V3.1",
-   "buildTime": "2026-12-09T16:45:16.328Z",
-   "sourceCommit": "50e38b44e19be4b474d4be6451dcea922debcff2",
+   "siteVersion": "V4.1",
+   "buildTime": "2026-12-11T13:32:16.548Z",
+   "sourceCommit": "38e42101111dca58b9c366f2c8a441e7d546c26f",
    "game": "大六輪",
    "bet": "$20（20:1）",
    "ruleVersion": "美國科羅拉多州 Rule 27・54 格（23/15/8/4/2/1/1）",
@@ -3491,7 +3491,7 @@
     "python/oi_math.py"
    ],
    "tests": {
-    "runAt": "2026-12-09T16:45:15.921Z",
+    "runAt": "2026-12-11T13:32:16.235Z",
     "passed": 8,
     "total": 8,
     "results": [
@@ -3500,56 +3500,56 @@
       "command": "npx tsc --noEmit",
       "passed": true,
       "detail": "0 個型別錯誤",
-      "durationMs": 7586
+      "durationMs": 10210
      },
      {
       "name": "TypeScript 數學引擎單元測試（Vitest）",
       "command": "npx vitest run",
       "passed": true,
-      "detail": "45/45 項通過",
-      "durationMs": 4833
+      "detail": "57/57 項通過",
+      "durationMs": 5927
      },
      {
       "name": "Python 數學測試（pytest）",
       "command": "python3 -m pytest -q python/",
       "passed": true,
       "detail": "11 項通過",
-      "durationMs": 8565
+      "durationMs": 10960
      },
      {
       "name": "Python Fraction 交叉核算（31 項）重新計算並比對",
       "command": "python3 python/oi_math.py",
       "passed": true,
       "detail": "31 項，與網站使用的 python-crosscheck.json 完全相同",
-      "durationMs": 1030
+      "durationMs": 1080
      },
      {
       "name": "21 點無限副牌模型（Python）重新計算並比對",
       "command": "python3 python/blackjack_inf.py",
       "passed": true,
       "detail": "S17 莊家優勢 0.570388%、H17 0.789211%，與已發布資料相同",
-      "durationMs": 2329
+      "durationMs": 2717
      },
      {
       "name": "三張撲克 Ante/Play C 求解器重新編譯、執行並比對",
       "command": "cc -O2 python/tcp_solver.c && ./tcp_solver",
       "passed": true,
       "detail": "表 A 期望值分子 -13733780 ÷ 407170400，與已發布資料相同",
-      "durationMs": 2063
+      "durationMs": 2014
      },
      {
       "name": "三張撲克 Ante/Play Python（numpy）獨立重算並比對 C 結果",
       "command": "python3 python/tcp_check.py",
       "passed": true,
       "detail": "C 與 Python 結果完全一致",
-      "durationMs": 1249
+      "durationMs": 1072
      },
      {
       "name": "電子撲克 C 求解器重新編譯、執行並比對",
       "command": "cc -O2 python/vp_solver.c && ./vp_solver",
       "passed": true,
       "detail": "9/6 返還率 0.995439044、8/5 0.972984338，與已發布資料相同",
-      "durationMs": 8557
+      "durationMs": 9499
      }
     ]
    },
@@ -3573,9 +3573,9 @@
   },
   {
    "researchId": "bigsix-co-joker45",
-   "siteVersion": "V3.1",
-   "buildTime": "2026-12-09T16:45:16.328Z",
-   "sourceCommit": "50e38b44e19be4b474d4be6451dcea922debcff2",
+   "siteVersion": "V4.1",
+   "buildTime": "2026-12-11T13:32:16.548Z",
+   "sourceCommit": "38e42101111dca58b9c366f2c8a441e7d546c26f",
    "game": "大六輪",
    "bet": "Joker（45:1）（45:1）",
    "ruleVersion": "美國科羅拉多州 Rule 27・54 格（23/15/8/4/2/1/1）",
@@ -3651,7 +3651,7 @@
     "python/oi_math.py"
    ],
    "tests": {
-    "runAt": "2026-12-09T16:45:15.921Z",
+    "runAt": "2026-12-11T13:32:16.235Z",
     "passed": 8,
     "total": 8,
     "results": [
@@ -3660,56 +3660,56 @@
       "command": "npx tsc --noEmit",
       "passed": true,
       "detail": "0 個型別錯誤",
-      "durationMs": 7586
+      "durationMs": 10210
      },
      {
       "name": "TypeScript 數學引擎單元測試（Vitest）",
       "command": "npx vitest run",
       "passed": true,
-      "detail": "45/45 項通過",
-      "durationMs": 4833
+      "detail": "57/57 項通過",
+      "durationMs": 5927
      },
      {
       "name": "Python 數學測試（pytest）",
       "command": "python3 -m pytest -q python/",
       "passed": true,
       "detail": "11 項通過",
-      "durationMs": 8565
+      "durationMs": 10960
      },
      {
       "name": "Python Fraction 交叉核算（31 項）重新計算並比對",
       "command": "python3 python/oi_math.py",
       "passed": true,
       "detail": "31 項，與網站使用的 python-crosscheck.json 完全相同",
-      "durationMs": 1030
+      "durationMs": 1080
      },
      {
       "name": "21 點無限副牌模型（Python）重新計算並比對",
       "command": "python3 python/blackjack_inf.py",
       "passed": true,
       "detail": "S17 莊家優勢 0.570388%、H17 0.789211%，與已發布資料相同",
-      "durationMs": 2329
+      "durationMs": 2717
      },
      {
       "name": "三張撲克 Ante/Play C 求解器重新編譯、執行並比對",
       "command": "cc -O2 python/tcp_solver.c && ./tcp_solver",
       "passed": true,
       "detail": "表 A 期望值分子 -13733780 ÷ 407170400，與已發布資料相同",
-      "durationMs": 2063
+      "durationMs": 2014
      },
      {
       "name": "三張撲克 Ante/Play Python（numpy）獨立重算並比對 C 結果",
       "command": "python3 python/tcp_check.py",
       "passed": true,
       "detail": "C 與 Python 結果完全一致",
-      "durationMs": 1249
+      "durationMs": 1072
      },
      {
       "name": "電子撲克 C 求解器重新編譯、執行並比對",
       "command": "cc -O2 python/vp_solver.c && ./vp_solver",
       "passed": true,
       "detail": "9/6 返還率 0.995439044、8/5 0.972984338，與已發布資料相同",
-      "durationMs": 8557
+      "durationMs": 9499
      }
     ]
    },
@@ -3734,9 +3734,9 @@
   },
   {
    "researchId": "bigsix-alt-1",
-   "siteVersion": "V3.1",
-   "buildTime": "2026-12-09T16:45:16.328Z",
-   "sourceCommit": "50e38b44e19be4b474d4be6451dcea922debcff2",
+   "siteVersion": "V4.1",
+   "buildTime": "2026-12-11T13:32:16.548Z",
+   "sourceCommit": "38e42101111dca58b9c366f2c8a441e7d546c26f",
    "game": "大六輪",
    "bet": "$1（1:1）",
    "ruleVersion": "常見第三方版本・54 格中 24 格 $1",
@@ -3796,7 +3796,7 @@
     "python/oi_math.py"
    ],
    "tests": {
-    "runAt": "2026-12-09T16:45:15.921Z",
+    "runAt": "2026-12-11T13:32:16.235Z",
     "passed": 8,
     "total": 8,
     "results": [
@@ -3805,56 +3805,56 @@
       "command": "npx tsc --noEmit",
       "passed": true,
       "detail": "0 個型別錯誤",
-      "durationMs": 7586
+      "durationMs": 10210
      },
      {
       "name": "TypeScript 數學引擎單元測試（Vitest）",
       "command": "npx vitest run",
       "passed": true,
-      "detail": "45/45 項通過",
-      "durationMs": 4833
+      "detail": "57/57 項通過",
+      "durationMs": 5927
      },
      {
       "name": "Python 數學測試（pytest）",
       "command": "python3 -m pytest -q python/",
       "passed": true,
       "detail": "11 項通過",
-      "durationMs": 8565
+      "durationMs": 10960
      },
      {
       "name": "Python Fraction 交叉核算（31 項）重新計算並比對",
       "command": "python3 python/oi_math.py",
       "passed": true,
       "detail": "31 項，與網站使用的 python-crosscheck.json 完全相同",
-      "durationMs": 1030
+      "durationMs": 1080
      },
      {
       "name": "21 點無限副牌模型（Python）重新計算並比對",
       "command": "python3 python/blackjack_inf.py",
       "passed": true,
       "detail": "S17 莊家優勢 0.570388%、H17 0.789211%，與已發布資料相同",
-      "durationMs": 2329
+      "durationMs": 2717
      },
      {
       "name": "三張撲克 Ante/Play C 求解器重新編譯、執行並比對",
       "command": "cc -O2 python/tcp_solver.c && ./tcp_solver",
       "passed": true,
       "detail": "表 A 期望值分子 -13733780 ÷ 407170400，與已發布資料相同",
-      "durationMs": 2063
+      "durationMs": 2014
      },
      {
       "name": "三張撲克 Ante/Play Python（numpy）獨立重算並比對 C 結果",
       "command": "python3 python/tcp_check.py",
       "passed": true,
       "detail": "C 與 Python 結果完全一致",
-      "durationMs": 1249
+      "durationMs": 1072
      },
      {
       "name": "電子撲克 C 求解器重新編譯、執行並比對",
       "command": "cc -O2 python/vp_solver.c && ./vp_solver",
       "passed": true,
       "detail": "9/6 返還率 0.995439044、8/5 0.972984338，與已發布資料相同",
-      "durationMs": 8557
+      "durationMs": 9499
      }
     ]
    },
@@ -3879,9 +3879,9 @@
   },
   {
    "researchId": "sicbo-small",
-   "siteVersion": "V3.1",
-   "buildTime": "2026-12-09T16:45:16.328Z",
-   "sourceCommit": "50e38b44e19be4b474d4be6451dcea922debcff2",
+   "siteVersion": "V4.1",
+   "buildTime": "2026-12-11T13:32:16.548Z",
+   "sourceCommit": "38e42101111dca58b9c366f2c8a441e7d546c26f",
    "game": "骰寶",
    "bet": "小（圍骰通殺）",
    "ruleVersion": "3 顆骰・216 種結果",
@@ -3944,7 +3944,7 @@
     "python/oi_math.py"
    ],
    "tests": {
-    "runAt": "2026-12-09T16:45:15.921Z",
+    "runAt": "2026-12-11T13:32:16.235Z",
     "passed": 8,
     "total": 8,
     "results": [
@@ -3953,56 +3953,56 @@
       "command": "npx tsc --noEmit",
       "passed": true,
       "detail": "0 個型別錯誤",
-      "durationMs": 7586
+      "durationMs": 10210
      },
      {
       "name": "TypeScript 數學引擎單元測試（Vitest）",
       "command": "npx vitest run",
       "passed": true,
-      "detail": "45/45 項通過",
-      "durationMs": 4833
+      "detail": "57/57 項通過",
+      "durationMs": 5927
      },
      {
       "name": "Python 數學測試（pytest）",
       "command": "python3 -m pytest -q python/",
       "passed": true,
       "detail": "11 項通過",
-      "durationMs": 8565
+      "durationMs": 10960
      },
      {
       "name": "Python Fraction 交叉核算（31 項）重新計算並比對",
       "command": "python3 python/oi_math.py",
       "passed": true,
       "detail": "31 項，與網站使用的 python-crosscheck.json 完全相同",
-      "durationMs": 1030
+      "durationMs": 1080
      },
      {
       "name": "21 點無限副牌模型（Python）重新計算並比對",
       "command": "python3 python/blackjack_inf.py",
       "passed": true,
       "detail": "S17 莊家優勢 0.570388%、H17 0.789211%，與已發布資料相同",
-      "durationMs": 2329
+      "durationMs": 2717
      },
      {
       "name": "三張撲克 Ante/Play C 求解器重新編譯、執行並比對",
       "command": "cc -O2 python/tcp_solver.c && ./tcp_solver",
       "passed": true,
       "detail": "表 A 期望值分子 -13733780 ÷ 407170400，與已發布資料相同",
-      "durationMs": 2063
+      "durationMs": 2014
      },
      {
       "name": "三張撲克 Ante/Play Python（numpy）獨立重算並比對 C 結果",
       "command": "python3 python/tcp_check.py",
       "passed": true,
       "detail": "C 與 Python 結果完全一致",
-      "durationMs": 1249
+      "durationMs": 1072
      },
      {
       "name": "電子撲克 C 求解器重新編譯、執行並比對",
       "command": "cc -O2 python/vp_solver.c && ./vp_solver",
       "passed": true,
       "detail": "9/6 返還率 0.995439044、8/5 0.972984338，與已發布資料相同",
-      "durationMs": 8557
+      "durationMs": 9499
      }
     ]
    },
@@ -4016,9 +4016,9 @@
   },
   {
    "researchId": "sicbo-single",
-   "siteVersion": "V3.1",
-   "buildTime": "2026-12-09T16:45:16.328Z",
-   "sourceCommit": "50e38b44e19be4b474d4be6451dcea922debcff2",
+   "siteVersion": "V4.1",
+   "buildTime": "2026-12-11T13:32:16.548Z",
+   "sourceCommit": "38e42101111dca58b9c366f2c8a441e7d546c26f",
    "game": "骰寶",
    "bet": "單骰號碼（1/2/3 倍）",
    "ruleVersion": "3 顆骰・216 種結果",
@@ -4091,7 +4091,7 @@
     "python/oi_math.py"
    ],
    "tests": {
-    "runAt": "2026-12-09T16:45:15.921Z",
+    "runAt": "2026-12-11T13:32:16.235Z",
     "passed": 8,
     "total": 8,
     "results": [
@@ -4100,56 +4100,56 @@
       "command": "npx tsc --noEmit",
       "passed": true,
       "detail": "0 個型別錯誤",
-      "durationMs": 7586
+      "durationMs": 10210
      },
      {
       "name": "TypeScript 數學引擎單元測試（Vitest）",
       "command": "npx vitest run",
       "passed": true,
-      "detail": "45/45 項通過",
-      "durationMs": 4833
+      "detail": "57/57 項通過",
+      "durationMs": 5927
      },
      {
       "name": "Python 數學測試（pytest）",
       "command": "python3 -m pytest -q python/",
       "passed": true,
       "detail": "11 項通過",
-      "durationMs": 8565
+      "durationMs": 10960
      },
      {
       "name": "Python Fraction 交叉核算（31 項）重新計算並比對",
       "command": "python3 python/oi_math.py",
       "passed": true,
       "detail": "31 項，與網站使用的 python-crosscheck.json 完全相同",
-      "durationMs": 1030
+      "durationMs": 1080
      },
      {
       "name": "21 點無限副牌模型（Python）重新計算並比對",
       "command": "python3 python/blackjack_inf.py",
       "passed": true,
       "detail": "S17 莊家優勢 0.570388%、H17 0.789211%，與已發布資料相同",
-      "durationMs": 2329
+      "durationMs": 2717
      },
      {
       "name": "三張撲克 Ante/Play C 求解器重新編譯、執行並比對",
       "command": "cc -O2 python/tcp_solver.c && ./tcp_solver",
       "passed": true,
       "detail": "表 A 期望值分子 -13733780 ÷ 407170400，與已發布資料相同",
-      "durationMs": 2063
+      "durationMs": 2014
      },
      {
       "name": "三張撲克 Ante/Play Python（numpy）獨立重算並比對 C 結果",
       "command": "python3 python/tcp_check.py",
       "passed": true,
       "detail": "C 與 Python 結果完全一致",
-      "durationMs": 1249
+      "durationMs": 1072
      },
      {
       "name": "電子撲克 C 求解器重新編譯、執行並比對",
       "command": "cc -O2 python/vp_solver.c && ./vp_solver",
       "passed": true,
       "detail": "9/6 返還率 0.995439044、8/5 0.972984338，與已發布資料相同",
-      "durationMs": 8557
+      "durationMs": 9499
      }
     ]
    },
@@ -4163,9 +4163,9 @@
   },
   {
    "researchId": "sicbo-anytriple30",
-   "siteVersion": "V3.1",
-   "buildTime": "2026-12-09T16:45:16.328Z",
-   "sourceCommit": "50e38b44e19be4b474d4be6451dcea922debcff2",
+   "siteVersion": "V4.1",
+   "buildTime": "2026-12-11T13:32:16.548Z",
+   "sourceCommit": "38e42101111dca58b9c366f2c8a441e7d546c26f",
    "game": "骰寶",
    "bet": "全圍（30:1）",
    "ruleVersion": "示例派彩表（非特定場館）",
@@ -4228,7 +4228,7 @@
     "python/oi_math.py"
    ],
    "tests": {
-    "runAt": "2026-12-09T16:45:15.921Z",
+    "runAt": "2026-12-11T13:32:16.235Z",
     "passed": 8,
     "total": 8,
     "results": [
@@ -4237,56 +4237,56 @@
       "command": "npx tsc --noEmit",
       "passed": true,
       "detail": "0 個型別錯誤",
-      "durationMs": 7586
+      "durationMs": 10210
      },
      {
       "name": "TypeScript 數學引擎單元測試（Vitest）",
       "command": "npx vitest run",
       "passed": true,
-      "detail": "45/45 項通過",
-      "durationMs": 4833
+      "detail": "57/57 項通過",
+      "durationMs": 5927
      },
      {
       "name": "Python 數學測試（pytest）",
       "command": "python3 -m pytest -q python/",
       "passed": true,
       "detail": "11 項通過",
-      "durationMs": 8565
+      "durationMs": 10960
      },
      {
       "name": "Python Fraction 交叉核算（31 項）重新計算並比對",
       "command": "python3 python/oi_math.py",
       "passed": true,
       "detail": "31 項，與網站使用的 python-crosscheck.json 完全相同",
-      "durationMs": 1030
+      "durationMs": 1080
      },
      {
       "name": "21 點無限副牌模型（Python）重新計算並比對",
       "command": "python3 python/blackjack_inf.py",
       "passed": true,
       "detail": "S17 莊家優勢 0.570388%、H17 0.789211%，與已發布資料相同",
-      "durationMs": 2329
+      "durationMs": 2717
      },
      {
       "name": "三張撲克 Ante/Play C 求解器重新編譯、執行並比對",
       "command": "cc -O2 python/tcp_solver.c && ./tcp_solver",
       "passed": true,
       "detail": "表 A 期望值分子 -13733780 ÷ 407170400，與已發布資料相同",
-      "durationMs": 2063
+      "durationMs": 2014
      },
      {
       "name": "三張撲克 Ante/Play Python（numpy）獨立重算並比對 C 結果",
       "command": "python3 python/tcp_check.py",
       "passed": true,
       "detail": "C 與 Python 結果完全一致",
-      "durationMs": 1249
+      "durationMs": 1072
      },
      {
       "name": "電子撲克 C 求解器重新編譯、執行並比對",
       "command": "cc -O2 python/vp_solver.c && ./vp_solver",
       "passed": true,
       "detail": "9/6 返還率 0.995439044、8/5 0.972984338，與已發布資料相同",
-      "durationMs": 8557
+      "durationMs": 9499
      }
     ]
    },
@@ -4301,9 +4301,9 @@
   },
   {
    "researchId": "craps-pass",
-   "siteVersion": "V3.1",
-   "buildTime": "2026-12-09T16:45:16.328Z",
-   "sourceCommit": "50e38b44e19be4b474d4be6451dcea922debcff2",
+   "siteVersion": "V4.1",
+   "buildTime": "2026-12-11T13:32:16.548Z",
+   "sourceCommit": "38e42101111dca58b9c366f2c8a441e7d546c26f",
    "game": "花旗骰",
    "bet": "Pass Line",
    "ruleVersion": "標準 Craps",
@@ -4376,7 +4376,7 @@
     "python/oi_math.py"
    ],
    "tests": {
-    "runAt": "2026-12-09T16:45:15.921Z",
+    "runAt": "2026-12-11T13:32:16.235Z",
     "passed": 8,
     "total": 8,
     "results": [
@@ -4385,56 +4385,56 @@
       "command": "npx tsc --noEmit",
       "passed": true,
       "detail": "0 個型別錯誤",
-      "durationMs": 7586
+      "durationMs": 10210
      },
      {
       "name": "TypeScript 數學引擎單元測試（Vitest）",
       "command": "npx vitest run",
       "passed": true,
-      "detail": "45/45 項通過",
-      "durationMs": 4833
+      "detail": "57/57 項通過",
+      "durationMs": 5927
      },
      {
       "name": "Python 數學測試（pytest）",
       "command": "python3 -m pytest -q python/",
       "passed": true,
       "detail": "11 項通過",
-      "durationMs": 8565
+      "durationMs": 10960
      },
      {
       "name": "Python Fraction 交叉核算（31 項）重新計算並比對",
       "command": "python3 python/oi_math.py",
       "passed": true,
       "detail": "31 項，與網站使用的 python-crosscheck.json 完全相同",
-      "durationMs": 1030
+      "durationMs": 1080
      },
      {
       "name": "21 點無限副牌模型（Python）重新計算並比對",
       "command": "python3 python/blackjack_inf.py",
       "passed": true,
       "detail": "S17 莊家優勢 0.570388%、H17 0.789211%，與已發布資料相同",
-      "durationMs": 2329
+      "durationMs": 2717
      },
      {
       "name": "三張撲克 Ante/Play C 求解器重新編譯、執行並比對",
       "command": "cc -O2 python/tcp_solver.c && ./tcp_solver",
       "passed": true,
       "detail": "表 A 期望值分子 -13733780 ÷ 407170400，與已發布資料相同",
-      "durationMs": 2063
+      "durationMs": 2014
      },
      {
       "name": "三張撲克 Ante/Play Python（numpy）獨立重算並比對 C 結果",
       "command": "python3 python/tcp_check.py",
       "passed": true,
       "detail": "C 與 Python 結果完全一致",
-      "durationMs": 1249
+      "durationMs": 1072
      },
      {
       "name": "電子撲克 C 求解器重新編譯、執行並比對",
       "command": "cc -O2 python/vp_solver.c && ./vp_solver",
       "passed": true,
       "detail": "9/6 返還率 0.995439044、8/5 0.972984338，與已發布資料相同",
-      "durationMs": 8557
+      "durationMs": 9499
      }
     ]
    },
@@ -4448,9 +4448,9 @@
   },
   {
    "researchId": "craps-dontpass",
-   "siteVersion": "V3.1",
-   "buildTime": "2026-12-09T16:45:16.328Z",
-   "sourceCommit": "50e38b44e19be4b474d4be6451dcea922debcff2",
+   "siteVersion": "V4.1",
+   "buildTime": "2026-12-11T13:32:16.548Z",
+   "sourceCommit": "38e42101111dca58b9c366f2c8a441e7d546c26f",
    "game": "花旗骰",
    "bet": "Don't Pass（Bar 12）",
    "ruleVersion": "標準 Craps・12 點平手",
@@ -4528,7 +4528,7 @@
     "python/oi_math.py"
    ],
    "tests": {
-    "runAt": "2026-12-09T16:45:15.921Z",
+    "runAt": "2026-12-11T13:32:16.235Z",
     "passed": 8,
     "total": 8,
     "results": [
@@ -4537,56 +4537,56 @@
       "command": "npx tsc --noEmit",
       "passed": true,
       "detail": "0 個型別錯誤",
-      "durationMs": 7586
+      "durationMs": 10210
      },
      {
       "name": "TypeScript 數學引擎單元測試（Vitest）",
       "command": "npx vitest run",
       "passed": true,
-      "detail": "45/45 項通過",
-      "durationMs": 4833
+      "detail": "57/57 項通過",
+      "durationMs": 5927
      },
      {
       "name": "Python 數學測試（pytest）",
       "command": "python3 -m pytest -q python/",
       "passed": true,
       "detail": "11 項通過",
-      "durationMs": 8565
+      "durationMs": 10960
      },
      {
       "name": "Python Fraction 交叉核算（31 項）重新計算並比對",
       "command": "python3 python/oi_math.py",
       "passed": true,
       "detail": "31 項，與網站使用的 python-crosscheck.json 完全相同",
-      "durationMs": 1030
+      "durationMs": 1080
      },
      {
       "name": "21 點無限副牌模型（Python）重新計算並比對",
       "command": "python3 python/blackjack_inf.py",
       "passed": true,
       "detail": "S17 莊家優勢 0.570388%、H17 0.789211%，與已發布資料相同",
-      "durationMs": 2329
+      "durationMs": 2717
      },
      {
       "name": "三張撲克 Ante/Play C 求解器重新編譯、執行並比對",
       "command": "cc -O2 python/tcp_solver.c && ./tcp_solver",
       "passed": true,
       "detail": "表 A 期望值分子 -13733780 ÷ 407170400，與已發布資料相同",
-      "durationMs": 2063
+      "durationMs": 2014
      },
      {
       "name": "三張撲克 Ante/Play Python（numpy）獨立重算並比對 C 結果",
       "command": "python3 python/tcp_check.py",
       "passed": true,
       "detail": "C 與 Python 結果完全一致",
-      "durationMs": 1249
+      "durationMs": 1072
      },
      {
       "name": "電子撲克 C 求解器重新編譯、執行並比對",
       "command": "cc -O2 python/vp_solver.c && ./vp_solver",
       "passed": true,
       "detail": "9/6 返還率 0.995439044、8/5 0.972984338，與已發布資料相同",
-      "durationMs": 8557
+      "durationMs": 9499
      }
     ]
    },
@@ -4600,9 +4600,9 @@
   },
   {
    "researchId": "craps-any7",
-   "siteVersion": "V3.1",
-   "buildTime": "2026-12-09T16:45:16.328Z",
-   "sourceCommit": "50e38b44e19be4b474d4be6451dcea922debcff2",
+   "siteVersion": "V4.1",
+   "buildTime": "2026-12-11T13:32:16.548Z",
+   "sourceCommit": "38e42101111dca58b9c366f2c8a441e7d546c26f",
    "game": "花旗骰",
    "bet": "Any 7（4:1）",
    "ruleVersion": "標準 Craps",
@@ -4675,7 +4675,7 @@
     "python/oi_math.py"
    ],
    "tests": {
-    "runAt": "2026-12-09T16:45:15.921Z",
+    "runAt": "2026-12-11T13:32:16.235Z",
     "passed": 8,
     "total": 8,
     "results": [
@@ -4684,56 +4684,56 @@
       "command": "npx tsc --noEmit",
       "passed": true,
       "detail": "0 個型別錯誤",
-      "durationMs": 7586
+      "durationMs": 10210
      },
      {
       "name": "TypeScript 數學引擎單元測試（Vitest）",
       "command": "npx vitest run",
       "passed": true,
-      "detail": "45/45 項通過",
-      "durationMs": 4833
+      "detail": "57/57 項通過",
+      "durationMs": 5927
      },
      {
       "name": "Python 數學測試（pytest）",
       "command": "python3 -m pytest -q python/",
       "passed": true,
       "detail": "11 項通過",
-      "durationMs": 8565
+      "durationMs": 10960
      },
      {
       "name": "Python Fraction 交叉核算（31 項）重新計算並比對",
       "command": "python3 python/oi_math.py",
       "passed": true,
       "detail": "31 項，與網站使用的 python-crosscheck.json 完全相同",
-      "durationMs": 1030
+      "durationMs": 1080
      },
      {
       "name": "21 點無限副牌模型（Python）重新計算並比對",
       "command": "python3 python/blackjack_inf.py",
       "passed": true,
       "detail": "S17 莊家優勢 0.570388%、H17 0.789211%，與已發布資料相同",
-      "durationMs": 2329
+      "durationMs": 2717
      },
      {
       "name": "三張撲克 Ante/Play C 求解器重新編譯、執行並比對",
       "command": "cc -O2 python/tcp_solver.c && ./tcp_solver",
       "passed": true,
       "detail": "表 A 期望值分子 -13733780 ÷ 407170400，與已發布資料相同",
-      "durationMs": 2063
+      "durationMs": 2014
      },
      {
       "name": "三張撲克 Ante/Play Python（numpy）獨立重算並比對 C 結果",
       "command": "python3 python/tcp_check.py",
       "passed": true,
       "detail": "C 與 Python 結果完全一致",
-      "durationMs": 1249
+      "durationMs": 1072
      },
      {
       "name": "電子撲克 C 求解器重新編譯、執行並比對",
       "command": "cc -O2 python/vp_solver.c && ./vp_solver",
       "passed": true,
       "detail": "9/6 返還率 0.995439044、8/5 0.972984338，與已發布資料相同",
-      "durationMs": 8557
+      "durationMs": 9499
      }
     ]
    },
@@ -4747,9 +4747,9 @@
   },
   {
    "researchId": "tcp-pairplus-40-30-6-4-1",
-   "siteVersion": "V3.1",
-   "buildTime": "2026-12-09T16:45:16.328Z",
-   "sourceCommit": "50e38b44e19be4b474d4be6451dcea922debcff2",
+   "siteVersion": "V4.1",
+   "buildTime": "2026-12-11T13:32:16.548Z",
+   "sourceCommit": "38e42101111dca58b9c366f2c8a441e7d546c26f",
    "game": "三張撲克",
    "bet": "Pair Plus",
    "ruleVersion": "派彩表 40-30-6-4-1",
@@ -4845,7 +4845,7 @@
     "python/tcp_check.py"
    ],
    "tests": {
-    "runAt": "2026-12-09T16:45:15.921Z",
+    "runAt": "2026-12-11T13:32:16.235Z",
     "passed": 8,
     "total": 8,
     "results": [
@@ -4854,56 +4854,56 @@
       "command": "npx tsc --noEmit",
       "passed": true,
       "detail": "0 個型別錯誤",
-      "durationMs": 7586
+      "durationMs": 10210
      },
      {
       "name": "TypeScript 數學引擎單元測試（Vitest）",
       "command": "npx vitest run",
       "passed": true,
-      "detail": "45/45 項通過",
-      "durationMs": 4833
+      "detail": "57/57 項通過",
+      "durationMs": 5927
      },
      {
       "name": "Python 數學測試（pytest）",
       "command": "python3 -m pytest -q python/",
       "passed": true,
       "detail": "11 項通過",
-      "durationMs": 8565
+      "durationMs": 10960
      },
      {
       "name": "Python Fraction 交叉核算（31 項）重新計算並比對",
       "command": "python3 python/oi_math.py",
       "passed": true,
       "detail": "31 項，與網站使用的 python-crosscheck.json 完全相同",
-      "durationMs": 1030
+      "durationMs": 1080
      },
      {
       "name": "21 點無限副牌模型（Python）重新計算並比對",
       "command": "python3 python/blackjack_inf.py",
       "passed": true,
       "detail": "S17 莊家優勢 0.570388%、H17 0.789211%，與已發布資料相同",
-      "durationMs": 2329
+      "durationMs": 2717
      },
      {
       "name": "三張撲克 Ante/Play C 求解器重新編譯、執行並比對",
       "command": "cc -O2 python/tcp_solver.c && ./tcp_solver",
       "passed": true,
       "detail": "表 A 期望值分子 -13733780 ÷ 407170400，與已發布資料相同",
-      "durationMs": 2063
+      "durationMs": 2014
      },
      {
       "name": "三張撲克 Ante/Play Python（numpy）獨立重算並比對 C 結果",
       "command": "python3 python/tcp_check.py",
       "passed": true,
       "detail": "C 與 Python 結果完全一致",
-      "durationMs": 1249
+      "durationMs": 1072
      },
      {
       "name": "電子撲克 C 求解器重新編譯、執行並比對",
       "command": "cc -O2 python/vp_solver.c && ./vp_solver",
       "passed": true,
       "detail": "9/6 返還率 0.995439044、8/5 0.972984338，與已發布資料相同",
-      "durationMs": 8557
+      "durationMs": 9499
      }
     ]
    },
@@ -4928,9 +4928,9 @@
   },
   {
    "researchId": "tcp-pairplus-40-30-6-3-1",
-   "siteVersion": "V3.1",
-   "buildTime": "2026-12-09T16:45:16.328Z",
-   "sourceCommit": "50e38b44e19be4b474d4be6451dcea922debcff2",
+   "siteVersion": "V4.1",
+   "buildTime": "2026-12-11T13:32:16.548Z",
+   "sourceCommit": "38e42101111dca58b9c366f2c8a441e7d546c26f",
    "game": "三張撲克",
    "bet": "Pair Plus",
    "ruleVersion": "派彩表 40-30-6-3-1",
@@ -5026,7 +5026,7 @@
     "python/tcp_check.py"
    ],
    "tests": {
-    "runAt": "2026-12-09T16:45:15.921Z",
+    "runAt": "2026-12-11T13:32:16.235Z",
     "passed": 8,
     "total": 8,
     "results": [
@@ -5035,56 +5035,56 @@
       "command": "npx tsc --noEmit",
       "passed": true,
       "detail": "0 個型別錯誤",
-      "durationMs": 7586
+      "durationMs": 10210
      },
      {
       "name": "TypeScript 數學引擎單元測試（Vitest）",
       "command": "npx vitest run",
       "passed": true,
-      "detail": "45/45 項通過",
-      "durationMs": 4833
+      "detail": "57/57 項通過",
+      "durationMs": 5927
      },
      {
       "name": "Python 數學測試（pytest）",
       "command": "python3 -m pytest -q python/",
       "passed": true,
       "detail": "11 項通過",
-      "durationMs": 8565
+      "durationMs": 10960
      },
      {
       "name": "Python Fraction 交叉核算（31 項）重新計算並比對",
       "command": "python3 python/oi_math.py",
       "passed": true,
       "detail": "31 項，與網站使用的 python-crosscheck.json 完全相同",
-      "durationMs": 1030
+      "durationMs": 1080
      },
      {
       "name": "21 點無限副牌模型（Python）重新計算並比對",
       "command": "python3 python/blackjack_inf.py",
       "passed": true,
       "detail": "S17 莊家優勢 0.570388%、H17 0.789211%，與已發布資料相同",
-      "durationMs": 2329
+      "durationMs": 2717
      },
      {
       "name": "三張撲克 Ante/Play C 求解器重新編譯、執行並比對",
       "command": "cc -O2 python/tcp_solver.c && ./tcp_solver",
       "passed": true,
       "detail": "表 A 期望值分子 -13733780 ÷ 407170400，與已發布資料相同",
-      "durationMs": 2063
+      "durationMs": 2014
      },
      {
       "name": "三張撲克 Ante/Play Python（numpy）獨立重算並比對 C 結果",
       "command": "python3 python/tcp_check.py",
       "passed": true,
       "detail": "C 與 Python 結果完全一致",
-      "durationMs": 1249
+      "durationMs": 1072
      },
      {
       "name": "電子撲克 C 求解器重新編譯、執行並比對",
       "command": "cc -O2 python/vp_solver.c && ./vp_solver",
       "passed": true,
       "detail": "9/6 返還率 0.995439044、8/5 0.972984338，與已發布資料相同",
-      "durationMs": 8557
+      "durationMs": 9499
      }
     ]
    },
@@ -5109,9 +5109,9 @@
   },
   {
    "researchId": "tcp-ante-A",
-   "siteVersion": "V3.1",
-   "buildTime": "2026-12-09T16:45:16.328Z",
-   "sourceCommit": "50e38b44e19be4b474d4be6451dcea922debcff2",
+   "siteVersion": "V4.1",
+   "buildTime": "2026-12-11T13:32:16.548Z",
+   "sourceCommit": "38e42101111dca58b9c366f2c8a441e7d546c26f",
    "game": "三張撲克",
    "bet": "Ante＋Play（Ante Bonus 表 A：5-4-1）",
    "ruleVersion": "馬里蘭州 Standard Rules v1.4・Q 高達標・Ante Bonus 表 A",
@@ -5279,7 +5279,7 @@
     "python/tcp_check.py"
    ],
    "tests": {
-    "runAt": "2026-12-09T16:45:15.921Z",
+    "runAt": "2026-12-11T13:32:16.235Z",
     "passed": 8,
     "total": 8,
     "results": [
@@ -5288,56 +5288,56 @@
       "command": "npx tsc --noEmit",
       "passed": true,
       "detail": "0 個型別錯誤",
-      "durationMs": 7586
+      "durationMs": 10210
      },
      {
       "name": "TypeScript 數學引擎單元測試（Vitest）",
       "command": "npx vitest run",
       "passed": true,
-      "detail": "45/45 項通過",
-      "durationMs": 4833
+      "detail": "57/57 項通過",
+      "durationMs": 5927
      },
      {
       "name": "Python 數學測試（pytest）",
       "command": "python3 -m pytest -q python/",
       "passed": true,
       "detail": "11 項通過",
-      "durationMs": 8565
+      "durationMs": 10960
      },
      {
       "name": "Python Fraction 交叉核算（31 項）重新計算並比對",
       "command": "python3 python/oi_math.py",
       "passed": true,
       "detail": "31 項，與網站使用的 python-crosscheck.json 完全相同",
-      "durationMs": 1030
+      "durationMs": 1080
      },
      {
       "name": "21 點無限副牌模型（Python）重新計算並比對",
       "command": "python3 python/blackjack_inf.py",
       "passed": true,
       "detail": "S17 莊家優勢 0.570388%、H17 0.789211%，與已發布資料相同",
-      "durationMs": 2329
+      "durationMs": 2717
      },
      {
       "name": "三張撲克 Ante/Play C 求解器重新編譯、執行並比對",
       "command": "cc -O2 python/tcp_solver.c && ./tcp_solver",
       "passed": true,
       "detail": "表 A 期望值分子 -13733780 ÷ 407170400，與已發布資料相同",
-      "durationMs": 2063
+      "durationMs": 2014
      },
      {
       "name": "三張撲克 Ante/Play Python（numpy）獨立重算並比對 C 結果",
       "command": "python3 python/tcp_check.py",
       "passed": true,
       "detail": "C 與 Python 結果完全一致",
-      "durationMs": 1249
+      "durationMs": 1072
      },
      {
       "name": "電子撲克 C 求解器重新編譯、執行並比對",
       "command": "cc -O2 python/vp_solver.c && ./vp_solver",
       "passed": true,
       "detail": "9/6 返還率 0.995439044、8/5 0.972984338，與已發布資料相同",
-      "durationMs": 8557
+      "durationMs": 9499
      }
     ]
    },
@@ -5363,9 +5363,9 @@
   },
   {
    "researchId": "tcp-ante-B",
-   "siteVersion": "V3.1",
-   "buildTime": "2026-12-09T16:45:16.328Z",
-   "sourceCommit": "50e38b44e19be4b474d4be6451dcea922debcff2",
+   "siteVersion": "V4.1",
+   "buildTime": "2026-12-11T13:32:16.548Z",
+   "sourceCommit": "38e42101111dca58b9c366f2c8a441e7d546c26f",
    "game": "三張撲克",
    "bet": "Ante＋Play（Ante Bonus 表 B：5-3-1）",
    "ruleVersion": "馬里蘭州 Standard Rules v1.4・Q 高達標・Ante Bonus 表 B",
@@ -5523,7 +5523,7 @@
     "python/tcp_check.py"
    ],
    "tests": {
-    "runAt": "2026-12-09T16:45:15.921Z",
+    "runAt": "2026-12-11T13:32:16.235Z",
     "passed": 8,
     "total": 8,
     "results": [
@@ -5532,56 +5532,56 @@
       "command": "npx tsc --noEmit",
       "passed": true,
       "detail": "0 個型別錯誤",
-      "durationMs": 7586
+      "durationMs": 10210
      },
      {
       "name": "TypeScript 數學引擎單元測試（Vitest）",
       "command": "npx vitest run",
       "passed": true,
-      "detail": "45/45 項通過",
-      "durationMs": 4833
+      "detail": "57/57 項通過",
+      "durationMs": 5927
      },
      {
       "name": "Python 數學測試（pytest）",
       "command": "python3 -m pytest -q python/",
       "passed": true,
       "detail": "11 項通過",
-      "durationMs": 8565
+      "durationMs": 10960
      },
      {
       "name": "Python Fraction 交叉核算（31 項）重新計算並比對",
       "command": "python3 python/oi_math.py",
       "passed": true,
       "detail": "31 項，與網站使用的 python-crosscheck.json 完全相同",
-      "durationMs": 1030
+      "durationMs": 1080
      },
      {
       "name": "21 點無限副牌模型（Python）重新計算並比對",
       "command": "python3 python/blackjack_inf.py",
       "passed": true,
       "detail": "S17 莊家優勢 0.570388%、H17 0.789211%，與已發布資料相同",
-      "durationMs": 2329
+      "durationMs": 2717
      },
      {
       "name": "三張撲克 Ante/Play C 求解器重新編譯、執行並比對",
       "command": "cc -O2 python/tcp_solver.c && ./tcp_solver",
       "passed": true,
       "detail": "表 A 期望值分子 -13733780 ÷ 407170400，與已發布資料相同",
-      "durationMs": 2063
+      "durationMs": 2014
      },
      {
       "name": "三張撲克 Ante/Play Python（numpy）獨立重算並比對 C 結果",
       "command": "python3 python/tcp_check.py",
       "passed": true,
       "detail": "C 與 Python 結果完全一致",
-      "durationMs": 1249
+      "durationMs": 1072
      },
      {
       "name": "電子撲克 C 求解器重新編譯、執行並比對",
       "command": "cc -O2 python/vp_solver.c && ./vp_solver",
       "passed": true,
       "detail": "9/6 返還率 0.995439044、8/5 0.972984338，與已發布資料相同",
-      "durationMs": 8557
+      "durationMs": 9499
      }
     ]
    },
@@ -5606,9 +5606,9 @@
   },
   {
    "researchId": "tcp-ante-C",
-   "siteVersion": "V3.1",
-   "buildTime": "2026-12-09T16:45:16.328Z",
-   "sourceCommit": "50e38b44e19be4b474d4be6451dcea922debcff2",
+   "siteVersion": "V4.1",
+   "buildTime": "2026-12-11T13:32:16.548Z",
+   "sourceCommit": "38e42101111dca58b9c366f2c8a441e7d546c26f",
    "game": "三張撲克",
    "bet": "Ante＋Play（Ante Bonus 表 C：4-3-1）",
    "ruleVersion": "馬里蘭州 Standard Rules v1.4・Q 高達標・Ante Bonus 表 C",
@@ -5761,7 +5761,7 @@
     "python/tcp_check.py"
    ],
    "tests": {
-    "runAt": "2026-12-09T16:45:15.921Z",
+    "runAt": "2026-12-11T13:32:16.235Z",
     "passed": 8,
     "total": 8,
     "results": [
@@ -5770,56 +5770,56 @@
       "command": "npx tsc --noEmit",
       "passed": true,
       "detail": "0 個型別錯誤",
-      "durationMs": 7586
+      "durationMs": 10210
      },
      {
       "name": "TypeScript 數學引擎單元測試（Vitest）",
       "command": "npx vitest run",
       "passed": true,
-      "detail": "45/45 項通過",
-      "durationMs": 4833
+      "detail": "57/57 項通過",
+      "durationMs": 5927
      },
      {
       "name": "Python 數學測試（pytest）",
       "command": "python3 -m pytest -q python/",
       "passed": true,
       "detail": "11 項通過",
-      "durationMs": 8565
+      "durationMs": 10960
      },
      {
       "name": "Python Fraction 交叉核算（31 項）重新計算並比對",
       "command": "python3 python/oi_math.py",
       "passed": true,
       "detail": "31 項，與網站使用的 python-crosscheck.json 完全相同",
-      "durationMs": 1030
+      "durationMs": 1080
      },
      {
       "name": "21 點無限副牌模型（Python）重新計算並比對",
       "command": "python3 python/blackjack_inf.py",
       "passed": true,
       "detail": "S17 莊家優勢 0.570388%、H17 0.789211%，與已發布資料相同",
-      "durationMs": 2329
+      "durationMs": 2717
      },
      {
       "name": "三張撲克 Ante/Play C 求解器重新編譯、執行並比對",
       "command": "cc -O2 python/tcp_solver.c && ./tcp_solver",
       "passed": true,
       "detail": "表 A 期望值分子 -13733780 ÷ 407170400，與已發布資料相同",
-      "durationMs": 2063
+      "durationMs": 2014
      },
      {
       "name": "三張撲克 Ante/Play Python（numpy）獨立重算並比對 C 結果",
       "command": "python3 python/tcp_check.py",
       "passed": true,
       "detail": "C 與 Python 結果完全一致",
-      "durationMs": 1249
+      "durationMs": 1072
      },
      {
       "name": "電子撲克 C 求解器重新編譯、執行並比對",
       "command": "cc -O2 python/vp_solver.c && ./vp_solver",
       "passed": true,
       "detail": "9/6 返還率 0.995439044、8/5 0.972984338，與已發布資料相同",
-      "durationMs": 8557
+      "durationMs": 9499
      }
     ]
    },
@@ -5844,9 +5844,9 @@
   },
   {
    "researchId": "blackjack-inf-s17",
-   "siteVersion": "V3.1",
-   "buildTime": "2026-12-09T16:45:16.328Z",
-   "sourceCommit": "50e38b44e19be4b474d4be6451dcea922debcff2",
+   "siteVersion": "V4.1",
+   "buildTime": "2026-12-11T13:32:16.548Z",
+   "sourceCommit": "38e42101111dca58b9c366f2c8a441e7d546c26f",
    "game": "21 點",
    "bet": "最佳策略（莊家軟 17 停牌）",
    "ruleVersion": "S17・無限副牌・天生 21 點 3:2・莊家偷看底牌・任意兩張可加倍・分牌一次（不可再分）・分牌後可加倍・分 A 只補一張・不可投降",
@@ -5995,7 +5995,7 @@
     "python/blackjack_inf.py"
    ],
    "tests": {
-    "runAt": "2026-12-09T16:45:15.921Z",
+    "runAt": "2026-12-11T13:32:16.235Z",
     "passed": 8,
     "total": 8,
     "results": [
@@ -6004,56 +6004,56 @@
       "command": "npx tsc --noEmit",
       "passed": true,
       "detail": "0 個型別錯誤",
-      "durationMs": 7586
+      "durationMs": 10210
      },
      {
       "name": "TypeScript 數學引擎單元測試（Vitest）",
       "command": "npx vitest run",
       "passed": true,
-      "detail": "45/45 項通過",
-      "durationMs": 4833
+      "detail": "57/57 項通過",
+      "durationMs": 5927
      },
      {
       "name": "Python 數學測試（pytest）",
       "command": "python3 -m pytest -q python/",
       "passed": true,
       "detail": "11 項通過",
-      "durationMs": 8565
+      "durationMs": 10960
      },
      {
       "name": "Python Fraction 交叉核算（31 項）重新計算並比對",
       "command": "python3 python/oi_math.py",
       "passed": true,
       "detail": "31 項，與網站使用的 python-crosscheck.json 完全相同",
-      "durationMs": 1030
+      "durationMs": 1080
      },
      {
       "name": "21 點無限副牌模型（Python）重新計算並比對",
       "command": "python3 python/blackjack_inf.py",
       "passed": true,
       "detail": "S17 莊家優勢 0.570388%、H17 0.789211%，與已發布資料相同",
-      "durationMs": 2329
+      "durationMs": 2717
      },
      {
       "name": "三張撲克 Ante/Play C 求解器重新編譯、執行並比對",
       "command": "cc -O2 python/tcp_solver.c && ./tcp_solver",
       "passed": true,
       "detail": "表 A 期望值分子 -13733780 ÷ 407170400，與已發布資料相同",
-      "durationMs": 2063
+      "durationMs": 2014
      },
      {
       "name": "三張撲克 Ante/Play Python（numpy）獨立重算並比對 C 結果",
       "command": "python3 python/tcp_check.py",
       "passed": true,
       "detail": "C 與 Python 結果完全一致",
-      "durationMs": 1249
+      "durationMs": 1072
      },
      {
       "name": "電子撲克 C 求解器重新編譯、執行並比對",
       "command": "cc -O2 python/vp_solver.c && ./vp_solver",
       "passed": true,
       "detail": "9/6 返還率 0.995439044、8/5 0.972984338，與已發布資料相同",
-      "durationMs": 8557
+      "durationMs": 9499
      }
     ]
    },
@@ -6087,9 +6087,9 @@
   },
   {
    "researchId": "blackjack-inf-h17",
-   "siteVersion": "V3.1",
-   "buildTime": "2026-12-09T16:45:16.328Z",
-   "sourceCommit": "50e38b44e19be4b474d4be6451dcea922debcff2",
+   "siteVersion": "V4.1",
+   "buildTime": "2026-12-11T13:32:16.548Z",
+   "sourceCommit": "38e42101111dca58b9c366f2c8a441e7d546c26f",
    "game": "21 點",
    "bet": "最佳策略（莊家軟 17 補牌）",
    "ruleVersion": "H17・無限副牌・天生 21 點 3:2・莊家偷看底牌・任意兩張可加倍・分牌一次（不可再分）・分牌後可加倍・分 A 只補一張・不可投降",
@@ -6212,7 +6212,7 @@
     "python/blackjack_inf.py"
    ],
    "tests": {
-    "runAt": "2026-12-09T16:45:15.921Z",
+    "runAt": "2026-12-11T13:32:16.235Z",
     "passed": 8,
     "total": 8,
     "results": [
@@ -6221,56 +6221,56 @@
       "command": "npx tsc --noEmit",
       "passed": true,
       "detail": "0 個型別錯誤",
-      "durationMs": 7586
+      "durationMs": 10210
      },
      {
       "name": "TypeScript 數學引擎單元測試（Vitest）",
       "command": "npx vitest run",
       "passed": true,
-      "detail": "45/45 項通過",
-      "durationMs": 4833
+      "detail": "57/57 項通過",
+      "durationMs": 5927
      },
      {
       "name": "Python 數學測試（pytest）",
       "command": "python3 -m pytest -q python/",
       "passed": true,
       "detail": "11 項通過",
-      "durationMs": 8565
+      "durationMs": 10960
      },
      {
       "name": "Python Fraction 交叉核算（31 項）重新計算並比對",
       "command": "python3 python/oi_math.py",
       "passed": true,
       "detail": "31 項，與網站使用的 python-crosscheck.json 完全相同",
-      "durationMs": 1030
+      "durationMs": 1080
      },
      {
       "name": "21 點無限副牌模型（Python）重新計算並比對",
       "command": "python3 python/blackjack_inf.py",
       "passed": true,
       "detail": "S17 莊家優勢 0.570388%、H17 0.789211%，與已發布資料相同",
-      "durationMs": 2329
+      "durationMs": 2717
      },
      {
       "name": "三張撲克 Ante/Play C 求解器重新編譯、執行並比對",
       "command": "cc -O2 python/tcp_solver.c && ./tcp_solver",
       "passed": true,
       "detail": "表 A 期望值分子 -13733780 ÷ 407170400，與已發布資料相同",
-      "durationMs": 2063
+      "durationMs": 2014
      },
      {
       "name": "三張撲克 Ante/Play Python（numpy）獨立重算並比對 C 結果",
       "command": "python3 python/tcp_check.py",
       "passed": true,
       "detail": "C 與 Python 結果完全一致",
-      "durationMs": 1249
+      "durationMs": 1072
      },
      {
       "name": "電子撲克 C 求解器重新編譯、執行並比對",
       "command": "cc -O2 python/vp_solver.c && ./vp_solver",
       "passed": true,
       "detail": "9/6 返還率 0.995439044、8/5 0.972984338，與已發布資料相同",
-      "durationMs": 8557
+      "durationMs": 9499
      }
     ]
    },
@@ -6304,9 +6304,9 @@
   },
   {
    "researchId": "video-poker-job-9-6",
-   "siteVersion": "V3.1",
-   "buildTime": "2026-12-09T16:45:16.328Z",
-   "sourceCommit": "50e38b44e19be4b474d4be6451dcea922debcff2",
+   "siteVersion": "V4.1",
+   "buildTime": "2026-12-11T13:32:16.548Z",
+   "sourceCommit": "38e42101111dca58b9c366f2c8a441e7d546c26f",
    "game": "電子撲克",
    "bet": "Jacks or Better 9/6（最佳策略、最大投注）",
    "ruleVersion": "9/6 派彩表・皇家同花順 800",
@@ -6449,7 +6449,7 @@
     "python/vp_solver.c"
    ],
    "tests": {
-    "runAt": "2026-12-09T16:45:15.921Z",
+    "runAt": "2026-12-11T13:32:16.235Z",
     "passed": 8,
     "total": 8,
     "results": [
@@ -6458,56 +6458,56 @@
       "command": "npx tsc --noEmit",
       "passed": true,
       "detail": "0 個型別錯誤",
-      "durationMs": 7586
+      "durationMs": 10210
      },
      {
       "name": "TypeScript 數學引擎單元測試（Vitest）",
       "command": "npx vitest run",
       "passed": true,
-      "detail": "45/45 項通過",
-      "durationMs": 4833
+      "detail": "57/57 項通過",
+      "durationMs": 5927
      },
      {
       "name": "Python 數學測試（pytest）",
       "command": "python3 -m pytest -q python/",
       "passed": true,
       "detail": "11 項通過",
-      "durationMs": 8565
+      "durationMs": 10960
      },
      {
       "name": "Python Fraction 交叉核算（31 項）重新計算並比對",
       "command": "python3 python/oi_math.py",
       "passed": true,
       "detail": "31 項，與網站使用的 python-crosscheck.json 完全相同",
-      "durationMs": 1030
+      "durationMs": 1080
      },
      {
       "name": "21 點無限副牌模型（Python）重新計算並比對",
       "command": "python3 python/blackjack_inf.py",
       "passed": true,
       "detail": "S17 莊家優勢 0.570388%、H17 0.789211%，與已發布資料相同",
-      "durationMs": 2329
+      "durationMs": 2717
      },
      {
       "name": "三張撲克 Ante/Play C 求解器重新編譯、執行並比對",
       "command": "cc -O2 python/tcp_solver.c && ./tcp_solver",
       "passed": true,
       "detail": "表 A 期望值分子 -13733780 ÷ 407170400，與已發布資料相同",
-      "durationMs": 2063
+      "durationMs": 2014
      },
      {
       "name": "三張撲克 Ante/Play Python（numpy）獨立重算並比對 C 結果",
       "command": "python3 python/tcp_check.py",
       "passed": true,
       "detail": "C 與 Python 結果完全一致",
-      "durationMs": 1249
+      "durationMs": 1072
      },
      {
       "name": "電子撲克 C 求解器重新編譯、執行並比對",
       "command": "cc -O2 python/vp_solver.c && ./vp_solver",
       "passed": true,
       "detail": "9/6 返還率 0.995439044、8/5 0.972984338，與已發布資料相同",
-      "durationMs": 8557
+      "durationMs": 9499
      }
     ]
    },
@@ -6537,9 +6537,9 @@
   },
   {
    "researchId": "video-poker-job-8-5",
-   "siteVersion": "V3.1",
-   "buildTime": "2026-12-09T16:45:16.328Z",
-   "sourceCommit": "50e38b44e19be4b474d4be6451dcea922debcff2",
+   "siteVersion": "V4.1",
+   "buildTime": "2026-12-11T13:32:16.548Z",
+   "sourceCommit": "38e42101111dca58b9c366f2c8a441e7d546c26f",
    "game": "電子撲克",
    "bet": "Jacks or Better 8/5（最佳策略、最大投注）",
    "ruleVersion": "8/5 派彩表・皇家同花順 800",
@@ -6662,7 +6662,7 @@
     "python/vp_solver.c"
    ],
    "tests": {
-    "runAt": "2026-12-09T16:45:15.921Z",
+    "runAt": "2026-12-11T13:32:16.235Z",
     "passed": 8,
     "total": 8,
     "results": [
@@ -6671,56 +6671,56 @@
       "command": "npx tsc --noEmit",
       "passed": true,
       "detail": "0 個型別錯誤",
-      "durationMs": 7586
+      "durationMs": 10210
      },
      {
       "name": "TypeScript 數學引擎單元測試（Vitest）",
       "command": "npx vitest run",
       "passed": true,
-      "detail": "45/45 項通過",
-      "durationMs": 4833
+      "detail": "57/57 項通過",
+      "durationMs": 5927
      },
      {
       "name": "Python 數學測試（pytest）",
       "command": "python3 -m pytest -q python/",
       "passed": true,
       "detail": "11 項通過",
-      "durationMs": 8565
+      "durationMs": 10960
      },
      {
       "name": "Python Fraction 交叉核算（31 項）重新計算並比對",
       "command": "python3 python/oi_math.py",
       "passed": true,
       "detail": "31 項，與網站使用的 python-crosscheck.json 完全相同",
-      "durationMs": 1030
+      "durationMs": 1080
      },
      {
       "name": "21 點無限副牌模型（Python）重新計算並比對",
       "command": "python3 python/blackjack_inf.py",
       "passed": true,
       "detail": "S17 莊家優勢 0.570388%、H17 0.789211%，與已發布資料相同",
-      "durationMs": 2329
+      "durationMs": 2717
      },
      {
       "name": "三張撲克 Ante/Play C 求解器重新編譯、執行並比對",
       "command": "cc -O2 python/tcp_solver.c && ./tcp_solver",
       "passed": true,
       "detail": "表 A 期望值分子 -13733780 ÷ 407170400，與已發布資料相同",
-      "durationMs": 2063
+      "durationMs": 2014
      },
      {
       "name": "三張撲克 Ante/Play Python（numpy）獨立重算並比對 C 結果",
       "command": "python3 python/tcp_check.py",
       "passed": true,
       "detail": "C 與 Python 結果完全一致",
-      "durationMs": 1249
+      "durationMs": 1072
      },
      {
       "name": "電子撲克 C 求解器重新編譯、執行並比對",
       "command": "cc -O2 python/vp_solver.c && ./vp_solver",
       "passed": true,
       "detail": "9/6 返還率 0.995439044、8/5 0.972984338，與已發布資料相同",
-      "durationMs": 8557
+      "durationMs": 9499
      }
     ]
    },
@@ -6750,9 +6750,9 @@
   },
   {
    "researchId": "fish-prawn-crab",
-   "siteVersion": "V3.1",
-   "buildTime": "2026-12-09T16:45:16.328Z",
-   "sourceCommit": "50e38b44e19be4b474d4be6451dcea922debcff2",
+   "siteVersion": "V4.1",
+   "buildTime": "2026-12-11T13:32:16.548Z",
+   "sourceCommit": "38e42101111dca58b9c366f2c8a441e7d546c26f",
    "game": "魚蝦蟹",
    "bet": "單一圖案（1/2/3 倍）",
    "ruleVersion": "3 顆骰・6 種圖案",
@@ -6820,7 +6820,7 @@
     "python/oi_math.py"
    ],
    "tests": {
-    "runAt": "2026-12-09T16:45:15.921Z",
+    "runAt": "2026-12-11T13:32:16.235Z",
     "passed": 8,
     "total": 8,
     "results": [
@@ -6829,56 +6829,56 @@
       "command": "npx tsc --noEmit",
       "passed": true,
       "detail": "0 個型別錯誤",
-      "durationMs": 7586
+      "durationMs": 10210
      },
      {
       "name": "TypeScript 數學引擎單元測試（Vitest）",
       "command": "npx vitest run",
       "passed": true,
-      "detail": "45/45 項通過",
-      "durationMs": 4833
+      "detail": "57/57 項通過",
+      "durationMs": 5927
      },
      {
       "name": "Python 數學測試（pytest）",
       "command": "python3 -m pytest -q python/",
       "passed": true,
       "detail": "11 項通過",
-      "durationMs": 8565
+      "durationMs": 10960
      },
      {
       "name": "Python Fraction 交叉核算（31 項）重新計算並比對",
       "command": "python3 python/oi_math.py",
       "passed": true,
       "detail": "31 項，與網站使用的 python-crosscheck.json 完全相同",
-      "durationMs": 1030
+      "durationMs": 1080
      },
      {
       "name": "21 點無限副牌模型（Python）重新計算並比對",
       "command": "python3 python/blackjack_inf.py",
       "passed": true,
       "detail": "S17 莊家優勢 0.570388%、H17 0.789211%，與已發布資料相同",
-      "durationMs": 2329
+      "durationMs": 2717
      },
      {
       "name": "三張撲克 Ante/Play C 求解器重新編譯、執行並比對",
       "command": "cc -O2 python/tcp_solver.c && ./tcp_solver",
       "passed": true,
       "detail": "表 A 期望值分子 -13733780 ÷ 407170400，與已發布資料相同",
-      "durationMs": 2063
+      "durationMs": 2014
      },
      {
       "name": "三張撲克 Ante/Play Python（numpy）獨立重算並比對 C 結果",
       "command": "python3 python/tcp_check.py",
       "passed": true,
       "detail": "C 與 Python 結果完全一致",
-      "durationMs": 1249
+      "durationMs": 1072
      },
      {
       "name": "電子撲克 C 求解器重新編譯、執行並比對",
       "command": "cc -O2 python/vp_solver.c && ./vp_solver",
       "passed": true,
       "detail": "9/6 返還率 0.995439044、8/5 0.972984338，與已發布資料相同",
-      "durationMs": 8557
+      "durationMs": 9499
      }
     ]
    },

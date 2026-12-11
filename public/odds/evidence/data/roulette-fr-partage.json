@@ -1,8 +1,8 @@
 {
  "researchId": "roulette-fr-partage",
- "siteVersion": "V3.1",
- "buildTime": "2026-12-09T16:45:16.328Z",
- "sourceCommit": "50e38b44e19be4b474d4be6451dcea922debcff2",
+ "siteVersion": "V4.1",
+ "buildTime": "2026-12-11T13:32:16.548Z",
+ "sourceCommit": "38e42101111dca58b9c366f2c8a441e7d546c26f",
  "game": "輪盤",
  "bet": "紅／黑（La Partage）",
  "ruleVersion": "法式單零・遇零退半",
@@ -85,7 +85,7 @@
   "python/oi_math.py"
  ],
  "tests": {
-  "runAt": "2026-12-09T16:45:15.921Z",
+  "runAt": "2026-12-11T13:32:16.235Z",
   "passed": 8,
   "total": 8,
   "results": [
@@ -94,56 +94,56 @@
     "command": "npx tsc --noEmit",
     "passed": true,
     "detail": "0 個型別錯誤",
-    "durationMs": 7586
+    "durationMs": 10210
    },
    {
     "name": "TypeScript 數學引擎單元測試（Vitest）",
     "command": "npx vitest run",
     "passed": true,
-    "detail": "45/45 項通過",
-    "durationMs": 4833
+    "detail": "57/57 項通過",
+    "durationMs": 5927
    },
    {
     "name": "Python 數學測試（pytest）",
     "command": "python3 -m pytest -q python/",
     "passed": true,
     "detail": "11 項通過",
-    "durationMs": 8565
+    "durationMs": 10960
    },
    {
     "name": "Python Fraction 交叉核算（31 項）重新計算並比對",
     "command": "python3 python/oi_math.py",
     "passed": true,
     "detail": "31 項，與網站使用的 python-crosscheck.json 完全相同",
-    "durationMs": 1030
+    "durationMs": 1080
    },
    {
     "name": "21 點無限副牌模型（Python）重新計算並比對",
     "command": "python3 python/blackjack_inf.py",
     "passed": true,
     "detail": "S17 莊家優勢 0.570388%、H17 0.789211%，與已發布資料相同",
-    "durationMs": 2329
+    "durationMs": 2717
    },
    {
     "name": "三張撲克 Ante/Play C 求解器重新編譯、執行並比對",
     "command": "cc -O2 python/tcp_solver.c && ./tcp_solver",
     "passed": true,
     "detail": "表 A 期望值分子 -13733780 ÷ 407170400，與已發布資料相同",
-    "durationMs": 2063
+    "durationMs": 2014
    },
    {
     "name": "三張撲克 Ante/Play Python（numpy）獨立重算並比對 C 結果",
     "command": "python3 python/tcp_check.py",
     "passed": true,
     "detail": "C 與 Python 結果完全一致",
-    "durationMs": 1249
+    "durationMs": 1072
    },
    {
     "name": "電子撲克 C 求解器重新編譯、執行並比對",
     "command": "cc -O2 python/vp_solver.c && ./vp_solver",
     "passed": true,
     "detail": "9/6 返還率 0.995439044、8/5 0.972984338，與已發布資料相同",
-    "durationMs": 8557
+    "durationMs": 9499
    }
   ]
  },
