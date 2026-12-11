@@ -1,7 +1,8 @@
 """事件類型、建物用途、空間類型、住宅關聯性分類。只依原始資料文字判斷，判斷不了就標 unknown，不推測。"""
 import re
-TYPE_LABEL = {'fire':'致死火災','co':'一氧化碳中毒','gas':'瓦斯氣爆','homicide':'刑事命案','other':'其他非自然死亡','disclosed':'交易揭露的非自然死亡'}
+TYPE_LABEL = {'fire':'致死火災','co':'一氧化碳中毒','gas':'瓦斯氣爆','homicide':'刑事命案','suicide':'自殺相關','other':'其他非自然死亡','disclosed':'交易揭露的非自然死亡'}
 def official_type(cause):
+    if '自殺' in cause or '自焚' in cause: return 'suicide'
     if '一氧化碳' in cause: return 'co'
     if '氣爆' in cause: return 'gas'
     return 'fire'
@@ -9,6 +10,7 @@ def news_type(e):
     t = e.get('type') or ''
     if '氣爆' in e.get('kind',''): return 'gas'
     if t == '刑案': return 'homicide'
+    if t == '自殺': return 'suicide'   # 業主 2026-12-11：自殺相關案件納入凶宅範疇；不記錄、不顯示方式
     if '一氧化碳' in t or '一氧化碳' in e.get('kind',''): return 'co'
     if '火' in t or '火' in e.get('kind',''): return 'fire'
     return 'other'

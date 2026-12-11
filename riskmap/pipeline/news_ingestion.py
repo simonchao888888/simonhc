@@ -25,8 +25,10 @@ def to_events(items, towns, default_city='新竹市', collected='2026-12-04'):
         b, s = EC.building_from_text(e.get('kind'))
         if b == 'unknown': b, s = EC.building_from_text(e.get('summary'))
         rel = EC.relevance(b, s)
-        if lvl == 'C' or e.get('lvl') == '縣市':
-            prec, rd, lab = 'city', None, city
+        # 業主 2026-12-11：新聞只寫到路段或社區名稱，就照報導寫的路段／社區標示（單一來源也一樣，另加註記）
+        if e.get('lvl') not in ('路段', '地標') or not e.get('addr'):
+            prec, rd = ('district', None) if rec else ('city', None)
+            lab = city + (rec['name'] if rec else '')
         else:
             prec = 'landmark' if e.get('lvl') == '地標' else 'road'
             lab = e['addr']; rd = re.sub(r'^' + city + r'(東區|北區|香山區|[^區鄉鎮市]{1,3}[區鄉鎮市])?', '', lab)
@@ -34,7 +36,7 @@ def to_events(items, towns, default_city='新竹市', collected='2026-12-04'):
             lab = city + (rec['name'] if rec else '') + rd
         cav = []
         if e.get('warn'): cav.append(e['warn'])
-        if lvl == 'C': cav.append('只有單一新聞來源，依公開政策只顯示到縣市。')
+        if lvl == 'C': cav.append('只有單一新聞來源；' + ('路段為該報導所寫，尚無第二來源佐證。' if prec in ('road', 'landmark') else '報導未寫路段。'))
         if inferred and rec: cav.append('行政區依路名推定，原報導未寫。')
         out.append(dict(event_id=e['id'], event_type=et, event_date=date, date_precision=dp, year=y,
             city_name=city, city_code=None, district_name=rec['name'] if rec else None, district_code=rec['code'] if rec else None,
@@ -43,7 +45,7 @@ def to_events(items, towns, default_city='新竹市', collected='2026-12-04'):
             verification_level=lvl, source_type='news', source_label='新聞查證',
             public_summary=e['summary'], caveat=' '.join(cav), legal_status='not_determined', publication_status='published',
             sources=[dict(publisher=s_[0], title=s_[1], url=s_[2], date=(s_[3] if s_[3] not in ('—','') else None), kind=('official_notice' if re.search(r'消防署|消防局|地檢署|檢察署|政府|警察局', s_[0]) else 'news')) for s_ in e['src']],
-            community=(e.get('community') if lvl == 'B' else None),   # 社區名稱：只收來源報導有寫的；單一來源（C 級）不顯示
+            community=e.get('community'),   # 社區名稱：只收來源報導有寫的（basis 記錄出處）
             related_ids=[], tags=['arson'] if '縱火' in e.get('kind','') else [],
             created_at=chk, updated_at=chk, last_verified_at=chk))
     return out

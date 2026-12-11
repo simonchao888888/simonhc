@@ -6,7 +6,7 @@ CREATE TABLE administrative_areas (code TEXT PRIMARY KEY, level TEXT NOT NULL CH
 CREATE TABLE source_registry (id TEXT PRIMARY KEY, name TEXT NOT NULL, url TEXT, access TEXT, period TEXT, frequency TEXT, license TEXT,
   robots TEXT, limits TEXT, auth TEXT, redistribution INTEGER, sensitive INTEGER, status TEXT, last_success TEXT, last_error TEXT);
 CREATE TABLE events (
-  event_id TEXT PRIMARY KEY, event_type TEXT NOT NULL CHECK (event_type IN ('fire','co','gas','homicide','other','disclosed')),
+  event_id TEXT PRIMARY KEY, event_type TEXT NOT NULL CHECK (event_type IN ('fire','co','gas','homicide','suicide','other','disclosed')),
   event_date TEXT, date_precision TEXT NOT NULL CHECK (date_precision IN ('day','month','year','notice_date','transaction_date','unknown')), year INTEGER,
   city_code TEXT NOT NULL REFERENCES administrative_areas(code), district_code TEXT REFERENCES administrative_areas(code),
   public_location_label TEXT NOT NULL, location_precision TEXT NOT NULL CHECK (location_precision IN ('address','road','landmark','district','city')),
