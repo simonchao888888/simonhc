@@ -1,0 +1,2947 @@
+{
+ "description": "每日新聞搜尋進度表：六都＋新竹縣市 × 1997–2026，由近到遠。每天的排程依序處理 status=pending 的切片，處理完改成 done，並記錄搜尋次數與新增件數。",
+ "owner_decision": "2026-12-11 業主：每天自動搜尋新聞、更新資料庫並上線；只寫到路段或社區名稱就照報導標示；凶宅範疇含火災、一氧化碳中毒、氣爆、刑事案件、自殺相關。",
+ "per_run_limit": 8,
+ "slices": [
+  {
+   "id": "2026-台北市",
+   "city": "台北市",
+   "search_names": [
+    "台北市",
+    "臺北市"
+   ],
+   "year": 2026,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2026-新北市",
+   "city": "新北市",
+   "search_names": [
+    "新北市",
+    "台北縣"
+   ],
+   "year": 2026,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2026-桃園市",
+   "city": "桃園市",
+   "search_names": [
+    "桃園市",
+    "桃園縣"
+   ],
+   "year": 2026,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2026-台中市",
+   "city": "台中市",
+   "search_names": [
+    "台中市",
+    "台中縣"
+   ],
+   "year": 2026,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2026-台南市",
+   "city": "台南市",
+   "search_names": [
+    "台南市",
+    "台南縣"
+   ],
+   "year": 2026,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2026-高雄市",
+   "city": "高雄市",
+   "search_names": [
+    "高雄市",
+    "高雄縣"
+   ],
+   "year": 2026,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2026-新竹市",
+   "city": "新竹市／新竹縣",
+   "search_names": [
+    "新竹市",
+    "新竹縣"
+   ],
+   "year": 2026,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2025-台北市",
+   "city": "台北市",
+   "search_names": [
+    "台北市",
+    "臺北市"
+   ],
+   "year": 2025,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2025-新北市",
+   "city": "新北市",
+   "search_names": [
+    "新北市",
+    "台北縣"
+   ],
+   "year": 2025,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2025-桃園市",
+   "city": "桃園市",
+   "search_names": [
+    "桃園市",
+    "桃園縣"
+   ],
+   "year": 2025,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2025-台中市",
+   "city": "台中市",
+   "search_names": [
+    "台中市",
+    "台中縣"
+   ],
+   "year": 2025,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2025-台南市",
+   "city": "台南市",
+   "search_names": [
+    "台南市",
+    "台南縣"
+   ],
+   "year": 2025,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2025-高雄市",
+   "city": "高雄市",
+   "search_names": [
+    "高雄市",
+    "高雄縣"
+   ],
+   "year": 2025,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2025-新竹市",
+   "city": "新竹市／新竹縣",
+   "search_names": [
+    "新竹市",
+    "新竹縣"
+   ],
+   "year": 2025,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2024-台北市",
+   "city": "台北市",
+   "search_names": [
+    "台北市",
+    "臺北市"
+   ],
+   "year": 2024,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2024-新北市",
+   "city": "新北市",
+   "search_names": [
+    "新北市",
+    "台北縣"
+   ],
+   "year": 2024,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2024-桃園市",
+   "city": "桃園市",
+   "search_names": [
+    "桃園市",
+    "桃園縣"
+   ],
+   "year": 2024,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2024-台中市",
+   "city": "台中市",
+   "search_names": [
+    "台中市",
+    "台中縣"
+   ],
+   "year": 2024,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2024-台南市",
+   "city": "台南市",
+   "search_names": [
+    "台南市",
+    "台南縣"
+   ],
+   "year": 2024,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2024-高雄市",
+   "city": "高雄市",
+   "search_names": [
+    "高雄市",
+    "高雄縣"
+   ],
+   "year": 2024,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2024-新竹市",
+   "city": "新竹市／新竹縣",
+   "search_names": [
+    "新竹市",
+    "新竹縣"
+   ],
+   "year": 2024,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2023-台北市",
+   "city": "台北市",
+   "search_names": [
+    "台北市",
+    "臺北市"
+   ],
+   "year": 2023,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2023-新北市",
+   "city": "新北市",
+   "search_names": [
+    "新北市",
+    "台北縣"
+   ],
+   "year": 2023,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2023-桃園市",
+   "city": "桃園市",
+   "search_names": [
+    "桃園市",
+    "桃園縣"
+   ],
+   "year": 2023,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2023-台中市",
+   "city": "台中市",
+   "search_names": [
+    "台中市",
+    "台中縣"
+   ],
+   "year": 2023,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2023-台南市",
+   "city": "台南市",
+   "search_names": [
+    "台南市",
+    "台南縣"
+   ],
+   "year": 2023,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2023-高雄市",
+   "city": "高雄市",
+   "search_names": [
+    "高雄市",
+    "高雄縣"
+   ],
+   "year": 2023,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2023-新竹市",
+   "city": "新竹市／新竹縣",
+   "search_names": [
+    "新竹市",
+    "新竹縣"
+   ],
+   "year": 2023,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2022-台北市",
+   "city": "台北市",
+   "search_names": [
+    "台北市",
+    "臺北市"
+   ],
+   "year": 2022,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2022-新北市",
+   "city": "新北市",
+   "search_names": [
+    "新北市",
+    "台北縣"
+   ],
+   "year": 2022,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2022-桃園市",
+   "city": "桃園市",
+   "search_names": [
+    "桃園市",
+    "桃園縣"
+   ],
+   "year": 2022,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2022-台中市",
+   "city": "台中市",
+   "search_names": [
+    "台中市",
+    "台中縣"
+   ],
+   "year": 2022,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2022-台南市",
+   "city": "台南市",
+   "search_names": [
+    "台南市",
+    "台南縣"
+   ],
+   "year": 2022,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2022-高雄市",
+   "city": "高雄市",
+   "search_names": [
+    "高雄市",
+    "高雄縣"
+   ],
+   "year": 2022,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2022-新竹市",
+   "city": "新竹市／新竹縣",
+   "search_names": [
+    "新竹市",
+    "新竹縣"
+   ],
+   "year": 2022,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2021-台北市",
+   "city": "台北市",
+   "search_names": [
+    "台北市",
+    "臺北市"
+   ],
+   "year": 2021,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2021-新北市",
+   "city": "新北市",
+   "search_names": [
+    "新北市",
+    "台北縣"
+   ],
+   "year": 2021,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2021-桃園市",
+   "city": "桃園市",
+   "search_names": [
+    "桃園市",
+    "桃園縣"
+   ],
+   "year": 2021,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2021-台中市",
+   "city": "台中市",
+   "search_names": [
+    "台中市",
+    "台中縣"
+   ],
+   "year": 2021,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2021-台南市",
+   "city": "台南市",
+   "search_names": [
+    "台南市",
+    "台南縣"
+   ],
+   "year": 2021,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2021-高雄市",
+   "city": "高雄市",
+   "search_names": [
+    "高雄市",
+    "高雄縣"
+   ],
+   "year": 2021,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2021-新竹市",
+   "city": "新竹市／新竹縣",
+   "search_names": [
+    "新竹市",
+    "新竹縣"
+   ],
+   "year": 2021,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2020-台北市",
+   "city": "台北市",
+   "search_names": [
+    "台北市",
+    "臺北市"
+   ],
+   "year": 2020,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2020-新北市",
+   "city": "新北市",
+   "search_names": [
+    "新北市",
+    "台北縣"
+   ],
+   "year": 2020,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2020-桃園市",
+   "city": "桃園市",
+   "search_names": [
+    "桃園市",
+    "桃園縣"
+   ],
+   "year": 2020,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2020-台中市",
+   "city": "台中市",
+   "search_names": [
+    "台中市",
+    "台中縣"
+   ],
+   "year": 2020,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2020-台南市",
+   "city": "台南市",
+   "search_names": [
+    "台南市",
+    "台南縣"
+   ],
+   "year": 2020,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2020-高雄市",
+   "city": "高雄市",
+   "search_names": [
+    "高雄市",
+    "高雄縣"
+   ],
+   "year": 2020,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2020-新竹市",
+   "city": "新竹市／新竹縣",
+   "search_names": [
+    "新竹市",
+    "新竹縣"
+   ],
+   "year": 2020,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2019-台北市",
+   "city": "台北市",
+   "search_names": [
+    "台北市",
+    "臺北市"
+   ],
+   "year": 2019,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2019-新北市",
+   "city": "新北市",
+   "search_names": [
+    "新北市",
+    "台北縣"
+   ],
+   "year": 2019,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2019-桃園市",
+   "city": "桃園市",
+   "search_names": [
+    "桃園市",
+    "桃園縣"
+   ],
+   "year": 2019,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2019-台中市",
+   "city": "台中市",
+   "search_names": [
+    "台中市",
+    "台中縣"
+   ],
+   "year": 2019,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2019-台南市",
+   "city": "台南市",
+   "search_names": [
+    "台南市",
+    "台南縣"
+   ],
+   "year": 2019,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2019-高雄市",
+   "city": "高雄市",
+   "search_names": [
+    "高雄市",
+    "高雄縣"
+   ],
+   "year": 2019,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2019-新竹市",
+   "city": "新竹市／新竹縣",
+   "search_names": [
+    "新竹市",
+    "新竹縣"
+   ],
+   "year": 2019,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2018-台北市",
+   "city": "台北市",
+   "search_names": [
+    "台北市",
+    "臺北市"
+   ],
+   "year": 2018,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2018-新北市",
+   "city": "新北市",
+   "search_names": [
+    "新北市",
+    "台北縣"
+   ],
+   "year": 2018,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2018-桃園市",
+   "city": "桃園市",
+   "search_names": [
+    "桃園市",
+    "桃園縣"
+   ],
+   "year": 2018,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2018-台中市",
+   "city": "台中市",
+   "search_names": [
+    "台中市",
+    "台中縣"
+   ],
+   "year": 2018,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2018-台南市",
+   "city": "台南市",
+   "search_names": [
+    "台南市",
+    "台南縣"
+   ],
+   "year": 2018,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2018-高雄市",
+   "city": "高雄市",
+   "search_names": [
+    "高雄市",
+    "高雄縣"
+   ],
+   "year": 2018,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2018-新竹市",
+   "city": "新竹市／新竹縣",
+   "search_names": [
+    "新竹市",
+    "新竹縣"
+   ],
+   "year": 2018,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2017-台北市",
+   "city": "台北市",
+   "search_names": [
+    "台北市",
+    "臺北市"
+   ],
+   "year": 2017,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2017-新北市",
+   "city": "新北市",
+   "search_names": [
+    "新北市",
+    "台北縣"
+   ],
+   "year": 2017,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2017-桃園市",
+   "city": "桃園市",
+   "search_names": [
+    "桃園市",
+    "桃園縣"
+   ],
+   "year": 2017,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2017-台中市",
+   "city": "台中市",
+   "search_names": [
+    "台中市",
+    "台中縣"
+   ],
+   "year": 2017,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2017-台南市",
+   "city": "台南市",
+   "search_names": [
+    "台南市",
+    "台南縣"
+   ],
+   "year": 2017,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2017-高雄市",
+   "city": "高雄市",
+   "search_names": [
+    "高雄市",
+    "高雄縣"
+   ],
+   "year": 2017,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2017-新竹市",
+   "city": "新竹市／新竹縣",
+   "search_names": [
+    "新竹市",
+    "新竹縣"
+   ],
+   "year": 2017,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2016-台北市",
+   "city": "台北市",
+   "search_names": [
+    "台北市",
+    "臺北市"
+   ],
+   "year": 2016,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2016-新北市",
+   "city": "新北市",
+   "search_names": [
+    "新北市",
+    "台北縣"
+   ],
+   "year": 2016,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2016-桃園市",
+   "city": "桃園市",
+   "search_names": [
+    "桃園市",
+    "桃園縣"
+   ],
+   "year": 2016,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2016-台中市",
+   "city": "台中市",
+   "search_names": [
+    "台中市",
+    "台中縣"
+   ],
+   "year": 2016,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2016-台南市",
+   "city": "台南市",
+   "search_names": [
+    "台南市",
+    "台南縣"
+   ],
+   "year": 2016,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2016-高雄市",
+   "city": "高雄市",
+   "search_names": [
+    "高雄市",
+    "高雄縣"
+   ],
+   "year": 2016,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2016-新竹市",
+   "city": "新竹市／新竹縣",
+   "search_names": [
+    "新竹市",
+    "新竹縣"
+   ],
+   "year": 2016,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2015-台北市",
+   "city": "台北市",
+   "search_names": [
+    "台北市",
+    "臺北市"
+   ],
+   "year": 2015,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2015-新北市",
+   "city": "新北市",
+   "search_names": [
+    "新北市",
+    "台北縣"
+   ],
+   "year": 2015,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2015-桃園市",
+   "city": "桃園市",
+   "search_names": [
+    "桃園市",
+    "桃園縣"
+   ],
+   "year": 2015,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2015-台中市",
+   "city": "台中市",
+   "search_names": [
+    "台中市",
+    "台中縣"
+   ],
+   "year": 2015,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2015-台南市",
+   "city": "台南市",
+   "search_names": [
+    "台南市",
+    "台南縣"
+   ],
+   "year": 2015,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2015-高雄市",
+   "city": "高雄市",
+   "search_names": [
+    "高雄市",
+    "高雄縣"
+   ],
+   "year": 2015,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2015-新竹市",
+   "city": "新竹市／新竹縣",
+   "search_names": [
+    "新竹市",
+    "新竹縣"
+   ],
+   "year": 2015,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2014-台北市",
+   "city": "台北市",
+   "search_names": [
+    "台北市",
+    "臺北市"
+   ],
+   "year": 2014,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2014-新北市",
+   "city": "新北市",
+   "search_names": [
+    "新北市",
+    "台北縣"
+   ],
+   "year": 2014,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2014-桃園市",
+   "city": "桃園市",
+   "search_names": [
+    "桃園市",
+    "桃園縣"
+   ],
+   "year": 2014,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2014-台中市",
+   "city": "台中市",
+   "search_names": [
+    "台中市",
+    "台中縣"
+   ],
+   "year": 2014,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2014-台南市",
+   "city": "台南市",
+   "search_names": [
+    "台南市",
+    "台南縣"
+   ],
+   "year": 2014,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2014-高雄市",
+   "city": "高雄市",
+   "search_names": [
+    "高雄市",
+    "高雄縣"
+   ],
+   "year": 2014,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2014-新竹市",
+   "city": "新竹市／新竹縣",
+   "search_names": [
+    "新竹市",
+    "新竹縣"
+   ],
+   "year": 2014,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2013-台北市",
+   "city": "台北市",
+   "search_names": [
+    "台北市",
+    "臺北市"
+   ],
+   "year": 2013,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2013-新北市",
+   "city": "新北市",
+   "search_names": [
+    "新北市",
+    "台北縣"
+   ],
+   "year": 2013,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2013-桃園市",
+   "city": "桃園市",
+   "search_names": [
+    "桃園市",
+    "桃園縣"
+   ],
+   "year": 2013,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2013-台中市",
+   "city": "台中市",
+   "search_names": [
+    "台中市",
+    "台中縣"
+   ],
+   "year": 2013,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2013-台南市",
+   "city": "台南市",
+   "search_names": [
+    "台南市",
+    "台南縣"
+   ],
+   "year": 2013,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2013-高雄市",
+   "city": "高雄市",
+   "search_names": [
+    "高雄市",
+    "高雄縣"
+   ],
+   "year": 2013,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2013-新竹市",
+   "city": "新竹市／新竹縣",
+   "search_names": [
+    "新竹市",
+    "新竹縣"
+   ],
+   "year": 2013,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2012-台北市",
+   "city": "台北市",
+   "search_names": [
+    "台北市",
+    "臺北市"
+   ],
+   "year": 2012,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2012-新北市",
+   "city": "新北市",
+   "search_names": [
+    "新北市",
+    "台北縣"
+   ],
+   "year": 2012,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2012-桃園市",
+   "city": "桃園市",
+   "search_names": [
+    "桃園市",
+    "桃園縣"
+   ],
+   "year": 2012,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2012-台中市",
+   "city": "台中市",
+   "search_names": [
+    "台中市",
+    "台中縣"
+   ],
+   "year": 2012,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2012-台南市",
+   "city": "台南市",
+   "search_names": [
+    "台南市",
+    "台南縣"
+   ],
+   "year": 2012,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2012-高雄市",
+   "city": "高雄市",
+   "search_names": [
+    "高雄市",
+    "高雄縣"
+   ],
+   "year": 2012,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2012-新竹市",
+   "city": "新竹市／新竹縣",
+   "search_names": [
+    "新竹市",
+    "新竹縣"
+   ],
+   "year": 2012,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2011-台北市",
+   "city": "台北市",
+   "search_names": [
+    "台北市",
+    "臺北市"
+   ],
+   "year": 2011,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2011-新北市",
+   "city": "新北市",
+   "search_names": [
+    "新北市",
+    "台北縣"
+   ],
+   "year": 2011,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2011-桃園市",
+   "city": "桃園市",
+   "search_names": [
+    "桃園市",
+    "桃園縣"
+   ],
+   "year": 2011,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2011-台中市",
+   "city": "台中市",
+   "search_names": [
+    "台中市",
+    "台中縣"
+   ],
+   "year": 2011,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2011-台南市",
+   "city": "台南市",
+   "search_names": [
+    "台南市",
+    "台南縣"
+   ],
+   "year": 2011,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2011-高雄市",
+   "city": "高雄市",
+   "search_names": [
+    "高雄市",
+    "高雄縣"
+   ],
+   "year": 2011,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2011-新竹市",
+   "city": "新竹市／新竹縣",
+   "search_names": [
+    "新竹市",
+    "新竹縣"
+   ],
+   "year": 2011,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2010-台北市",
+   "city": "台北市",
+   "search_names": [
+    "台北市",
+    "臺北市"
+   ],
+   "year": 2010,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2010-新北市",
+   "city": "新北市",
+   "search_names": [
+    "新北市",
+    "台北縣"
+   ],
+   "year": 2010,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2010-桃園市",
+   "city": "桃園市",
+   "search_names": [
+    "桃園市",
+    "桃園縣"
+   ],
+   "year": 2010,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2010-台中市",
+   "city": "台中市",
+   "search_names": [
+    "台中市",
+    "台中縣"
+   ],
+   "year": 2010,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2010-台南市",
+   "city": "台南市",
+   "search_names": [
+    "台南市",
+    "台南縣"
+   ],
+   "year": 2010,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2010-高雄市",
+   "city": "高雄市",
+   "search_names": [
+    "高雄市",
+    "高雄縣"
+   ],
+   "year": 2010,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2010-新竹市",
+   "city": "新竹市／新竹縣",
+   "search_names": [
+    "新竹市",
+    "新竹縣"
+   ],
+   "year": 2010,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2009-台北市",
+   "city": "台北市",
+   "search_names": [
+    "台北市",
+    "臺北市"
+   ],
+   "year": 2009,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2009-新北市",
+   "city": "新北市",
+   "search_names": [
+    "新北市",
+    "台北縣"
+   ],
+   "year": 2009,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2009-桃園市",
+   "city": "桃園市",
+   "search_names": [
+    "桃園市",
+    "桃園縣"
+   ],
+   "year": 2009,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2009-台中市",
+   "city": "台中市",
+   "search_names": [
+    "台中市",
+    "台中縣"
+   ],
+   "year": 2009,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2009-台南市",
+   "city": "台南市",
+   "search_names": [
+    "台南市",
+    "台南縣"
+   ],
+   "year": 2009,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2009-高雄市",
+   "city": "高雄市",
+   "search_names": [
+    "高雄市",
+    "高雄縣"
+   ],
+   "year": 2009,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2009-新竹市",
+   "city": "新竹市／新竹縣",
+   "search_names": [
+    "新竹市",
+    "新竹縣"
+   ],
+   "year": 2009,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2008-台北市",
+   "city": "台北市",
+   "search_names": [
+    "台北市",
+    "臺北市"
+   ],
+   "year": 2008,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2008-新北市",
+   "city": "新北市",
+   "search_names": [
+    "新北市",
+    "台北縣"
+   ],
+   "year": 2008,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2008-桃園市",
+   "city": "桃園市",
+   "search_names": [
+    "桃園市",
+    "桃園縣"
+   ],
+   "year": 2008,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2008-台中市",
+   "city": "台中市",
+   "search_names": [
+    "台中市",
+    "台中縣"
+   ],
+   "year": 2008,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2008-台南市",
+   "city": "台南市",
+   "search_names": [
+    "台南市",
+    "台南縣"
+   ],
+   "year": 2008,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2008-高雄市",
+   "city": "高雄市",
+   "search_names": [
+    "高雄市",
+    "高雄縣"
+   ],
+   "year": 2008,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2008-新竹市",
+   "city": "新竹市／新竹縣",
+   "search_names": [
+    "新竹市",
+    "新竹縣"
+   ],
+   "year": 2008,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2007-台北市",
+   "city": "台北市",
+   "search_names": [
+    "台北市",
+    "臺北市"
+   ],
+   "year": 2007,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2007-新北市",
+   "city": "新北市",
+   "search_names": [
+    "新北市",
+    "台北縣"
+   ],
+   "year": 2007,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2007-桃園市",
+   "city": "桃園市",
+   "search_names": [
+    "桃園市",
+    "桃園縣"
+   ],
+   "year": 2007,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2007-台中市",
+   "city": "台中市",
+   "search_names": [
+    "台中市",
+    "台中縣"
+   ],
+   "year": 2007,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2007-台南市",
+   "city": "台南市",
+   "search_names": [
+    "台南市",
+    "台南縣"
+   ],
+   "year": 2007,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2007-高雄市",
+   "city": "高雄市",
+   "search_names": [
+    "高雄市",
+    "高雄縣"
+   ],
+   "year": 2007,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2007-新竹市",
+   "city": "新竹市／新竹縣",
+   "search_names": [
+    "新竹市",
+    "新竹縣"
+   ],
+   "year": 2007,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2006-台北市",
+   "city": "台北市",
+   "search_names": [
+    "台北市",
+    "臺北市"
+   ],
+   "year": 2006,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2006-新北市",
+   "city": "新北市",
+   "search_names": [
+    "新北市",
+    "台北縣"
+   ],
+   "year": 2006,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2006-桃園市",
+   "city": "桃園市",
+   "search_names": [
+    "桃園市",
+    "桃園縣"
+   ],
+   "year": 2006,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2006-台中市",
+   "city": "台中市",
+   "search_names": [
+    "台中市",
+    "台中縣"
+   ],
+   "year": 2006,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2006-台南市",
+   "city": "台南市",
+   "search_names": [
+    "台南市",
+    "台南縣"
+   ],
+   "year": 2006,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2006-高雄市",
+   "city": "高雄市",
+   "search_names": [
+    "高雄市",
+    "高雄縣"
+   ],
+   "year": 2006,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2006-新竹市",
+   "city": "新竹市／新竹縣",
+   "search_names": [
+    "新竹市",
+    "新竹縣"
+   ],
+   "year": 2006,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2005-台北市",
+   "city": "台北市",
+   "search_names": [
+    "台北市",
+    "臺北市"
+   ],
+   "year": 2005,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2005-新北市",
+   "city": "新北市",
+   "search_names": [
+    "新北市",
+    "台北縣"
+   ],
+   "year": 2005,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2005-桃園市",
+   "city": "桃園市",
+   "search_names": [
+    "桃園市",
+    "桃園縣"
+   ],
+   "year": 2005,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2005-台中市",
+   "city": "台中市",
+   "search_names": [
+    "台中市",
+    "台中縣"
+   ],
+   "year": 2005,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2005-台南市",
+   "city": "台南市",
+   "search_names": [
+    "台南市",
+    "台南縣"
+   ],
+   "year": 2005,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2005-高雄市",
+   "city": "高雄市",
+   "search_names": [
+    "高雄市",
+    "高雄縣"
+   ],
+   "year": 2005,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2005-新竹市",
+   "city": "新竹市／新竹縣",
+   "search_names": [
+    "新竹市",
+    "新竹縣"
+   ],
+   "year": 2005,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2004-台北市",
+   "city": "台北市",
+   "search_names": [
+    "台北市",
+    "臺北市"
+   ],
+   "year": 2004,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2004-新北市",
+   "city": "新北市",
+   "search_names": [
+    "新北市",
+    "台北縣"
+   ],
+   "year": 2004,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2004-桃園市",
+   "city": "桃園市",
+   "search_names": [
+    "桃園市",
+    "桃園縣"
+   ],
+   "year": 2004,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2004-台中市",
+   "city": "台中市",
+   "search_names": [
+    "台中市",
+    "台中縣"
+   ],
+   "year": 2004,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2004-台南市",
+   "city": "台南市",
+   "search_names": [
+    "台南市",
+    "台南縣"
+   ],
+   "year": 2004,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2004-高雄市",
+   "city": "高雄市",
+   "search_names": [
+    "高雄市",
+    "高雄縣"
+   ],
+   "year": 2004,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2004-新竹市",
+   "city": "新竹市／新竹縣",
+   "search_names": [
+    "新竹市",
+    "新竹縣"
+   ],
+   "year": 2004,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2003-台北市",
+   "city": "台北市",
+   "search_names": [
+    "台北市",
+    "臺北市"
+   ],
+   "year": 2003,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2003-新北市",
+   "city": "新北市",
+   "search_names": [
+    "新北市",
+    "台北縣"
+   ],
+   "year": 2003,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2003-桃園市",
+   "city": "桃園市",
+   "search_names": [
+    "桃園市",
+    "桃園縣"
+   ],
+   "year": 2003,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2003-台中市",
+   "city": "台中市",
+   "search_names": [
+    "台中市",
+    "台中縣"
+   ],
+   "year": 2003,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2003-台南市",
+   "city": "台南市",
+   "search_names": [
+    "台南市",
+    "台南縣"
+   ],
+   "year": 2003,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2003-高雄市",
+   "city": "高雄市",
+   "search_names": [
+    "高雄市",
+    "高雄縣"
+   ],
+   "year": 2003,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2003-新竹市",
+   "city": "新竹市／新竹縣",
+   "search_names": [
+    "新竹市",
+    "新竹縣"
+   ],
+   "year": 2003,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2002-台北市",
+   "city": "台北市",
+   "search_names": [
+    "台北市",
+    "臺北市"
+   ],
+   "year": 2002,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2002-新北市",
+   "city": "新北市",
+   "search_names": [
+    "新北市",
+    "台北縣"
+   ],
+   "year": 2002,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2002-桃園市",
+   "city": "桃園市",
+   "search_names": [
+    "桃園市",
+    "桃園縣"
+   ],
+   "year": 2002,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2002-台中市",
+   "city": "台中市",
+   "search_names": [
+    "台中市",
+    "台中縣"
+   ],
+   "year": 2002,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2002-台南市",
+   "city": "台南市",
+   "search_names": [
+    "台南市",
+    "台南縣"
+   ],
+   "year": 2002,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2002-高雄市",
+   "city": "高雄市",
+   "search_names": [
+    "高雄市",
+    "高雄縣"
+   ],
+   "year": 2002,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2002-新竹市",
+   "city": "新竹市／新竹縣",
+   "search_names": [
+    "新竹市",
+    "新竹縣"
+   ],
+   "year": 2002,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2001-台北市",
+   "city": "台北市",
+   "search_names": [
+    "台北市",
+    "臺北市"
+   ],
+   "year": 2001,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2001-新北市",
+   "city": "新北市",
+   "search_names": [
+    "新北市",
+    "台北縣"
+   ],
+   "year": 2001,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2001-桃園市",
+   "city": "桃園市",
+   "search_names": [
+    "桃園市",
+    "桃園縣"
+   ],
+   "year": 2001,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2001-台中市",
+   "city": "台中市",
+   "search_names": [
+    "台中市",
+    "台中縣"
+   ],
+   "year": 2001,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2001-台南市",
+   "city": "台南市",
+   "search_names": [
+    "台南市",
+    "台南縣"
+   ],
+   "year": 2001,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2001-高雄市",
+   "city": "高雄市",
+   "search_names": [
+    "高雄市",
+    "高雄縣"
+   ],
+   "year": 2001,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2001-新竹市",
+   "city": "新竹市／新竹縣",
+   "search_names": [
+    "新竹市",
+    "新竹縣"
+   ],
+   "year": 2001,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2000-台北市",
+   "city": "台北市",
+   "search_names": [
+    "台北市",
+    "臺北市"
+   ],
+   "year": 2000,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2000-新北市",
+   "city": "新北市",
+   "search_names": [
+    "新北市",
+    "台北縣"
+   ],
+   "year": 2000,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2000-桃園市",
+   "city": "桃園市",
+   "search_names": [
+    "桃園市",
+    "桃園縣"
+   ],
+   "year": 2000,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2000-台中市",
+   "city": "台中市",
+   "search_names": [
+    "台中市",
+    "台中縣"
+   ],
+   "year": 2000,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2000-台南市",
+   "city": "台南市",
+   "search_names": [
+    "台南市",
+    "台南縣"
+   ],
+   "year": 2000,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2000-高雄市",
+   "city": "高雄市",
+   "search_names": [
+    "高雄市",
+    "高雄縣"
+   ],
+   "year": 2000,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "2000-新竹市",
+   "city": "新竹市／新竹縣",
+   "search_names": [
+    "新竹市",
+    "新竹縣"
+   ],
+   "year": 2000,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "1999-台北市",
+   "city": "台北市",
+   "search_names": [
+    "台北市",
+    "臺北市"
+   ],
+   "year": 1999,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "1999-新北市",
+   "city": "新北市",
+   "search_names": [
+    "新北市",
+    "台北縣"
+   ],
+   "year": 1999,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "1999-桃園市",
+   "city": "桃園市",
+   "search_names": [
+    "桃園市",
+    "桃園縣"
+   ],
+   "year": 1999,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "1999-台中市",
+   "city": "台中市",
+   "search_names": [
+    "台中市",
+    "台中縣"
+   ],
+   "year": 1999,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "1999-台南市",
+   "city": "台南市",
+   "search_names": [
+    "台南市",
+    "台南縣"
+   ],
+   "year": 1999,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "1999-高雄市",
+   "city": "高雄市",
+   "search_names": [
+    "高雄市",
+    "高雄縣"
+   ],
+   "year": 1999,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "1999-新竹市",
+   "city": "新竹市／新竹縣",
+   "search_names": [
+    "新竹市",
+    "新竹縣"
+   ],
+   "year": 1999,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "1998-台北市",
+   "city": "台北市",
+   "search_names": [
+    "台北市",
+    "臺北市"
+   ],
+   "year": 1998,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "1998-新北市",
+   "city": "新北市",
+   "search_names": [
+    "新北市",
+    "台北縣"
+   ],
+   "year": 1998,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "1998-桃園市",
+   "city": "桃園市",
+   "search_names": [
+    "桃園市",
+    "桃園縣"
+   ],
+   "year": 1998,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "1998-台中市",
+   "city": "台中市",
+   "search_names": [
+    "台中市",
+    "台中縣"
+   ],
+   "year": 1998,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "1998-台南市",
+   "city": "台南市",
+   "search_names": [
+    "台南市",
+    "台南縣"
+   ],
+   "year": 1998,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "1998-高雄市",
+   "city": "高雄市",
+   "search_names": [
+    "高雄市",
+    "高雄縣"
+   ],
+   "year": 1998,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "1998-新竹市",
+   "city": "新竹市／新竹縣",
+   "search_names": [
+    "新竹市",
+    "新竹縣"
+   ],
+   "year": 1998,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "1997-台北市",
+   "city": "台北市",
+   "search_names": [
+    "台北市",
+    "臺北市"
+   ],
+   "year": 1997,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "1997-新北市",
+   "city": "新北市",
+   "search_names": [
+    "新北市",
+    "台北縣"
+   ],
+   "year": 1997,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "1997-桃園市",
+   "city": "桃園市",
+   "search_names": [
+    "桃園市",
+    "桃園縣"
+   ],
+   "year": 1997,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "1997-台中市",
+   "city": "台中市",
+   "search_names": [
+    "台中市",
+    "台中縣"
+   ],
+   "year": 1997,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "1997-台南市",
+   "city": "台南市",
+   "search_names": [
+    "台南市",
+    "台南縣"
+   ],
+   "year": 1997,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "1997-高雄市",
+   "city": "高雄市",
+   "search_names": [
+    "高雄市",
+    "高雄縣"
+   ],
+   "year": 1997,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "1997-新竹市",
+   "city": "新竹市／新竹縣",
+   "search_names": [
+    "新竹市",
+    "新竹縣"
+   ],
+   "year": 1997,
+   "status": "pending",
+   "done_at": null,
+   "queries": 0,
+   "added": 0,
+   "note": ""
+  }
+ ]
+}

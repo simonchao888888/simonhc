@@ -12,14 +12,14 @@ def to_events(rows, towns, collected='2026-12-04'):
         rec = LN.district(city, dist, towns)
         rd = LN.road(road)
         if art:
-            et = EC.official_type(cause) if ('一氧化碳' in cause or '氣爆' in cause) else 'fire'
+            et = EC.official_type(cause) if ('一氧化碳' in cause or '氣爆' in cause or cause == '自殺') else 'fire'
             b, s = EC.building_from_text(cause)
             if et == 'co' and b == 'unknown': b, s = 'unknown', 'unknown'
             src = [dict(publisher='內政部消防署', title=f'災情訊息公告（公告編號 {art}）', url=NOTICE.format(art), date=None, kind='official_notice')]
             eid = f'nfan-{art}'; dp = 'notice_date' if art in NOTICE_DATE_IS_PUBLISH else 'day'
             src_label = '消防署災情訊息'
         else:
-            et = 'fire'; b, s = 'unknown', 'unknown'
+            et = 'suicide' if cause == '自殺' else 'fire'; b, s = 'unknown', 'unknown'
             src = [dict(publisher='內政部消防署', title=f'火災事件資料（{y} 年，案件編號 {no}）', url=DS13764, date=None, kind='official_dataset')]
             eid = f'nfa-{no}'; dp = 'day' if md else 'year'
             src_label = '消防署火災事件資料'
@@ -38,7 +38,8 @@ def to_events(rows, towns, collected='2026-12-04'):
             public_location_label=lab, location_precision=prec, road=rd or None,
             building_use=b, space_type=s, residential_relevance=rel, cause=cause, deaths=dead,
             verification_level='A', source_type='official', source_label=src_label,
-            public_summary=f"{date}，{lab}發生{EC.TYPE_LABEL[et]}，{dead} 人死亡" + (f"（起火原因：{cause}）" if not art else f"（公告類型：{cause}）") + '。',
+            public_summary=(f"{date}，{lab}有 {dead} 人死亡；消防署紀錄的起火原因為自殺。" if et == 'suicide' else
+                            f"{date}，{lab}發生{EC.TYPE_LABEL[et]}，{dead} 人死亡" + (f"（起火原因：{cause}）" if not art else f"（公告類型：{cause}）") + '。'),
             caveat=' '.join(cav), legal_status='not_determined', publication_status='published',
             sources=src, related_ids=[], tags=['arson'] if cause == '縱火' else [],
             created_at=collected, updated_at=collected, last_verified_at=collected))
