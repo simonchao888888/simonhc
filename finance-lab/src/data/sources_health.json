@@ -1,20 +1,20 @@
 {
  "fred_csv": {
-  "last_success_at": "2026-12-11T03:11:23+08:00",
+  "last_success_at": "2026-12-11T11:03:27+08:00",
   "last_error_at": null,
   "retry_count": 0,
   "health_status": "healthy",
   "last_error": null
  },
  "cbc_rates_page": {
-  "last_success_at": "2026-12-11T03:11:04+08:00",
+  "last_success_at": "2026-12-11T11:03:08+08:00",
   "last_error_at": null,
   "retry_count": 0,
   "health_status": "healthy",
   "last_error": null
  },
  "fed_press_all": {
-  "last_success_at": "2026-12-11T10:33:30+08:00",
+  "last_success_at": "2026-12-11T11:03:32+08:00",
   "last_error_at": null,
   "retry_count": 0,
   "health_status": "healthy",
@@ -22,7 +22,7 @@
   "last_items": 20
  },
  "fed_monetary": {
-  "last_success_at": "2026-12-11T10:33:30+08:00",
+  "last_success_at": "2026-12-11T11:03:32+08:00",
   "last_error_at": null,
   "retry_count": 0,
   "health_status": "healthy",
@@ -30,7 +30,7 @@
   "last_items": 15
  },
  "cbc_press": {
-  "last_success_at": "2026-12-11T10:33:32+08:00",
+  "last_success_at": "2026-12-11T11:03:34+08:00",
   "last_error_at": "2026-12-09T10:02:38+08:00",
   "retry_count": 0,
   "health_status": "healthy",
@@ -38,7 +38,7 @@
   "last_items": 20
  },
  "fsc_news": {
-  "last_success_at": "2026-12-11T10:33:33+08:00",
+  "last_success_at": "2026-12-11T11:03:36+08:00",
   "last_error_at": null,
   "retry_count": 0,
   "health_status": "healthy",
@@ -46,7 +46,7 @@
   "last_items": 14
  },
  "ecb_press": {
-  "last_success_at": "2026-12-11T10:33:33+08:00",
+  "last_success_at": "2026-12-11T11:03:36+08:00",
   "last_error_at": null,
   "retry_count": 0,
   "health_status": "healthy",
@@ -54,28 +54,28 @@
   "last_items": 15
  },
  "dgbas_opendata": {
-  "last_success_at": "2026-12-11T03:11:13+08:00",
+  "last_success_at": "2026-12-11T11:03:16+08:00",
   "last_error_at": null,
   "retry_count": 0,
   "health_status": "healthy",
   "last_error": null
  },
  "datagov_consumer_loans": {
-  "last_success_at": "2026-12-11T03:11:18+08:00",
+  "last_success_at": "2026-12-11T11:03:23+08:00",
   "last_error_at": null,
   "retry_count": 0,
   "health_status": "healthy",
   "last_error": null
  },
  "cbc_opendata_csv": {
-  "last_success_at": "2026-12-11T03:11:28+08:00",
+  "last_success_at": "2026-12-11T11:03:32+08:00",
   "last_error_at": null,
   "retry_count": 0,
   "health_status": "healthy",
   "last_error": null
  },
  "cbc_fx_api": {
-  "last_success_at": "2026-12-11T03:11:21+08:00",
+  "last_success_at": "2026-12-11T11:03:25+08:00",
   "last_error_at": null,
   "retry_count": 0,
   "health_status": "healthy",
