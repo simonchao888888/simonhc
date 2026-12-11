@@ -852,6 +852,54 @@
   "id": "diy-tool-rental"
  },
  {
+  "name": "自助洗車場",
+  "cat": "business",
+  "status": "draft",
+  "id": "self-service-car-wash"
+ },
+ {
+  "name": "空地自助停車場",
+  "cat": "business",
+  "status": "draft",
+  "id": "self-service-parking-lot"
+ },
+ {
+  "name": "無人商店（含夾娃娃機店）",
+  "cat": "business",
+  "status": "draft",
+  "id": "unmanned-store"
+ },
+ {
+  "name": "自助寵物洗澡",
+  "cat": "business",
+  "status": "draft",
+  "id": "self-service-pet-wash"
+ },
+ {
+  "name": "共享行動電源場域",
+  "cat": "business",
+  "status": "draft",
+  "id": "power-bank-kiosk-host"
+ },
+ {
+  "name": "自動咖啡販賣機",
+  "cat": "business",
+  "status": "draft",
+  "id": "automated-coffee-kiosk"
+ },
+ {
+  "name": "自動製冰販賣機",
+  "cat": "business",
+  "status": "draft",
+  "id": "ice-vending"
+ },
+ {
+  "name": "自動加水站",
+  "cat": "business",
+  "status": "draft",
+  "id": "water-refill-station"
+ },
+ {
   "name": "市值型 ETF 配息",
   "cat": "finance",
   "status": "pending",

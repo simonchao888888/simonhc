@@ -16163,5 +16163,817 @@
   "tw20": "Y",
   "lic20": "?",
   "status": "資料不足"
+ },
+ {
+  "id": "self-service-car-wash",
+  "seed": "自助洗車",
+  "name": "自助洗車場",
+  "en": "Self-Service Car Wash",
+  "cat20": "self-service",
+  "summary": "24 小時無人洗車場，有業者改為計時收費（汽車 30 分鐘 60 元、日上限 200 元）；場地決定成敗，廢水排放是最大合規風險。",
+  "how": "承租或自有空地，設置洗車設備、排水與油水分離設施，以投幣或計時收費。",
+  "income": "洗車費。",
+  "tw": "桃園有自助洗車場改為計時收費：汽車前 30 分鐘 60 元、之後每 15 分鐘 20 元、4 小時上限 200 元，設備暢用，用來防止占位聊天。台灣洗車場營收與回本查無具代表性的公開統計；海外個人經驗指出一個工位白天最多約 20 台，場地與廢水排放合規是關鍵。",
+  "minCapital": {
+   "v": null,
+   "note": "設備、土木與排水工程"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "依工位數"
+  },
+  "setupHours": 200,
+  "monthlyHours": 20,
+  "skill": 3,
+  "fixedCosts": [
+   "場租",
+   "水電",
+   "設備保養"
+  ],
+  "variableCosts": [
+   "清潔劑"
+  ],
+  "tax": "營利事業所得與營業稅（自動販賣多採小規模營業人或統一發票）。",
+  "law": "須符合水污染防治法廢水排放規定、土地使用分區與建築法規。",
+  "financing": "設備可分期。",
+  "capexReserve": "高壓設備與幫浦定期汰換。",
+  "pros": [
+   "無人營運",
+   "24 小時"
+  ],
+  "cons": [
+   "場地取得難",
+   "廢水排放合規",
+   "設備故障"
+  ],
+  "failures": [
+   "土地分區不允許",
+   "廢水未處理被檢舉"
+  ],
+  "scaleCost": "中高。",
+  "steps": [
+   "確認土地分區與排水許可",
+   "車流量實地計數",
+   "設置油水分離",
+   "設計計時或投幣收費"
+  ],
+  "facts": [
+   {
+    "k": "計時收費例",
+    "v": "汽車前 30 分鐘 60 元、4 小時上限 200 元",
+    "src": "udn-carwash-timed",
+    "date": "2026-12-11"
+   },
+   {
+    "k": "產能與合規（海外經驗）",
+    "v": "一工位白天最多約 20 台；廢水排放有合規風險",
+    "src": "v2ex-carwash-cn",
+    "date": "2026-12-11"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.3,
+   "label": "雨季與競爭"
+  },
+  "drawdown": "設備殘值低。",
+  "sources": [
+   "udn-carwash-timed",
+   "v2ex-carwash-cn"
+  ],
+  "credibility": "C",
+  "principalRisk": 3,
+  "liquidity": 2,
+  "passivity": 3,
+  "rciCapital": 3,
+  "rciSystem": 3,
+  "recessionRisk": 2,
+  "faq": [
+   [
+    "自助洗車場要多少錢？",
+    "查無可信的台灣公開投資統計；投資額主要看工位數、排水工程與土地成本。"
+   ]
+  ],
+  "cat": "business",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "實體事業",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "op",
+  "tw20": "Y",
+  "lic20": "1",
+  "status": "資料不足"
+ },
+ {
+  "id": "self-service-parking-lot",
+  "seed": "自助停車場",
+  "name": "空地自助停車場",
+  "en": "Unmanned Parking Lot",
+  "cat20": "self-service",
+  "summary": "地主常把空地交給停車場業者經營，主要目的是活化土地、避免空地稅而非高報酬；取得停車場登記證可申請地價稅特別稅率。",
+  "how": "地主自行申請或委由停車場業者（拆帳或固定租金）設置柵欄、車牌辨識與繳費機。",
+  "income": "停車費或業者支付的租金／拆帳。",
+  "tw": "台中重劃區地主以碎石、圍籬作暫時性使用，改作停車場與倉儲；台中小型車停車位 2023 年 14.76 萬個、2024 年 18.19 萬個。房仲指出空地作停車場主要是避免空地稅。須取得停車場登記證，無證營業罰 3 千至 1.5 萬元；有登記證可申請 10‰ 地價稅特別稅率。",
+  "minCapital": {
+   "v": null,
+   "note": "柵欄、繳費機與鋪面"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "依面積"
+  },
+  "setupHours": 100,
+  "monthlyHours": 5,
+  "skill": 2,
+  "fixedCosts": [
+   "地價稅",
+   "系統費"
+  ],
+  "variableCosts": [
+   "維修"
+  ],
+  "tax": "停車費收入為營業收入；地價稅可依停車場登記申請特別稅率。",
+  "law": "停車場法、利用空地申請設置臨時路外停車場辦法。",
+  "financing": "不建議為此買地。",
+  "capexReserve": "鋪面與設備。",
+  "pros": [
+   "土地活化、可隨時改作他用",
+   "委託業者幾乎被動"
+  ],
+  "cons": [
+   "報酬通常不高",
+   "需登記證"
+  ],
+  "failures": [
+   "未取得登記證被罰",
+   "地段無停車需求"
+  ],
+  "scaleCost": "低。",
+  "steps": [
+   "確認土地使用分區",
+   "比較自營與委託業者拆帳",
+   "申請停車場登記證",
+   "申請地價稅特別稅率"
+  ],
+  "facts": [
+   {
+    "k": "台中停車位成長",
+    "v": "2023 年 14.76 萬→2024 年 18.19 萬",
+    "src": "ctee-tc-parking",
+    "date": "2025-07-31"
+   },
+   {
+    "k": "無證罰則",
+    "v": "3 千至 1.5 萬元",
+    "src": "8891-parking-law",
+    "date": "2026-12-11"
+   },
+   {
+    "k": "地價稅特別稅率",
+    "v": "取得登記證可申請 10‰",
+    "src": "taishu-parking-tax",
+    "date": "2026-12-11"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.3,
+   "label": "附近新增停車場"
+  },
+  "drawdown": "土地本身價值為主。",
+  "sources": [
+   "ctee-tc-parking",
+   "8891-parking-law",
+   "tvbs-cheap-parking",
+   "taishu-parking-tax"
+  ],
+  "credibility": "B",
+  "principalRisk": 2,
+  "liquidity": 2,
+  "passivity": 4,
+  "rciCapital": 2,
+  "rciSystem": 2,
+  "recessionRisk": 2,
+  "faq": [
+   [
+    "空地做停車場划算嗎？",
+    "多數案例的目的是活化與節稅，而非高報酬；收益要以停車需求與委託拆帳試算。"
+   ]
+  ],
+  "cat": "business",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "實體事業",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "op",
+  "tw20": "Y",
+  "lic20": "1",
+  "status": "資料不足"
+ },
+ {
+  "id": "unmanned-store",
+  "seed": "無人商店",
+  "name": "無人商店（含夾娃娃機店）",
+  "en": "Unmanned Store",
+  "cat20": "self-service",
+  "summary": "台灣最普遍的無人店是夾娃娃機與自助洗衣；Amazon 2026 年初關閉 70 多家無人店，學者指故障等費用每月可達數千美元。",
+  "how": "以自動販賣、選物販賣機台或自助結帳經營，場主出租機台給台主或自行營運。",
+  "income": "商品銷售或機台分租租金。",
+  "tw": "夾娃娃機店場主把機台分租給台主，月租約 3,000~10,000 元，但場主要承擔每月 5~7 萬元店租；全台約 400 間大型夾娃娃機店。自助洗衣店 2023 年底約 2,815 家，已多於超市。Amazon 2026 年初關閉全美 70 多家無人店，學者指出故障等費用每月約 5,000~15,000 美元。",
+  "minCapital": {
+   "v": null,
+   "note": "店租押金與機台"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "依業態"
+  },
+  "setupHours": 120,
+  "monthlyHours": 30,
+  "skill": 3,
+  "fixedCosts": [
+   "店租",
+   "電費",
+   "監控"
+  ],
+  "variableCosts": [
+   "補貨",
+   "故障"
+  ],
+  "tax": "營利事業所得與營業稅（自動販賣多採小規模營業人或統一發票）。",
+  "law": "選物販賣機須依經濟部自助選物販賣事業管理規範；食品販售另依食安法。",
+  "financing": "不建議。",
+  "capexReserve": "機台汰換。",
+  "pros": [
+   "人力需求低"
+  ],
+  "cons": [
+   "熱潮退去風險",
+   "竊盜破壞",
+   "店租固定"
+  ],
+  "failures": [
+   "跟風展店後台主退租，場主仍付店租"
+  ],
+  "scaleCost": "中。",
+  "steps": [
+   "先算店租與最低出租率",
+   "選擇非熱潮型剛需業態",
+   "裝設監控與遠端管理"
+  ],
+  "facts": [
+   {
+    "k": "場主分租",
+    "v": "機台月租約 3,000~10,000 元；店租 5~7 萬元",
+    "src": "substack-claw-machine",
+    "date": "2026-12-11"
+   },
+   {
+    "k": "無人店成本",
+    "v": "Amazon 2026 初關店；故障等費用每月 5,000~15,000 美元",
+    "src": "pts-unmanned-store",
+    "date": "2026-12-11"
+   },
+   {
+    "k": "大型夾娃娃機店",
+    "v": "全台約 400 間",
+    "src": "cw-claw-2023",
+    "date": "2026-12-11"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.5,
+   "label": "熱潮退去"
+  },
+  "drawdown": "機台二手價低。",
+  "sources": [
+   "substack-claw-machine",
+   "pts-unmanned-store",
+   "cw-claw-2023",
+   "bnext-laundry-count"
+  ],
+  "credibility": "B",
+  "principalRisk": 3,
+  "liquidity": 2,
+  "passivity": 3,
+  "rciCapital": 3,
+  "rciSystem": 3,
+  "recessionRisk": 2,
+  "faq": [
+   [
+    "當夾娃娃機場主穩嗎？",
+    "收入取決於台主出租率，熱潮退去時店租仍要付，屬高波動。"
+   ]
+  ],
+  "cat": "business",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "實體事業",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "op",
+  "tw20": "Y",
+  "lic20": "1",
+  "status": "資料不足"
+ },
+ {
+  "id": "self-service-pet-wash",
+  "seed": "自助寵物洗澡",
+  "name": "自助寵物洗澡",
+  "en": "Self-Service Pet Wash",
+  "cat20": "self-service",
+  "summary": "提供設備讓飼主自行幫寵物洗澡吹乾；台灣有地方 SBIR 計畫投入，但查無具規模業者的公開營收或回本數據。",
+  "how": "設置寵物洗澡槽、吹水機、烘乾箱與淨水設備，以投幣、掃碼按時收費。",
+  "income": "使用費。",
+  "tw": "高雄 SBIR 計畫有業者開發寵物自助洗店的淨水、數位支付與雲端管理。查無台灣自助寵物洗澡的公開營收、使用率與回本統計，本頁不提供估算。",
+  "minCapital": {
+   "v": null,
+   "note": "設備與店面"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "依規模"
+  },
+  "setupHours": 120,
+  "monthlyHours": 30,
+  "skill": 3,
+  "fixedCosts": [
+   "店租",
+   "水電"
+  ],
+  "variableCosts": [
+   "清潔",
+   "耗材"
+  ],
+  "tax": "營利事業所得與營業稅（自動販賣多採小規模營業人或統一發票）。",
+  "law": "營業登記；排水與噪音須符合地方規定。",
+  "financing": "不建議。",
+  "capexReserve": "設備汰換。",
+  "pros": [
+   "養寵人口成長",
+   "無人化"
+  ],
+  "cons": [
+   "清潔衛生（毛髮、排泄）需天天處理",
+   "使用頻率不明"
+  ],
+  "failures": [
+   "環境髒亂評價下滑",
+   "排水堵塞"
+  ],
+  "scaleCost": "中。",
+  "steps": [
+   "評估周邊養寵密度",
+   "設計清潔與排水",
+   "比較與自助洗衣複合"
+  ],
+  "facts": [
+   {
+    "k": "研發計畫",
+    "v": "地方 SBIR 計畫導入淨水、數位支付與雲端管理",
+    "src": "sbir-pet-wash",
+    "date": "2026-12-11"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.4,
+   "label": "使用率不足"
+  },
+  "drawdown": "設備殘值低。",
+  "sources": [
+   "sbir-pet-wash"
+  ],
+  "credibility": "C",
+  "principalRisk": 3,
+  "liquidity": 2,
+  "passivity": 3,
+  "rciCapital": 3,
+  "rciSystem": 3,
+  "recessionRisk": 2,
+  "faq": [
+   [
+    "自助寵物洗澡能賺錢嗎？",
+    "查無公開營運數據，不宜用加盟商話術估算；建議先實地觀察同業使用率。"
+   ]
+  ],
+  "cat": "business",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "實體事業",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "op",
+  "tw20": "Y",
+  "lic20": "1",
+  "status": "資料不足"
+ },
+ {
+  "id": "power-bank-kiosk-host",
+  "seed": "共享充電寶場域",
+  "name": "共享行動電源場域",
+  "en": "Power Bank Kiosk Host",
+  "cat20": "self-service",
+  "summary": "店家提供空間與電源放置共享行動電源站；平台公開說明不向店家收費、也不付電費租金與分潤，對場主而言不是收入來源。",
+  "how": "與共享行動電源平台合作，在店內放置租借站，換取導客、螢幕廣告與服務加值。",
+  "income": "一般無直接收入（以導客與服務價值交換）。",
+  "tw": "ChargeSPOT 全台逾 12,000 站、370 萬會員，熱門站每天逾百次租借。數位時代報導，平台不向店家收費，也不支付電費、租金與分潤，而是提供 30 秒螢幕廣告讓店家宣傳。",
+  "minCapital": {
+   "v": 0,
+   "note": "提供空間與插座"
+  },
+  "typicalCapital": {
+   "v": 0,
+   "note": "不需投資"
+  },
+  "setupHours": 2,
+  "monthlyHours": 0,
+  "skill": 1,
+  "fixedCosts": [
+   "電費（少量）"
+  ],
+  "variableCosts": [
+   "無"
+  ],
+  "tax": "無收入則無稅；若有分潤合約另計。",
+  "law": "依平台合約。",
+  "financing": "不需要。",
+  "capexReserve": "無。",
+  "pros": [
+   "零成本",
+   "導客"
+  ],
+  "cons": [
+   "通常沒有現金收入"
+  ],
+  "failures": [
+   "誤以為是被動收入"
+  ],
+  "scaleCost": "—",
+  "steps": [
+   "確認合約是否有分潤",
+   "評估導客價值"
+  ],
+  "facts": [
+   {
+    "k": "平台規模",
+    "v": "逾 12,000 站、370 萬會員",
+    "src": "bnext-chargespot-2025",
+    "date": "2026-12-11"
+   },
+   {
+    "k": "店家合作模式",
+    "v": "不收費、不付電費租金與分潤",
+    "src": "bnext-chargespot-host",
+    "date": "2026-12-11"
+   },
+   {
+    "k": "收費（2020）",
+    "v": "每小時 12 元、一天最高 36 元",
+    "src": "bnext-chargespot-fee",
+    "date": "2026-12-11"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0,
+   "label": "不適用"
+  },
+  "drawdown": "無。",
+  "sources": [
+   "bnext-chargespot-2025",
+   "bnext-chargespot-host",
+   "bnext-chargespot-fee"
+  ],
+  "credibility": "B",
+  "principalRisk": 1,
+  "liquidity": 5,
+  "passivity": 5,
+  "rciCapital": 1,
+  "rciSystem": 1,
+  "recessionRisk": 1,
+  "faq": [
+   [
+    "放共享行動電源能分潤嗎？",
+    "依公開報導，主要平台不付店家分潤或電費；請以實際合約為準，不要預期有現金收入。"
+   ]
+  ],
+  "cat": "business",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "實體事業",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "rent",
+  "tw20": "Y",
+  "lic20": "0",
+  "status": "資料不足"
+ },
+ {
+  "id": "automated-coffee-kiosk",
+  "seed": "自動咖啡機",
+  "name": "自動咖啡販賣機",
+  "en": "Automated Coffee Kiosk",
+  "cat20": "self-service",
+  "summary": "品牌咖啡販賣機加盟價約 42 萬元一台（約實體店 1/10），滷味販賣機 60 萬元；競爭對手是滿街超商咖啡，點位與補料是關鍵。",
+  "how": "加盟或購買自動咖啡機，設於辦公大樓、學校、加油站等點位，與場主拆帳或付租金，定期補豆奶與清潔。",
+  "income": "每杯銷售毛利。",
+  "tw": "黑沃 AI 咖啡販賣機每台加盟價 42 萬元，業者稱約實體店的 1/10；丐幫滷味販賣機 60 萬元，業者指物流與系統完成後接近被動。台灣咖啡市場競爭激烈，超商與連鎖咖啡密度高。",
+  "minCapital": {
+   "v": null,
+   "note": "機台約 42 萬元起（品牌加盟）"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "依台數"
+  },
+  "setupHours": 40,
+  "monthlyHours": 20,
+  "skill": 2,
+  "fixedCosts": [
+   "點位租金或拆帳",
+   "電費"
+  ],
+  "variableCosts": [
+   "原料",
+   "清潔"
+  ],
+  "tax": "營利事業所得與營業稅（自動販賣多採小規模營業人或統一發票）。",
+  "law": "販售食品須食品業者登錄並符合食安法；鮮奶需冷藏管理。",
+  "financing": "不建議借貸。",
+  "capexReserve": "機台維修。",
+  "pros": [
+   "24 小時",
+   "不需店員"
+  ],
+  "cons": [
+   "超商咖啡競爭",
+   "鮮奶效期與清潔"
+  ],
+  "failures": [
+   "點位人流不足",
+   "清潔不足被檢舉"
+  ],
+  "scaleCost": "中。",
+  "steps": [
+   "試算每日最低杯數",
+   "與場主談拆帳",
+   "建立補料清潔排程",
+   "完成食品業者登錄"
+  ],
+  "facts": [
+   {
+    "k": "咖啡販賣機加盟價",
+    "v": "每台 42 萬元",
+    "src": "bnext-hwc-vending",
+    "date": "2026-12-11"
+   },
+   {
+    "k": "餐飲販賣機",
+    "v": "滷味販賣機 60 萬元，約實體門市 6 成",
+    "src": "foodnext-vending",
+    "date": "2026-12-11"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.4,
+   "label": "點位人流下滑"
+  },
+  "drawdown": "機台殘值低。",
+  "sources": [
+   "bnext-hwc-vending",
+   "foodnext-vending"
+  ],
+  "credibility": "B",
+  "principalRisk": 3,
+  "liquidity": 2,
+  "passivity": 3,
+  "rciCapital": 3,
+  "rciSystem": 3,
+  "recessionRisk": 2,
+  "faq": [
+   [
+    "一台咖啡機一天要賣多少杯？",
+    "查無公開營運數據；用加盟價、原料成本與拆帳自行試算損益兩平杯數。"
+   ]
+  ],
+  "cat": "business",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "實體事業",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "op",
+  "tw20": "Y",
+  "lic20": "?",
+  "status": "資料不足"
+ },
+ {
+  "id": "ice-vending",
+  "seed": "製冰機",
+  "name": "自動製冰販賣機",
+  "en": "Ice Vending",
+  "cat20": "self-service",
+  "summary": "美國有自動製冰販賣機被當作被動收入推廣，但數據多來自設備商；台灣查無同類業者的公開營收，且販售冰塊屬食品，衛生管理要求高。",
+  "how": "設置自動製冰並裝袋的販賣機，接水電後全天販售。",
+  "income": "冰塊銷售。",
+  "tw": "商用製冰機在台售價約 1.8 萬元（非販賣型）。美國設備商文章稱水成本約 7 美分、一袋冰賣 2~3 美元，屬廣告性質。台灣自動製冰販賣機查無公開營收數據。",
+  "minCapital": {
+   "v": null,
+   "note": "販賣型設備價格未查得"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "—"
+  },
+  "setupHours": 60,
+  "monthlyHours": 10,
+  "skill": 3,
+  "fixedCosts": [
+   "點位",
+   "電費"
+  ],
+  "variableCosts": [
+   "濾心",
+   "清潔"
+  ],
+  "tax": "營利事業所得與營業稅（自動販賣多採小規模營業人或統一發票）。",
+  "law": "冰塊屬食品，須符合食安法與食用冰塊衛生標準。",
+  "financing": "不建議。",
+  "capexReserve": "冷凍系統維修。",
+  "pros": [
+   "夏季需求"
+  ],
+  "cons": [
+   "台灣超商冰塊普及",
+   "食品衛生責任"
+  ],
+  "failures": [
+   "微生物超標",
+   "冬季需求驟降"
+  ],
+  "scaleCost": "中。",
+  "steps": [
+   "確認食用冰塊衛生法規",
+   "鎖定釣魚、露營、活動點位",
+   "定期送驗"
+  ],
+  "facts": [
+   {
+    "k": "商用製冰機售價",
+    "v": "約 18,170 元",
+    "src": "momo-ice-machine",
+    "date": "2026-12-11"
+   },
+   {
+    "k": "美國設備商說法",
+    "v": "水成本約 7 美分、冰袋 2~3 美元（廣告性質）",
+    "src": "rw-ice-vending-us",
+    "date": "2026-12-11"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.6,
+   "label": "冬季"
+  },
+  "drawdown": "設備殘值低。",
+  "sources": [
+   "momo-ice-machine",
+   "rw-ice-vending-us"
+  ],
+  "credibility": "C",
+  "principalRisk": 3,
+  "liquidity": 2,
+  "passivity": 3,
+  "rciCapital": 3,
+  "rciSystem": 3,
+  "recessionRisk": 2,
+  "faq": [
+   [
+    "美國的製冰機被動收入能複製到台灣嗎？",
+    "台灣超商冰塊普及且有食品衛生規範，美國設備商數據不能當作台灣報酬。"
+   ]
+  ],
+  "cat": "business",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "實體事業",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "op",
+  "tw20": "?",
+  "lic20": "?",
+  "status": "資料不足"
+ },
+ {
+  "id": "water-refill-station",
+  "seed": "飲水站",
+  "name": "自動加水站",
+  "en": "Water Refill Station",
+  "cat20": "self-service",
+  "summary": "加水站受飲用水管理條例、食安法與地方自治條例管理：須食品業者登錄、投保產品責任險、出水口水質送驗、定期換濾心並保存紀錄。",
+  "how": "設置逆滲透淨水與自動販水設備，民眾自備容器投幣加水。",
+  "income": "販水收入。",
+  "tw": "標準檢驗局研究指出加水站多為自動販賣、缺少人為管理，計量準確度涉及消費爭議。各縣市以自治條例管理：須水源供應許可、出水口水質送認證實驗室檢驗、定期換濾心並保存紀錄一年；台東縣要求食品業者登錄與投保產品責任險。營收查無公開統計。",
+  "minCapital": {
+   "v": null,
+   "note": "淨水與販水設備"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "依規模"
+  },
+  "setupHours": 60,
+  "monthlyHours": 15,
+  "skill": 3,
+  "fixedCosts": [
+   "點位",
+   "水電",
+   "水質檢驗"
+  ],
+  "variableCosts": [
+   "濾心"
+  ],
+  "tax": "營利事業所得與營業稅（自動販賣多採小規模營業人或統一發票）。",
+  "law": "飲用水管理條例、食品安全衛生管理法、各縣市加水站管理自治條例。",
+  "financing": "不建議。",
+  "capexReserve": "RO 膜與濾心定期更換。",
+  "pros": [
+   "民生剛需",
+   "無人化"
+  ],
+  "cons": [
+   "法規與檢驗成本",
+   "自來水與瓶裝水競爭"
+  ],
+  "failures": [
+   "未換濾心水質不合格被勒令停業"
+  ],
+  "scaleCost": "中。",
+  "steps": [
+   "查詢所在縣市自治條例",
+   "申請水源許可與食品業者登錄",
+   "投保產品責任險",
+   "建立濾心與檢驗紀錄"
+  ],
+  "facts": [
+   {
+    "k": "地方管理要求",
+    "v": "水源許可、出水口送驗、濾心紀錄保存一年",
+    "src": "kcg-water-station-rule",
+    "date": "2026-12-11"
+   },
+   {
+    "k": "衛生局要求",
+    "v": "食品業者登錄、產品責任險、定期換濾心",
+    "src": "fda-water-station",
+    "date": "2026-12-11"
+   },
+   {
+    "k": "計量爭議",
+    "v": "多為自動販賣缺少管理",
+    "src": "bsmi-water-station",
+    "date": "2026-12-11"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.3,
+   "label": "水質事件"
+  },
+  "drawdown": "設備殘值低。",
+  "sources": [
+   "kcg-water-station-rule",
+   "fda-water-station",
+   "bsmi-water-station"
+  ],
+  "credibility": "A",
+  "principalRisk": 3,
+  "liquidity": 2,
+  "passivity": 3,
+  "rciCapital": 3,
+  "rciSystem": 3,
+  "recessionRisk": 2,
+  "faq": [
+   [
+    "開加水站要申請什麼？",
+    "依縣市自治條例，通常需水源許可、水質檢驗、食品業者登錄與產品責任險。"
+   ]
+  ],
+  "cat": "business",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "實體事業",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "op",
+  "tw20": "?",
+  "lic20": "?",
+  "status": "資料不足"
  }
 ]
