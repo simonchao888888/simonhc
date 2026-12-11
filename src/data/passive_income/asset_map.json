@@ -113,7 +113,7 @@
      "kind": "rent",
      "ref": "c:廣告牆面出租",
      "cand": "billboard-wall",
-     "candEntry": null,
+     "candEntry": "billboard-wall",
      "candCat": "land-space"
     },
     {
@@ -176,7 +176,7 @@
      "kind": "rent",
      "ref": "c:光電場地出租（屋頂/土地租給業者）",
      "cand": "solar-site-lease",
-     "candEntry": null,
+     "candEntry": "solar-site-lease",
      "candCat": "land-space"
     },
     {
@@ -184,7 +184,7 @@
      "kind": "rent",
      "ref": "c:地上權設定",
      "cand": "surface-rights",
-     "candEntry": null,
+     "candEntry": "surface-rights",
      "candCat": "land-space"
     },
     {
@@ -215,7 +215,7 @@
      "kind": "rent",
      "ref": "c:光電場地出租（屋頂/土地租給業者）",
      "cand": "solar-site-lease",
-     "candEntry": null,
+     "candEntry": "solar-site-lease",
      "candCat": "land-space"
     },
     {
@@ -231,7 +231,7 @@
      "kind": "rent",
      "ref": "c:廣告牆面出租",
      "cand": "billboard-wall",
-     "candEntry": null,
+     "candEntry": "billboard-wall",
      "candCat": "land-space"
     }
    ]

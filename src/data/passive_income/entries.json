@@ -11092,5 +11092,1135 @@
   "tw20": "Y",
   "lic20": "0",
   "status": "資料不足"
+ },
+ {
+  "id": "farmland-lease",
+  "seed": "農地出租",
+  "name": "農地出租",
+  "en": "Farmland Lease",
+  "cat20": "land-space",
+  "summary": "把農地租給專業農民耕作，租金不高但幾乎不用管；65 歲以上老農透過小地主大專業農出租，每公頃每月另領 2,000 元獎勵（上限 3 公頃）。",
+  "how": "依農業發展條例訂定農地租賃契約（不適用三七五減租），由承租的專業農民耕作，按年收租。",
+  "income": "年租金（加上符合資格者的老農出租獎勵）。",
+  "tw": "小地主大專業農：農保年資滿 5 年且 65 歲以上的農民出租給專業農，每公頃每月獎勵 2,000 元、上限 3 公頃（一年最多 7.2 萬元）。依農業發展條例第 20 條簽約，不適用耕地三七五減租條例。報導指出政策預算編到 2029 年，之後「滾動檢討」。市場租金因地區、作物差異大，查無全國統計。",
+  "minCapital": {
+   "v": null,
+   "note": "已持有農地"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "依農地"
+  },
+  "setupHours": 10,
+  "monthlyHours": 0.5,
+  "skill": 1,
+  "fixedCosts": [
+   "地價稅（農地多免徵）"
+  ],
+  "variableCosts": [
+   "無"
+  ],
+  "tax": "農地出租租金屬租賃所得；農地持有稅負低（依規定）。",
+  "law": "農業發展條例；必須維持農業使用。",
+  "financing": "不適用。",
+  "capexReserve": "不需要。",
+  "pros": [
+   "幾乎零管理",
+   "依新制不適用三七五減租，收回較有保障",
+   "符合資格者有獎勵"
+  ],
+  "cons": [
+   "租金低",
+   "承租人若違規使用（如堆置廢棄物）連帶受罰"
+  ],
+  "failures": [
+   "沒有書面契約，日後收回困難",
+   "租給違規使用者遭罰"
+  ],
+  "principalRisk": 1,
+  "liquidity": 1,
+  "passivity": 5,
+  "rciCapital": 3,
+  "rciSystem": 4,
+  "recessionRisk": 1,
+  "scaleCost": "低。",
+  "steps": [
+   "透過農會或農地銀行媒合承租人",
+   "使用小地主大專業農契約範本",
+   "符合資格者申請老農獎勵",
+   "定期巡視使用情形"
+  ],
+  "facts": [
+   {
+    "k": "老農出租獎勵",
+    "v": "每公頃每月 2,000 元、上限 3 公頃",
+    "src": "moa-small-landlord",
+    "date": "2026-12-11"
+   },
+   {
+    "k": "契約性質",
+    "v": "依農發條例第 20 條，不適用三七五減租",
+    "src": "tpe-farm-lease-template",
+    "date": "2023-11-15"
+   },
+   {
+    "k": "政策年限",
+    "v": "預算編列到 2029 年，之後滾動檢討",
+    "src": "vocus-farm-2029",
+    "date": "2026-11-27"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.3,
+   "label": "獎勵政策 2030 年後取消"
+  },
+  "drawdown": "不適用（土地價格另計）。",
+  "sources": [
+   "moa-small-landlord",
+   "tpe-farm-lease-template",
+   "vocus-farm-2029"
+  ],
+  "credibility": "A",
+  "faq": [
+   [
+    "農地租金一年多少？",
+    "依地區與作物差很多，查無全國公開統計；可向當地農會或農地銀行查詢周邊行情。"
+   ]
+  ],
+  "cat": "realestate",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "不動產",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "rent",
+  "tw20": "?",
+  "lic20": "?",
+  "status": "資料不足"
+ },
+ {
+  "id": "building-land-lease",
+  "seed": "建地出租",
+  "name": "建地出租（短期與標租）",
+  "en": "Building Land Lease",
+  "cat20": "land-space",
+  "summary": "空地在開發前出租當停車場、資材場或臨時建物，收取權利金加年租金；國有地標租的權利金底價是申報地價 5% × 年期，可作為行情參考。",
+  "how": "土地所有人與承租人訂租約，收取訂約權利金與年租金，租期內由承租人使用。",
+  "income": "權利金與年租金。",
+  "tw": "財政部國有非公用土地標租規定：基地訂約權利金底價為當期申報地價總額 5% 乘以出租年期，另收年租金，以權利金競標。民間建地出租行情依地段，查無全國統計。",
+  "minCapital": {
+   "v": null,
+   "note": "已持有建地"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "依土地"
+  },
+  "setupHours": 20,
+  "monthlyHours": 0.5,
+  "skill": 2,
+  "fixedCosts": [
+   "地價稅"
+  ],
+  "variableCosts": [
+   "無"
+  ],
+  "tax": "租賃所得；出租後地價稅可能不再適用自用住宅優惠稅率。",
+  "law": "土地使用分區；臨時使用須符合建管規定。",
+  "financing": "不適用。",
+  "capexReserve": "不需要。",
+  "pros": [
+   "土地等待開發期間創造現金流",
+   "管理單純"
+  ],
+  "cons": [
+   "租約長會影響自己開發時程",
+   "承租人違規使用連帶風險"
+  ],
+  "failures": [
+   "租約沒約定提前終止條款，想開發時收不回"
+  ],
+  "principalRisk": 1,
+  "liquidity": 1,
+  "passivity": 5,
+  "rciCapital": 3,
+  "rciSystem": 4,
+  "recessionRisk": 2,
+  "scaleCost": "低。",
+  "steps": [
+   "確認土地使用分區允許的臨時用途",
+   "約定租期與提前終止",
+   "收取押金與權利金",
+   "定期檢查使用情形"
+  ],
+  "facts": [
+   {
+    "k": "國有地標租權利金底價",
+    "v": "基地：申報地價總額 5% × 出租年期",
+    "src": "mof-lease-bid",
+    "date": "2026-12-11"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.5,
+   "label": "承租人提前解約"
+  },
+  "drawdown": "不適用。",
+  "sources": [
+   "mof-lease-bid"
+  ],
+  "credibility": "A",
+  "faq": [
+   [
+    "建地出租當停車場要申請嗎？",
+    "依各縣市規定，臨時路外停車場通常需申請登記，請先向地方政府確認。"
+   ]
+  ],
+  "cat": "realestate",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "不動產",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "rent",
+  "tw20": "Y",
+  "lic20": "0",
+  "status": "資料不足"
+ },
+ {
+  "id": "industrial-land-lease",
+  "seed": "工業地出租",
+  "name": "工業地出租",
+  "en": "Industrial Land Lease",
+  "cat20": "land-space",
+  "summary": "工業用地出租給製造、倉儲業者，2026 年 AI 擴廠潮推升工業地需求；但工業地出租後最怕的是承租人污染土地。",
+  "how": "將工業區土地（或含簡易廠房）長期出租給企業，收取年租金。",
+  "income": "年租金。",
+  "tw": "仲量聯行統計 2026 前三季全國工業地產成交 2,594 億元，占商用不動產加土地成交約 69%，近 9 年新高；倉儲物流是最大需求產業。工業地出租租金行情查無公開統計。",
+  "minCapital": {
+   "v": null,
+   "note": "已持有工業地"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "依土地"
+  },
+  "setupHours": 30,
+  "monthlyHours": 1,
+  "skill": 3,
+  "fixedCosts": [
+   "地價稅"
+  ],
+  "variableCosts": [
+   "無"
+  ],
+  "tax": "租賃所得。",
+  "law": "工業區土地使用管制；土壤及地下水污染整治法（地主可能負連帶整治責任）。",
+  "financing": "不適用。",
+  "capexReserve": "不需要。",
+  "pros": [
+   "需求強、租期長",
+   "管理單純"
+  ],
+  "cons": [
+   "污染風險",
+   "承租企業撤離後難找下一家"
+  ],
+  "failures": [
+   "承租人污染土地，地主負擔整治費用"
+  ],
+  "principalRisk": 2,
+  "liquidity": 1,
+  "passivity": 5,
+  "rciCapital": 3,
+  "rciSystem": 4,
+  "recessionRisk": 3,
+  "scaleCost": "低。",
+  "steps": [
+   "調查承租人產業與污染風險",
+   "約定環保責任與回復原狀",
+   "要求保證金或保險",
+   "定期檢查"
+  ],
+  "facts": [
+   {
+    "k": "工業地產成交",
+    "v": "2026 前三季 2,594 億元，近 9 年新高",
+    "src": "mw-cbre-factory-2026",
+    "date": "2026-10-15"
+   },
+   {
+    "k": "需求產業",
+    "v": "倉儲物流約兩成，需地 5 千~1 萬坪",
+    "src": "udn-industrial-2026",
+    "date": "2026-02-10"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.5,
+   "label": "承租企業撤廠"
+  },
+  "drawdown": "依市場。",
+  "sources": [
+   "mw-cbre-factory-2026",
+   "udn-industrial-2026"
+  ],
+  "credibility": "B",
+  "faq": [
+   [
+    "工業地出租最大的風險是什麼？",
+    "土壤與地下水污染；地主可能被要求負擔整治責任，合約一定要約定環保責任與保證金。"
+   ]
+  ],
+  "cat": "realestate",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "不動產",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "rent",
+  "tw20": "Y",
+  "lic20": "?",
+  "status": "資料不足"
+ },
+ {
+  "id": "surface-rights",
+  "seed": "地上權設定",
+  "name": "地上權設定（地主端）",
+  "en": "Surface Rights",
+  "cat20": "land-space",
+  "summary": "把土地使用權設定給開發商 50~70 年，一次收權利金、每年收地租；國有地上權地租年息率 3.5%，台北 101 旁基地以 101 億元得標。",
+  "how": "地主保留土地所有權，以設定地上權方式讓對方蓋建物並使用數十年，收取一次性權利金與每年地租，到期土地與建物依約處理。",
+  "income": "權利金（一次）＋年地租。",
+  "tw": "國產署 2026/7 公告 14 宗地上權，存續 70 年、地租年息率 3.5%，權利金底價合計 34.7 億元；台北 101 旁陸保廠 C 基地由凱基人壽以 101 億元得標（溢價 51.17%），前十大地上權案前九案為金融壽險業。",
+  "minCapital": {
+   "v": null,
+   "note": "已持有大面積土地"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "依土地"
+  },
+  "setupHours": 100,
+  "monthlyHours": 0.5,
+  "skill": 4,
+  "fixedCosts": [
+   "地價稅"
+  ],
+  "variableCosts": [
+   "無"
+  ],
+  "tax": "權利金與地租的課稅方式依身分與契約（待複核）。",
+  "law": "民法地上權規定；契約須約定存續期間、地租調整與到期處理。",
+  "financing": "不適用。",
+  "capexReserve": "不需要。",
+  "pros": [
+   "一次取得大筆權利金且保有土地",
+   "地租長期穩定"
+  ],
+  "cons": [
+   "土地被綁 50~70 年",
+   "主要適用大面積精華地",
+   "契約複雜"
+  ],
+  "failures": [
+   "地租未約定隨申報地價調整",
+   "到期建物處理條款不清"
+  ],
+  "principalRisk": 1,
+  "liquidity": 1,
+  "passivity": 5,
+  "rciCapital": 2,
+  "rciSystem": 4,
+  "recessionRisk": 1,
+  "scaleCost": "低。",
+  "steps": [
+   "評估土地區位是否吸引開發商",
+   "參考國產署地上權條件（70 年、3.5%）",
+   "聘請律師與估價師",
+   "約定地租調整與到期條款"
+  ],
+  "facts": [
+   {
+    "k": "國有地上權條件",
+    "v": "存續 70 年、地租年息率 3.5%；2026/7 14 宗底價 34.7 億元",
+    "src": "ltn-surface-rights-2026",
+    "date": "2026-07-06"
+   },
+   {
+    "k": "指標案例",
+    "v": "陸保廠 C 基地 101 億元得標、溢價 51.17%",
+    "src": "wantrich-surface-101",
+    "date": "2026-01-19"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.0,
+   "label": "地租依約收取；對方違約時依契約處理"
+  },
+  "drawdown": "不適用。",
+  "sources": [
+   "ltn-surface-rights-2026",
+   "wantrich-surface-101"
+  ],
+  "credibility": "B",
+  "faq": [
+   [
+    "一般人能把土地設定地上權嗎？",
+    "可以，但開發商通常只對大面積、精華區土地有興趣；小面積土地較常見的是一般出租或合建。"
+   ]
+  ],
+  "cat": "realestate",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "不動產",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "rent",
+  "tw20": "?",
+  "lic20": "?",
+  "status": "資料不足"
+ },
+ {
+  "id": "billboard-wall",
+  "seed": "廣告牆面出租",
+  "name": "廣告牆面與屋頂看板出租",
+  "en": "Billboard Wall Lease",
+  "cat20": "land-space",
+  "summary": "把臨路外牆或屋頂租給廣告商掛看板，屋主幾乎不用管；財政部原則認定外牆廣告不影響自用住宅地價稅優惠，但招牌須合法申請。",
+  "how": "與廣告商簽約出租外牆或屋頂空間，由廣告商申請廣告物許可、施工與維護，按年付租金。",
+  "income": "牆面或屋頂租金。",
+  "tw": "雲林縣稅務局說明：屋主將外牆提供繪製廣告、懸掛招牌，或出租屋頂搭建廣告鐵架，即使收租，只要不變更房屋內部使用，仍可適用自用住宅地價稅率（千分之 2，一般用地千分之 10）。看板租金行情依路段車流，查無公開統計。",
+  "minCapital": {
+   "v": null,
+   "note": "已持有臨路建物"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "依位置"
+  },
+  "setupHours": 10,
+  "monthlyHours": 0.2,
+  "skill": 1,
+  "fixedCosts": [
+   "無"
+  ],
+  "variableCosts": [
+   "無"
+  ],
+  "tax": "租賃所得。",
+  "law": "各縣市廣告物管理自治條例；招牌與屋頂廣告須申請許可並定期安檢。",
+  "financing": "不適用。",
+  "capexReserve": "不需要。",
+  "pros": [
+   "幾乎零管理",
+   "不影響自用住宅地價稅（符合條件時）"
+  ],
+  "cons": [
+   "違規廣告物遭拆除與罰款",
+   "颱風墜落的公共安全責任"
+  ],
+  "failures": [
+   "廣告商未申請許可，屋主被連帶處罰",
+   "契約未約定安全責任"
+  ],
+  "principalRisk": 1,
+  "liquidity": 1,
+  "passivity": 5,
+  "rciCapital": 4,
+  "rciSystem": 4,
+  "recessionRisk": 2,
+  "scaleCost": "不適用（一處一約）。",
+  "steps": [
+   "確認牆面或屋頂可合法設置廣告",
+   "要求廣告商負責申請許可與保險",
+   "約定颱風與墜落責任",
+   "定期檢查結構"
+  ],
+  "facts": [
+   {
+    "k": "地價稅認定",
+    "v": "外牆廣告或屋頂廣告鐵架出租仍可適用自用住宅地價稅率（千分之 2）",
+    "src": "udn-roof-tax-2026",
+    "date": "2026-11-01"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 1.0,
+   "label": "廣告商不續約"
+  },
+  "drawdown": "不適用。",
+  "sources": [
+   "udn-roof-tax-2026"
+  ],
+  "credibility": "B",
+  "faq": [
+   [
+    "掛廣告會讓房子變成營業用嗎？",
+    "依財政部審核原則，只要不變更房屋內部使用，外牆或屋頂廣告出租仍可維持自用住宅地價稅優惠。"
+   ]
+  ],
+  "cat": "realestate",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "不動產",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "rent",
+  "tw20": "Y",
+  "lic20": "1",
+  "status": "資料不足"
+ },
+ {
+  "id": "solar-site-lease",
+  "seed": "光電場地出租（屋頂/土地租給業者）",
+  "name": "屋頂或土地出租給光電業者",
+  "en": "Solar Site Lease",
+  "cat20": "land-space",
+  "summary": "把屋頂或空地租給光電業者設置太陽能板，業者負責建置與維運，屋主收租金或售電回饋；公有屋頂案例一年回饋約十萬元以內。",
+  "how": "與光電業者簽 20 年左右租約，業者投資設備並售電，屋主按年收取租金或售電收入的固定比例。",
+  "income": "屋頂或土地租金（或售電回饋比例）。",
+  "tw": "嘉義僑平國小出租屋頂給光電業者，一年租金回饋約十萬元以內。屋頂出租設置太陽能板，只要不改變房屋內部使用，仍可適用自用住宅地價稅率。台灣太陽光電累計 2026 年 15.68 GW；2026/8/1 起新增建 1,000㎡以上建築須設光電。小案場每 kW 建置成本約 5~6 萬元，融資較困難。",
+  "minCapital": {
+   "v": 0,
+   "note": "屋主不需出資（由業者投資設備）"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "不適用"
+  },
+  "setupHours": 20,
+  "monthlyHours": 0.2,
+  "skill": 2,
+  "fixedCosts": [
+   "無"
+  ],
+  "variableCosts": [
+   "無"
+  ],
+  "tax": "租金屬租賃所得；地價稅可維持自用住宅稅率（符合條件時）。",
+  "law": "再生能源發電設備設置管理辦法；違建屋頂須依免請領雜項執照處理原則辦理。",
+  "financing": "不適用。",
+  "capexReserve": "不需要（業者負責）。",
+  "pros": [
+   "不用出資",
+   "屋頂隔熱",
+   "20 年穩定租金"
+  ],
+  "cons": [
+   "屋頂被綁約 20 年",
+   "漏水與結構爭議",
+   "業者倒閉的設備處理問題"
+  ],
+  "failures": [
+   "契約未約定漏水修繕與屋頂修繕時的拆裝費用",
+   "業者倒閉後設備無人處理"
+  ],
+  "principalRisk": 1,
+  "liquidity": 1,
+  "passivity": 5,
+  "rciCapital": 4,
+  "rciSystem": 5,
+  "recessionRisk": 1,
+  "scaleCost": "不適用。",
+  "steps": [
+   "比較 3 家以上業者回饋方案",
+   "確認屋頂結構與違建狀況",
+   "約定漏水責任、拆裝費用與業者倒閉處理",
+   "保留租約公證"
+  ],
+  "facts": [
+   {
+    "k": "公有屋頂回饋例",
+    "v": "嘉義僑平國小一年租金回饋約十萬元以內",
+    "src": "pts-school-roof-pv",
+    "date": "2026-01-01"
+   },
+   {
+    "k": "地價稅",
+    "v": "屋頂出租設置太陽能板仍可適用自用住宅稅率（不變更內部使用）",
+    "src": "udn-roof-tax-2026",
+    "date": "2026-11-01"
+   },
+   {
+    "k": "光電規模與新制",
+    "v": "累計 15.68 GW（2026）；2026/8/1 起新增建 1,000㎡以上須設光電",
+    "src": "pts-rooftop-pv-2026",
+    "date": "2026-08-01"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.5,
+   "label": "業者營運不善、回饋延遲"
+  },
+  "drawdown": "不適用。",
+  "sources": [
+   "pts-school-roof-pv",
+   "udn-roof-tax-2026",
+   "pts-rooftop-pv-2026"
+  ],
+  "credibility": "B",
+  "faq": [
+   [
+    "出租屋頂和自己裝光電差在哪？",
+    "出租不用出錢、收入較低；自己裝要先投資每 kW 約 5~6 萬元，收入較高但要自己承擔維運，請見「屋頂太陽光電（自建售電）」頁。"
+   ]
+  ],
+  "cat": "realestate",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "不動產",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "rent",
+  "tw20": "Y",
+  "lic20": "0",
+  "status": "資料不足"
+ },
+ {
+  "id": "rental-management-service",
+  "seed": "代管服務",
+  "name": "租賃代管服務（經營代管業）",
+  "en": "Rental Management Service",
+  "cat20": "space-ops",
+  "summary": "受房東委託處理招租、收租、修繕的服務業，全台包租代管戶數已破 10 萬戶、業者 2,829 家；收入是服務費而非租金價差，需要人力與證照。",
+  "how": "依租賃住宅市場發展及管理條例登記為代管業，與房東簽委託管理契約，收取服務費；租約仍由房東與房客簽訂。",
+  "income": "代管服務費、媒合費（社宅包租代管另有政府補助）。",
+  "tw": "租服全聯會 2025 調查：租屋人口逾 300 萬、會員申請 2,829 家（年增 29%）、包租代管戶數破 10 萬戶，租賃住宅管理人員證照 4,859 張。代管業不承擔空置風險；社宅包租代管必須同租金轉租，收入來自媒合與管理服務費。",
+  "minCapital": {
+   "v": null,
+   "note": "公司設立、營業保證金與人力"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "依規模"
+  },
+  "setupHours": 200,
+  "monthlyHours": 80,
+  "skill": 4,
+  "fixedCosts": [
+   "人力",
+   "辦公室",
+   "保險"
+  ],
+  "variableCosts": [
+   "修繕協調成本"
+  ],
+  "tax": "營利事業所得稅、營業稅。",
+  "law": "租賃住宅市場發展及管理條例：須登記、置租賃住宅管理人員、繳營業保證金。",
+  "financing": "不建議。",
+  "capexReserve": "系統與人力。",
+  "pros": [
+   "政策支持、市場成長",
+   "不承擔空置風險（代管）"
+  ],
+  "cons": [
+   "高度主動、勞力密集",
+   "糾紛處理多"
+  ],
+  "failures": [
+   "案量擴張太快、服務品質失控",
+   "沒有證照人員違法經營"
+  ],
+  "principalRisk": 2,
+  "liquidity": 1,
+  "passivity": 1,
+  "rciCapital": 3,
+  "rciSystem": 3,
+  "recessionRisk": 2,
+  "scaleCost": "中高：每增加案量都要人力。",
+  "steps": [
+   "取得租賃住宅管理人員證照",
+   "依法登記並繳保證金",
+   "建立收租與修繕系統",
+   "爭取社宅包租代管案源"
+  ],
+  "facts": [
+   {
+    "k": "產業規模",
+    "v": "包租代管戶數破 10 萬；會員申請 2,829 家、年增 29%",
+    "src": "udn-lease-mgmt-2025",
+    "date": "2025-12-30"
+   },
+   {
+    "k": "代管與包租差異",
+    "v": "代管不承擔空置；社宅包租代管須同租金轉租",
+    "src": "nownews-lease-mgmt",
+    "date": "2026-01-01"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.3,
+   "label": "案量流失 30%"
+  },
+  "drawdown": "不適用。",
+  "sources": [
+   "udn-lease-mgmt-2025",
+   "nownews-lease-mgmt"
+  ],
+  "credibility": "B",
+  "faq": [
+   [
+    "代管業算被動收入嗎？",
+    "不算，它是服務業。對房東而言，把房子交給代管業才是變被動的方法。"
+   ]
+  ],
+  "cat": "realestate",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "不動產",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "op",
+  "tw20": "C",
+  "lic20": "1",
+  "status": "資料不足"
+ },
+ {
+  "id": "self-service-lockers",
+  "seed": "自助寄物櫃",
+  "name": "自助寄物櫃",
+  "en": "Self-service Lockers",
+  "cat20": "space-ops",
+  "summary": "在車站、商圈設置智慧寄物櫃按時或按日收費，南港車站行李櫃日租約 90~560 元；好點位多由車站標租，且有超商 1 天 20 元寄物競爭。",
+  "how": "承租車站或商場場地設置自動寄物櫃，透過 App 或行動支付收費，遠端監控與客服。",
+  "income": "寄物時租或日租費。",
+  "tw": "收多易快存櫃（南港車站）：XS 日租 90~100 元、S3 150~190 元、L 型 490~560 元。車站場地多以標租方式出租給業者，不得轉租、契約結束 10 日內須拆除。全家超商寄物常溫 1 天 20 元，是低價競爭者。",
+  "minCapital": {
+   "v": null,
+   "note": "櫃體與系統，數十萬元起（未查到公開統計）"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "依規模"
+  },
+  "setupHours": 80,
+  "monthlyHours": 8,
+  "skill": 3,
+  "fixedCosts": [
+   "場地租金或分潤",
+   "電費",
+   "系統與客服"
+  ],
+  "variableCosts": [
+   "維修"
+  ],
+  "tax": "營利事業所得稅、營業稅。",
+  "law": "場地租賃契約；消費者保護（遺失物處理）。",
+  "financing": "不建議。",
+  "capexReserve": "櫃體與鎖具汰換。",
+  "pros": [
+   "無人化",
+   "觀光區需求穩"
+  ],
+  "cons": [
+   "好點位要競標",
+   "超商寄物低價競爭",
+   "使用率受觀光景氣影響"
+  ],
+  "failures": [
+   "點位人流不足",
+   "客服回應慢造成負評"
+  ],
+  "principalRisk": 3,
+  "liquidity": 2,
+  "passivity": 3,
+  "rciCapital": 3,
+  "rciSystem": 4,
+  "recessionRisk": 3,
+  "scaleCost": "中：每個點位都要場地與櫃體。",
+  "steps": [
+   "評估點位旅客與人流",
+   "參與車站或商場標租",
+   "選擇支援行動支付的智慧櫃",
+   "建立遠端客服"
+  ],
+  "facts": [
+   {
+    "k": "南港車站寄物櫃價格",
+    "v": "XS 日租 90~100 元；L 型 490~560 元",
+    "src": "uptogo-locker-nangang",
+    "date": "2026-12-11"
+   },
+   {
+    "k": "車站場地條件",
+    "v": "不得轉租；契約消滅 10 日內拆除",
+    "src": "forest-locker-contract",
+    "date": "2026-12-11"
+   },
+   {
+    "k": "超商寄物價格",
+    "v": "常溫 1 天 20 元、3 天 30 元",
+    "src": "udn-family-locker",
+    "date": "2026-12-11"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.4,
+   "label": "觀光人潮下滑"
+  },
+  "drawdown": "櫃體二手價低。",
+  "sources": [
+   "uptogo-locker-nangang",
+   "forest-locker-contract",
+   "udn-family-locker"
+  ],
+  "credibility": "C",
+  "faq": [
+   [
+    "寄物櫃使用率多少？",
+    "查無公開的使用率統計；收入差距主要看點位，建議先以分潤模式小規模試點。"
+   ]
+  ],
+  "cat": "realestate",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "不動產",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "op",
+  "tw20": "Y",
+  "lic20": "?",
+  "status": "資料不足"
+ },
+ {
+  "id": "shared-studio",
+  "seed": "共享工作室",
+  "name": "共享工作室（美業等）",
+  "en": "Shared Studio",
+  "cat20": "space-ops",
+  "summary": "把空間隔成美甲、美睫等個人工作室分租或時租，台北案例每間月租 12,500~18,000 元含水電；本質是二房東，空置與管理都要承擔。",
+  "how": "承租或持有商用空間，裝修成多間獨立小工作室與共用等候區，按月或按小時出租給個人工作者。",
+  "income": "工作室月租或時租。",
+  "tw": "591 租屋案例：台北松山美業共享空間 8 間房型，月租 12,500~18,000 元（含水電與公共管理）；也有以時租拍檔方式合作。場地平台 mySpace 推出美業空間招募，前 10 筆交易免抽佣。",
+  "minCapital": {
+   "v": null,
+   "note": "裝修與押租，數十萬元起"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "依規模"
+  },
+  "setupHours": 150,
+  "monthlyHours": 15,
+  "skill": 3,
+  "fixedCosts": [
+   "包租租金",
+   "水電",
+   "清潔"
+  ],
+  "variableCosts": [
+   "空置"
+  ],
+  "tax": "營業登記，營利事業所得或租賃所得。",
+  "law": "商業用途建物；美業工作者須自行符合衛生規範。",
+  "financing": "不建議。",
+  "capexReserve": "裝修更新。",
+  "pros": [
+   "美業個人創業需求大",
+   "比自己開店門檻低，招租容易"
+  ],
+  "cons": [
+   "流動率高",
+   "二房東型態，包租成本固定"
+  ],
+  "failures": [
+   "住宅用途空間作營業使用被檢舉",
+   "租客流動造成空置"
+  ],
+  "principalRisk": 3,
+  "liquidity": 1,
+  "passivity": 2,
+  "rciCapital": 3,
+  "rciSystem": 3,
+  "recessionRisk": 3,
+  "scaleCost": "中。",
+  "steps": [
+   "確認建物為商業用途",
+   "規劃獨立隔間與共用等候區",
+   "訂清楚的公共空間規則",
+   "經營美業社群招租"
+  ],
+  "facts": [
+   {
+    "k": "台北美業共享空間月租例",
+    "v": "12,500~18,000 元，含水電與管理",
+    "src": "591-beauty-share",
+    "date": "2026-09-01"
+   },
+   {
+    "k": "平台招募",
+    "v": "mySpace 美業空間前 10 筆免抽佣",
+    "src": "myspace-platform",
+    "date": "2026-11-02"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.3,
+   "label": "兩間同時空置"
+  },
+  "drawdown": "裝修投入難回收。",
+  "sources": [
+   "591-beauty-share",
+   "myspace-platform"
+  ],
+  "credibility": "C",
+  "faq": [
+   [
+    "共享工作室和套房出租差在哪？",
+    "租客是營業用，建物須為商業用途；收費可按小時或按月，管理比住宅更頻繁。"
+   ]
+  ],
+  "cat": "realestate",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "不動產",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "op",
+  "tw20": "Y",
+  "lic20": "?",
+  "status": "資料不足"
+ },
+ {
+  "id": "overseas-reits",
+  "seed": "海外REITs",
+  "name": "海外 REITs",
+  "en": "Overseas REITs",
+  "cat20": "space-ops",
+  "summary": "透過複委託或 ETF 投資美國等海外 REITs，美國股權型 REITs 殖利率約 3.77%，選擇遠多於台灣僅剩的幾檔 REITs，但股息要被預扣 30%。",
+  "how": "持有在海外交易所上市、持有出租不動產的 REITs，依法把大部分收益配給股東。",
+  "income": "REITs 股息（扣預扣稅）與價格變動。",
+  "tw": "Nareit：2026/10 底 FTSE Nareit All Equity REITs 股息殖利率 3.77%。台灣 REITs 僅剩 6 檔、占台股市值不到 0.1%（KPMG）。美國 REITs 股息對台灣投資人預扣 30%，複委託股息不扣二代健保補充保費。",
+  "minCapital": {
+   "v": null,
+   "note": "依券商零股規定"
+  },
+  "typicalCapital": {
+   "v": 1000000,
+   "note": "以 100 萬元試算"
+  },
+  "setupHours": 5,
+  "monthlyHours": 0.5,
+  "skill": 3,
+  "fixedCosts": [
+   "ETF 費用（若透過 ETF）"
+  ],
+  "variableCosts": [
+   "複委託手續費",
+   "換匯"
+  ],
+  "tax": "美國預扣 30%；台灣端海外所得。",
+  "law": "複委託受金管會監理。",
+  "financing": "不建議。",
+  "capexReserve": "不需要。",
+  "pros": [
+   "分散到資料中心、物流、醫療等多元物業",
+   "流動性高"
+  ],
+  "cons": [
+   "30% 預扣稅",
+   "利率上升時 REITs 下跌",
+   "匯率風險"
+  ],
+  "failures": [
+   "只看殖利率買單一類型 REITs",
+   "忽略預扣稅"
+  ],
+  "principalRisk": 3,
+  "liquidity": 5,
+  "passivity": 5,
+  "rciCapital": 5,
+  "rciSystem": 5,
+  "recessionRisk": 3,
+  "scaleCost": "零。",
+  "steps": [
+   "選擇分散型 REITs ETF 或多檔個別 REITs",
+   "以稅後 70% 計股息",
+   "評估利率與匯率曝險",
+   "每年檢查物業類型集中度"
+  ],
+  "facts": [
+   {
+    "k": "美國股權型 REITs 殖利率",
+    "v": "3.77%（2026/10 底）",
+    "src": "nareit-oct-2026",
+    "date": "2026-11-09"
+   },
+   {
+    "k": "台灣 REITs 規模",
+    "v": "僅剩 6 檔、占台股市值不到 0.1%",
+    "src": "kpmg-reits-2024",
+    "date": "2024-12-01"
+   },
+   {
+    "k": "預扣稅",
+    "v": "美股股息預扣 30%",
+    "src": "pocket-us-tax-2026",
+    "date": "2026-01-19"
+   }
+  ],
+  "scenario": {
+   "anchored": true,
+   "capital": 1000000,
+   "capitalItems": [
+    [
+     "REITs 本金（台幣計）",
+     1000000
+    ]
+   ],
+   "gross": 37700,
+   "grossBasis": "100 萬 × 3.77%（FTSE Nareit All Equity REITs 殖利率）",
+   "costs": [
+    {
+     "k": "美國預扣稅 30%",
+     "v": 11310,
+     "kind": "variable",
+     "basis": "股息 × 30%"
+    }
+   ],
+   "tax": {
+    "model": "overseas"
+   },
+   "nhi": false,
+   "nhiNote": "複委託股息不扣補充保費",
+   "principalRetained": true,
+   "years": 10
+  },
+  "stress": {
+   "drop": 0.3,
+   "label": "升息或美元貶值，台幣計股息少 30%"
+  },
+  "drawdown": "升息期 REITs 可能下跌 20%~30%（依期間，待查證）。",
+  "sources": [
+   "nareit-oct-2026",
+   "kpmg-reits-2024",
+   "pocket-us-tax-2026"
+  ],
+  "credibility": "A",
+  "faq": [
+   [
+    "海外 REITs 和台灣 REITs 怎麼選？",
+    "台灣 REITs 只剩少數幾檔、配息 10% 分離課稅；海外 REITs 選擇多但被預扣 30%，可以兩者搭配。"
+   ]
+  ],
+  "cat": "realestate",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "不動產",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "inv",
+  "tw20": "Y",
+  "lic20": "0",
+  "status": "待人工審核"
+ },
+ {
+  "id": "real-estate-fund",
+  "seed": "不動產基金",
+  "name": "不動產基金（私募／REITs 基金）",
+  "en": "Real Estate Funds",
+  "cat20": "space-ops",
+  "summary": "一般人能買到的主要是投資全球 REITs 的公募基金；直接投資不動產的私募基金一檔最多 99 位投資人、多限專業投資人，流動性差。",
+  "how": "基金募集資金投資不動產或不動產證券（REITs），收益分配給投資人。",
+  "income": "基金配息與淨值變動。",
+  "tw": "台灣境內私募基金與未具證券投資信託基金性質的境外基金，一檔最多 99 位投資人（金管會評估鬆綁中）；國銀依規定不得投資私募基金。一般投資人可接觸的多為投資 REITs 的公募基金或 ETF。",
+  "minCapital": {
+   "v": null,
+   "note": "公募基金數千元起；私募門檻高"
+  },
+  "typicalCapital": {
+   "v": null,
+   "note": "依產品"
+  },
+  "setupHours": 5,
+  "monthlyHours": 0.3,
+  "skill": 3,
+  "fixedCosts": [
+   "經理費（內扣）"
+  ],
+  "variableCosts": [
+   "申購手續費"
+  ],
+  "tax": "依配息來源。",
+  "law": "證券投資信託及顧問法；私募基金限定投資人資格。",
+  "financing": "不建議。",
+  "capexReserve": "不需要。",
+  "pros": [
+   "小額參與大型商用不動產",
+   "專業管理"
+  ],
+  "cons": [
+   "私募基金贖回受限",
+   "費用高",
+   "配息可能含本金"
+  ],
+  "failures": [
+   "把私募不動產基金當隨時可贖回",
+   "只看配息率"
+  ],
+  "principalRisk": 3,
+  "liquidity": 3,
+  "passivity": 5,
+  "rciCapital": 4,
+  "rciSystem": 5,
+  "recessionRisk": 3,
+  "scaleCost": "零。",
+  "steps": [
+   "分清公募（每日申贖）與私募（限制贖回）",
+   "看持有物業類型與地區",
+   "比較費用率",
+   "查配息組成"
+  ],
+  "facts": [
+   {
+    "k": "私募基金人數限制",
+    "v": "一檔最多 99 位投資人",
+    "src": "ctee-private-99",
+    "date": "2026-04-14"
+   },
+   {
+    "k": "台灣 REITs 規模",
+    "v": "僅剩 6 檔",
+    "src": "kpmg-reits-2024",
+    "date": "2024-12-01"
+   }
+  ],
+  "scenario": null,
+  "stress": {
+   "drop": 0.3,
+   "label": "不動產估值下修"
+  },
+  "drawdown": "依產品。",
+  "sources": [
+   "ctee-private-99",
+   "kpmg-reits-2024"
+  ],
+  "credibility": "B",
+  "faq": [
+   [
+    "為什麼不給試算？",
+    "不動產基金從私募開發型到公募 REITs 型差異極大，沒有單一可代表的收益率；投資 REITs 的請看海外 REITs 頁。"
+   ]
+  ],
+  "cat": "realestate",
+  "cases": [],
+  "updated": "2026-12-11",
+  "catLabel": "不動產",
+  "verified": "2026-12-11",
+  "review": "draft",
+  "nature": "inv",
+  "tw20": "?",
+  "lic20": "?",
+  "status": "資料不足"
  }
 ]

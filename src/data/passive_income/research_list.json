@@ -546,6 +546,72 @@
   "id": "office-factory-rental"
  },
  {
+  "name": "農地出租",
+  "cat": "realestate",
+  "status": "draft",
+  "id": "farmland-lease"
+ },
+ {
+  "name": "建地出租（短期與標租）",
+  "cat": "realestate",
+  "status": "draft",
+  "id": "building-land-lease"
+ },
+ {
+  "name": "工業地出租",
+  "cat": "realestate",
+  "status": "draft",
+  "id": "industrial-land-lease"
+ },
+ {
+  "name": "地上權設定（地主端）",
+  "cat": "realestate",
+  "status": "draft",
+  "id": "surface-rights"
+ },
+ {
+  "name": "廣告牆面與屋頂看板出租",
+  "cat": "realestate",
+  "status": "draft",
+  "id": "billboard-wall"
+ },
+ {
+  "name": "屋頂或土地出租給光電業者",
+  "cat": "realestate",
+  "status": "draft",
+  "id": "solar-site-lease"
+ },
+ {
+  "name": "租賃代管服務（經營代管業）",
+  "cat": "realestate",
+  "status": "draft",
+  "id": "rental-management-service"
+ },
+ {
+  "name": "自助寄物櫃",
+  "cat": "realestate",
+  "status": "draft",
+  "id": "self-service-lockers"
+ },
+ {
+  "name": "共享工作室（美業等）",
+  "cat": "realestate",
+  "status": "draft",
+  "id": "shared-studio"
+ },
+ {
+  "name": "海外 REITs",
+  "cat": "realestate",
+  "status": "draft",
+  "id": "overseas-reits"
+ },
+ {
+  "name": "不動產基金（私募／REITs 基金）",
+  "cat": "realestate",
+  "status": "draft",
+  "id": "real-estate-fund"
+ },
+ {
   "name": "市值型 ETF 配息",
   "cat": "finance",
   "status": "pending",
