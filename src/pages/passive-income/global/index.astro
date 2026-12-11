@@ -11,12 +11,12 @@ const byType = mtypes.map((t) => [t, globalCases.flatMap((g) => g.metrics.filter
 const candName = Object.fromEntries(candidates.map((c) => [c.id, c.name]));
 const log = Object.entries(globalDb.search_log as Record<string, any>);
 ---
-<PiLayout title="全球被動收入實證研究｜國際案例資料庫" description={`從美國設備出租、日本停車場、澳洲自助洗衣到全球數位資產：${st.intlCases} 則國際實證資料，標明證據類型、財務指標類型與台灣適用性。`} active="global" crumbs={[['全球實證研究']]}>
+<PiLayout title="全球被動收入實證研究｜國際案例資料庫" description={`從美國設備出租、日本停車場、美國自助洗衣到全球數位資產：${st.intlCases} 則國際實證資料，標明證據類型、財務指標類型與台灣適用性。`} active="global" crumbs={[['全球實證研究']]}>
   <section class="sec">
     <div class="wrap">
       <p class="eyebrow">Global Research</p>
       <h1>全球被動收入實證研究</h1>
-      <p class="lead">從美國設備出租、日本停車場、澳洲自助洗衣，到全球數位資產，研究真實商業模式與台灣可行性。每一筆都標明證據類型：企業財報不當成個人案例、平台抽成不當成淨利率、海外報酬不當成台灣報酬。</p>
+      <p class="lead">從美國設備出租、日本停車場、美國自助洗衣，到全球數位資產，研究真實商業模式與台灣可行性。每一筆都標明證據類型：企業財報不當成個人案例、平台抽成不當成淨利率、海外報酬不當成台灣報酬。</p>
       <div class="stats">
         <div><b>{st.countries}</b><span>已實際搜尋的國家與地區</span></div>
         <div><b>{st.intlCases}</b><span>國際實證資料</span></div>

@@ -31,8 +31,8 @@ ok('圖片審核清單涵蓋 203 種、無失效與授權不明', () => {
 ok('全球研究頁統計由資料庫產生', () => {
   const h = fs.readFileSync(new URL('global/index.html', dist), 'utf8');
   const intl = G.items.filter((g) => g.country !== 'TW').length;
-  assert.ok(h.includes(`<b>${intl}</b><span>國際實證資料</span>`));
-  assert.ok(h.includes(`<b>${G.items.filter((g) => g.evidence_type === 'C').length}</b><span>企業財報</span>`));
+  assert.ok(new RegExp(`<b[^>]*>${intl}</b><span[^>]*>國際實證資料`).test(h));
+  assert.ok(new RegExp(`<b[^>]*>${G.items.filter((g) => g.evidence_type === 'C').length}</b><span[^>]*>企業財報`).test(h));
   assert.ok(!/台灣第一|最權威/.test(h));
   const home = fs.readFileSync(new URL('index.html', dist), 'utf8'); assert.ok(home.includes('全球被動收入實證研究') && home.includes(`<b>${intl}</b><span>國際實證資料</span>`));
 });

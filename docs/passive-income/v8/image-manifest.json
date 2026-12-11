@@ -322,34 +322,34 @@
  "room-rental": {
   "income_name": "雅房出租",
   "expected_visual_subject": "雅房出租的實際資產或營運場景",
-  "image_key": "c-residential",
-  "image": "/pi-img/c-residential-640.webp",
-  "kind": "category",
-  "audit_status": "GENERIC"
+  "image_key": "k-room-rental",
+  "image": "/pi-img/k-room-rental-640.webp",
+  "kind": "photo",
+  "audit_status": "PASS"
  },
  "student-housing": {
   "income_name": "學生宿舍",
   "expected_visual_subject": "學生宿舍的實際資產或營運場景",
-  "image_key": "c-residential",
-  "image": "/pi-img/c-residential-640.webp",
-  "kind": "category",
-  "audit_status": "GENERIC"
+  "image_key": "k-student-housing",
+  "image": "/pi-img/k-student-housing-640.webp",
+  "kind": "photo",
+  "audit_status": "PASS"
  },
  "corporate-dormitory": {
   "income_name": "企業宿舍",
   "expected_visual_subject": "企業宿舍的實際資產或營運場景",
-  "image_key": "c-residential",
-  "image": "/pi-img/c-residential-640.webp",
-  "kind": "category",
+  "image_key": "k-corporate-dormitory",
+  "image": "/pi-img/k-corporate-dormitory-640.webp",
+  "kind": "photo",
   "audit_status": "GENERIC"
  },
  "co-living": {
   "income_name": "共居住宅",
   "expected_visual_subject": "共居住宅的實際資產或營運場景",
-  "image_key": "c-residential",
-  "image": "/pi-img/c-residential-640.webp",
-  "kind": "category",
-  "audit_status": "GENERIC"
+  "image_key": "k-co-living",
+  "image": "/pi-img/k-co-living-640.webp",
+  "kind": "photo",
+  "audit_status": "PASS"
  },
  "social-housing-lease": {
   "income_name": "社宅包租代管（房東端）",
@@ -378,10 +378,10 @@
  "townhouse-split-rental": {
   "income_name": "整棟透天分層出租",
   "expected_visual_subject": "整棟透天分層出租的實際資產或營運場景",
-  "image_key": "c-residential",
-  "image": "/pi-img/c-residential-640.webp",
-  "kind": "category",
-  "audit_status": "GENERIC"
+  "image_key": "k-townhouse-split-rental",
+  "image": "/pi-img/k-townhouse-split-rental-640.webp",
+  "kind": "photo",
+  "audit_status": "PASS"
  },
  "shop-rental": {
   "income_name": "店面出租",
@@ -394,114 +394,114 @@
  "office-rental": {
   "income_name": "商辦出租",
   "expected_visual_subject": "商辦出租的實際資產或營運場景",
-  "image_key": "c-commercial",
-  "image": "/pi-img/c-commercial-640.webp",
-  "kind": "category",
-  "audit_status": "GENERIC"
+  "image_key": "k-office-rental",
+  "image": "/pi-img/k-office-rental-640.webp",
+  "kind": "photo",
+  "audit_status": "PASS"
  },
  "factory-rental": {
   "income_name": "廠房出租",
   "expected_visual_subject": "廠房出租的實際資產或營運場景",
-  "image_key": "c-commercial",
-  "image": "/pi-img/c-commercial-640.webp",
-  "kind": "category",
-  "audit_status": "GENERIC"
+  "image_key": "k-factory-rental",
+  "image": "/pi-img/k-factory-rental-640.webp",
+  "kind": "photo",
+  "audit_status": "PASS"
  },
  "logistics-warehouse": {
   "income_name": "物流倉庫出租",
   "expected_visual_subject": "物流倉庫出租的實際資產或營運場景",
-  "image_key": "c-commercial",
-  "image": "/pi-img/c-commercial-640.webp",
-  "kind": "category",
-  "audit_status": "GENERIC"
+  "image_key": "k-logistics-warehouse",
+  "image": "/pi-img/k-logistics-warehouse-640.webp",
+  "kind": "photo",
+  "audit_status": "PASS"
  },
  "cold-chain-storage": {
   "income_name": "冷鏈倉儲",
   "expected_visual_subject": "冷鏈倉儲的實際資產或營運場景",
-  "image_key": "c-commercial",
-  "image": "/pi-img/c-commercial-640.webp",
-  "kind": "category",
-  "audit_status": "GENERIC"
+  "image_key": "k-cold-chain-storage",
+  "image": "/pi-img/k-cold-chain-storage-640.webp",
+  "kind": "photo",
+  "audit_status": "PASS"
  },
  "coworking-space": {
   "income_name": "共享辦公室",
   "expected_visual_subject": "共享辦公室的實際資產或營運場景",
-  "image_key": "c-commercial",
-  "image": "/pi-img/c-commercial-640.webp",
-  "kind": "category",
-  "audit_status": "GENERIC"
+  "image_key": "k-coworking-space",
+  "image": "/pi-img/k-coworking-space-640.webp",
+  "kind": "photo",
+  "audit_status": "PASS"
  },
  "business-center": {
   "income_name": "商務中心",
   "expected_visual_subject": "商務中心的實際資產或營運場景",
-  "image_key": "c-commercial",
-  "image": "/pi-img/c-commercial-640.webp",
-  "kind": "category",
-  "audit_status": "GENERIC"
+  "image_key": "k-business-center",
+  "image": "/pi-img/k-business-center-640.webp",
+  "kind": "photo",
+  "audit_status": "PASS"
  },
  "photo-studio-rental": {
   "income_name": "攝影棚出租",
   "expected_visual_subject": "攝影棚出租的實際資產或營運場景",
-  "image_key": "c-commercial",
-  "image": "/pi-img/c-commercial-640.webp",
-  "kind": "category",
-  "audit_status": "GENERIC"
+  "image_key": "k-photo-studio-rental",
+  "image": "/pi-img/k-photo-studio-rental-640.webp",
+  "kind": "photo",
+  "audit_status": "PASS"
  },
  "meeting-room-by-the-hour": {
   "income_name": "會議室時租",
   "expected_visual_subject": "會議室時租的實際資產或營運場景",
-  "image_key": "c-commercial",
-  "image": "/pi-img/c-commercial-640.webp",
-  "kind": "category",
-  "audit_status": "GENERIC"
+  "image_key": "k-meeting-room-by-the-hour",
+  "image": "/pi-img/k-meeting-room-by-the-hour-640.webp",
+  "kind": "photo",
+  "audit_status": "PASS"
  },
  "classroom-rental": {
   "income_name": "教室時租",
   "expected_visual_subject": "教室時租的實際資產或營運場景",
-  "image_key": "c-commercial",
-  "image": "/pi-img/c-commercial-640.webp",
-  "kind": "category",
-  "audit_status": "GENERIC"
+  "image_key": "k-classroom-rental",
+  "image": "/pi-img/k-classroom-rental-640.webp",
+  "kind": "photo",
+  "audit_status": "PASS"
  },
  "cloud-kitchen": {
   "income_name": "雲端廚房",
   "expected_visual_subject": "雲端廚房的實際資產或營運場景",
-  "image_key": "c-commercial",
-  "image": "/pi-img/c-commercial-640.webp",
-  "kind": "category",
+  "image_key": "k-cloud-kitchen",
+  "image": "/pi-img/k-cloud-kitchen-640.webp",
+  "kind": "photo",
   "audit_status": "GENERIC"
  },
  "office-factory-rental": {
   "income_name": "廠辦出租",
   "expected_visual_subject": "廠辦出租的實際資產或營運場景",
-  "image_key": "c-commercial",
-  "image": "/pi-img/c-commercial-640.webp",
-  "kind": "category",
-  "audit_status": "GENERIC"
+  "image_key": "k-office-factory-rental",
+  "image": "/pi-img/k-office-factory-rental-640.webp",
+  "kind": "photo",
+  "audit_status": "PASS"
  },
  "farmland-lease": {
   "income_name": "農地出租",
   "expected_visual_subject": "農地出租的實際資產或營運場景",
-  "image_key": "c-land-space",
-  "image": "/pi-img/c-land-space-640.webp",
-  "kind": "category",
-  "audit_status": "GENERIC"
+  "image_key": "k-farmland-lease",
+  "image": "/pi-img/k-farmland-lease-640.webp",
+  "kind": "photo",
+  "audit_status": "PASS"
  },
  "building-land-lease": {
   "income_name": "建地出租",
   "expected_visual_subject": "建地出租的實際資產或營運場景",
-  "image_key": "c-land-space",
-  "image": "/pi-img/c-land-space-640.webp",
-  "kind": "category",
-  "audit_status": "GENERIC"
+  "image_key": "k-building-land-lease",
+  "image": "/pi-img/k-building-land-lease-640.webp",
+  "kind": "photo",
+  "audit_status": "PASS"
  },
  "industrial-land-lease": {
   "income_name": "工業地出租",
   "expected_visual_subject": "工業地出租的實際資產或營運場景",
-  "image_key": "c-land-space",
-  "image": "/pi-img/c-land-space-640.webp",
-  "kind": "category",
-  "audit_status": "GENERIC"
+  "image_key": "k-industrial-land-lease",
+  "image": "/pi-img/k-industrial-land-lease-640.webp",
+  "kind": "photo",
+  "audit_status": "PASS"
  },
  "surface-rights": {
   "income_name": "地上權設定",
@@ -530,10 +530,10 @@
  "billboard-wall": {
   "income_name": "廣告牆面出租",
   "expected_visual_subject": "廣告牆面出租的實際資產或營運場景",
-  "image_key": "c-land-space",
-  "image": "/pi-img/c-land-space-640.webp",
-  "kind": "category",
-  "audit_status": "GENERIC"
+  "image_key": "k-billboard-wall",
+  "image": "/pi-img/k-billboard-wall-640.webp",
+  "kind": "photo",
+  "audit_status": "PASS"
  },
  "solar-site-lease": {
   "income_name": "光電場地出租（屋頂/土地租給業者）",
@@ -578,18 +578,18 @@
  "self-service-lockers": {
   "income_name": "自助寄物櫃",
   "expected_visual_subject": "自助寄物櫃的實際資產或營運場景",
-  "image_key": "c-space-ops",
-  "image": "/pi-img/c-space-ops-640.webp",
-  "kind": "category",
-  "audit_status": "GENERIC"
+  "image_key": "k-self-service-lockers",
+  "image": "/pi-img/k-self-service-lockers-640.webp",
+  "kind": "photo",
+  "audit_status": "PASS"
  },
  "shared-studio": {
   "income_name": "共享工作室",
   "expected_visual_subject": "共享工作室的實際資產或營運場景",
-  "image_key": "c-space-ops",
-  "image": "/pi-img/c-space-ops-640.webp",
-  "kind": "category",
-  "audit_status": "GENERIC"
+  "image_key": "k-shared-studio",
+  "image": "/pi-img/k-shared-studio-640.webp",
+  "kind": "photo",
+  "audit_status": "PASS"
  },
  "taiwan-reits": {
   "income_name": "台灣REITs",
@@ -618,50 +618,50 @@
  "car-rental": {
   "income_name": "汽車出租",
   "expected_visual_subject": "出租汽車、租賃車隊",
-  "image_key": "c-vehicles",
-  "image": "/pi-img/c-vehicles-640.webp",
-  "kind": "category",
-  "audit_status": "GENERIC"
+  "image_key": "k-car-rental",
+  "image": "/pi-img/k-car-rental-640.webp",
+  "kind": "photo",
+  "audit_status": "PASS"
  },
  "luxury-car-rental": {
   "income_name": "豪華車出租",
   "expected_visual_subject": "豪華車出租的實際資產或營運場景",
-  "image_key": "c-vehicles",
-  "image": "/pi-img/c-vehicles-640.webp",
-  "kind": "category",
-  "audit_status": "GENERIC"
+  "image_key": "k-luxury-car-rental",
+  "image": "/pi-img/k-luxury-car-rental-640.webp",
+  "kind": "photo",
+  "audit_status": "PASS"
  },
  "scooter-rental": {
   "income_name": "機車出租",
   "expected_visual_subject": "機車出租的實際資產或營運場景",
-  "image_key": "c-vehicles",
-  "image": "/pi-img/c-vehicles-640.webp",
-  "kind": "category",
-  "audit_status": "GENERIC"
+  "image_key": "k-scooter-rental",
+  "image": "/pi-img/k-scooter-rental-640.webp",
+  "kind": "photo",
+  "audit_status": "PASS"
  },
  "campervan-rental": {
   "income_name": "露營車出租",
   "expected_visual_subject": "RV、Motorhome、Campervan",
-  "image_key": "c-vehicles",
-  "image": "/pi-img/c-vehicles-640.webp",
-  "kind": "category",
-  "audit_status": "GENERIC"
+  "image_key": "k-campervan-rental",
+  "image": "/pi-img/k-campervan-rental-640.webp",
+  "kind": "photo",
+  "audit_status": "PASS"
  },
  "e-bike-rental": {
   "income_name": "電動自行車出租",
   "expected_visual_subject": "電動自行車出租的實際資產或營運場景",
-  "image_key": "c-vehicles",
-  "image": "/pi-img/c-vehicles-640.webp",
-  "kind": "category",
-  "audit_status": "GENERIC"
+  "image_key": "k-e-bike-rental",
+  "image": "/pi-img/k-e-bike-rental-640.webp",
+  "kind": "photo",
+  "audit_status": "PASS"
  },
  "truck-rental": {
   "income_name": "貨車出租",
   "expected_visual_subject": "貨車出租的實際資產或營運場景",
-  "image_key": "c-vehicles",
-  "image": "/pi-img/c-vehicles-640.webp",
-  "kind": "category",
-  "audit_status": "GENERIC"
+  "image_key": "k-truck-rental",
+  "image": "/pi-img/k-truck-rental-640.webp",
+  "kind": "photo",
+  "audit_status": "PASS"
  },
  "yacht-charter": {
   "income_name": "遊艇出租（包船）",
@@ -674,26 +674,26 @@
  "vessel-leasing": {
   "income_name": "船舶出租",
   "expected_visual_subject": "船舶出租的實際資產或營運場景",
-  "image_key": "c-vehicles",
-  "image": "/pi-img/c-vehicles-640.webp",
-  "kind": "category",
-  "audit_status": "GENERIC"
+  "image_key": "k-vessel-leasing",
+  "image": "/pi-img/k-vessel-leasing-640.webp",
+  "kind": "photo",
+  "audit_status": "PASS"
  },
  "container-leasing": {
   "income_name": "貨櫃出租",
   "expected_visual_subject": "貨櫃出租的實際資產或營運場景",
-  "image_key": "c-vehicles",
-  "image": "/pi-img/c-vehicles-640.webp",
-  "kind": "category",
-  "audit_status": "GENERIC"
+  "image_key": "k-container-leasing",
+  "image": "/pi-img/k-container-leasing-640.webp",
+  "kind": "photo",
+  "audit_status": "PASS"
  },
  "aircraft-leasing": {
   "income_name": "航空器出租",
   "expected_visual_subject": "航空器出租的實際資產或營運場景",
-  "image_key": "c-vehicles",
-  "image": "/pi-img/c-vehicles-640.webp",
-  "kind": "category",
-  "audit_status": "GENERIC"
+  "image_key": "k-aircraft-leasing",
+  "image": "/pi-img/k-aircraft-leasing-640.webp",
+  "kind": "photo",
+  "audit_status": "PASS"
  },
  "excavator-rental": {
   "income_name": "挖土機出租",
@@ -706,74 +706,74 @@
  "forklift-rental": {
   "income_name": "堆高機出租",
   "expected_visual_subject": "倉儲堆高機及貨物搬運",
-  "image_key": "c-industrial",
-  "image": "/pi-img/c-industrial-640.webp",
-  "kind": "category",
-  "audit_status": "GENERIC"
+  "image_key": "k-forklift-rental",
+  "image": "/pi-img/k-forklift-rental-640.webp",
+  "kind": "photo",
+  "audit_status": "PASS"
  },
  "crane-rental": {
   "income_name": "吊車出租",
   "expected_visual_subject": "起重機及吊裝設備",
-  "image_key": "c-industrial",
-  "image": "/pi-img/c-industrial-640.webp",
-  "kind": "category",
-  "audit_status": "GENERIC"
+  "image_key": "k-crane-rental",
+  "image": "/pi-img/k-crane-rental-640.webp",
+  "kind": "photo",
+  "audit_status": "PASS"
  },
  "aerial-work-platform": {
   "income_name": "高空作業車出租",
   "expected_visual_subject": "高空作業車出租的實際資產或營運場景",
-  "image_key": "c-industrial",
-  "image": "/pi-img/c-industrial-640.webp",
-  "kind": "category",
-  "audit_status": "GENERIC"
+  "image_key": "k-aerial-work-platform",
+  "image": "/pi-img/k-aerial-work-platform-640.webp",
+  "kind": "photo",
+  "audit_status": "PASS"
  },
  "generator-rental": {
   "income_name": "發電機出租",
   "expected_visual_subject": "發電機出租的實際資產或營運場景",
-  "image_key": "c-industrial",
-  "image": "/pi-img/c-industrial-640.webp",
-  "kind": "category",
-  "audit_status": "GENERIC"
+  "image_key": "k-generator-rental",
+  "image": "/pi-img/k-generator-rental-640.webp",
+  "kind": "photo",
+  "audit_status": "PASS"
  },
  "air-compressor-rental": {
   "income_name": "空壓機出租",
   "expected_visual_subject": "空壓機出租的實際資產或營運場景",
-  "image_key": "c-industrial",
-  "image": "/pi-img/c-industrial-640.webp",
-  "kind": "category",
-  "audit_status": "GENERIC"
+  "image_key": "k-air-compressor-rental",
+  "image": "/pi-img/k-air-compressor-rental-640.webp",
+  "kind": "photo",
+  "audit_status": "PASS"
  },
  "cnc-machine-leasing": {
   "income_name": "CNC 工具機出租",
   "expected_visual_subject": "CNC 工具機出租的實際資產或營運場景",
-  "image_key": "c-industrial",
-  "image": "/pi-img/c-industrial-640.webp",
-  "kind": "category",
-  "audit_status": "GENERIC"
+  "image_key": "k-cnc-machine-leasing",
+  "image": "/pi-img/k-cnc-machine-leasing-640.webp",
+  "kind": "photo",
+  "audit_status": "PASS"
  },
  "semiconductor-tool-leasing": {
   "income_name": "半導體設備租賃",
   "expected_visual_subject": "無塵室及半導體製程設備",
-  "image_key": "c-industrial",
-  "image": "/pi-img/c-industrial-640.webp",
-  "kind": "category",
-  "audit_status": "GENERIC"
+  "image_key": "k-semiconductor-tool-leasing",
+  "image": "/pi-img/k-semiconductor-tool-leasing-640.webp",
+  "kind": "photo",
+  "audit_status": "PASS"
  },
  "survey-instrument-rental": {
   "income_name": "測量儀器出租",
   "expected_visual_subject": "測量儀器出租的實際資產或營運場景",
-  "image_key": "c-industrial",
-  "image": "/pi-img/c-industrial-640.webp",
-  "kind": "category",
-  "audit_status": "GENERIC"
+  "image_key": "k-survey-instrument-rental",
+  "image": "/pi-img/k-survey-instrument-rental-640.webp",
+  "kind": "photo",
+  "audit_status": "PASS"
  },
  "scaffolding-rental": {
   "income_name": "鷹架出租",
   "expected_visual_subject": "鷹架出租的實際資產或營運場景",
-  "image_key": "c-industrial",
-  "image": "/pi-img/c-industrial-640.webp",
-  "kind": "category",
-  "audit_status": "GENERIC"
+  "image_key": "k-scaffolding-rental",
+  "image": "/pi-img/k-scaffolding-rental-640.webp",
+  "kind": "photo",
+  "audit_status": "PASS"
  },
  "camera-rental": {
   "income_name": "相機出租",
@@ -786,178 +786,178 @@
  "lens-rental": {
   "income_name": "鏡頭出租",
   "expected_visual_subject": "鏡頭出租的實際資產或營運場景",
-  "image_key": "c-pro-gear",
-  "image": "/pi-img/c-pro-gear-640.webp",
-  "kind": "category",
-  "audit_status": "GENERIC"
+  "image_key": "k-lens-rental",
+  "image": "/pi-img/k-lens-rental-640.webp",
+  "kind": "photo",
+  "audit_status": "PASS"
  },
  "drone-rental": {
   "income_name": "無人機出租",
   "expected_visual_subject": "無人機出租的實際資產或營運場景",
-  "image_key": "c-pro-gear",
-  "image": "/pi-img/c-pro-gear-640.webp",
-  "kind": "category",
-  "audit_status": "GENERIC"
+  "image_key": "k-drone-rental",
+  "image": "/pi-img/k-drone-rental-640.webp",
+  "kind": "photo",
+  "audit_status": "PASS"
  },
  "pa-system-rental": {
   "income_name": "音響出租",
   "expected_visual_subject": "音響出租的實際資產或營運場景",
-  "image_key": "c-pro-gear",
-  "image": "/pi-img/c-pro-gear-640.webp",
-  "kind": "category",
-  "audit_status": "GENERIC"
+  "image_key": "k-pa-system-rental",
+  "image": "/pi-img/k-pa-system-rental-640.webp",
+  "kind": "photo",
+  "audit_status": "PASS"
  },
  "lighting-rental": {
   "income_name": "燈光設備出租",
   "expected_visual_subject": "燈光設備出租的實際資產或營運場景",
-  "image_key": "c-pro-gear",
-  "image": "/pi-img/c-pro-gear-640.webp",
-  "kind": "category",
-  "audit_status": "GENERIC"
+  "image_key": "k-lighting-rental",
+  "image": "/pi-img/k-lighting-rental-640.webp",
+  "kind": "photo",
+  "audit_status": "PASS"
  },
  "computer-rental": {
   "income_name": "電腦出租",
   "expected_visual_subject": "電腦出租的實際資產或營運場景",
-  "image_key": "c-pro-gear",
-  "image": "/pi-img/c-pro-gear-640.webp",
-  "kind": "category",
+  "image_key": "k-computer-rental",
+  "image": "/pi-img/k-computer-rental-640.webp",
+  "kind": "photo",
   "audit_status": "GENERIC"
  },
  "gpu-compute-rental": {
   "income_name": "GPU 算力出租",
   "expected_visual_subject": "GPU 伺服器、資料中心、運算硬體",
-  "image_key": "c-pro-gear",
-  "image": "/pi-img/c-pro-gear-640.webp",
-  "kind": "category",
-  "audit_status": "GENERIC"
+  "image_key": "k-gpu-compute-rental",
+  "image": "/pi-img/k-gpu-compute-rental-640.webp",
+  "kind": "photo",
+  "audit_status": "PASS"
  },
  "server-rental": {
   "income_name": "伺服器出租",
   "expected_visual_subject": "伺服器出租的實際資產或營運場景",
-  "image_key": "c-pro-gear",
-  "image": "/pi-img/c-pro-gear-640.webp",
-  "kind": "category",
-  "audit_status": "GENERIC"
+  "image_key": "k-server-rental",
+  "image": "/pi-img/k-server-rental-640.webp",
+  "kind": "photo",
+  "audit_status": "PASS"
  },
  "medical-equipment-leasing": {
   "income_name": "醫療設備租賃",
   "expected_visual_subject": "醫療設備租賃的實際資產或營運場景",
-  "image_key": "c-pro-gear",
-  "image": "/pi-img/c-pro-gear-640.webp",
-  "kind": "category",
-  "audit_status": "GENERIC"
+  "image_key": "k-medical-equipment-leasing",
+  "image": "/pi-img/k-medical-equipment-leasing-640.webp",
+  "kind": "photo",
+  "audit_status": "PASS"
  },
  "rehab-aid-rental": {
   "income_name": "復健輔具出租",
   "expected_visual_subject": "復健輔具出租的實際資產或營運場景",
-  "image_key": "c-pro-gear",
-  "image": "/pi-img/c-pro-gear-640.webp",
-  "kind": "category",
-  "audit_status": "GENERIC"
+  "image_key": "k-rehab-aid-rental",
+  "image": "/pi-img/k-rehab-aid-rental-640.webp",
+  "kind": "photo",
+  "audit_status": "PASS"
  },
  "consignment-gear-rental": {
   "income_name": "器材託租（交給租賃店代租）",
-  "expected_visual_subject": "器材託租（交給租賃店代租）的實際資產或營運場景",
-  "image_key": "c-pro-gear",
-  "image": "/pi-img/c-pro-gear-640.webp",
-  "kind": "category",
-  "audit_status": "GENERIC"
+  "expected_visual_subject": "器材託租（交給租賃店代租）的收入流程（金融或權利類抽象概念，以自製流程圖呈現）",
+  "image_key": "f-consignment-gear-rental",
+  "image": "/pi-img/f-consignment-gear-rental.svg",
+  "kind": "flow",
+  "audit_status": "PASS"
  },
  "camping-gear-rental": {
   "income_name": "露營用品出租",
   "expected_visual_subject": "露營用品出租的實際資產或營運場景",
-  "image_key": "c-consumer-rental",
-  "image": "/pi-img/c-consumer-rental-640.webp",
-  "kind": "category",
-  "audit_status": "GENERIC"
+  "image_key": "k-camping-gear-rental",
+  "image": "/pi-img/k-camping-gear-rental-640.webp",
+  "kind": "photo",
+  "audit_status": "PASS"
  },
  "sports-gear-rental": {
   "income_name": "運動器材出租",
   "expected_visual_subject": "運動器材出租的實際資產或營運場景",
-  "image_key": "c-consumer-rental",
-  "image": "/pi-img/c-consumer-rental-640.webp",
-  "kind": "category",
-  "audit_status": "GENERIC"
+  "image_key": "k-sports-gear-rental",
+  "image": "/pi-img/k-sports-gear-rental-640.webp",
+  "kind": "photo",
+  "audit_status": "PASS"
  },
  "golf-club-rental": {
   "income_name": "高爾夫球具出租",
   "expected_visual_subject": "高爾夫球具出租的實際資產或營運場景",
-  "image_key": "c-consumer-rental",
-  "image": "/pi-img/c-consumer-rental-640.webp",
-  "kind": "category",
-  "audit_status": "GENERIC"
+  "image_key": "k-golf-club-rental",
+  "image": "/pi-img/k-golf-club-rental-640.webp",
+  "kind": "photo",
+  "audit_status": "PASS"
  },
  "baby-gear-rental": {
   "income_name": "嬰兒用品出租",
-  "expected_visual_subject": "嬰兒用品出租的實際資產或營運場景",
-  "image_key": "c-consumer-rental",
-  "image": "/pi-img/c-consumer-rental-640.webp",
-  "kind": "category",
-  "audit_status": "GENERIC"
+  "expected_visual_subject": "嬰兒用品出租的收入流程（金融或權利類抽象概念，以自製流程圖呈現）",
+  "image_key": "f-baby-gear-rental",
+  "image": "/pi-img/f-baby-gear-rental.svg",
+  "kind": "flow",
+  "audit_status": "PASS"
  },
  "appliance-rental": {
   "income_name": "家電出租",
   "expected_visual_subject": "家電出租的實際資產或營運場景",
-  "image_key": "c-consumer-rental",
-  "image": "/pi-img/c-consumer-rental-640.webp",
-  "kind": "category",
-  "audit_status": "GENERIC"
+  "image_key": "k-appliance-rental",
+  "image": "/pi-img/k-appliance-rental-640.webp",
+  "kind": "photo",
+  "audit_status": "PASS"
  },
  "furniture-rental": {
   "income_name": "家具出租",
-  "expected_visual_subject": "家具出租的實際資產或營運場景",
-  "image_key": "c-consumer-rental",
-  "image": "/pi-img/c-consumer-rental-640.webp",
-  "kind": "category",
-  "audit_status": "GENERIC"
+  "expected_visual_subject": "家具出租的收入流程（金融或權利類抽象概念，以自製流程圖呈現）",
+  "image_key": "f-furniture-rental",
+  "image": "/pi-img/f-furniture-rental.svg",
+  "kind": "flow",
+  "audit_status": "PASS"
  },
  "instrument-rental": {
   "income_name": "樂器出租",
   "expected_visual_subject": "樂器出租的實際資產或營運場景",
-  "image_key": "c-consumer-rental",
-  "image": "/pi-img/c-consumer-rental-640.webp",
-  "kind": "category",
-  "audit_status": "GENERIC"
+  "image_key": "k-instrument-rental",
+  "image": "/pi-img/k-instrument-rental-640.webp",
+  "kind": "photo",
+  "audit_status": "PASS"
  },
  "game-console-rental": {
   "income_name": "電玩主機出租",
   "expected_visual_subject": "電玩主機出租的實際資產或營運場景",
-  "image_key": "c-consumer-rental",
-  "image": "/pi-img/c-consumer-rental-640.webp",
-  "kind": "category",
-  "audit_status": "GENERIC"
+  "image_key": "k-game-console-rental",
+  "image": "/pi-img/k-game-console-rental-640.webp",
+  "kind": "photo",
+  "audit_status": "PASS"
  },
  "luxury-bag-rental": {
   "income_name": "精品包出租",
   "expected_visual_subject": "精品包出租的實際資產或營運場景",
-  "image_key": "c-consumer-rental",
-  "image": "/pi-img/c-consumer-rental-640.webp",
-  "kind": "category",
-  "audit_status": "GENERIC"
+  "image_key": "k-luxury-bag-rental",
+  "image": "/pi-img/k-luxury-bag-rental-640.webp",
+  "kind": "photo",
+  "audit_status": "PASS"
  },
  "wedding-dress-rental": {
   "income_name": "婚紗禮服出租",
   "expected_visual_subject": "婚紗禮服出租的實際資產或營運場景",
-  "image_key": "c-consumer-rental",
-  "image": "/pi-img/c-consumer-rental-640.webp",
-  "kind": "category",
-  "audit_status": "GENERIC"
+  "image_key": "k-wedding-dress-rental",
+  "image": "/pi-img/k-wedding-dress-rental-640.webp",
+  "kind": "photo",
+  "audit_status": "PASS"
  },
  "event-equipment-rental": {
   "income_name": "活動設備出租",
   "expected_visual_subject": "活動設備出租的實際資產或營運場景",
-  "image_key": "c-consumer-rental",
-  "image": "/pi-img/c-consumer-rental-640.webp",
-  "kind": "category",
-  "audit_status": "GENERIC"
+  "image_key": "k-event-equipment-rental",
+  "image": "/pi-img/k-event-equipment-rental-640.webp",
+  "kind": "photo",
+  "audit_status": "PASS"
  },
  "diy-tool-rental": {
   "income_name": "DIY 工具出租",
   "expected_visual_subject": "DIY 工具出租的實際資產或營運場景",
-  "image_key": "c-consumer-rental",
-  "image": "/pi-img/c-consumer-rental-640.webp",
-  "kind": "category",
-  "audit_status": "GENERIC"
+  "image_key": "k-diy-tool-rental",
+  "image": "/pi-img/k-diy-tool-rental-640.webp",
+  "kind": "photo",
+  "audit_status": "PASS"
  },
  "self-service-laundry": {
   "income_name": "自助洗衣",
@@ -970,10 +970,10 @@
  "self-service-car-wash": {
   "income_name": "自助洗車",
   "expected_visual_subject": "自助洗車設備及洗車空間",
-  "image_key": "c-self-service",
-  "image": "/pi-img/c-self-service-640.webp",
-  "kind": "category",
-  "audit_status": "GENERIC"
+  "image_key": "k-self-service-car-wash",
+  "image": "/pi-img/k-self-service-car-wash-640.webp",
+  "kind": "photo",
+  "audit_status": "PASS"
  },
  "vending-machine": {
   "income_name": "自動販賣機",
@@ -994,58 +994,58 @@
  "automated-coffee-kiosk": {
   "income_name": "自動咖啡機",
   "expected_visual_subject": "自動咖啡機的實際資產或營運場景",
-  "image_key": "c-self-service",
-  "image": "/pi-img/c-self-service-640.webp",
-  "kind": "category",
-  "audit_status": "GENERIC"
+  "image_key": "k-automated-coffee-kiosk",
+  "image": "/pi-img/k-automated-coffee-kiosk-640.webp",
+  "kind": "photo",
+  "audit_status": "PASS"
  },
  "water-refill-station": {
   "income_name": "飲水站",
   "expected_visual_subject": "飲水站的實際資產或營運場景",
-  "image_key": "c-self-service",
-  "image": "/pi-img/c-self-service-640.webp",
-  "kind": "category",
-  "audit_status": "GENERIC"
+  "image_key": "k-water-refill-station",
+  "image": "/pi-img/k-water-refill-station-640.webp",
+  "kind": "photo",
+  "audit_status": "PASS"
  },
  "ice-vending": {
   "income_name": "製冰機",
   "expected_visual_subject": "製冰機的實際資產或營運場景",
-  "image_key": "c-self-service",
-  "image": "/pi-img/c-self-service-640.webp",
-  "kind": "category",
-  "audit_status": "GENERIC"
+  "image_key": "k-ice-vending",
+  "image": "/pi-img/k-ice-vending-640.webp",
+  "kind": "photo",
+  "audit_status": "PASS"
  },
  "unmanned-store": {
   "income_name": "無人商店",
-  "expected_visual_subject": "無人商店的實際資產或營運場景",
-  "image_key": "c-self-service",
-  "image": "/pi-img/c-self-service-640.webp",
-  "kind": "category",
-  "audit_status": "GENERIC"
+  "expected_visual_subject": "無人商店的收入流程（金融或權利類抽象概念，以自製流程圖呈現）",
+  "image_key": "f-unmanned-store",
+  "image": "/pi-img/f-unmanned-store.svg",
+  "kind": "flow",
+  "audit_status": "PASS"
  },
  "self-service-pet-wash": {
   "income_name": "自助寵物洗澡",
   "expected_visual_subject": "自助寵物洗澡的實際資產或營運場景",
-  "image_key": "c-self-service",
-  "image": "/pi-img/c-self-service-640.webp",
-  "kind": "category",
-  "audit_status": "GENERIC"
+  "image_key": "k-self-service-pet-wash",
+  "image": "/pi-img/k-self-service-pet-wash-640.webp",
+  "kind": "photo",
+  "audit_status": "PASS"
  },
  "self-service-parking-lot": {
   "income_name": "自助停車場",
   "expected_visual_subject": "自助停車場的實際資產或營運場景",
-  "image_key": "c-self-service",
-  "image": "/pi-img/c-self-service-640.webp",
-  "kind": "category",
-  "audit_status": "GENERIC"
+  "image_key": "k-self-service-parking-lot",
+  "image": "/pi-img/k-self-service-parking-lot-640.webp",
+  "kind": "photo",
+  "audit_status": "PASS"
  },
  "power-bank-kiosk-host": {
   "income_name": "共享充電寶場域",
   "expected_visual_subject": "共享充電寶場域的實際資產或營運場景",
-  "image_key": "c-self-service",
-  "image": "/pi-img/c-self-service-640.webp",
-  "kind": "category",
-  "audit_status": "GENERIC"
+  "image_key": "k-power-bank-kiosk-host",
+  "image": "/pi-img/k-power-bank-kiosk-host-640.webp",
+  "kind": "photo",
+  "audit_status": "PASS"
  },
  "rooftop-solar-fit": {
   "income_name": "屋頂光電（自建躉售）",
@@ -1058,26 +1058,26 @@
  "ground-mounted-solar": {
   "income_name": "地面光電",
   "expected_visual_subject": "地面光電的實際資產或營運場景",
-  "image_key": "c-energy",
-  "image": "/pi-img/c-energy-640.webp",
-  "kind": "category",
-  "audit_status": "GENERIC"
+  "image_key": "k-ground-mounted-solar",
+  "image": "/pi-img/k-ground-mounted-solar-640.webp",
+  "kind": "photo",
+  "audit_status": "PASS"
  },
  "aquavoltaics": {
   "income_name": "合規漁電共生",
   "expected_visual_subject": "合規漁電共生的實際資產或營運場景",
-  "image_key": "c-energy",
-  "image": "/pi-img/c-energy-640.webp",
-  "kind": "category",
-  "audit_status": "GENERIC"
+  "image_key": "k-aquavoltaics",
+  "image": "/pi-img/k-aquavoltaics-640.webp",
+  "kind": "photo",
+  "audit_status": "PASS"
  },
  "energy-storage": {
   "income_name": "儲能",
-  "expected_visual_subject": "電池儲能系統",
-  "image_key": "c-energy",
-  "image": "/pi-img/c-energy-640.webp",
-  "kind": "category",
-  "audit_status": "GENERIC"
+  "expected_visual_subject": "儲能的收入流程（金融或權利類抽象概念，以自製流程圖呈現）",
+  "image_key": "f-energy-storage",
+  "image": "/pi-img/f-energy-storage.svg",
+  "kind": "flow",
+  "audit_status": "PASS"
  },
  "ev-charging": {
   "income_name": "充電站",
@@ -1090,26 +1090,26 @@
  "battery-swap-site-lease": {
   "income_name": "換電站場地出租",
   "expected_visual_subject": "換電站場地出租的實際資產或營運場景",
-  "image_key": "c-energy",
-  "image": "/pi-img/c-energy-640.webp",
-  "kind": "category",
-  "audit_status": "GENERIC"
+  "image_key": "k-battery-swap-site-lease",
+  "image": "/pi-img/k-battery-swap-site-lease-640.webp",
+  "kind": "photo",
+  "audit_status": "PASS"
  },
  "small-hydro": {
   "income_name": "小型水力",
   "expected_visual_subject": "小型水力的實際資產或營運場景",
-  "image_key": "c-energy",
-  "image": "/pi-img/c-energy-640.webp",
-  "kind": "category",
-  "audit_status": "GENERIC"
+  "image_key": "k-small-hydro",
+  "image": "/pi-img/k-small-hydro-640.webp",
+  "kind": "photo",
+  "audit_status": "PASS"
  },
  "wind-project": {
   "income_name": "風力專案",
   "expected_visual_subject": "風力專案的實際資產或營運場景",
-  "image_key": "c-energy",
-  "image": "/pi-img/c-energy-640.webp",
-  "kind": "category",
-  "audit_status": "GENERIC"
+  "image_key": "k-wind-project",
+  "image": "/pi-img/k-wind-project-640.webp",
+  "kind": "photo",
+  "audit_status": "PASS"
  },
  "energy-performance-contract": {
   "income_name": "節能績效合約（ESCO）",
@@ -1130,34 +1130,34 @@
  "farm-machinery-rental": {
   "income_name": "農機出租",
   "expected_visual_subject": "農機出租的實際資產或營運場景",
-  "image_key": "c-agri",
-  "image": "/pi-img/c-agri-640.webp",
-  "kind": "category",
-  "audit_status": "GENERIC"
+  "image_key": "k-farm-machinery-rental",
+  "image": "/pi-img/k-farm-machinery-rental-640.webp",
+  "kind": "photo",
+  "audit_status": "PASS"
  },
  "greenhouse-lease": {
   "income_name": "溫室出租",
   "expected_visual_subject": "溫室出租的實際資產或營運場景",
-  "image_key": "c-agri",
-  "image": "/pi-img/c-agri-640.webp",
-  "kind": "category",
-  "audit_status": "GENERIC"
+  "image_key": "k-greenhouse-lease",
+  "image": "/pi-img/k-greenhouse-lease-640.webp",
+  "kind": "photo",
+  "audit_status": "PASS"
  },
  "smart-farm-equipment": {
   "income_name": "智慧農業設備",
   "expected_visual_subject": "智慧農業設備的實際資產或營運場景",
-  "image_key": "c-agri",
-  "image": "/pi-img/c-agri-640.webp",
-  "kind": "category",
-  "audit_status": "GENERIC"
+  "image_key": "k-smart-farm-equipment",
+  "image": "/pi-img/k-smart-farm-equipment-640.webp",
+  "kind": "photo",
+  "audit_status": "PASS"
  },
  "cold-storage-rental": {
   "income_name": "冷藏設備出租",
-  "expected_visual_subject": "冷藏設備出租的實際資產或營運場景",
-  "image_key": "c-agri",
-  "image": "/pi-img/c-agri-640.webp",
-  "kind": "category",
-  "audit_status": "GENERIC"
+  "expected_visual_subject": "冷藏設備出租的收入流程（金融或權利類抽象概念，以自製流程圖呈現）",
+  "image_key": "f-cold-storage-rental",
+  "image": "/pi-img/f-cold-storage-rental.svg",
+  "kind": "flow",
+  "audit_status": "PASS"
  },
  "orchard-rights": {
   "income_name": "果園經營權",
@@ -1170,34 +1170,34 @@
  "aquaculture-facility": {
   "income_name": "養殖設施",
   "expected_visual_subject": "養殖設施的實際資產或營運場景",
-  "image_key": "c-agri",
-  "image": "/pi-img/c-agri-640.webp",
-  "kind": "category",
-  "audit_status": "GENERIC"
+  "image_key": "k-aquaculture-facility",
+  "image": "/pi-img/k-aquaculture-facility-640.webp",
+  "kind": "photo",
+  "audit_status": "PASS"
  },
  "agri-processing-equipment": {
   "income_name": "農產加工設備",
   "expected_visual_subject": "農產加工設備的實際資產或營運場景",
-  "image_key": "c-agri",
-  "image": "/pi-img/c-agri-640.webp",
-  "kind": "category",
-  "audit_status": "GENERIC"
+  "image_key": "k-agri-processing-equipment",
+  "image": "/pi-img/k-agri-processing-equipment-640.webp",
+  "kind": "photo",
+  "audit_status": "PASS"
  },
  "irrigation-equipment": {
   "income_name": "灌溉設備",
   "expected_visual_subject": "灌溉設備的實際資產或營運場景",
-  "image_key": "c-agri",
-  "image": "/pi-img/c-agri-640.webp",
-  "kind": "category",
-  "audit_status": "GENERIC"
+  "image_key": "k-irrigation-equipment",
+  "image": "/pi-img/k-irrigation-equipment-640.webp",
+  "kind": "photo",
+  "audit_status": "PASS"
  },
  "drying-equipment": {
   "income_name": "乾燥設備",
   "expected_visual_subject": "乾燥設備的實際資產或營運場景",
-  "image_key": "c-agri",
-  "image": "/pi-img/c-agri-640.webp",
-  "kind": "category",
-  "audit_status": "GENERIC"
+  "image_key": "k-drying-equipment",
+  "image": "/pi-img/k-drying-equipment-640.webp",
+  "kind": "photo",
+  "audit_status": "PASS"
  },
  "agribusiness-equity": {
   "income_name": "農業企業股權",
@@ -1218,10 +1218,10 @@
  "e-book": {
   "income_name": "電子書",
   "expected_visual_subject": "電子書的實際資產或營運場景",
-  "image_key": "c-knowledge",
-  "image": "/pi-img/c-knowledge-640.webp",
-  "kind": "category",
-  "audit_status": "GENERIC"
+  "image_key": "k-e-book",
+  "image": "/pi-img/k-e-book-640.webp",
+  "kind": "photo",
+  "audit_status": "PASS"
  },
  "spreadsheet-templates": {
   "income_name": "Excel 模板",
@@ -1250,10 +1250,10 @@
  "design-assets": {
   "income_name": "設計素材",
   "expected_visual_subject": "設計素材的實際資產或營運場景",
-  "image_key": "c-knowledge",
-  "image": "/pi-img/c-knowledge-640.webp",
-  "kind": "category",
-  "audit_status": "GENERIC"
+  "image_key": "k-design-assets",
+  "image": "/pi-img/k-design-assets-640.webp",
+  "kind": "photo",
+  "audit_status": "PASS"
  },
  "ai-prompt-packs": {
   "income_name": "AI 提示詞包",
@@ -1386,18 +1386,18 @@
  "music-royalties": {
   "income_name": "音樂版稅",
   "expected_visual_subject": "音樂版稅的實際資產或營運場景",
-  "image_key": "c-ip",
-  "image": "/pi-img/c-ip-640.webp",
-  "kind": "category",
-  "audit_status": "GENERIC"
+  "image_key": "k-music-royalties",
+  "image": "/pi-img/k-music-royalties-640.webp",
+  "kind": "photo",
+  "audit_status": "PASS"
  },
  "book-royalties": {
   "income_name": "書籍版稅",
   "expected_visual_subject": "書籍版稅的實際資產或營運場景",
-  "image_key": "c-ip",
-  "image": "/pi-img/c-ip-640.webp",
-  "kind": "category",
-  "audit_status": "GENERIC"
+  "image_key": "k-book-royalties",
+  "image": "/pi-img/k-book-royalties-640.webp",
+  "kind": "photo",
+  "audit_status": "PASS"
  },
  "stock-photography": {
   "income_name": "圖庫攝影",
@@ -1410,10 +1410,10 @@
  "stock-footage": {
   "income_name": "影片素材授權",
   "expected_visual_subject": "影片素材授權的實際資產或營運場景",
-  "image_key": "c-ip",
-  "image": "/pi-img/c-ip-640.webp",
-  "kind": "category",
-  "audit_status": "GENERIC"
+  "image_key": "k-stock-footage",
+  "image": "/pi-img/k-stock-footage-640.webp",
+  "kind": "photo",
+  "audit_status": "PASS"
  },
  "font-licensing": {
   "income_name": "字型授權",
@@ -1450,10 +1450,10 @@
  "line-stickers": {
   "income_name": "LINE 貼圖",
   "expected_visual_subject": "LINE 貼圖的實際資產或營運場景",
-  "image_key": "c-ip",
-  "image": "/pi-img/c-ip-640.webp",
-  "kind": "category",
-  "audit_status": "GENERIC"
+  "image_key": "k-line-stickers",
+  "image": "/pi-img/k-line-stickers-640.webp",
+  "kind": "photo",
+  "audit_status": "PASS"
  },
  "youtube-channel": {
   "income_name": "YouTube 頻道",
@@ -1482,10 +1482,10 @@
  "podcast": {
   "income_name": "Podcast",
   "expected_visual_subject": "Podcast的實際資產或營運場景",
-  "image_key": "c-traffic",
-  "image": "/pi-img/c-traffic-640.webp",
-  "kind": "category",
-  "audit_status": "GENERIC"
+  "image_key": "k-podcast",
+  "image": "/pi-img/k-podcast-640.webp",
+  "kind": "photo",
+  "audit_status": "PASS"
  },
  "domain-leasing": {
   "income_name": "網域出租",

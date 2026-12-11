@@ -545,11 +545,11 @@
      "leverage": null,
      "incl_depreciation": null,
      "incl_principal": false,
-     "note": "稅前、未扣債務利息與業主薪資",
+     "note": "未扣債務利息與業主薪資",
      "label": "營業利益率"
     },
     {
-     "metric_type": "operating_margin",
+     "metric_type": "cost_ratio",
      "value": 18.0,
      "numerator": "店租（中位數）",
      "denominator": "營業額",
@@ -558,11 +558,11 @@
      "leverage": null,
      "incl_depreciation": null,
      "incl_principal": false,
-     "note": "店租占營收比，非利潤率",
-     "label": "營業利益率"
+     "note": "店租占營收比",
+     "label": "成本占營收比"
     },
     {
-     "metric_type": "operating_margin",
+     "metric_type": "cost_ratio",
      "value": 20.0,
      "numerator": "水電瓦斯（中位數）",
      "denominator": "營業額",
@@ -571,8 +571,8 @@
      "leverage": null,
      "incl_depreciation": null,
      "incl_principal": false,
-     "note": "水電占營收比，非利潤率",
-     "label": "營業利益率"
+     "note": "水電占營收比",
+     "label": "成本占營收比"
     }
    ],
    "outcome": "營運中",
@@ -1843,7 +1843,8 @@
   "dividend_yield": "股息殖利率",
   "total_return": "總報酬",
   "annualized_return": "年化報酬",
-  "revenue_share": "平台分潤比例"
+  "revenue_share": "平台分潤比例",
+  "cost_ratio": "成本占營收比"
  },
  "applicability": [
   "台灣已有成熟市場",
