@@ -4,6 +4,8 @@
 import { GAMES, RESULT_META } from './games';
 import { LESSONS } from './courses';
 import { ARTICLES } from './content';
+import { ASKS } from './faq';
+import { GLOSSARY } from './glossary';
 
 export interface Gate { indexable: boolean; reason: string; kind: string }
 
@@ -43,5 +45,7 @@ export function publishGate(rawPath: string): Gate {
     const a = ARTICLES.find((x) => x.slug === slug);
     return a?.status === '已發布' ? { indexable: true, reason: '文章已發布', kind: '文章' } : { indexable: false, reason: a ? '文章研究中、未發布' : '找不到文章', kind: '文章' };
   }
+  if (sec === 'ask' && slug) return ASKS.some((a) => a.slug === slug) ? { indexable: true, reason: '問答已完成並審核', kind: '勝算問答' } : { indexable: false, reason: '找不到問答', kind: '勝算問答' };
+  if (sec === 'dictionary' && slug) return GLOSSARY.some((g) => g.id === slug) ? { indexable: true, reason: '辭典詞條', kind: '辭典' } : { indexable: false, reason: '找不到詞條', kind: '辭典' };
   return { indexable: true, reason: '公開資訊頁', kind: '一般頁面' };
 }

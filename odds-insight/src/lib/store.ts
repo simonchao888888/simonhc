@@ -12,9 +12,16 @@ export interface State {
   newsletter: { email: string; topics: string[]; at: string }[];
   ageOk: boolean;
   adminEdits: { at: string; what: string }[];
+  /** V4.1 閱讀深度：30 秒看懂／3 分鐘理解／專業研究（預設 30 秒） */
+  reading: ReadingLevel;
+  /** 文章與課程使用淺色舒適閱讀版面 */
+  paper: boolean;
+  /** 數學實驗與課程測驗的作答紀錄（只存在瀏覽器） */
+  guesses: Record<string, number>;
 }
+export type ReadingLevel = 'r30' | 'r3' | 'pro';
 const KEY = 'odds-insight:v2';
-const initial: State = { ready: false, theme: 'dark', user: null, bookmarks: [], progress: {}, newsletter: [], ageOk: false, adminEdits: [] };
+const initial: State = { ready: false, theme: 'dark', user: null, bookmarks: [], progress: {}, newsletter: [], ageOk: false, adminEdits: [], reading: 'r30', paper: true, guesses: {} };
 
 function load(): State {
   let s: State = { ...initial, ready: true };
@@ -49,3 +56,7 @@ export const today = () => {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 };
 export const toggleBookmark = (id: string) => setState((s) => ({ bookmarks: s.bookmarks.includes(id) ? s.bookmarks.filter((b) => b !== id) : [...s.bookmarks, id] }));
+
+export const setReading = (reading: ReadingLevel) => setState({ reading });
+export const setPaper = (paper: boolean) => setState({ paper });
+export const saveGuess = (k: string, v: number) => setState((s) => ({ guesses: { ...s.guesses, [k]: v } }));

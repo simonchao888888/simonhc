@@ -11,7 +11,7 @@ import { RotateCcw, Plus, Trash2, Shuffle } from 'lucide-react';
 /* ------------------------------- shared shell ------------------------------- */
 export interface ToolMeta { id: string; no: number; name: string; short: string; formula: string; assumptions: string[]; limits: string[] }
 
-export function ToolShell({ meta, children }: { meta: ToolMeta; children: (key: number) => ReactNode }) {
+export function ToolShell({ meta, children, between }: { meta: ToolMeta; children: (key: number) => ReactNode; between?: ReactNode }) {
   const [k, setK] = useState(0);
   return (
     <div>
@@ -20,6 +20,7 @@ export function ToolShell({ meta, children }: { meta: ToolMeta; children: (key: 
         <Btn variant="ghost" onClick={() => setK(k + 1)}><RotateCcw size={16} />重設</Btn>
       </div>
       <div key={k}>{children(k)}</div>
+      {between}
       <div className="mt-8 grid gap-4 lg:grid-cols-3">
         <Panel className="p-5"><div className="mb-2 text-sm font-semibold text-gold">公式解說</div><pre className="formula">{meta.formula}</pre></Panel>
         <Panel className="p-5"><div className="mb-2 text-sm font-semibold text-gold">模型假設</div><ul className="list-disc space-y-1 pl-5 text-sm text-mute">{meta.assumptions.map((a) => <li key={a}>{a}</li>)}</ul></Panel>

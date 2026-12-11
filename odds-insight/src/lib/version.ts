@@ -3,8 +3,8 @@
 declare const __BUILD_TIME__: string;
 declare const __SOURCE_COMMIT__: string;
 
-export const VERSION = 'V3.1';
-export const VERSION_NAME = '第二輪獨立審核修正';
+export const VERSION = 'V4.1';
+export const VERSION_NAME = '人性化知識教育全面升級';
 export const BUILD_TIME: string = typeof __BUILD_TIME__ === 'string' ? __BUILD_TIME__ : '';
 export const SOURCE_COMMIT: string = typeof __SOURCE_COMMIT__ === 'string' ? __SOURCE_COMMIT__ : '';
 export const REPO_URL = 'https://github.com/simonchao888888/simonhc';

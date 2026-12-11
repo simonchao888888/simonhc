@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useSeo } from '../lib/router';
 import { Art, HeroArt } from '../components/art';
 import { Btn, GradeBadge, Notice, Panel, Section, StatusPill, Wrap, fmtPct } from '../components/ui';
@@ -9,7 +9,15 @@ import { LESSONS } from '../data/courses';
 import { ARTICLES, LOYALTY, MYTHS, REGIONS } from '../data/content';
 import { NewsletterForm } from './media';
 import { researchStats } from '../data/research-db';
-import { ArrowRight, Search, FlaskConical, Scale, ShieldCheck } from 'lucide-react';
+import { ASKS } from '../data/faq';
+import { GLOSSARY } from '../data/glossary';
+import { PLAIN_GAMES } from '../data/plain-games';
+import { TOOL_PLAIN } from '../data/tool-plain';
+import { LESSON_PLAIN } from '../data/lesson-plain';
+import { plainText, Rich, Paper, Term } from '../components/learn';
+import { row } from '../lib/plain';
+import { BUILD_TIME } from '../lib/version';
+import { ArrowRight, Search, FlaskConical, Scale, ShieldCheck, MessageCircleQuestion } from 'lucide-react';
 
 /** 舊名稱相容：首頁統計一律來自 data/research-db.ts 的 researchStats()。 */
 export const siteStats = researchStats;
@@ -46,58 +54,39 @@ function EditorialFocus() {
 }
 
 export default function Home() {
-  useSeo({ title: '看懂勝算，更要看懂風險', description: '勝算研究室 ODDS INSIGHT：繁體中文博弈數學、統計機率、全球規則與會員經濟知識研究平台。每一個數字都有依據，每一個結論都有條件。', path: '/' });
+  useSeo({ title: '不用懂數學，也能看懂機率', description: '勝算研究室 ODDS INSIGHT：透過生活故事、簡單圖解、互動實驗及全球獨立研究，理解遊戲背後的數學真相。每一個數字都有依據，每一個結論都有條件。', path: '/' });
   const st = useMemo(siteStats, []);
-  const banker = compute('baccarat-8d-banker');
   return (
-    <>
-      {/* 01 Hero */}
+    <div className="home">
+      {/* 01 品牌主視覺與核心價值 */}
       <section className="relative overflow-hidden border-b border-line">
         <Wrap className="grid items-center gap-6 py-10 sm:py-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:py-16">
           <div>
-            <div className="mb-4 font-[Inter] text-xs font-semibold tracking-[0.28em] text-gold">GLOBAL GAMING INTELLIGENCE</div>
-            <h1 className="text-[40px] font-bold leading-[1.08] sm:text-[52px]">勝率很高，<br />為什麼還是會虧？</h1>
-            <p className="mt-5 max-w-xl text-[17px] text-mute">透過全球遊戲規則、統計機率、數學研究及會員經濟，理解勝算背後的真相。</p>
+            <div className="mb-4 font-[Inter] text-xs font-semibold tracking-[0.28em] text-gold">KNOWLEDGE OVER LUCK.</div>
+            <h1 className="text-[40px] font-bold leading-[1.1] sm:text-[54px]">不用懂數學，<br />也能看懂機率。</h1>
+            <p className="mt-5 max-w-xl text-[18px] leading-relaxed text-mute">透過生活故事、簡單圖解、互動實驗及全球獨立研究，理解遊戲背後的數學真相。</p>
             <div className="mt-7 flex flex-wrap gap-3">
-              <Btn to="/games">探索全球遊戲數學<ArrowRight size={16} /></Btn>
+              <Btn to="/start">我是新手，從這裡開始<ArrowRight size={16} /></Btn>
+              <Btn to="/games" variant="ghost">探索全球遊戲知識</Btn>
               <Btn to="/lab" variant="ghost"><FlaskConical size={16} />開始免費數學實驗</Btn>
             </div>
-            <div className="mt-3 flex flex-wrap gap-4 text-sm">
-              <Link to="/research" className="text-gold hover:underline">查看研究報告 →</Link>
-              <Link to="/about" className="text-mute hover:text-ink">認識勝算研究室 →</Link>
-            </div>
-            <Panel className="mt-8 grid max-w-xl grid-cols-[auto_minmax(0,1fr)] items-center gap-4 p-4">
-              <div className="text-center"><div className="num text-[28px] font-semibold">{fmtPct(banker.a.pWin.toNumber(), 2)}</div><div className="text-xs text-mute">莊注勝率</div></div>
-              <div className="border-l border-line pl-4 text-sm">在 8 副牌百家樂的莊、閒、和三個主注中，莊注的勝率最高，但扣除 5% 佣金後，每下注 1 元的長期期望值是 <b className="num text-red">{banker.a.ev.toNumber().toFixed(4)}</b>。<GradeBadge g="S" compact /></div>
-            </Panel>
+            <p className="mt-6 max-w-xl text-[15px] text-mute"><b className="text-ink">看懂勝算，更要看懂風險。</b>每一個數字都有依據，每一個結論都有條件，每一個知識都能用白話文解釋。</p>
           </div>
           <div className="aspect-[640/520] w-full"><HeroArt /></div>
         </Wrap>
       </section>
 
-      {/* 02 Dashboard */}
-      <section className="border-b border-line bg-bg2">
-        <Wrap className="py-8">
-          <div className="mb-5 flex flex-wrap items-baseline justify-between gap-2"><h2 className="text-lg font-semibold">研究資料庫現況 <Link to="/methodology" className="ml-1 align-middle text-xs font-normal text-gold hover:underline">統計口徑說明</Link></h2><span className="text-sm text-mute">即時由資料庫計算・最近更新 <span className="num">{st.lastUpdate}</span></span></div>
-          <div className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-3 lg:grid-cols-6">
-            {[
-              ['研究主題', `${st.topicsTotal}`, `${st.topicsComplete} 個完成・${st.topicsPartial} 個部分完成（${st.categories} 大分類）`],
-              ['研究資料', `${st.records}`, `${st.formalRecords} 筆已計算・${st.unconfirmed} 筆仍未確認`],
-              ['完整數學指標', `${st.fullMetrics}`, st.partialMetrics ? `另有 ${st.partialMetrics} 筆只有部分指標` : '已計算的資料全部具備 7 項指標'],
-              ['雙實作逐位一致', `${st.dualImpl}/${st.formalRecords}`, `TS×Python ${st.dualTsPy}・C×Python ${st.dualCPy}`],
-              ['證據評級 S 級', `${st.grades.S}`, `A 級 ${st.grades.A}・未確認（D）${st.grades.D}`],
-              ['互動工具', `${st.tools}`, `已發布課程 ${st.lessonsPublished}／${st.lessonsTotal} 堂`],
-            ].map(([l, v, s]) => (
-              <div key={l} className="bg-panel p-4"><div className="text-[13px] text-mute">{l}</div><div className="num mt-1 text-[30px] font-semibold text-gold">{v}</div><div className="mt-0.5 text-xs text-mute">{s}</div></div>
-            ))}
-          </div>
-        </Wrap>
-      </section>
+      {/* 02 今天你想了解什麼？ */}
+      <Section kicker="今天你想了解什麼？" title="從一個問題開始" lead="點一個你好奇的問題，30 秒就能看懂核心答案。" action={<Btn variant="ghost" to="/ask">全部問答<ArrowRight size={16} /></Btn>}>
+        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {['high-win-rate-still-lose', 'how-casino-makes-money', 'ai-predict-random', 'streak-does-not-change-next', 'free-room-really-free', 'what-is-probability-for-beginners'].map((slug) => { const a = ASKS.find((x) => x.slug === slug)!; return (
+            <li key={slug}><Link to={`/ask/${slug}`} className="group flex h-full flex-col rounded-xl border border-line bg-panel p-5 hover:border-gold">
+              <MessageCircleQuestion size={22} className="text-gold" /><div className="mt-2 text-[18px] font-semibold leading-snug group-hover:text-gold">{a.q}</div><p className="mt-2 flex-1 text-sm text-mute">{plainText(a.short)}</p><span className="mt-3 text-sm text-gold">30 秒看懂 →</span></Link></li>); })}
+        </ul>
+      </Section>
 
-      <EditorialFocus />
-
-      {/* 03 Categories */}
-      <Section kicker="ODDS MATH・全球遊戲數學資料庫" title="十大遊戲研究分類" lead="目錄存在不代表研究已完成。每一類都標示實際完成的主題數與證據狀態。" action={<Btn variant="ghost" to="/games">全部遊戲<ArrowRight size={16} /></Btn>}>
+      {/* 03 全球遊戲知識百科 */}
+      <Section kicker="全球遊戲知識百科" title="每個遊戲，先用白話告訴你它怎麼運作" lead="每一頁都有 30 秒看懂、3 分鐘理解與專業研究三種深度。目錄存在不代表研究已完成，每一類都標示實際完成的主題數。" action={<Btn variant="ghost" to="/games">全部遊戲<ArrowRight size={16} /></Btn>}>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-12">
           {CATEGORIES.map((c, i) => {
             const done = c.topics.filter((t) => t.status === '研究完成').length;
@@ -115,44 +104,33 @@ export default function Home() {
             );
           })}
         </div>
+        <div className="mt-6"><div className="mb-2 text-sm font-semibold">已完成白話研究的遊戲</div><ul className="flex flex-wrap gap-2">{PLAIN_GAMES.map((p) => <li key={p.slug}><Link to={`/games/${p.slug}`} className="inline-flex min-h-[40px] items-center rounded-full border border-line px-3.5 text-sm hover:border-gold hover:text-gold">{GAMES.find((g) => g.slug === p.slug)?.zh}</Link></li>)}</ul></div>
       </Section>
 
-      {/* 04 Observatory */}
-      <section className="border-y border-line bg-bg2 py-12 sm:py-14">
-        <Wrap>
-          <div className="mb-6 grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-end">
-            <div><div className="mb-2 text-sm font-semibold text-gold">勝算數據觀測站</div><h2 className="text-[26px] font-bold sm:text-[32px]">經過驗證的數字，連同它的條件</h2></div>
-            <Notice tone="warn">依遊戲排列，不依莊家優勢排序。所有列出的玩法皆為負期望值；這不是投注推薦榜單。</Notice>
-          </div>
-          <Observatory />
-        </Wrap>
-      </section>
 
-      {/* Terminal teaser */}
-      <section className="border-b border-line">
-        <Wrap className="grid gap-6 py-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center">
-          <div>
-            <div className="font-[Inter] text-xs font-semibold tracking-[0.24em] text-gold">ODDS INTELLIGENCE TERMINAL</div>
-            <h2 className="mt-2 text-[26px] font-bold sm:text-[32px]">勝算數據研究終端</h2>
-            <p className="mt-3 text-mute">{st.formalRecords} 筆已計算結果與 {st.unconfirmed} 筆仍未確認項目，用同一套 20 個欄位呈現：規則版本、結算單位、淨贏／淨輸／打平、期望值、莊家優勢、RTP、波動率、分母、公式、方法、來源、查核日期、證據評級、研究限制與修正歷史。</p>
-            <Btn to="/terminal" className="mt-6">打開研究終端<ArrowRight size={16} /></Btn>
-          </div>
-          <div className="overflow-hidden rounded-xl border border-line bg-[#060b15] p-4 font-mono text-[12.5px] leading-relaxed text-[#c9d4e3]" aria-hidden="true">
-            <div className="mb-2 flex justify-between text-[11px] text-[#7d8ba1]"><span>ODDS INSIGHT › TERMINAL</span><span>2026-12-09</span></div>
-            {[['baccarat-8d-banker', '45.8597', '1.0579', 'S'], ['roulette-eu-even', '48.6486', '2.7027', 'A'], ['bigsix-co-5', '14.8148', '11.1111', 'S'], ['craps-pass', '49.2929', '1.4141', 'A'], ['video-poker-job-9-6', '—', '0.4561', 'A'], ['blackjack-pending', '仍未確認', '仍未確認', 'D']].map(([id, w, h, g]) => (
-              <div key={id} className="grid grid-cols-[minmax(0,1fr)_5.5rem_5.5rem_1.5rem] gap-2 border-t border-[#1b2638] py-1"><span className="truncate">{id}</span><span className="text-right">{w}</span><span className="text-right text-[#e0c88f]">{h}</span><span className="text-right">{g}</span></div>
-            ))}
-          </div>
-        </Wrap>
-      </section>
+      {/* 04 每日一個數學知識 */}
+      <DailyFact />
 
-      {/* 05 Myths */}
-      <Section kicker="勝算迷思破解" title="五個最常見的數學誤會" action={<Btn variant="ghost" to="/myths">迷思破解專區<ArrowRight size={16} /></Btn>}>
+      {/* 05 互動式數學實驗 */}
+      <Section kicker="互動式數學實驗" title="先猜答案，再自己動手驗證" lead="每個實驗都從一個問題開始。全部使用虛構案例與不可兌現的虛擬數值。" action={<Btn variant="ghost" to="/lab">全部 12 個實驗<ArrowRight size={16} /></Btn>}>
+        <div className="grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+          {TOOLS.filter((t) => TOOL_PLAIN[t.id]).map((t) => (
+            <Link key={t.id} to={`/lab/${t.id}`} className="group bg-panel p-5 hover:bg-panel2">
+              <div className="text-lg font-semibold group-hover:text-gold">{TOOL_PLAIN[t.id].title}</div>
+              <div className="mt-1.5 text-sm text-mute">{TOOL_PLAIN[t.id].question}</div>
+            </Link>
+          ))}
+        </div>
+      </Section>
+
+      {/* 06 博弈迷思破解 */}
+      <Section className="border-t border-line" kicker="博弈迷思破解" title="五個最常見的數學誤會" action={<Btn variant="ghost" to="/myths">迷思破解專區<ArrowRight size={16} /></Btn>}>
         <MythsInteractive />
       </Section>
 
-      {/* 06 Global */}
-      <Section className="border-t border-line" kicker="ODDS INTEL・全球文化及產業研究" title="同樣叫百家樂，規則與制度並不相同" lead="以地區的法律、監管機關、遊戲文化與商業模式為核心。每一筆都標示查核狀態與日期。" action={<Btn variant="ghost" to="/global">全球文化研究<ArrowRight size={16} /></Btn>}>
+
+      {/* 07 優勢玩家歷史研究與全球文化 */}
+      <Section className="border-t border-line" kicker="優勢玩家歷史研究與全球文化" title="有人真的用數學贏過賭場嗎？" lead="1962 年 Edward Thorp 用數學證明，21 點剩下的牌會改變期望值，之後賭場加副數、改規則。我們研究這段歷史的數學原理，以及各地的法律、監管與遊戲文化；不提供任何現場操作方法。" action={<div className="flex flex-wrap gap-2"><Btn variant="ghost" to="/advantage-play">優勢玩家歷史<ArrowRight size={16} /></Btn><Btn variant="ghost" to="/global">全球文化研究</Btn></div>}>
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
           {REGIONS.filter((r) => ['usa', 'singapore', 'japan', 'taiwan'].includes(r.id)).map((r) => (
             <Link key={r.id} to="/global" className="group overflow-hidden rounded-xl border border-line bg-panel hover:border-gold">
@@ -163,7 +141,8 @@ export default function Home() {
         </div>
       </Section>
 
-      {/* 07 Travel */}
+
+      {/* 08 全球會員經濟與旅遊知識 */}
       <section className="border-y border-line bg-bg2 py-12 sm:py-14">
         <Wrap className="grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center">
           <div>
@@ -183,20 +162,68 @@ export default function Home() {
         </Wrap>
       </section>
 
-      {/* 08 Lab */}
-      <Section kicker="ODDS LAB・勝算實驗室" title="12 個真正可以操作的數學實驗" lead="滑桿、數值輸入、即時計算與動態圖表。所有實驗都使用虛擬數值。" action={<Btn variant="ghost" to="/lab">進入實驗室<ArrowRight size={16} /></Btn>}>
-        <div className="grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
-          {TOOLS.map((t) => (
-            <Link key={t.id} to={`/lab/${t.id}`} className="group bg-panel p-5 hover:bg-panel2">
-              <div className="num text-xs text-gold">{String(t.no).padStart(2, '0')}</div>
-              <div className="mt-1 font-semibold group-hover:text-gold">{t.name}</div>
-              <div className="mt-1 text-sm text-mute">{t.short}</div>
+
+      {/* 09 勝算學院 */}
+      <Section kicker="勝算學院" title="一堂課從一個問題開始" lead="L1 零基礎入門 → L2 數學直覺 → L3 研究方法。每堂 5–10 分鐘核心內容，附三題小測驗。" action={<Btn variant="ghost" to="/academy">全部 30 堂課<ArrowRight size={16} /></Btn>}>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {LESSONS.filter((l) => l.published).map((l) => (
+            <Link key={l.slug} to={`/academy/${l.slug}`} className="group overflow-hidden rounded-xl border border-line bg-panel hover:border-gold">
+              <Art k={l.art} label={`${l.title}課程封面`} className="aspect-[16/10]" />
+              <div className="p-4"><div className="flex items-center gap-2 text-xs"><span className="num text-gold">第 {l.no} 堂</span><StatusPill s={LESSON_PLAIN[l.slug]?.tier ?? l.level} /><StatusPill s="免費" /></div><div className="mt-2 font-semibold leading-snug group-hover:text-gold">{LESSON_PLAIN[l.slug]?.question ?? l.title}</div><div className="mt-1 text-xs text-mute">{l.title}</div></div>
             </Link>
           ))}
         </div>
       </Section>
 
-      {/* 09 Audit */}
+      {/* 10 專業研究終端 */}
+      <section className="border-b border-line">
+        <Wrap className="grid gap-6 py-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center">
+          <div>
+            <div className="font-[Inter] text-xs font-semibold tracking-[0.24em] text-gold">ODDS INTELLIGENCE TERMINAL</div>
+            <h2 className="mt-2 text-[26px] font-bold sm:text-[32px]">勝算數據研究終端</h2>
+            <p className="mt-3 text-mute">{st.formalRecords} 筆已計算結果與 {st.unconfirmed} 筆仍未確認項目，用同一套 20 個欄位呈現：規則版本、結算單位、淨贏／淨輸／打平、期望值、莊家優勢、RTP、波動率、分母、公式、方法、來源、查核日期、證據評級、研究限制與修正歷史。</p>
+            <Btn to="/terminal" className="mt-6">打開研究終端<ArrowRight size={16} /></Btn>
+          </div>
+          <div className="overflow-hidden rounded-xl border border-line bg-[#060b15] p-4 font-mono text-[12.5px] leading-relaxed text-[#c9d4e3]" aria-hidden="true">
+            <div className="mb-2 flex justify-between text-[11px] text-[#7d8ba1]"><span>ODDS INSIGHT › TERMINAL</span><span>{st.lastUpdate}</span></div>
+            {['baccarat-8d-banker', 'roulette-eu-even', 'bigsix-co-5', 'craps-pass', 'tcp-ante-A', 'blackjack-inf-s17', 'video-poker-job-9-6'].map((id) => { const r = row(id)!; return [id, ((r.pWin ?? 0) * 100).toFixed(4), ((r.he ?? 0) * 100).toFixed(4), r.grade]; }).map(([id, w, h, g]) => (
+              <div key={id} className="grid grid-cols-[minmax(0,1fr)_5.5rem_5.5rem_1.5rem] gap-2 border-t border-[#1b2638] py-1"><span className="truncate">{id}</span><span className="text-right">{w}</span><span className="text-right text-[#e0c88f]">{h}</span><span className="text-right">{g}</span></div>
+            ))}
+          </div>
+        </Wrap>
+      </section>
+
+      <section className="border-b border-line bg-bg2">
+        <Wrap className="py-8">
+          <div className="mb-5 flex flex-wrap items-baseline justify-between gap-2"><h2 className="text-lg font-semibold">研究資料庫現況 <Link to="/methodology" className="ml-1 align-middle text-xs font-normal text-gold hover:underline">統計口徑說明</Link></h2><span className="text-sm text-mute">即時由資料庫計算・最近更新 <span className="num">{st.lastUpdate}</span></span></div>
+          <div className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-3 lg:grid-cols-6">
+            {[
+              ['研究主題', `${st.topicsTotal}`, `${st.topicsComplete} 個完成・${st.topicsPartial} 個部分完成（${st.categories} 大分類）`],
+              ['研究資料', `${st.records}`, `${st.formalRecords} 筆已計算・${st.unconfirmed} 筆仍未確認`],
+              ['完整數學指標', `${st.fullMetrics}`, st.partialMetrics ? `另有 ${st.partialMetrics} 筆只有部分指標` : '已計算的資料全部具備 7 項指標'],
+              ['雙實作逐位一致', `${st.dualImpl}/${st.formalRecords}`, `TS×Python ${st.dualTsPy}・C×Python ${st.dualCPy}`],
+              ['證據評級 S 級', `${st.grades.S}`, `A 級 ${st.grades.A}・未確認（D）${st.grades.D}`],
+              ['互動工具', `${st.tools}`, `已發布課程 ${st.lessonsPublished}／${st.lessonsTotal} 堂`],
+            ].map(([l, v, s]) => (
+              <div key={l} className="bg-panel p-4"><div className="text-[13px] text-mute">{l}</div><div className="num mt-1 text-[30px] font-semibold text-gold">{v}</div><div className="mt-0.5 text-xs text-mute">{s}</div></div>
+            ))}
+          </div>
+        </Wrap>
+      </section>
+
+      <section className="border-y border-line bg-bg2 py-12 sm:py-14">
+        <Wrap>
+          <div className="mb-6 grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-end">
+            <div><div className="mb-2 text-sm font-semibold text-gold">勝算數據觀測站</div><h2 className="text-[26px] font-bold sm:text-[32px]">經過驗證的數字，連同它的條件</h2></div>
+            <Notice tone="warn">依遊戲排列，不依莊家優勢排序。所有列出的玩法皆為負期望值；這不是投注推薦榜單。</Notice>
+          </div>
+          <Observatory />
+        </Wrap>
+      </section>
+
+
+      {/* 11 獨立研究及公信力說明 */}
+      <EditorialFocus />
       <section className="border-y border-line bg-bg2 py-12 sm:py-14">
         <Wrap className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
           <div>
@@ -218,22 +245,57 @@ export default function Home() {
         </Wrap>
       </section>
 
-      {/* 10 Academy */}
-      <Section kicker="ODDS ACADEMY・勝算學院" title="六堂完整免費課程，從分母開始" action={<Btn variant="ghost" to="/academy">全部 30 堂課<ArrowRight size={16} /></Btn>}>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {LESSONS.filter((l) => l.published).map((l) => (
-            <Link key={l.slug} to={`/academy/${l.slug}`} className="group overflow-hidden rounded-xl border border-line bg-panel hover:border-gold">
-              <Art k={l.art} label={`${l.title}課程封面`} className="aspect-[16/10]" />
-              <div className="p-4"><div className="flex items-center gap-2 text-xs"><span className="num text-gold">第 {l.no} 堂</span><StatusPill s={l.level} /><StatusPill s="免費試讀" /></div><div className="mt-2 font-semibold group-hover:text-gold">{l.title}</div><div className="mt-1 line-clamp-2 text-sm text-mute">{l.summary}</div></div>
-            </Link>
-          ))}
-        </div>
-      </Section>
 
-      {/* 11 Articles */}
+      {/* 12 研究週報與電子報 */}
       <section className="border-t border-line py-12 sm:py-14"><Wrap><ArticlesAndNewsletter /></Wrap></section>
+    </div>
+  );
+}
+
+/** 每日一個數學知識：預渲染使用建置日期；瀏覽器載入後改用當天日期。 */
+function DailyFact() {
+  const pick = (iso: string) => { const d = new Date(iso); const day = Math.floor(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()) / 864e5); return GLOSSARY[((day % GLOSSARY.length) + GLOSSARY.length) % GLOSSARY.length]; };
+  const [g, setG] = useState(() => pick(BUILD_TIME || '2026-12-11'));
+  useEffect(() => { setG(pick(new Date(Date.now() + 8 * 3600e3).toISOString())); }, []);
+  return (
+    <section className="border-y border-line bg-bg2 py-12">
+      <Wrap className="grid gap-6 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:items-center">
+        <div><div className="mb-2 text-sm font-semibold text-gold">每日一個數學知識</div><h2 className="text-[28px] font-bold">今天認識：{g.zh}</h2><div className="font-[Inter] text-sm text-mute">{g.en}</div></div>
+        <Paper className="!p-6"><p className="text-[19px] font-semibold"><Rich text={g.one} /></p><p className="mt-2 text-[16px]"><Rich text={g.example} /></p><Link to={`/dictionary/${g.id}`} className="mt-1 inline-block text-sm text-gold underline underline-offset-2">看圖解與專業定義 →</Link></Paper>
+      </Wrap>
+    </section>
+  );
+}
+
+/** 新手入口 */
+export function Start() {
+  useSeo({ title: '新手從這裡開始：零數學基礎的機率入門路線', description: '不用懂數學也能看懂機率：四個步驟，從一個問題、一個例子、一張圖開始。', path: '/start', breadcrumb: [{ name: '新手入門', path: '/start' }] });
+  const steps: [string, string, string, string][] = [
+    ['1', '先看懂一個問題', '為什麼勝率 90%，最後還是會虧？', '/ask/high-win-rate-still-lose'],
+    ['2', '上第一堂課', '這個機率，到底是怎麼算出來的？', '/academy/probability-basics'],
+    ['3', '自己做一次實驗', '勝率高就會賺錢嗎？先猜答案再驗證', '/lab/ev'],
+    ['4', '挑一個你熟悉的遊戲', '百家樂：勝率最高的莊注，為什麼還要抽佣金？', '/games/baccarat'],
+  ];
+  return (
+    <>
+      <PageHeadLite />
+      <Wrap className="max-w-[920px] space-y-8 py-8">
+        <ol className="space-y-3">{steps.map(([n, h, t, to]) => <li key={n}><Link to={to} className="group grid grid-cols-[3rem_minmax(0,1fr)] items-center gap-4 rounded-xl border border-line bg-panel p-5 hover:border-gold"><span className="num grid h-11 w-11 place-items-center rounded-full bg-gold text-lg font-semibold text-[color:var(--on-gold)]">{n}</span><span><span className="block text-sm text-mute">{h}</span><span className="block text-[18px] font-semibold group-hover:text-gold">{t}</span></span></Link></li>)}</ol>
+        <Paper>
+          <h2 className="text-[21px] font-bold">三個小技巧</h2>
+          <ul className="mt-2 list-disc space-y-2 pl-5">
+            <li>每個研究頁上方都有「30 秒看懂／3 分鐘理解／專業研究」。先從 30 秒開始，網站會記住你的選擇。</li>
+            <li>看到虛線底線的詞，例如<Term id="ev" />、<Term id="house-edge" />，點一下就能看到白話解釋。</li>
+            <li>所有數字都是依指定規則計算的長期理論值，不是單次結果，也不是投注建議。</li>
+          </ul>
+        </Paper>
+        <div className="flex flex-wrap gap-3"><Btn to="/dictionary">博弈數學辭典</Btn><Btn variant="ghost" to="/ask">勝算問答</Btn><Btn variant="ghost" to="/academy">勝算學院</Btn></div>
+      </Wrap>
     </>
   );
+}
+function PageHeadLite() {
+  return <header className="border-b border-line bg-bg2/60"><Wrap className="max-w-[920px] py-10"><div className="text-sm font-semibold text-gold">新手入門</div><h1 className="mt-2 text-[34px] font-bold leading-tight sm:text-[44px]">不用懂數學，從這四步開始</h1><p className="mt-3 text-[18px] text-mute">每一步大約 3–5 分鐘。不需要公式，先看例子和圖。</p></Wrap></header>;
 }
 
 function Observatory() {

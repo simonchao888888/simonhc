@@ -1,4 +1,6 @@
-import { useState } from 'react';
+import { TOOL_PLAIN } from '../data/tool-plain';
+import { useStore, saveGuess, setState } from '../lib/store';
+import { useMemo, useState } from 'react';
 import { Link, useSeo } from '../lib/router';
 import { Btn, CopyBtn, GradeBadge, Notice, PageHead, Panel, StatusPill, Wrap } from '../components/ui';
 import { PIPELINE, PROVIDERS, RESEARCH_JSON_SCHEMA, verifySourceText } from '../lib/ai-pipeline';
@@ -16,13 +18,13 @@ export function Lab() {
   useSeo({ title: '勝算實驗室', description: '12 個可操作的虛擬機率與統計工具：期望值、RTP、蒙地卡羅、信賴區間、連敗、資金耗盡與旅遊真實成本。', path: '/lab', breadcrumb: [{ name: '勝算實驗室', path: '/lab' }] });
   return (
     <>
-      <PageHead kicker="ODDS LAB・勝算實驗室" title="12 個互動數學工具" lead="每個工具都有滑桿、數值輸入、即時計算、動態圖表、公式解說、模型假設、重設、錯誤處理與研究限制。全部使用虛擬數值，不提供真實投注指令。" crumbs={[{ name: '勝算實驗室', path: '/lab' }]} />
+      <PageHead kicker="ODDS LAB・勝算實驗室" title="12 個互動數學實驗" lead="先猜答案，再自己動手做實驗，最後看真正的計算結果與原因。全部使用虛構案例與不可兌現的虛擬數值，不提供任何真實投注指令。" crumbs={[{ name: '勝算實驗室', path: '/lab' }]} />
       <Wrap className="py-10">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {TOOLS.map((t) => (
             <Link key={t.id} to={`/lab/${t.id}`} className="group flex flex-col rounded-xl border border-line bg-panel p-5 hover:border-gold">
               <div className="flex items-center justify-between"><span className="num text-[28px] font-semibold text-gold/80">{String(t.no).padStart(2, '0')}</span><StatusPill s="已上線" /></div>
-              <div className="mt-3 text-lg font-semibold group-hover:text-gold">{t.name}</div>
+              <div className="mt-3 text-lg font-semibold group-hover:text-gold">{TOOL_PLAIN[t.id]?.title ?? t.name}</div>{TOOL_PLAIN[t.id] && <div className="text-xs text-mute">{t.name}</div>}
               <p className="mt-1 flex-1 text-sm text-mute">{t.short}</p>
               <div className="formula mt-4 truncate !whitespace-nowrap text-[12px]">{t.formula.split('\n')[0]}</div>
             </Link>
@@ -33,24 +35,65 @@ export function Lab() {
   );
 }
 
+function GuessFlow({ id }: { id: string }) {
+  const tp = TOOL_PLAIN[id];
+  const saved = useStore((st) => st.guesses[`tool:${id}`]);
+  const [show, setShow] = useState(false);
+  const sol = useMemo(() => tp.solve(), [tp]);
+  const picked = saved ?? -1;
+  const revealed = picked >= 0 || show;
+  return (
+    <Panel className="mb-6 p-5">
+      <ol className="space-y-4">
+        <li><div className="text-xs font-semibold tracking-wide text-gold">第 1 步・問題</div><p className="mt-1 text-[18px] font-semibold leading-relaxed">{tp.question}</p></li>
+        <li><div className="text-xs font-semibold tracking-wide text-gold">第 2 步・先猜猜看</div>
+          <div role="radiogroup" aria-label="你的猜測" className="mt-2 grid gap-2 sm:grid-cols-2">{tp.options.map((o, i) => <button key={o} type="button" role="radio" aria-checked={picked === i} onClick={() => saveGuess(`tool:${id}`, i)} className={`min-h-[44px] rounded-lg border px-3 py-2 text-left text-[15px] ${revealed && i === sol.answer ? 'border-green bg-green/10' : picked === i ? 'border-gold bg-gold/10' : 'border-line hover:border-gold'}`}>{o}</button>)}</div>
+          {!revealed && <button type="button" onClick={() => setShow(true)} className="mt-2 text-sm text-mute underline underline-offset-2">不猜，直接看答案</button>}</li>
+        <li><div className="text-xs font-semibold tracking-wide text-gold">第 3 步・動手做虛擬實驗</div><p className="mt-1 text-[15px] text-mute">{tp.tryThis}</p></li>
+      </ol>
+    </Panel>
+  );
+}
+
+function Reveal({ id }: { id: string }) {
+  const tp = TOOL_PLAIN[id];
+  const saved = useStore((st) => st.guesses[`tool:${id}`]);
+  const sol = useMemo(() => tp.solve(), [tp]);
+  return (
+    <Panel className="mt-6 p-5" aria-live="polite">
+      <div className="text-xs font-semibold tracking-wide text-gold">第 4 步・真實計算結果</div>
+      {saved === undefined ? <p className="mt-1 text-sm text-mute">在上方選一個猜測，就會在這裡顯示真實結果與解釋。</p> : <>
+        <p className="mt-1 text-[17px]"><b className={saved === sol.answer ? 'text-green' : 'text-red'}>{saved === sol.answer ? '你猜對了。' : `你猜的是「${tp.options[saved]}」，答案是「${tp.options[sol.answer]}」。`}</b> {sol.result}</p>
+        <div className="mt-3 text-xs font-semibold tracking-wide text-gold">第 5 步・為什麼？</div><p className="mt-1 text-[15.5px] leading-relaxed">{tp.why}</p>
+        <button type="button" onClick={() => setState((st) => { const g = { ...st.guesses }; delete g[`tool:${id}`]; return { guesses: g }; })} className="mt-3 text-sm text-mute underline underline-offset-2">重新猜一次</button>
+      </>}
+      <div className="mt-3 text-xs text-mute">第 6 步・完整公式在下方「公式解說」。</div>
+    </Panel>
+  );
+}
+
 export function LabTool({ id }: { id: string }) {
   const t = toolById(id);
-  useSeo({ title: t ? `${t.name}｜勝算實驗室` : '找不到工具', description: t?.short ?? '', path: `/lab/${id}`, breadcrumb: [{ name: '勝算實驗室', path: '/lab' }, { name: t?.name ?? '', path: `/lab/${id}` }] });
+  const tp = t ? TOOL_PLAIN[t.id] : undefined;
+  const title = tp?.title ?? t?.name ?? '';
+  useSeo({ title: t ? `${title}｜勝算實驗室` : '找不到工具', description: tp?.question ?? t?.short ?? '', path: `/lab/${id}`, breadcrumb: [{ name: '勝算實驗室', path: '/lab' }, { name: title, path: `/lab/${id}` }] });
   if (!t) return <NotFound />;
   const i = TOOLS.indexOf(t);
   const prev = TOOLS[(i + TOOLS.length - 1) % TOOLS.length], next = TOOLS[(i + 1) % TOOLS.length];
+  const nm = (x: typeof t) => TOOL_PLAIN[x.id]?.title ?? x.name;
   return (
     <>
-      <PageHead kicker={`ODDS LAB・工具 ${String(t.no).padStart(2, '0')}`} title={t.name} lead={t.short} crumbs={[{ name: '勝算實驗室', path: '/lab' }, { name: t.name, path: `/lab/${t.id}` }]} />
+      <PageHead kicker={`ODDS LAB・實驗 ${String(t.no).padStart(2, '0')}${tp ? `・${t.name}` : ''}`} title={title} lead={t.short} crumbs={[{ name: '勝算實驗室', path: '/lab' }, { name: title, path: `/lab/${t.id}` }]} />
       <Wrap className="py-8">
+        {tp && <GuessFlow id={t.id} />}
         <Panel className="mb-6 grid gap-4 p-5 md:grid-cols-2">
           <div><h2 className="text-base font-semibold">怎麼使用</h2><ol className="mt-2 list-decimal space-y-1 pl-5 text-sm text-mute">{(HOW_TO[t.id] ?? []).map((x) => <li key={x}>{x}</li>)}</ol></div>
           <div><h2 className="text-base font-semibold">模型限制</h2><ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-mute">{[...t.assumptions.map((a) => `假設：${a}`), ...t.limits].map((x) => <li key={x}>{x}</li>)}</ul></div>
         </Panel>
-        <ToolShell meta={t}>{() => <t.C />}</ToolShell>
+        <ToolShell meta={t} between={tp ? <Reveal id={t.id} /> : undefined}>{() => <t.C />}</ToolShell>
         <div className="mt-10 flex flex-wrap justify-between gap-3 border-t border-line pt-6">
-          <Btn variant="ghost" to={`/lab/${prev.id}`}>← {prev.name}</Btn>
-          <Btn variant="ghost" to={`/lab/${next.id}`}>{next.name} →</Btn>
+          <Btn variant="ghost" to={`/lab/${prev.id}`}>← {nm(prev)}</Btn>
+          <Btn variant="ghost" to={`/lab/${next.id}`}>{nm(next)} →</Btn>
         </div>
       </Wrap>
     </>

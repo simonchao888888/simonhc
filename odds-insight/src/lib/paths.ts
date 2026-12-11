@@ -5,6 +5,8 @@ import { LESSONS } from '../data/courses';
 import { ARTICLES } from '../data/content';
 import { TOOLS } from '../components/tools';
 import { RESULT_SPECS } from '../engine/registry';
+import { ASKS } from '../data/faq';
+import { GLOSSARY } from '../data/glossary';
 
 export function allPaths(): string[] {
   const statics = ROUTES.map(([p]) => p).filter((p) => !p.includes(':'));
@@ -16,6 +18,8 @@ export function allPaths(): string[] {
     ...ARTICLES.map((a) => `/research/${a.slug}`),
     ...TOOLS.map((t) => `/lab/${t.id}`),
     ...LESSONS.map((l) => `/academy/${l.slug}`),
+    ...ASKS.map((a) => `/ask/${a.slug}`),
+    ...GLOSSARY.map((g) => `/dictionary/${g.id}`),
     '/404',
   ];
 }

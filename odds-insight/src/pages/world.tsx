@@ -1,6 +1,7 @@
 // ODDS INTEL（全球情報、全球文化）與 ODDS TRAVEL（旅遊、會員經濟、酒店、郵輪、航空、成本）
 import { useState } from 'react';
 import { Link, useSeo } from '../lib/router';
+import { Paper, TravelCost as TravelCostFig } from '../components/learn';
 import { Art } from '../components/art';
 import { Btn, Notice, PageHead, Panel, Section, SourceLinks, StatusPill, Tabs, Wrap } from '../components/ui';
 import { ToolShell, toolById } from '../components/tools';
@@ -68,9 +69,13 @@ export function Travel() {
             <Link key={to as string} to={to as string} className="group overflow-hidden rounded-xl border border-line bg-panel hover:border-gold"><Art k={k as 'hotel'} label={t as string} className="aspect-[16/10]" /><div className="p-4"><div className="text-lg font-semibold group-hover:text-gold">{t}</div><div className="text-sm text-mute">{to === '/travel/cost' ? '真實成本核算器' : `${n} 個研究項目`}</div></div></Link>
           ))}
         </div>
-        <Section className="!px-0" title="非博弈旅遊省錢知識" lead="完全不涉及博弈的專區。">
+        <Section className="!px-0" title="旅遊省錢專區（完全不涉及博弈）" lead="一般人最用得到的旅遊點數知識：先算價值、注意效期、只算原本就會買的東西。">
           <div className="grid gap-4 md:grid-cols-3">
             {[['先決定行程，再看點數', '點數與優惠應該服務原本的旅行計畫；為了優惠改變行程，常會產生額外成本。'], ['看「每點價值」而不是點數多寡', '把兌換的現金價格（扣除稅費）除以所需點數，才能比較不同兌換方式。'], ['效期與活動規則', '多數酒店點數在無活動一段期間後到期；實際規則以官方條款為準。'], ['信用卡回饋看上限與通路', '表面回饋率之外，還要看回饋上限、指定通路、年費與兌換比例。'], ['稅金、服務費與燃油附加費', '「免費」兌換常需另付稅費；比較時一律含稅。'], ['把時間成本算進去', '轉機、繞路與額外住宿的時間也是成本。']].map(([t, d]) => <Panel key={t} className="p-5"><div className="font-semibold">{t}</div><p className="mt-1 text-sm text-mute">{d}</p></Panel>)}
+          </div>
+          <div className="mt-4 grid gap-4 md:grid-cols-2">
+            <Panel className="p-5"><div className="font-semibold">點數會過期：兩家已查核官方條款</div><p className="mt-1 text-sm text-mute">Hilton Honors（條款 General 第 17 條）與 Marriott Bonvoy（條款 Section 1.4）都規定：連續 24 個月沒有符合資格的活動，點數會被沒收。只是把點數轉送給別人，Marriott 不算活動。</p><Link to="/loyalty" className="mt-2 inline-block text-sm text-gold underline underline-offset-2">看會員資料卡與官方來源</Link></Panel>
+            <Panel className="p-5"><div className="font-semibold">一個簡單公式：每點值多少錢？</div><p className="formula mt-2 text-[13px]">每點價值 =（兌換的現金價格 − 需另付的稅費）÷ 所需點數</p><p className="mt-2 text-sm text-mute">例：現金價 6,000 元的房間，兌換要 30,000 點、另付 600 元稅費，每點約 (6,000 − 600) ÷ 30,000 = 0.18 元。用同樣方法比較不同兌換方式。</p></Panel>
           </div>
         </Section>
         <Btn to="/loyalty">全球會員經濟資料庫<ArrowRight size={16} /></Btn>
@@ -98,7 +103,7 @@ function ProgramCard({ p }: { p: LoyaltyProgram }) {
         <div className="p-5">
           <div className="flex flex-wrap items-center gap-2"><h3 className="text-xl font-bold">{p.name}</h3><StatusPill s={p.type} />{p.gaming ? <StatusPill s="含博弈消費" /> : <StatusPill s="非博弈" />}</div>
           <div className="mt-1 text-sm text-mute">{p.operator}・{p.region}・查核 <span className="num">{p.checked}</span></div>
-          <p className="mt-3 text-[15px]">{p.intro}</p>
+          <p className="mt-3 text-[15px]">{p.intro}{p.scenario && <span className="mt-2 block rounded-lg bg-bg2 px-3 py-2 text-[14.5px] text-ink"><b className="text-gold">生活情境：</b>{p.scenario}</span>}</p>
           <dl className="mt-4 space-y-2 text-sm">{cardRows(p).map((f) => <div key={f.label} className="grid gap-1 border-t border-line pt-2 sm:grid-cols-[6.5rem_minmax(0,1fr)_auto]"><dt className="text-mute">{f.label}</dt><dd className="m-0">{f.value}</dd><StatusPill s={f.check} /></div>)}</dl>
           <div className="mt-4 text-xs text-mute">已查核 {counts['已查核']}・來源分歧 {counts['來源分歧']}・待查核 {counts['待查核']}</div>
           <div className="mt-3"><SourceLinks ids={p.sources} /></div>
@@ -114,16 +119,20 @@ export function Loyalty({ filter, title, path }: { filter?: LoyaltyProgram['type
   const pth = path ?? '/loyalty';
   useSeo({ title: title ?? '全球會員經濟', description: '賭場度假村、郵輪、酒店、航空與信用卡會員制度研究，逐欄標示已查核、來源分歧或待查核。', path: pth, breadcrumb: [{ name: '勝算旅遊', path: '/travel' }, { name: title ?? '全球會員經濟', path: pth }] });
   const [t, setT] = useState<string>('all');
-  const BUCKETS = ['美國', '澳門', '新加坡', '歐洲', '日本', '國際郵輪', '全球'] as const;
+  const BUCKETS = ['美國', '澳門', '新加坡', '歐洲', '日本', '國際郵輪', '一般酒店', '航空及信用卡'] as const;
   const base = LOYALTY.filter((l) => !filter || filter.includes(l.type));
   const list = base.filter((l) => t === 'all' || l.bucket === t);
   const types: readonly string[] = filter ? [] : BUCKETS;
   return (
     <>
-      <PageHead kicker="ODDS TRAVEL" title={title ?? '全球會員經濟'} lead="每一個欄位都標示查核狀態。會員權益會隨時間與地區改變，實際以官方條款為準。" crumbs={[{ name: '勝算旅遊', path: '/travel' }, { name: title ?? '全球會員經濟', path: pth }]} />
+      <PageHead kicker="ODDS TRAVEL" title={title ?? '全球會員經濟'} lead="先從生活情境看懂會員制度，再看官方條款。每一個欄位都標示查核狀態，實際以官方條款為準。" crumbs={[{ name: '勝算旅遊', path: '/travel' }, { name: title ?? '全球會員經濟', path: pth }]} />
       <Wrap className="py-8">
+        {!filter && <section className="mb-8 grid gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start">
+          <Paper><h2 className="text-[22px] font-bold">一句話：免費住宿不等於免費旅遊。</h2><p className="mt-2">假設你拿到價值 5,000 元的免費住宿，但為此已經發生 8,000 元的博弈損失，另外支付 1,000 元費用。與原本直接購買住宿相比，實際上多支出了 4,000 元。</p><p>賭場會員回饋通常依你預期會輸的金額計算，所以它不是穩定的免費旅遊，也不是獲利方法。一般酒店、航空與信用卡會員則不涉及博弈，下方分開列出。</p><Btn className="mt-2" to="/lab/travel-cost">用自己的數字算算看<ArrowRight size={16} /></Btn></Paper>
+          <TravelCostFig title="「免費」住宿的完整帳本" items={[{ label: '省下的住宿費', amount: -5000 }, { label: '博弈損失', amount: 8000 }, { label: '其他費用', amount: 1000 }]} />
+        </section>}
         {types.length > 1 && <div className="mb-6"><Tabs label="地區" value={t} onChange={setT} items={[{ id: 'all', label: `全部 ${base.length}` }, ...types.map((x) => ({ id: x, label: `${x} ${base.filter((l) => l.bucket === x).length}` }))]} /></div>}
-        {t === '歐洲' && <div className="mb-5"><Notice title="歐洲：研究中">歐洲賭場多為各國國營或特許經營，會員制度以單一場館為主；尚未取得可逐欄核對的官方條款，因此不建立資料卡。全球連鎖酒店會員（適用歐洲）見「全球」分頁。</Notice></div>}
+        {t === '歐洲' && <div className="mb-5"><Notice title="歐洲：研究中">歐洲賭場多為各國國營或特許經營，會員制度以單一場館為主；尚未取得可逐欄核對的官方條款，因此不建立資料卡。全球連鎖酒店會員（適用歐洲）見「一般酒店」分頁。</Notice></div>}
         {t === '日本' && <div className="mb-5"><Notice title="日本：尚無賭場會員制度">日本首座 IR（大阪）目標 2030 年秋季開業，目前沒有可研究的賭場會員條款。柏青哥與公營競技不屬會員經濟研究範圍。</Notice></div>}
         <Notice tone="warn">本站不提供「如何取得等級」「需要多少博弈消費才能拿到優惠」之類的反推計算或建議。</Notice>
         <div className="mt-6 space-y-5">{list.map((p) => <ProgramCard key={p.id} p={p} />)}</div>

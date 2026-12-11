@@ -4,7 +4,9 @@ import type { ArtKey } from '../components/art';
 export type Check = '已查核' | '來源分歧' | '待查核';
 export interface LoyaltyField { label: string; value: string; check: Check; source?: string }
 export interface LoyaltyProgram {
-  bucket?: '美國' | '澳門' | '新加坡' | '歐洲' | '日本' | '國際郵輪' | '全球';
+  bucket?: '美國' | '澳門' | '新加坡' | '歐洲' | '日本' | '國際郵輪' | '一般酒店' | '航空及信用卡';
+  /** V4.1：一個真實消費情境（不含未查核的具體福利數字） */
+  scenario?: string;
   id: string; name: string; operator: string; type: '賭場度假村' | '郵輪娛樂場' | '酒店' | '航空' | '信用卡';
   region: string; art: ArtKey; intro: string; fields: LoyaltyField[]; sources: string[]; checked: string; gaming: boolean;
 }
@@ -12,39 +14,39 @@ export interface LoyaltyProgram {
 const pending = (label: string): LoyaltyField => ({ label, value: '尚未逐項核對官方條款原文', check: '待查核' });
 
 export const LOYALTY: LoyaltyProgram[] = [
-  { bucket: '美國', id: 'mgm-rewards', name: 'MGM Rewards', operator: 'MGM Resorts International', type: '賭場度假村', region: '美國（另與郵輪會員有合作）', art: 'hotel', gaming: true,
+  { bucket: '美國', id: 'mgm-rewards', scenario: '情境：你在拉斯維加斯住三晚並使用會員卡。住宿、餐飲與博弈消費都可能累積回饋；其中博弈部分的回饋，來自你的理論損失。', name: 'MGM Rewards', operator: 'MGM Resorts International', type: '賭場度假村', region: '美國（另與郵輪會員有合作）', art: 'hotel', gaming: true,
     intro: '美國大型綜合度假村集團的會員計畫，涵蓋住宿、餐飲、娛樂與博弈消費。', checked: '2026-12-09', sources: ['mgm', 'rc-clubroyale'],
     fields: [pending('會員資格'), pending('回饋種類'), pending('點數有效期限'), { label: '與郵輪會員合作', value: '新聞報導指出 Club Royale、Blue Chip Club 與 MGM Rewards 有合作關係，細節待核對官方條款', check: '待查核' }] },
-  { bucket: '美國', id: 'caesars-rewards', name: 'Caesars Rewards', operator: 'Caesars Entertainment', type: '賭場度假村', region: '美國', art: 'hotel', gaming: true,
+  { bucket: '美國', id: 'caesars-rewards', scenario: '情境：你到美國出差順便在度假村消費。會員回饋看起來是「送的」，但要先算清楚你為此多花了多少錢。', name: 'Caesars Rewards', operator: 'Caesars Entertainment', type: '賭場度假村', region: '美國', art: 'hotel', gaming: true,
     intro: '美國賭場度假村集團的會員計畫。', checked: '2026-12-09', sources: ['caesars'], fields: [pending('會員資格'), pending('回饋種類'), pending('點數有效期限'), pending('個人化優惠限制')] },
-  { bucket: '澳門', id: 'sands-rewards-macao', name: 'Sands Rewards（澳門）', operator: 'Venetian Macau Limited', type: '賭場度假村', region: '澳門', art: 'hotel', gaming: true,
+  { bucket: '澳門', id: 'sands-rewards-macao', scenario: '情境：你到澳門旅遊，在度假村購物、用餐並辦了會員卡。購物與用餐的回饋，和博弈回饋要分開看。', name: 'Sands Rewards（澳門）', operator: 'Venetian Macau Limited', type: '賭場度假村', region: '澳門', art: 'hotel', gaming: true,
     intro: '澳門金沙度假區的會員計畫，條款由 Venetian Macau Limited 發布。', checked: '2026-12-09', sources: ['sands-macao-tnc'],
     fields: [{ label: '官方條款', value: '已取得會員條款 PDF', check: '已查核', source: 'sands-macao-tnc' }, pending('回饋種類'), pending('點數有效期限')] },
-  { bucket: '澳門', id: 'galaxy-rewards', name: 'Galaxy Rewards', operator: '銀河娛樂（Galaxy Macau）', type: '賭場度假村', region: '澳門', art: 'hotel', gaming: true,
+  { bucket: '澳門', id: 'galaxy-rewards', scenario: '情境：你在澳門用度假村 App 訂餐廳與住宿。先確認哪些回饋需要博弈消費才拿得到。', name: 'Galaxy Rewards', operator: '銀河娛樂（Galaxy Macau）', type: '賭場度假村', region: '澳門', art: 'hotel', gaming: true,
     intro: '提示中寫作「Galaxy Privilege」，查證後官方新聞稿使用的名稱為「Galaxy Rewards」，並定位為生活風格會員計畫。', checked: '2026-12-09', sources: ['galaxy-pr'],
     fields: [{ label: '計畫名稱', value: 'Galaxy Rewards（2026-09 新聞稿）', check: '已查核', source: 'galaxy-pr' }, { label: '入會優惠', value: '經官方平台訂房並於入住時入會者獲 50 Resort Points（新聞稿所載，屬限時條件）', check: '已查核', source: 'galaxy-pr' }, pending('點數有效期限')] },
-  { bucket: '新加坡', id: 'sands-lifestyle-mbs', name: 'Sands LifeStyle（濱海灣金沙）', operator: 'Marina Bay Sands Pte Ltd', type: '賭場度假村', region: '新加坡', art: 'hotel', gaming: true,
+  { bucket: '新加坡', id: 'sands-lifestyle-mbs', scenario: '情境：你到新加坡旅遊，只逛街吃飯也能加入會員；注意新加坡對本國居民進入賭場另有規定。', name: 'Sands LifeStyle（濱海灣金沙）', operator: 'Marina Bay Sands Pte Ltd', type: '賭場度假村', region: '新加坡', art: 'hotel', gaming: true,
     intro: '新加坡濱海灣金沙的會員計畫，以 Resort Dollars 在度假村內消費。', checked: '2026-12-09', sources: ['mbs-tnc', 'mbs-faq'],
     fields: [{ label: '會員資格', value: '年滿 18 歲、非濱海灣金沙員工', check: '已查核', source: 'mbs-faq' }, { label: '回饋種類', value: 'Resort Dollars，可用於度假村內參與的商店、餐廳、娛樂、酒店與水療', check: '已查核', source: 'mbs-faq' }, { label: '等級', value: 'LifeStyle、Prestige、Elite、Paiza（官方權益頁所列）', check: '已查核', source: 'mbs-faq' }, pending('點數有效期限')] },
-  { bucket: '國際郵輪', id: 'club-royale', name: 'Club Royale', operator: 'Royal Caribbean International', type: '郵輪娛樂場', region: '國際航線', art: 'cruise', gaming: true,
+  { bucket: '國際郵輪', id: 'club-royale', scenario: '情境：你收到「免費郵輪」邀請。船票之外，通常還有稅費、服務費與港口費要自付。', name: 'Club Royale', operator: 'Royal Caribbean International', type: '郵輪娛樂場', region: '國際航線', art: 'cruise', gaming: true,
     intro: '皇家加勒比郵輪 Casino Royale 的會員計畫，以 SeaPass 卡累積 Reward Points 與 Tier Credits。', checked: '2026-12-09', sources: ['rc-clubroyale'],
     fields: [{ label: '與 Blue Chip Club 互惠', value: '官方 FAQ：目前不提供互惠權益或等級', check: '已查核', source: 'rc-clubroyale' }, pending('等級門檻'), pending('免費船艙條件（稅金、港務費、服務費）')] },
-  { bucket: '國際郵輪', id: 'blue-chip-club', name: 'Blue Chip Club', operator: 'Celebrity Cruises', type: '郵輪娛樂場', region: '國際航線', art: 'cruise', gaming: true,
+  { bucket: '國際郵輪', id: 'blue-chip-club', scenario: '情境：郵輪上的賭場會員點數，和你的郵輪行程消費是兩套制度，要分開計算價值。', name: 'Blue Chip Club', operator: 'Celebrity Cruises', type: '郵輪娛樂場', region: '國際航線', art: 'cruise', gaming: true,
     intro: '名人郵輪船上娛樂場的會員計畫。', checked: '2026-12-09', sources: ['celebrity-bcc', 'celebrity-faq'],
     fields: [{ label: '會員等級', value: '六個等級', check: '已查核', source: 'celebrity-bcc' }, { label: 'Reward Points 效期', value: '於每次航程結束時到期，未兌換不累計', check: '已查核', source: 'celebrity-bcc' }, { label: '等級計算期間', value: '每年 8 月 1 日至 7 月 31 日', check: '已查核', source: 'celebrity-faq' }, { label: '入會年齡', value: '18 歲以上（阿拉斯加 21 歲）', check: '已查核', source: 'celebrity-bcc' }] },
-  { bucket: '全球', id: 'marriott-bonvoy', name: 'Marriott Bonvoy', operator: 'Marriott International', type: '酒店', region: '全球', art: 'hotel', gaming: false,
+  { bucket: '一般酒店', id: 'marriott-bonvoy', scenario: '情境：你出差住了幾晚累積點數，之後 24 個月都沒有任何符合資格的活動，點數會被全部沒收；把點數轉送給別人也不算活動。', name: 'Marriott Bonvoy', operator: 'Marriott International', type: '酒店', region: '全球', art: 'hotel', gaming: false,
     intro: '全球連鎖酒店會員計畫（非博弈）。', checked: '2026-12-10', sources: ['marriott-terms', 'marriott'],
     fields: [{ label: '點數有效期限', value: '連續 24 個月沒有「Qualifying Activity」（賺取或兌換點數／哩程、購買點數、合格住宿、指定夥伴轉換）即沒收全部點數；贈送、轉讓或收到點數不算活動（官方條款 Section 1.4，2026 年 10 月版）', check: '已查核', source: 'marriott-terms' }, pending('兌換限制'), pending('稅金及服務費')] },
-  { bucket: '全球', id: 'hilton-honors', name: 'Hilton Honors', operator: 'Hilton', type: '酒店', region: '全球', art: 'hotel', gaming: false,
+  { bucket: '一般酒店', id: 'hilton-honors', scenario: '情境：你兩年前住宿累積了點數，之後連續 24 個月沒有入住、購買或其他符合資格的活動，點數會全部被沒收。', name: 'Hilton Honors', operator: 'Hilton', type: '酒店', region: '全球', art: 'hotel', gaming: false,
     intro: '全球連鎖酒店會員計畫（非博弈）。', checked: '2026-12-10', sources: ['hilton-terms', 'hilton-faq'],
     fields: [{ label: '點數有效期限', value: '任何連續 24 個月內沒有符合資格的活動（入住參與酒店、透過 Hilton 或第三方賺取點數、購買點數、透過 Giving Back 捐贈點數），即沒收全部累積點數（官方條款 General 第 17 條，2026-07-15 生效；官方 FAQ 說法一致）', check: '已查核', source: 'hilton-terms' }, { label: '帳戶保留', value: '無活動後仍可能保留會籍，5 年後由 Hilton 決定是否移除（同條款）', check: '已查核', source: 'hilton-terms' }, pending('兌換限制')] },
-  { bucket: '全球', id: 'world-of-hyatt', name: 'World of Hyatt', operator: 'Hyatt', type: '酒店', region: '全球', art: 'hotel', gaming: false,
+  { bucket: '一般酒店', id: 'world-of-hyatt', scenario: '情境：你很少住 Hyatt，點數放著不用。官方說明的一般政策是 24 個月無活動沒收，但現行條款原文仍待核對。', name: 'World of Hyatt', operator: 'Hyatt', type: '酒店', region: '全球', art: 'hotel', gaming: false,
     intro: '全球連鎖酒店會員計畫（非博弈）。', checked: '2026-12-10', sources: ['hyatt-pr', 'hyatt', 'tpg-expire'],
     fields: [{ label: '點數有效期限', value: '官方新聞稿（2020）說明一般政策為「帳戶 24 個月無活動即沒收點數」；現行條款原文網址已轉址至 FAQ，2026-12-10 未能讀取，仍待人工核對現行版本', check: '待查核', source: 'hyatt-pr' }, pending('兌換限制')] },
-  { bucket: '全球', id: 'airline-miles', name: '航空哩程計畫（研究框架）', operator: '各航空公司', type: '航空', region: '全球', art: 'airline', gaming: false,
+  { bucket: '航空及信用卡', id: 'airline-miles', scenario: '情境：你用哩程兌換機票，還要另付燃油附加費與稅金；先算「每哩價值」，再決定值不值得換。', name: '航空哩程計畫（研究框架）', operator: '各航空公司', type: '航空', region: '全球', art: 'airline', gaming: false,
     intro: '各航空公司哩程規則差異大。本站先建立比較框架：累積方式、效期類型（固定期限或無活動到期）、兌換稅費與燃油附加費。', checked: '2026-12-09', sources: [],
     fields: [pending('各航空公司效期'), pending('燃油附加費政策')] },
-  { bucket: '全球', id: 'credit-card-points', name: '一般信用卡消費回饋（研究框架）', operator: '各發卡銀行', type: '信用卡', region: '台灣與各地', art: 'airline', gaming: false,
+  { bucket: '航空及信用卡', id: 'credit-card-points', scenario: '情境：你為了 2% 回饋多辦一張卡。先扣掉年費，並避免循環利息，回饋才有意義。', name: '一般信用卡消費回饋（研究框架）', operator: '各發卡銀行', type: '信用卡', region: '台灣與各地', art: 'airline', gaming: false,
     intro: '不涉及博弈的日常消費回饋。重點是回饋上限、指定通路、年費與兌換比例，而不是表面回饋率。', checked: '2026-12-09', sources: [],
     fields: [pending('各卡回饋規則')] },
 ];
@@ -67,8 +69,10 @@ export const REGIONS: Region[] = [
 
 export interface Article { slug: string; title: string; dek: string; column: string; date: string; status: '已發布' | '研究中'; author: string; art: ArtKey; body: string[]; sources: string[]; premium?: boolean }
 export const ARTICLES: Article[] = [
+  { slug: 'win-90-still-lose', column: '勝算迷思破解', title: '勝率 90%，為什麼最後還是會虧？', dek: '勝率不是獲利率：用一本 100 次的理論帳本，看懂勝率與期望值的差別。', date: '2026-12-11', status: '已發布', author: '勝算研究室編輯部', art: 'audit',
+    body: ['勝率回答的是「多常贏」，期望值回答的是「平均每次賺或賠多少」。兩個問題的答案可以完全相反。', '本文案例為虛構的教學數字，目的是讓沒有數學背景的讀者，也能從帳本看懂期望值。'], sources: [] },
   { slug: 'banker-45-percent', column: '勝算迷思破解', title: '勝率 45.86% 的莊注，為什麼長期仍會虧？', dek: '百家樂最常被誤解的一個數字，以及 5% 佣金如何把最高勝率變成負期望值。', date: '2026-12-09', status: '已發布', author: '勝算研究室編輯部', art: 'baccarat',
-    body: ['在 8 副牌百家樂中，莊家獲勝的機率約為 45.86%，是三種結果中最高的。很多人因此得出「長期下莊就能贏」的結論。', '但莊注勝出時要抽 5% 佣金，淨派彩只有 0.95。把三種結果代入期望值公式：0.95 × 45.86% − 1 × 44.62% + 0 × 9.52% ≈ −1.06%。', '這個例子說明了勝算研究室最核心的一句話：看懂勝算，更要看懂風險。勝率回答「多常贏」，期望值回答「長期平均贏多少或輸多少」——兩個問題的答案可以完全相反。', '本文所有數字皆由本站引擎以精確組合枚舉即時計算，並依麻州官方規則核對補牌表。'], sources: ['ma-baccarat'] },
+    body: ['在 8 副牌百家樂中，莊家獲勝的機率約為 {{win:baccarat-8d-banker}}，是莊、閒、和三種結果中最高的。很多人因此得出「長期下莊就能贏」的結論。', '但莊注勝出時要抽 5% 佣金，淨派彩只有 0.95。把三種結果代入期望值公式：0.95 × {{win:baccarat-8d-banker}} − 1 × {{loss:baccarat-8d-banker}}（閒勝）+ 0 × {{push:baccarat-8d-banker}} ≈ −{{he:baccarat-8d-banker}}。', '這個例子說明了勝算研究室最核心的一句話：看懂勝算，更要看懂風險。勝率回答「多常贏」，期望值回答「長期平均贏多少或輸多少」——兩個問題的答案可以完全相反。', '本文所有數字皆由本站引擎以精確組合枚舉即時計算，並依麻州官方規則核對補牌表。'], sources: ['ma-baccarat'] },
   { slug: 'rtp-96', column: '勝算每日一數', title: 'RTP 96%：不是你會拿回 96%', dek: '理論返還率是極長期的平均；命中率與波動決定你的短期體驗。', date: '2026-12-08', status: '已發布', author: '勝算研究室編輯部', art: 'electronic',
     body: ['RTP（Return to Player）是所有投注長期平均下來的返還比例。它不是單次勝率，也不是每位玩家的保證。', '兩台 RTP 都是 95% 的虛擬機台，一台命中率 30%、一台 5%，平均相同，但後者大部分玩家短期內會拿回遠少於 95%。', '在勝算實驗室的「RTP 理論返還率工具」中，你可以自行調整派彩表，觀察 RTP 與命中率如何分離。'], sources: [] },
   { slug: 'free-room', column: '勝算旅遊研究', title: '免費房間的真實價格', dek: '只有「你原本就會買」的服務，才算真正省下的錢。', date: '2026-12-07', status: '已發布', author: '勝算研究室編輯部', art: 'hotel',
@@ -95,6 +99,9 @@ export const MYTHS: Myth[] = [
 
 export interface Correction { date: string; version: string; scope: string; before: string; after: string; reason: string; sources: string[]; severity: '重大' | '一般' }
 export const CHANGELOG: Correction[] = [
+  { date: '2026-12-11', version: 'V4.1', scope: '全站閱讀方式', before: '研究頁只有「初學者／研究模式」兩種，首頁一開始就是大量統計數字', after: '每個研究頁改為「30 秒看懂／3 分鐘理解／專業研究」三種深度並記住偏好；首頁改為問題式入口，專業儀表板移到下方', reason: '讓沒有數學背景的讀者也能理解，研究深度不降低。三種深度共用同一份研究資料庫的數字。', sources: [], severity: '一般' },
+  { date: '2026-12-11', version: 'V4.1', scope: '新增勝算問答與博弈數學辭典', before: '無', after: '20 題完整問答（第一階段目錄 100 題）、52 個辭典詞條、全站術語點擊說明', reason: '以一般人的問題為入口；問答為預先撰寫的研究內容，不是即時 AI 回答。', sources: [], severity: '一般' },
+  { date: '2026-12-11', version: 'V4.1', scope: '用語與文章結構', before: '文章以研究摘要為主；部分文字寫死百分比', after: '已發布文章改為「問題→故事→例子→圖表→實驗→結論→迷思→測驗→公式→來源」結構；白話內容的研究數字一律由研究資料庫填入', reason: '避免白話版與專業版各自寫出不同數字。', sources: [], severity: '一般' },
   { date: '2026-12-10', version: 'V3.1', scope: 'Hilton Honors 點數效期', before: '仍未確認（第三方來源分歧：24 個月 vs 15 個月）', after: '任何連續 24 個月無符合資格活動即沒收全部點數（已查核）', reason: '核對 Hilton 官方條款原文 General 第 17 條（2026-07-15 生效）與官方 FAQ；改以官方條款為唯一依據，第三方文章不再作為來源。', sources: ['hilton-terms', 'hilton-faq'], severity: '重大' },
   { date: '2026-12-10', version: 'V3.1', scope: 'Marriott Bonvoy 點數效期', before: '24 個月（第三方來源，官方原文待核對）', after: '24 個月無 Qualifying Activity 即沒收（官方條款 Section 1.4，已查核）', reason: '以官方條款取代第三方文章；並補上「贈送、轉讓點數不算活動」的條件。', sources: ['marriott-terms'], severity: '一般' },
   { date: '2026-12-10', version: 'V3.1', scope: '21 點', before: '仍未確認', after: '無限副牌最佳策略：S17 莊家優勢 0.5704%、H17 0.7892%（A 級，條件式成立）', reason: '完成 TypeScript／Python 雙實作精確模型，S17 版本與公開文獻表格三列一致；6／8 副牌仍未確認。', sources: ['bodhi-bj'], severity: '重大' },

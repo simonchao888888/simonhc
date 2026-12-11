@@ -1,7 +1,8 @@
 // Research Evidence Center 研究證據中心：每一份正式研究的規則、來源章節、公式、輸入、精確結果、交叉驗證、測試紀錄與修正歷史。
 import { useMemo, useState, type ReactNode } from 'react';
+import { ReadingSwitch, useLevel, Per100, Outcomes } from '../components/learn';
 import { Link, useSeo, BASE } from '../lib/router';
-import { GradeBadge, Notice, PageHead, Panel, StatusPill, Tabs, Wrap, fmtPct } from '../components/ui';
+import { GradeBadge, Notice, PageHead, Panel, StatusPill, Wrap, fmtPct } from '../components/ui';
 import { researchRows, researchStats } from '../data/research-db';
 import { evidenceRecord, EVIDENCE_PROGRAMS } from '../data/evidence-export';
 import { sourceById, SOURCE_SUPPORT } from '../data/sources';
@@ -85,7 +86,8 @@ export function EvidenceDetail({ id }: { id: string }) {
   const rec = useMemo(() => evidenceRecord(id), [id]);
   const row = useMemo(() => researchRows().find((r) => r.id === id), [id]);
   useSeo({ title: rec ? `研究證據：${rec.game}・${rec.bet}` : '找不到研究證據', description: rec ? `${rec.researchId}｜${rec.ruleVersion}｜精確結果、公式、來源章節、交叉驗證與測試紀錄。` : '', path: `/evidence/${id}`, type: 'Dataset', noindex: !rec, breadcrumb: [{ name: '研究證據中心', path: '/evidence' }, { name: id, path: `/evidence/${id}` }] });
-  const [view, setView] = useState<'basic' | 'pro'>('basic');
+  const lv = useLevel();
+  const view: 'basic' | 'pro' = lv === 'pro' ? 'pro' : 'basic';
   if (!rec || !row) return <Wrap className="py-16"><h1 className="text-2xl font-bold">找不到這筆研究證據</h1><p className="mt-2 text-mute"><Link to="/evidence" className="text-gold">回研究證據中心</Link></p></Wrap>;
   const F = ({ k, children }: { k: string; children: ReactNode }) => <div className="grid gap-1 border-t border-line py-3 text-[14.5px] sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-3"><dt className="text-mute">{k}</dt><dd className="m-0 min-w-0">{children}</dd></div>;
   const pct = (v: number | null, d = 4) => (v === null ? '仍未確認' : fmtPct(v, d));
@@ -94,8 +96,10 @@ export function EvidenceDetail({ id }: { id: string }) {
       <PageHead kicker={`RESEARCH ID・${rec.researchId}`} title={`${rec.game}・${rec.bet}`} lead={rec.ruleVersion} crumbs={[{ name: '研究證據中心', path: '/evidence' }, { name: rec.researchId, path: `/evidence/${id}` }]} right={<GradeBadge g={rec.grade} />} />
       <Wrap className="grid gap-6 py-8 lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)]">
         <div className="min-w-0">
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-3"><Tabs label="閱讀模式" value={view} onChange={setView} items={[{ id: 'basic', label: '初學者' }, { id: 'pro', label: '專業研究' }]} />
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-3"><ReadingSwitch />
             <a className="inline-flex items-center gap-1 text-sm text-gold hover:underline" href={dl(`data/${rec.researchId}.json`)} download><Download size={15} />下載本研究 JSON</a></div>
+          {view === 'basic' && <div className="mb-4"><Per100 id={rec.researchId} /></div>}
+          {lv === 'r3' && <div className="mb-4"><Outcomes id={rec.researchId} /></div>}
           {view === 'basic' && <Notice>白話：在「{rec.ruleVersion}」這個規則版本下，每下注 100 元，長期平均約{(rec.results.ev ?? 0) < 0 ? '損失' : '獲得'} <b className="num">{Math.abs((rec.results.ev ?? 0) * 100).toFixed(2)}</b> 元。這是長期平均，不是單次結果；規則一變，數字就不同。</Notice>}
           <dl className="mt-2">
             <F k="Research ID"><span className="num">{rec.researchId}</span></F>
