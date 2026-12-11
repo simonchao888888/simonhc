@@ -282,6 +282,108 @@
   "id": "business-development-company"
  },
  {
+  "name": "政府公債（直接持有）",
+  "cat": "finance",
+  "status": "draft",
+  "id": "government-bond"
+ },
+ {
+  "name": "美國公債（直接持有）",
+  "cat": "finance",
+  "status": "draft",
+  "id": "us-treasury"
+ },
+ {
+  "name": "公司債（國內）",
+  "cat": "finance",
+  "status": "draft",
+  "id": "corporate-bond"
+ },
+ {
+  "name": "金融債",
+  "cat": "finance",
+  "status": "draft",
+  "id": "bank-bond"
+ },
+ {
+  "name": "非投資等級債（高收益債）",
+  "cat": "finance",
+  "status": "draft",
+  "id": "high-yield-bond"
+ },
+ {
+  "name": "長天期美債 ETF（如 00679B）",
+  "cat": "finance",
+  "status": "draft",
+  "id": "bond-etf"
+ },
+ {
+  "name": "新興市場債",
+  "cat": "finance",
+  "status": "draft",
+  "id": "emerging-market-debt"
+ },
+ {
+  "name": "可轉債（CB）",
+  "cat": "finance",
+  "status": "draft",
+  "id": "convertible-bond"
+ },
+ {
+  "name": "MBS 房貸抵押證券",
+  "cat": "finance",
+  "status": "draft",
+  "id": "mortgage-backed-securities"
+ },
+ {
+  "name": "交割借券（出借給交割需求）",
+  "cat": "finance",
+  "status": "draft",
+  "id": "settlement-lending"
+ },
+ {
+  "name": "券差出借（參加標借）",
+  "cat": "finance",
+  "status": "draft",
+  "id": "short-cover-lending"
+ },
+ {
+  "name": "ETF 出借",
+  "cat": "finance",
+  "status": "draft",
+  "id": "etf-lending"
+ },
+ {
+  "name": "債券出借",
+  "cat": "finance",
+  "status": "draft",
+  "id": "bond-lending"
+ },
+ {
+  "name": "合法民間借貸",
+  "cat": "finance",
+  "status": "draft",
+  "id": "private-lending"
+ },
+ {
+  "name": "私募信貸基金",
+  "cat": "finance",
+  "status": "draft",
+  "id": "private-credit"
+ },
+ {
+  "name": "應收帳款融資（P2B 平台）",
+  "cat": "finance",
+  "status": "draft",
+  "id": "receivables-financing"
+ },
+ {
+  "name": "抵押債權（設定抵押放款）",
+  "cat": "finance",
+  "status": "draft",
+  "id": "mortgage-note"
+ },
+ {
   "name": "市值型 ETF 配息",
   "cat": "finance",
   "status": "pending",

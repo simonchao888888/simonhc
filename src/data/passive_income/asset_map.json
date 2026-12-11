@@ -309,7 +309,7 @@
      "kind": "rent",
      "ref": "c:ETF出借",
      "cand": "etf-lending",
-     "candEntry": null,
+     "candEntry": "etf-lending",
      "candCat": "lending"
     },
     {
@@ -356,7 +356,7 @@
      "kind": "rent",
      "ref": "c:債券出借",
      "cand": "bond-lending",
-     "candEntry": null,
+     "candEntry": "bond-lending",
      "candCat": "lending"
     },
     {
