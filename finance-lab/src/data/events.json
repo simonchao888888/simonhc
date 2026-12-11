@@ -1,6 +1,35 @@
 {
- "updated_at": "2026-12-11T19:44:44+08:00",
+ "updated_at": "2026-12-12T02:39:32+08:00",
  "items": [
+  {
+   "id": "0a82cc59f42b",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261211a.htm",
+   "url_key": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261211a.htm",
+   "title": "Federal Reserve Board issues enforcement actions with former employee of BancFirst, former employee of Bank of Hawaii, and former employee of Frost Bank",
+   "institution": "Federal Reserve Board",
+   "country": "US",
+   "topic": "fed",
+   "source_id": "fed_press_all",
+   "published": "2026-12-12T00:00:00+08:00",
+   "collected_at": "2026-12-12T02:39:32+08:00",
+   "extract": null,
+   "scores": {
+    "financing": 70,
+    "taiwan": 70,
+    "credibility": 100,
+    "education": 70,
+    "timeliness": 100
+   },
+   "score": 77.5,
+   "method": "rule",
+   "content_hash": "685aab1afc75885c",
+   "tier": "green",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-12-12"
+   ],
+   "newsletter_candidate": false
+  },
   {
    "id": "2b86f50090df",
    "url": "https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261209~58445ec832.en.html",

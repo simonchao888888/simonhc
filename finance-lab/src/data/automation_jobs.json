@@ -911,5 +911,32 @@
     "sources": 23
    }
   }
+ },
+ {
+  "at": "2026-12-12T02:39:32+08:00",
+  "stage": "events",
+  "day": "2026-12-12",
+  "ok": true,
+  "results": {
+   "events": {
+    "green": 1,
+    "yellow": 0,
+    "red": 0,
+    "ai": 0
+   },
+   "media": {
+    "events": 70,
+    "themes": {
+     "policy": 46,
+     "banking": 14,
+     "insurance": 1,
+     "tech": 1,
+     "stocks": 4,
+     "bonds": 2,
+     "realestate": 2
+    },
+    "changed": true
+   }
+  }
  }
 ]

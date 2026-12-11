@@ -1,6 +1,21 @@
 {
- "updated_at": "2026-12-11T17:53:33+08:00",
+ "updated_at": "2026-12-12T02:39:32+08:00",
  "events": {
+  "0a82cc59f42b": {
+   "theme": "policy",
+   "institution": "fed",
+   "country": "US",
+   "confidence": 0.64,
+   "method": "rules",
+   "candidates": [
+    "po-fed-atrium",
+    "po-fed-front",
+    "po-fed-1937",
+    "po-fed-autumn",
+    "po-fed-boardroom",
+    "po-frankfurt-panorama"
+   ]
+  },
   "2b86f50090df": {
    "theme": "policy",
    "institution": "ecb",
