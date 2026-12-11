@@ -133,26 +133,24 @@
  },
  "c-fixed-income": {
   "key": "c-fixed-income",
-  "sig": "fff84d5e",
+  "sig": "08f9ffac",
   "widths": [
    640,
-   960,
-   1280,
-   1920
+   960
   ],
-  "w": 1920,
-  "h": 1440,
-  "ratio": 1.3333,
-  "color": "#e0d9cd",
-  "alt": "附有利息票的債券憑證（情境示意）",
+  "w": 1024,
+  "h": 810,
+  "ratio": 1.2642,
+  "color": "#929897",
+  "alt": "發行公債的美國財政部大樓（情境示意）",
   "pos": "50% 50%",
-  "source": "wikimedia",
-  "title": "Bond certificate (AM 793575).jpg",
+  "source": "rawpixel",
+  "title": "Exterior View United States Treasury",
   "author": "未署名",
-  "license": "CC BY 4.0",
-  "license_url": "https://creativecommons.org/licenses/by/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Bond_certificate_(AM_793575).jpg",
-  "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Bond_certificate_%28AM_793575%29.jpg/1920px-Bond_certificate_%28AM_793575%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  "license": "CC0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "page": "https://www.rawpixel.com/image/9067250/photo-image-art-vintage-public-domain",
+  "original": "https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTA5L3NtaXRoc25zaWFtYWgyNTA2MDAwMDA0LWltYWdlLmpwZw.jpg"
  },
  "c-industrial": {
   "key": "c-industrial",
@@ -863,7 +861,7 @@
  },
  "r-ig-bond-etf": {
   "key": "r-ig-bond-etf",
-  "sig": "e31e5723",
+  "sig": "bf4fc13b",
   "widths": [
    640,
    960,
@@ -871,18 +869,18 @@
    1920
   ],
   "w": 1920,
-  "h": 1440,
-  "ratio": 1.3333,
-  "color": "#e3ded4",
-  "alt": "附息票的債券憑證（情境示意）",
+  "h": 912,
+  "ratio": 2.1053,
+  "color": "#d3cbb5",
+  "alt": "寫著 4% 年息的債券利息票（情境示意）",
   "pos": "50% 50%",
   "source": "wikimedia",
-  "title": "Bond certificate (AM 793576).jpg",
-  "author": "未署名",
-  "license": "CC BY 4.0",
-  "license_url": "https://creativecommons.org/licenses/by/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Bond_certificate_(AM_793576).jpg",
-  "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Bond_certificate_%28AM_793576%29.jpg/1920px-Bond_certificate_%28AM_793576%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  "title": "Coupon d'intérêt de 2 livres 8 à 4 pour cent, Canada, n° 231 - 1039123, 14 septembre 1764, GB233.jpg",
+  "author": "Oblet, signataire",
+  "license": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Coupon_d%27int%C3%A9r%C3%AAt_de_2_livres_8_%C3%A0_4_pour_cent,_Canada,_n%C2%B0_231_-_1039123,_14_septembre_1764,_GB233.jpg",
+  "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Coupon_d%27int%C3%A9r%C3%AAt_de_2_livres_8_%C3%A0_4_pour_cent%2C_Canada%2C_n%C2%B0_231_-_1039123%2C_14_septembre_1764%2C_GB233.jpg/1920px-Coupon_d%27int%C3%A9r%C3%AAt_de_2_livres_8_%C3%A0_4_pour_cent%2C_Canada%2C_n%C2%B0_231_-_1039123%2C_14_septembre_1764%2C_GB233.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
  },
  "r-land-lease": {
   "key": "r-land-lease",
