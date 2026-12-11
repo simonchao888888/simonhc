@@ -948,6 +948,66 @@
   "id": "battery-swap-site-lease"
  },
  {
+  "name": "農機出租與代耕",
+  "cat": "business",
+  "status": "draft",
+  "id": "farm-machinery-rental"
+ },
+ {
+  "name": "溫網室出租",
+  "cat": "business",
+  "status": "draft",
+  "id": "greenhouse-lease"
+ },
+ {
+  "name": "魚塭與養殖設施出租",
+  "cat": "business",
+  "status": "draft",
+  "id": "aquaculture-facility"
+ },
+ {
+  "name": "冷藏冷凍倉出租",
+  "cat": "business",
+  "status": "draft",
+  "id": "cold-storage-rental"
+ },
+ {
+  "name": "穀物乾燥設備代烘",
+  "cat": "business",
+  "status": "draft",
+  "id": "drying-equipment"
+ },
+ {
+  "name": "果園出租與果樹認養",
+  "cat": "business",
+  "status": "draft",
+  "id": "orchard-rights"
+ },
+ {
+  "name": "智慧農業設備（租賃或服務）",
+  "cat": "business",
+  "status": "draft",
+  "id": "smart-farm-equipment"
+ },
+ {
+  "name": "灌溉設備",
+  "cat": "business",
+  "status": "draft",
+  "id": "irrigation-equipment"
+ },
+ {
+  "name": "農產加工設備（代工）",
+  "cat": "business",
+  "status": "draft",
+  "id": "agri-processing-equipment"
+ },
+ {
+  "name": "農業企業股權",
+  "cat": "business",
+  "status": "draft",
+  "id": "agribusiness-equity"
+ },
+ {
   "name": "市值型 ETF 配息",
   "cat": "finance",
   "status": "pending",
