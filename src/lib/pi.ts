@@ -126,3 +126,23 @@ export function caseAnalysis(c: any, e: any, m: any) {
   } else if (cv != null) verdict = `本研究尚無可計算的基準情境，僅列出案例數字供參考${os}。`;
   return { kind, cv, sv, verdict };
 }
+
+// V8：每一種收入模式的專屬圖片（研究封面 r-、專屬照片 k-、自製流程圖 f-），不再拿分類代表圖充數
+import flowRaw from '../data/passive_income/flow_images.json';
+export const flowImages = flowRaw as Record<string, { file: string; subject: string; license: string; w: number; h: number }>;
+export function candImg(c: any) {
+  if (c.entry && manifest['r-' + c.entry]) return { ...img('r-' + c.entry), kind: 'research' };
+  if (manifest['k-' + c.id]) return { ...img('k-' + c.id), kind: 'photo' };
+  const f = flowImages[c.id];
+  if (f) return { photo: false, src: f.file, small: f.file, srcset: undefined, w: f.w, h: f.h, alt: f.subject, color: '#0B1F33', pos: '50% 50%', credit: '本站自製流程圖', page: undefined, license_url: undefined, kind: 'flow' };
+  return { ...img('c-' + c.cat20, c.cat20), kind: 'category' };
+}
+
+// V8 全球實證案例
+import gRaw from '../data/passive_income/global_cases.json';
+export const globalDb = gRaw as any;
+export const globalCases = globalDb.items as any[];
+export const globalOf = (entryId: string) => globalCases.filter((g) => g.research_entry === entryId);
+export const globalByCand = (cid: string) => globalCases.filter((g) => g.entry_id === cid);
+export const fmtCur = (v: number | null | undefined, cur: string) => v == null ? '未揭露' : (cur === 'USD' ? 'US$' : cur === 'JPY' ? '¥' : cur + ' ') + (Math.abs(v) >= 1e8 ? (v / 1e8).toLocaleString('zh-TW', { maximumFractionDigits: 2 }) + ' 億' : Math.abs(v) >= 1e4 ? (v / 1e4).toLocaleString('zh-TW', { maximumFractionDigits: 1 }) + ' 萬' : v.toLocaleString('zh-TW'));
+export const fmtTwd = (v: number | null | undefined) => v == null ? null : 'NT$' + (Math.abs(v) >= 1e8 ? (v / 1e8).toLocaleString('zh-TW', { maximumFractionDigits: 1 }) + ' 億' : Math.abs(v) >= 1e4 ? (v / 1e4).toLocaleString('zh-TW', { maximumFractionDigits: 1 }) + ' 萬' : v.toLocaleString('zh-TW'));

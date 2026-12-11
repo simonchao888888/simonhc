@@ -1,0 +1,604 @@
+{
+ "money-market-fund": {
+  "file": "/pi-img/f-money-market-fund.svg",
+  "subject": "貨幣市場基金收入流程圖：申購基金→投資短天期票券與存款→每日計息的收益",
+  "license": "本站自製",
+  "w": 1200,
+  "h": 750
+ },
+ "commercial-paper": {
+  "file": "/pi-img/f-commercial-paper.svg",
+  "subject": "短期票券收入流程圖：買進票券→企業短期借款→到期領回本息",
+  "license": "本站自製",
+  "w": 1200,
+  "h": 750
+ },
+ "negotiable-cd": {
+  "file": "/pi-img/f-negotiable-cd.svg",
+  "subject": "可轉讓定存單收入流程圖：買進存單→銀行定期存單可轉讓→到期領息",
+  "license": "本站自製",
+  "w": 1200,
+  "h": 750
+ },
+ "repurchase-agreement": {
+  "file": "/pi-img/f-repurchase-agreement.svg",
+  "subject": "附買回交易（RP）收入流程圖：交付資金→買債券並約定賣回→約定利息",
+  "license": "本站自製",
+  "w": 1200,
+  "h": 750
+ },
+ "post-office-time-savings": {
+  "file": "/pi-img/f-post-office-time-savings.svg",
+  "subject": "郵局定期儲金收入流程圖：存入郵局→定期儲金→固定利息",
+  "license": "本站自製",
+  "w": 1200,
+  "h": 750
+ },
+ "taiwan-stock-dividends": {
+  "file": "/pi-img/f-taiwan-stock-dividends.svg",
+  "subject": "台股個股配息收入流程圖：買進台股→公司分配盈餘→現金股利",
+  "license": "本站自製",
+  "w": 1200,
+  "h": 750
+ },
+ "us-stock-dividends": {
+  "file": "/pi-img/f-us-stock-dividends.svg",
+  "subject": "美股個股配息收入流程圖：複委託買美股→公司分配盈餘→股利（預扣稅 30%）",
+  "license": "本站自製",
+  "w": 1200,
+  "h": 750
+ },
+ "market-cap-etf": {
+  "file": "/pi-img/f-market-cap-etf.svg",
+  "subject": "市值型ETF收入流程圖：買進 ETF→追蹤大盤指數→配息＋長期成長",
+  "license": "本站自製",
+  "w": 1200,
+  "h": 750
+ },
+ "overseas-etf": {
+  "file": "/pi-img/f-overseas-etf.svg",
+  "subject": "海外ETF收入流程圖：買海外 ETF→一籃子海外資產→配息",
+  "license": "本站自製",
+  "w": 1200,
+  "h": 750
+ },
+ "preferred-stock": {
+  "file": "/pi-img/f-preferred-stock.svg",
+  "subject": "特別股收入流程圖：買特別股→優先領取約定股息→固定股息",
+  "license": "本站自製",
+  "w": 1200,
+  "h": 750
+ },
+ "monthly-distribution-fund": {
+  "file": "/pi-img/f-monthly-distribution-fund.svg",
+  "subject": "月配息基金收入流程圖：申購基金→每月配息→月配息",
+  "license": "本站自製",
+  "w": 1200,
+  "h": 750
+ },
+ "multi-asset-fund": {
+  "file": "/pi-img/f-multi-asset-fund.svg",
+  "subject": "多重資產基金收入流程圖：申購基金→股債混合配置→配息＋增值",
+  "license": "本站自製",
+  "w": 1200,
+  "h": 750
+ },
+ "infrastructure-fund": {
+  "file": "/pi-img/f-infrastructure-fund.svg",
+  "subject": "基礎建設基金收入流程圖：申購基金→持有電廠與管線資產→收費現金流配息",
+  "license": "本站自製",
+  "w": 1200,
+  "h": 750
+ },
+ "business-development-company": {
+  "file": "/pi-img/f-business-development-company.svg",
+  "subject": "BDC 商業發展公司收入流程圖：買 BDC 股票→放款給中型企業→利息轉配息",
+  "license": "本站自製",
+  "w": 1200,
+  "h": 750
+ },
+ "government-bond": {
+  "file": "/pi-img/f-government-bond.svg",
+  "subject": "政府公債收入流程圖：買進公債→借錢給政府→票息＋到期還本",
+  "license": "本站自製",
+  "w": 1200,
+  "h": 750
+ },
+ "us-treasury": {
+  "file": "/pi-img/f-us-treasury.svg",
+  "subject": "美國公債收入流程圖：換美元買公債→借錢給美國政府→票息",
+  "license": "本站自製",
+  "w": 1200,
+  "h": 750
+ },
+ "corporate-bond": {
+  "file": "/pi-img/f-corporate-bond.svg",
+  "subject": "公司債收入流程圖：買公司債→借錢給企業→票息",
+  "license": "本站自製",
+  "w": 1200,
+  "h": 750
+ },
+ "bank-bond": {
+  "file": "/pi-img/f-bank-bond.svg",
+  "subject": "金融債收入流程圖：買金融債→借錢給銀行→票息",
+  "license": "本站自製",
+  "w": 1200,
+  "h": 750
+ },
+ "high-yield-bond": {
+  "file": "/pi-img/f-high-yield-bond.svg",
+  "subject": "非投資等級債收入流程圖：買非投等債→借給低評等企業→較高票息",
+  "license": "本站自製",
+  "w": 1200,
+  "h": 750
+ },
+ "bond-etf": {
+  "file": "/pi-img/f-bond-etf.svg",
+  "subject": "債券ETF收入流程圖：買債券 ETF→一籃子債券→配息",
+  "license": "本站自製",
+  "w": 1200,
+  "h": 750
+ },
+ "emerging-market-debt": {
+  "file": "/pi-img/f-emerging-market-debt.svg",
+  "subject": "新興市場債收入流程圖：買新興市場債→借給新興國家→較高票息",
+  "license": "本站自製",
+  "w": 1200,
+  "h": 750
+ },
+ "convertible-bond": {
+  "file": "/pi-img/f-convertible-bond.svg",
+  "subject": "可轉債收入流程圖：買可轉債→可轉換成股票→轉換價差（票息多為 0%）",
+  "license": "本站自製",
+  "w": 1200,
+  "h": 750
+ },
+ "mortgage-backed-securities": {
+  "file": "/pi-img/f-mortgage-backed-securities.svg",
+  "subject": "MBS 房貸抵押證券收入流程圖：買 MBS→房貸本息匯集→本息攤還收入",
+  "license": "本站自製",
+  "w": 1200,
+  "h": 750
+ },
+ "settlement-lending": {
+  "file": "/pi-img/f-settlement-lending.svg",
+  "subject": "交割借券收入流程圖：出借股票→借給有交割需求者→借券費",
+  "license": "本站自製",
+  "w": 1200,
+  "h": 750
+ },
+ "short-cover-lending": {
+  "file": "/pi-img/f-short-cover-lending.svg",
+  "subject": "券差出借收入流程圖：出借股票→信用交易券源不足時→券差費用",
+  "license": "本站自製",
+  "w": 1200,
+  "h": 750
+ },
+ "etf-lending": {
+  "file": "/pi-img/f-etf-lending.svg",
+  "subject": "ETF出借收入流程圖：出借 ETF→券商撮合借券→借券費",
+  "license": "本站自製",
+  "w": 1200,
+  "h": 750
+ },
+ "bond-lending": {
+  "file": "/pi-img/f-bond-lending.svg",
+  "subject": "債券出借收入流程圖：出借債券→借給金融機構→借券費",
+  "license": "本站自製",
+  "w": 1200,
+  "h": 750
+ },
+ "private-lending": {
+  "file": "/pi-img/f-private-lending.svg",
+  "subject": "合法民間借貸收入流程圖：出借資金→簽約並設擔保→利息（法定上限內）",
+  "license": "本站自製",
+  "w": 1200,
+  "h": 750
+ },
+ "private-credit": {
+  "file": "/pi-img/f-private-credit.svg",
+  "subject": "私募信貸收入流程圖：投資私募基金→放款給企業→利息",
+  "license": "本站自製",
+  "w": 1200,
+  "h": 750
+ },
+ "receivables-financing": {
+  "file": "/pi-img/f-receivables-financing.svg",
+  "subject": "應收帳款融資收入流程圖：買應收帳款→提前付款給企業→折價收益",
+  "license": "本站自製",
+  "w": 1200,
+  "h": 750
+ },
+ "mortgage-note": {
+  "file": "/pi-img/f-mortgage-note.svg",
+  "subject": "抵押債權（設定抵押放款）收入流程圖：放款→設定不動產抵押權→利息",
+  "license": "本站自製",
+  "w": 1200,
+  "h": 750
+ },
+ "crypto-staking": {
+  "file": "/pi-img/f-crypto-staking.svg",
+  "subject": "加密資產質押（Staking）收入流程圖：鎖定加密資產→參與網路驗證→質押獎勵",
+  "license": "本站自製",
+  "w": 1200,
+  "h": 750
+ },
+ "crypto-lending": {
+  "file": "/pi-img/f-crypto-lending.svg",
+  "subject": "加密資產借貸收入流程圖：借出加密資產→平台撮合借貸→利息",
+  "license": "本站自製",
+  "w": 1200,
+  "h": 750
+ },
+ "defi-yield": {
+  "file": "/pi-img/f-defi-yield.svg",
+  "subject": "DeFi 流動性挖礦收入流程圖：提供流動性→去中心化交易→手續費＋獎勵",
+  "license": "本站自製",
+  "w": 1200,
+  "h": 750
+ },
+ "validator-node": {
+  "file": "/pi-img/f-validator-node.svg",
+  "subject": "驗證節點收入流程圖：架設節點→驗證區塊→驗證獎勵",
+  "license": "本站自製",
+  "w": 1200,
+  "h": 750
+ },
+ "covered-call": {
+  "file": "/pi-img/f-covered-call.svg",
+  "subject": "備兌買權（Covered call）收入流程圖：持有股票→賣出買權→權利金",
+  "license": "本站自製",
+  "w": 1200,
+  "h": 750
+ },
+ "cash-secured-put": {
+  "file": "/pi-img/f-cash-secured-put.svg",
+  "subject": "現金擔保賣權收入流程圖：準備現金→賣出賣權→權利金",
+  "license": "本站自製",
+  "w": 1200,
+  "h": 750
+ },
+ "option-income-etf": {
+  "file": "/pi-img/f-option-income-etf.svg",
+  "subject": "選擇權收益型ETF收入流程圖：買 ETF→基金賣出選擇權→高配息",
+  "license": "本站自製",
+  "w": 1200,
+  "h": 750
+ },
+ "commercial-annuity": {
+  "file": "/pi-img/f-commercial-annuity.svg",
+  "subject": "商業年金保險收入流程圖：繳保費→保險公司累積→定期年金給付",
+  "license": "本站自製",
+  "w": 1200,
+  "h": 750
+ },
+ "labor-pension-monthly": {
+  "file": "/pi-img/f-labor-pension-monthly.svg",
+  "subject": "勞退月退休金收入流程圖：雇主提繳 6%→個人專戶累積→月退休金",
+  "license": "本站自製",
+  "w": 1200,
+  "h": 750
+ },
+ "labor-insurance-old-age-pension": {
+  "file": "/pi-img/f-labor-insurance-old-age-pension.svg",
+  "subject": "勞保老年年金收入流程圖：繳勞保費→社會保險→老年年金",
+  "license": "本站自製",
+  "w": 1200,
+  "h": 750
+ },
+ "national-pension": {
+  "file": "/pi-img/f-national-pension.svg",
+  "subject": "國民年金收入流程圖：繳國保費→社會保險→老年年金",
+  "license": "本站自製",
+  "w": 1200,
+  "h": 750
+ },
+ "notion-templates": {
+  "file": "/pi-img/f-notion-templates.svg",
+  "subject": "Notion 模板收入流程圖：設計模板→在平台上架販售→每次下載收入",
+  "license": "本站自製",
+  "w": 1200,
+  "h": 750
+ },
+ "slide-templates": {
+  "file": "/pi-img/f-slide-templates.svg",
+  "subject": "簡報模板收入流程圖：設計簡報模板→平台或自架網站販售→銷售收入",
+  "license": "本站自製",
+  "w": 1200,
+  "h": 750
+ },
+ "ai-prompt-packs": {
+  "file": "/pi-img/f-ai-prompt-packs.svg",
+  "subject": "AI 提示詞包收入流程圖：整理提示詞→包裝成數位商品→銷售收入",
+  "license": "本站自製",
+  "w": 1200,
+  "h": 750
+ },
+ "research-reports": {
+  "file": "/pi-img/f-research-reports.svg",
+  "subject": "研究報告收入流程圖：撰寫研究報告→付費下載或訂閱→報告收入",
+  "license": "本站自製",
+  "w": 1200,
+  "h": 750
+ },
+ "paid-newsletter": {
+  "file": "/pi-img/f-paid-newsletter.svg",
+  "subject": "付費電子報收入流程圖：定期撰寫電子報→讀者付費訂閱→月費收入",
+  "license": "本站自製",
+  "w": 1200,
+  "h": 750
+ },
+ "membership-knowledge-base": {
+  "file": "/pi-img/f-membership-knowledge-base.svg",
+  "subject": "會員知識庫收入流程圖：建置知識庫→會員制存取→會費收入",
+  "license": "本站自製",
+  "w": 1200,
+  "h": 750
+ },
+ "saas": {
+  "file": "/pi-img/f-saas.svg",
+  "subject": "SaaS 訂閱收入流程圖：開發軟體→雲端訂閱服務→月費／年費",
+  "license": "本站自製",
+  "w": 1200,
+  "h": 750
+ },
+ "ai-agent": {
+  "file": "/pi-img/f-ai-agent.svg",
+  "subject": "AI Agent 服務收入流程圖：建置 AI 代理→按次或訂閱收費→服務收入",
+  "license": "本站自製",
+  "w": 1200,
+  "h": 750
+ },
+ "paid-api": {
+  "file": "/pi-img/f-paid-api.svg",
+  "subject": "API 收費收入流程圖：開發 API→按呼叫量計費→用量收入",
+  "license": "本站自製",
+  "w": 1200,
+  "h": 750
+ },
+ "wordpress-plugin": {
+  "file": "/pi-img/f-wordpress-plugin.svg",
+  "subject": "WordPress 外掛收入流程圖：開發外掛→免費版＋付費版→授權收入",
+  "license": "本站自製",
+  "w": 1200,
+  "h": 750
+ },
+ "mobile-app": {
+  "file": "/pi-img/f-mobile-app.svg",
+  "subject": "APP收入流程圖：開發 App→上架商店→訂閱或內購收入",
+  "license": "本站自製",
+  "w": 1200,
+  "h": 750
+ },
+ "browser-extension": {
+  "file": "/pi-img/f-browser-extension.svg",
+  "subject": "瀏覽器擴充功能收入流程圖：開發擴充功能→上架瀏覽器商店→訂閱收入",
+  "license": "本站自製",
+  "w": 1200,
+  "h": 750
+ },
+ "website-templates": {
+  "file": "/pi-img/f-website-templates.svg",
+  "subject": "網站模板收入流程圖：設計網站模板→市集上架販售→授權收入",
+  "license": "本站自製",
+  "w": 1200,
+  "h": 750
+ },
+ "data-licensing": {
+  "file": "/pi-img/f-data-licensing.svg",
+  "subject": "資料庫授權收入流程圖：整理資料集→授權他人使用→授權費",
+  "license": "本站自製",
+  "w": 1200,
+  "h": 750
+ },
+ "white-label-software": {
+  "file": "/pi-img/f-white-label-software.svg",
+  "subject": "白牌軟體收入流程圖：開發軟體→讓他人掛自己品牌→授權費",
+  "license": "本站自製",
+  "w": 1200,
+  "h": 750
+ },
+ "workflow-licensing": {
+  "file": "/pi-img/f-workflow-licensing.svg",
+  "subject": "工作流程授權收入流程圖：設計自動化流程→授權企業使用→授權費",
+  "license": "本站自製",
+  "w": 1200,
+  "h": 750
+ },
+ "patent-licensing": {
+  "file": "/pi-img/f-patent-licensing.svg",
+  "subject": "專利授權收入流程圖：取得專利→授權廠商實施→權利金",
+  "license": "本站自製",
+  "w": 1200,
+  "h": 750
+ },
+ "trademark-licensing": {
+  "file": "/pi-img/f-trademark-licensing.svg",
+  "subject": "商標授權收入流程圖：註冊商標→授權他人使用→權利金",
+  "license": "本站自製",
+  "w": 1200,
+  "h": 750
+ },
+ "font-licensing": {
+  "file": "/pi-img/f-font-licensing.svg",
+  "subject": "字型授權收入流程圖：設計字型→依用途授權→授權費",
+  "license": "本站自製",
+  "w": 1200,
+  "h": 750
+ },
+ "character-ip-licensing": {
+  "file": "/pi-img/f-character-ip-licensing.svg",
+  "subject": "角色 IP 授權收入流程圖：創作角色→授權周邊商品→權利金",
+  "license": "本站自製",
+  "w": 1200,
+  "h": 750
+ },
+ "industrial-design-licensing": {
+  "file": "/pi-img/f-industrial-design-licensing.svg",
+  "subject": "工業設計授權收入流程圖：取得設計專利→授權製造→權利金",
+  "license": "本站自製",
+  "w": 1200,
+  "h": 750
+ },
+ "technology-transfer": {
+  "file": "/pi-img/f-technology-transfer.svg",
+  "subject": "技術移轉收入流程圖：研發技術→移轉給企業→技術授權金",
+  "license": "本站自製",
+  "w": 1200,
+  "h": 750
+ },
+ "website-ads": {
+  "file": "/pi-img/f-website-ads.svg",
+  "subject": "網站廣告收入流程圖：經營網站→流量帶來廣告→廣告分潤",
+  "license": "本站自製",
+  "w": 1200,
+  "h": 750
+ },
+ "domain-leasing": {
+  "file": "/pi-img/f-domain-leasing.svg",
+  "subject": "網域出租收入流程圖：持有網域→出租或分期出售→租金",
+  "license": "本站自製",
+  "w": 1200,
+  "h": 750
+ },
+ "e-commerce-revenue-share": {
+  "file": "/pi-img/f-e-commerce-revenue-share.svg",
+  "subject": "電商分潤收入流程圖：提供商品或流量→電商平台銷售→營收分潤",
+  "license": "本站自製",
+  "w": 1200,
+  "h": 750
+ },
+ "private-company-equity": {
+  "file": "/pi-img/f-private-company-equity.svg",
+  "subject": "企業股權（被動持股）收入流程圖：投資未上市公司→持有股權→分紅",
+  "license": "本站自製",
+  "w": 1200,
+  "h": 750
+ },
+ "private-equity": {
+  "file": "/pi-img/f-private-equity.svg",
+  "subject": "私募股權收入流程圖：投資私募基金→收購並改善企業→分配收益",
+  "license": "本站自製",
+  "w": 1200,
+  "h": 750
+ },
+ "franchise-royalties": {
+  "file": "/pi-img/f-franchise-royalties.svg",
+  "subject": "加盟權利金收入流程圖：建立品牌與制度→授權加盟店→加盟金與權利金",
+  "license": "本站自製",
+  "w": 1200,
+  "h": 750
+ },
+ "operating-rights-licensing": {
+  "file": "/pi-img/f-operating-rights-licensing.svg",
+  "subject": "經營權授權收入流程圖：取得經營權→授權他人營運→權利金",
+  "license": "本站自製",
+  "w": 1200,
+  "h": 750
+ },
+ "renewable-energy-certificates": {
+  "file": "/pi-img/f-renewable-energy-certificates.svg",
+  "subject": "再生能源憑證收入流程圖：自發綠電→申請再生能源憑證→出售憑證收入",
+  "license": "本站自製",
+  "w": 1200,
+  "h": 750
+ },
+ "energy-performance-contract": {
+  "file": "/pi-img/f-energy-performance-contract.svg",
+  "subject": "節能績效合約（ESCO）收入流程圖：投資節能設備→與用戶分享節省電費→節能分潤",
+  "license": "本站自製",
+  "w": 1200,
+  "h": 750
+ },
+ "surface-rights": {
+  "file": "/pi-img/f-surface-rights.svg",
+  "subject": "地上權設定收入流程圖：取得地上權→開發或轉租→租金",
+  "license": "本站自製",
+  "w": 1200,
+  "h": 750
+ },
+ "agribusiness-equity": {
+  "file": "/pi-img/f-agribusiness-equity.svg",
+  "subject": "農業企業股權收入流程圖：投資農企業→持有股權→分紅",
+  "license": "本站自製",
+  "w": 1200,
+  "h": 750
+ },
+ "overseas-reits": {
+  "file": "/pi-img/f-overseas-reits.svg",
+  "subject": "海外REITs收入流程圖：複委託買 REITs→持有商業不動產→租金轉配息",
+  "license": "本站自製",
+  "w": 1200,
+  "h": 750
+ },
+ "real-estate-fund": {
+  "file": "/pi-img/f-real-estate-fund.svg",
+  "subject": "不動產基金收入流程圖：申購基金→投資不動產與相關證券→配息",
+  "license": "本站自製",
+  "w": 1200,
+  "h": 750
+ },
+ "solar-site-lease": {
+  "file": "/pi-img/f-solar-site-lease.svg",
+  "subject": "光電場地出租（屋頂/土地租給業者）收入流程圖：出租土地或屋頂→業者建置光電並售電→固定租金",
+  "license": "本站自製",
+  "w": 1200,
+  "h": 750
+ },
+ "consignment-gear-rental": {
+  "file": "/pi-img/f-consignment-gear-rental.svg",
+  "subject": "器材託租（交給租賃店代租）收入流程圖：寄放閒置器材→租借平台代為出租→出租分潤",
+  "license": "本站自製",
+  "w": 1200,
+  "h": 750
+ },
+ "baby-gear-rental": {
+  "file": "/pi-img/f-baby-gear-rental.svg",
+  "subject": "嬰兒用品出租收入流程圖：購置嬰兒用品→短期出租給家長→租金",
+  "license": "本站自製",
+  "w": 1200,
+  "h": 750
+ },
+ "furniture-rental": {
+  "file": "/pi-img/f-furniture-rental.svg",
+  "subject": "家具出租收入流程圖：購置家具→出租給租屋族或企業→月租金",
+  "license": "本站自製",
+  "w": 1200,
+  "h": 750
+ },
+ "unmanned-store": {
+  "file": "/pi-img/f-unmanned-store.svg",
+  "subject": "無人商店收入流程圖：承租店面→無人收銀與監控系統→商品銷售毛利",
+  "license": "本站自製",
+  "w": 1200,
+  "h": 750
+ },
+ "energy-storage": {
+  "file": "/pi-img/f-energy-storage.svg",
+  "subject": "儲能收入流程圖：投資電池系統→參與電力輔助服務→容量費與電價差",
+  "license": "本站自製",
+  "w": 1200,
+  "h": 750
+ },
+ "cold-storage-rental": {
+  "file": "/pi-img/f-cold-storage-rental.svg",
+  "subject": "冷藏設備出租收入流程圖：出租冷藏空間→農產與食品業者寄存→月租金",
+  "license": "本站自製",
+  "w": 1200,
+  "h": 750
+ },
+ "rental-management-service": {
+  "file": "/pi-img/f-rental-management-service.svg",
+  "subject": "代管服務收入流程圖：取得代管物件→代收租與修繕→管理費",
+  "license": "本站自製",
+  "w": 1200,
+  "h": 750
+ },
+ "orchard-rights": {
+  "file": "/pi-img/f-orchard-rights.svg",
+  "subject": "果園經營權收入流程圖：承租果園→由農民管理收成→收成分配",
+  "license": "本站自製",
+  "w": 1200,
+  "h": 750
+ }
+}

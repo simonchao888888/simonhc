@@ -425,6 +425,466 @@
    "house keys handover",
    "landlord handing keys tenant",
    "apartment keys"
+  ],
+  "p8:room-rental": [
+   "rented bedroom interior",
+   "small bedroom apartment",
+   "student room interior"
+  ],
+  "p8:student-housing": [
+   "student dormitory building",
+   "university dormitory room",
+   "student residence hall"
+  ],
+  "p8:corporate-dormitory": [
+   "worker dormitory building",
+   "factory dormitory",
+   "staff dormitory room"
+  ],
+  "p8:co-living": [
+   "co-living space shared kitchen",
+   "coliving common area",
+   "shared apartment kitchen"
+  ],
+  "p8:townhouse-split-rental": [
+   "Taiwanese townhouse street",
+   "row houses Taiwan",
+   "townhouse facade Taipei"
+  ],
+  "p8:office-rental": [
+   "office building lobby",
+   "empty office space for lease",
+   "modern office interior"
+  ],
+  "p8:factory-rental": [
+   "factory building exterior",
+   "industrial factory building Taiwan",
+   "empty factory floor"
+  ],
+  "p8:logistics-warehouse": [
+   "logistics warehouse loading dock",
+   "distribution center warehouse",
+   "warehouse racks pallets"
+  ],
+  "p8:cold-chain-storage": [
+   "cold storage warehouse interior",
+   "refrigerated warehouse",
+   "cold room storage"
+  ],
+  "p8:coworking-space": [
+   "coworking space",
+   "shared office desks",
+   "coworking interior"
+  ],
+  "p8:business-center": [
+   "business center reception",
+   "serviced office",
+   "executive suite office"
+  ],
+  "p8:photo-studio-rental": [
+   "photo studio lighting",
+   "photography studio backdrop",
+   "studio softbox"
+  ],
+  "p8:meeting-room-by-the-hour": [
+   "meeting room table",
+   "conference room",
+   "small meeting room"
+  ],
+  "p8:classroom-rental": [
+   "empty classroom",
+   "training room chairs",
+   "seminar room"
+  ],
+  "p8:cloud-kitchen": [
+   "commercial kitchen",
+   "restaurant kitchen stainless",
+   "ghost kitchen"
+  ],
+  "p8:office-factory-rental": [
+   "industrial office building",
+   "light industrial building",
+   "business park building"
+  ],
+  "p8:farmland-lease": [
+   "farmland Taiwan",
+   "vegetable farm field",
+   "agricultural field rows"
+  ],
+  "p8:building-land-lease": [
+   "vacant lot city",
+   "empty land plot",
+   "construction site vacant lot"
+  ],
+  "p8:industrial-land-lease": [
+   "industrial park land",
+   "industrial estate",
+   "industrial zone aerial"
+  ],
+  "p8:billboard-wall": [
+   "billboard on building",
+   "advertising billboard",
+   "building wall advertisement"
+  ],
+  "p8:solar-site-lease": [
+   "solar farm field",
+   "ground solar array",
+   "solar panels land"
+  ],
+  "p8:self-service-lockers": [
+   "parcel lockers",
+   "self service lockers",
+   "smart lockers"
+  ],
+  "p8:shared-studio": [
+   "music rehearsal studio",
+   "dance studio mirror",
+   "recording studio room"
+  ],
+  "p8:car-rental": [
+   "rental car fleet",
+   "car rental lot",
+   "rental cars parked"
+  ],
+  "p8:luxury-car-rental": [
+   "luxury sports car",
+   "Porsche parked",
+   "luxury car showroom"
+  ],
+  "p8:scooter-rental": [
+   "scooter rental Taiwan",
+   "rental scooters parked",
+   "motor scooters parked Taipei"
+  ],
+  "p8:campervan-rental": [
+   "campervan",
+   "motorhome RV",
+   "camper van road"
+  ],
+  "p8:e-bike-rental": [
+   "electric bicycle rental",
+   "e-bike",
+   "bike sharing station"
+  ],
+  "p8:truck-rental": [
+   "box truck",
+   "moving truck rental",
+   "delivery truck"
+  ],
+  "p8:vessel-leasing": [
+   "cargo ship",
+   "bulk carrier ship",
+   "container ship at sea"
+  ],
+  "p8:container-leasing": [
+   "shipping containers stacked",
+   "container yard",
+   "intermodal containers"
+  ],
+  "p8:aircraft-leasing": [
+   "commercial airplane parked",
+   "airliner on tarmac",
+   "aircraft apron"
+  ],
+  "p8:forklift-rental": [
+   "forklift warehouse",
+   "forklift truck",
+   "forklift pallet"
+  ],
+  "p8:crane-rental": [
+   "mobile crane",
+   "truck crane lifting",
+   "construction crane"
+  ],
+  "p8:aerial-work-platform": [
+   "scissor lift",
+   "boom lift",
+   "aerial work platform"
+  ],
+  "p8:generator-rental": [
+   "diesel generator",
+   "portable generator set",
+   "mobile generator trailer"
+  ],
+  "p8:air-compressor-rental": [
+   "portable air compressor",
+   "air compressor",
+   "towable compressor"
+  ],
+  "p8:cnc-machine-leasing": [
+   "CNC machine",
+   "CNC milling machine",
+   "machining center"
+  ],
+  "p8:semiconductor-tool-leasing": [
+   "semiconductor cleanroom",
+   "wafer fab equipment",
+   "cleanroom semiconductor tool"
+  ],
+  "p8:survey-instrument-rental": [
+   "total station surveying",
+   "surveying instrument tripod",
+   "land surveyor theodolite"
+  ],
+  "p8:scaffolding-rental": [
+   "scaffolding building",
+   "construction scaffolding",
+   "scaffold facade"
+  ],
+  "p8:lens-rental": [
+   "camera lenses",
+   "telephoto lens",
+   "lens collection"
+  ],
+  "p8:drone-rental": [
+   "drone quadcopter",
+   "DJI drone flying",
+   "camera drone"
+  ],
+  "p8:pa-system-rental": [
+   "PA speakers stage",
+   "sound system concert",
+   "loudspeaker stack"
+  ],
+  "p8:lighting-rental": [
+   "stage lighting",
+   "concert lights rig",
+   "event lighting"
+  ],
+  "p8:computer-rental": [
+   "laptops on desk",
+   "computer lab",
+   "rows of laptops"
+  ],
+  "p8:gpu-compute-rental": [
+   "GPU server",
+   "data center server rack",
+   "graphics cards server"
+  ],
+  "p8:server-rental": [
+   "server room racks",
+   "data center corridor",
+   "rack servers"
+  ],
+  "p8:medical-equipment-leasing": [
+   "hospital medical equipment",
+   "MRI scanner",
+   "ultrasound machine"
+  ],
+  "p8:rehab-aid-rental": [
+   "wheelchair",
+   "hospital bed home care",
+   "mobility aids"
+  ],
+  "p8:consignment-gear-rental": [
+   "equipment rental shop",
+   "tool rental store",
+   "rental shop shelves"
+  ],
+  "p8:camping-gear-rental": [
+   "camping tent gear",
+   "camping equipment",
+   "tent campsite"
+  ],
+  "p8:sports-gear-rental": [
+   "ski rental shop",
+   "surfboard rental",
+   "bike rental shop"
+  ],
+  "p8:golf-club-rental": [
+   "golf clubs bag",
+   "golf club set",
+   "golf bag course"
+  ],
+  "p8:baby-gear-rental": [
+   "baby stroller",
+   "baby car seat",
+   "pram stroller"
+  ],
+  "p8:appliance-rental": [
+   "washing machine refrigerator appliances",
+   "home appliances",
+   "refrigerator kitchen"
+  ],
+  "p8:furniture-rental": [
+   "furnished apartment living room",
+   "sofa furniture",
+   "furniture showroom"
+  ],
+  "p8:instrument-rental": [
+   "musical instruments shop",
+   "violin",
+   "guitar rental"
+  ],
+  "p8:game-console-rental": [
+   "video game console",
+   "game controller",
+   "PlayStation console"
+  ],
+  "p8:luxury-bag-rental": [
+   "luxury handbag",
+   "designer handbag",
+   "handbags display"
+  ],
+  "p8:wedding-dress-rental": [
+   "wedding dress shop",
+   "bridal gowns",
+   "wedding dresses display"
+  ],
+  "p8:event-equipment-rental": [
+   "event tent chairs",
+   "banquet tables chairs",
+   "event setup marquee"
+  ],
+  "p8:diy-tool-rental": [
+   "power tools",
+   "drill tools workshop",
+   "tool library"
+  ],
+  "p8:self-service-car-wash": [
+   "self service car wash bay",
+   "coin car wash",
+   "car wash wand"
+  ],
+  "p8:automated-coffee-kiosk": [
+   "coffee vending kiosk",
+   "robot coffee kiosk",
+   "self service coffee machine"
+  ],
+  "p8:water-refill-station": [
+   "water vending machine",
+   "water refill station",
+   "drinking water dispenser kiosk"
+  ],
+  "p8:ice-vending": [
+   "ice vending machine",
+   "bagged ice machine",
+   "ice house kiosk"
+  ],
+  "p8:unmanned-store": [
+   "unmanned convenience store",
+   "self checkout store",
+   "cashierless store"
+  ],
+  "p8:self-service-pet-wash": [
+   "dog wash station",
+   "pet grooming self service",
+   "dog bath tub"
+  ],
+  "p8:self-service-parking-lot": [
+   "parking lot payment machine",
+   "surface parking lot",
+   "parking meter lot"
+  ],
+  "p8:power-bank-kiosk-host": [
+   "power bank rental station",
+   "phone charging station kiosk",
+   "shared power bank"
+  ],
+  "p8:ground-mounted-solar": [
+   "ground mounted solar farm",
+   "solar power station",
+   "photovoltaic field"
+  ],
+  "p8:aquavoltaics": [
+   "floating solar",
+   "solar panels over fish pond",
+   "fishery solar"
+  ],
+  "p8:energy-storage": [
+   "battery energy storage system",
+   "grid battery containers",
+   "lithium battery storage"
+  ],
+  "p8:battery-swap-site-lease": [
+   "Gogoro battery swap station",
+   "battery swapping station",
+   "scooter battery station"
+  ],
+  "p8:small-hydro": [
+   "small hydropower plant",
+   "mini hydro",
+   "hydroelectric weir"
+  ],
+  "p8:wind-project": [
+   "wind turbines",
+   "wind farm",
+   "offshore wind turbines"
+  ],
+  "p8:farm-machinery-rental": [
+   "tractor field",
+   "combine harvester",
+   "rice transplanter"
+  ],
+  "p8:greenhouse-lease": [
+   "greenhouse interior",
+   "plastic greenhouse",
+   "glasshouse plants"
+  ],
+  "p8:smart-farm-equipment": [
+   "agricultural drone spraying",
+   "smart farm sensors",
+   "vertical farm LED"
+  ],
+  "p8:cold-storage-rental": [
+   "cold storage room",
+   "walk-in freezer",
+   "refrigerated storage boxes"
+  ],
+  "p8:aquaculture-facility": [
+   "fish farm ponds",
+   "aquaculture tanks",
+   "fish pond aerators"
+  ],
+  "p8:agri-processing-equipment": [
+   "food processing machine",
+   "rice mill machine",
+   "agricultural processing plant"
+  ],
+  "p8:irrigation-equipment": [
+   "irrigation sprinkler field",
+   "drip irrigation",
+   "center pivot irrigation"
+  ],
+  "p8:drying-equipment": [
+   "grain dryer",
+   "rice drying machine",
+   "grain drying silo"
+  ],
+  "p8:e-book": [
+   "ebook reader reading",
+   "kindle ebook",
+   "reading tablet"
+  ],
+  "p8:design-assets": [
+   "graphic designer working",
+   "design tablet",
+   "designer illustration"
+  ],
+  "p8:music-royalties": [
+   "recording studio mixing",
+   "vinyl records",
+   "music production"
+  ],
+  "p8:book-royalties": [
+   "books on shelf",
+   "bookstore",
+   "printed books"
+  ],
+  "p8:stock-footage": [
+   "video camera filming",
+   "cinema camera",
+   "filming videographer"
+  ],
+  "p8:line-stickers": [
+   "smartphone messaging app",
+   "phone chat",
+   "mobile phone hand"
+  ],
+  "p8:podcast": [
+   "podcast microphone",
+   "podcast recording",
+   "studio microphone"
   ]
  }
 }

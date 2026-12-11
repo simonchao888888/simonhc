@@ -1,7 +1,7 @@
 ---
 import PiLayout from '../../../layouts/PiLayout.astro';
 import PiImg from '../../../components/PiImg.astro';
-import { entries, metricsById, candidates, catById, BASE, domains, specialEntry, natureLabel, entryImg, catImg, domainImg, activation, levels, candsOfDomain , srcById } from '../../../lib/pi';
+import { entries, metricsById, candidates, catById, BASE, domains, specialEntry, natureLabel, entryImg, catImg, domainImg, activation, levels, candsOfDomain , srcById, candImg } from '../../../lib/pi';
 import { fmtPct, fmtMoney } from '../../../lib/pi-calc.mjs';
 import { hbars, NATURE_COLOR } from '../../../lib/pi-charts.mjs';
 export function getStaticPaths() { return domains.map((d) => ({ params: { id: d.id } })); }
@@ -60,7 +60,7 @@ const jsonld = { '@context': 'https://schema.org', '@type': 'CollectionPage', na
     <h2>候選模式（L1 基礎百科）</h2>
     <p class="lead">尚未深度研究的模式先提供收入原理、成本與風險；「待查證」代表還沒找到可信來源，不代表不可行。</p>
     <div class="pi-tw"><table class="t"><thead><tr><th>模式</th><th>收入原理</th><th>本質</th><th>研究</th></tr></thead><tbody>
-      {cands.map((c) => <tr><td style="min-width:150px">{c.entry ? <a href={`${BASE}${c.entry}/`}><b>{c.name}</b></a> : <a href={`${BASE}category/${c.cat20}/#${c.id}`}><b>{c.name}</b></a>}</td><td>{c.how}{c.coupon && <p class="coupon"><b>宣示利率（票面）：</b>{c.coupon.text}<span class="caption">　來源：{c.coupon.src.map((k: string, i: number) => <>{i ? "、" : ""}<a href={srcById[k].url} target="_blank" rel="noopener">{srcById[k].title.split("：")[0]}</a></>)}（{c.coupon.date} 查證；票面利率不等於實際報酬）</span></p>}</td><td><span class={`pill ${['inv', 'rent', 'op'].includes(c.nature) ? 'gold' : 'fin'}`}>{natureLabel[c.nature]}</span></td><td><span class={`st st-${c.status}`}>{c.level}・{c.status}</span></td></tr>)}
+      {cands.map((c) => <tr><td style="min-width:150px">{(() => { const ci = candImg(c); return <img class="cthumb" src={ci.small} alt={ci.alt} width="240" height="150" loading="lazy" decoding="async" />; })()}{c.entry ? <a href={`${BASE}${c.entry}/`}><b>{c.name}</b></a> : <a href={`${BASE}category/${c.cat20}/#${c.id}`}><b>{c.name}</b></a>}</td><td>{c.how}{c.coupon && <p class="coupon"><b>宣示利率（票面）：</b>{c.coupon.text}<span class="caption">　來源：{c.coupon.src.map((k: string, i: number) => <>{i ? "、" : ""}<a href={srcById[k].url} target="_blank" rel="noopener">{srcById[k].title.split("：")[0]}</a></>)}（{c.coupon.date} 查證；票面利率不等於實際報酬）</span></p>}</td><td><span class={`pill ${['inv', 'rent', 'op'].includes(c.nature) ? 'gold' : 'fin'}`}>{natureLabel[c.nature]}</span></td><td><span class={`st st-${c.status}`}>{c.level}・{c.status}</span></td></tr>)}
     </tbody></table></div>
   </div>
   <script>addEventListener('load', () => (window as any).piTrack?.('pi_cat_view'));</script>
