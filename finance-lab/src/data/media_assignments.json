@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-10T16:37:01+08:00",
+ "updated_at": "2026-12-11T17:53:33+08:00",
  "events": {
   "2b86f50090df": {
    "theme": "policy",
@@ -74,6 +74,36 @@
     "bk-bronze-clock",
     "bk-hall-sf-bw",
     "bk-vault-door"
+   ]
+  },
+  "94b2dad1b023": {
+   "theme": "policy",
+   "institution": "cbc",
+   "country": "TW",
+   "confidence": 1.0,
+   "method": "rules",
+   "candidates": [
+    "po-cbc-front",
+    "po-cbc-tower",
+    "po-cbc-trees",
+    "po-cbc-pair",
+    "po-cbc-buildings",
+    "po-frankfurt"
+   ]
+  },
+  "dc1c965fdf38": {
+   "theme": "insurance",
+   "institution": "fsc",
+   "country": "TW",
+   "confidence": 0.57,
+   "method": "rules",
+   "candidates": [
+    "in-berkshire-life",
+    "in-umbrella-above",
+    "in-clear-umbrella",
+    "in-lifebuoy-frost",
+    "in-blue-umbrella",
+    "in-firemark-ina"
    ]
   },
   "e9e0ceba2687": {

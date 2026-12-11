@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-11T11:03:32+08:00",
+ "updated_at": "2026-12-11T17:53:27+08:00",
  "items": [
   {
    "id": "fed_target",
@@ -124,7 +124,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-11T11:03:06+08:00",
+   "fetched_at": "2026-12-11T17:53:04+08:00",
    "revisions": [],
    "stale": false
   },
@@ -211,7 +211,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-11T11:03:08+08:00",
+   "fetched_at": "2026-12-11T17:53:07+08:00",
    "revisions": [],
    "stale": false
   },
@@ -374,7 +374,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-11T11:03:08+08:00",
+   "fetched_at": "2026-12-11T17:53:07+08:00",
    "revisions": [],
    "stale": false
   },
@@ -537,7 +537,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-11T11:03:09+08:00",
+   "fetched_at": "2026-12-11T17:53:07+08:00",
    "revisions": [],
    "stale": false
   },
@@ -700,7 +700,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-11T11:03:09+08:00",
+   "fetched_at": "2026-12-11T17:53:07+08:00",
    "revisions": [],
    "stale": false
   },
@@ -863,7 +863,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-11T11:03:09+08:00",
+   "fetched_at": "2026-12-11T17:53:07+08:00",
    "revisions": [],
    "stale": false
   },
@@ -1026,7 +1026,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-11T11:03:09+08:00",
+   "fetched_at": "2026-12-11T17:53:07+08:00",
    "revisions": [],
    "stale": false
   },
@@ -1189,7 +1189,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-11T11:03:16+08:00",
+   "fetched_at": "2026-12-11T17:53:14+08:00",
    "revisions": [],
    "stale": false
   },
@@ -1366,7 +1366,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-11T11:03:20+08:00",
+   "fetched_at": "2026-12-11T17:53:18+08:00",
    "revisions": [],
    "stale": false
   },
@@ -1529,7 +1529,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-11T11:03:23+08:00",
+   "fetched_at": "2026-12-11T17:53:19+08:00",
    "revisions": [],
    "stale": false
   },
@@ -1544,8 +1544,8 @@
    "explain": "1 美元在台北外匯市場銀行間交易的收盤價（新台幣）。數字變大代表新台幣貶值。若央行資料暫時取不到，改用 Fed H.10 紐約中午匯率並在頁面註明。",
    "release": "每個台北外匯市場營業日收盤後更新",
    "source_url": "https://data.gov.tw/dataset/7232",
-   "value": 33.008,
-   "period": "2026-12-10",
+   "value": 33.096,
+   "period": "2026-12-11",
    "history": [
     {
      "date": "2024-01-31",
@@ -1688,12 +1688,12 @@
      "v": 32.946
     },
     {
-     "date": "2026-12-10",
-     "v": 33.008
+     "date": "2026-12-11",
+     "v": 33.096
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-11T11:03:25+08:00",
+   "fetched_at": "2026-12-11T17:53:21+08:00",
    "revisions": [],
    "stale": false
   },
@@ -1857,7 +1857,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-11T11:03:26+08:00",
+   "fetched_at": "2026-12-11T17:53:22+08:00",
    "revisions": [],
    "stale": false
   },
@@ -2021,7 +2021,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-11T11:03:26+08:00",
+   "fetched_at": "2026-12-11T17:53:22+08:00",
    "revisions": [],
    "stale": false
   },
@@ -2185,7 +2185,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-11T11:03:26+08:00",
+   "fetched_at": "2026-12-11T17:53:22+08:00",
    "revisions": [],
    "stale": false
   },
@@ -2349,7 +2349,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-11T11:03:27+08:00",
+   "fetched_at": "2026-12-11T17:53:22+08:00",
    "revisions": [],
    "stale": false
   },
@@ -2514,7 +2514,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-11T11:03:28+08:00",
+   "fetched_at": "2026-12-11T17:53:23+08:00",
    "revisions": [],
    "stale": false
   },
@@ -2679,7 +2679,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-11T11:03:30+08:00",
+   "fetched_at": "2026-12-11T17:53:25+08:00",
    "revisions": [],
    "stale": false
   },
@@ -2844,7 +2844,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-11T11:03:31+08:00",
+   "fetched_at": "2026-12-11T17:53:26+08:00",
    "revisions": [],
    "stale": true
   },
@@ -3009,7 +3009,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-11T11:03:32+08:00",
+   "fetched_at": "2026-12-11T17:53:27+08:00",
    "revisions": [],
    "stale": false
   }

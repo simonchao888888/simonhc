@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-11T11:03:36+08:00",
+ "updated_at": "2026-12-11T17:53:33+08:00",
  "items": [
   {
    "id": "2b86f50090df",
@@ -145,6 +145,64 @@
     "✓ 發布日期 2026-12-10"
    ],
    "newsletter_candidate": true
+  },
+  {
+   "id": "94b2dad1b023",
+   "url": "https://www.cbc.gov.tw/tw/cp-302-197316-64749-1.html",
+   "url_key": "https://www.cbc.gov.tw/tw/cp-302-197316-64749-1.html",
+   "title": "115年11月準備貨幣",
+   "institution": "中央銀行",
+   "country": "TW",
+   "topic": "cbc",
+   "source_id": "cbc_press",
+   "published": "2026-12-10T00:00:00+08:00",
+   "collected_at": "2026-12-11T17:53:32+08:00",
+   "extract": null,
+   "scores": {
+    "financing": 30,
+    "taiwan": 95,
+    "credibility": 100,
+    "education": 40,
+    "timeliness": 70
+   },
+   "score": 63.8,
+   "method": "rule",
+   "content_hash": "bfb631a2886f277b",
+   "tier": "green",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-12-10"
+   ],
+   "newsletter_candidate": false
+  },
+  {
+   "id": "dc1c965fdf38",
+   "url": "https://www.fsc.gov.tw/ch/home.jsp?id=96&parentpath=0,2&mcustomize=news_view.jsp&dataserno=202612110001&dtable=News",
+   "url_key": "https://www.fsc.gov.tw/ch/home.jsp?dataserno=202612110001&dtable=News&id=96&mcustomize=news_view.jsp&parentpath=0%2C2",
+   "title": "金管會召開115年壽險業負責人業務聯繫會議暨表揚典禮",
+   "institution": "金融監督管理委員會",
+   "country": "TW",
+   "topic": "fsc",
+   "source_id": "fsc_news",
+   "published": "2026-12-10T00:00:00+08:00",
+   "collected_at": "2026-12-11T17:53:33+08:00",
+   "extract": null,
+   "scores": {
+    "financing": 30,
+    "taiwan": 95,
+    "credibility": 100,
+    "education": 40,
+    "timeliness": 70
+   },
+   "score": 63.8,
+   "method": "rule",
+   "content_hash": "15c169d95ec3d03f",
+   "tier": "green",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-12-10"
+   ],
+   "newsletter_candidate": false
   },
   {
    "id": "e9e0ceba2687",
