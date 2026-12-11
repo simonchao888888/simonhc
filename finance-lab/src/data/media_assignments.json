@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-11T22:56:36+08:00",
+ "updated_at": "2026-12-11T22:58:20+08:00",
  "events": {
   "2b86f50090df": {
    "theme": "policy",
@@ -15,6 +15,22 @@
     "po-frankfurt-panorama"
    ],
    "top_score": 88.0,
+   "fallback": null
+  },
+  "8855bc9babf2": {
+   "theme": "policy",
+   "institution": "fed",
+   "country": "US",
+   "confidence": 1.0,
+   "method": "rules",
+   "candidates": [
+    "po-fed-front",
+    "po-fed-boardroom",
+    "po-fed-atrium",
+    "po-fed-autumn",
+    "po-fed-1937"
+   ],
+   "top_score": 98.5,
    "fallback": null
   },
   "94000af7f011": {
@@ -94,6 +110,19 @@
    ],
    "top_score": null,
    "fallback": "brand"
+  },
+  "63987279d851": {
+   "theme": "stocks",
+   "institution": "fsc",
+   "country": "TW",
+   "confidence": 0.8,
+   "method": "rules",
+   "candidates": [
+    "st-twse-display",
+    "st-laptop-trading"
+   ],
+   "top_score": 87.2,
+   "fallback": null
   },
   "e9e0ceba2687": {
    "theme": "banking",
@@ -940,6 +969,22 @@
    "top_score": 93.2,
    "fallback": null
   },
+  "a0c3e1be77e8": {
+   "theme": "policy",
+   "institution": "fed",
+   "country": "US",
+   "confidence": 1.0,
+   "method": "rules",
+   "candidates": [
+    "po-fed-boardroom",
+    "po-fed-front",
+    "po-fed-autumn",
+    "po-fed-atrium",
+    "po-fed-1937"
+   ],
+   "top_score": 98.5,
+   "fallback": null
+  },
   "e2834c74f406": {
    "theme": "policy",
    "institution": "fed",
@@ -1003,6 +1048,22 @@
    "top_score": 93.2,
    "fallback": null
   },
+  "da3bcbb85f45": {
+   "theme": "policy",
+   "institution": "fed",
+   "country": "US",
+   "confidence": 1.0,
+   "method": "rules",
+   "candidates": [
+    "po-fed-boardroom",
+    "po-fed-front",
+    "po-fed-atrium",
+    "po-fed-autumn",
+    "po-fed-1937"
+   ],
+   "top_score": 98.5,
+   "fallback": null
+  },
   "f48681be97f2": {
    "theme": "policy",
    "institution": "fed",
@@ -1032,6 +1093,22 @@
     "po-fed-1937"
    ],
    "top_score": 93.2,
+   "fallback": null
+  },
+  "e290aabba3ca": {
+   "theme": "policy",
+   "institution": "fed",
+   "country": "US",
+   "confidence": 1.0,
+   "method": "rules",
+   "candidates": [
+    "po-fed-front",
+    "po-fed-boardroom",
+    "po-fed-atrium",
+    "po-fed-autumn",
+    "po-fed-1937"
+   ],
+   "top_score": 98.5,
    "fallback": null
   },
   "5a26ae43a3fa": {
