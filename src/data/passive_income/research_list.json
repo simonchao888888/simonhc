@@ -198,6 +198,90 @@
   "id": "yacht-charter"
  },
  {
+  "name": "郵局定期儲金",
+  "cat": "finance",
+  "status": "draft",
+  "id": "post-office-time-savings"
+ },
+ {
+  "name": "貨幣市場基金",
+  "cat": "finance",
+  "status": "draft",
+  "id": "money-market-fund"
+ },
+ {
+  "name": "短期票券（商業本票）",
+  "cat": "finance",
+  "status": "draft",
+  "id": "commercial-paper"
+ },
+ {
+  "name": "可轉讓定存單（NCD）",
+  "cat": "finance",
+  "status": "draft",
+  "id": "negotiable-cd"
+ },
+ {
+  "name": "附買回交易（RP）",
+  "cat": "finance",
+  "status": "draft",
+  "id": "repurchase-agreement"
+ },
+ {
+  "name": "台股個股配息（存股）",
+  "cat": "finance",
+  "status": "draft",
+  "id": "taiwan-stock-dividends"
+ },
+ {
+  "name": "市值型 ETF（如 0050）",
+  "cat": "finance",
+  "status": "draft",
+  "id": "market-cap-etf"
+ },
+ {
+  "name": "美股個股配息",
+  "cat": "finance",
+  "status": "draft",
+  "id": "us-stock-dividends"
+ },
+ {
+  "name": "海外 ETF（複委託）",
+  "cat": "finance",
+  "status": "draft",
+  "id": "overseas-etf"
+ },
+ {
+  "name": "特別股",
+  "cat": "finance",
+  "status": "draft",
+  "id": "preferred-stock"
+ },
+ {
+  "name": "月配息基金",
+  "cat": "finance",
+  "status": "draft",
+  "id": "monthly-distribution-fund"
+ },
+ {
+  "name": "多重資產基金／股債平衡 ETF",
+  "cat": "finance",
+  "status": "draft",
+  "id": "multi-asset-fund"
+ },
+ {
+  "name": "基礎建設基金",
+  "cat": "finance",
+  "status": "draft",
+  "id": "infrastructure-fund"
+ },
+ {
+  "name": "BDC 商業發展公司",
+  "cat": "finance",
+  "status": "draft",
+  "id": "business-development-company"
+ },
+ {
   "name": "市值型 ETF 配息",
   "cat": "finance",
   "status": "pending",

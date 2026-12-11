@@ -246,7 +246,7 @@
      "kind": "inv",
      "ref": "c:台股個股配息",
      "cand": "taiwan-stock-dividends",
-     "candEntry": null,
+     "candEntry": "taiwan-stock-dividends",
      "candCat": "equities"
     },
     {
@@ -395,7 +395,7 @@
      "kind": "inv",
      "ref": "c:月配息基金",
      "cand": "monthly-distribution-fund",
-     "candEntry": null,
+     "candEntry": "monthly-distribution-fund",
      "candCat": "equities"
     },
     {
