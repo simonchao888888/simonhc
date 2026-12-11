@@ -1,0 +1,175 @@
+{
+ "researchId": "baccarat-8d-tie9",
+ "siteVersion": "V4.1",
+ "buildTime": "2026-12-11T13:32:16.548Z",
+ "sourceCommit": "38e42101111dca58b9c366f2c8a441e7d546c26f",
+ "game": "百家樂",
+ "bet": "和注 9:1",
+ "ruleVersion": "8 副牌・和局淨派彩 9:1 版本",
+ "rules": [
+  "牌面點數：A＝1、2–9 依面值、10/J/Q/K＝0；合計只取個位數。",
+  "首兩張任一方為 8 或 9（天生牌）時，雙方都不補牌。",
+  "閒家 0–5 點補第三張，6–7 點停牌。",
+  "閒家停牌時，莊家 0–5 點補牌、6–7 點停牌。",
+  "閒家補牌時，莊家依「莊家點數 × 閒家第三張」補牌表決定（見研究模式）。",
+  "莊注勝出時通常抽取 5% 佣金；和局時莊、閒注退回。"
+ ],
+ "officialRule": "Massachusetts Gaming Commission《Rules of the Game: Baccarat》2024-04-11 版（6–8 副牌、和局至少 8:1）",
+ "settlementUnit": "每一局（含和局退回）的初始下注 1 單位",
+ "denominator": "416 × 415 × 414 × 413 × 412 × 411 = 4,998,398,275,503,360 種 6 張牌排列（未用到的牌位以剩餘牌數延伸，統一分母）",
+ "method": "精確枚舉：依序列舉閒 1、閒 2、莊 1、莊 2 與可能的第三張牌，所有權重以 BigInt 整數計算、以分數保存，最後才轉成小數。另以 Python Fraction 機率樹獨立重算，兩者分數逐位相同。",
+ "methodKind": "精確枚舉",
+ "formulas": [
+  {
+   "title": "通用定義",
+   "tex": "EV = Σ P(結果) × 淨損益；HE = −EV ÷ 初始下注；RTP = 1 − HE（以初始投入為分母）"
+  },
+  {
+   "title": "莊注期望值",
+   "tex": "EV = 0.95·P(莊勝) − 1·P(閒勝) + 0·P(和)",
+   "note": "和局淨損益為 0，不可以「排除和局」後再當成分母，否則會得到不同口徑的 1.17%。"
+  },
+  {
+   "title": "莊家優勢",
+   "tex": "HE = −EV ÷ 1（初始下注）"
+  },
+  {
+   "title": "和注 8:1",
+   "tex": "EV = 8·P(和) − 1·(1 − P(和))"
+  },
+  {
+   "title": "組合權重",
+   "tex": "w = Π 剩餘牌數ᵢ ；P = w ÷ 4,998,398,275,503,360"
+  }
+ ],
+ "inputs": [
+  {
+   "outcome": "和局",
+   "netPerInitialUnit": "9",
+   "probabilityExact": "619306544887/6508331087895"
+  },
+  {
+   "outcome": "非和局",
+   "netPerInitialUnit": "-1",
+   "probabilityExact": "5889024543008/6508331087895"
+  }
+ ],
+ "results": {
+  "evExact": "-63053127805/1301666217579",
+  "houseEdgeExact": "63053127805/1301666217579",
+  "ev": -0.04844031976359809,
+  "houseEdge": 0.04844031976359809,
+  "rtp": 0.9515596802364019,
+  "pWin": 0.0951559680236402,
+  "pLoss": 0.9048440319763598,
+  "pPush": 0,
+  "sd": 2.9343024686136934
+ },
+ "crossCheck": {
+  "method": "TypeScript × Python（Fraction）",
+  "status": "一致",
+  "detail": "兩套實作的莊家優勢分數逐位相同：63053127805/1301666217579"
+ },
+ "publishedComparisons": [],
+ "sources": [
+  {
+   "id": "wiki-baccarat",
+   "title": "Baccarat",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Baccarat",
+   "type": "第三方研究",
+   "accessed": "2026-12-09",
+   "support": null
+  }
+ ],
+ "programs": [
+  "src/engine/baccarat.ts",
+  "python/oi_math.py"
+ ],
+ "tests": {
+  "runAt": "2026-12-11T13:32:16.235Z",
+  "passed": 8,
+  "total": 8,
+  "results": [
+   {
+    "name": "TypeScript 型別檢查",
+    "command": "npx tsc --noEmit",
+    "passed": true,
+    "detail": "0 個型別錯誤",
+    "durationMs": 10210
+   },
+   {
+    "name": "TypeScript 數學引擎單元測試（Vitest）",
+    "command": "npx vitest run",
+    "passed": true,
+    "detail": "57/57 項通過",
+    "durationMs": 5927
+   },
+   {
+    "name": "Python 數學測試（pytest）",
+    "command": "python3 -m pytest -q python/",
+    "passed": true,
+    "detail": "11 項通過",
+    "durationMs": 10960
+   },
+   {
+    "name": "Python Fraction 交叉核算（31 項）重新計算並比對",
+    "command": "python3 python/oi_math.py",
+    "passed": true,
+    "detail": "31 項，與網站使用的 python-crosscheck.json 完全相同",
+    "durationMs": 1080
+   },
+   {
+    "name": "21 點無限副牌模型（Python）重新計算並比對",
+    "command": "python3 python/blackjack_inf.py",
+    "passed": true,
+    "detail": "S17 莊家優勢 0.570388%、H17 0.789211%，與已發布資料相同",
+    "durationMs": 2717
+   },
+   {
+    "name": "三張撲克 Ante/Play C 求解器重新編譯、執行並比對",
+    "command": "cc -O2 python/tcp_solver.c && ./tcp_solver",
+    "passed": true,
+    "detail": "表 A 期望值分子 -13733780 ÷ 407170400，與已發布資料相同",
+    "durationMs": 2014
+   },
+   {
+    "name": "三張撲克 Ante/Play Python（numpy）獨立重算並比對 C 結果",
+    "command": "python3 python/tcp_check.py",
+    "passed": true,
+    "detail": "C 與 Python 結果完全一致",
+    "durationMs": 1072
+   },
+   {
+    "name": "電子撲克 C 求解器重新編譯、執行並比對",
+    "command": "cc -O2 python/vp_solver.c && ./vp_solver",
+    "passed": true,
+    "detail": "9/6 返還率 0.995439044、8/5 0.972984338，與已發布資料相同",
+    "durationMs": 9499
+   }
+  ]
+ },
+ "grade": "A",
+ "status": "條件式成立",
+ "audited": "2026-12-09",
+ "limitations": [
+  "只計算整副牌從頭發起的「平均」機率；未計算牌靴進行中的條件機率。",
+  "佣金四捨五入規則（例如進位到 0.25 美元）未納入。",
+  "旁注派彩以列出的官方或常見版本為準，其他場館可能不同。",
+  "9:1 版本未取得特定司法管轄區官方文件。"
+ ],
+ "corrections": [
+  {
+   "date": "2026-12-09",
+   "text": "原 AP04 版本將 Demo 基準值列為「已驗證」；V2.0 改為以官方規則＋雙語言精確枚舉取得 S 級後才發布。"
+  },
+  {
+   "date": "2026-12-09",
+   "text": "V2.0｜百家樂 8 副牌：Demo 基準值（待驗證） → S 級：麻州官方規則＋TypeScript／Python 雙實作精確枚舉（核對 MGC 2024-04-11 規則全文的補牌表與派彩後，兩套獨立實作結果逐位相同。）"
+  },
+  {
+   "date": "2026-12-09",
+   "text": "V2.0｜麻州百家樂規則 Panda 8 條文：— → 列入人工審稿（Sec. 8(a)(2) 對 Panda 8 時閒注結算的文字與其他段落不一致；不影響 Panda 8 旁注本身。）"
+  }
+ ]
+}

@@ -17,7 +17,9 @@ const CLICK = new Set(['facebook', 'instagram', 'youtube', 'threads', 'line', 'e
   // 被動收入研究所（/passive-income/）轉換事件
   'pi_quiz', 'pi_line', 'pi_compare', 'pi_fire', 'pi_sim', 'pi_view', 'pi_want_report', 'pi_want_course', 'pi_want_consult', 'pi_search', 'pi_newsletter',
   // V6 事件（需在 Cloudflare 後台重新部署 worker 後生效）
-  'pi_cat_view', 'pi_search_empty', 'pi_calc', 'pi_fav', 'pi_return', 'pi_activation_req', 'pi_case_submit', 'pi_form', 'pi_pay_intent', 'pi_pay_299', 'pi_pay_699', 'pi_million', 'pi_goal', 'pi_scale', 'pi_dash', 'pi_assetmap', 'pi_market']);
+  'pi_cat_view', 'pi_search_empty', 'pi_calc', 'pi_fav', 'pi_return', 'pi_activation_req', 'pi_case_submit', 'pi_form', 'pi_pay_intent', 'pi_pay_299', 'pi_pay_699', 'pi_million', 'pi_goal', 'pi_scale', 'pi_dash', 'pi_assetmap', 'pi_market',
+  // V7 跨品牌事件（brand_switch、calculator_complete；其他標準名稱由 pi-track.js 對應到上列既有名稱）
+  'brand_switch', 'calculator_complete']);
 const FB_CATS = ['房價資料錯誤', '新聞及政策補充', '重大建設補充', '社區建案補充', '生活圈資訊補充', '網站操作問題', '希望新增的功能', '其他建議'];
 const NOTIFY = 'https://formsubmit.co/ajax/simonchao888@gmail.com'; // 新回饋寄信通知站長（失敗不影響儲存）
 const cleanPath = (p) => (typeof p === 'string' && /^\/[\w\-./%~]*$/.test(p) && p.length < 120 ? p : '');

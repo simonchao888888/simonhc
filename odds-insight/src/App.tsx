@@ -1,7 +1,7 @@
 import { Component, type ReactNode } from 'react';
 import { match, usePath } from './lib/router';
 import { Layout } from './components/Layout';
-import Home from './pages/Home';
+import Home, { Start } from './pages/Home';
 import { MathHub, Games, GameDetail, Rules, RuleDetail, Compare, AdvantagePlay } from './pages/research';
 import { Lab, LabTool, Myths, Audit } from './pages/lab';
 import { Intelligence, Global, Travel, Loyalty, TravelCost, Airlines } from './pages/world';
@@ -11,6 +11,8 @@ import { Membership, Dashboard } from './pages/member';
 import { Methodology, Sources, Changelog, About, Responsible, Legal } from './pages/info';
 import Admin from './pages/admin';
 import Terminal from './pages/terminal';
+import { EvidenceCenter, EvidenceDetail } from './pages/evidence';
+import { AskHub, AskDetail, DictionaryHub, TermPage } from './pages/ask';
 import { Wrap, Btn } from './components/ui';
 
 type R = [string, (p: Record<string, string>) => ReactNode];
@@ -19,6 +21,13 @@ export const ROUTES: R[] = [
   ['/', () => <Home />],
   ['/math', () => <MathHub />],
   ['/terminal', () => <Terminal />],
+  ['/evidence', () => <EvidenceCenter />],
+  ['/start', () => <Start />],
+  ['/ask', () => <AskHub />],
+  ['/ask/:slug', (p) => <AskDetail slug={p.slug} />],
+  ['/dictionary', () => <DictionaryHub />],
+  ['/dictionary/:id', (p) => <TermPage id={p.id} />],
+  ['/evidence/:id', (p) => <EvidenceDetail id={p.id} />],
   ['/games', () => <Games />],
   ['/games/:slug', (p) => <GameDetail slug={p.slug} />],
   ['/rules', () => <Rules />],

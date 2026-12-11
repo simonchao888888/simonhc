@@ -1,0 +1,49 @@
+---
+// V8 內部圖片審核總覽（不公開索引）：203 種收入模式的圖片、審核狀態、來源授權與修改前後對照。
+import PiLayout from '../../../layouts/PiLayout.astro';
+import audit from '../../../data/passive_income/image_audit.json';
+import { BASE } from '../../../lib/pi';
+const rows = audit as any[];
+const uniq = (k: string) => [...new Set(rows.map((r) => r[k]))];
+const count = (k: string, v: string) => rows.filter((r) => r[k] === v).length;
+const ST = ['PASS', 'MISMATCH', 'DUPLICATE', 'GENERIC', 'BROKEN', 'LICENSE_UNKNOWN', 'CROP_ERROR', 'NEEDS_REVIEW'];
+---
+<PiLayout title="圖片審核總覽（內部）" description="203 種收入模式圖片審核總覽，僅供管理與驗收。" noindex crumbs={[['圖片審核總覽（內部）']]}>
+  <div class="wrap" style="padding:24px 0 64px">
+    <h1>圖片審核總覽（內部）</h1>
+    <p class="lead" style="font-size:1rem">共 {rows.length} 種收入模式，逐一實際檢視。{ST.filter((s) => count('audit_status', s)).map((s) => `${s} ${count('audit_status', s)}`).join('・')}。圖片類型：研究封面 {count('image_kind', 'research')}、專屬照片 {count('image_kind', 'photo')}、自製流程圖 {count('image_kind', 'flow')}、仍沿用分類圖 {count('image_kind', 'category')}。
+      <a href="/passive-income/data/image-audit.csv" download>匯出審核報告（CSV）</a></p>
+    <div class="af" role="group" aria-label="篩選">
+      <label>領域<select data-f="domain"><option value="">全部</option>{uniq('domain').map((d) => <option>{d}</option>)}</select></label>
+      <label>細分類<select data-f="category"><option value="">全部</option>{uniq('category').map((d) => <option>{d}</option>)}</select></label>
+      <label>審核狀態<select data-f="status"><option value="">全部</option>{ST.map((d) => <option>{d}</option>)}</select></label>
+      <label>圖片類型<select data-f="kind"><option value="">全部</option><option value="research">研究封面</option><option value="photo">專屬照片</option><option value="flow">自製流程圖</option><option value="category">分類圖</option></select></label>
+      <label class="chk"><input type="checkbox" data-dup /> 只看重複</label><span data-n aria-live="polite"></span>
+    </div>
+    <div class="ag">{rows.map((r) => (
+      <figure class="ai" data-domain={r.domain} data-category={r.category} data-status={r.audit_status} data-kind={r.image_kind} data-dup={r.duplicate_group ? '1' : ''}>
+        <button type="button" class="zoom" data-src={r.current_image} aria-label={`放大 ${r.income_name} 的圖片`}>{r.current_image ? <img src={r.current_image} alt={r.image_alt} loading="lazy" width="240" height="150" /> : <span class="none">無圖片</span>}</button>
+        <figcaption><b>{r.income_name}</b><span class={`s s-${r.audit_status}`}>{r.audit_status}</span>
+          <span>{r.domain}・{r.category}</span><span>畫面：{r.actual_visual_subject || '—'}</span><span>應呈現：{r.expected_visual_subject}</span>
+          <span>來源：{r.image_source || '—'}・授權：{r.image_license || '—'}{r.duplicate_group && `・重複組 ${r.duplicate_group}`}</span>
+          {r.replacement_image && <span>{r.replacement_image}（修改前：沿用「{r.category}」分類代表圖）</span>}{r.note && <span>{r.note}</span>}</figcaption>
+      </figure>))}</div>
+    <dialog class="zd"><img alt="" /><form method="dialog"><button>關閉</button></form></dialog>
+  </div>
+</PiLayout>
+<script>
+  const f = [...document.querySelectorAll<HTMLSelectElement>('[data-f]')], dup = document.querySelector<HTMLInputElement>('[data-dup]')!, items = [...document.querySelectorAll<HTMLElement>('.ai')], n = document.querySelector('[data-n]')!;
+  const run = () => { let c = 0; for (const it of items) { const ok = f.every((s) => !s.value || it.dataset[s.dataset.f!] === s.value) && (!dup.checked || it.dataset.dup); it.hidden = !ok; if (ok) c++; } n.textContent = `顯示 ${c} 筆`; };
+  f.forEach((s) => s.addEventListener('change', run)); dup.addEventListener('change', run); run();
+  const d = document.querySelector<HTMLDialogElement>('.zd')!;
+  document.querySelectorAll<HTMLButtonElement>('.zoom').forEach((b) => b.addEventListener('click', () => { if (!b.dataset.src) return; d.querySelector('img')!.src = b.dataset.src.replace(/-640\.webp$/, '-1280.webp'); d.showModal(); }));
+  d.querySelector('img')!.addEventListener('error', (e) => { const i = e.target as HTMLImageElement; if (/-1280\./.test(i.src)) i.src = i.src.replace('-1280.', '-640.'); });
+</script>
+<style>
+  .af{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:16px 0}.af label{display:flex;flex-direction:column;font-size:13px;gap:4px}.af select{min-height:44px;border:1px solid var(--line);border-radius:8px;padding:0 8px;font:inherit}.af .chk{flex-direction:row;align-items:center;min-height:44px}
+  .ag{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}.ai{margin:0;background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+  .zoom{display:block;width:100%;padding:0;border:0;background:#E8EEF2;cursor:zoom-in}.zoom img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}.none{display:grid;place-items:center;aspect-ratio:16/10}
+  .ai figcaption{padding:10px;font-size:12px;line-height:1.55;display:flex;flex-direction:column;gap:2px}.ai b{font-size:14px}
+  .s{align-self:flex-start;font-weight:700;border-radius:3px;padding:0 6px;color:#fff;background:#2E6B3F}.s-GENERIC,.s-NEEDS_REVIEW{background:#8A6B34}.s-MISMATCH,.s-DUPLICATE,.s-BROKEN,.s-LICENSE_UNKNOWN,.s-CROP_ERROR{background:#A33}
+  .zd{max-width:92vw;border:0;padding:8px}.zd img{max-width:88vw;max-height:80vh;display:block}
+</style>

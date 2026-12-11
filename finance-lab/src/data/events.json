@@ -1,6 +1,238 @@
 {
- "updated_at": "2026-12-09T15:02:47+08:00",
+ "updated_at": "2026-12-11T19:44:44+08:00",
  "items": [
+  {
+   "id": "2b86f50090df",
+   "url": "https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261209~58445ec832.en.html",
+   "url_key": "https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261209~58445ec832.en.html",
+   "title": "Frank Elderson: Interview with Milano Finanza",
+   "institution": "European Central Bank",
+   "country": "EU",
+   "topic": "global",
+   "source_id": "ecb_press",
+   "published": "2026-12-10T15:00:00+08:00",
+   "collected_at": "2026-12-10T16:36:55+08:00",
+   "extract": null,
+   "scores": {
+    "financing": 30,
+    "taiwan": 40,
+    "credibility": 100,
+    "education": 40,
+    "timeliness": 100
+   },
+   "score": 51.5,
+   "method": "rule",
+   "content_hash": "de0ba0c89ba9528c",
+   "tier": "green",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-12-10"
+   ],
+   "newsletter_candidate": false
+  },
+  {
+   "id": "94000af7f011",
+   "url": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261209~e64049f200.en.html",
+   "url_key": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261209~e64049f200.en.html",
+   "title": "Frank Elderson: Bank resilience in the age of AI and emerging risks to cryptography",
+   "institution": "European Central Bank",
+   "country": "EU",
+   "topic": "global",
+   "source_id": "ecb_press",
+   "published": "2026-12-10T01:30:00+08:00",
+   "collected_at": "2026-12-10T01:36:46+08:00",
+   "extract": null,
+   "scores": {
+    "financing": 70,
+    "taiwan": 40,
+    "credibility": 100,
+    "education": 70,
+    "timeliness": 100
+   },
+   "score": 70.0,
+   "method": "rule",
+   "content_hash": "f3be4174b3de4728",
+   "tier": "green",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-12-10"
+   ],
+   "newsletter_candidate": false
+  },
+  {
+   "id": "7b609cbc0727",
+   "url": "https://www.fsc.gov.tw/ch/home.jsp?id=96&parentpath=0,2&mcustomize=news_view.jsp&dataserno=202612100004&dtable=News",
+   "url_key": "https://www.fsc.gov.tw/ch/home.jsp?dataserno=202612100004&dtable=News&id=96&mcustomize=news_view.jsp&parentpath=0%2C2",
+   "title": "金管會對15家銀行行員因涉嫌收受地政士回扣所涉缺失之行政處分",
+   "institution": "金融監督管理委員會",
+   "country": "TW",
+   "topic": "fsc",
+   "source_id": "fsc_news",
+   "published": "2026-12-10T00:00:00+08:00",
+   "collected_at": "2026-12-10T16:36:56+08:00",
+   "extract": null,
+   "scores": {
+    "financing": 30,
+    "taiwan": 95,
+    "credibility": 100,
+    "education": 40,
+    "timeliness": 100
+   },
+   "score": 65.2,
+   "method": "rule",
+   "content_hash": "9c5090e0fc4dc183",
+   "tier": "green",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-12-10"
+   ],
+   "newsletter_candidate": false
+  },
+  {
+   "id": "e9fddf7b95f7",
+   "url": "https://www.fsc.gov.tw/ch/home.jsp?id=96&parentpath=0,2&mcustomize=news_view.jsp&dataserno=202612100003&dtable=News",
+   "url_key": "https://www.fsc.gov.tw/ch/home.jsp?dataserno=202612100003&dtable=News&id=96&mcustomize=news_view.jsp&parentpath=0%2C2",
+   "title": "金管會對臺灣新光商業銀行辦理不動產授信業務相關徵授信及貸後管理作業所涉缺......",
+   "institution": "金融監督管理委員會",
+   "country": "TW",
+   "topic": "fsc",
+   "source_id": "fsc_news",
+   "published": "2026-12-10T00:00:00+08:00",
+   "collected_at": "2026-12-10T16:36:57+08:00",
+   "extract": null,
+   "scores": {
+    "financing": 70,
+    "taiwan": 95,
+    "credibility": 100,
+    "education": 70,
+    "timeliness": 100
+   },
+   "score": 83.8,
+   "method": "rule",
+   "content_hash": "64af930fc3b69d2b",
+   "tier": "green",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-12-10"
+   ],
+   "newsletter_candidate": true
+  },
+  {
+   "id": "bb330752790e",
+   "url": "https://www.fsc.gov.tw/ch/home.jsp?id=96&parentpath=0,2&mcustomize=news_view.jsp&dataserno=202612100006&dtable=News",
+   "url_key": "https://www.fsc.gov.tw/ch/home.jsp?dataserno=202612100006&dtable=News&id=96&mcustomize=news_view.jsp&parentpath=0%2C2",
+   "title": "115年10月份信用卡、現金卡及電子支付機構業務資訊",
+   "institution": "金融監督管理委員會",
+   "country": "TW",
+   "topic": "fsc",
+   "source_id": "fsc_news",
+   "published": "2026-12-10T00:00:00+08:00",
+   "collected_at": "2026-12-10T16:36:58+08:00",
+   "extract": null,
+   "scores": {
+    "financing": 70,
+    "taiwan": 95,
+    "credibility": 100,
+    "education": 70,
+    "timeliness": 100
+   },
+   "score": 83.8,
+   "method": "rule",
+   "content_hash": "3ad4b64abcb2fdf5",
+   "tier": "green",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-12-10"
+   ],
+   "newsletter_candidate": true
+  },
+  {
+   "id": "94b2dad1b023",
+   "url": "https://www.cbc.gov.tw/tw/cp-302-197316-64749-1.html",
+   "url_key": "https://www.cbc.gov.tw/tw/cp-302-197316-64749-1.html",
+   "title": "115年11月準備貨幣",
+   "institution": "中央銀行",
+   "country": "TW",
+   "topic": "cbc",
+   "source_id": "cbc_press",
+   "published": "2026-12-10T00:00:00+08:00",
+   "collected_at": "2026-12-11T17:53:32+08:00",
+   "extract": null,
+   "scores": {
+    "financing": 30,
+    "taiwan": 95,
+    "credibility": 100,
+    "education": 40,
+    "timeliness": 70
+   },
+   "score": 63.8,
+   "method": "rule",
+   "content_hash": "bfb631a2886f277b",
+   "tier": "green",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-12-10"
+   ],
+   "newsletter_candidate": false
+  },
+  {
+   "id": "dc1c965fdf38",
+   "url": "https://www.fsc.gov.tw/ch/home.jsp?id=96&parentpath=0,2&mcustomize=news_view.jsp&dataserno=202612110001&dtable=News",
+   "url_key": "https://www.fsc.gov.tw/ch/home.jsp?dataserno=202612110001&dtable=News&id=96&mcustomize=news_view.jsp&parentpath=0%2C2",
+   "title": "金管會召開115年壽險業負責人業務聯繫會議暨表揚典禮",
+   "institution": "金融監督管理委員會",
+   "country": "TW",
+   "topic": "fsc",
+   "source_id": "fsc_news",
+   "published": "2026-12-10T00:00:00+08:00",
+   "collected_at": "2026-12-11T17:53:33+08:00",
+   "extract": null,
+   "scores": {
+    "financing": 30,
+    "taiwan": 95,
+    "credibility": 100,
+    "education": 40,
+    "timeliness": 70
+   },
+   "score": 63.8,
+   "method": "rule",
+   "content_hash": "15c169d95ec3d03f",
+   "tier": "green",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-12-10"
+   ],
+   "newsletter_candidate": false
+  },
+  {
+   "id": "e9e0ceba2687",
+   "url": "https://www.fsc.gov.tw/ch/home.jsp?id=96&parentpath=0,2&mcustomize=news_view.jsp&dataserno=202612100005&dtable=News",
+   "url_key": "https://www.fsc.gov.tw/ch/home.jsp?dataserno=202612100005&dtable=News&id=96&mcustomize=news_view.jsp&parentpath=0%2C2",
+   "title": "115年10月底本國銀行逾期放款情形",
+   "institution": "金融監督管理委員會",
+   "country": "TW",
+   "topic": "fsc",
+   "source_id": "fsc_news",
+   "published": "2026-12-09T00:00:00+08:00",
+   "collected_at": "2026-12-10T16:36:59+08:00",
+   "extract": null,
+   "scores": {
+    "financing": 70,
+    "taiwan": 95,
+    "credibility": 100,
+    "education": 70,
+    "timeliness": 70
+   },
+   "score": 82.2,
+   "method": "rule",
+   "content_hash": "ad2b4f6f83033a4f",
+   "tier": "green",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-12-09"
+   ],
+   "newsletter_candidate": true
+  },
   {
    "id": "7547f1ebafbf",
    "url": "https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261208~e1478da05e.en.html",
@@ -145,6 +377,35 @@
     "✓ 發布日期 2026-12-07"
    ],
    "newsletter_candidate": false
+  },
+  {
+   "id": "03b633438189",
+   "url": "https://www.cbc.gov.tw/tw/cp-302-195309-35210-1.html",
+   "url_key": "https://www.cbc.gov.tw/tw/cp-302-195309-35210-1.html",
+   "title": "楊金龍總裁115年12月10日出席財金公司115年度金融資訊系統年會專題演講—代幣化金融與央行貨幣的角色",
+   "institution": "中央銀行",
+   "country": "TW",
+   "topic": "cbc",
+   "source_id": "cbc_press",
+   "published": "2026-12-07T00:00:00+08:00",
+   "collected_at": "2026-12-10T16:37:01+08:00",
+   "extract": null,
+   "scores": {
+    "financing": 70,
+    "taiwan": 95,
+    "credibility": 100,
+    "education": 70,
+    "timeliness": 70
+   },
+   "score": 82.2,
+   "method": "rule",
+   "content_hash": "c3e6638ee76d4052",
+   "tier": "green",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-12-07"
+   ],
+   "newsletter_candidate": true
   },
   {
    "id": "f2cef3cdd1ef",

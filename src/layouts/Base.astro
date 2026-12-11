@@ -1,4 +1,6 @@
 ---
+import BrandBar from '../components/BrandBar.astro';
+import BrandFooter from '../components/BrandFooter.astro';
 import '../styles/global.css';
 import '../styles/v4.css';
 import { meta as DM } from '../lib/data';
@@ -105,6 +107,7 @@ const crumbLd = crumbs.length ? {
 </head>
 <body class={bodyClass}>
   <a class="skip" href="#content">跳到主要內容</a>
+  <BrandBar current="hsinchu" />
   <header class="hd"><div class="hd-in">
     <a class="brand" href="/" aria-label="新竹房產情報站 首頁"><svg class="mk" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="4" fill="#1D3A52"/><path d="M8 19 20 9l12 10" fill="none" stroke="#D4A04B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 31v-7M17 31v-11M22 31v-5M27 31v-9" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>
       <span><b class="zh">新竹房產情報站</b><span class="en">HSINCHU REAL ESTATE INSIGHTS<span class="by">由 Simon 哥創立</span></span></span></a>
@@ -137,6 +140,7 @@ const crumbLd = crumbs.length ? {
     )}
     <slot />
   </main>
+  <BrandFooter current="hsinchu" />
   <footer>
     <div class="ft5">
       <div class="fb">

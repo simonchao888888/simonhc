@@ -1,4 +1,4 @@
-# 勝算研究室 ODDS INSIGHT — V2.0 網站 Demo
+# 勝算研究室 ODDS INSIGHT — V3.1
 
 繁體中文博弈數學、統計機率、全球規則與會員經濟知識研究平台。
 **看懂勝算，更要看懂風險。KNOWLEDGE OVER LUCK.**
@@ -8,10 +8,11 @@
 ```bash
 npm install
 npm run dev          # 開發伺服器
-npm test             # 32 項數學與功能測試（Vitest）
+npm test             # 44 項數學與功能測試（Vitest）
+npm run evidence     # 實際執行全部測試與求解器，結果寫入 src/data/test-evidence.json（研究證據中心顯示）
 npm run build        # 型別檢查＋一般多檔建置 → dist/
 npm run build:single     # 單一 HTML 檔（hash 路由預覽版）→ dist-single/index.html
-python3 -m pytest python -q   # Python 獨立核算測試（只需標準函式庫＋pytest）
+python3 -m pytest python -q   # Python 獨立核算測試（11 項；三張撲克比對另需 numpy）
 python3 python/oi_math.py > src/data/python-crosscheck.json   # 重新產生交叉核算檔
 ```
 
@@ -47,14 +48,22 @@ Demo 使用 hash 路由（`/games/baccarat` ⇄ `#games--baccarat`），可在�
 AI API、電子郵件寄送、金流、伺服器端帳號與權限、資料庫（PostgreSQL）。
 所有相關介面都明確標示為 Demo，未偽裝成已串接。
 
-## 發布到 simonhc.com/odds/（V3.0：真實路徑＋預渲染）
+## 發布到 simonhc.com/odds/（V3.1）
 
 ```bash
-cd odds-insight && npm install && npm test && python3 -m pytest python -q
-npm run build                      # dist/：126 個預渲染頁面、sitemap.xml、og.png
-rm -rf ../public/odds && mkdir -p ../public/odds && cp -r dist/. ../public/odds/
+cd odds-insight && npm install
+npm run evidence                   # 1. 實際執行 8 組測試並記錄時間與結果（失敗會如實記錄）
+# 2. 先把原始碼（含 test-evidence.json）commit，取得原始碼 commit ID
+OI_COMMIT=$(git rev-parse HEAD) npm run build   # 3. 建置：頁尾與研究證據頁會顯示這個 commit
+# 4. 部署：保留舊的 assets，避免 CDN 快取中的舊 HTML 找不到舊的 JS
+mkdir -p ../public/odds && cp -r ../public/odds/assets /tmp/odds-old-assets 2>/dev/null
+rm -rf ../public/odds && mkdir -p ../public/odds && cp -r dist/. ../public/odds/ && cp -n /tmp/odds-old-assets/* ../public/odds/assets/ 2>/dev/null
 git add -A && git commit -m "odds: 更新勝算研究室" && git push   # deploy.yml 自動發布
 ```
 
+- 研究證據中心的 JSON／CSV 與研究程式由 `scripts/prerender.mjs` 寫到 `dist/evidence/`。
+- 是否開放搜尋引擎索引由 `src/data/publish.ts` 的品質閘門決定；不要手動移除 noindex。
+- 版本號在 `src/lib/version.ts`；建置時間與 commit 由 `scripts/build.mjs` 注入。
+
 回滾：`git revert <commit>` 後 push，deploy.yml 會在數分鐘內重新發布上一版。
-V3.0 驗收報告見 `docs/REPORT-V3.md`。
+驗收報告：V3.0 見 `docs/REPORT-V3.md`，V3.1 見 `docs/REPORT-V3.1.md`。

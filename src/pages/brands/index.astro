@@ -1,0 +1,122 @@
+---
+import BrandShell from '../../layouts/BrandShell.astro';
+import { parent, social, divisions, hubBrands, href, STATUS_LABEL } from '../../lib/brands';
+import { founder } from '../../lib/founder';
+import { entries, candidates, BASE } from '../../lib/pi';
+import { CALCS } from '../../lib/pi-calc.mjs';
+const latest = entries.slice().sort((a: any, b: any) => String(b.updated || '').localeCompare(String(a.updated || ''))).slice(0, 3);
+const toolsN = Object.keys(CALCS).length + 1;
+const tools = [
+  ['/passive-income/tools/', `被動收入試算工具（${toolsN} 種）`, '股息、出租、借券、房貸槓桿等現金流試算'],
+  ['/passive-income/million/', '百萬本金比較', '同樣 100 萬，放在不同資產的淨現金流'],
+  ['/tools/', '新竹房產免費工具', '房貸試算、購屋能力、實價查詢'],
+  ['/risk-map/', '房產事件地圖查詢', '用路名查致死火災與重大事件'],
+];
+const ld = [{ '@context': 'https://schema.org', '@type': 'Organization', name: 'SIMON HC', url: parent.hub_url, slogan: parent.spirit, founder: { '@type': 'Person', name: 'Simon Chao', url: parent.founder_url },
+  sameAs: [social.facebook, social.youtube, social.instagram], subOrganization: hubBrands.filter((b) => b.status === 'live').map((b) => ({ '@type': 'Organization', name: b.brand_name, alternateName: b.english_name, url: b.canonical_url })) }];
+---
+<BrandShell title="SIMON HC 品牌中心｜資產研究・價值再造・智慧工具" description="SIMON HC 由 Simon 哥創立，旗下有新竹房產情報站、Simon 被動收入研究所、台灣凶宅資料研究所、Simon 金融知識研究所與勝算研究室。看懂價差，先算風險。" jsonld={ld}>
+  <section class="hero">
+    <div class="hw hero-g">
+      <div>
+        <span class="ey">A Simon HC Brand Group</span>
+        <h1>SIMON HC</h1>
+        <p class="h-tag">{parent.tagline}</p>
+        <p class="h-sp">{parent.spirit}</p>
+        <p class="h-lead">從新竹的一間間中古屋開始，把買賣、翻修、出租時算過的每一筆數字整理成公開的研究與免費工具。資料附來源、說清楚限制，不推銷金融商品。</p>
+        <p class="h-cta"><a class="hbtn g" href="#brands">探索品牌</a><a class="hbtn o on-dark" href="/brands/founder/">認識創辦人 Simon</a></p>
+      </div>
+      <figure class="h-ph"><img src="/founder.jpg" width="800" height="960" alt="SIMON HC 創辦人 Simon 哥（Simon Chao）" fetchpriority="high" /><figcaption>創辦人 Simon 哥・本人提供照片</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="hw">
+      <span class="ey">Three divisions</span><h2>三大品牌事業領域</h2>
+      <p class="lead">這是品牌架構的分類，方便你找到需要的內容；不代表另外成立了新的公司或法律實體。</p>
+      <div class="divs">{divisions.map((d, i) => <article class="dv"><span class="dv-n">0{i + 1}</span><h3>{d.name}</h3><p class="dv-zh">{d.zh}</p><p>{d.desc}</p>
+        <ul>{hubBrands.filter((b) => b.category === d.id).map((b) => <li><a href={href(b.canonical_url)} data-ev="brand_switch">{b.brand_name}</a>{b.status !== 'live' && <span class="tag b">{STATUS_LABEL[b.status]}</span>}</li>)}</ul></article>)}</div>
+    </div>
+  </section>
+
+  <section class="sec alt" id="brands">
+    <div class="hw">
+      <span class="ey">Brands</span><h2>旗下品牌</h2>
+      <p class="lead">每個品牌保留自己的名稱、網址與專業定位。以下網址都已實際打開確認（{hubBrands[0].last_verified_at}）。</p>
+      <div class="bgrid">{hubBrands.map((b) => (
+        <a class="bc" href={href(b.canonical_url)} data-ev="brand_switch">
+          <div class="bc-im">{b.cover_image ? <img src={b.cover_image} width="1200" height="630" alt={`${b.brand_name} 分享圖`} loading="lazy" decoding="async" /> : <div class="bc-ph"><b>{b.brand_name}</b><span>{b.english_name}</span></div>}</div>
+          <div class="bc-bd">
+            <p class="bc-meta"><span>{divisions.find((d) => d.id === b.category)?.name}</span>{b.status !== 'live' && <span class="tag b">{STATUS_LABEL[b.status]}</span>}{b.age_notice && <span class="tag">{b.age_notice}</span>}</p>
+            <h3>{b.brand_name}</h3><p class="bc-en">{b.english_name}</p><p>{b.description}</p>
+            <span class="bc-go">前往 {b.canonical_url.replace('https://', '').replace(/\/$/, '')} →</span>
+          </div>
+        </a>))}</div>
+      <p class="note">勝算研究室是獨立品牌，定位為機率與風險教育，不提供真錢博弈，也不和被動收入、金融研究互相導流。知行圖譜目前為公開測試。</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="hw two">
+      <div>
+        <span class="ey">Latest research</span><h2>最新研究</h2>
+        <p class="lead" style="font-size:16px">Simon 被動收入研究所目前有 {candidates.length} 種候選收入模式、{entries.length} 篇研究初稿（尚未完成 Simon 人工審核），內容持續更新。</p>
+        <ul class="lst">{latest.map((e: any) => <li><a href={`${BASE}${e.id}/`}><b>{e.name}</b><span>{String(e.summary).slice(0, 60)}…</span></a></li>)}</ul>
+        <p><a href="/passive-income/library/">看全部研究 →</a>　<a href="/news/">新竹房市新聞 →</a></p>
+      </div>
+      <div>
+        <span class="ey">Free tools</span><h2>免費工具</h2>
+        <ul class="lst">{tools.map(([u, t, d]) => <li><a href={u}><b>{t}</b><span>{d}</span></a></li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec dark">
+    <div class="hw two">
+      <div>
+        <span class="ey">Follow</span><h2>追蹤 Simon 哥</h2>
+        <p>每天的房市觀察、買房踩雷提醒、新研究公告，都會先在社群發布。</p>
+        <p class="soc"><a class="hbtn g" href={social.facebook} target="_blank" rel="me noopener" data-ev="facebook_click">Facebook 粉絲專頁</a><a class="hbtn o on-dark" href={social.youtube} target="_blank" rel="me noopener">YouTube</a><a class="hbtn o on-dark" href={social.instagram} target="_blank" rel="me noopener">Instagram</a></p>
+      </div>
+      <div>
+        <span class="ey">Contact</span><h2>合作與聯絡</h2>
+        <p>媒體採訪、講座邀約與合作洽詢，請來信 <a href={`mailto:${social.email}`}>{social.email}</a>。</p>
+        <p class="sm">SIMON HC 旗下網站提供的是研究與教育內容，不銷售或推薦特定金融商品，也不構成個人化投資、稅務或法律建議。</p>
+      </div>
+    </div>
+  </section>
+</BrandShell>
+<style>
+  .hero{background:linear-gradient(120deg,#0B1F33 0%,#14324E 100%);color:#E9E4D8;padding:clamp(48px,7vw,88px) 0}
+  .hero-g{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(24px,5vw,72px);align-items:center}
+  .hero h1{color:#fff;font-family:'Noto Serif TC',serif;font-size:clamp(44px,7vw,84px);letter-spacing:.12em;margin:0}
+  .h-tag{font-size:clamp(18px,2.2vw,24px);color:#E9E4D8;margin:6px 0 0;letter-spacing:.1em}.h-sp{font-family:'Noto Serif TC',serif;font-size:clamp(24px,3vw,34px);color:#C9A96E;margin:18px 0}
+  .h-lead{color:#C9D2DA;max-width:560px}.h-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+  .on-dark{color:#E9E4D8!important;border-color:#E9E4D8!important}
+  .h-ph{margin:0;justify-self:end;max-width:400px}.h-ph img{border-radius:4px;aspect-ratio:5/6;object-fit:cover;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+  .h-ph figcaption{font-size:12px;color:#A9B4BF;margin-top:8px}
+  .divs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .dv{background:#fff;border:1px solid var(--line);border-top:3px solid var(--gold);padding:28px;border-radius:4px}
+  .dv-n{font-family:'Noto Serif TC',serif;color:var(--gold2);font-size:28px;font-weight:700}.dv-zh{color:var(--gold2);font-weight:700;margin:0 0 8px}
+  .dv ul{list-style:none;padding:0;margin:14px 0 0;border-top:1px solid var(--line)}.dv li{padding:8px 0;border-bottom:1px solid var(--line);display:flex;gap:8px;align-items:center}
+  .dv a{color:var(--navy);font-weight:700}
+  .bgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .bc{display:flex;flex-direction:column;background:var(--ivory);border:1px solid var(--line);border-radius:6px;overflow:hidden;text-decoration:none;color:var(--ink);transition:transform .2s,box-shadow .2s}
+  .bc:hover{transform:translateY(-3px);box-shadow:0 18px 36px -20px rgba(11,31,51,.45)}
+  .bc-im{aspect-ratio:1200/630;background:#0B1F33;overflow:hidden}.bc-im img{width:100%;height:100%;object-fit:cover}
+  .bc-ph{height:100%;display:flex;flex-direction:column;justify-content:center;padding:24px;background:linear-gradient(135deg,#0B1F33,#2B4A63);color:#fff}
+  .bc-ph b{font-family:'Noto Serif TC',serif;font-size:28px}.bc-ph span{color:#C9A96E;letter-spacing:.1em;font-size:13px}
+  .bc-bd{padding:20px 22px 24px;display:flex;flex-direction:column;flex:1}.bc-bd p{margin:0 0 8px;color:var(--mute);font-size:15px}
+  .bc-meta{display:flex;gap:8px;align-items:center;font-size:12px!important;letter-spacing:.08em;color:var(--gold2)!important;font-weight:700}
+  .bc-en{font-size:13px!important;letter-spacing:.06em}.bc-go{margin-top:auto;padding-top:8px;color:var(--navy);font-weight:700;font-size:14px}
+  .note{color:var(--mute);font-size:14px;margin-top:20px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,64px)}
+  .lst{list-style:none;padding:0;margin:0 0 16px}.lst li{border-bottom:1px solid var(--line)}
+  .lst a{display:block;padding:14px 0;text-decoration:none;color:var(--ink)}.lst b{display:block;color:var(--navy)}.lst span{font-size:14px;color:var(--mute)}
+  .sec a{color:var(--navy)}
+  .dark{background:#0B1F33;color:#C9D2DA}.dark h2{color:#fff}.dark a{color:#E9E4D8}.dark .sm{font-size:14px;color:#A9B4BF}
+  .soc{display:flex;flex-wrap:wrap;gap:12px}.soc .hbtn.g{color:#0B1F33}
+  @media(max-width:960px){.bgrid{grid-template-columns:1fr 1fr}}
+  @media(max-width:820px){.hero-g,.two,.divs{grid-template-columns:1fr}.h-ph{justify-self:start;max-width:280px}}
+  @media(max-width:600px){.bgrid{grid-template-columns:1fr}}
+</style>

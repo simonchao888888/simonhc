@@ -44,7 +44,7 @@ const val = (k: string, d: number) => (preset[k] != null ? preset[k] : d);
       form.querySelectorAll<HTMLInputElement>(`[data-k="${t.dataset.k}"]`).forEach((x) => { if (x !== t) x.value = t.value; });
       run();
     });
-    let used = false; form.addEventListener('input', () => { if (!used) { used = true; (window as any).piTrack?.('pi_calc'); } }, { once: true });
+    let used = false, n = 0, done = false; form.addEventListener('input', () => { if (!used) { used = true; (window as any).piTrack?.('calculator_start'); } if (++n >= 3 && !done) { done = true; (window as any).piTrack?.('calculator_complete'); } });
     form.addEventListener('reset', () => setTimeout(run));
     run();
   }

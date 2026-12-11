@@ -77,3 +77,24 @@ html[data-age-ok] .age-gate { display: none; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 .prose-oi p { margin: 0 0 1em; }
 .prose-oi h2, .prose-oi h3 { font-size: 21px; font-weight: 700; margin: 1.6em 0 0.6em; }
+
+/* ---------- V4.1 人性化閱讀 ---------- */
+.reading { font-size: 17px; line-height: 1.8; }
+.reading p { margin: 0 0 0.9em; }
+.paper {
+  --bg: #f5f3ef; --bg2: #ece8e0; --panel: #fffdf9; --panel2: #faf8f4; --line: #ddd6c8;
+  --ink: #1b2433; --mute: #4f5b6e; --gold: #7d5f22; --blue: #2f6fbf; --green: #00796b; --red: #b04545;
+  --s1: #2f6fbf; --s2: #b07d1f; --s3: #00897b; --s4: #7b55b5; --on-gold: #ffffff;
+  --color-bg: #f5f3ef; --color-bg2: #ece8e0; --color-panel: #fffdf9; --color-panel2: #faf8f4; --color-line: #ddd6c8;
+  --color-ink: #1b2433; --color-mute: #4f5b6e; --color-gold: #7d5f22; --color-blue: #2f6fbf; --color-green: #00796b; --color-red: #b04545;
+  --color-s1: #2f6fbf; --color-s2: #b07d1f; --color-s3: #00897b; --color-s4: #7b55b5;
+  background: #f5f3ef; color: #1b2433; border-radius: 16px; padding: clamp(18px, 4vw, 40px);
+}
+.term { display: inline; padding: 0; background: none; border: 0; font: inherit; color: inherit; cursor: help; text-decoration: underline dotted; text-decoration-color: var(--gold); text-underline-offset: 4px; text-decoration-thickness: 1.5px; }
+.term:hover, .term:focus-visible { color: var(--gold); }
+.term-pop { position: absolute; z-index: 40; left: 0; top: calc(100% + 6px); width: min(300px, 80vw); display: block; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); font-size: 14px; line-height: 1.6; box-shadow: 0 10px 30px rgba(0,0,0,.25); text-align: left; }
+.dialog-line { display: grid; grid-template-columns: 4.2rem minmax(0,1fr); gap: 0.6rem; margin-bottom: 0.7rem; }
+.dialog-line .who { font-weight: 700; color: var(--gold); }
+
+/* 首頁首屏以下的區塊延後排版，降低手機首次載入的樣式與排版成本 */
+.home > section:nth-child(n+3) { content-visibility: auto; contain-intrinsic-size: auto 900px; }

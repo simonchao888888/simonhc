@@ -159,7 +159,7 @@ if (fs.existsSync(dist)) {
     CS.items.forEach((c) => { const h = fs.readFileSync(new URL(c.entry + '/index.html', dist), 'utf8'); assert.ok(h.includes('真實案例與實測分析') && h.includes(c.title.replace(/&/g, '&amp;')), c.entry + ' 研究頁缺案例 ' + c.id); });
     { const h = fs.readFileSync(new URL('rooftop-solar/index.html', dist), 'utf8'); assert.ok(h.includes('本站分析') && h.includes('12.3%'), '研究頁案例分析'); }
     const cs = fs.readFileSync(new URL('cases/index.html', dist), 'utf8'); assert.ok(cs.includes('piform') && cs.includes('id="submit"'));
-    const nl = fs.readFileSync(new URL('newsletter/index.html', dist), 'utf8'); assert.ok(nl.includes('尚未開始寄送'), '週報狀態需誠實');
+    const nl = fs.readFileSync(new URL('newsletter/index.html', dist), 'utf8'); assert.ok(nl.includes('尚未開放訂閱') && !/type="email"/.test(nl.split('id="subscribe"')[1] || ''), '週報狀態需誠實、未開放時不收 Email');
     const lib = fs.readFileSync(new URL('library/index.html', dist), 'utf8'); assert.ok((lib.match(/<select/g) || []).length >= 12, '篩選條件 ≥12');
   });
   ok('不暗示 SPI', () => pages.forEach((p) => { const h = fs.readFileSync(new URL(p + 'index.html', dist), 'utf8'); assert.ok(!/SPI 綜合/.test(h), p); }));

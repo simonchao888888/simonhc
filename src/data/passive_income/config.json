@@ -1,7 +1,8 @@
 {
- "_說明": "publish=true（2026-12-09 Simon 指示上線）：頁面可被索引並進 sitemap；資料不足、待法規確認的研究頁仍為 noindex。lineUrl 填入 LINE 官方帳號網址後導流按鈕才會啟用。",
- "publish": true,
- "lineUrl": null,
- "brand": "Simon 被動收入研究所",
- "brandEn": "Simon Passive Income Lab"
+  "_說明": "publish=true（2026-12-09 Simon 指示上線）：頁面可被索引並進 sitemap；資料不足、待法規確認的研究頁仍為 noindex。lineUrl 填入 LINE 官方帳號網址後導流按鈕才會啟用。 newsletterOpen=false：寄信服務（Resend、SPF/DKIM/DMARC）未實測完成前，訂閱表單停用、不收 Email。",
+  "publish": true,
+  "lineUrl": null,
+  "brand": "Simon 被動收入研究所",
+  "brandEn": "Simon Passive Income Lab",
+  "newsletterOpen": false
 }

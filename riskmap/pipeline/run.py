@@ -5,6 +5,7 @@
 import sys, pathlib, datetime, collections
 from .common import DATA, ROOT, load, dump, now_iso, TZ
 from . import administrative_areas as AA, fire_data_import, news_ingestion, source_verifier, event_deduplicator as DD
+from . import registry_import
 from . import evidence, privacy_filter, review_queue, statistics_builder, public_data_publisher, source_registry, judicial_ingestion
 PUBLIC_OUT = ROOT.parent / 'public' / 'risk-map' / 'data'
 def build(out=PUBLIC_OUT):
@@ -12,8 +13,9 @@ def build(out=PUBLIC_OUT):
     counties, towns = AA.build()
     official = fire_data_import.to_events(load(DATA / 'raw/nfa_official_rows.json'), towns)
     news = news_ingestion.to_events(load(DATA / 'raw/news_hsinchu.json'), towns) + news_ingestion.to_events(load(DATA / 'raw/news_national.json'), towns)
+    registry = registry_import.to_events(load(DATA / 'raw/lvr_disclosures.json'), towns)
     notes = {}
-    for e in official + news:
+    for e in official + news + registry:
         n = source_verifier.verify(e)
         if n: notes[e['event_id']] = n
     withdrawn = load(DATA / 'withdrawn.json')
@@ -21,7 +23,7 @@ def build(out=PUBLIC_OUT):
     pairs, merge_log, merge_pending = DD.resolve(news, official, decisions)
     dump(DATA / 'merge_log.json', merge_log); dump(DATA / 'merge_candidates_pending.json', merge_pending)
     merged_news = {n['event_id'] for n, _ in pairs}; merged = {o['event_id']: DD.merge(n, o) for n, o in pairs}
-    events = [merged.get(o['event_id'], o) for o in official] + [n for n in news if n['event_id'] not in merged_news]
+    events = [merged.get(o['event_id'], o) for o in official] + [n for n in news if n['event_id'] not in merged_news] + registry
     for e in events:
         if e['event_id'] in withdrawn: e['publication_status'] = 'withdrawn'; e['withdraw_reason'] = withdrawn[e['event_id']]['reason']
         e['view'] = evidence.view_of(e); e['evidence'] = evidence.dimensions(e)
@@ -38,7 +40,7 @@ def build(out=PUBLIC_OUT):
     sources = source_registry.SOURCES
     manifest = public_data_publisher.publish(pathlib.Path(out), published, stats, dict(counties=counties, towns=towns), sources, cov, now_iso())
     report = dict(generated_at=now_iso(), data_as_of=manifest['data_as_of'], version=manifest['version'],
-        inputs=dict(official_rows=len(official), news_items=len(news)), merged_pairs=[[o['event_id'], n['event_id']] for n, o in pairs], merge_pending=len(merge_pending), withdrawn=sorted(withdrawn),
+        inputs=dict(official_rows=len(official), news_items=len(news), registry_events=len(registry)), merged_pairs=[[o['event_id'], n['event_id']] for n, o in pairs], merge_pending=len(merge_pending), withdrawn=sorted(withdrawn),
         verification_changes=notes, published=len(published), review_queue=len(queue), review_reasons=perr[:50],
         counties_processed=sorted({e['city_name'] for e in published}), years=sorted({e['year'] for e in published if e['year']}),
         sources=[dict(id=s['id'], status=s['status'], last_success=s['last_success']) for s in sources],

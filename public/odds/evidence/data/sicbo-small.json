@@ -1,0 +1,137 @@
+{
+ "researchId": "sicbo-small",
+ "siteVersion": "V4.1",
+ "buildTime": "2026-12-11T13:32:16.548Z",
+ "sourceCommit": "38e42101111dca58b9c366f2c8a441e7d546c26f",
+ "game": "骰寶",
+ "bet": "小（圍骰通殺）",
+ "ruleVersion": "3 顆骰・216 種結果",
+ "rules": [
+  "小：總和 4–10 且非圍骰，付 1:1；大：11–17 且非圍骰，付 1:1。",
+  "單骰號碼：出現 1 顆付 1:1、2 顆付 2:1、3 顆付 3:1。",
+  "全圍、指定圍骰、點數注的派彩依場館派彩表而定。"
+ ],
+ "officialRule": "尚未取得特定司法管轄區派彩表官方文件",
+ "settlementUnit": "每局初始下注 1 單位",
+ "denominator": "216 種三骰排列",
+ "method": "列舉 216 種結果並逐一結算；結果以精確分數保存。",
+ "methodKind": "精確枚舉",
+ "formulas": [
+  {
+   "title": "通用定義",
+   "tex": "EV = Σ P(結果) × 淨損益；HE = −EV ÷ 初始下注；RTP = 1 − HE（以初始投入為分母）"
+  },
+  {
+   "title": "大小",
+   "tex": "P(小) = 105/216；EV = 105/216 − 111/216 = −6/216"
+  },
+  {
+   "title": "單骰",
+   "tex": "EV = [75·1 + 15·2 + 1·3 − 125] ÷ 216 = −17/216"
+  }
+ ],
+ "inputs": [
+  {
+   "outcome": "未中",
+   "netPerInitialUnit": "-1",
+   "probabilityExact": "37/72"
+  },
+  {
+   "outcome": "淨派彩 1",
+   "netPerInitialUnit": "1",
+   "probabilityExact": "35/72"
+  }
+ ],
+ "results": {
+  "evExact": "-1/36",
+  "houseEdgeExact": "1/36",
+  "ev": -0.027777777777777776,
+  "houseEdge": 0.027777777777777776,
+  "rtp": 0.9722222222222222,
+  "pWin": 0.4861111111111111,
+  "pLoss": 0.513888888888889,
+  "pPush": 0,
+  "sd": 0.9996141230803656
+ },
+ "crossCheck": {
+  "method": "TypeScript × Python（Fraction）",
+  "status": "一致",
+  "detail": "兩套實作的莊家優勢分數逐位相同：1/36"
+ },
+ "publishedComparisons": [],
+ "sources": [],
+ "programs": [
+  "src/engine/games.ts",
+  "python/oi_math.py"
+ ],
+ "tests": {
+  "runAt": "2026-12-11T13:32:16.235Z",
+  "passed": 8,
+  "total": 8,
+  "results": [
+   {
+    "name": "TypeScript 型別檢查",
+    "command": "npx tsc --noEmit",
+    "passed": true,
+    "detail": "0 個型別錯誤",
+    "durationMs": 10210
+   },
+   {
+    "name": "TypeScript 數學引擎單元測試（Vitest）",
+    "command": "npx vitest run",
+    "passed": true,
+    "detail": "57/57 項通過",
+    "durationMs": 5927
+   },
+   {
+    "name": "Python 數學測試（pytest）",
+    "command": "python3 -m pytest -q python/",
+    "passed": true,
+    "detail": "11 項通過",
+    "durationMs": 10960
+   },
+   {
+    "name": "Python Fraction 交叉核算（31 項）重新計算並比對",
+    "command": "python3 python/oi_math.py",
+    "passed": true,
+    "detail": "31 項，與網站使用的 python-crosscheck.json 完全相同",
+    "durationMs": 1080
+   },
+   {
+    "name": "21 點無限副牌模型（Python）重新計算並比對",
+    "command": "python3 python/blackjack_inf.py",
+    "passed": true,
+    "detail": "S17 莊家優勢 0.570388%、H17 0.789211%，與已發布資料相同",
+    "durationMs": 2717
+   },
+   {
+    "name": "三張撲克 Ante/Play C 求解器重新編譯、執行並比對",
+    "command": "cc -O2 python/tcp_solver.c && ./tcp_solver",
+    "passed": true,
+    "detail": "表 A 期望值分子 -13733780 ÷ 407170400，與已發布資料相同",
+    "durationMs": 2014
+   },
+   {
+    "name": "三張撲克 Ante/Play Python（numpy）獨立重算並比對 C 結果",
+    "command": "python3 python/tcp_check.py",
+    "passed": true,
+    "detail": "C 與 Python 結果完全一致",
+    "durationMs": 1072
+   },
+   {
+    "name": "電子撲克 C 求解器重新編譯、執行並比對",
+    "command": "cc -O2 python/vp_solver.c && ./vp_solver",
+    "passed": true,
+    "detail": "9/6 返還率 0.995439044、8/5 0.972984338，與已發布資料相同",
+    "durationMs": 9499
+   }
+  ]
+ },
+ "grade": "A",
+ "status": "條件式成立",
+ "audited": "2026-12-09",
+ "limitations": [
+  "派彩表為假設版本，使用者應以場館公告為準。"
+ ],
+ "corrections": []
+}

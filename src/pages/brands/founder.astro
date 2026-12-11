@@ -1,0 +1,64 @@
+---
+import BrandShell from '../../layouts/BrandShell.astro';
+import { social, liveBrands, href } from '../../lib/brands';
+import { founder } from '../../lib/founder';
+const f = founder as any;
+const specialties = ['中古屋價差', '老屋翻新', '資產活化', '租賃現金流'];
+const facts = [['2010', '開始投資房地產'], ['2025', '起成為全職投資人'], ['250+', '間中古屋買賣實戰'], ['17 年', '科技產業專案業務經驗']];
+const media = f.credentials.filter((c: string) => /共同作者|媒體/.test(c));
+const ld = [{ '@context': 'https://schema.org', '@type': 'Person', name: 'Simon Chao', alternateName: 'Simon 哥', jobTitle: 'SIMON HC 創辦人', image: 'https://simonhc.com/founder.jpg', url: 'https://simonhc.com/brands/founder/', sameAs: [social.facebook, social.youtube, social.instagram], knowsAbout: specialties }];
+---
+<BrandShell title="創辦人 Simon 哥（Simon Chao）｜SIMON HC" description="Simon 哥：2010 年開始投資房地產、2025 年起全職投資，中古屋買賣實戰 250 間以上。專長中古屋價差、老屋翻新、資產活化與租賃現金流。" ogImage="/brands-assets/og-founder.jpg" jsonld={ld}>
+  <section class="fh">
+    <div class="hw fh-g">
+      <figure><img src="/founder.jpg" width="800" height="960" alt="Simon 哥（Simon Chao）形象照" fetchpriority="high" /><figcaption>Simon 本人提供照片，未經 AI 生成或修改臉部</figcaption></figure>
+      <div>
+        <span class="ey">Founder of SIMON HC</span>
+        <h1>Simon 哥<small>Simon Chao</small></h1>
+        <p class="q">「{f.tagline}」</p>
+        <dl class="facts">{facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+        <p class="sp">專長：{specialties.join('・')}</p>
+      </div>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="hw two">
+      <div><span class="ey">Story</span><h2>關於我</h2>{f.intro.map((p: string) => <p>{p}</p>)}</div>
+      <div>
+        <span class="ey">Credentials</span><h2>經歷</h2>
+        <ul class="cl">{f.credentials.map((c: string) => <li>{c}</li>)}</ul>
+        <h3 style="margin-top:28px">媒體與著作</h3>
+        <ul class="cl">{media.map((c: string) => <li>{c}</li>)}</ul>
+        <p class="sm">公開演講紀錄整理中。以上實績以 Simon 確認的版本為準，各網站共用同一份創辦人資料。</p>
+      </div>
+    </div>
+  </section>
+  <section class="sec alt">
+    <div class="hw">
+      <span class="ey">Work</span><h2>研究與內容入口</h2>
+      <div class="ent">
+        {liveBrands.filter((b) => !b.independent).map((b) => <a href={href(b.canonical_url)} data-ev="brand_switch"><b>{b.brand_name}</b><span>{b.description}</span></a>)}
+        <a href="/viewpoint/"><b>Simon 哥觀點</b><span>房市新聞的個人評論與實戰看法。</span></a>
+        <a href={social.facebook} target="_blank" rel="me noopener" data-ev="facebook_click"><b>Facebook 粉絲專頁</b><span>每天的房市觀察與買房踩雷提醒。</span></a>
+        <a href={social.youtube} target="_blank" rel="me noopener"><b>YouTube 頻道</b><span>房市新聞與買房實戰的影片解說。</span></a>
+      </div>
+      <p class="sm" style="margin-top:24px">媒體採訪與合作洽詢：<a href={`mailto:${social.email}`}>{social.email}</a></p>
+    </div>
+  </section>
+</BrandShell>
+<style>
+  .fh{background:#0B1F33;color:#E9E4D8;padding:clamp(40px,6vw,80px) 0}
+  .fh-g{display:grid;grid-template-columns:360px 1fr;gap:clamp(24px,5vw,64px);align-items:center}
+  .fh figure{margin:0}.fh img{border-radius:4px;aspect-ratio:5/6;object-fit:cover}.fh figcaption{font-size:12px;color:#A9B4BF;margin-top:8px}
+  .fh h1{color:#fff;font-size:clamp(40px,5vw,60px);margin:0}.fh h1 small{display:block;font-family:'Noto Sans TC',sans-serif;font-size:16px;letter-spacing:.2em;color:#C9A96E;margin-top:6px}
+  .q{font-family:'Noto Serif TC',serif;font-size:clamp(22px,2.6vw,30px);color:#C9A96E;margin:20px 0}
+  .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0}.facts div{border-top:1px solid #3A5670;padding-top:10px}
+  .facts dt{font-family:'Noto Serif TC',serif;font-size:30px;color:#fff;font-weight:700}.facts dd{margin:0;font-size:14px;color:#C9D2DA}
+  .sp{color:#C9D2DA;margin-top:18px}
+  .two{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(24px,5vw,64px)}
+  .cl{padding-left:20px}.cl li{margin:6px 0}.sm{font-size:14px;color:var(--mute)}
+  .ent{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .ent a{display:block;padding:20px;border:1px solid var(--line);border-radius:6px;background:var(--ivory);text-decoration:none;color:var(--ink)}
+  .ent a:hover{border-color:var(--gold)}.ent b{display:block;color:var(--navy);font-size:17px}.ent span{font-size:14px;color:var(--mute)}
+  @media(max-width:860px){.fh-g,.two{grid-template-columns:1fr}.fh figure{max-width:280px}.facts{grid-template-columns:1fr 1fr}.ent{grid-template-columns:1fr}}
+</style>

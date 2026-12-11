@@ -5,7 +5,7 @@ def publisher_key(p):
     p = re.sub(r'（.*?）|\(.*?\)', '', p or '').strip()
     p = re.sub(r'^(經|via)', '', p)
     alias = {'聯合報':'聯合', '聯合新聞網':'聯合', '經濟日報':'聯合', '中國時報':'中時', '中時新聞網':'中時', '工商時報':'中時',
-             '自由時報':'自由', '自由時報電子報':'自由', 'Yahoo奇摩新聞':'Yahoo', 'ETtoday':'ETtoday', 'ETtoday新聞雲':'ETtoday'}
+             '自由時報':'自由', '自由時報電子報':'自由', 'Taipei Times':'自由', '公視新聞網':'公視', '公共電視':'公視', 'Yahoo奇摩新聞':'Yahoo', 'ETtoday':'ETtoday', 'ETtoday新聞雲':'ETtoday'}
     return alias.get(p, p)
 # 轉載平台與入口網站：內容多為其他媒體或通訊社稿件，不算獨立來源
 AGGREGATORS = {'Yahoo', 'Yahoo奇摩新聞', 'PChome 新聞', 'PChome新聞', 'MSN', 'LINE TODAY', '台灣英文新聞', '新浪新聞',

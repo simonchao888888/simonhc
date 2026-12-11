@@ -1,0 +1,238 @@
+{
+ "researchId": "tcp-ante-C",
+ "siteVersion": "V4.1",
+ "buildTime": "2026-12-11T13:32:16.548Z",
+ "sourceCommit": "38e42101111dca58b9c366f2c8a441e7d546c26f",
+ "game": "三張撲克",
+ "bet": "Ante＋Play（Ante Bonus 表 C：4-3-1）",
+ "ruleVersion": "馬里蘭州 Standard Rules v1.4・Q 高達標・Ante Bonus 表 C",
+ "rules": [
+  "Pair Plus：對子以上即依派彩表付款，與莊家牌無關。",
+  "三張牌排序：同花順 > 三條 > 順子 > 同花 > 對子 > 高牌（三張牌時順子比同花稀有）；A-K-Q 為最大順子、A-2-3 為最小順子（馬里蘭規則 Ch.6）。",
+  "Ante/Play：看牌後選擇下與 Ante 等額的 Play 跟注，或放棄並輸掉 Ante（Ch.11 §B–C）。",
+  "莊家需 Q 高以上才「達標」；未達標時 Ante 付 1:1、Play 退回；達標時比牌，玩家勝則 Ante、Play 各付 1:1，莊家勝則兩注皆輸，平手退回（Ch.11 §D(3)）。",
+  "Ante Bonus：只要有下 Play，不論是否勝過莊家，依表 A（5-4-1）、B（5-3-1）或 C（4-3-1）支付同花順／三條／順子（Ch.12 §B）。"
+ ],
+ "officialRule": "Maryland Lottery and Gaming《Three Card Poker Standard Rules》v1.4（Ch.6、Ch.11、Ch.12）",
+ "settlementUnit": "每局初始 Ante 1 單位（跟注時再投入 Play 1 單位）",
+ "denominator": "Pair Plus：C(52,3) = 22,100；Ante/Play：22,100 × C(49,3) = 22,100 × 18,424 = 407,170,400 種組合",
+ "method": "Pair Plus：TypeScript 與 Python 各自列舉 22,100 手牌。Ante/Play：C 語言求解器（python/tcp_solver.c，約 2 秒）枚舉 407,170,400 種組合，逐手決定是否跟注；Python＋numpy（python/tcp_check.py）以不同的牌型判斷寫法獨立重算，期望值分子逐位相同。",
+ "methodKind": "精確求解",
+ "formulas": [
+  {
+   "title": "通用定義",
+   "tex": "EV = Σ P(結果) × 淨損益；HE = −EV ÷ 初始下注；RTP = 1 − HE（以初始投入為分母）"
+  },
+  {
+   "title": "Pair Plus EV",
+   "tex": "EV = Σ 派彩ₖ·Nₖ/22100 − 16440/22100"
+  },
+  {
+   "title": "單手跟注期望值",
+   "tex": "E[跟注 | 手牌 h] = Σ_莊家牌 [未達標·(1+B) + 勝·(2+B) + 負·(B−2) + 平·B] ÷ 18,424",
+   "note": "B 為該手牌的 Ante Bonus 倍數；不跟注的淨損益固定為 −1。"
+  },
+  {
+   "title": "最佳策略",
+   "tex": "跟注 ⇔ E[跟注 | h] > −1（精確整數比較）→ 結果為 Q-6-4 以上"
+  },
+  {
+   "title": "以總投入計",
+   "tex": "HE_總投入 = −EV ÷ (1 + P(跟注))，P(跟注) = 14,900/22,100"
+  }
+ ],
+ "inputs": [
+  {
+   "outcome": "淨 0",
+   "netPerInitialUnit": "0",
+   "probabilityExact": "7788/12724075"
+  },
+  {
+   "outcome": "淨 +1",
+   "netPerInitialUnit": "1",
+   "probabilityExact": "20239773/101792600"
+  },
+  {
+   "outcome": "淨 +2",
+   "netPerInitialUnit": "2",
+   "probabilityExact": "5693647/25448150"
+  },
+  {
+   "outcome": "淨 +3",
+   "netPerInitialUnit": "3",
+   "probabilityExact": "320553/14541800"
+  },
+  {
+   "outcome": "淨 +4",
+   "netPerInitialUnit": "4",
+   "probabilityExact": "18069/25448150"
+  },
+  {
+   "outcome": "淨 +5",
+   "netPerInitialUnit": "5",
+   "probabilityExact": "232993/101792600"
+  },
+  {
+   "outcome": "淨 +6",
+   "netPerInitialUnit": "6",
+   "probabilityExact": "154261/101792600"
+  },
+  {
+   "outcome": "淨 -2",
+   "netPerInitialUnit": "-2",
+   "probabilityExact": "5695427/25448150"
+  },
+  {
+   "outcome": "淨 -1",
+   "netPerInitialUnit": "-1",
+   "probabilityExact": "16615413/50896300"
+  }
+ ],
+ "results": {
+  "evExact": "-778809/20358520",
+  "houseEdgeExact": "778809/20358520",
+  "ev": -0.03825469631387743,
+  "houseEdge": 0.03825469631387743,
+  "rtp": 0.9617453036861227,
+  "pWin": 0.44912657698103786,
+  "pLoss": 0.5502613549511458,
+  "pPush": 0.000612068067816324,
+  "sd": 1.6234280482933803
+ },
+ "crossCheck": {
+  "method": "C × Python（numpy）",
+  "status": "一致",
+  "detail": "期望值分子 -15576180 ÷ 407,170,400 兩套實作相同。"
+ },
+ "publishedComparisons": [
+  {
+   "sourceId": "woo-tcp",
+   "locator": "Ante Bonus 表 2（4-3-1）",
+   "metric": "莊家優勢",
+   "claimedPct": 3.83,
+   "digits": 2,
+   "source": "https://wizardofodds.com/games/three-card-poker/",
+   "ours": 3.83,
+   "match": true
+  }
+ ],
+ "sources": [
+  {
+   "id": "md-tcp",
+   "title": "Three Card Poker Standard Rules（Version 1.4）",
+   "publisher": "Maryland Lottery and Gaming Control Agency",
+   "url": "https://www.mdgaming.com/wp-content/uploads/2026/04/Three-Card-Poker-Standard-Rules-Version-1.4-accessible.pdf",
+   "type": "官方規則",
+   "accessed": "2026-12-10",
+   "support": {
+    "checked": "2026-12-10",
+    "verdict": "支持",
+    "locator": "Ch.6 §B、§D；Ch.11 §B–D(3)；Ch.12 §B",
+    "claim": "牌型順序、A-2-3 最小順子、Q 高達標、Ante/Play 結算、Ante Bonus 表 A/B/C（5-4-1、5-3-1、4-3-1）",
+    "method": "以網頁讀取工具取得原文後逐項比對"
+   }
+  },
+  {
+   "id": "woo-tcp",
+   "title": "Three Card Poker",
+   "publisher": "Wizard of Odds",
+   "url": "https://wizardofodds.com/games/three-card-poker/",
+   "type": "第三方研究",
+   "accessed": "2026-12-10",
+   "support": {
+    "checked": "2026-12-10",
+    "verdict": "支持",
+    "locator": "Ante Bonus 表格",
+    "claim": "5-4-1 為 3.37%（風險元素 2.01%）、5-3-1 為 3.61%、4-3-1 為 3.83%；Q-6-4 以上跟注",
+    "method": "以網頁讀取工具取得原文後逐項比對"
+   }
+  }
+ ],
+ "programs": [
+  "src/engine/games.ts",
+  "python/oi_math.py",
+  "python/tcp_solver.c",
+  "python/tcp_check.py"
+ ],
+ "tests": {
+  "runAt": "2026-12-11T13:32:16.235Z",
+  "passed": 8,
+  "total": 8,
+  "results": [
+   {
+    "name": "TypeScript 型別檢查",
+    "command": "npx tsc --noEmit",
+    "passed": true,
+    "detail": "0 個型別錯誤",
+    "durationMs": 10210
+   },
+   {
+    "name": "TypeScript 數學引擎單元測試（Vitest）",
+    "command": "npx vitest run",
+    "passed": true,
+    "detail": "57/57 項通過",
+    "durationMs": 5927
+   },
+   {
+    "name": "Python 數學測試（pytest）",
+    "command": "python3 -m pytest -q python/",
+    "passed": true,
+    "detail": "11 項通過",
+    "durationMs": 10960
+   },
+   {
+    "name": "Python Fraction 交叉核算（31 項）重新計算並比對",
+    "command": "python3 python/oi_math.py",
+    "passed": true,
+    "detail": "31 項，與網站使用的 python-crosscheck.json 完全相同",
+    "durationMs": 1080
+   },
+   {
+    "name": "21 點無限副牌模型（Python）重新計算並比對",
+    "command": "python3 python/blackjack_inf.py",
+    "passed": true,
+    "detail": "S17 莊家優勢 0.570388%、H17 0.789211%，與已發布資料相同",
+    "durationMs": 2717
+   },
+   {
+    "name": "三張撲克 Ante/Play C 求解器重新編譯、執行並比對",
+    "command": "cc -O2 python/tcp_solver.c && ./tcp_solver",
+    "passed": true,
+    "detail": "表 A 期望值分子 -13733780 ÷ 407170400，與已發布資料相同",
+    "durationMs": 2014
+   },
+   {
+    "name": "三張撲克 Ante/Play Python（numpy）獨立重算並比對 C 結果",
+    "command": "python3 python/tcp_check.py",
+    "passed": true,
+    "detail": "C 與 Python 結果完全一致",
+    "durationMs": 1072
+   },
+   {
+    "name": "電子撲克 C 求解器重新編譯、執行並比對",
+    "command": "cc -O2 python/vp_solver.c && ./vp_solver",
+    "passed": true,
+    "detail": "9/6 返還率 0.995439044、8/5 0.972984338，與已發布資料相同",
+    "durationMs": 9499
+   }
+  ]
+ },
+ "grade": "S",
+ "status": "官方規則＋獨立精確計算",
+ "audited": "2026-12-10",
+ "limitations": [
+  "Pair Plus 派彩表依場館，本站列出的兩版未取得特定場館官方文件。",
+  "Ante/Play 依馬里蘭州 Standard Rules v1.4；其他司法管轄區的 Ante Bonus 表或 Six Card Bonus 未納入。",
+  "假設單一玩家與莊家對局，不研究玩家之間交換牌資訊（屬違規行為）。"
+ ],
+ "corrections": [
+  {
+   "date": "2026-12-10",
+   "text": "V3.1：Ante/Play 由「仍未確認」改為官方規則＋C／Python 雙實作精確枚舉（S 級）。"
+  },
+  {
+   "date": "2026-12-10",
+   "text": "V3.1｜三張撲克 Ante/Play：仍未確認 → 表 A 3.3730%、表 B 3.6083%、表 C 3.8255%（以 Ante 計，S 級）（依馬里蘭州官方規則完成 407,170,400 種組合的 C／Python 雙實作精確枚舉，最佳跟注門檻為 Q-6-4。）"
+  }
+ ]
+}

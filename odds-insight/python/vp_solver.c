@@ -40,6 +40,7 @@ static int category(const int *c) {
   return NOTHING;
 }
 
+static char *i128(__int128 v, char *b) { char t[64]; int n = 0, neg = v < 0; if (neg) v = -v; do { t[n++] = (char)('0' + (int)(v % 10)); v /= 10; } while (v); int k = 0; if (neg) b[k++] = '-'; while (n) b[k++] = t[--n]; b[k] = 0; return b; }
 static int64_t rank_of(const int *c, int k) { int64_t x = 0; for (int i = 0; i < k; i++) x += C[c[i]][i + 1]; return x; }
 
 int main(void) {
@@ -66,39 +67,61 @@ int main(void) {
       for (int t = 0; t < TABLES; t++) T[t][k][r] += PAY[t][g];
     }
   }
-  /* pass 2: every dealt hand, every hold, inclusion–exclusion over discarded cards */
-  double total[2] = {0, 0};
-  int64_t holdHist[2][6] = {{0}};
+  /* pass 1b: 每個子集合的「最終牌型」次數（只用於最佳保留的牌型分布） */
+  int32_t *G[6];
+  for (int k = 0; k <= 5; k++) G[k] = calloc((size_t)C[52][k] * NCAT, sizeof(int32_t));
   for (c[0] = 0; c[0] < 52; c[0]++) for (c[1] = c[0] + 1; c[1] < 52; c[1]++) for (c[2] = c[1] + 1; c[2] < 52; c[2]++)
   for (c[3] = c[2] + 1; c[3] < 52; c[3]++) for (c[4] = c[3] + 1; c[4] < 52; c[4]++) {
-    int64_t sv[2][32]; int sz[32];
+    int g = cat[rank_of(c, 5)];
     for (int m = 0; m < 32; m++) {
       int sub[5], k = 0; for (int i = 0; i < 5; i++) if (m >> i & 1) sub[k++] = c[i];
-      int64_t r = rank_of(sub, k); sz[m] = k;
-      for (int t = 0; t < TABLES; t++) sv[t][m] = T[t][k][r];
-    }
-    for (int t = 0; t < TABLES; t++) {
-      double best = -1; int bestk = 0;
-      for (int H = 0; H < 32; H++) {
-        int D = 31 & ~H; int64_t sum = 0;
-        for (int S = D;; S = (S - 1) & D) { /* subsets of discards */
-          int bits = __builtin_popcount(S);
-          sum += (bits & 1 ? -1 : 1) * sv[t][H | S];
-          if (S == 0) break;
-        }
-        double ev = (double)sum / (double)C[47][5 - sz[H]];
-        if (ev > best) { best = ev; bestk = sz[H]; }
-      }
-      total[t] += best; holdHist[t][bestk]++;
+      G[k][rank_of(sub, k) * NCAT + g]++;
     }
   }
-  printf("{\n  \"dealt_hands\": %lld,\n  \"dealt_categories\": {", (long long)C[52][5]);
+  /* 共同分母 L = lcm(C(47,0..5))，所有累加以 __int128 精確整數進行 */
+  __int128 L = 1; for (int k = 0; k <= 5; k++) { __int128 a = L, b = C[47][k]; while (b) { __int128 t2 = a % b; a = b; b = t2; } L = L / a * C[47][k]; }
+  __int128 rtpNum[2] = {0, 0}, catNum[2][NCAT];
+  memset(catNum, 0, sizeof catNum);
+  int64_t holdHist[2][6] = {{0}}; int64_t ties[2] = {0, 0};
+  for (c[0] = 0; c[0] < 52; c[0]++) for (c[1] = c[0] + 1; c[1] < 52; c[1]++) for (c[2] = c[1] + 1; c[2] < 52; c[2]++)
+  for (c[3] = c[2] + 1; c[3] < 52; c[3]++) for (c[4] = c[3] + 1; c[4] < 52; c[4]++) {
+    int64_t sv[2][32], rk[32]; int sz[32];
+    for (int m = 0; m < 32; m++) {
+      int sub[5], k = 0; for (int i = 0; i < 5; i++) if (m >> i & 1) sub[k++] = c[i];
+      rk[m] = rank_of(sub, k); sz[m] = k;
+      for (int t = 0; t < TABLES; t++) sv[t][m] = T[t][k][rk[m]];
+    }
+    for (int t = 0; t < TABLES; t++) {
+      int64_t bestSum = 0; int bestH = -1, bestN = 1;
+      for (int H = 0; H < 32; H++) {
+        int D = 31 & ~H; int64_t sum = 0;
+        for (int S = D;; S = (S - 1) & D) { int bits = __builtin_popcount(S); sum += (bits & 1 ? -1 : 1) * sv[t][H | S]; if (S == 0) break; }
+        int n = (int)C[47][5 - sz[H]];
+        /* 精確比較 sum/n 與 bestSum/bestN */
+        __int128 lhs = (__int128)sum * bestN, rhs = (__int128)bestSum * n;
+        if (bestH < 0 || lhs > rhs) { bestSum = sum; bestH = H; bestN = n; }
+        else if (lhs == rhs) ties[t]++;
+      }
+      holdHist[t][sz[bestH]]++;
+      rtpNum[t] += (__int128)bestSum * (L / bestN);
+      int D = 31 & ~bestH;
+      for (int g = 0; g < NCAT; g++) {
+        int64_t cnt = 0;
+        for (int S = D;; S = (S - 1) & D) { int bits = __builtin_popcount(S); int M = bestH | S; cnt += (bits & 1 ? -1 : 1) * (int64_t)G[sz[M]][rk[M] * NCAT + g]; if (S == 0) break; }
+        catNum[t][g] += (__int128)cnt * (L / bestN);
+      }
+    }
+  }
+  char buf[64];
+  printf("{\n  \"dealt_hands\": %lld,\n  \"common_den\": \"%s\",\n  \"dealt_categories\": {", (long long)C[52][5], i128(L * C[52][5], buf));
   for (int g = 0; g < NCAT; g++) printf("%s\"%s\": %lld", g ? ", " : "", NAMES[g], (long long)catCount[g]);
   printf("},\n");
   for (int t = 0; t < TABLES; t++) {
-    printf("  \"%s\": {\"rtp\": %.9f, \"house_edge\": %.9f, \"best_hold_size_counts\": [", TNAME[t], total[t] / C[52][5], 1 - total[t] / C[52][5]);
+    printf("  \"%s\": {\"rtp\": %.9f, \"house_edge\": %.9f, \"rtp_num\": \"%s\", \"tie_decisions\": %lld, \"best_hold_size_counts\": [", TNAME[t], (double)rtpNum[t] / (double)(L * C[52][5]), 1 - (double)rtpNum[t] / (double)(L * C[52][5]), i128(rtpNum[t], buf), (long long)ties[t]);
     for (int k = 0; k <= 5; k++) printf("%s%lld", k ? ", " : "", (long long)holdHist[t][k]);
-    printf("]}%s\n", t + 1 < TABLES ? "," : "");
+    printf("], \"final_category_num\": {");
+    for (int g = 0; g < NCAT; g++) printf("%s\"%s\": \"%s\"", g ? ", " : "", NAMES[g], i128(catNum[t][g], buf));
+    printf("}}%s\n", t + 1 < TABLES ? "," : "");
   }
   printf("}\n");
   return 0;

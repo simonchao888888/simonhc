@@ -255,8 +255,11 @@ describe('大六輪與電子撲克', () => {
     expect(vp['8/5'].rtp).toBeCloseTo(0.972984, 6);
     expect(Object.values(vp.dealt_categories).reduce((a, b) => a + b, 0)).toBe(2598960);
   });
-  it('每一個已發布結果都有 Python 獨立核算（覆蓋率 100%）', () => {
-    for (const s of ALL_SPECS) expect(Object.keys(py), s.id).toContain(s.id);
+  it('每一個已發布結果都有第二套獨立實作；唯一例外是電子撲克（明確標示為單一實作＋第三方對照）', () => {
+    const rows = researchRows().filter((r) => r.formal);
+    expect(rows.length).toBe(ALL_SPECS.length);
+    for (const r of rows) expect(r.crossCheck?.status, r.id).not.toBe('不一致');
+    expect(rows.filter((r) => r.crossCheck?.status !== '一致').map((r) => r.id).sort()).toEqual(['video-poker-job-8-5', 'video-poker-job-9-6']);
   });
 });
 
@@ -266,5 +269,81 @@ describe('預先計算快照', () => {
     const live = enumerateBaccaratLive(8), snap = enumerateBaccarat(8);
     for (const k of ['total', 'banker', 'player', 'tie', 'bankerWin3Card7', 'playerWin3Card8', 'bankerWinWith6'] as const) expect(snap[k]).toBe(live[k]);
     expect(snap.tieByTotal).toEqual(live.tieByTotal);
+  });
+});
+
+import { blackjackOutcomesLive, toSnapshot } from './blackjack';
+import bjSnap from '../data/blackjack-inf.json';
+import bjPy from '../data/blackjack-python.json';
+import tcpC from '../data/tcp-solver.json';
+import tcpPy from '../data/tcp-python.json';
+import { researchRows, researchStats, claimMatches } from '../data/research-db';
+import { publishGate } from '../data/publish';
+import { allPaths } from '../lib/paths';
+describe('V3.1 新增研究', () => {
+  it('21 點：快照與重新精確計算逐項相同，且與 Python 的期望值分數相同', () => {
+    for (const v of ['s17', 'h17'] as const) {
+      expect(toSnapshot(blackjackOutcomesLive(v))).toEqual((bjSnap as Record<string, unknown>)[v]);
+      expect(compute(`blackjack-inf-${v}`).a.houseEdge.toString()).toBe((bjPy as unknown as Record<string, { house_edge: string }>)[`blackjack-inf-${v}`].house_edge);
+    }
+  });
+  it('21 點 S17：機率合計為 1，莊家優勢 0.5704%，天生 21 點機率 8/169 反映在 +1.5 結果中', () => {
+    const r = compute('blackjack-inf-s17');
+    expect(r.a.probSumOk).toBe(true);
+    expect((r.a.houseEdge.toNumber() * 100).toFixed(4)).toBe('0.5704');
+    expect(r.outcomes.find((o) => o.net.eq(Q.of(3, 2)))).toBeTruthy();
+  });
+  it('三張撲克 Ante/Play：C 與 Python 期望值分子相同；表 A = 3.3730%，以總投入計 = 2.0147%', () => {
+    for (const t of ['A', 'B', 'C'] as const) expect((tcpC as Record<string, { ev_num: number }>)[t].ev_num).toBe((tcpPy as Record<string, { ev_num: number }>)[t].ev_num);
+    const a = compute('tcp-ante-A').a;
+    expect(a.probSumOk).toBe(true);
+    expect((a.houseEdge.toNumber() * 100).toFixed(4)).toBe('3.3730');
+    expect(((a.houseEdge.toNumber() / (1 + 14900 / 22100)) * 100).toFixed(4)).toBe('2.0147');
+  });
+  it('電子撲克：最終牌型分布合計為 1，RTP 與求解器的浮點輸出一致', () => {
+    const r = compute('video-poker-job-9-6');
+    expect(r.a.probSumOk).toBe(true);
+    expect(r.a.rtp.toNumber()).toBeCloseTo(vp['9/6'].rtp, 9);
+    expect(compute('video-poker-job-8-5').a.rtp.toNumber()).toBeCloseTo(vp['8/5'].rtp, 9);
+  });
+  it('第三方公布值對照全部一致', () => {
+    for (const r of researchRows()) for (const c of r.claims) expect(claimMatches(r, c)?.match, `${r.id} ${c.sourceId}`).toBe(true);
+  });
+});
+
+describe('統一統計口徑', () => {
+  it('各項統計之間互相一致', () => {
+    const st = researchStats(), rows = researchRows();
+    expect(st.records).toBe(rows.length);
+    expect(st.formalRecords + st.unconfirmed).toBe(st.records);
+    expect(st.fullMetrics + st.partialMetrics + st.unconfirmed).toBe(st.records);
+    expect(Object.values(st.grades).reduce((a, b) => a + b, 0)).toBe(st.records);
+    expect(st.grades.D).toBe(st.unconfirmed);
+    expect(st.dualTsPy + st.dualCPy).toBe(st.dualImpl);
+    expect(st.topicsComplete + st.topicsPartial + st.topicsInProgress + st.topicsCatalog).toBe(st.topicsTotal);
+    expect(st.mismatches).toBe(0);
+  });
+});
+
+describe('正式發布清單（品質閘門）', () => {
+  it('Demo 與功能頁不索引；完整研究、S/A 研究證據、已發布課程才索引', () => {
+    for (const p of ['/admin', '/dashboard', '/membership', '/newsletter', '/audit', '/404']) expect(publishGate(p).indexable, p).toBe(false);
+    expect(publishGate('/games/baccarat').indexable).toBe(true);
+    expect(publishGate('/games/pachinko/').indexable).toBe(false);
+    expect(publishGate('/evidence/tcp-ante-A').indexable).toBe(true);
+    expect(publishGate('/evidence/not-exist').indexable).toBe(false);
+  });
+  it('所有路徑不重複，且研究證據頁涵蓋每一筆正式研究', () => {
+    const ps = allPaths();
+    expect(new Set(ps).size).toBe(ps.length);
+    for (const r of researchRows().filter((x) => x.formal)) expect(ps).toContain(`/evidence/${r.id}`);
+  });
+});
+
+import { THREE_CARD_COUNTS } from './games';
+describe('三張牌分類快照', () => {
+  it('快照與重新列舉 22,100 手的結果相同', () => {
+    const k = enumerateThreeCard() as unknown as Record<string, number>;
+    for (const [key, v] of Object.entries(THREE_CARD_COUNTS)) expect(k[key], key).toBe(v);
   });
 });

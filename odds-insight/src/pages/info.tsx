@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { useSeo } from '../lib/router';
 import { LogoFull, LogoMark } from '../components/art';
 import { Btn, GradeBadge, Notice, PageHead, Panel, Section, StatusPill, Wrap } from '../components/ui';
-import { SOURCES, type SourceType } from '../data/sources';
+import { SOURCES, SOURCE_SUPPORT, type SourceType } from '../data/sources';
+import { researchStats } from '../data/research-db';
 import { CHANGELOG } from '../data/content';
 import { GRADE_INFO, type Grade } from '../data/games';
 import { ExternalLink } from 'lucide-react';
@@ -13,8 +14,8 @@ export function Methodology() {
     ['原始資料', '優先取得官方規則文件（司法管轄區公告的 Rules of the Game）、官方會員條款與官方機關公告。'],
     ['AI A／B／C 獨立研究', '多個模型各自研究；不互相參考、不以多數決當成事實。（目前為本地 Demo，未串接 API。）'],
     ['規則正規化', '把每個說法轉成同一格式：地區、規則版本、生效日期、完整結算單位、玩家決策假設、派彩定義、計算分母。'],
-    ['獨立數學核算', 'TypeScript BigInt 精確枚舉＋Python Fraction 機率樹兩套獨立實作，結果必須逐位相同。'],
-    ['官方來源驗證', '逐條比對官方規則（例如百家樂補牌表與派彩），記錄查核日期。'],
+    ['獨立數學核算', 'TypeScript BigInt 精確枚舉＋Python Fraction 機率樹兩套獨立實作；大型枚舉（電子撲克、三張撲克 Ante/Play）使用 C 語言求解器，並盡可能以 Python 再算一次。結果必須逐位相同。'],
+    ['來源原文核對', '讀取來源原文，記錄「哪一章節寫了什麼」，再與數學引擎比對；只有網址存在不算通過。'],
     ['差異裁定', '一致／版本不同均可能成立／公式或分類錯誤／來源不支持／仍未確認。'],
     ['人工審稿', '確認條件、措辭與限制。本站不冒稱具名審稿或學術背書。'],
     ['正式發布與公開修正', '發布後若發現錯誤，於修正紀錄公開前後差異與原因；重大修正不放在付費牆後。'],
@@ -25,6 +26,7 @@ export function Methodology() {
       <Wrap className="py-10">
         <ol className="grid gap-3 md:grid-cols-2">{steps.map(([t, d], i) => <li key={t} className="flex gap-4 rounded-xl border border-line bg-panel p-5"><span className="num grid h-9 w-9 shrink-0 place-items-center rounded-full border border-gold text-gold">{i + 1}</span><div><div className="font-semibold">{t}</div><p className="mt-1 text-sm text-mute">{d}</p></div></li>)}</ol>
       </Wrap>
+      <StatsBlock />
       <Section className="border-t border-line" title="研究證據評級" lead="評級代表證據品質，不代表遊戲獲利能力。">
         <div className="grid gap-3 md:grid-cols-5">{(Object.keys(GRADE_INFO) as Grade[]).map((g) => <Panel key={g} className="p-5"><GradeBadge g={g} compact /><p className="mt-3 text-sm">{GRADE_INFO[g].desc}</p></Panel>)}</div>
       </Section>
@@ -39,6 +41,27 @@ export function Methodology() {
   );
 }
 
+function StatsBlock() {
+  const st = researchStats();
+  const items: [string, string, string][] = [
+    ['研究主題總數', `${st.topicsTotal}`, `${st.categories} 大分類的研究目錄；目錄存在不代表已完成。`],
+    ['完整研究主題', `${st.topicsComplete}`, `狀態為「研究完成」的主題；另有 ${st.topicsPartial} 個部分完成、${st.topicsInProgress} 個研究中、${st.topicsCatalog} 個只在目錄。`],
+    ['研究資料筆數', `${st.records}`, `研究終端的每一列：${st.formalRecords} 筆已計算＋${st.unconfirmed} 筆仍未確認。`],
+    ['完成全部數學指標', `${st.fullMetrics}`, '淨贏、淨輸、打平、期望值、莊家優勢、RTP、標準差 7 項都有值。'],
+    ['僅完成部分指標', `${st.partialMetrics}`, '有部分指標但不完整的資料。'],
+    ['雙實作逐位一致', `${st.dualImpl}`, `第二套獨立程式的精確分數完全相同：TypeScript × Python ${st.dualTsPy} 筆、C × Python ${st.dualCPy} 筆。`],
+    ['C 語言求解器', `${st.cSolver}`, '以 C 求解器完成大型枚舉的資料筆數（與上一項可重疊）。'],
+    ['證據評級 S／A／B／C／D', `${st.grades.S}／${st.grades.A}／${st.grades.B}／${st.grades.C}／${st.grades.D}`, 'D 級即仍未確認的項目。'],
+    ['仍未確認', `${st.unconfirmed}`, '缺少規則、來源或模型的項目，不以推測值填補。'],
+  ];
+  return (
+    <Section id="stats" className="border-t border-line" title="統計口徑" lead="首頁、研究終端、研究證據中心與後台都使用同一份統計函式（src/data/research-db.ts 的 researchStats），數字不會各說各話。">
+      <div className="overflow-hidden rounded-xl border border-line bg-panel"><table className="stack text-sm"><thead><tr><th>統計項目</th><th className="r">目前數值</th><th>定義</th></tr></thead>
+        <tbody>{items.map(([a, b, c]) => <tr key={a}><td data-l="項目" className="font-medium">{a}</td><td data-l="數值" className="r num text-gold">{b}</td><td data-l="定義" className="text-mute">{c}</td></tr>)}</tbody></table></div>
+    </Section>
+  );
+}
+
 export function Sources() {
   useSeo({ title: '原始資料來源', description: '勝算研究室引用的全部原始資料來源、類型、用途、狀態與查核日期。', path: '/sources', breadcrumb: [{ name: '原始資料來源', path: '/sources' }] });
   const [t, setT] = useState<'全部' | SourceType>('全部');
@@ -46,11 +69,11 @@ export function Sources() {
   const list = SOURCES.filter((s) => t === '全部' || s.type === t);
   return (
     <>
-      <PageHead kicker="TRUST" title="原始資料來源" lead={`共 ${SOURCES.length} 筆，全部為實際查證過的網址。「待人工點閱」表示網址已確認存在，但內容尚未由人工逐頁閱讀。`} crumbs={[{ name: '原始資料來源', path: '/sources' }]} />
+      <PageHead kicker="TRUST" title="原始資料來源" lead={`共 ${SOURCES.length} 筆。「原文支持」欄記錄本站讀取原文後，確認哪一章節支持哪個規則或數字（${Object.keys(SOURCE_SUPPORT).length} 筆）；其餘只確認網址存在，尚未逐段核對。「已被官方來源取代」的第三方文章只保留為歷史紀錄。`} crumbs={[{ name: '原始資料來源', path: '/sources' }]} />
       <Wrap className="py-8">
         <div className="mb-5 flex flex-wrap gap-2">{types.map((x) => <button key={x} onClick={() => setT(x)} className={`min-h-[40px] rounded-full border px-4 text-sm ${t === x ? 'border-gold text-gold' : 'border-line text-mute'}`}>{x}</button>)}</div>
-        <div className="overflow-hidden rounded-xl border border-line bg-panel"><div className="scroll-x"><table className="stack min-w-[860px] text-sm"><thead><tr><th>來源</th><th>類型</th><th>用途</th><th>狀態</th><th>查核</th></tr></thead>
-          <tbody>{list.map((s) => <tr key={s.id}><td data-l="來源"><a href={s.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-medium text-blue hover:underline">{s.title}<ExternalLink size={12} /></a><div className="text-xs text-mute">{s.publisher}</div></td><td data-l="類型">{s.type}</td><td data-l="用途" className="text-mute">{s.usedFor}</td><td data-l="狀態"><StatusPill s={s.status} /></td><td data-l="查核" className="num">{s.accessed}</td></tr>)}</tbody></table></div></div>
+        <div className="overflow-hidden rounded-xl border border-line bg-panel"><div className="scroll-x"><table className="stack min-w-[860px] text-sm"><thead><tr><th>來源</th><th>類型</th><th>用途</th><th>狀態</th><th>原文支持</th><th>查核</th></tr></thead>
+          <tbody>{list.map((s) => <tr key={s.id}><td data-l="來源"><a href={s.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-medium text-blue hover:underline">{s.title}<ExternalLink size={12} /></a><div className="text-xs text-mute">{s.publisher}</div></td><td data-l="類型">{s.type}</td><td data-l="用途" className="text-mute">{s.usedFor}</td><td data-l="狀態"><StatusPill s={s.status} /></td><td data-l="原文支持">{SOURCE_SUPPORT[s.id] ? <><StatusPill s={`原文${SOURCE_SUPPORT[s.id].verdict}`} /><div className="mt-1 text-xs text-mute">{SOURCE_SUPPORT[s.id].locator}</div></> : <span className="text-xs text-mute">尚未逐段核對</span>}</td><td data-l="查核" className="num">{s.accessed}</td></tr>)}</tbody></table></div></div>
         <div className="mt-6"><Notice title="資料引用政策">歡迎研究者、媒體與教育者引用本站資料，請註明「勝算研究室 ODDS INSIGHT」、資料 ID（例如 baccarat-8d-banker）與查核日期，並連結回原始研究頁。</Notice></div>
       </Wrap>
     </>

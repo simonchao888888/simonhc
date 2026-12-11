@@ -87,7 +87,7 @@ const grades = ['A', 'B', 'C'].map((g) => [g, sources.filter((s) => s.grade === 
   </ul>
 
   <h2>資料來源</h2>
-  <p>目前引用 {used.size} 筆來源（A 級 {grades[0][1]}、B 級 {grades[1][1]}、C 級 {grades[2][1]}），另有 {sources.length - used.size} 筆用於競品研究。</p>
+  <p>來源庫共 {sources.length} 筆：研究與案例引用 {used.size} 筆（A 級 {grades[0][1]}、B 級 {grades[1][1]}、C 級 {grades[2][1]}），另 {sources.length - used.size} 筆用於競品與方法研究。</p>
   <div class="pi-tw"><table class="t"><thead><tr><th>等級</th><th>來源</th><th>重點</th></tr></thead><tbody>
     {sources.map((s) => <tr><td>{s.grade}</td><td><a href={s.url} target="_blank" rel="noopener">{s.title}</a></td><td>{s.note}</td></tr>)}
   </tbody></table></div>

@@ -1,4 +1,6 @@
 ---
+import BrandBar from '../components/BrandBar.astro';
+import BrandFooter from '../components/BrandFooter.astro';
 // Simon 被動收入研究所 V5：獨立品牌版型（專屬 Header／Footer，不使用母網站導覽）
 import '../styles/pi.css';
 import { config, BASE, modelVersion, cats, domains, centers } from '../lib/pi';
@@ -7,7 +9,7 @@ const { title, description, crumbs = [], jsonld, noindex = false, active = '', o
 const BRAND = 'Simon 被動收入研究所';
 const fullTitle = title === BRAND ? `${BRAND}｜台灣全資產現金流百科` : `${title}｜${BRAND}`;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
-const og = new URL(ogImage ?? '/pi-og.jpg', Astro.site).href;
+const og = new URL(ogImage ?? '/passive-income/og-launch.jpg', Astro.site).href;
 const robots = noindex || !config.publish ? 'noindex, follow' : 'index, follow, max-image-preview:large';
 const nav: [string, string, string][] = [
   ['library', BASE + 'library/', '收入大全'], ['million', BASE + 'million/', '百萬本金比較'], ['activation', BASE + 'asset-map/', '資產活化'], ['goal', BASE + 'goal/', '財務自由規劃'],
@@ -45,6 +47,8 @@ const icon = (d: string) => `<svg viewBox="0 0 24 24" fill="none" stroke="curren
   <meta property="og:description" content={description} />
   <meta property="og:url" content={canonical} />
   <meta property="og:image" content={og} />
+  {!ogImage?.endsWith('.webp') && <><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /></>}
+  <meta name="twitter:image" content={og} />
   <meta property="og:image:alt" content={`${title}｜${BRAND}`} />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="/pi-favicon.svg" type="image/svg+xml" />
@@ -57,13 +61,10 @@ const icon = (d: string) => `<svg viewBox="0 0 24 24" fill="none" stroke="curren
 </head>
 <body class="pi5">
   <a class="skip" href="#main">跳到主要內容</a>
-  <div class="ph-util"><div class="wrap">
-    <a href="/">← 回到新竹房產情報站</a>
-    <span class="hide-s">研究持續更新・資料查證至 2026-12-09・<a href={BASE + 'methodology/'}>研究方法</a></span>
-  </div></div>
+  <BrandBar current="passive-income" back={['/', '← 新竹房產情報站']} />
   <header class="ph">
     <div class="wrap">
-      <a class="brand" href={BASE} aria-label={`${BRAND} 首頁`}>
+      <a class="brand" href={BASE}>
         <span class="mk" aria-hidden="true">S</span>
         <span class="tx"><b>被動收入研究所</b><small>Simon Passive Income Lab</small></span>
       </a>
@@ -73,7 +74,7 @@ const icon = (d: string) => `<svg viewBox="0 0 24 24" fill="none" stroke="curren
       <div class="ph-act">
         <button class="ibtn" type="button" data-open-search aria-label="全站搜尋"><Fragment set:html={icon(I.search)} /><span class="hide-m">搜尋</span></button>
         <a class="ibtn hide-m" href={BASE + 'saved/'} aria-label="我的收藏"><Fragment set:html={icon(I.heart)} /><span class="badge" data-fav-count hidden>0</span></a>
-        <a class="btn-sub hide-m" href={BASE + 'newsletter/#subscribe'}>訂閱週報</a>
+        <a class="btn-sub hide-m" href={BASE + 'newsletter/#subscribe'}>研究週報</a>
         <button class="ibtn ph-menu-btn" type="button" data-open-menu aria-label="開啟選單" aria-expanded="false" aria-controls="pi-drawer"><Fragment set:html={icon(I.menu)} /></button>
       </div>
     </div>
@@ -93,10 +94,11 @@ const icon = (d: string) => `<svg viewBox="0 0 24 24" fill="none" stroke="curren
     <nav>{domains.map((d) => <a href={`${BASE}domain/${d.id}/`}>{d.name}</a>)}</nav>
     <p class="h4">工具與研究</p>
     <nav>{more.map(([u, t]) => <a href={u}>{t}</a>)}</nav>
-    <p style="margin-top:20px"><a class="btn gold" href={BASE + 'newsletter/#subscribe'}>訂閱 Simon 現金流研究週報</a></p>
+    <p style="margin-top:20px"><a class="btn gold" href={BASE + 'newsletter/#subscribe'}>Simon 現金流研究週報（尚未開放訂閱）</a></p>
   </aside>
   {crumbs.length > 0 && <nav class="crumbs wrap" aria-label="麵包屑"><ol><li><a href={BASE}>研究所首頁</a></li>{crumbs.map(([n, h], i) => <li>{h && i < crumbs.length - 1 ? <a href={h}>{n}</a> : <span aria-current={i === crumbs.length - 1 ? 'page' : undefined}>{n}</span>}</li>)}</ol></nav>}
   <main id="main" class="pi"><slot /></main>
+  <BrandFooter current="passive-income" sources={BASE + 'methodology/'} privacy={BASE + 'privacy/'} report={'/report/'} />
   <footer class="pf">
     <div class="wrap">
       <div class="pf-top">

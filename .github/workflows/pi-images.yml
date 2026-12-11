@@ -4,7 +4,7 @@ name: PI images
 on:
   workflow_dispatch:
   push:
-    branches: ['feature/passive-income-v5', 'feature/passive-income-v6']
+    branches: ['feature/passive-income-v5', 'feature/passive-income-v6', 'feature/pi-images-v7', 'feature/pi-v8']
     paths: ['scripts/passive_income/image_queries.json', 'scripts/passive_income/image_picks.json', 'scripts/passive_income/pi_images.py', '.github/workflows/pi-images.yml']
 permissions:
   contents: write
@@ -14,7 +14,7 @@ concurrency:
 jobs:
   images:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
         with: { ref: '${{ github.ref_name }}' }
@@ -27,4 +27,5 @@ jobs:
           for f in public/pi-img src/data/passive_income/image_manifest.json scripts/passive_income/image_candidates.json docs/passive-income/image-candidates; do [ -e "$f" ] && git add -A "$f"; done
           git diff --cached --quiet && exit 0
           git -c user.name=data-bot -c user.email=data-bot@users.noreply.github.com commit -qm "pi-images: 更新候選圖／圖片素材"
+          git config user.name data-bot && git config user.email data-bot@users.noreply.github.com
           git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}"

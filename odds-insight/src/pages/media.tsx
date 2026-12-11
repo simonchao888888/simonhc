@@ -1,4 +1,6 @@
-import { useState } from 'react';
+import { STORIES, type Story } from '../data/article-stories';
+import { Rich, Paper, PaperToggle, PicView, MiniQuiz } from '../components/learn';
+import { useState, type ReactNode } from 'react';
 import { useSeo, Link } from '../lib/router';
 import { useStore, setState, today, toggleBookmark } from '../lib/store';
 import { Art } from '../components/art';
@@ -6,7 +8,7 @@ import { Btn, Notice, PageHead, Panel, SourceLinks, StatusPill, Wrap, Crumbs } f
 import { ARTICLES } from '../data/content';
 import { GAMES } from '../data/games';
 import { ArticlesAndNewsletter } from './Home';
-import { Bookmark, BookmarkCheck, Lock } from 'lucide-react';
+import { Bookmark, BookmarkCheck, Lock, ArrowRight } from 'lucide-react';
 
 const TOPIC_CLUSTERS: { t: string; links: [string, string][] }[] = [
   { t: '博弈數學', links: [['/math', '勝算數學：引擎的五條定義'], ['/terminal', '勝算數據研究終端'], ['/games/baccarat', '百家樂組合數學研究']] },
@@ -142,6 +144,7 @@ export function ArticlePage({ slug }: { slug: string }) {
   if (!a) return <NotFound />;
   const locked = a.premium && (!user || user.plan === 'free');
   const id = `article:${a.slug}`;
+  const st = STORIES[a.slug];
   return (
     <article>
       <Wrap className="max-w-[860px] py-10">
@@ -154,13 +157,38 @@ export function ArticlePage({ slug }: { slug: string }) {
           <button onClick={() => toggleBookmark(id)} className="ml-auto inline-flex min-h-[40px] items-center gap-1.5 text-gold">{bm.includes(id) ? <BookmarkCheck size={16} /> : <Bookmark size={16} />}{bm.includes(id) ? '已收藏' : '收藏'}</button>
         </div>
         <Art k={a.art} label={a.title} className="mt-6 aspect-[16/8] rounded-xl" />
-        <div className="prose-oi mt-8 text-[17px]">
-          {(locked ? a.body.slice(0, 1) : a.body).map((p, i) => <p key={i}>{p}</p>)}
-        </div>
+        {st && !locked ? <StoryBody st={st} body={a.body} /> : <div className="prose-oi mt-8 text-[17px]">
+          {(locked ? a.body.slice(0, 1) : a.body).map((p, i) => <p key={i}><Rich text={p} /></p>)}
+        </div>}
         {locked && <Panel className="mt-4 flex flex-col items-start gap-3 p-5"><div className="flex items-center gap-2 font-semibold"><Lock size={16} className="text-gold" />此研究為 Insight Plus 以上會員內容</div><p className="text-sm text-mute">核心數據、風險揭露與重大修正紀錄不會被付費牆隱藏，可於研究方法與修正紀錄頁查看。</p><Btn to="/membership">查看會員方案</Btn></Panel>}
-        <div className="mt-10 border-t border-line pt-6"><div className="mb-2 text-sm font-semibold">原始來源</div><SourceLinks ids={a.sources} /></div>
+        <div className="mt-10 border-t border-line pt-6"><div className="mb-2 text-sm font-semibold">J・原始來源及適用條件</div>{a.sources.length ? <SourceLinks ids={a.sources} /> : <p className="text-sm text-mute">純數學推導或虛構教學案例，沒有外部來源。</p>}{st && <p className="mt-2 text-sm text-mute">適用條件：<Rich text={st.conditions} /></p>}</div>
       </Wrap>
     </article>
+  );
+}
+
+function StoryBody({ st, body }: { st: Story; body: string[] }) {
+  const H = ({ k, children }: { k: string; children: ReactNode }) => <h2 className="mt-8 text-[21px] font-bold"><span className="num mr-2 text-gold">{k}</span>{children}</h2>;
+  return (
+    <div className="mt-8 space-y-6">
+      <div className="flex justify-end"><PaperToggle /></div>
+      <Paper>
+        <H k="A">一個你可能也遇過的問題</H><p className="text-[19px] font-semibold"><Rich text={st.question} /></p>
+        <H k="B">一個生活故事</H><p><Rich text={st.story} /></p>
+        {st.dialogue && <div className="mt-3">{st.dialogue.map(([w, t], i) => <p key={i} className="dialog-line"><span className="who">{w}</span><span><Rich text={t} /></span></p>)}</div>}
+        <H k="C">一個簡單的數字例子</H><p><Rich text={st.example} /></p>
+      </Paper>
+      <div><h2 className="mb-3 text-[21px] font-bold"><span className="num mr-2 text-gold">D</span>一張幫助理解的圖表</h2><PicView pic={st.pic} /></div>
+      <Panel className="flex flex-wrap items-center justify-between gap-3 p-5"><div><div className="font-bold"><span className="num mr-2 text-gold">E</span>互動實驗</div><p className="text-sm text-mute">先猜答案，再自己動手驗證。</p></div><Btn to={`/lab/${st.experiment}`}>開始實驗<ArrowRight size={16} /></Btn></Panel>
+      <Paper>
+        <H k="F">30 秒結論</H><p className="text-[18px] font-semibold"><Rich text={st.conclusion} /></p>
+        <H k="G">一個常見迷思</H><p><Rich text={st.myth} /></p>
+      </Paper>
+      <div><h2 className="mb-3 text-[21px] font-bold"><span className="num mr-2 text-gold">H</span>課後小測驗</h2><MiniQuiz id="article" items={st.quiz} /></div>
+      <details className="rounded-xl border border-line bg-panel p-5"><summary className="cursor-pointer text-[19px] font-bold"><span className="num mr-2 text-gold">I</span>完整數學公式及專業研究（點開）</summary>
+        <div className="mt-3 space-y-2">{st.pro.map((f) => <div key={f} className="formula"><Rich text={f} /></div>)}</div>
+        <div className="prose-oi mt-4 text-[16px]">{body.map((p, i) => <p key={i}><Rich text={p} /></p>)}</div></details>
+    </div>
   );
 }
 

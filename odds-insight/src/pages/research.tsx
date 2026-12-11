@@ -1,21 +1,29 @@
 import { useMemo, useState } from 'react';
 import { Link, useSeo } from '../lib/router';
+import { ReadingSwitch, useLevel, Rich, plainText, Paper, Per100, PicView, MiniQuiz, Term } from '../components/learn';
+import { plainBySlug, type PlainGame } from '../data/plain-games';
+import { ASKS } from '../data/faq';
+import { LESSON_PLAIN } from '../data/lesson-plain';
+import { row } from '../lib/plain';
+import { setReading } from '../lib/store';
 import { useStore, toggleBookmark } from '../lib/store';
 import { Art } from '../components/art';
 import { BarList, SplitBar } from '../components/charts';
-import { Btn, GradeBadge, Notice, PageHead, Panel, Section, SourceLinks, StatusPill, Tabs, Wrap, fmtPct, Crumbs } from '../components/ui';
+import { Btn, GradeBadge, Notice, PageHead, Panel, Section, SourceLinks, StatusPill, Wrap, fmtPct, Crumbs } from '../components/ui';
 import { CATEGORIES, GAMES, GRADE_INFO, RESULT_META, gameBySlug, type Grade } from '../data/games';
 import { LESSONS } from '../data/courses';
 import { compute, computeAll, RESULT_SPECS, resultsForGame, type ComputedResult } from '../engine/registry';
 import { dealerDistribution, naturalBlackjack, powerLottoTiers, LOTTERY_JACKPOTS, FIVE_CARD_HANDS, HOLDEM_FACTS, C } from '../engine/games';
 import py from '../data/python-crosscheck.json';
+import { researchRows, type CrossCheck } from '../data/research-db';
 import { Q } from '../engine/rational';
 import vpData from '../data/vp-solver.json';
 const VP = vpData as unknown as Record<'9/6' | '8/5', { rtp: number; house_edge: number }>;
 import { NotFound } from './media';
-import { Bookmark, BookmarkCheck, CheckCircle2, ArrowRight } from 'lucide-react';
+import { Bookmark, BookmarkCheck, CheckCircle2, ArrowRight, ShieldAlert } from 'lucide-react';
 
 const PY = py as Record<string, { exact: string; pct: string }>;
+const XC: Record<string, CrossCheck | null> = Object.fromEntries(researchRows().filter((r) => r.formal).map((r) => [r.id, r.crossCheck]));
 
 /* ---------------------------------- /math ---------------------------------- */
 export function MathHub() {
@@ -128,10 +136,10 @@ function ResultCard({ r, mode }: { r: ComputedResult; mode: 'basic' | 'research'
           <thead><tr><th>結果</th><th className="r">機率（小數）</th><th className="r">淨損益</th><th className="r">貢獻</th></tr></thead>
           <tbody>{r.outcomes.map((o) => <tr key={o.label}><td>{o.label}</td><td className="r num">{o.p.toNumber().toFixed(10)}</td><td className="r num">{o.net.toString()}</td><td className="r num">{o.p.mul(o.net).toNumber().toFixed(8)}</td></tr>)}</tbody>
         </table>
-        <div className="mt-2 text-xs text-mute">精確莊家優勢：<span className="num break-all">{a.houseEdge.toString()}</span>・分母：{r.denominator}・{r.method === 'exact-enumeration' ? '精確枚舉' : '封閉公式'}</div></div>
+        <div className="mt-2 text-xs text-mute">精確莊家優勢：<span className="num break-all">{a.houseEdge.toString()}</span>・分母：{r.denominator}・{(r.method === 'exact-enumeration' ? '精確枚舉' : r.method === 'exact-solver' ? '精確求解' : '封閉公式')}</div></div>
       )}
       {m.note && <p className="mt-3 text-xs text-mute">註：{m.note}</p>}
-      <div className="mt-3 flex flex-wrap items-center gap-3 text-xs"><StatusPill s={m.status} /><span className="text-mute">審核 {m.audited}</span>{PY[r.id] && <span className="inline-flex items-center gap-1 text-green"><CheckCircle2 size={13} />Python 獨立核算一致</span>}<Link to={`/rules/${r.id}`} className="ml-auto text-gold hover:underline">規則版本詳細 →</Link></div>
+      <div className="mt-3 flex flex-wrap items-center gap-3 text-xs"><StatusPill s={m.status} /><span className="text-mute">審核 {m.audited}</span>{XC[r.id]?.status === '一致' && <span className="inline-flex items-center gap-1 text-green"><CheckCircle2 size={13} />{XC[r.id]!.method} 一致</span>}<Link to={`/evidence/${r.id}`} className="text-gold hover:underline">研究證據 →</Link><Link to={`/rules/${r.id}`} className="ml-auto text-gold hover:underline">規則版本詳細 →</Link></div>
     </Panel>
   );
 }
@@ -146,7 +154,7 @@ function Special({ slug, mode }: { slug: string; mode: 'basic' | 'research' }) {
         <p className="mb-4 text-sm text-mute">這是莊家的分布，不是玩家勝率。天生 21 點機率（6 副牌）精確值：<span className="num">{fmtPct(naturalBlackjack(6).toNumber())}</span>。</p>
         <div className="scroll-x"><table className="min-w-[620px] text-[13px]"><thead><tr><th>莊家明牌</th><th className="r">S17 爆牌</th><th className="r">H17 爆牌</th>{mode === 'research' && <><th className="r">S17 17 點</th><th className="r">S17 20 點</th><th className="r">S17 天生 21</th></>}</tr></thead>
           <tbody>{rows.map(({ u, s, h }) => <tr key={u}><td className="num">{u === 1 ? 'A' : u === 10 ? '10/J/Q/K' : u}</td><td className="r num">{fmtPct(s.bust, 2)}</td><td className="r num">{fmtPct(h.bust, 2)}</td>{mode === 'research' && <><td className="r num">{fmtPct(s['17'], 2)}</td><td className="r num">{fmtPct(s['20'], 2)}</td><td className="r num">{fmtPct(s.BJ, 2)}</td></>}</tr>)}</tbody></table></div>
-        <p className="mt-3 text-xs text-mute">證據：A 級條件式（無限副牌假設）。未做 peek 條件化。</p>
+        <p className="mt-3 text-xs text-mute">此表是莊家「未偷看底牌前」的完整分布（含天生 21 點），用來理解規則；上方玩家期望值已依偷看底牌規則做條件化。</p>
       </Panel>
     );
   }
@@ -200,9 +208,11 @@ function Special({ slug, mode }: { slug: string; mode: 'basic' | 'research' }) {
 
 export function GameDetail({ slug }: { slug: string }) {
   const g = gameBySlug(slug);
-  const [mode, setMode] = useState<'basic' | 'research'>('basic');
+  const lv = useLevel();
+  const p = plainBySlug(slug);
+  const mode: 'basic' | 'research' = !p ? (lv === 'pro' ? 'research' : 'basic') : 'research';
   const bm = useStore((s) => s.bookmarks);
-  useSeo({ title: g ? `${g.zh}數學研究` : '找不到遊戲', description: g?.summary ?? '', path: `/games/${slug}`, type: 'Article', modified: g?.audited, noindex: !g, breadcrumb: [{ name: '全球遊戲百科', path: '/games' }, { name: g?.zh ?? '', path: `/games/${slug}` }] });
+  useSeo({ title: g ? (p ? p.title : `${g.zh}數學研究`) : '找不到遊戲', description: p ? plainText(p.one) : g?.summary ?? '', path: `/games/${slug}`, type: 'Article', modified: g?.audited, noindex: !g, breadcrumb: [{ name: '全球遊戲百科', path: '/games' }, { name: g?.zh ?? '', path: `/games/${slug}` }] });
   const results = useMemo(() => (g ? resultsForGame(g.slug).filter((r) => g.resultIds.includes(r.id)) : []), [g]);
   if (!g) return <NotFound />;
   const cat = CATEGORIES.find((c) => c.slug === g.category);
@@ -214,19 +224,21 @@ export function GameDetail({ slug }: { slug: string }) {
         <Wrap className="grid gap-8 py-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-center">
           <div>
             <Crumbs items={[{ name: '全球遊戲百科', path: '/games' }, { name: cat?.zh ?? '', path: '/games' }, { name: g.zh, path: `/games/${g.slug}` }]} />
-            <div className="font-[Inter] text-sm tracking-wide text-mute">{g.en}</div>
-            <h1 className="mt-1 text-[34px] font-bold sm:text-[46px]">{g.zh}</h1>
-            <p className="mt-3 text-[17px] text-mute">{g.summary}</p>
+            <div className="text-sm tracking-wide text-mute">{g.zh}・<span className="font-[Inter]">{g.en}</span></div>
+            <h1 className="mt-1 text-[30px] font-bold leading-tight sm:text-[40px]">{p ? p.title : g.zh}</h1>
+            <p className="mt-3 text-[18px] leading-relaxed">{p ? <Rich text={p.one} /> : g.summary}</p>
             <div className="mt-5 flex flex-wrap items-center gap-3"><GradeBadge g={g.grade} /><span className="text-sm text-mute">審核日期 <span className="num">{g.audited}</span></span>{g.depth === 'partial' && <StatusPill s="部分完成" />}</div>
             <div className="mt-5 flex flex-wrap items-center gap-3">
-              <Tabs label="閱讀模式" value={mode} onChange={setMode} items={[{ id: 'basic', label: '初學者模式・白話圖解' }, { id: 'research', label: '研究模式・完整公式' }]} />
+              <ReadingSwitch times={p?.time} />
               <button onClick={() => toggleBookmark(id)} className="inline-flex min-h-[44px] items-center gap-1.5 text-sm text-gold">{bm.includes(id) ? <BookmarkCheck size={16} /> : <Bookmark size={16} />}{bm.includes(id) ? '已收藏' : '收藏研究'}</button>
             </div>
           </div>
           <Art k={g.art} label={`${g.zh}主題圖`} className="aspect-[16/10] rounded-xl border border-line" />
         </Wrap>
-        <div className="border-t border-line"><Wrap><nav aria-label="頁內導覽" className="scroll-x flex gap-1 py-2">{nav.map(([h, t]) => <a key={h} href={`#${h}`} onClick={(e) => { e.preventDefault(); document.getElementById(h)?.scrollIntoView({ behavior: 'smooth' }); }} className="flex min-h-[40px] shrink-0 items-center rounded-md px-3 text-sm text-mute hover:text-ink">{t}</a>)}</nav></Wrap></div>
+        {(!p || lv === 'pro') && <div className="border-t border-line"><Wrap><nav aria-label="頁內導覽" className="scroll-x flex gap-1 py-2">{nav.map(([h, t]) => <a key={h} href={`#${h}`} onClick={(e) => { e.preventDefault(); document.getElementById(h)?.scrollIntoView({ behavior: 'smooth' }); }} className="flex min-h-[40px] shrink-0 items-center rounded-md px-3 text-sm text-mute hover:text-ink">{t}</a>)}</nav></Wrap></div>}
       </header>
+      <Wrap className="pt-6"><Conditions g={g} p={p} /></Wrap>
+      {p && lv !== 'pro' ? <PlainBody p={p} g={g} lv={lv} /> : (
 
       <Wrap className="space-y-14 py-10">
         <section id="overview" className="grid gap-6 lg:grid-cols-3">
@@ -285,8 +297,69 @@ export function GameDetail({ slug }: { slug: string }) {
             <div><h3 className="mb-2 font-bold">相關課程</h3><ul className="space-y-1.5 text-sm">{g.lessons.map((s) => LESSONS.find((l) => l.slug === s)).filter(Boolean).map((l) => <li key={l!.slug}><Link to={`/academy/${l!.slug}`} className="hover:text-gold">第 {l!.no} 堂・{l!.title}</Link> {!l!.published && <span className="text-xs text-mute">（未發布）</span>}</li>)}</ul></div>
           </div>
         </section>
-      </Wrap>
+      </Wrap>)}
     </>
+  );
+}
+
+function Conditions({ g, p }: { g: NonNullable<ReturnType<typeof gameBySlug>>; p?: PlainGame }) {
+  const r = p?.per100 ? row(p.per100) : undefined;
+  return (
+    <div className="flex gap-3 rounded-xl border border-gold/40 bg-gold/5 p-4 text-[14.5px]" role="note" aria-label="成立條件與風險">
+      <ShieldAlert size={20} className="mt-0.5 shrink-0 text-gold" />
+      <div><b>成立條件與風險：</b>本頁數字都是依指定規則計算的<b>長期理論值</b>，不是單次結果，也不是獲利保證或投注建議。{r && <>主要數字的規則版本：{r.ruleVersion}。</>}{g.unconfirmed.length > 0 && <>另有 {g.unconfirmed.length} 項仍未確認，列在「專業研究」。</>}</div>
+    </div>
+  );
+}
+
+function PlainBody({ p, g, lv }: { p: PlainGame; g: NonNullable<ReturnType<typeof gameBySlug>>; lv: 'r30' | 'r3' | 'pro' }) {
+  const asks = p.faq.map((s) => ASKS.find((a) => a.slug === s)).filter(Boolean);
+  return (
+    <Wrap className="space-y-12 py-8">
+      <section className="grid gap-6 lg:grid-cols-[minmax(0,6fr)_minmax(0,6fr)]" aria-labelledby="s30">
+        <Paper>
+          <h2 id="s30" className="text-[22px] font-bold">30 秒看懂</h2>
+          <p className="mt-3 text-[13px] font-semibold tracking-wide text-gold">一個生活故事</p>
+          <p><Rich text={p.story} /></p>
+          <p className="mt-2 text-[13px] font-semibold tracking-wide text-gold">一個簡單例子</p>
+          <p><Rich text={p.example} /></p>
+          <div className="mt-4 rounded-xl bg-bg2 p-4"><span className="font-bold text-gold">重要結論：</span><Rich text={p.conclusion} /></div>
+          <div className="mt-4 flex flex-wrap items-center gap-2 text-[14px]"><span className="text-mute">看不懂的詞，點一下：</span>{p.terms.map((t) => <Term key={t} id={t} />)}</div>
+        </Paper>
+        <div className="space-y-4">{p.per100 ? <Per100 id={p.per100} /> : null}{!p.per100 && <PicView pic={p.pic} />}</div>
+      </section>
+      {p.per100 && <PicView pic={p.pic} />}
+
+      {lv === 'r30' && <div className="flex flex-wrap items-center gap-3"><Btn onClick={() => setReading('r3')}>想知道為什麼？看 3 分鐘理解<ArrowRight size={16} /></Btn><Btn variant="ghost" to={`/lab/${p.experiment}`}>動手做數學實驗</Btn></div>}
+
+      {lv === 'r3' && (
+        <>
+          <section aria-labelledby="s3"><h2 id="s3" className="mb-4 text-2xl font-bold">3 分鐘理解</h2>
+            <div className="grid gap-4 md:grid-cols-2">
+              {([['這是什麼遊戲？', p.whatIs], ['它從哪裡來？', p.origin], ['為什麼結果會有不同機率？', p.whyDifferent], ['賭場的數學收益來自哪裡？', p.houseIncome]] as const).map(([h, t]) => <Panel key={h} className="p-5"><h3 className="font-bold">{h}</h3><p className="mt-1.5 text-[15.5px] leading-relaxed"><Rich text={t} /></p></Panel>)}
+              <Panel className="p-5"><h3 className="font-bold">基本規則是什麼？</h3><ol className="mt-1.5 list-decimal space-y-1 pl-5 text-[15.5px]">{p.basics.map((b) => <li key={b}><Rich text={b} /></li>)}</ol></Panel>
+              <Panel className="p-5"><h3 className="font-bold">哪些規則會影響研究結果？</h3><ul className="mt-1.5 list-disc space-y-1 pl-5 text-[15.5px]">{p.ruleFactors.map((b) => <li key={b}>{b}</li>)}</ul></Panel>
+            </div>
+            <div className="mt-4 rounded-xl border-l-2 border-red bg-panel p-4"><b>常見誤解：</b><Rich text={p.myth} /></div>
+          </section>
+          <section className="grid gap-6 lg:grid-cols-2">
+            <div><h2 className="mb-3 text-xl font-bold">完整結算示意</h2><div className="overflow-hidden rounded-xl border border-line"><table className="stack text-[15px]"><thead><tr><th>情況</th><th>結果</th></tr></thead><tbody>{p.settle.map(([a, b]) => <tr key={a}><td data-l="情況">{a}</td><td data-l="結果" className="font-medium">{b}</td></tr>)}</tbody></table></div></div>
+            <div><h2 className="mb-3 text-xl font-bold">遊戲歷史時間軸</h2><ol className="relative space-y-3 border-l border-line pl-5">{p.timeline.map(([y, t]) => <li key={y + t}><span className="absolute -left-[5px] mt-2 h-2.5 w-2.5 rounded-full bg-gold" /><div className="num text-sm text-gold">{y}</div><div className="text-[15px]">{t}</div></li>)}</ol></div>
+          </section>
+          <section className="grid gap-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+            <div><h2 className="mb-3 text-xl font-bold">研究問題與答案</h2><dl className="space-y-3">{p.qa.map(([q, a]) => <div key={q} className="rounded-xl border border-line bg-panel p-4"><dt className="font-semibold">{q}</dt><dd className="mt-1 text-[15px] text-mute"><Rich text={a} /></dd></div>)}</dl></div>
+            <div className="space-y-4"><div><h2 className="mb-3 text-xl font-bold">常見術語</h2><ul className="flex flex-wrap gap-2">{p.terms.map((t) => <li key={t} className="rounded-full border border-line px-3 py-1.5 text-sm"><Term id={t} /></li>)}</ul><p className="mt-2 text-xs text-mute">點一下術語，就能看到白話解釋。</p></div>
+              <Panel className="p-5"><div className="font-semibold">互動實驗</div><p className="mt-1 text-sm text-mute">先猜答案，再自己動手驗證。</p><Btn className="mt-3" to={`/lab/${p.experiment}`}>開始實驗<ArrowRight size={16} /></Btn></Panel></div>
+          </section>
+          <section aria-labelledby="quiz"><h2 id="quiz" className="mb-3 text-xl font-bold">小測驗：3 題確認你看懂了</h2><MiniQuiz id={`game-${g.slug}`} items={p.quiz} /></section>
+          <section className="grid gap-6 md:grid-cols-2">
+            {asks.length > 0 && <div><h2 className="mb-2 text-lg font-bold">相關問答</h2><ul className="space-y-1.5">{asks.map((a) => <li key={a!.slug}><Link to={`/ask/${a!.slug}`} className="text-gold hover:underline">{a!.q}</Link></li>)}</ul></div>}
+            <div><h2 className="mb-2 text-lg font-bold">相關課程</h2><ul className="space-y-1.5">{g.lessons.map((s) => LESSONS.find((l) => l.slug === s)).filter(Boolean).map((l) => <li key={l!.slug}><Link to={`/academy/${l!.slug}`} className="hover:text-gold">{LESSON_PLAIN[l!.slug]?.question ?? l!.title}</Link>{!l!.published && <span className="ml-1 text-xs text-mute">（未發布）</span>}</li>)}</ul></div>
+          </section>
+          <div className="flex flex-wrap gap-3"><Btn onClick={() => setReading('pro')}>看完整專業研究（公式、規則版本、來源）<ArrowRight size={16} /></Btn></div>
+        </>
+      )}
+    </Wrap>
   );
 }
 
@@ -301,7 +374,7 @@ export function Rules() {
       <Wrap className="py-10">
         <div className="overflow-hidden rounded-xl border border-line bg-panel"><div className="scroll-x"><table className="stack min-w-[880px] text-sm">
           <thead><tr><th>規則版本 ID</th><th>遊戲／玩法</th><th>規則版本</th><th>計算分母</th><th>方法</th><th className="r">莊家優勢</th><th>評級</th></tr></thead>
-          <tbody>{all.map((r) => <tr key={r.id}><td data-l="ID"><Link to={`/rules/${r.id}`} className="num text-[13px] text-gold hover:underline">{r.id}</Link></td><td data-l="玩法">{gameBySlug(r.gameSlug)?.zh}・{r.bet}</td><td data-l="版本" className="text-mute">{r.ruleVersion}</td><td data-l="分母" className="text-mute">{r.denominator}</td><td data-l="方法">{r.method === 'exact-enumeration' ? '精確枚舉' : '封閉公式'}</td><td data-l="莊家優勢" className="r num">{fmtPct(r.a.houseEdge.toNumber())}</td><td data-l="評級"><GradeBadge g={RESULT_META[r.id].grade} compact /></td></tr>)}</tbody>
+          <tbody>{all.map((r) => <tr key={r.id}><td data-l="ID"><Link to={`/rules/${r.id}`} className="num text-[13px] text-gold hover:underline">{r.id}</Link></td><td data-l="玩法">{gameBySlug(r.gameSlug)?.zh}・{r.bet}</td><td data-l="版本" className="text-mute">{r.ruleVersion}</td><td data-l="分母" className="text-mute">{r.denominator}</td><td data-l="方法">{(r.method === 'exact-enumeration' ? '精確枚舉' : r.method === 'exact-solver' ? '精確求解' : '封閉公式')}</td><td data-l="莊家優勢" className="r num">{fmtPct(r.a.houseEdge.toNumber())}</td><td data-l="評級"><GradeBadge g={RESULT_META[r.id].grade} compact /></td></tr>)}</tbody>
         </table></div></div>
         <h2 className="mb-3 mt-12 text-2xl font-bold">仍未確認的規則版本（{pending.length}）</h2>
         <div className="grid gap-3 md:grid-cols-2">{pending.map((p) => <Panel key={p.item} className="p-4"><div className="flex items-center justify-between gap-2"><Link to={`/games/${p.game.slug}`} className="font-semibold hover:text-gold">{p.game.zh}・{p.item}</Link><StatusPill s="仍未確認" /></div><p className="mt-1 text-sm text-mute">{p.missing}</p></Panel>)}</div>
@@ -323,7 +396,7 @@ export function RuleDetail({ id }: { id: string }) {
         <div className="space-y-6">
           <ResultCard r={r} mode="research" />
           <Panel className="p-5"><div className="mb-2 font-semibold">研究資料欄位</div>
-            <dl className="grid gap-x-6 gap-y-2 text-sm sm:grid-cols-2">{[['地區／規則依據', g.officialRule], ['生效／查核日期', m.audited], ['完整結算單位', r.denominator], ['玩家決策假設', g.slug === 'blackjack' ? '需策略模型' : '無玩家決策（固定規則）'], ['派彩定義', '淨派彩（已扣除本金）'], ['計算方式', r.method === 'exact-enumeration' ? '精確枚舉（BigInt 分數）' : '封閉公式（精確分數）'], ['證據評級', `${m.grade} 級・${m.status}`], ['修正歷史', g.corrections.length ? `${g.corrections.length} 筆` : '無']].map(([k, v]) => <div key={k}><dt className="text-xs text-mute">{k}</dt><dd className="m-0">{v}</dd></div>)}</dl>
+            <dl className="grid gap-x-6 gap-y-2 text-sm sm:grid-cols-2">{[['地區／規則依據', g.officialRule], ['生效／查核日期', m.audited], ['完整結算單位', r.denominator], ['玩家決策假設', ({ blackjack: '最佳策略：每個決策取期望值最高的行動（精確比較）', 'three-card-poker': r.id.startsWith('tcp-ante') ? '最佳跟注策略：Q-6-4 以上跟注（由求解器逐手得出）' : '無玩家決策（固定規則）', 'video-poker': '每手 32 種保留中取期望值最高者' } as Record<string, string>)[g.slug] ?? '無玩家決策（固定規則）'], ['派彩定義', '淨派彩（已扣除本金）'], ['計算方式', r.method === 'exact-enumeration' ? '精確枚舉（BigInt 分數）' : '封閉公式（精確分數）'], ['證據評級', `${m.grade} 級・${m.status}`], ['修正歷史', g.corrections.length ? `${g.corrections.length} 筆` : '無']].map(([k, v]) => <div key={k}><dt className="text-xs text-mute">{k}</dt><dd className="m-0">{v}</dd></div>)}</dl>
           </Panel>
         </div>
         <div className="space-y-5">

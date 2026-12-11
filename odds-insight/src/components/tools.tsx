@@ -11,7 +11,7 @@ import { RotateCcw, Plus, Trash2, Shuffle } from 'lucide-react';
 /* ------------------------------- shared shell ------------------------------- */
 export interface ToolMeta { id: string; no: number; name: string; short: string; formula: string; assumptions: string[]; limits: string[] }
 
-export function ToolShell({ meta, children }: { meta: ToolMeta; children: (key: number) => ReactNode }) {
+export function ToolShell({ meta, children, between }: { meta: ToolMeta; children: (key: number) => ReactNode; between?: ReactNode }) {
   const [k, setK] = useState(0);
   return (
     <div>
@@ -20,6 +20,7 @@ export function ToolShell({ meta, children }: { meta: ToolMeta; children: (key: 
         <Btn variant="ghost" onClick={() => setK(k + 1)}><RotateCcw size={16} />重設</Btn>
       </div>
       <div key={k}>{children(k)}</div>
+      {between}
       <div className="mt-8 grid gap-4 lg:grid-cols-3">
         <Panel className="p-5"><div className="mb-2 text-sm font-semibold text-gold">公式解說</div><pre className="formula">{meta.formula}</pre></Panel>
         <Panel className="p-5"><div className="mb-2 text-sm font-semibold text-gold">模型假設</div><ul className="list-disc space-y-1 pl-5 text-sm text-mute">{meta.assumptions.map((a) => <li key={a}>{a}</li>)}</ul></Panel>
@@ -499,5 +500,21 @@ export const TOOLS: (ToolMeta & { C: () => JSX.Element; lesson?: string })[] = [
   { id: 'tail', no: 11, name: '假性獲勝與極端事件', short: '平均值與「一般人」的差距。', C: TailTool, formula: '個人結果 = Σ(派回 − 1) / n\n比較平均數與中位數', assumptions: ['虛擬機台 B、RTP 95%', '種子可重現'], limits: ['模擬資料，非真實機台'] },
   { id: 'travel-cost', no: 12, name: '旅遊優惠真實成本核算器', short: '免費住宿不等於免費旅遊。', C: TravelCostTool, formula: '實際總成本 = 預算 − 有效優惠 + 稅金 + 服務費 + 額外支出 + 博弈淨損 − 博弈淨贏\n有效優惠 = Σ 原本就會購買的優惠面額（上限為預算）', assumptions: ['只有原本就會購買的服務計入節省', '博弈結果為已發生的實際數字'], limits: ['不反推取得優惠所需的博弈支出', '不含機會成本與時間成本'] },
 ];
+/** 每個工具的簡明使用說明（3 步）；模型限制見 TOOLS[].limits 與 assumptions。 */
+export const HOW_TO: Record<string, string[]> = {
+  'probability-check': ['輸入一個研究數字的淨贏、淨輸、打平機率（百分比）。', '看合計是否等於 100%（容許四捨五入誤差）。', '不等於 100% 時，回頭檢查分母或是否漏了某種結果。'],
+  ev: ['從研究資料庫載入一個玩法，或自己輸入每種結果的機率與淨損益。', '淨損益要先扣掉全部投入（輸了填負數、退回填 0）。', '看期望值、莊家優勢與標準差；修改後的數字未經審核，只供學習。'],
+  rtp: ['設定虛擬機台每種派回倍數的機率。', '比較 RTP（長期返還）與命中率（有派回的機率）。', '注意「假性獲勝」：派回大於 0 但小於投入，其實是輸。'],
+  'winrate-vs-ev': ['拉動勝率滑桿，設定贏時的淨贏與輸時的淨輸。', '觀察期望值何時由負轉正。', '記住：勝率高不代表期望值為正。'],
+  'rule-compare': ['選一個遊戲。', '比較不同規則版本的莊家優勢與勝率。', '這是規則差異的教學對照，不是投注推薦榜單。'],
+  distribution: ['輸入局數 n 與每局勝率 p。', '看淨贏局數的完整機率分布。', '只適用每局獨立、1:1 派彩的情境。'],
+  'monte-carlo': ['選玩法、局數與隨機種子（同一種子可重現同樣結果）。', '執行模擬，看平均值與 95% 信賴區間。', '模擬有誤差；精確值以研究頁的精確計算為準。'],
+  confidence: ['輸入樣本局數與觀察到的勝率。', '看 Wilson 信賴區間有多寬。', '用「所需局數」估算要多少樣本才能分辨微小差異。'],
+  streak: ['輸入每局輸的機率、總局數與連敗長度 k。', '看至少出現一次 k 連敗的機率。', '長連敗比直覺常見；這不代表下一局比較容易贏。'],
+  ruin: ['輸入勝率、起始資金與目標金額（以單位計）。', '看先輸光的機率。', '模型假設每局 ±1 單位；其他派彩結構只能視為近似。'],
+  tail: ['設定模擬玩家數與每人局數。', '比較平均結果與中位數（一般人的結果）。', '少數大獎拉高平均值，多數人的結果低於平均。'],
+  'travel-cost': ['輸入旅遊預算、取得的優惠與其他支出。', '只把「原本就會花錢買」的優惠算成節省。', '看實際總成本；本工具不反推需要投注多少才能取得優惠。'],
+};
+
 export const toolById = (id: string) => TOOLS.find((t) => t.id === id);
 export { fmtNum };

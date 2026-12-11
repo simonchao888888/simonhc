@@ -86,4 +86,5 @@ def merge(n, o):
     m['caveat'] = ' '.join(c for c in cav if c).strip()
     m['tags'] = sorted(set(o['tags']) | set(n['tags']))
     m['merged_from'] = [o['event_id'], n['event_id']]
+    if n.get('community'): m['community'] = n['community']
     return m

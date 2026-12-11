@@ -1,0 +1,212 @@
+{
+  "_說明": "SIMON HC 中央品牌設定。母品牌導覽、共用 Footer、品牌中心都讀這份檔案。status：live 正式公開／beta 公開測試／coming_soon 籌備中／private 私人或內部／archived 停止維護。只有 live 會出現在母品牌導覽（Mega Menu）與相關品牌導流；beta 只在品牌中心以「公開測試」標示；coming_soon、private、archived 不出現在任何前台入口。三大事業領域是品牌架構，不代表已成立新的法律實體。last_verified_at＝實際打開網址確認的日期。",
+  "parent": {
+    "brand_name": "SIMON HC",
+    "tagline": "資產研究・價值再造・智慧工具",
+    "spirit": "看懂價差，先算風險。",
+    "endorsement": "A Simon HC Brand",
+    "endorsement_zh": "由 Simon HC 創立",
+    "hub_url": "https://simonhc.com/brands/",
+    "founder_url": "https://simonhc.com/brands/founder/"
+  },
+  "divisions": [
+    {
+      "id": "asset",
+      "name": "Simon HC Asset",
+      "zh": "資產研究",
+      "desc": "房地產、租賃與資產現金流的數據研究。"
+    },
+    {
+      "id": "academy",
+      "name": "Simon HC Academy",
+      "zh": "知識教育",
+      "desc": "金融、機率與風險的免費知識教育。"
+    },
+    {
+      "id": "technology",
+      "name": "Simon HC Technology",
+      "zh": "智慧科技",
+      "desc": "AI 工具、自我探索與智慧應用。"
+    }
+  ],
+  "social": {
+    "facebook": "https://www.facebook.com/simonchao888/",
+    "youtube": "https://www.youtube.com/@simonhouse168",
+    "instagram": "https://www.instagram.com/simonchao888888",
+    "line": null,
+    "email": "simon.chao888@gmail.com",
+    "_備註": "Facebook 以 Simon 本人提供的粉絲專頁 simonchao888 為準；舊資料中的 facebook.com/simon591 未在本站任何頁面使用，待 Simon 確認是否仍經營。LINE 官方帳號尚未驗證，前台不顯示。"
+  },
+  "brands": [
+    {
+      "brand_id": "hsinchu",
+      "brand_name": "新竹房產情報站",
+      "english_name": "Hsinchu Real Estate Insights",
+      "category": "asset",
+      "description": "新竹縣市實價登錄、預售建案、租金、房市新聞與重大建設，免費、不需註冊。",
+      "canonical_url": "https://simonhc.com/",
+      "logo": "/favicon.svg",
+      "cover_image": "/og-v5.jpg",
+      "status": "live",
+      "founder": "Simon 哥（Simon Chao）",
+      "social_links": [
+        "https://www.facebook.com/simonchao888/",
+        "https://www.youtube.com/@simonhouse168",
+        "https://www.instagram.com/simonchao888888"
+      ],
+      "display_order": 1,
+      "related_brands": [
+        "passive-income",
+        "risk-map",
+        "finance"
+      ],
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "brand_id": "passive-income",
+      "brand_name": "Simon 被動收入研究所",
+      "english_name": "Simon Passive Income Lab",
+      "category": "asset",
+      "description": "台灣全資產現金流百科：候選收入模式、研究初稿、試算工具與真實案例，數字附來源。",
+      "canonical_url": "https://simonhc.com/passive-income/",
+      "logo": "/pi-favicon.svg",
+      "cover_image": "/passive-income/og-launch.jpg",
+      "status": "live",
+      "founder": "Simon 哥（Simon Chao）",
+      "social_links": [
+        "https://www.facebook.com/simonchao888/",
+        "https://www.youtube.com/@simonhouse168"
+      ],
+      "display_order": 2,
+      "related_brands": [
+        "hsinchu",
+        "finance"
+      ],
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "brand_id": "risk-map",
+      "brand_name": "台灣凶宅資料研究所",
+      "english_name": "Taiwan Property Incident Observatory",
+      "category": "asset",
+      "description": "台灣房產事件地圖：用路名查詢致死火災與重大事件，資料來自消防署開放資料與新聞查證，每筆附來源。",
+      "canonical_url": "https://simonhc.com/risk-map/",
+      "logo": "/favicon.svg",
+      "cover_image": "/risk-map/og.jpg",
+      "status": "live",
+      "founder": "Simon 哥（Simon Chao）",
+      "social_links": [],
+      "display_order": 3,
+      "related_brands": [
+        "hsinchu"
+      ],
+      "last_verified_at": "2026-12-11",
+      "notes": "分享圖品牌名為「台灣凶宅資料研究所」、頁面標題為「台灣房產事件地圖」，兩者待統一。"
+    },
+    {
+      "brand_id": "finance",
+      "brand_name": "Simon 金融知識研究所",
+      "english_name": "Simon Financial Literacy Lab",
+      "category": "academy",
+      "description": "房貸、銀行授信、債券、資產融資與全球金融政策的免費教育，附官方數據與試算工具。",
+      "canonical_url": "https://finance.simonhc.com/",
+      "logo": null,
+      "cover_image": "/brands-assets/finance-og.png",
+      "status": "live",
+      "founder": "Simon 哥（Simon Chao）",
+      "social_links": [],
+      "display_order": 4,
+      "related_brands": [
+        "passive-income",
+        "hsinchu"
+      ],
+      "last_verified_at": "2026-12-11",
+      "notes": "網站正常運作；頁尾「營運主體」尚待設定。"
+    },
+    {
+      "brand_id": "odds",
+      "brand_name": "勝算研究室",
+      "english_name": "ODDS INSIGHT",
+      "category": "academy",
+      "description": "機率、遊戲規則與會員經濟的數學研究，風險教育定位，不提供真錢博弈。內容適合 18 歲以上。",
+      "canonical_url": "https://simonhc.com/odds/",
+      "logo": "/odds/favicon.svg",
+      "cover_image": "/odds/og.png",
+      "status": "live",
+      "founder": "Simon 哥（Simon Chao）",
+      "social_links": [],
+      "display_order": 5,
+      "related_brands": [],
+      "independent": true,
+      "age_notice": "18+",
+      "last_verified_at": "2026-12-11",
+      "notes": "獨立品牌與風險教育定位：不出現在被動收入或金融研究的相關導流。"
+    },
+    {
+      "brand_id": "insight",
+      "brand_name": "知行圖譜",
+      "english_name": "Human Insight & Development",
+      "category": "technology",
+      "description": "以五大人格為基礎的自我認識與職涯發展平台，提供免費 20 題測驗。",
+      "canonical_url": "https://insight.simonhc.com/",
+      "logo": null,
+      "cover_image": null,
+      "status": "beta",
+      "founder": "Simon 哥（Simon Chao）",
+      "social_links": [],
+      "display_order": 6,
+      "related_brands": [],
+      "last_verified_at": "2026-12-11",
+      "notes": "營運者與客服資訊未填、品牌名稱商標檢索中、外部專家審查未完成，維持公開測試。"
+    },
+    {
+      "brand_id": "ai-video",
+      "brand_name": "AI 短影音平台",
+      "english_name": "Simon HC AI Video",
+      "category": "technology",
+      "description": "AI 短影音生成與個人品牌經營。",
+      "canonical_url": "https://simonhc.com/ai-video/",
+      "logo": null,
+      "cover_image": null,
+      "status": "coming_soon",
+      "founder": "Simon 哥（Simon Chao）",
+      "social_links": [],
+      "display_order": 7,
+      "related_brands": [],
+      "last_verified_at": "2026-12-11",
+      "notes": "目前網址只有一頁 2027/1/9 實體課程報名頁（授課 T娜、火辣辣共享空間），不是品牌平台，暫不列入前台。"
+    }
+  ],
+  "content_routes": [
+    {
+      "topic": "新竹租金行情",
+      "from": "/rent/",
+      "to": "/passive-income/whole-unit-rental/",
+      "label": "住宅出租的現金流研究"
+    },
+    {
+      "topic": "車位行情",
+      "from": "/region/",
+      "to": "/passive-income/parking-space/",
+      "label": "車位出租研究"
+    },
+    {
+      "topic": "房貸政策",
+      "from": "/policy/",
+      "to": "/passive-income/activation/",
+      "label": "資產活化與融資研究"
+    },
+    {
+      "topic": "老屋翻新",
+      "from": "/viewpoint/",
+      "to": "/passive-income/asset-map/",
+      "label": "資產活化地圖"
+    },
+    {
+      "topic": "被動收入研究",
+      "from": "/passive-income/",
+      "to": "https://finance.simonhc.com/",
+      "label": "金融知識：股票出借與債券的基礎"
+    }
+  ]
+}

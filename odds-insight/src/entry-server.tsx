@@ -1,26 +1,10 @@
 // 預渲染入口：在 Node 中把每個路由渲染成靜態 HTML（scripts/prerender.mjs 使用）
 import { renderToString } from 'react-dom/server';
 import App from './App';
-import { setServerPath, seoSink, jsonLd, canonical, fullTitle, OG_IMAGE, type Seo } from './lib/router';
-import { GAMES } from './data/games';
-import { LESSONS } from './data/courses';
-import { ARTICLES } from './data/content';
-import { TOOLS } from './components/tools';
-import { RESULT_SPECS } from './engine/registry';
-import { ROUTES } from './App';
+import { setServerPath, seoSink, jsonLd, canonical, fullTitle, OG_IMAGE, isIndexable, type Seo } from './lib/router';
 
-export function allPaths(): string[] {
-  const statics = ROUTES.map(([p]) => p).filter((p) => !p.includes(':'));
-  return [
-    ...statics,
-    ...GAMES.map((g) => `/games/${g.slug}`),
-    ...RESULT_SPECS.map((r) => `/rules/${r.id}`),
-    ...ARTICLES.map((a) => `/research/${a.slug}`),
-    ...TOOLS.map((t) => `/lab/${t.id}`),
-    ...LESSONS.map((l) => `/academy/${l.slug}`),
-    '/404',
-  ];
-}
+export { allPaths } from './lib/paths';
+export { evidenceExport } from './data/evidence-export';
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -29,7 +13,7 @@ export function render(path: string): { html: string; head: string; seo: Seo; in
   seoSink.current = null;
   const html = renderToString(<App />);
   const seo: Seo = seoSink.current ?? { title: '勝算研究室', description: '', path };
-  const indexable = !seo.noindex && path !== '/404';
+  const indexable = isIndexable(seo) && path !== '/404';
   const t = esc(fullTitle(seo.title)), d = esc(seo.description), c = canonical(seo.path);
   const head = [
     `<title>${t}</title>`,

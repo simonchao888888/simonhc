@@ -1,6 +1,130 @@
 {
+<<<<<<< HEAD
  "updated_at": "2026-12-09T10:59:58+08:00",
+=======
+ "updated_at": "2026-12-11T17:53:33+08:00",
+>>>>>>> origin/main
  "events": {
+  "2b86f50090df": {
+   "theme": "policy",
+   "institution": "ecb",
+   "country": "EU",
+   "confidence": 1.0,
+   "method": "rules",
+   "candidates": [
+    "po-ecb-construction",
+    "po-ecb-tower",
+    "po-ecb-dawn",
+    "po-frankfurt",
+    "po-frankfurt-panorama",
+    "brand-policy"
+   ]
+  },
+  "94000af7f011": {
+   "theme": "banking",
+   "institution": "ecb",
+   "country": "EU",
+   "confidence": 0.57,
+   "method": "rules",
+   "candidates": [
+    "bk-hall-1929",
+    "bk-hall-sf-bw",
+    "bk-calculator-bills",
+    "bk-column-capitals",
+    "bk-safe-boxes",
+    "bk-vault-door"
+   ]
+  },
+  "7b609cbc0727": {
+   "theme": "banking",
+   "institution": "fsc",
+   "country": "TW",
+   "confidence": 1.0,
+   "method": "rules",
+   "candidates": [
+    "bk-column-capitals",
+    "bk-hydepark-lobby",
+    "bk-houston-national",
+    "bk-safe-boxes",
+    "bk-hall-1929",
+    "bk-bronze-clock"
+   ]
+  },
+  "e9fddf7b95f7": {
+   "theme": "banking",
+   "institution": "fsc",
+   "country": "TW",
+   "confidence": 0.73,
+   "method": "rules",
+   "candidates": [
+    "bk-hall-sf-bw",
+    "bk-column-capitals",
+    "bk-hall-1929",
+    "bk-vault-door",
+    "bk-houston-national",
+    "bk-hydepark-lobby"
+   ]
+  },
+  "bb330752790e": {
+   "theme": "banking",
+   "institution": "fsc",
+   "country": "TW",
+   "confidence": 1.0,
+   "method": "rules",
+   "candidates": [
+    "bk-column-capitals",
+    "bk-hall-1929",
+    "bk-calculator-bills",
+    "bk-bronze-clock",
+    "bk-hall-sf-bw",
+    "bk-vault-door"
+   ]
+  },
+  "94b2dad1b023": {
+   "theme": "policy",
+   "institution": "cbc",
+   "country": "TW",
+   "confidence": 1.0,
+   "method": "rules",
+   "candidates": [
+    "po-cbc-front",
+    "po-cbc-tower",
+    "po-cbc-trees",
+    "po-cbc-pair",
+    "po-cbc-buildings",
+    "po-frankfurt"
+   ]
+  },
+  "dc1c965fdf38": {
+   "theme": "insurance",
+   "institution": "fsc",
+   "country": "TW",
+   "confidence": 0.57,
+   "method": "rules",
+   "candidates": [
+    "in-berkshire-life",
+    "in-umbrella-above",
+    "in-clear-umbrella",
+    "in-lifebuoy-frost",
+    "in-blue-umbrella",
+    "in-firemark-ina"
+   ]
+  },
+  "e9e0ceba2687": {
+   "theme": "banking",
+   "institution": "fsc",
+   "country": "TW",
+   "confidence": 1.0,
+   "method": "rules",
+   "candidates": [
+    "bk-vault-door",
+    "bk-hydepark-lobby",
+    "bk-hall-1929",
+    "bk-bronze-clock",
+    "bk-hall-sf-bw",
+    "bk-column-capitals"
+   ]
+  },
   "7547f1ebafbf": {
    "theme": "policy",
    "institution": "ecb",
@@ -74,6 +198,21 @@
    ],
    "top_score": 87.2,
    "fallback": null
+  },
+  "03b633438189": {
+   "theme": "policy",
+   "institution": "cbc",
+   "country": "TW",
+   "confidence": 1.0,
+   "method": "rules",
+   "candidates": [
+    "po-cbc-front",
+    "po-cbc-buildings",
+    "po-cbc-pair",
+    "po-cbc-trees",
+    "po-cbc-tower",
+    "po-frankfurt-panorama"
+   ]
   },
   "f2cef3cdd1ef": {
    "theme": "policy",

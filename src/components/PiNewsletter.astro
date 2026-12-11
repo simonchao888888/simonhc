@@ -8,8 +8,12 @@ import { BASE, config } from '../lib/pi';
     <span class="eyebrow on-dark">Weekly research</span>
     <h2 id="nl-h">Simon 現金流研究週報</h2>
     <p>每週一封：新研究、資產活化模式、利率與租賃市場變化、稅務法規更新與風險提醒。免費，不賣金融商品，基礎研究不需要留 Email 就能閱讀。</p>
-    <p class="note">送出後寄確認信，點連結才算訂閱（雙重確認）；每封信都能一鍵退訂。只保存 Email、同意時間與退訂狀態，詳見<a href={BASE + 'privacy/'}>隱私權政策</a>。{config.lineUrl ? <> 也可以加入 <a href={config.lineUrl} rel="noopener">LINE 官方帳號</a>。</> : ' LINE 官方帳號籌備中。'}</p>
+    <p class="note">{config.newsletterOpen ? "" : "開放後的運作方式："}送出後寄確認信，點連結才算訂閱（雙重確認）；每封信都能一鍵退訂。只保存 Email、同意時間與退訂狀態，詳見<a href={BASE + 'privacy/'}>隱私權政策</a>。{config.lineUrl ? <> 也可以加入 <a href={config.lineUrl} rel="noopener">LINE 官方帳號</a>。</> : ' LINE 官方帳號籌備中。'}</p>
   </div>
+  {!config.newsletterOpen ? <div class="nl-closed" role="note">
+    <p><strong>電子報尚未開放訂閱。</strong>寄信服務與寄件網域驗證（SPF、DKIM、DMARC）還沒完成實測，所以目前不收任何 Email，也不會寄信。</p>
+    <p>開放前請直接收藏本站或追蹤 <a href="https://www.facebook.com/simonchao888/" target="_blank" rel="noopener" data-ev="facebook_click">Simon 哥 Facebook</a>，新研究會在那裡公告。</p>
+  </div> :
   <form data-nl novalidate>
     <label for="nl-email" class="sr">Email</label>
     <input id="nl-email" type="email" name="email" required placeholder="你的 Email" autocomplete="email" />
@@ -17,7 +21,7 @@ import { BASE, config } from '../lib/pi';
     <button class="btn gold" type="submit">免費訂閱</button>
     <p class="msg" role="status" aria-live="polite"></p>
     <p class="note">目前狀態：寄信服務設定中，確認信尚未開始寄送；送出後會顯示實際結果。</p>
-  </form>
+  </form>}
 </section>
 <script>
   for (const f of document.querySelectorAll<HTMLFormElement>('form[data-nl]')) {
@@ -32,7 +36,7 @@ import { BASE, config } from '../lib/pi';
       try {
         const r = await fetch('/api/subscribe', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email, consent: true, src: location.pathname }) });
         const j = await r.json().catch(() => ({}));
-        if (r.ok && j.ok) { msg.textContent = j.mail === 'sent' ? '已寄出確認信，請到信箱點連結完成訂閱。' : '已收到申請；寄信服務啟用後會寄出確認信。'; (window as any).piTrack?.('pi_newsletter'); f.reset(); }
+        if (r.ok && j.ok) { msg.textContent = j.mail === 'sent' ? '已寄出確認信，請到信箱點連結完成訂閱。' : '已收到申請；寄信服務啟用後會寄出確認信。'; (window as any).piTrack?.('newsletter_signup'); f.reset(); }
         else msg.textContent = '電子報訂閱即將開放（寄信服務尚未啟用），目前沒有保存你的 Email。';
       } catch { msg.textContent = '電子報訂閱即將開放（寄信服務尚未啟用），目前沒有保存你的 Email。'; }
     });

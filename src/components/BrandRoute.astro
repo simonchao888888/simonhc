@@ -1,0 +1,11 @@
+---
+// 跨品牌內容導流：只顯示 brand-registry.json content_routes 中與本頁內容真正相關的連結（每頁最多一則）。
+import { registry } from '../lib/brands';
+interface Props { from: string }
+const r = (registry.content_routes as any[]).find((x) => x.from === Astro.props.from);
+---
+{r && <aside class="brand-route" aria-label="相關研究"><span>延伸閱讀・{r.topic}</span><a href={r.to.replace('https://simonhc.com', '')} data-ev="brand_switch">{r.label} →</a><small>A Simon HC Brand</small></aside>}
+<style>
+  .brand-route{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:24px 0;padding:14px 18px;border:1px solid #E4DED0;border-left:3px solid #B99B60;background:#FBF9F4;border-radius:6px;font-size:15px}
+  .brand-route span{color:#7A5E2C;font-weight:700;font-size:13px}.brand-route a{color:#0B1F33;font-weight:700}.brand-route small{margin-left:auto;color:#8A96A1;font-size:12px}
+</style>

@@ -2,8 +2,11 @@ import { useState } from 'react';
 import { Link, useSeo } from '../lib/router';
 import { useStore, setState, today } from '../lib/store';
 import { Art } from '../components/art';
-import { Btn, Notice, PageHead, Panel, SourceLinks, StatusPill, Wrap, Crumbs } from '../components/ui';
+import { Btn, Notice, PageHead, Panel, SourceLinks, StatusPill, Wrap, Crumbs , Tabs } from '../components/ui';
 import { CHAPTERS, LESSONS, lessonBySlug, type QuizQ } from '../data/courses';
+import { LESSON_PLAIN, TIERS, type Tier } from '../data/lesson-plain';
+import { TOOL_PLAIN } from '../data/tool-plain';
+import { Rich, Paper, PaperToggle } from '../components/learn';
 import { ToolShell, toolById } from '../components/tools';
 import { NotFound } from './media';
 import { CheckCircle2, Circle, Lock, XCircle } from 'lucide-react';
@@ -13,21 +16,24 @@ export function Academy() {
   const progress = useStore((s) => s.progress);
   const pub = LESSONS.filter((l) => l.published);
   const done = pub.filter((l) => progress[l.slug]?.done).length;
+  const [tier, setTier] = useState<Tier | 'all'>('all');
   return (
     <>
-      <PageHead kicker="ODDS ACADEMY・勝算學院" title="從分母開始的機率教育" lead="六大章節、30 堂課。目前完整發布 6 堂免費課程，其餘課程公開大綱並明確標記未發布。不使用虛假影片，也不虛構學員人數。" crumbs={[{ name: '勝算學院', path: '/academy' }]}
+      <PageHead kicker="ODDS ACADEMY・勝算學院" title="不用懂數學，也能一堂一堂學會機率" lead="每堂課從一個問題開始：生活故事、三個核心知識、互動實驗、簡短結論與三題小測驗。30 堂課分成三種程度，目前完整發布 6 堂免費課程，其餘公開大綱並標記未發布。不虛構學員人數。" crumbs={[{ name: '勝算學院', path: '/academy' }]}
         right={<Panel className="w-full p-5 lg:w-72"><div className="text-sm text-mute">你的學習進度（本機）</div><div className="num mt-1 text-[30px] font-semibold text-gold">{done} / {pub.length}</div><div className="mt-2 h-2 rounded bg-bg2"><div className="h-2 rounded bg-gold" style={{ width: `${(done / pub.length) * 100}%` }} /></div><div className="mt-2 text-xs text-mute">完成免費課程與測驗</div></Panel>} />
       <Wrap className="space-y-12 py-10">
+        <div className="space-y-3"><Tabs label="課程程度" value={tier} onChange={setTier} items={[{ id: 'all', label: '全部程度' }, ...(Object.keys(TIERS) as Tier[]).map((t) => ({ id: t, label: TIERS[t].name }))]} />
+          <p className="text-sm text-mute">{tier === 'all' ? 'L1 零基礎入門 → L2 數學直覺與互動實驗 → L3 專業統計及研究方法。完成課程代表理解知識，不代表具備任何賭場獲利能力。' : TIERS[tier].desc}</p></div>
         {CHAPTERS.map((ch, ci) => (
           <section key={ch}>
             <div className="mb-4 flex items-baseline gap-3"><span className="num text-gold">第 {ci + 1} 章</span><h2 className="text-2xl font-bold">{ch}</h2></div>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-              {LESSONS.filter((l) => l.chapter === ci + 1).map((l) => (
+              {LESSONS.filter((l) => l.chapter === ci + 1 && (tier === 'all' || LESSON_PLAIN[l.slug]?.tier === tier)).map((l) => (
                 <Link key={l.slug} to={`/academy/${l.slug}`} className={`group overflow-hidden rounded-xl border bg-panel transition hover:border-gold ${l.published ? 'border-line' : 'border-dashed border-line opacity-80'}`}>
                   <Art k={l.art} label={`${l.title}封面`} className="aspect-[16/10]" />
                   <div className="p-4">
-                    <div className="flex items-center gap-2 text-xs"><span className="num text-gold">{String(l.no).padStart(2, '0')}</span><StatusPill s={l.level} />{progress[l.slug]?.done && <CheckCircle2 size={14} className="text-green" aria-label="已完成" />}</div>
-                    <div className="mt-2 font-semibold group-hover:text-gold">{l.title}</div>
+                    <div className="flex items-center gap-2 text-xs"><span className="num text-gold">{String(l.no).padStart(2, '0')}</span><StatusPill s={LESSON_PLAIN[l.slug]?.tier ?? l.level} />{progress[l.slug]?.done && <CheckCircle2 size={14} className="text-green" aria-label="已完成" />}</div>
+                    <div className="mt-2 font-semibold leading-snug group-hover:text-gold">{LESSON_PLAIN[l.slug]?.question ?? l.title}</div><div className="mt-0.5 text-xs text-mute">{l.title}</div>
                     <div className="mt-2">{l.published ? <StatusPill s="免費・完整課程" /> : <StatusPill s="未發布・大綱" />}</div>
                   </div>
                 </Link>
@@ -42,6 +48,7 @@ export function Academy() {
 }
 
 function Quiz({ slug, qs }: { slug: string; qs: QuizQ[] }) {
+  const wrong = LESSON_PLAIN[slug]?.wrong;
   const [ans, setAns] = useState<(number | null)[]>(qs.map(() => null));
   const [submitted, setSubmitted] = useState(false);
   const score = ans.filter((a, i) => a === qs[i].answer).length;
@@ -63,7 +70,7 @@ function Quiz({ slug, qs }: { slug: string; qs: QuizQ[] }) {
                 );
               })}
             </div>
-            {submitted && <p className="mt-3 text-sm text-mute">解析：{q.why}</p>}
+            {submitted && <div className="mt-3 space-y-1 text-sm" role="status">{ans[i] !== q.answer && ans[i] !== null && wrong?.[i]?.[ans[i]!] && <p><b className="text-red">你選的答案為什麼不對：</b><Rich text={wrong[i][ans[i]!]} /></p>}<p className="text-mute">解析：{q.why}</p></div>}
           </fieldset>
         ))}
       </div>
@@ -78,7 +85,8 @@ function Quiz({ slug, qs }: { slug: string; qs: QuizQ[] }) {
 
 export function LessonPage({ slug }: { slug: string }) {
   const l = lessonBySlug(slug);
-  useSeo({ title: l ? `第 ${l.no} 堂：${l.title}` : '找不到課程', description: l?.summary ?? '', path: `/academy/${slug}`, type: 'Course', noindex: !l?.published, breadcrumb: [{ name: '勝算學院', path: '/academy' }, { name: l?.title ?? '', path: `/academy/${slug}` }] });
+  const lp = l ? LESSON_PLAIN[l.slug] : undefined;
+  useSeo({ title: l ? `${lp?.question ?? l.title}｜第 ${l.no} 堂` : '找不到課程', description: l?.summary ?? '', path: `/academy/${slug}`, type: 'Course', noindex: !l?.published, breadcrumb: [{ name: '勝算學院', path: '/academy' }, { name: l?.title ?? '', path: `/academy/${slug}` }] });
   const progress = useStore((s) => s.progress);
   if (!l) return <NotFound />;
   const idx = LESSONS.indexOf(l);
@@ -90,8 +98,9 @@ export function LessonPage({ slug }: { slug: string }) {
         <Wrap className="grid gap-8 py-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-center">
           <div>
             <Crumbs items={[{ name: '勝算學院', path: '/academy' }, { name: `第 ${l.chapter} 章・${CHAPTERS[l.chapter - 1]}`, path: '/academy' }, { name: l.title, path: `/academy/${l.slug}` }]} />
-            <div className="flex flex-wrap items-center gap-2 text-sm"><span className="num text-gold">第 {l.no} 堂</span><StatusPill s={l.level} /><span className="text-mute">約 {l.minutes} 分鐘</span>{l.published ? <StatusPill s="免費・完整課程" /> : <StatusPill s="未發布" />}{progress[l.slug]?.done && <StatusPill s="已完成" />}</div>
-            <h1 className="mt-3 text-[34px] font-bold sm:text-[44px]">{l.title}</h1>
+            <div className="flex flex-wrap items-center gap-2 text-sm"><span className="num text-gold">第 {l.no} 堂</span>{lp && <StatusPill s={TIERS[lp.tier].name} />}<span className="text-mute">約 {l.minutes} 分鐘</span>{l.published ? <StatusPill s="免費・完整課程" /> : <StatusPill s="未發布" />}{progress[l.slug]?.done && <StatusPill s="已完成" />}</div>
+            <h1 className="mt-3 text-[30px] font-bold leading-tight sm:text-[40px]">{lp?.question ?? l.title}</h1>
+            <p className="mt-2 text-sm text-mute">本堂主題：{l.title}</p>
             <p className="mt-3 text-[17px] text-mute">{l.summary}</p>
             <div className="mt-5"><div className="mb-1 text-sm font-semibold">學習目標</div><ul className="list-disc space-y-1 pl-5 text-[15px]">{l.objectives.map((o) => <li key={o}>{o}</li>)}</ul></div>
           </div>
@@ -102,15 +111,21 @@ export function LessonPage({ slug }: { slug: string }) {
         <Wrap className="py-12"><Panel className="flex flex-col items-start gap-3 p-6"><div className="flex items-center gap-2 font-semibold"><Lock size={16} className="text-gold" />本課尚未發布</div><p className="text-mute">已公開課程大綱與學習目標。教材、互動實驗與測驗完成審稿後才會發布，屆時會記錄在修正紀錄中。</p><Btn to="/academy/probability-basics">先從第 1 堂免費課程開始</Btn></Panel></Wrap>
       ) : (
         <Wrap className="max-w-[920px] py-10">
-          <article className="prose-oi text-[17px]">
-            {l.sections!.map((s) => (
-              <section key={s.h}><h2>{s.h}</h2>{s.p.map((p, i) => <p key={i}>{p}</p>)}{s.formula && <div className="formula mb-4">{s.formula}</div>}</section>
-            ))}
-          </article>
-          {tool && <section className="mt-10"><h2 className="mb-1 text-2xl font-bold">互動實驗：{tool.name}</h2><p className="mb-5 text-mute">{tool.short}</p><ToolShell meta={tool}>{() => <tool.C />}</ToolShell></section>}
+          <div className="mb-5 flex justify-end"><PaperToggle /></div>
+          <Paper>
+            {lp?.story && <section><p className="text-[13px] font-semibold tracking-wide text-gold">一個生活故事</p><p><Rich text={lp.story} /></p></section>}
+            {lp?.keys && <section className="mt-6"><h2 className="text-[21px] font-bold">三個核心知識</h2><ol className="mt-2 space-y-2">{lp.keys.map((k, i) => <li key={i} className="flex gap-3"><span className="num flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gold text-sm font-semibold text-[color:var(--on-gold)]">{i + 1}</span><span><Rich text={k} /></span></li>)}</ol></section>}
+            <article className="prose-oi mt-6">
+              {l.sections!.map((s) => (
+                <section key={s.h}><h2>{s.h}</h2>{s.p.map((p, i) => <p key={i}><Rich text={p} /></p>)}{s.formula && <div className="formula mb-4">{s.formula}</div>}</section>
+              ))}
+            </article>
+            {lp?.conclusion && <div className="mt-6 rounded-xl bg-bg2 p-4"><b className="text-gold">簡短結論：</b><Rich text={lp.conclusion} /></div>}
+          </Paper>
+          {tool && <section className="mt-10"><h2 className="mb-1 text-2xl font-bold">互動實驗：{TOOL_PLAIN[tool.id]?.title ?? tool.name}</h2><p className="mb-5 text-mute">{tool.short}</p><ToolShell meta={tool}>{() => <tool.C />}</ToolShell></section>}
           <section className="mt-12"><h2 className="mb-4 text-2xl font-bold">課後測驗</h2><Quiz slug={l.slug} qs={l.quiz!} /></section>
           <section className="mt-10 border-t border-line pt-6"><div className="mb-2 text-sm font-semibold">原始研究來源</div><SourceLinks ids={l.sources ?? []} /></section>
-          {next && <div className="mt-8 flex justify-end"><Btn to={`/academy/${next.slug}`}>下一堂：{next.title} →</Btn></div>}
+          {next && <div className="mt-8 flex justify-end"><Btn to={`/academy/${next.slug}`}>下一堂：{LESSON_PLAIN[next.slug]?.question ?? next.title} →</Btn></div>}
           <Notice tone="info">學習進度只保存在你的瀏覽器（Demo）。</Notice>
         </Wrap>
       )}

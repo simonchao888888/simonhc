@@ -1,4 +1,5 @@
 ---
+import BrandRoute from '../components/BrandRoute.astro';
 import PageBanner from '../components/PageBanner.astro';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
@@ -61,4 +62,5 @@ const period = rentMeta.earliest ? `${ymd(rentMeta.earliest)}～${ymd(rentMeta.l
     <li>每坪月租以建物總面積（含公設）計算，與本站中古屋單價的計算基礎一致。</li>
     <li>樣本少於 5 筆不公布中位數。</li>
   </ul>
+  <BrandRoute from="/rent/" />
 </Base>
