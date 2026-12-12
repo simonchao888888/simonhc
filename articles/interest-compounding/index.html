@@ -1,0 +1,174 @@
+<!DOCTYPE html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>利率與複利：單利、複利、名目與有效年利率、72 法則一次學會｜Simon 金融知識研究所</title><meta name="description" content="同樣寫年利率 12%，按年計息和按月計息差多少？本文用假設案例算單利與複利、名目與有效年利率，說明 72 法則的用法與誤差，以及台灣民法對複利的限制。"><meta name="claude:search" content="免費金融與融資教育網站。可閱讀房貸、信用、質押、企業融資與金融風險文章，查看官方經濟數據與政策公告，使用房貸與借款試算工具，並訂閱每日金融早報。深藍與香檳金的金融研究機構風格。"><link rel="canonical" href="https://finance.simonhc.com/articles/interest-compounding/"><meta property="og:site_name" content="Simon 金融知識研究所"><meta property="og:type" content="article"><meta property="og:title" content="利率與複利：單利、複利、名目與有效年利率、72 法則一次學會｜Simon 金融知識研究所"><meta property="og:description" content="同樣寫年利率 12%，按年計息和按月計息差多少？本文用假設案例算單利與複利、名目與有效年利率，說明 72 法則的用法與誤差，以及台灣民法對複利的限制。"><meta property="og:url" content="https://finance.simonhc.com/articles/interest-compounding/"><meta property="og:image" content="https://finance.simonhc.com/social/og/interest-compounding.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:image" content="https://finance.simonhc.com/social/og/interest-compounding.jpg"><meta property="og:locale" content="zh_TW"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#10243A"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="Simon 金融早報" href="/newsletter/rss.xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700;800&family=Source+Serif+4:opsz,wght@8..60,600&display=swap"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://finance.simonhc.com/#org","name":"Simon 金融知識研究所","alternateName":"Simon Financial Literacy Lab","url":"https://finance.simonhc.com/","slogan":"懂金融、懂融資、懂風險。","logo":"https://finance.simonhc.com/favicon.svg","founder":{"@type":"Person","name":"Simon 哥（Simon Chao）","url":"https://finance.simonhc.com/about/"},"sameAs":["https://www.facebook.com/simonchao888/","https://www.youtube.com/@simonhouse168","https://www.instagram.com/simonchao888888","https://simonhc.com/"]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://finance.simonhc.com/"},{"@type":"ListItem","position":2,"name":"融資學習中心","item":"https://finance.simonhc.com/learn/"},{"@type":"ListItem","position":3,"name":"金融基礎知識","item":"https://finance.simonhc.com/learn/basics/"},{"@type":"ListItem","position":4,"name":"利率與複利：單利、複利、名目與有效年利率、72 法則一次學會"}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"利率與複利：單利、複利、名目與有效年利率、72 法則一次學會","description":"同樣寫年利率 12%，按年計息和按月計息差多少？本文用假設案例算單利與複利、名目與有效年利率，說明 72 法則的用法與誤差，以及台灣民法對複利的限制。","inLanguage":"zh-TW","datePublished":"2026-12-08","dateModified":"2026-12-08","author":{"@type":"Organization","name":"Simon 金融知識研究所編輯部","url":"https://finance.simonhc.com/editorial/"},"publisher":{"@id":"https://finance.simonhc.com/#org"},"mainEntityOfPage":"https://finance.simonhc.com/articles/interest-compounding/","isBasedOn":["https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=B0000001","https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0380176","https://moneywise.fsc.gov.tw/tabf/FW/FW2_page_A.html","https://moneywise.fsc.gov.tw/tabf/main/tool2.html"],"about":["單利","複利","名目年利率","有效年利率","72法則","總費用年百分率"],"educationalLevel":"入門","isAccessibleForFree":true,"image":"https://finance.simonhc.com/media/banking/bk-bronze-clock-d042bad1-960.jpg"}</script><script>(function(){const api = "/api";
+window.FIN_API = api;})();</script><link rel="stylesheet" href="/assets/Base.wdFyA7_J.css"></head><body><a class="skip" href="#main">跳到主要內容</a><header class="top"><div class="wrap"><a class="brand" href="/" aria-label="Simon 金融知識研究所 首頁"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="7" fill="#B89B62"></rect><path d="M9 23V12l8-4 8 4v11" fill="none" stroke="#10243A" stroke-width="2.2"></path><path d="M13 23v-6M17 23v-9M21 23v-4" stroke="#10243A" stroke-width="2.2"></path></svg><span>Simon 金融知識研究所<small>Simon Financial Literacy Lab</small></span></a><button class="menu-btn" aria-expanded="false" aria-controls="nav">選單</button><nav class="nav" id="nav" aria-label="主要選單"><a href="/learn/">融資學習中心</a><a href="/topics/">八大主題</a><a href="/policy/fed/">金融政策</a><a href="/daily/">每日金融資訊</a><a href="/data/">核心數據</a><a href="/tools/">免費工具</a><a href="/glossary/">名詞字典</a><a href="/about/">關於 Simon</a><a class="cta" href="/newsletter/">免費訂閱早報</a></nav></div></header><main id="main"><div class="phead"><div class="wrap"><nav class="crumbs" aria-label="麵包屑"><a href="/">首頁</a> ／ <a href="/learn/">融資學習中心</a> ／ <a href="/learn/basics/">金融基礎知識</a> ／ <span>利率與複利：單利、複利、名目與有效年利率、72 法則一次學會</span></nav><div class="kicker">金融基礎知識</div><h1>利率與複利：單利、複利、名目與有效年利率、72 法則一次學會</h1></div></div><div class="wrap artgrid"><article class="prose"><p class="hint">編輯部整理（AI 輔助撰寫，尚待真人專業審閱）・發布 2026-12-08・<strong>查證日期 2026-12-08</strong>・閱讀約 7 分鐘・<a href="/editorial/">編輯政策</a></p><div class="modes" role="group" aria-label="閱讀模式"><button type="button" data-m="m30" aria-pressed="false">30 秒摘要</button><button type="button" data-m="m3" aria-pressed="true">3 分鐘圖文</button><button type="button" data-m="adv" aria-pressed="false">進階學習</button></div><figure class="cover"><picture class="pic "><source type="image/avif" srcset="/media/banking/bk-bronze-clock-d042bad1-480.avif 480w, /media/banking/bk-bronze-clock-d042bad1-960.avif 960w, /media/banking/bk-bronze-clock-d042bad1-1600.avif 1600w" sizes="(max-width: 980px) 100vw, 760px"><source type="image/webp" srcset="/media/banking/bk-bronze-clock-d042bad1-480.webp 480w, /media/banking/bk-bronze-clock-d042bad1-960.webp 960w, /media/banking/bk-bronze-clock-d042bad1-1600.webp 1600w" sizes="(max-width: 980px) 100vw, 760px"><img src="/media/banking/bk-bronze-clock-d042bad1-960.jpg" width="1600" height="1067" alt="Dime Savings Bank 營業廳內三面銅鐘的細部裝飾" loading="eager" decoding="sync" fetchpriority="high" style="object-position:65% 52.9%" data-asset="bk-bronze-clock"></picture><figcaption>圖片：<a href="https://commons.wikimedia.org/wiki/File:Detail_of_3-Faced_Bronze_Clock_in_the_Banking_Hall_of_the_Dime_Savings_Bank_in_Brooklyn,_New_York.jpg" rel="noopener external" target="_blank">Jrakis／Wikimedia Commons／CC BY-SA 4.0</a>（圖片僅為主題示意，非文中案例的實際標的）</figcaption></figure><section class="summary30" aria-labelledby="s30"><h2 id="s30">30 秒摘要</h2><ul><li>單利只對本金計息；複利把利息加回本金後再計息，時間越長差距越大。</li><li>名目年利率相同時，一年內計息次數越多，有效年利率越高。</li><li>72 法則：72 ÷ 年報酬率（%）≈ 本金翻倍所需年數，適合利率約 2% 至 15% 的心算。</li><li>民法第 207 條規定利息原則上不得滾入原本再生利息，例外須符合書面約定等條件。</li><li>比較貸款成本時，應看包含費用的總費用年百分率，而不只是名目利率。</li></ul></section><div class="body"><figure class="chartbox" aria-labelledby="c7d5l4k-t"><strong id="c7d5l4k-t">本金 100 萬元、年利率 6%：單利 vs 年複利（萬元）</strong><svg viewBox="0 0 640 260" role="img" aria-label="本金 100 萬元、年利率 6%：單利 vs 年複利（萬元）（單位：萬元），數值見下方表格"><g><line x1="56" x2="624" y1="214" y2="214" stroke="#DCE2EA"></line><text x="50" y="218" text-anchor="end" font-size="11" fill="#5A6675">-45.948</text></g><g><line x1="56" x2="624" y1="165.5" y2="165.5" stroke="#DCE2EA"></line><text x="50" y="169.5" text-anchor="end" font-size="11" fill="#5A6675">120.613</text></g><g><line x1="56" x2="624" y1="117" y2="117" stroke="#DCE2EA"></line><text x="50" y="121" text-anchor="end" font-size="11" fill="#5A6675">287.175</text></g><g><line x1="56" x2="624" y1="68.5" y2="68.5" stroke="#DCE2EA"></line><text x="50" y="72.5" text-anchor="end" font-size="11" fill="#5A6675">453.736</text></g><g><line x1="56" x2="624" y1="20" y2="20" stroke="#DCE2EA"></line><text x="50" y="24" text-anchor="end" font-size="11" fill="#5A6675">620.298</text></g><polyline points="96.57142857142857,171.5023159613716 177.71428571428572,162.76680385323138 258.85714285714283,154.03129174509115 340,145.2957796369509 421.1428571428571,136.56026752881067 502.2857142857142,127.82475542067044 583.4285714285714,119.08924331253021" fill="none" stroke="#2457A6" stroke-width="2.4" stroke-linejoin="round"></polyline><polyline points="96.57142857142857,171.5023159613716 177.71428571428572,161.6544819781282 258.85714285714283,148.47550604431396 340,130.8355952606094 421.1428571428571,107.23515338178392 502.2857142857142,75.6475415987488 583.4285714285714,33.37931034482757" fill="none" stroke="#B89B62" stroke-width="2.4" stroke-linejoin="round"></polyline><text x="96.57142857142857" y="232" text-anchor="middle" font-size="11" fill="#5A6675">第0年</text><text x="177.71428571428572" y="232" text-anchor="middle" font-size="11" fill="#5A6675">第5年</text><text x="258.85714285714283" y="232" text-anchor="middle" font-size="11" fill="#5A6675">第10年</text><text x="340" y="232" text-anchor="middle" font-size="11" fill="#5A6675">第15年</text><text x="421.1428571428571" y="232" text-anchor="middle" font-size="11" fill="#5A6675">第20年</text><text x="502.2857142857142" y="232" text-anchor="middle" font-size="11" fill="#5A6675">第25年</text><text x="583.4285714285714" y="232" text-anchor="middle" font-size="11" fill="#5A6675">第30年</text><g><rect x="56" y="246" width="12" height="12" fill="#2457A6"></rect><text x="72" y="256" font-size="11.5" fill="#1B2533">單利</text></g><g><rect x="226" y="246" width="12" height="12" fill="#B89B62"></rect><text x="242" y="256" font-size="11.5" fill="#1B2533">年複利</text></g></svg><details><summary class="hint">查看數值表格</summary><div class="tablewrap"><table><thead><tr><th>項目</th><th class="num">單利（萬元）</th><th class="num">年複利（萬元）</th></tr></thead><tbody><tr><td>第0年</td><td class="num">100</td><td class="num">100</td></tr><tr><td>第5年</td><td class="num">130</td><td class="num">133.82</td></tr><tr><td>第10年</td><td class="num">160</td><td class="num">179.08</td></tr><tr><td>第15年</td><td class="num">190</td><td class="num">239.66</td></tr><tr><td>第20年</td><td class="num">220</td><td class="num">320.71</td></tr><tr><td>第25年</td><td class="num">250</td><td class="num">429.19</td></tr><tr><td>第30年</td><td class="num">280</td><td class="num">574.35</td></tr></tbody></table></div></details><figcaption>年利率 6% 為假設值；單利＝100 ×（1 + 6% × 年數），複利＝100 × 1.06^年數，四捨五入至小數兩位，未計稅費與通膨。</figcaption></figure><h2 id="定義">定義</h2>
+<ul>
+<li><strong>利率</strong>：使用資金的價格，通常以「年」表示，例如年利率 3%。</li>
+<li><strong>單利</strong>：每期利息只按<strong>原始本金</strong>計算。</li>
+<li><strong>複利</strong>：每期產生的利息加回本金，下一期連同利息一起計息，俗稱「利滾利」。</li>
+<li><strong>名目年利率</strong>（APR 的一種用法）：契約上寫的年利率，不考慮一年內計息幾次。</li>
+<li><strong>有效年利率</strong>（EAR）：把一年內的複利次數考慮進去後，實際一年增加的比例。</li>
+<li><strong>72 法則</strong>：估算本金翻倍時間的心算公式。</li>
+</ul>
+<h2 id="運作原理">運作原理</h2>
+<h3 id="公式">公式</h3>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>公式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>單利本利和</td>
+<td>本金 × (1 + 年利率 × 年數)</td>
+</tr>
+<tr>
+<td>年複利本利和</td>
+<td>本金 × (1 + 年利率)^年數</td>
+</tr>
+<tr>
+<td>一年複利 m 次</td>
+<td>本金 × (1 + 年利率 ÷ m)^(m × 年數)</td>
+</tr>
+<tr>
+<td>有效年利率</td>
+<td>(1 + 名目年利率 ÷ m)^m − 1</td>
+</tr>
+<tr>
+<td>72 法則</td>
+<td>翻倍年數 ≈ 72 ÷ 年利率（%）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="台灣實務怎麼計息">台灣實務怎麼計息</h3>
+<ul>
+<li>金融智慧網說明，分期攤還型貸款每期利息 = 本金 × 年利率 × 實際計息天數 ÷ 365，是對「尚欠本金」計息。</li>
+<li>依「信用卡定型化契約範本」，信用卡循環信用利息採<strong>單利</strong>計息，循環本金不得包含循環信用利息及年費等費用。</li>
+<li>民法第 207 條：利息不得滾入原本再生利息；但當事人以書面約定，利息遲付逾一年後經催告而不償還，債權人得將遲付利息滾入原本；商業上另有習慣者不適用。</li>
+</ul>
+<h2 id="數字案例">數字案例</h2>
+<p>以下全部為<strong>假設</strong>。</p>
+<h3 id="案例一單利-vs-複利">案例一：單利 vs 複利</h3>
+<p>本金 100 萬元，年利率 2%，10 年：</p>
+<ul>
+<li>單利：100 萬 × (1 + 2% × 10) = <strong>120 萬元</strong></li>
+<li>年複利：100 萬 × 1.02¹⁰ ≈ <strong>121.90 萬元</strong>（1.02¹⁰ ≈ 1.21899）</li>
+</ul>
+<p>差距約 1.9 萬元。把年利率換成 6%、拉長到 30 年：</p>
+<ul>
+<li>單利：100 萬 × (1 + 6% × 30) = <strong>280 萬元</strong></li>
+<li>年複利：100 萬 × 1.06³⁰ ≈ <strong>574.35 萬元</strong></li>
+</ul>
+<p>差距約 294 萬元。複利的威力來自「時間 × 利率」。</p>
+<h3 id="案例二名目-vs-有效年利率">案例二：名目 vs 有效年利率</h3>
+<p>名目年利率 12%：</p>
+<ul>
+<li>按年計息：有效年利率 = 12%</li>
+<li>按月計息：(1 + 12% ÷ 12)¹² − 1 = 1.01¹² − 1 ≈ <strong>12.68%</strong></li>
+</ul>
+<p>同樣寫 12%，按月複利一年實際多出約 0.68 個百分點。</p>
+<h3 id="案例三72-法則與實際值">案例三：72 法則與實際值</h3>
+<table>
+<thead>
+<tr>
+<th>年利率</th>
+<th>72 法則估計</th>
+<th>精確值 ln2 ÷ ln(1 + r)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3%</td>
+<td>72 ÷ 3 = 24 年</td>
+<td>約 23.45 年</td>
+</tr>
+<tr>
+<td>6%</td>
+<td>72 ÷ 6 = 12 年</td>
+<td>約 11.90 年</td>
+</tr>
+<tr>
+<td>12%</td>
+<td>72 ÷ 12 = 6 年</td>
+<td>約 6.12 年</td>
+</tr>
+</tbody>
+</table>
+<p>在常見利率區間誤差不到半年，心算很好用。</p>
+<h3 id="案例四借錢也有-72-法則">案例四：借錢也有 72 法則</h3>
+<p>若一筆債務實際以年 36% 複利增長（例如每月 3%、未繳利息持續滾入），72 ÷ 36 = <strong>2 年</strong>就翻倍。這也是高利借貸可怕的地方（民法對約定利率另有上限，見〈民間借貸及當舖制度〉）。</p>
+<h2 id="申請條件與成本">申請條件與成本</h2>
+<p>利率本身沒有「申請條件」，但在比較金融商品時要注意：</p>
+<ul>
+<li><strong>貸款看總費用年百分率</strong>：依《銀行業暨保險業辦理消費者信用交易廣告應揭示總費用範圍及年百分率計算方式標準》，銀行業與保險業從事消費者信用交易的廣告應揭示「總費用年百分率」，把利息與相關費用一起換算成年化比率；循環動用的信用卡、現金卡等可以循環利率代替。</li>
+<li><strong>存款看計息方式</strong>：機動或固定、按月或到期一次給付、是否自動轉存（自動轉存等於複利）。</li>
+<li><strong>投資看實際報酬</strong>：扣除手續費、管理費、稅負與通膨後的實質報酬。</li>
+</ul>
+<h2 id="優點與限制">優點與限制</h2>
+<p><strong>複利的優點</strong>：長期儲蓄、再投資股利與利息時，資產成長加速。
+<strong>複利的限制</strong>：前提是報酬率穩定且能持續再投入；實際投資報酬會波動，不能把過去報酬直接套進複利公式。
+<strong>72 法則的限制</strong>：只是近似；利率很高或很低時誤差變大，也不適用於報酬波動大的資產。</p>
+<h2 id="主要風險">主要風險</h2>
+<ol>
+<li><strong>負債的複利</strong>：未繳利息滾入本金時，債務會加速膨脹。</li>
+<li><strong>低估費用</strong>：手續費、管理費等「看不見的成本」也會被複利放大，長期侵蝕報酬。</li>
+<li><strong>通膨</strong>：名目報酬 2%、通膨 2%，實質購買力幾乎沒有增加。</li>
+<li><strong>報酬假設過度樂觀</strong>：用過高的年報酬率做退休試算，可能導致準備不足。</li>
+</ol>
+<h2 id="常見誤解">常見誤解</h2>
+<ul>
+<li><strong>「利率 12% 就是一年多 12%」</strong>：要看計息頻率，按月複利實際約 12.68%。</li>
+<li><strong>「複利只發生在投資」</strong>：保單借款、未繳的民間借貸利息，都可能出現利滾利。</li>
+<li><strong>「72 法則可以預測股票翻倍時間」</strong>：股票報酬不固定，72 法則只適用於穩定利率的估算。</li>
+</ul>
+<h2 id="進階學習">進階學習</h2>
+<h3 id="定期定額的複利年金終值">定期定額的複利：年金終值</h3>
+<p>每月固定投入時，用年金終值公式：</p>
+<blockquote>
+<p>終值 = 每期投入 × [(1 + 每期利率)^期數 − 1] ÷ 每期利率</p>
+</blockquote>
+<p>假設每月投入 1 萬元、年利率 6% 按月複利（每期 0.5%）、持續 20 年（240 期）：</p>
+<ul>
+<li>終值 = 10,000 × [(1.005)²⁴⁰ − 1] ÷ 0.005 ≈ <strong>462.0 萬元</strong></li>
+<li>實際投入本金 = 10,000 × 240 = <strong>240 萬元</strong></li>
+<li>複利帶來的增值約 222 萬元</li>
+</ul>
+<p>若改成 10 年後才開始、只投入 10 年，終值會大幅縮水。對複利來說，「開始的時間」往往比「每月多投入一點」更重要。這個例子假設報酬固定，真實投資報酬會波動，請把結果當作情境推估，而不是保證。</p>
+<h3 id="存款貸款與投資的複利方向">存款、貸款與投資的「複利方向」</h3>
+<ul>
+<li><strong>存款／投資</strong>：複利對你有利，時間是朋友。</li>
+<li><strong>貸款</strong>：一般分期貸款按尚欠本金計息，按時繳款時利息不會滾入本金；但若遲繳、或契約允許利息併入本金（例如保單借款每滿一年經催告未繳），複利就會反過來對你不利。</li>
+<li><strong>費用</strong>：每年 1% 的管理費，30 年下來不只是 30%，而是持續拉低每一年的複利基數。</li>
+</ul>
+<h3 id="連續複利">連續複利</h3>
+<p>當計息次數 m 趨近無限大，(1 + r/m)^m 會趨近 e^r。名目 12% 連續複利的有效年利率 = e^0.12 − 1 ≈ 12.75%。這是理論上限，說明「計息越頻繁，有效利率越高，但增加幅度遞減」。</p>
+<h3 id="72-法則從哪來">72 法則從哪來</h3>
+<p>翻倍時間精確解為 T = ln2 ÷ ln(1 + r)。當 r 不大時，ln(1 + r) ≈ r，所以 T ≈ 0.693 ÷ r，也就是「69.3 法則」。選 72 是因為 72 可被 2、3、4、6、8、9、12 整除，方便心算，且在 6%～10% 附近誤差較小。</p>
+<h3 id="實質利率">實質利率</h3>
+<p>實質利率 ≈ 名目利率 − 通膨率（精確式為 (1 + 名目) ÷ (1 + 通膨) − 1）。央行利率、通膨等最新數據請見本站 /data/ 與 /policy/cbc/ 頁面，本文不寫會過期的數字。</p>
+<h3 id="給科技業讀者的提醒">給科技業讀者的提醒</h3>
+<ul>
+<li>員工持股信託、定期定額等長期計畫，股利再投入就是複利，但同時承擔個股集中風險。</li>
+<li>比較房貸、信貸時，用本站 loan-cost 工具輸入費用，算出含費用的實際成本，而非只看「最低利率」。</li>
+<li>用 compound 與 inflation 工具同時看名目與實質報酬，避免高估退休金成長。</li>
+</ul>
+<h3 id="資料來源與查證">資料來源與查證</h3>
+<ul>
+<li>全國法規資料庫：民法（第 205 條約定利率上限、第 207 條複利限制）｜<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=B0000001%EF%BD%9C%E6%9F%A5%E8%AD%89%E6%97%A5%E6%9C%9F">https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=B0000001｜查證日期</a> 2026-12-08</li>
+<li>全國法規資料庫：銀行業暨保險業辦理消費者信用交易廣告應揭示總費用範圍及年百分率計算方式標準｜<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0380176%EF%BD%9C%E6%9F%A5%E8%AD%89%E6%97%A5%E6%9C%9F">https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0380176｜查證日期</a> 2026-12-08</li>
+<li>金融監督管理委員會金融智慧網：分期攤還型貸款利息的計算｜<a href="https://moneywise.fsc.gov.tw/tabf/FW/FW2_page_A.html%EF%BD%9C%E6%9F%A5%E8%AD%89%E6%97%A5%E6%9C%9F">https://moneywise.fsc.gov.tw/tabf/FW/FW2_page_A.html｜查證日期</a> 2026-12-08</li>
+<li>金融監督管理委員會金融智慧網：金融試算工具（信用卡循環信用依定型化契約範本採單利計息）｜<a href="https://moneywise.fsc.gov.tw/tabf/main/tool2.html%EF%BD%9C%E6%9F%A5%E8%AD%89%E6%97%A5%E6%9C%9F">https://moneywise.fsc.gov.tw/tabf/main/tool2.html｜查證日期</a> 2026-12-08</li>
+</ul>
+</div><div class="notice" style="margin-top:28px">本文僅供金融教育參考，不構成投資、貸款、保險或稅務建議；文中案例數字皆為假設，實際條件以金融機構與主管機關公告為準。發現錯誤？<a href="/report/?page=%2Farticles%2Finterest-compounding%2F">回報內容錯誤</a>。</div><section style="margin-top:22px"><h2 style="border:0;padding:0">官方來源</h2><ol class="srclist"><li><a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=B0000001" rel="noopener external" target="_blank">全國法規資料庫｜民法（第 205、207 條）</a></li><li><a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0380176" rel="noopener external" target="_blank">全國法規資料庫｜銀行業暨保險業辦理消費者信用交易廣告應揭示總費用範圍及年百分率計算方式標準</a></li><li><a href="https://moneywise.fsc.gov.tw/tabf/FW/FW2_page_A.html" rel="noopener external" target="_blank">金融監督管理委員會金融智慧網｜分期攤還型貸款利息的計算</a></li><li><a href="https://moneywise.fsc.gov.tw/tabf/main/tool2.html" rel="noopener external" target="_blank">金融監督管理委員會金融智慧網｜金融試算工具（信用卡循環信用採單利）</a></li></ol><p class="hint">查證日期：2026-12-08。修訂紀錄以本站 Git 版本歷史保存。</p></section><div style="margin-top:30px"><section class="sub " aria-labelledby="sub-article-end-h"><div class="sub-head"><h2 id="sub-article-end-h" style>每天 5 分鐘，持續看懂金融</h2><p>每天台灣時間 07:30，3–5 分鐘讀完：全球與台灣金融政策、核心數據、一則融資知識。免費、隨時一鍵退訂。</p></div><form class="subform" data-source="article-end" novalidate><label class="sr" for="sub-article-end-e">Email</label><input id="sub-article-end-e" type="email" name="email" required autocomplete="email" inputmode="email" placeholder="you@example.com"><input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="btn gold" type="submit">免費訂閱</button><p class="msg" role="status" aria-live="polite"></p></form><p class="hint">送出後會寄一封確認信，點擊信中連結才算完成訂閱。我們只用你的 Email 寄送本電子報，不會轉作其他商業用途。詳見 <a href="/privacy/">隱私權政策</a>。</p></section><script src="/js/subscribe.js" defer></script></div></article><aside class="side"><div class="card"><h3>本文目錄</h3><ol style="padding-left:1.2em;margin:0;font-size:.92rem"><li><a href="#定義">定義</a></li><li><a href="#運作原理">運作原理</a></li><li><a href="#數字案例">數字案例</a></li><li><a href="#申請條件與成本">申請條件與成本</a></li><li><a href="#優點與限制">優點與限制</a></li><li><a href="#主要風險">主要風險</a></li><li><a href="#常見誤解">常見誤解</a></li><li><a href="#進階學習">進階學習</a></li></ol></div><div class="card"><h3>動手試算</h3><ul><li><a href="/tools/compound/">複利試算器</a></li><li><a href="/tools/inflation/">通膨購買力試算器</a></li><li><a href="/tools/loan-cost/">借款總成本比較器</a></li></ul></div><div class="card"><h3>相關名詞</h3><ul><li><a href="/glossary/#simple-interest">單利</a></li><li><a href="/glossary/#compound-interest">複利</a></li><li><a href="/glossary/#nominal-annual-rate">名目年利率</a></li><li><a href="/glossary/#effective-annual-rate">有效年利率</a></li><li><a href="/glossary/#rule-of-72">72法則</a></li><li><a href="/glossary/#apr">總費用年百分率</a></li></ul></div><div class="card"><h3>延伸閱讀</h3><ul><li><a href="/articles/mortgage-basics/">房屋貸款基礎：成數、年限、寬限期、攤還方式與利率組成一次看懂</a></li><li><a href="/articles/total-cost-of-borrowing/">貸款總費用年百分率（APR）是什麼？法規依據、包含哪些費用與試算</a></li><li><a href="/articles/household-cashflow/">家庭現金流怎麼看？收入、固定支出、負債支出與緊急預備金一次整理</a></li><li><a href="/articles/personal-balance-sheet/">個人／家庭資產負債表怎麼做？資產、負債、淨值與房價變動試算</a></li></ul></div></aside></div><script>
+  (function(){
+    var body=document.querySelector('.prose .body'); if(!body) return;
+    var h=[].slice.call(body.querySelectorAll('h2')).find(function(x){return x.textContent.trim()==='進階學習'});
+    if(h){var adv=document.createElement('div');adv.className='adv';h.parentNode.insertBefore(adv,h);while(adv.nextSibling)adv.appendChild(adv.nextSibling);}
+    var bs=document.querySelectorAll('.modes button');
+    function set(m){document.body.dataset.mode=m;bs.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.m===m)});try{localStorage.setItem('readmode',m)}catch(e){}}
+    bs.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.m)})});
+    var m='m3';try{m=localStorage.getItem('readmode')||'m3'}catch(e){} if(location.hash&&location.hash!=='#s30')m='adv'; set(m);
+  })();
+  </script></main><footer class="foot"><div class="wrap"><div class="cols"><div><h4>Simon 金融知識研究所</h4><p>懂金融、懂融資、懂風險。<br>免費金融與融資教育，不推薦個股、不賣金融商品、不做貸款媒合。</p></div><div><h4>學習</h4><ul><li><a href="/topics/">八大金融主題</a></li><li><a href="/learn/mortgage/">房屋融資</a></li><li><a href="/learn/credit/">個人信用及銀行授信</a></li><li><a href="/learn/asset/">資產融資</a></li><li><a href="/learn/business/">企業融資</a></li><li><a href="/learn/tech/">科技業金融知識</a></li><li><a href="/learn/risk/">金融風險教育</a></li><li><a href="/guides/">免費金融指南</a></li></ul></div><div><h4>資訊</h4><ul><li><a href="/policy/fed/">美國聯準會政策</a></li><li><a href="/policy/cbc/">台灣央行政策</a></li><li><a href="/policy/fsc/">台灣金融監理</a></li><li><a href="/daily/">每日金融資訊</a></li><li><a href="/data/">核心經濟數據</a></li><li><a href="/calendar/">金融政策行事曆</a></li></ul></div><div><h4>電子報</h4><ul><li><a href="/newsletter/">訂閱 Simon 金融早報</a></li><li><a href="/newsletter/archive/">歷史存檔</a></li><li><a href="/newsletter/preferences/">訂閱偏好設定</a></li><li><a href="/newsletter/unsubscribe/">取消訂閱</a></li></ul></div><div><h4>透明度</h4><ul><li><a href="/sources/">官方資料來源</a></li><li><a href="/editorial/">編輯與查證政策</a></li><li><a href="/privacy/">隱私權政策</a></li><li><a href="/disclaimer/">金融教育免責聲明</a></li><li><a href="/report/">內容錯誤回報</a></li><li><a href="/credits/">圖片來源與授權</a></li><li><a href="/status/">排程健康狀態</a></li></ul></div></div><p class="disc">本站內容僅供金融教育參考，不構成投資、貸款、保險或稅務建議；實際條件以金融機構與主管機關公告為準。營運主體：待設定｜聯絡：<a href="mailto:simon.chao888@gmail.com">simon.chao888@gmail.com</a>｜© 2026 Simon Financial Literacy Lab</p></div></footer><script>
+    (function(){var b=document.querySelector('.menu-btn'),n=document.getElementById('nav');if(b)b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)});})();
+  </script></body></html>

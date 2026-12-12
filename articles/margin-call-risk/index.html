@@ -1,0 +1,209 @@
+<!DOCTYPE html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>質押追繳風險：擔保維持率下跌情境試算與補繳金額怎麼算｜Simon 金融知識研究所</title><meta name="description" content="用股票質押或不限用途款項借貸借錢，股價下跌會讓擔保維持率降低，跌破門檻就要補繳，否則擔保品可能被處分。本文用假設案例逐步試算跌幅、維持率、補繳金額，並說明降低追繳風險的做法。"><meta name="claude:search" content="免費金融與融資教育網站。可閱讀房貸、信用、質押、企業融資與金融風險文章，查看官方經濟數據與政策公告，使用房貸與借款試算工具，並訂閱每日金融早報。深藍與香檳金的金融研究機構風格。"><link rel="canonical" href="https://finance.simonhc.com/articles/margin-call-risk/"><meta property="og:site_name" content="Simon 金融知識研究所"><meta property="og:type" content="article"><meta property="og:title" content="質押追繳風險：擔保維持率下跌情境試算與補繳金額怎麼算｜Simon 金融知識研究所"><meta property="og:description" content="用股票質押或不限用途款項借貸借錢，股價下跌會讓擔保維持率降低，跌破門檻就要補繳，否則擔保品可能被處分。本文用假設案例逐步試算跌幅、維持率、補繳金額，並說明降低追繳風險的做法。"><meta property="og:url" content="https://finance.simonhc.com/articles/margin-call-risk/"><meta property="og:image" content="https://finance.simonhc.com/social/og/margin-call-risk.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:image" content="https://finance.simonhc.com/social/og/margin-call-risk.jpg"><meta property="og:locale" content="zh_TW"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#10243A"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="Simon 金融早報" href="/newsletter/rss.xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700;800&family=Source+Serif+4:opsz,wght@8..60,600&display=swap"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://finance.simonhc.com/#org","name":"Simon 金融知識研究所","alternateName":"Simon Financial Literacy Lab","url":"https://finance.simonhc.com/","slogan":"懂金融、懂融資、懂風險。","logo":"https://finance.simonhc.com/favicon.svg","founder":{"@type":"Person","name":"Simon 哥（Simon Chao）","url":"https://finance.simonhc.com/about/"},"sameAs":["https://www.facebook.com/simonchao888/","https://www.youtube.com/@simonhouse168","https://www.instagram.com/simonchao888888","https://simonhc.com/"]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://finance.simonhc.com/"},{"@type":"ListItem","position":2,"name":"融資學習中心","item":"https://finance.simonhc.com/learn/"},{"@type":"ListItem","position":3,"name":"金融風險教育","item":"https://finance.simonhc.com/learn/risk/"},{"@type":"ListItem","position":4,"name":"質押追繳風險：擔保維持率下跌情境試算與補繳金額怎麼算"}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"質押追繳風險：擔保維持率下跌情境試算與補繳金額怎麼算","description":"用股票質押或不限用途款項借貸借錢，股價下跌會讓擔保維持率降低，跌破門檻就要補繳，否則擔保品可能被處分。本文用假設案例逐步試算跌幅、維持率、補繳金額，並說明降低追繳風險的做法。","inLanguage":"zh-TW","datePublished":"2026-12-08","dateModified":"2026-12-08","author":{"@type":"Organization","name":"Simon 金融知識研究所編輯部","url":"https://finance.simonhc.com/editorial/"},"publisher":{"@id":"https://finance.simonhc.com/#org"},"mainEntityOfPage":"https://finance.simonhc.com/articles/margin-call-risk/","isBasedOn":["https://www.twse.com.tw/staticFiles/marketAnnounce/setAnnounce/1050315-1050004162-2.pdf","https://www.twse.com.tw/staticFiles/news/event/ff8080816cf6d42a016cfb70a1490025.pdf","https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0400132"],"about":["質押","擔保維持率","整戶擔保維持率","追繳","處分擔保品","不限用途款項借貸","補繳"],"educationalLevel":"進階","isAccessibleForFree":true,"image":"https://finance.simonhc.com/media/stocks/st-red-line-30cb9593-960.jpg"}</script><script>(function(){const api = "/api";
+window.FIN_API = api;})();</script><link rel="stylesheet" href="/assets/Base.wdFyA7_J.css"></head><body><a class="skip" href="#main">跳到主要內容</a><header class="top"><div class="wrap"><a class="brand" href="/" aria-label="Simon 金融知識研究所 首頁"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="7" fill="#B89B62"></rect><path d="M9 23V12l8-4 8 4v11" fill="none" stroke="#10243A" stroke-width="2.2"></path><path d="M13 23v-6M17 23v-9M21 23v-4" stroke="#10243A" stroke-width="2.2"></path></svg><span>Simon 金融知識研究所<small>Simon Financial Literacy Lab</small></span></a><button class="menu-btn" aria-expanded="false" aria-controls="nav">選單</button><nav class="nav" id="nav" aria-label="主要選單"><a href="/learn/">融資學習中心</a><a href="/topics/">八大主題</a><a href="/policy/fed/">金融政策</a><a href="/daily/">每日金融資訊</a><a href="/data/">核心數據</a><a href="/tools/">免費工具</a><a href="/glossary/">名詞字典</a><a href="/about/">關於 Simon</a><a class="cta" href="/newsletter/">免費訂閱早報</a></nav></div></header><main id="main"><div class="phead"><div class="wrap"><nav class="crumbs" aria-label="麵包屑"><a href="/">首頁</a> ／ <a href="/learn/">融資學習中心</a> ／ <a href="/learn/risk/">金融風險教育</a> ／ <span>質押追繳風險：擔保維持率下跌情境試算與補繳金額怎麼算</span></nav><div class="kicker">金融風險教育</div><h1>質押追繳風險：擔保維持率下跌情境試算與補繳金額怎麼算</h1></div></div><div class="wrap artgrid"><article class="prose"><p class="hint">編輯部整理（AI 輔助撰寫，尚待真人專業審閱）・發布 2026-12-08・<strong>查證日期 2026-12-08</strong>・閱讀約 7 分鐘・<a href="/editorial/">編輯政策</a></p><div class="modes" role="group" aria-label="閱讀模式"><button type="button" data-m="m30" aria-pressed="false">30 秒摘要</button><button type="button" data-m="m3" aria-pressed="true">3 分鐘圖文</button><button type="button" data-m="adv" aria-pressed="false">進階學習</button></div><figure class="cover"><picture class="pic "><source type="image/avif" srcset="/media/stocks/st-red-line-30cb9593-480.avif 480w, /media/stocks/st-red-line-30cb9593-960.avif 960w" sizes="(max-width: 980px) 100vw, 760px"><source type="image/webp" srcset="/media/stocks/st-red-line-30cb9593-480.webp 480w, /media/stocks/st-red-line-30cb9593-960.webp 960w" sizes="(max-width: 980px) 100vw, 760px"><img src="/media/stocks/st-red-line-30cb9593-960.jpg" width="960" height="640" alt="暗色背景上的紅色價格波動曲線（示意圖，非特定標的）" loading="eager" decoding="sync" fetchpriority="high" style="object-position:50% 50%" data-asset="st-red-line"></picture><figcaption>圖片：<a href="https://stocksnap.io/photo/stocks-graph-MEDIALY3UV" rel="noopener external" target="_blank">50Fish／Openverse／CC0 1.0</a>（圖片僅為主題示意，非文中案例的實際標的）</figcaption></figure><section class="summary30" aria-labelledby="s30"><h2 id="s30">30 秒摘要</h2><ul><li>擔保維持率＝擔保品市值 ÷ 借款金額，股價越跌、維持率越低。</li><li>證交所不限用途款項借貸操作辦法規定維持率低於 130% 須通知補繳，契約可另有約定。</li><li>借款占擔保市值的比例越高，能承受的跌幅越小；借 5 成時約跌 35% 就碰到 130%。</li><li>補繳可以補擔保品或還款，兩者需要的金額不同，還款通常較少。</li><li>被追繳最常發生在市場急跌、人人都缺錢的時候，事先準備補繳資金比事後找錢重要。</li></ul></section><div class="body"><figure class="viz" id="viz-pledge" aria-labelledby="viz-pledge-t"><header class="viz-h"><span class="viz-k">金融圖解</span><h3 id="viz-pledge-t">股票質押維持率：股價跌多少會被追繳</h3></header><ul class="viz-stats"><li><b>166.7%</b><span>借款當下維持率</span></li><li><b>跌 22%</b><span>觸及 130% 追繳門檻</span></li><li><b>跌 28%</b><span>觸及 120% 門檻</span></li><li><b>2 個營業日</b><span>通知後補繳期限</span></li></ul><div class="viz-plot"><svg viewBox="0 0 520 260" role="img" aria-label="股價下跌時維持率由 166.7% 直線下降，跌約 22% 觸及 130%，跌約 28% 觸及 120%"><rect x="299" y="16" width="207" height="210" fill="#FBE4E2" opacity=".55"></rect><g><line x1="46" x2="506" y1="202.66666666666666" y2="202.66666666666666" class="grid"></line><text x="40" y="206.66666666666666" text-anchor="end" class="ax">100%</text></g><g><line x1="46" x2="506" y1="156.00000000000003" y2="156.00000000000003" class="grid"></line><text x="40" y="160.00000000000003" text-anchor="end" class="ax">120%</text></g><g><line x1="46" x2="506" y1="132.66666666666669" y2="132.66666666666669" class="grid"></line><text x="40" y="136.66666666666669" text-anchor="end" class="ax">130%</text></g><g><line x1="46" x2="506" y1="109.33333333333333" y2="109.33333333333333" class="grid"></line><text x="40" y="113.33333333333333" text-anchor="end" class="ax">140%</text></g><g><line x1="46" x2="506" y1="62.666666666666664" y2="62.666666666666664" class="grid"></line><text x="40" y="66.66666666666666" text-anchor="end" class="ax">160%</text></g><g><line x1="46" x2="506" y1="16" y2="16" class="grid"></line><text x="40" y="20" text-anchor="end" class="ax">180%</text></g><line x1="46" x2="506" y1="132.66666666666669" y2="132.66666666666669" stroke="#B3261E" stroke-width="2" stroke-dasharray="6 4"></line><line x1="46" x2="506" y1="156.00000000000003" y2="156.00000000000003" stroke="#B89B62" stroke-width="2" stroke-dasharray="6 4"></line><path d="M46.0,47.1 L57.5,51.0 L69.0,54.9 L80.5,58.8 L92.0,62.7 L103.5,66.6 L115.0,70.4 L126.5,74.3 L138.0,78.2 L149.5,82.1 L161.0,86.0 L172.5,89.9 L184.0,93.8 L195.5,97.7 L207.0,101.6 L218.5,105.4 L230.0,109.3 L241.5,113.2 L253.0,117.1 L264.5,121.0 L276.0,124.9 L287.5,128.8 L299.0,132.7 L310.5,136.6 L322.0,140.4 L333.5,144.3 L345.0,148.2 L356.5,152.1 L368.0,156.0 L379.5,159.9 L391.0,163.8 L402.5,167.7 L414.0,171.6 L425.5,175.4 L437.0,179.3 L448.5,183.2 L460.0,187.1 L471.5,191.0 L483.0,194.9 L494.5,198.8 L506.0,202.7" fill="none" stroke="#2457A6" stroke-width="3"></path><circle cx="299" cy="132.66666666666669" r="5" fill="#B3261E"></circle><circle cx="368.00000000000006" cy="156.00000000000003" r="5" fill="#B89B62"></circle><text x="307" y="124.66666666666669" class="note warn">追繳</text><text x="46" y="242" text-anchor="middle" class="ax">0%</text><text x="161" y="242" text-anchor="middle" class="ax">−10%</text><text x="276" y="242" text-anchor="middle" class="ax">−20%</text><text x="391" y="242" text-anchor="middle" class="ax">−30%</text><text x="506" y="242" text-anchor="middle" class="ax">−40%</text><text x="506" y="256" text-anchor="end" class="ax">股價跌幅</text></svg></div><ul class="viz-legend"><li><i style="background:#2457A6"></i>擔保維持率</li><li><i style="background:#B3261E"></i>追繳門檻 130%（不限用途款項借貸現行規定）</li><li><i style="background:#B89B62"></i>120%（證交所 2026 年 11 月宣布融資融券改採的門檻）</li></ul><figcaption><p><strong>假設條件：</strong>以市值 100 萬元股票借款 60 萬元（融通 6 成）、單一股票、未追加擔保品；股價跌幅以前一營業日收盤價計。與本站〈股票質押怎麼算〉案例相同。</p><p><strong>公式：</strong>擔保維持率 ＝ 擔保品市值 ÷ 融通金額 × 100%。觸及門檻的跌幅 ＝ 1 − 門檻 × 融通金額 ÷ 原市值。</p><p><strong>依據：</strong>臺灣證券交易所證券商辦理不限用途款項借貸操作辦法：低於 130% 通知於 2 個營業日內補繳至 166%，逾期得處分擔保品。是否適用新門檻以證交所與券商通知為準。</p></figcaption><details><summary>查看數值表格</summary><div class="tablewrap"><table><thead><tr><th>股價跌幅</th><th>維持率</th></tr></thead><tbody><tr><td class>0%</td><td class="num">166.7%</td></tr><tr><td class>10%</td><td class="num">150.0%</td></tr><tr><td class>20%</td><td class="num">133.3%</td></tr><tr><td class>22%</td><td class="num">130.0%</td></tr><tr><td class>28%</td><td class="num">120.0%</td></tr><tr><td class>30%</td><td class="num">116.7%</td></tr><tr><td class>40%</td><td class="num">100.0%</td></tr></tbody></table></div></details></figure><figure class="chartbox" aria-labelledby="csb0xky-t"><strong id="csb0xky-t">擔保品市值 300 萬、借款 150 萬：股價下跌時的擔保維持率（假設）</strong><svg viewBox="0 0 640 260" role="img" aria-label="擔保品市值 300 萬、借款 150 萬：股價下跌時的擔保維持率（假設）（單位：%），數值見下方表格"><g><line x1="56" x2="624" y1="214" y2="214" stroke="#DCE2EA"></line><text x="50" y="218" text-anchor="end" font-size="11" fill="#5A6675">-16</text></g><g><line x1="56" x2="624" y1="165.5" y2="165.5" stroke="#DCE2EA"></line><text x="50" y="169.5" text-anchor="end" font-size="11" fill="#5A6675">42</text></g><g><line x1="56" x2="624" y1="117" y2="117" stroke="#DCE2EA"></line><text x="50" y="121" text-anchor="end" font-size="11" fill="#5A6675">100</text></g><g><line x1="56" x2="624" y1="68.5" y2="68.5" stroke="#DCE2EA"></line><text x="50" y="72.5" text-anchor="end" font-size="11" fill="#5A6675">158</text></g><g><line x1="56" x2="624" y1="20" y2="20" stroke="#DCE2EA"></line><text x="50" y="24" text-anchor="end" font-size="11" fill="#5A6675">216</text></g><polyline points="96.57142857142857,33.37931034482759 177.71428571428572,50.103448275862064 258.85714285714283,66.82758620689657 340,83.55172413793103 421.1428571428571,93.58620689655172 502.2857142857142,100.27586206896552 583.4285714285714,108.63793103448275" fill="none" stroke="#2457A6" stroke-width="2.4" stroke-linejoin="round"></polyline><text x="96.57142857142857" y="232" text-anchor="middle" font-size="11" fill="#5A6675">跌 0%</text><text x="177.71428571428572" y="232" text-anchor="middle" font-size="11" fill="#5A6675">跌 10%</text><text x="258.85714285714283" y="232" text-anchor="middle" font-size="11" fill="#5A6675">跌 20%</text><text x="340" y="232" text-anchor="middle" font-size="11" fill="#5A6675">跌 30%</text><text x="421.1428571428571" y="232" text-anchor="middle" font-size="11" fill="#5A6675">跌 36%</text><text x="502.2857142857142" y="232" text-anchor="middle" font-size="11" fill="#5A6675">跌 40%</text><text x="583.4285714285714" y="232" text-anchor="middle" font-size="11" fill="#5A6675">跌 45%</text></svg><details><summary class="hint">查看數值表格</summary><div class="tablewrap"><table><thead><tr><th>項目</th><th class="num">擔保維持率（%）</th></tr></thead><tbody><tr><td>跌 0%</td><td class="num">200</td></tr><tr><td>跌 10%</td><td class="num">180</td></tr><tr><td>跌 20%</td><td class="num">160</td></tr><tr><td>跌 30%</td><td class="num">140</td></tr><tr><td>跌 36%</td><td class="num">128</td></tr><tr><td>跌 40%</td><td class="num">120</td></tr><tr><td>跌 45%</td><td class="num">110</td></tr></tbody></table></div></details><figcaption>假設單一帳戶、未動用其他擔保品；維持率＝300 萬 ×（1－跌幅）÷ 150 萬 × 100%。追繳門檻依契約與證交所最新規定。</figcaption></figure><h2 id="定義">定義</h2>
+<p><strong>質押追繳風險</strong>是指：以股票等有價證券作為擔保品借款後，擔保品價格下跌，使擔保維持率低於約定門檻，借款人被要求在期限內補足差額（<strong>追繳</strong>）；若未補足，貸方可依約處分擔保品（俗稱<strong>斷頭</strong>）。</p>
+<p>本文以證券商「不限用途款項借貸」為主要例子，因為證交所的操作辦法有明確的計算方式；銀行股票質借的成數、維持率與追繳條件則依各銀行契約。股票質押的基本介紹可參考本站「股票質押」文章，本文聚焦在<strong>下跌情境與補繳壓力</strong>。</p>
+<h2 id="運作原理">運作原理</h2>
+<h3 id="擔保維持率公式">擔保維持率公式</h3>
+<p>依證交所《證券商辦理不限用途款項借貸業務操作辦法》：</p>
+<blockquote>
+<p>擔保維持率 ＝（擔保品市值 ＋ 補繳擔保品市值）÷ 融通金額 × 100%</p>
+</blockquote>
+<ul>
+<li>上市櫃股票以當日收盤價計算市值。</li>
+<li>證券商每個營業日以<strong>整戶</strong>計算一次。</li>
+</ul>
+<h3 id="追繳與處分流程依查得之辦法條文">追繳與處分流程（依查得之辦法條文）</h3>
+<ol>
+<li>整戶擔保維持率<strong>低於 130%</strong>，證券商通知客戶於通知送達後 <strong>2 個營業日</strong>內補繳差額，使維持率回到 <strong>166%</strong>。辦法同時寫明「雙方另有約定者，不在此限」，實際門檻以契約為準。</li>
+<li>期限內未補足且維持率仍低於 130%，證券商自<strong>第 3 個營業日</strong>起可處分擔保品。</li>
+<li>處分後仍不足清償，客戶須補足；逾期還可能產生違約金。</li>
+</ol>
+<blockquote>
+<p>註：證交所於 2026 年 11 月宣布，信用交易（融資融券）整戶擔保維持率追繳標準自 11 月 24 日起由 130% 調降至 120%（本文依媒體轉述之證交所公告整理）。此調整是否適用於不限用途款項借貸，請以證交所最新公告與你的契約為準。</p>
+</blockquote>
+<h3 id="為什麼借越多越危險">為什麼借越多越危險</h3>
+<p>設借款 L、初始擔保市值 V₀，追繳門檻 T。觸發追繳的跌幅為：</p>
+<blockquote>
+<p>觸發跌幅 ＝ 1 － T × L ÷ V₀</p>
+</blockquote>
+<p>借款占市值比例（L ÷ V₀）越高，觸發跌幅越小。</p>
+<h2 id="數字案例">數字案例</h2>
+<p>以下全部為<strong>假設</strong>。</p>
+<p><strong>條件</strong>：小周以市值 <strong>300 萬元</strong>的上市股票作擔保，借款 <strong>150 萬元</strong>，初始維持率 300 ÷ 150 ＝ <strong>200%</strong>。追繳門檻依契約為 130%。</p>
+<p><strong>步驟 1｜下跌情境表</strong></p>
+<table>
+<thead>
+<tr>
+<th>股價跌幅</th>
+<th>擔保市值</th>
+<th>維持率</th>
+<th>狀態（門檻 130%）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0%</td>
+<td>300 萬</td>
+<td>200%</td>
+<td>正常</td>
+</tr>
+<tr>
+<td>10%</td>
+<td>270 萬</td>
+<td>180%</td>
+<td>正常</td>
+</tr>
+<tr>
+<td>20%</td>
+<td>240 萬</td>
+<td>160%</td>
+<td>正常</td>
+</tr>
+<tr>
+<td>30%</td>
+<td>210 萬</td>
+<td>140%</td>
+<td>接近警戒</td>
+</tr>
+<tr>
+<td>35%</td>
+<td>195 萬</td>
+<td>130%</td>
+<td>等於門檻（尚未「低於」）</td>
+</tr>
+<tr>
+<td>36%</td>
+<td>192 萬</td>
+<td>128%</td>
+<td><strong>追繳</strong></td>
+</tr>
+<tr>
+<td>40%</td>
+<td>180 萬</td>
+<td>120%</td>
+<td><strong>追繳</strong></td>
+</tr>
+<tr>
+<td>45%</td>
+<td>165 萬</td>
+<td>110%</td>
+<td><strong>追繳</strong></td>
+</tr>
+</tbody>
+</table>
+<p>驗算觸發跌幅：1 − 1.3 × 150 ÷ 300 ＝ 1 − 0.65 ＝ <strong>35%</strong>。</p>
+<p><strong>步驟 2｜跌 40% 時要補多少？</strong>（維持率 120%，須補回 166%）</p>
+<ul>
+<li><strong>方法 A：補擔保品</strong>
+需要擔保市值 ＝ 150 × 1.66 ＝ 249 萬元，已有 180 萬元，須補 249 − 180 ＝ <strong>69 萬元</strong>市值的擔保品。</li>
+<li><strong>方法 B：部分還款</strong>
+設還款 X：180 ÷ (150 − X) ≥ 1.66 → 150 − X ≤ 108.43 → X ≥ <strong>約 41.57 萬元</strong>。</li>
+</ul>
+<p>還款需要的錢比補擔保品少，因為還款同時降低了分母。</p>
+<p><strong>步驟 3｜跌 36% 時</strong>（維持率 128%）</p>
+<ul>
+<li>補擔保品：249 − 192 ＝ <strong>57 萬元</strong></li>
+<li>還款：150 − 192 ÷ 1.66 ≈ 150 − 115.66 ＝ <strong>約 34.34 萬元</strong></li>
+</ul>
+<p><strong>步驟 4｜借款比例與可承受跌幅（門檻 130%）</strong></p>
+<table>
+<thead>
+<tr>
+<th>借款／擔保市值</th>
+<th>初始維持率</th>
+<th>觸發追繳跌幅</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>100 萬／300 萬（33.3%）</td>
+<td>300%</td>
+<td>約 56.7%</td>
+</tr>
+<tr>
+<td>150 萬／300 萬（50%）</td>
+<td>200%</td>
+<td>35%</td>
+</tr>
+<tr>
+<td>180 萬／300 萬（60%）</td>
+<td>166.7%</td>
+<td>22%</td>
+</tr>
+</tbody>
+</table>
+<h2 id="申請條件與成本">申請條件與成本</h2>
+<ul>
+<li><strong>融通比率上限</strong>：依證交所操作辦法，可融資融券的上市櫃有價證券上限為前一營業日收盤價的 60%，其他為 40%；證券商可採更嚴格標準。銀行股票質借成數依各銀行規定。</li>
+<li><strong>融通期限</strong>：辦法規定以 6 個月為限，可申請展延（依券商審核）。</li>
+<li><strong>利息與手續費</strong>：由證券商或銀行自訂，以契約為準。</li>
+<li><strong>隱藏成本</strong>：被處分時的交易成本與稅負由客戶負擔；處分價格可能遠低於你的預期。</li>
+</ul>
+<h2 id="優點與限制">優點與限制</h2>
+<p><strong>優點</strong></p>
+<ul>
+<li>不賣股就能取得資金，保留持股。</li>
+<li>契約與辦法對追繳流程有明確規定，可事先試算。</li>
+</ul>
+<p><strong>限制</strong></p>
+<ul>
+<li>擔保品價格波動直接決定你的補繳壓力。</li>
+<li>補繳期限短（辦法規定 2 個營業日），臨時籌錢困難。</li>
+<li>期限到期需還款或展延，展延不保證核准。</li>
+</ul>
+<h2 id="主要風險">主要風險</h2>
+<ol>
+<li><strong>跳空與連續下跌</strong>：市場急跌時，維持率可能一天內從警戒區直接跌破門檻。</li>
+<li><strong>集體追繳的連鎖效應</strong>：許多人同時被追繳、同時賣股，賣壓讓價格再跌，形成惡性循環。</li>
+<li><strong>資金與擔保品同源</strong>：用 A 股票質押、借款再買 A 股票，下跌時擔保品與投資同時縮水。</li>
+<li><strong>收入與擔保品相關</strong>：科技業員工質押自家公司股票，產業不景氣時可能同時面臨股價下跌與收入減少。</li>
+<li><strong>規則變動</strong>：追繳標準、可抵繳擔保品範圍可能因市場狀況調整，需留意證交所公告。</li>
+</ol>
+<h2 id="常見誤解">常見誤解</h2>
+<ul>
+<li><strong>「單一個股維持率跌破 130% 就會被斷頭」</strong>：證交所強調是以<strong>整戶</strong>維持率判斷，不是看個股。</li>
+<li><strong>「補到 130% 就好」</strong>：依辦法，補繳是要回到 166%（或契約約定的水準）。</li>
+<li><strong>「被追繳那天就會被賣」</strong>：辦法給 2 個營業日補繳，逾期仍不足才處分。</li>
+<li><strong>「股價會漲回來，被斷頭只是暫時」</strong>：被處分後虧損已實現，股價回升與你無關。</li>
+</ul>
+<h2 id="進階學習">進階學習</h2>
+<h3 id="補繳金額的一般式">補繳金額的一般式</h3>
+<p>維持率跌到 M（低於門檻），要補回目標 M* 時：</p>
+<ul>
+<li>補擔保品金額 ＝ L × M* − V</li>
+<li>還款金額 ＝ L − V ÷ M*</li>
+</ul>
+<p>其中 L 為借款、V 為目前擔保市值。以小周跌 40% 為例：L = 150、V = 180、M* = 1.66，代入即得 69 萬元與 41.57 萬元。</p>
+<h3 id="事前的三道防線">事前的三道防線</h3>
+<ol>
+<li><strong>低借款比例</strong>：借款占擔保市值 33% 時，要跌超過五成才碰到 130%。</li>
+<li><strong>補繳準備金</strong>：準備一筆不在證券帳戶、不與股市連動的現金，金額至少能應付「跌 40%」情境的還款金額。</li>
+<li><strong>分散擔保品</strong>：不同產業、不同性質的擔保品，降低同時大跌的機率。</li>
+</ol>
+<h3 id="法規中的處分條款">法規中的處分條款</h3>
+<p>《證券商辦理證券業務借貸款項管理辦法》（證券業務借貸款項，與不限用途款項借貸性質不同）也規定：客戶融通期限屆滿未償還或未依規定期限補繳差額時，證券商應即處分其擔保品，但雙方另有約定者不在此限。不同借貸類型的細節不同，簽約前應逐條確認。</p>
+<h3 id="給科技業讀者的提醒">給科技業讀者的提醒</h3>
+<ul>
+<li>員工持股集中度高，質押自家股票前，先用本站 pledge 工具輸入「跌 30%、40%、50%」三個情境，看維持率與補繳金額。</li>
+<li>補繳資金不要依賴「到時候賣別的股票」，因為急跌時其他股票通常也在跌。</li>
+<li>本文為教育內容，不構成任何借貸或投資建議；實際門檻、成數與流程以契約及證交所最新公告為準。</li>
+</ul>
+<h3 id="資料來源與查證">資料來源與查證</h3>
+<ul>
+<li>臺灣證券交易所：證券商辦理不限用途款項借貸業務操作辦法（維持率公式、130% 通知補繳、166%、2 個營業日、第 3 個營業日處分、融通比率、期限）｜<a href="https://www.twse.com.tw/staticFiles/marketAnnounce/setAnnounce/1050315-1050004162-2.pdf%EF%BD%9C%E6%9F%A5%E8%AD%89%E6%97%A5%E6%9C%9F">https://www.twse.com.tw/staticFiles/marketAnnounce/setAnnounce/1050315-1050004162-2.pdf｜查證日期</a> 2026-12-08</li>
+<li>臺灣證券交易所：投資人證券借貸暨款項借貸宣導說明會簡報（不限用途款項借貸沿革與特性）｜<a href="https://www.twse.com.tw/staticFiles/news/event/ff8080816cf6d42a016cfb70a1490025.pdf%EF%BD%9C%E6%9F%A5%E8%AD%89%E6%97%A5%E6%9C%9F">https://www.twse.com.tw/staticFiles/news/event/ff8080816cf6d42a016cfb70a1490025.pdf｜查證日期</a> 2026-12-08</li>
+<li>全國法規資料庫：證券商辦理證券業務借貸款項管理辦法（未補繳之擔保品處分）｜<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0400132%EF%BD%9C%E6%9F%A5%E8%AD%89%E6%97%A5%E6%9C%9F">https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0400132｜查證日期</a> 2026-12-08</li>
+</ul>
+</div><div class="notice" style="margin-top:28px">本文僅供金融教育參考，不構成投資、貸款、保險或稅務建議；文中案例數字皆為假設，實際條件以金融機構與主管機關公告為準。發現錯誤？<a href="/report/?page=%2Farticles%2Fmargin-call-risk%2F">回報內容錯誤</a>。</div><section style="margin-top:22px"><h2 style="border:0;padding:0">官方來源</h2><ol class="srclist"><li><a href="https://www.twse.com.tw/staticFiles/marketAnnounce/setAnnounce/1050315-1050004162-2.pdf" rel="noopener external" target="_blank">臺灣證券交易所｜證券商辦理不限用途款項借貸業務操作辦法</a></li><li><a href="https://www.twse.com.tw/staticFiles/news/event/ff8080816cf6d42a016cfb70a1490025.pdf" rel="noopener external" target="_blank">臺灣證券交易所｜投資人證券借貸暨款項借貸宣導說明會簡報</a></li><li><a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0400132" rel="noopener external" target="_blank">全國法規資料庫｜證券商辦理證券業務借貸款項管理辦法</a></li></ol><p class="hint">查證日期：2026-12-08。修訂紀錄以本站 Git 版本歷史保存。</p></section><div style="margin-top:30px"><section class="sub " aria-labelledby="sub-article-end-h"><div class="sub-head"><h2 id="sub-article-end-h" style>每天 5 分鐘，持續看懂金融</h2><p>每天台灣時間 07:30，3–5 分鐘讀完：全球與台灣金融政策、核心數據、一則融資知識。免費、隨時一鍵退訂。</p></div><form class="subform" data-source="article-end" novalidate><label class="sr" for="sub-article-end-e">Email</label><input id="sub-article-end-e" type="email" name="email" required autocomplete="email" inputmode="email" placeholder="you@example.com"><input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="btn gold" type="submit">免費訂閱</button><p class="msg" role="status" aria-live="polite"></p></form><p class="hint">送出後會寄一封確認信，點擊信中連結才算完成訂閱。我們只用你的 Email 寄送本電子報，不會轉作其他商業用途。詳見 <a href="/privacy/">隱私權政策</a>。</p></section><script src="/js/subscribe.js" defer></script></div></article><aside class="side"><div class="card"><h3>本文目錄</h3><ol style="padding-left:1.2em;margin:0;font-size:.92rem"><li><a href="#定義">定義</a></li><li><a href="#運作原理">運作原理</a></li><li><a href="#數字案例">數字案例</a></li><li><a href="#申請條件與成本">申請條件與成本</a></li><li><a href="#優點與限制">優點與限制</a></li><li><a href="#主要風險">主要風險</a></li><li><a href="#常見誤解">常見誤解</a></li><li><a href="#進階學習">進階學習</a></li></ol></div><div class="card"><h3>動手試算</h3><ul><li><a href="/tools/pledge/">質押維持率試算器</a></li><li><a href="/tools/rate-stress/">利率壓力測試器</a></li></ul></div><div class="card"><h3>相關名詞</h3><ul><li><a href="/glossary/#pledge">質押</a></li><li><a href="/glossary/#maintenance-ratio">擔保維持率</a></li><li><a href="/glossary/#account-maintenance-ratio">整戶擔保維持率</a></li><li><a href="/glossary/#margin-call">追繳</a></li><li><a href="/glossary/#collateral-liquidation">處分擔保品</a></li><li><a href="/glossary/#unrestricted-purpose-lending">不限用途款項借貸</a></li><li><a href="/glossary/#top-up-payment">補繳</a></li></ul></div><div class="card"><h3>延伸閱讀</h3><ul><li><a href="/articles/stock-pledge/">股票質押怎麼算？維持率、融通成數、追繳與斷頭機制一次看懂</a></li><li><a href="/articles/financial-leverage/">財務槓桿是什麼？報酬放大、虧損也放大的對稱性與利息覆蓋率</a></li><li><a href="/articles/liquidity-risk/">流動性風險是什麼？資產很多卻拿不出錢的原因與試算</a></li><li><a href="/articles/interest-rate-risk/">利率風險：機動利率房貸在利率上升 0.5%、1%、2% 時月付多多少？</a></li></ul></div></aside></div><script>
+  (function(){
+    var body=document.querySelector('.prose .body'); if(!body) return;
+    var h=[].slice.call(body.querySelectorAll('h2')).find(function(x){return x.textContent.trim()==='進階學習'});
+    if(h){var adv=document.createElement('div');adv.className='adv';h.parentNode.insertBefore(adv,h);while(adv.nextSibling)adv.appendChild(adv.nextSibling);}
+    var bs=document.querySelectorAll('.modes button');
+    function set(m){document.body.dataset.mode=m;bs.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.m===m)});try{localStorage.setItem('readmode',m)}catch(e){}}
+    bs.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.m)})});
+    var m='m3';try{m=localStorage.getItem('readmode')||'m3'}catch(e){} if(location.hash&&location.hash!=='#s30')m='adv'; set(m);
+  })();
+  </script></main><footer class="foot"><div class="wrap"><div class="cols"><div><h4>Simon 金融知識研究所</h4><p>懂金融、懂融資、懂風險。<br>免費金融與融資教育，不推薦個股、不賣金融商品、不做貸款媒合。</p></div><div><h4>學習</h4><ul><li><a href="/topics/">八大金融主題</a></li><li><a href="/learn/mortgage/">房屋融資</a></li><li><a href="/learn/credit/">個人信用及銀行授信</a></li><li><a href="/learn/asset/">資產融資</a></li><li><a href="/learn/business/">企業融資</a></li><li><a href="/learn/tech/">科技業金融知識</a></li><li><a href="/learn/risk/">金融風險教育</a></li><li><a href="/guides/">免費金融指南</a></li></ul></div><div><h4>資訊</h4><ul><li><a href="/policy/fed/">美國聯準會政策</a></li><li><a href="/policy/cbc/">台灣央行政策</a></li><li><a href="/policy/fsc/">台灣金融監理</a></li><li><a href="/daily/">每日金融資訊</a></li><li><a href="/data/">核心經濟數據</a></li><li><a href="/calendar/">金融政策行事曆</a></li></ul></div><div><h4>電子報</h4><ul><li><a href="/newsletter/">訂閱 Simon 金融早報</a></li><li><a href="/newsletter/archive/">歷史存檔</a></li><li><a href="/newsletter/preferences/">訂閱偏好設定</a></li><li><a href="/newsletter/unsubscribe/">取消訂閱</a></li></ul></div><div><h4>透明度</h4><ul><li><a href="/sources/">官方資料來源</a></li><li><a href="/editorial/">編輯與查證政策</a></li><li><a href="/privacy/">隱私權政策</a></li><li><a href="/disclaimer/">金融教育免責聲明</a></li><li><a href="/report/">內容錯誤回報</a></li><li><a href="/credits/">圖片來源與授權</a></li><li><a href="/status/">排程健康狀態</a></li></ul></div></div><p class="disc">本站內容僅供金融教育參考，不構成投資、貸款、保險或稅務建議；實際條件以金融機構與主管機關公告為準。營運主體：待設定｜聯絡：<a href="mailto:simon.chao888@gmail.com">simon.chao888@gmail.com</a>｜© 2026 Simon Financial Literacy Lab</p></div></footer><script>
+    (function(){var b=document.querySelector('.menu-btn'),n=document.getElementById('nav');if(b)b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)});})();
+  </script></body></html>
