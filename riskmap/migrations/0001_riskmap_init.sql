@@ -17,7 +17,7 @@ CREATE TABLE events (
   legal_status TEXT NOT NULL DEFAULT 'not_determined', publication_status TEXT NOT NULL CHECK (publication_status IN ('published','review','withdrawn')),
   created_at TEXT NOT NULL, updated_at TEXT NOT NULL, last_verified_at TEXT,
   CHECK (NOT (verification_level = 'D' AND publication_status = 'published')),
-  CHECK (NOT (verification_level = 'C' AND location_precision IN ('road','landmark') AND publication_status = 'published')));
+  CHECK (NOT (location_precision = 'address' AND source_type <> 'registry')));
 CREATE INDEX idx_events_city_year ON events(city_code, year);
 CREATE INDEX idx_events_district ON events(district_code);
 CREATE INDEX idx_events_pub ON events(publication_status, verification_level);

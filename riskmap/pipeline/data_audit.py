@@ -93,7 +93,7 @@ def run():
                 okr = DD._nz(re.sub(r'\d.*', '', road)) in DD._nz(titles[art[1]]) or DD._nz(road) in DD._nz(titles[art[1]])
                 put('road', 'pass' if okr else 'warn', '與公告標題路名一致' if okr else '公告標題沒有這個路名（路名取自公告列表或內文）')
             else: put('road', 'pass', '路名取自來源；已去除門牌、樓層')
-        else: put('road', 'unknown', '來源沒有可公開的路段')
+        else: put('road', 'unknown', '來源沒有寫路段')
         # 類型
         if art and art[1] in titles:
             t_ = titles[art[1]]; exp = 'co' if re.search(r'CO中毒|一氧化碳', t_) else 'gas' if '氣爆' in t_.split('】')[0] else 'fire'
@@ -126,14 +126,9 @@ def run():
         perr = privacy_filter.check_event(e)
         put('privacy', 'fail' if perr else 'pass', '；'.join(perr) if perr else '無姓名、門牌、樓層、座標；來源為政府開放資料或僅連結新聞')
         put('legal', 'pass' if e['legal_status'] == 'not_determined' else 'fail', '標示為未經法律認定')
-        plab = {'address': '門牌或地號', 'road': '路段', 'landmark': '地標', 'district': '鄉鎮市區', 'city': '縣市'}[e['location_precision']]
-        c_fine = e['verification_level'] == 'C' and (e['location_precision'] != 'city' or e['district_code'])
-        # 業主 2026-12-11：單一來源的新聞也照報導標示（另加註「只有單一新聞來源」，見 news_ingestion）。
-        # 資料庫限制（migrations/0001 CHECK）仍不准 C 級公開路段／地標 → fail；標到鄉鎮市區且有加註 → warn（精度有限、已揭露）。
-        if not c_fine: put('precision', 'pass', plab)
-        elif e['location_precision'] in ('road', 'landmark'): put('precision', 'fail', plab + '（單一來源不得公開路段，見資料庫限制）')
-        elif '單一新聞來源' in (e.get('caveat') or ''): put('precision', 'warn', plab + '（單一來源，照報導標到鄉鎮市區，已加註）')
-        else: put('precision', 'fail', plab + '（單一來源卻未加註）')
+        # 業主 2026-12-11：新聞只寫到路段／社區就照報導標示，單一來源（C 級）也一樣；只有門牌限實價登錄
+        okp = not (e['location_precision'] == 'address' and e.get('source_type') != 'registry')
+        put('precision', 'pass' if okp else 'fail', {'address': '門牌或地號', 'road': '路段', 'landmark': '地標', 'district': '鄉鎮市區', 'city': '縣市'}[e['location_precision']])
         worst = 'fail' if any(v['status'] == 'fail' for v in r.values()) else 'warn' if any(v['status'] == 'warn' for v in r.values()) else 'ok'
         out.append(dict(event_id=eid, city=e['city_name'], date=e['event_date'], type=e['event_type'], view=e.get('view'), source_type=e['source_type'],
                         sources=[s['url'] for s in e['sources']], overall=worst, checks=r))
