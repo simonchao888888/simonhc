@@ -36,7 +36,8 @@ def to_events(items, towns, default_city='新竹市', collected='2026-12-04'):
             lab = city + (rec['name'] if rec else '') + rd
         cav = []
         if e.get('warn'): cav.append(e['warn'])
-        if lvl == 'C': cav.append('只有單一新聞來源；' + ('路段為該報導所寫，尚無第二來源佐證。' if prec in ('road', 'landmark') else '報導未寫路段。'))
+        # 單一來源不顯示路段時，原因可能是報導沒寫、也可能是資料庫限制（C 級不得公開路段），用中性措辭避免誤寫成「報導未寫」
+        if lvl == 'C': cav.append('只有單一新聞來源；' + ('路段為該報導所寫，尚無第二來源佐證。' if prec in ('road', 'landmark') else '不顯示路段。'))
         if inferred and rec: cav.append('行政區依路名推定，原報導未寫。')
         out.append(dict(event_id=e['id'], event_type=et, event_date=date, date_precision=dp, year=y,
             city_name=city, city_code=None, district_name=rec['name'] if rec else None, district_code=rec['code'] if rec else None,
