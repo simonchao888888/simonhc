@@ -1094,5 +1094,44 @@
     "changed": false
    }
   }
+ },
+ {
+  "at": "2026-12-12T19:58:12+08:00",
+  "stage": "indicators",
+  "day": "2026-12-12",
+  "ok": true,
+  "results": {
+   "indicators": {
+    "ok": 19,
+    "bad": 0
+   }
+  }
+ },
+ {
+  "at": "2026-12-12T19:58:15+08:00",
+  "stage": "events",
+  "day": "2026-12-12",
+  "ok": true,
+  "results": {
+   "events": {
+    "green": 0,
+    "yellow": 0,
+    "red": 0,
+    "ai": 0
+   },
+   "media": {
+    "events": 70,
+    "themes": {
+     "policy": 46,
+     "banking": 14,
+     "insurance": 1,
+     "tech": 1,
+     "stocks": 4,
+     "bonds": 2,
+     "realestate": 2
+    },
+    "changed": false
+   }
+  }
  }
 ]
