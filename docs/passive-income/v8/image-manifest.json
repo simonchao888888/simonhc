@@ -231,6 +231,14 @@
   "kind": "research",
   "audit_status": "GENERIC"
  },
+ "equipment-finance-lease": {
+  "income_name": "設備融資租賃",
+  "expected_visual_subject": "設備融資租賃的收入流程（金融或權利類抽象概念，以自製流程圖呈現）",
+  "image_key": "f-equipment-finance-lease",
+  "image": "/pi-img/f-equipment-finance-lease.svg",
+  "kind": "flow",
+  "audit_status": "PASS"
+ },
  "settlement-lending": {
   "income_name": "交割借券",
   "expected_visual_subject": "交割借券的收入流程（金融或權利類抽象概念，以自製流程圖呈現）",
@@ -1620,6 +1628,46 @@
   "expected_visual_subject": "國民年金的收入流程（金融或權利類抽象概念，以自製流程圖呈現）",
   "image_key": "f-national-pension",
   "image": "/pi-img/f-national-pension.svg",
+  "kind": "flow",
+  "audit_status": "PASS"
+ },
+ "fixed-coupon-note": {
+  "income_name": "FCN 固定配息結構型商品",
+  "expected_visual_subject": "FCN 固定配息結構型商品的收入流程（金融或權利類抽象概念，以自製流程圖呈現）",
+  "image_key": "f-fixed-coupon-note",
+  "image": "/pi-img/f-fixed-coupon-note.svg",
+  "kind": "flow",
+  "audit_status": "PASS"
+ },
+ "equity-linked-note": {
+  "income_name": "股權連結票據（ELN／RCN）",
+  "expected_visual_subject": "股權連結票據（ELN／RCN）的收入流程（金融或權利類抽象概念，以自製流程圖呈現）",
+  "image_key": "f-equity-linked-note",
+  "image": "/pi-img/f-equity-linked-note.svg",
+  "kind": "flow",
+  "audit_status": "PASS"
+ },
+ "autocallable-note": {
+  "income_name": "自動提前贖回商品（Autocallable）",
+  "expected_visual_subject": "自動提前贖回商品（Autocallable）的收入流程（金融或權利類抽象概念，以自製流程圖呈現）",
+  "image_key": "f-autocallable-note",
+  "image": "/pi-img/f-autocallable-note.svg",
+  "kind": "flow",
+  "audit_status": "PASS"
+ },
+ "principal-protected-note": {
+  "income_name": "保本型結構型商品",
+  "expected_visual_subject": "保本型結構型商品的收入流程（金融或權利類抽象概念，以自製流程圖呈現）",
+  "image_key": "f-principal-protected-note",
+  "image": "/pi-img/f-principal-protected-note.svg",
+  "kind": "flow",
+  "audit_status": "PASS"
+ },
+ "dual-currency-investment": {
+  "income_name": "雙元貨幣投資",
+  "expected_visual_subject": "雙元貨幣投資的收入流程（金融或權利類抽象概念，以自製流程圖呈現）",
+  "image_key": "f-dual-currency-investment",
+  "image": "/pi-img/f-dual-currency-investment.svg",
   "kind": "flow",
   "audit_status": "PASS"
  }

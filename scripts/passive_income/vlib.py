@@ -17,7 +17,7 @@ def R(**k):
     k['cat'] = CAT_OF[k['cat20']]
     k.setdefault('cases', []); k.setdefault('scenario', None); k.setdefault('stress', None)
     for f in k['facts']: f.setdefault('date', V9)
-    k['updated'] = V9
+    k.setdefault('updated', V9)
     assert k['stress'], (k['id'], '需要壓力測試情境')
     NEW.append(k)
 

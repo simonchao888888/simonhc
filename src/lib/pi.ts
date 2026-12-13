@@ -147,6 +147,8 @@ import gRaw from '../data/passive_income/global_cases.json';
 export const globalDb = gRaw as any;
 export const globalCases = globalDb.items as any[];
 export const globalOf = (entryId: string) => globalCases.filter((g) => g.research_entry === entryId);
+// 國際搜尋紀錄：研究頁 → 對應候選模式 → 搜尋紀錄（含尚未搜尋的「待補搜」）
+export const searchLogOf = (entryId: string) => { const cid = candidates.find((c) => c.entry === entryId)?.id ?? entryId; const sl = (gRaw as any).search_log || {}; return sl[cid] || sl[entryId] || null; };
 export const globalByCand = (cid: string) => globalCases.filter((g) => g.entry_id === cid);
 export const fmtCur = (v: number | null | undefined, cur: string) => v == null ? '未揭露' : (cur === 'USD' ? 'US$' : cur === 'JPY' ? '¥' : cur + ' ') + (Math.abs(v) >= 1e8 ? (v / 1e8).toLocaleString('zh-TW', { maximumFractionDigits: 2 }) + ' 億' : Math.abs(v) >= 1e4 ? (v / 1e4).toLocaleString('zh-TW', { maximumFractionDigits: 1 }) + ' 萬' : v.toLocaleString('zh-TW'));
 export const fmtTwd = (v: number | null | undefined) => v == null ? null : 'NT$' + (Math.abs(v) >= 1e8 ? (v / 1e8).toLocaleString('zh-TW', { maximumFractionDigits: 1 }) + ' 億' : Math.abs(v) >= 1e4 ? (v / 1e4).toLocaleString('zh-TW', { maximumFractionDigits: 1 }) + ' 萬' : v.toLocaleString('zh-TW'));

@@ -8,6 +8,7 @@ import { entries, metricsById, candidates, cats, sources, activation, BASE, rank
 import { fmtPct, fmtMoney, CALCS, perMillion, GOAL_PRESETS } from '../../lib/pi-calc.mjs';
 import { hbars } from '../../lib/pi-charts.mjs';
 import assetMap from '../../data/passive_income/asset_map.json';
+import { STATS } from '../../lib/pi-stats';
 
 const hero = img('hero', 'residential');
 const toolsN = Object.keys(CALCS).length + 1;
@@ -53,22 +54,38 @@ const jsonld = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Si
   <section class="launch" aria-labelledby="launch-h">
     <div class="wrap">
       <p id="launch-h" class="launch-t"><span class="pill gold">正式公開</span> Simon 被動收入研究所免費開放</p>
-      <p>目前收錄 <b>{candidates.length}</b> 種候選收入模式、<b>{L2}</b> 篇研究初稿與 <b>{toolsN}</b> 種試算工具（以最新資料庫為準），研究內容持續更新；候選模式不等於已完成研究，研究初稿也尚未經 Simon 人工審核。內容免費、不保證任何收益，也不構成個人化投資建議。
+      <p>目前收錄 <b>{STATS.candidates}</b> 種候選收入模式，其中 <b>{STATS.researchedModes}</b> 種已有研究頁（共 {STATS.articles} 篇，含 {STATS.methodology} 篇方法論），另有 <b>{STATS.tools}</b> 種試算工具，研究內容持續更新；候選模式不等於已完成研究，研究初稿也尚未經 Simon 人工審核。內容免費、不保證任何收益，也不構成個人化投資建議。
         看到錯誤或想建議新主題？<a href="/report/?url=/passive-income/">回報錯誤</a>・<a href="/feedback/">提供建議</a>・<a href={BASE + 'cases/#submit'}>投稿真實案例</a></p>
+    </div>
+  </section>
+
+  <section class="sec white" aria-labelledby="qs-h" style="padding-top:var(--s4)">
+    <div class="wrap">
+      <div class="sh"><div><span class="eyebrow">Start with your question</span><h2 id="qs-h">你現在想解決什麼問題？</h2><p class="lead">不用先看完幾百篇。從你的處境出發，每個入口都帶你到對應的研究、試算或比較。</p></div></div>
+      <div class="qgrid">
+        {[
+          ['我有 100 萬，想每月多一筆現金流', '先看每 100 萬能換到多少月現金流，以及哪些模式本金風險最低。', BASE + 'million/'],
+          ['銀行推薦 FCN、結構型商品，安全嗎？', '拆解 FCN 的條款、路徑模擬與歷史回測：年化票息不是預期報酬。', BASE + 'fcn/'],
+          ['我有房子、車位、設備，能拿來做什麼？', '從手上資產反查可行的出租、授權與營運方式。', BASE + 'asset-map/'],
+          ['我想算清楚一個模式到底賺不賺', `${STATS.tools} 種試算工具，分開看營業收入、淨現金流、經濟淨收益與本金。`, BASE + 'tools/'],
+          ['定存、高股息、收租、光電，哪個比較好？', '用同一套公式並排比較稅、成本、風險與流動性。', BASE + 'compare/'],
+          ['我想知道多少錢可以財務自由', '輸入支出、資產與報酬假設，看需要多少年。', BASE + 'fire/'],
+        ].map(([q, d, u]) => <a class="qcard panel" href={u}><b>{q}</b><span>{d}</span><i aria-hidden="true">→</i></a>)}
+      </div>
     </div>
   </section>
 
   <section class="sec tight" aria-label="研究完成度與可信度">
     <div class="wrap">
       <div class="stats s6">
-        <div><b>{candidates.length}</b><span>候選收入模式</span><small>全部有 L1 基礎百科</small></div>
-        <div><b>{L2}</b><span>L2 研究初稿</span><small>含試算、來源與壓力測試；目標 100</small></div>
-        <div><b>0</b><span>L3 實戰研究</span><small>需 Simon 人工審核＋真實案例；目標 30</small></div>
-        <div><b>{ranked}</b><span>通過排名資料資格</span><small>錨定市場數據、DCI ≥ 55</small></div>
-        <div><b>{sources.length}</b><span>資料來源</span><small>A 官方／B 媒體比價／C 二手</small></div>
-        <div><b>{toolsN}</b><span>互動試算工具</span><small>共用同一套計算引擎</small></div>
+        <div><b>{STATS.researchedModes}</b><span>種收入模式已有研究頁</span><small>收錄 {STATS.candidates} 種候選模式</small></div>
+        <div><b>{STATS.articles}</b><span>篇研究頁</span><small>{STATS.researchedModes} 種模式＋{STATS.methodology} 篇方法論</small></div>
+        <div><b>{STATS.reviewed}</b><span>篇經 Simon 人工審核</span><small>全部為研究初稿，待審核</small></div>
+        <div><b>{STATS.intlCases}</b><span>筆國際實證資料</span><small>{STATS.modes2Markets} 種模式已比較 ≥2 個市場</small></div>
+        <div><b>{STATS.sources}</b><span>資料來源</span><small>A 官方／B 媒體比價／C 二手</small></div>
+        <div><b>{STATS.tools}</b><span>互動試算工具</span><small>共用同一套計算引擎、附自動測試</small></div>
       </div>
-      <p class="caption" style="margin-top:10px">研究完成度：L2 {L2}／{candidates.length}（{Math.round((L2 / candidates.length) * 100)}%）。研究初稿與人工審核分開標示；未經審核的內容不會標示為正式研究。數字由資料庫在建置時計算。</p>
+      <p class="caption" style="margin-top:10px">以上數字由資料庫在每次建置時自動計算，不手填。研究頁篇數（{STATS.articles}）與收入模式數（{STATS.researchedModes}）不同，是因為「4% 提領法則」這類方法論文章不算一種收入模式。另有 {STATS.modesPendingSearch} 種模式的國際比較尚未搜尋，研究頁上會標示「待補搜」。<a href={BASE + 'methodology/'}>研究方法</a></p>
     </div>
   </section>
 

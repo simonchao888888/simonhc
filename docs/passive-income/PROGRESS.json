@@ -1,0 +1,33 @@
+{
+ "generated_by": "scripts/passive_income/v10/gen_tasks.py",
+ "candidates": 209,
+ "articles": 210,
+ "researched_modes": 209,
+ "methodology_articles": 1,
+ "status": {
+  "HUMAN_REVIEW_REQUIRED": 133,
+  "BLOCKED": 66,
+  "QA_FAILED": 10
+ },
+ "hard_failures": {
+  "sources_ge2": 10
+ },
+ "warnings": {
+  "min_capital_known": 170,
+  "sources_target6": 152,
+  "evidence_target3": 47,
+  "intl_searched": 74,
+  "intl_2markets": 91,
+  "intl_cases": 80,
+  "steps": 9
+ },
+ "reviewed_by_simon": 0,
+ "page_chars": {
+  "min": 2955,
+  "median": 4288,
+  "max": 9324,
+  "measured": 209
+ },
+ "global_cases": 218,
+ "modes_intl_pending": 74
+}

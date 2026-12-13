@@ -1224,6 +1224,42 @@
   "id": "private-equity"
  },
  {
+  "name": "FCN 固定配息結構型商品",
+  "cat": "finance",
+  "status": "draft",
+  "id": "fixed-coupon-note"
+ },
+ {
+  "name": "股權連結票據（ELN／RCN）",
+  "cat": "finance",
+  "status": "draft",
+  "id": "equity-linked-note"
+ },
+ {
+  "name": "自動提前贖回商品（Autocallable／Phoenix）",
+  "cat": "finance",
+  "status": "draft",
+  "id": "autocallable-note"
+ },
+ {
+  "name": "保本型結構型商品",
+  "cat": "finance",
+  "status": "draft",
+  "id": "principal-protected-note"
+ },
+ {
+  "name": "雙元貨幣投資（DCI）",
+  "cat": "finance",
+  "status": "draft",
+  "id": "dual-currency-investment"
+ },
+ {
+  "name": "設備融資租賃",
+  "cat": "finance",
+  "status": "draft",
+  "id": "equipment-finance-lease"
+ },
+ {
   "name": "市值型 ETF 配息",
   "cat": "finance",
   "status": "pending",

@@ -1,11 +1,13 @@
 ---
+import { modelOf } from '../../lib/pi-models.mjs';
 import PiGlobalCase from '../../components/PiGlobalCase.astro';
+import gData from '../../data/passive_income/global_cases.json';
 import { social, parent, brandById, fbShare, href as bhref } from '../../lib/brands';
 import PiLayout from '../../layouts/PiLayout.astro';
 import PiImg from '../../components/PiImg.astro';
 import PiCalc from '../../components/PiCalc.astro';
 import PiNewsletter from '../../components/PiNewsletter.astro';
-import { entries, metricsById, srcById, BASE, levels, catById, natureLabel, taxonomy, entryImg, domainOf, cqiText, dciText, globalOf, casesOf, caseAnalysis, caseTypeCls, caseFields } from '../../lib/pi';
+import { entries, metricsById, srcById, BASE, levels, catById, natureLabel, taxonomy, entryImg, domainOf, cqiText, dciText, globalOf, searchLogOf, casesOf, caseAnalysis, caseTypeCls, caseFields } from '../../lib/pi';
 import { fmtMoney, fmtPct, fmtYears, DEFAULT_MARGINAL, CQI_WEIGHTS, CQI_LABELS, replOf, scenarios, cumulative, utilCurve, sensitivity, costTotals, hurdleOf, DCI_LABELS, BENCHMARK } from '../../lib/pi-calc.mjs';
 import { flow, capitalBar, waterfall, riskMatrix } from '../../lib/pi-svg.mjs';
 import { donut, stacked, lines, radar, heatmap } from '../../lib/pi-charts.mjs';
@@ -18,6 +20,8 @@ const isInc = ['inv', 'rent', 'op'].includes(e.nature);
 const gradeCls = (g: string) => (g === 'A' ? 'src-a' : g === 'B' ? 'src-b' : 'src-c');
 const cs = casesOf(e.id);
 const gcs = globalOf(e.id);
+const slog = searchLogOf(e.id);
+const ctryName = (k: string) => (gData as any).countries?.[k]?.name ?? k;
 const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
 const rb = dom?.id === 'finance' ? brandById['finance'] : dom?.id === 'property' ? brandById['hsinchu'] : null; // 只在內容真正相關時導流
 const rbText = dom?.id === 'finance' ? '想先弄懂股票出借、債券與融資的基本觀念，可以看金融知識研究所。' : '想看新竹各區的實價與租金行情，可以到新竹房產情報站。';
@@ -43,7 +47,11 @@ const calcFor = (): { id: string; preset: Record<string, number>; note: string }
     default: return ['knowledge', 'software', 'ip', 'traffic'].includes(e.cat20) ? { id: 'digital', preset: {}, note: '示範預設值。' } : null;
   }
 };
-const calc = calcFor();
+const MODEL_OVERRIDE = new Set(['equipment-finance-lease', 'private-credit', 'receivables-financing', 'mortgage-note', 'private-lending', 'p2p-lending', 'sublease-master', 'suite-subletting', 'parking-space', 'rooftop-solar', 'ev-charging', 'energy-storage', 'self-service-car-wash', 'vending-machine', 'gpu-compute-rental', 'car-rental', 'saas', 'online-course', 'patent-licensing', 'music-royalties', 'franchise-royalties', 'covered-call', 'cash-secured-put', 'fixed-coupon-note', 'equity-linked-note', 'autocallable-note', 'mini-storage']);
+const model = modelOf(e);
+const calc0 = MODEL_OVERRIDE.has(e.id) ? null : calcFor();
+const calc = calc0 ?? (model.id ? { id: model.id, preset: {}, note: model.note } : null);
+const calcNA = calc ? null : model.reason;
 const donutSegs = sc && m.netPre != null ? [
   { label: '營運成本', value: ct!.total, color: '#e0692e' }, { label: '所得稅與補充保費', value: Math.max(0, (m.tax ?? 0) + (m.nhi ?? 0)), color: '#6B7785' },
   { label: '本金回收（折舊）', value: Math.min(m.depr, Math.max(0, sc.gross - ct!.total)), color: '#b8860b' }, { label: '經濟淨收益', value: Math.max(0, (m.netAfter ?? m.netPre) - m.depr), color: '#0b9e7c' }] : null;
@@ -67,7 +75,7 @@ const limits = [
   '本研究為 AI 協助整理的初稿，尚待 Simon 人工審核（L3 實戰研究需真實案例與審核）。',
 ];
 const related = entries.filter((x) => x.cat20 === e.cat20 && x.id !== e.id).concat(entries.filter((x) => x.nature === e.nature && x.cat20 !== e.cat20 && x.id !== e.id)).slice(0, 3);
-const toc: [string, string][] = [['summary', '一分鐘摘要'], ['metrics', '核心指標'], ['flow', '收入運作流程'], ...(sc ? [['cost', '成本拆解'], ['charts', '收益與風險']] as [string, string][] : []), ['proscons', '優缺點'], ['repl', '可複製性評分'], ['legal', '法規稅務與執行'], ...(calc ? [['calc', '互動試算']] as [string, string][] : []), ...(scen ? [['scen', '三種情境']] as [string, string][] : []), ...(globalOf(e.id).length ? [['global', '全球市場研究']] as [string, string][] : []), ['cases', '真實案例'], ['steps', '執行步驟'], ['faq', '常見問題'], ['sources', '來源與限制']];
+const toc: [string, string][] = [['summary', '一分鐘摘要'], ['metrics', '核心指標'], ['flow', '收入運作流程'], ...(sc ? [['cost', '成本拆解'], ['charts', '收益與風險']] as [string, string][] : []), ['proscons', '優缺點'], ['repl', '可複製性評分'], ['legal', '法規稅務與執行'], ...(calc || calcNA ? [['calc', '互動試算']] as [string, string][] : []), ...(scen ? [['scen', '三種情境']] as [string, string][] : []), ...(globalOf(e.id).length ? [['global', '全球市場研究']] as [string, string][] : []), ['cases', '真實案例'], ['steps', '執行步驟'], ['faq', '常見問題'], ['sources', '來源與限制']];
 const ld = [{ '@context': 'https://schema.org', '@type': 'Article', headline: `${e.name}：淨現金流、稅費、風險與可複製性研究`, description: e.summary, inLanguage: 'zh-Hant-TW', dateModified: e.verified, datePublished: '2026-12-07', creativeWorkStatus: e.status,
   author: { '@type': 'Organization', name: 'Simon 被動收入研究所' }, publisher: { '@type': 'Organization', name: 'Simon 被動收入研究所' }, image: new URL(cover.src, 'https://simonhc.com').href, citation: allSrc.map((s: any) => s.url) },
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: e.faq.map(([q, a]: string[]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }];
@@ -168,6 +176,8 @@ const chartMeta = (unit: string) => `單位：${unit} ／ 資料期間：${perio
         </tbody></table></div></>}
 
         {calc && <><h2 id="calc">互動收益試算</h2><PiCalc id={calc.id} preset={calc.preset} presetNote={calc.note} /></>}
+        {calcNA && <><h2 id="calc">互動收益試算</h2><p class="note" role="note"><b>不提供試算：</b>{calcNA}</p></>}
+        {e.id === 'fixed-coupon-note' && <p class="note"><a href={BASE + 'fcn/'}>前往 FCN 研究中心：路徑模擬、Payoff 圖與歷史回測 →</a></p>}
 
         {scen && <>
           <h2 id="scen">悲觀、基準與樂觀情境</h2>
@@ -180,6 +190,11 @@ const chartMeta = (unit: string) => `單位：${unit} ／ 資料期間：${perio
           <p class="lead" style="font-size:1rem">國際上同類資產的公開數據 {gcs.length} 筆。注意證據類型：企業財報是整家公司的數字，不是個人買一台設備的報酬；平台數字多半是收入，不是淨利；海外數字換算新台幣，不代表台灣能做到。<a href={BASE + 'global/'}>看全部國際案例 →</a></p>
           <div class="glist" style="display:grid;gap:16px">{gcs.map((g: any) => <PiGlobalCase g={g} />)}</div>
         </>}
+        <details class="slog panel" style="margin:12px 0"><summary><b>國際市場搜尋紀錄</b>：{slog ? (slog.pending ? '尚未搜尋（本輪搜尋額度用盡，待下一輪補搜）' : `已查 ${slog.markets.length} 個市場（${slog.markets.map(ctryName).join('、')}）`) : '尚無紀錄'}</summary>
+          {slog && !slog.pending && <><p class="caption">最後查詢 {slog.date}；國際案例 {gcs.length} 筆。查無資料的市場不會被當成「沒有風險」。</p><ul class="caption">{slog.queries.slice(0, 12).map((q: string) => <li><code>{q}</code></li>)}</ul>
+          {(slog.rounds || []).filter((r: any) => r.note).map((r: any) => <p class="caption">備註：{r.note}</p>)}</>}
+          {slog?.pending && <p class="caption">這個模式的國際比較還沒做，不代表海外沒有資料。</p>}
+        </details>
         <h2 id="cases">真實案例與實測分析</h2>
         {cs.length ? <>
           <p class="lead" style="font-size:1rem">全網查到 {cs.length} 則公開、可查證的案例（{[...new Set(cs.map((c: any) => c.type))].map((t) => `${t} ${cs.filter((c: any) => c.type === t).length}`).join('、')}）。數字只取自來源本文；沒有揭露的寫「未揭露」。{cs.some((c: any) => c.overseas) ? '標示「海外」的案例，移植到台灣前要重新驗證租金、費率與法規。' : ''}</p>

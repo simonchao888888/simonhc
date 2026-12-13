@@ -17,8 +17,13 @@ METRIC_TYPES = {
     'dividend_yield': '股息殖利率', 'total_return': '總報酬', 'annualized_return': '年化報酬', 'revenue_share': '平台分潤比例', 'cost_ratio': '成本占營收比',
 }
 APPLICABILITY = ['台灣已有成熟市場', '台灣已有市場但規模有限', '可研究移植，仍需驗證', '存在重大法規限制', '目前不具充分可行性', '資料不足']
-COUNTRIES = {'US': ('美國', '🇺🇸'), 'JP': ('日本', '🇯🇵'), 'AU': ('澳洲', '🇦🇺'), 'GLOBAL': ('全球', '🌐'), 'TW': ('台灣', '🇹🇼'), 'GR': ('希臘等地中海', '🇬🇷')}
-FX = dict(USD=dict(rate=33.008, date='2026-12-10', source='中央銀行台北外匯市場銀行間收盤（經本站金融知識研究所資料管線）', url='https://www.cbc.gov.tw/tw/lp-2151-1.html'))
+COUNTRIES = {'US': ('美國', '🇺🇸'), 'JP': ('日本', '🇯🇵'), 'AU': ('澳洲', '🇦🇺'), 'GLOBAL': ('全球', '🌐'), 'TW': ('台灣', '🇹🇼'), 'GR': ('希臘等地中海', '🇬🇷'),
+             'CA': ('加拿大', '🇨🇦'), 'GB': ('英國', '🇬🇧'), 'DE': ('德國', '🇩🇪'), 'FR': ('法國', '🇫🇷'), 'NL': ('荷蘭', '🇳🇱'), 'CH': ('瑞士', '🇨🇭'),
+             'SG': ('新加坡', '🇸🇬'), 'HK': ('香港', '🇭🇰'), 'KR': ('韓國', '🇰🇷'), 'AE': ('阿聯酋', '🇦🇪'), 'CN': ('中國', '🇨🇳'), 'IT': ('義大利', '🇮🇹'),
+             'EU': ('歐盟', '🇪🇺')}
+FX = dict(USD=dict(rate=33.008, date='2026-12-10', source='中央銀行台北外匯市場銀行間收盤（經本站金融知識研究所資料管線）', url='https://www.cbc.gov.tw/tw/lp-2151-1.html'),
+          TWD=dict(rate=1.0, date='2026-12-13', source='新台幣原幣，不換算', url=None))
+# 其他幣別（JPY、GBP、HKD…）尚未取得同一日期、可查證的匯率，不換算台幣（twd=None），頁面只顯示原幣。
 
 SOURCES_GLOBAL = {
  'uri-ar-2025': dict(t='United Rentals 2025 Annual Report（含 10-K）', u='https://s21.q4cdn.com/336331232/files/doc_financials/2025/ar/United-Rentals-Inc-2025-Annual-Report.pdf', g='A', note='總營收 160.99 億美元、淨利率 15.5%、調整後 EBITDA 利潤率 45.5%、ROIC 11.7%、設備原始成本 224.8 億美元、1,768 個據點'),
@@ -226,3 +231,21 @@ SEARCH_LOG = {
  'mortgage-backed-securities': (['US'], ['iShares MBS ETF MBB weighted average coupon 2026']),
  'convertible-bond': (['TW'], ['國內可轉換公司債 票面利率 0% 發行 2026 可轉債']),
 }
+
+
+# V10：研究代理人分檔產出（gc/agent_*.py），由此統一合併；每個代理人檔案只含 SOURCES、CASES、SEARCH_LOG。
+import importlib, glob as _glob, os as _os
+SEARCH_LOG_V10 = {}
+import json as _json
+_cj = _os.path.join(_os.path.dirname(__file__), '..', '..', 'src', 'data', 'passive_income', 'candidates.json')
+CAND2ENTRY = {c['id']: c['entry'] for c in _json.load(open(_cj)) if c.get('entry')} if _os.path.exists(_cj) else {}
+_eid = lambda k: CAND2ENTRY.get(k, k)
+for _f in sorted(_glob.glob(_os.path.join(_os.path.dirname(__file__), 'gcases', 'agent_*.py'))):
+    _m = importlib.import_module('gcases.' + _os.path.basename(_f)[:-3])
+    for _k, _v in getattr(_m, 'SOURCES', {}).items():
+        assert _k not in SOURCES_GLOBAL, f'重複來源 {_k}（{_f}）'
+        SOURCES_GLOBAL[_k] = _v
+    for _c in getattr(_m, 'CASES', []):
+        GLOBAL_CASES.append(_c)  # entry_id 是候選模式 id（research_entry 另對應研究頁）
+    for _k, _v in getattr(_m, 'SEARCH_LOG', {}).items():
+        SEARCH_LOG_V10.setdefault(_k, []).append(_v)

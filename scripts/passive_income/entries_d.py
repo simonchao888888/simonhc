@@ -19,3 +19,4 @@ import entries_d8  # noqa 知識產品
 import entries_d8b  # noqa 軟體
 import entries_d9  # noqa 智慧財產
 import entries_d9b  # noqa 流量與權益
+import entries_v10  # noqa V10 結構型商品與設備融資租賃

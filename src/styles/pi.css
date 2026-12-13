@@ -598,3 +598,10 @@ table.mt small,table.mkt small{color:var(--ink-2);font-weight:400}
 .gr-stats{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin:16px 0 8px}.gr-stats a{display:block;background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;text-decoration:none;color:inherit}
 .gr-stats a:hover{border-color:#B99B60}.gr-stats b{display:block;font-size:28px;color:var(--navy);font-variant-numeric:tabular-nums}.gr-stats span{font-size:13px;color:#5B6B78}
 @media(max-width:900px){.gr-stats{grid-template-columns:repeat(2,1fr)}}
+
+.qgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.qcard{display:flex;flex-direction:column;gap:6px;padding:18px 20px;text-decoration:none;color:inherit;border:1px solid #e3dccb;border-radius:12px;position:relative;transition:border-color .15s}
+.qcard b{font-size:17px;color:#14233c;line-height:1.4}
+.qcard span{font-size:14px;color:#5b6573}
+.qcard i{position:absolute;right:16px;bottom:12px;color:#b8860b;font-style:normal}
+.qcard:hover,.qcard:focus-visible{border-color:#b8860b}

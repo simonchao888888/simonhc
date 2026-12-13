@@ -17,7 +17,9 @@ ok('全球案例欄位與證據規則', () => {
     for (const f of ['gross_revenue', 'net_profit', 'acquisition_cost', 'operating_cash_flow']) assert.notEqual(g[f], 0, g.case_id + ' 以 0 代替未知 ' + f);
     for (const m of g.metrics) { assert.ok(G.metric_types[m.metric_type], g.case_id + ' 指標類型'); assert.ok(m.numerator && m.denominator && m.period, g.case_id + ' 缺分子分母期間'); }
     // 企業財報、平台分潤不得標成資產報酬率
-    if (['C', 'E', 'F', 'J'].includes(g.evidence_type)) assert.ok(!g.metrics.some((m) => ['gross_yield', 'net_cash_yield', 'economic_net_yield', 'cash_on_cash_return'].includes(m.metric_type)), g.case_id + ' 企業或平台數據冒充資產收益率');
+    // 金融商品（存款、債券、股票基金、結構型）的官方牌告利率、票面利率、基金殖利率本身就是收益率，不受此限
+    const FIN_CAT = ['deposits', 'fixed-income', 'equities', 'special'];
+    if (['C', 'E', 'F', 'J'].includes(g.evidence_type) && !FIN_CAT.includes(C.find((c) => c.id === g.entry_id)?.cat20)) assert.ok(!g.metrics.some((m) => ['gross_yield', 'net_cash_yield', 'economic_net_yield', 'cash_on_cash_return'].includes(m.metric_type)), g.case_id + ' 企業或平台數據冒充資產收益率');
     if (g.country !== 'TW') assert.ok(g.taiwan_notes && g.taiwan_notes.length > 10, g.case_id + ' 缺台灣移植分析');
     if (g.twd) assert.ok(g.fx && g.fx.rate && g.fx.date && g.fx.source, g.case_id + ' 換算缺匯率來源');
   }

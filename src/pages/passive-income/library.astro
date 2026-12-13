@@ -64,6 +64,7 @@ const catName = Object.fromEntries([...cats.map((c) => [c.id, c.name]), ['activa
   <script>
     import { favs, toggleFav, cmps, toggleCmp, setCmp } from '../../lib/pi-store';
     import { fmtMoney } from '../../lib/pi-calc.mjs';
+    import { norm, terms as sterms, matches } from '../../lib/pi-search.mjs';
     const D = JSON.parse(document.getElementById('pi-items')!.textContent!);
     const $ = (id: string) => document.getElementById(id)!;
     const ff = $('ff') as HTMLFormElement, qi = $('q') as HTMLInputElement, sortSel = $('sort') as HTMLSelectElement;
@@ -73,13 +74,8 @@ const catName = Object.fromEntries([...cats.map((c) => [c.id, c.name]), ['activa
     if (P.get('sort')) sortSel.value = P.get('sort')!;
     let view = P.get('view') === 'table' ? 'table' : 'card';
     const esc = (s: any) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
-    const norm = (s: string) => String(s || '').toLowerCase().replace(/\s+/g, '');
     const FIN = /質押|質借|借款|貸款|增貸|以房養老|保單借|融資|售後回租|不限用途/;
-    function terms(q: string) {
-      const t = new Set<string>(); const n = norm(q); if (!n) return t; t.add(n);
-      for (const s of D.syn) if (s.keys.some((k: string) => n === norm(k) || (norm(k).length >= 3 && n.includes(norm(k))))) { if (s.terms.includes('')) return new Set<string>(); s.terms.forEach((x: string) => t.add(norm(x))); }
-      return t;
-    }
+    const terms = (q: string) => sterms(q, D.syn);
     const isInc = (n: string) => ['inv', 'rent', 'op'].includes(n);
     const href = (x: any) => x.entry ? `${D.base}${x.entry}/` : x.act ? `${D.base}activation/#${x.act}` : `${D.base}category/${x.cat}/#${x.id}`;
     function card(x: any, F: string[], C: string[]) {
@@ -105,7 +101,7 @@ const catName = Object.fromEntries([...cats.map((c) => [c.id, c.name]), ['activa
       $('finbanner').hidden = !fin;
       $('numnote').hidden = !['cap', 'hours', 'risk', 'liq', 'rci', 'passive'].some((k) => f[k]);
       let L = D.items.filter((x: any) => {
-        if (T.size) { const hay = norm(x.name + x.en + D.catName[x.cat] + x.sum + D.nature[x.nature]); if (![...T].some((t) => hay.includes(t))) return false; }
+        if (!matches(x, T, D.catName, D.nature)) return false;
         if (f.dom && x.dom !== f.dom) return false; if (f.cat && x.cat !== f.cat) return false; if (f.nature && x.nature !== f.nature) return false;
         if (f.tw && x.tw !== f.tw) return false; if (f.lic && x.lic !== f.lic) return false; if (f.status && x.status !== f.status) return false; if (f.level && x.level !== f.level) return false;
         if (f.cred && !(f.cred === '高' ? x.cred === '高' : ['高', '中'].includes(x.cred))) return false;

@@ -10,7 +10,7 @@ from sources import SOURCES
 from entries_a import FIN
 from entries_b import RE
 from entries_c import BIZ, DIG
-import updates_20261208, updates_20261209, updates_20261209_v6
+import updates_20261208, updates_20261209, updates_20261209_v6, updates_20261213
 from sources_v4 import SOURCES_V4
 from taxonomy import GROUPS, NATURES, RANKED_NATURES, STATUSES, TW, LIC, CATS20, SEEDS, SYNONYMS
 from activation import ACTIVATION
@@ -22,6 +22,7 @@ from cases_db import CASES, FIELDS as CASE_FIELDS, TYPES as CASE_TYPES
 from cases_v61 import SOURCES_V61
 import global_cases as GC
 from sources_v9 import SOURCES_V9
+from sources_v10 import SOURCES_V10
 from entries_d import NEW as V9_NEW
 from bond_rates import SOURCES_BOND, COUPON, EXTRA_SRC, apply as bond_apply
 SOURCES.update(SOURCES_V4)
@@ -30,6 +31,7 @@ SOURCES.update(SOURCES_V61)
 SOURCES.update(SOURCES_BOND)
 SOURCES.update(GC.SOURCES_GLOBAL)
 SOURCES.update(SOURCES_V9)
+SOURCES.update(SOURCES_V10)
 
 OUT = os.path.join(HERE, '..', '..', 'src', 'data', 'passive_income')
 VERIFIED = '2026-12-07'  # 初次查證日；更新者另有 updated 欄位
@@ -43,7 +45,7 @@ PENDING = {
 }
 
 def main():
-    entries = bond_apply(updates_20261209_v6.apply(updates_20261209.apply(updates_20261208.apply(FIN + RE + BIZ + DIG)))) + V9_NEW
+    entries = updates_20261213.apply(bond_apply(updates_20261209_v6.apply(updates_20261209.apply(updates_20261208.apply(FIN + RE + BIZ + DIG)))) + V9_NEW)
     seedmap = {e['seed']: e['id'] for e in V9_NEW}
     for c_ in SEEDS:
         SEEDS[c_] = [(r[0], r[1], r[2], r[3], r[4], seedmap.get(r[0], r[5])) for r in SEEDS[c_]]
@@ -80,7 +82,7 @@ def main():
     if errs:
         print('\n'.join(errs)); sys.exit(1)
     os.makedirs(OUT, exist_ok=True)
-    srcs = [dict(id=k, title=v['t'], url=v['u'], grade=v['g'], note=v['note'], accessed='2026-12-11' if k in SOURCES_V9 else '2026-12-09' if (k in SOURCES_V4 or k in updates_20261209_v6.SOURCES_V6 or k in SOURCES_V61 or k in SOURCES_BOND or k in GC.SOURCES_GLOBAL or k in SOURCES_V9) else VERIFIED) for k, v in SOURCES.items()]
+    srcs = [dict(id=k, title=v['t'], url=v['u'], grade=v['g'], note=v['note'], accessed='2026-12-13' if (k in SOURCES_V10 or k in GC.SOURCES_GLOBAL and k[:1]=='a' and k[3:4]=='-') else '2026-12-11' if k in SOURCES_V9 else '2026-12-09' if (k in SOURCES_V4 or k in updates_20261209_v6.SOURCES_V6 or k in SOURCES_V61 or k in SOURCES_BOND or k in GC.SOURCES_GLOBAL or k in SOURCES_V9) else VERIFIED) for k, v in SOURCES.items()]
     used = {s for e in entries for s in e['sources']} | {f['src'] for e in entries for f in e['facts']} | {r[2] for a in ACTIVATION for r in a['rules']} | {x for f in FACTCHECK for x in f['src']} | {c['src'] for c in CASES} | {x for v in COUPON.values() for x in [v[1]]} | set(EXTRA_SRC.values()) | {c['source'] for c in GC.GLOBAL_CASES} | {c['src2'] for c in GC.GLOBAL_CASES if c['src2']} | {c['src2'] for c in CASES if c.get('src2')}
     unused = [s['id'] for s in srcs if s['id'] not in used]
     research = [dict(name=e['name'], cat=e['cat'], status='draft', id=e['id']) for e in entries]
@@ -169,8 +171,14 @@ def main():
                          metrics=[dict(m, label=GC.METRIC_TYPES[m['metric_type']]) for m in g['metrics']],
                          fx=dict(fx, currency=g['original_currency'], inflation_adjusted=False) if fx else None, twd=twd or None))
     search_log = {k: dict(markets=v[0], queries=v[1], date='2026-12-11') for k, v in GC.SEARCH_LOG.items()}
+    for k, logs in GC.SEARCH_LOG_V10.items():
+        prev = search_log.get(k)
+        rounds = ([dict(markets=prev['markets'], queries=prev['queries'], date=prev['date'], found=True, note=None)] if prev else []) + logs
+        mk = sorted({m for r in rounds for m in r['markets']})
+        search_log[k] = dict(markets=mk, queries=[q for r in rounds for q in r['queries']], date=max(r['date'] for r in rounds), rounds=rounds,
+                             pending=any(not r['markets'] and not r['found'] for r in logs) and not prev and len(mk) == 0)
     open(os.path.join(OUT, 'global_cases.json'), 'w').write(json.dumps(dict(items=gout, evidence=GC.EVIDENCE, metric_types=GC.METRIC_TYPES, applicability=GC.APPLICABILITY,
-        countries={k: dict(name=v[0], flag=v[1]) for k, v in GC.COUNTRIES.items()}, search_log=search_log, fx=GC.FX, updated='2026-12-11'), ensure_ascii=False, indent=1))
+        countries={k: dict(name=v[0], flag=v[1]) for k, v in GC.COUNTRIES.items()}, search_log=search_log, fx=GC.FX, updated='2026-12-13'), ensure_ascii=False, indent=1))
     for name, obj in [('candidates', cands), ('taxonomy', tax), ('activation', ACTIVATION),
                       ('factcheck', dict(items=FACTCHECK, searches=SEARCH_LOG, notCovered=NOT_COVERED, date='2026-12-09')),
                       ('asset_map', dict(kinds=AM_KINDS, assets=amap)),
