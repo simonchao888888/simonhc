@@ -32,6 +32,8 @@ def to_events(items, towns, default_city='新竹市', collected='2026-12-04'):
         else:
             prec = 'landmark' if e.get('lvl') == '地標' else 'road'
             lab = e['addr']; rd = re.sub(r'^' + city + r'(東區|北區|香山區|[^區鄉鎮市]{1,3}[區鄉鎮市])?', '', lab)
+            # 行政區名稱本身含「鎮、鄉、市、區」（例如前鎮區、平鎮區、新市區）時，上面的通用規則會切錯，已知行政區就直接去掉「縣市＋行政區」
+            if rec and lab.startswith(city + rec['name']): rd = lab[len(city + rec['name']):]
             rd = re.sub(r'^(西區或東區|信義區或大安區)', '', rd)
             lab = city + (rec['name'] if rec else '') + rd
         cav = []
