@@ -9,4 +9,4 @@
 - 搜尋改用共用模組 pi-search.mjs，27 個中英文、縮寫、別名測試案例。
 - 未知不得填 0：28 篇最低資金修正。
 - 持久化：CLAUDE.md、MASTER_SPEC／TASKS／PROGRESS／RESEARCH_STANDARD／QUALITY_GATES／BLOCKERS／RELEASE_CHECKLIST／COST_LOG、執行器腳本、內部進度頁 /passive-income/admin/progress/、30 則內容草稿（未發布）。
-- 回滾點：main 1c2c81d1（V9）。
+- 回滾點：main c5cb6a18（V10 上線前最後一版，含 V9 1c2c81d1）。上線 commit 3690ac37，部署工作流程 49058464487 成功；上線後已抽查 FCN 研究中心、首頁統計、設備融資租賃研究頁。
