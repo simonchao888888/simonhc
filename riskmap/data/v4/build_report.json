@@ -1,0 +1,143 @@
+{
+ "generated_at": "2026-12-15T00:46:47+08:00",
+ "version": "affd9c3be6f9",
+ "published": 1890,
+ "incidents": 1580,
+ "disclosures": 310,
+ "transactions": 317,
+ "judicial": 6,
+ "merged_pairs": 6,
+ "merge_pending": 0,
+ "registry_groups": [
+  {
+   "key": "台南市｜台南市中西區神農街123號四樓之1｜四層，走廊",
+   "serials": [
+    "RPOOMLNKJIIFFAD96DA",
+    "RPQNMLLLKHJFFAD07DA"
+   ],
+   "trade_dates": [
+    "2013-10-31",
+    "2014-02-07"
+   ],
+   "rule": "同縣市、同門牌、同移轉層次",
+   "status": "pending_review",
+   "note": "同一戶別有多筆交易備註；是否為同一事故未經確認。"
+  },
+  {
+   "key": "台北市｜台北市中正區羅斯福路三段210巷8弄15號四樓｜四層，五層",
+   "serials": [
+    "RPPOMLPLRHOFFAA28CA",
+    "RPPNMLMKKHJGFAA76DA"
+   ],
+   "trade_dates": [
+    "2019-08-06",
+    "2024-02-01"
+   ],
+   "rule": "同縣市、同門牌、同移轉層次",
+   "status": "pending_review",
+   "note": "同一戶別有多筆交易備註；是否為同一事故未經確認。"
+  },
+  {
+   "key": "屏東縣｜屏東縣內埔鄉必勝路176號｜全",
+   "serials": [
+    "RPRNMLOJKHPFFCT96CA",
+    "RPXOMLRKOHPFFCT48CA"
+   ],
+   "trade_dates": [
+    "2019-12-13",
+    "2020-05-04"
+   ],
+   "rule": "同縣市、同門牌、同移轉層次",
+   "status": "pending_review",
+   "note": "同一戶別有多筆交易備註；是否為同一事故未經確認。"
+  },
+  {
+   "key": "台北市｜南京東路五段389巷5弄9號四樓｜四層",
+   "serials": [
+    "RPSPMLNLMHGGFDA77EA",
+    "RPXOMLNLMHGGFDA18EA"
+   ],
+   "trade_dates": [
+    "2021-05-02",
+    "2021-05-02"
+   ],
+   "rule": "同縣市、同門牌、同移轉層次",
+   "status": "pending_review",
+   "note": "同一戶別有多筆交易備註；是否為同一事故未經確認。"
+  },
+  {
+   "key": "高雄市｜高雄市路竹區中正路87巷32號｜全",
+   "serials": [
+    "RPTNMLOJNHHGFJE68DA",
+    "RPXNMLTJJHIGFJE66DA"
+   ],
+   "trade_dates": [
+    "2021-04-27",
+    "2023-01-03"
+   ],
+   "rule": "同縣市、同門牌、同移轉層次",
+   "status": "pending_review",
+   "note": "同一戶別有多筆交易備註；是否為同一事故未經確認。"
+  },
+  {
+   "key": "苗栗縣｜苗栗縣苗栗市文山里7鄰正展路112號｜全",
+   "serials": [
+    "RPSNMLOJJHIGFBK18EA",
+    "RPUNMLMLNHIGFBK68DA"
+   ],
+   "trade_dates": [
+    "2022-12-06",
+    "2023-05-13"
+   ],
+   "rule": "同縣市、同門牌、同移轉層次",
+   "status": "pending_review",
+   "note": "同一戶別有多筆交易備註；是否為同一事故未經確認。"
+  },
+  {
+   "key": "基隆市｜基隆市中正區觀海街121號6樓｜六層",
+   "serials": [
+    "RPSOMLTLMHLGFDC88DA",
+    "RPVNMLRKLHLGFDC68DA"
+   ],
+   "trade_dates": [
+    "2026-04-17",
+    "2024-07-10"
+   ],
+   "rule": "同縣市、同門牌、同移轉層次",
+   "status": "pending_review",
+   "note": "同一戶別有多筆交易備註；是否為同一事故未經確認。"
+  },
+  {
+   "key": "新北市｜新北市林口區中正路307號",
+   "serials": [
+    "RPVOMLPLQHMFFBF56CA",
+    "RPWOMLPLQHMFFBF66CA",
+    "SPVOMLPLQHMFFBF66CA",
+    "SPWOMLPLQHMFFBF76CA"
+   ],
+   "trade_dates": [
+    "2017-05-20",
+    "2017-05-20",
+    "2017-05-20",
+    "2017-05-20"
+   ],
+   "rule": "V3 舊規則只比對門牌字串",
+   "status": "split_v4",
+   "note": "移轉層次不同（一層，平台，騎樓、三層，陽台、二層，陽台、四層，陽台），V4 改為各自成一筆，並互相標示為同門牌的相關紀錄。"
+  },
+  {
+   "key": "桃園市｜義民路二段31號",
+   "serials": [
+    "RPOQMLRJKIPFFBH88EA",
+    "RPRQMLRJKIPFFBH09DA"
+   ],
+   "trade_dates": [
+    "2020-10-26",
+    "2020-10-29"
+   ],
+   "rule": "V3 舊規則只比對門牌字串",
+   "status": "split_v4",
+   "note": "移轉層次不同（一層，二層，騎樓、全），V4 改為各自成一筆，並互相標示為同門牌的相關紀錄。"
+  }
+ ]
+}

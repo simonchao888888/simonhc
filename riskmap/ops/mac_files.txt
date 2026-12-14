@@ -19,4 +19,5 @@ riskmap/pipeline/source_connector.py
 riskmap/pipeline/source_registry.py
 riskmap/pipeline/source_verifier.py
 riskmap/pipeline/statistics_builder.py
+riskmap/pipeline/v4_build.py
 riskmap/data/raw/nfa_official_rows.json

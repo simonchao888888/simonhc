@@ -9,7 +9,9 @@ CHECKS = [('id', '唯一識別碼'), ('source_exists', '原始來源存在'), ('
           ('road', '路段資訊一致性'), ('type', '事件類型一致性'), ('residential', '住宅關聯性'), ('space', '事故發生空間'), ('death', '死亡結果確認'),
           ('cause', '原因是否仍屬初步調查'), ('duplicate', '重複事件'), ('privacy', '授權及隱私'), ('legal', '法律認定狀態'), ('precision', '公開資料精度')]
 MONTH = {c: i + 1 for i, c in enumerate('ABCDEFGHIJKL')}
-def run():
+def run(pub=None, outdir=None):
+    """pub：公開資料夾（預設正式站）；outdir：稽核輸出資料夾（預設 audit/）。V4 預覽版用 audit/v4/audit/。"""
+    PUB = pub or globals()['PUB']; outdir = outdir or (ROOT / 'audit')
     areas = load(PUB / 'areas.json'); towns = {t['code']: t for t in areas['towns']}; counties = {c['code']: c for c in areas['counties']}
     events = [e for c in areas['counties'] for e in (load(PUB / f"events/{c['slug']}.json") if (PUB / f"events/{c['slug']}.json").exists() else [])]
     live = load(ROOT / 'audit/nfa_notice_live.json'); titles = live['titles']
@@ -132,9 +134,9 @@ def run():
         worst = 'fail' if any(v['status'] == 'fail' for v in r.values()) else 'warn' if any(v['status'] == 'warn' for v in r.values()) else 'ok'
         out.append(dict(event_id=eid, city=e['city_name'], date=e['event_date'], type=e['event_type'], view=e.get('view'), source_type=e['source_type'],
                         sources=[s['url'] for s in e['sources']], overall=worst, checks=r))
-    (ROOT / 'audit').mkdir(exist_ok=True)
-    (ROOT / 'audit/DATA_AUDIT.json').write_text(json.dumps(dict(generated=datetime.date.today().isoformat(), events=len(out), checks=[dict(key=k, name=n) for k, n in CHECKS], rows=out), ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
-    with open(ROOT / 'audit/DATA_AUDIT.csv', 'w', newline='', encoding='utf-8-sig') as f:
+    outdir.mkdir(parents=True, exist_ok=True)
+    (outdir / 'DATA_AUDIT.json').write_text(json.dumps(dict(generated=datetime.date.today().isoformat(), events=len(out), checks=[dict(key=k, name=n) for k, n in CHECKS], rows=out), ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    with open(outdir / 'DATA_AUDIT.csv', 'w', newline='', encoding='utf-8-sig') as f:
         w = csv.writer(f); w.writerow(['event_id', 'city', 'date', 'type', 'view', 'source_type', 'overall'] + [n for _, n in CHECKS] + ['notes(warn/fail)', 'first_source'])
         for o in out:
             w.writerow([o['event_id'], o['city'], o['date'], o['type'], o['view'], o['source_type'], o['overall']] + [o['checks'][k]['status'] for k, _ in CHECKS] +

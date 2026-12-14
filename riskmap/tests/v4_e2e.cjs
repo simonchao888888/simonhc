@@ -1,0 +1,71 @@
+// V4 預覽版瀏覽器測試（Chromium）。用法：node tests/v4_e2e.cjs [base]（預設 http://127.0.0.1:8765/risk-map-preview/）
+// 先在 simonhc/public 啟動靜態伺服器：python3 -m http.server 8765 --bind 127.0.0.1
+// 外部資源（Google Fonts、OpenFreeMap 圖磚）在測試環境連不到，屬預期；只記錄、不算失敗。
+const { chromium } = require('playwright');
+const fs = require('fs'), path = require('path');
+const BASE = process.argv[2] || 'http://127.0.0.1:8765/risk-map-preview/';
+const ROOT = path.resolve(__dirname, '../../public/risk-map-preview');
+const V4 = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/v4.json'), 'utf8'));
+const WIDTHS = [[1920, 1080], [1440, 900], [768, 1024], [390, 844], [360, 740]];
+const PAGES = ['', 'map/', 'statistics/', 'city/taipei/', 'events/', 'event/tw-2024-10-zhonghe-zhongshan2-landlord/', 'legal/', 'legal/jud-tpsv-115-taishang-65/', 'disclosures/', 'checklist/', 'guide/stigma-vs-defect/', 'about/', 'updates/', 'methodology/'];
+const external = t => /fonts\.g|openfreemap|ERR_TUNNEL|ERR_NAME|net::ERR|visits\.js|favicon|status of 404/.test(t);
+let pass = 0, fail = 0; const out = [];
+const ok = (c, name, info = '') => { c ? pass++ : fail++; out.push(`${c ? 'PASS' : 'FAIL'}  ${name}${info ? '  ' + info : ''}`); };
+(async () => {
+  const b = await chromium.launch();
+  for (const [w, h] of WIDTHS) {
+    const ctx = await b.newContext({ viewport: { width: w, height: h } });
+    for (const p of PAGES) {
+      const pg = await ctx.newPage(); const errs = [];
+      pg.on('pageerror', e => errs.push(String(e))); pg.on('console', m => { if (m.type() === 'error' && !external(m.text())) errs.push(m.text()); });
+      const r = await pg.goto(BASE + p, { waitUntil: 'load' }); await pg.waitForTimeout(p === 'map/' ? 2500 : 600);
+      const ox = await pg.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+      const brand = await pg.evaluate(() => !!document.querySelector('.hcbar .hc-logo') && /by SimonHC Asset/.test(document.querySelector('.hdr').textContent));
+      ok(r.status() === 200 && ox <= 0 && !errs.length && brand, `${w}px ${p || '首頁'}`, ox > 0 ? `橫向溢出 ${ox}px` : errs.slice(0, 2).join(' | '));
+      await pg.close();
+    }
+    await ctx.close();
+  }
+  const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } }); const pg = await ctx.newPage();
+  // 首頁：KPI 數字與資料一致、搜尋建議、母品牌選單
+  await pg.goto(BASE, { waitUntil: 'load' });
+  const k = await pg.$$eval('.kpiband .k b', els => els.map(e => e.textContent.trim()));
+  ok(k.length === 6 && k[0] === V4.kpi.records.toLocaleString('en-US') && k[2] === String(V4.kpi.registry_units) && k[4] === String(V4.kpi.judicial_cases), '首頁 KPI 與 v4.json 一致', k.join(','));
+  await pg.fill('#hq', '中和'); await pg.waitForTimeout(800);
+  ok(await pg.$$eval('#hsugg a', a => a.length) > 1, '首頁搜尋建議');
+  await pg.click('.hc-mega summary'); await pg.waitForTimeout(200);
+  const brands = await pg.$$eval('.hc-panel a', a => a.map(x => x.getAttribute('href')));
+  ok(brands.includes('/risk-map/') && brands.includes('/passive-income/') && brands.includes('/'), '母品牌選單列出 live 品牌', brands.join(' '));
+  ok(await pg.$$eval('#homeMap path[data-href]', a => a.length) >= 19, '首頁地圖可點選縣市');
+  // 地圖
+  await pg.goto(BASE + 'map/', { waitUntil: 'load' }); await pg.waitForTimeout(3000);
+  ok(await pg.$('#map canvas') !== null, '地圖畫布載入');
+  ok(await pg.$$eval('#mlist .mitem', a => a.length) > 10, '地圖列表同步');
+  ok(await pg.$('#m-street') !== null && /OpenFreeMap|街道底圖/.test(await pg.textContent('#m-attr')), '街道底圖開關與出處（測試環境連不到圖磚時顯示退回訊息）', await pg.textContent('#m-attr'));
+  await pg.check('#m-timeline'); await pg.waitForTimeout(400); ok(await pg.isVisible('#mtime'), '年度時間軸');
+  // 統計中心：圖表實際繪製
+  await pg.goto(BASE + 'statistics/', { waitUntil: 'load' });
+  for (let y = 0; y < 14000; y += 900) { await pg.mouse.wheel(0, 900); await pg.waitForTimeout(120); }
+  await pg.waitForTimeout(800);
+  const charts = await pg.$$eval('.chart canvas, .chart svg', a => a.length), pending = await pg.$$eval('.chart .sk', a => a.length), cards = await pg.$$eval('.chart', a => a.length);
+  ok(charts >= 13 && pending === 0, '統計圖表全部繪製（圖表＋表格）', `${cards} 個區塊、${charts} 張圖、未完成 ${pending}`);
+  ok(/年份未知/.test(await pg.textContent('#g-v4')), '統計中心：事故年份未知');
+  // 司法、交易揭露、清單、證據卡
+  await pg.goto(BASE + 'legal/', { waitUntil: 'load' });
+  ok(await pg.$$eval('.jcase', a => a.length) === JSON.parse(fs.readFileSync(path.join(ROOT, 'data/judicial.json'), 'utf8')).cases.length, '司法研究列表件數');
+  await pg.goto(BASE + 'legal/jud-tpsv-115-taishang-65/', { waitUntil: 'load' });
+  ok(await pg.$$eval('.jfields dt', a => a.length) === 15 && /研究初稿/.test(await pg.textContent('main')), '裁判研究欄位完整並標示研究初稿');
+  await pg.goto(BASE + 'disclosures/', { waitUntil: 'load' });
+  ok(await pg.$$eval('table:last-of-type tbody tr', a => a.length) >= V4.kpi.registry_units, '交易揭露全部紀錄');
+  await pg.goto(BASE + 'checklist/', { waitUntil: 'load' });
+  ok(await pg.$$eval('.cl-sec', a => a.length) === 8, '查證清單 8 節');
+  const pdf = await pg.request.get(BASE + 'assets/simonhc-house-history-checklist.pdf'); ok(pdf.status() === 200 && (await pdf.body()).length > 10000, '清單 PDF 可下載');
+  await pg.goto(BASE + 'event/lvr-RPVOMLPLQHMFFBF56CA/', { waitUntil: 'load' });
+  ok(await pg.$('.factcls') !== null && /相關紀錄/.test(await pg.textContent('main')) && /資料版本/.test(await pg.textContent('main')), '證據卡：事實分類、相關紀錄、資料版本');
+  // 深色模式
+  await pg.goto(BASE, { waitUntil: 'load' }); await pg.click('#themeBtn'); ok(await pg.evaluate(() => document.documentElement.dataset.theme) === 'dark', '深色模式切換');
+  await b.close();
+  console.log(out.join('\n')); console.log(`\n${pass} passed, ${fail} failed`);
+  fs.writeFileSync(path.join(__dirname, '..', 'docs', 'V4_E2E_RESULT.txt'), out.join('\n') + `\n\n${pass} passed, ${fail} failed（${new Date().toISOString()}，Chromium；WebKit 無法在此環境安裝，見 BLOCKERS）\n`);
+  process.exit(fail ? 1 : 0);
+})();

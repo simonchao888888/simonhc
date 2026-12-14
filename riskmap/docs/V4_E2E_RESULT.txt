@@ -1,0 +1,89 @@
+PASS  1920px 首頁
+PASS  1920px map/
+PASS  1920px statistics/
+PASS  1920px city/taipei/
+PASS  1920px events/
+PASS  1920px event/tw-2024-10-zhonghe-zhongshan2-landlord/
+PASS  1920px legal/
+PASS  1920px legal/jud-tpsv-115-taishang-65/
+PASS  1920px disclosures/
+PASS  1920px checklist/
+PASS  1920px guide/stigma-vs-defect/
+PASS  1920px about/
+PASS  1920px updates/
+PASS  1920px methodology/
+PASS  1440px 首頁
+PASS  1440px map/
+PASS  1440px statistics/
+PASS  1440px city/taipei/
+PASS  1440px events/
+PASS  1440px event/tw-2024-10-zhonghe-zhongshan2-landlord/
+PASS  1440px legal/
+PASS  1440px legal/jud-tpsv-115-taishang-65/
+PASS  1440px disclosures/
+PASS  1440px checklist/
+PASS  1440px guide/stigma-vs-defect/
+PASS  1440px about/
+PASS  1440px updates/
+PASS  1440px methodology/
+PASS  768px 首頁
+PASS  768px map/
+PASS  768px statistics/
+PASS  768px city/taipei/
+PASS  768px events/
+PASS  768px event/tw-2024-10-zhonghe-zhongshan2-landlord/
+PASS  768px legal/
+PASS  768px legal/jud-tpsv-115-taishang-65/
+PASS  768px disclosures/
+PASS  768px checklist/
+PASS  768px guide/stigma-vs-defect/
+PASS  768px about/
+PASS  768px updates/
+PASS  768px methodology/
+PASS  390px 首頁
+PASS  390px map/
+PASS  390px statistics/
+PASS  390px city/taipei/
+PASS  390px events/
+PASS  390px event/tw-2024-10-zhonghe-zhongshan2-landlord/
+PASS  390px legal/
+PASS  390px legal/jud-tpsv-115-taishang-65/
+PASS  390px disclosures/
+PASS  390px checklist/
+PASS  390px guide/stigma-vs-defect/
+PASS  390px about/
+PASS  390px updates/
+PASS  390px methodology/
+PASS  360px 首頁
+PASS  360px map/
+PASS  360px statistics/
+PASS  360px city/taipei/
+PASS  360px events/
+PASS  360px event/tw-2024-10-zhonghe-zhongshan2-landlord/
+PASS  360px legal/
+PASS  360px legal/jud-tpsv-115-taishang-65/
+PASS  360px disclosures/
+PASS  360px checklist/
+PASS  360px guide/stigma-vs-defect/
+PASS  360px about/
+PASS  360px updates/
+PASS  360px methodology/
+PASS  首頁 KPI 與 v4.json 一致  1,890,136,310,1,385,6,2026-12-14
+PASS  首頁搜尋建議
+PASS  母品牌選單列出 live 品牌  / /passive-income/ /risk-map/ https://finance.simonhc.com/ /odds/ /brands/
+PASS  首頁地圖可點選縣市
+PASS  地圖畫布載入
+PASS  地圖列表同步
+PASS  街道底圖開關與出處（測試環境連不到圖磚時顯示退回訊息）  街道底圖暫時無法載入，已改用行政區底圖（不影響事件查詢）
+PASS  年度時間軸
+PASS  統計圖表全部繪製（圖表＋表格）  20 個區塊、14 張圖、未完成 0
+PASS  統計中心：事故年份未知
+PASS  司法研究列表件數
+PASS  裁判研究欄位完整並標示研究初稿
+PASS  交易揭露全部紀錄
+PASS  查證清單 8 節
+PASS  清單 PDF 可下載
+PASS  證據卡：事實分類、相關紀錄、資料版本
+PASS  深色模式切換
+
+87 passed, 0 failed（2026-12-14T16:48:19.928Z，Chromium；WebKit 無法在此環境安裝，見 BLOCKERS）
