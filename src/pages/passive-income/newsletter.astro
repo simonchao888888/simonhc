@@ -1,24 +1,55 @@
 ---
 import PiShell from '../../components/PiShell.astro';
-import PiNewsletter from '../../components/PiNewsletter.astro';
+import PiLead from '../../components/PiLead.astro';
 import { BASE, entries } from '../../lib/pi';
 const latest = [...entries].sort((a, b) => (b.verified || '').localeCompare(a.verified || '')).slice(0, 5);
 ---
-<PiShell title="Simon 現金流研究週報" description="每週一封：被動收入研究、資產活化、利率與租賃市場、稅務法規更新與風險提醒。免費、雙重確認、一鍵退訂。可直接在網頁閱讀。" active="newsletter" crumbs={[['研究週報']]}>
-  <header class="pagehead"><span class="eyebrow">Weekly</span><h1>Simon 現金流研究週報</h1><p class="lead">每週整理最新研究、資產活化、利率與租賃市場、稅務法規更新與風險提醒。不需訂閱也能在這裡閱讀網頁版。</p></header>
+<PiShell title="Simon 全球現金流研究週報" description="每週一封：被動收入研究、全球資產經營案例、資產活化、成本與本金風險提醒。免費、雙重確認、一鍵退訂、可修改興趣。可直接在網頁閱讀。" active="newsletter" crumbs={[['研究週報']]}>
+  <header class="pagehead"><span class="eyebrow">Weekly</span><h1>Simon 全球現金流研究週報</h1><p class="lead">每週整理最新研究、資產活化、利率與租賃市場、稅務法規更新與風險提醒。不需訂閱也能在這裡閱讀網頁版。</p></header>
   <p id="nl-state" class="callout" hidden></p>
+  <section id="nl-act" class="panel" hidden style="padding:18px;margin-bottom:20px">
+    <div data-v="unsub" hidden><h2>確認取消訂閱</h2><p>按下按鈕後，就不會再收到研究週報與歡迎信。</p><button type="button" class="btn" data-do="unsub">確認取消訂閱</button></div>
+    <div data-v="prefs" hidden><h2>修改訂閱偏好</h2><p class="caption" data-o="who"></p>
+      <form id="pf"><fieldset style="border:0;padding:0;display:flex;flex-wrap:wrap;gap:8px" data-o="tags"></fieldset>
+        <label style="display:block;margin:12px 0">寄送頻率 <select name="frequency"><option value="weekly">每週</option><option value="monthly">每月精選</option></select></label>
+        <button class="btn gold" type="submit">儲存偏好</button> <button class="btn ghost" type="button" data-do="unsub-prefs">取消訂閱</button></form></div>
+    <p class="msg" role="status" aria-live="polite" style="font-weight:600"></p>
+  </section>
   <article class="panel weekly">
     <span class="caption">網頁版・{new Date().toISOString().slice(0, 10)} 建置</span>
     <h2>本週研究更新</h2>
     <ul class="dots">{latest.map((e) => <li><a href={`${BASE}${e.id}/`}>{e.name}</a>：{e.summary}<small class="caption">（查證 {e.verified}）</small></li>)}</ul>
     <h2>這週的提醒</h2>
     <ul class="dots"><li>股票質押與增貸拿到的錢是負債，請先算擔保維持率與利率上升後的利差：<a href={BASE + 'activation/'}>資產活化專區</a>。</li><li>設備型生意（自助洗衣、挖土機出租等）請一定扣掉本金回收，否則會把拿回自己的錢誤當獲利：<a href={BASE + 'tools/'}>試算工具</a>。</li></ul>
-    <p class="caption">過往週報將在寄信服務啟用後於此存檔。</p>
+    <p class="caption">寄信服務通過寄送、確認、退訂實測後，過往週報會在這裡存檔；在那之前，本頁就是網頁版週報。</p>
   </article>
-  <div style="margin-top:var(--s5)"><PiNewsletter /></div>
+  <div style="margin-top:var(--s5)"><PiLead form="newsletter" /></div>
   <script>
-    const s = new URLSearchParams(location.search).get('s');
-    const M: Record<string, string> = { confirmed: '訂閱完成！下一期週報會寄到你的信箱。', unsubscribed: '已退訂，之後不會再寄送週報。', invalid: '連結已失效或已使用過；如需協助請來信。' };
-    const el = document.getElementById('nl-state')!; if (s && M[s]) { el.textContent = M[s]; el.hidden = false; }
+    const q = new URLSearchParams(location.search), s = q.get('s'), tok = q.get('t') || '';
+    const M: Record<string, string> = { confirmed: '訂閱完成！歡迎信與下一期研究週報會寄到你的信箱。', already: '這個確認連結已經使用過，訂閱仍然有效。', expired: '確認連結已過期（48 小時），請重新送出訂閱。', invalid: '連結無效或已使用過；如需協助請來信 simon.chao888@gmail.com。', unsubscribed: '已取消訂閱。' };
+    const el = document.getElementById('nl-state')!; if (s && M[s]) { el.textContent = M[s]; el.hidden = false; if (s === 'confirmed') (window as any).piTrack?.('newsletter_confirmed'); }
+    const act = document.getElementById('nl-act')!, msg = act.querySelector('.msg') as HTMLElement;
+    const LABEL: Record<string, string> = { 'real-estate': '房地產投資', activation: '老屋及閒置資產活化', 'stocks-etf': '股票及 ETF', bonds: '債券及金融知識', fcn: 'FCN 及結構型商品教育', retirement: '退休及財務自由', equipment: '設備出租及自動化事業', digital: '數位產品及知識變現', 'business-ai': '企業經營及 AI 應用' };
+    const api = () => (window as any).piCrm?.api || (/^(localhost|127\.)/.test(location.hostname) ? 'http://localhost:8787' : 'https://finance.simonhc.com');
+    const unsub = async (t: string) => {
+      msg.textContent = '處理中…';
+      try { const r = await fetch(`${api()}/api/crm/unsubscribe?m=page&t=${encodeURIComponent(t)}`, { method: 'POST', mode: 'cors' }); const j = await r.json(); msg.textContent = j.message || j.error; if (j.ok) (window as any).piTrack?.('unsubscribe'); }
+      catch { msg.textContent = '目前無法連線，請稍後再試，或來信 simon.chao888@gmail.com 申請退訂。'; }
+    };
+    if (s === 'unsub' && tok) { act.hidden = false; (act.querySelector('[data-v=unsub]') as HTMLElement).hidden = false; act.querySelector('[data-do=unsub]')!.addEventListener('click', () => unsub(tok)); }
+    if (s === 'prefs' && tok) {
+      act.hidden = false; const box = act.querySelector('[data-v=prefs]') as HTMLElement; box.hidden = false;
+      const pf = document.getElementById('pf') as HTMLFormElement;
+      fetch(`${api()}/api/crm/preferences?t=${encodeURIComponent(tok)}`, { mode: 'cors' }).then((r) => r.json()).then((j) => {
+        if (!j.ok) { msg.textContent = j.error || '連結無效'; return; }
+        (act.querySelector('[data-o=who]') as HTMLElement).textContent = `訂閱信箱：${j.email}・狀態：${({ active: '訂閱中', pending: '待確認', unsubscribed: '已退訂' } as any)[j.status] || j.status}`;
+        (act.querySelector('[data-o=tags]') as HTMLElement).innerHTML = j.all.map((k: string) => `<label class="chip" style="display:flex;gap:6px;align-items:center;border:1px solid #e2dccb;border-radius:999px;padding:6px 11px"><input type="checkbox" name="interests" value="${k}" ${j.interests.includes(k) ? 'checked' : ''}/>${LABEL[k] || k}</label>`).join('');
+        (pf.elements.namedItem('frequency') as HTMLSelectElement).value = j.frequency;
+      }).catch(() => { msg.textContent = '目前無法連線，請稍後再試。'; });
+      pf.addEventListener('submit', async (ev) => { ev.preventDefault(); const fd = new FormData(pf);
+        try { const r = await fetch(`${api()}/api/crm/preferences?t=${encodeURIComponent(tok)}`, { method: 'POST', mode: 'cors', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ interests: fd.getAll('interests'), frequency: fd.get('frequency') }) }); const j = await r.json(); msg.textContent = j.message || j.error; } catch { msg.textContent = '目前無法連線，請稍後再試。'; } });
+      act.querySelector('[data-do=unsub-prefs]')!.addEventListener('click', async () => {
+        try { const r = await fetch(`${api()}/api/crm/preferences?t=${encodeURIComponent(tok)}`, { method: 'POST', mode: 'cors', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ unsubscribe: true, interests: [] }) }); const j = await r.json(); msg.textContent = j.message || j.error; if (j.ok) (window as any).piTrack?.('unsubscribe'); } catch { msg.textContent = '目前無法連線，請稍後再試。'; } });
+    }
   </script>
 </PiShell>

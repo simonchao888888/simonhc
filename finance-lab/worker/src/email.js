@@ -24,7 +24,7 @@ export function listHeaders(unsubUrl, mailto) {
 async function resendBatch(env, msgs) {
   const r = await fetch('https://api.resend.com/emails/batch', {
     method: 'POST', headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, 'content-type': 'application/json' },
-    body: JSON.stringify(msgs.map((m) => ({ from: fromAddr(env), to: [m.to], subject: m.subject, html: m.html, text: m.text, headers: m.headers, reply_to: env.EMAIL_REPLY_TO || undefined }))),
+    body: JSON.stringify(msgs.map((m) => ({ from: m.from || fromAddr(env), to: [m.to], subject: m.subject, html: m.html, text: m.text, headers: m.headers, reply_to: env.EMAIL_REPLY_TO || undefined }))),
   });
   const j = await r.json().catch(() => ({}));
   if (!r.ok) return msgs.map(() => ({ ok: false, error: `resend ${r.status}: ${JSON.stringify(j).slice(0, 200)}` }));
@@ -34,7 +34,7 @@ async function resendBatch(env, msgs) {
 async function brevoOne(env, m) {
   const r = await fetch('https://api.brevo.com/v3/smtp/email', {
     method: 'POST', headers: { 'api-key': env.BREVO_API_KEY, 'content-type': 'application/json', accept: 'application/json' },
-    body: JSON.stringify({ sender: { email: (fromAddr(env).match(/<(.+)>/) || [, fromAddr(env)])[1], name: 'Simon 金融早報' }, to: [{ email: m.to }], subject: m.subject, htmlContent: m.html, textContent: m.text, headers: m.headers }),
+    body: JSON.stringify({ sender: { email: ((m.from || fromAddr(env)).match(/<(.+)>/) || [, m.from || fromAddr(env)])[1], name: ((m.from || '').match(/^(.+?)\s*</) || [, 'Simon 金融早報'])[1] }, to: [{ email: m.to }], subject: m.subject, htmlContent: m.html, textContent: m.text, headers: m.headers }),
   });
   const j = await r.json().catch(() => ({}));
   return r.ok ? { ok: true, id: j.messageId } : { ok: false, error: `brevo ${r.status}: ${JSON.stringify(j).slice(0, 200)}` };

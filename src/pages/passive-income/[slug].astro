@@ -1,5 +1,8 @@
 ---
 import { modelOf } from '../../lib/pi-models.mjs';
+import { routesFor } from '../../lib/pi-brand-routes';
+import PiLead from '../../components/PiLead.astro';
+import tasksRaw from '../../../docs/passive-income/MASTER_TASKS.json';
 import PiGlobalCase from '../../components/PiGlobalCase.astro';
 import gData from '../../data/passive_income/global_cases.json';
 import { social, parent, brandById, fbShare, href as bhref } from '../../lib/brands';
@@ -49,6 +52,9 @@ const calcFor = (): { id: string; preset: Record<string, number>; note: string }
 };
 const MODEL_OVERRIDE = new Set(['equipment-finance-lease', 'private-credit', 'receivables-financing', 'mortgage-note', 'private-lending', 'p2p-lending', 'sublease-master', 'suite-subletting', 'parking-space', 'rooftop-solar', 'ev-charging', 'energy-storage', 'self-service-car-wash', 'vending-machine', 'gpu-compute-rental', 'car-rental', 'saas', 'online-course', 'patent-licensing', 'music-royalties', 'franchise-royalties', 'covered-call', 'cash-secured-put', 'fixed-coupon-note', 'equity-linked-note', 'autocallable-note', 'mini-storage']);
 const model = modelOf(e);
+// V12：未通過硬門檻（QA_FAILED）的研究頁暫不索引，避免低品質頁面進入搜尋結果
+const lowQuality = (tasksRaw as any).tasks.some((t: any) => t.entry === e.id && t.status === 'QA_FAILED');
+const routes = routesFor(e);
 const calc0 = MODEL_OVERRIDE.has(e.id) ? null : calcFor();
 const calc = calc0 ?? (model.id ? { id: model.id, preset: {}, note: model.note } : null);
 const calcNA = calc ? null : model.reason;
@@ -81,7 +87,7 @@ const ld = [{ '@context': 'https://schema.org', '@type': 'Article', headline: `$
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: e.faq.map(([q, a]: string[]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }];
 const chartMeta = (unit: string) => `單位：${unit} ／ 資料期間：${period} ／ 全額自有資金、不含貸款`;
 ---
-<PiLayout title={`${e.name}：真實淨現金流、稅費與風險`} description={e.summary.slice(0, 150)} active="library" crumbs={[['收入大全', BASE + 'library/'], [dom.name, `${BASE}domain/${dom.id}/`], [cat.name, `${BASE}category/${cat.id}/`], [e.name]]} jsonld={ld} ogImage={`/passive-income/og/${e.id}.jpg`} ogType="article" ogType="article" noindex={['資料不足', '待法規確認'].includes(e.status)} preload={{ href: cover.src, srcset: cover.srcset, sizes: '100vw' }}>
+<PiLayout title={`${e.name}：真實淨現金流、稅費與風險`} description={e.summary.slice(0, 150)} active="library" crumbs={[['收入大全', BASE + 'library/'], [dom.name, `${BASE}domain/${dom.id}/`], [cat.name, `${BASE}category/${cat.id}/`], [e.name]]} jsonld={ld} ogImage={`/passive-income/og/${e.id}.jpg`} ogType="article" noindex={['資料不足', '待法規確認'].includes(e.status) || lowQuality} preload={{ href: cover.src, srcset: cover.srcset, sizes: '100vw' }}>
   <section class="cover"><PiImg im={cover} eager sizes="100vw" credit /></section>
   <div class="wrap" data-pi-view={e.id}>
     <header class="pagehead">
@@ -218,8 +224,16 @@ const chartMeta = (unit: string) => `單位：${unit} ／ 資料期間：${perio
         <h2 id="steps">實際執行步驟</h2>
         <ol class="steps">{e.steps.map((s: string) => <li>{s}</li>)}</ol>
 
+        <aside class="panel pi-next" aria-label="下一步">
+          <b>下一步</b>
+          <div class="pi-next-row"><a class="btn gold" href={BASE + 'checkup/'} data-ev="cta_click">免費資產現金流健檢</a>{calc && <a class="btn ghost" href="#calc">試算這個模式</a>}<a class="btn ghost" href={BASE + 'guide/'}>研究手冊</a></div>
+        </aside>
+        {routes.length > 0 && <aside class="brand-route pi-routes" aria-label="相關品牌">{routes.map((r) => <div><span>延伸閱讀・{r.why}</span><a href={r.href} data-ev="brand_switch">{r.label} →</a></div>)}<small>A Simon HC Brand</small></aside>}
+
         <h2 id="faq">常見問題</h2>
         {e.faq.map(([q, a]: string[]) => <details class="card" style="margin:8px 0"><summary><b>{q}</b></summary><p style="margin-top:8px">{a}</p></details>)}
+
+        <div style="margin:var(--s5) 0"><PiLead form="newsletter" compact title="每週一封，收到這類研究的更新" lead="新研究、成本與本金風險、全球案例。免費、雙重確認、可隨時退訂。" id="lead-entry" /></div>
 
         <h2 id="sources">資料來源及研究限制</h2>
         <div class="limits"><b>研究限制</b><ul class="dots">{limits.map((l) => <li>{l}</li>)}</ul></div>

@@ -1,0 +1,139 @@
+---
+// 免費資產現金流健檢：所有計算在瀏覽器本機完成，輸入值不上傳、不存檔。
+// 輸出是「假設收益率下的教育性試算」與研究方向，不是預期報酬，也不是個別金融商品建議。
+import PiShell from '../../components/PiShell.astro';
+import PiLead from '../../components/PiLead.astro';
+import { BASE, entries, cats } from '../../lib/pi';
+import { STATS } from '../../lib/pi-stats';
+const slim = entries.filter((e) => e.cat20).map((e) => ({ id: e.id, n: e.name, c: e.cat20, r: e.principalRisk, l: e.liquidity, p: e.passivity, h: e.monthlyHours ?? null, m: e.minCapital?.v ?? null, t: e.typicalCapital?.v ?? null, cr: e.credibility }));
+const catName = Object.fromEntries(cats.map((c) => [c.id, c.name]));
+const ASSETS: [string, string, string[]][] = [
+  ['home', '自住房屋', ['residential', 'lending']], ['rental', '出租中的房屋', ['residential', 'space-ops']], ['idle', '閒置房屋或店面', ['residential', 'commercial', 'space-ops']],
+  ['parking', '車位', ['land-space']], ['land', '土地或屋頂', ['land-space', 'energy', 'agri']], ['stocks', '股票或 ETF', ['equities', 'lending']], ['bonds', '債券', ['fixed-income']],
+  ['cash', '存款', ['deposits', 'fixed-income']], ['equipment', '設備或車輛', ['vehicles', 'industrial', 'pro-gear', 'consumer-rental']], ['skill', '專業技能或知識', ['knowledge', 'software', 'ip', 'traffic']],
+];
+const INTEREST_CATS: Record<string, string[]> = { 'real-estate': ['residential', 'commercial', 'space-ops'], activation: ['residential', 'commercial', 'land-space'], 'stocks-etf': ['equities', 'lending'], bonds: ['fixed-income', 'deposits'], fcn: ['special'], retirement: ['deposits', 'equities', 'fixed-income', 'special'], equipment: ['self-service', 'vehicles', 'industrial', 'pro-gear', 'consumer-rental'], digital: ['knowledge', 'ip', 'traffic'], 'business-ai': ['software', 'self-service'] };
+const ld = { '@context': 'https://schema.org', '@type': 'WebApplication', name: '免費資產現金流健檢', applicationCategory: 'FinanceApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'TWD' }, inLanguage: 'zh-Hant-TW', url: 'https://simonhc.com/passive-income/checkup/' };
+---
+<PiShell title="免費資產現金流健檢：60 秒算出你的現金流目標需要多少收益率" description="輸入可運用資金、現有資產、每月現金流目標與管理時間，60 秒算出所需的假設淨收益率、不同收益率下的現金流，以及適合研究的資產活化方向。全部在你的瀏覽器計算，不上傳任何金額。" active="tools" crumbs={[['試算工具', BASE + 'tools/'], ['免費資產現金流健檢']]} jsonld={ld}>
+  <header class="pagehead"><span class="eyebrow">Free checkup・60–90 秒</span><h1>免費資產現金流健檢</h1>
+    <p class="lead">先算清楚：你想要的每月現金流，需要多高的淨收益率？這個收益率要承擔多少本金風險？再從 {STATS.researchedModes} 種收入模式的研究中，找出值得先研究的方向。</p>
+    <p class="callout" role="note"><b>隱私</b>：你輸入的金額只在這個瀏覽器裡計算，不會上傳、不會存檔，也不會傳給分析工具。結果是教育性試算，不是投資建議，也不推薦任何金融商品。</p>
+  </header>
+
+  <form class="panel ck" id="ck" novalidate aria-label="資產現金流健檢">
+    <fieldset><legend><span class="n">1</span>可運用資金</legend>
+      <div class="opts">{[['30', '50 萬以下'], ['75', '50–100 萬'], ['200', '100–300 萬'], ['600', '300–1,000 萬'], ['1500', '1,000 萬以上']].map(([v, t], i) => <label class="opt"><input type="radio" name="cap" value={v} checked={i === 2} /><span>{t}</span></label>)}</div>
+      <label class="inline">或直接輸入（萬元，選填）<input type="number" name="capx" min="1" max="100000" step="1" inputmode="numeric" placeholder="例如 120" /></label>
+    </fieldset>
+    <fieldset><legend><span class="n">2</span>每月想多出的現金流</legend>
+      <label class="inline">每月<input type="number" name="goal" value="10000" min="1000" max="2000000" step="1000" inputmode="numeric" />元</label>
+    </fieldset>
+    <fieldset><legend><span class="n">3</span>現有資產（可複選）</legend>
+      <div class="opts">{ASSETS.map(([k, t]) => <label class="opt"><input type="checkbox" name="assets" value={k} /><span>{t}</span></label>)}</div>
+    </fieldset>
+    <fieldset><legend><span class="n">4</span>每月願意投入的管理時間</legend>
+      <div class="opts">{[['1', '2 小時以內'], ['6', '2–10 小時'], ['25', '10–40 小時'], ['60', '40 小時以上']].map(([v, t], i) => <label class="opt"><input type="radio" name="hours" value={v} checked={i === 1} /><span>{t}</span></label>)}</div>
+    </fieldset>
+    <fieldset><legend><span class="n">5</span>風險承受偏好</legend>
+      <div class="opts">{[['2', '保守：本金不能有明顯虧損'], ['3', '穩健：可承受短期波動'], ['5', '積極：可承受本金大幅波動']].map(([v, t], i) => <label class="opt"><input type="radio" name="risk" value={v} checked={i === 1} /><span>{t}</span></label>)}</div>
+    </fieldset>
+    <fieldset><legend><span class="n">6</span>研究興趣（選填，可複選）</legend>
+      <div class="opts">{[['real-estate', '房地產投資'], ['activation', '老屋及閒置資產活化'], ['stocks-etf', '股票及 ETF'], ['bonds', '債券及金融知識'], ['fcn', 'FCN 及結構型商品'], ['retirement', '退休及財務自由'], ['equipment', '設備出租及自動化事業'], ['digital', '數位產品及知識變現'], ['business-ai', '企業經營及 AI']].map(([k, t]) => <label class="opt"><input type="checkbox" name="int" value={k} /><span>{t}</span></label>)}</div>
+    </fieldset>
+    <button type="submit" class="btn gold lg">看我的健檢結果</button>
+  </form>
+
+  <section id="ck-out" class="ck-out" hidden aria-live="polite">
+    <h2>你的健檢結果</h2>
+    <div class="kpis">
+      <div class="kpi"><span class="k">年度現金流目標</span><span class="v" data-o="annual"></span></div>
+      <div class="kpi"><span class="k">所需假設淨收益率</span><span class="v" data-o="need"></span><span class="s" data-o="needNote"></span></div>
+      <div class="kpi"><span class="k">試算用資金</span><span class="v" data-o="cap"></span></div>
+    </div>
+    <div class="callout warn" data-o="warn" hidden></div>
+    <h3>同樣的資金，在不同假設淨收益率下的每月現金流</h3>
+    <div class="pi-tw"><table class="t"><thead><tr><th>假設淨收益率</th><th>每月現金流</th><th>達成目標</th><th>這種收益率通常代表</th></tr></thead><tbody data-o="table"></tbody></table></div>
+    <p class="caption">表中收益率是假設值，用來看「要多少收益率才夠」，不是預期報酬，也不是任何商品的報價。淨收益率指扣掉成本、稅與本金回收後的比率。</p>
+    <h3>管理時間與收入模式</h3>
+    <p data-o="time"></p>
+    <h3>可以先研究的方向</h3>
+    <p class="caption">依你的資金、時間、風險偏好與現有資產，從研究資料庫篩選出符合條件的模式（教育性研究方向，不是推薦）。最低資金「待查證」表示公開資料不足。</p>
+    <ol class="ck-list" data-o="ideas"></ol>
+    <h3>本金、流動性與風險提醒</h3>
+    <ul class="dots" data-o="notes"></ul>
+    <p class="ck-next"><a class="btn" href={BASE + 'million/'}>每百萬元現金流比較</a> <a class="btn ghost" href={BASE + 'tools/'}>全部試算工具</a> <a class="btn ghost" href={BASE + 'fire/'}>財務自由倒數計算機</a></p>
+    <PiLead form="checkup" title="想收到符合你興趣的研究？" lead="訂閱研究週報，依你自己勾選的興趣寄送相關研究。不會收到你的資產金額，健檢結果也不會被保存。" />
+  </section>
+  <script type="application/json" id="ck-data" set:html={JSON.stringify({ e: slim, cat: catName, assets: Object.fromEntries(ASSETS.map(([k, , c]) => [k, c])), ints: INTEREST_CATS, base: BASE })} />
+</PiShell>
+<style>
+  .ck{display:grid;gap:18px;padding:20px}
+  .ck fieldset{border:0;padding:0;margin:0}
+  .ck legend{font-weight:700;color:#14233c;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+  .ck .n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#0f2340;color:#fff;font-size:13px}
+  .ck .opts{display:flex;flex-wrap:wrap;gap:8px}
+  .ck .opt{display:flex;align-items:center;gap:6px;border:1px solid #e2dccb;border-radius:10px;padding:9px 12px;background:#fff;cursor:pointer;font-size:14.5px;min-height:44px}
+  .ck .opt:has(input:checked){border-color:#b8955a;background:#fbf6ea}
+  .ck .inline{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:14.5px;flex-wrap:wrap}
+  .ck input[type=number]{padding:9px 10px;border:1px solid #d8d1bf;border-radius:8px;font-size:16px;width:150px}
+  .ck .lg{padding:14px 22px;font-size:17px;justify-self:start}
+  .ck-out{margin-top:28px}
+  .ck-out .kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin:12px 0}
+  .ck-out .kpi{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border:1px solid #e3dccb;border-radius:12px;background:#fff}
+  .ck-out .kpi .k{font-size:13px;color:#5b6573}.ck-out .kpi .v{font-size:26px;font-weight:700;color:#14233c}.ck-out .kpi .s{font-size:12.5px;color:#6b7785}
+  .ck-list{display:grid;gap:8px;padding-left:20px}
+  .ck-list li{padding:4px 0}
+  .ck-list small{display:block;color:#6b7785}
+  .ck-next{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+  .callout.warn{border-left-color:#c0392b;background:#fdf3f1}
+</style>
+<script>
+  const D = JSON.parse(document.getElementById('ck-data')!.textContent!);
+  const f = document.getElementById('ck') as HTMLFormElement, out = document.getElementById('ck-out')!;
+  const o = (k: string) => out.querySelector(`[data-o="${k}"]`) as HTMLElement;
+  const money = (v: number) => (Math.abs(v) >= 1e4 ? `${(v / 1e4).toLocaleString('zh-TW', { maximumFractionDigits: 1 })} 萬` : Math.round(v).toLocaleString('zh-TW')) + ' 元';
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
+  let started = false;
+  f.addEventListener('input', () => { if (!started) { started = true; (window as any).piTrack?.('asset_checkup_start'); } });
+  const BANDS: [number, string][] = [[0.015, '定存、貨幣市場等低風險現金工具'], [0.03, '公債、投資等級債、部分高股息資產；本金仍會波動'], [0.05, '住宅出租淨收益、部分債券與股息組合；需承擔空租或價格波動'], [0.07, '設備出租、自助事業、高收益債等；本金回收與營運風險明顯'], [0.1, '多需經營投入或承擔高本金風險；單一案例常有失敗']];
+  f.addEventListener('submit', (ev) => {
+    ev.preventDefault();
+    const fd = new FormData(f);
+    const capW = Number(fd.get('capx')) > 0 ? Number(fd.get('capx')) : Number(fd.get('cap'));
+    const cap = capW * 1e4, goal = Math.max(0, Number(fd.get('goal')) || 0), annual = goal * 12;
+    const hours = Number(fd.get('hours')), risk = Number(fd.get('risk'));
+    const need = cap > 0 ? annual / cap : Infinity;
+    o('annual').textContent = money(annual);
+    o('need').textContent = Number.isFinite(need) ? `${(need * 100).toFixed(1)}%` : '—';
+    o('needNote').textContent = '年度目標 ÷ 試算用資金';
+    o('cap').textContent = money(cap) + (Number(fd.get('capx')) > 0 ? '' : '（區間代表值）');
+    const w = o('warn');
+    if (need > 0.1) { w.hidden = false; w.innerHTML = '<b>所需收益率超過 10%。</b>多數低風險資產做不到這個水準；要達成通常得承擔高本金風險或投入大量經營時間。比較務實的做法是拉長時間、增加本金，或先降低每月目標。'; }
+    else if (need > 0.06) { w.hidden = false; w.innerHTML = '<b>所需收益率超過 6%。</b>這已高於定存與多數債券的水準，需要接受本金波動、空租或營運風險，請先看清楚成本與最壞情況。'; }
+    else w.hidden = true;
+    o('table').innerHTML = BANDS.map(([r, t]) => { const m = cap * r / 12; return `<tr><td>${(r * 100).toFixed(1)}%</td><td>${money(m)}</td><td>${m >= goal ? '可達成' : `差 ${money(goal - m)}`}</td><td>${t}</td></tr>`; }).join('');
+    o('time').textContent = hours <= 1 ? '每月 2 小時以內：只適合幾乎不需管理的金融資產或委外管理的模式；實體出租與自助事業都需要定期處理客訴、清潔、維修與帳務。'
+      : hours <= 6 ? '每月 2–10 小時：可以管理少量出租物件或已建立流程的數位產品；開店型、設備型生意在初期通常會超過這個時間。'
+      : hours <= 25 ? '每月 10–40 小時：已接近兼職經營，可以考慮自助事業、多間出租或設備出租，但要把時間成本算進報酬。'
+      : '每月 40 小時以上：已經是一份工作，收入其實包含你的勞務報酬，不能全部算成被動收入。';
+    // 篩選研究方向
+    const cats = new Set<string>([...fd.getAll('assets').flatMap((a) => D.assets[String(a)] || []), ...fd.getAll('int').flatMap((i) => D.ints[String(i)] || [])]);
+    const scored = D.e.filter((e: any) => (e.r ?? 5) <= risk && (e.h == null || e.h <= hours * 1.5) && (e.m == null || e.m <= cap))
+      .map((e: any) => ({ ...e, s: (cats.has(e.c) ? 3 : 0) + (e.p || 0) * 0.5 + (e.cr === 'A' ? 1 : e.cr === 'B' ? 0.5 : 0) + (e.l || 0) * 0.2 }))
+      .sort((a: any, b: any) => b.s - a.s).slice(0, 8);
+    o('ideas').innerHTML = scored.length ? scored.map((e: any) => `<li><a href="${D.base}${e.id}/">${esc(e.n)}</a><small>${esc(D.cat[e.c] || '')}・本金風險 ${e.r}/5・被動程度 ${e.p}/5・最低資金 ${e.m == null ? '待查證' : money(e.m)}${cats.has(e.c) ? '・符合你的資產或興趣' : ''}</small></li>`).join('')
+      : '<li>沒有同時符合條件的模式：可以放寬風險偏好或管理時間，或先從<a href="' + D.base + 'library/">收入大全</a>瀏覽。</li>';
+    const notes = [
+      '借款、增貸、股票質押拿到的錢是負債，不是收入；本站的收益率都不含槓桿。',
+      '設備、車輛、裝修會折舊，要先扣掉本金回收，剩下的才是真正的淨收益。',
+      '流動性低的資產（不動產、設備、結構型商品）急需用錢時可能要折價賣出。',
+      risk >= 5 ? '你選了積極：高收益常伴隨本金大幅虧損的可能，單一資產不宜占太高比例。' : '你選了保守或穩健：年化票息很高的結構型商品（例如 FCN）並不保本，與你的偏好不符。',
+    ];
+    o('notes').innerHTML = notes.map((n) => `<li>${n}</li>`).join('');
+    out.hidden = false; out.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    (window as any).piTrack?.('asset_checkup_complete');
+    // 勾選的興趣帶到訂閱表單（使用者仍可修改）；不帶任何金額
+    for (const i of fd.getAll('int')) { const c = out.querySelector<HTMLInputElement>(`.pi-lead input[name=interests][value="${i}"]`); if (c) c.checked = true; }
+  });
+</script>

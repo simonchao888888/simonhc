@@ -1,15 +1,65 @@
 ---
+// 依台灣《個人資料保護法》第 8 條告知事項撰寫；營運主體資訊待 Simon 提供（BLOCKERS）。
 import PiShell from '../../components/PiShell.astro';
+import { BASE } from '../../lib/pi';
+const VERSION = '2026-12-14';
 ---
-<PiShell title="隱私權政策（Simon 現金流研究週報）" description="Simon 被動收入研究所與 Simon 現金流研究週報如何蒐集、使用與刪除你的 Email。" active="" crumbs={[['隱私權政策']]}>
+<PiShell title="隱私權政策（Simon 被動收入研究所・Simon 全球現金流研究週報）" description="Simon 被動收入研究所如何蒐集、使用、保存與刪除你的個人資料：研究手冊、研究週報、資產健檢、諮詢需求與匿名事件統計。" active="" crumbs={[['隱私權政策']]}>
   <h1>隱私權政策</h1>
-  <p class="muted">適用範圍：simonhc.com/passive-income/ 與「Simon 現金流研究週報」。版本 2026-12-09（草案，待 Simon 審核）。</p>
-  <h2>我們蒐集什麼</h2>
-  <ul class="dots"><li>訂閱電子報時：Email、同意時間、訂閱來源頁面、確認與退訂狀態、寄送紀錄。</li><li>瀏覽網站時：匿名的頁面與按鈕點擊計數（不含個人識別資料），用於了解哪些研究與工具被使用。</li><li>我們不蒐集姓名、電話、身分證字號、金融帳號或投資部位。</li></ul>
-  <h2>怎麼使用</h2>
-  <ul class="dots"><li>只用於寄送 Simon 現金流研究週報與訂閱相關通知（確認信、退訂確認）。</li><li>不出售、不出租、不提供給第三方行銷。寄信服務商僅在寄送必要範圍內處理 Email。</li></ul>
-  <h2>雙重確認與退訂</h2>
-  <ul class="dots"><li>送出 Email 後會寄確認信，點擊確認連結才會開始寄送（雙重確認）。</li><li>每封週報都有一鍵退訂連結；退訂後停止寄送，並保留退訂紀錄以免再次誤寄。</li><li>你可以來信要求刪除全部資料：simon.chao888@gmail.com。</li></ul>
-  <h2>保存期間</h2>
-  <p>未完成確認的申請 30 天後刪除；退訂者僅保留 Email 雜湊與退訂時間，用於避免重複寄送。</p>
+  <p class="muted">適用範圍：simonhc.com/passive-income/、研究手冊、「Simon 全球現金流研究週報」與 SIMON HC 中央名單服務。版本 {VERSION}（草案，待 Simon 審核）。</p>
+  <p id="pv-state" class="callout" hidden></p>
+
+  <h2>一、蒐集者與聯絡方式</h2>
+  <p>蒐集者：Simon Chao（個人經營，品牌 SIMON HC／Simon 被動收入研究所）。個資相關聯絡：simon.chao888@gmail.com。</p>
+
+  <h2>二、蒐集目的與資料類別</h2>
+  <div class="pi-tw"><table class="t"><thead><tr><th>情境</th><th>蒐集的資料</th><th>目的</th></tr></thead><tbody>
+    <tr><td>下載完整版研究手冊</td><td>Email、選填稱呼、你自選的研究興趣、來源頁面與活動代碼（UTM）、同意時間與版本</td><td>提供手冊與手冊更新通知（交易性，不含行銷）</td></tr>
+    <tr><td>訂閱研究週報（另外勾選）</td><td>同上，加上雙重確認時間、訂閱偏好、寄送與退訂紀錄</td><td>寄送研究週報與 7 封歡迎信、依你自選的興趣提供相關研究、介紹 SIMON HC 相關品牌</td></tr>
+    <tr><td>提出研究需求或諮詢</td><td>Email、選填稱呼、主題、你填寫的說明（加密保存）</td><td>回覆你的需求；不會因此訂閱電子報</td></tr>
+    <tr><td>使用試算工具與資產健檢</td><td><b>不蒐集</b>：金額、資產、負債、持股、收入只在你的瀏覽器計算，不上傳、不存檔</td><td>—</td></tr>
+    <tr><td>瀏覽網站</td><td>匿名事件計數（事件名稱、日期、品牌、來源類別如 Google／Facebook），不含 Email、姓名、金額或可識別個人的資料；不使用第三方廣告追蹤</td><td>了解哪些研究與工具有幫助</td></tr>
+  </tbody></table></div>
+  <p>我們不蒐集身分證字號、銀行帳號、信用卡號，也請你不要在任何表單填寫這些資料。行銷同意一律不預先勾選，且與手冊下載、諮詢需求分開記錄。</p>
+
+  <h2>三、利用期間、地區、對象與方式</h2>
+  <ul class="dots">
+    <li>期間：自你提供時起，至你退訂、申請刪除或本服務終止為止。寄出確認信後 30 天內未確認的訂閱申請會被刪除；寄信服務開通前送出的申請，會保留到開通後寄出確認信為止。</li>
+    <li>地區與對象：資料存放於 Cloudflare D1 資料庫；寄信時由寄信服務商（預計 Resend）在寄送必要範圍內處理你的 Email。不出售、不出租、不提供給第三方行銷。</li>
+    <li>方式：Email 以 AES-GCM 加密保存，查詢與去重使用不可回推的雜湊；後台只顯示遮罩後的 Email，匯出名單需最高權限並留下稽核紀錄。</li>
+  </ul>
+
+  <h2>四、雙重確認、退訂與偏好</h2>
+  <ul class="dots"><li>訂閱後會寄確認信，點擊確認連結才會開始寄送。</li><li>每封行銷信都有一鍵退訂與「修改偏好」連結；退訂後立即停止寄送。</li><li>寄信服務尚未通過實測前，本站不會寄出任何電子報；屆時你的訂閱申請會收到確認信，未確認者不會收到任何電子報。</li></ul>
+
+  <h2>五、你的權利（個資法第 3 條）</h2>
+  <p>你可以請求查詢、閱覽、製給複本、補充或更正、停止蒐集處理利用，或刪除你的個人資料。</p>
+  <form class="panel pv" id="pv" novalidate style="padding:16px;display:grid;gap:10px;max-width:560px">
+    <label>Email<input type="email" name="email" required autocomplete="email" style="padding:10px;border:1px solid #d8d1bf;border-radius:8px;font-size:16px" /></label>
+    <label><input type="radio" name="type" value="access" checked /> 查詢我的資料</label>
+    <label><input type="radio" name="type" value="delete" /> 刪除我的資料</label>
+    <button class="btn" type="submit">寄出確認信</button>
+    <p class="msg" role="status" aria-live="polite" style="font-weight:600"></p>
+  </form>
+  <p class="caption">為了確認是本人，我們會寄確認連結到該信箱。寄信服務尚未開通時，請直接來信 simon.chao888@gmail.com，我們會在核對後處理。</p>
+
+  <h2>六、不提供資料的影響</h2>
+  <p>不提供 Email 仍可免費閱讀全部研究、手冊摘要與使用所有試算工具，只是無法收到研究週報或下載完整版 PDF。</p>
+
+  <h2>七、安全措施</h2>
+  <p>傳輸全程加密（HTTPS）；表單有速率限制與防機器人機制；金鑰與寄信憑證只存在伺服器端，不出現在網頁或公開程式碼；後台需要身分驗證並依角色限制權限。</p>
+  <p><a href={BASE}>回到被動收入研究所</a></p>
 </PiShell>
+<script>
+  const st = new URLSearchParams(location.search).get('request');
+  const M: Record<string, string> = { deleted: '已刪除你的個人資料（只保留去識別紀錄避免再次寄信）。', access_sent: '已把你的資料寄到你的信箱。', invalid: '連結無效或已過期，請重新申請。' };
+  const el = document.getElementById('pv-state')!; if (st && M[st]) { el.textContent = M[st]; el.hidden = false; }
+  const f = document.getElementById('pv') as HTMLFormElement, msg = f.querySelector('.msg') as HTMLElement;
+  f.addEventListener('submit', async (ev) => {
+    ev.preventDefault(); const fd = new FormData(f);
+    const api = (window as any).piCrm?.api || (/^(localhost|127\.)/.test(location.hostname) ? 'http://localhost:8787' : 'https://finance.simonhc.com');
+    msg.textContent = '送出中…';
+    try { const r = await fetch(api + '/api/crm/privacy', { method: 'POST', mode: 'cors', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: fd.get('email'), type: fd.get('type') }) }); const j = await r.json(); msg.textContent = j.message || j.error; }
+    catch { msg.textContent = '目前無法連線，請直接來信 simon.chao888@gmail.com。'; }
+  });
+</script>

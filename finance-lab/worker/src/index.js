@@ -3,6 +3,7 @@ import * as L from './lib.js';
 import * as M from './email.js';
 import { STATEMENTS, SCHEMA_VERSION } from './schema.js';
 import { pipelinePlan, dispatchPipeline } from './scheduler.js';
+import { crmApi, crmAdmin, cors, welcomeTick, handleCrmEvent, crmMaintenance } from './crm.js';
 
 const CONSENT_VERSION = '2026-12-08';
 const TOPICS = ['mortgage', 'credit', 'asset', 'business', 'basics', 'tech', 'risk', 'fed', 'cbc', 'fsc', 'data'];
@@ -262,6 +263,7 @@ async function webhook(req, env, provider) {
     const ins = await env.DB.prepare('INSERT OR IGNORE INTO email_webhook_events (id, provider, type, message_id, payload, received_at) VALUES (?,?,?,?,?,?)').bind(id, provider, e.type, e.messageId || null, JSON.stringify(safe).slice(0, 4000), L.nowIso()).run();
     if (!ins.meta.changes) continue; // 重放
     await handleEvent(env, e);
+    await handleCrmEvent(env, e);
   }
   return L.json({ ok: true });
 }
@@ -336,6 +338,7 @@ async function admin(req, env, path) {
   const can = (r) => ({ owner: 3, editor: 2, viewer: 1 })[user.role] >= ({ owner: 3, editor: 2, viewer: 1 })[r];
   const q = (sql, ...a) => env.DB.prepare(sql).bind(...a);
   const day = new Date(Date.now() - 24 * 3600e3).toISOString();
+  if (path.startsWith('crm/')) return crmAdmin(req, env, path.slice(4), user);
   if (path === 'stats') {
     const one = async (sql, ...a) => Object.values((await q(sql, ...a).first()) || { n: 0 })[0] || 0;
     const [active, pending, today, unsub, req30, conf30] = await Promise.all([
@@ -502,6 +505,12 @@ async function scheduled(event, env) {
       const recent = await env.DB.prepare("SELECT 1 FROM system_alerts WHERE kind='pipeline_stale' AND resolved_at IS NULL AND at >= ?").bind(new Date(Date.now() - 12 * 3600e3).toISOString()).first();
       if (!recent) await alert(env, 'error', 'pipeline_stale', `資料管線已 ${Number.isFinite(age) ? age.toFixed(1) : '?'} 小時沒有更新，請檢查 GitHub Actions 或 Mac mini。`);
     }
+    // 中央名單：歡迎信（開關 crm_welcome_enabled 預設關閉）
+    const w = await welcomeTick(env).catch((e) => ({ ok: false, error: e.message }));
+    if (!w.skipped) await env.DB.prepare('INSERT INTO automation_logs (job, status, message, at) VALUES (?,?,?,?)').bind('crm_welcome', w.ok ? 'ok' : 'error', JSON.stringify(w).slice(0, 300), L.nowIso()).run();
+    const mt = await crmMaintenance(env).catch((e) => ({ error: e.message }));
+    if (mt.backfill || mt.expired || mt.error) await env.DB.prepare('INSERT INTO automation_logs (job, status, message, at) VALUES (?,?,?,?)').bind('crm_maintenance', mt.error ? 'error' : 'ok', JSON.stringify(mt), L.nowIso()).run();
+    await env.DB.prepare('DELETE FROM crm_tokens WHERE expires_at < ?').bind(new Date(Date.now() - 7 * 864e5).toISOString()).run();
     // 清理過期 token 與舊寄件匣
     await env.DB.prepare('DELETE FROM confirmation_tokens WHERE expires_at < ?').bind(new Date(Date.now() - 7 * 864e5).toISOString()).run();
   }
@@ -522,7 +531,7 @@ async function ensureSchema(env) {
 
 // 需要內部金鑰的功能：HASH_KEY（雜湊與簽章）、EMAIL_ENC_KEY（Email 加密）。尚未設定時回 503，不讓請求變成 500。
 const hasKeys = (env) => !!(env.HASH_KEY && env.EMAIL_ENC_KEY);
-const features = (env) => ({ subscribe: hasKeys(env) && M.configured(env), report: hasKeys(env), scheduler: !!env.GH_DISPATCH_TOKEN });
+const features = (env) => ({ subscribe: hasKeys(env) && M.configured(env), report: hasKeys(env), scheduler: !!env.GH_DISPATCH_TOKEN, crm: hasKeys(env), crm_email: hasKeys(env) && M.configured(env) });
 function notReady(env, p) {
   const contact = env.CONTACT_EMAIL || '';
   const error = p === '/api/subscribe' ? '電子報服務即將開放，目前尚未開始寄送確認信。'
@@ -533,6 +542,12 @@ function notReady(env, p) {
 }
 
 async function api(req, env, p) {
+  if (p.startsWith('/api/crm/')) return cors(req, env, await crmRoute(req, env, p));
+  if (p.startsWith('/api/admin/crm/')) { // 行銷儀表板在 simonhc.com：只開放 CORS，權限仍由 Bearer token 控制
+    if (req.method === 'OPTIONS') return cors(req, env, new Response(null, { status: 204 }));
+    await ensureSchema(env);
+    return cors(req, env, hasKeys(env) ? await admin(req, env, p.slice('/api/admin/'.length)) : notReady(env, p));
+  }
   if (req.method === 'OPTIONS') return new Response(null, { status: 204 });
   await ensureSchema(env);
   if (p === '/api/health') return L.json({ ok: true, at: L.nowIso(), features: features(env) });
@@ -552,6 +567,14 @@ async function api(req, env, p) {
   return L.json({ ok: false, error: 'not found' }, 404);
 }
 
+// 中央名單服務（跨網域，前端在 simonhc.com）：回應一律加 CORS 標頭
+async function crmRoute(req, env, p) {
+  if (req.method === 'OPTIONS') return new Response(null, { status: 204 });
+  await ensureSchema(env);
+  if (!hasKeys(env)) return L.json({ ok: false, code: 'not_ready', error: '名單服務尚未完成設定，暫時無法送出。' }, 503);
+  return crmApi(req, env, p);
+}
+
 const STATIC_ERROR = '<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>暫時無法載入｜Simon 金融知識研究所</title><body style="font-family:system-ui,sans-serif;max-width:36rem;margin:15vh auto;padding:0 1rem;line-height:1.7"><h1>網頁暫時無法載入</h1><p>請稍後重新整理。若持續發生，歡迎來信告訴我們。</p></body></html>';
 
 export default {
@@ -568,7 +591,8 @@ export default {
       return await api(req, env, p);
     } catch (e) {
       console.error('worker error', e && e.message); // 不記錄請求內容，避免個資進日誌
-      return L.json({ ok: false, error: '系統暫時無法處理，請稍後再試。' }, 500);
+      const r = L.json({ ok: false, error: '系統暫時無法處理，請稍後再試。' }, 500);
+      return p.startsWith('/api/crm/') ? cors(req, env, r) : r;
     }
   },
   scheduled(event, env, ctx) { ctx.waitUntil(ensureSchema(env).then(() => scheduled(event, env))); },

@@ -26,3 +26,33 @@ Lighthouse 未執行（記為未測）。響應式檢查已用 Playwright 在 39
 
 ## B8 非本專案
 `tests/consistency.py`（新竹房產站：首頁／llms.txt 與實價登錄數字一致性）在 2026-12-12 實價登錄自動更新後失敗，與被動收入研究所無關，未修改。
+
+
+# V12（2026-12-14）新增阻礙
+
+## C1 寄信服務（正式發布阻擋條件）
+正式 Worker 尚未設定 `RESEND_API_KEY`，simonhc.com 寄件網域未驗證 SPF／DKIM／DMARC。需要 Simon：建立 Resend 帳號（免費方案即可起步）、在 Cloudflare DNS 加入 Resend 提供的紀錄（不得由 AI 擅自修改 DNS）、把金鑰設為 Worker secret。完成前：前台顯示「寄信服務開通中」，訂閱申請先保存、不寄任何信，開通後排程自動補寄確認信。步驟見 finance-lab/EMAIL_SETUP.md。
+
+## C2 後台密碼
+`ADMIN_TOKEN` 需 Simon 在 Cloudflare → simon-finance → 變數和機密 設定；未設定前行銷儀表板與名單後台無法登入（這是正確的安全行為）。
+
+## C3 正式環境實測
+本工作環境無法連到 finance.simonhc.com；部署後請 Simon 在 /passive-income/guide/ 用自己的信箱送出一次，並登入 /passive-income/admin/marketing/ 確認寫入。Worker 若缺內部金鑰（HASH_KEY／EMAIL_ENC_KEY），表單會顯示「名單服務尚在設定中」。
+
+## C4 LINE 官方帳號
+品牌登錄中 LINE 為 null（未確認）。依規格不建立假連結；Simon 提供正式加入連結後，加到 brand-registry.json 的 social.line 即可顯示。
+
+## C5 營運主體資訊
+營運主體已依 finance V7.0 設定為「Simon Chao（個人經營）」；正式聯絡地址仍待 Simon 決定是否公開。
+
+## C6 每週內容自動排程
+`scripts/passive_income/v12/weekly_content.py` 已可產生每週草稿包；要讓 GitHub Actions 每週自動產生並提交到 repo，需要 Simon 同意新增排程工作流程（本次自動執行時被安全機制擋下，未建立）。
+
+## C7 點擊與開信統計
+需寄信服務 Webhook（Resend → finance.simonhc.com/api/webhooks/email/resend）回傳；未開通前儀表板顯示「尚未取得數據」。
+
+## C8 跨網域分析同意
+目前只送匿名事件計數（無 Cookie、無個人識別），未啟用跨網域個人追蹤；若未來要做跨品牌個人旅程追蹤，需先加上告知與同意機制。
+
+## C9 授權範圍
+涉及個人化金融商品建議、招攬或轉介報酬前，必須先確認法規與資格；本次只做教育內容與名單，不提供諮詢服務定價或轉介。

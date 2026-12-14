@@ -1,6 +1,6 @@
 ---
-import PiShell from '../../components/PiShell.astro';
-import { BASE, entries, candidates, metricsById } from '../../lib/pi';
+import PiShell from '../../../components/PiShell.astro';
+import { BASE, entries, candidates, metricsById } from '../../../lib/pi';
 const ranked = entries.filter((e) => metricsById[e.id]?.ranked).length;
 const ch = [
   ['先分清楚七種現金流本質', '真正收益、租賃收入、營運利潤才是「收入」；融資是負債、提領是拿回本金、出售是一次性、制度給付另計。很多「月領」其實是在領自己的錢。', 'methodology/'],

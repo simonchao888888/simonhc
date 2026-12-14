@@ -1,0 +1,87 @@
+---
+// 名單收集表單（中央名單服務 finance.simonhc.com/api/crm/lead）
+// 規則：行銷同意不預先勾選、與手冊交付分開；只送 Email、選填姓名、自選興趣、來源頁面與 UTM；不送任何試算輸入值。
+import { BASE } from '../lib/pi';
+interface Props { form: 'guide' | 'newsletter' | 'checkup' | 'landlord' | 'fire'; title?: string; lead?: string; compact?: boolean; id?: string }
+const { form, title, lead, compact = false, id = `lead-${form}` } = Astro.props;
+const INTERESTS: [string, string][] = [['real-estate', '房地產投資'], ['activation', '老屋及閒置資產活化'], ['stocks-etf', '股票及 ETF'], ['bonds', '債券及金融知識'], ['fcn', 'FCN 及結構型商品教育'], ['retirement', '退休及財務自由'], ['equipment', '設備出租及自動化事業'], ['digital', '數位產品及知識變現'], ['business-ai', '企業經營及 AI 應用']];
+const isGuide = form === 'guide';
+const T = title ?? (isGuide ? '免費取得完整版研究手冊' : '訂閱 Simon 全球現金流研究週報');
+const D = lead ?? (isGuide ? '留下 Email 即可下載完整版 PDF。要不要另外訂閱研究週報，由你自己決定。' : '每週一封：新研究、成本與本金風險、全球案例。免費，雙重確認，每封都能一鍵退訂。');
+---
+<section class:list={['panel', 'pi-lead', { compact }]} id={id} aria-labelledby={`${id}-h`} data-lead={form} data-full={BASE + 'guide/full/'}>
+  <h2 id={`${id}-h`}>{T}</h2>
+  <p class="muted">{D}</p>
+  <form novalidate>
+    <div class="row">
+      <label>Email<input type="email" name="email" required autocomplete="email" inputmode="email" placeholder="you@example.com" maxlength="254" /></label>
+      {isGuide && <label>稱呼（選填）<input type="text" name="name" autocomplete="nickname" maxlength="40" /></label>}
+    </div>
+    <fieldset class="tags"><legend>你想看哪些研究？（選填，可隨時修改）</legend>
+      {INTERESTS.map(([k, v]) => <label class="chip"><input type="checkbox" name="interests" value={k} /><span>{v}</span></label>)}
+    </fieldset>
+    {isGuide && <label class="c"><input type="checkbox" name="guide_consent" /> <span>同意本站保存我的 Email，用於提供研究手冊及手冊更新通知（不含行銷內容）。</span></label>}
+    <label class="c"><input type="checkbox" name="marketing" /> <span>{isGuide ? '（選填）' : ''}我想訂閱「Simon 全球現金流研究週報」：同意每週收到研究與相關品牌資訊，送出後需到信箱點確認連結才會開始寄送。</span></label>
+    <input type="text" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true" />
+    <button class="btn gold" type="submit">{isGuide ? '取得完整版手冊' : '免費訂閱'}</button>
+    <p class="msg" role="status" aria-live="polite"></p>
+    <p class="caption">只保存 Email、選填稱呼、你勾選的興趣、來源頁面與同意紀錄；不保存任何試算金額，不收身分證或帳號，不出售名單。詳見<a href={BASE + 'privacy/'}>隱私權政策</a>。</p>
+  </form>
+</section>
+<style>
+  .pi-lead form{display:grid;gap:12px;margin-top:10px}
+  .pi-lead .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+  .pi-lead label{display:flex;flex-direction:column;gap:4px;font-size:14px}
+  .pi-lead input[type=email],.pi-lead input[type=text]{padding:11px 12px;border:1px solid #d8d1bf;border-radius:8px;font-size:16px}
+  .pi-lead .tags{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px}
+  .pi-lead .tags legend{font-size:14px;margin-bottom:6px;width:100%}
+  .pi-lead .chip{flex-direction:row;align-items:center;gap:6px;border:1px solid #e2dccb;border-radius:999px;padding:6px 11px;font-size:13.5px;cursor:pointer;background:#fff}
+  .pi-lead .chip:has(input:checked){border-color:#b8955a;background:#fbf6ea}
+  .pi-lead .c{flex-direction:row;align-items:flex-start;gap:8px;font-size:14px;line-height:1.55}
+  .pi-lead .c input{margin-top:4px;min-width:18px;min-height:18px}
+  .pi-lead .hp{position:absolute;left:-9999px;width:1px;height:1px}
+  .pi-lead .msg{min-height:1.4em;font-weight:600;color:#14233c}
+  .pi-lead .msg a{text-decoration:underline}
+  .pi-lead.compact .tags{display:none}
+</style>
+<script>
+  const MSG: Record<string, string> = {
+    confirm_sent: '確認信已寄出，請到信箱點連結完成訂閱（也請檢查垃圾郵件匣）。確認前不會寄任何電子報。',
+    pending_email_service: '已收到你的訂閱申請。寄信服務尚在開通中，開通後才會寄出確認信；你點確認連結前不會收到任何電子報。',
+    already_active: '這個 Email 已經在訂閱中，不會重複寄送。',
+    confirm_failed: '確認信寄送失敗，請稍後再試。',
+    not_requested: '',
+  };
+  for (const box of document.querySelectorAll<HTMLElement>('.pi-lead')) {
+    const f = box.querySelector('form')!, msg = box.querySelector('.msg') as HTMLElement, form = box.dataset.lead!;
+    const t = Date.now();
+    f.addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      const fd = new FormData(f), email = String(fd.get('email') || '').trim();
+      const marketing = fd.get('marketing') === 'on', guide = fd.get('guide_consent') === 'on';
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { msg.textContent = '請輸入正確的 Email。'; return; }
+      if (form === 'guide' && !guide) { msg.textContent = '請勾選同意保存 Email 以提供手冊；如果不想留 Email，可以直接閱讀網頁版摘要。'; return; }
+      if (form !== 'guide' && !marketing) { msg.textContent = '請勾選訂閱同意，才能寄送確認信。'; return; }
+      msg.textContent = '送出中…';
+      const body = { email, name: String(fd.get('name') || ''), form, marketing, guide_consent: guide, interests: fd.getAll('interests').map(String), page: location.pathname, website: String(fd.get('website') || ''), t };
+      const pi = (window as any).piCrm;
+      try {
+        if (!pi) throw new Error('no client');
+        const r = await pi.lead(body); const j = await r.json().catch(() => ({}));
+        if (!r.ok || !j.ok) {
+          msg.textContent = j.code === 'not_ready' ? '名單服務尚在設定中，暫時無法送出。' : (j.error || '送出失敗，請稍後再試。');
+          if (form === 'guide') msg.insertAdjacentHTML('beforeend', ' 你仍可以<a href="' + box.dataset.full + '">直接下載完整版手冊</a>。');
+          return;
+        }
+        const parts: string[] = [];
+        if (j.guide_url) { parts.push('手冊已準備好：<a href="' + j.guide_url + '">開啟完整版研究手冊</a>。'); (window as any).piTrack?.('guide_download'); }
+        if (marketing) { parts.push(MSG[j.marketing] || ''); (window as any).piTrack?.('newsletter_submit'); }
+        msg.innerHTML = parts.filter(Boolean).join(' ');
+        f.reset();
+      } catch {
+        msg.textContent = '目前無法連線到名單服務，請稍後再試。';
+        if (form === 'guide') msg.insertAdjacentHTML('beforeend', ' 你仍可以<a href="' + box.dataset.full + '">直接下載完整版手冊</a>。');
+      }
+    });
+  }
+</script>

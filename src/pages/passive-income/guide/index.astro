@@ -1,0 +1,17 @@
+---
+import PiShell from '../../../components/PiShell.astro';
+import PiLead from '../../../components/PiLead.astro';
+import PiGuideBody from '../../../components/PiGuideBody.astro';
+import { BASE } from '../../../lib/pi';
+import { STATS, VERSION } from '../../../lib/pi-guide';
+const ld = { '@context': 'https://schema.org', '@type': 'Book', name: 'Simon 被動收入資產研究手冊', inLanguage: 'zh-Hant-TW', author: { '@type': 'Organization', name: 'Simon 被動收入研究所' }, datePublished: VERSION, isAccessibleForFree: true, url: 'https://simonhc.com/passive-income/guide/' };
+---
+<PiShell title="免費《Simon 被動收入資產研究手冊》：八大資產領域、資金門檻、成本與風險" description={`由研究資料庫自動產生：八大資產領域、${STATS.researchedModes} 種收入模式比較、資金門檻、收益原理、營運成本、管理時間、本金風險、全球案例與財務自由試算。摘要免費閱讀，完整版 PDF 可自願留 Email 下載。`} active="tools" crumbs={[['研究手冊']]} jsonld={ld}>
+  <header class="pagehead"><span class="eyebrow">Free research guide・版本 {VERSION}</span><h1>Simon 被動收入資產研究手冊</h1>
+    <p class="lead">把 {STATS.researchedModes} 種收入模式的研究整理成一本手冊：哪些資產能產生現金流、要多少錢、要花多少時間、本金風險在哪裡。以下摘要免費閱讀，不需留 Email。</p>
+    <p><a class="btn gold" href="#lead-guide" data-ev="cta_click">取得完整版 PDF</a> <a class="btn ghost" href={BASE + 'checkup/'}>先做免費資產健檢</a></p>
+  </header>
+  <PiGuideBody />
+  <PiLead form="guide" />
+  <p class="caption" style="margin-top:16px">另有精簡版：<a href={BASE + 'guide/7-steps/'}>被動收入真實淨現金流 7 步驟</a>。</p>
+</PiShell>

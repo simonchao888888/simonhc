@@ -148,7 +148,7 @@ if (fs.existsSync(dist)) {
   }));
   ok('首頁 15 區塊與統計來自資料庫', () => {
     const h = fs.readFileSync(new URL('index.html', dist), 'utf8');
-    const order = ['研究完成度與可信度', '八大資產領域', '每 100 萬元本金', '依本金、時間及風險探索', '我的資產活化地圖', '最新市場行情', '熱門收入研究', '真實經營案例', '財務自由規劃器', '收入模式比較', '個人現金流儀表板', 'Simon 現金流研究週報', 'Simon 與研究方法']; let pos = -1; for (const k of order) { const i = h.indexOf(k, pos + 1); assert.ok(i > pos, '首頁順序：' + k); pos = i; }
+    const order = ['免費資產現金流健檢（60 秒）', '開始免費健檢', '研究完成度與可信度', '你現在想解決什麼問題', '八大資產領域', '每 100 萬元本金', '資產研究手冊', '全球被動收入實證研究', '熱門試算工具', 'Simon 全球現金流研究週報', '創辦人 Simon 與研究方法', '相關品牌與社群', '研究免責聲明']; // V12 首頁結構 let pos = -1; for (const k of order) { const i = h.indexOf(k, pos + 1); assert.ok(i > pos, '首頁順序：' + k); pos = i; }
     assert.ok(!/最佳投資/.test(h.replace(/不標示「最佳投資」|不會標示「最佳投資」|不是最佳投資/g, '')), '不得標示最佳投資');
     assert.ok(h.includes(`<b>${C.length}</b>`) && h.includes(`<b>${E.length}</b>`), '統計數字');
   });
@@ -159,7 +159,7 @@ if (fs.existsSync(dist)) {
     CS.items.forEach((c) => { const h = fs.readFileSync(new URL(c.entry + '/index.html', dist), 'utf8'); assert.ok(h.includes('真實案例與實測分析') && h.includes(c.title.replace(/&/g, '&amp;')), c.entry + ' 研究頁缺案例 ' + c.id); });
     { const h = fs.readFileSync(new URL('rooftop-solar/index.html', dist), 'utf8'); assert.ok(h.includes('本站分析') && h.includes('12.3%'), '研究頁案例分析'); }
     const cs = fs.readFileSync(new URL('cases/index.html', dist), 'utf8'); assert.ok(cs.includes('piform') && cs.includes('id="submit"'));
-    const nl = fs.readFileSync(new URL('newsletter/index.html', dist), 'utf8'); assert.ok(nl.includes('尚未開放訂閱') && !/type="email"/.test(nl.split('id="subscribe"')[1] || ''), '週報狀態需誠實、未開放時不收 Email');
+    const nl = fs.readFileSync(new URL('newsletter/index.html', dist), 'utf8'); { const f = nl.split('data-lead="newsletter"')[1] || ''; assert.ok(f && f.includes('name="marketing"') && !/name="marketing"[^>]*checked/.test(f) && f.includes('點確認連結才會開始寄送'), 'V12：週報表單需雙重確認、行銷同意不預先勾選'); }
     const lib = fs.readFileSync(new URL('library/index.html', dist), 'utf8'); assert.ok((lib.match(/<select/g) || []).length >= 12, '篩選條件 ≥12');
   });
   ok('不暗示 SPI', () => pages.forEach((p) => { const h = fs.readFileSync(new URL(p + 'index.html', dist), 'utf8'); assert.ok(!/SPI 綜合/.test(h), p); }));

@@ -605,3 +605,21 @@ table.mt small,table.mkt small{color:var(--ink-2);font-weight:400}
 .qcard span{font-size:14px;color:#5b6573}
 .qcard i{position:absolute;right:16px;bottom:12px;color:#b8860b;font-style:normal}
 .qcard:hover,.qcard:focus-visible{border-color:#b8860b}
+
+/* V12 首頁 */
+.ck-band{background:#0f2340;color:#fff}
+.ck-band-in{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center}
+.ck-band h2{color:#fff;margin:6px 0 8px}.ck-band p{color:#dfe5ee;margin:0}.ck-band .eyebrow{color:#d9b45a}
+.ck-band-cta{display:flex;flex-direction:column;gap:6px;align-items:flex-start}.ck-band-cta small{color:#c6cfdb}
+.btn.lg{padding:14px 24px;font-size:17px}
+@media (max-width:760px){.ck-band-in{grid-template-columns:1fr}}
+.guide-cover{display:flex;flex-direction:column;gap:10px;justify-self:center;width:min(300px,80vw);aspect-ratio:3/4;padding:28px 24px;border-radius:6px 14px 14px 6px;background:linear-gradient(160deg,#0f2340,#1b3a63);color:#fff;text-decoration:none;box-shadow:0 18px 40px rgba(15,35,64,.25);border-left:8px solid #b8955a}
+.guide-cover .gc-k{font-size:11px;letter-spacing:.14em;color:#d9b45a}.guide-cover b{font-size:30px;line-height:1.25;margin-top:auto}.guide-cover .gc-s{font-size:13px;color:#dfe5ee}.guide-cover .gc-v{font-size:12px;color:#aab6c6}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.tcard{display:flex;flex-direction:column;gap:4px;padding:16px 18px;text-decoration:none;color:inherit;border:1px solid #e3dccb;border-radius:12px}
+.tcard b{color:#14233c;font-size:16.5px}.tcard span{font-size:13.5px;color:#5b6573}.tcard:hover,.tcard:focus-visible{border-color:#b8955a}
+.founder-ph{float:right;margin:0 0 10px 16px;border-radius:12px;object-fit:cover;width:140px;height:168px}
+
+.pi-next{display:flex;flex-direction:column;gap:10px;padding:16px 18px;margin:var(--s5) 0}.pi-next-row{display:flex;flex-wrap:wrap;gap:8px}
+.pi-routes{display:grid;gap:8px;margin:16px 0;padding:14px 18px;border:1px solid #E4DED0;border-left:3px solid #B99B60;background:#FBF9F4;border-radius:6px;font-size:15px}
+.pi-routes span{color:#7A5E2C;font-weight:700;font-size:13px;margin-right:8px}.pi-routes a{color:#0B1F33;font-weight:700}.pi-routes small{color:#8A96A1;font-size:12px}
