@@ -24,6 +24,12 @@ const ld = { '@context': 'https://schema.org', '@type': 'WebApplication', name: 
       </form>
       <div>
         <div class="result" aria-live="polite" aria-busy="true"><p class="hint">計算中…（需要啟用 JavaScript）</p></div>
+        {t.formula && <><h2>計算公式</h2><ul>{t.formula.map((f) => <li>{f}</li>)}</ul></>}
+        <details class="rates"><summary>名目利率、有效年利率、IRR、總費用年百分率有什麼不同？</summary>
+          <ul><li><strong>名目利率</strong>：契約寫的年利率（例如月息 × 12、平息年利率），不考慮複利、預扣與還本速度。</li>
+          <li><strong>有效年利率</strong>：把每期利率複利一年後的實際年化成本，(1＋期利率)^期數 − 1。</li>
+          <li><strong>IRR（內部報酬率）</strong>：讓所有現金流折現後總和為 0 的期利率；本站用它從實際收付推算有效年利率。</li>
+          <li><strong>總費用年百分率</strong>：依金融主管機關規定揭露、把利息與各項費用一起換算的年百分率；計算基準依法令定義，本站試算結果不等同業者依法揭露的數字，比較時以業者揭露為準。</li></ul></details>
         <h2>試算限制</h2><ul>{t.limits.map((l) => <li>{l}</li>)}<li>本工具只提供數學試算，不構成投資、貸款或稅務建議。</li></ul>
         {arts.length > 0 && <><h2>先看懂原理</h2><ul>{arts.map((a) => <li><a href={`/articles/${a.id}/`}>{a.data.title}</a></li>)}</ul></>}
       </div>

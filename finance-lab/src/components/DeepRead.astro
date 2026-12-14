@@ -55,7 +55,7 @@ const badge = (e: any) => e.review_status === 'approved' ? ['green', '已人工�
         {!e.decision_summary && !e.needs_review_extract && e.extract?.summary_zh
           ? <p><span class="tag ai">AI 重點摘要・已通過數字查證</span>{e.extract.summary_zh} <a href={`/daily/#${e.id}`}>完整解讀 →</a></p>
           : !e.decision_summary && <p class="hint" style="margin:.2em 0 .6em">官方公告原文；內容以發布機構原文為準。</p>}
-        <p class="deep-why"><strong>為什麼值得注意（{TOPIC_NAME[tp] ?? '國際央行'}）</strong>{why}</p>
+        {!e.decision_summary && !(e.extract?.summary_zh && !e.needs_review_extract) && <p class="hint" style="margin:.3em 0">這則公告尚未完成事件摘要（AI 萃取未啟用），請以官方原文為準；下方只提供相關背景知識，不是這則新聞的解讀。</p>}
         <p class="deep-next"><span class="tag">延伸學習</span>
           {art && <a href={`/articles/${art.id}/`}>{art.data.title}</a>}
           {tl && <> ・ <a href={`/tools/${tl.slug}/`}>{tl.name}</a></>}
@@ -64,7 +64,7 @@ const badge = (e: any) => e.review_status === 'approved' ? ['green', '已人工�
     </article>
   ))}
 </div>
-<p class="hint" style="margin-top:10px">「為什麼值得注意」與「延伸學習」是本站依公告主題與關鍵字規則連結的金融教育內容，不是 AI 生成的新聞解讀，也不構成投資建議。</p>
+<p class="hint" style="margin-top:10px">「官方利率決議」由規則從官方原文逐字擷取；「延伸學習」是依公告主題連結的背景知識，不是新聞解讀，也不構成投資建議。</p>
 <style>
   .deep { display: grid; grid-template-columns: 1.15fr 1fr; gap: 18px 28px; }
   .deep-item { border-top: 1px solid var(--line, #DCE2EA); padding-top: 14px; }

@@ -34,7 +34,7 @@ const pub = events.filter((e) => e.tier === 'green' || e.review_status === 'appr
 const recentCut = new Date(Date.now() - 14 * 864e5).toISOString().slice(0, 10);
 const decisions = pub.filter((e) => e.importance === 'rate_decision' && (e.published || '') >= recentCut);
 const latest = [...decisions, ...pub.filter((e) => !decisions.includes(e))].slice(0, 4);
-const OBS = { global: ['fed_target', 'us_3m', 'us_2y', 'us_10y', 'us_10y2y', 'us_pce', 'usd_twd'], tw: ['tw_rediscount', 'tw_interbank', 'tw_mortgage_rate', 'tw_mortgage_balance', 'tw_m2', 'tw_10y', 'tw_npl'] };
+const OBS = { global: ['fed_target', 'us_10y', 'usd_twd'], tw: ['tw_rediscount', 'tw_mortgage_rate', 'tw_interbank'] }; // 首頁只放 6 項，其餘在 /data/
 const featuredIds = ['mortgage-basics', 'credit-score', 'stock-pledge', 'bond-pledge', 'policy-loan'];
 const featured = featuredIds.map((s) => arts.find((a) => a.id === s)).filter(Boolean) as any[];
 const vizOrder = ['amortization', 'grace', 'bond-price-yield', 'bond-cashflow', 'pledge', 'credit-process', 'policy-loan', 'balance-sheet', 'transmission', 'business-financing'];
@@ -55,7 +55,7 @@ const FEATURED_TOOLS = ['mortgage', 'loan-cost', 'pledge', 'pawn', 'car-flat', '
 const techImg = pick('tech', 'home:techpath', used, { preferred: ['tc-wafer-chips', 'tc-die-macro', 'tc-wafer-grid'] });  // 寬幅深色晶片照，文字壓得住
 const HEAD = '金融知識，是你最重要的無形資產。';
 const HOT = [['房貸', '/financing/realestate/'], ['信貸', '/financing/bank-credit/'], ['股票質押', '/instruments/bank-stock-pledge/'], ['保單借款', '/instruments/policy-loan/'], ['汽車分期', '/financing/vehicle/'], ['融資租賃', '/financing/leasing/'], ['當舖', '/financing/pawn/'], ['標會', '/instruments/hui-inner/'], ['高利貸辨識', '/financing/high-risk/']];
-const SUB = '台灣最完整的融資與金融槓桿知識平台：十二大融資分類、60 種資金工具、20 套免費試算，全部免費，不推薦商品、不做貸款媒合。';
+const SUB = '從銀行、房貸、股票質押到融資公司、當舖及台灣傳統標會，一次看懂資金取得方式與真實成本。';
 const ld = { '@context': 'https://schema.org', '@type': 'WebSite', name: S.name, alternateName: S.nameEn, url: Astro.site?.href, inLanguage: 'zh-TW', potentialAction: { '@type': 'SearchAction', target: new URL('/search/?q={q}', Astro.site).href, 'query-input': 'required name=q' } };
 const heroSizes = '(max-width: 900px) 100vw, (max-width: 1180px) 78vw, 70vw';
 const cr = hero ? credit(hero) : '';
@@ -70,7 +70,7 @@ const cr = hero ? credit(hero) : '';
     <div class="wrap hero2-in">
       <div class="hero2-copy">
         <p class="kicker-en">{S.nameEn}</p>
-        <h1 id="hero-h">看懂借錢的工具，<br />掌握資金的成本，<br />理解槓桿的風險。</h1>
+        <h1 id="hero-h">借錢是一門技術，<br />理解風險是一門學問。</h1>
         <p class="lead">{SUB}</p>
         <form class="search" role="search" action="/search/" method="get">
           <label class="sr" for="hero-q">搜尋金融知識</label>
@@ -99,33 +99,52 @@ const cr = hero ? credit(hero) : '';
       <div class="instg"><h3><a href={`/financing/${c.id}/`}>{c.name}</a></h3><p>{INSTRUMENTS.filter((i) => i.category === c.id).map((i, k) => <>{k > 0 && '・'}<a href={`/instruments/${i.instrument_id}/`}>{i.name_zh_tw}</a></>)}</p></div>))}</div>
   </div></section>
 
-  <!-- 4. 全球與台灣資金成本觀測站 -->
-  <section class="section obs-sec" aria-labelledby="obs-h"><div class="wrap">
-    <div class="sec-head"><div><span class="eyebrow">FUNDING COST MONITOR</span><h2 id="obs-h">全球資金成本觀測站</h2><p>美國利率決定全球資金成本，台灣央行與銀行決定你借錢的成本。每個數字都標示資料期間、公布時程、官方來源與本站擷取時間；官方尚未公布新一期時，不會把舊數字說成最新。</p></div><a class="more" href="/data/">完整數據與歷史圖</a></div>
-    <Observatory ids={OBS} />
-    <div class="cc card" aria-labelledby="cc-h">
-      <div><span class="eyebrow">POLICY STATUS</span><h3 id="cc-h" style="margin:.1em 0 .3em">{CC.title}</h3>
-        <p class="hint" style="margin:0">自 {CC.effective} 起適用・{CC.verified_by}（{CC.verified_at}）・<a href={CC.source_url} rel="noopener external" target="_blank">{CC.source_title}</a></p></div>
-      <ul>{CC.rows.slice(0, 4).map((r) => <li><span>{r.item}</span><strong>{r.rule}</strong>{r.changed && <em>{r.changed}</em>}</li>)}</ul>
-      <p class="hint" style="margin:0">不動產貸款集中度 {CC.concentration.value}%（{CC.concentration.period}）。{CC.note} <a href="/data/#credit-controls">看全部 {CC.rows.length} 項規定 →</a></p>
+  <!-- 4. 熱門融資知識 -->
+  <section class="section"><div class="wrap">
+    <div class="sec-head"><div><span class="eyebrow">POPULAR</span><h2>熱門金融知識</h2></div><a class="more" href="/learn/">融資學習中心</a></div>
+    <div class="feature">
+      <ArticleCard a={featured[0]} used={used} big sizes="(max-width: 900px) 100vw, 640px" />
+      <div class="stack">{featured.slice(1).map((a) => <ArticleCard a={a} used={used} sizes="(max-width: 900px) 40vw, 200px" />)}</div>
     </div>
-    <p class="hint" style="margin-top:10px">數據更新：{fmtDT(indicatorsUpdated)}（台灣時間）</p>
   </div></section>
 
-  <!-- 5. 今日金融政策深度解讀 -->
-  <section class="section alt"><div class="wrap">
-    <div class="sec-head"><div><span class="eyebrow">TODAY</span><h2>今日金融深度解讀</h2><p>Fed、中央銀行、金管會與 ECB 的官方公告，經規則查證後發布，並告訴你它和借錢、利率、資產的關係。</p></div><a class="more" href="/daily/">每日金融資訊</a></div>
-    {latest.length ? <DeepRead items={latest} used={used} /> : <p class="empty">資料管線尚未取得最新的官方公告。</p>}
-  </div></section>
-
-  <!-- 6. 非銀行與台灣民間金融專題 -->
+  <!-- 5. 非銀行與台灣民間金融專題 -->
   <section class="section" aria-labelledby="nb-h"><div class="wrap">
     <div class="sec-head"><div><span class="eyebrow">NON-BANK & PRIVATE FINANCE</span><h2 id="nb-h">非銀行與台灣民間金融</h2><p>銀行以外的資金管道最容易看不清成本與風險。每一篇都逐條核對法規原文。</p></div></div>
     <div class="nb4">{NB.map((n) => (
       <a class="nb-c" href={n.u}><CategoryArt id={n.id} label={n.t} height={110} /><div class="nb-in"><h3>{n.t}</h3><p>{n.d}</p><span class="more">{n.cta}</span></div></a>))}</div>
   </div></section>
 
-  <!-- 7. 科技業金融學習導航 -->
+  <!-- 6. 金融槓桿風險實驗室 -->
+  <section class="section alt" aria-labelledby="lab-h"><div class="wrap lab-home">
+    <div><span class="eyebrow">FINANCIAL LEVERAGE LAB</span><h2 id="lab-h">金融槓桿風險實驗室</h2>
+      <p>槓桿放大報酬，也放大虧損。用資產負債表、槓桿倍數、利率敏感度、擔保品下跌與債務到期分布，做單一與複合壓力測試。所有運算都在你的瀏覽器裡完成。</p>
+      <p><a class="btn gold" href="/lab/">進入實驗室</a></p>
+      <p class="hint">本實驗室不提供「安全」的槓桿倍數，也不建議你借多少或投資什麼。</p></div>
+    <ul class="lab-list">{LAB.map((t) => <li><a href={`/tools/${t.slug}/`}>{t.name}</a></li>)}</ul>
+  </div></section>
+
+  <!-- 7. 20 套免費金融試算工具 -->
+  <section class="section"><div class="wrap">
+    <div class="sec-head"><div><span class="eyebrow">TOOLS</span><h2>{TOOLS.length} 套免費金融試算工具</h2><p>所有計算都在你的瀏覽器裡完成，輸入的數字不會傳到伺服器。</p></div><a class="more" href="/tools/">全部 {TOOLS.length} 套工具</a></div>
+    <div class="grid">{TOOLS.filter((t) => FEATURED_TOOLS.includes(t.slug)).map((t) => <a class="card" href={`/tools/${t.slug}/`}><Icon name="tool" /><h3>{t.name}</h3><p>{t.short}</p></a>)}</div>
+  </div></section>
+
+  <!-- 8a. 資金成本觀測（首頁精選 6 項） -->
+  <section class="section obs-sec" aria-labelledby="obs-h"><div class="wrap">
+    <div class="sec-head"><div><span class="eyebrow">FUNDING COST MONITOR</span><h2 id="obs-h">全球資金成本觀測站</h2><p>美國利率決定全球資金成本，台灣央行與銀行決定你借錢的成本。每個數字都標示資料期間、公布時程、官方來源與本站擷取時間；官方尚未公布新一期時，不會把舊數字說成最新。</p></div><a class="more" href="/data/">完整數據與歷史圖</a></div>
+    <Observatory ids={OBS} compact />
+    <p style="margin-top:14px"><a href="/data/">看全部 20 項數據、殖利率曲線與央行選擇性信用管制（自 {CC.effective} 起適用）→</a></p>
+    <p class="hint" style="margin-top:10px">數據更新：{fmtDT(indicatorsUpdated)}（台灣時間）</p>
+  </div></section>
+
+  <!-- 8b. 今日金融政策深度解讀 -->
+  <section class="section alt"><div class="wrap">
+    <div class="sec-head"><div><span class="eyebrow">TODAY</span><h2>今日金融深度解讀</h2><p>Fed、中央銀行、金管會與 ECB 的官方公告，經規則查證後發布，並告訴你它和借錢、利率、資產的關係。</p></div><a class="more" href="/daily/">每日金融資訊</a></div>
+    {latest.length ? <DeepRead items={latest} used={used} /> : <p class="empty">資料管線尚未取得最新的官方公告。</p>}
+  </div></section>
+
+  <!-- 9. 科技業金融學習中心 -->
   <section class="banner" aria-labelledby="tech-h">
     <Picture asset={techImg} sizes="100vw" />
     <div class="wrap">
@@ -139,30 +158,6 @@ const cr = hero ? credit(hero) : '';
     </div>
   </section>
 
-  <!-- 8. 金融槓桿風險實驗室 -->
-  <section class="section alt" aria-labelledby="lab-h"><div class="wrap lab-home">
-    <div><span class="eyebrow">FINANCIAL LEVERAGE LAB</span><h2 id="lab-h">金融槓桿風險實驗室</h2>
-      <p>槓桿放大報酬，也放大虧損。用資產負債表、槓桿倍數、利率敏感度、擔保品下跌與債務到期分布，做單一與複合壓力測試。所有運算都在你的瀏覽器裡完成。</p>
-      <p><a class="btn gold" href="/lab/">進入實驗室</a></p>
-      <p class="hint">本實驗室不提供「安全」的槓桿倍數，也不建議你借多少或投資什麼。</p></div>
-    <ul class="lab-list">{LAB.map((t) => <li><a href={`/tools/${t.slug}/`}>{t.name}</a></li>)}</ul>
-  </div></section>
-
-  <!-- 9. 20 套免費金融試算工具 -->
-  <section class="section"><div class="wrap">
-    <div class="sec-head"><div><span class="eyebrow">TOOLS</span><h2>{TOOLS.length} 套免費金融試算工具</h2><p>所有計算都在你的瀏覽器裡完成，輸入的數字不會傳到伺服器。</p></div><a class="more" href="/tools/">全部 {TOOLS.length} 套工具</a></div>
-    <div class="grid">{TOOLS.filter((t) => FEATURED_TOOLS.includes(t.slug)).map((t) => <a class="card" href={`/tools/${t.slug}/`}><Icon name="tool" /><h3>{t.name}</h3><p>{t.short}</p></a>)}</div>
-  </div></section>
-
-  <!-- 10. 熱門金融知識及圖解 -->
-  <section class="section"><div class="wrap">
-    <div class="sec-head"><div><span class="eyebrow">POPULAR</span><h2>熱門金融知識</h2></div><a class="more" href="/learn/">融資學習中心</a></div>
-    <div class="feature">
-      <ArticleCard a={featured[0]} used={used} big sizes="(max-width: 900px) 100vw, 640px" />
-      <div class="stack">{featured.slice(1).map((a) => <ArticleCard a={a} used={used} sizes="(max-width: 900px) 40vw, 200px" />)}</div>
-    </div>
-  </div></section>
-
   <!-- 10b. 金融圖解 -->
   <section class="section alt"><div class="wrap">
     <div class="sec-head"><div><span class="eyebrow">VISUAL GUIDES</span><h2>金融圖解</h2><p>用公式算出來的圖，不是示意插畫：每張都標示假設條件、公式與依據。</p></div></div>
@@ -170,7 +165,7 @@ const cr = hero ? credit(hero) : '';
     <ul class="vizlist">{vizOrder.map((id) => <li><a href={`/articles/${VIZ[id].article}/#viz-${id}`}><Icon name={({ realestate: 'home', bonds: 'data', stocks: 'basics', banking: 'credit', insurance: 'shield', business: 'business', policy: 'policy' } as Record<string, string>)[VIZ[id].theme] ?? 'data'} />{VIZ[id].title}</a></li>)}</ul>
   </div></section>
 
-  <!-- 11. 每日金融早報 -->
+  <!-- 10. 電子報及品牌信任資訊 -->
   <section class="section"><div class="wrap">
     <div class="sec-head"><div><span class="eyebrow">NEWSLETTER</span><h2>Simon 金融早報</h2><p>每天台灣時間 07:30，3–5 分鐘讀完全球與台灣金融政策、資金成本觀測、一則融資知識與小測驗；沒有重大新聞的日子，改送已查證的知識專題。</p></div><a class="more" href="/newsletter/archive/">歷史存檔</a></div>
     <div class="nl-grid">

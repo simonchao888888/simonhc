@@ -150,7 +150,7 @@ def fmt_ind(i: dict) -> str | None:
     return f"{i['name']}：{val}（{when}）{tag}"
 
 
-def build(day: date | None = None) -> dict:
+def build(day: date | None = None, late: bool = False) -> dict:
     day = day or now().date()
     events = load("events.json", {"items": []})["items"]
     inds = load("indicators.json", {"items": []})["items"]
@@ -213,6 +213,8 @@ def build(day: date | None = None) -> dict:
     issue = {"date": day.isoformat(), "number": number, "mode": mode, "subject": subject, "sections": sections,
              "built_at": iso(), "web_url": f"{SITE}/newsletter/{day.isoformat()}/", "event_ids": [e["id"] for e in glob_ + tw],
              "cover": cover, "og_image": f"{SITE}/social/og/newsletter-{day.isoformat()}.jpg"}
+    if late:  # 07:20 以後才補產生：只發布網頁版，寄送工作不會再寄這一期
+        issue.update(late=True, delivery_note="本期因排程延遲於寄送時間後補產生，只發布網頁版，未以 Email 寄出。")
     issue["html"] = render_html(issue)
     issue["text"] = render_text(issue)
     save(f"newsletters/{day.isoformat()}.json", issue)

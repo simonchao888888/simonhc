@@ -14,6 +14,7 @@ const ld = { '@context': 'https://schema.org', '@type': 'NewsArticle', headline:
 <Base title={`Simon 金融早報 第 ${i.number} 期（${i.date}）`} description={i.subject} crumbs={[['電子報', '/newsletter/'], ['歷史存檔', '/newsletter/archive/'], [`第 ${i.number} 期`]]} kicker={`${i.date}（${W[new Date(i.date).getUTCDay() === 0 ? 6 : new Date(i.date).getUTCDay() - 1]}）`} lead={i.subject} jsonld={ld} ogType="article" ogImage={`/social/og/newsletter-${i.date}.jpg`}>
   <div class="wrap section prose">
     {cover && <figure class="cover"><Picture asset={cover} priority sizes="(max-width: 800px) 100vw, 760px" />{cr && <figcaption>封面圖片：<a href={cover.source_url} rel="noopener external" target="_blank">{cr}</a></figcaption>}</figure>}
+    {i.delivery_note && <p class="notice">{i.delivery_note}</p>}
     {i.sections.filter((s: any) => s.quiz !== null).map((s: any) => (
       <section>
         <h2><span style="color:var(--gold-ink);font-size:.8em">{s.no}</span> {s.title}</h2>
