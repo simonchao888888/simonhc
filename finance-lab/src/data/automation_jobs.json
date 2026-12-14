@@ -1919,5 +1919,45 @@
     "sources": 23
    }
   }
+ },
+ {
+  "at": "2026-12-14T22:30:57+08:00",
+  "stage": "events",
+  "day": "2026-12-14",
+  "ok": true,
+  "results": {
+   "events": {
+    "green": 5,
+    "yellow": 1,
+    "red": 0,
+    "ai": 0,
+    "backfill": 0
+   },
+   "media": {
+    "events": 76,
+    "themes": {
+     "policy": 51,
+     "stocks": 5,
+     "banking": 14,
+     "insurance": 1,
+     "tech": 1,
+     "bonds": 2,
+     "realestate": 2
+    },
+    "changed": true
+   },
+   "newsletter_selfheal": {
+    "number": 3,
+    "mode": "knowledge_feature",
+    "subject": "Simon 金融早報 第 3 期｜今日知識專題：貸款總費用年百分率（APR）是什麼？法規依據、包含哪些費用與試算",
+    "late": true
+   },
+   "precheck": {
+    "at": "2026-12-14T22:30:57+08:00",
+    "ok": true,
+    "errors": [],
+    "links": 9
+   }
+  }
  }
 ]

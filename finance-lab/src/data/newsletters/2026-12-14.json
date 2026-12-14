@@ -1,0 +1,147 @@
+{
+ "date": "2026-12-14",
+ "number": 3,
+ "mode": "knowledge_feature",
+ "subject": "Simon 金融早報 第 3 期｜今日知識專題：貸款總費用年百分率（APR）是什麼？法規依據、包含哪些費用與試算",
+ "sections": [
+  {
+   "no": "01",
+   "title": "每日融資知識",
+   "article": {
+    "slug": "total-cost-of-borrowing",
+    "title": "貸款總費用年百分率（APR）是什麼？法規依據、包含哪些費用與試算",
+    "description": "貸款廣告上的「總費用年百分率」依消保法與金管會標準計算，把利息和開辦費等必要費用一起換算成年化成本。本文說明法源、計入與不計入的費用，並用假設案例完整試算。",
+    "category": "basics",
+    "order": 21,
+    "summary": [
+     "總費用年百分率（APR）是把利息加上取得貸款必須支付的費用，換算成一個年化百分比，用來比較貸款的真實成本。",
+     "法源是消費者保護法第 22 條之 1，計算方式由金管會訂定的「年百分率計算方式標準」規範。",
+     "逾期違約金、代書費、擔保物火險與設定費等，依標準不計入總費用。"
+    ],
+    "theme": "banking",
+    "cover": "bk-calculator-bills",
+    "case": {
+     "title": "借 50 萬、年利率 3%：手續費與還款期間對 APR 的影響（假設）",
+     "pairs": [
+      "手續費 0 元・5 年：3 %",
+      "手續費 5：3.41 %",
+      "000 元・5 年：3.82 %"
+     ],
+     "note": "假設本息平均攤還、利率固定 3%，手續費於撥款時一次扣除；以月為期間求內部報酬率再乘以 12，四捨五入至小數點後兩位。實際以銀行揭露為準。"
+    },
+    "sources": [
+     {
+      "name": "全國法規資料庫｜銀行業暨保險業辦理消費者信用交易廣告應揭示總費用範圍及年百分率計算方式標準",
+      "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0380176"
+     },
+     {
+      "name": "臺北市法規查詢系統｜消費者保護法（第 22 條之 1 條文）",
+      "url": "https://laws.gov.taipei/Law/LawSearch/LawChapterArticle/FL012059?chapterno=6"
+     }
+    ],
+    "url": "https://finance.simonhc.com/articles/total-cost-of-borrowing/",
+    "category_name": "金融基礎知識"
+   }
+  },
+  {
+   "no": "02",
+   "title": "每日一種融資工具",
+   "note": {
+    "title": "名錶典當（Luxury Watch Pawn）",
+    "body": "名錶依品牌、型號、配件與保卡估價。 契約類型：質當（動產質權）。主要風險：短期年化成本高、流當失去物品、物品估價偏低。",
+    "url": "https://finance.simonhc.com/instruments/pawn-watch/"
+   }
+  },
+  {
+   "no": "03",
+   "title": "全球金融政策",
+   "items": [],
+   "empty": "今天沒有新的已查證重大官方公告，本期以已查證的金融教育專題為主。"
+  },
+  {
+   "no": "04",
+   "title": "台灣金融政策",
+   "items": [],
+   "empty": "過去 24 小時沒有新的已查證台灣金融政策公告。"
+  },
+  {
+   "no": "05",
+   "title": "資金成本觀測站",
+   "lines": [
+    "美國聯邦基金目標利率區間：4.00%–4.25%（自 2026-12-10 起適用）",
+    "美國 10 年期公債殖利率：4.93%（資料期間 2026-12-10）",
+    "美債 10 年減 2 年利差：+0.14 個百分點（資料期間 2026-12-11）",
+    "台灣央行重貼現率：2.00%（自 2024-03-22 起適用）",
+    "五大銀行新承做購屋貸款利率：2.31%（資料期間 2026-10）（資料延遲）",
+    "台灣金融業隔夜拆款利率（月均）：0.81%（資料期間 2026-10）",
+    "台灣 M2 貨幣總計數年增率：7.11%（資料期間 2026-10）",
+    "美元兌新台幣匯率：33.040（資料期間 2026-12-14）"
+   ],
+   "url": "https://finance.simonhc.com/data/",
+   "empty": "數據擷取中，請至網站核心數據頁查看最新狀態。"
+  },
+  {
+   "no": "06",
+   "title": "金融事件行事曆",
+   "calendar": [],
+   "url": "https://finance.simonhc.com/calendar/",
+   "empty": "未來 7 天沒有已排定的重點事件。"
+  },
+  {
+   "no": "07",
+   "title": "Simon 金融知識筆記",
+   "note": {
+    "title": "當保證人就是承擔別人的債",
+    "body": "保證人在主債務人不還時要負清償責任，也可能影響自己的信用與申貸額度。簽名前要清楚自己的責任範圍。",
+    "article": "credit-risk",
+    "author": "編輯部"
+   }
+  },
+  {
+   "no": "08",
+   "title": "金融槓桿風險提醒",
+   "note": {
+    "title": "複合風險比單一風險可怕",
+    "body": "資產下跌、利率上升、收入減少常常同時發生。壓力測試請一起看，而不是只看一種情境。",
+    "url": "https://finance.simonhc.com/lab/"
+   }
+  },
+  {
+   "no": "09",
+   "title": "今日小測驗",
+   "quiz": {
+    "id": "q-apr",
+    "article": "total-cost-of-borrowing",
+    "q": "比較兩筆貸款的「真實總成本」時，最適合看哪個數字？",
+    "options": [
+     "名目利率",
+     "總費用年百分率",
+     "每月最低應繳金額"
+    ],
+    "answer": 1,
+    "explain": "總費用年百分率把利息與開辦費、帳管費等各項費用一起換算成年利率，比只看名目利率更能比較總成本。"
+   }
+  }
+ ],
+ "built_at": "2026-12-14T22:30:57+08:00",
+ "web_url": "https://finance.simonhc.com/newsletter/2026-12-14/",
+ "event_ids": [],
+ "cover": {
+  "asset_id": "bk-calculator-bills",
+  "url": "https://finance.simonhc.com/media/banking/bk-calculator-bills-73424570-960.jpg",
+  "alt": "計算機、筆與帳單明細（示意）",
+  "credit": "Openverse／CC0 1.0",
+  "source": "https://www.rawpixel.com/image/5945923/free-public-domain-cc0-photo"
+ },
+ "og_image": "https://finance.simonhc.com/social/og/newsletter-2026-12-14.jpg",
+ "late": true,
+ "delivery_note": "本期因排程延遲於寄送時間後補產生，只發布網頁版，未以 Email 寄出。",
+ "html": "<!DOCTYPE html><html lang=\"zh-Hant-TW\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Simon 金融早報 第 3 期｜今日知識專題：貸款總費用年百分率（APR）是什麼？法規依據、包含哪些費用與試算</title></head>\n<body style=\"margin:0;background:#F4F6F9;font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',Arial,sans-serif;color:#1B2533;line-height:1.7;font-size:15px\">\n<div style=\"display:none;max-height:0;overflow:hidden\">Simon 金融早報 第 3 期｜今日知識專題：貸款總費用年百分率（APR）是什麼？法規依據、包含哪些費用與試算</div>\n<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\"><tr><td align=\"center\" style=\"padding:16px 8px\">\n<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"max-width:640px;background:#FFFFFF;border-radius:10px;overflow:hidden\">\n<tr><td style=\"background:#10243A;padding:20px 24px;border-bottom:3px solid #B89B62\"><div style=\"color:#B89B62;font-weight:700;font-size:13px;letter-spacing:3px\">SIMON FINANCE DAILY</div><div style=\"color:#FFFFFF;font-size:22px;font-weight:700\">Simon 金融早報</div><div style=\"color:#C9D3E0;font-size:13px\">2026 年 12 月 14 日（一）・第 3 期・<a href=\"https://finance.simonhc.com/newsletter/2026-12-14/\" style=\"color:#FFFFFF\">網頁版</a></div></td></tr>\n<tr><td style=\"padding:0\"><a href=\"https://finance.simonhc.com/newsletter/2026-12-14/\"><img src=\"https://finance.simonhc.com/media/banking/bk-calculator-bills-73424570-960.jpg\" width=\"640\" alt=\"計算機、筆與帳單明細（示意）\" style=\"display:block;width:100%;max-width:640px;height:auto;border:0\"></a><div style=\"padding:4px 24px 0;color:#8A94A3;font-size:11px\">封面圖片：Openverse／CC0 1.0</div></td></tr><tr><td style=\"padding:18px 24px;border-top:1px solid #DCE2EA\"><div style=\"color:#7A6331;font-weight:700;font-size:12px;letter-spacing:2px\">01</div><h2 style=\"margin:2px 0 10px;font-size:18px;color:#10243A\">每日融資知識</h2><p style=\"margin:0 0 6px\"><b>貸款總費用年百分率（APR）是什麼？法規依據、包含哪些費用與試算</b>（金融基礎知識）</p><ul style=\"margin:0 0 8px;padding-left:20px\"><li>總費用年百分率（APR）是把利息加上取得貸款必須支付的費用，換算成一個年化百分比，用來比較貸款的真實成本。</li><li>法源是消費者保護法第 22 條之 1，計算方式由金管會訂定的「年百分率計算方式標準」規範。</li><li>逾期違約金、代書費、擔保物火險與設定費等，依標準不計入總費用。</li></ul><div style=\"background:#F4F6F9;border-radius:6px;padding:10px 12px;margin:0 0 8px\"><b style=\"font-size:13px;color:#7A6331\">數字案例</b><br><span style=\"font-size:14px\">借 50 萬、年利率 3%：手續費與還款期間對 APR 的影響（假設）</span><br>・手續費 0 元・5 年：3 %<br>・手續費 5：3.41 %<br>・000 元・5 年：3.82 %<br><span style=\"color:#5A6675;font-size:12px\">假設本息平均攤還、利率固定 3%，手續費於撥款時一次扣除；以月為期間求內部報酬率再乘以 12，四捨五入至小數點後兩位。實際以銀行揭露為準。</span></div><p style=\"margin:0 0 6px;font-size:13px;color:#5A6675\">官方依據：<a href=\"https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0380176\" style=\"color:#2457A6\">全國法規資料庫｜銀行業暨保險業辦理消費者信用交易廣告應揭示總費用範圍及年百分率計算方式標準</a>、<a href=\"https://laws.gov.taipei/Law/LawSearch/LawChapterArticle/FL012059?chapterno=6\" style=\"color:#2457A6\">臺北市法規查詢系統｜消費者保護法（第 22 條之 1 條文）</a></p><a href=\"https://finance.simonhc.com/articles/total-cost-of-borrowing/\" style=\"color:#2457A6\">閱讀 3 分鐘完整圖文 →</a></td></tr><tr><td style=\"padding:18px 24px;border-top:1px solid #DCE2EA\"><div style=\"color:#7A6331;font-weight:700;font-size:12px;letter-spacing:2px\">02</div><h2 style=\"margin:2px 0 10px;font-size:18px;color:#10243A\">每日一種融資工具</h2><p style=\"margin:0 0 6px\"><b>名錶典當（Luxury Watch Pawn）</b></p><p style=\"margin:0\">名錶依品牌、型號、配件與保卡估價。 契約類型：質當（動產質權）。主要風險：短期年化成本高、流當失去物品、物品估價偏低。</p><p style=\"margin:6px 0 0\"><a href=\"https://finance.simonhc.com/instruments/pawn-watch/\" style=\"color:#2457A6;font-size:13px\">看完整說明與試算 →</a></p></td></tr><tr><td style=\"padding:18px 24px;border-top:1px solid #DCE2EA\"><div style=\"color:#7A6331;font-weight:700;font-size:12px;letter-spacing:2px\">03</div><h2 style=\"margin:2px 0 10px;font-size:18px;color:#10243A\">全球金融政策</h2><p style=\"color:#5A6675\">今天沒有新的已查證重大官方公告，本期以已查證的金融教育專題為主。</p></td></tr><tr><td style=\"padding:18px 24px;border-top:1px solid #DCE2EA\"><div style=\"color:#7A6331;font-weight:700;font-size:12px;letter-spacing:2px\">04</div><h2 style=\"margin:2px 0 10px;font-size:18px;color:#10243A\">台灣金融政策</h2><p style=\"color:#5A6675\">過去 24 小時沒有新的已查證台灣金融政策公告。</p></td></tr><tr><td style=\"padding:18px 24px;border-top:1px solid #DCE2EA\"><div style=\"color:#7A6331;font-weight:700;font-size:12px;letter-spacing:2px\">05</div><h2 style=\"margin:2px 0 10px;font-size:18px;color:#10243A\">資金成本觀測站</h2><ul style=\"margin:0;padding-left:20px\"><li>美國聯邦基金目標利率區間：4.00%–4.25%（自 2026-12-10 起適用）</li><li>美國 10 年期公債殖利率：4.93%（資料期間 2026-12-10）</li><li>美債 10 年減 2 年利差：+0.14 個百分點（資料期間 2026-12-11）</li><li>台灣央行重貼現率：2.00%（自 2024-03-22 起適用）</li><li>五大銀行新承做購屋貸款利率：2.31%（資料期間 2026-10）（資料延遲）</li><li>台灣金融業隔夜拆款利率（月均）：0.81%（資料期間 2026-10）</li><li>台灣 M2 貨幣總計數年增率：7.11%（資料期間 2026-10）</li><li>美元兌新台幣匯率：33.040（資料期間 2026-12-14）</li></ul><p style=\"margin:8px 0 0\"><a href=\"https://finance.simonhc.com/data/\" style=\"color:#2457A6;font-size:13px\">看歷史圖表與資料來源 →</a></p></td></tr><tr><td style=\"padding:18px 24px;border-top:1px solid #DCE2EA\"><div style=\"color:#7A6331;font-weight:700;font-size:12px;letter-spacing:2px\">06</div><h2 style=\"margin:2px 0 10px;font-size:18px;color:#10243A\">金融事件行事曆</h2><p style=\"color:#5A6675\">未來 7 天沒有已排定的重點事件。</p></td></tr><tr><td style=\"padding:18px 24px;border-top:1px solid #DCE2EA\"><div style=\"color:#7A6331;font-weight:700;font-size:12px;letter-spacing:2px\">07</div><h2 style=\"margin:2px 0 10px;font-size:18px;color:#10243A\">Simon 金融知識筆記</h2><p style=\"margin:0 0 6px\"><b>當保證人就是承擔別人的債</b></p><p style=\"margin:0\">保證人在主債務人不還時要負清償責任，也可能影響自己的信用與申貸額度。簽名前要清楚自己的責任範圍。</p><p style=\"margin:6px 0 0\"><a href=\"https://finance.simonhc.com/articles/credit-risk/\" style=\"color:#2457A6;font-size:13px\">延伸閱讀 →</a></p></td></tr><tr><td style=\"padding:18px 24px;border-top:1px solid #DCE2EA\"><div style=\"color:#7A6331;font-weight:700;font-size:12px;letter-spacing:2px\">08</div><h2 style=\"margin:2px 0 10px;font-size:18px;color:#10243A\">金融槓桿風險提醒</h2><p style=\"margin:0 0 6px\"><b>複合風險比單一風險可怕</b></p><p style=\"margin:0\">資產下跌、利率上升、收入減少常常同時發生。壓力測試請一起看，而不是只看一種情境。</p><p style=\"margin:6px 0 0\"><a href=\"https://finance.simonhc.com/lab/\" style=\"color:#2457A6;font-size:13px\">看完整說明與試算 →</a></p></td></tr><tr><td style=\"padding:18px 24px;border-top:1px solid #DCE2EA\"><div style=\"color:#7A6331;font-weight:700;font-size:12px;letter-spacing:2px\">09</div><h2 style=\"margin:2px 0 10px;font-size:18px;color:#10243A\">今日小測驗</h2><p style=\"margin:0 0 6px\"><b>比較兩筆貸款的「真實總成本」時，最適合看哪個數字？</b></p><ol type=\"A\" style=\"margin:0 0 10px;padding-left:22px\"><li>名目利率</li><li>總費用年百分率</li><li>每月最低應繳金額</li></ol><p style=\"margin:0;color:#5A6675;font-size:13px\">答案：B。總費用年百分率把利息與開辦費、帳管費等各項費用一起換算成年利率，比只看名目利率更能比較總成本。</p></td></tr>\n<tr><td style=\"padding:18px 24px;background:#F4F6F9;color:#5A6675;font-size:12px;line-height:1.6\">本電子報僅供金融教育參考，不構成投資、貸款、保險或稅務建議；不推薦個股、不銷售金融商品。內容經自動查證規則篩選，涉及政策變更者須經人工審核後才收錄。<br>\n你收到這封信是因為你在 finance.simonhc.com 訂閱並完成 Email 確認。<a href=\"{{PREFS_URL}}\" style=\"color:#2457A6\">訂閱偏好設定</a>｜<a href=\"{{UNSUB_URL}}\" style=\"color:#2457A6\">一鍵取消訂閱</a>｜<a href=\"https://finance.simonhc.com/privacy/\" style=\"color:#2457A6\">隱私權政策</a><br>\n營運主體：{{OPERATOR}}｜聯絡：{{CONTACT}}</td></tr>\n</table></td></tr></table></body></html>",
+ "text": "Simon 金融早報｜第 3 期｜2026-12-14\n網頁版：https://finance.simonhc.com/newsletter/2026-12-14/\n\n【01 每日融資知識】\n貸款總費用年百分率（APR）是什麼？法規依據、包含哪些費用與試算\n・總費用年百分率（APR）是把利息加上取得貸款必須支付的費用，換算成一個年化百分比，用來比較貸款的真實成本。\n・法源是消費者保護法第 22 條之 1，計算方式由金管會訂定的「年百分率計算方式標準」規範。\n・逾期違約金、代書費、擔保物火險與設定費等，依標準不計入總費用。\n數字案例：借 50 萬、年利率 3%：手續費與還款期間對 APR 的影響（假設）\n  ・手續費 0 元・5 年：3 %\n  ・手續費 5：3.41 %\n  ・000 元・5 年：3.82 %\n官方依據：全國法規資料庫｜銀行業暨保險業辦理消費者信用交易廣告應揭示總費用範圍及年百分率計算方式標準 https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0380176\n官方依據：臺北市法規查詢系統｜消費者保護法（第 22 條之 1 條文） https://laws.gov.taipei/Law/LawSearch/LawChapterArticle/FL012059?chapterno=6\nhttps://finance.simonhc.com/articles/total-cost-of-borrowing/\n\n【02 每日一種融資工具】\n名錶典當（Luxury Watch Pawn）\n名錶依品牌、型號、配件與保卡估價。 契約類型：質當（動產質權）。主要風險：短期年化成本高、流當失去物品、物品估價偏低。\nhttps://finance.simonhc.com/instruments/pawn-watch/\n\n【03 全球金融政策】\n今天沒有新的已查證重大官方公告，本期以已查證的金融教育專題為主。\n\n【04 台灣金融政策】\n過去 24 小時沒有新的已查證台灣金融政策公告。\n\n【05 資金成本觀測站】\n・美國聯邦基金目標利率區間：4.00%–4.25%（自 2026-12-10 起適用）\n・美國 10 年期公債殖利率：4.93%（資料期間 2026-12-10）\n・美債 10 年減 2 年利差：+0.14 個百分點（資料期間 2026-12-11）\n・台灣央行重貼現率：2.00%（自 2024-03-22 起適用）\n・五大銀行新承做購屋貸款利率：2.31%（資料期間 2026-10）（資料延遲）\n・台灣金融業隔夜拆款利率（月均）：0.81%（資料期間 2026-10）\n・台灣 M2 貨幣總計數年增率：7.11%（資料期間 2026-10）\n・美元兌新台幣匯率：33.040（資料期間 2026-12-14）\n\n【06 金融事件行事曆】\n未來 7 天沒有已排定的重點事件。\n\n【07 Simon 金融知識筆記】\n當保證人就是承擔別人的債\n保證人在主債務人不還時要負清償責任，也可能影響自己的信用與申貸額度。簽名前要清楚自己的責任範圍。\n\n【08 金融槓桿風險提醒】\n複合風險比單一風險可怕\n資產下跌、利率上升、收入減少常常同時發生。壓力測試請一起看，而不是只看一種情境。\nhttps://finance.simonhc.com/lab/\n\n【09 今日小測驗】\n比較兩筆貸款的「真實總成本」時，最適合看哪個數字？\n  A. 名目利率\n  B. 總費用年百分率\n  C. 每月最低應繳金額\n答案：B。總費用年百分率把利息與開辦費、帳管費等各項費用一起換算成年利率，比只看名目利率更能比較總成本。\n\n——\n僅供金融教育參考，不構成投資、貸款、保險或稅務建議。\n訂閱偏好：{{PREFS_URL}}\n取消訂閱：{{UNSUB_URL}}\n營運主體：{{OPERATOR}}｜聯絡：{{CONTACT}}",
+ "precheck": {
+  "at": "2026-12-14T22:30:57+08:00",
+  "ok": true,
+  "errors": [],
+  "links": 9
+ }
+}

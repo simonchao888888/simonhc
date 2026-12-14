@@ -999,5 +999,40 @@
   "job": "media",
   "status": "ok",
   "msg": "新聞圖片配對 71 則：banking 14、bonds 2、insurance 1、policy 47、realestate 2、stocks 4、tech 1"
+ },
+ {
+  "at": "2026-12-14T22:30:57+08:00",
+  "env": "production",
+  "job": "events",
+  "status": "ok",
+  "msg": "新增 5 則：綠 5、黃 1、紅 0；AI 萃取 0 則（AI 未設定金鑰，改用規則萃取）"
+ },
+ {
+  "at": "2026-12-14T22:30:57+08:00",
+  "env": "production",
+  "job": "media",
+  "status": "ok",
+  "msg": "新聞圖片配對 76 則：banking 14、bonds 2、insurance 1、policy 51、realestate 2、stocks 5、tech 1"
+ },
+ {
+  "at": "2026-12-14T22:30:57+08:00",
+  "env": "production",
+  "job": "newsletter",
+  "status": "ok",
+  "msg": "第 3 期（knowledge_feature）已產生，事件 0 則"
+ },
+ {
+  "at": "2026-12-14T22:30:57+08:00",
+  "env": "production",
+  "job": "precheck",
+  "status": "ok",
+  "msg": "通過，9 個連結"
+ },
+ {
+  "at": "2026-12-14T22:30:57+08:00",
+  "env": "production",
+  "job": "newsletter",
+  "status": "warn",
+  "msg": "排程未產生今日電子報，由 events 工作自動補產生第 3 期"
  }
 ]
