@@ -23,7 +23,7 @@ const evCount = async pg => num(await pg.locator('#evStatus b').first().textCont
 ok('資料：index 筆數 = aggregates.totals.events', rows.length === agg.totals.events, `${rows.length} / ${agg.totals.events}`);
 ok('資料：22 縣市、368 鄉鎮市區', areas.counties.length === 22 && areas.towns.length === 368, `${areas.counties.length}/${areas.towns.length}`);
 ok('資料：沒有 D 級或未審核事件', rows.every(r => ['A', 'B', 'C'].includes(r[C.level])));
-ok('資料：C 級只到縣市（無路段、無鄉鎮）', rows.filter(r => r[C.level] === 'C').every(r => r[C.location_precision] === 'city' && !r[C.district_code]));
+ok('資料：C 級（單一來源）最細到路段、不得有門牌，且註明單一新聞來源', rows.filter(r => r[C.level] === 'C').every(r => r[C.location_precision] !== 'address' && /單一/.test(r[C.caveat] || '')));
 const isReg = r => r[C.source_type] === 'registry';
 const bad = rows.filter(r => !isReg(r) && /\d+\s*號|\d+\s*樓|\d+\s*[巷弄]/.test(r[C.label] + r[C.summary]));
 ok('隱私：實價登錄以外的公開文字無門牌／樓層／巷弄號', bad.length === 0, bad.slice(0, 3).map(r => r[C.id]).join(','));

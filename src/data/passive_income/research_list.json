@@ -198,6 +198,1068 @@
   "id": "yacht-charter"
  },
  {
+  "name": "郵局定期儲金",
+  "cat": "finance",
+  "status": "draft",
+  "id": "post-office-time-savings"
+ },
+ {
+  "name": "貨幣市場基金",
+  "cat": "finance",
+  "status": "draft",
+  "id": "money-market-fund"
+ },
+ {
+  "name": "短期票券（商業本票）",
+  "cat": "finance",
+  "status": "draft",
+  "id": "commercial-paper"
+ },
+ {
+  "name": "可轉讓定存單（NCD）",
+  "cat": "finance",
+  "status": "draft",
+  "id": "negotiable-cd"
+ },
+ {
+  "name": "附買回交易（RP）",
+  "cat": "finance",
+  "status": "draft",
+  "id": "repurchase-agreement"
+ },
+ {
+  "name": "台股個股配息（存股）",
+  "cat": "finance",
+  "status": "draft",
+  "id": "taiwan-stock-dividends"
+ },
+ {
+  "name": "市值型 ETF（如 0050）",
+  "cat": "finance",
+  "status": "draft",
+  "id": "market-cap-etf"
+ },
+ {
+  "name": "美股個股配息",
+  "cat": "finance",
+  "status": "draft",
+  "id": "us-stock-dividends"
+ },
+ {
+  "name": "海外 ETF（複委託）",
+  "cat": "finance",
+  "status": "draft",
+  "id": "overseas-etf"
+ },
+ {
+  "name": "特別股",
+  "cat": "finance",
+  "status": "draft",
+  "id": "preferred-stock"
+ },
+ {
+  "name": "月配息基金",
+  "cat": "finance",
+  "status": "draft",
+  "id": "monthly-distribution-fund"
+ },
+ {
+  "name": "多重資產基金／股債平衡 ETF",
+  "cat": "finance",
+  "status": "draft",
+  "id": "multi-asset-fund"
+ },
+ {
+  "name": "基礎建設基金",
+  "cat": "finance",
+  "status": "draft",
+  "id": "infrastructure-fund"
+ },
+ {
+  "name": "BDC 商業發展公司",
+  "cat": "finance",
+  "status": "draft",
+  "id": "business-development-company"
+ },
+ {
+  "name": "政府公債（直接持有）",
+  "cat": "finance",
+  "status": "draft",
+  "id": "government-bond"
+ },
+ {
+  "name": "美國公債（直接持有）",
+  "cat": "finance",
+  "status": "draft",
+  "id": "us-treasury"
+ },
+ {
+  "name": "公司債（國內）",
+  "cat": "finance",
+  "status": "draft",
+  "id": "corporate-bond"
+ },
+ {
+  "name": "金融債",
+  "cat": "finance",
+  "status": "draft",
+  "id": "bank-bond"
+ },
+ {
+  "name": "非投資等級債（高收益債）",
+  "cat": "finance",
+  "status": "draft",
+  "id": "high-yield-bond"
+ },
+ {
+  "name": "長天期美債 ETF（如 00679B）",
+  "cat": "finance",
+  "status": "draft",
+  "id": "bond-etf"
+ },
+ {
+  "name": "新興市場債",
+  "cat": "finance",
+  "status": "draft",
+  "id": "emerging-market-debt"
+ },
+ {
+  "name": "可轉債（CB）",
+  "cat": "finance",
+  "status": "draft",
+  "id": "convertible-bond"
+ },
+ {
+  "name": "MBS 房貸抵押證券",
+  "cat": "finance",
+  "status": "draft",
+  "id": "mortgage-backed-securities"
+ },
+ {
+  "name": "交割借券（出借給交割需求）",
+  "cat": "finance",
+  "status": "draft",
+  "id": "settlement-lending"
+ },
+ {
+  "name": "券差出借（參加標借）",
+  "cat": "finance",
+  "status": "draft",
+  "id": "short-cover-lending"
+ },
+ {
+  "name": "ETF 出借",
+  "cat": "finance",
+  "status": "draft",
+  "id": "etf-lending"
+ },
+ {
+  "name": "債券出借",
+  "cat": "finance",
+  "status": "draft",
+  "id": "bond-lending"
+ },
+ {
+  "name": "合法民間借貸",
+  "cat": "finance",
+  "status": "draft",
+  "id": "private-lending"
+ },
+ {
+  "name": "私募信貸基金",
+  "cat": "finance",
+  "status": "draft",
+  "id": "private-credit"
+ },
+ {
+  "name": "應收帳款融資（P2B 平台）",
+  "cat": "finance",
+  "status": "draft",
+  "id": "receivables-financing"
+ },
+ {
+  "name": "抵押債權（設定抵押放款）",
+  "cat": "finance",
+  "status": "draft",
+  "id": "mortgage-note"
+ },
+ {
+  "name": "加密資產質押（Staking）",
+  "cat": "finance",
+  "status": "draft",
+  "id": "crypto-staking"
+ },
+ {
+  "name": "加密資產借貸（交易所理財）",
+  "cat": "finance",
+  "status": "draft",
+  "id": "crypto-lending"
+ },
+ {
+  "name": "DeFi 流動性挖礦",
+  "cat": "finance",
+  "status": "draft",
+  "id": "defi-yield"
+ },
+ {
+  "name": "驗證節點（自行運行）",
+  "cat": "finance",
+  "status": "draft",
+  "id": "validator-node"
+ },
+ {
+  "name": "備兌買權（自己操作）",
+  "cat": "finance",
+  "status": "draft",
+  "id": "covered-call"
+ },
+ {
+  "name": "現金擔保賣權",
+  "cat": "finance",
+  "status": "draft",
+  "id": "cash-secured-put"
+ },
+ {
+  "name": "選擇權收益型 ETF（掩護性買權 ETF）",
+  "cat": "finance",
+  "status": "draft",
+  "id": "option-income-etf"
+ },
+ {
+  "name": "商業年金保險（利變年金）",
+  "cat": "finance",
+  "status": "draft",
+  "id": "commercial-annuity"
+ },
+ {
+  "name": "勞退新制月退休金",
+  "cat": "finance",
+  "status": "draft",
+  "id": "labor-pension-monthly"
+ },
+ {
+  "name": "勞保老年年金",
+  "cat": "finance",
+  "status": "draft",
+  "id": "labor-insurance-old-age-pension"
+ },
+ {
+  "name": "國民年金老年年金",
+  "cat": "finance",
+  "status": "draft",
+  "id": "national-pension"
+ },
+ {
+  "name": "雅房出租",
+  "cat": "realestate",
+  "status": "draft",
+  "id": "room-rental"
+ },
+ {
+  "name": "學生套房出租（大學周邊）",
+  "cat": "realestate",
+  "status": "draft",
+  "id": "student-housing"
+ },
+ {
+  "name": "企業宿舍出租（含移工宿舍）",
+  "cat": "realestate",
+  "status": "draft",
+  "id": "corporate-dormitory"
+ },
+ {
+  "name": "共居住宅（共生公寓）",
+  "cat": "realestate",
+  "status": "draft",
+  "id": "co-living"
+ },
+ {
+  "name": "整棟透天分層出租",
+  "cat": "realestate",
+  "status": "draft",
+  "id": "townhouse-split-rental"
+ },
+ {
+  "name": "商辦出租",
+  "cat": "realestate",
+  "status": "draft",
+  "id": "office-rental"
+ },
+ {
+  "name": "廠房出租",
+  "cat": "realestate",
+  "status": "draft",
+  "id": "factory-rental"
+ },
+ {
+  "name": "物流倉庫出租",
+  "cat": "realestate",
+  "status": "draft",
+  "id": "logistics-warehouse"
+ },
+ {
+  "name": "冷鏈倉儲",
+  "cat": "realestate",
+  "status": "draft",
+  "id": "cold-chain-storage"
+ },
+ {
+  "name": "共享辦公室（經營者端）",
+  "cat": "realestate",
+  "status": "draft",
+  "id": "coworking-space"
+ },
+ {
+  "name": "商務中心（虛擬辦公室＋小辦公室）",
+  "cat": "realestate",
+  "status": "draft",
+  "id": "business-center"
+ },
+ {
+  "name": "攝影棚出租（時租）",
+  "cat": "realestate",
+  "status": "draft",
+  "id": "photo-studio-rental"
+ },
+ {
+  "name": "會議室時租",
+  "cat": "realestate",
+  "status": "draft",
+  "id": "meeting-room-by-the-hour"
+ },
+ {
+  "name": "教室時租",
+  "cat": "realestate",
+  "status": "draft",
+  "id": "classroom-rental"
+ },
+ {
+  "name": "雲端廚房（共享廚房出租）",
+  "cat": "realestate",
+  "status": "draft",
+  "id": "cloud-kitchen"
+ },
+ {
+  "name": "廠辦出租",
+  "cat": "realestate",
+  "status": "draft",
+  "id": "office-factory-rental"
+ },
+ {
+  "name": "農地出租",
+  "cat": "realestate",
+  "status": "draft",
+  "id": "farmland-lease"
+ },
+ {
+  "name": "建地出租（短期與標租）",
+  "cat": "realestate",
+  "status": "draft",
+  "id": "building-land-lease"
+ },
+ {
+  "name": "工業地出租",
+  "cat": "realestate",
+  "status": "draft",
+  "id": "industrial-land-lease"
+ },
+ {
+  "name": "地上權設定（地主端）",
+  "cat": "realestate",
+  "status": "draft",
+  "id": "surface-rights"
+ },
+ {
+  "name": "廣告牆面與屋頂看板出租",
+  "cat": "realestate",
+  "status": "draft",
+  "id": "billboard-wall"
+ },
+ {
+  "name": "屋頂或土地出租給光電業者",
+  "cat": "realestate",
+  "status": "draft",
+  "id": "solar-site-lease"
+ },
+ {
+  "name": "租賃代管服務（經營代管業）",
+  "cat": "realestate",
+  "status": "draft",
+  "id": "rental-management-service"
+ },
+ {
+  "name": "自助寄物櫃",
+  "cat": "realestate",
+  "status": "draft",
+  "id": "self-service-lockers"
+ },
+ {
+  "name": "共享工作室（美業等）",
+  "cat": "realestate",
+  "status": "draft",
+  "id": "shared-studio"
+ },
+ {
+  "name": "海外 REITs",
+  "cat": "realestate",
+  "status": "draft",
+  "id": "overseas-reits"
+ },
+ {
+  "name": "不動產基金（私募／REITs 基金）",
+  "cat": "realestate",
+  "status": "draft",
+  "id": "real-estate-fund"
+ },
+ {
+  "name": "汽車出租（租賃業）",
+  "cat": "business",
+  "status": "draft",
+  "id": "car-rental"
+ },
+ {
+  "name": "豪華車出租",
+  "cat": "business",
+  "status": "draft",
+  "id": "luxury-car-rental"
+ },
+ {
+  "name": "機車出租",
+  "cat": "business",
+  "status": "draft",
+  "id": "scooter-rental"
+ },
+ {
+  "name": "露營車出租",
+  "cat": "business",
+  "status": "draft",
+  "id": "campervan-rental"
+ },
+ {
+  "name": "電動自行車與電動三輪車出租",
+  "cat": "business",
+  "status": "draft",
+  "id": "e-bike-rental"
+ },
+ {
+  "name": "小貨車出租",
+  "cat": "business",
+  "status": "draft",
+  "id": "truck-rental"
+ },
+ {
+  "name": "船舶與遊艇出租",
+  "cat": "business",
+  "status": "draft",
+  "id": "vessel-leasing"
+ },
+ {
+  "name": "貨櫃出租",
+  "cat": "business",
+  "status": "draft",
+  "id": "container-leasing"
+ },
+ {
+  "name": "航空器租賃",
+  "cat": "business",
+  "status": "draft",
+  "id": "aircraft-leasing"
+ },
+ {
+  "name": "堆高機出租",
+  "cat": "business",
+  "status": "draft",
+  "id": "forklift-rental"
+ },
+ {
+  "name": "吊車出租",
+  "cat": "business",
+  "status": "draft",
+  "id": "crane-rental"
+ },
+ {
+  "name": "高空作業車出租",
+  "cat": "business",
+  "status": "draft",
+  "id": "aerial-work-platform"
+ },
+ {
+  "name": "發電機出租",
+  "cat": "business",
+  "status": "draft",
+  "id": "generator-rental"
+ },
+ {
+  "name": "空壓機出租",
+  "cat": "business",
+  "status": "draft",
+  "id": "air-compressor-rental"
+ },
+ {
+  "name": "CNC 工具機租賃（融資租賃）",
+  "cat": "business",
+  "status": "draft",
+  "id": "cnc-machine-leasing"
+ },
+ {
+  "name": "半導體設備租賃",
+  "cat": "business",
+  "status": "draft",
+  "id": "semiconductor-tool-leasing"
+ },
+ {
+  "name": "測量儀器出租",
+  "cat": "business",
+  "status": "draft",
+  "id": "survey-instrument-rental"
+ },
+ {
+  "name": "鷹架與施工架出租",
+  "cat": "business",
+  "status": "draft",
+  "id": "scaffolding-rental"
+ },
+ {
+  "name": "相機鏡頭出租",
+  "cat": "business",
+  "status": "draft",
+  "id": "lens-rental"
+ },
+ {
+  "name": "無人機出租",
+  "cat": "business",
+  "status": "draft",
+  "id": "drone-rental"
+ },
+ {
+  "name": "音響設備出租",
+  "cat": "business",
+  "status": "draft",
+  "id": "pa-system-rental"
+ },
+ {
+  "name": "燈光設備出租",
+  "cat": "business",
+  "status": "draft",
+  "id": "lighting-rental"
+ },
+ {
+  "name": "電腦出租（含企業 DaaS）",
+  "cat": "business",
+  "status": "draft",
+  "id": "computer-rental"
+ },
+ {
+  "name": "GPU 算力出租",
+  "cat": "business",
+  "status": "draft",
+  "id": "gpu-compute-rental"
+ },
+ {
+  "name": "伺服器出租（主機代管與 VPS）",
+  "cat": "business",
+  "status": "draft",
+  "id": "server-rental"
+ },
+ {
+  "name": "醫療設備租賃",
+  "cat": "business",
+  "status": "draft",
+  "id": "medical-equipment-leasing"
+ },
+ {
+  "name": "長照輔具租賃（特約單位）",
+  "cat": "business",
+  "status": "draft",
+  "id": "rehab-aid-rental"
+ },
+ {
+  "name": "器材託租（交給租賃店代租）",
+  "cat": "business",
+  "status": "draft",
+  "id": "consignment-gear-rental"
+ },
+ {
+  "name": "露營裝備出租",
+  "cat": "business",
+  "status": "draft",
+  "id": "camping-gear-rental"
+ },
+ {
+  "name": "運動器材出租（自行車、SUP 等）",
+  "cat": "business",
+  "status": "draft",
+  "id": "sports-gear-rental"
+ },
+ {
+  "name": "高爾夫球具出租",
+  "cat": "business",
+  "status": "draft",
+  "id": "golf-club-rental"
+ },
+ {
+  "name": "嬰兒用品出租",
+  "cat": "business",
+  "status": "draft",
+  "id": "baby-gear-rental"
+ },
+ {
+  "name": "家電出租（以租代買）",
+  "cat": "business",
+  "status": "draft",
+  "id": "appliance-rental"
+ },
+ {
+  "name": "家具出租",
+  "cat": "business",
+  "status": "draft",
+  "id": "furniture-rental"
+ },
+ {
+  "name": "樂器出租（鋼琴等）",
+  "cat": "business",
+  "status": "draft",
+  "id": "instrument-rental"
+ },
+ {
+  "name": "電玩主機出租",
+  "cat": "business",
+  "status": "draft",
+  "id": "game-console-rental"
+ },
+ {
+  "name": "精品包出租",
+  "cat": "business",
+  "status": "draft",
+  "id": "luxury-bag-rental"
+ },
+ {
+  "name": "婚紗與禮服出租",
+  "cat": "business",
+  "status": "draft",
+  "id": "wedding-dress-rental"
+ },
+ {
+  "name": "活動設備出租（帳篷、桌椅）",
+  "cat": "business",
+  "status": "draft",
+  "id": "event-equipment-rental"
+ },
+ {
+  "name": "DIY 與專業工具出租",
+  "cat": "business",
+  "status": "draft",
+  "id": "diy-tool-rental"
+ },
+ {
+  "name": "自助洗車場",
+  "cat": "business",
+  "status": "draft",
+  "id": "self-service-car-wash"
+ },
+ {
+  "name": "空地自助停車場",
+  "cat": "business",
+  "status": "draft",
+  "id": "self-service-parking-lot"
+ },
+ {
+  "name": "無人商店（含夾娃娃機店）",
+  "cat": "business",
+  "status": "draft",
+  "id": "unmanned-store"
+ },
+ {
+  "name": "自助寵物洗澡",
+  "cat": "business",
+  "status": "draft",
+  "id": "self-service-pet-wash"
+ },
+ {
+  "name": "共享行動電源場域",
+  "cat": "business",
+  "status": "draft",
+  "id": "power-bank-kiosk-host"
+ },
+ {
+  "name": "自動咖啡販賣機",
+  "cat": "business",
+  "status": "draft",
+  "id": "automated-coffee-kiosk"
+ },
+ {
+  "name": "自動製冰販賣機",
+  "cat": "business",
+  "status": "draft",
+  "id": "ice-vending"
+ },
+ {
+  "name": "自動加水站",
+  "cat": "business",
+  "status": "draft",
+  "id": "water-refill-station"
+ },
+ {
+  "name": "地面型太陽光電",
+  "cat": "business",
+  "status": "draft",
+  "id": "ground-mounted-solar"
+ },
+ {
+  "name": "合規漁電共生（魚塭地主）",
+  "cat": "business",
+  "status": "draft",
+  "id": "aquavoltaics"
+ },
+ {
+  "name": "儲能參與電力交易",
+  "cat": "business",
+  "status": "draft",
+  "id": "energy-storage"
+ },
+ {
+  "name": "再生能源憑證（T-REC）",
+  "cat": "business",
+  "status": "draft",
+  "id": "renewable-energy-certificates"
+ },
+ {
+  "name": "小型水力發電",
+  "cat": "business",
+  "status": "draft",
+  "id": "small-hydro"
+ },
+ {
+  "name": "風力發電專案",
+  "cat": "business",
+  "status": "draft",
+  "id": "wind-project"
+ },
+ {
+  "name": "節能績效保證合約（ESCO）",
+  "cat": "business",
+  "status": "draft",
+  "id": "energy-performance-contract"
+ },
+ {
+  "name": "換電站場地出租",
+  "cat": "business",
+  "status": "draft",
+  "id": "battery-swap-site-lease"
+ },
+ {
+  "name": "農機出租與代耕",
+  "cat": "business",
+  "status": "draft",
+  "id": "farm-machinery-rental"
+ },
+ {
+  "name": "溫網室出租",
+  "cat": "business",
+  "status": "draft",
+  "id": "greenhouse-lease"
+ },
+ {
+  "name": "魚塭與養殖設施出租",
+  "cat": "business",
+  "status": "draft",
+  "id": "aquaculture-facility"
+ },
+ {
+  "name": "冷藏冷凍倉出租",
+  "cat": "business",
+  "status": "draft",
+  "id": "cold-storage-rental"
+ },
+ {
+  "name": "穀物乾燥設備代烘",
+  "cat": "business",
+  "status": "draft",
+  "id": "drying-equipment"
+ },
+ {
+  "name": "果園出租與果樹認養",
+  "cat": "business",
+  "status": "draft",
+  "id": "orchard-rights"
+ },
+ {
+  "name": "智慧農業設備（租賃或服務）",
+  "cat": "business",
+  "status": "draft",
+  "id": "smart-farm-equipment"
+ },
+ {
+  "name": "灌溉設備",
+  "cat": "business",
+  "status": "draft",
+  "id": "irrigation-equipment"
+ },
+ {
+  "name": "農產加工設備（代工）",
+  "cat": "business",
+  "status": "draft",
+  "id": "agri-processing-equipment"
+ },
+ {
+  "name": "農業企業股權",
+  "cat": "business",
+  "status": "draft",
+  "id": "agribusiness-equity"
+ },
+ {
+  "name": "電子書自出版",
+  "cat": "digital",
+  "status": "draft",
+  "id": "e-book"
+ },
+ {
+  "name": "付費電子報",
+  "cat": "digital",
+  "status": "draft",
+  "id": "paid-newsletter"
+ },
+ {
+  "name": "會員制知識庫",
+  "cat": "digital",
+  "status": "draft",
+  "id": "membership-knowledge-base"
+ },
+ {
+  "name": "Notion 模板",
+  "cat": "digital",
+  "status": "draft",
+  "id": "notion-templates"
+ },
+ {
+  "name": "AI 提示詞包",
+  "cat": "digital",
+  "status": "draft",
+  "id": "ai-prompt-packs"
+ },
+ {
+  "name": "設計素材",
+  "cat": "digital",
+  "status": "draft",
+  "id": "design-assets"
+ },
+ {
+  "name": "簡報模板",
+  "cat": "digital",
+  "status": "draft",
+  "id": "slide-templates"
+ },
+ {
+  "name": "付費研究報告",
+  "cat": "digital",
+  "status": "draft",
+  "id": "research-reports"
+ },
+ {
+  "name": "SaaS 訂閱軟體",
+  "cat": "digital",
+  "status": "draft",
+  "id": "saas"
+ },
+ {
+  "name": "手機 App",
+  "cat": "digital",
+  "status": "draft",
+  "id": "mobile-app"
+ },
+ {
+  "name": "瀏覽器擴充功能",
+  "cat": "digital",
+  "status": "draft",
+  "id": "browser-extension"
+ },
+ {
+  "name": "WordPress 外掛",
+  "cat": "digital",
+  "status": "draft",
+  "id": "wordpress-plugin"
+ },
+ {
+  "name": "網站模板",
+  "cat": "digital",
+  "status": "draft",
+  "id": "website-templates"
+ },
+ {
+  "name": "白牌軟體授權",
+  "cat": "digital",
+  "status": "draft",
+  "id": "white-label-software"
+ },
+ {
+  "name": "付費 API",
+  "cat": "digital",
+  "status": "draft",
+  "id": "paid-api"
+ },
+ {
+  "name": "資料庫授權",
+  "cat": "digital",
+  "status": "draft",
+  "id": "data-licensing"
+ },
+ {
+  "name": "AI Agent 服務",
+  "cat": "digital",
+  "status": "draft",
+  "id": "ai-agent"
+ },
+ {
+  "name": "自動化工作流程授權",
+  "cat": "digital",
+  "status": "draft",
+  "id": "workflow-licensing"
+ },
+ {
+  "name": "LINE 貼圖",
+  "cat": "digital",
+  "status": "draft",
+  "id": "line-stickers"
+ },
+ {
+  "name": "書籍版稅",
+  "cat": "digital",
+  "status": "draft",
+  "id": "book-royalties"
+ },
+ {
+  "name": "音樂版稅",
+  "cat": "digital",
+  "status": "draft",
+  "id": "music-royalties"
+ },
+ {
+  "name": "專利授權",
+  "cat": "digital",
+  "status": "draft",
+  "id": "patent-licensing"
+ },
+ {
+  "name": "技術移轉",
+  "cat": "digital",
+  "status": "draft",
+  "id": "technology-transfer"
+ },
+ {
+  "name": "商標授權",
+  "cat": "digital",
+  "status": "draft",
+  "id": "trademark-licensing"
+ },
+ {
+  "name": "角色 IP 授權",
+  "cat": "digital",
+  "status": "draft",
+  "id": "character-ip-licensing"
+ },
+ {
+  "name": "字型授權",
+  "cat": "digital",
+  "status": "draft",
+  "id": "font-licensing"
+ },
+ {
+  "name": "工業設計授權",
+  "cat": "digital",
+  "status": "draft",
+  "id": "industrial-design-licensing"
+ },
+ {
+  "name": "影片素材授權",
+  "cat": "digital",
+  "status": "draft",
+  "id": "stock-footage"
+ },
+ {
+  "name": "網站廣告收入",
+  "cat": "digital",
+  "status": "draft",
+  "id": "website-ads"
+ },
+ {
+  "name": "電商聯盟分潤",
+  "cat": "digital",
+  "status": "draft",
+  "id": "e-commerce-revenue-share"
+ },
+ {
+  "name": "Podcast",
+  "cat": "digital",
+  "status": "draft",
+  "id": "podcast"
+ },
+ {
+  "name": "網域出租與租購",
+  "cat": "digital",
+  "status": "draft",
+  "id": "domain-leasing"
+ },
+ {
+  "name": "加盟權利金",
+  "cat": "digital",
+  "status": "draft",
+  "id": "franchise-royalties"
+ },
+ {
+  "name": "經營權委託與授權",
+  "cat": "digital",
+  "status": "draft",
+  "id": "operating-rights-licensing"
+ },
+ {
+  "name": "未上市企業股權（被動持股）",
+  "cat": "digital",
+  "status": "draft",
+  "id": "private-company-equity"
+ },
+ {
+  "name": "私募股權基金",
+  "cat": "digital",
+  "status": "draft",
+  "id": "private-equity"
+ },
+ {
+  "name": "FCN 固定配息結構型商品",
+  "cat": "finance",
+  "status": "draft",
+  "id": "fixed-coupon-note"
+ },
+ {
+  "name": "股權連結票據（ELN／RCN）",
+  "cat": "finance",
+  "status": "draft",
+  "id": "equity-linked-note"
+ },
+ {
+  "name": "自動提前贖回商品（Autocallable／Phoenix）",
+  "cat": "finance",
+  "status": "draft",
+  "id": "autocallable-note"
+ },
+ {
+  "name": "保本型結構型商品",
+  "cat": "finance",
+  "status": "draft",
+  "id": "principal-protected-note"
+ },
+ {
+  "name": "雙元貨幣投資（DCI）",
+  "cat": "finance",
+  "status": "draft",
+  "id": "dual-currency-investment"
+ },
+ {
+  "name": "設備融資租賃",
+  "cat": "finance",
+  "status": "draft",
+  "id": "equipment-finance-lease"
+ },
+ {
   "name": "市值型 ETF 配息",
   "cat": "finance",
   "status": "pending",

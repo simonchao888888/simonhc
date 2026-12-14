@@ -42,7 +42,7 @@
 
 ## 每次執行的流程
 
-1. 取 `crawl_plan.json` 裡前幾片 `pending`，逐片搜尋、核對、寫入。
+1. 取 `crawl_plan.json` 裡前幾片 `pending`，逐片搜尋、核對、寫入。`leads` 是前次排程看到但沒能查完的線索，有空先查；查完收錄或確認不收就從清單移除。每次執行的網頁搜尋額度約 200 次（2026-12-13 實測，含平行子任務），10 片的必搜關鍵字約 110 次，其餘留給找第二來源。
 2. 每片做完把 `status` 改成 `done`，填 `done_at`、`queries`（搜尋次數）、`added`（新增件數）、`note`。
 3. 在 `riskmap/` 執行：`python3 -m pipeline.run build`、`python3 -m pipeline.data_audit`（刪掉 `docs/_audit_tables.md`）、`python3 site/build_site.py`、`python3 -m pytest -q tests/test_pipeline.py tests/test_dedupe.py tests/test_ops_scripts.py`、`bash tests/ops_e2e.sh`。
 4. 任何一項失敗：先修資料（多半是格式或地址太細）；修不好就移除當天新增的那筆，不硬推。

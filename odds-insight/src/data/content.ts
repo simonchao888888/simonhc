@@ -99,6 +99,8 @@ export const MYTHS: Myth[] = [
 
 export interface Correction { date: string; version: string; scope: string; before: string; after: string; reason: string; sources: string[]; severity: '重大' | '一般' }
 export const CHANGELOG: Correction[] = [
+  { date: '2026-12-11', version: 'V4.2', scope: '新增優勢玩家經典案例', before: 'AP 理論研究頁只有 Thorp 一段歷史', after: '12 個案例時間軸與詳頁（Thorp、Thorp 與 Shannon、Eudaemons、MIT 團隊、Uston 判決、Benter、Mandel、Srivastava、Selbee、Don Johnson、Ivey 判決、Libratus／Pluribus），每案附「後來怎麼了」與來源', reason: '同時收錄失敗、被判作弊與主動通報的案例，避免只呈現成功故事（倖存者偏差）；不提供任何可重複操作的步驟。', sources: [], severity: '一般' },
+  { date: '2026-12-11', version: 'V4.2', scope: '新增德州牌局復刻', before: '德州撲克頁只有起手牌組合數', after: '5 手世界大賽名局逐街精確勝率、轉牌補牌、先猜再看答案，以及可自己排牌的精確勝率工具；新增 5 個辭典詞條', reason: '勝率以完整枚舉計算，網站引擎、C 求解器與 Python 三套寫法逐數相同；不提供即時牌局建議。', sources: [], severity: '一般' },
   { date: '2026-12-11', version: 'V4.1', scope: '全站閱讀方式', before: '研究頁只有「初學者／研究模式」兩種，首頁一開始就是大量統計數字', after: '每個研究頁改為「30 秒看懂／3 分鐘理解／專業研究」三種深度並記住偏好；首頁改為問題式入口，專業儀表板移到下方', reason: '讓沒有數學背景的讀者也能理解，研究深度不降低。三種深度共用同一份研究資料庫的數字。', sources: [], severity: '一般' },
   { date: '2026-12-11', version: 'V4.1', scope: '新增勝算問答與博弈數學辭典', before: '無', after: '20 題完整問答（第一階段目錄 100 題）、52 個辭典詞條、全站術語點擊說明', reason: '以一般人的問題為入口；問答為預先撰寫的研究內容，不是即時 AI 回答。', sources: [], severity: '一般' },
   { date: '2026-12-11', version: 'V4.1', scope: '用語與文章結構', before: '文章以研究摘要為主；部分文字寫死百分比', after: '已發布文章改為「問題→故事→例子→圖表→實驗→結論→迷思→測驗→公式→來源」結構；白話內容的研究數字一律由研究資料庫填入', reason: '避免白話版與專業版各自寫出不同數字。', sources: [], severity: '一般' },

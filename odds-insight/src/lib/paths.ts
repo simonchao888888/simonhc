@@ -7,6 +7,8 @@ import { TOOLS } from '../components/tools';
 import { RESULT_SPECS } from '../engine/registry';
 import { ASKS } from '../data/faq';
 import { GLOSSARY } from '../data/glossary';
+import { AP_CASES } from '../data/ap-cases';
+import { REPLAYS } from '../data/holdem-replays';
 
 export function allPaths(): string[] {
   const statics = ROUTES.map(([p]) => p).filter((p) => !p.includes(':'));
@@ -20,6 +22,8 @@ export function allPaths(): string[] {
     ...LESSONS.map((l) => `/academy/${l.slug}`),
     ...ASKS.map((a) => `/ask/${a.slug}`),
     ...GLOSSARY.map((g) => `/dictionary/${g.id}`),
+    ...AP_CASES.map((c) => `/advantage-play/${c.slug}`),
+    ...REPLAYS.map((r) => `/holdem-replay/${r.slug}`),
     '/404',
   ];
 }

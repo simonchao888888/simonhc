@@ -1,0 +1,8 @@
+{
+ "policy": "不新增付費 API、不建立無限循環背景任務；研究代理人只在工作階段內執行。",
+ "paid_services_added": [],
+ "runs": [
+  {"date": "2026-12-13", "what": "V10 研究代理人 4 個（金融／不動產交通／設備自助農業／數位能源）＋首席研究員", "paid_api": false,
+   "limits_hit": "本輪 WebSearch 共用額度 200 次用完，76 個模式國際比較待補搜", "background_jobs_left_running": 0}
+ ]
+}

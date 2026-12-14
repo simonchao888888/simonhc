@@ -251,6 +251,48 @@
   "w": 1200,
   "h": 750
  },
+ "fixed-coupon-note": {
+  "file": "/pi-img/f-fixed-coupon-note.svg",
+  "subject": "FCN 固定配息結構型商品收入流程圖：投入外幣本金→發行機構債務＋賣出賣權→固定票息",
+  "license": "本站自製",
+  "w": 1200,
+  "h": 750
+ },
+ "equity-linked-note": {
+  "file": "/pi-img/f-equity-linked-note.svg",
+  "subject": "股權連結票據（ELN／RCN）收入流程圖：投入本金→折價買票據＋賣出賣權→票息／折價收益",
+  "license": "本站自製",
+  "w": 1200,
+  "h": 750
+ },
+ "autocallable-note": {
+  "file": "/pi-img/f-autocallable-note.svg",
+  "subject": "自動提前贖回商品（Autocallable）收入流程圖：投入本金→條件票息＋自動贖回→達標才配息",
+  "license": "本站自製",
+  "w": 1200,
+  "h": 750
+ },
+ "principal-protected-note": {
+  "file": "/pi-img/f-principal-protected-note.svg",
+  "subject": "保本型結構型商品收入流程圖：投入本金→零息債券＋買入選擇權→到期保本＋參與率",
+  "license": "本站自製",
+  "w": 1200,
+  "h": 750
+ },
+ "dual-currency-investment": {
+  "file": "/pi-img/f-dual-currency-investment.svg",
+  "subject": "雙元貨幣投資收入流程圖：存入外幣→賣出匯率選擇權→較高利息",
+  "license": "本站自製",
+  "w": 1200,
+  "h": 750
+ },
+ "equipment-finance-lease": {
+  "file": "/pi-img/f-equipment-finance-lease.svg",
+  "subject": "設備融資租賃收入流程圖：購入設備→出租給企業分期收款→租賃利差",
+  "license": "本站自製",
+  "w": 1200,
+  "h": 750
+ },
  "cash-secured-put": {
   "file": "/pi-img/f-cash-secured-put.svg",
   "subject": "現金擔保賣權收入流程圖：準備現金→賣出賣權→權利金",

@@ -1,3 +1,4 @@
+import { ApCases } from './advantage';
 import { useMemo, useState } from 'react';
 import { Link, useSeo } from '../lib/router';
 import { ReadingSwitch, useLevel, Rich, plainText, Paper, Per100, PicView, MiniQuiz, Term } from '../components/learn';
@@ -48,7 +49,7 @@ export function MathHub() {
         <div className="grid gap-6 lg:grid-cols-2">
           <Panel className="p-5"><BarList rows={grades.map(({ g, n }) => ({ label: <span className="flex items-center gap-2"><GradeBadge g={g} compact />{GRADE_INFO[g].desc}</span>, value: n, tone: g === 'S' ? 'gold' : g === 'D' ? 'red' : 'blue' }))} format={(v) => `${v}`} unit=" 項" /></Panel>
           <div className="grid gap-3 sm:grid-cols-2">
-            {[['/games', '全球遊戲百科', `${CATEGORIES.length} 大類、${CATEGORIES.flatMap((c) => c.topics).length} 個研究主題`], ['/rules', '規則版本資料庫', `${RESULT_SPECS.length} 個已計算的規則版本`], ['/research', '數學研究報告', '可重現推導'], ['/compare', '數據比較中心', '規則差異並排'], ['/advantage-play', 'AP 理論研究', '歷史與定義'], ['/methodology', '研究方法', '流程與評級']].map(([to, t, d]) => (
+            {[['/games', '全球遊戲百科', `${CATEGORIES.length} 大類、${CATEGORIES.flatMap((c) => c.topics).length} 個研究主題`], ['/rules', '規則版本資料庫', `${RESULT_SPECS.length} 個已計算的規則版本`], ['/research', '數學研究報告', '可重現推導'], ['/compare', '數據比較中心', '規則差異並排'], ['/advantage-play', 'AP 理論研究', '歷史、定義與 12 個經典案例'], ['/holdem-replay', '德州牌局復刻', '世界大賽名局逐街勝率'], ['/methodology', '研究方法', '流程與評級']].map(([to, t, d]) => (
               <Link key={to} to={to} className="group rounded-xl border border-line bg-panel p-4 hover:border-gold"><div className="font-semibold group-hover:text-gold">{t}</div><div className="text-sm text-mute">{d}</div></Link>
             ))}
           </div>
@@ -201,7 +202,7 @@ function Special({ slug, mode }: { slug: string; mode: 'basic' | 'research' }) {
   }
   if (slug === 'texas-holdem') {
     const f = HOLDEM_FACTS();
-    return <Panel className="p-5"><div className="mb-3 font-semibold">起手牌組合數學</div><dl className="grid gap-3 sm:grid-cols-2">{[['起手牌組合', f.startingHands.toLocaleString()], ['口袋對子', `${f.pocketPair.toString()} ≈ ${fmtPct(f.pocketPair.toNumber(), 2)}`], ['口袋 AA', `${f.pocketAces.toString()} ≈ ${fmtPct(f.pocketAces.toNumber(), 3)}`], ['同花起手', `${f.suited.toString()} ≈ ${fmtPct(f.suited.toNumber(), 2)}`], ['持對子翻牌中三條以上', fmtPct(f.setOnFlop.toNumber(), 2)]].map(([k, v]) => <div key={k}><dt className="text-xs text-mute">{k}</dt><dd className="num m-0">{v}</dd></div>)}</dl></Panel>;
+    return <Panel className="p-5"><div className="mb-3 font-semibold">起手牌組合數學</div><dl className="grid gap-3 sm:grid-cols-2">{[['起手牌組合', f.startingHands.toLocaleString()], ['口袋對子', `${f.pocketPair.toString()} ≈ ${fmtPct(f.pocketPair.toNumber(), 2)}`], ['口袋 AA', `${f.pocketAces.toString()} ≈ ${fmtPct(f.pocketAces.toNumber(), 3)}`], ['同花起手', `${f.suited.toString()} ≈ ${fmtPct(f.suited.toNumber(), 2)}`], ['持對子翻牌中三條以上', fmtPct(f.setOnFlop.toNumber(), 2)]].map(([k, v]) => <div key={k}><dt className="text-xs text-mute">{k}</dt><dd className="num m-0">{v}</dd></div>)}</dl><div className="mt-4 flex flex-wrap gap-2"><Btn variant="ghost" to="/holdem-replay">德州牌局復刻：世界大賽名局逐街勝率</Btn><Btn variant="quiet" to="/holdem-replay/custom">自己排一手牌</Btn></div></Panel>;
   }
   return null;
 }
@@ -237,7 +238,7 @@ export function GameDetail({ slug }: { slug: string }) {
         </Wrap>
         {(!p || lv === 'pro') && <div className="border-t border-line"><Wrap><nav aria-label="頁內導覽" className="scroll-x flex gap-1 py-2">{nav.map(([h, t]) => <a key={h} href={`#${h}`} onClick={(e) => { e.preventDefault(); document.getElementById(h)?.scrollIntoView({ behavior: 'smooth' }); }} className="flex min-h-[40px] shrink-0 items-center rounded-md px-3 text-sm text-mute hover:text-ink">{t}</a>)}</nav></Wrap></div>}
       </header>
-      <Wrap className="pt-6"><Conditions g={g} p={p} /></Wrap>
+      <Wrap className="pt-6"><Conditions g={g} p={p} />{g.slug === 'texas-holdem' && <Link to="/holdem-replay" className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-gold/40 bg-panel p-4 hover:border-gold"><span><span className="block font-semibold">德州牌局復刻：世界大賽名局，一條街一條街算勝率</span><span className="text-sm text-mute">1988 陳強、2003 Moneymaker 詐唬、2005 Hachem 7-3……三套程式逐數驗證</span></span><span className="text-sm text-gold">開始看 →</span></Link>}</Wrap>
       {p && lv !== 'pro' ? <PlainBody p={p} g={g} lv={lv} /> : (
 
       <Wrap className="space-y-14 py-10">
@@ -466,6 +467,7 @@ export function AdvantagePlay() {
           <Panel className="p-5"><div className="mb-2 font-semibold">來源</div><SourceLinks ids={['uci-thorp', 'thorp-kelly']} /></Panel>
         </div>
       </Wrap>
+      <Wrap className="pb-14"><ApCases /></Wrap>
     </>
   );
 }

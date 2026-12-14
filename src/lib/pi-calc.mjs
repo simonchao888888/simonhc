@@ -436,6 +436,230 @@ export const CALCS = {
     },
     std: (p, rows) => ({ rev: null, op: null, econ: null, prin: rows[0].v, years: rows[1].v }),
   },
+
+  // ───────── V10 新增模型（共用 R() 格式；每個模型都在 tests/calc10.test.mjs 驗算） ─────────
+  compound: {
+    title: '定存複利計算機', nature: 'inv', desc: '每年利息再存入的複利終值；利息所得要課稅，實質報酬再扣通膨。',
+    inputs: [['principal', '本金', 1000000, 10000, '元', 10000, 100000000], ['rate', '年利率', 1.7, 0.05, '%', 0, 10], ['years', '年數', 10, 1, '年', 1, 50], ['marginal', '邊際稅率', 5, 1, '%', 0, 40], ['inflation', '通膨率', 2, 0.1, '%', 0, 10]],
+    driver: ['rate', 1, '年利率'],
+    formula: ['稅後年利率 = 年利率 × (1 − 邊際稅率)', '終值 = 本金 × (1 + 稅後年利率)^年數', '實質終值 = 終值 ÷ (1 + 通膨)^年數'],
+    run: (p) => {
+      const r = p.rate / 100 * (1 - p.marginal / 100), fv = p.principal * Math.pow(1 + r, p.years), real = fv / Math.pow(1 + p.inflation / 100, p.years);
+      return [R('稅後終值', fv), R('累積稅後利息', fv - p.principal), R('第一年稅後利息', p.principal * r), R('實質購買力終值', real, 'money', real < p.principal ? 'warn' : 'income'), R('實質購買力變化', real - p.principal, 'money', real < p.principal ? 'warn' : 'income')];
+    },
+    std: (p, rows) => ({ rev: rows[2].v, op: rows[2].v, econ: rows[2].v - p.principal * p.inflation / 100, prin: null }),
+  },
+  ytm: {
+    title: '債券到期殖利率（YTM）計算機', nature: 'inv', desc: '用買進價格、票面利率與剩餘年限反推持有到期的年化報酬（不含違約與再投資風險）。溢價買進時，到期殖利率會低於票面利率。',
+    inputs: [['price', '買進價格（每 100 元面額）', 98, 0.1, '元', 50, 150], ['coupon', '票面利率', 4, 0.05, '%', 0, 15], ['years', '剩餘年限', 5, 0.5, '年', 0.5, 30], ['freq', '每年付息次數', 2, 1, '次', 1, 12]],
+    driver: ['price', -1, '買進價格'],
+    formula: ['價格 = Σ 票息/(1+y/f)^t + 100/(1+y/f)^n（以二分法解 y）', '本期殖利率 = 年票息 ÷ 價格'],
+    run: (p) => {
+      const n = Math.round(p.years * p.freq), c = p.coupon / p.freq, pv = (y) => { let v = 0; for (let t = 1; t <= n; t++) v += c / Math.pow(1 + y / p.freq, t); return v + 100 / Math.pow(1 + y / p.freq, n); };
+      let lo = -0.5, hi = 2; for (let i = 0; i < 200; i++) { const mid = (lo + hi) / 2; if (pv(mid) > p.price) lo = mid; else hi = mid; }
+      const y = (lo + hi) / 2;
+      return [R('到期殖利率（年化）', y, 'pct'), R('本期殖利率', p.coupon / p.price, 'pct'), R('到期價差（每 100 元面額）', 100 - p.price, 'money', 100 - p.price < 0 ? 'warn' : 'principal'), R('提醒', null, 'text', 'warn', '殖利率假設發行人不違約、票息能以相同利率再投資；中途賣出價格會隨利率變動。')];
+    },
+    std: (p, rows) => ({ rev: p.coupon, op: p.coupon, econ: rows[0].v * 100, prin: 100 }),
+  },
+  fcn: {
+    title: 'FCN 固定配息結構型商品到期試算', nature: 'inv', desc: '輸入條款與「最差標的」到期表現，分開看票息收入與本金損益。年化票息不等於預期報酬；完整的路徑模擬與回測見 FCN 研究中心。',
+    inputs: [['principal', '投入本金', 1000000, 10000, '元', 10000, 100000000], ['coupon', '年化票息', 12, 0.5, '%', 0, 40], ['months', '天期', 6, 1, '月', 1, 36], ['strike', '履約價（期初價 %）', 90, 1, '%', 50, 110],
+      ['ki', '敲入價 KI（期初價 %）', 70, 1, '%', 30, 100], ['koMonth', '第幾個月敲出（0＝未敲出）', 0, 1, '月', 0, 36], ['worst', '最差標的到期價（期初 %）', 60, 1, '%', 0, 200], ['kiHit', '期間是否曾跌破 KI（1 是／0 否）', 1, 1, '', 0, 1]],
+    driver: ['worst', 1, '最差標的到期價'],
+    formula: ['持有月數 = 敲出月（若有）否則天期', '票息 = 本金 × 年化票息 × 持有月數 ÷ 12（無條件票息）', '未敲出、曾跌破 KI 且最差標的 < 履約價：本金價值 = 本金 × 最差標的 ÷ 履約價（以履約價接股、按到期價計值）', '其他情況：拿回 100% 本金', '總損益 = 票息 + 本金價值 − 本金'],
+    run: (p) => {
+      const held = p.koMonth > 0 ? Math.min(p.koMonth, p.months) : p.months, cpn = p.principal * p.coupon / 100 * held / 12;
+      const loss = p.koMonth === 0 && p.kiHit >= 1 && p.worst < p.strike, back = loss ? p.principal * p.worst / p.strike : p.principal, total = cpn + back - p.principal;
+      return [R('票息收入（投資收益）', cpn), R('持有月數', held, 'x1', 'principal'), R('到期本金價值（本金返還或接股市值）', back, 'money', loss ? 'warn' : 'principal'), R('本金損益', back - p.principal, 'money', loss ? 'warn' : 'principal'),
+        R('總損益（票息＋本金損益）', total, 'money', total < 0 ? 'warn' : 'income'), R('持有期間實際報酬率', total / p.principal, 'pct', total < 0 ? 'warn' : 'income'), R('年化實際報酬率', (total / p.principal) * 12 / held, 'pct', total < 0 ? 'warn' : 'income'),
+        R('提醒', null, 'text', 'warn', loss ? '已跌破 KI 且低於履約價：以履約價接下最差標的，票息只能部分抵銷損失。' : '未觸發接股；但未計入發行機構違約、匯率與通路費。')];
+    },
+    std: (p, rows) => ({ rev: rows[0].v, op: rows[0].v, econ: rows[4].v, prin: rows[2].v }),
+  },
+  option: {
+    title: '賣出賣權／備兌買權收益計算機', nature: 'inv', desc: 'Sell Put 收權利金、承擔以履約價買股；Covered Call 收權利金、放棄履約價以上的漲幅。權利金是承擔風險的代價，不是利息。',
+    inputs: [['spot', '目前股價', 100, 1, '元', 1, 10000], ['strike', '履約價', 95, 1, '元', 1, 10000], ['premium', '權利金（每股）', 2, 0.1, '元', 0, 1000], ['shares', '股數', 1000, 100, '股', 1, 1000000], ['final', '到期股價', 85, 1, '元', 0, 10000], ['mode', '模式（1 Sell Put／2 Covered Call）', 1, 1, '', 1, 2]],
+    driver: ['final', 1, '到期股價'],
+    formula: ['Sell Put 到期損益 = 權利金 − max(履約價 − 到期價, 0)（每股）', 'Covered Call 到期損益 = (到期價 − 目前價) + 權利金 − max(到期價 − 履約價, 0)（每股）', '所需資金：Sell Put = 履約價 × 股數（現金擔保）；Covered Call = 目前股價 × 股數'],
+    run: (p) => {
+      const put = p.mode === 1, prem = p.premium * p.shares, pay = put ? (p.premium - Math.max(p.strike - p.final, 0)) * p.shares : (p.final - p.spot + p.premium - Math.max(p.final - p.strike, 0)) * p.shares;
+      const capital = (put ? p.strike : p.spot) * p.shares, be = put ? p.strike - p.premium : p.spot - p.premium;
+      return [R('權利金收入', prem), R('所需資金（擔保或持股）', capital, 'money', 'principal'), R('到期總損益', pay, 'money', pay < 0 ? 'warn' : 'income'), R('對所需資金報酬率', pay / capital, 'pct', pay < 0 ? 'warn' : 'income'),
+        R('損益兩平股價', be, 'x1', 'warn'), R('最大獲利', put ? prem : (p.strike - p.spot + p.premium) * p.shares, 'money', 'income')];
+    },
+    std: (p, rows) => ({ rev: rows[0].v, op: rows[0].v, econ: rows[2].v, prin: null }),
+  },
+  sublet: {
+    title: '分租套房（包租）計算機', nature: 'op', desc: '承租整層再隔間分租：要付房東租金、裝修攤提、空房、管理與合法性成本；房東不同意或違規隔間的風險不在數字裡。',
+    inputs: [['masterRent', '付給房東月租', 40000, 1000, '元', 0, 500000], ['rooms', '房間數', 5, 1, '間', 1, 30], ['roomRent', '每間月租', 12000, 500, '元', 1000, 100000], ['occupancy', '出租率', 90, 1, '%', 0, 100],
+      ['fitout', '裝修與家具投入', 600000, 10000, '元', 0, 10000000], ['term', '包租年限（攤提）', 5, 1, '年', 1, 20], ['monthlyCost', '每月水電網路清潔等', 6000, 500, '元', 0, 200000], ['hours', '每月管理時數', 15, 1, '小時', 0, 300]],
+    driver: ['occupancy', 1, '出租率'],
+    formula: ['月收入 = 房間數 × 每間月租 × 出租率', '月營運淨現金流 = 月收入 − 房東租金 − 每月成本', '經濟淨收益（年）= 月淨現金流 × 12 − 裝修 ÷ 包租年限'],
+    run: (p) => {
+      const rev = p.rooms * p.roomRent * p.occupancy / 100, op = rev - p.masterRent - p.monthlyCost, amort = p.fitout / p.term, econ = op * 12 - amort, be = (p.masterRent + p.monthlyCost + amort / 12) / (p.rooms * p.roomRent);
+      return [R('月租金收入', rev), R('付房東與月成本', -(p.masterRent + p.monthlyCost), 'money', 'cost'), R('月營運淨現金流', op, 'money', op >= 0 ? 'income' : 'warn'), R('年經濟淨收益（扣裝修攤提）', econ, 'money', econ >= 0 ? 'income' : 'warn'),
+        R('損益兩平出租率', be, 'pct', 'warn'), R('裝修回本月數', op > 0 ? p.fitout / op : null, 'months', 'warn'), R('時薪換算', p.hours > 0 ? econ / 12 / p.hours : null, 'money', 'warn')];
+    },
+    std: (p, rows) => ({ rev: rows[0].v * 12, op: rows[2].v * 12, econ: rows[3].v, prin: -(p.fitout / p.term) }),
+  },
+  parking: {
+    title: '車位出租計算機', nature: 'rent', desc: '買車位出租：租金扣管理費、地價稅與房屋稅後，再和車位總價比；車位殖利率常低於想像，且轉手較難。',
+    inputs: [['price', '車位總價', 2000000, 50000, '元', 100000, 20000000], ['rent', '月租', 3500, 100, '元', 0, 50000], ['vacancy', '空置月數（每年）', 1, 1, '月', 0, 12], ['fee', '每月管理費', 500, 50, '元', 0, 10000], ['tax', '每年持有稅', 3000, 500, '元', 0, 100000], ['marginal', '租賃所得稅率（邊際）', 5, 1, '%', 0, 40]],
+    driver: ['rent', 1, '月租'],
+    formula: ['年租金 = 月租 × (12 − 空置月數)', '淨收入 = 年租金 − 管理費 × 12 − 持有稅', '租賃所得稅 ≈ 年租金 × (1 − 43% 必要費用) × 邊際稅率', '淨收益率 = 稅後淨收入 ÷ 總價'],
+    run: (p) => {
+      const g = p.rent * (12 - p.vacancy), net = g - p.fee * 12 - p.tax, t = g * (1 - RENT_EXPENSE) * p.marginal / 100, after = net - t;
+      return [R('年租金收入', g), R('管理費與持有稅', -(p.fee * 12 + p.tax), 'money', 'cost'), R('所得稅（估）', -t, 'money', 'tax'), R('稅後淨收入', after, 'money', after >= 0 ? 'income' : 'warn'), R('毛收益率', g / p.price, 'pct'), R('稅後淨收益率', after / p.price, 'pct')];
+    },
+    std: (p, rows) => ({ rev: rows[0].v, op: rows[3].v, econ: rows[3].v, prin: null }),
+  },
+  vehicle: {
+    title: '車輛出租計算機', nature: 'rent', desc: '台灣出租車輛須租賃業登記與營業車牌；這裡把保險、牌照、清潔、停車與折舊都算進去。自用車出租營利不合法。',
+    inputs: [['cost', '購車成本', 900000, 10000, '元', 100000, 10000000], ['life', '使用年限', 5, 1, '年', 1, 15], ['residual', '期末殘值', 35, 5, '%', 0, 80], ['daily', '日租金', 2200, 50, '元', 300, 50000], ['days', '每年出租天數', 150, 5, '天', 0, 365],
+      ['perRent', '每次清潔與交車成本', 300, 50, '元', 0, 10000], ['share', '平台或靠行分潤', 20, 5, '%', 0, 70], ['fixed', '每年保險、牌照稅、燃料費、停車、保養', 90000, 5000, '元', 0, 1000000]],
+    driver: ['days', 1, '出租天數'],
+    formula: ['收入 = 日租 × 天數', '營運淨現金流 = 收入 × (1 − 分潤) − 每次成本 × 天數 − 年固定成本', '折舊 = 成本 × (1 − 殘值) ÷ 年限', '經濟淨收益 = 營運淨現金流 − 折舊'],
+    run: (p) => {
+      const rev = p.daily * p.days, op = rev * (1 - p.share / 100) - p.perRent * p.days - p.fixed, depr = p.cost * (1 - p.residual / 100) / p.life, econ = op - depr, unit = p.daily * (1 - p.share / 100) - p.perRent;
+      return [R('年營業收入', rev), R('營運淨現金流', op, 'money', op >= 0 ? 'income' : 'warn'), R('折舊（本金回收）', -depr, 'money', 'principal'), R('經濟淨收益', econ, 'money', econ >= 0 ? 'income' : 'warn'), R('經濟淨收益率', econ / p.cost, 'pct'), R('損益平衡出租天數', unit > 0 ? (p.fixed + depr) / unit : null, 'days', 'warn')];
+    },
+    std: (p, rows) => ({ rev: rows[0].v, op: rows[1].v, econ: rows[3].v, prin: -rows[2].v }),
+  },
+  gpu: {
+    title: 'GPU 算力出租計算機', nature: 'rent', desc: 'GPU 出租看每小時租價、使用率、電費與折舊；租價會隨新世代晶片下滑，折舊年限要保守。',
+    inputs: [['cost', '每張 GPU 含伺服器分攤成本', 1000000, 10000, '元', 10000, 10000000], ['life', '折舊年限', 3, 1, '年', 1, 8], ['residual', '期末殘值', 15, 5, '%', 0, 60], ['rate', '每小時租價', 60, 1, '元', 1, 1000], ['util', '使用率', 60, 1, '%', 0, 100],
+      ['kw', '每張耗電（含散熱）', 1.0, 0.1, 'kW', 0.1, 5], ['power', '電價', 4.5, 0.1, '元/度', 0, 15], ['share', '平台或機房分潤', 20, 1, '%', 0, 70], ['fixed', '每年機櫃與網路', 30000, 1000, '元', 0, 1000000]],
+    driver: ['util', 1, '使用率'],
+    formula: ['出租小時 = 8,760 × 使用率', '收入 = 租價 × 出租小時', '電費 = 耗電 × 8,760 × 電價（機器全年開機）', '營運淨現金流 = 收入 × (1 − 分潤) − 電費 − 年固定', '經濟淨收益 = 營運淨現金流 − 折舊'],
+    run: (p) => {
+      const h = 8760 * p.util / 100, rev = p.rate * h, elec = p.kw * 8760 * p.power, op = rev * (1 - p.share / 100) - elec - p.fixed, depr = p.cost * (1 - p.residual / 100) / p.life, econ = op - depr;
+      return [R('年出租小時', h, 'x1', 'principal'), R('年營業收入', rev), R('電費', -elec, 'money', 'cost'), R('營運淨現金流', op, 'money', op >= 0 ? 'income' : 'warn'), R('折舊（本金回收）', -depr, 'money', 'principal'), R('經濟淨收益', econ, 'money', econ >= 0 ? 'income' : 'warn'), R('經濟淨收益率', econ / p.cost, 'pct')];
+    },
+    std: (p, rows) => ({ rev: rows[1].v, op: rows[3].v, econ: rows[5].v, prin: -rows[4].v }),
+  },
+  carwash: {
+    title: '自助洗車場計算機', nature: 'op', desc: '工位數、每工位每日車次、客單價、水電藥劑、場租與設備汰換；雨季與廢水合規是主要風險。',
+    inputs: [['capex', '設備與土木投入', 3000000, 50000, '元', 100000, 50000000], ['life', '設備年限', 8, 1, '年', 2, 20], ['bays', '工位數', 4, 1, '個', 1, 20], ['cars', '每工位每日車次', 8, 1, '台', 0, 40], ['price', '客單價', 120, 10, '元', 20, 1000],
+      ['varc', '每台水電藥劑', 30, 1, '元', 0, 300], ['rent', '月場租', 60000, 1000, '元', 0, 1000000], ['fixed', '每年維修保險', 150000, 5000, '元', 0, 5000000]],
+    driver: ['cars', 1, '每工位每日車次'],
+    formula: ['年洗車數 = 工位 × 車次 × 365', '營運淨現金流 = 洗車數 × (客單價 − 每台成本) − 月場租 × 12 − 年固定', '經濟淨收益 = 營運淨現金流 − 投入 ÷ 年限'],
+    run: (p) => {
+      const n = p.bays * p.cars * 365, rev = n * p.price, op = n * (p.price - p.varc) - p.rent * 12 - p.fixed, depr = p.capex / p.life, econ = op - depr, unit = p.price - p.varc;
+      return [R('年營業收入', rev), R('營運淨現金流', op, 'money', op >= 0 ? 'income' : 'warn'), R('設備汰換準備', -depr, 'money', 'principal'), R('經濟淨收益', econ, 'money', econ >= 0 ? 'income' : 'warn'), R('損益平衡每工位每日車次', unit > 0 ? (p.rent * 12 + p.fixed + depr) / 365 / p.bays / unit : null, 'x1', 'warn'), R('現金回本年數', op > 0 ? p.capex / op : null, 'years', 'warn')];
+    },
+    std: (p, rows) => ({ rev: rows[0].v, op: rows[1].v, econ: rows[3].v, prin: -rows[2].v }),
+  },
+  vending: {
+    title: '販賣機計算機', nature: 'op', desc: '每日銷量 × 單件毛利，再扣場地分潤或租金、補貨交通與故障；點位決定一切。',
+    inputs: [['capex', '機台成本', 150000, 5000, '元', 10000, 1000000], ['life', '機台年限', 6, 1, '年', 1, 15], ['qty', '每日銷量', 30, 1, '件', 0, 500], ['margin', '每件毛利（售價−進貨）', 12, 1, '元', 0, 500],
+      ['siteShare', '場主分潤（佔營收）', 10, 1, '%', 0, 50], ['price', '平均售價', 30, 1, '元', 1, 1000], ['monthly', '每月電費補貨交通', 3000, 100, '元', 0, 100000]],
+    driver: ['qty', 1, '每日銷量'],
+    formula: ['年毛利 = 每日銷量 × 每件毛利 × 365', '場主分潤 = 銷量 × 售價 × 365 × 分潤比', '營運淨現金流 = 毛利 − 分潤 − 月成本 × 12', '經濟淨收益 = 營運淨現金流 − 機台 ÷ 年限'],
+    run: (p) => {
+      const gm = p.qty * p.margin * 365, share = p.qty * p.price * 365 * p.siteShare / 100, op = gm - share - p.monthly * 12, depr = p.capex / p.life, econ = op - depr;
+      return [R('年營業收入', p.qty * p.price * 365), R('年商品毛利', gm), R('場主分潤', -share, 'money', 'cost'), R('營運淨現金流', op, 'money', op >= 0 ? 'income' : 'warn'), R('機台折舊', -depr, 'money', 'principal'), R('經濟淨收益', econ, 'money', econ >= 0 ? 'income' : 'warn'), R('現金回本年數', op > 0 ? p.capex / op : null, 'years', 'warn')];
+    },
+    std: (p, rows) => ({ rev: rows[0].v, op: rows[3].v, econ: rows[5].v, prin: -rows[4].v }),
+  },
+  storage: {
+    title: '迷你倉計算機', nature: 'op', desc: '櫃位數 × 月租 × 出租率，扣場租、管理、保險與裝修攤提；出租率爬坡期通常要好幾年。',
+    inputs: [['units', '櫃位數', 200, 10, '格', 10, 5000], ['rent', '平均每格月租', 2500, 100, '元', 100, 50000], ['occ', '出租率', 75, 1, '%', 0, 100], ['siteRent', '每月場租', 250000, 5000, '元', 0, 5000000],
+      ['opex', '每月管理保險水電', 60000, 1000, '元', 0, 2000000], ['fitout', '裝修與櫃體投入', 8000000, 100000, '元', 0, 200000000], ['life', '攤提年限', 10, 1, '年', 1, 30]],
+    driver: ['occ', 1, '出租率'],
+    formula: ['年收入 = 櫃位 × 月租 × 出租率 × 12', '營運淨現金流 = 年收入 − (場租 + 管理) × 12', '經濟淨收益 = 營運淨現金流 − 裝修 ÷ 年限', '損益平衡出租率 = (場租 + 管理 + 攤提/12) ÷ (櫃位 × 月租)'],
+    run: (p) => {
+      const rev = p.units * p.rent * p.occ / 100 * 12, op = rev - (p.siteRent + p.opex) * 12, depr = p.fitout / p.life, econ = op - depr;
+      return [R('年營業收入', rev), R('營運淨現金流', op, 'money', op >= 0 ? 'income' : 'warn'), R('裝修攤提', -depr, 'money', 'principal'), R('經濟淨收益', econ, 'money', econ >= 0 ? 'income' : 'warn'), R('損益平衡出租率', (p.siteRent + p.opex + depr / 12) / (p.units * p.rent), 'pct', 'warn')];
+    },
+    std: (p, rows) => ({ rev: rows[0].v, op: rows[1].v, econ: rows[3].v, prin: -rows[2].v }),
+  },
+  solar: {
+    title: '屋頂太陽能計算機', nature: 'op', desc: '裝置容量 × 每 kW 年發電量 × 躉購費率，扣維運、保險、屋頂租金與逆變器更換；發電量每年衰減。',
+    inputs: [['kw', '裝置容量', 20, 1, 'kW', 1, 2000], ['costPerKw', '每 kW 建置成本', 55000, 1000, '元', 10000, 200000], ['yieldKwh', '每 kW 年發電量', 1100, 10, '度', 500, 2000], ['tariff', '躉購費率', 5.5, 0.01, '元/度', 0, 10],
+      ['opex', '年維運保險', 1.5, 0.1, '% 建置成本', 0, 10], ['degr', '每年衰減', 0.5, 0.1, '%', 0, 3], ['years', '契約年限', 20, 1, '年', 5, 30]],
+    driver: ['yieldKwh', 1, '每 kW 年發電量'],
+    formula: ['首年售電 = 容量 × 年發電量 × 費率', '第 t 年售電 = 首年 × (1 − 衰減)^(t−1)', '年營運淨現金流 = 售電 − 建置成本 × 維運比例', '平均經濟淨收益 = 平均淨現金流 − 建置成本 ÷ 契約年限'],
+    run: (p) => {
+      const capex = p.kw * p.costPerKw, first = p.kw * p.yieldKwh * p.tariff, opex = capex * p.opex / 100; let tot = 0; for (let t = 0; t < p.years; t++) tot += first * Math.pow(1 - p.degr / 100, t) - opex;
+      const avg = tot / p.years, depr = capex / p.years;
+      return [R('建置成本', capex, 'money', 'principal'), R('首年售電收入', first), R('首年營運淨現金流', first - opex, 'money', first - opex >= 0 ? 'income' : 'warn'), R('契約期累計淨現金流', tot), R('平均經濟淨收益（年）', avg - depr, 'money', avg - depr >= 0 ? 'income' : 'warn'), R('簡單回本年數', first - opex > 0 ? capex / (first - opex) : null, 'years', 'warn')];
+    },
+    std: (p, rows) => ({ rev: rows[1].v, op: rows[2].v, econ: rows[4].v, prin: rows[0].v / p.years }),
+  },
+  battery: {
+    title: '儲能輔助服務計算機', nature: 'op', desc: '以容量（MW）× 結清價 × 可用時數估輔助服務收入；價格會隨供給增加下降，電池每年衰退。',
+    inputs: [['mw', '容量', 1, 0.1, 'MW', 0.1, 500], ['capexPerMw', '每 MW 建置成本', 30000000, 500000, '元', 1000000, 200000000], ['price', '平均結清價（每 MW‧小時）', 300, 10, '元', 0, 5000], ['avail', '可用率', 95, 1, '%', 0, 100],
+      ['opex', '年維運保險', 2, 0.1, '% 建置成本', 0, 10], ['life', '使用年限', 12, 1, '年', 3, 25]],
+    driver: ['price', 1, '平均結清價'],
+    formula: ['年收入 = 容量 × 結清價 × 8,760 × 可用率', '營運淨現金流 = 收入 − 建置成本 × 維運比例', '經濟淨收益 = 營運淨現金流 − 建置成本 ÷ 年限'],
+    run: (p) => {
+      const capex = p.mw * p.capexPerMw, rev = p.mw * p.price * 8760 * p.avail / 100, op = rev - capex * p.opex / 100, depr = capex / p.life, econ = op - depr;
+      return [R('建置成本', capex, 'money', 'principal'), R('年輔助服務收入', rev), R('營運淨現金流', op, 'money', op >= 0 ? 'income' : 'warn'), R('經濟淨收益', econ, 'money', econ >= 0 ? 'income' : 'warn'), R('經濟淨收益率', econ / capex, 'pct'), R('提醒', null, 'text', 'warn', '結清價為示範值；台灣輔助服務價格隨參與者增加而波動，請以台電電力交易平台公開資料更新。')];
+    },
+    std: (p, rows) => ({ rev: rows[1].v, op: rows[2].v, econ: rows[3].v, prin: rows[0].v / p.life }),
+  },
+  evcharge: {
+    title: '充電樁計算機', nature: 'op', desc: '每日充電度數 × 每度價差，扣電力契約基本費、場地分潤與設備汰換；使用率低時基本費會吃掉獲利。',
+    inputs: [['capex', '設備與電力工程', 800000, 10000, '元', 10000, 20000000], ['life', '設備年限', 8, 1, '年', 2, 15], ['kwhDay', '每日充電度數', 120, 5, '度', 0, 5000], ['sell', '每度售價', 9, 0.1, '元', 0, 30], ['buy', '每度電費成本', 4.5, 0.1, '元', 0, 20],
+      ['basic', '每月電力基本費', 8000, 500, '元', 0, 200000], ['siteShare', '場主分潤（佔營收）', 15, 1, '%', 0, 50], ['maint', '每年維運與平台費', 40000, 1000, '元', 0, 1000000]],
+    driver: ['kwhDay', 1, '每日充電度數'],
+    formula: ['年收入 = 度數 × 售價 × 365', '營運淨現金流 = 度數 × (售價 − 電費) × 365 − 收入 × 分潤 − 基本費 × 12 − 維運', '經濟淨收益 = 營運淨現金流 − 設備 ÷ 年限'],
+    run: (p) => {
+      const rev = p.kwhDay * p.sell * 365, op = p.kwhDay * (p.sell - p.buy) * 365 - rev * p.siteShare / 100 - p.basic * 12 - p.maint, depr = p.capex / p.life, econ = op - depr, unit = (p.sell * (1 - p.siteShare / 100) - p.buy) * 365;
+      return [R('年營業收入', rev), R('營運淨現金流', op, 'money', op >= 0 ? 'income' : 'warn'), R('設備汰換準備', -depr, 'money', 'principal'), R('經濟淨收益', econ, 'money', econ >= 0 ? 'income' : 'warn'), R('損益平衡每日度數', unit > 0 ? (p.basic * 12 + p.maint + depr) / unit : null, 'x1', 'warn')];
+    },
+    std: (p, rows) => ({ rev: rows[0].v, op: rows[1].v, econ: rows[3].v, prin: -rows[2].v }),
+  },
+  saas: {
+    title: 'SaaS 訂閱計算機', nature: 'op', desc: '每月新增客戶、月費、流失率與獲客成本：流失率決定客戶數上限，獲客成本決定能不能賺錢。',
+    inputs: [['price', '每客戶月費', 990, 10, '元', 10, 100000], ['newPerMonth', '每月新增客戶', 30, 1, '個', 0, 10000], ['churn', '每月流失率', 4, 0.1, '%', 0.1, 50], ['cac', '每個客戶獲客成本', 3000, 100, '元', 0, 1000000],
+      ['cogs', '每客戶每月主機與客服成本', 150, 10, '元', 0, 100000], ['fixed', '每月固定開發維運', 60000, 1000, '元', 0, 5000000], ['months', '模擬月數', 24, 1, '月', 1, 120]],
+    driver: ['churn', -1, '每月流失率'],
+    formula: ['每月客戶 = 上月客戶 × (1 − 流失率) + 新增', '穩態客戶數 ≈ 新增 ÷ 流失率', 'LTV = (月費 − 每客戶成本) ÷ 流失率', '月淨現金流 = 客戶 × (月費 − 每客戶成本) − 新增 × CAC − 固定'],
+    run: (p) => {
+      let n = 0, cum = 0; for (let m = 0; m < p.months; m++) { n = n * (1 - p.churn / 100) + p.newPerMonth; cum += n * (p.price - p.cogs) - p.newPerMonth * p.cac - p.fixed; }
+      const mrr = n * p.price, net = n * (p.price - p.cogs) - p.newPerMonth * p.cac - p.fixed, ltv = (p.price - p.cogs) / (p.churn / 100);
+      return [R('期末客戶數', n, 'x1', 'principal'), R('期末月經常性收入（MRR）', mrr), R('期末月淨現金流', net, 'money', net >= 0 ? 'income' : 'warn'), R('模擬期累計淨現金流', cum, 'money', cum >= 0 ? 'income' : 'warn'),
+        R('客戶終身價值（LTV）', ltv), R('LTV ÷ CAC', p.cac > 0 ? ltv / p.cac : null, 'x', 'warn'), R('穩態客戶數上限', p.newPerMonth / (p.churn / 100), 'x1', 'principal')];
+    },
+    std: (p, rows) => ({ rev: rows[1].v * 12, op: rows[2].v * 12, econ: rows[2].v * 12, prin: null }),
+  },
+  course: {
+    title: '線上課程計算機', nature: 'op', desc: '售價 × 學員數，扣平台分潤、廣告與退款，再攤提製作時間；平台分潤從 3% 到 85% 差很多。',
+    inputs: [['price', '課程售價', 2990, 10, '元', 100, 50000], ['students', '每年學員數', 300, 10, '人', 0, 100000], ['platform', '平台與金流抽成', 30, 1, '%', 0, 90], ['refund', '退款率', 5, 1, '%', 0, 50],
+      ['ads', '每年廣告費', 120000, 5000, '元', 0, 10000000], ['prodHours', '製作時數', 200, 10, '小時', 0, 5000], ['hourValue', '你的時間價值', 800, 50, '元/時', 0, 10000], ['years', '銷售年限（攤提）', 3, 1, '年', 1, 10]],
+    driver: ['students', 1, '每年學員數'],
+    formula: ['淨營收 = 售價 × 學員 × (1 − 退款率) × (1 − 平台抽成)', '營運淨現金流 = 淨營收 − 廣告', '經濟淨收益 = 營運淨現金流 − 製作時數 × 時間價值 ÷ 銷售年限'],
+    run: (p) => {
+      const rev = p.price * p.students * (1 - p.refund / 100), net = rev * (1 - p.platform / 100), op = net - p.ads, amort = p.prodHours * p.hourValue / p.years, econ = op - amort;
+      return [R('年營業收入（扣退款）', rev), R('平台抽成', -(rev - net), 'money', 'cost'), R('廣告費', -p.ads, 'money', 'cost'), R('營運淨現金流', op, 'money', op >= 0 ? 'income' : 'warn'), R('製作時間攤提', -amort, 'money', 'principal'), R('經濟淨收益', econ, 'money', econ >= 0 ? 'income' : 'warn'), R('每位學員獲客成本', p.students > 0 ? p.ads / p.students : null, 'money', 'warn')];
+    },
+    std: (p, rows) => ({ rev: rows[0].v, op: rows[3].v, econ: rows[5].v, prin: null }),
+  },
+  license: {
+    title: '智慧財產授權計算機', nature: 'rent', desc: '權利金 = 被授權商品銷售額 × 權利金率（或固定保證金）；扣維持費用（專利年費、商標延展）與代理費。',
+    inputs: [['sales', '被授權方年銷售額', 10000000, 100000, '元', 0, 10000000000], ['royalty', '權利金率', 3, 0.1, '%', 0, 30], ['minimum', '每年最低保證金', 0, 10000, '元', 0, 100000000], ['agent', '代理或仲介抽成', 20, 1, '%', 0, 60], ['upkeep', '每年維持費用（年費、法務）', 30000, 1000, '元', 0, 5000000]],
+    driver: ['sales', 1, '被授權方年銷售額'],
+    formula: ['權利金 = max(銷售額 × 權利金率, 最低保證金)', '淨收入 = 權利金 × (1 − 代理抽成) − 維持費用'],
+    run: (p) => {
+      const roy = Math.max(p.sales * p.royalty / 100, p.minimum), net = roy * (1 - p.agent / 100) - p.upkeep;
+      return [R('年權利金收入', roy), R('代理抽成', -roy * p.agent / 100, 'money', 'cost'), R('維持費用', -p.upkeep, 'money', 'cost'), R('年淨收入', net, 'money', net >= 0 ? 'income' : 'warn'), R('損益兩平銷售額', p.royalty > 0 ? p.upkeep / (1 - p.agent / 100) / (p.royalty / 100) : null, 'money', 'warn')];
+    },
+    std: (p, rows) => ({ rev: rows[0].v, op: rows[3].v, econ: rows[3].v, prin: null }),
+  },
+  franchise: {
+    title: '商業權利金（加盟總部）計算機', nature: 'op', desc: '加盟店數 × 單店營收 × 權利金率，加上加盟金，扣總部輔導人力與法務；加盟主退出與資訊揭露爭議不在數字裡。',
+    inputs: [['stores', '加盟店數', 20, 1, '家', 0, 5000], ['storeRev', '單店年營收', 6000000, 100000, '元', 0, 500000000], ['royalty', '月權利金率（佔營收）', 4, 0.5, '%', 0, 20], ['newStores', '每年新加盟', 5, 1, '家', 0, 1000],
+      ['fee', '每家加盟金', 300000, 10000, '元', 0, 10000000], ['hq', '總部每年人事與輔導', 4000000, 100000, '元', 0, 1000000000]],
+    driver: ['stores', 1, '加盟店數'],
+    formula: ['權利金收入 = 店數 × 單店營收 × 權利金率', '加盟金收入 = 新加盟數 × 加盟金', '營運淨現金流 = 權利金 + 加盟金 − 總部成本'],
+    run: (p) => {
+      const roy = p.stores * p.storeRev * p.royalty / 100, fees = p.newStores * p.fee, op = roy + fees - p.hq;
+      return [R('年權利金收入', roy), R('加盟金收入（一次性）', fees), R('總部成本', -p.hq, 'money', 'cost'), R('營運淨現金流', op, 'money', op >= 0 ? 'income' : 'warn'), R('不含加盟金的淨現金流', roy - p.hq, 'money', roy - p.hq >= 0 ? 'income' : 'warn'), R('損益兩平店數（不含加盟金）', p.storeRev * p.royalty > 0 ? p.hq / (p.storeRev * p.royalty / 100) : null, 'x1', 'warn')];
+    },
+    std: (p, rows) => ({ rev: rows[0].v + rows[1].v, op: rows[3].v, econ: rows[4].v, prin: null }),
+  },
 };
 
 /** 試算器情境：主要變數 −20%／基準／+20%（方向依變數對結果的影響） */

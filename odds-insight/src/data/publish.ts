@@ -6,6 +6,8 @@ import { LESSONS } from './courses';
 import { ARTICLES } from './content';
 import { ASKS } from './faq';
 import { GLOSSARY } from './glossary';
+import { AP_CASES } from './ap-cases';
+import { REPLAYS } from './holdem-replays';
 
 export interface Gate { indexable: boolean; reason: string; kind: string }
 
@@ -47,5 +49,7 @@ export function publishGate(rawPath: string): Gate {
   }
   if (sec === 'ask' && slug) return ASKS.some((a) => a.slug === slug) ? { indexable: true, reason: '問答已完成並審核', kind: '勝算問答' } : { indexable: false, reason: '找不到問答', kind: '勝算問答' };
   if (sec === 'dictionary' && slug) return GLOSSARY.some((g) => g.id === slug) ? { indexable: true, reason: '辭典詞條', kind: '辭典' } : { indexable: false, reason: '找不到詞條', kind: '辭典' };
+  if (sec === 'advantage-play' && slug) return AP_CASES.some((c) => c.slug === slug) ? { indexable: true, reason: '案例已查證來源', kind: '優勢玩家案例' } : { indexable: false, reason: '找不到案例', kind: '優勢玩家案例' };
+  if (sec === 'holdem-replay' && slug) return slug === 'custom' || REPLAYS.some((r) => r.slug === slug) ? { indexable: true, reason: slug === 'custom' ? '教育工具' : '牌局三套程式交叉驗證', kind: '德州牌局復刻' } : { indexable: false, reason: '找不到牌局', kind: '德州牌局復刻' };
   return { indexable: true, reason: '公開資訊頁', kind: '一般頁面' };
 }

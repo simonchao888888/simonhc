@@ -14,10 +14,12 @@ import { TOOLS } from '../components/tools';
 import { researchRows } from '../data/research-db';
 import { publishGate } from '../data/publish';
 import { allPaths } from '../lib/paths';
+import { AP_CASES } from '../data/ap-cases';
+import { REPLAYS } from '../data/holdem-replays';
 
 /** 把任意物件裡的所有字串攤平 */
 const strings = (o: unknown): string[] => typeof o === 'string' ? [o] : Array.isArray(o) ? o.flatMap(strings) : o && typeof o === 'object' ? Object.values(o).flatMap(strings) : [];
-const ALL_TEXT = [...strings(PLAIN_GAMES), ...strings(ASKS), ...strings(GLOSSARY), ...strings(STORIES), ...strings(LESSON_PLAIN), ...strings(ARTICLES), ...strings(LESSONS)];
+const ALL_TEXT = [...strings(PLAIN_GAMES), ...strings(ASKS), ...strings(GLOSSARY), ...strings(STORIES), ...strings(LESSON_PLAIN), ...strings(ARTICLES), ...strings(LESSONS), ...strings(AP_CASES), ...strings(REPLAYS)];
 
 describe('V4.1 白話內容與研究資料庫一致', () => {
   it('所有數字佔位符都能從研究資料庫解析', () => {

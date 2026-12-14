@@ -68,7 +68,7 @@ SEEDS = {
  'fixed-income': [('政府公債', 'Government bond', 'inv', 'Y', '0', None), ('美國公債', 'US Treasury', 'inv', 'Y', '0', None), ('公司債', 'Corporate bond', 'inv', 'Y', '0', None),
    ('金融債', 'Bank bond', 'inv', 'Y', '0', None), ('投資等級債', 'Investment-grade bond', 'inv', 'Y', '0', 'ig-bond-etf'), ('非投資等級債', 'High-yield bond', 'inv', 'Y', '0', None),
    ('債券ETF', 'Bond ETF', 'inv', 'Y', '0', None), ('新興市場債', 'Emerging-market debt', 'inv', 'Y', '0', None), ('可轉債', 'Convertible bond', 'inv', 'Y', '0', None), ('MBS 房貸抵押證券', 'Mortgage-backed securities', 'inv', 'Y', '0', None)],
- 'lending': [('股票出借（借券）', 'Stock lending', 'rent', 'Y', '0', 'stock-lending'), ('交割借券', 'Settlement lending', 'rent', '?', '?', None), ('券差出借', 'Short-cover lending', 'rent', '?', '?', None),
+ 'lending': [('股票出借（借券）', 'Stock lending', 'rent', 'Y', '0', 'stock-lending'), ('設備融資租賃', 'Equipment finance lease', 'op', 'C', '1', None), ('交割借券', 'Settlement lending', 'rent', '?', '?', None), ('券差出借', 'Short-cover lending', 'rent', '?', '?', None),
    ('ETF出借', 'ETF lending', 'rent', 'Y', '0', None), ('債券出借', 'Bond lending', 'rent', '?', '?', None), ('合法民間借貸', 'Private lending', 'inv', 'Y', '0', None),
    ('P2P借貸', 'P2P lending', 'inv', '?', '0', 'p2p-lending'), ('私募信貸', 'Private credit', 'inv', 'C', '1', None), ('應收帳款融資', 'Receivables financing', 'inv', 'C', '1', None), ('抵押債權（設定抵押放款）', 'Mortgage note', 'inv', '?', '?', None)],
  'residential': [('整層住宅出租', 'Whole-unit rental', 'rent', 'Y', '0', 'whole-unit-rental'), ('套房出租', 'Studio rental', 'rent', 'Y', '0', 'suite-subletting'), ('雅房出租', 'Room rental', 'rent', 'Y', '0', None),
@@ -125,7 +125,10 @@ SEEDS = {
  'special': [('加密資產質押（Staking）', 'Crypto staking', 'inv', '?', '?', None), ('加密資產借貸', 'Crypto lending', 'inv', 'L', '?', None), ('DeFi 流動性挖礦', 'DeFi yield', 'inv', 'L', '?', None),
    ('驗證節點', 'Validator node', 'op', '?', '?', None), ('備兌買權（Covered call）', 'Covered call', 'inv', 'Y', '0', None), ('現金擔保賣權', 'Cash-secured put', 'inv', 'Y', '0', None),
    ('選擇權收益型ETF', 'Option-income ETF', 'inv', 'Y', '0', None), ('商業年金保險', 'Commercial annuity', 'inst', 'Y', '0', None), ('勞退月退休金', 'Labor pension (monthly)', 'inst', 'Y', '0', None), ('勞保老年年金', 'Labor insurance old-age pension', 'inst', 'Y', '0', None),
-   ('國民年金', 'National pension', 'inst', 'Y', '0', None)],
+   ('國民年金', 'National pension', 'inst', 'Y', '0', None),
+   ('FCN 固定配息結構型商品', 'Fixed coupon note', 'inv', 'C', '0', None), ('股權連結票據（ELN／RCN）', 'Equity-linked note', 'inv', 'C', '0', None),
+   ('自動提前贖回商品（Autocallable）', 'Autocallable note', 'inv', 'C', '0', None), ('保本型結構型商品', 'Principal-protected note', 'inv', 'Y', '0', None),
+   ('雙元貨幣投資', 'Dual currency investment', 'inv', 'Y', '0', None)],
 }
 
 # 搜尋同義詞：左邊任一詞出現時，一併搜尋右邊的詞
@@ -138,6 +141,8 @@ SYNONYMS = [
     (['存股', '領股息', '配息'], ['高股息', 'ETF', '配息', '股利']),
     (['定存', '存錢', '利息'], ['定存', '活儲', '存款']),
     (['怪手', '挖土機'], ['挖土機']), (['光電', '太陽能'], ['光電']),
-    (['二房東', '包租'], ['包租', '轉租']), (['退休', '提領', '4%'], ['提領', '年金', '退休']),
+    (['二房東', '包租'], ['包租', '轉租']), (['FCN', '固定配息', '結構型', '結構債', '連動債'], ['結構型商品', 'FCN', '雙元貨幣', '保本型', '股權連結', 'Autocallable']),
+    (['Sell Put', 'sell put', '賣權', '賣出賣權'], ['賣權']), (['Covered Call', '備兌'], ['備兌買權']), (['GPU出租', 'GPU', '算力'], ['GPU', '算力']),
+    (['ELN', 'RCN', '反向可轉換'], ['股權連結']), (['雙幣', 'DCI', '雙元貨幣'], ['雙元貨幣']), (['Autocall', '雪球', '自動贖回'], ['自動提前贖回']), (['退休', '提領', '4%'], ['提領', '年金', '退休']),
     (['以房養老', '逆向抵押'], ['以房養老']), (['被動收入', 'passive income'], ['']),
 ]

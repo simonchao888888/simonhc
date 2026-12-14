@@ -130,7 +130,7 @@ export default function Home() {
 
 
       {/* 07 優勢玩家歷史研究與全球文化 */}
-      <Section className="border-t border-line" kicker="優勢玩家歷史研究與全球文化" title="有人真的用數學贏過賭場嗎？" lead="1962 年 Edward Thorp 用數學證明，21 點剩下的牌會改變期望值，之後賭場加副數、改規則。我們研究這段歷史的數學原理，以及各地的法律、監管與遊戲文化；不提供任何現場操作方法。" action={<div className="flex flex-wrap gap-2"><Btn variant="ghost" to="/advantage-play">優勢玩家歷史<ArrowRight size={16} /></Btn><Btn variant="ghost" to="/global">全球文化研究</Btn></div>}>
+      <Section className="border-t border-line" kicker="優勢玩家歷史研究與全球文化" title="有人真的用數學贏過賭場嗎？" lead="從 1961 年的穿戴式電腦、MIT 21 點團隊、香港賽馬模型，到被法院判定作弊的 770 萬英鎊與打敗職業玩家的撲克 AI。我們整理 12 個真實案例的數學原理與後果；不提供任何現場操作方法。" action={<div className="flex flex-wrap gap-2"><Btn variant="ghost" to="/advantage-play#cases">12 個經典案例<ArrowRight size={16} /></Btn><Btn variant="ghost" to="/holdem-replay">德州牌局復刻</Btn><Btn variant="ghost" to="/global">全球文化研究</Btn></div>}>
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
           {REGIONS.filter((r) => ['usa', 'singapore', 'japan', 'taiwan'].includes(r.id)).map((r) => (
             <Link key={r.id} to="/global" className="group overflow-hidden rounded-xl border border-line bg-panel hover:border-gold">
