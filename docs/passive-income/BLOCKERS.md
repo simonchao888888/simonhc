@@ -46,7 +46,7 @@ Lighthouse 未執行（記為未測）。響應式檢查已用 Playwright 在 39
 營運主體已依 finance V7.0 設定為「Simon Chao（個人經營）」；正式聯絡地址仍待 Simon 決定是否公開。
 
 ## C6 每週內容自動排程
-`scripts/passive_income/v12/weekly_content.py` 已可產生每週草稿包；要讓 GitHub Actions 每週自動產生並提交到 repo，需要 Simon 同意新增排程工作流程（本次自動執行時被安全機制擋下，未建立）。
+`scripts/passive_income/v12/weekly_content.py` 已可產生每週草稿包；✅ 已解決（2026-12-14 Simon 同意）：`.github/workflows/pi-weekly-content.yml` 每週一 06:07（台灣時間）自動產生草稿並提交，只動 docs/passive-income/content/，不發布。
 
 ## C7 點擊與開信統計
 需寄信服務 Webhook（Resend → finance.simonhc.com/api/webhooks/email/resend）回傳；未開通前儀表板顯示「尚未取得數據」。
