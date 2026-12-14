@@ -13,7 +13,7 @@
 同一機構的圖片優先（Fed 新聞配聯準會、台灣央行新聞配央行）；其餘依國家、標籤命中與穩定雜湊排序，重跑結果不變。
 """
 from __future__ import annotations
-import hashlib, json
+import hashlib, json, re
 from pathlib import Path
 
 THEMES = json.loads((Path(__file__).with_name("themes.json")).read_text("utf-8"))
@@ -63,32 +63,83 @@ def ai_classify(item: dict) -> str | None:
                              {t: THEMES["themes"][t]["zh"] for t in ORDER})
 
 
-def rank_images(theme: str, cls: dict, library: list[dict], key: str, k: int = 6, for_news: bool = True, kw_text: str = "") -> list[str]:
-    inst, country = cls.get("institution"), cls.get("country")
-    usable = [a for a in library if not (for_news and (a.get("ai_generated") and a.get("provider") != "brand"))]
-    official = [a for a in usable if a.get("tier") == 1 and inst and a.get("institution") == inst]
-    same_inst = [a for a in usable if inst and a.get("institution") == inst and a.get("tier") in (2, 3) and a not in official]
-    # 別的機構的照片不用（Fed 新聞不配台灣央行大樓；機構不明的新聞也不配任何機構建築）
-    pool = [a for a in usable if a.get("category") == theme and a.get("tier") in (2, 3) and a not in same_inst and "hero-only" not in a.get("roles", [])
-            and (not a.get("institution") or a.get("institution") == inst)]
+# V5.3 加權配對：主題 35％、國家 25％、機構 20％、事件與年代 10％、品牌視覺品質 10％。
+# 授權是前提（圖庫只收已確認授權的圖片），不參與加權；國家或機構明顯不符直接排除；最高分低於 80 改用品牌分類插圖。
+WEIGHTS = {"topic": 35, "country": 25, "institution": 20, "era": 10, "quality": 10}
+THRESHOLD = 80
+EU = {"EU", "DE", "FR", "IT", "ES", "NL", "BE", "AT", "IE", "FI", "PT", "GR"}
+# 圖庫中機器無法從欄位判斷的事實（人工檢視原圖後補記）
+ASSET_FACTS = {
+    "bd-gold-loan-coupons": {"country": "SU", "era": "historic"},   # 蘇聯時期盧布金債券
+    "bk-hall-1929": {"era": "historic"},
+    "bd-us-savings-e": {"era": "historic"},                          # 二戰戰爭債券海報
+    "bz-pc-line-1983": {"era": "historic"},
+    "po-fed-1937": {"era": "historic"},
+    "bk-hall-sf-bw": {"era": "historic"},
+}
+_YEAR = re.compile(r"(?<!\d)(1[6-9]\d\d)(?!\d)")
 
-    def score(a):
-        tags = " ".join(a.get("tags") or []).lower()
-        hit = sum(1 for t in tags.split() if t and t in kw_text)
-        return (-hit, -(a.get("country") == country and country is not None), a.get("tier", 3), _h(key + a["asset_id"]))
-    # 新聞主題就是機構本業（例如央行的利率決策）→ 機構建築優先；
-    # 機構發布的是其他主題（例如央行的房貸統計、公債標售）→ 先用主題圖片，機構圖片排在後面備用，畫面更貼近內容也比較不重複
-    inst_theme = next((v.get("theme") for v in THEMES["institutions"].values() if v.get("id") == inst), None)
-    if inst and inst_theme and inst_theme != theme:
-        ordered = official + sorted(pool, key=score) + sorted(same_inst, key=score)
+
+def facts(a: dict) -> dict:
+    f = {"country": a.get("country"), "institution": a.get("institution"), "era": "modern"}
+    m = _YEAR.search(a.get("title") or "")
+    if m and int(m.group(1)) < 1990 or "歷史" in (a.get("tags") or []):
+        f["era"] = "historic"
+    f.update(ASSET_FACTS.get(a["asset_id"], {}))
+    return f
+
+
+def country_ok(event_c: str | None, asset_c: str | None) -> float | None:
+    """1＝同國、0.8＝圖片沒有特定國家（抽象或通用畫面）、None＝明顯不符（排除）"""
+    if not asset_c:
+        return 0.8
+    if not event_c:
+        return 0.6
+    if asset_c == event_c or (event_c == "EU" and asset_c in EU):
+        return 1.0
+    return None
+
+
+def score_image(a: dict, theme: str, cls: dict, kw_text: str = "") -> tuple[float, str]:
+    """回傳 (0–100 分, 說明)。分數 < 0 代表排除。"""
+    f = facts(a)
+    inst = cls.get("institution")
+    c = country_ok(cls.get("country"), f["country"])
+    if c is None:
+        return -1, f"國家不符（圖片 {f['country']}、新聞 {cls.get('country')}）"
+    if f["institution"] and f["institution"] != inst:
+        return -1, f"機構不符（圖片 {f['institution']}、新聞 {inst or '無'}）"
+    tags = [t.lower() for t in (a.get("tags") or [])]
+    hits = sum(1 for t in tags if t and t in kw_text)
+    if a.get("category") == theme:
+        topic = 0.7 + 0.15 * min(hits, 2)
+    elif f["institution"] and f["institution"] == inst:
+        topic = 0.8                      # 發布機構本身的建築：主題相關
     else:
-        ordered = official + sorted(same_inst, key=score) + sorted(pool, key=score)
-    default = [a for a in usable if a.get("tier") == 5 and a.get("category") == theme]
-    out = []
-    for a in ordered + default:
-        if a["asset_id"] not in out:
-            out.append(a["asset_id"])
-    return out[:k]
+        topic = 0.3 + 0.15 * min(hits, 2)
+    instf = 1.0 if (inst and f["institution"] == inst) else (1.0 if not inst else 0.7)
+    era = 0.0 if f["era"] == "historic" else 1.0
+    w = a.get("width") or 0
+    quality = 1.0 if a.get("tier") == 2 else 1.0 if w >= 2000 else 0.85 if w >= 1400 else 0.7
+    sc = WEIGHTS["topic"] * topic + WEIGHTS["country"] * c + WEIGHTS["institution"] * instf + WEIGHTS["era"] * era + WEIGHTS["quality"] * quality
+    return round(sc, 1), f"主題 {topic:.2f}／國家 {c:.2f}／機構 {instf:.2f}／年代 {era:.0f}／品質 {quality:.2f}"
+
+
+def rank_images(theme: str, cls: dict, library: list[dict], key: str, k: int = 10, for_news: bool = True, kw_text: str = "") -> list[str]:
+    usable = [a for a in library if a.get("tier") in (1, 2, 3) and "hero-only" not in a.get("roles", [])
+              and not (for_news and a.get("ai_generated"))]   # 新聞不用 AI 生成圖，避免被誤認為新聞現場
+    scored = []
+    for a in usable:
+        sc, why = score_image(a, theme, cls, kw_text)
+        if sc >= THRESHOLD:
+            scored.append((sc, a["asset_id"], why))
+    scored.sort(key=lambda x: (-x[0], _h(key + x[1])))
+    cls["scored"] = [{"asset_id": i, "score": sc, "why": why} for sc, i, why in scored[:k]]
+    out = [i for _, i, _ in scored[:k]]
+    if not out:  # 沒有任何圖片達 80 分：使用品牌分類插圖
+        cls["fallback"] = "brand"
+        out = [a["asset_id"] for a in library if a.get("tier") == 5 and a.get("category") == theme][:1]
+    return out
 
 
 def match(item: dict, library: list[dict], use_ai: bool = True) -> dict:

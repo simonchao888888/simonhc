@@ -41,6 +41,8 @@ def send(day: date) -> dict:
     冪等鍵 issue-YYYY-MM-DD：同一期重送時 Worker 只補寄確認未成功的收件者。"""
     p = DATA / f"newsletters/{day.isoformat()}.json"
     i = json.loads(p.read_text("utf-8"))
+    if i.get("late"):
+        log("send", "skipped", "本期為寄送時間後補產生的網頁版，不寄送"); return {"sent": False}
     if not i.get("precheck", {}).get("ok"):
         log("send", "blocked", "寄送前檢查未通過，今日不寄送"); return {"sent": False}
     base, tok = os.environ.get("FIN_WORKER_URL"), os.environ.get("FIN_ADMIN_TOKEN")
@@ -111,6 +113,19 @@ def main(argv: list[str]) -> int:
             fails += 1
             log(st, "error", f"{type(e).__name__}: {e}")
             results[st] = {"error": str(e)}
+    # 自我修復：GitHub 排程常延遲或略過 06:30 的電子報工作（2026-12-10～12-14 連續 5 天沒有產生）。
+    # 任何一次擷取工作（每 15 分鐘的 events 最可靠）發現「台北時間已過 05:00、今天的電子報還不存在」就補產生。
+    # 07:20 以後補產生的只發布網頁版並標示，不會被當成已寄出（寄送仍只由 07:30 的寄送工作負責）。
+    if stage in ("events", "indicators", "collect") and argv[1:] == []:
+        t = now()
+        if t.hour >= 5 and not (DATA / "newsletters" / f"{t.date().isoformat()}.json").exists():
+            try:
+                r = newsletter.build(t.date(), late=(t.hour, t.minute) >= (7, 20))
+                results["newsletter_selfheal"] = {k: r.get(k) for k in ("number", "mode", "subject", "late")}
+                results["precheck"] = precheck(t.date())
+                log("newsletter", "warn", f"排程未產生今日電子報，由 {stage} 工作自動補產生第 {r.get('number')} 期")
+            except Exception as e:  # noqa: BLE001
+                log("newsletter", "error", f"自動補產生失敗：{type(e).__name__}: {e}")
     save("sources_health_view.json", {"updated_at": iso(), "items": health.summary()})
     jobs = load("automation_jobs.json", [])
     jobs.append({"at": iso(), "stage": stage, "day": day.isoformat(), "ok": fails == 0, "results": json.loads(json.dumps(results, default=str))})

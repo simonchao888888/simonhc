@@ -1,0 +1,27 @@
+---
+// 十二大融資分類的品牌插圖（本站原創 SVG 示意圖，不是照片、不代表真實事件）
+interface Props { id: string; label?: string; height?: number }
+const { id, label = '', height = 150 } = Astro.props;
+const P: Record<string, [string, string]> = {
+  realestate: ['#10243A', 'M60 92 L120 46 L180 92 M76 82 V132 H164 V82 M108 132 V104 H132 V132'],
+  'bank-credit': ['#163A5E', 'M64 62 H176 A10 10 0 0 1 186 72 V122 A10 10 0 0 1 176 132 H64 A10 10 0 0 1 54 122 V72 A10 10 0 0 1 64 62 Z M54 82 H186 M70 112 H110'],
+  securities: ['#14335A', 'M54 132 H186 M64 120 L94 96 L120 108 L150 70 L176 82 M150 70 H172 V92'],
+  'fund-bond': ['#1B3550', 'M70 54 H160 L176 70 V138 H70 Z M160 54 V70 H176 M84 86 H160 M84 102 H160 M84 118 H136'],
+  insurance: ['#173A57', 'M120 48 L170 66 V98 C170 124 148 140 120 148 C92 140 70 124 70 98 V66 Z M100 98 L116 114 L142 86'],
+  vehicle: ['#10283F', 'M58 112 L72 80 H160 L176 100 H186 V122 H58 Z M80 122 A12 12 0 1 0 104 122 M150 122 A12 12 0 1 0 174 122 M84 80 L92 100 H170'],
+  leasing: ['#1A3047', 'M54 136 V88 L86 70 V88 L118 70 V88 L150 70 V136 Z M160 136 V56 H178 V136 M68 110 H84 M100 110 H116 M132 110 H148'],
+  pawn: ['#2A2414', 'M96 74 L120 50 L144 74 L120 132 Z M96 74 H144 M108 74 L120 132 L132 74 M150 108 A18 18 0 1 0 186 108 A18 18 0 1 0 150 108 M168 100 V108 L174 112'],
+  private: ['#232E3B', 'M64 60 H150 V140 H64 Z M78 78 H136 M78 94 H136 M78 110 H120 M160 84 A16 16 0 1 0 192 84 A16 16 0 1 0 160 84 M176 76 V92'],
+  business: ['#12304B', 'M70 140 V70 H130 V140 M130 96 H176 V140 M84 86 H96 M104 86 H116 M84 104 H96 M104 104 H116 M84 122 H96 M104 122 H116 M144 112 H160 M144 126 H160 M60 140 H186'],
+  digital: ['#152B47', 'M92 46 H148 A8 8 0 0 1 156 54 V142 A8 8 0 0 1 148 150 H92 A8 8 0 0 1 84 142 V54 A8 8 0 0 1 92 46 Z M84 62 H156 M84 132 H156 M108 98 H132 M120 86 V110'],
+  'high-risk': ['#3A1E1E', 'M120 46 L182 146 H58 Z M120 82 V114 M120 126 V132'],
+};
+const [bg, d] = P[id] ?? P.business;
+---
+<svg class="catart" viewBox="0 0 240 180" role="img" aria-label={`${label}（本站示意插圖）`} style={`height:${height}px`} preserveAspectRatio="xMidYMid slice">
+  <defs><linearGradient id={`g-${id}`} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color={bg} /><stop offset="1" stop-color="#2457A6" /></linearGradient></defs>
+  <rect width="240" height="180" fill={`url(#g-${id})`} />
+  <circle cx="200" cy="30" r="60" fill="#B89B62" opacity=".10" />
+  <path d={d} fill="none" stroke="#E8D9B5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+</svg>
+<style>.catart { display: block; width: 100%; }</style>

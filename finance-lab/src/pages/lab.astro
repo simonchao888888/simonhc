@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import { toolBySlug } from '../lib/tools';
+const STEPS = [
+  { t: '1. 先看全貌：資產負債表', d: '把資產與負債放在同一張表，算出淨值、負債比與槓桿倍數（總資產 ÷ 淨值）。', s: 'balance-sheet' },
+  { t: '2. 槓桿放大了什麼', d: '同樣的資產報酬，借錢後自有資金報酬率會被放大；下跌時虧損也一樣被放大。', s: 'leverage' },
+  { t: '3. 總負債成本與每月還款', d: '多筆借款合計每月要還多少、加權平均利率是多少、哪一筆最貴。', s: 'multi-debt' },
+  { t: '4. 債務到期分布', d: '1 年內到期的借款比例越高，越依賴「借新還舊」，再融資風險越大。', s: 'debt-maturity' },
+  { t: '5. 利率敏感度', d: '利率上升 0.5、1、2 個百分點時，月付與收入負擔率怎麼變。', s: 'rate-stress' },
+  { t: '6. 擔保品下跌與追繳', d: '股票或債券質押時，擔保品跌多少會被追繳、多少會被處分。', s: 'pledge' },
+  { t: '7. 利率上升對債券擔保品的衝擊', d: '以存續期間估算債券價格下跌，以及維持率是否跌破門檻。', s: 'bond-stress' },
+];
+---
+<Base title="金融槓桿風險實驗室" description="用資產負債表、槓桿倍數、總負債成本、債務到期分布、利率敏感度、擔保品下跌與追繳風險，做單一與複合壓力測試。全部在瀏覽器本機運算。" crumbs={[['金融槓桿風險實驗室']]} kicker="FINANCIAL LEVERAGE LAB" lead="槓桿不是好或壞，而是放大器：放大報酬，也放大虧損、利率與流動性風險。依序走完七個步驟，看清楚你的資產負債結構能承受什麼樣的情境。">
+  <div class="wrap section" style="max-width:960px">
+    <div class="notice"><strong>本實驗室不會告訴你「安全」的槓桿倍數，也不建議你該借多少或投資什麼。</strong>每個人的收入穩定度、資產流動性與風險承受度不同；所有運算都在你的瀏覽器裡完成，輸入的數字不會傳到伺服器。</div>
+    <ol class="labsteps">{STEPS.map((x) => { const t = toolBySlug[x.s]; return (
+      <li class="card"><h2>{x.t}</h2><p>{x.d}</p><a class="btn" href={`/tools/${t.slug}/`}>開啟：{t.name}</a></li>); })}</ol>
+    <h2>複合風險怎麼看</h2>
+    <p>真實的危機很少只有一種風險：資產價格下跌時，銀行可能同時收緊授信、利率上升、收入也可能受影響。<a href="/tools/leverage/">金融槓桿損益與風險試算器</a>會同時呈現「資產下跌」「利率上升」與兩者同時發生的複合情境；再用<a href="/tools/debt-maturity/">債務到期分布</a>檢查短期內需要再融資的金額。</p>
+    <p class="hint">延伸閱讀：<a href="/articles/financial-leverage/">金融槓桿</a>、<a href="/articles/personal-balance-sheet/">個人資產負債表</a>、<a href="/articles/stress-test/">壓力測試</a>、<a href="/articles/margin-call-risk/">追繳風險</a>。</p>
+  </div>
+</Base>
+<style>.labsteps { list-style: none; padding: 0; display: grid; gap: 14px; margin-top: 20px; } .labsteps h2 { font-size: 1.1rem; margin: 0 0 .3em; } .labsteps p { margin: 0 0 .7em; }</style>

@@ -43,6 +43,7 @@ const ds = { '@context': 'https://schema.org', '@type': 'Dataset', name: 'Simon 
             <div class="kpi" style="border-left-color:var(--gold)"><div class="v">{fmtValue(i)}</div><div class="d">{per(i)}</div></div>
             <dl style="font-size:.88rem;margin:12px 0 0;display:grid;grid-template-columns:auto 1fr;gap:4px 10px">
               <dt class="hint">單位</dt><dd style="margin:0">{i.unit}</dd>
+              {i.series_code && <><dt class="hint">序列代碼</dt><dd style="margin:0;word-break:break-all">{i.series_code}</dd></>}
               <dt class="hint">頻率</dt><dd style="margin:0">{({ daily: '每日', monthly: '每月', quarterly: '每季', event: '會議決議時' } as any)[i.freq]}</dd>
               {rel[i.id] && <><dt class="hint">公布時程</dt><dd style="margin:0">{rel[i.id]}</dd></>}
               <dt class="hint">來源</dt><dd style="margin:0"><a href={i.source_url || i.page} rel="noopener external" target="_blank">{i.origin}</a></dd>

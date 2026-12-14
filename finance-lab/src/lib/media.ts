@@ -79,9 +79,24 @@ export function eventImage(e: any, used?: Set<string>) {
   const o = OVERRIDES.targets?.[`event:${e.id}`];
   if (o && byId[o]) { used?.add(o); return byId[o]; }
   const asg = ASSIGN.events?.[e.id];
-  const cands: string[] = asg?.candidates ?? [];
   const theme = asg?.theme ?? (e.topic === 'fsc' ? 'banking' : 'policy');
-  return pick(theme, `event:${e.id}`, used, { preferred: cands, institution: asg?.institution ?? null, strict: true });
+  if (asg) {
+    // V5.3：只用配對引擎 80 分以上的候選（國家／機構不符已排除）；都用過或沒有時改用品牌分類插圖，不再從主題圖庫隨機補位
+    const c = (asg.candidates as string[]).map((id) => byId[id]).filter(Boolean);
+    let a = c.find((x) => !used || !used.has(x.asset_id));
+    if (!a && c.length && used) {
+      // 候選都用過：改用其中「最久以前用過」的那張，讓重複的圖彼此離得最遠（仍只限 80 分以上的候選）
+      const age = new Map([...used].map((id, i) => [id, i] as [string, number]));
+      a = c.reduce((best, x) => ((age.get(x.asset_id) ?? -1) < (age.get(best.asset_id) ?? -1) ? x : best), c[0]);
+    }
+    a = a ?? defaultCover(theme);
+    // 與上一張相同（候選只有一張）時改用品牌分類插圖，避免相鄰重複
+    const last = used ? [...used].pop() : undefined;
+    if (a && last === a.asset_id && a.provider !== 'brand') a = defaultCover(theme) ?? a;
+    if (a && used) { used.delete(a.asset_id); used.add(a.asset_id); }
+    return a;
+  }
+  return defaultCover(theme);
 }
 
 export function themeCover(theme: string, used?: Set<string>) {

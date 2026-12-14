@@ -1,5 +1,12 @@
 # Email 設定
 
+## 最短開通路徑（2026-12-11 更新，免費方案即可：Resend 每日 100 封、每月 3,000 封）
+程式已全部完成（雙重確認、歡迎信、一鍵退訂、退信／投訴抑制、07:30 排程、測試信只寄 TEST_RECIPIENTS）。只差兩件必須由 Simon 本人登入完成的事：
+1. **Resend**：登入 https://resend.com → Domains → Add Domain `simonhc.com` → 選「Auto configure with Cloudflare」（或把列出的 DNS 紀錄加到 Cloudflare）→ 等待 Verified。
+2. **金鑰**：Resend → API Keys → Create（Sending access、限 simonhc.com）→ 複製 → Cloudflare → Workers 和 Pages → simon-finance → 設定 → 變數和機密 → 新增「祕密」`RESEND_API_KEY` → 部署。
+完成後告訴 Claude：會檢查 /api/health 的 subscribe＝true、寄測試信到 simon.chao888@gmail.com 驗證 SPF／DKIM／DMARC，再開啟寄送總開關。
+（Claude 依安全規則不能替你登入或把 API 金鑰貼進任何欄位，所以這兩步只能本人操作。）
+
 ## 服務評估（2026-12 查詢，價格以官方頁為準）
 | 服務 | 免費額度 | 入門付費 | 優點 | 缺點 | 結論 |
 |---|---|---|---|---|---|

@@ -1,0 +1,98 @@
+[
+ {
+  "id": "realestate",
+  "name": "不動產融資",
+  "en": "Real Estate Financing",
+  "desc": "以房屋或土地設定抵押權的借款：首購、增貸、轉貸、理財型房貸、二順位與土地建築融資。",
+  "theme": "realestate",
+  "count": 8
+ },
+ {
+  "id": "bank-credit",
+  "name": "銀行信用融資",
+  "en": "Bank Unsecured Credit",
+  "desc": "不需擔保品、以信用與收入為基礎的借款：信貸、信用卡預借現金、循環信用與分期。",
+  "theme": "banking",
+  "count": 5
+ },
+ {
+  "id": "securities",
+  "name": "股票與證券融資",
+  "en": "Securities-backed Financing",
+  "desc": "以股票為擔保的借款與信用交易：維持率、追繳與強制處分是核心風險。",
+  "theme": "stocks",
+  "count": 4
+ },
+ {
+  "id": "fund-bond",
+  "name": "基金與債券融資",
+  "en": "Fund & Bond Pledge",
+  "desc": "以基金、債券、定存或金融資產組合為擔保的授信。",
+  "theme": "bonds",
+  "count": 4
+ },
+ {
+  "id": "insurance",
+  "name": "保單融資",
+  "en": "Insurance Policy Financing",
+  "desc": "以保單價值準備金借款、保費融資與自動墊繳：利息累積可能讓保單停效。",
+  "theme": "insurance",
+  "count": 3
+ },
+ {
+  "id": "vehicle",
+  "name": "汽機車融資",
+  "en": "Auto & Motorcycle Financing",
+  "desc": "銀行車貸、車商分期與原車融資：分清楚借貸、分期付款買賣與附條件買賣。",
+  "theme": "business",
+  "count": 5
+ },
+ {
+  "id": "leasing",
+  "name": "融資租賃公司",
+  "en": "Leasing & Installment Companies",
+  "desc": "非銀行的融資租賃、分期付款買賣與應收帳款收買業務，以及金保法分階段納管。",
+  "theme": "business",
+  "count": 5
+ },
+ {
+  "id": "pawn",
+  "name": "當舖與動產典當",
+  "en": "Pawnshops",
+  "desc": "依當舖業法以動產質當借款：年利率上限 30%、倉棧費上限 5%、滿當與流當。",
+  "theme": "global",
+  "count": 5
+ },
+ {
+  "id": "private",
+  "name": "民間借貸與傳統合會",
+  "en": "Private Lending & Hui",
+  "desc": "親友借款、民間抵押與台灣傳統標會：民法規範、利率上限與倒會風險。",
+  "theme": "global",
+  "count": 5
+ },
+ {
+  "id": "business",
+  "name": "企業與政策融資",
+  "en": "Business & Policy Financing",
+  "desc": "青創、鳳凰貸款、信保、週轉金、應收帳款承購、票據與貿易融資。",
+  "theme": "business",
+  "count": 8
+ },
+ {
+  "id": "digital",
+  "name": "數位與新型融資",
+  "en": "Digital & New Financing",
+  "desc": "P2P、先買後付、手機分期與數位資產擔保借貸：新型態的契約與風險。",
+  "theme": "tech",
+  "count": 4
+ },
+ {
+  "id": "high-risk",
+  "name": "高風險借貸與法律教育",
+  "en": "High-risk Lending Alerts",
+  "desc": "高利貸、地下錢莊、假貸款與假交易融資的辨識與求助管道。不是資金來源。",
+  "theme": "policy",
+  "count": 4
+ }
+]

@@ -476,6 +476,7 @@ async function scheduled(event, env) {
       const r = await fetch(`${site(env)}/newsletter/data/${date}.json`, { cf: { cacheTtl: 0 } });
       if (!r.ok) { await alert(env, 'error', 'issue_missing', `找不到 ${date} 的電子報（${r.status}），今日未寄送`); return; }
       const j = await r.json();
+      if (j.late) return; // 寄送時間後才補產生的網頁版不寄送
       if (!j.precheck?.ok) { await alert(env, 'error', 'precheck_failed', `${date} 電子報寄送前檢查未通過：${(j.precheck?.errors || []).join('；')}`); return; }
       issue = { idempotency_key: `issue-${date}`, date, number: j.number, subject: j.subject, html: j.html, text: j.text, web_url: j.web_url };
     }
