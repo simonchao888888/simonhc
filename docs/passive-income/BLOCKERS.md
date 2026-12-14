@@ -43,7 +43,7 @@ Lighthouse 未執行（記為未測）。響應式檢查已用 Playwright 在 39
 品牌登錄中 LINE 為 null（未確認）。依規格不建立假連結；Simon 提供正式加入連結後，加到 brand-registry.json 的 social.line 即可顯示。
 
 ## C5 營運主體資訊
-隱私權政策與信件頁尾的營運主體名稱、地址待 Simon 提供（目前顯示「營運主體資訊待設定」）。
+營運主體已依 finance V7.0 設定為「Simon Chao（個人經營）」；正式聯絡地址仍待 Simon 決定是否公開。
 
 ## C6 每週內容自動排程
 `scripts/passive_income/v12/weekly_content.py` 已可產生每週草稿包；要讓 GitHub Actions 每週自動產生並提交到 repo，需要 Simon 同意新增排程工作流程（本次自動執行時被安全機制擋下，未建立）。

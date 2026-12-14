@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro';
+import CategoryArt from '../../components/CategoryArt.astro';
+import { FIN_CATS, INSTRUMENTS } from '../../lib/financing';
+---
+<Base title="台灣融資百科：十二大融資分類與 60 種資金工具" description="從房貸、信貸、證券質借、保單借款、汽車分期、融資租賃、當舖、合會到企業政策貸款，整理 60 種台灣資金工具的契約類型、法律依據、成本計算與風險。" crumbs={[['融資百科']]} kicker="FINANCING ENCYCLOPEDIA" lead="看懂借錢的工具，掌握資金的成本，理解槓桿的風險。每一種工具都標示契約類型、主管機關、法律依據、成本計算與風險；沒有可靠公開資料的欄位會直接標示「尚未查證」。">
+  <div class="wrap section">
+    <div class="fcats">{FIN_CATS.map((c) => (
+      <a class:list={['fcat', { warn: c.id === 'high-risk' }]} href={`/financing/${c.id}/`}>
+        <CategoryArt id={c.id} label={c.name} height={120} />
+        <div class="fcat-in"><span class="eyebrow">{c.en}</span><h2>{c.name}</h2><p>{c.desc}</p><span class="hint">{c.id === 'high-risk' ? `${c.count} 種風險警示（不是資金來源）` : `${c.count} 種資金工具`}</span></div>
+      </a>))}</div>
+    <h2 style="margin-top:40px">60 種資金工具一覽</h2>
+    <p class="hint">點選名稱看完整研究資料：契約類型、主管機關、法律依據、利息計算、提前清償、違約後果、申訴管道與官方來源。</p>
+    <div class="tablewrap"><table><thead><tr><th>資金工具</th><th>分類</th><th>契約類型</th><th>擔保品</th></tr></thead><tbody>
+      {INSTRUMENTS.map((i) => <tr><td><a href={`/instruments/${i.instrument_id}/`}>{i.name_zh_tw}</a>{!i.is_funding_source && <span class="badge red" style="margin-left:6px">風險警示</span>}</td><td>{FIN_CATS.find((c) => c.id === i.category)?.name}</td><td>{i.contract_type}</td><td>{i.collateral_type}</td></tr>)}
+    </tbody></table></div>
+    <p class="hint" style="margin-top:12px">本資料庫只整理制度與法律規定，不提供任何業者的利率、核貸成數或核准機率，不做貸款媒合，也不推薦金融商品。</p>
+  </div>
+</Base>
+<style>
+  .fcats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .fcat { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line, #DCE2EA); border-radius: 12px; overflow: hidden; text-decoration: none; color: inherit; transition: box-shadow .15s; }
+  .fcat:hover { box-shadow: 0 6px 20px rgba(16,36,58,.12); }
+  .fcat.warn { border-color: #E3B4AE; }
+  .fcat-in { padding: 12px 16px 16px; }
+  .fcat-in h2 { font-size: 1.1rem; margin: .1em 0 .3em; }
+  .fcat-in p { font-size: .88rem; margin: 0 0 .5em; color: #34404D; }
+  @media (max-width: 1000px) { .fcats { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 520px) { .fcats { grid-template-columns: 1fr; } }
+</style>

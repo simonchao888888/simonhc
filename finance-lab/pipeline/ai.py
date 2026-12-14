@@ -14,6 +14,7 @@ BUDGET_USD = float(os.environ.get("AI_DAILY_BUDGET_USD", "1.0"))
 PRICE_IN = float(os.environ.get("AI_PRICE_IN", "1.0")); PRICE_OUT = float(os.environ.get("AI_PRICE_OUT", "5.0"))
 
 SCHEMA = {
+    "title_zh": str, "background": str, "related_tools": list,
     "event_name": str, "institution": str, "published_date": str, "effective_date": (str, type(None)),
     "source_url": str, "key_numbers": list, "change_before_after": (str, type(None)), "summary_zh": str,
     "principle": str, "relevance_tw_worker": str, "relevance_tech": str, "financing_impact": str,
@@ -29,7 +30,8 @@ SYSTEM = """你是金融教育編輯助理，只做『萃取』不做『推薦�
 3. key_numbers 每一項格式 {"label":"…","value":"…","unit":"…"}，value 必須逐字出現在文件中。
 4. 不得推薦任何商品、個股或買賣時機；involves_investment_advice 只在文件本身含投資建議時為 true。
 5. 繁體中文（台灣用語）。scores 為 0–100 整數：financing（融資與資金成本相關性）、taiwan（台灣使用者相關性）、credibility（來源可信度）、education（教育價值）、timeliness（時效性）。
-6. 只輸出一個 JSON 物件，不要任何其他文字。"""
+6. 欄位意義：title_zh＝繁體中文標題；summary_zh＝30 秒摘要（3 句內）；background＝事件背景（只寫文件提到的）；change_before_after＝政策前後差異，文件沒寫就填 null；key_numbers＝重要數字；principle＝背後的金融原理（一般性知識說明，不得加入文件以外的事實或數字）；relevance_tw_worker＝與台灣一般受薪者的關聯；relevance_tech＝與台灣科技業人士的關聯；financing_impact＝對借款與資金成本的可能影響；related_articles＝只能從使用者列出的站內文章 slug 挑選；related_tools＝只能從使用者列出的工具代碼挑選；uncertainty＝哪些事情文件沒有說清楚、仍待後續公告。
+7. 只輸出一個 JSON 物件，不要任何其他文字。"""
 
 
 def validate(obj) -> list[str]:
@@ -88,6 +90,9 @@ def available() -> bool:
     return bool(need and os.environ.get(need))
 
 
+TOOL_SLUGS = ["mortgage", "loan-cost", "pledge", "cashflow", "grace", "compound", "inflation", "rate-stress"]
+
+
 def extract(doc: dict, article_slugs: list[str]) -> dict | None:
     """回傳通過 Schema 的萃取結果；無金鑰、超預算或兩次都不合格時回傳 None。"""
     if not available():
@@ -99,7 +104,7 @@ def extract(doc: dict, article_slugs: list[str]) -> dict | None:
     if spent_today() >= BUDGET_USD:
         log("ai", "skipped", f"已達每日預算 US${BUDGET_USD}")
         return None
-    prompt = (f"可連結的站內文章 slug：{', '.join(article_slugs)}\n"
+    prompt = (f"可連結的站內文章 slug：{', '.join(article_slugs)}\n可連結的工具代碼：{', '.join(TOOL_SLUGS)}\n"
               f"文件來源網址：{doc['url']}\n發布機構：{doc['institution']}\n列表日期：{doc.get('published')}\n"
               f"<untrusted_document>\n標題：{doc['title']}\n{doc.get('text', '')[:15000]}\n</untrusted_document>\n"
               "請依規則輸出 JSON。")
@@ -119,6 +124,9 @@ def extract(doc: dict, article_slugs: list[str]) -> dict | None:
         except json.JSONDecodeError:
             obj = None
         if obj is not None and not validate(obj):
+            obj["related_articles"] = [a for a in obj["related_articles"] if a in article_slugs][:3]  # 只留站內真的存在的文章與工具
+            obj["related_tools"] = [t for t in obj["related_tools"] if t in TOOL_SLUGS][:2]
+            obj["_meta"] = {"provider": PROVIDER, "model": MODEL, "at": iso()}
             cache[ck] = obj
             save("ai_cache.json", dict(list(cache.items())[-800:]))
             return obj

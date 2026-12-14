@@ -88,13 +88,13 @@ for (const open of [false, true]) {
         const ids = imgs.map((i) => i.dataset.asset);
         const hero = document.querySelector('.hero2 img');
         const pos = (sel) => { const e = document.querySelector(sel); return e ? e.getBoundingClientRect().bottom + scrollY : null; };
-        let gap = Infinity; const last = new Map(); ids.forEach((id, i) => { if (last.has(id)) gap = Math.min(gap, i - last.get(id)); last.set(id, i); });
+        let gap = Infinity; const last = new Map(); ids.forEach((id, i) => { if (id.startsWith('brand-')) return; if (last.has(id)) gap = Math.min(gap, i - last.get(id)); last.set(id, i); });
         return { n: imgs.length, dup: ids.length - new Set(ids).size, gap, noSize: imgs.filter((i) => !i.getAttribute('width') || !i.getAttribute('height')).length,
           ids: [...new Set(ids)], heroPri: hero ? hero.getAttribute('fetchpriority') === 'high' && hero.getAttribute('loading') === 'eager' : null,
           search: pos('.hero2 .search'), sub: pos('.hero2 form.subform'), vh: innerHeight };
       });
       if (path === '/') check(`${vp} 首頁有圖片且完全不重複`, m.n > 0 && m.dup === 0, `${m.n} 張、重複 ${m.dup}`);
-      else check(`${vp} ${path} 有圖片；長清單用完圖庫才循環（重複間隔 ≥ 5 張）`, m.n > 0 && (m.dup === 0 || m.gap >= 5), `${m.n} 張、重複 ${m.dup}、最近間隔 ${m.gap}`);
+      else check(`${vp} ${path} 有圖片；圖片只用配對 80 分以上的候選，候選用完才循環且相鄰不重複（V5.3：準確優先於變化，間隔 ≥ 2；品牌分類插圖不計）`, m.n > 0 && (m.dup === 0 || m.gap >= 2), `${m.n} 張、重複 ${m.dup}、最近間隔 ${m.gap}`);
       check(`${vp} ${path} 圖片皆標寬高（不位移）`, m.noSize === 0, String(m.noSize));
       const unlisted = m.ids.filter((id) => !id.startsWith('brand-') && !credits.includes(`id="${id}"`));
       check(`${vp} ${path} 照片皆列於圖片來源與授權頁`, unlisted.length === 0, unlisted.join(','));
