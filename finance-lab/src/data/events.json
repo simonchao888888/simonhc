@@ -1,6 +1,84 @@
 {
- "updated_at": "2026-12-14T22:30:57+08:00",
+ "updated_at": "2026-12-15T04:22:00+08:00",
  "items": [
+  {
+   "id": "aca7c17a38d8",
+   "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261214~b573aaf2f2.en.html",
+   "url_key": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261214~b573aaf2f2.en.html",
+   "title": "ECB selects design for new euro banknotes",
+   "institution": "European Central Bank",
+   "country": "EU",
+   "topic": "global",
+   "source_id": "ecb_press",
+   "published": "2026-12-15T00:40:00+08:00",
+   "collected_at": "2026-12-15T04:21:49+08:00",
+   "extract": null,
+   "scores": {
+    "financing": 70,
+    "taiwan": 40,
+    "credibility": 100,
+    "education": 70,
+    "timeliness": 100
+   },
+   "score": 70.0,
+   "method": "rule",
+   "content_hash": "cea69fc562e42969",
+   "verification": {
+    "rules": [
+     "✓ 來源連結有效且可讀取",
+     "✓ 發布日期 2026-12-15"
+    ],
+    "facts": [
+     "— 未做 AI 萃取：只發布官方標題與原文連結，沒有需要查證的摘要"
+    ]
+   },
+   "tier": "green",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-12-15",
+    "— 未做 AI 萃取：只發布官方標題與原文連結，沒有需要查證的摘要"
+   ],
+   "newsletter_candidate": false
+  },
+  {
+   "id": "18002c828e01",
+   "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261214_1~0cab69b29f.en.html",
+   "url_key": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261214_1~0cab69b29f.en.html",
+   "title": "ECB adopts opinions on appointment of its future President and two Executive Board members",
+   "institution": "European Central Bank",
+   "country": "EU",
+   "topic": "global",
+   "source_id": "ecb_press",
+   "published": "2026-12-14T23:00:00+08:00",
+   "collected_at": "2026-12-15T04:21:50+08:00",
+   "extract": null,
+   "scores": {
+    "financing": 30,
+    "taiwan": 40,
+    "credibility": 100,
+    "education": 40,
+    "timeliness": 70
+   },
+   "score": 50.0,
+   "method": "rule",
+   "content_hash": "83d46818ef570106",
+   "verification": {
+    "rules": [
+     "✓ 來源連結有效且可讀取",
+     "✓ 發布日期 2026-12-14"
+    ],
+    "facts": [
+     "— 未做 AI 萃取：只發布官方標題與原文連結，沒有需要查證的摘要"
+    ]
+   },
+   "tier": "green",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-12-14",
+    "— 未做 AI 萃取：只發布官方標題與原文連結，沒有需要查證的摘要"
+   ],
+   "newsletter_candidate": false
+  },
   {
    "id": "0a82cc59f42b",
    "url": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261211a.htm",

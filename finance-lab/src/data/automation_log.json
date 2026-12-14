@@ -1034,5 +1034,33 @@
   "job": "newsletter",
   "status": "warn",
   "msg": "排程未產生今日電子報，由 events 工作自動補產生第 3 期"
+ },
+ {
+  "at": "2026-12-15T04:21:33+08:00",
+  "env": "production",
+  "job": "indicators",
+  "status": "error",
+  "msg": "tw_mortgage_rate: 新聞列表第一頁沒有『五大銀行新承做放款』新聞稿（將沿用上次資料）"
+ },
+ {
+  "at": "2026-12-15T04:21:44+08:00",
+  "env": "production",
+  "job": "indicators",
+  "status": "partial",
+  "msg": "成功 18、失敗 1"
+ },
+ {
+  "at": "2026-12-15T04:22:00+08:00",
+  "env": "production",
+  "job": "events",
+  "status": "ok",
+  "msg": "新增 2 則：綠 2、黃 0、紅 0；AI 萃取 0 則（AI 未設定金鑰，改用規則萃取）"
+ },
+ {
+  "at": "2026-12-15T04:22:00+08:00",
+  "env": "production",
+  "job": "media",
+  "status": "ok",
+  "msg": "新聞圖片配對 78 則：banking 14、bonds 2、insurance 1、policy 53、realestate 2、stocks 5、tech 1"
  }
 ]
