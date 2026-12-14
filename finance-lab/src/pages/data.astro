@@ -10,7 +10,7 @@ const CURVE = [['us_3m', '3 個月'], ['us_2y', '2 年'], ['us_10y', '10 年'], 
 const ago = (i: any, n: number) => i.history[Math.max(0, i.history.length - 1 - n)];
 const curveOk = CURVE.length === 4;
 const curveLbl = curveOk ? [`最新（${CURVE[0][0].period.slice(0, 10)}）`, `約一年前（${ago(CURVE[0][0], 12).date.slice(0, 7)} 月底）`] : [];
-const per = (i: any) => i.value == null ? i.note : i.freq === 'event' ? `自 ${effective(i)} 起適用（數值擷取於 ${i.period.slice(0, 10)}）` : `資料期間 ${i.period}`;
+const per = (i: any) => i.value == null ? i.note : i.freq === 'event' ? `自 ${effective(i)} 起適用` : `資料期間 ${i.period}`;
 const ds = { '@context': 'https://schema.org', '@type': 'Dataset', name: 'Simon 金融知識研究所核心經濟數據', description: '美國聯邦基金目標利率區間、台灣重貼現率、美國 CPI／PCE／失業率／非農就業／10 年期公債殖利率、台灣購置住宅貸款餘額與美元兌新台幣匯率等官方數據彙整。', isAccessibleForFree: true, creator: { '@type': 'Organization', name: 'Simon 金融知識研究所' } };
 ---
 <Base title="核心經濟數據" description={`${N} 項與資金成本相關的核心經濟數據：真實數值、歷史圖表、資料期間、發布來源與金融教育解釋，資料由官方來源自動擷取。`} crumbs={[['核心經濟數據']]} kicker="DATA" lead={`${N} 項與資金成本最相關的指標：全球利率、殖利率曲線與台灣融資環境。所有數值都由程式自動從官方來源擷取；擷取失敗時保留上一次成功的資料並標示延遲，絕不以模擬數據補位。`} jsonld={ds}>
