@@ -5,7 +5,7 @@
 - 既有寄信方案：finance-lab 已實作 Resend／Brevo 介面卡、雙重確認、Webhook，但正式環境未設定金鑰（BLOCKERS C1）。
 - 既有 CRM：沒有獨立的 AI Command Center CRM；採用已上線的 simon-finance Worker＋D1 擴充為跨品牌中央名單服務（CRM_SCHEMA.md）。
 - 部署：主站 main → GitHub Actions → gh-pages → simonhc Worker；名單服務 main → Cloudflare Workers Builds。未搬移到 Mac mini、未動 Mac mini 任何系統。
-- 備份／回復：上線前 main 為 `9b8ba544`；回復方式 `git revert {MERGE}`（或在 GitHub 還原 PR），Worker 隨 main 自動回到前一版；資料表只新增不修改，回復不影響既有金融早報訂閱。
+- 備份／回復：上線前 main 為 `9b8ba544`；回復方式 `git revert 2e09d3a4`（或在 GitHub 還原 PR），Worker 隨 main 自動回到前一版；資料表只新增不修改，回復不影響既有金融早報訂閱。
 
 ## 交付物對照（規格 24）
 | # | 交付物 | 位置 |
