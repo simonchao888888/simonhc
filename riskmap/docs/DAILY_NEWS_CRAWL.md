@@ -1,12 +1,13 @@
 # 每日新聞搜尋排程｜作業手冊
 
 業主 2026-12-11 指示：每天花約一小時，依排程搜尋六都與新竹縣市近 30 年的新聞事件，更新資料庫並直接上線。
+業主 2026-12-14（V4.0）指示：不得只搜尋六都及新竹，增加其他縣市及離島；歷史資料逐步回溯至 1990 年；每次蒐集要記錄搜尋期間、縣市、合法來源、原始候選數、新增數、重複數、待審核數與無法取得資料的原因。
 本手冊是每天排程執行時要遵守的步驟，也是人工接手時的說明。
 
 ## 範圍
 
-- 地區：台北市、新北市（含舊台北縣）、桃園市（含舊桃園縣）、台中市（含舊台中縣）、台南市（含舊台南縣）、高雄市（含舊高雄縣）、新竹市與新竹縣。
-- 年份：1997–2026，由近到遠。進度記在 `riskmap/data/crawl_plan.json`，一個「切片」是一個地區的一個年份，共 210 片。
+- 地區：全台 22 縣市（新竹市與新竹縣合併為一個地區，共 21 個地區）：七都（台北市、新北市〔含舊台北縣〕、桃園市〔含舊桃園縣〕、台中市〔含舊台中縣〕、台南市〔含舊台南縣〕、高雄市〔含舊高雄縣〕、新竹市與新竹縣），以及基隆市、苗栗縣、彰化縣、南投縣、雲林縣、嘉義市、嘉義縣、屏東縣、宜蘭縣、花蓮縣、台東縣、澎湖縣、金門縣、連江縣。
+- 年份：1990–2026，由近到遠；同一年內先七都、再其他縣市與離島。進度記在 `riskmap/data/crawl_plan.json`，一個「切片」是一個地區的一個年份，共 777 片。
 - 類型（業主定義的凶宅範疇）：致死火災、一氧化碳中毒、氣爆、刑事命案、自殺相關。原因未經警方或檢方說明的死亡歸「其他非自然死亡」。
 - 每次最多處理 `per_run_limit` 片（預設 8），時間以一小時為上限；做不完的留到隔天。
 
@@ -42,12 +43,13 @@
 
 ## 每次執行的流程
 
-1. 取 `crawl_plan.json` 裡前幾片 `pending`，逐片搜尋、核對、寫入。`leads` 是前次排程看到但沒能查完的線索，有空先查；查完收錄或確認不收就從清單移除。每次執行的網頁搜尋額度約 200 次（2026-12-13 實測，含平行子任務），10 片的必搜關鍵字約 110 次，其餘留給找第二來源。
-2. 每片做完把 `status` 改成 `done`，填 `done_at`、`queries`（搜尋次數）、`added`（新增件數）、`note`。
-3. 在 `riskmap/` 執行：`python3 -m pipeline.run build`、`python3 -m pipeline.data_audit`（刪掉 `docs/_audit_tables.md`）、`python3 site/build_site.py`、`python3 -m pytest -q tests/test_pipeline.py tests/test_dedupe.py tests/test_ops_scripts.py`、`bash tests/ops_e2e.sh`。
+1. 取 `crawl_plan.json` 裡前幾片 `pending`，逐片搜尋、核對、寫入。`leads` 是前次排程看到但沒能查完的線索，有空先查；查完收錄或確認不收就從清單移除。每次執行的網頁搜尋額度約 200 次（2026-12-13 實測，含平行子任務），10 片的必搜關鍵字約 110 次，其餘留給找第二來源。WebFetch 只能打開出現在搜尋結果裡的網址；資料檔裡的舊網址要先搜尋標題，從搜尋結果打開（2026-12-14 實測）。
+2. 每片做完把 `status` 改成 `done`，填 `done_at`、`queries`（搜尋次數）、`added`（新增件數）、`note`，以及 V4 欄位：`candidates`（實際打開或判讀過的候選則數）、`duplicates`（已在資料庫的則數）、`pending_review`（留到 leads 的待查數）、`unavailable`（打不開、無日期或權限逾時的則數）、`sources`（收錄所用的媒體或官方來源）。沒有記錄的數字填 null，不推估。
+3. 在 `riskmap/` 執行：`python3 -m pipeline.run build`、`python3 -m pipeline.data_audit`（刪掉 `docs/_audit_tables.md`）、`python3 site/build_site.py`、`python3 -m pytest -q tests/test_pipeline.py tests/test_dedupe.py tests/test_ops_scripts.py tests/test_v4.py`、`bash tests/ops_e2e.sh`。
+   V4 預覽版（simonhc.com/risk-map-preview/，業主核准前不取代正式站）同步更新：`bash site/v4/build.sh`。預覽版建置失敗不影響正式站更新，但要在回報中說明。
 4. 任何一項失敗：先修資料（多半是格式或地址太細）；修不好就移除當天新增的那筆，不硬推。
 5. 全部通過才提交並推送到 main（GitHub Actions 會自動部署）。推送前先 `git fetch origin +main:refs/remotes/origin/main` 並以 origin/main 為基礎合併。
-6. 回報：今天處理了哪些切片、搜尋幾次、新增幾筆（各級數）、略過的原因。
+6. 回報：今天處理了哪些切片、搜尋幾次、候選幾則、新增幾筆（各級數）、重複幾則、待查幾則、略過與無法取得的原因。另在 `riskmap/data/ops_runs.json` 加一筆當天的執行紀錄（null 表示沒記錄，不推估）；有更正就在 `riskmap/data/corrections_log.json` 加一筆。
 
 ## 不能做的事
 
