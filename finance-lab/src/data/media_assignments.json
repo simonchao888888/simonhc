@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-12T02:39:32+08:00",
+ "updated_at": "2026-12-14T16:47:44+08:00",
  "events": {
   "0a82cc59f42b": {
    "theme": "policy",
@@ -13,6 +13,21 @@
     "po-fed-1937",
     "po-fed-autumn",
     "po-fed-boardroom",
+    "po-frankfurt-panorama"
+   ]
+  },
+  "0c138dd2cd58": {
+   "theme": "policy",
+   "institution": "cbc",
+   "country": "TW",
+   "confidence": 1.0,
+   "method": "rules",
+   "candidates": [
+    "po-cbc-pair",
+    "po-cbc-buildings",
+    "po-cbc-front",
+    "po-cbc-trees",
+    "po-cbc-tower",
     "po-frankfurt-panorama"
    ]
   },
