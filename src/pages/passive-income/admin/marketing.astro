@@ -1,0 +1,78 @@
+---
+// 中央行銷儀表板（noindex）：資料來自中央名單服務後台 API（需 Bearer token，只存在本分頁 sessionStorage）。
+// 沒有接入的欄位一律顯示「尚未取得數據」，不使用假數據。
+import PiLayout from '../../../layouts/PiLayout.astro';
+---
+<PiLayout title="行銷儀表板（內部）" description="SIMON HC 中央行銷儀表板" active="" crumbs={[['行銷儀表板']]} noindex>
+  <div class="wrap mk">
+    <header class="pagehead"><span class="eyebrow">Internal・需要登入</span><h1>中央行銷儀表板</h1>
+      <p class="lead">資料來自 finance.simonhc.com 中央名單服務。登入密碼即 Worker 的 ADMIN_TOKEN（由 Simon 在 Cloudflare 設定），只存在這個分頁，關閉即清除。</p></header>
+    <form id="lg" class="panel" style="padding:16px;display:flex;gap:8px;flex-wrap:wrap;align-items:end">
+      <label style="display:flex;flex-direction:column;gap:4px;flex:1;min-width:240px">後台密碼<input type="password" name="tok" autocomplete="current-password" style="padding:10px;border:1px solid #d8d1bf;border-radius:8px" /></label>
+      <label style="display:flex;flex-direction:column;gap:4px">期間<select name="days"><option value="7">近 7 天</option><option value="30" selected>近 30 天</option><option value="90">近 90 天</option></select></label>
+      <button class="btn" type="submit">載入</button> <button class="btn ghost" type="button" id="lo">登出</button>
+    </form>
+    <p id="st" class="callout" role="status"></p>
+    <div id="dash" hidden>
+      <div class="kg" id="kpi"></div>
+      <h2>來源與轉換</h2><div class="pi-tw"><table class="t"><thead><tr><th>來源</th><th>研究瀏覽</th><th>健檢完成</th><th>訂閱申請</th><th>名單（表單）</th><th>申請率</th></tr></thead><tbody id="src"></tbody></table></div>
+      <h2>事件（每日）</h2><div class="pi-tw"><table class="t"><thead><tr><th>事件</th><th>次數</th></tr></thead><tbody id="ev"></tbody></table></div>
+      <h2>訂閱者興趣分布（已確認）</h2><div class="pi-tw"><table class="t"><tbody id="tags"></tbody></table></div>
+      <h2>寄信紀錄</h2><div class="pi-tw"><table class="t"><thead><tr><th>類型</th><th>狀態</th><th>封數</th></tr></thead><tbody id="mail"></tbody></table></div>
+      <h2>名單</h2><div class="pi-tw"><table class="t"><thead><tr><th>Email（遮罩）</th><th>首次品牌／頁面</th><th>來源</th><th>Email 狀態</th><th>訂閱</th><th>興趣</th><th>建立</th></tr></thead><tbody id="ct"></tbody></table></div>
+      <p><button class="btn ghost" type="button" id="ex">匯出已確認訂閱者 CSV（需 owner 權限，會留下稽核紀錄）</button></p>
+    </div>
+  </div>
+</PiLayout>
+<style>
+  .mk .kg{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin:14px 0}
+  .mk .kg div{border:1px solid #e3dccb;border-radius:12px;padding:12px 14px;background:#fff}.mk .kg small{display:block;color:#5b6573;font-size:12.5px}.mk .kg b{font-size:22px;color:#14233c}.mk .kg .na{font-size:14px;color:#8a8f98;font-weight:500}
+</style>
+<script>
+  const API = /^(localhost|127\.)/.test(location.hostname) ? 'http://localhost:8787' : 'https://finance.simonhc.com';
+  const $ = (id: string) => document.getElementById(id)!;
+  const esc = (s: any) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
+  const NA = '<span class="na">尚未取得數據</span>';
+  const lg = $('lg') as HTMLFormElement, st = $('st');
+  const tok = () => sessionStorage.getItem('pi_admin_tok') || '';
+  const get = async (p: string) => { const r = await fetch(API + p, { headers: { authorization: `Bearer ${tok()}` }, mode: 'cors' }); if (r.status === 401) throw new Error('密碼錯誤或尚未設定 ADMIN_TOKEN'); if (r.status === 503) throw new Error('名單服務尚未完成設定（Worker 缺內部金鑰）'); if (!r.ok) throw new Error('HTTP ' + r.status); return r; };
+  async function load() {
+    if (!tok()) { st.textContent = '請輸入後台密碼。'; return; }
+    st.textContent = '載入中…';
+    try {
+      const days = Number((lg.elements.namedItem('days') as HTMLSelectElement).value);
+      const since = new Date(Date.now() - days * 864e5).toISOString().slice(0, 10);
+      const [s, c, v] = await Promise.all([get('/api/admin/crm/stats?since=' + since).then((r) => r.json()), get('/api/admin/crm/contacts').then((r) => r.json()), fetch('/api/stats').then((r) => (r.ok ? r.json() : null)).catch(() => null)]);
+      const sum = (f: (x: any) => boolean) => s.events.filter(f).reduce((a: number, x: any) => a + x.n, 0);
+      const subs = Object.fromEntries(s.subscriptions.map((x: any) => [x.status, x.n]));
+      const sent = s.email.filter((x: any) => x.status === 'sent').reduce((a: number, x: any) => a + x.n, 0);
+      const bounce = s.email.filter((x: any) => ['bounced', 'complained'].includes(x.status)).reduce((a: number, x: any) => a + x.n, 0);
+      const ck0 = sum((x) => x.event === 'asset_checkup_start'), ck1 = sum((x) => x.event === 'asset_checkup_complete');
+      const K: [string, string][] = [
+        ['今日／本月訪客（全站）', v && v.today != null ? `${v.today}／${v.month}` : NA],
+        ['自然搜尋（研究瀏覽）', String(sum((x) => x.event === 'research_view' && ['google', 'bing'].includes(x.source)))],
+        ['Facebook（研究瀏覽）', String(sum((x) => x.event === 'research_view' && x.source === 'facebook'))],
+        ['工具使用（開始／完成）', `${sum((x) => x.event === 'calculator_start')}／${sum((x) => x.event === 'calculator_complete')}`],
+        ['健檢完成率', ck0 ? `${Math.round((ck1 / ck0) * 100)}%（${ck1}/${ck0}）` : NA],
+        ['有效確認訂閱', String(subs.active || 0)], ['待確認', String(subs.pending || 0)], ['名單（聯絡人）', String(s.contacts)],
+        ['電子報寄出', s.email_ready ? String(sent) : '<span class="na">寄信服務未開通</span>'], ['點擊', NA], ['退訂', String(s.unsubscribes.reduce((a: number, x: any) => a + x.n, 0))], ['退信／投訴', String(bounce)],
+        ['跨品牌導流', String(sum((x) => x.event === 'brand_switch'))], ['諮詢需求', String(s.consultations)], ['實際行銷成本', '0 元（未使用付費服務）'], ['可驗證的成交', NA],
+      ];
+      $('kpi').innerHTML = K.map(([k, val]) => `<div><small>${k}</small><b>${val}</b></div>`).join('');
+      const bySrc: Record<string, any> = {};
+      for (const x of s.events) { const o = (bySrc[x.source] ??= { rv: 0, ck: 0, nl: 0, lead: 0 }); if (x.event === 'research_view') o.rv += x.n; if (x.event === 'asset_checkup_complete') o.ck += x.n; if (x.event === 'newsletter_submit') o.nl += x.n; }
+      for (const x of s.lead_sources) { const k = /google/.test(x.src) ? 'google' : /facebook|fb/.test(x.src) ? 'facebook' : x.src === 'direct' ? 'direct' : 'other'; (bySrc[k] ??= { rv: 0, ck: 0, nl: 0, lead: 0 }).lead += x.n; }
+      $('src').innerHTML = Object.entries(bySrc).map(([k, o]: any) => `<tr><td>${esc(k)}</td><td>${o.rv}</td><td>${o.ck}</td><td>${o.nl}</td><td>${o.lead}</td><td>${o.rv ? ((o.nl / o.rv) * 100).toFixed(1) + '%' : '—'}</td></tr>`).join('') || `<tr><td colspan="6">${NA}</td></tr>`;
+      const evAgg: Record<string, number> = {}; for (const x of s.events) evAgg[x.event] = (evAgg[x.event] || 0) + x.n;
+      $('ev').innerHTML = Object.entries(evAgg).sort((a, b) => b[1] - a[1]).map(([k, n]) => `<tr><td>${esc(k)}</td><td>${n}</td></tr>`).join('') || `<tr><td colspan="2">${NA}</td></tr>`;
+      $('tags').innerHTML = s.interests.map((x: any) => `<tr><td>${esc(x.tag)}</td><td>${x.n}</td></tr>`).join('') || `<tr><td>${NA}</td></tr>`;
+      $('mail').innerHTML = s.email.map((x: any) => `<tr><td>${esc(x.kind)}</td><td>${esc(x.status)}</td><td>${x.n}</td></tr>`).join('') || `<tr><td colspan="3">${s.email_ready ? '尚無寄信紀錄' : '寄信服務尚未開通'}</td></tr>`;
+      $('ct').innerHTML = c.items.slice(0, 200).map((x: any) => `<tr><td>${esc(x.email_hint)}</td><td>${esc(x.first_brand)} ${esc(x.first_page)}</td><td>${esc(x.utm_source || '—')}</td><td>${esc(x.email_status)}</td><td>${esc(x.sub_status || '—')}</td><td>${esc(x.interests || '')}</td><td>${esc(String(x.created_at).slice(0, 10))}</td></tr>`).join('');
+      $('dash').hidden = false; st.textContent = `已載入（${since} 起）。寄信服務：${s.email_ready ? '已開通' : '尚未開通'}。`;
+    } catch (e: any) { st.textContent = '無法載入：' + e.message; $('dash').hidden = true; }
+  }
+  lg.addEventListener('submit', (ev) => { ev.preventDefault(); const t = (lg.elements.namedItem('tok') as HTMLInputElement).value.trim(); if (t) sessionStorage.setItem('pi_admin_tok', t); (lg.elements.namedItem('tok') as HTMLInputElement).value = ''; load(); });
+  $('lo').addEventListener('click', () => { sessionStorage.removeItem('pi_admin_tok'); $('dash').hidden = true; st.textContent = '已登出。'; });
+  $('ex').addEventListener('click', async () => { try { const r = await get('/api/admin/crm/export'); const b = await r.blob(); const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'pi-subscribers.csv'; a.click(); } catch (e: any) { st.textContent = '匯出失敗：' + e.message; } });
+  if (tok()) load(); else st.textContent = '請輸入後台密碼。';
+</script>

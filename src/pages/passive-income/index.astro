@@ -29,6 +29,10 @@ const mItems = ['bot-1y', '00878-2026', 'hc-rent-unit', 'hc-park-rent', 'fit-115
 const autos = marketAuto.filter((x) => ['tw_cpi', 'tw_mortgage_rate', 'usd_twd', 'tw_10y'].includes(x.id));
 const cmpChart = hbars(cmpIds.map((id) => ({ label: entryById[id].name, value: metricsById[id].yieldEcon })), { label: '經濟淨收益率比較', refs: [{ value: 0.017, label: '定存 1.70%' }] });
 const mapTiles = ['house', 'stock', 'roof', 'yacht', 'machine', 'skill', 'land', 'ip'].map((id) => (assetMap as any).assets.find((a: any) => a.id === id));
+import PiLead from '../../components/PiLead.astro';
+import brandReg from '../../data/brand-registry.json';
+const social = (brandReg as any).social;
+const liveBrands = (brandReg as any).brands.filter((b: any) => b.status === 'live' && b.brand_id !== 'passive-income');
 const jsonld = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Simon 被動收入研究所', alternateName: 'Simon Passive Income Lab', url: 'https://simonhc.com/passive-income/', potentialAction: { '@type': 'SearchAction', target: 'https://simonhc.com/passive-income/library/?q={q}', 'query-input': 'required name=q' } };
 ---
 <PiLayout title="Simon 被動收入研究所" description={`讓資產替你工作：台灣全資產現金流百科。${candidates.length} 種候選收入模式、${entries.length} 份研究、${toolsN} 個試算工具，數字附來源與查證日期。看懂價差，先算風險。`} active="home" jsonld={jsonld} preload={{ href: hero.src, srcset: hero.srcset, sizes: '(max-width: 1100px) 100vw, 50vw' }}>
@@ -45,33 +49,20 @@ const jsonld = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Si
           <button type="submit">搜尋</button>
         </form>
         <div class="qtags"><span>熱門：</span>{['股票收租', '房子收租', '遊艇出租', '自動賺錢', '股票質押'].map((q) => <a href={`${BASE}library/?q=${encodeURIComponent(q)}`}>{q}</a>)}</div>
-        <div class="ctas"><a class="btn" href={BASE + 'library/'}>探索全部收入模式</a><a class="btn ghost" href={BASE + 'asset-map/'}>我的資產能做什麼？</a></div>
+        <div class="ctas"><a class="btn gold" href={BASE + 'checkup/'} data-ev="cta_click">免費資產現金流健檢（60 秒）</a><a class="btn ghost" href={BASE + 'library/'}>探索全部收入模式</a></div>
       </div>
       <figure class="ph-img" style="margin:0"><PiImg im={hero} eager sizes="(max-width: 1100px) 100vw, 50vw" credit /></figure>
     </div>
   </section>
 
-  <section class="launch" aria-labelledby="launch-h">
-    <div class="wrap">
-      <p id="launch-h" class="launch-t"><span class="pill gold">正式公開</span> Simon 被動收入研究所免費開放</p>
-      <p>目前收錄 <b>{STATS.candidates}</b> 種候選收入模式，其中 <b>{STATS.researchedModes}</b> 種已有研究頁（共 {STATS.articles} 篇，含 {STATS.methodology} 篇方法論），另有 <b>{STATS.tools}</b> 種試算工具，研究內容持續更新；候選模式不等於已完成研究，研究初稿也尚未經 Simon 人工審核。內容免費、不保證任何收益，也不構成個人化投資建議。
-        看到錯誤或想建議新主題？<a href="/report/?url=/passive-income/">回報錯誤</a>・<a href="/feedback/">提供建議</a>・<a href={BASE + 'cases/#submit'}>投稿真實案例</a></p>
-    </div>
-  </section>
-
-  <section class="sec white" aria-labelledby="qs-h" style="padding-top:var(--s4)">
-    <div class="wrap">
-      <div class="sh"><div><span class="eyebrow">Start with your question</span><h2 id="qs-h">你現在想解決什麼問題？</h2><p class="lead">不用先看完幾百篇。從你的處境出發，每個入口都帶你到對應的研究、試算或比較。</p></div></div>
-      <div class="qgrid">
-        {[
-          ['我有 100 萬，想每月多一筆現金流', '先看每 100 萬能換到多少月現金流，以及哪些模式本金風險最低。', BASE + 'million/'],
-          ['銀行推薦 FCN、結構型商品，安全嗎？', '拆解 FCN 的條款、路徑模擬與歷史回測：年化票息不是預期報酬。', BASE + 'fcn/'],
-          ['我有房子、車位、設備，能拿來做什麼？', '從手上資產反查可行的出租、授權與營運方式。', BASE + 'asset-map/'],
-          ['我想算清楚一個模式到底賺不賺', `${STATS.tools} 種試算工具，分開看營業收入、淨現金流、經濟淨收益與本金。`, BASE + 'tools/'],
-          ['定存、高股息、收租、光電，哪個比較好？', '用同一套公式並排比較稅、成本、風險與流動性。', BASE + 'compare/'],
-          ['我想知道多少錢可以財務自由', '輸入支出、資產與報酬假設，看需要多少年。', BASE + 'fire/'],
-        ].map(([q, d, u]) => <a class="qcard panel" href={u}><b>{q}</b><span>{d}</span><i aria-hidden="true">→</i></a>)}
+  <section class="sec ck-band" aria-labelledby="ckb-h">
+    <div class="wrap ck-band-in">
+      <div>
+        <span class="eyebrow">Free checkup</span>
+        <h2 id="ckb-h">免費資產現金流健檢：你的目標需要多少收益率？</h2>
+        <p>輸入可運用資金、每月現金流目標、管理時間與風險偏好，60–90 秒算出所需的假設淨收益率、不同收益率下的現金流，以及值得先研究的方向。金額只在你的瀏覽器計算，不上傳。</p>
       </div>
+      <div class="ck-band-cta"><a class="btn gold lg" href={BASE + 'checkup/'} data-ev="cta_click">開始免費健檢</a><small>不需註冊・不留 Email 也能看完整結果</small></div>
     </div>
   </section>
 
@@ -86,6 +77,24 @@ const jsonld = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Si
         <div><b>{STATS.tools}</b><span>互動試算工具</span><small>共用同一套計算引擎、附自動測試</small></div>
       </div>
       <p class="caption" style="margin-top:10px">以上數字由資料庫在每次建置時自動計算，不手填。研究頁篇數（{STATS.articles}）與收入模式數（{STATS.researchedModes}）不同，是因為「4% 提領法則」這類方法論文章不算一種收入模式。另有 {STATS.modesPendingSearch} 種模式的國際比較尚未搜尋，研究頁上會標示「待補搜」。<a href={BASE + 'methodology/'}>研究方法</a></p>
+    </div>
+  </section>
+
+
+
+  <section class="sec white" aria-labelledby="qs-h" style="padding-top:var(--s4)">
+    <div class="wrap">
+      <div class="sh"><div><span class="eyebrow">Start with your question</span><h2 id="qs-h">你現在想解決什麼問題？</h2><p class="lead">不用先看完幾百篇。從你的處境出發，每個入口都帶你到對應的研究、試算或比較。</p></div></div>
+      <div class="qgrid">
+        {[
+          ['我有一筆錢，想每月多一筆現金流', '用免費健檢算出目標需要的收益率，再看每 100 萬能換到多少現金流。', BASE + 'checkup/'],
+          ['銀行推薦 FCN、結構型商品，安全嗎？', '拆解 FCN 的條款、路徑模擬與歷史回測：年化票息不是預期報酬。', BASE + 'fcn/'],
+          ['我有房子、車位、設備，能拿來做什麼？', '從手上資產反查可行的出租、授權與營運方式。', BASE + 'asset-map/'],
+          ['我想算清楚一個模式到底賺不賺', `${STATS.tools} 種試算工具，分開看營業收入、淨現金流、經濟淨收益與本金。`, BASE + 'tools/'],
+          ['定存、高股息、收租、光電，哪個比較好？', '用同一套公式並排比較稅、成本、風險與流動性。', BASE + 'compare/'],
+          ['我想知道多少錢可以財務自由', '輸入支出、資產與報酬假設，看需要多少年。', BASE + 'fire/'],
+        ].map(([q, d, u]) => <a class="qcard panel" href={u}><b>{q}</b><span>{d}</span><i aria-hidden="true">→</i></a>)}
+      </div>
     </div>
   </section>
 
@@ -127,36 +136,15 @@ const jsonld = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Si
     </div>
   </section>
 
-  <section class="sec white" aria-labelledby="cap">
-    <div class="wrap">
-      <div class="sh"><div><span class="eyebrow">Explore</span><h2 id="cap">依本金、時間及風險探索</h2><p class="lead">只計算已有研究初稿、且查得到資料的模式；點選後進入收入大全，可再組合其他條件。</p></div></div>
-      <div class="bands">{bands.map(([t, v]) => <a href={`${BASE}library/?cap=${v}`}><small>最低資金</small><span>{t}</span><b>{capN(v)}</b><small>份研究</small></a>)}</div>
-      <div class="explore2">
-        <div><h3>每月願意花多少時間</h3><div class="chips">{[[1, '1 小時內'], [5, '5 小時內'], [20, '20 小時內']].map(([v, t]) => <a class="chip" href={`${BASE}library/?hours=${v}`}>{t}（{entries.filter((e) => e.monthlyHours <= (v as number)).length}）</a>)}</div></div>
-        <div><h3>能承受的本金風險</h3><div class="chips">{[[1, '極低'], [2, '低以下'], [3, '中以下']].map(([v, t]) => <a class="chip" href={`${BASE}library/?risk=${v}`}>{t}（{entries.filter((e) => e.principalRisk <= (v as number)).length}）</a>)}</div></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" aria-labelledby="map">
-    <div class="wrap split">
+  <section class="sec white" aria-labelledby="gd">
+    <div class="wrap split" style="align-items:center">
       <div>
-        <span class="eyebrow">My asset map</span><h2 id="map" style="margin-top:6px">我的資產活化地圖</h2>
-        <p class="lead">選擇你已經擁有的資產，系統依公開規則列出可能的合法收入與活化方式，並清楚分成：真正收益、租賃收入、營運利潤、融資、本金提領與資產出售。</p>
-        <p class="caption">規則引擎可查閱，不使用 AI 推薦，也不構成個人化金融商品建議。</p>
-        <a class="btn" href={BASE + 'asset-map/'}>開始選擇我的資產</a>
+        <span class="eyebrow">Free research guide</span><h2 id="gd" style="margin-top:6px">免費《Simon 被動收入資產研究手冊》</h2>
+        <p class="lead">八大資產領域、收入模式比較、資金門檻、收益原理、營運成本、管理時間、本金風險、可複製性、全球案例與財務自由試算，一本看完。數字由研究資料庫自動產生，查不到的寫「待查證」。</p>
+        <p><a class="btn" href={BASE + 'guide/'} data-ev="cta_click">免費閱讀摘要</a> <a class="btn ghost" href={BASE + 'guide/#lead-guide'}>取得完整版 PDF</a></p>
+        <p class="caption">摘要不需留 Email；完整版可自願留下 Email 下載，訂閱電子報另外勾選。</p>
       </div>
-      <div class="mosaic4">{mapTiles.map((a: any) => <a href={`${BASE}asset-map/?a=${a.id}`}><PiImg im={img(a.img, 'residential')} sizes="(max-width: 600px) 50vw, 160px" alt={`${a.name}的活化方式`} /><span>{a.name}</span></a>)}</div>
-    </div>
-  </section>
-
-  <section class="sec white" aria-labelledby="mkt">
-    <div class="wrap">
-      <div class="sh"><div><span class="eyebrow">Market data</span><h2 id="mkt">最新市場行情</h2><p class="lead">利率與物價由中央銀行、主計總處公開資料自動更新；租金、配息與設備行情為人工查證，附日期與樣本數。</p></div><a class="more" href={BASE + 'market/'}>行情中心</a></div>
-      <div class="mauto">
-        {autos.map((x) => <div class="panel"><small>{x.name}</small><b>{Array.isArray(x.value) ? `${x.value[0]}–${x.value[1]}%` : `${x.value}${x.unit === '%' ? '%' : ''}`}</b><span>{x.period}・{x.origin}・自動更新</span></div>)}
-        {mItems.map((x) => <div class="panel"><small>{x.item}</small><b style="font-size:19px">{x.value}</b><span>{x.date}・{x.region}・來源等級 {x.grade}</span></div>)}
-      </div>
+      <a class="guide-cover" href={BASE + 'guide/'} aria-label="研究手冊封面"><span class="gc-k">SIMON PASSIVE INCOME LAB</span><b>被動收入<br />資產研究手冊</b><span class="gc-s">{STATS.researchedModes} 種收入模式・{STATS.sources} 筆來源</span><span class="gc-v">版本 {new Date().toISOString().slice(0, 10)}</span></a>
     </div>
   </section>
 
@@ -175,82 +163,25 @@ const jsonld = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Si
     </div>
   </section>
 
-  <section class="sec" aria-labelledby="pop">
+  <section class="sec white" aria-labelledby="tl">
     <div class="wrap">
-      <div class="sh"><div><span class="eyebrow">Research</span><h2 id="pop">熱門收入研究</h2><p class="lead">依收入本質分開排名，各取前兩名。排名資料資格：收益錨定市場數據、DCI ≥ 55、近 24 個月有 A／B 級來源、基準淨現金流為正、非限時優惠。</p></div><a class="more" href={BASE + 'methodology/'}>評分方法</a></div>
-      <div class="rgrid">
-        {popular.map((e: any) => { const m = metricsById[e.id]; return (
-          <a class="icard" href={`${BASE}${e.id}/`}>
-            <div class="im"><PiImg im={entryImg(e)} sizes="(max-width: 860px) 100vw, 33vw" /></div>
-            <div class="bd"><div class="chiprow"><span class="pill gold">{natureLabel[e.nature]}</span><span class="pill">CQI {cqiText(m)}</span></div><h3>{e.name}</h3><p>{e.summary}</p>
-              <div class="metrics"><div><small>經濟淨收益率</small><b>{fmtPct(m.yieldEcon)}</b></div><div><small>最低資金</small><b>{e.minCapital?.v != null ? fmtMoney(e.minCapital.v) : '待查證'}</b></div><div><small>每月管理</small><b>{e.monthlyHours} 小時</b></div></div></div>
-          </a>); })}
+      <div class="sh"><div><span class="eyebrow">Calculators</span><h2 id="tl">熱門試算工具</h2><p class="lead">所有工具共用同一套計算引擎與自動測試；分開看營業收入、淨現金流、經濟淨收益與本金。</p></div><a class="more" href={BASE + 'tools/'}>全部 {STATS.tools} 種工具</a></div>
+      <div class="tgrid">
+        {[['checkup/', '免費資產現金流健檢', '目標現金流需要多少收益率'], ['fire/', '財務自由倒數計算機', '多少資產、還要幾年'], ['million/', '每百萬元現金流比較', '同樣本金不同模式'], ['fcn/', 'FCN 路徑模擬', '年化票息不是預期報酬'], ['landlord/', '房東及閒置資產健檢', '空屋、店面、車位怎麼活化'], ['tools/#rental', '出租報酬試算', '租金扣成本、稅與空租']].map(([h, t, d]) => <a class="panel tcard" href={BASE + h} data-ev="calculator_start"><b>{t}</b><span>{d}</span></a>)}
       </div>
     </div>
   </section>
 
-  <section class="sec white" aria-labelledby="upd">
-    <div class="wrap split" style="align-items:start">
-      <div>
-        <span class="eyebrow">Latest</span><h2 id="upd" style="margin-top:6px">最新研究及更新</h2>
-        <ol class="list-clean timeline">{updates.map((u) => <li><time datetime={u.date}>{u.date}</time><div><a href={`${BASE}${u.e.id}/`}>{u.e.name}</a><div class="caption">{u.note}</div></div></li>)}</ol>
-        <p style="margin-top:16px"><a class="more" href={BASE + 'fact-check/'}>事實查核報告（{factcheck.items.length} 項）</a></p>
-      </div>
-      <div>
-        <span class="eyebrow">Real cases</span><h2 style="margin-top:6px">真實經營案例</h2>
-        <p class="caption">只收錄有公開報導或來源可查的案例；不虛構、不美化。</p>
-        <ul class="list-clean">{cases.map((c) => <li style="padding:14px 0;border-bottom:1px solid var(--line)"><span class="pill">{c.e.name}</span><div style="font-weight:700;color:var(--navy);margin-top:6px">{c.title}</div><div class="caption">{c.summary}</div><div class="caption">來源：<a href={srcById[c.src].url} target="_blank" rel="noopener">{srcById[c.src].title}</a></div></li>)}</ul>
-        <p style="margin-top:16px"><a class="more" href={BASE + 'cases/'}>全部案例與投稿</a></p>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" aria-labelledby="goal">
-    <div class="wrap" style="max-width:980px">
-      <div>
-        <span class="eyebrow">Financial freedom planner</span><h2 id="goal" style="margin-top:6px">財務自由規劃器</h2>
-        <p class="lead">想每月多 5 萬元被動收入，需要多少資產？分開計算「只領現金收益、本金不動」與「可持續提領」兩種情境，含通膨、目標差距與收入中斷壓力測試。</p>
-        <div class="chips">{GOAL_PRESETS.map((v) => <a class="chip" href={`${BASE}goal/?target=${v}`}>每月 {v / 10000} 萬</a>)}</div>
-        <p style="margin-top:12px"><a class="btn" href={BASE + 'goal/'}>開始規劃</a> <a class="btn ghost" href={BASE + 'tools/'}>全部 {toolsN} 個試算工具</a></p>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec white" aria-labelledby="cmp">
-    <div class="wrap split r">
-      <figure class="chart" style="margin:0">
-        <h3 class="ct">經濟淨收益率：定存、高股息 ETF、收租、屋頂光電</h3>
-        <p class="meta">單位：% ／ 資料期間：2025–2026 年 ／ 全額自有資金、扣本金回收後</p>
-        <Fragment set:html={cmpChart} />
-        <p class="src">來源：各研究頁所列官方與市場資料；虛線為臺銀一年期定存 1.70%（2026/11/10 牌告）。</p>
-      </figure>
-      <div>
-        <span class="eyebrow">Compare</span><h2 id="cmp" style="margin-top:6px">收入模式比較</h2>
-        <p class="lead">最多四種並排：資金門檻、管理時間、收入本質、淨現金流、被動程度、可複製性、流動性、風險、法規與資料可信度。可以只顯示差異。</p>
-        <p class="caption">收益率較高不代表較好。本站不標示「最佳投資」。</p>
-        <a class="btn" href={`${BASE}compare/?ids=${cmpIds.join(',')}`}>比較這四種</a> <a class="btn ghost" href={BASE + 'compare/'}>自己選</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" aria-labelledby="dash">
-    <div class="wrap">
-      <div class="panel">
-        <span class="eyebrow">My dashboard</span><h2 id="dash" style="margin-top:6px">個人現金流儀表板</h2>
-        <p>記錄資產、收入來源、貸款與目標，計算收入集中度、每月實際淨現金流與壓力測試。資料只存在你的瀏覽器，可匯出、可清除，不上傳。</p>
-        <p><a class="btn gold" href={BASE + 'my/'}>開啟我的儀表板</a> <a class="btn ghost" href={BASE + 'scale/'}>規模化模擬器</a></p>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" style="padding-top:0" aria-label="電子報"><div class="wrap"><PiNewsletter /></div></section>
+  <section class="sec" aria-label="研究週報"><div class="wrap" style="max-width:880px"><PiLead form="newsletter" title="Simon 全球現金流研究週報" /></div></section>
 
   <section class="sec white" aria-labelledby="about">
     <div class="wrap split" style="align-items:start">
       <div>
-        <span class="eyebrow">About Simon</span><h2 id="about" style="margin-top:6px">Simon 與研究方法</h2>
+        <span class="eyebrow">About Simon</span><h2 id="about" style="margin-top:6px">創辦人 Simon 與研究方法</h2>
+        <img class="founder-ph" src="/founder.jpg" width="160" height="192" alt="Simon 哥（Simon Chao）本人提供的形象照" loading="lazy" />
         <p class="quote">看懂價差，先算風險。<br />不追求表面高收益，追求可持續的現金流。</p>
-        <p>Simon 2010 年開始在新竹投資不動產、2025 年起全職（中古屋買賣、整修轉售、出租），真實交易 250 間以上，同時經營事業與投資股票基金。研究所把同一套「先算風險」的方法，用在所有能產生現金流的資產上。</p>
+        <p>Simon 2010 年開始投資不動產、2025 年起全職投資（中古屋買賣、整修轉售、出租），累積 250 間以上不動產交易經驗，持續研究資產現金流、老屋活化與風險管理。研究所把同一套「先算風險」的方法，用在所有能產生現金流的資產上。</p>
+        <p class="caption">內容來源分三種：Simon 本人的不動產實戰經驗（會明確標示）、公開資料與國際財報等外部研究、AI 協助整理的研究初稿（待 Simon 審核）。國際案例不是 Simon 的親身經驗。</p>
         <p><a href="https://www.youtube.com/@simonhouse168" rel="noopener">YouTube</a>・<a href="https://www.facebook.com/simonchao888/" rel="noopener">Facebook</a>・<a href="/about/">關於 Simon</a></p>
       </div>
       <div class="principles">
@@ -259,6 +190,15 @@ const jsonld = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Si
         <div><b>沒有資料就寫待查證</b><p>{sources.length} 筆來源分 A／B／C 三級，不填假數字、不虛構案例。</p></div>
         <div><b>借款與收入分開</b><p>融資、提領、本金返還都不列入收益排行。</p></div>
       </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="brands-h">
+    <div class="wrap">
+      <div class="sh"><div><span class="eyebrow">A Simon HC Brand</span><h2 id="brands-h">相關品牌與社群</h2><p class="lead">依你在研究的主題，延伸到 SIMON HC 其他正式公開的品牌。</p></div><a class="more" href="/brands/">品牌中心</a></div>
+      <div class="tgrid">{liveBrands.map((b: any) => <a class="panel tcard" href={b.canonical_url} data-ev="brand_switch"><b>{b.brand_name}</b><span>{b.description}</span></a>)}</div>
+      <p class="caption" style="margin-top:12px">社群：<a href={social.facebook} rel="noopener" data-ev="facebook_click">Facebook</a>・<a href={social.youtube} rel="noopener">YouTube</a>{social.instagram && <>・<a href={social.instagram} rel="noopener">Instagram</a></>}</p>
+      <div class="callout" style="margin-top:16px" role="note"><b>研究免責聲明</b>：本站內容為一般研究與教育資訊，多為 AI 協助整理的研究初稿，尚未經 Simon 人工審核；不構成個人化投資建議，也不是稅務或法律建議；不推薦或銷售任何金融商品，不保證任何收益。國際案例多來自公開財報與統計，不是 Simon 的親身經驗。<a href={BASE + 'privacy/'}>隱私權政策</a>・<a href={BASE + 'methodology/'}>研究方法</a></div>
     </div>
   </section>
 </PiLayout>

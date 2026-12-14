@@ -1,7 +1,8 @@
 ---
+import PiLead from '../../components/PiLead.astro';
 import PiShell from '../../components/PiShell.astro';
 ---
-<PiShell title="財務自由計算機（FIRE）" description="輸入年支出、現有資產、每月投入與報酬率，算出財務自由目標金額與需要幾年；公式公開、可自行調整提領率。" active="fire" crumbs={[['財務自由計算機']]}>
+<PiShell title="財務自由倒數計算機（FIRE）：還要幾年才能財務自由？" description="輸入年支出、現有資產、每月投入與報酬率，算出財務自由目標金額與需要幾年；公式公開、可自行調整提領率。" active="fire" crumbs={[['財務自由計算機']]}>
   <h1>財務自由計算機</h1>
   <p class="lead">目標資產 ＝（年支出 − 其他被動收入）÷ 提領率。每月投入、月複利累積，報酬率請填「扣除通膨後」的實質報酬。</p>
   <form class="form" id="f">
@@ -44,8 +45,9 @@ import PiShell from '../../components/PiShell.astro';
       document.getElementById('chart')!.innerHTML = s + '</svg>';
       const sens = [-1, 0, 1].map((d) => { const rr = Math.max(-5, v('ret') + d); const x = fire({ ...p, realReturn: rr / 100 }); return `<tr><td>實質報酬 ${rr}%</td><td class="n">${yrs(x.months)}</td></tr>`; });
       document.getElementById('sens')!.innerHTML = `<thead><tr><th>情境</th><th class="n">達成時間</th></tr></thead><tbody>${sens.join('')}</tbody>`;
-      if (!tracked) { tracked = true; } else (window as any).piTrack?.('pi_fire');
+      if (!tracked) { tracked = true; } else { (window as any).piTrack?.('pi_fire'); if (!(window as any).__fc) { (window as any).__fc = 1; (window as any).piTrack?.('fire_complete'); } }
     }
     f.addEventListener('change', run); run();
   </script>
+  <div style="margin-top:var(--s5)"><PiLead form="fire" title="想定期收到退休與財務自由研究？" lead="訂閱研究週報。你輸入的支出與資產只在瀏覽器計算，不會被送出或保存。" /></div>
 </PiShell>

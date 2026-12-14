@@ -1,0 +1,43 @@
+---
+// 主動提出研究需求或諮詢（中央名單服務 /api/crm/consult）。不提供個別金融商品買賣建議。
+import PiShell from '../../components/PiShell.astro';
+import { BASE } from '../../lib/pi';
+---
+<PiShell title="提出研究需求或諮詢" description="想研究自己的資產活化方向、老屋出租、閒置店面，或希望本站研究某個收入模式？留下需求，我們以 Email 回覆。本站不提供個別金融商品買賣建議。" active="" crumbs={[['提出需求']]}>
+  <header class="pagehead"><span class="eyebrow">Contact</span><h1>提出研究需求或諮詢</h1>
+    <p class="lead">想研究自己的資產活化方向、老屋出租、閒置店面，或希望本站研究某個收入模式，都可以在這裡提出。我們會以 Email 回覆，並評估是否適合做成公開研究或提供諮詢。</p>
+    <p class="callout" role="note">本站不銷售金融商品、不提供個別金融商品的買賣建議，也不做貸款媒合。請不要填寫身分證字號、銀行帳號或詳細財務資料。</p>
+  </header>
+  <form class="panel cf" id="cf" novalidate>
+    <label>主題<select name="topic" required><option value="asset-activation">老屋或閒置資產活化</option><option value="real-estate">不動產投資研究</option><option value="research-request">希望研究的收入模式</option><option value="course">課程或講座</option><option value="media">媒體或合作</option><option value="other">其他</option></select></label>
+    <label>Email<input type="email" name="email" required autocomplete="email" maxlength="254" /></label>
+    <label>稱呼（選填）<input type="text" name="name" maxlength="40" autocomplete="nickname" /></label>
+    <label>說明（10–1500 字）<textarea name="message" rows="6" minlength="10" maxlength="1500" required placeholder="例如：新竹市有一間 30 年老公寓空著，想知道整修出租和直接出售怎麼比較。"></textarea></label>
+    <label class="c"><input type="checkbox" name="consent" /> <span>同意本站保存我的 Email 與說明內容，僅用於回覆這次需求（不會因此訂閱電子報）。詳見<a href={BASE + 'privacy/'}>隱私權政策</a>。</span></label>
+    <input type="text" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true" />
+    <button class="btn gold" type="submit">送出需求</button>
+    <p class="msg" role="status" aria-live="polite"></p>
+  </form>
+  <p class="caption" style="margin-top:14px">也可以直接來信：simon.chao888@gmail.com</p>
+</PiShell>
+<style>
+  .cf{display:grid;gap:12px;padding:20px;max-width:680px}.cf label{display:flex;flex-direction:column;gap:4px;font-size:14px}
+  .cf input,.cf select,.cf textarea{padding:10px 12px;border:1px solid #d8d1bf;border-radius:8px;font-size:16px;font-family:inherit}
+  .cf .c{flex-direction:row;align-items:flex-start;gap:8px}.cf .c input{margin-top:4px}.cf .hp{position:absolute;left:-9999px}.cf .msg{font-weight:600;min-height:1.4em}
+</style>
+<script>
+  const f = document.getElementById('cf') as HTMLFormElement, msg = f.querySelector('.msg') as HTMLElement, t = Date.now();
+  f.addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const fd = new FormData(f), body = { email: String(fd.get('email') || '').trim(), name: String(fd.get('name') || ''), topic: String(fd.get('topic')), message: String(fd.get('message') || '').trim(), consent: fd.get('consent') === 'on', website: String(fd.get('website') || ''), page: location.pathname, t };
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(body.email)) { msg.textContent = '請輸入正確的 Email。'; return; }
+    if (body.message.length < 10) { msg.textContent = '請至少填寫 10 個字說明。'; return; }
+    if (!body.consent) { msg.textContent = '請勾選同意，我們才能回覆你。'; return; }
+    msg.textContent = '送出中…';
+    try {
+      const r = await (window as any).piCrm.consult(body); const j = await r.json().catch(() => ({}));
+      if (r.ok && j.ok) { msg.textContent = j.message || '已收到你的需求。'; f.reset(); (window as any).piTrack?.('consultation_request'); }
+      else msg.textContent = j.code === 'not_ready' ? '需求表單尚在設定中，請直接來信 simon.chao888@gmail.com。' : (j.error || '送出失敗，請稍後再試或直接來信。');
+    } catch { msg.textContent = '目前無法連線，請直接來信 simon.chao888@gmail.com。'; }
+  });
+</script>

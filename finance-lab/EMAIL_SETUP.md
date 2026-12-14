@@ -25,3 +25,8 @@
 - 頁尾：營運主體、聯絡方式、偏好設定、一鍵退訂、隱私權政策、金融教育聲明。
 - 退信（硬退）、投訴自動加入抑制名單。
 - 禁止使用個人 Gmail 大量寄送；不購買名單、不爬取 Email。
+
+## V12：SIMON HC 中央名單服務（被動收入研究所）共用同一個寄信設定
+- 同一把 `RESEND_API_KEY`、同一個已驗證網域；寄件者 `CRM_EMAIL_FROM = "Simon 被動收入研究所 <research@simonhc.com>"`（wrangler.toml）。
+- 同一個 Webhook 端點會同時更新金融早報與中央名單的退信／投訴狀態。
+- 開通後：後台 `POST /api/admin/crm/test-welcome` 把 7 封歡迎信寄到 TEST_RECIPIENTS 驗收；通過後 `POST /api/admin/crm/settings {"welcome_enabled":true}` 開啟歡迎信。開通前送出的訂閱申請會由每小時排程自動補寄確認信。

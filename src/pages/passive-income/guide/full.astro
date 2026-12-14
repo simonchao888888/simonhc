@@ -1,0 +1,19 @@
+---
+// 完整版研究手冊（PDF 由本頁列印產生）。noindex：避免與摘要頁重複索引。
+import PiShell from '../../../components/PiShell.astro';
+import PiGuideBody from '../../../components/PiGuideBody.astro';
+import { BASE } from '../../../lib/pi';
+import { STATS, VERSION } from '../../../lib/pi-guide';
+---
+<PiShell title="《Simon 被動收入資產研究手冊》完整版" description="Simon 被動收入資產研究手冊完整版（由研究資料庫自動產生）。" active="tools" crumbs={[['研究手冊', BASE + 'guide/'], ['完整版']]} noindex>
+  <header class="pagehead g-cover"><span class="eyebrow">SIMON PASSIVE INCOME LAB・A Simon HC Brand</span><h1>Simon 被動收入資產研究手冊</h1>
+    <p class="lead">讓資產替你工作，創造人生更多選擇。看懂價差，先算風險。</p>
+    <p class="caption">版本 {VERSION}・{STATS.researchedModes} 種收入模式・{STATS.sources} 筆來源・由研究資料庫自動產生・研究初稿待 Simon 審核</p>
+    <p class="noprint"><a class="btn gold" href="/pi-guide/simon-passive-income-guide.pdf" download data-ev="guide_download">下載 PDF</a> <button type="button" class="btn ghost" onclick="window.print()">列印</button></p>
+  </header>
+  <PiGuideBody full />
+  <p class="caption">網址：https://simonhc.com/passive-income/guide/・意見回報：https://simonhc.com/report/</p>
+</PiShell>
+<style is:global>
+  @media print { .noprint, .hcbar, header.ph, nav, footer, .crumbs, .hcft, .pi-foot, #pi-mnav, .pf { display: none !important } body { background: #fff; font-size: 10.5pt } .wrap { max-width: none !important; padding: 0 !important } .gbody table { width: 100%; font-size: 9pt } .gbody td, .gbody th { padding: 4px 6px !important } .gbody td:first-child { min-width: 120px } .gbody .g-sec { break-inside: auto; margin: 14px 0 } .gbody h2 { break-after: avoid } tr { break-inside: avoid } .pi-tw { overflow: visible !important } a { color: inherit; text-decoration: none } .g-cover { min-height: 40vh; display: flex; flex-direction: column; justify-content: center } }
+</style>

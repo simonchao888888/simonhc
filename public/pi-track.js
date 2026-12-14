@@ -12,6 +12,7 @@
   window.piTrack = function (name) {
     if (!/^[a-z_]{2,40}$/.test(name)) return;
     local(STD[name] || name);
+    if (window.piCrm) window.piCrm.event(STD[name] || name); // 中央名單服務匿名事件計數（白名單外的名稱會被略過）
     try {
       var body = JSON.stringify({ c: ALIAS[name] || name });
       if (navigator.sendBeacon) navigator.sendBeacon('/api/event', new Blob([body], { type: 'application/json' }));

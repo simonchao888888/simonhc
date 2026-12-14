@@ -1,0 +1,61 @@
+---
+// 研究手冊內文（摘要版 full=false／完整版 full=true，PDF 由完整版列印產生）
+import * as G from '../lib/pi-guide';
+import { BASE } from '../lib/pi';
+interface Props { full?: boolean }
+const { full = false } = Astro.props;
+const n = (i: number) => String(i).padStart(2, '0');
+---
+<div class:list={['gbody', { full }]}>
+  <section class="g-sec"><h2><span>{n(1)}</span>八大資產領域</h2>
+    <p>本站把 {G.STATS.candidates} 種候選收入模式分成八大資產領域；其中 {G.STATS.researchedModes} 種已有研究頁。「最低資金」只統計有來源的研究頁，其餘寫待查證。</p>
+    <div class="pi-tw"><table class="t"><thead><tr><th>領域</th><th>模式數</th><th>有研究頁</th><th>已知最低資金</th><th>經濟淨收益率範圍</th>{full && <th>平均本金風險</th>}</tr></thead><tbody>
+      {G.domainRows.map((d) => <tr><td><b>{d.name}</b>{full && <div class="caption">{d.desc}</div>}</td><td>{d.modes}</td><td>{d.researched}</td><td>{G.fmtM(d.capMin)}<div class="caption">{d.capKnown} 篇有資料</div></td><td>{d.yieldRange ? `${G.fmtP(d.yieldRange[0])}～${G.fmtP(d.yieldRange[1])}` : '待查證'}<div class="caption">{d.yieldN} 篇可試算</div></td>{full && <td>{d.avgRisk != null ? `${d.avgRisk.toFixed(1)}／5` : '待查證'}</td>}</tr>)}
+    </tbody></table></div>
+    <p class="caption">經濟淨收益率＝扣除成本、稅與本金回收後的收益率，來自各研究頁的情境試算；範圍很大代表同一領域內差異很大，不代表可以達到最高值。</p>
+  </section>
+  <section class="g-sec"><h2><span>{n(2)}</span>收益原理：先分清楚七種現金流</h2>
+    <div class="g-grid">{G.NATURES.map(([t, d]) => <div class="panel"><b>{t}</b><p>{d}</p></div>)}</div>
+  </section>
+  <section class="g-sec"><h2><span>{n(3)}</span>收入模式比較</h2>
+    <p>每個領域取資料可信度最高、能完整試算的模式並排比較。{!full && '完整版列出全部八個領域的代表模式與來源。'}</p>
+    <div class="pi-tw"><table class="t"><thead><tr><th>模式</th><th>收入本質</th><th>經濟淨收益率</th><th>最低資金</th><th>每月管理時間</th><th>本金風險</th><th>流動性</th><th>可複製性</th><th>可信度</th></tr></thead><tbody>
+      {(full ? G.compareRows : G.compareRows.filter((_, i) => i % 2 === 0).slice(0, 8)).map((r) => <tr><td><a href={`${BASE}${r.id}/`}>{r.name}</a><div class="caption">{r.domain}</div></td><td>{r.nature}</td><td>{G.fmtP(r.yieldEcon)}</td><td>{G.fmtM(r.minCapital)}</td><td>{r.hours == null ? '待查證' : `${r.hours} 小時`}</td><td>{r.risk}／5</td><td>{r.liquidity}／5</td><td>{r.rci == null ? '待查證' : Math.round(r.rci)}</td><td>{r.cred}</td></tr>)}
+    </tbody></table></div>
+    <p class="caption">本金風險 5＝最高；流動性 5＝最好；可複製性為本站 RCI 指標（0–100）。收益率是研究頁的基準情境，不是預期報酬，也不保證任何收益。</p>
+  </section>
+  <section class="g-sec"><h2><span>{n(4)}</span>資金門檻</h2>
+    <div class="bars">{G.capBands.map((b) => <div><span>{b.label}</span><i style={`width:${Math.max(2, (b.n / Math.max(...G.capBands.map((x) => x.n))) * 100)}%`}></i><b>{b.n}</b></div>)}<div><span>待查證</span><i class="u" style={`width:${Math.min(100, (G.capUnknown / Math.max(...G.capBands.map((x) => x.n))) * 100)}%`}></i><b>{G.capUnknown}</b></div></div>
+    <p class="caption">單位：研究頁篇數。「待查證」表示公開資料查不到可信的最低資金，本站不估、不補 0。</p>
+  </section>
+  <section class="g-sec"><h2><span>{n(5)}</span>營運成本、管理時間與本金風險</h2>
+    <ul class="dots"><li><b>營運成本</b>：固定成本（場租、保險、牌照）＋變動成本（水電、耗材、平台抽成）＋稅與補充保費。</li><li><b>本金回收</b>：設備、車輛、裝修會折舊，要從收益中扣掉，否則會把拿回自己的錢算成收入。</li><li><b>管理時間</b>：每月超過 40 小時的模式，收入已包含你的勞務報酬。</li><li><b>本金風險</b>：高收益常伴隨本金大幅虧損；結構型商品的年化票息不是預期報酬。</li><li><b>可複製性</b>：同樣的錢再投一次能否得到同樣結果、流程能否交給別人。</li></ul>
+    {full && <div class="pi-tw"><table class="t"><thead><tr><th>領域</th><th>平均每月管理時間</th><th>平均本金風險</th></tr></thead><tbody>{G.domainRows.map((d) => <tr><td>{d.name}</td><td>{d.avgHours != null ? `${d.avgHours.toFixed(1)} 小時` : '待查證'}</td><td>{d.avgRisk != null ? `${d.avgRisk.toFixed(1)}／5` : '待查證'}</td></tr>)}</tbody></table></div>}
+  </section>
+  <section class="g-sec"><h2><span>{n(6)}</span>全球案例</h2>
+    <p>全球實證資料庫共 {G.globalSummary.total} 筆，其中國際 {G.globalSummary.intl} 筆，涵蓋 {G.globalSummary.countries.length} 個國家與地區。企業財報不等於個人報酬，海外報酬也不能直接套用在台灣。</p>
+    {full && <ul class="dots">{G.globalSummary.picks.map((p) => <li><b>{p.name}</b>（{p.country}）{p.src && <>：<a href={p.src.url} rel="noopener">{p.src.title}</a></>}<div class="caption">限制：{p.limit}</div></li>)}</ul>}
+    <p><a href={BASE + 'global/'}>看全部全球實證資料</a></p>
+  </section>
+  <section class="g-sec"><h2><span>{n(7)}</span>財務自由試算</h2>
+    <p>需要的資產 ≈ 每年想要的現金流 ÷ 假設淨收益率。下表的收益率是假設值，用來理解規模，不是預期報酬。</p>
+    <div class="pi-tw"><table class="t"><thead><tr><th>每月現金流目標</th><th>假設 3%</th><th>假設 4%</th><th>假設 5%</th></tr></thead><tbody>{G.fireRows.map((r) => <tr><td>{r.month.toLocaleString('zh-TW')} 元</td><td>{G.fmtM(r.at3)}</td><td>{G.fmtM(r.at4)}</td><td>{G.fmtM(r.at5)}</td></tr>)}</tbody></table></div>
+    <p><a href={BASE + 'fire/'}>用財務自由倒數計算機算你自己的數字</a></p>
+  </section>
+  <section class="g-sec"><h2><span>{n(8)}</span>資產活化方法</h2>
+    <p>先盤點已有的資產，再判斷能否轉成現金流。融資與質押拿到的是負債，要先算維持率與利差。</p>
+    {full ? <ul class="dots">{G.activationRows.map((a) => <li><b>{a.name}</b>：{a.what}</li>)}</ul> : <p><a href={BASE + 'asset-map/'}>資產活化地圖</a>・<a href={BASE + 'landlord/'}>房東及閒置資產活化健檢</a></p>}
+  </section>
+  <section class="g-sec"><h2><span>{n(9)}</span>研究來源及版本</h2>
+    <p>版本日期：{G.VERSION}（由研究資料庫自動產生）。來源 {G.sourceSummary.total} 筆：A 級（官方、法規、公司公告）{G.sourceSummary.A}、B 級（媒體、比價、平台）{G.sourceSummary.B}、C 級（二手整理）{G.sourceSummary.C}。</p>
+    {full && <ol class="caption">{G.usedSources.map((s: any) => <li>{s.title}：{s.url}（查證 {s.accessed}）</li>)}</ol>}
+    <p class="caption">本手冊為一般研究與教育資訊，多為 AI 協助整理、尚待 Simon 審核的研究初稿；不是投資、稅務或法律建議，不推薦或銷售任何金融商品，不保證任何收益。</p>
+  </section>
+</div>
+<style>
+  .gbody .g-sec{margin:28px 0;break-inside:auto}
+  .gbody h2{display:flex;gap:10px;align-items:baseline}.gbody h2 span{color:#b8955a;font-size:.8em}
+  .g-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}.g-grid .panel{padding:12px 14px}.g-grid p{margin:4px 0 0;font-size:14px}
+  .bars{display:grid;gap:6px;max-width:620px}.bars div{display:grid;grid-template-columns:90px 1fr 40px;gap:8px;align-items:center;font-size:14px}
+  .bars i{display:block;height:14px;background:#0f2340;border-radius:0 4px 4px 0}.bars i.u{background:#c9c2b0}.bars b{text-align:right}
+</style>

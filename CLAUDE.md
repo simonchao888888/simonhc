@@ -10,6 +10,11 @@
 - 公開統計只從 `src/lib/pi-stats.ts` 讀，不手填完成率。
 - 發布前：`python3 scripts/passive_income/v10/release_check.py` 必須 PASS。
 
+## V12 名單與行銷（/passive-income/）
+- 規格：`docs/passive-income/MASTER_SPEC_V12.md`；交付與阻礙：`docs/passive-income/v12/`、`BLOCKERS.md`（C1–C9）。
+- 中央名單服務在 `finance-lab/worker/src/crm.js`（finance.simonhc.com/api/crm/*），前端用 `public/pi-crm.js`、`src/components/PiLead.astro`。改 Worker 後跑 `cd finance-lab/worker && bash test/run-e2e.sh`；前端跑 `python3 tests/v12_e2e.py`（需本機 wrangler dev 與 :8811）。
+- 名單不得保存任何試算金額；行銷同意不得預先勾選；寄信服務通過授權測試信箱實測前，不得宣稱電子報已運作。
+
 ## 不可違反
 - 不捏造案例、收益、報酬率；未知寫 null／未揭露，不填 0。企業財報不能冒充個人案例；海外報酬不能冒充台灣報酬。
 - 年化票息不是預期報酬；FCN 等非保本結構型商品不得稱保本。

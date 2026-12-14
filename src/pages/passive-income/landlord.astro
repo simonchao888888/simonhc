@@ -1,0 +1,92 @@
+---
+// 房東及閒置資產活化健檢：所有計算在瀏覽器本機完成，不上傳任何金額或地址。
+import PiShell from '../../components/PiShell.astro';
+import PiLead from '../../components/PiLead.astro';
+import { BASE, entryById } from '../../lib/pi';
+const A: Record<string, { t: string; ideas: string[]; law: string[] }> = {
+  vacant: { t: '閒置住宅（空屋）', ideas: ['whole-unit-rental', 'social-housing-lease', 'public-interest-landlord', 'room-rental', 'student-housing', 'co-living'], law: ['出租前確認建物用途與消防安全；分租隔間須符合建築與消防法規。', '委託代管或包租業者，須確認對方依《租賃住宅市場發展及管理條例》登記。', '公益出租人、社宅包租代管有稅賦優惠，條件以主管機關最新公告為準。'] },
+  old: { t: '老屋（需要整修）', ideas: ['whole-unit-rental', 'suite-subletting', 'townhouse-split-rental', 'social-housing-lease', 'short-term-rental'], law: ['整修涉及結構、隔間或增建時，先確認是否需申請室內裝修許可。', '短租旅宿必須取得合法旅館或民宿登記，否則可能被裁罰。'] },
+  shop: { t: '閒置店面', ideas: ['shop-rental', 'cloud-kitchen', 'classroom-rental', 'meeting-room-by-the-hour', 'photo-studio-rental'], law: ['營業用途須符合土地使用分區與建物使用類組，餐飲業另有排煙與消防規定。'] },
+  parking: { t: '車位', ideas: ['parking-space', 'self-service-parking-lot'], law: ['社區車位出租給非住戶前，先確認社區規約是否限制。'] },
+  roof: { t: '屋頂或外牆', ideas: ['telecom-tower', 'billboard-wall', 'rooftop-solar'], law: ['屋頂屬公共空間時，需區分所有權人會議同意；廣告物須依規定申請許可。'] },
+  land: { t: '空地或農地', ideas: ['land-lease', 'farmland-lease', 'building-land-lease', 'surface-rights'], law: ['農地出租受《農業發展條例》與耕地三七五等規定影響，簽約前請確認。'] },
+};
+const ideaData = Object.fromEntries(Object.entries(A).map(([k, v]) => [k, v.ideas.filter((id) => entryById[id]).map((id) => ({ id, n: entryById[id].name, r: entryById[id].principalRisk, h: entryById[id].monthlyHours }))]));
+---
+<PiShell title="房東及閒置資產活化健檢：空屋、老屋、店面、車位每月少賺多少？" description="輸入閒置資產類型、可收租金、整修費、空置月數與持有成本，算出閒置的機會成本、整修回本時間與淨租金收益率，並列出合法活化方向與法規提醒。全部在瀏覽器計算，不上傳。" active="tools" crumbs={[['試算工具', BASE + 'tools/'], ['房東及閒置資產活化健檢']]}>
+  <header class="pagehead"><span class="eyebrow">Landlord checkup</span><h1>房東及閒置資產活化健檢</h1>
+    <p class="lead">空著的房子、店面、車位，每個月都在付持有成本。先算清楚閒置的代價、整修多久回本，再決定要不要活化、用哪種方式。</p>
+    <p class="callout" role="note">金額只在你的瀏覽器計算，不上傳、不存檔。租金請參考實價登錄或<a href="/rent/" data-ev="brand_switch">新竹租金行情</a>等公開資料，不要用最理想的數字。</p>
+  </header>
+  <form class="panel ck" id="ll" novalidate>
+    <fieldset><legend><span class="n">1</span>資產類型</legend>
+      <div class="opts">{Object.entries(A).map(([k, v], i) => <label class="opt"><input type="radio" name="type" value={k} checked={i === 0} /><span>{v.t}</span></label>)}</div>
+    </fieldset>
+    <fieldset><legend><span class="n">2</span>租金與持有成本</legend>
+      <div class="grid2">
+        <label>可合理收到的月租金（元）<input type="number" name="rent" value="15000" min="0" step="500" inputmode="numeric" /></label>
+        <label>每月管理費（元）<input type="number" name="fee" value="1500" min="0" step="100" inputmode="numeric" /></label>
+        <label>每年房屋稅＋地價稅（元）<input type="number" name="tax" value="12000" min="0" step="500" inputmode="numeric" /></label>
+        <label>每年維修保險預估（元）<input type="number" name="repair" value="10000" min="0" step="1000" inputmode="numeric" /></label>
+        <label>出租前整修或家具費（元）<input type="number" name="fit" value="150000" min="0" step="10000" inputmode="numeric" /></label>
+        <label>預估一年空置月數<input type="number" name="vac" value="1" min="0" max="12" step="1" inputmode="numeric" /></label>
+        <label>代管費（佔租金 %，自管填 0）<input type="number" name="mgmt" value="0" min="0" max="30" step="1" inputmode="numeric" /></label>
+        <label>資產市值（元，選填，用來算收益率）<input type="number" name="value" value="" min="0" step="100000" inputmode="numeric" /></label>
+      </div>
+    </fieldset>
+    <button type="submit" class="btn gold lg">看活化健檢結果</button>
+  </form>
+  <section id="ll-out" class="ck-out" hidden aria-live="polite">
+    <h2>健檢結果</h2>
+    <div class="kpis">
+      <div class="kpi"><span class="k">維持閒置：每年持有成本</span><span class="v" data-o="idle"></span></div>
+      <div class="kpi"><span class="k">出租後：每年淨租金（稅前）</span><span class="v" data-o="net"></span><span class="s" data-o="netNote"></span></div>
+      <div class="kpi"><span class="k">整修回本時間</span><span class="v" data-o="payback"></span></div>
+      <div class="kpi"><span class="k">淨租金收益率</span><span class="v" data-o="yield"></span><span class="s">淨租金 ÷ 資產市值</span></div>
+    </div>
+    <p class="caption">淨租金＝租金 ×（12 − 空置月）×（1 − 代管費）− 管理費 − 房屋稅地價稅 − 維修保險；尚未扣租賃所得稅與整修攤提。</p>
+    <h3>可以研究的活化方向</h3><ol class="ck-list" data-o="ideas"></ol>
+    <h3>法規與風險提醒</h3><ul class="dots" data-o="law"></ul>
+    <p class="ck-next"><a class="btn" href={BASE + 'tools/#rental'}>出租報酬詳細試算</a> <a class="btn ghost" href={BASE + 'asset-map/'}>資產活化地圖</a> <a class="btn ghost" href={BASE + 'contact/'} data-ev="consultation_request">提出資產活化問題</a></p>
+    <PiLead form="landlord" title="想收到老屋與閒置資產活化研究？" lead="訂閱研究週報（可勾選「老屋及閒置資產活化」）。你輸入的租金與成本不會被送出或保存。" />
+  </section>
+  <script type="application/json" id="ll-data" set:html={JSON.stringify({ ideas: ideaData, law: Object.fromEntries(Object.entries(A).map(([k, v]) => [k, v.law])), base: BASE })} />
+</PiShell>
+<style>
+  .ck{display:grid;gap:18px;padding:20px}.ck fieldset{border:0;padding:0;margin:0}
+  .ck legend{font-weight:700;color:#14233c;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+  .ck .n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#0f2340;color:#fff;font-size:13px}
+  .ck .opts{display:flex;flex-wrap:wrap;gap:8px}
+  .ck .opt{display:flex;align-items:center;gap:6px;border:1px solid #e2dccb;border-radius:10px;padding:9px 12px;background:#fff;cursor:pointer;font-size:14.5px;min-height:44px}
+  .ck .opt:has(input:checked){border-color:#b8955a;background:#fbf6ea}
+  .ck .grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+  .ck .grid2 label{display:flex;flex-direction:column;gap:4px;font-size:14px}
+  .ck input[type=number]{padding:9px 10px;border:1px solid #d8d1bf;border-radius:8px;font-size:16px}
+  .ck .lg{padding:14px 22px;font-size:17px;justify-self:start}
+  .ck-out{margin-top:28px}.ck-out .kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin:12px 0}
+  .ck-out .kpi{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border:1px solid #e3dccb;border-radius:12px;background:#fff}
+  .ck-out .kpi .k{font-size:13px;color:#5b6573}.ck-out .kpi .v{font-size:26px;font-weight:700;color:#14233c}.ck-out .kpi .s{font-size:12.5px;color:#6b7785}
+  .ck-list{display:grid;gap:8px;padding-left:20px}.ck-list small{display:block;color:#6b7785}.ck-next{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+</style>
+<script>
+  const D = JSON.parse(document.getElementById('ll-data')!.textContent!);
+  const f = document.getElementById('ll') as HTMLFormElement, out = document.getElementById('ll-out')!;
+  const o = (k: string) => out.querySelector(`[data-o="${k}"]`) as HTMLElement;
+  const money = (v: number) => (Math.abs(v) >= 1e4 ? `${(v / 1e4).toLocaleString('zh-TW', { maximumFractionDigits: 1 })} 萬` : Math.round(v).toLocaleString('zh-TW')) + ' 元';
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
+  f.addEventListener('submit', (ev) => {
+    ev.preventDefault();
+    const fd = new FormData(f), g = (k: string) => Math.max(0, Number(fd.get(k)) || 0), type = String(fd.get('type'));
+    const fixed = g('fee') * 12 + g('tax') + g('repair');
+    const gross = g('rent') * (12 - Math.min(12, g('vac'))) * (1 - Math.min(30, g('mgmt')) / 100);
+    const net = gross - fixed;
+    o('idle').textContent = money(fixed);
+    o('net').textContent = money(net); o('netNote').textContent = `比閒置多 ${money(net + fixed)}／年`;
+    o('payback').textContent = g('fit') === 0 ? '無整修支出' : net > 0 ? `${(g('fit') / net).toFixed(1)} 年` : '收不回來';
+    o('yield').textContent = g('value') > 0 ? `${((net / g('value')) * 100).toFixed(2)}%` : '未填市值';
+    o('ideas').innerHTML = (D.ideas[type] || []).map((e: any) => `<li><a href="${D.base}${e.id}/">${esc(e.n)}</a><small>本金風險 ${e.r}/5・每月管理約 ${e.h ?? '待查證'} 小時</small></li>`).join('');
+    o('law').innerHTML = [...(D.law[type] || []), '出租所得須申報綜合所得稅（可減除 43% 必要費用或列舉實際費用）。', '本結果是教育性試算，不是法律或稅務意見；重大決定請諮詢合格專業人員。'].map((x: string) => `<li>${esc(x)}</li>`).join('');
+    out.hidden = false; out.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    (window as any).piTrack?.('landlord_checkup_complete');
+  });
+</script>
