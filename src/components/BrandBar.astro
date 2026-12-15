@@ -6,7 +6,7 @@ const { current, back } = Astro.props;
 ---
 <div class="hcbar">
   <div class="hcbar-in">
-    <a class="hc-logo" href={href(parent.hub_url)} data-ev="brand_switch" title="SIMON HC 品牌中心"><span class="hc-mk" aria-hidden="true">HC</span><b>SIMON HC</b><span class="hc-tag">{parent.tagline}</span></a>
+    <a class="hc-logo" href={href(parent.hub_url)} data-ev="brand_switch" title="SIMON HC（Simon House & Capital）品牌中心"><svg class="hc-mk2" width="24" height="24" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0B1F33"/><path d="M6 15 16 7l10 8" fill="none" stroke="#C9A96E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.5 24.5l4.5-4.5 3.5 3 5.5-6.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23" cy="16.5" r="1.6" fill="#C9A96E"/></svg><b>SIMON<span class="hc-hc">HC</span></b><span class="hc-zh">{parent.zh_name}</span><span class="hc-tag">{parent.tagline}</span></a>
     {back && <a class="hc-back" href={back[0]}>{back[1]}</a>}
     <div class="hc-act">
       <details class="hc-mega">
@@ -37,7 +37,9 @@ const { current, back } = Astro.props;
   .hcbar-in{max-width:1440px;margin:0 auto;padding:0 clamp(16px,3vw,40px);min-height:40px;display:flex;align-items:center;gap:16px}
   .hcbar a{color:#E9E4D8;text-decoration:none}.hcbar a:hover{color:#fff;text-decoration:underline}
   .hc-logo{display:flex;align-items:center;gap:8px;white-space:nowrap}.hc-logo b{letter-spacing:.12em;font-weight:800}
-  .hc-mk{display:inline-grid;place-items:center;width:22px;height:22px;border:1px solid #C9A96E;color:#C9A96E;font-size:10px;font-weight:800;border-radius:3px;letter-spacing:0}
+  .hc-mk2{width:24px;height:24px;flex:none;border:1px solid rgba(201,169,110,.55);border-radius:6px}
+  .hc-hc{color:#C9A96E;font-size:.78em;margin-left:5px;letter-spacing:.1em}
+  .hc-zh{color:#E9E4D8;font-size:12.5px;padding-left:10px;border-left:1px solid rgba(201,169,110,.45)}
   .hc-tag{color:#A9B4BF;font-size:12px}.hc-back{color:#C9D2DA!important;white-space:nowrap}
   .hc-act{margin-left:auto;display:flex;align-items:center;gap:4px}
   .hc-l{padding:10px 10px;white-space:nowrap}
@@ -53,7 +55,9 @@ const { current, back } = Astro.props;
   .hc-panel a[aria-current=page]{background:#F1ECE0}
   .hc-div{margin:0 0 4px 12px;font-size:12px;letter-spacing:.08em;color:#9A7B42;font-weight:700}.hc-div span{color:#4E5D6B;font-weight:500;margin-left:8px;letter-spacing:0}
   .hc-more{align-self:end}.hc-hub{font-weight:700;color:#0B1F33!important}
-  @media (max-width:820px){.hc-tag,.hc-hubl,.hc-back{display:none}.hc-l{padding:10px 8px}
+  @media (max-width:820px){.hc-tag,.hc-hubl,.hc-back{display:none}}
+  @media (max-width:420px){.hc-zh{display:none}}
+  @media (max-width:820px){.hc-l{padding:10px 8px}
     .hc-panel{grid-template-columns:1fr;max-height:calc(100vh - 60px);overflow:auto;padding:16px}}
   @media (max-width:400px){.hc-fb{display:none}}
 </style>

@@ -7,7 +7,8 @@ const { current, sources = '/sources/', report = '/report/', privacy = '/privacy
 <section class="hcft" aria-labelledby="hcft-h">
   <div class="hcft-in">
     <div class="hcft-b">
-      <p class="hcft-logo" id="hcft-h"><span class="hc-mk" aria-hidden="true">HC</span>SIMON HC</p>
+      <p class="hcft-logo" id="hcft-h"><svg class="hc-mk2" width="24" height="24" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0B1F33"/><path d="M6 15 16 7l10 8" fill="none" stroke="#C9A96E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.5 24.5l4.5-4.5 3.5 3 5.5-6.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23" cy="16.5" r="1.6" fill="#C9A96E"/></svg><span>SIMON<span class="hc-hc">HC</span></span><span class="hc-zh">{parent.zh_name}</span></p>
+      <p>{parent.meaning}</p>
       <p>{parent.tagline}。{parent.spirit}</p>
       <p class="hcft-s">本站為 {parent.endorsement}・{parent.endorsement_zh}</p>
     </div>
@@ -24,6 +25,7 @@ const { current, sources = '/sources/', report = '/report/', privacy = '/privacy
   .hcft a{display:block;color:#E9E4D8;text-decoration:none;padding:4px 0}.hcft a:hover{color:#fff;text-decoration:underline}
   .hcft p{margin:0 0 8px;line-height:1.7}.hcft-logo{display:flex;align-items:center;gap:8px;color:#fff;font-weight:800;letter-spacing:.12em}
   .hcft-h{color:#C9A96E;font-weight:700;letter-spacing:.06em;font-size:13px}.hcft-s{color:#A9B4BF;font-size:13px}
-  .hcft .hc-mk{display:inline-grid;place-items:center;width:22px;height:22px;border:1px solid #C9A96E;color:#C9A96E;font-size:10px;font-weight:800;border-radius:3px;letter-spacing:0}
+  .hcft .hc-mk2{width:28px;height:28px;border:1px solid rgba(201,169,110,.55);border-radius:7px}.hcft .hc-hc{color:#C9A96E;font-size:.8em;margin-left:5px}
+  .hcft .hc-zh{font-weight:600;letter-spacing:.02em;color:#E9E4D8;font-size:13px;padding-left:10px;border-left:1px solid rgba(201,169,110,.45)}
   @media (max-width:820px){.hcft-in{grid-template-columns:1fr 1fr}.hcft-b{grid-column:1/-1}}
 </style>

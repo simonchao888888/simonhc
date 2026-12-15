@@ -135,3 +135,4 @@ main>section.blk~section.blk{content-visibility:auto;contain-intrinsic-size:auto
 .bars .bar span a{display:inline-block;min-height:24px;line-height:24px}
 .bars{row-gap:6px}
 .brand small.sig{opacity:1;color:#B4C0CF}
+.hc-mk2{width:24px;height:24px;flex:none;border:1px solid rgba(201,169,110,.55);border-radius:6px}.hc-hc{color:#C9A96E;font-size:.78em;margin-left:5px;letter-spacing:.1em}.hc-zh{color:#E9E4D8;font-size:12.5px;padding-left:10px;border-left:1px solid rgba(201,169,110,.45)}@media (max-width:420px){.hc-zh{display:none}}

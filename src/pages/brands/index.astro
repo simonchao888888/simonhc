@@ -12,18 +12,19 @@ const tools = [
   ['/tools/', '新竹房產免費工具', '房貸試算、購屋能力、實價查詢'],
   ['/risk-map/', '房產事件地圖查詢', '用路名查致死火災與重大事件'],
 ];
-const ld = [{ '@context': 'https://schema.org', '@type': 'Organization', name: 'SIMON HC', url: parent.hub_url, slogan: parent.spirit, founder: { '@type': 'Person', name: 'Simon Chao', url: parent.founder_url },
+const ld = [{ '@context': 'https://schema.org', '@type': 'Organization', name: 'SIMON HC', alternateName: ['Simon House & Capital', 'Simon 哥資產研究'], logo: 'https://simonhc.com/brands-assets/simonhc-mark.svg', url: parent.hub_url, slogan: parent.spirit, founder: { '@type': 'Person', name: 'Simon Chao', url: parent.founder_url },
   sameAs: [social.facebook, social.youtube, social.instagram], subOrganization: hubBrands.filter((b) => b.status === 'live').map((b) => ({ '@type': 'Organization', name: b.brand_name, alternateName: b.english_name, url: b.canonical_url })) }];
 ---
-<BrandShell title="SIMON HC 品牌中心｜資產研究・價值再造・智慧工具" description="SIMON HC 由 Simon 哥創立，旗下有新竹房產情報站、Simon 被動收入研究所、台灣凶宅資料研究所、Simon 融資知識研究所與勝算研究室。看懂價差，先算風險。" jsonld={ld}>
+<BrandShell title="SIMON HC（Simon House & Capital）品牌中心｜Simon 哥資產研究" description="SIMON HC 由 Simon 哥創立，旗下有新竹房產情報站、Simon 被動收入研究所、台灣凶宅資料研究所、Simon 融資知識研究所與勝算研究室。看懂價差，先算風險。" jsonld={ld}>
   <section class="hero">
     <div class="hw hero-g">
       <div>
         <span class="ey">A Simon HC Brand Group</span>
         <h1>SIMON HC</h1>
+        <p class="h-full">Simon House & Capital｜{parent.zh_name}</p>
         <p class="h-tag">{parent.tagline}</p>
         <p class="h-sp">{parent.spirit}</p>
-        <p class="h-lead">從新竹的一間間中古屋開始，把買賣、翻修、出租時算過的每一筆數字整理成公開的研究與免費工具。資料附來源、說清楚限制，不推銷金融商品。</p>
+        <p class="h-lead">SIMON HC 是 Simon House & Capital 的縮寫：房產（House）與資本（Capital），也就是 Simon 哥一路在做的兩件事。從新竹的一間間中古屋開始，把買賣、翻修、出租時算過的每一筆數字整理成公開的研究與免費工具。資料附來源、說清楚限制，不推銷金融商品。</p>
         <p class="h-cta"><a class="hbtn g" href="#brands">探索品牌</a><a class="hbtn o on-dark" href="/brands/founder/">認識創辦人 Simon</a></p>
       </div>
       <figure class="h-ph"><img src="/founder.jpg" width="800" height="960" alt="SIMON HC 創辦人 Simon 哥（Simon Chao）" fetchpriority="high" /><figcaption>創辦人 Simon 哥・本人提供照片</figcaption></figure>
@@ -90,6 +91,7 @@ const ld = [{ '@context': 'https://schema.org', '@type': 'Organization', name: '
   .hero{background:linear-gradient(120deg,#0B1F33 0%,#14324E 100%);color:#E9E4D8;padding:clamp(48px,7vw,88px) 0}
   .hero-g{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(24px,5vw,72px);align-items:center}
   .hero h1{color:#fff;font-family:'Noto Serif TC',serif;font-size:clamp(44px,7vw,84px);letter-spacing:.12em;margin:0}
+  .h-full{color:#C9A96E;font-size:clamp(15px,1.6vw,18px);letter-spacing:.06em;margin:4px 0 0}
   .h-tag{font-size:clamp(18px,2.2vw,24px);color:#E9E4D8;margin:6px 0 0;letter-spacing:.1em}.h-sp{font-family:'Noto Serif TC',serif;font-size:clamp(24px,3vw,34px);color:#C9A96E;margin:18px 0}
   .h-lead{color:#C9D2DA;max-width:560px}.h-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
   .on-dark{color:#E9E4D8!important;border-color:#E9E4D8!important}
