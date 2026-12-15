@@ -1,7 +1,7 @@
 {
- "run_at": "2026-12-14 23:15",
- "passed": 61,
- "total": 61,
+ "run_at": "2026-12-15 08:56",
+ "passed": 69,
+ "total": 69,
  "results": [
   {
    "ok": true,
@@ -61,7 +61,7 @@
   {
    "ok": true,
    "name": "390px 健檢完成事件已記錄（只含事件名稱與來源類別）",
-   "note": "1→2"
+   "note": "0→1"
   },
   {
    "ok": true,
@@ -126,7 +126,7 @@
   {
    "ok": true,
    "name": "768px 健檢完成事件已記錄（只含事件名稱與來源類別）",
-   "note": "2→3"
+   "note": "1→2"
   },
   {
    "ok": true,
@@ -191,7 +191,7 @@
   {
    "ok": true,
    "name": "1440px 健檢完成事件已記錄（只含事件名稱與來源類別）",
-   "note": "3→4"
+   "note": "2→3"
   },
   {
    "ok": true,
@@ -236,7 +236,7 @@
   {
    "ok": true,
    "name": "點確認連結 → 網站顯示訂閱完成",
-   "note": "http://localhost:8811/passive-income/newsletter/?s=confirmed"
+   "note": "http://localhost:8811/newsletter/?s=confirmed"
   },
   {
    "ok": true,
@@ -260,12 +260,12 @@
   },
   {
    "ok": true,
-   "name": "偏好頁：修改興趣成功",
+   "name": "偏好頁（SIMON HC 研究週報共用頁）：修改興趣成功",
    "note": ""
   },
   {
    "ok": true,
-   "name": "退訂頁：一鍵退訂成功",
+   "name": "退訂頁（共用頁）：一鍵退訂成功",
    "note": ""
   },
   {
@@ -277,6 +277,46 @@
    "ok": true,
    "name": "退訂後重新訂閱：須再次確認",
    "note": ""
+  },
+  {
+   "ok": true,
+   "name": "共用訂閱頁：送出後寄確認信",
+   "note": ""
+  },
+  {
+   "ok": true,
+   "name": "中央名單：來源品牌 risk-map、興趣 risk-map",
+   "note": "[{'contact_id': '53540e95-2711-4fb6-aa3f-4bf1e318bf4f', 'email_hint': 'r***@example.com', 'first_brand': 'risk-map', 'first_page': '/newsletter/', 'utm_source': None, 'email_status': 'unverified', 'created_at': '2026-12-15T00:56:45.745Z', 'last_activity_at': '2026-12-15T00:56:45.745Z', 'sub_status': 'pending', 'interests': 'risk-map'}]"
+  },
+  {
+   "ok": true,
+   "name": "新竹房產情報站首頁：訂閱表單預選新竹房市、行銷同意未預先勾選",
+   "note": ""
+  },
+  {
+   "ok": true,
+   "name": "週報試閱頁：五個區塊都有內容",
+   "note": ""
+  },
+  {
+   "ok": true,
+   "name": "依興趣排序：勾凶宅的人，凶宅區塊排在第一段",
+   "note": ""
+  },
+  {
+   "ok": true,
+   "name": "週報手動寄送：寄給已確認訂閱者 1 封、含一鍵退訂",
+   "note": "{'ok': True, 'sent': 1, 'remaining': False}"
+  },
+  {
+   "ok": true,
+   "name": "週報內容依訂閱者興趣排序（凶宅優先）",
+   "note": ""
+  },
+  {
+   "ok": true,
+   "name": "同一期重跑不重寄",
+   "note": "{'ok': True, 'sent': 0, 'remaining': False}"
   },
   {
    "ok": true,

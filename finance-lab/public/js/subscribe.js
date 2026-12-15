@@ -1,5 +1,5 @@
-// 訂閱表單：送到 Worker API；網路或伺服器失敗時明確告知，不假裝成功
-// 寄信服務尚未開放時（/api/health 的 features.subscribe 為 false），表單改成「即將開放」，不讓訪客白填 Email。
+// 訂閱表單：2026-12-15 起送到 SIMON HC 中央名單服務（/api/crm/lead，全品牌共用「SIMON HC 研究週報」）。
+// 網路或伺服器失敗時明確告知，不假裝成功；名單服務尚未設定（not_ready）時改成「即將開放」。
 (function () {
   if (window.__subInit) return; window.__subInit = true;
   var API = window.FIN_API || '/api';
@@ -16,9 +16,11 @@
   if (forms.length && !window.FIN_PREVIEW && window.fetch) {
     fetch(API + '/health', { headers: { accept: 'application/json' } })
       .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (j) { if (j && j.features && j.features.subscribe === false) forms.forEach(soon); })
+      .then(function (j) { if (j && j.features && j.features.crm === false) forms.forEach(soon); })
       .catch(function () { /* 查不到狀態就維持原表單，送出時會顯示伺服器訊息 */ });
   }
+  var T0 = Date.now();
+  var MSG = { confirm_sent: '確認信已寄出，請到信箱點擊確認連結（也請檢查垃圾郵件匣）。確認前不會寄任何電子報。', pending_email_service: '已收到你的訂閱申請。寄信服務開通中，開通後會寄確認信給你；你點確認前不會收到任何電子報。', already_active: '這個 Email 已經在訂閱中，不會重複寄送。' };
   forms.forEach(function (f) {
     f.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -27,15 +29,15 @@
       var email = (f.email.value || '').trim().toLowerCase();
       msg.className = 'msg';
       if (!RE.test(email) || email.length > 254) { msg.textContent = '請輸入正確的 Email。'; msg.classList.add('err'); f.email.focus(); return; }
-      var ts = f.querySelector('[name="cf-turnstile-response"]');
+      if (f.marketing && !f.marketing.checked) { msg.textContent = '請勾選同意，才能寄送確認信。'; msg.classList.add('err'); return; }
       if (window.FIN_PREVIEW) { msg.textContent = '這是預覽版：正式上線後，這裡會寄出確認信（雙重確認）。'; msg.classList.add('ok'); return; }
       btn.disabled = true; msg.textContent = '送出中…';
-      fetch(API + '/subscribe', {
+      fetch(API + '/crm/lead', {
         method: 'POST', headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ email: email, source: f.dataset.source || 'unknown', website: f.website.value, turnstile: ts ? ts.value : '' })
+        body: JSON.stringify({ email: email, brand: 'finance', form: 'newsletter', marketing: true, interests: ['financing'], page: location.pathname, website: f.website.value, t: T0 })
       }).then(function (r) { return r.json().catch(function () { return { ok: false }; }).then(function (j) { return { s: r.status, j: j }; }); })
         .then(function (x) {
-          if (x.j && x.j.ok) { msg.textContent = x.j.message || '確認信已寄出，請到信箱點擊確認連結（也請檢查垃圾郵件匣）。'; msg.classList.add('ok'); f.reset(); }
+          if (x.j && x.j.ok) { msg.textContent = MSG[x.j.marketing] || '已收到你的訂閱申請。'; msg.classList.add('ok'); f.reset(); }
           else if (x.j && x.j.code === 'not_ready') { soon(f); }
           else { msg.textContent = (x.j && x.j.error) || '目前無法送出，請稍後再試。'; msg.classList.add('err'); }
         })

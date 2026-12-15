@@ -54,7 +54,7 @@ const cr = cover ? credit(cover) : '';
       <div class="notice" style="margin-top:28px">本文僅供金融教育參考，不構成投資、貸款、保險或稅務建議；文中案例數字皆為假設，實際條件以金融機構與主管機關公告為準。發現錯誤？<a href={`/report/?page=${encodeURIComponent(`/articles/${a.id}/`)}`}>回報內容錯誤</a>。</div>
       <section style="margin-top:22px"><h2 style="border:0;padding:0">官方來源</h2><ol class="srclist">{d.sources.map((s) => <li><a href={s.url} rel="noopener external" target="_blank">{s.name}</a></li>)}</ol>
         <p class="hint">查證日期：{d.verifiedAt.toISOString().slice(0, 10)}{d.updated && `；最近修訂：${d.updated.toISOString().slice(0, 10)}`}。修訂紀錄以本站 Git 版本歷史保存。</p></section>
-      <div style="margin-top:30px"><Subscribe source="article-end" title="每天 5 分鐘，持續看懂金融" /></div>
+      <div style="margin-top:30px"><Subscribe source="article-end" title="每週認識一種融資方式，寄到你的信箱" /></div>
     </article>
     <aside class="side">
       {toc.length > 2 && <div class="card"><h3>本文目錄</h3><ol style="padding-left:1.2em;margin:0;font-size:.92rem">{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol></div>}

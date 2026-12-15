@@ -1,0 +1,16 @@
+---
+// 本期 SIMON HC 研究週報試閱：直接用寄信 Worker 的同一份範本產生，網頁看到的就是信件長相。
+import issue from '../../data/hc_weekly/latest.json';
+import { weeklyMail, wrapMarketing } from '../../../finance-lab/worker/src/crm-mail.js';
+const env = { OPERATOR_NAME: 'Simon Chao（個人經營）', CONTACT_EMAIL: 'simon.chao888@gmail.com' };
+const m = wrapMarketing(env, { prefs: '/newsletter/', unsubPage: '/newsletter/', unsub: '#' }, '本期', weeklyMail(issue as any, []));
+---
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" /><meta name="robots" content="noindex" />
+<title>本期試閱｜SIMON HC 研究週報</title><link rel="canonical" href="https://simonhc.com/newsletter/" />
+<style>.pv-bar{position:sticky;top:0;z-index:2;background:#14233C;color:#fff;font:14px/1.5 'Noto Sans TC',sans-serif;padding:10px 16px;text-align:center}.pv-bar a{color:#E2C27E}</style></head>
+<body style="margin:0">
+<div class="pv-bar">試閱版：{issue.issue_date} 期（{issue.status}）・<a href="/newsletter/">訂閱 SIMON HC 研究週報</a></div>
+<div style="background:#fff;max-width:620px;margin:0 auto;padding:6px 0 0;font:15px/1.6 sans-serif;color:#5B6573;text-align:center">主旨：{m.subject}</div>
+<Fragment set:html={m.html.replace(/<!DOCTYPE html><html[^>]*><body([^>]*)>/, '<div$1>').replace('</body></html>', '</div>')} />
+</body></html>

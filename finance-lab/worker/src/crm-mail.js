@@ -1,20 +1,21 @@
-// SIMON HC 中央名單服務：信件範本（確認信、歡迎信 7 封、週報包裝）。
+// SIMON HC 中央名單服務：信件範本（確認信、歡迎信 7 封、SIMON HC 研究週報包裝）。全品牌共用一份週報。
 // 規則：只寄給已雙重確認且未退訂者；每封都有一鍵退訂與偏好設定；不寫保證收益、虛假稀缺或誇大報酬。
 export const PI = 'https://simonhc.com/passive-income/';
-export const FROM_DEFAULT = 'Simon 被動收入研究所 <research@simonhc.com>';
+export const FROM_DEFAULT = 'SIMON HC 研究週報 <weekly@simonhc.com>';
+export const NL = 'SIMON HC 研究週報';
 const utm = (path, c) => `${PI}${path}${path.includes('?') ? '&' : '?'}utm_source=newsletter&utm_medium=email&utm_campaign=${c}`;
 
-const shell = (title, body, foot) => `<!DOCTYPE html><html lang="zh-Hant-TW"><body style="margin:0;background:#F6F3EC;font-family:'Noto Sans TC','PingFang TC',Arial,sans-serif;color:#14233C;line-height:1.75"><table role="presentation" width="100%"><tr><td align="center" style="padding:16px"><table role="presentation" width="100%" style="max-width:580px;background:#fff;border-radius:12px;border:1px solid #E6DFCF"><tr><td style="background:#0F2340;color:#fff;padding:18px 24px;border-bottom:3px solid #B8955A;font-weight:700">Simon 被動收入研究所｜${title}</td></tr><tr><td style="padding:24px">${body}</td></tr><tr><td style="padding:14px 24px 22px;font-size:12.5px;color:#6B7785;border-top:1px solid #EEE8DA">${foot}</td></tr></table></td></tr></table></body></html>`;
+const shell = (title, body, foot) => `<!DOCTYPE html><html lang="zh-Hant-TW"><body style="margin:0;background:#F6F3EC;font-family:'Noto Sans TC','PingFang TC',Arial,sans-serif;color:#14233C;line-height:1.75"><table role="presentation" width="100%"><tr><td align="center" style="padding:16px"><table role="presentation" width="100%" style="max-width:580px;background:#fff;border-radius:12px;border:1px solid #E6DFCF"><tr><td style="background:#0F2340;color:#fff;padding:18px 24px;border-bottom:3px solid #B8955A;font-weight:700">SIMON HC 研究週報｜${title}</td></tr><tr><td style="padding:24px">${body}</td></tr><tr><td style="padding:14px 24px 22px;font-size:12.5px;color:#6B7785;border-top:1px solid #EEE8DA">${foot}</td></tr></table></td></tr></table></body></html>`;
 const btn = (href, t) => `<p><a href="${href}" style="display:inline-block;background:#0F2340;color:#fff;padding:12px 22px;border-radius:8px;text-decoration:none;font-weight:700">${t}</a></p>`;
-export const footHtml = (env, l) => `本信件寄給已確認訂閱「Simon 全球現金流研究週報」的讀者。內容為一般研究與教育資訊，不是投資建議，也不推薦特定金融商品。<br>營運：${env.OPERATOR_NAME || 'Simon HC（營運主體資訊待設定）'}｜聯絡：${env.CONTACT_EMAIL || ''}<br><a href="${l.prefs}">修改興趣與訂閱偏好</a>｜<a href="${l.unsubPage}">取消訂閱</a>｜<a href="${PI}privacy/">隱私權政策</a>`;
-const footText = (env, l) => `\n\n——\n本信件寄給已確認訂閱「Simon 全球現金流研究週報」的讀者；內容為一般研究與教育資訊，不是投資建議。\n營運：${env.OPERATOR_NAME || 'Simon HC（營運主體資訊待設定）'}｜聯絡：${env.CONTACT_EMAIL || ''}\n修改偏好：${l.prefs}\n取消訂閱：${l.unsubPage}`;
+export const footHtml = (env, l) => `本信件寄給已確認訂閱「SIMON HC 研究週報」的讀者。內容為一般研究與教育資訊，不是投資建議，也不推薦特定金融商品。<br>營運：${env.OPERATOR_NAME || 'Simon HC（營運主體資訊待設定）'}｜聯絡：${env.CONTACT_EMAIL || ''}<br><a href="${l.prefs}">修改興趣與訂閱偏好</a>｜<a href="${l.unsubPage}">取消訂閱</a>｜<a href="${PI}privacy/">隱私權政策</a>`;
+const footText = (env, l) => `\n\n——\n本信件寄給已確認訂閱「SIMON HC 研究週報」的讀者；內容為一般研究與教育資訊，不是投資建議。\n營運：${env.OPERATOR_NAME || 'Simon HC（營運主體資訊待設定）'}｜聯絡：${env.CONTACT_EMAIL || ''}\n修改偏好：${l.prefs}\n取消訂閱：${l.unsubPage}`;
 
 export function confirmMail(confirmUrl) {
-  const body = `<p>你好，我們收到用這個 Email 訂閱「Simon 全球現金流研究週報」的申請。</p><p>請在 48 小時內點下方按鈕完成確認；<b>確認後才會開始寄送</b>。如果你只是下載研究手冊、沒有要訂閱，請忽略這封信。</p>${btn(confirmUrl, '確認訂閱')}<p style="font-size:13px;color:#6B7785">按鈕無法點擊時，請複製這個網址：${confirmUrl}</p>`;
+  const body = `<p>你好，我們收到用這個 Email 訂閱「SIMON HC 研究週報」的申請。</p><p>請在 48 小時內點下方按鈕完成確認；<b>確認後才會開始寄送</b>。如果你只是下載研究手冊、沒有要訂閱，請忽略這封信。</p>${btn(confirmUrl, '確認訂閱')}<p style="font-size:13px;color:#6B7785">按鈕無法點擊時，請複製這個網址：${confirmUrl}</p>`;
   return {
-    subject: '請確認訂閱 Simon 全球現金流研究週報',
+    subject: '請確認訂閱 SIMON HC 研究週報',
     html: shell('確認訂閱', body, '這是訂閱流程的通知信，沒有行銷內容。若非本人申請，請忽略，我們不會再寄信給你。'),
-    text: `你好，我們收到用這個 Email 訂閱「Simon 全球現金流研究週報」的申請。\n請在 48 小時內開啟以下連結完成確認，確認後才會開始寄送：\n${confirmUrl}\n\n若非本人申請，請忽略這封信。`,
+    text: `你好，我們收到用這個 Email 訂閱「SIMON HC 研究週報」的申請。\n請在 48 小時內開啟以下連結完成確認，確認後才會開始寄送：\n${confirmUrl}\n\n若非本人申請，請忽略這封信。`,
   };
 }
 
@@ -28,7 +29,7 @@ const TOPIC = {
 export function welcomeMail(step, interests = []) {
   const c = `welcome-d${WELCOME_DAYS[step]}`;
   const T = [
-    ['訂閱完成：先從研究手冊開始', `<p>謝謝你確認訂閱。這份週報每週整理一次被動收入與資產現金流研究：哪些模式真的有現金流、要扣掉哪些成本、本金風險在哪裡。</p><p>先送上《Simon 被動收入資產研究手冊》，八大資產領域、資金門檻、成本與風險一次看完：</p>${btn(utm('guide/', c), '閱讀研究手冊')}<p>接下來三週，你會收到 6 封短信，每封只講一個觀念。不想收了，隨時可以按下方退訂。</p>`],
+    ['訂閱完成：先從研究手冊開始', `<p>謝謝你確認訂閱。SIMON HC 研究週報每週六早上寄出一封，把新竹房市、融資知識、被動收入研究與凶宅資料更新整理在一起，每一則都附來源。</p><p>先送上《Simon 被動收入資產研究手冊》，八大資產領域、資金門檻、成本與風險一次看完：</p>${btn(utm('guide/', c), '閱讀研究手冊')}<p>接下來三週，你會收到 6 封短信，每封只講一個觀念。不想收了，隨時可以按下方退訂。</p>`],
     ['被動收入最容易被忽略的兩件事：成本與本金', `<p>很多「月入幾萬」的說法只算了營業收入。真正的被動收入要再扣掉：固定成本、變動成本、稅、管理時間，以及<b>本金回收</b>（設備會壞、會折舊，拿回自己的錢不算收入）。</p><p>另外，借款與質押拿到的錢是負債，不是收入。</p>${btn(utm('methodology/', c), '看本站怎麼拆解淨現金流')}`],
     ['每 100 萬本金，能換到多少現金流？', `<p>同樣 100 萬，放定存、買高股息 ETF、買車位出租、開自助洗衣店，得到的現金流、要花的時間、承擔的本金風險完全不同。</p><p>本站用同一套公式並排比較，數字附來源；查不到的會寫「待查證」，不硬給。</p>${btn(utm('million/', c), '看每百萬元現金流比較')}`],
     ['全球真實案例：別人怎麼經營，賺不賺錢', `<p>我們整理了日本、美國、英國、香港、新加坡等地的公開財報、官方統計與平台資料，對照台灣的可行性。</p><p>要提醒：企業財報不等於個人報酬，海外報酬也不能直接套用在台灣。</p>${btn(utm('global/', c), '看全球實證資料')}`],
@@ -45,3 +46,41 @@ export function welcomeMail(step, interests = []) {
   return { subject, html, text: html.replace(/<li>/g, '\n・').replace(/<a href="([^"]+)"[^>]*>([^<]+)<\/a>/g, '$2（$1）').replace(/<[^>]+>/g, '').replace(/\n{3,}/g, '\n\n'), campaign: c };
 }
 export const wrapMarketing = (env, l, title, m) => ({ ...m, html: shell(title, m.html, footHtml(env, l)), text: m.text + footText(env, l) });
+
+// ---------- SIMON HC 研究週報（每週一期）----------
+// issue 由 scripts/newsletter/build_issue.py 產生，發布在 https://simonhc.com/data/hc-weekly-latest.json
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const h2 = (t) => `<h2 style="font-size:18px;margin:26px 0 8px;color:#0F2340;border-left:4px solid #B8955A;padding-left:10px">${esc(t)}</h2>`;
+const more = (u, t) => `<p style="margin:8px 0 0"><a href="${esc(u)}" style="color:#0F2340;font-weight:700">${esc(t)} →</a></p>`;
+const src = (t) => `<p style="font-size:12px;color:#8A96A1;margin:6px 0 0">資料：${esc(t)}</p>`;
+export function weeklySections(issue) {
+  const S = issue.sections, R = {};
+  const re = S.realestate;
+  R.realestate = h2(re.title) + `<p>${esc(re.lead)}</p><ul style="padding-left:20px;margin:6px 0">${re.points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>`
+    + (re.news.length ? `<p style="margin:12px 0 4px;font-weight:700">本週新聞</p><ul style="padding-left:20px;margin:0">${re.news.map((n) => `<li><a href="${esc(n.url)}" style="color:#14233C">${esc(n.title)}</a> <span style="color:#8A96A1;font-size:12px">${esc(n.source)}・${esc(n.date)}</span></li>`).join('')}</ul>` : '')
+    + more(re.more.url, re.more.label) + src(re.source);
+  const f = S.financing;
+  R.financing = h2(f.title) + `<p style="font-size:17px;font-weight:700;margin:4px 0">${esc(f.name)}</p><p>${esc(f.summary)}</p><ul style="padding-left:20px;margin:6px 0">${f.facts.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`
+    + (f.rates.length ? `<table role="presentation" style="width:100%;border-collapse:collapse;margin:10px 0;font-size:14px">${f.rates.map((r) => `<tr><td style="padding:6px 0;border-bottom:1px solid #EEE8DA">${esc(r.label)}</td><td style="padding:6px 0;border-bottom:1px solid #EEE8DA;text-align:right;font-weight:700">${esc(r.value)}</td><td style="padding:6px 0 6px 8px;border-bottom:1px solid #EEE8DA;color:#8A96A1;font-size:12px">${esc(r.when)}・${esc(r.origin)}</td></tr>`).join('')}</table>` : '')
+    + `<p style="background:#FBF6EA;padding:8px 12px;border-radius:6px;font-size:14px">${esc(f.reminder)}</p>` + more(f.url, `看「${f.name}」完整教學`) + src(f.source);
+  const p = S.passive;
+  R.passive = h2(p.title) + p.items.map((x) => `<div style="margin:10px 0 14px"><p style="font-weight:700;margin:0">${esc(x.name)}</p><p style="margin:4px 0">${esc(x.summary)}</p><p style="margin:4px 0;font-size:14px">📌 ${esc(x.fact)}<br><span style="color:#8A96A1;font-size:12px">${esc(x.fact_source)}</span></p><p style="margin:4px 0;font-size:14px;color:#9B3B2E">⚠ 風險：${esc(x.risk)}</p>${more(x.url, '看完整研究')}</div>`).join('') + src(p.source);
+  const r = S.riskmap;
+  R.riskmap = h2(r.title) + `<p>${esc(r.text)}</p><p style="font-size:14px;color:#5B6573">${esc(r.tip)}</p>` + more(r.url, '用路名查詢') + src(r.source);
+  const t = S.tool;
+  R.tool = h2(t.title) + `<p><b>${esc(t.name)}</b>：${esc(t.desc)}</p>` + more(t.url, '免費使用');
+  return R;
+}
+export function weeklyOrder(issue, interests = []) {
+  const first = [...new Set(interests.map((i) => issue.interest_map?.[i]).filter(Boolean))];
+  return [...first, ...issue.order_default.filter((k) => !first.includes(k))];
+}
+export function weeklyMail(issue, interests = []) {
+  const R = weeklySections(issue);
+  const body = `<p style="font-size:13px;color:#8A96A1;margin:0">${esc(issue.issue_date)}・每週六早上寄出</p><p style="font-size:17px;font-weight:700;margin:8px 0 0">${esc(issue.headline)}</p>`
+    + (issue.simon_view ? h2('Simon 觀點') + `<p>${esc(issue.simon_view)}</p>` : '')
+    + weeklyOrder(issue, interests).map((k) => R[k] || '').join('')
+    + `<p style="font-size:12px;color:#8A96A1;margin-top:24px">${esc(issue.disclaimer)}</p>`;
+  const text = body.replace(/<li>/g, '\n・').replace(/<\/(p|h2|tr|div)>/g, '\n').replace(/<a href="([^"]+)"[^>]*>([^<]+)<\/a>/g, '$2（$1）').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/\n{3,}/g, '\n\n');
+  return { subject: `${NL}｜${issue.headline.replace(/^本週重點：/, '').slice(0, 40)}`, html: body, text, campaign: `hc-weekly-${issue.issue_date}` };
+}

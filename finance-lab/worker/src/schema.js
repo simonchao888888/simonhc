@@ -1,5 +1,5 @@
 // 由 scripts_embed_schema.mjs 自動產生，請勿手動修改
-export const SCHEMA_VERSION = "0001_init.sql,0002_media.sql,0003_crm.sql";
+export const SCHEMA_VERSION = "0001_init.sql,0002_media.sql,0003_crm.sql,0004_hc_weekly.sql";
 export const STATEMENTS = [
  "CREATE TABLE IF NOT EXISTS subscribers (\n  id TEXT PRIMARY KEY,\n  email_hash TEXT NOT NULL UNIQUE,\n  email_enc TEXT NOT NULL,\n  email_hint TEXT NOT NULL,                 -- 遮罩後顯示用，例如 s***@gmail.com\n  status TEXT NOT NULL CHECK (status IN ('pending','active','unsubscribed','bounced','complained','deleted')),\n  source TEXT,\n  created_at TEXT NOT NULL,\n  confirmed_at TEXT,\n  unsubscribed_at TEXT,\n  confirm_sent_count INTEGER NOT NULL DEFAULT 0,\n  last_confirm_sent_at TEXT,\n  updated_at TEXT NOT NULL\n)",
  "CREATE INDEX IF NOT EXISTS idx_sub_status ON subscribers(status)",
@@ -57,5 +57,7 @@ export const STATEMENTS = [
  "CREATE TABLE IF NOT EXISTS consultation_requests (\n  id TEXT PRIMARY KEY, contact_id TEXT REFERENCES contacts(contact_id) ON DELETE CASCADE,\n  brand_id TEXT NOT NULL, topic TEXT NOT NULL, message TEXT, status TEXT NOT NULL DEFAULT 'new', at TEXT NOT NULL\n)",
  "CREATE TABLE IF NOT EXISTS crm_tokens (\n  token_hash TEXT PRIMARY KEY, contact_id TEXT NOT NULL, list_id TEXT, purpose TEXT NOT NULL CHECK (purpose IN ('confirm','privacy_delete','privacy_access')),\n  expires_at TEXT NOT NULL, used_at TEXT, created_at TEXT NOT NULL\n)",
  "INSERT OR IGNORE INTO settings (key, value, updated_at) VALUES ('crm_welcome_enabled', 'false', datetime('now'))",
- "INSERT OR IGNORE INTO brand_registry (brand_id, name, url, public, in_funnel, updated_at) VALUES\n ('passive-income', 'Simon 被動收入研究所', 'https://simonhc.com/passive-income/', 1, 1, datetime('now')),\n ('hsinchu', '新竹房產情報站', 'https://simonhc.com/', 1, 1, datetime('now')),\n ('finance', 'Simon 金融知識研究所', 'https://finance.simonhc.com/', 1, 1, datetime('now')),\n ('risk-map', '台灣凶宅資料研究所', 'https://simonhc.com/risk-map/', 1, 1, datetime('now')),\n ('odds', '勝算研究室', 'https://simonhc.com/odds/', 1, 0, datetime('now')),\n ('insight', '知行圖譜', 'https://insight.simonhc.com/', 1, 0, datetime('now'))"
+ "INSERT OR IGNORE INTO brand_registry (brand_id, name, url, public, in_funnel, updated_at) VALUES\n ('passive-income', 'Simon 被動收入研究所', 'https://simonhc.com/passive-income/', 1, 1, datetime('now')),\n ('hsinchu', '新竹房產情報站', 'https://simonhc.com/', 1, 1, datetime('now')),\n ('finance', 'Simon 金融知識研究所', 'https://finance.simonhc.com/', 1, 1, datetime('now')),\n ('risk-map', '台灣凶宅資料研究所', 'https://simonhc.com/risk-map/', 1, 1, datetime('now')),\n ('odds', '勝算研究室', 'https://simonhc.com/odds/', 1, 0, datetime('now')),\n ('insight', '知行圖譜', 'https://insight.simonhc.com/', 1, 0, datetime('now'))",
+ "INSERT OR IGNORE INTO settings (key, value, updated_at) VALUES ('crm_weekly_auto', 'false', datetime('now'))",
+ "INSERT OR IGNORE INTO settings (key, value, updated_at) VALUES ('crm_weekly_paused', 'false', datetime('now'))"
 ];

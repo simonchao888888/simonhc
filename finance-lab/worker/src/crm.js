@@ -7,12 +7,14 @@ import * as T from './crm-mail.js';
 
 export const CONSENT_VERSION = '2026-12-14';
 export const LIST = 'pi-weekly';
-export const INTERESTS = ['real-estate', 'activation', 'stocks-etf', 'bonds', 'fcn', 'retirement', 'equipment', 'digital', 'business-ai'];
-export const FORMS = ['guide', 'checkup', 'newsletter', 'landlord', 'fire', 'consult'];
+export const INTERESTS = ['hsinchu', 'real-estate', 'financing', 'risk-map', 'activation', 'stocks-etf', 'bonds', 'fcn', 'retirement', 'equipment', 'digital', 'business-ai'];
+export const FORMS = ['guide', 'checkup', 'newsletter', 'landlord', 'fire', 'consult', 'hub'];
 export const EVENTS = ['research_view', 'calculator_start', 'calculator_complete', 'asset_checkup_start', 'asset_checkup_complete', 'guide_download', 'guide_view',
   'newsletter_submit', 'newsletter_confirmed', 'line_click', 'brand_switch', 'consultation_request', 'facebook_click', 'unsubscribe', 'landlord_checkup_complete', 'fire_complete', 'cta_click'];
 const SOURCES = ['google', 'bing', 'facebook', 'instagram', 'youtube', 'line', 'threads', 'newsletter', 'direct', 'internal', 'other'];
 const PI_PAGE = (env) => (env.CRM_SITE || 'https://simonhc.com/passive-income/').replace(/\/?$/, '/');
+// SIMON HC 研究週報的確認、退訂、偏好頁（全品牌共用一個入口）
+const HUB = (env) => (env.CRM_HUB || 'https://simonhc.com/newsletter/').replace(/\/?$/, '/');
 const api = (env) => (env.SITE_URL || 'https://finance.simonhc.com').replace(/\/$/, '');
 const fromAddr = (env) => env.CRM_EMAIL_FROM || T.FROM_DEFAULT;
 const clean = (s, n = 80) => String(s || '').replace(/[^\w\-./:%~]/g, '').slice(0, n) || null;
@@ -51,8 +53,8 @@ async function links(env, cid) {
   const unsub = await L.signSub(env, cid, 'crm-unsub'), prefs = await L.signSub(env, cid, 'crm-prefs');
   return {
     unsub: `${api(env)}/api/crm/unsubscribe?t=${encodeURIComponent(unsub)}`,
-    unsubPage: `${PI_PAGE(env)}newsletter/?s=unsub&t=${encodeURIComponent(unsub)}`,
-    prefs: `${PI_PAGE(env)}newsletter/?s=prefs&t=${encodeURIComponent(prefs)}`,
+    unsubPage: `${HUB(env)}?s=unsub&t=${encodeURIComponent(unsub)}`,
+    prefs: `${HUB(env)}?s=prefs&t=${encodeURIComponent(prefs)}`,
   };
 }
 async function logDelivery(env, { campaign = null, cid = null, kind, r }) {
@@ -142,7 +144,7 @@ async function lead(req, env) {
 }
 
 async function confirm(req, env) {
-  const url = new URL(req.url), page = (s) => L.redirect(`${PI_PAGE(env)}newsletter/?s=${s}`);
+  const url = new URL(req.url), page = (s) => L.redirect(`${HUB(env)}?s=${s}`);
   const raw = url.searchParams.get('token') || '';
   if (!raw || raw.length > 100) return page('invalid');
   const h = await L.sha256(raw);
@@ -156,8 +158,9 @@ async function confirm(req, env) {
     env.DB.prepare("UPDATE subscriptions SET status='active', confirmed_at=?, unsubscribed_at=NULL, welcome_step=-1, updated_at=? WHERE contact_id=? AND list_id=?").bind(now, now, t.contact_id, LIST),
     env.DB.prepare("UPDATE contacts SET email_status='confirmed', last_activity_at=?, updated_at=? WHERE contact_id=?").bind(now, now, t.contact_id),
   ]);
-  await consent(env, req, t.contact_id, 'marketing_email', 'confirmed', 'passive-income', null);
-  await bumpEvent(env, 'passive-income', 'newsletter_confirmed', 'newsletter');
+  const sb = await env.DB.prepare('SELECT brand_id FROM subscriptions WHERE contact_id=? AND list_id=?').bind(t.contact_id, LIST).first();
+  await consent(env, req, t.contact_id, 'marketing_email', 'confirmed', sb?.brand_id || 'passive-income', null);
+  await bumpEvent(env, sb?.brand_id || 'passive-income', 'newsletter_confirmed', 'newsletter');
   await welcomeTick(env, { contact: t.contact_id }).catch(() => {}); // 第 0 天歡迎信（開關開啟時）
   return page('confirmed');
 }
@@ -172,7 +175,7 @@ async function doUnsub(env, cid, method) {
 }
 async function unsubscribe(req, env) {
   const url = new URL(req.url), t = url.searchParams.get('t');
-  if (req.method === 'GET') return L.redirect(`${PI_PAGE(env)}newsletter/?s=unsub&t=${encodeURIComponent(t || '')}`); // 掃描器預取不執行退訂
+  if (req.method === 'GET') return L.redirect(`${HUB(env)}?s=unsub&t=${encodeURIComponent(t || '')}`); // 掃描器預取不執行退訂
   const cid = await L.verifySub(env, t, 'crm-unsub');
   if (!cid) return L.json({ ok: false, error: '退訂連結無效' }, 400);
   await doUnsub(env, cid, url.searchParams.get('m') === 'page' ? 'link' : 'one_click');
@@ -375,9 +378,13 @@ export async function crmAdmin(req, env, path, user) {
   if (path === 'settings' && req.method === 'POST') {
     if (!can('owner')) return L.json({ ok: false, error: 'forbidden' }, 403);
     const b = await L.readJson(req, 500).catch(() => ({}));
-    if (typeof b.welcome_enabled !== 'boolean') return L.json({ ok: false, error: 'welcome_enabled 必須是 true/false' }, 400);
-    await q("INSERT INTO settings (key, value, updated_at) VALUES ('crm_welcome_enabled', ?, ?) ON CONFLICT(key) DO UPDATE SET value=excluded.value, updated_at=excluded.updated_at", String(b.welcome_enabled), L.nowIso()).run();
-    await audit(env, req, user.id, 'crm_settings', 'crm_welcome_enabled', String(b.welcome_enabled));
+    const KEYS = { welcome_enabled: 'crm_welcome_enabled', weekly_auto: 'crm_weekly_auto', weekly_paused: 'crm_weekly_paused' };
+    const keys = Object.keys(KEYS).filter((k) => typeof b[k] === 'boolean');
+    if (!keys.length) return L.json({ ok: false, error: '請提供 welcome_enabled、weekly_auto 或 weekly_paused（true/false）' }, 400);
+    for (const k of keys) {
+      await q("INSERT INTO settings (key, value, updated_at) VALUES (?, ?, ?) ON CONFLICT(key) DO UPDATE SET value=excluded.value, updated_at=excluded.updated_at", KEYS[k], String(b[k]), L.nowIso()).run();
+      await audit(env, req, user.id, 'crm_settings', KEYS[k], String(b[k]));
+    }
     return L.json({ ok: true });
   }
   if (path === 'test-welcome' && req.method === 'POST') {
@@ -386,13 +393,80 @@ export async function crmAdmin(req, env, path, user) {
     if (!emailReady(env)) return L.json({ ok: false, error: '郵件服務尚未設定' }, 503);
     const to = String(env.TEST_RECIPIENTS || '').split(',')[0].trim();
     if (!to) return L.json({ ok: false, error: '未設定 TEST_RECIPIENTS' }, 400);
-    const l = { unsub: `${api(env)}/api/crm/unsubscribe?t=test`, unsubPage: `${PI_PAGE(env)}newsletter/?s=unsub&t=test`, prefs: `${PI_PAGE(env)}newsletter/?s=prefs&t=test` };
+    const l = { unsub: `${api(env)}/api/crm/unsubscribe?t=test`, unsubPage: `${HUB(env)}?s=unsub&t=test`, prefs: `${HUB(env)}?s=prefs&t=test` };
     const out = [];
     for (let i = 0; i < 7; i++) { const m = T.wrapMarketing(env, l, '研究週報', T.welcomeMail(i, [])); const r = await M.sendOne(env, { to, from: fromAddr(env), subject: `[測試] ${m.subject}`, html: m.html, text: m.text }); await logDelivery(env, { campaign: m.campaign, kind: 'test', r }); out.push(!!r.ok); }
     await audit(env, req, user.id, 'crm_test_welcome', to.replace(/^(.).*@/, '$1***@'));
     return L.json({ ok: out.every(Boolean), results: out });
   }
+  if (path === 'weekly/preview') {
+    const issue = await loadIssue(env); if (!issue) return L.json({ ok: false, error: '找不到本期週報資料' }, 404);
+    const m = T.wrapMarketing(env, { prefs: '#', unsubPage: '#', unsub: '#' }, '本期', T.weeklyMail(issue, String(new URL(req.url).searchParams.get('i') || '').split(',').filter(Boolean)));
+    return new Response(m.html, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } });
+  }
+  if (path === 'weekly/send-now' && req.method === 'POST') {
+    // 手動補寄本期（仍受開關、暫停、寄信服務、日期與「已寄過不重寄」限制）
+    if (!can('owner')) return L.json({ ok: false, error: 'forbidden' }, 403);
+    const r = await weeklyTick(env, { force: true });
+    await audit(env, req, user.id, 'crm_weekly_send_now', '', JSON.stringify(r).slice(0, 200));
+    return L.json(r);
+  }
+  if (path === 'weekly/send-test' && req.method === 'POST') {
+    if (!can('editor')) return L.json({ ok: false, error: 'forbidden' }, 403);
+    if (!emailReady(env)) return L.json({ ok: false, error: '郵件服務尚未設定' }, 503);
+    const issue = await loadIssue(env); const to = String(env.TEST_RECIPIENTS || '').split(',')[0].trim();
+    if (!issue || !to) return L.json({ ok: false, error: '缺本期資料或 TEST_RECIPIENTS' }, 400);
+    const l = { unsub: `${api(env)}/api/crm/unsubscribe?t=test`, unsubPage: `${HUB(env)}?s=unsub&t=test`, prefs: `${HUB(env)}?s=prefs&t=test` };
+    const m = T.wrapMarketing(env, l, '本期', T.weeklyMail(issue, []));
+    const r = await M.sendOne(env, { to, from: fromAddr(env), subject: `[測試] ${m.subject}`, html: m.html, text: m.text });
+    await logDelivery(env, { campaign: m.campaign, kind: 'test', r });
+    return L.json({ ok: !!r.ok });
+  }
   return L.json({ ok: false, error: 'not found' }, 404);
+}
+
+// ---------- SIMON HC 研究週報：載入本期、每週六 08:00（台灣）自動寄送 ----------
+export async function loadIssue(env) {
+  const url = env.CRM_ISSUE_URL || 'https://simonhc.com/data/hc-weekly-latest.json';
+  try { const r = await fetch(url, { cf: { cacheTtl: 300 } }); return r.ok ? await r.json() : null; } catch { return null; }
+}
+export async function weeklyTick(env, { force = false } = {}) {
+  const set = async (k) => (await env.DB.prepare('SELECT value FROM settings WHERE key=?').bind(k).first())?.value;
+  if ((await set('crm_weekly_auto')) !== 'true') return { skipped: '週報自動寄送開關未開啟' };
+  if ((await set('crm_weekly_paused')) === 'true') return { skipped: '本期已由 Simon 暫停' };
+  if (!emailReady(env)) return { skipped: '郵件服務尚未設定' };
+  const tw = new Date(Date.now() + 8 * 3600e3);
+  // 週五 09 時：先把本期寄給 Simon 審閱（ADMIN_ALERT_EMAIL）；要暫停本期，在後台把 weekly_paused 設為 true
+  if (!force && tw.getUTCDay() === 5 && tw.getUTCHours() === 9 && env.ADMIN_ALERT_EMAIL) {
+    const issue = await loadIssue(env);
+    if (!issue) return { skipped: '找不到本期資料' };
+    const done = await env.DB.prepare("SELECT 1 FROM email_delivery_logs WHERE kind='review' AND campaign_id=?").bind(`hc-weekly-${issue.issue_date}`).first();
+    if (done) return { skipped: '本期已寄審閱信' };
+    const l = { unsub: '#', unsubPage: HUB(env), prefs: HUB(env) };
+    const m = T.wrapMarketing(env, l, '本期審閱', T.weeklyMail(issue, []));
+    const r = await M.sendOne(env, { to: env.ADMIN_ALERT_EMAIL, from: fromAddr(env), subject: `[請審閱・週六 08:00 寄出] ${m.subject}`, html: m.html, text: m.text });
+    await logDelivery(env, { campaign: `hc-weekly-${issue.issue_date}`, kind: 'review', r });
+    return { ok: true, review: !!r.ok };
+  }
+  if (!force && !(tw.getUTCDay() === 6 && tw.getUTCHours() === 8)) return { skipped: '不是週六 08 時' };
+  const issue = await loadIssue(env);
+  if (!issue || issue.issue_date !== tw.toISOString().slice(0, 10)) return { skipped: '本期資料不是今天的日期，不寄送' };
+  const cid = `hc-weekly-${issue.issue_date}`;
+  await env.DB.prepare('INSERT OR IGNORE INTO email_campaigns (id, list_id, kind, subject, created_at) VALUES (?,?,?,?,?)').bind(cid, LIST, 'weekly', issue.headline.slice(0, 120), L.nowIso()).run();
+  // 只寄給「已確認、未退訂、Email 正常」且本期尚未寄過者；每次最多 300 封，下次排程接續
+  const rows = (await env.DB.prepare(`SELECT s.contact_id, c.email_enc FROM subscriptions s JOIN contacts c ON c.contact_id=s.contact_id
+    WHERE s.list_id=? AND s.status='active' AND c.email_status='confirmed'
+    AND NOT EXISTS (SELECT 1 FROM email_delivery_logs d WHERE d.contact_id=s.contact_id AND d.campaign_id=? AND d.kind='weekly') LIMIT 300`).bind(LIST, cid).all()).results;
+  let sent = 0;
+  for (const r of rows) {
+    const tags = (await env.DB.prepare('SELECT tag FROM interest_tags WHERE contact_id=?').bind(r.contact_id).all()).results.map((x) => x.tag);
+    const l = await links(env, r.contact_id);
+    const m = T.wrapMarketing(env, l, '本期', T.weeklyMail(issue, tags));
+    const res = await M.sendOne(env, { to: await L.decrypt(env, r.email_enc), from: fromAddr(env), subject: m.subject, html: m.html, text: m.text, headers: M.listHeaders(l.unsub, env.UNSUB_MAILTO) });
+    await logDelivery(env, { campaign: cid, cid: r.contact_id, kind: 'weekly', r: res });
+    if (res.ok) sent++;
+  }
+  return { ok: true, sent, remaining: rows.length === 300 };
 }
 
 export async function crmApi(req, env, p) {

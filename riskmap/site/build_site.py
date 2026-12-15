@@ -165,7 +165,7 @@ def layout(path, title, desc, body, crumbs=None, scripts=(), noindex=False, json
 <footer class="ftr"><div class="wrap">
 <div><b style="color:#fff;font-size:16px">{BRAND}</b><p style="margin:8px 0">{BRAND_EN}<br>{POWERED}</p><p style="margin:0">買房之前，先查歷史。看懂價差，先算風險。</p></div>
 <div><ul><li><a href="{rel(path, 'map/')}">互動地圖</a></li><li><a href="{rel(path, 'statistics/')}">統計數據中心</a></li><li><a href="{rel(path, 'city/')}">縣市資料</a></li><li><a href="{rel(path, 'events/')}">歷史事件資料庫</a></li><li><a href="{rel(path, 'legal/')}">司法實證研究</a></li><li><a href="{rel(path, 'research/')}">研究報告</a></li></ul></div>
-<div><ul><li><a href="{rel(path, 'guide/')}">購屋查證指南</a></li><li><a href="{rel(path, 'methodology/')}">資料來源及涵蓋率</a></li><li><a href="{rel(path, 'report/')}">資料更正及通報</a></li><li><a href="{rel(path, 'policy/')}">編輯與資料政策</a></li><li><a href="{rel(path, 'about/')}">關於品牌</a></li><li><a href="{MAIN}">新竹房產情報站 simonhc.com</a></li></ul></div>
+<div><ul><li><a href="{rel(path, 'guide/')}">購屋查證指南</a></li><li><a href="{rel(path, 'methodology/')}">資料來源及涵蓋率</a></li><li><a href="{rel(path, 'report/')}">資料更正及通報</a></li><li><a href="{rel(path, 'policy/')}">編輯與資料政策</a></li><li><a href="{rel(path, 'about/')}">關於品牌</a></li><li><a href="{MAIN}">新竹房產情報站 simonhc.com</a></li><li><a href="https://simonhc.com/newsletter/?from=risk-map">訂閱 SIMON HC 研究週報</a></li></ul></div>
 <p class="fine">資料版本 {VERSION}，資料整理至 {DATA_AS_OF}。本站資料來自政府公開資料與新聞查證，每筆皆附來源；不公開當事人身分。實價登錄備註的紀錄依政府公開的門牌顯示，其他來源最細到路段。查無紀錄不代表該房屋或區域從未發生事故；收錄紀錄也不等於法律上認定的凶宅。本站資訊僅供參考，不構成法律意見。消防署資料依「政府資料開放授權條款第 1 版」使用。</p>
 </div></footer>
 <nav class="bnav" aria-label="快速導覽">{bnav}</nav>

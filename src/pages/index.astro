@@ -1,4 +1,5 @@
 ---
+import HcLead from '../components/HcLead.astro';
 import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
 import Portrait from '../components/Portrait.astro';
@@ -248,4 +249,5 @@ const ld = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': new UR
 
   <Fragment set:html={DISCLAIMER} />
   </div>
+  <div class="wrap" style="max-width:880px"><HcLead brand="hsinchu" preset={["hsinchu"]} /></div>
 </Base>

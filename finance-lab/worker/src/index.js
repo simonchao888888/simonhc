@@ -3,7 +3,7 @@ import * as L from './lib.js';
 import * as M from './email.js';
 import { STATEMENTS, SCHEMA_VERSION } from './schema.js';
 import { pipelinePlan, dispatchPipeline } from './scheduler.js';
-import { crmApi, crmAdmin, cors, welcomeTick, handleCrmEvent, crmMaintenance } from './crm.js';
+import { crmApi, crmAdmin, cors, welcomeTick, weeklyTick, handleCrmEvent, crmMaintenance } from './crm.js';
 
 const CONSENT_VERSION = '2026-12-08';
 const TOPICS = ['mortgage', 'credit', 'asset', 'business', 'basics', 'tech', 'risk', 'fed', 'cbc', 'fsc', 'data'];
@@ -472,6 +472,7 @@ async function scheduled(event, env) {
     const date = L.taipeiDate();
     const pending = await env.DB.prepare("SELECT idempotency_key FROM newsletter_campaigns WHERE status='sending' ORDER BY created_at DESC LIMIT 1").first();
     if (cron === '*/5 * * * *' && !pending) return;
+    if (env.FIN_DAILY_RETIRED === 'true') return; // 2026-12-15 Simon 決定：金融內容併入 SIMON HC 研究週報，不再每日寄送
     if ((await setting(env, 'send_enabled')) !== 'true') return;
     let issue;
     if (pending) issue = { idempotency_key: pending.idempotency_key };
@@ -508,6 +509,8 @@ async function scheduled(event, env) {
     // 中央名單：歡迎信（開關 crm_welcome_enabled 預設關閉）
     const w = await welcomeTick(env).catch((e) => ({ ok: false, error: e.message }));
     if (!w.skipped) await env.DB.prepare('INSERT INTO automation_logs (job, status, message, at) VALUES (?,?,?,?)').bind('crm_welcome', w.ok ? 'ok' : 'error', JSON.stringify(w).slice(0, 300), L.nowIso()).run();
+    const wk = await weeklyTick(env).catch((e) => ({ error: e.message }));
+    if (wk.ok || wk.error) await env.DB.prepare('INSERT INTO automation_logs (job, status, message, at) VALUES (?,?,?,?)').bind('crm_weekly', wk.error ? 'error' : 'ok', JSON.stringify(wk), L.nowIso()).run();
     const mt = await crmMaintenance(env).catch((e) => ({ error: e.message }));
     if (mt.backfill || mt.expired || mt.error) await env.DB.prepare('INSERT INTO automation_logs (job, status, message, at) VALUES (?,?,?,?)').bind('crm_maintenance', mt.error ? 'error' : 'ok', JSON.stringify(mt), L.nowIso()).run();
     await env.DB.prepare('DELETE FROM crm_tokens WHERE expires_at < ?').bind(new Date(Date.now() - 7 * 864e5).toISOString()).run();
