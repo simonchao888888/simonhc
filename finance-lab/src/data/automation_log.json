@@ -1188,5 +1188,12 @@
   "job": "newsletter",
   "status": "ok",
   "msg": "第 5 期（knowledge_feature）已產生，事件 0 則"
+ },
+ {
+  "at": "2026-12-16T00:50:49+08:00",
+  "env": "production",
+  "job": "precheck",
+  "status": "ok",
+  "msg": "通過，9 個連結"
  }
 ]
