@@ -69,6 +69,19 @@ class TestPreview:
             assert f'>{n:,}<' in h, n
         assert '年份未知' in h and '不能再相加' in h
 
+    def test_map_and_stats_defer_heavy_libraries(self):
+        """手機載入速度：地圖頁首屏是靜態分色預覽圖；MapLibre、ECharts 不放在 <script> 標籤，畫面出來後才由 map.js／stats.js 載入。"""
+        for page, lib, js in (('map/', 'maplibre-gl.js', 'map.js'), ('statistics/', 'echarts.min.js', 'stats.js')):
+            h = (PREV / page / 'index.html').read_text(encoding='utf-8')
+            assert not re.search(r'<script src="[^"]*' + re.escape(lib), h), page
+            m = re.search(r'<script src="[^"]*/' + re.escape(js) + r'\?v=\w+" defer data-lib="([^"]+)"', h); assert m, page
+            assert (PREV / page / m[1].split('?')[0]).resolve().exists(), m[1]
+        h = (PREV / 'map/index.html').read_text(encoding='utf-8')
+        m = re.search(r'<img id="mph" class="mph" src="([^"]+)" width="\d+" height="\d+" alt="[^"]+" fetchpriority="high">', h); assert m
+        svg = (PREV / 'map' / m[1].split('?')[0]).resolve()
+        assert svg.exists() and svg.stat().st_size < 40000
+        t = svg.read_text(encoding='utf-8'); assert t.count('<path ') >= 19 and 'prefers-color-scheme:dark' in t
+
     def test_preview_is_noindex_and_branded(self):
         pages = list(PREV.glob('**/index.html'))
         assert len(pages) > 1000

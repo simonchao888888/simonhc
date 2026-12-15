@@ -40,6 +40,7 @@ const ok = (c, name, info = '') => { c ? pass++ : fail++; out.push(`${c ? 'PASS'
   // 地圖
   await pg.goto(BASE + 'map/', { waitUntil: 'load' }); await pg.waitForTimeout(3000);
   ok(await pg.$('#map canvas') !== null, '地圖畫布載入');
+  ok(await pg.$('#mph') === null, '靜態預覽圖在互動地圖畫好後移除');
   ok(await pg.$$eval('#mlist .mitem', a => a.length) > 10, '地圖列表同步');
   ok(await pg.$('#m-street') !== null && /OpenFreeMap|街道底圖/.test(await pg.textContent('#m-attr')), '街道底圖開關與出處（測試環境連不到圖磚時顯示退回訊息）', await pg.textContent('#m-attr'));
   await pg.check('#m-timeline'); await pg.waitForTimeout(400); ok(await pg.isVisible('#mtime'), '年度時間軸');

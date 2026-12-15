@@ -1,0 +1,150 @@
+{
+ "measured_at": "2026-12-15",
+ "tool": "Lighthouse 12.6.1, Chromium 1243 headless（WebGL 軟體繪圖），行動版模擬（Moto G Power、Slow 4G、CPU 4x）",
+ "note": "本機伺服器；Google Fonts 與 OpenFreeMap 圖磚在測試環境被封鎖。compressed＝gzip（接近正式站），uncompressed＝不壓縮（較嚴格，與 V4_REPORT 第 11 節原表相同條件）。before＝改版前的預覽版（origin/main a272b044），after＝本次修正。",
+ "runs": {
+  "map_mobile_compressed_before": {
+   "performance": 74,
+   "accessibility": 100,
+   "best_practices": 100,
+   "seo": 63,
+   "fcp_ms": 1076,
+   "lcp_ms": 2786,
+   "tbt_ms": 964,
+   "cls": 0.043,
+   "lcp_element": "main#main > div#mapApp > div.mapwrap > p.mattr"
+  },
+  "map_mobile_compressed_after": {
+   "performance": 80,
+   "accessibility": 100,
+   "best_practices": 100,
+   "seo": 63,
+   "fcp_ms": 1056,
+   "lcp_ms": 1383,
+   "tbt_ms": 799,
+   "cls": 0.043,
+   "lcp_element": "img#mph"
+  },
+  "map_mobile_uncompressed_before": {
+   "performance": 47,
+   "accessibility": 100,
+   "best_practices": 100,
+   "seo": 63,
+   "fcp_ms": 1654,
+   "lcp_ms": 7107,
+   "tbt_ms": 1586,
+   "cls": 0.042,
+   "lcp_element": "main#main > div#mapApp > div.mapwrap > p.mattr"
+  },
+  "map_mobile_uncompressed_after": {
+   "performance": 77,
+   "accessibility": 100,
+   "best_practices": 100,
+   "seo": 63,
+   "fcp_ms": 1654,
+   "lcp_ms": 2254,
+   "tbt_ms": 688,
+   "cls": 0.043,
+   "lcp_element": "img#mph"
+  },
+  "stats_mobile_compressed_before": {
+   "performance": 90,
+   "accessibility": 100,
+   "best_practices": 100,
+   "seo": 63,
+   "fcp_ms": 1057,
+   "lcp_ms": 3235,
+   "tbt_ms": 184,
+   "cls": 0,
+   "lcp_element": "main#main > section.blk > div.wrap > p.lede"
+  },
+  "stats_mobile_compressed_after": {
+   "performance": 99,
+   "accessibility": 100,
+   "best_practices": 100,
+   "seo": 63,
+   "fcp_ms": 1092,
+   "lcp_ms": 1532,
+   "tbt_ms": 104,
+   "cls": 0,
+   "lcp_element": "main#main > section.blk > div.wrap > p.lede"
+  },
+  "stats_mobile_uncompressed_before": {
+   "performance": 66,
+   "accessibility": 100,
+   "best_practices": 100,
+   "seo": 63,
+   "fcp_ms": 1524,
+   "lcp_ms": 7274,
+   "tbt_ms": 391,
+   "cls": 0,
+   "lcp_element": "main#main > section.blk > div.wrap > p.lede"
+  },
+  "stats_mobile_uncompressed_after": {
+   "performance": 98,
+   "accessibility": 100,
+   "best_practices": 100,
+   "seo": 63,
+   "fcp_ms": 1502,
+   "lcp_ms": 2180,
+   "tbt_ms": 10,
+   "cls": 0,
+   "lcp_element": "main#main > section.blk > div.wrap > p.lede"
+  },
+  "map_desktop_uncompressed_after": {
+   "performance": 99,
+   "accessibility": 100,
+   "best_practices": 100,
+   "seo": 63,
+   "fcp_ms": 401,
+   "lcp_ms": 521,
+   "tbt_ms": 10,
+   "cls": 0.008,
+   "lcp_element": "img#mph"
+  },
+  "stats_desktop_uncompressed_after": {
+   "performance": 100,
+   "accessibility": 100,
+   "best_practices": 100,
+   "seo": 63,
+   "fcp_ms": 361,
+   "lcp_ms": 511,
+   "tbt_ms": 2,
+   "cls": 0,
+   "lcp_element": "main#main > section.blk > div.wrap > p.lede"
+  },
+  "home_mobile_compressed_after": {
+   "performance": 100,
+   "accessibility": 96,
+   "best_practices": 100,
+   "seo": 63,
+   "fcp_ms": 1052,
+   "lcp_ms": 1531,
+   "tbt_ms": 66,
+   "cls": 0,
+   "lcp_element": "section.v4hero > div.wrap > div.htop > h1"
+  },
+  "city_mobile_compressed_after": {
+   "performance": 100,
+   "accessibility": 100,
+   "best_practices": 100,
+   "seo": 63,
+   "fcp_ms": 928,
+   "lcp_ms": 1381,
+   "tbt_ms": 18,
+   "cls": 0,
+   "lcp_element": "section.hero > div.wrap > div > p.lede"
+  },
+  "event_mobile_compressed_after": {
+   "performance": 100,
+   "accessibility": 100,
+   "best_practices": 100,
+   "seo": 63,
+   "fcp_ms": 902,
+   "lcp_ms": 1381,
+   "tbt_ms": 0,
+   "cls": 0,
+   "lcp_element": "main#main > section.blk > div.wrap > p.lede"
+  }
+ }
+}

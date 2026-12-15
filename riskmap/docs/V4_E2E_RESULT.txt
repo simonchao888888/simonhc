@@ -73,6 +73,7 @@ PASS  首頁搜尋建議
 PASS  母品牌選單列出 live 品牌  / /passive-income/ /risk-map/ https://finance.simonhc.com/ /odds/ /brands/
 PASS  首頁地圖可點選縣市
 PASS  地圖畫布載入
+PASS  靜態預覽圖在互動地圖畫好後移除
 PASS  地圖列表同步
 PASS  街道底圖開關與出處（測試環境連不到圖磚時顯示退回訊息）  街道底圖暫時無法載入，已改用行政區底圖（不影響事件查詢）
 PASS  年度時間軸
@@ -86,4 +87,4 @@ PASS  清單 PDF 可下載
 PASS  證據卡：事實分類、相關紀錄、資料版本
 PASS  深色模式切換
 
-87 passed, 0 failed（2026-12-14T16:48:19.928Z，Chromium；WebKit 無法在此環境安裝，見 BLOCKERS）
+88 passed, 0 failed（2026-12-15T00:40:07.141Z，Chromium；WebKit 無法在此環境安裝，見 BLOCKERS）

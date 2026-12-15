@@ -5,7 +5,7 @@
   python3 -m pipeline.v4_build ../public/risk-map/data && python3 site/v4/build_v4.py --production
                                                                     業主核准切換上線時才用：輸出到 public/risk-map/（見 docs/V4_RELEASE.md）
 V4 沿用 V3 產生器 site/build_site.py 的函式（以模組匯入、覆寫部分函式），V3 產生器本身不改；正式站的每日排程照常使用 V3。"""
-import sys, pathlib, json, re, shutil, datetime, collections, hashlib, ast
+import sys, pathlib, json, re, shutil, datetime, collections, hashlib, ast, math
 HERE = pathlib.Path(__file__).resolve().parent
 SITE = HERE.parent; RM = SITE.parent; REPO = RM.parent
 PRODUCTION = '--production' in sys.argv
@@ -132,7 +132,7 @@ def layout_v4(path, title, desc, body, crumbs=None, scripts=(), noindex=False, j
 <a class="skip" href="#main">跳到主要內容</a>
 {brand_bar()}
 <header class="hdr"><div class="wrap">
-<a class="brand" href="{rel(path, '')}" aria-label="{B.BRAND} 首頁"><span class="logo">{ic('map-pin')}</span><span><b>{B.BRAND}</b><small class="sig"><span class="en">{B.BRAND_EN} </span><em>{SIGN_BY}</em></small></span></a>
+<a class="brand" href="{rel(path, '')}"><span class="logo">{ic('map-pin')}</span><span><b>{B.BRAND}</b><small class="sig"><span class="en">{B.BRAND_EN} </span><em>{SIGN_BY}</em></small></span></a>
 <nav class="nav" aria-label="主要導覽">{nav}</nav>
 <button class="iconbtn" id="themeBtn" type="button" aria-label="切換深色／淺色模式">{ic('moon')}</button>
 <button class="iconbtn menu-btn" id="menuBtn" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="drawer">{ic('menu')}</button>
@@ -609,6 +609,14 @@ def patch_pages():
     must_sub('map/', old, '<label><input type="checkbox" id="m-street" checked> 街道底圖（OpenFreeMap）</label><details><summary style="font-size:12px">尚未開放的圖層</summary><p style="font-size:12px;margin:4px 0;color:var(--mute)">事件群聚、熱力圖：公開資料只到路段，沒有可公開的精確座標，不能用行政區中心點或隨機偏移冒充事故位置；以行政區分色圖呈現。<br>衛星圖：需要合法授權的影像圖磚，尚未取得。</p></details>')
     must_sub('map/', '<p class="mattr">行政區界：內政部國土測繪中心｜事件：內政部消防署、新聞查證（台灣凶宅資料研究所）</p>',
              '<p class="mattr">行政區界：國土測繪中心｜事件：消防署、實價登錄、新聞查證｜<span id="m-attr">底圖：<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> © <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></span>｜地圖不標示事故精確位置</p>')
+    # 地圖與統計的手機載入速度：首屏先畫出內容（地圖頁是靜態分色預覽圖），大型程式庫（MapLibre 約 280 KB、ECharts 約 340 KB，壓縮後）等畫面出來後才下載
+    svg, w, h = map_placeholder(); MAP_PH['svg'] = svg
+    must_sub('map/', '<div id="map" role="application" aria-label="可縮放的全台事件分色地圖"></div>',
+             f'<div id="map" role="application" aria-label="可縮放的全台事件分色地圖"></div><img id="mph" class="mph" src="{rel("map/", "assets/map-ph.svg")}?v={hashlib.sha1(svg.encode()).hexdigest()[:10]}" width="{w}" height="{h}" alt="全台各縣市已收錄紀錄分色圖（靜態預覽；互動地圖載入後可縮放）" fetchpriority="high">')
+    for p, lib, js in (('map/', 'assets/vendor/maplibre-gl.js', 'assets/map.js'), ('statistics/', 'assets/vendor/echarts.min.js', 'assets/stats.js')):
+        lib, js = B.vsrc(p, lib), B.vsrc(p, js)
+        must_sub(p, f'<script src="{lib}" defer></script>', '')
+        must_sub(p, f'<script src="{js}" defer></script>', f'<script src="{js}" defer data-lib="{lib}"></script>')
     # 事件資料庫：延伸工具
     must_sub('events/', '<noscript>', xbrand('events/') + '<noscript>')
     # 指南：知識文章入口
@@ -638,6 +646,58 @@ def matrix_html():
     return f'''<section class="card sgroup" id="g-matrix"><h2 style="font-size:18px">新聞回溯蒐集矩陣（地區 × 年份）</h2><p class="mute" style="font-size:14px">每格是該地區該年份的新聞搜尋切片（已完成／應完成）。共 {len(PLAN["slices"])} 片，已完成 {done} 片；消防署 2013–2024 完整年度與實價登錄 2012 年起的資料另外涵蓋全台。</p>
 <div class="tbl-wrap" style="max-height:560px"><table class="tbl matrix"><thead><tr><th scope="col">地區</th>{hdr}</tr></thead><tbody>{body}</tbody></table></div></section>'''
 
+# ---------- 地圖頁靜態預覽圖（首屏先顯示；互動地圖畫好後淡出，沒有 JavaScript 時保留） ----------
+TW_BOUNDS = (119.25, 21.8, 122.1, 25.4)   # 與 assets/map.js 的 BOUNDS.tw 相同；同為 Web Mercator，互動地圖 fitBounds（padding 20）後位置重疊
+MAP_PH = {}
+def _merc(lat): return math.log(math.tan(math.pi / 4 + math.radians(lat) / 2))
+def _simplify(pts, tol):
+    """Douglas–Peucker（迭代版）；pts 是投影後的像素座標。"""
+    if len(pts) < 4: return pts
+    keep, stack = {0, len(pts) - 1}, [(0, len(pts) - 1)]
+    while stack:
+        a, b = stack.pop(); (ax, ay), (bx, by) = pts[a], pts[b]; dx, dy = bx - ax, by - ay; L = math.hypot(dx, dy)
+        far, idx = 0.0, None
+        for i in range(a + 1, b):
+            px, py = pts[i]
+            d = abs(dy * (px - ax) - dx * (py - ay)) / L if L else math.hypot(px - ax, py - ay)
+            if d > far: far, idx = d, i
+        if idx is not None and far > tol: keep.add(idx); stack += [(a, idx), (idx, b)]
+    return [pts[i] for i in sorted(keep)]
+def _n(v):
+    s = f'{v:.1f}'; s = s[:-2] if s.endswith('.0') else s
+    return '0' if s == '-0' else s
+def _tokens():
+    css = (SITE / 'assets' / 'app.css').read_text(encoding='utf-8')
+    tok = lambda blk: dict(re.findall(r'--([\w-]+):\s*([^;]+);', blk))
+    return tok(re.search(r':root\{(.*?)\}', css, re.S)[1]), tok(re.search(r'\[data-theme=dark\]\{(.*?)\}', css, re.S)[1])
+def map_placeholder():
+    """縣市分色 SVG：計數用 index.json 全部紀錄（＝互動地圖沒有篩選時的預設），分級用 B.breaks／B.cls_of（與 map.js 相同的分位數），顏色取 app.css 的色票。"""
+    code = {c['name']: c['code'] for c in B.COUNTIES}; cnt = collections.Counter(code[r[COLS['city']]] for r in ROWS if r[COLS['city']] in code)
+    feats = B.GC['features']; br = B.breaks([cnt.get(f['properties']['code'], 0) for f in feats])
+    x0, y0, x1, y1 = TW_BOUNDS; W = 600; xw, yn = math.radians(x0), _merc(y1)
+    S = W / (math.radians(x1) - xw); H = round(S * (yn - _merc(y0)))
+    paths = []
+    for f in feats:
+        d = ''
+        for ring in B.rings(f['geometry']):
+            pts = [((math.radians(x) - xw) * S, (yn - _merc(y)) * S) for x, y in ring]
+            xs, ys = [p[0] for p in pts], [p[1] for p in pts]
+            if max(xs) < 0 or min(xs) > W or max(ys) < 0 or min(ys) > H: continue      # 金門、連江不在預設範圍內（與互動地圖初始畫面相同）
+            if max(xs) - min(xs) < 1.2 and max(ys) - min(ys) < 1.2: continue            # 約 1 像素以下的小島
+            q = []
+            for x, y in _simplify(pts, 0.45):
+                t = (round(x, 1), round(y, 1))
+                if not q or t != q[-1]: q.append(t)
+            if q and q[-1] == q[0]: q.pop()
+            if len(q) < 3: continue
+            d += f'M{_n(q[0][0])} {_n(q[0][1])}l' + ' '.join(f'{_n(b[0] - a[0])} {_n(b[1] - a[1])}' for a, b in zip(q, q[1:])) + 'z'
+        if d: paths.append(f'<path class="c{B.cls_of(cnt.get(f["properties"]["code"], 0), br)}" d="{d}"/>')
+    lt, dk = _tokens()
+    sty = lambda t: f'path{{stroke:{t["ink"]}}}' + ''.join(f'.c{i}{{fill:{t["c" + str(i)]}}}' for i in range(6))
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}"><style>path{{stroke-opacity:.35;stroke-width:.8;stroke-linejoin:round;vector-effect:non-scaling-stroke}}'
+           f'{sty(lt)}@media (prefers-color-scheme:dark){{{sty(dk)}}}</style>{"".join(paths)}</svg>')
+    return svg, W, H
+
 # ---------- 輸出 ----------
 def write_all():
     build_home(); B.build_cities(); B.build_events(); build_event_pages(); B.build_map(); B.build_stats(); B.build_guide(); B.build_methodology(); B.build_misc(); B.build_policy(); B.build_404()
@@ -653,6 +713,7 @@ def write_all():
         f = OUTDIR / path / 'index.html'; f.parent.mkdir(parents=True, exist_ok=True); f.write_text(h, encoding='utf-8')
     shutil.copytree(SITE / 'assets', OUTDIR / 'assets', dirs_exist_ok=True, ignore=shutil.ignore_patterns('icons.svg.txt'))
     shutil.copytree(HERE / 'assets', OUTDIR / 'assets', dirs_exist_ok=True)   # V4 資產覆寫同名檔（map.js、stats.js）並加上 v4.css
+    (OUTDIR / 'assets' / 'map-ph.svg').write_text(MAP_PH['svg'], encoding='utf-8')   # 地圖頁靜態預覽圖（每次依資料重畫）
     vend = OUTDIR / 'assets' / 'vendor'; vend.mkdir(parents=True, exist_ok=True); nm = RM / 'node_modules'
     for a, b in (('maplibre-gl/dist/maplibre-gl.js', 'maplibre-gl.js'), ('maplibre-gl/dist/maplibre-gl.css', 'maplibre-gl.css'), ('echarts/dist/echarts.min.js', 'echarts.min.js'),
                  ('maplibre-gl/LICENSE.txt', 'MAPLIBRE-LICENSE.txt'), ('echarts/LICENSE', 'ECHARTS-LICENSE.txt'), ('lucide-static/LICENSE', 'LUCIDE-LICENSE.txt')):
