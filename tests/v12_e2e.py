@@ -54,8 +54,9 @@ async def main():
         n0 = max([x['id'] for x in outbox()] or [0])
         await pg.click('#lead-guide button[type=submit]'); await pg.wait_for_timeout(1500)
         msg = await pg.text_content('#lead-guide .msg'); href = await pg.get_attribute('#lead-guide .msg a', 'href')
-        rec('手冊已準備好' in msg and href and 'guide/full' in href, '手冊表單送出後顯示完整版連結', msg[:80])
-        rec(max([x['id'] for x in outbox()] or [0]) == n0, '只取手冊、未勾訂閱：不寄任何信')
+        rec('研究手冊已寄到你的信箱' in msg and href and 'guide/full' in href, '手冊表單送出後顯示已寄出＋完整版連結', msg[:80])
+        new = [x for x in outbox() if x['id'] > n0]
+        rec(len(new) == 1 and '研究手冊' in new[0]['subject'], '只取手冊、未勾訂閱：只自動寄出手冊一封、不寄確認信', [x['subject'] for x in new])
         pdf = urllib.request.urlopen(SITE + '/pi-guide/simon-passive-income-guide.pdf'); data = pdf.read()
         rec(data[:4] == b'%PDF' and len(data) > 100_000, f'PDF 可下載（{len(data)//1024} KB）')
         # 訂閱 → 雙重確認 → 偏好 → 退訂 → 重新訂閱

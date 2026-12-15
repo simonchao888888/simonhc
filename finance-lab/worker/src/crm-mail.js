@@ -19,6 +19,18 @@ export function confirmMail(confirmUrl) {
   };
 }
 
+// 研究手冊寄送信（交易型，使用者索取才寄；不含行銷內容）
+export function guideMail() {
+  const web = `${PI}guide/full/?utm_source=guide_email&utm_medium=email&utm_campaign=guide`;
+  const pdf = `https://simonhc.com/pi-guide/simon-passive-income-guide.pdf`;
+  const body = `<p>你好，這是你在 Simon 被動收入研究所索取的《Simon 被動收入資產研究手冊》。</p><p>手冊整理八大資產領域的資金門檻、成本、風險與研究方法，所有內容都是研究與教育資訊，不是投資建議。</p>${btn(web, '線上閱讀研究手冊')}<p><a href="${pdf}" style="color:#0F2340;font-weight:700">下載 PDF 版本</a></p><p style="font-size:13px;color:#6B7785">按鈕無法點擊時，請複製這個網址：${web}</p>`;
+  return {
+    subject: '你索取的《Simon 被動收入資產研究手冊》',
+    html: shell('研究手冊', body, '這封信是你在 simonhc.com 索取研究手冊後自動寄出的通知信，沒有行銷內容；不會因此訂閱電子報。若非本人索取，請忽略這封信。'),
+    text: `你好，這是你在 Simon 被動收入研究所索取的《Simon 被動收入資產研究手冊》。\n線上閱讀：${web}\nPDF：${pdf}\n\n內容為研究與教育資訊，不是投資建議。若非本人索取，請忽略這封信。`,
+  };
+}
+
 // 歡迎信：第 0、2、4、7、10、14、21 天
 export const WELCOME_DAYS = [0, 2, 4, 7, 10, 14, 21];
 const TOPIC = {

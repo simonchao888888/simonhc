@@ -107,6 +107,16 @@ async function sendConfirm(env, cid, email) {
   return r;
 }
 
+// 研究手冊寄送：同一個 Email 24 小時內只寄一次；寄信服務未開通時回 'unavailable'（頁面仍直接提供手冊連結）
+async function sendGuide(env, cid, email) {
+  if (!emailReady(env)) return 'unavailable';
+  const recent = await env.DB.prepare("SELECT COUNT(*) n FROM email_delivery_logs WHERE contact_id=? AND kind='guide' AND at > ?").bind(cid, new Date(Date.now() - 864e5).toISOString()).first();
+  if (recent.n > 0) return 'already_sent';
+  const r = await M.sendOne(env, { ...T.guideMail(), to: email, from: fromAddr(env) });
+  await logDelivery(env, { cid, kind: 'guide', r });
+  return r.ok ? 'sent' : 'failed';
+}
+
 // Google 帳號一鍵帶入 Email：只用來證明「這個信箱是本人的」（等同完成雙重確認），只取 email，不存姓名、頭像或 Google ID。
 async function verifyGoogle(env, cred) {
   const cid = env.GOOGLE_CLIENT_ID;
@@ -147,7 +157,10 @@ async function lead(req, env) {
   if (form === 'guide' && b.guide_consent !== true) return L.json({ ok: false, error: '請勾選同意以 Email 寄送手冊與相關通知。' }, 400);
   const c = await upsertContact(env, req, email, b, brand);
   const out = { ok: true };
-  if (form === 'guide') { await consent(env, req, c.contact_id, 'guide_delivery', 'granted', brand, b.page); out.guide_url = `${PI_PAGE(env)}guide/full/`; }
+  if (form === 'guide') {
+    await consent(env, req, c.contact_id, 'guide_delivery', 'granted', brand, b.page); out.guide_url = `${PI_PAGE(env)}guide/full/`;
+    out.guide_mail = await sendGuide(env, c.contact_id, email);
+  }
   if (!wantsMarketing) { out.marketing = 'not_requested'; return L.json(out); }
   const sub = await env.DB.prepare('SELECT status FROM subscriptions WHERE contact_id=? AND list_id=?').bind(c.contact_id, LIST).first();
   if (sub?.status === 'active') { out.marketing = 'already_active'; return L.json(out); }
