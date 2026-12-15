@@ -1,4 +1,4 @@
-# Simon 金融知識研究所 Worker（finance.simonhc.com）
+# Simon 融資知識研究所 Worker（finance.simonhc.com）
 # 部署：Cloudflare Workers Builds 連結 GitHub main（根目錄 /finance-lab/worker，監看路徑 finance-lab/worker/*），push 後自動 npx wrangler deploy。
 # 資料表：Worker 第一次收到請求時自動建立（src/schema.js，由 migrations/ 產生）。
 # 內部金鑰 HASH_KEY、EMAIL_ENC_KEY：部署時缺少才自動產生（見下方 [build]）；寄信金鑰與後台密碼由 Simon 在 Cloudflare 設定（見 ../EMAIL_SETUP.md、../DEPLOYMENT.md）。

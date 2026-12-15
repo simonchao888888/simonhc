@@ -52,7 +52,7 @@ financing = dict(
     facts=[f"契約類型：{pick.get('contract_type', '—')}", f"利息怎麼算：{pick.get('interest_calculation', '—')}", f"還款方式：{pick.get('repayment_structure', '—')}", f"主管機關：{pick.get('regulator', '—')}"],
     url=U(f"https://finance.simonhc.com/instruments/{pick['instrument_id']}/", 'fin'),
     rates=rates, reminder='借來的錢是負債，不是收入；先算總成本與最壞情況再決定。',
-    source='Simon 金融知識研究所（融資方式資料庫）；利率取自官方公布資料')
+    source='Simon 融資知識研究所（融資方式資料庫）；利率取自官方公布資料')
 
 # 被動收入研究：每週輪替 2 篇，只用附來源的事實
 E = J('src/data/passive_income/entries.json'); S = {s['id']: s for s in J('src/data/passive_income/sources.json')}

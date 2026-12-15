@@ -80,7 +80,7 @@ INSERT OR IGNORE INTO settings (key, value, updated_at) VALUES ('crm_welcome_ena
 INSERT OR IGNORE INTO brand_registry (brand_id, name, url, public, in_funnel, updated_at) VALUES
  ('passive-income', 'Simon 被動收入研究所', 'https://simonhc.com/passive-income/', 1, 1, datetime('now')),
  ('hsinchu', '新竹房產情報站', 'https://simonhc.com/', 1, 1, datetime('now')),
- ('finance', 'Simon 金融知識研究所', 'https://finance.simonhc.com/', 1, 1, datetime('now')),
+ ('finance', 'Simon 融資知識研究所', 'https://finance.simonhc.com/', 1, 1, datetime('now')),
  ('risk-map', '台灣凶宅資料研究所', 'https://simonhc.com/risk-map/', 1, 1, datetime('now')),
  ('odds', '勝算研究室', 'https://simonhc.com/odds/', 1, 0, datetime('now')),
  ('insight', '知行圖譜', 'https://insight.simonhc.com/', 1, 0, datetime('now'));

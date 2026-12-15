@@ -15,7 +15,7 @@ const ld = { '@context': 'https://schema.org', '@type': 'Dataset', name: '台灣
     <p class="lead">兩層資料：<b>自動更新層</b>讀取中央銀行與主計總處公開資料，排程更新並保留版本；<b>人工查證層</b>每筆都對應到某份研究的查證數據，附資料日期、擷取日期、樣本數、統計方法與可信度。資料不足時寫「待查證」，不自行填平均值。</p></header>
 
   <h2>自動更新指標</h2>
-  <p class="caption">資料管線最後更新：{marketAutoUpdated.replace('T', ' ').slice(0, 16)}（台北時間）。來源由「Simon 金融知識研究所」資料管線每日抓取，含重試、異常偵測與修訂紀錄。</p>
+  <p class="caption">資料管線最後更新：{marketAutoUpdated.replace('T', ' ').slice(0, 16)}（台北時間）。來源由「Simon 融資知識研究所」資料管線每日抓取，含重試、異常偵測與修訂紀錄。</p>
   <div class="mauto">
     {marketAuto.map((x) => <div class="panel"><small>{x.name}</small><b>{fmtAuto(x)}</b><span>{x.period}・{x.origin}{x.stale ? '・⚠ 已過期待更新' : ''}</span><a href={x.page} target="_blank" rel="noopener">原始資料</a></div>)}
   </div>

@@ -160,8 +160,8 @@ def build(public: Path, now: str, existing: dict) -> list[dict]:
         out.append({
             "asset_id": aid, "category": t, "subcategory": "brand-cover", "tags": ["品牌封面", t], "institution": None, "country": None,
             "roles": ["default"], "title": f"品牌預設封面：{t}", "source_url": "https://finance.simonhc.com/credits/", "provider": "brand",
-            "provider_name": "Simon 金融知識研究所", "license_type": "brand-original", "license_name": "本站自有品牌插圖", "license_url": "",
-            "author": "Simon 金融知識研究所（程式繪製）", "attribution": "Simon 金融知識研究所 品牌插圖",
+            "provider_name": "Simon 融資知識研究所", "license_type": "brand-original", "license_name": "本站自有品牌插圖", "license_url": "",
+            "author": "Simon 融資知識研究所（程式繪製）", "attribution": "Simon 融資知識研究所 品牌插圖",
             "usage_rights": "本站自行以程式繪製的品牌插圖，可自由用於本站、電子報與社群。", "ai_generated": True, "tier": 5,
             "alt_text": ALT[t], "focal": [60, 50], "width": max(made), "height": round(max(made) / images.RATIO),
             "file_size": sum(files.values()), "files": files, "widths": made, "jpeg_width": jpeg,

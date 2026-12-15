@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import S from '../data/site.json';
 ---
-<Base title="隱私權政策" description="Simon 金融知識研究所隱私權政策：只蒐集 Email、雙重確認、一鍵退訂、加密保存，並提供個資查詢與刪除申請。" crumbs={[['隱私權政策']]} kicker="PRIVACY" lead="依中華民國個人資料保護法說明我們如何蒐集、處理與利用你的個人資料。">
+<Base title="隱私權政策" description="Simon 融資知識研究所隱私權政策：只蒐集 Email、雙重確認、一鍵退訂、加密保存，並提供個資查詢與刪除申請。" crumbs={[['隱私權政策']]} kicker="PRIVACY" lead="依中華民國個人資料保護法說明我們如何蒐集、處理與利用你的個人資料。">
   <div class="wrap section prose">
     <p class="notice" id="pmsg" hidden></p>
     <h2>一、蒐集者</h2><p>營運主體：{S.operator.entity}。{S.operator.note}｜聯絡信箱：<a href={`mailto:${S.operator.contactEmail}`}>{S.operator.contactEmail}</a></p>

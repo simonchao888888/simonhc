@@ -18,7 +18,7 @@ const SCHEDULE = [
   ['12:00、18:00', '午間與傍晚數據、公告更新', 'Cloudflare Worker 整點觸發 → GitHub Actions'],
 ];
 ---
-<Base title="排程健康狀態" description="Simon 金融知識研究所自動化排程的執行紀錄、資料新鮮度與服務狀態。" crumbs={[['排程健康狀態']]} kicker="STATUS" lead="所有排程都在雲端執行（Cloudflare Worker 與 GitHub Actions），不依賴任何人開著電腦或對話視窗。本頁在每次網站建置時更新；服務狀態欄位由瀏覽器即時查詢。">
+<Base title="排程健康狀態" description="Simon 融資知識研究所自動化排程的執行紀錄、資料新鮮度與服務狀態。" crumbs={[['排程健康狀態']]} kicker="STATUS" lead="所有排程都在雲端執行（Cloudflare Worker 與 GitHub Actions），不依賴任何人開著電腦或對話視窗。本頁在每次網站建置時更新；服務狀態欄位由瀏覽器即時查詢。">
   <div class="wrap section">
     <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
       <div class="kpi"><div class="k">最近一次管線執行</div><div class="v" style="font-size:1.1rem">{fmtDT(recent[0]?.at)}</div><div class="d">{recent[0] ? `${recent[0].stage}・${recent[0].ok ? '成功' : '有錯誤'}` : '尚無紀錄'}</div></div>

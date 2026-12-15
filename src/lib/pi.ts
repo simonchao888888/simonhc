@@ -97,7 +97,7 @@ export const domainImg = (d: string) => { const x = domains.find((y) => y.id ===
 
 // ───────── V6：市場行情（人工查證層＋自動更新層） ─────────
 export const market = marketRaw as { items: any[]; auto: string[]; built: string };
-/** 自動更新層：Simon 金融知識研究所資料管線（中央銀行、主計總處公開資料；排程更新、保留版本與異常標記） */
+/** 自動更新層：Simon 融資知識研究所資料管線（中央銀行、主計總處公開資料；排程更新、保留版本與異常標記） */
 export const marketAuto = (market.auto.map((id) => (indRaw as any).items.find((x: any) => x.id === id)).filter(Boolean)) as any[];
 export const marketAutoUpdated = (indRaw as any).updated_at as string;
 export const DAY = 864e5;

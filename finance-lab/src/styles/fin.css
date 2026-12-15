@@ -1,4 +1,4 @@
-/* Simon 金融知識研究所｜設計系統（詳見 DESIGN_SYSTEM.md） */
+/* Simon 融資知識研究所｜設計系統（詳見 DESIGN_SYSTEM.md） */
 :root {
   --navy: #10243A;      /* 深海軍藍：主色、頁首頁尾、標題 */
   --blue: #2457A6;      /* 專業金融藍：連結、主要按鈕、圖表主序列 */
@@ -464,3 +464,5 @@ h1, h2 { letter-spacing: .005em; }
 .nl-grid .acard:only-child h3 { font-size: 1.2rem; }
 @media (max-width: 640px) { .nl-grid .acard:only-child { flex-direction: column; } .nl-grid .acard:only-child .pic { width: 100%; aspect-ratio: 16 / 10; min-height: 0; } }
 .prose { min-width: 0; overflow-wrap: anywhere; }
+.hero-tag { color: #F3E6C8; font-weight: 700; font-size: 1rem; margin: 0 0 12px; letter-spacing: .02em; }
+@media (max-width: 600px) { .hero-tag { display: none; } }

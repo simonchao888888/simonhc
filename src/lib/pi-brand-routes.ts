@@ -9,11 +9,11 @@ const BY_CAT: Record<string, (Route | null)[]> = {
   commercial: [R('hsinchu', '/rent/', '新竹租金行情', '店面與商辦租金參考')],
   'land-space': [R('hsinchu', '/', '新竹房產情報站：實價登錄與重大建設', '土地與車位行情')],
   'space-ops': [R('hsinchu', '/', '新竹房產情報站', '不動產市場與租金資料')],
-  lending: [R('finance', 'https://finance.simonhc.com/', 'Simon 金融知識研究所：融資、利率與質押知識', '借款不是收入：先懂融資成本')],
-  deposits: [R('finance', 'https://finance.simonhc.com/', 'Simon 金融知識研究所：利率與央行政策', '存款利率跟著央行走')],
-  'fixed-income': [R('finance', 'https://finance.simonhc.com/', 'Simon 金融知識研究所：利率與債券基礎', '債券價格與利率反向')],
-  equities: [R('finance', 'https://finance.simonhc.com/', 'Simon 金融知識研究所：金融市場每日重點', '配息之外先看市場風險')],
-  special: [R('finance', 'https://finance.simonhc.com/', 'Simon 金融知識研究所：金融商品與風險教育', '結構型與年金類商品先懂規則')],
+  lending: [R('finance', 'https://finance.simonhc.com/', 'Simon 融資知識研究所：融資、利率與質押知識', '借款不是收入：先懂融資成本')],
+  deposits: [R('finance', 'https://finance.simonhc.com/', 'Simon 融資知識研究所：利率與央行政策', '存款利率跟著央行走')],
+  'fixed-income': [R('finance', 'https://finance.simonhc.com/', 'Simon 融資知識研究所：利率與債券基礎', '債券價格與利率反向')],
+  equities: [R('finance', 'https://finance.simonhc.com/', 'Simon 融資知識研究所：金融市場每日重點', '配息之外先看市場風險')],
+  special: [R('finance', 'https://finance.simonhc.com/', 'Simon 融資知識研究所：金融商品與風險教育', '結構型與年金類商品先懂規則')],
 };
 const BY_ID: Record<string, (Route | null)[]> = {
 };
