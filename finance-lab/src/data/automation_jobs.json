@@ -2197,5 +2197,33 @@
     "sources": 23
    }
   }
+ },
+ {
+  "at": "2026-12-16T06:04:52+08:00",
+  "stage": "events",
+  "day": "2026-12-16",
+  "ok": true,
+  "results": {
+   "events": {
+    "green": 0,
+    "yellow": 0,
+    "red": 0,
+    "ai": 0,
+    "backfill": 0
+   },
+   "media": {
+    "events": 82,
+    "themes": {
+     "policy": 53,
+     "banking": 18,
+     "stocks": 5,
+     "insurance": 1,
+     "tech": 1,
+     "bonds": 2,
+     "realestate": 2
+    },
+    "changed": false
+   }
+  }
  }
 ]
