@@ -5,7 +5,7 @@ import * as L from './lib.js';
 import * as M from './email.js';
 import * as T from './crm-mail.js';
 
-export const CONSENT_VERSION = '2026-12-14';
+export const CONSENT_VERSION = '2026-12-15';
 export const LIST = 'pi-weekly';
 export const INTERESTS = ['hsinchu', 'real-estate', 'financing', 'risk-map', 'activation', 'stocks-etf', 'bonds', 'fcn', 'retirement', 'equipment', 'digital', 'business-ai'];
 export const FORMS = ['guide', 'checkup', 'newsletter', 'landlord', 'fire', 'consult', 'hub'];
@@ -107,18 +107,40 @@ async function sendConfirm(env, cid, email) {
   return r;
 }
 
+// Google 帳號一鍵帶入 Email：只用來證明「這個信箱是本人的」（等同完成雙重確認），只取 email，不存姓名、頭像或 Google ID。
+async function verifyGoogle(env, cred) {
+  const cid = env.GOOGLE_CLIENT_ID;
+  if (!cid || typeof cred !== 'string' || cred.length > 4000) return null;
+  if (env.ENVIRONMENT === 'development' && cred.startsWith('test.')) { // 本機測試用（未簽章的假憑證），正式環境不接受
+    try { return { email: L.normEmail(JSON.parse(atob(cred.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).email) }; } catch { return null; }
+  }
+  try {
+    const r = await fetch('https://oauth2.googleapis.com/tokeninfo?id_token=' + encodeURIComponent(cred));
+    if (!r.ok) return null;
+    const j = await r.json();
+    if (j.aud !== cid || !['accounts.google.com', 'https://accounts.google.com'].includes(j.iss) || String(j.email_verified) !== 'true' || Number(j.exp) * 1000 < Date.now()) return null;
+    return { email: L.normEmail(j.email) };
+  } catch { return null; }
+}
+
 // ---------- 公開 API ----------
 async function lead(req, env) {
   if (!L.sameOrigin(req, env)) return L.json({ ok: false, error: '來源不允許' }, 403);
   const ip = await L.ipHash(env, req);
   if (await L.limited(req, `crm:${ip}`, 8, 600)) return L.json({ ok: false, error: '送出次數過多，請 10 分鐘後再試。' }, 429);
-  let b; try { b = await L.readJson(req, 4000); } catch { return L.json({ ok: false, error: '格式錯誤' }, 400); }
+  let b; try { b = await L.readJson(req, 8000); } catch { return L.json({ ok: false, error: '格式錯誤' }, 400); }
   const brand = String(b.brand || 'passive-income');
   const elapsed = Date.now() - Number(b.t || 0);
   if (b.website || !(elapsed > 2500 && elapsed < 864e5)) return L.json({ ok: true, marketing: 'not_requested', guide_url: b.form === 'guide' ? `${PI_PAGE(env)}guide/` : undefined }); // 蜜罐或送出太快：看起來成功但不保存
   const email = L.normEmail(b.email);
   if (!L.EMAIL_RE.test(email) || email.length > 254) return L.json({ ok: false, error: '請輸入正確的 Email。' }, 400);
   if (!(await brandOk(env, brand))) return L.json({ ok: false, error: '品牌不存在' }, 400);
+  let gv = false;
+  if (b.google_credential) {
+    const g = await verifyGoogle(env, b.google_credential);
+    if (!g || g.email !== email) return L.json({ ok: false, code: 'google_invalid', error: 'Google 帳號驗證失敗，請重新按「使用 Google 帳號」或改用手動輸入 Email。' }, 400);
+    gv = true;
+  }
   const form = FORMS.includes(b.form) ? b.form : 'newsletter';
   const wantsMarketing = b.marketing === true;
   if (form === 'newsletter' && !wantsMarketing) return L.json({ ok: false, error: '請勾選同意收到研究週報，才能訂閱。' }, 400);
@@ -135,6 +157,16 @@ async function lead(req, env) {
     ON CONFLICT(contact_id, list_id) DO UPDATE SET status='pending', updated_at=excluded.updated_at, requested_at=excluded.requested_at`).bind(c.contact_id, LIST, brand, now, now).run();
   await consent(env, req, c.contact_id, 'marketing_email', 'granted', brand, b.page);
   await bumpEvent(env, brand, 'newsletter_submit', classifySource(b.utm?.source, b.ref));
+  if (gv) { // Google 已驗證信箱屬於本人：直接完成訂閱，不必再寄確認信
+    await env.DB.batch([
+      env.DB.prepare("UPDATE subscriptions SET status='active', confirmed_at=?, unsubscribed_at=NULL, welcome_step=-1, updated_at=? WHERE contact_id=? AND list_id=?").bind(now, now, c.contact_id, LIST),
+      env.DB.prepare("UPDATE contacts SET email_status='confirmed', last_activity_at=?, updated_at=? WHERE contact_id=?").bind(now, now, c.contact_id),
+    ]);
+    await consent(env, req, c.contact_id, 'marketing_email', 'confirmed', brand, b.page);
+    await bumpEvent(env, brand, 'newsletter_confirmed', 'google');
+    await welcomeTick(env, { contact: c.contact_id }).catch(() => {});
+    out.marketing = 'confirmed_google'; return L.json(out);
+  }
   if (!emailReady(env)) { out.marketing = 'pending_email_service'; return L.json(out); }
   const recent = await env.DB.prepare("SELECT COUNT(*) n FROM email_delivery_logs WHERE contact_id=? AND kind='confirm' AND at > ?").bind(c.contact_id, new Date(Date.now() - 10 * 60e3).toISOString()).first();
   if (recent.n > 0) { out.marketing = 'confirm_sent'; return L.json(out); }   // 10 分鐘內不重寄
@@ -281,7 +313,7 @@ async function privacyConfirm(req, env) {
 }
 async function status(env) {
   const w = await env.DB.prepare("SELECT value FROM settings WHERE key='crm_welcome_enabled'").first();
-  return L.json({ ok: true, lead_capture: true, email_ready: emailReady(env), provider: M.providerName(env), welcome_enabled: w?.value === 'true', consent_version: CONSENT_VERSION });
+  return L.json({ ok: true, lead_capture: true, email_ready: emailReady(env), provider: M.providerName(env), welcome_enabled: w?.value === 'true', consent_version: CONSENT_VERSION, google_client_id: env.GOOGLE_CLIENT_ID || null });
 }
 
 // ---------- 歡迎信（每小時排程；開關 crm_welcome_enabled 預設關閉）----------

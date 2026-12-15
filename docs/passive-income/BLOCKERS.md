@@ -61,3 +61,11 @@ Lighthouse 未執行（記為未測）。響應式檢查已用 Playwright 在 39
 # 2026-12-15：SIMON HC 研究週報
 - 寄送仍需 C1（Resend 金鑰與 DNS）；開通並以測試信箱驗收後，在後台開啟 `weekly_auto`（週六自動寄送）與 `welcome_enabled`。
 - 金融知識研究所品牌名稱是否改為「Simon 融資知識研究所」：待 Simon 決定（目前只改了首頁主標與描述，強調融資教學）。
+
+## C10 Google 帳號一鍵帶入 Email（2026-12-15）
+程式已上線，但按鈕要等 `GOOGLE_CLIENT_ID` 設定後才會出現（目前空白＝自動隱藏，不影響手動輸入）。需要 Simon 用自己的 Google 帳號在 Google Cloud Console 建立「OAuth 用戶端 ID（網頁應用程式）」，免費：
+1. console.cloud.google.com → 建立專案（例如 simonhc-newsletter）。
+2. 「API 和服務 → OAuth 同意畫面」：外部、應用程式名稱「SIMON HC 研究週報」、支援信箱 simon.chao888@gmail.com、授權網域 simonhc.com、隱私權政策 https://simonhc.com/passive-income/privacy/ ；範圍只需預設的 email／openid（不需送審）。發布狀態改為「正式版」。
+3. 「憑證 → 建立憑證 → OAuth 用戶端 ID → 網頁應用程式」，已授權的 JavaScript 來源：https://simonhc.com 、 https://www.simonhc.com 、 https://finance.simonhc.com （不需重新導向 URI）。
+4. 把產生的「用戶端 ID」（xxxx.apps.googleusercontent.com，公開值、不是密鑰）交給 Claude，填進 finance-lab/worker/wrangler.toml 的 `GOOGLE_CLIENT_ID` 後上線即可。
+用 Google 訂閱時：只保存 Email（不存姓名、頭像、Google ID），仍須使用者自己勾選同意；Google 已驗證信箱，所以直接完成訂閱、不寄確認信。

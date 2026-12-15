@@ -21,6 +21,7 @@ const INTERESTS: [string, string][] = [['hsinchu', '新竹房市'], ['real-estat
   </form>
 </section>
 <script is:inline src="/pi-crm.js" defer></script>
+<script is:inline src="/hc-google.js" defer></script>
 <style>
   .hc-lead{background:#fff;border:1px solid #E4DED0;border-top:3px solid #B8955A;border-radius:12px;padding:20px 20px 14px;margin:24px 0;color:#14233C}
   .hc-lead h2{margin:0 0 6px;font-size:1.3rem;color:#0F2340}.hc-sub{margin:0 0 12px;color:#4A5563;font-size:15px;line-height:1.65}
@@ -37,6 +38,7 @@ const INTERESTS: [string, string][] = [['hsinchu', '新竹房市'], ['real-estat
 </style>
 <script>
   const MSG: Record<string, string> = {
+    confirmed_google: '訂閱完成！Google 已驗證你的信箱，不用再收確認信；研究週報開始寄送後會寄到這個信箱。',
     confirm_sent: '確認信已寄出，請到信箱點連結完成訂閱（也請檢查垃圾郵件匣）。確認前不會寄任何電子報。',
     pending_email_service: '已收到你的訂閱申請。寄信服務開通中，開通後會寄確認信給你；你點確認前不會收到任何電子報。',
     already_active: '這個 Email 已經在訂閱中，不會重複寄送。',
@@ -54,7 +56,7 @@ const INTERESTS: [string, string][] = [['hsinchu', '新竹房市'], ['real-estat
       try {
         const from = new URLSearchParams(location.search).get('from'); // 其他品牌導到訂閱頁時帶 ?from=risk-map 等，記錄為來源品牌
         const brand = from && ['hsinchu', 'passive-income', 'risk-map', 'finance'].includes(from) ? from : box.dataset.brand;
-        const r = await pi.lead({ email, form: 'newsletter', marketing: true, interests: fd.getAll('interests').map(String), page: location.pathname, website: String(fd.get('website') || ''), t }, brand);
+        const r = await pi.lead({ email, form: 'newsletter', marketing: true, interests: fd.getAll('interests').map(String), page: location.pathname, website: String(fd.get('website') || ''), t, google_credential: (window as any).hcGoogle?.credFor(f, email) }, brand);
         const j = await r.json().catch(() => ({}));
         if (r.ok && j.ok) { msg.textContent = MSG[j.marketing] || '已收到。'; f.reset(); (window as any).piTrack?.('newsletter_submit'); pi.event?.('newsletter_submit', box.dataset.brand); }
         else msg.textContent = j.code === 'not_ready' ? '訂閱服務設定中，暫時無法送出。' : (j.error || '送出失敗，請稍後再試。');

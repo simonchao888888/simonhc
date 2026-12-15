@@ -20,7 +20,7 @@
       .catch(function () { /* 查不到狀態就維持原表單，送出時會顯示伺服器訊息 */ });
   }
   var T0 = Date.now();
-  var MSG = { confirm_sent: '確認信已寄出，請到信箱點擊確認連結（也請檢查垃圾郵件匣）。確認前不會寄任何電子報。', pending_email_service: '已收到你的訂閱申請。寄信服務開通中，開通後會寄確認信給你；你點確認前不會收到任何電子報。', already_active: '這個 Email 已經在訂閱中，不會重複寄送。' };
+  var MSG = { confirm_sent: '確認信已寄出，請到信箱點擊確認連結（也請檢查垃圾郵件匣）。確認前不會寄任何電子報。', pending_email_service: '已收到你的訂閱申請。寄信服務開通中，開通後會寄確認信給你；你點確認前不會收到任何電子報。', already_active: '這個 Email 已經在訂閱中，不會重複寄送。', confirmed_google: '訂閱完成！Google 已驗證你的信箱，不用再收確認信；研究週報開始寄送後會寄到這個信箱。' };
   forms.forEach(function (f) {
     f.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -34,7 +34,7 @@
       btn.disabled = true; msg.textContent = '送出中…';
       fetch(API + '/crm/lead', {
         method: 'POST', headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ email: email, brand: 'finance', form: 'newsletter', marketing: true, interests: ['financing'], page: location.pathname, website: f.website.value, t: T0 })
+        body: JSON.stringify({ email: email, brand: 'finance', form: 'newsletter', marketing: true, interests: ['financing'], page: location.pathname, website: f.website.value, t: T0, google_credential: window.hcGoogle ? window.hcGoogle.credFor(f, email) : undefined })
       }).then(function (r) { return r.json().catch(function () { return { ok: false }; }).then(function (j) { return { s: r.status, j: j }; }); })
         .then(function (x) {
           if (x.j && x.j.ok) { msg.textContent = MSG[x.j.marketing] || '已收到你的訂閱申請。'; msg.classList.add('ok'); f.reset(); }

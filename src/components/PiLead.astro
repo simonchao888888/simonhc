@@ -44,8 +44,10 @@ const D = lead ?? (isGuide ? '留下 Email 即可下載完整版 PDF。要不要
   .pi-lead .msg a{text-decoration:underline}
   .pi-lead.compact .tags{display:none}
 </style>
+<script is:inline src="/hc-google.js" defer></script>
 <script>
   const MSG: Record<string, string> = {
+    confirmed_google: '訂閱完成！Google 已驗證你的信箱，不用再收確認信；研究週報開始寄送後會寄到這個信箱。',
     confirm_sent: '確認信已寄出，請到信箱點連結完成訂閱（也請檢查垃圾郵件匣）。確認前不會寄任何電子報。',
     pending_email_service: '已收到你的訂閱申請。寄信服務尚在開通中，開通後才會寄出確認信；你點確認連結前不會收到任何電子報。',
     already_active: '這個 Email 已經在訂閱中，不會重複寄送。',
@@ -63,7 +65,7 @@ const D = lead ?? (isGuide ? '留下 Email 即可下載完整版 PDF。要不要
       if (form === 'guide' && !guide) { msg.textContent = '請勾選同意保存 Email 以提供手冊；如果不想留 Email，可以直接閱讀網頁版摘要。'; return; }
       if (form !== 'guide' && !marketing) { msg.textContent = '請勾選訂閱同意，才能寄送確認信。'; return; }
       msg.textContent = '送出中…';
-      const body = { email, name: String(fd.get('name') || ''), form, marketing, guide_consent: guide, interests: fd.getAll('interests').map(String), page: location.pathname, website: String(fd.get('website') || ''), t };
+      const body = { email, name: String(fd.get('name') || ''), form, marketing, guide_consent: guide, interests: fd.getAll('interests').map(String), page: location.pathname, website: String(fd.get('website') || ''), t, google_credential: (window as any).hcGoogle?.credFor(f, email) };
       const pi = (window as any).piCrm;
       try {
         if (!pi) throw new Error('no client');
