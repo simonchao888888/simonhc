@@ -76,7 +76,7 @@ const D = lead ?? (isGuide ? '留下 Email 即可下載完整版 PDF。要不要
           return;
         }
         const parts: string[] = [];
-        if (j.guide_url) { parts.push('手冊已準備好：<a href="' + j.guide_url + '">開啟完整版研究手冊</a>。'); (window as any).piTrack?.('guide_download'); }
+        if (j.guide_url) { parts.push((j.guide_mail === 'sent' ? '研究手冊已寄到你的信箱（幾分鐘內會到，沒看到請檢查垃圾郵件匣）；現在也可以' : j.guide_mail === 'already_sent' ? '研究手冊今天已寄過到這個信箱；也可以' : '手冊已準備好：') + '<a href="' + j.guide_url + '">開啟完整版研究手冊</a>。'); (window as any).piTrack?.('guide_download'); }
         if (marketing) { parts.push(MSG[j.marketing] || ''); (window as any).piTrack?.('newsletter_submit'); }
         msg.innerHTML = parts.filter(Boolean).join(' ');
         f.reset();

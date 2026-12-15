@@ -39,7 +39,12 @@ await step('研究手冊：只交付手冊、不訂閱行銷信、不寄行銷�
   const n = await lastId();
   const r = await post('/api/crm/lead', { email: E2, form: 'guide', guide_consent: true, marketing: false, interests: ['fcn', 'hack'], page: '/passive-income/guide/', utm: { source: 'facebook', medium: 'social', campaign: 'w51' }, t: t0() });
   const j = await r.json(); assert.equal(r.status, 200); assert.match(j.guide_url, /guide\/full\//); assert.equal(j.marketing, 'not_requested');
-  assert.equal(await lastId(), n, '不應寄出任何信');
+  assert.equal(j.guide_mail, 'sent', '應自動寄出研究手冊');
+  const mails = (await outbox()).filter((x) => x.id > n);
+  assert.equal(mails.length, 1, '只寄一封手冊信'); assert.match(mails[0].subject, /研究手冊/); assert.match(mails[0].text, /guide\/full\//);
+  assert.ok(!/請確認訂閱|每週六/.test(mails[0].text), '手冊信不得夾帶訂閱或行銷內容');
+  const j2 = await (await post('/api/crm/lead', { email: E2, form: 'guide', guide_consent: true, t: t0() })).json();
+  assert.equal(j2.guide_mail, 'already_sent'); assert.equal((await outbox()).filter((x) => x.id > n).length, 1, '24 小時內不重寄');
 });
 await step('訂閱 → pending，寄出雙重確認信（無行銷內容）', async () => {
   const r = await post('/api/crm/lead', { email: E1, form: 'newsletter', marketing: true, interests: ['real-estate', 'retirement'], page: '/passive-income/', utm: { source: 'google' }, t: t0() });
