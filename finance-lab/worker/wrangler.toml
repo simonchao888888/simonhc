@@ -27,7 +27,7 @@ CRM_EMAIL_FROM = "SIMON HC 研究週報 <weekly@simonhc.com>"
 CRM_HUB = "https://simonhc.com/newsletter/"
 FIN_DAILY_RETIRED = "true"
 # Google 帳號一鍵帶入 Email（公開的 OAuth 用戶端 ID，不是密鑰）；空白＝不顯示 Google 按鈕
-GOOGLE_CLIENT_ID = ""
+GOOGLE_CLIENT_ID = "76694104043-jl8ii7k6bc3nj1eaosm5k45f3dq0sd82.apps.googleusercontent.com"
 TEST_RECIPIENTS = "simon.chao888@gmail.com"
 ADMIN_ALERT_EMAIL = "simon.chao888@gmail.com"
 
