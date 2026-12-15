@@ -43,3 +43,8 @@
 - 副標「房貸、信貸、質押、企業融資：一次看懂每一種資金來源的真實成本」，頁尾註明不教融資融券買股票，避免與股票「融資」混淆。
 - 選單「每日金融」改為「利率與政策」（定位為影響借款成本的官方資訊）；首頁主視覺改用已授權的竹北住宅實景（re-zhubei-weir）。
 - 中央名單 brand_registry 以 migrations/0005_finance_rename.sql 更新名稱；品牌中心分享卡重新產生。
+
+## 2026-12-15 Google 帳號一鍵帶入 Email
+- 用 Google Identity Services 按鈕把 Email 帶入訂閱欄位；Worker 以 Google tokeninfo 驗證 ID token（aud＝GOOGLE_CLIENT_ID、iss、email_verified、exp），Email 必須與欄位一致。
+- 驗證通過視同雙重確認，直接 active，不寄確認信；仍須勾選行銷同意（不預先勾選）。只存 Email。
+- GOOGLE_CLIENT_ID 空白時前端不顯示按鈕。本機 dev 接受 `test.<payload>.x` 假憑證，正式環境不接受。

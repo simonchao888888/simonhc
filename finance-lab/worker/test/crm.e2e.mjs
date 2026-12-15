@@ -16,6 +16,7 @@ const t0 = () => Date.now() - 5000;
 const run = Date.now().toString(36);
 const E1 = `lead-${run}@example.com`, E2 = `guide-${run}@example.com`;
 let confirmPath, unsubT, prefsT;
+const gcred = (e) => 'test.' + Buffer.from(JSON.stringify({ email: e })).toString('base64url') + '.x';
 const PROHIBITED = /(amount|asset|debt|income|holding|salary|balance)/i;
 
 await step('CORS 預檢：允許 simonhc.com、拒絕外站', async () => {
@@ -139,6 +140,20 @@ await step('每小時排程：歡迎信與名單維護可執行、不重複寄�
   const r2 = await api('/__scheduled?cron=0+*+*+*+*'); assert.ok(r2.status < 500);
   const added = (await outbox()).filter((x) => x.id > n && x.subject.includes('訂閱完成'));
   assert.equal(added.length, 0, '同一人第 0 天歡迎信不得重寄');
+});
+await step('Google 帳號帶入：狀態端點提供公開用戶端 ID', async () => { const j = await (await api('/api/crm/status')).json(); assert.match(j.google_client_id, /apps\.googleusercontent\.com$/); });
+await step('Google 帳號帶入：憑證與 Email 不符被拒、不保存', async () => {
+  const r = await post('/api/crm/lead', { email: `gx-${run}@example.com`, form: 'newsletter', marketing: true, google_credential: gcred(`other-${run}@example.com`), t: t0() });
+  assert.equal(r.status, 400); assert.equal((await r.json()).code, 'google_invalid');
+});
+await step('Google 帳號帶入：仍須勾選同意', async () => assert.equal((await post('/api/crm/lead', { email: `gn-${run}@example.com`, form: 'newsletter', google_credential: gcred(`gn-${run}@example.com`), t: t0() })).status, 400));
+await step('Google 帳號帶入：驗證通過直接完成訂閱、不寄確認信', async () => {
+  const n = await lastId(), E = `gok-${run}@example.com`;
+  const r = await post('/api/crm/lead', { email: E, form: 'newsletter', marketing: true, interests: ['financing'], google_credential: gcred(`${E}`), t: t0() });
+  const j = await r.json(); assert.equal(j.marketing, 'confirmed_google', JSON.stringify(j));
+  assert.ok(!(await outbox()).some((x) => x.id > n && x.subject.includes('請確認訂閱')), '不應寄確認信');
+  const c = (await (await api('/api/admin/crm/contacts', { headers: ADMIN })).json()).items.find((x) => x.email_hint === 'g***@example.com' && x.email_status === 'confirmed');
+  assert.ok(c, '聯絡人應為已確認');
 });
 await post('/api/admin/crm/settings', { welcome_enabled: false }, ADMIN);
 const fail = results.filter((r) => r[0] === 'FAIL');
