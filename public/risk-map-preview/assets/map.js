@@ -1,13 +1,26 @@
 /* 全台互動地圖 V4（MapLibre GL JS；行政區分色＋時間軸＋列表同步＋可關閉的 OpenFreeMap 街道底圖）
    街道底圖只是參考背景：地圖上不標示事故的精確位置，也不用行政區中心點或隨機偏移冒充位置。底圖載入失敗時自動退回行政區底圖，事件查詢不受影響。 */
 (function () {
-  const RM = window.RM, F = RM.F;
+  const RM = window.RM, F = RM.F, LIB = document.currentScript && document.currentScript.dataset.lib;
   const BOUNDS = { tw: [[119.25, 21.8], [122.1, 25.4]], ph: [[119.3, 23.15], [119.75, 23.8]], km: [[118.13, 24.36], [118.52, 24.56]], lj: [[119.88, 25.92], [120.52, 26.42]] };
   const $ = id => document.getElementById(id);
   const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
   const stat = $('mstat'), list = $('mlist'), det = $('mdetail'), panel = $('mpanel');
-  if (!window.maplibregl) { stat.textContent = '地圖元件載入失敗。'; return; }
-  Promise.all([F.load(), RM.geo('counties.json'), RM.geo('towns.json')]).then(([D, GC, GT]) => {
+  // 首屏先畫出靜態分色預覽圖（#mph），確定已顯示在畫面上（瀏覽器回報 LCP）才下載地圖元件與資料，手機上不讓大型檔案搶頻寬；
+  // 不支援 LCP 的瀏覽器改等預覽圖載入後的下一個畫面；最多等 3 秒，使用者一操作就開始載入
+  const ph = $('mph');
+  const painted = new Promise(res => {
+    let done = false; const go = () => { if (!done) { done = true; setTimeout(res, 0); } };
+    setTimeout(go, 3000); addEventListener('pointerdown', go, { once: true, capture: true }); addEventListener('keydown', go, { once: true, capture: true });
+    if (!ph || (ph.complete && !ph.naturalWidth)) return go();
+    ph.addEventListener('error', go, { once: true });
+    try { if ((PerformanceObserver.supportedEntryTypes || []).includes('largest-contentful-paint')) { const po = new PerformanceObserver(l => { if (l.getEntries().some(e => e.element === ph)) { po.disconnect(); go(); } }); po.observe({ type: 'largest-contentful-paint', buffered: true }); return; } } catch (e) { }
+    const next = () => requestAnimationFrame(() => requestAnimationFrame(go));
+    ph.complete ? next() : ph.addEventListener('load', next, { once: true });
+  });
+  const lib = () => window.maplibregl ? Promise.resolve() : new Promise((ok, no) => { if (!LIB) return no(new Error('maplibre src')); const sc = document.createElement('script'); sc.src = LIB; sc.onload = ok; sc.onerror = () => no(new Error('maplibre')); document.head.appendChild(sc); });
+  painted.then(() => Promise.all([F.load(), RM.geo('counties.json'), RM.geo('towns.json'), lib()])).then(([D, GC, GT]) => {
+    if (!window.maplibregl) throw new Error('maplibre');
     const s = F.read(), qp = new URLSearchParams(location.search);
     let layer = qp.get('layer') === 'district' || s.district ? 'district' : 'county', tl = qp.get('t') ? +qp.get('t') : null, bboxOnly = false, limit = 80, selected = null;
     const cByName = {}, cBySlug = {}; D.areas.counties.forEach(c => { cByName[c.name] = c; cBySlug[c.slug] = c; });
@@ -32,6 +45,7 @@
       map.addLayer({ id: 'hl-county', type: 'line', source: 'counties', filter: ['==', ['get', 'code'], ''], paint: { 'line-color': css('--teal'), 'line-width': 3 } });
       map.addLayer({ id: 'hl-town', type: 'line', source: 'towns', filter: ['==', ['get', 'code'], ''], paint: { 'line-color': css('--teal'), 'line-width': 3 } });
       setLayer(layer); update(true); map.resize(); if (!view && !s.district && !s.city) map.fitBounds(BOUNDS.tw, { padding: 20, duration: 0 });
+      if (ph) map.once('idle', () => { ph.classList.add('gone'); setTimeout(() => ph.remove(), 450); });
       if (street) loadBasemap();
       if (innerWidth <= 760) $('mlayers').removeAttribute('open');
       if (!view && (s.district || s.city)) fit(s.district || cBySlug[s.city]?.code);
@@ -184,5 +198,5 @@ ${r.caveat ? `<p class="cav" style="font-size:12px;color:var(--mute);border-left
     const B = F.bind('m-', s, D, () => { limit = 80; selected = null; if (s.district) { setLayer('district'); fit(s.district); } else if (s.city) fit(cBySlug[s.city]?.code); update(); });
     if (!map.loaded()) { stat.textContent = '地圖載入中…'; }
     map.on('error', e => { console.warn(e && e.error); });
-  }).catch(err => { stat.innerHTML = '資料載入失敗，請重新整理。也可以改用<a href="' + RM.link('city/') + '">縣市資料頁</a>。'; console.error(err); });
+  }).catch(err => { stat.innerHTML = (window.maplibregl ? '資料載入失敗' : '地圖元件載入失敗（靜態分布圖仍可參考）') + '，請重新整理。也可以改用<a href="' + RM.link('city/') + '">縣市資料頁</a>。'; console.error(err); });
 })();

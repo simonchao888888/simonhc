@@ -121,8 +121,12 @@
 #mapApp.mapapp{height:calc(100vh - 104px);height:calc(100dvh - 104px)}
 .hmap .choro{max-height:min(54vh,470px)}
 code{overflow-wrap:anywhere}
-/* 效能：首屏以外的區塊延後排版（Lighthouse 行動版 TBT） */
-main>section.blk{content-visibility:auto;contain-intrinsic-size:auto 640px}
+/* 效能：首屏以外的區塊延後排版（Lighthouse 行動版 TBT）；第一個區塊照常排版，首屏文字才不會被延後畫出 */
+main>section.blk~section.blk{content-visibility:auto;contain-intrinsic-size:auto 640px}
+/* 地圖頁靜態預覽圖：與互動地圖初始範圍相同（fitBounds padding 20），互動地圖畫好後淡出；SVG 內的深色色票跟著頁面的 color-scheme 切換 */
+.mph{position:absolute;left:20px;top:20px;width:calc(100% - 40px);height:calc(100% - 40px);object-fit:contain;pointer-events:none;transition:opacity .4s}
+.mph.gone{opacity:0}
+@media (prefers-reduced-motion:reduce){.mph{transition:none}}
 /* 對比：金色小字改深色，籌備中卡片不降低透明度 */
 .brandgrid .card .div{color:#6B5222}.brandgrid .soon{opacity:1}
 [data-theme=dark] .brandgrid .card .div{color:#D8B97C}

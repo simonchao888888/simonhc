@@ -1,5 +1,13 @@
 # CHANGELOG（風險地圖）
 
+## V4.0.1 預覽版：地圖與統計頁手機載入速度（2026-12-15）
+- 只改預覽版（`site/v4/`），正式站 V3 不變。
+- 地圖頁首屏改為靜態縣市分色預覽圖 `assets/map-ph.svg`（每次建置依 index.json 重畫；分級與 map.js 相同；範圍與互動地圖初始畫面重疊；深色色票跟頁面主題）。瀏覽器回報預覽圖已顯示後才下載 MapLibre 與資料，互動地圖畫好後預覽圖淡出；地圖元件載入失敗時保留預覽圖並說明。
+- 統計頁：第一個區塊不再用 `content-visibility` 延後排版；資料在文字顯示後才下載；ECharts 在圖表接近畫面時才下載（`data-lib` 屬性帶版本號）。
+- 頁首品牌連結拿掉與可見文字不一致的 aria-label（Lighthouse「標籤與名稱不符」）。
+- Lighthouse 行動版 LCP（不壓縮的本機伺服器，與 V4 報告原表同條件）：地圖 7.1 → 2.3 秒、統計 7.3 → 2.2 秒；gzip（接近正式站）：地圖 2.8 → 1.4 秒、統計 3.2 → 1.5 秒。紀錄在 `audit/lighthouse/v4-mobile-perf-20261215.json`。地圖手機版 TBT 仍約 0.7 秒（MapLibre 繪製）。
+- 測試：`tests/test_v4.py` 新增 1 項延後載入與預覽圖檢查（共 10 項）；`tests/v4_e2e.cjs` 新增「預覽圖在互動地圖畫好後移除」（88 項全過）；pytest 39、ops 23 全過。
+
 ## V4.0 預覽版：母品牌整合、資料口徑重整、司法研究與交易揭露專區（2026-12-15）
 - 業主決定先放預覽網址 https://simonhc.com/risk-map-preview/（noindex），正式站仍為 V3、每日排程照常；切換與回滾見 `docs/V4_RELEASE.md`，完整交付報告見 `docs/V4_REPORT.md`。
 - 母品牌：全站加上 SIMON HC 導覽列與品牌 Footer（讀 `src/data/brand-registry.json`，只列 live 品牌、不建立假連結），署名「台灣凶宅資料研究所 by SimonHC Asset」。

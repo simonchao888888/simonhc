@@ -1,7 +1,17 @@
 /* 統計數據中心（Apache ECharts；看到圖表時才繪製；縣市×資料視圖×事件類型交叉篩選） */
 (function () {
-  const RM = window.RM;
+  const RM = window.RM, LIB = document.currentScript && document.currentScript.dataset.lib;
   const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  // 先畫出文字內容（瀏覽器回報 LCP；不支援時等下一個畫面，最多 3 秒），再下載資料與圖表元件（ECharts 只在圖表接近畫面時載入）
+  const painted = new Promise(res => {
+    let done = false; const go = () => { if (!done) { done = true; setTimeout(res, 0); } };
+    setTimeout(go, 3000);
+    try { if ((PerformanceObserver.supportedEntryTypes || []).includes('largest-contentful-paint')) { const po = new PerformanceObserver(() => { po.disconnect(); go(); }); po.observe({ type: 'largest-contentful-paint', buffered: true }); return; } } catch (e) { }
+    requestAnimationFrame(() => requestAnimationFrame(go));
+  });
+  let ech = null;
+  const needE = () => ech || (ech = window.echarts ? Promise.resolve() : new Promise((ok, no) => { if (!LIB) return no(new Error('echarts src')); const sc = document.createElement('script'); sc.src = LIB; sc.onload = ok; sc.onerror = () => no(new Error('echarts')); document.head.appendChild(sc); }));
+  painted.then(() => { const pre = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { pre.disconnect(); needE().catch(() => { }); } }, { rootMargin: '1200px 0px' }); document.querySelectorAll('.chart').forEach(el => pre.observe(el)); });
   const ORDER = ['台北市', '新北市', '桃園市', '台中市', '台南市', '高雄市', '基隆市', '新竹市', '新竹縣', '苗栗縣', '彰化縣', '南投縣', '雲林縣', '嘉義市', '嘉義縣', '屏東縣', '宜蘭縣', '花蓮縣', '台東縣', '澎湖縣', '金門縣', '連江縣'];
   const PREC = { address: '門牌或地號', road: '路段', landmark: '地標', district: '鄉鎮市區', city: '縣市' };
   const TYPE = { fire: '致死火災', co: '一氧化碳中毒', gas: '瓦斯氣爆', homicide: '刑事命案', suicide: '自殺相關', other: '其他非自然死亡', disclosed: '交易揭露的非自然死亡' };
@@ -13,7 +23,7 @@
   const tbl = document.getElementById('townTbl'), tc = document.getElementById('townCity');
   tc && tc.addEventListener('change', () => tbl.querySelectorAll('tbody tr').forEach(tr => { tr.hidden = !!tc.value && tr.dataset.city !== tc.value; }));
   const inc = (o, k, n = 1) => { o[k] = (o[k] || 0) + n; };
-  Promise.all([RM.json('aggregates.json'), RM.json('sources.json'), RM.json('index.json')]).then(([A0, SRC, IDX]) => {
+  painted.then(() => Promise.all([RM.json('aggregates.json'), RM.json('sources.json'), RM.json('index.json')])).then(([A0, SRC, IDX]) => {
     const C = {}; IDX.columns.forEach((c, i) => C[c] = i);
     const ROWS = IDX.rows.map(r => ({ id: r[C.id], year: r[C.year], date: r[C.date], dprec: r[C.date_precision], code: r[C.district_code], type: r[C.type], level: r[C.level], rel: r[C.relevance],
       src: r[C.source_type], cause: r[C.cause], lprec: r[C.location_precision], city: r[C.city], view: r[C.view], ev: r[C.ev] || '' }));
@@ -200,12 +210,11 @@
       },
       percapita() { csv.percapita = [['說明'], ['需要與事件年度一致的人口分母，尚未提供']]; html('percapita', '<p class="empty" style="margin:0">尚未提供：需要與事件年度一致的各縣市人口資料作為分母，且 2025 年後為不完整年度，目前不計算比率，避免誤導。</p>'); },
     };
-    const paint = (k, el, opt) => {
-      if (!window.echarts) { el.innerHTML = '<p class="empty">圖表元件載入失敗，可下載 CSV。</p>'; return; }
+    const paint = (k, el, opt) => needE().then(() => {
       if (!charts[k]) { el.innerHTML = ''; el.style.minHeight = el.dataset.h; charts[k] = echarts.init(el, null, { renderer: 'svg' }); }
       charts[k].setOption(opt, true);
       el.setAttribute('role', 'img'); el.setAttribute('aria-label', el.closest('section').querySelector('h3').textContent + '（可下載 CSV 取得數值）');
-    };
+    }, () => { el.innerHTML = '<p class="empty">圖表元件載入失敗，可下載 CSV。</p>'; });
     const draw = k => {
       const el = document.querySelector(`.chart[data-chart="${k}"]`); if (!el || !DEF[k]) return;
       drawn.add(k); const r = DEF[k](); if (r) paint(k, el, r);
