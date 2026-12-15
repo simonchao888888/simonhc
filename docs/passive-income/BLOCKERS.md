@@ -62,7 +62,7 @@ Lighthouse 未執行（記為未測）。響應式檢查已用 Playwright 在 39
 - 寄送仍需 C1（Resend 金鑰與 DNS）；開通並以測試信箱驗收後，在後台開啟 `weekly_auto`（週六自動寄送）與 `welcome_enabled`。
 - 金融知識研究所品牌名稱是否改為「Simon 融資知識研究所」：待 Simon 決定（目前只改了首頁主標與描述，強調融資教學）。
 
-## C10 Google 帳號一鍵帶入 Email（2026-12-15）
+## C10 Google 帳號一鍵帶入 Email（2026-12-15）— 已解決：專案 simonhc-newsletter（simon.chao888@gmail.com，psyched-cubist-517809-c8），OAuth 已發布為正式版，用戶端 ID 已填入 wrangler.toml
 程式已上線，但按鈕要等 `GOOGLE_CLIENT_ID` 設定後才會出現（目前空白＝自動隱藏，不影響手動輸入）。需要 Simon 用自己的 Google 帳號在 Google Cloud Console 建立「OAuth 用戶端 ID（網頁應用程式）」，免費：
 1. console.cloud.google.com → 建立專案（例如 simonhc-newsletter）。
 2. 「API 和服務 → OAuth 同意畫面」：外部、應用程式名稱「SIMON HC 研究週報」、支援信箱 simon.chao888@gmail.com、授權網域 simonhc.com、隱私權政策 https://simonhc.com/passive-income/privacy/ ；範圍只需預設的 email／openid（不需送審）。發布狀態改為「正式版」。
