@@ -43,7 +43,7 @@ await step('研究手冊：只交付手冊、不訂閱行銷信、不寄行銷�
 await step('訂閱 → pending，寄出雙重確認信（無行銷內容）', async () => {
   const r = await post('/api/crm/lead', { email: E1, form: 'newsletter', marketing: true, interests: ['real-estate', 'retirement'], page: '/passive-income/', utm: { source: 'google' }, t: t0() });
   const j = await r.json(); assert.equal(j.marketing, 'confirm_sent', JSON.stringify(j));
-  const m = (await outbox()).find((x) => x.subject.includes('請確認訂閱 Simon 全球現金流研究週報'));
+  const m = (await outbox()).find((x) => x.subject.includes('請確認訂閱 SIMON HC 研究週報'));
   assert.ok(m); confirmPath = m.text.match(/\/api\/crm\/confirm\?token=\S+/)[0];
   assert.ok(!/研究手冊|每 100 萬/.test(m.text), '確認信不得夾帶行銷內容');
 });

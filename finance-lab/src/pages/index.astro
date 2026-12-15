@@ -53,14 +53,14 @@ const PATHS = [
 const LAB = ['balance-sheet', 'leverage', 'rate-stress', 'pledge', 'bond-stress', 'debt-maturity', 'multi-debt'].map((x) => TOOLS.find((t) => t.slug === x)!).filter(Boolean);
 const FEATURED_TOOLS = ['mortgage', 'loan-cost', 'pledge', 'pawn', 'car-flat', 'hui', 'private-loan', 'leverage'];
 const techImg = pick('tech', 'home:techpath', used, { preferred: ['tc-wafer-chips', 'tc-die-macro', 'tc-wafer-grid'] });  // 寬幅深色晶片照，文字壓得住
-const HEAD = '金融知識，是你最重要的無形資產。';
+const HEAD = '借錢之前，先看懂每一種資金來源。'; // 2026-12-15：定位改為融資教學（不是股票、財經新聞網站）
 const HOT = [['房貸', '/financing/realestate/'], ['信貸', '/financing/bank-credit/'], ['股票質押', '/instruments/bank-stock-pledge/'], ['保單借款', '/instruments/policy-loan/'], ['汽車分期', '/financing/vehicle/'], ['融資租賃', '/financing/leasing/'], ['當舖', '/financing/pawn/'], ['標會', '/instruments/hui-inner/'], ['高利貸辨識', '/financing/high-risk/']];
 const SUB = '從銀行、房貸、股票質押到融資公司、當舖及台灣傳統標會，一次看懂資金取得方式與真實成本。';
 const ld = { '@context': 'https://schema.org', '@type': 'WebSite', name: S.name, alternateName: S.nameEn, url: Astro.site?.href, inLanguage: 'zh-TW', potentialAction: { '@type': 'SearchAction', target: new URL('/search/?q={q}', Astro.site).href, 'query-input': 'required name=q' } };
 const heroSizes = '(max-width: 900px) 100vw, (max-width: 1180px) 78vw, 70vw';
 const cr = hero ? credit(hero) : '';
 ---
-<Base title="HOME" description={`Simon 金融知識研究所：${HEAD}${SUB}免費金融教育、每日官方金融政策與數據、免費試算工具。`} jsonld={ld}
+<Base title="HOME" description={`Simon 金融知識研究所｜融資方式比較與教學：${HEAD}${SUB}免費融資教學、官方利率與試算工具；不推薦個股、不賣金融商品。`} jsonld={ld}
   preload={hero ? { srcset: srcset(hero, 'avif'), sizes: heroSizes, type: 'image/avif' } : undefined}>
 
   <!-- 品牌主視覺：國際金融城市照片＋深海軍藍漸層；搜尋與訂閱留在第一屏 -->
@@ -80,7 +80,7 @@ const cr = hero ? credit(hero) : '';
         <nav class="chips" aria-label="熱門融資主題">{HOT.map(([t, u]) => <a href={u}>{t}</a>)}</nav>
         <ul class="trustline"><li>免費、不需登入</li><li>只用官方資料</li><li>不推薦個股、不賣金融商品</li></ul>
       </div>
-      <Subscribe source="home-hero" compact class="hero2-band" title="訂閱 Simon 金融早報" tagline="每天 07:30 寄出・3–5 分鐘讀完・免費，隨時一鍵退訂" />
+      <Subscribe source="home-hero" compact class="hero2-band" title="訂閱 SIMON HC 研究週報" tagline="每週六早上寄出・每週一種融資方式＋相關利率・免費，隨時一鍵退訂" />
     </div>
     {cr && <span class="hero2-credit"><a href={hero!.source_url} rel="noopener external" target="_blank">主視覺圖片：{cr}</a></span>}
   </section>
@@ -167,20 +167,19 @@ const cr = hero ? credit(hero) : '';
 
   <!-- 10. 電子報及品牌信任資訊 -->
   <section class="section"><div class="wrap">
-    <div class="sec-head"><div><span class="eyebrow">NEWSLETTER</span><h2>Simon 金融早報</h2><p>每天台灣時間 07:30，3–5 分鐘讀完全球與台灣金融政策、資金成本觀測、一則融資知識與小測驗；沒有重大新聞的日子，改送已查證的知識專題。</p></div><a class="more" href="/newsletter/archive/">歷史存檔</a></div>
+    <div class="sec-head"><div><span class="eyebrow">NEWSLETTER</span><h2>SIMON HC 研究週報</h2><p>本站的融資教學併入 SIMON HC 全品牌共用的研究週報，每週六早上寄出一封。下面是過去的每日金融重點網頁版，網站仍每天更新。</p></div><a class="more" href="/newsletter/archive/">每日重點存檔</a></div>
     <div class="nl-grid">
     {issues.length ? <div class="acards">{issues.slice(0, 2).map((i: any) => { const img = (i.cover?.asset_id && byId[i.cover.asset_id] && !used.has(i.cover.asset_id) ? (used.add(i.cover.asset_id), byId[i.cover.asset_id]) : themeCover(i.cover_theme || 'policy', used)); return (
       <a class="acard" href={`/newsletter/${i.date}/`}><Picture asset={img} sizes="(max-width: 700px) 100vw, 380px" /><div class="ac-in"><span class="ac-k">第 {i.number} 期・{i.date}</span><h3>{i.subject.replace(/^Simon 金融早報 第 \d+ 期[^：]*：/, '')}</h3><span class="meta">{i.sections.filter((s: any) => s.items).reduce((n: number, s: any) => n + s.items.length, 0)} 則已查證政策資訊・1 則融資知識</span></div></a>); })}</div>
       : <p class="empty">第一期電子報產生後會出現在這裡。</p>}
       <aside class="card nl-what" aria-label="每期電子報內容">
-        <h3>每期你會收到</h3>
+        <h3>週報裡的融資內容</h3>
         <ol>
-          <li><strong>全球與台灣金融政策</strong>：Fed、歐洲央行、台灣央行、金管會的官方公告，查證後整理重點。</li>
-          <li><strong>資金成本觀測站</strong>：政策利率、公債殖利率、房貸利率、拆款利率與匯率，附資料期間與官方來源。</li>
-          <li><strong>一則融資知識＋數字案例</strong>：房貸、授信、質押等制度與試算，附官方依據。</li>
-          <li><strong>今日小測驗</strong>：一題 10 秒，檢查自己是否真的看懂。</li>
+          <li><strong>本週一種融資方式</strong>：房貸、信貸、質押、保單借款、融資租賃、當舖、標會…用白話說明怎麼運作、成本與風險。</li>
+          <li><strong>與借款成本有關的官方利率</strong>：央行利率、房貸利率，附資料日期與官方來源，不做預測。</li>
+          <li><strong>提醒</strong>：借來的錢是負債，不是收入。</li>
         </ol>
-        <p class="hint">每天台灣時間 07:30 寄出，免費、隨時一鍵退訂。只介紹制度與官方資訊，不推薦個股、不賣金融商品。</p>
+        <p class="hint">同一封週報還有新竹房市、被動收入研究與凶宅資料更新。每週六早上寄出，免費、隨時一鍵退訂。不推薦個股、不賣金融商品。<a href="https://simonhc.com/newsletter/preview/">看本期試閱版</a></p>
         <a class="btn gold" href="#sub-home-hero-h">免費訂閱</a>
       </aside>
     </div>

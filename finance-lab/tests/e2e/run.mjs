@@ -67,12 +67,12 @@ for (const [vp, size] of [['desktop', { width: 1366, height: 900 }], ['mobile', 
 for (const open of [false, true]) {
   const c = await browser.newContext(); const pg = await c.newPage();
   await c.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.fulfill({ status: 200, body: '' }));
-  await c.route('**/api/health', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true, features: { subscribe: open, report: open } }) }));
+  await c.route('**/api/health', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true, features: { subscribe: open, report: open, crm: open } }) }));
   await pg.goto(BASE + '/'); await pg.waitForTimeout(300);
   const f = 'form[data-source=home-hero]';
   const disabled = await pg.isDisabled(`${f} input[name=email]`), btn = (await pg.textContent(`${f} button`)).trim();
   if (open) check('寄信服務開放時：訂閱表單可填寫', !disabled && btn !== '即將開放', btn);
-  else check('寄信服務未開放時：訂閱表單顯示即將開放並停用', disabled && btn === '即將開放' && /即將開放/.test(await pg.textContent(`${f} .msg`)), btn);
+  else check('名單服務未設定時：訂閱表單顯示即將開放並停用', disabled && btn === '即將開放' && /即將開放/.test(await pg.textContent(`${f} .msg`)), btn);
   await c.close();
 }
 // V5.1 圖片與首屏：同頁不重複、寬高齊全（不位移）、主視覺優先載入、每張照片都在授權清單、搜尋與訂閱在第一屏

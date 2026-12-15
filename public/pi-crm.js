@@ -4,6 +4,8 @@
   var API = 'https://finance.simonhc.com';
   if (/^(localhost|127\.)/.test(location.hostname)) API = 'http://localhost:8787';
   var KEY = 'pi_ft_v1';
+  // 品牌依網址判斷（各網站共用同一支程式）
+  var BRAND = /^\/passive-income\//.test(location.pathname) ? 'passive-income' : /^\/risk-map/.test(location.pathname) ? 'risk-map' : /^finance\./.test(location.hostname) ? 'finance' : 'hsinchu';
   function firstTouch() {
     try {
       var s = JSON.parse(sessionStorage.getItem(KEY) || 'null');
@@ -27,15 +29,15 @@
   window.piCrm = {
     api: API,
     firstTouch: ft,
-    event: function (e) {
+    event: function (e, brand) {
       if (!EVENTS[e]) return;
       // 簡單請求（text/plain、無預檢）＋ sendBeacon：離開頁面也能送出，不拖住頁面
-      var data = JSON.stringify({ e: e, brand: 'passive-income', src: ft.source, ref: ft.ref });
+      var data = JSON.stringify({ e: e, brand: brand || BRAND, src: ft.source, ref: ft.ref });
       try { if (navigator.sendBeacon && navigator.sendBeacon(API + '/api/crm/event', new Blob([data], { type: 'text/plain' }))) return; } catch (x) {}
       try { fetch(API + '/api/crm/event', { method: 'POST', mode: 'cors', headers: { 'content-type': 'text/plain' }, body: data }).catch(function () {}); } catch (x) {}
     },
-    lead: function (body) { body.brand = 'passive-income'; body.utm = { source: ft.source, medium: ft.medium, campaign: ft.campaign }; body.ref = ft.ref; return post('/api/crm/lead', body); },
-    consult: function (body) { body.brand = 'passive-income'; body.utm = { source: ft.source }; body.ref = ft.ref; return post('/api/crm/consult', body); },
+    lead: function (body, brand) { body.brand = brand || BRAND; body.utm = { source: ft.source, medium: ft.medium, campaign: ft.campaign }; body.ref = ft.ref; return post('/api/crm/lead', body); },
+    consult: function (body, brand) { body.brand = brand || BRAND; body.utm = { source: ft.source }; body.ref = ft.ref; return post('/api/crm/consult', body); },
     status: function () { return fetch(API + '/api/crm/status', { mode: 'cors' }).then(function (r) { return r.json(); }); },
   };
 })();

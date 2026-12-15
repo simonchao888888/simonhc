@@ -1,0 +1,64 @@
+---
+// SIMON HC 研究週報訂閱表單（全品牌共用；資料進中央名單服務 finance.simonhc.com/api/crm/lead）
+// 規則：行銷同意不預先勾選；只送 Email、自選興趣、品牌來源、頁面與 UTM；不送任何試算輸入值。
+interface Props { brand: 'hsinchu' | 'passive-income' | 'risk-map' | 'finance'; title?: string; lead?: string; preset?: string[]; id?: string; compact?: boolean }
+const { brand, title = '訂閱 SIMON HC 研究週報', lead = '每週六早上一封：新竹房市、融資知識、被動收入研究、凶宅資料更新，一次看完。免費、雙重確認、可隨時退訂或只看想看的主題。', preset = [], id = `hc-${brand}`, compact = false } = Astro.props;
+const INTERESTS: [string, string][] = [['hsinchu', '新竹房市'], ['real-estate', '房地產投資'], ['financing', '融資方式（房貸、信貸、質押…）'], ['risk-map', '凶宅資料更新'], ['activation', '老屋及閒置資產活化'], ['retirement', '退休及財務自由'], ['stocks-etf', '股票及 ETF'], ['fcn', 'FCN 及結構型商品教育'], ['equipment', '設備出租及自動化事業'], ['digital', '數位產品及知識變現']];
+---
+<section class:list={['hc-lead', { compact }]} id={id} data-brand={brand} aria-labelledby={`${id}-h`}>
+  <h2 id={`${id}-h`}>{title}</h2>
+  <p class="hc-sub">{lead}</p>
+  <form novalidate>
+    <label class="hc-em">Email<input type="email" name="email" required autocomplete="email" inputmode="email" placeholder="you@example.com" maxlength="254" /></label>
+    <fieldset><legend>想優先看哪些主題？（選填，可隨時修改）</legend>
+      {INTERESTS.map(([k, v]) => <label class="hc-chip"><input type="checkbox" name="interests" value={k} checked={preset.includes(k)} /><span>{v}</span></label>)}
+    </fieldset>
+    <label class="hc-c"><input type="checkbox" name="marketing" /> <span>我同意收到「SIMON HC 研究週報」與 SIMON HC 相關品牌資訊。送出後需到信箱點確認連結才會開始寄送。</span></label>
+    <input type="text" name="website" tabindex="-1" autocomplete="off" class="hc-hp" aria-hidden="true" />
+    <button type="submit">免費訂閱</button>
+    <p class="hc-msg" role="status" aria-live="polite"></p>
+    <p class="hc-fine">只保存 Email、你勾選的主題、來源頁面與同意紀錄；不收身分證、帳號或任何財務資料，不出售名單。<a href="https://simonhc.com/passive-income/privacy/">隱私權政策</a></p>
+  </form>
+</section>
+<script is:inline src="/pi-crm.js" defer></script>
+<style>
+  .hc-lead{background:#fff;border:1px solid #E4DED0;border-top:3px solid #B8955A;border-radius:12px;padding:20px 20px 14px;margin:24px 0;color:#14233C}
+  .hc-lead h2{margin:0 0 6px;font-size:1.3rem;color:#0F2340}.hc-sub{margin:0 0 12px;color:#4A5563;font-size:15px;line-height:1.65}
+  .hc-lead form{display:grid;gap:12px}.hc-em{display:flex;flex-direction:column;gap:4px;font-size:14px}
+  .hc-lead input[type=email]{padding:11px 12px;border:1px solid #D8D1BF;border-radius:8px;font-size:16px}
+  .hc-lead fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px}.hc-lead legend{font-size:14px;margin-bottom:6px;width:100%}
+  .hc-chip{display:flex;align-items:center;gap:6px;border:1px solid #E2DCCB;border-radius:999px;padding:6px 11px;font-size:13.5px;cursor:pointer;background:#fff}
+  .hc-chip:has(input:checked){border-color:#B8955A;background:#FBF6EA}
+  .hc-c{display:flex;gap:8px;align-items:flex-start;font-size:14px;line-height:1.55}.hc-c input{margin-top:4px;min-width:18px;min-height:18px}
+  .hc-hp{position:absolute;left:-9999px;width:1px;height:1px}
+  .hc-lead button{justify-self:start;background:#0F2340;color:#fff;border:0;border-radius:8px;padding:12px 22px;font-size:16px;font-weight:700;cursor:pointer}
+  .hc-msg{min-height:1.4em;font-weight:600;margin:0}.hc-fine{font-size:12.5px;color:#6B7785;margin:0}.hc-fine a{color:inherit}
+  .hc-lead.compact fieldset{display:none}
+</style>
+<script>
+  const MSG: Record<string, string> = {
+    confirm_sent: '確認信已寄出，請到信箱點連結完成訂閱（也請檢查垃圾郵件匣）。確認前不會寄任何電子報。',
+    pending_email_service: '已收到你的訂閱申請。寄信服務開通中，開通後會寄確認信給你；你點確認前不會收到任何電子報。',
+    already_active: '這個 Email 已經在訂閱中，不會重複寄送。',
+    confirm_failed: '確認信寄送失敗，請稍後再試。',
+  };
+  for (const box of document.querySelectorAll<HTMLElement>('.hc-lead')) {
+    const f = box.querySelector('form')!, msg = box.querySelector('.hc-msg') as HTMLElement, t = Date.now();
+    f.addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      const fd = new FormData(f), email = String(fd.get('email') || '').trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { msg.textContent = '請輸入正確的 Email。'; return; }
+      if (fd.get('marketing') !== 'on') { msg.textContent = '請勾選同意，才能寄送確認信。'; return; }
+      const pi = (window as any).piCrm; if (!pi) { msg.textContent = '頁面還在載入，請稍後再送出。'; return; }
+      msg.textContent = '送出中…';
+      try {
+        const from = new URLSearchParams(location.search).get('from'); // 其他品牌導到訂閱頁時帶 ?from=risk-map 等，記錄為來源品牌
+        const brand = from && ['hsinchu', 'passive-income', 'risk-map', 'finance'].includes(from) ? from : box.dataset.brand;
+        const r = await pi.lead({ email, form: 'newsletter', marketing: true, interests: fd.getAll('interests').map(String), page: location.pathname, website: String(fd.get('website') || ''), t }, brand);
+        const j = await r.json().catch(() => ({}));
+        if (r.ok && j.ok) { msg.textContent = MSG[j.marketing] || '已收到。'; f.reset(); (window as any).piTrack?.('newsletter_submit'); pi.event?.('newsletter_submit', box.dataset.brand); }
+        else msg.textContent = j.code === 'not_ready' ? '訂閱服務設定中，暫時無法送出。' : (j.error || '送出失敗，請稍後再試。');
+      } catch { msg.textContent = '目前無法連線，請稍後再試。'; }
+    });
+  }
+</script>

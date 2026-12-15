@@ -4,10 +4,10 @@
 import { BASE } from '../lib/pi';
 interface Props { form: 'guide' | 'newsletter' | 'checkup' | 'landlord' | 'fire'; title?: string; lead?: string; compact?: boolean; id?: string }
 const { form, title, lead, compact = false, id = `lead-${form}` } = Astro.props;
-const INTERESTS: [string, string][] = [['real-estate', '房地產投資'], ['activation', '老屋及閒置資產活化'], ['stocks-etf', '股票及 ETF'], ['bonds', '債券及金融知識'], ['fcn', 'FCN 及結構型商品教育'], ['retirement', '退休及財務自由'], ['equipment', '設備出租及自動化事業'], ['digital', '數位產品及知識變現'], ['business-ai', '企業經營及 AI 應用']];
+const INTERESTS: [string, string][] = [['hsinchu', '新竹房市'], ['financing', '融資方式'], ['risk-map', '凶宅資料更新'], ['real-estate', '房地產投資'], ['activation', '老屋及閒置資產活化'], ['stocks-etf', '股票及 ETF'], ['bonds', '債券及金融知識'], ['fcn', 'FCN 及結構型商品教育'], ['retirement', '退休及財務自由'], ['equipment', '設備出租及自動化事業'], ['digital', '數位產品及知識變現'], ['business-ai', '企業經營及 AI 應用']];
 const isGuide = form === 'guide';
-const T = title ?? (isGuide ? '免費取得完整版研究手冊' : '訂閱 Simon 全球現金流研究週報');
-const D = lead ?? (isGuide ? '留下 Email 即可下載完整版 PDF。要不要另外訂閱研究週報，由你自己決定。' : '每週一封：新研究、成本與本金風險、全球案例。免費，雙重確認，每封都能一鍵退訂。');
+const T = title ?? (isGuide ? '免費取得完整版研究手冊' : '訂閱 SIMON HC 研究週報');
+const D = lead ?? (isGuide ? '留下 Email 即可下載完整版 PDF。要不要另外訂閱研究週報，由你自己決定。' : '每週六早上一封：被動收入研究、新竹房市、融資知識、凶宅資料更新。免費，雙重確認，每封都能一鍵退訂。');
 ---
 <section class:list={['panel', 'pi-lead', { compact }]} id={id} aria-labelledby={`${id}-h`} data-lead={form} data-full={BASE + 'guide/full/'}>
   <h2 id={`${id}-h`}>{T}</h2>
@@ -21,7 +21,7 @@ const D = lead ?? (isGuide ? '留下 Email 即可下載完整版 PDF。要不要
       {INTERESTS.map(([k, v]) => <label class="chip"><input type="checkbox" name="interests" value={k} /><span>{v}</span></label>)}
     </fieldset>
     {isGuide && <label class="c"><input type="checkbox" name="guide_consent" /> <span>同意本站保存我的 Email，用於提供研究手冊及手冊更新通知（不含行銷內容）。</span></label>}
-    <label class="c"><input type="checkbox" name="marketing" /> <span>{isGuide ? '（選填）' : ''}我想訂閱「Simon 全球現金流研究週報」：同意每週收到研究與相關品牌資訊，送出後需到信箱點確認連結才會開始寄送。</span></label>
+    <label class="c"><input type="checkbox" name="marketing" /> <span>{isGuide ? '（選填）' : ''}我想訂閱「SIMON HC 研究週報」：同意每週收到研究與 SIMON HC 相關品牌資訊，送出後需到信箱點確認連結才會開始寄送。</span></label>
     <input type="text" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true" />
     <button class="btn gold" type="submit">{isGuide ? '取得完整版手冊' : '免費訂閱'}</button>
     <p class="msg" role="status" aria-live="polite"></p>

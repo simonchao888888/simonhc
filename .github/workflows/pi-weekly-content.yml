@@ -3,7 +3,8 @@
 name: PI weekly content drafts
 on:
   schedule:
-    - cron: '7 22 * * 0'   # UTC 週日 22:07 = 台灣週一 06:07
+    - cron: '7 22 * * 0'   # UTC 週日 22:07 = 台灣週一 06:07：社群內容草稿包
+    - cron: '7 22 * * 3'   # UTC 週三 22:07 = 台灣週四 06:07：SIMON HC 研究週報下一期草稿
   workflow_dispatch:
 permissions:
   contents: write
@@ -15,10 +16,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 scripts/passive_income/v12/weekly_content.py
-      - name: 提交草稿（只動 docs/passive-income/content/）
+      - run: python3 scripts/newsletter/build_issue.py   # 下一期 SIMON HC 研究週報（週五寄給 Simon 審閱、週六 08:00 寄出）
+      - name: 提交草稿（只動內容草稿與週報資料檔）
         run: |
           git config user.name "pi-content-bot"; git config user.email "pi-content-bot@users.noreply.github.com"
-          git add docs/passive-income/content/
+          git add docs/passive-income/content/ src/data/hc_weekly/ public/data/hc-weekly-latest.json
           git diff --cached --quiet && { echo "本週草稿沒有變動"; exit 0; }
           git commit -m "pi: 每週內容草稿 $(date +%G-W%V)"
           git pull --rebase -q origin main && git push -q origin HEAD:main

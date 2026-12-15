@@ -67,7 +67,7 @@ async def main():
         await pg.check('#lead-newsletter input[name=interests][value=retirement]', force=True); await pg.check('#lead-newsletter input[name=marketing]', force=True)
         await pg.click('#lead-newsletter button[type=submit]'); await pg.wait_for_timeout(1500)
         rec('確認信已寄出' in await pg.text_content('#lead-newsletter .msg'), '訂閱後顯示確認信已寄出')
-        m = next((x for x in outbox() if '請確認訂閱 Simon 全球現金流研究週報' in x['subject'] and x['id'] > n0), None)
+        m = next((x for x in outbox() if '請確認訂閱 SIMON HC 研究週報' in x['subject'] and x['id'] > n0), None)
         rec(m is not None, '收到雙重確認信')
         link = re.search(r'https?://\S+/api/crm/confirm\?token=\S+', m['text']).group(0)
         await pg.goto(link, wait_until='load')
@@ -89,15 +89,47 @@ async def main():
         await pg.goto(prefs, wait_until='load'); await pg.wait_for_timeout(800)
         rec(await pg.locator('#pf input[value=retirement]').is_checked(), '偏好頁：顯示已選興趣')
         await pg.check('#pf input[value=fcn]', force=True); await pg.click('#pf button[type=submit]'); await pg.wait_for_timeout(800)
-        rec('偏好已儲存' in await pg.text_content('#nl-act .msg'), '偏好頁：修改興趣成功')
+        rec('偏好已儲存' in await pg.text_content('#nl-act .nl-amsg'), '偏好頁（SIMON HC 研究週報共用頁）：修改興趣成功')
         await pg.goto(unsub, wait_until='load'); await pg.click('[data-do=unsub]'); await pg.wait_for_timeout(800)
-        rec('已取消訂閱' in await pg.text_content('#nl-act .msg'), '退訂頁：一鍵退訂成功')
+        rec('已取消訂閱' in await pg.text_content('#nl-act .nl-amsg'), '退訂頁（共用頁）：一鍵退訂成功')
         c = [x for x in get('/api/admin/crm/contacts', ADMIN)['items'] if x['email_hint'] == 'n***@example.com']
         rec(c and c[0]['sub_status'] == 'unsubscribed', '中央名單：狀態 unsubscribed')
         await pg.goto(SITE + '/passive-income/newsletter/', wait_until='load'); await pg.wait_for_timeout(2700)
         await pg.fill('#lead-newsletter input[name=email]', email); await pg.check('#lead-newsletter input[name=marketing]', force=True)
         await pg.click('#lead-newsletter button[type=submit]'); await pg.wait_for_timeout(1200)
         rec('確認信已寄出' in await pg.text_content('#lead-newsletter .msg'), '退訂後重新訂閱：須再次確認')
+        # SIMON HC 研究週報共用訂閱頁：凶宅網站導入（?from=risk-map）記錄來源品牌
+        await pg.goto(SITE + '/newsletter/?from=risk-map', wait_until='load'); await pg.wait_for_timeout(2700)
+        await pg.fill('#hc-hsinchu input[name=email]', f'rm-{run}@example.com'); await pg.check('#hc-hsinchu input[name=interests][value=risk-map]', force=True)
+        await pg.check('#hc-hsinchu input[name=marketing]', force=True); await pg.click('#hc-hsinchu button[type=submit]'); await pg.wait_for_timeout(1500)
+        rec('確認信已寄出' in await pg.text_content('#hc-hsinchu .hc-msg'), '共用訂閱頁：送出後寄確認信')
+        c = [x for x in get('/api/admin/crm/contacts', ADMIN)['items'] if x['email_hint'] == 'r***@example.com']
+        rec(c and c[0]['first_brand'] == 'risk-map' and 'risk-map' in (c[0]['interests'] or ''), '中央名單：來源品牌 risk-map、興趣 risk-map', str(c[:1]))
+        # 新竹房產情報站首頁也有同一份訂閱表單
+        await pg.goto(SITE + '/', wait_until='load')
+        rec(await pg.locator('#hc-hsinchu input[name=interests][value=hsinchu]').is_checked() and not await pg.locator('#hc-hsinchu input[name=marketing]').is_checked(), '新竹房產情報站首頁：訂閱表單預選新竹房市、行銷同意未預先勾選')
+        # 週報試閱頁與後台預覽（同一份範本）
+        await pg.goto(SITE + '/newsletter/preview/', wait_until='load')
+        body = await pg.text_content('body')
+        rec(all(k in body for k in ['房地產：新竹房市與全台新聞', '融資知識：本週認識一種資金來源', '被動收入研究', '凶宅資料更新', '本週實用工具']), '週報試閱頁：五個區塊都有內容')
+        pv = urllib.request.urlopen(urllib.request.Request(API + '/api/admin/crm/weekly/preview?i=risk-map', headers=ADMIN)).read().decode()
+        rec(pv.index('凶宅資料更新') < pv.index('房地產：新竹房市'), '依興趣排序：勾凶宅的人，凶宅區塊排在第一段')
+        # 週報寄送：確認 rm 訂閱者 → 產生「今天」這期 → 手動寄送 → 只寄給已確認者、依興趣排序、含退訂標頭；再寄一次不重寄
+        rm_confirm = sorted([x for x in outbox() if '請確認訂閱 SIMON HC 研究週報' in x['subject'] and x['id'] > n0], key=lambda x: x['id'])[-1]
+        urllib.request.urlopen(re.search(r'https?://\S+/api/crm/confirm\?token=\S+', rm_confirm['text']).group(0).replace('localhost:8787', 'localhost:8787'))
+        import subprocess, shutil, datetime as _dt
+        subprocess.run(['python3', str(ROOT / 'scripts/newsletter/build_issue.py'), (_dt.datetime.utcnow() + _dt.timedelta(hours=8)).date().isoformat()], check=True, capture_output=True)
+        shutil.copy(ROOT / 'public/data/hc-weekly-latest.json', '/home/claude/build/dist/data/hc-weekly-latest.json')
+        def adm(path, body): return json.loads(urllib.request.urlopen(urllib.request.Request(API + path, data=json.dumps(body).encode(), headers={**ADMIN, 'content-type': 'application/json'}, method='POST')).read())
+        adm('/api/admin/crm/settings', {'weekly_auto': True})
+        n1 = max(x['id'] for x in outbox()); r1 = adm('/api/admin/crm/weekly/send-now', {})
+        sent = [x for x in outbox() if x['id'] > n1 and x['subject'].startswith('SIMON HC 研究週報｜')]
+        rec(r1.get('ok') and len(sent) >= 1 and all('List-Unsubscribe' in x['headers'] for x in sent), f'週報手動寄送：寄給已確認訂閱者 {len(sent)} 封、含一鍵退訂', str(r1))
+        rec(any(x['text'].index('凶宅資料更新') < x['text'].index('房地產：新竹房市') for x in sent), '週報內容依訂閱者興趣排序（凶宅優先）')
+        r2 = adm('/api/admin/crm/weekly/send-now', {}); rec(r2.get('sent') == 0, '同一期重跑不重寄', str(r2))
+        adm('/api/admin/crm/settings', {'weekly_auto': False})
+        subprocess.run(['python3', str(ROOT / 'scripts/newsletter/build_issue.py')], check=True, capture_output=True)  # 還原成下一個週六
+        shutil.copy(ROOT / 'public/data/hc-weekly-latest.json', '/home/claude/build/dist/data/hc-weekly-latest.json')
         # 諮詢
         await pg.goto(SITE + '/passive-income/contact/', wait_until='load'); await pg.wait_for_timeout(3200)
         await pg.fill('#cf input[name=email]', f'cs-{run}@example.com'); await pg.fill('#cf textarea', '新竹老公寓空著，想比較整修出租與出售')

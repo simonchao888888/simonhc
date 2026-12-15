@@ -4,8 +4,8 @@ import PiLead from '../../components/PiLead.astro';
 import { BASE, entries } from '../../lib/pi';
 const latest = [...entries].sort((a, b) => (b.verified || '').localeCompare(a.verified || '')).slice(0, 5);
 ---
-<PiShell title="Simon 全球現金流研究週報" description="每週一封：被動收入研究、全球資產經營案例、資產活化、成本與本金風險提醒。免費、雙重確認、一鍵退訂、可修改興趣。可直接在網頁閱讀。" active="newsletter" crumbs={[['研究週報']]}>
-  <header class="pagehead"><span class="eyebrow">Weekly</span><h1>Simon 全球現金流研究週報</h1><p class="lead">每週整理最新研究、資產活化、利率與租賃市場、稅務法規更新與風險提醒。不需訂閱也能在這裡閱讀網頁版。</p></header>
+<PiShell title="SIMON HC 研究週報" description="每週一封：被動收入研究、全球資產經營案例、資產活化、成本與本金風險提醒。免費、雙重確認、一鍵退訂、可修改興趣。可直接在網頁閱讀。" active="newsletter" crumbs={[['研究週報']]}>
+  <header class="pagehead"><span class="eyebrow">Weekly</span><h1>SIMON HC 研究週報</h1><p class="lead">每週整理最新研究、資產活化、利率與租賃市場、稅務法規更新與風險提醒。不需訂閱也能在這裡閱讀網頁版。</p></header>
   <p id="nl-state" class="callout" hidden></p>
   <section id="nl-act" class="panel" hidden style="padding:18px;margin-bottom:20px">
     <div data-v="unsub" hidden><h2>確認取消訂閱</h2><p>按下按鈕後，就不會再收到研究週報與歡迎信。</p><button type="button" class="btn" data-do="unsub">確認取消訂閱</button></div>
