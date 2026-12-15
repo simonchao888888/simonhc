@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-15T04:22:00+08:00",
+ "updated_at": "2026-12-15T22:51:12+08:00",
  "events": {
   "aca7c17a38d8": {
    "theme": "policy",
@@ -17,6 +17,42 @@
    "top_score": 93.2,
    "fallback": null
   },
+  "4764ccb000d9": {
+   "theme": "banking",
+   "institution": "fsc",
+   "country": "TW",
+   "confidence": 1.0,
+   "method": "rules",
+   "candidates": [
+    "brand-banking"
+   ],
+   "top_score": null,
+   "fallback": "brand"
+  },
+  "717c3e36920b": {
+   "theme": "banking",
+   "institution": "fsc",
+   "country": "TW",
+   "confidence": 1.0,
+   "method": "rules",
+   "candidates": [
+    "brand-banking"
+   ],
+   "top_score": null,
+   "fallback": "brand"
+  },
+  "6aab92ab9a75": {
+   "theme": "banking",
+   "institution": "fsc",
+   "country": "TW",
+   "confidence": 1.0,
+   "method": "rules",
+   "candidates": [
+    "brand-banking"
+   ],
+   "top_score": null,
+   "fallback": "brand"
+  },
   "18002c828e01": {
    "theme": "policy",
    "institution": "ecb",
@@ -31,6 +67,22 @@
     "po-frankfurt"
    ],
    "top_score": 93.2,
+   "fallback": null
+  },
+  "f1228848a4fa": {
+   "theme": "banking",
+   "institution": "cbc",
+   "country": "TW",
+   "confidence": 0.57,
+   "method": "rules",
+   "candidates": [
+    "po-cbc-front",
+    "po-cbc-pair",
+    "po-cbc-tower",
+    "po-cbc-trees",
+    "po-cbc-buildings"
+   ],
+   "top_score": 91.5,
    "fallback": null
   },
   "0a82cc59f42b": {
