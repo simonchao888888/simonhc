@@ -111,7 +111,7 @@ def logo(d: ImageDraw.ImageDraw, x: int, y: int, s: int):
 
 def brand_line(d, x, y, size=28, color=WHITE):
     logo(d, x, y, round(size * 1.5))
-    d.text((x + size * 1.5 + 14, y + size * .08), "Simon 金融知識研究所", font=F(BOLD, size), fill=color)
+    d.text((x + size * 1.5 + 14, y + size * .08), "Simon 融資知識研究所", font=F(BOLD, size), fill=color)
 
 
 def photo(asset: dict | None) -> Image.Image | None:

@@ -61,7 +61,7 @@ export async function sendBatch(env, msgs) {
 export const sendOne = async (env, m) => (await sendBatch(env, [m]))[0];
 
 // ---------- 交易型信件 ----------
-const FOOT = (env) => `\n\n——\nSimon 金融知識研究所｜${env.SITE_URL}\n營運主體：${env.OPERATOR_NAME || '待設定'}｜聯絡：${env.CONTACT_EMAIL || ''}\n本信件為訂閱流程通知。`;
+const FOOT = (env) => `\n\n——\nSimon 融資知識研究所｜${env.SITE_URL}\n營運主體：${env.OPERATOR_NAME || '待設定'}｜聯絡：${env.CONTACT_EMAIL || ''}\n本信件為訂閱流程通知。`;
 const wrap = (title, body) => `<!DOCTYPE html><html lang="zh-Hant-TW"><body style="margin:0;background:#F4F6F9;font-family:'Noto Sans TC','PingFang TC',Arial,sans-serif;color:#1B2533;line-height:1.7"><table role="presentation" width="100%"><tr><td align="center" style="padding:16px"><table role="presentation" width="100%" style="max-width:560px;background:#fff;border-radius:10px"><tr><td style="background:#10243A;color:#fff;padding:18px 22px;border-bottom:3px solid #B89B62;font-weight:700">Simon 金融早報｜${title}</td></tr><tr><td style="padding:22px">${body}</td></tr></table></td></tr></table></body></html>`;
 
 export function sendConfirmationEmail(env, to, confirmUrl) {

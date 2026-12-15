@@ -1,15 +1,15 @@
 {
   "_說明": "品牌與營運主體設定。營運主體為 Simon Chao 個人經營（V5.3）；如改以公司名義經營，修改 operator 並同步 worker/wrangler.toml 的 OPERATOR_NAME。",
-  "name": "Simon 金融知識研究所",
+  "name": "Simon 融資知識研究所",
   "nameEn": "Simon Financial Leverage Lab",
   "slogan": "借錢是一門技術，理解風險是一門學問。",
   "domain": "finance.simonhc.com",
   "newsletter": {
-    "name": "Simon 金融早報",
-    "nameEn": "Simon Finance Daily",
-    "sendTime": "07:30",
+    "name": "SIMON HC 研究週報",
+    "nameEn": "SIMON HC Weekly",
+    "sendTime": "週六 08:00",
     "timezone": "Asia/Taipei",
-    "from": "daily@simonhc.com"
+    "from": "weekly@simonhc.com"
   },
   "operator": {
     "entity": "Simon Chao（個人經營）",
@@ -52,5 +52,11 @@
     "不收取貸款推薦佣金",
     "不保證核貸",
     "不鼓勵過度負債"
-  ]
+  ],
+  "tagline": "房貸、信貸、質押、企業融資：一次看懂每一種資金來源的真實成本",
+  "renamed": {
+    "from": "Simon 金融知識研究所",
+    "at": "2026-12-15",
+    "why": "全站約八成內容為融資方式教學，名稱改為與內容一致；網址不變"
+  }
 }

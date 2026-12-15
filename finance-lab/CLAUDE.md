@@ -1,4 +1,4 @@
-# CLAUDE.md｜Simon 金融知識研究所（finance-lab）
+# CLAUDE.md｜Simon 融資知識研究所（finance-lab；2026-12-15 由「Simon 金融知識研究所」改名）
 
 接手前先讀：PROJECT_STATE.md → TASKS.md → BLOCKERS.md → DECISIONS.md → progress.csv。不要重建已完成的功能。
 

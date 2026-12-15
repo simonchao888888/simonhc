@@ -141,7 +141,7 @@ async def main():
         rec(any('新竹租金行情' in x for x in rt) and not any('勝算' in x for x in rt), '住宅出租研究頁導向新竹租金行情（不含勝算研究室）', str(rt))
         await pg.goto(SITE + '/passive-income/stock-lending/', wait_until='load')
         rt = await pg.locator('.pi-routes a').all_text_contents()
-        rec(any('金融知識研究所' in x for x in rt), '股票出借研究頁導向金融知識研究所', str(rt))
+        rec(any('融資知識研究所' in x for x in rt), '股票出借研究頁導向融資知識研究所', str(rt))
         # 行銷儀表板（需登入）
         await pg.goto(SITE + '/passive-income/admin/marketing/', wait_until='load')
         await pg.fill('#lg input[name=tok]', VARS['ADMIN_TOKEN']); await pg.click('#lg button[type=submit]'); await pg.wait_for_timeout(1500)

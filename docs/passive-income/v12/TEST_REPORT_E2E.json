@@ -1,5 +1,5 @@
 {
- "run_at": "2026-12-15 08:56",
+ "run_at": "2026-12-15 09:20",
  "passed": 69,
  "total": 69,
  "results": [
@@ -286,7 +286,7 @@
   {
    "ok": true,
    "name": "中央名單：來源品牌 risk-map、興趣 risk-map",
-   "note": "[{'contact_id': '53540e95-2711-4fb6-aa3f-4bf1e318bf4f', 'email_hint': 'r***@example.com', 'first_brand': 'risk-map', 'first_page': '/newsletter/', 'utm_source': None, 'email_status': 'unverified', 'created_at': '2026-12-15T00:56:45.745Z', 'last_activity_at': '2026-12-15T00:56:45.745Z', 'sub_status': 'pending', 'interests': 'risk-map'}]"
+   "note": "[{'contact_id': '84cd3e28-f790-4434-8606-eaf177521cc7', 'email_hint': 'r***@example.com', 'first_brand': 'risk-map', 'first_page': '/newsletter/', 'utm_source': None, 'email_status': 'unverified', 'created_at': '2026-12-15T01:20:27.257Z', 'last_activity_at': '2026-12-15T01:20:27.257Z', 'sub_status': 'pending', 'interests': 'risk-map'}]"
   },
   {
    "ok": true,
@@ -330,8 +330,8 @@
   },
   {
    "ok": true,
-   "name": "股票出借研究頁導向金融知識研究所",
-   "note": "['Simon 金融知識研究所：融資、利率與質押知識 →']"
+   "name": "股票出借研究頁導向融資知識研究所",
+   "note": "['Simon 融資知識研究所：融資、利率與質押知識 →']"
   },
   {
    "ok": true,

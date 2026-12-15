@@ -25,7 +25,7 @@ const NB = [
 import S from '../data/site.json';
 
 const used = new Set<string>();                       // 同一頁不重複使用同一張圖
-const hero = heroAssets()[0] ?? defaultCover('policy');
+const hero = byId['re-zhubei-weir'] ?? heroAssets()[0] ?? defaultCover('policy'); // 2026-12-15：改用貼近日常的新竹住宅實景（已授權素材），不再用國際金融城市夜景
 if (hero) used.add(hero.asset_id);
 const arts = (await getCollection('articles')).sort((a, b) => a.data.order - b.data.order);
 const themes = THEME_ORDER.map((t) => ({ id: t, ...THEME[t], img: themeCover(t, used), n: arts.filter((a) => (a.data.theme ?? '') === t).length }));
@@ -60,7 +60,7 @@ const ld = { '@context': 'https://schema.org', '@type': 'WebSite', name: S.name,
 const heroSizes = '(max-width: 900px) 100vw, (max-width: 1180px) 78vw, 70vw';
 const cr = hero ? credit(hero) : '';
 ---
-<Base title="HOME" description={`Simon 金融知識研究所｜融資方式比較與教學：${HEAD}${SUB}免費融資教學、官方利率與試算工具；不推薦個股、不賣金融商品。`} jsonld={ld}
+<Base title="HOME" description={`Simon 融資知識研究所｜融資方式比較與教學：${HEAD}${SUB}免費融資教學、官方利率與試算工具；不推薦個股、不賣金融商品。`} jsonld={ld}
   preload={hero ? { srcset: srcset(hero, 'avif'), sizes: heroSizes, type: 'image/avif' } : undefined}>
 
   <!-- 品牌主視覺：國際金融城市照片＋深海軍藍漸層；搜尋與訂閱留在第一屏 -->
@@ -70,11 +70,12 @@ const cr = hero ? credit(hero) : '';
     <div class="wrap hero2-in">
       <div class="hero2-copy">
         <p class="kicker-en">{S.nameEn}</p>
+        <p class="hero-tag">{S.tagline}</p>
         <h1 id="hero-h">借錢是一門技術，<br />理解風險是一門學問。</h1>
         <p class="lead">{SUB}</p>
         <form class="search" role="search" action="/search/" method="get">
-          <label class="sr" for="hero-q">搜尋金融知識</label>
-          <input id="hero-q" name="q" type="search" placeholder="搜尋：房貸寬限期、維持率、聯徵、殖利率…" autocomplete="off" />
+          <label class="sr" for="hero-q">搜尋融資知識</label>
+          <input id="hero-q" name="q" type="search" placeholder="搜尋：房貸寬限期、信貸、股票質押、當舖…" autocomplete="off" />
           <button class="btn gold" type="submit">搜尋</button>
         </form>
         <nav class="chips" aria-label="熱門融資主題">{HOT.map(([t, u]) => <a href={u}>{t}</a>)}</nav>
@@ -101,7 +102,7 @@ const cr = hero ? credit(hero) : '';
 
   <!-- 4. 熱門融資知識 -->
   <section class="section"><div class="wrap">
-    <div class="sec-head"><div><span class="eyebrow">POPULAR</span><h2>熱門金融知識</h2></div><a class="more" href="/learn/">融資學習中心</a></div>
+    <div class="sec-head"><div><span class="eyebrow">POPULAR</span><h2>熱門融資知識</h2></div><a class="more" href="/learn/">融資學習中心</a></div>
     <div class="feature">
       <ArticleCard a={featured[0]} used={used} big sizes="(max-width: 900px) 100vw, 640px" />
       <div class="stack">{featured.slice(1).map((a) => <ArticleCard a={a} used={used} sizes="(max-width: 900px) 40vw, 200px" />)}</div>

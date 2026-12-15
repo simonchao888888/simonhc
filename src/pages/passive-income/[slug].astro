@@ -27,7 +27,7 @@ const slog = searchLogOf(e.id);
 const ctryName = (k: string) => (gData as any).countries?.[k]?.name ?? k;
 const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
 const rb = dom?.id === 'finance' ? brandById['finance'] : dom?.id === 'property' ? brandById['hsinchu'] : null; // 只在內容真正相關時導流
-const rbText = dom?.id === 'finance' ? '想先弄懂股票出借、債券與融資的基本觀念，可以看金融知識研究所。' : '想看新竹各區的實價與租金行情，可以到新竹房產情報站。';
+const rbText = dom?.id === 'finance' ? '想先弄懂股票出借、債券與融資的基本觀念，可以看融資知識研究所。' : '想看新竹各區的實價與租金行情，可以到新竹房產情報站。';
 const rbUrl = dom?.id === 'property' ? '/rent/' : rb?.canonical_url;
 const allSrc = [...new Set([...gcs.flatMap((g: any) => [g.source, g.src2].filter(Boolean)), ...cs.flatMap((c: any) => [c.src, c.src2].filter(Boolean)), ...e.sources, ...e.facts.map((f: any) => f.src), ...(e.cases || []).map((c: any) => c.src), ...(e.upside?.src ? [e.upside.src] : [])])].map((id) => srcById[id]).filter(Boolean);
 const period = (() => { const ds = e.facts.map((f: any) => f.date).filter(Boolean).sort(); return ds.length ? `${ds[0].slice(0, 7)} ～ ${ds[ds.length - 1].slice(0, 7)}` : '待查證'; })();

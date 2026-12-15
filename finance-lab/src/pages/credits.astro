@@ -7,7 +7,7 @@ const brand = assets.filter((a) => a.provider === 'brand');
 const groups = [...new Set(photos.map((a) => a.category))];
 const name = (c: string) => (c === 'hero' ? '首頁主視覺' : THEME[c]?.zh ?? c);
 ---
-<Base title="圖片來源與授權" description="Simon 金融知識研究所使用的每張圖片：作者、來源、授權與使用條件。只使用允許商用與改作的授權圖片，不使用來源不明的圖片。" crumbs={[['圖片來源與授權']]} kicker="CREDITS" lead="本站照片來自 Wikimedia Commons、Openverse 等合法來源，逐張記錄作者、來源網址與授權；品牌插圖為本站以程式自行繪製。">
+<Base title="圖片來源與授權" description="Simon 融資知識研究所使用的每張圖片：作者、來源、授權與使用條件。只使用允許商用與改作的授權圖片，不使用來源不明的圖片。" crumbs={[['圖片來源與授權']]} kicker="CREDITS" lead="本站照片來自 Wikimedia Commons、Openverse 等合法來源，逐張記錄作者、來源網址與授權；品牌插圖為本站以程式自行繪製。">
   <div class="wrap section">
     <div class="notice"><p style="margin:0 0 6px"><strong>使用原則</strong></p>
       <ul style="margin:0;padding-left:1.2em">

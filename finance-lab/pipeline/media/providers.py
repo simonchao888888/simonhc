@@ -120,7 +120,7 @@ class Candidate:
         return f"{self.author or '作者不詳'}／{PROVIDER_NAME.get(self.provider, self.provider)}／{ALLOWED[self.license]}"
 
 
-PROVIDER_NAME = {"commons": "Wikimedia Commons", "openverse": "Openverse", "pexels": "Pexels", "unsplash": "Unsplash", "ai": "AI 生成", "brand": "Simon 金融知識研究所"}
+PROVIDER_NAME = {"commons": "Wikimedia Commons", "openverse": "Openverse", "pexels": "Pexels", "unsplash": "Unsplash", "ai": "AI 生成", "brand": "Simon 融資知識研究所"}
 
 
 class Provider:

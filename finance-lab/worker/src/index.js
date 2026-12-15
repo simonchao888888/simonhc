@@ -1,4 +1,4 @@
-// Simon 金融知識研究所 Worker：靜態網站 ＋ 訂閱／退訂／偏好／個資／回報 API ＋ 管理 API ＋ 寄送排程
+// Simon 融資知識研究所 Worker：靜態網站 ＋ 訂閱／退訂／偏好／個資／回報 API ＋ 管理 API ＋ 寄送排程
 import * as L from './lib.js';
 import * as M from './email.js';
 import { STATEMENTS, SCHEMA_VERSION } from './schema.js';
@@ -578,7 +578,7 @@ async function crmRoute(req, env, p) {
   return crmApi(req, env, p);
 }
 
-const STATIC_ERROR = '<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>暫時無法載入｜Simon 金融知識研究所</title><body style="font-family:system-ui,sans-serif;max-width:36rem;margin:15vh auto;padding:0 1rem;line-height:1.7"><h1>網頁暫時無法載入</h1><p>請稍後重新整理。若持續發生，歡迎來信告訴我們。</p></body></html>';
+const STATIC_ERROR = '<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>暫時無法載入｜Simon 融資知識研究所</title><body style="font-family:system-ui,sans-serif;max-width:36rem;margin:15vh auto;padding:0 1rem;line-height:1.7"><h1>網頁暫時無法載入</h1><p>請稍後重新整理。若持續發生，歡迎來信告訴我們。</p></body></html>';
 
 export default {
   async fetch(req, env, ctx) {
