@@ -26,10 +26,10 @@ H.STATUS = {demo:'Demo',draft:'草稿',published:'已發布',archived:'已下架
   W({slug:'ai-sharing-20261212-highlight', title:'火辣辣 AI 短影音分享會｜活動精華', subtitle:'第一堂課：不必會拍攝、不必先露臉，今天就動手。',
      description:'2026 年 12 月 12 日，火辣辣第一場 AI 短影音分享會的現場紀錄。',
      category:'活動紀錄', industry:'教育培訓', service:S3, nature:'活動實拍', aspect_ratio:'16:9', duration:24,
-     video_url:'assets/events/1212/highlight.mp4', thumbnail_url:'assets/events/1212/group.webp', thumbnail_small:'assets/events/1212/group-800.webp',
+     video_url:'assets/events/1212/highlight-v2.mp4', thumbnail_url:'assets/events/1212/group.webp', thumbnail_small:'assets/events/1212/group-800.webp',
      background:'火辣辣第一場 AI 短影音分享會，在新竹的火辣辣共享空間舉辦。',
      need:'記錄第一堂課的現場，讓還沒參加過的人知道課堂上會做什麼。',
-     method:'現場手機錄影與照片剪輯，加上字幕，不含現場收音。',
+     method:'現場手機錄影與照片剪輯，加上字幕，搭配課堂現場的收音。',
      featured:true, status:'published', visibility:'public', rights_status:'cleared', consent_status:'cleared', published_at:'2026-12-16', tags:['分享會','AI 短影音教學']});
 
   /* ── 待上架的正式作品槽位（草稿，任何模式都不會顯示；拿到影片後補上 video_url、thumbnail_url 再改成 published） ── */
@@ -240,7 +240,7 @@ H.SEED_EVENTS = [
   {id:'ai-sharing-20261212',title:'火辣辣 AI 短影音分享會',date:'2026-12-12',time:'',place:'火辣辣共享空間（新竹）',theme:'AI 短影音生成與教學｜幼幼班：從零開始，打造自己的 AI 個人品牌',speaker:'T娜',status:'published',
     summary:'火辣辣第一場 AI 短影音分享會。不必會拍攝，不必先露臉，從一個想法開始，當天就動手做出自己的作品。',
     review:'這堂課的目標不是一次精通，而是先完成一個可以重複的流程：認識工具、寫出指令、完成作品並加上字幕。\n\n課堂後半段，每個人都拿起手機實際操作，把自己的想法做成第一支 AI 短影音，最後一起在投影幕前合照，為第一堂課畫下句點。',
-    cover:'assets/events/1212/group.webp',highlight_url:'assets/events/1212/highlight.mp4',highlight_poster:'assets/events/1212/highlight-poster.webp',full_url:'',
+    cover:'assets/events/1212/group.webp',highlight_url:'assets/events/1212/highlight-v2.mp4',highlight_poster:'assets/events/1212/highlight-poster.webp',full_url:'',
     photos:[{src:'assets/events/1212/group.webp',cap:'課後大合照'},{src:'assets/events/1212/class-1.webp',cap:'今天你將學會什麼？'},{src:'assets/events/1212/practice.webp',cap:'現場實作：每個人用手機完成自己的作品'},{src:'assets/events/1212/class-3.webp',cap:'開場：不必會拍攝、不必先露臉、今天就動手'},{src:'assets/events/1212/class-2.webp',cap:'講師 T娜 分享'}],
     speaker_photos:[],slides:[],student_works:[],testimonials:[],fee:'',seats:'',signup_open:false},
   {id:'ai-sharing-20270109',title:'火辣辣 AI 分享會（第二場）',date:'2027-01-09',time:'',place:'',theme:'',speaker:'',status:'published',summary:'第二場分享會預定於 2027 年 1 月 9 日舉辦，時間、地點與報名方式將另行公布。',review:'',cover:'',highlight_url:'',full_url:'',photos:[],speaker_photos:[],slides:[],student_works:[],testimonials:[],fee:'',seats:'',signup_open:true}
