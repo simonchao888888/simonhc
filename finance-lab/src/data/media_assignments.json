@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-16T17:00:24+08:00",
+ "updated_at": "2026-12-16T17:48:49+08:00",
  "events": {
   "aca7c17a38d8": {
    "theme": "policy",
@@ -67,6 +67,19 @@
     "po-cbc-front"
    ],
    "top_score": 91.5,
+   "fallback": null
+  },
+  "bd59b28eca8e": {
+   "theme": "stocks",
+   "institution": "fsc",
+   "country": "TW",
+   "confidence": 0.8,
+   "method": "rules",
+   "candidates": [
+    "st-twse-display",
+    "st-laptop-trading"
+   ],
+   "top_score": 87.2,
    "fallback": null
   },
   "18002c828e01": {
