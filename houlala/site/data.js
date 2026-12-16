@@ -2,7 +2,7 @@
    只在資料庫是空的、或本機預覽時使用。正式內容一律以後台資料為準。 */
 window.H = window.H || {};
 
-H.CATS = ['創辦人 Simon','房地產','金融理財','專業知識','企業形象','業務行銷','AI 數位人','AI 教學','活動紀錄','人生故事'];
+H.CATS = ['Simon','房地產','金融理財','專業知識','企業形象','業務行銷','AI 數位人','AI 教學','活動紀錄','人生故事'];
 H.STATUS = {demo:'DEMO 示意',draft:'草稿',published:'已發布',scheduled:'預約發布',archived:'已封存'};
 H.VIS = {internal:'內部預覽',public:'公開展示',unlisted:'限定連結',pending:'尚待授權',blocked:'禁止公開'};
 H.RIGHTS = {pending:'尚待確認',cleared:'已取得授權',restricted:'限制使用'};
@@ -22,7 +22,7 @@ H.CONSENT = {pending:'尚待同意',cleared:'已取得肖像／聲音同意',not
     ['three-years-no-buy','看房三年仍然沒有買房','為什麼看了三年還是沒買？卡住的往往不是預算。'],
     ['resale-spread-analysis','中古屋投資與價差分析','看懂價差，先算風險：中古屋買進、整修、轉售怎麼算。']
   ];
-  A.forEach(([slug,title,sub]) => W({slug,title,subtitle:sub,category:'房地產',industry:'房地產',service_type:'知識短影音',creator:'Simon',aspect_ratio:'9:16',tags:['創辦人 Simon','房地產'],motif:'city',featured: slug==='rate-hike-mortgage'||slug==='resale-spread-analysis'}));
+  A.forEach(([slug,title,sub]) => W({slug,title,subtitle:sub,category:'房地產',industry:'房地產',service_type:'知識短影音',creator:'Simon',aspect_ratio:'9:16',tags:['Simon','房地產'],motif:'city',featured: slug==='rate-hike-mortgage'||slug==='resale-spread-analysis'}));
 
   const B = [
     ['first-ai-sharing','火辣辣首次 AI 分享會','活動紀錄','16:9','活動紀錄影片','stage','2026-12-12'],
@@ -67,27 +67,63 @@ H.CONSENT = {pending:'尚待同意',cleared:'已取得肖像／聲音同意',not
 /* 品牌文案（可在後台修改，有草稿、發布與歷史版本） */
 H.SEED_CONTENT = {
   heroes: [
-    {title:'讓專業被看見', sub:'一小時訪談，一整個月的影音內容。火辣辣用 AI 與影像，把你的專業變成市場看得見的作品。'},
-    {title:'讓故事被聽見', sub:'每一個有價值的人，都值得被更多人看見。從訪談、腳本到成片，我們陪你把故事說清楚。'},
-    {title:'讓人生被記住', sub:'把父母一輩子的故事，做成一部可以留給下一代的電影。'}
+    {title:'讓專業被看見。\n讓故事被聽見。\n讓人生被記住。', sub:'AI 短影音製作與代操、個人故事與品牌影像、AI 短影音教學學院。火辣辣用 AI 與影像，陪你把想說的故事做成作品。'}
   ],
   mission: '透過 AI 與影像創作，讓更多人有機會被市場認識，也讓更多珍貴的人生故事能夠被保留下來。',
-  brand_story: '火辣辣 AI 影像工作室是一家 AI 影音製作工作室，也是一個 AI 教育品牌。我們幫業務、專業工作者與企業主，用每月一次的深度訪談，產出一整個月的影音內容；也透過課程與分享會，讓更多人學會用 AI 說自己的故事。',
-  founder_name: 'Simon',
-  founder_title: 'Founder of Houlala AI Studio',
+  brand_story: '火辣辣 AI 影像工作室從創辦人 Tingna 想拍給女兒看的一部微電影開始。現在我們做三件事：幫你製作並代操 AI 短影音、把個人故事與品牌做成影像，以及開課教你自己做 AI 短影音。',
+  founder_name: 'Tingna',
+  founder_title: '火辣辣 AI 影像工作室創辦人',
   founder_title_zh: '火辣辣 AI 影像工作室創辦人',
-  founder_headline: '一個做了17年業務的人，\n為什麼決定成立 AI 影像工作室？',
-  founder_sub: '因為我相信，\n每一個有價值的人，\n都值得被更多人看見。',
-  founder_home: '我做了17年的業務，深刻了解一個人有多好的專業，往往需要被市場看見，才有機會轉化成真正的影響力。\n\n因此，我們成立了火辣辣。',
-  founder_story: '我一直相信，這個世界上最可惜的事情之一，就是一個明明很有能力的人，卻始終沒有機會讓別人看見他的價值。\n\n過去17年，我從事電子零組件的業務工作，也長期投入房地產投資、教學與個人品牌經營。\n\n在這段過程中，我接觸了許多優秀的業務、企業主、創業者及專業工作者。他們擁有豐富的經驗、專業的知識，以及許多值得分享的故事。\n\n但是許多人沒有時間拍影片，不知道該分享什麼，不習慣面對鏡頭，也難以負擔長期的影像製作成本。\n\nAI 時代的到來，讓我開始重新思考這件事情。\n\n如果一個人只需要花一個小時，分享自己的專業，就有機會產出一整個月的影音內容呢？\n\n如果每一位業務，都能擁有自己的影音團隊呢？\n\n如果有一天，我們甚至能夠將父母一輩子的故事，製作成一部可以留給下一代的電影呢？\n\n這些想法，成為火辣辣的起點。\n\n我們希望透過 AI 與影像創作，讓更多人有機會被市場認識，也讓更多珍貴的人生故事能夠被保留下來。\n\n讓專業被看見。\n讓故事被聽見。\n讓人生被記住。\n\n這就是我們成立火辣辣的初心。',
-  founder_story_confirmed: false,
-  founder_photo_url: '', founder_photo_mobile_url: '', founder_signature_url: '',
-  founder_video_url: '', founder_video_poster: '', founder_short_url: '', founder_video_subtitle: '',
-  founder_video_summary: '創辦人 Simon 談為什麼從 17 年業務工作走進 AI 影像：讓有能力的人被看見、讓每位業務擁有自己的影音團隊，以及把父母的人生故事留給下一代。',
-  founder_transcript: '',
-  beliefs: ['專業值得被看見。','知識值得被傳承。','人生值得被記住。'],
-  founder_cta: '讓我們一起，\n把你的故事變成影像。',
-  team: [{name:'Simon', role:'創辦人', bio:'', photo_url:''}],
+  founder_home_title: '我想讓女兒認識我，從我還不是她媽媽的時候開始。',
+  founder_home: '小學二年級，我在家裡幫忙顧店。18 歲，我站上講台。26 歲，我開了自己的補習班。這些日子，我很想讓女兒看看，卻發現好多重要的時刻，當年根本沒拍下來。於是，我開始試著用 AI，把自己的故事拍成一部微電影。',
+  founder_headline: '每個人的人生，\n都值得被拍成一部電影。',
+  founder_seo_title: '創辦人 Tingna 的故事',
+  founder_seo_desc: '從小學二年級幫忙顧店，到 18 歲教書、26 歲創業，Tingna 想讓女兒看見媽媽年輕時的模樣。這部用 AI 重現記憶的微電影，是火辣辣 AI 影像工作室的起點。',
+  /* 創辦人頁正文：p 段落、h 小標、fig 插圖（對應 illustrations 的欄位名稱）、quote 引言 */
+  founder_story: [
+    {p:'我是 Tingna，火辣辣 AI 影像工作室的創辦人。', lead:true},
+    {p:'我常想，等女兒長大了，如果她想知道媽媽年輕時是什麼樣子，我能拿什麼給她看？'},
+    {fig:'story_shop'},
+    {p:'我想讓她看見小學二年級就在家裡幫忙顧店的我，也想讓她看見 18 歲那年，站在補習班講台上教書的我。到了 26 歲，我有了自己的補習班，第一次當起了老闆。'},
+    {h:'有些日子，忙著過，就忘了拍'},
+    {p:'後來，我陸續投入房地產投資、室內設計，也經營過共享空間。一路上，我遇過挫折，也有過低潮。有時候，光是顧好生活、想清楚下一步該往哪裡走，就得花上好大的力氣。'},
+    {p:'這二十多年來，我習慣拍照、寫字，記下創業和生活的點滴。一直以為自己留下了很多，直到想把這些故事串起來，才發現有些照片找不到了，有些細節也記不清了。還有好多我最想讓女兒看見的時刻，當年根本沒拍下來。'},
+    {fig:'story_class'},
+    {p:'現在的我有時間，也有能力拍一部電影，卻再也回不到 18 歲，替那個站在講台上的自己拍一段影片。'},
+    {h:'我想拍給女兒看的那部電影'},
+    {p:'接觸 AI 影像技術後，我開始試著把自己的經歷做成一部微電影。從年輕時打工、第一次創業，到遇見人生伴侶、結婚、生下女兒，我把還記得的片段，一幕一幕做成畫面。'},
+    {fig:'story_edit'},
+    {p:'看著那些依照記憶重現的場景，我忽然覺得，科技也可以這麼有溫度。'},
+    {p:'我希望有一天，女兒看這部電影時，能認識那個還沒當媽媽的我。她會知道，媽媽也曾經不知道下一步該怎麼走，也曾經在生活和夢想之間，一步一步摸索自己的方向。'},
+    {p:'這就是我創辦火辣辣的初衷。'},
+    {h:'有一段故事，你最想留給誰？'},
+    {p:'現在，我更想把時間留給自己喜歡、也覺得有意義的事。我不追求接很多案子。我想留夠時間，聽一個人慢慢說，哪一段經歷對他最重要，哪一個畫面他最捨不得忘記。'},
+    {p:'也許，是父母一輩子為家裡忙碌的身影。也許，是創業第一天的自己，是兩個人相愛幾十年後，依然記得的那次相遇。又或許，你也跟我一樣，想讓孩子看看，自己曾經多麼努力地生活。'},
+    {p:'每一個認真生活的人，都是自己人生故事裡的主角。'},
+    {quote:'AI 是我們的工具，故事才是我們的靈魂。'},
+    {p:'人生不能重來，但我們可以把記得的事說出來，做成影像，留給想念的人，也留給下一代。'}
+  ],
+  founder_sign: '—— Tingna｜火辣辣 AI 影像工作室創辦人',
+  founder_tagline: '用科技重現回憶，用影像傳承情感，用電影收藏人生。',
+  founder_cta: '聊聊我想留下的故事',
+  /* Tingna 本人授權照片或影片提供前維持空白，頁面採純文字與故事插圖，不顯示播放鍵 */
+  founder_photo_url: '', founder_video_url: '',
+  team: [{name:'Tingna', role:'創辦人', bio:'', photo_url:''}],
+  /* 故事插圖（editorial_illustration）：獨立於作品資料，每一格都可更換 src、alt、caption、label、focus。
+     換成授權照片時，請同步把 label 與 caption 改成正確的圖說。 */
+  illustrations: {
+    hero:         {src:'assets/edit.jpg',  focus:'62% 50%', label:'AI 情境示意', alt:'桌上攤著老照片，筆電上正在剪輯一段重現的教室畫面', caption:''},
+    founder_home: {src:'assets/album.jpg', focus:'73% 50%', label:'AI 情境示意・非家庭實拍', alt:'母女倚在窗邊，一起翻看相簿', caption:''},
+    founder_hero: {src:'assets/album.jpg', focus:'73% 50%', label:'AI 情境示意・非家庭實拍', alt:'母女倚在窗邊，一起翻看相簿', caption:''},
+    story_shop:   {src:'assets/shop.jpg',  focus:'70% 50%', label:'AI 情境示意', alt:'書包放在一旁，小女孩在家裡的店裡幫忙', caption:'書包放在一旁，小女孩在家裡的店裡幫忙'},
+    story_class:  {src:'assets/class.jpg', focus:'70% 50%', label:'AI 情境示意', alt:'年輕老師站在午後的黑板前', caption:'年輕老師站在午後的黑板前'},
+    story_edit:   {src:'assets/edit.jpg',  focus:'60% 50%', label:'AI 情境示意', alt:'桌上攤著老照片，剪輯畫面中重現了教室', caption:'桌上攤著老照片，剪輯畫面中重現了教室'},
+    svc_shorts:   {src:'assets/edit.jpg',  focus:'78% 45%', label:'AI 情境示意・非客戶作品', alt:'筆電上的剪輯時間軸', caption:''},
+    svc_story:    {src:'assets/album.jpg', focus:'60% 40%', label:'AI 情境示意・非家庭實拍', alt:'窗邊的相簿與一對母女的背影', caption:''},
+    svc_academy:  {src:'assets/class.jpg', focus:'25% 60%', label:'AI 情境示意・非課程實拍', alt:'午後陽光灑進一間空教室的課桌', caption:''},
+    life_film:    {src:'assets/shop.jpg',  focus:'30% 55%', label:'AI 情境示意', alt:'午後的老街店門口，櫃台上放著書包和磅秤', caption:''},
+    process:      {src:'assets/edit.jpg',  focus:'20% 70%', label:'AI 情境示意', alt:'書桌上的老相機與幾張黑白老照片', caption:''}
+  },
   needs: [
     {t:'業務與房仲', d:'沒時間拍片，但需要持續曝光與信任感。'},
     {t:'專業工作者', d:'律師、會計師、顧問，把專業講成大家聽得懂的短片。'},
@@ -97,10 +133,16 @@ H.SEED_CONTENT = {
     {t:'想留下家人故事的人', d:'把長輩的人生，做成一部可以傳下去的電影。'}
   ],
   services: [
-    {t:'個人品牌短影音', d:'每月一次深度訪談，產出整月份的 9:16 知識短影音。', motif:'person'},
-    {t:'AI 數位人與分身', d:'在取得本人肖像與聲音授權下，製作 AI 分身影片，減少反覆拍攝。', motif:'face'},
-    {t:'企業與品牌影片', d:'創辦人介紹、產品形象、企業故事的完整 16:9 影片。', motif:'studio'},
-    {t:'人生故事電影', d:'訪談、老照片整理與影像重建，製作家庭紀錄電影。（籌備中）', motif:'film'}
+    {t:'AI 短影音製作與代操', k:'01', d:'從訪談、選題、腳本到 AI 生成與剪輯，幫你持續產出短影音；也可以連同發布排程一起交給我們代操。', items:['每月訪談與選題','AI 生成、剪輯與字幕','發布排程與代操（依方案）'], ill:'svc_shorts', motif:'ai'},
+    {t:'個人故事與品牌影像製作', k:'02', d:'把一個人的經歷、一個品牌的起點，做成有溫度的影像。可以是創辦人故事、品牌影片，也可以是留給家人的人生故事。', items:['深度訪談與故事整理','老照片與記憶場景重現','品牌影片與人生故事電影（籌備中）'], ill:'svc_story', motif:'film'},
+    {t:'AI 短影音完整教學學院', k:'03', d:'從零開始，帶你學會用 AI 做出自己的短影音。不必會拍攝，也不必先露臉，課堂上直接動手做。', items:['分享會與入門班','現場實作與作品發表','企業內訓與講座'], ill:'svc_academy', motif:'stage'}
+  ],
+  syllabus: [
+    {t:'從一個想法開始', d:'找出你想說的故事與想對話的人。'},
+    {t:'觀察與拆解', d:'人物、故事、畫面、情緒，一支短影音的四個要素。'},
+    {t:'角色與腳本', d:'用適合自己的角色說故事，寫出 30 秒腳本。'},
+    {t:'AI 生成與剪輯', d:'把腳本變成畫面，加上字幕與配樂。'},
+    {t:'現場實作', d:'當天完成一支自己的短影音。'}
   ],
   process: [
     {t:'深度訪談', d:'每月一次、約一小時，聊你的專業與故事。'},
@@ -130,7 +172,7 @@ H.SEED_CONTENT = {
   faq: [
     {q:'我不習慣面對鏡頭，也可以做嗎？', a:'可以。我們從訪談開始，你只要像聊天一樣分享專業；是否露臉、是否使用 AI 分身，都可以和你討論後決定。'},
     {q:'AI 分身會不會被拿去做別的用途？', a:'AI 分身與聲音只會在取得你書面同意的範圍內使用，素材的保存與刪除方式會寫在合約中。'},
-    {q:'影片交付後由誰發布？', a:'我們負責製作與交付影片檔，發布由你自己的帳號進行。'},
+    {q:'影片做好後由誰發布？', a:'可以只請我們製作、由你自己發布，也可以連同發布排程一起交給我們代操，依合作方案而定。'},
     {q:'網站上的作品都是真實客戶嗎？', a:'正式網站只會展示已取得公開授權的真實作品；標示為示意或概念的內容不代表真實客戶。'}
   ],
   bts: [
@@ -157,23 +199,16 @@ H.SEED_CONTENT = {
     {t:'長影片轉換成多支短影音',a:'長影片',b:'多支短片',how:'一支長影片自動切成多支主題短片。',fit:'講座、課程、訪談',limit:'',before:'',after:''}
   ],
   contact: {email:'', phone:'', line:'', address:''},
-  social: {facebook:'https://www.facebook.com/simonchao888/', youtube:'https://www.youtube.com/@simonhouse168', instagram:'', threads:''}
+  social: {facebook:'', youtube:'', instagram:'', threads:''},
+  /* 預約表單的私訊收件帳號（目前沿用上線時的設定，可改成火辣辣品牌帳號） */
+  inbox_messenger: 'simonchao888'
 };
 
-/* 創辦人時間軸：沒有確認年份的節點不補年份 */
-H.SEED_FTL = [
-  {id:'f1',order:1,year:'',title:'電子零組件業務職涯',body:'17 年電子零組件業務工作。',img:'',img_m:'',video:'',link:''},
-  {id:'f2',order:2,year:'2010',title:'房地產投資歷程',body:'2010 年開始投資房地產，累積 250 間以上實際交易。',img:'',img_m:'',video:'',link:''},
-  {id:'f3',order:3,year:'',title:'教育與知識分享',body:'',img:'',img_m:'',video:'',link:''},
-  {id:'f4',order:4,year:'',title:'個人品牌經營',body:'',img:'',img_m:'',video:'',link:'https://www.youtube.com/@simonhouse168'},
-  {id:'f5',order:5,year:'',title:'開始研究 AI 影像',body:'',img:'',img_m:'',video:'',link:''},
-  {id:'f6',order:6,year:'',title:'成立火辣辣',body:'',img:'',img_m:'',video:'',link:''},
-  {id:'f7',order:7,year:'',title:'未來願景',body:'讓每一位業務都擁有自己的影音團隊。',img:'',img_m:'',video:'',link:''}
-];
+H.SEED_FTL = [];
 
 /* 品牌發展歷程：未來活動一律標示預定 */
 H.SEED_JOURNEY = [
-  {id:'j1',order:1,date:'',title:'創業構想',body:'',state:'pending',img:'',video:'',link:''},
+  {id:'j1',order:1,date:'',title:'一部想拍給女兒看的微電影',body:'創辦人 Tingna 開始用 AI 把自己的故事做成影像，這是火辣辣的起點。',state:'origin',img:'',video:'',link:''},
   {id:'j2',order:2,date:'',title:'首次 AI 影像研究',body:'',state:'pending',img:'',video:'',link:''},
   {id:'j3',order:3,date:'',title:'第一支短影音',body:'',state:'pending',img:'',video:'',link:''},
   {id:'j4',order:4,date:'',title:'第一次客戶訪談',body:'',state:'pending',img:'',video:'',link:''},

@@ -6,7 +6,7 @@ const $$ = (s, r=document) => [...r.querySelectorAll(s)];
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const br = (v) => esc(v).replace(/\n/g,'<br>');
 const paras = (v) => String(v||'').split(/\n{2,}/).map(p => '<p>' + br(p) + '</p>').join('');
-const safeUrl = (u) => { u = String(u||''); return /^(https:\/\/|\/_blob\/|media\/|data:image\/|blob:)/.test(u) ? u : ''; };
+const safeUrl = (u) => { u = String(u||''); return /^(https:\/\/|\/_blob\/|media\/|assets\/|data:image\/|blob:)/.test(u) ? u : ''; };
 H.esc = esc; H.br = br; H.safeUrl = safeUrl; H.$ = $; H.$$ = $$;
 const SITE = 'https://houlala.win';
 const C = () => H.D.content || {};
@@ -104,7 +104,7 @@ document.addEventListener('mouseout', (e) => { const c = e.target.closest && e.t
 
 /* ── SEO：每頁標題、描述、Open Graph、結構化資料 ── */
 function setMeta(title, desc, img, ld, path){
-  document.title = title ? title + '｜HOULALA.WIN 火辣辣 AI 影像工作室' : 'HOULALA.WIN｜火辣辣 AI 影像工作室';
+  document.title = !title ? 'HOULALA.WIN｜火辣辣 AI 影像工作室' : title.includes('｜') ? title : title + '｜HOULALA.WIN 火辣辣 AI 影像工作室';
   const set = (sel, attr, val) => { let el = $(sel); if (!el) { el = document.createElement('meta'); const [k,v] = sel.slice(5,-1).split('='); el.setAttribute(k, v.replace(/"/g,'')); document.head.appendChild(el); } el.setAttribute(attr, val); };
   set('meta[name="description"]','content', desc || C().mission || '');
   set('meta[property="og:title"]','content', document.title);
@@ -112,7 +112,7 @@ function setMeta(title, desc, img, ld, path){
   set('meta[property="og:url"]','content', SITE + (path||'/'));
   if (img) set('meta[property="og:image"]','content', img);
   let s = $('#ld'); if (!s) { s = document.createElement('script'); s.type = 'application/ld+json'; s.id = 'ld'; document.head.appendChild(s); }
-  s.textContent = JSON.stringify(ld || {'@context':'https://schema.org','@type':'Organization',name:'HOULALA.WIN 火辣辣 AI 影像工作室',alternateName:'Houlala AI Studio',url:SITE}).replace(/</g,'\\u003c');
+  s.textContent = JSON.stringify(ld || {'@context':'https://schema.org','@type':'Organization',name:'HOULALA.WIN 火辣辣 AI 影像工作室',alternateName:'Houlala AI Studio',url:SITE,founder:{'@type':'Person',name:C().founder_name,url:SITE+'/founder/'}}).replace(/</g,'\\u003c');
 }
 
 /* ── 共用區塊 ── */
@@ -122,47 +122,50 @@ const more = (href, t) => '<a class="more" href="'+href+'">'+esc(t)+' →</a>';
 const items = (arr) => (arr||[]).filter(x => H.mode !== 'public' || x.status !== '籌備中');
 
 /* ── 首頁 ── */
+/* 故事插圖（editorial_illustration）：每一格由 data.js 的 illustrations 控制，可逐張更換 */
+const illOf = (key) => (C().illustrations || {})[key];
+const illImg = (key, eager) => { const x = illOf(key); if (!x || !safeUrl(x.src)) return ''; return '<img data-ill="'+esc(key)+'" src="'+esc(safeUrl(x.src))+'" alt="'+esc(x.alt||'')+'" width="1672" height="941" style="object-position:'+esc(x.focus||'50% 50%')+'" '+(eager?'fetchpriority="high"':'loading="lazy" decoding="async"')+'>'; };
+const illTag = (key) => { const x = illOf(key); return x && x.label ? '<span class="illtag">'+esc(x.label)+'</span>' : ''; };
+const illBox = (key, cls, eager) => { const im = illImg(key, eager); return im ? '<div class="illbox '+(cls||'')+'" data-illbox>'+im+illTag(key)+'</div>' : ''; };
+document.addEventListener('error', (e) => { const t = e.target; if (t && t.matches && t.matches('img[data-ill]')) { const b = t.closest('[data-illbox]'); if (b) b.classList.add('noimg'); t.remove(); } }, true);
+
 function pageHome(){
   const c = C(), ws = H.works();
-  const heroes = c.heroes || [];
+  const hero = (c.heroes || [])[0] || {};
   const shorts = ws.filter(w => vert(w) && w.featured).concat(ws.filter(w => vert(w) && !w.featured)).slice(0, 10);
   const pub = H.mode === 'public';
-  const heroVid = c.hero_video_url ? {video_url:c.hero_video_url} : null;
-  let h = '<section class="hero" id="top"><div class="hbg">' + ['person','studio','film'].map((m,i) => '<div class="hv'+(i===0?' on':'')+'">'+H.poster('hero'+i, m, '16:9')+'</div>').join('') +
-    (heroVid && safeUrl(heroVid.video_url) ? '<video class="hvid" muted loop playsinline autoplay preload="metadata" src="'+esc(safeUrl(heroVid.video_url))+'"></video>' : '') + '</div><div class="hshade"></div>' +
-    '<div class="in hcopy">' + heroes.map((x,i) => '<div class="hslide'+(i===0?' on':'')+'"><p class="k">HOULALA.WIN・火辣辣 AI 影像工作室</p><h1>'+br(x.title)+'</h1><p class="lead">'+br(x.sub)+'</p></div>').join('') +
-    '<div class="cta">' + (H.has.works() ? '<a class="btn hot" href="#portfolio">觀看作品</a>' : '<a class="btn hot" href="#services">了解服務</a>') + '<a class="btn" href="#book">預約品牌諮詢</a></div><div class="dots">'+heroes.map((x,i) => '<button aria-label="主視覺 '+(i+1)+'" data-hero="'+i+'" class="'+(i===0?'on':'')+'"></button>').join('')+'</div>' +
-    (!pub ? '<span class="bdg demo hb">概念影片・預覽素材</span>' : '') + '</div></section>';
-  if (shorts.length) h += sec('band dark', head('精選作品','短影音作品牆') + rail(shorts) + more('#reels','看所有短影音'));
+  const heroVid = safeUrl(c.hero_video_url);
+  let h = '<section class="hero" id="top" data-illbox><div class="hbg">' + (heroVid ? '<video class="hvid on" muted loop playsinline autoplay preload="metadata" src="'+esc(heroVid)+'"></video>' : illImg('hero', true)) + '</div><div class="hshade"></div>' +
+    '<div class="in hcopy"><p class="k">HOULALA.WIN・火辣辣 AI 影像工作室</p><h1>'+br(hero.title)+'</h1><p class="lead">'+br(hero.sub)+'</p>' +
+    '<div class="cta"><a class="btn hot" href="#services">了解三大服務</a><a class="btn" href="#book">預約諮詢</a></div></div>' + (heroVid ? '' : illTag('hero')) + '</section>';
+  h += '<section class="band cream" id="services"><div class="in">' + head('三大服務','我們能為你做的三件事') + '<div class="biz">' + (c.services||[]).map((s,i) => '<article class="bz bz'+i+'" data-illbox><div class="bzimg">'+(illImg(s.ill) || H.poster('svc'+i, s.motif, '16:9'))+illTag(s.ill)+'</div><div class="bzc"><span class="bzn">'+esc(s.k||String(i+1).padStart(2,'0'))+'</span><h3>'+esc(s.t)+'</h3><p>'+esc(s.d)+'</p><ul>'+(s.items||[]).map(x => '<li>'+esc(x)+'</li>').join('')+'</ul>'+(i===2?'<a class="btn hot sm" href="#events">看課程與活動</a>':'<a class="btn hot sm" href="#book" data-need="'+esc(s.t)+'">諮詢這項服務</a>')+'</div></article>').join('') + '</div></div></section>';
   h += founderSplit();
+  if (shorts.length) h += sec('band dark', head('精選作品','短影音作品牆') + rail(shorts) + more('#reels','看所有短影音'));
   h += sec('band light', head('你是哪一種人','我們最常幫助的六種需求') + '<div class="needs">' + (c.needs||[]).map((n,i) => '<a class="need" href="#book" data-need="'+esc(n.t)+'"><span class="nn">'+String(i+1).padStart(2,'0')+'</span><b>'+esc(n.t)+'</b><p>'+esc(n.d)+'</p></a>').join('') + '</div>');
-  h += sec('band dark', head('核心服務','四種讓你被看見的方式') + '<div class="svcs">' + (c.services||[]).map((s,i) => '<article class="svc'+(i%2?' flip':'')+'"><div class="sv">'+H.poster('svc'+i, s.motif, '16:9')+'</div><div><h3>'+esc(s.t)+'</h3><p>'+esc(s.d)+'</p>'+(H.has.works()?'<a class="more" href="#portfolio" data-cat="'+esc(s.t)+'">看相關作品 →</a>':'<a class="more" href="#book" data-need="'+esc(s.t)+'">諮詢這項服務 →</a>')+'</div></article>').join('') + '</div>', 'services');
-  h += sec('band ember', head('每月一次','一小時訪談，一整個月的影音內容') + '<ol class="steps">' + (c.process||[]).map((p,i) => '<li><span>'+(i+1)+'</span><b>'+esc(p.t)+'</b><p>'+esc(p.d)+'</p></li>').join('') + '</ol>');
+  h += '<section class="band ember proc" data-illbox><div class="in procg"><div>' + head('短影音怎麼做','一小時訪談，一整個月的影音內容') + '<ol class="steps v">' + (c.process||[]).map((p,i) => '<li><span>'+(i+1)+'</span><b>'+esc(p.t)+'</b><p>'+esc(p.d)+'</p></li>').join('') + '</ol></div>' + illBox('process','procimg') + '</div></section>';
   const sc = (c.showcase||[])[2] || (c.showcase||[])[0];
   if (sc && H.has.showcase()) h += sec('band dark', head('AI 技術展示','看看 AI 能為你的影像做到什麼') + compareHTML(sc, 2) + more('#showcase','看全部 10 種展示'));
   const cs = (H.D.cases||[]).filter(itemSeenCase).slice(0,3);
   if (cs.length) h += sec('band light', head('案例故事','每一個案例，都是一個人的故事') + '<div class="cases">' + cs.map(caseCard).join('') + '</div>' + more('#cases','看所有案例'));
   const evs = (H.D.events||[]).filter(itemSeen).sort((a,b) => a.date < b.date ? 1 : -1);
-  const next = evs.filter(e => e.date >= today()).slice(-1)[0];
-  h += sec('band dark', head('火辣辣 AI 學院','分享會、工作坊與企業內訓') + '<div class="acad">' + evs.slice(0,2).map(eventCard).join('') + '</div>' + (next ? '<p class="note">下一場：'+esc(fmtDate(next.date))+'（預定）</p>' : '') + more('#events','看活動紀錄'));
+  h += '<section class="band cream" id="academy"><div class="in">' + head('火辣辣 AI 學院','從零開始，學會做自己的 AI 短影音','不必會拍攝，也不必先露臉。課堂上直接動手做。') + '<div class="acg"><div><h3>課程會帶你走過的五步</h3><ol class="syl">' + (c.syllabus||[]).map((x,i) => '<li><span>'+String(i+1).padStart(2,'0')+'</span><div><b>'+esc(x.t)+'</b><p>'+esc(x.d)+'</p></div></li>').join('') + '</ol><p class="dim sm">實際課程內容以每場開課公告為準。</p></div><div><h3>分享會與活動</h3><div class="acad one">' + evs.slice(0,2).map(eventCard).join('') + '</div>' + more('#events','看活動紀錄') + '</div></div></div></section>';
   if (H.has.bts()) h += sec('band light', head('幕後花絮','每一支影片背後，\n都有一群認真說故事的人。') + btsWall(5) + more('#bts','看幕後製作'));
-  if (!pub || c.pricing_confirmed) h += sec('band dark', head('價格與方案', '選一個適合你的開始') + plansHTML());
-  else h += sec('band dark', head('價格與方案','方案內容與價格請洽詢') + '<a class="btn hot" href="#book">預約品牌諮詢</a>');
   const lf = c.life_film || {};
-  h += '<section class="band film"><div class="letter">' + H.poster('lifefilm','film','16:9') + '<div class="lcopy"><p class="k">人生故事電影・'+esc(lf.status||'籌備中')+'</p><h2>'+br(lf.title)+'</h2><p class="lead">'+br(lf.sub)+'</p>'+(H.has.works()?'<a class="btn" href="#portfolio" data-cat="人生故事">了解人生故事電影</a>':'<a class="btn" href="#book">預約諮詢</a>')+'</div></div></section>';
-  h += sec('band light', head('品牌發展歷程','從一個想法，到一個讓更多人被看見的品牌。') + journeyMini() + more('#journey','看完整歷程'));
+  h += '<section class="band film" data-illbox><div class="letter">' + (illImg('life_film') || H.poster('lifefilm','film','16:9')) + '<div class="lcopy"><p class="k">人生故事電影・'+esc(lf.status||'籌備中')+'</p><h2>'+br(lf.title)+'</h2><p class="lead">'+br(lf.sub)+'</p><div class="cta"><a class="btn hot" href="#founder">讀 Tingna 的故事</a><a class="btn" href="#book">聊聊我想留下的故事</a></div></div>'+illTag('life_film')+'</div></section>';
+  if (!pub || c.pricing_confirmed) h += sec('band dark', head('價格與方案', '選一個適合你的開始') + plansHTML());
+  else h += sec('band light', '<div class="askrow"><div>' + head('價格與方案','每個故事都不一樣，方案也是','告訴我們你的需求，我們會依內容與數量提供報價。') + '</div><a class="btn hot" href="#book">預約諮詢</a></div>');
+  h += sec('band cream', head('品牌發展歷程','從一部想拍給女兒看的電影開始') + journeyMini() + more('#journey','看完整歷程'));
   const tl = items(c.tools), kb = items(c.knowledge);
   if (tl.length) h += sec('band dark', head('免費 AI 工具','先自己動手試試看') + '<div class="tiles">' + tl.map(t => '<div class="tile"><b>'+esc(t.t)+'</b><p>'+esc(t.d)+'</p>'+(t.status?'<span class="bdg wait">'+esc(t.status)+'</span>':'')+'</div>').join('') + '</div>');
   if (kb.length) h += sec('band dark', head('AI 影音知識庫','把常見問題一次講清楚') + '<div class="tiles">' + kb.map(t => '<div class="tile"><b>'+esc(t.t)+'</b><p>'+esc(t.d)+'</p>'+(t.status?'<span class="bdg wait">'+esc(t.status)+'</span>':'')+'</div>').join('') + '</div>');
   h += sec('band light', head('常見問題','FAQ') + '<div class="faq">' + (c.faq||[]).map(f => '<details><summary>'+esc(f.q)+'</summary><p>'+br(f.a)+'</p></details>').join('') + '</div>');
   h += bookHTML();
-  setMeta('', c.mission, '', null, '/');
+  setMeta('', c.mission, SITE + '/assets/edit.jpg', null, '/');
   return h;
 }
 function founderSplit(){
   const c = C();
-  const photo = safeUrl(c.founder_photo_url) ? '<img src="'+esc(safeUrl(c.founder_photo_url))+'" alt="'+esc(c.founder_name)+'">' : H.poster('founder-home','person','4:5');
-  return '<section class="band founder-split"><div class="in fs"><div class="fsimg">'+photo+(!safeUrl(c.founder_photo_url) && H.mode !== 'public' ? '<span class="bdg wait">待上傳創辦人照片</span>' : '')+'</div><div class="fscopy"><p class="k">FOUNDER\'S STORY</p>'+paras(c.founder_home)+'<p class="sig"><b>'+esc(c.founder_name)+'</b><span>'+esc(c.founder_title_zh)+'</span></p><div class="cta"><a class="btn hot" href="#founder">閱讀完整故事</a>'+(c.founder_video_url || H.mode !== 'public' ? '<a class="btn" href="#founder-video">觀看創辦人訪談</a>' : '')+'</div></div></div></section>';
+  return '<section class="band fstory" data-illbox>' + illImg('founder_home') + '<div class="fsshade"></div><div class="in fsin"><div class="fstext"><p class="k">FOUNDER’S STORY</p><h2>'+esc(c.founder_home_title)+'</h2>'+paras(c.founder_home)+'<p class="sig2">'+esc(c.founder_name)+'｜'+esc(c.founder_title_zh)+'</p><div class="cta"><a class="btn hot" href="#founder">讀 Tingna 的故事</a></div></div></div>'+illTag('founder_home')+'</section>';
 }
 function plansHTML(){
   const c = C();
@@ -175,15 +178,17 @@ function btsWall(n){
 }
 function journeyMini(){
   const j = (H.D.journey||[]).filter(itemSeenJ).sort((a,b) => a.order - b.order);
-  return '<ol class="jmini">' + j.map(x => '<li class="'+x.state+'"><span>'+(x.date ? esc(fmtDate(x.date)) : (H.mode==='public'?'':'日期待補'))+'</span><b>'+esc(x.title)+'</b>'+(x.state==='planned'?'<em>預定</em>':'')+'</li>').join('') + '</ol>';
+  return '<ol class="jmini">' + j.map(x => '<li class="'+x.state+'"><span>'+(x.date ? esc(fmtDate(x.date)) : x.state==='origin' ? '起點' : (H.mode==='public'?'':'日期待補'))+'</span><b>'+esc(x.title)+'</b>'+(x.state==='planned'?'<em>預定</em>':'')+'</li>').join('') + '</ol>';
 }
 const itemSeenJ = (x) => !x.deleted_at && (H.mode !== 'public' || x.date || x.state === 'planned' || x.body);
 const itemSeenCase = (x) => !x.deleted_at && (H.mode !== 'public' || (!x.is_demo && x.status === 'published'));
 function caseCard(x){ return '<a class="case" href="#case-'+esc(x.slug)+'">'+imgOr(x.cover, x.id, x.motif, '16:9', x.title)+(x.is_demo && H.mode!=='public' ? '<span class="bdg demo">案例範本</span>' : '')+'<div><small>'+esc(x.template)+'</small><b>'+esc(x.title)+'</b></div></a>'; }
 function eventCard(e){
-  const up = e.date >= today();
-  return '<a class="evc" href="#event-'+esc(e.id)+'">'+imgOr(e.cover, e.id, 'stage', '16:9', e.title)+'<div><span class="bdg '+(up?'hot':'')+'">'+(up?'預定':'已舉辦')+'</span><b>'+esc(e.title)+'</b><small>'+esc(fmtDate(e.date))+(e.place?' · '+esc(e.place):'')+'</small></div></a>';
+  const up = e.date >= today(), d = String(e.date||'').split('-');
+  const top = safeUrl(e.cover) ? '<img src="'+esc(safeUrl(e.cover))+'" alt="'+esc(e.title)+'" loading="lazy">' : '<div class="evdate"><b>'+esc(d[1]||'')+'.'+esc(d[2]||'')+'</b><span>'+esc(d[0]||'')+'</span></div>';
+  return '<a class="evc" href="#event-'+esc(e.id)+'">'+top+'<div><span class="bdg '+(up?'hot':'')+'">'+(up?'預定':'已舉辦')+'</span><b>'+esc(e.title)+'</b><small>'+esc(e.summary||'')+'</small></div></a>';
 }
+
 
 /* ── 預約表單（帶入參考作品 ID） ── */
 H.bookRef = ''; H.bookNeed = '';
@@ -210,7 +215,7 @@ function bindBook(){
 /* 正式網站沒有後端：把填好的內容整理成訊息，讓訪客一鍵私訊或複製 */
 function contactBox(f, text){
   const c = C(), s = c.social || {}, ct = c.contact || {};
-  const fb = /^https:\/\/www\.facebook\.com\/([^/?#]+)/.exec(s.facebook || '');
+  const fb = c.inbox_messenger ? [0, c.inbox_messenger] : null;
   const links = [fb ? '<a class="btn hot" target="_blank" rel="noopener" href="https://m.me/' + esc(fb[1]) + '">用 Facebook 私訊送出</a>' : '', ct.line && /^https:\/\//.test(ct.line) ? '<a class="btn" target="_blank" rel="noopener" href="' + esc(ct.line) + '">用 LINE 送出</a>' : '', ct.email ? '<a class="btn" href="mailto:' + esc(ct.email) + '?subject=' + encodeURIComponent('HOULALA.WIN 預約諮詢') + '&body=' + encodeURIComponent(text) + '">寄 Email</a>' : ''].filter(Boolean).join('');
   let box = f.parentElement.querySelector('.sendbox'); if (!box) { box = document.createElement('div'); box.className = 'sendbox'; f.after(box); }
   box.innerHTML = '<p><b>最後一步：</b>按「複製訊息」，再用下面的方式傳給我們。</p><pre></pre><div class="cta"><button class="btn" type="button" data-copy="x">複製訊息</button>' + links + '</div>' + (ct.email ? '<p class="note">Email：' + esc(ct.email) + '</p>' : '');
@@ -220,20 +225,17 @@ function contactBox(f, text){
 
 /* ── 創辦人故事 ── */
 function pageFounder(){
-  const c = C(), pub = H.mode === 'public';
-  const ph = safeUrl(c.founder_photo_url), phm = safeUrl(c.founder_photo_mobile_url) || ph;
-  const vid = {id:'founder-v', motif:'person', aspect_ratio:'16:9', video_url:c.founder_video_url, subtitle_url:c.founder_video_subtitle, thumbnail_url:c.founder_video_poster, title:'創辦人訪談'};
-  const short = {id:'founder-s', motif:'person', aspect_ratio:'9:16', video_url:c.founder_short_url, thumbnail_url:'', title:'創辦人短版介紹'};
-  const fworks = H.works().filter(w => w.creator === 'Simon' || (w.tags||[]).includes('創辦人 Simon'));
-  const ftl = (H.D.ftl||[]).filter(x => !x.deleted_at).sort((a,b) => a.order - b.order);
-  let h = '<section class="fhero"><picture class="fhimg">'+(ph ? '<source media="(max-width:700px)" srcset="'+esc(phm)+'"><img src="'+esc(ph)+'" alt="'+esc(c.founder_name)+'">' : H.poster('founder-hero','person','16:9'))+'</picture><div class="fhshade"></div><div class="in fhcopy"><p class="k">FOUNDER\'S STORY・創辦人的故事</p><h1>'+br(c.founder_headline)+'</h1><p class="lead">'+br(c.founder_sub)+'</p><p class="sig"><b>'+esc(c.founder_name)+'</b><span>'+esc(c.founder_title)+'</span></p>'+(!ph && !pub ? '<span class="bdg wait">待上傳 Simon 真實形象照（桌面 16:9／手機 4:5）</span>' : '')+'</div></section>';
-  h += sec('band dark', head('創辦人訪談','為什麼是火辣辣') + '<div class="fvid" id="founder-video"><div>'+H.media(vid,{controls:true,play:true,empty:false})+(c.founder_video_url?'':'<p class="note">'+(pub?'':'品牌動態封面：尚未提供真人訪談影片（建議 60～180 秒、16:9）。')+'</p>')+'</div><div>'+H.media(short,{controls:true,play:true,empty:false})+(c.founder_short_url?'':(pub?'':'<p class="note">9:16 短版介紹待匯入</p>'))+'</div></div><div class="fsum"><h3>內容摘要</h3><p>'+br(c.founder_video_summary)+'</p>'+(c.founder_transcript?'<details><summary>訪談逐字稿</summary><div>'+paras(c.founder_transcript)+'</div></details>':'')+'<div class="share">'+shareBtns(SITE+'/founder','創辦人的故事｜HOULALA.WIN')+'</div></div>');
-  h += '<section class="band light story"><div class="in narrow">'+(!c.founder_story_confirmed && !pub ? '<span class="bdg wait">品牌草稿・待本人確認</span>' : '')+'<div class="storytext">'+paras(c.founder_story)+'</div></div></section>';
-  h += sec('band dark', head('經歷時間軸','一路走到火辣辣') + '<ol class="ftl">' + ftl.map((x,i) => '<li><div class="fy">'+(x.year?esc(x.year):(pub?'':'<span class="dim">年份待補</span>'))+'</div><div class="fb"><span class="nn">'+String(i+1).padStart(2,'0')+'</span><h3>'+esc(x.title)+'</h3>'+(x.body?'<p>'+br(x.body)+'</p>':(pub?'':'<p class="dim">故事內容待補</p>'))+(safeUrl(x.img)?'<img src="'+esc(safeUrl(x.img))+'" alt="'+esc(x.title)+'" loading="lazy">':'')+(/^https:\/\//.test(x.link||'')?'<a class="more" href="'+esc(x.link)+'" target="_blank" rel="noopener">相關連結 ↗</a>':'')+'</div></li>').join('') + '</ol>');
-  h += '<section class="beliefs">' + (c.beliefs||[]).map((b,i) => '<div class="bl">'+H.poster('belief'+i, ['person','stage','film'][i%3], '16:9')+'<p>'+esc(b)+'</p></div>').join('') + '</section>';
-  if (fworks.length) h += sec('band dark', head('創辦人作品','Simon 製作的短影音') + rail(fworks) + more('#portfolio','看作品集'));
-  h += sec('band ember', '<h2 class="big">'+br(c.founder_cta)+'</h2><div class="cta"><a class="btn" href="#portfolio">觀看我的作品</a><a class="btn" href="#top">了解火辣辣</a><a class="btn hot" href="#book">預約品牌諮詢</a></div>' + socialRow());
-  setMeta("創辦人的故事", (c.founder_sub||'').replace(/\n/g,''), '', {'@context':'https://schema.org','@type':'ProfilePage',mainEntity:{'@type':'Person',name:c.founder_name,jobTitle:c.founder_title,sameAs:Object.values(c.social||{}).filter(Boolean)}}, '/founder');
+  const c = C(); let n = 1;
+  const body = (c.founder_story||[]).map(b => {
+    if (b.h) return '<h2>'+esc(b.h)+'</h2>';
+    if (b.quote) return '<blockquote class="fq">'+esc(b.quote)+'</blockquote>';
+    if (b.fig) { const x = illOf(b.fig), im = illImg(b.fig); n++; return im ? '<figure class="ffig" data-illbox>'+im+'<figcaption>'+String(n).padStart(2,'0')+'　/　'+esc(x.caption||x.alt||'')+'　·　'+esc(x.label||'')+'</figcaption></figure>' : ''; }
+    return '<p'+(b.lead?' class="flead"':'')+'>'+br(b.p)+'</p>';
+  }).join('');
+  let h = '<section class="fhero2" data-illbox>'+illImg('founder_hero', true)+'<div class="fsshade"></div><div class="in fh2"><p class="k">FOUNDER’S STORY　/　TINGNA</p><h1>'+br(c.founder_headline)+'</h1><p class="sig2">'+esc(c.founder_name)+'｜'+esc(c.founder_title_zh)+'</p></div>'+illTag('founder_hero')+'</section>';
+  h += '<article class="fart"><div class="fartin"><p class="k">創辦人手記</p>'+body+'<p class="fsign">'+esc(c.founder_sign)+'</p></div></article>';
+  h += '<section class="fend"><div class="in"><p class="ftag">'+esc(c.founder_tagline)+'</p><div class="cta"><a class="btn hot" href="#book">'+esc(c.founder_cta)+'</a><a class="btn" href="#services">看三大服務</a></div><div class="share">'+shareBtns(SITE+'/founder/', c.founder_seo_title+'｜火辣辣 AI 影像工作室')+'</div></div></section>';
+  setMeta(c.founder_seo_title+'｜火辣辣 AI 影像工作室', c.founder_seo_desc, SITE+'/assets/album.jpg', {'@context':'https://schema.org','@type':'ProfilePage',name:c.founder_seo_title,description:c.founder_seo_desc,mainEntity:{'@type':'Person',name:c.founder_name,jobTitle:'創辦人',worksFor:{'@type':'Organization',name:'火辣辣 AI 影像工作室',alternateName:'HOULALA.WIN',url:SITE}}}, '/founder/');
   return h;
 }
 function socialRow(){ const s = C().social || {}; const L = [['facebook','Facebook'],['youtube','YouTube'],['instagram','Instagram'],['threads','Threads']].filter(([k]) => /^https:\/\//.test(s[k]||'')); return L.length ? '<p class="social">' + L.map(([k,n]) => '<a href="'+esc(s[k])+'" target="_blank" rel="noopener">'+n+' ↗</a>').join('') + '</p>' : ''; }
@@ -247,7 +249,7 @@ H.pf = {cat:'全部', q:'', year:'', sort:'order'};
 function pageWorks(){
   const ws = H.works(), f = H.pf;
   const years = [...new Set(ws.map(w => (w.production_date||w.published_at||'').slice(0,4)).filter(Boolean))].sort().reverse();
-  const filtered = ws.filter(w => (f.cat === '全部' || w.category === f.cat || (w.tags||[]).includes(f.cat) || (f.cat === '創辦人 Simon' && w.creator === 'Simon')) && (!f.q || (w.title + w.subtitle + w.description + (w.tags||[]).join(' ')).toLowerCase().includes(f.q.toLowerCase())) && (!f.year || (w.production_date||w.published_at||'').startsWith(f.year)))
+  const filtered = ws.filter(w => (f.cat === '全部' || w.category === f.cat || (w.tags||[]).includes(f.cat) || (f.cat === 'Simon' && w.creator === 'Simon')) && (!f.q || (w.title + w.subtitle + w.description + (w.tags||[]).join(' ')).toLowerCase().includes(f.q.toLowerCase())) && (!f.year || (w.production_date||w.published_at||'').startsWith(f.year)))
     .sort((a,b) => f.sort === 'new' ? String(b.production_date||b.published_at||'').localeCompare(String(a.production_date||a.published_at||'')) : f.sort === 'old' ? String(a.production_date||'9').localeCompare(String(b.production_date||'9')) : (a.display_order - b.display_order));
   const feat = ws.filter(w => w.featured).slice(0, 3);
   let h = '<section class="pfhead"><div class="in">'+head('PORTFOLIO','影音作品中心','短影音、品牌影片、AI 數位人、活動紀錄與人生故事。')+'</div></section>';
@@ -282,7 +284,11 @@ function pageWork(slug){
   setMeta(w.seo_title || w.title, w.seo_description || w.description || w.subtitle, w.og_image || w.thumbnail_url, ld, '/portfolio/' + w.slug);
   return h;
 }
-function comingSoon(){ setMeta('影音作品集'); return sec('band dark', '<p class="k">PORTFOLIO</p><h1>作品陸續上線中</h1><p class="lead">第一批作品正在製作與取得授權，完成後會在這裡公開。想先聊聊你的影片需求嗎？</p><div class="cta"><a class="btn hot" href="#book">預約品牌諮詢</a><a class="btn" href="#founder">認識創辦人</a></div>'); }
+function comingSoon(){
+  setMeta('影音作品集');
+  const keys = ['founder_hero','story_shop','story_class','story_edit'];
+  return '<section class="band cream"><div class="in">' + head('PORTFOLIO','作品陸續上線中','第一批客戶作品正在製作與取得授權。在那之前，先看看創辦人 Tingna 那部微電影的故事分鏡。') + '<div class="sb4">' + keys.map((k,i) => { const x = illOf(k) || {}; return '<a class="sbf" href="#founder" data-illbox>'+illImg(k)+illTag(k)+'<div><span>分鏡 '+String(i+1).padStart(2,'0')+'</span><b>'+esc(x.caption||x.alt||'')+'</b></div></a>'; }).join('') + '</div><div class="cta"><a class="btn hot" href="#founder">讀 Tingna 的故事</a><a class="btn" href="#book">預約諮詢</a></div></div></section>';
+}
 function notFound(){ setMeta('找不到頁面'); return sec('band dark', '<h1>找不到這個頁面</h1><p class="lead">作品可能尚未公開或已下架。</p><a class="btn hot" href="#portfolio">回作品集</a>'); }
 
 /* ── HOULALA REELS ── */
@@ -388,7 +394,7 @@ function pageShowcase(){
 function pageJourney(){
   const j = (H.D.journey||[]).filter(itemSeenJ).sort((a,b) => a.order - b.order);
   setMeta('品牌發展歷程','從一個想法，到一個讓更多人被看見的品牌。','',null,'/journey');
-  return '<section class="pfhead"><div class="in">'+head('OUR JOURNEY','從一個想法，\n到一個讓更多人被看見的品牌。')+'</div></section>' + sec('band dark', '<ol class="jt">' + j.map(x => '<li class="'+x.state+'"><div class="jd">'+(x.date?esc(fmtDate(x.date)):(H.mode==='public'?'':'<span class="dim">日期待補</span>'))+'</div><div class="jb"><h3>'+esc(x.title)+(x.state==='planned'?' <span class="bdg hot">預定</span>':x.state==='done'?' <span class="bdg ok">已完成</span>':'')+'</h3>'+(x.body?'<p>'+br(x.body)+'</p>':'')+(safeUrl(x.img)?'<img src="'+esc(safeUrl(x.img))+'" alt="" loading="lazy">':'')+(x.link?(/^#/.test(x.link)?'<a class="more" href="'+esc(x.link)+'">延伸閱讀 →</a>':/^https:\/\//.test(x.link)?'<a class="more" target="_blank" rel="noopener" href="'+esc(x.link)+'">延伸連結 ↗</a>':''):'')+'</div></li>').join('') + '</ol>');
+  return '<section class="pfhead"><div class="in">'+head('OUR JOURNEY','從一個想法，\n到一個讓更多人被看見的品牌。')+'</div></section>' + sec('band dark', '<ol class="jt">' + j.map(x => '<li class="'+x.state+'"><div class="jd">'+(x.date?esc(fmtDate(x.date)):x.state==='origin'?'起點':(H.mode==='public'?'':'<span class="dim">日期待補</span>'))+'</div><div class="jb"><h3>'+esc(x.title)+(x.state==='planned'?' <span class="bdg hot">預定</span>':x.state==='done'?' <span class="bdg ok">已完成</span>':'')+'</h3>'+(x.body?'<p>'+br(x.body)+'</p>':'')+(safeUrl(x.img)?'<img src="'+esc(safeUrl(x.img))+'" alt="" loading="lazy">':'')+(x.link?(/^#/.test(x.link)?'<a class="more" href="'+esc(x.link)+'">延伸閱讀 →</a>':/^https:\/\//.test(x.link)?'<a class="more" target="_blank" rel="noopener" href="'+esc(x.link)+'">延伸連結 ↗</a>':''):'')+'</div></li>').join('') + '</ol>');
 }
 
 /* ── 活動紀錄 ── */
