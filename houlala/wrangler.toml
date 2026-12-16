@@ -1,0 +1,10 @@
+# HOULALA.WIN 火辣辣 AI 影像工作室：對外行銷用的靜態網站（不含任何後台）
+# 部署：Cloudflare Workers Builds 連結 GitHub main（根目錄 /houlala），push 後自動 npx wrangler deploy。
+# 影片生成與內容管理在 Mac mini 的「火辣辣 AI 自媒體專案」，與這個網站獨立運作。
+name = "houlala"
+compatibility_date = "2026-11-01"
+account_id = "15a46f61a981ad12cdc2631cb04a5638"
+
+[assets]
+directory = "./site"
+not_found_handling = "single-page-application"
