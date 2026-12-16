@@ -12,27 +12,27 @@
 <meta property="og:description" content="網感模板、自動字幕、文字快剪、去浮水印、影片合併。影片不上傳，免費開始。">
 <meta property="og:locale" content="zh_TW">
 <meta name="theme-color" content="#0E0F12">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
 <nav class="nav"><div class="w">
-  <a class="logo" href="/"><i>H</i>Houlala</a>
+  <a class="logo" href="./"><i>H</i>Houlala</a>
   <span class="sp"></span>
   <a class="l" href="#pricing">方案</a>
   <a class="btn ghost" href="#" data-hl="login" data-hl-show="guest">登入</a>
-  <a class="btn ghost" href="/account/" data-hl-show="user" hidden>會員中心</a>
-  <a class="btn pri" href="/app/">開始剪輯</a>
+  <a class="btn ghost" href="account/" data-hl-show="user" hidden>會員中心</a>
+  <a class="btn pri" href="app/">開始剪輯</a>
 </div></nav>
 
 <header class="hero"><div class="w">
   <h1>手機打開網頁<br>就能剪出<em>網感</em>影片</h1>
   <p>不用下載 App。套模板、自動上字幕、刪字就剪片、去浮水印、多段影片合併，剪完直接存回手機。</p>
   <div class="cta">
-    <a class="btn pri big" href="/app/">免費開始剪輯</a>
+    <a class="btn pri big" href="app/">免費開始剪輯</a>
     <a class="btn big ghost" href="#pricing">看方案</a>
   </div>
   <small>影片只在你的手機瀏覽器裡處理，不會上傳到伺服器</small>
@@ -70,7 +70,7 @@
         <li class="no">文字快剪、刪停頓可試用預覽，匯出需付費</li>
       </ul>
       <a class="btn big" href="#" data-hl="register" data-hl-show="guest">免費註冊</a>
-      <a class="btn big" href="/app/" data-hl-show="user" hidden>開始剪輯</a>
+      <a class="btn big" href="app/" data-hl-show="user" hidden>開始剪輯</a>
     </div>
     <div class="plan pro">
       <h3>付費會員</h3>
@@ -87,7 +87,7 @@
       </ul>
       <a class="btn pri big" href="#" data-hl="upgrade" data-hl-show="guest">升級付費會員</a>
       <a class="btn pri big" href="#" data-hl="upgrade" data-hl-show="free" hidden>升級付費會員</a>
-      <a class="btn pri big" href="/account/" data-hl-show="pro" hidden>你已是付費會員</a>
+      <a class="btn pri big" href="account/" data-hl-show="pro" hidden>你已是付費會員</a>
     </div>
   </div>
   <p class="test" id="testNote" hidden>付款系統目前是測試模式（綠界測試環境），不會真的扣款。</p>
@@ -102,15 +102,15 @@
   <details><summary>匯出要等多久？</summary><p>匯出是邊播放邊錄製，影片多長大約就要等多久（調快速度會比較快）。匯出時請保持畫面開著、不要切到其他 App。</p></details>
   <details><summary>自動字幕準確嗎？</summary><p>語音辨識模型會在第一次使用時下載到手機（標準約 80 MB、高精準約 250 MB），之後會快取。說話清楚、背景安靜時效果較好，辨識完可以逐句修改。</p></details>
   <details><summary>可以用什麼方式付款？會自動續約嗎？</summary><p>透過綠界 ECPay 付款，可用信用卡、ATM 轉帳、超商代碼。一次付清一年，到期不會自動扣款，想續用再自行續約，剩餘天數會累加。</p></details>
-  <details><summary>可以退款嗎？</summary><p>付費會員是付款後立即開通的數位服務，依消費者保護法相關規定不適用七天猶豫期；但若因我們的問題導致無法使用，可依<a href="/terms/">服務條款</a>申請退款。</p></details>
+  <details><summary>可以退款嗎？</summary><p>付費會員是付款後立即開通的數位服務，依消費者保護法相關規定不適用七天猶豫期；但若因我們的問題導致無法使用，可依<a href="terms/">服務條款</a>申請退款。</p></details>
   <details><summary>去浮水印可以用在別人的影片嗎？</summary><p>請只處理你自己拍攝、擁有著作權或已取得授權的影片。移除他人影片的浮水印再發布，可能侵害著作權。</p></details>
 </div></section>
 
 <footer class="foot"><div class="w">
-  <div><a href="/app/">開始剪輯</a><a href="/account/">會員中心</a><a href="/terms/">服務條款</a><a href="/privacy/">隱私權政策</a></div>
+  <div><a href="app/">開始剪輯</a><a href="account/">會員中心</a><a href="terms/">服務條款</a><a href="privacy/">隱私權政策</a></div>
   <p style="margin-top:10px">© Houlala・<span id="op">Simon Chao（個人經營）</span></p>
 </div></footer>
-<script src="/auth.js"></script>
+<script src="auth.js"></script>
 <script>
 HL.ready.then(() => {
   document.getElementById('price').textContent = HL.cfg.price;

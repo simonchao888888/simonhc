@@ -120,3 +120,4 @@ textarea:focus,.inp:focus{border-color:var(--a)}
 .bar{height:8px;border-radius:5px;background:var(--p2);overflow:hidden;margin:10px 0 4px}
 .bar i{display:block;height:100%;width:0;background:var(--a);transition:width .2s}
 .foot a{color:var(--m)}
+.stage.wm .hint{top:auto;bottom:10px}

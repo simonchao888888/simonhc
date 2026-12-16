@@ -335,7 +335,13 @@ function drawText(c, str, o) {
   if (!str || !String(str).replace(/\*/g, '').trim()) return null;
   const size = o.size, ls = o.ls || 0;
   c.save(); c.font = `${o.weight || 700} ${size}px ${o.family || FONT}`; c.textBaseline = 'middle'; c.textAlign = 'left'; c.lineJoin = 'round'; c.miterLimit = 2;
-  const lines = wrap(c, str, o.maxW, ls), lh = size * (o.lh || 1.3), totalH = lines.length * lh;
+  let lines = wrap(c, str, o.maxW, ls);
+  // 避免最後一行只剩一兩個字：把每行寬度平均分配後重排
+  if (lines.length > 1 && !String(str).includes('\n') && lines[lines.length - 1].length <= 3) {
+    const tw = lines.reduce((s, l) => s + l.reduce((a, x) => a + cw(c, x.ch) + ls, 0), 0);
+    const re = wrap(c, str, Math.min(o.maxW, tw / lines.length * 1.12), ls); if (re.length === lines.length) lines = re;
+  }
+  const lh = size * (o.lh || 1.3), totalH = lines.length * lh;
   const widths = lines.map((l) => l.reduce((s, x) => s + cw(c, x.ch) + ls, 0) - ls), maxw = Math.max(...widths, 0);
   c.globalAlpha = o.alpha ?? 1;
   if (o.scale && o.scale !== 1) { c.translate(o.cx, o.cy); c.scale(o.scale, o.scale); c.translate(-o.cx, -o.cy); }
@@ -1001,7 +1007,7 @@ HL.onChange((u) => {
   if (!P.pro) { if (S.q === 1080) S.q = 720; }
   syncUI();
 });
-$('#acctBtn').addEventListener('click', () => { if (!HL.user) HL.openAuth('login'); else if (!HL.isPro()) HL.upgrade(); else location.href = '/account/'; });
+$('#acctBtn').addEventListener('click', () => { if (!HL.user) HL.openAuth('login'); else if (!HL.isPro()) HL.upgrade(); else location.href = HL.url('/account/'); });
 
 // ---------- 匯出 ----------
 let rec = null, sink = null, writeChain = Promise.resolve(), expCancel = false, outUrl = '', expMime = '';

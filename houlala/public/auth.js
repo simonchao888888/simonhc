@@ -1,25 +1,52 @@
 /* Houlala 會員：登入／註冊／升級視窗（首頁、會員頁、剪輯器共用） */
 'use strict';
 (() => {
-const HL = (window.HL = { user: null, cfg: null });
+const HL = (window.HL = { user: null, cfg: null, demo: false });
+HL.base = new URL('.', document.currentScript ? document.currentScript.src : location.href);
+HL.url = (p) => new URL(String(p).replace(/^\//, ''), HL.base).href;
 const subs = [];
 HL.onChange = (f) => { subs.push(f); if (HL.loaded) f(HL.user); };
 const emit = () => subs.forEach((f) => { try { f(HL.user); } catch (e) { console.error(e); } });
 HL.isPro = () => HL.user?.plan === 'pro';
 
+// 預覽模式：網站還沒有後端（例如放在 simonhc.com 預覽）時，會員與付款在這支手機上模擬
+const DKEY = 'hl:demo-user';
+function demoApi(path, data) {
+  const get = () => { try { return JSON.parse(localStorage.getItem(DKEY) || 'null'); } catch (e) { return null; } };
+  const set = (u) => { if (u) localStorage.setItem(DKEY, JSON.stringify(u)); else localStorage.removeItem(DKEY); return u; };
+  if (path === '/api/me') return { ok: true, user: get() };
+  if (path === '/api/register' || path === '/api/login') {
+    const email = String(data.email || '').trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new Error('Email 格式不正確');
+    if (String(data.password || '').length < 8) throw new Error('密碼至少 8 個字元');
+    return { ok: true, user: set({ email, plan: 'free', pro_until: null, has_password: true }) };
+  }
+  if (path === '/api/logout') { set(null); return { ok: true }; }
+  if (path === '/api/orders') return { ok: true, orders: [] };
+  if (path === '/api/password') return { ok: true };
+  if (path === '/api/pay/checkout') { const u = get(); if (u) set({ ...u, plan: 'pro', pro_until: Date.now() + 365 * 864e5 }); return { ok: true, demo: true }; }
+  throw new Error('預覽版不支援這個功能');
+}
 async function api(path, data) {
+  if (HL.demo) return demoApi(path, data);
   const opt = data === undefined ? { credentials: 'same-origin' } : { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) };
-  const r = await fetch(path, opt);
+  const r = await fetch(HL.url(path), opt);
   let j = {}; try { j = await r.json(); } catch (e) {}
   if (!r.ok || j.ok === false) throw new Error(j.error || `連線失敗（${r.status}）`);
   return j;
 }
 HL.api = api;
 HL.refresh = async () => { try { HL.user = (await api('/api/me')).user; } catch (e) { HL.user = null; } HL.loaded = true; emit(); return HL.user; };
-HL.ready = Promise.all([
-  HL.refresh(),
-  api('/api/config').then((j) => (HL.cfg = j)).catch(() => (HL.cfg = { price: 500, days: 365, payMode: 'unavailable', googleClientId: '' })),
-]).then(() => { emit(); return HL.user; });
+HL.ready = fetch(HL.url('/api/config'), { credentials: 'same-origin' })
+  .then((r) => (r.ok && /json/.test(r.headers.get('content-type') || '') ? r.json() : Promise.reject(0)))
+  .then((j) => (HL.cfg = j))
+  .catch(() => { HL.demo = true; HL.cfg = { price: 500, days: 365, payMode: 'demo', googleClientId: '', contact: '', operator: '' }; demoBanner(); })
+  .then(() => HL.refresh());
+function demoBanner() {
+  const m = document.createElement('meta'); m.name = 'robots'; m.content = 'noindex'; document.head.appendChild(m);
+  const go = () => { const b = document.createElement('div'); b.id = 'hl-demo'; b.style.cssText = 'flex:none;background:#2f6fd6;color:#fff;font:700 11.5px/1.4 "Noto Sans TC",system-ui,sans-serif;text-align:center;padding:calc(env(safe-area-inset-top) + 3px) 8px 3px'; b.textContent = '預覽版：會員與付款為模擬，正式站 houlala.win 上線後才會真的註冊、收款'; (document.querySelector('.app') || document.body).prepend(b); };
+  if (document.body) go(); else document.addEventListener('DOMContentLoaded', go);
+}
 
 // 免費 vs 付費功能對照（首頁價目表與升級視窗共用）
 HL.FEATURES = [
@@ -94,7 +121,7 @@ HL.openAuth = (mode = 'login', why = '', then = null) => {
     <form id="hl-f" novalidate>
       <label class="f">Email</label><input type="email" name="email" autocomplete="email" required>
       <label class="f">密碼${reg ? '（至少 8 個字元）' : ''}</label><input type="password" name="password" autocomplete="${reg ? 'new-password' : 'current-password'}" required minlength="8">
-      ${reg ? '<label class="ck"><input type="checkbox" name="agree">我已閱讀並同意 <a href="/terms/" target="_blank">服務條款</a> 與 <a href="/privacy/" target="_blank">隱私權政策</a></label>' : ''}
+      ${reg ? `<label class="ck"><input type="checkbox" name="agree">我已閱讀並同意 <a href="${HL.url('/terms/')}" target="_blank">服務條款</a> 與 <a href="${HL.url('/privacy/')}" target="_blank">隱私權政策</a></label>` : ''}
       <div class="er" id="hl-er"></div>
       <button class="b" type="submit">${reg ? '註冊並登入' : '登入'}</button>
     </form>
@@ -142,7 +169,8 @@ HL.upgrade = (why = '', renew = false) => {
     ${HL.featureTable()}
     ${HL.cfg?.payMode === 'stage' ? '<div class="test">付款系統目前是測試模式：會進入綠界測試頁，不會真的扣款。</div>' : ''}
     ${HL.cfg?.payMode === 'unavailable' ? '<div class="why">付款系統尚未開通，請稍後再試。</div>' : ''}
-    <label class="ck"><input type="checkbox" id="hl-ag">我同意 <a href="/terms/" target="_blank">服務條款</a>，了解付款後立即開通數位服務，依法不適用七天猶豫期（服務無法使用時可申請退款，見條款）。</label>
+    ${HL.cfg?.payMode === 'demo' ? '<div class="test">預覽版尚未串接金流：按下付款會直接模擬成付費會員，讓你看付費功能，不會扣款。</div>' : ''}
+    <label class="ck"><input type="checkbox" id="hl-ag">我同意 <a href="${HL.url('/terms/')}" target="_blank">服務條款</a>，了解付款後立即開通數位服務，依法不適用七天猶豫期（服務無法使用時可申請退款，見條款）。</label>
     <div class="er" id="hl-er"></div>
     <button class="b" id="hl-pay"${HL.cfg?.payMode === 'unavailable' ? ' disabled' : ''}>${HL.user ? `付款 NT$${price}` : '先免費註冊，再付款'}</button>
     <p style="margin-top:10px;text-align:center">可用信用卡、ATM 轉帳、超商代碼（綠界 ECPay 安全付款）</p>
@@ -156,6 +184,7 @@ HL.upgrade = (why = '', renew = false) => {
 HL.checkout = async () => {
   try {
     const j = await api('/api/pay/checkout', {});
+    if (j.demo) { close(); await HL.refresh(); HL.toast('（預覽）已模擬成付費會員'); return; }
     const f = document.createElement('form'); f.method = 'POST'; f.action = j.action; f.style.display = 'none';
     for (const [k, v] of Object.entries(j.params)) { const i = document.createElement('input'); i.type = 'hidden'; i.name = k; i.value = v; f.appendChild(i); }
     document.body.appendChild(f); f.submit();

@@ -12,7 +12,7 @@ const MSG = {
 if (q && MSG[q]) {
   const [m, bg, c] = MSG[q];
   $('#payMsg').innerHTML = `<div class="box" style="background:${bg};color:${c};border:0">${m}</div>`;
-  history.replaceState(null, '', '/account/');
+  history.replaceState(null, '', location.pathname);
 }
 async function orders() {
   try {
@@ -33,7 +33,7 @@ HL.onChange((u) => {
 });
 HL.ready.then(() => {
   document.querySelectorAll('.price').forEach((el) => (el.textContent = HL.cfg.price));
-  $('#testNote').hidden = HL.cfg.payMode !== 'stage';
+  $('#testNote').hidden = !['stage', 'demo'].includes(HL.cfg.payMode); if (HL.cfg.payMode === 'demo') $('#testNote').textContent = '預覽版：付款為模擬，不會扣款。';
 });
 $('#renew').onclick = () => HL.upgrade('續約會從目前到期日往後加一年。', true);
 $('#pw').onsubmit = async (e) => {
