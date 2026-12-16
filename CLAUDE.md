@@ -22,3 +22,8 @@
 - 引用改寫，直接引述少於 15 字；不繞過付費牆；不改 Simon 的形象照或公開實績；不猜社群帳號網址。
 - 不新增付費 API、不建立無限循環背景任務、不關閉安全權限；工作階段結束後不會有背景程式繼續跑，不要宣稱會。
 - 電子報與社群內容只產生草稿，不自動發布、不假裝寄送、不建立假訂閱名單。
+
+## Houlala 網感剪輯（houlala.win，`houlala/`）
+- 獨立的 Cloudflare Worker：`houlala/public/` 網頁（剪輯器 `/app/`），`houlala/src/` 會員與綠界付款 API，D1 `houlala`。部署見 `houlala/DEPLOY.md`、`.github/workflows/houlala-deploy.yml`。
+- 測試：`cd houlala && npm test`；`npm run dev` 後 `node test/api_e2e.mjs`。
+- 付款在 `ECPAY_MODE=stage`（綠界測試環境）期間不得宣稱已能正式收款；免費／付費功能表在 `public/auth.js` 的 `HL.FEATURES`，限制在 `public/app/app.js` 的 `plan()`／`proUsed()`，兩邊要一致。

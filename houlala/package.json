@@ -1,0 +1,6 @@
+{ "name": "houlala", "private": true, "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --env dev --local --port 8799",
+    "test": "node --test test/*.test.mjs"
+  },
+  "devDependencies": { "wrangler": "^4" } }
