@@ -21,7 +21,7 @@ H.mode = H.STATIC ? 'public' : (() => { try { return localStorage.getItem('houla
 /* 正式網站：沒有真實素材的區塊自動隱藏 */
 H.has = {
   works: () => H.works().length > 0,
-  reels: () => H.works().some(w => w.aspect_ratio === '9:16' || w.aspect_ratio === '4:5'),
+  reels: () => H.works().some(w => (w.aspect_ratio === '9:16' || w.aspect_ratio === '4:5') && w.video_url),
   showcase: () => H.mode !== 'public' || (C().showcase||[]).some(x => x.before || x.after),
   bts: () => H.mode !== 'public' || (C().bts||[]).some(x => x.img),
   cases: () => (H.D.cases||[]).some(x => !x.deleted_at && (H.mode !== 'public' || (!x.is_demo && x.status === 'published')))
@@ -30,18 +30,13 @@ H.setMode = (m) => { H.mode = m; try { localStorage.setItem('houlala.mode', m); 
 H.eff = (w) => (w.status === 'scheduled' && w.published_at && new Date(w.published_at) <= new Date()) ? 'published' : w.status;
 H.isPublic = (w) => !w.deleted_at && !w.is_demo && H.eff(w) === 'published' && (w.visibility === 'public') && w.rights_status === 'cleared' && (w.consent_status === 'cleared' || w.consent_status === 'not_required');
 H.whyNotPublic = (w) => { const r = []; if (w.deleted_at) r.push('已刪除'); if (w.is_demo) r.push('Demo 示意內容'); if (H.eff(w) !== 'published') r.push('狀態不是已發布'); if (w.visibility !== 'public') r.push('展示權限不是公開'); if (w.rights_status !== 'cleared') r.push('尚未取得使用授權'); if (!(w.consent_status === 'cleared' || w.consent_status === 'not_required')) r.push('尚未取得肖像／聲音同意'); return r; };
-const seen = (w) => H.mode === 'public' ? H.isPublic(w) : (!w.deleted_at && w.status !== 'archived');
+H.showDemo = !/(^|\.)houlala\.win$|\.workers\.dev$/.test(location.hostname) && !/[?&]demo=0/.test(location.search);
+const seen = (w) => H.isPublic(w) || (H.showDemo && w.is_demo && !w.deleted_at);
 H.works = () => H.D.works.filter(seen).sort((a,b) => (a.display_order||0) - (b.display_order||0));
 const itemSeen = (x) => H.mode === 'public' ? (x.status === 'published' && !x.is_demo && !x.deleted_at) : !x.deleted_at;
 
 /* 預覽標記：正式模式永遠不會出現 */
-H.badge = (w) => {
-  if (H.mode === 'public') return '';
-  if (w.is_demo) return '<span class="bdg demo">' + (w.video_url ? '示意作品' : '預覽素材') + '</span>';
-  if (!w.video_url) return '<span class="bdg wait">籌備中・待匯入</span>';
-  if (!H.isPublic(w)) return '<span class="bdg wait">未公開</span>';
-  return '';
-};
+H.badge = (w) => w.is_demo ? '<span class="bdg demo">Demo・' + esc(w.nature || '概念展示') + '</span>' : (w.nature && w.nature !== '正式作品' ? '<span class="bdg">' + esc(w.nature) + '</span>' : '');
 
 /* ── 原創品牌圖像：沒有正式素材時的電影感示意畫面（不含任何可辨識人物） ── */
 const PAL = [['#1c0905','#ff4a1c','#ffb38a'],['#0d0b0c','#d9300f','#ff9466'],['#160a04','#ff7a2e','#ffd2a8'],['#0a0707','#c4210a','#ff6a3d'],['#120806','#ff5a28','#ffc49c']];
@@ -111,6 +106,7 @@ function setMeta(title, desc, img, ld, path){
   set('meta[property="og:description"]','content', desc || '');
   set('meta[property="og:url"]','content', SITE + (path||'/'));
   if (img) set('meta[property="og:image"]','content', img);
+  const cn = $('link[rel="canonical"]'); if (cn) cn.href = SITE + (path||'/');
   let s = $('#ld'); if (!s) { s = document.createElement('script'); s.type = 'application/ld+json'; s.id = 'ld'; document.head.appendChild(s); }
   s.textContent = JSON.stringify(ld || {'@context':'https://schema.org','@type':'Organization',name:'HOULALA.WIN 火辣辣 AI 影像工作室',alternateName:'Houlala AI Studio',url:SITE,founder:{'@type':'Person',name:C().founder_name,url:SITE+'/founder/'}}).replace(/</g,'\\u003c');
 }
@@ -132,33 +128,43 @@ document.addEventListener('error', (e) => { const t = e.target; if (t && t.match
 function pageHome(){
   const c = C(), ws = H.works();
   const hero = (c.heroes || [])[0] || {};
-  const shorts = ws.filter(w => vert(w) && w.featured).concat(ws.filter(w => vert(w) && !w.featured)).slice(0, 10);
-  const pub = H.mode === 'public';
   const heroVid = safeUrl(c.hero_video_url);
+  /* 1 主視覺 */
   let h = '<section class="hero" id="top" data-illbox><div class="hbg">' + (heroVid ? '<video class="hvid on" muted loop playsinline autoplay preload="metadata" src="'+esc(heroVid)+'"></video>' : illImg('hero', true)) + '</div><div class="hshade"></div>' +
     '<div class="in hcopy"><p class="k">HOULALA.WIN・火辣辣 AI 影像工作室</p><h1>'+br(hero.title)+'</h1><p class="lead">'+br(hero.sub)+'</p>' +
-    '<div class="cta"><a class="btn hot" href="#services">了解三大服務</a><a class="btn" href="#book">預約諮詢</a></div></div>' + (heroVid ? '' : illTag('hero')) + '</section>';
-  h += '<section class="band cream" id="services"><div class="in">' + head('三大服務','我們能為你做的三件事') + '<div class="biz">' + (c.services||[]).map((s,i) => '<article class="bz bz'+i+'" data-illbox><div class="bzimg">'+(illImg(s.ill) || H.poster('svc'+i, s.motif, '16:9'))+illTag(s.ill)+'</div><div class="bzc"><span class="bzn">'+esc(s.k||String(i+1).padStart(2,'0'))+'</span><h3>'+esc(s.t)+'</h3><p>'+esc(s.d)+'</p><ul>'+(s.items||[]).map(x => '<li>'+esc(x)+'</li>').join('')+'</ul>'+(i===2?'<a class="btn hot sm" href="#events">看課程與活動</a>':'<a class="btn hot sm" href="#book" data-need="'+esc(s.t)+'">諮詢這項服務</a>')+'</div></article>').join('') + '</div></div></section>';
+    '<div class="cta">'+(ws.length?'<a class="btn hot" href="#portfolio">觀看影音作品</a>':'<a class="btn hot" href="#services">了解三大服務</a>')+'<a class="btn" href="#book">預約諮詢</a></div></div>' + (heroVid ? '' : illTag('hero')) + '</section>';
+  /* 2 精選影音作品 */
+  const sel = ws.filter(w => w.featured).concat(ws.filter(w => !w.featured)).slice(0, 6);
+  if (sel.length) h += '<section class="band dark" id="selected"><div class="in">' + head('HOULALA SELECTED WORKS','精選影音作品') + demoNote() + (sel.length < 4 ? '<div class="wrows">' + sel.map(wrow).join('') + '</div>' : wgrid(sel, 'sel')) + '<div class="cta ctr"><a class="btn" href="#portfolio">觀看全部作品</a></div></div></section>';
+  /* 3 三大服務 */
+  h += '<section class="band cream" id="services"><div class="in">' + head('三大服務','我們能為你做的三件事') + '<div class="biz">' + (c.services||[]).map((s,i) => '<article class="bz bz'+i+'" data-illbox><div class="bzimg">'+(illImg(s.ill) || H.poster('svc'+i, s.motif, '16:9'))+illTag(s.ill)+'</div><div class="bzc"><span class="bzn">'+esc(s.k||String(i+1).padStart(2,'0'))+'</span><h3>'+esc(s.t)+'</h3><p>'+esc(s.d)+'</p><ul>'+(s.items||[]).map(x => '<li>'+esc(x)+'</li>').join('')+'</ul><div class="cta"><a class="btn hot sm" href="#svc-'+(i+1)+'">了解服務內容</a><a class="btn sm ink" href="#book" data-need="'+esc(s.t)+'">預約諮詢</a></div></div></article>').join('') + '</div></div></section>';
+  /* 4 作品分類入口 */
+  const cats = H.CATS.map(k => [k, ws.filter(w => w.category === k)]).filter(x => x[1].length);
+  if (cats.length > 1) h += sec('band dark', head('作品分類','想看哪一種影片？') + '<div class="cattiles">' + cats.map(([k, l]) => '<a class="cattile" href="#portfolio" data-wcat="'+esc(k)+'">'+wcover(l[0])+'<span><b>'+esc(k)+'</b><small>'+l.length+' 支作品</small></span></a>').join('') + '</div>');
+  /* 5 Tingna 的故事 */
   h += founderSplit();
-  if (shorts.length) h += sec('band dark', head('精選作品','短影音作品牆') + rail(shorts) + more('#reels','看所有短影音'));
-  h += sec('band light', head('你是哪一種人','我們最常幫助的六種需求') + '<div class="needs">' + (c.needs||[]).map((n,i) => '<a class="need" href="#book" data-need="'+esc(n.t)+'"><span class="nn">'+String(i+1).padStart(2,'0')+'</span><b>'+esc(n.t)+'</b><p>'+esc(n.d)+'</p></a>').join('') + '</div>');
-  h += '<section class="band ember proc" data-illbox><div class="in procg"><div>' + head('短影音怎麼做','一小時訪談，一整個月的影音內容') + '<ol class="steps v">' + (c.process||[]).map((p,i) => '<li><span>'+(i+1)+'</span><b>'+esc(p.t)+'</b><p>'+esc(p.d)+'</p></li>').join('') + '</ol></div>' + illBox('process','procimg') + '</div></section>';
-  const sc = (c.showcase||[])[2] || (c.showcase||[])[0];
-  if (sc && H.has.showcase()) h += sec('band dark', head('AI 技術展示','看看 AI 能為你的影像做到什麼') + compareHTML(sc, 2) + more('#showcase','看全部 10 種展示'));
-  const cs = (H.D.cases||[]).filter(itemSeenCase).slice(0,3);
-  if (cs.length) h += sec('band light', head('案例故事','每一個案例，都是一個人的故事') + '<div class="cases">' + cs.map(caseCard).join('') + '</div>' + more('#cases','看所有案例'));
-  const evs = (H.D.events||[]).filter(itemSeen).sort((a,b) => a.date < b.date ? 1 : -1);
-  h += '<section class="band cream" id="academy"><div class="in">' + head('火辣辣 AI 學院','從零開始，學會做自己的 AI 短影音','不必會拍攝，也不必先露臉。課堂上直接動手做。') + '<div class="acg"><div><h3>課程會帶你走過的五步</h3><ol class="syl">' + (c.syllabus||[]).map((x,i) => '<li><span>'+String(i+1).padStart(2,'0')+'</span><div><b>'+esc(x.t)+'</b><p>'+esc(x.d)+'</p></div></li>').join('') + '</ol><p class="dim sm">實際課程內容以每場開課公告為準。</p></div><div><h3>分享會與活動</h3><div class="acad one">' + evs.slice(0,2).map(eventCard).join('') + '</div>' + more('#events','看活動紀錄') + '</div></div></div></section>';
-  if (H.has.bts()) h += sec('band light', head('幕後花絮','每一支影片背後，\n都有一群認真說故事的人。') + btsWall(5) + more('#bts','看幕後製作'));
   const lf = c.life_film || {};
-  h += '<section class="band film" data-illbox><div class="letter">' + (illImg('life_film') || H.poster('lifefilm','film','16:9')) + '<div class="lcopy"><p class="k">人生故事電影・'+esc(lf.status||'籌備中')+'</p><h2>'+br(lf.title)+'</h2><p class="lead">'+br(lf.sub)+'</p><div class="cta"><a class="btn hot" href="#founder">讀 Tingna 的故事</a><a class="btn" href="#book">聊聊我想留下的故事</a></div></div>'+illTag('life_film')+'</div></section>';
-  if (!pub || c.pricing_confirmed) h += sec('band dark', head('價格與方案', '選一個適合你的開始') + plansHTML());
-  else h += sec('band light', '<div class="askrow"><div>' + head('價格與方案','每個故事都不一樣，方案也是','告訴我們你的需求，我們會依內容與數量提供報價。') + '</div><a class="btn hot" href="#book">預約諮詢</a></div>');
-  h += sec('band cream', head('品牌發展歷程','從一部想拍給女兒看的電影開始') + journeyMini() + more('#journey','看完整歷程'));
-  const tl = items(c.tools), kb = items(c.knowledge);
-  if (tl.length) h += sec('band dark', head('免費 AI 工具','先自己動手試試看') + '<div class="tiles">' + tl.map(t => '<div class="tile"><b>'+esc(t.t)+'</b><p>'+esc(t.d)+'</p>'+(t.status?'<span class="bdg wait">'+esc(t.status)+'</span>':'')+'</div>').join('') + '</div>');
-  if (kb.length) h += sec('band dark', head('AI 影音知識庫','把常見問題一次講清楚') + '<div class="tiles">' + kb.map(t => '<div class="tile"><b>'+esc(t.t)+'</b><p>'+esc(t.d)+'</p>'+(t.status?'<span class="bdg wait">'+esc(t.status)+'</span>':'')+'</div>').join('') + '</div>');
+  h += '<section class="band film" data-illbox><div class="letter">' + (illImg('life_film') || H.poster('lifefilm','film','16:9')) + '<div class="lcopy"><p class="k">人生故事電影・'+esc(lf.status||'籌備中')+'</p><h2>'+br(lf.title)+'</h2><p class="lead">'+br(lf.sub)+'</p><div class="cta"><a class="btn hot" href="#founder">讀 Tingna 的故事</a><a class="btn" href="#svc-2">看故事影像服務</a></div></div>'+illTag('life_film')+'</div></section>';
+  /* 6 適合對象 */
+  h += sec('band light', head('適合對象','我們最常幫助的六種需求') + '<div class="needs">' + (c.needs||[]).map((n,i) => '<a class="need" href="#book" data-note="'+esc(n.t)+'"><span class="nn">'+String(i+1).padStart(2,'0')+'</span><b>'+esc(n.t)+'</b><p>'+esc(n.d)+'</p></a>').join('') + '</div>');
+  /* 7 製作流程 */
+  h += '<section class="band ember proc" data-illbox><div class="in procg"><div>' + head('製作流程','一小時訪談，一整個月的影音內容') + '<ol class="steps v">' + (c.process||[]).map((p,i) => '<li><span>'+(i+1)+'</span><b>'+esc(p.t)+'</b><p>'+esc(p.d)+'</p></li>').join('') + '</ol></div>' + illBox('process','procimg') + '</div></section>';
+  /* 8 真實客戶案例（沒有真實案例時不顯示） */
+  const cs = (H.D.cases||[]).filter(itemSeenCase).slice(0,3);
+  if (cs.length) h += sec('band light', head('客戶案例','每一個案例，都是一個人的故事') + '<div class="cases">' + cs.map(caseCard).join('') + '</div>' + more('#cases','看所有案例'));
+  const sc = (c.showcase||[])[2] || (c.showcase||[])[0];
+  if (sc && H.has.showcase()) h += sec('band dark', head('AI 技術展示','看看 AI 能為你的影像做到什麼') + compareHTML(sc, 2) + more('#showcase','看全部展示'));
+  /* 9 AI 短影音學院 */
+  const evs = (H.D.events||[]).filter(itemSeen).sort((a,b) => a.date < b.date ? 1 : -1);
+  h += '<section class="band cream" id="academy"><div class="in">' + head('火辣辣 AI 學院','從零開始，學會做自己的 AI 短影音','不必會拍攝，也不必先露臉。課堂上直接動手做。') + '<div class="acg"><div><h3>課程會帶你走過的五步</h3><ol class="syl">' + (c.syllabus||[]).map((x,i) => '<li><span>'+String(i+1).padStart(2,'0')+'</span><div><b>'+esc(x.t)+'</b><p>'+esc(x.d)+'</p></div></li>').join('') + '</ol><p class="dim sm">實際課程內容以每場開課公告為準。</p>' + more('#svc-3','看完整 14 單元課程架構') + '</div><div><h3>分享會與活動</h3><div class="acad one">' + evs.slice(0,2).map(eventCard).join('') + '</div>' + more('#events','看活動紀錄') + '</div></div></div></section>';
+  if (H.has.bts()) h += sec('band light', head('幕後花絮','每一支影片背後，\n都有一群認真說故事的人。') + btsWall(5) + more('#bts','看幕後製作'));
+  /* 10 合作方案 */
+  h += sec('band dark', head('合作方案','每個故事都不一樣，方案也是', c.pricing_confirmed ? '' : '費用依內容、數量與製作方式而定，告訴我們需求後提供報價。') + plansHTML(), 'plans');
+  /* 11 品牌活動及歷程 */
+  h += sec('band cream', head('品牌活動及歷程','從一部想拍給女兒看的電影開始') + journeyMini() + more('#journey','看完整歷程'));
+  /* 12 FAQ */
   h += sec('band light', head('常見問題','FAQ') + '<div class="faq">' + (c.faq||[]).map(f => '<details><summary>'+esc(f.q)+'</summary><p>'+br(f.a)+'</p></details>').join('') + '</div>');
+  /* 13 預約諮詢 */
   h += bookHTML();
   setMeta('', c.mission, SITE + '/assets/edit.jpg', null, '/');
   return h;
@@ -166,11 +172,6 @@ function pageHome(){
 function founderSplit(){
   const c = C();
   return '<section class="band fstory" data-illbox>' + illImg('founder_home') + '<div class="fsshade"></div><div class="in fsin"><div class="fstext"><p class="k">FOUNDER’S STORY</p><h2>'+esc(c.founder_home_title)+'</h2>'+paras(c.founder_home)+'<p class="sig2">'+esc(c.founder_name)+'｜'+esc(c.founder_title_zh)+'</p><div class="cta"><a class="btn hot" href="#founder">讀 Tingna 的故事</a></div></div></div>'+illTag('founder_home')+'</section>';
-}
-function plansHTML(){
-  const c = C();
-  return (H.mode !== 'public' && !c.pricing_confirmed ? '<p class="note">預覽：方案內容與價格尚未設定，請在後台「服務與方案」填寫並勾選「價格已確認」；未確認時正式網站只顯示「請洽詢」。</p>' : '') +
-    '<div class="plans">' + (c.plans||[]).map((p,i) => '<div class="plan'+(i===1?' hl':'')+'"><b>'+esc(p.name)+'</b><p class="price">'+esc(p.price)+'</p><small>'+esc(p.note)+'</small><ul>'+(p.items||[]).map(x => '<li>'+esc(x)+'</li>').join('')+'</ul><a class="btn'+(i===1?' hot':'')+'" href="#book" data-need="'+esc(p.name)+'">選擇這個方案</a></div>').join('') + '</div>';
 }
 function btsWall(n){
   const b = (C().bts||[]).slice(0, n||99);
@@ -191,14 +192,23 @@ function eventCard(e){
 
 
 /* ── 預約表單（帶入參考作品 ID） ── */
-H.bookRef = ''; H.bookNeed = '';
+function plansHTML(){
+  const c = C();
+  return '<div class="plans">' + (c.plans||[]).map(p => '<div class="plan"><b>'+esc(p.name)+'</b>'+(c.pricing_confirmed && p.price ? '<p class="price">'+esc(p.price)+'</p>' : '')+'<small>'+esc(p.note)+'</small><ul>'+(p.items||[]).map(x => '<li>'+esc(x)+'</li>').join('')+'</ul><a class="btn" href="#book" data-need="'+esc(p.svc||'')+'" data-note="'+esc(p.name)+'">詢價</a></div>').join('') + '</div>';
+}
+H.bookRef = ''; H.bookNeed = ''; H.bookNote = '';
 function bookHTML(){
   const c = C(), ref = H.D.works.find(w => w.id === H.bookRef);
-  return '<section class="band ember" id="book-sec"><div class="in book"><div>'+head('預約諮詢','讓我們一起，\n把你的故事變成影像。','留下聯絡方式，我們會在兩個工作天內與你聯繫。')+'</div><form id="bookf" class="form" novalidate>' +
-    (ref ? '<div class="refbox">參考作品：<b>'+esc(ref.title)+'</b>（'+esc(ref.id)+'）<button type="button" id="clrref" aria-label="移除參考作品">✕</button></div>' : '') +
+  const svcs = (c.services||[]).map(s => s.t).concat(['還不確定，想先聊聊']);
+  const types = [...new Set((c.services||[]).flatMap(s => s.open||[]).concat(['知識型短影音','AI 數位人影片','活動紀錄']))];
+  const opt = (arr, cur) => '<option value="">請選擇</option>' + arr.map(x => '<option'+(cur===x?' selected':'')+'>'+esc(x)+'</option>').join('');
+  const line = c.contact && /^https:\/\//.test(c.contact.line||'') ? '<p class="alt">也可以直接 <a href="'+esc(c.contact.line)+'" target="_blank" rel="noopener">加 LINE 詢問</a>。</p>' : '';
+  return '<section class="band ember" id="book-sec"><div class="in book"><div>'+head('預約諮詢','讓我們一起，\n把你的故事變成影像。','留下聯絡方式與需求，我們會盡快與你聯繫。')+line+'</div><form id="bookf" class="form" novalidate>' +
+    (ref ? '<div class="refbox">參考作品：<b>'+esc(ref.title)+'</b><button type="button" id="clrref" aria-label="移除參考作品">✕</button></div>' : '') +
     '<label>姓名<input name="name" required autocomplete="name"></label><label>電話、LINE 或 Email<input name="contact" required></label>' +
-    '<label>需求類型<select name="need"><option value="">請選擇</option>'+(c.needs||[]).map(n => '<option'+(H.bookNeed===n.t?' selected':'')+'>'+esc(n.t)+'</option>').join('')+(c.plans||[]).map(p => '<option'+(H.bookNeed===p.name?' selected':'')+'>'+esc(p.name)+'</option>').join('')+'</select></label>' +
-    '<label>想做什麼樣的影片<textarea name="msg" rows="3"></textarea></label><label class="chk"><input type="checkbox" name="agree" required> 我同意火辣辣使用以上資料與我聯繫</label><button class="btn hot" type="submit">送出預約</button><p class="fmsg" role="status"></p></form></div></section>';
+    '<div class="two"><label>客戶身分類型<select name="who">'+opt(c.identities||[], '')+'</select></label><label>需要的服務<select name="need">'+opt(svcs, H.bookNeed)+'</select></label></div>' +
+    '<details class="opt"'+(H.bookNote||ref?' open':'')+'><summary>補充更多（選填）</summary><div class="two"><label>影片類型<select name="type">'+opt(types, '')+'</select></label><label>預計數量<input name="qty" placeholder="例如：每月 8 支、單支"></label></div><div class="two"><label>預算範圍<select name="budget">'+opt(c.budgets||[], '')+'</select></label><label>參考作品<input name="refx" placeholder="作品名稱或網址" value="'+esc(ref ? ref.title : '')+'"></label></div><label>需求說明<textarea name="msg" rows="3">'+esc(H.bookNote ? '我想了解：' + H.bookNote : '')+'</textarea></label></details>' +
+    '<label class="chk"><input type="checkbox" name="agree" required> 我同意火辣辣使用以上資料與我聯繫</label><button class="btn hot" type="submit">送出預約</button><p class="fmsg" role="status"></p></form></div></section>';
 }
 function bindBook(){
   const f = $('#bookf'); if (!f) return;
@@ -206,8 +216,10 @@ function bindBook(){
   f.addEventListener('submit', async (e) => {
     e.preventDefault(); const d = Object.fromEntries(new FormData(f)); const m = $('.fmsg', f);
     if (!d.name || !d.contact || !d.agree) { m.textContent = '請填寫姓名、聯絡方式並勾選同意。'; return; }
-    if (H.STATIC) { const ref = H.D.works.find(w => w.id === H.bookRef); contactBox(f, ['【HOULALA.WIN 預約諮詢】', '姓名：' + d.name, '聯絡方式：' + d.contact, d.need ? '需求：' + d.need : '', ref ? '參考作品：' + ref.title + '（' + ref.id + '）' : '', d.msg ? '想做的影片：' + d.msg : ''].filter(Boolean).join('\n')); return; }
-    try { await H.put('leads', {id:H.uid('lead'), name:d.name, contact:d.contact, need:d.need, msg:d.msg, ref_work_id:H.bookRef, source:location.hash||'#', status:'new'}); f.reset(); m.textContent = '已收到預約，我們會盡快與你聯繫。' + (H.bookRef ? '（已附上你喜歡的參考作品）' : ''); H.bookRef = ''; }
+    m.textContent = '';
+    const rows = [['姓名', d.name], ['聯絡方式', d.contact], ['身分', d.who], ['需要的服務', d.need], ['影片類型', d.type], ['預計數量', d.qty], ['預算範圍', d.budget], ['參考作品', d.refx], ['需求說明', d.msg]].filter(r => r[1]);
+    if (H.STATIC) { contactBox(f, ['【HOULALA.WIN 預約諮詢】'].concat(rows.map(r => r[0] + '：' + r[1])).join('\n')); return; }
+    try { await H.put('leads', {id:H.uid('lead'), name:d.name, contact:d.contact, who:d.who, need:d.need, type:d.type, qty:d.qty, budget:d.budget, ref:d.refx, msg:d.msg, ref_work_id:H.bookRef, source:location.hash||'#', status:'new'}); f.reset(); m.textContent = '已收到預約，我們會盡快與你聯繫。'; H.bookRef = ''; }
     catch(err){ m.textContent = '目前無法送出（' + (err.code||'錯誤') + '），請改用社群私訊聯繫。'; }
   });
 }
@@ -245,43 +257,135 @@ function shareBtns(url, text){
 }
 
 /* ── 作品集 ── */
-H.pf = {cat:'全部', q:'', year:'', sort:'order'};
+/* ════════ V6：HOULALA ORIGINALS 作品館 ════════ */
+const vtype = (w) => { const u = String(w.video_url||''); if (!u) return ''; if (/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)[\w-]{11}/.test(u)) return 'youtube'; if (/^https:\/\//.test(u) && !/\.(mp4|webm|mov)(\?|$)/i.test(u)) return 'external'; return safeUrl(u) ? 'file' : ''; };
+const ytId = (u) => (String(u).match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([\w-]{11})/) || [])[1] || '';
+H.vtype = vtype;
+const wurl = (w) => SITE + '/portfolio/' + w.slug + '/';
+const wcover = (w, big) => { const u = safeUrl(big ? w.thumbnail_url : (w.thumbnail_small || w.thumbnail_url)); return u ? '<img src="'+esc(u)+'" alt="'+esc(w.title)+'" loading="lazy" decoding="async">' : H.poster(w.id, w.motif, big ? '16:9' : '4:5'); };
+const wline = (w) => [w.category, w.industry].filter(Boolean).map(esc).join(' · ');
+const wcard = (w) => { const t = vtype(w), pv = t === 'file' ? safeUrl(w.preview_url || w.video_url) : '';
+  return '<a class="wc" href="#work-'+esc(w.slug)+'"'+(t?' data-play="'+esc(w.id)+'"':'')+(pv?' data-pv="'+esc(pv)+'"':'')+'><div class="wcm">'+wcover(w)+(t?'<span class="wplay" aria-hidden="true">▶</span>':'')+(t && w.duration?'<span class="wdur">'+fmtDur(w.duration)+'</span>':'')+(w.featured?'<span class="wfeat">精選</span>':'')+H.badge(w)+'</div><div class="wct"><b>'+esc(w.title)+'</b>'+(w.subtitle?'<p>'+esc(w.subtitle)+'</p>':'')+'<small>'+wline(w)+'</small>'+(t?'':'<span class="wview">'+(w.is_demo?'查看概念':'查看作品')+' →</span>')+'</div></a>'; };
+const wrow = (w) => { const t = vtype(w);
+  return '<article class="wrow"><a class="wrm" href="#work-'+esc(w.slug)+'"'+(t?' data-play="'+esc(w.id)+'"':'')+'>'+wcover(w, true)+(t?'<span class="wplay" aria-hidden="true">▶</span>':'')+(t && w.duration?'<span class="wdur">'+fmtDur(w.duration)+'</span>':'')+'</a><div class="wrc">'+H.badge(w)+'<p class="k">'+wline(w)+'</p><h3>'+esc(w.title)+'</h3>'+(w.subtitle?'<p class="lead">'+esc(w.subtitle)+'</p>':'')+'<div class="cta">'+(t?'<button class="btn hot" data-play="'+esc(w.id)+'">▶ 播放作品</button>':'')+'<a class="btn" href="#work-'+esc(w.slug)+'">'+(w.is_demo && !t?'查看概念':'作品介紹')+'</a></div></div></article>'; };
+const wgrid = (list, cls) => '<div class="wgrid'+(cls?' '+cls:'')+'">' + list.map(wcard).join('') + '</div>';
+const demoNote = () => H.showDemo ? '<p class="pvnote">預覽模式：標示「Demo」的作品是版面示意，不是真實客戶作品；正式網站 houlala.win 不會顯示。</p>' : '';
+
+H.pf = {cat:'全部作品', ind:'', n:12};
 function pageWorks(){
   const ws = H.works(), f = H.pf;
-  const years = [...new Set(ws.map(w => (w.production_date||w.published_at||'').slice(0,4)).filter(Boolean))].sort().reverse();
-  const filtered = ws.filter(w => (f.cat === '全部' || w.category === f.cat || (w.tags||[]).includes(f.cat) || (f.cat === 'Simon' && w.creator === 'Simon')) && (!f.q || (w.title + w.subtitle + w.description + (w.tags||[]).join(' ')).toLowerCase().includes(f.q.toLowerCase())) && (!f.year || (w.production_date||w.published_at||'').startsWith(f.year)))
-    .sort((a,b) => f.sort === 'new' ? String(b.production_date||b.published_at||'').localeCompare(String(a.production_date||a.published_at||'')) : f.sort === 'old' ? String(a.production_date||'9').localeCompare(String(b.production_date||'9')) : (a.display_order - b.display_order));
-  const feat = ws.filter(w => w.featured).slice(0, 3);
-  let h = '<section class="pfhead"><div class="in">'+head('PORTFOLIO','影音作品中心','短影音、品牌影片、AI 數位人、活動紀錄與人生故事。')+'</div></section>';
-  if (feat.length) h += '<section class="feat"><div class="fscroll" id="featrail">' + feat.map(w => '<article class="fslide"><a href="#work-'+esc(w.slug)+'" class="fsm">'+H.media(Object.assign({}, w, {aspect_ratio:'16:9'}),{muted:true,loop:true,empty:true})+'</a><div class="fsc"><p class="k">Featured Production・本月精選</p>'+H.badge(w)+'<h2>'+esc(w.title)+'</h2><p>'+esc(w.subtitle || w.description || '')+'</p><small>'+esc(w.service_type)+(w.duration?' · '+fmtDur(w.duration):'')+'</small><div class="cta"><a class="btn hot" href="#work-'+esc(w.slug)+'">觀看作品</a><a class="btn" href="#book" data-ref="'+esc(w.id)+'">製作同類型影片</a></div></div></article>').join('') + '</div>'+(feat.length>1?'<div class="fnav"><button data-fs="-1" aria-label="上一支">←</button><button data-fs="1" aria-label="下一支">→</button></div>':'')+'</section>';
-  h += '<section class="band dark"><div class="in"><div class="filters"><div class="chips">' + ['全部'].concat(H.CATS).map(c => '<button class="chip'+(f.cat===c?' on':'')+'" data-cat="'+esc(c)+'">'+esc(c)+'</button>').join('') + '</div><div class="frow"><input id="pfq" type="search" placeholder="搜尋作品" value="'+esc(f.q)+'" aria-label="搜尋作品"><select id="pfy" aria-label="年份"><option value="">全部年份</option>'+years.map(y => '<option'+(f.year===y?' selected':'')+'>'+y+'</option>').join('')+'</select><select id="pfs" aria-label="排序"><option value="order">精選排序</option><option value="new"'+(f.sort==='new'?' selected':'')+'>最新優先</option><option value="old"'+(f.sort==='old'?' selected':'')+'>最早優先</option></select></div></div>';
-  const filtering = f.cat !== '全部' || f.q || f.year || f.sort !== 'order';
-  if (filtering) h += '<p class="count">'+filtered.length+' 件作品</p><div class="grid">' + filtered.map(w => card(w)).join('') + '</div>' + (!filtered.length ? '<p class="empty">沒有符合條件的作品。</p>' : '');
-  else {
-    const groups = [['短影音精選', w => vert(w) && w.category !== 'AI 數位人', '#reels'], ['完整品牌影片', w => !vert(w) && ['企業形象','專業知識','業務行銷','房地產','金融理財','AI 教學'].includes(w.category)], ['AI 數位人作品', w => w.category === 'AI 數位人'], ['課程與活動紀錄', w => w.category === '活動紀錄'], ['人生故事電影', w => w.category === '人生故事']];
-    groups.forEach(([t, fn, link]) => { const l = ws.filter(fn); if (l.length) h += '<div class="grp"><h2>'+esc(t)+(t==='人生故事電影'&&H.mode!=='public'?' <span class="bdg wait">籌備中</span>':'')+'</h2>'+rail(l)+(link?more(link,'沉浸式瀏覽'):'')+'</div>'; });
-  }
-  h += '</div></section>';
-  setMeta('影音作品集','火辣辣 AI 影像工作室的短影音、品牌影片、AI 數位人與活動紀錄作品。','',{'@context':'https://schema.org','@type':'CollectionPage',name:'影音作品集',url:SITE+'/portfolio'},'/portfolio');
+  const feat = ws.find(w => w.featured) || ws[0], ft = vtype(feat);
+  const cats = ['全部作品','精選作品'].concat(H.CATS).filter(c => c === '全部作品' || (c === '精選作品' ? ws.some(w => w.featured) && ws.length > 1 : ws.some(w => w.category === c)));
+  const inds = H.INDS.filter(i => ws.some(w => w.industry === i));
+  if (!cats.includes(f.cat)) f.cat = '全部作品'; if (f.ind && !inds.includes(f.ind)) f.ind = '';
+  const list = ws.filter(w => (f.cat === '全部作品' || (f.cat === '精選作品' ? w.featured : w.category === f.cat)) && (!f.ind || w.industry === f.ind));
+  const few = ws.length < 4;
+  let h = '<section class="ohero" data-illbox><div class="obg">'+wcover(feat, true)+'</div><div class="oshade"></div><div class="in ocopy"><p class="k">HOULALA ORIGINALS</p><h1>火辣辣影像作品館</h1><p class="otag">每一支影片的背後，都有一個值得被看見的故事。</p><p class="lead">從個人品牌、企業形象到人生故事，我們透過 AI 與影像創作，讓每一個值得記住的瞬間被看見。</p>' +
+    '<div class="ofeat"><p class="k">精選作品'+(feat.is_demo?'・Demo':'')+'</p><b>'+esc(feat.title)+'</b>'+(feat.subtitle?'<span>'+esc(feat.subtitle)+'</span>':'')+'<div class="cta">'+(ft?'<button class="btn hot" data-play="'+esc(feat.id)+'">▶ 播放作品</button>':'')+'<a class="btn" href="#work-'+esc(feat.slug)+'">'+(ft?'作品介紹':'查看概念')+'</a></div></div></div></section>';
+  h += '<section class="band dark"><div class="in wide">' + demoNote();
+  if (cats.length > 2 || inds.length > 1) h += '<div class="wfil">' + (cats.length > 2 ? '<div class="chips" role="group" aria-label="作品分類">' + cats.map(c => '<button class="chip'+(f.cat===c?' on':'')+'" data-wcat="'+esc(c)+'">'+esc(c)+'</button>').join('') + '</div>' : '') + (inds.length > 1 ? '<div class="chips ind" role="group" aria-label="產業"><span class="fl">產業</span><button class="chip sm'+(!f.ind?' on':'')+'" data-wind="">全部</button>' + inds.map(c => '<button class="chip sm'+(f.ind===c?' on':'')+'" data-wind="'+esc(c)+'">'+esc(c)+'</button>').join('') + '</div>' : '') + '</div>';
+  if (few) h += '<div class="wrows">' + list.map(wrow).join('') + '</div><div class="wsoon"><div><h2 class="h3">更多作品製作與授權中</h2><p>每一支作品都會在取得當事人同意後才公開。想先了解我們能為你做什麼，歡迎直接聊聊。</p></div><div class="cta"><a class="btn hot" href="#book">預約諮詢</a><a class="btn" href="#events">看活動紀錄</a></div></div>';
+  else h += '<p class="count">共 '+list.length+' 支作品</p>' + (list.length ? wgrid(list.slice(0, f.n)) : '<p class="empty">這個分類目前沒有作品。</p>') + (list.length > f.n ? '<div class="cta ctr"><button class="btn" data-more>載入更多作品（還有 '+(list.length - f.n)+' 支）</button></div>' : '');
+  h += '</div></section>' + bookHTML();
+  setMeta('HOULALA ORIGINALS 火辣辣影像作品館｜AI 短影音與品牌影像作品','每一支影片的背後，都有一個值得被看見的故事。火辣辣 AI 影像工作室的個人品牌短影音、AI 數位人、人物故事、企業品牌影片與活動紀錄作品。', '', {'@context':'https://schema.org','@graph':[{'@type':'CollectionPage',name:'HOULALA ORIGINALS 火辣辣影像作品館',url:SITE+'/portfolio/'},crumbs([['作品館','/portfolio/']])]}, '/portfolio/');
+  return h;
+}
+const crumbs = (arr) => ({'@type':'BreadcrumbList',itemListElement:[['首頁','/']].concat(arr).map((x,i) => ({'@type':'ListItem',position:i+1,name:x[0],item:SITE+x[1]}))});
+const isoDur = (s) => s ? 'PT'+Math.floor(s/60)+'M'+Math.round(s%60)+'S' : undefined;
+const absUrl = (u) => !u ? '' : /^https:/.test(u) ? u : SITE + '/' + String(u).replace(/^\//,'');
+H.workLd = (w) => { const t = vtype(w), g = [crumbs([['作品館','/portfolio/'],[w.title,'/portfolio/'+w.slug+'/']])];
+  if (t && !w.is_demo) g.unshift({'@type':'VideoObject',name:w.title,description:w.seo_description||w.description||w.subtitle||w.title,thumbnailUrl:absUrl(w.thumbnail_url)||undefined,uploadDate:w.published_at||undefined,duration:isoDur(w.duration),contentUrl:t==='file'?absUrl(w.video_url):undefined,embedUrl:t==='youtube'?'https://www.youtube.com/embed/'+ytId(w.video_url):undefined,url:wurl(w)});
+  return {'@context':'https://schema.org','@graph':g}; };
+
+/* 作品獨立頁 /portfolio/[slug] */
+function wmedia(w){
+  const t = vtype(w), cls = 'media r' + String(w.aspect_ratio||'16:9').replace(':','x');
+  if (t === 'file') return H.media(Object.assign({video_source:'upload'}, w), {controls:true, play:true});
+  if (t === 'youtube') return '<div class="'+cls+'"><div class="cov">'+wcover(w, true)+'</div><button class="playbtn" data-yt="'+esc(ytId(w.video_url))+'" aria-label="播放影片">▶</button></div>';
+  if (t === 'external') return '<div class="'+cls+'"><div class="cov">'+wcover(w, true)+'</div><a class="extlink" href="'+esc(w.video_url)+'" target="_blank" rel="noopener">前往觀看 ↗</a></div>';
+  return '<div class="'+cls+' still"><div class="cov">'+wcover(w, true)+'</div></div>';
+}
+function pageWork(slug){
+  const w = H.D.works.find(x => x.slug === slug && seen(x));
+  if (!w) return notFound();
+  const t = vtype(w), url = wurl(w);
+  const rel = H.works().filter(x => x.id !== w.id && (x.category === w.category || x.industry === w.industry)).slice(0, 6);
+  const rows = [['影片長度', t ? fmtDur(w.duration) : ''], ['影片比例', t ? w.aspect_ratio : ''], ['分類', w.category], ['產業', w.industry], ['作品性質', w.nature], ['發布日期', fmtDate(w.published_at)]].filter(r => r[1]);
+  const blocks = [['故事背景', w.background], [w.client_name ? '客戶需求' : '創作目的', w.need], ['創意發想', w.strategy], ['製作方式', w.method], ['AI 技術應用', w.ai_tech]].filter(b => b[1]);
+  let h = '<section class="wk"><div class="in"><nav class="crumb" aria-label="麵包屑"><a href="#">首頁</a><span>/</span><a href="#portfolio">作品館</a><span>/</span><b>'+esc(w.title)+'</b></nav><div class="wkg"><div class="wkm">'+wmedia(w)+'</div><div class="wkc">'+H.badge(w)+'<p class="k">'+wline(w)+'</p><h1>'+esc(w.title)+'</h1>'+(w.subtitle?'<p class="lead">'+esc(w.subtitle)+'</p>':'')+(w.description?'<p>'+br(w.description)+'</p>':'')+'<div class="cta"><a class="btn hot" href="#book" data-ref="'+esc(w.id)+'" data-need="'+esc(w.service)+'">我也想製作這類影片</a></div><div class="share">'+shareBtns(url, w.title)+'</div></div></div></div></section>';
+  h += sec('band light', '<div class="narrow">' + blocks.map(b => '<h2 class="h3">'+b[0]+'</h2><p>'+br(b[1])+'</p>').join('') + '<h2 class="h3">成品規格</h2><dl class="spec">'+rows.map(r => '<div><dt>'+r[0]+'</dt><dd>'+esc(r[1])+'</dd></div>').join('')+'</dl></div>');
+  if (rel.length) h += sec('band dark', head('相關作品','你可能也想看') + wgrid(rel, 'rel'));
+  h += bookHTML();
+  setMeta(w.seo_title || (w.title + '｜火辣辣影像作品館'), w.seo_description || w.description || w.subtitle, absUrl(w.thumbnail_url), H.workLd(w), '/portfolio/' + w.slug + '/');
   return h;
 }
 
-/* ── 作品詳細頁（永久網址 /portfolio/[slug]） ── */
-function pageWork(slug){
-  const w = H.D.works.find(x => x.slug === slug && !x.deleted_at);
-  if (!w || (H.mode === 'public' && !H.isPublic(w) && w.visibility !== 'unlisted')) return notFound();
-  const rel = H.works().filter(x => x.id !== w.id && (x.category === w.category || (x.tags||[]).some(t => (w.tags||[]).includes(t)))).slice(0, 6);
-  const url = SITE + '/portfolio/' + w.slug;
-  const rows = [['發布日期', fmtDate(w.published_at || w.production_date)], ['影片長度', fmtDur(w.duration)], ['影片比例', w.aspect_ratio], ['製作類型', w.service_type], ['產業別', w.industry], ['分類', w.category]].filter(r => r[1]);
-  const blocks = [['作品背景', w.background], ['客戶需求', w.need], ['創意策略', w.strategy], ['製作方式', w.method], ['AI 技術應用', w.ai_tech]].filter(b => b[1]);
-  let h = '<section class="wk"><div class="in wkg"><div class="wkm">'+H.media(w,{controls:true,play:true})+'</div><div class="wkc">'+H.badge(w)+'<p class="k">'+esc(w.category)+'</p><h1>'+esc(w.title)+'</h1>'+(w.subtitle?'<p class="lead">'+esc(w.subtitle)+'</p>':'')+(w.description?'<p>'+br(w.description)+'</p>':'')+'<dl class="spec">'+rows.map(r => '<div><dt>'+r[0]+'</dt><dd>'+esc(r[1])+'</dd></div>').join('')+'</dl><div class="cta"><a class="btn hot" href="#book" data-ref="'+esc(w.id)+'">我也想製作這樣的影片</a></div><div class="share">'+shareBtns(url, w.title)+'</div></div></div></section>';
-  if (blocks.length || w.transcript) h += sec('band light', '<div class="narrow">' + blocks.map(b => '<h2 class="h3">'+b[0]+'</h2><p>'+br(b[1])+'</p>').join('') + (w.transcript ? '<details class="ts"><summary>影片逐字稿</summary><div>'+paras(w.transcript)+'</div></details>' : '') + '</div>');
-  else if (H.mode !== 'public') h += sec('band light', '<div class="narrow"><p class="dim">作品背景、客戶需求、創意策略、製作方式、AI 技術應用與逐字稿尚未填寫，可在後台「影音管理」編輯。</p></div>');
-  if (rel.length) h += sec('band dark', head('相關作品','你可能也喜歡') + rail(rel));
-  const svc = (C().services||[]).find(s => (w.service_type||'').includes(s.t.slice(0,2))) || (C().services||[])[0];
-  if (svc) h += sec('band ember', '<p class="k">相關服務</p><h2>'+esc(svc.t)+'</h2><p class="lead">'+esc(svc.d)+'</p><a class="btn" href="#book" data-ref="'+esc(w.id)+'">預約製作</a>');
-  const ld = {'@context':'https://schema.org','@type':'VideoObject',name:w.title,description:w.seo_description||w.description||w.subtitle||w.title,thumbnailUrl:[w.og_image||w.thumbnail_url||''].filter(x => /^https:/.test(x)),uploadDate:w.published_at||w.production_date||undefined,duration:w.duration?'PT'+Math.floor(w.duration/60)+'M'+Math.round(w.duration%60)+'S':undefined,contentUrl:/^https:/.test(w.video_url)?w.video_url:undefined,embedUrl:url};
-  setMeta(w.seo_title || w.title, w.seo_description || w.description || w.subtitle, w.og_image || w.thumbnail_url, ld, '/portfolio/' + w.slug);
+/* 沉浸式播放器：一次只播一支，不自動帶聲音連播 */
+function openPlayer(id, ids){
+  const all = H.works().filter(vtype);
+  let list = (ids||[]).map(i => all.find(w => w.id === i)).filter(Boolean); if (!list.some(w => w.id === id)) list = all;
+  let k = Math.max(0, list.findIndex(w => w.id === id));
+  stopAll();
+  const ov = document.createElement('div'); ov.className = 'pl'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-modal','true'); ov.setAttribute('aria-label','影片播放器');
+  const close = () => { ov.remove(); document.body.classList.remove('lock'); document.removeEventListener('keydown', key); };
+  const go = (d) => { if (list.length < 2) return; k = (k + d + list.length) % list.length; draw(); };
+  const key = (e) => { const v = $('video', ov); if (e.key === 'Escape') close(); else if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); go(1); } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); go(-1); } else if (e.key === ' ' && v && e.target.tagName !== 'BUTTON' && e.target.tagName !== 'INPUT') { e.preventDefault(); v.paused ? v.play() : v.pause(); } };
+  function draw(){
+    const w = list[k], t = vtype(w), url = wurl(w), many = list.length > 1;
+    const stage = t === 'file' ? '<video playsinline preload="metadata"'+(safeUrl(w.thumbnail_url)?' poster="'+esc(safeUrl(w.thumbnail_url))+'"':'')+' src="'+esc(safeUrl(w.video_url))+'"></video>' : t === 'youtube' ? '<iframe src="https://www.youtube-nocookie.com/embed/'+esc(ytId(w.video_url))+'?autoplay=1&rel=0&playsinline=1" title="'+esc(w.title)+'" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe>' : '<div class="plext">'+wcover(w, true)+'<a class="btn hot" href="'+esc(w.video_url)+'" target="_blank" rel="noopener">前往觀看 ↗</a></div>';
+    ov.innerHTML = '<button class="plx" aria-label="關閉播放器">✕</button><div class="plstage r'+String(w.aspect_ratio).replace(':','x')+'">'+stage+(many?'<button class="plnav prev" data-pl="prev" aria-label="上一支影片">‹</button><button class="plnav next" data-pl="next" aria-label="下一支影片">›</button>':'')+'</div>' +
+      '<aside class="plside">'+(many?'<p class="plcount">'+(k+1)+' / '+list.length+'</p>':'')+H.badge(w)+'<p class="k">'+wline(w)+'</p><h2>'+esc(w.title)+'</h2>'+(w.subtitle?'<p>'+esc(w.subtitle)+'</p>':'') +
+      (t === 'file' ? '<div class="plc"><button class="plb" data-pl="toggle" aria-label="播放或暫停">暫停</button><input class="plseek" type="range" min="0" max="1000" value="0" aria-label="播放進度"><span class="pltime">0:00</span></div><div class="plc"><button class="plb" data-pl="mute">靜音</button><input class="plvol" type="range" min="0" max="100" value="100" aria-label="音量"><button class="plb" data-pl="fs">全螢幕</button></div>' : '') +
+      '<div class="cta col"><a class="btn hot" href="#book" data-ref="'+esc(w.id)+'" data-need="'+esc(w.service)+'">我也想製作這類影片</a><a class="btn" href="#work-'+esc(w.slug)+'">作品介紹</a></div><div class="plc"><button class="plb" data-pl="share" data-url="'+esc(url)+'" data-title="'+esc(w.title)+'">分享</button><button class="plb" data-copy="'+esc(url)+'">複製作品連結</button></div>'+(many?'<p class="dim sm">手機可上下滑動切換影片。</p>':'')+'</aside>';
+    const v = $('video', ov);
+    if (v) {
+      const tg = $('[data-pl="toggle"]', ov), sk = $('.plseek', ov), tm = $('.pltime', ov), vol = $('.plvol', ov), mu = $('[data-pl="mute"]', ov);
+      const sync = () => { tg.textContent = v.paused ? '播放' : '暫停'; };
+      v.addEventListener('play', sync); v.addEventListener('pause', sync);
+      v.addEventListener('timeupdate', () => { if (v.duration) { sk.value = Math.round(v.currentTime / v.duration * 1000); tm.textContent = fmtDur(v.currentTime) || '0:00'; tm.textContent += ' / ' + fmtDur(v.duration); } });
+      v.addEventListener('click', () => v.paused ? v.play() : v.pause());
+      sk.addEventListener('input', () => { if (v.duration) v.currentTime = sk.value / 1000 * v.duration; });
+      vol.addEventListener('input', () => { v.volume = vol.value / 100; v.muted = +vol.value === 0; mu.textContent = v.muted ? '開聲音' : '靜音'; });
+      v.play().catch(() => sync());
+    }
+    $('.plx', ov).focus();
+  }
+  ov.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-pl],.plx,a[href^="#"]'); if (!b) return;
+    if (b.matches('.plx') || b.matches('a[href^="#"]')) { close(); return; }
+    const a = b.dataset.pl, v = $('video', ov);
+    if (a === 'prev') go(-1); else if (a === 'next') go(1);
+    else if (a === 'toggle' && v) v.paused ? v.play() : v.pause();
+    else if (a === 'mute' && v) { v.muted = !v.muted; b.textContent = v.muted ? '開聲音' : '靜音'; }
+    else if (a === 'fs') { const s = $('.plstage', ov); if (document.fullscreenElement) document.exitFullscreen(); else if (s.requestFullscreen) s.requestFullscreen().catch(()=>{}); else if (v && v.webkitEnterFullscreen) v.webkitEnterFullscreen(); }
+    else if (a === 'share') { if (navigator.share) navigator.share({title:b.dataset.title, url:b.dataset.url}).catch(()=>{}); else navigator.clipboard.writeText(b.dataset.url).then(() => toast('已複製作品連結'), () => toast('請手動複製：' + b.dataset.url)); }
+  });
+  let ty = null;
+  ov.addEventListener('touchstart', (e) => { ty = e.target.closest('.plstage') && !e.target.closest('button') ? e.touches[0].clientY : null; }, {passive:true});
+  ov.addEventListener('touchend', (e) => { if (ty === null) return; const d = e.changedTouches[0].clientY - ty; ty = null; if (Math.abs(d) > 70) go(d < 0 ? 1 : -1); }, {passive:true});
+  document.body.appendChild(ov); document.body.classList.add('lock'); document.addEventListener('keydown', key);
+  draw();
+}
+H.openPlayer = openPlayer;
+
+/* 三大服務細節頁 */
+function pageService(n){
+  const c = C(), s = (c.services||[])[n]; if (!s) return notFound();
+  const ws = H.works().filter(w => w.service === s.t).slice(0, 6);
+  const evs = (H.D.events||[]).filter(itemSeen).sort((a,b) => a.date < b.date ? 1 : -1);
+  let h = '<section class="chero" data-illbox>'+(illImg(s.ill, true) || H.poster('svc'+n, s.motif, '16:9'))+'<div class="fhshade"></div><div class="in fhcopy"><p class="k">服務 '+esc(s.k)+'</p><h1>'+esc(s.t)+'</h1><p class="lead">'+esc(s.d)+'</p></div>'+illTag(s.ill)+'</section>';
+  h += sec('band light', '<div class="narrow">' + (s.detail||[]).map(d => '<h2 class="h3">'+esc(d[0])+'</h2><p>'+esc(d[1])+'</p>').join('') + '</div>');
+  if (n === 0) h += sec('band ember', head('製作流程','一小時訪談，一整個月的影音內容') + '<ol class="steps v">' + (c.process||[]).map((p,i) => '<li><span>'+(i+1)+'</span><b>'+esc(p.t)+'</b><p>'+esc(p.d)+'</p></li>').join('') + '</ol>');
+  if (n === 1) h += sec('band cream', head('可以製作的影片','目前開放的短片服務') + '<ul class="tags">' + (s.open||[]).map(x => '<li>'+esc(x)+'</li>').join('') + (s.soon||[]).map(x => '<li class="soon">'+esc(x)+'<span class="bdg wait">籌備中</span></li>').join('') + '</ul><p class="dim sm">人生長篇電影仍在籌備中，尚未開放預約；目前可以先從短片開始。</p>');
+  if (n === 2) {
+    const up = evs.filter(e => e.date >= today()), past = evs.filter(e => e.date < today())[0];
+    h += sec('band cream', head('課程架構','從基礎到完成作品的 14 個單元','以下是完整課程的規劃。目前已舉辦入門分享會，各單元的正式開課時間以活動公告為準。') + '<ol class="mods">' + (c.curriculum||[]).map((m,i) => '<li><span>'+String(i+1).padStart(2,'0')+'</span><b>'+esc(m.t)+'</b>'+(m.state==='open'?'<em class="bdg ok">已開課</em>':'<em class="bdg wait">規劃中</em>')+'</li>').join('') + '</ol>');
+    if (past && (past.photos||[]).length) h += sec('band dark', head('活動實拍', past.title, fmtDate(past.date) + (past.place ? '・' + past.place : '')) + '<div class="pgrid three">' + past.photos.slice(0,3).map(p => '<figure class="real" data-illbox><img data-ill="ev" src="'+esc(safeUrl(p.src||p))+'" alt="'+esc(p.cap||past.title)+'" loading="lazy" decoding="async">'+(p.cap?'<figcaption>'+esc(p.cap)+'</figcaption>':'')+'</figure>').join('') + '</div>' + more('#event-'+past.id,'看完整活動紀錄'));
+    if (up.length) h += sec('band ember', '<p class="k">報名入口</p><h2>'+esc(up[up.length-1].title)+'</h2><p class="lead">'+esc(fmtDate(up[up.length-1].date))+'（預定）</p><a class="btn" href="#event-'+esc(up[up.length-1].id)+'">查看與報名</a>');
+  }
+  if (ws.length) h += sec('band dark', head('相關作品', n === 2 ? '課程與學員成果' : '這項服務的作品') + wgrid(ws, 'rel') + more('#portfolio','觀看全部作品'));
+  h += bookHTML();
+  setMeta(s.t + '｜火辣辣 AI 影像工作室', s.d, '', {'@context':'https://schema.org','@graph':[{'@type':'Service',name:s.t,description:s.d,provider:{'@type':'Organization',name:'HOULALA.WIN 火辣辣 AI 影像工作室',url:SITE}},crumbs([['三大服務','/#services'],[s.t,'/#svc-'+(n+1)]])]}, '/#svc-'+(n+1));
   return h;
 }
 function comingSoon(){
@@ -289,10 +393,10 @@ function comingSoon(){
   const keys = ['founder_hero','story_shop','story_class','story_edit'];
   return '<section class="band cream"><div class="in">' + head('PORTFOLIO','作品陸續上線中','第一批客戶作品正在製作與取得授權。在那之前，先看看創辦人 Tingna 那部微電影的故事分鏡。') + '<div class="sb4">' + keys.map((k,i) => { const x = illOf(k) || {}; return '<a class="sbf" href="#founder" data-illbox>'+illImg(k)+illTag(k)+'<div><span>分鏡 '+String(i+1).padStart(2,'0')+'</span><b>'+esc(x.caption||x.alt||'')+'</b></div></a>'; }).join('') + '</div><div class="cta"><a class="btn hot" href="#founder">讀 Tingna 的故事</a><a class="btn" href="#book">預約諮詢</a></div></div></section>';
 }
-function notFound(){ setMeta('找不到頁面'); return sec('band dark', '<h1>找不到這個頁面</h1><p class="lead">作品可能尚未公開或已下架。</p><a class="btn hot" href="#portfolio">回作品集</a>'); }
+function notFound(){ setMeta('找不到頁面'); return sec('band dark', '<h1>找不到這個頁面</h1><p class="lead">作品可能尚未公開或已下架。</p><a class="btn hot" href="#">回首頁</a>'); }
 
 /* ── HOULALA REELS ── */
-const reelList = () => { const l = H.works().filter(vert); return l.filter(w => w.video_url).concat(l.filter(w => !w.video_url)); };
+const reelList = () => H.works().filter(w => vert(w) && w.video_url);
 function pageReels(){
   const rs = reelList();
   const mobile = matchMedia('(max-width:700px)').matches;
@@ -434,7 +538,7 @@ function bindSign(id){
 }
 
 /* ── 路由（網站上的 /founder 在預覽版中以 #founder 表示） ── */
-const ROUTES = {'':pageHome, top:pageHome, services:pageHome, founder:pageFounder, 'founder-video':pageFounder, portfolio:pageWorks, reels:pageReels, cases:pageCases, bts:pageBts, showcase:pageShowcase, journey:pageJourney, events:pageEvents, book:pageHome};
+const ROUTES = {'':pageHome, top:pageHome, services:pageHome, founder:pageFounder, 'founder-video':pageFounder, portfolio:pageWorks, reels:pageReels, cases:pageCases, bts:pageBts, showcase:pageShowcase, journey:pageJourney, events:pageEvents, book:pageHome, selected:pageHome, academy:pageHome};
 H.ROUTES = ROUTES;
 H.PATHS = {'':'/', founder:'/founder', portfolio:'/portfolio', reels:'/reels', cases:'/cases', bts:'/behind-the-scenes', showcase:'/showcase', journey:'/journey', events:'/events/archive', 'admin-media':'/admin/media', 'admin-content':'/admin/content', 'admin-checklist':'/admin/assets-checklist', 'admin-leads':'/admin/leads', 'admin-guide':'/admin/guide'};
 let lastRoute = null;
@@ -449,6 +553,7 @@ function render(){
   else if (gate && !H.has[gate]()) html = r === 'portfolio' || r === 'reels' ? comingSoon() : notFound();
   else if (isAdmin && H.adminPage) html = H.adminPage(r);
   else if (r.startsWith('work-')) html = pageWork(r.slice(5));
+  else if (/^svc-[123]$/.test(r)) html = pageService(+r.slice(4) - 1);
   else if (r.startsWith('case-')) html = pageCase(r.slice(5));
   else if (r.startsWith('event-')) html = pageEvent(r.slice(6));
   else html = (ROUTES[r] || pageHome)();
@@ -460,7 +565,7 @@ function render(){
   $$('[data-req]').forEach(a => { a.hidden = !(H.has[a.dataset.req] && H.has[a.dataset.req]()); });
   const sn = $('#storenote'); if (sn) sn.textContent = H.dbNote || '';
   bindPage(r, isAdmin);
-  if (r !== lastRoute) { if (r === 'book') $('#book-sec')?.scrollIntoView(); else if (r === 'services') $('#services')?.scrollIntoView(); else if (r === 'founder-video') $('#founder-video')?.scrollIntoView(); else window.scrollTo(0, 0); }
+  if (r !== lastRoute) { if (r === 'book') $('#book-sec')?.scrollIntoView(); else if (r === 'selected') $('#selected')?.scrollIntoView(); else if (r === 'academy') $('#academy')?.scrollIntoView(); else if (r === 'services') $('#services')?.scrollIntoView(); else if (r === 'founder-video') $('#founder-video')?.scrollIntoView(); else window.scrollTo(0, 0); }
   lastRoute = r;
 }
 H.render = render;
@@ -473,8 +578,8 @@ function bindPage(r, isAdmin){
   const hs = $$('.hslide'), hv = $$('.hv'), dots = $$('[data-hero]');
   if (hs.length > 1) { let k = 0; const go = (n) => { k = n; hs.forEach((s,i) => s.classList.toggle('on', i===k)); hv.forEach((s,i) => s.classList.toggle('on', i===k)); dots.forEach((s,i) => s.classList.toggle('on', i===k)); }; dots.forEach(d => d.addEventListener('click', () => { go(+d.dataset.hero); clearInterval(H.heroT); })); clearInterval(H.heroT); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) H.heroT = setInterval(() => document.contains(hs[0]) ? go((k+1)%hs.length) : clearInterval(H.heroT), 6500); }
   const hvid = $('.hvid'); if (hvid) { hvid.addEventListener('playing', () => hvid.classList.add('on')); hvid.play().catch(()=>{}); }
-  // 作品集篩選
-  const q = $('#pfq'); if (q) { q.addEventListener('input', () => { H.pf.q = q.value; clearTimeout(H.qT); H.qT = setTimeout(() => { render(); const n = $('#pfq'); n.focus(); n.setSelectionRange(n.value.length, n.value.length); }, 250); }); $('#pfy').onchange = (e) => { H.pf.year = e.target.value; render(); }; $('#pfs').onchange = (e) => { H.pf.sort = e.target.value; render(); }; }
+  // 桌機滑過卡片：靜音預覽（只載入滑到的那一支）
+  if (matchMedia('(hover:hover) and (pointer:fine)').matches) $$('.wc[data-pv]').forEach(c => { let tm, v; c.addEventListener('mouseenter', () => { tm = setTimeout(() => { v = document.createElement('video'); v.muted = true; v.loop = true; v.playsInline = true; v.className = 'wpv'; v.src = c.dataset.pv; $('.wcm', c).appendChild(v); v.play().catch(()=>{}); }, 350); }); c.addEventListener('mouseleave', () => { clearTimeout(tm); if (v) { v.remove(); v = null; } }); });
   // 比較滑桿
   $$('[data-cmp]').forEach(c => { const rng = $('input', c); rng.addEventListener('input', () => c.style.setProperty('--p', rng.value + '%')); });
   // 精選輪播
@@ -483,8 +588,13 @@ function bindPage(r, isAdmin){
 
 /* 全站點擊處理 */
 document.addEventListener('click', async (e) => {
-  const t = e.target.closest('[data-copy],[data-ref],[data-need],[data-cat],[data-mode],[data-reel],[data-lb],[data-flow],[data-sc],[data-ab],[data-sync],.playbtn');
+  const t = e.target.closest('[data-play],[data-yt],[data-wcat],[data-wind],[data-more],[data-note],[data-copy],[data-ref],[data-need],[data-cat],[data-mode],[data-reel],[data-lb],[data-flow],[data-sc],[data-ab],[data-sync],.playbtn');
   if (!t) return;
+  if (t.dataset.yt) { const m = t.closest('.media'); m.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + esc(t.dataset.yt) + '?autoplay=1&rel=0&playsinline=1" title="影片" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe>'; return; }
+  if (t.dataset.play) { e.preventDefault(); openPlayer(t.dataset.play, [...new Set($$('#app [data-play]').map(x => x.dataset.play))]); return; }
+  if (t.dataset.more !== undefined) { H.pf.n += 12; const y = scrollY; render(); scrollTo(0, y); return; }
+  if (t.dataset.wcat !== undefined) { H.pf.cat = t.dataset.wcat; H.pf.n = 12; if (t.tagName === 'BUTTON') { const y = scrollY; render(); scrollTo(0, y); } return; }
+  if (t.dataset.wind !== undefined) { H.pf.ind = t.dataset.wind; H.pf.n = 12; const y = scrollY; render(); scrollTo(0, y); return; }
   if (t.matches('.playbtn')) { const m = t.closest('.media'), v = $('video', m); if (v) { loadVid(v); v.controls = true; v.play().catch(()=>{}); t.remove(); } return; }
   if (t.dataset.copy) { try { await navigator.clipboard.writeText(t.dataset.copy); toast('已複製連結'); } catch(err){ toast('請手動複製：' + t.dataset.copy); } return; }
   if (t.dataset.mode) { H.setMode(t.dataset.mode); toast(t.dataset.mode === 'public' ? '已切換到正式模式：只顯示核准公開的內容' : '已切換到預覽模式'); return; }
@@ -494,13 +604,10 @@ document.addEventListener('click', async (e) => {
   if (t.dataset.sc !== undefined) { scI = +t.dataset.sc; render(); return; }
   if (t.dataset.ab !== undefined) { const c = $('[data-cmp]'); c.style.setProperty('--p', t.dataset.ab + '%'); $('input', c).value = t.dataset.ab; return; }
   if (t.dataset.sync !== undefined) { const vs = $$('[data-cmp] video'); if (!vs.length) { toast('這組展示目前是示意畫面，匯入前後影片後即可同步播放'); return; } vs.forEach(v => { loadVid(v); v.currentTime = 0; }); vs.forEach(v => v.play().catch(()=>{})); return; }
-  if (t.dataset.ref) { H.bookRef = t.dataset.ref; H.bookNeed = ''; }
-  if (t.dataset.need) { H.bookNeed = t.dataset.need; }
-  if (t.dataset.cat && t.closest('#app') && !t.closest('a[href="#book"]')) {
-    const map = {'個人品牌短影音':'業務行銷','AI 數位人與分身':'AI 數位人','企業與品牌影片':'企業形象','人生故事電影':'人生故事'};
-    H.pf.cat = map[t.dataset.cat] || (H.CATS.includes(t.dataset.cat) ? t.dataset.cat : '全部');
-    if (t.tagName === 'BUTTON') { e.preventDefault(); render(); }
-  }
+  if (t.dataset.ref) { H.bookRef = t.dataset.ref; H.bookNeed = ''; H.bookNote = ''; }
+  if (t.dataset.need !== undefined) { H.bookNeed = t.dataset.need; if (!t.dataset.ref) H.bookRef = ''; if (!t.dataset.note) H.bookNote = ''; }
+  if (t.dataset.note) { H.bookNote = t.dataset.note; if (t.dataset.need === undefined) H.bookNeed = ''; }
+  if ((t.dataset.ref || t.dataset.need !== undefined || t.dataset.note) && location.hash === '#book') { render(); $('#book-sec')?.scrollIntoView(); }
 });
 function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(H.toastT); H.toastT = setTimeout(() => t.classList.remove('on'), 2600); }
 H.toast = toast;
