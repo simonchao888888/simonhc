@@ -40,7 +40,7 @@ HL.refresh = async () => { try { HL.user = (await api('/api/me')).user; } catch 
 HL.ready = fetch(HL.url('/api/config'), { credentials: 'same-origin' })
   .then((r) => (r.ok && /json/.test(r.headers.get('content-type') || '') ? r.json() : Promise.reject(0)))
   .then((j) => (HL.cfg = j))
-  .catch(() => { HL.demo = true; HL.cfg = { price: 500, days: 365, payMode: 'demo', googleClientId: '', contact: '', operator: '' }; demoBanner(); })
+  .catch(() => { HL.demo = true; HL.cfg = { price: 888, days: 365, payMode: 'demo', googleClientId: '', contact: '', operator: '' }; demoBanner(); })
   .then(() => HL.refresh());
 function demoBanner() {
   const m = document.createElement('meta'); m.name = 'robots'; m.content = 'noindex'; document.head.appendChild(m);
@@ -59,7 +59,10 @@ HL.FEATURES = [
   ['一鍵刪除停頓', '可試用預覽', '可匯出'],
   ['去浮水印', '1 個框（模糊／馬賽克）', '不限框數＋智慧填補'],
   ['濾鏡與修片', '6 款濾鏡', '全部 12 款＋美顏磨皮、美白'],
-  ['字幕樣式、大標題、轉場、比例、速度', '✓', '✓'],
+  ['轉場效果', '4 種', '全部 12 種（含撕開、故障、旋轉）'],
+  ['片尾（大頭貼＋點讚訂閱小鈴鐺）', '2 個模板', '全部 5 個模板'],
+  ['背景音樂、音效、匯入自己的音樂', '✓', '✓'],
+  ['字幕樣式、大標題、比例、速度', '✓', '✓'],
 ];
 
 // ---------- 樣式 ----------
@@ -160,7 +163,7 @@ function googleButton(el) {
 // ---------- 升級 ----------
 HL.featureTable = () => `<table><tr><th>功能</th><th>免費會員</th><th>付費會員</th></tr>${HL.FEATURES.map((r) => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</table>`;
 HL.upgrade = (why = '', renew = false) => {
-  const price = HL.cfg?.price || 500, days = HL.cfg?.days || 365;
+  const price = HL.cfg?.price || 888, days = HL.cfg?.days || 365;
   if (HL.isPro() && !renew) { HL.toast('你已經是付費會員'); return; }
   const m = open(`
     <h3>${renew ? '續約付費會員' : '升級付費會員'}</h3>

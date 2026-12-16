@@ -52,7 +52,7 @@ const TEMPLATES = [
   { id: 'house', pro: 1, n: '房產開箱', d: '金色標題＋黑底字幕', e: '🏠', bg: 'linear-gradient(135deg,#122B40,#D4A04B)', sample: '新竹三房*開箱*', set: { filter: 'bright', fx: fxOf('progress', 'intro'), sub: 'box', title: 'box', accent: '#D4A04B', label: '開箱' } },
   { id: 'kara', pro: 1, n: '逐字字幕', d: '字幕跟著講話亮起', e: '💬', bg: 'linear-gradient(135deg,#232526,#5b5f66)', sample: '一分鐘*看懂*', set: { filter: 'bright', fx: fxOf('progress'), sub: 'kara', title: 'yellow', accent: '#FFE100' } },
   { id: 'beat', pro: 1, n: '快節奏卡點', d: '跟拍縮放＋閃白＋跳字', e: '⚡', bg: 'linear-gradient(135deg,#ff0844,#ffb199)', sample: '*30 秒*看完', set: { filter: 'vivid', fx: fxOf('pulse', 'flash', 'progress'), sub: 'pop', title: 'yellow', accent: '#FFE100', trans: 'white' } },
-  { id: 'cinema', pro: 1, n: '電影感', d: '黑邊＋青橙調＋字卡', e: '🎞️', bg: 'linear-gradient(135deg,#0f3443,#d98c3a)', sample: '這一天', set: { filter: 'film', fx: fxOf('letterbox', 'vignette', 'intro'), sub: 'clean', title: 'cinema', titleDur: 3, accent: '#FFFFFF', trans: 'fade' } },
+  { id: 'cinema', pro: 1, n: '電影感', d: '黑邊＋青橙調＋字卡', e: '🎞️', bg: 'linear-gradient(135deg,#0f3443,#d98c3a)', sample: '這一天', set: { filter: 'film', fx: fxOf('letterbox', 'vignette', 'intro'), sub: 'clean', title: 'cinema', titleDur: 3, accent: '#FFFFFF', trans: 'black' } },
   { id: 'food', pro: 1, n: '美食探店', d: '暖色＋黃底字幕＋貼圖', e: '🍜', bg: 'linear-gradient(135deg,#f12711,#f5af19)', sample: '這家*必吃*', set: { filter: 'food', fx: fxOf('intro', 'progress'), sub: 'bubble', title: 'yellow', accent: '#FF4D4F', sticker: '🔥', trans: 'zoom' } },
   { id: 'neon', pro: 1, n: '霓虹夜景', d: '紫調＋發光字', e: '🌃', bg: 'linear-gradient(135deg,#200122,#6f0000 60%,#ff3df2)', sample: 'CITY *NIGHT*', set: { filter: 'night', fx: fxOf('vignette', 'pulse'), sub: 'neon', title: 'neon', accent: '#FF5FC8' } },
 ];
@@ -60,7 +60,7 @@ const ASPECT_N = { '9:16': '9:16 直式', '1:1': '1:1 方形', '4:5': '4:5 IG', 
 const ASPECTS = { '9:16': [9, 16], '1:1': [1, 1], '4:5': [4, 5], '16:9': [16, 9], orig: null };
 const FITS = { cover: '填滿裁切', blur: '完整＋模糊背景', black: '完整＋黑邊' };
 const WMMODES = { fill: '智慧填補', blur: '模糊', mosaic: '馬賽克' };
-const TRANS = { none: '無', fade: '黑場淡入淡出', white: '閃白', zoom: '縮放衝擊' };
+const { TRANS, OUTROS, SFX, MUSIC, RANDOM: TRANS_RANDOM } = window.HLM;
 const MODELS = { base: { n: '標準（約 80 MB）', id: 'Xenova/whisper-base' }, small: { n: '高精準（約 250 MB）', id: 'Xenova/whisper-small', pro: 1 } };
 
 // ---------- 方案 ----------
@@ -83,6 +83,8 @@ function proUsed() {
   if (!filterAllowed(S.filter)) u.push('付費濾鏡');
   if (S.beauty.smooth > 0 || S.beauty.white > 0) u.push('美顏修片');
   if (S.wms.length > 1 || S.wms.some((b) => b.mode === 'fill')) u.push('多個浮水印框／智慧填補');
+  if (TRANS[S.trans]?.pro && bounds.length) u.push('付費轉場');
+  if (S.outro.on && OUTROS[S.outro.tpl]?.pro) u.push('付費片尾模板');
   return u;
 }
 const lockTag = '<span class="lock">PRO</span>';
@@ -94,13 +96,30 @@ const DEF = () => ({
   tpl: 'none', filter: 'none', adj: { b: 1, c: 1, s: 1, t: 0 }, beauty: { smooth: 0, white: 0 }, fx: fxOf(), accent: '#FFD400', label: '',
   title: { text: '', style: 'box', dur: 0, y: .14, size: 1, sticker: '' },
   sub: { style: 'classic', y: .76, size: 1 }, subs: [], wms: [], gapMin: .6, model: 'base',
+  transSfx: true, orig: 1, sfxVol: .9, sfx: [],
+  music: { id: '', name: '', vol: .45, offset: 0, loop: true, fade: true },
+  outro: { on: false, tpl: 'yt', dur: 5, name: '', sub: '', photo: '', sfx: true },
 });
+function normS(o) { // 讀回儲存的設定時補齊欄位、轉換舊版設定
+  const d = DEF(), r = Object.assign(d, o);
+  r.fx = Object.assign(fxOf(), o.fx); r.adj = Object.assign(DEF().adj, o.adj); r.beauty = Object.assign(DEF().beauty, o.beauty);
+  r.music = Object.assign(DEF().music, o.music); r.outro = Object.assign(DEF().outro, o.outro); r.sub = Object.assign(DEF().sub, o.sub); r.title = Object.assign(DEF().title, o.title);
+  if (!TRANS[r.trans]) r.trans = r.trans === 'fade' ? 'black' : 'none';
+  if (r.music.id === 'file') r.music.id = ''; // 匯入的音樂重新整理後要重新匯入
+  r.sfx = (r.sfx || []).filter((x) => !String(x.k).startsWith('file:'));
+  return r;
+}
 let S = DEF();
 let clips = []; // {id,file,url,key,name,dur,vw,vh,in,out,cuts:[{s,e}],thumbs:[{t,c}]}
 let segs = [], total = 0, bounds = [];
 let dirty = true, tab = 'clips', exporting = false, compareRaw = false, selWm = -1;
 let active = vids[0], pos = 0, playing = false, curSeg = 0, switching = false, seekTok = 0;
-let actx = null, spk = null, adest = null;
+let actx = null, spk = null, adest = null, vidGain = null, musicGain = null, sfxGain = null;
+let vtotal = 0, inOutro = false, outroClock = 0, outroPos0 = 0, outroBg = null, outroImg = null, stopAt = null, sfxLast = 0;
+let musicBuf = null, musicSrc = null, musicT0 = 0, musicOff0 = 0;
+const transCache = new Map(), sfxBufs = new Map();
+const baseC = document.createElement('canvas'), bctx = baseC.getContext('2d');
+function copyCanvas(src) { const c = document.createElement('canvas'); c.width = src.width; c.height = src.height; c.getContext('2d').drawImage(src, 0, 0); return c; }
 
 // ---------- 小工具 ----------
 const fmt = (t) => { t = Math.max(0, t || 0); const m = Math.floor(t / 60), s = t - m * 60; return String(m).padStart(2, '0') + ':' + s.toFixed(1).padStart(4, '0'); };
@@ -131,10 +150,14 @@ function kept(c) {
   if (c.out > cur + .05) out.push([cur, c.out]);
   return out;
 }
+const outroLen = () => (S.outro.on ? S.outro.dur * S.speed : 0);
 function rebuild() {
   segs = []; bounds = []; let t = 0, prev = null;
   for (const c of clips) for (const [s, e] of kept(c)) { if (prev && prev !== c) bounds.push(t); segs.push({ c, s, e, t0: t }); t += e - s; prev = c; }
-  total = t; pos = clamp(pos, 0, Math.max(0, total - .01));
+  vtotal = t; if (S.outro.on && t > 0) bounds.push(t);
+  total = t + (t > 0 ? outroLen() : 0);
+  for (const k of [...transCache.keys()]) if (!bounds.some((b) => b.toFixed(2) === k)) transCache.delete(k);
+  outroBg = null; pos = clamp(pos, 0, Math.max(0, total - .01));
   drawStrip(); updateMarks(); updateTimeline(); dirty = true;
 }
 function segIndex(T) { if (!segs.length) return -1; for (let i = 0; i < segs.length; i++) if (T < segs[i].t0 + (segs[i].e - segs[i].s)) return i; return segs.length - 1; }
@@ -143,7 +166,7 @@ function toTL(clipId, st) { for (const sg of segs) if (sg.c.id === clipId && st 
 const curClip = () => segs[curSeg]?.c || null;
 const srcTime = () => { const sg = segs[curSeg]; return sg ? clamp(active.currentTime, sg.s, sg.e) : 0; };
 
-// ---------- 播放器（兩個 video 輪流，切換片段時預先載入下一段）----------
+// ---------- 播放器（兩個 video 輪流，切換片段時預先載入下一段；最後接片尾動畫）----------
 vids.forEach((v) => { v._cid = null; v.addEventListener('seeked', () => (dirty = true)); v.addEventListener('loadeddata', () => (dirty = true)); });
 function loadInto(v, c) { if (v._cid === c.id && v.src) return; v._cid = c.id; v._url = c.url; if (v.src !== c.url) { v.src = c.url; v.load(); } }
 function vidFor(c, avoid) {
@@ -165,19 +188,30 @@ function setWork() {
   const w = Math.round(c.vw * sc) & ~1, h = Math.round(c.vh * sc) & ~1;
   if (work.width !== w || work.height !== h) { work.width = w; work.height = h; if (tab === 'wm') setCanvasSize(); }
 }
+const isOutroAt = (T) => S.outro.on && vtotal > 0 && T >= vtotal - .001;
 async function seek(T) {
   if (!segs.length) return;
-  T = clamp(T, 0, Math.max(0, total - .01)); pos = T;
+  T = clamp(T, 0, Math.max(0, total - .01)); pos = T; sfxLast = T;
+  if (!exporting) musicStop();
+  const tok = ++seekTok;
+  if (isOutroAt(T)) {
+    vids.forEach((v) => v.pause()); switching = true;
+    if (!outroBg) { const sg = segs[segs.length - 1], v = vidFor(sg.c, null); active = v; curSeg = segs.length - 1; setWork(); await waitSeek(v, Math.max(sg.s, sg.e - .05)); if (tok !== seekTok) return; lastWorkKey = ''; drawWork(); outroBg = copyCanvas(work); }
+    if (tok !== seekTok) return;
+    inOutro = true; switching = false; outroPos0 = T; outroClock = performance.now(); dirty = true;
+    if (playing) musicStart();
+    return;
+  }
+  inOutro = false;
   const r = toSrc(T); curSeg = r.i;
   const v = vidFor(r.c, null);
   vids.forEach((x) => x !== v && x.pause());
   if (playing) v.pause();
-  active = v; setWork();
-  const tok = ++seekTok; switching = true;
+  active = v; setWork(); switching = true;
   await waitSeek(v, r.st);
   if (tok !== seekTok) return;
   switching = false; dirty = true; lastWorkKey = '';
-  if (playing) { v.playbackRate = S.speed; try { await v.play(); } catch (e) {} preloadNext(); }
+  if (playing) { v.playbackRate = S.speed; try { await v.play(); } catch (e) {} if (tok !== seekTok) return; musicStart(); preloadNext(); }
 }
 function preloadNext() {
   const cur = curClip(); if (!cur) return;
@@ -188,16 +222,25 @@ function preloadNext() {
   const go = () => { try { other.currentTime = nx.s; } catch (e) {} };
   if (other.readyState >= 1) go(); else other.addEventListener('loadedmetadata', go, { once: true });
 }
+function enterOutro() {
+  if (bounds.length) transCache.set(vtotal.toFixed(2), copyCanvas(baseC));
+  drawWork(); outroBg = copyCanvas(work);
+  vids.forEach((v) => v.pause());
+  inOutro = true; outroPos0 = vtotal; outroClock = performance.now(); pos = vtotal;
+}
 async function advance() {
   const nx = curSeg + 1;
   if (nx >= segs.length) {
+    if (S.outro.on) { enterOutro(); return; }
     if (exporting) { stopExport(false); return; }
-    playing = false; vids.forEach((v) => v.pause()); setPlayIco(false); seek(0); return;
+    stopPlay(); seek(0); return;
   }
   const a = segs[curSeg], b = segs[nx];
   if (b.c === a.c && Math.abs(b.s - a.e) < .06) { curSeg = nx; return; }
+  // 轉場要用到「上一段的最後畫面」
+  const bk = bounds.find((x) => Math.abs(x - b.t0) < .01); if (bk != null) transCache.set(bk.toFixed(2), copyCanvas(baseC));
   switching = true;
-  if (exporting && rec && rec.state === 'recording' && rec.pause) rec.pause();
+  if (exporting) { if (rec && rec.state === 'recording' && rec.pause) rec.pause(); musicStop(); }
   active.pause();
   const v = vidFor(b.c, b.c.url === active._url ? null : active);
   await waitSeek(v, b.s);
@@ -206,29 +249,66 @@ async function advance() {
   v.playbackRate = S.speed;
   try { await v.play(); } catch (e) {}
   render();
-  if (exporting && rec && rec.state === 'paused') rec.resume();
+  if (exporting) { musicStart(); if (rec && rec.state === 'paused') rec.resume(); } else musicSync();
   switching = false; preloadNext();
 }
-function unlock() { vids.forEach((v) => { if (v.src && v.paused) { const p = v.play(); if (p && p.then) p.then(() => { if (!playing || v !== active) v.pause(); }).catch(() => {}); } }); }
+function unlock() { vids.forEach((v) => { if (v.src && v.paused) { const p = v.play(); if (p && p.then) p.then(() => { if (!playing || v !== active || inOutro) v.pause(); }).catch(() => {}); } }); }
+function stopPlay() { playing = false; stopAt = null; setPlayIco(false); vids.forEach((v) => v.pause()); musicStop(); }
 function togglePlay() {
   if (!segs.length || exporting) return;
   ensureAudio();
   if (!playing) { unlock(); playing = true; setPlayIco(true); if (pos >= total - .05) pos = 0; seek(pos); }
-  else { playing = false; setPlayIco(false); vids.forEach((v) => v.pause()); }
+  else stopPlay();
 }
+function playRange(from, to) { if (!segs.length || exporting) return; ensureAudio(); unlock(); playing = true; setPlayIco(true); stopAt = to; seek(Math.max(0, from)); }
 function setPlayIco(on) { $('#playIco').innerHTML = on ? '<rect x="3.5" y="2.5" width="3" height="11" rx="1" fill="currentColor"/><rect x="9.5" y="2.5" width="3" height="11" rx="1" fill="currentColor"/>' : '<path d="M4 2.5v11l9-5.5z" fill="currentColor"/>'; }
 
-// ---------- 音訊 ----------
+// ---------- 音訊：原聲、背景音樂、音效混在一起（匯出時一起錄進影片）----------
 function ensureAudio() {
   if (actx) { if (actx.state === 'suspended') actx.resume(); return; }
   try {
     const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
     actx = new AC(); spk = actx.createGain(); spk.connect(actx.destination); adest = actx.createMediaStreamDestination();
-    vids.forEach((v) => { const src = actx.createMediaElementSource(v); src.connect(spk); src.connect(adest); });
-    applyMute();
+    const mix = actx.createGain(); mix.connect(spk); mix.connect(adest);
+    vidGain = actx.createGain(); musicGain = actx.createGain(); sfxGain = actx.createGain();
+    [vidGain, musicGain, sfxGain].forEach((g) => g.connect(mix));
+    vids.forEach((v) => actx.createMediaElementSource(v).connect(vidGain));
+    applyMute(); Object.keys(SFX).forEach((k) => loadSfx(k));
   } catch (e) { console.warn('audio', e); actx = null; }
 }
-function applyMute() { if (spk) { spk.gain.value = S.mute || exporting ? 0 : 1; vids.forEach((v) => (v.muted = false)); } else vids.forEach((v) => (v.muted = S.mute)); $('#muteBtn').textContent = S.mute ? '原聲 關' : '原聲 開'; }
+function applyMute() {
+  if (spk) { spk.gain.value = exporting ? 0 : 1; vidGain.gain.value = S.mute ? 0 : S.orig; sfxGain.gain.value = S.sfxVol; if (!musicSrc) musicGain.gain.value = S.music.vol; vids.forEach((v) => (v.muted = false)); }
+  else vids.forEach((v) => (v.muted = S.mute));
+  $('#muteBtn').textContent = S.mute ? '原聲 關' : '原聲 開';
+}
+function musicStart() {
+  musicStop(); if (!actx || !musicBuf || !S.music.id) return;
+  const ot = pos / S.speed, d = musicBuf.duration; let off = S.music.offset + ot;
+  if (!S.music.loop && off >= d) return;
+  const src = actx.createBufferSource(); src.buffer = musicBuf; src.loop = S.music.loop; src.connect(musicGain);
+  const now = actx.currentTime; src.start(now, S.music.loop ? off % d : off);
+  musicSrc = src; musicT0 = now; musicOff0 = ot;
+  const g = musicGain.gain, v = S.music.vol, rem = (total - pos) / S.speed;
+  g.cancelScheduledValues(now); g.setValueAtTime(v, now);
+  if (S.music.fade && rem > .1) { const fs = Math.min(2, rem); g.setValueAtTime(v, now + rem - fs); g.linearRampToValueAtTime(0, now + rem); }
+}
+function musicStop() { if (musicSrc) { try { musicSrc.stop(); } catch (e) {} try { musicSrc.disconnect(); } catch (e) {} musicSrc = null; } if (musicGain) { musicGain.gain.cancelScheduledValues(0); musicGain.gain.value = S.music.vol; } }
+function musicSync() { if (!playing) return; if (!musicSrc) { musicStart(); return; } const exp = pos / S.speed, act = musicOff0 + (actx.currentTime - musicT0); if (Math.abs(exp - act) > .15) musicStart(); }
+async function loadSfx(k) { if (sfxBufs.has(k)) return sfxBufs.get(k); try { const b = await HLM.genSfx(k); if (b) sfxBufs.set(k, b); return b; } catch (e) { return null; } }
+function playSfx(k) {
+  if (!actx) return; const b = sfxBufs.get(k);
+  if (!b) { loadSfx(k).then((b2) => { if (b2 && !playing) { const s2 = actx.createBufferSource(); s2.buffer = b2; s2.connect(sfxGain); s2.start(); } }); return; }
+  const s = actx.createBufferSource(); s.buffer = b; s.connect(sfxGain); s.start();
+}
+// 時間軸上所有音效事件（手動加的＋轉場咻聲＋片尾點擊聲）
+function sfxEvents() {
+  const ev = [];
+  for (const x of S.sfx) { const T = x.outro ? (S.outro.on ? vtotal + x.t : null) : toTL(x.clip, x.st); if (T != null) ev.push([T, x.k]); }
+  if (S.transSfx && S.trans !== 'none') bounds.forEach((b) => ev.push([Math.max(0, b - .12), 'whoosh']));
+  if (S.outro.on && S.outro.sfx && vtotal > 0) { HLM.TAPS.forEach((t, i) => ev.push([vtotal + t * S.speed, 'pop'])); ev.push([vtotal + (HLM.TAPS[2] + .05) * S.speed, 'ding']); }
+  return ev;
+}
+function sfxTick() { const p = pos; if (p > sfxLast) for (const [T, k] of sfxEvents()) if (T > sfxLast && T <= p && p - T < .3) playSfx(k); sfxLast = p; }
 
 // ---------- 顏色 ----------
 function cssFilter(f, a) {
@@ -382,12 +462,10 @@ function fitCanvasCss() {
 let grainC = null;
 function grain() { if (grainC) return grainC; grainC = document.createElement('canvas'); grainC.width = grainC.height = 256; const g = grainC.getContext('2d'), im = g.createImageData(256, 256); for (let i = 0; i < im.data.length; i += 4) { const v = Math.random() * 255; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; } g.putImageData(im, 0, 0); return grainC; }
 const beatPhase = (ot) => (ot * 120 / 60) % 1;
-function transAmt(T) { if (S.trans === 'none') return 0; let m = 0; for (const b of bounds) { const d = Math.abs(T - b); if (d < .3) m = Math.max(m, 1 - d / .3); } return m; }
 function zoomFx(ot, T) {
   let z = 1;
   if (S.fx.intro && ot < .8) z *= 1 + .18 * Math.pow(1 - ot / .8, 3);
   if (S.fx.pulse) z *= 1 + .06 * Math.max(0, 1 - beatPhase(ot) * 4);
-  if (S.trans === 'zoom') z *= 1 + .16 * transAmt(T);
   return z;
 }
 const today = (() => { const d = new Date(); return `'${String(d.getFullYear()).slice(2)} ${d.getMonth() + 1} ${d.getDate()}`; })();
@@ -403,25 +481,45 @@ function drawWork() {
   colorDraw(wctx, v, W, H, FILTERS[S.filter] || FILTERS.none, S.adj, compareRaw);
   if (!compareRaw) { beauty(W, H); applyWm(pos); }
 }
-function render() {
-  if (!segs.length) return;
-  drawWork();
-  const W = cv.width, H = cv.height;
-  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
-  if (tab === 'wm' && !exporting) { ctx.drawImage(work, 0, 0, W, H); drawWmBoxes(); return; }
-  const T = pos, ot = T / S.speed, sw = work.width, sh = work.height, u = Math.min(W, H);
+// 背景＋影片畫面（含縮放特效）畫在 baseC，轉場時兩張 baseC 疊在一起
+function drawBase(T, ot) {
+  const W = cv.width, H = cv.height, c = bctx, sw = work.width, sh = work.height;
+  if (baseC.width !== W || baseC.height !== H) { baseC.width = W; baseC.height = H; }
+  c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1;
   if (S.fit === 'blur') {
     bgc.width = Math.max(4, Math.round(sw / 24)); bgc.height = Math.max(4, Math.round(sh / 24)); bgctx.drawImage(work, 0, 0, bgc.width, bgc.height);
-    const s = Math.max(W / sw, H / sh) * 1.1; ctx.imageSmoothingEnabled = true; ctx.drawImage(bgc, (W - sw * s) / 2, (H - sh * s) / 2, sw * s, sh * s);
-    ctx.fillStyle = 'rgba(0,0,0,.28)'; ctx.fillRect(0, 0, W, H);
-  } else { ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H); }
+    const s = Math.max(W / sw, H / sh) * 1.1; c.imageSmoothingEnabled = true; c.drawImage(bgc, (W - sw * s) / 2, (H - sh * s) / 2, sw * s, sh * s);
+    c.fillStyle = 'rgba(0,0,0,.28)'; c.fillRect(0, 0, W, H);
+  } else { c.fillStyle = '#000'; c.fillRect(0, 0, W, H); }
   const cover = S.fit === 'cover', z = zoomFx(ot, T), sc = (cover ? Math.max(W / sw, H / sh) : Math.min(W / sw, H / sh)) * z;
   const dw = sw * sc, dh = sh * sc; let dx = (W - dw) / 2, dy = (H - dh) / 2;
   if (cover) { if (dw > W) dx = (W - dw) / 2 * (1 + S.posX); if (dh > H) dy = (H - dh) / 2 * (1 + S.posY); }
-  ctx.drawImage(work, dx, dy, dw, dh);
+  c.drawImage(work, dx, dy, dw, dh);
+}
+function drawOutroBase(t) {
+  const W = cv.width, H = cv.height; if (baseC.width !== W || baseC.height !== H) { baseC.width = W; baseC.height = H; }
+  HLM.drawOutro(bctx, W, H, t, { tpl: S.outro.tpl, name: S.outro.name, sub: S.outro.sub, img: outroImg, bg: outroBg, accent: S.accent });
+}
+const TRANS_D = .6;
+function transAt(T) {
+  if (S.trans === 'none') return null; const D = TRANS_D * S.speed;
+  for (let i = 0; i < bounds.length; i++) {
+    const d = T - bounds[i]; if (d < 0 || d >= D) continue;
+    const prev = transCache.get(bounds[i].toFixed(2)); if (!prev || prev.width !== cv.width || prev.height !== cv.height) return null;
+    return { prev, p: d / D, type: S.trans === 'random' ? TRANS_RANDOM[i % TRANS_RANDOM.length] : S.trans, seed: i + 1 };
+  }
+  return null;
+}
+function render() {
+  if (!segs.length) return;
+  const W = cv.width, H = cv.height, T = pos, ot = T / S.speed, u = Math.min(W, H), outro = isOutroAt(T);
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+  if (tab === 'wm' && !exporting && !outro) { drawWork(); ctx.drawImage(work, 0, 0, W, H); drawWmBoxes(); return; }
+  if (outro) drawOutroBase(Math.max(0, (T - vtotal) / S.speed)); else { drawWork(); drawBase(T, ot); }
+  const tr = transAt(T);
+  if (tr) HLM.composeTrans(ctx, tr.type, tr.prev, baseC, tr.p, W, H, tr.seed); else ctx.drawImage(baseC, 0, 0);
+  if (outro) { drawMark(W, H, u); return; }
   if (S.fx.flash) { const ph = beatPhase(ot); if (ph < .12) { ctx.fillStyle = `rgba(255,255,255,${(.12 - ph) / .12 * .35})`; ctx.fillRect(0, 0, W, H); } }
-  const ta = transAmt(T);
-  if (ta > 0 && (S.trans === 'fade' || S.trans === 'white')) { ctx.fillStyle = S.trans === 'fade' ? `rgba(0,0,0,${ta})` : `rgba(255,255,255,${ta * .85})`; ctx.fillRect(0, 0, W, H); }
   if (S.fx.vignette) { const g = ctx.createRadialGradient(W / 2, H / 2, u * .35, W / 2, H / 2, Math.hypot(W, H) / 2); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.6)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
   if (S.fx.grain) { ctx.save(); ctx.globalAlpha = .13; ctx.globalCompositeOperation = 'overlay'; const p = ctx.createPattern(grain(), 'repeat'); ctx.translate(Math.random() * 256, Math.random() * 256); ctx.fillStyle = p; ctx.fillRect(-256, -256, W + 512, H + 512); ctx.restore(); }
   if (S.fx.frame) { const b = u * .035; ctx.fillStyle = '#F7F3EA'; ctx.fillRect(0, 0, W, b); ctx.fillRect(0, H - b, W, b); ctx.fillRect(0, 0, b, H); ctx.fillRect(W - b, 0, b, H); }
@@ -442,9 +540,10 @@ function render() {
     ctx.fillStyle = lum(S.accent) > 150 ? '#111' : '#fff'; ctx.fillText(S.label, x + fs * .55, y + fs * .87); ctx.restore();
   }
   if (S.fx.date) { ctx.save(); const fs = u * .045; ctx.font = `700 ${fs}px "Courier New",ui-monospace,monospace`; ctx.textAlign = 'right'; ctx.fillStyle = '#FF9A3C'; ctx.shadowColor = 'rgba(255,90,20,.9)'; ctx.shadowBlur = fs * .4; const off = S.fx.frame ? u * .035 : 0; ctx.fillText(today, W - u * .06 - off, H - u * .07 - off - (S.fx.progress ? u * .02 : 0)); ctx.restore(); }
-  if (S.fx.progress) { const bh = Math.max(5, u * .009), p = clamp(T / Math.max(.01, total), 0, 1); ctx.fillStyle = 'rgba(255,255,255,.25)'; ctx.fillRect(0, H - bh, W, bh); ctx.fillStyle = S.accent; ctx.fillRect(0, H - bh, W * p, bh); }
-  if (!plan().pro) { ctx.save(); const fs = u * .03; ctx.font = `900 ${fs}px ${FONT}`; ctx.textAlign = 'right'; ctx.textBaseline = 'bottom'; ctx.fillStyle = 'rgba(255,255,255,.7)'; ctx.shadowColor = 'rgba(0,0,0,.6)'; ctx.shadowBlur = fs * .3; ctx.fillText('houlala.win', W - u * .035, H - u * .035 - (S.fx.progress ? u * .015 : 0)); ctx.restore(); }
+  if (S.fx.progress) { const bh = Math.max(5, u * .009), p = clamp(T / Math.max(.01, vtotal), 0, 1); ctx.fillStyle = 'rgba(255,255,255,.25)'; ctx.fillRect(0, H - bh, W, bh); ctx.fillStyle = S.accent; ctx.fillRect(0, H - bh, W * p, bh); }
+  drawMark(W, H, u);
 }
+function drawMark(W, H, u) { if (!plan().pro) { ctx.save(); const fs = u * .03; ctx.font = `900 ${fs}px ${FONT}`; ctx.textAlign = 'right'; ctx.textBaseline = 'bottom'; ctx.fillStyle = 'rgba(255,255,255,.7)'; ctx.shadowColor = 'rgba(0,0,0,.6)'; ctx.shadowBlur = fs * .3; ctx.fillText('houlala.win', W - u * .035, H - u * .035 - (S.fx.progress ? u * .015 : 0)); ctx.restore(); } }
 function drawTitle(ot, u, W, H) {
   const Tt = S.title; if (!Tt.text.trim()) return;
   let alpha = 1;
@@ -553,7 +652,7 @@ async function addFiles(list) {
 function restoreProject() {
   let saved = null; try { saved = JSON.parse(localStorage.getItem(projKey()) || 'null'); } catch (e) {}
   if (saved && saved.clips?.length === clips.length) {
-    S = Object.assign(DEF(), saved.S); S.fx = Object.assign(fxOf(), saved.S.fx); S.adj = Object.assign(DEF().adj, saved.S.adj); S.beauty = Object.assign(DEF().beauty, saved.S.beauty);
+    S = normS(saved.S); loadOutroImg(); if (MUSIC[S.music.id]) HLM.genMusic(S.music.id).then((b) => { musicBuf = b; renderAudio(); }).catch(() => {});
     saved.clips.forEach((m, i) => { const c = clips[i]; c.id = m.id; c.in = clamp(m.in, 0, c.dur); c.out = clamp(m.out, c.in + .3, c.dur); c.cuts = m.cuts || []; });
     if (!plan().pro) { const room = 180; let used = 0; clips.forEach((c) => { if (used + c.out - c.in > room) c.out = Math.max(c.in + .3, c.in + room - used); used += c.out - c.in; }); }
     toast('已還原這組影片上次的編輯');
@@ -593,11 +692,14 @@ function drawStrip() {
   if (!total) return;
   const H = strip.height, slot = Math.max(16, H * .7), n = Math.ceil(strip.width / slot);
   for (let i = 0; i < n; i++) {
-    const r = toSrc((i + .5) / n * total); if (!r || !r.c.thumbs.length) continue;
+    const T = (i + .5) / n * total;
+    if (isOutroAt(T)) { sc.fillStyle = '#4a3a12'; sc.fillRect(i * slot, 0, slot + 1, H); continue; }
+    const r = toSrc(T); if (!r || !r.c.thumbs.length) continue;
     let best = r.c.thumbs[0]; for (const t of r.c.thumbs) if (Math.abs(t.t - r.st) < Math.abs(best.t - r.st)) best = t;
     const iw = best.c.width, ih = best.c.height, s = Math.max(slot / iw, H / ih), cw2 = slot / s, ch2 = H / s;
     sc.drawImage(best.c, (iw - cw2) / 2, (ih - ch2) / 2, cw2, ch2, i * slot, 0, slot, H);
   }
+  if (S.outro.on && vtotal > 0) { const x = vtotal / total * strip.width; sc.fillStyle = '#FFC93C'; sc.font = `900 ${Math.round(H * .3)}px ${FONT}`; sc.textBaseline = 'middle'; sc.fillText('片尾', x + H * .2, H / 2); }
 }
 
 // ---------- 片段列表 ----------
@@ -638,8 +740,8 @@ function updateTimeline() {
   $('#time').innerHTML = `<b>${fmt(pos / S.speed)}</b> / ${fmt(total / S.speed)}${S.speed !== 1 ? ` <small>(${S.speed}x)</small>` : ''}`;
 }
 function updateMarks() {
-  $('#bounds').innerHTML = total ? clips.slice(1).map((c) => { const k = kept(c)[0]; const t = k ? toTL(c.id, k[0]) : null; return t != null && t > 0 ? `<i style="left:${t / total * 100}%"></i>` : ''; }).join('') : '';
-  $('#marks').innerHTML = total ? S.subs.filter((x) => !x.del).map((x) => { const a = toTL(x.clip, x.s), b = toTL(x.clip, Math.min(x.e, x.s + 30)); return a == null ? '' : `<i style="left:${a / total * 100}%;width:${Math.max(.4, ((b ?? a + .5) - a) / total * 100)}%"></i>`; }).join('') : '';
+  $('#bounds').innerHTML = total ? bounds.map((t) => `<i style="left:${t / total * 100}%"></i>`).join('') : '';
+  $('#marks').innerHTML = total ? S.subs.filter((x) => !x.del).map((x) => { const a = toTL(x.clip, x.s), b = toTL(x.clip, Math.min(x.e, x.s + 30)); return a == null ? '' : `<i style="left:${a / total * 100}%;width:${Math.max(.4, ((b ?? a + .5) - a) / total * 100)}%"></i>`; }).join('') + S.sfx.map((x) => { const T = x.outro ? (S.outro.on ? vtotal + x.t : null) : toTL(x.clip, x.st); return T == null ? '' : `<b style="left:${T / total * 100}%"></b>`; }).join('') : '';
 }
 
 // ---------- 主迴圈 ----------
@@ -648,8 +750,14 @@ function loop() {
   requestAnimationFrame(loop);
   if (!segs.length) return;
   if (playing && !switching) {
-    const sg = segs[curSeg];
-    if (sg) { const st = active.currentTime; pos = sg.t0 + clamp(st - sg.s, 0, sg.e - sg.s); if (st >= sg.e - .04 || active.ended) advance(); }
+    if (inOutro) {
+      pos = Math.min(total, outroPos0 + (performance.now() - outroClock) / 1000 * S.speed);
+      if (pos >= total - .001) { sfxTick(); if (exporting) stopExport(false); else { stopPlay(); seek(0); } }
+    } else {
+      const sg = segs[curSeg];
+      if (sg) { const st = active.currentTime; pos = sg.t0 + clamp(st - sg.s, 0, sg.e - sg.s); if (st >= sg.e - .04 || active.ended) advance(); }
+    }
+    if (playing) { sfxTick(); if (stopAt != null && pos >= stopAt) stopPlay(); }
   }
   if (exporting) exportTick();
   if (playing || dirty) {
@@ -677,6 +785,9 @@ function setTab(t) {
   if (t === 'cut') renderCut();
   if (t === 'wm') renderWmList();
   if (t === 'clips') renderClips();
+  if (t === 'trans') renderTrans();
+  if (t === 'audio') renderAudio();
+  if (t === 'outro') renderOutro();
   lastCur = null; $('#panel').scrollTop = 0; setCanvasSize(); lastWorkKey = '';
 }
 $('#tabs').addEventListener('click', (e) => { const b = e.target.closest('.tab'); if (b) setTab(b.dataset.t); });
@@ -956,16 +1067,129 @@ function syncFilter() {
   if (tab === 'filter') buildFilterThumbs();
 }
 
+// ---------- 轉場 ----------
+function renderTrans() {
+  const pro = plan().pro;
+  $('#transGrid').innerHTML = Object.entries(TRANS).map(([k, t]) => `<button class="tc${S.trans === k ? ' on' : ''}" data-k="${k}">${t.pro && !pro ? lockTag : ''}<i>${t.i}</i>${t.n}</button>`).join('');
+  $('#transNote').textContent = bounds.length ? `目前有 ${bounds.length} 個轉場點，點選效果會自動播放預覽。` : '加入 2 段以上的影片，或開啟片尾，才會有轉場。';
+  $('#transSfx').checked = S.transSfx;
+}
+$('#transGrid').addEventListener('click', (e) => {
+  const b = e.target.closest('.tc'); if (!b) return; const k = b.dataset.k;
+  if (TRANS[k].pro && !plan().pro) { needPro(`「${TRANS[k].n}」是付費轉場。免費會員可用溶接、黑場、閃白、左推。`); return; }
+  S.trans = k; renderTrans(); save();
+  if (k !== 'none' && bounds.length) { const b0 = bounds.find((x) => x > pos + .05) ?? bounds[0]; playRange(b0 - 1, Math.min(total - .01, b0 + TRANS_D * S.speed + .5)); }
+});
+$('#transSfx').addEventListener('change', (e) => { S.transSfx = e.target.checked; save(); });
+
+// ---------- 音樂與音效 ----------
+const sfxFiles = new Map(); // 匯入的音效：'file:xxx' → 名稱
+const sfxName = (k) => SFX[k]?.n || sfxFiles.get(k) || '音效';
+function setMusic(id, buf, name) { musicStop(); S.music.id = id; S.music.name = name || ''; S.music.offset = 0; musicBuf = buf; renderAudio(); save(); if (playing) musicStart(); }
+function renderAudio() {
+  const items = Object.entries(MUSIC).map(([k, m]) => [k, '🎵 ' + m.n]); if (S.music.id === 'file') items.push(['file', '📁 ' + escH(S.music.name)]);
+  chips($('#musicList'), items, S.music.id, async (v) => {
+    if (v === 'file' || v === S.music.id) return;
+    ensureAudio(); $('#musicInfo').textContent = '產生音樂中…';
+    try { const b = await HLM.genMusic(v); setMusic(v, b, MUSIC[v].n); if (!playing && segs.length) playRange(pos >= total - 1 ? 0 : pos, Math.min(total - .01, (pos >= total - 1 ? 0 : pos) + 6)); }
+    catch (e) { $('#musicInfo').textContent = '產生失敗：' + e.message; }
+  });
+  const has = !!S.music.id && !!musicBuf;
+  $('#musicCtl').hidden = !has;
+  $('#musicInfo').textContent = has ? `目前：${S.music.name}（${Math.round(musicBuf.duration)} 秒${S.music.loop ? '，影片比較長時會循環' : ''}）` : S.music.id ? '音樂載入中…' : '目前沒有背景音樂。';
+  const restart = () => { if (musicSrc) musicStart(); };
+  range('musVol', () => S.music.vol, (v) => { S.music.vol = v; if (musicGain && !musicSrc) musicGain.gain.value = v; restart(); }, pct);
+  if (has) $('#musOff').max = Math.max(1, Math.floor(musicBuf.duration - 1));
+  range('musOff', () => S.music.offset, (v) => { S.music.offset = v; restart(); }, (v) => v.toFixed(1) + ' 秒');
+  $('#musLoop').checked = S.music.loop; $('#musFade').checked = S.music.fade;
+  range('origVol', () => S.orig, (v) => { S.orig = v; applyMute(); }, pct);
+  range('sfxVol', () => S.sfxVol, (v) => { S.sfxVol = v; applyMute(); }, pct);
+  $('#sfxGrid').innerHTML = [...Object.keys(SFX), ...sfxFiles.keys()].map((k) => `<div class="sx"><button class="pl" data-k="${k}">🔊 ${escH(sfxName(k))}</button><button class="ad" data-k="${k}" aria-label="加在播放位置">＋</button></div>`).join('');
+  const list = S.sfx.map((x) => ({ x, T: x.outro ? (S.outro.on ? vtotal + x.t : null) : toTL(x.clip, x.st) })).sort((a, b) => (a.T ?? 1e9) - (b.T ?? 1e9));
+  $('#sfxList').innerHTML = list.length ? list.map(({ x, T }) => `<div class="si" data-id="${x.id}"><div class="tm"><button data-a="go">${T == null ? '（已剪掉）' : fmt(T / S.speed)}</button><span>🔊 ${escH(sfxName(x.k))}</span><button class="x" data-a="del" aria-label="刪除">✕</button></div></div>`).join('') : '<p class="note">還沒加音效。播放到想要的位置，再按音效旁邊的 ＋。</p>';
+}
+$('#musLoop').addEventListener('change', (e) => { S.music.loop = e.target.checked; if (musicSrc) musicStart(); renderAudio(); save(); });
+$('#musFade').addEventListener('change', (e) => { S.music.fade = e.target.checked; if (musicSrc) musicStart(); save(); });
+$('#musicOff').addEventListener('click', () => setMusic('', null, ''));
+$('#musicIn').addEventListener('change', async (e) => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  ensureAudio(); $('#musicInfo').textContent = '讀取音樂中…';
+  try { const b = await HLM.decodeFile(f); setMusic('file', b, f.name.replace(/\.[^.]+$/, '').slice(0, 30)); toast('已加入音樂'); }
+  catch (err) { $('#musicInfo').textContent = '這個音樂檔讀不出來，請換成 MP3、M4A 或 WAV。'; }
+});
+$('#sfxIn').addEventListener('change', async (e) => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return; ensureAudio();
+  try { const b = await HLM.decodeFile(f); if (b.duration > 30) { toast('音效請用 30 秒以內的檔案，長的請用「背景音樂」'); return; } const k = 'file:' + uid(); sfxBufs.set(k, b); sfxFiles.set(k, f.name.replace(/\.[^.]+$/, '').slice(0, 12)); renderAudio(); toast('已加入音效，按 ＋ 放到影片裡'); }
+  catch (err) { toast('這個音效檔讀不出來'); }
+});
+$('#sfxGrid').addEventListener('click', async (e) => {
+  const b = e.target.closest('button'); if (!b) return; const k = b.dataset.k; ensureAudio();
+  if (b.classList.contains('pl')) { await loadSfx(k); playSfx(k); return; }
+  if (!segs.length) { toast('請先加入影片'); return; }
+  const x = { id: uid(), k };
+  if (isOutroAt(pos)) Object.assign(x, { outro: true, t: +(pos - vtotal).toFixed(2) }); else { const r = toSrc(pos); Object.assign(x, { clip: r.c.id, st: +r.st.toFixed(2) }); }
+  S.sfx.push(x); await loadSfx(k); playSfx(k); renderAudio(); updateMarks(); save(); toast(`已在 ${fmt(pos / S.speed)} 加上「${sfxName(k)}」`);
+});
+$('#sfxList').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return; const id = b.closest('.si').dataset.id, i = S.sfx.findIndex((x) => x.id === id); if (i < 0) return; const x = S.sfx[i];
+  if (b.dataset.a === 'del') { S.sfx.splice(i, 1); renderAudio(); updateMarks(); save(); }
+  else { const T = x.outro ? vtotal + x.t : toTL(x.clip, x.st); if (T != null) playRange(Math.max(0, T - 1), Math.min(total - .01, T + 1.5)); }
+});
+
+// ---------- 片尾 ----------
+function loadOutroImg() { if (!S.outro.photo) { outroImg = null; drawPh(); return; } const im = new Image(); im.onload = () => { outroImg = im; dirty = true; drawPh(); }; im.src = S.outro.photo; }
+function drawPh() {
+  const c = $('#outroPh').getContext('2d'); c.clearRect(0, 0, 120, 120); c.save(); c.beginPath(); c.arc(60, 60, 60, 0, Math.PI * 2); c.clip();
+  if (outroImg) { const s = Math.max(120 / outroImg.naturalWidth, 120 / outroImg.naturalHeight); c.drawImage(outroImg, 60 - outroImg.naturalWidth * s / 2, 60 - outroImg.naturalHeight * s / 2, outroImg.naturalWidth * s, outroImg.naturalHeight * s); }
+  else { c.fillStyle = '#2E323A'; c.fillRect(0, 0, 120, 120); c.fillStyle = '#9AA1AC'; c.font = `700 22px ${FONT}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('照片', 60, 62); }
+  c.restore();
+}
+function renderOutro() {
+  const pro = plan().pro;
+  $('#outroOn').checked = S.outro.on;
+  $('#outroTpls').innerHTML = Object.entries(OUTROS).map(([k, o]) => `<button class="tpl${S.outro.tpl === k ? ' on' : ''}" data-k="${k}">${o.pro && !pro ? lockTag : ''}<div class="th" style="background:${o.bg}">${o.e}<em>點讚・訂閱・🔔</em></div><b>${o.n}</b><span>${o.d}</span></button>`).join('');
+  $('#outroName').value = S.outro.name; $('#outroSub').value = S.outro.sub; $('#outroSfx').checked = S.outro.sfx;
+  chips($('#outroDur'), [[3, '3 秒'], [5, '5 秒'], [7, '7 秒']], S.outro.dur, (v) => { S.outro.dur = +v; rebuild(); renderOutro(); save(); });
+  drawPh();
+}
+const showOutro = () => { if (segs.length && S.outro.on) seek(Math.min(total - .01, vtotal + 3.2 * S.speed)); };
+$('#outroOn').addEventListener('change', (e) => { S.outro.on = e.target.checked; rebuild(); save(); renderOutro(); if (S.outro.on) showOutro(); else seek(Math.min(pos, total)); });
+$('#outroTpls').addEventListener('click', (e) => {
+  const b = e.target.closest('.tpl'); if (!b) return; const k = b.dataset.k;
+  if (OUTROS[k].pro && !plan().pro) { needPro(`「${OUTROS[k].n}」是付費片尾模板。免費會員可用經典三連、簡約白。`); return; }
+  S.outro.tpl = k; if (!S.outro.on) { S.outro.on = true; rebuild(); } renderOutro(); save(); showOutro();
+});
+$('#photoIn').addEventListener('change', (e) => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  const im = new Image(), url = URL.createObjectURL(f);
+  im.onload = () => {
+    const c = document.createElement('canvas'), n = 360; c.width = c.height = n; const m = Math.min(im.naturalWidth, im.naturalHeight);
+    // 直式照片通常臉在上半部，裁切時稍微偏上
+    const sy = im.naturalHeight > im.naturalWidth ? (im.naturalHeight - m) * .3 : (im.naturalHeight - m) / 2;
+    c.getContext('2d').drawImage(im, (im.naturalWidth - m) / 2, sy, m, m, 0, 0, n, n); URL.revokeObjectURL(url);
+    S.outro.photo = c.toDataURL('image/jpeg', .86); loadOutroImg(); save(); toast('已更新大頭貼');
+  };
+  im.onerror = () => toast('這張照片讀不出來'); im.src = url;
+});
+$('#photoDel').addEventListener('click', () => { S.outro.photo = ''; loadOutroImg(); save(); });
+$('#outroName').addEventListener('input', (e) => { S.outro.name = e.target.value; ensureFont(S.outro.name); save(); });
+$('#outroSub').addEventListener('input', (e) => { S.outro.sub = e.target.value; ensureFont(S.outro.sub); save(); });
+$('#outroSfx').addEventListener('change', (e) => { S.outro.sfx = e.target.checked; save(); });
+$('#outroPrev').addEventListener('click', () => {
+  if (!segs.length) { toast('請先加入影片'); return; }
+  if (!S.outro.on) { S.outro.on = true; rebuild(); renderOutro(); save(); }
+  playRange(Math.max(0, vtotal - 1.2), total - .01);
+});
+
 // ---------- 同步介面 ----------
 function syncEdit() {
   const pro = plan().pro;
-  chips($('#trans'), Object.entries(TRANS), S.trans, (v) => { S.trans = v; syncEdit(); save(); });
   chips($('#aspects'), Object.entries(ASPECT_N), S.aspect, (v) => { S.aspect = v; syncEdit(); setCanvasSize(); save(); });
   chips($('#fits'), Object.entries(FITS), S.fit, (v) => { S.fit = v; syncEdit(); save(); });
   $('#posRow').hidden = $('#posRowY').hidden = S.fit !== 'cover';
   range('posX', () => S.posX, (v) => (S.posX = v), (v) => (v === 0 ? '置中' : v < 0 ? '偏左' : '偏右'));
   range('posY', () => S.posY, (v) => (S.posY = v), (v) => (v === 0 ? '置中' : v < 0 ? '偏上' : '偏下'));
-  chips($('#speeds'), [[.5, '0.5x'], [.75, '0.75x'], [1, '1x'], [1.25, '1.25x'], [1.5, '1.5x'], [2, '2x']], S.speed, (v) => { S.speed = +v; active.playbackRate = S.speed; syncEdit(); save(); updateTimeline(); });
+  chips($('#speeds'), [[.5, '0.5x'], [.75, '0.75x'], [1, '1x'], [1.25, '1.25x'], [1.5, '1.5x'], [2, '2x']], S.speed, (v) => { S.speed = +v; active.playbackRate = S.speed; rebuild(); syncEdit(); save(); });
   $('#fxs').innerHTML = Object.entries(FX).map(([k, n]) => `<label><input type="checkbox" data-k="${k}"${S.fx[k] ? ' checked' : ''}>${n}</label>`).join('');
   chips($('#quals'), [[720, '720p'], [1080, '1080p', !pro]], S.q, (v) => { if (+v === 1080 && !pro) { needPro('1080p 匯出是付費功能。'); return; } S.q = +v; syncEdit(); setCanvasSize(); save(); });
 }
@@ -990,7 +1214,7 @@ function syncSub() {
   if (!$('#asrStat').textContent) $('#asrStat').textContent = pro ? '辨識完整長度。第一次使用要下載模型，請在 Wi-Fi 下使用。' : '免費會員每段影片辨識前 1 分鐘。第一次使用要下載模型，請在 Wi-Fi 下使用。';
   renderSubList();
 }
-function syncUI() { renderTpls(); syncSub(); syncTitle(); syncFilter(); syncEdit(); renderWmList(); renderClips(); if (tab === 'cut') renderCut(); applyMute(); updateTimeline(); dirty = true; lastWorkKey = ''; }
+function syncUI() { renderTrans(); renderAudio(); renderOutro(); renderTpls(); syncSub(); syncTitle(); syncFilter(); syncEdit(); renderWmList(); renderClips(); if (tab === 'cut') renderCut(); applyMute(); updateTimeline(); dirty = true; lastWorkKey = ''; }
 $('#playBtn').addEventListener('click', togglePlay);
 cv.addEventListener('click', () => { if (tab !== 'wm') togglePlay(); });
 $('#muteBtn').addEventListener('click', () => { S.mute = !S.mute; applyMute(); save(); });
@@ -1035,7 +1259,7 @@ $('#exportBtn').addEventListener('click', async () => {
   exporting = true; expCancel = false; setCanvasSize(); applyMute();
   $('#exp').hidden = false; $('#expRun').hidden = false; $('#expDone').hidden = true; $('#expBar').style.width = '0%'; $('#expTxt').textContent = '準備中';
   const stream = cv.captureStream(30);
-  if (!S.mute && adest) adest.stream.getAudioTracks().forEach((tr) => stream.addTrack(tr));
+  if (adest) adest.stream.getAudioTracks().forEach((tr) => stream.addTrack(tr));
   expMime = mime;
   try { rec = new MediaRecorder(stream, mime ? { mimeType: mime, videoBitsPerSecond: S.q >= 1080 ? 8e6 : 4e6 } : { videoBitsPerSecond: 4e6 }); }
   catch (e) { try { rec = new MediaRecorder(stream); } catch (e2) { exporting = false; $('#exp').hidden = true; toast('無法開始錄製：' + e2.message, 4000); return; } }
@@ -1043,13 +1267,13 @@ $('#exportBtn').addEventListener('click', async () => {
   rec.ondataavailable = (e) => { if (e.data && e.data.size) { const d = e.data; writeChain = writeChain.then(() => sink.write(d)); } };
   rec.onstop = onRecStop;
   // 從頭開始播放並錄製
-  pos = 0; curSeg = 0; playing = true; switching = true;
+  pos = 0; curSeg = 0; playing = true; switching = true; inOutro = false; sfxLast = -1; musicStop();
   const sg = segs[0], v = vidFor(sg.c, null); vids.forEach((x) => x !== v && x.pause()); active = v; setWork();
   await waitSeek(v, sg.s); if (expCancel) return;
   v.playbackRate = S.speed; lastWorkKey = ''; render();
   try { await v.play(); } catch (e) { stopExport(true); toast('無法播放影片：' + e.message, 4000); return; }
   try { rec.start(1000); } catch (e) { rec.start(); }
-  switching = false; preloadNext();
+  musicStart(); switching = false; preloadNext();
 });
 function exportTick() {
   const pc = clamp(pos / Math.max(.01, total), 0, 1);
@@ -1057,7 +1281,7 @@ function exportTick() {
   $('#expTxt').textContent = `${Math.round(pc * 100)}%・剩約 ${Math.max(0, Math.ceil((total - pos) / S.speed))} 秒`;
 }
 function stopExport(cancel) {
-  expCancel = expCancel || cancel; playing = false; vids.forEach((v) => v.pause()); setPlayIco(false);
+  expCancel = expCancel || cancel; playing = false; vids.forEach((v) => v.pause()); setPlayIco(false); musicStop();
   if (rec && rec.state !== 'inactive') { if (rec.state === 'paused') rec.resume(); render(); rec.stop(); } else finishUI();
 }
 function finishUI() { exporting = false; switching = false; applyMute(); setCanvasSize(); }
@@ -1082,8 +1306,9 @@ $('#expClose').addEventListener('click', () => { $('#exp').hidden = true; $('#ou
 document.addEventListener('visibilitychange', () => { if (document.hidden && exporting) toast('匯出中請不要離開畫面，否則影片會中斷', 4000); });
 
 // ---------- 啟動 ----------
-try { const st = JSON.parse(localStorage.getItem('hl:style') || 'null'); if (st) { S = Object.assign(DEF(), st, { subs: [], wms: [] }); S.fx = Object.assign(fxOf(), st.fx); S.adj = Object.assign(DEF().adj, st.adj); S.beauty = Object.assign(DEF().beauty, st.beauty); } } catch (e) {}
+try { const st = JSON.parse(localStorage.getItem('hl:style') || 'null'); if (st) S = normS({ ...st, subs: [], wms: [], sfx: [] }); } catch (e) {}
+loadOutroImg(); if (MUSIC[S.music.id]) HLM.genMusic(S.music.id).then((b) => { musicBuf = b; renderAudio(); }).catch(() => {});
 setTab('clips'); syncUI(); setCanvasSize();
 ctx.fillStyle = '#000'; ctx.fillRect(0, 0, cv.width, cv.height);
-window.__hl = { get S() { return S; }, get clips() { return clips; }, get segs() { return segs; }, get total() { return total; }, get pos() { return pos; }, seek, findSilence, splitChunk, rebuild };
+window.__hl = { get S() { return S; }, get clips() { return clips; }, get segs() { return segs; }, get total() { return total; }, get pos() { return pos; }, get vtotal() { return vtotal; }, get bounds() { return bounds; }, get transCache() { return transCache; }, playRange, seek, findSilence, splitChunk, rebuild };
 })();

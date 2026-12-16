@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=2">
+<link rel="stylesheet" href="app.css?v=3">
 </head>
 <body>
 <div class="app">
@@ -63,7 +63,6 @@
         </div>
         <p class="note" style="margin-top:6px">「起點／終點」會修剪播放位置所在的那一段。用 ↑↓ 調整順序。</p>
       </div>
-      <div class="sec"><h3>轉場 <small>每段影片之間</small></h3><div class="chips" id="trans"></div></div>
       <div class="sec"><h3>畫面比例</h3><div class="chips" id="aspects"></div></div>
       <div class="sec"><h3>畫面填滿方式</h3><div class="chips" id="fits"></div>
         <div class="row" id="posRow"><label>左右位置</label><input type="range" id="posX" min="-1" max="1" step="0.01"><output id="posXO"></output></div>
@@ -132,6 +131,58 @@
       <p class="warn" id="cutPro" hidden>免費會員可以試用預覽；要匯出剪掉的版本，需要升級付費會員。</p>
     </div>
 
+    <!-- 轉場 -->
+    <div data-p="trans" hidden>
+      <div class="sec">
+        <h3>轉場效果 <small>套用在每段影片之間與片尾前</small></h3>
+        <div class="tgrid" id="transGrid"></div>
+        <p class="note" id="transNote" style="margin-top:8px"></p>
+      </div>
+      <div class="sec"><div class="tog"><label><input type="checkbox" id="transSfx">轉場加「咻」音效</label></div></div>
+    </div>
+
+    <!-- 音樂 -->
+    <div data-p="audio" hidden>
+      <div class="sec">
+        <h3>背景音樂 <small>內建原創音樂，可放心使用</small></h3>
+        <div class="chips wrap" id="musicList"></div>
+        <div class="btns"><label class="btn sm pri upl">匯入自己的音樂<input type="file" accept="audio/*,.mp3,.m4a,.aac,.wav" id="musicIn"></label><button class="btn sm ghost" id="musicOff">不要音樂</button></div>
+        <p class="note" id="musicInfo" style="margin-top:6px"></p>
+        <div id="musicCtl">
+          <div class="row"><label>音樂音量</label><input type="range" id="musVol" min="0" max="1" step="0.01"><output id="musVolO"></output></div>
+          <div class="row"><label>從第幾秒</label><input type="range" id="musOff" min="0" max="60" step="0.5"><output id="musOffO"></output></div>
+          <div class="tog"><label><input type="checkbox" id="musLoop">循環播放</label><label><input type="checkbox" id="musFade">結尾淡出</label></div>
+        </div>
+      </div>
+      <div class="sec"><h3>原聲</h3><div class="row"><label>原聲音量</label><input type="range" id="origVol" min="0" max="1.5" step="0.01"><output id="origVolO"></output></div></div>
+      <div class="sec">
+        <h3>音效 <small>點名稱試聽，按 ＋ 加在播放位置</small></h3>
+        <div class="sfxg" id="sfxGrid"></div>
+        <div class="btns"><label class="btn sm upl">匯入音效<input type="file" accept="audio/*,.mp3,.m4a,.aac,.wav" id="sfxIn"></label></div>
+        <div class="row"><label>音效音量</label><input type="range" id="sfxVol" min="0" max="1.5" step="0.01"><output id="sfxVolO"></output></div>
+        <div id="sfxList" class="subl"></div>
+      </div>
+      <p class="warn">匯入的音樂請確認有使用權（自己創作、已購買授權或免版稅音樂），否則上傳平台時可能被靜音或下架。</p>
+    </div>
+
+    <!-- 片尾 -->
+    <div data-p="outro" hidden>
+      <div class="sec"><div class="tog"><label><input type="checkbox" id="outroOn">加上片尾（點讚、訂閱、開啟小鈴鐺）</label></div></div>
+      <div class="sec"><h3>片尾模板</h3><div class="tpls" id="outroTpls"></div></div>
+      <div class="sec">
+        <h3>個人照片 <small>會裁成圓形大頭貼</small></h3>
+        <div class="row" style="gap:12px"><canvas id="outroPh" width="120" height="120" class="avatar"></canvas>
+          <label class="btn sm pri upl">上傳照片<input type="file" accept="image/*" id="photoIn"></label><button class="btn sm ghost" id="photoDel">移除</button></div>
+      </div>
+      <div class="sec">
+        <h3>頻道名稱</h3><input class="inp" id="outroName" maxlength="20" placeholder="例：Simon 哥">
+        <h3 style="margin-top:12px">一句話介紹</h3><input class="inp" id="outroSub" maxlength="30" placeholder="例：每週帶你看新竹房市">
+      </div>
+      <div class="sec"><h3>片尾長度</h3><div class="chips" id="outroDur"></div></div>
+      <div class="sec"><div class="tog"><label><input type="checkbox" id="outroSfx">按鈕點擊音效</label></div>
+        <div class="btns"><button class="btn sm pri" id="outroPrev">預覽片尾</button></div></div>
+    </div>
+
     <!-- 文字 -->
     <div data-p="title" hidden>
       <div class="sec">
@@ -187,9 +238,12 @@
   <nav class="tabs" id="tabs">
     <button class="tab on" data-t="clips"><svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="8" height="12" rx="1.5"/><rect x="13.5" y="6" width="8" height="12" rx="1.5"/><path d="M10.5 12h3"/></svg>片段</button>
     <button class="tab" data-t="tpl"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>模板</button>
+    <button class="tab" data-t="trans"><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="9" height="14" rx="1.5"/><path d="M14 5l3 3.5-2 3 3 3-2 4.5h4.5V5z"/></svg>轉場</button>
     <button class="tab" data-t="sub"><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M6 13h5M13 13h5M6 16h8"/></svg>字幕</button>
     <button class="tab" data-t="cut"><svg viewBox="0 0 24 24"><path d="M4 6h10M4 10h16M4 14h7M4 18h12"/><path d="M15 13l5 5M20 13l-5 5"/></svg>快剪</button>
+    <button class="tab" data-t="audio"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>音樂</button>
     <button class="tab" data-t="title"><svg viewBox="0 0 24 24"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg>文字</button>
+    <button class="tab" data-t="outro"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-4 4-6 7-6s6 2 7 6"/><path d="M17 3l2 2-2 2"/></svg>片尾</button>
     <button class="tab" data-t="wm"><svg viewBox="0 0 24 24"><path d="M4 20l6-6M14.5 3.5l6 6-9 9-6-6z"/><path d="M8 12l4 4"/></svg>去浮水印</button>
     <button class="tab" data-t="filter"><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="5.5"/><circle cx="15" cy="9" r="5.5"/><circle cx="12" cy="15" r="5.5"/></svg>濾鏡</button>
   </nav>
@@ -222,6 +276,7 @@
   <video playsinline webkit-playsinline preload="auto"></video>
 </div>
 <script src="../auth.js"></script>
-<script src="app.js?v=2"></script>
+<script src="media.js?v=3"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>

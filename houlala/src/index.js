@@ -95,7 +95,7 @@ async function api(request, env, ctx) {
 
   if (path === '/api/config' && method === 'GET') {
     const c = creds(env);
-    return json({ ok: true, price: +env.PRO_PRICE || 500, days: +env.PRO_DAYS || 365, payMode: c ? c.mode : 'unavailable', googleClientId: env.GOOGLE_CLIENT_ID || '', contact: env.CONTACT_EMAIL || '', operator: env.OPERATOR_NAME || '' });
+    return json({ ok: true, price: +env.PRO_PRICE || 888, days: +env.PRO_DAYS || 365, payMode: c ? c.mode : 'unavailable', googleClientId: env.GOOGLE_CLIENT_ID || '', contact: env.CONTACT_EMAIL || '', operator: env.OPERATOR_NAME || '' });
   }
   if (path === '/api/me' && method === 'GET') {
     const u = await currentUser(env, request);
@@ -175,7 +175,7 @@ async function api(request, env, ctx) {
   if (path === '/api/pay/checkout') {
     const c = creds(env); if (!c) return err('付款系統尚未開通，請稍後再試', 503);
     if (await limited(ctx, request, 'pay', 10, 3600)) return err('建立訂單太多次，請稍後再試', 429);
-    const amount = +env.PRO_PRICE || 500;
+    const amount = +env.PRO_PRICE || 888;
     const tradeNo = ('HL' + Date.now().toString(36) + randomToken(6).replace(/[^A-Za-z0-9]/g, '')).slice(0, 20);
     await env.DB.prepare('INSERT INTO orders (trade_no, user_id, amount, mode, created_at) VALUES (?1, ?2, ?3, ?4, ?5)').bind(tradeNo, u.id, amount, c.mode, Date.now()).run();
     const params = await checkoutParams({ c, tradeNo, amount, site: siteOf(env, request), userId: u.id, itemName: `Houlala 付費會員 ${+env.PRO_DAYS || 365} 天` });
