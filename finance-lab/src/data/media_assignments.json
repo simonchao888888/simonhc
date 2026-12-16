@@ -1,6 +1,18 @@
 {
- "updated_at": "2026-12-16T17:48:49+08:00",
+ "updated_at": "2026-12-16T23:02:10+08:00",
  "events": {
+  "9c8d4e8a9569": {
+   "theme": "banking",
+   "institution": "fsc",
+   "country": "TW",
+   "confidence": 1.0,
+   "method": "rules",
+   "candidates": [
+    "brand-banking"
+   ],
+   "top_score": null,
+   "fallback": "brand"
+  },
   "aca7c17a38d8": {
    "theme": "policy",
    "institution": "ecb",
