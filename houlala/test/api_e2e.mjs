@@ -20,11 +20,11 @@ r = await call('/api/me'); ok(r.j.user?.email === email, '/api/me 已登入');
 await call('/api/logout', {}); r = await call('/api/me'); ok(r.j.user === null, '登出');
 r = await call('/api/login', { email, password: 'wrongpass1' }); ok(r.s === 401, '錯誤密碼被拒');
 r = await call('/api/login', { email, password: 'password123' }); ok(r.s === 200, '登入成功');
-r = await call('/api/pay/checkout', {}); ok(r.s === 200 && r.j.action.includes('payment-stage') && r.j.params.TotalAmount === '500', '建立綠界測試訂單');
+r = await call('/api/pay/checkout', {}); ok(r.s === 200 && r.j.action.includes('payment-stage') && r.j.params.TotalAmount === '888', '建立綠界測試訂單');
 const p = r.j.params; ok(p.CheckMacValue === await checkMac(p, STAGE.HashKey, STAGE.HashIV), '結帳參數 CheckMacValue 正確');
 // 模擬綠界背景通知
-const notify = async (extra) => { const n = { MerchantID: STAGE.MerchantID, MerchantTradeNo: p.MerchantTradeNo, RtnCode: '1', RtnMsg: '交易成功', TradeNo: '2312120000001', TradeAmt: '500', PaymentDate: '2026/12/16 12:00:00', PaymentType: 'Credit_CreditCard', PaymentTypeChargeFee: '10', TradeDate: '2026/12/16 11:59:00', SimulatePaid: '0', CustomField1: p.CustomField1, CustomField2: '', CustomField3: '', CustomField4: '', StoreID: '', ...extra }; n.CheckMacValue = await checkMac(n, STAGE.HashKey, STAGE.HashIV); return fetch(B + '/api/pay/notify', { method: 'POST', body: new URLSearchParams(n) }).then(async (x) => [x.status, await x.text()]); };
-let [st, tx] = await fetch(B + '/api/pay/notify', { method: 'POST', body: new URLSearchParams({ MerchantTradeNo: p.MerchantTradeNo, RtnCode: '1', TradeAmt: '500', CheckMacValue: 'BAD' }) }).then(async (x) => [x.status, await x.text()]);
+const notify = async (extra) => { const n = { MerchantID: STAGE.MerchantID, MerchantTradeNo: p.MerchantTradeNo, RtnCode: '1', RtnMsg: '交易成功', TradeNo: '2312120000001', TradeAmt: '888', PaymentDate: '2026/12/16 12:00:00', PaymentType: 'Credit_CreditCard', PaymentTypeChargeFee: '10', TradeDate: '2026/12/16 11:59:00', SimulatePaid: '0', CustomField1: p.CustomField1, CustomField2: '', CustomField3: '', CustomField4: '', StoreID: '', ...extra }; n.CheckMacValue = await checkMac(n, STAGE.HashKey, STAGE.HashIV); return fetch(B + '/api/pay/notify', { method: 'POST', body: new URLSearchParams(n) }).then(async (x) => [x.status, await x.text()]); };
+let [st, tx] = await fetch(B + '/api/pay/notify', { method: 'POST', body: new URLSearchParams({ MerchantTradeNo: p.MerchantTradeNo, RtnCode: '1', TradeAmt: '888', CheckMacValue: 'BAD' }) }).then(async (x) => [x.status, await x.text()]);
 ok(st === 400 && tx.startsWith('0|'), '假造通知（驗證碼錯）被拒');
 [st, tx] = await notify({ TradeAmt: '5' }); r = await call('/api/me'); ok(r.j.user.plan === 'free', '金額不符不開通');
 [st, tx] = await notify(); ok(tx === '1|OK', '正確通知回 1|OK');

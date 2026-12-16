@@ -24,7 +24,7 @@
 1. 申請綠界會員與金流服務（個人賣家或公司皆可），取得 MerchantID、HashKey、HashIV。
 2. 設定三個機密：`ECPAY_MERCHANT_ID`、`ECPAY_HASH_KEY`、`ECPAY_HASH_IV`（Worker 機密，或同名 GitHub Secrets 讓工作流程寫入）。
 3. 把 `wrangler.toml` 的 `ECPAY_MODE` 改成 `"prod"`，推上 main。
-4. 用自己的卡實際付一筆 500 元確認開通，再於綠界後台退款。
+4. 用自己的卡實際付一筆 888 元確認開通，再於綠界後台退款。
 
 付款流程：會員按升級 → `/api/pay/checkout` 建立訂單 → 瀏覽器轉到綠界 → 綠界背景通知 `/api/pay/notify`（驗證 CheckMacValue、金額、訂單）→ 加 365 天。ATM／超商代碼在實際繳費後才開通。同一筆訂單只會加一次天數。
 
@@ -35,7 +35,7 @@ Google Cloud Console → OAuth 用戶端 → 已授權的 JavaScript 來源加�
 
 ## 免費／付費功能
 功能對照表在 `public/auth.js` 的 `HL.FEATURES`（首頁與升級視窗共用），實際限制在 `public/app/app.js` 的 `plan()`、`proUsed()`。
-限制在使用者瀏覽器端執行（影片本來就不經過伺服器），懂技術的人可以繞過；對 500 元年費的工具是合理的取捨。
+限制在使用者瀏覽器端執行（影片本來就不經過伺服器），懂技術的人可以繞過；對 888 元年費的工具是合理的取捨。
 
 ## 本機開發與測試
 ```bash

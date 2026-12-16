@@ -20,7 +20,7 @@ not_found_handling = "404-page"
 SITE_URL = "https://houlala.win"
 # 付款模式：stage＝綠界測試環境（不會真的扣款）；拿到綠界正式金鑰並設定 ECPAY_MERCHANT_ID／ECPAY_HASH_KEY／ECPAY_HASH_IV 三個機密後改成 prod
 ECPAY_MODE = "stage"
-PRO_PRICE = "500"
+PRO_PRICE = "888"
 PRO_DAYS = "365"
 # Google 一鍵登入（公開的 OAuth 用戶端 ID）；空白＝不顯示 Google 按鈕。要先在 Google Cloud 把 https://houlala.win 加入授權來源
 GOOGLE_CLIENT_ID = ""
@@ -38,7 +38,7 @@ routes = []
 [env.dev.vars]
 SITE_URL = "http://localhost:8799"
 ECPAY_MODE = "stage"
-PRO_PRICE = "500"
+PRO_PRICE = "888"
 PRO_DAYS = "365"
 GOOGLE_CLIENT_ID = ""
 OPERATOR_NAME = "測試營運主體"
