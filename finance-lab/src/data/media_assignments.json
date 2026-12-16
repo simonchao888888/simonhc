@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-15T22:51:12+08:00",
+ "updated_at": "2026-12-16T17:00:24+08:00",
  "events": {
   "aca7c17a38d8": {
    "theme": "policy",
@@ -52,6 +52,22 @@
    ],
    "top_score": null,
    "fallback": "brand"
+  },
+  "fbd667346a6a": {
+   "theme": "bonds",
+   "institution": "cbc",
+   "country": "TW",
+   "confidence": 0.57,
+   "method": "rules",
+   "candidates": [
+    "po-cbc-trees",
+    "po-cbc-tower",
+    "po-cbc-buildings",
+    "po-cbc-pair",
+    "po-cbc-front"
+   ],
+   "top_score": 91.5,
+   "fallback": null
   },
   "18002c828e01": {
    "theme": "policy",

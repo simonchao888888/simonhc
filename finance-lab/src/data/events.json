@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-16T12:40:12+08:00",
+ "updated_at": "2026-12-16T17:00:24+08:00",
  "items": [
   {
    "id": "aca7c17a38d8",
@@ -140,6 +140,45 @@
    "score": 65.2,
    "method": "rule",
    "content_hash": "a4452fd7bf7b400b",
+   "verification": {
+    "rules": [
+     "✓ 來源連結有效且可讀取",
+     "✓ 發布日期 2026-12-15"
+    ],
+    "facts": [
+     "— 未做 AI 萃取：只發布官方標題與原文連結，沒有需要查證的摘要"
+    ]
+   },
+   "tier": "green",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-12-15",
+    "— 未做 AI 萃取：只發布官方標題與原文連結，沒有需要查證的摘要"
+   ],
+   "newsletter_candidate": false
+  },
+  {
+   "id": "fbd667346a6a",
+   "url": "https://www.cbc.gov.tw/tw/cp-302-197334-fb69d-1.html",
+   "url_key": "https://www.cbc.gov.tw/tw/cp-302-197334-fb69d-1.html",
+   "title": "財115-7期（364天期）國庫券開標結果",
+   "institution": "中央銀行",
+   "country": "TW",
+   "topic": "cbc",
+   "source_id": "cbc_press",
+   "published": "2026-12-15T00:00:00+08:00",
+   "collected_at": "2026-12-16T17:00:16+08:00",
+   "extract": null,
+   "scores": {
+    "financing": 30,
+    "taiwan": 95,
+    "credibility": 100,
+    "education": 40,
+    "timeliness": 70
+   },
+   "score": 63.8,
+   "method": "rule",
+   "content_hash": "9f336f66593e37a5",
    "verification": {
     "rules": [
      "✓ 來源連結有效且可讀取",
