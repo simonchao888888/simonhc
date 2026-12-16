@@ -167,7 +167,10 @@ const curClip = () => segs[curSeg]?.c || null;
 const srcTime = () => { const sg = segs[curSeg]; return sg ? clamp(active.currentTime, sg.s, sg.e) : 0; };
 
 // ---------- 播放器（兩個 video 輪流，切換片段時預先載入下一段；最後接片尾動畫）----------
-vids.forEach((v) => { v._cid = null; v.addEventListener('seeked', () => (dirty = true)); v.addEventListener('loadeddata', () => (dirty = true)); });
+vids.forEach((v) => {
+  v._cid = null; v.addEventListener('seeked', () => (dirty = true));
+  v.addEventListener('loadeddata', () => { dirty = true; if (v.videoWidth) clips.filter((c) => c.url === v._url && (c.vw !== v.videoWidth || c.vh !== v.videoHeight)).forEach((c) => { c.vw = v.videoWidth; c.vh = v.videoHeight; if (curClip() === c) { setWork(); lastWorkKey = ''; } }); });
+});
 function loadInto(v, c) { if (v._cid === c.id && v.src) return; v._cid = c.id; v._url = c.url; if (v.src !== c.url) { v.src = c.url; v.load(); } }
 function vidFor(c, avoid) {
   const has = vids.find((v) => v._cid === c.id); if (has) return has;
@@ -609,13 +612,24 @@ const endDrag = () => {
 cv.addEventListener('pointerup', endDrag); cv.addEventListener('pointercancel', endDrag);
 
 // ---------- 加入影片 ----------
+// 讀影片長度與尺寸。iPhone/iPad 的 Safari 有時要放進頁面、等到 loadeddata 才拿得到尺寸
 function probe(file) {
   return new Promise((res) => {
-    const v = document.createElement('video'); v.preload = 'metadata'; v.muted = true; v.playsInline = true;
+    const v = document.createElement('video'); v.preload = 'auto'; v.muted = true; v.playsInline = true; v.setAttribute('playsinline', '');
+    v.style.cssText = 'position:fixed;width:2px;height:2px;opacity:0;pointer-events:none;left:0;top:0';
+    document.body.appendChild(v);
     const url = URL.createObjectURL(file); let done = false;
-    const fin = (ok) => { if (done) return; done = true; const r = ok && isFinite(v.duration) && v.videoWidth ? { url, dur: v.duration, vw: v.videoWidth, vh: v.videoHeight } : null; if (!r) URL.revokeObjectURL(url); v.removeAttribute('src'); v.load(); res(r); };
-    v.onloadedmetadata = () => fin(true); v.onerror = () => fin(false); setTimeout(() => fin(true), 12000);
-    v.src = url;
+    const ok = () => isFinite(v.duration) && v.duration > 0;
+    const fin = () => {
+      if (done) return; done = true; clearTimeout(t1);
+      const r = ok() ? { url, dur: v.duration, vw: v.videoWidth || 1080, vh: v.videoHeight || 1920 } : null;
+      if (!r) URL.revokeObjectURL(url); v.removeAttribute('src'); v.load(); v.remove(); res(r);
+    };
+    const check = () => { if (ok() && v.videoWidth) fin(); };
+    v.addEventListener('loadedmetadata', check); v.addEventListener('loadeddata', check); v.addEventListener('durationchange', check); v.addEventListener('canplay', () => fin());
+    v.onerror = () => fin();
+    const t1 = setTimeout(fin, 10000);
+    v.src = url; v.load();
   });
 }
 async function addFiles(list) {
@@ -658,7 +672,9 @@ function restoreProject() {
     toast('已還原這組影片上次的編輯');
   }
 }
-['#file', '#file2'].forEach((s) => $(s).addEventListener('change', (e) => { addFiles(e.target.files); e.target.value = ''; }));
+['#file', '#file2'].forEach((s) => $(s).addEventListener('change', (e) => { const fs = [...e.target.files]; e.target.value = ''; if (fs.length) { toast(`已選 ${fs.length} 支影片，讀取中…`); addFiles(fs); } }));
+// 整塊上傳區都能點（用程式開啟選檔，iPhone/iPad 也有反應）
+$('#empty').addEventListener('click', (e) => { if (e.target.id !== 'file') $('#file').click(); });
 document.addEventListener('dragover', (e) => e.preventDefault());
 document.addEventListener('drop', (e) => { e.preventDefault(); if (e.dataTransfer.files.length) addFiles(e.dataTransfer.files); });
 
