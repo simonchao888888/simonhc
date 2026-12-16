@@ -592,3 +592,11 @@ td input,td select{min-height:38px;padding:.3em .5em;font-size:14px;width:100%;m
 @container (max-width:800px){.sb4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .band.light,.need{background:#f3ede6}
 @media (max-width:700px){.fgrid>div:first-child{grid-column:1/-1}}
+/* 活動實拍相簿 */
+.pgrid.gal{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.pgrid figure.real{aspect-ratio:16/9;border-radius:12px}
+.pgrid.gal figure.real:first-child{grid-column:1/-1}
+.pgrid figure.real figcaption{left:10px;bottom:10px;font-size:13px;background:#130c08cc;padding:.25em .7em;border-radius:20px}
+.pgrid figure.noimg{display:none}
+.chero>img{object-position:50% 40%}
+@container (max-width:600px){.pgrid.gal{grid-template-columns:1fr}}
