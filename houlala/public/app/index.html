@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=3">
+<link rel="stylesheet" href="app.css?v=4">
 </head>
 <body>
 <div class="app">
@@ -26,13 +26,14 @@
   <div class="stage" id="stage">
     <canvas id="cv" width="720" height="1280"></canvas>
     <div class="hint" id="hint" hidden></div>
-    <div class="empty" id="empty">
-      <div class="big">＋</div>
-      <h2>選擇影片開始剪輯</h2>
-      <p>可一次選多支影片合併（付費會員最多 20 段、總長 20 分鐘）。套模板、自動上字幕、文字快剪、去浮水印，完成後匯出存回手機。</p>
-      <label class="btn pri upl" style="height:46px;padding:0 26px;font-size:16px">選擇影片<input type="file" accept="video/*" multiple id="file"></label>
-      <p style="font-size:11px">匯出時是即時錄製，影片多長大約就要等多久。</p>
-    </div>
+    <label class="empty" id="empty" for="file">
+      <input type="file" accept="video/*" multiple id="file" class="vh">
+      <span class="big">＋</span>
+      <span class="h2">點這裡選擇影片</span>
+      <span class="p long">可一次選多支影片合併（付費會員最多 20 段、總長 20 分鐘）。套模板、自動上字幕、文字快剪、去浮水印，完成後匯出存回手機。</span>
+      <span class="btn pri" style="height:44px;padding:0 26px;font-size:16px">選擇影片</span>
+      <span class="p small">匯出時是即時錄製，影片多長大約就要等多久。</span>
+    </label>
   </div>
 
   <div class="ctl">
@@ -276,7 +277,7 @@
   <video playsinline webkit-playsinline preload="auto"></video>
 </div>
 <script src="../auth.js"></script>
-<script src="media.js?v=3"></script>
-<script src="app.js?v=3"></script>
+<script src="media.js?v=4"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>
