@@ -139,3 +139,5 @@ textarea:focus,.inp:focus{border-color:var(--a)}
 .avatar{width:64px;height:64px;border-radius:50%;background:var(--p2);flex:none}
 #marks b{position:absolute;bottom:-1px;width:7px;height:7px;margin-left:-3px;border-radius:50%;background:var(--a);box-shadow:0 0 0 1.5px #000}
 .tpl span.lock{display:inline-block;padding:0 4px;font-size:9px;line-height:14px;color:#1a1300}
+.empty:active .big{transform:scale(.92)}
+.empty .big{transition:transform .1s}
