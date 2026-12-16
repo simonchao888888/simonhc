@@ -1209,5 +1209,33 @@
   "job": "media",
   "status": "ok",
   "msg": "新聞圖片配對 82 則：banking 18、bonds 2、insurance 1、policy 53、realestate 2、stocks 5、tech 1"
+ },
+ {
+  "at": "2026-12-16T07:59:43+08:00",
+  "env": "production",
+  "job": "indicators",
+  "status": "error",
+  "msg": "tw_mortgage_rate: 新聞列表第一頁沒有『五大銀行新承做放款』新聞稿（將沿用上次資料）"
+ },
+ {
+  "at": "2026-12-16T07:59:53+08:00",
+  "env": "production",
+  "job": "indicators",
+  "status": "partial",
+  "msg": "成功 18、失敗 1"
+ },
+ {
+  "at": "2026-12-16T08:00:05+08:00",
+  "env": "production",
+  "job": "events",
+  "status": "ok",
+  "msg": "新增 0 則：綠 0、黃 0、紅 0；AI 萃取 0 則（AI 未設定金鑰，改用規則萃取）"
+ },
+ {
+  "at": "2026-12-16T08:00:05+08:00",
+  "env": "production",
+  "job": "media",
+  "status": "ok",
+  "msg": "新聞圖片配對 82 則：banking 18、bonds 2、insurance 1、policy 53、realestate 2、stocks 5、tech 1"
  }
 ]
