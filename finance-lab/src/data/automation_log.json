@@ -1608,5 +1608,19 @@
   "job": "media",
   "status": "ok",
   "msg": "新聞圖片配對 91 則：banking 20、bonds 3、insurance 2、policy 57、realestate 2、stocks 6、tech 1"
+ },
+ {
+  "at": "2026-12-17T22:36:07+08:00",
+  "env": "production",
+  "job": "events",
+  "status": "ok",
+  "msg": "新增 2 則：綠 0、黃 2、紅 0；AI 萃取 0 則（AI 未設定金鑰，改用規則萃取）"
+ },
+ {
+  "at": "2026-12-17T22:36:07+08:00",
+  "env": "production",
+  "job": "media",
+  "status": "ok",
+  "msg": "新聞圖片配對 91 則：banking 20、bonds 3、insurance 2、policy 57、realestate 2、stocks 6、tech 1"
  }
 ]
