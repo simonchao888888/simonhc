@@ -27,7 +27,7 @@ jobs:
         env:
           SITE_URL: ${{ vars.SITE_URL || 'https://simonhc.com' }}
       - name: Houlala 預覽版（houlala.win 正式上線前，放在 simonhc.com/houlala-preview/；會員與付款為模擬）
-        run: mkdir -p dist/houlala-preview && cp -r houlala/public/. dist/houlala-preview/ && rm -f dist/houlala-preview/_headers dist/houlala-preview/404.html
+        run: node scripts/houlala_preview.mjs dist/houlala-preview   # JS／CSS 改成雜湊檔名，避免手機吃到快取的舊程式
       - name: 保留上一版的樣式與程式檔（瀏覽器若還暫存舊網頁，舊網頁要用的檔案仍然讀得到）
         run: |
           git fetch -q --depth 1 origin gh-pages || exit 0
