@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-18T03:19:01+08:00",
+ "updated_at": "2026-12-18T06:55:31+08:00",
  "items": [
   {
    "id": "a6ea598a526f",
@@ -549,6 +549,47 @@
    "checks": [
     "✓ 來源連結有效且可讀取",
     "✓ 發布日期 2026-12-17",
+    "— 未做 AI 萃取：只發布官方標題與原文連結，沒有需要查證的摘要",
+    "△ 涉及政策變更或法規，需人工審核"
+   ],
+   "newsletter_candidate": false,
+   "review_status": "pending"
+  },
+  {
+   "id": "8180dba28218",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261217a.htm",
+   "url_key": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261217a.htm",
+   "title": "Federal Reserve Board invites comment on proposal to update more than 20 fixed-dollar thresholds across its banking regulations to reflect changes in the economy",
+   "institution": "Federal Reserve Board",
+   "country": "US",
+   "topic": "fed",
+   "source_id": "fed_press_all",
+   "published": "2026-12-18T04:30:00+08:00",
+   "collected_at": "2026-12-18T06:55:21+08:00",
+   "extract": null,
+   "scores": {
+    "financing": 90,
+    "taiwan": 70,
+    "credibility": 100,
+    "education": 70,
+    "timeliness": 100
+   },
+   "score": 84.5,
+   "method": "rule",
+   "content_hash": "8b30ae70870d8c5e",
+   "verification": {
+    "rules": [
+     "✓ 來源連結有效且可讀取",
+     "✓ 發布日期 2026-12-18"
+    ],
+    "facts": [
+     "— 未做 AI 萃取：只發布官方標題與原文連結，沒有需要查證的摘要"
+    ]
+   },
+   "tier": "yellow",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-12-18",
     "— 未做 AI 萃取：只發布官方標題與原文連結，沒有需要查證的摘要",
     "△ 涉及政策變更或法規，需人工審核"
    ],

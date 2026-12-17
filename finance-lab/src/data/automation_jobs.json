@@ -2907,5 +2907,45 @@
     "changed": false
    }
   }
+ },
+ {
+  "at": "2026-12-18T06:55:31+08:00",
+  "stage": "events",
+  "day": "2026-12-18",
+  "ok": true,
+  "results": {
+   "events": {
+    "green": 0,
+    "yellow": 1,
+    "red": 0,
+    "ai": 0,
+    "backfill": 0
+   },
+   "media": {
+    "events": 93,
+    "themes": {
+     "policy": 59,
+     "insurance": 2,
+     "banking": 20,
+     "bonds": 3,
+     "stocks": 6,
+     "tech": 1,
+     "realestate": 2
+    },
+    "changed": false
+   },
+   "newsletter_selfheal": {
+    "number": 7,
+    "mode": "daily",
+    "subject": "Simon 金融早報 第 7 期：本國銀行115年10月底辦理中小企業放款情形",
+    "late": null
+   },
+   "precheck": {
+    "at": "2026-12-18T06:55:31+08:00",
+    "ok": true,
+    "errors": [],
+    "links": 11
+   }
+  }
  }
 ]

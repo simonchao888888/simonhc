@@ -1,0 +1,157 @@
+{
+ "date": "2026-12-18",
+ "number": 7,
+ "mode": "daily",
+ "subject": "Simon 金融早報 第 7 期：本國銀行115年10月底辦理中小企業放款情形",
+ "sections": [
+  {
+   "no": "01",
+   "title": "全球金融政策",
+   "items": [],
+   "empty": "過去 24 小時沒有新的已查證全球金融政策公告。"
+  },
+  {
+   "no": "02",
+   "title": "每日一種融資工具",
+   "note": {
+    "title": "民間不動產抵押借款（Private Real-estate Mortgage）",
+    "body": "向個人或民間業者以房屋設定抵押借款，常見高利率、預扣費用與短期還款；利率仍受民法第 205 條限制。 契約類型：消費借貸或合會契約（民法）。主要風險：高成本、預扣費用、房屋被拍賣。",
+    "url": "https://finance.simonhc.com/instruments/private-mortgage/"
+   }
+  },
+  {
+   "no": "03",
+   "title": "台灣金融政策",
+   "items": [
+    {
+     "title": "本國銀行115年10月底辦理中小企業放款情形",
+     "institution": "金融監督管理委員會",
+     "date": "2026-12-17",
+     "url": "https://www.fsc.gov.tw/ch/home.jsp?id=96&parentpath=0,2&mcustomize=news_view.jsp&dataserno=202612170001&dtable=News",
+     "summary": null,
+     "impact": null,
+     "web": "https://finance.simonhc.com/daily/#db8b2a627fd3"
+    }
+   ],
+   "empty": "過去 24 小時沒有新的已查證台灣金融政策公告。"
+  },
+  {
+   "no": "04",
+   "title": "每日融資知識",
+   "article": {
+    "slug": "liquidity-risk",
+    "title": "流動性風險是什麼？資產很多卻拿不出錢的原因與試算",
+    "description": "流動性風險是需要現金時，資產無法快速且不虧本地變現。本文用假設案例比較活存、定存、股票、保單與不動產的變現速度與折損，並說明股票 T+2 交割、存款保險等制度與個人預防方法。",
+    "category": "risk",
+    "order": 25,
+    "summary": [
+     "流動性風險是「需要錢的時候拿不到，或只能折價拿到」的風險，和資產多寡不一定相關。",
+     "衡量流動性看三件事：多快能變現、要折損多少、金額能不能一次到位。",
+     "股票在集中市場的交割週期是成交日後第二個營業日，賣出後資金不是當天入帳。"
+    ],
+    "theme": "banking",
+    "cover": "bk-vault-door",
+    "case": {
+     "title": "急需現金時，帳面價值 vs 一週內實際可取得金額（假設）",
+     "pairs": [
+      "活期存款：30 萬元",
+      "定期存款：70 萬元",
+      "股票：100 萬元"
+     ],
+     "note": "假設定存中途解約少領利息 0.35 萬元、急需時股價較帳面低 20%、保單解約金為保單價值 90%；實際依各銀行、保險公司規定與市場價格。"
+    },
+    "sources": [
+     {
+      "name": "中央存款保險公司｜存款人權益保障",
+      "url": "https://www.cdic.gov.tw/main_ch/List.aspx?uid=33&pid=8"
+     },
+     {
+      "name": "中央存款保險公司｜首頁（存款遭詐騙或盜領非賠付範圍提醒）",
+      "url": "https://www.cdic.gov.tw/"
+     }
+    ],
+    "url": "https://finance.simonhc.com/articles/liquidity-risk/",
+    "category_name": "金融風險教育"
+   }
+  },
+  {
+   "no": "05",
+   "title": "資金成本觀測站",
+   "lines": [
+    "美國聯邦基金目標利率區間：4.00%–4.25%（自 2026-12-10 起適用）",
+    "美國 10 年期公債殖利率：4.84%（資料期間 2026-12-15）",
+    "美債 10 年減 2 年利差：+0.19 個百分點（資料期間 2026-12-16）",
+    "台灣央行重貼現率：2.12%（自 2026-12-18 起適用）",
+    "五大銀行新承做購屋貸款利率：2.31%（資料期間 2026-10）（資料延遲）",
+    "台灣金融業隔夜拆款利率（月均）：0.81%（資料期間 2026-10）",
+    "台灣 M2 貨幣總計數年增率：7.11%（資料期間 2026-10）",
+    "美元兌新台幣匯率：33.120（資料期間 2026-12-17）"
+   ],
+   "url": "https://finance.simonhc.com/data/",
+   "empty": "數據擷取中，請至網站核心數據頁查看最新狀態。"
+  },
+  {
+   "no": "06",
+   "title": "金融事件行事曆",
+   "calendar": [],
+   "url": "https://finance.simonhc.com/calendar/",
+   "empty": "未來 7 天沒有已排定的重點事件。"
+  },
+  {
+   "no": "07",
+   "title": "Simon 金融知識筆記",
+   "note": {
+    "title": "複利的關鍵是時間",
+    "body": "同樣的報酬率，期間拉長，終值會以指數方式成長；反過來，貸款的利息也是用同樣的力量在累積。",
+    "article": "interest-compounding",
+    "author": "編輯部"
+   }
+  },
+  {
+   "no": "08",
+   "title": "金融槓桿風險提醒",
+   "note": {
+    "title": "利率上升 1 個百分點，月付增加多少？",
+    "body": "機動利率借款的月付會跟著利率走。用壓力測試看月付占收入比例是否仍在可承受範圍。",
+    "url": "https://finance.simonhc.com/tools/rate-stress/"
+   }
+  },
+  {
+   "no": "09",
+   "title": "今日小測驗",
+   "quiz": {
+    "id": "q-amort",
+    "article": "mortgage-basics",
+    "q": "同樣金額、利率與年限的房貸，哪一種攤還方式的總利息通常比較少？",
+    "options": [
+     "本息平均攤還",
+     "本金平均攤還",
+     "兩者完全相同"
+    ],
+    "answer": 1,
+    "explain": "本金平均攤還每期還的本金固定，前期就把本金降得比較快，所以計息的本金餘額較小、總利息較少；代價是前期月付金較高。"
+   }
+  }
+ ],
+ "built_at": "2026-12-18T06:55:31+08:00",
+ "web_url": "https://finance.simonhc.com/newsletter/2026-12-18/",
+ "event_ids": [
+  "db8b2a627fd3"
+ ],
+ "cover": {
+  "asset_id": "brand-banking",
+  "url": "https://finance.simonhc.com/media/brand/brand-banking-0c4478e4-960.jpg",
+  "alt": "品牌插圖：古典銀行建築的山牆與廊柱線稿",
+  "credit": "",
+  "source": "https://finance.simonhc.com/credits/"
+ },
+ "og_image": "https://finance.simonhc.com/social/og/newsletter-2026-12-18.jpg",
+ "html": "<!DOCTYPE html><html lang=\"zh-Hant-TW\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Simon 金融早報 第 7 期：本國銀行115年10月底辦理中小企業放款情形</title></head>\n<body style=\"margin:0;background:#F4F6F9;font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',Arial,sans-serif;color:#1B2533;line-height:1.7;font-size:15px\">\n<div style=\"display:none;max-height:0;overflow:hidden\">Simon 金融早報 第 7 期：本國銀行115年10月底辦理中小企業放款情形</div>\n<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\"><tr><td align=\"center\" style=\"padding:16px 8px\">\n<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"max-width:640px;background:#FFFFFF;border-radius:10px;overflow:hidden\">\n<tr><td style=\"background:#10243A;padding:20px 24px;border-bottom:3px solid #B89B62\"><div style=\"color:#B89B62;font-weight:700;font-size:13px;letter-spacing:3px\">SIMON FINANCE DAILY</div><div style=\"color:#FFFFFF;font-size:22px;font-weight:700\">Simon 金融早報</div><div style=\"color:#C9D3E0;font-size:13px\">2026 年 12 月 18 日（五）・第 7 期・<a href=\"https://finance.simonhc.com/newsletter/2026-12-18/\" style=\"color:#FFFFFF\">網頁版</a></div></td></tr>\n<tr><td style=\"padding:0\"><a href=\"https://finance.simonhc.com/newsletter/2026-12-18/\"><img src=\"https://finance.simonhc.com/media/brand/brand-banking-0c4478e4-960.jpg\" width=\"640\" alt=\"品牌插圖：古典銀行建築的山牆與廊柱線稿\" style=\"display:block;width:100%;max-width:640px;height:auto;border:0\"></a></td></tr><tr><td style=\"padding:18px 24px;border-top:1px solid #DCE2EA\"><div style=\"color:#7A6331;font-weight:700;font-size:12px;letter-spacing:2px\">01</div><h2 style=\"margin:2px 0 10px;font-size:18px;color:#10243A\">全球金融政策</h2><p style=\"color:#5A6675\">過去 24 小時沒有新的已查證全球金融政策公告。</p></td></tr><tr><td style=\"padding:18px 24px;border-top:1px solid #DCE2EA\"><div style=\"color:#7A6331;font-weight:700;font-size:12px;letter-spacing:2px\">02</div><h2 style=\"margin:2px 0 10px;font-size:18px;color:#10243A\">每日一種融資工具</h2><p style=\"margin:0 0 6px\"><b>民間不動產抵押借款（Private Real-estate Mortgage）</b></p><p style=\"margin:0\">向個人或民間業者以房屋設定抵押借款，常見高利率、預扣費用與短期還款；利率仍受民法第 205 條限制。 契約類型：消費借貸或合會契約（民法）。主要風險：高成本、預扣費用、房屋被拍賣。</p><p style=\"margin:6px 0 0\"><a href=\"https://finance.simonhc.com/instruments/private-mortgage/\" style=\"color:#2457A6;font-size:13px\">看完整說明與試算 →</a></p></td></tr><tr><td style=\"padding:18px 24px;border-top:1px solid #DCE2EA\"><div style=\"color:#7A6331;font-weight:700;font-size:12px;letter-spacing:2px\">03</div><h2 style=\"margin:2px 0 10px;font-size:18px;color:#10243A\">台灣金融政策</h2><p style=\"margin:0 0 14px\"><a href=\"https://finance.simonhc.com/daily/#db8b2a627fd3\" style=\"color:#10243A;font-weight:700;text-decoration:none\">本國銀行115年10月底辦理中小企業放款情形</a><br><span style=\"color:#5A6675;font-size:13px\">金融監督管理委員會・2026-12-17</span><br><a href=\"https://www.fsc.gov.tw/ch/home.jsp?id=96&amp;parentpath=0,2&amp;mcustomize=news_view.jsp&amp;dataserno=202612170001&amp;dtable=News\" style=\"color:#2457A6;font-size:13px\">官方原文</a>｜<a href=\"https://finance.simonhc.com/daily/#db8b2a627fd3\" style=\"color:#2457A6;font-size:13px\">網站完整內容</a></p></td></tr><tr><td style=\"padding:18px 24px;border-top:1px solid #DCE2EA\"><div style=\"color:#7A6331;font-weight:700;font-size:12px;letter-spacing:2px\">04</div><h2 style=\"margin:2px 0 10px;font-size:18px;color:#10243A\">每日融資知識</h2><p style=\"margin:0 0 6px\"><b>流動性風險是什麼？資產很多卻拿不出錢的原因與試算</b>（金融風險教育）</p><ul style=\"margin:0 0 8px;padding-left:20px\"><li>流動性風險是「需要錢的時候拿不到，或只能折價拿到」的風險，和資產多寡不一定相關。</li><li>衡量流動性看三件事：多快能變現、要折損多少、金額能不能一次到位。</li><li>股票在集中市場的交割週期是成交日後第二個營業日，賣出後資金不是當天入帳。</li></ul><div style=\"background:#F4F6F9;border-radius:6px;padding:10px 12px;margin:0 0 8px\"><b style=\"font-size:13px;color:#7A6331\">數字案例</b><br><span style=\"font-size:14px\">急需現金時，帳面價值 vs 一週內實際可取得金額（假設）</span><br>・活期存款：30 萬元<br>・定期存款：70 萬元<br>・股票：100 萬元<br><span style=\"color:#5A6675;font-size:12px\">假設定存中途解約少領利息 0.35 萬元、急需時股價較帳面低 20%、保單解約金為保單價值 90%；實際依各銀行、保險公司規定與市場價格。</span></div><p style=\"margin:0 0 6px;font-size:13px;color:#5A6675\">官方依據：<a href=\"https://www.cdic.gov.tw/main_ch/List.aspx?uid=33&amp;pid=8\" style=\"color:#2457A6\">中央存款保險公司｜存款人權益保障</a>、<a href=\"https://www.cdic.gov.tw/\" style=\"color:#2457A6\">中央存款保險公司｜首頁（存款遭詐騙或盜領非賠付範圍提醒）</a></p><a href=\"https://finance.simonhc.com/articles/liquidity-risk/\" style=\"color:#2457A6\">閱讀 3 分鐘完整圖文 →</a></td></tr><tr><td style=\"padding:18px 24px;border-top:1px solid #DCE2EA\"><div style=\"color:#7A6331;font-weight:700;font-size:12px;letter-spacing:2px\">05</div><h2 style=\"margin:2px 0 10px;font-size:18px;color:#10243A\">資金成本觀測站</h2><ul style=\"margin:0;padding-left:20px\"><li>美國聯邦基金目標利率區間：4.00%–4.25%（自 2026-12-10 起適用）</li><li>美國 10 年期公債殖利率：4.84%（資料期間 2026-12-15）</li><li>美債 10 年減 2 年利差：+0.19 個百分點（資料期間 2026-12-16）</li><li>台灣央行重貼現率：2.12%（自 2026-12-18 起適用）</li><li>五大銀行新承做購屋貸款利率：2.31%（資料期間 2026-10）（資料延遲）</li><li>台灣金融業隔夜拆款利率（月均）：0.81%（資料期間 2026-10）</li><li>台灣 M2 貨幣總計數年增率：7.11%（資料期間 2026-10）</li><li>美元兌新台幣匯率：33.120（資料期間 2026-12-17）</li></ul><p style=\"margin:8px 0 0\"><a href=\"https://finance.simonhc.com/data/\" style=\"color:#2457A6;font-size:13px\">看歷史圖表與資料來源 →</a></p></td></tr><tr><td style=\"padding:18px 24px;border-top:1px solid #DCE2EA\"><div style=\"color:#7A6331;font-weight:700;font-size:12px;letter-spacing:2px\">06</div><h2 style=\"margin:2px 0 10px;font-size:18px;color:#10243A\">金融事件行事曆</h2><p style=\"color:#5A6675\">未來 7 天沒有已排定的重點事件。</p></td></tr><tr><td style=\"padding:18px 24px;border-top:1px solid #DCE2EA\"><div style=\"color:#7A6331;font-weight:700;font-size:12px;letter-spacing:2px\">07</div><h2 style=\"margin:2px 0 10px;font-size:18px;color:#10243A\">Simon 金融知識筆記</h2><p style=\"margin:0 0 6px\"><b>複利的關鍵是時間</b></p><p style=\"margin:0\">同樣的報酬率，期間拉長，終值會以指數方式成長；反過來，貸款的利息也是用同樣的力量在累積。</p><p style=\"margin:6px 0 0\"><a href=\"https://finance.simonhc.com/articles/interest-compounding/\" style=\"color:#2457A6;font-size:13px\">延伸閱讀 →</a></p></td></tr><tr><td style=\"padding:18px 24px;border-top:1px solid #DCE2EA\"><div style=\"color:#7A6331;font-weight:700;font-size:12px;letter-spacing:2px\">08</div><h2 style=\"margin:2px 0 10px;font-size:18px;color:#10243A\">金融槓桿風險提醒</h2><p style=\"margin:0 0 6px\"><b>利率上升 1 個百分點，月付增加多少？</b></p><p style=\"margin:0\">機動利率借款的月付會跟著利率走。用壓力測試看月付占收入比例是否仍在可承受範圍。</p><p style=\"margin:6px 0 0\"><a href=\"https://finance.simonhc.com/tools/rate-stress/\" style=\"color:#2457A6;font-size:13px\">看完整說明與試算 →</a></p></td></tr><tr><td style=\"padding:18px 24px;border-top:1px solid #DCE2EA\"><div style=\"color:#7A6331;font-weight:700;font-size:12px;letter-spacing:2px\">09</div><h2 style=\"margin:2px 0 10px;font-size:18px;color:#10243A\">今日小測驗</h2><p style=\"margin:0 0 6px\"><b>同樣金額、利率與年限的房貸，哪一種攤還方式的總利息通常比較少？</b></p><ol type=\"A\" style=\"margin:0 0 10px;padding-left:22px\"><li>本息平均攤還</li><li>本金平均攤還</li><li>兩者完全相同</li></ol><p style=\"margin:0;color:#5A6675;font-size:13px\">答案：B。本金平均攤還每期還的本金固定，前期就把本金降得比較快，所以計息的本金餘額較小、總利息較少；代價是前期月付金較高。</p></td></tr>\n<tr><td style=\"padding:18px 24px;background:#F4F6F9;color:#5A6675;font-size:12px;line-height:1.6\">本電子報僅供金融教育參考，不構成投資、貸款、保險或稅務建議；不推薦個股、不銷售金融商品。內容經自動查證規則篩選，涉及政策變更者須經人工審核後才收錄。<br>\n你收到這封信是因為你在 finance.simonhc.com 訂閱並完成 Email 確認。<a href=\"{{PREFS_URL}}\" style=\"color:#2457A6\">訂閱偏好設定</a>｜<a href=\"{{UNSUB_URL}}\" style=\"color:#2457A6\">一鍵取消訂閱</a>｜<a href=\"https://finance.simonhc.com/privacy/\" style=\"color:#2457A6\">隱私權政策</a><br>\n營運主體：{{OPERATOR}}｜聯絡：{{CONTACT}}</td></tr>\n</table></td></tr></table></body></html>",
+ "text": "Simon 金融早報｜第 7 期｜2026-12-18\n網頁版：https://finance.simonhc.com/newsletter/2026-12-18/\n\n【01 全球金融政策】\n過去 24 小時沒有新的已查證全球金融政策公告。\n\n【02 每日一種融資工具】\n民間不動產抵押借款（Private Real-estate Mortgage）\n向個人或民間業者以房屋設定抵押借款，常見高利率、預扣費用與短期還款；利率仍受民法第 205 條限制。 契約類型：消費借貸或合會契約（民法）。主要風險：高成本、預扣費用、房屋被拍賣。\nhttps://finance.simonhc.com/instruments/private-mortgage/\n\n【03 台灣金融政策】\n・本國銀行115年10月底辦理中小企業放款情形（金融監督管理委員會 2026-12-17）\n  \n  官方原文：https://www.fsc.gov.tw/ch/home.jsp?id=96&parentpath=0,2&mcustomize=news_view.jsp&dataserno=202612170001&dtable=News\n\n【04 每日融資知識】\n流動性風險是什麼？資產很多卻拿不出錢的原因與試算\n・流動性風險是「需要錢的時候拿不到，或只能折價拿到」的風險，和資產多寡不一定相關。\n・衡量流動性看三件事：多快能變現、要折損多少、金額能不能一次到位。\n・股票在集中市場的交割週期是成交日後第二個營業日，賣出後資金不是當天入帳。\n數字案例：急需現金時，帳面價值 vs 一週內實際可取得金額（假設）\n  ・活期存款：30 萬元\n  ・定期存款：70 萬元\n  ・股票：100 萬元\n官方依據：中央存款保險公司｜存款人權益保障 https://www.cdic.gov.tw/main_ch/List.aspx?uid=33&pid=8\n官方依據：中央存款保險公司｜首頁（存款遭詐騙或盜領非賠付範圍提醒） https://www.cdic.gov.tw/\nhttps://finance.simonhc.com/articles/liquidity-risk/\n\n【05 資金成本觀測站】\n・美國聯邦基金目標利率區間：4.00%–4.25%（自 2026-12-10 起適用）\n・美國 10 年期公債殖利率：4.84%（資料期間 2026-12-15）\n・美債 10 年減 2 年利差：+0.19 個百分點（資料期間 2026-12-16）\n・台灣央行重貼現率：2.12%（自 2026-12-18 起適用）\n・五大銀行新承做購屋貸款利率：2.31%（資料期間 2026-10）（資料延遲）\n・台灣金融業隔夜拆款利率（月均）：0.81%（資料期間 2026-10）\n・台灣 M2 貨幣總計數年增率：7.11%（資料期間 2026-10）\n・美元兌新台幣匯率：33.120（資料期間 2026-12-17）\n\n【06 金融事件行事曆】\n未來 7 天沒有已排定的重點事件。\n\n【07 Simon 金融知識筆記】\n複利的關鍵是時間\n同樣的報酬率，期間拉長，終值會以指數方式成長；反過來，貸款的利息也是用同樣的力量在累積。\n\n【08 金融槓桿風險提醒】\n利率上升 1 個百分點，月付增加多少？\n機動利率借款的月付會跟著利率走。用壓力測試看月付占收入比例是否仍在可承受範圍。\nhttps://finance.simonhc.com/tools/rate-stress/\n\n【09 今日小測驗】\n同樣金額、利率與年限的房貸，哪一種攤還方式的總利息通常比較少？\n  A. 本息平均攤還\n  B. 本金平均攤還\n  C. 兩者完全相同\n答案：B。本金平均攤還每期還的本金固定，前期就把本金降得比較快，所以計息的本金餘額較小、總利息較少；代價是前期月付金較高。\n\n——\n僅供金融教育參考，不構成投資、貸款、保險或稅務建議。\n訂閱偏好：{{PREFS_URL}}\n取消訂閱：{{UNSUB_URL}}\n營運主體：{{OPERATOR}}｜聯絡：{{CONTACT}}",
+ "precheck": {
+  "at": "2026-12-18T06:55:31+08:00",
+  "ok": true,
+  "errors": [],
+  "links": 11
+ }
+}
