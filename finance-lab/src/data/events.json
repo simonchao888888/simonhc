@@ -1,6 +1,201 @@
 {
- "updated_at": "2026-12-17T15:24:49+08:00",
+ "updated_at": "2026-12-17T18:45:28+08:00",
  "items": [
+  {
+   "id": "a2a00f4f65a9",
+   "url": "https://www.cbc.gov.tw/tw/cp-302-197374-51b32-1.html",
+   "url_key": "https://www.cbc.gov.tw/tw/cp-302-197374-51b32-1.html",
+   "title": "115年12月17日央行理監事會後記者會簡報及外界關心之議題",
+   "institution": "中央銀行",
+   "country": "TW",
+   "topic": "cbc",
+   "source_id": "cbc_press",
+   "published": "2026-12-17T00:00:00+08:00",
+   "collected_at": "2026-12-17T18:45:12+08:00",
+   "extract": null,
+   "scores": {
+    "financing": 30,
+    "taiwan": 95,
+    "credibility": 100,
+    "education": 40,
+    "timeliness": 100
+   },
+   "score": 65.2,
+   "method": "rule",
+   "content_hash": "015a987988f5efdc",
+   "verification": {
+    "rules": [
+     "✓ 來源連結有效且可讀取",
+     "✓ 發布日期 2026-12-17"
+    ],
+    "facts": [
+     "— 未做 AI 萃取：只發布官方標題與原文連結，沒有需要查證的摘要"
+    ]
+   },
+   "tier": "green",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-12-17",
+    "— 未做 AI 萃取：只發布官方標題與原文連結，沒有需要查證的摘要"
+   ],
+   "newsletter_candidate": false
+  },
+  {
+   "id": "17755fc3c49b",
+   "url": "https://www.cbc.gov.tw/tw/cp-302-197354-6795d-1.html",
+   "url_key": "https://www.cbc.gov.tw/tw/cp-302-197354-6795d-1.html",
+   "title": "116年中央銀行理監事聯席會議預定日期",
+   "institution": "中央銀行",
+   "country": "TW",
+   "topic": "cbc",
+   "source_id": "cbc_press",
+   "published": "2026-12-17T00:00:00+08:00",
+   "collected_at": "2026-12-17T18:45:13+08:00",
+   "extract": null,
+   "scores": {
+    "financing": 30,
+    "taiwan": 95,
+    "credibility": 100,
+    "education": 40,
+    "timeliness": 100
+   },
+   "score": 65.2,
+   "method": "rule",
+   "content_hash": "feee42720dc7202c",
+   "verification": {
+    "rules": [
+     "✓ 來源連結有效且可讀取",
+     "✓ 發布日期 2026-12-17"
+    ],
+    "facts": [
+     "— 未做 AI 萃取：只發布官方標題與原文連結，沒有需要查證的摘要"
+    ]
+   },
+   "tier": "green",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-12-17",
+    "— 未做 AI 萃取：只發布官方標題與原文連結，沒有需要查證的摘要"
+   ],
+   "newsletter_candidate": false
+  },
+  {
+   "id": "c0fa3e6b0889",
+   "url": "https://www.cbc.gov.tw/tw/cp-302-197350-43673-1.html",
+   "url_key": "https://www.cbc.gov.tw/tw/cp-302-197350-43673-1.html",
+   "title": "115年12月17日央行理監事會後記者會參考資料",
+   "institution": "中央銀行",
+   "country": "TW",
+   "topic": "cbc",
+   "source_id": "cbc_press",
+   "published": "2026-12-17T00:00:00+08:00",
+   "collected_at": "2026-12-17T18:45:14+08:00",
+   "extract": null,
+   "scores": {
+    "financing": 30,
+    "taiwan": 95,
+    "credibility": 100,
+    "education": 40,
+    "timeliness": 100
+   },
+   "score": 65.2,
+   "method": "rule",
+   "content_hash": "6ea1c78031c6687e",
+   "verification": {
+    "rules": [
+     "✓ 來源連結有效且可讀取",
+     "✓ 發布日期 2026-12-17"
+    ],
+    "facts": [
+     "— 未做 AI 萃取：只發布官方標題與原文連結，沒有需要查證的摘要"
+    ]
+   },
+   "tier": "green",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-12-17",
+    "— 未做 AI 萃取：只發布官方標題與原文連結，沒有需要查證的摘要"
+   ],
+   "newsletter_candidate": false
+  },
+  {
+   "id": "bfa4318791ef",
+   "url": "https://www.fsc.gov.tw/ch/home.jsp?id=96&parentpath=0,2&mcustomize=news_view.jsp&dataserno=202612170002&dtable=News",
+   "url_key": "https://www.fsc.gov.tw/ch/home.jsp?dataserno=202612170002&dtable=News&id=96&mcustomize=news_view.jsp&parentpath=0%2C2",
+   "title": "金管會呼籲消費者勿購買未經主管機關核准之境外保險商品",
+   "institution": "金融監督管理委員會",
+   "country": "TW",
+   "topic": "fsc",
+   "source_id": "fsc_news",
+   "published": "2026-12-17T00:00:00+08:00",
+   "collected_at": "2026-12-17T18:45:15+08:00",
+   "extract": null,
+   "scores": {
+    "financing": 30,
+    "taiwan": 95,
+    "credibility": 100,
+    "education": 40,
+    "timeliness": 100
+   },
+   "score": 65.2,
+   "method": "rule",
+   "content_hash": "fa18dc6dc737830b",
+   "verification": {
+    "rules": [
+     "✓ 來源連結有效且可讀取",
+     "✓ 發布日期 2026-12-17"
+    ],
+    "facts": [
+     "— 未做 AI 萃取：只發布官方標題與原文連結，沒有需要查證的摘要"
+    ]
+   },
+   "tier": "green",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-12-17",
+    "— 未做 AI 萃取：只發布官方標題與原文連結，沒有需要查證的摘要"
+   ],
+   "newsletter_candidate": false
+  },
+  {
+   "id": "db8b2a627fd3",
+   "url": "https://www.fsc.gov.tw/ch/home.jsp?id=96&parentpath=0,2&mcustomize=news_view.jsp&dataserno=202612170001&dtable=News",
+   "url_key": "https://www.fsc.gov.tw/ch/home.jsp?dataserno=202612170001&dtable=News&id=96&mcustomize=news_view.jsp&parentpath=0%2C2",
+   "title": "本國銀行115年10月底辦理中小企業放款情形",
+   "institution": "金融監督管理委員會",
+   "country": "TW",
+   "topic": "fsc",
+   "source_id": "fsc_news",
+   "published": "2026-12-17T00:00:00+08:00",
+   "collected_at": "2026-12-17T18:45:16+08:00",
+   "extract": null,
+   "scores": {
+    "financing": 70,
+    "taiwan": 95,
+    "credibility": 100,
+    "education": 70,
+    "timeliness": 100
+   },
+   "score": 83.8,
+   "method": "rule",
+   "content_hash": "94a20c7dc785d1dc",
+   "verification": {
+    "rules": [
+     "✓ 來源連結有效且可讀取",
+     "✓ 發布日期 2026-12-17"
+    ],
+    "facts": [
+     "— 未做 AI 萃取：只發布官方標題與原文連結，沒有需要查證的摘要"
+    ]
+   },
+   "tier": "green",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-12-17",
+    "— 未做 AI 萃取：只發布官方標題與原文連結，沒有需要查證的摘要"
+   ],
+   "newsletter_candidate": true
+  },
   {
    "id": "9c8d4e8a9569",
    "url": "https://www.fsc.gov.tw/ch/home.jsp?id=96&parentpath=0,2&mcustomize=news_view.jsp&dataserno=202612160002&dtable=News",
@@ -23,6 +218,45 @@
    "score": 65.2,
    "method": "rule",
    "content_hash": "875f44c20c8642cc",
+   "verification": {
+    "rules": [
+     "✓ 來源連結有效且可讀取",
+     "✓ 發布日期 2026-12-16"
+    ],
+    "facts": [
+     "— 未做 AI 萃取：只發布官方標題與原文連結，沒有需要查證的摘要"
+    ]
+   },
+   "tier": "green",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-12-16",
+    "— 未做 AI 萃取：只發布官方標題與原文連結，沒有需要查證的摘要"
+   ],
+   "newsletter_candidate": false
+  },
+  {
+   "id": "523dbfcb1fce",
+   "url": "https://www.cbc.gov.tw/tw/cp-302-197347-b0c83-1.html",
+   "url_key": "https://www.cbc.gov.tw/tw/cp-302-197347-b0c83-1.html",
+   "title": "中央銀行理監事聯席會議決議新聞稿",
+   "institution": "中央銀行",
+   "country": "TW",
+   "topic": "cbc",
+   "source_id": "cbc_press",
+   "published": "2026-12-16T00:00:00+08:00",
+   "collected_at": "2026-12-17T18:45:17+08:00",
+   "extract": null,
+   "scores": {
+    "financing": 30,
+    "taiwan": 95,
+    "credibility": 100,
+    "education": 40,
+    "timeliness": 70
+   },
+   "score": 63.8,
+   "method": "rule",
+   "content_hash": "391727d2ba8ee14b",
    "verification": {
     "rules": [
      "✓ 來源連結有效且可讀取",

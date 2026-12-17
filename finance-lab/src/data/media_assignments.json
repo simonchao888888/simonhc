@@ -1,6 +1,85 @@
 {
- "updated_at": "2026-12-16T23:02:10+08:00",
+ "updated_at": "2026-12-17T18:45:28+08:00",
  "events": {
+  "a2a00f4f65a9": {
+   "theme": "policy",
+   "institution": "cbc",
+   "country": "TW",
+   "confidence": 1.0,
+   "method": "rules",
+   "candidates": [
+    "po-cbc-tower",
+    "po-cbc-pair",
+    "po-cbc-front",
+    "po-cbc-trees",
+    "po-cbc-buildings"
+   ],
+   "top_score": 98.5,
+   "fallback": null
+  },
+  "17755fc3c49b": {
+   "theme": "policy",
+   "institution": "cbc",
+   "country": "TW",
+   "confidence": 0.64,
+   "method": "rules",
+   "candidates": [
+    "po-cbc-buildings",
+    "po-cbc-front",
+    "po-cbc-pair",
+    "po-cbc-trees",
+    "po-cbc-tower"
+   ],
+   "top_score": 88.0,
+   "fallback": null
+  },
+  "c0fa3e6b0889": {
+   "theme": "policy",
+   "institution": "cbc",
+   "country": "TW",
+   "confidence": 1.0,
+   "method": "rules",
+   "candidates": [
+    "po-cbc-tower",
+    "po-cbc-buildings",
+    "po-cbc-pair",
+    "po-cbc-front",
+    "po-cbc-trees"
+   ],
+   "top_score": 98.5,
+   "fallback": null
+  },
+  "bfa4318791ef": {
+   "theme": "insurance",
+   "institution": "fsc",
+   "country": "TW",
+   "confidence": 0.57,
+   "method": "rules",
+   "candidates": [
+    "in-lifebuoy-frost",
+    "in-floating-umbrellas",
+    "in-blue-umbrella",
+    "in-bridge-rain",
+    "in-lifebuoy-wharf",
+    "in-umbrella-above",
+    "in-clear-umbrella",
+    "in-umbrellas-viborg"
+   ],
+   "top_score": 82.2,
+   "fallback": null
+  },
+  "db8b2a627fd3": {
+   "theme": "banking",
+   "institution": "fsc",
+   "country": "TW",
+   "confidence": 0.58,
+   "method": "rules",
+   "candidates": [
+    "brand-banking"
+   ],
+   "top_score": null,
+   "fallback": "brand"
+  },
   "9c8d4e8a9569": {
    "theme": "banking",
    "institution": "fsc",
@@ -12,6 +91,22 @@
    ],
    "top_score": null,
    "fallback": "brand"
+  },
+  "523dbfcb1fce": {
+   "theme": "policy",
+   "institution": "cbc",
+   "country": "TW",
+   "confidence": 0.64,
+   "method": "rules",
+   "candidates": [
+    "po-cbc-front",
+    "po-cbc-trees",
+    "po-cbc-buildings",
+    "po-cbc-pair",
+    "po-cbc-tower"
+   ],
+   "top_score": 88.0,
+   "fallback": null
   },
   "aca7c17a38d8": {
    "theme": "policy",
