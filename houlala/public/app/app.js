@@ -214,7 +214,13 @@ async function seek(T) {
   await waitSeek(v, r.st);
   if (tok !== seekTok) return;
   switching = false; dirty = true; lastWorkKey = '';
+  if (!playing && v.readyState < 2) primeFrame(v);
   if (playing) { v.playbackRate = S.speed; try { await v.play(); } catch (e) {} if (tok !== seekTok) return; musicStart(); preloadNext(); }
+}
+function primeFrame(v) {
+  const m = v.muted, t = v.currentTime; v.muted = true;
+  const p = v.play(); const back = () => { if (!playing) { v.pause(); try { v.currentTime = t; } catch (e) {} } v.muted = m; dirty = true; lastWorkKey = ''; };
+  if (p && p.then) p.then(() => setTimeout(back, 120)).catch(() => { v.muted = m; }); else setTimeout(back, 200);
 }
 function preloadNext() {
   const cur = curClip(); if (!cur) return;
@@ -483,6 +489,7 @@ function drawWork() {
   const W = work.width, H = work.height;
   colorDraw(wctx, v, W, H, FILTERS[S.filter] || FILTERS.none, S.adj, compareRaw);
   if (!compareRaw) { beauty(W, H); applyWm(pos); }
+  thumbFromWork(curClip());
 }
 // 背景＋影片畫面（含縮放特效）畫在 baseC，轉場時兩張 baseC 疊在一起
 function drawBase(T, ot) {
@@ -615,31 +622,32 @@ cv.addEventListener('pointerup', endDrag); cv.addEventListener('pointercancel', 
 // 讀影片長度與尺寸。iPhone/iPad 的 Safari 有時要放進頁面、等到 loadeddata 才拿得到尺寸
 function probe(file) {
   return new Promise((res) => {
-    const v = document.createElement('video'); v.preload = 'auto'; v.muted = true; v.playsInline = true; v.setAttribute('playsinline', '');
+    const v = document.createElement('video'); v.preload = 'metadata'; v.muted = true; v.playsInline = true; v.setAttribute('playsinline', '');
     v.style.cssText = 'position:fixed;width:2px;height:2px;opacity:0;pointer-events:none;left:0;top:0';
     document.body.appendChild(v);
-    const url = URL.createObjectURL(file); let done = false;
+    const url = URL.createObjectURL(file); let done = false, t2 = 0;
     const ok = () => isFinite(v.duration) && v.duration > 0;
     const fin = () => {
-      if (done) return; done = true; clearTimeout(t1);
+      if (done) return; done = true; clearTimeout(t1); clearTimeout(t2);
       const r = ok() ? { url, dur: v.duration, vw: v.videoWidth || 1080, vh: v.videoHeight || 1920 } : null;
       if (!r) URL.revokeObjectURL(url); v.removeAttribute('src'); v.load(); v.remove(); res(r);
     };
-    const check = () => { if (ok() && v.videoWidth) fin(); };
-    v.addEventListener('loadedmetadata', check); v.addEventListener('loadeddata', check); v.addEventListener('durationchange', check); v.addEventListener('canplay', () => fin());
+    const check = () => { if (!ok()) return; if (v.videoWidth) fin(); else if (!t2) t2 = setTimeout(fin, 1200); };
+    ['loadedmetadata', 'loadeddata', 'durationchange', 'resize'].forEach((ev) => v.addEventListener(ev, check));
     v.onerror = () => fin();
-    const t1 = setTimeout(fin, 10000);
-    v.src = url; v.load();
+    const t1 = setTimeout(fin, 8000);
+    v.src = url;
   });
 }
+let adding = false;
 async function addFiles(list) {
-  const files = [...list].filter((f) => /^video\//.test(f.type) || /\.(mp4|mov|m4v|webm|3gp|mkv)$/i.test(f.name));
+  const files = [...list].filter((f) => /^video\//.test(f.type) || /\.(mp4|mov|m4v|webm|3gp|mkv|hevc)$/i.test(f.name));
   if (!files.length) { toast('請選擇影片檔'); return; }
-  const P = plan(); const first = !clips.length;
-  $('#empty').hidden = true; $('#hint').hidden = false;
+  const P = plan(); const first = !clips.length; let shown = !first;
+  $('#empty').hidden = true; $('#hint').hidden = false; adding = true;
   let skipped = 0, trimmed = false, failed = 0;
   for (const [i, f] of files.entries()) {
-    $('#hint').textContent = `讀取影片 ${i + 1}/${files.length}…`;
+    $('#hint').hidden = false; $('#hint').textContent = files.length > 1 ? `讀取影片 ${i + 1}/${files.length}…` : '讀取影片中…';
     if (clips.length >= P.maxClips) { skipped++; continue; }
     const used = clips.reduce((s, c) => s + c.out - c.in, 0), room = P.maxTotal - used;
     if (room < 1) { skipped++; continue; }
@@ -647,21 +655,26 @@ async function addFiles(list) {
     const c = { id: uid(), file: f, url: m.url, key: f.name + ':' + f.size, name: f.name, dur: m.dur, vw: m.vw, vh: m.vh, in: 0, out: m.dur, cuts: [], thumbs: [] };
     if (c.out > room) { c.out = room; trimmed = true; }
     clips.push(c); makeThumbs(c);
+    if (!shown) { shown = true; showClips(true, files.length === 1); } else { rebuild(); renderClips(); }
   }
-  $('#hint').hidden = tab !== 'wm';
+  adding = false; $('#hint').hidden = tab !== 'wm'; if (tab === 'wm') $('#hint').textContent = '在畫面上拖曳框出浮水印';
   if (!clips.length) { $('#empty').hidden = false; toast(failed ? '這個影片格式在此瀏覽器無法播放（部分 Android 不支援 iPhone 的 HEVC），請先轉成 MP4' : '沒有加入影片', 5000); return; }
-  if (first) restoreProject();
+  if (first && files.length > 1) restoreProject();
   if (failed) toast(`有 ${failed} 支影片無法讀取（格式不支援）`, 4000);
   if (skipped || trimmed) {
     const lim = P.pro ? '付費會員最多合併 20 段、總長 20 分鐘' : '免費會員最多合併 3 段、總長 3 分鐘';
     if (P.pro) toast(`${lim}，超過的部分已${trimmed ? '自動修剪' : '略過'}`, 4500);
     else setTimeout(() => needPro(`${lim}，超過的部分已${trimmed ? '自動修剪' : '略過'}。升級付費會員可合併 20 段、總長 20 分鐘。`), 300);
   }
+  if (!vids[1].src || vids[1]._url === vids[0]._url) loadInto(vids[1], clips[1] || clips[0]);
+  rebuild(); renderClips(); syncUI(); if (!first) seek(pos);
+}
+function showClips(first, restore) {
+  if (first && restore) restoreProject();
   if (!vids[0].src) loadInto(vids[0], clips[0]);
-  if (!vids[1].src) loadInto(vids[1], clips[1] || clips[0]);
   if (first && S.fit === 'blur' && clips[0].vw < clips[0].vh) S.fit = 'cover';
   $('#exportBtn').disabled = false;
-  rebuild(); renderClips(); syncUI(); setCanvasSize(); seek(first ? 0 : pos);
+  rebuild(); renderClips(); syncUI(); setCanvasSize(); seek(0);
 }
 function restoreProject() {
   let saved = null; try { saved = JSON.parse(localStorage.getItem(projKey()) || 'null'); } catch (e) {}
@@ -681,26 +694,40 @@ document.addEventListener('drop', (e) => { e.preventDefault(); if (e.dataTransfe
 // 縮圖（每段影片各自產生，時間軸依剪接後的時間取最近的縮圖）
 const thumbQ = []; let thumbBusy = false;
 function makeThumbs(c) { thumbQ.push(c); if (!thumbBusy) thumbWork(); }
+const idle = () => new Promise((res) => { const f = () => (playing || exporting || adding || switching || (active && active.readyState < 2) ? setTimeout(f, 400) : res()); f(); });
 async function thumbWork() {
   thumbBusy = true;
+  await new Promise((r) => setTimeout(r, 800));
   while (thumbQ.length) {
-    const c = thumbQ.shift(); if (c.thumbs.length) continue;
-    const tv = document.createElement('video'); tv.muted = true; tv.playsInline = true; tv.preload = 'auto'; tv.src = c.url;
-    const once = (ev, ms) => new Promise((res) => { const to = setTimeout(res, ms); tv.addEventListener(ev, () => { clearTimeout(to); res(); }, { once: true }); });
-    await once('loadeddata', 5000);
-    const n = clamp(Math.ceil(c.dur / 4), 4, 24), th = 48, tw = Math.round(th * c.vw / c.vh);
+    const c = thumbQ.shift(); if (c.thumbDone || !clips.includes(c)) continue;
+    await idle();
+    const tv = document.createElement('video'); tv.muted = true; tv.playsInline = true; tv.setAttribute('playsinline', ''); tv.preload = 'auto';
+    tv.style.cssText = 'position:fixed;width:2px;height:2px;opacity:0;pointer-events:none;left:0;top:0'; document.body.appendChild(tv); tv.src = c.url;
+    const once = (ev, ms) => new Promise((res) => { let ok = false; const to = setTimeout(() => res(ok), ms); tv.addEventListener(ev, () => { ok = true; clearTimeout(to); res(true); }, { once: true }); });
+    await once('loadeddata', 4000);
+    const n = clamp(Math.ceil(c.dur / 8), 3, 10), th = 48, tw = Math.max(8, Math.round(th * c.vw / c.vh)), got = [];
     for (let i = 0; i < n; i++) {
-      const t = Math.min(c.dur - .05, (i + .5) * c.dur / n); tv.currentTime = t; await once('seeked', 2500);
+      await idle();
+      const t = Math.min(c.dur - .05, (i + .5) * c.dur / n); tv.currentTime = t;
+      if (!(await once('seeked', 1500)) && i === 0) { c.thumbFail = true; break; } // 這台裝置背景截圖太慢，改用播放時的畫面
       const cc = document.createElement('canvas'); cc.width = tw; cc.height = th; try { cc.getContext('2d').drawImage(tv, 0, 0, tw, th); } catch (e) {}
-      c.thumbs.push({ t, c: cc });
+      got.push({ t, c: cc }); c.thumbs = got.slice();
       if (i === 0 || i === n - 1) { drawStrip(); renderClips(); }
     }
-    tv.removeAttribute('src'); tv.load();
-    clips.filter((x) => x.url === c.url && x !== c).forEach((x) => (x.thumbs = c.thumbs));
+    tv.removeAttribute('src'); tv.load(); tv.remove(); if (got.length) c.thumbDone = true;
+    clips.filter((x) => x.url === c.url && x !== c && !x.thumbDone).forEach((x) => { x.thumbs = c.thumbs; x.thumbDone = c.thumbDone; });
     drawStrip(); renderClips();
   }
   thumbBusy = false;
 }
+// 背景截不到縮圖時，用目前播放畫面補一張
+function thumbFromWork(c) {
+  if (!c || (c.thumbDone && !c.thumbFail) || (!c.thumbFail && c.thumbs.length) || c.thumbs.some((x) => Math.abs(x.t - active.currentTime) < c.dur / 12) || c.thumbs.length >= 10 || !work.width) return;
+  const th = 48, tw = Math.max(8, Math.round(th * work.width / work.height)), cc = document.createElement('canvas'); cc.width = tw; cc.height = th;
+  cc.getContext('2d').drawImage(work, 0, 0, tw, th); c.thumbs.push({ t: active.currentTime, c: cc }); c.thumbs.sort((a, b) => a.t - b.t);
+  if (c.thumbs.length === 1) renderClips(); drawStripSoon();
+}
+let stripT = 0; const drawStripSoon = () => { clearTimeout(stripT); stripT = setTimeout(drawStrip, 500); };
 function drawStrip() {
   const strip = $('#strip'), dpr = Math.min(2, devicePixelRatio || 1);
   strip.width = Math.round(strip.clientWidth * dpr) || 300; strip.height = Math.round(strip.clientHeight * dpr) || 50;
