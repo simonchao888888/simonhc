@@ -61,7 +61,8 @@ const ASPECTS = { '9:16': [9, 16], '1:1': [1, 1], '4:5': [4, 5], '16:9': [16, 9]
 const FITS = { cover: '填滿裁切', blur: '完整＋模糊背景', black: '完整＋黑邊' };
 const WMMODES = { fill: '智慧填補', blur: '模糊', mosaic: '馬賽克' };
 const { TRANS, OUTROS, SFX, MUSIC, RANDOM: TRANS_RANDOM } = window.HLM;
-const MODELS = { base: { n: '標準（約 80 MB）', id: 'Xenova/whisper-base' }, small: { n: '高精準（約 250 MB）', id: 'Xenova/whisper-small', pro: 1 } };
+const MODELS = { tiny: { n: '輕量（約 40 MB，手機建議）', id: 'Xenova/whisper-tiny' }, base: { n: '標準（約 80 MB）', id: 'Xenova/whisper-base' }, small: { n: '高精準（約 250 MB）', id: 'Xenova/whisper-small', pro: 1 } };
+const IS_MOBILE = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 
 // ---------- 方案 ----------
 function plan() {
@@ -95,7 +96,7 @@ const DEF = () => ({
   aspect: '9:16', fit: 'blur', posX: 0, posY: 0, q: 720, speed: 1, mute: false, trans: 'none',
   tpl: 'none', filter: 'none', adj: { b: 1, c: 1, s: 1, t: 0 }, beauty: { smooth: 0, white: 0 }, fx: fxOf(), accent: '#FFD400', label: '',
   title: { text: '', style: 'box', dur: 0, y: .14, size: 1, sticker: '' },
-  sub: { style: 'classic', y: .76, size: 1 }, subs: [], wms: [], gapMin: .6, model: 'base',
+  sub: { style: 'classic', y: .76, size: 1 }, subs: [], wms: [], gapMin: .6, model: IS_MOBILE ? 'tiny' : 'base', modelPicked: false,
   transSfx: true, orig: 1, sfxVol: .9, sfx: [],
   music: { id: '', name: '', vol: .45, offset: 0, loop: true, fade: true },
   outro: { on: false, tpl: 'yt', dur: 5, name: '', sub: '', photo: '', sfx: true },
@@ -105,7 +106,8 @@ function normS(o) { // 讀回儲存的設定時補齊欄位、轉換舊版設定
   r.fx = Object.assign(fxOf(), o.fx); r.adj = Object.assign(DEF().adj, o.adj); r.beauty = Object.assign(DEF().beauty, o.beauty);
   r.music = Object.assign(DEF().music, o.music); r.outro = Object.assign(DEF().outro, o.outro); r.sub = Object.assign(DEF().sub, o.sub); r.title = Object.assign(DEF().title, o.title);
   if (!TRANS[r.trans]) r.trans = r.trans === 'fade' ? 'black' : 'none';
-  if (r.music.id === 'file') r.music.id = ''; // 匯入的音樂重新整理後要重新匯入
+  if (r.music.id === 'file') r.music.id = '';
+  if (!MODELS[r.model] || (IS_MOBILE && !r.modelPicked)) r.model = IS_MOBILE ? 'tiny' : 'base'; // 匯入的音樂重新整理後要重新匯入
   r.sfx = (r.sfx || []).filter((x) => !String(x.k).startsWith('file:'));
   return r;
 }
@@ -1013,20 +1015,46 @@ function speechWindows(a, from, to) {
   }
   return out.map(([x, y]) => [from + x * fs, from + y * fs]);
 }
-let asrCancel = false; const asrWait = new Map();
+let asrCancel = false; const asrWait = new Map(); let asrHello = null;
+const STAGE_MSG = {
+  import: '語音辨識程式下載失敗（需要能連到 cdn.jsdelivr.net）。請換個網路（例如 Wi-Fi）再試。',
+  model: '語音模型下載或載入失敗（需要能連到 huggingface.co）。可能是網路中斷，或手機記憶體不足：請關掉其他 App、改用「輕量」模式再試。',
+  run: '辨識時出錯，通常是手機記憶體不足：請關掉其他分頁與 App、改用「輕量」模式，或把影片分割成較短的片段。',
+  killed: '手機把語音辨識程式關掉了（記憶體不足）。請關掉其他分頁與 App、改用「輕量」模式，或把影片分割成較短的片段。',
+  timeout: '辨識太久沒有回應（手機效能或記憶體不足）。請改用「輕量」模式，或把影片分割成較短的片段。',
+};
+function asrFail(stage, detail) { const e = new Error(STAGE_MSG[stage] || '辨識失敗'); e.stage = stage; e.detail = detail || ''; return e; }
+function asrReset(err) { if (asrW) { try { asrW.terminate(); } catch (e) {} } asrW = null; asrHello = null; asrWait.forEach((w) => w.rej(err)); asrWait.clear(); }
 function asrWorker() {
-  if (asrW) return asrW;
-  asrW = new Worker('asr-worker.js', { type: 'module' });
-  asrW.onmessage = (e) => {
-    const m = e.data;
-    if (m.type === 'load') { const p = m.total ? m.loaded / m.total : 0; $('#asrBarW').hidden = false; $('#asrBar').style.width = (p * 100).toFixed(1) + '%'; $('#asrStat').textContent = `下載語音模型 ${Math.round(p * 100)}%（只有第一次需要，之後會快取）`; }
-    else if (m.type === 'ready') $('#asrStat').textContent = `模型就緒（${m.device === 'webgpu' ? 'GPU 加速' : '一般模式'}），開始辨識…`;
-    else if (asrWait.has(m.id)) { const w = asrWait.get(m.id); asrWait.delete(m.id); if (m.type === 'done') w.res(m.chunks); else if (m.type === 'error') w.rej(new Error(m.message)); }
-  };
-  asrW.onerror = (e) => { const err = new Error(e.message || '語音辨識程式載入失敗（請確認網路可以連到 cdn.jsdelivr.net 與 huggingface.co）'); asrWait.forEach((w) => w.rej(err)); asrWait.clear(); asrW = null; };
-  return asrW;
+  if (asrW) return asrHello;
+  asrW = new Worker('asr-worker.js?v=2', { type: 'module' });
+  asrHello = new Promise((res, rej) => {
+    const to = setTimeout(() => { rej(asrFail('import', '逾時')); asrReset(asrFail('import', '逾時')); }, 60000);
+    asrW.onmessage = (e) => {
+      const m = e.data;
+      if (m.type === 'hello') { clearTimeout(to); res(); }
+      else if (m.type === 'fatal') { clearTimeout(to); const err = asrFail(m.stage, m.message); rej(err); asrReset(err); }
+      else if (m.type === 'load') { const p = m.total ? m.loaded / m.total : 0; $('#asrBarW').hidden = false; $('#asrBar').style.width = (p * 100).toFixed(1) + '%'; $('#asrStat').textContent = `下載語音模型 ${Math.round(p * 100)}%（只有第一次需要，之後會快取）`; asrPing(); }
+      else if (m.type === 'ready') { $('#asrStat').textContent = `模型就緒（${m.device === 'webgpu' ? 'GPU 加速' : '一般模式'}），開始辨識…`; asrPing(); }
+      else if (asrWait.has(m.id)) { const w = asrWait.get(m.id); asrWait.delete(m.id); clearTimeout(w.to); if (m.type === 'done') w.res(m.chunks); else w.rej(asrFail(m.stage || 'run', m.message)); }
+    };
+    asrW.onerror = (e) => { clearTimeout(to); e.preventDefault?.(); const err = asrFail(asrHello && asrW ? 'killed' : 'import', e.message); rej(err); asrReset(err); };
+  });
+  asrHello.catch(() => {});
+  return asrHello;
 }
-function asrRun(audio, model) { return new Promise((res, rej) => { const id = uid(); asrWait.set(id, { res, rej }); asrWorker().postMessage({ id, audio, model: MODELS[model].id }, [audio.buffer]); }); }
+// 下載模型時有進度就重設逾時計時
+let asrPing = () => {};
+async function asrRun(audio, model) {
+  await asrWorker();
+  return new Promise((res, rej) => {
+    const id = uid(), lim = () => 90000 + audio.length / 16000 * 8000;
+    const w = { res, rej, to: 0 };
+    const arm = () => { clearTimeout(w.to); w.to = setTimeout(() => { asrWait.delete(id); const err = asrFail('timeout'); rej(err); asrReset(err); }, lim()); };
+    asrPing = arm; arm(); asrWait.set(id, w);
+    asrW.postMessage({ id, audio, model: MODELS[model].id, lite: IS_MOBILE || model === 'tiny' }, [audio.buffer]);
+  });
+}
 let subRenderT = 0;
 const liveRender = () => { clearTimeout(subRenderT); subRenderT = setTimeout(() => { rebuild(); renderSubList(); }, 250); };
 $('#asrBtn').addEventListener('click', async () => {
@@ -1079,7 +1107,8 @@ $('#asrBtn').addEventListener('click', async () => {
     $('#asrStat').textContent = (asrCancel ? '已停止。' : '完成！') + (added ? `產生 ${added} 句字幕，可在下方逐句修改，或到「快剪」刪掉不要的句子。` : '沒有辨識到說話內容。');
     if (limited) $('#asrNote').innerHTML = `免費會員每段影片只辨識前 1 分鐘。<a href="#" id="asrUp">升級付費會員</a>可辨識完整長度。`;
   } catch (e) {
-    if (e) { console.error(e); $('#asrBarW').hidden = true; $('#asrStat').textContent = '辨識失敗：' + e.message + '。手機記憶體不足時，可以先分割成較短的片段再試，或改用貼上講稿。'; }
+    if (e) { console.error(e); $('#asrBarW').hidden = true; $('#asrStat').textContent = '辨識失敗：' + (e.stage ? e.message : e.message + '。手機記憶體不足時，可以改用「輕量」模式、分割成較短的片段，或改用貼上講稿。');
+      $('#asrNote').textContent = [notes.join('；'), e.detail ? `（技術資訊：${e.stage || ''} ${String(e.detail).slice(0, 160)}）` : ''].filter(Boolean).join(' '); }
   }
   clearTimeout(subRenderT); rebuild(); renderSubList(); save();
   asrBusy = false; asrCancel = false; $('#asrBtn').textContent = '開始辨識';
@@ -1326,7 +1355,7 @@ function syncSub() {
   const pro = plan().pro;
   chips($('#subStyles'), Object.entries(SUBSTYLES).map(([k, v]) => [k, v.n]), S.sub.style, (v) => { S.sub.style = v; syncSub(); save(); });
   range('subSize', () => S.sub.size, (v) => (S.sub.size = v), pct); range('subY', () => S.sub.y, (v) => (S.sub.y = v), pct);
-  chips($('#asrModels'), Object.entries(MODELS).map(([k, m]) => [k, m.n, m.pro && !pro]), S.model, (v) => { if (MODELS[v].pro && !pro) { needPro('高精準辨識模式是付費功能。'); return; } S.model = v; syncSub(); save(); });
+  chips($('#asrModels'), Object.entries(MODELS).map(([k, m]) => [k, m.n, m.pro && !pro]), S.model, (v) => { if (MODELS[v].pro && !pro) { needPro('高精準辨識模式是付費功能。'); return; } S.model = v; S.modelPicked = true; syncSub(); save(); });
   if (!$('#asrStat').textContent) $('#asrStat').textContent = pro ? '辨識完整長度。第一次使用要下載模型，請在 Wi-Fi 下使用。' : '免費會員每段影片辨識前 1 分鐘。第一次使用要下載模型，請在 Wi-Fi 下使用。';
   renderSubList();
 }
