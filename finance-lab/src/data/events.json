@@ -1,6 +1,84 @@
 {
- "updated_at": "2026-12-17T22:36:07+08:00",
+ "updated_at": "2026-12-18T00:18:54+08:00",
  "items": [
+  {
+   "id": "1908d4b44d84",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261217a.htm",
+   "url_key": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261217a.htm",
+   "title": "Federal Reserve Board issues enforcement action with former employee of Heritage State Bank",
+   "institution": "Federal Reserve Board",
+   "country": "US",
+   "topic": "fed",
+   "source_id": "fed_press_all",
+   "published": "2026-12-18T00:00:00+08:00",
+   "collected_at": "2026-12-18T00:18:48+08:00",
+   "extract": null,
+   "scores": {
+    "financing": 70,
+    "taiwan": 70,
+    "credibility": 100,
+    "education": 70,
+    "timeliness": 100
+   },
+   "score": 77.5,
+   "method": "rule",
+   "content_hash": "f7de7d678909f5c3",
+   "verification": {
+    "rules": [
+     "✓ 來源連結有效且可讀取",
+     "✓ 發布日期 2026-12-18"
+    ],
+    "facts": [
+     "— 未做 AI 萃取：只發布官方標題與原文連結，沒有需要查證的摘要"
+    ]
+   },
+   "tier": "green",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-12-18",
+    "— 未做 AI 萃取：只發布官方標題與原文連結，沒有需要查證的摘要"
+   ],
+   "newsletter_candidate": false
+  },
+  {
+   "id": "716d09a45ee6",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261217b.htm",
+   "url_key": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261217b.htm",
+   "title": "Federal Reserve Board announces termination of enforcement action with Peoples-Marion Bancorp, Inc. and The Peoples Bank",
+   "institution": "Federal Reserve Board",
+   "country": "US",
+   "topic": "fed",
+   "source_id": "fed_press_all",
+   "published": "2026-12-18T00:00:00+08:00",
+   "collected_at": "2026-12-18T00:18:48+08:00",
+   "extract": null,
+   "scores": {
+    "financing": 70,
+    "taiwan": 70,
+    "credibility": 100,
+    "education": 70,
+    "timeliness": 100
+   },
+   "score": 77.5,
+   "method": "rule",
+   "content_hash": "3c7d3d8a1829149a",
+   "verification": {
+    "rules": [
+     "✓ 來源連結有效且可讀取",
+     "✓ 發布日期 2026-12-18"
+    ],
+    "facts": [
+     "— 未做 AI 萃取：只發布官方標題與原文連結，沒有需要查證的摘要"
+    ]
+   },
+   "tier": "green",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-12-18",
+    "— 未做 AI 萃取：只發布官方標題與原文連結，沒有需要查證的摘要"
+   ],
+   "newsletter_candidate": false
+  },
   {
    "id": "a2a00f4f65a9",
    "url": "https://www.cbc.gov.tw/tw/cp-302-197374-51b32-1.html",

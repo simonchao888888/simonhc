@@ -1,6 +1,38 @@
 {
- "updated_at": "2026-12-17T18:45:28+08:00",
+ "updated_at": "2026-12-18T00:18:54+08:00",
  "events": {
+  "1908d4b44d84": {
+   "theme": "policy",
+   "institution": "fed",
+   "country": "US",
+   "confidence": 0.64,
+   "method": "rules",
+   "candidates": [
+    "po-fed-front",
+    "po-fed-boardroom",
+    "po-fed-atrium",
+    "po-fed-autumn",
+    "po-fed-1937"
+   ],
+   "top_score": 93.2,
+   "fallback": null
+  },
+  "716d09a45ee6": {
+   "theme": "policy",
+   "institution": "fed",
+   "country": "US",
+   "confidence": 0.64,
+   "method": "rules",
+   "candidates": [
+    "po-fed-autumn",
+    "po-fed-boardroom",
+    "po-fed-atrium",
+    "po-fed-front",
+    "po-fed-1937"
+   ],
+   "top_score": 93.2,
+   "fallback": null
+  },
   "a2a00f4f65a9": {
    "theme": "policy",
    "institution": "cbc",
