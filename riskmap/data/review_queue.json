@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-16T14:32:34+08:00",
- "count": 1,
+ "generated_at": "2026-12-17T14:40:03+08:00",
+ "count": 2,
  "items": [
   {
    "event": {
@@ -78,6 +78,84 @@
    },
    "reasons": [
     "n-2014-09-xida-fire: 未核准事件不得進入公開資料"
+   ]
+  },
+  {
+   "event": {
+    "event_id": "tw-2026-04-banqiao-home",
+    "event_type": "other",
+    "event_date": "2026-04-27",
+    "date_precision": "day",
+    "year": 2026,
+    "city_name": "新北市",
+    "city_code": "65000",
+    "district_name": "板橋區",
+    "district_code": "65000010",
+    "public_location_label": "新北市板橋區",
+    "location_precision": "district",
+    "road": null,
+    "building_use": "residential",
+    "space_type": "unknown",
+    "residential_relevance": "confirmed",
+    "cause": null,
+    "deaths": null,
+    "verification_level": "C",
+    "source_type": "news",
+    "source_label": "新聞查證",
+    "public_summary": "板橋區一處民宅傳出異味，警方入內發現一名男子已死亡多日，初步排除外力介入，報請檢方相驗。",
+    "caveat": "原因待查。 只有單一新聞來源；不顯示路段。",
+    "legal_status": "not_determined",
+    "publication_status": "withdrawn",
+    "sources": [
+     {
+      "publisher": "旺得富（中時）",
+      "title": "（同篇報導附帶事件）板橋民宅男子死亡多日",
+      "url": "https://wantrich.chinatimes.com/news/20260428900744-420501",
+      "date": "2026-04-28",
+      "kind": "news"
+     }
+    ],
+    "community": null,
+    "related_ids": [],
+    "tags": [],
+    "created_at": "2026-12-11",
+    "updated_at": "2026-12-11",
+    "last_verified_at": "2026-12-11",
+    "withdraw_reason": "重新查證：自由時報、NOWnews 報導警方初判無外力介入，自由時報寫初判疑因心血管疾病急病猝逝，屬疾病死亡，不符合收錄條件（須為非自然死亡）。若日後相驗結果顯示非自然死亡，再重新評估。",
+    "view": "residential",
+    "evidence": {
+     "fact": {
+      "value": "partial",
+      "note": "單一媒體報導，尚無第二個獨立來源"
+     },
+     "independence": {
+      "value": "partial",
+      "note": "只有單一媒體來源"
+     },
+     "date": {
+      "value": "confirmed",
+      "note": "精確到日"
+     },
+     "location": {
+      "value": "partial",
+      "note": "只到鄉鎮市區"
+     },
+     "residential": {
+      "value": "confirmed",
+      "note": "來源明確記載為住宅"
+     },
+     "cause": {
+      "value": "partial",
+      "note": "依媒體報導的初步調查"
+     },
+     "judicial": {
+      "value": "unknown",
+      "note": "尚未查得相關裁判；收錄紀錄不等於法律上的凶宅認定"
+     }
+    }
+   },
+   "reasons": [
+    "tw-2026-04-banqiao-home: 未核准事件不得進入公開資料"
    ]
   }
  ]
