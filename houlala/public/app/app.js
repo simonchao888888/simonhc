@@ -924,65 +924,110 @@ function loadOpenCC() {
     s.onerror = () => { cc2t = (x) => x; res(cc2t); }; document.head.appendChild(s);
   });
 }
-const HALLU = /amara|字幕由|字幕提供|字幕志願|請不吝|點贊|訂閱|打賞|明鏡|欄目|谢谢观看|謝謝觀看|多謝收看|字幕組|by\s|www\.|\.com/i;
+const HALLU = /amara|字幕由|字幕提供|字幕志願|請不吝|點贊|點讚|訂閱|打賞|明鏡|欄目|谢谢观看|謝謝觀看|多謝收看|感謝收看|字幕組|by\s|www\.|\.com|^\s*\(.*\)\s*$|^\s*\[.*\]\s*$/i;
+// 把重複三次以上的字詞縮成一次（Whisper 在雜音處常會一直重複）
+function dedupe(t) { return t.replace(/(.{1,8}?)\1{2,}/gu, '$1').trim(); }
 function splitChunk(text, s, e) {
   text = text.trim(); const chars = [...text]; if (chars.length <= 16) return [[text, s, e]];
   const parts = text.split(/(?<=[，。！？,.!?；;、\s])/).map((x) => x.trim()).filter(Boolean); const out = []; let buf = '';
   for (const p of parts) { if ([...buf + p].length > 16 && buf) { out.push(buf); buf = ''; } buf += p; while ([...buf].length > 18) { out.push([...buf].slice(0, 15).join('')); buf = [...buf].slice(15).join(''); } }
   if (buf) out.push(buf);
   const tot = out.reduce((a, x) => a + [...x].length, 0); let t = s;
-  return out.map((x) => { const d = (e - s) * [...x].length / tot; const r = [x.replace(/[，,、]$/, ''), t, t + d]; t += d; return r; });
+  return out.map((x) => { const d = (e - s) * [...x].length / tot; const r = [x.replace(/[，,、。]$/, ''), t, t + d]; t += d; return r; });
 }
-function asrRun(c, audio, offset, model) {
-  return new Promise((res, rej) => {
-    if (!asrW) asrW = new Worker('asr-worker.js', { type: 'module' });
-    const id = uid();
-    asrW.onmessage = (e) => {
-      const m = e.data;
-      if (m.type === 'load') { const p = m.total ? m.loaded / m.total : 0; $('#asrBarW').hidden = false; $('#asrBar').style.width = (p * 100).toFixed(1) + '%'; $('#asrStat').textContent = `下載語音模型 ${Math.round(p * 100)}%（只有第一次需要，之後會快取）`; }
-      else if (m.type === 'ready') $('#asrStat').textContent = `模型就緒（${m.device === 'webgpu' ? 'GPU 加速' : '一般模式'}），辨識中…`;
-      else if (m.type === 'done' && m.id === id) res(m.chunks.map((x) => ({ s: offset + (x.s ?? 0), e: offset + (x.e ?? audio.length / 16000), text: x.text })));
-      else if (m.type === 'error' && m.id === id) rej(new Error(m.message));
-    };
-    asrW.onerror = (e) => rej(new Error(e.message || '語音辨識程式載入失敗（請確認網路可以連到 cdn.jsdelivr.net 與 huggingface.co）'));
-    asrW.postMessage({ id, audio, model: MODELS[model].id }, [audio.buffer]);
-  });
+// 找出有講話的段落（依音量），合併成 2～12 秒的小段，太長的在最安靜處切開
+function speechWindows(a, from, to) {
+  const sr = 16000, fr = 320, fs = fr / sr, i0 = Math.floor(from / fs), i1 = Math.floor(to / fs), n = Math.max(0, i1 - i0), rms = new Float32Array(n);
+  for (let k = 0; k < n; k++) { let s = 0; const o = (i0 + k) * fr; for (let j = 0; j < fr; j++) { const v = a[o + j] || 0; s += v * v; } rms[k] = Math.sqrt(s / fr); }
+  if (!n) return [];
+  const sorted = Float32Array.from(rms).sort(), q = (p) => sorted[Math.min(n - 1, Math.floor(n * p))];
+  const noise = q(.1), speech = q(.9), thr = Math.max(.004, noise + (speech - noise) * .1);
+  if (speech < .006) return []; // 幾乎沒有聲音
+  let spans = [], st = -1, quiet = 0;
+  for (let k = 0; k <= n; k++) {
+    const loud = k < n && rms[k] >= thr;
+    if (loud) { if (st < 0) st = k; quiet = 0; }
+    else if (st >= 0) { quiet++; if (quiet > .35 / fs || k === n) { spans.push([st, k - quiet + 1]); st = -1; quiet = 0; } }
+  }
+  spans = spans.filter(([x, y]) => (y - x) * fs >= .2).map(([x, y]) => [Math.max(0, x - .15 / fs), Math.min(n, y + .2 / fs)]);
+  const win = [];
+  for (const [x, y] of spans) {
+    const last = win[win.length - 1];
+    if (last && (x - last[1]) * fs < .6 && (y - last[0]) * fs <= 12) last[1] = y; else win.push([x, y]);
+  }
+  const out = [];
+  for (let [x, y] of win) {
+    while ((y - x) * fs > 25) { let cut = x + Math.floor(15 / fs), m = Infinity; for (let k = cut; k < x + 25 / fs; k++) if (rms[k] < m) { m = rms[k]; cut = k; } out.push([x, cut]); x = cut; }
+    out.push([x, y]);
+  }
+  return out.map(([x, y]) => [from + x * fs, from + y * fs]);
 }
+let asrCancel = false; const asrWait = new Map();
+function asrWorker() {
+  if (asrW) return asrW;
+  asrW = new Worker('asr-worker.js', { type: 'module' });
+  asrW.onmessage = (e) => {
+    const m = e.data;
+    if (m.type === 'load') { const p = m.total ? m.loaded / m.total : 0; $('#asrBarW').hidden = false; $('#asrBar').style.width = (p * 100).toFixed(1) + '%'; $('#asrStat').textContent = `下載語音模型 ${Math.round(p * 100)}%（只有第一次需要，之後會快取）`; }
+    else if (m.type === 'ready') $('#asrStat').textContent = `模型就緒（${m.device === 'webgpu' ? 'GPU 加速' : '一般模式'}），開始辨識…`;
+    else if (asrWait.has(m.id)) { const w = asrWait.get(m.id); asrWait.delete(m.id); if (m.type === 'done') w.res(m.chunks); else if (m.type === 'error') w.rej(new Error(m.message)); }
+  };
+  asrW.onerror = (e) => { const err = new Error(e.message || '語音辨識程式載入失敗（請確認網路可以連到 cdn.jsdelivr.net 與 huggingface.co）'); asrWait.forEach((w) => w.rej(err)); asrWait.clear(); asrW = null; };
+  return asrW;
+}
+function asrRun(audio, model) { return new Promise((res, rej) => { const id = uid(); asrWait.set(id, { res, rej }); asrWorker().postMessage({ id, audio, model: MODELS[model].id }, [audio.buffer]); }); }
+let subRenderT = 0;
+const liveRender = () => { clearTimeout(subRenderT); subRenderT = setTimeout(() => { rebuild(); renderSubList(); }, 250); };
 $('#asrBtn').addEventListener('click', async () => {
-  if (asrBusy) return;
+  if (asrBusy) { asrCancel = true; $('#asrBtn').textContent = '停止中…'; return; }
   if (!segs.length) { toast('請先加入影片'); return; }
   if (!HL.user) { HL.openAuth('register', '免費註冊就能使用自動辨識字幕。'); return; }
   const P = plan();
   if (MODELS[S.model].pro && !P.pro) { needPro('高精準模式是付費功能。'); return; }
-  asrBusy = true; $('#asrBtn').disabled = true; $('#asrNote').textContent = '';
+  asrBusy = true; asrCancel = false; $('#asrBtn').textContent = '停止辨識'; $('#asrNote').textContent = '';
   if (playing) togglePlay();
-  let added = 0, limited = false;
+  let added = 0, limited = false, done = 0, totalSpeech = 0; const t0 = performance.now();
   try {
     const conv = await loadOpenCC();
+    // 1) 先讀聲音、找出有講話的段落
+    const jobs = [];
     for (const [i, c] of clips.entries()) {
       $('#asrStat').textContent = `讀取第 ${i + 1}/${clips.length} 段的聲音…`;
       let a; try { a = await decode16k(c); } catch (e) { $('#asrNote').textContent = `第 ${i + 1} 段讀不到聲音（可能沒有聲音軌），已略過。`; continue; }
       let s0 = c.in, s1 = c.out; if (s1 - s0 > P.asrLimit) { s1 = s0 + P.asrLimit; limited = true; }
-      const slice = a.slice(Math.floor(s0 * 16000), Math.floor(s1 * 16000));
-      if (slice.length < 8000) continue;
-      $('#asrStat').textContent = `辨識第 ${i + 1}/${clips.length} 段（${Math.round(s1 - s0)} 秒），請保持畫面開啟…`;
-      const chunks = await asrRun(c, slice, s0, S.model);
+      for (const [ws, we] of speechWindows(a, s0, s1)) { jobs.push({ c, a, ws, we }); totalSpeech += we - ws; }
       S.subs = S.subs.filter((x) => !(x.clip === c.id && x.auto && x.s >= s0 - .01 && x.s < s1));
-      for (const ch of chunks) {
-        const text = conv(ch.text || '').trim(); if (!text || HALLU.test(text) || !/[\p{L}\p{N}]/u.test(text)) continue;
-        for (const [t, a2, b2] of splitChunk(text, ch.s, Math.max(ch.e, ch.s + .3))) { S.subs.push({ id: uid(), clip: c.id, s: +a2.toFixed(2), e: +Math.min(b2, c.out).toFixed(2), text: t, del: false, auto: true }); added++; }
+    }
+    rebuild(); renderSubList();
+    if (!jobs.length) { $('#asrStat').textContent = '沒有偵測到說話的聲音。'; throw null; }
+    $('#asrBarW').hidden = false; $('#asrBar').style.width = '0%';
+    // 2) 一小段一小段辨識，辨識好就先出字幕
+    for (const [k, j] of jobs.entries()) {
+      if (asrCancel) break;
+      const audio = j.a.slice(Math.floor(j.ws * 16000), Math.floor(j.we * 16000));
+      const chunks = await asrRun(audio, S.model);
+      const len = j.we - j.ws, list = chunks.filter((x) => x.text && x.text.trim());
+      for (const [ci, ch] of list.entries()) {
+        const text = dedupe(conv(ch.text)); if (!text || HALLU.test(text) || !/[\p{L}\p{N}]/u.test(text)) continue;
+        // 只有一句時直接用講話段落的起訖時間（比模型給的時間準）
+        let s = j.ws + (list.length === 1 ? 0 : clamp(ch.s ?? 0, 0, len)), e = j.ws + (list.length === 1 ? len : clamp(ch.e ?? len, 0, len));
+        if (ci === list.length - 1) e = j.we; if (e - s < .4) e = Math.min(j.we, s + .4);
+        for (const [t, a2, b2] of splitChunk(text, s, e)) { S.subs.push({ id: uid(), clip: j.c.id, s: +a2.toFixed(2), e: +Math.min(b2, j.c.out).toFixed(2), text: t, del: false, auto: true }); added++; }
       }
-      rebuild();
+      done += len;
+      const pc = done / totalSpeech, el = (performance.now() - t0) / 1000, eta = pc > .05 ? Math.max(0, Math.round(el / pc - el)) : null;
+      $('#asrBar').style.width = (pc * 100).toFixed(1) + '%';
+      $('#asrStat').textContent = `辨識中 ${Math.round(pc * 100)}%（第 ${k + 1}/${jobs.length} 段${eta != null ? `，約剩 ${eta >= 60 ? Math.ceil(eta / 60) + ' 分鐘' : eta + ' 秒'}` : ''}）字幕會一句句出現在下方`;
+      ensureFont(S.subs.slice(-6).map((x) => x.text).join('')); liveRender();
     }
     $('#asrBarW').hidden = true;
-    $('#asrStat').textContent = added ? `完成！產生 ${added} 句字幕，可在下方逐句修改，或到「快剪」刪掉不要的句子。` : '沒有辨識到說話內容。';
+    $('#asrStat').textContent = (asrCancel ? '已停止。' : '完成！') + (added ? `產生 ${added} 句字幕，可在下方逐句修改，或到「快剪」刪掉不要的句子。` : '沒有辨識到說話內容。');
     if (limited) $('#asrNote').innerHTML = `免費會員每段影片只辨識前 1 分鐘。<a href="#" id="asrUp">升級付費會員</a>可辨識完整長度。`;
-    ensureFont(S.subs.map((x) => x.text).join('')); renderSubList(); save();
   } catch (e) {
-    console.error(e); $('#asrBarW').hidden = true;
-    $('#asrStat').textContent = '辨識失敗：' + e.message + '。手機記憶體不足時，可以先分割成較短的片段再試，或改用貼上講稿。';
+    if (e) { console.error(e); $('#asrBarW').hidden = true; $('#asrStat').textContent = '辨識失敗：' + e.message + '。手機記憶體不足時，可以先分割成較短的片段再試，或改用貼上講稿。'; }
   }
-  asrBusy = false; $('#asrBtn').disabled = false;
+  clearTimeout(subRenderT); rebuild(); renderSubList(); save();
+  asrBusy = false; asrCancel = false; $('#asrBtn').textContent = '開始辨識';
 });
 $('#asrNote').addEventListener('click', (e) => { if (e.target.id === 'asrUp') { e.preventDefault(); needPro('自動字幕不限長度。'); } });
 
@@ -1326,5 +1371,5 @@ try { const st = JSON.parse(localStorage.getItem('hl:style') || 'null'); if (st)
 loadOutroImg(); if (MUSIC[S.music.id]) HLM.genMusic(S.music.id).then((b) => { musicBuf = b; renderAudio(); }).catch(() => {});
 setTab('clips'); syncUI(); setCanvasSize();
 ctx.fillStyle = '#000'; ctx.fillRect(0, 0, cv.width, cv.height);
-window.__hl = { get S() { return S; }, get clips() { return clips; }, get segs() { return segs; }, get total() { return total; }, get pos() { return pos; }, get vtotal() { return vtotal; }, get bounds() { return bounds; }, get transCache() { return transCache; }, playRange, seek, findSilence, splitChunk, rebuild };
+window.__hl = { speechWindows, dedupe, get S() { return S; }, get clips() { return clips; }, get segs() { return segs; }, get total() { return total; }, get pos() { return pos; }, get vtotal() { return vtotal; }, get bounds() { return bounds; }, get transCache() { return transCache; }, playRange, seek, findSilence, splitChunk, rebuild };
 })();
