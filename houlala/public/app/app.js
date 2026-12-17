@@ -932,14 +932,38 @@ $('#srtOut').addEventListener('click', () => {
 
 // ---------- 自動辨識字幕 ----------
 const audioCache = new Map();
-async function decode16k(c) {
+const OACx = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+const loadScript = (src) => new Promise((res, rej) => { if (document.querySelector(`script[data-src="${src}"]`)) return res(); const sc = document.createElement('script'); sc.src = src; sc.dataset.src = src; sc.onload = res; sc.onerror = () => rej(new Error('載入失敗：' + src)); document.head.appendChild(sc); });
+function decodeAB(buf) { const oc = new OACx(1, 1, 44100); return new Promise((res, rej) => { const p = oc.decodeAudioData(buf, res, rej); if (p && p.then) p.then(res, rej); }); }
+async function to16k(ab) {
+  const sr = 16000, len = Math.max(1, Math.ceil(ab.duration * sr));
+  try { const oc = new OACx(1, len, sr), src = oc.createBufferSource(); src.buffer = ab; src.connect(oc.destination); src.start(); return (await oc.startRendering()).getChannelData(0); }
+  catch (e) { const d0 = ab.getChannelData(0), d1 = ab.numberOfChannels > 1 ? ab.getChannelData(1) : null, ratio = ab.sampleRate / sr, n = ab.length, out = new Float32Array(len); for (let i = 0; i < len; i++) { const j = Math.min(n - 1, Math.floor(i * ratio)); out[i] = d1 ? (d0[j] + d1[j]) / 2 : d0[j]; } return out; }
+}
+// 取得 16kHz 單聲道聲音。MP4／MOV 只抽聲音軌、每次處理 1 分鐘（不會把整支影片讀進記憶體）；其他格式才整檔解碼
+async function decode16k(c, onProgress = () => {}) {
   if (audioCache.has(c.url)) return audioCache.get(c.url);
-  const buf = await c.file.arrayBuffer();
-  const AC = window.AudioContext || window.webkitAudioContext, ac = new AC();
-  let ab; try { ab = await new Promise((res, rej) => { const p = ac.decodeAudioData(buf, res, rej); if (p && p.then) p.then(res, rej); }); } finally { try { ac.close(); } catch (e) {} }
-  const sr = 16000, len = Math.ceil(ab.duration * sr); let out;
-  try { const oc = new OfflineAudioContext(1, len, sr), s = oc.createBufferSource(); s.buffer = ab; s.connect(oc.destination); s.start(); out = (await oc.startRendering()).getChannelData(0); }
-  catch (e) { const d0 = ab.getChannelData(0), d1 = ab.numberOfChannels > 1 ? ab.getChannelData(1) : null, ratio = ab.sampleRate / sr, n = ab.length; out = new Float32Array(len); for (let i = 0; i < len; i++) { const j = Math.min(n - 1, Math.floor(i * ratio)); out[i] = d1 ? (d0[j] + d1[j]) / 2 : d0[j]; } }
+  let out = null;
+  try {
+    await loadScript('vendor/mp4box.min.js'); await loadScript('aac.js?v=2');
+    const chunks = await HLAAC.extractAdts(c.file, { chunkSec: 60, onProgress: (p) => onProgress(p * .3) });
+    if (chunks && chunks.length) {
+      out = new Float32Array(Math.ceil((c.dur + 2) * 16000));
+      for (const [i, ch] of chunks.entries()) {
+        const pcm = await to16k(await decodeAB(await ch.blob.arrayBuffer())), at = Math.round(ch.t0 * 16000);
+        if (at < out.length) out.set(pcm.subarray(0, out.length - at), at);
+        onProgress(.3 + .7 * (i + 1) / chunks.length);
+      }
+    } else if (chunks === null && /\.(mov|mp4|m4v)$/i.test(c.name)) {
+      // 是 MP4 但找不到 AAC 聲音軌：可能沒有聲音
+    }
+  } catch (e) { console.warn('抽取聲音軌失敗，改用整檔解碼', e); out = null; }
+  if (!out) {
+    if (c.file.size > 600 * 1048576) throw new Error('影片太大，無法在手機上讀取聲音（建議先分割或壓縮）');
+    onProgress(.1);
+    out = await to16k(await decodeAB(await c.file.arrayBuffer()));
+    onProgress(1);
+  }
   audioCache.set(c.url, out); return out;
 }
 let asrW = null, asrBusy = false, cc2t = null;
@@ -951,7 +975,7 @@ function loadOpenCC() {
     s.onerror = () => { cc2t = (x) => x; res(cc2t); }; document.head.appendChild(s);
   });
 }
-const HALLU = /amara|字幕由|字幕提供|字幕志願|請不吝|點贊|點讚|訂閱|打賞|明鏡|欄目|谢谢观看|謝謝觀看|多謝收看|感謝收看|字幕組|by\s|www\.|\.com|^\s*\(.*\)\s*$|^\s*\[.*\]\s*$/i;
+const HALLU = /amara|字幕由|字幕提供|字幕志願|請不吝點贊|點贊.{0,4}訂閱.{0,4}轉發|訂閱.{0,4}轉發.{0,4}打賞|打賞支持|明鏡與點點|點點欄目|字幕組|^\s*(謝謝|感謝|多謝)(大家)?(觀看|收看|收聽)[。！!]*\s*$|^\s*[(（\[【].*[)）\]】]\s*$|^\s*(www\.|https?:)/i;
 // 把重複三次以上的字詞縮成一次（Whisper 在雜音處常會一直重複）
 function dedupe(t) { return t.replace(/(.{1,8}?)\1{2,}/gu, '$1').trim(); }
 function splitChunk(text, s, e) {
@@ -1013,16 +1037,20 @@ $('#asrBtn').addEventListener('click', async () => {
   if (MODELS[S.model].pro && !P.pro) { needPro('高精準模式是付費功能。'); return; }
   asrBusy = true; asrCancel = false; $('#asrBtn').textContent = '停止辨識'; $('#asrNote').textContent = '';
   if (playing) togglePlay();
-  let added = 0, limited = false, done = 0, totalSpeech = 0; const t0 = performance.now();
+  let added = 0, limited = false, done = 0, totalSpeech = 0; const t0 = performance.now(), notes = [];
   try {
     const conv = await loadOpenCC();
     // 1) 先讀聲音、找出有講話的段落
     const jobs = [];
     for (const [i, c] of clips.entries()) {
-      $('#asrStat').textContent = `讀取第 ${i + 1}/${clips.length} 段的聲音…`;
-      let a; try { a = await decode16k(c); } catch (e) { $('#asrNote').textContent = `第 ${i + 1} 段讀不到聲音（可能沒有聲音軌），已略過。`; continue; }
+      const lab = clips.length > 1 ? `第 ${i + 1}/${clips.length} 段` : '影片';
+      $('#asrStat').textContent = `讀取${lab}的聲音…`;
+      let a; try { a = await decode16k(c, (p) => { $('#asrStat').textContent = `讀取${lab}的聲音 ${Math.round(p * 100)}%…`; }); }
+      catch (e) { console.warn(e); notes.push(`第 ${i + 1} 段讀不到聲音（${e.message || '可能沒有聲音軌'}），已略過`); $('#asrNote').textContent = notes.join('；'); continue; }
       let s0 = c.in, s1 = c.out; if (s1 - s0 > P.asrLimit) { s1 = s0 + P.asrLimit; limited = true; }
-      for (const [ws, we] of speechWindows(a, s0, s1)) { jobs.push({ c, a, ws, we }); totalSpeech += we - ws; }
+      const wins = speechWindows(a, s0, s1);
+      if (!wins.length) { notes.push(`第 ${i + 1} 段沒有偵測到說話聲`); $('#asrNote').textContent = notes.join('；'); }
+      for (const [ws, we] of wins) { jobs.push({ c, a, ws, we, i }); totalSpeech += we - ws; }
       S.subs = S.subs.filter((x) => !(x.clip === c.id && x.auto && x.s >= s0 - .01 && x.s < s1));
     }
     rebuild(); renderSubList();
@@ -1044,7 +1072,7 @@ $('#asrBtn').addEventListener('click', async () => {
       done += len;
       const pc = done / totalSpeech, el = (performance.now() - t0) / 1000, eta = pc > .05 ? Math.max(0, Math.round(el / pc - el)) : null;
       $('#asrBar').style.width = (pc * 100).toFixed(1) + '%';
-      $('#asrStat').textContent = `辨識中 ${Math.round(pc * 100)}%（第 ${k + 1}/${jobs.length} 段${eta != null ? `，約剩 ${eta >= 60 ? Math.ceil(eta / 60) + ' 分鐘' : eta + ' 秒'}` : ''}）字幕會一句句出現在下方`;
+      $('#asrStat').textContent = `辨識中 ${Math.round(pc * 100)}%（${clips.length > 1 ? `影片 ${j.i + 1}，` : ''}第 ${k + 1}/${jobs.length} 小段${eta != null ? `，約剩 ${eta >= 60 ? Math.ceil(eta / 60) + ' 分鐘' : eta + ' 秒'}` : ''}）字幕會一句句出現在下方`;
       ensureFont(S.subs.slice(-6).map((x) => x.text).join('')); liveRender();
     }
     $('#asrBarW').hidden = true;
@@ -1398,5 +1426,5 @@ try { const st = JSON.parse(localStorage.getItem('hl:style') || 'null'); if (st)
 loadOutroImg(); if (MUSIC[S.music.id]) HLM.genMusic(S.music.id).then((b) => { musicBuf = b; renderAudio(); }).catch(() => {});
 setTab('clips'); syncUI(); setCanvasSize();
 ctx.fillStyle = '#000'; ctx.fillRect(0, 0, cv.width, cv.height);
-window.__hl = { speechWindows, dedupe, get S() { return S; }, get clips() { return clips; }, get segs() { return segs; }, get total() { return total; }, get pos() { return pos; }, get vtotal() { return vtotal; }, get bounds() { return bounds; }, get transCache() { return transCache; }, playRange, seek, findSilence, splitChunk, rebuild };
+window.__hl = { speechWindows, dedupe, decode16k, get S() { return S; }, get clips() { return clips; }, get segs() { return segs; }, get total() { return total; }, get pos() { return pos; }, get vtotal() { return vtotal; }, get bounds() { return bounds; }, get transCache() { return transCache; }, playRange, seek, findSilence, splitChunk, rebuild };
 })();
