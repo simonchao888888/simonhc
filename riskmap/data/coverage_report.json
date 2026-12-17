@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-16T14:32:34+08:00",
- "data_as_of": "2026-12-16",
- "version": "05bb678c201b",
+ "generated_at": "2026-12-17T14:40:03+08:00",
+ "data_as_of": "2026-12-17",
+ "version": "fa53b6ce04e3",
  "inputs": {
   "official_rows": 1462,
-  "news_items": 157,
+  "news_items": 167,
   "registry_events": 306
  },
  "merged_pairs": [
@@ -35,17 +35,19 @@
  ],
  "merge_pending": 0,
  "withdrawn": [
-  "n-2014-09-xida-fire"
+  "n-2014-09-xida-fire",
+  "tw-2026-04-banqiao-home"
  ],
  "verification_changes": {
   "n-2019-10-nanya-fire": [
    "獨立新聞來源不足 2 家，B 降為 C"
   ]
  },
- "published": 1918,
- "review_queue": 1,
+ "published": 1927,
+ "review_queue": 2,
  "review_reasons": [
-  "n-2014-09-xida-fire: 未核准事件不得進入公開資料"
+  "n-2014-09-xida-fire: 未核准事件不得進入公開資料",
+  "tw-2026-04-banqiao-home: 未核准事件不得進入公開資料"
  ],
  "counties_processed": [
   "南投縣",
@@ -148,13 +150,13 @@
   "司法資料：待授權確認"
  ],
  "totals": {
-  "events": 1918,
-  "verified": 1859,
+  "events": 1927,
+  "verified": 1865,
   "A": 1768,
-  "B": 91,
-  "C": 59,
+  "B": 97,
+  "C": 62,
   "official": 1462,
-  "news": 156,
+  "news": 165,
   "registry": 306,
   "judicial": 0,
   "deaths_official": 1956,
@@ -162,12 +164,12 @@
   "counties": 22,
   "districts_with_events": 311,
   "districts": 368,
-  "located_road": 1538,
+  "located_road": 1541,
   "located_address": 306,
-  "new_this_month": 1918,
+  "new_this_month": 1927,
   "month": "2026-12",
   "merged": 6,
-  "view_residential": 443,
+  "view_residential": 452,
   "view_unknown_use": 1405,
   "view_non_residential": 70,
   "judicial_cases": 0
