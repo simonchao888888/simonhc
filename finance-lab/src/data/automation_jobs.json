@@ -2586,5 +2586,57 @@
     "changed": false
    }
   }
+ },
+ {
+  "at": "2026-12-17T09:07:58+08:00",
+  "stage": "indicators",
+  "day": "2026-12-17",
+  "ok": true,
+  "results": {
+   "indicators": {
+    "ok": 18,
+    "bad": 1
+   },
+   "newsletter_selfheal": {
+    "number": 6,
+    "mode": "knowledge_feature",
+    "subject": "Simon 金融早報 第 6 期｜今日知識專題：財務槓桿是什麼？報酬放大、虧損也放大的對稱性與利息覆蓋率",
+    "late": true
+   },
+   "precheck": {
+    "at": "2026-12-17T09:07:57+08:00",
+    "ok": true,
+    "errors": [],
+    "links": 9
+   }
+  }
+ },
+ {
+  "at": "2026-12-17T09:08:12+08:00",
+  "stage": "events",
+  "day": "2026-12-17",
+  "ok": true,
+  "results": {
+   "events": {
+    "green": 0,
+    "yellow": 0,
+    "red": 0,
+    "ai": 0,
+    "backfill": 0
+   },
+   "media": {
+    "events": 85,
+    "themes": {
+     "banking": 19,
+     "policy": 53,
+     "bonds": 3,
+     "stocks": 6,
+     "insurance": 1,
+     "tech": 1,
+     "realestate": 2
+    },
+    "changed": false
+   }
+  }
  }
 ]

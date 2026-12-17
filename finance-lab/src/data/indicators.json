@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-17T03:48:22+08:00",
+ "updated_at": "2026-12-17T09:07:57+08:00",
  "items": [
   {
    "id": "fed_target",
@@ -130,7 +130,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-17T03:48:04+08:00",
+   "fetched_at": "2026-12-17T09:07:32+08:00",
    "revisions": [],
    "stale": false
   },
@@ -218,7 +218,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-17T03:48:06+08:00",
+   "fetched_at": "2026-12-17T09:07:34+08:00",
    "revisions": [],
    "stale": false
   },
@@ -382,7 +382,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-17T03:48:06+08:00",
+   "fetched_at": "2026-12-17T09:07:34+08:00",
    "revisions": [],
    "stale": false
   },
@@ -546,7 +546,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-17T03:48:07+08:00",
+   "fetched_at": "2026-12-17T09:07:35+08:00",
    "revisions": [],
    "stale": false
   },
@@ -710,7 +710,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-17T03:48:08+08:00",
+   "fetched_at": "2026-12-17T09:07:35+08:00",
    "revisions": [],
    "stale": false
   },
@@ -874,7 +874,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-17T03:48:08+08:00",
+   "fetched_at": "2026-12-17T09:07:35+08:00",
    "revisions": [],
    "stale": false
   },
@@ -889,8 +889,8 @@
    "explain": "全球長期資金成本的參考指標，也影響美元資產與債券價格。",
    "release": "每個美國交易日收盤後更新",
    "series_code": "FRED DGS10",
-   "value": 4.86,
-   "period": "2026-12-14",
+   "value": 4.84,
+   "period": "2026-12-15",
    "history": [
     {
      "date": "2024-01-31",
@@ -1033,12 +1033,12 @@
      "v": 4.93
     },
     {
-     "date": "2026-12-14",
-     "v": 4.86
+     "date": "2026-12-15",
+     "v": 4.84
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-17T03:48:08+08:00",
+   "fetched_at": "2026-12-17T09:07:35+08:00",
    "revisions": [],
    "stale": false
   },
@@ -1202,7 +1202,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-17T03:48:14+08:00",
+   "fetched_at": "2026-12-17T09:07:47+08:00",
    "revisions": [],
    "stale": false
   },
@@ -1383,7 +1383,7 @@
    "fetched_at": "2026-12-14T09:35:51+08:00",
    "revisions": [],
    "stale": false,
-   "error_at": "2026-12-17T03:48:15+08:00",
+   "error_at": "2026-12-17T09:07:48+08:00",
    "note": "最新一次擷取失敗，顯示上一次成功取得的資料。"
   },
   {
@@ -1546,7 +1546,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-17T03:48:16+08:00",
+   "fetched_at": "2026-12-17T09:07:50+08:00",
    "revisions": [],
    "stale": false
   },
@@ -1711,7 +1711,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-17T03:48:17+08:00",
+   "fetched_at": "2026-12-17T09:07:52+08:00",
    "revisions": [],
    "stale": false
   },
@@ -1728,7 +1728,7 @@
    "release": "每個美國交易日收盤後更新",
    "series_code": "FRED DGS3MO",
    "value": 4.39,
-   "period": "2026-12-14",
+   "period": "2026-12-15",
    "history": [
     {
      "date": "2024-01-31",
@@ -1871,12 +1871,12 @@
      "v": 4.32
     },
     {
-     "date": "2026-12-14",
+     "date": "2026-12-15",
      "v": 4.39
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-17T03:48:18+08:00",
+   "fetched_at": "2026-12-17T09:07:52+08:00",
    "revisions": [],
    "stale": false
   },
@@ -1892,8 +1892,8 @@
    "group": "curve",
    "release": "每個美國交易日收盤後更新",
    "series_code": "FRED DGS2",
-   "value": 4.72,
-   "period": "2026-12-14",
+   "value": 4.67,
+   "period": "2026-12-15",
    "history": [
     {
      "date": "2024-01-31",
@@ -2036,12 +2036,12 @@
      "v": 4.74
     },
     {
-     "date": "2026-12-14",
-     "v": 4.72
+     "date": "2026-12-15",
+     "v": 4.67
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-17T03:48:19+08:00",
+   "fetched_at": "2026-12-17T09:07:52+08:00",
    "revisions": [],
    "stale": false
   },
@@ -2058,7 +2058,7 @@
    "release": "每個美國交易日收盤後更新",
    "series_code": "FRED DGS30",
    "value": 5.24,
-   "period": "2026-12-14",
+   "period": "2026-12-15",
    "history": [
     {
      "date": "2024-01-31",
@@ -2201,12 +2201,12 @@
      "v": 5.31
     },
     {
-     "date": "2026-12-14",
+     "date": "2026-12-15",
      "v": 5.24
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-17T03:48:19+08:00",
+   "fetched_at": "2026-12-17T09:07:53+08:00",
    "revisions": [],
    "stale": false
   },
@@ -2222,8 +2222,8 @@
    "group": "curve",
    "release": "每個美國交易日收盤後更新",
    "series_code": "FRED T10Y2Y",
-   "value": 0.17,
-   "period": "2026-12-15",
+   "value": 0.19,
+   "period": "2026-12-16",
    "history": [
     {
      "date": "2024-01-31",
@@ -2366,12 +2366,12 @@
      "v": 0.19
     },
     {
-     "date": "2026-12-15",
-     "v": 0.17
+     "date": "2026-12-16",
+     "v": 0.19
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-17T03:48:19+08:00",
+   "fetched_at": "2026-12-17T09:07:53+08:00",
    "revisions": [],
    "stale": false
   },
@@ -2537,7 +2537,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-17T03:48:20+08:00",
+   "fetched_at": "2026-12-17T09:07:54+08:00",
    "revisions": [],
    "stale": false
   },
@@ -2703,7 +2703,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-17T03:48:21+08:00",
+   "fetched_at": "2026-12-17T09:07:55+08:00",
    "revisions": [],
    "stale": false
   },
@@ -2869,7 +2869,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-17T03:48:22+08:00",
+   "fetched_at": "2026-12-17T09:07:56+08:00",
    "revisions": [],
    "stale": false
   },
@@ -3035,7 +3035,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-17T03:48:22+08:00",
+   "fetched_at": "2026-12-17T09:07:57+08:00",
    "revisions": [],
    "stale": false
   }

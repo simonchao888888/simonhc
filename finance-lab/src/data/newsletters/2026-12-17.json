@@ -1,0 +1,147 @@
+{
+ "date": "2026-12-17",
+ "number": 6,
+ "mode": "knowledge_feature",
+ "subject": "Simon 金融早報 第 6 期｜今日知識專題：財務槓桿是什麼？報酬放大、虧損也放大的對稱性與利息覆蓋率",
+ "sections": [
+  {
+   "no": "01",
+   "title": "每日融資知識",
+   "article": {
+    "slug": "financial-leverage",
+    "title": "財務槓桿是什麼？報酬放大、虧損也放大的對稱性與利息覆蓋率",
+    "description": "借錢投資或買房就是使用財務槓桿。本文用假設案例說明槓桿倍數如何同時放大獲利與虧損、利息成本為什麼讓結果「不對稱地偏向虧損」，以及用利息覆蓋率檢查還款能力。",
+    "category": "basics",
+    "order": 24,
+    "summary": [
+     "財務槓桿是用借來的錢擴大資產規模，槓桿倍數＝總資產 ÷ 自有資金。",
+     "資產漲跌同樣幅度時，槓桿會把自有資金的報酬與虧損放大同樣倍數。",
+     "借款有利息，所以資產不漲不跌時，有槓桿的人仍是虧損。"
+    ],
+    "theme": "stocks",
+    "cover": "st-wall-street",
+    "case": {
+     "title": "資產價格變動時，自有資金報酬率：無槓桿 vs 槓桿 3.33 倍（假設）",
+     "pairs": [
+      "資產 +20%：20 %",
+      "資產 +10%：10 %",
+      "資產 0%：0 %"
+     ],
+     "note": "假設持有 1 年、資產不產生租金或股息、利息 700 萬 × 2.5% ＝ 17.5 萬元；未計稅費與交易成本。數字四捨五入至小數兩位。"
+    },
+    "sources": [
+     {
+      "name": "中央銀行｜金融穩定報告（115 年 5 月）家庭部門",
+      "url": "https://www.cbc.gov.tw/dl-227206-9d7d6b6c3ff8422e92fe0499a5e8bb8c.html"
+     },
+     {
+      "name": "臺灣證券交易所｜證券商辦理不限用途款項借貸業務操作辦法",
+      "url": "https://www.twse.com.tw/staticFiles/marketAnnounce/setAnnounce/1050315-1050004162-2.pdf"
+     }
+    ],
+    "url": "https://finance.simonhc.com/articles/financial-leverage/",
+    "category_name": "金融基礎知識"
+   }
+  },
+  {
+   "no": "02",
+   "title": "每日一種融資工具",
+   "note": {
+    "title": "親友借款（Family & Friends Loan）",
+    "body": "最常見的民間借貸；建議書面約定金額、利率、還款期限，保留匯款紀錄。 契約類型：消費借貸或合會契約（民法）。主要風險：關係風險、舉證困難、利率爭議、倒會。",
+    "url": "https://finance.simonhc.com/instruments/family-loan/"
+   }
+  },
+  {
+   "no": "03",
+   "title": "全球金融政策",
+   "items": [],
+   "empty": "今天沒有新的已查證重大官方公告，本期以已查證的金融教育專題為主。"
+  },
+  {
+   "no": "04",
+   "title": "台灣金融政策",
+   "items": [],
+   "empty": "過去 24 小時沒有新的已查證台灣金融政策公告。"
+  },
+  {
+   "no": "05",
+   "title": "資金成本觀測站",
+   "lines": [
+    "美國聯邦基金目標利率區間：4.00%–4.25%（自 2026-12-10 起適用）",
+    "美國 10 年期公債殖利率：4.84%（資料期間 2026-12-15）",
+    "美債 10 年減 2 年利差：+0.19 個百分點（資料期間 2026-12-16）",
+    "台灣央行重貼現率：2.00%（自 2024-03-22 起適用）",
+    "五大銀行新承做購屋貸款利率：2.31%（資料期間 2026-10）（資料延遲）",
+    "台灣金融業隔夜拆款利率（月均）：0.81%（資料期間 2026-10）",
+    "台灣 M2 貨幣總計數年增率：7.11%（資料期間 2026-10）",
+    "美元兌新台幣匯率：33.098（資料期間 2026-12-16）"
+   ],
+   "url": "https://finance.simonhc.com/data/",
+   "empty": "數據擷取中，請至網站核心數據頁查看最新狀態。"
+  },
+  {
+   "no": "06",
+   "title": "金融事件行事曆",
+   "calendar": [],
+   "url": "https://finance.simonhc.com/calendar/",
+   "empty": "未來 7 天沒有已排定的重點事件。"
+  },
+  {
+   "no": "07",
+   "title": "Simon 金融知識筆記",
+   "note": {
+    "title": "流動性和價值是兩回事",
+    "body": "房子可能很值錢，但急需用錢時不一定能馬上變現；變現的時間與折價，就是流動性風險。",
+    "article": "liquidity-risk",
+    "author": "編輯部"
+   }
+  },
+  {
+   "no": "08",
+   "title": "金融槓桿風險提醒",
+   "note": {
+    "title": "擔保品下跌時，追繳不等你",
+    "body": "股票或債券質押的維持率跌破門檻就要補繳，否則可能被處分。先算出擔保品再跌多少會被追繳。",
+    "url": "https://finance.simonhc.com/tools/pledge/"
+   }
+  },
+  {
+   "no": "09",
+   "title": "今日小測驗",
+   "quiz": {
+    "id": "q-score",
+    "article": "credit-score",
+    "q": "聯徵中心個人信用評分的分數範圍是？",
+    "options": [
+     "0–100 分",
+     "200–800 分",
+     "300–850 分"
+    ],
+    "answer": 1,
+    "explain": "聯徵中心個人信用評分介於 200 到 800 分；300–850 是美國 FICO 分數的範圍。"
+   }
+  }
+ ],
+ "built_at": "2026-12-17T09:07:57+08:00",
+ "web_url": "https://finance.simonhc.com/newsletter/2026-12-17/",
+ "event_ids": [],
+ "cover": {
+  "asset_id": "st-wall-street",
+  "url": "https://finance.simonhc.com/media/stocks/st-wall-street-3826b753-960.jpg",
+  "alt": "紐約華爾街路牌與證券交易所外懸掛的旗幟",
+  "credit": "Carlos Delgado／Wikimedia Commons／CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Wall_Street_-_New_York_Stock_Exchange.jpg"
+ },
+ "og_image": "https://finance.simonhc.com/social/og/newsletter-2026-12-17.jpg",
+ "late": true,
+ "delivery_note": "本期因排程延遲於寄送時間後補產生，只發布網頁版，未以 Email 寄出。",
+ "html": "<!DOCTYPE html><html lang=\"zh-Hant-TW\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Simon 金融早報 第 6 期｜今日知識專題：財務槓桿是什麼？報酬放大、虧損也放大的對稱性與利息覆蓋率</title></head>\n<body style=\"margin:0;background:#F4F6F9;font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',Arial,sans-serif;color:#1B2533;line-height:1.7;font-size:15px\">\n<div style=\"display:none;max-height:0;overflow:hidden\">Simon 金融早報 第 6 期｜今日知識專題：財務槓桿是什麼？報酬放大、虧損也放大的對稱性與利息覆蓋率</div>\n<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\"><tr><td align=\"center\" style=\"padding:16px 8px\">\n<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"max-width:640px;background:#FFFFFF;border-radius:10px;overflow:hidden\">\n<tr><td style=\"background:#10243A;padding:20px 24px;border-bottom:3px solid #B89B62\"><div style=\"color:#B89B62;font-weight:700;font-size:13px;letter-spacing:3px\">SIMON FINANCE DAILY</div><div style=\"color:#FFFFFF;font-size:22px;font-weight:700\">Simon 金融早報</div><div style=\"color:#C9D3E0;font-size:13px\">2026 年 12 月 17 日（四）・第 6 期・<a href=\"https://finance.simonhc.com/newsletter/2026-12-17/\" style=\"color:#FFFFFF\">網頁版</a></div></td></tr>\n<tr><td style=\"padding:0\"><a href=\"https://finance.simonhc.com/newsletter/2026-12-17/\"><img src=\"https://finance.simonhc.com/media/stocks/st-wall-street-3826b753-960.jpg\" width=\"640\" alt=\"紐約華爾街路牌與證券交易所外懸掛的旗幟\" style=\"display:block;width:100%;max-width:640px;height:auto;border:0\"></a><div style=\"padding:4px 24px 0;color:#8A94A3;font-size:11px\">封面圖片：Carlos Delgado／Wikimedia Commons／CC BY-SA 3.0</div></td></tr><tr><td style=\"padding:18px 24px;border-top:1px solid #DCE2EA\"><div style=\"color:#7A6331;font-weight:700;font-size:12px;letter-spacing:2px\">01</div><h2 style=\"margin:2px 0 10px;font-size:18px;color:#10243A\">每日融資知識</h2><p style=\"margin:0 0 6px\"><b>財務槓桿是什麼？報酬放大、虧損也放大的對稱性與利息覆蓋率</b>（金融基礎知識）</p><ul style=\"margin:0 0 8px;padding-left:20px\"><li>財務槓桿是用借來的錢擴大資產規模，槓桿倍數＝總資產 ÷ 自有資金。</li><li>資產漲跌同樣幅度時，槓桿會把自有資金的報酬與虧損放大同樣倍數。</li><li>借款有利息，所以資產不漲不跌時，有槓桿的人仍是虧損。</li></ul><div style=\"background:#F4F6F9;border-radius:6px;padding:10px 12px;margin:0 0 8px\"><b style=\"font-size:13px;color:#7A6331\">數字案例</b><br><span style=\"font-size:14px\">資產價格變動時，自有資金報酬率：無槓桿 vs 槓桿 3.33 倍（假設）</span><br>・資產 +20%：20 %<br>・資產 +10%：10 %<br>・資產 0%：0 %<br><span style=\"color:#5A6675;font-size:12px\">假設持有 1 年、資產不產生租金或股息、利息 700 萬 × 2.5% ＝ 17.5 萬元；未計稅費與交易成本。數字四捨五入至小數兩位。</span></div><p style=\"margin:0 0 6px;font-size:13px;color:#5A6675\">官方依據：<a href=\"https://www.cbc.gov.tw/dl-227206-9d7d6b6c3ff8422e92fe0499a5e8bb8c.html\" style=\"color:#2457A6\">中央銀行｜金融穩定報告（115 年 5 月）家庭部門</a>、<a href=\"https://www.twse.com.tw/staticFiles/marketAnnounce/setAnnounce/1050315-1050004162-2.pdf\" style=\"color:#2457A6\">臺灣證券交易所｜證券商辦理不限用途款項借貸業務操作辦法</a></p><a href=\"https://finance.simonhc.com/articles/financial-leverage/\" style=\"color:#2457A6\">閱讀 3 分鐘完整圖文 →</a></td></tr><tr><td style=\"padding:18px 24px;border-top:1px solid #DCE2EA\"><div style=\"color:#7A6331;font-weight:700;font-size:12px;letter-spacing:2px\">02</div><h2 style=\"margin:2px 0 10px;font-size:18px;color:#10243A\">每日一種融資工具</h2><p style=\"margin:0 0 6px\"><b>親友借款（Family &amp; Friends Loan）</b></p><p style=\"margin:0\">最常見的民間借貸；建議書面約定金額、利率、還款期限，保留匯款紀錄。 契約類型：消費借貸或合會契約（民法）。主要風險：關係風險、舉證困難、利率爭議、倒會。</p><p style=\"margin:6px 0 0\"><a href=\"https://finance.simonhc.com/instruments/family-loan/\" style=\"color:#2457A6;font-size:13px\">看完整說明與試算 →</a></p></td></tr><tr><td style=\"padding:18px 24px;border-top:1px solid #DCE2EA\"><div style=\"color:#7A6331;font-weight:700;font-size:12px;letter-spacing:2px\">03</div><h2 style=\"margin:2px 0 10px;font-size:18px;color:#10243A\">全球金融政策</h2><p style=\"color:#5A6675\">今天沒有新的已查證重大官方公告，本期以已查證的金融教育專題為主。</p></td></tr><tr><td style=\"padding:18px 24px;border-top:1px solid #DCE2EA\"><div style=\"color:#7A6331;font-weight:700;font-size:12px;letter-spacing:2px\">04</div><h2 style=\"margin:2px 0 10px;font-size:18px;color:#10243A\">台灣金融政策</h2><p style=\"color:#5A6675\">過去 24 小時沒有新的已查證台灣金融政策公告。</p></td></tr><tr><td style=\"padding:18px 24px;border-top:1px solid #DCE2EA\"><div style=\"color:#7A6331;font-weight:700;font-size:12px;letter-spacing:2px\">05</div><h2 style=\"margin:2px 0 10px;font-size:18px;color:#10243A\">資金成本觀測站</h2><ul style=\"margin:0;padding-left:20px\"><li>美國聯邦基金目標利率區間：4.00%–4.25%（自 2026-12-10 起適用）</li><li>美國 10 年期公債殖利率：4.84%（資料期間 2026-12-15）</li><li>美債 10 年減 2 年利差：+0.19 個百分點（資料期間 2026-12-16）</li><li>台灣央行重貼現率：2.00%（自 2024-03-22 起適用）</li><li>五大銀行新承做購屋貸款利率：2.31%（資料期間 2026-10）（資料延遲）</li><li>台灣金融業隔夜拆款利率（月均）：0.81%（資料期間 2026-10）</li><li>台灣 M2 貨幣總計數年增率：7.11%（資料期間 2026-10）</li><li>美元兌新台幣匯率：33.098（資料期間 2026-12-16）</li></ul><p style=\"margin:8px 0 0\"><a href=\"https://finance.simonhc.com/data/\" style=\"color:#2457A6;font-size:13px\">看歷史圖表與資料來源 →</a></p></td></tr><tr><td style=\"padding:18px 24px;border-top:1px solid #DCE2EA\"><div style=\"color:#7A6331;font-weight:700;font-size:12px;letter-spacing:2px\">06</div><h2 style=\"margin:2px 0 10px;font-size:18px;color:#10243A\">金融事件行事曆</h2><p style=\"color:#5A6675\">未來 7 天沒有已排定的重點事件。</p></td></tr><tr><td style=\"padding:18px 24px;border-top:1px solid #DCE2EA\"><div style=\"color:#7A6331;font-weight:700;font-size:12px;letter-spacing:2px\">07</div><h2 style=\"margin:2px 0 10px;font-size:18px;color:#10243A\">Simon 金融知識筆記</h2><p style=\"margin:0 0 6px\"><b>流動性和價值是兩回事</b></p><p style=\"margin:0\">房子可能很值錢，但急需用錢時不一定能馬上變現；變現的時間與折價，就是流動性風險。</p><p style=\"margin:6px 0 0\"><a href=\"https://finance.simonhc.com/articles/liquidity-risk/\" style=\"color:#2457A6;font-size:13px\">延伸閱讀 →</a></p></td></tr><tr><td style=\"padding:18px 24px;border-top:1px solid #DCE2EA\"><div style=\"color:#7A6331;font-weight:700;font-size:12px;letter-spacing:2px\">08</div><h2 style=\"margin:2px 0 10px;font-size:18px;color:#10243A\">金融槓桿風險提醒</h2><p style=\"margin:0 0 6px\"><b>擔保品下跌時，追繳不等你</b></p><p style=\"margin:0\">股票或債券質押的維持率跌破門檻就要補繳，否則可能被處分。先算出擔保品再跌多少會被追繳。</p><p style=\"margin:6px 0 0\"><a href=\"https://finance.simonhc.com/tools/pledge/\" style=\"color:#2457A6;font-size:13px\">看完整說明與試算 →</a></p></td></tr><tr><td style=\"padding:18px 24px;border-top:1px solid #DCE2EA\"><div style=\"color:#7A6331;font-weight:700;font-size:12px;letter-spacing:2px\">09</div><h2 style=\"margin:2px 0 10px;font-size:18px;color:#10243A\">今日小測驗</h2><p style=\"margin:0 0 6px\"><b>聯徵中心個人信用評分的分數範圍是？</b></p><ol type=\"A\" style=\"margin:0 0 10px;padding-left:22px\"><li>0–100 分</li><li>200–800 分</li><li>300–850 分</li></ol><p style=\"margin:0;color:#5A6675;font-size:13px\">答案：B。聯徵中心個人信用評分介於 200 到 800 分；300–850 是美國 FICO 分數的範圍。</p></td></tr>\n<tr><td style=\"padding:18px 24px;background:#F4F6F9;color:#5A6675;font-size:12px;line-height:1.6\">本電子報僅供金融教育參考，不構成投資、貸款、保險或稅務建議；不推薦個股、不銷售金融商品。內容經自動查證規則篩選，涉及政策變更者須經人工審核後才收錄。<br>\n你收到這封信是因為你在 finance.simonhc.com 訂閱並完成 Email 確認。<a href=\"{{PREFS_URL}}\" style=\"color:#2457A6\">訂閱偏好設定</a>｜<a href=\"{{UNSUB_URL}}\" style=\"color:#2457A6\">一鍵取消訂閱</a>｜<a href=\"https://finance.simonhc.com/privacy/\" style=\"color:#2457A6\">隱私權政策</a><br>\n營運主體：{{OPERATOR}}｜聯絡：{{CONTACT}}</td></tr>\n</table></td></tr></table></body></html>",
+ "text": "Simon 金融早報｜第 6 期｜2026-12-17\n網頁版：https://finance.simonhc.com/newsletter/2026-12-17/\n\n【01 每日融資知識】\n財務槓桿是什麼？報酬放大、虧損也放大的對稱性與利息覆蓋率\n・財務槓桿是用借來的錢擴大資產規模，槓桿倍數＝總資產 ÷ 自有資金。\n・資產漲跌同樣幅度時，槓桿會把自有資金的報酬與虧損放大同樣倍數。\n・借款有利息，所以資產不漲不跌時，有槓桿的人仍是虧損。\n數字案例：資產價格變動時，自有資金報酬率：無槓桿 vs 槓桿 3.33 倍（假設）\n  ・資產 +20%：20 %\n  ・資產 +10%：10 %\n  ・資產 0%：0 %\n官方依據：中央銀行｜金融穩定報告（115 年 5 月）家庭部門 https://www.cbc.gov.tw/dl-227206-9d7d6b6c3ff8422e92fe0499a5e8bb8c.html\n官方依據：臺灣證券交易所｜證券商辦理不限用途款項借貸業務操作辦法 https://www.twse.com.tw/staticFiles/marketAnnounce/setAnnounce/1050315-1050004162-2.pdf\nhttps://finance.simonhc.com/articles/financial-leverage/\n\n【02 每日一種融資工具】\n親友借款（Family & Friends Loan）\n最常見的民間借貸；建議書面約定金額、利率、還款期限，保留匯款紀錄。 契約類型：消費借貸或合會契約（民法）。主要風險：關係風險、舉證困難、利率爭議、倒會。\nhttps://finance.simonhc.com/instruments/family-loan/\n\n【03 全球金融政策】\n今天沒有新的已查證重大官方公告，本期以已查證的金融教育專題為主。\n\n【04 台灣金融政策】\n過去 24 小時沒有新的已查證台灣金融政策公告。\n\n【05 資金成本觀測站】\n・美國聯邦基金目標利率區間：4.00%–4.25%（自 2026-12-10 起適用）\n・美國 10 年期公債殖利率：4.84%（資料期間 2026-12-15）\n・美債 10 年減 2 年利差：+0.19 個百分點（資料期間 2026-12-16）\n・台灣央行重貼現率：2.00%（自 2024-03-22 起適用）\n・五大銀行新承做購屋貸款利率：2.31%（資料期間 2026-10）（資料延遲）\n・台灣金融業隔夜拆款利率（月均）：0.81%（資料期間 2026-10）\n・台灣 M2 貨幣總計數年增率：7.11%（資料期間 2026-10）\n・美元兌新台幣匯率：33.098（資料期間 2026-12-16）\n\n【06 金融事件行事曆】\n未來 7 天沒有已排定的重點事件。\n\n【07 Simon 金融知識筆記】\n流動性和價值是兩回事\n房子可能很值錢，但急需用錢時不一定能馬上變現；變現的時間與折價，就是流動性風險。\n\n【08 金融槓桿風險提醒】\n擔保品下跌時，追繳不等你\n股票或債券質押的維持率跌破門檻就要補繳，否則可能被處分。先算出擔保品再跌多少會被追繳。\nhttps://finance.simonhc.com/tools/pledge/\n\n【09 今日小測驗】\n聯徵中心個人信用評分的分數範圍是？\n  A. 0–100 分\n  B. 200–800 分\n  C. 300–850 分\n答案：B。聯徵中心個人信用評分介於 200 到 800 分；300–850 是美國 FICO 分數的範圍。\n\n——\n僅供金融教育參考，不構成投資、貸款、保險或稅務建議。\n訂閱偏好：{{PREFS_URL}}\n取消訂閱：{{UNSUB_URL}}\n營運主體：{{OPERATOR}}｜聯絡：{{CONTACT}}",
+ "precheck": {
+  "at": "2026-12-17T09:07:57+08:00",
+  "ok": true,
+  "errors": [],
+  "links": 9
+ }
+}
