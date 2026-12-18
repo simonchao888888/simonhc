@@ -1,6 +1,22 @@
 {
- "updated_at": "2026-12-18T18:17:37+08:00",
+ "updated_at": "2026-12-18T23:17:47+08:00",
  "events": {
+  "b3c0dd7ff87b": {
+   "theme": "policy",
+   "institution": "ecb",
+   "country": "EU",
+   "confidence": 1.0,
+   "method": "rules",
+   "candidates": [
+    "po-ecb-dawn",
+    "po-ecb-construction",
+    "po-ecb-tower",
+    "po-frankfurt",
+    "po-frankfurt-panorama"
+   ],
+   "top_score": 93.2,
+   "fallback": null
+  },
   "1034956f8fa3": {
    "theme": "policy",
    "institution": "ecb",
