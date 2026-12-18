@@ -1797,5 +1797,12 @@
   "job": "media",
   "status": "ok",
   "msg": "新聞圖片配對 93 則：banking 20、bonds 3、insurance 2、policy 59、realestate 2、stocks 6、tech 1"
+ },
+ {
+  "at": "2026-12-18T10:22:58+08:00",
+  "env": "production",
+  "job": "precheck",
+  "status": "ok",
+  "msg": "通過，11 個連結"
  }
 ]
