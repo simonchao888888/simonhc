@@ -1,6 +1,45 @@
 {
- "updated_at": "2026-12-18T16:30:22+08:00",
+ "updated_at": "2026-12-18T18:17:37+08:00",
  "items": [
+  {
+   "id": "1034956f8fa3",
+   "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261218~93a5f27344.en.html",
+   "url_key": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261218~93a5f27344.en.html",
+   "title": "ECB wage tracker at 2.7% in 2027",
+   "institution": "European Central Bank",
+   "country": "EU",
+   "topic": "global",
+   "source_id": "ecb_press",
+   "published": "2026-12-18T17:00:00+08:00",
+   "collected_at": "2026-12-18T18:17:30+08:00",
+   "extract": null,
+   "scores": {
+    "financing": 30,
+    "taiwan": 40,
+    "credibility": 100,
+    "education": 40,
+    "timeliness": 100
+   },
+   "score": 51.5,
+   "method": "rule",
+   "content_hash": "5342060331645dba",
+   "verification": {
+    "rules": [
+     "✓ 來源連結有效且可讀取",
+     "✓ 發布日期 2026-12-18"
+    ],
+    "facts": [
+     "— 未做 AI 萃取：只發布官方標題與原文連結，沒有需要查證的摘要"
+    ]
+   },
+   "tier": "green",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-12-18",
+    "— 未做 AI 萃取：只發布官方標題與原文連結，沒有需要查證的摘要"
+   ],
+   "newsletter_candidate": false
+  },
   {
    "id": "1908d4b44d84",
    "url": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261217a.htm",

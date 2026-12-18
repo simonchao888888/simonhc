@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-18T09:40:36+08:00",
+ "updated_at": "2026-12-18T18:17:26+08:00",
  "items": [
   {
    "id": "fed_target",
@@ -130,7 +130,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-18T09:40:07+08:00",
+   "fetched_at": "2026-12-18T18:16:59+08:00",
    "revisions": [],
    "stale": false
   },
@@ -218,7 +218,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-18T09:40:10+08:00",
+   "fetched_at": "2026-12-18T18:17:02+08:00",
    "revisions": [],
    "stale": false
   },
@@ -382,7 +382,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-18T09:40:10+08:00",
+   "fetched_at": "2026-12-18T18:17:02+08:00",
    "revisions": [],
    "stale": false
   },
@@ -546,7 +546,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-18T09:40:11+08:00",
+   "fetched_at": "2026-12-18T18:17:02+08:00",
    "revisions": [],
    "stale": false
   },
@@ -710,7 +710,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-18T09:40:11+08:00",
+   "fetched_at": "2026-12-18T18:17:03+08:00",
    "revisions": [],
    "stale": false
   },
@@ -874,7 +874,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-18T09:40:12+08:00",
+   "fetched_at": "2026-12-18T18:17:03+08:00",
    "revisions": [],
    "stale": false
   },
@@ -1038,7 +1038,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-18T09:40:12+08:00",
+   "fetched_at": "2026-12-18T18:17:03+08:00",
    "revisions": [],
    "stale": false
   },
@@ -1202,7 +1202,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-18T09:40:23+08:00",
+   "fetched_at": "2026-12-18T18:17:14+08:00",
    "revisions": [],
    "stale": false
   },
@@ -1383,7 +1383,7 @@
    "fetched_at": "2026-12-14T09:35:51+08:00",
    "revisions": [],
    "stale": false,
-   "error_at": "2026-12-18T09:40:24+08:00",
+   "error_at": "2026-12-18T18:17:16+08:00",
    "note": "最新一次擷取失敗，顯示上一次成功取得的資料。"
   },
   {
@@ -1546,7 +1546,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-18T09:40:26+08:00",
+   "fetched_at": "2026-12-18T18:17:18+08:00",
    "revisions": [],
    "stale": false
   },
@@ -1562,8 +1562,8 @@
    "release": "每個台北外匯市場營業日收盤後更新",
    "series_code": "央行 OpenData FTDOpenData_Day（備援 FRED DEXTAUS）",
    "source_url": "https://data.gov.tw/dataset/7232",
-   "value": 33.12,
-   "period": "2026-12-17",
+   "value": 33.105,
+   "period": "2026-12-18",
    "history": [
     {
      "date": "2024-01-31",
@@ -1706,12 +1706,12 @@
      "v": 32.946
     },
     {
-     "date": "2026-12-17",
-     "v": 33.12
+     "date": "2026-12-18",
+     "v": 33.105
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-18T09:40:30+08:00",
+   "fetched_at": "2026-12-18T18:17:20+08:00",
    "revisions": [],
    "stale": false
   },
@@ -1876,7 +1876,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-18T09:40:30+08:00",
+   "fetched_at": "2026-12-18T18:17:20+08:00",
    "revisions": [],
    "stale": false
   },
@@ -2041,7 +2041,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-18T09:40:30+08:00",
+   "fetched_at": "2026-12-18T18:17:20+08:00",
    "revisions": [],
    "stale": false
   },
@@ -2206,7 +2206,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-18T09:40:31+08:00",
+   "fetched_at": "2026-12-18T18:17:21+08:00",
    "revisions": [],
    "stale": false
   },
@@ -2371,7 +2371,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-18T09:40:31+08:00",
+   "fetched_at": "2026-12-18T18:17:21+08:00",
    "revisions": [],
    "stale": false
   },
@@ -2537,7 +2537,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-18T09:40:32+08:00",
+   "fetched_at": "2026-12-18T18:17:22+08:00",
    "revisions": [],
    "stale": false
   },
@@ -2703,7 +2703,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-18T09:40:34+08:00",
+   "fetched_at": "2026-12-18T18:17:23+08:00",
    "revisions": [],
    "stale": false
   },
@@ -2869,7 +2869,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-18T09:40:35+08:00",
+   "fetched_at": "2026-12-18T18:17:24+08:00",
    "revisions": [],
    "stale": false
   },
@@ -3035,7 +3035,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-18T09:40:36+08:00",
+   "fetched_at": "2026-12-18T18:17:26+08:00",
    "revisions": [],
    "stale": false
   }
