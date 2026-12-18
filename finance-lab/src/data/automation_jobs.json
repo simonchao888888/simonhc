@@ -3259,5 +3259,48 @@
     "changed": false
    }
   }
+ },
+ {
+  "at": "2026-12-19T07:09:01+08:00",
+  "stage": "daily",
+  "day": "2026-12-19",
+  "ok": true,
+  "results": {
+   "indicators": {
+    "ok": 8,
+    "bad": 11
+   },
+   "events": {
+    "green": 0,
+    "yellow": 0,
+    "red": 0,
+    "ai": 0,
+    "backfill": 0
+   },
+   "media": {
+    "events": 95,
+    "themes": {
+     "policy": 61,
+     "insurance": 2,
+     "banking": 20,
+     "bonds": 3,
+     "stocks": 6,
+     "tech": 1,
+     "realestate": 2
+    },
+    "changed": false
+   },
+   "newsletter": {
+    "number": 8,
+    "mode": "weekly_review",
+    "subject": "Simon 金融早報 第 8 期｜週末一週回顧：本國銀行115年10月底辦理中小企業放款情形"
+   },
+   "precheck": {
+    "at": "2026-12-19T07:09:01+08:00",
+    "ok": true,
+    "errors": [],
+    "links": 11
+   }
+  }
  }
 ]

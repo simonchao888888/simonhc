@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-19T00:05:11+08:00",
+ "updated_at": "2026-12-19T07:08:54+08:00",
  "items": [
   {
    "id": "fed_target",
@@ -129,10 +129,12 @@
      "hi": 4.25
     }
    ],
-   "status": "ok",
+   "status": "stale",
    "fetched_at": "2026-12-19T00:04:46+08:00",
    "revisions": [],
-   "stale": false
+   "stale": false,
+   "error_at": "2026-12-19T07:08:40+08:00",
+   "note": "最新一次擷取失敗，顯示上一次成功取得的資料。"
   },
   {
    "id": "tw_rediscount",
@@ -218,7 +220,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-19T00:04:49+08:00",
+   "fetched_at": "2026-12-19T07:08:42+08:00",
    "revisions": [],
    "stale": false
   },
@@ -381,10 +383,12 @@
      "v": 3.73
     }
    ],
-   "status": "ok",
+   "status": "stale",
    "fetched_at": "2026-12-19T00:04:49+08:00",
    "revisions": [],
-   "stale": false
+   "stale": false,
+   "error_at": "2026-12-19T07:08:42+08:00",
+   "note": "最新一次擷取失敗，顯示上一次成功取得的資料。"
   },
   {
    "id": "us_pce",
@@ -545,10 +549,12 @@
      "v": 3.84
     }
    ],
-   "status": "ok",
+   "status": "stale",
    "fetched_at": "2026-12-19T00:04:49+08:00",
    "revisions": [],
-   "stale": false
+   "stale": false,
+   "error_at": "2026-12-19T07:08:42+08:00",
+   "note": "最新一次擷取失敗，顯示上一次成功取得的資料。"
   },
   {
    "id": "us_unrate",
@@ -709,10 +715,12 @@
      "v": 4.0
     }
    ],
-   "status": "ok",
+   "status": "stale",
    "fetched_at": "2026-12-19T00:04:50+08:00",
    "revisions": [],
-   "stale": false
+   "stale": false,
+   "error_at": "2026-12-19T07:08:42+08:00",
+   "note": "最新一次擷取失敗，顯示上一次成功取得的資料。"
   },
   {
    "id": "us_payrolls",
@@ -873,10 +881,12 @@
      "v": -6.0
     }
    ],
-   "status": "ok",
+   "status": "stale",
    "fetched_at": "2026-12-19T00:04:50+08:00",
    "revisions": [],
-   "stale": false
+   "stale": false,
+   "error_at": "2026-12-19T07:08:42+08:00",
+   "note": "最新一次擷取失敗，顯示上一次成功取得的資料。"
   },
   {
    "id": "us_10y",
@@ -1037,10 +1047,12 @@
      "v": 4.9
     }
    ],
-   "status": "ok",
+   "status": "stale",
    "fetched_at": "2026-12-19T00:04:50+08:00",
    "revisions": [],
-   "stale": false
+   "stale": false,
+   "error_at": "2026-12-19T07:08:42+08:00",
+   "note": "最新一次擷取失敗，顯示上一次成功取得的資料。"
   },
   {
    "id": "tw_cpi",
@@ -1202,7 +1214,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-19T00:04:58+08:00",
+   "fetched_at": "2026-12-19T07:08:49+08:00",
    "revisions": [],
    "stale": false
   },
@@ -1383,7 +1395,7 @@
    "fetched_at": "2026-12-14T09:35:51+08:00",
    "revisions": [],
    "stale": false,
-   "error_at": "2026-12-19T00:04:59+08:00",
+   "error_at": "2026-12-19T07:08:49+08:00",
    "note": "最新一次擷取失敗，顯示上一次成功取得的資料。"
   },
   {
@@ -1546,7 +1558,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-19T00:05:02+08:00",
+   "fetched_at": "2026-12-19T07:08:50+08:00",
    "revisions": [],
    "stale": false
   },
@@ -1711,7 +1723,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-19T00:05:04+08:00",
+   "fetched_at": "2026-12-19T07:08:51+08:00",
    "revisions": [],
    "stale": false
   },
@@ -1875,10 +1887,12 @@
      "v": 4.39
     }
    ],
-   "status": "ok",
+   "status": "stale",
    "fetched_at": "2026-12-19T00:05:05+08:00",
    "revisions": [],
-   "stale": false
+   "stale": false,
+   "error_at": "2026-12-19T07:08:51+08:00",
+   "note": "最新一次擷取失敗，顯示上一次成功取得的資料。"
   },
   {
    "id": "us_2y",
@@ -2040,10 +2054,12 @@
      "v": 4.71
     }
    ],
-   "status": "ok",
+   "status": "stale",
    "fetched_at": "2026-12-19T00:05:05+08:00",
    "revisions": [],
-   "stale": false
+   "stale": false,
+   "error_at": "2026-12-19T07:08:51+08:00",
+   "note": "最新一次擷取失敗，顯示上一次成功取得的資料。"
   },
   {
    "id": "us_30y",
@@ -2205,10 +2221,12 @@
      "v": 5.3
     }
    ],
-   "status": "ok",
+   "status": "stale",
    "fetched_at": "2026-12-19T00:05:05+08:00",
    "revisions": [],
-   "stale": false
+   "stale": false,
+   "error_at": "2026-12-19T07:08:51+08:00",
+   "note": "最新一次擷取失敗，顯示上一次成功取得的資料。"
   },
   {
    "id": "us_10y2y",
@@ -2370,10 +2388,12 @@
      "v": 0.18
     }
    ],
-   "status": "ok",
+   "status": "stale",
    "fetched_at": "2026-12-19T00:05:06+08:00",
    "revisions": [],
-   "stale": false
+   "stale": false,
+   "error_at": "2026-12-19T07:08:51+08:00",
+   "note": "最新一次擷取失敗，顯示上一次成功取得的資料。"
   },
   {
    "id": "tw_interbank",
@@ -2537,7 +2557,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-19T00:05:07+08:00",
+   "fetched_at": "2026-12-19T07:08:52+08:00",
    "revisions": [],
    "stale": false
   },
@@ -2703,7 +2723,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-19T00:05:08+08:00",
+   "fetched_at": "2026-12-19T07:08:53+08:00",
    "revisions": [],
    "stale": false
   },
@@ -2869,7 +2889,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-19T00:05:09+08:00",
+   "fetched_at": "2026-12-19T07:08:54+08:00",
    "revisions": [],
    "stale": false
   },
@@ -3035,7 +3055,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-19T00:05:11+08:00",
+   "fetched_at": "2026-12-19T07:08:54+08:00",
    "revisions": [],
    "stale": false
   }
