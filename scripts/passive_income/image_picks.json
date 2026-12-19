@@ -250,10 +250,10 @@
    "from": "v7:r-telecom-tower"
   },
   "r-mini-storage": {
-   "i": 5,
-   "alt": "倉庫中的貨物（情境示意）",
+   "i": 6,
+   "alt": "成排的自助儲物間（情境示意）",
    "pos": "50% 50%",
-   "from": "c-industrial"
+   "from": "b1219:r-mini-storage"
   },
   "r-sublease-master": {
    "i": 3,
@@ -354,10 +354,10 @@
    "from": "p8:student-housing"
   },
   "k-corporate-dormitory": {
-   "i": 6,
-   "alt": "簡易員工宿舍建築（歷史照片）（情境示意）",
+   "i": 3,
+   "alt": "現代宿舍房間的床與書桌（情境示意）",
    "pos": "50% 50%",
-   "from": "p8:corporate-dormitory"
+   "from": "b1219:k-corporate-dormitory"
   },
   "k-co-living": {
    "i": 6,
@@ -402,10 +402,10 @@
    "from": "p8:coworking-space"
   },
   "k-business-center": {
-   "i": 5,
-   "alt": "商務中心接待櫃台（情境示意）",
+   "i": 7,
+   "alt": "辦公室接待區的沙發座位（情境示意）",
    "pos": "50% 50%",
-   "from": "p8:office-rental"
+   "from": "b1219:k-business-center"
   },
   "k-photo-studio-rental": {
    "i": 4,
@@ -426,10 +426,10 @@
    "from": "p8:classroom-rental"
   },
   "k-cloud-kitchen": {
-   "i": 5,
-   "alt": "廚房設備（情境示意）",
+   "i": 1,
+   "alt": "配有不鏽鋼工作台的商用廚房（情境示意）",
    "pos": "50% 50%",
-   "from": "p8:cloud-kitchen"
+   "from": "b1219:k-cloud-kitchen"
   },
   "k-office-factory-rental": {
    "i": 0,
@@ -456,10 +456,10 @@
    "from": "p8:industrial-land-lease"
   },
   "k-billboard-wall": {
-   "i": 7,
-   "alt": "城市街頭的廣告看板（情境示意）",
+   "i": 3,
+   "alt": "待租的空白廣告看板（情境示意）",
    "pos": "50% 50%",
-   "from": "p8:billboard-wall"
+   "from": "b1219:k-billboard-wall"
   },
   "k-self-service-lockers": {
    "i": 4,
@@ -594,10 +594,10 @@
    "from": "p8:drone-rental"
   },
   "k-pa-system-rental": {
-   "i": 2,
-   "alt": "舞台音響設備（情境示意）",
+   "i": 3,
+   "alt": "現場演出用的數位混音台（情境示意）",
    "pos": "50% 50%",
-   "from": "p8:pa-system-rental"
+   "from": "b1219:k-pa-system-rental"
   },
   "k-lighting-rental": {
    "i": 6,
