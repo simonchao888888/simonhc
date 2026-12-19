@@ -179,7 +179,7 @@ R(id="stock-footage", seed="影片素材授權", name="影片素材授權", en="
   steps=["選擇全球需求題材", "取得肖像與場地授權", "多平台上架"],
   facts=[F("Adobe Stock", "影片 35%", "adobe-royalty"),
          F("Pond5", "獨家 40%、非獨家 30%", "pond5-sell"),
-         F("Shutterstock 與分潤調降", "15%~40%；Pond5 2025 年調降", "cyberstock-pond5-2026")],
+         F("Shutterstock 與分潤調降", "15%~40%；Pond5 2025 年調降；Shutterstock 2027 年起一般投稿者 15%、Signature 影片 30%", "cyberstock-pond5-2026")],
   scenario=None, stress=dict(drop=0.4, label="平台調降分潤"), drawdown="器材折舊。",
   sources=["adobe-royalty", "pond5-sell", "cyberstock-pond5-2026"], credibility="B", **C,
   faq=[["影片素材比照片好賺嗎？", "影片單價較高，但平台分潤持續下調，且 AI 生成影片帶來競爭。"]])

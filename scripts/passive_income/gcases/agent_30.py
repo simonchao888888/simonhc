@@ -1,0 +1,73 @@
+"""研究代理人 30：攝影棚、會議室時租、家電出租、無人商店、自助停車場、地面光電。2026-12-19 查證。"""
+from global_cases import C, M
+D = '2026-12-19'
+
+SOURCES = {
+ 'a30-ncp-administration': dict(t='PwC：英國 NCP 停車場公司進入破產管理（2026/03/16）', u='https://www.pwc.co.uk/press-room/press-releases/administrations/national-car-parks-limited--ncp----in-administration-.html', g='A',
+     note='約 340 處停車場、682 名員工；原因是停車需求未回到疫情前、通勤習慣改變使使用率下降、許多長期且無彈性的租約讓公司無法降成本或退出虧損場地；持續虧損且現金不足；新聞稿沒有列任何金額'),
+ 'a30-ncp-sale': dict(t='PwC：NCP 共同管理人完成業務出售給 NCP UK Trade Co Limited', u='https://www.pwc.co.uk/press-room/press-releases/administrations/joint-administrators-of-national-car-parks-limited--ncp--complet.html', g='A',
+     note='只看到搜尋結果標題：共同管理人已把業務售予 NCP UK Trade Co Limited；本文未讀，金額與保留場地數不明'),
+ 'a30-jcast-unmanned-2023': dict(t='J-CAST：帝國數據銀行無人餃子販賣店調查（2023/09/21）', u='https://www.j-cast.com/kaisha/2023/09/21469298.html?p=all', g='B',
+     note='帝國數據銀行 2023/9/15 發表，對象是 67 家可取得店數的業者；店數 2020 年度 131、2021 年度 827、2022 年度 1,282、2023 年 7 月約 1,400（推估）；2023 年度展店放慢，部分既有店營收下滑；沒有關店數與營收金額'),
+ 'a30-upbound-2025q4': dict(t='Stock Titan：Upbound Group 2025 年第四季與全年業績', u='https://www.stocktitan.net/news/UPBD/upbound-group-inc-reports-fourth-quarter-and-full-year-2025-0g2nadrpt5gr.html', g='B',
+     note='2025 第四季合併營收約 12 億美元、年增 11%；旗下 Rent-A-Center 同店銷售增 0.8%，租約沖銷率下降 10 個基點；擷取內容沒有沖銷率本身、全年淨利與門市數'),
+ 'a30-bnext-lg-2026': dict(t='數位時代：專訪 LG 家電訂閱服務（2026/04/22）', u='https://www.bnext.com.tw/article/90652/lg-innofest2026-careservice-subscribe', g='B',
+     note='引 2025 年 1 月財報說明會：家電訂閱營收年增逾 75%、接近 2 兆韓元，文章沒有說明涵蓋的市場；合約約 3 至 6 年，期滿所有權歸消費者；台灣主力是淨水器與空氣清淨機；中小企業與包租代管業者主動接洽；未提供台灣用戶數、月租與違約率'),
+ 'a30-pro360-studio-price': dict(t='PRO360：攝影棚租借費用計價方式', u='https://www.pro360.com.tw/price/photostudio_rental', g='C',
+     note='每小時約 1,000～3,000 元；平日最低約 2 小時、假日 3 或 4 小時；人數超過上限每人約加 200～500 元；夜間或凌晨每小時約加 1,000～2,000 元；頁面稱數據為 2024～2026 年平台報價統計，但最後更新日寫 2023/08/25，兩者不一致；是報價，不是成交價或利用率'),
+}
+
+CASES = [
+ C(case_id='a30-tw-pro360-studio', entry_id='photo-studio-rental', case_name='台灣攝影棚時租報價：每小時約 1,000～3,000 元', country='TW', operator_name='PRO360 平台上的攝影棚業者', operator_type='媒合平台報價',
+   business_model='攝影棚按小時出租，假日、夜間與超過人數另計', asset_type='攝影棚', reporting_period='頁面稱 2024～2026 年報價', original_currency='TWD', accessed_at=D,
+   source_type='平台價格整理頁', evidence_type='G', source='a30-pro360-studio-price', outcome='報價參考', src2='pro360-studio', metrics=[],
+   calculation_method='直接採用頁面的價格範圍。平日最低 2 小時，所以一筆訂單最低約 1,000×2＝2,000 元。',
+   case_limitations='是開價，不是成交價，也沒有每月出租時數與成本。頁面最後更新日與所稱統計期間不一致。',
+   taiwan_applicability='台灣已有成熟市場', taiwan_notes='本地直接資料。能看收費方式，不能用來推算月收入。'),
+ C(case_id='a30-tw-nchc-classroom', entry_id='meeting-room-by-the-hour', case_name='國網中心：120 人教室每 3 小時 3,000 元', country='TW', operator_name='國家高速網路與計算中心', operator_type='公立研究機構',
+   business_model='機關把閒置教室按時段對外出租', asset_type='階梯教室', asset_count='1 間', reporting_period='2025 年 3 月收費標準', original_currency='TWD', accessed_at=D,
+   source_type='機關收費標準', evidence_type='G', source='nchc-venue-fee', outcome='報價參考', metrics=[],
+   calculation_method='3,000 元÷3 小時＝每小時 1,000 元；除以 120 個座位，每人每小時約 8.3 元。',
+   case_limitations='只有定價，沒有使用率與成本。公立機構不以賺錢為目的，價格不能當民間行情。',
+   taiwan_applicability='台灣已有成熟市場', taiwan_notes='可提醒民間業者：大型場地會遇到低價的公立場地競爭。'),
+ C(case_id='a30-us-upbound-2025q4', entry_id='appliance-rental', case_name='Upbound（Rent-A-Center）：第四季門市同店銷售只增 0.8%', country='US', operator_name='Upbound Group, Inc.', operator_type='上市公司',
+   business_model='家具、家電與電子產品先租後買，另有數位租購與金融服務', asset_type='家電與家具租約', reporting_period='2025 年第四季', original_currency='USD', accessed_at=D,
+   source_type='業績新聞稿轉載', evidence_type='C', source='a30-upbound-2025q4', gross_revenue=1200000000, metrics=[],
+   calculation_method='採公司公布的單季合併營收約 12 億美元，含其他事業，不是家電租金收入，也不是全年數字。',
+   case_limitations='上市公司整體數據，不能代表小型出租業者。讀到的頁面沒有沖銷率、淨利與門市數。',
+   taiwan_applicability='存在重大法規限制', taiwan_notes='公司把租約沖銷率列為重要指標，說明客戶不繳錢是核心風險。美國的先租後買規定與台灣不同。'),
+ C(case_id='a30-global-lg-subscription', entry_id='appliance-rental', case_name='LG：家電訂閱營收接近 2 兆韓元，合約 3～6 年', country='GLOBAL', operator_name='LG Electronics', operator_type='上市公司',
+   business_model='品牌自己出租家電並提供保養，期滿所有權歸客戶', asset_type='家電', reporting_period='2024 年（2025 年 1 月說明會）', original_currency='KRW', accessed_at=D,
+   source_type='媒體專訪引述財報說明會', evidence_type='C', source='a30-bnext-lg-2026', src2='lg-rental-2025', metrics=[],
+   calculation_method='採文章引述值：年增逾 75%、接近 2 兆韓元。因為是約數，本站不填入精確營收欄位。',
+   case_limitations='文章沒有說明金額涵蓋哪些市場，也沒有利潤與違約率。不是台灣營收。',
+   taiwan_applicability='台灣已有市場但規模有限', taiwan_notes='服務已在台灣推出，主力是淨水器與空氣清淨機。小業者會直接面對有自家維修團隊的品牌。'),
+ C(case_id='a30-jp-unmanned-gyoza', entry_id='unmanned-store', case_name='日本無人餃子店：三年從 131 家衝到約 1,400 家，之後展店放慢', country='JP', operator_name='67 家無人餃子販賣業者（調查彙總）', operator_type='產業調查',
+   business_model='小店面放冷凍櫃與投幣箱，24 小時無人販售冷凍餃子', asset_type='無人販賣店', asset_count='約 1,400 家', reporting_period='2020 年度～2023 年 7 月', original_currency='JPY', accessed_at=D,
+   source_type='信用調查公司調查（媒體報導）', evidence_type='D', source='a30-jcast-unmanned-2023', outcome='展店放慢', metrics=[],
+   calculation_method='1,282÷131＝9.8 倍（2020 年度到 2022 年度）；2023 年 7 月約 1,400 家是調查推估。',
+   case_limitations='店數不是營收或獲利。文章沒有關店數；資料停在 2023 年，之後的變化沒有查到。',
+   taiwan_applicability='可研究移植，仍需驗證', taiwan_notes='可參考的是：門檻低的店很快就會有人模仿。調查也提到部分既有店營收下滑。'),
+ C(case_id='a30-gb-ncp-2026', entry_id='self-service-parking-lot', case_name='英國 NCP：約 340 處停車場，被長期租約拖垮', country='GB', operator_name='National Car Parks Limited', operator_type='企業',
+   business_model='長期承租土地與停車場，向駕駛收停車費', asset_type='收費停車場', asset_count='約 340 處', reporting_period='2026 年 3 月', original_currency='GBP', accessed_at=D,
+   source_type='破產管理人新聞稿', evidence_type='C', source='a30-ncp-administration', src2='a30-ncp-sale', metrics=[], outcome='破產管理後出售業務',
+   calculation_method='只引用場數、員工數與原因。新聞稿沒有營收、虧損或負債金額，所以留空。',
+   case_limitations='大型企業的失敗案例，不是個人地主。後續出售只看到新聞稿標題，沒有讀到成交金額與保留場數。',
+   taiwan_applicability='台灣已有成熟市場', taiwan_notes='對承租土地再經營的人最有參考性：車少了，租金卻不會跟著少。自己有土地的人也要留意，承租業者可能付不出租金。'),
+ C(case_id='a30-jp-meti-ground-2027', entry_id='ground-mounted-solar', case_name='日本：事業用地面光電，2027 年度起不再支援', country='JP', operator_name='日本經濟產業省', operator_type='政府機關',
+   business_model='國家以固定價格或溢價制度支援再生能源售電', asset_type='地面型太陽光電', reporting_period='2026 年 3 月公告', original_currency='JPY', accessed_at=D,
+   source_type='官方費率公告', evidence_type='J', source='a10-meti-fit-2026', outcome='2027 年度起不再支援', metrics=[],
+   calculation_method='直接採用公告內容，不換算報酬率。',
+   case_limitations='這是政策，不是案場收支。公告中的屋頂型價格不能套用到地面型。',
+   taiwan_applicability='可研究移植，仍需驗證', taiwan_notes='可參考的是：保證收購可能對新案停止。台灣費率每年重新公告，不能假設晚幾年申請仍有同樣條件。'),
+]
+
+_K = '。另保留前次查詢的市場：'
+SEARCH_LOG = {
+ 'photo-studio-rental': dict(markets=['TW', 'US', 'JP'], queries=['攝影棚 時租 平日 假日 每小時 元 最低時數 加人費 清潔費 超時 自助攝影棚 租借須知'], date=D, found=True, note='本次補台灣報價，沒有查到每月出租時數、成本與淨利' + _K + '美國（Peerspace）與日本（Spacemarket）。'),
+ 'meeting-room-by-the-hour': dict(markets=['TW', 'JP', 'GLOBAL'], queries=['小樹屋 會議室 時租 空間主 分潤 抽成 營收 使用率 財報 共享空間 合作'], date=D, found=True, note='本次搜尋只看到小樹屋、Pickone 等報導標題，未讀內文，因此沒有採用其數字；台灣案例改用站內已有的公立場地收費標準' + _K + '日本（TKP、instabase）與全球（OfficeRnD）。'),
+ 'appliance-rental': dict(markets=['US', 'TW', 'GLOBAL', 'KR', 'JP'], queries=['Upbound Group 2025 full year results Rent-A-Center segment revenue lease charge-off rate net earnings appliances', '家電租賃 月租 合約 綁約 提前解約 違約金 消費爭議 以租代買 總價 比較 2026 台灣'], date=D, found=True, note='沒有查到台灣家電租賃的違約率、提前解約金與小業者獲利' + _K + '韓國（Coway）與日本。'),
+ 'unmanned-store': dict(markets=['JP', 'TW', 'US'], queries=['無人販売店 餃子 閉店 倒産 2025 2026 店舗数 無人店舗 売上 帝国データバンク', '台灣 無人商店 24小時 冷凍食品 無人店 加盟 竊盜 店租 月營收 2025 2026 業者 展店 收店', '自動販賣機 智慧販賣機 無人商店 不得販賣 菸酒 酒精 年齡驗證 罰鍰 菸害防制法 菸酒管理法 食品業者登錄 超商'], date=D, found=True, note='日本查到 2023 年的店數調查，沒有查到 2025 年後的關店數；台灣沒有查到無人商店單店營收、失竊率與關店率' + _K + '美國（Amazon Go）。'),
+ 'self-service-parking-lot': dict(markets=['GB', 'TW', 'JP'], queries=['NCP car parks administration 2026 losses leases UK parking operator', '路外停車場 停車場登記證 申請 空地 臨時路外停車場 營業稅 地價稅 千分之十 未領登記證 罰鍰 停車場法', '財政部 國稅局 個人土地經營停車場 收取停車費 應辦稅籍登記 營業稅 出租土地給停車場業者 租賃所得 必要費用'], date=D, found=True, note='沒有讀到國稅局針對小型停車場的說明，也沒有查到台灣單一停車場的收支' + _K + '日本（Park24）。'),
+ 'ground-mounted-solar': dict(markets=['JP', 'TW', 'US'], queries=['低圧 野立て 太陽光発電 個人投資家 中古 利回り 実績 出力制御 2026 FIT 終了 事業用地上設置', '115年度 地面型太陽光電 躉購費率 元/度 1瓩以上 第一期 第二期 無架高 期初設置成本', '光電三法 環評 地面型光電 農地 保育區 修法 施行 2026'], date=D, found=True, note='日本採用站內既有的官方公告，沒有查到可核對的個人案場收支；台灣沒有查到地面型每瓩建置成本' + _K + '美國（NREL）。'),
+}
