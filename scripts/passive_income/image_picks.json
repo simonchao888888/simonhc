@@ -343,10 +343,10 @@
    "pos": "50% 50%"
   },
   "k-room-rental": {
-   "i": 0,
-   "alt": "出租雅房的臥室（情境示意）",
+   "i": 2,
+   "alt": "出租單人房間的床與書桌（情境示意）",
    "pos": "50% 50%",
-   "from": "p8:room-rental"
+   "from": "m1219:k-room-rental"
   },
   "k-student-housing": {
    "i": 0,
@@ -655,10 +655,10 @@
    "from": "p8:golf-club-rental"
   },
   "k-appliance-rental": {
-   "i": 1,
-   "alt": "陳列洗衣機的家電行（情境示意）",
+   "i": 0,
+   "alt": "運轉中的滾筒洗衣機（情境示意）",
    "pos": "50% 50%",
-   "from": "p8:appliance-rental"
+   "from": "m1219:k-appliance-rental"
   },
   "k-instrument-rental": {
    "i": 1,
