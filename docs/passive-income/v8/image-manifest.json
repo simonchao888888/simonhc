@@ -629,7 +629,7 @@
   "image_key": "k-car-rental",
   "image": "/pi-img/k-car-rental-640.webp",
   "kind": "photo",
-  "audit_status": "GENERIC"
+  "audit_status": "PASS"
  },
  "luxury-car-rental": {
   "income_name": "豪華車出租",
@@ -981,7 +981,7 @@
   "image_key": "k-self-service-car-wash",
   "image": "/pi-img/k-self-service-car-wash-640.webp",
   "kind": "photo",
-  "audit_status": "PASS"
+  "audit_status": "GENERIC"
  },
  "vending-machine": {
   "income_name": "自動販賣機",
@@ -1081,10 +1081,10 @@
  },
  "energy-storage": {
   "income_name": "儲能",
-  "expected_visual_subject": "儲能的收入流程（金融或權利類抽象概念，以自製流程圖呈現）",
-  "image_key": "f-energy-storage",
-  "image": "/pi-img/f-energy-storage.svg",
-  "kind": "flow",
+  "expected_visual_subject": "電池儲能系統",
+  "image_key": "r-energy-storage",
+  "image": "/pi-img/r-energy-storage-640.webp",
+  "kind": "research",
   "audit_status": "PASS"
  },
  "ev-charging": {
@@ -1169,10 +1169,10 @@
  },
  "orchard-rights": {
   "income_name": "果園經營權",
-  "expected_visual_subject": "果園經營權的收入流程（金融或權利類抽象概念，以自製流程圖呈現）",
-  "image_key": "f-orchard-rights",
-  "image": "/pi-img/f-orchard-rights.svg",
-  "kind": "flow",
+  "expected_visual_subject": "果園經營權的實際資產或營運場景",
+  "image_key": "k-orchard-rights",
+  "image": "/pi-img/k-orchard-rights-640.webp",
+  "kind": "photo",
   "audit_status": "PASS"
  },
  "aquaculture-facility": {

@@ -1,5 +1,35 @@
 # CHANGELOG
 
+## 2026-12-19 17:41 自動衝刺（第 4 次）
+- 進度：QA_FAILED 0 → 0、BLOCKED 6 → 0、HUMAN_REVIEW_REQUIRED 203 → 209；來源不足 6 個的頁 106 → 84，證據不足 3 筆 15 → 2，國際案例不足 12 → 2，國際比較未達 2 個市場 29 → 20，步驟不足 2 → 0。
+- 研究 24 頁（重寫運作方式、台灣現況、成本、稅務、法規、失敗情境、步驟，並補國際比較）：
+  - 授權與內容：font-licensing、industrial-design-licensing、operating-rights-licensing、stock-photo、ai-prompt-packs、podcast
+  - 軟體、算力與果園：e-commerce-revenue-share、orchard-rights、white-label-software、workflow-licensing、gpu-compute-rental、server-rental
+  - 設備與冷鏈：semiconductor-tool-leasing、medical-equipment-leasing、scaffolding-rental、pa-system-rental、event-equipment-rental、cold-chain-storage
+  - 能源與基金：ev-charging、energy-storage、multi-asset-fund、mortgage-backed-securities、emerging-market-debt、private-credit
+- 新增來源 41 個、案例 33 筆（全站 318 → 351），新增或更新事實 85 筆。網路查詢 96 次（單次上限 100）。
+- 更正：
+  - 醫療設備出租：法律把租賃列為販賣業務，要先領醫療器材商許可執照，未領照可罰 3 萬~100 萬元；舊問答寫「不禁止」已改。
+  - 儲能：補上台電 E-dReg 容量費結清價連續 299 天為 0、dReg 990 天為 0（截至 2026/10/12）；流程圖不再畫成容量費穩定收入。
+  - 充電站：三立報導是管理系統產品發表，沒有虧損統計；來源說明、研究頁與案例庫的「長期虧損」已改。
+  - 00981T 月配由 0.057 元更新為 0.082 元；試算用的 6.2% 標明是 2026 年 4 月舊值。私募基金 99 人上限改為可逐檔申請突破。
+  - 沒有來源的資金數字改為未揭露：新興市場債 100 元、果園／電商／提示詞包的 0 元、音響「數萬至數十萬元」。
+  - 流程圖文字改成與內文一致：energy-storage、mortgage-backed-securities（本金返還不是收入）、operating-rights-licensing、orchard-rights。
+- 示意圖：目視複核 22 張照片，更換 4 張、另有 2 頁由流程圖改用實景照片（開放授權，作者與授權已登錄）：
+  - semiconductor-tool-leasing（原圖其實是粒子加速器實驗室）、event-equipment-rental、car-rental（原圖以租車品牌招牌為主體）、self-service-car-wash（原圖是人工洗車；新圖是自動洗車機，列通用示意）、energy-storage、orchard-rights（台灣文旦園）。
+  - medical-equipment-leasing 畫面是呼吸器，更正替代文字。
+  - 全站 209 張仍為全數稽核過（204 通過、5 通用示意）。
+- 查不到（7 天內不重查）：
+  - 字型公司營收、台灣設計權利金費率、民間委託經營行情；台灣圖庫、提示詞、Podcast 的收入與下載中位數。
+  - 台灣果園租金與民間認養價；台灣創作者分潤分布；momo、通路王佣金；台灣 GPU 時租、國網中心收費、商業機房報價；n8n 商用授權條文。
+  - 半導體設備租賃規模與租息；診所設備租金與違約率；鷹架、音響、帳篷買價與出租率；桌椅、舞台、發電機租價；全台冷鏈租金與空置率。
+  - 充電站場地主分潤與單樁總成本；台灣儲能單案成本與淨利；00981T 經理費與股債比例；00870B 費率與存續期間；台灣私募信貸產品門檻與報酬。
+- 待補搜：private-credit 國際比較只搜到一個市場；mortgage-backed-securities 這次只搜美國；白牌軟體台灣市場沒有搜。MBB 年度報酬與存續期間：讀取官網需要授權、無人回應而未讀到。
+- 待人工複核：
+  - 新來源的數字由網頁讀取工具整理，未逐字核對原文；Upwork 報價與稿費 18 萬元免稅只看到搜尋標題。
+  - E-dReg 容量兩個來源不同（1,341.3MW、1,133.9MW），頁面並列；EMB 年化報酬截止日、充電樁指引放寬生效日待確認。
+  - 英國設計權利金是 2006 年報導、PromptBase 收入是 2023 年第三方推估、北市聯醫要點是民國 106 年版，頁面都已標年份。
+
 ## 2026-12-19 15:41 自動衝刺（第 3 次）
 - 進度：QA_FAILED 0 → 0、BLOCKED 30 → 6、HUMAN_REVIEW_REQUIRED 179 → 203；來源不足 6 個的頁 128 → 106，證據不足 3 筆的頁 25 → 15。
 - 研究 24 頁（重寫運作方式、台灣現況、成本、稅務、法規、失敗情境、步驟，並補國際比較），另補 car-rental 設立門檻：
