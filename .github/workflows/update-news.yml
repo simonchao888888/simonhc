@@ -35,7 +35,7 @@ jobs:
           for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
 
   stale-check:
-    # 人工判讀新聞（今日房市焦點、政策頁）太久沒更新時開 Issue 提醒站長；GitHub 會寄信通知
+    # 判讀新聞（每 3 天）、實價登錄（每 10 天）、樂居對照（每兩週）太久沒更新時開 Issue 提醒站長；GitHub 會寄信通知
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -43,12 +43,12 @@ jobs:
       - name: 檢查判讀新聞是否過期
         id: chk
         continue-on-error: true
-        run: python3 scripts/check_news_stale.py > /tmp/stale.txt
+        run: python3 scripts/check_news_stale.py --all > /tmp/stale.txt
       - name: 開 Issue 提醒
         if: steps.chk.outcome == 'failure'
         env: { GH_TOKEN: '${{ github.token }}' }
         run: |
           gh issue list --state open --label 新聞過期 --json number --jq length | grep -qx 0 || { echo "已有未關閉的提醒"; exit 0; }
           gh label create 新聞過期 --color d73a4a 2>/dev/null || true
-          { cat /tmp/stale.txt; echo; echo "請在 Claude 對話說「更新新竹房產情報站的新聞判讀與政策」。更新後關閉這則 Issue。"; } > /tmp/body.md
-          gh issue create --title "新竹房產情報站：新聞判讀需要更新" --label 新聞過期 --body-file /tmp/body.md
+          { cat /tmp/stale.txt; echo; echo "排程可能沒跑成功，請在 Claude 對話說「檢查新竹房產情報站的自動更新」。更新後關閉這則 Issue。"; } > /tmp/body.md
+          gh issue create --title "新竹房產情報站：資料需要更新" --label 新聞過期 --body-file /tmp/body.md
