@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>平面圖轉 2D／3D 室內設計｜現代・日式・歐式・鄉村風｜新竹房產情報站</title>
+<meta name="description" content="上傳建物平面圖（JPG、PNG、PDF），自動辨識牆體與房間，產生 2D 彩色家具配置圖與 3D 立體模型，一鍵切換現代風、日式風、歐式風、鄉村風。全部在瀏覽器完成，圖檔不會上傳。">
+<link rel="canonical" href="https://simonhc.com/interior/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://simonhc.com/interior/">
+<meta property="og:title" content="平面圖一鍵變 2D／3D 室內設計｜四種風格">
+<meta property="og:description" content="上傳平面圖，自動產生 2D 配置圖與 3D 模型，現代・日式・歐式・鄉村風一鍵切換。">
+<meta property="og:image" content="https://simonhc.com/og.png">
+<meta property="og:locale" content="zh_TW">
+<meta name="theme-color" content="#122B40">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#122B40;--navy2:#203E56;--bg:#F6F7F9;--card:#fff;--text:#233444;--muted:#5B6B7C;--line:#DDE3E9;--blue:#2878B5;--blue-bg:#EAF3FC;--gold:#D4A04B;--ok:#1E8449;--warn:#9B6B20;--err:#C4302B}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{background:var(--bg)}
+body{background:var(--bg);color:var(--text);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--blue)}
+.top{background:var(--navy);color:#fff}
+.top-in{max-width:1440px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:16px;justify-content:space-between}
+.top a{color:#fff;text-decoration:none;font-weight:700;font-size:15px}
+.top small{color:#B9C7D4;font-size:13px}
+.hero{max-width:1440px;margin:0 auto;padding:28px 16px 8px}
+.kicker{color:var(--blue);font:700 13px Manrope,sans-serif;letter-spacing:.2em}
+h1{font:900 clamp(26px,3.6vw,38px)/1.3 "Noto Serif TC",serif;color:var(--navy);margin-top:6px}
+.hero p{color:var(--muted);margin-top:8px;max-width:820px}
+.app{max-width:1440px;margin:0 auto;padding:16px;display:grid;grid-template-columns:340px minmax(0,1fr);gap:16px;align-items:start}
+.panel{display:flex;flex-direction:column;gap:12px}
+.box{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--navy);border-radius:4px;padding:14px}
+.box h2{font:700 16px "Noto Sans TC",sans-serif;color:var(--navy);display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.box h2 .n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--navy);color:#fff;font:700 12px Manrope,sans-serif}
+.drop{border:2px dashed #AFC0D0;border-radius:6px;padding:18px 12px;text-align:center;cursor:pointer;display:block;background:#FAFCFE;transition:.15s}
+.drop:hover,.drop.over,.drop:focus-within{border-color:var(--blue);background:var(--blue-bg)}
+.drop b{display:block;color:var(--navy);font-size:16px}
+.drop span{color:var(--muted);font-size:13px}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--navy);background:var(--navy);color:#fff;font:700 14px "Noto Sans TC",sans-serif;padding:9px 14px;border-radius:4px;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--navy)}
+.btn:hover{filter:brightness(1.12)}
+.btn:focus-visible,select:focus-visible,input:focus-visible,[role=tab]:focus-visible{outline:3px solid #7FB3DD;outline-offset:2px}
+.row{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.row label{font-size:14px;color:var(--text)}
+.field{display:grid;grid-template-columns:1fr auto;gap:2px 8px;margin-top:10px;font-size:14px}
+.field input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--navy)}
+.field output{font:700 13px Manrope,sans-serif;color:var(--navy)}
+.field small{grid-column:1/-1;color:var(--muted);font-size:12.5px;line-height:1.45}
+select,input[type=number]{font:inherit;font-size:14px;padding:6px 8px;border:1px solid #B8C4CF;border-radius:4px;background:#fff;color:var(--text)}
+input[type=number]{width:96px}
+details summary{cursor:pointer;font-size:14px;color:var(--blue);margin-top:10px}
+.styles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.scard{border:1px solid var(--line);border-radius:4px;padding:6px;cursor:pointer;display:flex;flex-direction:column;gap:4px;position:relative}
+.scard canvas{width:100%;height:auto;border-radius:2px;display:block}
+.scard input{position:absolute;opacity:0}
+.scard .nm{font-weight:700;font-size:14px;text-align:center;color:var(--navy)}
+.scard:has(input:checked){border-color:var(--navy);box-shadow:0 0 0 2px var(--navy)}
+.scard:has(input:focus-visible){outline:3px solid #7FB3DD;outline-offset:2px}
+.rooms{list-style:none;display:flex;flex-direction:column;gap:6px;max-height:340px;overflow:auto}
+.rooms li{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;font-size:13.5px;padding:4px 6px;border-radius:4px}
+.rooms li.sel{background:var(--blue-bg)}
+.rooms .dim{color:var(--muted);font:500 12px Manrope,sans-serif}
+.rooms b{font:700 13px Manrope,"Noto Sans TC",sans-serif;color:var(--navy);min-width:58px;text-align:right}
+.sum{font-size:13px;color:var(--muted);margin-top:8px}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:4px;min-width:0}
+.tabs{display:flex;gap:0;border-bottom:1px solid var(--line);overflow-x:auto}
+[role=tab]{border:0;background:none;padding:12px 18px;font:700 15px "Noto Sans TC",sans-serif;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
+[role=tab][aria-selected=true]{color:var(--navy);border-bottom-color:var(--navy)}
+.status{padding:10px 16px;font-size:14px;border-bottom:1px solid var(--line);color:var(--muted);min-height:44px}
+.status.ok{color:var(--ok)}.status.warn{color:var(--warn);background:#FBF2DD}.status.err{color:var(--err);background:#FDECEA}
+.view{padding:12px;position:relative}
+#c2d,#cdet{width:100%;height:auto;display:block;cursor:pointer;border-radius:2px}
+#cdet{cursor:default;image-rendering:auto}
+#v3d{width:100%;height:min(72vh,680px);min-height:380px;border-radius:2px;overflow:hidden;background:#E9EDF1}
+#v3d canvas{width:100%!important;height:100%!important;display:block;touch-action:none}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.tools label{font-size:14px;display:flex;gap:6px;align-items:center}
+.tools input[type=range]{accent-color:var(--navy);width:140px}
+.legend{font-size:13px;color:var(--muted);margin-top:8px}
+.legend i{display:inline-block;width:12px;height:12px;vertical-align:-2px;margin:0 4px 0 10px;border-radius:2px}
+.info{border-top:1px solid var(--line);padding:16px;display:grid;grid-template-columns:1.1fr 1fr;gap:20px}
+.info h3{font:700 20px "Noto Serif TC",serif;color:var(--navy)}
+.info p{color:var(--muted);margin-top:6px;font-size:15px}
+.info ul{list-style:none;display:grid;gap:4px;font-size:14px}
+.info li span{display:inline-block;min-width:76px;color:var(--muted)}
+.sws{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.sw{display:flex;flex-direction:column;align-items:center;font-size:12px;color:var(--text);gap:2px}
+.sw i{width:38px;height:38px;border-radius:4px;border:1px solid rgba(0,0,0,.12)}
+.sw small{font:500 10.5px Manrope,sans-serif;color:var(--muted)}
+.empty{padding:40px 16px;text-align:center;color:var(--muted)}
+.tips{max-width:1440px;margin:0 auto;padding:4px 16px 40px;color:var(--muted);font-size:14px}
+.tips h2{font:700 18px "Noto Serif TC",serif;color:var(--navy);margin:8px 0}
+.tips ol{padding-left:22px;display:grid;gap:4px}
+@media (max-width:900px){.app{grid-template-columns:1fr}.panel{display:contents}.panel>.box{order:3}.panel>.box:first-child{order:1}.stage{order:2}.info{grid-template-columns:1fr}.rooms{max-height:none}#v3d{height:62vh}}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in"><a href="/">新竹房產情報站</a><small>免費工具・室內設計模擬</small></div></header>
+
+<section class="hero">
+  <div class="kicker">FLOOR PLAN → 2D / 3D</div>
+  <h1>上傳平面圖，自動生成 2D 配置圖與 3D 模型</h1>
+  <p>系統會辨識牆體與房間、估算每間坪數、自動擺放家具，並可一鍵切換<b>現代風、日式風、歐式風、鄉村風</b>。所有運算都在你的瀏覽器裡完成，平面圖不會上傳到任何伺服器。</p>
+</section>
+
+<main class="app">
+  <aside class="panel" aria-label="設定">
+    <section class="box">
+      <h2><span class="n">1</span>上傳平面圖</h2>
+      <label class="drop" id="drop">
+        <input type="file" id="file" accept="image/*,application/pdf">
+        <b>點此選擇或拖曳檔案</b>
+        <span>JPG／PNG／PDF（第 1 頁），也可直接貼上截圖</span>
+      </label>
+      <div class="row"><button class="btn ghost" id="sample" type="button">載入範例平面圖</button></div>
+    </section>
+
+    <section class="box">
+      <h2><span class="n">2</span>實際尺寸</h2>
+      <div class="row">
+        <select id="scaleMode" aria-label="比例換算方式">
+          <option value="area">依總坪數換算</option>
+          <option value="width">依整體寬度換算</option>
+        </select>
+      </div>
+      <div class="row" id="areaRow"><label for="ping">室內坪數（含牆）</label><input type="number" id="ping" min="3" max="500" step="0.1" value="44"> 坪</div>
+      <div class="row" id="widthRow" hidden><label for="widthM">外牆總寬</label><input type="number" id="widthM" min="2" max="200" step="0.01" value="14.2"> 公尺</div>
+      <details>
+        <summary>辨識不準？進階調整</summary>
+        <div class="field"><label for="thr">黑線門檻</label><output id="thrV">128</output><input type="range" id="thr" min="40" max="235" value="128">
+          <label class="row" style="grid-column:1/-1;margin:0"><input type="checkbox" id="autoThr" checked> 自動判斷</label>
+          <small>牆被漏掉就調高；雜訊太多就調低。</small></div>
+        <div class="field"><label for="open">細線與文字過濾</label><output id="openV">2</output><input type="range" id="open" min="0" max="8" value="2">
+          <small>數字越大，越細的線（文字、家具線、尺寸線）會被濾掉；太大會連薄牆一起消失。</small></div>
+        <div class="field"><label for="fill">雙線牆填滿</label><output id="fillV">0</output><input type="range" id="fill" min="0" max="12" value="0">
+          <small>牆是用兩條細線畫的空心牆時調高。</small></div>
+        <div class="field"><label for="gap">門洞閉合</label><output id="gapV">3</output><input type="range" id="gap" min="0" max="24" value="3">
+          <small>房間被連成一大塊時調高，讓門口分開房間。</small></div>
+        <label class="row"><input type="checkbox" id="useThin" checked> 以門片線、窗線分隔房間</label>
+      </details>
+    </section>
+
+    <section class="box">
+      <h2><span class="n">3</span>選擇風格</h2>
+      <div class="styles" id="styles" role="radiogroup" aria-label="室內設計風格"></div>
+    </section>
+
+    <section class="box">
+      <h2><span class="n">4</span>房間與房型</h2>
+      <ul class="rooms" id="rooms" aria-label="辨識出的房間"></ul>
+      <div class="sum" id="roomSum"></div>
+      <div class="row"><button class="btn ghost" id="reclass" type="button">重新自動判斷房型</button></div>
+    </section>
+
+    <section class="box">
+      <h2><span class="n">5</span>下載</h2>
+      <div class="row" style="margin-top:0"><button class="btn" id="dl2d" type="button">下載 2D 配置圖</button><button class="btn" id="dl3d" type="button">下載 3D 圖</button></div>
+    </section>
+  </aside>
+
+  <section class="stage" aria-label="結果">
+    <div class="tabs" role="tablist">
+      <button role="tab" id="t2d" aria-selected="true" aria-controls="p2d">2D 平面配置圖</button>
+      <button role="tab" id="t3d" aria-selected="false" aria-controls="p3d">3D 立體模型</button>
+      <button role="tab" id="tdet" aria-selected="false" aria-controls="pdet">辨識結果</button>
+    </div>
+    <div class="status" id="status" role="status" aria-live="polite">準備中…</div>
+    <div class="empty" id="empty">請先上傳平面圖，或載入範例。</div>
+    <div class="view" id="p2d" role="tabpanel" aria-labelledby="t2d"><canvas id="c2d" aria-label="2D 平面配置圖，點選房間可更改房型"></canvas></div>
+    <div class="view" id="p3d" role="tabpanel" aria-labelledby="t3d" hidden>
+      <div class="tools">
+        <button class="btn ghost" data-view="angle" type="button">斜角鳥瞰</button>
+        <button class="btn ghost" data-view="top" type="button">正上方</button>
+        <button class="btn ghost" data-view="low" type="button">人視角</button>
+        <label>牆高 <input type="range" id="wallH" min="0.15" max="1" step="0.05" value="1" aria-label="牆高比例"></label>
+      </div>
+      <div id="v3d"></div>
+    </div>
+    <div class="view" id="pdet" role="tabpanel" aria-labelledby="tdet" hidden>
+      <canvas id="cdet" aria-label="辨識結果：紅色為牆，彩色為各房間"></canvas>
+      <div class="legend"><i style="background:#DC2828"></i>辨識到的牆<i style="background:#8BB8D9"></i>各房間（不同顏色）・未上色區域視為戶外</div>
+    </div>
+    <div class="info">
+      <div><h3 id="styleName"></h3><p id="styleDesc"></p><div class="sws" id="styleSw"></div></div>
+      <ul id="styleMat"></ul>
+    </div>
+  </section>
+</main>
+
+<section class="tips">
+  <h2>怎樣的平面圖辨識效果最好？</h2>
+  <ol>
+    <li>建商銷售平面圖、謄本或設計圖皆可；牆用<b>深色實心粗線</b>、背景白色效果最好。手機翻拍請盡量拍正、光線均勻。</li>
+    <li>填入正確的「室內坪數（含牆）」或「外牆總寬」，房間尺寸與家具比例才會準確。</li>
+    <li>房型判斷不對時，直接點 2D 圖上的房間，或在左側清單改成正確房型，家具會自動重新配置。</li>
+    <li>房間被連在一起：調高「門洞閉合」；牆斷斷續續：調高「黑線門檻」或降低「細線與文字過濾」。</li>
+    <li>結果為示意用的概念配置，實際施工請以設計師丈量與專業圖面為準。</li>
+  </ol>
+</section>
+<script type="module" src="app.js?v=1"></script>
+</body>
+</html>

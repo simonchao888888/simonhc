@@ -1,0 +1,57 @@
+/* 從 MP4／MOV 只抽出 AAC 聲音軌（分塊讀檔，不把整支影片讀進記憶體），轉成 ADTS 小檔給瀏覽器解碼 */
+'use strict';
+(() => {
+const FREQ = [96000, 88200, 64000, 48000, 44100, 32000, 24000, 22050, 16000, 12000, 11025, 8000, 7350];
+function aacCfg(track) {
+  const m = /^mp4a\.40\.(\d+)/.exec(track.codec || ''); if (!m) return null;
+  let obj = +m[1], rate = track.audio?.sample_rate || track.timescale, ch = track.audio?.channel_count || 2;
+  if (obj === 5 || obj === 29) { obj = 2; rate = rate / 2; } // HE-AAC：以 LC 核心取樣率包裝，解碼器會自動還原
+  const fi = FREQ.indexOf(rate); if (fi < 0 || obj < 1 || obj > 4) return null;
+  return { prof: obj - 1, fi, ch: Math.min(7, Math.max(1, ch)) };
+}
+function adts(len, c) {
+  const L = len + 7, h = new Uint8Array(7);
+  h[0] = 0xFF; h[1] = 0xF1; h[2] = (c.prof << 6) | (c.fi << 2) | (c.ch >> 2); h[3] = ((c.ch & 3) << 6) | (L >> 11);
+  h[4] = (L >> 3) & 0xFF; h[5] = ((L & 7) << 5) | 0x1F; h[6] = 0xFC; return h;
+}
+/* 回傳 [{ t0: 秒, blob: ADTS 音訊 }]，每塊約 chunkSec 秒；不是 MP4/AAC 時回傳 null */
+async function extractAdts(file, { chunkSec = 60, onProgress } = {}) {
+  const MP4Box = (typeof window !== 'undefined' ? window : globalThis).MP4Box; if (!MP4Box) throw new Error('mp4box 未載入');
+  const head = new Uint8Array(await file.slice(0, 12).arrayBuffer());
+  if (String.fromCharCode(...head.slice(4, 8)) !== 'ftyp' && String.fromCharCode(...head.slice(4, 8)) !== 'moov' && String.fromCharCode(...head.slice(4, 8)) !== 'wide' && String.fromCharCode(...head.slice(4, 8)) !== 'mdat') return null;
+  const mp4 = MP4Box.createFile(); let track = null, cfg = null, ready = false, err = null, rewind = false, total = 0, nextNum = 0; const frames = [];
+  mp4.onError = (e) => { err = e; };
+  mp4.onReady = (info) => {
+    ready = true; track = (info.audioTracks || [])[0] || null; cfg = track && aacCfg(track);
+    if (cfg) { total = track.nb_samples || 0; mp4.setExtractionOptions(track.id, null, { nbSamples: 1000 }); mp4.start(); rewind = true; }
+  };
+  mp4.onSamples = (id, user, samples) => {
+    for (const s of samples) { if (s.number < nextNum) continue; nextNum = s.number + 1; frames.push({ t: s.cts / s.timescale, d: new Uint8Array(s.data) }); }
+    if (samples.length) mp4.releaseUsedSamples(id, samples[samples.length - 1].number + 1);
+  };
+  const CH = 4 << 20; let off = 0, guard = 0;
+  while (off < file.size && guard++ < 200000) {
+    const ab = await file.slice(off, Math.min(file.size, off + CH)).arrayBuffer();
+    const next = mp4.appendBuffer(MP4Box.MP4BoxBuffer.fromArrayBuffer(ab, off), off + ab.byteLength >= file.size);
+    if (err) throw new Error(String(err));
+    if (ready && !cfg) return null; // 沒有聲音軌或不是 AAC
+    // 索引（moov）在檔尾時（iPhone 常見），讀到索引後要回頭讀聲音資料
+    if (rewind && !(total && frames.length >= total)) { rewind = false; const sk = mp4.seek(0, true); if (sk && sk.offset >= 0 && sk.offset < file.size) { off = sk.offset; continue; } }
+    off = next > off ? next : off + ab.byteLength;
+    if (onProgress) onProgress(Math.min(1, off / file.size));
+    rewind = false;
+    if (total && frames.length >= total) break;
+  }
+  mp4.flush();
+  if (!cfg || !frames.length) return null;
+  frames.sort((a, b) => a.t - b.t);
+  const out = []; let i = 0;
+  while (i < frames.length) {
+    const t0 = frames[i].t, parts = [];
+    while (i < frames.length && frames[i].t - t0 < chunkSec) { parts.push(adts(frames[i].d.length, cfg), frames[i].d); i++; }
+    out.push({ t0, blob: new Blob(parts, { type: 'audio/aac' }) });
+  }
+  return out;
+}
+(typeof window !== 'undefined' ? window : globalThis).HLAAC = { extractAdts, aacCfg };
+})();
