@@ -55,7 +55,7 @@ def site_context():
             r = rent["regions"][k]
             L.append(f"- {nm}租金：整戶月租中位數 {r['apt']} 元、每坪 {r['perPing']} 元、3 房 {r['rooms']['3']['rent']} 元")
     p = n["policyRate"]
-    L.append(f"央行重貼現率 {p['discount']}%（{p['since']} 起，已連 {p['freezeCount']} 次不變），上次理監事會 {p['lastMeeting']}，下次 {p['nextMeeting']}")
+    L.append(f"央行重貼現率 {p['discount']}%（" + (f"{p['since']} 起，已連 {p['freezeCount']} 次不變" if p.get('freezeCount') else p.get('lastMove', '')) + f"），上次理監事會 {p['lastMeeting']}，下次 {p['nextMeeting']}")
     m = n["mortgageRates"][-1]
     L.append(f"五大銀行新承做房貸利率 {m[0]}：{m[1]}%，新青安占比 {m[2]}%")
     L.append("選擇性信用管制：" + "；".join(f"{c[0]} 成數 {c[1]}、寬限期 {c[2]}" for c in n["controls"]))

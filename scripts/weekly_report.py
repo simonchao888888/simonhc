@@ -216,7 +216,7 @@ def main():
                        for k, v in cur["rent"].items()) + "。詳細見[租金行情](/rent/)。", ""]
 
     L += ["### 政策與利率", "",
-          f"- 央行重貼現率 {pr['discount']:g}%，{pr['since']} 起已連續 {pr['freezeCount']} 次不變；上次理監事會 {pr['lastMeeting']}，下次 {pr['nextMeeting']}。",
+          (f"- 央行重貼現率 {pr['discount']:g}%，{pr['since']} 起已連續 {pr['freezeCount']} 次不變；上次理監事會 {pr['lastMeeting']}，下次 {pr['nextMeeting']}。" if pr.get('freezeCount') else f"- 央行重貼現率 {pr['discount']:g}%（{pr.get('lastMove', pr['since'] + ' 調整')}）；上次理監事會 {pr['lastMeeting']}，下次 {pr['nextMeeting']}。"),
           f"- 五大銀行新承做房貸利率 {mr[1]}%（{mr[0]}），新青安占比 {mr[2]}%。",
           "- 第 2 戶房貸：" + next((f"成數上限 {c[1]}、寬限期 {c[2]}" for c in news["controls"] if c[0].replace(" ", "").endswith("第2戶")), "見[央行與貸款政策](/policy/)") + "。",
           ""]

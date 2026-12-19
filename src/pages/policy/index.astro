@@ -10,18 +10,18 @@ const ratePts = mortgageRates.filter((r) => r[1] != null).map((r) => [r[0].repla
 const sharePts = mortgageRates.filter((r) => r[2] != null).map((r) => [r[0].replace('-', '/'), r[2]] as [string, number]);
 const latest = ratePts.at(-1)!;
 ---
-<Base title="央行與房貸政策追蹤" description={`央行政策利率 ${P.discount}%（連 ${P.freezeCount} 凍）、選擇性信用管制現況、五大銀行房貸利率、青安 3.0 新竹縣市條件與每季理監事會議判讀。`} active="policy" crumbs={[['央行與貸款政策']]}>
+<Base title="央行與房貸政策追蹤" description={`央行政策利率 ${P.discount}%（${P.freezeCount ? `連 ${P.freezeCount} 凍` : '2026/12 升息半碼'}）、選擇性信用管制現況、五大銀行房貸利率、青安 3.0 新竹縣市條件與每季理監事會議判讀。`} active="policy" crumbs={[['央行與貸款政策']]}>
   <PageBanner img="cbc" tone="policy" kicker="房貸政策中心" title="央行與房貸政策追蹤" lead="政策利率、選擇性信用管制、五大銀行房貸利率與青安條件，每季理監事會後更新。" note="中央銀行總行（臺北）" />
   <p class="lead">政策利率、信用管制、房貸利率與青安條件，一頁看懂對新竹買方的影響。每次理監事會議後更新判讀。</p>
   <p class="note">最後更新：{fmtDate(newsUpdated)}</p>
 
   <div class="grid g4">
-    <div class="card"><div class="note">央行重貼現率</div><div class="stat">{P.discount}%</div><div class="note">連 {P.freezeCount} 季未調整</div></div>
+    <div class="card"><div class="note">央行重貼現率</div><div class="stat">{P.discount}%</div><div class="note">{P.freezeCount ? `連 ${P.freezeCount} 季未調整` : (P as any).lastMove}</div></div>
     <div class="card"><div class="note">五大銀行房貸利率</div><div class="stat acc">{latest[1]}%</div><div class="note">{latest[0]} 新承做平均</div></div>
-    <div class="card"><div class="note">第 2 戶房貸成數上限</div><div class="stat">7 成</div><div class="note">無寬限期（2026/9 起）</div></div>
+    <div class="card"><div class="note">第 2 戶房貸成數上限</div><div class="stat">不設上限</div><div class="note">依銀行授信，仍無寬限期（2026/12/18 起）</div></div>
     <div class="card"><div class="note">青安 3.0 新竹總價上限</div><div class="stat">2,500<small> 萬</small></div><div class="note">2026/8/1～2029/7/31</div></div>
   </div>
-  <div class="warn"><b>下一次理監事會議：</b>{P.nextMeeting}。觀察重點：是否升息（已有 2 位理事連續主張升息）、第 2 戶以上成數是否再調整、不動產貸款集中度變化。</div>
+  <div class="warn"><b>下一次理監事會議：</b>{P.nextMeeting}。觀察重點：是否續升息（央行說將逐季觀察，不預設進入升息循環）、第 2 戶寬限期是否開放、不動產貸款集中度變化。</div>
 
   <h2>理監事會議時間軸</h2>
   <div class="tl">{meetings.map((m) => (
