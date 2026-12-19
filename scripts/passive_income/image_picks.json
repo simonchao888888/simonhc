@@ -174,10 +174,9 @@
    "from": "v7:c-fixed-income"
   },
   "r-stock-lending": {
-   "i": 2,
-   "alt": "股市看盤螢幕上的報價與走勢圖（情境示意）",
-   "pos": "50% 50%",
-   "from": "i1219:r-stock-lending"
+   "i": 4,
+   "alt": "證券交易所交易大廳（情境示意）",
+   "pos": "50% 50%"
   },
   "r-reits": {
    "i": 1,
@@ -264,10 +263,9 @@
    "from": "c-residential"
   },
   "r-self-laundry": {
-   "i": 2,
-   "alt": "自助洗衣店成排的洗衣機與烘衣機（情境示意）",
-   "pos": "50% 50%",
-   "from": "i1219:r-self-laundry"
+   "i": 4,
+   "alt": "自助洗衣店的洗衣機（情境示意）",
+   "pos": "50% 50%"
   },
   "r-vending-machine": {
    "i": 4,
