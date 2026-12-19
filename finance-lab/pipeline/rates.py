@@ -235,10 +235,10 @@ def _rba() -> list[tuple[str, float]]:
     rows = list(csv.reader(io.StringIO(raw)))
     hdr = [c.strip() for c in next(r for r in rows if r and r[0].strip().lower() == "series id")]
     # 現金利率目標的序列代碼為 FIRMMCRT*（RBA 曾調整代碼字尾）；找不到就以標題列「Cash Rate Target」定位
-    col = next((i for i, c in enumerate(hdr) if c.upper().startswith("FIRMMCRT")), None)
+    title = [c.strip().lower() for c in next((r for r in rows if r and r[0].strip().lower() == "title"), [])]
+    col = next((i for i, c in enumerate(title) if c == "cash rate target"), None)
     if col is None:
-        title = [c.strip().lower() for c in next(r for r in rows if r and r[0].strip().lower() == "title")]
-        col = next(i for i, c in enumerate(title) if c.startswith("cash rate target"))
+        col = next(i for i, c in enumerate(hdr) if c.upper() in ("FIRMMCRTD", "FIRMMCRT"))
     out = []
     for r in rows:
         d = None
@@ -254,6 +254,10 @@ def _rba() -> list[tuple[str, float]]:
             except ValueError:
                 continue
     out = [x for x in out if x[0] >= "2016-01-01"]
+    # 防呆：RBA 現金利率目標以 5 個基點的倍數調整（多為 25bp）；出現非 5bp 倍數代表抓錯欄位（例如市場利率），整批拒用
+    bad = [x for x in out if abs(round(x[1] * 100) % 5) != 0 or abs(x[1] * 100 - round(x[1] * 100)) > 1e-6]
+    if bad:
+        raise ValueError(f"RBA F1.1 欄 {col} 的數值不像現金利率目標（例：{bad[-1]}），拒用以免顯示錯誤數字")
     if not out:
         sample = next((r[:2] for r in rows[12:14]), [])
         raise ValueError(f"RBA F1.1 解析不到資料列（欄 {col}，樣本 {sample}）")
