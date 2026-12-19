@@ -1,5 +1,31 @@
 # CHANGELOG
 
+## 2026-12-19 13:41 自動衝刺（第 2 次）
+- 進度：QA_FAILED 0 → 0、BLOCKED 54 → 30、HUMAN_REVIEW_REQUIRED 155 → 179；來源不足 6 個的頁 139 → 128。
+- 研究 24 頁（重寫運作方式、台灣現況、成本、稅務、法規、失敗情境、步驟，並補國際比較）：
+  - 借貸與年金：private-lending、p2p-lending、receivables-financing、mortgage-note、commercial-annuity、labor-pension-monthly
+  - 土地與光電場地：farmland-lease、parking-space、telecom-tower、solar-site-lease、rooftop-solar、battery-swap-site-lease
+  - 社會保險與能源專案：labor-insurance-old-age-pension、national-pension、renewable-energy-certificates、wind-project、energy-performance-contract、aquavoltaics
+  - 代管與自助機台：rental-management-service、self-service-lockers、shared-studio、claw-machine、automated-coffee-kiosk、power-bank-kiosk-host
+- 新增來源 46 個、案例 36 筆（全站 253 → 289）。網路查詢 98 次（單次上限 100）。
+- 更正：
+  - im.B 吸金規模改為並列「近 25 億元」與「檢方估逾 90 億元」兩種報導說法（研究頁、案例庫一致）。
+  - 國保基本金額 5,000 元仍是草案：立法院委員會 10/14 審查後保留協商，頁面維持 4,049 元計算；國保壓力情境由 0% 改為只能用 B 式（約少 33%）。
+  - 農地只出租土地時只能扣地價稅，不能直接扣 43%；基地台補上 2026/7 臺南地院拆除判決與電信管理法。
+  - 代管業 2,829 家是公會會員申請數，業者總數改用 2025 年底 2,254 家。
+  - 夾娃娃機補上 2026/5/22 起列入娛樂稅；場主試算電費由假設每月 8,000 元改為報導的約 2 萬元，試算利潤因此下降。
+  - 壓力情境調整：再生能源憑證 30% → 75%、ESCO 30% → 35%、漁電共生改為租金全部中斷。
+  - 抵押案例判決法院名稱由臺中地院更正為彰化地院（依判決檔案代碼 CHDV）。
+- 示意圖：複核本次 24 頁中的 13 張照片封面，更換 6 張（開放授權，作者與授權已登錄）：digital-savings、game-console-rental、water-refill-station、online-course、aquaculture-facility、self-service-lockers（原圖是新加坡郵政包裹櫃）。
+  - 沒有合適開放授權圖、暫留原圖：car-rental（已搜四輪）、aquavoltaics（原圖是水面型光電，看不出魚塭）。
+- 查不到（7 天內不重查）：
+  - 融資公司專法最新進度；P2P 與應收帳款平台經稽核的違約率與費率；民間二胎違約率與回收率；2026/12 年金宣告利率。
+  - 全國農地平均租金、農地銀行成交統計；單獨出租車位能否扣 43%；民間基地台租金統計；換電站場地租金、坪數與電費分攤；個人售電收入課稅明文。
+  - T-REC 2026 年交易量與均價；國保基金精算；漁電共生租金成交統計。
+  - 代管營業保證金與社宅代管費率；台鐵、捷運寄物櫃權利金；2026 年夾娃娃機家數；咖啡機單機杯數；共享充電寶場主分潤比例。
+- 待補搜：automated-coffee-kiosk 沒有國際案例；wind-project、energy-performance-contract、shared-studio 國際比較只搜到一個市場。
+- 待人工複核：稅務、重利罪、銀行法與契約撤銷期等段落沒有新來源，只寫方向；新來源的數字多取自網頁擷取摘要，未逐字核對原文；國保費率有報導寫 10%，本頁維持 10.5%（與自付 1,329 元相符）。
+
 ## 2026-12-19 11:42 自動衝刺（第 1 次）
 - 進度：QA_FAILED 10 → 0、BLOCKED 66 → 54、HUMAN_REVIEW_REQUIRED 133 → 155。
 - 研究 22 頁（重寫運作方式、台灣現況、成本、稅務、法規、失敗情境、步驟）：

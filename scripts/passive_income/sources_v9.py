@@ -44,7 +44,7 @@ S("uptogo-shortcover", "uptogo：標借、議借與標購流程", "https://uptog
 S("uptogo-lending-rate", "uptogo：股票出借費率影響因素", "https://uptogo.com.tw/?p=1775110", "C", "台積電、0050、00878 等券源充沛標的借券費率約 0.5%~3%；有利空或避險需求時可達 5% 以上；可設定 0.01%~16%")
 S("udn-00679b-lending", "經濟日報：元大 ETF 導入海外證券出借，00679B 率先運用（2026）", "https://money.udn.com/money/story/5607/9755726", "B", "00679B 與道富銀行合作出借持債；2026 上半年全球證券借貸收入 88 億美元、年增 33%；跨國債券 ETF 規模 2.8 兆（7 月底）")
 S("legispedia-16pct", "法律百科：民間借貸利率上限與計算", "https://www.legis-pedia.com/article/98/pdf", "B", "民法第 205 條：約定利率超過週年 16% 部分無效（2021/7/20 起）；以借款實得金額計算利率，預扣利息不算本金；合法當舖上限 30%")
-S("judgment-16pct", "臺中地院 113 年度訴字判決（抵押借款、利息以 16% 計）", "https://judgment.judicial.gov.tw/FILES/CHDV/113%2c%e8%a8%b4%2c1044%2c20241122%2c1.pdf", "A", "約定 18% 時超過 16% 部分無效；以抵押權設定契約、本票、借據等證明借款")
+S("judgment-16pct", "彰化地院 113 年度訴字判決（抵押借款、利息以 16% 計）", "https://judgment.judicial.gov.tw/FILES/CHDV/113%2c%e8%a8%b4%2c1044%2c20241122%2c1.pdf", "A", "約定 18% 時超過 16% 部分無效；以抵押權設定契約、本票、借據等證明借款")
 S("udn-pc-gating-2026", "聯合新聞網：全球私募信貸爆雷潮，台灣曝險（2026/04）", "https://udn.com/news/story/7239/9419756", "B", "Blue Owl、Blackstone BCRED、BlackRock 等限制或遞延贖回；國銀不得投資私募基金；台灣僅一檔 OBU 產品踩雷約 2.5 億元")
 S("udn-pc-redemption", "經濟日報（彭博）：私募信貸贖回限制困住逾 46 億美元", "https://money.udn.com/money/story/5599/9406002", "B", "半流動性產品多把每季贖回限制在淨資產 5% 或 7%；本季申請撤出約 130 億美元、僅能贖回約三分之二")
 S("ctee-private-99", "工商時報：私募基金 99 人上限可望鬆綁（2026/04/14）", "https://ctee.com.tw/news/20260414700072-430301", "B", "境內私募基金與未具證券投資信託基金性質境外基金一檔最多 99 位投資人；金管會評估鬆綁")

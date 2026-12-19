@@ -5,26 +5,26 @@
  "researched_modes": 209,
  "methodology_articles": 1,
  "status": {
-  "HUMAN_REVIEW_REQUIRED": 155,
-  "BLOCKED": 54
+  "HUMAN_REVIEW_REQUIRED": 179,
+  "BLOCKED": 30
  },
  "hard_failures": {},
  "warnings": {
-  "min_capital_known": 169,
-  "sources_target6": 139,
-  "evidence_target3": 29,
-  "intl_searched": 54,
-  "intl_2markets": 70,
-  "intl_cases": 59,
-  "steps": 6
+  "min_capital_known": 168,
+  "sources_target6": 128,
+  "evidence_target3": 25,
+  "intl_2markets": 49,
+  "intl_searched": 30,
+  "intl_cases": 36,
+  "steps": 4
  },
  "reviewed_by_simon": 0,
  "page_chars": {
   "min": 3395,
-  "median": 4809,
+  "median": 5050,
   "max": 9679,
   "measured": 209
  },
- "global_cases": 253,
- "modes_intl_pending": 54
+ "global_cases": 289,
+ "modes_intl_pending": 30
 }

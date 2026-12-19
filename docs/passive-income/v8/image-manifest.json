@@ -21,7 +21,7 @@
   "image_key": "r-digital-savings",
   "image": "/pi-img/r-digital-savings-640.webp",
   "kind": "research",
-  "audit_status": "GENERIC"
+  "audit_status": "PASS"
  },
  "money-market-fund": {
   "income_name": "貨幣市場基金",
@@ -933,7 +933,7 @@
   "image_key": "k-game-console-rental",
   "image": "/pi-img/k-game-console-rental-640.webp",
   "kind": "photo",
-  "audit_status": "GENERIC"
+  "audit_status": "PASS"
  },
  "luxury-bag-rental": {
   "income_name": "精品包出租",
@@ -1013,7 +1013,7 @@
   "image_key": "k-water-refill-station",
   "image": "/pi-img/k-water-refill-station-640.webp",
   "kind": "photo",
-  "audit_status": "GENERIC"
+  "audit_status": "PASS"
  },
  "ice-vending": {
   "income_name": "製冰機",
@@ -1077,7 +1077,7 @@
   "image_key": "k-aquavoltaics",
   "image": "/pi-img/k-aquavoltaics-640.webp",
   "kind": "photo",
-  "audit_status": "PASS"
+  "audit_status": "GENERIC"
  },
  "energy-storage": {
   "income_name": "儲能",
@@ -1181,7 +1181,7 @@
   "image_key": "k-aquaculture-facility",
   "image": "/pi-img/k-aquaculture-facility-640.webp",
   "kind": "photo",
-  "audit_status": "GENERIC"
+  "audit_status": "PASS"
  },
  "agri-processing-equipment": {
   "income_name": "農產加工設備",
@@ -1221,7 +1221,7 @@
   "image_key": "r-online-course",
   "image": "/pi-img/r-online-course-640.webp",
   "kind": "research",
-  "audit_status": "GENERIC"
+  "audit_status": "PASS"
  },
  "e-book": {
   "income_name": "電子書",

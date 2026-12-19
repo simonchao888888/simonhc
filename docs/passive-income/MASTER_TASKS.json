@@ -121,7 +121,7 @@
    },
    "missing": [],
    "warnings": [],
-   "page_chars": 8034,
+   "page_chars": 8015,
    "source_count": 11,
    "evidence_count": 12,
    "intl_cases": 3,
@@ -1388,9 +1388,9 @@
     "law_tax": true,
     "min_capital_known": false,
     "model_or_na": true,
-    "intl_searched": false,
-    "intl_2markets": false,
-    "intl_cases": false,
+    "intl_searched": true,
+    "intl_2markets": true,
+    "intl_cases": true,
     "image": true,
     "depth_1500": true,
     "not_reviewed_flag": true
@@ -1398,18 +1398,14 @@
    "missing": [],
    "warnings": [
     "sources_target6",
-    "min_capital_known",
-    "intl_searched",
-    "intl_2markets",
-    "intl_cases"
+    "min_capital_known"
    ],
-   "page_chars": 3762,
-   "source_count": 2,
-   "evidence_count": 3,
-   "intl_cases": 0,
+   "page_chars": 6424,
+   "source_count": 4,
+   "evidence_count": 8,
+   "intl_cases": 2,
    "credibility": "A",
-   "status": "BLOCKED",
-   "blocker": "國際市場搜尋待補（本輪 WebSearch 額度用盡）"
+   "status": "HUMAN_REVIEW_REQUIRED"
   },
   {
    "task_id": "p2p-lending",
@@ -1421,7 +1417,7 @@
    "owner": null,
    "checks": {
     "sources_ge2": true,
-    "sources_target6": false,
+    "sources_target6": true,
     "evidence_ge1": true,
     "evidence_target3": true,
     "sources_have_url_date": true,
@@ -1433,28 +1429,23 @@
     "law_tax": true,
     "min_capital_known": false,
     "model_or_na": true,
-    "intl_searched": false,
-    "intl_2markets": false,
-    "intl_cases": false,
+    "intl_searched": true,
+    "intl_2markets": true,
+    "intl_cases": true,
     "image": true,
     "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
    "warnings": [
-    "sources_target6",
-    "min_capital_known",
-    "intl_searched",
-    "intl_2markets",
-    "intl_cases"
+    "min_capital_known"
    ],
-   "page_chars": 4121,
-   "source_count": 4,
-   "evidence_count": 5,
-   "intl_cases": 0,
+   "page_chars": 7665,
+   "source_count": 9,
+   "evidence_count": 11,
+   "intl_cases": 3,
    "credibility": "B",
-   "status": "BLOCKED",
-   "blocker": "國際市場搜尋待補（本輪 WebSearch 額度用盡）"
+   "status": "HUMAN_REVIEW_REQUIRED"
   },
   {
    "task_id": "private-credit",
@@ -1520,9 +1511,9 @@
     "law_tax": true,
     "min_capital_known": false,
     "model_or_na": true,
-    "intl_searched": false,
-    "intl_2markets": false,
-    "intl_cases": false,
+    "intl_searched": true,
+    "intl_2markets": true,
+    "intl_cases": true,
     "image": true,
     "depth_1500": true,
     "not_reviewed_flag": true
@@ -1530,18 +1521,14 @@
    "missing": [],
    "warnings": [
     "sources_target6",
-    "min_capital_known",
-    "intl_searched",
-    "intl_2markets",
-    "intl_cases"
+    "min_capital_known"
    ],
-   "page_chars": 3817,
-   "source_count": 2,
-   "evidence_count": 3,
-   "intl_cases": 0,
+   "page_chars": 6277,
+   "source_count": 4,
+   "evidence_count": 9,
+   "intl_cases": 2,
    "credibility": "B",
-   "status": "BLOCKED",
-   "blocker": "國際市場搜尋待補（本輪 WebSearch 額度用盡）"
+   "status": "HUMAN_REVIEW_REQUIRED"
   },
   {
    "task_id": "mortgage-note",
@@ -1553,7 +1540,7 @@
    "owner": null,
    "checks": {
     "sources_ge2": true,
-    "sources_target6": false,
+    "sources_target6": true,
     "evidence_ge1": true,
     "evidence_target3": true,
     "sources_have_url_date": true,
@@ -1565,28 +1552,23 @@
     "law_tax": true,
     "min_capital_known": false,
     "model_or_na": true,
-    "intl_searched": false,
-    "intl_2markets": false,
-    "intl_cases": false,
+    "intl_searched": true,
+    "intl_2markets": true,
+    "intl_cases": true,
     "image": true,
     "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
    "warnings": [
-    "sources_target6",
-    "min_capital_known",
-    "intl_searched",
-    "intl_2markets",
-    "intl_cases"
+    "min_capital_known"
    ],
-   "page_chars": 3852,
-   "source_count": 3,
-   "evidence_count": 3,
-   "intl_cases": 0,
+   "page_chars": 6279,
+   "source_count": 7,
+   "evidence_count": 7,
+   "intl_cases": 1,
    "credibility": "B",
-   "status": "BLOCKED",
-   "blocker": "國際市場搜尋待補（本輪 WebSearch 額度用盡）"
+   "status": "HUMAN_REVIEW_REQUIRED"
   },
   {
    "task_id": "whole-unit-rental",
@@ -2489,7 +2471,7 @@
    "owner": null,
    "checks": {
     "sources_ge2": true,
-    "sources_target6": false,
+    "sources_target6": true,
     "evidence_ge1": true,
     "evidence_target3": true,
     "sources_have_url_date": true,
@@ -2501,28 +2483,23 @@
     "law_tax": true,
     "min_capital_known": false,
     "model_or_na": true,
-    "intl_searched": false,
-    "intl_2markets": false,
-    "intl_cases": false,
+    "intl_searched": true,
+    "intl_2markets": true,
+    "intl_cases": true,
     "image": true,
     "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
    "warnings": [
-    "sources_target6",
-    "min_capital_known",
-    "intl_searched",
-    "intl_2markets",
-    "intl_cases"
+    "min_capital_known"
    ],
-   "page_chars": 3838,
-   "source_count": 3,
-   "evidence_count": 3,
-   "intl_cases": 0,
+   "page_chars": 6922,
+   "source_count": 8,
+   "evidence_count": 9,
+   "intl_cases": 2,
    "credibility": "A",
-   "status": "BLOCKED",
-   "blocker": "國際市場搜尋待補（本輪 WebSearch 額度用盡）"
+   "status": "HUMAN_REVIEW_REQUIRED"
   },
   {
    "task_id": "building-land-lease",
@@ -2666,26 +2643,21 @@
     "law_tax": true,
     "min_capital_known": true,
     "model_or_na": true,
-    "intl_searched": false,
-    "intl_2markets": false,
-    "intl_cases": false,
+    "intl_searched": true,
+    "intl_2markets": true,
+    "intl_cases": true,
     "image": true,
     "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
-   "warnings": [
-    "intl_searched",
-    "intl_2markets",
-    "intl_cases"
-   ],
-   "page_chars": 5765,
-   "source_count": 6,
-   "evidence_count": 8,
-   "intl_cases": 0,
+   "warnings": [],
+   "page_chars": 8015,
+   "source_count": 10,
+   "evidence_count": 13,
+   "intl_cases": 1,
    "credibility": "A",
-   "status": "BLOCKED",
-   "blocker": "國際市場搜尋待補（本輪 WebSearch 額度用盡）"
+   "status": "HUMAN_REVIEW_REQUIRED"
   },
   {
    "task_id": "rooftop-telecom-site",
@@ -2697,7 +2669,7 @@
    "owner": null,
    "checks": {
     "sources_ge2": true,
-    "sources_target6": false,
+    "sources_target6": true,
     "evidence_ge1": true,
     "evidence_target3": true,
     "sources_have_url_date": true,
@@ -2709,28 +2681,23 @@
     "law_tax": true,
     "min_capital_known": false,
     "model_or_na": true,
-    "intl_searched": false,
-    "intl_2markets": false,
-    "intl_cases": false,
+    "intl_searched": true,
+    "intl_2markets": true,
+    "intl_cases": true,
     "image": true,
     "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
    "warnings": [
-    "sources_target6",
-    "min_capital_known",
-    "intl_searched",
-    "intl_2markets",
-    "intl_cases"
+    "min_capital_known"
    ],
-   "page_chars": 4008,
-   "source_count": 3,
-   "evidence_count": 3,
-   "intl_cases": 0,
+   "page_chars": 6587,
+   "source_count": 6,
+   "evidence_count": 7,
+   "intl_cases": 1,
    "credibility": "A",
-   "status": "BLOCKED",
-   "blocker": "國際市場搜尋待補（本輪 WebSearch 額度用盡）"
+   "status": "HUMAN_REVIEW_REQUIRED"
   },
   {
    "task_id": "billboard-wall",
@@ -2782,7 +2749,7 @@
    "owner": null,
    "checks": {
     "sources_ge2": true,
-    "sources_target6": false,
+    "sources_target6": true,
     "evidence_ge1": true,
     "evidence_target3": true,
     "sources_have_url_date": true,
@@ -2794,27 +2761,21 @@
     "law_tax": true,
     "min_capital_known": true,
     "model_or_na": true,
-    "intl_searched": false,
-    "intl_2markets": false,
-    "intl_cases": false,
+    "intl_searched": true,
+    "intl_2markets": true,
+    "intl_cases": true,
     "image": true,
     "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
-   "warnings": [
-    "sources_target6",
-    "intl_searched",
-    "intl_2markets",
-    "intl_cases"
-   ],
-   "page_chars": 3995,
-   "source_count": 3,
-   "evidence_count": 3,
-   "intl_cases": 0,
+   "warnings": [],
+   "page_chars": 6439,
+   "source_count": 10,
+   "evidence_count": 8,
+   "intl_cases": 1,
    "credibility": "B",
-   "status": "BLOCKED",
-   "blocker": "國際市場搜尋待補（本輪 WebSearch 額度用盡）"
+   "status": "HUMAN_REVIEW_REQUIRED"
   },
   {
    "task_id": "vacant-land-lease",
@@ -2889,7 +2850,7 @@
    "warnings": [
     "intl_2markets"
    ],
-   "page_chars": 7066,
+   "page_chars": 7080,
    "source_count": 8,
    "evidence_count": 10,
    "intl_cases": 1,
@@ -2906,9 +2867,9 @@
    "owner": null,
    "checks": {
     "sources_ge2": true,
-    "sources_target6": false,
+    "sources_target6": true,
     "evidence_ge1": true,
-    "evidence_target3": false,
+    "evidence_target3": true,
     "sources_have_url_date": true,
     "stress_test": true,
     "faq": true,
@@ -2918,29 +2879,23 @@
     "law_tax": true,
     "min_capital_known": false,
     "model_or_na": true,
-    "intl_searched": false,
-    "intl_2markets": false,
-    "intl_cases": false,
+    "intl_searched": true,
+    "intl_2markets": true,
+    "intl_cases": true,
     "image": true,
     "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
    "warnings": [
-    "sources_target6",
-    "evidence_target3",
-    "min_capital_known",
-    "intl_searched",
-    "intl_2markets",
-    "intl_cases"
+    "min_capital_known"
    ],
-   "page_chars": 3716,
-   "source_count": 2,
-   "evidence_count": 2,
-   "intl_cases": 0,
+   "page_chars": 6783,
+   "source_count": 8,
+   "evidence_count": 7,
+   "intl_cases": 1,
    "credibility": "B",
-   "status": "BLOCKED",
-   "blocker": "國際市場搜尋待補（本輪 WebSearch 額度用盡）"
+   "status": "HUMAN_REVIEW_REQUIRED"
   },
   {
    "task_id": "mini-storage",
@@ -2975,7 +2930,7 @@
    "warnings": [
     "min_capital_known"
    ],
-   "page_chars": 4941,
+   "page_chars": 4955,
    "source_count": 6,
    "evidence_count": 5,
    "intl_cases": 1,
@@ -3004,9 +2959,9 @@
     "law_tax": true,
     "min_capital_known": false,
     "model_or_na": true,
-    "intl_searched": false,
-    "intl_2markets": false,
-    "intl_cases": false,
+    "intl_searched": true,
+    "intl_2markets": true,
+    "intl_cases": true,
     "image": true,
     "depth_1500": true,
     "not_reviewed_flag": true
@@ -3014,18 +2969,14 @@
    "missing": [],
    "warnings": [
     "sources_target6",
-    "min_capital_known",
-    "intl_searched",
-    "intl_2markets",
-    "intl_cases"
+    "min_capital_known"
    ],
-   "page_chars": 3752,
-   "source_count": 3,
-   "evidence_count": 3,
-   "intl_cases": 0,
+   "page_chars": 5461,
+   "source_count": 4,
+   "evidence_count": 6,
+   "intl_cases": 1,
    "credibility": "C",
-   "status": "BLOCKED",
-   "blocker": "國際市場搜尋待補（本輪 WebSearch 額度用盡）"
+   "status": "HUMAN_REVIEW_REQUIRED"
   },
   {
    "task_id": "shared-studio",
@@ -3039,7 +2990,7 @@
     "sources_ge2": true,
     "sources_target6": false,
     "evidence_ge1": true,
-    "evidence_target3": false,
+    "evidence_target3": true,
     "sources_have_url_date": true,
     "stress_test": true,
     "faq": true,
@@ -3049,9 +3000,9 @@
     "law_tax": true,
     "min_capital_known": false,
     "model_or_na": true,
-    "intl_searched": false,
+    "intl_searched": true,
     "intl_2markets": false,
-    "intl_cases": false,
+    "intl_cases": true,
     "image": true,
     "depth_1500": true,
     "not_reviewed_flag": true
@@ -3059,19 +3010,15 @@
    "missing": [],
    "warnings": [
     "sources_target6",
-    "evidence_target3",
     "min_capital_known",
-    "intl_searched",
-    "intl_2markets",
-    "intl_cases"
+    "intl_2markets"
    ],
-   "page_chars": 3647,
-   "source_count": 2,
-   "evidence_count": 2,
-   "intl_cases": 0,
+   "page_chars": 5664,
+   "source_count": 3,
+   "evidence_count": 5,
+   "intl_cases": 1,
    "credibility": "C",
-   "status": "BLOCKED",
-   "blocker": "國際市場搜尋待補（本輪 WebSearch 額度用盡）"
+   "status": "HUMAN_REVIEW_REQUIRED"
   },
   {
    "task_id": "taiwan-reits",
@@ -3106,7 +3053,7 @@
    "warnings": [
     "min_capital_known"
    ],
-   "page_chars": 6609,
+   "page_chars": 6623,
    "source_count": 9,
    "evidence_count": 9,
    "intl_cases": 1,
@@ -4803,7 +4750,7 @@
     "min_capital_known",
     "intl_2markets"
    ],
-   "page_chars": 4362,
+   "page_chars": 4355,
    "source_count": 5,
    "evidence_count": 4,
    "intl_cases": 1,
@@ -5010,7 +4957,7 @@
    "warnings": [
     "sources_target6"
    ],
-   "page_chars": 6500,
+   "page_chars": 6527,
    "source_count": 3,
    "evidence_count": 5,
    "intl_cases": 1,
@@ -5052,7 +4999,7 @@
     "min_capital_known",
     "intl_2markets"
    ],
-   "page_chars": 4381,
+   "page_chars": 4408,
    "source_count": 4,
    "evidence_count": 3,
    "intl_cases": 1,
@@ -5090,7 +5037,7 @@
    },
    "missing": [],
    "warnings": [],
-   "page_chars": 6730,
+   "page_chars": 6757,
    "source_count": 7,
    "evidence_count": 7,
    "intl_cases": 1,
@@ -5119,27 +5066,23 @@
     "law_tax": true,
     "min_capital_known": false,
     "model_or_na": true,
-    "intl_searched": false,
-    "intl_2markets": false,
-    "intl_cases": false,
+    "intl_searched": true,
+    "intl_2markets": true,
+    "intl_cases": true,
     "image": true,
     "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
    "warnings": [
-    "min_capital_known",
-    "intl_searched",
-    "intl_2markets",
-    "intl_cases"
+    "min_capital_known"
    ],
-   "page_chars": 6358,
-   "source_count": 8,
-   "evidence_count": 10,
-   "intl_cases": 0,
+   "page_chars": 8702,
+   "source_count": 12,
+   "evidence_count": 13,
+   "intl_cases": 1,
    "credibility": "A",
-   "status": "BLOCKED",
-   "blocker": "國際市場搜尋待補（本輪 WebSearch 額度用盡）"
+   "status": "HUMAN_REVIEW_REQUIRED"
   },
   {
    "task_id": "automated-coffee-kiosk",
@@ -5151,9 +5094,9 @@
    "owner": null,
    "checks": {
     "sources_ge2": true,
-    "sources_target6": false,
+    "sources_target6": true,
     "evidence_ge1": true,
-    "evidence_target3": false,
+    "evidence_target3": true,
     "sources_have_url_date": true,
     "stress_test": true,
     "faq": true,
@@ -5161,10 +5104,10 @@
     "pros_cons": true,
     "failures": true,
     "law_tax": true,
-    "min_capital_known": false,
+    "min_capital_known": true,
     "model_or_na": true,
-    "intl_searched": false,
-    "intl_2markets": false,
+    "intl_searched": true,
+    "intl_2markets": true,
     "intl_cases": false,
     "image": true,
     "depth_1500": true,
@@ -5172,20 +5115,14 @@
    },
    "missing": [],
    "warnings": [
-    "sources_target6",
-    "evidence_target3",
-    "min_capital_known",
-    "intl_searched",
-    "intl_2markets",
     "intl_cases"
    ],
-   "page_chars": 3464,
-   "source_count": 2,
-   "evidence_count": 2,
+   "page_chars": 5196,
+   "source_count": 6,
+   "evidence_count": 5,
    "intl_cases": 0,
    "credibility": "B",
-   "status": "BLOCKED",
-   "blocker": "國際市場搜尋待補（本輪 WebSearch 額度用盡）"
+   "status": "HUMAN_REVIEW_REQUIRED"
   },
   {
    "task_id": "water-refill-station",
@@ -5220,7 +5157,7 @@
    "warnings": [
     "min_capital_known"
    ],
-   "page_chars": 6083,
+   "page_chars": 6137,
    "source_count": 6,
    "evidence_count": 8,
    "intl_cases": 1,
@@ -5260,7 +5197,7 @@
    "warnings": [
     "min_capital_known"
    ],
-   "page_chars": 6196,
+   "page_chars": 6223,
    "source_count": 6,
    "evidence_count": 8,
    "intl_cases": 1,
@@ -5301,7 +5238,7 @@
     "min_capital_known",
     "intl_2markets"
    ],
-   "page_chars": 4797,
+   "page_chars": 4824,
    "source_count": 7,
    "evidence_count": 5,
    "intl_cases": 1,
@@ -5341,7 +5278,7 @@
    "warnings": [
     "min_capital_known"
    ],
-   "page_chars": 6229,
+   "page_chars": 6256,
    "source_count": 6,
    "evidence_count": 8,
    "intl_cases": 1,
@@ -5382,7 +5319,7 @@
     "min_capital_known",
     "intl_2markets"
    ],
-   "page_chars": 4585,
+   "page_chars": 4612,
    "source_count": 6,
    "evidence_count": 4,
    "intl_cases": 1,
@@ -5405,34 +5342,29 @@
     "sources_have_url_date": true,
     "stress_test": true,
     "faq": true,
-    "steps": false,
+    "steps": true,
     "pros_cons": true,
     "failures": true,
     "law_tax": true,
     "min_capital_known": true,
     "model_or_na": true,
-    "intl_searched": false,
-    "intl_2markets": false,
-    "intl_cases": false,
+    "intl_searched": true,
+    "intl_2markets": true,
+    "intl_cases": true,
     "image": true,
     "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
    "warnings": [
-    "sources_target6",
-    "steps",
-    "intl_searched",
-    "intl_2markets",
-    "intl_cases"
+    "sources_target6"
    ],
-   "page_chars": 3576,
-   "source_count": 3,
-   "evidence_count": 3,
-   "intl_cases": 0,
+   "page_chars": 6485,
+   "source_count": 5,
+   "evidence_count": 8,
+   "intl_cases": 2,
    "credibility": "B",
-   "status": "BLOCKED",
-   "blocker": "國際市場搜尋待補（本輪 WebSearch 額度用盡）"
+   "status": "HUMAN_REVIEW_REQUIRED"
   },
   {
    "task_id": "rooftop-solar-fit",
@@ -5456,26 +5388,21 @@
     "law_tax": true,
     "min_capital_known": true,
     "model_or_na": true,
-    "intl_searched": false,
-    "intl_2markets": false,
-    "intl_cases": false,
+    "intl_searched": true,
+    "intl_2markets": true,
+    "intl_cases": true,
     "image": true,
     "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
-   "warnings": [
-    "intl_searched",
-    "intl_2markets",
-    "intl_cases"
-   ],
-   "page_chars": 6589,
-   "source_count": 9,
-   "evidence_count": 10,
-   "intl_cases": 0,
+   "warnings": [],
+   "page_chars": 8910,
+   "source_count": 13,
+   "evidence_count": 14,
+   "intl_cases": 1,
    "credibility": "B",
-   "status": "BLOCKED",
-   "blocker": "國際市場搜尋待補（本輪 WebSearch 額度用盡）"
+   "status": "HUMAN_REVIEW_REQUIRED"
   },
   {
    "task_id": "ground-mounted-solar",
@@ -5528,7 +5455,7 @@
    "owner": null,
    "checks": {
     "sources_ge2": true,
-    "sources_target6": false,
+    "sources_target6": true,
     "evidence_ge1": true,
     "evidence_target3": true,
     "sources_have_url_date": true,
@@ -5540,27 +5467,21 @@
     "law_tax": true,
     "min_capital_known": true,
     "model_or_na": true,
-    "intl_searched": false,
-    "intl_2markets": false,
-    "intl_cases": false,
+    "intl_searched": true,
+    "intl_2markets": true,
+    "intl_cases": true,
     "image": true,
     "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
-   "warnings": [
-    "sources_target6",
-    "intl_searched",
-    "intl_2markets",
-    "intl_cases"
-   ],
-   "page_chars": 3792,
-   "source_count": 4,
-   "evidence_count": 4,
-   "intl_cases": 0,
+   "warnings": [],
+   "page_chars": 6221,
+   "source_count": 6,
+   "evidence_count": 9,
+   "intl_cases": 2,
    "credibility": "A",
-   "status": "BLOCKED",
-   "blocker": "國際市場搜尋待補（本輪 WebSearch 額度用盡）"
+   "status": "HUMAN_REVIEW_REQUIRED"
   },
   {
    "task_id": "energy-storage",
@@ -5659,7 +5580,7 @@
     "sources_ge2": true,
     "sources_target6": false,
     "evidence_ge1": true,
-    "evidence_target3": false,
+    "evidence_target3": true,
     "sources_have_url_date": true,
     "stress_test": true,
     "faq": true,
@@ -5669,28 +5590,23 @@
     "law_tax": true,
     "min_capital_known": true,
     "model_or_na": true,
-    "intl_searched": false,
-    "intl_2markets": false,
-    "intl_cases": false,
+    "intl_searched": true,
+    "intl_2markets": true,
+    "intl_cases": true,
     "image": true,
     "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
    "warnings": [
-    "sources_target6",
-    "evidence_target3",
-    "intl_searched",
-    "intl_2markets",
-    "intl_cases"
+    "sources_target6"
    ],
-   "page_chars": 3508,
-   "source_count": 2,
-   "evidence_count": 2,
-   "intl_cases": 0,
+   "page_chars": 5879,
+   "source_count": 5,
+   "evidence_count": 7,
+   "intl_cases": 1,
    "credibility": "B",
-   "status": "BLOCKED",
-   "blocker": "國際市場搜尋待補（本輪 WebSearch 額度用盡）"
+   "status": "HUMAN_REVIEW_REQUIRED"
   },
   {
    "task_id": "small-hydro",
@@ -5748,15 +5664,15 @@
     "sources_have_url_date": true,
     "stress_test": true,
     "faq": true,
-    "steps": false,
+    "steps": true,
     "pros_cons": true,
     "failures": true,
     "law_tax": true,
     "min_capital_known": false,
     "model_or_na": true,
-    "intl_searched": false,
+    "intl_searched": true,
     "intl_2markets": false,
-    "intl_cases": false,
+    "intl_cases": true,
     "image": true,
     "depth_1500": true,
     "not_reviewed_flag": true
@@ -5764,19 +5680,15 @@
    "missing": [],
    "warnings": [
     "sources_target6",
-    "steps",
     "min_capital_known",
-    "intl_searched",
-    "intl_2markets",
-    "intl_cases"
+    "intl_2markets"
    ],
-   "page_chars": 3532,
-   "source_count": 3,
-   "evidence_count": 3,
-   "intl_cases": 0,
+   "page_chars": 5981,
+   "source_count": 5,
+   "evidence_count": 8,
+   "intl_cases": 2,
    "credibility": "A",
-   "status": "BLOCKED",
-   "blocker": "國際市場搜尋待補（本輪 WebSearch 額度用盡）"
+   "status": "HUMAN_REVIEW_REQUIRED"
   },
   {
    "task_id": "energy-performance-contract",
@@ -5800,9 +5712,9 @@
     "law_tax": true,
     "min_capital_known": false,
     "model_or_na": true,
-    "intl_searched": false,
+    "intl_searched": true,
     "intl_2markets": false,
-    "intl_cases": false,
+    "intl_cases": true,
     "image": true,
     "depth_1500": true,
     "not_reviewed_flag": true
@@ -5811,17 +5723,14 @@
    "warnings": [
     "sources_target6",
     "min_capital_known",
-    "intl_searched",
-    "intl_2markets",
-    "intl_cases"
+    "intl_2markets"
    ],
-   "page_chars": 3537,
-   "source_count": 3,
-   "evidence_count": 3,
-   "intl_cases": 0,
+   "page_chars": 6130,
+   "source_count": 4,
+   "evidence_count": 9,
+   "intl_cases": 2,
    "credibility": "A",
-   "status": "BLOCKED",
-   "blocker": "國際市場搜尋待補（本輪 WebSearch 額度用盡）"
+   "status": "HUMAN_REVIEW_REQUIRED"
   },
   {
    "task_id": "renewable-energy-certificates",
@@ -5833,7 +5742,7 @@
    "owner": null,
    "checks": {
     "sources_ge2": true,
-    "sources_target6": false,
+    "sources_target6": true,
     "evidence_ge1": true,
     "evidence_target3": true,
     "sources_have_url_date": true,
@@ -5845,28 +5754,23 @@
     "law_tax": true,
     "min_capital_known": false,
     "model_or_na": true,
-    "intl_searched": false,
-    "intl_2markets": false,
-    "intl_cases": false,
+    "intl_searched": true,
+    "intl_2markets": true,
+    "intl_cases": true,
     "image": true,
     "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
    "warnings": [
-    "sources_target6",
-    "min_capital_known",
-    "intl_searched",
-    "intl_2markets",
-    "intl_cases"
+    "min_capital_known"
    ],
-   "page_chars": 3407,
-   "source_count": 3,
-   "evidence_count": 3,
-   "intl_cases": 0,
+   "page_chars": 6090,
+   "source_count": 6,
+   "evidence_count": 9,
+   "intl_cases": 2,
    "credibility": "A",
-   "status": "BLOCKED",
-   "blocker": "國際市場搜尋待補（本輪 WebSearch 額度用盡）"
+   "status": "HUMAN_REVIEW_REQUIRED"
   },
   {
    "task_id": "farm-machinery-rental",
@@ -6129,7 +6033,7 @@
     "intl_2markets",
     "intl_cases"
    ],
-   "page_chars": 3417,
+   "page_chars": 3405,
    "source_count": 2,
    "evidence_count": 2,
    "intl_cases": 0,
@@ -6348,7 +6252,7 @@
    },
    "missing": [],
    "warnings": [],
-   "page_chars": 7847,
+   "page_chars": 7828,
    "source_count": 10,
    "evidence_count": 9,
    "intl_cases": 4,
@@ -8363,9 +8267,9 @@
     "law_tax": true,
     "min_capital_known": false,
     "model_or_na": true,
-    "intl_searched": false,
-    "intl_2markets": false,
-    "intl_cases": false,
+    "intl_searched": true,
+    "intl_2markets": true,
+    "intl_cases": true,
     "image": true,
     "depth_1500": true,
     "not_reviewed_flag": true
@@ -8373,18 +8277,14 @@
    "missing": [],
    "warnings": [
     "sources_target6",
-    "min_capital_known",
-    "intl_searched",
-    "intl_2markets",
-    "intl_cases"
+    "min_capital_known"
    ],
-   "page_chars": 3760,
-   "source_count": 3,
-   "evidence_count": 3,
-   "intl_cases": 0,
+   "page_chars": 6282,
+   "source_count": 5,
+   "evidence_count": 8,
+   "intl_cases": 2,
    "credibility": "A",
-   "status": "BLOCKED",
-   "blocker": "國際市場搜尋待補（本輪 WebSearch 額度用盡）"
+   "status": "HUMAN_REVIEW_REQUIRED"
   },
   {
    "task_id": "labor-pension-monthly",
@@ -8408,9 +8308,9 @@
     "law_tax": true,
     "min_capital_known": false,
     "model_or_na": true,
-    "intl_searched": false,
-    "intl_2markets": false,
-    "intl_cases": false,
+    "intl_searched": true,
+    "intl_2markets": true,
+    "intl_cases": true,
     "image": true,
     "depth_1500": true,
     "not_reviewed_flag": true
@@ -8418,18 +8318,14 @@
    "missing": [],
    "warnings": [
     "sources_target6",
-    "min_capital_known",
-    "intl_searched",
-    "intl_2markets",
-    "intl_cases"
+    "min_capital_known"
    ],
-   "page_chars": 3700,
-   "source_count": 3,
-   "evidence_count": 3,
-   "intl_cases": 0,
+   "page_chars": 6499,
+   "source_count": 5,
+   "evidence_count": 10,
+   "intl_cases": 2,
    "credibility": "A",
-   "status": "BLOCKED",
-   "blocker": "國際市場搜尋待補（本輪 WebSearch 額度用盡）"
+   "status": "HUMAN_REVIEW_REQUIRED"
   },
   {
    "task_id": "labor-insurance-old-age-pension",
@@ -8441,7 +8337,7 @@
    "owner": null,
    "checks": {
     "sources_ge2": true,
-    "sources_target6": false,
+    "sources_target6": true,
     "evidence_ge1": true,
     "evidence_target3": true,
     "sources_have_url_date": true,
@@ -8453,28 +8349,23 @@
     "law_tax": true,
     "min_capital_known": false,
     "model_or_na": true,
-    "intl_searched": false,
-    "intl_2markets": false,
-    "intl_cases": false,
+    "intl_searched": true,
+    "intl_2markets": true,
+    "intl_cases": true,
     "image": true,
     "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
    "warnings": [
-    "sources_target6",
-    "min_capital_known",
-    "intl_searched",
-    "intl_2markets",
-    "intl_cases"
+    "min_capital_known"
    ],
-   "page_chars": 3714,
-   "source_count": 3,
-   "evidence_count": 3,
-   "intl_cases": 0,
+   "page_chars": 7069,
+   "source_count": 7,
+   "evidence_count": 9,
+   "intl_cases": 2,
    "credibility": "B",
-   "status": "BLOCKED",
-   "blocker": "國際市場搜尋待補（本輪 WebSearch 額度用盡）"
+   "status": "HUMAN_REVIEW_REQUIRED"
   },
   {
    "task_id": "national-pension",
@@ -8486,7 +8377,7 @@
    "owner": null,
    "checks": {
     "sources_ge2": true,
-    "sources_target6": false,
+    "sources_target6": true,
     "evidence_ge1": true,
     "evidence_target3": true,
     "sources_have_url_date": true,
@@ -8498,28 +8389,23 @@
     "law_tax": true,
     "min_capital_known": false,
     "model_or_na": true,
-    "intl_searched": false,
-    "intl_2markets": false,
-    "intl_cases": false,
+    "intl_searched": true,
+    "intl_2markets": true,
+    "intl_cases": true,
     "image": true,
     "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
    "warnings": [
-    "sources_target6",
-    "min_capital_known",
-    "intl_searched",
-    "intl_2markets",
-    "intl_cases"
+    "min_capital_known"
    ],
-   "page_chars": 3689,
-   "source_count": 3,
-   "evidence_count": 3,
-   "intl_cases": 0,
+   "page_chars": 5942,
+   "source_count": 6,
+   "evidence_count": 7,
+   "intl_cases": 1,
    "credibility": "B",
-   "status": "BLOCKED",
-   "blocker": "國際市場搜尋待補（本輪 WebSearch 額度用盡）"
+   "status": "HUMAN_REVIEW_REQUIRED"
   },
   {
    "task_id": "fixed-coupon-note",
