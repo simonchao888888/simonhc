@@ -1,10 +1,10 @@
 # 阻塞與待辦（V10，2026-12-13；由 gen_tasks.py 狀態整理）
 
-## B1 國際比較搜尋待補（2026-12-19 13:41 更新：剩 30 個模式，原 74 個）
+## B1 國際比較搜尋待補（2026-12-19 15:41 更新：剩 6 個模式，原 74 個）
 本輪所有研究代理人共用的 WebSearch 額度（200 次）用完，以下模式的國際搜尋紀錄如實記為「尚未搜尋」，研究頁顯示「待補搜」。沒有編造任何搜尋紀錄或案例。
 **解法**：Simon 傳下一則訊息開新一輪，執行 `python3 scripts/passive_income/v10/run_research_queue.py --status BLOCKED --batch 10` 分批補搜。
 
-模式（BLOCKED，其餘通過自動門檻）：luxury-car-rental、scooter-rental、e-bike-rental、farm-machinery-rental、greenhouse-lease、smart-farm-equipment、cold-storage-rental、orchard-rights、aquaculture-facility、agri-processing-equipment、irrigation-equipment、drying-equipment、font-licensing、industrial-design-licensing、youtube-channel、website-ads、affiliate-marketing、podcast、domain-leasing、e-commerce-revenue-share、private-equity、franchise-royalties、operating-rights-licensing、crypto-staking、crypto-lending、defi-yield、validator-node、covered-call、cash-secured-put、option-income-etf
+模式（BLOCKED，其餘通過自動門檻）：orchard-rights、font-licensing、industrial-design-licensing、podcast、e-commerce-revenue-share、operating-rights-licensing
 
 ## B2 來源少於 2 個（QA_FAILED，10 篇）— 已解決（2026-12-19，QA_FAILED=0）
 bond-lending、building-land-lease、billboard-wall、land-lease、container-leasing、lighting-rental、self-service-pet-wash、small-hydro、agribusiness-equity、private-company-equity。需在下一輪搜尋時補第二個獨立來源；在補齊前頁面維持研究初稿、不進排名。

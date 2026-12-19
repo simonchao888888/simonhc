@@ -10,8 +10,8 @@
  },
  "hard_failures": {},
  "warnings": {
-  "min_capital_known": 169,
-  "sources_target6": 107,
+  "min_capital_known": 167,
+  "sources_target6": 106,
   "evidence_target3": 15,
   "intl_2markets": 29,
   "steps": 2,
@@ -19,7 +19,12 @@
   "intl_searched": 6
  },
  "reviewed_by_simon": 0,
- "page_chars": "未測（尚未建置）",
+ "page_chars": {
+  "min": 3504,
+  "median": 5476,
+  "max": 9679,
+  "measured": 209
+ },
  "global_cases": 318,
  "modes_intl_pending": 6
 }

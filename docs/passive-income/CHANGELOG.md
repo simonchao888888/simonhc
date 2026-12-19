@@ -1,5 +1,31 @@
 # CHANGELOG
 
+## 2026-12-19 15:41 自動衝刺（第 3 次）
+- 進度：QA_FAILED 0 → 0、BLOCKED 30 → 6、HUMAN_REVIEW_REQUIRED 179 → 203；來源不足 6 個的頁 128 → 106，證據不足 3 筆的頁 25 → 15。
+- 研究 24 頁（重寫運作方式、台灣現況、成本、稅務、法規、失敗情境、步驟，並補國際比較），另補 car-rental 設立門檻：
+  - 車輛、農機、冷藏：luxury-car-rental、scooter-rental、e-bike-rental、farm-machinery-rental、cold-storage-rental、greenhouse-lease
+  - 農業設備與加盟：smart-farm-equipment、aquaculture-facility、agri-processing-equipment、irrigation-equipment、drying-equipment、franchise-royalties
+  - 流量與選擇權：youtube-channel、website-ads、blog-affiliate、domain-leasing、covered-call、cash-secured-put
+  - 選擇權 ETF、私募與加密資產：option-income-etf、private-equity、crypto-staking、crypto-lending、defi-yield、validator-node
+- 新增來源 42 個、案例 29 筆（全站 289 → 318）。網路查詢 98 次（單次上限 100）。
+- 更正：
+  - 台灣股票選擇權到期付現金差額，不會自動交股或接股（兩個選擇權頁原文有誤）。
+  - 小客車租賃業門檻補上條文數字：乙種資本額 500 萬元、全新車 10 輛以上；甲種 5,000 萬元、100 輛以上（審核細則 2026/8/31 修正版）。
+  - 私募基金 99 人上限是逐檔申請核准後可突破，不是全面取消；該媒體來源由 A 級改為 B 級。
+  - 賣幣價差改為「財政部報告視為財產交易所得」；補上虛擬資產服務法 2026/7/22 公布、施行日另定，以及借貸商草案門檻。
+  - 驗證節點的離線扣款與罰沒分開說明；單一驗證者上限可到 2,048 ETH。
+  - 溫網室造價與環控、水養液補助是 114 年災後重建計畫，不是常態補助；魚塭常見資金由 0 改為未揭露；部落格最低資金 3,000 元沒有依據，改為未揭露。
+  - 「流量與商業權利」分類的共同成本與風險文字，補上股權與加盟的情況（原本只寫內容平台）。
+- 示意圖：目視複核本次相關頁 14 張照片，更換 2 張（開放授權，作者與授權已登錄）：greenhouse-lease、e-bike-rental。全站 209 張仍為全數稽核過。
+  - 沒有更合適的開放授權圖、暫留原圖：scooter-rental（試換後撤回）、luxury-car-rental、agri-processing-equipment（更正替代文字為魚類加工機械，列為通用示意）。
+- 查不到（7 天內不重查）：
+  - 自用車出租罰則；豪華車日租、機車出租率與店家數；全國代耕費率；農用溫室租金；小型冷庫造價。
+  - 農業部 115 年農機補助基準、初級加工場設備補助上限；代烘、代工、灌溉設備出租行情；全國魚塭租金與公有魚塭標租價；台灣權利金率統計。
+  - 公平會薦證廣告裁罰金額、期交稅率原文、網紅所得稅細則；台灣個股選擇權成交量；BXM 最大回撤；.tw 網域租賃成交。
+  - 合格投資人資產門檻；三檔台灣選擇權 ETF 的權利金占比與費率；BlockFi 清償率；質押獎勵與借貸利息課稅；歷年罰沒數量。
+- 待補搜：youtube-channel、cold-storage-rental、defi-yield、validator-node 國際比較只搜到一個市場。
+- 待人工複核：新來源的數字多取自網頁擷取摘要，未逐字核對原文；稅務與部分法規段落沒有新來源，只寫方向；借貸的幣可能不受客戶資產隔離保護，是本站對虛擬資產服務法第 6、18 條的解讀；愛荷華代作業收費是 2017 年舊資料；愛莉莎莎廣告收入是 2022 年自述。
+
 ## 2026-12-19 13:41 自動衝刺（第 2 次）
 - 進度：QA_FAILED 0 → 0、BLOCKED 54 → 30、HUMAN_REVIEW_REQUIRED 155 → 179；來源不足 6 個的頁 139 → 128。
 - 研究 24 頁（重寫運作方式、台灣現況、成本、稅務、法規、失敗情境、步驟，並補國際比較）：
