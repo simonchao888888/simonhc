@@ -333,7 +333,7 @@
   "image_key": "k-room-rental",
   "image": "/pi-img/k-room-rental-640.webp",
   "kind": "photo",
-  "audit_status": "PASS"
+  "audit_status": "GENERIC"
  },
  "student-housing": {
   "income_name": "學生宿舍",
@@ -909,7 +909,7 @@
   "image_key": "k-appliance-rental",
   "image": "/pi-img/k-appliance-rental-640.webp",
   "kind": "photo",
-  "audit_status": "PASS"
+  "audit_status": "GENERIC"
  },
  "furniture-rental": {
   "income_name": "家具出租",

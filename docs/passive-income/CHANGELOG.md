@@ -1,5 +1,46 @@
 # CHANGELOG
 
+## 2026-12-19 23:41 自動衝刺（第 7 次）
+- 進度：QA_FAILED 0 → 0、BLOCKED 0 → 0、HUMAN_REVIEW_REQUIRED 209 → 209；來源不足 6 個的頁 37 → 23，國際比較未達 2 個市場 14 → 9，國際案例不足 1 → 1，資金門檻未知 161 → 163（台股與郵局的 1,000 元沒有依據，改為未揭露）。
+- 研究 24 頁（重寫運作方式、台灣現況、成本、稅務、法規、失敗情境、步驟），另更新 twd-deposit：
+  - 出租與空間：suite-subletting、room-rental、office-rental、logistics-warehouse、coworking-space、sublease-master
+  - 時租與自助：photo-studio-rental、meeting-room-by-the-hour、appliance-rental、unmanned-store、self-service-parking-lot、ground-mounted-solar
+  - 軟體與授權：mobile-app、browser-extension、stock-footage、character-ip-licensing、technology-transfer、music-royalties
+  - 金融：principal-protected-note、post-office-time-savings、infrastructure-fund、business-development-company、us-treasury、taiwan-stock-dividends
+- 新增來源 46 個、案例 26 筆（全站 403 → 429），新增或更新事實 117 筆。網路查詢 100 次（單次上限 100）。
+- 更正：
+  - 台股股利：舊問答寫「稅率 30% 以上通常選 28% 分開計稅」是錯的。30% 的人在 8 萬元抵減額用完前，合併約 21.5%，比 28% 低。
+  - 央行 12/17 升息半碼（重貼現率 2.125%）、聯準會 12/9 升息一碼（4.00%~4.25%）：更新定存、郵局、BDC、美國公債頁與洞察頁；台灣 CPI 預測改 2.07%。
+  - 郵局儲金有參加存款保險，三種儲金本息合計最高保障 300 萬元，不是政府無上限擔保。
+  - 地面光電改用 115 年度費率每度 3.5037 元，補上光電三法的環評門檻與禁設區。
+  - Google Play 抽成不是全球通用 15%／30%，改為分區說明；Shutterstock 2027 年起一般投稿者 15%。
+  - 二房東試算：問答的每房 8,000 元改為與試算一致的 9,500 元（一年虧 15,600 元，10,000 元打平）；資金缺口「逾百億」只看過標題，改為兆基事件可核對的內容。
+  - 無人商店：Amazon 關閉的 72 家是 57 家 Fresh 超市加 15 家 Go；停車場補上臨時停車場不適用地價稅 10‰。
+  - 刪除沒有來源的說法：商辦一層數千萬至數億元、倉庫多為數億至數十億元、共享辦公室數百萬元起、攝影棚數十萬元起、基礎建設基金下跌 15%~25% 等。
+- 示意圖：目視複核本次 24 頁（13 張照片、11 張流程圖）。
+  - 更換 3 張（開放授權，作者與授權已登錄）：photo-studio-rental（原圖是文物翻拍台）、room-rental（原圖房內有獨立衛浴，與雅房不符）、appliance-rental（原圖以家電行品牌招牌為主體）；後兩張列通用示意。
+  - 流程圖文字改成與內文一致：mobile-app、principal-protected-note、infrastructure-fund。
+  - 全站 209 張仍為全數稽核過（200 通過、9 通用示意）。
+- 查不到（7 天內不重查）：
+  - 2026 年桃園倉庫租金與空置率；台北辦公室收益率與小坪數成交統計；隔套房平均造價；純雅房租金；台灣共享辦公室損益；兆基債務金額；包租業營業保證金。
+  - 台灣攝影棚、會議室、停車場的使用率與淨利；場地平台抽成；家電租賃違約率；無人商店單店營收與失竊率；地面型光電每瓩成本。
+  - 全國大專校院與工研院技轉金總額；台灣角色授權權利金率與保證金；MÜST 2023 年以後收入與會員分配中位數；台灣 App、擴充功能、影片素材個人收入。
+  - 台股 11、12 月大盤殖利率；BDC 正式違約率；保本商品在台灣的到期成績；12/10 以後的美債殖利率。
+- 待補搜（這次只看到標題，沒有讀原文，所以沒有計入國際市場）：
+  - shared-studio：日本共享沙龍，wwdjapan.com/articles/915567、kepple.co.jp/articles/80se4uipzu。
+  - wind-project：丹麥 Middelgrunden 2026 年 3 月通訊，middelgrunden.dk/wp-content/uploads/2026/03/nyhedsbrev_MG-2026-090326.pdf。
+  - energy-performance-contract：日本國交省 mlit.go.jp/common/000172321.pdf、美國 LBL 的 ESCO 產業報告 2022-2024。
+  - twd-deposit 與郵局：升息後新牌告，cna.com.tw/news/afe/202612180298.aspx、businesstoday.com.tw/article/category/183017/post/202612190010/。
+- 有期限，請留意：
+  - 國銀存款利率 12/21 起調整；定存與郵局試算仍用升息前的 1.70%、1.725%。臺銀一年期 1.85% 只看到標題，存款種類待確認。
+  - 116 年度躉購費率仍是草案；Google Play 新制日韓 2026/12/31 前、其他地區 2027/9/30 前；Shutterstock 新分潤 2027 年起；壽險不動產最低收益率門檻 2027 年 2.895%。
+  - 租賃專法修正草案沒有查到三讀；MÜST 公開傳輸費率仍在智慧局審議；融資租賃第三階段納入金保法（原定 2026/9/15）是否如期未查。
+- 待人工複核：
+  - 新來源的數字與法條由網頁讀取工具整理，未逐字核對原文。
+  - 光電三法環評門檻取自報導；郵政儲金匯兌法讀到 103 年版；菸酒管理法讀到 106 年版；18 萬元免稅額依據是 110 年度手冊。
+  - RevenueCat 付費率的圖說與內文說法不同，採「下載轉付費」；原創圖像產業營業額口徑不明；WeWork 營收與 T3CO 出租率不是查核數字。
+  - BDC 利息部分免扣美國稅、美國公債利息免預扣，是依稅法條文解讀，各券商做法未查到。
+
 ## 2026-12-19 21:41 自動衝刺（第 6 次）
 - 進度：QA_FAILED 0 → 0、BLOCKED 0 → 0、HUMAN_REVIEW_REQUIRED 209 → 209；來源不足 6 個的頁 61 → 37，資金門檻未知 162 → 161，國際比較未達 2 個市場 14 → 14，國際案例不足 1 → 1。
 - 研究 24 頁（重寫運作方式、台灣現況、成本、稅務、法規、失敗情境、步驟）：
