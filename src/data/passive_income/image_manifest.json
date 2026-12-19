@@ -1020,7 +1020,7 @@
  },
  "k-car-rental": {
   "key": "k-car-rental",
-  "sig": "d88ed917",
+  "sig": "00d07691",
   "widths": [
    640,
    960,
@@ -1028,18 +1028,18 @@
    1920
   ],
   "w": 1920,
-  "h": 1280,
-  "ratio": 1.5,
-  "color": "#61605b",
-  "alt": "租車公司停車場的出租車（情境示意）",
-  "pos": "50% 50%",
+  "h": 1440,
+  "ratio": 1.3333,
+  "color": "#90a7c7",
+  "alt": "租車專用停車場成排的小客車（情境示意）",
+  "pos": "50% 70%",
   "source": "wikimedia",
-  "title": "RCF Enterprise's fleet (7220418086).jpg",
-  "author": "Atomic Taco from Seattle, WA, USA",
-  "license": "CC BY-SA 2.0",
-  "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:RCF_Enterprise%27s_fleet_(7220418086).jpg",
-  "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/RCF_Enterprise%27s_fleet_%287220418086%29.jpg/1920px-RCF_Enterprise%27s_fleet_%287220418086%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  "title": "Aeroporto di Firenze - Parking lot for rental cars.jpg",
+  "author": "User:Mattes",
+  "license": "Public domain",
+  "license_url": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Aeroporto_di_Firenze_-_Parking_lot_for_rental_cars.jpg",
+  "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Aeroporto_di_Firenze_-_Parking_lot_for_rental_cars.jpg/1920px-Aeroporto_di_Firenze_-_Parking_lot_for_rental_cars.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
  },
  "k-classroom-rental": {
   "key": "k-classroom-rental",
@@ -1398,24 +1398,26 @@
  },
  "k-event-equipment-rental": {
   "key": "k-event-equipment-rental",
-  "sig": "93f8213f",
+  "sig": "18d9fd28",
   "widths": [
    640,
-   960
+   960,
+   1280,
+   1920
   ],
-  "w": 1024,
-  "h": 683,
-  "ratio": 1.4993,
-  "color": "#847977",
-  "alt": "宴會桌椅與布置（情境示意）",
+  "w": 1920,
+  "h": 1280,
+  "ratio": 1.5,
+  "color": "#4a4d50",
+  "alt": "傍晚亮燈的大型宴會帳篷與桌椅（情境示意）",
   "pos": "50% 50%",
-  "source": "rawpixel",
-  "title": "",
-  "author": "未署名",
-  "license": "CC0",
-  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-  "page": "https://www.rawpixel.com/image/6046083/free-public-domain-cc0-photo",
-  "original": "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvZnJ3ZWRkaW5nX3RhYmxlX2JhbnF1ZXRfdGFibGUtaW1hZ2Uta3ljZXpmOWsuanBn.jpg"
+  "source": "wikimedia",
+  "title": "Wedding Marquee - geograph.org.uk - 5085750.jpg",
+  "author": "Derek Bennett",
+  "license": "CC BY-SA 2.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Wedding_Marquee_-_geograph.org.uk_-_5085750.jpg",
+  "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Wedding_Marquee_-_geograph.org.uk_-_5085750.jpg/1920px-Wedding_Marquee_-_geograph.org.uk_-_5085750.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
  },
  "k-factory-rental": {
   "key": "k-factory-rental",
@@ -1886,7 +1888,7 @@
   "h": 1080,
   "ratio": 1.7778,
   "color": "#696e72",
-  "alt": "醫療監視器設備（情境示意）",
+  "alt": "醫院裡的呼吸器與監測螢幕（情境示意）",
   "pos": "50% 50%",
   "source": "wikimedia",
   "title": "Medical Equipment at Government General Hospital Mahbubnagar Telangana.jpg",
@@ -1985,6 +1987,29 @@
   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
   "page": "https://www.rawpixel.com/image/5961690/free-public-domain-cc0-photo",
   "original": "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvcHgxMTM2MDQ3LWltYWdlLWt3eXI0Y3Q1LmpwZw.jpg"
+ },
+ "k-orchard-rights": {
+  "key": "k-orchard-rights",
+  "sig": "c1b03a34",
+  "widths": [
+   640,
+   960,
+   1280,
+   1920
+  ],
+  "w": 1920,
+  "h": 1440,
+  "ratio": 1.3333,
+  "color": "#596746",
+  "alt": "台灣文旦果園結果的柚子樹（情境示意）",
+  "pos": "50% 50%",
+  "source": "wikimedia",
+  "title": "文旦園 Pomelo Orchard - panoramio.jpg",
+  "author": "lienyuan lee",
+  "license": "CC BY 3.0",
+  "license_url": "https://creativecommons.org/licenses/by/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:%E6%96%87%E6%97%A6%E5%9C%92_Pomelo_Orchard_-_panoramio.jpg",
+  "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/%E6%96%87%E6%97%A6%E5%9C%92_Pomelo_Orchard_-_panoramio.jpg/1920px-%E6%96%87%E6%97%A6%E5%9C%92_Pomelo_Orchard_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
  },
  "k-pa-system-rental": {
   "key": "k-pa-system-rental",
@@ -2170,7 +2195,7 @@
  },
  "k-self-service-car-wash": {
   "key": "k-self-service-car-wash",
-  "sig": "e1c3e833",
+  "sig": "3ee4baea",
   "widths": [
    640,
    960,
@@ -2180,16 +2205,16 @@
   "w": 1920,
   "h": 1081,
   "ratio": 1.7761,
-  "color": "#474948",
-  "alt": "自助洗車場的洗車格（情境示意）",
+  "color": "#554c4f",
+  "alt": "車輛停在自動洗車機裡（情境示意）",
   "pos": "50% 50%",
   "source": "wikimedia",
-  "title": "RPN - AZ - Cocopah Tribal Power Plan (20230824-USDA-RD-JGP-0888).jpg",
+  "title": "RPN - AZ - Cocopah Tribal Power Plan (20230824-USDA-RD-JGP-0899).jpg",
   "author": "USDAgov",
   "license": "Public domain",
   "license_url": "",
-  "page": "https://commons.wikimedia.org/wiki/File:RPN_-_AZ_-_Cocopah_Tribal_Power_Plan_(20230824-USDA-RD-JGP-0888).jpg",
-  "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/RPN_-_AZ_-_Cocopah_Tribal_Power_Plan_%2820230824-USDA-RD-JGP-0888%29.jpg/1920px-RPN_-_AZ_-_Cocopah_Tribal_Power_Plan_%2820230824-USDA-RD-JGP-0888%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  "page": "https://commons.wikimedia.org/wiki/File:RPN_-_AZ_-_Cocopah_Tribal_Power_Plan_(20230824-USDA-RD-JGP-0899).jpg",
+  "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/RPN_-_AZ_-_Cocopah_Tribal_Power_Plan_%2820230824-USDA-RD-JGP-0899%29.jpg/1920px-RPN_-_AZ_-_Cocopah_Tribal_Power_Plan_%2820230824-USDA-RD-JGP-0899%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
  },
  "k-self-service-lockers": {
   "key": "k-self-service-lockers",
@@ -2262,7 +2287,7 @@
  },
  "k-semiconductor-tool-leasing": {
   "key": "k-semiconductor-tool-leasing",
-  "sig": "21928f67",
+  "sig": "0facf03c",
   "widths": [
    640,
    960,
@@ -2270,18 +2295,18 @@
    1920
   ],
   "w": 1920,
-  "h": 1287,
-  "ratio": 1.4918,
-  "color": "#b0b1b5",
-  "alt": "無塵室中的半導體設備（情境示意）",
+  "h": 1488,
+  "ratio": 1.2903,
+  "color": "#c1850d",
+  "alt": "黃光無塵室裡的微影製程設備（情境示意）",
   "pos": "50% 50%",
   "source": "wikimedia",
-  "title": "Semiconductor clean room.jpg",
-  "author": "Aileen Devlin/Jefferson Lab from Newport News, USA",
+  "title": "Clean room.jpg",
+  "author": "Uploaded by Duk 08:45, 16 Feb 2005 (UTC)",
   "license": "Public domain",
   "license_url": "",
-  "page": "https://commons.wikimedia.org/wiki/File:Semiconductor_clean_room.jpg",
-  "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Semiconductor_clean_room.jpg/1920px-Semiconductor_clean_room.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  "page": "https://commons.wikimedia.org/wiki/File:Clean_room.jpg",
+  "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Clean_room.jpg/1920px-Clean_room.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
  },
  "k-server-rental": {
   "key": "k-server-rental",
@@ -2706,6 +2731,29 @@
   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
   "page": "https://www.rawpixel.com/image/5942877/free-public-domain-cc0-photo",
   "original": "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvcHg4NTMwODktaW1hZ2Uta3d5bzhzdDIuanBn.jpg"
+ },
+ "r-energy-storage": {
+  "key": "r-energy-storage",
+  "sig": "cfc27a6d",
+  "widths": [
+   640,
+   960,
+   1280,
+   1920
+  ],
+  "w": 1920,
+  "h": 1440,
+  "ratio": 1.3333,
+  "color": "#757a60",
+  "alt": "戶外成排的電池儲能貨櫃（情境示意）",
+  "pos": "50% 50%",
+  "source": "wikimedia",
+  "title": "Invenergy Beech Ridge Energy Storage System.jpg",
+  "author": "Z22",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Invenergy_Beech_Ridge_Energy_Storage_System.jpg",
+  "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Invenergy_Beech_Ridge_Energy_Storage_System.jpg/1920px-Invenergy_Beech_Ridge_Energy_Storage_System.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
  },
  "r-ev-charging": {
   "key": "r-ev-charging",
