@@ -38,12 +38,12 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
    "warnings": [],
-   "page_chars": null,
+   "page_chars": 8367,
    "source_count": 14,
    "evidence_count": 15,
    "intl_cases": 3,
@@ -76,14 +76,14 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
    "warnings": [
     "min_capital_known"
    ],
-   "page_chars": null,
+   "page_chars": 6578,
    "source_count": 7,
    "evidence_count": 8,
    "intl_cases": 2,
@@ -116,12 +116,12 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
    "warnings": [],
-   "page_chars": null,
+   "page_chars": 8034,
    "source_count": 11,
    "evidence_count": 12,
    "intl_cases": 3,
@@ -154,12 +154,12 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
    "warnings": [],
-   "page_chars": null,
+   "page_chars": 6637,
    "source_count": 7,
    "evidence_count": 6,
    "intl_cases": 3,
@@ -192,7 +192,7 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -200,7 +200,7 @@
     "sources_target6",
     "min_capital_known"
    ],
-   "page_chars": null,
+   "page_chars": 5954,
    "source_count": 4,
    "evidence_count": 4,
    "intl_cases": 2,
@@ -233,14 +233,14 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
    "warnings": [
     "sources_target6"
    ],
-   "page_chars": null,
+   "page_chars": 5032,
    "source_count": 4,
    "evidence_count": 4,
    "intl_cases": 2,
@@ -273,7 +273,7 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -281,7 +281,7 @@
     "sources_target6",
     "min_capital_known"
    ],
-   "page_chars": null,
+   "page_chars": 4763,
    "source_count": 4,
    "evidence_count": 4,
    "intl_cases": 1,
@@ -314,14 +314,14 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
    "warnings": [
     "sources_target6"
    ],
-   "page_chars": null,
+   "page_chars": 6072,
    "source_count": 5,
    "evidence_count": 6,
    "intl_cases": 2,
@@ -354,12 +354,12 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
    "warnings": [],
-   "page_chars": null,
+   "page_chars": 5954,
    "source_count": 6,
    "evidence_count": 4,
    "intl_cases": 1,
@@ -392,7 +392,7 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -400,7 +400,7 @@
     "sources_target6",
     "min_capital_known"
    ],
-   "page_chars": null,
+   "page_chars": 5696,
    "source_count": 5,
    "evidence_count": 4,
    "intl_cases": 1,
@@ -433,12 +433,12 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
    "warnings": [],
-   "page_chars": null,
+   "page_chars": 9679,
    "source_count": 17,
    "evidence_count": 17,
    "intl_cases": 3,
@@ -471,12 +471,12 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
    "warnings": [],
-   "page_chars": null,
+   "page_chars": 6356,
    "source_count": 6,
    "evidence_count": 5,
    "intl_cases": 2,
@@ -509,7 +509,7 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -517,7 +517,7 @@
     "sources_target6",
     "min_capital_known"
    ],
-   "page_chars": null,
+   "page_chars": 5044,
    "source_count": 4,
    "evidence_count": 5,
    "intl_cases": 2,
@@ -550,7 +550,7 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -558,7 +558,7 @@
     "sources_target6",
     "min_capital_known"
    ],
-   "page_chars": null,
+   "page_chars": 5474,
    "source_count": 5,
    "evidence_count": 4,
    "intl_cases": 2,
@@ -591,12 +591,12 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
    "warnings": [],
-   "page_chars": null,
+   "page_chars": 5869,
    "source_count": 6,
    "evidence_count": 7,
    "intl_cases": 3,
@@ -629,7 +629,7 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -637,7 +637,7 @@
     "sources_target6",
     "evidence_target3"
    ],
-   "page_chars": null,
+   "page_chars": 5376,
    "source_count": 3,
    "evidence_count": 2,
    "intl_cases": 1,
@@ -670,14 +670,14 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
    "warnings": [
     "sources_target6"
    ],
-   "page_chars": null,
+   "page_chars": 6102,
    "source_count": 5,
    "evidence_count": 5,
    "intl_cases": 2,
@@ -710,14 +710,14 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
    "warnings": [
     "min_capital_known"
    ],
-   "page_chars": null,
+   "page_chars": 5974,
    "source_count": 6,
    "evidence_count": 4,
    "intl_cases": 1,
@@ -750,12 +750,12 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
    "warnings": [],
-   "page_chars": null,
+   "page_chars": 6508,
    "source_count": 8,
    "evidence_count": 6,
    "intl_cases": 2,
@@ -788,14 +788,14 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
    "warnings": [
     "min_capital_known"
    ],
-   "page_chars": null,
+   "page_chars": 6360,
    "source_count": 7,
    "evidence_count": 5,
    "intl_cases": 2,
@@ -828,7 +828,7 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -836,7 +836,7 @@
     "sources_target6",
     "min_capital_known"
    ],
-   "page_chars": null,
+   "page_chars": 5729,
    "source_count": 5,
    "evidence_count": 4,
    "intl_cases": 2,
@@ -869,14 +869,14 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
    "warnings": [
     "min_capital_known"
    ],
-   "page_chars": null,
+   "page_chars": 5845,
    "source_count": 7,
    "evidence_count": 5,
    "intl_cases": 2,
@@ -909,14 +909,14 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
    "warnings": [
     "sources_target6"
    ],
-   "page_chars": null,
+   "page_chars": 6007,
    "source_count": 5,
    "evidence_count": 5,
    "intl_cases": 2,
@@ -949,12 +949,12 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
    "warnings": [],
-   "page_chars": null,
+   "page_chars": 6282,
    "source_count": 6,
    "evidence_count": 5,
    "intl_cases": 2,
@@ -987,12 +987,12 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
    "warnings": [],
-   "page_chars": null,
+   "page_chars": 5575,
    "source_count": 7,
    "evidence_count": 6,
    "intl_cases": 2,
@@ -1025,14 +1025,14 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
    "warnings": [
     "sources_target6"
    ],
-   "page_chars": null,
+   "page_chars": 4736,
    "source_count": 3,
    "evidence_count": 3,
    "intl_cases": 2,
@@ -1065,7 +1065,7 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -1073,7 +1073,7 @@
     "sources_target6",
     "min_capital_known"
    ],
-   "page_chars": null,
+   "page_chars": 4890,
    "source_count": 4,
    "evidence_count": 3,
    "intl_cases": 2,
@@ -1106,7 +1106,7 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -1115,7 +1115,7 @@
     "evidence_target3",
     "min_capital_known"
    ],
-   "page_chars": null,
+   "page_chars": 4562,
    "source_count": 4,
    "evidence_count": 2,
    "intl_cases": 1,
@@ -1144,27 +1144,23 @@
     "law_tax": true,
     "min_capital_known": false,
     "model_or_na": true,
-    "intl_searched": false,
-    "intl_2markets": false,
-    "intl_cases": false,
+    "intl_searched": true,
+    "intl_2markets": true,
+    "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
    "warnings": [
-    "min_capital_known",
-    "intl_searched",
-    "intl_2markets",
-    "intl_cases"
+    "min_capital_known"
    ],
-   "page_chars": null,
-   "source_count": 6,
-   "evidence_count": 8,
-   "intl_cases": 0,
+   "page_chars": 8484,
+   "source_count": 9,
+   "evidence_count": 16,
+   "intl_cases": 2,
    "credibility": "C",
-   "status": "BLOCKED",
-   "blocker": "國際市場搜尋待補（本輪 WebSearch 額度用盡）"
+   "status": "HUMAN_REVIEW_REQUIRED"
   },
   {
    "task_id": "equipment-finance-lease",
@@ -1192,7 +1188,7 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -1200,7 +1196,7 @@
     "sources_target6",
     "min_capital_known"
    ],
-   "page_chars": null,
+   "page_chars": 4662,
    "source_count": 4,
    "evidence_count": 4,
    "intl_cases": 1,
@@ -1219,7 +1215,7 @@
     "sources_ge2": true,
     "sources_target6": false,
     "evidence_ge1": true,
-    "evidence_target3": false,
+    "evidence_target3": true,
     "sources_have_url_date": true,
     "stress_test": true,
     "faq": true,
@@ -1229,29 +1225,24 @@
     "law_tax": true,
     "min_capital_known": false,
     "model_or_na": true,
-    "intl_searched": false,
-    "intl_2markets": false,
-    "intl_cases": false,
+    "intl_searched": true,
+    "intl_2markets": true,
+    "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
    "warnings": [
     "sources_target6",
-    "evidence_target3",
-    "min_capital_known",
-    "intl_searched",
-    "intl_2markets",
-    "intl_cases"
+    "min_capital_known"
    ],
-   "page_chars": null,
-   "source_count": 2,
-   "evidence_count": 1,
-   "intl_cases": 0,
+   "page_chars": 5371,
+   "source_count": 5,
+   "evidence_count": 5,
+   "intl_cases": 1,
    "credibility": "A",
-   "status": "BLOCKED",
-   "blocker": "國際市場搜尋待補（本輪 WebSearch 額度用盡）"
+   "status": "HUMAN_REVIEW_REQUIRED"
   },
   {
    "task_id": "short-cover-lending",
@@ -1275,34 +1266,70 @@
     "law_tax": true,
     "min_capital_known": false,
     "model_or_na": true,
-    "intl_searched": false,
-    "intl_2markets": false,
-    "intl_cases": false,
+    "intl_searched": true,
+    "intl_2markets": true,
+    "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
    "warnings": [
     "sources_target6",
-    "min_capital_known",
-    "intl_searched",
-    "intl_2markets",
-    "intl_cases"
+    "min_capital_known"
    ],
-   "page_chars": null,
-   "source_count": 2,
-   "evidence_count": 3,
-   "intl_cases": 0,
+   "page_chars": 5389,
+   "source_count": 5,
+   "evidence_count": 6,
+   "intl_cases": 1,
    "credibility": "A",
-   "status": "BLOCKED",
-   "blocker": "國際市場搜尋待補（本輪 WebSearch 額度用盡）"
+   "status": "HUMAN_REVIEW_REQUIRED"
   },
   {
    "task_id": "etf-lending",
    "name": "ETF出借",
    "cat20": "lending",
    "entry": "etf-lending",
+   "attempts": 0,
+   "max_retries": 3,
+   "owner": null,
+   "checks": {
+    "sources_ge2": true,
+    "sources_target6": true,
+    "evidence_ge1": true,
+    "evidence_target3": true,
+    "sources_have_url_date": true,
+    "stress_test": true,
+    "faq": true,
+    "steps": true,
+    "pros_cons": true,
+    "failures": true,
+    "law_tax": true,
+    "min_capital_known": false,
+    "model_or_na": true,
+    "intl_searched": true,
+    "intl_2markets": true,
+    "intl_cases": true,
+    "image": true,
+    "depth_1500": true,
+    "not_reviewed_flag": true
+   },
+   "missing": [],
+   "warnings": [
+    "min_capital_known"
+   ],
+   "page_chars": 7200,
+   "source_count": 8,
+   "evidence_count": 8,
+   "intl_cases": 1,
+   "credibility": "B",
+   "status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+   "task_id": "bond-lending",
+   "name": "債券出借",
+   "cat20": "lending",
+   "entry": "bond-lending",
    "attempts": 0,
    "max_retries": 3,
    "owner": null,
@@ -1320,76 +1347,24 @@
     "law_tax": true,
     "min_capital_known": false,
     "model_or_na": true,
-    "intl_searched": false,
-    "intl_2markets": false,
-    "intl_cases": false,
+    "intl_searched": true,
+    "intl_2markets": true,
+    "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
    "warnings": [
     "sources_target6",
-    "min_capital_known",
-    "intl_searched",
-    "intl_2markets",
-    "intl_cases"
+    "min_capital_known"
    ],
-   "page_chars": null,
+   "page_chars": 6103,
    "source_count": 4,
-   "evidence_count": 3,
-   "intl_cases": 0,
+   "evidence_count": 6,
+   "intl_cases": 1,
    "credibility": "B",
-   "status": "BLOCKED",
-   "blocker": "國際市場搜尋待補（本輪 WebSearch 額度用盡）"
-  },
-  {
-   "task_id": "bond-lending",
-   "name": "債券出借",
-   "cat20": "lending",
-   "entry": "bond-lending",
-   "attempts": 0,
-   "max_retries": 3,
-   "owner": null,
-   "checks": {
-    "sources_ge2": false,
-    "sources_target6": false,
-    "evidence_ge1": true,
-    "evidence_target3": false,
-    "sources_have_url_date": true,
-    "stress_test": true,
-    "faq": true,
-    "steps": false,
-    "pros_cons": true,
-    "failures": true,
-    "law_tax": true,
-    "min_capital_known": false,
-    "model_or_na": true,
-    "intl_searched": false,
-    "intl_2markets": false,
-    "intl_cases": false,
-    "image": true,
-    "depth_1500": null,
-    "not_reviewed_flag": true
-   },
-   "missing": [
-    "sources_ge2"
-   ],
-   "warnings": [
-    "sources_target6",
-    "evidence_target3",
-    "steps",
-    "min_capital_known",
-    "intl_searched",
-    "intl_2markets",
-    "intl_cases"
-   ],
-   "page_chars": null,
-   "source_count": 1,
-   "evidence_count": 2,
-   "intl_cases": 0,
-   "credibility": "B",
-   "status": "QA_FAILED"
+   "status": "HUMAN_REVIEW_REQUIRED"
   },
   {
    "task_id": "private-lending",
@@ -1417,7 +1392,7 @@
     "intl_2markets": false,
     "intl_cases": false,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -1428,7 +1403,7 @@
     "intl_2markets",
     "intl_cases"
    ],
-   "page_chars": null,
+   "page_chars": 3762,
    "source_count": 2,
    "evidence_count": 3,
    "intl_cases": 0,
@@ -1462,7 +1437,7 @@
     "intl_2markets": false,
     "intl_cases": false,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -1473,7 +1448,7 @@
     "intl_2markets",
     "intl_cases"
    ],
-   "page_chars": null,
+   "page_chars": 4133,
    "source_count": 4,
    "evidence_count": 5,
    "intl_cases": 0,
@@ -1507,7 +1482,7 @@
     "intl_2markets": false,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -1516,7 +1491,7 @@
     "min_capital_known",
     "intl_2markets"
    ],
-   "page_chars": null,
+   "page_chars": 4958,
    "source_count": 5,
    "evidence_count": 5,
    "intl_cases": 1,
@@ -1549,7 +1524,7 @@
     "intl_2markets": false,
     "intl_cases": false,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -1560,7 +1535,7 @@
     "intl_2markets",
     "intl_cases"
    ],
-   "page_chars": null,
+   "page_chars": 3817,
    "source_count": 2,
    "evidence_count": 3,
    "intl_cases": 0,
@@ -1594,7 +1569,7 @@
     "intl_2markets": false,
     "intl_cases": false,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -1605,7 +1580,7 @@
     "intl_2markets",
     "intl_cases"
    ],
-   "page_chars": null,
+   "page_chars": 3852,
    "source_count": 3,
    "evidence_count": 3,
    "intl_cases": 0,
@@ -1639,14 +1614,14 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
    "warnings": [
     "min_capital_known"
    ],
-   "page_chars": null,
+   "page_chars": 7252,
    "source_count": 7,
    "evidence_count": 6,
    "intl_cases": 2,
@@ -1679,7 +1654,7 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -1687,7 +1662,7 @@
     "sources_target6",
     "min_capital_known"
    ],
-   "page_chars": null,
+   "page_chars": 6071,
    "source_count": 5,
    "evidence_count": 4,
    "intl_cases": 2,
@@ -1720,7 +1695,7 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -1728,7 +1703,7 @@
     "sources_target6",
     "min_capital_known"
    ],
-   "page_chars": null,
+   "page_chars": 4809,
    "source_count": 5,
    "evidence_count": 4,
    "intl_cases": 1,
@@ -1761,14 +1736,14 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
    "warnings": [
     "min_capital_known"
    ],
-   "page_chars": null,
+   "page_chars": 5508,
    "source_count": 6,
    "evidence_count": 4,
    "intl_cases": 2,
@@ -1801,14 +1776,14 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
    "warnings": [
     "min_capital_known"
    ],
-   "page_chars": null,
+   "page_chars": 5318,
    "source_count": 6,
    "evidence_count": 5,
    "intl_cases": 2,
@@ -1841,14 +1816,14 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
    "warnings": [
     "min_capital_known"
    ],
-   "page_chars": null,
+   "page_chars": 5037,
    "source_count": 6,
    "evidence_count": 5,
    "intl_cases": 2,
@@ -1881,14 +1856,14 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
    "warnings": [
     "min_capital_known"
    ],
-   "page_chars": null,
+   "page_chars": 6677,
    "source_count": 7,
    "evidence_count": 8,
    "intl_cases": 2,
@@ -1921,7 +1896,7 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -1929,7 +1904,7 @@
     "sources_target6",
     "min_capital_known"
    ],
-   "page_chars": null,
+   "page_chars": 5318,
    "source_count": 4,
    "evidence_count": 6,
    "intl_cases": 2,
@@ -1962,14 +1937,14 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
    "warnings": [
     "min_capital_known"
    ],
-   "page_chars": null,
+   "page_chars": 7088,
    "source_count": 7,
    "evidence_count": 9,
    "intl_cases": 2,
@@ -2002,14 +1977,14 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
    "warnings": [
     "min_capital_known"
    ],
-   "page_chars": null,
+   "page_chars": 5491,
    "source_count": 6,
    "evidence_count": 4,
    "intl_cases": 2,
@@ -2042,12 +2017,12 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
    "warnings": [],
-   "page_chars": null,
+   "page_chars": 7437,
    "source_count": 7,
    "evidence_count": 7,
    "intl_cases": 2,
@@ -2080,7 +2055,7 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -2088,7 +2063,7 @@
     "sources_target6",
     "min_capital_known"
    ],
-   "page_chars": null,
+   "page_chars": 4980,
    "source_count": 5,
    "evidence_count": 5,
    "intl_cases": 2,
@@ -2121,7 +2096,7 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -2129,7 +2104,7 @@
     "sources_target6",
     "min_capital_known"
    ],
-   "page_chars": null,
+   "page_chars": 5138,
    "source_count": 4,
    "evidence_count": 4,
    "intl_cases": 2,
@@ -2162,7 +2137,7 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -2170,7 +2145,7 @@
     "sources_target6",
     "min_capital_known"
    ],
-   "page_chars": null,
+   "page_chars": 5324,
    "source_count": 5,
    "evidence_count": 5,
    "intl_cases": 3,
@@ -2203,7 +2178,7 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -2212,7 +2187,7 @@
     "evidence_target3",
     "min_capital_known"
    ],
-   "page_chars": null,
+   "page_chars": 4627,
    "source_count": 3,
    "evidence_count": 2,
    "intl_cases": 1,
@@ -2245,7 +2220,7 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -2253,7 +2228,7 @@
     "sources_target6",
     "min_capital_known"
    ],
-   "page_chars": null,
+   "page_chars": 5397,
    "source_count": 5,
    "evidence_count": 4,
    "intl_cases": 2,
@@ -2286,7 +2261,7 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -2294,7 +2269,7 @@
     "sources_target6",
     "min_capital_known"
    ],
-   "page_chars": null,
+   "page_chars": 4922,
    "source_count": 4,
    "evidence_count": 4,
    "intl_cases": 2,
@@ -2327,7 +2302,7 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -2335,7 +2310,7 @@
     "sources_target6",
     "min_capital_known"
    ],
-   "page_chars": null,
+   "page_chars": 5015,
    "source_count": 5,
    "evidence_count": 3,
    "intl_cases": 2,
@@ -2368,14 +2343,14 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
    "warnings": [
     "min_capital_known"
    ],
-   "page_chars": null,
+   "page_chars": 5227,
    "source_count": 6,
    "evidence_count": 5,
    "intl_cases": 3,
@@ -2408,7 +2383,7 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -2416,7 +2391,7 @@
     "sources_target6",
     "min_capital_known"
    ],
-   "page_chars": null,
+   "page_chars": 4255,
    "source_count": 4,
    "evidence_count": 3,
    "intl_cases": 1,
@@ -2449,14 +2424,14 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
    "warnings": [
     "min_capital_known"
    ],
-   "page_chars": null,
+   "page_chars": 5546,
    "source_count": 6,
    "evidence_count": 5,
    "intl_cases": 2,
@@ -2489,7 +2464,7 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -2497,7 +2472,7 @@
     "sources_target6",
     "min_capital_known"
    ],
-   "page_chars": null,
+   "page_chars": 4612,
    "source_count": 3,
    "evidence_count": 3,
    "intl_cases": 1,
@@ -2530,7 +2505,7 @@
     "intl_2markets": false,
     "intl_cases": false,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -2541,7 +2516,7 @@
     "intl_2markets",
     "intl_cases"
    ],
-   "page_chars": null,
+   "page_chars": 3838,
    "source_count": 3,
    "evidence_count": 3,
    "intl_cases": 0,
@@ -2558,10 +2533,10 @@
    "max_retries": 3,
    "owner": null,
    "checks": {
-    "sources_ge2": false,
-    "sources_target6": false,
+    "sources_ge2": true,
+    "sources_target6": true,
     "evidence_ge1": true,
-    "evidence_target3": false,
+    "evidence_target3": true,
     "sources_have_url_date": true,
     "stress_test": true,
     "faq": true,
@@ -2571,30 +2546,23 @@
     "law_tax": true,
     "min_capital_known": false,
     "model_or_na": true,
-    "intl_searched": false,
-    "intl_2markets": false,
-    "intl_cases": false,
+    "intl_searched": true,
+    "intl_2markets": true,
+    "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
-   "missing": [
-    "sources_ge2"
-   ],
+   "missing": [],
    "warnings": [
-    "sources_target6",
-    "evidence_target3",
-    "min_capital_known",
-    "intl_searched",
-    "intl_2markets",
-    "intl_cases"
+    "min_capital_known"
    ],
-   "page_chars": null,
-   "source_count": 1,
-   "evidence_count": 1,
-   "intl_cases": 0,
+   "page_chars": 6684,
+   "source_count": 8,
+   "evidence_count": 8,
+   "intl_cases": 2,
    "credibility": "A",
-   "status": "QA_FAILED"
+   "status": "HUMAN_REVIEW_REQUIRED"
   },
   {
    "task_id": "industrial-land-lease",
@@ -2606,9 +2574,9 @@
    "owner": null,
    "checks": {
     "sources_ge2": true,
-    "sources_target6": false,
+    "sources_target6": true,
     "evidence_ge1": true,
-    "evidence_target3": false,
+    "evidence_target3": true,
     "sources_have_url_date": true,
     "stress_test": true,
     "faq": true,
@@ -2618,29 +2586,23 @@
     "law_tax": true,
     "min_capital_known": false,
     "model_or_na": true,
-    "intl_searched": false,
-    "intl_2markets": false,
-    "intl_cases": false,
+    "intl_searched": true,
+    "intl_2markets": true,
+    "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
    "warnings": [
-    "sources_target6",
-    "evidence_target3",
-    "min_capital_known",
-    "intl_searched",
-    "intl_2markets",
-    "intl_cases"
+    "min_capital_known"
    ],
-   "page_chars": null,
-   "source_count": 2,
-   "evidence_count": 2,
-   "intl_cases": 0,
+   "page_chars": 6470,
+   "source_count": 9,
+   "evidence_count": 7,
+   "intl_cases": 1,
    "credibility": "B",
-   "status": "BLOCKED",
-   "blocker": "國際市場搜尋待補（本輪 WebSearch 額度用盡）"
+   "status": "HUMAN_REVIEW_REQUIRED"
   },
   {
    "task_id": "surface-rights",
@@ -2652,9 +2614,9 @@
    "owner": null,
    "checks": {
     "sources_ge2": true,
-    "sources_target6": false,
+    "sources_target6": true,
     "evidence_ge1": true,
-    "evidence_target3": false,
+    "evidence_target3": true,
     "sources_have_url_date": true,
     "stress_test": true,
     "faq": true,
@@ -2664,29 +2626,23 @@
     "law_tax": true,
     "min_capital_known": false,
     "model_or_na": true,
-    "intl_searched": false,
-    "intl_2markets": false,
-    "intl_cases": false,
+    "intl_searched": true,
+    "intl_2markets": true,
+    "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
    "warnings": [
-    "sources_target6",
-    "evidence_target3",
-    "min_capital_known",
-    "intl_searched",
-    "intl_2markets",
-    "intl_cases"
+    "min_capital_known"
    ],
-   "page_chars": null,
-   "source_count": 2,
-   "evidence_count": 2,
-   "intl_cases": 0,
+   "page_chars": 6875,
+   "source_count": 6,
+   "evidence_count": 7,
+   "intl_cases": 2,
    "credibility": "B",
-   "status": "BLOCKED",
-   "blocker": "國際市場搜尋待補（本輪 WebSearch 額度用盡）"
+   "status": "HUMAN_REVIEW_REQUIRED"
   },
   {
    "task_id": "parking-space",
@@ -2714,7 +2670,7 @@
     "intl_2markets": false,
     "intl_cases": false,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -2723,7 +2679,7 @@
     "intl_2markets",
     "intl_cases"
    ],
-   "page_chars": null,
+   "page_chars": 5765,
    "source_count": 6,
    "evidence_count": 8,
    "intl_cases": 0,
@@ -2757,7 +2713,7 @@
     "intl_2markets": false,
     "intl_cases": false,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -2768,7 +2724,7 @@
     "intl_2markets",
     "intl_cases"
    ],
-   "page_chars": null,
+   "page_chars": 4008,
    "source_count": 3,
    "evidence_count": 3,
    "intl_cases": 0,
@@ -2785,10 +2741,10 @@
    "max_retries": 3,
    "owner": null,
    "checks": {
-    "sources_ge2": false,
-    "sources_target6": false,
+    "sources_ge2": true,
+    "sources_target6": true,
     "evidence_ge1": true,
-    "evidence_target3": false,
+    "evidence_target3": true,
     "sources_have_url_date": true,
     "stress_test": true,
     "faq": true,
@@ -2798,30 +2754,23 @@
     "law_tax": true,
     "min_capital_known": false,
     "model_or_na": true,
-    "intl_searched": false,
-    "intl_2markets": false,
-    "intl_cases": false,
+    "intl_searched": true,
+    "intl_2markets": true,
+    "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
-   "missing": [
-    "sources_ge2"
-   ],
+   "missing": [],
    "warnings": [
-    "sources_target6",
-    "evidence_target3",
-    "min_capital_known",
-    "intl_searched",
-    "intl_2markets",
-    "intl_cases"
+    "min_capital_known"
    ],
-   "page_chars": null,
-   "source_count": 1,
-   "evidence_count": 1,
-   "intl_cases": 0,
+   "page_chars": 6419,
+   "source_count": 6,
+   "evidence_count": 6,
+   "intl_cases": 1,
    "credibility": "B",
-   "status": "QA_FAILED"
+   "status": "HUMAN_REVIEW_REQUIRED"
   },
   {
    "task_id": "solar-site-lease",
@@ -2849,7 +2798,7 @@
     "intl_2markets": false,
     "intl_cases": false,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -2859,7 +2808,7 @@
     "intl_2markets",
     "intl_cases"
    ],
-   "page_chars": null,
+   "page_chars": 3995,
    "source_count": 3,
    "evidence_count": 3,
    "intl_cases": 0,
@@ -2876,10 +2825,10 @@
    "max_retries": 3,
    "owner": null,
    "checks": {
-    "sources_ge2": false,
-    "sources_target6": false,
+    "sources_ge2": true,
+    "sources_target6": true,
     "evidence_ge1": true,
-    "evidence_target3": false,
+    "evidence_target3": true,
     "sources_have_url_date": true,
     "stress_test": true,
     "faq": true,
@@ -2889,30 +2838,23 @@
     "law_tax": true,
     "min_capital_known": false,
     "model_or_na": true,
-    "intl_searched": false,
-    "intl_2markets": false,
-    "intl_cases": false,
+    "intl_searched": true,
+    "intl_2markets": true,
+    "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
-   "missing": [
-    "sources_ge2"
-   ],
+   "missing": [],
    "warnings": [
-    "sources_target6",
-    "evidence_target3",
-    "min_capital_known",
-    "intl_searched",
-    "intl_2markets",
-    "intl_cases"
+    "min_capital_known"
    ],
-   "page_chars": null,
-   "source_count": 1,
-   "evidence_count": 1,
-   "intl_cases": 0,
+   "page_chars": 6424,
+   "source_count": 9,
+   "evidence_count": 7,
+   "intl_cases": 2,
    "credibility": "A",
-   "status": "QA_FAILED"
+   "status": "HUMAN_REVIEW_REQUIRED"
   },
   {
    "task_id": "master-lease-sublet",
@@ -2940,14 +2882,14 @@
     "intl_2markets": false,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
    "warnings": [
     "intl_2markets"
    ],
-   "page_chars": null,
+   "page_chars": 7066,
    "source_count": 8,
    "evidence_count": 10,
    "intl_cases": 1,
@@ -2980,7 +2922,7 @@
     "intl_2markets": false,
     "intl_cases": false,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -2992,7 +2934,7 @@
     "intl_2markets",
     "intl_cases"
    ],
-   "page_chars": null,
+   "page_chars": 3716,
    "source_count": 2,
    "evidence_count": 2,
    "intl_cases": 0,
@@ -3026,14 +2968,14 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
    "warnings": [
     "min_capital_known"
    ],
-   "page_chars": null,
+   "page_chars": 4948,
    "source_count": 6,
    "evidence_count": 5,
    "intl_cases": 1,
@@ -3066,7 +3008,7 @@
     "intl_2markets": false,
     "intl_cases": false,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -3077,7 +3019,7 @@
     "intl_2markets",
     "intl_cases"
    ],
-   "page_chars": null,
+   "page_chars": 3752,
    "source_count": 3,
    "evidence_count": 3,
    "intl_cases": 0,
@@ -3111,7 +3053,7 @@
     "intl_2markets": false,
     "intl_cases": false,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -3123,7 +3065,7 @@
     "intl_2markets",
     "intl_cases"
    ],
-   "page_chars": null,
+   "page_chars": 3647,
    "source_count": 2,
    "evidence_count": 2,
    "intl_cases": 0,
@@ -3157,14 +3099,14 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
    "warnings": [
     "min_capital_known"
    ],
-   "page_chars": null,
+   "page_chars": 6609,
    "source_count": 9,
    "evidence_count": 9,
    "intl_cases": 1,
@@ -3197,14 +3139,14 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
    "warnings": [
     "min_capital_known"
    ],
-   "page_chars": null,
+   "page_chars": 6426,
    "source_count": 6,
    "evidence_count": 5,
    "intl_cases": 2,
@@ -3237,7 +3179,7 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -3245,7 +3187,7 @@
     "sources_target6",
     "min_capital_known"
    ],
-   "page_chars": null,
+   "page_chars": 4410,
    "source_count": 3,
    "evidence_count": 3,
    "intl_cases": 1,
@@ -3278,7 +3220,7 @@
     "intl_2markets": false,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -3287,7 +3229,7 @@
     "min_capital_known",
     "intl_2markets"
    ],
-   "page_chars": null,
+   "page_chars": 4723,
    "source_count": 3,
    "evidence_count": 4,
    "intl_cases": 1,
@@ -3320,7 +3262,7 @@
     "intl_2markets": false,
     "intl_cases": false,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -3332,7 +3274,7 @@
     "intl_2markets",
     "intl_cases"
    ],
-   "page_chars": null,
+   "page_chars": 3656,
    "source_count": 2,
    "evidence_count": 2,
    "intl_cases": 0,
@@ -3366,7 +3308,7 @@
     "intl_2markets": false,
     "intl_cases": false,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -3378,7 +3320,7 @@
     "intl_2markets",
     "intl_cases"
    ],
-   "page_chars": null,
+   "page_chars": 3549,
    "source_count": 2,
    "evidence_count": 2,
    "intl_cases": 0,
@@ -3412,7 +3354,7 @@
     "intl_2markets": false,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -3421,7 +3363,7 @@
     "min_capital_known",
     "intl_2markets"
    ],
-   "page_chars": null,
+   "page_chars": 4704,
    "source_count": 4,
    "evidence_count": 5,
    "intl_cases": 1,
@@ -3454,7 +3396,7 @@
     "intl_2markets": false,
     "intl_cases": false,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -3466,7 +3408,7 @@
     "intl_2markets",
     "intl_cases"
    ],
-   "page_chars": null,
+   "page_chars": 3686,
    "source_count": 2,
    "evidence_count": 2,
    "intl_cases": 0,
@@ -3486,7 +3428,7 @@
     "sources_ge2": true,
     "sources_target6": false,
     "evidence_ge1": true,
-    "evidence_target3": false,
+    "evidence_target3": true,
     "sources_have_url_date": true,
     "stress_test": true,
     "faq": true,
@@ -3494,31 +3436,25 @@
     "pros_cons": true,
     "failures": true,
     "law_tax": true,
-    "min_capital_known": false,
+    "min_capital_known": true,
     "model_or_na": true,
-    "intl_searched": false,
-    "intl_2markets": false,
-    "intl_cases": false,
+    "intl_searched": true,
+    "intl_2markets": true,
+    "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
    "warnings": [
-    "sources_target6",
-    "evidence_target3",
-    "min_capital_known",
-    "intl_searched",
-    "intl_2markets",
-    "intl_cases"
+    "sources_target6"
    ],
-   "page_chars": null,
-   "source_count": 2,
-   "evidence_count": 1,
-   "intl_cases": 0,
+   "page_chars": 6663,
+   "source_count": 5,
+   "evidence_count": 7,
+   "intl_cases": 2,
    "credibility": "A",
-   "status": "BLOCKED",
-   "blocker": "國際市場搜尋待補（本輪 WebSearch 額度用盡）"
+   "status": "HUMAN_REVIEW_REQUIRED"
   },
   {
    "task_id": "yacht-charter",
@@ -3546,14 +3482,14 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
    "warnings": [
     "min_capital_known"
    ],
-   "page_chars": null,
+   "page_chars": 5216,
    "source_count": 6,
    "evidence_count": 5,
    "intl_cases": 1,
@@ -3570,55 +3506,9 @@
    "owner": null,
    "checks": {
     "sources_ge2": true,
-    "sources_target6": false,
+    "sources_target6": true,
     "evidence_ge1": true,
-    "evidence_target3": false,
-    "sources_have_url_date": true,
-    "stress_test": true,
-    "faq": true,
-    "steps": true,
-    "pros_cons": true,
-    "failures": true,
-    "law_tax": true,
-    "min_capital_known": false,
-    "model_or_na": true,
-    "intl_searched": false,
-    "intl_2markets": false,
-    "intl_cases": false,
-    "image": true,
-    "depth_1500": null,
-    "not_reviewed_flag": true
-   },
-   "missing": [],
-   "warnings": [
-    "sources_target6",
-    "evidence_target3",
-    "min_capital_known",
-    "intl_searched",
-    "intl_2markets",
-    "intl_cases"
-   ],
-   "page_chars": null,
-   "source_count": 2,
-   "evidence_count": 2,
-   "intl_cases": 0,
-   "credibility": "C",
-   "status": "BLOCKED",
-   "blocker": "國際市場搜尋待補（本輪 WebSearch 額度用盡）"
-  },
-  {
-   "task_id": "container-leasing",
-   "name": "貨櫃出租",
-   "cat20": "vehicles",
-   "entry": "container-leasing",
-   "attempts": 0,
-   "max_retries": 3,
-   "owner": null,
-   "checks": {
-    "sources_ge2": false,
-    "sources_target6": false,
-    "evidence_ge1": true,
-    "evidence_target3": false,
+    "evidence_target3": true,
     "sources_have_url_date": true,
     "stress_test": true,
     "faq": true,
@@ -3629,27 +3519,63 @@
     "min_capital_known": false,
     "model_or_na": true,
     "intl_searched": true,
-    "intl_2markets": false,
+    "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
-   "missing": [
-    "sources_ge2"
+   "missing": [],
+   "warnings": [
+    "min_capital_known"
    ],
+   "page_chars": 6499,
+   "source_count": 8,
+   "evidence_count": 8,
+   "intl_cases": 2,
+   "credibility": "C",
+   "status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+   "task_id": "container-leasing",
+   "name": "貨櫃出租",
+   "cat20": "vehicles",
+   "entry": "container-leasing",
+   "attempts": 0,
+   "max_retries": 3,
+   "owner": null,
+   "checks": {
+    "sources_ge2": true,
+    "sources_target6": false,
+    "evidence_ge1": true,
+    "evidence_target3": true,
+    "sources_have_url_date": true,
+    "stress_test": true,
+    "faq": true,
+    "steps": true,
+    "pros_cons": true,
+    "failures": true,
+    "law_tax": true,
+    "min_capital_known": false,
+    "model_or_na": true,
+    "intl_searched": true,
+    "intl_2markets": true,
+    "intl_cases": true,
+    "image": true,
+    "depth_1500": true,
+    "not_reviewed_flag": true
+   },
+   "missing": [],
    "warnings": [
     "sources_target6",
-    "evidence_target3",
-    "min_capital_known",
-    "intl_2markets"
+    "min_capital_known"
    ],
-   "page_chars": null,
-   "source_count": 1,
-   "evidence_count": 2,
-   "intl_cases": 1,
+   "page_chars": 6468,
+   "source_count": 3,
+   "evidence_count": 6,
+   "intl_cases": 2,
    "credibility": "B",
-   "status": "QA_FAILED"
+   "status": "HUMAN_REVIEW_REQUIRED"
   },
   {
    "task_id": "aircraft-leasing",
@@ -3661,42 +3587,35 @@
    "owner": null,
    "checks": {
     "sources_ge2": true,
-    "sources_target6": false,
+    "sources_target6": true,
     "evidence_ge1": true,
-    "evidence_target3": false,
+    "evidence_target3": true,
     "sources_have_url_date": true,
     "stress_test": true,
     "faq": true,
-    "steps": false,
+    "steps": true,
     "pros_cons": true,
     "failures": true,
     "law_tax": true,
     "min_capital_known": false,
     "model_or_na": true,
-    "intl_searched": false,
-    "intl_2markets": false,
-    "intl_cases": false,
+    "intl_searched": true,
+    "intl_2markets": true,
+    "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
    "warnings": [
-    "sources_target6",
-    "evidence_target3",
-    "steps",
-    "min_capital_known",
-    "intl_searched",
-    "intl_2markets",
-    "intl_cases"
+    "min_capital_known"
    ],
-   "page_chars": null,
-   "source_count": 2,
-   "evidence_count": 2,
-   "intl_cases": 0,
+   "page_chars": 6517,
+   "source_count": 6,
+   "evidence_count": 8,
+   "intl_cases": 2,
    "credibility": "A",
-   "status": "BLOCKED",
-   "blocker": "國際市場搜尋待補（本輪 WebSearch 額度用盡）"
+   "status": "HUMAN_REVIEW_REQUIRED"
   },
   {
    "task_id": "excavator-rental",
@@ -3724,14 +3643,14 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
    "warnings": [
     "min_capital_known"
    ],
-   "page_chars": null,
+   "page_chars": 7185,
    "source_count": 7,
    "evidence_count": 6,
    "intl_cases": 4,
@@ -3764,12 +3683,12 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
    "warnings": [],
-   "page_chars": null,
+   "page_chars": 5151,
    "source_count": 6,
    "evidence_count": 4,
    "intl_cases": 1,
@@ -3802,7 +3721,7 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -3810,7 +3729,7 @@
     "sources_target6",
     "min_capital_known"
    ],
-   "page_chars": null,
+   "page_chars": 4769,
    "source_count": 4,
    "evidence_count": 4,
    "intl_cases": 1,
@@ -3843,7 +3762,7 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -3851,7 +3770,7 @@
     "sources_target6",
     "min_capital_known"
    ],
-   "page_chars": null,
+   "page_chars": 5273,
    "source_count": 5,
    "evidence_count": 4,
    "intl_cases": 2,
@@ -3884,7 +3803,7 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -3892,7 +3811,7 @@
     "sources_target6",
     "min_capital_known"
    ],
-   "page_chars": null,
+   "page_chars": 4556,
    "source_count": 4,
    "evidence_count": 3,
    "intl_cases": 1,
@@ -3925,7 +3844,7 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -3933,7 +3852,7 @@
     "sources_target6",
     "min_capital_known"
    ],
-   "page_chars": null,
+   "page_chars": 4650,
    "source_count": 4,
    "evidence_count": 3,
    "intl_cases": 2,
@@ -3966,7 +3885,7 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -3974,7 +3893,7 @@
     "sources_target6",
     "min_capital_known"
    ],
-   "page_chars": null,
+   "page_chars": 4511,
    "source_count": 4,
    "evidence_count": 4,
    "intl_cases": 1,
@@ -4007,7 +3926,7 @@
     "intl_2markets": true,
     "intl_cases": false,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -4018,7 +3937,7 @@
     "min_capital_known",
     "intl_cases"
    ],
-   "page_chars": null,
+   "page_chars": 3796,
    "source_count": 2,
    "evidence_count": 2,
    "intl_cases": 0,
@@ -4051,7 +3970,7 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -4059,7 +3978,7 @@
     "sources_target6",
     "min_capital_known"
    ],
-   "page_chars": null,
+   "page_chars": 4687,
    "source_count": 3,
    "evidence_count": 3,
    "intl_cases": 2,
@@ -4092,7 +4011,7 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -4101,7 +4020,7 @@
     "evidence_target3",
     "min_capital_known"
    ],
-   "page_chars": null,
+   "page_chars": 4187,
    "source_count": 3,
    "evidence_count": 2,
    "intl_cases": 1,
@@ -4134,14 +4053,14 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
    "warnings": [
     "min_capital_known"
    ],
-   "page_chars": null,
+   "page_chars": 5475,
    "source_count": 6,
    "evidence_count": 5,
    "intl_cases": 2,
@@ -4174,7 +4093,7 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -4182,7 +4101,7 @@
     "sources_target6",
     "min_capital_known"
    ],
-   "page_chars": null,
+   "page_chars": 4326,
    "source_count": 4,
    "evidence_count": 3,
    "intl_cases": 1,
@@ -4215,7 +4134,7 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -4223,7 +4142,7 @@
     "sources_target6",
     "min_capital_known"
    ],
-   "page_chars": null,
+   "page_chars": 4626,
    "source_count": 4,
    "evidence_count": 4,
    "intl_cases": 2,
@@ -4256,7 +4175,7 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -4265,7 +4184,7 @@
     "evidence_target3",
     "min_capital_known"
    ],
-   "page_chars": null,
+   "page_chars": 4163,
    "source_count": 2,
    "evidence_count": 2,
    "intl_cases": 1,
@@ -4281,10 +4200,10 @@
    "max_retries": 3,
    "owner": null,
    "checks": {
-    "sources_ge2": false,
+    "sources_ge2": true,
     "sources_target6": false,
     "evidence_ge1": true,
-    "evidence_target3": false,
+    "evidence_target3": true,
     "sources_have_url_date": true,
     "stress_test": true,
     "faq": true,
@@ -4296,26 +4215,22 @@
     "model_or_na": true,
     "intl_searched": true,
     "intl_2markets": true,
-    "intl_cases": false,
+    "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
-   "missing": [
-    "sources_ge2"
-   ],
+   "missing": [],
    "warnings": [
     "sources_target6",
-    "evidence_target3",
-    "min_capital_known",
-    "intl_cases"
+    "min_capital_known"
    ],
-   "page_chars": null,
-   "source_count": 1,
-   "evidence_count": 1,
-   "intl_cases": 0,
+   "page_chars": 6925,
+   "source_count": 5,
+   "evidence_count": 9,
+   "intl_cases": 3,
    "credibility": "C",
-   "status": "QA_FAILED"
+   "status": "HUMAN_REVIEW_REQUIRED"
   },
   {
    "task_id": "computer-rental",
@@ -4343,7 +4258,7 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -4351,7 +4266,7 @@
     "sources_target6",
     "min_capital_known"
    ],
-   "page_chars": null,
+   "page_chars": 4884,
    "source_count": 4,
    "evidence_count": 4,
    "intl_cases": 2,
@@ -4384,7 +4299,7 @@
     "intl_2markets": false,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -4393,7 +4308,7 @@
     "min_capital_known",
     "intl_2markets"
    ],
-   "page_chars": null,
+   "page_chars": 4431,
    "source_count": 2,
    "evidence_count": 3,
    "intl_cases": 1,
@@ -4426,7 +4341,7 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -4435,7 +4350,7 @@
     "evidence_target3",
     "min_capital_known"
    ],
-   "page_chars": null,
+   "page_chars": 4271,
    "source_count": 3,
    "evidence_count": 2,
    "intl_cases": 1,
@@ -4468,7 +4383,7 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -4477,7 +4392,7 @@
     "steps",
     "min_capital_known"
    ],
-   "page_chars": null,
+   "page_chars": 4502,
    "source_count": 3,
    "evidence_count": 3,
    "intl_cases": 1,
@@ -4510,14 +4425,14 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
    "warnings": [
     "min_capital_known"
    ],
-   "page_chars": null,
+   "page_chars": 5280,
    "source_count": 6,
    "evidence_count": 6,
    "intl_cases": 2,
@@ -4550,14 +4465,14 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
    "warnings": [
     "sources_target6"
    ],
-   "page_chars": null,
+   "page_chars": 4287,
    "source_count": 3,
    "evidence_count": 3,
    "intl_cases": 1,
@@ -4590,7 +4505,7 @@
     "intl_2markets": false,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -4599,7 +4514,7 @@
     "min_capital_known",
     "intl_2markets"
    ],
-   "page_chars": null,
+   "page_chars": 4155,
    "source_count": 3,
    "evidence_count": 3,
    "intl_cases": 1,
@@ -4632,7 +4547,7 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -4640,7 +4555,7 @@
     "sources_target6",
     "min_capital_known"
    ],
-   "page_chars": null,
+   "page_chars": 4557,
    "source_count": 4,
    "evidence_count": 4,
    "intl_cases": 1,
@@ -4673,7 +4588,7 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -4681,7 +4596,7 @@
     "sources_target6",
     "min_capital_known"
    ],
-   "page_chars": null,
+   "page_chars": 4528,
    "source_count": 4,
    "evidence_count": 3,
    "intl_cases": 2,
@@ -4714,7 +4629,7 @@
     "intl_2markets": false,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -4723,7 +4638,7 @@
     "min_capital_known",
     "intl_2markets"
    ],
-   "page_chars": null,
+   "page_chars": 4431,
    "source_count": 4,
    "evidence_count": 3,
    "intl_cases": 1,
@@ -4756,7 +4671,7 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -4764,7 +4679,7 @@
     "sources_target6",
     "min_capital_known"
    ],
-   "page_chars": null,
+   "page_chars": 4763,
    "source_count": 5,
    "evidence_count": 4,
    "intl_cases": 1,
@@ -4797,7 +4712,7 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -4805,7 +4720,7 @@
     "sources_target6",
     "min_capital_known"
    ],
-   "page_chars": null,
+   "page_chars": 4617,
    "source_count": 3,
    "evidence_count": 3,
    "intl_cases": 2,
@@ -4838,7 +4753,7 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -4846,7 +4761,7 @@
     "sources_target6",
     "min_capital_known"
    ],
-   "page_chars": null,
+   "page_chars": 4278,
    "source_count": 3,
    "evidence_count": 3,
    "intl_cases": 1,
@@ -4879,7 +4794,7 @@
     "intl_2markets": false,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -4888,7 +4803,7 @@
     "min_capital_known",
     "intl_2markets"
    ],
-   "page_chars": null,
+   "page_chars": 4362,
    "source_count": 5,
    "evidence_count": 4,
    "intl_cases": 1,
@@ -4921,7 +4836,7 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -4930,7 +4845,7 @@
     "evidence_target3",
     "min_capital_known"
    ],
-   "page_chars": null,
+   "page_chars": 4302,
    "source_count": 3,
    "evidence_count": 2,
    "intl_cases": 1,
@@ -4963,7 +4878,7 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -4971,7 +4886,7 @@
     "sources_target6",
     "min_capital_known"
    ],
-   "page_chars": null,
+   "page_chars": 4641,
    "source_count": 4,
    "evidence_count": 3,
    "intl_cases": 1,
@@ -5004,7 +4919,7 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -5013,7 +4928,7 @@
     "evidence_target3",
     "min_capital_known"
    ],
-   "page_chars": null,
+   "page_chars": 4348,
    "source_count": 2,
    "evidence_count": 2,
    "intl_cases": 1,
@@ -5046,7 +4961,7 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -5055,7 +4970,7 @@
     "evidence_target3",
     "min_capital_known"
    ],
-   "page_chars": null,
+   "page_chars": 4502,
    "source_count": 3,
    "evidence_count": 2,
    "intl_cases": 1,
@@ -5088,14 +5003,14 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
    "warnings": [
     "sources_target6"
    ],
-   "page_chars": null,
+   "page_chars": 6500,
    "source_count": 3,
    "evidence_count": 5,
    "intl_cases": 1,
@@ -5128,7 +5043,7 @@
     "intl_2markets": false,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -5137,7 +5052,7 @@
     "min_capital_known",
     "intl_2markets"
    ],
-   "page_chars": null,
+   "page_chars": 4381,
    "source_count": 4,
    "evidence_count": 3,
    "intl_cases": 1,
@@ -5154,9 +5069,9 @@
    "owner": null,
    "checks": {
     "sources_ge2": true,
-    "sources_target6": false,
+    "sources_target6": true,
     "evidence_ge1": true,
-    "evidence_target3": false,
+    "evidence_target3": true,
     "sources_have_url_date": true,
     "stress_test": true,
     "faq": true,
@@ -5166,28 +5081,21 @@
     "law_tax": true,
     "min_capital_known": true,
     "model_or_na": true,
-    "intl_searched": false,
-    "intl_2markets": false,
-    "intl_cases": false,
+    "intl_searched": true,
+    "intl_2markets": true,
+    "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
-   "warnings": [
-    "sources_target6",
-    "evidence_target3",
-    "intl_searched",
-    "intl_2markets",
-    "intl_cases"
-   ],
-   "page_chars": null,
-   "source_count": 2,
-   "evidence_count": 2,
-   "intl_cases": 0,
+   "warnings": [],
+   "page_chars": 6730,
+   "source_count": 7,
+   "evidence_count": 7,
+   "intl_cases": 1,
    "credibility": "C",
-   "status": "BLOCKED",
-   "blocker": "國際市場搜尋待補（本輪 WebSearch 額度用盡）"
+   "status": "HUMAN_REVIEW_REQUIRED"
   },
   {
    "task_id": "claw-machine",
@@ -5215,7 +5123,7 @@
     "intl_2markets": false,
     "intl_cases": false,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -5225,7 +5133,7 @@
     "intl_2markets",
     "intl_cases"
    ],
-   "page_chars": null,
+   "page_chars": 6358,
    "source_count": 8,
    "evidence_count": 10,
    "intl_cases": 0,
@@ -5259,7 +5167,7 @@
     "intl_2markets": false,
     "intl_cases": false,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -5271,7 +5179,7 @@
     "intl_2markets",
     "intl_cases"
    ],
-   "page_chars": null,
+   "page_chars": 3464,
    "source_count": 2,
    "evidence_count": 2,
    "intl_cases": 0,
@@ -5289,7 +5197,7 @@
    "owner": null,
    "checks": {
     "sources_ge2": true,
-    "sources_target6": false,
+    "sources_target6": true,
     "evidence_ge1": true,
     "evidence_target3": true,
     "sources_have_url_date": true,
@@ -5301,28 +5209,23 @@
     "law_tax": true,
     "min_capital_known": false,
     "model_or_na": true,
-    "intl_searched": false,
-    "intl_2markets": false,
-    "intl_cases": false,
+    "intl_searched": true,
+    "intl_2markets": true,
+    "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
    "warnings": [
-    "sources_target6",
-    "min_capital_known",
-    "intl_searched",
-    "intl_2markets",
-    "intl_cases"
+    "min_capital_known"
    ],
-   "page_chars": null,
-   "source_count": 3,
-   "evidence_count": 3,
-   "intl_cases": 0,
+   "page_chars": 6083,
+   "source_count": 6,
+   "evidence_count": 8,
+   "intl_cases": 1,
    "credibility": "A",
-   "status": "BLOCKED",
-   "blocker": "國際市場搜尋待補（本輪 WebSearch 額度用盡）"
+   "status": "HUMAN_REVIEW_REQUIRED"
   },
   {
    "task_id": "ice-vending",
@@ -5334,9 +5237,9 @@
    "owner": null,
    "checks": {
     "sources_ge2": true,
-    "sources_target6": false,
+    "sources_target6": true,
     "evidence_ge1": true,
-    "evidence_target3": false,
+    "evidence_target3": true,
     "sources_have_url_date": true,
     "stress_test": true,
     "faq": true,
@@ -5346,29 +5249,23 @@
     "law_tax": true,
     "min_capital_known": false,
     "model_or_na": true,
-    "intl_searched": false,
-    "intl_2markets": false,
-    "intl_cases": false,
+    "intl_searched": true,
+    "intl_2markets": true,
+    "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
    "warnings": [
-    "sources_target6",
-    "evidence_target3",
-    "min_capital_known",
-    "intl_searched",
-    "intl_2markets",
-    "intl_cases"
+    "min_capital_known"
    ],
-   "page_chars": null,
-   "source_count": 2,
-   "evidence_count": 2,
-   "intl_cases": 0,
+   "page_chars": 6196,
+   "source_count": 6,
+   "evidence_count": 8,
+   "intl_cases": 1,
    "credibility": "C",
-   "status": "BLOCKED",
-   "blocker": "國際市場搜尋待補（本輪 WebSearch 額度用盡）"
+   "status": "HUMAN_REVIEW_REQUIRED"
   },
   {
    "task_id": "unmanned-store",
@@ -5396,7 +5293,7 @@
     "intl_2markets": false,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -5404,7 +5301,7 @@
     "min_capital_known",
     "intl_2markets"
    ],
-   "page_chars": null,
+   "page_chars": 4797,
    "source_count": 7,
    "evidence_count": 5,
    "intl_cases": 1,
@@ -5420,10 +5317,10 @@
    "max_retries": 3,
    "owner": null,
    "checks": {
-    "sources_ge2": false,
-    "sources_target6": false,
+    "sources_ge2": true,
+    "sources_target6": true,
     "evidence_ge1": true,
-    "evidence_target3": false,
+    "evidence_target3": true,
     "sources_have_url_date": true,
     "stress_test": true,
     "faq": true,
@@ -5433,30 +5330,23 @@
     "law_tax": true,
     "min_capital_known": false,
     "model_or_na": true,
-    "intl_searched": false,
-    "intl_2markets": false,
-    "intl_cases": false,
+    "intl_searched": true,
+    "intl_2markets": true,
+    "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
-   "missing": [
-    "sources_ge2"
-   ],
+   "missing": [],
    "warnings": [
-    "sources_target6",
-    "evidence_target3",
-    "min_capital_known",
-    "intl_searched",
-    "intl_2markets",
-    "intl_cases"
+    "min_capital_known"
    ],
-   "page_chars": null,
-   "source_count": 1,
-   "evidence_count": 1,
-   "intl_cases": 0,
+   "page_chars": 6229,
+   "source_count": 6,
+   "evidence_count": 8,
+   "intl_cases": 1,
    "credibility": "C",
-   "status": "QA_FAILED"
+   "status": "HUMAN_REVIEW_REQUIRED"
   },
   {
    "task_id": "self-service-parking-lot",
@@ -5484,7 +5374,7 @@
     "intl_2markets": false,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -5492,7 +5382,7 @@
     "min_capital_known",
     "intl_2markets"
    ],
-   "page_chars": null,
+   "page_chars": 4585,
    "source_count": 6,
    "evidence_count": 4,
    "intl_cases": 1,
@@ -5525,7 +5415,7 @@
     "intl_2markets": false,
     "intl_cases": false,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -5536,7 +5426,7 @@
     "intl_2markets",
     "intl_cases"
    ],
-   "page_chars": null,
+   "page_chars": 3576,
    "source_count": 3,
    "evidence_count": 3,
    "intl_cases": 0,
@@ -5570,7 +5460,7 @@
     "intl_2markets": false,
     "intl_cases": false,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -5579,7 +5469,7 @@
     "intl_2markets",
     "intl_cases"
    ],
-   "page_chars": null,
+   "page_chars": 6589,
    "source_count": 9,
    "evidence_count": 10,
    "intl_cases": 0,
@@ -5613,7 +5503,7 @@
     "intl_2markets": false,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -5621,7 +5511,7 @@
     "min_capital_known",
     "intl_2markets"
    ],
-   "page_chars": null,
+   "page_chars": 4832,
    "source_count": 6,
    "evidence_count": 4,
    "intl_cases": 1,
@@ -5654,7 +5544,7 @@
     "intl_2markets": false,
     "intl_cases": false,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -5664,7 +5554,7 @@
     "intl_2markets",
     "intl_cases"
    ],
-   "page_chars": null,
+   "page_chars": 3792,
    "source_count": 4,
    "evidence_count": 4,
    "intl_cases": 0,
@@ -5698,7 +5588,7 @@
     "intl_2markets": false,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -5707,7 +5597,7 @@
     "min_capital_known",
     "intl_2markets"
    ],
-   "page_chars": null,
+   "page_chars": 4506,
    "source_count": 4,
    "evidence_count": 5,
    "intl_cases": 1,
@@ -5740,7 +5630,7 @@
     "intl_2markets": false,
     "intl_cases": false,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -5750,7 +5640,7 @@
     "intl_2markets",
     "intl_cases"
    ],
-   "page_chars": null,
+   "page_chars": 4399,
    "source_count": 3,
    "evidence_count": 5,
    "intl_cases": 0,
@@ -5783,7 +5673,7 @@
     "intl_2markets": false,
     "intl_cases": false,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -5794,7 +5684,7 @@
     "intl_2markets",
     "intl_cases"
    ],
-   "page_chars": null,
+   "page_chars": 3508,
    "source_count": 2,
    "evidence_count": 2,
    "intl_cases": 0,
@@ -5811,10 +5701,10 @@
    "max_retries": 3,
    "owner": null,
    "checks": {
-    "sources_ge2": false,
-    "sources_target6": false,
+    "sources_ge2": true,
+    "sources_target6": true,
     "evidence_ge1": true,
-    "evidence_target3": false,
+    "evidence_target3": true,
     "sources_have_url_date": true,
     "stress_test": true,
     "faq": true,
@@ -5824,30 +5714,23 @@
     "law_tax": true,
     "min_capital_known": false,
     "model_or_na": true,
-    "intl_searched": false,
-    "intl_2markets": false,
-    "intl_cases": false,
+    "intl_searched": true,
+    "intl_2markets": true,
+    "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
-   "missing": [
-    "sources_ge2"
-   ],
+   "missing": [],
    "warnings": [
-    "sources_target6",
-    "evidence_target3",
-    "min_capital_known",
-    "intl_searched",
-    "intl_2markets",
-    "intl_cases"
+    "min_capital_known"
    ],
-   "page_chars": null,
-   "source_count": 1,
-   "evidence_count": 1,
-   "intl_cases": 0,
+   "page_chars": 6669,
+   "source_count": 6,
+   "evidence_count": 8,
+   "intl_cases": 2,
    "credibility": "A",
-   "status": "QA_FAILED"
+   "status": "HUMAN_REVIEW_REQUIRED"
   },
   {
    "task_id": "wind-project",
@@ -5875,7 +5758,7 @@
     "intl_2markets": false,
     "intl_cases": false,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -5887,7 +5770,7 @@
     "intl_2markets",
     "intl_cases"
    ],
-   "page_chars": null,
+   "page_chars": 3532,
    "source_count": 3,
    "evidence_count": 3,
    "intl_cases": 0,
@@ -5921,7 +5804,7 @@
     "intl_2markets": false,
     "intl_cases": false,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -5932,7 +5815,7 @@
     "intl_2markets",
     "intl_cases"
    ],
-   "page_chars": null,
+   "page_chars": 3537,
    "source_count": 3,
    "evidence_count": 3,
    "intl_cases": 0,
@@ -5966,7 +5849,7 @@
     "intl_2markets": false,
     "intl_cases": false,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -5977,7 +5860,7 @@
     "intl_2markets",
     "intl_cases"
    ],
-   "page_chars": null,
+   "page_chars": 3407,
    "source_count": 3,
    "evidence_count": 3,
    "intl_cases": 0,
@@ -6011,7 +5894,7 @@
     "intl_2markets": false,
     "intl_cases": false,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -6022,7 +5905,7 @@
     "intl_2markets",
     "intl_cases"
    ],
-   "page_chars": null,
+   "page_chars": 3822,
    "source_count": 4,
    "evidence_count": 3,
    "intl_cases": 0,
@@ -6056,7 +5939,7 @@
     "intl_2markets": false,
     "intl_cases": false,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -6067,7 +5950,7 @@
     "intl_2markets",
     "intl_cases"
    ],
-   "page_chars": null,
+   "page_chars": 3772,
    "source_count": 4,
    "evidence_count": 3,
    "intl_cases": 0,
@@ -6101,7 +5984,7 @@
     "intl_2markets": false,
     "intl_cases": false,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -6112,7 +5995,7 @@
     "intl_2markets",
     "intl_cases"
    ],
-   "page_chars": null,
+   "page_chars": 3683,
    "source_count": 3,
    "evidence_count": 3,
    "intl_cases": 0,
@@ -6146,7 +6029,7 @@
     "intl_2markets": false,
     "intl_cases": false,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -6157,7 +6040,7 @@
     "intl_2markets",
     "intl_cases"
    ],
-   "page_chars": null,
+   "page_chars": 3550,
    "source_count": 3,
    "evidence_count": 3,
    "intl_cases": 0,
@@ -6191,7 +6074,7 @@
     "intl_2markets": false,
     "intl_cases": false,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -6201,7 +6084,7 @@
     "intl_2markets",
     "intl_cases"
    ],
-   "page_chars": null,
+   "page_chars": 3562,
    "source_count": 3,
    "evidence_count": 3,
    "intl_cases": 0,
@@ -6235,7 +6118,7 @@
     "intl_2markets": false,
     "intl_cases": false,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -6246,7 +6129,7 @@
     "intl_2markets",
     "intl_cases"
    ],
-   "page_chars": null,
+   "page_chars": 3417,
    "source_count": 2,
    "evidence_count": 2,
    "intl_cases": 0,
@@ -6280,7 +6163,7 @@
     "intl_2markets": false,
     "intl_cases": false,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -6292,7 +6175,7 @@
     "intl_2markets",
     "intl_cases"
    ],
-   "page_chars": null,
+   "page_chars": 3425,
    "source_count": 2,
    "evidence_count": 2,
    "intl_cases": 0,
@@ -6326,7 +6209,7 @@
     "intl_2markets": false,
     "intl_cases": false,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -6339,7 +6222,7 @@
     "intl_2markets",
     "intl_cases"
    ],
-   "page_chars": null,
+   "page_chars": 3395,
    "source_count": 2,
    "evidence_count": 2,
    "intl_cases": 0,
@@ -6373,7 +6256,7 @@
     "intl_2markets": false,
     "intl_cases": false,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -6385,7 +6268,7 @@
     "intl_2markets",
     "intl_cases"
    ],
-   "page_chars": null,
+   "page_chars": 3765,
    "source_count": 4,
    "evidence_count": 4,
    "intl_cases": 0,
@@ -6402,44 +6285,37 @@
    "max_retries": 3,
    "owner": null,
    "checks": {
-    "sources_ge2": false,
+    "sources_ge2": true,
     "sources_target6": false,
     "evidence_ge1": true,
-    "evidence_target3": false,
+    "evidence_target3": true,
     "sources_have_url_date": true,
     "stress_test": true,
     "faq": true,
-    "steps": false,
+    "steps": true,
     "pros_cons": true,
     "failures": true,
     "law_tax": true,
     "min_capital_known": false,
     "model_or_na": true,
-    "intl_searched": false,
-    "intl_2markets": false,
-    "intl_cases": false,
+    "intl_searched": true,
+    "intl_2markets": true,
+    "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
-   "missing": [
-    "sources_ge2"
-   ],
+   "missing": [],
    "warnings": [
     "sources_target6",
-    "evidence_target3",
-    "steps",
-    "min_capital_known",
-    "intl_searched",
-    "intl_2markets",
-    "intl_cases"
+    "min_capital_known"
    ],
-   "page_chars": null,
-   "source_count": 1,
-   "evidence_count": 1,
-   "intl_cases": 0,
+   "page_chars": 6486,
+   "source_count": 4,
+   "evidence_count": 7,
+   "intl_cases": 3,
    "credibility": "C",
-   "status": "QA_FAILED"
+   "status": "HUMAN_REVIEW_REQUIRED"
   },
   {
    "task_id": "online-course",
@@ -6467,12 +6343,12 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
    "warnings": [],
-   "page_chars": null,
+   "page_chars": 7847,
    "source_count": 10,
    "evidence_count": 9,
    "intl_cases": 4,
@@ -6505,12 +6381,12 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
    "warnings": [],
-   "page_chars": null,
+   "page_chars": 5050,
    "source_count": 6,
    "evidence_count": 5,
    "intl_cases": 2,
@@ -6543,14 +6419,14 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
    "warnings": [
     "sources_target6"
    ],
-   "page_chars": null,
+   "page_chars": 4911,
    "source_count": 3,
    "evidence_count": 3,
    "intl_cases": 3,
@@ -6583,14 +6459,14 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
    "warnings": [
     "min_capital_known"
    ],
-   "page_chars": null,
+   "page_chars": 5705,
    "source_count": 6,
    "evidence_count": 6,
    "intl_cases": 3,
@@ -6623,7 +6499,7 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -6631,7 +6507,7 @@
     "sources_target6",
     "min_capital_known"
    ],
-   "page_chars": null,
+   "page_chars": 4494,
    "source_count": 4,
    "evidence_count": 3,
    "intl_cases": 1,
@@ -6664,14 +6540,14 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
    "warnings": [
     "min_capital_known"
    ],
-   "page_chars": null,
+   "page_chars": 5245,
    "source_count": 6,
    "evidence_count": 5,
    "intl_cases": 2,
@@ -6704,7 +6580,7 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -6713,7 +6589,7 @@
     "evidence_target3",
     "min_capital_known"
    ],
-   "page_chars": null,
+   "page_chars": 4233,
    "source_count": 2,
    "evidence_count": 2,
    "intl_cases": 1,
@@ -6746,14 +6622,14 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
    "warnings": [
     "min_capital_known"
    ],
-   "page_chars": null,
+   "page_chars": 5476,
    "source_count": 8,
    "evidence_count": 5,
    "intl_cases": 2,
@@ -6786,12 +6662,12 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
    "warnings": [],
-   "page_chars": null,
+   "page_chars": 5088,
    "source_count": 7,
    "evidence_count": 6,
    "intl_cases": 2,
@@ -6824,14 +6700,14 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
    "warnings": [
     "sources_target6"
    ],
-   "page_chars": null,
+   "page_chars": 4316,
    "source_count": 4,
    "evidence_count": 3,
    "intl_cases": 1,
@@ -6864,14 +6740,14 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
    "warnings": [
     "min_capital_known"
    ],
-   "page_chars": null,
+   "page_chars": 5913,
    "source_count": 8,
    "evidence_count": 6,
    "intl_cases": 3,
@@ -6904,14 +6780,14 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
    "warnings": [
     "min_capital_known"
    ],
-   "page_chars": null,
+   "page_chars": 4879,
    "source_count": 6,
    "evidence_count": 4,
    "intl_cases": 2,
@@ -6944,7 +6820,7 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -6952,7 +6828,7 @@
     "sources_target6",
     "min_capital_known"
    ],
-   "page_chars": null,
+   "page_chars": 5009,
    "source_count": 4,
    "evidence_count": 4,
    "intl_cases": 2,
@@ -6985,7 +6861,7 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -6993,7 +6869,7 @@
     "sources_target6",
     "min_capital_known"
    ],
-   "page_chars": null,
+   "page_chars": 4962,
    "source_count": 4,
    "evidence_count": 4,
    "intl_cases": 2,
@@ -7026,7 +6902,7 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -7034,7 +6910,7 @@
     "sources_target6",
     "min_capital_known"
    ],
-   "page_chars": null,
+   "page_chars": 4862,
    "source_count": 5,
    "evidence_count": 3,
    "intl_cases": 1,
@@ -7067,7 +6943,7 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -7075,7 +6951,7 @@
     "sources_target6",
     "min_capital_known"
    ],
-   "page_chars": null,
+   "page_chars": 5111,
    "source_count": 5,
    "evidence_count": 5,
    "intl_cases": 2,
@@ -7108,14 +6984,14 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
    "warnings": [
     "min_capital_known"
    ],
-   "page_chars": null,
+   "page_chars": 5055,
    "source_count": 6,
    "evidence_count": 5,
    "intl_cases": 2,
@@ -7148,7 +7024,7 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -7156,7 +7032,7 @@
     "sources_target6",
     "min_capital_known"
    ],
-   "page_chars": null,
+   "page_chars": 4450,
    "source_count": 4,
    "evidence_count": 3,
    "intl_cases": 1,
@@ -7189,7 +7065,7 @@
     "intl_2markets": true,
     "intl_cases": false,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -7199,7 +7075,7 @@
     "min_capital_known",
     "intl_cases"
    ],
-   "page_chars": null,
+   "page_chars": 3698,
    "source_count": 2,
    "evidence_count": 2,
    "intl_cases": 0,
@@ -7232,7 +7108,7 @@
     "intl_2markets": true,
     "intl_cases": false,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -7241,7 +7117,7 @@
     "min_capital_known",
     "intl_cases"
    ],
-   "page_chars": null,
+   "page_chars": 3787,
    "source_count": 3,
    "evidence_count": 3,
    "intl_cases": 0,
@@ -7274,14 +7150,14 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
    "warnings": [
     "min_capital_known"
    ],
-   "page_chars": null,
+   "page_chars": 5112,
    "source_count": 6,
    "evidence_count": 4,
    "intl_cases": 2,
@@ -7314,7 +7190,7 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -7322,7 +7198,7 @@
     "sources_target6",
     "min_capital_known"
    ],
-   "page_chars": null,
+   "page_chars": 4788,
    "source_count": 4,
    "evidence_count": 3,
    "intl_cases": 2,
@@ -7355,14 +7231,14 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
    "warnings": [
     "min_capital_known"
    ],
-   "page_chars": null,
+   "page_chars": 4813,
    "source_count": 6,
    "evidence_count": 5,
    "intl_cases": 2,
@@ -7395,12 +7271,12 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
    "warnings": [],
-   "page_chars": null,
+   "page_chars": 4922,
    "source_count": 6,
    "evidence_count": 5,
    "intl_cases": 2,
@@ -7433,7 +7309,7 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -7442,7 +7318,7 @@
     "evidence_target3",
     "min_capital_known"
    ],
-   "page_chars": null,
+   "page_chars": 4735,
    "source_count": 3,
    "evidence_count": 2,
    "intl_cases": 2,
@@ -7475,7 +7351,7 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -7483,7 +7359,7 @@
     "sources_target6",
     "min_capital_known"
    ],
-   "page_chars": null,
+   "page_chars": 5098,
    "source_count": 5,
    "evidence_count": 5,
    "intl_cases": 2,
@@ -7516,7 +7392,7 @@
     "intl_2markets": false,
     "intl_cases": false,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -7527,7 +7403,7 @@
     "intl_2markets",
     "intl_cases"
    ],
-   "page_chars": null,
+   "page_chars": 3827,
    "source_count": 4,
    "evidence_count": 3,
    "intl_cases": 0,
@@ -7561,7 +7437,7 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -7569,7 +7445,7 @@
     "sources_target6",
     "min_capital_known"
    ],
-   "page_chars": null,
+   "page_chars": 4824,
    "source_count": 4,
    "evidence_count": 4,
    "intl_cases": 2,
@@ -7602,7 +7478,7 @@
     "intl_2markets": false,
     "intl_cases": false,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -7614,7 +7490,7 @@
     "intl_2markets",
     "intl_cases"
    ],
-   "page_chars": null,
+   "page_chars": 3504,
    "source_count": 2,
    "evidence_count": 2,
    "intl_cases": 0,
@@ -7648,7 +7524,7 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -7656,7 +7532,7 @@
     "sources_target6",
     "min_capital_known"
    ],
-   "page_chars": null,
+   "page_chars": 4801,
    "source_count": 5,
    "evidence_count": 5,
    "intl_cases": 2,
@@ -7689,14 +7565,14 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
    "warnings": [
     "min_capital_known"
    ],
-   "page_chars": null,
+   "page_chars": 4727,
    "source_count": 6,
    "evidence_count": 5,
    "intl_cases": 1,
@@ -7729,7 +7605,7 @@
     "intl_2markets": false,
     "intl_cases": false,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -7738,7 +7614,7 @@
     "intl_2markets",
     "intl_cases"
    ],
-   "page_chars": null,
+   "page_chars": 4797,
    "source_count": 6,
    "evidence_count": 6,
    "intl_cases": 0,
@@ -7772,7 +7648,7 @@
     "intl_2markets": false,
     "intl_cases": false,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -7783,7 +7659,7 @@
     "intl_2markets",
     "intl_cases"
    ],
-   "page_chars": null,
+   "page_chars": 3691,
    "source_count": 3,
    "evidence_count": 3,
    "intl_cases": 0,
@@ -7817,7 +7693,7 @@
     "intl_2markets": false,
     "intl_cases": false,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -7827,7 +7703,7 @@
     "intl_2markets",
     "intl_cases"
    ],
-   "page_chars": null,
+   "page_chars": 4041,
    "source_count": 3,
    "evidence_count": 4,
    "intl_cases": 0,
@@ -7861,7 +7737,7 @@
     "intl_2markets": false,
     "intl_cases": false,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -7872,7 +7748,7 @@
     "intl_2markets",
     "intl_cases"
    ],
-   "page_chars": null,
+   "page_chars": 3841,
    "source_count": 4,
    "evidence_count": 4,
    "intl_cases": 0,
@@ -7906,7 +7782,7 @@
     "intl_2markets": false,
     "intl_cases": false,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -7918,7 +7794,7 @@
     "intl_2markets",
     "intl_cases"
    ],
-   "page_chars": null,
+   "page_chars": 3541,
    "source_count": 2,
    "evidence_count": 2,
    "intl_cases": 0,
@@ -7952,7 +7828,7 @@
     "intl_2markets": false,
     "intl_cases": false,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -7963,7 +7839,7 @@
     "intl_2markets",
     "intl_cases"
    ],
-   "page_chars": null,
+   "page_chars": 3751,
    "source_count": 3,
    "evidence_count": 3,
    "intl_cases": 0,
@@ -7980,10 +7856,10 @@
    "max_retries": 3,
    "owner": null,
    "checks": {
-    "sources_ge2": false,
+    "sources_ge2": true,
     "sources_target6": false,
     "evidence_ge1": true,
-    "evidence_target3": false,
+    "evidence_target3": true,
     "sources_have_url_date": true,
     "stress_test": true,
     "faq": true,
@@ -7993,30 +7869,24 @@
     "law_tax": true,
     "min_capital_known": false,
     "model_or_na": true,
-    "intl_searched": false,
-    "intl_2markets": false,
-    "intl_cases": false,
+    "intl_searched": true,
+    "intl_2markets": true,
+    "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
-   "missing": [
-    "sources_ge2"
-   ],
+   "missing": [],
    "warnings": [
     "sources_target6",
-    "evidence_target3",
-    "min_capital_known",
-    "intl_searched",
-    "intl_2markets",
-    "intl_cases"
+    "min_capital_known"
    ],
-   "page_chars": null,
-   "source_count": 1,
-   "evidence_count": 1,
-   "intl_cases": 0,
+   "page_chars": 6390,
+   "source_count": 5,
+   "evidence_count": 7,
+   "intl_cases": 2,
    "credibility": "C",
-   "status": "QA_FAILED"
+   "status": "HUMAN_REVIEW_REQUIRED"
   },
   {
    "task_id": "private-equity",
@@ -8044,7 +7914,7 @@
     "intl_2markets": false,
     "intl_cases": false,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -8056,7 +7926,7 @@
     "intl_2markets",
     "intl_cases"
    ],
-   "page_chars": null,
+   "page_chars": 3585,
    "source_count": 2,
    "evidence_count": 2,
    "intl_cases": 0,
@@ -8090,7 +7960,7 @@
     "intl_2markets": false,
     "intl_cases": false,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -8101,7 +7971,7 @@
     "intl_2markets",
     "intl_cases"
    ],
-   "page_chars": null,
+   "page_chars": 3693,
    "source_count": 4,
    "evidence_count": 3,
    "intl_cases": 0,
@@ -8135,7 +8005,7 @@
     "intl_2markets": false,
     "intl_cases": false,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -8147,7 +8017,7 @@
     "intl_2markets",
     "intl_cases"
    ],
-   "page_chars": null,
+   "page_chars": 3545,
    "source_count": 2,
    "evidence_count": 2,
    "intl_cases": 0,
@@ -8181,7 +8051,7 @@
     "intl_2markets": false,
     "intl_cases": false,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -8192,7 +8062,7 @@
     "intl_2markets",
     "intl_cases"
    ],
-   "page_chars": null,
+   "page_chars": 3855,
    "source_count": 3,
    "evidence_count": 3,
    "intl_cases": 0,
@@ -8226,7 +8096,7 @@
     "intl_2markets": false,
     "intl_cases": false,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -8237,7 +8107,7 @@
     "intl_2markets",
     "intl_cases"
    ],
-   "page_chars": null,
+   "page_chars": 3637,
    "source_count": 3,
    "evidence_count": 3,
    "intl_cases": 0,
@@ -8271,7 +8141,7 @@
     "intl_2markets": false,
     "intl_cases": false,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -8283,7 +8153,7 @@
     "intl_2markets",
     "intl_cases"
    ],
-   "page_chars": null,
+   "page_chars": 3555,
    "source_count": 2,
    "evidence_count": 2,
    "intl_cases": 0,
@@ -8317,7 +8187,7 @@
     "intl_2markets": false,
     "intl_cases": false,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -8329,7 +8199,7 @@
     "intl_2markets",
     "intl_cases"
    ],
-   "page_chars": null,
+   "page_chars": 3545,
    "source_count": 2,
    "evidence_count": 2,
    "intl_cases": 0,
@@ -8363,7 +8233,7 @@
     "intl_2markets": false,
     "intl_cases": false,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -8374,7 +8244,7 @@
     "intl_2markets",
     "intl_cases"
    ],
-   "page_chars": null,
+   "page_chars": 4049,
    "source_count": 3,
    "evidence_count": 3,
    "intl_cases": 0,
@@ -8408,7 +8278,7 @@
     "intl_2markets": false,
     "intl_cases": false,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -8419,7 +8289,7 @@
     "intl_2markets",
     "intl_cases"
    ],
-   "page_chars": null,
+   "page_chars": 4020,
    "source_count": 3,
    "evidence_count": 3,
    "intl_cases": 0,
@@ -8453,7 +8323,7 @@
     "intl_2markets": false,
     "intl_cases": false,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -8463,7 +8333,7 @@
     "intl_2markets",
     "intl_cases"
    ],
-   "page_chars": null,
+   "page_chars": 4917,
    "source_count": 4,
    "evidence_count": 3,
    "intl_cases": 0,
@@ -8497,7 +8367,7 @@
     "intl_2markets": false,
     "intl_cases": false,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -8508,7 +8378,7 @@
     "intl_2markets",
     "intl_cases"
    ],
-   "page_chars": null,
+   "page_chars": 3760,
    "source_count": 3,
    "evidence_count": 3,
    "intl_cases": 0,
@@ -8542,7 +8412,7 @@
     "intl_2markets": false,
     "intl_cases": false,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -8553,7 +8423,7 @@
     "intl_2markets",
     "intl_cases"
    ],
-   "page_chars": null,
+   "page_chars": 3700,
    "source_count": 3,
    "evidence_count": 3,
    "intl_cases": 0,
@@ -8587,7 +8457,7 @@
     "intl_2markets": false,
     "intl_cases": false,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -8598,7 +8468,7 @@
     "intl_2markets",
     "intl_cases"
    ],
-   "page_chars": null,
+   "page_chars": 3714,
    "source_count": 3,
    "evidence_count": 3,
    "intl_cases": 0,
@@ -8632,7 +8502,7 @@
     "intl_2markets": false,
     "intl_cases": false,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -8643,7 +8513,7 @@
     "intl_2markets",
     "intl_cases"
    ],
-   "page_chars": null,
+   "page_chars": 3689,
    "source_count": 3,
    "evidence_count": 3,
    "intl_cases": 0,
@@ -8677,14 +8547,14 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
    "warnings": [
     "min_capital_known"
    ],
-   "page_chars": null,
+   "page_chars": 8341,
    "source_count": 21,
    "evidence_count": 9,
    "intl_cases": 3,
@@ -8717,14 +8587,14 @@
     "intl_2markets": true,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
    "warnings": [
     "min_capital_known"
    ],
-   "page_chars": null,
+   "page_chars": 5982,
    "source_count": 9,
    "evidence_count": 5,
    "intl_cases": 2,
@@ -8757,7 +8627,7 @@
     "intl_2markets": true,
     "intl_cases": false,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -8766,7 +8636,7 @@
     "min_capital_known",
     "intl_cases"
    ],
-   "page_chars": null,
+   "page_chars": 4645,
    "source_count": 5,
    "evidence_count": 3,
    "intl_cases": 0,
@@ -8799,7 +8669,7 @@
     "intl_2markets": false,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -8807,7 +8677,7 @@
     "min_capital_known",
     "intl_2markets"
    ],
-   "page_chars": null,
+   "page_chars": 4653,
    "source_count": 6,
    "evidence_count": 5,
    "intl_cases": 1,
@@ -8840,7 +8710,7 @@
     "intl_2markets": false,
     "intl_cases": true,
     "image": true,
-    "depth_1500": null,
+    "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
@@ -8849,7 +8719,7 @@
     "min_capital_known",
     "intl_2markets"
    ],
-   "page_chars": null,
+   "page_chars": 4423,
    "source_count": 4,
    "evidence_count": 4,
    "intl_cases": 1,

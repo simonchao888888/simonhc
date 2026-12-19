@@ -1,12 +1,12 @@
 # 阻塞與待辦（V10，2026-12-13；由 gen_tasks.py 狀態整理）
 
-## B1 國際比較搜尋額度用盡（影響 74 個模式）
+## B1 國際比較搜尋待補（2026-12-19 更新：剩 54 個模式，原 74 個）
 本輪所有研究代理人共用的 WebSearch 額度（200 次）用完，以下模式的國際搜尋紀錄如實記為「尚未搜尋」，研究頁顯示「待補搜」。沒有編造任何搜尋紀錄或案例。
 **解法**：Simon 傳下一則訊息開新一輪，執行 `python3 scripts/passive_income/v10/run_research_queue.py --status BLOCKED --batch 10` 分批補搜。
 
-模式（BLOCKED，其餘通過自動門檻）：stock-lending、settlement-lending、short-cover-lending、etf-lending、private-lending、p2p-lending、receivables-financing、mortgage-note、farmland-lease、industrial-land-lease、surface-rights、parking-space、telecom-tower、solar-site-lease、rental-management-service、self-service-lockers、shared-studio、luxury-car-rental、scooter-rental、e-bike-rental、truck-rental、vessel-leasing、aircraft-leasing、vending-machine、claw-machine、automated-coffee-kiosk、water-refill-station、ice-vending、power-bank-kiosk-host、rooftop-solar、aquavoltaics、battery-swap-site-lease、wind-project、energy-performance-contract、renewable-energy-certificates、farm-machinery-rental、greenhouse-lease、smart-farm-equipment、cold-storage-rental、orchard-rights、aquaculture-facility、agri-processing-equipment、irrigation-equipment、drying-equipment、font-licensing、industrial-design-licensing、youtube-channel、website-ads、blog-affiliate、podcast、domain-leasing、e-commerce-revenue-share、private-equity、franchise-royalties、operating-rights-licensing、crypto-staking、crypto-lending、defi-yield、validator-node、covered-call、cash-secured-put、option-income-etf、commercial-annuity、labor-pension-monthly、labor-insurance-old-age-pension、national-pension
+模式（BLOCKED，其餘通過自動門檻）：private-lending、p2p-lending、receivables-financing、mortgage-note、farmland-lease、parking-space、rooftop-telecom-site、solar-site-lease、rental-management-service、self-service-lockers、shared-studio、luxury-car-rental、scooter-rental、e-bike-rental、claw-machine、automated-coffee-kiosk、power-bank-kiosk-host、rooftop-solar-fit、aquavoltaics、battery-swap-site-lease、wind-project、energy-performance-contract、renewable-energy-certificates、farm-machinery-rental、greenhouse-lease、smart-farm-equipment、cold-storage-rental、orchard-rights、aquaculture-facility、agri-processing-equipment、irrigation-equipment、drying-equipment、font-licensing、industrial-design-licensing、youtube-channel、website-ads、affiliate-marketing、podcast、domain-leasing、e-commerce-revenue-share、private-equity、franchise-royalties、operating-rights-licensing、crypto-staking、crypto-lending、defi-yield、validator-node、covered-call、cash-secured-put、option-income-etf、commercial-annuity、labor-pension-monthly、labor-insurance-old-age-pension、national-pension
 
-## B2 來源少於 2 個（QA_FAILED，10 篇）
+## B2 來源少於 2 個（QA_FAILED，10 篇）— 已解決（2026-12-19，QA_FAILED=0）
 bond-lending、building-land-lease、billboard-wall、land-lease、container-leasing、lighting-rental、self-service-pet-wash、small-hydro、agribusiness-equity、private-company-equity。需在下一輪搜尋時補第二個獨立來源；在補齊前頁面維持研究初稿、不進排名。
 
 ## B3 最低資金未查證（170 篇）

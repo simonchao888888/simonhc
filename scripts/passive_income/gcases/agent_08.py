@@ -5,6 +5,8 @@ from global_cases import C, M
 D = '2026-12-19'
 
 SOURCES = {
+ 'a08-osney-hydro': dict(t='Osney Lock Hydro（英國牛津社區水力）歷年發電績效', u='https://wocore.org.uk/osney-lock-hydro/performance/', g='B',
+     note='49 瓩；目標每年 186,000 度，前八個完整年度平均 164,000 度；年度實績介於 71,367 度（2025/26）與 244,000 度（2021/22）；頁面未列收入、造價與股東利息；2026-03-31 更新'),
  'a08-cna-hydro': dict(t='中央社：獲台積電青睞 恆水創電談小水力發展關鍵（2024-12-06）', u='https://www.cna.com.tw/news/afe/202412060043.aspx', g='B',
      note='宜蘭「安農萬富」河川型小水力 100KW，2023 年 6 月完工，建置成本超過 4,300 萬元、成本攤提需 13 年，與台積電簽 CPPA；截至 2024 年 9 月台灣小水力裝置量 177.94MW；業者指金融業缺乏小水力專案融資經驗'),
  'a08-carwash-putting': dict(t='Professional Carwashing & Detailing：Putting in a pet wash', u='https://www.carwash.com/putting-pet-wash/', g='C',
@@ -18,6 +20,12 @@ SOURCES = {
 }
 
 CASES = [
+ C(case_id='a08-gb-osney-hydro', entry_id='small-hydro', accessed_at=D, case_name='英國牛津 Osney Lock 社區小水力：49 瓩，好壞年發電量差三倍', country='GB', city='牛津', operator_name='West Oxford Community Renewables（WOCoRe）', operator_type='社區組織',
+   business_model='社區組織在河道水閘設置螺旋式水輪機，售電給環境署、餘電併網', asset_type='49 瓩川流式小水力', asset_count='1 座', reporting_period='2015/16–2025/26', original_currency='GBP',
+   source_type='營運單位公布的歷年發電量', evidence_type='H', source='a08-osney-hydro', metrics=[],
+   calculation_method='直接採用營運單位公布數字：目標每年 186,000 度，前八個完整年度平均 164,000 度；2021/22 年 244,000 度、2025/26 年 71,367 度。',
+   case_limitations='只公布發電量，沒有造價、售電收入與股東配息，不能計算報酬；英國河川條件與台灣不同。',
+   taiwan_applicability='可研究移植，仍需驗證', taiwan_notes='可借鏡的是水量風險：長期平均比目標低約 12%，單一年度差距更大，台灣評估時也不能用滿載發電量估收入。'),
  C(case_id='a08-tw-annong-hydro', entry_id='small-hydro', accessed_at=D, case_name='宜蘭「安農萬富」：100 瓩小水力投入逾 4,300 萬元，攤提需 13 年', country='TW', city='宜蘭', operator_name='恆水創電', operator_type='專業發電業者',
    business_model='在安農溪設置河川型小水力機組，透過企業購售電協議（CPPA）售電給台積電', asset_type='河川型小水力發電廠', asset_count='1 座、100KW', reporting_period='2023-06 完工；2024-12 報導', original_currency='TWD',
    initial_capital=43_000_000, source_date='2024-12-06', source_type='通訊社報導', evidence_type='B', source='a08-cna-hydro', metrics=[],
@@ -54,8 +62,8 @@ CASES = [
 _Q_WATER = '加水站 設備 價格 萬元 開業 成本 每月營收 投資 食用冰塊 衛生標準 生菌 自動製冰販賣機 台灣'
 _Q_ICE = 'ice and water vending machine owner annual revenue cost per machine Twice the Ice franchise investment average gross sales 2025'
 SEARCH_LOG = {
- 'small-hydro': dict(markets=['TW'], queries=['115年度再生能源電能躉購費率 小水力 期初設置成本 元/瓩 年售電量 能源署 公告 1瓩以上不及100瓩'], date=D, found=True,
-     note='優先查台灣費率、成本與獎勵辦法；本次網路呼叫額度用完，第二市場（例如日本）未搜尋，需下一輪補查。官方期初設置成本參數也未取得。'),
+ 'small-hydro': dict(markets=['TW', 'GB'], queries=['community hydro scheme UK 100kW annual report income generation kWh share interest construction cost', '115年度再生能源電能躉購費率 小水力 期初設置成本 元/瓩 年售電量 能源署 公告 1瓩以上不及100瓩'], date=D, found=True,
+     note='優先查台灣費率、成本與獎勵辦法；英國查到牛津社區水力的歷年發電量，但沒有造價與收入。官方期初設置成本參數也未取得。'),
  'self-service-pet-wash': dict(markets=['TW', 'US'], queries=['自助寵物洗澡機 設備價格 萬元 開店 加盟 投幣 台灣 寵物自助洗', 'self-serve dog wash station cost revenue per month car wash owner case study average price per wash K9000'], date=D, found=True,
      note='台灣查無可讀的設備售價與營收資料；美國資料都來自設備商。'),
  'vending-machine': dict(markets=['TW', 'JP'], queries=['自動販賣機 稅籍登記 營業稅 智慧販賣機 國稅局 每台 起徵點 小規模營業人 設置販賣機 食品業者登錄 規定', '自動販賣機 清涼飲料自販機 台數 2025 日本自動販売システム機械工業会 普及台数 年間売上'], date=D, found=True,

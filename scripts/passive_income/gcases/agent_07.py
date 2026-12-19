@@ -5,6 +5,10 @@ from global_cases import C, M
 D = '2026-12-19'
 
 SOURCES = {
+ 'a07-gfs-aircraft': dict(t='GFS：個人向け「航空機小口化商品」とは?（2026-08-27，2026-11-27 更新）', u='https://official.gfs.tokyo/blog/ue-what-are-fractional-aircraft-ownership-products', g='C',
+     note='投資學校部落格（推廣性質）：個人每口約 100 萬日圓起、法人商品通常數千萬至數億日圓；期間 5–7 年；預期收益率 4%–8% 未具名來源；列出承租航空公司違約、殘值、匯率與不能中途解約等風險'),
+ 'a07-zm-shipfunds': dict(t='zm-online：Retten, was zu retten ist（德國船舶基金，2013-03-31）', u='https://www.zm-online.de/artikel/2013/die-agenda-der-zahnaerzte/retten-was-zu-retten-ist', g='B',
+     note='引述評等機構 Feri：投資人約有 400 億歐元投入船舶基金；引述 TPW 與 Deutsche FondsResearch：近 270 檔船舶基金處於重整；Harpex 租船指數約低於長期平均 50%'),
  'a07-lto-pr': dict(t='LTO：Jaffé 於 P&R 破產程序的和解（2019-10-23）', u='https://www.lto.de/recht/kanzleien-unternehmen/k/jaffe-pr-insolvenz-vergleichsvereinbarungen-verwertung-vermietung-container-verkauf', g='B',
      note='約 5.4 萬名債權人；帳面約 160 萬個貨櫃只有約三分之一存在；投資人債權略高於 30 億歐元；破產管理人預期可回收逾 10 億歐元'),
  'a07-vzhh-pr': dict(t='漢堡消費者中心（vzhh）：P&R 貨櫃投資案說明（2023-07-26）', u='https://www.vzhh.de/themen/finanzen/probleme-der-geldanlage/pr-container-geschaeftsfuehrer-verklagt', g='A',
@@ -26,6 +30,18 @@ SOURCES = {
 }
 
 CASES = [
+ C(case_id='a07-jp-aircraft-fraction-2026', entry_id='aircraft-leasing', case_name='日本個人航空器小口化商品：每口約 100 萬日圓起，不能中途解約', country='JP', operator_name='日本小口化商品業者（GFS 整理）', operator_type='投資商品業者',
+   business_model='多人集資持有飛機並租給航空公司，期滿出售後結算', asset_type='客機持分', reporting_period='2026-11 更新', original_currency='JPY',
+   source_date='2026-08-27', source_type='投資學校部落格整理', evidence_type='F', source='a07-gfs-aircraft', accessed_at=D,
+   metrics=[], calculation_method='只採用門檻與期間：個人每口約 100 萬日圓起、期間約 5–7 年。文中的預期收益率沒有具名來源，屬宣傳估算，本站不列為報酬指標。',
+   case_limitations='來源有推廣課程的性質，不是發行文件；沒有任何一檔商品的結算實績。航空公司違約、飛機殘值下跌與日圓匯率都可能造成虧損。',
+   taiwan_applicability='目前不具充分可行性', taiwan_notes='日本商品依日本法規銷售；台灣投資人遇到保證本金或高配息的飛機投資邀約，應先查證是否經金管會核准。'),
+ C(case_id='a07-de-shipfunds-2013', entry_id='vessel-leasing', case_name='德國船舶基金：散戶投入約 400 億歐元，近 270 檔陷入重整', country='DE', operator_name='德國封閉式船舶基金（產業統計）', operator_type='封閉式基金',
+   business_model='多人集資買商船，出租給航運公司收租', asset_type='貨櫃船等商船', asset_count='近 270 檔基金重整中', reporting_period='2012–2013', original_currency='EUR',
+   source_date='2013-03-31', source_type='專業雜誌引述評等與審計機構', evidence_type='D', source='a07-zm-shipfunds', accessed_at=D, outcome='多檔重整',
+   metrics=[], calculation_method='直接引述：投資人投入約 400 億歐元（Feri）；近 270 檔在重整（TPW 與 Deutsche FondsResearch）；租船指數約低於長期平均 50%。',
+   case_limitations='是 2013 年的歷史資料；重整不等於全數虧損，文中沒有投資人總損失金額與人數。',
+   taiwan_applicability='目前不具充分可行性', taiwan_notes='說明船舶租金隨航運景氣大幅波動；台灣沒有查到可供一般人認購的商船收租基金。'),
  C(case_id='a07-de-pr-container', entry_id='container-leasing', case_name='P&R：德國約 5.4 萬人買貨櫃收租，百萬個貨櫃只存在帳面', country='DE', operator_name='P&R 集團', operator_type='未上市貨櫃投資業者（已破產）',
    business_model='投資人買下貨櫃交給業者出租，業者按期付租金，期滿買回', asset_type='海運貨櫃', asset_count='帳面約 160 萬個，實際約三分之一', reporting_period='2018 年破產；資料至 2023-07', original_currency='EUR',
    source_date='2023-07-26', source_type='消費者保護機構說明／法律媒體報導', evidence_type='B', source='a07-vzhh-pr', src2='a07-lto-pr', accessed_at=D, outcome='破產・涉嫌詐騙',
@@ -85,10 +101,10 @@ SEARCH_LOG = {
      note='台灣查詢只回傳多份判決檔名，未逐份閱讀，不能確認是否涉及貨櫃，因此不引用；德國各次清償比例未查到。'),
  'lighting-rental': dict(markets=['TW', 'US'], queries=['攝影燈光 器材租借 價目表 Aputure 600d 日租 元 押金 台北', 'lighting equipment rental owner income ShareGrid rent out film lights platform fee earnings Aputure 600d purchase price'], date=D, found=True,
      note='加拿大 Vistek 開價出現在台灣查詢的結果中；燈具購入價、出租天數與個人業者淨利未查到。'),
- 'aircraft-leasing': dict(markets=['DE'], queries=['A380 Flugzeugfonds Anleger Verlust Dr. Peters Rückfluss Prozent verkauft Emirates Airbus Fonds'], date=D, found=True,
-     note='受本輪網路額度限制，只實際搜尋德國市場；日本航空器營業租賃投資的門檻與報酬尚待補搜。'),
- 'vessel-leasing': dict(markets=['TW'], queries=['遊艇 租賃 台灣 包船 營業用 船舶法 遊艇 出租 俱樂部 艘數 航港局 統計 自用遊艇 不得經營客貨運送'], date=D, found=True,
-     note='受本輪網路額度限制，只實際搜尋台灣市場；美國 Cruising World 資料為 2026-12-09 已查證的既有來源，德國船舶基金尚待補搜。'),
+ 'aircraft-leasing': dict(markets=['DE', 'JP'], queries=['日本型オペレーティングリース 航空機 JOL 最低出資額 個人 法人 リスク 元本割れ', 'A380 Flugzeugfonds Anleger Verlust Dr. Peters Rückfluss Prozent verkauft Emirates Airbus Fonds'], date=D, found=True,
+     note='日本只查到投資學校整理的門檻，沒有單檔商品的結算實績。'),
+ 'vessel-leasing': dict(markets=['TW', 'DE'], queries=['Schiffsfonds Verluste Anleger Milliarden insolvente Schiffsfonds Bilanz Deutsche FondsResearch', '遊艇 租賃 台灣 包船 營業用 船舶法 遊艇 出租 俱樂部 艘數 航港局 統計 自用遊艇 不得經營客貨運送'], date=D, found=True,
+     note='德國只取得 2013 年的統計，投資人最終損失未查到；美國 Cruising World 資料為 2026-12-09 已查證的既有來源。'),
  'truck-rental': dict(markets=['TW', 'US'], queries=['汽車運輸業審核細則 小貨車租賃業 資本額 車輛數 停車場 全新車輛 規定', '小貨車出租 日租價格 1.75噸 3.5噸 一日 元 自行駕駛 租車 價目表 里程', 'U-Haul Holding Company fiscal 2026 full year results self-moving equipment rental revenues trucks fleet depreciation loss on disposal'], date=D, found=True,
      note='台灣小貨車租賃業的出租率、單車淨利與月租行情未查到。'),
 }

@@ -31,6 +31,9 @@ REVIEW = {
  'r-stock-lending': ('GENERIC', '證券交易大廳，借券流程較抽象'),
  'k-business-center': ('PASS', '商務中心接待櫃台'),
 }
+# 之後各輪的逐張複核結論放在 image_reviews.json：{圖片 key 或 f-模式 id: {status, note, date}}，並以 _all 記錄全站複核日
+_RV = ROOT / 'scripts/passive_income/image_reviews.json'
+REVIEWS = json.load(open(_RV)) if _RV.exists() else {}
 EXPECT = {  # 指令列出的圖片主題定義；其餘以「收入模式名稱＋實際資產或營運場景」定義
  'stock-lending': '股票持倉、證券交易、股票借貸流程', 'whole-unit-rental': '住宅公寓、居住空間', 'shop-rental': '商業店面、街道商圈',
  'mini-storage': '獨立儲物單元及迷你倉走道', 'yacht-charter': '休閒遊艇、包船、碼頭', 'car-rental': '出租汽車、租賃車隊', 'campervan-rental': 'RV、Motorhome、Campervan',
@@ -88,12 +91,14 @@ for c in cands:
             if k in groups and status == 'PASS':
                 others = [x for x, g in groups.items() if g == groups[k] and x != k]
                 if any(x.startswith(('r-', 'k-')) for x in others): status, note = 'DUPLICATE', '與 ' + '、'.join(others) + ' 為同一張圖'
+    rv = REVIEWS.get(k)
+    if rv and status in ('PASS', 'GENERIC'): status, note = rv['status'], rv['note']
     crop = '直式原圖，列表以 object-fit 置中裁切（已目視確認主體在中央）' if ratio and float(ratio) < 1.2 else 'OK'
     rows.append(dict(entry_id=c['id'], slug=slug, income_name=c['name'], domain=DOMAIN[c['cat20']], category=catname[c['cat20']], current_image=cur, image_alt=alt,
                      image_source=src, image_license=lic, expected_visual_subject=exp, actual_visual_subject=(alt or '').replace('（情境示意）', ''),
                      semantic_match='Y' if status == 'PASS' else ('部分' if status == 'GENERIC' else 'N'), duplicate_group=groups.get(k, ''), resolution=res,
                      aspect_ratio=ratio, crop_status=crop, load_status=load, audit_status=status, replacement_image=('V8 新增' if k.startswith(('k-', 'f-')) else ''),
-                     reviewer='Claude（AI 審核，待 Simon 複核）', reviewed_at='2026-12-11', image_kind=kind, note=note))
+                     reviewer='Claude（AI 審核，待 Simon 複核）', reviewed_at=(rv or {}).get('date') or REVIEWS.get('_all', {}).get('date', '2026-12-11'), image_kind=kind, note=note))
     semantic[c['id']] = dict(income_name=c['name'], expected_visual_subject=exp, image_key=k, image=cur, kind=kind, audit_status=status)
 
 V8 = ROOT / 'docs/passive-income/v8'; V8.mkdir(parents=True, exist_ok=True)

@@ -1,5 +1,23 @@
 # CHANGELOG
 
+## 2026-12-19 11:42 自動衝刺（第 1 次）
+- 進度：QA_FAILED 10 → 0、BLOCKED 66 → 54、HUMAN_REVIEW_REQUIRED 133 → 155。
+- 研究 22 頁（重寫運作方式、台灣現況、成本、稅務、法規、失敗情境、步驟）：
+  - 出借與股權：bond-lending、private-company-equity、agribusiness-equity、stock-lending、etf-lending、settlement-lending、short-cover-lending
+  - 土地與空間：building-land-lease、land-lease、billboard-wall、industrial-land-lease、surface-rights
+  - 運輸與器材：container-leasing、lighting-rental、aircraft-leasing、vessel-leasing、truck-rental
+  - 自助機台與能源：small-hydro、self-service-pet-wash、vending-machine、ice-vending、water-refill-station
+- 新增來源 46 個、國際與台灣案例 35 筆（全站案例 218 → 253）。網路查詢 100 次（單次執行上限）用完。
+- 更正：land-lease 三七五減租條例適用方向寫反；small-hydro 躉購費率級距；settlement-lending 移除沒有來源的 100 萬元常見資金；地上權與交割借券流程圖改成與內文一致。
+- 示意圖：全站 209 張（117 張照片、92 張流程圖）逐張看過；20 張照片與內容不符或以品牌、真人為主體，標為待換，候選圖搜尋中，另案上線。
+- 查不到（7 天內不重查）：
+  - 散戶借券成交率、交割借券與標借近期成交金額、個人出借債券的公開管道、未上市公司股東實際報酬。
+  - 私有建地、工業地、看板租金行情，私人地主設定地上權的成交資料。
+  - P&R 最終清償率；燈具購入價、船價、台灣小貨車出租率與單車淨利；台灣包船淨利。
+  - 小水力官方每瓩期初設置成本；寵物洗澡機、製冰販賣機、加水站的台灣設備售價與營收；台灣單台販賣機營業額統計。
+- 待人工複核：民法、公司法、證交法、水利法、動物保護法、食安法等條號多依既有知識撰寫，本次未逐條連線核對；台北市廣告物條例讀到的版本為 2016 年公布版，頁面未列後續修正。
+- 機制：新增 scripts/passive_income/patches/（研究補強檔，build_data.py 自動套用）與 image_reviews.json（圖片逐張複核結論）。
+
 ## V12.0（2026-12-14）品牌流量入口與名單收集
 - SIMON HC 中央名單服務（finance.simonhc.com/api/crm/*）：12 張資料表、雙重確認、一鍵退訂、偏好、興趣分群、諮詢需求、匿名事件、個資查詢刪除、後台與稽核、7 封歡迎信排程（預設關閉）。
 - 新頁面：免費資產現金流健檢 /checkup/、房東及閒置資產活化健檢 /landlord/、研究手冊 /guide/（摘要）＋ /guide/full/＋PDF、提出需求 /contact/、行銷儀表板 /admin/marketing/（noindex）。
