@@ -1,0 +1,135 @@
+---
+import Base from '../../layouts/Base.astro';
+import Subscribe from '../../components/Subscribe.astro';
+import { treasury, TENOR_ZH, KEY_TENORS, SPREAD_DEF, STATUS_ZH, stats, spreadNow, fmtBp, series } from '../../lib/rates';
+import { pct, fmtDT } from '../../lib/data';
+const T = treasury;
+const tenors: string[] = T?.tenors ?? [];
+const S = Object.fromEntries(tenors.map((t) => [t, stats(t)]));
+const st = STATUS_ZH[T?.status] ?? ['gray', '尚未取得'];
+const spreads = SPREAD_DEF.map(([a, b]) => {
+  const now = spreadNow(a, b);
+  const sa = series(a), sb = new Map(series(b));
+  const hist = sa.filter(([d]) => sb.has(d)).map(([d, v]) => [d, +(v - (sb.get(d) as number)).toFixed(2)] as [string, number]);
+  const invDays = hist.filter(([, v]) => v < 0);
+  const lastInv = invDays.length ? invDays[invDays.length - 1][0] : null;
+  const yearAgo = hist.find(([d]) => d >= new Date(Date.parse(now?.date ?? '2000-01-01') - 365 * 864e5).toISOString().slice(0, 10));
+  return { id: `${a}-${b}`, a, b, now, lastInv, yearAgo };
+});
+const years = T ? `${T.rows[0][0].slice(0, 4)}–${T.last_date.slice(0, 4)}` : '';
+const ld = { '@context': 'https://schema.org', '@type': 'Dataset', name: '美國公債殖利率（1 個月至 30 年期）', description: '美國財政部每日公布之名目固定期限殖利率（Daily Treasury Par Yield Curve Rates），含歷史資料、殖利率曲線與利差。', isAccessibleForFree: true, temporalCoverage: years, creator: { '@type': 'Organization', name: 'Simon 融資知識研究所' }, isBasedOn: 'https://home.treasury.gov/policy-issues/financing-the-government/interest-rate-statistics' };
+---
+<Base title="美國公債殖利率觀測中心｜1 個月至 30 年期、殖利率曲線與利差" description="美國財政部官方每日公布的 1 個月到 30 年期公債殖利率：最新數值、前一交易日／一週／一個月／年初至今變動、10 年歷史走勢、殖利率曲線與 10 年減 2 年等利差，由程式自動擷取。" crumbs={[['利率觀測', '/rates/'], ['美國公債殖利率']]} kicker="U.S. TREASURY YIELDS" lead="美國公債殖利率是全球資金成本的定價基準：房貸、企業債、新興市場借款都會參考它。本頁數值全部由程式從美國財政部官方 CSV 自動擷取，並用同一份資料計算利差。" jsonld={ld}>
+  <div class="wrap section">
+    {!T ? <p class="empty">美國公債殖利率資料尚未取得（資料管線第一次執行後就會出現）。</p> : <>
+    <div class="notice ystatus">
+      <span class={`badge ${st[0]}`}>{st[1]}</span>
+      <span>資料觀察日：<strong>{T.last_date}</strong>（美東交易日）</span>
+      <span>最後成功擷取：{fmtDT(T.last_success_at)}（台灣時間）</span>
+      <span>來源：<a href={T.source_url} rel="noopener external" target="_blank">{T.source}</a></span>
+    </div>
+    {T.status === 'awaiting' && <p class="hint">美國財政部通常在美東時間傍晚公布當日殖利率（台灣時間隔日清晨），下一筆資料尚未公布不代表資料故障。</p>}
+    {T.status === 'delayed' && <p class="hint">最新資料為 {T.last_date}，晚於預期的 {T.expected_date}。若遇美國債市休市（國定假日）屬正常；否則表示官方尚未更新或本站擷取延遲。</p>}
+    <p class="hint">{T.definition}</p>
+
+    <h2 id="latest">最新殖利率</h2>
+    <div class="ycards">
+      {tenors.map((t) => { const s = S[t]; return s && (
+        <article class={`ycard ${KEY_TENORS.includes(t) ? 'key' : ''}`} aria-label={`${TENOR_ZH[t]}期`}>
+          <div class="yk">{TENOR_ZH[t]}期</div>
+          <div class="yv">{pct(s.value)}</div>
+          <dl>
+            <dt>前一交易日</dt><dd class={s.d1! > 0 ? 'up' : s.d1! < 0 ? 'dn' : ''}>{fmtBp(s.d1)}</dd>
+            <dt>一週</dt><dd>{fmtBp(s.w1)}</dd>
+            <dt>一個月</dt><dd>{fmtBp(s.m1)}</dd>
+            <dt>年初至今</dt><dd>{fmtBp(s.ytd)}</dd>
+            <dt>一年高／低</dt><dd>{pct(s.hi[1])}／{pct(s.lo[1])}</dd>
+          </dl>
+        </article>); })}
+    </div>
+    <p class="hint">bp（基點）＝0.01 個百分點。「一年高／低」為近 365 天每日收盤資料的最高與最低值。</p>
+
+    <section class="card ychart" id="curve" aria-labelledby="h-curve" data-ychart="curve">
+      <h2 id="h-curve" style="margin-top:0">殖利率曲線</h2>
+      <p class="hint" style="margin:0 0 8px">橫軸依實際年期等比例排列（1 個月到 30 年）。可加入其他日期比較同一條曲線在不同時間的形狀。</p>
+      <div class="ytools">
+        <label>比較日期 <input type="date" data-cmp min={T.rows[0][0]} max={T.last_date} /></label>
+        <button type="button" class="btn ghost sm" data-cmp-preset="30">一個月前</button>
+        <button type="button" class="btn ghost sm" data-cmp-preset="365">一年前</button>
+        <button type="button" class="btn ghost sm" data-cmp-clear>清除</button>
+      </div>
+      <div class="ysvg" role="img" aria-label="美國公債殖利率曲線圖"></div>
+      <div class="ytip" aria-live="polite"></div>
+      <noscript><p class="hint">互動圖表需要 JavaScript；數值請見上方各天期卡片。</p></noscript>
+    </section>
+
+    <section class="card ychart" id="history" aria-labelledby="h-hist" data-ychart="history">
+      <h2 id="h-hist" style="margin-top:0">歷史走勢</h2>
+      <div class="ytools" role="group" aria-label="期間">
+        {['1M', '3M', '6M', '1Y', '3Y', '5Y', '10Y', 'ALL'].map((r) => <button type="button" class="btn ghost sm" data-range={r} aria-pressed={r === '1Y' ? 'true' : 'false'}>{r}</button>)}
+      </div>
+      <div class="ytools" role="group" aria-label="天期">
+        {tenors.map((t) => <label class="chip"><input type="checkbox" data-tenor={t} checked={['2Y', '10Y', '30Y'].includes(t)} /> {TENOR_ZH[t]}</label>)}
+      </div>
+      <div class="ysvg" role="img" aria-label="美國公債殖利率歷史走勢圖"></div>
+      <div class="ytip" aria-live="polite"></div>
+      <p class="hint">滑鼠移到圖上、或用手指按住拖曳，可查看每一天的數值。歷史資料 {years}，每個點是一個美國交易日的官方收盤殖利率。</p>
+    </section>
+
+    <h2 id="spreads">利差觀測</h2>
+    <p>利差＝長天期殖利率減短天期殖利率，兩者一律取<strong>同一個觀察日、同一個來源與定義</strong>計算，單位為百分點。</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>利差</th><th class="num">最新</th><th>觀察日</th><th>狀態</th><th class="num">約一年前</th><th>最近一次倒掛</th></tr></thead>
+      <tbody>{spreads.map((s) => s.now && <tr>
+        <td>{TENOR_ZH[s.a]}減{TENOR_ZH[s.b]}</td>
+        <td class="num"><strong>{s.now.v > 0 ? '+' : ''}{s.now.v.toFixed(2)}</strong></td>
+        <td>{s.now.date}</td>
+        <td>{s.now.v < 0 ? <span class="badge red">倒掛</span> : <span class="badge green">正斜率</span>}</td>
+        <td class="num">{s.yearAgo ? `${s.yearAgo[1] > 0 ? '+' : ''}${s.yearAgo[1].toFixed(2)}（${s.yearAgo[0]}）` : '—'}</td>
+        <td>{s.lastInv ?? '資料期間內未倒掛'}</td>
+      </tr>)}</tbody>
+    </table></div>
+    <section class="card ychart" id="spread-history" aria-labelledby="h-sp" data-ychart="spread" style="margin-top:16px">
+      <h3 id="h-sp" style="margin-top:0">利差歷史走勢</h3>
+      <div class="ytools" role="group" aria-label="期間">
+        {['1Y', '3Y', '5Y', '10Y', 'ALL'].map((r) => <button type="button" class="btn ghost sm" data-range={r} aria-pressed={r === '5Y' ? 'true' : 'false'}>{r}</button>)}
+      </div>
+      <div class="ytools" role="group" aria-label="利差">
+        {SPREAD_DEF.map(([a, b], i) => <label class="chip"><input type="checkbox" data-spread={`${a}-${b}`} checked={i < 2} /> {a}−{b}</label>)}
+      </div>
+      <div class="ysvg" role="img" aria-label="美國公債利差歷史走勢圖，0 以下為倒掛"></div>
+      <div class="ytip" aria-live="polite"></div>
+    </section>
+    </>}
+
+    <h2>怎麼看殖利率曲線</h2>
+    <div class="grid g2">
+      <div class="card"><h3 style="margin-top:0">陡峭化與平坦化</h3><p>長短天期利差擴大稱為<strong>陡峭化</strong>，縮小稱為<strong>平坦化</strong>。短天期主要反映市場對央行政策利率的預期；長天期另外包含對通膨、經濟成長與「期限溢酬」（借得愈久、要求的額外補償）的看法。同樣是陡峭化，可能是短端因預期降息而下跌，也可能是長端因通膨或財政疑慮而上升，意義不同。</p></div>
+      <div class="card"><h3 style="margin-top:0">倒掛不等於必然衰退</h3><p>短天期殖利率高於長天期稱為<strong>倒掛</strong>。歷史上美國多次衰退前曾出現倒掛，因此常被當作景氣警訊；但倒掛到衰退的時間差從數個月到兩年以上不等，也有倒掛後未發生衰退的情況，且量化寬鬆等因素會壓低長端利率、改變訊號意義。本站只呈現數據與教育說明，不把倒掛描述為必然發生衰退。</p></div>
+      <div class="card"><h3 style="margin-top:0">和台灣借款人的關係</h3><p>美債殖利率影響美元資金成本與全球債券定價，透過匯率、資金流向與銀行資金成本間接影響台灣。台灣房貸利率主要跟著台灣央行政策利率與銀行指標利率（常見為定儲利率指數）變動，不會直接跟著美債每日漲跌。<a href="/policy/cbc/">看台灣央行政策 →</a></p></div>
+      <div class="card"><h3 style="margin-top:0">資料定義與限制</h3><p>本頁使用美國財政部「Daily Treasury Par Yield Curve Rates」名目固定期限殖利率，為收盤後公布的日資料，不是盤中即時行情；不混入國庫券折價率或抗通膨公債（TIPS）實質殖利率。官方 CSV 無法取得時，才改用 FRED 的相同序列補資料，兩個來源不平均。</p></div>
+    </div>
+    <p class="hint" style="margin-top:16px">公司債殖利率與信用利差（投資等級／非投資等級）需要授權指數資料，目前尚未接上合法可用的免費官方來源，暫不呈現。</p>
+    <div style="margin-top:30px"><Subscribe source="rates-treasury" compact /></div>
+  </div>
+  <script is:inline src="/js/yields.js" defer></script>
+</Base>
+<style>
+  .ystatus { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center; }
+  .ycards { display: grid; grid-template-columns: repeat(auto-fill, minmax(158px, 1fr)); gap: 12px; }
+  .ycard { border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; background: var(--white); }
+  .ycard.key { border-top: 3px solid var(--gold); }
+  .yk { font-size: .9rem; color: var(--muted); font-weight: 600; }
+  .yv { font-size: 1.7rem; font-weight: 800; color: var(--navy); font-variant-numeric: tabular-nums; line-height: 1.25; }
+  .ycard dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 8px; margin: 6px 0 0; font-size: .82rem; }
+  .ycard dt { color: var(--muted); } .ycard dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+  .ycard dd.up { color: var(--red); } .ycard dd.dn { color: var(--green); }
+  .ychart { margin-top: 22px; position: relative; }
+  .ytools { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 6px 0; }
+  .btn.sm { padding: 4px 10px; font-size: .85rem; min-height: 32px; }
+  .btn[aria-pressed='true'] { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .chip { display: inline-flex; gap: 4px; align-items: center; border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; font-size: .85rem; cursor: pointer; min-height: 32px; }
+  .ysvg { width: 100%; touch-action: pan-y; margin-top: 8px; }
+  .ysvg svg { width: 100%; height: auto; display: block; }
+  .ytip { min-height: 1.6em; font-size: .9rem; font-variant-numeric: tabular-nums; color: var(--ink); }
+</style>

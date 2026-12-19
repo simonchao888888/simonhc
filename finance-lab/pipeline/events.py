@@ -249,7 +249,7 @@ def run(max_new: int = 25) -> dict:
         item = {
             "id": sha(d["url_key"])[:12], "url": d["url"], "url_key": d["url_key"], "title": d["title"],
             "institution": d["institution"], "country": d["country"], "topic": d["topic"], "source_id": d["source_id"],
-            "published": d.get("published"), "collected_at": iso(), "extract": ex, "scores": scores, "score": total(scores),
+            "published": d.get("published"), "collected_at": iso(), "extract": ex, "official_summary": (d.get("summary") or "")[:400] or None, "scores": scores, "score": total(scores),
             "method": "ai" if ex else "rule", "content_hash": sha(text)[:16] if text else None,
         }
         tier, checks = verify(item, text, known)

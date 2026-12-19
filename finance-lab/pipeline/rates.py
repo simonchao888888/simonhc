@@ -230,10 +230,15 @@ def _boc() -> list[tuple[str, float]]:
 
 
 def _rba() -> list[tuple[str, float]]:
-    raw = fetch("https://www.rba.gov.au/statistics/tables/csv/f1.1-data.csv", accept="text/csv, */*", use_cache=False).decode("utf-8-sig", "replace")
+    b = fetch("https://www.rba.gov.au/statistics/tables/csv/f1.1-data.csv", accept="text/csv, */*", use_cache=False)
+    raw = b.decode("utf-16") if b[:2] in (b"\xff\xfe", b"\xfe\xff") else b.decode("cp1252", "replace").lstrip("\ufeff\xef\xbb\xbf")
     rows = list(csv.reader(io.StringIO(raw)))
-    hdr = next(r for r in rows if r and r[0].strip() == "Series ID")
-    col = hdr.index("FIRMMCRTD")
+    hdr = [c.strip() for c in next(r for r in rows if r and r[0].strip().lower() == "series id")]
+    # 現金利率目標的序列代碼為 FIRMMCRT*（RBA 曾調整代碼字尾）；找不到就以標題列「Cash Rate Target」定位
+    col = next((i for i, c in enumerate(hdr) if c.upper().startswith("FIRMMCRT")), None)
+    if col is None:
+        title = [c.strip().lower() for c in next(r for r in rows if r and r[0].strip().lower() == "title")]
+        col = next(i for i, c in enumerate(title) if c.startswith("cash rate target"))
     out = []
     for r in rows:
         try:
@@ -274,12 +279,12 @@ def central_banks(indicators: dict) -> dict:
             if b["id"] == "CBC":
                 i = indicators.get("tw_rediscount") or {}
                 hist = i.get("history") or []
-                out.update(value=i.get("value"), effective=i.get("period"), history=hist, data_status="ok" if i.get("status") == "ok" else "stale",
+                out.update(value=i.get("value"), effective=hist[-1]["date"] if hist else i.get("period"), history=hist, data_status="ok" if i.get("status") == "ok" else "stale",
                            extra={"擔保放款融通利率": (i.get("extra") or {}).get("secured"), "短期融通利率": (i.get("extra") or {}).get("short")})
             elif b["id"] == "FED":
                 i = indicators.get("fed_target") or {}
                 hist = [{"date": h["date"], "v": h["hi"], "lo": h["lo"]} for h in (i.get("history") or [])]
-                out.update(value=i.get("value"), effective=i.get("period"), history=hist, data_status="ok" if i.get("value") else "error")
+                out.update(value=i.get("value"), effective=hist[-1]["date"] if hist else i.get("period"), history=hist, data_status="ok" if i.get("value") else "error")
             elif b["id"] in AUTO:
                 sid, fn = AUTO[b["id"]]
                 try:
@@ -293,15 +298,29 @@ def central_banks(indicators: dict) -> dict:
                                    note="最新一次擷取失敗，顯示上一次成功取得的官方資料。")
                     else:
                         out.update(value=None, data_status="error", note="官方資料尚未取得。")
-            else:  # 人工查證（BOJ、PBOC：尚無穩定的機器可讀官方端點）
+            else:  # 人工查證（BOJ、PBOC：尚無穩定的機器可讀官方端點）；歷史可含未來生效的已公布決議
                 m = b["manual"]
-                out.update(value=m["value"], effective=m.get("effective"), history=m.get("history", []), data_status="manual",
+                today = now().date().isoformat()
+                past = [h for h in m.get("history", []) if h["date"] <= today]
+                fut = [h for h in m.get("history", []) if h["date"] > today]
+                cur = past[-1] if past else {"date": m.get("effective"), "v": m["value"]}
+                out.update(value=cur["v"], effective=cur["date"], history=past, data_status="manual",
                            verified_at=m["verified_at"], verified_how=m["verified_how"])
+                if fut:
+                    out["upcoming"] = [{"value": h["v"], "effective": h["date"], "announced": b.get("decided"), "verified_how": m["verified_how"]} for h in fut]
+            # 已公布但尚未生效的決議：顯示「即將生效」，不提前覆蓋現行利率；生效日後若官方序列尚未更新，才以公告值暫代並註明
+            for a in b.get("announced", []):
+                today = now().date().isoformat()
+                if a["effective"] > today:
+                    out.setdefault("upcoming", []).append(a)
+                elif out.get("effective") and out["effective"] < a["effective"] and out.get("value") != a["value"]:
+                    hist = (out.get("history") or []) + [{"date": a["effective"], "v": a["value"]}]
+                    out.update(value=a["value"], effective=a["effective"], history=hist, note="官方資料序列尚未更新，暫以已查證的官方決議新聞稿數值顯示。")
             h = out.get("history") or []
             if len(h) >= 2:
                 out["previous"] = h[-2]["v"]
                 cur = h[-1]["v"]
-                out["change_bp"] = round((cur - h[-2]["v"]) * 100)
+                out["change_bp"] = round((cur - h[-2]["v"]) * 100, 1)
         except Exception as e:  # noqa: BLE001
             out.update(data_status="error", note=str(e)[:200])
         banks.append(out)

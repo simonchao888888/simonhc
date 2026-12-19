@@ -63,6 +63,9 @@ export function statusOf(i: any): [string, string, string] {
   if (i.status === 'error') return ['red', '尚未取得', i.note ?? ''];
   if (i.status === 'stale') return ['red', '來源連線異常', `最新一次擷取失敗，顯示上一次已查證資料（擷取於 ${fmtDT(i.fetched_at)}）`];
   if (i.stale) return ['yellow', '資料延遲', `超過正常發布週期仍無新一期資料`];
-  if (i.freq === 'event') return ['green', '政策維持不變', `現行數值自 ${effective(i)} 起適用`];
+  if (i.freq === 'event') {
+    const eff = effective(i), days = (Date.now() - Date.parse(eff)) / 864e5;
+    return days <= 45 ? ['green', '最新已查證', `最近一次調整自 ${eff} 起適用`] : ['green', '政策維持不變', `現行數值自 ${eff} 起適用`];
+  }
   return ['green', '最新已查證', ''];
 }

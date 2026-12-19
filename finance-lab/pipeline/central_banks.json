@@ -44,7 +44,17 @@
       "official": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/key_ecb_interest_rates/html/index.en.html",
       "statement": "https://www.ecb.europa.eu/press/pr/html/index.en.html",
       "next_meeting": null,
-      "source": "ECB Data Portal FM.D.U2.EUR.4F.KR.DFR.LEV（自動擷取）"
+      "source": "ECB Data Portal FM.D.U2.EUR.4F.KR.DFR.LEV（自動擷取）",
+      "announced": [
+        {
+          "value": 2.75,
+          "effective": "2026-12-23",
+          "announced": "2026-12-17",
+          "source": "https://www.ecb.europa.eu/press/pr/html/index.en.html",
+          "verified_how": "2026-12-19 讀取 ECB 2026-12-17 Monetary policy decisions 新聞稿（西班牙央行轉載之官方 PDF）：存款機制利率、主要再融資利率、邊際放款利率調升至 2.75%、2.90%、3.15%，2026-12-23 起生效"
+        }
+      ],
+      "decided": "2026-12-17"
     },
     {
       "id": "BOJ",
@@ -62,6 +72,10 @@
         "effective": "2026-12-21",
         "history": [
           {
+            "date": "2026-06-16",
+            "v": 1.0
+          },
+          {
             "date": "2026-09-18",
             "v": 1.25
           },
@@ -71,7 +85,7 @@
           }
         ],
         "verified_at": "2026-12-19",
-        "verified_how": "以 Japan Times、時事通信（nippon.com）等多家媒體 2026-12-18 報導交叉核對：由 1.25% 調升至 1.5%，7 比 2 通過，12 月 21 日起適用；日本央行官方聲明原文尚待人工核對。"
+        "verified_how": "以 Japan Times、時事通信（nippon.com）等多家媒體 2026-12-18 報導交叉核對：12/18 決議由 1.25% 調升至 1.5%（7 比 2），2026-12-21 起適用；6 月、9 月兩次調升的生效日以決議日記錄。日本央行官方聲明原文尚待人工核對。"
       }
     },
     {

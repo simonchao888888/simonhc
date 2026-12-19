@@ -1,0 +1,71 @@
+---
+import Base from '../../layouts/Base.astro';
+import Chart from '../../components/Chart.astro';
+import Subscribe from '../../components/Subscribe.astro';
+import { centralBanks, cbUpdated, treasury, KEY_TENORS, TENOR_ZH, stats, spreadNow, fmtBp } from '../../lib/rates';
+import { pct, fmtDT, ind, fmtValue } from '../../lib/data';
+const DS: Record<string, [string, string]> = { ok: ['green', '官方資料・自動擷取'], manual: ['blue', '人工查證'], source_error: ['red', '來源連線異常（顯示上次資料）'], stale: ['yellow', '資料延遲'], error: ['gray', '尚未取得'] };
+const val = (b: any) => b.value == null ? '—' : Array.isArray(b.value) ? `${pct(b.value[0])} – ${pct(b.value[1])}` : pct(b.value);
+const chg = (b: any) => b.change_bp == null ? '—' : b.change_bp === 0 ? '不變' : `${b.change_bp > 0 ? '升息' : '降息'} ${Math.abs(b.change_bp)} bp`;
+const effr = ind('us_effr');
+const s102 = spreadNow('10Y', '2Y');
+---
+<Base title="全球利率觀測：八大央行政策利率與美國公債殖利率" description="台灣央行、美國聯準會、歐洲央行、日本央行、中國人民銀行、英國央行、澳洲央行、加拿大央行的現行政策利率、上次利率、升降息幅度、生效日與下次會議，加上美國公債殖利率與利差。" crumbs={[['利率觀測']]} kicker="GLOBAL RATES" lead="全球主要央行的政策利率決定了各國的資金成本。本頁的自動擷取數值來自各央行官方資料服務；尚無機器可讀官方端點的央行，改為人工查證並標示查證日期與方式。">
+  <div class="wrap section">
+    <p class="notice">最近一次更新：{fmtDT(cbUpdated)}（台灣時間）。「生效日」是利率開始適用的日期；已公布但尚未生效的決議另外標示「即將生效」，不提前覆蓋現行利率。下次會議日期只列已核對官方行事曆者。</p>
+
+    <h2 id="banks">全球八大央行政策利率</h2>
+    <div class="tablewrap"><table class="cbtable">
+      <thead><tr><th>央行</th><th>政策利率</th><th class="num">現行</th><th class="num">上次</th><th>變動</th><th>生效日</th><th>下次會議</th><th>資料狀態</th></tr></thead>
+      <tbody>{centralBanks.map((b) => <tr id={`cb-${b.id}`}>
+        <td><strong>{b.name}</strong><br /><span class="hint">{b.en}</span></td>
+        <td>{b.rate_name}</td>
+        <td class="num"><strong>{val(b)}</strong>{b.upcoming?.map((u: any) => <><br /><span class="badge yellow">即將生效 {pct(u.value)}（{u.effective} 起）</span></>)}</td>
+        <td class="num">{b.previous != null ? (b.kind === 'range' ? `上限 ${pct(b.previous)}` : pct(b.previous)) : '—'}</td>
+        <td>{chg(b)}</td>
+        <td>{b.effective ?? '—'}</td>
+        <td>{b.next_meeting ? <a href={b.next_meeting.source} rel="noopener external" target="_blank">{b.next_meeting.start ? `${b.next_meeting.start}～` : ''}{b.next_meeting.date}</a> : <span class="hint">待查證／待公布</span>}</td>
+        <td><span class={`badge ${(DS[b.data_status] ?? DS.error)[0]}`}>{(DS[b.data_status] ?? DS.error)[1]}</span></td>
+      </tr>)}</tbody>
+    </table></div>
+
+    <div class="grid g2" style="margin-top:20px">
+      {centralBanks.map((b) => (
+        <section class="card" aria-labelledby={`h-${b.id}`}>
+          <h3 id={`h-${b.id}`} style="margin-top:0">{b.name}｜{b.rate_name}</h3>
+          <p style="margin:.2em 0"><strong style="font-size:1.4rem">{val(b)}</strong>　<span class="hint">{b.effective ? `自 ${b.effective} 起適用` : ''}</span></p>
+          {b.extra && <p class="hint" style="margin:0">{Object.entries(b.extra).filter(([, v]) => v != null).map(([k, v]) => `${k} ${pct(v as number)}`).join('、')}</p>}
+          {b.lpr && <p class="hint" style="margin:.3em 0 0"><strong>LPR（另列，非央行政策利率）</strong>：1 年期 {pct(b.lpr.one_year)}、5 年期以上 {pct(b.lpr.five_year)}（{b.lpr.date} 公布）。{b.lpr.note}</p>}
+          {b.history?.length > 1 && <Chart title={`${b.name}${b.rate_name}歷次調整`} type="line" unit="%" labels={b.history.map((h: any) => h.date)} series={[{ name: b.kind === 'range' ? '目標區間上限' : b.rate_name, values: b.history.map((h: any) => h.v) }]} height={170} />}
+          <p class="hint" style="margin:.4em 0 0">來源：{b.source}。<a href={b.official} rel="noopener external" target="_blank">官方利率頁</a>・<a href={b.statement} rel="noopener external" target="_blank">官方聲明</a>{b.verified_how && <><br />查證（{b.verified_at}）：{b.verified_how}</>}{b.upcoming?.[0]?.verified_how && b.data_status !== 'manual' && <><br />即將生效決議查證：{b.upcoming[0].verified_how}</>}{b.note && <><br />{b.note}</>}</p>
+        </section>))}
+    </div>
+
+    <h2 id="us">美國利率</h2>
+    <div class="grid g3">
+      <div class="kpi"><div class="k">聯邦基金目標利率區間（FOMC 設定）</div><div class="v">{fmtValue(ind('fed_target'))}</div><div class="d"><a href="/policy/fed/">Fed 政策頁 →</a></div></div>
+      <div class="kpi"><div class="k">有效聯邦基金利率 EFFR（市場成交）</div><div class="v">{fmtValue(effr)}</div><div class="d">觀察日 {effr?.period ?? '—'}・紐約聯準銀行</div></div>
+      <div class="kpi"><div class="k">10 年減 2 年公債利差</div><div class="v">{s102 ? `${s102.v > 0 ? '+' : ''}${s102.v.toFixed(2)} 百分點` : '—'}</div><div class="d">觀察日 {s102?.date ?? '—'}</div></div>
+    </div>
+    {treasury && <>
+      <div class="tablewrap" style="margin-top:14px"><table>
+        <thead><tr><th>美國公債</th>{KEY_TENORS.map((t) => <th class="num">{TENOR_ZH[t]}</th>)}</tr></thead>
+        <tbody>
+          <tr><td>最新（{treasury.last_date}）</td>{KEY_TENORS.map((t) => <td class="num"><strong>{pct(stats(t)?.value)}</strong></td>)}</tr>
+          <tr><td>前一交易日變動</td>{KEY_TENORS.map((t) => <td class="num">{fmtBp(stats(t)?.d1 ?? null)}</td>)}</tr>
+          <tr><td>年初至今變動</td>{KEY_TENORS.map((t) => <td class="num">{fmtBp(stats(t)?.ytd ?? null)}</td>)}</tr>
+        </tbody>
+      </table></div>
+      <p><a class="btn" href="/rates/treasury/">看完整殖利率曲線、10 年歷史與利差 →</a></p>
+    </>}
+
+    <h2>怎麼讀這張表</h2>
+    <ul>
+      <li>各央行的「政策利率」定義不同：Fed 是目標區間、歐洲央行以存款機制利率為主要政策利率、日本是無擔保隔夜拆款利率目標、中國以 7 天期逆回購利率為主要政策利率；不宜直接比較高低後下結論。</li>
+      <li>中國的 LPR 是 18 家報價行的貸款定價參考，不是央行政策利率，本站分開呈現。</li>
+      <li>台灣房貸利率主要跟隨台灣央行與銀行指標利率；國外升降息透過匯率、資金流向與銀行資金成本間接影響台灣。</li>
+    </ul>
+    <div style="margin-top:30px"><Subscribe source="rates" compact /></div>
+  </div>
+</Base>
+<style>.cbtable td { vertical-align: top; } .g3 { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }</style>

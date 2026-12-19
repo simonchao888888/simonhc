@@ -9,6 +9,10 @@ from .health import record
 
 FRED = "https://fred.stlouisfed.org/graph/fredgraph.csv?id={series}&cosd={start}"
 # 超過這個天數仍無新一期資料，就標示「資料延遲」（政策利率屬事件型：數值持續有效，以擷取時間判斷）
+class NoUpdate(Exception):
+    """官方來源連線正常，只是還沒有新一期資料（例如月資料新聞稿尚未發布）：沿用上一期，不算故障。"""
+
+
 STALE_DAYS = {"daily": 10, "monthly": 100, "quarterly": 200}  # 個別指標可在 sources.json 以 stale_days 覆寫（例如逾放比官方本來就落後 2 個月）
 
 
@@ -182,7 +186,9 @@ def build_one(ind: dict, prev: dict | None) -> dict:
         raw = fetch("https://www.cbc.gov.tw/tw/lp-302-1.html", accept="text/html")
         items = [i for i in parsers.list_html(raw, "https://www.cbc.gov.tw/tw/lp-302-1.html", must=r"/tw/cp-302-") if "五大銀行新承做放款" in i["title"]]
         if not items:
-            raise ValueError("新聞列表第一頁沒有『五大銀行新承做放款』新聞稿（將沿用上次資料）")
+            if prev and prev.get("value") is not None:
+                raise NoUpdate("新聞列表第一頁沒有新的『五大銀行新承做放款』新聞稿，沿用最近一期官方數值")
+            raise ValueError("新聞列表第一頁沒有『五大銀行新承做放款』新聞稿")
         t = items[0]
         page = fetch(t["url"], accept="text/html").decode("utf-8", "replace")
         rate = parsers.five_banks_mortgage_rate(parsers.clean(page))
@@ -264,6 +270,13 @@ def run() -> dict:
                 x["stale"] = is_stale({**x, **({"stale_days": ind["stale_days"]} if "stale_days" in ind else {})})
                 if ind["source_id"] not in ("treasury_csv", "bls_api", "nyfed_api", "fred_csv"):  # 這些來源由擷取函式自行記錄健康狀態（避免用快取成功覆蓋實際連線失敗）
                     record(ind["source_id"], True)
+            items.append(x)
+        except NoUpdate as e:
+            p = prev[ind["id"]]
+            x = {**p, "status": "ok", "checked_at": iso(), "note": str(e)}
+            x["stale"] = is_stale({**x, **({"stale_days": ind["stale_days"]} if "stale_days" in ind else {})})
+            record(ind["source_id"], True)
+            ok += 1
             items.append(x)
         except Exception as e:  # noqa: BLE001 —— 單一指標失敗不影響其他指標
             bad += 1

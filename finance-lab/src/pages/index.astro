@@ -14,7 +14,16 @@ import Transmission from '../components/viz/Transmission.astro';
 import Observatory from '../components/Observatory.astro';
 import DeepRead from '../components/DeepRead.astro';
 import { creditControl } from '../lib/policy';
+import { treasury, stats as tstats, TENOR_ZH } from '../lib/rates';
+import { pct } from '../lib/data';
 const CC = creditControl();
+// V8.0 首屏後精簡金融資訊條：台灣央行、Fed、美債 2／10／20／30 年（數值全部來自資料管線）
+const TW = indicators.find((i) => i.id === 'tw_rediscount'), FED = indicators.find((i) => i.id === 'fed_target');
+const STRIP = [
+  { k: '台灣央行重貼現率', v: pct(TW?.value), d: TW?.history?.length ? `自 ${TW.history[TW.history.length - 1].date} 起` : '', href: '/policy/cbc/' },
+  { k: '美國聯邦基金目標區間', v: FED?.value ? `${pct(FED.value[0])}–${pct(FED.value[1])}` : '—', d: FED?.history?.length ? `自 ${FED.history[FED.history.length - 1].date} 起` : '', href: '/policy/fed/' },
+  ...['2Y', '10Y', '20Y', '30Y'].map((t) => { const s = treasury ? tstats(t) : null; return { k: `美國 ${TENOR_ZH[t]}期公債`, v: pct(s?.value), d: s ? `${s.date}・${s.d1 == null ? '' : `${s.d1 > 0 ? '+' : ''}${s.d1} bp`}` : '尚未取得', href: '/rates/treasury/' }; }),
+];
 import CategoryArt from '../components/CategoryArt.astro';
 import { FIN_CATS, INSTRUMENTS } from '../lib/financing';
 const NB = [
@@ -86,6 +95,12 @@ const cr = hero ? credit(hero) : '';
     </div>
     {cr && <span class="hero2-credit"><a href={hero!.source_url} rel="noopener external" target="_blank">主視覺圖片：{cr}</a></span>}
   </section>
+
+  <!-- 1b. V8.0 精簡金融資訊條 -->
+  <section class="ratestrip" aria-label="今日利率資訊條"><div class="wrap">
+    <ul>{STRIP.map((x) => <li><a href={x.href}><span class="rk">{x.k}</span><strong>{x.v}</strong><span class="rd">{x.d}</span></a></li>)}</ul>
+    <p class="rnote">美債為財政部每日收盤後公布的官方殖利率，非即時行情。<a href="/rates/">全球八大央行利率 →</a>　<a href="/rates/treasury/">完整殖利率曲線 →</a>　<a href="/news/">今日金融融資新聞 →</a></p>
+  </div></section>
 
   <!-- 2. 十二大融資知識圖片入口 -->
   <section class="section" aria-labelledby="fin-h"><div class="wrap">

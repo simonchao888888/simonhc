@@ -466,3 +466,16 @@ h1, h2 { letter-spacing: .005em; }
 .prose { min-width: 0; overflow-wrap: anywhere; }
 .hero-tag { color: #F3E6C8; font-weight: 700; font-size: 1rem; margin: 0 0 12px; letter-spacing: .02em; }
 @media (max-width: 600px) { .hero-tag { display: none; } }
+
+/* V8.0 首頁精簡金融資訊條 */
+.ratestrip { background: var(--navy-deep); color: #fff; padding: 14px 0 10px; }
+.ratestrip ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+.ratestrip li a { display: flex; flex-direction: column; gap: 2px; color: #fff; text-decoration: none; padding: 8px 10px; border-radius: 8px; background: rgba(255,255,255,.06); min-height: 44px; }
+.ratestrip li a:hover, .ratestrip li a:focus-visible { background: rgba(255,255,255,.14); }
+.ratestrip .rk { font-size: .78rem; color: #C9D3E0; }
+.ratestrip strong { font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+.ratestrip .rd { font-size: .74rem; color: #AEBBCB; font-variant-numeric: tabular-nums; }
+.ratestrip .rnote { margin: 8px 0 0; font-size: .8rem; color: #C9D3E0; }
+.ratestrip .rnote a { color: var(--gold); margin-right: 8px; }
+@media (max-width: 900px) { .ratestrip ul { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .ratestrip ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ratestrip strong { font-size: 1.1rem; } }
