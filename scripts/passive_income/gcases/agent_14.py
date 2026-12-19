@@ -1,0 +1,75 @@
+"""研究代理人 14：智慧農業設備、養殖設施、農產加工設備、灌溉設備、乾燥設備、加盟權利金。2026-12-19 查證。"""
+from global_cases import C, M
+D = '2026-12-19'
+
+SOURCES = {
+ 'a14-iowa-custom-2017': dict(t='愛荷華州立大學推廣部：2017 Iowa Farm Custom Rate Survey（普渡大學存檔）', u='https://www.ansc.purdue.edu/SP/TBC/assets/fm1698-(1).pdf', g='A',
+     note='2017 年 3 月版，152 份有效回覆；連續式乾燥每英斗每降 1 個百分點水分平均 0.049 美元（範圍 0.024~0.070，13 份），桶式 0.059 美元（9 份），含燃料、電與人工；GPS 網格採土每英畝平均 7.80 美元（2.95~12.00，16 份）、無人機巡田 3.15 美元（0.50~7.00，6 份）；未列灌溉設備'),
+ 'a14-lsu-crawfish': dict(t='LSU AgCenter：2025/26 路易斯安那小龍蝦生產成本與收益推估（Report 385，2025/03）', u='https://www.lsuagcenter.com/~/media/system/2/8/c/2/28c2764588af7aae3d5840b3f1f713a5/2025-26%20crawfish%20enterprise%20budgetspdf.pdf', g='A',
+     note='每英畝推估：單作小龍蝦 650 磅、每磅 1.25 美元，收入 812.50、直接成本 789.37、固定成本 228.87，扣列入成本後 -205.74 美元；稻蝦輪作收入 1,817.36、總成本 1,725.77，差額 91.60 美元；單作池塘建置 116.02、灌溉 54.66 美元；已讀部分未見地租，文件末段未讀完'),
+ 'a14-cornell-pilot': dict(t='康乃爾大學 CFVC 食品試驗工廠：設備與場地收費', u='https://cals.cornell.edu/cornell-agritech/partners-institutes/CFVC/pilot-plant/processes-pricing', g='A',
+     note='2026 年 1 月起外部客戶費率：整間工廠與設備每小時 200 美元、半日 800、每日 1,500 美元；蒸發器、超過濾、噴霧乾燥或擠壓設備首日 3,000、次日起每日 1,500 美元；冷凍乾燥等待時間每小時 16 美元；原料、容器、檢驗與運費另計；下班時段按所列時薪兩倍計'),
+ 'a14-wingstop-fy2025': dict(t='Wingstop：2025 年第四季與全年財報新聞稿（Finviz 轉載）', u='https://finviz.com/news/314023/wingstop-inc-reports-fourth-quarter-and-fiscal-year-2025-financial-results', g='B',
+     note='2025 年全系統銷售 53 億美元、3,056 家店（美國加盟 2,529、直營 57、海外加盟 470）；權利金、加盟費及其他收入 3.21782 億、廣告費收入 2.47619 億、直營店銷售 1.27452 億、總營收 6.96853 億、營業利益 1.79291 億、淨利 1.74267 億美元；淨利息費用 3,578.4 萬美元；美國同店銷售減 3.3%'),
+ 'a14-tpd-franchise-2026': dict(t='臺灣臺北地方法院 114 年度訴字第 4371 號民事判決（2026/07/31）', u='https://judgment.judicial.gov.tw/FILES/TPDV/114%2c%e8%a8%b4%2c4371%2c20260731%2c1.pdf', g='A',
+     note='加盟主支付教育訓練費 10 萬、開店準備金 21.5 萬、保證金 60 萬、裝潢設備讓渡金 1,862,050 元，合計 2,777,050 元；主張總部隱匿虧損，請求 3,426,059 元；法院認定總部締約前已提供足夠資料，全部駁回；經營 10 個月委任報酬合計 2,108,845 元；未載明權利金比例'),
+}
+
+CASES = [
+ C(case_id='a14-us-iowa-precision-2017', entry_id='smart-farm-equipment', case_name='愛荷華州：GPS 採土每英畝平均 7.80 美元', country='US', city='愛荷華州', operator_name='愛荷華州受訪農民與代作業者', operator_type='產業調查',
+   business_model='帶設備到客戶農地採樣或巡田，按面積收代作業費', asset_type='GPS 採土設備與巡田無人機', asset_count='GPS 採土 16 份、無人機巡田 6 份回覆', reporting_period='2017 年調查', original_currency='USD', accessed_at=D,
+   source_type='大學推廣部收費調查', evidence_type='D', source='a14-iowa-custom-2017',
+   calculation_method='直接採用調查平均；GPS 網格採土每英畝 7.80 美元（範圍 2.95~12.00），無人機巡田 3.15 美元（0.50~7.00），未換算台幣或推估年收入。',
+   case_limitations='資料已是 2017 年，樣本少；這是收費，不是扣掉設備、車輛與工時後的利潤。',
+   taiwan_applicability='可研究移植，仍需驗證', taiwan_notes='台灣田區小且分散，每次移動時間占比可能更高；不能直接用美國每英畝價格報價。'),
+ C(case_id='a14-us-louisiana-crawfish-2025', entry_id='aquaculture-facility', case_name='路易斯安那小龍蝦池：單作推估每英畝虧 205.74 美元', country='US', city='路易斯安那州', operator_name='LSU AgCenter 推估預算', operator_type='大學推廣部',
+   business_model='養殖者經營小龍蝦池，或與水稻輪作', asset_type='小龍蝦養殖池', asset_count='每 1 英畝', reporting_period='2025/26 年度推估', original_currency='USD', accessed_at=D,
+   gross_revenue=812.50, variable_costs=789.37, fixed_costs=228.87, net_profit=-205.74, source_type='大學推廣部生產預算', evidence_type='I', source='a14-lsu-crawfish', outcome='推估預算，非實際經營結果',
+   metrics=[M('net_profit_margin', -25.3, '扣列入成本後 -205.74 美元', '單作小龍蝦推估收入 812.50 美元', '2025/26 年度', incl_dep=True, note='推估模型；已讀內容未見地租，不是完整淨利率')],
+   calculation_method='採單作預算：收入 812.50 減直接成本 789.37 與固定成本 228.87；比率為本站計算。同文件的稻蝦輪作為收入 1,817.36、差額 91.60 美元。',
+   case_limitations='是每英畝推估預算，不是農戶實績，也不是出租人的租金收入；已讀內容沒有地租，文件末段未讀完。',
+   taiwan_applicability='資料不足', taiwan_notes='物種、氣候、塭堤與市場都不同。可參考的是承租人未必付得起高租金，不能拿來推算台灣魚塭租金。'),
+ C(case_id='a14-us-cornell-pilot-2026', entry_id='agri-processing-equipment', case_name='康乃爾試驗工廠：整間加工設備每日 1,500 美元', country='US', city='紐約州', operator_name='康乃爾大學 CFVC', operator_type='大學試驗工廠',
+   business_model='把食品加工設備與場地按小時、半日或每日提供給外部客戶', asset_type='食品試驗工廠與乾燥、過濾設備', reporting_period='2026 年 1 月起費率', original_currency='USD', accessed_at=D,
+   source_type='大學官方費率表', evidence_type='J', source='a14-cornell-pilot',
+   calculation_method='直接引用官方費率：每小時 200、半日 800、每日 1,500 美元；特定大型設備首日 3,000 美元。未推算使用率。',
+   case_limitations='只有費率，沒有設備購置成本、使用率、營收與利潤；原料、包裝、檢驗與運費另計。大學設施也不等於一般商業代工廠。',
+   taiwan_applicability='可研究移植，仍需驗證', taiwan_notes='台灣已有 16 處加值打樣中心，可先詢問服務範圍與收費；食品場所、登錄與衛生責任須依台灣規定。'),
+ C(case_id='a14-us-irrigated-rent-2026', entry_id='irrigation-equipment', case_name='美國農地租金：有灌溉每英畝 244 美元，無灌溉 146 美元', country='US', operator_name='USDA NASS 調查（美國農業局聯合會引述）', operator_type='產業調查',
+   business_model='地主出租有灌溉或無灌溉的農地，收每年現金地租', asset_type='有灌溉與無灌溉耕地', asset_count='全美平均', reporting_period='2026 年', original_currency='USD', accessed_at=D,
+   source_type='政府土地價值摘要之產業團體引述', evidence_type='D', source='a10-fb-cashrent-2026',
+   calculation_method='有灌溉 244 減無灌溉 146，差額為每英畝 98 美元，約比無灌溉高 67%（本站計算）。',
+   case_limitations='差額也反映地區、土質、水源與作物，不是灌溉設備單獨帶來的收入；沒有扣設備、水與維修成本。',
+   taiwan_applicability='可研究移植，仍需驗證', taiwan_notes='台灣可用同地段有水源與無水源的實際租約做比較；本次沒有查到台灣灌溉溢價統計。'),
+ C(case_id='a14-us-iowa-drying-2017', entry_id='drying-equipment', case_name='愛荷華州代烘：每英斗每降 1 個百分點水分收 0.049 美元', country='US', city='愛荷華州', operator_name='愛荷華州受訪農民與代作業者', operator_type='產業調查',
+   business_model='以連續式乾燥設備替客戶烘穀，按數量與下降水分收費', asset_type='連續式穀物乾燥機', asset_count='13 份回覆', reporting_period='2017 年調查', original_currency='USD', accessed_at=D,
+   source_type='大學推廣部收費調查', evidence_type='D', source='a14-iowa-custom-2017',
+   calculation_method='直接採用平均值，範圍 0.024~0.070 美元，含燃料、電與人工；例：下降 10 個百分點，每英斗約 0.49 美元（本站計算）。',
+   case_limitations='2017 年資料且只有 13 份回覆；收費不是淨利，沒有設備投資與使用率。',
+   taiwan_applicability='可研究移植，仍需驗證', taiwan_notes='可參考按水分下降計價的方法；台灣濕穀、批次設備、能源與農會競爭不同，不可直接換算成台灣代烘價。'),
+ C(case_id='a14-us-wingstop-2025', entry_id='franchise-royalties', case_name='Wingstop：2,999 家加盟店撐起 3.22 億美元權利金與加盟費', country='US', operator_name='Wingstop Inc.', operator_type='上市公司',
+   business_model='品牌總部以加盟為主，收權利金、加盟費與廣告費，另有少數直營店', asset_type='連鎖餐飲品牌與加盟體系', asset_count='3,056 家店，其中加盟 2,999 家', reporting_period='2025 會計年度', original_currency='USD', accessed_at=D,
+   gross_revenue=696_853_000, net_profit=174_267_000, source_type='財報新聞稿', evidence_type='C', source='a14-wingstop-fy2025',
+   metrics=[M('operating_margin', 25.7, '營業利益 1.79291 億美元', '總營收 6.96853 億美元', '2025 會計年度', incl_dep=True, note='本站以公布值相除；含廣告費收入與直營店銷售'),
+            M('net_profit_margin', 25.0, '淨利 1.74267 億美元', '總營收 6.96853 億美元', '2025 會計年度', pre_tax=False, incl_dep=True, note='本站以公布值相除；淨利增幅遠高於營業利益，可能含非經常項目，來源摘要未說明')],
+   calculation_method='利潤率由公布值相除；加盟店數為美國 2,529 加海外 470。權利金、加盟費及其他收入占總營收約 46.2%，另約為全系統銷售 53 億美元的 6.1%，後者含加盟費與其他收入，不是契約權利金率。',
+   case_limitations='大型上市總部的整體數字，不是加盟店利潤，也不是新創品牌能達到的結果；2025 年美國同店銷售下滑 3.3%。',
+   taiwan_applicability='可研究移植，仍需驗證', taiwan_notes='台灣品牌店數與營業額通常不同，總部要先算輔導與系統成本，並符合公平會的資訊揭露規範。'),
+ C(case_id='a14-tw-franchise-judgment-2026', entry_id='franchise-royalties', case_name='臺北地院加盟糾紛：付出 277.7 萬元，求償全數駁回', country='TW', operator_name='判決中的加盟主（匿名）', operator_type='加盟主',
+   business_model='加盟主付保證金、訓練費與裝潢設備讓渡金，按月取得委任報酬', asset_type='單一加盟店', asset_count='1 家店', reporting_period='2024 年 7 月至 2025 年 4 月', original_currency='TWD', accessed_at=D,
+   initial_capital=2_777_050, source_type='民事判決', evidence_type='B', source='a14-tpd-franchise-2026', outcome='已終止契約',
+   calculation_method='教育訓練費 10 萬、開店準備金 21.5 萬、保證金 60 萬與讓渡金 1,862,050 元相加。10 個月委任報酬 2,108,845 元，平均每月約 21.1 萬元；尚未扣店內成本。',
+   case_limitations='單一訴訟案件，不能代表加盟平均；判決未載明權利金率。原告虧損，法院認為主要來自其人事安排；本站未查後續上訴情形。',
+   taiwan_applicability='台灣已有成熟市場', taiwan_notes='締約前揭露文件、簽收紀錄與終止清算條款會影響訴訟結果；加盟主應先扣人事再評估可領金額。'),
+]
+
+_SUB = '農業部 115年度 省工高效及碳匯農機補助 農業機械補助基準 烘乾機 智慧農機 補助比例 上限 溫網室設施 補助'
+_IOWA = '2026 Iowa farm custom rate survey grain drying per bushel charge grain bin rental center pivot irrigation lease rate extension'
+SEARCH_LOG = {
+ 'smart-farm-equipment': dict(markets=['TW', 'US'], queries=[_SUB, _IOWA], date=D, found=True, note='農業部 115 年補助基準檔因網站無法讀取而未取得，改用高雄市 2026 年計畫；美國只取得 2017 年版收費調查。'),
+ 'aquaculture-facility': dict(markets=['TW', 'US'], queries=['養殖漁業登記證 魚塭 租約 承租 申請 資格 放養量申報 魚塭租金 每公頃 國產署 OR 公有魚塭 標租 2026', 'catfish OR crawfish OR shrimp pond lease rental rate per acre per year landowner extension budget aquaculture ponds rent survey 2025'], date=D, found=True, note='沒有找到台灣或美國的養殖池租金統計；美國採生產預算對照，不當成租金案例。'),
+ 'agri-processing-equipment': dict(markets=['TW', 'US'], queries=['農產品初級加工場 登記 家數 補助 上限 加工設備 農業部 2025 2026 農民 1/2 面積', 'shared-use agricultural processing facility fee schedule per pound freeze drying co-packing rate farmers food innovation center equipment rental per hour'], date=D, found=True, note='台灣沒有取得代工價格與設備補助上限；美國只有收費，沒有利潤。'),
+ 'irrigation-equipment': dict(markets=['TW', 'US'], queries=[_SUB, _IOWA], date=D, found=True, note='美國案例沿用本站同日已查證的 USDA 地租來源；美國調查沒有灌溉設備租金，台灣也未找到出租報價。'),
+ 'drying-equipment': dict(markets=['TW', 'US'], queries=['農糧署 稻穀 烘乾費 代烘 每公斤 元 補助 濕穀 公糧 2025 2026 乾燥機 代烘乾 收費', _IOWA], date=D, found=True, note='沒有取得台灣民間代烘行情；密蘇里 2026 年文件是空白問卷，沒有採用，改用愛荷華 2017 年調查。'),
+ 'franchise-royalties': dict(markets=['TW', 'US'], queries=['公平會 加盟業主資訊揭露 處理原則 加盟金 權利金 10日前 罰鍰 2025 2026 台灣連鎖加盟 權利金 行情 %', "franchisor annual results 2025 royalty revenue percentage of franchise sales operating margin McDonald's 10-K franchised margins royalties Wingstop 2025 royalty rate 6% net income"], date=D, found=True, note='沒有取得台灣權利金率統計；Wingstop 新聞稿也沒有列契約權利金率。'),
+}

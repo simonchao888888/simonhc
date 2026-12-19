@@ -3161,7 +3161,7 @@
     "pros_cons": true,
     "failures": true,
     "law_tax": true,
-    "min_capital_known": false,
+    "min_capital_known": true,
     "model_or_na": true,
     "intl_searched": true,
     "intl_2markets": false,
@@ -3173,12 +3173,11 @@
    "missing": [],
    "warnings": [
     "sources_target6",
-    "min_capital_known",
     "intl_2markets"
    ],
-   "page_chars": 4723,
-   "source_count": 3,
-   "evidence_count": 4,
+   "page_chars": 5090,
+   "source_count": 4,
+   "evidence_count": 5,
    "intl_cases": 1,
    "credibility": "A",
    "status": "HUMAN_REVIEW_REQUIRED"
@@ -3193,9 +3192,9 @@
    "owner": null,
    "checks": {
     "sources_ge2": true,
-    "sources_target6": false,
+    "sources_target6": true,
     "evidence_ge1": true,
-    "evidence_target3": false,
+    "evidence_target3": true,
     "sources_have_url_date": true,
     "stress_test": true,
     "faq": true,
@@ -3203,31 +3202,23 @@
     "pros_cons": true,
     "failures": true,
     "law_tax": true,
-    "min_capital_known": false,
+    "min_capital_known": true,
     "model_or_na": true,
-    "intl_searched": false,
-    "intl_2markets": false,
-    "intl_cases": false,
+    "intl_searched": true,
+    "intl_2markets": true,
+    "intl_cases": true,
     "image": true,
     "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
-   "warnings": [
-    "sources_target6",
-    "evidence_target3",
-    "min_capital_known",
-    "intl_searched",
-    "intl_2markets",
-    "intl_cases"
-   ],
-   "page_chars": 3656,
-   "source_count": 2,
-   "evidence_count": 2,
-   "intl_cases": 0,
+   "warnings": [],
+   "page_chars": 6929,
+   "source_count": 6,
+   "evidence_count": 7,
+   "intl_cases": 1,
    "credibility": "A",
-   "status": "BLOCKED",
-   "blocker": "國際市場搜尋待補（本輪 WebSearch 額度用盡）"
+   "status": "HUMAN_REVIEW_REQUIRED"
   },
   {
    "task_id": "scooter-rental",
@@ -3241,7 +3232,7 @@
     "sources_ge2": true,
     "sources_target6": false,
     "evidence_ge1": true,
-    "evidence_target3": false,
+    "evidence_target3": true,
     "sources_have_url_date": true,
     "stress_test": true,
     "faq": true,
@@ -3251,9 +3242,9 @@
     "law_tax": true,
     "min_capital_known": false,
     "model_or_na": true,
-    "intl_searched": false,
-    "intl_2markets": false,
-    "intl_cases": false,
+    "intl_searched": true,
+    "intl_2markets": true,
+    "intl_cases": true,
     "image": true,
     "depth_1500": true,
     "not_reviewed_flag": true
@@ -3261,19 +3252,14 @@
    "missing": [],
    "warnings": [
     "sources_target6",
-    "evidence_target3",
-    "min_capital_known",
-    "intl_searched",
-    "intl_2markets",
-    "intl_cases"
+    "min_capital_known"
    ],
-   "page_chars": 3549,
-   "source_count": 2,
-   "evidence_count": 2,
-   "intl_cases": 0,
+   "page_chars": 6080,
+   "source_count": 4,
+   "evidence_count": 7,
+   "intl_cases": 1,
    "credibility": "A",
-   "status": "BLOCKED",
-   "blocker": "國際市場搜尋待補（本輪 WebSearch 額度用盡）"
+   "status": "HUMAN_REVIEW_REQUIRED"
   },
   {
    "task_id": "campervan-rental",
@@ -3310,7 +3296,7 @@
     "min_capital_known",
     "intl_2markets"
    ],
-   "page_chars": 4704,
+   "page_chars": 4726,
    "source_count": 4,
    "evidence_count": 5,
    "intl_cases": 1,
@@ -3327,9 +3313,9 @@
    "owner": null,
    "checks": {
     "sources_ge2": true,
-    "sources_target6": false,
+    "sources_target6": true,
     "evidence_ge1": true,
-    "evidence_target3": false,
+    "evidence_target3": true,
     "sources_have_url_date": true,
     "stress_test": true,
     "faq": true,
@@ -3339,29 +3325,23 @@
     "law_tax": true,
     "min_capital_known": false,
     "model_or_na": true,
-    "intl_searched": false,
-    "intl_2markets": false,
-    "intl_cases": false,
+    "intl_searched": true,
+    "intl_2markets": true,
+    "intl_cases": true,
     "image": true,
     "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
    "warnings": [
-    "sources_target6",
-    "evidence_target3",
-    "min_capital_known",
-    "intl_searched",
-    "intl_2markets",
-    "intl_cases"
+    "min_capital_known"
    ],
-   "page_chars": 3686,
-   "source_count": 2,
-   "evidence_count": 2,
-   "intl_cases": 0,
+   "page_chars": 6588,
+   "source_count": 6,
+   "evidence_count": 6,
+   "intl_cases": 1,
    "credibility": "A",
-   "status": "BLOCKED",
-   "blocker": "國際市場搜尋待補（本輪 WebSearch 額度用盡）"
+   "status": "HUMAN_REVIEW_REQUIRED"
   },
   {
    "task_id": "truck-rental",
@@ -3396,7 +3376,7 @@
    "warnings": [
     "sources_target6"
    ],
-   "page_chars": 6663,
+   "page_chars": 6685,
    "source_count": 5,
    "evidence_count": 7,
    "intl_cases": 2,
@@ -3436,7 +3416,7 @@
    "warnings": [
     "min_capital_known"
    ],
-   "page_chars": 5216,
+   "page_chars": 5247,
    "source_count": 6,
    "evidence_count": 5,
    "intl_cases": 1,
@@ -3476,7 +3456,7 @@
    "warnings": [
     "min_capital_known"
    ],
-   "page_chars": 6499,
+   "page_chars": 6521,
    "source_count": 8,
    "evidence_count": 8,
    "intl_cases": 2,
@@ -3517,7 +3497,7 @@
     "sources_target6",
     "min_capital_known"
    ],
-   "page_chars": 6468,
+   "page_chars": 6490,
    "source_count": 3,
    "evidence_count": 6,
    "intl_cases": 2,
@@ -3557,7 +3537,7 @@
    "warnings": [
     "min_capital_known"
    ],
-   "page_chars": 6517,
+   "page_chars": 6539,
    "source_count": 6,
    "evidence_count": 8,
    "intl_cases": 2,
@@ -5782,7 +5762,7 @@
    "owner": null,
    "checks": {
     "sources_ge2": true,
-    "sources_target6": false,
+    "sources_target6": true,
     "evidence_ge1": true,
     "evidence_target3": true,
     "sources_have_url_date": true,
@@ -5794,28 +5774,23 @@
     "law_tax": true,
     "min_capital_known": false,
     "model_or_na": true,
-    "intl_searched": false,
-    "intl_2markets": false,
-    "intl_cases": false,
+    "intl_searched": true,
+    "intl_2markets": true,
+    "intl_cases": true,
     "image": true,
     "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
    "warnings": [
-    "sources_target6",
-    "min_capital_known",
-    "intl_searched",
-    "intl_2markets",
-    "intl_cases"
+    "min_capital_known"
    ],
-   "page_chars": 3822,
-   "source_count": 4,
-   "evidence_count": 3,
-   "intl_cases": 0,
+   "page_chars": 6126,
+   "source_count": 7,
+   "evidence_count": 7,
+   "intl_cases": 1,
    "credibility": "A",
-   "status": "BLOCKED",
-   "blocker": "國際市場搜尋待補（本輪 WebSearch 額度用盡）"
+   "status": "HUMAN_REVIEW_REQUIRED"
   },
   {
    "task_id": "greenhouse-lease",
@@ -5827,7 +5802,7 @@
    "owner": null,
    "checks": {
     "sources_ge2": true,
-    "sources_target6": false,
+    "sources_target6": true,
     "evidence_ge1": true,
     "evidence_target3": true,
     "sources_have_url_date": true,
@@ -5839,28 +5814,23 @@
     "law_tax": true,
     "min_capital_known": false,
     "model_or_na": true,
-    "intl_searched": false,
-    "intl_2markets": false,
-    "intl_cases": false,
+    "intl_searched": true,
+    "intl_2markets": true,
+    "intl_cases": true,
     "image": true,
     "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
    "warnings": [
-    "sources_target6",
-    "min_capital_known",
-    "intl_searched",
-    "intl_2markets",
-    "intl_cases"
+    "min_capital_known"
    ],
-   "page_chars": 3772,
-   "source_count": 4,
-   "evidence_count": 3,
-   "intl_cases": 0,
+   "page_chars": 6946,
+   "source_count": 8,
+   "evidence_count": 8,
+   "intl_cases": 2,
    "credibility": "A",
-   "status": "BLOCKED",
-   "blocker": "國際市場搜尋待補（本輪 WebSearch 額度用盡）"
+   "status": "HUMAN_REVIEW_REQUIRED"
   },
   {
    "task_id": "smart-farm-equipment",
@@ -5872,7 +5842,7 @@
    "owner": null,
    "checks": {
     "sources_ge2": true,
-    "sources_target6": false,
+    "sources_target6": true,
     "evidence_ge1": true,
     "evidence_target3": true,
     "sources_have_url_date": true,
@@ -5884,28 +5854,23 @@
     "law_tax": true,
     "min_capital_known": false,
     "model_or_na": true,
-    "intl_searched": false,
-    "intl_2markets": false,
-    "intl_cases": false,
+    "intl_searched": true,
+    "intl_2markets": true,
+    "intl_cases": true,
     "image": true,
     "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
    "warnings": [
-    "sources_target6",
-    "min_capital_known",
-    "intl_searched",
-    "intl_2markets",
-    "intl_cases"
+    "min_capital_known"
    ],
-   "page_chars": 3683,
-   "source_count": 3,
-   "evidence_count": 3,
-   "intl_cases": 0,
+   "page_chars": 6658,
+   "source_count": 8,
+   "evidence_count": 8,
+   "intl_cases": 1,
    "credibility": "A",
-   "status": "BLOCKED",
-   "blocker": "國際市場搜尋待補（本輪 WebSearch 額度用盡）"
+   "status": "HUMAN_REVIEW_REQUIRED"
   },
   {
    "task_id": "cold-storage-rental",
@@ -5917,7 +5882,7 @@
    "owner": null,
    "checks": {
     "sources_ge2": true,
-    "sources_target6": false,
+    "sources_target6": true,
     "evidence_ge1": true,
     "evidence_target3": true,
     "sources_have_url_date": true,
@@ -5929,28 +5894,24 @@
     "law_tax": true,
     "min_capital_known": false,
     "model_or_na": true,
-    "intl_searched": false,
+    "intl_searched": true,
     "intl_2markets": false,
-    "intl_cases": false,
+    "intl_cases": true,
     "image": true,
     "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
    "warnings": [
-    "sources_target6",
     "min_capital_known",
-    "intl_searched",
-    "intl_2markets",
-    "intl_cases"
+    "intl_2markets"
    ],
-   "page_chars": 3550,
-   "source_count": 3,
-   "evidence_count": 3,
-   "intl_cases": 0,
+   "page_chars": 6393,
+   "source_count": 6,
+   "evidence_count": 8,
+   "intl_cases": 1,
    "credibility": "A",
-   "status": "BLOCKED",
-   "blocker": "國際市場搜尋待補（本輪 WebSearch 額度用盡）"
+   "status": "HUMAN_REVIEW_REQUIRED"
   },
   {
    "task_id": "orchard-rights",
@@ -5988,7 +5949,7 @@
     "intl_2markets",
     "intl_cases"
    ],
-   "page_chars": 3562,
+   "page_chars": 3597,
    "source_count": 3,
    "evidence_count": 3,
    "intl_cases": 0,
@@ -6006,9 +5967,9 @@
    "owner": null,
    "checks": {
     "sources_ge2": true,
-    "sources_target6": false,
+    "sources_target6": true,
     "evidence_ge1": true,
-    "evidence_target3": false,
+    "evidence_target3": true,
     "sources_have_url_date": true,
     "stress_test": true,
     "faq": true,
@@ -6018,28 +5979,21 @@
     "law_tax": true,
     "min_capital_known": true,
     "model_or_na": true,
-    "intl_searched": false,
-    "intl_2markets": false,
-    "intl_cases": false,
+    "intl_searched": true,
+    "intl_2markets": true,
+    "intl_cases": true,
     "image": true,
     "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
-   "warnings": [
-    "sources_target6",
-    "evidence_target3",
-    "intl_searched",
-    "intl_2markets",
-    "intl_cases"
-   ],
-   "page_chars": 3405,
-   "source_count": 2,
-   "evidence_count": 2,
-   "intl_cases": 0,
+   "warnings": [],
+   "page_chars": 6786,
+   "source_count": 10,
+   "evidence_count": 7,
+   "intl_cases": 1,
    "credibility": "B",
-   "status": "BLOCKED",
-   "blocker": "國際市場搜尋待補（本輪 WebSearch 額度用盡）"
+   "status": "HUMAN_REVIEW_REQUIRED"
   },
   {
    "task_id": "agri-processing-equipment",
@@ -6051,9 +6005,9 @@
    "owner": null,
    "checks": {
     "sources_ge2": true,
-    "sources_target6": false,
+    "sources_target6": true,
     "evidence_ge1": true,
-    "evidence_target3": false,
+    "evidence_target3": true,
     "sources_have_url_date": true,
     "stress_test": true,
     "faq": true,
@@ -6063,29 +6017,23 @@
     "law_tax": true,
     "min_capital_known": false,
     "model_or_na": true,
-    "intl_searched": false,
-    "intl_2markets": false,
-    "intl_cases": false,
+    "intl_searched": true,
+    "intl_2markets": true,
+    "intl_cases": true,
     "image": true,
     "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
    "warnings": [
-    "sources_target6",
-    "evidence_target3",
-    "min_capital_known",
-    "intl_searched",
-    "intl_2markets",
-    "intl_cases"
+    "min_capital_known"
    ],
-   "page_chars": 3425,
-   "source_count": 2,
-   "evidence_count": 2,
-   "intl_cases": 0,
+   "page_chars": 6261,
+   "source_count": 6,
+   "evidence_count": 7,
+   "intl_cases": 1,
    "credibility": "B",
-   "status": "BLOCKED",
-   "blocker": "國際市場搜尋待補（本輪 WebSearch 額度用盡）"
+   "status": "HUMAN_REVIEW_REQUIRED"
   },
   {
    "task_id": "irrigation-equipment",
@@ -6097,42 +6045,35 @@
    "owner": null,
    "checks": {
     "sources_ge2": true,
-    "sources_target6": false,
+    "sources_target6": true,
     "evidence_ge1": true,
-    "evidence_target3": false,
+    "evidence_target3": true,
     "sources_have_url_date": true,
     "stress_test": true,
     "faq": true,
-    "steps": false,
+    "steps": true,
     "pros_cons": true,
     "failures": true,
     "law_tax": true,
     "min_capital_known": false,
     "model_or_na": true,
-    "intl_searched": false,
-    "intl_2markets": false,
-    "intl_cases": false,
+    "intl_searched": true,
+    "intl_2markets": true,
+    "intl_cases": true,
     "image": true,
     "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
    "warnings": [
-    "sources_target6",
-    "evidence_target3",
-    "steps",
-    "min_capital_known",
-    "intl_searched",
-    "intl_2markets",
-    "intl_cases"
+    "min_capital_known"
    ],
-   "page_chars": 3395,
-   "source_count": 2,
-   "evidence_count": 2,
-   "intl_cases": 0,
+   "page_chars": 6321,
+   "source_count": 7,
+   "evidence_count": 5,
+   "intl_cases": 1,
    "credibility": "A",
-   "status": "BLOCKED",
-   "blocker": "國際市場搜尋待補（本輪 WebSearch 額度用盡）"
+   "status": "HUMAN_REVIEW_REQUIRED"
   },
   {
    "task_id": "drying-equipment",
@@ -6144,41 +6085,35 @@
    "owner": null,
    "checks": {
     "sources_ge2": true,
-    "sources_target6": false,
+    "sources_target6": true,
     "evidence_ge1": true,
     "evidence_target3": true,
     "sources_have_url_date": true,
     "stress_test": true,
     "faq": true,
-    "steps": false,
+    "steps": true,
     "pros_cons": true,
     "failures": true,
     "law_tax": true,
     "min_capital_known": false,
     "model_or_na": true,
-    "intl_searched": false,
-    "intl_2markets": false,
-    "intl_cases": false,
+    "intl_searched": true,
+    "intl_2markets": true,
+    "intl_cases": true,
     "image": true,
     "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
    "warnings": [
-    "sources_target6",
-    "steps",
-    "min_capital_known",
-    "intl_searched",
-    "intl_2markets",
-    "intl_cases"
+    "min_capital_known"
    ],
-   "page_chars": 3765,
-   "source_count": 4,
-   "evidence_count": 4,
-   "intl_cases": 0,
+   "page_chars": 6206,
+   "source_count": 7,
+   "evidence_count": 8,
+   "intl_cases": 1,
    "credibility": "A",
-   "status": "BLOCKED",
-   "blocker": "國際市場搜尋待補（本輪 WebSearch 額度用盡）"
+   "status": "HUMAN_REVIEW_REQUIRED"
   },
   {
    "task_id": "agribusiness-equity",
@@ -6214,7 +6149,7 @@
     "sources_target6",
     "min_capital_known"
    ],
-   "page_chars": 6486,
+   "page_chars": 6521,
    "source_count": 4,
    "evidence_count": 7,
    "intl_cases": 3,
@@ -7505,26 +7440,23 @@
     "law_tax": true,
     "min_capital_known": true,
     "model_or_na": true,
-    "intl_searched": false,
+    "intl_searched": true,
     "intl_2markets": false,
-    "intl_cases": false,
+    "intl_cases": true,
     "image": true,
     "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
    "warnings": [
-    "intl_searched",
-    "intl_2markets",
-    "intl_cases"
+    "intl_2markets"
    ],
-   "page_chars": 4797,
-   "source_count": 6,
-   "evidence_count": 6,
-   "intl_cases": 0,
+   "page_chars": 7590,
+   "source_count": 7,
+   "evidence_count": 12,
+   "intl_cases": 2,
    "credibility": "A",
-   "status": "BLOCKED",
-   "blocker": "國際市場搜尋待補（本輪 WebSearch 額度用盡）"
+   "status": "HUMAN_REVIEW_REQUIRED"
   },
   {
    "task_id": "website-ads",
@@ -7536,7 +7468,7 @@
    "owner": null,
    "checks": {
     "sources_ge2": true,
-    "sources_target6": false,
+    "sources_target6": true,
     "evidence_ge1": true,
     "evidence_target3": true,
     "sources_have_url_date": true,
@@ -7548,28 +7480,23 @@
     "law_tax": true,
     "min_capital_known": false,
     "model_or_na": true,
-    "intl_searched": false,
-    "intl_2markets": false,
-    "intl_cases": false,
+    "intl_searched": true,
+    "intl_2markets": true,
+    "intl_cases": true,
     "image": true,
     "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
    "warnings": [
-    "sources_target6",
-    "min_capital_known",
-    "intl_searched",
-    "intl_2markets",
-    "intl_cases"
+    "min_capital_known"
    ],
-   "page_chars": 3691,
-   "source_count": 3,
-   "evidence_count": 3,
-   "intl_cases": 0,
+   "page_chars": 6724,
+   "source_count": 6,
+   "evidence_count": 8,
+   "intl_cases": 2,
    "credibility": "A",
-   "status": "BLOCKED",
-   "blocker": "國際市場搜尋待補（本輪 WebSearch 額度用盡）"
+   "status": "HUMAN_REVIEW_REQUIRED"
   },
   {
    "task_id": "affiliate-marketing",
@@ -7581,7 +7508,7 @@
    "owner": null,
    "checks": {
     "sources_ge2": true,
-    "sources_target6": false,
+    "sources_target6": true,
     "evidence_ge1": true,
     "evidence_target3": true,
     "sources_have_url_date": true,
@@ -7591,29 +7518,25 @@
     "pros_cons": true,
     "failures": true,
     "law_tax": true,
-    "min_capital_known": true,
+    "min_capital_known": false,
     "model_or_na": true,
-    "intl_searched": false,
-    "intl_2markets": false,
-    "intl_cases": false,
+    "intl_searched": true,
+    "intl_2markets": true,
+    "intl_cases": true,
     "image": true,
     "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
    "warnings": [
-    "sources_target6",
-    "intl_searched",
-    "intl_2markets",
-    "intl_cases"
+    "min_capital_known"
    ],
-   "page_chars": 4041,
-   "source_count": 3,
-   "evidence_count": 4,
-   "intl_cases": 0,
+   "page_chars": 6855,
+   "source_count": 9,
+   "evidence_count": 9,
+   "intl_cases": 1,
    "credibility": "B",
-   "status": "BLOCKED",
-   "blocker": "國際市場搜尋待補（本輪 WebSearch 額度用盡）"
+   "status": "HUMAN_REVIEW_REQUIRED"
   },
   {
    "task_id": "podcast",
@@ -7652,7 +7575,7 @@
     "intl_2markets",
     "intl_cases"
    ],
-   "page_chars": 3841,
+   "page_chars": 3924,
    "source_count": 4,
    "evidence_count": 4,
    "intl_cases": 0,
@@ -7670,9 +7593,9 @@
    "owner": null,
    "checks": {
     "sources_ge2": true,
-    "sources_target6": false,
+    "sources_target6": true,
     "evidence_ge1": true,
-    "evidence_target3": false,
+    "evidence_target3": true,
     "sources_have_url_date": true,
     "stress_test": true,
     "faq": true,
@@ -7682,29 +7605,23 @@
     "law_tax": true,
     "min_capital_known": false,
     "model_or_na": true,
-    "intl_searched": false,
-    "intl_2markets": false,
-    "intl_cases": false,
+    "intl_searched": true,
+    "intl_2markets": true,
+    "intl_cases": true,
     "image": true,
     "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
    "warnings": [
-    "sources_target6",
-    "evidence_target3",
-    "min_capital_known",
-    "intl_searched",
-    "intl_2markets",
-    "intl_cases"
+    "min_capital_known"
    ],
-   "page_chars": 3541,
-   "source_count": 2,
-   "evidence_count": 2,
-   "intl_cases": 0,
+   "page_chars": 6386,
+   "source_count": 6,
+   "evidence_count": 7,
+   "intl_cases": 1,
    "credibility": "B",
-   "status": "BLOCKED",
-   "blocker": "國際市場搜尋待補（本輪 WebSearch 額度用盡）"
+   "status": "HUMAN_REVIEW_REQUIRED"
   },
   {
    "task_id": "e-commerce-revenue-share",
@@ -7743,7 +7660,7 @@
     "intl_2markets",
     "intl_cases"
    ],
-   "page_chars": 3751,
+   "page_chars": 3834,
    "source_count": 3,
    "evidence_count": 3,
    "intl_cases": 0,
@@ -7785,7 +7702,7 @@
     "sources_target6",
     "min_capital_known"
    ],
-   "page_chars": 6390,
+   "page_chars": 6473,
    "source_count": 5,
    "evidence_count": 7,
    "intl_cases": 2,
@@ -7802,53 +7719,7 @@
    "owner": null,
    "checks": {
     "sources_ge2": true,
-    "sources_target6": false,
-    "evidence_ge1": true,
-    "evidence_target3": false,
-    "sources_have_url_date": true,
-    "stress_test": true,
-    "faq": true,
-    "steps": true,
-    "pros_cons": true,
-    "failures": true,
-    "law_tax": true,
-    "min_capital_known": false,
-    "model_or_na": true,
-    "intl_searched": false,
-    "intl_2markets": false,
-    "intl_cases": false,
-    "image": true,
-    "depth_1500": true,
-    "not_reviewed_flag": true
-   },
-   "missing": [],
-   "warnings": [
-    "sources_target6",
-    "evidence_target3",
-    "min_capital_known",
-    "intl_searched",
-    "intl_2markets",
-    "intl_cases"
-   ],
-   "page_chars": 3585,
-   "source_count": 2,
-   "evidence_count": 2,
-   "intl_cases": 0,
-   "credibility": "A",
-   "status": "BLOCKED",
-   "blocker": "國際市場搜尋待補（本輪 WebSearch 額度用盡）"
-  },
-  {
-   "task_id": "franchise-royalties",
-   "name": "加盟權利金",
-   "cat20": "traffic",
-   "entry": "franchise-royalties",
-   "attempts": 0,
-   "max_retries": 3,
-   "owner": null,
-   "checks": {
-    "sources_ge2": true,
-    "sources_target6": false,
+    "sources_target6": true,
     "evidence_ge1": true,
     "evidence_target3": true,
     "sources_have_url_date": true,
@@ -7860,28 +7731,63 @@
     "law_tax": true,
     "min_capital_known": false,
     "model_or_na": true,
-    "intl_searched": false,
-    "intl_2markets": false,
-    "intl_cases": false,
+    "intl_searched": true,
+    "intl_2markets": true,
+    "intl_cases": true,
     "image": true,
     "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
    "warnings": [
-    "sources_target6",
-    "min_capital_known",
-    "intl_searched",
-    "intl_2markets",
-    "intl_cases"
+    "min_capital_known"
    ],
-   "page_chars": 3693,
-   "source_count": 4,
-   "evidence_count": 3,
-   "intl_cases": 0,
+   "page_chars": 7156,
+   "source_count": 6,
+   "evidence_count": 6,
+   "intl_cases": 1,
    "credibility": "A",
-   "status": "BLOCKED",
-   "blocker": "國際市場搜尋待補（本輪 WebSearch 額度用盡）"
+   "status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+   "task_id": "franchise-royalties",
+   "name": "加盟權利金",
+   "cat20": "traffic",
+   "entry": "franchise-royalties",
+   "attempts": 0,
+   "max_retries": 3,
+   "owner": null,
+   "checks": {
+    "sources_ge2": true,
+    "sources_target6": true,
+    "evidence_ge1": true,
+    "evidence_target3": true,
+    "sources_have_url_date": true,
+    "stress_test": true,
+    "faq": true,
+    "steps": true,
+    "pros_cons": true,
+    "failures": true,
+    "law_tax": true,
+    "min_capital_known": false,
+    "model_or_na": true,
+    "intl_searched": true,
+    "intl_2markets": true,
+    "intl_cases": true,
+    "image": true,
+    "depth_1500": true,
+    "not_reviewed_flag": true
+   },
+   "missing": [],
+   "warnings": [
+    "min_capital_known"
+   ],
+   "page_chars": 7423,
+   "source_count": 8,
+   "evidence_count": 8,
+   "intl_cases": 2,
+   "credibility": "A",
+   "status": "HUMAN_REVIEW_REQUIRED"
   },
   {
    "task_id": "operating-rights-licensing",
@@ -7921,7 +7827,7 @@
     "intl_2markets",
     "intl_cases"
    ],
-   "page_chars": 3545,
+   "page_chars": 3628,
    "source_count": 2,
    "evidence_count": 2,
    "intl_cases": 0,
@@ -7939,7 +7845,7 @@
    "owner": null,
    "checks": {
     "sources_ge2": true,
-    "sources_target6": false,
+    "sources_target6": true,
     "evidence_ge1": true,
     "evidence_target3": true,
     "sources_have_url_date": true,
@@ -7951,28 +7857,23 @@
     "law_tax": true,
     "min_capital_known": false,
     "model_or_na": true,
-    "intl_searched": false,
-    "intl_2markets": false,
-    "intl_cases": false,
+    "intl_searched": true,
+    "intl_2markets": true,
+    "intl_cases": true,
     "image": true,
     "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
    "warnings": [
-    "sources_target6",
-    "min_capital_known",
-    "intl_searched",
-    "intl_2markets",
-    "intl_cases"
+    "min_capital_known"
    ],
-   "page_chars": 3855,
-   "source_count": 3,
-   "evidence_count": 3,
-   "intl_cases": 0,
+   "page_chars": 6931,
+   "source_count": 8,
+   "evidence_count": 7,
+   "intl_cases": 1,
    "credibility": "B",
-   "status": "BLOCKED",
-   "blocker": "國際市場搜尋待補（本輪 WebSearch 額度用盡）"
+   "status": "HUMAN_REVIEW_REQUIRED"
   },
   {
    "task_id": "crypto-lending",
@@ -7984,7 +7885,7 @@
    "owner": null,
    "checks": {
     "sources_ge2": true,
-    "sources_target6": false,
+    "sources_target6": true,
     "evidence_ge1": true,
     "evidence_target3": true,
     "sources_have_url_date": true,
@@ -7996,28 +7897,23 @@
     "law_tax": true,
     "min_capital_known": false,
     "model_or_na": true,
-    "intl_searched": false,
-    "intl_2markets": false,
-    "intl_cases": false,
+    "intl_searched": true,
+    "intl_2markets": true,
+    "intl_cases": true,
     "image": true,
     "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
    "warnings": [
-    "sources_target6",
-    "min_capital_known",
-    "intl_searched",
-    "intl_2markets",
-    "intl_cases"
+    "min_capital_known"
    ],
-   "page_chars": 3637,
-   "source_count": 3,
-   "evidence_count": 3,
-   "intl_cases": 0,
+   "page_chars": 6870,
+   "source_count": 7,
+   "evidence_count": 7,
+   "intl_cases": 1,
    "credibility": "B",
-   "status": "BLOCKED",
-   "blocker": "國際市場搜尋待補（本輪 WebSearch 額度用盡）"
+   "status": "HUMAN_REVIEW_REQUIRED"
   },
   {
    "task_id": "defi-yield",
@@ -8029,9 +7925,9 @@
    "owner": null,
    "checks": {
     "sources_ge2": true,
-    "sources_target6": false,
+    "sources_target6": true,
     "evidence_ge1": true,
-    "evidence_target3": false,
+    "evidence_target3": true,
     "sources_have_url_date": true,
     "stress_test": true,
     "faq": true,
@@ -8041,29 +7937,24 @@
     "law_tax": true,
     "min_capital_known": false,
     "model_or_na": true,
-    "intl_searched": false,
+    "intl_searched": true,
     "intl_2markets": false,
-    "intl_cases": false,
+    "intl_cases": true,
     "image": true,
     "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
    "warnings": [
-    "sources_target6",
-    "evidence_target3",
     "min_capital_known",
-    "intl_searched",
-    "intl_2markets",
-    "intl_cases"
+    "intl_2markets"
    ],
-   "page_chars": 3555,
-   "source_count": 2,
-   "evidence_count": 2,
-   "intl_cases": 0,
+   "page_chars": 6547,
+   "source_count": 6,
+   "evidence_count": 4,
+   "intl_cases": 1,
    "credibility": "C",
-   "status": "BLOCKED",
-   "blocker": "國際市場搜尋待補（本輪 WebSearch 額度用盡）"
+   "status": "HUMAN_REVIEW_REQUIRED"
   },
   {
    "task_id": "validator-node",
@@ -8075,9 +7966,9 @@
    "owner": null,
    "checks": {
     "sources_ge2": true,
-    "sources_target6": false,
+    "sources_target6": true,
     "evidence_ge1": true,
-    "evidence_target3": false,
+    "evidence_target3": true,
     "sources_have_url_date": true,
     "stress_test": true,
     "faq": true,
@@ -8087,29 +7978,24 @@
     "law_tax": true,
     "min_capital_known": false,
     "model_or_na": true,
-    "intl_searched": false,
+    "intl_searched": true,
     "intl_2markets": false,
-    "intl_cases": false,
+    "intl_cases": true,
     "image": true,
     "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
    "warnings": [
-    "sources_target6",
-    "evidence_target3",
     "min_capital_known",
-    "intl_searched",
-    "intl_2markets",
-    "intl_cases"
+    "intl_2markets"
    ],
-   "page_chars": 3545,
-   "source_count": 2,
-   "evidence_count": 2,
-   "intl_cases": 0,
+   "page_chars": 6657,
+   "source_count": 6,
+   "evidence_count": 6,
+   "intl_cases": 1,
    "credibility": "C",
-   "status": "BLOCKED",
-   "blocker": "國際市場搜尋待補（本輪 WebSearch 額度用盡）"
+   "status": "HUMAN_REVIEW_REQUIRED"
   },
   {
    "task_id": "covered-call",
@@ -8121,7 +8007,7 @@
    "owner": null,
    "checks": {
     "sources_ge2": true,
-    "sources_target6": false,
+    "sources_target6": true,
     "evidence_ge1": true,
     "evidence_target3": true,
     "sources_have_url_date": true,
@@ -8133,28 +8019,23 @@
     "law_tax": true,
     "min_capital_known": false,
     "model_or_na": true,
-    "intl_searched": false,
-    "intl_2markets": false,
-    "intl_cases": false,
+    "intl_searched": true,
+    "intl_2markets": true,
+    "intl_cases": true,
     "image": true,
     "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
    "warnings": [
-    "sources_target6",
-    "min_capital_known",
-    "intl_searched",
-    "intl_2markets",
-    "intl_cases"
+    "min_capital_known"
    ],
-   "page_chars": 4049,
-   "source_count": 3,
-   "evidence_count": 3,
-   "intl_cases": 0,
+   "page_chars": 7270,
+   "source_count": 8,
+   "evidence_count": 9,
+   "intl_cases": 1,
    "credibility": "A",
-   "status": "BLOCKED",
-   "blocker": "國際市場搜尋待補（本輪 WebSearch 額度用盡）"
+   "status": "HUMAN_REVIEW_REQUIRED"
   },
   {
    "task_id": "cash-secured-put",
@@ -8166,7 +8047,7 @@
    "owner": null,
    "checks": {
     "sources_ge2": true,
-    "sources_target6": false,
+    "sources_target6": true,
     "evidence_ge1": true,
     "evidence_target3": true,
     "sources_have_url_date": true,
@@ -8178,28 +8059,23 @@
     "law_tax": true,
     "min_capital_known": false,
     "model_or_na": true,
-    "intl_searched": false,
-    "intl_2markets": false,
-    "intl_cases": false,
+    "intl_searched": true,
+    "intl_2markets": true,
+    "intl_cases": true,
     "image": true,
     "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
    "warnings": [
-    "sources_target6",
-    "min_capital_known",
-    "intl_searched",
-    "intl_2markets",
-    "intl_cases"
+    "min_capital_known"
    ],
-   "page_chars": 4020,
-   "source_count": 3,
-   "evidence_count": 3,
-   "intl_cases": 0,
+   "page_chars": 6972,
+   "source_count": 6,
+   "evidence_count": 9,
+   "intl_cases": 1,
    "credibility": "B",
-   "status": "BLOCKED",
-   "blocker": "國際市場搜尋待補（本輪 WebSearch 額度用盡）"
+   "status": "HUMAN_REVIEW_REQUIRED"
   },
   {
    "task_id": "option-income-etf",
@@ -8211,7 +8087,7 @@
    "owner": null,
    "checks": {
     "sources_ge2": true,
-    "sources_target6": false,
+    "sources_target6": true,
     "evidence_ge1": true,
     "evidence_target3": true,
     "sources_have_url_date": true,
@@ -8223,27 +8099,21 @@
     "law_tax": true,
     "min_capital_known": true,
     "model_or_na": true,
-    "intl_searched": false,
-    "intl_2markets": false,
-    "intl_cases": false,
+    "intl_searched": true,
+    "intl_2markets": true,
+    "intl_cases": true,
     "image": true,
     "depth_1500": true,
     "not_reviewed_flag": true
    },
    "missing": [],
-   "warnings": [
-    "sources_target6",
-    "intl_searched",
-    "intl_2markets",
-    "intl_cases"
-   ],
-   "page_chars": 4917,
-   "source_count": 4,
-   "evidence_count": 3,
-   "intl_cases": 0,
+   "warnings": [],
+   "page_chars": 8581,
+   "source_count": 7,
+   "evidence_count": 8,
+   "intl_cases": 2,
    "credibility": "B",
-   "status": "BLOCKED",
-   "blocker": "國際市場搜尋待補（本輪 WebSearch 額度用盡）"
+   "status": "HUMAN_REVIEW_REQUIRED"
   },
   {
    "task_id": "commercial-annuity",
@@ -8279,7 +8149,7 @@
     "sources_target6",
     "min_capital_known"
    ],
-   "page_chars": 6282,
+   "page_chars": 6345,
    "source_count": 5,
    "evidence_count": 8,
    "intl_cases": 2,
@@ -8320,7 +8190,7 @@
     "sources_target6",
     "min_capital_known"
    ],
-   "page_chars": 6499,
+   "page_chars": 6562,
    "source_count": 5,
    "evidence_count": 10,
    "intl_cases": 2,
@@ -8360,7 +8230,7 @@
    "warnings": [
     "min_capital_known"
    ],
-   "page_chars": 7069,
+   "page_chars": 7132,
    "source_count": 7,
    "evidence_count": 9,
    "intl_cases": 2,
@@ -8400,7 +8270,7 @@
    "warnings": [
     "min_capital_known"
    ],
-   "page_chars": 5942,
+   "page_chars": 6005,
    "source_count": 6,
    "evidence_count": 7,
    "intl_cases": 1,
@@ -8440,7 +8310,7 @@
    "warnings": [
     "min_capital_known"
    ],
-   "page_chars": 8341,
+   "page_chars": 8404,
    "source_count": 21,
    "evidence_count": 9,
    "intl_cases": 3,
@@ -8480,7 +8350,7 @@
    "warnings": [
     "min_capital_known"
    ],
-   "page_chars": 5982,
+   "page_chars": 6045,
    "source_count": 9,
    "evidence_count": 5,
    "intl_cases": 2,
@@ -8522,7 +8392,7 @@
     "min_capital_known",
     "intl_cases"
    ],
-   "page_chars": 4645,
+   "page_chars": 4708,
    "source_count": 5,
    "evidence_count": 3,
    "intl_cases": 0,
@@ -8563,7 +8433,7 @@
     "min_capital_known",
     "intl_2markets"
    ],
-   "page_chars": 4653,
+   "page_chars": 4716,
    "source_count": 6,
    "evidence_count": 5,
    "intl_cases": 1,
@@ -8605,7 +8475,7 @@
     "min_capital_known",
     "intl_2markets"
    ],
-   "page_chars": 4423,
+   "page_chars": 4486,
    "source_count": 4,
    "evidence_count": 4,
    "intl_cases": 1,

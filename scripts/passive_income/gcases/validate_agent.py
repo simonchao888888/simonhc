@@ -16,6 +16,7 @@ try:
     from sources_v9 import SOURCES_V9; allsrc |= set(SOURCES_V9)
 except Exception: pass
 allsrc |= set(getattr(S0, 'SOURCES', {}))
+allsrc |= {s['id'] for s in json.load(open(os.path.join(HERE, '..', '..', '..', 'src/data/passive_income/sources.json')))}  # 站內既有來源可重用
 for k, v in getattr(m, 'SOURCES', {}).items():
     for f in ('t', 'u', 'g', 'note'):
         if not v.get(f): errs.append(f'來源 {k} 缺 {f}')

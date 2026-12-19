@@ -301,7 +301,7 @@ S("cna-franchise-fine-2025", "中央社：公平會罰手搖飲加盟資訊不�
 S("cna-franchise-fine-2017", "中央社：公平會罰美廉社加盟資訊揭露不足 70 萬元", "https://www.cna.com.tw/news/afe/201711220191.aspx", "A", "未揭露統配機制與最低配送量等，處 70 萬元")
 S("twba-franchise-def", "全國律師：加盟重要資訊揭露處分分析", "https://twba.org.tw/upload/article/20221215/102a8bcf73644ead863024e2f20ca1a7/102a8bcf73644ead863024e2f20ca1a7.pdf", "B", "加盟關係：加盟業主授權商標或經營技術並協助經營，加盟店支付對價的繼續性關係")
 S("ctyeh-gisa-limit", "創櫃板與股權群募規則整理", "https://ctyeh.com/finance/15066", "C", "一般投資人一年內透過創櫃板認購累計上限 15 萬元；股權群募平台須設資訊揭露專區")
-S("ltn-pe-99-2026", "自由財經：金管會鬆綁私募基金 99 人上限（2026/11）", "https://ec.ltn.com.tw/article/breakingnews/5636173", "A", "放寬未具證境外基金及私募股權基金 99 人限制；開放銀行銷售券商管理的私募股權基金（限高資產客戶等條件）")
+S("ltn-pe-99-2026", "自由財經：金管會鬆綁私募基金 99 人上限（2026/11）", "https://ec.ltn.com.tw/article/breakingnews/5636173", "B", "放寬未具證境外基金及私募股權基金 99 人限制；開放銀行銷售券商管理的私募股權基金（限高資產客戶等條件）")
 S("wantrich-pe-99", "旺得富：投信業倡議放寬私募 99 人（2026/01）", "https://wantrich.chinatimes.com/news/20260120900667-420501", "B", "私募股權基金與私募證券投資信託基金限符合資格投資人，原有 99 人上限")
 S("afternic-fees", "Afternic：Pricing and Fees", "https://www.afternic.com/legal/agreements/pricing-and-fees", "A", "標準佣金 25%（使用核准 DNS 15%）；租購（Lease to Own）依期數折扣")
 S("spaceship-domain-lease", "Spaceship：網域租購說明", "https://www.spaceship.com/hi/blog/domain-name-leasing/", "C", "Sedo 市集 15%、經 MLS 網路 20%；Afternic 15%／25%")
