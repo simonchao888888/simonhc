@@ -487,10 +487,10 @@
    "from": "p8:luxury-car-rental"
   },
   "k-scooter-rental": {
-   "i": 2,
-   "alt": "台灣街邊停放的整排機車（情境示意）",
-   "pos": "50% 80%",
-   "from": "e1219:k-scooter-rental"
+   "i": 1,
+   "alt": "共享機車（情境示意）",
+   "pos": "50% 50%",
+   "from": "p8:scooter-rental"
   },
   "k-campervan-rental": {
    "i": 2,
@@ -794,7 +794,7 @@
   },
   "k-agri-processing-equipment": {
    "i": 4,
-   "alt": "食品加工機械（情境示意）",
+   "alt": "魚類加工機械（情境示意）",
    "pos": "50% 50%",
    "from": "p8:agri-processing-equipment"
   },
