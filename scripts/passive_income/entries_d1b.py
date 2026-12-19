@@ -178,7 +178,7 @@ R(id="multi-asset-fund", seed="多重資產基金", name="多重資產基金／�
   steps=["看股債比例與債券信用評等", "查配息來源組成", "比較含息總報酬", "觀察至少一個完整景氣循環"],
   facts=[F("00981T 年化配息率", "6.2%（2026/04，每月 0.057 元、股價 10.98 元）", "ltn-00981t", "2026-04-07")],
   scenario=dict(anchored=True, capital=1000000, capitalItems=[["ETF 本金", 1000000]], gross=62000,
-    grossBasis="100 萬 × 6.2%（00981T 年化配息率；配息率不等於報酬率）", costs=[], tax=dict(model="unknown"), nhi=False,
+    grossBasis="100 萬 × 6.2%（00981T 2026 年 4 月舊值：每月 0.057 元、股價 10.98 元；之後月配已調為 0.082 元，現值須另查；配息率不等於報酬率）", costs=[], tax=dict(model="unknown"), nhi=False,
     nhiNote="每月約 5,167 元，未達 2 萬元門檻", principalRetained=False, years=10),
   stress=dict(drop=0.35, label="股債同跌年，配息下修 35%"),
   drawdown="股債同跌時淨值可能下跌 15%~25%（依配置）。",
