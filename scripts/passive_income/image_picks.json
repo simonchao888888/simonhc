@@ -487,10 +487,10 @@
    "from": "p8:luxury-car-rental"
   },
   "k-scooter-rental": {
-   "i": 1,
-   "alt": "共享機車（情境示意）",
-   "pos": "50% 50%",
-   "from": "p8:scooter-rental"
+   "i": 2,
+   "alt": "台灣街邊停放的整排機車（情境示意）",
+   "pos": "50% 80%",
+   "from": "e1219:k-scooter-rental"
   },
   "k-campervan-rental": {
    "i": 2,
@@ -499,10 +499,10 @@
    "from": "p8:campervan-rental"
   },
   "k-e-bike-rental": {
-   "i": 0,
-   "alt": "共享電動自行車（情境示意）",
+   "i": 5,
+   "alt": "停放中的電動輔助自行車（情境示意）",
    "pos": "50% 50%",
-   "from": "p8:e-bike-rental"
+   "from": "e1219:k-e-bike-rental"
   },
   "k-truck-rental": {
    "i": 1,
@@ -776,9 +776,9 @@
   },
   "k-greenhouse-lease": {
    "i": 3,
-   "alt": "溫室內部（情境示意）",
+   "alt": "溫室裡成排的番茄（情境示意）",
    "pos": "50% 50%",
-   "from": "p8:greenhouse-lease"
+   "from": "e1219:k-greenhouse-lease"
   },
   "k-smart-farm-equipment": {
    "i": 1,
