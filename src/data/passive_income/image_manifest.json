@@ -886,24 +886,26 @@
  },
  "k-billboard-wall": {
   "key": "k-billboard-wall",
-  "sig": "13859a18",
+  "sig": "dc4ae8fe",
   "widths": [
    640,
-   960
+   960,
+   1280,
+   1920
   ],
-  "w": 960,
-  "h": 638,
-  "ratio": 1.5047,
-  "color": "#6a6d80",
-  "alt": "城市街頭的廣告看板（情境示意）",
+  "w": 1920,
+  "h": 1280,
+  "ratio": 1.5,
+  "color": "#737984",
+  "alt": "待租的空白廣告看板（情境示意）",
   "pos": "50% 50%",
-  "source": "stocksnap",
-  "title": "Nyc Timessquare",
-  "author": "Amanda M. Vo",
-  "license": "CC0",
-  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-  "page": "https://stocksnap.io/photo/nyc-timessquare-8G2UMTA69D",
-  "original": "https://cdn.stocksnap.io/img-thumbs/960w/8G2UMTA69D.jpg"
+  "source": "wikimedia",
+  "title": "BS Empty Billboard.JPG",
+  "author": "TeWeBs",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:BS_Empty_Billboard.JPG",
+  "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/BS_Empty_Billboard.JPG/1920px-BS_Empty_Billboard.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
  },
  "k-book-royalties": {
   "key": "k-book-royalties",
@@ -951,7 +953,7 @@
  },
  "k-business-center": {
   "key": "k-business-center",
-  "sig": "c639e6f0",
+  "sig": "b9d67cf7",
   "widths": [
    640,
    960,
@@ -961,16 +963,16 @@
   "w": 1920,
   "h": 1280,
   "ratio": 1.5,
-  "color": "#908885",
-  "alt": "商務中心接待櫃台（情境示意）",
+  "color": "#736c5e",
+  "alt": "辦公室接待區的沙發座位（情境示意）",
   "pos": "50% 50%",
   "source": "wikimedia",
-  "title": "Taichung Municipal Office Building Lobby 2019.jpg",
-  "author": "Wpcpey",
-  "license": "CC BY 4.0",
-  "license_url": "https://creativecommons.org/licenses/by/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Taichung_Municipal_Office_Building_Lobby_2019.jpg",
-  "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Taichung_Municipal_Office_Building_Lobby_2019.jpg/1920px-Taichung_Municipal_Office_Building_Lobby_2019.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  "title": "Office reception area Schrodinger, Inc..jpg",
+  "author": "CaribDigita",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Office_reception_area_Schrodinger,_Inc..jpg",
+  "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Office_reception_area_Schrodinger%2C_Inc..jpg/1920px-Office_reception_area_Schrodinger%2C_Inc..jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
  },
  "k-campervan-rental": {
   "key": "k-campervan-rental",
@@ -1062,7 +1064,7 @@
  },
  "k-cloud-kitchen": {
   "key": "k-cloud-kitchen",
-  "sig": "e19daf57",
+  "sig": "37afe787",
   "widths": [
    640,
    960,
@@ -1070,18 +1072,18 @@
    1920
   ],
   "w": 1920,
-  "h": 1253,
-  "ratio": 1.5323,
-  "color": "#838786",
-  "alt": "廚房設備（情境示意）",
+  "h": 1280,
+  "ratio": 1.5,
+  "color": "#a29d99",
+  "alt": "配有不鏽鋼工作台的商用廚房（情境示意）",
   "pos": "50% 50%",
   "source": "wikimedia",
-  "title": "Modern kitchen gnangarra.JPG",
-  "author": "User:Gnangarra",
-  "license": "CC BY 2.5 au",
-  "license_url": "https://creativecommons.org/licenses/by/2.5/au/deed.en",
-  "page": "https://commons.wikimedia.org/wiki/File:Modern_kitchen_gnangarra.JPG",
-  "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Modern_kitchen_gnangarra.JPG/1920px-Modern_kitchen_gnangarra.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  "title": "Housing Improvement Project Goal 2- Canyon Mess Hall commercial kitchen (after) (53925527363).jpg",
+  "author": "YellowstoneNPS",
+  "license": "Public domain",
+  "license_url": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Housing_Improvement_Project_Goal_2-_Canyon_Mess_Hall_commercial_kitchen_(after)_(53925527363).jpg",
+  "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Housing_Improvement_Project_Goal_2-_Canyon_Mess_Hall_commercial_kitchen_%28after%29_%2853925527363%29.jpg/1920px-Housing_Improvement_Project_Goal_2-_Canyon_Mess_Hall_commercial_kitchen_%28after%29_%2853925527363%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
  },
  "k-cnc-machine-leasing": {
   "key": "k-cnc-machine-leasing",
@@ -1196,24 +1198,26 @@
  },
  "k-corporate-dormitory": {
   "key": "k-corporate-dormitory",
-  "sig": "ac6a3693",
+  "sig": "84c96bd4",
   "widths": [
    640,
-   960
+   960,
+   1280,
+   1920
   ],
-  "w": 1024,
-  "h": 779,
-  "ratio": 1.3145,
-  "color": "#7f7f7f",
-  "alt": "簡易員工宿舍建築（歷史照片）（情境示意）",
+  "w": 1920,
+  "h": 1440,
+  "ratio": 1.3333,
+  "color": "#887e70",
+  "alt": "現代宿舍房間的床與書桌（情境示意）",
   "pos": "50% 50%",
-  "source": "rawpixel",
-  "title": "Vallejo, California. FSA (Farm Security",
-  "author": "libraryofcongress",
-  "license": "CC0",
-  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-  "page": "https://www.rawpixel.com/image/12151655/image-art-vintage-road",
-  "original": "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvbG9jMjAxNzgxNjU3My1pbWFnZS5qcGc.jpg"
+  "source": "wikimedia",
+  "title": "Stanford University EVGR dormitory room.jpg",
+  "author": "Suiren2022",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Stanford_University_EVGR_dormitory_room.jpg",
+  "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Stanford_University_EVGR_dormitory_room.jpg/1920px-Stanford_University_EVGR_dormitory_room.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
  },
  "k-coworking-space": {
   "key": "k-coworking-space",
@@ -1984,7 +1988,7 @@
  },
  "k-pa-system-rental": {
   "key": "k-pa-system-rental",
-  "sig": "575b35aa",
+  "sig": "f5a2cc17",
   "widths": [
    640,
    960,
@@ -1992,18 +1996,18 @@
    1920
   ],
   "w": 1920,
-  "h": 1440,
-  "ratio": 1.3333,
-  "color": "#625d5c",
-  "alt": "舞台音響設備（情境示意）",
+  "h": 1280,
+  "ratio": 1.5,
+  "color": "#44475a",
+  "alt": "現場演出用的數位混音台（情境示意）",
   "pos": "50% 50%",
   "source": "wikimedia",
-  "title": "TOKYO CULTURE CULTURE stage.jpg",
-  "author": "yoggy0 from Yokohama, Japan",
+  "title": "Roland OHRCA M-5000 Live Mixing Console, with M-48 Live Personal Mixer - 2015 Summer NAMM (2015-07-08 14.26.43 by Pete Brown).jpg",
+  "author": "Pete Brown from Gambrills, MD, USA",
   "license": "CC BY 2.0",
   "license_url": "https://creativecommons.org/licenses/by/2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:TOKYO_CULTURE_CULTURE_stage.jpg",
-  "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/TOKYO_CULTURE_CULTURE_stage.jpg/1920px-TOKYO_CULTURE_CULTURE_stage.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  "page": "https://commons.wikimedia.org/wiki/File:Roland_OHRCA_M-5000_Live_Mixing_Console,_with_M-48_Live_Personal_Mixer_-_2015_Summer_NAMM_(2015-07-08_14.26.43_by_Pete_Brown).jpg",
+  "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Roland_OHRCA_M-5000_Live_Mixing_Console%2C_with_M-48_Live_Personal_Mixer_-_2015_Summer_NAMM_%282015-07-08_14.26.43_by_Pete_Brown%29.jpg/1920px-Roland_OHRCA_M-5000_Live_Mixing_Console%2C_with_M-48_Live_Personal_Mixer_-_2015_Summer_NAMM_%282015-07-08_14.26.43_by_Pete_Brown%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
  },
  "k-photo-studio-rental": {
   "key": "k-photo-studio-rental",
@@ -2822,7 +2826,7 @@
  },
  "r-mini-storage": {
   "key": "r-mini-storage",
-  "sig": "8e9bc840",
+  "sig": "a44867a2",
   "widths": [
    640,
    960,
@@ -2830,18 +2834,18 @@
    1920
   ],
   "w": 1920,
-  "h": 1496,
-  "ratio": 1.2834,
-  "color": "#847062",
-  "alt": "倉庫中的貨物（情境示意）",
+  "h": 1440,
+  "ratio": 1.3333,
+  "color": "#6f7680",
+  "alt": "成排的自助儲物間（情境示意）",
   "pos": "50% 50%",
   "source": "wikimedia",
-  "title": "Modern warehouse with pallet rack storage system.jpg",
-  "author": "Axisadman",
-  "license": "CC BY-SA 3.0",
-  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Modern_warehouse_with_pallet_rack_storage_system.jpg",
-  "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Modern_warehouse_with_pallet_rack_storage_system.jpg/1920px-Modern_warehouse_with_pallet_rack_storage_system.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  "title": "Self storage garages-2.jpg",
+  "author": "Wikideas1",
+  "license": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Self_storage_garages-2.jpg",
+  "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Self_storage_garages-2.jpg/1920px-Self_storage_garages-2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
  },
  "r-online-course": {
   "key": "r-online-course",
