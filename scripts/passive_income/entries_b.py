@@ -81,7 +81,7 @@ dict(
   drawdown="違規隔間被要求恢復原狀時，裝修投入可能全數損失。",
   cases=[dict(title="60 歲屋主買 40 年老屋隔 10 間，月月倒賠（2026/05 報導）", summary="今周刊報導標題，細節未經本站查證，列為待查證失敗案例。", src="bt-sublease", type="公開報導・待查證")],
   sources=["simonhc-rent", "etax-rent"], credibility="B",
-  faq=[["隔套房一定比整層租好嗎？", "租金總額較高，但扣掉裝修攤提、空租與修繕後，以新竹中位數試算淨報酬只略高於整層，而且合規風險高。"]],
+  faq=[["隔套房一定比整層租好嗎？", "租金總額較高，但要扣掉設備汰換、空租與修繕。本頁用新竹中位數試算，稅前約為投入資金的 2.3%，而且合規風險高。"]],
 ),
 dict(
   id="sublease-master", name="包租代管（二房東）", en="Master Lease / Subletting", cat="realestate",
@@ -113,9 +113,9 @@ dict(
     tax=dict(model="business"), nhi=False, nhiNote="", principalRetained=False, years=5),
   stress=dict(drop=0.25, label="空租增加、轉租降價 25%"),
   drawdown="房東提前收回或不續約時，未攤提完的裝修全數損失。",
-  cases=[dict(title="包租代管業者資金缺口事件（2026/08 報導標題）", summary="今周刊列出之報導標題，指包租代管業者出現逾百億資金缺口；本站尚未查證全文，暫列為風險提示。", src="bt-sublease", type="公開報導・待查證")],
+  cases=[dict(title="兆基屋管債務事件（2026/08）", summary="兆基屋管管理約 2 萬 7 千戶，2026 年 8 月爆發債務危機，前董事長涉嫌違法吸金與挪用資金遭羈押；債務金額沒有查到可核對的數字，案件仍在司法程序。", src="a29-udn-cchouse", type="公開報導")],
   sources=["bt-sublease", "simonhc-rent", "tpe-rent-tax"], credibility="C",
-  faq=[["二房東在新竹賺得到嗎？", "以新竹市 3 房中位數 21,000 元承租、每房轉租 8,000 元試算，扣空租與裝修攤提後是負的；需要更高的轉租租金或更低的承租成本才會打平。"]],
+  faq=[["二房東在新竹賺得到嗎？", "以新竹市 3 房中位數 21,000 元承租、每房轉租 9,500 元試算，扣空租與裝修攤提後，一年仍虧 15,600 元；每房要租到 10,000 元才打平。"]],
 ),
 dict(
   id="social-housing-lease", name="社宅包租代管（房東端）", en="Social Housing Master Lease (Landlord)", cat="realestate",

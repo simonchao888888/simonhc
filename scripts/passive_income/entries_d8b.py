@@ -39,7 +39,7 @@ R(id="mobile-app", seed="APP", name="手機 App", en="Mobile App", cat20="softwa
          F("Google Play 抽成", "前 100 萬美元 15%、超過 30%", "revenuecat-google-15")],
   scenario=None, stress=dict(drop=0.5, label="排名下滑"), drawdown="—",
   sources=["apple-sbp", "revenuecat-google-15", "ltn-pdpa-fine"], credibility="A", **C,
-  faq=[["上架 App 要付平台多少？", "小型開發者多可適用 15%，但須主動申請（Apple）或符合條件。"]])
+  faq=[["上架 App 要付平台多少？", "Apple 小型企業方案要主動申請，通過後抽 15%。Google Play 各國規則不同：已換新制的地區，新安裝的內購抽 20%、自動續訂抽 10%，使用 Google 結帳可能另收帳務費。"]])
 
 R(id="browser-extension", seed="瀏覽器擴充功能", name="瀏覽器擴充功能", en="Browser Extension", cat20="software",
   summary="Chrome Web Store 內建付款已停用，收費須用第三方金流並在商店頁揭露付費牆；擴充功能易被平台政策影響下架。",

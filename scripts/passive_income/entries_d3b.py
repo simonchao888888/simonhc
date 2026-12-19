@@ -19,7 +19,7 @@ R(id="office-rental", seed="商辦出租", name="商辦出租", en="Office Leasi
   steps=["比較目標商圈租金與空置率", "檢查屋齡、節能與綠建築認證", "估算議價率與免租期", "保守估空置期"],
   facts=[F("台北 A 辦租金與空置", "開價每坪 3,564 元、議價率 10.53%、空置率 7.73%（2026 Q3）", "udn-cathay-office-3q26", "2026-11-01"),
          F("核心商業區", "平均租金 3,293 元、空置率 5.8%；成交逾七成在新大樓", "jll-taipei-3q26", "2026-11-06"),
-         F("新供給風險", "全市空置率可能升破 10%，老舊大樓降租", "udn-replus-2026", "2026-07-01")],
+         F("新供給風險", "瑞普萊坊預期全市空置率可能升破 10%，老舊大樓降租", "udn-replus-2026", "2026-07-01")],
   scenario=None, stress=dict(drop=0.4, label="租客退租，空置 1 年加降租"),
   drawdown="空置期全部成本自付；老舊大樓價格修正。",
   sources=["udn-cathay-office-3q26", "jll-taipei-3q26", "udn-replus-2026"], credibility="B",
