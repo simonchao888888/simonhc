@@ -88,7 +88,7 @@ R(id="cold-chain-storage", seed="冷鏈倉儲", name="冷鏈倉儲", en="Cold-ch
   scenario=None, stress=dict(drop=0.4, label="主要客戶退租、電價上漲"),
   drawdown="設備專用性高，轉售困難。",
   sources=["mhl-coldstorage-2026"], credibility="C",
-  faq=[["台灣冷鏈倉儲好做嗎？", "本站查不到台灣公開的租金與空置數據；它比較像營運事業而不是被動收租，需要專業團隊。"]])
+  faq=[["台灣冷鏈倉儲好做嗎？", "沒有全台租金與空置統計，本站只查到單一判決揭露的租金（18 坪、每坪每月 2,950 元）；它比較像營運事業而不是被動收租，需要專業團隊。"]])
 
 R(id="coworking-space", seed="共享辦公室", name="共享辦公室（經營者端）", en="Coworking Space", cat20="commercial",
   summary="承租大面積辦公室再切成座位與小辦公室出租；台北專屬座位每月約 5,350 元起、彈性會籍 2,580 元起，獲利取決於出租率與包租成本。",

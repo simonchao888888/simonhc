@@ -155,7 +155,7 @@
  },
  "mortgage-backed-securities": {
   "file": "/pi-img/f-mortgage-backed-securities.svg",
-  "subject": "MBS 房貸抵押證券收入流程圖：買 MBS→房貸本息匯集→本息攤還收入",
+  "subject": "MBS 房貸抵押證券收入流程圖：買 MBS→房貸本息匯集→利息（另有本金返還）",
   "license": "本站自製",
   "w": 1200,
   "h": 750
@@ -533,7 +533,7 @@
  },
  "operating-rights-licensing": {
   "file": "/pi-img/f-operating-rights-licensing.svg",
-  "subject": "經營權授權收入流程圖：取得經營權→授權他人營運→權利金",
+  "subject": "經營權授權收入流程圖：持有場地或事業→委託他人營運→權利金或分成",
   "license": "本站自製",
   "w": 1200,
   "h": 750
@@ -617,7 +617,7 @@
  },
  "energy-storage": {
   "file": "/pi-img/f-energy-storage.svg",
-  "subject": "儲能收入流程圖：投資電池系統→參與電力輔助服務→容量費與電價差",
+  "subject": "儲能收入流程圖：投資電池系統→參與電力輔助服務→調頻與電能收入",
   "license": "本站自製",
   "w": 1200,
   "h": 750
@@ -638,7 +638,7 @@
  },
  "orchard-rights": {
   "file": "/pi-img/f-orchard-rights.svg",
-  "subject": "果園經營權收入流程圖：承租果園→由農民管理收成→收成分配",
+  "subject": "果園經營權收入流程圖：持有果園→出租或開放認養→租金或認養費",
   "license": "本站自製",
   "w": 1200,
   "h": 750

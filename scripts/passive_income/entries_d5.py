@@ -168,7 +168,7 @@ R(id="medical-equipment-leasing", seed="醫療設備租賃", name="醫療設備�
   scenario=None, stress=dict(drop=0.3, label="診所倒閉違約"),
   drawdown="不適用。",
   sources=["udn-chailease-biz", "mohw-aid-rental-plan"], credibility="B",
-  faq=[["個人可以出租醫療設備給診所嗎？", "法律上不禁止簽租約，但醫療器材的查驗登記、維護與責任重，實務上由設備商或租賃公司承作。"]])
+  faq=[["個人可以出租醫療設備給診所嗎？", "不能直接做。醫療器材管理法把租賃列為販賣業務，要先取得核准登記與醫療器材商許可執照；未領照營業可罰 3 萬~100 萬元。實務上多由設備商或租賃公司承作。"]])
 
 R(id="rehab-aid-rental", seed="復健輔具出租", name="長照輔具租賃（特約單位）", en="Assistive Device Rental", cat20="pro-gear",
   summary="長照 3.0 自 2026/7 起推動智慧科技輔具全租賃（每 3 年 6 萬元），傳統輪椅月租約 450 元、電動輪椅 2,500~3,500 元；需成為縣市特約單位並做清潔消毒。",
