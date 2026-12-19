@@ -72,7 +72,7 @@ R(id="baby-gear-rental", seed="嬰兒用品出租", name="嬰兒用品出租", e
          F("高階推車租金與押金", "30 日 3,190 元、押金 7,200 元", "yahoo-baby-rent2", "2026-10-21")],
   scenario=None, stress=dict(drop=0.3, label="出生數下滑"), drawdown="二手價低。",
   sources=["yahoo-baby-rent", "yahoo-baby-rent2"], credibility="C", **C,
-  faq=[["推車出租多久回本？", "以 30 日 1,970 元、推車售價數千元估算，一台出租 3~4 個月可能回本，但還沒扣清消、物流與空檔；本頁不做精算。"]])
+  faq=[["推車出租多久回本？", "沒有查到同款推車的台灣進貨價，所以本頁不估回本期。請用實際批價，除以扣掉清消、運費後的每次實收，再看一年能出租幾次。"]])
 
 R(id="appliance-rental", seed="家電出租", name="家電出租（以租代買）", en="Appliance Rental", cat20="consumer-rental",
   summary="家電租賃在台灣由通路與品牌推動：冷氣月租 525 元起、冰箱 369 元起，含保養、期滿歸租戶；LG 推出半年訂單數成長 410%。",
@@ -143,7 +143,7 @@ R(id="game-console-rental", seed="電玩主機出租", name="電玩主機出租"
          F("海外主機月租", "英國 PS5 數位版月租 21.95 英鎊", "toypeople-ps5-rent")],
   scenario=None, stress=dict(drop=0.5, label="新主機上市，舊機需求下降"), drawdown="舊主機殘值快速下滑。",
   sources=["wantrich-op-switch2", "yahoo-switch-game-rent", "toypeople-ps5-rent"], credibility="C", **C,
-  faq=[["出租遊戲片合法嗎？", "出租正版實體遊戲片一般可行，但須注意授權條款；出租盜版屬違法。"]])
+  faq=[["出租遊戲片合法嗎？", "著作權法第 60 條讓合法重製物的所有人可以出租，但電腦程式著作不適用；遊戲屬電腦程式，買正版不等於有出租權，要先取得權利人授權。主機內附的程式若不是出租的主要標的，則屬例外。"]])
 
 R(id="luxury-bag-rental", seed="精品包出租", name="精品包出租", en="Luxury Bag Rental", cat20="consumer-rental",
   summary="歐美有精品包訂閱制（紐約平台每月 800 美元輪租愛馬仕），台灣查無具規模的公開業者數據；仿冒、損壞與詐騙風險極高。",

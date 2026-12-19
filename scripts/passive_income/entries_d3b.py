@@ -45,7 +45,7 @@ R(id="factory-rental", seed="廠房出租", name="廠房出租", en="Factory Lea
   scenario=None, stress=dict(drop=0.5, label="承租企業撤廠，空置 1 年"),
   drawdown="依景氣，工業地價格亦可能修正。",
   sources=["mw-cbre-factory-2026", "udn-industrial-2026"], credibility="B",
-  faq=[["一般人能投資廠房嗎？", "直接持有門檻是數億元；一般人較實際的方式是透過持有工業或物流資產的 REITs。"]])
+  faq=[["一般人能投資廠房嗎？", "直接持有金額大，各地差異也大，本站沒有查到可引用的最低總價；小額參與較實際的方式是透過持有工業或物流資產的 REITs。"]])
 
 R(id="logistics-warehouse", seed="物流倉庫出租", name="物流倉庫出租", en="Logistics Warehouse", cat20="commercial",
   summary="桃園是全台物流樞紐，新建倉庫租金每坪每月約 700~900 元；2010~2026 物流開發投資 1,074 億元，主要買家是壽險與 REITs。",

@@ -91,7 +91,7 @@ R(id="campervan-rental", seed="露營車出租", name="露營車出租", en="Cam
   scenario=None, stress=dict(drop=0.4, label="平日空置、雨季取消"),
   drawdown="改裝車二手殘值不確定。",
   sources=["uptogo-camper-rent", "tnl-camper-cost", "tvbs-camper-law", "outdoorsy-guide"], credibility="B",
-  faq=[["露營車一年能租幾天？", "台灣沒有公開統計；假日集中，平日常空置，建議以每年 60~100 天保守估算並自行驗證。"]])
+  faq=[["露營車一年能租幾天？", "台灣沒有公開統計。需求集中在假日，平日常空置。請用幾種天數各算一次，再以自己的訂單紀錄驗證，不要直接套用平台宣傳的天數。"]])
 
 R(id="e-bike-rental", seed="電動自行車出租", name="電動自行車與電動三輪車出租", en="E-bike Rental", cat20="vehicles",
   summary="觀光區電動自行車出租需投保強制險、領牌，並在租借前教導操作；台東池上、關山約 800 輛電動三輪車每年 50 起以上事故，2025 年起須驗車掛牌。",

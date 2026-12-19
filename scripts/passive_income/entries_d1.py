@@ -76,14 +76,14 @@ R(id="commercial-paper", seed="短期票券", name="短期票券（商業本票�
   steps=["向票券公司開立短期票券帳戶", "比較天期、利率與保證機構", "以自己的綜所稅率比較 10% 分離課稅是否划算", "到期前決定續作或轉回存款"],
   facts=[F("30 天期商業本票初級市場發行利率", "1.95%（2026 年 6 月，2008/12 以來新高）", "udn-cp-202606"),
          F("個人短票利息課稅", "10% 扣繳、不併入綜所稅、不適用儲蓄投資特別扣除", "etax-interest-wh", "2022-04-29")],
-  scenario=dict(anchored=True, capital=1000000, capitalItems=[["票券本金", 1000000]], gross=19500,
-    grossBasis="100 萬 × 1.95%（2026/6 30 天期 CP 初級市場利率，假設全年滾續同利率）", costs=[], tax=dict(model="separate", rate=0.1), nhi=False,
+  scenario=dict(anchored=True, capital=1000000, capitalItems=[["票券本金", 1000000]], gross=17400,
+    grossBasis="100 萬 × 1.74%（2026/11 30 天期 CP 次級市場月平均，假設全年滾續同利率）", costs=[], tax=dict(model="separate", rate=0.1), nhi=False,
     nhiNote="分離課稅利息不另扣補充保費（待複核）", principalRetained=True, years=5),
   stress=dict(drop=0.4, label="短期利率回落 40%（1.95% → 約 1.17%）"),
   drawdown="正常到期不虧損；發行與保證機構同時違約才會損失本金。",
   sources=["udn-cp-202606", "etax-interest-wh"], credibility="A",
   faq=[["短期票券適合誰？", "手上有一筆幾個月內會用到的大額資金、綜所稅率在 12% 以上的人。稅率 5% 的人用定存加 27 萬扣除額通常更划算。"],
-       ["30 天期利率 1.95% 會一直維持嗎？", "不會。這是 2026 年 6 月的數字，隨市場資金鬆緊每月變動，承作前要看票券公司當天報價。"]])
+       ["30 天期利率會一直維持嗎？", "不會。2026 年 6 月發行利率是 1.95%，11 月是 1.94%，同月次級市場只有 1.74%；利率，隨市場資金鬆緊每月變動，承作前要看票券公司當天報價。"]])
 
 R(id="negotiable-cd", seed="可轉讓定存單", name="可轉讓定存單（NCD）", en="Negotiable Certificate of Deposit", cat20="deposits",
   summary="銀行發行、不能中途解約但可轉賣的定存單，面額 10 萬元起、期限 1 個月~1 年，適合確定用不到的大額短期資金。",
