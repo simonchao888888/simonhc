@@ -250,7 +250,7 @@ dict(
   drawdown="違法經營遭罰可能超過全年收入。",
   cases=[dict(title="臺北市 114 年裁處非法日租套房 352 次、罰鍰 2,841 萬元", summary="臺北市觀傳局公告；115 年起罰 1 次怠金後持續經營即斷水斷電。", src="tpe-illegal-hotel", type="政府公告")],
   sources=["tpe-illegal-hotel", "udn-illegal-hotel"], credibility="A",
-  faq=[["把套房放 Airbnb 可以嗎？", "以日或週出租給不特定人就屬旅宿業，必須登記；未登記最高可罰 200 萬元。"]],
+  faq=[["把套房放 Airbnb 可以嗎？", "以日或週出租給不特定人就屬旅宿業，必須登記。未領證經營旅館業務罰 10 萬～200 萬元，未領證經營民宿罰 10 萬～100 萬元，並勒令歇業。"]],
 ),
 dict(
   id="land-lease", name="土地出租", en="Land Lease", cat="realestate",
