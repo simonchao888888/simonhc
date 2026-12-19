@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-19T18:37:26+08:00",
+ "generated_at": "2026-12-19T20:37:20+08:00",
  "data_as_of": "2026-12-19",
- "version": "033c5f5af894",
+ "version": "1f8d165ad710",
  "inputs": {
   "official_rows": 1462,
-  "news_items": 271,
+  "news_items": 295,
   "registry_events": 306
  },
  "merged_pairs": [
@@ -43,7 +43,7 @@
    "獨立新聞來源不足 2 家，B 降為 C"
   ]
  },
- "published": 2031,
+ "published": 2055,
  "review_queue": 2,
  "review_reasons": [
   "n-2014-09-xida-fire: 未核准事件不得進入公開資料",
@@ -152,13 +152,13 @@
   "司法資料：待授權確認"
  ],
  "totals": {
-  "events": 2031,
-  "verified": 1961,
+  "events": 2055,
+  "verified": 1979,
   "A": 1768,
-  "B": 193,
-  "C": 70,
+  "B": 211,
+  "C": 76,
   "official": 1462,
-  "news": 269,
+  "news": 293,
   "registry": 306,
   "judicial": 0,
   "deaths_official": 1956,
@@ -166,14 +166,14 @@
   "counties": 22,
   "districts_with_events": 314,
   "districts": 368,
-  "located_road": 1591,
+  "located_road": 1604,
   "located_address": 306,
-  "new_this_month": 2031,
+  "new_this_month": 2055,
   "month": "2026-12",
   "merged": 6,
-  "view_residential": 544,
-  "view_unknown_use": 1407,
-  "view_non_residential": 80,
+  "view_residential": 565,
+  "view_unknown_use": 1408,
+  "view_non_residential": 82,
   "judicial_cases": 0
  }
 }
