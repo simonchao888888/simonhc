@@ -1,13 +1,13 @@
 {
  "fred_csv": {
   "last_success_at": "2026-12-19T08:49:32+08:00",
-  "last_error_at": "2026-12-19T09:33:14+08:00",
-  "retry_count": 12,
+  "last_error_at": "2026-12-19T20:31:02+08:00",
+  "retry_count": 14,
   "health_status": "down",
-  "last_error": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=T10Y2Y&cosd=2020-01-01 → HTTP 403"
+  "last_error": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=PCEPI&cosd=2020-01-01 → HTTP 403"
  },
  "cbc_rates_page": {
-  "last_success_at": "2026-12-19T09:33:03+08:00",
+  "last_success_at": "2026-12-19T20:31:02+08:00",
   "last_error_at": null,
   "retry_count": 0,
   "health_status": "healthy",
@@ -31,10 +31,10 @@
  },
  "cbc_press": {
   "last_success_at": "2026-12-19T09:33:19+08:00",
-  "last_error_at": "2026-12-19T09:33:12+08:00",
-  "retry_count": 0,
-  "health_status": "healthy",
-  "last_error": null,
+  "last_error_at": "2026-12-19T20:31:10+08:00",
+  "retry_count": 1,
+  "health_status": "degraded",
+  "last_error": "新聞列表第一頁沒有『五大銀行新承做放款』新聞稿（將沿用上次資料）",
   "last_items": 20
  },
  "fsc_news": {
@@ -54,31 +54,86 @@
   "last_items": 15
  },
  "dgbas_opendata": {
-  "last_success_at": "2026-12-19T09:33:11+08:00",
+  "last_success_at": "2026-12-19T20:31:09+08:00",
   "last_error_at": null,
   "retry_count": 0,
   "health_status": "healthy",
   "last_error": null
  },
  "datagov_consumer_loans": {
-  "last_success_at": "2026-12-19T09:33:13+08:00",
+  "last_success_at": "2026-12-19T20:31:12+08:00",
   "last_error_at": null,
   "retry_count": 0,
   "health_status": "healthy",
   "last_error": null
  },
  "cbc_opendata_csv": {
-  "last_success_at": "2026-12-19T09:33:18+08:00",
+  "last_success_at": "2026-12-19T20:31:19+08:00",
   "last_error_at": null,
   "retry_count": 0,
   "health_status": "healthy",
   "last_error": null
  },
  "cbc_fx_api": {
-  "last_success_at": "2026-12-19T09:33:14+08:00",
+  "last_success_at": "2026-12-19T20:31:14+08:00",
   "last_error_at": null,
   "retry_count": 0,
   "health_status": "healthy",
   "last_error": null
+ },
+ "treasury_csv": {
+  "last_success_at": "2026-12-19T20:31:00+08:00",
+  "last_error_at": null,
+  "retry_count": 0,
+  "health_status": "healthy",
+  "last_error": null,
+  "last_items": 2741
+ },
+ "bls_api": {
+  "last_success_at": "2026-12-19T20:31:02+08:00",
+  "last_error_at": null,
+  "retry_count": 0,
+  "health_status": "healthy",
+  "last_error": null,
+  "last_items": 175
+ },
+ "nyfed_api": {
+  "last_success_at": "2026-12-19T20:31:14+08:00",
+  "last_error_at": null,
+  "retry_count": 0,
+  "health_status": "healthy",
+  "last_error": null,
+  "last_items": 260
+ },
+ "ecb_data": {
+  "last_success_at": "2026-12-19T20:31:34+08:00",
+  "last_error_at": null,
+  "retry_count": 0,
+  "health_status": "healthy",
+  "last_error": null,
+  "last_items": 23
+ },
+ "boe_iadb": {
+  "last_success_at": "2026-12-19T20:31:35+08:00",
+  "last_error_at": null,
+  "retry_count": 0,
+  "health_status": "healthy",
+  "last_error": null,
+  "last_items": 27
+ },
+ "rba_csv": {
+  "last_success_at": null,
+  "last_error_at": "2026-12-19T20:31:35+08:00",
+  "retry_count": 1,
+  "health_status": "degraded",
+  "last_error": "'FIRMMCRTD' is not in list"
+ },
+ "boc_valet": {
+  "last_success_at": "2026-12-19T20:31:36+08:00",
+  "last_error_at": null,
+  "retry_count": 0,
+  "health_status": "healthy",
+  "last_error": null,
+  "last_items": 30
  }
 }

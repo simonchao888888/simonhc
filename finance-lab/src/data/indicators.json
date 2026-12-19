@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-19T09:33:18+08:00",
+ "updated_at": "2026-12-19T20:31:19+08:00",
  "items": [
   {
    "id": "fed_target",
@@ -7,7 +7,7 @@
    "unit": "%",
    "kind": "range",
    "freq": "event",
-   "origin": "Federal Reserve（FOMC）",
+   "origin": "Federal Reserve FOMC 聲明（歷史序列：FRED，暫時無法連線）",
    "page": "https://fred.stlouisfed.org/series/DFEDTARU",
    "explain": "聯準會以『區間』設定聯邦資金利率目標（例如 3.50%–3.75%），本站一律以上下限呈現，不改寫成單一利率。它影響美元資金成本、全球利率與匯率，也間接影響台灣的資金環境。",
    "release": "FOMC 會後公布（每年 8 次，台灣時間清晨）",
@@ -129,12 +129,10 @@
      "hi": 4.25
     }
    ],
-   "status": "stale",
-   "fetched_at": "2026-12-19T00:04:46+08:00",
+   "status": "ok",
+   "fetched_at": "2026-12-19T20:31:00+08:00",
    "revisions": [],
-   "stale": false,
-   "error_at": "2026-12-19T09:33:01+08:00",
-   "note": "最新一次擷取失敗，顯示上一次成功取得的資料。"
+   "stale": false
   },
   {
    "id": "tw_rediscount",
@@ -220,7 +218,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-19T09:33:03+08:00",
+   "fetched_at": "2026-12-19T20:31:02+08:00",
    "revisions": [],
    "stale": false
   },
@@ -230,11 +228,11 @@
    "unit": "%",
    "kind": "level",
    "freq": "monthly",
-   "origin": "U.S. BLS（經 FRED）",
+   "origin": "U.S. BLS（BLS 官方 API；FRED 為備援）",
    "page": "https://fred.stlouisfed.org/series/CPIAUCSL",
    "explain": "消費者物價指數相較去年同月的漲幅。注意：聯準會的 2% 通膨目標是用 PCE 物價指數衡量，不是 CPI；CPI 公布較早、走勢與 PCE 相近，市場常拿來預估 PCE，兩者數字通常不同。",
    "release": "BLS 每月中旬公布上月資料",
-   "series_code": "FRED CPIAUCSL",
+   "series_code": "BLS CUSR0000SA0（備援 FRED CPIAUCSL）",
    "value": 3.73,
    "period": "2026-11-01",
    "history": [
@@ -383,12 +381,10 @@
      "v": 3.73
     }
    ],
-   "status": "stale",
-   "fetched_at": "2026-12-19T00:04:49+08:00",
+   "status": "ok",
+   "fetched_at": "2026-12-19T20:31:02+08:00",
    "revisions": [],
-   "stale": false,
-   "error_at": "2026-12-19T09:33:03+08:00",
-   "note": "最新一次擷取失敗，顯示上一次成功取得的資料。"
+   "stale": false
   },
   {
    "id": "us_pce",
@@ -553,7 +549,7 @@
    "fetched_at": "2026-12-19T00:04:49+08:00",
    "revisions": [],
    "stale": false,
-   "error_at": "2026-12-19T09:33:03+08:00",
+   "error_at": "2026-12-19T20:31:02+08:00",
    "note": "最新一次擷取失敗，顯示上一次成功取得的資料。"
   },
   {
@@ -562,11 +558,11 @@
    "unit": "%",
    "kind": "level",
    "freq": "monthly",
-   "origin": "U.S. BLS（經 FRED）",
+   "origin": "U.S. BLS（BLS 官方 API；FRED 為備援）",
    "page": "https://fred.stlouisfed.org/series/UNRATE",
    "explain": "勞動市場冷熱的核心指標；失業率上升通常增加降息討論。",
    "release": "BLS 每月第一個週五公布",
-   "series_code": "FRED UNRATE",
+   "series_code": "BLS LNS14000000（備援 FRED UNRATE）",
    "value": 4.0,
    "period": "2026-11-01",
    "history": [
@@ -715,12 +711,10 @@
      "v": 4.0
     }
    ],
-   "status": "stale",
-   "fetched_at": "2026-12-19T00:04:50+08:00",
+   "status": "ok",
+   "fetched_at": "2026-12-19T20:31:02+08:00",
    "revisions": [],
-   "stale": false,
-   "error_at": "2026-12-19T09:33:03+08:00",
-   "note": "最新一次擷取失敗，顯示上一次成功取得的資料。"
+   "stale": false
   },
   {
    "id": "us_payrolls",
@@ -728,11 +722,11 @@
    "unit": "千人",
    "kind": "level",
    "freq": "monthly",
-   "origin": "U.S. BLS（經 FRED）",
+   "origin": "U.S. BLS（BLS 官方 API；FRED 為備援）",
    "page": "https://fred.stlouisfed.org/series/PAYEMS",
    "explain": "非農業部門就業人數較上月的增減（千人）。數字會在後續月份修訂，本站保留修訂版本。",
    "release": "BLS 每月第一個週五公布",
-   "series_code": "FRED PAYEMS",
+   "series_code": "BLS CES0000000001（備援 FRED PAYEMS）",
    "value": -6.0,
    "period": "2026-11-01",
    "history": [
@@ -881,12 +875,10 @@
      "v": -6.0
     }
    ],
-   "status": "stale",
-   "fetched_at": "2026-12-19T00:04:50+08:00",
+   "status": "ok",
+   "fetched_at": "2026-12-19T20:31:02+08:00",
    "revisions": [],
-   "stale": false,
-   "error_at": "2026-12-19T09:33:03+08:00",
-   "note": "最新一次擷取失敗，顯示上一次成功取得的資料。"
+   "stale": false
   },
   {
    "id": "us_10y",
@@ -894,13 +886,15 @@
    "unit": "%",
    "kind": "level",
    "freq": "daily",
-   "origin": "U.S. Treasury（經 FRED）",
-   "page": "https://fred.stlouisfed.org/series/DGS10",
+   "origin": "U.S. Treasury（Daily Treasury Par Yield Curve Rates）",
+   "page": "https://home.treasury.gov/policy-issues/financing-the-government/interest-rate-statistics",
    "explain": "全球長期資金成本的參考指標，也影響美元資產與債券價格。",
    "release": "每個美國交易日收盤後更新",
-   "series_code": "FRED DGS10",
-   "value": 4.99,
-   "period": "2026-12-17",
+   "series_code": "U.S. Treasury Par Yield Curve：10Y（備援 FRED DGS10）",
+   "value": 4.98,
+   "period": "2026-12-18",
+   "source_url": "https://home.treasury.gov/policy-issues/financing-the-government/interest-rate-statistics",
+   "data_source": "U.S. Treasury Daily Treasury Par Yield Curve Rates",
    "history": [
     {
      "date": "2024-01-31",
@@ -1043,16 +1037,14 @@
      "v": 4.93
     },
     {
-     "date": "2026-12-17",
-     "v": 4.99
+     "date": "2026-12-18",
+     "v": 4.98
     }
    ],
-   "status": "stale",
-   "fetched_at": "2026-12-19T08:49:17+08:00",
+   "status": "ok",
+   "fetched_at": "2026-12-19T20:31:02+08:00",
    "revisions": [],
-   "stale": false,
-   "error_at": "2026-12-19T09:33:03+08:00",
-   "note": "最新一次擷取失敗，顯示上一次成功取得的資料。"
+   "stale": false
   },
   {
    "id": "tw_cpi",
@@ -1214,7 +1206,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-19T09:33:11+08:00",
+   "fetched_at": "2026-12-19T20:31:09+08:00",
    "revisions": [],
    "stale": false
   },
@@ -1395,7 +1387,7 @@
    "fetched_at": "2026-12-14T09:35:51+08:00",
    "revisions": [],
    "stale": false,
-   "error_at": "2026-12-19T09:33:12+08:00",
+   "error_at": "2026-12-19T20:31:10+08:00",
    "note": "最新一次擷取失敗，顯示上一次成功取得的資料。"
   },
   {
@@ -1558,7 +1550,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-19T09:33:13+08:00",
+   "fetched_at": "2026-12-19T20:31:12+08:00",
    "revisions": [],
    "stale": false
   },
@@ -1723,7 +1715,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-19T09:33:14+08:00",
+   "fetched_at": "2026-12-19T20:31:14+08:00",
    "revisions": [],
    "stale": false
   },
@@ -1733,14 +1725,16 @@
    "unit": "%",
    "kind": "level",
    "freq": "daily",
-   "origin": "U.S. Treasury（經 FRED）",
-   "page": "https://fred.stlouisfed.org/series/DGS3MO",
+   "origin": "U.S. Treasury（Daily Treasury Par Yield Curve Rates）",
+   "page": "https://home.treasury.gov/policy-issues/financing-the-government/interest-rate-statistics",
    "explain": "短天期公債殖利率，貼近聯邦資金利率，反映市場對近期政策利率的預期。",
    "group": "curve",
    "release": "每個美國交易日收盤後更新",
-   "series_code": "FRED DGS3MO",
-   "value": 4.39,
-   "period": "2026-12-16",
+   "series_code": "U.S. Treasury Par Yield Curve：3M（備援 FRED DGS3MO）",
+   "value": 4.42,
+   "period": "2026-12-18",
+   "source_url": "https://home.treasury.gov/policy-issues/financing-the-government/interest-rate-statistics",
+   "data_source": "U.S. Treasury Daily Treasury Par Yield Curve Rates",
    "history": [
     {
      "date": "2024-01-31",
@@ -1883,16 +1877,14 @@
      "v": 4.32
     },
     {
-     "date": "2026-12-16",
-     "v": 4.39
+     "date": "2026-12-18",
+     "v": 4.42
     }
    ],
-   "status": "stale",
-   "fetched_at": "2026-12-19T00:05:05+08:00",
+   "status": "ok",
+   "fetched_at": "2026-12-19T20:31:14+08:00",
    "revisions": [],
-   "stale": false,
-   "error_at": "2026-12-19T09:33:14+08:00",
-   "note": "最新一次擷取失敗，顯示上一次成功取得的資料。"
+   "stale": false
   },
   {
    "id": "us_2y",
@@ -1900,14 +1892,16 @@
    "unit": "%",
    "kind": "level",
    "freq": "daily",
-   "origin": "U.S. Treasury（經 FRED）",
-   "page": "https://fred.stlouisfed.org/series/DGS2",
+   "origin": "U.S. Treasury（Daily Treasury Par Yield Curve Rates）",
+   "page": "https://home.treasury.gov/policy-issues/financing-the-government/interest-rate-statistics",
    "explain": "對聯準會未來一兩年利率路徑最敏感的天期。",
    "group": "curve",
    "release": "每個美國交易日收盤後更新",
-   "series_code": "FRED DGS2",
+   "series_code": "U.S. Treasury Par Yield Curve：2Y（備援 FRED DGS2）",
    "value": 4.81,
-   "period": "2026-12-17",
+   "period": "2026-12-18",
+   "source_url": "https://home.treasury.gov/policy-issues/financing-the-government/interest-rate-statistics",
+   "data_source": "U.S. Treasury Daily Treasury Par Yield Curve Rates",
    "history": [
     {
      "date": "2024-01-31",
@@ -2050,16 +2044,14 @@
      "v": 4.74
     },
     {
-     "date": "2026-12-17",
+     "date": "2026-12-18",
      "v": 4.81
     }
    ],
-   "status": "stale",
-   "fetched_at": "2026-12-19T08:49:32+08:00",
+   "status": "ok",
+   "fetched_at": "2026-12-19T20:31:14+08:00",
    "revisions": [],
-   "stale": false,
-   "error_at": "2026-12-19T09:33:14+08:00",
-   "note": "最新一次擷取失敗，顯示上一次成功取得的資料。"
+   "stale": false
   },
   {
    "id": "us_30y",
@@ -2067,14 +2059,16 @@
    "unit": "%",
    "kind": "level",
    "freq": "daily",
-   "origin": "U.S. Treasury（經 FRED）",
-   "page": "https://fred.stlouisfed.org/series/DGS30",
+   "origin": "U.S. Treasury（Daily Treasury Par Yield Curve Rates）",
+   "page": "https://home.treasury.gov/policy-issues/financing-the-government/interest-rate-statistics",
    "explain": "超長天期資金成本，受通膨預期與財政供給影響。",
    "group": "curve",
    "release": "每個美國交易日收盤後更新",
-   "series_code": "FRED DGS30",
-   "value": 5.3,
-   "period": "2026-12-16",
+   "series_code": "U.S. Treasury Par Yield Curve：30Y（備援 FRED DGS30）",
+   "value": 5.37,
+   "period": "2026-12-18",
+   "source_url": "https://home.treasury.gov/policy-issues/financing-the-government/interest-rate-statistics",
+   "data_source": "U.S. Treasury Daily Treasury Par Yield Curve Rates",
    "history": [
     {
      "date": "2024-01-31",
@@ -2217,16 +2211,584 @@
      "v": 5.31
     },
     {
-     "date": "2026-12-16",
-     "v": 5.3
+     "date": "2026-12-18",
+     "v": 5.37
     }
    ],
-   "status": "stale",
-   "fetched_at": "2026-12-19T00:05:05+08:00",
+   "status": "ok",
+   "fetched_at": "2026-12-19T20:31:14+08:00",
    "revisions": [],
-   "stale": false,
-   "error_at": "2026-12-19T09:33:14+08:00",
-   "note": "最新一次擷取失敗，顯示上一次成功取得的資料。"
+   "stale": false
+  },
+  {
+   "id": "us_1y",
+   "name": "美國 1 年期公債殖利率",
+   "unit": "%",
+   "kind": "level",
+   "freq": "daily",
+   "origin": "U.S. Treasury（Daily Treasury Par Yield Curve Rates）",
+   "page": "https://home.treasury.gov/policy-issues/financing-the-government/interest-rate-statistics",
+   "explain": "美國財政部每日公布的名目固定期限殖利率（收盤後資料，非盤中行情）。",
+   "release": "美東交易日收盤後公布（約台灣時間隔日清晨）",
+   "series_code": "U.S. Treasury Par Yield Curve：1Y（備援 FRED DGS1）",
+   "value": 4.74,
+   "period": "2026-12-18",
+   "source_url": "https://home.treasury.gov/policy-issues/financing-the-government/interest-rate-statistics",
+   "data_source": "U.S. Treasury Daily Treasury Par Yield Curve Rates",
+   "history": [
+    {
+     "date": "2024-01-31",
+     "v": 4.73
+    },
+    {
+     "date": "2024-02-29",
+     "v": 5.01
+    },
+    {
+     "date": "2024-03-28",
+     "v": 5.03
+    },
+    {
+     "date": "2024-04-30",
+     "v": 5.25
+    },
+    {
+     "date": "2024-05-31",
+     "v": 5.18
+    },
+    {
+     "date": "2024-06-28",
+     "v": 5.09
+    },
+    {
+     "date": "2024-07-31",
+     "v": 4.73
+    },
+    {
+     "date": "2024-08-30",
+     "v": 4.38
+    },
+    {
+     "date": "2024-09-30",
+     "v": 3.98
+    },
+    {
+     "date": "2024-10-31",
+     "v": 4.27
+    },
+    {
+     "date": "2024-11-29",
+     "v": 4.3
+    },
+    {
+     "date": "2024-12-31",
+     "v": 4.16
+    },
+    {
+     "date": "2025-01-31",
+     "v": 4.17
+    },
+    {
+     "date": "2025-02-28",
+     "v": 4.08
+    },
+    {
+     "date": "2025-03-31",
+     "v": 4.03
+    },
+    {
+     "date": "2025-04-30",
+     "v": 3.85
+    },
+    {
+     "date": "2025-05-30",
+     "v": 4.11
+    },
+    {
+     "date": "2025-06-30",
+     "v": 3.96
+    },
+    {
+     "date": "2025-07-31",
+     "v": 4.1
+    },
+    {
+     "date": "2025-08-29",
+     "v": 3.83
+    },
+    {
+     "date": "2025-09-30",
+     "v": 3.68
+    },
+    {
+     "date": "2025-10-31",
+     "v": 3.7
+    },
+    {
+     "date": "2025-11-28",
+     "v": 3.61
+    },
+    {
+     "date": "2025-12-31",
+     "v": 3.48
+    },
+    {
+     "date": "2026-01-30",
+     "v": 3.48
+    },
+    {
+     "date": "2026-02-27",
+     "v": 3.48
+    },
+    {
+     "date": "2026-03-31",
+     "v": 3.68
+    },
+    {
+     "date": "2026-04-30",
+     "v": 3.72
+    },
+    {
+     "date": "2026-05-29",
+     "v": 3.79
+    },
+    {
+     "date": "2026-06-30",
+     "v": 3.98
+    },
+    {
+     "date": "2026-07-31",
+     "v": 4.08
+    },
+    {
+     "date": "2026-08-31",
+     "v": 4.16
+    },
+    {
+     "date": "2026-09-30",
+     "v": 4.54
+    },
+    {
+     "date": "2026-10-30",
+     "v": 4.36
+    },
+    {
+     "date": "2026-11-30",
+     "v": 4.64
+    },
+    {
+     "date": "2026-12-18",
+     "v": 4.74
+    }
+   ],
+   "status": "ok",
+   "fetched_at": "2026-12-19T20:31:14+08:00",
+   "revisions": [],
+   "stale": false
+  },
+  {
+   "id": "us_5y",
+   "name": "美國 5 年期公債殖利率",
+   "unit": "%",
+   "kind": "level",
+   "freq": "daily",
+   "origin": "U.S. Treasury（Daily Treasury Par Yield Curve Rates）",
+   "page": "https://home.treasury.gov/policy-issues/financing-the-government/interest-rate-statistics",
+   "explain": "美國財政部每日公布的名目固定期限殖利率（收盤後資料，非盤中行情）。",
+   "release": "美東交易日收盤後公布（約台灣時間隔日清晨）",
+   "series_code": "U.S. Treasury Par Yield Curve：5Y（備援 FRED DGS5）",
+   "value": 4.82,
+   "period": "2026-12-18",
+   "source_url": "https://home.treasury.gov/policy-issues/financing-the-government/interest-rate-statistics",
+   "data_source": "U.S. Treasury Daily Treasury Par Yield Curve Rates",
+   "history": [
+    {
+     "date": "2024-01-31",
+     "v": 3.91
+    },
+    {
+     "date": "2024-02-29",
+     "v": 4.26
+    },
+    {
+     "date": "2024-03-28",
+     "v": 4.21
+    },
+    {
+     "date": "2024-04-30",
+     "v": 4.72
+    },
+    {
+     "date": "2024-05-31",
+     "v": 4.52
+    },
+    {
+     "date": "2024-06-28",
+     "v": 4.33
+    },
+    {
+     "date": "2024-07-31",
+     "v": 3.97
+    },
+    {
+     "date": "2024-08-30",
+     "v": 3.71
+    },
+    {
+     "date": "2024-09-30",
+     "v": 3.58
+    },
+    {
+     "date": "2024-10-31",
+     "v": 4.15
+    },
+    {
+     "date": "2024-11-29",
+     "v": 4.05
+    },
+    {
+     "date": "2024-12-31",
+     "v": 4.38
+    },
+    {
+     "date": "2025-01-31",
+     "v": 4.36
+    },
+    {
+     "date": "2025-02-28",
+     "v": 4.03
+    },
+    {
+     "date": "2025-03-31",
+     "v": 3.96
+    },
+    {
+     "date": "2025-04-30",
+     "v": 3.72
+    },
+    {
+     "date": "2025-05-30",
+     "v": 3.96
+    },
+    {
+     "date": "2025-06-30",
+     "v": 3.79
+    },
+    {
+     "date": "2025-07-31",
+     "v": 3.96
+    },
+    {
+     "date": "2025-08-29",
+     "v": 3.68
+    },
+    {
+     "date": "2025-09-30",
+     "v": 3.74
+    },
+    {
+     "date": "2025-10-31",
+     "v": 3.71
+    },
+    {
+     "date": "2025-11-28",
+     "v": 3.59
+    },
+    {
+     "date": "2025-12-31",
+     "v": 3.73
+    },
+    {
+     "date": "2026-01-30",
+     "v": 3.79
+    },
+    {
+     "date": "2026-02-27",
+     "v": 3.51
+    },
+    {
+     "date": "2026-03-31",
+     "v": 3.92
+    },
+    {
+     "date": "2026-04-30",
+     "v": 4.02
+    },
+    {
+     "date": "2026-05-29",
+     "v": 4.13
+    },
+    {
+     "date": "2026-06-30",
+     "v": 4.19
+    },
+    {
+     "date": "2026-07-31",
+     "v": 4.45
+    },
+    {
+     "date": "2026-08-31",
+     "v": 4.49
+    },
+    {
+     "date": "2026-09-30",
+     "v": 5.09
+    },
+    {
+     "date": "2026-10-30",
+     "v": 4.71
+    },
+    {
+     "date": "2026-11-30",
+     "v": 4.76
+    },
+    {
+     "date": "2026-12-18",
+     "v": 4.82
+    }
+   ],
+   "status": "ok",
+   "fetched_at": "2026-12-19T20:31:14+08:00",
+   "revisions": [],
+   "stale": false
+  },
+  {
+   "id": "us_20y",
+   "name": "美國 20 年期公債殖利率",
+   "unit": "%",
+   "kind": "level",
+   "freq": "daily",
+   "origin": "U.S. Treasury（Daily Treasury Par Yield Curve Rates）",
+   "page": "https://home.treasury.gov/policy-issues/financing-the-government/interest-rate-statistics",
+   "explain": "美國財政部每日公布的名目固定期限殖利率（收盤後資料，非盤中行情）。",
+   "release": "美東交易日收盤後公布（約台灣時間隔日清晨）",
+   "series_code": "U.S. Treasury Par Yield Curve：20Y（備援 FRED DGS20）",
+   "value": 5.41,
+   "period": "2026-12-18",
+   "source_url": "https://home.treasury.gov/policy-issues/financing-the-government/interest-rate-statistics",
+   "data_source": "U.S. Treasury Daily Treasury Par Yield Curve Rates",
+   "history": [
+    {
+     "date": "2024-01-31",
+     "v": 4.34
+    },
+    {
+     "date": "2024-02-29",
+     "v": 4.51
+    },
+    {
+     "date": "2024-03-28",
+     "v": 4.45
+    },
+    {
+     "date": "2024-04-30",
+     "v": 4.9
+    },
+    {
+     "date": "2024-05-31",
+     "v": 4.73
+    },
+    {
+     "date": "2024-06-28",
+     "v": 4.61
+    },
+    {
+     "date": "2024-07-31",
+     "v": 4.44
+    },
+    {
+     "date": "2024-08-30",
+     "v": 4.28
+    },
+    {
+     "date": "2024-09-30",
+     "v": 4.19
+    },
+    {
+     "date": "2024-10-31",
+     "v": 4.58
+    },
+    {
+     "date": "2024-11-29",
+     "v": 4.45
+    },
+    {
+     "date": "2024-12-31",
+     "v": 4.86
+    },
+    {
+     "date": "2025-01-31",
+     "v": 4.88
+    },
+    {
+     "date": "2025-02-28",
+     "v": 4.55
+    },
+    {
+     "date": "2025-03-31",
+     "v": 4.62
+    },
+    {
+     "date": "2025-04-30",
+     "v": 4.68
+    },
+    {
+     "date": "2025-05-30",
+     "v": 4.93
+    },
+    {
+     "date": "2025-06-30",
+     "v": 4.79
+    },
+    {
+     "date": "2025-07-31",
+     "v": 4.89
+    },
+    {
+     "date": "2025-08-29",
+     "v": 4.86
+    },
+    {
+     "date": "2025-09-30",
+     "v": 4.71
+    },
+    {
+     "date": "2025-10-31",
+     "v": 4.65
+    },
+    {
+     "date": "2025-11-28",
+     "v": 4.62
+    },
+    {
+     "date": "2025-12-31",
+     "v": 4.79
+    },
+    {
+     "date": "2026-01-30",
+     "v": 4.82
+    },
+    {
+     "date": "2026-02-27",
+     "v": 4.57
+    },
+    {
+     "date": "2026-03-31",
+     "v": 4.88
+    },
+    {
+     "date": "2026-04-30",
+     "v": 4.97
+    },
+    {
+     "date": "2026-05-29",
+     "v": 4.98
+    },
+    {
+     "date": "2026-06-30",
+     "v": 4.93
+    },
+    {
+     "date": "2026-07-31",
+     "v": 5.28
+    },
+    {
+     "date": "2026-08-31",
+     "v": 5.24
+    },
+    {
+     "date": "2026-09-30",
+     "v": 5.68
+    },
+    {
+     "date": "2026-10-30",
+     "v": 5.34
+    },
+    {
+     "date": "2026-11-30",
+     "v": 5.35
+    },
+    {
+     "date": "2026-12-18",
+     "v": 5.41
+    }
+   ],
+   "status": "ok",
+   "fetched_at": "2026-12-19T20:31:14+08:00",
+   "revisions": [],
+   "stale": false
+  },
+  {
+   "id": "us_effr",
+   "name": "美國有效聯邦基金利率（EFFR）",
+   "unit": "%",
+   "kind": "level",
+   "freq": "daily",
+   "origin": "Federal Reserve Bank of New York",
+   "page": "https://www.newyorkfed.org/markets/reference-rates/effr",
+   "explain": "銀行間隔夜聯邦資金交易的成交量加權中位數，由紐約聯準銀行每個營業日上午公布前一日數值。它應落在 FOMC 目標區間內，是觀察政策利率實際傳導的指標；與 FOMC 設定的目標區間不同。",
+   "release": "紐約聯準銀行每營業日 09:00（美東）公布前一營業日數值",
+   "series_code": "NY Fed EFFR（備援 FRED EFFR）",
+   "value": 4.14,
+   "period": "2026-12-17",
+   "history": [
+    {
+     "date": "2025-12-31",
+     "v": 3.64
+    },
+    {
+     "date": "2026-01-30",
+     "v": 3.64
+    },
+    {
+     "date": "2026-02-27",
+     "v": 3.64
+    },
+    {
+     "date": "2026-03-31",
+     "v": 3.64
+    },
+    {
+     "date": "2026-04-30",
+     "v": 3.64
+    },
+    {
+     "date": "2026-05-29",
+     "v": 3.62
+    },
+    {
+     "date": "2026-06-30",
+     "v": 3.63
+    },
+    {
+     "date": "2026-07-31",
+     "v": 3.63
+    },
+    {
+     "date": "2026-08-31",
+     "v": 3.63
+    },
+    {
+     "date": "2026-09-30",
+     "v": 3.88
+    },
+    {
+     "date": "2026-10-30",
+     "v": 3.88
+    },
+    {
+     "date": "2026-11-30",
+     "v": 3.89
+    },
+    {
+     "date": "2026-12-17",
+     "v": 4.14
+    }
+   ],
+   "status": "ok",
+   "fetched_at": "2026-12-19T20:31:14+08:00",
+   "revisions": [],
+   "stale": false
   },
   {
    "id": "us_10y2y",
@@ -2234,14 +2796,16 @@
    "unit": "百分點",
    "kind": "level",
    "freq": "daily",
-   "origin": "Federal Reserve Bank of St. Louis（FRED）",
-   "page": "https://fred.stlouisfed.org/series/T10Y2Y",
+   "origin": "本站以財政部同日 10 年期與 2 年期殖利率相減",
+   "page": "https://finance.simonhc.com/rates/treasury/",
    "explain": "10 年期減 2 年期殖利率。為負值稱為『殖利率曲線倒掛』，歷史上常出現在景氣放緩之前，但不是精準的衰退時鐘。",
    "group": "curve",
    "release": "每個美國交易日收盤後更新",
-   "series_code": "FRED T10Y2Y",
-   "value": 0.18,
-   "period": "2026-12-17",
+   "series_code": "U.S. Treasury Par Yield Curve：10Y-2Y（備援 FRED T10Y2Y）",
+   "value": 0.17,
+   "period": "2026-12-18",
+   "source_url": "https://home.treasury.gov/policy-issues/financing-the-government/interest-rate-statistics",
+   "data_source": "U.S. Treasury Daily Treasury Par Yield Curve Rates",
    "history": [
     {
      "date": "2024-01-31",
@@ -2384,16 +2948,14 @@
      "v": 0.19
     },
     {
-     "date": "2026-12-17",
-     "v": 0.18
+     "date": "2026-12-18",
+     "v": 0.17
     }
    ],
-   "status": "stale",
-   "fetched_at": "2026-12-19T00:05:06+08:00",
+   "status": "ok",
+   "fetched_at": "2026-12-19T20:31:14+08:00",
    "revisions": [],
-   "stale": false,
-   "error_at": "2026-12-19T09:33:14+08:00",
-   "note": "最新一次擷取失敗，顯示上一次成功取得的資料。"
+   "stale": false
   },
   {
    "id": "tw_interbank",
@@ -2557,7 +3119,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-19T09:33:15+08:00",
+   "fetched_at": "2026-12-19T20:31:16+08:00",
    "revisions": [],
    "stale": false
   },
@@ -2723,7 +3285,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-19T09:33:16+08:00",
+   "fetched_at": "2026-12-19T20:31:17+08:00",
    "revisions": [],
    "stale": false
   },
@@ -2889,7 +3451,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-19T09:33:17+08:00",
+   "fetched_at": "2026-12-19T20:31:18+08:00",
    "revisions": [],
    "stale": false
   },
@@ -3055,7 +3617,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-19T09:33:18+08:00",
+   "fetched_at": "2026-12-19T20:31:19+08:00",
    "revisions": [],
    "stale": false
   }
