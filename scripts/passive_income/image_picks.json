@@ -184,9 +184,10 @@
    "from": "v7:r-reits"
   },
   "r-p2p-lending": {
-   "i": 4,
-   "alt": "用手機付款（情境示意）",
-   "pos": "50% 50%"
+   "i": 1,
+   "alt": "合約書與簽字筆（情境示意）",
+   "pos": "50% 50%",
+   "from": "a1219:r-p2p-lending"
   },
   "r-withdraw-4pct": {
    "i": 6,
@@ -298,10 +299,10 @@
    "pos": "50% 50%"
   },
   "r-digital-products": {
-   "i": 0,
-   "alt": "電子書閱讀器（情境示意）",
+   "i": 5,
+   "alt": "桌上的筆電、咖啡與便條紙（情境示意）",
    "pos": "50% 50%",
-   "from": "v7:r-digital-products"
+   "from": "a1219:r-digital-products"
   },
   "r-stock-photo": {
    "i": 6,
@@ -431,10 +432,10 @@
    "from": "p8:cloud-kitchen"
   },
   "k-office-factory-rental": {
-   "i": 5,
-   "alt": "工業區辦公建築（情境示意）",
-   "pos": "50% 50%",
-   "from": "p8:office-factory-rental"
+   "i": 0,
+   "alt": "台北南港軟體園區的辦公大樓（情境示意）",
+   "pos": "50% 45%",
+   "from": "a1219:k-office-factory-rental"
   },
   "k-farmland-lease": {
    "i": 0,
@@ -467,10 +468,10 @@
    "from": "p8:self-service-lockers"
   },
   "k-shared-studio": {
-   "i": 3,
-   "alt": "排練室（情境示意）",
+   "i": 1,
+   "alt": "有大窗與工作桌的陶藝工作室（情境示意）",
    "pos": "50% 50%",
-   "from": "p8:shared-studio"
+   "from": "a1219:k-shared-studio"
   },
   "k-car-rental": {
    "i": 4,
@@ -582,9 +583,9 @@
   },
   "k-lens-rental": {
    "i": 1,
-   "alt": "攝影鏡頭（情境示意）",
+   "alt": "櫃內排列的多支攝影鏡頭（情境示意）",
    "pos": "50% 50%",
-   "from": "p8:lens-rental"
+   "from": "a1219:k-lens-rental"
   },
   "k-drone-rental": {
    "i": 7,
@@ -611,10 +612,10 @@
    "from": "p8:computer-rental"
   },
   "k-gpu-compute-rental": {
-   "i": 1,
-   "alt": "GPU 伺服器（情境示意）",
+   "i": 0,
+   "alt": "GPU 顯示卡（情境示意）",
    "pos": "50% 50%",
-   "from": "p8:gpu-compute-rental"
+   "from": "a1219:k-gpu-compute-rental"
   },
   "k-server-rental": {
    "i": 4,
@@ -833,16 +834,16 @@
    "from": "p8:book-royalties"
   },
   "k-stock-footage": {
-   "i": 2,
-   "alt": "戶外攝影師拍攝影片（情境示意）",
+   "i": 6,
+   "alt": "架設好的專業攝影機（情境示意）",
    "pos": "50% 50%",
-   "from": "p8:stock-footage"
+   "from": "a1219:k-stock-footage"
   },
   "k-line-stickers": {
-   "i": 1,
-   "alt": "手機聊天畫面（情境示意）",
+   "i": 4,
+   "alt": "在繪圖螢幕上畫插圖（情境示意）",
    "pos": "50% 50%",
-   "from": "p8:line-stickers"
+   "from": "a1219:k-line-stickers"
   },
   "k-podcast": {
    "i": 2,
