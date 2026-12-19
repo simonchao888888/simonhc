@@ -128,7 +128,9 @@ const ld = { '@context': 'https://schema.org', '@type': 'Dataset', name: '美國
   .ytools { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 6px 0; }
   .btn.sm { padding: 4px 10px; font-size: .85rem; min-height: 32px; }
   .btn[aria-pressed='true'] { background: var(--navy); color: #fff; border-color: var(--navy); }
-  .chip { display: inline-flex; gap: 4px; align-items: center; border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; font-size: .85rem; cursor: pointer; min-height: 32px; }
+  .chip { display: inline-flex; gap: 6px; align-items: center; border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; font-size: .88rem; cursor: pointer; min-height: 36px; white-space: nowrap; }
+  .chip input { width: 16px; height: 16px; min-height: 0; margin: 0; padding: 0; flex: none; }
+  .ytools input[type=date] { width: auto; min-height: 36px; }
   .ysvg { width: 100%; touch-action: pan-y; margin-top: 8px; }
   .ysvg svg { width: 100%; height: auto; display: block; }
   .ytip { min-height: 1.6em; font-size: .9rem; font-variant-numeric: tabular-nums; color: var(--ink); }

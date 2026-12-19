@@ -18,7 +18,7 @@
     // ---------- 通用折線圖（x 為日期） ----------
     function lineChart(box, tip, series, opts) {
       box.innerHTML = '';
-      const W = 720, H = opts.h || 300, L = 46, R = 12, T = 12, B = 30;
+      const W = Math.max(320, Math.round(box.clientWidth || 720)), H = Math.round(Math.min(380, Math.max(230, W * 0.45))), L = 42, R = 10, T = 12, B = 30;
       const all = series.flatMap((s) => s.pts.map((p) => p[1]));
       if (!all.length) { box.textContent = '所選範圍沒有資料'; return; }
       let lo = Math.min(...all), hi = Math.max(...all);
@@ -31,7 +31,7 @@
       const svg = el('svg', { viewBox: `0 0 ${W} ${H}` }, box);
       for (let i = 0; i <= 4; i++) { const v = lo + ((hi - lo) * i) / 4; el('line', { x1: L, x2: W - R, y1: Y(v), y2: Y(v), stroke: '#DCE2EA' }, svg); el('text', { x: L - 6, y: Y(v) + 4, 'text-anchor': 'end', 'font-size': 11, fill: '#5A6675' }, svg).textContent = v.toFixed(2); }
       if (opts.zero && lo < 0) { el('rect', { x: L, y: Y(0), width: W - L - R, height: Math.max(0, Y(lo) - Y(0)), fill: 'rgba(192,57,43,.07)' }, svg); el('line', { x1: L, x2: W - R, y1: Y(0), y2: Y(0), stroke: '#C0392B', 'stroke-dasharray': '4 3' }, svg); el('text', { x: W - R - 4, y: Y(0) + 14, 'text-anchor': 'end', 'font-size': 11, fill: '#C0392B' }, svg).textContent = '0 以下＝倒掛'; }
-      const nt = 6; for (let i = 0; i <= nt; i++) { const t = t0 + ((t1 - t0) * i) / nt; const d = new Date(t).toISOString().slice(0, 10); el('text', { x: X(d), y: H - 10, 'text-anchor': i === 0 ? 'start' : i === nt ? 'end' : 'middle', 'font-size': 11, fill: '#5A6675' }, svg).textContent = (t1 - t0) > 400 * 864e5 ? d.slice(0, 7) : d.slice(5); }
+      const nt = W < 500 ? 3 : 6; for (let i = 0; i <= nt; i++) { const t = t0 + ((t1 - t0) * i) / nt; const d = new Date(t).toISOString().slice(0, 10); el('text', { x: X(d), y: H - 10, 'text-anchor': i === 0 ? 'start' : i === nt ? 'end' : 'middle', 'font-size': 11, fill: '#5A6675' }, svg).textContent = (t1 - t0) > 400 * 864e5 ? d.slice(0, 7) : d.slice(5); }
       series.forEach((s) => { const step = Math.max(1, Math.floor(s.pts.length / 900)); const p = s.pts.filter((_, i) => i % step === 0 || i === s.pts.length - 1); el('polyline', { points: p.map((q) => `${X(q[0]).toFixed(1)},${Y(q[1]).toFixed(1)}`).join(' '), fill: 'none', stroke: s.color, 'stroke-width': 2, 'stroke-linejoin': 'round', 'vector-effect': 'non-scaling-stroke' }, svg); });
       const vline = el('line', { y1: T, y2: H - B, stroke: '#10243A', 'stroke-width': 1, opacity: 0 }, svg);
       const dots = series.map((s) => el('circle', { r: 4, fill: s.color, opacity: 0 }, svg));
@@ -48,6 +48,8 @@
       show(svg.getBoundingClientRect().right - 1);
     }
 
+    const redraws = [];
+    let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => redraws.forEach((f) => f()), 200); });
     // ---------- 殖利率曲線（x 為實際年期，等比例） ----------
     const curve = document.querySelector('[data-ychart="curve"]');
     if (curve) {
@@ -56,12 +58,12 @@
         box.innerHTML = '';
         const dates = [last]; if (input.value) dates.push(input.value);
         const curves = dates.map((d) => rowAt(d)).filter(Boolean).map((r, i) => ({ date: r[0], color: COLORS[i], pts: D.tenors.map((t, k) => [D.years[k], r[k + 1], t]).filter((p) => p[1] != null) }));
-        const W = 720, H = 300, L = 46, R = 16, T = 14, B = 34;
+        const W = Math.max(320, Math.round(box.clientWidth || 720)), H = Math.round(Math.min(360, Math.max(230, W * 0.42))), L = 42, R = 14, T = 14, B = 34;
         const vals = curves.flatMap((c) => c.pts.map((p) => p[1])); let lo = Math.min(...vals), hi = Math.max(...vals); const pad = (hi - lo) * 0.1 || 0.2; lo -= pad; hi += pad;
         const X = (y) => L + (y / 30) * (W - L - R), Y = (v) => T + (1 - (v - lo) / (hi - lo)) * (H - T - B);
         const svg = el('svg', { viewBox: `0 0 ${W} ${H}` }, box);
         for (let i = 0; i <= 4; i++) { const v = lo + ((hi - lo) * i) / 4; el('line', { x1: L, x2: W - R, y1: Y(v), y2: Y(v), stroke: '#DCE2EA' }, svg); el('text', { x: L - 6, y: Y(v) + 4, 'text-anchor': 'end', 'font-size': 11, fill: '#5A6675' }, svg).textContent = v.toFixed(2); }
-        [1, 2, 5, 7, 10, 20, 30].forEach((y) => el('text', { x: X(y), y: H - 12, 'text-anchor': 'middle', 'font-size': 11, fill: '#5A6675' }, svg).textContent = `${y}年`);
+        (W < 500 ? [2, 5, 10, 20, 30] : [1, 2, 5, 7, 10, 20, 30]).forEach((y) => el('text', { x: X(y), y: H - 12, 'text-anchor': 'middle', 'font-size': 11, fill: '#5A6675' }, svg).textContent = `${y}年`);
         curves.forEach((c) => { el('polyline', { points: c.pts.map((p) => `${X(p[0])},${Y(p[1])}`).join(' '), fill: 'none', stroke: c.color, 'stroke-width': 2.4 }, svg); c.pts.forEach((p) => el('circle', { cx: X(p[0]), cy: Y(p[1]), r: 3.5, fill: c.color }, svg)); });
         const legend = curves.map((c) => `<span style="color:${c.color}">●</span> ${c.date}`).join('　');
         const show = (clientX) => {
@@ -76,7 +78,7 @@
       curve.querySelector('[data-cmp-clear]').addEventListener('click', () => { input.value = ''; draw(); });
       input.addEventListener('change', draw);
       input.value = daysBefore(last, 365);
-      draw();
+      draw(); redraws.push(draw);
     }
 
     // ---------- 歷史走勢 / 利差 ----------
@@ -87,7 +89,7 @@
       const draw = () => lineChart(box, tip, build(daysBefore(last, RANGE_DAYS[range])), opts);
       sec.querySelectorAll('[data-range]').forEach((b) => b.addEventListener('click', () => { range = b.dataset.range; sec.querySelectorAll('[data-range]').forEach((x) => x.setAttribute('aria-pressed', x === b ? 'true' : 'false')); draw(); }));
       sec.querySelectorAll('input[type=checkbox]').forEach((c) => c.addEventListener('change', draw));
-      draw();
+      draw(); redraws.push(draw);
     }
     const hist = document.querySelector('[data-ychart="history"]');
     wire(hist, (from) => [...hist.querySelectorAll('[data-tenor]:checked')].map((c, i) => {

@@ -241,13 +241,23 @@ def _rba() -> list[tuple[str, float]]:
         col = next(i for i, c in enumerate(title) if c.startswith("cash rate target"))
     out = []
     for r in rows:
-        try:
-            d = datetime.strptime(r[0].strip(), "%d-%b-%Y").date().isoformat()
-        except (ValueError, IndexError):
-            continue
-        if len(r) > col and r[col].strip():
-            out.append((d, float(r[col])))
-    return [x for x in out if x[0] >= "2016-01-01"]
+        d = None
+        for f in ("%d-%b-%Y", "%d/%m/%Y", "%Y-%m-%d", "%d-%b-%y", "%b-%Y"):
+            try:
+                d = datetime.strptime(r[0].strip(), f).date().isoformat()
+                break
+            except (ValueError, IndexError):
+                continue
+        if d and len(r) > col and r[col].strip():
+            try:
+                out.append((d, float(r[col])))
+            except ValueError:
+                continue
+    out = [x for x in out if x[0] >= "2016-01-01"]
+    if not out:
+        sample = next((r[:2] for r in rows[12:14]), [])
+        raise ValueError(f"RBA F1.1 解析不到資料列（欄 {col}，樣本 {sample}）")
+    return out
 
 
 def _boe() -> list[tuple[str, float]]:
