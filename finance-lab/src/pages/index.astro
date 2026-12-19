@@ -13,7 +13,8 @@ import { VIZ } from '../components/viz/index';
 import Transmission from '../components/viz/Transmission.astro';
 import Observatory from '../components/Observatory.astro';
 import DeepRead from '../components/DeepRead.astro';
-import CC from '../data/credit_controls.json';
+import { creditControl } from '../lib/policy';
+const CC = creditControl();
 import CategoryArt from '../components/CategoryArt.astro';
 import { FIN_CATS, INSTRUMENTS } from '../lib/financing';
 const NB = [
@@ -135,7 +136,7 @@ const cr = hero ? credit(hero) : '';
   <section class="section obs-sec" aria-labelledby="obs-h"><div class="wrap">
     <div class="sec-head"><div><span class="eyebrow">FUNDING COST MONITOR</span><h2 id="obs-h">全球資金成本觀測站</h2><p>美國利率決定全球資金成本，台灣央行與銀行決定你借錢的成本。每個數字都標示資料期間、公布時程、官方來源與本站擷取時間；官方尚未公布新一期時，不會把舊數字說成最新。</p></div><a class="more" href="/data/">完整數據與歷史圖</a></div>
     <Observatory ids={OBS} compact />
-    <p style="margin-top:14px"><a href="/data/">看全部 20 項數據、殖利率曲線與央行選擇性信用管制（自 {CC.effective} 起適用）→</a></p>
+    <p style="margin-top:14px"><a href="/data/">看全部核心數據、殖利率曲線與央行選擇性信用管制（自 {CC.effective} 起適用）→</a></p>
     <p class="hint" style="margin-top:10px">數據更新：{fmtDT(indicatorsUpdated)}（台灣時間）</p>
   </div></section>
 

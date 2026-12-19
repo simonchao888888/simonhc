@@ -6,7 +6,7 @@ from datetime import datetime
 from difflib import SequenceMatcher
 from pathlib import Path
 from . import ai, parsers
-from .common import REG, ROOT, FetchError, fetch, iso, load, log, now, save, sha
+from .common import REG, ROOT, FetchError, fetch, iso, load, log, now, save, sha, pct
 from .health import record
 
 WEIGHTS = {"financing": .35, "taiwan": .25, "credibility": .20, "education": .15, "timeliness": .05}
@@ -24,14 +24,22 @@ def collect() -> list[dict]:
     for s in REG["sources"]:
         if s["parser"] not in ("rss", "cbc_list_html", "fsc_list_html"):
             continue
-        try:
-            raw = fetch(s["endpoint"], accept="application/rss+xml, application/xml, text/html")
-            items = parsers.rss(raw) if s["parser"] == "rss" else parsers.list_html(raw, s["endpoint"], must=LIST_PATTERN[s["parser"]])
-            record(s["source_id"], True, items=len(items))
-        except (FetchError, ValueError) as e:
-            record(s["source_id"], False, str(e))
-            log("collect", "error", f"{s['source_id']}: {e}")
+        items, errs = None, []
+        # 主要端點失敗時依序改用 fallbacks（例如金管會：官方 RSS 開放資料 → 新聞稿列表頁），並記錄實際使用哪一個
+        for alt in [{"endpoint": s["endpoint"], "parser": s["parser"]}] + s.get("fallbacks", []):
+            try:
+                raw = fetch(alt["endpoint"], accept="application/rss+xml, application/xml, text/html")
+                items = parsers.rss(raw) if alt["parser"] == "rss" else parsers.list_html(raw, alt["endpoint"], must=LIST_PATTERN[alt["parser"]])
+                break
+            except (FetchError, ValueError) as e:
+                errs.append(str(e))
+        if items is None:
+            record(s["source_id"], False, " ｜ ".join(errs)[:500])
+            log("collect", "error", f"{s['source_id']}: {errs}")
             continue
+        record(s["source_id"], True, items=len(items))
+        if errs:
+            log("collect", "warn", f"{s['source_id']} 主要端點失敗，已改用備援：{errs[0][:160]}")
         for it in items:
             docs.append({**it, "source_id": s["source_id"], "institution": s["institution"], "country": s["country"], "topic": s["topic"]})
     return docs
@@ -100,7 +108,7 @@ def decision_summary(f: dict) -> str:
     if f["bank"] == "Fed":
         chg = f"{'調升' if f['change_bp'] > 0 else '調降'} {abs(f['change_bp'])} 個基點（{abs(f['change_bp']) / 100:g} 個百分點）" if f["change_bp"] else "維持不變"
         vote = f"，投票 {f['vote']}" if f.get("vote") else ""
-        rng = f"新區間為 {f['lo']:.2f}%–{f['hi']:.2f}%" if f["change_bp"] else f"維持在 {f['lo']:.2f}%–{f['hi']:.2f}%"
+        rng = f"新區間為 {pct(f['lo'])}–{pct(f['hi'])}" if f["change_bp"] else f"維持在 {pct(f['lo'])}–{pct(f['hi'])}"
         return f"聯準會 FOMC 宣布聯邦資金利率目標區間{chg if f['change_bp'] else '不變'}，{rng}{vote}。"
     return f"中央銀行理監事會決議重貼現率{f['action'] if f['action'] != '升息' else '調升'}，現為年息 {f['rate']:g}%。"
 
@@ -253,6 +261,7 @@ def run(max_new: int = 25) -> dict:
         if dec_:
             item.update(decision=dec_, decision_summary=decision_summary(dec_), importance="rate_decision")
             item["score"] = max(item["score"], 95)
+            counts["rate_decisions"] = counts.get("rate_decisions", 0) + 1
         item.update(tier=tier, checks=checks, newsletter_candidate=item["score"] >= THRESHOLD and tier == "green")
         known.append(item)
         counts[tier] += 1
@@ -270,6 +279,7 @@ def run(max_new: int = 25) -> dict:
                      newsletter_candidate=True, score=max(q.get("score", 0), 95))
             q.setdefault("checks", []).append("✓ 官方利率決議：規則擷取，數字逐字取自原文")
             events.append(q); queue.remove(q); counts["green"] += 1
+            counts["rate_decisions"] = counts.get("rate_decisions", 0) + 1
     for e in events:  # 摘要文字規則更新時，重算既有決議的摘要（數字不變）
         if e.get("decision"):
             e["decision_summary"] = decision_summary(e["decision"])

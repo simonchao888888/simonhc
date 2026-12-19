@@ -25,11 +25,18 @@ export const registry = REG as any;
 export const ind = (id: string) => indicators.find((i) => i.id === id);
 export const sourceOf = (id: string) => registry.sources.find((s: any) => s.source_id === id);
 
+// 百分比精確顯示：至少 2 位小數，原始值有第 3 位時保留（例：重貼現率 2.125% 不得四捨五入成 2.13%）
+export function pct(v: number | null | undefined, unit = '%'): string {
+  if (v == null || !isFinite(v)) return '—';
+  const r = Math.round(v * 1000) / 1000;
+  const d = Math.abs(Math.round(r * 100) - r * 100) > 1e-6 ? 3 : 2;
+  return `${r.toFixed(d)}${unit}`;
+}
 export function fmtValue(i: any): string {
   if (!i || i.value == null) return '—';
   const v = i.value;
-  if (Array.isArray(v)) return `${v[0].toFixed(2)}% – ${v[1].toFixed(2)}%`;
-  if (i.unit === '%') return `${v.toFixed(2)}%`;
+  if (Array.isArray(v)) return `${pct(v[0])} – ${pct(v[1])}`;
+  if (i.unit === '%') return pct(v);
   if (i.unit === '千人') return `${v > 0 ? '+' : ''}${v.toLocaleString('zh-TW', { maximumFractionDigits: 1 })} 千人`;
   if (i.unit === '億元') return `${v.toLocaleString('zh-TW', { maximumFractionDigits: 0 })} 億元`;
   if (i.unit === '新台幣／美元') return v.toFixed(3);
@@ -46,4 +53,16 @@ export function eventsBy(topic: string, n = 50) { return events.filter((e) => to
 export function effective(i: any): string {
   const h = i?.history ?? [];
   return (h.length ? h[h.length - 1].date : i?.period ?? '').slice(0, 10);
+}
+
+// V8.0 資料狀態：區分「最新已查證／政策維持不變／等待官方發布／資料延遲／來源連線異常」。
+// 月資料本來就不會每天變動，不能因為數值沒變就判定為故障；健康檢查成功也不等於資料更新成功。
+export function statusOf(i: any): [string, string, string] {
+  if (!i) return ['gray', '尚未取得', ''];
+  if (i.status === 'pending') return ['gray', '端點驗證中', '機器可讀的官方端點尚未完成驗證'];
+  if (i.status === 'error') return ['red', '尚未取得', i.note ?? ''];
+  if (i.status === 'stale') return ['red', '來源連線異常', `最新一次擷取失敗，顯示上一次已查證資料（擷取於 ${fmtDT(i.fetched_at)}）`];
+  if (i.stale) return ['yellow', '資料延遲', `超過正常發布週期仍無新一期資料`];
+  if (i.freq === 'event') return ['green', '政策維持不變', `現行數值自 ${effective(i)} 起適用`];
+  return ['green', '最新已查證', ''];
 }

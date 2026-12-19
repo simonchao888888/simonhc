@@ -1,0 +1,320 @@
+"""V8.0 利率資料：美國公債殖利率（財政部官方 CSV 為主、FRED 為備援）、利差、有效聯邦基金利率（紐約聯準銀行官方 API）、
+美國勞動與物價月資料（BLS 官方 API）、全球八大央行政策利率。
+
+原則（與 indicators.py 相同）：
+- 數值只來自實際擷取；擷取失敗時保留上一筆已查證資料，並分別記錄「最後成功擷取時間」與「資料觀察日期」。
+- 不同來源不平均；同一天期只採一個來源，來源欄位寫明實際使用哪一個。
+- 使用名目固定期限殖利率（Daily Treasury Par Yield Curve Rates），不混入國庫券折價率或 TIPS 實質殖利率。
+- 每日官方殖利率是收盤後公布的日資料，不是盤中即時行情。
+"""
+from __future__ import annotations
+import csv, io, json
+from datetime import date, datetime, timedelta
+from zoneinfo import ZoneInfo
+from .common import FetchError, fetch, iso, load, log, now, save
+from .health import record
+
+NY = ZoneInfo("America/New_York")
+TENORS = ["1M", "3M", "6M", "1Y", "2Y", "3Y", "5Y", "7Y", "10Y", "20Y", "30Y"]
+YEARS_OF = {"1M": 1 / 12, "3M": 0.25, "6M": 0.5, "1Y": 1, "2Y": 2, "3Y": 3, "5Y": 5, "7Y": 7, "10Y": 10, "20Y": 20, "30Y": 30}
+TREAS_COL = {"1M": "1 Mo", "3M": "3 Mo", "6M": "6 Mo", "1Y": "1 Yr", "2Y": "2 Yr", "3Y": "3 Yr", "5Y": "5 Yr", "7Y": "7 Yr", "10Y": "10 Yr", "20Y": "20 Yr", "30Y": "30 Yr"}
+FRED_OF = {"1M": "DGS1MO", "3M": "DGS3MO", "6M": "DGS6MO", "1Y": "DGS1", "2Y": "DGS2", "3Y": "DGS3", "5Y": "DGS5", "7Y": "DGS7", "10Y": "DGS10", "20Y": "DGS20", "30Y": "DGS30"}
+TREAS_URL = ("https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/{y}/all"
+             "?type=daily_treasury_yield_curve&field_tdr_date_value={y}&page&_format=csv")
+TREAS_PAGE = "https://home.treasury.gov/policy-issues/financing-the-government/interest-rate-statistics"
+SPREADS = [("10Y", "2Y"), ("10Y", "3M"), ("30Y", "2Y"), ("30Y", "10Y"), ("20Y", "10Y")]
+HISTORY_YEARS = 10
+
+
+# ---------- 美國公債 ----------
+def parse_treasury_csv(raw: bytes) -> dict[str, dict[str, float]]:
+    """財政部 CSV → {YYYY-MM-DD: {tenor: value}}；欄位不符時丟 ValueError。"""
+    txt = raw.decode("utf-8-sig", "replace")
+    rows = list(csv.DictReader(io.StringIO(txt)))
+    if not rows or "Date" not in rows[0] or "10 Yr" not in rows[0]:
+        raise ValueError("財政部 CSV 欄位不符（找不到 Date / 10 Yr）")
+    out = {}
+    for r in rows:
+        try:
+            d = datetime.strptime(r["Date"].strip(), "%m/%d/%Y").date().isoformat()
+        except ValueError:
+            continue
+        vals = {}
+        for t, col in TREAS_COL.items():
+            v = (r.get(col) or "").strip()
+            if v and v.upper() != "N/A":
+                f = float(v)
+                if not -2 <= f <= 25:
+                    raise ValueError(f"{d} {t} 數值 {f} 超出合理範圍")
+                vals[t] = f
+        if vals:
+            out[d] = vals
+    if not out:
+        raise ValueError("財政部 CSV 沒有任何資料列")
+    return out
+
+
+def _fred_series(sid: str, start: str) -> dict[str, float]:
+    from . import parsers
+    raw = fetch(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}&cosd={start}", accept="text/csv")
+    return {d: v for d, v in parsers.fred_csv(raw)[sid] if v is not None}
+
+
+def expected_last_obs(t: datetime) -> date:
+    """依紐約時間推算「應已公布」的最近一個交易日（財政部約於美東 15:30–18:00 公布當日殖利率）。
+    只排除週末；國定假日與提早休市由 holiday 判斷補充（資料晚到時顯示『等待官方發布／假日休市』而非故障）。"""
+    ny = t.astimezone(NY)
+    d = ny.date() if ny.hour >= 18 else ny.date() - timedelta(days=1)
+    while d.weekday() >= 5:
+        d -= timedelta(days=1)
+    return d
+
+
+# 美國公債市場休市日（SIFMA 建議；只列已公布的日期，未列入的年份不猜）
+BOND_HOLIDAYS = {"2026-01-01", "2026-01-19", "2026-02-16", "2026-04-03", "2026-05-25", "2026-06-19", "2026-07-03", "2026-09-07",
+                 "2026-10-12", "2026-11-11", "2026-11-26", "2026-12-25", "2027-01-01"}
+
+
+def _business_days_between(a: date, b: date) -> int:
+    n, d = 0, a
+    while d < b:
+        d += timedelta(days=1)
+        if d.weekday() < 5 and d.isoformat() not in BOND_HOLIDAYS:
+            n += 1
+    return n
+
+
+def treasury() -> dict:
+    prev = load("treasury.json", {})
+    rows: dict[str, dict[str, float]] = {r[0]: dict(zip(TENORS, r[1:])) for r in prev.get("rows", [])}
+    rows = {d: {k: v for k, v in r.items() if v is not None} for d, r in rows.items()}
+    t = now()
+    this_year = t.astimezone(NY).year
+    have_years = {d[:4] for d in rows}
+    # 增量：每次只重抓今年（1 月初多抓去年，處理跨年修訂）；歷史年份缺漏才補抓
+    years = [y for y in range(this_year - HISTORY_YEARS, this_year + 1) if str(y) not in have_years or y >= this_year - (1 if t.month == 1 else 0)]
+    source_used, errors, fetched = prev.get("source", "U.S. Treasury"), [], 0
+    for y in years:
+        try:
+            got = parse_treasury_csv(fetch(TREAS_URL.format(y=y), accept="text/csv, */*", use_cache=False))
+            for d, v in got.items():
+                old = rows.get(d)
+                if old and old != v:
+                    prev.setdefault("revisions", []).append({"date": d, "old": old, "new": v, "detected_at": iso()})
+                rows[d] = v
+            fetched += 1
+        except (FetchError, ValueError) as e:
+            errors.append(f"{y}: {e}")
+    if fetched:
+        record("treasury_csv", True, items=len(rows))
+        source_used = "U.S. Treasury Daily Treasury Par Yield Curve Rates"
+    else:
+        record("treasury_csv", False, " ｜ ".join(errors)[:500])
+        # 備援：FRED（序列同為財政部名目固定期限殖利率）；只補官方 CSV 沒有的日期，不覆寫、不平均
+        try:
+            start = (t.date() - timedelta(days=40)).isoformat()
+            added = 0
+            for tn, sid in FRED_OF.items():
+                for d, v in _fred_series(sid, start).items():
+                    if tn not in rows.get(d, {}):
+                        rows.setdefault(d, {})[tn] = v
+                        added += 1
+            record("fred_csv", True, items=added)
+            if added:
+                source_used = "FRED（U.S. Treasury 序列；財政部官方 CSV 暫時無法取得）"
+        except (FetchError, ValueError, KeyError) as e:
+            record("fred_csv", False, str(e))
+            errors.append(f"FRED: {e}")
+    if not rows:
+        log("rates", "error", f"美國公債：沒有任何資料 {errors}")
+        return {"ok": False, "errors": errors}
+    cutoff = date(this_year - HISTORY_YEARS, 1, 1).isoformat()
+    ds = sorted(d for d in rows if d >= cutoff)
+    last = ds[-1]
+    exp = expected_last_obs(t)
+    lag = _business_days_between(date.fromisoformat(last), exp)
+    if fetched == 0 and errors:
+        status = "source_error" if lag > 0 else "ok"
+    elif lag <= 0:
+        status = "ok"
+    elif lag == 1:
+        status = "awaiting"  # 官方通常美東傍晚公布，台灣早上可能還沒出來
+    else:
+        status = "delayed"
+    out = {
+        "updated_at": iso(), "last_success_at": iso() if fetched else prev.get("last_success_at"),
+        "source": source_used, "source_url": TREAS_PAGE, "definition": "名目固定期限殖利率（Par Yield Curve，CMT）；不含國庫券折價率與 TIPS 實質殖利率。每日收盤後公布，非盤中即時行情。",
+        "tenors": TENORS, "years": [YEARS_OF[x] for x in TENORS],
+        "last_date": last, "expected_date": exp.isoformat(), "status": status, "errors": errors[-5:],
+        "rows": [[d] + [rows[d].get(x) for x in TENORS] for d in ds],
+        "revisions": prev.get("revisions", [])[-50:],
+    }
+    save("treasury.json", out)
+    log("rates", "ok" if fetched else "partial", f"美國公債 {len(ds)} 個交易日，最新 {last}（{status}）")
+    return {"ok": True, "last": last, "status": status, "days": len(ds)}
+
+
+def spreads(tr: dict) -> list[dict]:
+    """利差只用同一天、同一來源、同一定義的兩個天期相減（單位：百分點）。"""
+    idx = {t: i + 1 for i, t in enumerate(tr["tenors"])}
+    res = []
+    for a, b in SPREADS:
+        pts = [(r[0], round(r[idx[a]] - r[idx[b]], 2)) for r in tr["rows"] if r[idx[a]] is not None and r[idx[b]] is not None]
+        if pts:
+            res.append({"id": f"{a}-{b}", "long": a, "short": b, "value": pts[-1][1], "date": pts[-1][0], "inverted": pts[-1][1] < 0})
+    return res
+
+
+# ---------- 有效聯邦基金利率（EFFR，紐約聯準銀行官方） ----------
+def effr() -> dict | None:
+    try:
+        j = json.loads(fetch("https://markets.newyorkfed.org/api/rates/unsecured/effr/last/260.json", accept="application/json", use_cache=False))
+        obs = sorted((r["effectiveDate"], float(r["percentRate"])) for r in j.get("refRates", []) if r.get("percentRate") is not None)
+        if not obs:
+            raise ValueError("EFFR 回應沒有資料")
+        record("nyfed_api", True, items=len(obs))
+        return {"value": obs[-1][1], "period": obs[-1][0], "history": [{"date": d, "v": v} for d, v in obs]}
+    except (FetchError, ValueError, KeyError, json.JSONDecodeError) as e:
+        record("nyfed_api", False, str(e))
+        return None
+
+
+# ---------- BLS（CPI、失業率、非農就業）：官方公開 API v1，不需金鑰；每天最多抓一次 ----------
+BLS_SERIES = {"us_cpi": "CUSR0000SA0", "us_unrate": "LNS14000000", "us_payrolls": "CES0000000001"}
+
+
+def bls(prev_items: dict) -> dict:
+    last = load("bls_cache.json", {})
+    if last.get("at") and (now() - datetime.fromisoformat(last["at"])).total_seconds() < 12 * 3600:
+        return last.get("series", {})
+    y = now().year
+    body = json.dumps({"seriesid": list(BLS_SERIES.values()), "startyear": str(y - 4), "endyear": str(y)}).encode()
+    try:
+        j = json.loads(fetch("https://api.bls.gov/publicAPI/v1/timeseries/data/", data=body, accept="application/json",
+                             headers={"Content-Type": "application/json"}, use_cache=False))
+        if j.get("status") != "REQUEST_SUCCEEDED":
+            raise ValueError(f"BLS 回應 {j.get('status')}: {j.get('message')}")
+        series = {}
+        for s in j["Results"]["series"]:
+            pts = []
+            for o in s["data"]:
+                if o["period"].startswith("M") and o["period"] != "M13" and o["value"] not in ("-", ""):
+                    pts.append((f'{o["year"]}-{o["period"][1:]}-01', float(o["value"])))
+            series[s["seriesID"]] = sorted(pts)
+        record("bls_api", True, items=sum(len(v) for v in series.values()))
+        save("bls_cache.json", {"at": iso(), "series": series})
+        return series
+    except (FetchError, ValueError, KeyError, json.JSONDecodeError) as e:
+        record("bls_api", False, str(e))
+        return last.get("series", {})
+
+
+# ---------- 全球八大央行 ----------
+def _changes(obs: list[tuple[str, float]]) -> list[dict]:
+    out = []
+    for d, v in obs:
+        if not out or out[-1]["v"] != v:
+            out.append({"date": d, "v": v})
+    return out
+
+
+def _ecb() -> list[tuple[str, float]]:
+    raw = fetch("https://data-api.ecb.europa.eu/service/data/FM/D.U2.EUR.4F.KR.DFR.LEV?format=csvdata&startPeriod=2016-01-01", accept="text/csv", use_cache=False)
+    r = list(csv.DictReader(io.StringIO(raw.decode("utf-8-sig"))))
+    return [(x["TIME_PERIOD"], float(x["OBS_VALUE"])) for x in r if x.get("OBS_VALUE")]
+
+
+def _boc() -> list[tuple[str, float]]:
+    j = json.loads(fetch("https://www.bankofcanada.ca/valet/observations/V39079/json?start_date=2016-01-01", accept="application/json", use_cache=False))
+    return [(o["d"], float(o["V39079"]["v"])) for o in j["observations"] if o.get("V39079", {}).get("v")]
+
+
+def _rba() -> list[tuple[str, float]]:
+    raw = fetch("https://www.rba.gov.au/statistics/tables/csv/f1.1-data.csv", accept="text/csv, */*", use_cache=False).decode("utf-8-sig", "replace")
+    rows = list(csv.reader(io.StringIO(raw)))
+    hdr = next(r for r in rows if r and r[0].strip() == "Series ID")
+    col = hdr.index("FIRMMCRTD")
+    out = []
+    for r in rows:
+        try:
+            d = datetime.strptime(r[0].strip(), "%d-%b-%Y").date().isoformat()
+        except (ValueError, IndexError):
+            continue
+        if len(r) > col and r[col].strip():
+            out.append((d, float(r[col])))
+    return [x for x in out if x[0] >= "2016-01-01"]
+
+
+def _boe() -> list[tuple[str, float]]:
+    url = ("https://www.bankofengland.co.uk/boeapps/database/_iadb-fromshowcolumns.asp?csv.x=yes&Datefrom=01/Jan/2016&Dateto=now"
+           "&SeriesCodes=IUDBEDR&CSVF=TN&UsingCodes=Y&VPD=Y&VFD=N")
+    raw = fetch(url, accept="text/csv, */*", use_cache=False).decode("utf-8-sig", "replace")
+    out = []
+    for r in csv.reader(io.StringIO(raw)):
+        try:
+            out.append((datetime.strptime(r[0].strip(), "%d %b %Y").date().isoformat(), float(r[1])))
+        except (ValueError, IndexError):
+            continue
+    if not out:
+        raise ValueError("BoE IADB 回應沒有資料列")
+    return sorted(out)
+
+
+AUTO = {"ECB": ("ecb_data", _ecb), "BOC": ("boc_valet", _boc), "RBA": ("rba_csv", _rba), "BOE": ("boe_iadb", _boe)}
+
+
+def central_banks(indicators: dict) -> dict:
+    reg = json.loads((__import__("pathlib").Path(__file__).parent / "central_banks.json").read_text(encoding="utf-8"))
+    prev = {b["id"]: b for b in load("central_banks.json", {"banks": []})["banks"]}
+    banks = []
+    for b in reg["banks"]:
+        out = {k: v for k, v in b.items() if k not in ("manual",)}
+        p = prev.get(b["id"], {})
+        try:
+            if b["id"] == "CBC":
+                i = indicators.get("tw_rediscount") or {}
+                hist = i.get("history") or []
+                out.update(value=i.get("value"), effective=i.get("period"), history=hist, data_status="ok" if i.get("status") == "ok" else "stale",
+                           extra={"擔保放款融通利率": (i.get("extra") or {}).get("secured"), "短期融通利率": (i.get("extra") or {}).get("short")})
+            elif b["id"] == "FED":
+                i = indicators.get("fed_target") or {}
+                hist = [{"date": h["date"], "v": h["hi"], "lo": h["lo"]} for h in (i.get("history") or [])]
+                out.update(value=i.get("value"), effective=i.get("period"), history=hist, data_status="ok" if i.get("value") else "error")
+            elif b["id"] in AUTO:
+                sid, fn = AUTO[b["id"]]
+                try:
+                    hist = _changes(fn())
+                    record(sid, True, items=len(hist))
+                    out.update(value=hist[-1]["v"], effective=hist[-1]["date"], history=hist[-30:], data_status="ok", fetched_at=iso())
+                except (FetchError, ValueError, KeyError, StopIteration, json.JSONDecodeError) as e:
+                    record(sid, False, str(e))
+                    if p.get("value") is not None:
+                        out.update({k: p[k] for k in ("value", "effective", "history", "fetched_at") if k in p}, data_status="source_error",
+                                   note="最新一次擷取失敗，顯示上一次成功取得的官方資料。")
+                    else:
+                        out.update(value=None, data_status="error", note="官方資料尚未取得。")
+            else:  # 人工查證（BOJ、PBOC：尚無穩定的機器可讀官方端點）
+                m = b["manual"]
+                out.update(value=m["value"], effective=m.get("effective"), history=m.get("history", []), data_status="manual",
+                           verified_at=m["verified_at"], verified_how=m["verified_how"])
+            h = out.get("history") or []
+            if len(h) >= 2:
+                out["previous"] = h[-2]["v"]
+                cur = h[-1]["v"]
+                out["change_bp"] = round((cur - h[-2]["v"]) * 100)
+        except Exception as e:  # noqa: BLE001
+            out.update(data_status="error", note=str(e)[:200])
+        banks.append(out)
+    res = {"updated_at": iso(), "banks": banks}
+    save("central_banks.json", res)
+    return {"banks": len(banks), "auto_ok": sum(1 for b in banks if b.get("data_status") == "ok")}
+
+
+def run() -> dict:
+    res = {"treasury": treasury()}
+    tr = load("treasury.json", {})
+    if tr.get("rows"):
+        res["spreads"] = len(spreads(tr))
+    inds = {i["id"]: i for i in load("indicators.json", {"items": []})["items"] if i.get("id")}
+    res["central_banks"] = central_banks(inds)
+    return res

@@ -50,7 +50,7 @@
       "parser": "fred_csv",
       "parser_version": "1.0",
       "topic": "data",
-      "verification": "2026-12-08 以 WebFetch 讀取 DFEDTARU 確認欄位 observation_date,DFEDTARU"
+      "verification": "2026-12-08 以 WebFetch 讀取 DFEDTARU 確認欄位 observation_date,DFEDTARU；2026-12-19 起對 GitHub Actions 主機回 HTTP 403：美債改以財政部官方 CSV 為主、FRED 僅為備援；CPI／失業率／非農改用 BLS 官方 API"
     },
     {
       "source_id": "cbc_rates_page",
@@ -142,17 +142,23 @@
       "priority": 1,
       "institution": "金融監督管理委員會",
       "country": "TW",
-      "source_type": "html",
-      "endpoint": "https://www.fsc.gov.tw/ch/home.jsp?id=96&parentpath=0,2",
+      "source_type": "rss",
+      "endpoint": "https://www.fsc.gov.tw/RSS/Messages?serno=201202290009&language=chinese",
       "update_frequency": "daily",
       "poll_minutes": 60,
       "rate_limit": "≥60 分鐘一次",
       "authorization_requirements": "無",
       "licensing_status": "政府網站資料開放宣告",
-      "parser": "fsc_list_html",
+      "parser": "rss",
       "parser_version": "1.0",
       "topic": "fsc",
-      "verification": "2026-12-08 搜尋確認為金管會『新聞稿』列表頁；列表 HTML 結構待首次排程確認"
+      "verification": "2026-12-19 經 data.gov.tw 資料集 6040（金管會新聞稿，政府資料開放授權）確認 RSS 位址；原列表頁 2026-12 起對排程主機回 HTTP 403，改列為備援",
+      "fallbacks": [
+        {
+          "endpoint": "https://www.fsc.gov.tw/ch/home.jsp?id=96&parentpath=0,2",
+          "parser": "fsc_list_html"
+        }
+      ]
     },
     {
       "source_id": "jcic",
@@ -391,6 +397,125 @@
       "parser_version": "1.0",
       "topic": "data",
       "verification": "2026-12-09 於瀏覽器讀取，JSON 陣列 {日期, NTD_USD}，最新 2026-12-08 為 32.979"
+    },
+    {
+      "source_id": "treasury_csv",
+      "priority": 1,
+      "institution": "U.S. Department of the Treasury",
+      "country": "US",
+      "source_type": "csv",
+      "endpoint": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/{series}",
+      "update_frequency": "daily（美東交易日收盤後）",
+      "poll_minutes": 360,
+      "rate_limit": "每日數次以內",
+      "authorization_requirements": "無（不需金鑰）",
+      "licensing_status": "美國政府公開資訊（public domain）",
+      "parser": "treasury_csv",
+      "parser_version": "1.0",
+      "topic": "rates",
+      "verification": "2026-12-19 以 WebFetch 讀取 2026 年 CSV：欄位 Date,1 Mo,…,30 Yr，最新 12/18/2026"
+    },
+    {
+      "source_id": "nyfed_api",
+      "priority": 1,
+      "institution": "Federal Reserve Bank of New York",
+      "country": "US",
+      "source_type": "json",
+      "endpoint": "https://markets.newyorkfed.org/api/rates/unsecured/effr/last/{series}.json",
+      "update_frequency": "daily",
+      "poll_minutes": 360,
+      "rate_limit": "每日數次以內",
+      "authorization_requirements": "無（不需金鑰）",
+      "licensing_status": "紐約聯準銀行參考利率，可引用並註明出處",
+      "parser": "nyfed_json",
+      "parser_version": "1.0",
+      "topic": "rates",
+      "verification": "紐約聯準銀行 Markets Data API 公開端點，待首次排程確認"
+    },
+    {
+      "source_id": "bls_api",
+      "priority": 1,
+      "institution": "U.S. Bureau of Labor Statistics",
+      "country": "US",
+      "source_type": "json",
+      "endpoint": "https://api.bls.gov/publicAPI/v1/timeseries/data/",
+      "update_frequency": "monthly",
+      "poll_minutes": 360,
+      "rate_limit": "每日數次以內",
+      "authorization_requirements": "無（不需金鑰）",
+      "licensing_status": "美國政府公開資訊（public domain）；v1 不需金鑰，每日請求次數有限，本站每 12 小時最多一次",
+      "parser": "bls_json",
+      "parser_version": "1.0",
+      "topic": "rates",
+      "verification": "BLS Public Data API v1 公開端點，待首次排程確認"
+    },
+    {
+      "source_id": "ecb_data",
+      "priority": 2,
+      "institution": "European Central Bank",
+      "country": "EU",
+      "source_type": "csv",
+      "endpoint": "https://data-api.ecb.europa.eu/service/data/FM/D.U2.EUR.4F.KR.DFR.LEV",
+      "update_frequency": "daily",
+      "poll_minutes": 360,
+      "rate_limit": "每日數次以內",
+      "authorization_requirements": "無（不需金鑰）",
+      "licensing_status": "ECB 統計資料可再利用並註明出處",
+      "parser": "ecb_csv",
+      "parser_version": "1.0",
+      "topic": "rates",
+      "verification": "ECB Data Portal SDMX 端點，待首次排程確認"
+    },
+    {
+      "source_id": "boc_valet",
+      "priority": 2,
+      "institution": "Bank of Canada",
+      "country": "CA",
+      "source_type": "json",
+      "endpoint": "https://www.bankofcanada.ca/valet/observations/V39079/json",
+      "update_frequency": "event",
+      "poll_minutes": 360,
+      "rate_limit": "每日數次以內",
+      "authorization_requirements": "無（不需金鑰）",
+      "licensing_status": "Bank of Canada 資料使用條款（註明出處）",
+      "parser": "boc_json",
+      "parser_version": "1.0",
+      "topic": "rates",
+      "verification": "Valet API 公開端點，待首次排程確認"
+    },
+    {
+      "source_id": "rba_csv",
+      "priority": 2,
+      "institution": "Reserve Bank of Australia",
+      "country": "AU",
+      "source_type": "csv",
+      "endpoint": "https://www.rba.gov.au/statistics/tables/csv/f1.1-data.csv",
+      "update_frequency": "event",
+      "poll_minutes": 360,
+      "rate_limit": "每日數次以內",
+      "authorization_requirements": "無（不需金鑰）",
+      "licensing_status": "RBA 網站內容 CC BY 4.0",
+      "parser": "rba_csv",
+      "parser_version": "1.0",
+      "topic": "rates",
+      "verification": "RBA 統計表 F1.1 CSV，待首次排程確認"
+    },
+    {
+      "source_id": "boe_iadb",
+      "priority": 2,
+      "institution": "Bank of England",
+      "country": "UK",
+      "source_type": "csv",
+      "endpoint": "https://www.bankofengland.co.uk/boeapps/database/_iadb-fromshowcolumns.asp",
+      "update_frequency": "event",
+      "poll_minutes": 360,
+      "rate_limit": "每日數次以內",
+      "authorization_requirements": "無（不需金鑰）",
+      "licensing_status": "Bank of England 資料使用條款（註明出處）",
+      "parser": "boe_csv",
+      "parser_version": "1.0",
+      "topic": "rates",
+      "verification": "BoE Interactive Database CSV 匯出，待首次排程確認"
     }
   ],
   "indicators": [
@@ -431,15 +556,16 @@
       "unit": "%",
       "kind": "level",
       "freq": "monthly",
-      "source_id": "fred_csv",
-      "series": [
-        "CPIAUCSL"
-      ],
-      "origin": "U.S. BLS（經 FRED）",
+      "source_id": "bls_api",
+      "origin": "U.S. BLS（BLS 官方 API；FRED 為備援）",
       "page": "https://fred.stlouisfed.org/series/CPIAUCSL",
       "transform": "yoy",
       "explain": "消費者物價指數相較去年同月的漲幅。注意：聯準會的 2% 通膨目標是用 PCE 物價指數衡量，不是 CPI；CPI 公布較早、走勢與 PCE 相近，市場常拿來預估 PCE，兩者數字通常不同。",
-      "release": "BLS 每月中旬公布上月資料"
+      "release": "BLS 每月中旬公布上月資料",
+      "bls": "CUSR0000SA0",
+      "fallback_series": [
+        "CPIAUCSL"
+      ]
     },
     {
       "id": "us_pce",
@@ -463,15 +589,16 @@
       "unit": "%",
       "kind": "level",
       "freq": "monthly",
-      "source_id": "fred_csv",
-      "series": [
-        "UNRATE"
-      ],
-      "origin": "U.S. BLS（經 FRED）",
+      "source_id": "bls_api",
+      "origin": "U.S. BLS（BLS 官方 API；FRED 為備援）",
       "page": "https://fred.stlouisfed.org/series/UNRATE",
       "transform": "level",
       "explain": "勞動市場冷熱的核心指標；失業率上升通常增加降息討論。",
-      "release": "BLS 每月第一個週五公布"
+      "release": "BLS 每月第一個週五公布",
+      "bls": "LNS14000000",
+      "fallback_series": [
+        "UNRATE"
+      ]
     },
     {
       "id": "us_payrolls",
@@ -479,15 +606,16 @@
       "unit": "千人",
       "kind": "level",
       "freq": "monthly",
-      "source_id": "fred_csv",
-      "series": [
-        "PAYEMS"
-      ],
-      "origin": "U.S. BLS（經 FRED）",
+      "source_id": "bls_api",
+      "origin": "U.S. BLS（BLS 官方 API；FRED 為備援）",
       "page": "https://fred.stlouisfed.org/series/PAYEMS",
       "transform": "diff",
       "explain": "非農業部門就業人數較上月的增減（千人）。數字會在後續月份修訂，本站保留修訂版本。",
-      "release": "BLS 每月第一個週五公布"
+      "release": "BLS 每月第一個週五公布",
+      "bls": "CES0000000001",
+      "fallback_series": [
+        "PAYEMS"
+      ]
     },
     {
       "id": "us_10y",
@@ -495,15 +623,16 @@
       "unit": "%",
       "kind": "level",
       "freq": "daily",
-      "source_id": "fred_csv",
-      "series": [
-        "DGS10"
-      ],
-      "origin": "U.S. Treasury（經 FRED）",
-      "page": "https://fred.stlouisfed.org/series/DGS10",
+      "source_id": "treasury_csv",
+      "origin": "U.S. Treasury（Daily Treasury Par Yield Curve Rates）",
+      "page": "https://home.treasury.gov/policy-issues/financing-the-government/interest-rate-statistics",
       "transform": "level",
       "explain": "全球長期資金成本的參考指標，也影響美元資產與債券價格。",
-      "release": "每個美國交易日收盤後更新"
+      "release": "每個美國交易日收盤後更新",
+      "tenor": "10Y",
+      "fallback_series": [
+        "DGS10"
+      ]
     },
     {
       "id": "tw_cpi",
@@ -585,16 +714,17 @@
       "unit": "%",
       "kind": "level",
       "freq": "daily",
-      "source_id": "fred_csv",
-      "series": [
-        "DGS3MO"
-      ],
-      "origin": "U.S. Treasury（經 FRED）",
-      "page": "https://fred.stlouisfed.org/series/DGS3MO",
+      "source_id": "treasury_csv",
+      "origin": "U.S. Treasury（Daily Treasury Par Yield Curve Rates）",
+      "page": "https://home.treasury.gov/policy-issues/financing-the-government/interest-rate-statistics",
       "transform": "level",
       "group": "curve",
       "explain": "短天期公債殖利率，貼近聯邦資金利率，反映市場對近期政策利率的預期。",
-      "release": "每個美國交易日收盤後更新"
+      "release": "每個美國交易日收盤後更新",
+      "tenor": "3M",
+      "fallback_series": [
+        "DGS3MO"
+      ]
     },
     {
       "id": "us_2y",
@@ -602,16 +732,17 @@
       "unit": "%",
       "kind": "level",
       "freq": "daily",
-      "source_id": "fred_csv",
-      "series": [
-        "DGS2"
-      ],
-      "origin": "U.S. Treasury（經 FRED）",
-      "page": "https://fred.stlouisfed.org/series/DGS2",
+      "source_id": "treasury_csv",
+      "origin": "U.S. Treasury（Daily Treasury Par Yield Curve Rates）",
+      "page": "https://home.treasury.gov/policy-issues/financing-the-government/interest-rate-statistics",
       "transform": "level",
       "group": "curve",
       "explain": "對聯準會未來一兩年利率路徑最敏感的天期。",
-      "release": "每個美國交易日收盤後更新"
+      "release": "每個美國交易日收盤後更新",
+      "tenor": "2Y",
+      "fallback_series": [
+        "DGS2"
+      ]
     },
     {
       "id": "us_30y",
@@ -619,16 +750,84 @@
       "unit": "%",
       "kind": "level",
       "freq": "daily",
-      "source_id": "fred_csv",
-      "series": [
-        "DGS30"
-      ],
-      "origin": "U.S. Treasury（經 FRED）",
-      "page": "https://fred.stlouisfed.org/series/DGS30",
+      "source_id": "treasury_csv",
+      "origin": "U.S. Treasury（Daily Treasury Par Yield Curve Rates）",
+      "page": "https://home.treasury.gov/policy-issues/financing-the-government/interest-rate-statistics",
       "transform": "level",
       "group": "curve",
       "explain": "超長天期資金成本，受通膨預期與財政供給影響。",
-      "release": "每個美國交易日收盤後更新"
+      "release": "每個美國交易日收盤後更新",
+      "tenor": "30Y",
+      "fallback_series": [
+        "DGS30"
+      ]
+    },
+    {
+      "id": "us_1y",
+      "name": "美國 1 年期公債殖利率",
+      "unit": "%",
+      "kind": "level",
+      "freq": "daily",
+      "source_id": "treasury_csv",
+      "tenor": "1Y",
+      "fallback_series": [
+        "DGS1"
+      ],
+      "origin": "U.S. Treasury（Daily Treasury Par Yield Curve Rates）",
+      "page": "https://home.treasury.gov/policy-issues/financing-the-government/interest-rate-statistics",
+      "transform": "level",
+      "explain": "美國財政部每日公布的名目固定期限殖利率（收盤後資料，非盤中行情）。",
+      "release": "美東交易日收盤後公布（約台灣時間隔日清晨）"
+    },
+    {
+      "id": "us_5y",
+      "name": "美國 5 年期公債殖利率",
+      "unit": "%",
+      "kind": "level",
+      "freq": "daily",
+      "source_id": "treasury_csv",
+      "tenor": "5Y",
+      "fallback_series": [
+        "DGS5"
+      ],
+      "origin": "U.S. Treasury（Daily Treasury Par Yield Curve Rates）",
+      "page": "https://home.treasury.gov/policy-issues/financing-the-government/interest-rate-statistics",
+      "transform": "level",
+      "explain": "美國財政部每日公布的名目固定期限殖利率（收盤後資料，非盤中行情）。",
+      "release": "美東交易日收盤後公布（約台灣時間隔日清晨）"
+    },
+    {
+      "id": "us_20y",
+      "name": "美國 20 年期公債殖利率",
+      "unit": "%",
+      "kind": "level",
+      "freq": "daily",
+      "source_id": "treasury_csv",
+      "tenor": "20Y",
+      "fallback_series": [
+        "DGS20"
+      ],
+      "origin": "U.S. Treasury（Daily Treasury Par Yield Curve Rates）",
+      "page": "https://home.treasury.gov/policy-issues/financing-the-government/interest-rate-statistics",
+      "transform": "level",
+      "explain": "美國財政部每日公布的名目固定期限殖利率（收盤後資料，非盤中行情）。",
+      "release": "美東交易日收盤後公布（約台灣時間隔日清晨）"
+    },
+    {
+      "id": "us_effr",
+      "name": "美國有效聯邦基金利率（EFFR）",
+      "unit": "%",
+      "kind": "level",
+      "freq": "daily",
+      "source_id": "nyfed_api",
+      "origin": "Federal Reserve Bank of New York",
+      "page": "https://www.newyorkfed.org/markets/reference-rates/effr",
+      "transform": "level",
+      "fallback_series": [
+        "EFFR"
+      ],
+      "explain": "銀行間隔夜聯邦資金交易的成交量加權中位數，由紐約聯準銀行每個營業日上午公布前一日數值。它應落在 FOMC 目標區間內，是觀察政策利率實際傳導的指標；與 FOMC 設定的目標區間不同。",
+      "release": "紐約聯準銀行每營業日 09:00（美東）公布前一營業日數值"
     },
     {
       "id": "us_10y2y",
@@ -636,16 +835,17 @@
       "unit": "百分點",
       "kind": "level",
       "freq": "daily",
-      "source_id": "fred_csv",
-      "series": [
-        "T10Y2Y"
-      ],
-      "origin": "Federal Reserve Bank of St. Louis（FRED）",
-      "page": "https://fred.stlouisfed.org/series/T10Y2Y",
+      "source_id": "treasury_csv",
+      "origin": "本站以財政部同日 10 年期與 2 年期殖利率相減",
+      "page": "https://finance.simonhc.com/rates/treasury/",
       "transform": "level",
       "group": "curve",
       "explain": "10 年期減 2 年期殖利率。為負值稱為『殖利率曲線倒掛』，歷史上常出現在景氣放緩之前，但不是精準的衰退時鐘。",
-      "release": "每個美國交易日收盤後更新"
+      "release": "每個美國交易日收盤後更新",
+      "tenor": "10Y-2Y",
+      "fallback_series": [
+        "T10Y2Y"
+      ]
     },
     {
       "id": "tw_interbank",

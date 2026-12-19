@@ -110,3 +110,9 @@ def fetch(url: str, *, timeout: int = 30, retries: int = 3, accept: str = "*/*",
             last = f"{type(e).__name__}: {e}"
         time.sleep(min(30, 2 ** attempt))
     raise FetchError(f"{url} → {last}")
+
+
+def pct(v: float) -> str:
+    """百分比精確顯示：至少 2 位小數，有第 3 位時保留（2.125 → 2.125%，不四捨五入成 2.13%）。"""
+    r = round(float(v), 3)
+    return f"{r:.3f}%" if abs(round(r * 100) - r * 100) > 1e-6 else f"{r:.2f}%"

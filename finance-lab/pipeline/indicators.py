@@ -35,8 +35,13 @@ def _monthly_last(obs):
 
 
 def fetch_fred(series: list[str], start: str) -> dict:
-    raw = fetch(FRED.format(series=",".join(series), start=start), accept="text/csv")
-    return parsers.fred_csv(raw)
+    try:
+        out = parsers.fred_csv(fetch(FRED.format(series=",".join(series), start=start), accept="text/csv"))
+    except (FetchError, ValueError) as e:
+        record("fred_csv", False, str(e))
+        raise
+    record("fred_csv", True)
+    return out
 
 
 CODES = {"cbc_fx_api": "央行 OpenData FTDOpenData_Day（備援 FRED DEXTAUS）", "cbc_press": "央行新聞稿附表：五大銀行新承做放款利率—購屋貸款",
@@ -45,6 +50,12 @@ CODES = {"cbc_fx_api": "央行 OpenData FTDOpenData_Day（備援 FRED DEXTAUS）
 
 
 def code_of(ind: dict) -> str:
+    if ind["source_id"] == "treasury_csv":
+        return f'U.S. Treasury Par Yield Curve：{ind["tenor"]}（備援 FRED {", ".join(ind.get("fallback_series") or [])}）'
+    if ind["source_id"] == "bls_api":
+        return f'BLS {ind["bls"]}（備援 FRED {", ".join(ind.get("fallback_series") or [])}）'
+    if ind["source_id"] == "nyfed_api":
+        return "NY Fed EFFR（備援 FRED EFFR）"
     if ind["source_id"] == "fred_csv":
         return "FRED " + ", ".join(ind["series"])
     if ind.get("csv"):
@@ -79,7 +90,27 @@ def build_one(ind: dict, prev: dict | None) -> dict:
         out.update(status="pending", note="機器可讀的官方端點尚未完成驗證，暫不顯示數值（見 BLOCKERS.md）。")
         return out
     sid = ind["source_id"]
-    if sid == "fred_csv":
+    if sid == "fred_csv" and ind["id"] == "fed_target":
+        # 政策決議以 Federal Reserve 官方 FOMC 聲明為主來源；FRED 只提供歷史序列。FRED 失敗時沿用既有歷史並套用最新聲明。
+        try:
+            data = fetch_fred(ind["series"], start)
+        except (FetchError, ValueError):
+            if not (prev and prev.get("history")):
+                raise
+            out.update(value=prev["value"], period=prev["period"], history=prev["history"], origin="Federal Reserve FOMC 聲明（歷史序列：FRED，暫時無法連線）")
+            _apply_fomc(out)
+            data = None
+        if data is None:
+            pass
+        else:
+            lo = [(d, v) for d, v in data[ind["series"][0]] if v is not None]
+            hi = dict((d, v) for d, v in data[ind["series"][1]] if v is not None)
+            pts = [(d, v, hi.get(d)) for d, v in lo if hi.get(d) is not None]
+            changes = [p for i, p in enumerate(pts) if i == 0 or (p[1], p[2]) != (pts[i - 1][1], pts[i - 1][2])]
+            last = pts[-1]
+            out.update(value=[last[1], last[2]], period=last[0], history=[{"date": d, "lo": a, "hi": b} for d, a, b in changes[-24:]])
+            _apply_fomc(out)
+    elif sid == "fred_csv":
         data = fetch_fred(ind["series"], start)
         if ind["kind"] == "range":
             lo = [(d, v) for d, v in data[ind["series"][0]] if v is not None]
@@ -103,6 +134,39 @@ def build_one(ind: dict, prev: dict | None) -> dict:
                 hist = _diff(hist)
             last = hist[-1] if ind["freq"] != "daily" else last
             out.update(value=last[1], period=last[0], history=[{"date": d, "v": v} for d, v in hist[-36:]])
+    elif sid == "treasury_csv":
+        from .rates import TENORS
+        tr = load("treasury.json", {})
+        if not tr.get("rows"):
+            raise ValueError("treasury.json 尚無資料")
+        idx = {t: i + 1 for i, t in enumerate(TENORS)}
+        if "-" in ind["tenor"]:
+            a, b = ind["tenor"].split("-")
+            obs = [(r[0], round(r[idx[a]] - r[idx[b]], 2)) for r in tr["rows"] if r[idx[a]] is not None and r[idx[b]] is not None]
+        else:
+            obs = [(r[0], r[idx[ind["tenor"]]]) for r in tr["rows"] if r[idx[ind["tenor"]]] is not None]
+        if not obs:
+            raise ValueError(f"treasury.json 沒有 {ind['tenor']} 資料")
+        out.update(value=obs[-1][1], period=obs[-1][0], source_url=tr.get("source_url"), data_source=tr.get("source"),
+                   history=[{"date": d, "v": v} for d, v in _monthly_last(obs)[-36:]])
+        if tr.get("status") in ("delayed", "source_error"):
+            out["note"] = f"財政部資料最新為 {tr['last_date']}（預期 {tr['expected_date']}）。"
+    elif sid == "bls_api":
+        from .rates import bls
+        obs = (bls({}) or {}).get(ind["bls"]) or []
+        if len(obs) < 13:
+            obs = [(d, v) for d, v in fetch_fred(ind["fallback_series"], start)[ind["fallback_series"][0]] if v is not None]
+            out["origin"] = ind["origin"].replace("BLS 官方 API；FRED 為備援", "經 FRED；BLS 官方 API 暫時無法取得")
+        hist = _yoy(obs) if ind["transform"] == "yoy" else _diff(obs) if ind["transform"] == "diff" else obs
+        out.update(value=hist[-1][1], period=hist[-1][0], history=[{"date": d, "v": v} for d, v in hist[-36:]])
+    elif sid == "nyfed_api":
+        from .rates import effr
+        e = effr()
+        if not e:
+            obs = [(d, v) for d, v in fetch_fred(ind["fallback_series"], start)[ind["fallback_series"][0]] if v is not None]
+            e = {"value": obs[-1][1], "period": obs[-1][0], "history": [{"date": d, "v": v} for d, v in obs]}
+            out["origin"] = "FRED（紐約聯準銀行 EFFR；官方 API 暫時無法取得）"
+        out.update(value=e["value"], period=e["period"], history=[{"date": d, "v": v} for d, v in _monthly_last([(h["date"], h["v"]) for h in e["history"]])[-36:]])
     elif sid == "cbc_rates_page":
         try:
             rows = parsers.cbc_rates_html(fetch("https://www.cbc.gov.tw/tw/lp-370-1.html", accept="text/html"))
@@ -185,6 +249,11 @@ def is_stale(ind: dict) -> bool:
 
 
 def run() -> dict:
+    from . import rates
+    try:
+        rates.treasury()  # 先更新美債資料，供下方殖利率指標與利差使用
+    except Exception as e:  # noqa: BLE001
+        log("rates", "error", f"美國公債：{type(e).__name__}: {e}")
     prev = {i["id"]: i for i in load("indicators.json", {"items": []})["items"] if i.get("id")}
     items, ok, bad = [], 0, 0
     for ind in REG["indicators"]:
@@ -193,11 +262,13 @@ def run() -> dict:
             if x.get("status") == "ok":
                 ok += 1
                 x["stale"] = is_stale({**x, **({"stale_days": ind["stale_days"]} if "stale_days" in ind else {})})
-                record(ind["source_id"], True)
+                if ind["source_id"] not in ("treasury_csv", "bls_api", "nyfed_api", "fred_csv"):  # 這些來源由擷取函式自行記錄健康狀態（避免用快取成功覆蓋實際連線失敗）
+                    record(ind["source_id"], True)
             items.append(x)
         except Exception as e:  # noqa: BLE001 —— 單一指標失敗不影響其他指標
             bad += 1
-            record(ind["source_id"], False, str(e))
+            if ind["source_id"] not in ("treasury_csv", "bls_api", "nyfed_api", "fred_csv"):
+                record(ind["source_id"], False, str(e))
             p = prev.get(ind["id"])
             if p and p.get("value") is not None:
                 p = {**p, "status": "stale", "error_at": iso(), "note": "最新一次擷取失敗，顯示上一次成功取得的資料。"}
@@ -206,6 +277,10 @@ def run() -> dict:
                 items.append({**{k: ind[k] for k in ("id", "name", "unit", "kind", "freq", "origin", "page", "explain")}, "status": "error", "note": "尚未取得資料。"})
             log("indicators", "error", f"{ind['id']}: {e}")
     save("indicators.json", {"updated_at": iso(), "items": items})
+    try:
+        rates.central_banks({i["id"]: i for i in items if i.get("id")})
+    except Exception as e:  # noqa: BLE001
+        log("rates", "error", f"全球央行：{type(e).__name__}: {e}")
     log("indicators", "ok" if bad == 0 else "partial", f"成功 {ok}、失敗 {bad}")
     try:  # 每次擷取後重新產生數據查證報告
         from . import data_report

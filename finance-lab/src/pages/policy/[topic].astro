@@ -3,7 +3,8 @@ import Base from '../../layouts/Base.astro';
 import EventList from '../../components/EventList.astro';
 import Chart from '../../components/Chart.astro';
 import Subscribe from '../../components/Subscribe.astro';
-import { eventsBy, ind, fmtValue, fmtDT, calendar, queue } from '../../lib/data';
+import CreditControl from '../../components/CreditControl.astro';
+import { eventsBy, ind, fmtValue, fmtDT, calendar, queue, pct, effective } from '../../lib/data';
 export function getStaticPaths() { return ['fed', 'cbc', 'fsc'].map((topic) => ({ params: { topic } })); }
 const { topic } = Astro.params as { topic: 'fed' | 'cbc' | 'fsc' };
 const META = {
@@ -29,10 +30,11 @@ const cal = calendar.filter((c) => (topic === 'fed' ? c.institution === 'Federal
     {i && (
       <div class="grid g2" style="align-items:start">
         <div class={`kpi ${i.status !== 'ok' ? 'pending' : ''}`}><div class="k">{i.name}</div><div class="v">{fmtValue(i)}</div>
-          <div class="d">{topic === 'cbc' && i.extra ? `擔保放款融通利率 ${i.extra.secured}%、短期融通利率 ${i.extra.short}%・最近一次調整 ${i.period}` : `資料日期 ${i.period}`}<br />來源：<a href={i.page} rel="noopener external" target="_blank">{i.origin}</a>・擷取 {fmtDT(i.fetched_at)}</div></div>
+          <div class="d">{topic === 'cbc' && i.extra ? `擔保放款融通利率 ${pct(i.extra.secured)}、短期融通利率 ${pct(i.extra.short)}・自 ${effective(i)} 起適用` : `資料日期 ${i.period}`}<br />來源：<a href={i.page} rel="noopener external" target="_blank">{i.origin}</a>・擷取 {fmtDT(i.fetched_at)}</div></div>
         {i.history?.length > 1 && <Chart title={`${i.name}歷史變動`} type="line" unit="%" labels={i.history.map((h: any) => h.date)} series={i.kind === 'range' ? [{ name: '下限', values: i.history.map((h: any) => h.lo) }, { name: '上限', values: i.history.map((h: any) => h.hi) }] : [{ name: i.name, values: i.history.map((h: any) => h.v) }]} note={`資料來源：${i.origin}；每次調整一個資料點。`} height={220} />}
       </div>
     )}
+    {topic === 'cbc' && <div style="margin-top:22px"><CreditControl /></div>}
     <h2>怎麼看</h2><ul>{META.explain.map((x) => <li>{x}</li>)}</ul>
     {cal.length > 0 && <><h2>會議日程</h2><div class="tablewrap"><table><thead><tr><th>日期</th><th>事件</th><th>說明</th></tr></thead><tbody>{cal.map((c) => <tr><td>{c.start ? `${c.start}～` : ''}{c.date}</td><td>{c.title}</td><td class="hint">{c.note}</td></tr>)}</tbody></table></div></>}
     <h2>最新官方公告</h2>
