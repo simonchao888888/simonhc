@@ -1,10 +1,10 @@
 {
  "_說明": "樂居（leju.com.tw）建案頁公開顯示的摘要數字，只放在建案頁旁邊供參考並附連結；本站所有統計以內政部實價登錄開放資料為準。由編輯部人工到樂居建案頁核對（樂居有防機器人機制，不做自動抓取）。",
- "checked": "2026-11-26",
+ "checked": "2026-12-19",
  "items": {
   "county|竹北市|時華": {
    "url": "https://www.leju.com.tw/community/Lbfe156085d3afe",
-   "n": 202,
+   "n": 206,
    "sold": 202,
    "total": 415,
    "avg1y": 92.55,
@@ -31,29 +31,28 @@
   },
   "county|竹北市|品聚賦格": {
    "url": "https://www.leju.com.tw/community/Ld901547722b123",
-   "n": 73,
-   "sold": 73,
+   "n": 86,
    "total": 87,
-   "avg1y": 54.93,
+   "avg1y": 54.76,
    "max": 58.25,
-   "min": 51.6
+   "min": 51.59
   },
   "county|竹東鎮|森藴": {
    "url": "https://www.leju.com.tw/community/Lddc155018cf4dc",
-   "n": 220,
-   "sold": 220,
+   "n": 250,
+   "sold": 250,
    "total": 644,
-   "avg1y": 52.79,
+   "avg1y": 52.89,
    "max": 58.87,
    "min": 47.51
   },
   "county|竹東鎮|富宇東方大境": {
    "url": "https://www.leju.com.tw/community/Lcde1452211e406",
-   "n": 191,
-   "sold": 191,
+   "n": 195,
+   "sold": 195,
    "total": 398,
-   "avg1y": 51.51,
-   "max": 61.43,
+   "avg1y": 51.65,
+   "max": 61.44,
    "min": 47.35
   },
   "city|新竹市|益展心築湛": {
@@ -66,43 +65,47 @@
   },
   "city|新竹市|鉑翡": {
    "url": "https://www.leju.com.tw/community/L1ac1495605a1f1",
-   "n": 94,
-   "sold": 94,
+   "n": 111,
+   "sold": 111,
    "total": 169,
-   "avg1y": 78.13,
-   "max": 83.7,
-   "min": 68.97
+   "avg1y": 78.25,
+   "max": 83.71,
+   "min": 68.98
   },
   "city|新竹市|春福承曦": {
    "url": "https://www.leju.com.tw/community/L124143010e2c91",
-   "n": 229,
-   "sold": 229,
+   "n": 231,
+   "sold": 231,
    "total": 300,
-   "avg1y": 69.2,
-   "max": 72.25,
-   "min": 56.66
+   "avg1y": 68.54,
+   "max": 72.24,
+   "min": 56.65
   },
   "city|新竹市|富宇-天雋": {
    "url": "https://www.leju.com.tw/community/L6351264368bb29",
    "n": 181,
    "sold": 181,
    "total": 257,
-   "avg1y": 79.21,
-   "max": 89.88,
+   "avg1y": 78.56,
+   "max": 89.87,
    "min": 68.81
   },
   "city|新竹市|富宇-天闊": {
    "url": "https://www.leju.com.tw/community/Le3d144695cb3a1",
-   "n": 83,
-   "total": 201
+   "n": 85,
+   "total": 201,
+   "sold": 85,
+   "avg1y": 48.86,
+   "max": 53.49,
+   "min": 43.71
   },
   "city|新竹市|利晉曙光": {
    "url": "https://www.leju.com.tw/community/Lda3138572cda94",
-   "n": 183,
+   "n": 185,
    "total": 189,
-   "avg": 65.62,
-   "max": 73,
-   "min": 56.21
+   "max": 75.01,
+   "min": 56.21,
+   "avg1y": 75.01
   },
   "city|新竹市|大任天澄": {
    "url": "https://www.leju.com.tw/community/L6cd141649ccb78",
@@ -182,11 +185,11 @@
   },
   "county|新豐鄉|富宇-大景": {
    "url": "https://www.leju.com.tw/community/L9fb15052416b18",
-   "n": 22,
-   "sold": 22,
+   "n": 38,
+   "sold": 38,
    "total": 403,
-   "avg1y": 35.61,
-   "max": 37.6,
+   "avg1y": 35.84,
+   "max": 37.61,
    "min": 32.28
   }
  }
