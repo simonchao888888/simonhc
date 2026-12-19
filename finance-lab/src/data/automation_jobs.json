@@ -3499,5 +3499,17 @@
     "changed": false
    }
   }
+ },
+ {
+  "at": "2026-12-19T22:23:59+08:00",
+  "stage": "indicators",
+  "day": "2026-12-19",
+  "ok": true,
+  "results": {
+   "indicators": {
+    "ok": 22,
+    "bad": 1
+   }
+  }
  }
 ]

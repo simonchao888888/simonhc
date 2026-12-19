@@ -2364,5 +2364,26 @@
   "job": "media",
   "status": "ok",
   "msg": "新聞圖片配對 95 則：banking 20、bonds 3、insurance 2、policy 61、realestate 2、stocks 6、tech 1"
+ },
+ {
+  "at": "2026-12-19T22:23:34+08:00",
+  "env": "production",
+  "job": "rates",
+  "status": "ok",
+  "msg": "美國公債 2741 個交易日，最新 2026-12-18（ok）"
+ },
+ {
+  "at": "2026-12-19T22:23:36+08:00",
+  "env": "production",
+  "job": "indicators",
+  "status": "error",
+  "msg": "us_pce: https://fred.stlouisfed.org/graph/fredgraph.csv?id=PCEPI&cosd=2020-01-01 → HTTP 403"
+ },
+ {
+  "at": "2026-12-19T22:23:59+08:00",
+  "env": "production",
+  "job": "indicators",
+  "status": "partial",
+  "msg": "成功 22、失敗 1"
  }
 ]
