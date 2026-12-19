@@ -887,104 +887,154 @@
    "studio microphone"
   ],
   "a1219:r-digital-savings": [
-   "online banking smartphone app",
-   "mobile banking app phone hand",
-   "piggy bank coins savings"
+   "mobile banking",
+   "piggy bank",
+   "smartphone payment app"
   ],
   "a1219:r-p2p-lending": [
-   "loan agreement contract signing pen",
-   "personal loan paperwork calculator",
-   "money lending contract documents"
+   "signing contract",
+   "loan agreement",
+   "contract pen"
   ],
   "a1219:k-corporate-dormitory": [
-   "workers dormitory building modern",
-   "staff dormitory building China Taiwan",
-   "bunk bed dormitory room"
+   "dormitory building",
+   "workers dormitory",
+   "dormitory room bunk"
   ],
   "a1219:k-business-center": [
-   "office reception desk modern lobby",
-   "serviced office reception",
-   "business center office interior"
+   "reception desk office",
+   "office lobby reception",
+   "serviced office"
   ],
   "a1219:k-cloud-kitchen": [
-   "commercial kitchen stainless steel restaurant",
-   "professional restaurant kitchen empty",
-   "industrial kitchen equipment"
+   "commercial kitchen",
+   "restaurant kitchen",
+   "industrial kitchen"
   ],
   "a1219:k-office-factory-rental": [
-   "Neihu Technology Park building",
-   "industrial office building Taiwan",
-   "Hsinchu Science Park building"
+   "Neihu Technology Park",
+   "Hsinchu Science Park building",
+   "Nangang Software Park"
   ],
   "a1219:k-billboard-wall": [
-   "blank billboard building wall",
-   "empty billboard rooftop",
-   "blank advertising billboard city"
+   "blank billboard",
+   "empty billboard",
+   "billboard building wall"
   ],
   "a1219:r-mini-storage": [
-   "self storage units corridor",
-   "self storage facility doors",
-   "storage unit roll-up doors"
+   "self storage",
+   "storage units doors",
+   "self storage corridor"
   ],
   "a1219:k-game-console-rental": [
-   "video game controller gamepad",
-   "game controllers joystick",
-   "retro video game console controller"
+   "gamepad",
+   "game controller",
+   "joystick controller"
   ],
   "a1219:k-lens-rental": [
-   "camera lenses collection",
-   "photographic lenses row",
-   "camera lens front glass"
+   "camera lenses",
+   "photographic lens",
+   "lenses collection camera"
   ],
   "a1219:k-gpu-compute-rental": [
-   "graphics card GPU rig",
+   "graphics card",
    "GPU mining rig",
-   "Nvidia Tesla GPU server rack"
+   "video card computer"
   ],
   "a1219:k-water-refill-station": [
-   "drinking water vending machine",
-   "water vending machine bottle refill",
-   "purified water dispenser station"
+   "water vending machine",
+   "drinking water vending",
+   "water refill station"
   ],
   "a1219:r-online-course": [
-   "video lecture recording studio equipment",
-   "online learning laptop notebook",
-   "webinar laptop desk headphones"
+   "online learning laptop",
+   "webinar",
+   "e-learning"
   ],
-  "a1219:r-line-stickers": [
-   "drawing tablet illustration stylus",
-   "digital illustration graphics tablet",
-   "emoji smileys stickers"
+  "a1219:k-line-stickers": [
+   "graphics tablet drawing",
+   "digital drawing stylus",
+   "emoji stickers"
   ],
   "a1219:r-digital-products": [
-   "laptop spreadsheet template desk",
-   "digital planner tablet stylus",
-   "tablet computer desk notebook"
+   "tablet stylus desk",
+   "laptop desk notebook",
+   "digital planner"
   ],
   "a1219:k-stock-footage": [
-   "video camera tripod landscape",
-   "cinema camera rig",
-   "professional video camera"
+   "cinema camera",
+   "professional video camera",
+   "camcorder tripod"
   ],
   "a1219:k-pa-system-rental": [
-   "loudspeakers stage concert PA",
-   "mixing console live sound",
-   "PA speaker stack"
+   "concert loudspeakers",
+   "line array speakers",
+   "mixing console"
   ],
   "a1219:k-aquaculture-facility": [
-   "fish farm ponds Taiwan",
-   "aquaculture ponds paddle wheel aerator",
-   "shrimp farm pond"
+   "aquaculture pond",
+   "fish farm Taiwan",
+   "shrimp farm"
   ],
   "a1219:k-shared-studio": [
-   "dance studio empty mirrors",
-   "art studio workshop interior",
-   "pottery studio interior"
+   "dance studio",
+   "pottery studio",
+   "artist studio interior"
   ],
   "a1219:k-car-rental": [
-   "rental cars parking lot rows",
-   "car fleet parked row",
-   "car keys rental handover"
+   "rental car parking",
+   "car fleet",
+   "parked cars row"
+  ],
+  "b1219:r-digital-savings": [
+   "intitle:\"online banking\"",
+   "intitle:\"mobile banking\"",
+   "intitle:\"internet banking\""
+  ],
+  "b1219:k-corporate-dormitory": [
+   "intitle:dormitory Taiwan",
+   "intitle:\"dormitory room\"",
+   "intitle:\"employee dormitory\""
+  ],
+  "b1219:k-business-center": [
+   "intitle:\"reception desk\" office",
+   "intitle:\"office reception\"",
+   "intitle:\"office lobby\""
+  ],
+  "b1219:k-cloud-kitchen": [
+   "intitle:\"commercial kitchen\"",
+   "intitle:\"restaurant kitchen\"",
+   "intitle:\"kitchen\" stainless steel restaurant"
+  ],
+  "b1219:k-billboard-wall": [
+   "intitle:\"blank billboard\"",
+   "intitle:\"billboard\" Taiwan building",
+   "intitle:\"empty billboard\""
+  ],
+  "b1219:r-mini-storage": [
+   "intitle:\"self storage\"",
+   "intitle:\"storage units\"",
+   "intitle:\"mini storage\""
+  ],
+  "b1219:r-online-course": [
+   "intitle:\"online learning\"",
+   "intitle:\"online course\"",
+   "intitle:\"home office\" headphones laptop"
+  ],
+  "b1219:k-pa-system-rental": [
+   "intitle:\"line array\"",
+   "intitle:\"PA speakers\"",
+   "intitle:\"mixing console\" live"
+  ],
+  "b1219:k-aquaculture-facility": [
+   "intitle:\"fish farm\" pond",
+   "intitle:aquaculture Taiwan",
+   "intitle:\"fish pond\" aerator"
+  ],
+  "b1219:k-car-rental": [
+   "intitle:\"rental cars\"",
+   "intitle:\"car rental\" parking",
+   "intitle:\"parking lot\" cars row"
   ]
  }
 }

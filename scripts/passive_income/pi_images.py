@@ -76,10 +76,16 @@ def commons_info(titles, width):
     return info
 
 
+OV_FAIL = [0]
+
+
 def openverse(q, n=4):
+    if OV_FAIL[0] >= 2:  # Openverse 匿名額度用完時不再重試，避免整批卡住數十分鐘
+        return []
     try:
-        r = jget(OPENVERSE, dict(q=q, license='cc0,pdm,by,by-sa', size='large', aspect_ratio='wide', mature='false', source='stocksnap,flickr,rawpixel', page_size=n))
+        r = json.loads(get(OPENVERSE + '?' + urllib.parse.urlencode(dict(q=q, license='cc0,pdm,by,by-sa', size='large', aspect_ratio='wide', mature='false', source='stocksnap,flickr,rawpixel', page_size=n)), tries=1))
     except Exception as e:  # noqa: BLE001
+        OV_FAIL[0] += 1
         print('  openverse skip', q, e, file=sys.stderr)
         return []
     res = []
@@ -111,7 +117,7 @@ def discover():
             titles += commons_search(q)
         titles = list(dict.fromkeys(titles))[:24]
         info = commons_info(titles, 330)  # Wikimedia 標準縮圖寬度，避免即時轉檔被限流
-        lst = [info[t] for t in titles if t in info][:6]
+        lst = [info[t] for t in titles if t in info][:8]
         ov = openverse(qs[0]) + (openverse(qs[1]) if len(qs) > 1 else [])
         time.sleep(3)
         lst += ov[:8 - len(lst)] if len(lst) < 8 else []
@@ -135,7 +141,7 @@ def discover():
                 x = 4 + i * (TW + 4)
                 try:
                     time.sleep(0.8)
-                    im = Image.open(io.BytesIO(get(c['thumb'], timeout=40))).convert('RGB')
+                    im = Image.open(io.BytesIO(get(c['thumb'], tries=2, timeout=40))).convert('RGB')
                     im = ImageOps.fit(im, (TW, TH))
                 except Exception as e:  # noqa: BLE001
                     im = Image.new('RGB', (TW, TH), '#ddd')

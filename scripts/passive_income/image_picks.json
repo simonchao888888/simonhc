@@ -184,9 +184,10 @@
    "from": "v7:r-reits"
   },
   "r-p2p-lending": {
-   "i": 4,
-   "alt": "用手機付款（情境示意）",
-   "pos": "50% 50%"
+   "i": 1,
+   "alt": "合約書與簽字筆（情境示意）",
+   "pos": "50% 50%",
+   "from": "a1219:r-p2p-lending"
   },
   "r-withdraw-4pct": {
    "i": 6,
@@ -249,10 +250,10 @@
    "from": "v7:r-telecom-tower"
   },
   "r-mini-storage": {
-   "i": 5,
-   "alt": "倉庫中的貨物（情境示意）",
+   "i": 6,
+   "alt": "成排的自助儲物間（情境示意）",
    "pos": "50% 50%",
-   "from": "c-industrial"
+   "from": "b1219:r-mini-storage"
   },
   "r-sublease-master": {
    "i": 3,
@@ -298,10 +299,10 @@
    "pos": "50% 50%"
   },
   "r-digital-products": {
-   "i": 0,
-   "alt": "電子書閱讀器（情境示意）",
+   "i": 5,
+   "alt": "桌上的筆電、咖啡與便條紙（情境示意）",
    "pos": "50% 50%",
-   "from": "v7:r-digital-products"
+   "from": "a1219:r-digital-products"
   },
   "r-stock-photo": {
    "i": 6,
@@ -353,10 +354,10 @@
    "from": "p8:student-housing"
   },
   "k-corporate-dormitory": {
-   "i": 6,
-   "alt": "簡易員工宿舍建築（歷史照片）（情境示意）",
+   "i": 3,
+   "alt": "現代宿舍房間的床與書桌（情境示意）",
    "pos": "50% 50%",
-   "from": "p8:corporate-dormitory"
+   "from": "b1219:k-corporate-dormitory"
   },
   "k-co-living": {
    "i": 6,
@@ -401,10 +402,10 @@
    "from": "p8:coworking-space"
   },
   "k-business-center": {
-   "i": 5,
-   "alt": "商務中心接待櫃台（情境示意）",
+   "i": 7,
+   "alt": "辦公室接待區的沙發座位（情境示意）",
    "pos": "50% 50%",
-   "from": "p8:office-rental"
+   "from": "b1219:k-business-center"
   },
   "k-photo-studio-rental": {
    "i": 4,
@@ -425,16 +426,16 @@
    "from": "p8:classroom-rental"
   },
   "k-cloud-kitchen": {
-   "i": 5,
-   "alt": "廚房設備（情境示意）",
+   "i": 1,
+   "alt": "配有不鏽鋼工作台的商用廚房（情境示意）",
    "pos": "50% 50%",
-   "from": "p8:cloud-kitchen"
+   "from": "b1219:k-cloud-kitchen"
   },
   "k-office-factory-rental": {
-   "i": 5,
-   "alt": "工業區辦公建築（情境示意）",
-   "pos": "50% 50%",
-   "from": "p8:office-factory-rental"
+   "i": 0,
+   "alt": "台北南港軟體園區的辦公大樓（情境示意）",
+   "pos": "50% 45%",
+   "from": "a1219:k-office-factory-rental"
   },
   "k-farmland-lease": {
    "i": 0,
@@ -455,10 +456,10 @@
    "from": "p8:industrial-land-lease"
   },
   "k-billboard-wall": {
-   "i": 7,
-   "alt": "城市街頭的廣告看板（情境示意）",
+   "i": 3,
+   "alt": "空白的廣告看板（情境示意）",
    "pos": "50% 50%",
-   "from": "p8:billboard-wall"
+   "from": "b1219:k-billboard-wall"
   },
   "k-self-service-lockers": {
    "i": 4,
@@ -467,10 +468,10 @@
    "from": "p8:self-service-lockers"
   },
   "k-shared-studio": {
-   "i": 3,
-   "alt": "排練室（情境示意）",
+   "i": 1,
+   "alt": "有大窗與工作桌的陶藝工作室（情境示意）",
    "pos": "50% 50%",
-   "from": "p8:shared-studio"
+   "from": "a1219:k-shared-studio"
   },
   "k-car-rental": {
    "i": 4,
@@ -582,9 +583,9 @@
   },
   "k-lens-rental": {
    "i": 1,
-   "alt": "攝影鏡頭（情境示意）",
+   "alt": "櫃內排列的多支攝影鏡頭（情境示意）",
    "pos": "50% 50%",
-   "from": "p8:lens-rental"
+   "from": "a1219:k-lens-rental"
   },
   "k-drone-rental": {
    "i": 7,
@@ -593,10 +594,10 @@
    "from": "p8:drone-rental"
   },
   "k-pa-system-rental": {
-   "i": 2,
-   "alt": "舞台音響設備（情境示意）",
+   "i": 3,
+   "alt": "現場演出用的數位混音台（情境示意）",
    "pos": "50% 50%",
-   "from": "p8:pa-system-rental"
+   "from": "b1219:k-pa-system-rental"
   },
   "k-lighting-rental": {
    "i": 6,
@@ -611,10 +612,10 @@
    "from": "p8:computer-rental"
   },
   "k-gpu-compute-rental": {
-   "i": 1,
-   "alt": "GPU 伺服器（情境示意）",
+   "i": 0,
+   "alt": "GPU 顯示卡（情境示意）",
    "pos": "50% 50%",
-   "from": "p8:gpu-compute-rental"
+   "from": "a1219:k-gpu-compute-rental"
   },
   "k-server-rental": {
    "i": 4,
@@ -708,7 +709,7 @@
   },
   "k-water-refill-station": {
    "i": 3,
-   "alt": "飲水販賣機（情境示意）",
+   "alt": "復古造型的氣泡水販賣機（情境示意）",
    "pos": "50% 50%",
    "from": "p8:water-refill-station"
   },
@@ -833,16 +834,16 @@
    "from": "p8:book-royalties"
   },
   "k-stock-footage": {
-   "i": 2,
-   "alt": "戶外攝影師拍攝影片（情境示意）",
+   "i": 6,
+   "alt": "架設好的專業攝影機（情境示意）",
    "pos": "50% 50%",
-   "from": "p8:stock-footage"
+   "from": "a1219:k-stock-footage"
   },
   "k-line-stickers": {
-   "i": 1,
-   "alt": "手機聊天畫面（情境示意）",
+   "i": 4,
+   "alt": "在繪圖螢幕上畫插圖（情境示意）",
    "pos": "50% 50%",
-   "from": "p8:line-stickers"
+   "from": "a1219:k-line-stickers"
   },
   "k-podcast": {
    "i": 2,
