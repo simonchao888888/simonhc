@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-20T04:38:57+08:00",
+ "generated_at": "2026-12-20T06:46:10+08:00",
  "data_as_of": "2026-12-20",
- "version": "5f1dd73b976f",
+ "version": "5d4d814ac17c",
  "inputs": {
-  "official_rows": 1462,
-  "news_items": 377,
+  "official_rows": 1463,
+  "news_items": 400,
   "registry_events": 306
  },
  "merged_pairs": [
@@ -39,6 +39,18 @@
   [
    "nfan-22122",
    "tw-2026-10-yuchi-wenwu-home-fire"
+  ],
+  [
+   "nfan-3636",
+   "tw-2018-02-zhongshan-linsen-n-co"
+  ],
+  [
+   "nfan-17684",
+   "tw-2025-01-bali-zhongshan1-co"
+  ],
+  [
+   "nfa-P19K01C1",
+   "tw-2019-11-minxiong-donghu-fire"
   ]
  ],
  "merge_pending": 0,
@@ -53,7 +65,7 @@
    "獨立新聞來源不足 2 家，B 降為 C"
   ]
  },
- "published": 2133,
+ "published": 2154,
  "review_queue": 4,
  "review_reasons": [
   "nfa-H22L09Q1: 未核准事件不得進入公開資料",
@@ -164,28 +176,28 @@
   "司法資料：待授權確認"
  ],
  "totals": {
-  "events": 2133,
-  "verified": 2047,
-  "A": 1766,
-  "B": 281,
-  "C": 86,
-  "official": 1460,
-  "news": 375,
+  "events": 2154,
+  "verified": 2059,
+  "A": 1767,
+  "B": 292,
+  "C": 95,
+  "official": 1461,
+  "news": 398,
   "registry": 306,
   "judicial": 0,
-  "deaths_official": 1954,
+  "deaths_official": 1955,
   "counties_with_events": 22,
   "counties": 22,
   "districts_with_events": 314,
   "districts": 368,
-  "located_road": 1650,
+  "located_road": 1669,
   "located_address": 306,
-  "new_this_month": 2133,
+  "new_this_month": 2154,
   "month": "2026-12",
-  "merged": 8,
-  "view_residential": 639,
-  "view_unknown_use": 1408,
-  "view_non_residential": 86,
+  "merged": 11,
+  "view_residential": 656,
+  "view_unknown_use": 1406,
+  "view_non_residential": 92,
   "judicial_cases": 0
  }
 }

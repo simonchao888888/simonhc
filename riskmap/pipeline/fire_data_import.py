@@ -1,6 +1,6 @@
 """消防署官方資料 → 標準事件。
 來源一：政府資料開放平臺「火災事件資料」（資料集 13764），每列 [年,縣市,區,路,月日,起火原因,死亡,案件編號]。
-來源二：消防署「災情訊息」公告，多一欄公告編號，起火原因欄為公告類型。"""
+來源二：消防署「災情訊息」公告，多一欄公告編號（之後補收的再多一欄收錄日），起火原因欄為公告類型。"""
 from . import location_normalizer as LN, event_classifier as EC
 DS13764 = 'https://data.gov.tw/dataset/13764'
 NOTICE = 'https://www.nfa.gov.tw/cht/index.php?code=list&flag=detail&ids=22&article_id={}'
@@ -9,6 +9,7 @@ def to_events(rows, towns, collected='2026-12-04'):
     out = []
     for r in rows:
         y, city, dist, road, md, cause, dead, no = r[:8]; art = r[8] if len(r) > 8 else None
+        got = r[9] if len(r) > 9 else collected   # 2026-12-04 之後才補進來的公告，第 10 欄記實際收錄日
         rec = LN.district(city, dist, towns)
         rd = LN.road(road)
         if art:
@@ -42,5 +43,5 @@ def to_events(rows, towns, collected='2026-12-04'):
                             f"{date}，{lab}發生{EC.TYPE_LABEL[et]}，{dead} 人死亡" + (f"（起火原因：{cause}）" if not art else f"（公告類型：{cause}）") + '。'),
             caveat=' '.join(cav), legal_status='not_determined', publication_status='published',
             sources=src, related_ids=[], tags=['arson'] if cause == '縱火' else [],
-            created_at=collected, updated_at=collected, last_verified_at=collected))
+            created_at=got, updated_at=got, last_verified_at=got))
     return out

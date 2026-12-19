@@ -84,6 +84,12 @@ class Dedupe(unittest.TestCase):
         self.assertEqual(m['last_verified_at'], max(n['last_verified_at'], o['last_verified_at'])); self.assertEqual(m['created_at'], o['created_at'])
         for changed in (dict(building_confirmed=False), dict(verification_level='C')):
             self.assertEqual(DD.merge(dict(n, **changed), o)['building_use'], 'non_residential')
+    def test_road_supplemented_caveat(self):
+        """官方紀錄沒有路段、由 B 級新聞補上時，不得留下「只能定位到行政區」的舊註記；C 級新聞不補路段，註記要保留。"""
+        n, o = self.Nw['tw-2018-02-zhongshan-linsen-n-co'], self.O['nfan-3636']
+        self.assertFalse(o['road']); self.assertIn('只能定位到行政區', o['caveat'])
+        m = DD.merge(n, o); self.assertEqual(m['location_precision'], 'road'); self.assertNotIn('只能定位到行政區', m['caveat'])
+        c = DD.merge(dict(n, verification_level='C'), o); self.assertNotEqual(c['location_precision'], 'road'); self.assertIn('只能定位到行政區', c['caveat'])
     def test_deaths_parser(self):
         self.assertEqual(DD.deaths_in_text('凌晨火警延燒違建樓層，2名女童罹難，屋主受傷。'), 2)
         self.assertEqual(DD.deaths_in_text('家人口角後縱火，造成同住8人死亡。'), 8)
