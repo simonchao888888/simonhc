@@ -236,6 +236,7 @@ SEARCH_LOG = {
 # V10：研究代理人分檔產出（gc/agent_*.py），由此統一合併；每個代理人檔案只含 SOURCES、CASES、SEARCH_LOG。
 import importlib, glob as _glob, os as _os
 SEARCH_LOG_V10 = {}
+SOURCE_ACC = {}  # 2026-12-19 起的代理人檔案以檔內 D 作為來源查證日
 import json as _json
 _cj = _os.path.join(_os.path.dirname(__file__), '..', '..', 'src', 'data', 'passive_income', 'candidates.json')
 CAND2ENTRY = {c['id']: c['entry'] for c in _json.load(open(_cj)) if c.get('entry')} if _os.path.exists(_cj) else {}
@@ -245,6 +246,7 @@ for _f in sorted(_glob.glob(_os.path.join(_os.path.dirname(__file__), 'gcases', 
     for _k, _v in getattr(_m, 'SOURCES', {}).items():
         assert _k not in SOURCES_GLOBAL, f'重複來源 {_k}（{_f}）'
         SOURCES_GLOBAL[_k] = _v
+        if getattr(_m, 'D', '') > '2026-12-13': SOURCE_ACC[_k] = _m.D
     for _c in getattr(_m, 'CASES', []):
         GLOBAL_CASES.append(_c)  # entry_id 是候選模式 id（research_entry 另對應研究頁）
     for _k, _v in getattr(_m, 'SEARCH_LOG', {}).items():
