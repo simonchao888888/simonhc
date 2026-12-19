@@ -51,4 +51,6 @@ def to_events(items, towns, default_city='新竹市', collected='2026-12-04'):
             community=e.get('community'),   # 社區名稱：只收來源報導有寫的（basis 記錄出處）
             related_ids=[], tags=['arson'] if '縱火' in e.get('kind','') else [],
             created_at=chk, updated_at=chk, last_verified_at=chk))
+        # 兩家以上報導的建物用途與消防署公告類型不一致、人工核對後以報導為準時才設（內部欄位，不公開；見 event_deduplicator.merge）
+        if e.get('building_confirmed'): out[-1]['building_confirmed'] = True
     return out

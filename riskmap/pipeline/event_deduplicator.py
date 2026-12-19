@@ -78,7 +78,9 @@ def merge(n, o):
     if n['verification_level'] == 'B' and n['location_precision'] in ('road', 'landmark') and not o['road']:
         m['road'] = n['road']; m['location_precision'] = n['location_precision']
         m['public_location_label'] = o['city_name'] + (o['district_name'] or '') + n['road']
-    if n['building_use'] != 'unknown' and m['building_use'] == 'unknown':
+    # 公告類型（例如「工廠火災」）與兩家以上獨立媒體寫的建物用途不一致，且人工核對後標記 building_confirmed，才以報導為準
+    override = n.get('building_confirmed') and n['verification_level'] == 'B'
+    if n['building_use'] != 'unknown' and (m['building_use'] == 'unknown' or override):
         m['building_use'], m['space_type'], m['residential_relevance'] = n['building_use'], n['space_type'], n['residential_relevance']
     cav = [c for c in (n['caveat'], o['caveat']) if c]
     cav = [c for c in cav if '只有單一新聞來源' not in c and '行政區依路名推定' not in c]
@@ -87,4 +89,5 @@ def merge(n, o):
     m['tags'] = sorted(set(o['tags']) | set(n['tags']))
     m['merged_from'] = [o['event_id'], n['event_id']]
     if n.get('community'): m['community'] = n['community']
+    for k in ('updated_at', 'last_verified_at'): m[k] = max(o[k], n[k])   # 補上新聞來源後，查證日期以較新的為準
     return m

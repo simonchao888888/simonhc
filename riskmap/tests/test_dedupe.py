@@ -76,6 +76,14 @@ class Dedupe(unittest.TestCase):
         pairs, _, pending = DD.resolve(self.news, self.off, dec)
         self.assertNotIn('n-2014-12-guanghua2-fire', {n['event_id'] for n, _ in pairs})
         self.assertIn('n-2014-12-guanghua2-fire', {p['news_id'] for p in pending})
+    def test_building_confirmed_override(self):
+        """公告類型與兩家報導不一致時，只有人工核對後標記 building_confirmed 的 B 級新聞才會改建物用途。"""
+        n, o = self.Nw['tw-2026-10-yuchi-wenwu-home-fire'], self.O['nfan-22122']
+        self.assertEqual((o['building_use'], o['residential_relevance']), ('non_residential', 'not_residential'))
+        m = DD.merge(n, o); self.assertEqual((m['building_use'], m['residential_relevance'], m['verification_level']), ('residential', 'confirmed', 'A'))
+        self.assertEqual(m['last_verified_at'], max(n['last_verified_at'], o['last_verified_at'])); self.assertEqual(m['created_at'], o['created_at'])
+        for changed in (dict(building_confirmed=False), dict(verification_level='C')):
+            self.assertEqual(DD.merge(dict(n, **changed), o)['building_use'], 'non_residential')
     def test_deaths_parser(self):
         self.assertEqual(DD.deaths_in_text('凌晨火警延燒違建樓層，2名女童罹難，屋主受傷。'), 2)
         self.assertEqual(DD.deaths_in_text('家人口角後縱火，造成同住8人死亡。'), 8)
