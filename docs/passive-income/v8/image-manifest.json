@@ -285,7 +285,7 @@
   "image_key": "r-p2p-lending",
   "image": "/pi-img/r-p2p-lending-640.webp",
   "kind": "research",
-  "audit_status": "GENERIC"
+  "audit_status": "PASS"
  },
  "private-credit": {
   "income_name": "私募信貸",
@@ -349,7 +349,7 @@
   "image_key": "k-corporate-dormitory",
   "image": "/pi-img/k-corporate-dormitory-640.webp",
   "kind": "photo",
-  "audit_status": "GENERIC"
+  "audit_status": "PASS"
  },
  "co-living": {
   "income_name": "共居住宅",
@@ -445,7 +445,7 @@
   "image_key": "k-business-center",
   "image": "/pi-img/k-business-center-640.webp",
   "kind": "photo",
-  "audit_status": "GENERIC"
+  "audit_status": "PASS"
  },
  "photo-studio-rental": {
   "income_name": "攝影棚出租",
@@ -477,7 +477,7 @@
   "image_key": "k-cloud-kitchen",
   "image": "/pi-img/k-cloud-kitchen-640.webp",
   "kind": "photo",
-  "audit_status": "GENERIC"
+  "audit_status": "PASS"
  },
  "office-factory-rental": {
   "income_name": "廠辦出租",
@@ -485,7 +485,7 @@
   "image_key": "k-office-factory-rental",
   "image": "/pi-img/k-office-factory-rental-640.webp",
   "kind": "photo",
-  "audit_status": "GENERIC"
+  "audit_status": "PASS"
  },
  "farmland-lease": {
   "income_name": "農地出租",
@@ -541,7 +541,7 @@
   "image_key": "k-billboard-wall",
   "image": "/pi-img/k-billboard-wall-640.webp",
   "kind": "photo",
-  "audit_status": "GENERIC"
+  "audit_status": "PASS"
  },
  "solar-site-lease": {
   "income_name": "光電場地出租（屋頂/土地租給業者）",
@@ -581,7 +581,7 @@
   "image_key": "r-mini-storage",
   "image": "/pi-img/r-mini-storage-640.webp",
   "kind": "research",
-  "audit_status": "GENERIC"
+  "audit_status": "PASS"
  },
  "self-service-lockers": {
   "income_name": "自助寄物櫃",
@@ -597,7 +597,7 @@
   "image_key": "k-shared-studio",
   "image": "/pi-img/k-shared-studio-640.webp",
   "kind": "photo",
-  "audit_status": "GENERIC"
+  "audit_status": "PASS"
  },
  "taiwan-reits": {
   "income_name": "台灣REITs",
@@ -797,7 +797,7 @@
   "image_key": "k-lens-rental",
   "image": "/pi-img/k-lens-rental-640.webp",
   "kind": "photo",
-  "audit_status": "GENERIC"
+  "audit_status": "PASS"
  },
  "drone-rental": {
   "income_name": "無人機出租",
@@ -813,7 +813,7 @@
   "image_key": "k-pa-system-rental",
   "image": "/pi-img/k-pa-system-rental-640.webp",
   "kind": "photo",
-  "audit_status": "GENERIC"
+  "audit_status": "PASS"
  },
  "lighting-rental": {
   "income_name": "燈光設備出租",
@@ -837,7 +837,7 @@
   "image_key": "k-gpu-compute-rental",
   "image": "/pi-img/k-gpu-compute-rental-640.webp",
   "kind": "photo",
-  "audit_status": "GENERIC"
+  "audit_status": "PASS"
  },
  "server-rental": {
   "income_name": "伺服器出租",
@@ -1237,7 +1237,7 @@
   "image_key": "r-digital-products",
   "image": "/pi-img/r-digital-products-640.webp",
   "kind": "research",
-  "audit_status": "GENERIC"
+  "audit_status": "PASS"
  },
  "notion-templates": {
   "income_name": "Notion 模板",
@@ -1421,7 +1421,7 @@
   "image_key": "k-stock-footage",
   "image": "/pi-img/k-stock-footage-640.webp",
   "kind": "photo",
-  "audit_status": "GENERIC"
+  "audit_status": "PASS"
  },
  "font-licensing": {
   "income_name": "字型授權",
@@ -1461,7 +1461,7 @@
   "image_key": "k-line-stickers",
   "image": "/pi-img/k-line-stickers-640.webp",
   "kind": "photo",
-  "audit_status": "GENERIC"
+  "audit_status": "PASS"
  },
  "youtube-channel": {
   "income_name": "YouTube 頻道",

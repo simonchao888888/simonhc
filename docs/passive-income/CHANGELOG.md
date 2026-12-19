@@ -9,7 +9,10 @@
   - 自助機台與能源：small-hydro、self-service-pet-wash、vending-machine、ice-vending、water-refill-station
 - 新增來源 46 個、國際與台灣案例 35 筆（全站案例 218 → 253）。網路查詢 100 次（單次執行上限）用完。
 - 更正：land-lease 三七五減租條例適用方向寫反；small-hydro 躉購費率級距；settlement-lending 移除沒有來源的 100 萬元常見資金；地上權與交割借券流程圖改成與內文一致。
-- 示意圖：全站 209 張（117 張照片、92 張流程圖）逐張看過；20 張照片與內容不符或以品牌、真人為主體，標為待換，候選圖搜尋中，另案上線。
+- 示意圖：全站 209 張（117 張照片、92 張流程圖）逐張看過；20 張照片與內容不符或以品牌、真人為主體。
+  - 已換 14 張（開放授權，作者與授權已登錄）：p2p-lending、mini-storage、digital-products、corporate-dormitory、business-center、cloud-kitchen、office-factory-rental、billboard-wall、shared-studio、lens-rental、pa-system-rental、gpu-compute-rental、stock-footage、line-stickers。
+  - 查兩輪沒有合適開放授權圖、暫留原圖 6 張：digital-savings、game-console-rental、water-refill-station（更正替代文字）、online-course、aquaculture-facility、car-rental。
+  - 管線修正：Openverse 額度用完時改為直接略過，搜尋由 60 分鐘以上縮短到約 5 分鐘。
 - 查不到（7 天內不重查）：
   - 散戶借券成交率、交割借券與標借近期成交金額、個人出借債券的公開管道、未上市公司股東實際報酬。
   - 私有建地、工業地、看板租金行情，私人地主設定地上權的成交資料。
