@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-19T20:37:20+08:00",
+ "generated_at": "2026-12-19T22:48:38+08:00",
  "data_as_of": "2026-12-19",
- "version": "1f8d165ad710",
+ "version": "7c7ebd7f020f",
  "inputs": {
   "official_rows": 1462,
-  "news_items": 295,
+  "news_items": 311,
   "registry_events": 306
  },
  "merged_pairs": [
@@ -31,6 +31,14 @@
   [
    "nfa-D19J14W1",
    "n-2019-10-nanya-fire"
+  ],
+  [
+   "nfan-22431",
+   "tw-2026-12-huwei-zhongxing-fire"
+  ],
+  [
+   "nfan-22122",
+   "tw-2026-10-yuchi-wenwu-home-fire"
   ]
  ],
  "merge_pending": 0,
@@ -43,7 +51,7 @@
    "獨立新聞來源不足 2 家，B 降為 C"
   ]
  },
- "published": 2055,
+ "published": 2069,
  "review_queue": 2,
  "review_reasons": [
   "n-2014-09-xida-fire: 未核准事件不得進入公開資料",
@@ -152,13 +160,13 @@
   "司法資料：待授權確認"
  ],
  "totals": {
-  "events": 2055,
-  "verified": 1979,
+  "events": 2069,
+  "verified": 1995,
   "A": 1768,
-  "B": 211,
-  "C": 76,
+  "B": 227,
+  "C": 74,
   "official": 1462,
-  "news": 293,
+  "news": 309,
   "registry": 306,
   "judicial": 0,
   "deaths_official": 1956,
@@ -166,14 +174,14 @@
   "counties": 22,
   "districts_with_events": 314,
   "districts": 368,
-  "located_road": 1604,
+  "located_road": 1616,
   "located_address": 306,
-  "new_this_month": 2055,
+  "new_this_month": 2069,
   "month": "2026-12",
-  "merged": 6,
-  "view_residential": 565,
+  "merged": 8,
+  "view_residential": 576,
   "view_unknown_use": 1408,
-  "view_non_residential": 82,
+  "view_non_residential": 85,
   "judicial_cases": 0
  }
 }
