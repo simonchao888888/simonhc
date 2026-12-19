@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-19T12:43:26+08:00",
+ "generated_at": "2026-12-19T14:37:28+08:00",
  "data_as_of": "2026-12-19",
- "version": "1cc434dea140",
+ "version": "3e89fd4d31ff",
  "inputs": {
   "official_rows": 1462,
-  "news_items": 211,
+  "news_items": 230,
   "registry_events": 306
  },
  "merged_pairs": [
@@ -43,7 +43,7 @@
    "獨立新聞來源不足 2 家，B 降為 C"
   ]
  },
- "published": 1971,
+ "published": 1990,
  "review_queue": 2,
  "review_reasons": [
   "n-2014-09-xida-fire: 未核准事件不得進入公開資料",
@@ -74,6 +74,8 @@
   "高雄市"
  ],
  "years": [
+  2003,
+  2006,
   2010,
   2011,
   2013,
@@ -150,27 +152,27 @@
   "司法資料：待授權確認"
  ],
  "totals": {
-  "events": 1971,
-  "verified": 1904,
+  "events": 1990,
+  "verified": 1923,
   "A": 1768,
-  "B": 136,
+  "B": 155,
   "C": 67,
   "official": 1462,
-  "news": 209,
+  "news": 228,
   "registry": 306,
   "judicial": 0,
   "deaths_official": 1956,
   "counties_with_events": 22,
   "counties": 22,
-  "districts_with_events": 313,
+  "districts_with_events": 314,
   "districts": 368,
-  "located_road": 1558,
+  "located_road": 1565,
   "located_address": 306,
-  "new_this_month": 1971,
+  "new_this_month": 1990,
   "month": "2026-12",
   "merged": 6,
-  "view_residential": 490,
-  "view_unknown_use": 1405,
+  "view_residential": 508,
+  "view_unknown_use": 1406,
   "view_non_residential": 76,
   "judicial_cases": 0
  }
