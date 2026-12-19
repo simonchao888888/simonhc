@@ -153,8 +153,9 @@
   },
   "r-digital-savings": {
    "i": 0,
-   "alt": "手機上的行動銀行（情境示意）",
-   "pos": "50% 50%"
+   "alt": "裝著零錢與紙鈔的儲蓄罐（情境示意）",
+   "pos": "50% 50%",
+   "from": "c1219:r-digital-savings"
   },
   "r-usd-deposit": {
    "i": 5,
@@ -289,9 +290,9 @@
   },
   "r-online-course": {
    "i": 0,
-   "alt": "用筆電上課與操作的學員（情境示意）",
+   "alt": "放著筆電、耳機與筆記本的書桌（情境示意）",
    "pos": "50% 50%",
-   "from": "v7:c-knowledge"
+   "from": "c1219:r-online-course"
   },
   "r-blog-affiliate": {
    "i": 7,
@@ -666,10 +667,10 @@
    "from": "p8:instrument-rental"
   },
   "k-game-console-rental": {
-   "i": 1,
-   "alt": "遊戲主機（情境示意）",
+   "i": 0,
+   "alt": "雙手握著遊戲控制器（情境示意）",
    "pos": "50% 50%",
-   "from": "p8:game-console-rental"
+   "from": "c1219:k-game-console-rental"
   },
   "k-luxury-bag-rental": {
    "i": 6,
@@ -708,10 +709,10 @@
    "from": "p8:automated-coffee-kiosk"
   },
   "k-water-refill-station": {
-   "i": 3,
-   "alt": "復古造型的氣泡水販賣機（情境示意）",
+   "i": 7,
+   "alt": "路邊的自助飲用水販售站（情境示意）",
    "pos": "50% 50%",
-   "from": "p8:water-refill-station"
+   "from": "c1219:k-water-refill-station"
   },
   "k-ice-vending": {
    "i": 1,
@@ -787,9 +788,9 @@
   },
   "k-aquaculture-facility": {
    "i": 1,
-   "alt": "養殖魚塭空拍（情境示意）",
+   "alt": "台南學甲魚塭空拍（情境示意）",
    "pos": "50% 50%",
-   "from": "p8:aquaculture-facility"
+   "from": "c1219:k-aquaculture-facility"
   },
   "k-agri-processing-equipment": {
    "i": 4,

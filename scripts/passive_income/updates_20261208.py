@@ -160,7 +160,7 @@ def apply(entries):
         gross=30 * 5000 * 12, grossBasis='場主模式：30 台 × 台位月租 5,000 元（2017~2018 年報導區間 3,000~10,000 元，資料已舊）',
         costs=[dict(k='台位空置 25%', v=450000, kind='variable', basis='假設；2018 年泡沫期台主大量退租'),
                dict(k=f'店租（新竹店面月租中位數 {A["shop"]["rent"]["median"]:,} 元）', v=A['shop']['rent']['median'] * 12, kind='fixed', basis='本站實價登錄'),
-               dict(k='水電', v=96000, kind='fixed', basis='假設每月 8,000 元'),
+               dict(k='電費', v=240000, kind='fixed', basis='每月約 2 萬元（公視報導場主案例）'),
                dict(k='機台汰換準備（5 年）', v=200000, kind='fixed', basis='100 萬 ÷ 5 年（假設）')],
         tax=dict(model='business'), nhi=False, nhiNote='', principalRetained=False, years=5)
     e['tw'] += ' 場主台主模式：場主租店面買機台，再以每台月租分租給台主；報導中的台位月租 3,000~10,000 元多為 2017~2018 年資料。2018 年全台店數一年從 1,093 家暴增到 4,395 家，新竹市成長 8.8 倍居全台之冠，隨後出現泡沫。'

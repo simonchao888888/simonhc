@@ -6,7 +6,7 @@ CASES = [
       capital=N, assumption='長期寫投資教育文章，靠搜尋流量帶來廣告與聯盟行銷收入', revenue='2016 年起廣告與聯盟收入約與薪水相當，2017 年後超過（報導）', costs=N, hours='報導未揭露；內容需長期持續產出', cashflow=N, residual='網站與內容資產、個人品牌',
       why='主題有長期搜尋需求、持續產出、建立信任', warning='流量依賴搜尋引擎演算法；收入與個人品牌綁定', replicable='需要專業知識與多年持續寫作；後進者競爭較高'),
  dict(id='imb', type='失敗', entry='p2p-lending', title='im.B 不動產借貸媒合平台違法吸金事件', src='m101-p2p', year='2023',
-      capital=N, assumption='投資人相信「不動產擔保、穩定高利息」', revenue=N, costs=N, hours=N, cashflow='投資人本金受損（報導指違法吸金近 25 億元）', residual=N,
+      capital=N, assumption='投資人相信「不動產擔保、穩定高利息」', revenue=N, costs=N, hours=N, cashflow='投資人本金受損（報導有近 25 億元與檢方估逾 90 億元兩種說法）', residual=N,
       why='平台以高獲利話術吸金，非金管會核准之特許事業', warning='保證高報酬、擔保品無法自行查證、平台不受金融監理', replicable='不適用（違法事件）'),
  dict(id='taipei-illegal', type='失敗', entry='short-term-rental', title='臺北市非法日租套房裁處', src='tpe-illegal-hotel', year='2025（民國 114 年）',
       capital=N, assumption='以住宅經營短租、未取得旅宿登記', revenue=N, costs='臺北市 114 年裁處 352 次、罰鍰 2,841 萬元（全市合計）', hours=N, cashflow='罰鍰與停業使現金流中斷', residual=N,
