@@ -46,7 +46,7 @@ CASES = [
    calculation_method='利潤率由報導的半年營收、營業利益與淨利相除，四捨五入到小數一位。',
    case_limitations='整個集團的半年數字，沒有單列夾娃娃機收入，也受併購、商譽攤銷與季節影響；不能代表單店或單台。',
    taiwan_applicability='存在重大法規限制', taiwan_notes='台灣以場主與台主分工為主，並有保證取物、商品價值與娛樂稅規定；日本大型遊樂場財務不能當成台灣店家的報酬。'),
- C(case_id='a12-jp-inforich-q1-2026', entry_id='power-bank-kiosk-host', case_name='INFORICH 日本 ChargeSPOT：60,548 座、部門利益率 20.7%', country='JP', operator_name='株式会社INFORICH', operator_type='上市公司',
+ C(case_id='a12-jp-inforich-q1-2026', entry_id='power-bank-kiosk-host', case_name='INFORICH 日本 ChargeSPOT：60,548 座、部門利益率 20.7%', country='JP', operator_name='株式会社INFORICH', operator_type='公司（財報當時上市，2026/6 下市）',
    business_model='平台自有租借機，放在合作店家並向用戶收租借費', asset_type='共享行動電源租借機', asset_count='60,548 座', reporting_period='2026 年 1 月~3 月', original_currency='JPY', accessed_at=D,
    gross_revenue=2_821_000_000, source_type='公司部門資料之第三方整理', evidence_type='C', source='a12-inforich-q1-2026',
    metrics=[M('operating_margin', 20.7, '日本部門利益 5.85 億日圓', '日本部門營收 28.21 億日圓', '2026 年第一季', note='分攤集團共同費用前的部門利益率，不是公司淨利率，也不是場主報酬')],

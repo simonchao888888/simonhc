@@ -107,7 +107,7 @@ const chartMeta = (unit: string) => `單位：${unit} ／ 資料期間：${perio
           <div><small>每月管理時間</small><b>{e.monthlyHours} 小時</b><span>建置約 {e.setupHours} 小時</span></div>
           <div><small>被動程度 PI</small><b>{Math.round(m.pi.score)}</b><span>{levels.passivity[e.passivity]}・每月 {e.monthlyHours} 小時</span></div>
           <div><small>淨收益（年）</small><b class={m.netAfter != null ? (m.netAfter >= 0 ? 'pos' : 'neg') : ''}>{m.netAfter != null ? fmtMoney(m.netAfter) : m.netPre != null ? fmtMoney(m.netPre) : '待查證'}</b><span>{m.netAfter != null ? '稅後' : m.netPre != null ? '稅前（稅制待查證）' : '缺少可信數據'}</span></div>
-          <div><small>經濟淨收益率</small><b class={m.yieldEcon != null ? (m.yieldEcon >= 0.017 ? 'pos' : 'neg') : ''}>{m.yieldEcon != null ? fmtPct(m.yieldEcon) : '待查證'}</b><span>{m.depr > 0 ? '已扣本金回收' : '對照定存 1.70%'}</span></div>
+          <div><small>經濟淨收益率</small><b class={m.yieldEcon != null ? (m.yieldEcon >= BENCHMARK.rate ? 'pos' : 'neg') : ''}>{m.yieldEcon != null ? fmtPct(m.yieldEcon) : '待查證'}</b><span>{m.depr > 0 ? '已扣本金回收' : `對照定存 ${BENCHMARK.text}`}</span></div>
           <div><small>可複製性</small><b>{Math.round(rp.score)}</b><span>資本 {rp.capital}／系統 {rp.system}（滿分 5）</span></div>
           <div><small>資產流動性</small><b>{levels.liquidity[e.liquidity]}</b><span>本金風險：{levels.principalRisk[e.principalRisk]}</span></div>
           <div><small>現金流品質 CQI</small><b>{cqiText(m)}</b><span>{m.cqi != null ? (m.ranked ? '已達正式排名門檻' : '未排名：' + m.cqiReason) : m.cqiReason}</span></div>

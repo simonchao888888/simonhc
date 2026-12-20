@@ -5,7 +5,7 @@ import PiLayout from '../../layouts/PiLayout.astro';
 import PiImg from '../../components/PiImg.astro';
 import PiNewsletter from '../../components/PiNewsletter.astro';
 import { entries, metricsById, candidates, cats, sources, activation, BASE, rankings, natureLabel, domains, centers, img, entryImg, domainImg, entryById, srcById, factcheck, candsOfDomain, cqiText, market, marketAuto } from '../../lib/pi';
-import { fmtPct, fmtMoney, CALCS, perMillion, GOAL_PRESETS } from '../../lib/pi-calc.mjs';
+import { fmtPct, fmtMoney, CALCS, perMillion, GOAL_PRESETS, BENCHMARK } from '../../lib/pi-calc.mjs';
 import { hbars } from '../../lib/pi-charts.mjs';
 import assetMap from '../../data/passive_income/asset_map.json';
 import { STATS } from '../../lib/pi-stats';
@@ -27,7 +27,7 @@ const NC: Record<string, string> = { inv: '#2370cd', rent: '#0b9e7c', op: '#e069
 const pmChart = hbars(pmIds.map((id) => { const e = entryById[id]; const pm = perMillion(e, metricsById[id]); return pm ? { label: e.name, value: pm.month, color: NC[e.nature] ?? '#6B7785', note: (pm.afterTax ? '稅後' : '稅前') + (pm.econYear < pm.year - 1 ? `；扣本金回收後每月 ${fmtMoney(pm.econYear / 12)}` : '') } : null; }).filter(Boolean) as any[], { label: '每 100 萬元本金的每月淨現金流', fmt: (v: number) => fmtMoney(v) });
 const mItems = ['bot-1y', '00878-2026', 'hc-rent-unit', 'hc-park-rent', 'fit-115', 'excavator-day'].map((id) => market.items.find((x: any) => x.id === id)).filter(Boolean) as any[];
 const autos = marketAuto.filter((x) => ['tw_cpi', 'tw_mortgage_rate', 'usd_twd', 'tw_10y'].includes(x.id));
-const cmpChart = hbars(cmpIds.map((id) => ({ label: entryById[id].name, value: metricsById[id].yieldEcon })), { label: '經濟淨收益率比較', refs: [{ value: 0.017, label: '定存 1.70%' }] });
+const cmpChart = hbars(cmpIds.map((id) => ({ label: entryById[id].name, value: metricsById[id].yieldEcon })), { label: '經濟淨收益率比較', refs: [{ value: BENCHMARK.rate, label: `定存 ${BENCHMARK.text}` }] });
 const mapTiles = ['house', 'stock', 'roof', 'yacht', 'machine', 'skill', 'land', 'ip'].map((id) => (assetMap as any).assets.find((a: any) => a.id === id));
 import PiLead from '../../components/PiLead.astro';
 import brandReg from '../../data/brand-registry.json';

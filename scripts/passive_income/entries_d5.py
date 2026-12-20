@@ -82,7 +82,7 @@ R(id="lighting-rental", seed="燈光設備出租", name="燈光設備出租", en
   scenario=None, stress=dict(drop=0.4, label="拍攝案減少"),
   drawdown="器材殘值低。",
   sources=["pro360-studio"], credibility="C", **G,
-  faq=[["為什麼沒有燈光租金行情？", "查不到可信的公開統計，本站不以猜測數字填補，請直接向 2~3 家業者詢價。"]])
+  faq=[["燈光租金行情可以相信嗎？", "內文的每日租金是平台整理的開價，不是成交價，也沒有說明一年租得出去幾天。估收入前，請直接向 2~3 家業者詢價。"]])
 
 R(id="computer-rental", seed="電腦出租", name="電腦出租（含企業 DaaS）", en="Computer Rental", cat20="pro-gear",
   summary="文書筆電長租月租約 500~900 元，展場、考試等短租以檔期計；企業端則轉向「電腦即服務」，靠維運服務而不是硬體賺錢。",
@@ -125,7 +125,7 @@ R(id="gpu-compute-rental", seed="GPU 算力出租", name="GPU 算力出租", en=
   scenario=None, stress=dict(drop=0.5, label="新一代 GPU 上市，租價腰斬"),
   drawdown="GPU 殘值可能 2~3 年內大幅下滑。",
   sources=["spheron-h100", "cryptobriefing-h100"], credibility="B",
-  faq=[["買 GPU 出租能回本嗎？", "取決於買價、租價與電費；租價半年內可以上漲近四成，也可能在新卡上市後腰斬，請以保守租價試算。"]])
+  faq=[["買 GPU 出租能回本嗎？", "取決於買價、租價與電費；租價在 2025 年 10 月到 2026 年 3 月之間上漲近四成，也可能在新卡上市後腰斬，請以保守租價試算。"]])
 
 R(id="server-rental", seed="伺服器出租", name="伺服器出租（主機代管與 VPS）", en="Server Rental", cat20="pro-gear",
   summary="把伺服器放在機房出租給網站與企業，屬 IT 服務業：價格戰激烈、需要 24 小時維運，與大型雲端業者正面競爭。",

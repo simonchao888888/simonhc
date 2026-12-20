@@ -17,7 +17,7 @@ const SRC = Object.fromEntries(S.map((x) => [x.id, x]));
 const MS = (e) => metrics(e, { sources: SRC });
 
 // ---- 公式 ----
-ok('定存利息稅', () => { const m = metrics(byId['twd-deposit']); near(m.netPre, 17000); near(m.tax, 2040); near(m.netAfter, 14960); assert.equal(m.payback, null); });
+ok('定存利息稅', () => { const m = metrics(byId['twd-deposit']); near(m.netPre, 18250); near(m.tax, 2190); near(m.netAfter, 16060); assert.equal(m.payback, null); });
 ok('股利合併計稅抵減', () => { near(taxOf({ gross: 100000, tax: { model: 'dividend' } }, 100000, 0.12), 3500); near(taxOf({ gross: 2000000, tax: { model: 'dividend' } }, 0, 0.12), 2000000 * 0.12 - 80000); });
 ok('股利補充保費只計股利所得部分', () => { const e = byId['high-dividend-etf']; const m = metrics(e); near(m.nhi, e.scenario.gross * e.scenario.tax.taxableShare * 0.0211, 0.01); });
 ok('股利所得比例計稅', () => { near(taxOf({ gross: 100000, tax: { model: 'dividend', taxableShare: 0.5 } }, 0, 0.12), 50000 * 0.12 - 50000 * 0.085); });
@@ -109,12 +109,12 @@ ok('CQI 文字等級與 DCI 等級不使用同一套字母', () => { assert.deep
 ok('DCI 範圍 0～100；未經人工審核者審核分為 0', () => E.forEach((e) => { const d = dciOf(e, SRC); assert.ok(d.score >= 0 && d.score <= 100, e.id); assert.equal(d.parts.review, e.reviewed === true ? 100 : 0); }));
 ok('沒有研究被自行標示為已審核', () => E.forEach((e) => { assert.notEqual(e.reviewed, true, e.id); assert.equal(e.review, 'draft', e.id); }));
 ok('PI 範圍 0～100，工時越多分數越低', () => { E.forEach((e) => { const p = piOf(e).score; assert.ok(p >= 0 && p <= 100); }); const a = structuredClone(byId['twd-deposit']); const b = structuredClone(a); b.monthlyHours = 40; assert.ok(piOf(a).score > piOf(b).score); });
-ok('比較基準可更新且與資料一致', () => { assert.equal(RISK_FREE, BENCHMARK.rate); assert.ok(SRC[BENCHMARK.src], '基準來源存在'); assert.ok(byId['twd-deposit'].facts.some((f) => f.src === BENCHMARK.src && f.v.includes((BENCHMARK.rate * 100).toFixed(2))), '基準利率對應查證事實'); });
+ok('比較基準可更新且與資料一致', () => { assert.equal(RISK_FREE, BENCHMARK.rate); assert.ok(SRC[BENCHMARK.src], '基準來源存在'); assert.ok(byId['twd-deposit'].facts.some((f) => f.src === BENCHMARK.src && f.v.includes(BENCHMARK.text) && Math.abs(parseFloat(BENCHMARK.text) / 100 - BENCHMARK.rate) < 1e-9), '基準利率對應查證事實'); });
 ok('定存研究揭露存款保險與通膨', () => ['twd-deposit', 'usd-deposit', 'digital-savings'].forEach((id) => { const t = JSON.stringify(byId[id]); assert.ok(t.includes('300 萬') && t.includes('CPI'), id); }));
 ok('外幣存款揭露匯率風險', () => assert.ok(byId['usd-deposit'].cons.some((c) => c.includes('匯率'))));
 ok('gradeOf 邊界', () => { assert.equal(gradeOf(70), 'A'); assert.equal(gradeOf(69.99), 'B'); assert.equal(gradeOf(55), 'B'); assert.equal(gradeOf(40), 'C'); assert.equal(gradeOf(39.9), 'D'); assert.equal(gradeOf(null), null); });
 // ---- 百萬本金、規劃器、規模化 ----
-ok('每百萬：定存＝稅後 1.70% × (1 − 12%)', () => { const e = byId['twd-deposit']; const pm = perMillion(e, metrics(e)); near(pm.year, 1e6 * 0.017 * 0.88, 1); near(pm.month * 12, pm.year, 1e-6); });
+ok('每百萬：定存＝稅後 1.825% × (1 − 12%)', () => { const e = byId['twd-deposit']; const pm = perMillion(e, metrics(e)); near(pm.year, 1e6 * BENCHMARK.rate * 0.88, 1); near(pm.month * 12, pm.year, 1e-6); });
 ok('每百萬：非資本驅動不換算', () => E.forEach((e) => { if (e.scenario?.nonCapital || !e.scenario) assert.equal(perMillion(e, metrics(e)), null, e.id); }));
 ok('本金換算：低於門檻標示 below', () => { const e = byId['whole-unit-rental']; const pm = perMillion(e, metrics(e)); const r = scaleToCapital(pm, 100000); assert.equal(r.below, pm.minCapital != null && 100000 < pm.minCapital); near(scaleToCapital(pm, 2e6).year, pm.year * 2, 1e-6); });
 ok('規劃器：收益率法＝月需求×12÷收益率', () => { const g = goalPlan({ target: 50000, years: 0, inflation: 2, cashYield: 5, withdrawRate: 4, expReturn: 5, assets: 0, monthlySave: 0, interruptMonths: 6 }); near(g.byYield, 12e6, 1); near(g.byWithdraw, 15e6, 1); near(g.buffer, 300000, 1); });

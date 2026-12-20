@@ -196,10 +196,10 @@
    "pos": "50% 50%"
   },
   "r-whole-unit-rental": {
-   "i": 0,
-   "alt": "出租公寓的室內（情境示意）",
+   "i": 3,
+   "alt": "待出租的空屋客廳（情境示意）",
    "pos": "50% 50%",
-   "from": "v7:r-whole-unit-rental"
+   "from": "n1220:r-whole-unit-rental"
   },
   "r-suite-subletting": {
    "i": 1,
@@ -703,10 +703,10 @@
    "from": "g1219:k-self-service-car-wash"
   },
   "k-automated-coffee-kiosk": {
-   "i": 0,
-   "alt": "自助咖啡機台（情境示意）",
-   "pos": "50% 50%",
-   "from": "p8:automated-coffee-kiosk"
+   "i": 2,
+   "alt": "台北大同區的現煮咖啡自動販賣機（情境示意）",
+   "pos": "50% 40%",
+   "from": "n1220:k-automated-coffee-kiosk"
   },
   "k-water-refill-station": {
    "i": 7,

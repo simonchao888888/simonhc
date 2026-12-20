@@ -1,5 +1,36 @@
 # CHANGELOG
 
+## 2026-12-20 09:41 自動衝刺（第 8 次）
+- 進度：QA_FAILED 0 → 0、BLOCKED 0 → 0、HUMAN_REVIEW_REQUIRED 209 → 209；來源不足 6 個的頁 23 → 6，國際比較未達 2 個市場 9 → 0，國際案例不足 1 → 0，資金門檻未知 163 → 163。
+- 研究 24 頁（多數是 12/19 已重寫的頁，這次補來源、國際比較與算例，不重寫正確的段落），另更新 twd-deposit 與 post-office-time-savings：
+  - 金融與年金：mortgage-backed-securities、private-lending、private-credit、receivables-financing、commercial-annuity、labor-pension-monthly
+  - 車輛與器材：car-rental、scooter-rental、truck-rental、container-leasing、cold-storage-rental、diy-tool-rental
+  - 空間與自助機台：shared-studio、self-service-lockers、automated-coffee-kiosk、power-bank-kiosk-host、battery-swap-site-lease、lighting-rental
+  - 能源與數位：wind-project、energy-performance-contract、gpu-compute-rental、youtube-channel、defi-yield、validator-node
+- 新增來源 45 個、案例 18 筆（全站 429 → 447），新增或更新事實 69 筆。網路查詢 98 次（單次上限 100）。
+- 更正：
+  - 台幣定存讀到新牌告報導：臺銀一年期定存 12/21 起 1.70% → 1.825%，定儲 1.85%。定存試算、全站「對照定存」基準線與洞察頁同步改用 1.825%，各頁改由 pi-calc.mjs 的 BENCHMARK 讀取，不再寫死。
+  - GPU 租價更新為 11 月底 3.08 美元，並補上新款晶片合約價單月跌約一成；FAQ 的「半年內上漲近四成」標明期間。
+  - 換電站改用 Gogoro 2026 年第三季財報；INFORICH 已於 2026/6 下市，案例標示同步更正。
+  - YouTube、燈光出租的舊 FAQ 與同頁內文矛盾，已改寫；租車「3～5 年汰換」標為假設。
+  - 國家清單加入丹麥。
+- 示意圖：目視複核 24 張照片，更換 2 張（開放授權，作者與授權已登錄）：whole-unit-rental（原圖是擺滿私人物品的度假屋客廳）、automated-coffee-kiosk（原圖以咖啡品牌招牌為主體；新圖是台北的現煮咖啡販賣機）。全站 209 張仍為全數稽核過（200 通過、9 通用示意）。
+- 查不到（7 天內不重查）：
+  - 丹麥房貸債券目前殖利率；民間借貸違約率；台灣私募信貸門檻與淨報酬；台灣應收帳款承購總量、費率與壞帳率。
+  - 格上、GoShare、iRent 單獨數據；台灣租車出租率與每車淨利；海外機車出租營運數字；單櫃購入價與日租；日本冷倉建置成本。
+  - 共享沙龍出租率與開店投資；寄物櫃設備單價；咖啡機單機損益；充電寶場主分潤；換電站場地租金。
+  - Vast.ai 抽成與使用率；英國社區風電實際付息；日本 ESCO 近年規模；自營驗證節點成本。
+  - 郵局升息後新利率：12/19 報導仍未公布，公布後再更新。
+- 未讀到：WWD Japan、KEPPLE、丹麥 Middelgrunden、日本國交省、Triton 20-F 需要授權，無人回應，沒有重試。
+- 待補搜：來源仍不足 6 個的 6 頁：bond-lending、agribusiness-equity（各 4 個）、settlement-lending、short-cover-lending、private-company-equity、scooter-rental（各 5 個）。MBB 年度報酬、動產擔保法規這次沒有查。
+- 待人工複核：
+  - 新來源的數字與法條由網頁讀取工具整理，未逐字核對原文。
+  - 臺銀新利率取自媒體報導，未讀到臺銀官網牌告；500 萬元以上的 0.895% 是用調幅推算。
+  - 安定基金限額是 107/9/26 版、勞退條例是 108/5/15 版；勞退第 25 條的年金保險實際作法要問勞保局；年金稅務依據是會計師文章。
+  - 日本冷凍倉租金 9,602 日圓／坪，來源摘錄沒寫「每月」；愛丁堡工具圖書館帳目是文字辨識版；愛知縣 ESCO 手冊約 2005 年。
+  - 寄物櫃價格與逾時規則來自第三方整理；貨櫃頁提到的銀行法條文還沒有掛官方來源。
+  - 英國流動性池課稅預定 2027/4/6 生效，是否完成立法未確認；德國函釋讀的是轉載檔。
+
 ## 2026-12-19 23:41 自動衝刺（第 7 次）
 - 進度：QA_FAILED 0 → 0、BLOCKED 0 → 0、HUMAN_REVIEW_REQUIRED 209 → 209；來源不足 6 個的頁 37 → 23，國際比較未達 2 個市場 14 → 9，國際案例不足 1 → 1，資金門檻未知 161 → 163（台股與郵局的 1,000 元沒有依據，改為未揭露）。
 - 研究 24 頁（重寫運作方式、台灣現況、成本、稅務、法規、失敗情境、步驟），另更新 twd-deposit：
