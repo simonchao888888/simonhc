@@ -256,5 +256,59 @@
   "basis": "人工核准：同一天（2014-10-21）凌晨、都是 3 人死亡；當天台北市只有這一筆致死火災（文山區）。官方紀錄沒有路名，中央社與中時都寫木新路三段，既有的 2017 年消防署紀錄也有文山區木新路 3 段。起火原因消防署寫菸蒂，報導是當天的初步懷疑（電線走火），不影響同一事件的判斷。",
   "reviewed_by": "Claude（依來源文字複核，待業主確認）",
   "reviewed_at": "2026-12-21"
+ },
+ {
+  "news_id": "tw-2013-01-nuannuan-shuiyuan-fire",
+  "official_id": "nfa-C13A24X1",
+  "features": {
+   "date_diff": 0,
+   "road": null,
+   "district": true,
+   "deaths": true,
+   "news_deaths": 3,
+   "official_deaths": 3,
+   "n_candidates": 1,
+   "verdict": "needs_review"
+  },
+  "action": "merged",
+  "basis": "人工核准：同一天（2013-01-24）深夜、同在基隆市暖暖區、都是 3 人死亡；當天基隆市只有這一筆致死火災。官方紀錄沒有路名，ETtoday 與中國時報都寫水源路。",
+  "reviewed_by": "Claude（依來源文字複核，待業主確認）",
+  "reviewed_at": "2026-12-21"
+ },
+ {
+  "news_id": "tw-2013-12-taoyuan-tianxiang6-fire",
+  "official_id": "nfa-I13L12F1",
+  "features": {
+   "date_diff": 0,
+   "road": null,
+   "district": true,
+   "deaths": true,
+   "news_deaths": 3,
+   "official_deaths": 3,
+   "n_candidates": 1,
+   "verdict": "needs_review"
+  },
+  "action": "merged",
+  "basis": "人工核准：同一天（2013-12-12）清晨、都是 3 人死亡；當天桃園只有這一筆致死火災（桃園區）。兩家報導寫的桃園市是當時的縣轄市，即今桃園區；官方紀錄沒有路名，中廣與中時都寫天祥六街。",
+  "reviewed_by": "Claude（依來源文字複核，待業主確認）",
+  "reviewed_at": "2026-12-21"
+ },
+ {
+  "news_id": "tw-2013-12-taichung-pingdeng-fire",
+  "official_id": "nfa-E13L30C1",
+  "features": {
+   "date_diff": 0,
+   "road": null,
+   "district": true,
+   "deaths": true,
+   "news_deaths": 3,
+   "official_deaths": 3,
+   "n_candidates": 1,
+   "verdict": "needs_review"
+  },
+  "action": "merged",
+  "basis": "人工核准：同一天（2013-12-30）凌晨、同在台中市中區、都是 3 人死亡；官方紀錄的起火原因是縱火，和報導當天不排除人為縱火的說法一致。官方紀錄沒有路名，中央社與中時都寫平等街。",
+  "reviewed_by": "Claude（依來源文字複核，待業主確認）",
+  "reviewed_at": "2026-12-21"
  }
 ]

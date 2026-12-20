@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-21T02:42:49+08:00",
+ "generated_at": "2026-12-21T04:46:46+08:00",
  "data_as_of": "2026-12-21",
- "version": "3ca6c8c245fb",
+ "version": "a14a3c573b4f",
  "inputs": {
   "official_rows": 1463,
-  "news_items": 626,
+  "news_items": 654,
   "registry_events": 306
  },
  "merged_pairs": [
@@ -63,6 +63,18 @@
   [
    "nfa-A14J21E1",
    "tw-2014-10-wenshan-muxin3-apartment-fire"
+  ],
+  [
+   "nfa-C13A24X1",
+   "tw-2013-01-nuannuan-shuiyuan-fire"
+  ],
+  [
+   "nfa-I13L12F1",
+   "tw-2013-12-taoyuan-tianxiang6-fire"
+  ],
+  [
+   "nfa-E13L30C1",
+   "tw-2013-12-taichung-pingdeng-fire"
   ]
  ],
  "merge_pending": 0,
@@ -77,7 +89,7 @@
    "獨立新聞來源不足 2 家，B 降為 C"
   ]
  },
- "published": 2377,
+ "published": 2402,
  "review_queue": 4,
  "review_reasons": [
   "nfa-H22L09Q1: 未核准事件不得進入公開資料",
@@ -111,9 +123,11 @@
  ],
  "years": [
   1998,
+  2002,
   2003,
   2005,
   2006,
+  2007,
   2010,
   2011,
   2012,
@@ -191,13 +205,13 @@
   "司法資料：待授權確認"
  ],
  "totals": {
-  "events": 2377,
-  "verified": 2211,
+  "events": 2402,
+  "verified": 2223,
   "A": 1767,
-  "B": 444,
-  "C": 166,
+  "B": 456,
+  "C": 179,
   "official": 1461,
-  "news": 631,
+  "news": 660,
   "registry": 306,
   "judicial": 0,
   "deaths_official": 1955,
@@ -205,14 +219,14 @@
   "counties": 22,
   "districts_with_events": 316,
   "districts": 368,
-  "located_road": 1817,
+  "located_road": 1833,
   "located_address": 306,
-  "new_this_month": 2377,
+  "new_this_month": 2402,
   "month": "2026-12",
-  "merged": 14,
-  "view_residential": 855,
-  "view_unknown_use": 1404,
-  "view_non_residential": 118,
+  "merged": 17,
+  "view_residential": 883,
+  "view_unknown_use": 1400,
+  "view_non_residential": 119,
   "judicial_cases": 0
  }
 }
