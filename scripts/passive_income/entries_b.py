@@ -319,7 +319,7 @@ dict(
          dict(k="公寓大廈設置要件", v="須經頂層區分所有權人同意", src="court-tower", date="2026-06-03")],
   scenario=None, stress=dict(drop=1.0, label="業者不續約"),
   drawdown="不涉本金。", cases=[], sources=["tc-tower", "court-tower"], credibility="A",
-  faq=[["我家屋頂能租給電信業者嗎？", "公寓大廈須經頂層區分所有權人同意並符合管委會規約；租金依業者需求議定，民間行情待查證。"]],
+  faq=[["我家屋頂能租給電信業者嗎？", "公寓大廈須經頂層區分所有權人同意並符合管委會規約；租金依業者需求議定，沒有公開統計；苗栗一棟透天的判決顯示，2017 年底起月租 2.1 萬元，這是單一個案。"]],
 ),
 dict(
   id="mini-storage", name="迷你倉（自助倉儲）", en="Self Storage", cat="realestate",
