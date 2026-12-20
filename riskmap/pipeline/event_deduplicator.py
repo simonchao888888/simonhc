@@ -71,8 +71,9 @@ def find_merges(news, official, decisions=None):
     return resolve(news, official, decisions or {})[0]
 def merge(n, o):
     m = dict(o)
-    m['sources'] = o['sources'] + n['sources']
-    m['source_type'] = 'official+news'; m['source_label'] = o['source_label'] + '＋新聞查證'
+    have = {s['url'] for s in o['sources'] if s['kind'] == 'news'}   # 官方紀錄已依 official_corrections 附過的報導不重複列
+    m['sources'] = o['sources'] + [s for s in n['sources'] if s['url'] not in have]
+    m['source_type'] = 'official+news'; m['source_label'] = o['source_label'].removesuffix('＋新聞查證') + '＋新聞查證'
     m['related_ids'] = [n['event_id']]
     m['public_summary'] = n['public_summary'] + f'（消防署紀錄：{o["deaths"]} 人死亡）'
     if n['verification_level'] == 'B' and n['location_precision'] in ('road', 'landmark') and not o['road']:
