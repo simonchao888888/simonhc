@@ -207,6 +207,7 @@ def apply(entries):
     for i in ('self-laundry', 'vending-machine', 'claw-machine', 'sublease-master'):
         E[i]['scenario']['depreciationIncluded'] = True
     E['withdraw-4pct']['scenario']['principalRetained'] = True
-    E['withdraw-4pct']['scenario']['grossBasis'] += '；長期歷史上本金大致可維持，但不保證'
+    E['withdraw-4pct']['scenario']['grossBasis'] += '；美國歷史回測是 30 年內沒有花光，不代表本金維持，台灣不可直接套用'
+    E['withdraw-4pct']['scenario']['drawsPrincipal'] = True
     log(E['rooftop-solar'], '模型 v0.2：設備 20 年後殘值低，收益率改扣除本金回收（69.3 萬 ÷ 20 年），經濟淨收益率約 1.1%')
     return entries

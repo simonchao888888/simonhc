@@ -110,7 +110,7 @@ R(id="design-assets", seed="設計素材", name="設計素材", en="Design Asset
          F("費率變動衝擊", "59 美元銷售收入由 41.13 降至 23.49 美元", "anps-envato-drop")],
   scenario=None, stress=dict(drop=0.43, label="平台調整分潤"), drawdown="—",
   sources=["adobe-royalty", "freemius-envato-50", "anps-envato-drop", "envato-earnings-2026"], credibility="B", **C,
-  faq=[["素材平台分潤會變嗎？", "會，Envato 2026 年改為統一 50% 作者費就是例子，不要依賴單一平台。"]])
+  faq=[["素材平台分潤會變嗎？", "會。Envato 自 2026 年 7 月起，平台統一收取定價的 50%；Shutterstock 也宣布 2027 年起一般投稿者改為 15%。不要依賴單一平台。"]])
 
 R(id="slide-templates", seed="簡報模板", name="簡報模板", en="Slide Templates", cat20="knowledge",
   summary="簡報模板可在 Envato（2026/7 起 50% 作者費）、Gumroad（10% + 0.5 美元）等平台販售；AI 生成簡報工具普及後需求與價格受壓。",
@@ -147,4 +147,4 @@ R(id="research-reports", seed="研究報告", name="付費研究報告", en="Pai
   scenario=None, stress=dict(drop=0.4, label="主題熱度下降"), drawdown="—",
   sources=["judicial-pressplay-report", "judicial-advisor-def", "ltn-fsc-illegal-advisor", "vocus-salon-terms"], credibility="A",
   principalRisk=2, liquidity=3, passivity=2, rciCapital=1, rciSystem=3, recessionRisk=2,
-  faq=[["賣股票研究報告合法嗎？", "收費提供個股分析或推介須有投顧許可；產業或房市研究不涉有價證券則不受此限。"]])
+  faq=[["賣股票研究報告合法嗎？", "收費提供個股分析或推介須有投顧許可；產業或房市研究若完全不涉及有價證券的分析與推介，原則上不需投顧許可；若帶出某檔股票的目標價或買賣建議，仍可能違法，要逐案確認。"]])

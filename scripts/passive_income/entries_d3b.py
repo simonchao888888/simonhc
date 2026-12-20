@@ -220,7 +220,7 @@ R(id="cloud-kitchen", seed="雲端廚房", name="雲端廚房（共享廚房出�
   scenario=None, stress=dict(drop=0.3, label="訂單量下滑 30%"),
   drawdown="設備與裝修難回收。",
   sources=["bnext-3square", "uptogo-delivery-fee"], credibility="B",
-  faq=[["出租共享廚房比自己做外送好嗎？", "出租者收的是固定租金、風險較小，但要找得到穩定承租的品牌；3 SQUARE 的例子顯示整個模式的獲利空間很薄。"]])
+  faq=[["出租共享廚房比自己做外送好嗎？", "不一定。出租者不用煮菜，但要先付裝修和場地租金；承租品牌倒閉時，空廚房由你承擔。美國 Kitchen United 也關掉了所有設在 Kroger 超市內的據點。比較穩的做法是先簽到過半租客再施工。"]])
 
 R(id="office-factory-rental", seed="廠辦出租", name="廠辦出租", en="Office-factory Leasing", cat20="commercial",
   summary="科技園區內可辦公也可輕製造的廠辦，內湖科技園區 2026 Q3 平均空置率 10.3%，租金每坪每月約 1,030~1,540 元，屋齡與規格分化明顯。",
