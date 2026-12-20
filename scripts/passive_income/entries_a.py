@@ -84,11 +84,11 @@ dict(
   facts=[dict(k="臺銀美元一年期定存牌告", v="1.8%", src="bot-fx", date="2026-07-02"),
          dict(k="富邦美元新資金專案", v="最高 5.20%（2026/11 活動，限條件）", src="fubon-fx", date="2026-11-01")],
   scenario=dict(anchored=True, capital=1000000, capitalItems=[["等值美元本金", 1000000]],
-    gross=18000, grossBasis="等值 100 萬 × 1.8%（臺銀美元一年期牌告），未計匯兌損益", costs=[], tax=dict(model="interest"), nhi=False,
-    nhiNote="年息約 1.8 萬元，未達 2 萬元門檻", principalRetained=True, years=10),
+    gross=20500, grossBasis="等值 100 萬 × 2.05%（臺銀美元一年期牌告，2026/9/24 起），未計換匯價差與匯兌損益", costs=[], tax=dict(model="interest"), nhi=True,
+    nhiNote="到期一次領息約 2.05 萬元，達單次 2 萬元門檻，扣 2.11%", principalRetained=True, years=10),
   stress=dict(drop=0.5, label="美國降息，美元利率減半"),
   drawdown="台幣每升值 1%，換回台幣的本金約減少 1%。", cases=[], sources=["bot-fx", "fubon-fx"], credibility="A",
-  faq=[["美元定存 5% 是真的嗎？", "是部分銀行的限時新資金專案，通常限短天期與金額；一般牌告約 1.8%（臺銀一年期）。"]],
+  faq=[["美元定存 5% 是真的嗎？", "是部分銀行的限時新資金專案，通常限短天期與金額；一般牌告低得多，臺銀一年期是 2.05%（2026/9/24 起）。"]],
 ),
 dict(
   id="high-dividend-etf", name="高股息 ETF", en="High-dividend ETF", cat="finance",
@@ -202,7 +202,7 @@ dict(
   stress=dict(drop=0.2, label="出租率下滑、配息減少 20%"),
   drawdown="利率上升期 REITs 價格可能大幅修正（台灣歷史數據待查證）。",
   cases=[], sources=["sun-reits", "bnext-reits"], credibility="C",
-  faq=[["台灣有哪些 REITs？", "檔數不多，最新名單與殖利率待查證；本頁暫以美國平均值作參考，不能直接套用。"]],
+  faq=[["台灣有哪些 REITs？", "目前只剩 6 檔，成交量都不大。本頁試算用的是土銀國泰 R1（01002T）歷年平均殖利率 2.92%，不代表每一檔；最新名單請到證交所與櫃買中心查。"]],
 ),
 dict(
   id="p2p-lending", name="P2P 網路借貸", en="P2P Lending", cat="finance",

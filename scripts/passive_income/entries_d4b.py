@@ -26,7 +26,7 @@ R(id="forklift-rental", seed="堆高機出租", name="堆高機出租", en="Fork
   scenario=None, stress=dict(drop=0.3, label="客戶減產退租"),
   drawdown="中古堆高機殘值依車況。",
   sources=["uptogo-forklift-rent", "uptogo-forklift-cost", "tc-forklift-guide", "mol-special-machine-2026"], credibility="B", **EQ,
-  faq=[["一台堆高機出租多久能回本？", "以每月約 6,000~7,600 元長租、車價 35~70 萬元粗估約 5~10 年，還沒扣保養與電池；實際要看出租率，本頁不做精算。"]])
+  faq=[["一台堆高機出租多久能回本？", "以每月約 6,000~7,600 元長租、車價 35~70 萬元粗估約 3.8~10 年，還沒扣保養與電池；實際要看出租率，本頁不做精算。"]])
 
 R(id="crane-rental", seed="吊車出租", name="吊車出租", en="Crane Rental", cat20="industrial",
   summary="移動式起重機出租多半連同操作手一起出工，3 公噸以上屬危險性機械、須檢查合格證；本質是工程服務業，不是被動收租。",

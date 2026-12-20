@@ -39689,6 +39689,1181 @@
    "source2_url": null,
    "fx": null,
    "twd": null
+  },
+  {
+   "city": null,
+   "operator_type": "政府機關",
+   "asset_count": null,
+   "acquisition_cost": null,
+   "initial_capital": null,
+   "gross_revenue": null,
+   "rental_revenue": null,
+   "fixed_costs": null,
+   "variable_costs": null,
+   "platform_fees": null,
+   "insurance_cost": null,
+   "maintenance_cost": null,
+   "financing_cost": null,
+   "depreciation": null,
+   "taxes": null,
+   "operating_cash_flow": null,
+   "net_profit": null,
+   "residual_value": null,
+   "utilization_rate": null,
+   "management_hours": null,
+   "source_page": null,
+   "accessed_at": "2026-12-20",
+   "review_status": "資料已查證・待 Simon 人工審核",
+   "metrics": [],
+   "outcome": "營運中",
+   "src2": null,
+   "case_id": "a39-tw-fxgain-tax-example",
+   "entry_id": "foreign-currency-deposit",
+   "case_name": "高雄國稅局範例：1,200 萬元存美元，利息 40 萬、匯差 80 萬要分開報稅",
+   "country": "TW",
+   "operator_name": "財政部高雄國稅局",
+   "business_model": "個人把台幣換成美元存一年定存，到期結售換回台幣",
+   "asset_type": "外幣定存",
+   "reporting_period": "範例期間 2022~2023 年，2024/8/16 報導",
+   "original_currency": "TWD",
+   "source_type": "媒體報導國稅局說明",
+   "evidence_type": "J",
+   "source": "a39-ltn-ntb-fxgain",
+   "calculation_method": "1,320 萬減 1,200 萬等於 120 萬元；其中利息所得 40 萬元、匯差的財產交易所得 80 萬元。",
+   "case_limitations": "這是說明課稅的範例，不是真實投資人的成績。那段期間美元走強，台幣升值時匯差會變成虧損；報導沒有寫虧損怎麼扣除。",
+   "taiwan_applicability": "台灣已有成熟市場",
+   "taiwan_notes": "利息有銀行憑單，匯差沒有，要自己保留換匯水單並在次年 5 月申報。",
+   "missing_fields": [
+    "acquisition_cost",
+    "initial_capital",
+    "gross_revenue",
+    "rental_revenue",
+    "fixed_costs",
+    "variable_costs",
+    "platform_fees",
+    "insurance_cost",
+    "maintenance_cost",
+    "financing_cost",
+    "depreciation",
+    "taxes",
+    "operating_cash_flow",
+    "net_profit",
+    "residual_value",
+    "utilization_rate",
+    "management_hours"
+   ],
+   "income_name": "外幣定存",
+   "research_entry": "usd-deposit",
+   "country_name": "台灣",
+   "flag": "🇹🇼",
+   "evidence_label": "官方制度或合約費率",
+   "source_title": "自由財經：買賣外幣賺匯差的課稅方式（高雄國稅局說明，2024/08/16）",
+   "source_url": "https://ec.ltn.com.tw/article/breakingnews/4770370",
+   "source_grade": "B",
+   "source2_title": null,
+   "source2_url": null,
+   "fx": {
+    "rate": 1.0,
+    "date": "2026-12-13",
+    "source": "新台幣原幣，不換算",
+    "url": null,
+    "currency": "TWD",
+    "inflation_adjusted": false
+   },
+   "twd": null
+  },
+  {
+   "city": null,
+   "operator_type": "投信基金",
+   "asset_count": null,
+   "acquisition_cost": null,
+   "initial_capital": null,
+   "gross_revenue": null,
+   "rental_revenue": null,
+   "fixed_costs": null,
+   "variable_costs": null,
+   "platform_fees": null,
+   "insurance_cost": null,
+   "maintenance_cost": null,
+   "financing_cost": null,
+   "depreciation": null,
+   "taxes": null,
+   "operating_cash_flow": null,
+   "net_profit": null,
+   "residual_value": null,
+   "utilization_rate": null,
+   "management_hours": null,
+   "source_page": null,
+   "accessed_at": "2026-12-20",
+   "review_status": "資料已查證・待 Simon 人工審核",
+   "metrics": [],
+   "outcome": "營運中",
+   "src2": null,
+   "case_id": "a39-tw-ctbc-mmf-202612",
+   "entry_id": "money-market-fund",
+   "case_name": "中國信託華盈貨幣市場基金：近一年 1.57%，近三個月 0.43%",
+   "country": "TW",
+   "operator_name": "中國信託投信",
+   "business_model": "把資金放在銀行存款、短期票券與附買回，收益反映在淨值",
+   "asset_type": "貨幣市場基金",
+   "reporting_period": "截至 2026/12/18 頁面更新",
+   "original_currency": "TWD",
+   "source_type": "基金資訊平台",
+   "evidence_type": "E",
+   "source": "a39-yahoo-mmf-ctbc",
+   "calculation_method": "採用頁面所列報酬。近三個月 0.43% 乘 4 約 1.72%，只是粗略年化，沒有列為報酬指標。",
+   "case_limitations": "這是過去報酬，央行 12/18 起實施的升息幾乎還沒有反映。頁面沒有寫保管費與贖回入帳天數。",
+   "taiwan_applicability": "台灣已有成熟市場",
+   "taiwan_notes": "最低申購 10 萬元、管理費 0.10%；沒有存款保險。",
+   "missing_fields": [
+    "acquisition_cost",
+    "initial_capital",
+    "gross_revenue",
+    "rental_revenue",
+    "fixed_costs",
+    "variable_costs",
+    "platform_fees",
+    "insurance_cost",
+    "maintenance_cost",
+    "financing_cost",
+    "depreciation",
+    "taxes",
+    "operating_cash_flow",
+    "net_profit",
+    "residual_value",
+    "utilization_rate",
+    "management_hours"
+   ],
+   "income_name": "貨幣市場基金",
+   "research_entry": "money-market-fund",
+   "country_name": "台灣",
+   "flag": "🇹🇼",
+   "evidence_label": "平台官方歷史數據",
+   "source_title": "Yahoo 股市：中國信託華盈貨幣市場基金基本資料（2026/12/18 更新）",
+   "source_url": "https://tw.stock.yahoo.com/fund/basic-info/F0HKG05WTR:FO",
+   "source_grade": "B",
+   "source2_title": null,
+   "source2_url": null,
+   "fx": {
+    "rate": 1.0,
+    "date": "2026-12-13",
+    "source": "新台幣原幣，不換算",
+    "url": null,
+    "currency": "TWD",
+    "inflation_adjusted": false
+   },
+   "twd": null
+  },
+  {
+   "city": null,
+   "operator_type": "投信基金",
+   "asset_count": null,
+   "acquisition_cost": null,
+   "initial_capital": null,
+   "gross_revenue": null,
+   "rental_revenue": null,
+   "fixed_costs": null,
+   "variable_costs": null,
+   "platform_fees": null,
+   "insurance_cost": null,
+   "maintenance_cost": null,
+   "financing_cost": null,
+   "depreciation": null,
+   "taxes": null,
+   "operating_cash_flow": null,
+   "net_profit": null,
+   "residual_value": null,
+   "utilization_rate": null,
+   "management_hours": null,
+   "source_page": null,
+   "accessed_at": "2026-12-20",
+   "review_status": "資料已查證・待 Simon 人工審核",
+   "metrics": [],
+   "outcome": "營運中",
+   "src2": "a39-ctee-etf-1214",
+   "case_id": "a39-tw-00919-2026",
+   "entry_id": "high-dividend-etf",
+   "case_name": "00919：2026 年配 4.13 元，第三季預估組成全是資本利得",
+   "country": "TW",
+   "operator_name": "群益投信",
+   "business_model": "持有高股息股票，每季把股利與已實現價差分配給持有人",
+   "asset_type": "台股 ETF",
+   "reporting_period": "2026 年四次除息",
+   "original_currency": "TWD",
+   "source_type": "媒體整理",
+   "evidence_type": "E",
+   "source": "a39-myfin-00919",
+   "calculation_method": "0.78＋1.00＋1.10＋1.25＝4.13 元；除以 12/11 收盤 26.49 元約 15.6%。這是配息率，不是報酬率，所以沒有列為報酬指標。",
+   "case_limitations": "第三季組成是公告的預估值，第四季組成沒有查到。2025 年只配 2.52 元，下修過；2026 年的高配息不能往後推。",
+   "taiwan_applicability": "台灣已有成熟市場",
+   "taiwan_notes": "已實現資本利得和國內股利課稅不同，要看收益分配通知書。",
+   "missing_fields": [
+    "acquisition_cost",
+    "initial_capital",
+    "gross_revenue",
+    "rental_revenue",
+    "fixed_costs",
+    "variable_costs",
+    "platform_fees",
+    "insurance_cost",
+    "maintenance_cost",
+    "financing_cost",
+    "depreciation",
+    "taxes",
+    "operating_cash_flow",
+    "net_profit",
+    "residual_value",
+    "utilization_rate",
+    "management_hours"
+   ],
+   "income_name": "高股息ETF",
+   "research_entry": "high-dividend-etf",
+   "country_name": "台灣",
+   "flag": "🇹🇼",
+   "evidence_label": "平台官方歷史數據",
+   "source_title": "my-finance：00919 配息 2026 整理（2026/12/01）",
+   "source_url": "https://www.my-finance.com.tw/tw/News_Detail/2347",
+   "source_grade": "C",
+   "source2_title": "工商時報：26 檔台股 ETF 除息表（2026/12/14）",
+   "source2_url": "https://www.ctee.com.tw/news/20261214700857-430403",
+   "fx": {
+    "rate": 1.0,
+    "date": "2026-12-13",
+    "source": "新台幣原幣，不換算",
+    "url": null,
+    "currency": "TWD",
+    "inflation_adjusted": false
+   },
+   "twd": null
+  },
+  {
+   "city": null,
+   "operator_type": "投信基金",
+   "asset_count": null,
+   "acquisition_cost": null,
+   "initial_capital": null,
+   "gross_revenue": null,
+   "rental_revenue": null,
+   "fixed_costs": null,
+   "variable_costs": null,
+   "platform_fees": null,
+   "insurance_cost": null,
+   "maintenance_cost": null,
+   "financing_cost": null,
+   "depreciation": null,
+   "taxes": null,
+   "operating_cash_flow": null,
+   "net_profit": null,
+   "residual_value": null,
+   "utilization_rate": null,
+   "management_hours": null,
+   "source_page": null,
+   "accessed_at": "2026-12-20",
+   "review_status": "資料已查證・待 Simon 人工審核",
+   "metrics": [],
+   "outcome": "營運中",
+   "src2": "a39-ltn-006208-split",
+   "case_id": "a39-tw-006208-2026",
+   "entry_id": "market-cap-etf",
+   "case_name": "006208：近一年含息報酬 53.09%，跟 0050 幾乎一樣",
+   "country": "TW",
+   "operator_name": "富邦投信",
+   "business_model": "追蹤台灣市值前 50 大公司，7 月與 11 月除息",
+   "asset_type": "台股 ETF",
+   "reporting_period": "截至 2026/11/27",
+   "original_currency": "TWD",
+   "source_type": "媒體報導",
+   "evidence_type": "E",
+   "source": "a39-wantrich-tw50",
+   "calculation_method": "採用報導所列含息報酬，0050 同期為 53.01%。最近一次配息 3.88 除以 235.05 元約 1.65%。",
+   "case_limitations": "這是大多頭的一年，不代表未來。總費用率只寫略高於 0050。分割案 12/18 已通過，倍數尚未定案（各報導推估 6 至 8 倍）。",
+   "taiwan_applicability": "台灣已有成熟市場",
+   "taiwan_notes": "兩檔內容幾乎相同，不必為了分散而兩檔都買。",
+   "missing_fields": [
+    "acquisition_cost",
+    "initial_capital",
+    "gross_revenue",
+    "rental_revenue",
+    "fixed_costs",
+    "variable_costs",
+    "platform_fees",
+    "insurance_cost",
+    "maintenance_cost",
+    "financing_cost",
+    "depreciation",
+    "taxes",
+    "operating_cash_flow",
+    "net_profit",
+    "residual_value",
+    "utilization_rate",
+    "management_hours"
+   ],
+   "income_name": "市值型ETF",
+   "research_entry": "market-cap-etf",
+   "country_name": "台灣",
+   "flag": "🇹🇼",
+   "evidence_label": "平台官方歷史數據",
+   "source_title": "旺得富：006208 分割案與 0050 比較（2026/11/29）",
+   "source_url": "https://wantrich.chinatimes.com/news/20261129900046-420101",
+   "source_grade": "B",
+   "source2_title": "自由財經：006208 配息 3.88 元（2026/11/15）",
+   "source2_url": "https://ec.ltn.com.tw/article/breakingnews/5641415",
+   "fx": {
+    "rate": 1.0,
+    "date": "2026-12-13",
+    "source": "新台幣原幣，不換算",
+    "url": null,
+    "currency": "TWD",
+    "inflation_adjusted": false
+   },
+   "twd": null
+  },
+  {
+   "city": null,
+   "operator_type": "政府機關",
+   "asset_count": null,
+   "acquisition_cost": null,
+   "initial_capital": null,
+   "gross_revenue": null,
+   "rental_revenue": null,
+   "fixed_costs": null,
+   "variable_costs": null,
+   "platform_fees": null,
+   "insurance_cost": null,
+   "maintenance_cost": null,
+   "financing_cost": null,
+   "depreciation": null,
+   "taxes": null,
+   "operating_cash_flow": null,
+   "net_profit": null,
+   "residual_value": null,
+   "utilization_rate": null,
+   "management_hours": null,
+   "source_page": null,
+   "accessed_at": "2026-12-20",
+   "review_status": "資料已查證・待 Simon 人工審核",
+   "metrics": [],
+   "outcome": "營運中",
+   "src2": "cbc-gb-30y-11510",
+   "case_id": "a39-tw-30y-gov-202611",
+   "entry_id": "government-bond",
+   "case_name": "台灣 30 年期公債：11 月最高得標 2.267%，近四年新高",
+   "country": "TW",
+   "operator_name": "中央政府（中央銀行經理標售）",
+   "business_model": "標售 30 年期公債，持有人每年領固定利息、到期領回面額",
+   "asset_type": "中央政府公債",
+   "reporting_period": "2026/11/4 標售",
+   "original_currency": "TWD",
+   "source_type": "標售結果（新聞）",
+   "evidence_type": "J",
+   "source": "a39-udn-30y-1104",
+   "calculation_method": "採用報導的最高 2.267% 與加權平均 2.146%；投標 278 億除以發行 150 億約 1.85 倍。票面 2.250% 取自央行公告。",
+   "case_limitations": "這是央行 12 月升息前的標售，不是目前的市場殖利率。中途賣出價格會隨利率變動。",
+   "taiwan_applicability": "台灣已有成熟市場",
+   "taiwan_notes": "得標主力是銀行與證券業；個人以小額預約或向公債部門議價購買。",
+   "missing_fields": [
+    "acquisition_cost",
+    "initial_capital",
+    "gross_revenue",
+    "rental_revenue",
+    "fixed_costs",
+    "variable_costs",
+    "platform_fees",
+    "insurance_cost",
+    "maintenance_cost",
+    "financing_cost",
+    "depreciation",
+    "taxes",
+    "operating_cash_flow",
+    "net_profit",
+    "residual_value",
+    "utilization_rate",
+    "management_hours"
+   ],
+   "income_name": "政府公債",
+   "research_entry": "government-bond",
+   "country_name": "台灣",
+   "flag": "🇹🇼",
+   "evidence_label": "官方制度或合約費率",
+   "source_title": "經濟日報：30 年期公債標售利率創 2022 年 11 月以來新高（2026/11/05）",
+   "source_url": "https://money.udn.com/money/story/5613/9857957",
+   "source_grade": "B",
+   "source2_title": "中央銀行：115 年甲類第 10 期（30 年期）中央政府建設公債開標結果",
+   "source2_url": "https://www.cbc.gov.tw/tw/cp-302-194134-b338b-1.html",
+   "fx": {
+    "rate": 1.0,
+    "date": "2026-12-13",
+    "source": "新台幣原幣，不換算",
+    "url": null,
+    "currency": "TWD",
+    "inflation_adjusted": false
+   },
+   "twd": null
+  },
+  {
+   "city": "蘇黎世",
+   "operator_type": "銀行",
+   "asset_count": null,
+   "acquisition_cost": null,
+   "initial_capital": null,
+   "gross_revenue": null,
+   "rental_revenue": null,
+   "fixed_costs": null,
+   "variable_costs": null,
+   "platform_fees": null,
+   "insurance_cost": null,
+   "maintenance_cost": null,
+   "financing_cost": null,
+   "depreciation": null,
+   "taxes": null,
+   "operating_cash_flow": null,
+   "net_profit": null,
+   "residual_value": null,
+   "utilization_rate": null,
+   "management_hours": null,
+   "source_page": null,
+   "accessed_at": "2026-12-20",
+   "review_status": "資料已查證・待 Simon 人工審核",
+   "metrics": [],
+   "outcome": "本金遭全數減記；一審撤銷監理命令，是否恢復債券尚未裁定",
+   "src2": null,
+   "case_id": "a40-ch-cs-at1-writeoff",
+   "entry_id": "bank-bond",
+   "case_name": "瑞士信貸 AT1：約 165 億瑞士法郎一夕減記到零，兩年半後一審判違法",
+   "country": "CH",
+   "operator_name": "瑞士信貸（已併入瑞銀）",
+   "business_model": "銀行發行無到期日、可減記的次順位資本債，投資人領較高利息，換取在危機時先吸收損失",
+   "asset_type": "AT1 資本債",
+   "reporting_period": "2023/3/19 減記，2025/10/1 一審部分裁決",
+   "original_currency": "CHF",
+   "source_type": "法院新聞稿",
+   "evidence_type": "B",
+   "source": "a40-bvger-at1",
+   "calculation_method": "只引用法院新聞稿所載面額與裁決內容，沒有另行計算投資人損益。",
+   "case_limitations": "裁決可以上訴，本站沒有查到最終結果。這是海外單一銀行案例，不代表每一檔次順位債都會歸零。165 億是面額，不是投資人的實際買進成本。",
+   "taiwan_applicability": "台灣已有市場但規模有限",
+   "taiwan_notes": "台灣銀行也發行無到期日次順位金融債，2026 年 6 月有兩檔利率 4.5%。停息與減記條件依各檔發行辦法與台灣法規，不能直接套用瑞士條款。",
+   "missing_fields": [
+    "acquisition_cost",
+    "initial_capital",
+    "gross_revenue",
+    "rental_revenue",
+    "fixed_costs",
+    "variable_costs",
+    "platform_fees",
+    "insurance_cost",
+    "maintenance_cost",
+    "financing_cost",
+    "depreciation",
+    "taxes",
+    "operating_cash_flow",
+    "net_profit",
+    "residual_value",
+    "utilization_rate",
+    "management_hours"
+   ],
+   "income_name": "金融債",
+   "research_entry": "bank-bond",
+   "country_name": "瑞士",
+   "flag": "🇨🇭",
+   "evidence_label": "單一資產或單店案例",
+   "source_title": "瑞士聯邦行政法院新聞稿：瑞士信貸 AT1 減記違法（2025/10/14）",
+   "source_url": "https://www.bvger.ch/en/newsroom/media-releases/unlawful-write-off-of-at1-capital-instruments-2385",
+   "source_grade": "A",
+   "source2_title": null,
+   "source2_url": null,
+   "fx": null,
+   "twd": null
+  },
+  {
+   "city": null,
+   "operator_type": "產業統計",
+   "asset_count": null,
+   "acquisition_cost": null,
+   "initial_capital": null,
+   "gross_revenue": null,
+   "rental_revenue": null,
+   "fixed_costs": null,
+   "variable_costs": null,
+   "platform_fees": null,
+   "insurance_cost": null,
+   "maintenance_cost": null,
+   "financing_cost": null,
+   "depreciation": null,
+   "taxes": null,
+   "operating_cash_flow": null,
+   "net_profit": null,
+   "residual_value": null,
+   "utilization_rate": null,
+   "management_hours": null,
+   "source_page": null,
+   "accessed_at": "2026-12-20",
+   "review_status": "資料已查證・待 Simon 人工審核",
+   "metrics": [],
+   "outcome": "預測上修：2026 年底全球 2.8%→3.9%、美國 3.2%→4.8%",
+   "src2": "ft-moodys-default-2026",
+   "case_id": "a40-global-sg-default-oct-2026",
+   "entry_id": "high-yield-bond",
+   "case_name": "投機級違約率 2026 年 10 月底：全球 4.3%、美國 5.2%，高於年中預測",
+   "country": "GLOBAL",
+   "operator_name": "Moody’s 投機級發行人統計",
+   "business_model": "借款給非投資等級公司，以較高利息補償違約",
+   "asset_type": "非投資等級債",
+   "reporting_period": "截至 2026/10 底的過去 12 個月",
+   "original_currency": "NA",
+   "source_type": "資產管理公司引述信評機構",
+   "evidence_type": "D",
+   "source": "a40-ft-moodys-oct",
+   "calculation_method": "引用兩份文章所載違約率與預測，比較 5 月與 11 月的差別。假設回收四成時，4.3%×60%＝2.58%，只是示範。",
+   "case_limitations": "只讀到 First Trust 的轉述，沒有讀 Moody’s 原始報告。違約率不等於損失率，也不等於任何一檔 ETF 的實際表現。",
+   "taiwan_applicability": "台灣已有市場但規模有限",
+   "taiwan_notes": "台灣投資人多透過 ETF 或基金持有海外非投資等級債，還要加計費用與匯率。",
+   "missing_fields": [
+    "acquisition_cost",
+    "initial_capital",
+    "gross_revenue",
+    "rental_revenue",
+    "fixed_costs",
+    "variable_costs",
+    "platform_fees",
+    "insurance_cost",
+    "maintenance_cost",
+    "financing_cost",
+    "depreciation",
+    "taxes",
+    "operating_cash_flow",
+    "net_profit",
+    "residual_value",
+    "utilization_rate",
+    "management_hours"
+   ],
+   "income_name": "非投資等級債",
+   "research_entry": "high-yield-bond",
+   "country_name": "全球",
+   "flag": "🌐",
+   "evidence_label": "產業調查統計",
+   "source_title": "First Trust 引述 Moody’s：投機級違約率（2026/11/24）",
+   "source_url": "https://www.ftportfolios.com/retail/blogs/investmentinsights/index.aspx?ID=9055&Print=Y",
+   "source_grade": "B",
+   "source2_title": "First Trust 引述 Moody's：全球投機級違約率（2026/05/06）",
+   "source2_url": "https://www.ftportfolios.com/retail/blogs/investmentinsights/index.aspx?ID=8490&Print=Y",
+   "fx": null,
+   "twd": null
+  },
+  {
+   "city": "桃園",
+   "operator_type": "不動產投資信託",
+   "asset_count": null,
+   "acquisition_cost": null,
+   "initial_capital": null,
+   "gross_revenue": null,
+   "rental_revenue": null,
+   "fixed_costs": null,
+   "variable_costs": null,
+   "platform_fees": null,
+   "insurance_cost": null,
+   "maintenance_cost": null,
+   "financing_cost": null,
+   "depreciation": null,
+   "taxes": null,
+   "operating_cash_flow": null,
+   "net_profit": null,
+   "residual_value": null,
+   "utilization_rate": null,
+   "management_hours": null,
+   "source_page": null,
+   "accessed_at": "2026-12-20",
+   "review_status": "資料已查證・待 Simon 人工審核",
+   "metrics": [],
+   "outcome": "營運中",
+   "src2": null,
+   "case_id": "a40-tw-lefu-r1-2025",
+   "entry_id": "taiwan-reits",
+   "case_name": "樂富一號：增資 65 億元，買下台茂購物中心另外一半產權",
+   "country": "TW",
+   "operator_name": "樂富一號不動產投資信託",
+   "business_model": "向投資人募資持有商場，收租後分配",
+   "asset_type": "購物中心等商用不動產",
+   "reporting_period": "2025/10/28 募集，2025/11/17 掛牌",
+   "original_currency": "TWD",
+   "source_type": "媒體報導",
+   "evidence_type": "B",
+   "source": "a40-wantrich-lefu",
+   "calculation_method": "驗算：165.8 億＋65 億＝230.8 億元。新增資本占增資後約 28%。",
+   "case_limitations": "台茂約 72 億元是商場營業額，不是 REITs 的租金或淨利。報導沒有列配息、每單位淨值與收購後的收益變化。",
+   "taiwan_applicability": "台灣已有市場但規模有限",
+   "taiwan_notes": "這是信託架構下的增資案例。增資會增加單位數，投資人要看每單位可分配收益有沒有跟著增加。",
+   "missing_fields": [
+    "acquisition_cost",
+    "initial_capital",
+    "gross_revenue",
+    "rental_revenue",
+    "fixed_costs",
+    "variable_costs",
+    "platform_fees",
+    "insurance_cost",
+    "maintenance_cost",
+    "financing_cost",
+    "depreciation",
+    "taxes",
+    "operating_cash_flow",
+    "net_profit",
+    "residual_value",
+    "utilization_rate",
+    "management_hours"
+   ],
+   "income_name": "台灣REITs",
+   "research_entry": "reits",
+   "country_name": "台灣",
+   "flag": "🇹🇼",
+   "evidence_label": "單一資產或單店案例",
+   "source_title": "旺得富：樂富一號 REITs 完成 65 億元增資並掛牌（2025/11/18）",
+   "source_url": "https://wantrich.chinatimes.com/news/20251118900164-420401",
+   "source_grade": "B",
+   "source2_title": null,
+   "source2_url": null,
+   "fx": {
+    "rate": 1.0,
+    "date": "2026-12-13",
+    "source": "新台幣原幣，不換算",
+    "url": null,
+    "currency": "TWD",
+    "inflation_adjusted": false
+   },
+   "twd": null
+  },
+  {
+   "city": null,
+   "operator_type": "產業統計",
+   "asset_count": "58 檔",
+   "acquisition_cost": null,
+   "initial_capital": null,
+   "gross_revenue": null,
+   "rental_revenue": null,
+   "fixed_costs": null,
+   "variable_costs": null,
+   "platform_fees": null,
+   "insurance_cost": null,
+   "maintenance_cost": null,
+   "financing_cost": null,
+   "depreciation": null,
+   "taxes": null,
+   "operating_cash_flow": null,
+   "net_profit": null,
+   "residual_value": null,
+   "utilization_rate": null,
+   "management_hours": null,
+   "source_page": null,
+   "accessed_at": "2026-12-20",
+   "review_status": "資料已查證・待 Simon 人工審核",
+   "metrics": [
+    {
+     "metric_type": "dividend_yield",
+     "value": 5.09,
+     "numerator": "預估年分配金",
+     "denominator": "市場價格",
+     "period": "2026/6 底",
+     "pre_tax": true,
+     "leverage": null,
+     "incl_depreciation": null,
+     "incl_principal": false,
+     "note": "市場平均預估值，稅前，不含價格與匯率變動",
+     "label": "股息殖利率"
+    }
+   ],
+   "outcome": "營運中",
+   "src2": null,
+   "case_id": "a40-jp-jreit-jun-2026",
+   "entry_id": "overseas-reits",
+   "case_name": "日本 J-REIT：58 檔平均殖利率 5.09%，股價是淨值的 0.84 倍",
+   "country": "JP",
+   "operator_name": "J-REIT 市場整體",
+   "business_model": "上市不動產投資法人持有辦公室、住宅、物流與商場，把租金收益分配給投資人",
+   "asset_type": "商用與住宅不動產",
+   "reporting_period": "2026/6 底",
+   "original_currency": "JPY",
+   "source_type": "產業協會月報",
+   "evidence_type": "D",
+   "source": "a40-ares-202607",
+   "calculation_method": "採協會月報的平均值，沒有另行推算。淨值倍率 0.84 代表價格平均比每單位淨值低約 16%。",
+   "case_limitations": "這是市場平均的預估殖利率，不是已實現總報酬，也沒有扣日本預扣稅、手續費與匯差。數字截至 2026 年 6 月底。",
+   "taiwan_applicability": "可研究移植，仍需驗證",
+   "taiwan_notes": "台灣信託型 REITs 只剩 6 檔，基金架構仍待三讀。日本殖利率不能當成台灣 REITs 的報酬。",
+   "missing_fields": [
+    "acquisition_cost",
+    "initial_capital",
+    "gross_revenue",
+    "rental_revenue",
+    "fixed_costs",
+    "variable_costs",
+    "platform_fees",
+    "insurance_cost",
+    "maintenance_cost",
+    "financing_cost",
+    "depreciation",
+    "taxes",
+    "operating_cash_flow",
+    "net_profit",
+    "residual_value",
+    "utilization_rate",
+    "management_hours"
+   ],
+   "income_name": "海外REITs",
+   "research_entry": "overseas-reits",
+   "country_name": "日本",
+   "flag": "🇯🇵",
+   "evidence_label": "產業調查統計",
+   "source_title": "日本不動產證券化協會 ARES：月報 2026 年 7 月號",
+   "source_url": "https://www.ares.or.jp/action/monthly/pdf/ares_monthly_report_202607.pdf",
+   "source_grade": "A",
+   "source2_title": null,
+   "source2_url": null,
+   "fx": null,
+   "twd": null
+  },
+  {
+   "city": null,
+   "operator_type": "產業調查機構",
+   "asset_count": null,
+   "acquisition_cost": null,
+   "initial_capital": null,
+   "gross_revenue": null,
+   "rental_revenue": null,
+   "fixed_costs": null,
+   "variable_costs": null,
+   "platform_fees": null,
+   "insurance_cost": null,
+   "maintenance_cost": null,
+   "financing_cost": null,
+   "depreciation": null,
+   "taxes": null,
+   "operating_cash_flow": null,
+   "net_profit": null,
+   "residual_value": null,
+   "utilization_rate": null,
+   "management_hours": null,
+   "source_page": null,
+   "accessed_at": "2026-12-20",
+   "review_status": "資料已查證・待 Simon 人工審核",
+   "metrics": [],
+   "outcome": "出租率年減 1 個百分點，租金成長放慢",
+   "src2": null,
+   "case_id": "a41-us-yardi-student-2026",
+   "entry_id": "student-housing",
+   "case_name": "美國學生宿舍：2026 年秋季出租率 93.5%，新供給多的市場掉到 88.7%",
+   "country": "US",
+   "operator_name": "Yardi Matrix",
+   "business_model": "在大學周邊按床位出租專用學生宿舍，多以學年簽約",
+   "asset_type": "校外學生宿舍",
+   "reporting_period": "2026 年 9 月估計值與 2026–27 招租季",
+   "original_currency": "USD",
+   "source_type": "產業調查報導",
+   "evidence_type": "D",
+   "source": "a41-mhn-student-202612",
+   "calculation_method": "沒有計算報酬率。93.5% 是 Yardi 200 市場的出租率估計值；六個新供給集中的市場由 98.1% 降到 88.7%，減少 9.4 個百分點。932 美元是每床刊登租金，不是成交租金。",
+   "case_limitations": "這是整體市場調查，不是單一房東的收支，也沒有成本、買價與淨利。9 月數字是估計值，另有回報的物件平均為 91.9%。",
+   "taiwan_applicability": "可研究移植，仍需驗證",
+   "taiwan_notes": "可借鏡的是看新供給與離校距離。台灣多是個人房東的套房，很少按床位簽約的專用宿舍，出租率與租金不能直接套用。",
+   "missing_fields": [
+    "acquisition_cost",
+    "initial_capital",
+    "gross_revenue",
+    "rental_revenue",
+    "fixed_costs",
+    "variable_costs",
+    "platform_fees",
+    "insurance_cost",
+    "maintenance_cost",
+    "financing_cost",
+    "depreciation",
+    "taxes",
+    "operating_cash_flow",
+    "net_profit",
+    "residual_value",
+    "utilization_rate",
+    "management_hours"
+   ],
+   "income_name": "學生宿舍",
+   "research_entry": "student-housing",
+   "country_name": "美國",
+   "flag": "🇺🇸",
+   "evidence_label": "產業調查統計",
+   "source_title": "Multi-Housing News：National Student Housing Report（Yardi Matrix，2026/12/17）",
+   "source_url": "https://www.multihousingnews.com/national-student-housing-report-december-2026/",
+   "source_grade": "B",
+   "source2_title": null,
+   "source2_url": null,
+   "fx": {
+    "rate": 33.008,
+    "date": "2026-12-10",
+    "source": "中央銀行台北外匯市場銀行間收盤（經本站融資知識研究所資料管線）",
+    "url": "https://www.cbc.gov.tw/tw/lp-2151-1.html",
+    "currency": "USD",
+    "inflation_adjusted": false
+   },
+   "twd": null
+  },
+  {
+   "city": null,
+   "operator_type": "媒體估算",
+   "asset_count": "1 艘",
+   "acquisition_cost": null,
+   "initial_capital": null,
+   "gross_revenue": null,
+   "rental_revenue": null,
+   "fixed_costs": null,
+   "variable_costs": null,
+   "platform_fees": null,
+   "insurance_cost": null,
+   "maintenance_cost": null,
+   "financing_cost": null,
+   "depreciation": null,
+   "taxes": null,
+   "operating_cash_flow": null,
+   "net_profit": null,
+   "residual_value": null,
+   "utilization_rate": null,
+   "management_hours": null,
+   "source_page": null,
+   "accessed_at": "2026-12-20",
+   "review_status": "資料已查證・待 Simon 人工審核",
+   "metrics": [],
+   "outcome": "估算情境，不是真實船主的帳",
+   "src2": null,
+   "case_id": "a42-us-ps-charter-600k",
+   "entry_id": "yacht-charter",
+   "case_name": "60 萬美元帆船委託包船五年：租金收入抵不過跌價",
+   "country": "US",
+   "operator_name": "Practical Sailor 試算範例",
+   "business_model": "買船交給包船公司營運五年，船主收固定收入，公司負擔營運費用",
+   "asset_type": "45 呎雙體帆船",
+   "reporting_period": "五年合約情境，2025/4 發表",
+   "original_currency": "USD",
+   "source_date": "2025-04-21",
+   "source_type": "航海媒體文章",
+   "evidence_type": "F",
+   "source": "a42-ps-charter",
+   "calculation_method": "本站換算：年收 8~9% 約 48,000~54,000 美元，五年 240,000~270,000 美元；船價跌 50% 為 300,000 美元。兩者相減為負 30,000~60,000 美元，還沒扣貸款利息、稅與退出整修費。",
+   "case_limitations": "船價、保證收入與跌價都是文章的概估，不是成交或實際損益；文章另有每月 2,000 美元的例子，與 8~9% 不一致。美國稅務優惠不適用台灣人。",
+   "taiwan_applicability": "存在重大法規限制",
+   "taiwan_notes": "台灣整船出租要用非自用遊艇，沒有查到同類保證收入方案。可參考的是算法：收入要先和船的跌價相比。",
+   "missing_fields": [
+    "acquisition_cost",
+    "initial_capital",
+    "gross_revenue",
+    "rental_revenue",
+    "fixed_costs",
+    "variable_costs",
+    "platform_fees",
+    "insurance_cost",
+    "maintenance_cost",
+    "financing_cost",
+    "depreciation",
+    "taxes",
+    "operating_cash_flow",
+    "net_profit",
+    "residual_value",
+    "utilization_rate",
+    "management_hours"
+   ],
+   "income_name": "遊艇出租（包船）",
+   "research_entry": "yacht-charter",
+   "country_name": "美國",
+   "flag": "🇺🇸",
+   "evidence_label": "平台宣傳或收益估算",
+   "source_title": "Practical Sailor：包船委託方案的財務概觀（2025/04/21）",
+   "source_url": "https://www.practical-sailor.com/mailport-ps-advisor/charter-boat-ownership-programs-explained-a-simple-financial-overview/",
+   "source_grade": "B",
+   "source2_title": null,
+   "source2_url": null,
+   "fx": {
+    "rate": 33.008,
+    "date": "2026-12-10",
+    "source": "中央銀行台北外匯市場銀行間收盤（經本站融資知識研究所資料管線）",
+    "url": "https://www.cbc.gov.tw/tw/lp-2151-1.html",
+    "currency": "USD",
+    "inflation_adjusted": false
+   },
+   "twd": null
+  },
+  {
+   "city": null,
+   "operator_type": "政府制度",
+   "asset_count": null,
+   "acquisition_cost": null,
+   "initial_capital": null,
+   "gross_revenue": null,
+   "rental_revenue": null,
+   "fixed_costs": null,
+   "variable_costs": null,
+   "platform_fees": null,
+   "insurance_cost": null,
+   "maintenance_cost": null,
+   "financing_cost": null,
+   "depreciation": null,
+   "taxes": null,
+   "operating_cash_flow": null,
+   "net_profit": null,
+   "residual_value": null,
+   "utilization_rate": null,
+   "management_hours": null,
+   "source_page": null,
+   "accessed_at": "2026-12-20",
+   "review_status": "資料已查證・待 Simon 人工審核",
+   "metrics": [],
+   "outcome": "制度施行中",
+   "src2": null,
+   "case_id": "a42-tw-ltc-aid-rental-rule",
+   "entry_id": "rehab-aid-rental",
+   "case_name": "台灣長照輔具租賃：價格由特約單位訂，民眾負擔 0%、10% 或 30%",
+   "country": "TW",
+   "operator_name": "衛生福利部",
+   "business_model": "特約單位出租輔具，政府依額度給付，民眾付部分負擔",
+   "asset_type": "長照輔具",
+   "reporting_period": "115/7/1 起，問答集 115/7/22 版",
+   "original_currency": "TWD",
+   "source_date": "2026-07-22",
+   "source_type": "官方問答集",
+   "evidence_type": "J",
+   "source": "a42-mohw-aid-qa",
+   "calculation_method": "只記錄制度條件。舉例：月租 1,000 元且在額度內，第二類民眾付 100 元，其餘 900 元由政府給付。",
+   "case_limitations": "這是給付規則，不是業者收入或利潤；沒有查到特約單位的出租率、清消成本與獲利。",
+   "taiwan_applicability": "台灣已有市場但規模有限",
+   "taiwan_notes": "可直接適用，但各縣市的特約條件與備查價格不同，要向當地衛生局確認。",
+   "missing_fields": [
+    "acquisition_cost",
+    "initial_capital",
+    "gross_revenue",
+    "rental_revenue",
+    "fixed_costs",
+    "variable_costs",
+    "platform_fees",
+    "insurance_cost",
+    "maintenance_cost",
+    "financing_cost",
+    "depreciation",
+    "taxes",
+    "operating_cash_flow",
+    "net_profit",
+    "residual_value",
+    "utilization_rate",
+    "management_hours"
+   ],
+   "income_name": "復健輔具出租",
+   "research_entry": "rehab-aid-rental",
+   "country_name": "台灣",
+   "flag": "🇹🇼",
+   "evidence_label": "官方制度或合約費率",
+   "source_title": "衛福部：115/7/1 起輔具及居家無障礙環境改善服務規定問答集（115/7/22 版）",
+   "source_url": "https://www.mohw.gov.tw/dl-101314-a5590920-5f8d-4ead-b508-fe4b204fcd36.html",
+   "source_grade": "A",
+   "source2_title": null,
+   "source2_url": null,
+   "fx": {
+    "rate": 1.0,
+    "date": "2026-12-13",
+    "source": "新台幣原幣，不換算",
+    "url": null,
+    "currency": "TWD",
+    "inflation_adjusted": false
+   },
+   "twd": null
+  },
+  {
+   "city": null,
+   "operator_type": "上市公司",
+   "asset_count": null,
+   "acquisition_cost": null,
+   "initial_capital": null,
+   "gross_revenue": 18610000000,
+   "rental_revenue": null,
+   "fixed_costs": null,
+   "variable_costs": null,
+   "platform_fees": null,
+   "insurance_cost": null,
+   "maintenance_cost": null,
+   "financing_cost": null,
+   "depreciation": null,
+   "taxes": null,
+   "operating_cash_flow": null,
+   "net_profit": 1094000000,
+   "residual_value": null,
+   "utilization_rate": null,
+   "management_hours": null,
+   "source_page": null,
+   "accessed_at": "2026-12-20",
+   "review_status": "資料已查證・待 Simon 人工審核",
+   "metrics": [
+    {
+     "metric_type": "net_profit_margin",
+     "value": 5.9,
+     "numerator": "母公司業主淨利 10.94 億元",
+     "denominator": "合併營收 186.1 億元",
+     "period": "2025 年",
+     "pre_tax": false,
+     "leverage": null,
+     "incl_depreciation": true,
+     "incl_principal": false,
+     "note": "本站換算",
+     "label": "淨利率"
+    }
+   ],
+   "outcome": "營運中",
+   "src2": null,
+   "case_id": "a42-tw-sinon-1712-2025",
+   "entry_id": "agribusiness-equity",
+   "case_name": "興農 2025 年：賺 2.6 元、配 2.5 元，隔年第一季獲利年減 15.4%",
+   "country": "TW",
+   "operator_name": "興農（1712）",
+   "business_model": "農藥等植物保護產品，加上超市百貨與家用品食品",
+   "asset_type": "上市公司股權",
+   "reporting_period": "2025 年",
+   "original_currency": "TWD",
+   "source_date": "2026-06-18",
+   "source_type": "法說會整理",
+   "evidence_type": "C",
+   "source": "a42-fugle-1712",
+   "calculation_method": "淨利率＝10.94÷186.1＝5.9%；發放率＝2.5÷2.6＝96.2%。",
+   "case_limitations": "公司整體數據，不是股東報酬。2026 年 1~5 月有兩成營收來自超市百貨，不是純農業公司。數字取自第三方整理的法說會備忘錄。",
+   "taiwan_applicability": "台灣已有成熟市場",
+   "taiwan_notes": "可用零股或整張買賣。發放率接近 100%，獲利下滑時股利沒有多少緩衝。",
+   "missing_fields": [
+    "acquisition_cost",
+    "initial_capital",
+    "rental_revenue",
+    "fixed_costs",
+    "variable_costs",
+    "platform_fees",
+    "insurance_cost",
+    "maintenance_cost",
+    "financing_cost",
+    "depreciation",
+    "taxes",
+    "operating_cash_flow",
+    "residual_value",
+    "utilization_rate",
+    "management_hours"
+   ],
+   "income_name": "農業企業股權",
+   "research_entry": "agribusiness-equity",
+   "country_name": "台灣",
+   "flag": "🇹🇼",
+   "evidence_label": "上市公司整體營運數據",
+   "source_title": "富果：興農（1712）法說會備忘錄（2026/06/18）",
+   "source_url": "https://blog.fugle.tw/post/earnings-call-1712-2026-06-18",
+   "source_grade": "B",
+   "source2_title": null,
+   "source2_url": null,
+   "fx": {
+    "rate": 1.0,
+    "date": "2026-12-13",
+    "source": "新台幣原幣，不換算",
+    "url": null,
+    "currency": "TWD",
+    "inflation_adjusted": false
+   },
+   "twd": {
+    "gross_revenue": 18610000000,
+    "net_profit": 1094000000
+   }
+  },
+  {
+   "city": null,
+   "operator_type": "上市公司",
+   "asset_count": null,
+   "acquisition_cost": null,
+   "initial_capital": null,
+   "gross_revenue": 1330000000,
+   "rental_revenue": null,
+   "fixed_costs": null,
+   "variable_costs": null,
+   "platform_fees": null,
+   "insurance_cost": null,
+   "maintenance_cost": null,
+   "financing_cost": null,
+   "depreciation": null,
+   "taxes": null,
+   "operating_cash_flow": null,
+   "net_profit": 577000000,
+   "residual_value": null,
+   "utilization_rate": null,
+   "management_hours": null,
+   "source_page": null,
+   "accessed_at": "2026-12-20",
+   "review_status": "資料已查證・待 Simon 人工審核",
+   "metrics": [
+    {
+     "metric_type": "net_profit_margin",
+     "value": 43.4,
+     "numerator": "稅後淨利 5.77 億元",
+     "denominator": "營收 13.3 億元",
+     "period": "2026 年上半年",
+     "pre_tax": false,
+     "leverage": null,
+     "incl_depreciation": true,
+     "incl_principal": false,
+     "note": "本站換算，只有半年，不可乘二當全年",
+     "label": "淨利率"
+    }
+   ],
+   "outcome": "營運中",
+   "src2": null,
+   "case_id": "a42-tw-ch-biotech-6534-1h26",
+   "entry_id": "agribusiness-equity",
+   "case_name": "正瀚-創 2026 上半年：七成四獲利集中在第一季",
+   "country": "TW",
+   "operator_name": "正瀚（6534）",
+   "business_model": "研發並銷售生物刺激素與植物生長調節劑",
+   "asset_type": "公開市場股權",
+   "reporting_period": "2026 年上半年",
+   "original_currency": "TWD",
+   "source_date": "2026-07-24",
+   "source_type": "財經新聞",
+   "evidence_type": "C",
+   "source": "a42-udn-6534",
+   "calculation_method": "第一季淨利＝上半年 5.77 億減第二季 1.51 億＝4.26 億元，占 73.8%；淨利率＝5.77÷13.3＝43.4%。",
+   "case_limitations": "只有半年數字，且受出貨季節與匯率影響。第二季年增三倍，主因是去年同期有匯兌損失。不是股東報酬。",
+   "taiwan_applicability": "台灣已有市場但規模有限",
+   "taiwan_notes": "名稱帶「-創」，買賣資格與交易規則要先向券商確認。上半年配息換算殖利率只有 1%，不是高配息股。",
+   "missing_fields": [
+    "acquisition_cost",
+    "initial_capital",
+    "rental_revenue",
+    "fixed_costs",
+    "variable_costs",
+    "platform_fees",
+    "insurance_cost",
+    "maintenance_cost",
+    "financing_cost",
+    "depreciation",
+    "taxes",
+    "operating_cash_flow",
+    "residual_value",
+    "utilization_rate",
+    "management_hours"
+   ],
+   "income_name": "農業企業股權",
+   "research_entry": "agribusiness-equity",
+   "country_name": "台灣",
+   "flag": "🇹🇼",
+   "evidence_label": "上市公司整體營運數據",
+   "source_title": "聯合新聞網：正瀚-創（6534）2026 年上半年財報（2026/07/24）",
+   "source_url": "https://udn.com/news/story/7252/9649101",
+   "source_grade": "B",
+   "source2_title": null,
+   "source2_url": null,
+   "fx": {
+    "rate": 1.0,
+    "date": "2026-12-13",
+    "source": "新台幣原幣，不換算",
+    "url": null,
+    "currency": "TWD",
+    "inflation_adjusted": false
+   },
+   "twd": {
+    "gross_revenue": 1330000000,
+    "net_profit": 577000000
+   }
   }
  ],
  "evidence": {
@@ -39817,6 +40992,7 @@
    "markets": [
     "GB",
     "JP",
+    "TW",
     "US"
    ],
    "queries": [
@@ -39824,9 +41000,12 @@
     "Herc Rentals 2025 annual results equipment rental revenue adjusted EBITDA margin fleet",
     "カナモト 2025年10月期 決算 売上高 営業利益率",
     "Ashtead Sunbelt Rentals FY2025 results revenue adjusted EBITDA margin",
-    "Komatsu rental business revenue 建機レンタル 売上 営業利益"
+    "Komatsu rental business revenue 建機レンタル 売上 営業利益",
+    "職業安全衛生法 第24條 其他特定機械 挖掘機 操作人員 訓練 115年7月1日 3公噸 緩衝 營造業",
+    "中古挖土機 售價 萬 PC200 PC78 小松 2026 出售 小時",
+    "挖土機 二手 中古 怪手 買賣 價格 幾萬 台灣 小型 30型 60型 120型 開價 行情"
    ],
-   "date": "2026-12-13",
+   "date": "2026-12-20",
    "rounds": [
     {
      "markets": [
@@ -39854,6 +41033,19 @@
      "date": "2026-12-13",
      "found": true,
      "note": "美國已有 United Rentals／Herc 案例，本次補日本與英國"
+    },
+    {
+     "markets": [
+      "TW"
+     ],
+     "queries": [
+      "職業安全衛生法 第24條 其他特定機械 挖掘機 操作人員 訓練 115年7月1日 3公噸 緩衝 營造業",
+      "中古挖土機 售價 萬 PC200 PC78 小松 2026 出售 小時",
+      "挖土機 二手 中古 怪手 買賣 價格 幾萬 台灣 小型 30型 60型 120型 開價 行情"
+     ],
+     "date": "2026-12-20",
+     "found": true,
+     "note": "找到挖掘機納管門檻與罰鍰；台灣二手機開價查無可用頁面。本次沒有另搜國際市場，沿用站內既有案例；美國、日本、英國都是企業財報。"
     }
    ],
    "pending": false
@@ -40356,9 +41548,11 @@
    ],
    "queries": [
     "Nareit REIT dividend yield 2026 FTSE Nareit All Equity REITs",
-    "台灣 REITs 股價 跌破淨值 配息"
+    "台灣 REITs 股價 跌破淨值 配息",
+    "台灣 REITs 2026 清算 受益人會議 信託契約終止 富邦R1 國泰R1 圓滿R1 樂富一號 王道圓滿 掛牌 剩幾檔",
+    "台灣 REITs 6檔 配息率 2026 清算 受益人大會 新光一號 國泰二號 基金架構 投信投顧法 三讀 12月"
    ],
-   "date": "2026-12-13",
+   "date": "2026-12-20",
    "rounds": [
     {
      "markets": [
@@ -40379,6 +41573,19 @@
      "date": "2026-12-13",
      "found": false,
      "note": "本輪 WebSearch 共用額度（200 次）已用盡，尚未實際搜尋此模式，待下一輪補搜；不填任何數字"
+    },
+    {
+     "markets": [
+      "TW",
+      "US"
+     ],
+     "queries": [
+      "台灣 REITs 2026 清算 受益人會議 信託契約終止 富邦R1 國泰R1 圓滿R1 樂富一號 王道圓滿 掛牌 剩幾檔",
+      "台灣 REITs 6檔 配息率 2026 清算 受益人大會 新光一號 國泰二號 基金架構 投信投顧法 三讀 12月"
+     ],
+     "date": "2026-12-20",
+     "found": true,
+     "note": "台灣是本次新查，找到增資與修法進度；沒有查到 2025~2026 年的新清算案與 6 檔的最新配息率。美國沿用站內 Nareit 案例。"
     }
    ],
    "pending": false
@@ -40452,9 +41659,12 @@
    ],
    "queries": [
     "yacht charter management program owner revenue operating costs percent case study",
-    "遊艇出租 業者 台灣 營運 成本"
+    "遊艇出租 業者 台灣 營運 成本",
+    "遊艇碼頭 泊位 收費標準 每月 停泊費 呎 2026 遊艇港 收費",
+    "非自用遊艇 船舶法 修正 載客 娛樂漁船 小船 執照 包船 遊艇 交通部航港局 2026",
+    "yacht charter management ownership owner income after expenses management fee percentage berthing insurance real figures Whitsundays OR Croatia OR BVI 2025 2026"
    ],
-   "date": "2026-12-13",
+   "date": "2026-12-20",
    "rounds": [
     {
      "markets": [
@@ -40476,6 +41686,20 @@
      "date": "2026-12-13",
      "found": false,
      "note": "本輪 WebSearch 共用額度（200 次）已用盡，尚未實際搜尋此模式，待下一輪補搜；不填任何數字"
+    },
+    {
+     "markets": [
+      "US",
+      "TW"
+     ],
+     "queries": [
+      "遊艇碼頭 泊位 收費標準 每月 停泊費 呎 2026 遊艇港 收費",
+      "非自用遊艇 船舶法 修正 載客 娛樂漁船 小船 執照 包船 遊艇 交通部航港局 2026",
+      "yacht charter management ownership owner income after expenses management fee percentage berthing insurance real figures Whitsundays OR Croatia OR BVI 2025 2026"
+     ],
+     "date": "2026-12-20",
+     "found": true,
+     "note": "找到美國委託包船估算、高雄公有泊位費與船舶法條文；沒有查到台灣業者的出航天數、船價與保險費。"
     }
    ],
    "pending": false
@@ -40688,9 +41912,10 @@
     "10-year Treasury note auction November 2026 coupon rate",
     "中央政府公債 標售 加權平均得標利率 2026年 10年期 財政部",
     "10年国債利回り 2026年11月 上昇 個人向け国債 変動10 金利",
-    "10-year Treasury note auction high yield November 2026 results"
+    "10-year Treasury note auction high yield November 2026 results",
+    "台灣 10年期公債殖利率 2026年12月 央行升息 標售 得標利率 12月"
    ],
-   "date": "2026-12-13",
+   "date": "2026-12-20",
    "rounds": [
     {
      "markets": [
@@ -40719,6 +41944,19 @@
      "date": "2026-12-13",
      "found": true,
      "note": null
+    },
+    {
+     "markets": [
+      "TW",
+      "JP",
+      "US"
+     ],
+     "queries": [
+      "台灣 10年期公債殖利率 2026年12月 央行升息 標售 得標利率 12月"
+     ],
+     "date": "2026-12-20",
+     "found": true,
+     "note": "本次新查台灣，讀到 11/4 的 30 年期標售；12/17 升息後的殖利率沒有查到。沿用站內既有紀錄：日本個人國債與美國 10 年期標售。"
     }
    ],
    "pending": false
@@ -40784,15 +42022,18 @@
   },
   "bank-bond": {
    "markets": [
+    "CH",
     "JP",
     "TW"
    ],
    "queries": [
     "銀行 金融債 發行 票面利率 2026",
     "金融債 發行 2026 銀行 票面利率 次順位 永續發展 億元 年期",
-    "個人向け社債 2026 銀行 劣後債 利率 三菱UFJ みずほ 発行 年率"
+    "個人向け社債 2026 銀行 劣後債 利率 三菱UFJ みずほ 発行 年率",
+    "Credit Suisse AT1 CHF 16 billion write-down Swiss Federal Administrative Court ruling unlawful Federal Supreme Court 2026",
+    "金融債券 次順位 自然人 專業投資人 投資門檻 無到期日非累積次順位金融債券 面額 一千萬元 銷售對象 銀行發行金融債券辦法 損失吸收"
    ],
-   "date": "2026-12-13",
+   "date": "2026-12-20",
    "rounds": [
     {
      "markets": [
@@ -40817,21 +42058,37 @@
      "date": "2026-12-13",
      "found": true,
      "note": null
+    },
+    {
+     "markets": [
+      "CH",
+      "JP",
+      "TW"
+     ],
+     "queries": [
+      "Credit Suisse AT1 CHF 16 billion write-down Swiss Federal Administrative Court ruling unlawful Federal Supreme Court 2026",
+      "金融債券 次順位 自然人 專業投資人 投資門檻 無到期日非累積次順位金融債券 面額 一千萬元 銷售對象 銀行發行金融債券辦法 損失吸收"
+     ],
+     "date": "2026-12-20",
+     "found": true,
+     "note": "瑞士與台灣是本次新查；日本沿用站內三菱 UFJ 劣後債案例。沒有查到瑞信案的最終結果，也沒有查到台灣各檔對個人的銷售限制。"
     }
    ],
    "pending": false
   },
   "high-yield-bond": {
    "markets": [
+    "GLOBAL",
     "TW",
     "US"
    ],
    "queries": [
     "非投資等級債 ETF 平均票面利率 新興市場債 ETF 平均票息 2026",
     "ICE BofA US High Yield Index effective yield 2026 FRED BAMLH0A0HYM2EY",
-    "月配息基金 配息來源 含本金 比例 2026 高收益債 基金 配息率 調降"
+    "月配息基金 配息來源 含本金 比例 2026 高收益債 基金 配息率 調降",
+    "Moody's OR \"S&P Global Ratings\" speculative-grade default rate November 2026 trailing 12-month global US forecast 2027"
    ],
-   "date": "2026-12-13",
+   "date": "2026-12-20",
    "rounds": [
     {
      "markets": [
@@ -40857,6 +42114,19 @@
      "date": "2026-12-13",
      "found": true,
      "note": null
+    },
+    {
+     "markets": [
+      "GLOBAL",
+      "TW",
+      "US"
+     ],
+     "queries": [
+      "Moody's OR \"S&P Global Ratings\" speculative-grade default rate November 2026 trailing 12-month global US forecast 2027"
+     ],
+     "date": "2026-12-20",
+     "found": true,
+     "note": "全球與美國違約率是本次新查，來源為 First Trust 轉述 Moody’s；台灣沿用站內資料。美國利差沿用 2026/10/13 的 FRED 數字。"
     }
    ],
    "pending": false
@@ -41021,13 +42291,15 @@
    "markets": [
     "CH",
     "HK",
-    "TW"
+    "TW",
+    "US"
    ],
    "queries": [
     "Multi Barrier Reverse Convertible termsheet",
-    "新台幣 連結台股 固定配息 專業客戶"
+    "新台幣 連結台股 固定配息 專業客戶",
+    "SEC FINRA investor alert reverse convertible notes principal loss example knock-in receive shares worth less coupon not protected"
    ],
-   "date": "2026-12-13",
+   "date": "2026-12-20",
    "rounds": [
     {
      "markets": [
@@ -41042,6 +42314,20 @@
      "date": "2026-12-13",
      "found": true,
      "note": "查詢字串依實際引用來源整理"
+    },
+    {
+     "markets": [
+      "CH",
+      "HK",
+      "TW",
+      "US"
+     ],
+     "queries": [
+      "SEC FINRA investor alert reverse convertible notes principal loss example knock-in receive shares worth less coupon not protected"
+     ],
+     "date": "2026-12-20",
+     "found": true,
+     "note": "美國是本次新查，讀到 FINRA 警示，屬監理說明，不是投資人損益案例，所以沒有新增案例；瑞士、香港、台灣沿用站內資料。境外結構型商品管理規則現行條文本次需要授權而沒有重讀，資格門檻沿用站內對照表。"
     }
    ],
    "pending": false
@@ -41255,9 +42541,12 @@
    ],
    "queries": [
     "台灣銀行 一年期定期存款 牌告利率 2026（外幣牌告頁）",
-    "香港 貨幣市場基金 港元 收益率 2026"
+    "香港 貨幣市場基金 港元 收益率 2026",
+    "美元定存 利率 2026年12月 聯準會升息 銀行 調升 外幣存款 牌告 一年期",
+    "外匯定期存款 最低起存額 美金 1,000元 兆豐銀行 OR 第一銀行 OR 合作金庫 OR 華南銀行 外匯存款 說明 未滿一個月不計息 中途解約八折 官網",
+    "國稅局 外幣定存 到期 匯兌損益 財產交易所得 利息所得 個人 綜合所得稅 外幣存款 換回新臺幣 申報"
    ],
-   "date": "2026-12-13",
+   "date": "2026-12-20",
    "rounds": [
     {
      "markets": [
@@ -41271,6 +42560,20 @@
      "date": "2026-12-13",
      "found": true,
      "note": null
+    },
+    {
+     "markets": [
+      "TW",
+      "HK"
+     ],
+     "queries": [
+      "美元定存 利率 2026年12月 聯準會升息 銀行 調升 外幣存款 牌告 一年期",
+      "外匯定期存款 最低起存額 美金 1,000元 兆豐銀行 OR 第一銀行 OR 合作金庫 OR 華南銀行 外匯存款 說明 未滿一個月不計息 中途解約八折 官網",
+      "國稅局 外幣定存 到期 匯兌損益 財產交易所得 利息所得 個人 綜合所得稅 外幣存款 換回新臺幣 申報"
+     ],
+     "date": "2026-12-20",
+     "found": true,
+     "note": "本次新查台灣的專案利率與課稅。臺銀外幣牌告頁需要授權而沒有讀到，沒有升息後的牌告，也沒有大型銀行官網的起存額。沿用站內既有紀錄：香港定存利率。"
     }
    ],
    "pending": false
@@ -41315,9 +42618,10 @@
    "queries": [
     "ICI money market fund assets weekly 2026 trillion",
     "投信投顧公會 貨幣市場基金 規模 2026 億元",
-    "香港 貨幣市場基金 港元 收益率 2026"
+    "香港 貨幣市場基金 港元 收益率 2026",
+    "貨幣市場基金 年化報酬率 2026年12月 央行升息 新台幣 投信 近一年 殖利率"
    ],
-   "date": "2026-12-13",
+   "date": "2026-12-20",
    "rounds": [
     {
      "markets": [
@@ -41333,6 +42637,19 @@
      "date": "2026-12-13",
      "found": true,
      "note": null
+    },
+    {
+     "markets": [
+      "TW",
+      "HK",
+      "US"
+     ],
+     "queries": [
+      "貨幣市場基金 年化報酬率 2026年12月 央行升息 新台幣 投信 近一年 殖利率"
+     ],
+     "date": "2026-12-20",
+     "found": true,
+     "note": "本次新查台灣，讀到中國信託華盈 12/18 資料。沿用站內既有紀錄：美國 ICI 規模與香港港元基金。"
     }
    ],
    "pending": false
@@ -41597,9 +42914,10 @@
    "queries": [
     "0056 00878 00919 配息 2026 年化殖利率 填息 受益人數",
     "Schwab US Dividend Equity ETF SCHD 30-day SEC yield expense ratio 2026",
-    "高配当ETF 1489 分配金利回り 2026 NEXT FUNDS 日経平均高配当株50"
+    "高配当ETF 1489 分配金利回り 2026 NEXT FUNDS 日経平均高配当株50",
+    "00919 00878 0056 2026年12月 配息 公告 收益平準金 配息組成 費用率 除息"
    ],
-   "date": "2026-12-13",
+   "date": "2026-12-20",
    "rounds": [
     {
      "markets": [
@@ -41615,6 +42933,19 @@
      "date": "2026-12-13",
      "found": true,
      "note": null
+    },
+    {
+     "markets": [
+      "TW",
+      "JP",
+      "US"
+     ],
+     "queries": [
+      "00919 00878 0056 2026年12月 配息 公告 收益平準金 配息組成 費用率 除息"
+     ],
+     "date": "2026-12-20",
+     "found": true,
+     "note": "本次新查台灣 00919。0056、00878、00919 的最新費用率沒有查到。沿用站內既有紀錄：美國 SCHD 與日本 1489。"
     }
    ],
    "pending": false
@@ -41626,9 +42957,10 @@
    ],
    "queries": [
     "0050 元大台灣50 規模 受益人數 2026 費用率 含息報酬",
-    "Vanguard S&P 500 ETF VOO expense ratio 0.03% total net assets 2026 SEC yield"
+    "Vanguard S&P 500 ETF VOO expense ratio 0.03% total net assets 2026 SEC yield",
+    "006208 富邦台50 2026 配息 費用率 經理費 11月 除息 0050 比較"
    ],
-   "date": "2026-12-13",
+   "date": "2026-12-20",
    "rounds": [
     {
      "markets": [
@@ -41642,6 +42974,18 @@
      "date": "2026-12-13",
      "found": true,
      "note": null
+    },
+    {
+     "markets": [
+      "TW",
+      "US"
+     ],
+     "queries": [
+      "006208 富邦台50 2026 配息 費用率 經理費 11月 除息 0050 比較"
+     ],
+     "date": "2026-12-20",
+     "found": true,
+     "note": "本次新查台灣 006208。12/18 分割案已通過、倍數未定；確切費用率沒有查到。沿用站內既有紀錄：美國 VOO。"
     }
    ],
    "pending": false
@@ -41739,9 +43083,10 @@
    ],
    "queries": [
     "月配息基金 配息來源 含本金 比例 2026 高收益債 基金 配息率 調降",
-    "毎月分配型投信 分配金 引き下げ 2026 元本払戻金 特別分配金 割合"
+    "毎月分配型投信 分配金 引き下げ 2026 元本払戻金 特別分配金 割合",
+    "投信投顧公會 基金配息 本金 揭露 規範 配息組成項目 近12個月 可分配淨利益 廣告 警語 年化配息率 管理規章"
    ],
-   "date": "2026-12-13",
+   "date": "2026-12-20",
    "rounds": [
     {
      "markets": [
@@ -41755,6 +43100,18 @@
      "date": "2026-12-13",
      "found": true,
      "note": null
+    },
+    {
+     "markets": [
+      "TW",
+      "JP"
+     ],
+     "queries": [
+      "投信投顧公會 基金配息 本金 揭露 規範 配息組成項目 近12個月 可分配淨利益 廣告 警語 年化配息率 管理規章"
+     ],
+     "date": "2026-12-20",
+     "found": true,
+     "note": "本次新查台灣規範，讀到 ETF 平準金指引報導與金管會檢查手冊異動版，沒有新增案例，也沒有讀到公會對本金配息揭露的完整條文。沿用站內既有紀錄：日本調降配息與台灣境外基金。"
     }
    ],
    "pending": false
@@ -41969,9 +43326,12 @@
    ],
    "queries": [
     "00679B 元大美債20年 規模 受益人數 2026 配息 殖利率 債券ETF 總規模",
-    "iShares MBS ETF MBB 30 day SEC yield 2026 average yield to maturity"
+    "iShares MBS ETF MBB 30 day SEC yield 2026 average yield to maturity",
+    "債券ETF 停徵證券交易稅 2026年底到期 延長 立法院 三讀 證券交易稅條例 第2條之1",
+    "立院三讀 證券交易稅條例第2條之1 主動式債券ETF 納入停徵 公司債金融債 院會 12月",
+    "元大美債20年 00679B 存續期間 有效存續期間 年 平均到期殖利率 2026年11月 月報 經理費 保管費"
    ],
-   "date": "2026-12-13",
+   "date": "2026-12-20",
    "rounds": [
     {
      "markets": [
@@ -41985,6 +43345,20 @@
      "date": "2026-12-13",
      "found": true,
      "note": null
+    },
+    {
+     "markets": [
+      "TW",
+      "US"
+     ],
+     "queries": [
+      "債券ETF 停徵證券交易稅 2026年底到期 延長 立法院 三讀 證券交易稅條例 第2條之1",
+      "立院三讀 證券交易稅條例第2條之1 主動式債券ETF 納入停徵 公司債金融債 院會 12月",
+      "元大美債20年 00679B 存續期間 有效存續期間 年 平均到期殖利率 2026年11月 月報 經理費 保管費"
+     ],
+     "date": "2026-12-20",
+     "found": true,
+     "note": "三次搜尋立法進度，最新只到 2026/11/11 委員會初審，沒有查到三讀。00679B 最新存續期間沒有讀到官方數字，頁面用公債算式示範。美國沿用站內 MBB 案例，本次沒有新增案例。"
     }
    ],
    "pending": false
@@ -42989,14 +44363,18 @@
    "markets": [
     "GB",
     "JP",
-    "SG"
+    "SG",
+    "TW",
+    "US"
    ],
    "queries": [
     "Unite Students 2025 full year results occupancy EPRA earnings rental growth",
     "共立メンテナンス 2025年3月期 寮事業 売上高 営業利益 入居率",
-    "Centurion Corporation 2025 results purpose-built workers accommodation occupancy revenue"
+    "Centurion Corporation 2025 results purpose-built workers accommodation occupancy revenue",
+    "2026 US student housing pre-lease occupancy rent per bed fall 2026 Yardi Matrix OR RealPage report; coliving",
+    "115學年度 大專校院 學生人數 新生 少子化 教育部 統計 推估"
    ],
-   "date": "2026-12-13",
+   "date": "2026-12-20",
    "rounds": [
     {
      "markets": [
@@ -43012,6 +44390,22 @@
      "date": "2026-12-13",
      "found": true,
      "note": null
+    },
+    {
+     "markets": [
+      "US",
+      "TW",
+      "GB",
+      "JP",
+      "SG"
+     ],
+     "queries": [
+      "2026 US student housing pre-lease occupancy rent per bed fall 2026 Yardi Matrix OR RealPage report; coliving",
+      "115學年度 大專校院 學生人數 新生 少子化 教育部 統計 推估"
+     ],
+     "date": "2026-12-20",
+     "found": true,
+     "note": "本次新查美國與台灣；英國、日本、新加坡沿用站內 2026-12-13 的紀錄，沒有重查。"
     }
    ],
    "pending": false
@@ -43047,12 +44441,16 @@
    "markets": [
     "AU",
     "GB",
-    "GLOBAL"
+    "GLOBAL",
+    "TW",
+    "US"
    ],
    "queries": [
-    "co-living operator occupancy rent per bed 2025 report Europe Knight Frank coliving"
+    "co-living operator occupancy rent per bed 2025 report Europe Knight Frank coliving",
+    "2026 US student housing pre-lease occupancy rent per bed fall 2026 Yardi Matrix OR RealPage report; coliving",
+    "國土管理署 H-1 宿舍 6個以上使用單元 10個以上床位 分間 免辦變更使用執照 未達 走廊 消防 住宅用火災警報器 出租套房 規定"
    ],
-   "date": "2026-12-13",
+   "date": "2026-12-20",
    "rounds": [
     {
      "markets": [
@@ -43066,6 +44464,22 @@
      "date": "2026-12-13",
      "found": true,
      "note": "澳洲 Knight Frank 報告只看到學生宿舍套房週租，未取得共居營運數字"
+    },
+    {
+     "markets": [
+      "US",
+      "TW",
+      "GB",
+      "AU",
+      "GLOBAL"
+     ],
+     "queries": [
+      "2026 US student housing pre-lease occupancy rent per bed fall 2026 Yardi Matrix OR RealPage report; coliving",
+      "國土管理署 H-1 宿舍 6個以上使用單元 10個以上床位 分間 免辦變更使用執照 未達 走廊 消防 住宅用火災警報器 出租套房 規定"
+     ],
+     "date": "2026-12-20",
+     "found": false,
+     "note": "美國查詢結果都是學生宿舍，沒有共居營運數字；台灣查法規，也沒有找到業者的出租率或損益。英國、澳洲與全球沿用站內 2026-12-13 的紀錄。"
     }
    ],
    "pending": false
@@ -43073,13 +44487,15 @@
   "social-housing-lease": {
    "markets": [
     "GB",
-    "HK"
+    "HK",
+    "TW"
    ],
    "queries": [
     "council guaranteed rent scheme landlords private sector leasing 5 years 2025 local housing allowance rate",
-    "香港 社會房屋 過渡性房屋 業主 租金 計劃 2025 業主出租 租金水平"
+    "香港 社會房屋 過渡性房屋 業主 租金 計劃 2025 業主出租 租金水平",
+    "社會住宅包租代管 第5期計畫 2026 房東 補助 修繕費 租稅優惠 115年"
    ],
-   "date": "2026-12-13",
+   "date": "2026-12-20",
    "rounds": [
     {
      "markets": [
@@ -43093,6 +44509,19 @@
      "date": "2026-12-13",
      "found": true,
      "note": "香港社會房屋多為政府撥地或業主借出物業，未找到業主端租金收益數字"
+    },
+    {
+     "markets": [
+      "TW",
+      "GB",
+      "HK"
+     ],
+     "queries": [
+      "社會住宅包租代管 第5期計畫 2026 房東 補助 修繕費 租稅優惠 115年"
+     ],
+     "date": "2026-12-20",
+     "found": true,
+     "note": "本次只查台灣新一期計畫，讀到行政院核定內容；英國、香港沿用站內 2026-12-13 的紀錄，沒有新增海外案例。"
     }
    ],
    "pending": false
@@ -43100,13 +44529,15 @@
   "public-interest-landlord": {
    "markets": [
     "JP",
+    "TW",
     "US"
    ],
    "queries": [
     "セーフティネット住宅 家賃低廉化補助 上限 月額4万円 大家",
-    "HUD landlord incentive program housing choice voucher signing bonus amount 2025"
+    "HUD landlord incentive program housing choice voucher signing bonus amount 2025",
+    "公益出租人 認定 有效期限 房屋稅1.2% 地價稅2‰ 住宅法 租金補貼 115年 施行期限"
    ],
-   "date": "2026-12-13",
+   "date": "2026-12-20",
    "rounds": [
     {
      "markets": [
@@ -43120,6 +44551,19 @@
      "date": "2026-12-13",
      "found": true,
      "note": "「公益出租人」是台灣特有稅賦制度，海外以功能相近的房東補助制度作對照"
+    },
+    {
+     "markets": [
+      "TW",
+      "JP",
+      "US"
+     ],
+     "queries": [
+      "公益出租人 認定 有效期限 房屋稅1.2% 地價稅2‰ 住宅法 租金補貼 115年 施行期限"
+     ],
+     "date": "2026-12-20",
+     "found": true,
+     "note": "本次只查台灣認定規定與稅率；日本、美國沿用站內 2026-12-13 的紀錄，沒有新增海外案例。"
     }
    ],
    "pending": false
@@ -43127,13 +44571,15 @@
   "townhouse-split-rental": {
    "markets": [
     "GB",
+    "TW",
     "US"
    ],
    "queries": [
     "HMO rental yield 2025 Paragon landlord survey average yield HMO vs single let",
-    "duplex triplex fourplex 2-4 unit rental yield 2025 report US small multifamily cap rate"
+    "duplex triplex fourplex 2-4 unit rental yield 2025 report US small multifamily cap rate",
+    "國土管理署 H-1 宿舍 6個以上使用單元 10個以上床位 分間 免辦變更使用執照 未達 走廊 消防 住宅用火災警報器 出租套房 規定"
    ],
-   "date": "2026-12-13",
+   "date": "2026-12-20",
    "rounds": [
     {
      "markets": [
@@ -43147,6 +44593,19 @@
      "date": "2026-12-13",
      "found": true,
      "note": null
+    },
+    {
+     "markets": [
+      "TW",
+      "GB",
+      "US"
+     ],
+     "queries": [
+      "國土管理署 H-1 宿舍 6個以上使用單元 10個以上床位 分間 免辦變更使用執照 未達 走廊 消防 住宅用火災警報器 出租套房 規定"
+     ],
+     "date": "2026-12-20",
+     "found": false,
+     "note": "本次只查台灣分間與安全規定，沒有找到整棟透天分層出租的公開收支案例；英國、美國沿用站內 2026-12-13 的紀錄。"
     }
    ],
    "pending": false
@@ -43154,13 +44613,16 @@
   "shop-rental": {
    "markets": [
     "HK",
+    "TW",
     "US"
    ],
    "queries": [
     "Realty Income 2025 annual results occupancy rent recapture rate adjusted EBITDA",
-    "Link REIT FY2025 results Hong Kong retail occupancy rental reversion"
+    "Link REIT FY2025 results Hong Kong retail occupancy rental reversion",
+    "2026 店面 空置率 台北 商圈 第三季 租金 戴德梁行 OR 住商 OR 信義",
+    "2026年 店面 空置率 租金 投報率 街邊店 東區 西門町 忠孝 空店 季報"
    ],
-   "date": "2026-12-13",
+   "date": "2026-12-20",
    "rounds": [
     {
      "markets": [
@@ -43174,6 +44636,20 @@
      "date": "2026-12-13",
      "found": true,
      "note": null
+    },
+    {
+     "markets": [
+      "TW",
+      "US",
+      "HK"
+     ],
+     "queries": [
+      "2026 店面 空置率 台北 商圈 第三季 租金 戴德梁行 OR 住商 OR 信義",
+      "2026年 店面 空置率 租金 投報率 街邊店 東區 西門町 忠孝 空店 季報"
+     ],
+     "date": "2026-12-20",
+     "found": true,
+     "note": "找到東區店租變化，沒有讀到 2026 年的店面空置率，查到的季報多是辦公室。美國、香港沿用站內 2026-12-13 的紀錄。"
     }
    ],
    "pending": false
@@ -43637,6 +45113,7 @@
    "markets": [
     "GB",
     "HK",
+    "JP",
     "SG",
     "US"
    ],
@@ -43644,9 +45121,10 @@
     "Realty Income 2025 annual results occupancy rent recapture rate adjusted EBITDA",
     "Link REIT FY2025 results Hong Kong retail occupancy rental reversion",
     "Centurion Corporation 2025 results purpose-built workers accommodation occupancy revenue",
-    "Unite Students 2025 full year results occupancy EPRA earnings rental growth"
+    "Unite Students 2025 full year results occupancy EPRA earnings rental growth",
+    "J-REIT average distribution yield November 2026 number of listed REITs market capitalization ARES OR JPX"
    ],
-   "date": "2026-12-13",
+   "date": "2026-12-20",
    "rounds": [
     {
      "markets": [
@@ -43664,6 +45142,21 @@
      "date": "2026-12-13",
      "found": true,
      "note": "未另做 REIT 殖利率專題搜尋；案例取自上述財報搜尋結果，額度用盡後未再補搜"
+    },
+    {
+     "markets": [
+      "GB",
+      "HK",
+      "JP",
+      "SG",
+      "US"
+     ],
+     "queries": [
+      "J-REIT average distribution yield November 2026 number of listed REITs market capitalization ARES OR JPX"
+     ],
+     "date": "2026-12-20",
+     "found": true,
+     "note": "日本是本次新查，讀到 2026 年 6 月底數字；其他市場沿用站內既有案例與紀錄。沒有查到台灣投資人持有日本 REITs 的預扣稅率。"
     }
    ],
    "pending": false
@@ -44447,13 +45940,16 @@
   "forklift-rental": {
    "markets": [
     "JP",
+    "TW",
     "US"
    ],
    "queries": [
     "forklift rental fleet utilization rate rental rate per month industry survey",
-    "フォークリフト レンタル 事業 売上 営業利益 決算 2025 トヨタL&F ロジスネクスト"
+    "フォークリフト レンタル 事業 売上 営業利益 決算 2025 トヨタL&F ロジスネクスト",
+    "中古堆高機 價格 電動 2.5噸 萬元 二手 堆高機 月租 2026",
+    "職業安全衛生法 第24條 其他特定機械 挖掘機 操作人員 訓練 115年7月1日 3公噸 緩衝 營造業"
    ],
-   "date": "2026-12-13",
+   "date": "2026-12-20",
    "rounds": [
     {
      "markets": [
@@ -44467,6 +45963,18 @@
      "date": "2026-12-13",
      "found": true,
      "note": "日本：豐田自動織機、三菱ロジスネクスト只揭露製造與整體產業車輛數字，查無獨立出租事業利潤"
+    },
+    {
+     "markets": [
+      "TW"
+     ],
+     "queries": [
+      "中古堆高機 價格 電動 2.5噸 萬元 二手 堆高機 月租 2026",
+      "職業安全衛生法 第24條 其他特定機械 挖掘機 操作人員 訓練 115年7月1日 3公噸 緩衝 營造業"
+     ],
+     "date": "2026-12-20",
+     "found": true,
+     "note": "找到出租方危害告知與操作資格規定；台灣二手堆高機開價沒有讀到可用頁面。本次沒有另搜國際市場，沿用站內既有案例；美國有使用率統計。"
     }
    ],
    "pending": false
@@ -44845,7 +46353,7 @@
     "Fat Llama lender fee commission percentage UK camera rental",
     "カメラ 委託レンタル オーナー 報酬 分配率"
    ],
-   "date": "2026-12-13",
+   "date": "2026-12-20",
    "rounds": [
     {
      "markets": [
@@ -44861,6 +46369,13 @@
      "date": "2026-12-13",
      "found": true,
      "note": "日本查無公開的相機委託出租分潤比例"
+    },
+    {
+     "markets": [],
+     "queries": [],
+     "date": "2026-12-20",
+     "found": false,
+     "note": "本次沒有執行新的搜尋，只重整站內已讀過的高雄判決、美國與英國平台費率。台灣高階鏡頭日租前次已查無，7 天內不重查。"
     }
    ],
    "pending": false
@@ -45183,14 +46698,16 @@
   "rehab-aid-rental": {
    "markets": [
     "JP",
+    "TW",
     "US"
    ],
    "queries": [
     "福祉用具貸与 費用額 介護給付費等実態統計 年間 億円 2024 OR 2025",
     "フランスベッドホールディングス メディカルサービス事業 福祉用具レンタル 売上 営業利益 2025年3月期",
-    "Agiliti medical equipment rental revenue adjusted EBITDA 2023 annual results"
+    "Agiliti medical equipment rental revenue adjusted EBITDA 2023 annual results",
+    "長照 輔具租賃 特約單位 智慧科技輔具 給付額度 部分負擔 醫療器材商許可執照 申請 2026 縣市 衛生局 公告"
    ],
-   "date": "2026-12-13",
+   "date": "2026-12-20",
    "rounds": [
     {
      "markets": [
@@ -45205,6 +46722,17 @@
      "date": "2026-12-13",
      "found": true,
      "note": "美國以醫療設備出租為主，未找到居家輔具出租的獨立數據"
+    },
+    {
+     "markets": [
+      "TW"
+     ],
+     "queries": [
+      "長照 輔具租賃 特約單位 智慧科技輔具 給付額度 部分負擔 醫療器材商許可執照 申請 2026 縣市 衛生局 公告"
+     ],
+     "date": "2026-12-20",
+     "found": true,
+     "note": "讀到衛福部公告與問答集；沒有查到特約單位的利潤與出租率。本次沒有另搜國際市場，沿用站內既有案例；日本有企業與全國統計。"
     }
    ],
    "pending": false
@@ -46365,9 +47893,11 @@
    ],
    "queries": [
     "農業類股 上市公司 卜蜂 大成 2025 年 EPS 現金股利 殖利率 2026 股東會",
-    "アグリビジネス投資育成株式会社 農業法人 出資 累計 件数 金額 2026 配当 持株比率 出資期間"
+    "アグリビジネス投資育成株式会社 農業法人 出資 累計 件数 金額 2026 配当 持株比率 出資期間",
+    "農業 興櫃 上市 公司 2026 現金股利 虧損 種苗 養殖 蛋品 農企業 EPS 股東會",
+    "農企業法人 承受耕地 許可 農業發展條例 第34條 農業部 申請 面積 限制 移轉 五年"
    ],
-   "date": "2026-12-19",
+   "date": "2026-12-20",
    "rounds": [
     {
      "markets": [],
@@ -46388,6 +47918,18 @@
      "date": "2026-12-19",
      "found": true,
      "note": "日本農林水產省頁面沒有投資件數與報酬。"
+    },
+    {
+     "markets": [
+      "TW"
+     ],
+     "queries": [
+      "農業 興櫃 上市 公司 2026 現金股利 虧損 種苗 養殖 蛋品 農企業 EPS 股東會",
+      "農企業法人 承受耕地 許可 農業發展條例 第34條 農業部 申請 面積 限制 移轉 五年"
+     ],
+     "date": "2026-12-20",
+     "found": true,
+     "note": "新增兩家台灣公開市場公司與農企業承受耕地許可資料；沒有查到興櫃農業公司的可用財報報導。日本沿用站內投資育成制度。未上市股東報酬前次已查無，不重查。"
     }
    ],
    "pending": false

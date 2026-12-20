@@ -58,7 +58,7 @@ RV(id='equity-linked-note', seed='股權連結票據（ELN／RCN）', name='股�
   sources=['leonteq-ch1607606998', 'leonteq-ch1409724270', 'leonteq-ch1438090602', 'wantrich-cathay-twd-sp', 'sc-hk-kyir', 'ocbc-structured', 'moj-offshore-sp-rule'],
   credibility='A',
   faq=[['ELN、RCN、FCN 是同一種東西嗎？', '經濟結構相近，都是賣出賣權換收益；FCN 通常每期配固定票息並有自動提前贖回，ELN／RCN 依條款不同可能只在到期結算。'],
-       ['障礙價 60% 代表最多賠 40% 嗎？', '不是。一旦跌破障礙，到期通常以履約價計算損失，股價跌 70% 就可能賠約 70%。']])
+       ['障礙價 60% 代表最多賠 40% 嗎？', '不是。一旦跌破障礙，到期通常以履約價計算損失。若履約價等於期初價，股價跌 70% 就可能賠約 70%（票息另計）。']])
 
 RV(id='autocallable-note', seed='自動提前贖回商品（Autocallable）', name='自動提前贖回商品（Autocallable／Phoenix）', en='Autocallable Note', cat20='special',
   summary='Autocallable 在觀察日標的達到門檻就提前還本；Phoenix 類型的票息還要「標的高於票息障礙」才發，部分設計有記憶票息可補發。看起來像穩定收息，實際上是「好的時候早下車、壞的時候坐到底」。',
