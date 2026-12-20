@@ -3253,25 +3253,24 @@
  },
  "r-usd-deposit": {
   "key": "r-usd-deposit",
-  "sig": "ef49eacb",
+  "sig": "c48b958d",
   "widths": [
    640,
-   960,
-   1280
+   960
   ],
-  "w": 1627,
-  "h": 2048,
-  "ratio": 0.7944,
-  "color": "#8d8880",
-  "alt": "美元紙鈔（情境示意）",
+  "w": 1024,
+  "h": 684,
+  "ratio": 1.4971,
+  "color": "#a79878",
+  "alt": "美元紙鈔特寫（情境示意）",
   "pos": "50% 50%",
-  "source": "wikimedia",
-  "title": "US banknotes including large denominations.png",
-  "author": "Federal Reserve",
-  "license": "Public domain",
-  "license_url": "",
-  "page": "https://commons.wikimedia.org/wiki/File:US_banknotes_including_large_denominations.png",
-  "original": "https://upload.wikimedia.org/wikipedia/commons/a/ae/US_banknotes_including_large_denominations.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+  "source": "rawpixel",
+  "title": "Free US dollar banknote image",
+  "author": "未署名",
+  "license": "CC0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "page": "https://www.rawpixel.com/image/5916168/image-public-domain-money-free",
+  "original": "https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9zdGF0aWMvaW1hZ2Uvd2Vic2l0ZS8yMDIyLTA0L2xyL25zMTM5NDEtaW1hZ2Uta3d2d28zcTEuanBn.jpg"
  },
  "r-vending-machine": {
   "key": "r-vending-machine",
