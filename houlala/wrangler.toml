@@ -1,11 +1,12 @@
 # Houlala 網感剪輯（Worker「houlala-editor」）：網頁（public/）＋會員與付款 API（src/）
 # 注意：houlala.win 與 Worker「houlala」屬於「火辣辣 AI 影像工作室」官網（分支 houlala-site）。這裡不可改回 name = "houlala"，也不可綁 houlala.win／www.houlala.win，否則會蓋掉官網。
-# 專屬網址：https://edit.houlala.win（網域在另一個 Cloudflare 帳號，綁定方式見 DEPLOY.md）
+# 專屬網址：https://edit.houlala.win（部署說明見 DEPLOY.md）
 # 資料表：Worker 第一次收到請求時自動建立（src/db.js）
 name = "houlala-editor"
 main = "src/index.js"
 account_id = "15a46f61a981ad12cdc2631cb04a5638"
 compatibility_date = "2026-11-01"
+# edit.houlala.win 由網域所在帳號（Chua0920）的轉接 Worker「houlala-edit-proxy」接到這裡的 workers.dev（proxy/worker.js）
 workers_dev = true
 
 [assets]
@@ -16,8 +17,8 @@ not_found_handling = "404-page"
 
 [vars]
 SITE_URL = "https://edit.houlala.win"
-# 付款模式：stage＝綠界測試環境（不會真的扣款）；拿到綠界正式金鑰並設定 ECPAY_MERCHANT_ID／ECPAY_HASH_KEY／ECPAY_HASH_IV 三個機密後改成 prod
-ECPAY_MODE = "stage"
+# 付款模式：off＝付費方案未開放（網站隱藏價格與升級按鈕、付款 API 全部停用）；stage＝綠界測試環境（不會真的扣款）；拿到綠界正式金鑰並設定 ECPAY_MERCHANT_ID／ECPAY_HASH_KEY／ECPAY_HASH_IV 三個機密後改成 prod
+ECPAY_MODE = "off"
 PRO_PRICE = "888"
 PRO_DAYS = "365"
 # Google 一鍵登入（公開的 OAuth 用戶端 ID）；空白＝不顯示 Google 按鈕。要先在 Google Cloud 把 SITE_URL 的網址加入授權來源

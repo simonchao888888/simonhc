@@ -26,7 +26,7 @@ async function orders() {
 HL.onChange((u) => {
   if (!u) return;
   $('#planName').textContent = u.plan === 'pro' ? '付費會員' : '免費會員';
-  $('#planUntil').textContent = u.plan === 'pro' ? `有效期限到 ${d(u.pro_until)}（到期不會自動扣款）` : '升級後可合併 20 分鐘影片、文字快剪、1080p 無浮水印匯出等功能。';
+  $('#planUntil').textContent = u.plan === 'pro' ? `有效期限到 ${d(u.pro_until)}（到期不會自動扣款）` : (HL.payOff() ? '目前開放免費功能，進階功能尚未開放。' : '升級後可合併 20 分鐘影片、文字快剪、1080p 無浮水印匯出等功能。');
   $('#pwOld').hidden = !u.has_password;
   $('#pwTitle').textContent = u.has_password ? '變更密碼' : '設定密碼（之後也能用 Email 登入）';
   orders();
