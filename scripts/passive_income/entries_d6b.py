@@ -82,7 +82,7 @@ R(id="renewable-energy-certificates", seed="再生能源憑證", name="再生能
   scenario=None, stress=dict(drop=0.3, label="憑證價格下滑"), drawdown="—",
   sources=["ltn-trec-10m", "cna-taisugar-trec", "technews-sme-green"], credibility="A",
   principalRisk=2, liquidity=2, passivity=4, rciCapital=3, rciSystem=3, recessionRisk=2,
-  faq=[["一般人能買 T-REC 賺價差嗎？", "不行，憑證只能轉讓一次，是用電企業宣告綠電使用的工具，不是可交易的金融商品。"]])
+  faq=[["一般人能買 T-REC 賺價差嗎？", "不行。憑證原則上只能轉讓一次，而且只能用在所載的發電年度，是用電企業宣告使用綠電的工具，不是金融商品。"]])
 
 R(id="small-hydro", seed="小型水力", name="小型水力發電", en="Small Hydro", cat20="energy",
   summary="115 年度小水力 FIT 1~100 瓩 4.9548 元／度；但水權、河川地許可與防洪審查複雜，個人投資案例極少。",

@@ -43075,6 +43075,926 @@
     "inflation_adjusted": false
    },
    "twd": null
+  },
+  {
+   "city": "濱松市",
+   "operator_type": "地方政府統計",
+   "asset_count": "旧細江町水田 650 件、南部海岸旱田 705 件",
+   "acquisition_cost": null,
+   "initial_capital": null,
+   "gross_revenue": null,
+   "rental_revenue": null,
+   "fixed_costs": null,
+   "variable_costs": null,
+   "platform_fees": null,
+   "insurance_cost": null,
+   "maintenance_cost": null,
+   "financing_cost": null,
+   "depreciation": null,
+   "taxes": null,
+   "operating_cash_flow": null,
+   "net_profit": null,
+   "residual_value": null,
+   "utilization_rate": null,
+   "management_hours": null,
+   "source_page": null,
+   "accessed_at": "2026-12-20",
+   "review_status": "資料已查證・待 Simon 人工審核",
+   "metrics": [],
+   "outcome": "統計公布中",
+   "src2": null,
+   "case_id": "a48-jp-hamamatsu-farm-rent-2025",
+   "entry_id": "farmland-lease",
+   "case_name": "日本濱松市 2025 年農地租金：水田每公頃約 6 萬、旱田約 12 萬日圓",
+   "country": "JP",
+   "operator_name": "濱松市",
+   "business_model": "市政府公布已成立的農地租約租金，供地主與農民議價參考",
+   "asset_type": "農地",
+   "reporting_period": "2025 年（令和 7 年）",
+   "original_currency": "JPY",
+   "source_date": "2026-02-26",
+   "source_type": "地方政府公告",
+   "evidence_type": "D",
+   "source": "a48-hamamatsu-rent",
+   "calculation_method": "10 公畝是 0.1 公頃，乘以 10 換成每公頃：水田 6,012×10＝60,120 日圓；旱田 11,959×10＝119,590 日圓，都是一年的租金。",
+   "case_limitations": "只挑件數最多的兩個地區，市內差異很大，部分地區件數很少。是租金，不是地主淨收入；沒有地價，不能算報酬率。",
+   "taiwan_applicability": "台灣已有市場但規模有限",
+   "taiwan_notes": "台灣可透過農會與農地銀行出租，但沒有查到同樣完整的分區租金統計。日圓租金不能直接換算成台灣行情。",
+   "missing_fields": [
+    "acquisition_cost",
+    "initial_capital",
+    "gross_revenue",
+    "rental_revenue",
+    "fixed_costs",
+    "variable_costs",
+    "platform_fees",
+    "insurance_cost",
+    "maintenance_cost",
+    "financing_cost",
+    "depreciation",
+    "taxes",
+    "operating_cash_flow",
+    "net_profit",
+    "residual_value",
+    "utilization_rate",
+    "management_hours"
+   ],
+   "income_name": "農地出租",
+   "research_entry": "farmland-lease",
+   "country_name": "日本",
+   "flag": "🇯🇵",
+   "evidence_label": "產業調查統計",
+   "source_title": "日本濱松市：農地租金資訊（2026/02/26 更新）",
+   "source_url": "https://www.city.hamamatsu.shizuoka.jp/nogyoi/shinko/agri/plan/chinshakuinfo.html",
+   "source_grade": "A",
+   "source2_title": null,
+   "source2_url": null,
+   "fx": null,
+   "twd": null
+  },
+  {
+   "city": "雲林縣",
+   "operator_type": "個人",
+   "asset_count": "鐵皮建物約 256 平方公尺、碎石鋪面約 590 平方公尺",
+   "acquisition_cost": null,
+   "initial_capital": null,
+   "gross_revenue": null,
+   "rental_revenue": null,
+   "fixed_costs": null,
+   "variable_costs": null,
+   "platform_fees": null,
+   "insurance_cost": null,
+   "maintenance_cost": null,
+   "financing_cost": null,
+   "depreciation": null,
+   "taxes": null,
+   "operating_cash_flow": null,
+   "net_profit": null,
+   "residual_value": null,
+   "utilization_rate": null,
+   "management_hours": null,
+   "source_page": null,
+   "accessed_at": "2026-12-20",
+   "review_status": "資料已查證・待 Simon 人工審核",
+   "metrics": [],
+   "outcome": "所有人敗訴；可上訴，是否確定未查",
+   "src2": null,
+   "case_id": "a48-tw-yunlin-farmland-fine-2026",
+   "entry_id": "vacant-land-lease",
+   "case_name": "雲林農地蓋鐵皮屋、鋪碎石：先罰 6 萬，再罰 9 萬",
+   "country": "TW",
+   "operator_name": "農地所有人（判決未公開姓名）",
+   "business_model": "這不是出租案例，是農地未經許可改變使用而被罰的風險案例",
+   "asset_type": "特定農業區農牧用地",
+   "reporting_period": "2024 年 11 月至 2026 年 8 月",
+   "original_currency": "TWD",
+   "source_date": "2026-08-03",
+   "source_type": "法院判決",
+   "evidence_type": "B",
+   "source": "a48-tcta-farmland-fine",
+   "calculation_method": "兩次罰鍰合計 6 萬＋9 萬＝15 萬元，不含拆除與訴訟費。",
+   "case_limitations": "判決沒有提到出租，也沒有租金或拆除費。這次訴訟審的是第二次 9 萬元處分。",
+   "taiwan_applicability": "存在重大法規限制",
+   "taiwan_notes": "要把農地租給人停車、堆料或蓋鐵皮屋的地主可以參考：罰單開給土地所有人，沒改善會再罰。",
+   "missing_fields": [
+    "acquisition_cost",
+    "initial_capital",
+    "gross_revenue",
+    "rental_revenue",
+    "fixed_costs",
+    "variable_costs",
+    "platform_fees",
+    "insurance_cost",
+    "maintenance_cost",
+    "financing_cost",
+    "depreciation",
+    "taxes",
+    "operating_cash_flow",
+    "net_profit",
+    "residual_value",
+    "utilization_rate",
+    "management_hours"
+   ],
+   "income_name": "空地出租（停車、資材場）",
+   "research_entry": "land-lease",
+   "country_name": "台灣",
+   "flag": "🇹🇼",
+   "evidence_label": "單一資產或單店案例",
+   "source_title": "臺中高等行政法院地方行政訴訟庭 114 年度簡字第 97 號判決（2026/08/03）：農地鐵皮屋罰鍰",
+   "source_url": "https://judgment.judicial.gov.tw/FILES/TCTA/114%2c%e7%b0%a1%2c97%2c20260803%2c1.pdf",
+   "source_grade": "A",
+   "source2_title": null,
+   "source2_url": null,
+   "fx": {
+    "rate": 1.0,
+    "date": "2026-12-13",
+    "source": "新台幣原幣，不換算",
+    "url": null,
+    "currency": "TWD",
+    "inflation_adjusted": false
+   },
+   "twd": null
+  },
+  {
+   "city": null,
+   "operator_type": "政府機關",
+   "asset_count": "4 宗，約 0.85 公頃",
+   "acquisition_cost": null,
+   "initial_capital": null,
+   "gross_revenue": null,
+   "rental_revenue": null,
+   "fixed_costs": null,
+   "variable_costs": null,
+   "platform_fees": null,
+   "insurance_cost": null,
+   "maintenance_cost": null,
+   "financing_cost": null,
+   "depreciation": null,
+   "taxes": null,
+   "operating_cash_flow": null,
+   "net_profit": null,
+   "residual_value": null,
+   "utilization_rate": null,
+   "management_hours": null,
+   "source_page": null,
+   "accessed_at": "2026-12-20",
+   "review_status": "資料已查證・待 Simon 人工審核",
+   "metrics": [],
+   "outcome": "本次沒有查到開標結果",
+   "src2": null,
+   "case_id": "a48-tw-npa-care-surface-2026",
+   "entry_id": "surface-rights",
+   "case_name": "國產署長照等指定產業地上權：4 宗底價 2.22 億元、年息率 3%",
+   "country": "TW",
+   "operator_name": "財政部國有財產署",
+   "business_model": "政府保留土地，設定 70 年地上權給指定產業，收權利金與每年地租",
+   "asset_type": "住宅區國有地",
+   "reporting_period": "2026 年 5 月公告",
+   "original_currency": "TWD",
+   "source_date": "2026-05-25",
+   "source_type": "財經新聞",
+   "evidence_type": "J",
+   "source": "a48-wantrich-care-surface",
+   "calculation_method": "222,320,000 元 ÷ 8,500 平方公尺≈每平方公尺 26,155 元，是權利金底價的平均，不是年租金。年息率 3% 中，1% 隨申報地價調整、2% 固定。",
+   "case_limitations": "是招標底價與條件，不是成交價，也不是報酬率；四宗地段不同，平均值只供比較。報導指出底價低於一般公開招標地上權。",
+   "taiwan_applicability": "台灣已有市場但規模有限",
+   "taiwan_notes": "私人地主可參考年息率拆成固定與變動兩部分的寫法，但不能拿公有地底價當自己土地的行情。",
+   "missing_fields": [
+    "acquisition_cost",
+    "initial_capital",
+    "gross_revenue",
+    "rental_revenue",
+    "fixed_costs",
+    "variable_costs",
+    "platform_fees",
+    "insurance_cost",
+    "maintenance_cost",
+    "financing_cost",
+    "depreciation",
+    "taxes",
+    "operating_cash_flow",
+    "net_profit",
+    "residual_value",
+    "utilization_rate",
+    "management_hours"
+   ],
+   "income_name": "地上權設定",
+   "research_entry": "surface-rights",
+   "country_name": "台灣",
+   "flag": "🇹🇼",
+   "evidence_label": "官方制度或合約費率",
+   "source_title": "旺得富：國產署 4 宗指定產業地上權招標（2026/05/25）",
+   "source_url": "https://wantrich.chinatimes.com/news/20260525900209-420101",
+   "source_grade": "B",
+   "source2_title": null,
+   "source2_url": null,
+   "fx": {
+    "rate": 1.0,
+    "date": "2026-12-13",
+    "source": "新台幣原幣，不換算",
+    "url": null,
+    "currency": "TWD",
+    "inflation_adjusted": false
+   },
+   "twd": null
+  },
+  {
+   "city": "苗栗市",
+   "operator_type": "個人屋主",
+   "asset_count": "相連兩棟",
+   "acquisition_cost": null,
+   "initial_capital": null,
+   "gross_revenue": null,
+   "rental_revenue": null,
+   "fixed_costs": null,
+   "variable_costs": null,
+   "platform_fees": null,
+   "insurance_cost": null,
+   "maintenance_cost": null,
+   "financing_cost": null,
+   "depreciation": null,
+   "taxes": null,
+   "operating_cash_flow": null,
+   "net_profit": null,
+   "residual_value": null,
+   "utilization_rate": null,
+   "management_hours": null,
+   "source_page": null,
+   "accessed_at": "2026-12-20",
+   "review_status": "資料已查證・待 Simon 人工審核",
+   "metrics": [],
+   "outcome": "一審判決，可上訴",
+   "src2": null,
+   "case_id": "a49-tw-miaoli-rooftop-tower",
+   "entry_id": "rooftop-telecom-site",
+   "case_name": "苗栗市透天頂樓：電信業者月租約 2.1 萬元，越界占用另判每月 9,000 元",
+   "country": "TW",
+   "operator_name": "法院判決中的屋主（不具名）",
+   "business_model": "把透天建物頂樓租給電信業者設基地台",
+   "asset_type": "透天建物頂樓平臺",
+   "reporting_period": "2017/12 起的租約與 2021/4~2025/2 的占用期間",
+   "original_currency": "TWD",
+   "source_date": "2026-02-04",
+   "source_type": "民事判決",
+   "evidence_type": "B",
+   "source": "a49-sldv-tower-1267",
+   "calculation_method": "年租 276,000 元等於每月 23,000 元，改為 21,000 元後少 8.7%。占用賠償＝9,000×45 個月＋300×19 天＝410,700 元。",
+   "case_limitations": "只有一個地點，租金是訴訟資料，不是市場統計。沒有揭露稅、補強與維修支出，所以不能算淨利。",
+   "taiwan_applicability": "台灣已有市場但規模有限",
+   "taiwan_notes": "透天自有屋頂可直接參考，公寓大廈還要先處理住戶同意。能不能出租仍看業者有沒有設點需求。",
+   "missing_fields": [
+    "acquisition_cost",
+    "initial_capital",
+    "gross_revenue",
+    "rental_revenue",
+    "fixed_costs",
+    "variable_costs",
+    "platform_fees",
+    "insurance_cost",
+    "maintenance_cost",
+    "financing_cost",
+    "depreciation",
+    "taxes",
+    "operating_cash_flow",
+    "net_profit",
+    "residual_value",
+    "utilization_rate",
+    "management_hours"
+   ],
+   "income_name": "屋頂基地台",
+   "research_entry": "telecom-tower",
+   "country_name": "台灣",
+   "flag": "🇹🇼",
+   "evidence_label": "單一資產或單店案例",
+   "source_title": "士林地院 114 年度訴字第 1267 號判決（2026/02/04）：頂樓基地台占用",
+   "source_url": "https://judgment.judicial.gov.tw/FILES/SLDV/114%2c%e8%a8%b4%2c1267%2c20260204%2c1.pdf",
+   "source_grade": "A",
+   "source2_title": null,
+   "source2_url": null,
+   "fx": {
+    "rate": 1.0,
+    "date": "2026-12-13",
+    "source": "新台幣原幣，不換算",
+    "url": null,
+    "currency": "TWD",
+    "inflation_adjusted": false
+   },
+   "twd": null
+  },
+  {
+   "city": "新北市",
+   "operator_type": "共有人",
+   "asset_count": "三面招牌",
+   "acquisition_cost": null,
+   "initial_capital": null,
+   "gross_revenue": null,
+   "rental_revenue": null,
+   "fixed_costs": null,
+   "variable_costs": null,
+   "platform_fees": null,
+   "insurance_cost": null,
+   "maintenance_cost": null,
+   "financing_cost": null,
+   "depreciation": null,
+   "taxes": null,
+   "operating_cash_flow": null,
+   "net_profit": null,
+   "residual_value": null,
+   "utilization_rate": null,
+   "management_hours": null,
+   "source_page": null,
+   "accessed_at": "2026-12-20",
+   "review_status": "資料已查證・待 Simon 人工審核",
+   "metrics": [],
+   "outcome": "判決拆除並返還不當得利",
+   "src2": null,
+   "case_id": "a49-tw-newtaipei-sign",
+   "entry_id": "billboard-wall",
+   "case_name": "新北店面外牆三面招牌：鑑定每月約 6,700~6,900 元，未經同意判拆",
+   "country": "TW",
+   "operator_name": "法院判決中的區分所有權人（不具名）",
+   "business_model": "一樓承租店家在共用外牆掛自家招牌，其他住戶請求拆除與返還利益",
+   "asset_type": "公寓外牆",
+   "reporting_period": "2020/4/1~2025/3/31",
+   "original_currency": "TWD",
+   "source_date": "2026-07-16",
+   "source_type": "民事判決",
+   "evidence_type": "B",
+   "source": "a49-sldv-sign-1396",
+   "calculation_method": "（20,300×57＋13,600×3＋641×60）÷4＝309,090 元；最後一期每月（6,900＋6,700＋641）÷4＝約 3,560 元。",
+   "case_limitations": "金額是訴訟中的估價，不是成交租金。招牌是店家自用，不是對外賣版面的大型看板。",
+   "taiwan_applicability": "台灣已有市場但規模有限",
+   "taiwan_notes": "可直接參考共用外牆的授權風險。租金會隨路段與可視性改變，不能套用到其他外牆。",
+   "missing_fields": [
+    "acquisition_cost",
+    "initial_capital",
+    "gross_revenue",
+    "rental_revenue",
+    "fixed_costs",
+    "variable_costs",
+    "platform_fees",
+    "insurance_cost",
+    "maintenance_cost",
+    "financing_cost",
+    "depreciation",
+    "taxes",
+    "operating_cash_flow",
+    "net_profit",
+    "residual_value",
+    "utilization_rate",
+    "management_hours"
+   ],
+   "income_name": "廣告牆面出租",
+   "research_entry": "billboard-wall",
+   "country_name": "台灣",
+   "flag": "🇹🇼",
+   "evidence_label": "單一資產或單店案例",
+   "source_title": "士林地院 114 年度訴字第 1396 號判決（2026/07/16）：店面外牆招牌拆除",
+   "source_url": "https://judgment.judicial.gov.tw/FILES/SLDV/114%2c%e8%a8%b4%2c1396%2c20260716%2c1.pdf",
+   "source_grade": "A",
+   "source2_title": null,
+   "source2_url": null,
+   "fx": {
+    "rate": 1.0,
+    "date": "2026-12-13",
+    "source": "新台幣原幣，不換算",
+    "url": null,
+    "currency": "TWD",
+    "inflation_adjusted": false
+   },
+   "twd": null
+  },
+  {
+   "city": "臺南市",
+   "operator_type": "政府機關",
+   "asset_count": null,
+   "acquisition_cost": null,
+   "initial_capital": null,
+   "gross_revenue": null,
+   "rental_revenue": null,
+   "fixed_costs": null,
+   "variable_costs": null,
+   "platform_fees": null,
+   "insurance_cost": null,
+   "maintenance_cost": null,
+   "financing_cost": null,
+   "depreciation": null,
+   "taxes": null,
+   "operating_cash_flow": null,
+   "net_profit": null,
+   "residual_value": null,
+   "utilization_rate": null,
+   "management_hours": null,
+   "source_page": null,
+   "accessed_at": "2026-12-20",
+   "review_status": "資料已查證・待 Simon 人工審核",
+   "metrics": [],
+   "outcome": "已決標，未見實際回饋金",
+   "src2": null,
+   "case_id": "a49-tw-tainan-sports-pv",
+   "entry_id": "solar-site-lease",
+   "case_name": "臺南體育場館光電標租：7 家競標，售電回饋 34.68%",
+   "country": "TW",
+   "operator_name": "臺南市政府體育局",
+   "business_model": "提供場館空間，廠商出資設光電，依售電收入比例付回饋金",
+   "asset_type": "公有體育場館",
+   "reporting_period": "2026/8/13 決標，租期 9 年 11 個月",
+   "original_currency": "TWD",
+   "source_date": "2026-08-18",
+   "source_type": "官方決標公告",
+   "evidence_type": "J",
+   "source": "a49-tainan-sports-pv",
+   "calculation_method": "本站假設每瓩年發 1,000 度、每度 3.6236 元：806×1,000×3.6236＝約 292 萬元，乘 34.68%＝約 101 萬元，平均每瓩約 1,257 元。",
+   "case_limitations": "公告只有容量、比例與租期，沒有實際發電量與費率，年回饋是本站試算。多場館合併競標，個人小屋頂不一定拿得到相同比例。",
+   "taiwan_applicability": "台灣已有成熟市場",
+   "taiwan_notes": "可當成議價參考。個人屋主應以相同發電量與費率，比較各家業者的書面報價。",
+   "missing_fields": [
+    "acquisition_cost",
+    "initial_capital",
+    "gross_revenue",
+    "rental_revenue",
+    "fixed_costs",
+    "variable_costs",
+    "platform_fees",
+    "insurance_cost",
+    "maintenance_cost",
+    "financing_cost",
+    "depreciation",
+    "taxes",
+    "operating_cash_flow",
+    "net_profit",
+    "residual_value",
+    "utilization_rate",
+    "management_hours"
+   ],
+   "income_name": "光電場地出租（屋頂/土地租給業者）",
+   "research_entry": "solar-site-lease",
+   "country_name": "台灣",
+   "flag": "🇹🇼",
+   "evidence_label": "官方制度或合約費率",
+   "source_title": "臺南市體育局：115 年所轄體育場館設置太陽光電標租案決標公告",
+   "source_url": "https://sports.tainan.gov.tw/app_tnsport/views/web/upload_file/MES-1787903656650.pdf",
+   "source_grade": "A",
+   "source2_title": null,
+   "source2_url": null,
+   "fx": {
+    "rate": 1.0,
+    "date": "2026-12-13",
+    "source": "新台幣原幣，不換算",
+    "url": null,
+    "currency": "TWD",
+    "inflation_adjusted": false
+   },
+   "twd": null
+  },
+  {
+   "city": "臺中市",
+   "operator_type": "政府機關",
+   "asset_count": "4 部 15 瓩機組",
+   "acquisition_cost": null,
+   "initial_capital": null,
+   "gross_revenue": null,
+   "rental_revenue": null,
+   "fixed_costs": null,
+   "variable_costs": null,
+   "platform_fees": null,
+   "insurance_cost": null,
+   "maintenance_cost": null,
+   "financing_cost": null,
+   "depreciation": null,
+   "taxes": null,
+   "operating_cash_flow": null,
+   "net_profit": null,
+   "residual_value": null,
+   "utilization_rate": null,
+   "management_hours": null,
+   "source_page": null,
+   "accessed_at": "2026-12-20",
+   "review_status": "資料已查證・待 Simon 人工審核",
+   "metrics": [],
+   "outcome": "已啟用，未見實際發電紀錄",
+   "src2": null,
+   "case_id": "a49-tw-houli-hydro-60kw",
+   "entry_id": "small-hydro",
+   "case_name": "臺中后里圳小水力：60 瓩，預估一年發電 42 萬度",
+   "country": "TW",
+   "operator_name": "農田水利署臺中管理處",
+   "business_model": "在既有灌溉圳路放置水下型機組發電",
+   "asset_type": "圳路型小水力",
+   "reporting_period": "預估全年發電量",
+   "original_currency": "TWD",
+   "source_date": "2026-12-20",
+   "source_type": "新聞報導（原頁未標年月，此為查閱日）",
+   "evidence_type": "B",
+   "source": "a49-udn-houli-hydro",
+   "calculation_method": "42 萬度÷（60×8,760）＝79.9%，這是預估的滿載比例。假設適用 115 年度每度 4.9548 元，年售電約 208 萬元。",
+   "case_limitations": "發電量是預估，不是實績。報導沒有寫造價、維運費與電力賣給誰。由政府機關自建，不能當成個人案例。",
+   "taiwan_applicability": "存在重大法規限制",
+   "taiwan_notes": "圳路由農田水利署管理，個人不能自行放機組。可參考的是穩定水流能讓滿載比例明顯較高。",
+   "missing_fields": [
+    "acquisition_cost",
+    "initial_capital",
+    "gross_revenue",
+    "rental_revenue",
+    "fixed_costs",
+    "variable_costs",
+    "platform_fees",
+    "insurance_cost",
+    "maintenance_cost",
+    "financing_cost",
+    "depreciation",
+    "taxes",
+    "operating_cash_flow",
+    "net_profit",
+    "residual_value",
+    "utilization_rate",
+    "management_hours"
+   ],
+   "income_name": "小型水力",
+   "research_entry": "small-hydro",
+   "country_name": "台灣",
+   "flag": "🇹🇼",
+   "evidence_label": "單一資產或單店案例",
+   "source_title": "聯合新聞網：后里圳小水力啟用",
+   "source_url": "https://udn.com/news/story/7238/9039082",
+   "source_grade": "B",
+   "source2_title": null,
+   "source2_url": null,
+   "fx": {
+    "rate": 1.0,
+    "date": "2026-12-13",
+    "source": "新台幣原幣，不換算",
+    "url": null,
+    "currency": "TWD",
+    "inflation_adjusted": false
+   },
+   "twd": null
+  },
+  {
+   "city": "新竹",
+   "operator_type": "公立大學",
+   "asset_count": null,
+   "acquisition_cost": null,
+   "initial_capital": null,
+   "gross_revenue": null,
+   "rental_revenue": null,
+   "fixed_costs": null,
+   "variable_costs": null,
+   "platform_fees": null,
+   "insurance_cost": null,
+   "maintenance_cost": null,
+   "financing_cost": null,
+   "depreciation": null,
+   "taxes": null,
+   "operating_cash_flow": null,
+   "net_profit": null,
+   "residual_value": null,
+   "utilization_rate": null,
+   "management_hours": null,
+   "source_page": null,
+   "accessed_at": "2026-12-20",
+   "review_status": "資料已查證・待 Simon 人工審核",
+   "metrics": [],
+   "outcome": "本次只讀到招標文件，沒有查決標結果",
+   "src2": null,
+   "case_id": "a50-tw-nthu-vending-2026",
+   "entry_id": "vending-machine",
+   "case_name": "清華大學販賣機標案：一簽 5 年，履約保證金 15 萬元",
+   "country": "TW",
+   "operator_name": "國立清華大學（招標機關）",
+   "business_model": "學校提供校園場地，得標廠商設置並維護販賣機，依標價按月付費",
+   "asset_type": "自動販賣機場地",
+   "reporting_period": "115 年 7 月招標，契約 5 年",
+   "original_currency": "TWD",
+   "source_date": "2026-07",
+   "source_type": "官方投標須知",
+   "evidence_type": "J",
+   "source": "a50-nthu-vending-tender",
+   "calculation_method": "只記錄契約條件：押標金 10,000 元、履約保證金 150,000 元、契約期限 5 年。未計算報酬。",
+   "case_limitations": "每台每月價格、台數與電費寫在另一份文件，本次沒有讀到；也沒有廠商營收。保證金不是費用，但會占用資金。",
+   "taiwan_applicability": "台灣已有成熟市場",
+   "taiwan_notes": "這是一所大學的條件，其他學校、醫院與機關要看各自的招標公告。",
+   "missing_fields": [
+    "acquisition_cost",
+    "initial_capital",
+    "gross_revenue",
+    "rental_revenue",
+    "fixed_costs",
+    "variable_costs",
+    "platform_fees",
+    "insurance_cost",
+    "maintenance_cost",
+    "financing_cost",
+    "depreciation",
+    "taxes",
+    "operating_cash_flow",
+    "net_profit",
+    "residual_value",
+    "utilization_rate",
+    "management_hours"
+   ],
+   "income_name": "自動販賣機",
+   "research_entry": "vending-machine",
+   "country_name": "台灣",
+   "flag": "🇹🇼",
+   "evidence_label": "官方制度或合約費率",
+   "source_title": "國立清華大學：販賣機設置案投標須知（案號 AF-1150610，115 年 7 月）",
+   "source_url": "https://affairs.site.nthu.edu.tw/var/file/165/1165/img/4504/615041616.pdf",
+   "source_grade": "A",
+   "source2_title": null,
+   "source2_url": null,
+   "fx": {
+    "rate": 1.0,
+    "date": "2026-12-13",
+    "source": "新台幣原幣，不換算",
+    "url": null,
+    "currency": "TWD",
+    "inflation_adjusted": false
+   },
+   "twd": null
+  },
+  {
+   "city": null,
+   "operator_type": "上市公司",
+   "asset_count": "自有、訂購與代管共 3,482 項",
+   "acquisition_cost": null,
+   "initial_capital": null,
+   "gross_revenue": null,
+   "rental_revenue": 1965000000,
+   "fixed_costs": null,
+   "variable_costs": null,
+   "platform_fees": null,
+   "insurance_cost": null,
+   "maintenance_cost": null,
+   "financing_cost": 475000000,
+   "depreciation": 649000000,
+   "taxes": null,
+   "operating_cash_flow": null,
+   "net_profit": 949000000,
+   "residual_value": null,
+   "utilization_rate": null,
+   "management_hours": null,
+   "source_page": null,
+   "accessed_at": "2026-12-20",
+   "review_status": "資料已查證・待 Simon 人工審核",
+   "metrics": [
+    {
+     "metric_type": "ROE",
+     "value": 20,
+     "numerator": "公司公布值，未讀到分子定義",
+     "denominator": "股東權益（未讀到計算口徑）",
+     "period": "2026 年第三季",
+     "pre_tax": false,
+     "leverage": null,
+     "incl_depreciation": true,
+     "incl_principal": false,
+     "note": "公司公布值；調整後為 22%",
+     "label": "股東權益報酬率（ROE）"
+    }
+   ],
+   "outcome": "營運中",
+   "src2": null,
+   "case_id": "a50-global-aercap-2026q3",
+   "entry_id": "aircraft-leasing",
+   "case_name": "AerCap 2026 年第三季：租金持平，賣資產另賺 3.53 億美元",
+   "country": "GLOBAL",
+   "operator_name": "AerCap Holdings N.V.",
+   "business_model": "買飛機、引擎與直升機租給航空公司，並在適當時機賣出",
+   "asset_type": "飛機、引擎與直升機",
+   "reporting_period": "2026 年第三季（單季）",
+   "original_currency": "USD",
+   "source_date": "2026-10-28",
+   "source_type": "公司業績新聞稿轉載",
+   "evidence_type": "C",
+   "source": "a50-aercap-q3-2026",
+   "calculation_method": "租賃營收 19.65 億扣折舊攤銷 6.49 億與利息 4.75 億，剩 8.41 億美元，還沒扣租賃、管理費用與稅；另有出售利益 3.53 億美元。",
+   "case_limitations": "這是企業整體單季數據，不是個人買飛機或買股票的報酬。出售利益每季變動很大；本次沒有讀到同季續租率。",
+   "taiwan_applicability": "目前不具充分可行性",
+   "taiwan_notes": "個人無法複製這種規模，只能透過海外券商買股票，承擔股價與匯率波動。",
+   "missing_fields": [
+    "acquisition_cost",
+    "initial_capital",
+    "gross_revenue",
+    "fixed_costs",
+    "variable_costs",
+    "platform_fees",
+    "insurance_cost",
+    "maintenance_cost",
+    "taxes",
+    "operating_cash_flow",
+    "residual_value",
+    "utilization_rate",
+    "management_hours"
+   ],
+   "income_name": "航空器出租",
+   "research_entry": "aircraft-leasing",
+   "country_name": "全球",
+   "flag": "🌐",
+   "evidence_label": "上市公司整體營運數據",
+   "source_title": "AerCap 2026 年第三季業績新聞稿（Finviz 轉載，2026/10/28）",
+   "source_url": "https://finviz.com/news/409798/aercap-holdings-nv-reports-another-record-quarter-for-the-third-quarter-2026-and-raises-2026-guidance",
+   "source_grade": "B",
+   "source2_title": null,
+   "source2_url": null,
+   "fx": {
+    "rate": 33.008,
+    "date": "2026-12-10",
+    "source": "中央銀行台北外匯市場銀行間收盤（經本站融資知識研究所資料管線）",
+    "url": "https://www.cbc.gov.tw/tw/lp-2151-1.html",
+    "currency": "USD",
+    "inflation_adjusted": false
+   },
+   "twd": {
+    "rental_revenue": 64860720000,
+    "net_profit": 31324592000,
+    "depreciation": 21422192000
+   }
+  },
+  {
+   "city": null,
+   "operator_type": "政府制度",
+   "asset_count": null,
+   "acquisition_cost": null,
+   "initial_capital": null,
+   "gross_revenue": null,
+   "rental_revenue": null,
+   "fixed_costs": null,
+   "variable_costs": null,
+   "platform_fees": null,
+   "insurance_cost": null,
+   "maintenance_cost": null,
+   "financing_cost": null,
+   "depreciation": null,
+   "taxes": null,
+   "operating_cash_flow": null,
+   "net_profit": null,
+   "residual_value": null,
+   "utilization_rate": null,
+   "management_hours": null,
+   "source_page": null,
+   "accessed_at": "2026-12-20",
+   "review_status": "資料已查證・待 Simon 人工審核",
+   "metrics": [],
+   "outcome": "7~10 月差額與 11 月給付於 12/31 入帳",
+   "src2": null,
+   "case_id": "a51-tw-np-5000-2026",
+   "entry_id": "national-pension",
+   "case_name": "台灣國民年金 2026 年 7 月起：A 式加計由 4,049 元調為 5,000 元",
+   "country": "TW",
+   "operator_name": "勞保局",
+   "business_model": "繳保費累積年資，65 歲起按月領年金",
+   "asset_type": "社會保險給付",
+   "reporting_period": "2026 年 7 月起",
+   "original_currency": "TWD",
+   "source_date": "2026-12-17",
+   "source_type": "官方公告",
+   "evidence_type": "J",
+   "source": "a51-bli-np-5000",
+   "calculation_method": "本站計算：21,103 × 15 年 × 0.65%＋5,000＝7,058 元；調整前加 4,049 元為 6,107 元，差 951 元。7~10 月四個月差額共 3,804 元。",
+   "case_limitations": "這是給付公式，不是個人實領紀錄，也不是投資報酬。公告寫的依據是行政院政策，沒有提到修法三讀；只能用 B 式的人不適用加計金額。",
+   "taiwan_applicability": "台灣已有成熟市場",
+   "taiwan_notes": "可直接適用。個人金額依年資、投保金額與是否符合 A 式，以勞保局核定為準。",
+   "missing_fields": [
+    "acquisition_cost",
+    "initial_capital",
+    "gross_revenue",
+    "rental_revenue",
+    "fixed_costs",
+    "variable_costs",
+    "platform_fees",
+    "insurance_cost",
+    "maintenance_cost",
+    "financing_cost",
+    "depreciation",
+    "taxes",
+    "operating_cash_flow",
+    "net_profit",
+    "residual_value",
+    "utilization_rate",
+    "management_hours"
+   ],
+   "income_name": "國民年金",
+   "research_entry": "national-pension",
+   "country_name": "台灣",
+   "flag": "🇹🇼",
+   "evidence_label": "官方制度或合約費率",
+   "source_title": "勞保局公告（衛福部網站）：國民年金特定給付調增，差額 12 月底前自動入帳（2026/12/17）",
+   "source_url": "https://www.mohw.gov.tw/dl-104023-a475d614-5345-4f3e-9391-05c4327b73a2.html",
+   "source_grade": "A",
+   "source2_title": null,
+   "source2_url": null,
+   "fx": {
+    "rate": 1.0,
+    "date": "2026-12-13",
+    "source": "新台幣原幣，不換算",
+    "url": null,
+    "currency": "TWD",
+    "inflation_adjusted": false
+   },
+   "twd": null
+  },
+  {
+   "city": null,
+   "operator_type": "政府制度",
+   "asset_count": null,
+   "acquisition_cost": null,
+   "initial_capital": null,
+   "gross_revenue": null,
+   "rental_revenue": null,
+   "fixed_costs": null,
+   "variable_costs": null,
+   "platform_fees": null,
+   "insurance_cost": null,
+   "maintenance_cost": null,
+   "financing_cost": null,
+   "depreciation": null,
+   "taxes": null,
+   "operating_cash_flow": null,
+   "net_profit": null,
+   "residual_value": null,
+   "utilization_rate": null,
+   "management_hours": null,
+   "source_page": null,
+   "accessed_at": "2026-12-20",
+   "review_status": "資料已查證・待 Simon 人工審核",
+   "metrics": [],
+   "outcome": "2027 年起適用",
+   "src2": "p11-bnext-lip-13",
+   "case_id": "a51-tw-lip-2027-grade",
+   "entry_id": "labor-insurance-old-age-pension",
+   "case_name": "台灣勞保 2027 年分級表：最低 30,900 元，最高維持 45,800 元",
+   "country": "TW",
+   "operator_name": "勞動部",
+   "business_model": "按投保薪資繳保費，年資與薪資決定退休後月領金額",
+   "asset_type": "社會保險給付",
+   "reporting_period": "2027 年 1 月 1 日起",
+   "original_currency": "TWD",
+   "source_date": "2026-11-27",
+   "source_type": "官方公告",
+   "evidence_type": "J",
+   "source": "a51-mol-wage-2027",
+   "calculation_method": "本站計算，受僱者自付 20%：30,900 × 13% × 20%＝803 元；45,800 × 13% × 20%＝1,191 元。若一生平均月投保薪資 30,900 元、年資 15 年，30,900 × 15 × 1.55%＝7,184 元。",
+   "case_limitations": "費率 13% 來自媒體報導，勞動部這一頁沒有寫費率。最高級 45,800 元是由站內既有 2026 年上限，加上公告「其餘金額不變」得出。沒有計入物價調整。",
+   "taiwan_applicability": "台灣已有成熟市場",
+   "taiwan_notes": "可直接適用。部分工時、職訓學員等另有較低等級，實際保費以勞保局分擔表為準。",
+   "missing_fields": [
+    "acquisition_cost",
+    "initial_capital",
+    "gross_revenue",
+    "rental_revenue",
+    "fixed_costs",
+    "variable_costs",
+    "platform_fees",
+    "insurance_cost",
+    "maintenance_cost",
+    "financing_cost",
+    "depreciation",
+    "taxes",
+    "operating_cash_flow",
+    "net_profit",
+    "residual_value",
+    "utilization_rate",
+    "management_hours"
+   ],
+   "income_name": "勞保老年年金",
+   "research_entry": "labor-insurance-old-age-pension",
+   "country_name": "台灣",
+   "flag": "🇹🇼",
+   "evidence_label": "官方制度或合約費率",
+   "source_title": "勞動部：因應投保薪資（月提繳）分級表修正，勞保局主動逕調（2026/11/27）",
+   "source_url": "https://www.mol.gov.tw/1607/1632/1633/101409/",
+   "source_grade": "A",
+   "source2_title": "數位時代：勞保費率 13% 封頂與保費試算（2026/08/25）",
+   "source2_url": "https://www.bnext.com.tw/article/91982/2027-labor-insurance-rate-13",
+   "fx": {
+    "rate": 1.0,
+    "date": "2026-12-13",
+    "source": "新台幣原幣，不換算",
+    "url": null,
+    "currency": "TWD",
+    "inflation_adjusted": false
+   },
+   "twd": null
   }
  ],
  "evidence": {
@@ -45722,9 +46642,10 @@
    "queries": [
     "證交所 標借 議借 標購 違約 交割借券 2026 標借費 每股 最高 出借人 案例",
     "Interactive Brokers Stock Yield Enhancement Program 50% interest paid to customer eligibility $50,000 collateral",
-    "貸株サービス 金利 2026 SBI証券 楽天証券 0.1% 貸株金利 雑所得 ETF 対象"
+    "貸株サービス 金利 2026 SBI証券 楽天証券 0.1% 貸株金利 雑所得 ETF 対象",
+    "證券商 股票出借 個人出借 租賃所得 補充保費 手續費 出借張數 召回 2026 雙向借券 ETF 出借"
    ],
-   "date": "2026-12-19",
+   "date": "2026-12-20",
    "rounds": [
     {
      "markets": [],
@@ -45747,6 +46668,17 @@
      "date": "2026-12-19",
      "found": true,
      "note": "沒有查到台灣散戶出借成交率的公開統計。"
+    },
+    {
+     "markets": [
+      "TW"
+     ],
+     "queries": [
+      "證券商 股票出借 個人出借 租賃所得 補充保費 手續費 出借張數 召回 2026 雙向借券 ETF 出借"
+     ],
+     "date": "2026-12-20",
+     "found": true,
+     "note": "查到手續費、召回天數與補償課稅說明。本次只補台灣資料，國際比較沿用站內既有案例。"
     }
    ],
    "pending": false
@@ -45850,13 +46782,15 @@
   "etf-lending": {
    "markets": [
     "GLOBAL",
-    "JP"
+    "JP",
+    "TW"
    ],
    "queries": [
     "securities lending revenue 2025 full year government bonds corporate bonds average fee basis points S&P Global OR DataLend OR ISLA",
-    "貸株サービス 金利 2026 SBI証券 楽天証券 0.1% 貸株金利 雑所得 ETF 対象"
+    "貸株サービス 金利 2026 SBI証券 楽天証券 0.1% 貸株金利 雑所得 ETF 対象",
+    "證券商 股票出借 個人出借 租賃所得 補充保費 手續費 出借張數 召回 2026 雙向借券 ETF 出借"
    ],
-   "date": "2026-12-19",
+   "date": "2026-12-20",
    "rounds": [
     {
      "markets": [],
@@ -45877,6 +46811,17 @@
      "date": "2026-12-19",
      "found": true,
      "note": "日本比較報導沒有列出 ETF 是否可出借，只採用全球統計。"
+    },
+    {
+     "markets": [
+      "TW"
+     ],
+     "queries": [
+      "證券商 股票出借 個人出借 租賃所得 補充保費 手續費 出借張數 召回 2026 雙向借券 ETF 出借"
+     ],
+     "date": "2026-12-20",
+     "found": true,
+     "note": "沒有查到 ETF 收益平準金補償的課稅說明。本次只補台灣資料，國際比較沿用站內既有案例。"
     }
    ],
    "pending": false
@@ -45988,7 +46933,7 @@
     "Prosper Funding marketplace loans historical returns net charge-off rate 2025 10-K borrower payment dependent notes investors loss not insured",
     "日本 ソーシャルレンディング 貸付型クラウドファンディング 市場規模 2025 延滞 元本毀損 行政処分 貸倒率 平均利回り 金融庁 第二種金融商品取引業協会"
    ],
-   "date": "2026-12-19",
+   "date": "2026-12-20",
    "rounds": [
     {
      "markets": [],
@@ -46011,6 +46956,13 @@
      "date": "2026-12-19",
      "found": true,
      "note": "沒有讀到美日平台的投資人淨報酬率；英國市場與 LendingClub 本次未搜尋。"
+    },
+    {
+     "markets": [],
+     "queries": [],
+     "date": "2026-12-20",
+     "found": false,
+     "note": "本次沒有執行新的搜尋。違約率與費率前次已查無，7 天內不重查，只補可驗算的假設算例。"
     }
    ],
    "pending": false
@@ -46073,9 +47025,11 @@
    ],
    "queries": [
     "Hong Kong Money Lenders Ordinance maximum interest rate 48% 36% extortionate second mortgage licensed money lender property loan default rate 2025 2026",
-    "刑法 344條 重利罪 民間借貸 年利率 16% 民法205條 未約定利率 5% 當舖 30% 支付命令 裁判費 2026"
+    "刑法 344條 重利罪 民間借貸 年利率 16% 民法205條 未約定利率 5% 當舖 30% 支付命令 裁判費 2026",
+    "抵押權設定登記 登記費 千分之一 書狀費 80元 地政事務所 強制執行 執行費 千分之八 拍賣抵押物裁定 聲請費",
+    "司法院 法院 強制執行 執行費 千分之八 拍賣抵押物 聲請 裁定費用 抵押權人 流程 拍賣次數 特別拍賣 減價 百分之二十"
    ],
-   "date": "2026-12-19",
+   "date": "2026-12-20",
    "rounds": [
     {
      "markets": [],
@@ -46096,6 +47050,18 @@
      "date": "2026-12-19",
      "found": true,
      "note": "香港調查沒有區分抵押順位，也沒有違約率；台灣查詢以利率與判決為主，未查到民間二胎的回收統計。"
+    },
+    {
+     "markets": [
+      "TW"
+     ],
+     "queries": [
+      "抵押權設定登記 登記費 千分之一 書狀費 80元 地政事務所 強制執行 執行費 千分之八 拍賣抵押物裁定 聲請費",
+      "司法院 法院 強制執行 執行費 千分之八 拍賣抵押物 聲請 裁定費用 抵押權人 流程 拍賣次數 特別拍賣 減價 百分之二十"
+     ],
+     "date": "2026-12-20",
+     "found": true,
+     "note": "查到設定登記規費與法院拍賣流程；執行費率與聲請費沒有讀到官方頁面。本次只補台灣資料，國際比較沿用站內既有案例。"
     }
    ],
    "pending": false
@@ -46477,9 +47443,10 @@
    "queries": [
     "2026 勞保 投保薪資上限 45,800 費率 12% 勞保基金 精算 潛藏負債 破產年限 撥補 115年",
     "SSA 2026 COLA fact sheet average monthly benefit all retired workers maximum taxable earnings full retirement age trust fund depletion",
-    "令和8年度 年金額改定 老齢基礎年金 満額 国民年金保険料 月額 厚生労働省 国民年金 韓国 2026 保険料率 9.5%"
+    "令和8年度 年金額改定 老齢基礎年金 満額 国民年金保険料 月額 厚生労働省 国民年金 韓国 2026 保険料率 9.5%",
+    "勞保局 116年 勞工保險 普通事故保險費率 12% 投保薪資分級表 基本工資 29,500 116年1月1日 老年年金 請領年齡"
    ],
-   "date": "2026-12-19",
+   "date": "2026-12-20",
    "rounds": [
     {
      "markets": [],
@@ -46502,6 +47469,17 @@
      "date": "2026-12-19",
      "found": true,
      "note": "日、美皆取得官方金額；韓國只在同一查詢帶入關鍵字，沒有出現可用資料。"
+    },
+    {
+     "markets": [
+      "TW"
+     ],
+     "queries": [
+      "勞保局 116年 勞工保險 普通事故保險費率 12% 投保薪資分級表 基本工資 29,500 116年1月1日 老年年金 請領年齡"
+     ],
+     "date": "2026-12-20",
+     "found": true,
+     "note": "查到 2027 年分級表公告；官方頁面沒有寫費率，費率沿用報導。本次只補台灣資料，國際比較沿用站內既有案例。"
     }
    ],
    "pending": false
@@ -46514,9 +47492,13 @@
    ],
    "queries": [
     "國民年金 2026 費率 10.5% 11% 基本保證年金 加計金額 4,049→ 5,??? 老年年金 平均領取金額 國保基金 精算 財務",
-    "令和8年度 年金額改定 老齢基礎年金 満額 国民年金保険料 月額 厚生労働省 国民年金 韓国 2026 保険料率 9.5%"
+    "令和8年度 年金額改定 老齢基礎年金 満額 国民年金保険料 月額 厚生労働省 国民年金 韓国 2026 保険料率 9.5%",
+    "國民年金 116年1月1日起 保險費率 11% 月投保金額 老年年金 基本金額 三讀 勞保局",
+    "國民年金 2027年 保費 費率調升 11% 明年1月 每月自付 基本金額 5000元 立法院 12月",
+    "國保 費率 10.5% 調高至 11% 116年1月 一般身分 1,393元 衛福部 公告 國民年金保險費率 2027",
+    "國保費率明年調不調 衛福部 2026年12月 國民年金 保費 2027 調升至11% 精算 預告"
    ],
-   "date": "2026-12-19",
+   "date": "2026-12-20",
    "rounds": [
     {
      "markets": [],
@@ -46538,6 +47520,20 @@
      "date": "2026-12-19",
      "found": true,
      "note": "韓國國民年金費率與平均給付沒有查到可用頁面；日本頁面未列保險費。"
+    },
+    {
+     "markets": [
+      "TW"
+     ],
+     "queries": [
+      "國民年金 116年1月1日起 保險費率 11% 月投保金額 老年年金 基本金額 三讀 勞保局",
+      "國民年金 2027年 保費 費率調升 11% 明年1月 每月自付 基本金額 5000元 立法院 12月",
+      "國保 費率 10.5% 調高至 11% 116年1月 一般身分 1,393元 衛福部 公告 國民年金保險費率 2027",
+      "國保費率明年調不調 衛福部 2026年12月 國民年金 保費 2027 調升至11% 精算 預告"
+     ],
+     "date": "2026-12-20",
+     "found": true,
+     "note": "查到 5,000 元已自 2026 年 7 月起發給的官方公告；2027 年費率沒有查到公告。本次只補台灣資料，國際比較沿用站內既有案例。"
     }
    ],
    "pending": false
@@ -47728,14 +48724,17 @@
   "farmland-lease": {
    "markets": [
     "GB",
+    "JP",
     "TW",
     "US"
    ],
    "queries": [
     "農業部 農地租賃 平均租金 每公頃 農地銀行 出租 統計 小地主大專業農 2026 承租面積",
-    "Farm rents in England 2025 average rent per hectare FBT AHA Defra statistics; USDA cash rent cropland 2026 average per acre"
+    "Farm rents in England 2025 average rent per hectare FBT AHA Defra statistics; USDA cash rent cropland 2026 average per acre",
+    "農地 租金 每分地 一年 元 稻田 菜園 縣市 行情 農會 出租 2025 2026 公所 農地標租 年租金",
+    "農地 違規使用 出租 地主 罰鍰 區域計畫法 第21條 6萬 30萬 停車場 堆置 恢復田賦 地價稅 土地增值稅 2026"
    ],
-   "date": "2026-12-19",
+   "date": "2026-12-20",
    "rounds": [
     {
      "markets": [],
@@ -47757,6 +48756,19 @@
      "date": "2026-12-19",
      "found": true,
      "note": "沒有查到台灣全國平均農地租金與農地銀行成交統計；查到的台灣新聞談的是稻作轉作，未採用。"
+    },
+    {
+     "markets": [
+      "TW",
+      "JP"
+     ],
+     "queries": [
+      "農地 租金 每分地 一年 元 稻田 菜園 縣市 行情 農會 出租 2025 2026 公所 農地標租 年租金",
+      "農地 違規使用 出租 地主 罰鍰 區域計畫法 第21條 6萬 30萬 停車場 堆置 恢復田賦 地價稅 土地增值稅 2026"
+     ],
+     "date": "2026-12-20",
+     "found": true,
+     "note": "查到日本濱松市官方租金與雲林農地罰鍰判決；沒有查到台灣縣市層級的農地租金行情。"
     }
    ],
    "pending": false
@@ -47769,9 +48781,11 @@
    "queries": [
     "國有非公用不動產出租 租金率 基地 年息百分之五 申報地價 標租 停車場 國產署 2026",
     "事業用定期借地権 地代 相場 固定資産税 3倍 利回り 土地活用 借地借家法 10年以上50年未満 保証金",
-    "114年度 財產租賃必要費用及損耗標準 43% 土地出租 僅得減除地價稅 財政部"
+    "114年度 財產租賃必要費用及損耗標準 43% 土地出租 僅得減除地價稅 財政部",
+    "台糖 土地 標租 2026 年租金 底價 建地 停車場 公告 公頃 得標",
+    "地價稅 停車場用地 工業用地 千分之十 特別稅率 申請期限 9月22日 累進稅率 千分之55 地方稅務局 115年"
    ],
-   "date": "2026-12-19",
+   "date": "2026-12-20",
    "rounds": [
     {
      "markets": [],
@@ -47793,6 +48807,18 @@
      "date": "2026-12-19",
      "found": true,
      "note": "日本資料為仲介業者經驗值；台灣查到國有基地標租規則，民間建地成交租金沒有公開統計"
+    },
+    {
+     "markets": [
+      "TW"
+     ],
+     "queries": [
+      "台糖 土地 標租 2026 年租金 底價 建地 停車場 公告 公頃 得標",
+      "地價稅 停車場用地 工業用地 千分之十 特別稅率 申請期限 9月22日 累進稅率 千分之55 地方稅務局 115年"
+     ],
+     "date": "2026-12-20",
+     "found": true,
+     "note": "本次沒有另搜國際市場，沿用站內日本案例。找到地價稅規定，沒有新的建地租金成交案例。"
     }
    ],
    "pending": false
@@ -47804,9 +48830,10 @@
    ],
    "queries": [
     "JTC land rents and prices 2026 industrial land rent per sqm per month 30-year lease Jurong Tuas",
-    "2026 產業園區 土地出租 租金 每平方公尺 每月 元 只租不售 工業區土地 年租金率 公告"
+    "2026 產業園區 土地出租 租金 每平方公尺 每月 元 只租不售 工業區土地 年租金率 公告",
+    "土壤及地下水污染整治法 第31條 污染土地關係人 未盡善良管理人注意義務 連帶清償責任 第8條 公告事業 土地移轉 檢測資料 條文"
    ],
-   "date": "2026-12-19",
+   "date": "2026-12-20",
    "rounds": [
     {
      "markets": [],
@@ -47827,6 +48854,17 @@
      "date": "2026-12-19",
      "found": true,
      "note": "新加坡為官方公告租金；台灣私有工業地租金未查得"
+    },
+    {
+     "markets": [
+      "TW"
+     ],
+     "queries": [
+      "土壤及地下水污染整治法 第31條 污染土地關係人 未盡善良管理人注意義務 連帶清償責任 第8條 公告事業 土地移轉 檢測資料 條文"
+     ],
+     "date": "2026-12-20",
+     "found": true,
+     "note": "本次沒有另搜國際市場，沿用站內新加坡案例。只補地主污染責任的法規，沒有搜尋租金案例。"
     }
    ],
    "pending": false
@@ -47840,9 +48878,10 @@
    "queries": [
     "Safehold 2025 annual results ground lease portfolio gross book value annualized yield weighted average lease term rent coverage",
     "事業用定期借地権 地代 相場 固定資産税 3倍 利回り 土地活用 借地借家法 10年以上50年未満 保証金",
-    "2026 產業園區 土地出租 租金 每平方公尺 每月 元 只租不售 工業區土地 年租金率 公告"
+    "2026 產業園區 土地出租 租金 每平方公尺 每月 元 只租不售 工業區土地 年租金率 公告",
+    "國產署 招標設定地上權 2026 下半年 開標結果 標脫 權利金 地租年息率 12月"
    ],
-   "date": "2026-12-19",
+   "date": "2026-12-20",
    "rounds": [
     {
      "markets": [],
@@ -47865,6 +48904,17 @@
      "date": "2026-12-19",
      "found": true,
      "note": "台灣案例為招商條件；私人地主設定地上權的收支案例未查得"
+    },
+    {
+     "markets": [
+      "TW"
+     ],
+     "queries": [
+      "國產署 招標設定地上權 2026 下半年 開標結果 標脫 權利金 地租年息率 12月"
+     ],
+     "date": "2026-12-20",
+     "found": true,
+     "note": "本次沒有另搜國際市場，沿用站內美國案例。查到 2026 年 5 月指定產業招標條件；沒有查到 5 月與 7 月兩批的開標結果。"
     }
    ],
    "pending": false
@@ -47876,9 +48926,11 @@
    ],
    "queries": [
     "財政部 國稅局 個人 出租 停車位 租賃所得 必要費用 43% 車位 停車場 營業登記 營業稅 地價稅",
-    "akippa 駐車場 オーナー 収益 手数料 50% 月額 平均 実例 空き駐車場 貸す 登録 拠点数"
+    "akippa 駐車場 オーナー 収益 手数料 50% 月額 平均 実例 空き駐車場 貸す 登録 拠点数",
+    "2026 車位 租金 價格 六都 平面車位 均價 第三季 月租 投報率 管委會 禁止外租",
+    "國稅局 出租停車位 租賃所得 必要費用 43% 僅出租土地 車位 地價稅 個人出租車位"
    ],
-   "date": "2026-12-19",
+   "date": "2026-12-20",
    "rounds": [
     {
      "markets": [],
@@ -47899,6 +48951,18 @@
      "date": "2026-12-19",
      "found": true,
      "note": "沒有查到國稅局對單獨出租車位費用率的明文說明；日本沒有查到車位主收入的中位數。"
+    },
+    {
+     "markets": [
+      "TW"
+     ],
+     "queries": [
+      "2026 車位 租金 價格 六都 平面車位 均價 第三季 月租 投報率 管委會 禁止外租",
+      "國稅局 出租停車位 租賃所得 必要費用 43% 僅出租土地 車位 地價稅 個人出租車位"
+     ],
+     "date": "2026-12-20",
+     "found": true,
+     "note": "本次沒有另搜國際市場，沿用站內日本案例。查到台北市 2025 年車位均價；社區車位能否扣 43% 沒有讀到明文。"
     }
    ],
    "pending": false
@@ -47911,9 +48975,11 @@
    ],
    "queries": [
     "基地台 屋頂 租金 行情 每月 公寓大廈管理條例 頂層 區分所有權人同意 電信管理法 中華電信 台灣大 管委會 2025 2026",
-    "rooftop cell tower lease average monthly rent landlord 2025 2026 rates rent reduction buyout; UK telecoms code rooftop rent tribunal"
+    "rooftop cell tower lease average monthly rent landlord 2025 2026 rates rent reduction buyout; UK telecoms code rooftop rent tribunal",
+    "市有房地 屋頂 基地台 標租 底價 年租金 決標 2026 行動通信 機關學校 場地租金",
+    "判決 基地台 屋頂 租約 每年租金 元 電信 遠傳 台灣大哥大 頂樓 租金 不當得利 115年度 2026"
    ],
-   "date": "2026-12-19",
+   "date": "2026-12-20",
    "rounds": [
     {
      "markets": [],
@@ -47935,6 +49001,18 @@
      "date": "2026-12-19",
      "found": true,
      "note": "美國與英國合併查詢，結果全是英國資料，沒有取得可用的美國屋頂租金統計。"
+    },
+    {
+     "markets": [
+      "TW"
+     ],
+     "queries": [
+      "市有房地 屋頂 基地台 標租 底價 年租金 決標 2026 行動通信 機關學校 場地租金",
+      "判決 基地台 屋頂 租約 每年租金 元 電信 遠傳 台灣大哥大 頂樓 租金 不當得利 115年度 2026"
+     ],
+     "date": "2026-12-20",
+     "found": true,
+     "note": "找到苗栗透天頂樓月租的判決。本次沒有另搜國際市場，沿用站內既有案例。"
     }
    ],
    "pending": false
@@ -47946,9 +49024,11 @@
    ],
    "queries": [
     "Lamar Advertising 10-K 2025 billboard site leases number of leased sites landowners lease expense percent of revenue easements",
-    "廣告物管理自治條例 樹立廣告 屋頂 許可 罰鍰 建築法第95條之3 所有權人 招牌廣告及樹立廣告管理辦法"
+    "廣告物管理自治條例 樹立廣告 屋頂 許可 罰鍰 建築法第95條之3 所有權人 招牌廣告及樹立廣告管理辦法",
+    "外牆廣告 標租 公開標租 底價 年租金 市有 建物 廣告牆面 決標 2025 2026",
+    "大樓外牆廣告 租金 管委會 每月 萬元 判決 返還 共用部分 廣告看板 出租 2025 2026"
    ],
-   "date": "2026-12-19",
+   "date": "2026-12-20",
    "rounds": [
     {
      "markets": [],
@@ -47969,6 +49049,18 @@
      "date": "2026-12-19",
      "found": true,
      "note": "台灣只查法規，未查得看板租金行情；美國為廣告公司財報"
+    },
+    {
+     "markets": [
+      "TW"
+     ],
+     "queries": [
+      "外牆廣告 標租 公開標租 底價 年租金 市有 建物 廣告牆面 決標 2025 2026",
+      "大樓外牆廣告 租金 管委會 每月 萬元 判決 返還 共用部分 廣告看板 出租 2025 2026"
+     ],
+     "date": "2026-12-20",
+     "found": true,
+     "note": "找到兩件外牆招牌判決，沒有查到大型看板的成交租金或公開標租底價。本次沒有另搜國際市場，沿用站內既有案例。"
     }
    ],
    "pending": false
@@ -47980,9 +49072,11 @@
    ],
    "queries": [
     "116年度 再生能源 躉購費率 公告 草案 屋頂型 太陽光電 1瓩以上不及10瓩 元/度 能源署 2027",
-    "solar farm land lease rates per acre 2025 2026 landowner university extension average payment escalator"
+    "solar farm land lease rates per acre 2025 2026 landowner university extension average payment escalator",
+    "屋頂 太陽光電 公開標租 開標結果 售電回饋百分比 最低 決標 得標 學校 2026 市有公用房地 回饋金",
+    "116年度再生能源電能躉購費率 公告 太陽光電 小水力 費率 能源署 審定會 2026年12月"
    ],
-   "date": "2026-12-19",
+   "date": "2026-12-20",
    "rounds": [
     {
      "markets": [],
@@ -48003,6 +49097,18 @@
      "date": "2026-12-19",
      "found": true,
      "note": "台灣本輪查的是費率草案，場租沿用既有來源；沒有查到民間屋頂回饋比例的官方統計。"
+    },
+    {
+     "markets": [
+      "TW"
+     ],
+     "queries": [
+      "屋頂 太陽光電 公開標租 開標結果 售電回饋百分比 最低 決標 得標 學校 2026 市有公用房地 回饋金",
+      "116年度再生能源電能躉購費率 公告 太陽光電 小水力 費率 能源署 審定會 2026年12月"
+     ],
+     "date": "2026-12-20",
+     "found": true,
+     "note": "找到臺南體育場館決標比例；116 年度費率沒有查到正式公告。本次沒有另搜國際市場，沿用站內既有案例。"
     }
    ],
    "pending": false
@@ -48015,9 +49121,11 @@
    "queries": [
     "國有非公用不動產出租 租金率 基地 年息百分之五 申報地價 標租 停車場 國產署 2026",
     "事業用定期借地権 地代 相場 固定資産税 3倍 利回り 土地活用 借地借家法 10年以上50年未満 保証金",
-    "114年度 財產租賃必要費用及損耗標準 43% 土地出租 僅得減除地價稅 財政部"
+    "114年度 財產租賃必要費用及損耗標準 43% 土地出租 僅得減除地價稅 財政部",
+    "台糖 土地 標租 2026 年租金 底價 建地 停車場 公告 公頃 得標",
+    "農地 違規使用 出租 地主 罰鍰 區域計畫法 第21條 6萬 30萬 停車場 堆置 恢復田賦 地價稅 土地增值稅 2026"
    ],
-   "date": "2026-12-19",
+   "date": "2026-12-20",
    "rounds": [
     {
      "markets": [],
@@ -48039,6 +49147,18 @@
      "date": "2026-12-19",
      "found": true,
      "note": "查到稅務一般租金標準與國有農地標租條件；個人地主的真實收支案例未查得"
+    },
+    {
+     "markets": [
+      "TW"
+     ],
+     "queries": [
+      "台糖 土地 標租 2026 年租金 底價 建地 停車場 公告 公頃 得標",
+      "農地 違規使用 出租 地主 罰鍰 區域計畫法 第21條 6萬 30萬 停車場 堆置 恢復田賦 地價稅 土地增值稅 2026"
+     ],
+     "date": "2026-12-20",
+     "found": true,
+     "note": "本次沒有另搜國際市場，沿用站內日本案例。台糖標租底價的開放資料網址未獲授權讀取，沒有取得數字。"
     }
    ],
    "pending": false
@@ -48235,9 +49355,10 @@
    ],
    "queries": [
     "Schiffsfonds Verluste Anleger Milliarden insolvente Schiffsfonds Bilanz Deutsche FondsResearch",
-    "遊艇 租賃 台灣 包船 營業用 船舶法 遊艇 出租 俱樂部 艘數 航港局 統計 自用遊艇 不得經營客貨運送"
+    "遊艇 租賃 台灣 包船 營業用 船舶法 遊艇 出租 俱樂部 艘數 航港局 統計 自用遊艇 不得經營客貨運送",
+    "船舶法 修正 非自用遊艇 載客 三讀 2026 遊艇 交通部航港局 放寬"
    ],
-   "date": "2026-12-19",
+   "date": "2026-12-20",
    "rounds": [
     {
      "markets": [],
@@ -48258,6 +49379,17 @@
      "date": "2026-12-19",
      "found": true,
      "note": "德國只取得 2013 年的統計，投資人最終損失未查到；美國 Cruising World 資料為 2026-12-09 已查證的既有來源。"
+    },
+    {
+     "markets": [
+      "TW"
+     ],
+     "queries": [
+      "船舶法 修正 非自用遊艇 載客 三讀 2026 遊艇 交通部航港局 放寬"
+     ],
+     "date": "2026-12-20",
+     "found": true,
+     "note": "只讀到引水法修正，沒有查到放寬非自用遊艇營運的公告。國際比較沿用站內德國船舶基金與美國包船試算。"
     }
    ],
    "pending": false
@@ -48265,13 +49397,15 @@
   "aircraft-leasing": {
    "markets": [
     "DE",
+    "GLOBAL",
     "JP"
    ],
    "queries": [
     "日本型オペレーティングリース 航空機 JOL 最低出資額 個人 法人 リスク 元本割れ",
-    "A380 Flugzeugfonds Anleger Verlust Dr. Peters Rückfluss Prozent verkauft Emirates Airbus Fonds"
+    "A380 Flugzeugfonds Anleger Verlust Dr. Peters Rückfluss Prozent verkauft Emirates Airbus Fonds",
+    "AerCap third quarter 2026 results basic lease rents net income lease extension rate"
    ],
-   "date": "2026-12-19",
+   "date": "2026-12-20",
    "rounds": [
     {
      "markets": [],
@@ -48292,6 +49426,17 @@
      "date": "2026-12-19",
      "found": true,
      "note": "日本只查到投資學校整理的門檻，沒有單檔商品的結算實績。"
+    },
+    {
+     "markets": [
+      "GLOBAL"
+     ],
+     "queries": [
+      "AerCap third quarter 2026 results basic lease rents net income lease extension rate"
+     ],
+     "date": "2026-12-20",
+     "found": true,
+     "note": "更新 AerCap 2026 年第三季；日本與德國個人商品沿用站內案例。"
     }
    ],
    "pending": false
@@ -49662,9 +50807,11 @@
    ],
    "queries": [
     "自動販賣機 稅籍登記 營業稅 智慧販賣機 國稅局 每台 起徵點 小規模營業人 設置販賣機 食品業者登錄 規定",
-    "自動販賣機 清涼飲料自販機 台數 2025 日本自動販売システム機械工業会 普及台数 年間売上"
+    "自動販賣機 清涼飲料自販機 台數 2025 日本自動販売システム機械工業会 普及台数 年間売上",
+    "自動販賣機 銷售 統一發票 開立 規定 國稅局 飲料 食品 免用 小規模 2026",
+    "自動販賣機 設置場地 標租 底價 權利金 每台每月 公告 115年 學校 醫院"
    ],
-   "date": "2026-12-19",
+   "date": "2026-12-20",
    "rounds": [
     {
      "markets": [],
@@ -49685,6 +50832,18 @@
      "date": "2026-12-19",
      "found": true,
      "note": "台灣查到稅籍登記規定，仍無單台營業額統計。"
+    },
+    {
+     "markets": [
+      "TW"
+     ],
+     "queries": [
+      "自動販賣機 銷售 統一發票 開立 規定 國稅局 飲料 食品 免用 小規模 2026",
+      "自動販賣機 設置場地 標租 底價 權利金 每台每月 公告 115年 學校 醫院"
+     ],
+     "date": "2026-12-20",
+     "found": true,
+     "note": "讀到發票規定報導與清大標案須知；雲林教養院文件無法讀取、臺南大學文件已失效，每台月租底價沒有查到。國際比較沿用站內日本台數統計。"
     }
    ],
    "pending": false
@@ -49780,9 +50939,10 @@
    ],
    "queries": [
     "加水站 設備 價格 萬元 開業 成本 每月營收 投資 食用冰塊 衛生標準 生菌 自動製冰販賣機 台灣",
-    "ice and water vending machine owner annual revenue cost per machine Twice the Ice franchise investment average gross sales 2025"
+    "ice and water vending machine owner annual revenue cost per machine Twice the Ice franchise investment average gross sales 2025",
+    "加水站 稽查 水質 不合格 罰鍰 全市 家數 自治條例 衛生局 2026 加水站 抽驗"
    ],
-   "date": "2026-12-19",
+   "date": "2026-12-20",
    "rounds": [
     {
      "markets": [],
@@ -49803,6 +50963,17 @@
      "date": "2026-12-19",
      "found": true,
      "note": "台灣查無加水站設備價格與營收統計；案例為美國加盟名錄。"
+    },
+    {
+     "markets": [
+      "TW"
+     ],
+     "queries": [
+      "加水站 稽查 水質 不合格 罰鍰 全市 家數 自治條例 衛生局 2026 加水站 抽驗"
+     ],
+     "date": "2026-12-20",
+     "found": true,
+     "note": "讀到臺北市加水站抽驗結果；臺中市查核彙整表無法讀取，家數與罰鍰沒有查到。國際比較沿用站內美國 Watermill。設備售價與營收在 2026-12-19 已查無，依規則不重查。"
     }
    ],
    "pending": false
@@ -49814,9 +50985,10 @@
    ],
    "queries": [
     "加水站 設備 價格 萬元 開業 成本 每月營收 投資 食用冰塊 衛生標準 生菌 自動製冰販賣機 台灣",
-    "ice and water vending machine owner annual revenue cost per machine Twice the Ice franchise investment average gross sales 2025"
+    "ice and water vending machine owner annual revenue cost per machine Twice the Ice franchise investment average gross sales 2025",
+    "衛生局 冰塊 抽驗 不合格 大腸桿菌群 食安法 罰鍰 3萬 2026 食用冰塊 製冰機 清潔"
    ],
-   "date": "2026-12-19",
+   "date": "2026-12-20",
    "rounds": [
     {
      "markets": [],
@@ -49837,6 +51009,17 @@
      "date": "2026-12-19",
      "found": true,
      "note": "台灣查無自動製冰販賣機的售價與營收；案例為美國加盟資料。"
+    },
+    {
+     "markets": [
+      "TW"
+     ],
+     "queries": [
+      "衛生局 冰塊 抽驗 不合格 大腸桿菌群 食安法 罰鍰 3萬 2026 食用冰塊 製冰機 清潔"
+     ],
+     "date": "2026-12-20",
+     "found": true,
+     "note": "讀到高雄市飲冰品抽查與罰鍰，沒有新增案例。國際比較沿用站內美國 IceBorn。設備售價與營收在 2026-12-19 已查無，依規則不重查。"
     }
    ],
    "pending": false
@@ -49848,9 +51031,10 @@
    ],
    "queries": [
     "自助寵物洗澡機 設備價格 萬元 開店 加盟 投幣 台灣 寵物自助洗",
-    "self-serve dog wash station cost revenue per month car wash owner case study average price per wash K9000"
+    "self-serve dog wash station cost revenue per month car wash owner case study average price per wash K9000",
+    "自助洗寵物 店 台灣 收費 每次 分鐘 元 加盟 投資 自助洗狗 2025 2026"
    ],
-   "date": "2026-12-19",
+   "date": "2026-12-20",
    "rounds": [
     {
      "markets": [],
@@ -49871,6 +51055,17 @@
      "date": "2026-12-19",
      "found": true,
      "note": "台灣查無可讀的設備售價與營收資料；美國資料都來自設備商。"
+    },
+    {
+     "markets": [
+      "TW"
+     ],
+     "queries": [
+      "自助洗寵物 店 台灣 收費 每次 分鐘 元 加盟 投資 自助洗狗 2025 2026"
+     ],
+     "date": "2026-12-20",
+     "found": true,
+     "note": "只找到一家業者的洗澡加剪毛價格，沒有自助洗的收費與加盟資料。國際比較沿用站內美國設備商案例。設備售價與營收在 2026-12-19 已查無，依規則不重查。"
     }
    ],
    "pending": false
@@ -51936,9 +53131,10 @@
    ],
    "queries": [
     "漁電共生 2026 新制 環社檢核 養殖七成 違規 廢止容許 放養量 租金 每公頃 農業部 漁業署",
-    "営農型太陽光発電 許可件数 面積 令和5年度末 下部農地 支障 割合 単収8割 農林水産省 2026"
+    "営農型太陽光発電 許可件数 面積 令和5年度末 下部農地 支障 割合 単収8割 農林水産省 2026",
+    "漁電共生 2026 下半年 農業部 新規定 養殖 查核 租金 地主 室內型 修正 審查辦法"
    ],
-   "date": "2026-12-19",
+   "date": "2026-12-20",
    "rounds": [
     {
      "markets": [],
@@ -51959,6 +53155,17 @@
      "date": "2026-12-19",
      "found": true,
      "note": "日本採農地型資料作對照，不是魚塭；沒有查到兩地公開的實際成交租金統計。"
+    },
+    {
+     "markets": [
+      "TW"
+     ],
+     "queries": [
+      "漁電共生 2026 下半年 農業部 新規定 養殖 查核 租金 地主 室內型 修正 審查辦法"
+     ],
+     "date": "2026-12-20",
+     "found": true,
+     "note": "找到能源署對查核不合規的處理說明，沒有查到 2026 年下半年的新規定。本次沒有另搜國際市場，沿用站內既有案例。"
     }
    ],
    "pending": false
@@ -52019,9 +53226,10 @@
    ],
    "queries": [
     "community hydro scheme UK 100kW annual report income generation kWh share interest construction cost",
-    "115年度再生能源電能躉購費率 小水力 期初設置成本 元/瓩 年售電量 能源署 公告 1瓩以上不及100瓩"
+    "115年度再生能源電能躉購費率 小水力 期初設置成本 元/瓩 年售電量 能源署 公告 1瓩以上不及100瓩",
+    "小水力發電 案場 2026 完工 瓩 年發電量 萬度 投資 建置成本 農田水利署 圳路 標租"
    ],
-   "date": "2026-12-19",
+   "date": "2026-12-20",
    "rounds": [
     {
      "markets": [],
@@ -52042,6 +53250,17 @@
      "date": "2026-12-19",
      "found": true,
      "note": "優先查台灣費率、成本與獎勵辦法；英國查到牛津社區水力的歷年發電量，但沒有造價與收入。官方期初設置成本參數也未取得。"
+    },
+    {
+     "markets": [
+      "TW"
+     ],
+     "queries": [
+      "小水力發電 案場 2026 完工 瓩 年發電量 萬度 投資 建置成本 農田水利署 圳路 標租"
+     ],
+     "date": "2026-12-20",
+     "found": true,
+     "note": "找到后里圳容量與預估發電量，沒有造價。本次沒有另搜國際市場，沿用站內既有案例。"
     }
    ],
    "pending": false
@@ -52144,9 +53363,10 @@
    ],
    "queries": [
     "T-REC 再生能源憑證 2026 交易量 累計 萬張 憑證均價 每度 轉供 憑證中心",
-    "voluntary REC price 2026 per MWh national Green-e wind AND European Guarantees of Origin GO price 2026 EUR/MWh"
+    "voluntary REC price 2026 per MWh national Green-e wind AND European Guarantees of Origin GO price 2026 EUR/MWh",
+    "再生能源憑證實施辦法 修正 115年11月30日 修正重點 標準檢驗局 憑證 收費 轉讓"
    ],
-   "date": "2026-12-19",
+   "date": "2026-12-20",
    "rounds": [
     {
      "markets": [],
@@ -52168,6 +53388,17 @@
      "date": "2026-12-19",
      "found": true,
      "note": "沒有查到美國自願性 REC 的公開均價，也沒有查到 T-REC 2026 年均價；歐洲價格資料停在 2024 年 6 月。中國海南資料是從台灣查詢結果中取得。"
+    },
+    {
+     "markets": [
+      "TW"
+     ],
+     "queries": [
+      "再生能源憑證實施辦法 修正 115年11月30日 修正重點 標準檢驗局 憑證 收費 轉讓"
+     ],
+     "date": "2026-12-20",
+     "found": true,
+     "note": "讀到現行辦法；條文沒有收費金額。本次沒有另搜國際市場，沿用站內既有案例。"
     }
    ],
    "pending": false
