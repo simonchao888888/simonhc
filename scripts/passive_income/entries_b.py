@@ -79,7 +79,7 @@ dict(
     principalRetained=True, years=10),
   stress=dict(drop=0.3, label="兩間同時空租半年＋降租"),
   drawdown="違規隔間被要求恢復原狀時，裝修投入可能全數損失。",
-  cases=[dict(title="60 歲屋主買 40 年老屋隔 10 間，月月倒賠（2026/05 報導）", summary="今周刊報導標題，細節未經本站查證，列為待查證失敗案例。", src="bt-sublease", type="公開報導・待查證")],
+  cases=[dict(title="日本案例：60 歲屋主買 40 年老屋隔 10 間，月月倒賠（2026/05 報導）", summary="日本地方大學旁的木造公寓，總價 3,000 萬日圓；校區搬遷後空一大半，加上老屋修繕，老本賠掉超過一半。", src="a56-bt-jp-rooms", type="公開報導・海外案例")],
   sources=["simonhc-rent", "etax-rent"], credibility="B",
   faq=[["隔套房一定比整層租好嗎？", "租金總額較高，但要扣掉設備汰換、空租與修繕。本頁用新竹中位數試算，稅前約為投入資金的 2.3%，而且合規風險高。"]],
 ),
