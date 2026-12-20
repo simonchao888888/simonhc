@@ -90,6 +90,16 @@ class Dedupe(unittest.TestCase):
         self.assertFalse(o['road']); self.assertIn('只能定位到行政區', o['caveat'])
         m = DD.merge(n, o); self.assertEqual(m['location_precision'], 'road'); self.assertNotIn('只能定位到行政區', m['caveat'])
         c = DD.merge(dict(n, verification_level='C'), o); self.assertNotEqual(c['location_precision'], 'road'); self.assertIn('只能定位到行政區', c['caveat'])
+    def test_official_corrections(self):
+        """官方紀錄的建物用途只依 official_corrections.json 更正；日期、地點、死亡人數不變，並附上佐證來源；編號不存在要報錯。"""
+        _, towns = AA.build(); rows = load(DATA / 'raw/nfa_official_rows.json'); cor = load(DATA / 'official_corrections.json')
+        base = {e['event_id']: e for e in F.to_events(rows, towns)}; fixed = {e['event_id']: e for e in F.apply_corrections(F.to_events(rows, towns), cor)}
+        self.assertEqual(set(base), set(fixed)); self.assertEqual({k for k in base if base[k] != fixed[k]}, set(cor))
+        for k in cor:
+            for f in ('event_type', 'event_date', 'public_location_label', 'deaths', 'cause', 'verification_level', 'created_at'): self.assertEqual(base[k][f], fixed[k][f])
+            self.assertGreater(len(fixed[k]['sources']), len(base[k]['sources'])); self.assertTrue(cor[k]['reason'])
+        self.assertEqual(fixed['nfa-T17I21M1']['residential_relevance'], 'not_residential')
+        self.assertRaises(KeyError, F.apply_corrections, F.to_events(rows[:1], towns), {'nfa-NOPE': cor['nfa-T17I21M1']})
     def test_deaths_parser(self):
         self.assertEqual(DD.deaths_in_text('凌晨火警延燒違建樓層，2名女童罹難，屋主受傷。'), 2)
         self.assertEqual(DD.deaths_in_text('家人口角後縱火，造成同住8人死亡。'), 8)

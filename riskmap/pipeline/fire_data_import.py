@@ -45,3 +45,15 @@ def to_events(rows, towns, collected='2026-12-04'):
             sources=src, related_ids=[], tags=['arson'] if cause == '縱火' else [],
             created_at=got, updated_at=got, last_verified_at=got))
     return out
+def apply_corrections(events, corrections):
+    """人工核對後更正官方紀錄的建物用途（data/official_corrections.json，例如報導寫明起火的是路邊車輛、不是建物）。
+    只改建物用途、空間類型、住宅關聯性與註記，並附上佐證來源；日期、地點、死亡人數維持官方原文。刪除該筆設定即可撤銷。"""
+    by = {e['event_id']: e for e in events}
+    for eid, c in corrections.items():
+        e = by[eid]   # 編號不存在就直接報錯，避免留下無效設定
+        e['building_use'], e['space_type'], e['residential_relevance'] = c['building_use'], c['space_type'], c['residential_relevance']
+        e['caveat'] = c['caveat']
+        e['sources'] = e['sources'] + [dict(publisher=p, title=t, url=u, date=d, kind='news') for p, t, u, d in c['src']]
+        e['source_type'] = 'official+news'; e['source_label'] += '＋新聞查證'
+        e['updated_at'] = e['last_verified_at'] = c['checked']
+    return events
