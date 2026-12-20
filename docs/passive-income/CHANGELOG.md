@@ -2,12 +2,12 @@
 
 ## 2026-12-20 13:42 自動衝刺（第 10 次）
 - 進度：QA_FAILED 0 → 0、BLOCKED 0 → 0、HUMAN_REVIEW_REQUIRED 209 → 209；來源不足 6 個的頁 5 → 0，資金門檻未知 160 → 159。所有研究頁都至少輪過一次補強。
-- 研究 23 頁：
-  - 內容與出版：e-book、book-royalties、paid-newsletter、research-reports、notion-templates、line-stickers
+- 研究 24 頁：
+  - 內容與出版：e-book、book-royalties、paid-newsletter、research-reports、notion-templates、line-stickers、online-course（前九次漏掉的頁，原本只有 1 個來源）
   - 軟體、授權與股權：saas、ai-agent、website-templates、design-assets、patent-licensing、private-company-equity
   - 金融：fixed-coupon-note、withdraw-4pct、digital-savings、bond-lending、settlement-lending、short-cover-lending
   - 空間與車輛：mini-storage、corporate-dormitory、cloud-kitchen、whole-unit-rental、scooter-rental
-- 新增來源 44 個、案例 26 筆（全站 461 → 487），新增或更新事實 113 筆。網路查詢 96 次（單次上限 100）。
+- 新增來源 46 個、案例 26 筆（全站 461 → 487），新增或更新事實 119 筆。網路查詢 100 次（單次上限 100）。
 - 更正：
   - 4% 法則：試算說明原本寫「本金大致可維持」是錯的，改為「30 年內沒有花光，不代表本金維持」；回本期欄由「本金仍在」改為「會動用本金」。
   - 數位帳戶：3.5% 活動只到 2027/4/1，試算註明 10,500 元是年化換算，12/21 起存只有約 2,905 元。
@@ -34,6 +34,7 @@
   - 數位帳戶活動：王道到 12/30，國泰、凱基與臺銀加碼到 12/31，將來銀行到 2027/3/31，Richart 到 2027/4/1。
   - Shutterstock 新分潤 2027 年起；租賃專法修正草案沒有查到三讀。
 - 待人工複核：
+  - 線上課程分潤屬哪一類所得；臺北簡易庭退費判決是個案，不能當成通則。
   - 新來源的數字與法條由網頁讀取工具整理，未逐字核對原文。
   - 多家數位帳戶利率來自同一份部落格；臺銀數位帳戶 2.20% 是推算。
   - 18 萬元免稅額的費用率來自 110 年度手冊；人工智慧基本法與宿舍基準讀的是轉載版；證交所借貸辦法對照表沒有日期。
