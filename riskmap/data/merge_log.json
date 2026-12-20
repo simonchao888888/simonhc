@@ -238,5 +238,23 @@
   "basis": "人工核准：同一天（2014-04-14）清晨、同在彰化縣員林，都是 5 人死亡；當天彰化縣只有這一筆致死火災。官方紀錄沒有路名，中央社寫中山路一段，消防署起火原因寫電氣，和中國時報寫的電線短路痕跡相符。",
   "reviewed_by": "Claude（依來源文字複核，待業主確認）",
   "reviewed_at": "2026-12-21"
+ },
+ {
+  "news_id": "tw-2014-10-wenshan-muxin3-apartment-fire",
+  "official_id": "nfa-A14J21E1",
+  "features": {
+   "date_diff": 0,
+   "road": null,
+   "district": null,
+   "deaths": true,
+   "news_deaths": 3,
+   "official_deaths": 3,
+   "n_candidates": 1,
+   "verdict": "needs_review"
+  },
+  "action": "merged",
+  "basis": "人工核准：同一天（2014-10-21）凌晨、都是 3 人死亡；當天台北市只有這一筆致死火災（文山區）。官方紀錄沒有路名，中央社與中時都寫木新路三段，既有的 2017 年消防署紀錄也有文山區木新路 3 段。起火原因消防署寫菸蒂，報導是當天的初步懷疑（電線走火），不影響同一事件的判斷。",
+  "reviewed_by": "Claude（依來源文字複核，待業主確認）",
+  "reviewed_at": "2026-12-21"
  }
 ]
