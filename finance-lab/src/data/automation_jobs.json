@@ -3783,5 +3783,48 @@
     "changed": false
    }
   }
+ },
+ {
+  "at": "2026-12-21T06:53:47+08:00",
+  "stage": "daily",
+  "day": "2026-12-21",
+  "ok": true,
+  "results": {
+   "indicators": {
+    "ok": 8,
+    "bad": 11
+   },
+   "events": {
+    "green": 0,
+    "yellow": 0,
+    "red": 0,
+    "ai": 0,
+    "backfill": 0
+   },
+   "media": {
+    "events": 95,
+    "themes": {
+     "policy": 61,
+     "insurance": 2,
+     "banking": 20,
+     "bonds": 3,
+     "stocks": 6,
+     "tech": 1,
+     "realestate": 2
+    },
+    "changed": false
+   },
+   "newsletter": {
+    "number": 10,
+    "mode": "knowledge_feature",
+    "subject": "Simon 金融早報 第 10 期｜今日知識專題：個人信用風險：遲繳會留下什麼紀錄？當保證人要負哪些責任？"
+   },
+   "precheck": {
+    "at": "2026-12-21T06:53:47+08:00",
+    "ok": true,
+    "errors": [],
+    "links": 9
+   }
+  }
  }
 ]
