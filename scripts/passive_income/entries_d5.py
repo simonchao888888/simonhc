@@ -192,7 +192,7 @@ R(id="rehab-aid-rental", seed="復健輔具出租", name="長照輔具租賃（�
   scenario=None, stress=dict(drop=0.2, label="給付制度調整"),
   drawdown="輔具殘值低。",
   sources=["storm-ltc-rental-2026", "storm-ltc-users", "kcg-aid-rental-2026", "mohw-aid-rental-plan"], credibility="A",
-  faq=[["一般人可以出租輪椅嗎？", "可以私下出租，但要接政府長照給付就必須成為縣市特約單位，並符合清消與保險要求。"]])
+  faq=[["一般人可以出租輪椅嗎？", "要先看那台輪椅是不是醫療器材。是的話，經營租賃要有醫療器材商許可執照；想接政府長照給付，還要另外成為縣市特約單位，並符合清消與保險要求。"]])
 
 R(id="consignment-gear-rental", seed="器材託租（交給租賃店代租）", name="器材託租（交給租賃店代租）", en="Gear Consignment Rental", cat20="pro-gear",
   summary="把自己閒置的相機、鏡頭交給租賃店代為出租、按比例分潤，不用自己處理客人；但器材損耗與分潤條件要看清楚。",

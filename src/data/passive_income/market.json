@@ -48,8 +48,8 @@
    "id": "bot-usd-1y",
    "group": "銀行定存利率",
    "item": "臺銀美元一年期定存",
-   "value": "1.8%",
-   "num": 1.8,
+   "value": "2.05%",
+   "num": 2.05,
    "unit": "%",
    "region": "全國",
    "spec": "美元",
@@ -59,12 +59,12 @@
    "entry": "usd-deposit",
    "fact": "臺銀美元一年期定存牌告",
    "cadence": 30,
-   "src": "bot-fx",
-   "srcTitle": "臺灣銀行 外幣存款牌告利率",
-   "url": "https://rate.bot.com.tw/ir",
+   "src": "a01-bot-fx-rate",
+   "srcTitle": "臺灣銀行 外幣存款牌告利率（實施日 2026/09/24）",
+   "url": "https://rate.bot.com.tw/ir/?Lang=zh-TW",
    "grade": "A",
-   "date": "2026-07-02",
-   "fetched": "2026-12-07"
+   "date": "2026-09-24",
+   "fetched": "2026-12-13"
   },
   {
    "id": "richart-new",

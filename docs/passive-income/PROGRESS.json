@@ -9,16 +9,16 @@
  },
  "hard_failures": {},
  "warnings": {
-  "min_capital_known": 163,
-  "sources_target6": 6
+  "min_capital_known": 160,
+  "sources_target6": 5
  },
  "reviewed_by_simon": 0,
  "page_chars": {
   "min": 4849,
-  "median": 7252,
-  "max": 10588,
+  "median": 7473,
+  "max": 12044,
   "measured": 209
  },
- "global_cases": 447,
+ "global_cases": 461,
  "modes_intl_pending": 0
 }

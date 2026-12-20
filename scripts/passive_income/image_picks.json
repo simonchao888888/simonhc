@@ -158,8 +158,8 @@
    "from": "c1219:r-digital-savings"
   },
   "r-usd-deposit": {
-   "i": 5,
-   "alt": "美元紙鈔（情境示意）",
+   "i": 7,
+   "alt": "美元紙鈔特寫（情境示意）",
    "pos": "50% 50%"
   },
   "r-high-dividend-etf": {
@@ -179,10 +179,10 @@
    "pos": "50% 50%"
   },
   "r-reits": {
-   "i": 1,
-   "alt": "台北市區的商辦大樓（情境示意）",
-   "pos": "50% 50%",
-   "from": "v7:r-reits"
+   "i": 7,
+   "alt": "台中市的高層商辦大樓（情境示意）",
+   "pos": "50% 40%",
+   "from": "c9:r-reits"
   },
   "r-p2p-lending": {
    "i": 1,
@@ -223,10 +223,10 @@
    "pos": "50% 50%"
   },
   "r-shop-rental": {
-   "i": 4,
-   "alt": "街邊店面（情境示意）",
-   "pos": "50% 50%",
-   "from": "c-commercial"
+   "i": 2,
+   "alt": "台北迪化街沿街的一樓店面（情境示意）",
+   "pos": "50% 60%",
+   "from": "c9:r-shop-rental"
   },
   "r-parking-space": {
    "i": 6,

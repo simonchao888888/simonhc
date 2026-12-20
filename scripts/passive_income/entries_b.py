@@ -142,7 +142,7 @@ dict(
     gross=15000 * 12, grossBasis="月租 15,000 元（假設；新竹社宅包租代管實際租金上限待查證）× 12 個月",
     costs=[dict(k="房屋稅＋地價稅（優惠後）", v=6000, kind="fixed", basis="假設值"),
            dict(k="設備汰換準備", v=5400, kind="fixed", basis="假設年租金 3%"),
-           dict(k="修繕（補助內）", v=0, kind="variable", basis="每年最高 1 萬元由補助支應")],
+           dict(k="修繕（補助內）", v=0, kind="variable", basis="假設都在補助額度內；額度依簽約期別公告，超過要自己付")],
     tax=dict(model="rent", monthlyRent=15000, months=12, exempt=15000, expenseRate=0.6), nhi=False, nhiNote="",
     principalRetained=True, years=10),
   stress=dict(drop=0.1, label="租金上限調降 10%"),
