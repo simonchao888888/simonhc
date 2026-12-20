@@ -1,6 +1,6 @@
 # Houlala 網感剪輯（Worker「houlala-editor」）：網頁（public/）＋會員與付款 API（src/）
-# 注意：houlala.win 與 Worker「houlala」屬於「火辣辣 AI 影像工作室」官網（分支 houlala-site）。這裡不可改回 name = "houlala"，也不可加 houlala.win 的 routes，否則會蓋掉官網。
-# 部署：見 DEPLOY.md。要用自己的網址時，另選網域或子網域加到 routes，並同步改 SITE_URL
+# 注意：houlala.win 與 Worker「houlala」屬於「火辣辣 AI 影像工作室」官網（分支 houlala-site）。這裡不可改回 name = "houlala"，也不可綁 houlala.win／www.houlala.win，否則會蓋掉官網。
+# 專屬網址：https://edit.houlala.win（網域在另一個 Cloudflare 帳號，綁定方式見 DEPLOY.md）
 # 資料表：Worker 第一次收到請求時自動建立（src/db.js）
 name = "houlala-editor"
 main = "src/index.js"
@@ -15,7 +15,7 @@ run_worker_first = ["/api/*"]
 not_found_handling = "404-page"
 
 [vars]
-SITE_URL = "https://houlala-editor.simon-chao888.workers.dev"
+SITE_URL = "https://edit.houlala.win"
 # 付款模式：stage＝綠界測試環境（不會真的扣款）；拿到綠界正式金鑰並設定 ECPAY_MERCHANT_ID／ECPAY_HASH_KEY／ECPAY_HASH_IV 三個機密後改成 prod
 ECPAY_MODE = "stage"
 PRO_PRICE = "888"

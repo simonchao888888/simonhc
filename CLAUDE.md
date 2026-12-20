@@ -25,6 +25,7 @@
 
 ## Houlala 網感剪輯（`houlala/`）
 - houlala.win 與 Worker `houlala` 是「火辣辣 AI 影像工作室」官網（分支 `houlala-site`），不可用這裡的程式部署過去。
+- 剪輯工具的專屬網址是 `edit.houlala.win`（火辣辣品牌，與 simonhc.com 是不同品牌）；尚未上線。
 - 獨立的 Cloudflare Worker `houlala-editor`：`houlala/public/` 網頁（剪輯器 `/app/`），`houlala/src/` 會員與綠界付款 API，D1 `houlala`。部署見 `houlala/DEPLOY.md`、`.github/workflows/houlala-deploy.yml`。
 - 測試：`cd houlala && npm test`；`npm run dev` 後 `node test/api_e2e.mjs`。
 - 付款在 `ECPAY_MODE=stage`（綠界測試環境）期間不得宣稱已能正式收款；免費／付費功能表在 `public/auth.js` 的 `HL.FEATURES`，限制在 `public/app/app.js` 的 `plan()`／`proUsed()`，兩邊要一致。
