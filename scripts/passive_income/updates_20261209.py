@@ -58,7 +58,7 @@ def apply(entries):
     # 4 REITs：稅制由待查改為 10% 分離課稅
     e = E['reits']
     e['scenario']['tax'] = dict(model='separate', rate=0.10)
-    e['scenario']['nhiNote'] = '分離課稅所得是否扣補充保費待查證，本試算未計'
+    e['scenario']['nhiNote'] = '補充保費說法不一致（健保署手冊未提到受益證券），本試算未計'
     e['tax'] = '台灣 REITs 配息採 10% 分離課稅，不併入綜所稅（C 級來源，待以不動產證券化條例條文複核）；買賣免證交稅。美國 REITs 股利有預扣稅（待複核）。'
     add(e, [fact('台灣 REITs 配息稅制', '10% 分離課稅，不併入綜所稅；免證交稅', 'uptogo-reits', '2026-12-09'),
             fact('REITs 分配規定', '每年分配，配息比率應為可分配收益 90% 以上', 'twse-shl-reits', '2026-12-09'),
