@@ -5,7 +5,7 @@ SOURCES = {
  'p17-etax-withhold': dict(t='財政部稅務入口網：執行業務報酬、稿費版稅與網紅分潤扣繳（2026/04/10 更新）', u='https://www.etax.nat.gov.tw/etwmain/tax-info/understanding/tax-q-and-a/national/individual-income-tax/withheld-rule/rule/a7BB6R9', g='A',
      note='境內居住個人的執行業務報酬扣繳 10%、非居住者 20%；稿費、版稅等每次應扣稅額不超過 2,000 元免扣繳；網紅平台的分潤性質勞務報酬，居住者 10%、非居住者 20%，依財政部 114/12/23 令；本頁沒有單獨列出權利金'),
  'p17-ettoday-180k': dict(t='ETtoday：稿費版稅與鐘點費單年超過 18 萬元要課稅', u='https://finance.ettoday.net/news/1154006', g='B',
-     note='只看到搜尋結果標題：稿費、版稅與鐘點費單年超過 18 萬元的部分要課稅；未讀全文，適用項目待複核'),
+     note='2018/04/20 報導：稿費、版稅、樂譜、作曲、編劇、漫畫與講演鐘點費合計每年 18 萬元以下免稅；超過部分可核實減除或減除 30% 費用，自行出版 75%；沒有提到授權金'),
  'p17-typenetwork-report': dict(t='Type Network：Type Report 字型採購習慣（2026/01/26）', u='https://typenetwork.com/articles/font-sales-figures-type-report', g='B',
      note='受訪設計師 72.4% 會到個別字型公司網站找字型、68.5% 用 Adobe Fonts；59.1% 因專案需要而購買；51.7% 只由一個人負責選購字型；頁面沒有營收與受訪人數'),
  'p17-eye-type-business': dict(t='Eye 雜誌：The business of type design（2019 春季號）', u='https://eyemagazine.com/feature/article/the-business-of-type-design', g='B',
