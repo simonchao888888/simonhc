@@ -27,7 +27,7 @@ def apply(entries):
             if s not in e['sources']:
                 e['sources'].append(s)
         e['cons'] = e['cons'] + ['同一家銀行超過 300 萬元（本金加利息、台外幣合計）的部分不受存款保險保障，大額請分散銀行',
-                                 '2026 年 10 月 CPI 年增 2.33%，高於一年期定存 1.70%：扣除通膨後實質報酬為負']
+                                 '2026 年 10 月 CPI 年增 2.33%，高於臺銀一年期定存 1.825%（12/21 起）：扣除通膨後實質報酬為負']
         e.setdefault('changes', []).append(dict(date=U, note='V6：補上存款保險保障條件與通膨對實質報酬的影響'))
         e['updated'] = U
     e = E.get('usd-deposit')
