@@ -1,6 +1,6 @@
 # Houlala 網感剪輯（Worker `houlala-editor`）部署與設定
 
-> **不可使用 `houlala` 這個 Worker 名稱，也不可綁 houlala.win／www.houlala.win。** 剪輯工具的專屬網址是 `edit.houlala.win`。 那是「火辣辣 AI 影像工作室」官網（分支 `houlala-site`），用同名部署會蓋掉官網。
+> **不可使用 `houlala` 這個 Worker 名稱，也不可綁 houlala.win／www.houlala.win。** 這兩者屬於「火辣辣 AI 影像工作室」官網（分支 `houlala-site`），用同名部署會蓋掉官網。剪輯工具的專屬網址是 `edit.houlala.win`。
 
 ## 架構
 - `public/`：網頁（首頁、剪輯器 `/app/`、會員中心 `/account/`、條款、隱私權）。剪輯、字幕辨識、匯出都在使用者瀏覽器執行，影片不上傳。
