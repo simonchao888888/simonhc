@@ -1,14 +1,12 @@
-# Houlala 網感剪輯（houlala.win）：網頁（public/）＋會員與付款 API（src/）
-# 部署：Cloudflare Workers Builds 連結 GitHub main，根目錄 /houlala，push 後自動 npx wrangler deploy（設定步驟見 DEPLOY.md）
+# Houlala 網感剪輯（Worker「houlala-editor」）：網頁（public/）＋會員與付款 API（src/）
+# 注意：houlala.win 與 Worker「houlala」屬於「火辣辣 AI 影像工作室」官網（分支 houlala-site）。這裡不可改回 name = "houlala"，也不可加 houlala.win 的 routes，否則會蓋掉官網。
+# 部署：見 DEPLOY.md。要用自己的網址時，另選網域或子網域加到 routes，並同步改 SITE_URL
 # 資料表：Worker 第一次收到請求時自動建立（src/db.js）
-name = "houlala"
+name = "houlala-editor"
 main = "src/index.js"
 account_id = "15a46f61a981ad12cdc2631cb04a5638"
 compatibility_date = "2026-11-01"
-routes = [
-  { pattern = "houlala.win", custom_domain = true },
-  { pattern = "www.houlala.win", custom_domain = true },
-]
+workers_dev = true
 
 [assets]
 directory = "./public"
@@ -17,12 +15,12 @@ run_worker_first = ["/api/*"]
 not_found_handling = "404-page"
 
 [vars]
-SITE_URL = "https://houlala.win"
+SITE_URL = "https://houlala-editor.simon-chao888.workers.dev"
 # 付款模式：stage＝綠界測試環境（不會真的扣款）；拿到綠界正式金鑰並設定 ECPAY_MERCHANT_ID／ECPAY_HASH_KEY／ECPAY_HASH_IV 三個機密後改成 prod
 ECPAY_MODE = "stage"
 PRO_PRICE = "888"
 PRO_DAYS = "365"
-# Google 一鍵登入（公開的 OAuth 用戶端 ID）；空白＝不顯示 Google 按鈕。要先在 Google Cloud 把 https://houlala.win 加入授權來源
+# Google 一鍵登入（公開的 OAuth 用戶端 ID）；空白＝不顯示 Google 按鈕。要先在 Google Cloud 把 SITE_URL 的網址加入授權來源
 GOOGLE_CLIENT_ID = ""
 OPERATOR_NAME = "Simon Chao（個人經營）"
 CONTACT_EMAIL = "simon.chao888@gmail.com"
@@ -33,8 +31,7 @@ binding = "DB"
 database_name = "houlala"
 
 [env.dev]
-name = "houlala-dev"
-routes = []
+name = "houlala-editor-dev"
 [env.dev.vars]
 SITE_URL = "http://localhost:8799"
 ECPAY_MODE = "stage"
