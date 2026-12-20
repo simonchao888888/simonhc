@@ -56,17 +56,24 @@ def to_events(rows, towns, collected='2026-12-04'):
             sources=src, related_ids=[], tags=['arson'] if cause == '縱火' else [],
             created_at=got, updated_at=got, last_verified_at=got))
     return out
+def official_dates(e):
+    """官方資料自己寫過的日期：案件編號所含日期，以及兩者矛盾時註記裡留下的月日欄日期。"""
+    out = {str(case_date(e['event_id'].removeprefix('nfa-')))}
+    m = re.search(r'月日欄寫 (\d+) 月 (\d+) 日', e['caveat'] or '')
+    if m: out.add(f"{e['year']}-{int(m[1]):02d}-{int(m[2]):02d}")
+    return out - {'None'}
 def apply_corrections(events, corrections):
     """人工核對後更正官方紀錄的建物用途（data/official_corrections.json，例如報導寫明起火的是路邊車輛、不是建物）。
     只改建物用途、空間類型、住宅關聯性與註記，並附上佐證來源；地點、死亡人數維持官方原文。
-    日期只有在設定寫了 event_date 時才改：月日欄和案件編號所含日期互相矛盾、當時報導證實案件編號的日期才可填。刪除該筆設定即可撤銷。"""
+    日期只有在設定寫了 event_date 時才改：月日欄和案件編號所含日期互相矛盾時，只能填當時報導證實的那一個（兩個日期以外的都會報錯）。刪除該筆設定即可撤銷。"""
     by = {e['event_id']: e for e in events}
     for eid, c in corrections.items():
         e = by[eid]   # 編號不存在就直接報錯，避免留下無效設定
+        dates = official_dates(e)   # 下面會改掉註記，先取出官方資料自己寫的日期
         e['building_use'], e['space_type'], e['residential_relevance'] = c['building_use'], c['space_type'], c['residential_relevance']
         e['caveat'] = c['caveat']
         if c.get('event_date'):
-            assert c['event_date'] == str(case_date(eid.removeprefix('nfa-'))), f'{eid}：更正日期和案件編號所含日期不同'
+            assert c['event_date'] in dates, f'{eid}：更正日期不是官方資料寫過的日期（{sorted(dates)}）'
             e['public_summary'] = c['event_date'] + e['public_summary'].removeprefix(e['event_date'])
             e['event_date'], e['date_precision'] = c['event_date'], 'day'
         e['sources'] = e['sources'] + [dict(publisher=p, title=t, url=u, date=d, kind='news') for p, t, u, d in c['src']]

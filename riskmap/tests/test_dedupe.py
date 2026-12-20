@@ -102,7 +102,7 @@ class Dedupe(unittest.TestCase):
         self.assertEqual(fixed['nfa-T17I21M1']['residential_relevance'], 'not_residential')
         self.assertRaises(KeyError, F.apply_corrections, F.to_events(rows[:1], towns), {'nfa-NOPE': cor['nfa-T17I21M1']})
     def test_official_date_conflict(self):
-        """月日欄和案件編號所含日期互相矛盾：沒核對過的只標到月或年並加註；當時報導證實後才改成案件編號的日期，填別的日期要報錯。"""
+        """月日欄和案件編號所含日期互相矛盾：沒核對過的只標到月或年並加註；當時報導證實後才改成其中一個日期，填別的日期要報錯。"""
         _, towns = AA.build(); rows = load(DATA / 'raw/nfa_official_rows.json'); cor = load(DATA / 'official_corrections.json')
         self.assertEqual(str(F.case_date('I15A20C1')), '2015-01-20'); self.assertIsNone(F.case_date('22431')); self.assertIsNone(F.case_date(None))
         raw = {e['event_id']: e for e in F.to_events(rows, towns)}; e = raw['nfa-I15B09X2']   # 月日欄 5/20、案件編號 2/9
@@ -112,6 +112,18 @@ class Dedupe(unittest.TestCase):
         f = {e['event_id']: e for e in F.apply_corrections(F.to_events(rows, towns), cor)}['nfa-I15A20C1']
         self.assertEqual((f['event_date'], f['date_precision'], f['deaths']), ('2015-01-20', 'day', 6)); self.assertTrue(f['public_summary'].startswith('2015-01-20，')); self.assertNotIn('待核對', f['caveat'])
         self.assertRaises(AssertionError, F.apply_corrections, F.to_events(rows, towns), {'nfa-I15A20C1': dict(cor['nfa-I15A20C1'], event_date='2015-01-21')})
+        # 報導證實的也可能是月日欄那一天（溪湖 2014-11-18，案件編號卻是 11-29）
+        self.assertEqual(F.official_dates(raw['nfa-M14K29I1']), {'2014-11-18', '2014-11-29'}); self.assertEqual(raw['nfa-M14K29I1']['date_precision'], 'month')
+        g = {e['event_id']: e for e in F.apply_corrections(F.to_events(rows, towns), cor)}['nfa-M14K29I1']
+        self.assertEqual((g['event_date'], g['date_precision']), ('2014-11-18', 'day')); self.assertTrue(g['public_summary'].startswith('2014-11-18，'))
+        self.assertRaises(AssertionError, F.apply_corrections, F.to_events(rows, towns), {'nfa-M14K29I1': dict(cor['nfa-M14K29I1'], event_date='2014-11-19')})
+    def test_merge_no_repeated_source(self):
+        """官方紀錄已依 official_corrections 附過報導、又和新聞事件合併時，同一則報導只列一次，來源標示也不重複。"""
+        _, towns = AA.build(); rows = load(DATA / 'raw/nfa_official_rows.json'); cor = load(DATA / 'official_corrections.json')
+        o = {e['event_id']: e for e in F.apply_corrections(F.to_events(rows, towns), cor)}['nfa-M14K29I1']
+        m = DD.merge(self.Nw['tw-2014-11-xihu-haifeng-fire'], o); urls = [s['url'] for s in m['sources']]
+        self.assertEqual(len(urls), len(set(urls))); self.assertEqual(m['source_label'].count('新聞查證'), 1)
+        self.assertEqual((m['event_date'], m['public_location_label'], m['deaths']), ('2014-11-18', '彰化縣溪湖鎮海豐路', 1))
     def test_deaths_parser(self):
         self.assertEqual(DD.deaths_in_text('凌晨火警延燒違建樓層，2名女童罹難，屋主受傷。'), 2)
         self.assertEqual(DD.deaths_in_text('家人口角後縱火，造成同住8人死亡。'), 8)
