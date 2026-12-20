@@ -3029,5 +3029,26 @@
   "job": "media",
   "status": "ok",
   "msg": "新聞圖片配對 95 則：banking 20、bonds 3、insurance 2、policy 61、realestate 2、stocks 6、tech 1"
+ },
+ {
+  "at": "2026-12-21T03:58:42+08:00",
+  "env": "production",
+  "job": "collect",
+  "status": "error",
+  "msg": "fsc_news: https://www.fsc.gov.tw/ch/home.jsp?id=96&parentpath=0,2 → HTTP 403"
+ },
+ {
+  "at": "2026-12-21T03:58:49+08:00",
+  "env": "production",
+  "job": "events",
+  "status": "ok",
+  "msg": "新增 0 則：綠 0、黃 0、紅 0；AI 萃取 0 則（AI 未設定金鑰，改用規則萃取）"
+ },
+ {
+  "at": "2026-12-21T03:58:49+08:00",
+  "env": "production",
+  "job": "media",
+  "status": "ok",
+  "msg": "新聞圖片配對 95 則：banking 20、bonds 3、insurance 2、policy 61、realestate 2、stocks 6、tech 1"
  }
 ]
