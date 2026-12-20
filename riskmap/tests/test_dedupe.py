@@ -91,15 +91,27 @@ class Dedupe(unittest.TestCase):
         m = DD.merge(n, o); self.assertEqual(m['location_precision'], 'road'); self.assertNotIn('只能定位到行政區', m['caveat'])
         c = DD.merge(dict(n, verification_level='C'), o); self.assertNotEqual(c['location_precision'], 'road'); self.assertIn('只能定位到行政區', c['caveat'])
     def test_official_corrections(self):
-        """官方紀錄的建物用途只依 official_corrections.json 更正；日期、地點、死亡人數不變，並附上佐證來源；編號不存在要報錯。"""
+        """官方紀錄的建物用途只依 official_corrections.json 更正；地點、死亡人數不變，日期只有設定寫了 event_date 才變，並附上佐證來源；編號不存在要報錯。"""
         _, towns = AA.build(); rows = load(DATA / 'raw/nfa_official_rows.json'); cor = load(DATA / 'official_corrections.json')
         base = {e['event_id']: e for e in F.to_events(rows, towns)}; fixed = {e['event_id']: e for e in F.apply_corrections(F.to_events(rows, towns), cor)}
         self.assertEqual(set(base), set(fixed)); self.assertEqual({k for k in base if base[k] != fixed[k]}, set(cor))
         for k in cor:
-            for f in ('event_type', 'event_date', 'public_location_label', 'deaths', 'cause', 'verification_level', 'created_at'): self.assertEqual(base[k][f], fixed[k][f])
+            for f in ('event_type', 'year', 'public_location_label', 'deaths', 'cause', 'verification_level', 'created_at'): self.assertEqual(base[k][f], fixed[k][f])
+            self.assertEqual(fixed[k]['event_date'], cor[k].get('event_date') or base[k]['event_date'])
             self.assertGreater(len(fixed[k]['sources']), len(base[k]['sources'])); self.assertTrue(cor[k]['reason'])
         self.assertEqual(fixed['nfa-T17I21M1']['residential_relevance'], 'not_residential')
         self.assertRaises(KeyError, F.apply_corrections, F.to_events(rows[:1], towns), {'nfa-NOPE': cor['nfa-T17I21M1']})
+    def test_official_date_conflict(self):
+        """月日欄和案件編號所含日期互相矛盾：沒核對過的只標到月或年並加註；當時報導證實後才改成案件編號的日期，填別的日期要報錯。"""
+        _, towns = AA.build(); rows = load(DATA / 'raw/nfa_official_rows.json'); cor = load(DATA / 'official_corrections.json')
+        self.assertEqual(str(F.case_date('I15A20C1')), '2015-01-20'); self.assertIsNone(F.case_date('22431')); self.assertIsNone(F.case_date(None))
+        raw = {e['event_id']: e for e in F.to_events(rows, towns)}; e = raw['nfa-I15B09X2']   # 月日欄 5/20、案件編號 2/9
+        self.assertEqual((e['event_date'], e['date_precision']), ('2015', 'year')); self.assertIn('確切日期待核對', e['caveat'])
+        self.assertEqual((raw['nfa-I15A07A1']['event_date'], raw['nfa-I15A07A1']['date_precision']), ('2015-01', 'month'))   # 1/19、1/7 同月
+        self.assertEqual((raw['nfa-G15J22U1']['event_date'], raw['nfa-G15J22U1']['date_precision']), ('2015-10-22', 'day'))   # 一致的不動
+        f = {e['event_id']: e for e in F.apply_corrections(F.to_events(rows, towns), cor)}['nfa-I15A20C1']
+        self.assertEqual((f['event_date'], f['date_precision'], f['deaths']), ('2015-01-20', 'day', 6)); self.assertTrue(f['public_summary'].startswith('2015-01-20，')); self.assertNotIn('待核對', f['caveat'])
+        self.assertRaises(AssertionError, F.apply_corrections, F.to_events(rows, towns), {'nfa-I15A20C1': dict(cor['nfa-I15A20C1'], event_date='2015-01-21')})
     def test_deaths_parser(self):
         self.assertEqual(DD.deaths_in_text('凌晨火警延燒違建樓層，2名女童罹難，屋主受傷。'), 2)
         self.assertEqual(DD.deaths_in_text('家人口角後縱火，造成同住8人死亡。'), 8)

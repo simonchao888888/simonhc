@@ -34,13 +34,13 @@
  ],
  "uncertain_pair_v3_merged": [],
  "hard_negative_with_road": {
-  "pairs": 50,
+  "pairs": 49,
   "v2_false_merges": 0,
   "v3_false_merges": 0
  },
  "hard_negative_without_road": {
-  "pairs": 50,
-  "v2_false_merges": 26,
+  "pairs": 49,
+  "v2_false_merges": 25,
   "v3_false_merges": 0
  }
 }
