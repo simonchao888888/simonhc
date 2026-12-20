@@ -125,7 +125,7 @@ dict(
          dict(k="分潤比例", v="長影片 55%、Shorts 45%", src="google-ypp-share", date=V)],
   scenario=None, stress=dict(drop=0.5, label="演算法調整、觀看減半"),
   drawdown="主要損失為時間。", cases=[], sources=["yt-ypp", "inside-ypp2027", "google-ypp-share"], credibility="A",
-  faq=[["YouTube 多少觀看可以賺多少？", "台灣 RPM 沒有官方統計且差異大，本站不估算；可在模擬器自行輸入頻道後台數據。"]],
+  faq=[["YouTube 多少觀看可以賺多少？", "台灣每千次觀看收入沒有官方統計，差異也大。內文用每千次 1~2 美元做了粗算，只能當量級參考；請在模擬器輸入自己頻道後台的數據。"]],
 ),
 dict(
   id="online-course", name="線上課程", en="Online Course", cat="digital",

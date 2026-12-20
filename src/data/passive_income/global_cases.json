@@ -26023,7 +26023,7 @@
   },
   {
    "city": null,
-   "operator_type": "上市公司",
+   "operator_type": "公司（財報當時上市，2026/6 下市）",
    "asset_count": "60,548 座",
    "acquisition_cost": null,
    "initial_capital": null,
@@ -38268,6 +38268,1427 @@
     "inflation_adjusted": false
    },
    "twd": null
+  },
+  {
+   "city": null,
+   "operator_type": "官方統計",
+   "asset_count": "價格低於 90 的流通額逾 6,800 億丹麥克朗",
+   "acquisition_cost": null,
+   "initial_capital": null,
+   "gross_revenue": null,
+   "rental_revenue": null,
+   "fixed_costs": null,
+   "variable_costs": null,
+   "platform_fees": null,
+   "insurance_cost": null,
+   "maintenance_cost": null,
+   "financing_cost": null,
+   "depreciation": null,
+   "taxes": null,
+   "operating_cash_flow": null,
+   "net_profit": null,
+   "residual_value": null,
+   "utilization_rate": null,
+   "management_hours": null,
+   "source_page": null,
+   "accessed_at": "2026-12-20",
+   "review_status": "資料已查證・待 Simon 人工審核",
+   "metrics": [],
+   "outcome": "營運中",
+   "src2": null,
+   "case_id": "a34-dk-callable-mortgage-bonds-2023",
+   "entry_id": "mortgage-backed-securities",
+   "case_name": "丹麥房貸債券：利率上升後，攤還型平均價格只剩約 82",
+   "country": "DK",
+   "operator_name": "丹麥央行統計（全市場）",
+   "business_model": "房貸機構發行債券籌資，屋主可提前買回貸款背後的債券",
+   "asset_type": "可提前買回的 30 年固定利率房貸債券",
+   "reporting_period": "2023 年 10 月",
+   "original_currency": "DKK",
+   "source_type": "中央銀行統計",
+   "evidence_type": "D",
+   "source": "a34-dk-nb-buyback-2023",
+   "calculation_method": "價格以面額 100 為基準，均為央行公布值。本站算例：價格 80 時，欠 100 萬元的屋主可用 80 萬元買回，欠款少 20 萬元，尚未扣除交易費用與新貸款利率。",
+   "case_limitations": "這是 2023 年的價格，不是現在行情，也沒有投資人報酬與配息。丹麥房貸債券由房貸機構發行，結構與美國 MBS 不同，兩者不能直接比殖利率。",
+   "taiwan_applicability": "資料不足",
+   "taiwan_notes": "本次沒有查台灣券商能否買到丹麥房貸債券。可以借鏡的是價格風險：信用沒有出事，利率上升照樣讓價格大跌。數字屬丹麥市場，不代表台灣。",
+   "missing_fields": [
+    "acquisition_cost",
+    "initial_capital",
+    "gross_revenue",
+    "rental_revenue",
+    "fixed_costs",
+    "variable_costs",
+    "platform_fees",
+    "insurance_cost",
+    "maintenance_cost",
+    "financing_cost",
+    "depreciation",
+    "taxes",
+    "operating_cash_flow",
+    "net_profit",
+    "residual_value",
+    "utilization_rate",
+    "management_hours"
+   ],
+   "income_name": "MBS 房貸抵押證券",
+   "research_entry": "mortgage-backed-securities",
+   "country_name": "丹麥",
+   "flag": "🇩🇰",
+   "evidence_label": "產業調查統計",
+   "source_title": "丹麥央行：房貸債券買回潛力仍大（2023/11/28）",
+   "source_url": "https://www.nationalbanken.dk/en/news-and-knowledge/data-and-statistics/securities/20231128-the-potential-for-buyback-of-mortgage-bonds-remains-significant",
+   "source_grade": "A",
+   "source2_title": null,
+   "source2_url": null,
+   "fx": null,
+   "twd": null
+  },
+  {
+   "city": null,
+   "operator_type": "個人",
+   "asset_count": "5 筆抵押土地",
+   "acquisition_cost": null,
+   "initial_capital": 71100000,
+   "gross_revenue": null,
+   "rental_revenue": null,
+   "fixed_costs": null,
+   "variable_costs": null,
+   "platform_fees": null,
+   "insurance_cost": null,
+   "maintenance_cost": null,
+   "financing_cost": null,
+   "depreciation": null,
+   "taxes": 4020000,
+   "operating_cash_flow": null,
+   "net_profit": null,
+   "residual_value": null,
+   "utilization_rate": null,
+   "management_hours": null,
+   "source_page": null,
+   "accessed_at": "2026-12-20",
+   "review_status": "資料已查證・待 Simon 人工審核",
+   "metrics": [],
+   "outcome": "借款違約・以土地抵債",
+   "src2": null,
+   "case_id": "a34-tw-secured-loan-land-tax-2026",
+   "entry_id": "private-lending",
+   "case_name": "借出 7,110 萬元、有土地抵押：拿回土地後先被補稅 402 萬餘元",
+   "country": "TW",
+   "operator_name": "未具名（新聞報導的債權人）",
+   "business_model": "個人分次出借資金，以 5 筆土地設定抵押，違約後拍賣並承受土地",
+   "asset_type": "有抵押的民間借款債權",
+   "reporting_period": "2011 年起借款，2026-06-19 報導",
+   "original_currency": "TWD",
+   "source_type": "媒體報導（稅務爭議）",
+   "evidence_type": "B",
+   "source": "a34-tw-udn-loan-tax-2026",
+   "calculation_method": "可受分配約 8,270 萬元減本金 7,110 萬元，約 1,160 萬元，等於違約金 639 萬餘元加利息 520 萬餘元。再減補稅 402 萬餘元與罰鍰約 200 萬元，帳面剩約 558 萬元。借款時間分散，不換算年報酬。",
+   "case_limitations": "單一個案，數字為報導的約數。拿到的是土地，日後能賣多少未知；沒有列律師費與持有成本，也不知道後續是否打行政訴訟。",
+   "taiwan_applicability": "台灣已有成熟市場",
+   "taiwan_notes": "有抵押仍可能拖很多年。用土地抵債時，超過本金的部分可能在還沒賣地、沒有收到現金前就要繳稅。",
+   "missing_fields": [
+    "acquisition_cost",
+    "gross_revenue",
+    "rental_revenue",
+    "fixed_costs",
+    "variable_costs",
+    "platform_fees",
+    "insurance_cost",
+    "maintenance_cost",
+    "financing_cost",
+    "depreciation",
+    "operating_cash_flow",
+    "net_profit",
+    "residual_value",
+    "utilization_rate",
+    "management_hours"
+   ],
+   "income_name": "合法民間借貸",
+   "research_entry": "private-lending",
+   "country_name": "台灣",
+   "flag": "🇹🇼",
+   "evidence_label": "單一資產或單店案例",
+   "source_title": "聯合新聞網：借出 7 千萬討債拿回 8 千萬土地，還沒拿到錢要先繳稅（2026/06/19）",
+   "source_url": "https://udn.com/news/story/7243/9576492",
+   "source_grade": "B",
+   "source2_title": null,
+   "source2_url": null,
+   "fx": {
+    "rate": 1.0,
+    "date": "2026-12-13",
+    "source": "新台幣原幣，不換算",
+    "url": null,
+    "currency": "TWD",
+    "inflation_adjusted": false
+   },
+   "twd": null
+  },
+  {
+   "city": null,
+   "operator_type": "主管機關",
+   "asset_count": "24 檔基金，合計約 180 億澳元",
+   "acquisition_cost": null,
+   "initial_capital": null,
+   "gross_revenue": null,
+   "rental_revenue": null,
+   "fixed_costs": null,
+   "variable_costs": null,
+   "platform_fees": null,
+   "insurance_cost": null,
+   "maintenance_cost": null,
+   "financing_cost": null,
+   "depreciation": null,
+   "taxes": null,
+   "operating_cash_flow": null,
+   "net_profit": null,
+   "residual_value": null,
+   "utilization_rate": null,
+   "management_hours": null,
+   "source_page": null,
+   "accessed_at": "2026-12-20",
+   "review_status": "資料已查證・待 Simon 人工審核",
+   "metrics": [],
+   "outcome": "營運中",
+   "src2": "a34-au-asic-rep846",
+   "case_id": "a34-au-asic-private-credit-2026",
+   "entry_id": "private-credit",
+   "case_name": "澳洲主管機關抽查 24 檔私募信貸基金：9 檔零售基金沒講清楚風險",
+   "country": "AU",
+   "operator_name": "澳洲證券投資委員會（ASIC）",
+   "business_model": "基金募集資金後放款給企業或專案，收取利息與借款人費用，再分配給投資人",
+   "asset_type": "私募信貸基金",
+   "reporting_period": "2025 年 11 月至 2026 年 8 月檢查",
+   "original_currency": "AUD",
+   "source_type": "主管機關檢查報告",
+   "evidence_type": "D",
+   "source": "a34-au-asic-26273mr",
+   "calculation_method": "零售基金約 80 億澳元，加批發基金約 100 億澳元，合計約 180 億澳元。違約率與利差是 ASIC 公布值，本站沒有另外推算報酬。",
+   "case_limitations": "24 檔是抽查樣本，不代表全部市場。報告全文只讀到約前六成，讀到的部分沒有投資人淨報酬、最低投資額與贖回比例統計。",
+   "taiwan_applicability": "存在重大法規限制",
+   "taiwan_notes": "澳洲有賣給一般人的零售基金，台灣多為私募，只給符合資格的人。可直接拿來問銷售機構的是：誰留下借款人付的費用、違約率怎麼算、能否暫停贖回。",
+   "missing_fields": [
+    "acquisition_cost",
+    "initial_capital",
+    "gross_revenue",
+    "rental_revenue",
+    "fixed_costs",
+    "variable_costs",
+    "platform_fees",
+    "insurance_cost",
+    "maintenance_cost",
+    "financing_cost",
+    "depreciation",
+    "taxes",
+    "operating_cash_flow",
+    "net_profit",
+    "residual_value",
+    "utilization_rate",
+    "management_hours"
+   ],
+   "income_name": "私募信貸",
+   "research_entry": "private-credit",
+   "country_name": "澳洲",
+   "flag": "🇦🇺",
+   "evidence_label": "產業調查統計",
+   "source_title": "澳洲證券投資委員會 ASIC 新聞稿 26-273MR：私募信貸作法仍讓投資人看不清楚（2026/11/10）",
+   "source_url": "https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2026-releases/26-273mr-asic-finds-private-credit-practices-continue-to-leave-investors-in-the-dark",
+   "source_grade": "A",
+   "source2_title": "澳洲 ASIC 第 846 號報告：私募信貸基金，投資人知道自己買到什麼嗎（2026/11）",
+   "source2_url": "https://download.asic.gov.au/media/d5chhc4g/rep846-published-10-november-2026.pdf",
+   "fx": null,
+   "twd": null
+  },
+  {
+   "city": null,
+   "operator_type": "企業",
+   "asset_count": "21 張發票，票面合計 238,300,699 元",
+   "acquisition_cost": null,
+   "initial_capital": null,
+   "gross_revenue": null,
+   "rental_revenue": null,
+   "fixed_costs": null,
+   "variable_costs": null,
+   "platform_fees": null,
+   "insurance_cost": null,
+   "maintenance_cost": null,
+   "financing_cost": null,
+   "depreciation": null,
+   "taxes": null,
+   "operating_cash_flow": null,
+   "net_profit": null,
+   "residual_value": null,
+   "utilization_rate": null,
+   "management_hours": null,
+   "source_page": null,
+   "accessed_at": "2026-12-20",
+   "review_status": "資料已查證・待 Simon 人工審核",
+   "metrics": [],
+   "outcome": "契約遭解除・銀行未付款",
+   "src2": null,
+   "case_id": "a34-tw-factoring-fake-trade-2023",
+   "entry_id": "receivables-financing",
+   "case_name": "台灣高院判決：21 張發票、票面 2.38 億元，背後卻是循環交易",
+   "country": "TW",
+   "operator_name": "企業與銀行間的承購契約訴訟",
+   "business_model": "銀行約定以票面九折承購企業的應收帳款",
+   "asset_type": "企業應收帳款",
+   "reporting_period": "2015 年簽約，2023-05-24 判決",
+   "original_currency": "TWD",
+   "source_type": "法院判決",
+   "evidence_type": "B",
+   "source": "a34-tw-tphv-factoring-2023",
+   "calculation_method": "238,300,699 元乘以 90%，約 214,470,629 元，與判決所載約定金額相符。",
+   "case_limitations": "這是企業與銀行的承購糾紛，不是個人投資平台案例，也沒有投資報酬。判決後是否上訴最高法院，本次沒有查。",
+   "taiwan_applicability": "台灣已有成熟市場",
+   "taiwan_notes": "有契約、發票與付款人，仍可能是假交易。銀行可依約解除契約而不付款；個人若已經把錢撥出去，就得自己追討。",
+   "missing_fields": [
+    "acquisition_cost",
+    "initial_capital",
+    "gross_revenue",
+    "rental_revenue",
+    "fixed_costs",
+    "variable_costs",
+    "platform_fees",
+    "insurance_cost",
+    "maintenance_cost",
+    "financing_cost",
+    "depreciation",
+    "taxes",
+    "operating_cash_flow",
+    "net_profit",
+    "residual_value",
+    "utilization_rate",
+    "management_hours"
+   ],
+   "income_name": "應收帳款融資",
+   "research_entry": "receivables-financing",
+   "country_name": "台灣",
+   "flag": "🇹🇼",
+   "evidence_label": "單一資產或單店案例",
+   "source_title": "臺灣高等法院 109 年度重上字第 284 號判決（2023/05/24）",
+   "source_url": "https://judgment.judicial.gov.tw/FILES/TPHV/109%2c%e9%87%8d%e4%b8%8a%2c284%2c20230524%2c2.pdf",
+   "source_grade": "A",
+   "source2_title": null,
+   "source2_url": null,
+   "fx": {
+    "rate": 1.0,
+    "date": "2026-12-13",
+    "source": "新台幣原幣，不換算",
+    "url": null,
+    "currency": "TWD",
+    "inflation_adjusted": false
+   },
+   "twd": null
+  },
+  {
+   "city": null,
+   "operator_type": "大型企業",
+   "asset_count": "長租約 4 萬輛（iRent 車輛數未揭露）",
+   "acquisition_cost": null,
+   "initial_capital": null,
+   "gross_revenue": 29700000000,
+   "rental_revenue": null,
+   "fixed_costs": null,
+   "variable_costs": null,
+   "platform_fees": null,
+   "insurance_cost": null,
+   "maintenance_cost": null,
+   "financing_cost": null,
+   "depreciation": null,
+   "taxes": null,
+   "operating_cash_flow": null,
+   "net_profit": null,
+   "residual_value": null,
+   "utilization_rate": null,
+   "management_hours": null,
+   "source_page": null,
+   "accessed_at": "2026-12-20",
+   "review_status": "資料已查證・待 Simon 人工審核",
+   "metrics": [],
+   "outcome": "營運中",
+   "src2": "a35-wantrich-hotai",
+   "case_id": "a35-tw-hotai-leasing-2025",
+   "entry_id": "car-rental",
+   "case_name": "和運租車：兩年營收增加 12%，稅前獲利少 22%",
+   "country": "TW",
+   "operator_name": "和運租車",
+   "business_model": "企業與個人長租、短租，以及 iRent 共享汽車與機車",
+   "asset_type": "出租車隊",
+   "reporting_period": "2025 年度（對照 2023 年）",
+   "original_currency": "TWD",
+   "source_type": "媒體報導公司公布數字",
+   "evidence_type": "C",
+   "source": "a35-udn-hotai",
+   "calculation_method": "營收 297÷265，增加 12.1%；稅前純益 11.44÷14.73，減少 22.3%。稅前純益占營收由 5.6% 降到 3.9%，為本站相除。",
+   "case_limitations": "這是全台最大等級車隊的合併數字，含共享車與其他業務。報導沒有寫獲利下降原因，也沒有出租率與每車淨利。",
+   "taiwan_applicability": "台灣已有成熟市場",
+   "taiwan_notes": "小型車行的買車價、資金成本與車隊規模都不同，不能用這個比率推算自己的獲利。",
+   "missing_fields": [
+    "acquisition_cost",
+    "initial_capital",
+    "rental_revenue",
+    "fixed_costs",
+    "variable_costs",
+    "platform_fees",
+    "insurance_cost",
+    "maintenance_cost",
+    "financing_cost",
+    "depreciation",
+    "taxes",
+    "operating_cash_flow",
+    "net_profit",
+    "residual_value",
+    "utilization_rate",
+    "management_hours"
+   ],
+   "income_name": "汽車出租",
+   "research_entry": "car-rental",
+   "country_name": "台灣",
+   "flag": "🇹🇼",
+   "evidence_label": "上市公司整體營運數據",
+   "source_title": "經濟日報：和運租車第 3 季掛牌（2026/07/14）",
+   "source_url": "https://udn.com/news/story/7254/9627277",
+   "source_grade": "B",
+   "source2_title": "旺得富：和運租車上市前業績發表（2026/07/16）",
+   "source2_url": "https://wantrich.chinatimes.com/news/20260716900471-420101",
+   "fx": {
+    "rate": 1.0,
+    "date": "2026-12-13",
+    "source": "新台幣原幣，不換算",
+    "url": null,
+    "currency": "TWD",
+    "inflation_adjusted": false
+   },
+   "twd": {
+    "gross_revenue": 29700000000
+   }
+  },
+  {
+   "city": null,
+   "operator_type": "新創公司",
+   "asset_count": "約 15,000 輛（第一代約 7,000、第二代約 8,000）",
+   "acquisition_cost": null,
+   "initial_capital": null,
+   "gross_revenue": null,
+   "rental_revenue": null,
+   "fixed_costs": null,
+   "variable_costs": null,
+   "platform_fees": null,
+   "insurance_cost": null,
+   "maintenance_cost": null,
+   "financing_cost": null,
+   "depreciation": null,
+   "taxes": null,
+   "operating_cash_flow": null,
+   "net_profit": null,
+   "residual_value": null,
+   "utilization_rate": null,
+   "management_hours": null,
+   "source_page": null,
+   "accessed_at": "2026-12-20",
+   "review_status": "資料已查證・待 Simon 人工審核",
+   "metrics": [],
+   "outcome": "營運中",
+   "src2": null,
+   "case_id": "a35-tw-wemo-2025",
+   "entry_id": "scooter-rental",
+   "case_name": "WeMo：約 1.5 萬輛共享機車，將近十年才首度單季獲利",
+   "country": "TW",
+   "operator_name": "WeMo Scooter",
+   "business_model": "電動機車按分鐘租借，另有日租與 99 元月費會員",
+   "asset_type": "共享電動機車",
+   "reporting_period": "2025 年第三季",
+   "original_currency": "TWD",
+   "source_type": "媒體報導業者說法",
+   "evidence_type": "H",
+   "source": "a35-bnext-wemo",
+   "calculation_method": "車輛數為兩代車相加；其餘照報導，沒有計算報酬。",
+   "case_limitations": "只說單季獲利，沒有公布營收金額、獲利金額與累積虧損。一季獲利不代表全年獲利。",
+   "taiwan_applicability": "台灣已有成熟市場",
+   "taiwan_notes": "共享機車靠規模、系統與調度人力，和車站前的小型日租店是不同生意，車隊規模與虧損承受力都難以複製。",
+   "missing_fields": [
+    "acquisition_cost",
+    "initial_capital",
+    "gross_revenue",
+    "rental_revenue",
+    "fixed_costs",
+    "variable_costs",
+    "platform_fees",
+    "insurance_cost",
+    "maintenance_cost",
+    "financing_cost",
+    "depreciation",
+    "taxes",
+    "operating_cash_flow",
+    "net_profit",
+    "residual_value",
+    "utilization_rate",
+    "management_hours"
+   ],
+   "income_name": "機車出租",
+   "research_entry": "scooter-rental",
+   "country_name": "台灣",
+   "flag": "🇹🇼",
+   "evidence_label": "經營者自行揭露",
+   "source_title": "數位時代：WeMo 燒錢近十年終獲利（2026/02/12）",
+   "source_url": "https://www.bnext.com.tw/article/90116/wemo-2026",
+   "source_grade": "B",
+   "source2_title": null,
+   "source2_url": null,
+   "fx": {
+    "rate": 1.0,
+    "date": "2026-12-13",
+    "source": "新台幣原幣，不換算",
+    "url": null,
+    "currency": "TWD",
+    "inflation_adjusted": false
+   },
+   "twd": null
+  },
+  {
+   "city": null,
+   "operator_type": "上市公司",
+   "asset_count": "短租車隊全年平均 33,700 輛",
+   "acquisition_cost": null,
+   "initial_capital": null,
+   "gross_revenue": null,
+   "rental_revenue": 937000000,
+   "fixed_costs": null,
+   "variable_costs": null,
+   "platform_fees": null,
+   "insurance_cost": null,
+   "maintenance_cost": null,
+   "financing_cost": null,
+   "depreciation": null,
+   "taxes": null,
+   "operating_cash_flow": null,
+   "net_profit": null,
+   "residual_value": null,
+   "utilization_rate": 70,
+   "management_hours": null,
+   "source_page": null,
+   "accessed_at": "2026-12-20",
+   "review_status": "資料已查證・待 Simon 人工審核",
+   "metrics": [
+    {
+     "metric_type": "utilization_rate",
+     "value": 70,
+     "numerator": "短租動力車使用中",
+     "denominator": "短租動力車隊",
+     "period": "FY2025",
+     "pre_tax": true,
+     "leverage": null,
+     "incl_depreciation": null,
+     "incl_principal": false,
+     "note": "前一年同為 70%；第四季為 72%",
+     "label": "使用率"
+    }
+   ],
+   "outcome": "營運中",
+   "src2": null,
+   "case_id": "a35-us-ryder-rental-2025",
+   "entry_id": "truck-rental",
+   "case_name": "Ryder：短租卡車使用率 70%，賣舊車的獲利少了近七成",
+   "country": "US",
+   "operator_name": "Ryder System, Inc.",
+   "business_model": "商用卡車短租、長租與車隊管理，並出售除役車輛",
+   "asset_type": "商用卡車與曳引車",
+   "reporting_period": "FY2025",
+   "original_currency": "USD",
+   "source_type": "財報新聞稿（8-K）",
+   "evidence_type": "C",
+   "source": "a35-ryder-q4-2025",
+   "calculation_method": "使用率為公司公布值。中古車出售淨利益 2,200 萬對 7,200 萬美元，減少 69.4%，為本站計算。",
+   "case_limitations": "客戶以企業為主，車型比台灣小貨車大。短租部門沒有單獨公布淨利。",
+   "taiwan_applicability": "台灣已有市場但規模有限",
+   "taiwan_notes": "可參考的是中古車價會直接改變損益。使用率是美國大型業者的數字，不能當成台灣小貨車行的出租率。",
+   "missing_fields": [
+    "acquisition_cost",
+    "initial_capital",
+    "gross_revenue",
+    "fixed_costs",
+    "variable_costs",
+    "platform_fees",
+    "insurance_cost",
+    "maintenance_cost",
+    "financing_cost",
+    "depreciation",
+    "taxes",
+    "operating_cash_flow",
+    "net_profit",
+    "residual_value",
+    "management_hours"
+   ],
+   "income_name": "貨車出租",
+   "research_entry": "truck-rental",
+   "country_name": "美國",
+   "flag": "🇺🇸",
+   "evidence_label": "上市公司整體營運數據",
+   "source_title": "Ryder 2025 第四季與全年業績新聞稿（SEC 8-K 附件）",
+   "source_url": "https://www.sec.gov/Archives/edgar/data/85961/000162828026007107/a4q25pressreleasedocument.htm",
+   "source_grade": "A",
+   "source2_title": null,
+   "source2_url": null,
+   "fx": {
+    "rate": 33.008,
+    "date": "2026-12-10",
+    "source": "中央銀行台北外匯市場銀行間收盤（經本站融資知識研究所資料管線）",
+    "url": "https://www.cbc.gov.tw/tw/lp-2151-1.html",
+    "currency": "USD",
+    "inflation_adjusted": false
+   },
+   "twd": {
+    "rental_revenue": 30928496000
+   }
+  },
+  {
+   "city": null,
+   "operator_type": "產業統計",
+   "asset_count": "出租型存量約 25.6 萬坪",
+   "acquisition_cost": null,
+   "initial_capital": null,
+   "gross_revenue": null,
+   "rental_revenue": null,
+   "fixed_costs": null,
+   "variable_costs": null,
+   "platform_fees": null,
+   "insurance_cost": null,
+   "maintenance_cost": null,
+   "financing_cost": null,
+   "depreciation": null,
+   "taxes": null,
+   "operating_cash_flow": null,
+   "net_profit": null,
+   "residual_value": null,
+   "utilization_rate": null,
+   "management_hours": null,
+   "source_page": null,
+   "accessed_at": "2026-12-20",
+   "review_status": "資料已查證・待 Simon 人工審核",
+   "metrics": [],
+   "outcome": "營運中",
+   "src2": null,
+   "case_id": "a35-jp-jll-cold-2026",
+   "entry_id": "cold-storage-rental",
+   "case_name": "日本出租型冷凍冷藏倉：租金是常溫倉兩倍多，空置率也有 17.7%",
+   "country": "JP",
+   "operator_name": "日本出租型冷凍冷藏倉市場（JLL 統計）",
+   "business_model": "不動產業者興建冷凍冷藏倉後出租給物流與食品公司",
+   "asset_type": "大型冷凍冷藏倉庫",
+   "reporting_period": "2026 年第三季",
+   "original_currency": "JPY",
+   "source_type": "不動產顧問公司市場報告",
+   "evidence_type": "D",
+   "source": "a35-jll-cold-jp",
+   "calculation_method": "照錄來源公布的租金、空置率與存量，沒有計算報酬。",
+   "case_limitations": "統計對象是平均數千到上萬坪的大型設施。來源沒有建置成本、電費與淨利；平均租金 9,602 日圓照日本慣例應為每坪每月，頁面摘錄沒有寫明。",
+   "taiwan_applicability": "可研究移植，仍需驗證",
+   "taiwan_notes": "值得注意的是新倉集中完工會拉高空置率。日本租金不能換算成台灣行情。",
+   "missing_fields": [
+    "acquisition_cost",
+    "initial_capital",
+    "gross_revenue",
+    "rental_revenue",
+    "fixed_costs",
+    "variable_costs",
+    "platform_fees",
+    "insurance_cost",
+    "maintenance_cost",
+    "financing_cost",
+    "depreciation",
+    "taxes",
+    "operating_cash_flow",
+    "net_profit",
+    "residual_value",
+    "utilization_rate",
+    "management_hours"
+   ],
+   "income_name": "冷藏設備出租",
+   "research_entry": "cold-storage-rental",
+   "country_name": "日本",
+   "flag": "🇯🇵",
+   "evidence_label": "產業調查統計",
+   "source_title": "JLL 日本：冷凍冷藏倉庫市場（2026/12/03）",
+   "source_url": "https://www.jll.com/ja-jp/insights/cold-storage-warehouse-japan",
+   "source_grade": "B",
+   "source2_title": null,
+   "source2_url": null,
+   "fx": null,
+   "twd": null
+  },
+  {
+   "city": "Edinburgh",
+   "operator_type": "慈善組織",
+   "asset_count": "會員 2,853 人；工具借出 16,696 次",
+   "acquisition_cost": null,
+   "initial_capital": null,
+   "gross_revenue": 176447,
+   "rental_revenue": null,
+   "fixed_costs": null,
+   "variable_costs": null,
+   "platform_fees": null,
+   "insurance_cost": null,
+   "maintenance_cost": null,
+   "financing_cost": null,
+   "depreciation": null,
+   "taxes": null,
+   "operating_cash_flow": null,
+   "net_profit": null,
+   "residual_value": null,
+   "utilization_rate": null,
+   "management_hours": null,
+   "source_page": null,
+   "accessed_at": "2026-12-20",
+   "review_status": "資料已查證・待 Simon 人工審核",
+   "metrics": [],
+   "outcome": "營運中",
+   "src2": null,
+   "case_id": "a35-gb-edinburgh-tool-library",
+   "entry_id": "diy-tool-rental",
+   "case_name": "愛丁堡工具圖書館：一年借出 1.67 萬次，仍有一半收入靠補助",
+   "country": "GB",
+   "operator_name": "Edinburgh Tool Library",
+   "business_model": "會員付費借用工具，另辦活動與工作坊，並申請補助",
+   "asset_type": "共享工具",
+   "reporting_period": "2024/4～2025/3",
+   "original_currency": "GBP",
+   "source_type": "慈善機構年度帳目（第三方文字辨識版）",
+   "evidence_type": "B",
+   "source": "a35-edinburgh-tool-library",
+   "calculation_method": "補助 87,251÷176,447＝49.4%。總支出約 207,954÷借出 16,696 次，每次約 12.5 英鎊；自營收入 87,948÷16,696，每次約 5.3 英鎊，兩者為本站相除。",
+   "case_limitations": "非營利組織，支出包含社區活動，不全是借工具的成本。帳目採收付制，部分補助前一年收、今年花。來源為文字辨識版，金額應對照原始檔。",
+   "taiwan_applicability": "可研究移植，仍需驗證",
+   "taiwan_notes": "台灣一般出租業者不易取得同類補助，也少有免租場地，因此不能把它當成可獲利的範本。",
+   "missing_fields": [
+    "acquisition_cost",
+    "initial_capital",
+    "rental_revenue",
+    "fixed_costs",
+    "variable_costs",
+    "platform_fees",
+    "insurance_cost",
+    "maintenance_cost",
+    "financing_cost",
+    "depreciation",
+    "taxes",
+    "operating_cash_flow",
+    "net_profit",
+    "residual_value",
+    "utilization_rate",
+    "management_hours"
+   ],
+   "income_name": "DIY 工具出租",
+   "research_entry": "diy-tool-rental",
+   "country_name": "英國",
+   "flag": "🇬🇧",
+   "evidence_label": "單一資產或單店案例",
+   "source_title": "Edinburgh Tool Library：2024/4～2025/3 年度帳目（慈善機構 SC045162，第三方網站文字辨識版）",
+   "source_url": "https://opencharities.uk/sc/SC045162/files/2025-03-31-accounts.md",
+   "source_grade": "B",
+   "source2_title": null,
+   "source2_url": null,
+   "fx": null,
+   "twd": null
+  },
+  {
+   "city": null,
+   "operator_type": "場地媒合平台",
+   "asset_count": null,
+   "acquisition_cost": null,
+   "initial_capital": null,
+   "gross_revenue": null,
+   "rental_revenue": null,
+   "fixed_costs": null,
+   "variable_costs": null,
+   "platform_fees": null,
+   "insurance_cost": null,
+   "maintenance_cost": null,
+   "financing_cost": null,
+   "depreciation": null,
+   "taxes": null,
+   "operating_cash_flow": null,
+   "net_profit": null,
+   "residual_value": null,
+   "utilization_rate": null,
+   "management_hours": null,
+   "source_page": null,
+   "accessed_at": "2026-12-20",
+   "review_status": "資料已查證・待 Simon 人工審核",
+   "metrics": [],
+   "outcome": "營運中",
+   "src2": null,
+   "case_id": "a36-jp-menkashi-rates",
+   "entry_id": "shared-studio",
+   "case_name": "日本美髮座位分租：每小時 1,500~2,000 日圓，或包月 5 萬~15 萬日圓",
+   "country": "JP",
+   "operator_name": "Space Market（場地平台整理）",
+   "business_model": "美髮店或共享沙龍把座位按小時、包月或抽營業額的方式租給自由美髮師",
+   "asset_type": "美髮座位與共享沙龍",
+   "reporting_period": "2026-03-10 文章",
+   "original_currency": "JPY",
+   "source_date": "2026-03-10",
+   "source_type": "平台整理的行情",
+   "evidence_type": "G",
+   "source": "a36-spacemarket-menkashi",
+   "calculation_method": "直接採用文章列出的價格區間。包月 5 萬日圓除以時租 1,500~2,000 日圓，約等於 25~33 小時（本站換算）。",
+   "case_limitations": "是行情區間，沒有統計方法，也沒有出租率、房租、裝修成本與淨利，無法計算報酬率。",
+   "taiwan_applicability": "可研究移植，仍需驗證",
+   "taiwan_notes": "三種收費方式可以參考，日圓價格不能直接套用。日本要確認美容所登記，台灣要另查建物用途與地方衛生規定。",
+   "missing_fields": [
+    "acquisition_cost",
+    "initial_capital",
+    "gross_revenue",
+    "rental_revenue",
+    "fixed_costs",
+    "variable_costs",
+    "platform_fees",
+    "insurance_cost",
+    "maintenance_cost",
+    "financing_cost",
+    "depreciation",
+    "taxes",
+    "operating_cash_flow",
+    "net_profit",
+    "residual_value",
+    "utilization_rate",
+    "management_hours"
+   ],
+   "income_name": "共享工作室",
+   "research_entry": "shared-studio",
+   "country_name": "日本",
+   "flag": "🇯🇵",
+   "evidence_label": "公開租賃開價",
+   "source_title": "Space Market：自由美髮師座位分租（面貸し）指南（2026/03/10）",
+   "source_url": "https://www.spacemarket.com/magazine/?p=19813",
+   "source_grade": "C",
+   "source2_title": null,
+   "source2_url": null,
+   "fx": null,
+   "twd": null
+  },
+  {
+   "city": null,
+   "operator_type": "設備商兼營運商",
+   "asset_count": null,
+   "acquisition_cost": 100000,
+   "initial_capital": null,
+   "gross_revenue": null,
+   "rental_revenue": null,
+   "fixed_costs": null,
+   "variable_costs": null,
+   "platform_fees": null,
+   "insurance_cost": null,
+   "maintenance_cost": null,
+   "financing_cost": null,
+   "depreciation": null,
+   "taxes": null,
+   "operating_cash_flow": null,
+   "net_profit": null,
+   "residual_value": null,
+   "utilization_rate": null,
+   "management_hours": null,
+   "source_page": null,
+   "accessed_at": "2026-12-20",
+   "review_status": "資料已查證・待 Simon 人工審核",
+   "metrics": [],
+   "outcome": "營運中",
+   "src2": null,
+   "case_id": "a36-sg-ella-robot-barista",
+   "entry_id": "automated-coffee-kiosk",
+   "case_name": "新加坡 Ella 機器人咖啡亭：一台約 10 萬美元，業者估 6~8 個月回本",
+   "country": "SG",
+   "operator_name": "Crown Digital",
+   "business_model": "以機器手臂與自動咖啡機組成無人咖啡亭，設在人流多的據點賣現煮咖啡",
+   "asset_type": "機器人咖啡亭",
+   "reporting_period": "2025-08-13 報導",
+   "original_currency": "USD",
+   "source_date": "2025-08-13",
+   "source_type": "產業媒體訪談",
+   "evidence_type": "F",
+   "source": "a36-gcr-robot-barista",
+   "calculation_method": "造價、杯數與回本期都是創辦人說法，不換算成報酬率。反推：10 萬美元要在 8 個月、每天 400 杯回本，每杯須淨賺約 1.04 美元（每月以 30 天計，本站計算）。",
+   "case_limitations": "每天 400~500 杯是估計值。報導只提到一處醫院據點凌晨 12 點到早上 9 點約 300 杯，沒有營收、場地費、維修費與淨利，也沒有揭露台數。",
+   "taiwan_applicability": "可研究移植，仍需驗證",
+   "taiwan_notes": "台灣報導的咖啡販賣機加盟價為 42 萬元，與機器人咖啡亭是不同等級的設備。台灣超商咖啡密集，不能假設有同樣杯數。",
+   "missing_fields": [
+    "initial_capital",
+    "gross_revenue",
+    "rental_revenue",
+    "fixed_costs",
+    "variable_costs",
+    "platform_fees",
+    "insurance_cost",
+    "maintenance_cost",
+    "financing_cost",
+    "depreciation",
+    "taxes",
+    "operating_cash_flow",
+    "net_profit",
+    "residual_value",
+    "utilization_rate",
+    "management_hours"
+   ],
+   "income_name": "自動咖啡機",
+   "research_entry": "automated-coffee-kiosk",
+   "country_name": "新加坡",
+   "flag": "🇸🇬",
+   "evidence_label": "平台宣傳或收益估算",
+   "source_title": "Global Coffee Report：Rise of the robot barista（2025/08/13）",
+   "source_url": "https://www.gcrmag.com/rise-of-the-robot-barista",
+   "source_grade": "B",
+   "source2_title": null,
+   "source2_url": null,
+   "fx": {
+    "rate": 33.008,
+    "date": "2026-12-10",
+    "source": "中央銀行台北外匯市場銀行間收盤（經本站融資知識研究所資料管線）",
+    "url": "https://www.cbc.gov.tw/tw/lp-2151-1.html",
+    "currency": "USD",
+    "inflation_adjusted": false
+   },
+   "twd": {
+    "acquisition_cost": 3300800
+   }
+  },
+  {
+   "city": "新堡",
+   "operator_type": "個人",
+   "asset_count": "單一品項",
+   "acquisition_cost": null,
+   "initial_capital": null,
+   "gross_revenue": null,
+   "rental_revenue": null,
+   "fixed_costs": null,
+   "variable_costs": null,
+   "platform_fees": null,
+   "insurance_cost": null,
+   "maintenance_cost": null,
+   "financing_cost": null,
+   "depreciation": null,
+   "taxes": null,
+   "operating_cash_flow": null,
+   "net_profit": null,
+   "residual_value": null,
+   "utilization_rate": null,
+   "management_hours": null,
+   "source_page": null,
+   "accessed_at": "2026-12-20",
+   "review_status": "資料已查證・待 Simon 人工審核",
+   "metrics": [],
+   "outcome": "營運中",
+   "src2": null,
+   "case_id": "a36-gb-hygglo-600d",
+   "entry_id": "lighting-rental",
+   "case_name": "英國 Hygglo：個人出租一盞 600d 攝影燈，每天開價 145 英鎊",
+   "country": "GB",
+   "operator_name": "Hygglo 平台上的個人器材主",
+   "business_model": "個人把攝影燈放上出租平台，由平台處理預訂並提供損壞保障",
+   "asset_type": "Aputure 600d LED 攝影燈",
+   "reporting_period": "2026-12 查閱頁面",
+   "original_currency": "GBP",
+   "source_type": "公開租賃開價",
+   "evidence_type": "G",
+   "source": "a36-hygglo-600d",
+   "calculation_method": "直接採用刊登頁的每日開價，沒有推算月收入。",
+   "case_limitations": "只有開價與 1 則評價，沒有出租次數、平台費、器材購入價與淨利，不能當作收入證明。",
+   "taiwan_applicability": "可研究移植，仍需驗證",
+   "taiwan_notes": "英國平台提供損壞保障。目前沒有查到台灣同類平台的公開保障條款，個人出租要自己約定押金與賠償。",
+   "missing_fields": [
+    "acquisition_cost",
+    "initial_capital",
+    "gross_revenue",
+    "rental_revenue",
+    "fixed_costs",
+    "variable_costs",
+    "platform_fees",
+    "insurance_cost",
+    "maintenance_cost",
+    "financing_cost",
+    "depreciation",
+    "taxes",
+    "operating_cash_flow",
+    "net_profit",
+    "residual_value",
+    "utilization_rate",
+    "management_hours"
+   ],
+   "income_name": "燈光設備出租",
+   "research_entry": "lighting-rental",
+   "country_name": "英國",
+   "flag": "🇬🇧",
+   "evidence_label": "公開租賃開價",
+   "source_title": "Hygglo（英國）：個人出租 Aputure 600d 刊登頁",
+   "source_url": "https://hygglo.com/uk/i/a67-aputure-600d",
+   "source_grade": "C",
+   "source2_title": null,
+   "source2_url": null,
+   "fx": null,
+   "twd": null
+  },
+  {
+   "city": "Ceredigion",
+   "operator_type": "社區能源組織",
+   "asset_count": "1 支（800 瓩）",
+   "acquisition_cost": null,
+   "initial_capital": null,
+   "gross_revenue": null,
+   "rental_revenue": null,
+   "fixed_costs": null,
+   "variable_costs": null,
+   "platform_fees": null,
+   "insurance_cost": null,
+   "maintenance_cost": null,
+   "financing_cost": null,
+   "depreciation": null,
+   "taxes": null,
+   "operating_cash_flow": null,
+   "net_profit": null,
+   "residual_value": null,
+   "utilization_rate": null,
+   "management_hours": null,
+   "source_page": null,
+   "accessed_at": "2026-12-20",
+   "review_status": "資料已查證・待 Simon 人工審核",
+   "metrics": [],
+   "outcome": "募資頁所載條件，完工與付息結果未查到",
+   "src2": null,
+   "case_id": "a37-gb-ynni-teg-2026",
+   "entry_id": "wind-project",
+   "case_name": "英國威爾斯 Ynni Teg：100 英鎊起參與一支 800 瓩風機",
+   "country": "GB",
+   "operator_name": "Ynni Teg",
+   "business_model": "向民眾發行社區股份興建風機，用售電收入付息，再分 15 年還本",
+   "asset_type": "陸域風機",
+   "reporting_period": "2025/12/11 開募，預定 2026/3/11 截止",
+   "original_currency": "GBP",
+   "source_type": "募資平台頁面",
+   "evidence_type": "F",
+   "source": "a37-ethex-ynni-teg",
+   "calculation_method": "只記錄募資頁的條件。還本比例合計為 5%×10 年加 10%×5 年，等於 100%。6% 是目標上限，不列為實際報酬。",
+   "case_limitations": "這是募資說明，沒有實際付息紀錄，也沒有風機總造價與發電量。本站沒有查到截止後的最終募資結果。",
+   "taiwan_applicability": "存在重大法規限制",
+   "taiwan_notes": "台灣沒有查到同類小額公開募資管道。向不特定人募資受證券法規規範，費率、地租與併網條件也和英國不同。",
+   "missing_fields": [
+    "acquisition_cost",
+    "initial_capital",
+    "gross_revenue",
+    "rental_revenue",
+    "fixed_costs",
+    "variable_costs",
+    "platform_fees",
+    "insurance_cost",
+    "maintenance_cost",
+    "financing_cost",
+    "depreciation",
+    "taxes",
+    "operating_cash_flow",
+    "net_profit",
+    "residual_value",
+    "utilization_rate",
+    "management_hours"
+   ],
+   "income_name": "風力專案",
+   "research_entry": "wind-project",
+   "country_name": "英國",
+   "flag": "🇬🇧",
+   "evidence_label": "平台宣傳或收益估算",
+   "source_title": "Ethex：Ynni Teg 社區風機股份募資頁（2025/12/11 開募）",
+   "source_url": "https://www.ethex.org.uk/invest/ynni-teg",
+   "source_grade": "B",
+   "source2_title": null,
+   "source2_url": null,
+   "fx": null,
+   "twd": null
+  },
+  {
+   "city": null,
+   "operator_type": "產業統計",
+   "asset_count": null,
+   "acquisition_cost": null,
+   "initial_capital": null,
+   "gross_revenue": null,
+   "rental_revenue": null,
+   "fixed_costs": null,
+   "variable_costs": null,
+   "platform_fees": null,
+   "insurance_cost": null,
+   "maintenance_cost": null,
+   "financing_cost": null,
+   "depreciation": null,
+   "taxes": null,
+   "operating_cash_flow": null,
+   "net_profit": null,
+   "residual_value": null,
+   "utilization_rate": null,
+   "management_hours": null,
+   "source_page": null,
+   "accessed_at": "2026-12-20",
+   "review_status": "資料已查證・待 Simon 人工審核",
+   "metrics": [],
+   "outcome": "營運中",
+   "src2": null,
+   "case_id": "a37-us-esco-industry-2024",
+   "entry_id": "energy-performance-contract",
+   "case_name": "美國 ESCO 產業：2024 年營收 107 億美元，78% 來自公部門與機構",
+   "country": "US",
+   "operator_name": "美國 ESCO 產業整體",
+   "business_model": "替政府、學校與醫院等客戶做節能工程，部分以節省的能源費付款",
+   "asset_type": "節能工程與服務",
+   "reporting_period": "2024 年",
+   "original_currency": "USD",
+   "source_type": "國家實驗室產業調查",
+   "evidence_type": "D",
+   "source": "a37-lbl-esco-2024",
+   "calculation_method": "採用報告發布頁的名目營收與客戶占比，沒有另行推算。",
+   "case_limitations": "這是整個產業的營收，不是利潤，也不是單一業者成績。本站只讀到報告發布頁，沒有讀完整報告；2027 年 150 億美元是預估值。",
+   "taiwan_applicability": "台灣已有市場但規模有限",
+   "taiwan_notes": "可參考的是客戶組成：付款穩定的公部門占大宗。美國市場規模不能換算成台灣商機。",
+   "missing_fields": [
+    "acquisition_cost",
+    "initial_capital",
+    "gross_revenue",
+    "rental_revenue",
+    "fixed_costs",
+    "variable_costs",
+    "platform_fees",
+    "insurance_cost",
+    "maintenance_cost",
+    "financing_cost",
+    "depreciation",
+    "taxes",
+    "operating_cash_flow",
+    "net_profit",
+    "residual_value",
+    "utilization_rate",
+    "management_hours"
+   ],
+   "income_name": "節能績效合約（ESCO）",
+   "research_entry": "energy-performance-contract",
+   "country_name": "美國",
+   "flag": "🇺🇸",
+   "evidence_label": "產業調查統計",
+   "source_title": "美國勞倫斯柏克萊國家實驗室：美國 ESCO 產業報告 2022–2024（2026/09/15）",
+   "source_url": "https://emp.lbl.gov/news/publication-us-esco-industry-report-industry-size-and-recent-market-trends-2022-2024",
+   "source_grade": "A",
+   "source2_title": null,
+   "source2_url": null,
+   "fx": {
+    "rate": 33.008,
+    "date": "2026-12-10",
+    "source": "中央銀行台北外匯市場銀行間收盤（經本站融資知識研究所資料管線）",
+    "url": "https://www.cbc.gov.tw/tw/lp-2151-1.html",
+    "currency": "USD",
+    "inflation_adjusted": false
+   },
+   "twd": null
+  },
+  {
+   "city": null,
+   "operator_type": "產業統計",
+   "asset_count": null,
+   "acquisition_cost": null,
+   "initial_capital": null,
+   "gross_revenue": null,
+   "rental_revenue": null,
+   "fixed_costs": null,
+   "variable_costs": null,
+   "platform_fees": null,
+   "insurance_cost": null,
+   "maintenance_cost": null,
+   "financing_cost": null,
+   "depreciation": null,
+   "taxes": null,
+   "operating_cash_flow": null,
+   "net_profit": null,
+   "residual_value": null,
+   "utilization_rate": null,
+   "management_hours": null,
+   "source_page": null,
+   "accessed_at": "2026-12-20",
+   "review_status": "資料已查證・待 Simon 人工審核",
+   "metrics": [],
+   "outcome": "營運中",
+   "src2": null,
+   "case_id": "a37-global-h100-forward-2026",
+   "entry_id": "gpu-compute-rental",
+   "case_name": "H100 租價預測失準：市場估 1.58 美元，一年後是 3.08 美元",
+   "country": "GLOBAL",
+   "operator_name": "Silicon Data 租價指數",
+   "business_model": "統計非超大型雲端業者出租 GPU 的每小時價格",
+   "asset_type": "資料中心 GPU",
+   "reporting_period": "2025/11/28～2026/11/29",
+   "original_currency": "USD",
+   "source_type": "資料商研究文章",
+   "evidence_type": "D",
+   "source": "a37-silicondata-curve",
+   "calculation_method": "來源公布的現貨指數：1.96 → 3.08 美元，驗算漲幅 57%。3.08 除以遠期預估 1.58，約為 1.95 倍。",
+   "case_limitations": "這是租價指數，不含使用率、電費、平台費與折舊，不能當成出租方淨利。資料商有自己的商業利益，涵蓋的業者也不等於個人出租者。",
+   "taiwan_applicability": "資料不足",
+   "taiwan_notes": "台灣沒有查到公開的每小時租價。可參考的是預測很難準，試算時要同時做漲與跌兩種版本。",
+   "missing_fields": [
+    "acquisition_cost",
+    "initial_capital",
+    "gross_revenue",
+    "rental_revenue",
+    "fixed_costs",
+    "variable_costs",
+    "platform_fees",
+    "insurance_cost",
+    "maintenance_cost",
+    "financing_cost",
+    "depreciation",
+    "taxes",
+    "operating_cash_flow",
+    "net_profit",
+    "residual_value",
+    "utilization_rate",
+    "management_hours"
+   ],
+   "income_name": "GPU 算力出租",
+   "research_entry": "gpu-compute-rental",
+   "country_name": "全球",
+   "flag": "🌐",
+   "evidence_label": "產業調查統計",
+   "source_title": "Silicon Data：GPU 租價走勢超過遠期曲線（2026/12/01）",
+   "source_url": "https://www.silicondata.com/blog/gpu-rents-outrun-forward-curve-h100-b200",
+   "source_grade": "B",
+   "source2_title": null,
+   "source2_url": null,
+   "fx": {
+    "rate": 33.008,
+    "date": "2026-12-10",
+    "source": "中央銀行台北外匯市場銀行間收盤（經本站融資知識研究所資料管線）",
+    "url": "https://www.cbc.gov.tw/tw/lp-2151-1.html",
+    "currency": "USD",
+    "inflation_adjusted": false
+   },
+   "twd": null
+  },
+  {
+   "city": null,
+   "operator_type": "產業統計",
+   "asset_count": "34,806 名申報者",
+   "acquisition_cost": null,
+   "initial_capital": null,
+   "gross_revenue": null,
+   "rental_revenue": null,
+   "fixed_costs": null,
+   "variable_costs": null,
+   "platform_fees": null,
+   "insurance_cost": null,
+   "maintenance_cost": null,
+   "financing_cost": null,
+   "depreciation": null,
+   "taxes": null,
+   "operating_cash_flow": null,
+   "net_profit": null,
+   "residual_value": null,
+   "utilization_rate": null,
+   "management_hours": null,
+   "source_page": null,
+   "accessed_at": "2026-12-20",
+   "review_status": "資料已查證・待 Simon 人工審核",
+   "metrics": [],
+   "outcome": "營運中",
+   "src2": null,
+   "case_id": "a37-kr-creator-tax-2024",
+   "entry_id": "youtube-channel",
+   "case_name": "韓國 34,806 名創作者報稅：前 1% 平均約 12.9 億韓元，後 50% 約 2,463 萬",
+   "country": "KR",
+   "operator_name": "韓國個人媒體創作者（國稅廳統計）",
+   "business_model": "以影音內容賺取廣告、業配與其他收入",
+   "asset_type": "個人媒體頻道",
+   "reporting_period": "2024 年度",
+   "original_currency": "KRW",
+   "source_type": "媒體報導國稅廳資料",
+   "evidence_type": "D",
+   "source": "a37-khan-creator-tax",
+   "calculation_method": "驗算：2 兆 4,714 億除以 34,806 人約 7,100 萬；前 1% 的 4,501 億約占總額 18%；12 億 9,339 萬除以 2,463 萬約 52 倍。",
+   "case_limitations": "只包含有申報的人，也包含 YouTube 以外的平台。報導沒有說明金額是否已扣費用，也沒有區分廣告與業配，所以不能當成 YouTube 分潤或淨利。",
+   "taiwan_applicability": "台灣已有成熟市場",
+   "taiwan_notes": "台灣沒有查到同類官方分布，韓國金額不能換算成台灣收入。可參考的是收入高度集中在少數頻道。",
+   "missing_fields": [
+    "acquisition_cost",
+    "initial_capital",
+    "gross_revenue",
+    "rental_revenue",
+    "fixed_costs",
+    "variable_costs",
+    "platform_fees",
+    "insurance_cost",
+    "maintenance_cost",
+    "financing_cost",
+    "depreciation",
+    "taxes",
+    "operating_cash_flow",
+    "net_profit",
+    "residual_value",
+    "utilization_rate",
+    "management_hours"
+   ],
+   "income_name": "YouTube 頻道",
+   "research_entry": "youtube-channel",
+   "country_name": "韓國",
+   "flag": "🇰🇷",
+   "evidence_label": "產業調查統計",
+   "source_title": "京鄉新聞：韓國國稅廳創作者申報收入，前 1% 平均約 13 億韓元（2026/02/16）",
+   "source_url": "https://www.khan.co.kr/article/202602162019001/",
+   "source_grade": "B",
+   "source2_title": null,
+   "source2_url": null,
+   "fx": null,
+   "twd": null
+  },
+  {
+   "city": null,
+   "operator_type": "政府機關",
+   "asset_count": null,
+   "acquisition_cost": null,
+   "initial_capital": null,
+   "gross_revenue": null,
+   "rental_revenue": null,
+   "fixed_costs": null,
+   "variable_costs": null,
+   "platform_fees": null,
+   "insurance_cost": null,
+   "maintenance_cost": null,
+   "financing_cost": null,
+   "depreciation": null,
+   "taxes": null,
+   "operating_cash_flow": null,
+   "net_profit": null,
+   "residual_value": null,
+   "utilization_rate": null,
+   "management_hours": null,
+   "source_page": null,
+   "accessed_at": "2026-12-20",
+   "review_status": "資料已查證・待 Simon 人工審核",
+   "metrics": [],
+   "outcome": "營運中",
+   "src2": null,
+   "case_id": "a37-gb-lp-tax-2027",
+   "entry_id": "defi-yield",
+   "case_name": "英國流動性池課稅方案：存入不算賣出，退出只看數量差",
+   "country": "GB",
+   "operator_name": "英國稅務海關總署",
+   "business_model": "規定民眾把加密資產借出或放進流動性池時，資本利得怎麼計算",
+   "asset_type": "流動性池與加密借貸",
+   "reporting_period": "2026/7/13 公布，預定 2027/4/6 生效",
+   "original_currency": "GBP",
+   "source_type": "政府公告",
+   "evidence_type": "J",
+   "source": "a37-hmrc-lp",
+   "calculation_method": "只記錄公告的規則與影響人數（約 70 萬人），沒有報酬可以計算。",
+   "case_limitations": "公告當時仍寫「將修正」法律，是否完成立法要再查。頁面沒有說明獎勵代幣如何課稅。這是稅制，不代表 DeFi 有獲利。",
+   "taiwan_applicability": "資料不足",
+   "taiwan_notes": "台灣沒有查到對流動性池的官方說明，不能比照英國方式申報，只能先保留完整交易紀錄。",
+   "missing_fields": [
+    "acquisition_cost",
+    "initial_capital",
+    "gross_revenue",
+    "rental_revenue",
+    "fixed_costs",
+    "variable_costs",
+    "platform_fees",
+    "insurance_cost",
+    "maintenance_cost",
+    "financing_cost",
+    "depreciation",
+    "taxes",
+    "operating_cash_flow",
+    "net_profit",
+    "residual_value",
+    "utilization_rate",
+    "management_hours"
+   ],
+   "income_name": "DeFi 流動性挖礦",
+   "research_entry": "defi-yield",
+   "country_name": "英國",
+   "flag": "🇬🇧",
+   "evidence_label": "官方制度或合約費率",
+   "source_title": "英國稅務海關總署：加密資產借貸與流動性池的稅務處理（2026/07/13，10/28 更新）",
+   "source_url": "https://www.gov.uk/government/publications/cryptoasset-loans-and-liquidity-pools/tax-treatment-of-cryptoasset-loans-and-liquidity-pools",
+   "source_grade": "A",
+   "source2_title": null,
+   "source2_url": null,
+   "fx": null,
+   "twd": null
+  },
+  {
+   "city": null,
+   "operator_type": "政府機關",
+   "asset_count": null,
+   "acquisition_cost": null,
+   "initial_capital": null,
+   "gross_revenue": null,
+   "rental_revenue": null,
+   "fixed_costs": null,
+   "variable_costs": null,
+   "platform_fees": null,
+   "insurance_cost": null,
+   "maintenance_cost": null,
+   "financing_cost": null,
+   "depreciation": null,
+   "taxes": null,
+   "operating_cash_flow": null,
+   "net_profit": null,
+   "residual_value": null,
+   "utilization_rate": null,
+   "management_hours": null,
+   "source_page": null,
+   "accessed_at": "2026-12-20",
+   "review_status": "資料已查證・待 Simon 人工審核",
+   "metrics": [],
+   "outcome": "營運中",
+   "src2": null,
+   "case_id": "a37-de-validator-tax-2025",
+   "entry_id": "validator-node",
+   "case_name": "德國函釋：自己產生區塊像提供服務，獎勵入帳就算所得",
+   "country": "DE",
+   "operator_name": "德國聯邦財政部",
+   "business_model": "規定驗證者取得區塊獎勵與手續費時怎麼課稅",
+   "asset_type": "權益證明區塊鏈驗證者",
+   "reporting_period": "2025/3/6 函釋",
+   "original_currency": "EUR",
+   "source_type": "政府函釋",
+   "evidence_type": "J",
+   "source": "a37-bmf-krypto-2025",
+   "calculation_method": "只記錄函釋規則：非營業者全年相關所得合計低於 256 歐元免稅，達到就要課稅；沒有計算節點報酬。",
+   "case_limitations": "函釋沒有提到 32 ETH 門檻，也沒有節點收益。是否屬營業要看個案。本站讀的是稅務出版社轉載的檔案，未查後續修正。",
+   "taiwan_applicability": "資料不足",
+   "taiwan_notes": "台灣沒有查到驗證獎勵的官方歸類。可參考的是記帳方式：保存入帳日市價、硬體與電費單據。",
+   "missing_fields": [
+    "acquisition_cost",
+    "initial_capital",
+    "gross_revenue",
+    "rental_revenue",
+    "fixed_costs",
+    "variable_costs",
+    "platform_fees",
+    "insurance_cost",
+    "maintenance_cost",
+    "financing_cost",
+    "depreciation",
+    "taxes",
+    "operating_cash_flow",
+    "net_profit",
+    "residual_value",
+    "utilization_rate",
+    "management_hours"
+   ],
+   "income_name": "驗證節點",
+   "research_entry": "validator-node",
+   "country_name": "德國",
+   "flag": "🇩🇪",
+   "evidence_label": "官方制度或合約費率",
+   "source_title": "德國聯邦財政部：加密資產所得稅函釋（2025/03/06）",
+   "source_url": "https://www.deubner-steuern.de/fileadmin/media/Steuern/downloads/files/kryptowerte_bmf_2025-03-06.pdf",
+   "source_grade": "A",
+   "source2_title": null,
+   "source2_url": null,
+   "fx": null,
+   "twd": null
   }
  ],
  "evidence": {
@@ -38385,6 +39806,10 @@
   "EU": {
    "name": "歐盟",
    "flag": "🇪🇺"
+  },
+  "DK": {
+   "name": "丹麥",
+   "flag": "🇩🇰"
   }
  },
  "search_log": {
@@ -38435,12 +39860,15 @@
   },
   "car-rental": {
    "markets": [
+    "TW",
     "US"
    ],
    "queries": [
-    "Turo hands-off hosting earn passive income"
+    "Turo hands-off hosting earn passive income",
+    "和運租車 2025 年 營收 獲利 車隊 輛 iRent 會員 虧損 格上租車 市占 2026",
+    "Avis Budget Group 2025 full year results vehicle utilization per-unit fleet costs per month revenue per day net loss"
    ],
-   "date": "2026-12-13",
+   "date": "2026-12-20",
    "rounds": [
     {
      "markets": [
@@ -38459,6 +39887,19 @@
      "date": "2026-12-13",
      "found": false,
      "note": "本輪 WebSearch 共用額度（200 次）已用盡，尚未實際搜尋此模式，待下一輪補搜；不填任何數字"
+    },
+    {
+     "markets": [
+      "TW",
+      "US"
+     ],
+     "queries": [
+      "和運租車 2025 年 營收 獲利 車隊 輛 iRent 會員 虧損 格上租車 市占 2026",
+      "Avis Budget Group 2025 full year results vehicle utilization per-unit fleet costs per month revenue per day net loss"
+     ],
+     "date": "2026-12-20",
+     "found": true,
+     "note": "兩個市場都是本次新查：台灣讀到和運的營收與獲利，美國讀到 Avis Budget 的使用率與每車成本。格上的數字、台灣出租率與每車淨利沒有查到；日本沒有搜尋。"
     }
    ],
    "pending": false
@@ -38855,9 +40296,11 @@
    "queries": [
     "Triton International container leasing utilization 2025 annual report",
     "P&R Container Insolvenz Anleger 54.000 3,5 Milliarden Euro fehlende Container Auszahlung Insolvenzquote 2026",
-    "投資貨櫃 出租 保證收益 吸金 違反銀行法 判決 貨櫃租賃 投資人"
+    "投資貨櫃 出租 保證收益 吸金 違反銀行法 判決 貨櫃租賃 投資人",
+    "Textainer OR CAI OR \"Triton\" container lessor 2025 average CEU per diem rental rate new container price utilization 20-foot disposal price third quarter 2026",
+    "Triton International third quarter 2026 results container leasing utilization average new container prices per diem used container disposal prices"
    ],
-   "date": "2026-12-19",
+   "date": "2026-12-20",
    "rounds": [
     {
      "markets": [
@@ -38889,6 +40332,19 @@
      "date": "2026-12-19",
      "found": true,
      "note": "台灣查詢只回傳多份判決檔名，未逐份閱讀，不能確認是否涉及貨櫃，因此不引用；德國各次清償比例未查到。"
+    },
+    {
+     "markets": [
+      "GLOBAL",
+      "DE"
+     ],
+     "queries": [
+      "Textainer OR CAI OR \"Triton\" container lessor 2025 average CEU per diem rental rate new container price utilization 20-foot disposal price third quarter 2026",
+      "Triton International third quarter 2026 results container leasing utilization average new container prices per diem used container disposal prices"
+     ],
+     "date": "2026-12-20",
+     "found": true,
+     "note": "本次讀到 Triton 2026 年第二季報告與 2025 年摘要；Textainer 只有搜尋標題，未採用；沒有查到單櫃購入價、每日租金與 2026 年第三季數字。德國沿用站內既有 P&R 案例。"
     }
    ],
    "pending": false
@@ -38935,9 +40391,11 @@
    ],
    "queries": [
     "H100 GPU rental price per hour 2026 cloud marketplace",
-    "GPU 算力出租 台灣 租金 每小時 國網中心 TWCC H100 收費 機櫃 電費 2026"
+    "GPU 算力出租 台灣 租金 每小時 國網中心 TWCC H100 收費 機櫃 電費 2026",
+    "GPU rental price index H100 per hour November December 2026 Silicon Data OR Ornn OR SemiAnalysis supply demand",
+    "Vast.ai host documentation hosting fee percentage payout minimum requirements verified datacenter GPU host earnings"
    ],
-   "date": "2026-12-19",
+   "date": "2026-12-20",
    "rounds": [
     {
      "markets": [
@@ -38968,6 +40426,20 @@
      "date": "2026-12-19",
      "found": true,
      "note": "沒有取得台灣每小時租價與國網中心收費；台灣案場沒有揭露租價與投資額。"
+    },
+    {
+     "markets": [
+      "GLOBAL",
+      "TW",
+      "US"
+     ],
+     "queries": [
+      "GPU rental price index H100 per hour November December 2026 Silicon Data OR Ornn OR SemiAnalysis supply demand",
+      "Vast.ai host documentation hosting fee percentage payout minimum requirements verified datacenter GPU host earnings"
+     ],
+     "date": "2026-12-20",
+     "found": true,
+     "note": "本次新查全球租價指數與平台出租方文件；平台頁面沒有寫抽成比例與使用率。沿用站內既有紀錄：台灣技鋼土城與美國 H100 價格。台灣時租前次已查無，7 天內不重查。"
     }
    ],
    "pending": false
@@ -39391,6 +40863,7 @@
   },
   "mortgage-backed-securities": {
    "markets": [
+    "DK",
     "JP",
     "US"
    ],
@@ -39398,9 +40871,10 @@
     "iShares MBS ETF MBB weighted average coupon 2026",
     "iShares MBS ETF MBB 30 day SEC yield 2026 average yield to maturity",
     "住宅金融支援機構債券 貸付債権担保 MBS 2026年 表面利率 月次",
-    "iShares MBS ETF MBB annual returns 2022 2023 2024 2025 10-year annualized return effective duration 2026 performance"
+    "iShares MBS ETF MBB annual returns 2022 2023 2024 2025 10-year annualized return effective duration 2026 performance",
+    "Danish mortgage bonds callable 30-year coupon 2026 yield prepayment remortgaging Danmarks Nationalbank OR Finans Danmark mortgage credit statistics"
    ],
-   "date": "2026-12-19",
+   "date": "2026-12-20",
    "rounds": [
     {
      "markets": [
@@ -39436,6 +40910,18 @@
      "date": "2026-12-19",
      "found": false,
      "note": "本次只搜尋美國；產品頁讀取未獲授權，沒有取得年度報酬與存續期間，所以沒有新增案例，沿用站內既有 MBB 案例。台灣房貸證券化市場待補搜。"
+    },
+    {
+     "markets": [
+      "DK",
+      "US"
+     ],
+     "queries": [
+      "Danish mortgage bonds callable 30-year coupon 2026 yield prepayment remortgaging Danmarks Nationalbank OR Finans Danmark mortgage credit statistics"
+     ],
+     "date": "2026-12-20",
+     "found": true,
+     "note": "本次新查丹麥，讀到央行價格統計與 Nykredit 2026 年展望；沒有取得目前殖利率。其他市場沿用站內既有紀錄：美國 MBB。日本前次搜尋沒有取得票面利率，本次未重查；台灣本地市場本次未搜尋。"
     }
    ],
    "pending": false
@@ -40547,13 +42033,15 @@
   },
   "private-credit": {
    "markets": [
+    "AU",
     "US"
    ],
    "queries": [
     "Ares Capital ARCC 2025 annual results net investment income per share dividend non-accrual",
-    "private credit fund redemption BCRED Blue Owl third quarter fourth quarter 2026 redemption requests 5% cap total return default rate non-accrual"
+    "private credit fund redemption BCRED Blue Owl third quarter fourth quarter 2026 redemption requests 5% cap total return default rate non-accrual",
+    "ASIC private credit surveillance retail wholesale funds report fees conflicts liquidity Australia private credit market A$200 billion 2026"
    ],
-   "date": "2026-12-19",
+   "date": "2026-12-20",
    "rounds": [
     {
      "markets": [
@@ -40576,6 +42064,18 @@
      "date": "2026-12-19",
      "found": true,
      "note": "國際端只搜尋美國；台灣法規沿用站內 2026 年 11 月既有來源，沒有另外搜尋台灣產品與第二個海外市場。"
+    },
+    {
+     "markets": [
+      "AU",
+      "US"
+     ],
+     "queries": [
+      "ASIC private credit surveillance retail wholesale funds report fees conflicts liquidity Australia private credit market A$200 billion 2026"
+     ],
+     "date": "2026-12-20",
+     "found": true,
+     "note": "本次新查澳洲，讀到主管機關新聞稿與第 846 號報告前段；沒有查到投資人淨報酬。其他市場沿用站內既有紀錄：美國 BCRED 與 Ares Capital。"
     }
    ],
    "pending": false
@@ -40761,9 +42261,11 @@
    ],
    "queries": [
     "刑法 344條 重利罪 民間借貸 年利率 16% 民法205條 未約定利率 5% 當舖 30% 支付命令 裁判費 2026",
-    "Hong Kong Money Lenders Ordinance maximum interest rate 48% 36% extortionate second mortgage licensed money lender property loan default rate 2025 2026"
+    "Hong Kong Money Lenders Ordinance maximum interest rate 48% 36% extortionate second mortgage licensed money lender property loan default rate 2025 2026",
+    "全國法規資料庫 民法 第205條 約定利率超過週年百分之十六 第206條 巧取利益 第474條 消費借貸",
+    "國稅局 私人借貸 利息所得 未申報 補稅 設定抵押權 個人借款 利息 綜合所得稅 民間借貸 無扣繳憑單"
    ],
-   "date": "2026-12-19",
+   "date": "2026-12-20",
    "rounds": [
     {
      "markets": [],
@@ -40784,6 +42286,19 @@
      "date": "2026-12-19",
      "found": true,
      "note": "查到法院判決與利率上限，沒有查到私人出借的違約率或實際報酬統計。"
+    },
+    {
+     "markets": [
+      "TW",
+      "HK"
+     ],
+     "queries": [
+      "全國法規資料庫 民法 第205條 約定利率超過週年百分之十六 第206條 巧取利益 第474條 消費借貸",
+      "國稅局 私人借貸 利息所得 未申報 補稅 設定抵押權 個人借款 利息 綜合所得稅 民間借貸 無扣繳憑單"
+     ],
+     "date": "2026-12-20",
+     "found": true,
+     "note": "本次新查台灣，讀到臺中地院判決與土地抵債課稅報導；沒有讀到全國法規資料庫的民法條文頁，條文以判決引述為準。其他市場沿用站內既有紀錄：香港《放債人條例》。沒有查到違約率或平均報酬。"
     }
    ],
    "pending": false
@@ -40828,14 +42343,17 @@
   },
   "receivables-financing": {
    "markets": [
+    "GLOBAL",
     "JP",
     "TW"
    ],
    "queries": [
     "融資公司法草案 2026 行政院 立法院 進度 應收帳款 融資租賃 金管會",
-    "金融庁 ファクタリング 注意喚起 手数料 債権譲渡 償還請求権 貸金業 中小企業 売掛債権 2026 OR 2025 上限金利 個人間融資 利息制限法"
+    "金融庁 ファクタリング 注意喚起 手数料 債権譲渡 償還請求権 貸金業 中小企業 売掛債権 2026 OR 2025 上限金利 個人間融資 利息制限法",
+    "FCI annual review 2026 world factoring volume 2025 statistics Taiwan factoring turnover EUR million",
+    "應收帳款 債權讓與 通知債務人 民法第297條 判決 應收帳款承購 有追索權 無追索權 重複轉讓 假交易"
    ],
-   "date": "2026-12-19",
+   "date": "2026-12-20",
    "rounds": [
     {
      "markets": [],
@@ -40856,6 +42374,20 @@
      "date": "2026-12-19",
      "found": true,
      "note": "日本公告沒有一般承購費率；台灣沒有獨立稽核的平台違約率。"
+    },
+    {
+     "markets": [
+      "GLOBAL",
+      "TW",
+      "JP"
+     ],
+     "queries": [
+      "FCI annual review 2026 world factoring volume 2025 statistics Taiwan factoring turnover EUR million",
+      "應收帳款 債權讓與 通知債務人 民法第297條 判決 應收帳款承購 有追索權 無追索權 重複轉讓 假交易"
+     ],
+     "date": "2026-12-20",
+     "found": true,
+     "note": "本次新查全球統計與台灣判決；沒有讀到台灣承購總量、平均費率與壞帳率。其他市場沿用站內既有紀錄：日本金融廳說明。"
     }
    ],
    "pending": false
@@ -40970,12 +42502,16 @@
   },
   "defi-yield": {
    "markets": [
+    "EU",
+    "GB",
     "GLOBAL"
    ],
    "queries": [
-    "Uniswap v3 liquidity providers impermanent loss study percent of LPs lose money versus HODL fees earned Bancor Topaze Blue BIS working paper liquidity provision concentration"
+    "Uniswap v3 liquidity providers impermanent loss study percent of LPs lose money versus HODL fees earned Bancor Topaze Blue BIS working paper liquidity provision concentration",
+    "ESMA EBA joint report recent developments crypto-assets DeFi lending staking MiCA Article 142 users EU share risks",
+    "HMRC cryptoassets manual staking rewards DeFi lending liquidity tax income miscellaneous no gain no loss 2026 legislation"
    ],
-   "date": "2026-12-19",
+   "date": "2026-12-20",
    "rounds": [
     {
      "markets": [],
@@ -40994,18 +42530,35 @@
      "date": "2026-12-19",
      "found": true,
      "note": "協議跨國運作，沒有單一國家市場；台灣只查虛擬資產共通法規與課稅，沒有另外搜尋 DeFi 損益統計，待補搜。"
+    },
+    {
+     "markets": [
+      "EU",
+      "GB"
+     ],
+     "queries": [
+      "ESMA EBA joint report recent developments crypto-assets DeFi lending staking MiCA Article 142 users EU share risks",
+      "HMRC cryptoassets manual staking rewards DeFi lending liquidity tax income miscellaneous no gain no loss 2026 legislation"
+     ],
+     "date": "2026-12-20",
+     "found": true,
+     "note": "歐盟與英國都是本次新查。找到使用規模、風險與課稅方案，沒有查到一般使用者的實際損益分布。沿用站內既有紀錄：全球 Uniswap v3 研究。"
     }
    ],
    "pending": false
   },
   "validator-node": {
    "markets": [
+    "DE",
+    "EU",
     "GLOBAL"
    ],
    "queries": [
-    "ethereum.org solo staking validator 32 ETH offline inactivity penalties slashing correlation penalty number of validators slashed 2025 2026 MaxEB 2048 hardware requirements"
+    "ethereum.org solo staking validator 32 ETH offline inactivity penalties slashing correlation penalty number of validators slashed 2025 2026 MaxEB 2048 hardware requirements",
+    "BMF-Schreiben Kryptowerte 6. März 2025 Staking Blockerstellung Validator gewerblich Einkünfte § 22 Nr. 3 Freigrenze 256 Euro Haltefrist",
+    "ESMA EBA joint report recent developments crypto-assets DeFi lending staking MiCA Article 142 users EU share risks"
    ],
-   "date": "2026-12-19",
+   "date": "2026-12-20",
    "rounds": [
     {
      "markets": [],
@@ -41024,6 +42577,19 @@
      "date": "2026-12-19",
      "found": true,
      "note": "協議規則全球一致，所以只查官方說明；沒有取得歷年被罰沒的驗證者數量，也沒有另外搜尋台灣節點成本，待補搜。"
+    },
+    {
+     "markets": [
+      "DE",
+      "EU"
+     ],
+     "queries": [
+      "BMF-Schreiben Kryptowerte 6. März 2025 Staking Blockerstellung Validator gewerblich Einkünfte § 22 Nr. 3 Freigrenze 256 Euro Haltefrist",
+      "ESMA EBA joint report recent developments crypto-assets DeFi lending staking MiCA Article 142 users EU share risks"
+     ],
+     "date": "2026-12-20",
+     "found": true,
+     "note": "德國與歐盟都是本次新查。沒有查到自行運行節點的實際成本與損益。沿用站內既有紀錄：以太坊官方規則。"
     }
    ],
    "pending": false
@@ -41138,9 +42704,11 @@
    ],
    "queries": [
     "利率變動型年金 宣告利率 2026年12月 新台幣 美元 附加費用 解約費用 預定利率 保險安定基金 保障 年金",
-    "UK annuity rates 2026 ABI average annuity £100,000 age 65 annual income record sales HKMC Annuity Plan monthly payout 2026"
+    "UK annuity rates 2026 ABI average annuity £100,000 age 65 annual income record sales HKMC Annuity Plan monthly payout 2026",
+    "財團法人保險安定基金 保障範圍 年金給付 每一被保險人 每年 20萬元 身故滿期 300萬元 解約金 20% 上限",
+    "國稅局 年金保險 給付 課稅 要保人受益人不同 基本所得額 3,740萬 保險給付 2026 生存年金 利變年金 免稅"
    ],
-   "date": "2026-12-19",
+   "date": "2026-12-20",
    "rounds": [
     {
      "markets": [],
@@ -41162,6 +42730,19 @@
      "date": "2026-12-19",
      "found": true,
      "note": "查詢包含香港年金計劃，但結果沒有出現可引用的香港頁面，因此沒有香港案例。"
+    },
+    {
+     "markets": [
+      "TW",
+      "GB"
+     ],
+     "queries": [
+      "財團法人保險安定基金 保障範圍 年金給付 每一被保險人 每年 20萬元 身故滿期 300萬元 解約金 20% 上限",
+      "國稅局 年金保險 給付 課稅 要保人受益人不同 基本所得額 3,740萬 保險給付 2026 生存年金 利變年金 免稅"
+     ],
+     "date": "2026-12-20",
+     "found": true,
+     "note": "本次新查台灣安定基金限額與保險給付課稅。其他市場沿用站內既有紀錄：英國年金報價。沒有新增案例。"
     }
    ],
    "pending": false
@@ -41173,9 +42754,10 @@
    ],
    "queries": [
     "勞退新制 月退休金 請領條件 60歲 年資15年 2026 基金 收益 11月 保證收益率 平均餘命 利率 勞保局",
-    "CPF LIFE monthly payout 2026 Full Retirement Sum age 65 estimated payout Enhanced Retirement Sum Standard Plan interest rate"
+    "CPF LIFE monthly payout 2026 Full Retirement Sum age 65 estimated payout Enhanced Retirement Sum Standard Plan interest rate",
+    "勞工退休金條例 第24條 提繳年資滿十五年 月退休金 第23條 二年定期存款利率 國庫補足 全國法規資料庫 勞保局 請領"
    ],
-   "date": "2026-12-19",
+   "date": "2026-12-20",
    "rounds": [
     {
      "markets": [],
@@ -41196,6 +42778,18 @@
      "date": "2026-12-19",
      "found": true,
      "note": "香港強積金本次未搜尋；台灣基金收益只查到 2026 年 7 月底數字。"
+    },
+    {
+     "markets": [
+      "TW",
+      "SG"
+     ],
+     "queries": [
+      "勞工退休金條例 第24條 提繳年資滿十五年 月退休金 第23條 二年定期存款利率 國庫補足 全國法規資料庫 勞保局 請領"
+     ],
+     "date": "2026-12-20",
+     "found": true,
+     "note": "本次新查台灣，讀到臺北市法規查詢系統收錄的條例第三章（108/5/15 修正版）。其他市場沿用站內既有紀錄：新加坡 CPF LIFE。沒有查 2026 年 8 月以後的基金收益，也沒有新增案例。"
     }
    ],
    "pending": false
@@ -42203,9 +43797,11 @@
    ],
    "queries": [
     "台鐵 車站 自動寄物櫃 標租 權利金 年租金 底價 捷運 置物櫃 經營權 決標",
-    "日本 コインロッカー 設置 オーナー 手数料 売上 分配 1台 月間売上 稼働率 設置料 収益"
+    "日本 コインロッカー 設置 オーナー 手数料 売上 分配 1台 月間売上 稼働率 設置料 収益",
+    "コインロッカー 市場 設置台数 アルファロッカー OR グローリー OR フジコインロッカー 売上 設置場所 手数料 スマートロッカー 鉄道 2026",
+    "智慧置物櫃 車站 行李寄物 業者 收多易 OR 遠通 OR 愛寄物 台鐵 捷運 置物櫃 數量 收費 2026 新聞"
    ],
-   "date": "2026-12-19",
+   "date": "2026-12-20",
    "rounds": [
     {
      "markets": [],
@@ -42226,18 +43822,35 @@
      "date": "2026-12-19",
      "found": true,
      "note": "台灣搜尋只出現商場招商新聞與契約範本，沒有寄物櫃權利金；日本契約的費率欄空白。Luggage Hero 等人工寄物平台本次未搜尋。"
+    },
+    {
+     "markets": [
+      "JP",
+      "TW"
+     ],
+     "queries": [
+      "コインロッカー 市場 設置台数 アルファロッカー OR グローリー OR フジコインロッカー 売上 設置場所 手数料 スマートロッカー 鉄道 2026",
+      "智慧置物櫃 車站 行李寄物 業者 收多易 OR 遠通 OR 愛寄物 台鐵 捷運 置物櫃 數量 收費 2026 新聞"
+     ],
+     "date": "2026-12-20",
+     "found": true,
+     "note": "日本讀到岡村設備型錄，沒有價格；產業規模只出現付費市調報告標題，未採用。台灣讀到各站價格的第三方整理，沒有業者營收、家數與專門法規。日本栃木市契約案例為既有紀錄。"
     }
    ],
    "pending": false
   },
   "shared-studio": {
    "markets": [
+    "JP",
+    "TW",
     "US"
    ],
    "queries": [
-    "Sola Salon Studios OR Phenix Salon Suites franchise disclosure document 2025 average unit revenue occupancy initial investment salon suite rent per week"
+    "Sola Salon Studios OR Phenix Salon Suites franchise disclosure document 2025 average unit revenue occupancy initial investment salon suite rent per week",
+    "美業共享空間 共享沙龍 台灣 美髮 美甲 座位出租 抽成 月租 設計師 進駐 報導 2026",
+    "シェアサロン 市場 店舗数 面貸し 美容師 フリーランス 利用料 稼働率 2026 GO TODAY SHAiRE SALON OR サロウィン"
    ],
-   "date": "2026-12-19",
+   "date": "2026-12-20",
    "rounds": [
     {
      "markets": [],
@@ -42256,6 +43869,20 @@
      "date": "2026-12-19",
      "found": true,
      "note": "查詢額度用完，本次只搜尋美國一個市場；其他市場待補搜。台灣資料沿用先前已查證的租屋廣告。"
+    },
+    {
+     "markets": [
+      "JP",
+      "TW",
+      "US"
+     ],
+     "queries": [
+      "美業共享空間 共享沙龍 台灣 美髮 美甲 座位出租 抽成 月租 設計師 進駐 報導 2026",
+      "シェアサロン 市場 店舗数 面貸し 美容師 フリーランス 利用料 稼働率 2026 GO TODAY SHAiRE SALON OR サロウィン"
+     ],
+     "date": "2026-12-20",
+     "found": true,
+     "note": "本次讀到日本的分租行情與連鎖店數、台北萬華一則廣告。WWD Japan 與 KEPPLE 兩頁未獲授權開啟，沒有讀取。出租率與開店投資未查到。沿用站內既有紀錄：美國 Sola Salons。"
     }
    ],
    "pending": false
@@ -42625,9 +44252,11 @@
    ],
    "queries": [
     "機車出租業 設立 資格 日租行情 外島 澎湖 小琉球 租機車 價格 業者 車輛數 強制險 2026",
-    "scooter e-bike rental company annual results net loss revenue rides per vehicle 2025 Lime OR Luup OR Cooltra OR \"Yulu\" OR Bird financial results"
+    "scooter e-bike rental company annual results net loss revenue rides per vehicle 2025 Lime OR Luup OR Cooltra OR \"Yulu\" OR Bird financial results",
+    "WeMo GoShare 共享機車 營運 虧損 獲利 車輛數 周轉率 營收 2026",
+    "レンタルバイク 事業 売上 店舗数 保有台数 稼働率 決算 2025 レンタル819 キズキ OR Luup OR ヤマハ バイクレンタル 料金 125cc 24時間"
    ],
-   "date": "2026-12-19",
+   "date": "2026-12-20",
    "rounds": [
     {
      "markets": [],
@@ -42648,6 +44277,18 @@
      "date": "2026-12-19",
      "found": true,
      "note": "國際搜尋只出現共享滑板車與電動自行車業者，沒有燃油機車租賃公司的損益，因此不列海外案例；Cooltra 未見結果。台灣比價文章未開啟，所以不列日租行情。"
+    },
+    {
+     "markets": [
+      "TW"
+     ],
+     "queries": [
+      "WeMo GoShare 共享機車 營運 虧損 獲利 車輛數 周轉率 營收 2026",
+      "レンタルバイク 事業 売上 店舗数 保有台数 稼働率 決算 2025 レンタル819 キズキ OR Luup OR ヤマハ バイクレンタル 料金 125cc 24時間"
+     ],
+     "date": "2026-12-20",
+     "found": true,
+     "note": "台灣讀到 WeMo 報導，GoShare 沒有可用數字。日本搜尋過レンタル819，開啟的頁面沒有車輛數、價格或營收，因此不列為已完成比較的市場。海外可核對的機車出租營運數據仍不足。"
     }
    ],
    "pending": false
@@ -42694,9 +44335,10 @@
    "queries": [
     "汽車運輸業審核細則 小貨車租賃業 資本額 車輛數 停車場 全新車輛 規定",
     "小貨車出租 日租價格 1.75噸 3.5噸 一日 元 自行駕駛 租車 價目表 里程",
-    "U-Haul Holding Company fiscal 2026 full year results self-moving equipment rental revenues trucks fleet depreciation loss on disposal"
+    "U-Haul Holding Company fiscal 2026 full year results self-moving equipment rental revenues trucks fleet depreciation loss on disposal",
+    "Ryder 2025 fourth quarter full year results commercial rental revenue power fleet utilization used vehicle sales proceeds trucks"
    ],
-   "date": "2026-12-19",
+   "date": "2026-12-20",
    "rounds": [
     {
      "markets": [],
@@ -42718,6 +44360,18 @@
      "date": "2026-12-19",
      "found": true,
      "note": "台灣小貨車租賃業的出租率、單車淨利與月租行情未查到。"
+    },
+    {
+     "markets": [
+      "US",
+      "TW"
+     ],
+     "queries": [
+      "Ryder 2025 fourth quarter full year results commercial rental revenue power fleet utilization used vehicle sales proceeds trucks"
+     ],
+     "date": "2026-12-20",
+     "found": true,
+     "note": "本次新查美國 Ryder。台灣沿用站內既有日租行情案例，本次沒有重查。"
     }
    ],
    "pending": false
@@ -43341,6 +44995,8 @@
   },
   "lighting-rental": {
    "markets": [
+    "CA",
+    "GB",
     "JP",
     "TW",
     "US"
@@ -43349,9 +45005,10 @@
     "舞台照明 機材 レンタル 会社 決算 売上高 営業利益 上場 照明 レンタル事業",
     "lighting equipment rental company revenue profit results Christie Lites OR 4Wall OR Lights Control Rigging annual",
     "攝影燈光 器材租借 價目表 Aputure 600d 日租 元 押金 台北",
-    "lighting equipment rental owner income ShareGrid rent out film lights platform fee earnings Aputure 600d purchase price"
+    "lighting equipment rental owner income ShareGrid rent out film lights platform fee earnings Aputure 600d purchase price",
+    "撮影 照明機材 レンタル 料金表 Aputure 600d 1日 補償 破損 免責 長期割引 レンタル会社"
    ],
-   "date": "2026-12-19",
+   "date": "2026-12-20",
    "rounds": [
     {
      "markets": [
@@ -43378,6 +45035,20 @@
      "date": "2026-12-19",
      "found": true,
      "note": "加拿大 Vistek 開價出現在台灣查詢的結果中；燈具購入價、出租天數與個人業者淨利未查到。"
+    },
+    {
+     "markets": [
+      "GB",
+      "TW",
+      "US",
+      "CA"
+     ],
+     "queries": [
+      "撮影 照明機材 レンタル 料金表 Aputure 600d 1日 補償 破損 免責 長期割引 レンタル会社"
+     ],
+     "date": "2026-12-20",
+     "found": true,
+     "note": "以日文查詢，日本結果沒有讀到本文，未列入；本次讀到英國 Hygglo 刊登頁。沿用站內既有紀錄：台灣、美國、加拿大。"
     }
    ],
    "pending": false
@@ -44053,9 +45724,10 @@
    ],
    "queries": [
     "Vp Group plc results 2025 revenue operating profit specialist equipment rental ROCE",
-    "工具出租 價目表 電動鎚 破碎機 洗地機 日租 押金 台灣 工具租借"
+    "工具出租 價目表 電動鎚 破碎機 洗地機 日租 押金 台灣 工具租借",
+    "tool library annual report 2025 members loans income \"Library of Things\" tool lending revenue grant funding"
    ],
-   "date": "2026-12-19",
+   "date": "2026-12-20",
    "rounds": [
     {
      "markets": [
@@ -44080,6 +45752,18 @@
      "date": "2026-12-19",
      "found": true,
      "note": "英國沿用站內既有 Vp 財報；台灣沒有查到工具進貨價、使用率與淨利，另一個網拍頁讀取失敗。"
+    },
+    {
+     "markets": [
+      "GB",
+      "TW"
+     ],
+     "queries": [
+      "tool library annual report 2025 members loans income \"Library of Things\" tool lending revenue grant funding"
+     ],
+     "date": "2026-12-20",
+     "found": true,
+     "note": "本次新查英國，讀到愛丁堡工具圖書館帳目；加拿大溫哥華工具圖書館年報讀取失敗，未採用。台灣沿用站內既有五金行日租案例。"
     }
    ],
    "pending": false
@@ -44155,14 +45839,16 @@
   "automated-coffee-kiosk": {
    "markets": [
     "GB",
+    "SG",
     "TW",
     "US"
    ],
    "queries": [
     "無人咖啡機 加盟 2026 台灣 智能咖啡機 設點 抽成 每月杯數 回本 加盟金 自動販賣機 食品業者登錄",
-    "Coca-Cola 10-K Costa Express machines number revenue 2025 OR Luckin OR Smart Cafe self-serve coffee kiosk operator results"
+    "Coca-Cola 10-K Costa Express machines number revenue 2025 OR Luckin OR Smart Cafe self-serve coffee kiosk operator results",
+    "robotic OR automated coffee kiosk machines company annual results number of machines cups per day revenue per machine 2025 Ratio OR Crown Digital OR Jura OR \"Costa Express\" OR Briggo OR Monty Cafe"
    ],
-   "date": "2026-12-19",
+   "date": "2026-12-20",
    "rounds": [
     {
      "markets": [],
@@ -44184,6 +45870,18 @@
      "date": "2026-12-19",
      "found": false,
      "note": "查閱可口可樂 2025 年報前段與 Costa 相關報導，都沒有看到 Costa Express 台數、營收或單機利潤；年報後段未讀完，不填任何數字，待補搜。"
+    },
+    {
+     "markets": [
+      "SG",
+      "TW"
+     ],
+     "queries": [
+      "robotic OR automated coffee kiosk machines company annual results number of machines cups per day revenue per machine 2025 Ratio OR Crown Digital OR Jura OR \"Costa Express\" OR Briggo OR Monty Cafe"
+     ],
+     "date": "2026-12-20",
+     "found": true,
+     "note": "本次讀到新加坡 Ella 的業者說法。英國自動咖啡報告頁沒有公開數字，未列入市場。沿用站內既有紀錄：台灣加盟價報導。"
     }
    ],
    "pending": false
@@ -44298,9 +45996,10 @@
    ],
    "queries": [
     "INFORICH ChargeSPOT 2025 annual results Taiwan revenue rental sessions revenue share venue owners operating margin",
-    "Energy Monster Smart Share Global 20-F power bank incentive fees to location partners percentage of revenue entry fees points of interest utilization"
+    "Energy Monster Smart Share Global 20-F power bank incentive fees to location partners percentage of revenue entry fees points of interest utilization",
+    "INFORICH ChargeSPOT 2026年12月期 第3四半期 決算 設置台数 台湾 レンタル回数 設置パートナー 店舗 手数料"
    ],
-   "date": "2026-12-19",
+   "date": "2026-12-20",
    "rounds": [
     {
      "markets": [],
@@ -44322,6 +46021,19 @@
      "date": "2026-12-19",
      "found": true,
      "note": "兩家公司資料都沒有揭露場主分潤比例。"
+    },
+    {
+     "markets": [
+      "JP",
+      "TW",
+      "CN"
+     ],
+     "queries": [
+      "INFORICH ChargeSPOT 2026年12月期 第3四半期 決算 設置台数 台湾 レンタル回数 設置パートナー 店舗 手数料"
+     ],
+     "date": "2026-12-20",
+     "found": true,
+     "note": "本次讀到日本 2025 年第二季說明會紀錄與 2026 年 11 月發表會報導，含台灣調價資訊；兩者都沒有店家分潤。公司 2026 年 6 月下市。沿用站內既有紀錄：中國怪獸充電與台灣合作模式報導。"
     }
    ],
    "pending": false
@@ -44428,12 +46140,14 @@
   },
   "cold-storage-rental": {
    "markets": [
+    "JP",
     "US"
    ],
    "queries": [
-    "Americold 2025 full year results global warehouse NOI margin economic occupancy net loss power costs"
+    "Americold 2025 full year results global warehouse NOI margin economic occupancy net loss power costs",
+    "冷蔵倉庫 在庫率 庫腹 賃料 2025 2026 東京 大阪 冷凍冷蔵倉庫 空室率 坪単価 CBRE OR 日本冷蔵倉庫協会"
    ],
-   "date": "2026-12-19",
+   "date": "2026-12-20",
    "rounds": [
     {
      "markets": [],
@@ -44452,6 +46166,18 @@
      "date": "2026-12-19",
      "found": true,
      "note": "本次只新增搜尋美國；台灣沿用先前查證的判決租金、冷鏈中心與桃園倉庫租金。Lineage 與日本業者待補搜。"
+    },
+    {
+     "markets": [
+      "JP",
+      "US"
+     ],
+     "queries": [
+      "冷蔵倉庫 在庫率 庫腹 賃料 2025 2026 東京 大阪 冷凍冷蔵倉庫 空室率 坪単価 CBRE OR 日本冷蔵倉庫協会"
+     ],
+     "date": "2026-12-20",
+     "found": true,
+     "note": "本次新查日本，讀到 JLL 報告；沒有查到日本建置成本與電費。美國沿用站內既有 Americold 案例。"
     }
    ],
    "pending": false
@@ -45733,12 +47459,14 @@
   },
   "youtube-channel": {
    "markets": [
+    "KR",
     "TW"
    ],
    "queries": [
-    "財政部 網紅 YouTuber 課稅 營業稅 綜合所得稅 境外平台 分潤 銷售額 10萬元 稅籍登記 網路銷售勞務 2025 2026"
+    "財政部 網紅 YouTuber 課稅 營業稅 綜合所得稅 境外平台 分潤 銷售額 10萬元 稅籍登記 網路銷售勞務 2025 2026",
+    "국세청 1인 미디어 창작자 유튜버 수입금액 상위 1% 평균 하위 50% 2024 귀속 신고 현황"
    ],
-   "date": "2026-12-19",
+   "date": "2026-12-20",
    "rounds": [
     {
      "markets": [],
@@ -45757,6 +47485,18 @@
      "date": "2026-12-19",
      "found": true,
      "note": "查詢額度優先用在台灣新稅制，海外創作者收入未搜尋，待補搜；分潤比例與愛莉莎莎案例沿用站內既有來源。所得稅細則沒有取得原文。"
+    },
+    {
+     "markets": [
+      "KR",
+      "TW"
+     ],
+     "queries": [
+      "국세청 1인 미디어 창작자 유튜버 수입금액 상위 1% 평균 하위 50% 2024 귀속 신고 현황"
+     ],
+     "date": "2026-12-20",
+     "found": true,
+     "note": "本次新查韓國，讀到報導引用的國稅廳資料；台灣沿用站內既有案例與課稅紀錄。"
     }
    ],
    "pending": false
@@ -46148,9 +47888,11 @@
    ],
    "queries": [
     "Gogoro 換電站 場地合作 招募 條件 租金 電費 坪數 站點數 2026",
-    "battery swapping station site host landlord rent per month parking space NIO OR Gachaco OR Sun Mobility partner revenue"
+    "battery swapping station site host landlord rent per month parking space NIO OR Gachaco OR Sun Mobility partner revenue",
+    "Gogoro 2026 third quarter results energy service revenue battery swapping stations GoStation number subscribers",
+    "battery swapping station partner host rent per month space India Battery Smart OR \"Sun Mobility\" OR Indofast swap station partner earnings commission 2026"
    ],
-   "date": "2026-12-19",
+   "date": "2026-12-20",
    "rounds": [
     {
      "markets": [],
@@ -46171,6 +47913,19 @@
      "date": "2026-12-19",
      "found": true,
      "note": "兩地都沒有查到場地租金或分潤；查詢雖含日本 Gachaco 與印度 Sun Mobility，結果只有中國蔚來資料。"
+    },
+    {
+     "markets": [
+      "TW",
+      "CN"
+     ],
+     "queries": [
+      "Gogoro 2026 third quarter results energy service revenue battery swapping stations GoStation number subscribers",
+      "battery swapping station partner host rent per month space India Battery Smart OR \"Sun Mobility\" OR Indofast swap station partner earnings commission 2026"
+     ],
+     "date": "2026-12-20",
+     "found": true,
+     "note": "本次讀到 Gogoro 第三季財報，以及印度 Indofast 加盟計畫（站內市場代碼沒有印度，所以只寫在研究頁事實）。場地租金仍未揭露。沿用站內既有紀錄：中國蔚來與保利物業。"
     }
    ],
    "pending": false
@@ -46211,12 +47966,14 @@
   },
   "wind-project": {
    "markets": [
-    "DE"
+    "DE",
+    "GB"
    ],
    "queries": [
-    "Bürgerwindpark Beteiligung Ausschüttung Kommanditisten Mindestbeteiligung Prozent Rendite 2025 Bürgerenergie Windenergie Ausschreibung Zuschlagswert 2026"
+    "Bürgerwindpark Beteiligung Ausschüttung Kommanditisten Mindestbeteiligung Prozent Rendite 2025 Bürgerenergie Windenergie Ausschreibung Zuschlagswert 2026",
+    "community energy co-operative wind turbine UK annual report share interest paid members 2025 2026 wind share offer minimum investment £ projected interest"
    ],
-   "date": "2026-12-19",
+   "date": "2026-12-20",
    "rounds": [
     {
      "markets": [],
@@ -46235,18 +47992,33 @@
      "date": "2026-12-19",
      "found": true,
      "note": "受查詢次數限制只搜尋德國一個市場；丹麥與台灣公民風電尚未搜尋，待補搜。"
+    },
+    {
+     "markets": [
+      "GB",
+      "DE"
+     ],
+     "queries": [
+      "community energy co-operative wind turbine UK annual report share interest paid members 2025 2026 wind share offer minimum investment £ projected interest"
+     ],
+     "date": "2026-12-20",
+     "found": true,
+     "note": "本次新查英國，讀到 Ynni Teg 募資頁；德國沿用站內 Hörstel 與能源合作社案例。丹麥 Middelgrunden 2026 年 3 月通訊需要授權而沒有讀到，未採用。沒有查到英國社區風電的實際付息紀錄。"
     }
    ],
    "pending": false
   },
   "energy-performance-contract": {
    "markets": [
+    "JP",
     "US"
    ],
    "queries": [
-    "DOE FEMP ESPC awarded contracts cumulative investment guaranteed savings billion energy savings performance contracts results ORNL reported savings"
+    "DOE FEMP ESPC awarded contracts cumulative investment guaranteed savings billion energy savings performance contracts results ORNL reported savings",
+    "Lawrence Berkeley National Laboratory U.S. ESCO industry market size revenue report 2024 performance contracting share guaranteed savings 2021 2023 revenues",
+    "ESCO事業 市場規模 2024年度 受注額 ギャランティード・セイビングス シェアード・セイビングス 割合 エネルギーサービス ESCO・エネルギーマネジメント推進協議会 調査"
    ],
-   "date": "2026-12-19",
+   "date": "2026-12-20",
    "rounds": [
     {
      "markets": [],
@@ -46265,6 +48037,19 @@
      "date": "2026-12-19",
      "found": true,
      "note": "受查詢次數限制國際部分只搜尋美國；台灣案例沿用既有來源，沒有另行搜尋，日本與歐洲待補搜。"
+    },
+    {
+     "markets": [
+      "US",
+      "JP"
+     ],
+     "queries": [
+      "Lawrence Berkeley National Laboratory U.S. ESCO industry market size revenue report 2024 performance contracting share guaranteed savings 2021 2023 revenues",
+      "ESCO事業 市場規模 2024年度 受注額 ギャランティード・セイビングス シェアード・セイビングス 割合 エネルギーサービス ESCO・エネルギーマネジメント推進協議会 調査"
+     ],
+     "date": "2026-12-20",
+     "found": true,
+     "note": "兩個市場都是本次新查。美國讀到 2024 年產業營收；日本讀到愛知縣手冊（約 2005 年），沒有查到近年市場規模。國交省文件需要授權而沒有讀到。沿用站內既有紀錄：台灣與美國聯邦計畫。"
     }
    ],
    "pending": false
@@ -46320,5 +48105,5 @@
    "url": null
   }
  },
- "updated": "2026-12-19"
+ "updated": "2026-12-20"
 }

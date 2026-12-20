@@ -1,7 +1,7 @@
 ---
 import PiShell from '../../components/PiShell.astro';
 import { BASE, marketAuto } from '../../lib/pi';
-import { GOAL_PRESETS, RISK_FREE } from '../../lib/pi-calc.mjs';
+import { GOAL_PRESETS, RISK_FREE, BENCHMARK } from '../../lib/pi-calc.mjs';
 const cpi = marketAuto.find((x) => x.id === 'tw_cpi');
 const F: [string, string, number, number, number, number, string][] = [
   // [id, label, default, step, min, max, unit]
@@ -24,7 +24,7 @@ const F: [string, string, number, number, number, number, string][] = [
     <form class="panel gform" id="gf" onsubmit="return false">
       {F.map(([id, label, def, step, min, max, unit]) => (
         <label class="gi"><span>{label}</span><span class="row"><input type="range" name={id} min={min} max={max} step={step} value={def} aria-label={label} /><input type="number" name={id + '_n'} min={min} max={max} step={step} value={def} aria-label={`${label}（數字）`} /><small>{unit}</small></span></label>))}
-      <p class="caption">{cpi ? `參考：台灣 CPI 年增率 ${cpi.value}%（${cpi.period}，${cpi.origin}，自動更新）；` : ''}臺銀一年期定存 {(RISK_FREE * 100).toFixed(2)}%。報酬率與收益率為你的假設，不是本站預測。</p>
+      <p class="caption">{cpi ? `參考：台灣 CPI 年增率 ${cpi.value}%（${cpi.period}，${cpi.origin}，自動更新）；` : ''}臺銀一年期定存 {BENCHMARK.text}。報酬率與收益率為你的假設，不是本站預測。</p>
     </form>
     <div>
       <h2 class="sr">規劃結果</h2>

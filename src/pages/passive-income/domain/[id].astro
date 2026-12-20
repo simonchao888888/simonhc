@@ -2,7 +2,7 @@
 import PiLayout from '../../../layouts/PiLayout.astro';
 import PiImg from '../../../components/PiImg.astro';
 import { entries, metricsById, candidates, catById, BASE, domains, specialEntry, natureLabel, entryImg, catImg, domainImg, activation, levels, candsOfDomain , srcById, candImg } from '../../../lib/pi';
-import { fmtPct, fmtMoney } from '../../../lib/pi-calc.mjs';
+import { fmtPct, fmtMoney, BENCHMARK } from '../../../lib/pi-calc.mjs';
 import { hbars, NATURE_COLOR } from '../../../lib/pi-charts.mjs';
 export function getStaticPaths() { return domains.map((d) => ({ params: { id: d.id } })); }
 const d = domains.find((x) => x.id === Astro.params.id)!;
@@ -12,7 +12,7 @@ const cands = isSpecial ? candsOfDomain('retirement') : candsOfDomain(d.id);
 const candEntryIds = new Set(cands.map((c) => c.entry).filter(Boolean));
 const ents = entries.filter((e) => (!isSpecial && d.cats.includes(e.cat20)) || candEntryIds.has(e.id) || (isSpecial && ['sale', 'inst', 'fin'].includes(e.nature)));
 const scored = ents.filter((e) => metricsById[e.id].yieldEcon != null && metricsById[e.id].anchored).sort((a, b) => metricsById[b.id].yieldEcon - metricsById[a.id].yieldEcon);
-const chart = scored.length ? hbars(scored.map((e) => ({ label: e.name, value: metricsById[e.id].yieldEcon, color: NATURE_COLOR[e.nature] })), { label: `${d.name}：經濟淨收益率`, refs: [{ value: 0.017, label: '定存 1.70%' }] }) : null;
+const chart = scored.length ? hbars(scored.map((e) => ({ label: e.name, value: metricsById[e.id].yieldEcon, color: NATURE_COLOR[e.nature] })), { label: `${d.name}：經濟淨收益率`, refs: [{ value: BENCHMARK.rate, label: `定存 ${BENCHMARK.text}` }] }) : null;
 const im = isSpecial ? domainImg('finance') : domainImg(d.id);
 const jsonld = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: `${d.name}｜被動收入領域`, description: d.desc, inLanguage: 'zh-Hant-TW' };
 ---

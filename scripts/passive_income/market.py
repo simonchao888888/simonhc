@@ -4,8 +4,8 @@
 # 欄位：id、group、item、value（原文）、num（可計算數值，無則 None）、unit、region、spec、price_type（開價／成交／牌告／統計／配息）、
 #       sample（樣本數，無則 None）、method、entry、fact（研究中的事實名稱）、cadence（更新週期，天）
 M = [
- dict(id='bot-1y', group='銀行定存利率', item='臺銀一年期定存（一般額度、固定）', value='1.70%', num=1.70, unit='%', region='全國', spec='新台幣、500 萬元以下', price_type='牌告', sample=None, method='銀行牌告利率', entry='twd-deposit', fact='臺銀一年期定存（一般）', cadence=30),
- dict(id='bot-1y-large', group='銀行定存利率', item='臺銀一年期定存（500 萬元以上）', value='0.77%', num=0.77, unit='%', region='全國', spec='新台幣、500 萬元以上', price_type='牌告', sample=None, method='銀行牌告利率', entry='twd-deposit', fact='臺銀一年期定存（500 萬元以上）', cadence=30),
+ dict(id='bot-1y', group='銀行定存利率', item='臺銀一年期定存（一般額度、固定）', value='1.825%', num=1.825, unit='%', region='全國', spec='新台幣、500 萬元以下', price_type='牌告', sample=None, method='銀行牌告利率', entry='twd-deposit', fact='臺銀一年期定存（一般）', cadence=30),
+ dict(id='bot-1y-large', group='銀行定存利率', item='臺銀一年期定存（500 萬元以上）', value='約 0.895%', num=0.895, unit='%', region='全國', spec='新台幣、500 萬元以上', price_type='牌告', sample=None, method='升息前牌告 0.77% 加上公布調幅 0.125 個百分點推算', entry='twd-deposit', fact='臺銀一年期定存（500 萬元以上）', cadence=30),
  dict(id='bot-usd-1y', group='銀行定存利率', item='臺銀美元一年期定存', value='1.8%', num=1.8, unit='%', region='全國', spec='美元', price_type='牌告', sample=None, method='銀行牌告利率', entry='usd-deposit', fact='臺銀美元一年期定存牌告', cadence=30),
  dict(id='richart-new', group='銀行定存利率', item='數位帳戶新戶優利（台新 Richart）', value='30 萬元內 3.5%，至 2027/4/1', num=3.5, unit='%', region='全國', spec='新戶、限額 30 萬、限時', price_type='牌告', sample=None, method='銀行官方公告', entry='digital-savings', fact='台新官方公告', cadence=30),
  dict(id='00878-2026', group='ETF 配息與含息報酬', item='00878 2026 年全年配息', value='3.34 元', num=3.34, unit='元／年', region='台股', spec='國泰永續高股息', price_type='配息', sample=4, method='四季配息加總', entry='high-dividend-etf', fact='00878 2026 年全年配息', cadence=90),
