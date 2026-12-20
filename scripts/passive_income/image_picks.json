@@ -487,10 +487,10 @@
    "from": "p8:luxury-car-rental"
   },
   "k-scooter-rental": {
-   "i": 1,
-   "alt": "共享機車（情境示意）",
-   "pos": "50% 50%",
-   "from": "p8:scooter-rental"
+   "i": 0,
+   "alt": "台北街邊整排停放的機車（情境示意）",
+   "pos": "50% 70%",
+   "from": "b10:k-scooter-rental"
   },
   "k-campervan-rental": {
    "i": 2,
