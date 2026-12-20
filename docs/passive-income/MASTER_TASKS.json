@@ -43,7 +43,7 @@
    },
    "missing": [],
    "warnings": [],
-   "page_chars": 10186,
+   "page_chars": 10209,
    "source_count": 20,
    "evidence_count": 16,
    "intl_cases": 3,
@@ -83,7 +83,7 @@
    "warnings": [
     "min_capital_known"
    ],
-   "page_chars": 10292,
+   "page_chars": 10315,
    "source_count": 13,
    "evidence_count": 13,
    "intl_cases": 3,
@@ -121,10 +121,10 @@
    },
    "missing": [],
    "warnings": [],
-   "page_chars": 8125,
-   "source_count": 11,
-   "evidence_count": 12,
-   "intl_cases": 3,
+   "page_chars": 11289,
+   "source_count": 16,
+   "evidence_count": 18,
+   "intl_cases": 4,
    "credibility": "B",
    "status": "HUMAN_REVIEW_REQUIRED"
   },
@@ -159,7 +159,7 @@
    },
    "missing": [],
    "warnings": [],
-   "page_chars": 9270,
+   "page_chars": 9293,
    "source_count": 11,
    "evidence_count": 11,
    "intl_cases": 4,
@@ -199,7 +199,7 @@
    "warnings": [
     "min_capital_known"
    ],
-   "page_chars": 8609,
+   "page_chars": 8632,
    "source_count": 7,
    "evidence_count": 9,
    "intl_cases": 3,
@@ -237,7 +237,7 @@
    },
    "missing": [],
    "warnings": [],
-   "page_chars": 6862,
+   "page_chars": 6885,
    "source_count": 7,
    "evidence_count": 8,
    "intl_cases": 2,
@@ -277,7 +277,7 @@
    "warnings": [
     "min_capital_known"
    ],
-   "page_chars": 7026,
+   "page_chars": 7049,
    "source_count": 7,
    "evidence_count": 9,
    "intl_cases": 2,
@@ -317,7 +317,7 @@
    "warnings": [
     "min_capital_known"
    ],
-   "page_chars": 8705,
+   "page_chars": 8728,
    "source_count": 11,
    "evidence_count": 11,
    "intl_cases": 2,
@@ -357,7 +357,7 @@
    "warnings": [
     "min_capital_known"
    ],
-   "page_chars": 8220,
+   "page_chars": 8265,
    "source_count": 11,
    "evidence_count": 9,
    "intl_cases": 1,
@@ -397,7 +397,7 @@
    "warnings": [
     "min_capital_known"
    ],
-   "page_chars": 9171,
+   "page_chars": 9216,
    "source_count": 10,
    "evidence_count": 12,
    "intl_cases": 2,
@@ -435,7 +435,7 @@
    },
    "missing": [],
    "warnings": [],
-   "page_chars": 12044,
+   "page_chars": 12089,
    "source_count": 20,
    "evidence_count": 22,
    "intl_cases": 4,
@@ -473,7 +473,7 @@
    },
    "missing": [],
    "warnings": [],
-   "page_chars": 9240,
+   "page_chars": 9285,
    "source_count": 10,
    "evidence_count": 11,
    "intl_cases": 3,
@@ -511,7 +511,7 @@
    },
    "missing": [],
    "warnings": [],
-   "page_chars": 8146,
+   "page_chars": 8191,
    "source_count": 9,
    "evidence_count": 10,
    "intl_cases": 3,
@@ -551,7 +551,7 @@
    "warnings": [
     "min_capital_known"
    ],
-   "page_chars": 8112,
+   "page_chars": 8157,
    "source_count": 8,
    "evidence_count": 10,
    "intl_cases": 3,
@@ -589,7 +589,7 @@
    },
    "missing": [],
    "warnings": [],
-   "page_chars": 7860,
+   "page_chars": 7905,
    "source_count": 9,
    "evidence_count": 11,
    "intl_cases": 3,
@@ -627,7 +627,7 @@
    },
    "missing": [],
    "warnings": [],
-   "page_chars": 9206,
+   "page_chars": 9251,
    "source_count": 8,
    "evidence_count": 8,
    "intl_cases": 3,
@@ -665,7 +665,7 @@
    },
    "missing": [],
    "warnings": [],
-   "page_chars": 8483,
+   "page_chars": 8528,
    "source_count": 9,
    "evidence_count": 9,
    "intl_cases": 2,
@@ -705,7 +705,7 @@
    "warnings": [
     "min_capital_known"
    ],
-   "page_chars": 9233,
+   "page_chars": 9278,
    "source_count": 12,
    "evidence_count": 9,
    "intl_cases": 2,
@@ -1135,7 +1135,7 @@
    "warnings": [
     "min_capital_known"
    ],
-   "page_chars": 8485,
+   "page_chars": 8506,
    "source_count": 9,
    "evidence_count": 16,
    "intl_cases": 2,
@@ -1175,7 +1175,7 @@
    "warnings": [
     "min_capital_known"
    ],
-   "page_chars": 8106,
+   "page_chars": 8113,
    "source_count": 10,
    "evidence_count": 10,
    "intl_cases": 3,
@@ -1192,7 +1192,7 @@
    "owner": null,
    "checks": {
     "sources_ge2": true,
-    "sources_target6": false,
+    "sources_target6": true,
     "evidence_ge1": true,
     "evidence_target3": true,
     "sources_have_url_date": true,
@@ -1213,13 +1213,12 @@
    },
    "missing": [],
    "warnings": [
-    "sources_target6",
     "min_capital_known"
    ],
-   "page_chars": 5372,
-   "source_count": 5,
-   "evidence_count": 5,
-   "intl_cases": 1,
+   "page_chars": 7205,
+   "source_count": 8,
+   "evidence_count": 9,
+   "intl_cases": 2,
    "credibility": "A",
    "status": "HUMAN_REVIEW_REQUIRED"
   },
@@ -1233,7 +1232,7 @@
    "owner": null,
    "checks": {
     "sources_ge2": true,
-    "sources_target6": false,
+    "sources_target6": true,
     "evidence_ge1": true,
     "evidence_target3": true,
     "sources_have_url_date": true,
@@ -1254,13 +1253,12 @@
    },
    "missing": [],
    "warnings": [
-    "sources_target6",
     "min_capital_known"
    ],
-   "page_chars": 5390,
-   "source_count": 5,
-   "evidence_count": 6,
-   "intl_cases": 1,
+   "page_chars": 7240,
+   "source_count": 8,
+   "evidence_count": 11,
+   "intl_cases": 2,
    "credibility": "A",
    "status": "HUMAN_REVIEW_REQUIRED"
   },
@@ -1297,7 +1295,7 @@
    "warnings": [
     "min_capital_known"
    ],
-   "page_chars": 7201,
+   "page_chars": 7208,
    "source_count": 8,
    "evidence_count": 8,
    "intl_cases": 1,
@@ -1314,7 +1312,7 @@
    "owner": null,
    "checks": {
     "sources_ge2": true,
-    "sources_target6": false,
+    "sources_target6": true,
     "evidence_ge1": true,
     "evidence_target3": true,
     "sources_have_url_date": true,
@@ -1335,13 +1333,12 @@
    },
    "missing": [],
    "warnings": [
-    "sources_target6",
     "min_capital_known"
    ],
-   "page_chars": 6104,
-   "source_count": 4,
-   "evidence_count": 6,
-   "intl_cases": 1,
+   "page_chars": 8692,
+   "source_count": 10,
+   "evidence_count": 10,
+   "intl_cases": 3,
    "credibility": "B",
    "status": "HUMAN_REVIEW_REQUIRED"
   },
@@ -1378,7 +1375,7 @@
    "warnings": [
     "min_capital_known"
    ],
-   "page_chars": 8221,
+   "page_chars": 8228,
    "source_count": 6,
    "evidence_count": 12,
    "intl_cases": 3,
@@ -1418,7 +1415,7 @@
    "warnings": [
     "min_capital_known"
    ],
-   "page_chars": 7666,
+   "page_chars": 7687,
    "source_count": 9,
    "evidence_count": 11,
    "intl_cases": 3,
@@ -1458,7 +1455,7 @@
    "warnings": [
     "min_capital_known"
    ],
-   "page_chars": 9619,
+   "page_chars": 9626,
    "source_count": 11,
    "evidence_count": 14,
    "intl_cases": 3,
@@ -1498,7 +1495,7 @@
    "warnings": [
     "min_capital_known"
    ],
-   "page_chars": 7854,
+   "page_chars": 7861,
    "source_count": 6,
    "evidence_count": 13,
    "intl_cases": 3,
@@ -1538,7 +1535,7 @@
    "warnings": [
     "min_capital_known"
    ],
-   "page_chars": 6280,
+   "page_chars": 6287,
    "source_count": 7,
    "evidence_count": 7,
    "intl_cases": 1,
@@ -1578,10 +1575,10 @@
    "warnings": [
     "min_capital_known"
    ],
-   "page_chars": 7375,
-   "source_count": 7,
-   "evidence_count": 6,
-   "intl_cases": 2,
+   "page_chars": 10823,
+   "source_count": 15,
+   "evidence_count": 12,
+   "intl_cases": 3,
    "credibility": "A",
    "status": "HUMAN_REVIEW_REQUIRED"
   },
@@ -1618,7 +1615,7 @@
    "warnings": [
     "min_capital_known"
    ],
-   "page_chars": 9577,
+   "page_chars": 9594,
    "source_count": 12,
    "evidence_count": 10,
    "intl_cases": 3,
@@ -1658,7 +1655,7 @@
    "warnings": [
     "min_capital_known"
    ],
-   "page_chars": 7479,
+   "page_chars": 7496,
    "source_count": 10,
    "evidence_count": 9,
    "intl_cases": 2,
@@ -1698,7 +1695,7 @@
    "warnings": [
     "min_capital_known"
    ],
-   "page_chars": 9504,
+   "page_chars": 9521,
    "source_count": 15,
    "evidence_count": 9,
    "intl_cases": 3,
@@ -1738,10 +1735,10 @@
    "warnings": [
     "min_capital_known"
    ],
-   "page_chars": 5412,
-   "source_count": 6,
-   "evidence_count": 5,
-   "intl_cases": 2,
+   "page_chars": 8461,
+   "source_count": 9,
+   "evidence_count": 12,
+   "intl_cases": 3,
    "credibility": "A",
    "status": "HUMAN_REVIEW_REQUIRED"
   },
@@ -1778,7 +1775,7 @@
    "warnings": [
     "min_capital_known"
    ],
-   "page_chars": 7664,
+   "page_chars": 7681,
    "source_count": 13,
    "evidence_count": 8,
    "intl_cases": 2,
@@ -1818,7 +1815,7 @@
    "warnings": [
     "min_capital_known"
    ],
-   "page_chars": 9205,
+   "page_chars": 9222,
    "source_count": 13,
    "evidence_count": 11,
    "intl_cases": 2,
@@ -1858,7 +1855,7 @@
    "warnings": [
     "min_capital_known"
    ],
-   "page_chars": 8806,
+   "page_chars": 8823,
    "source_count": 7,
    "evidence_count": 13,
    "intl_cases": 3,
@@ -1898,7 +1895,7 @@
    "warnings": [
     "min_capital_known"
    ],
-   "page_chars": 9434,
+   "page_chars": 9451,
    "source_count": 12,
    "evidence_count": 12,
    "intl_cases": 2,
@@ -1938,7 +1935,7 @@
    "warnings": [
     "min_capital_known"
    ],
-   "page_chars": 8637,
+   "page_chars": 8654,
    "source_count": 16,
    "evidence_count": 7,
    "intl_cases": 2,
@@ -2376,10 +2373,10 @@
    "warnings": [
     "min_capital_known"
    ],
-   "page_chars": 5632,
-   "source_count": 6,
-   "evidence_count": 5,
-   "intl_cases": 2,
+   "page_chars": 9082,
+   "source_count": 9,
+   "evidence_count": 12,
+   "intl_cases": 3,
    "credibility": "B",
    "status": "HUMAN_REVIEW_REQUIRED"
   },
@@ -2810,7 +2807,7 @@
    },
    "missing": [],
    "warnings": [],
-   "page_chars": 10619,
+   "page_chars": 10640,
    "source_count": 13,
    "evidence_count": 17,
    "intl_cases": 3,
@@ -2850,7 +2847,7 @@
    "warnings": [
     "min_capital_known"
    ],
-   "page_chars": 6878,
+   "page_chars": 6899,
    "source_count": 8,
    "evidence_count": 7,
    "intl_cases": 1,
@@ -2890,10 +2887,10 @@
    "warnings": [
     "min_capital_known"
    ],
-   "page_chars": 5050,
-   "source_count": 6,
-   "evidence_count": 5,
-   "intl_cases": 1,
+   "page_chars": 8604,
+   "source_count": 9,
+   "evidence_count": 12,
+   "intl_cases": 3,
    "credibility": "B",
    "status": "HUMAN_REVIEW_REQUIRED"
   },
@@ -2930,7 +2927,7 @@
    "warnings": [
     "min_capital_known"
    ],
-   "page_chars": 6679,
+   "page_chars": 6700,
    "source_count": 6,
    "evidence_count": 9,
    "intl_cases": 1,
@@ -2970,7 +2967,7 @@
    "warnings": [
     "min_capital_known"
    ],
-   "page_chars": 7301,
+   "page_chars": 7322,
    "source_count": 6,
    "evidence_count": 8,
    "intl_cases": 2,
@@ -3008,7 +3005,7 @@
    },
    "missing": [],
    "warnings": [],
-   "page_chars": 9959,
+   "page_chars": 9980,
    "source_count": 15,
    "evidence_count": 13,
    "intl_cases": 2,
@@ -3046,7 +3043,7 @@
    },
    "missing": [],
    "warnings": [],
-   "page_chars": 9344,
+   "page_chars": 9365,
    "source_count": 11,
    "evidence_count": 9,
    "intl_cases": 3,
@@ -3086,7 +3083,7 @@
    "warnings": [
     "min_capital_known"
    ],
-   "page_chars": 8669,
+   "page_chars": 8690,
    "source_count": 8,
    "evidence_count": 11,
    "intl_cases": 4,
@@ -3179,7 +3176,7 @@
    "owner": null,
    "checks": {
     "sources_ge2": true,
-    "sources_target6": false,
+    "sources_target6": true,
     "evidence_ge1": true,
     "evidence_target3": true,
     "sources_have_url_date": true,
@@ -3200,13 +3197,12 @@
    },
    "missing": [],
    "warnings": [
-    "sources_target6",
     "min_capital_known"
    ],
-   "page_chars": 7342,
-   "source_count": 5,
-   "evidence_count": 10,
-   "intl_cases": 2,
+   "page_chars": 9026,
+   "source_count": 8,
+   "evidence_count": 14,
+   "intl_cases": 3,
    "credibility": "A",
    "status": "HUMAN_REVIEW_REQUIRED"
   },
@@ -6047,9 +6043,9 @@
    },
    "missing": [],
    "warnings": [],
-   "page_chars": 7869,
-   "source_count": 10,
-   "evidence_count": 9,
+   "page_chars": 10788,
+   "source_count": 14,
+   "evidence_count": 15,
    "intl_cases": 4,
    "credibility": "A",
    "status": "HUMAN_REVIEW_REQUIRED"
@@ -6085,10 +6081,10 @@
    },
    "missing": [],
    "warnings": [],
-   "page_chars": 5092,
-   "source_count": 6,
-   "evidence_count": 5,
-   "intl_cases": 2,
+   "page_chars": 9099,
+   "source_count": 12,
+   "evidence_count": 13,
+   "intl_cases": 4,
    "credibility": "B",
    "status": "HUMAN_REVIEW_REQUIRED"
   },
@@ -6123,7 +6119,7 @@
    },
    "missing": [],
    "warnings": [],
-   "page_chars": 7671,
+   "page_chars": 7722,
    "source_count": 9,
    "evidence_count": 8,
    "intl_cases": 3,
@@ -6163,10 +6159,10 @@
    "warnings": [
     "min_capital_known"
    ],
-   "page_chars": 5747,
-   "source_count": 6,
-   "evidence_count": 6,
-   "intl_cases": 3,
+   "page_chars": 8660,
+   "source_count": 10,
+   "evidence_count": 10,
+   "intl_cases": 4,
    "credibility": "A",
    "status": "HUMAN_REVIEW_REQUIRED"
   },
@@ -6203,7 +6199,7 @@
    "warnings": [
     "min_capital_known"
    ],
-   "page_chars": 7827,
+   "page_chars": 7880,
    "source_count": 11,
    "evidence_count": 9,
    "intl_cases": 2,
@@ -6243,10 +6239,10 @@
    "warnings": [
     "min_capital_known"
    ],
-   "page_chars": 5287,
-   "source_count": 6,
-   "evidence_count": 5,
-   "intl_cases": 2,
+   "page_chars": 9074,
+   "source_count": 12,
+   "evidence_count": 11,
+   "intl_cases": 4,
    "credibility": "B",
    "status": "HUMAN_REVIEW_REQUIRED"
   },
@@ -6283,7 +6279,7 @@
    "warnings": [
     "min_capital_known"
    ],
-   "page_chars": 7105,
+   "page_chars": 7158,
    "source_count": 6,
    "evidence_count": 5,
    "intl_cases": 2,
@@ -6323,10 +6319,10 @@
    "warnings": [
     "min_capital_known"
    ],
-   "page_chars": 5518,
-   "source_count": 8,
-   "evidence_count": 5,
-   "intl_cases": 2,
+   "page_chars": 8756,
+   "source_count": 12,
+   "evidence_count": 10,
+   "intl_cases": 3,
    "credibility": "A",
    "status": "HUMAN_REVIEW_REQUIRED"
   },
@@ -6361,10 +6357,10 @@
    },
    "missing": [],
    "warnings": [],
-   "page_chars": 5130,
-   "source_count": 7,
-   "evidence_count": 6,
-   "intl_cases": 2,
+   "page_chars": 8373,
+   "source_count": 12,
+   "evidence_count": 11,
+   "intl_cases": 3,
    "credibility": "B",
    "status": "HUMAN_REVIEW_REQUIRED"
   },
@@ -6401,7 +6397,7 @@
    "warnings": [
     "min_capital_known"
    ],
-   "page_chars": 8544,
+   "page_chars": 8597,
    "source_count": 12,
    "evidence_count": 11,
    "intl_cases": 3,
@@ -6441,10 +6437,10 @@
    "warnings": [
     "min_capital_known"
    ],
-   "page_chars": 6021,
-   "source_count": 8,
-   "evidence_count": 6,
-   "intl_cases": 3,
+   "page_chars": 9276,
+   "source_count": 11,
+   "evidence_count": 12,
+   "intl_cases": 4,
    "credibility": "B",
    "status": "HUMAN_REVIEW_REQUIRED"
   },
@@ -6481,10 +6477,10 @@
    "warnings": [
     "min_capital_known"
    ],
-   "page_chars": 4963,
-   "source_count": 6,
-   "evidence_count": 4,
-   "intl_cases": 2,
+   "page_chars": 7912,
+   "source_count": 10,
+   "evidence_count": 9,
+   "intl_cases": 3,
    "credibility": "C",
    "status": "HUMAN_REVIEW_REQUIRED"
   },
@@ -6521,7 +6517,7 @@
    "warnings": [
     "min_capital_known"
    ],
-   "page_chars": 8068,
+   "page_chars": 8067,
    "source_count": 8,
    "evidence_count": 10,
    "intl_cases": 3,
@@ -6561,7 +6557,7 @@
    "warnings": [
     "min_capital_known"
    ],
-   "page_chars": 8031,
+   "page_chars": 8030,
    "source_count": 8,
    "evidence_count": 11,
    "intl_cases": 3,
@@ -6601,7 +6597,7 @@
    "warnings": [
     "min_capital_known"
    ],
-   "page_chars": 9161,
+   "page_chars": 9160,
    "source_count": 9,
    "evidence_count": 11,
    "intl_cases": 3,
@@ -6641,7 +6637,7 @@
    "warnings": [
     "min_capital_known"
    ],
-   "page_chars": 7828,
+   "page_chars": 7827,
    "source_count": 9,
    "evidence_count": 10,
    "intl_cases": 3,
@@ -6681,10 +6677,10 @@
    "warnings": [
     "min_capital_known"
    ],
-   "page_chars": 5139,
-   "source_count": 6,
-   "evidence_count": 5,
-   "intl_cases": 2,
+   "page_chars": 7979,
+   "source_count": 10,
+   "evidence_count": 8,
+   "intl_cases": 3,
    "credibility": "A",
    "status": "HUMAN_REVIEW_REQUIRED"
   },
@@ -6721,7 +6717,7 @@
    "warnings": [
     "min_capital_known"
    ],
-   "page_chars": 7412,
+   "page_chars": 7411,
    "source_count": 7,
    "evidence_count": 9,
    "intl_cases": 2,
@@ -6759,7 +6755,7 @@
    },
    "missing": [],
    "warnings": [],
-   "page_chars": 6848,
+   "page_chars": 6847,
    "source_count": 6,
    "evidence_count": 5,
    "intl_cases": 1,
@@ -6799,7 +6795,7 @@
    "warnings": [
     "min_capital_known"
    ],
-   "page_chars": 6573,
+   "page_chars": 6572,
    "source_count": 9,
    "evidence_count": 7,
    "intl_cases": 1,
@@ -6826,7 +6822,7 @@
     "pros_cons": true,
     "failures": true,
     "law_tax": true,
-    "min_capital_known": false,
+    "min_capital_known": true,
     "model_or_na": true,
     "intl_searched": true,
     "intl_2markets": true,
@@ -6836,13 +6832,11 @@
     "not_reviewed_flag": true
    },
    "missing": [],
-   "warnings": [
-    "min_capital_known"
-   ],
-   "page_chars": 5180,
-   "source_count": 6,
-   "evidence_count": 4,
-   "intl_cases": 2,
+   "warnings": [],
+   "page_chars": 8285,
+   "source_count": 9,
+   "evidence_count": 11,
+   "intl_cases": 3,
    "credibility": "A",
    "status": "HUMAN_REVIEW_REQUIRED"
   },
@@ -6879,7 +6873,7 @@
    "warnings": [
     "min_capital_known"
    ],
-   "page_chars": 7701,
+   "page_chars": 7711,
    "source_count": 7,
    "evidence_count": 9,
    "intl_cases": 3,
@@ -6919,7 +6913,7 @@
    "warnings": [
     "min_capital_known"
    ],
-   "page_chars": 8006,
+   "page_chars": 8016,
    "source_count": 11,
    "evidence_count": 12,
    "intl_cases": 3,
@@ -6957,10 +6951,10 @@
    },
    "missing": [],
    "warnings": [],
-   "page_chars": 5035,
-   "source_count": 6,
-   "evidence_count": 5,
-   "intl_cases": 2,
+   "page_chars": 8053,
+   "source_count": 11,
+   "evidence_count": 11,
+   "intl_cases": 3,
    "credibility": "B",
    "status": "HUMAN_REVIEW_REQUIRED"
   },
@@ -6997,7 +6991,7 @@
    "warnings": [
     "min_capital_known"
    ],
-   "page_chars": 7936,
+   "page_chars": 7946,
    "source_count": 7,
    "evidence_count": 6,
    "intl_cases": 3,
@@ -7037,7 +7031,7 @@
    "warnings": [
     "min_capital_known"
    ],
-   "page_chars": 8207,
+   "page_chars": 8217,
    "source_count": 8,
    "evidence_count": 11,
    "intl_cases": 3,
@@ -7077,7 +7071,7 @@
    "warnings": [
     "min_capital_known"
    ],
-   "page_chars": 7671,
+   "page_chars": 7681,
    "source_count": 10,
    "evidence_count": 8,
    "intl_cases": 2,
@@ -7117,7 +7111,7 @@
    "warnings": [
     "min_capital_known"
    ],
-   "page_chars": 8254,
+   "page_chars": 8264,
    "source_count": 10,
    "evidence_count": 12,
    "intl_cases": 4,
@@ -7155,7 +7149,7 @@
    },
    "missing": [],
    "warnings": [],
-   "page_chars": 6694,
+   "page_chars": 6704,
    "source_count": 6,
    "evidence_count": 6,
    "intl_cases": 1,
@@ -7195,7 +7189,7 @@
    "warnings": [
     "min_capital_known"
    ],
-   "page_chars": 7314,
+   "page_chars": 7324,
    "source_count": 9,
    "evidence_count": 11,
    "intl_cases": 3,
@@ -7235,10 +7229,10 @@
    "warnings": [
     "min_capital_known"
    ],
-   "page_chars": 4849,
-   "source_count": 6,
-   "evidence_count": 5,
-   "intl_cases": 1,
+   "page_chars": 7294,
+   "source_count": 8,
+   "evidence_count": 9,
+   "intl_cases": 2,
    "credibility": "B",
    "status": "HUMAN_REVIEW_REQUIRED"
   },
@@ -7490,7 +7484,7 @@
    "owner": null,
    "checks": {
     "sources_ge2": true,
-    "sources_target6": false,
+    "sources_target6": true,
     "evidence_ge1": true,
     "evidence_target3": true,
     "sources_have_url_date": true,
@@ -7511,13 +7505,12 @@
    },
    "missing": [],
    "warnings": [
-    "sources_target6",
     "min_capital_known"
    ],
-   "page_chars": 6474,
-   "source_count": 5,
-   "evidence_count": 7,
-   "intl_cases": 2,
+   "page_chars": 8538,
+   "source_count": 10,
+   "evidence_count": 11,
+   "intl_cases": 3,
    "credibility": "C",
    "status": "HUMAN_REVIEW_REQUIRED"
   },
@@ -8112,10 +8105,10 @@
    "warnings": [
     "min_capital_known"
    ],
-   "page_chars": 8405,
-   "source_count": 21,
-   "evidence_count": 9,
-   "intl_cases": 3,
+   "page_chars": 10758,
+   "source_count": 23,
+   "evidence_count": 12,
+   "intl_cases": 4,
    "credibility": "A",
    "status": "HUMAN_REVIEW_REQUIRED"
   },

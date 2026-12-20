@@ -1,0 +1,73 @@
+"""研究代理人 43：電子書、書籍版稅、付費電子報、研究報告、Notion 模板、LINE 貼圖。2026-12-20 查證。"""
+from global_cases import C, M
+D = '2026-12-20'
+
+SOURCES = {
+ 'a43-taicca-2024': dict(t='文策院：2024 年臺灣文化內容產業調查報告第 1 冊（圖書、雜誌、漫畫、原創圖像）', u='https://stat.moc.gov.tw/Research_Download.aspx?idno=1190', g='A',
+     note='2024 年出版端圖書營業額約 138.18 億元（+3.84%）、市場端約 200.12 億元（+2.05%）；圖書銷售收入中電子書占 12.75%；新書電子書上架約 24,840 種（-5.82%）、電子書 ISBN 21,391 種（-8.87%）；紙本書平均定價約 425 元、眾數 380 元；紙本 ISBN 32,157 種；專營圖書出版機構 686 家。頁面最後約六分之一沒有讀到，讀到的部分沒有版稅率與平均印量'),
+ 'a43-readmoo-2026': dict(t='T 客邦：Readmoo 2026 閱讀報告（2026/12/17）', u='https://www.techbang.com/posts/135818-readmoo-2026-reading-report-fiction-and-ereader-growth', g='B',
+     note='會員 209 萬人（一年增 24 萬）；電子書銷售額 +34%；小說占銷售 30.9%，商業理財由 11.6% 降到 8.5%；總書量 44 萬本，新上架 7.1 萬本；自出版書量由 2,600 增到 7,000；沒有市占率、平均價格與作者收入'),
+ 'a43-sacra-substack': dict(t='Sacra：Substack 公司頁', u='https://sacra.com/c/substack', g='B',
+     note='2025/7 年化營收估計 4,500 萬美元；2025/3 寫作者總收入約 4.5 億美元、付費訂閱逾 500 萬（2024/11 為 400 萬）；平台費 10%；2025/7 年入逾 100 萬美元的創作者超過 50 位，頭部作者占平台總收入近 10%。研究機構資料，部分為估計'),
+ 'a43-ltn-line-2025': dict(t='自由財經：LINE 貼圖 2025 榜單（2025/12/04）', u='https://ec.ltn.com.tw/article/breakingnews/5267502', g='B',
+     note='原文寫台灣創作者 2025 年平均累計銷售額再創新高，TOP10 總額突破 16 億日圓；沒有寫平均值、創作者人數與確切統計起訖日'),
+ 'a43-scdm-114-668': dict(t='新竹地院 114 年度金訴字第 668 號刑事判決（2026/06/05）', u='https://judgment.judicial.gov.tw/FILES/SCDM/114%2c%e9%87%91%e8%a8%b4%2c668%2c20260605%2c1.pdf', g='A',
+     note='111 年 10 月至 112 年 7 月在 Instagram 招攬、Discord 群組收月費 666~1,800 元，會員 116 人，內容含個股推介與買賣價位；抗辯是知識分享、偶爾脫口而出，法院不採；判 6 月徒刑、併科罰金 100 萬元，緩刑 3 年並支付公庫 24 萬元；沒收 766,402 元，金額已扣除非本案的電子報收入。是否確定未查'),
+}
+
+CASES = [
+ C(case_id='a43-tw-readmoo-2026', entry_id='e-book', case_name='Readmoo 2026：銷售額增 34%，自出版書量增為 2.7 倍', country='TW', operator_name='Readmoo 讀墨（平台）', operator_type='電子書平台',
+   business_model='平台銷售電子書、有聲書與閱讀器，與出版社及自出版作者分潤', asset_type='電子書平台', reporting_period='2026 年', original_currency='TWD', accessed_at=D,
+   source_date='2026-12-17', source_type='平台年度報告的媒體報導', evidence_type='E', source='a43-readmoo-2026', metrics=[], outcome='市場成長，競爭也增加',
+   calculation_method='自出版書量 7,000÷2,600＝2.69 倍；會員 209 萬人，一年增加 24 萬人。',
+   case_limitations='平台自行公布，沒有銷售金額、平均書價、作者分潤與自出版作者收入。銷售成長多來自小說、漫畫與輕小說，其他類型不能直接套用。',
+   taiwan_applicability='台灣已有成熟市場', taiwan_notes='本地直接資料。整體銷售增加，不等於每本自出版書都賣得更好。'),
+ C(case_id='a43-tw-taicca-ebook-2024', entry_id='e-book', case_name='台灣 2024 年調查：圖書銷售收入有 12.75% 來自電子書', country='TW', operator_name='文化內容策進院', operator_type='政府相關機構',
+   business_model='圖書出版產業調查', asset_type='圖書市場', reporting_period='2024 年', original_currency='TWD', accessed_at=D,
+   source_type='官方產業調查', evidence_type='D', source='a43-taicca-2024', metrics=[], outcome='紙本仍是主要收入',
+   calculation_method='採報告公布比例 12.75%；非電子書部分約 87.25%。',
+   case_limitations='是產業比例，不是作者版稅率或利潤率；沒有自出版作者收入，報告最後一段未讀完。',
+   taiwan_applicability='台灣已有成熟市場', taiwan_notes='本地直接資料。可和日本 2025 年度市場對照，但日本電子書近九成是漫畫，結構不同。'),
+ C(case_id='a43-tw-taicca-book-price-2024', entry_id='book-royalties', case_name='台灣 2024 年：書價最常見 380 元，出版端營業額 138.18 億元', country='TW', operator_name='文化內容策進院', operator_type='政府相關機構',
+   business_model='圖書出版產業調查', asset_type='紙本書市場', reporting_period='2024 年', original_currency='TWD', accessed_at=D,
+   source_type='官方產業調查', evidence_type='D', source='a43-taicca-2024', metrics=[], outcome='營業額年增 3.84%，2025 年新書量另有下降報導',
+   calculation_method='本站情境：380 元 × 10% ＝每本 38 元；賣 1,500 本，稅前 57,000 元。10% 來自站內另一來源，1,500 本是假設。',
+   case_limitations='調查沒有提供版稅率、平均印量與作者收入；營業額屬全體業者，不能當成個人收入。',
+   taiwan_applicability='台灣已有成熟市場', taiwan_notes='可用來估自己的定價範圍，但合約可能用實收而非定價計算。'),
+ C(case_id='a43-tw-vocus-newsletter-fee', entry_id='paid-newsletter', case_name='方格子會員方案：作者先分 80%，再扣刷卡費與營業稅', country='TW', operator_name='方格子 vocus（平台）', operator_type='內容訂閱平台',
+   business_model='作者賣月費或年費內容，平台代收後撥款', asset_type='付費內容', reporting_period='2026/07/31 更新條款', original_currency='TWD', accessed_at=D,
+   source_date='2026-07-31', source_type='平台官方條款', evidence_type='J', source='a28-vocus-salon-terms',
+   metrics=[M('revenue_share', 80.0, '作者分得（未扣金流費與營業稅）', '會員方案收入', '現行條款', note='信用卡 2.8% 與營業稅 5% 另扣')],
+   calculation_method='100%－20%＝80%。信用卡付款再粗扣 2.8% 與 5%，約剩 72.2%；營業稅以全額計是本站假設。',
+   case_limitations='只有費率，沒有一般作者的訂戶數、退訂率與收入中位數。',
+   taiwan_applicability='台灣已有成熟市場', taiwan_notes='本地直接資料。長期未更新等情形，平台可能暫停撥款。'),
+ C(case_id='a43-tw-discord-stock-2026', entry_id='research-reports', case_name='收費群組報個股：116 名會員，沒收 76.6 萬元並判 6 月徒刑', country='TW', operator_name='新竹地院判決被告（不列姓名）', operator_type='個人經營者',
+   business_model='用 Instagram 招攬會員，在 Discord 收月費並提供個股推介與買賣價位', asset_type='付費投資群組', asset_count='會員 116 人', reporting_period='2022 年 10 月至 2023 年 7 月', original_currency='TWD', accessed_at=D,
+   source_date='2026-06-05', source_type='刑事判決', evidence_type='A', source='a43-scdm-114-668', metrics=[], outcome='判 6 月徒刑、併科罰金 100 萬元、緩刑 3 年並付公庫 24 萬元；是否確定未查',
+   calculation_method='沒收 766,402 元＋罰金 1,000,000 元＋公庫 240,000 元＝2,006,402 元，是判決列出的金額合計，不是實際已支付金額。',
+   case_limitations='這是違法的失敗案例，沒有完整成本與淨利；766,402 元是法院認定的犯罪所得，已排除與本案無關的電子報收入，不能當成合法報告的收入行情。',
+   taiwan_applicability='存在重大法規限制', taiwan_notes='沒有投顧許可，不能照做。產業或房市報告若不涉有價證券分析與推介，是不同情況，仍要逐案確認。'),
+ C(case_id='a43-tw-vocus-digital-template', entry_id='notion-templates', case_name='方格子數位商品：平台費 15%，500 元商品約剩 386 元', country='TW', operator_name='方格子 vocus（平台）', operator_type='數位商品平台',
+   business_model='創作者賣可下載或可存取的數位商品，平台代收再撥款', asset_type='數位商品', reporting_period='2026/07/31 更新條款', original_currency='TWD', accessed_at=D,
+   source_date='2026-07-31', source_type='平台官方條款', evidence_type='J', source='a28-vocus-salon-terms',
+   metrics=[M('revenue_share', 85.0, '創作者分得（未扣金流費與營業稅）', '數位商品收入', '現行條款', note='信用卡 2.8% 與營業稅 5% 另扣')],
+   calculation_method='假設售價 500 元、信用卡付款：500－75－14－25＝386 元；營業稅以全額 5% 計是本站假設。',
+   case_limitations='只有費率，條款沒有提供 Notion 模板銷量、退款率或賣家收入；上架前要確認檔案形式是否合乎規定。',
+   taiwan_applicability='台灣已有市場但規模有限', taiwan_notes='本地平台可降低中文客人付款的麻煩，但仍要自己找客人。'),
+ C(case_id='a43-tw-line-top10-2025', entry_id='line-stickers', case_name='LINE 2025 台灣榜單：TOP10 總額突破 16 億日圓，收入集中在頭部', country='TW', operator_name='LINE 貼圖（平台）', operator_type='貼圖平台',
+   business_model='創作者上架貼圖，平台扣通路費後與創作者各分一半', asset_type='LINE 原創貼圖', asset_count='TOP10 創作者', reporting_period='2025 年榜單，確切起訖未揭露', original_currency='JPY', accessed_at=D,
+   source_date='2025-12-04', source_type='平台榜單的媒體報導', evidence_type='E', source='a43-ltn-line-2025', metrics=[], outcome='平台稱平均累計銷售額再創新高',
+   calculation_method='報導只寫合計突破 16 億日圓。不用 35% 推算收入，因為統計期間與通路比例沒有揭露。',
+   case_limitations='銷售額不是創作者收入，也不是一般創作者平均；前一年報導使用「平均累計」，這次寫「TOP10 總額」，口徑待查，不能比較。',
+   taiwan_applicability='台灣已有成熟市場', taiwan_notes='本地直接資料，但只有頭部。沒有查到全體創作者人數與收入中位數。'),
+]
+
+_K = '；國際市場沿用站內既有案例：'
+SEARCH_LOG = {
+ 'e-book': dict(markets=['TW', 'US', 'JP'], queries=['文化部 文策院 出版產業調查 2025 電子書 營收 占比 電子書市場 台灣 Readmoo Kobo 2026', 'Amazon KDP ebook royalty 70% 35% price $2.99 $9.99 delivery cost per MB list price requirements 2026 change'], date=D, found=True, note='找到 Readmoo 2026、2024 年產業調查與 KDP 新定價；沒有查到台灣自出版作者收入' + _K + '日本電子書市場。'),
+ 'book-royalties': dict(markets=['TW', 'US', 'GB'], queries=['113年臺灣出版產業調查報告 圖書出版 營業額 數位出版 電子書 占比 版稅率 文策院 2025 發布', '稿費 版稅 18萬元 免稅 所得稅法第4條第23款 執行業務所得 9B 必要費用 國稅局 2026'], date=D, found=True, note='找到產業規模與書價；官方版稅率、作者收入中位數沒有查到' + _K + '美國與英國作者收入調查。'),
+ 'paid-newsletter': dict(markets=['TW', 'US', 'JP'], queries=['Substack paid subscriptions 2026 million creators earning revenue writers app store fee 10%'], date=D, found=True, note='讀到 Sacra 研究資料；方格子條款沿用當日已讀來源。沒有查到台灣作者收入中位數' + _K + '美國 Substack 與日本 note。'),
+ 'research-reports': dict(markets=['TW', 'US'], queries=['證券投資顧問事業管理規則 訂閱 付費 個股分析 部落格 出版 一般性 證券投資顧問 定義 不特定人 金管會 證期局 問答', '金管會 訂閱制 付費 財經網紅 個股分析 非法投顧 判決 2026 會員 VIP 投顧執照 認定 一般性市場資訊'], date=D, found=True, note='找到法律條文與 2026 年判決；沒有查到金管會對付費文章的逐項問答，也沒有獨立研究者收入' + _K + 'Gartner 與 Forrester，均為企業財報。'),
+ 'notion-templates': dict(markets=['TW', 'US', 'GLOBAL'], queries=['Gumroad pricing official fees 10% + 50¢ Discover 30% payout minimum merchant of record Taiwan payout help'], date=D, found=True, note='讀到 Gumroad 撥款整理；Notion 官方英文說明頁本次讀取未獲授權，費率沿用站內先前來源；沒有查到台灣模板賣家收入' + _K + 'Thomas Frank 與 Easlo。'),
+ 'line-stickers': dict(markets=['TW', 'JP'], queries=['LINE Creators Market 收益分配 匯款申請 最低金額 1000日圓 匯款手續費 台灣 創作者 2026 規則', 'LINE 原創市集 台灣 創作者人數 2026 貼圖 平均銷售額 TOP10 累計 LINE Creators Market Taiwan'], date=D, found=True, note='找到官方匯款規則與 2025 年榜單；沒有查到台灣創作者總數與收入中位數' + _K + '日本創作者分潤。'),
+}

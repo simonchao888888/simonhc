@@ -92,7 +92,7 @@ R(id="website-templates", seed="網站模板", name="網站模板", en="Website 
          F("Envato", "2026/7/1 起作者費 50%", "freemius-envato-50")],
   scenario=None, stress=dict(drop=0.4, label="平台調整分潤"), drawdown="—",
   sources=["framer-creator", "webflow-template-95", "freemius-envato-50", "anps-envato-drop"], credibility="A", **C,
-  faq=[["哪個平台賣網站模板分潤最高？", "依公開資料，Framer 保留 100%、Webflow 95%，Envato 自 2026 年 7 月起為 50% 作者費。"]])
+  faq=[["哪個平台賣網站模板分潤最高？", "依公開資料，Framer 保留 100%、Webflow 95%，Envato 自 2026 年 7 月起由平台收取定價的 50%，作者拿另外 50%，還可能再扣預扣稅。"]])
 
 R(id="white-label-software", seed="白牌軟體", name="白牌軟體授權", en="White-Label Software", cat20="software",
   summary="把自有軟體授權給其他品牌冠名使用，收授權費與維護費；本質是 B2B 軟體銷售，需要客製、合約與長期支援。",

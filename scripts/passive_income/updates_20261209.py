@@ -27,7 +27,7 @@ def apply(entries):
         ['m101-digital-2026h2', 'tsb-richart-202608'])
     e['scenario']['timeLimited'] = True
     e['scenario']['promoEnd'] = '2027-04-01'
-    e['scenario']['grossBasis'] = '30 萬 × 3.5%（新戶優惠，活動至 2027/4/1；期滿後回到一般活儲利率）'
+    e['scenario']['grossBasis'] = '30 萬 × 3.5%（新戶優惠，活動至 2027/4/1；期滿後回到一般活儲利率）；這是年化換算，不是實領。12/21 起存到 4/1 共 101 天，約 2,905 元'
     log(e, '查核優惠額度（30 萬）與期限（至 2027/4/1）；限時優惠不列入正式排名')
 
     # 2 定存：臺銀牌告與大額利率
