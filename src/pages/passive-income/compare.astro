@@ -45,7 +45,7 @@ const axes = Object.keys(CQI_WEIGHTS).map((k) => CQI_LABELS[k]);
       ['經濟淨收益率', (d) => (d.m.yieldEcon != null ? fmtPct(d.m.yieldEcon) : '—')],
       ['稅後淨現金流／年', (d) => (d.m.netAfter != null ? fmtMoney(d.m.netAfter) : d.m.netPre != null ? fmtMoney(d.m.netPre) + '（稅前）' : '—')],
       ['每百萬淨現金流', (d) => (d.m.cse != null ? fmtMoney(d.m.cse) : '—')],
-      ['本金回收期', (d) => (!d.scenario ? '—' : d.scenario.principalRetained ? '本金仍在' : fmtYears(d.m.payback))],
+      ['本金回收期', (d) => (!d.scenario ? '—' : d.scenario.drawsPrincipal ? '會動用本金' : d.scenario.principalRetained ? '本金仍在' : fmtYears(d.m.payback))],
       ['壓力存續 CSI', (d) => (d.m.csi != null ? d.m.csi.toFixed(0) : '—')],
       ['壓力情境', (d) => d.stress?.label || '—'],
       ['本金風險', (d) => `${d.principalRisk}／5 ${L[d.principalRisk]}`], ['流動性', (d) => `${d.liquidity}／5 ${Q[d.liquidity]}`], ['被動程度', (d) => `${d.passivity}／5 ${P[d.passivity]}`],

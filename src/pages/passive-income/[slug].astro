@@ -260,7 +260,7 @@ const chartMeta = (unit: string) => `單位：${unit} ／ 資料期間：${perio
           <dl class="kv">
             <dt>經濟淨收益率</dt><dd>{m.yieldEcon != null ? fmtPct(m.yieldEcon) : '待查證'}</dd>
             <dt>淨收益（年）</dt><dd>{m.netAfter != null ? fmtMoney(m.netAfter) : m.netPre != null ? fmtMoney(m.netPre) : '待查證'}</dd>
-            <dt>回本期</dt><dd>{sc ? (sc.principalRetained ? '本金仍在' : fmtYears(m.payback)) : '—'}</dd>
+            <dt>回本期</dt><dd>{sc ? (sc.drawsPrincipal ? '會動用本金' : sc.principalRetained ? '本金仍在' : fmtYears(m.payback)) : '—'}</dd>
             <dt>CQI 現金流品質</dt><dd>{cqiText(m)}</dd>
             <dt>PI 被動程度</dt><dd>{Math.round(m.pi.score)}</dd>
             <dt>可複製性</dt><dd>{Math.round(rp.score)}</dd>
