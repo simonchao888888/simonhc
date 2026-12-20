@@ -254,7 +254,7 @@ CASES = [
    business_model='追蹤臺灣 50 指數，半年配息', asset_type='台股市值型 ETF', reporting_period='2003-06～2025-12（累積報酬）；2026-06（規模）', original_currency='TWD',
    source_type='基金公司數據（媒體整理）', evidence_type='E', source='a01-pocket-0050', src2='a01-ltn-0050',
    metrics=[M('total_return', 1348.93, '含息累積報酬', '成立時淨值', '2003-06～2025-12-31', note='元大投信資料'),
-            M('dividend_yield', 2.06, '2025 年配息 3.06 元', '股價', '2025'), M('cost_ratio', 0.08, '費用率', '基金資產', '2026-04')],
+            M('dividend_yield', 2.06, '2025 年配息 3.06 元', '股價', '2025', note='2025 年 6 月 1 拆 4，金額疑混有分割前後單位，不宜和現價相除'), M('cost_ratio', 0.08, '費用率', '基金資產', '2026-04')],
    calculation_method='累積報酬為投信公布值；年化約 12% 為媒體估算，本站不採用為數據。',
    case_limitations='台積電權重約五成以上，集中度高；過去 20 年台股表現不代表未來。',
    taiwan_applicability='台灣已有成熟市場', taiwan_notes='市值型 ETF 的收益主要來自股價成長，配息只佔小部分，「被動收入」需靠定期賣出或長期持有。'),

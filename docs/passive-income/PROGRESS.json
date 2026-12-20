@@ -13,7 +13,12 @@
   "sources_target6": 5
  },
  "reviewed_by_simon": 0,
- "page_chars": "未測（尚未建置）",
+ "page_chars": {
+  "min": 4849,
+  "median": 7473,
+  "max": 12044,
+  "measured": 209
+ },
  "global_cases": 461,
  "modes_intl_pending": 0
 }
