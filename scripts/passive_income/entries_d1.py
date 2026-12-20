@@ -78,7 +78,7 @@ R(id="commercial-paper", seed="短期票券", name="短期票券（商業本票�
          F("個人短票利息課稅", "10% 扣繳、不併入綜所稅、不適用儲蓄投資特別扣除", "etax-interest-wh", "2022-04-29")],
   scenario=dict(anchored=True, capital=1000000, capitalItems=[["票券本金", 1000000]], gross=17400,
     grossBasis="100 萬 × 1.74%（2026/11 30 天期 CP 次級市場月平均，假設全年滾續同利率）", costs=[], tax=dict(model="separate", rate=0.1), nhi=False,
-    nhiNote="分離課稅利息不另扣補充保費（待複核）", principalRetained=True, years=5),
+    nhiNote="短期票券利息列入補充保費，但 30 天一期的單次利息約 1,430 元，未達 2 萬元，所以不扣", principalRetained=True, years=5),
   stress=dict(drop=0.4, label="短期利率回落 40%（1.95% → 約 1.17%）"),
   drawdown="正常到期不虧損；發行與保證機構同時違約才會損失本金。",
   sources=["udn-cp-202606", "etax-interest-wh"], credibility="A",
