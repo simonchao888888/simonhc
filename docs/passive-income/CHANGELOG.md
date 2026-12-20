@@ -1,5 +1,26 @@
 # CHANGELOG
 
+## 2026-12-20 19:41 維護模式（第 2 次）
+- 進度：QA_FAILED 0 → 0、BLOCKED 0 → 0、HUMAN_REVIEW_REQUIRED 209 → 209；資金門檻未知 159 → 159。只改過時資訊，沒有派子代理重做已補強的頁。
+- 更新 20 頁：
+  - whole-unit-rental、suite-subletting、townhouse-split-rental、student-housing：補央行 2026/12/18 起的購屋貸款新規（第二戶取消成數上限但仍無寬限期；第三戶以上與法人 4 成）。前三頁的融資說明一併改寫。
+  - suite-subletting、room-rental、student-housing、co-living、townhouse-split-rental、sublease-master、public-interest-landlord：更正上一輪「已核定舊戶直接帶入」的說法。租約只到 2026/12/31 的舊戶不會自動帶入，要在 3 個月內補新約。
+  - labor-pension-monthly：把「免稅額以公告為準」改成實際金額（月領全年 89.4 萬元、一次領年資 ×20.6 萬元）與算例。
+  - commercial-annuity：補 2027 年贈與稅免稅額 273 萬元。
+  - us-stock-dividends、overseas-etf、us-treasury、bond-etf、high-yield-bond：確認 2027 年基本所得額免稅額維持 750 萬元。
+  - monthly-distribution-fund、multi-asset-fund、market-cap-etf：補 TISA 2.0 減稅草案的額度、提領限制與省稅試算。
+  - crypto-lending、crypto-staking：更新虛擬資產服務法施行時程。
+- 新增來源 12 個、事實 39 筆、案例 0 筆。網路查詢 29 次（單次上限 100）。
+- 示意圖：全站 209 張已稽核完（200 通過、9 通用示意），本次沒有目視複核或更換。
+- 重查後仍無結果：債券與債券 ETF 停徵證交稅延長案的三讀（12/31 到期前要再查）、郵局升息後新利率、租賃專法修正三讀、國保 2027 年費率。
+- 有期限，請留意：TISA 2.0 目標 2027/1/1，尚待行政院與立法院，結果出來後改上述 3 頁（patches/p_54.py 的 _T、_TA）。虛擬資產服務法預計 2027 年第 1 季施行。
+- 待人工複核：
+  - 央行規定讀的是法規轉載頁，沒有讀到央行官網本文；成數與聯合、新頭殼、工商時報的報導一致。
+  - 財政部公告頁的摘錄沒有列出 750 萬與 89.4 萬元的數字，金額取自聯合新聞網。
+  - 一般健保費率 2027 年維持 5.17%；補充保費費率 2.11% 是否沿用，沒有查到明文，頁面未改。
+  - TISA 基金是否包含 ETF，沒有查到說明。
+- 斷連結：外部網址的連線狀態仍為未測（網路白名單）。
+
 ## 2026-12-20 17:41 維護模式（第 1 次）
 - 進度：QA_FAILED 0 → 0、BLOCKED 0 → 0、HUMAN_REVIEW_REQUIRED 209 → 209；資金門檻未知 159 → 159。依第 8 步改查過時資訊，沒有派子代理重做已補強的頁。
 - 更新 8 頁：
