@@ -89,7 +89,7 @@ function proUsed() {
   return u;
 }
 const lockTag = '<span class="lock">PRO</span>';
-function needPro(why) { HL.upgrade(why); }
+function needPro(why) { HL.upgrade(HL.payOff() ? String(why).replace(/升級付費會員可[^。]*。|升級後即可匯出，或先移除這些設定。|；?付費會員不限框數[^。]*。/g, (m) => (m.startsWith('升級後') ? '請先移除這些設定再匯出。' : m[0] === '；' ? '。' : '')).replace(/付費/g, '進階') : why); }
 
 // ---------- 狀態 ----------
 const DEF = () => ({
@@ -1105,7 +1105,7 @@ $('#asrBtn').addEventListener('click', async () => {
     }
     $('#asrBarW').hidden = true;
     $('#asrStat').textContent = (asrCancel ? '已停止。' : '完成！') + (added ? `產生 ${added} 句字幕，可在下方逐句修改，或到「快剪」刪掉不要的句子。` : '沒有辨識到說話內容。');
-    if (limited) $('#asrNote').innerHTML = `免費會員每段影片只辨識前 1 分鐘。<a href="#" id="asrUp">升級付費會員</a>可辨識完整長度。`;
+    if (limited) $('#asrNote').innerHTML = HL.payOff() ? '免費會員每段影片只辨識前 1 分鐘。' : `免費會員每段影片只辨識前 1 分鐘。<a href="#" id="asrUp">升級付費會員</a>可辨識完整長度。`;
   } catch (e) {
     if (e) { console.error(e); $('#asrBarW').hidden = true; $('#asrStat').textContent = '辨識失敗：' + (e.stage ? e.message : e.message + '。手機記憶體不足時，可以改用「輕量」模式、分割成較短的片段，或改用貼上講稿。');
       $('#asrNote').textContent = [notes.join('；'), e.detail ? `（技術資訊：${e.stage || ''} ${String(e.detail).slice(0, 160)}）` : ''].filter(Boolean).join(' '); }
@@ -1130,7 +1130,7 @@ $('#cutText').addEventListener('click', (e) => {
   const s = e.target.closest('[data-sid]'); if (!s) return; const x = subById(s.dataset.sid); if (!x) return;
   const keepT = pos; x.del = !x.del; rebuild(); renderCut(); save();
   if (!x.del) { const t = toTL(x.clip, x.s); if (t != null) seek(t); } else seek(Math.min(keepT, total));
-  if (!plan().pro && x.del) toast('已刪除（預覽）。匯出剪好的版本需要付費會員');
+  if (!plan().pro && x.del) toast(HL.payOff() ? '已刪除（預覽）。匯出剪好的版本屬進階功能，尚未開放' : '已刪除（預覽）。匯出剪好的版本需要付費會員');
 });
 const FILLER = /^(嗯+|恩+|啊+|阿+|呃+|欸+|誒+|那個+|就是+|然後+|對+|喔+|哦+|噢+|額+|ㄜ+|唉+|好+|那+|這個+)$/;
 $('#fillerBtn').addEventListener('click', () => {
@@ -1163,7 +1163,7 @@ $('#silBtn').addEventListener('click', async () => {
     }
     rebuild(); renderCut(); renderClips(); save(); seek(0);
     toast(n ? `刪除 ${n} 處停頓，共 ${sec.toFixed(1)} 秒` : '沒有找到超過設定長度的停頓');
-    if (!plan().pro && n) toast('已刪除停頓（預覽）。匯出剪好的版本需要付費會員', 3500);
+    if (!plan().pro && n) toast(HL.payOff() ? '已刪除停頓（預覽）。匯出剪好的版本屬進階功能，尚未開放' : '已刪除停頓（預覽）。匯出剪好的版本需要付費會員', 3500);
   } catch (e) { $('#silStat').textContent = '分析失敗：' + e.message; }
   btn.disabled = false;
 });
@@ -1204,7 +1204,7 @@ $('#filters').addEventListener('click', (e) => {
 $('#adjReset').addEventListener('click', () => { S.adj = DEF().adj; syncFilter(); save(); });
 function syncFilter() {
   const pro = plan().pro;
-  $('#beautyTag').innerHTML = pro ? '' : '付費功能' + lockTag;
+  $('#beautyTag').innerHTML = pro ? '' : (HL.payOff() ? '進階功能（尚未開放）' : '付費功能') + lockTag;
   const bGate = (k) => (v) => { if (!pro && v > 0) { needPro('美顏修片（磨皮、美白）是付費功能。'); return false; } S.beauty[k] = v; };
   range('bSmooth', () => S.beauty.smooth, bGate('smooth'), pct); range('bWhite', () => S.beauty.white, bGate('white'), pct);
   range('adjB', () => S.adj.b, (v) => (S.adj.b = v), pct); range('adjC', () => S.adj.c, (v) => (S.adj.c = v), pct); range('adjS', () => S.adj.s, (v) => (S.adj.s = v), pct);
@@ -1371,12 +1371,12 @@ cmp.addEventListener('contextmenu', (e) => e.preventDefault());
 // ---------- 會員狀態 ----------
 HL.onChange((u) => {
   const P = plan();
-  $('#acctBtn').textContent = u ? (P.pro ? '付費會員' : '升級') : '登入';
+  $('#acctBtn').textContent = u ? (P.pro ? '付費會員' : HL.payOff() ? '會員' : '升級') : '登入';
   $('#planTag').textContent = !u ? '未登入・可先試剪，匯出前免費註冊' : P.pro ? '付費會員・影片不上傳' : '免費會員・影片不上傳';
   if (!P.pro) { if (S.q === 1080) S.q = 720; }
   syncUI();
 });
-$('#acctBtn').addEventListener('click', () => { if (!HL.user) HL.openAuth('login'); else if (!HL.isPro()) HL.upgrade(); else location.href = HL.url('/account/'); });
+$('#acctBtn').addEventListener('click', () => { if (!HL.user) HL.openAuth('login'); else if (!HL.isPro() && !HL.payOff()) HL.upgrade(); else location.href = HL.url('/account/'); });
 
 // ---------- 匯出 ----------
 let rec = null, sink = null, writeChain = Promise.resolve(), expCancel = false, outUrl = '', expMime = '';

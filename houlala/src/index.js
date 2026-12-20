@@ -39,8 +39,15 @@ async function hashPw(pw, saltHex) {
 function safeEq(a, b) { if (a.length !== b.length) return false; let d = 0; for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i); return d === 0; }
 
 // ---------- 限流（Cache API 計數，不寫資料庫）----------
+// edit.houlala.win 由另一個帳號的轉接 Worker 轉進來，cf-connecting-ip 會是 Cloudflare 的 Worker 固定位址；
+// 只有這個位址加上 cf-worker＝houlala.win（兩者都由 Cloudflare 寫入）時，才採用轉接程式帶來的訪客 IP，避免被假冒
+const WORKER_IP = '2a06:98c0:3600::103';
+const viaProxy = (request) => request.headers.get('cf-connecting-ip') === WORKER_IP && request.headers.get('cf-worker') === 'houlala.win';
+function clientIp(request) {
+  return (viaProxy(request) && request.headers.get('x-hl-client-ip')) || request.headers.get('cf-connecting-ip') || 'local';
+}
 async function limited(ctx, request, key, max, ttl) {
-  const ip = request.headers.get('cf-connecting-ip') || 'local';
+  const ip = clientIp(request);
   const k = new Request(`https://rl.houlala.internal/${key}/${await sha256(ip)}`);
   const prev = await caches.default.match(k);
   const n = prev ? +(await prev.text()) + 1 : 1;
@@ -89,7 +96,7 @@ function siteOf(env, request) { return env.SITE_URL || new URL(request.url).orig
 // ---------- 路由 ----------
 async function api(request, env, ctx) {
   const url = new URL(request.url), path = url.pathname, method = request.method;
-  if (path === '/api/health') return json({ ok: true });
+  if (path === '/api/health') return json({ ok: true, proxied: viaProxy(request) });
   if (!env.DB) return err('資料庫尚未綁定', 503);
   await ensureTables(env);
 

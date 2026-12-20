@@ -8,10 +8,8 @@
 - 資料庫：Cloudflare D1 `houlala`（資料表在第一次請求時自動建立）。
 
 ## 第一次上線（Simon 要做的事）
-1. **網址**：專屬網址是 `https://edit.houlala.win`（火辣辣品牌，不放在 simonhc.com 底下）。houlala.win 網域在另一個 Cloudflare 帳號（不是 `wrangler.toml` 的 `account_id`），自訂網域不能跨帳號綁定，所以要先接好 `edit.houlala.win` 再開放會員與付款（綠界通知會回傳到 `SITE_URL`）。建議把這個 Worker 部署到網域所在的帳號再綁自訂網域；若改用轉接 Worker，`src/index.js` 依 `cf-connecting-ip` 的登入限流會把所有人當成同一個 IP，要先調整。
-2. **部署方式擇一**：
-   - **A. GitHub Actions**（`.github/workflows/houlala-deploy.yml`）：在 GitHub repo 設定 Secret `CLOUDFLARE_API_TOKEN`（權限：Workers Scripts 編輯、D1 編輯）。之後 main 有 `houlala/` 變更就自動部署。
-   - **B. Cloudflare Workers Builds**：建立一個**新的** Worker，名稱填 `houlala-editor`，連結 GitHub repo，根目錄填 `/houlala`，正式分支選 `main`，部署指令 `npx wrangler deploy`。不要使用現有的 `houlala`。
+1. **網址**：`https://edit.houlala.win`。houlala.win 網域在 Chua0920 的 Cloudflare 帳號，程式在 simon.chao888 的帳號（已連 GitHub）。做法和官網相同：Chua0920 帳號的轉接 Worker `houlala-edit-proxy`（原始碼 `proxy/worker.js`，綁自訂網域 `edit.houlala.win`）轉到 `houlala-editor.simon-chao888.workers.dev`。平常更新剪輯工具不用動轉接 Worker。
+2. **部署**：simon.chao888 帳號的 Worker `houlala-editor` 用 Workers Builds 連結 GitHub，根目錄 `/houlala`，正式分支 `main`，部署指令 `npx wrangler deploy`，關閉預覽分支建置。不要使用現有的 `houlala`。（`.github/workflows/houlala-deploy.yml` 是備用方式，需要 Secret `CLOUDFLARE_API_TOKEN`。）
 3. **D1 資料庫**：`wrangler.toml` 沒填 `database_id`，部署時 wrangler 會自動建立名為 `houlala` 的資料庫。如果部署失敗、訊息說找不到資料庫：在 Cloudflare 儀表板 → D1 → 建立 `houlala`，把 ID 填到 `wrangler.toml` 的 `database_id`。
 4. **管理密碼（選用）**：Worker 設定 → 變數和機密 → 新增機密 `ADMIN_TOKEN`（或 GitHub Secret `HOULALA_ADMIN_TOKEN`）。用來手動開通會員：
    ```bash
@@ -20,7 +18,9 @@
    查看統計：`curl https://edit.houlala.win/api/admin/stats -H "authorization: Bearer <ADMIN_TOKEN>"`
 
 ## 綠界付款（正式收款）
-目前 `ECPAY_MODE = "stage"`：使用綠界公開的測試商店，付款頁是綠界測試環境，**不會真的扣款**，但測試付款會開通會員（方便驗證流程）。
+目前 `ECPAY_MODE = "off"`：付費方案未開放，網站隱藏價格與升級按鈕，付款 API 停用。檢查：`test/pay_off.mjs`。
+
+`"stage"`（只供本機測試，測試金鑰是公開的，**不可用在正式站**）：使用綠界公開的測試商店，付款頁是綠界測試環境，**不會真的扣款**，但測試付款會開通會員（方便驗證流程）。
 
 正式收款步驟：
 1. 申請綠界會員與金流服務（個人賣家或公司皆可），取得 MerchantID、HashKey、HashIV。

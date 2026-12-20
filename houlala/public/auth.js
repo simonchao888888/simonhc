@@ -8,6 +8,7 @@ const subs = [];
 HL.onChange = (f) => { subs.push(f); if (HL.loaded) f(HL.user); };
 const emit = () => subs.forEach((f) => { try { f(HL.user); } catch (e) { console.error(e); } });
 HL.isPro = () => HL.user?.plan === 'pro';
+HL.payOff = () => HL.cfg?.payMode === 'unavailable'; // 付費方案未開放：隱藏價格與升級入口
 
 // 預覽模式：網站還沒有後端（例如放在 simonhc.com 預覽）時，會員與付款在這支手機上模擬
 const DKEY = 'hl:demo-user';
@@ -41,7 +42,7 @@ HL.ready = fetch(HL.url('/api/config'), { credentials: 'same-origin' })
   .then((r) => (r.ok && /json/.test(r.headers.get('content-type') || '') ? r.json() : Promise.reject(0)))
   .then((j) => (HL.cfg = j))
   .catch(() => { HL.demo = true; HL.cfg = { price: 888, days: 365, payMode: 'demo', googleClientId: '', contact: '', operator: '' }; demoBanner(); })
-  .then(() => HL.refresh());
+  .then(() => { const on = !HL.payOff(); document.querySelectorAll('[data-pay]').forEach((el) => (el.hidden = (el.dataset.pay === 'on') !== on)); return HL.refresh(); });
 function demoBanner() {
   const m = document.createElement('meta'); m.name = 'robots'; m.content = 'noindex'; document.head.appendChild(m);
   const go = () => { const b = document.createElement('div'); b.id = 'hl-demo'; b.style.cssText = 'flex:none;background:#2f6fd6;color:#fff;font:700 11.5px/1.4 "Noto Sans TC",system-ui,sans-serif;text-align:center;padding:calc(env(safe-area-inset-top) + 3px) 8px 3px'; b.textContent = '預覽版：會員與付款為模擬，正式站 edit.houlala.win 上線後才會真的註冊、收款'; (document.querySelector('.app') || document.body).prepend(b); };
@@ -165,6 +166,10 @@ HL.featureTable = () => `<table><tr><th>功能</th><th>免費會員</th><th>付�
 HL.upgrade = (why = '', renew = false) => {
   const price = HL.cfg?.price || 888, days = HL.cfg?.days || 365;
   if (HL.isPro() && !renew) { HL.toast('你已經是付費會員'); return; }
+  if (HL.payOff()) { // 未開放時只說明，不出現價格與付款
+    const m = open(`<h3>進階功能尚未開放</h3><p>${why ? esc(why) + '<br>' : ''}目前先開放免費功能，進階功能開放時間會公布在網站上。</p><button class="b" id="hl-ok">知道了</button>`);
+    m.querySelector('#hl-ok').onclick = close; return;
+  }
   const m = open(`
     <h3>${renew ? '續約付費會員' : '升級付費會員'}</h3>
     ${why ? `<div class="why">${esc(why)}</div>` : ''}

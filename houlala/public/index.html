@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Houlala 網感剪輯｜手機打開網頁就能剪片：模板、自動字幕、文字快剪、去浮水印</title>
-<meta name="description" content="不用下載 App，手機打開網頁就能剪片。內建網感模板、自動辨識字幕、文字快剪、一鍵刪停頓、影片合併、去浮水印、濾鏡美顏。影片只在你的手機處理，不會上傳。免費使用，付費會員一年 888 元。">
+<meta name="description" content="不用下載 App，手機打開網頁就能剪片。內建網感模板、自動辨識字幕、文字快剪、一鍵刪停頓、影片合併、去浮水印、濾鏡美顏。影片只在你的手機處理，不會上傳。免費使用。">
 <link rel="canonical" href="https://edit.houlala.win/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://edit.houlala.win/">
@@ -42,6 +42,7 @@
 <section class="sec"><div class="w">
   <h2>剪片會用到的，都在這裡</h2>
   <p class="lead">參考熱門剪輯 App 的操作習慣，全部做在網頁裡</p>
+  <p class="lead" data-pay="off" hidden>目前先開放免費功能。以下介紹包含尚未開放的進階功能，免費可用的範圍請看<a href="#pricing">方案</a>。</p>
   <div class="grid">
     <div class="card"><div class="ic">🎬</div><h3>網感模板</h3><p>知識口播、房產開箱、Vlog、電影感、復古底片、快節奏卡點等 12 套，一鍵套用濾鏡、字幕、標題與特效。</p></div>
     <div class="card"><div class="ic">💬</div><h3>自動辨識字幕</h3><p>AI 語音辨識直接在手機上執行，自動產生繁體中文字幕與時間軸，可再逐句修改。</p></div>
@@ -57,7 +58,8 @@
 
 <section class="sec" id="pricing" style="background:#121318"><div class="w">
   <h2>簡單的方案</h2>
-  <p class="lead">免費就能用，需要更多再升級。付費不自動續扣。</p>
+  <p class="lead" data-pay="on" hidden>免費就能用，需要更多再升級。付費不自動續扣。</p>
+  <p class="lead" data-pay="off">目前開放免費會員，不收任何費用。</p>
   <div class="plans">
     <div class="plan">
       <h3>免費會員</h3>
@@ -72,12 +74,12 @@
         <li>內建背景音樂、10 種音效，可匯入自己的音樂</li>
         <li>字幕樣式、大標題、修剪、比例、速度</li>
         <li>去浮水印 1 個框（模糊／馬賽克）</li>
-        <li class="no">文字快剪、刪停頓可試用預覽，匯出需付費</li>
+        <li class="no">文字快剪、刪停頓可試用預覽，匯出屬進階功能</li>
       </ul>
       <a class="btn big" href="#" data-hl="register" data-hl-show="guest">免費註冊</a>
       <a class="btn big" href="app/" data-hl-show="user" hidden>開始剪輯</a>
     </div>
-    <div class="plan pro">
+    <div class="plan pro" data-pay="on" hidden>
       <h3>付費會員</h3>
       <div class="pr">NT$<span id="price">888</span> <small>／年</small></div>
       <p class="note">平均每月約 74 元，到期不自動扣款</p>
@@ -98,18 +100,18 @@
     </div>
   </div>
   <p class="test" id="testNote" hidden>付款系統目前是測試模式（綠界測試環境），不會真的扣款。</p>
-  <div style="overflow-x:auto"><table class="tbl" id="cmp"></table></div>
+  <div style="overflow-x:auto" data-pay="on" hidden><table class="tbl" id="cmp"></table></div>
   <p class="note" style="margin-top:12px;text-align:center">沒註冊也可以先試剪，匯出影片時再免費註冊。</p>
 </div></section>
 
 <section class="sec faq"><div class="w" style="max-width:760px">
   <h2>常見問題</h2>
-  <details><summary>影片會上傳到你們的伺服器嗎？</summary><p>不會。剪輯、字幕辨識、匯出都在你手機的瀏覽器裡完成，影片檔不會離開你的手機。我們只保存會員帳號與付款紀錄。</p></details>
+  <details><summary>影片會上傳到你們的伺服器嗎？</summary><p>不會。剪輯、字幕辨識、匯出都在你手機的瀏覽器裡完成，影片檔不會離開你的手機。我們只保存會員帳號資料。</p></details>
   <details><summary>支援哪些手機？</summary><p>建議使用 iPhone（iOS 17 以上 Safari）或 Android（最新版 Chrome）。較舊的手機可能無法使用自動字幕，或匯出較慢。</p></details>
   <details><summary>匯出要等多久？</summary><p>匯出是邊播放邊錄製，影片多長大約就要等多久（調快速度會比較快）。匯出時請保持畫面開著、不要切到其他 App。</p></details>
   <details><summary>自動字幕準確嗎？</summary><p>語音辨識模型會在第一次使用時下載到手機（標準約 80 MB、高精準約 250 MB），之後會快取。說話清楚、背景安靜時效果較好，辨識完可以逐句修改。</p></details>
-  <details><summary>可以用什麼方式付款？會自動續約嗎？</summary><p>透過綠界 ECPay 付款，可用信用卡、ATM 轉帳、超商代碼。一次付清一年，到期不會自動扣款，想續用再自行續約，剩餘天數會累加。</p></details>
-  <details><summary>可以退款嗎？</summary><p>付費會員是付款後立即開通的數位服務，依消費者保護法相關規定不適用七天猶豫期；但若因我們的問題導致無法使用，可依<a href="terms/">服務條款</a>申請退款。</p></details>
+  <details data-pay="on" hidden><summary>可以用什麼方式付款？會自動續約嗎？</summary><p>透過綠界 ECPay 付款，可用信用卡、ATM 轉帳、超商代碼。一次付清一年，到期不會自動扣款，想續用再自行續約，剩餘天數會累加。</p></details>
+  <details data-pay="on" hidden><summary>可以退款嗎？</summary><p>付費會員是付款後立即開通的數位服務，依消費者保護法相關規定不適用七天猶豫期；但若因我們的問題導致無法使用，可依<a href="terms/">服務條款</a>申請退款。</p></details>
   <details><summary>去浮水印可以用在別人的影片嗎？</summary><p>請只處理你自己拍攝、擁有著作權或已取得授權的影片。移除他人影片的浮水印再發布，可能侵害著作權。</p></details>
 </div></section>
 
