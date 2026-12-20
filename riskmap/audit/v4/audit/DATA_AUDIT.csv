@@ -256,7 +256,7 @@ lvr-RPVNMLPLOHKFFCM86CA,南投縣,2015-03-13,disclosed,residential,registry,ok,p
 nfa-N14L19B1,南投縣,2014-12-19,fire,residential,official+news,ok,pass,pass,pass,pass,pass,unknown,pass,pass,unknown,pass,pass,pass,pass,pass,pass,,https://data.gov.tw/dataset/13764
 nfa-N14I12T1,南投縣,2014-09-12,fire,unknown_use,official,ok,pass,pass,pass,pass,pass,unknown,pass,unknown,unknown,pass,pass,pass,pass,pass,pass,,https://data.gov.tw/dataset/13764
 nfa-N14G10D1,南投縣,2014-07-10,fire,unknown_use,official,ok,pass,pass,pass,pass,pass,unknown,pass,unknown,unknown,pass,pass,pass,pass,pass,pass,,https://data.gov.tw/dataset/13764
-nfa-N14F05J1,南投縣,2014-06-05,suicide,unknown_use,official,ok,pass,pass,pass,pass,pass,unknown,pass,unknown,unknown,pass,pass,pass,pass,pass,pass,,https://data.gov.tw/dataset/13764
+nfa-N14F05J1,南投縣,2014-06-05,suicide,non_residential,official+news,ok,pass,pass,pass,pass,pass,unknown,pass,pass,pass,pass,pass,pass,pass,pass,pass,,https://data.gov.tw/dataset/13764
 lvr-RPTNMLMLNHJFFCM78CA,南投縣,2014-05-05,disclosed,residential,registry,ok,pass,pass,pass,unknown,pass,pass,pass,pass,unknown,pass,unknown,pass,pass,pass,pass,,https://lvr.land.moi.gov.tw/
 lvr-RPWNMLNKNHJFFBM98CA,南投縣,2014-04-17,disclosed,residential,registry,ok,pass,pass,pass,unknown,pass,pass,pass,pass,unknown,pass,unknown,pass,pass,pass,pass,,https://lvr.land.moi.gov.tw/
 nfa-N14D06L1,南投縣,2014-04-06,fire,unknown_use,official,ok,pass,pass,pass,pass,pass,unknown,pass,unknown,unknown,pass,pass,pass,pass,pass,pass,,https://data.gov.tw/dataset/13764
@@ -264,6 +264,7 @@ nfa-N14C30O1,南投縣,2014-03-30,suicide,unknown_use,official,ok,pass,pass,pass
 nfa-N14B27B1,南投縣,2014-02-27,fire,unknown_use,official,ok,pass,pass,pass,pass,pass,unknown,pass,unknown,unknown,pass,pass,pass,pass,pass,pass,,https://data.gov.tw/dataset/13764
 nfa-N13K20U1,南投縣,2013-11-20,fire,unknown_use,official,ok,pass,pass,pass,pass,pass,unknown,pass,unknown,unknown,pass,pass,pass,pass,pass,pass,,https://data.gov.tw/dataset/13764
 nfa-N13K17K1,南投縣,2013-11-16,fire,unknown_use,official,warn,pass,pass,pass,warn,pass,unknown,pass,unknown,unknown,pass,unknown,pass,pass,pass,pass,日期一致性：官方案件編號內含日期為 2013-11-17，與資料集的發生日期欄不同；這是官方資料本身的差異，本站採日期欄，待向消防署查證,https://data.gov.tw/dataset/13764
+tw-2013-06-puli-home-neighbor,南投縣,2013-06,homicide,residential,news,warn,pass,pass,unknown,warn,pass,unknown,pass,pass,unknown,pass,warn,pass,pass,pass,pass,日期一致性：只知道月份；原因是否仍屬初步調查：依報導時的偵查或起訴階段，未追蹤判決,https://www.chinatimes.com/realtimenews/20130628002752-260402
 nfa-N13E20V1,南投縣,2013-05-20,fire,unknown_use,official,ok,pass,pass,pass,pass,pass,unknown,pass,unknown,unknown,pass,pass,pass,pass,pass,pass,,https://data.gov.tw/dataset/13764
 lvr-RPSNMLMLNHIFFBM48CA,南投縣,2013-05-13,disclosed,residential,registry,ok,pass,pass,pass,unknown,pass,pass,pass,pass,unknown,pass,unknown,pass,pass,pass,pass,,https://lvr.land.moi.gov.tw/
 nfa-N13C23L1,南投縣,2013-03-23,fire,non_residential,official,ok,pass,pass,pass,pass,pass,unknown,pass,pass,unknown,pass,pass,pass,pass,pass,pass,,https://data.gov.tw/dataset/13764
@@ -343,6 +344,7 @@ nfa-O13L02T1,雲林縣,2013-12-02,fire,unknown_use,official,ok,pass,pass,pass,pa
 lvr-RPXNMLPKJIIFFAP56DA,雲林縣,2013-10-25,disclosed,residential,registry,ok,pass,pass,pass,unknown,pass,pass,pass,pass,unknown,pass,unknown,pass,pass,pass,pass,,https://lvr.land.moi.gov.tw/
 nfa-O13D18G1,雲林縣,2013-04-18,fire,unknown_use,official,ok,pass,pass,pass,pass,pass,unknown,pass,unknown,unknown,pass,unknown,pass,pass,pass,pass,,https://data.gov.tw/dataset/13764
 nfa-O13B28V1,雲林縣,2013-02-28,fire,unknown_use,official,ok,pass,pass,pass,pass,pass,unknown,pass,unknown,unknown,pass,pass,pass,pass,pass,pass,,https://data.gov.tw/dataset/13764
+tw-2013-01-huwei-dexin-rental-four,雲林縣,2013-01-26,suicide,residential,news,warn,pass,pass,unknown,pass,pass,pass,pass,pass,unknown,pass,warn,pass,pass,pass,pass,原因是否仍屬初步調查：依媒體報導的初步調查,https://www.chinatimes.com/newspapers/20130127000659-260102
 tw-2026-12-keelung-rental-two,基隆市,2026-12-01,other,residential,news,warn,pass,pass,unknown,pass,pass,unknown,pass,pass,unknown,pass,warn,pass,pass,pass,pass,原因是否仍屬初步調查：依媒體報導的初步調查,https://www.mirrormedia.mg/story/20261201edi021
 tw-2026-11-keelung-home-fall,基隆市,2026-11-02,other,residential,news,warn,pass,pass,unknown,pass,pass,unknown,pass,pass,unknown,pass,warn,pass,pass,pass,pass,原因是否仍屬初步調查：依媒體報導的初步調查,https://news.tvbs.com.tw/local/4044798
 nfan-21974,基隆市,2026-09-25,fire,residential,official,ok,pass,pass,pass,pass,pass,pass,pass,pass,unknown,pass,unknown,pass,pass,pass,pass,,https://www.nfa.gov.tw/cht/index.php?code=list&flag=detail&ids=22&article_id=21974
@@ -396,8 +398,13 @@ nfa-C15D21V1,基隆市,2015-04-21,fire,unknown_use,official,ok,pass,pass,pass,pa
 nfa-C15B26X1,基隆市,2015-02-26,fire,unknown_use,official,ok,pass,pass,pass,pass,pass,pass,pass,unknown,unknown,pass,pass,pass,pass,pass,pass,,https://data.gov.tw/dataset/13764
 lvr-RPROMLKKMHKFFCC37CA,基隆市,2015-01-23,disclosed,residential,registry,ok,pass,pass,pass,unknown,pass,pass,pass,pass,unknown,pass,unknown,pass,pass,pass,pass,,https://lvr.land.moi.gov.tw/
 nfa-C14F15E1,基隆市,2014-06-15,suicide,unknown_use,official,ok,pass,pass,pass,pass,pass,unknown,pass,unknown,unknown,pass,pass,pass,pass,pass,pass,,https://data.gov.tw/dataset/13764
+tw-2013-09-keelung-home-three,基隆市,2013-09-20,other,residential,news,warn,pass,pass,unknown,pass,pass,unknown,pass,pass,unknown,pass,warn,pass,pass,pass,pass,原因是否仍屬初步調查：依媒體報導的初步調查,https://www.chinatimes.com/realtimenews/20130920002974-260402
+tw-2013-06-keelung-ren2-rooftop,基隆市,2013-06-25,other,residential,news,warn,pass,pass,unknown,pass,pass,pass,pass,pass,unknown,pass,warn,pass,pass,pass,pass,原因是否仍屬初步調查：依媒體報導的初步調查,https://news.ltn.com.tw/news/society/paper/691440
 nfa-C13B18M1,基隆市,2013-02-18,fire,unknown_use,official,ok,pass,pass,pass,pass,pass,unknown,pass,unknown,unknown,pass,pass,pass,pass,pass,pass,,https://data.gov.tw/dataset/13764
-nfa-C13A24X1,基隆市,2013-01-24,fire,unknown_use,official,ok,pass,pass,pass,pass,pass,unknown,pass,unknown,unknown,pass,pass,pass,pass,pass,pass,,https://data.gov.tw/dataset/13764
+nfa-C13A24X1,基隆市,2013-01-24,fire,residential,official+news,ok,pass,pass,pass,pass,pass,pass,pass,pass,unknown,pass,pass,pass,pass,pass,pass,,https://data.gov.tw/dataset/13764
+tw-2013-01-keelung-home-bedroom,基隆市,2013-01-07,other,residential,news,warn,pass,pass,unknown,pass,pass,unknown,pass,pass,unknown,pass,warn,pass,pass,pass,pass,原因是否仍屬初步調查：依媒體報導的初步調查,https://www.chinatimes.com/newspapers/20130108000424-260106
+tw-2012-07-nuannuan-yuanyuan-rental-two,基隆市,2012-07-28,suicide,residential,news,warn,pass,pass,unknown,pass,pass,pass,pass,pass,unknown,pass,warn,pass,pass,pass,pass,原因是否仍屬初步調查：依媒體報導的初步調查,https://news.ltn.com.tw/news/society/paper/603047
+tw-2002-07-keelung-home-arson-three,基隆市,2002-07-11,fire,residential,news,warn,pass,pass,unknown,pass,pass,unknown,pass,pass,unknown,pass,warn,pass,pass,pass,pass,原因是否仍屬初步調查：依媒體報導的初步調查,https://www.chinatimes.com/realtimenews/20130419005579-260503
 tw-2026-12-beitou-zhonghe-fire,台北市,2026-12-18,fire,residential,news,warn,pass,pass,unknown,pass,pass,pass,pass,pass,unknown,pass,warn,pass,pass,pass,pass,原因是否仍屬初步調查：依媒體報導的初步調查,https://www.cna.com.tw/news/asoc/202612180189.aspx
 tw-2026-12-wenshan-xinglong-rental-two,台北市,2026-12-17,other,residential,news,warn,pass,pass,unknown,pass,pass,pass,pass,pass,unknown,pass,warn,pass,pass,pass,pass,原因是否仍屬初步調查：依媒體報導的初步調查,https://news.ltn.com.tw/news/society/breakingnews/5676356
 tw-2026-09-neihu-wenhu-fall,台北市,2026-09-25,other,non_residential,news,warn,pass,pass,unknown,pass,pass,pass,pass,pass,pass,pass,warn,pass,pass,pass,pass,原因是否仍屬初步調查：依媒體報導的初步調查,https://www.ettoday.net/news/20260925/3244066.htm
@@ -949,6 +956,7 @@ nfa-H14A17C1,新北市,2014-01-17,fire,unknown_use,official,ok,pass,pass,pass,pa
 nfa-H14A01J1,新北市,2014-01-01,fire,unknown_use,official,ok,pass,pass,pass,pass,pass,unknown,pass,unknown,unknown,pass,pass,pass,pass,pass,pass,,https://data.gov.tw/dataset/13764
 nfa-H13L23E1,新北市,2013-12-23,fire,unknown_use,official,ok,pass,pass,pass,pass,pass,unknown,pass,unknown,unknown,pass,pass,pass,pass,pass,pass,,https://data.gov.tw/dataset/13764
 nfa-H13L20L1,新北市,2013-12-20,fire,unknown_use,official,ok,pass,pass,pass,pass,pass,unknown,pass,unknown,unknown,pass,pass,pass,pass,pass,pass,,https://data.gov.tw/dataset/13764
+tw-2013-12-yonghe-wenhua-rental,新北市,2013-12-12,homicide,residential,news,warn,pass,pass,unknown,pass,pass,pass,pass,pass,unknown,pass,warn,pass,pass,pass,pass,原因是否仍屬初步調查：依報導時的偵查或起訴階段，未追蹤判決,https://www.chinatimes.com/realtimenews/20131214000913-260503
 tw-2013-12-sanchong-renai-suite-two,新北市,2013-12-08,other,residential,news,warn,pass,pass,unknown,pass,pass,pass,pass,pass,unknown,pass,warn,pass,pass,pass,pass,原因是否仍屬初步調查：依媒體報導的初步調查,https://www.chinatimes.com/realtimenews/20131209000392-260503
 nfa-H13K09D1,新北市,2013-11-09,fire,unknown_use,official,ok,pass,pass,pass,pass,pass,unknown,pass,unknown,unknown,pass,pass,pass,pass,pass,pass,,https://data.gov.tw/dataset/13764
 nfa-H13K16K1,新北市,2013-11,fire,unknown_use,official,warn,pass,pass,pass,warn,pass,unknown,pass,unknown,unknown,pass,pass,pass,pass,pass,pass,日期一致性：只知道月份,https://data.gov.tw/dataset/13764
@@ -964,6 +972,7 @@ lvr-RPPNMLPLMHIFFHF28CA,新北市,2013-03-09,disclosed,residential,registry,ok,p
 nfa-H13B25S1,新北市,2013-02-25,fire,unknown_use,official,ok,pass,pass,pass,pass,pass,unknown,pass,unknown,unknown,pass,pass,pass,pass,pass,pass,,https://data.gov.tw/dataset/13764
 nfa-H13B21C1,新北市,2013-02-21,fire,unknown_use,official,ok,pass,pass,pass,pass,pass,unknown,pass,unknown,unknown,pass,pass,pass,pass,pass,pass,,https://data.gov.tw/dataset/13764
 lvr-RPSSMLKMJHIFFBF97EA,新北市,2012-12-31,disclosed,residential,registry,ok,pass,pass,pass,unknown,pass,pass,pass,pass,unknown,pass,unknown,pass,pass,pass,pass,,https://lvr.land.moi.gov.tw/
+tw-2012-07-zhonghe-guanghua-rental-two,新北市,2012-07-28,other,residential,news,warn,pass,pass,unknown,pass,pass,pass,pass,pass,unknown,pass,warn,pass,pass,pass,pass,原因是否仍屬初步調查：依媒體報導的初步調查,https://news.ltn.com.tw/news/society/paper/603047
 tw-2006-04-xizhi-home-three,新北市,2006-04-11,homicide,residential,news,warn,pass,pass,unknown,pass,pass,unknown,pass,pass,unknown,pass,warn,pass,pass,pass,pass,原因是否仍屬初步調查：依報導時的偵查或起訴階段，未追蹤判決,https://news.ltn.com.tw/news/society/paper/732740
 tw-2003-07-yonghe-hengfeng-co,新北市,2003-07,co,residential,news,warn,pass,pass,unknown,warn,pass,pass,pass,pass,unknown,pass,warn,pass,pass,pass,pass,日期一致性：只知道月份；原因是否仍屬初步調查：依媒體報導的初步調查,https://news.ltn.com.tw/news/society/paper/927438
 tw-1998-11-xindian-rosechina-rental-two,新北市,1998-11,homicide,residential,news,warn,pass,pass,unknown,warn,pass,pass,pass,pass,unknown,pass,warn,pass,pass,pass,pass,日期一致性：只知道月份；原因是否仍屬初步調查：依報導時的偵查或起訴階段，未追蹤判決,https://www.setn.com/news/181296
@@ -1019,8 +1028,10 @@ tw-2024-04-beitun-chongde6-mother,台中市,2024-04-10,homicide,residential,news
 nfa-E24D09I1,台中市,2024-04-09,fire,unknown_use,official,ok,pass,pass,pass,pass,pass,pass,pass,unknown,unknown,pass,pass,pass,pass,pass,pass,,https://data.gov.tw/dataset/13764
 tw-2024-03-wufeng-liufeng-dorm,台中市,2024-03-09,homicide,residential,news,warn,pass,pass,unknown,pass,pass,pass,pass,pass,unknown,pass,warn,pass,pass,pass,pass,原因是否仍屬初步調查：依報導時的偵查或起訴階段，未追蹤判決,https://udn.com/news/story/7321/9415729
 nfa-E24A29C1,台中市,2024-01-29,fire,unknown_use,official,ok,pass,pass,pass,pass,pass,pass,pass,unknown,unknown,pass,pass,pass,pass,pass,pass,,https://data.gov.tw/dataset/13764
+tw-2024-01-taichung-central-zhonghua-suite,台中市,2024-01-20,other,residential,news,warn,pass,pass,unknown,pass,pass,pass,pass,pass,unknown,pass,warn,pass,pass,pass,pass,原因是否仍屬初步調查：依媒體報導的初步調查,https://news.ltn.com.tw/news/society/breakingnews/4559147
 nfa-E24A10E2,台中市,2024-01-10,fire,unknown_use,official,ok,pass,pass,pass,pass,pass,pass,pass,unknown,unknown,pass,pass,pass,pass,pass,pass,,https://data.gov.tw/dataset/13764
 nfa-E23L21N1,台中市,2023-12-21,fire,unknown_use,official,ok,pass,pass,pass,pass,pass,pass,pass,unknown,unknown,pass,pass,pass,pass,pass,pass,,https://data.gov.tw/dataset/13764
+tw-2023-12-xitun-building-fall,台中市,2023-12-12,other,residential,news,warn,pass,pass,unknown,pass,pass,unknown,pass,pass,unknown,pass,warn,pass,pass,pass,pass,原因是否仍屬初步調查：依媒體報導的初步調查,https://news.ltn.com.tw/news/Taichung/breakingnews/4519132
 nfa-E23L01K1,台中市,2023-12-01,fire,unknown_use,official,ok,pass,pass,pass,pass,pass,pass,pass,unknown,unknown,pass,pass,pass,pass,pass,pass,,https://data.gov.tw/dataset/13764
 nfa-E23K17E1,台中市,2023-11-17,fire,unknown_use,official,ok,pass,pass,pass,pass,pass,pass,pass,unknown,unknown,pass,pass,pass,pass,pass,pass,,https://data.gov.tw/dataset/13764
 nfa-E23K16L3,台中市,2023-11-16,fire,unknown_use,official,ok,pass,pass,pass,pass,pass,pass,pass,unknown,unknown,pass,pass,pass,pass,pass,pass,,https://data.gov.tw/dataset/13764
@@ -1259,7 +1270,7 @@ nfa-E14B13A1,台中市,2014-02-13,fire,unknown_use,official,ok,pass,pass,pass,pa
 nfa-E14B10C1,台中市,2014-02-10,fire,unknown_use,official,ok,pass,pass,pass,pass,pass,unknown,pass,unknown,unknown,pass,pass,pass,pass,pass,pass,,https://data.gov.tw/dataset/13764
 nfa-E14A24K1,台中市,2014-01-24,fire,unknown_use,official,ok,pass,pass,pass,pass,pass,unknown,pass,unknown,unknown,pass,pass,pass,pass,pass,pass,,https://data.gov.tw/dataset/13764
 nfa-E14A16N1,台中市,2014-01-16,fire,unknown_use,official,ok,pass,pass,pass,pass,pass,unknown,pass,unknown,unknown,pass,pass,pass,pass,pass,pass,,https://data.gov.tw/dataset/13764
-nfa-E13L30C1,台中市,2013-12-30,fire,unknown_use,official,ok,pass,pass,pass,pass,pass,unknown,pass,unknown,unknown,pass,pass,pass,pass,pass,pass,,https://data.gov.tw/dataset/13764
+nfa-E13L30C1,台中市,2013-12-30,fire,residential,official+news,ok,pass,pass,pass,pass,pass,pass,pass,pass,unknown,pass,pass,pass,pass,pass,pass,,https://data.gov.tw/dataset/13764
 nfa-E13K18D1,台中市,2013-11-18,suicide,unknown_use,official,ok,pass,pass,pass,pass,pass,unknown,pass,unknown,unknown,pass,pass,pass,pass,pass,pass,,https://data.gov.tw/dataset/13764
 lvr-RPVNMLMKRHIFFGL86CA,台中市,2013-07-31,disclosed,residential,registry,ok,pass,pass,pass,unknown,pass,pass,pass,pass,unknown,pass,unknown,pass,pass,pass,pass,,https://lvr.land.moi.gov.tw/
 nfa-E13G26E1,台中市,2013-07-26,fire,unknown_use,official,ok,pass,pass,pass,pass,pass,unknown,pass,unknown,unknown,pass,unknown,pass,pass,pass,pass,,https://data.gov.tw/dataset/13764
@@ -1430,12 +1441,14 @@ nfa-G14F06E1,台南市,2014-06-06,fire,unknown_use,official,ok,pass,pass,pass,pa
 nfa-G14E21R1,台南市,2014-05-21,fire,unknown_use,official,ok,pass,pass,pass,pass,pass,unknown,pass,unknown,unknown,pass,pass,pass,pass,pass,pass,,https://data.gov.tw/dataset/13764
 nfa-G14D26Y1,台南市,2014-04-26,fire,unknown_use,official,ok,pass,pass,pass,pass,pass,unknown,pass,unknown,unknown,pass,pass,pass,pass,pass,pass,,https://data.gov.tw/dataset/13764
 lvr-RPOOMLNKJIIFFAD96DA,台南市,2014-02-07,disclosed,residential,registry,ok,pass,pass,pass,unknown,pass,pass,pass,pass,unknown,pass,unknown,pass,pass,pass,pass,,https://lvr.land.moi.gov.tw/
+tw-2013-12-jiangjun-home,台南市,2013-12-25,other,residential,news,warn,pass,pass,unknown,pass,pass,unknown,pass,pass,unknown,pass,warn,pass,pass,pass,pass,原因是否仍屬初步調查：依媒體報導的初步調查,https://www.chinatimes.com/realtimenews/20131225004591-260402
 nfa-G13K19F1,台南市,2013-11-19,fire,unknown_use,official,ok,pass,pass,pass,pass,pass,unknown,pass,unknown,unknown,pass,pass,pass,pass,pass,pass,,https://data.gov.tw/dataset/13764
 nfa-G13K17G1,台南市,2013-11-17,suicide,unknown_use,official,ok,pass,pass,pass,pass,pass,unknown,pass,unknown,unknown,pass,pass,pass,pass,pass,pass,,https://data.gov.tw/dataset/13764
 nfa-G13J11D1,台南市,2013-10-11,suicide,unknown_use,official,ok,pass,pass,pass,pass,pass,unknown,pass,unknown,unknown,pass,pass,pass,pass,pass,pass,,https://data.gov.tw/dataset/13764
 nfa-G13J08W1,台南市,2013-10-08,fire,unknown_use,official,ok,pass,pass,pass,pass,pass,unknown,pass,unknown,unknown,pass,pass,pass,pass,pass,pass,,https://data.gov.tw/dataset/13764
 nfa-G13H21V1,台南市,2013-08-21,fire,unknown_use,official,ok,pass,pass,pass,pass,pass,unknown,pass,unknown,unknown,pass,pass,pass,pass,pass,pass,,https://data.gov.tw/dataset/13764
 nfa-G13G28V1,台南市,2013-07-28,fire,unknown_use,official,ok,pass,pass,pass,pass,pass,unknown,pass,unknown,unknown,pass,unknown,pass,pass,pass,pass,,https://data.gov.tw/dataset/13764
+tw-2013-06-tainan-wanli-home,台南市,2013-06-20,homicide,residential,news,warn,pass,pass,unknown,pass,pass,pass,pass,pass,unknown,pass,warn,pass,pass,pass,pass,原因是否仍屬初步調查：依報導時的偵查或起訴階段，未追蹤判決,https://www.chinatimes.com/newspapers/20130621000896-260106
 nfa-G13F11D1,台南市,2013-06-11,fire,unknown_use,official,ok,pass,pass,pass,pass,pass,unknown,pass,unknown,unknown,pass,pass,pass,pass,pass,pass,,https://data.gov.tw/dataset/13764
 nfa-G13C04V1,台南市,2013-03-04,suicide,unknown_use,official,ok,pass,pass,pass,pass,pass,unknown,pass,unknown,unknown,pass,pass,pass,pass,pass,pass,,https://data.gov.tw/dataset/13764
 nfa-G13A16F1,台南市,2013-01-16,fire,unknown_use,official,ok,pass,pass,pass,pass,pass,unknown,pass,unknown,unknown,pass,pass,pass,pass,pass,pass,,https://data.gov.tw/dataset/13764
@@ -1659,17 +1672,20 @@ lvr-RPXOMLKMIIJFFDH38CA,桃園市,2014-09-15,disclosed,residential,registry,ok,p
 tw-2014-06-yangmei-zhongshan-n2-house-two,桃園市,2014-06-28,homicide,residential,news,warn,pass,pass,unknown,pass,pass,pass,pass,pass,unknown,pass,warn,pass,pass,pass,pass,原因是否仍屬初步調查：依報導時的偵查或起訴階段，未追蹤判決,https://www.chinatimes.com/realtimenews/20140628003599-260402
 nfa-I14C30T1,桃園市,2014-03-30,fire,unknown_use,official,ok,pass,pass,pass,pass,pass,unknown,pass,unknown,unknown,pass,pass,pass,pass,pass,pass,,https://data.gov.tw/dataset/13764
 lvr-RPVOMLKLLHJFFBH28EA,桃園市,2014-01-25,disclosed,residential,registry,ok,pass,pass,pass,unknown,pass,pass,pass,pass,unknown,pass,unknown,pass,pass,pass,pass,,https://lvr.land.moi.gov.tw/
-nfa-I13L12F1,桃園市,2013-12-12,fire,unknown_use,official,ok,pass,pass,pass,pass,pass,unknown,pass,unknown,unknown,pass,pass,pass,pass,pass,pass,,https://data.gov.tw/dataset/13764
+nfa-I13L12F1,桃園市,2013-12-12,fire,residential,official+news,ok,pass,pass,pass,pass,pass,pass,pass,pass,unknown,pass,pass,pass,pass,pass,pass,,https://data.gov.tw/dataset/13764
 nfa-I13L01H1,桃園市,2013-12-01,fire,unknown_use,official,ok,pass,pass,pass,pass,pass,unknown,pass,unknown,unknown,pass,pass,pass,pass,pass,pass,,https://data.gov.tw/dataset/13764
 lvr-RPSPMLNLKIIFFEH38CA,桃園市,2013-11-12,disclosed,unknown_use,registry,ok,pass,pass,pass,unknown,pass,pass,pass,unknown,unknown,pass,unknown,pass,pass,pass,pass,,https://lvr.land.moi.gov.tw/
 nfa-I13J10H1,桃園市,2013-10-10,fire,unknown_use,official,ok,pass,pass,pass,pass,pass,unknown,pass,unknown,unknown,pass,pass,pass,pass,pass,pass,,https://data.gov.tw/dataset/13764
 tw-2013-09-bade-home-mother,桃園市,2013-09,homicide,residential,news,warn,pass,pass,unknown,warn,pass,unknown,pass,pass,unknown,pass,warn,pass,pass,pass,pass,日期一致性：只知道月份；原因是否仍屬初步調查：依報導時的偵查或起訴階段，未追蹤判決,https://www.chinatimes.com/realtimenews/20140521004077-260402
+tw-2013-09-pingzhen-rental-building,桃園市,2013-09,homicide,residential,news,warn,pass,pass,unknown,warn,pass,pass,pass,pass,unknown,pass,warn,pass,pass,pass,pass,日期一致性：只知道月份；原因是否仍屬初步調查：依報導時的偵查或起訴階段，未追蹤判決,https://www.chinatimes.com/newspapers/20131009000439-260106
 tw-2013-08-bade-jieshou2-house,桃園市,2013-08-21,other,residential,news,warn,pass,pass,unknown,pass,pass,pass,pass,pass,unknown,pass,warn,pass,pass,pass,pass,原因是否仍屬初步調查：依媒體報導的初步調查,https://www.setn.com/news.aspx?newsid=1346041
+tw-2013-08-zhongli-zhongfeng-suite,桃園市,2013-08-01,homicide,residential,news,warn,pass,pass,unknown,pass,pass,pass,pass,pass,unknown,pass,warn,pass,pass,pass,pass,原因是否仍屬初步調查：依報導時的偵查或起訴階段，未追蹤判決,https://www.chinatimes.com/realtimenews/20130803002414-260402
 tw-2013-08-taoyuan-home-mother,桃園市,2013-08,homicide,residential,news,warn,pass,pass,unknown,warn,pass,unknown,pass,pass,unknown,pass,warn,pass,pass,pass,pass,日期一致性：只知道月份；原因是否仍屬初步調查：依報導時的偵查或起訴階段，未追蹤判決,https://www.chinatimes.com/newspapers/20140814000493-260107
 nfa-I13F16B1,桃園市,2013-06-16,fire,unknown_use,official,ok,pass,pass,pass,pass,pass,unknown,pass,unknown,unknown,pass,pass,pass,pass,pass,pass,,https://data.gov.tw/dataset/13764
 lvr-RPWTMLOKOHIFFAH09CA,桃園市,2013-05-19,disclosed,residential,registry,ok,pass,pass,pass,unknown,pass,pass,pass,pass,unknown,pass,unknown,pass,pass,pass,pass,,https://lvr.land.moi.gov.tw/
 nfa-I13D08A1,桃園市,2013-04-08,fire,unknown_use,official,ok,pass,pass,pass,pass,pass,unknown,pass,unknown,unknown,pass,pass,pass,pass,pass,pass,,https://data.gov.tw/dataset/13764
 lvr-RPSPMLMLJHIFFEH08CA,桃園市,2012-12-19,disclosed,residential,registry,warn,pass,pass,pass,unknown,pass,pass,pass,pass,unknown,warn,unknown,pass,pass,pass,pass,死亡結果確認：備註用語為疑似、傳聞或不明確,https://lvr.land.moi.gov.tw/
+tw-2007-02-yangmei-wenhua-suite-two,桃園市,2007-02-10,homicide,residential,news,warn,pass,pass,unknown,pass,pass,pass,pass,pass,unknown,pass,warn,pass,pass,pass,pass,原因是否仍屬初步調查：依報導時的偵查或起訴階段，未追蹤判決,https://news.ltn.com.tw/news/society/paper/115924
 tw-2026-09-tongxiao-home-brother,苗栗縣,2026-09-22,homicide,residential,news,warn,pass,pass,unknown,pass,pass,unknown,pass,pass,unknown,pass,warn,pass,pass,pass,pass,原因是否仍屬初步調查：依報導時的偵查或起訴階段，未追蹤判決,https://www.cna.com.tw/news/asoc/202609220046.aspx
 tw-2026-03-houlong-fire,苗栗縣,2026-03-21,fire,unknown_use,news,warn,pass,pass,unknown,pass,pass,unknown,pass,pass,unknown,pass,warn,pass,pass,pass,pass,原因是否仍屬初步調查：依媒體報導的初步調查,https://udn.com/news/story/7320/9395196
 tw-2025-11-miaoli-fuxing-elder,苗栗縣,2025-11-24,homicide,residential,news,warn,pass,pass,unknown,pass,pass,pass,pass,pass,unknown,pass,warn,pass,pass,pass,pass,原因是否仍屬初步調查：依報導時的偵查或起訴階段，未追蹤判決,https://www.cna.com.tw/news/asoc/202511250354.aspx
@@ -1842,6 +1858,7 @@ tw-2014-04-chiayi-county-home,嘉義縣,2014-04-23,other,residential,news,warn,p
 nfa-P14D17C1,嘉義縣,2014-04-17,fire,unknown_use,official,ok,pass,pass,pass,pass,pass,unknown,pass,unknown,unknown,pass,unknown,pass,pass,pass,pass,,https://data.gov.tw/dataset/13764
 tw-2014-02-dalin-guoxi-home,嘉義縣,2014-02-28,homicide,residential,news,warn,pass,pass,unknown,pass,pass,unknown,pass,pass,unknown,pass,warn,pass,pass,pass,pass,原因是否仍屬初步調查：依報導時的偵查或起訴階段，未追蹤判決,https://news.ltn.com.tw/news/society/paper/758293
 nfa-P14A10J1,嘉義縣,2014-01-10,fire,unknown_use,official,ok,pass,pass,pass,pass,pass,unknown,pass,unknown,unknown,pass,pass,pass,pass,pass,pass,,https://data.gov.tw/dataset/13764
+tw-2013-11-zhongpu-shilong-home,嘉義縣,2013-11,other,residential,news,warn,pass,pass,unknown,warn,pass,unknown,pass,pass,unknown,pass,warn,pass,pass,pass,pass,日期一致性：只知道月份；原因是否仍屬初步調查：依媒體報導的初步調查,https://www.chinatimes.com/realtimenews/20131114005141-260402
 nfa-P13B26E1,嘉義縣,2013-02-26,fire,unknown_use,official,ok,pass,pass,pass,pass,pass,unknown,pass,unknown,unknown,pass,pass,pass,pass,pass,pass,,https://data.gov.tw/dataset/13764
 nfa-P13B04D1,嘉義縣,2013-02-04,fire,unknown_use,official,ok,pass,pass,pass,pass,pass,unknown,pass,unknown,unknown,pass,pass,pass,pass,pass,pass,,https://data.gov.tw/dataset/13764
 tw-2026-10-kinmen-rental-death,金門縣,2026-10,other,residential,news,warn,pass,pass,unknown,warn,pass,unknown,pass,pass,unknown,pass,warn,pass,pass,pass,pass,日期一致性：只知道月份；原因是否仍屬初步調查：依媒體報導的初步調查,https://news.pts.org.tw/article/835047
@@ -1922,6 +1939,7 @@ nfa-B23I08I1,高雄市,2023-09-08,fire,unknown_use,official,ok,pass,pass,pass,pa
 lvr-RPSNMLSKRHIGFDE98DA,高雄市,2023-09-08,disclosed,residential,registry,ok,pass,pass,pass,unknown,pass,pass,pass,pass,unknown,pass,unknown,pass,pass,pass,pass,,https://lvr.land.moi.gov.tw/
 lvr-RPOPMLMKIIIGFFE57DA,高雄市,2023-09-04,disclosed,residential,registry,ok,pass,pass,pass,unknown,pass,pass,pass,pass,unknown,pass,unknown,pass,pass,pass,pass,,https://lvr.land.moi.gov.tw/
 nfa-B23H28O1,高雄市,2023-08-28,suicide,unknown_use,official,ok,pass,pass,pass,pass,pass,pass,pass,unknown,unknown,pass,pass,pass,pass,pass,pass,,https://data.gov.tw/dataset/13764
+tw-2023-08-fengshan-leyuan-house-two,高雄市,2023-08-27,other,residential,news,warn,pass,pass,unknown,pass,pass,pass,pass,pass,unknown,pass,warn,pass,pass,pass,pass,原因是否仍屬初步調查：依媒體報導的初步調查,https://news.ltn.com.tw/news/society/breakingnews/4409892
 lvr-RPVOMLNKRHIGFEE98DA,高雄市,2023-08-02,disclosed,residential,registry,ok,pass,pass,pass,unknown,pass,pass,pass,pass,unknown,pass,unknown,pass,pass,pass,pass,,https://lvr.land.moi.gov.tw/
 tw-2023-07-qianzhen-atrium-fall,高雄市,2023-07-26,other,non_residential,news,warn,pass,pass,unknown,pass,pass,unknown,pass,pass,pass,pass,warn,pass,pass,pass,pass,原因是否仍屬初步調查：依媒體報導的初步調查,https://www.ettoday.net/news/20230726/2547478.htm
 tw-2023-06-lingya-xinguang-fall,高雄市,2023-06-01,other,non_residential,news,warn,pass,pass,unknown,pass,pass,pass,pass,pass,pass,pass,warn,pass,pass,pass,pass,原因是否仍屬初步調查：依媒體報導的初步調查,https://news.ltn.com.tw/news/society/breakingnews/4320230
@@ -2120,8 +2138,12 @@ lvr-RPUNMLQJKHJFFFE38DA,高雄市,2013-12-11,disclosed,residential,registry,ok,p
 nfa-B13K28X1,高雄市,2013-11-28,fire,unknown_use,official,ok,pass,pass,pass,pass,pass,unknown,pass,unknown,unknown,pass,pass,pass,pass,pass,pass,,https://data.gov.tw/dataset/13764
 lvr-RPROMLQLJIIFFDE97CA,高雄市,2013-11-12,disclosed,residential,registry,ok,pass,pass,pass,unknown,pass,pass,pass,pass,unknown,pass,unknown,pass,pass,pass,pass,,https://lvr.land.moi.gov.tw/
 nfa-B13I30G1,高雄市,2013-09-30,fire,unknown_use,official,ok,pass,pass,pass,pass,pass,unknown,pass,unknown,unknown,pass,pass,pass,pass,pass,pass,,https://data.gov.tw/dataset/13764
+tw-2013-09-sanmin-baoyang-apartment,高雄市,2013-09-16,other,residential,news,warn,pass,pass,unknown,pass,pass,pass,pass,pass,unknown,pass,warn,pass,pass,pass,pass,原因是否仍屬初步調查：依媒體報導的初步調查,https://news.ltn.com.tw/news/society/breakingnews/870357
+tw-2013-08-zuoying-home-mother,高雄市,2013-08-31,homicide,residential,news,warn,pass,pass,unknown,pass,pass,unknown,pass,pass,unknown,pass,warn,pass,pass,pass,pass,原因是否仍屬初步調查：依報導時的偵查或起訴階段，未追蹤判決,https://www.chinatimes.com/realtimenews/20130831002981-260402
 nfa-B13G29J1,高雄市,2013-07-29,fire,unknown_use,official,ok,pass,pass,pass,pass,pass,unknown,pass,unknown,unknown,pass,pass,pass,pass,pass,pass,,https://data.gov.tw/dataset/13764
+tw-2013-07-nanzi-building-fall,高雄市,2013-07-20,other,residential,news,warn,pass,pass,unknown,pass,pass,unknown,pass,pass,unknown,pass,warn,pass,pass,pass,pass,原因是否仍屬初步調查：依媒體報導的初步調查,https://www.chinatimes.com/realtimenews/20130720002634-260503
 tw-2013-04-daliao-datong-rental-two,高雄市,2013-04-29,homicide,residential,news,warn,pass,pass,unknown,pass,pass,pass,pass,pass,unknown,pass,warn,pass,pass,pass,pass,原因是否仍屬初步調查：依報導時的偵查或起訴階段，未追蹤判決,https://www.chinatimes.com/realtimenews/20130501000282-260503
+tw-2013-04-kaohsiung-yuying-suite,高雄市,2013-04-29,other,residential,news,warn,pass,pass,unknown,pass,pass,pass,pass,pass,unknown,pass,warn,pass,pass,pass,pass,原因是否仍屬初步調查：依媒體報導的初步調查,https://www.chinatimes.com/realtimenews/20130430000519-260503
 nfa-B13D20X1,高雄市,2013-04-20,fire,unknown_use,official,ok,pass,pass,pass,pass,pass,unknown,pass,unknown,unknown,pass,pass,pass,pass,pass,pass,,https://data.gov.tw/dataset/13764
 nfa-B13B19P1,高雄市,2013-02-19,fire,unknown_use,official,ok,pass,pass,pass,pass,pass,unknown,pass,unknown,unknown,pass,pass,pass,pass,pass,pass,,https://data.gov.tw/dataset/13764
 nfa-B13B10I2,高雄市,2013-02-10,fire,unknown_use,official,ok,pass,pass,pass,pass,pass,unknown,pass,unknown,unknown,pass,pass,pass,pass,pass,pass,,https://data.gov.tw/dataset/13764
@@ -2240,6 +2262,7 @@ nfa-D14I04C2,新竹市,2014-09-04,fire,unknown_use,official,ok,pass,pass,pass,pa
 nfa-D14F19X1,新竹市,2014-06-19,fire,unknown_use,official,ok,pass,pass,pass,pass,pass,unknown,pass,unknown,unknown,pass,pass,pass,pass,pass,pass,,https://data.gov.tw/dataset/13764
 lvr-RPOQMLNJKIIFFAO18CA,新竹市,2013-11-04,disclosed,residential,registry,warn,pass,pass,pass,unknown,warn,pass,pass,pass,unknown,pass,unknown,pass,pass,pass,pass,縣市及行政區一致性：原始資料的鄉鎮市區欄只有縣市名稱（新竹市、嘉義市），無法對應到區,https://lvr.land.moi.gov.tw/
 lvr-RPORMLTKJIHFFAO78CA,新竹市,2012-10-03,disclosed,residential,registry,warn,pass,pass,pass,unknown,warn,pass,pass,pass,unknown,pass,unknown,pass,pass,pass,pass,縣市及行政區一致性：原始資料的鄉鎮市區欄只有縣市名稱（新竹市、嘉義市），無法對應到區,https://lvr.land.moi.gov.tw/
+n-2012-06-neighbor-home,新竹市,2012-06,homicide,residential,news,warn,pass,pass,unknown,warn,pass,unknown,pass,pass,unknown,pass,warn,pass,pass,pass,pass,日期一致性：只知道月份；原因是否仍屬初步調查：依報導時的偵查或起訴階段，未追蹤判決,https://www.chinatimes.com/realtimenews/20130505002901-260503
 hc-2011-02-co,新竹市,2011-02-16,co,unknown_use,news,warn,pass,pass,unknown,pass,pass,unknown,pass,unknown,unknown,pass,warn,pass,pass,pass,pass,原因是否仍屬初步調查：依媒體報導的初步調查,https://www.chinatimes.com/newspapers/20110217000434-260107
 new-2010-04-jinshan11-fire,新竹市,2010-04-08,fire,residential,news,warn,pass,pass,unknown,pass,pass,unknown,pass,pass,unknown,pass,warn,pass,pass,pass,pass,原因是否仍屬初步調查：依媒體報導的初步調查,https://www.chinatimes.com/newspapers/20100409000900-260106
 new-2010-02-co-cases,新竹市,2010-02-22,co,unknown_use,news,warn,pass,pass,unknown,pass,pass,unknown,pass,unknown,unknown,pass,warn,pass,pass,pass,pass,原因是否仍屬初步調查：依媒體報導的初步調查,https://www.chinatimes.com/newspapers/20100223000594-260106
@@ -2280,6 +2303,7 @@ nfa-J16K20B1,新竹縣,2016-11-20,fire,unknown_use,official,ok,pass,pass,pass,pa
 nfa-J16K11C1,新竹縣,2016-11-11,fire,unknown_use,official,ok,pass,pass,pass,pass,pass,pass,pass,unknown,unknown,pass,pass,pass,pass,pass,pass,,https://data.gov.tw/dataset/13764
 nfa-J16J25A1,新竹縣,2016-10-25,fire,unknown_use,official,ok,pass,pass,pass,pass,pass,pass,pass,unknown,unknown,pass,pass,pass,pass,pass,pass,,https://data.gov.tw/dataset/13764
 tw-2016-10-zhubei-fuxing1-fall,新竹縣,2016-10-17,other,unknown_use,news,warn,pass,pass,unknown,pass,pass,pass,pass,pass,unknown,pass,warn,pass,pass,pass,pass,原因是否仍屬初步調查：依媒體報導的初步調查,https://www.ettoday.net/news/20161017/794769.htm
+tw-2016-05-zhubei-building-three,新竹縣,2016-05-04,other,residential,news,warn,pass,pass,unknown,pass,pass,unknown,pass,pass,unknown,pass,warn,pass,pass,pass,pass,原因是否仍屬初步調查：依媒體報導的初步調查,https://news.ltn.com.tw/news/society/breakingnews/1685733
 nfa-J15K30A1,新竹縣,2015-11-30,fire,unknown_use,official,ok,pass,pass,pass,pass,pass,pass,pass,unknown,unknown,pass,pass,pass,pass,pass,pass,,https://data.gov.tw/dataset/13764
 nfa-J14K15A1,新竹縣,2014-11-15,fire,unknown_use,official,ok,pass,pass,pass,pass,pass,unknown,pass,unknown,unknown,pass,pass,pass,pass,pass,pass,,https://data.gov.tw/dataset/13764
 lvr-RPTNMLQKRHJFFBJ09CA,新竹縣,2014-08-13,disclosed,residential,registry,ok,pass,pass,pass,unknown,pass,pass,pass,pass,unknown,pass,unknown,pass,pass,pass,pass,,https://lvr.land.moi.gov.tw/
@@ -2287,6 +2311,7 @@ tw-2014-06-zhubei-tower-elevator,新竹縣,2014-06-27,homicide,non_residential,n
 tw-2014-06-zhubei-rental-two,新竹縣,2014-06-04,homicide,residential,news,warn,pass,pass,unknown,pass,pass,pass,pass,pass,unknown,pass,warn,pass,pass,pass,pass,原因是否仍屬初步調查：依報導時的偵查或起訴階段，未追蹤判決,https://www.ettoday.net/news/20150129/460448.htm
 nfa-J13E03P1,新竹縣,2013-05-03,fire,unknown_use,official,ok,pass,pass,pass,pass,pass,unknown,pass,unknown,unknown,pass,pass,pass,pass,pass,pass,,https://data.gov.tw/dataset/13764
 nfa-J13A15T1,新竹縣,2013-01-15,fire,unknown_use,official,ok,pass,pass,pass,pass,pass,unknown,pass,unknown,unknown,pass,pass,pass,pass,pass,pass,,https://data.gov.tw/dataset/13764
+tw-2012-06-baoshan-rental-roommate,新竹縣,2012-06-21,homicide,residential,news,warn,pass,pass,unknown,pass,pass,unknown,pass,pass,unknown,pass,warn,pass,pass,pass,pass,原因是否仍屬初步調查：依報導時的偵查或起訴階段，未追蹤判決,https://www.chinatimes.com/realtimenews/20131121004321-260503
 tw-2026-07-pingtung-ceo,屏東縣,2026-07-24,homicide,residential,news,warn,pass,pass,unknown,pass,pass,unknown,pass,pass,unknown,pass,warn,pass,pass,pass,pass,原因是否仍屬初步調查：依報導時的偵查或起訴階段，未追蹤判決,https://udn.com/news/story/7315/9670227
 nfan-21378,屏東縣,2026-06-13,fire,residential,official,ok,pass,pass,pass,pass,pass,pass,pass,pass,unknown,pass,unknown,pass,pass,pass,pass,,https://www.nfa.gov.tw/cht/index.php?code=list&flag=detail&ids=22&article_id=21378
 tw-2026-01-pingtung-zhongzheng-fire,屏東縣,2026-01-16,fire,residential,news,warn,pass,pass,unknown,pass,pass,pass,pass,pass,unknown,pass,warn,pass,pass,pass,pass,原因是否仍屬初步調查：依媒體報導的初步調查,https://www.nownews.com/news/6776379
