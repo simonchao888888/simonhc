@@ -3,6 +3,7 @@ import * as L from './lib.js';
 import * as M from './email.js';
 import { STATEMENTS, SCHEMA_VERSION } from './schema.js';
 import { pipelinePlan, dispatchPipeline } from './scheduler.js';
+import { renewalApi, renewalAdmin } from './renewal.js';
 import { crmApi, crmAdmin, cors, welcomeTick, weeklyTick, handleCrmEvent, crmMaintenance } from './crm.js';
 
 const CONSENT_VERSION = '2026-12-08';
@@ -339,6 +340,7 @@ async function admin(req, env, path) {
   const q = (sql, ...a) => env.DB.prepare(sql).bind(...a);
   const day = new Date(Date.now() - 24 * 3600e3).toISOString();
   if (path.startsWith('crm/')) return crmAdmin(req, env, path.slice(4), user);
+  if (path.startsWith('renewal/')) return renewalAdmin(req, env, path.slice(8), user, audit);
   if (path === 'stats') {
     const one = async (sql, ...a) => Object.values((await q(sql, ...a).first()) || { n: 0 })[0] || 0;
     const [active, pending, today, unsub, req30, conf30] = await Promise.all([
@@ -546,7 +548,12 @@ function notReady(env, p) {
 
 async function api(req, env, p) {
   if (p.startsWith('/api/crm/')) return cors(req, env, await crmRoute(req, env, p));
-  if (p.startsWith('/api/admin/crm/')) { // 行銷儀表板在 simonhc.com：只開放 CORS，權限仍由 Bearer token 控制
+  if (p.startsWith('/api/renewal/')) { // 老屋再生研究所（前端在 simonhc.com/old-house/）
+    if (req.method === 'OPTIONS') return cors(req, env, new Response(null, { status: 204 }));
+    await ensureSchema(env);
+    return cors(req, env, hasKeys(env) ? await renewalApi(req, env, p) : L.json({ ok: false, code: 'not_ready', error: '名單服務尚未完成設定，暫時無法送出。' }, 503));
+  }
+  if (p.startsWith('/api/admin/crm/') || p.startsWith('/api/admin/renewal/')) { // 行銷儀表板在 simonhc.com：只開放 CORS，權限仍由 Bearer token 控制
     if (req.method === 'OPTIONS') return cors(req, env, new Response(null, { status: 204 }));
     await ensureSchema(env);
     return cors(req, env, hasKeys(env) ? await admin(req, env, p.slice('/api/admin/'.length)) : notReady(env, p));
