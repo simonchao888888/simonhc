@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-21T20:51:13+08:00",
+ "generated_at": "2026-12-21T22:49:46+08:00",
  "data_as_of": "2026-12-21",
- "version": "5d790e18b927",
+ "version": "c54cdfb164ab",
  "inputs": {
   "official_rows": 1463,
-  "news_items": 816,
+  "news_items": 829,
   "registry_events": 306
  },
  "merged_pairs": [
@@ -75,6 +75,18 @@
   [
    "nfa-E13L30C1",
    "tw-2013-12-taichung-pingdeng-fire"
+  ],
+  [
+   "nfa-I14L31A1",
+   "tw-2014-12-luzhu-home-fire"
+  ],
+  [
+   "nfa-E14B13A1",
+   "tw-2014-02-xitun-zhishan-fire"
+  ],
+  [
+   "nfa-P14D17C1",
+   "tw-2014-04-liujiao-home-fire"
   ]
  ],
  "merge_pending": 0,
@@ -89,7 +101,7 @@
    "獨立新聞來源不足 2 家，B 降為 C"
   ]
  },
- "published": 2564,
+ "published": 2574,
  "review_queue": 4,
  "review_reasons": [
   "nfa-H22L09Q1: 未核准事件不得進入公開資料",
@@ -207,13 +219,13 @@
   "司法資料：待授權確認"
  ],
  "totals": {
-  "events": 2564,
-  "verified": 2292,
+  "events": 2574,
+  "verified": 2299,
   "A": 1767,
-  "B": 525,
-  "C": 272,
+  "B": 532,
+  "C": 275,
   "official": 1461,
-  "news": 823,
+  "news": 836,
   "registry": 306,
   "judicial": 0,
   "deaths_official": 1955,
@@ -221,12 +233,12 @@
   "counties": 22,
   "districts_with_events": 316,
   "districts": 368,
-  "located_road": 1929,
+  "located_road": 1938,
   "located_address": 306,
-  "new_this_month": 2564,
+  "new_this_month": 2574,
   "month": "2026-12",
-  "merged": 17,
-  "view_residential": 1041,
+  "merged": 20,
+  "view_residential": 1051,
   "view_unknown_use": 1401,
   "view_non_residential": 122,
   "judicial_cases": 0
