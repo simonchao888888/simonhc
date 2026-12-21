@@ -724,7 +724,8 @@ def load_up():
     asg = next(n for n in fn.body if isinstance(n, ast.Assign) and getattr(n.targets[0], 'id', '') == 'up')
     return eval(compile(ast.Expression(asg.value), 'build_site.py', 'eval'), {'T': T_V3})
 def build_updates():
-    up = [('2026-12-21', 'V6.0 預覽版：品牌統一、首頁與地圖改版', f'品牌名稱統一為「{B.BRAND}」（{B.BRAND_EN}，{SIGN_BY}），網址不變；首頁改為搜尋＋台灣互動地圖首屏，KPI 標示統計單位；互動地圖新增五種模式（行政區分色、淺色街道、深色研究、年份時間軸、2.5D 立體行政區）、國土測繪中心通用電子地圖與底圖失敗自動退回；地圖工作台可收合，手機版改為頂部搜尋＋底部列表。資料與統計口徑沒有變動。'),
+    up = [('2026-12-22', 'V7.0 預覽版：V7 設計系統、首頁與首屏台灣地圖、統計中心四大頁籤', '依業主提供的 V7 原型改版：頁首導覽改為首頁、全台地圖、統計中心、司法研究、購屋查證、資料方法；首頁改為 40% 搜尋＋60% 台灣地圖（國土測繪中心縣市界，可切換全部紀錄、住宅相關、交易揭露，可縮放、平移與切換離島），四項核心統計由資料計算；統計中心分為全台分布、歷史趨勢、住宅與交易研究、資料品質四個頁籤；深色模式與手機底部導覽同步更新。資料與統計口徑沒有變動。'),
+          ('2026-12-21', 'V6.0 預覽版：品牌統一、首頁與地圖改版', f'品牌名稱統一為「{B.BRAND}」（{B.BRAND_EN}，{SIGN_BY}），網址不變；首頁改為搜尋＋台灣互動地圖首屏，KPI 標示統計單位；互動地圖新增五種模式（行政區分色、淺色街道、深色研究、年份時間軸、2.5D 立體行政區）、國土測繪中心通用電子地圖與底圖失敗自動退回；地圖工作台可收合，手機版改為頂部搜尋＋底部列表。資料與統計口徑沒有變動。'),
           ('2026-12-14', 'V4.0 預覽版', f'母品牌 SIMON HC 導覽整合；事故紀錄、實價登錄揭露與司法研究分開統計（新增「事故年份未知」）；實價登錄改為同戶別分組（306 → {K["registry_units"]} 筆，可回復）；司法研究第一批 {K["judicial_cases"]} 件；交易揭露研究專區、免費查證清單與知識文章；地圖加上 OpenFreeMap 街道底圖。正式站目前仍為 V3。')] + load_up()
     runs = ''.join(f'<tr><td class="num">{E(r["date"])}</td><td>{E(r["task"])}<br><small class="mute">{E(r["scope"])}</small></td><td class="n">{fmt(r["candidates"])}</td><td class="n">{fmt(r["reviewed"])}</td><td class="n">{fmt(r["added"])}</td><td class="n">{fmt(r["duplicates"])}</td><td class="n">{fmt(r["pending"])}</td><td>{E(r["cost"])}</td><td>{"成功" if r["status"] == "success" else E(r["status"])}{"<br><small>版本 " + E(r["version"]) + "</small>" if r.get("version") else ""}</td></tr>' for r in reversed(V4['runs']))
     corr = ''.join(f'<tr><td class="num">{E(x["date"])}</td><td>{E(x["label"])}</td><td>{E(x["action"])}</td><td>{E(x["reason"])}</td></tr>' for x in reversed(V4['corrections']))

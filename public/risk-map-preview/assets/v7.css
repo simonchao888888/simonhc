@@ -230,6 +230,7 @@ a{color:var(--teal)}
 .ftr.v7 .fb{display:flex;align-items:center;gap:10px;margin:0 0 10px;color:var(--ink)}
 .ftr.v7 .fb b{display:block;font-size:17px;letter-spacing:.06em}.ftr.v7 .fb small{display:block;font-size:9.5px;letter-spacing:.12em;color:var(--mute)}
 .ftr.v7 .fbrand p{margin:0 0 6px}.ftr.v7 .fm{font-size:12.5px}
+.ftr.v7 .fsig a,.ftr.v7 .fine a,.knote a,.note7 a,.cdet7 .cw a,.lead7 a{text-decoration:underline;text-underline-offset:3px}
 .ftr.v7 .sig{color:var(--teal);font-weight:700;font-family:var(--num);letter-spacing:.04em}
 .ftr.v7 h2{font-size:12px;color:var(--teal);letter-spacing:.1em;margin:4px 0 10px;font-weight:800}
 .ftr.v7 ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}

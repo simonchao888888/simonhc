@@ -834,4 +834,12 @@ def write_all():
     print(f'pages={len(PAGES)} indexable={len(idx_pages)} out={OUT} staging={STAGING}')
 
 if __name__ == '__main__':
+    # 業主核准把 V7（site/v4/）切換為正式站後，site/PRODUCTION_EDITION 會寫入 v7：
+    # 每日排程照舊執行本檔時，改由 V7 產生器建置 public/risk-map/，不會用 V3 覆蓋（檔案不存在時行為完全不變）。
+    _ed = HERE / 'PRODUCTION_EDITION'
+    if _ed.exists() and _ed.read_text(encoding='utf-8').strip() == 'v7' and not STAGING and '--out' not in sys.argv:
+        import subprocess
+        print('site/PRODUCTION_EDITION = v7：正式站改由 V7 產生器建置（site/v4/switch_to_production.sh）')
+        subprocess.run(['bash', str(HERE / 'v4' / 'switch_to_production.sh')], check=True)
+        sys.exit(0)
     write_all()
