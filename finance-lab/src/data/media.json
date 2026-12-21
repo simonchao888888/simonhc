@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-21T14:24:41+08:00",
- "count": 107,
+ "generated_at": "2026-12-21T14:30:20+08:00",
+ "count": 119,
  "assets": [
   {
    "asset_id": "hero-taipei-twilight",
@@ -6814,6 +6814,840 @@
     2400
    ],
    "created_at": "2026-12-08T23:09:48+08:00",
+   "last_used_at": null,
+   "usage_count": 0
+  },
+  {
+   "asset_id": "v9-pawnshop-counter",
+   "category": "business",
+   "subcategory": "當舖動產",
+   "tags": [
+    "當舖",
+    "典當",
+    "動產質借",
+    "pawnshop"
+   ],
+   "institution": null,
+   "country": "PH",
+   "roles": [],
+   "title": "Palawan Pawnshop interior (2023-06-22).jpg",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Palawan_Pawnshop_interior_(2023-06-22).jpg",
+   "provider": "commons",
+   "provider_name": "Wikimedia Commons",
+   "license_type": "cc-by-sa-4.0",
+   "license_name": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "author": "PaulGorduiz106",
+   "attribution": "PaulGorduiz106／Wikimedia Commons／CC BY-SA 4.0",
+   "usage_rights": "可商用、可修改；須署名並以相同授權（CC BY-SA）分享改作（含加上文字的社群圖）。",
+   "ai_generated": false,
+   "tier": 3,
+   "alt_text": "當舖櫃台與展示櫃（菲律賓，非台灣當舖）",
+   "focal": [
+    50.0,
+    50.0
+   ],
+   "subject": [
+    50,
+    50
+   ],
+   "crop": [
+    0.0,
+    6.3,
+    100.0,
+    93.8
+   ],
+   "width": 1600,
+   "height": 1067,
+   "file_size": 447369,
+   "files": {
+    "v9-pawnshop-counter-1c59b947-480.avif": 11784,
+    "v9-pawnshop-counter-1c59b947-480.webp": 19864,
+    "v9-pawnshop-counter-1c59b947-960.avif": 35451,
+    "v9-pawnshop-counter-1c59b947-960.webp": 58480,
+    "v9-pawnshop-counter-1c59b947-1600.avif": 81451,
+    "v9-pawnshop-counter-1c59b947-1600.webp": 130174,
+    "v9-pawnshop-counter-1c59b947-960.jpg": 110165
+   },
+   "widths": [
+    480,
+    960,
+    1600
+   ],
+   "jpeg_width": 960,
+   "storage_path": "/media/business/v9-pawnshop-counter-1c59b947",
+   "plan": "1920x1280:480,960,1600:2",
+   "content_hash": "2e8d3cd0aad7f91f775215d37d26f942ec445c24b42f673627a89604ec373fee",
+   "dhash": "9e86379a931f6b68",
+   "original_size": [
+    8064,
+    6144
+   ],
+   "created_at": "2026-12-21T14:30:20+08:00",
+   "last_used_at": null,
+   "usage_count": 0
+  },
+  {
+   "asset_id": "v9-gold-ornaments",
+   "category": "business",
+   "subcategory": "當舖動產",
+   "tags": [
+    "黃金",
+    "金飾",
+    "動產",
+    "珠寶"
+   ],
+   "institution": null,
+   "country": null,
+   "roles": [],
+   "title": "File:Clevelandart 1973.66.jpg",
+   "source_url": "https://commons.wikimedia.org/w/index.php?curid=76022341",
+   "provider": "openverse",
+   "provider_name": "Openverse",
+   "license_type": "cc0",
+   "license_name": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "",
+   "attribution": "CC0 1.0（openverse）",
+   "usage_rights": "公有領域或放棄著作權：可商用、可修改，本站仍標示來源。",
+   "ai_generated": false,
+   "tier": 3,
+   "alt_text": "金飾特寫（克里夫蘭美術館藏品）",
+   "focal": [
+    50.0,
+    50.0
+   ],
+   "subject": [
+    50,
+    50
+   ],
+   "crop": [
+    6.0,
+    0.0,
+    94.0,
+    100.0
+   ],
+   "width": 1600,
+   "height": 1067,
+   "file_size": 308229,
+   "files": {
+    "v9-gold-ornaments-f8fc01fc-480.avif": 9897,
+    "v9-gold-ornaments-f8fc01fc-480.webp": 8912,
+    "v9-gold-ornaments-f8fc01fc-960.avif": 26774,
+    "v9-gold-ornaments-f8fc01fc-960.webp": 36406,
+    "v9-gold-ornaments-f8fc01fc-1600.avif": 64444,
+    "v9-gold-ornaments-f8fc01fc-1600.webp": 102450,
+    "v9-gold-ornaments-f8fc01fc-960.jpg": 59346
+   },
+   "widths": [
+    480,
+    960,
+    1600
+   ],
+   "jpeg_width": 960,
+   "storage_path": "/media/business/v9-gold-ornaments-f8fc01fc",
+   "plan": "2992x1995:480,960,1600:2",
+   "content_hash": "a5209771f7472dff7fd5f465f55c7f7b07291523f77c8e78eebb0f3c238690df",
+   "dhash": "0048322b2b332640",
+   "original_size": [
+    3400,
+    1995
+   ],
+   "created_at": "2026-12-21T14:30:20+08:00",
+   "last_used_at": null,
+   "usage_count": 0
+  },
+  {
+   "asset_id": "v9-car-showroom",
+   "category": "business",
+   "subcategory": "汽車融資",
+   "tags": [
+    "汽車",
+    "車貸",
+    "展示間",
+    "分期"
+   ],
+   "institution": null,
+   "country": "DE",
+   "roles": [],
+   "title": "Dülmen, Auto Bertels, Toyota GR Supra -- 2021 -- 9539.jpg",
+   "source_url": "https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_Auto_Bertels,_Toyota_GR_Supra_--_2021_--_9539.jpg",
+   "provider": "commons",
+   "provider_name": "Wikimedia Commons",
+   "license_type": "cc-by-sa-4.0",
+   "license_name": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "author": "Dietmar Rabich",
+   "attribution": "Dietmar Rabich／Wikimedia Commons／CC BY-SA 4.0",
+   "usage_rights": "可商用、可修改；須署名並以相同授權（CC BY-SA）分享改作（含加上文字的社群圖）。",
+   "ai_generated": false,
+   "tier": 3,
+   "alt_text": "汽車展示間內的新車（德國，非台灣車商）",
+   "focal": [
+    50.0,
+    55.0
+   ],
+   "subject": [
+    50,
+    55
+   ],
+   "crop": [
+    3.1,
+    0.0,
+    96.9,
+    100.0
+   ],
+   "width": 1600,
+   "height": 1067,
+   "file_size": 619459,
+   "files": {
+    "v9-car-showroom-0ba62a6a-480.avif": 13920,
+    "v9-car-showroom-0ba62a6a-480.webp": 22958,
+    "v9-car-showroom-0ba62a6a-960.avif": 46422,
+    "v9-car-showroom-0ba62a6a-960.webp": 79520,
+    "v9-car-showroom-0ba62a6a-1600.avif": 120803,
+    "v9-car-showroom-0ba62a6a-1600.webp": 205244,
+    "v9-car-showroom-0ba62a6a-960.jpg": 130592
+   },
+   "widths": [
+    480,
+    960,
+    1600
+   ],
+   "jpeg_width": 960,
+   "storage_path": "/media/business/v9-car-showroom-0ba62a6a",
+   "plan": "1800x1200:480,960,1600:2",
+   "content_hash": "ef74e2729384240e5ade4617a0442b160dbf07e18285f0d2a9e4e71a088e2318",
+   "dhash": "5b68282ce4e4785e",
+   "original_size": [
+    6720,
+    4200
+   ],
+   "created_at": "2026-12-21T14:30:20+08:00",
+   "last_used_at": null,
+   "usage_count": 0
+  },
+  {
+   "asset_id": "v9-taipei-scooters",
+   "category": "business",
+   "subcategory": "汽車融資",
+   "tags": [
+    "機車",
+    "台北",
+    "機車分期"
+   ],
+   "institution": null,
+   "country": "TW",
+   "roles": [],
+   "title": "Scooters in Taipei street 02.jpg",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Scooters_in_Taipei_street_02.jpg",
+   "provider": "commons",
+   "provider_name": "Wikimedia Commons",
+   "license_type": "cc-by-2.0",
+   "license_name": "CC BY 2.0",
+   "license_url": "https://creativecommons.org/licenses/by/2.0/",
+   "author": "Jim Epler",
+   "attribution": "Jim Epler／Wikimedia Commons／CC BY 2.0",
+   "usage_rights": "可商用、可修改；須署名作者、來源與授權。",
+   "ai_generated": false,
+   "tier": 3,
+   "alt_text": "台北街頭騎樓前停放的機車",
+   "focal": [
+    50.0,
+    55.0
+   ],
+   "subject": [
+    50,
+    55
+   ],
+   "crop": [
+    1.0,
+    0.0,
+    99.0,
+    100.0
+   ],
+   "width": 1600,
+   "height": 1067,
+   "file_size": 719810,
+   "files": {
+    "v9-taipei-scooters-80e4b121-480.avif": 20412,
+    "v9-taipei-scooters-80e4b121-480.webp": 32208,
+    "v9-taipei-scooters-80e4b121-960.avif": 60988,
+    "v9-taipei-scooters-80e4b121-960.webp": 98938,
+    "v9-taipei-scooters-80e4b121-1600.avif": 139588,
+    "v9-taipei-scooters-80e4b121-1600.webp": 217296,
+    "v9-taipei-scooters-80e4b121-960.jpg": 150380
+   },
+   "widths": [
+    480,
+    960,
+    1600
+   ],
+   "jpeg_width": 960,
+   "storage_path": "/media/business/v9-taipei-scooters-80e4b121",
+   "plan": "1881x1254:480,960,1600:2",
+   "content_hash": "6dd141052953363e4979532f129be08734228e7cdd4c02a76141357c5e05c97a",
+   "dhash": "b03626161a58268c",
+   "original_size": [
+    3825,
+    2499
+   ],
+   "created_at": "2026-12-21T14:30:20+08:00",
+   "last_used_at": null,
+   "usage_count": 0
+  },
+  {
+   "asset_id": "v9-machine-lease",
+   "category": "business",
+   "subcategory": "機械設備",
+   "tags": [
+    "融資租賃",
+    "設備",
+    "機械",
+    "工廠"
+   ],
+   "institution": null,
+   "country": null,
+   "roles": [],
+   "title": "Arburg-swiss plastic 2026.jpg",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Arburg-swiss_plastic_2026.jpg",
+   "provider": "commons",
+   "provider_name": "Wikimedia Commons",
+   "license_type": "cc0",
+   "license_name": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Bricetofly",
+   "attribution": "Bricetofly／Wikimedia Commons／CC0 1.0",
+   "usage_rights": "公有領域或放棄著作權：可商用、可修改，本站仍標示來源。",
+   "ai_generated": false,
+   "tier": 3,
+   "alt_text": "工廠中的射出成型機設備",
+   "focal": [
+    50.0,
+    50.0
+   ],
+   "subject": [
+    50,
+    50
+   ],
+   "crop": [
+    0.1,
+    0.0,
+    99.9,
+    100.0
+   ],
+   "width": 1600,
+   "height": 1067,
+   "file_size": 357448,
+   "files": {
+    "v9-machine-lease-82ed446f-480.avif": 11002,
+    "v9-machine-lease-82ed446f-480.webp": 16256,
+    "v9-machine-lease-82ed446f-960.avif": 31527,
+    "v9-machine-lease-82ed446f-960.webp": 44336,
+    "v9-machine-lease-82ed446f-1600.avif": 70094,
+    "v9-machine-lease-82ed446f-1600.webp": 96544,
+    "v9-machine-lease-82ed446f-960.jpg": 87689
+   },
+   "widths": [
+    480,
+    960,
+    1600
+   ],
+   "jpeg_width": 960,
+   "storage_path": "/media/business/v9-machine-lease-82ed446f",
+   "plan": "1917x1278:480,960,1600:2",
+   "content_hash": "8da5d191e1ce6c5061e0f12ed747b08032bc68526306fb8dd71fae3f310d0c88",
+   "dhash": "a63b636365673737",
+   "original_size": [
+    4160,
+    2768
+   ],
+   "created_at": "2026-12-21T14:30:20+08:00",
+   "last_used_at": null,
+   "usage_count": 0
+  },
+  {
+   "asset_id": "v9-molding-robot",
+   "category": "business",
+   "subcategory": "機械設備",
+   "tags": [
+    "融資租賃",
+    "設備",
+    "自動化"
+   ],
+   "institution": null,
+   "country": null,
+   "roles": [],
+   "title": "Injection Molding Machine with a robot arm.jpg",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Injection_Molding_Machine_with_a_robot_arm.jpg",
+   "provider": "commons",
+   "provider_name": "Wikimedia Commons",
+   "license_type": "cc-by-sa-4.0",
+   "license_name": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "author": "The robotic engineer1",
+   "attribution": "The robotic engineer1／Wikimedia Commons／CC BY-SA 4.0",
+   "usage_rights": "可商用、可修改；須署名並以相同授權（CC BY-SA）分享改作（含加上文字的社群圖）。",
+   "ai_generated": false,
+   "tier": 3,
+   "alt_text": "射出成型機與機械手臂生產線",
+   "focal": [
+    50.0,
+    50.0
+   ],
+   "subject": [
+    50,
+    50
+   ],
+   "crop": [
+    7.8,
+    0.0,
+    92.2,
+    100.0
+   ],
+   "width": 1600,
+   "height": 1067,
+   "file_size": 856965,
+   "files": {
+    "v9-molding-robot-98547466-480.avif": 15437,
+    "v9-molding-robot-98547466-480.webp": 28142,
+    "v9-molding-robot-98547466-960.avif": 59072,
+    "v9-molding-robot-98547466-960.webp": 112528,
+    "v9-molding-robot-98547466-1600.avif": 167192,
+    "v9-molding-robot-98547466-1600.webp": 315262,
+    "v9-molding-robot-98547466-960.jpg": 159332
+   },
+   "widths": [
+    480,
+    960,
+    1600
+   ],
+   "jpeg_width": 960,
+   "storage_path": "/media/business/v9-molding-robot-98547466",
+   "plan": "1622x1081:480,960,1600:2",
+   "content_hash": "0e4bb3a5cd44ba4b8a3eb6cb59a2bc48c3300f545746cb95c18b5176ba5475b1",
+   "dhash": "21316b2dc8c2c2c5",
+   "original_size": [
+    4000,
+    2252
+   ],
+   "created_at": "2026-12-21T14:30:20+08:00",
+   "last_used_at": null,
+   "usage_count": 0
+  },
+  {
+   "asset_id": "v9-mobile-banking",
+   "category": "tech",
+   "subcategory": "數位金融",
+   "tags": [
+    "數位支付",
+    "手機",
+    "行動支付",
+    "數位融資"
+   ],
+   "institution": null,
+   "country": "DE",
+   "roles": [],
+   "title": "Re-publica 23 - Tag 2 (52955296405).jpg",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Re-publica_23_-_Tag_2_(52955296405).jpg",
+   "provider": "commons",
+   "provider_name": "Wikimedia Commons",
+   "license_type": "cc-by-sa-2.0",
+   "license_name": "CC BY-SA 2.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "author": "Stefanie Loos / re:publica",
+   "attribution": "Stefanie Loos / re:publica／Wikimedia Commons／CC BY-SA 2.0",
+   "usage_rights": "可商用、可修改；須署名並以相同授權（CC BY-SA）分享改作（含加上文字的社群圖）。",
+   "ai_generated": false,
+   "tier": 3,
+   "alt_text": "以手機完成支付的雙手特寫",
+   "focal": [
+    50.0,
+    45.0
+   ],
+   "subject": [
+    50,
+    45
+   ],
+   "crop": [
+    0.0,
+    0.0,
+    100.0,
+    100.0
+   ],
+   "width": 1600,
+   "height": 1067,
+   "file_size": 240530,
+   "files": {
+    "v9-mobile-banking-9c9fa157-480.avif": 8654,
+    "v9-mobile-banking-9c9fa157-480.webp": 12100,
+    "v9-mobile-banking-9c9fa157-960.avif": 21099,
+    "v9-mobile-banking-9c9fa157-960.webp": 30810,
+    "v9-mobile-banking-9c9fa157-1600.avif": 42784,
+    "v9-mobile-banking-9c9fa157-1600.webp": 61490,
+    "v9-mobile-banking-9c9fa157-960.jpg": 63593
+   },
+   "widths": [
+    480,
+    960,
+    1600
+   ],
+   "jpeg_width": 960,
+   "storage_path": "/media/tech/v9-mobile-banking-9c9fa157",
+   "plan": "1920x1280:480,960,1600:2",
+   "content_hash": "da5b96bae32201fb7c57442ceed0d271e2088bfe437a9d840f3e7b94b7a95f9c",
+   "dhash": "c9d5d74b73be3c74",
+   "original_size": [
+    6353,
+    4235
+   ],
+   "created_at": "2026-12-21T14:30:20+08:00",
+   "last_used_at": null,
+   "usage_count": 0
+  },
+  {
+   "asset_id": "v9-contract-sign",
+   "category": "policy",
+   "subcategory": "法律契約",
+   "tags": [
+    "契約",
+    "簽約",
+    "法律",
+    "消費者保護"
+   ],
+   "institution": null,
+   "country": null,
+   "roles": [],
+   "title": "Free hand holding pen signing",
+   "source_url": "https://www.rawpixel.com/image/5903963/photo-image-background-public-domain-hand",
+   "provider": "openverse",
+   "provider_name": "Openverse",
+   "license_type": "cc0",
+   "license_name": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "",
+   "attribution": "CC0 1.0（openverse）",
+   "usage_rights": "公有領域或放棄著作權：可商用、可修改，本站仍標示來源。",
+   "ai_generated": false,
+   "tier": 3,
+   "alt_text": "以鋼筆在契約上簽名",
+   "focal": [
+    50.0,
+    50.0
+   ],
+   "subject": [
+    50,
+    50
+   ],
+   "crop": [
+    0.1,
+    0.0,
+    99.9,
+    100.0
+   ],
+   "width": 960,
+   "height": 640,
+   "file_size": 118956,
+   "files": {
+    "v9-contract-sign-8ea2848f-480.avif": 8194,
+    "v9-contract-sign-8ea2848f-480.webp": 10158,
+    "v9-contract-sign-8ea2848f-960.avif": 19608,
+    "v9-contract-sign-8ea2848f-960.webp": 25270,
+    "v9-contract-sign-8ea2848f-960.jpg": 55726
+   },
+   "widths": [
+    480,
+    960
+   ],
+   "jpeg_width": 960,
+   "storage_path": "/media/policy/v9-contract-sign-8ea2848f",
+   "plan": "1022x681:480,960,1600:2",
+   "content_hash": "311e3cda01cc5fe11ec8a04858f72cd3037d18708f132adf18180f1e3f82ce4b",
+   "dhash": "0e1c19987c2e3b9f",
+   "original_size": [
+    3008,
+    2000
+   ],
+   "created_at": "2026-12-21T14:30:20+08:00",
+   "last_used_at": null,
+   "usage_count": 0
+  },
+  {
+   "asset_id": "v9-law-books",
+   "category": "policy",
+   "subcategory": "法律契約",
+   "tags": [
+    "法律",
+    "法典",
+    "天平",
+    "非法借貸"
+   ],
+   "institution": null,
+   "country": null,
+   "roles": [],
+   "title": "Law Books 9.JPG",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Law_Books_9.JPG",
+   "provider": "commons",
+   "provider_name": "Wikimedia Commons",
+   "license_type": "cc-by-sa-4.0",
+   "license_name": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "author": "Vdollero",
+   "attribution": "Vdollero／Wikimedia Commons／CC BY-SA 4.0",
+   "usage_rights": "可商用、可修改；須署名並以相同授權（CC BY-SA）分享改作（含加上文字的社群圖）。",
+   "ai_generated": false,
+   "tier": 3,
+   "alt_text": "法律書籍與天平",
+   "focal": [
+    50.0,
+    50.0
+   ],
+   "subject": [
+    50,
+    50
+   ],
+   "crop": [
+    0.0,
+    5.6,
+    100.0,
+    94.4
+   ],
+   "width": 1600,
+   "height": 1067,
+   "file_size": 479752,
+   "files": {
+    "v9-law-books-67c2c226-480.avif": 11490,
+    "v9-law-books-67c2c226-480.webp": 17684,
+    "v9-law-books-67c2c226-960.avif": 36855,
+    "v9-law-books-67c2c226-960.webp": 57364,
+    "v9-law-books-67c2c226-1600.avif": 98642,
+    "v9-law-books-67c2c226-1600.webp": 156982,
+    "v9-law-books-67c2c226-960.jpg": 100735
+   },
+   "widths": [
+    480,
+    960,
+    1600
+   ],
+   "jpeg_width": 960,
+   "storage_path": "/media/policy/v9-law-books-67c2c226",
+   "plan": "1920x1280:480,960,1600:2",
+   "content_hash": "1e5910b7f29883b80d3fcb4095e2b872bf4960e58327b9c1bbccde84313c7774",
+   "dhash": "70d8c9e1e0703242",
+   "original_size": [
+    3264,
+    2448
+   ],
+   "created_at": "2026-12-21T14:30:20+08:00",
+   "last_used_at": null,
+   "usage_count": 0
+  },
+  {
+   "asset_id": "v9-vip-lounge",
+   "category": "banking",
+   "subcategory": "財富管理",
+   "tags": [
+    "財富管理",
+    "VIP",
+    "理財顧問",
+    "貴賓"
+   ],
+   "institution": null,
+   "country": "US",
+   "roles": [],
+   "title": "Wealth Management Consultation",
+   "source_url": "https://commons.wikimedia.org/w/index.php?curid=104639383",
+   "provider": "openverse",
+   "provider_name": "Openverse",
+   "license_type": "cc-by-sa-4.0",
+   "license_name": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "author": "Whoisjohngalt",
+   "attribution": "Whoisjohngalt／Openverse／CC BY-SA 4.0",
+   "usage_rights": "可商用、可修改；須署名並以相同授權（CC BY-SA）分享改作（含加上文字的社群圖）。",
+   "ai_generated": false,
+   "tier": 3,
+   "alt_text": "財富管理顧問與客戶在會議室面談（美國，非台灣銀行）",
+   "focal": [
+    41.6,
+    55.0
+   ],
+   "subject": [
+    40,
+    55
+   ],
+   "crop": [
+    0.0,
+    0.0,
+    96.2,
+    100.0
+   ],
+   "width": 1600,
+   "height": 1067,
+   "file_size": 482695,
+   "files": {
+    "v9-vip-lounge-bc2699ee-480.avif": 13224,
+    "v9-vip-lounge-bc2699ee-480.webp": 21620,
+    "v9-vip-lounge-bc2699ee-960.avif": 42020,
+    "v9-vip-lounge-bc2699ee-960.webp": 65186,
+    "v9-vip-lounge-bc2699ee-1600.avif": 94840,
+    "v9-vip-lounge-bc2699ee-1600.webp": 138942,
+    "v9-vip-lounge-bc2699ee-960.jpg": 106863
+   },
+   "widths": [
+    480,
+    960,
+    1600
+   ],
+   "jpeg_width": 960,
+   "storage_path": "/media/banking/v9-vip-lounge-bc2699ee",
+   "plan": "4434x2956:480,960,1600:2",
+   "content_hash": "16c543033dbf60751c076002775cebef8034ee69e4c765f094169b5f7915450a",
+   "dhash": "606362232337a737",
+   "original_size": [
+    4608,
+    2956
+   ],
+   "created_at": "2026-12-21T14:30:20+08:00",
+   "last_used_at": null,
+   "usage_count": 0
+  },
+  {
+   "asset_id": "v9-bank-counter",
+   "category": "banking",
+   "subcategory": "銀行建築",
+   "tags": [
+    "銀行",
+    "台北",
+    "授信",
+    "銀行分行"
+   ],
+   "institution": null,
+   "country": "TW",
+   "roles": [],
+   "title": "Taipei Taiwan Taiwan-Cooperative-Bank-01.jpg",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Taipei_Taiwan_Taiwan-Cooperative-Bank-01.jpg",
+   "provider": "commons",
+   "provider_name": "Wikimedia Commons",
+   "license_type": "cc-by-sa-3.0",
+   "license_name": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "author": "CEphoto, Uwe Aranas",
+   "attribution": "CEphoto, Uwe Aranas／Wikimedia Commons／CC BY-SA 3.0",
+   "usage_rights": "可商用、可修改；須署名並以相同授權（CC BY-SA）分享改作（含加上文字的社群圖）。",
+   "ai_generated": false,
+   "tier": 3,
+   "alt_text": "台北的銀行分行建築街景（編輯用途，非合作或背書）",
+   "focal": [
+    50.0,
+    50.0
+   ],
+   "subject": [
+    50,
+    50
+   ],
+   "crop": [
+    0.0,
+    3.4,
+    100.0,
+    96.6
+   ],
+   "width": 1600,
+   "height": 1067,
+   "file_size": 785487,
+   "files": {
+    "v9-bank-counter-3cfc159f-480.avif": 15853,
+    "v9-bank-counter-3cfc159f-480.webp": 25826,
+    "v9-bank-counter-3cfc159f-960.avif": 55768,
+    "v9-bank-counter-3cfc159f-960.webp": 100652,
+    "v9-bank-counter-3cfc159f-1600.avif": 154393,
+    "v9-bank-counter-3cfc159f-1600.webp": 285024,
+    "v9-bank-counter-3cfc159f-960.jpg": 147971
+   },
+   "widths": [
+    480,
+    960,
+    1600
+   ],
+   "jpeg_width": 960,
+   "storage_path": "/media/banking/v9-bank-counter-3cfc159f",
+   "plan": "1920x1280:480,960,1600:2",
+   "content_hash": "e6223773cd70c89c83a75b498f5e97fdfe03e1fe4d49f58135c58505721a326a",
+   "dhash": "e9f8eeceeced2dbf",
+   "original_size": [
+    4779,
+    3414
+   ],
+   "created_at": "2026-12-21T14:30:20+08:00",
+   "last_used_at": null,
+   "usage_count": 0
+  },
+  {
+   "asset_id": "v9-bank-branch-street",
+   "category": "banking",
+   "subcategory": "銀行建築",
+   "tags": [
+    "銀行",
+    "分行",
+    "台灣"
+   ],
+   "institution": null,
+   "country": "TW",
+   "roles": [],
+   "title": "Sijhih Branch, Taiwan Cooperative Bank 20200207.jpg",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Sijhih_Branch,_Taiwan_Cooperative_Bank_20200207.jpg",
+   "provider": "commons",
+   "provider_name": "Wikimedia Commons",
+   "license_type": "cc-by-sa-4.0",
+   "license_name": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "author": "Solomon203",
+   "attribution": "Solomon203／Wikimedia Commons／CC BY-SA 4.0",
+   "usage_rights": "可商用、可修改；須署名並以相同授權（CC BY-SA）分享改作（含加上文字的社群圖）。",
+   "ai_generated": false,
+   "tier": 3,
+   "alt_text": "新北汐止的銀行分行與騎樓機車（編輯用途，非合作或背書）",
+   "focal": [
+    50.0,
+    55.0
+   ],
+   "subject": [
+    50,
+    55
+   ],
+   "crop": [
+    7.8,
+    0.0,
+    92.2,
+    100.0
+   ],
+   "width": 1600,
+   "height": 1067,
+   "file_size": 861604,
+   "files": {
+    "v9-bank-branch-street-8b83de39-480.avif": 17712,
+    "v9-bank-branch-street-8b83de39-480.webp": 31160,
+    "v9-bank-branch-street-8b83de39-960.avif": 65369,
+    "v9-bank-branch-street-8b83de39-960.webp": 117630,
+    "v9-bank-branch-street-8b83de39-1600.avif": 168888,
+    "v9-bank-branch-street-8b83de39-1600.webp": 296474,
+    "v9-bank-branch-street-8b83de39-960.jpg": 164371
+   },
+   "widths": [
+    480,
+    960,
+    1600
+   ],
+   "jpeg_width": 960,
+   "storage_path": "/media/banking/v9-bank-branch-street-8b83de39",
+   "plan": "1620x1080:480,960,1600:2",
+   "content_hash": "86fcb19c4a8b1c2c870b02d38dc9f4373a9f0583d0771dd3d65cfbee5ea03419",
+   "dhash": "988899a9b5d0e0d0",
+   "original_size": [
+    4608,
+    2592
+   ],
+   "created_at": "2026-12-21T14:30:20+08:00",
    "last_used_at": null,
    "usage_count": 0
   },
