@@ -83,7 +83,7 @@ PASS  地圖五種模式
 PASS  淺色街道模式（連不到圖磚時自動退回行政區分色並說明）  街道底圖暫時無法載入，已改用行政區分色（不影響查詢）。
 PASS  底圖來源：OpenFreeMap／國土測繪中心
 PASS  年度時間軸
-PASS  2.5D 立體行政區（圖例說明、分享網址帶模式）  http://127.0.0.1:8791/risk-map-preview/map/?mode=extrude&v=120.7837%2C23.7486%2C6.94
+PASS  2.5D 立體行政區（圖例說明、分享網址帶模式）  http://127.0.0.1:8793/risk-map-preview/map/?mode=extrude&v=120.7837%2C23.7486%2C6.94
 PASS  統計中心四大頁籤  tb-t-geo,tb-t-trend,tb-t-res,tb-t-quality
 PASS  統計圖表全部繪製（圖表＋表格）  20 個區塊、14 張圖、未完成 0
 PASS  統計中心：事故年份未知
@@ -95,4 +95,4 @@ PASS  清單 PDF 可下載
 PASS  證據卡：事實分類、相關紀錄、資料版本
 PASS  深色模式切換
 
-96 passed, 0 failed（2026-12-21T16:58:11.452Z，Chromium；WebKit 無法在此環境安裝，見 BLOCKERS）
+96 passed, 0 failed（2026-12-21T17:15:54.828Z，Chromium；WebKit 無法在此環境安裝，見 BLOCKERS）
