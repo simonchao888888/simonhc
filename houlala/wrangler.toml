@@ -21,10 +21,14 @@ SITE_URL = "https://edit.houlala.win"
 ECPAY_MODE = "off"
 PRO_PRICE = "888"
 PRO_DAYS = "365"
-# Google 一鍵登入（公開的 OAuth 用戶端 ID）；空白＝不顯示 Google 按鈕。要先在 Google Cloud 把 SITE_URL 的網址加入授權來源
-GOOGLE_CLIENT_ID = ""
+# Google 一鍵登入（公開的 OAuth 用戶端 ID，Google Cloud 專案 houlala-edit，帳號 simon.chao888）；空白＝不顯示 Google 按鈕
+GOOGLE_CLIENT_ID = "690699792360-fpir8stk8sgc9431fh3v1k2b5sp9lbhg.apps.googleusercontent.com"
 OPERATOR_NAME = "Simon Chao（個人經營）"
 CONTACT_EMAIL = "simon.chao888@gmail.com"
+# 管理後台（/admin/）可登入的管理員 Email，多個用逗號分隔；需用 Google 登入或點過驗證信才算數。管理員註冊不需要開通碼
+ADMIN_EMAILS = "simon.chao888@gmail.com"
+# 會員通知信寄件人（houlala.win 需在 Resend 驗證，並設定機密 RESEND_API_KEY）
+MAIL_FROM = "Houlala 網感剪輯 <noreply@houlala.win>"
 
 # 不填 database_id：wrangler deploy 會自動建立名為 houlala 的 D1 資料庫（自動佈建）。若部署失敗，見 DEPLOY.md 手動建立並填入 ID
 [[d1_databases]]
@@ -42,6 +46,8 @@ GOOGLE_CLIENT_ID = ""
 OPERATOR_NAME = "測試營運主體"
 CONTACT_EMAIL = "test@example.com"
 ADMIN_TOKEN = "dev-admin-token"
+ADMIN_EMAILS = "admin@example.com"
+DEV_MAIL_LOG = "1"
 [[env.dev.d1_databases]]
 binding = "DB"
 database_name = "houlala-dev"

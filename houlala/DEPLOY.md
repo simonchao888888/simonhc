@@ -49,3 +49,10 @@ node test/api_e2e.mjs         # 會員、付款通知 e2e（需先 npm run dev�
 
 ## 自動字幕
 `public/app/asr-worker.js` 用 transformers.js（從 cdn.jsdelivr.net 載入）在瀏覽器跑 Whisper，模型從 huggingface.co 下載後快取。標準模式 `Xenova/whisper-base`、高精準 `Xenova/whisper-small`。不使用任何付費 API。
+
+## 學員開通碼（2026-12）
+- 網站是火辣辣學員專屬：註冊必須輸入開通碼（`codes` 資料表），一組碼開通一個帳號，預設 365 天（`users.pro_until`）。管理員（`ADMIN_EMAILS`）不需開通碼。
+- 管理後台 `/admin/`：產生／作廢開通碼、會員到期篩選、加減天數、停用。需用管理員帳號以 Google 登入（或點過 Email 確認信）。
+- Google 登入：Google Cloud 專案 `houlala-edit`（simon.chao888），OAuth 網頁用戶端，授權來源 `https://edit.houlala.win`，已發布為正式版。
+- 尚未做：寄信（Resend 的 houlala.win 網域與 `RESEND_API_KEY`）、忘記密碼、到期提醒、續約付款（`ECPAY_MODE=off`）。
+- 測試：`npm test`；`npm run dev` 後分別在乾淨的本機狀態下執行 `node test/codes_e2e.mjs`、`node test/api_e2e.mjs`（同一個本機狀態連跑會觸發註冊次數限制）。

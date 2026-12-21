@@ -8,6 +8,31 @@ const subs = [];
 HL.onChange = (f) => { subs.push(f); if (HL.loaded) f(HL.user); };
 const emit = () => subs.forEach((f) => { try { f(HL.user); } catch (e) { console.error(e); } });
 HL.isPro = () => HL.user?.plan === 'pro';
+// 學員專屬：開通期限內（active）才能使用剪輯器
+const fmtD = (ms) => { const t = new Date(ms); return `${t.getFullYear()}/${t.getMonth() + 1}/${t.getDate()}`; };
+HL.fmtDate = fmtD;
+HL.daysLeft = () => (HL.user?.active ? Math.ceil((HL.user.expires - Date.now()) / 864e5) : 0);
+HL.redeemForm = (sel, after) => {
+  const box = typeof sel === 'string' ? document.querySelector(sel) : sel; if (!box) return;
+  box.innerHTML = `<form class="hl-rd" style="display:flex;gap:8px;flex-wrap:wrap"><input name="code" placeholder="開通碼，例如 HL-AB12-CD34" autocomplete="off" autocapitalize="characters" style="flex:1;min-width:200px;background:#22252C;border:1px solid #2E323A;border-radius:12px;padding:11px 12px;font-size:16px;color:#F2F3F5;letter-spacing:.05em"><button class="btn pri" type="submit" style="border:0;cursor:pointer">開通</button><p class="hl-rdm" style="width:100%;margin:4px 0 0;font-size:13px;color:#FF7A7E;min-height:18px"></p></form>`;
+  const f = box.querySelector('form');
+  f.onsubmit = async (e) => {
+    e.preventDefault(); const msg = f.querySelector('.hl-rdm'), btn = f.querySelector('button'); msg.textContent = ''; btn.disabled = true;
+    try { const j = await api('/api/redeem', { code: f.code.value }); HL.user = j.user; emit(); HL.toast(`開通成功！使用期限到 ${fmtD(j.user.expires)}`, 3500); if (after) after(); }
+    catch (err) { msg.textContent = err.message; btn.disabled = false; }
+  };
+};
+HL.needActive = (what = '剪輯器') => {
+  if (!HL.user) { HL.openAuth('register', `使用${what}請先註冊（需要開通碼）或登入。`); return true; }
+  if (HL.user.active) return false;
+  const expired = !!HL.user.expires;
+  const m = open(`<h3>${expired ? '使用期限已到' : '帳號尚未開通'}</h3>
+    <p>${expired ? `你的使用期限已在 ${fmtD(HL.user.expires)} 到期。` : ''}Houlala 網感剪輯是火辣辣學員專屬工具，輸入開通碼即可使用${esc(what)}。</p>
+    <div id="hl-rdbox"></div>
+    <p style="margin-top:8px">還沒有開通碼？請洽詢<a href="https://houlala.win/" target="_blank">火辣辣 AI 影像工作室</a>的進階課程。</p>`);
+  HL.redeemForm(m.querySelector('#hl-rdbox'), close);
+  return true;
+};
 HL.payOff = () => HL.cfg?.payMode === 'unavailable'; // 付費方案未開放：隱藏價格與升級入口
 
 // 預覽模式：網站還沒有後端（例如放在 simonhc.com 預覽）時，會員與付款在這支手機上模擬
@@ -118,9 +143,10 @@ HL.openAuth = (mode = 'login', why = '', then = null) => {
   afterAuth = then;
   const reg = mode === 'register';
   const m = open(`
-    <h3>${reg ? '免費註冊' : '登入'} Houlala</h3>
-    <p>${reg ? '註冊免費會員就能匯出影片、使用自動字幕。' : '歡迎回來！'}</p>
+    <h3>${reg ? '學員註冊' : '登入'} Houlala</h3>
+    <p>${reg ? 'Houlala 網感剪輯是火辣辣學員專屬工具，請先輸入你的開通碼。' : '歡迎回來！'}</p>
     ${why ? `<div class="why">${esc(why)}</div>` : ''}
+    ${reg ? '<label class="f">開通碼</label><input id="hl-code" name="code" placeholder="例如 HL-AB12-CD34" autocomplete="off" autocapitalize="characters" style="width:100%;box-sizing:border-box;background:#22252C;border:1px solid #2E323A;border-radius:12px;padding:11px 12px;font-size:16px;color:#F2F3F5;letter-spacing:.05em;margin-bottom:12px">' : ''}
     <div id="hl-g"></div>
     <form id="hl-f" novalidate>
       <label class="f">Email</label><input type="email" name="email" autocomplete="email" required>
@@ -129,33 +155,36 @@ HL.openAuth = (mode = 'login', why = '', then = null) => {
       <div class="er" id="hl-er"></div>
       <button class="b" type="submit">${reg ? '註冊並登入' : '登入'}</button>
     </form>
-    <div class="sw">${reg ? '已經有帳號？<button data-sw="login">登入</button>' : '還沒有帳號？<button data-sw="register">免費註冊</button>'}</div>
+    <div class="sw">${reg ? '已經有帳號？<button data-sw="login">登入</button>' : '還沒有帳號？<button data-sw="register">學員註冊（需開通碼）</button>'}</div>
     ${reg ? '' : '<p style="margin-top:10px;text-align:center;font-size:12px">忘記密碼？請來信 <a href="mailto:' + esc(HL.cfg?.contact || 'simon.chao888@gmail.com') + '">聯絡我們</a> 協助重設。</p>'}
   `);
   m.querySelector('[data-sw]').onclick = (e) => HL.openAuth(e.target.dataset.sw, why, then);
   const f = m.querySelector('#hl-f');
   f.onsubmit = async (e) => {
     e.preventDefault(); const er = m.querySelector('#hl-er'), btn = f.querySelector('button'); er.textContent = '';
-    const data = { email: f.email.value.trim(), password: f.password.value, agree: reg ? f.agree.checked : undefined };
+    const data = { email: f.email.value.trim(), password: f.password.value, agree: reg ? f.agree.checked : undefined, code: reg ? m.querySelector('#hl-code').value : undefined };
+    if (reg && !data.code.trim()) { er.textContent = '請先輸入開通碼'; return; }
     if (reg && !data.agree) { er.textContent = '請先勾選同意服務條款與隱私權政策'; return; }
     btn.disabled = true;
-    try { const j = await api(reg ? '/api/register' : '/api/login', data); HL.user = j.user; done(reg ? '註冊成功，歡迎加入！' : '已登入'); }
+    try { const j = await api(reg ? '/api/register' : '/api/login', data); HL.user = j.user; done(reg ? (j.user.active ? `註冊成功！使用期限到 ${fmtD(j.user.expires)}` : '註冊成功') : '已登入'); }
     catch (err) { er.textContent = err.message; btn.disabled = false; }
   };
-  if (HL.cfg?.googleClientId) googleButton(m.querySelector('#hl-g'));
+  if (HL.cfg?.googleClientId) googleButton(m.querySelector('#hl-g'), reg ? () => m.querySelector('#hl-code').value : null);
   setTimeout(() => f.email.focus(), 50);
 };
 function done(msg) {
   close(); HL.loaded = true; emit(); HL.toast(msg);
   const t = afterAuth; afterAuth = null; if (t) t(HL.user);
 }
-function googleButton(el) {
+function googleButton(el, getCode) {
   const render = () => {
     window.google.accounts.id.initialize({ client_id: HL.cfg.googleClientId, callback: async (r) => {
-      try { const j = await api('/api/google', { credential: r.credential }); HL.user = j.user; done('已用 Google 登入'); } catch (e) { const er = document.getElementById('hl-er'); if (er) er.textContent = e.message; }
+      const code = getCode ? getCode().trim() : undefined;
+      if (getCode && !code) { const er = document.getElementById('hl-er'); if (er) er.textContent = '請先在上方輸入開通碼，再按 Google 繼續'; return; }
+      try { const j = await api('/api/google', { credential: r.credential, code }); HL.user = j.user; done(j.user.active ? `已用 Google 登入・使用期限到 ${fmtD(j.user.expires)}` : '已用 Google 登入'); } catch (e) { const er = document.getElementById('hl-er'); if (er) er.textContent = e.message; }
     } });
     window.google.accounts.id.renderButton(el, { theme: 'filled_black', size: 'large', shape: 'pill', width: Math.min(400, el.clientWidth || 320), text: 'continue_with', locale: 'zh-TW' });
-    el.insertAdjacentHTML('afterend', '<div class="or">或用 Email</div>');
+    el.insertAdjacentHTML('afterend', `<p style="margin:6px 0 0;font-size:11.5px;text-align:center">使用 Google 繼續，即表示你同意<a href="${HL.url('/terms/')}" target="_blank">服務條款</a>與<a href="${HL.url('/privacy/')}" target="_blank">隱私權政策</a></p><div class="or">或用 Email</div>`);
   };
   if (window.google?.accounts?.id) return render();
   const s = document.createElement('script'); s.src = 'https://accounts.google.com/gsi/client'; s.async = true; s.onload = render; document.head.appendChild(s);
