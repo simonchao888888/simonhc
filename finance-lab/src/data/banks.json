@@ -1121,7 +1121,14 @@
    "fields": {
     "asset_recognition": null,
     "avg_period": null,
-    "qualify": null,
+    "qualify": {
+     "value": "優逸理財：在行資產 80 萬元以上，或房貸餘額 400 萬元以上，或薪轉每月 6 萬元以上（三擇一）；優先理財：資產 300 萬元以上，或房貸客戶房產鑑價台北／新北 2,000 萬元、其他地區 1,500 萬元以上；優先私人理財：資產 3,000 萬元以上",
+     "tier": "優逸／優先／優先私人",
+     "limit": null,
+     "source": "https://www.sc.com/tw/priority/comparison/",
+     "checked": "2026-12-22",
+     "verified": true
+    },
     "maintain": null,
     "family": null,
     "invite_private": null,
@@ -1147,11 +1154,32 @@
     "private_banking": null,
     "family_trust": null,
     "succession": null,
-    "interbank_transfer": null,
+    "interbank_transfer": {
+     "value": "自動化通路手續費減免：優逸每月 30 次；優先與優先私人每日 15 次（自動化通路含 ATM、網路 ATM、網銀、行動銀行、電話銀行）",
+     "tier": "優逸／優先／優先私人",
+     "limit": "臨櫃減免另依資產級距",
+     "source": "https://www.sc.com/tw/priority/comparison/",
+     "checked": "2026-12-22",
+     "verified": true
+    },
     "interbank_atm": null,
     "remittance": null,
-    "overseas_remittance": null,
-    "priority_counter": null,
+    "overseas_remittance": {
+     "value": "優先私人理財：全額到行海外匯款免費",
+     "tier": "優先私人",
+     "limit": null,
+     "source": "https://www.sc.com/tw/priority/comparison/",
+     "checked": "2026-12-22",
+     "verified": true
+    },
+    "priority_counter": {
+     "value": "臨櫃手續費減免：優先理財資產 300 萬元以上每月 3 次、1,500 萬元以上每月 5 次（部分項目除外）；優先私人理財資產 3,000 萬元以上每月 10 次、1 億元以上每月 20 次",
+     "tier": "優先／優先私人",
+     "limit": "部分項目除外",
+     "source": "https://www.sc.com/tw/priority/comparison/",
+     "checked": "2026-12-22",
+     "verified": true
+    },
     "dedicated_service": null,
     "safe_box": null,
     "airport_transfer": null,
@@ -1160,18 +1188,37 @@
     "hotel": null,
     "dining": null,
     "parking": null,
-    "travel": null,
+    "travel": {
+     "value": "優先私人理財：生日禮、全球禮賓服務與旅遊、餐飲、交通 VIP 禮遇",
+     "tier": "優先私人",
+     "limit": "內容與次數以銀行公告為準",
+     "source": "https://www.sc.com/tw/priority/comparison/",
+     "checked": "2026-12-22",
+     "verified": true
+    },
     "health_check": null,
     "events": null,
-    "card_fee": null
+    "card_fee": {
+     "value": "優先理財與優先私人理財可申辦優先理財無限卡（信用卡權益另計，非銀行 VIP 直接權益）",
+     "tier": "優先／優先私人",
+     "limit": null,
+     "source": "https://www.sc.com/tw/priority/comparison/",
+     "checked": "2026-12-22",
+     "verified": true
+    }
    },
    "events": [],
    "history": [
     {
      "date": "2026-12-21",
      "change": "匯入 V9 UI Kit 研究種子資料"
+    },
+    {
+     "date": "2026-12-22",
+     "change": "逐項核對渣打官方級別比較頁：資格門檻、自動化通路與臨櫃手續費減免、海外匯款、禮遇（6 個欄位已附官方來源）"
     }
-   ]
+   ],
+   "status_note": "6 個欄位已逐項核對官方頁面；其餘欄位尚未查得"
   },
   {
    "id": "053",

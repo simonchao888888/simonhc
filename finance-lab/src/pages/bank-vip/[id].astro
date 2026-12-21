@@ -26,7 +26,7 @@ const WZ: Record<string, string> = { unchanged: '官方頁面無變動', changed
     {FIELD_GROUPS.map(([title, fields]) => (
       <section><h2>{title}</h2>
         <div class="v9-table-wrap"><table style="min-width:560px"><thead><tr><th>項目</th><th>內容</th><th>適用等級／條件</th><th>來源與查證</th></tr></thead>
-          <tbody>{fields.map(([k, label]) => { const v = b.fields[k]; return <tr><td>{label}</td><td>{v?.value ?? <span class="v9-tag">尚未查得公開資訊</span>}</td><td>{v?.tier ?? '—'}{v?.limit && <><br /><small>{v.limit}</small></>}{v?.expires && <><br /><small>有效至 {v.expires}</small></>}</td><td>{v?.source ? <a href={v.source} rel="noopener external" target="_blank">官方 ↗</a> : '—'}{v?.checked && <><br /><small>{v.checked}</small></>}</td></tr>; })}</tbody></table></div>
+          <tbody>{fields.map(([k, label]) => { const v = b.fields[k]; return <tr><td>{label}</td><td>{v?.value ?? <span class="v9-tag">尚未查得公開資訊</span>}</td><td>{v?.tier ?? '—'}{v?.limit && <><br /><small>{v.limit}</small></>}{v?.expires && <><br /><small>有效至 {v.expires}</small></>}</td><td>{v?.source ? <a href={v.source} rel="noopener external" target="_blank">官方 ↗</a> : '—'}{v?.checked && <><br /><small>{v.checked}</small></>}{v?.verified && <><br /><span class="v9-tag ok">已核對官方頁面</span></>}</td></tr>; })}</tbody></table></div>
       </section>))}
     <SourceReference sources={[...(b.vip.source ? [{ title: `${b.name}官方 VIP／財富管理資料`, url: b.vip.source }] : []), { title: `${b.name}官方網站`, url: b.website }, { title: '名錄基準：中央存款保險公司要保機構名單', url: doc.roster_basis }]} checked={b.checked} />
     <RiskDisclosure text="銀行 VIP 資格與優惠以銀行審核、權益手冊與契約為準；本頁為研究初稿・待 Simon 審核，不構成金融商品推薦或貸款媒合。" />

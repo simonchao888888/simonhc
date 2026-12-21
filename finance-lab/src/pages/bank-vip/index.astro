@@ -10,6 +10,8 @@ import { fmtDT } from '../../lib/data';
 const dom = banks.filter((b) => !b.group.includes('在臺分行')).length;
 const branch = banks.length - dom;
 const partial = banks.filter((b) => b.status === 'partial').length;
+const verifiedFields = banks.reduce((n, b) => n + Object.values(b.fields).filter((v: any) => v?.verified).length, 0);
+const verifiedBanks = banks.filter((b) => Object.values(b.fields).some((v: any) => v?.verified)).length;
 const photo = catPhoto('vip');
 const rows = banks.map((b) => ({
   id: b.id, name: b.name, code: b.code, group: b.group, status: b.status, entry: b.vip.entry_wan, program: b.vip.program ?? '', benefits: b.vip.benefits_summary ?? '', note: b.vip.note ?? '',
@@ -32,6 +34,7 @@ const ld = { '@context': 'https://schema.org', '@type': 'Dataset', name: '全台
           <div><strong>{dom}</strong><small>本國銀行研究名錄</small></div>
           <div><strong>{branch}</strong><small>外銀／陸銀分行名錄</small></div>
           <div><strong>{partial}</strong><small>已有部分官方資料</small></div>
+          <div><strong>{verifiedFields}</strong><small>已逐項核對欄位（{verifiedBanks} 家）</small></div>
         </div>
         <p class="v9-note" style="margin-top:14px">研究初稿・待 Simon 審核。查證日期 {doc.checked}；名錄基準為中央存款保險公司 2026-11-30 要保銀行名單與央行金融機構一覽，與金管會銀行局最新名錄的逐家核對尚在進行中。</p>
       </div>
