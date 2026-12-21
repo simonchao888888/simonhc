@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-21T09:30:54+08:00",
+ "updated_at": "2026-12-21T19:36:31+08:00",
  "items": [
   {
    "id": "a6ea598a526f",
@@ -595,6 +595,46 @@
    ],
    "newsletter_candidate": false,
    "review_status": "pending"
+  },
+  {
+   "id": "8c35ab384cf7",
+   "url": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261221~52c73f342b.en.pdf",
+   "url_key": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261221~52c73f342b.en.pdf",
+   "title": "Philip R. Lane: The December 2026 monetary policy decision",
+   "institution": "European Central Bank",
+   "country": "EU",
+   "topic": "global",
+   "source_id": "ecb_press",
+   "published": "2026-12-21T08:00:00+08:00",
+   "collected_at": "2026-12-21T19:35:19+08:00",
+   "extract": null,
+   "scores": {
+    "financing": 30,
+    "taiwan": 40,
+    "credibility": 100,
+    "education": 40,
+    "timeliness": 100
+   },
+   "score": 51.5,
+   "method": "rule",
+   "content_hash": null,
+   "verification": {
+    "rules": [
+     "✗ 原文無法讀取",
+     "✓ 發布日期 2026-12-21"
+    ],
+    "facts": [
+     "— 未做 AI 萃取：只發布官方標題與原文連結，沒有需要查證的摘要"
+    ]
+   },
+   "tier": "red",
+   "checks": [
+    "✗ 原文無法讀取",
+    "✓ 發布日期 2026-12-21",
+    "— 未做 AI 萃取：只發布官方標題與原文連結，沒有需要查證的摘要"
+   ],
+   "newsletter_candidate": false,
+   "review_status": "blocked"
   }
  ]
 }

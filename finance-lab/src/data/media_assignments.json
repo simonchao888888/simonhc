@@ -1,6 +1,36 @@
 {
- "updated_at": "2026-12-18T23:17:47+08:00",
+ "updated_at": "2026-12-21T19:36:31+08:00",
  "events": {
+  "db2f9ecb793e": {
+   "theme": "banking",
+   "institution": "ecb",
+   "country": "EU",
+   "confidence": 0.53,
+   "method": "rules",
+   "candidates": [
+    "po-ecb-dawn",
+    "po-ecb-construction",
+    "po-ecb-tower"
+   ],
+   "top_score": 91.5,
+   "fallback": null
+  },
+  "f5a2e9e44257": {
+   "theme": "policy",
+   "institution": "ecb",
+   "country": "EU",
+   "confidence": 1.0,
+   "method": "rules",
+   "candidates": [
+    "po-ecb-dawn",
+    "po-ecb-tower",
+    "po-ecb-construction",
+    "po-frankfurt-panorama",
+    "po-frankfurt"
+   ],
+   "top_score": 88.0,
+   "fallback": null
+  },
   "b3c0dd7ff87b": {
    "theme": "policy",
    "institution": "ecb",

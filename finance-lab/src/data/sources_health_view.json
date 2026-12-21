@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-21T10:50:13+08:00",
+ "updated_at": "2026-12-21T19:36:31+08:00",
  "items": [
   {
    "source_id": "fed_press_all",
@@ -15,7 +15,7 @@
    "authorization_requirements": "無",
    "licensing_status": "美國聯邦政府公開資訊（public domain）",
    "verification": "2026-12-08 以 WebFetch 讀取確認為 RSS 2.0（最新一則 2026-12-04）",
-   "last_success_at": "2026-12-21T09:30:44+08:00",
+   "last_success_at": "2026-12-21T19:33:36+08:00",
    "last_error_at": "2026-12-17T15:24:42+08:00",
    "retry_count": 0,
    "health_status": "healthy"
@@ -34,7 +34,7 @@
    "authorization_requirements": "無",
    "licensing_status": "public domain",
    "verification": "依 Fed RSS 清單命名規則設定，待首次排程執行確認",
-   "last_success_at": "2026-12-21T09:30:45+08:00",
+   "last_success_at": "2026-12-21T19:33:36+08:00",
    "last_error_at": null,
    "retry_count": 0,
    "health_status": "healthy"
@@ -54,8 +54,8 @@
    "licensing_status": "FRED 序列多為公有領域；各序列版權註記以 FRED 頁面為準",
    "verification": "2026-12-08 以 WebFetch 讀取 DFEDTARU 確認欄位 observation_date,DFEDTARU",
    "last_success_at": "2026-12-20T06:35:40+08:00",
-   "last_error_at": "2026-12-21T09:30:40+08:00",
-   "retry_count": 74,
+   "last_error_at": "2026-12-21T19:31:54+08:00",
+   "retry_count": 84,
    "health_status": "down"
   },
   {
@@ -73,9 +73,9 @@
    "licensing_status": "政府網站資料開放宣告",
    "verification": "2026-12-08 搜尋引擎快取確認該頁為『央行貼放利率』表格（調整日期／重貼現率／擔保放款融通利率／短期融通利率）",
    "last_success_at": "2026-12-21T09:30:27+08:00",
-   "last_error_at": null,
-   "retry_count": 0,
-   "health_status": "healthy"
+   "last_error_at": "2026-12-21T19:29:58+08:00",
+   "retry_count": 2,
+   "health_status": "degraded"
   },
   {
    "source_id": "cbc_press",
@@ -92,9 +92,9 @@
    "licensing_status": "政府網站資料開放宣告",
    "verification": "主計總處發布時間表載明此為央行新聞稿網址；列表 HTML 結構待首次排程確認",
    "last_success_at": "2026-12-21T09:30:46+08:00",
-   "last_error_at": "2026-12-21T09:30:35+08:00",
-   "retry_count": 0,
-   "health_status": "healthy"
+   "last_error_at": "2026-12-21T19:35:15+08:00",
+   "retry_count": 2,
+   "health_status": "degraded"
   },
   {
    "source_id": "datagov_consumer_loans",
@@ -110,7 +110,7 @@
    "authorization_requirements": "無",
    "licensing_status": "政府資料開放授權條款－第1版",
    "verification": "2026-12-08 確認資料集 6549『消費者貸款及建築貸款餘額』存在、每月更新；API 回應格式待首次排程確認",
-   "last_success_at": "2026-12-21T09:30:37+08:00",
+   "last_success_at": "2026-12-21T19:31:51+08:00",
    "last_error_at": null,
    "retry_count": 0,
    "health_status": "healthy"
@@ -129,7 +129,7 @@
    "authorization_requirements": "無",
    "licensing_status": "政府資料開放授權條款－第1版",
    "verification": "2026-12-08 GitHub Actions probe 讀取 data.gov.tw 6019 → ws.dgbas.gov.tw pr0101a1m.xml，欄位 Item／TIME_PERIOD／TYPE／Item_VALUE 已確認",
-   "last_success_at": "2026-12-21T09:30:34+08:00",
+   "last_success_at": "2026-12-21T19:30:08+08:00",
    "last_error_at": null,
    "retry_count": 0,
    "health_status": "healthy"
@@ -168,8 +168,8 @@
    "licensing_status": "政府網站資料開放宣告",
    "verification": "2026-12-08 搜尋確認為金管會『新聞稿』列表頁；列表 HTML 結構待首次排程確認",
    "last_success_at": "2026-12-18T16:30:13+08:00",
-   "last_error_at": "2026-12-21T09:30:47+08:00",
-   "retry_count": 19,
+   "last_error_at": "2026-12-21T19:35:16+08:00",
+   "retry_count": 20,
    "health_status": "down"
   },
   {
@@ -338,7 +338,7 @@
    "authorization_requirements": "無",
    "licensing_status": "ECB 資料可引用並註明出處",
    "verification": "ECB 官方 RSS 位址，待首次排程確認",
-   "last_success_at": "2026-12-21T09:30:47+08:00",
+   "last_success_at": "2026-12-21T19:35:17+08:00",
    "last_error_at": null,
    "retry_count": 0,
    "health_status": "healthy"
@@ -414,7 +414,7 @@
    "authorization_requirements": "無",
    "licensing_status": "政府資料開放授權條款-第1版",
    "verification": "2026-12-09 於瀏覽器讀取 EG37M01／EF01M01／EF07M01／EG43M01，最新期別 2026M10（逾放比 2026M09）",
-   "last_success_at": "2026-12-21T09:30:44+08:00",
+   "last_success_at": "2026-12-21T19:33:36+08:00",
    "last_error_at": null,
    "retry_count": 0,
    "health_status": "healthy"
@@ -433,7 +433,7 @@
    "authorization_requirements": "無",
    "licensing_status": "政府資料開放授權條款-第1版（data.gov.tw 資料集 7232）",
    "verification": "2026-12-09 於瀏覽器讀取，JSON 陣列 {日期, NTD_USD}，最新 2026-12-08 為 32.979",
-   "last_success_at": "2026-12-21T09:30:39+08:00",
+   "last_success_at": "2026-12-21T19:31:54+08:00",
    "last_error_at": null,
    "retry_count": 0,
    "health_status": "healthy"
