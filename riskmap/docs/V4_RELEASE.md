@@ -12,6 +12,12 @@
   4. 查證清單 PDF：`site/v4/tools/make_pdf.cjs`
 - 每日排程也會跑這支腳本（手冊 `docs/DAILY_NEWS_CRAWL.md` 第 3 步），讓預覽版的資料跟正式站同步。預覽版建置失敗不影響正式站。
 
+## V6.0 介面（2026-12-21）
+- 預覽版已換成 V6 介面：品牌統一為「凶宅研究所」、首頁重構、地圖五種模式、地圖工作台與手機版。改動都在 `site/v4/`（`build_v4.py`、`assets/v4.css`、`map.js`、`gis.js`、`home-map.js`、`favicon.svg`）；資料管線沒有改。
+- 正式站 V3 只改了品牌文字（`site/build_site.py` 的 BRAND 等常數與首頁 SEO 標題／描述）與分享圖，版型不變。
+- 外部服務：OpenFreeMap 向量圖磚（`tiles.openfreemap.org`，免金鑰）、國土測繪中心 OpenData 版臺灣通用電子地圖（`wmts.nlsc.gov.tw`），都只在使用者選「淺色街道」「深色研究」或首頁地圖載入時才連線；任何一個連不到都會自動退回行政區分色。網站目前沒有 CSP 設定，不需要另外開白名單；日後若加 CSP，要把這兩個網域加進 `connect-src`、`img-src`（OpenFreeMap 字型也在同網域）。
+- 切換上線的步驟不變（下方「切換上線」）。
+
 ## 架構（為什麼正式站不受影響）
 | 項目 | 正式站（V3） | 預覽版（V4） |
 |---|---|---|

@@ -20,7 +20,7 @@ const ok = (c, name, info = '') => { c ? pass++ : fail++; out.push(`${c ? 'PASS'
       pg.on('pageerror', e => errs.push(String(e))); pg.on('console', m => { if (m.type() === 'error' && !external(m.text())) errs.push(m.text()); });
       const r = await pg.goto(BASE + p, { waitUntil: 'load' }); await pg.waitForTimeout(p === 'map/' ? 2500 : 600);
       const ox = await pg.evaluate(() => document.documentElement.scrollWidth - innerWidth);
-      const brand = await pg.evaluate(() => !!document.querySelector('.hcbar .hc-logo') && /by SimonHC Asset/.test(document.querySelector('.hdr').textContent));
+      const brand = await pg.evaluate(() => !!document.querySelector('.hcbar .hc-logo') && /by SIMON HC ASSET/.test(document.querySelector('.hdr').textContent));
       ok(r.status() === 200 && ox <= 0 && !errs.length && brand, `${w}px ${p || '首頁'}`, ox > 0 ? `橫向溢出 ${ox}px` : errs.slice(0, 2).join(' | '));
       await pg.close();
     }
@@ -42,8 +42,15 @@ const ok = (c, name, info = '') => { c ? pass++ : fail++; out.push(`${c ? 'PASS'
   ok(await pg.$('#map canvas') !== null, '地圖畫布載入');
   ok(await pg.$('#mph') === null, '靜態預覽圖在互動地圖畫好後移除');
   ok(await pg.$$eval('#mlist .mitem', a => a.length) > 10, '地圖列表同步');
-  ok(await pg.$('#m-street') !== null && /OpenFreeMap|街道底圖/.test(await pg.textContent('#m-attr')), '街道底圖開關與出處（測試環境連不到圖磚時顯示退回訊息）', await pg.textContent('#m-attr'));
-  await pg.check('#m-timeline'); await pg.waitForTimeout(400); ok(await pg.isVisible('#mtime'), '年度時間軸');
+  // V6 地圖模式：淺色街道（測試環境連不到圖磚時，要自動退回行政區分色並顯示一行說明）、年份時間軸、2.5D 立體行政區
+  ok(await pg.$$eval('input[name=mode]', a => a.map(x => x.value).join()) === 'choropleth,street,dark,timeline,extrude', '地圖五種模式', '');
+  await pg.click('.mchip:has(input[value=street])'); await pg.waitForTimeout(2500);
+  const note = await pg.textContent('#m-attr');
+  ok(/街道底圖暫時無法載入|底圖：/.test(note) && await pg.$('#map canvas') !== null, '淺色街道模式（連不到圖磚時自動退回行政區分色並說明）', note);
+  ok(await pg.$('#m-bm option[value=nlsc]') !== null && /OpenFreeMap/.test(await pg.innerHTML('#m-bm')), '底圖來源：OpenFreeMap／國土測繪中心');
+  await pg.click('.mchip:has(input[value=timeline])'); await pg.waitForTimeout(400); ok(await pg.isVisible('#mtime'), '年度時間軸');
+  await pg.click('.mchip:has(input[value=extrude])'); await pg.waitForTimeout(1500);
+  ok(/高度代表已收錄紀錄數，不代表危險程度/.test(await pg.textContent('#mlegend')) && /mode=extrude/.test(pg.url()), '2.5D 立體行政區（圖例說明、分享網址帶模式）', pg.url());
   // 統計中心：圖表實際繪製
   await pg.goto(BASE + 'statistics/', { waitUntil: 'load' });
   for (let y = 0; y < 14000; y += 900) { await pg.mouse.wheel(0, 900); await pg.waitForTimeout(120); }

@@ -95,7 +95,7 @@ check "A 沒有產生任何公開檔或 git 動作" '[ ! -d "${H}/riskmap-daily/
 check "A 通知文字以參數傳遞（AppleScript 程式碼固定）" 'python3 - "${W}/osascript.log" <<PYC
 import json, sys
 rows = [json.loads(l) for l in open(sys.argv[1], encoding="utf-8")]
-fixed = ["-e", "on run argv", "-e", "display notification (item 1 of argv) with title \"台灣凶宅資料研究所\"", "-e", "end run"]
+fixed = ["-e", "on run argv", "-e", "display notification (item 1 of argv) with title \"凶宅研究所\"", "-e", "end run"]
 assert rows and all(r[:6] == fixed and len(r) == 7 for r in rows), rows
 assert any("do shell script" in r[6] for r in rows), "惡意檔名應該原樣出現在通知文字（當作資料）"
 PYC'

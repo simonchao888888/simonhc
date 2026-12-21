@@ -1,5 +1,5 @@
 [hidden]{display:none!important}
-/* 台灣凶宅資料研究所 Design System V2 — tokens 見 docs/DESIGN_SYSTEM.md */
+/* 凶宅研究所 Design System V2（V3 正式站） — tokens 見 docs/DESIGN_SYSTEM.md */
 :root{
   --navy:#0B1829;--accent:#2DD4BF;--teal:#0F766E;--teal-2:#14B8A6;--bg:#F5F7FA;--card:#FFFFFF;--ink:#172033;--mute:#556274;--line:#E2E8F0;--warn:#D97706;--warn-ink:#B45309;
   --ink-inv:#F8FAFC;--chip:#EEF2F6;--focus:#0F766E;--shadow:0 1px 2px rgba(15,23,42,.06),0 4px 16px rgba(15,23,42,.06);
