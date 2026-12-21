@@ -1416,7 +1416,9 @@ $('#exportBtn').addEventListener('click', async () => {
   const sg = segs[0], v = vidFor(sg.c, null); vids.forEach((x) => x !== v && x.pause()); active = v; setWork();
   await waitSeek(v, sg.s); if (expCancel) return;
   v.playbackRate = S.speed; lastWorkKey = ''; render();
-  try { await v.play(); } catch (e) { stopExport(true); toast('無法播放影片：' + e.message, 4000); return; }
+  // 播放一直沒開始（例如瀏覽器擋住）時不要卡在「準備中」
+  try { await Promise.race([v.play(), new Promise((_, rej) => setTimeout(() => rej(new Error('影片沒有開始播放，請再按一次匯出')), 8000))]); }
+  catch (e) { stopExport(true); toast('無法播放影片：' + e.message, 4000); return; }
   try { rec.start(1000); } catch (e) { rec.start(); }
   musicStart(); switching = false; preloadNext();
 });
@@ -1427,7 +1429,8 @@ function exportTick() {
 }
 function stopExport(cancel) {
   expCancel = expCancel || cancel; playing = false; vids.forEach((v) => v.pause()); setPlayIco(false); musicStop();
-  if (rec && rec.state !== 'inactive') { if (rec.state === 'paused') rec.resume(); render(); rec.stop(); } else finishUI();
+  if (rec && rec.state !== 'inactive') { if (rec.state === 'paused') rec.resume(); render(); rec.stop(); }
+  else { finishUI(); if (cancel) { try { sink?.abort(); } catch (e) {} $('#exp').hidden = true; seek(0); } } // 還在「準備中」就取消：直接關閉視窗
 }
 function finishUI() { exporting = false; switching = false; applyMute(); setCanvasSize(); }
 async function onRecStop() {
