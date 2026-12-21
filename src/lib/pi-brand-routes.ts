@@ -5,7 +5,7 @@ const live = Object.fromEntries((reg as any).brands.filter((b: any) => b.status 
 type Route = { brand: string; href: string; label: string; why: string };
 const R = (brand: string, path: string, label: string, why: string): Route | null => (live[brand] ? { brand: live[brand].brand_name, href: path.startsWith('http') ? path : path, label, why } : null);
 const BY_CAT: Record<string, (Route | null)[]> = {
-  residential: [R('hsinchu', '/rent/', '新竹租金行情：各區實際租金與趨勢', '住宅出租先看真實租金'), R('risk-map', '/risk-map/', '台灣凶宅資料研究所：用路名查事件紀錄', '承租、購屋前查詢特殊事件')],
+  residential: [R('hsinchu', '/rent/', '新竹租金行情：各區實際租金與趨勢', '住宅出租先看真實租金'), R('risk-map', '/risk-map/', '凶宅研究所：用路名查房產歷史事件', '承租、購屋前查詢特殊事件')],
   commercial: [R('hsinchu', '/rent/', '新竹租金行情', '店面與商辦租金參考')],
   'land-space': [R('hsinchu', '/', '新竹房產情報站：實價登錄與重大建設', '土地與車位行情')],
   'space-ops': [R('hsinchu', '/', '新竹房產情報站', '不動產市場與租金資料')],

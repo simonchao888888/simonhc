@@ -1,5 +1,5 @@
 #!/bin/bash
-# 台灣凶宅資料研究所｜Mac 每日更新 安裝程式（可重複執行；重跑等於更新／修復）
+# 凶宅研究所｜Mac 每日更新 安裝程式（可重複執行；重跑等於更新／修復）
 # 用法（在要負責每日更新的那台 Mac 的「終端機」貼上一行）：
 #   curl -fsSL https://raw.githubusercontent.com/simonchao888888/simonhc/main/riskmap/ops/install_mac.sh | bash
 # 解除安裝：bash ~/riskmap-daily/uninstall.sh
@@ -97,7 +97,7 @@ if [ "${R_OK}" = OK ]; then FETCH="正常"; else FETCH="失敗"; fi
 HOST="$(scutil --get ComputerName 2>/dev/null || hostname)"
 NOW="$(date '+%Y-%m-%d %H:%M:%S')"
 cat > "${BASE}/安裝結果.txt" <<R
-台灣凶宅資料研究所｜每日更新 安裝結果
+凶宅研究所｜每日更新 安裝結果
 時間： ${NOW}
 電腦： ${HOST}
 Python： ${PY} （${PYV}）
@@ -112,7 +112,7 @@ echo
 if [ "${R_OK}" = OK ] && [ "${SCHED}" != "未啟用" ]; then
   echo "✅ 安裝完成：RISKMAP-INSTALL-OK"
   if command -v osascript >/dev/null 2>&1; then
-    osascript -e 'on run argv' -e 'display notification (item 1 of argv) with title "台灣凶宅資料研究所"' -e 'end run' "每日更新已安裝，每天 07:17 自動檢查消防署公告。" >/dev/null 2>&1 || true
+    osascript -e 'on run argv' -e 'display notification (item 1 of argv) with title "凶宅研究所"' -e 'end run' "每日更新已安裝，每天 07:17 自動檢查消防署公告。" >/dev/null 2>&1 || true
   fi
 else
   echo "⚠️ 安裝未完成：RISKMAP-INSTALL-CHECK （抓取=${FETCH} ，排程=${SCHED} ）。請把這個畫面留著給 Claude 看。"

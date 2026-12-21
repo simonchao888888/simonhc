@@ -1,8 +1,12 @@
-# 台灣凶宅資料研究所 V2（Taiwan Property Incident Observatory）
+# 凶宅研究所（Property Incident Institute）
 
-> 買房之前，先查歷史。｜看懂價差，先算風險。｜Powered by Simon 房產情報站
+> 買房之前，先查歷史。｜品牌精神：看懂價差，先算風險。｜by SIMON HC ASSET
 
-正式網址：https://simonhc.com/risk-map/（目前仍是 V1；V2 在分支 `risk-map-v2`，等業主確認後上線）
+母品牌：SimonHC（https://simonhc.com/），屬於 Simon HC Asset 資產研究體系。
+品牌使命：透過公開資料、地理資訊、交易揭露及司法實證研究，降低台灣不動產交易資訊不對稱。
+
+正式網址：https://simonhc.com/risk-map/（V3）；預覽版：https://simonhc.com/risk-map-preview/（V4 架構＋V6 介面，見 `V4_RELEASE.md`）。
+2026-12-21 起舊名「台灣凶宅資料研究所」「台灣房產事件研究所」「台灣房產事件地圖」統一改為「凶宅研究所」，網址不變。
 
 ## 目錄
 | 路徑 | 內容 |

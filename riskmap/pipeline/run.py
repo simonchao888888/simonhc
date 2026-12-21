@@ -87,7 +87,7 @@ def write_review_txt(queue):
     """給人看的待審清單（每次重寫）。審核後請在 JSON 加上 "status": "published" 或 "rejected"，不要刪除，避免下次又出現。"""
     from .fire_data_import import NOTICE as url
     pend = [c for c in queue if c.get('status') not in ('published', 'rejected')]
-    lines = [f'台灣凶宅資料研究所｜待審核候選事件（{now_iso()[:16]}）', f'待審 {len(pend)} 筆；這些事件尚未公開，需人工確認後才會上網站。', '']
+    lines = [f'凶宅研究所｜待審核候選事件（{now_iso()[:16]}）', f'待審 {len(pend)} 筆；這些事件尚未公開，需人工確認後才會上網站。', '']
     for c in pend:
         r = c['row']
         lines += [f"- {c['published']}｜{r[1]}{r[2]}{r[3]}｜{r[5]}｜死亡 {r[6] or '待確認'}{'｜需特別確認' if c.get('needs_review') else ''}", f"  {c['title']}", f'  {url.format(r[8])}', '']

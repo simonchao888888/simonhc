@@ -15,7 +15,7 @@ srv.listen(0, '127.0.0.1', async () => {
     await p.goto(`http://127.0.0.1:${port}/${sub}/checklist/`, { waitUntil: 'load' });
     await p.emulateMedia({ media: 'print' });
     await p.pdf({ path: out, format: 'A4', printBackground: true, margin: { top: '14mm', bottom: '14mm', left: '12mm', right: '12mm' },
-      displayHeaderFooter: true, headerTemplate: '<span></span>', footerTemplate: '<div style="font-size:8px;width:100%;text-align:center;color:#64748B">SimonHC 買房前房屋歷史查證清單｜台灣凶宅資料研究所 by SimonHC Asset｜第 <span class="pageNumber"></span> 頁</div>' });
+      displayHeaderFooter: true, headerTemplate: '<span></span>', footerTemplate: '<div style="font-size:8px;width:100%;text-align:center;color:#64748B">SimonHC 買房前房屋歷史查證清單｜凶宅研究所 by SIMON HC ASSET｜第 <span class="pageNumber"></span> 頁</div>' });
     await b.close(); console.log('pdf:', out, fs.statSync(out).size, 'bytes');
     fs.copyFileSync(out, path.join(__dirname, '..', 'assets', path.basename(out)));   // 放回 V4 資產，之後單獨重建網站也會帶上
   } catch (e) { console.log('pdf: 產生失敗，保留既有檔案：', String(e).slice(0, 160)); }

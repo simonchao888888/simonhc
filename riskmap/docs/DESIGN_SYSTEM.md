@@ -51,3 +51,28 @@ Lucide（ISC 授權），以 inline SVG sprite 內嵌 43 個圖示，不另外�
 - 版面元件：`.factband`（深色事實列）、`.hviews`（首頁分類入口）、`.hstat`（資料狀態列）、`.ccards`／`.ccard`（縣市輪廓卡，`.six` 為六都大卡）、`.feat`＋`.flist`（主卡＋清單）、`.tri`＋`.panel-dark`（指南面板）、`.snav`（統計分類導覽，置頂）、`.sfilter`（交叉篩選列）、`.sgroup`（統計分類）、`.report`（研究報告內文）、`.cite`（引用格式）、`.rlist`（報告清單）、`.vgrid.v3`（縣市頁三類視圖）。
 - 圖表：長條一律單一色相（`--c4`）；查證等級沿用 A／B／C 三色；證據維度用「已確認＝主色、部分確認＝淺主色、未知＝中性灰、不適用＝邊框色」，不使用警示色表示未知；深色填色上的標籤在淺色模式用白字、深色模式用深字。
 - 圖片：仍然沒有使用任何照片；縣市輪廓由內政部國土測繪中心的行政區界產生（ASSET_LICENSES 待有授權圖片時建立，BLOCKERS 16）。
+
+## V6（2026-12-21，預覽版 /risk-map-preview/）
+實作檔：`site/v4/assets/v4.css`（只用於預覽版；正式站 V3 仍是 `site/assets/app.css`，沒有改動版型）。
+
+| Token | 淺色 | 深色 | 用途 |
+|---|---|---|---|
+| `--navy`（Primary） | #10283D | #102035 | 頁尾、深色區塊、按鈕文字底 |
+| `--teal`（Secondary） | #0F766E | 同 | 主按鈕、連結、選取狀態 |
+| `--accent` | #2DD4BF | 同 | 深色底上的強調（不用在淺色底的文字） |
+| `--bg` | #F4F7FA | #0B1524 | 頁面背景 |
+| `--card`（Surface） | #FFFFFF | #111E31 | 卡片、頁首 |
+| `--ink`（Text） | #172033 | #E6EDF5 | 主要文字 |
+| `--muted` | #64748B | #94A3B8 | 圖示、placeholder、大字 |
+| `--mute` | #5A6B80 | #9AA8BA | 小字（#64748B 在 #F4F7FA 上只有 4.43:1，小字改用同色相加深的 #5A6B80：5.07:1） |
+| `--line`（Border） | #E2E8F0 | #1F3048 | 邊框 |
+| `--warn`／`--warn-ink` | #D97706／#B45309 | 同／#F59E0B | 線條與色塊／文字 |
+| `--ocean` | #E7EEF3 | #0A1220 | 地圖沒有底圖時的海面 |
+| `--ramp-l0…5`、`--ramp-d0…5` | 同 V3 的 `--c0…5` | | 地圖分色固定色票（「淺色街道」「深色研究」不隨頁面主題變動） |
+
+- 字體：Noto Sans TC＋Inter（Google Fonts，`display=swap`，系統字型後備）；數字 `font-variant-numeric: tabular-nums`。地圖中文地名用 MapLibre `localIdeographFontFamily` 以本機字型繪製。
+- 間距 8 的倍數；圓角 8（小元件）／12（按鈕、卡片）／16（面板）／20（首頁地圖與電子報區塊）。
+- 頁首改為淺色半透明（深色模式跟著主題），上方保留 SIMON HC 母品牌導覽列。
+- 首頁區塊用 `.s6`（白底 `.alt`、深色 `.navy` 交錯），資料圖用單一色相的橫條（`.hbar`）與直條（`.cols`），不完整年度用斜線；不使用照片、鬼怪或紅黑配色，不堆疊大量卡片。
+- 地圖：模式列（`.mmodebar`）、圖層面板（`.mlayers`）、圖例（`.mlegend`，時間軸放在圖例內）、提示框（`.gtip`）；手機版頂部搜尋、Bottom Sheet 列表（`--peek` 124px）、地圖／列表切換按鈕。
+- 標誌：房屋＋放大鏡（`site/v4/assets/favicon.svg`、頁首 inline SVG），深海軍藍底、青綠強調。

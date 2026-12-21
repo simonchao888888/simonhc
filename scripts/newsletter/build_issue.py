@@ -67,7 +67,7 @@ passive = dict(title='被動收入研究：收入與風險一起看', items=pi_i
 # 凶宅資料
 agg = J('public/risk-map/data/aggregates.json')['totals']; man = J('public/risk-map/data/manifest.json')
 riskmap = dict(title='凶宅資料更新', text=f"資料庫目前收錄 {agg['events']:,} 筆特殊事件紀錄，涵蓋 {agg['counties_with_events']} 個縣市、{agg['districts_with_events']} 個鄉鎮市區；資料截至 {man.get('data_as_of')}。",
-               tip='租屋、買房前，可以先用路名查詢附近是否有紀錄；資料僅供參考，仍應向屋主、仲介或管委會查證。', url=U('https://simonhc.com/risk-map/', 'risk'), source='台灣凶宅資料研究所（官方公告、新聞與登記資料整理）')
+               tip='租屋、買房前，可以先用路名查詢附近是否有紀錄；資料僅供參考，仍應向屋主、仲介或管委會查證。', url=U('https://simonhc.com/risk-map/', 'risk'), source='凶宅研究所（官方公告、新聞與登記資料整理）')
 
 TOOLS = [('免費資產現金流健檢', '60 秒算出你的現金流目標需要多少收益率', 'https://simonhc.com/passive-income/checkup/'),
          ('房東及閒置資產活化健檢', '空屋、店面、車位每年少賺多少', 'https://simonhc.com/passive-income/landlord/'),
