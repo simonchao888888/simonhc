@@ -1,7 +1,7 @@
 /* 獲客表單：三步驟意願登記、社區都更意願、合作申請、老屋健診、訂閱、資格比對、試算 */
 (function () {
   const D = window.SITE, R = window.ROUTES, $ = id => document.getElementById(id);
-  const CONSENT_VER = 'privacy-2026-12-21';
+  const CONSENT_VER = 'old-house-v9-2026-12-22';
   const opt = (arr, v) => arr.map(x => { const [val, lab] = Array.isArray(x) ? x : [x, x]; return `<option value="${esc(val)}"${val === v ? ' selected' : ''}>${esc(lab)}</option>`; }).join('');
   const countyNames = D.counties.map(c => c.name);
   const toast = (m) => { const t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); t.textContent = m; document.body.appendChild(t); setTimeout(() => t.remove(), 3200); };
@@ -30,7 +30,7 @@
       return lead;
     }
     Object.assign(lead, {
-      created: now, status: '新名單', priority: 0, owner: '',
+      created: now, status: '新需求', priority: 0, owner: '',
       source: { channel: UTM.channel, utm_source: UTM.source, utm_medium: UTM.medium, utm_campaign: UTM.campaign, utm_content: UTM.content, referrer: UTM.referrer, landing: lead.landing },
       is_test: !!UTM.isTest, history: [{ at: now, by: 'system', action: '建立名單' }], notes: []
     });
@@ -51,35 +51,40 @@
 
   function success(lead, scope) {
     return `<div class="okbox" tabindex="-1" id="okbox"><span class="kicker">已收到您的需求</span><h2>謝謝，我們已建立您的案件</h2>
-      <p>案件編號</p><p class="id">${esc(lead.id)}</p>
+      <p>案件編號</p><p class="id">${esc(lead.id)}</p>${lead.server && lead.server.duplicate ? '<div class="alert">這份需求 24 小時內已送出過，沒有重複建立，以上為原案件編號。</div>' : ''}
       <p>${scope}</p>
-      <div class="notice">提醒：本站不是政府官方申請平台。此登記<strong>不等於</strong>已向政府提出補助申請${lead.type === 'community' ? '，也<strong>不具</strong>法定都市更新同意書效力' : ''}。</div>
-      <p class="small muted">${Store.mode === 'api' ? '資料已加密保存。' + (lead.server && lead.server.email_ready && lead.contact && lead.contact.email && lead.type !== 'subscription' ? '收件確認信已寄到您的 Email（若沒看到請檢查垃圾郵件匣）。' : '我們會依您偏好的方式聯繫。') + (lead.server && lead.server.marketing === 'confirm_sent' ? '您勾選了電子報，請到信箱點確認連結完成訂閱。' : '') : Store.mode === 'db' ? '資料已寫入後台資料庫。自動收件通知服務尚未啟用，我們會依您偏好的方式人工聯繫。' : '目前為本機預覽模式：資料只存在這台裝置的瀏覽器。'}如需更正或刪除資料，請來信 simon.chao888@gmail.com 並提供案件編號。</p>
-      <a class="btn" href="#">回首頁</a> <a class="btn ghost" href="#extension">看老宅延壽專區</a></div>`;
+      <div class="alert">提醒：本站不是政府官方申請平台。此登記<strong>不等於</strong>已向政府提出補助申請${lead.type === 'community' ? '，也<strong>不具</strong>法定都市更新同意書效力' : ''}。</div>
+      <p class="note">${Store.mode === 'api' ? '資料已加密保存。' + (lead.server && lead.server.email_ready && lead.contact && lead.contact.email && lead.type !== 'subscription' ? '收件確認信已寄到您的 Email（若沒看到請檢查垃圾郵件匣）。' : '我們會依您偏好的方式聯繫。') + (lead.server && lead.server.marketing === 'confirm_sent' ? '您勾選了電子報，請到信箱點確認連結完成訂閱。' : '') : Store.mode === 'db' ? '資料已寫入後台資料庫。自動收件通知服務尚未啟用，我們會依您偏好的方式人工聯繫。' : '目前為本機預覽模式：資料只存在這台裝置的瀏覽器。'}如需更正或刪除資料，請來信 simon.chao888@gmail.com 並提供案件編號。</p>
+      <a class="btn" href="#">回首頁</a> <a class="btn line" href="#extension">看老宅延壽專區</a></div>`;
   }
   function storeNote() {
-    return Store.mode === 'local' ? '<div class="notice bad storenote">預覽模式：無法連線雲端資料庫，送出的資料只會存在這台裝置的瀏覽器，供測試流程用。</div>' : '';
+    return Store.mode === 'local' ? '<div class="alert bad storenote">預覽模式：無法連線雲端資料庫，送出的資料只會存在這台裝置的瀏覽器，供測試流程用。</div>' : '';
   }
-  const testNote = () => UTM.isTest ? '<div class="notice">測試模式：本筆資料會標記為測試名單，不計入正式營運統計。</div>' : '';
+  const testNote = () => UTM.isTest ? '<div class="alert">測試模式：本筆資料會標記為測試名單，不計入正式營運統計。</div>' : '';
 
   /* ---------- 三步驟意願登記 ---------- */
   const W = { step: 1, d: {}, started: 0 };
   const DEF = () => ({ county: '', town: '', htype: '', age: '', floor: '', elevator: '', use: '', address: '', needs: [], timing: '', budget: '', discussed: '', note: '', name: '', phone: '', email: '', line: '', pref: '', ptime: '', c_service: false, c_mkt: false, company: '', role: '' });
 
+  function initW(key) {
+    const L = D.landing[key] || D.landing.interest;
+    const draft = LS.get('v7_draft', null);
+    W.d = Object.assign(DEF(), draft && draft.key === key ? draft.d : {});
+    W.d.c_service = false; W.d.c_mkt = false; W.d.name = W.d.phone = W.d.email = W.d.line = '';
+    if (!W.d.needs.length) W.d.needs = L.needs.slice();
+    const pf = sessionStorage.getItem('prefill'); if (pf) { if (countyNames.includes(pf)) W.d.county = pf; else W.d.note = W.d.note || ('社區／地址：' + pf); sessionStorage.removeItem('prefill'); }
+    try { const h = JSON.parse(sessionStorage.getItem('prefillHealth') || 'null'); if (h) { Object.keys(h).forEach(k => { if (h[k]) W.d[k] = h[k]; }); sessionStorage.removeItem('prefillHealth'); } } catch (e) {}
+    W.step = 1; W.key = key; W.started = Date.now(); W.partner = !!L.partner; W.startedForm = false;
+    setTimeout(() => track('view_interest_page', { landing: key }), 0);
+  }
   function landing(key) {
     const L = D.landing[key];
     return () => {
-      const draft = LS.get('v7_draft', null);
-      W.d = Object.assign(DEF(), draft && draft.key === key ? draft.d : {});
-      W.d.c_service = false; W.d.c_mkt = false; W.d.name = W.d.phone = W.d.email = W.d.line = '';
-      if (!W.d.needs.length) W.d.needs = L.needs.slice();
-      const pf = sessionStorage.getItem('prefill'); if (pf) { if (countyNames.includes(pf)) W.d.county = pf; else W.d.note = W.d.note || ('社區／地址：' + pf); sessionStorage.removeItem('prefill'); }
-      W.step = 1; W.key = key; W.started = Date.now(); W.partner = !!L.partner; W.startedForm = false;
-      setTimeout(() => track('view_interest_page', { landing: key }), 0);
-      const intro = L.partner ? '建築師事務所、營造、室內裝修、電梯、防水與結構技師等團隊，歡迎提出合作。' : '想了解政府老宅延壽補助、老屋翻新、電梯增設，或未來都市更新機會？留下您的需求，我们將提供適合的資訊及專業服務方向。'.replace('我们', '我們');
-      return PHEAD(L.partner ? L.t : '讓你的老屋，有更好的下一步。', L.partner ? intro : (key === 'interest' ? intro : L.t + '。' + intro), '意願登記') +
-        `<section class="band"><div class="wrap two"><div>${DISCLAIM}${storeNote()}${testNote()}<div class="wiz" id="wiz"></div></div>
-        <aside class="aside panel"><h3>登記後會發生什麼</h3><ol class="small" style="padding-left:1.2em"><li>立即取得案件編號</li><li>專人依需求類型初步評估</li><li>以您偏好的方式與時段聯繫</li><li>需要現場評估時另行約定</li></ol><p class="tiny muted">服務範圍：資訊說明、需求評估、專業轉介與整合。不代辦政府補助申請送件、不保證取得補助。</p><a class="small" href="#privacy">個資保護聲明</a></aside></div></section>`;
+      initW(key);
+      const intro = L.partner ? '建築師事務所、營造、室內裝修、電梯、防水與結構技師等團隊，歡迎提出合作。' : '想了解政府老宅延壽補助、老屋翻新、電梯增設，或未來都市更新機會？留下需求，我們提供適合的資訊與專業服務方向。';
+      return PHEAD(L.partner ? L.t : key === 'interest' ? '讓你的老屋，有更好的下一步。' : L.t, L.partner || key === 'interest' ? intro : intro, '意願登記') +
+        `<section class="sec tight"><div class="wrap layout"><div>${DISCLAIM}${storeNote()}${testNote()}<div class="panel" id="wiz"></div></div>
+        <aside class="aside"><div class="panel"><h3>登記後會發生什麼</h3><ol class="small" style="padding-left:1.2em"><li>資料寫入成功後取得案件編號</li><li>專人依需求類型初步評估</li><li>以你偏好的方式與時段聯繫</li><li>需要現場評估時另行約定</li></ol><p class="note">服務範圍：資訊說明、需求評估、專業轉介與整合。不代辦政府補助送件、不保證取得補助。</p><a class="link" href="#privacy">個資保護聲明</a></div></aside></div></section>`;
     };
   }
   Object.keys(D.landing).forEach(k => R[k] = landing(k));
@@ -89,32 +94,32 @@
     const prog = `<div class="prog">${['房屋條件', '服務需求', '聯絡方式'].map((t, i) => `<div class="${i + 1 === s ? 'on' : i + 1 < s ? 'done' : ''}">${i + 1}. ${t}</div>`).join('')}</div>`;
     let body = '';
     if (s === 1) body = `<h2 style="font-size:24px">第一步：房屋條件</h2>
-      ${W.partner ? `<div class="grid2"><label class="f"><span>公司／團隊名稱 *</span><input id="w_company" type="text" value="${esc(d.company)}"></label><label class="f"><span>專業類別 *</span><select id="w_role"><option value="">請選擇</option>${opt(['建築師事務所', '營造廠', '室內裝修', '電梯廠商', '防水／外牆工程', '結構技師', '建設公司', '其他'], d.role)}</select></label></div>` : ''}
-      <div class="grid2"><label class="f"><span>${W.partner ? '主要服務縣市' : '所在縣市'} *</span><select id="w_county"><option value="">請選擇</option>${opt(countyNames, d.county)}</select></label>
+      ${W.partner ? `<div class="g2"><label class="f"><span>公司／團隊名稱 *</span><input id="w_company" type="text" value="${esc(d.company)}"></label><label class="f"><span>專業類別 *</span><select id="w_role"><option value="">請選擇</option>${opt(['建築師事務所', '營造廠', '室內裝修', '電梯廠商', '防水／外牆工程', '結構技師', '建設公司', '其他'], d.role)}</select></label></div>` : ''}
+      <div class="g2"><label class="f"><span>${W.partner ? '主要服務縣市' : '所在縣市'} *</span><select id="w_county"><option value="">請選擇</option>${opt(countyNames, d.county)}</select></label>
       <label class="f"><span>行政區${W.partner ? '' : ' *'}</span><select id="w_town"><option value="">請選擇</option>${opt((window.TOWNS[d.county] || []), d.town)}</select></label></div>
-      ${W.partner ? '' : `<div class="grid3"><label class="f"><span>住宅類型 *</span><select id="w_htype"><option value="">請選擇</option>${opt(['公寓（4–6 層）', '公寓（3 層以下）', '透天', '華廈（7–10 層）', '大樓（11 層以上）', '其他'], d.htype)}</select></label>
+      ${W.partner ? '' : `<div class="g3"><label class="f"><span>住宅類型 *</span><select id="w_htype"><option value="">請選擇</option>${opt(['公寓（4–6 層）', '公寓（3 層以下）', '透天', '華廈（7–10 層）', '大樓（11 層以上）', '其他'], d.htype)}</select></label>
       <label class="f"><span>屋齡 *</span><select id="w_age"><option value="">請選擇</option>${opt(['未滿 20 年', '20–29 年', '30–39 年', '40–49 年', '50 年以上', '不確定'], d.age)}</select></label>
       <label class="f"><span>所在樓層</span><input id="w_floor" type="text" inputmode="numeric" placeholder="例：4F／整棟" value="${esc(d.floor)}"></label></div>
-      <div class="grid3"><label class="f"><span>有無電梯</span><select id="w_elevator"><option value="">請選擇</option>${opt(['無', '有'], d.elevator)}</select></label>
+      <div class="g3"><label class="f"><span>有無電梯</span><select id="w_elevator"><option value="">請選擇</option>${opt(['無', '有'], d.elevator)}</select></label>
       <label class="f"><span>使用方式</span><select id="w_use"><option value="">請選擇</option>${opt(['自住', '出租', '空置', '其他'], d.use)}</select></label>
       <label class="f"><span>地址（選填）</span><input id="w_address" type="text" autocomplete="street-address" placeholder="可只填路段" value="${esc(d.address)}"></label></div>`}`;
     if (s === 2) body = `<h2 style="font-size:24px">第二步：${W.partner ? '合作項目' : '服務需求'}</h2><fieldset style="border:0;padding:0;margin:0 0 16px"><legend style="font-weight:600;margin-bottom:8px">${W.partner ? '可提供的服務（可複選）' : '需要哪些協助（可複選）'} *</legend><div class="chips">${D.needs.map((n, i) => `<label class="chip"><input type="checkbox" name="need" value="${esc(n)}" id="need${i}"${d.needs.includes(n) ? ' checked' : ''}>${esc(n)}</label>`).join('')}</div></fieldset>
-      <div class="grid3"><label class="f"><span>預計執行時間</span><select id="w_timing"><option value="">請選擇</option>${opt(['3 個月內', '半年內', '1 年內', '1 年以上', '先了解'], d.timing)}</select></label>
+      <div class="g3"><label class="f"><span>預計執行時間</span><select id="w_timing"><option value="">請選擇</option>${opt(['3 個月內', '半年內', '1 年內', '1 年以上', '先了解'], d.timing)}</select></label>
       <label class="f"><span>初步預算</span><select id="w_budget"><option value="">請選擇</option>${opt(['50 萬以下', '50–150 萬', '150–300 萬', '300 萬以上', '視補助而定', '未定'], d.budget)}</select></label>
       <label class="f"><span>社區是否已共同討論</span><select id="w_discussed"><option value="">請選擇</option>${opt(['尚未', '有初步討論', '已有共識', '不適用'], d.discussed)}</select></label></div>
       <label class="f"><span>其他需求說明</span><textarea id="w_note" maxlength="800">${esc(d.note)}</textarea></label>`;
     if (s === 3) body = `<h2 style="font-size:24px">第三步：聯絡方式</h2>
       <input class="hp" id="w_hp" tabindex="-1" autocomplete="off" aria-hidden="true" placeholder="請勿填寫">
-      <div class="grid2"><label class="f"><span>姓名 *</span><input id="w_name" type="text" autocomplete="name" value="${esc(d.name)}"></label>
+      <div class="g2"><label class="f"><span>稱呼 *</span><input id="w_name" type="text" autocomplete="name" value="${esc(d.name)}"></label>
       <label class="f"><span>手機</span><input id="w_phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="09xxxxxxxx" value="${esc(d.phone)}"></label>
       <label class="f"><span>Email</span><input id="w_email" type="email" autocomplete="email" value="${esc(d.email)}"></label>
       <label class="f"><span>LINE ID（選填）</span><input id="w_line" type="text" value="${esc(d.line)}"></label>
       <label class="f"><span>偏好聯絡方式</span><select id="w_pref">${opt([['', '請選擇'], '電話', 'Email', 'LINE'], d.pref)}</select></label>
       <label class="f"><span>偏好聯絡時段</span><select id="w_ptime">${opt([['', '不限'], '平日上午', '平日下午', '平日晚上', '週末'], d.ptime)}</select></label></div>
-      <p class="small muted" style="margin-top:-4px">手機與 Email 至少填一項。</p>
+      <p class="note" style="margin-top:-4px">手機與 Email 至少填一項。</p>
       <label class="consent"><input type="checkbox" id="w_cs"${d.c_service ? ' checked' : ''}><span><strong>必要：</strong>我同意 Simon HC 為提供老屋修繕、補助資訊、都市更新研究及相關服務聯繫之目的，蒐集、處理及利用上述個人資料，並已閱讀<a href="#privacy">個資保護聲明</a>（蒐集目的、利用範圍、保存方式、當事人權利與聯絡窗口）。</span></label>
       <label class="consent"><input type="checkbox" id="w_cm"${d.c_mkt ? ' checked' : ''}><span><strong>選擇性：</strong>我願意收到補助政策更新與老屋再生知識電子報。不勾選不影響服務。</span></label>`;
-    return prog + `<form id="wf" novalidate>${body}<div id="werr" class="err" role="alert"></div><div class="wnav">${s > 1 ? '<button type="button" class="btn ghost" id="wback">上一步</button>' : '<span></span>'}<button type="submit" class="btn ${s === 3 ? 'gold' : ''}" id="wnext">${s === 3 ? '送出登記' : '下一步'}</button></div></form>`;
+    return prog + `<form id="wf" novalidate>${body}<div id="werr" class="err" role="alert"></div><div class="wnav">${s > 1 ? '<button type="button" class="btn line" id="wback">上一步</button>' : '<span></span>'}<button type="submit" class="btn ${s === 3 ? 'gold' : ''}" id="wnext">${s === 3 ? '送出登記' : '下一步'}</button></div></form>`;
   }
   function collect() {
     const d = W.d; const v = id => $(id) ? $(id).value.trim() : undefined;
@@ -128,7 +133,7 @@
     if (W.step === 1) { if (!d.county) e.push('請選擇縣市'); if (W.partner) { if (!d.company) e.push('請填寫公司／團隊名稱'); if (!d.role) e.push('請選擇專業類別'); } else { if (!d.town) e.push('請選擇行政區'); if (!d.htype) e.push('請選擇住宅類型'); if (!d.age) e.push('請選擇屋齡'); } }
     if (W.step === 2 && !d.needs.length) e.push('請至少選擇一項');
     if (W.step === 3) {
-      if (!d.name) e.push('請填寫姓名');
+      if (!d.name) e.push('請填寫稱呼');
       if (!d.phone && !d.email) e.push('手機與 Email 請至少填寫一項');
       if (d.phone && !phoneOk(d.phone)) e.push('手機格式應為 09 開頭共 10 碼');
       if (d.email && !emailOk(d.email)) e.push('Email 格式不正確');
@@ -173,10 +178,10 @@
 
   /* ---------- 社區都更意願登記 ---------- */
   R['community-renewal'] = () => { W.started = Date.now(); setTimeout(() => track('view_interest_page', { landing: 'community-renewal' }), 0); return PHEAD('社區都更意願登記', '整棟或整個社區想研究重建可能？由屋主自願登記，不清楚的欄位都可以留白。', '意願登記') + `
-  <section class="band"><div class="wrap two"><div>${DISCLAIM}<div class="notice bad">線上意願登記<strong>不具備</strong>法定都市更新同意書效力，也不代表社區已啟動都更。</div>${storeNote()}${testNote()}
-  <div class="wiz" id="cwiz"><form id="cf" novalidate>
+  <section class="sec tight"><div class="wrap layout"><div>${DISCLAIM}<div class="alert bad">線上意願登記<strong>不具備</strong>法定都市更新同意書效力，也不代表社區已啟動都更。</div>${storeNote()}${testNote()}
+  <div class="panel" id="cwiz"><form id="cf" novalidate>
     <input class="hp" id="cr_hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <div class="grid2"><label class="f"><span>社區名稱（無名社區可留白）</span><input id="cr_name" type="text"></label>
+    <div class="g2"><label class="f"><span>社區名稱（無名社區可留白）</span><input id="cr_name" type="text"></label>
     <label class="f"><span>縣市 *</span><select id="cr_county"><option value="">請選擇</option>${opt(countyNames, '')}</select></label>
     <label class="f"><span>地址或路段 *</span><input id="cr_addr" type="text" placeholder="例：東大路二段 XX 巷"></label>
     <label class="f"><span>屋齡</span><select id="cr_age"><option value="">不清楚</option>${opt(['20–29 年', '30–39 年', '40–49 年', '50 年以上'], '')}</select></label>
@@ -187,19 +192,19 @@
     <label class="f"><span>是否曾討論都更</span><select id="cr_disc"><option value="">不清楚</option>${opt(['曾討論', '未曾'], '')}</select></label>
     <label class="f"><span>是否有建商接觸</span><select id="cr_dev"><option value="">不清楚</option>${opt(['有', '無'], '')}</select></label></div>
     <h3 style="margin-top:10px">聯絡資訊</h3>
-    <div class="grid2"><label class="f"><span>姓名 *</span><input id="cr_cname" type="text" autocomplete="name"></label>
+    <div class="g2"><label class="f"><span>姓名 *</span><input id="cr_cname" type="text" autocomplete="name"></label>
     <label class="f"><span>手機</span><input id="cr_phone" type="tel" inputmode="tel"></label>
     <label class="f"><span>Email</span><input id="cr_email" type="email"></label></div>
-    <p class="small muted">手機與 Email 至少填一項。公開網站不會顯示任何屋主資料。</p>
+    <p class="note">手機與 Email 至少填一項。公開網站不會顯示任何屋主資料。</p>
     <label class="consent"><input type="checkbox" id="cr_cs"><span><strong>必要：</strong>我同意 Simon HC 為社區重建研究與服務聯繫之目的，蒐集、處理及利用上述資料，並已閱讀<a href="#privacy">個資保護聲明</a>。</span></label>
     <label class="consent"><input type="checkbox" id="cr_cm"><span><strong>選擇性：</strong>我願意收到都更與老屋再生相關資訊。</span></label>
-    <div id="crerr" class="err" role="alert"></div><button class="btn gold" type="submit" id="crbtn">送出社區登記</button>
+    <div id="crerr" class="err" role="alert"></div><button class="btn" type="submit" id="crbtn">送出社區登記</button>
   </form></div></div>
-  <aside class="aside panel"><h3>潛力基地雷達條件</h3><ul class="small"><li>基地 300 坪以上</li><li>屋齡 30 年以上</li><li>五樓以下無電梯公寓</li><li>不限制戶數</li><li>具名與無名社區皆納入</li></ul><p class="tiny muted">同一社區多位住戶登記時，後台會合併為同一研究案件。</p></aside></div></section>`; };
+  <aside class="aside"><div class="panel"><h3>潛力基地雷達條件</h3><ul class="small"><li>基地 300 坪以上</li><li>屋齡 30 年以上</li><li>五樓以下無電梯公寓</li><li>不限制戶數</li><li>具名與無名社區皆納入</li></ul><p class="note">同一社區多位住戶登記時，後台會合併為同一研究案件。</p></div></aside></div></section>`; };
 
   /* ---------- 事件綁定（由 app.js 在每次渲染後呼叫） ---------- */
   window.bindForms = function (route) {
-    if ($('wiz')) renderWiz();
+    if ($('wiz')) { if ($('wiz').dataset.landing) initW('interest'); renderWiz(); }
     if ($('cf')) $('cf').addEventListener('submit', async ev => {
       ev.preventDefault(); const v = id => $(id).value.trim(); const e = [];
       if (!v('cr_county')) e.push('請選擇縣市'); if (!v('cr_addr')) e.push('請填寫地址或路段'); if (!v('cr_cname')) e.push('請填寫姓名');
@@ -223,7 +228,7 @@
       if (!$('sub_ok').checked) { $('subErr').textContent = '請勾選訂閱同意'; return; }
       const now = new Date().toISOString();
       const lead = { id: newId('SN'), type: 'subscription', landing: 'subscribe', county: $('sub_county').value, needs: [], categories: [], contact: { email: em }, consents: { service: { agreed: false, at: null, version: CONSENT_VER }, marketing: { agreed: true, at: now, version: CONSENT_VER } } };
-      try { await submitLead(lead, { hp: $('sub_hp').value, started: st }); track('subscribe_policy_updates', { via: 'subscribe_page' }); $('subF').remove(); $('subOut').innerHTML = `<h2>訂閱完成</h2><p>編號 <strong>${esc(lead.id)}</strong>。如需取消訂閱，請提供此編號，或點選未來每封電子報底部的取消連結。</p><p class="small muted">${Store.mode === 'api' && lead.server && lead.server.marketing === 'confirm_sent' ? '確認信已寄出，請到信箱點連結完成訂閱。' : Store.mode === 'api' && lead.server && lead.server.marketing === 'already_active' ? '這個 Email 已經在訂閱名單中。' : '自動寄信服務尚未啟用，未寄出確認信。'}</p>`; }
+      try { await submitLead(lead, { hp: $('sub_hp').value, started: st }); track('subscribe_policy_updates', { via: 'subscribe_page' }); $('subF').remove(); $('subOut').innerHTML = `<h2>訂閱完成</h2><p>編號 <strong>${esc(lead.id)}</strong>。如需取消訂閱，請提供此編號，或點選未來每封電子報底部的取消連結。</p><p class="note">${Store.mode === 'api' && lead.server && lead.server.marketing === 'confirm_sent' ? '確認信已寄出，請到信箱點連結完成訂閱。' : Store.mode === 'api' && lead.server && lead.server.marketing === 'already_active' ? '這個 Email 已經在訂閱名單中。' : '自動寄信服務尚未啟用，未寄出確認信。'}</p>`; }
       catch (err) { $('subErr').textContent = err.message; }
     }); }
     if ($('chk')) $('chk').addEventListener('submit', ev => {

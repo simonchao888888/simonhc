@@ -66,7 +66,7 @@
   S.whenReady = () => new Promise(r => S.onReady(r));
   /* 雲端結構：<集合>/<帳號 id> = { items: [...] }。規則：本人可寫自己的文件；擁有者／編輯者可讀寫全部。
      crm_settings/<id> 為一般文件（僅擁有者／編輯者）。 */
-  const PER = c => c !== 'crm_settings';
+  const PER = c => c !== 'crm_settings' && c !== 'renewal_sites';
   const ownDoc = async (col, owner) => { const ref = S.db.collection(col).doc(owner || S.uid); const snap = await ref.get(); return [ref, snap.exists ? (snap.data().items || []).map(x => Object.assign({}, x)) : []]; };
   const findOwner = async (col, id) => { const snap = await S.db.collection(col).get(); for (const d of snap.docs) if ((d.data().items || []).some(x => x.id === id)) return d.id; return null; };
   const plain = o => JSON.parse(JSON.stringify(o));
@@ -81,7 +81,7 @@
       const j = await r.json().catch(() => ({}));
       if (!r.ok) { const e = new Error(j.error || (r.status === 401 ? '密碼錯誤或已登出' : '服務暫時無法使用（' + r.status + '）')); e.status = r.status; throw e; }
       return j;
-    } catch (e) { if (e.name === 'AbortError') throw new Error('連線逾時，資料未送出，請稍後再試。'); if (!e.status && !(e instanceof Error && e.message)) throw new Error('無法連線名單服務，資料未送出。'); throw e; }
+    } catch (e) { if (e.name === 'AbortError') throw new Error('連線逾時，資料未送出，請稍後再按一次送出。'); if (e.status) throw e; throw new Error('無法連線名單服務，資料未送出。請檢查網路後再按一次送出。'); }
     finally { clearTimeout(timer); }
   };
   const ADM = '/api/admin/renewal/';
@@ -123,6 +123,23 @@
     if (S.mode !== 'db') return local(col).all();
     const snap = await S.db.collection(col).limit(1000).get();
     return PER(col) ? snap.docs.flatMap(d => (d.data().items || []).map(x => Object.assign({}, x))) : snap.docs.map(d => Object.assign({}, d.data(), { id: d.id }));
+  };
+  /* 潛力基地研究清冊：正式站讀中央服務；預覽讀 Artifact db（僅管理者可寫）；都失敗時用內建研究樣本 */
+  const withEval = r => Object.assign({}, r, { eval: window.SITE.evaluate(r) });
+  const mergeSeed = over => { const m = new Map(window.SITE.sitesSeed.map(x => [x.id, x])); over.forEach(o => m.set(o.id, Object.assign({}, m.get(o.id) || {}, o))); return [...m.values()].map(withEval); };
+  S.sites = async (admin) => {
+    await S.whenReady();
+    if (S.mode === 'api') { try { const j = await S.api(admin ? ADM + 'sites' : '/api/renewal/sites', undefined, admin); if (!Array.isArray(j.items)) throw new Error('bad'); return j.items; } catch (e) { if (admin) throw e; return window.SITE.sitesSeed.map(withEval); } }
+    if (S.mode === 'db') { try { const snap = await S.db.collection('renewal_sites').limit(1000).get(); return mergeSeed(snap.docs.map(d => Object.assign({}, d.data(), { id: d.id }))); } catch (e) { return window.SITE.sitesSeed.map(withEval); } }
+    return mergeSeed(LS.get('v7_renewal_sites', []));
+  };
+  S.saveSite = async (id, row) => {
+    await S.whenReady();
+    if (S.mode === 'api') return (await S.api(ADM + 'sites' + (id ? '/' + id : ''), row, true)).item;
+    const v = window.SITE.validateSite(row); if (v.length) { const e = new Error(v.join('、')); throw e; }
+    const clean = JSON.parse(JSON.stringify(Object.assign({}, row, { id, updated_at: new Date().toISOString() }))); delete clean.eval;
+    if (S.mode === 'db') { await S.db.collection('renewal_sites').doc(id).set(clean); return withEval(clean); }
+    const a = LS.get('v7_renewal_sites', []).filter(x => x.id !== id); a.push(clean); LS.set('v7_renewal_sites', a); return withEval(clean);
   };
   window.Store = S;
 
