@@ -2,8 +2,8 @@
 
 依業主 2026-12-22 提供的 V7 UI 原型（`simonhc_risk_map_v7_demo.html`、桌面／深色／手機截圖）與「V7.0 精品級 UI、台灣 GIS 地圖及司法實證正式落地工程」規格，在既有網站上改版。
 
-- **改在預覽版**：https://simonhc.com/risk-map-preview/ 。依業主 2026-12-14 決定（`docs/V4_RELEASE.md`、BLOCKERS #24），預覽版要業主看過、同意後才取代正式站。
-- **正式站 V3**（/risk-map/）的版面與 SEO 沒有改。
+- **2026-12-22 已切換正式站**：業主看過預覽後同意（回覆「請完成任務」），https://simonhc.com/risk-map/ 改由 V7 建置。切換前後的網址比對：V3 的 2,645 頁全部保留，sitemap 由 628 筆變為 630 筆（多 checklist/、disclosures/），司法案例頁維持 noindex。
+- **預覽版**：https://simonhc.com/risk-map-preview/ 保留為下一次改版的測試站（noindex）。
 - **切換正式站**只要一個指令，見下方「切換正式站」。
 
 ## 改了什麼

@@ -1,5 +1,12 @@
 # CHANGELOG（風險地圖）
 
+## V7.0 正式上線（2026-12-22）
+- 業主看過 V7 預覽版後同意切換（回覆「請完成任務」）。執行 `bash site/v4/switch_to_production.sh`：寫入 `site/PRODUCTION_EDITION`（v7），https://simonhc.com/risk-map/ 改由 V7 產生器建置；每日排程指令不用改，`python3 site/build_site.py` 會自動改建 V7。
+- 網址：V3 的 2,645 頁全部保留（V7 共 2,661 頁，另有查證清單、交易揭露專區、4 篇指南、6 件司法研究初稿頁與 4 筆交易揭露事件頁）；sitemap 628 → 630 筆（多 checklist/、disclosures/）；司法研究頁維持 noindex（`LEGAL_REVIEWED=False`）。正式站與預覽版資料版本一致。
+- 驗收：依排程順序連跑兩次完整流程（pipeline.run build、data_audit、build_site、v4 build.sh、pytest、ops_e2e）都通過；瀏覽器測試在 /risk-map/ 96 項全部通過（14 頁 × 1920／1440／768／390／360）。電子報草稿腳本讀的統計欄位在新資料格式中都有。
+- 預覽版保留為下一次改版的測試站（noindex）。回滾：刪除 `site/PRODUCTION_EDITION` 後執行 `python3 -m pipeline.run build && python3 site/build_site.py`，或對這次的合併 commit 執行 `git revert -m 1`。
+- 待業主：到 Search Console 重新提交 sitemap；審核 31 筆司法候選裁判（`data/v4/judicial_candidates.json`）；確認拿掉頂部深色 SIMON HC 品牌列是否可以。
+
 ## V3.2.42：新聞搜尋排程第 41 次（2026-12-22 06:19，衝刺模式）
 - 切片 19 片（全部 done）：2005 桃園市、台中市、台南市、高雄市、新竹縣市、基隆市、苗栗縣、彰化縣、南投縣、雲林縣、嘉義市、嘉義縣、屏東縣、宜蘭縣、花蓮縣、台東縣、澎湖縣、金門縣、連江縣。2005 年 21 個地區都搜過一輪。
 - 搜尋量：網頁搜尋 64 次（切片 48、2005 共用舊簡稱 3、找第二來源 8、查 leads 3、查當天最新事件 2）、開啟原文 28 次，合計 92 次（上限 100），其中查 leads 與補舊帳 10 次。
