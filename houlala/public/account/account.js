@@ -30,12 +30,13 @@ async function orders() {
 HL.onChange((u) => {
   if (!u) return;
   $('#adminLink').hidden = !u.is_admin;
-  const st = { approved: ['已開通，可以匯出影片、使用自動字幕', '#8ff0bf'], pending: ['審核中：管理員同意後會寄 Email 通知你，審核前可以先試剪', '#f3d48a'], rejected: ['會員申請未通過，如有疑問請來信聯絡', '#ffb4b4'] }[u.status] || ['', '#fff'];
-  $('#stBox').innerHTML = `<p style="font-size:16px;font-weight:800;color:${st[1]}">${HL.STATUS[u.status] || ''}</p><p class="note">${st[0]}</p>` +
-    (u.email_verified ? '<p class="note">Email：已確認</p>' : '<p class="note">Email：尚未確認，請到信箱點開確認信（也看一下垃圾郵件匣）。 <button class="btn" id="resend" style="margin-top:6px">重寄確認信</button></p>');
-  const rs = document.getElementById('resend'); if (rs) rs.onclick = async () => { rs.disabled = true; try { await HL.api('/api/verify/resend', {}); rs.textContent = '已重寄，請查看信箱'; } catch (e) { rs.textContent = e.message; } };
-  $('#planName').textContent = u.plan === 'pro' ? '付費會員' : '免費會員';
-  $('#planUntil').textContent = u.plan === 'pro' ? `有效期限到 ${d(u.pro_until)}（到期不會自動扣款）` : (HL.payOff() ? '目前開放免費功能，進階功能尚未開放。' : '升級後可合併 20 分鐘影片、文字快剪、1080p 無浮水印匯出等功能。');
+  const left = HL.daysLeft();
+  $('#stBox').innerHTML = u.is_admin && !(u.expires > Date.now()) ? '<p style="font-size:18px;font-weight:900;color:#8ff0bf">管理員</p><p class="note">管理員帳號不需開通碼，可以使用全部功能。</p>' : u.active
+    ? `<p style="font-size:18px;font-weight:900;color:#8ff0bf">使用中</p><p class="note">使用期限到 <b style="color:#F2F3F5">${HL.fmtDate(u.expires)}</b>（剩 ${left} 天）${left <= 30 ? '・快到期了，可以輸入新的開通碼延長一年' : ''}</p>`
+    : `<p style="font-size:18px;font-weight:900;color:#f3d48a">${u.expires ? '使用期限已到' : '尚未開通'}</p><p class="note">${u.expires ? `已在 ${HL.fmtDate(u.expires)} 到期。` : ''}輸入開通碼即可使用剪輯器。</p>`;
+  $('#rdTitle').textContent = u.active ? '有新的開通碼？輸入後再延長' : '輸入開通碼';
+  HL.redeemForm('#rdBox');
+  $('#planName').textContent = ''; $('#planUntil').textContent = '';
   $('#pwOld').hidden = !u.has_password;
   $('#pwTitle').textContent = u.has_password ? '變更密碼' : '設定密碼（之後也能用 Email 登入）';
   orders();

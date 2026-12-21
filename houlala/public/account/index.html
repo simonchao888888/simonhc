@@ -15,16 +15,18 @@
   <h1>會員中心</h1>
   <div id="payMsg"></div>
   <div data-hl-show="guest" hidden class="box">
-    <p>請先登入或免費註冊。</p>
-    <p style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn pri" href="#" data-hl="login">登入</a><a class="btn" href="#" data-hl="register">免費註冊</a></p>
+    <p>請先登入，或用開通碼註冊。</p>
+    <p style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn pri" href="#" data-hl="login">登入</a><a class="btn" href="#" data-hl="register">學員註冊</a></p>
   </div>
   <div data-hl-show="user" hidden>
     <div class="box">
       <p class="note">登入帳號</p>
       <p style="font-size:18px;font-weight:700" data-hl-email></p>
-      <p class="note" style="margin-top:12px">帳號狀態</p>
+      <p class="note" style="margin-top:12px">使用狀態</p>
       <div id="stBox"></div>
-      <p class="note" style="margin-top:12px">目前方案</p>
+      <p class="note" style="margin-top:14px" id="rdTitle">輸入開通碼</p>
+      <div id="rdBox" style="margin-top:6px"></div>
+      <p class="note" style="margin-top:12px" hidden>目前方案</p>
       <p style="font-size:20px;font-weight:900" id="planName"></p>
       <p class="note" id="planUntil"></p>
       <p style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
