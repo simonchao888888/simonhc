@@ -1,5 +1,82 @@
 [
  {
+  "at": "2026-12-21 14:09",
+  "status": "ok",
+  "run": "50740638504",
+  "fetched": 547,
+  "dropped": 218,
+  "merged": 179,
+  "hsinchu": 32,
+  "national": 30,
+  "errors": 0
+ },
+ {
+  "at": "2026-12-21 09:57",
+  "status": "ok",
+  "run": "50710812741",
+  "fetched": 544,
+  "dropped": 221,
+  "merged": 174,
+  "hsinchu": 31,
+  "national": 30,
+  "errors": 0
+ },
+ {
+  "at": "2026-12-21 05:52",
+  "status": "ok",
+  "run": "50684790075",
+  "fetched": 535,
+  "dropped": 222,
+  "merged": 172,
+  "hsinchu": 30,
+  "national": 30,
+  "errors": 0
+ },
+ {
+  "at": "2026-12-20 20:47",
+  "status": "ok",
+  "run": "50627067539",
+  "fetched": 544,
+  "dropped": 231,
+  "merged": 169,
+  "hsinchu": 29,
+  "national": 30,
+  "errors": 0
+ },
+ {
+  "at": "2026-12-20 13:33",
+  "status": "ok",
+  "run": "50586488555",
+  "fetched": 534,
+  "dropped": 224,
+  "merged": 165,
+  "hsinchu": 29,
+  "national": 30,
+  "errors": 0
+ },
+ {
+  "at": "2026-12-20 05:38",
+  "status": "ok",
+  "run": "50542865802",
+  "fetched": 532,
+  "dropped": 222,
+  "merged": 168,
+  "hsinchu": 27,
+  "national": 30,
+  "errors": 0
+ },
+ {
+  "at": "2026-12-19 20:41",
+  "status": "ok",
+  "run": "50488629476",
+  "fetched": 535,
+  "dropped": 221,
+  "merged": 174,
+  "hsinchu": 26,
+  "national": 30,
+  "errors": 0
+ },
+ {
   "at": "2026-12-19 13:39",
   "status": "ok",
   "run": "50450004412",

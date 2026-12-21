@@ -1,7 +1,161 @@
 {
- "generated_at": "2026-12-19T16:36:29+08:00",
- "count": 2,
+ "generated_at": "2026-12-21T12:49:47+08:00",
+ "count": 4,
  "items": [
+  {
+   "event": {
+    "event_id": "nfa-H22L09Q1",
+    "event_type": "suicide",
+    "event_date": "2022-12-09",
+    "date_precision": "day",
+    "year": 2022,
+    "city_name": "新北市",
+    "city_code": "65000",
+    "district_name": "汐止區",
+    "district_code": "65000110",
+    "public_location_label": "新北市汐止區環河街",
+    "location_precision": "road",
+    "road": "環河街",
+    "building_use": "unknown",
+    "space_type": "unknown",
+    "residential_relevance": "unknown",
+    "cause": "自殺",
+    "deaths": 1,
+    "verification_level": "A",
+    "source_type": "official",
+    "source_label": "消防署火災事件資料",
+    "public_summary": "2022-12-09，新北市汐止區環河街有 1 人死亡；消防署紀錄的起火原因為自殺。",
+    "caveat": "消防署開放資料只有街路段與起火原因，沒有建物用途，不一定發生在住宅。",
+    "legal_status": "not_determined",
+    "publication_status": "withdrawn",
+    "sources": [
+     {
+      "publisher": "內政部消防署",
+      "title": "火災事件資料（2022 年，案件編號 H22L09Q1）",
+      "url": "https://data.gov.tw/dataset/13764",
+      "date": null,
+      "kind": "official_dataset"
+     }
+    ],
+    "related_ids": [],
+    "tags": [],
+    "created_at": "2026-12-04",
+    "updated_at": "2026-12-04",
+    "last_verified_at": "2026-12-04",
+    "withdraw_reason": "與 nfan-13000 是同一起事件：同一天（2022-12-09）、同路段（新北市汐止區環河街）、同樣 1 人死亡，消防署火災事件開放資料與災情訊息公告各記一次。保留有獨立公告網址的 nfan-13000，避免重複計算；開放資料的起火原因欄記為自殺。",
+    "view": "unknown_use",
+    "evidence": {
+     "fact": {
+      "value": "confirmed",
+      "note": "官方紀錄"
+     },
+     "independence": {
+      "value": "partial",
+      "note": "只有單一官方來源，沒有第二個獨立來源"
+     },
+     "date": {
+      "value": "confirmed",
+      "note": "精確到日"
+     },
+     "location": {
+      "value": "confirmed",
+      "note": "路段（不含門牌）"
+     },
+     "residential": {
+      "value": "unknown",
+      "note": "來源沒有建物用途"
+     },
+     "cause": {
+      "value": "confirmed",
+      "note": "消防機關火災原因統計：自殺"
+     },
+     "judicial": {
+      "value": "unknown",
+      "note": "尚未查得相關裁判；收錄紀錄不等於法律上的凶宅認定"
+     }
+    }
+   },
+   "reasons": [
+    "nfa-H22L09Q1: 未核准事件不得進入公開資料"
+   ]
+  },
+  {
+   "event": {
+    "event_id": "nfa-H24A11L1",
+    "event_type": "suicide",
+    "event_date": "2024-01-11",
+    "date_precision": "day",
+    "year": 2024,
+    "city_name": "新北市",
+    "city_code": "65000",
+    "district_name": "八里區",
+    "district_code": "65000230",
+    "public_location_label": "新北市八里區中山路1段",
+    "location_precision": "road",
+    "road": "中山路1段",
+    "building_use": "unknown",
+    "space_type": "unknown",
+    "residential_relevance": "unknown",
+    "cause": "自殺",
+    "deaths": 1,
+    "verification_level": "A",
+    "source_type": "official",
+    "source_label": "消防署火災事件資料",
+    "public_summary": "2024-01-11，新北市八里區中山路1段有 1 人死亡；消防署紀錄的起火原因為自殺。",
+    "caveat": "消防署開放資料只有街路段與起火原因，沒有建物用途，不一定發生在住宅。",
+    "legal_status": "not_determined",
+    "publication_status": "withdrawn",
+    "sources": [
+     {
+      "publisher": "內政部消防署",
+      "title": "火災事件資料（2024 年，案件編號 H24A11L1）",
+      "url": "https://data.gov.tw/dataset/13764",
+      "date": null,
+      "kind": "official_dataset"
+     }
+    ],
+    "related_ids": [],
+    "tags": [],
+    "created_at": "2026-12-04",
+    "updated_at": "2026-12-04",
+    "last_verified_at": "2026-12-04",
+    "withdraw_reason": "與 nfan-15410 是同一起事件：同一天（2024-01-11）、同路段（新北市八里區中山路一段）、同樣 1 人死亡，消防署火災事件開放資料與災情訊息公告各記一次。保留有獨立公告網址的 nfan-15410，避免重複計算；開放資料的起火原因欄記為自殺。",
+    "view": "unknown_use",
+    "evidence": {
+     "fact": {
+      "value": "confirmed",
+      "note": "官方紀錄"
+     },
+     "independence": {
+      "value": "partial",
+      "note": "只有單一官方來源，沒有第二個獨立來源"
+     },
+     "date": {
+      "value": "confirmed",
+      "note": "精確到日"
+     },
+     "location": {
+      "value": "confirmed",
+      "note": "路段（不含門牌）"
+     },
+     "residential": {
+      "value": "unknown",
+      "note": "來源沒有建物用途"
+     },
+     "cause": {
+      "value": "confirmed",
+      "note": "消防機關火災原因統計：自殺"
+     },
+     "judicial": {
+      "value": "unknown",
+      "note": "尚未查得相關裁判；收錄紀錄不等於法律上的凶宅認定"
+     }
+    }
+   },
+   "reasons": [
+    "nfa-H24A11L1: 未核准事件不得進入公開資料"
+   ]
+  },
   {
    "event": {
     "event_id": "n-2014-09-xida-fire",

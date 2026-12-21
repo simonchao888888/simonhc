@@ -23,8 +23,8 @@ CASES = [
  dict(id='0056-2008', type='警訊', entry='high-dividend-etf', title='0056 在 2008 年下跌 48.1%', src='udn-0056-perf', year='2008',
       capital=N, assumption='高股息等於低風險', revenue=N, costs=N, hours=N, cashflow='配息仍在，但本金市值約腰斬', residual=N,
       why='股票型資產在金融危機時與大盤同步下跌', warning='把配息當成本金安全的證明', replicable='同類資產在下一次危機可能重演'),
- dict(id='ev-loss', type='警訊', entry='ev-charging', title='中小充電站業者面臨長期虧損', src='setn-ev', year='2026',
-      capital=N, assumption='電動車快速成長帶來充電需求', revenue=N, costs='設備折損、管理成本（報導）', hours=N, cashflow='部分中小業者與停車場長期虧損（報導）', residual='充電設備技術汰換快，殘值低',
+ dict(id='ev-loss', type='警訊', entry='ev-charging', title='充電站業者：客服、故障與管理成本侵蝕利潤', src='setn-ev', year='2026',
+      capital=N, assumption='電動車快速成長帶來充電需求', revenue=N, costs='委外真人客服每人月費 4～6 萬元，另有故障維修與場站管理（報導；文章是管理系統產品發表）', hours=N, cashflow='未揭露（報導沒有虧損金額）', residual='未揭露',
       why='使用率不足以覆蓋設備折舊與電費基本費', warning='加盟方案只強調車輛成長、未提供站點使用率實績', replicable='需取得高使用率場址與電價條件'),
 ]
 from cases_v61 import CASES_V61

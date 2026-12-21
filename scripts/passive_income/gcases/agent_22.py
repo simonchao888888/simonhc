@@ -1,0 +1,67 @@
+"""研究代理人 22：露營車、自助洗車、自助洗衣、家具、樂器、測量儀器出租。2026-12-19 查證。"""
+from global_cases import C, M
+D = '2026-12-19'
+
+SOURCES = {
+ 'a22-thl-fy26': dict(t='Tourism Holdings（thl）2026 會計年度業績公告（紐西蘭交易所，2026/08/25）', u='https://announcements.nzx.com/announcement/478437', g='A',
+     note='截至 2026/6/30 年度：總營收 8.529 億（-5%）、服務收入（主要是出租）5.175 億（+11%）、繼續營業單位法定淨利 3,990 萬（前一年虧損 1,410 萬）、調整後淨利 4,610 萬；期末出租車隊 8,587 輛（+10%）；RevPARV 58,000（+1%）；ROFE 8.7%（前一年 7.6%、目標 15%）；淨負債 4.36 億；頁面未標幣別（紐西蘭上市公司，推定為紐元），未列出租率與各國區段獲利'),
+ 'a22-yamaha-rental': dict(t='ヤマハ 楽器レンタル総合パンフレット（2026 年 11 月時點含稅價）', u='https://rental.jp.yamaha.com/pdf/instruments/sougou_pamph.pdf', g='A',
+     note='月租（新品／二手）：直立鋼琴 YU11 17,820／14,520 日圓、YUS1 21,120／16,720 日圓，最短 12 個月；長笛 YFL-212 長期 5,170／3,740、短期（1～5 個月）16,720／12,100 日圓；小號 YTR-3335S 長期 7,260／5,170 日圓；分數小提琴定額 2,310 日圓、最短 3 個月；登記費 2,200 日圓；鋼琴基本運送與回收費含在租金，搬樓梯等特殊作業另計；長期方案可買斷並以已付租金折抵，定額方案不可買斷；提前退租須一次付清最短租期剩餘租金；平日保養、調整與耗材由租用人負擔'),
+ 'a22-frontier-rental': dict(t='Frontier Precision：測量儀器出租價目（美國）', u='https://frontierprecision.com/support/rentals', g='B',
+     note='每日開價（美元）：GPS RTK 整套 300、RTK 移動站 200、機器人全站儀含控制器 300、傳統全站儀 85、電子經緯儀 35、自動水準儀 20、三維掃描儀 1,000；設定費 150；到場訓練每日 1,800 另加費用；稱出租設備由自家 8 個認證維修中心測試、校正與保養；頁面未列月租、押金與損壞條款'),
+}
+
+CASES = [
+ C(case_id='a22-global-thl-fy26', entry_id='campervan-rental', case_name='thl：8,587 輛露營車隊，2026 年度淨利率約 4.7%', country='GLOBAL', operator_name='Tourism Holdings Limited（thl）', operator_type='上市公司',
+   business_model='自有露營車隊出租，並銷售車輛', asset_type='露營車與房車', asset_count='期末出租車隊 8,587 輛', reporting_period='FY2026（至 2026/6/30）', original_currency='NZD', accessed_at=D,
+   source_type='交易所業績公告', evidence_type='C', source='a22-thl-fy26', gross_revenue=852900000, net_profit=39900000,
+   metrics=[M('net_profit_margin', 4.7, '繼續營業單位法定淨利 3,990 萬', '總營收 8.529 億', 'FY2026', pre_tax=False, incl_dep=True, note='本站換算；營收含賣車')],
+   calculation_method='39.9÷852.9＝4.7%；服務收入占比 517.5÷852.9＝60.7%。',
+   case_limitations='跨國企業整體數據，含賣車收入，不是單車報酬；公告頁沒有標示幣別（推定紐元），也沒有出租率與各國區段獲利。前一年是虧損 1,410 萬。',
+   taiwan_applicability='存在重大法規限制', taiwan_notes='台灣出租給人自駕要有小客車租賃業資格；旅遊天數與營地條件也不同，獲利不能套用。'),
+ C(case_id='a22-tw-camper-price', entry_id='campervan-rental', case_name='台灣露營車日租：輕巧改裝 3,200～4,500 元、原廠 5,000～6,000 元', country='TW', operator_name='台灣露營車出租業者（媒體彙整）', operator_type='公開價格彙整',
+   business_model='按日出租露營車給自駕旅客', asset_type='改裝與原廠露營車', reporting_period='2026 查詢時開價', original_currency='TWD', accessed_at=D,
+   source_type='公開租賃開價', evidence_type='G', source='uptogo-camper-rent', src2='tnl-camper-cost', metrics=[],
+   calculation_method='直接採用開價；粗算：300 萬元的車÷日租 6,000 元＝500 個出租日，才收回等於車價的租金，未扣任何費用。',
+   case_limitations='是開價，不是成交價，也沒有出租天數；車價與租金來自不同來源，車款不一定相同。',
+   taiwan_applicability='台灣已有市場但規模有限', taiwan_notes='本地價格。先確認業者有小客車租賃業資格，才能比較。'),
+ C(case_id='a22-tw-carwash-timed', entry_id='self-service-car-wash', case_name='桃園自助洗車場：改用計時，汽車 4 小時上限 200 元', country='TW', operator_name='桃園一家自助洗車場', operator_type='單店',
+   business_model='按停留時間收費，場內設備暢用', asset_type='自助洗車場', reporting_period='報導時收費', original_currency='TWD', accessed_at=D,
+   source_type='媒體報導的公開收費', evidence_type='G', source='udn-carwash-timed', metrics=[],
+   calculation_method='前 30 分鐘 60 元，之後每 15 分鐘 20 元；停 1 小時＝60＋20×2＝100 元。',
+   case_limitations='只有收費方式，沒有車次、營收、場租或投資額。',
+   taiwan_applicability='台灣已有市場但規模有限', taiwan_notes='本地收費例。計時制的目的是減少占位，但每車收入有上限。'),
+ C(case_id='a22-cn-carwash-owner', entry_id='self-service-car-wash', case_name='中國自助洗車店經驗：一個工位白天最多約 20 台', country='CN', operator_name='匿名論壇發文者', operator_type='個人自述',
+   business_model='承租場地設自助洗車工位', asset_type='自助洗車店', reporting_period='發文時自述', original_currency='CNY', accessed_at=D,
+   source_type='論壇自述', evidence_type='H', source='v2ex-carwash-cn', metrics=[],
+   calculation_method='直接採用自述的工位產能，未換算營收。',
+   case_limitations='匿名自述，無法核對身分與帳目；沒有可採用的營收或淨利。20 台是忙碌上限，不是平均。',
+   taiwan_applicability='可研究移植，仍需驗證', taiwan_notes='可拿來檢查台灣招商簡報的車次是否過高；水價、場租與環保規定不同。'),
+ C(case_id='a22-tw-laundry-count', entry_id='self-service-laundry', case_name='台灣自助洗衣店：5 年左右由約 1,399 家增至 2,815 家', country='TW', operator_name='台灣自助洗衣店（整體）', operator_type='市場統計',
+   business_model='無人店面，按次收取洗衣、烘衣費', asset_type='自助洗衣店', asset_count='2,815 家（2023 年底）', reporting_period='2018～2023 年底', original_currency='TWD', accessed_at=D,
+   source_type='媒體引用統計', evidence_type='D', source='bnext-laundry-count', src2='tvbs-laundry-roi', metrics=[],
+   calculation_method='2,815÷1,399－1＝101%，約增加一倍。',
+   case_limitations='只有家數，沒有關店率、單店營收或獲利；家數增加不代表每家都賺。',
+   taiwan_applicability='台灣已有成熟市場', taiwan_notes='本地資料。選點時要把同一商圈的現有機台數算進去。'),
+ C(case_id='a22-jp-yamaha-rental', entry_id='instrument-rental', case_name='日本 Yamaha 樂器出租：直立鋼琴月租 17,820 日圓、至少租 12 個月', country='JP', operator_name='Yamaha 樂器出租服務', operator_type='品牌出租服務',
+   business_model='新品與二手樂器按月出租，部分方案可買斷', asset_type='鋼琴、管弦樂器', reporting_period='2026 年 11 月價目', original_currency='JPY', accessed_at=D,
+   source_type='官方型錄開價', evidence_type='G', source='a22-yamaha-rental', metrics=[],
+   calculation_method='YU11 新品最短租期總額：17,820×12＝213,840 日圓；二手 14,520×12＝174,240 日圓。長笛短期月租是長期的 16,720÷5,170＝3.2 倍。',
+   case_limitations='是開價，沒有出租率、樂器成本與獲利；基本運送費已含在租金內，不能和不含運費的報價直接比較。',
+   taiwan_applicability='台灣已有市場但規模有限', taiwan_notes='可借用的是合約設計：最短租期、提前退租補付、短租加價。日圓租金不代表台灣行情。'),
+ C(case_id='a22-us-frontier-rental', entry_id='survey-instrument-rental', case_name='Frontier Precision：RTK 整套每日 300 美元、傳統全站儀 85 美元', country='US', operator_name='Frontier Precision', operator_type='儀器經銷商出租部門',
+   business_model='經銷測量儀器，兼營出租、校正與訓練', asset_type='GNSS、全站儀、掃描儀', reporting_period='2026 查詢時開價', original_currency='USD', accessed_at=D,
+   source_type='公開租賃開價', evidence_type='G', source='a22-frontier-rental', src2='a03-leica-rental', metrics=[],
+   calculation_method='機器人全站儀每日 300 美元；對照 Leica 同類每月 3,100 美元，3,100÷300＝10.3 天，約租 10 天就等於另一家的月租。',
+   case_limitations='兩家公司、型號不同，比較只是粗估；是開價，沒有出租率、購入成本與損壞費。',
+   taiwan_applicability='台灣已有市場但規模有限', taiwan_notes='可參考分級定價與自有校正中心；美國日租不能直接當台灣行情。'),
+]
+
+SEARCH_LOG = {
+ 'campervan-rental': dict(markets=['TW', 'AU', 'GLOBAL'], queries=['汽車運輸業管理規則 小客車租賃業 乙種 資本額 車輛數 特種車 露營車 出租 申請 公路局', 'Tourism Holdings thl FY26 annual results motorhome rentals revenue EBIT utilisation fleet average Australia New Zealand'], date=D, found=True, note='查到 thl 整體業績，沒有取得澳洲單獨區段、出租率；沒有查到台灣業者的實際出租天數與損益。'),
+ 'self-service-car-wash': dict(markets=['TW', 'JP'], queries=['自助洗車場 水污染防治法 列管 洗車場 事業定義 廢水 油水分離 環保局 申請 設備 工位 投資 萬元', '水污染防治法事業分類及定義 洗車場 作業環境 廢水 每日 立方公尺 自助洗車 納管 環境部', 'コイン洗車場 開業 初期費用 売上 月 回収年数 セルフ洗車場 経営 収支 水道代'], date=D, found=True, note='台灣取得水污染防治法罰則，沒有取得現行洗車場列管門檻；日本查詢多為自助洗衣結果，沒有可用的洗車場數字。中國、台灣案例用站內既有來源補登。'),
+ 'self-service-laundry': dict(markets=['TW'], queries=['自助洗衣店 臺中市 自助洗衣店安全管理自治條例 公共意外責任險 瓦斯 烘衣機 稅籍登記 一氧化碳 規定'], date=D, found=True, note='本輪只查台灣法規，海外已有美國、澳洲資料；臺中市自治條例文件讀取失敗，沒有採用其內容。'),
+ 'furniture-rental': dict(markets=['TW'], queries=['家具租賃 台灣 月租 沙發 床架 租金 元 押金 運費 家具出租 價格 方案'], date=D, found=True, note='本輪只查台灣，海外已有日本、美國案例；臺北市社宅家具租賃文件讀取失敗，未取得月租金。'),
+ 'instrument-rental': dict(markets=['TW', 'JP'], queries=['鋼琴出租 月租 元 押金 搬運費 直立式鋼琴 租金 價目表 台灣 樂器行 租琴', 'ヤマハ 音レント ピアノ レンタル 料金 月額 アップライトピアノ 最低利用期間 運送費'], date=D, found=True, note='沒有查到可核對的台灣鋼琴月租價目。'),
+ 'survey-instrument-rental': dict(markets=['TW', 'US'], queries=['全站儀 GPS RTK 測量儀器 出租 租金 每日 每月 元 台灣 經緯儀 水準儀 租賃 價格'], date=D, found=True, note='沒有查到台灣公開租金；取得美國經銷商每日開價。'),
+}

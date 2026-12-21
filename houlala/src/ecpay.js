@@ -9,6 +9,7 @@ export const ENDPOINT = {
 };
 
 export function creds(env) {
+  if (env.ECPAY_MODE === 'off') return null; // 付費方案未開放：不建立訂單，也不接受任何付款通知
   if (env.ECPAY_MODE === 'prod') {
     if (!env.ECPAY_MERCHANT_ID || !env.ECPAY_HASH_KEY || !env.ECPAY_HASH_IV) return null;
     return { MerchantID: env.ECPAY_MERCHANT_ID, HashKey: env.ECPAY_HASH_KEY, HashIV: env.ECPAY_HASH_IV, mode: 'prod' };

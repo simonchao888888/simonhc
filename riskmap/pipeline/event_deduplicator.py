@@ -71,20 +71,25 @@ def find_merges(news, official, decisions=None):
     return resolve(news, official, decisions or {})[0]
 def merge(n, o):
     m = dict(o)
-    m['sources'] = o['sources'] + n['sources']
-    m['source_type'] = 'official+news'; m['source_label'] = o['source_label'] + '＋新聞查證'
+    have = {s['url'] for s in o['sources'] if s['kind'] == 'news'}   # 官方紀錄已依 official_corrections 附過的報導不重複列
+    m['sources'] = o['sources'] + [s for s in n['sources'] if s['url'] not in have]
+    m['source_type'] = 'official+news'; m['source_label'] = o['source_label'].removesuffix('＋新聞查證') + '＋新聞查證'
     m['related_ids'] = [n['event_id']]
     m['public_summary'] = n['public_summary'] + f'（消防署紀錄：{o["deaths"]} 人死亡）'
     if n['verification_level'] == 'B' and n['location_precision'] in ('road', 'landmark') and not o['road']:
         m['road'] = n['road']; m['location_precision'] = n['location_precision']
         m['public_location_label'] = o['city_name'] + (o['district_name'] or '') + n['road']
-    if n['building_use'] != 'unknown' and m['building_use'] == 'unknown':
+    # 公告類型（例如「工廠火災」）與兩家以上獨立媒體寫的建物用途不一致，且人工核對後標記 building_confirmed，才以報導為準
+    override = n.get('building_confirmed') and n['verification_level'] == 'B'
+    if n['building_use'] != 'unknown' and (m['building_use'] == 'unknown' or override):
         m['building_use'], m['space_type'], m['residential_relevance'] = n['building_use'], n['space_type'], n['residential_relevance']
     cav = [c for c in (n['caveat'], o['caveat']) if c]
     cav = [c for c in cav if '只有單一新聞來源' not in c and '行政區依路名推定' not in c]
     if m['residential_relevance'] != 'unknown': cav = [c.replace('消防署開放資料只有街路段與起火原因，沒有建物用途，不一定發生在住宅。', '') for c in cav]
+    if m.get('road') and not o['road']: cav = [c.replace('原始資料沒有街路段，只能定位到行政區。', '') for c in cav]   # 路段已由兩家以上報導補上，舊註記不再成立
     m['caveat'] = ' '.join(c for c in cav if c).strip()
     m['tags'] = sorted(set(o['tags']) | set(n['tags']))
     m['merged_from'] = [o['event_id'], n['event_id']]
     if n.get('community'): m['community'] = n['community']
+    for k in ('updated_at', 'last_verified_at'): m[k] = max(o[k], n[k])   # 補上新聞來源後，查證日期以較新的為準
     return m

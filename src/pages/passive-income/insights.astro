@@ -2,7 +2,7 @@
 // 2026 年 12 月數據更新與分析：所有數字由資料庫與 local_stats.json 產生
 import PiShell from '../../components/PiShell.astro';
 import { entries, metricsById, BASE, srcById, levels } from '../../lib/pi';
-import { fmtMoney, fmtPct, CAT_COLORS } from '../../lib/pi-calc.mjs';
+import { fmtMoney, fmtPct, CAT_COLORS, BENCHMARK } from '../../lib/pi-calc.mjs';
 import local from '../../data/passive_income/local_stats.json';
 import rent from '../../data/rent.json';
 const L: any = local;
@@ -10,7 +10,7 @@ const A = L.all;
 const anchored = entries.filter((e) => metricsById[e.id].cqi != null && ['inv', 'rent', 'op'].includes(e.nature));
 const byYield = [...anchored].sort((a, b) => metricsById[b.id].yieldEcon - metricsById[a.id].yieldEcon);
 const tiers: [string, (e: any) => boolean][] = [['本金風險低（1~2）', (e) => e.principalRisk <= 2], ['本金風險中（3）', (e) => e.principalRisk === 3], ['本金風險高（4~5）', (e) => e.principalRisk >= 4]];
-const DEP = 0.017, CPI = 0.0203;
+const DEP = BENCHMARK.rate, CPI = 0.0207;
 const g = (id: string) => metricsById[id];
 const changes = entries.flatMap((e) => (e.changes || []).map((c: any) => ({ ...c, id: e.id, name: e.name })));
 const newScored = ['parking-space', 'shop-rental', 'rooftop-solar'].filter((i) => g(i).cqi != null);
@@ -22,10 +22,10 @@ const lo = Math.min(0, ...vals), hi = Math.max(...vals, 0.1);
 const sx = (v: number) => Lp + ((v - lo) / (hi - lo)) * (R - Lp);
 let svg = `<svg viewBox="0 0 ${W} ${H}" class="pi-svg" role="img" aria-label="各模式經濟淨收益率">`;
 svg += `<line x1="${sx(0)}" y1="4" x2="${sx(0)}" y2="${H - 28}" stroke="#C9D2DB"/>`;
-for (const [v, t, c] of [[DEP, '臺銀定存 1.70%', '#D4A04B'], [CPI, 'CPI 2.03%', '#C4302B']] as [number, string, string][]) {
+for (const [v, t, c] of [[DEP, `臺銀定存 ${BENCHMARK.text}`, '#D4A04B'], [CPI, 'CPI 2.07%', '#C4302B']] as [number, string, string][]) {
   svg += `<line x1="${sx(v)}" y1="4" x2="${sx(v)}" y2="${H - 28}" stroke="${c}" stroke-dasharray="4 3" stroke-width="1.5"/>`;
 }
-svg += `<text x="${sx(DEP) - 4}" y="${H - 10}" font-size="11" text-anchor="end" fill="#5B6B7C">定存 1.70%</text><text x="${sx(CPI) + 4}" y="${H - 10}" font-size="11" fill="#5B6B7C">CPI 2.03%</text>`;
+svg += `<text x="${sx(DEP) - 4}" y="${H - 10}" font-size="11" text-anchor="end" fill="#5B6B7C">定存 ${BENCHMARK.text}</text><text x="${sx(CPI) + 4}" y="${H - 10}" font-size="11" fill="#5B6B7C">CPI 2.07%</text>`;
 byYield.forEach((e, i) => {
   const v = g(e.id).yieldEcon, y = 4 + i * rowH;
   svg += `<text x="${Lp - 8}" y="${y + 16}" font-size="12" text-anchor="end" fill="#233444">${e.name.replace(/（.*?）/g, '')}</text>`;
@@ -49,7 +49,7 @@ const localRows = [
   <p class="lead">定存的實質利率已經是負的；新竹的店面、車位、住宅出租，扣完成本後的淨收益率都落在 1.6%~1.9%，還追不上通膨；高配息 ETF 現金流最高，但今年的配息比去年多了將近一倍，不能當成常態。</p>
 
   <div class="kpis">
-    <div class="kpi"><div class="k">臺銀一年期定存</div><div class="v">1.70%</div><div class="s">CPI 預測 2.03% → 實質約 −0.3%</div></div>
+    <div class="kpi"><div class="k">臺銀一年期定存</div><div class="v">{BENCHMARK.text}</div><div class="s">12/21 起牌告；CPI 預測 2.07% → 實質約 −0.2%</div></div>
     <div class="kpi"><div class="k">00878 2026 配息</div><div class="v">3.34 元</div><div class="s">2025 年 1.77 元；成分股股利僅約 0.69 元</div></div>
     <div class="kpi"><div class="k">新竹車位毛報酬</div><div class="v">{fmtPct(A.parking.grossYield)}</div><div class="s">成交 {fmtMoney(A.parking.price.median)}、月租 {A.parking.rent.median.toLocaleString()} 元</div></div>
     <div class="kpi"><div class="k">新竹店面毛報酬</div><div class="v">{fmtPct(A.shop.grossYield)}</div><div class="s">每坪月租 {A.shop.rentPerPing.median.toLocaleString()} 元</div></div>
@@ -76,7 +76,7 @@ const localRows = [
 
   <h2>七個關鍵發現</h2>
   <ol class="steps">
-    <li><b>定存已是負實質利率。</b>央行 2026 年 9 月維持重貼現率 2%，臺銀一年期定存 1.70%，但央行預測全年 CPI 2.03%；放 500 萬以上更只有 0.77%。定存只適合當緊急預備金。</li>
+    <li><b>定存已是負實質利率。</b>央行 2026 年 12 月 17 日升息半碼，重貼現率升到 2.125%，並預測全年 CPI 2.07%。臺銀一年期定存 12 月 21 日起由 1.70% 調到 1.825%，放 500 萬以上推算只有約 0.895%，仍低於物價漲幅。定存只適合當緊急預備金。</li>
     <li><b>新竹收租普遍贏不了定存。</b>以實價登錄計算，扣除空租、稅費與修繕後：整層住宅 {fmtPct(g('whole-unit-rental').yieldEcon)}、車位 {fmtPct(g('parking-space').yieldEcon)}、店面 {fmtPct(g('shop-rental').yieldEcon)}、社宅包租代管 {fmtPct(g('social-housing-lease').yieldEcon)}、公益出租人 {fmtPct(g('public-interest-landlord').yieldEcon)}。在新竹，不動產的回報主要來自增值與價差，不是租金現金流——這正是「看懂價差，先算風險」的意義。</li>
     <li><b>社宅包租代管租金不比市價低。</b>新竹社宅包租轉租每坪月租 {A.rentalService['社會住宅包租轉租'].rentPerPing.median} 元，和一般整戶 621 元幾乎一樣，再加上 15,000 元免稅與修繕補助，現金流穩定度（CSI {g('social-housing-lease').csi.toFixed(0)}）是不動產類最高。已有房子要出租的屋主，應優先評估。</li>
     <li><b>高股息 ETF 今年的配息不能當常態。</b>00878 全年配息從 1.77 元增加到 3.34 元，但近四季來自成分股股利的部分只有約 0.69 元，其餘來自賣股價差（資本損益平準金）。本站改用 2025 年配息 ÷ 現價計算，淨收益率 {fmtPct(g('high-dividend-etf').yieldEcon)}；壓力情境（只剩成分股股利）現金流少 61%。配息不等於總報酬：同期含息報酬 71.71%，主體是股價。</li>

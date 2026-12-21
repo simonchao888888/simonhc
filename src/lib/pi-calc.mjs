@@ -11,7 +11,7 @@ export const NHI_RATE = 0.0211, NHI_THRESHOLD = 20000, NHI_CAP = 10000000;
 export const DIV_CREDIT_RATE = 0.085, DIV_CREDIT_CAP = 80000, DIV_SEPARATE_RATE = 0.28;
 export const RENT_EXPENSE = 0.43;
 // 比較基準：可更新（src/data/passive_income/benchmark.json 同步此值，測試會檢查兩者一致）
-export const BENCHMARK = { rate: 0.017, label: '臺灣銀行一年期定存固定利率', date: '2026-11-10', src: 'bot-twd-202611' };
+export const BENCHMARK = { rate: 0.01825, text: '1.825%', label: '臺灣銀行一年期定存固定利率', date: '2026-12-21', src: 'p38-bigmedia-bot-1221' };
 export const RISK_FREE = BENCHMARK.rate;
 export const RISK_PREMIUM_STEP = 0.015; // 本站假設（非市場事實）：本金風險每高一級，要求多 1.5 個百分點
 export const PLEDGE_CALL = 1.3; // 擔保維持率追繳門檻 130%

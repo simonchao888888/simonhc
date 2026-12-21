@@ -43,7 +43,7 @@ R(id="building-land-lease", seed="建地出租", name="建地出租（短期與�
   scenario=None, stress=dict(drop=0.5, label="承租人提前解約"),
   drawdown="不適用。",
   sources=["mof-lease-bid"], credibility="A",
-  faq=[["建地出租當停車場要申請嗎？", "依各縣市規定，臨時路外停車場通常需申請登記，請先向地方政府確認。"]])
+  faq=[["建地出租當停車場要申請嗎？", "要。經營者須領停車場登記證才能營業；50 個車位以上要先申請核准，未達 50 個可以簡化程序，細節向地方政府確認。"]])
 
 R(id="industrial-land-lease", seed="工業地出租", name="工業地出租", en="Industrial Land Lease", cat20="land-space",
   summary="工業用地出租給製造、倉儲業者，2026 年 AI 擴廠潮推升工業地需求；但工業地出租後最怕的是承租人污染土地。",
@@ -131,7 +131,7 @@ R(id="solar-site-lease", seed="光電場地出租（屋頂/土地租給業者）
   scenario=None, stress=dict(drop=0.5, label="業者營運不善、回饋延遲"),
   drawdown="不適用。",
   sources=["pts-school-roof-pv", "udn-roof-tax-2026", "pts-rooftop-pv-2026"], credibility="B",
-  faq=[["出租屋頂和自己裝光電差在哪？", "出租不用出錢、收入較低；自己裝要先投資每 kW 約 5~6 萬元，收入較高但要自己承擔維運，請見「屋頂太陽光電（自建售電）」頁。"]])
+  faq=[["出租屋頂和自己裝光電差在哪？", "出租不用出錢、收入較低；自己裝要先投資每瓩約 6~8 萬元，收入較高但要自己承擔維運，請見「屋頂太陽光電（自建售電）」頁。"]])
 
 R(id="rental-management-service", seed="代管服務", name="租賃代管服務（經營代管業）", en="Rental Management Service", cat20="space-ops",
   summary="受房東委託處理招租、收租、修繕的服務業，全台包租代管戶數已破 10 萬戶、業者 2,829 家；收入是服務費而非租金價差，需要人力與證照。",

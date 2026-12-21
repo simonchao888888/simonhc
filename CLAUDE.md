@@ -23,7 +23,11 @@
 - 不新增付費 API、不建立無限循環背景任務、不關閉安全權限；工作階段結束後不會有背景程式繼續跑，不要宣稱會。
 - 電子報與社群內容只產生草稿，不自動發布、不假裝寄送、不建立假訂閱名單。
 
-## Houlala 網感剪輯（houlala.win，`houlala/`）
-- 獨立的 Cloudflare Worker：`houlala/public/` 網頁（剪輯器 `/app/`），`houlala/src/` 會員與綠界付款 API，D1 `houlala`。部署見 `houlala/DEPLOY.md`、`.github/workflows/houlala-deploy.yml`。
+## Houlala 網感剪輯（`houlala/`）
+- houlala.win 與 Worker `houlala` 是「火辣辣 AI 影像工作室」官網（分支 `houlala-site`），不可用這裡的程式部署過去。
+- 剪輯工具的專屬網址是 `edit.houlala.win`（火辣辣品牌，與 simonhc.com 是不同品牌），由 Chua0920 帳號的轉接 Worker `houlala-edit-proxy`（`houlala/proxy/worker.js`）接到 `houlala-editor`。
+- simonhc.com 不放剪輯工具：舊網址 `/houlala-preview/…`、`/video-editor/` 只留轉址頁（`scripts/houlala_redirect.mjs`，由 deploy.yml 產生），工具頁也不連到剪輯工具。
+- 獨立的 Cloudflare Worker `houlala-editor`：`houlala/public/` 網頁（剪輯器 `/app/`），`houlala/src/` 會員與綠界付款 API，D1 `houlala`。部署見 `houlala/DEPLOY.md`、`.github/workflows/houlala-deploy.yml`。
 - 測試：`cd houlala && npm test`；`npm run dev` 後 `node test/api_e2e.mjs`。
-- 付款在 `ECPAY_MODE=stage`（綠界測試環境）期間不得宣稱已能正式收款；免費／付費功能表在 `public/auth.js` 的 `HL.FEATURES`，限制在 `public/app/app.js` 的 `plan()`／`proUsed()`，兩邊要一致。
+- 學員專屬：註冊需開通碼（`codes` 表），到期日在 `users.pro_until`；後台 `/admin/` 管理開通碼與會員，管理員名單 `ADMIN_EMAILS`。測試 `test/codes_e2e.mjs`。
+- 付費方案目前關閉（`ECPAY_MODE=off`）：新增頁面文字時用 `data-pay="on|off"` 區分。`stage` 的金鑰是公開的，不可用在正式站。`stage` 期間不得宣稱已能正式收款；免費／付費功能表在 `public/auth.js` 的 `HL.FEATURES`，限制在 `public/app/app.js` 的 `plan()`／`proUsed()`，兩邊要一致。

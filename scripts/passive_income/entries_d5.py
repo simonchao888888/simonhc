@@ -82,7 +82,7 @@ R(id="lighting-rental", seed="燈光設備出租", name="燈光設備出租", en
   scenario=None, stress=dict(drop=0.4, label="拍攝案減少"),
   drawdown="器材殘值低。",
   sources=["pro360-studio"], credibility="C", **G,
-  faq=[["為什麼沒有燈光租金行情？", "查不到可信的公開統計，本站不以猜測數字填補，請直接向 2~3 家業者詢價。"]])
+  faq=[["燈光租金行情可以相信嗎？", "內文的每日租金是平台整理的開價，不是成交價，也沒有說明一年租得出去幾天。估收入前，請直接向 2~3 家業者詢價。"]])
 
 R(id="computer-rental", seed="電腦出租", name="電腦出租（含企業 DaaS）", en="Computer Rental", cat20="pro-gear",
   summary="文書筆電長租月租約 500~900 元，展場、考試等短租以檔期計；企業端則轉向「電腦即服務」，靠維運服務而不是硬體賺錢。",
@@ -125,7 +125,7 @@ R(id="gpu-compute-rental", seed="GPU 算力出租", name="GPU 算力出租", en=
   scenario=None, stress=dict(drop=0.5, label="新一代 GPU 上市，租價腰斬"),
   drawdown="GPU 殘值可能 2~3 年內大幅下滑。",
   sources=["spheron-h100", "cryptobriefing-h100"], credibility="B",
-  faq=[["買 GPU 出租能回本嗎？", "取決於買價、租價與電費；租價半年內可以上漲近四成，也可能在新卡上市後腰斬，請以保守租價試算。"]])
+  faq=[["買 GPU 出租能回本嗎？", "取決於買價、租價與電費；租價在 2025 年 10 月到 2026 年 3 月之間上漲近四成，也可能在新卡上市後腰斬，請以保守租價試算。"]])
 
 R(id="server-rental", seed="伺服器出租", name="伺服器出租（主機代管與 VPS）", en="Server Rental", cat20="pro-gear",
   summary="把伺服器放在機房出租給網站與企業，屬 IT 服務業：價格戰激烈、需要 24 小時維運，與大型雲端業者正面競爭。",
@@ -168,7 +168,7 @@ R(id="medical-equipment-leasing", seed="醫療設備租賃", name="醫療設備�
   scenario=None, stress=dict(drop=0.3, label="診所倒閉違約"),
   drawdown="不適用。",
   sources=["udn-chailease-biz", "mohw-aid-rental-plan"], credibility="B",
-  faq=[["個人可以出租醫療設備給診所嗎？", "法律上不禁止簽租約，但醫療器材的查驗登記、維護與責任重，實務上由設備商或租賃公司承作。"]])
+  faq=[["個人可以出租醫療設備給診所嗎？", "不能直接做。醫療器材管理法把租賃列為販賣業務，要先取得核准登記與醫療器材商許可執照；未領照營業可罰 3 萬~100 萬元。實務上多由設備商或租賃公司承作。"]])
 
 R(id="rehab-aid-rental", seed="復健輔具出租", name="長照輔具租賃（特約單位）", en="Assistive Device Rental", cat20="pro-gear",
   summary="長照 3.0 自 2026/7 起推動智慧科技輔具全租賃（每 3 年 6 萬元），傳統輪椅月租約 450 元、電動輪椅 2,500~3,500 元；需成為縣市特約單位並做清潔消毒。",
@@ -192,7 +192,7 @@ R(id="rehab-aid-rental", seed="復健輔具出租", name="長照輔具租賃（�
   scenario=None, stress=dict(drop=0.2, label="給付制度調整"),
   drawdown="輔具殘值低。",
   sources=["storm-ltc-rental-2026", "storm-ltc-users", "kcg-aid-rental-2026", "mohw-aid-rental-plan"], credibility="A",
-  faq=[["一般人可以出租輪椅嗎？", "可以私下出租，但要接政府長照給付就必須成為縣市特約單位，並符合清消與保險要求。"]])
+  faq=[["一般人可以出租輪椅嗎？", "要先看那台輪椅是不是醫療器材。是的話，經營租賃要有醫療器材商許可執照；想接政府長照給付，還要另外成為縣市特約單位，並符合清消與保險要求。"]])
 
 R(id="consignment-gear-rental", seed="器材託租（交給租賃店代租）", name="器材託租（交給租賃店代租）", en="Gear Consignment Rental", cat20="pro-gear",
   summary="把自己閒置的相機、鏡頭交給租賃店代為出租、按比例分潤，不用自己處理客人；但器材損耗與分潤條件要看清楚。",

@@ -91,7 +91,7 @@ R(id="campervan-rental", seed="露營車出租", name="露營車出租", en="Cam
   scenario=None, stress=dict(drop=0.4, label="平日空置、雨季取消"),
   drawdown="改裝車二手殘值不確定。",
   sources=["uptogo-camper-rent", "tnl-camper-cost", "tvbs-camper-law", "outdoorsy-guide"], credibility="B",
-  faq=[["露營車一年能租幾天？", "台灣沒有公開統計；假日集中，平日常空置，建議以每年 60~100 天保守估算並自行驗證。"]])
+  faq=[["露營車一年能租幾天？", "台灣沒有公開統計。需求集中在假日，平日常空置。請用幾種天數各算一次，再以自己的訂單紀錄驗證，不要直接套用平台宣傳的天數。"]])
 
 R(id="e-bike-rental", seed="電動自行車出租", name="電動自行車與電動三輪車出租", en="E-bike Rental", cat20="vehicles",
   summary="觀光區電動自行車出租需投保強制險、領牌，並在租借前教導操作；台東池上、關山約 800 輛電動三輪車每年 50 起以上事故，2025 年起須驗車掛牌。",
@@ -199,4 +199,4 @@ R(id="aircraft-leasing", seed="航空器出租", name="航空器租賃", en="Air
   scenario=None, stress=dict(drop=0.4, label="航空危機、租金延遲"),
   drawdown="疫情期間飛機租賃股大跌（幅度待查證）。",
   sources=["aercap-fy2025", "aercap-q1-2026"], credibility="A",
-  faq=[["一般人能投資飛機出租嗎？", "沒有直接管道；可以研究上市的飛機租賃公司股票，但那是股票風險，不是固定租金收入。"]])
+  faq=[["一般人能投資飛機出租嗎？", "台灣沒有查到公開的直接管道。日本有每口約 100 萬日圓起的小口化商品，但原則上不能中途解約，台灣人能否認購要另外確認。多數人能接觸的是上市租賃公司的股票，那是股票風險，不是固定租金收入。"]])

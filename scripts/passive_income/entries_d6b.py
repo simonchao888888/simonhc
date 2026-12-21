@@ -16,7 +16,7 @@ R(id="ground-mounted-solar", seed="地面光電", name="地面型太陽光電", 
   pros=["20 年躉購、現金流穩定", "與景氣相關性低"], cons=["土地與許可難", "颱風與鹽害", "政策變動"],
   failures=["區位不合法被拒", "併網延宕", "颱風損壞"], scaleCost="高。",
   steps=["先確認區位合法與環社檢核", "取得同意備案與併網容量", "評估 FIT 或轉供", "投保颱風與財損"],
-  facts=[F("113 年度地面型 FIT", "第一期 3.7635、第二期 3.7236 元／度", "taipei-fit-113-solar", "2024-03-05"),
+  facts=[F("113 年度地面型 FIT", "第一期 3.7635、第二期 3.7236 元／度（歷史費率，新案不適用）", "taipei-fit-113-solar", "2024-03-05"),
          F("115 年度太陽光電費率", "全年維持 114 年第二期水準", "uanalyze-fit-115-solar", "2025-11-28"),
          F("專區推動困難", "不利耕作區 8 年併網面積僅 18%", "twreporter-pv-land")],
   scenario=None, stress=dict(drop=0.2, label="發電量低於預期與設備故障"), drawdown="設備殘值低，以 20 年現金流回收。",
@@ -82,7 +82,7 @@ R(id="renewable-energy-certificates", seed="再生能源憑證", name="再生能
   scenario=None, stress=dict(drop=0.3, label="憑證價格下滑"), drawdown="—",
   sources=["ltn-trec-10m", "cna-taisugar-trec", "technews-sme-green"], credibility="A",
   principalRisk=2, liquidity=2, passivity=4, rciCapital=3, rciSystem=3, recessionRisk=2,
-  faq=[["一般人能買 T-REC 賺價差嗎？", "不行，憑證只能轉讓一次，是用電企業宣告綠電使用的工具，不是可交易的金融商品。"]])
+  faq=[["一般人能買 T-REC 賺價差嗎？", "不行。憑證原則上只能轉讓一次，而且只能用在所載的發電年度，是用電企業宣告使用綠電的工具，不是金融商品。"]])
 
 R(id="small-hydro", seed="小型水力", name="小型水力發電", en="Small Hydro", cat20="energy",
   summary="115 年度小水力 FIT 1~100 瓩 4.9548 元／度；但水權、河川地許可與防洪審查複雜，個人投資案例極少。",

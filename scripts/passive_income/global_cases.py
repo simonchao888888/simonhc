@@ -20,7 +20,7 @@ APPLICABILITY = ['台灣已有成熟市場', '台灣已有市場但規模有限'
 COUNTRIES = {'US': ('美國', '🇺🇸'), 'JP': ('日本', '🇯🇵'), 'AU': ('澳洲', '🇦🇺'), 'GLOBAL': ('全球', '🌐'), 'TW': ('台灣', '🇹🇼'), 'GR': ('希臘等地中海', '🇬🇷'),
              'CA': ('加拿大', '🇨🇦'), 'GB': ('英國', '🇬🇧'), 'DE': ('德國', '🇩🇪'), 'FR': ('法國', '🇫🇷'), 'NL': ('荷蘭', '🇳🇱'), 'CH': ('瑞士', '🇨🇭'),
              'SG': ('新加坡', '🇸🇬'), 'HK': ('香港', '🇭🇰'), 'KR': ('韓國', '🇰🇷'), 'AE': ('阿聯酋', '🇦🇪'), 'CN': ('中國', '🇨🇳'), 'IT': ('義大利', '🇮🇹'),
-             'EU': ('歐盟', '🇪🇺')}
+             'EU': ('歐盟', '🇪🇺'), 'DK': ('丹麥', '🇩🇰'), 'ES': ('西班牙', '🇪🇸')}
 FX = dict(USD=dict(rate=33.008, date='2026-12-10', source='中央銀行台北外匯市場銀行間收盤（經本站融資知識研究所資料管線）', url='https://www.cbc.gov.tw/tw/lp-2151-1.html'),
           TWD=dict(rate=1.0, date='2026-12-13', source='新台幣原幣，不換算', url=None))
 # 其他幣別（JPY、GBP、HKD…）尚未取得同一日期、可查證的匯率，不換算台幣（twd=None），頁面只顯示原幣。
@@ -108,7 +108,7 @@ GLOBAL_CASES = [
    source_type='平台官方數據', evidence_type='E', source='airbnb-2025-us',
    metrics=[], calculation_method='平台公布「典型房東」額外收入約 15,600 美元，未定義是中位數或平均。',
    case_limitations='沒有揭露房屋成本、清潔、稅與管理時間，無法算報酬率；是收入不是淨利。',
-   taiwan_applicability='存在重大法規限制', taiwan_notes='台灣一般住宅不得經營日租，須取得旅館或民宿登記；違規最高罰 50 萬元。'),
+   taiwan_applicability='存在重大法規限制', taiwan_notes='台灣一般住宅不得經營日租，須取得旅館或民宿登記；未領證經營旅館業務罰 10 萬～200 萬元、民宿罰 10 萬～100 萬元。'),
  C(case_id='us-cla-laundromat-2023', entry_id='self-service-laundry', case_name='美國自助洗衣產業調查：單店營收中位數 33.5 萬美元', country='US', operator_name='Coin Laundry Association 會員', operator_type='產業調查（377 家業者）',
    business_model='自助洗衣店', asset_type='洗衣店（中位數 2,740 平方呎、62 台機器）', reporting_period='2023 年營運數據（2024 調查）', original_currency='USD',
    gross_revenue=335_000, fixed_costs=48_000, utilization_rate=None, source_type='產業調查', evidence_type='D', source='cla-survey-2024',

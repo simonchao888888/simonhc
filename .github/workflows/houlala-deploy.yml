@@ -1,7 +1,8 @@
-# Houlala 網感剪輯（houlala.win）：main 有 houlala/ 變更就部署 Cloudflare Worker「houlala」（網頁＋會員 API）
-# 需要 GitHub Secret：CLOUDFLARE_API_TOKEN（權限：Workers Scripts 編輯、D1 編輯、Workers Routes／自訂網域編輯，帳號含 houlala.win 網域）
+# Houlala 網感剪輯：main 有 houlala/ 變更就部署 Cloudflare Worker「houlala-editor」（網頁＋會員 API）
+# 與 houlala.win 官網（Worker「houlala」，分支 houlala-site）無關，不可使用同一個名稱或網址
+# 需要 GitHub Secret：CLOUDFLARE_API_TOKEN（權限：Workers Scripts 編輯、D1 編輯、不需要 houlala.win 網域權限）
 # 選用 Secrets（有提供才寫入 Worker）：HOULALA_ADMIN_TOKEN（手動開通會員用）、ECPAY_MERCHANT_ID、ECPAY_HASH_KEY、ECPAY_HASH_IV（綠界正式金鑰）
-# 也可以改用 Cloudflare Workers Builds 連結 GitHub（根目錄 /houlala），見 houlala/DEPLOY.md
+# 部署說明見 houlala/DEPLOY.md
 name: Houlala deploy
 on:
   push:
@@ -47,4 +48,4 @@ jobs:
           if [ -n "$HIV" ]; then put ECPAY_HASH_IV "$HIV"; fi
       - name: 健康檢查
         if: steps.chk.outputs.go == 'yes'
-        run: for i in $(seq 1 20); do curl -sf https://houlala.win/api/health && exit 0; sleep 6; done; echo "::warning::houlala.win 尚未回應（自訂網域生效可能需要幾分鐘，或網域還沒加入這個 Cloudflare 帳號）"
+        run: for i in $(seq 1 20); do curl -sf https://houlala-editor.simon-chao888.workers.dev/api/health && exit 0; sleep 6; done; echo "::warning::houlala-editor 尚未回應（第一次部署可能需要幾分鐘）"

@@ -19,7 +19,7 @@ R(id="office-rental", seed="商辦出租", name="商辦出租", en="Office Leasi
   steps=["比較目標商圈租金與空置率", "檢查屋齡、節能與綠建築認證", "估算議價率與免租期", "保守估空置期"],
   facts=[F("台北 A 辦租金與空置", "開價每坪 3,564 元、議價率 10.53%、空置率 7.73%（2026 Q3）", "udn-cathay-office-3q26", "2026-11-01"),
          F("核心商業區", "平均租金 3,293 元、空置率 5.8%；成交逾七成在新大樓", "jll-taipei-3q26", "2026-11-06"),
-         F("新供給風險", "全市空置率可能升破 10%，老舊大樓降租", "udn-replus-2026", "2026-07-01")],
+         F("新供給風險", "瑞普萊坊預期全市空置率可能升破 10%，老舊大樓降租", "udn-replus-2026", "2026-07-01")],
   scenario=None, stress=dict(drop=0.4, label="租客退租，空置 1 年加降租"),
   drawdown="空置期全部成本自付；老舊大樓價格修正。",
   sources=["udn-cathay-office-3q26", "jll-taipei-3q26", "udn-replus-2026"], credibility="B",
@@ -45,7 +45,7 @@ R(id="factory-rental", seed="廠房出租", name="廠房出租", en="Factory Lea
   scenario=None, stress=dict(drop=0.5, label="承租企業撤廠，空置 1 年"),
   drawdown="依景氣，工業地價格亦可能修正。",
   sources=["mw-cbre-factory-2026", "udn-industrial-2026"], credibility="B",
-  faq=[["一般人能投資廠房嗎？", "直接持有門檻是數億元；一般人較實際的方式是透過持有工業或物流資產的 REITs。"]])
+  faq=[["一般人能投資廠房嗎？", "直接持有金額大，各地差異也大，本站沒有查到可引用的最低總價；小額參與較實際的方式是透過持有工業或物流資產的 REITs。"]])
 
 R(id="logistics-warehouse", seed="物流倉庫出租", name="物流倉庫出租", en="Logistics Warehouse", cat20="commercial",
   summary="桃園是全台物流樞紐，新建倉庫租金每坪每月約 700~900 元；2010~2026 物流開發投資 1,074 億元，主要買家是壽險與 REITs。",
@@ -88,7 +88,7 @@ R(id="cold-chain-storage", seed="冷鏈倉儲", name="冷鏈倉儲", en="Cold-ch
   scenario=None, stress=dict(drop=0.4, label="主要客戶退租、電價上漲"),
   drawdown="設備專用性高，轉售困難。",
   sources=["mhl-coldstorage-2026"], credibility="C",
-  faq=[["台灣冷鏈倉儲好做嗎？", "本站查不到台灣公開的租金與空置數據；它比較像營運事業而不是被動收租，需要專業團隊。"]])
+  faq=[["台灣冷鏈倉儲好做嗎？", "沒有全台租金與空置統計，本站只查到單一判決揭露的租金（18 坪、每坪每月 2,950 元）；它比較像營運事業而不是被動收租，需要專業團隊。"]])
 
 R(id="coworking-space", seed="共享辦公室", name="共享辦公室（經營者端）", en="Coworking Space", cat20="commercial",
   summary="承租大面積辦公室再切成座位與小辦公室出租；台北專屬座位每月約 5,350 元起、彈性會籍 2,580 元起，獲利取決於出租率與包租成本。",
@@ -220,7 +220,7 @@ R(id="cloud-kitchen", seed="雲端廚房", name="雲端廚房（共享廚房出�
   scenario=None, stress=dict(drop=0.3, label="訂單量下滑 30%"),
   drawdown="設備與裝修難回收。",
   sources=["bnext-3square", "uptogo-delivery-fee"], credibility="B",
-  faq=[["出租共享廚房比自己做外送好嗎？", "出租者收的是固定租金、風險較小，但要找得到穩定承租的品牌；3 SQUARE 的例子顯示整個模式的獲利空間很薄。"]])
+  faq=[["出租共享廚房比自己做外送好嗎？", "不一定。出租者不用煮菜，但要先付裝修和場地租金；承租品牌倒閉時，空廚房由你承擔。美國 Kitchen United 也關掉了所有設在 Kroger 超市內的據點。比較穩的做法是先簽到過半租客再施工。"]])
 
 R(id="office-factory-rental", seed="廠辦出租", name="廠辦出租", en="Office-factory Leasing", cat20="commercial",
   summary="科技園區內可辦公也可輕製造的廠辦，內湖科技園區 2026 Q3 平均空置率 10.3%，租金每坪每月約 1,030~1,540 元，屋齡與規格分化明顯。",

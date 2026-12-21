@@ -1,7 +1,7 @@
 ---
 import PiShell from '../../../components/PiShell.astro';
 import { entries, metricsById, candidates, cats, candByCat, entriesByCat, activation, srcById, BASE, ART, natureLabel, taxonomy, entryById, rankings } from '../../../lib/pi';
-import { fmtMoney, fmtPct, fmtYears } from '../../../lib/pi-calc.mjs';
+import { fmtMoney, fmtPct, fmtYears, BENCHMARK } from '../../../lib/pi-calc.mjs';
 import { TOPICS } from '../../../lib/pi-topics';
 export function getStaticPaths() { return TOPICS.map((t) => ({ params: { slug: t.id } })); }
 const t = TOPICS.find((x) => x.id === Astro.params.slug)!;
@@ -31,9 +31,9 @@ const jsonld = { '@context': 'https://schema.org', '@type': 'Article', headline:
   {t.id === 'one-million-cashflow' && <>
     <p>下表把每個有市場數據的情境換算成「投入 100 萬元」。經濟淨收益率已扣掉設備的本金回收；房地產等大額資產 100 萬元買不到，只能當比例參考。</p>
     <div class="pi-tw"><table class="t"><thead><tr><th>模式</th><th>收入本質</th><th class="n">每 100 萬稅後現金／年</th><th class="n">經濟淨收益率</th><th>100 萬買得到嗎</th><th>本金風險</th></tr></thead><tbody>
-      {per1m.map(({ e, m, scalable, net, econ }) => <tr class={econ < 0.017 ? 'neg' : 'pos'}><td><a href={`${BASE}${e.id}/`}>{e.name}</a></td><td>{natureLabel[e.nature]}</td><td class="n">{fmtMoney(net)}</td><td class="n">{fmtPct(econ)}</td><td>{scalable ? '可以' : '需更多資金（比例參考）'}</td><td>{['', '極低', '低', '中', '高', '極高'][e.principalRisk]}</td></tr>)}
+      {per1m.map(({ e, m, scalable, net, econ }) => <tr class={econ < BENCHMARK.rate ? 'neg' : 'pos'}><td><a href={`${BASE}${e.id}/`}>{e.name}</a></td><td>{natureLabel[e.nature]}</td><td class="n">{fmtMoney(net)}</td><td class="n">{fmtPct(econ)}</td><td>{scalable ? '可以' : '需更多資金（比例參考）'}</td><td>{['', '極低', '低', '中', '高', '極高'][e.principalRisk]}</td></tr>)}
     </tbody></table></div>
-    <div class="callout">紅色列的經濟淨收益率低於臺銀一年期定存 1.70%。高於定存的選項，多半伴隨更高的本金風險或單一年度資料。</div>
+    <div class="callout">紅色列的經濟淨收益率低於臺銀一年期定存 {BENCHMARK.text}。高於定存的選項，多半伴隨更高的本金風險或單一年度資料。</div>
   </>}
 
   {t.id === 'rent-beyond-property' && <>

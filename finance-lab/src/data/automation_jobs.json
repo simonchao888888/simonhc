@@ -3409,31 +3409,19 @@
   }
  },
  {
-  "at": "2026-12-19T20:31:36+08:00",
+  "at": "2026-12-19T17:50:21+08:00",
   "stage": "indicators",
   "day": "2026-12-19",
   "ok": true,
   "results": {
    "indicators": {
-    "ok": 21,
-    "bad": 2
+    "ok": 10,
+    "bad": 9
    }
   }
  },
  {
-  "at": "2026-12-19T22:11:05+08:00",
-  "stage": "indicators",
-  "day": "2026-12-19",
-  "ok": true,
-  "results": {
-   "indicators": {
-    "ok": 22,
-    "bad": 1
-   }
-  }
- },
- {
-  "at": "2026-12-19T22:11:17+08:00",
+  "at": "2026-12-19T17:50:31+08:00",
   "stage": "events",
   "day": "2026-12-19",
   "ok": true,
@@ -3461,19 +3449,19 @@
   }
  },
  {
-  "at": "2026-12-19T22:21:32+08:00",
+  "at": "2026-12-19T23:23:23+08:00",
   "stage": "indicators",
   "day": "2026-12-19",
   "ok": true,
   "results": {
    "indicators": {
-    "ok": 22,
-    "bad": 1
+    "ok": 8,
+    "bad": 11
    }
   }
  },
  {
-  "at": "2026-12-19T22:21:44+08:00",
+  "at": "2026-12-19T23:23:30+08:00",
   "stage": "events",
   "day": "2026-12-19",
   "ok": true,
@@ -3501,14 +3489,446 @@
   }
  },
  {
-  "at": "2026-12-19T22:23:59+08:00",
-  "stage": "indicators",
-  "day": "2026-12-19",
+  "at": "2026-12-20T05:45:43+08:00",
+  "stage": "events",
+  "day": "2026-12-20",
+  "ok": true,
+  "results": {
+   "events": {
+    "green": 0,
+    "yellow": 0,
+    "red": 0,
+    "ai": 0,
+    "backfill": 0
+   },
+   "media": {
+    "events": 95,
+    "themes": {
+     "policy": 61,
+     "insurance": 2,
+     "banking": 20,
+     "bonds": 3,
+     "stocks": 6,
+     "tech": 1,
+     "realestate": 2
+    },
+    "changed": false
+   },
+   "newsletter_selfheal": {
+    "number": 9,
+    "mode": "weekly_review",
+    "subject": "Simon 金融早報 第 9 期｜週末一週回顧：本國銀行115年10月底辦理中小企業放款情形",
+    "late": null
+   },
+   "precheck": {
+    "at": "2026-12-20T05:45:43+08:00",
+    "ok": true,
+    "errors": [],
+    "links": 10
+   }
+  }
+ },
+ {
+  "at": "2026-12-20T06:36:11+08:00",
+  "stage": "daily",
+  "day": "2026-12-20",
   "ok": true,
   "results": {
    "indicators": {
-    "ok": 22,
-    "bad": 1
+    "ok": 9,
+    "bad": 10
+   },
+   "events": {
+    "green": 0,
+    "yellow": 0,
+    "red": 0,
+    "ai": 0,
+    "backfill": 0
+   },
+   "media": {
+    "events": 95,
+    "themes": {
+     "policy": 61,
+     "insurance": 2,
+     "banking": 20,
+     "bonds": 3,
+     "stocks": 6,
+     "tech": 1,
+     "realestate": 2
+    },
+    "changed": false
+   },
+   "newsletter": {
+    "number": 9,
+    "mode": "weekly_review",
+    "subject": "Simon 金融早報 第 9 期｜週末一週回顧：本國銀行115年10月底辦理中小企業放款情形"
+   },
+   "precheck": {
+    "at": "2026-12-20T06:36:11+08:00",
+    "ok": true,
+    "errors": [],
+    "links": 10
+   }
+  }
+ },
+ {
+  "at": "2026-12-20T07:57:54+08:00",
+  "stage": "indicators",
+  "day": "2026-12-20",
+  "ok": true,
+  "results": {
+   "indicators": {
+    "ok": 8,
+    "bad": 11
+   }
+  }
+ },
+ {
+  "at": "2026-12-20T07:58:03+08:00",
+  "stage": "events",
+  "day": "2026-12-20",
+  "ok": true,
+  "results": {
+   "events": {
+    "green": 0,
+    "yellow": 0,
+    "red": 0,
+    "ai": 0,
+    "backfill": 0
+   },
+   "media": {
+    "events": 95,
+    "themes": {
+     "policy": 61,
+     "insurance": 2,
+     "banking": 20,
+     "bonds": 3,
+     "stocks": 6,
+     "tech": 1,
+     "realestate": 2
+    },
+    "changed": false
+   }
+  }
+ },
+ {
+  "at": "2026-12-20T09:20:34+08:00",
+  "stage": "indicators",
+  "day": "2026-12-20",
+  "ok": true,
+  "results": {
+   "indicators": {
+    "ok": 8,
+    "bad": 11
+   }
+  }
+ },
+ {
+  "at": "2026-12-20T09:20:44+08:00",
+  "stage": "events",
+  "day": "2026-12-20",
+  "ok": true,
+  "results": {
+   "events": {
+    "green": 0,
+    "yellow": 0,
+    "red": 0,
+    "ai": 0,
+    "backfill": 0
+   },
+   "media": {
+    "events": 95,
+    "themes": {
+     "policy": 61,
+     "insurance": 2,
+     "banking": 20,
+     "bonds": 3,
+     "stocks": 6,
+     "tech": 1,
+     "realestate": 2
+    },
+    "changed": false
+   }
+  }
+ },
+ {
+  "at": "2026-12-20T09:57:01+08:00",
+  "stage": "precheck",
+  "day": "2026-12-20",
+  "ok": true,
+  "results": {
+   "precheck": {
+    "at": "2026-12-20T09:57:01+08:00",
+    "ok": true,
+    "errors": [],
+    "links": 10
+   }
+  }
+ },
+ {
+  "at": "2026-12-20T10:31:01+08:00",
+  "stage": "health",
+  "day": "2026-12-20",
+  "ok": true,
+  "results": {
+   "health": {
+    "sources": 23
+   }
+  }
+ },
+ {
+  "at": "2026-12-20T17:53:15+08:00",
+  "stage": "indicators",
+  "day": "2026-12-20",
+  "ok": true,
+  "results": {
+   "indicators": {
+    "ok": 8,
+    "bad": 11
+   }
+  }
+ },
+ {
+  "at": "2026-12-20T17:53:25+08:00",
+  "stage": "events",
+  "day": "2026-12-20",
+  "ok": true,
+  "results": {
+   "events": {
+    "green": 0,
+    "yellow": 0,
+    "red": 0,
+    "ai": 0,
+    "backfill": 0
+   },
+   "media": {
+    "events": 95,
+    "themes": {
+     "policy": 61,
+     "insurance": 2,
+     "banking": 20,
+     "bonds": 3,
+     "stocks": 6,
+     "tech": 1,
+     "realestate": 2
+    },
+    "changed": false
+   }
+  }
+ },
+ {
+  "at": "2026-12-20T23:34:40+08:00",
+  "stage": "indicators",
+  "day": "2026-12-20",
+  "ok": true,
+  "results": {
+   "indicators": {
+    "ok": 8,
+    "bad": 11
+   }
+  }
+ },
+ {
+  "at": "2026-12-20T23:34:50+08:00",
+  "stage": "events",
+  "day": "2026-12-20",
+  "ok": true,
+  "results": {
+   "events": {
+    "green": 0,
+    "yellow": 0,
+    "red": 0,
+    "ai": 0,
+    "backfill": 0
+   },
+   "media": {
+    "events": 95,
+    "themes": {
+     "policy": 61,
+     "insurance": 2,
+     "banking": 20,
+     "bonds": 3,
+     "stocks": 6,
+     "tech": 1,
+     "realestate": 2
+    },
+    "changed": false
+   }
+  }
+ },
+ {
+  "at": "2026-12-21T03:58:49+08:00",
+  "stage": "events",
+  "day": "2026-12-21",
+  "ok": true,
+  "results": {
+   "events": {
+    "green": 0,
+    "yellow": 0,
+    "red": 0,
+    "ai": 0,
+    "backfill": 0
+   },
+   "media": {
+    "events": 95,
+    "themes": {
+     "policy": 61,
+     "insurance": 2,
+     "banking": 20,
+     "bonds": 3,
+     "stocks": 6,
+     "tech": 1,
+     "realestate": 2
+    },
+    "changed": false
+   }
+  }
+ },
+ {
+  "at": "2026-12-21T06:53:47+08:00",
+  "stage": "daily",
+  "day": "2026-12-21",
+  "ok": true,
+  "results": {
+   "indicators": {
+    "ok": 8,
+    "bad": 11
+   },
+   "events": {
+    "green": 0,
+    "yellow": 0,
+    "red": 0,
+    "ai": 0,
+    "backfill": 0
+   },
+   "media": {
+    "events": 95,
+    "themes": {
+     "policy": 61,
+     "insurance": 2,
+     "banking": 20,
+     "bonds": 3,
+     "stocks": 6,
+     "tech": 1,
+     "realestate": 2
+    },
+    "changed": false
+   },
+   "newsletter": {
+    "number": 10,
+    "mode": "knowledge_feature",
+    "subject": "Simon 金融早報 第 10 期｜今日知識專題：個人信用風險：遲繳會留下什麼紀錄？當保證人要負哪些責任？"
+   },
+   "precheck": {
+    "at": "2026-12-21T06:53:47+08:00",
+    "ok": true,
+    "errors": [],
+    "links": 9
+   }
+  }
+ },
+ {
+  "at": "2026-12-21T08:36:56+08:00",
+  "stage": "indicators",
+  "day": "2026-12-21",
+  "ok": true,
+  "results": {
+   "indicators": {
+    "ok": 8,
+    "bad": 11
+   }
+  }
+ },
+ {
+  "at": "2026-12-21T08:37:07+08:00",
+  "stage": "events",
+  "day": "2026-12-21",
+  "ok": true,
+  "results": {
+   "events": {
+    "green": 0,
+    "yellow": 0,
+    "red": 0,
+    "ai": 0,
+    "backfill": 0
+   },
+   "media": {
+    "events": 95,
+    "themes": {
+     "policy": 61,
+     "insurance": 2,
+     "banking": 20,
+     "bonds": 3,
+     "stocks": 6,
+     "tech": 1,
+     "realestate": 2
+    },
+    "changed": false
+   }
+  }
+ },
+ {
+  "at": "2026-12-21T09:30:44+08:00",
+  "stage": "indicators",
+  "day": "2026-12-21",
+  "ok": true,
+  "results": {
+   "indicators": {
+    "ok": 8,
+    "bad": 11
+   }
+  }
+ },
+ {
+  "at": "2026-12-21T09:30:54+08:00",
+  "stage": "events",
+  "day": "2026-12-21",
+  "ok": true,
+  "results": {
+   "events": {
+    "green": 0,
+    "yellow": 0,
+    "red": 0,
+    "ai": 0,
+    "backfill": 0
+   },
+   "media": {
+    "events": 95,
+    "themes": {
+     "policy": 61,
+     "insurance": 2,
+     "banking": 20,
+     "bonds": 3,
+     "stocks": 6,
+     "tech": 1,
+     "realestate": 2
+    },
+    "changed": false
+   }
+  }
+ },
+ {
+  "at": "2026-12-21T10:10:32+08:00",
+  "stage": "precheck",
+  "day": "2026-12-21",
+  "ok": true,
+  "results": {
+   "precheck": {
+    "at": "2026-12-21T10:10:32+08:00",
+    "ok": true,
+    "errors": [],
+    "links": 9
+   }
+  }
+ },
+ {
+  "at": "2026-12-21T10:50:13+08:00",
+  "stage": "health",
+  "day": "2026-12-21",
+  "ok": true,
+  "results": {
+   "health": {
+    "sources": 23
    }
   }
  }

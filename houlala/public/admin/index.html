@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E0F12">
+<meta name="robots" content="noindex, nofollow">
+<title>管理後台｜Houlala 網感剪輯</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../site.css">
+<style>
+.adm{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+.adm h1{font-size:22px;margin:6px 0 14px}
+.top{display:flex;gap:8px;margin-bottom:14px}
+.top button{flex:1;max-width:220px;background:#17191E;color:#C9CED6;border:1px solid #2E323A;border-radius:12px;padding:11px;font:inherit;font-weight:800;cursor:pointer}
+.top button.on{border-color:#FFC93C;color:#FFC93C}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.tabs button{background:#22252C;color:#C9CED6;border:1px solid #2E323A;border-radius:999px;padding:7px 14px;font:inherit;font-size:14px;cursor:pointer}
+.tabs button.on{background:#FFC93C;color:#1a1300;border-color:#FFC93C;font-weight:800}
+.tabs b{margin-left:4px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.bar input,.bar select{background:#22252C;border:1px solid #2E323A;border-radius:10px;color:#F2F3F5;padding:8px 10px;font:inherit;font-size:14px}
+.bar input[type=search]{flex:1;min-width:180px}
+.ut{width:100%;border-collapse:collapse;font-size:13.5px;background:#17191E;border-radius:12px;overflow:hidden}
+.ut th,.ut td{padding:9px 8px;border-bottom:1px solid #2E323A;text-align:left;vertical-align:middle}
+.ut th{color:#9AA1AC;font-weight:600;background:#1c1f25}
+.ut td.em{word-break:break-all;font-weight:600}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:.03em}
+.pill{display:inline-block;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700;white-space:nowrap}
+.p-ok{background:#173b2a;color:#8ff0bf}.p-soon{background:#3a3112;color:#f3d48a}.p-exp{background:#3a1717;color:#ffb4b4}.p-off{background:#2a2a2a;color:#9AA1AC}.p-new{background:#13283a;color:#9fd0ff}
+.act button{background:#22252C;color:#F2F3F5;border:1px solid #2E323A;border-radius:8px;padding:5px 9px;font:inherit;font-size:12.5px;cursor:pointer;margin:2px}
+.act button.ok{background:#1f5134;border-color:#2b6b46}.act button.no{background:#4a1f1f;border-color:#6b2b2b}
+.sm{font-size:12px;color:#9AA1AC}
+.card2{background:#17191E;border:1px solid #2E323A;border-radius:14px;padding:14px 16px;margin:12px 0}
+.gen{display:grid;grid-template-columns:2fr 1fr 1fr 1fr auto;gap:8px;align-items:end}
+.gen label{font-size:12px;color:#9AA1AC;display:block;margin-bottom:4px}
+.gen input{width:100%;box-sizing:border-box;background:#22252C;border:1px solid #2E323A;border-radius:10px;color:#F2F3F5;padding:9px 10px;font:inherit}
+.out{white-space:pre;background:#0E0F12;border:1px dashed #2E323A;border-radius:10px;padding:10px;max-height:260px;overflow:auto;margin-top:10px;font-size:14px}
+.warn{background:#3a3112;color:#f3d48a;border-radius:10px;padding:8px 12px;font-size:13px;margin-top:8px}
+@media(max-width:720px){.ut .hm{display:none}.gen{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<nav class="nav"><div class="w"><a class="logo" href="../"><i>H</i>Houlala</a><span class="sp"></span><a class="btn ghost" href="../account/">會員中心</a><a class="btn pri" href="../app/">開始剪輯</a></div></nav>
+<main class="adm">
+  <h1>管理後台</h1>
+  <div id="gate" class="card2" hidden></div>
+  <div id="main" hidden>
+    <div id="notes"></div>
+    <div class="top"><button data-view="members" class="on">學員會員</button><button data-view="codes">開通碼</button></div>
+
+    <section id="v-members">
+      <div class="tabs" id="mtabs"></div>
+      <div class="bar"><input type="search" id="mq" placeholder="搜尋 Email"></div>
+      <div class="bar" id="mbulk" hidden><span class="sm" id="mselN"></span><span class="act"><button data-mbulk="extend">選取的會員加天數</button></span></div>
+      <div style="overflow-x:auto"><table class="ut"><thead><tr><th><input type="checkbox" id="mall"></th><th>Email</th><th>使用狀態</th><th>到期日</th><th class="hm">開通碼／批次</th><th class="hm">註冊方式</th><th class="hm">註冊時間</th><th class="hm">最後登入</th><th>操作</th></tr></thead><tbody id="mrows"><tr><td colspan="9" class="sm">讀取中…</td></tr></tbody></table></div>
+      <div class="bar" style="justify-content:center"><button class="btn" id="prev">上一頁</button><span class="sm" id="pg"></span><button class="btn" id="next">下一頁</button></div>
+      <p class="sm">「加天數」從目前到期日往後加；已到期的人從今天開始算。填負數可以減少天數。停用會讓對方立即登出且無法登入。</p>
+    </section>
+
+    <section id="v-codes" hidden>
+      <div class="card2">
+        <b>產生開通碼</b>
+        <div class="gen" style="margin-top:10px">
+          <div><label>批次名稱（例如：2027 年 1 月進階班）</label><input id="gBatch"></div>
+          <div><label>數量</label><input id="gCount" type="number" min="1" max="200" value="10"></div>
+          <div><label>開通天數</label><input id="gDays" type="number" min="1" max="3650" value="365"></div>
+          <div><label>幾天內要使用（0＝不限）</label><input id="gValid" type="number" min="0" max="3650" value="90"></div>
+          <div><button class="btn pri" id="gGo">產生</button></div>
+        </div>
+        <div id="gOut"></div>
+      </div>
+      <div class="tabs" id="ctabs"></div>
+      <div class="bar"><select id="cbatch"><option value="">全部批次</option></select><input type="search" id="cq" placeholder="搜尋開通碼或 Email"><button class="btn" id="cexport">匯出這份清單（CSV）</button></div>
+      <div class="bar" id="cbulk" hidden><span class="sm" id="cselN"></span><span class="act"><button class="no" data-cbulk="revoke">作廢選取的開通碼</button><button data-cbulk="copy">複製選取的開通碼</button></span></div>
+      <div style="overflow-x:auto"><table class="ut"><thead><tr><th><input type="checkbox" id="call"></th><th>開通碼</th><th>狀態</th><th>批次</th><th class="hm">天數</th><th>使用者</th><th class="hm">使用日</th><th class="hm">兌換期限</th><th class="hm">建立日</th></tr></thead><tbody id="crows"></tbody></table></div>
+      <p class="sm">每組開通碼只能開通一個帳號。已發出但沒用到、或外流的碼可以作廢；已使用的碼不能作廢（要停權請到「學員會員」停用該帳號）。</p>
+    </section>
+  </div>
+</main>
+<script src="../auth.js"></script>
+<script src="admin.js?v=2"></script>
+</body>
+</html>

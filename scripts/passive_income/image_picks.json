@@ -158,8 +158,8 @@
    "from": "c1219:r-digital-savings"
   },
   "r-usd-deposit": {
-   "i": 5,
-   "alt": "美元紙鈔（情境示意）",
+   "i": 7,
+   "alt": "美元紙鈔特寫（情境示意）",
    "pos": "50% 50%"
   },
   "r-high-dividend-etf": {
@@ -169,7 +169,7 @@
   },
   "r-ig-bond-etf": {
    "i": 3,
-   "alt": "寫著 4% 年息的債券利息票（情境示意）",
+   "alt": "1770 年的 4% 債券利息票（歷史文件，情境示意）",
    "pos": "50% 50%",
    "from": "v7:c-fixed-income"
   },
@@ -179,10 +179,10 @@
    "pos": "50% 50%"
   },
   "r-reits": {
-   "i": 1,
-   "alt": "台北市區的商辦大樓（情境示意）",
-   "pos": "50% 50%",
-   "from": "v7:r-reits"
+   "i": 7,
+   "alt": "台中市的高層商辦大樓（情境示意）",
+   "pos": "50% 40%",
+   "from": "c9:r-reits"
   },
   "r-p2p-lending": {
    "i": 1,
@@ -196,10 +196,10 @@
    "pos": "50% 50%"
   },
   "r-whole-unit-rental": {
-   "i": 0,
-   "alt": "出租公寓的室內（情境示意）",
+   "i": 3,
+   "alt": "待出租的空屋客廳（情境示意）",
    "pos": "50% 50%",
-   "from": "v7:r-whole-unit-rental"
+   "from": "n1220:r-whole-unit-rental"
   },
   "r-suite-subletting": {
    "i": 1,
@@ -223,10 +223,10 @@
    "pos": "50% 50%"
   },
   "r-shop-rental": {
-   "i": 4,
-   "alt": "街邊店面（情境示意）",
-   "pos": "50% 50%",
-   "from": "c-commercial"
+   "i": 2,
+   "alt": "台北迪化街沿街的一樓店面（情境示意）",
+   "pos": "50% 60%",
+   "from": "c9:r-shop-rental"
   },
   "r-parking-space": {
    "i": 6,
@@ -343,10 +343,10 @@
    "pos": "50% 50%"
   },
   "k-room-rental": {
-   "i": 0,
-   "alt": "出租雅房的臥室（情境示意）",
+   "i": 2,
+   "alt": "出租房間的床與書桌（情境示意）",
    "pos": "50% 50%",
-   "from": "p8:room-rental"
+   "from": "m1219:k-room-rental"
   },
   "k-student-housing": {
    "i": 0,
@@ -409,10 +409,10 @@
    "from": "b1219:k-business-center"
   },
   "k-photo-studio-rental": {
-   "i": 4,
-   "alt": "攝影棚的燈具與背景（情境示意）",
+   "i": 5,
+   "alt": "架好燈具與拍攝台的攝影棚（情境示意）",
    "pos": "50% 50%",
-   "from": "p8:photo-studio-rental"
+   "from": "l1219:k-photo-studio-rental"
   },
   "k-meeting-room-by-the-hour": {
    "i": 5,
@@ -475,10 +475,10 @@
    "from": "a1219:k-shared-studio"
   },
   "k-car-rental": {
-   "i": 4,
-   "alt": "租車公司停車場的出租車（情境示意）",
-   "pos": "50% 50%",
-   "from": "p8:car-rental"
+   "i": 1,
+   "alt": "租車專用停車場成排的小客車（情境示意）",
+   "pos": "50% 70%",
+   "from": "g1219:k-car-rental-2"
   },
   "k-luxury-car-rental": {
    "i": 1,
@@ -541,10 +541,10 @@
    "from": "p8:crane-rental"
   },
   "k-aerial-work-platform": {
-   "i": 0,
-   "alt": "剪刀式高空作業車（情境示意）",
+   "i": 7,
+   "alt": "停在路邊的直臂式高空作業車（情境示意）",
    "pos": "50% 50%",
-   "from": "p8:aerial-work-platform"
+   "from": "j1219:k-aerial-work-platform"
   },
   "k-generator-rental": {
    "i": 2,
@@ -554,7 +554,7 @@
   },
   "k-air-compressor-rental": {
    "i": 1,
-   "alt": "空氣壓縮機（情境示意）",
+   "alt": "高壓空氣壓縮機，屬潛水充氣用機型（情境示意）",
    "pos": "50% 50%",
    "from": "p8:air-compressor-rental"
   },
@@ -565,10 +565,10 @@
    "from": "p8:cnc-machine-leasing"
   },
   "k-semiconductor-tool-leasing": {
-   "i": 0,
-   "alt": "無塵室中的半導體設備（情境示意）",
+   "i": 1,
+   "alt": "黃光無塵室裡的晶圓製程設備（情境示意）",
    "pos": "50% 50%",
-   "from": "p8:semiconductor-tool-leasing"
+   "from": "h1219:k-semiconductor-tool-leasing"
   },
   "k-survey-instrument-rental": {
    "i": 6,
@@ -626,7 +626,7 @@
   },
   "k-medical-equipment-leasing": {
    "i": 0,
-   "alt": "醫療監視器設備（情境示意）",
+   "alt": "醫院裡的呼吸器與監測螢幕（情境示意）",
    "pos": "50% 50%",
    "from": "p8:medical-equipment-leasing"
   },
@@ -643,10 +643,10 @@
    "from": "p8:camping-gear-rental"
   },
   "k-sports-gear-rental": {
-   "i": 1,
-   "alt": "滑雪用品租借店（情境示意）",
+   "i": 4,
+   "alt": "海灘旁成排待出租的衝浪板（情境示意）",
    "pos": "50% 50%",
-   "from": "p8:sports-gear-rental"
+   "from": "j1219:k-sports-gear-rental"
   },
   "k-golf-club-rental": {
    "i": 0,
@@ -655,10 +655,10 @@
    "from": "p8:golf-club-rental"
   },
   "k-appliance-rental": {
-   "i": 1,
-   "alt": "陳列洗衣機的家電行（情境示意）",
+   "i": 0,
+   "alt": "運轉中的滾筒洗衣機（情境示意）",
    "pos": "50% 50%",
-   "from": "p8:appliance-rental"
+   "from": "m1219:k-appliance-rental"
   },
   "k-instrument-rental": {
    "i": 1,
@@ -686,9 +686,9 @@
   },
   "k-event-equipment-rental": {
    "i": 6,
-   "alt": "宴會桌椅與布置（情境示意）",
+   "alt": "傍晚亮燈的大型宴會帳篷與桌椅（情境示意）",
    "pos": "50% 50%",
-   "from": "p8:event-equipment-rental"
+   "from": "h1219:k-event-equipment-rental"
   },
   "k-diy-tool-rental": {
    "i": 0,
@@ -698,15 +698,15 @@
   },
   "k-self-service-car-wash": {
    "i": 4,
-   "alt": "自助洗車場的洗車格（情境示意）",
+   "alt": "車輛停在自動洗車機裡（情境示意）",
    "pos": "50% 50%",
-   "from": "p8:self-service-car-wash"
+   "from": "g1219:k-self-service-car-wash"
   },
   "k-automated-coffee-kiosk": {
-   "i": 0,
-   "alt": "自助咖啡機台（情境示意）",
-   "pos": "50% 50%",
-   "from": "p8:automated-coffee-kiosk"
+   "i": 2,
+   "alt": "台北大同區的現煮咖啡自動販賣機（情境示意）",
+   "pos": "50% 40%",
+   "from": "n1220:k-automated-coffee-kiosk"
   },
   "k-water-refill-station": {
    "i": 7,
@@ -851,6 +851,18 @@
    "alt": "Podcast 錄音室麥克風（情境示意）",
    "pos": "50% 50%",
    "from": "p8:podcast"
+  },
+  "r-energy-storage": {
+   "i": 0,
+   "alt": "戶外成排的電池儲能貨櫃（情境示意）",
+   "pos": "50% 50%",
+   "from": "g1219:r-energy-storage"
+  },
+  "k-orchard-rights": {
+   "i": 4,
+   "alt": "台灣文旦果園結果的柚子樹（情境示意）",
+   "pos": "50% 50%",
+   "from": "g1219:k-orchard-rights"
   }
  }
 }

@@ -10,29 +10,33 @@
 <link rel="stylesheet" href="../site.css">
 </head>
 <body>
-<nav class="nav"><div class="w"><a class="logo" href="../"><i>H</i>Houlala</a><span class="sp"></span><a class="btn pri" href="../app/">開始剪輯</a></div></nav>
+<nav class="nav"><div class="w"><a class="logo" href="../"><i>H</i>Houlala</a><span class="sp"></span><a class="btn ghost" href="../admin/" id="adminLink" hidden>管理後台</a><a class="btn pri" href="../app/">開始剪輯</a></div></nav>
 <main class="doc">
   <h1>會員中心</h1>
   <div id="payMsg"></div>
   <div data-hl-show="guest" hidden class="box">
-    <p>請先登入或免費註冊。</p>
-    <p style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn pri" href="#" data-hl="login">登入</a><a class="btn" href="#" data-hl="register">免費註冊</a></p>
+    <p>請先登入，或用開通碼註冊。</p>
+    <p style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn pri" href="#" data-hl="login">登入</a><a class="btn" href="#" data-hl="register">學員註冊</a></p>
   </div>
   <div data-hl-show="user" hidden>
     <div class="box">
       <p class="note">登入帳號</p>
       <p style="font-size:18px;font-weight:700" data-hl-email></p>
-      <p class="note" style="margin-top:12px">目前方案</p>
+      <p class="note" style="margin-top:12px">使用狀態</p>
+      <div id="stBox"></div>
+      <p class="note" style="margin-top:14px" id="rdTitle">輸入開通碼</p>
+      <div id="rdBox" style="margin-top:6px"></div>
+      <p class="note" style="margin-top:12px" hidden>目前方案</p>
       <p style="font-size:20px;font-weight:900" id="planName"></p>
       <p class="note" id="planUntil"></p>
       <p style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
-        <a class="btn pri" href="#" data-hl="upgrade" data-hl-show="free" hidden>升級付費會員（NT$<span class="price">888</span>／年）</a>
-        <button class="btn pri" id="renew" data-hl-show="pro" hidden>續約一年（NT$<span class="price">888</span>，天數累加）</button>
+        <span data-pay="on" hidden><a class="btn pri" href="#" data-hl="upgrade" data-hl-show="free" hidden>升級付費會員（NT$<span class="price">888</span>／年）</a></span>
+        <span data-pay="on" hidden><button class="btn pri" id="renew" data-hl-show="pro" hidden>續約一年（NT$<span class="price">888</span>，天數累加）</button></span>
         <a class="btn" href="../app/">開始剪輯</a>
       </p>
       <p class="note" id="testNote" hidden style="margin-top:10px">付款系統目前是測試模式，不會真的扣款。</p>
     </div>
-    <div class="box">
+    <div class="box" data-pay="on" hidden>
       <h2 style="margin:0 0 8px;font-size:17px">付款紀錄</h2>
       <div id="orders" class="note">讀取中…</div>
     </div>

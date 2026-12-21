@@ -22,7 +22,7 @@ R(id="line-stickers", seed="LINE 貼圖", name="LINE 貼圖", en="LINE Stickers"
          F("日本預扣稅", "20.42%，租稅協定可降至 10%", "uptogo-line-tax")],
   scenario=None, stress=dict(drop=0.6, label="新作無熱度"), drawdown="—",
   sources=["bnext-line-sticker-2024", "uptogo-line-sticker", "uptogo-line-tax", "yam-taicca-character-2026"], credibility="B", **C,
-  faq=[["賣一組 30 元貼圖可以拿多少？", "約 10.5 元，再扣日本預扣稅與提領費用。"]])
+  faq=[["賣一組 30 元貼圖可以拿多少？", "一般通路約 10.5 元；台灣 App Store 自 2026 年 11 月 1 日起約 11.1 元。兩者都還要扣日本預扣稅與 PayPal 費用。"]])
 
 R(id="book-royalties", seed="書籍版稅", name="書籍版稅", en="Book Royalties", cat20="ip",
   summary="台灣新手作者版稅通常為定價 10%，賣 3,000 本、定價 300 元約 9 萬元；新書出版量 2025 年下降近 10%，多數作者把書當品牌而非收入來源。",
@@ -76,7 +76,7 @@ R(id="patent-licensing", seed="專利授權", name="專利授權", en="Patent Li
          F("大學智財收益", "台科大 113 年度 1.3 億元", "udn-ntust-ip-2026", "2026-03-16")],
   scenario=None, stress=dict(drop=0.5, label="被授權方停產"), drawdown="年費與申請費沉沒成本。",
   sources=["tipo-fee-list", "moj-patent-fee", "udn-ntust-ip-2026"], credibility="A", **C,
-  faq=[["有專利就能收權利金嗎？", "必須有廠商願意實施並簽約；多數專利沒有授權收入。"]])
+  faq=[["有專利就能收權利金嗎？", "必須有廠商願意實施並簽約；台灣個人專利的授權成功率沒有查到統計。"]])
 
 R(id="technology-transfer", seed="技術移轉", name="技術移轉", en="Technology Transfer", cat20="ip",
   summary="技轉收入含簽約金、授權金、衍生利益金或股權；以學研機構為主，授權金與衍生利益金逾 100 萬元可申請國科會獎勵金。個人或中小企業的技轉多為一次性專案。",
@@ -179,7 +179,7 @@ R(id="stock-footage", seed="影片素材授權", name="影片素材授權", en="
   steps=["選擇全球需求題材", "取得肖像與場地授權", "多平台上架"],
   facts=[F("Adobe Stock", "影片 35%", "adobe-royalty"),
          F("Pond5", "獨家 40%、非獨家 30%", "pond5-sell"),
-         F("Shutterstock 與分潤調降", "15%~40%；Pond5 2025 年調降", "cyberstock-pond5-2026")],
+         F("Shutterstock 與分潤調降", "15%~40%；Pond5 2025 年調降；Shutterstock 2027 年起一般投稿者 15%、Signature 影片 30%", "cyberstock-pond5-2026")],
   scenario=None, stress=dict(drop=0.4, label="平台調降分潤"), drawdown="器材折舊。",
   sources=["adobe-royalty", "pond5-sell", "cyberstock-pond5-2026"], credibility="B", **C,
   faq=[["影片素材比照片好賺嗎？", "影片單價較高，但平台分潤持續下調，且 AI 生成影片帶來競爭。"]])

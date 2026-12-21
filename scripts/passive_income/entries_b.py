@@ -45,7 +45,7 @@ dict(
   drawdown="房價下跌時本金縮水；本站資料顯示新竹各區價格差異大，需分區評估。",
   cases=[], sources=["simonhc-rent", "etax-rent", "tc-hoarding", "etax-deposit"], credibility="A",
   faq=[["在新竹買房收租划算嗎？", "以本站實價登錄計算，新竹市毛租金報酬約 2.1%、竹北 1.4%，扣掉稅費與空租後更低；若用房貸，月租通常付不起房貸。"],
-       ["出租一定要報稅嗎？", "要。房屋稅新制下，出租且申報租賃所得達租金標準可適用 1.5%~2.4% 較低稅率，誠實申報反而可能更划算。"]],
+       ["出租一定要報稅嗎？", "要。自行出租且申報的租賃所得達租金標準，房屋稅可適用 1.5%~2.4%；沒達標的非自住住家用約 2%~4.8%，各縣市不同。申報方式與期限先問當地稅務局。"]],
 ),
 dict(
   id="suite-subletting", name="套房分租（自有公寓隔間）", en="Room Partition Rental", cat="realestate",
@@ -79,9 +79,9 @@ dict(
     principalRetained=True, years=10),
   stress=dict(drop=0.3, label="兩間同時空租半年＋降租"),
   drawdown="違規隔間被要求恢復原狀時，裝修投入可能全數損失。",
-  cases=[dict(title="60 歲屋主買 40 年老屋隔 10 間，月月倒賠（2026/05 報導）", summary="今周刊報導標題，細節未經本站查證，列為待查證失敗案例。", src="bt-sublease", type="公開報導・待查證")],
+  cases=[dict(title="日本案例：60 歲屋主買 40 年老屋隔 10 間，月月倒賠（2026/05 報導）", summary="日本地方大學旁的木造公寓，總價 3,000 萬日圓；校區搬遷後空一大半，加上老屋修繕，老本賠掉超過一半。", src="a56-bt-jp-rooms", type="公開報導・海外案例")],
   sources=["simonhc-rent", "etax-rent"], credibility="B",
-  faq=[["隔套房一定比整層租好嗎？", "租金總額較高，但扣掉裝修攤提、空租與修繕後，以新竹中位數試算淨報酬只略高於整層，而且合規風險高。"]],
+  faq=[["隔套房一定比整層租好嗎？", "租金總額較高，但要扣掉設備汰換、空租與修繕。本頁用新竹中位數試算，稅前約為投入資金的 2.3%，而且合規風險高。"]],
 ),
 dict(
   id="sublease-master", name="包租代管（二房東）", en="Master Lease / Subletting", cat="realestate",
@@ -113,9 +113,9 @@ dict(
     tax=dict(model="business"), nhi=False, nhiNote="", principalRetained=False, years=5),
   stress=dict(drop=0.25, label="空租增加、轉租降價 25%"),
   drawdown="房東提前收回或不續約時，未攤提完的裝修全數損失。",
-  cases=[dict(title="包租代管業者資金缺口事件（2026/08 報導標題）", summary="今周刊列出之報導標題，指包租代管業者出現逾百億資金缺口；本站尚未查證全文，暫列為風險提示。", src="bt-sublease", type="公開報導・待查證")],
+  cases=[dict(title="兆基屋管債務事件（2026/08）", summary="兆基屋管管理約 2 萬 7 千戶，2026 年 8 月爆發債務危機，前董事長涉嫌違法吸金與挪用資金遭羈押；債務金額沒有查到可核對的數字，案件仍在司法程序。", src="a29-udn-cchouse", type="公開報導")],
   sources=["bt-sublease", "simonhc-rent", "tpe-rent-tax"], credibility="C",
-  faq=[["二房東在新竹賺得到嗎？", "以新竹市 3 房中位數 21,000 元承租、每房轉租 8,000 元試算，扣空租與裝修攤提後是負的；需要更高的轉租租金或更低的承租成本才會打平。"]],
+  faq=[["二房東在新竹賺得到嗎？", "以新竹市 3 房中位數 21,000 元承租、每房轉租 9,500 元試算，扣空租與裝修攤提後，一年仍虧 15,600 元；每房要租到 10,000 元才打平。"]],
 ),
 dict(
   id="social-housing-lease", name="社宅包租代管（房東端）", en="Social Housing Master Lease (Landlord)", cat="realestate",
@@ -142,7 +142,7 @@ dict(
     gross=15000 * 12, grossBasis="月租 15,000 元（假設；新竹社宅包租代管實際租金上限待查證）× 12 個月",
     costs=[dict(k="房屋稅＋地價稅（優惠後）", v=6000, kind="fixed", basis="假設值"),
            dict(k="設備汰換準備", v=5400, kind="fixed", basis="假設年租金 3%"),
-           dict(k="修繕（補助內）", v=0, kind="variable", basis="每年最高 1 萬元由補助支應")],
+           dict(k="修繕（補助內）", v=0, kind="variable", basis="假設都在補助額度內；額度依簽約期別公告，超過要自己付")],
     tax=dict(model="rent", monthlyRent=15000, months=12, exempt=15000, expenseRate=0.6), nhi=False, nhiNote="",
     principalRetained=True, years=10),
   stress=dict(drop=0.1, label="租金上限調降 10%"),
@@ -250,7 +250,7 @@ dict(
   drawdown="違法經營遭罰可能超過全年收入。",
   cases=[dict(title="臺北市 114 年裁處非法日租套房 352 次、罰鍰 2,841 萬元", summary="臺北市觀傳局公告；115 年起罰 1 次怠金後持續經營即斷水斷電。", src="tpe-illegal-hotel", type="政府公告")],
   sources=["tpe-illegal-hotel", "udn-illegal-hotel"], credibility="A",
-  faq=[["把套房放 Airbnb 可以嗎？", "以日或週出租給不特定人就屬旅宿業，必須登記；未登記最高可罰 200 萬元。"]],
+  faq=[["把套房放 Airbnb 可以嗎？", "以日或週出租給不特定人就屬旅宿業，必須登記。未領證經營旅館業務罰 10 萬～200 萬元，未領證經營民宿罰 10 萬～100 萬元，並勒令歇業。"]],
 ),
 dict(
   id="land-lease", name="土地出租", en="Land Lease", cat="realestate",
@@ -319,7 +319,7 @@ dict(
          dict(k="公寓大廈設置要件", v="須經頂層區分所有權人同意", src="court-tower", date="2026-06-03")],
   scenario=None, stress=dict(drop=1.0, label="業者不續約"),
   drawdown="不涉本金。", cases=[], sources=["tc-tower", "court-tower"], credibility="A",
-  faq=[["我家屋頂能租給電信業者嗎？", "公寓大廈須經頂層區分所有權人同意並符合管委會規約；租金依業者需求議定，民間行情待查證。"]],
+  faq=[["我家屋頂能租給電信業者嗎？", "公寓大廈須經頂層區分所有權人同意並符合管委會規約；租金依業者需求議定，沒有公開統計；苗栗一棟透天的判決顯示，2017 年底起月租 2.1 萬元，這是單一個案。"]],
 ),
 dict(
   id="mini-storage", name="迷你倉（自助倉儲）", en="Self Storage", cat="realestate",
@@ -338,6 +338,6 @@ dict(
   facts=[dict(k="業者營運模式", v="承租大空間再切櫃出租，旗艦店滿租率九成以上", src="gvm-ministorage", date=V)],
   scenario=None, stress=dict(drop=0.3, label="滿租率下降"),
   drawdown="裝修投入難以回收。", cases=[], sources=["gvm-ministorage"], credibility="B",
-  faq=[["個人可以經營迷你倉嗎？", "可以，但需符合建物用途與消防，且缺乏公開的個人經營成本數據，本站暫不評分。"]],
+  faq=[["個人可以經營迷你倉嗎？", "可以，但需符合建物用途與消防，且缺乏公開的個人經營成本數據，本站暫不評分。臺北市以樓地板面積 500 平方公尺為界，未達歸 G-3，以上歸 C-2；其他縣市要另外問。"]],
 ),
 ]

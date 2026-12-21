@@ -1,14 +1,13 @@
-# Houlala 網感剪輯（houlala.win）：網頁（public/）＋會員與付款 API（src/）
-# 部署：Cloudflare Workers Builds 連結 GitHub main，根目錄 /houlala，push 後自動 npx wrangler deploy（設定步驟見 DEPLOY.md）
+# Houlala 網感剪輯（Worker「houlala-editor」）：網頁（public/）＋會員與付款 API（src/）
+# 注意：houlala.win 與 Worker「houlala」屬於「火辣辣 AI 影像工作室」官網（分支 houlala-site）。這裡不可改回 name = "houlala"，也不可綁 houlala.win／www.houlala.win，否則會蓋掉官網。
+# 專屬網址：https://edit.houlala.win（部署說明見 DEPLOY.md）
 # 資料表：Worker 第一次收到請求時自動建立（src/db.js）
-name = "houlala"
+name = "houlala-editor"
 main = "src/index.js"
 account_id = "15a46f61a981ad12cdc2631cb04a5638"
 compatibility_date = "2026-11-01"
-routes = [
-  { pattern = "houlala.win", custom_domain = true },
-  { pattern = "www.houlala.win", custom_domain = true },
-]
+# edit.houlala.win 由網域所在帳號（Chua0920）的轉接 Worker「houlala-edit-proxy」接到這裡的 workers.dev（proxy/worker.js）
+workers_dev = true
 
 [assets]
 directory = "./public"
@@ -17,15 +16,19 @@ run_worker_first = ["/api/*"]
 not_found_handling = "404-page"
 
 [vars]
-SITE_URL = "https://houlala.win"
-# 付款模式：stage＝綠界測試環境（不會真的扣款）；拿到綠界正式金鑰並設定 ECPAY_MERCHANT_ID／ECPAY_HASH_KEY／ECPAY_HASH_IV 三個機密後改成 prod
-ECPAY_MODE = "stage"
+SITE_URL = "https://edit.houlala.win"
+# 付款模式：off＝付費方案未開放（網站隱藏價格與升級按鈕、付款 API 全部停用）；stage＝綠界測試環境（不會真的扣款）；拿到綠界正式金鑰並設定 ECPAY_MERCHANT_ID／ECPAY_HASH_KEY／ECPAY_HASH_IV 三個機密後改成 prod
+ECPAY_MODE = "off"
 PRO_PRICE = "888"
 PRO_DAYS = "365"
-# Google 一鍵登入（公開的 OAuth 用戶端 ID）；空白＝不顯示 Google 按鈕。要先在 Google Cloud 把 https://houlala.win 加入授權來源
-GOOGLE_CLIENT_ID = ""
+# Google 一鍵登入（公開的 OAuth 用戶端 ID，Google Cloud 專案 houlala-edit，帳號 simon.chao888）；空白＝不顯示 Google 按鈕
+GOOGLE_CLIENT_ID = "690699792360-fpir8stk8sgc9431fh3v1k2b5sp9lbhg.apps.googleusercontent.com"
 OPERATOR_NAME = "Simon Chao（個人經營）"
 CONTACT_EMAIL = "simon.chao888@gmail.com"
+# 管理後台（/admin/）可登入的管理員 Email，多個用逗號分隔；需用 Google 登入或點過驗證信才算數。管理員註冊不需要開通碼
+ADMIN_EMAILS = "simon.chao888@gmail.com"
+# 會員通知信寄件人（houlala.win 需在 Resend 驗證，並設定機密 RESEND_API_KEY）
+MAIL_FROM = "Houlala 網感剪輯 <noreply@houlala.win>"
 
 # 不填 database_id：wrangler deploy 會自動建立名為 houlala 的 D1 資料庫（自動佈建）。若部署失敗，見 DEPLOY.md 手動建立並填入 ID
 [[d1_databases]]
@@ -33,8 +36,7 @@ binding = "DB"
 database_name = "houlala"
 
 [env.dev]
-name = "houlala-dev"
-routes = []
+name = "houlala-editor-dev"
 [env.dev.vars]
 SITE_URL = "http://localhost:8799"
 ECPAY_MODE = "stage"
@@ -44,6 +46,8 @@ GOOGLE_CLIENT_ID = ""
 OPERATOR_NAME = "測試營運主體"
 CONTACT_EMAIL = "test@example.com"
 ADMIN_TOKEN = "dev-admin-token"
+ADMIN_EMAILS = "admin@example.com"
+DEV_MAIL_LOG = "1"
 [[env.dev.d1_databases]]
 binding = "DB"
 database_name = "houlala-dev"

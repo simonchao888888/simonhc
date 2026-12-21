@@ -26,8 +26,8 @@ jobs:
       - run: npm run build
         env:
           SITE_URL: ${{ vars.SITE_URL || 'https://simonhc.com' }}
-      - name: Houlala 預覽版（houlala.win 正式上線前，放在 simonhc.com/houlala-preview/；會員與付款為模擬）
-        run: node scripts/houlala_preview.mjs dist/houlala-preview   # JS／CSS 改成雜湊檔名，避免手機吃到快取的舊程式
+      - name: 網感剪輯舊網址轉到 edit.houlala.win（火辣辣獨立品牌）
+        run: node scripts/houlala_redirect.mjs dist
       - name: 保留上一版的樣式與程式檔（瀏覽器若還暫存舊網頁，舊網頁要用的檔案仍然讀得到）
         run: |
           git fetch -q --depth 1 origin gh-pages || exit 0

@@ -26,7 +26,7 @@ R(id="forklift-rental", seed="堆高機出租", name="堆高機出租", en="Fork
   scenario=None, stress=dict(drop=0.3, label="客戶減產退租"),
   drawdown="中古堆高機殘值依車況。",
   sources=["uptogo-forklift-rent", "uptogo-forklift-cost", "tc-forklift-guide", "mol-special-machine-2026"], credibility="B", **EQ,
-  faq=[["一台堆高機出租多久能回本？", "以每月約 6,000~7,600 元長租、車價 35~70 萬元粗估約 5~10 年，還沒扣保養與電池；實際要看出租率，本頁不做精算。"]])
+  faq=[["一台堆高機出租多久能回本？", "以每月約 6,000~7,600 元長租、車價 35~70 萬元粗估約 3.8~10 年，還沒扣保養與電池；實際要看出租率，本頁不做精算。"]])
 
 R(id="crane-rental", seed="吊車出租", name="吊車出租", en="Crane Rental", cat20="industrial",
   summary="移動式起重機出租多半連同操作手一起出工，3 公噸以上屬危險性機械、須檢查合格證；本質是工程服務業，不是被動收租。",
@@ -117,13 +117,13 @@ R(id="cnc-machine-leasing", seed="CNC 工具機出租", name="CNC 工具機租�
   income="租賃利息與手續費。",
   tw="中租-KY 2025 年營收 975.67 億元、稅後淨利 198.09 億元，延滯率 4.8%（台灣 3.6%）；2026 Q1 延滯率升至 5.1%（台灣 4.1%）。業務涵蓋中小企業設備融資、營建機具、醫療設備、飛機船舶融資等。",
   minCapital=cap(None, "企業級（融資租賃公司）"), typicalCapital=cap(None, "不適用一般人"),
-  setupHours=10, monthlyHours=0.5, skill=4, fixedCosts=["不適用"], variableCosts=["不適用"],
+  setupHours=80, monthlyHours=15, skill=4, fixedCosts=["不適用"], variableCosts=["不適用"],
   tax="透過股票參與為股利所得。", law="融資租賃業 2025/9 起分階段納入金融消費者保護法。",
   financing="不適用。", capexReserve="不適用。",
   pros=["產業成熟、需求穩"],
   cons=["個人無法直接經營", "景氣差時延滯率上升"],
   failures=["私下把機器租給熟人工廠，違約後設備難回收"],
-  principalRisk=4, liquidity=4, passivity=5, rciCapital=4, rciSystem=4, recessionRisk=4,
+  principalRisk=4, liquidity=2, passivity=2, rciCapital=4, rciSystem=4, recessionRisk=4,
   scaleCost="不適用。",
   steps=["想參與者研究上市租賃公司", "觀察延滯率與配息率", "注意景氣循環"],
   facts=[F("中租-KY 2025", "營收 975.67 億元、淨利 198.09 億元、延滯率 4.8%", "ctee-chailease-2025", "2026-03-09"),

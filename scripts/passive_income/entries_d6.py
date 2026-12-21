@@ -40,7 +40,7 @@ R(id="self-service-parking-lot", seed="自助停車場", name="空地自助停�
   scenario=None, stress=dict(drop=0.3, label="附近新增停車場"), drawdown="土地本身價值為主。",
   sources=["ctee-tc-parking", "8891-parking-law", "tvbs-cheap-parking", "taishu-parking-tax"], credibility="B",
   principalRisk=2, liquidity=2, passivity=4, rciCapital=2, rciSystem=2, recessionRisk=2,
-  faq=[["空地做停車場划算嗎？", "多數案例的目的是活化與節稅，而非高報酬；收益要以停車需求與委託拆帳試算。"]])
+  faq=[["空地做停車場划算嗎？", "有房仲指出，主要目的是活化土地、避免空地稅，不是高報酬；收益要以停車需求與委託拆帳試算。"]])
 
 R(id="unmanned-store", seed="無人商店", name="無人商店（含夾娃娃機店）", en="Unmanned Store", cat20="self-service",
   summary="台灣最普遍的無人店是夾娃娃機與自助洗衣；Amazon 2026 年初關閉 70 多家無人店，學者指故障等費用每月可達數千美元。",
@@ -56,7 +56,7 @@ R(id="unmanned-store", seed="無人商店", name="無人商店（含夾娃娃機
   steps=["先算店租與最低出租率", "選擇非熱潮型剛需業態", "裝設監控與遠端管理"],
   facts=[F("場主分租", "機台月租約 3,000~10,000 元；店租 5~7 萬元", "substack-claw-machine"),
          F("無人店成本", "Amazon 2026 初關店；故障等費用每月 5,000~15,000 美元", "pts-unmanned-store"),
-         F("大型夾娃娃機店", "全台約 400 間", "cw-claw-2023"),
+         F("大型夾娃娃機店", "全台約 400 間（2023 年報導）", "cw-claw-2023"),
          F("自助洗衣回本", "投入 300~700 萬元、5~8 年回本", "tvbs-laundry-roi")],
   scenario=None, stress=dict(drop=0.5, label="熱潮退去"), drawdown="機台二手價低。",
   sources=["substack-claw-machine", "pts-unmanned-store", "cw-claw-2023", "bnext-laundry-count", "tvbs-laundry-roi"], credibility="B", **C,

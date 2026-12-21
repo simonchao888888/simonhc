@@ -84,7 +84,7 @@ SOURCES = {
   "591-ministorage": dict(t="591：台中迷你倉月租刊登（範例）", u="https://rent.591.com.tw/21577250", g="C", note="寬1×高1.5×深1.5 米 2,000 元/月；寬1×高1.5×深1 米 1,400 元/月"),
   "storeasy": dict(t="收多易迷你倉 LINE 官方頁", u="https://page.line.me/storeasy", g="C", note="2011 年成立，台灣逾 50 個據點"),
   "wantrich-ev": dict(t="旺得富：星舟快充推出充電站加盟投資方案", u="https://wantrich.chinatimes.com/news/20260521900546-420101", g="B", note="全台純電小客車突破 13 萬輛；營運代管加盟模式"),
-  "setn-ev": dict(t="三立：台灣充電站「越蓋越賠」？", u="https://www.setn.com/ampnews/1905222", g="B", note="中小業者與停車場面臨設備折損、管理與長期虧損痛點"),
+  "setn-ev": dict(t="三立：台灣充電站「越蓋越賠」？", u="https://www.setn.com/ampnews/1905222", g="B", note="2026/9/11 管理系統產品發表報導：業者指出客服成本、故障與場站管理侵蝕利潤，委外真人客服每人月費 4～6 萬元；文中沒有虧損金額統計"),
   "roo-lnb": dict(t="roo.cash：LnB 信用市集介紹", u="https://roo.cash/blog/?p=125753", g="C", note="註冊用戶近十萬、累計申貸逾百億"),
   "shopee-aff": dict(t="蝦皮分潤計畫說明", u="https://shopee.tw/blog/affiliate-shopee/", g="A", note="社群好友 300 位以上、審核通過可加入；完成取貨後分潤"),
   "udn-shopee-ig": dict(t="聯合報：蝦皮與 Meta 推 Instagram 聯盟行銷", u="https://udn.com/news/story/7240/9600530", g="B", note="全球逾 500 萬創作者連結 Facebook 帳號"),

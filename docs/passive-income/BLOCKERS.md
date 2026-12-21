@@ -1,15 +1,12 @@
 # 阻塞與待辦（V10，2026-12-13；由 gen_tasks.py 狀態整理）
 
-## B1 國際比較搜尋待補（2026-12-19 15:41 更新：剩 6 個模式，原 74 個）
-本輪所有研究代理人共用的 WebSearch 額度（200 次）用完，以下模式的國際搜尋紀錄如實記為「尚未搜尋」，研究頁顯示「待補搜」。沒有編造任何搜尋紀錄或案例。
-**解法**：Simon 傳下一則訊息開新一輪，執行 `python3 scripts/passive_income/v10/run_research_queue.py --status BLOCKED --batch 10` 分批補搜。
-
-模式（BLOCKED，其餘通過自動門檻）：orchard-rights、font-licensing、industrial-design-licensing、podcast、e-commerce-revenue-share、operating-rights-licensing
+## B1 國際比較搜尋待補 — 已解決（2026-12-19 17:41，BLOCKED=0，原 74 個）
+所有收入模式都有國際搜尋紀錄。2026-12-20 09:41 起，所有模式都至少有兩個市場、一筆案例（scooter-rental 的第二個市場沿用既有紀錄，海外營運數字仍不足）。
 
 ## B2 來源少於 2 個（QA_FAILED，10 篇）— 已解決（2026-12-19，QA_FAILED=0）
 bond-lending、building-land-lease、billboard-wall、land-lease、container-leasing、lighting-rental、self-service-pet-wash、small-hydro、agribusiness-equity、private-company-equity。需在下一輪搜尋時補第二個獨立來源；在補齊前頁面維持研究初稿、不進排名。
 
-## B3 最低資金未查證（170 篇）
+## B3 最低資金未查證（2026-12-20 為 159 篇）
 未知一律顯示「待查證」（null），本輪把 28 篇原本沒有依據填 0 的頁面改為 null 或保留有說明的 0（例如「屋主不需出資」）。
 
 ## B4 匯率

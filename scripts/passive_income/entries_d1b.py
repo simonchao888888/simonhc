@@ -27,7 +27,7 @@ R(id="taiwan-stock-dividends", seed="台股個股配息", name="台股個股配�
   drawdown="個股或產業股災時股價可能下跌 30%~60%。",
   sources=["ctee-fin-div-2026", "bt-fin-yield-2026", "tvbs-div", "nhi-supp"], credibility="B",
   faq=[["存金融股每年 4% 穩嗎？", "2026 年金控殖利率多在 3.2%~4.7%，但這是當年股價計算的數字；股利會隨獲利變動，股價也會跌，不是固定利率。"],
-       ["股利要選合併還是分開計稅？", "綜所稅率 20% 以下多半選合併計稅（8.5% 抵減、上限 8 萬）比較划算；稅率 30% 以上的人通常選 28% 分開計稅。"]])
+       ["股利要選合併還是分開計稅？", "綜所稅率 20% 以下多半選合併計稅（8.5% 抵減、上限 8 萬）比較划算；稅率 30% 的人，在 8 萬元抵減額用完前，合併實際約 21.5%，也比 28% 低；只看 30% 這一級，股利約超過 400 萬元，分開才開始較省。稅率 40% 的人通常分開較省。"]])
 
 R(id="market-cap-etf", seed="市值型ETF", name="市值型 ETF（如 0050）", en="Market-cap Weighted ETF", cat20="equities",
   summary="追蹤大盤市值前段公司的 ETF，現金殖利率只有約 1%~2%，報酬主要來自股價成長；適合累積資產，不適合單靠配息過活。",
@@ -48,14 +48,14 @@ R(id="market-cap-etf", seed="市值型ETF", name="市值型 ETF（如 0050）", 
   facts=[F("0050 2025 全年配息", "3.06 元，殖利率約 2.06%", "pocket-0050-2026", "2026-07-31"),
          F("0050 2026 年配息", "1 月 1 元、7 月 0.6 元", "pocket-0050-202607", "2026-07-21"),
          F("0050 規模與集中度", "規模約 2.17 兆元、受益人 317 萬；台積電權重約 58%", "pocket-0050-2026", "2026-07-31")],
-  scenario=dict(anchored=True, capital=1000000, capitalItems=[["ETF 本金", 1000000]], gross=20600,
-    grossBasis="100 萬 × 2.06%（0050 2025 全年配息殖利率）", costs=[], tax=dict(model="dividend"), nhi=False,
-    nhiNote="半年配一次約 1 萬元，未達 2 萬元門檻", principalRetained=True, years=10),
+  scenario=dict(anchored=True, capital=1000000, capitalItems=[["ETF 本金", 1000000]], gross=16000,
+    grossBasis="100 萬 × 1.6%（0050 2026 年兩次合計配 1.6 元，以每股約 100 元計）", costs=[], tax=dict(model="dividend"), nhi=False,
+    nhiNote="半年配一次，單次約 0.6 萬~1 萬元，未達 2 萬元門檻", principalRetained=True, years=10),
   stress=dict(drop=0.4, label="空頭年配息減少 40%（淨值下跌未計）"),
   drawdown="大盤空頭時可能下跌 30% 以上。",
   sources=["pocket-0050-2026", "pocket-0050-202607", "tvbs-div"], credibility="B",
-  faq=[["0050 殖利率才 2%，為什麼這麼多人買？", "因為它的報酬主要來自股價成長，不是配息。需要現金流的人可以每年賣出一小部分，效果類似配息。"],
-       ["市值型 ETF 可以當被動收入嗎？", "可以，但要搭配「提領規則」，例如每年賣出 4%；只靠 2% 配息，100 萬一年只有約 2 萬元。"]])
+  faq=[["0050 殖利率不到 2%，為什麼這麼多人買？", "因為它的報酬主要來自股價成長，不是配息。需要現金流的人可以每年賣出一小部分，效果類似配息。"],
+       ["市值型 ETF 可以當被動收入嗎？", "可以，但要搭配「提領規則」，例如每年賣出 4%；只靠約 1.6% 配息，100 萬一年只有約 1.6 萬元。"]])
 
 R(id="us-stock-dividends", seed="美股個股配息", name="美股個股配息", en="US Stock Dividends", cat20="equities",
   summary="透過複委託或海外券商持有美股領股息，美國先預扣 30%，S&P 500 整體殖利率只有約 1.1%，主要價值在美元資產與成長。",
@@ -83,7 +83,7 @@ R(id="us-stock-dividends", seed="美股個股配息", name="美股個股配息",
   drawdown="美股空頭與美元貶值可能同時發生。",
   sources=["pocket-us-tax-2026", "udn-subbroker-tax", "fool-sp500-yield"], credibility="B",
   faq=[["美股股息為什麼只拿到 7 成？", "美國對非居民股息預扣 30%，券商入帳前就扣掉了；台美租稅協定若通過，可望降到 15% 或 10%，但還沒生效。"],
-       ["美股股息要繳台灣的稅嗎？", "屬海外所得，全年合計未達 100 萬元免申報；超過後還要看基本所得額，多數人不用另外繳。"]])
+       ["美股股息要繳台灣的稅嗎？", "屬海外所得，全年合計未達 100 萬元免申報；達 100 萬元要全數計入基本所得額，扣除 750 萬元免稅額後，再和一般所得稅比較。賣股獲利也要一起算。"]])
 
 R(id="overseas-etf", seed="海外ETF", name="海外 ETF（複委託）", en="Overseas-listed ETFs", cat20="equities",
   summary="透過複委託買美國等海外掛牌的 ETF，費用率低、選擇多；股票型 ETF 配息同樣被預扣 30%，美債 ETF 的利息部分可退稅。",
@@ -178,7 +178,7 @@ R(id="multi-asset-fund", seed="多重資產基金", name="多重資產基金／�
   steps=["看股債比例與債券信用評等", "查配息來源組成", "比較含息總報酬", "觀察至少一個完整景氣循環"],
   facts=[F("00981T 年化配息率", "6.2%（2026/04，每月 0.057 元、股價 10.98 元）", "ltn-00981t", "2026-04-07")],
   scenario=dict(anchored=True, capital=1000000, capitalItems=[["ETF 本金", 1000000]], gross=62000,
-    grossBasis="100 萬 × 6.2%（00981T 年化配息率；配息率不等於報酬率）", costs=[], tax=dict(model="unknown"), nhi=False,
+    grossBasis="100 萬 × 6.2%（00981T 2026 年 4 月舊值：每月 0.057 元、股價 10.98 元；之後月配已調為 0.082 元，現值須另查；配息率不等於報酬率）", costs=[], tax=dict(model="unknown"), nhi=False,
     nhiNote="每月約 5,167 元，未達 2 萬元門檻", principalRetained=False, years=10),
   stress=dict(drop=0.35, label="股債同跌年，配息下修 35%"),
   drawdown="股債同跌時淨值可能下跌 15%~25%（依配置）。",
