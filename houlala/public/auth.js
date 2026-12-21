@@ -111,6 +111,8 @@ const css = `
 .hlm .b2{background:#22252C;color:#F2F3F5}
 .hlm .sw{text-align:center;font-size:13px;color:#9AA1AC;margin-top:12px}
 .hlm .sw button{background:none;border:0;color:#FFC93C;font:inherit;font-weight:700;cursor:pointer}
+#hl-g{overflow:hidden;display:flex;justify-content:center}
+.hlm-s{overflow-x:hidden}
 .hlm .er{color:#FF7A7E;font-size:13px;min-height:18px;margin-top:8px}
 .hlm .or{display:flex;align-items:center;gap:10px;color:#6b7280;font-size:12px;margin:14px 0 6px}.hlm .or::before,.hlm .or::after{content:"";flex:1;height:1px;background:#2E323A}
 .hlm table{width:100%;border-collapse:collapse;font-size:12.5px;margin:10px 0}
@@ -183,7 +185,7 @@ function googleButton(el, getCode) {
       if (getCode && !code) { const er = document.getElementById('hl-er'); if (er) er.textContent = '請先在上方輸入開通碼，再按 Google 繼續'; return; }
       try { const j = await api('/api/google', { credential: r.credential, code }); HL.user = j.user; done(j.user.active ? `已用 Google 登入・使用期限到 ${fmtD(j.user.expires)}` : '已用 Google 登入'); } catch (e) { const er = document.getElementById('hl-er'); if (er) er.textContent = e.message; }
     } });
-    window.google.accounts.id.renderButton(el, { theme: 'filled_black', size: 'large', shape: 'pill', width: Math.min(400, el.clientWidth || 320), text: 'continue_with', locale: 'zh-TW' });
+    window.google.accounts.id.renderButton(el, { theme: 'filled_black', size: 'large', shape: 'pill', width: Math.min(360, Math.max(200, (el.clientWidth || 320) - 8)), text: 'continue_with', locale: 'zh-TW' });
     el.insertAdjacentHTML('afterend', `<p style="margin:6px 0 0;font-size:11.5px;text-align:center">使用 Google 繼續，即表示你同意<a href="${HL.url('/terms/')}" target="_blank">服務條款</a>與<a href="${HL.url('/privacy/')}" target="_blank">隱私權政策</a></p><div class="or">或用 Email</div>`);
   };
   if (window.google?.accounts?.id) return render();
