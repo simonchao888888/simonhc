@@ -9,7 +9,7 @@ const piThin = [...piEntries.filter((e) => ['資料不足', '待法規確認'].i
 
 // 台灣老屋再生研究所（public/old-house/ 預先產生的靜態頁，後台不列入）
 const ohDir = new URL('./public/old-house/', import.meta.url);
-const ohPages = existsSync(ohDir) ? ['', ...readdirSync(ohDir, { withFileTypes: true }).filter((d) => d.isDirectory() && !['css', 'js', 'admin'].includes(d.name)).map((d) => d.name + '/')].map((p) => `${process.env.SITE_URL || 'https://simonhc.com'}/old-house/${p}`) : [];
+const ohPages = existsSync(ohDir) ? ['', ...readdirSync(ohDir, { withFileTypes: true }).filter((d) => d.isDirectory() && !['css', 'js', 'img', 'admin'].includes(d.name) && !d.name.startsWith('site-')).map((d) => d.name + '/')].map((p) => `${process.env.SITE_URL || 'https://simonhc.com'}/old-house/${p}`) : [];
 
 // 正式網域 simonhc.com；要換網域時改這裡或設定環境變數 SITE_URL
 export default defineConfig({
