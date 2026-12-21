@@ -81,7 +81,7 @@ const CB = centralBanks.filter((b) => ['CBC', 'FED', 'ECB', 'BOJ'].includes(b.id
 const cbVal = (b: any) => b.value == null ? '—' : Array.isArray(b.value) ? `${pct(b.value[0])}–${pct(b.value[1])}` : pct(b.value);
 const tw = pub.filter((e) => e.country === 'TW').slice(0, 4), intl = pub.filter((e) => e.country !== 'TW').slice(0, 4);
 const newsLead = latest[0];
-const leadImg = newsLead ? catPhoto(newsLead.country === 'US' ? 'fund-bond' : 'bank-credit') : null;
+const leadImg = newsLead ? byId[newsLead.country === 'US' ? 'bd-treasury-garden' : 'v9-bank-branch-street'] ?? null : null;
 const tv = (t: string) => (treasury ? tstats(t) : null);
 const T1 = tv('1Y'), T2 = tv('2Y'), T5 = tv('5Y');
 const STRIP6 = [
@@ -91,10 +91,10 @@ const STRIP6 = [
   ...['10Y', '20Y', '30Y'].map((t) => { const s = tv(t); return { k: `美債 ${TENOR_ZH[t]}`, v: pct(s?.value), d: s ? `觀察日 ${s.date}` : '尚未取得', href: '/rates/treasury/' }; }),
 ];
 const PRIV = [
-  { t: '當舖與動產典當', d: '當舖業法逐條：月息上限、流當期間、當票權利。', u: '/financing/pawn/', img: 'pawn' },
-  { t: '台灣標會與跟會', d: '內標外標、得標 IRR、倒會風險與民法合會規定。', u: '/articles/rotating-savings-hui/', img: 'private' },
-  { t: '融資租賃公司', d: '中租、裕融、和潤等租賃、分期與售後租回的成本結構。', u: '/financing/leasing/', img: 'leasing' },
-  { t: '高利貸與非法借貸辨識', d: '利率上限、重利罪與求助管道。', u: '/financing/high-risk/', img: 'high-risk' },
+  { t: '當舖與動產典當', d: '當舖業法逐條：月息上限、流當期間、當票權利。', u: '/articles/pawnshop-law/', img: 'v9-pawnshop-counter' },
+  { t: '台灣標會與跟會', d: '內標外標、得標 IRR、倒會風險與民法合會規定。', u: '/articles/rotating-savings-hui/', img: 'v9-ntd-coin-red' },
+  { t: '融資租賃公司', d: '中租、裕融、和潤等租賃、分期與售後租回的成本結構。', u: '/articles/financial-leasing-companies/', img: 'v9-machine-lease' },
+  { t: '高利貸與非法借貸辨識', d: '利率上限、重利罪與求助管道。', u: '/articles/usury-and-illegal-lending/', img: 'v9-law-books' },
 ];
 
 ---
@@ -170,7 +170,7 @@ const PRIV = [
   <!-- 第八區：當舖、標會、跟會及融資租賃研究 -->
   <section class="v9-section" aria-labelledby="nb-h">
     <div class="v9-section-head"><div><div class="eyebrow">NON-BANK & PRIVATE FINANCE</div><h2 id="nb-h">當舖、標會與融資租賃研究</h2><p>銀行以外的資金管道最容易看不清成本與風險；每篇逐條核對法規原文。</p></div></div>
-    <div class="v9-cards">{PRIV.map((n) => { const ph = catPhoto(n.img); return (
+    <div class="v9-cards">{PRIV.map((n) => { const ph = byId[n.img]; return (
       <a class="v9-card" href={n.u}>{ph ? <div class="v9-photo"><Picture asset={ph} sizes="(max-width:600px) 50vw, 300px" /><span class="credit">{credit(ph)}</span></div> : <div class="v9-photo" style="display:grid;place-content:center"><span class="v9-note">主題照片待授權確認</span></div>}<div class="body"><h3>{n.t}</h3><p>{n.d}</p></div></a>); })}</div>
   </section>
 

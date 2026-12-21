@@ -13,7 +13,8 @@ on:
     - cron: '0 0 * * *'            # 08:00 寄送紀錄與營運統計
     - cron: '0 1 * * *'            # 09:00 台灣金融資訊更新（V8.0）
     - cron: '0 4 * * *'            # 12:00 午間更新
-    - cron: '0 10 * * *'           # 18:00 晚間更新
+    - cron: '0 10 * * *'           # 18:00 晚間更新＋銀行 VIP 官方來源監測（V9.2）
+    - cron: '0 22 * * *'           # 06:00 全面金融資料更新（V9.2）
     - cron: '0 14 * * *'           # 22:00 國際金融動態更新（美東早上：EFFR、歐美央行公告）
     - cron: '40 22 * * 0'          # 週一 06:40 金融政策週報
     - cron: '50 22 28-31 * *'      # 每月 1 日 06:50（台北）上月回顧：UTC 月底幾天觸發，步驟內判斷台北日期是否為 1 日
@@ -22,7 +23,7 @@ on:
     paths: ['finance-lab/pipeline/**', '.github/workflows/finance-pipeline.yml']
   workflow_dispatch:
     inputs:
-      stage: { description: 'indicators | events | newsletter | precheck | send | weekly | monthly | all', default: 'all' }
+      stage: { description: 'indicators | events | collect | collect_banks | banks | newsletter | precheck | send | weekly | monthly | all', default: 'all' }
 permissions:
   contents: write
 concurrency: { group: finance-pipeline, cancel-in-progress: false }   # 任務鎖：同時只跑一個
@@ -57,7 +58,8 @@ jobs:
             '15 23 * * *') S=precheck ;;
             '30 23 * * *') S=send ;;
             '0 0 * * *') S=health ;;
-            '0 1 * * *'|'0 4 * * *'|'0 10 * * *'|'0 14 * * *') S=collect ;;
+            '0 1 * * *'|'0 4 * * *'|'0 14 * * *'|'0 22 * * *') S=collect ;;
+            '0 10 * * *') S=collect_banks ;;
             '40 22 * * 0') S=weekly ;;
             '50 22 28-31 * *') if [ "$(date +%d)" = "01" ]; then S=monthly; else S=skip; fi ;;
             *) S=all ;;
@@ -70,6 +72,7 @@ jobs:
           case "${{ steps.st.outputs.stage }}" in
             skip) echo '非每月 1 日，略過' ;;
             collect) python3 -m pipeline.run indicators; python3 -m pipeline.run events ;;
+            collect_banks) python3 -m pipeline.run indicators; python3 -m pipeline.run events; python3 -m pipeline.run banks ;;
             send) if [ "${{ vars.FIN_SEND_ENABLED }}" = "true" ]; then python3 -m pipeline.run send; else echo "寄送總開關關閉（FIN_SEND_ENABLED≠true），不寄送"; fi ;;
             *) python3 -m pipeline.run "${{ steps.st.outputs.stage }}" ;;
           esac

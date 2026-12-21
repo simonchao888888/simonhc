@@ -2,12 +2,13 @@
 import Base from '../../layouts/Base.astro';
 import Picture from '../../components/Picture.astro';
 import { banks, doc, GROUPS, STATUS_ZH, KEYS, thr, watch, watchUpdated } from '../../lib/banks';
-import { byId, pick, credit } from '../../lib/media';
+import { credit } from '../../lib/media';
+import { catPhoto } from '../../lib/catphoto';
 import { fmtDT } from '../../lib/data';
 const dom = banks.filter((b) => !b.group.includes('在臺分行')).length;
 const branch = banks.length - dom;
 const partial = banks.filter((b) => b.status === 'partial').length;
-const photo = byId['vip-lounge'] ?? byId['bk-hydepark-lobby'] ?? pick('banking', 'bank-vip:hero', new Set());
+const photo = catPhoto('vip');
 const rows = banks.map((b) => ({
   id: b.id, name: b.name, code: b.code, group: b.group, status: b.status, entry: b.vip.entry_wan, program: b.vip.program ?? '', benefits: b.vip.benefits_summary ?? '', note: b.vip.note ?? '',
   source: b.vip.source, website: b.website, k: Object.fromEntries(Object.entries(KEYS).map(([k, re]) => [k, re.test(`${b.vip.program ?? ''} ${b.vip.benefits_summary ?? ''}`)])), events: b.events,

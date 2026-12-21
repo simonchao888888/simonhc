@@ -622,3 +622,6 @@ a.v9-card:hover { border-color: var(--blue); }
   .v9-story .v9-photo { min-height: 180px; } .v9-table-wrap table { min-width: 720px; } .v9-compare-grid { grid-template-columns: 1fr; } .v9-stats small { font-size: 12px; }
   .v9-vip-banner h2 { font-size: 26px; }
 }
+.v9-photo .pic { position: absolute; inset: 0; aspect-ratio: auto; height: 100%; margin: 0; border-radius: 0; } .v9-photo .pic img { width: 100%; height: 100%; object-fit: cover; }
+.v9-toolbar select, .v9-toolbar button { width: auto; flex: 0 0 auto; }
+@media (max-width: 600px) { .v9-toolbar select, .v9-toolbar button { width: 100%; } .v9-rate b { font-size: 16px; } }
