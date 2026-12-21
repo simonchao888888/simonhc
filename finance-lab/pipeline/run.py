@@ -108,7 +108,7 @@ def main(argv: list[str]) -> int:
                            "newsletter": lambda: {k: v for k, v in newsletter.build(day).items() if k in ("number", "mode", "subject")},
                            "precheck": lambda: precheck(day), "send": lambda: send(day),
                            "weekly": lambda: report("weekly", day), "monthly": lambda: report("monthly", day),
-                           "health": lambda: {"sources": len(health.summary())}, "probe": probe, "media": media_assign.run}[st]()
+                           "health": lambda: {"sources": len(health.summary())}, "probe": probe, "media": media_assign.run, "banks": lambda: __import__("pipeline.banks", fromlist=["run"]).run()}[st]()
         except Exception as e:  # noqa: BLE001
             fails += 1
             log(st, "error", f"{type(e).__name__}: {e}")

@@ -44,3 +44,13 @@ class RatesTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class H15Test(unittest.TestCase):
+    def test_nominal_only(self):
+        html = (b"<table><tr><th>x</th><th>2026<br>Dec<br>16</th><th>2026<br>Dec<br>17</th><th>2026<br>Dec<br>18</th></tr>"
+                b"<tr><th>Nominal 9</th></tr><tr><th>2-year</th><td>4.71</td><td>4.81</td><td>4.81</td></tr>"
+                b"<tr><th>Inflation indexed 10</th></tr><tr><th>2-year</th><td>1.1</td><td>1.2</td><td>1.3</td></tr></table>")
+        r = rates.parse_h15(html)
+        self.assertEqual(r["2026-12-17"]["2Y"], 4.81)
+        self.assertEqual(len(r), 3)

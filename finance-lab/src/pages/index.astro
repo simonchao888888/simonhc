@@ -69,159 +69,148 @@ const SUB = '從銀行、房貸、股票質押到融資公司、當舖及台灣�
 const ld = { '@context': 'https://schema.org', '@type': 'WebSite', name: S.name, alternateName: S.nameEn, url: Astro.site?.href, inLanguage: 'zh-TW', potentialAction: { '@type': 'SearchAction', target: new URL('/search/?q={q}', Astro.site).href, 'query-input': 'required name=q' } };
 const heroSizes = '(max-width: 900px) 100vw, (max-width: 1180px) 78vw, 70vw';
 const cr = hero ? credit(hero) : '';
----
-<Base title="HOME" description={`Simon 融資知識研究所｜融資方式比較與教學：${HEAD}${SUB}免費融資教學、官方利率與試算工具；不推薦個股、不賣金融商品。`} jsonld={ld}
-  preload={hero ? { srcset: srcset(hero, 'avif'), sizes: heroSizes, type: 'image/avif' } : undefined}>
+// ---- V9.2 首頁（依 V9 UI Kit demo.html 母版）----
+import { catPhoto } from '../lib/catphoto';
+import { banks } from '../lib/banks';
+import { centralBanks } from '../lib/rates';
+const vipDom = banks.filter((b) => !b.group.includes('在臺分行')).length;
+const vipPartial = banks.filter((b) => b.status === 'partial').length;
+const vipThr = banks.filter((b) => b.vip.entry_wan != null).sort((a, b) => a.vip.entry_wan - b.vip.entry_wan).slice(0, 5);
+const vipPhoto = catPhoto('vip');
+const CB = centralBanks.filter((b) => ['CBC', 'FED', 'ECB', 'BOJ'].includes(b.id));
+const cbVal = (b: any) => b.value == null ? '—' : Array.isArray(b.value) ? `${pct(b.value[0])}–${pct(b.value[1])}` : pct(b.value);
+const tw = pub.filter((e) => e.country === 'TW').slice(0, 4), intl = pub.filter((e) => e.country !== 'TW').slice(0, 4);
+const newsLead = latest[0];
+const leadImg = newsLead ? catPhoto(newsLead.country === 'US' ? 'fund-bond' : 'bank-credit') : null;
+const tv = (t: string) => (treasury ? tstats(t) : null);
+const T1 = tv('1Y'), T2 = tv('2Y'), T5 = tv('5Y');
+const STRIP6 = [
+  { k: '台灣央行重貼現率', v: pct(TW?.value), d: TW?.history?.length ? `自 ${TW.history[TW.history.length - 1].date} 起` : '', href: '/policy/cbc/' },
+  { k: '美國聯邦基金目標區間', v: FED?.value ? `${pct(FED.value[0])}–${pct(FED.value[1])}` : '—', d: FED?.history?.length ? `自 ${FED.history[FED.history.length - 1].date} 起` : '', href: '/policy/fed/' },
+  { k: '美債 1 年／2 年', v: `${pct(T1?.value)} / ${pct(T2?.value)}`, d: T2 ? `觀察日 ${T2.date}` : '尚未取得', href: '/rates/treasury/' },
+  ...['10Y', '20Y', '30Y'].map((t) => { const s = tv(t); return { k: `美債 ${TENOR_ZH[t]}`, v: pct(s?.value), d: s ? `觀察日 ${s.date}` : '尚未取得', href: '/rates/treasury/' }; }),
+];
+const PRIV = [
+  { t: '當舖與動產典當', d: '當舖業法逐條：月息上限、流當期間、當票權利。', u: '/financing/pawn/', img: 'pawn' },
+  { t: '台灣標會與跟會', d: '內標外標、得標 IRR、倒會風險與民法合會規定。', u: '/articles/rotating-savings-hui/', img: 'private' },
+  { t: '融資租賃公司', d: '中租、裕融、和潤等租賃、分期與售後租回的成本結構。', u: '/financing/leasing/', img: 'leasing' },
+  { t: '高利貸與非法借貸辨識', d: '利率上限、重利罪與求助管道。', u: '/financing/high-risk/', img: 'high-risk' },
+];
 
-  <!-- 品牌主視覺：國際金融城市照片＋深海軍藍漸層；搜尋與訂閱留在第一屏 -->
-  <section class="hero2" aria-labelledby="hero-h">
-    <Picture asset={hero} priority sizes={heroSizes} />
-    <div class="hero2-shade"></div>
-    <div class="wrap hero2-in">
-      <div class="hero2-copy">
-        <p class="kicker-en">{S.nameEn}</p>
-        <p class="hero-tag">{S.tagline}</p>
-        <h1 id="hero-h">借錢是一門技術，<br />理解風險是一門學問。</h1>
-        <p class="lead">{SUB}</p>
-        <form class="search" role="search" action="/search/" method="get">
-          <label class="sr" for="hero-q">搜尋融資知識</label>
-          <input id="hero-q" name="q" type="search" placeholder="搜尋：房貸寬限期、信貸、股票質押、當舖…" autocomplete="off" />
-          <button class="btn gold" type="submit">搜尋</button>
-        </form>
-        <nav class="chips" aria-label="熱門融資主題">{HOT.map(([t, u]) => <a href={u}>{t}</a>)}</nav>
-        <ul class="trustline"><li>免費、不需登入</li><li>只用官方資料</li><li>不推薦個股、不賣金融商品</li></ul>
-      </div>
-      <Subscribe source="home-hero" compact class="hero2-band" title="訂閱 SIMON HC 研究週報" tagline="每週六早上寄出・每週一種融資方式＋相關利率・免費，隨時一鍵退訂" />
+---
+<Base title="HOME" description={`Simon 融資知識研究所｜${S.slogan}免費融資教學：十二大融資分類、60 項資金工具、全台銀行 VIP 權益百科、全球央行利率與美國公債殖利率、20 套試算工具；不推薦個股、不賣金融商品。`} jsonld={ld}
+  preload={hero ? { srcset: srcset(hero, 'avif'), sizes: '(max-width: 600px) 100vw, 50vw', type: 'image/avif' } : undefined}>
+
+  <!-- 第一區：品牌主視覺、核心標語、全站搜尋（demo .hero） -->
+  <section class="v9-hero" aria-labelledby="hero-h"><div class="wrap v9-hero-grid">
+    <div class="v9-hero-copy">
+      <div class="eyebrow">TAIWAN FINANCING RESEARCH</div>
+      <h1 id="hero-h">借錢是一門技術，<br />理解風險是一門學問。</h1>
+      <p>{SUB}</p>
+      <form class="v9-search" role="search" action="/search/" method="get"><label class="sr" for="hero-q">搜尋</label><input id="hero-q" name="q" type="search" placeholder="搜尋銀行名稱、VIP、融資方式…" autocomplete="off" /><button class="btn gold" type="submit">搜尋</button></form>
+      <nav class="v9-chips" aria-label="熱門融資主題">{HOT.map(([t, u]) => <a href={u}>{t}</a>)}</nav>
+      <div class="v9-stats"><div><strong>12</strong><small>融資分類</small></div><div><strong>{INSTRUMENTS.length}</strong><small>研究項目</small></div><div><strong>{TOOLS.length}</strong><small>試算工具</small></div><div><strong>{banks.length}</strong><small>銀行研究名錄</small></div></div>
     </div>
-    {cr && <span class="hero2-credit"><a href={hero!.source_url} rel="noopener external" target="_blank">主視覺圖片：{cr}</a></span>}
+    <div class="v9-photo v9-hero-photo">{hero && <><Picture asset={hero} priority sizes="(max-width: 600px) 100vw, 50vw" />{cr && <a class="credit" href={hero.source_url} rel="noopener external" target="_blank">{cr}</a>}</>}</div>
+  </div></section>
+
+  <!-- 第二區：全球央行政策利率及美國公債殖利率（demo .strip/.rates） -->
+  <section class="v9-strip" aria-label="今日利率資訊"><div class="wrap">
+    <div class="v9-rates">{STRIP6.map((x) => <div class="v9-rate"><a href={x.href}>{x.k}<b>{x.v}</b>{x.d}</a></div>)}</div>
+    <p class="v9-note">美債為美國財政部每日收盤後公布的官方殖利率，非即時行情；美債 5 年 {pct(T5?.value)}。全球央行：{CB.map((b) => `${b.name} ${cbVal(b)}`).join('、')}。<a href="/rates/">八大央行 →</a>　<a href="/rates/treasury/">殖利率曲線與利差 →</a></p>
+  </div></section>
+
+  <div class="wrap">
+  <!-- 第三區：今日重要金融政策與融資新聞（demo .split/.story/.list） -->
+  <section class="v9-section" aria-labelledby="news-h">
+    <div class="v9-section-head"><div><div class="eyebrow">FUNDING INTELLIGENCE</div><h2 id="news-h">今日資金情報</h2><p>只列已通過查證的官方公告；央行利率決議數字逐字取自原文。</p></div><a href="/news/">金融新聞中心 →</a></div>
+    <div class="v9-split">
+      {newsLead ? <a class="v9-story" href={newsLead.url} rel="noopener external" target="_blank">
+        <div class="v9-photo">{leadImg && <><Picture asset={leadImg} sizes="(max-width:600px) 100vw, 400px" /><span class="credit">{credit(leadImg)}・情境示意</span></>}</div>
+        <div class="body"><div class="eyebrow">{newsLead.institution}・{(newsLead.published ?? '').slice(0, 10)}</div><h3>{newsLead.decision_summary ?? newsLead.title}</h3><p>{newsLead.extract?.summary_zh ?? (newsLead.official_summary ? `官方摘要：${newsLead.official_summary.slice(0, 90)}…` : '官方公告原文；內容以官方原文為準。')}</p><span class="go">官方原文 →</span></div>
+      </a> : <p class="empty">資料管線尚未取得最新的官方公告。</p>}
+      <div class="v9-list"><strong>國內官方公告</strong>{tw.map((e) => <div><time>{(e.published ?? '').slice(5, 10)}</time><a href={e.url} rel="noopener external" target="_blank">{e.title}</a></div>)}<strong style="display:block;margin-top:10px">國際官方公告</strong>{intl.map((e) => <div><time>{(e.published ?? '').slice(5, 10)}</time><a href={e.url} rel="noopener external" target="_blank">{e.title}</a></div>)}</div>
+    </div>
   </section>
 
-  <!-- 1b. V8.0 精簡金融資訊條 -->
-  <section class="ratestrip" aria-label="今日利率資訊條"><div class="wrap">
-    <ul>{STRIP.map((x) => <li><a href={x.href}><span class="rk">{x.k}</span><strong>{x.v}</strong><span class="rd">{x.d}</span></a></li>)}</ul>
-    <p class="rnote">美債為財政部每日收盤後公布的官方殖利率，非即時行情。<a href="/rates/">全球八大央行利率 →</a>　<a href="/rates/treasury/">完整殖利率曲線 →</a>　<a href="/news/">今日金融融資新聞 →</a></p>
-  </div></section>
+  <!-- 第四區：十二大融資知識分類真實圖片入口（demo .cards） -->
+  <section class="v9-section" aria-labelledby="fin-h">
+    <div class="v9-section-head"><div><div class="eyebrow">FINANCING ENCYCLOPEDIA</div><h2 id="fin-h">探索十二大融資知識</h2><p>每一類都有制度圖解、法律依據、試算工具與官方來源。</p></div><a href="/financing/">融資百科 →</a></div>
+    <div class="v9-cards">{FIN_CATS.map((c) => { const ph = catPhoto(c.id); return (
+      <a class="v9-card" href={`/financing/${c.id}/`}>{ph ? <div class="v9-photo"><Picture asset={ph} sizes="(max-width:600px) 50vw, 300px" /><span class="credit">{credit(ph)}</span></div> : <div class="v9-photo" style="display:grid;place-content:center"><span class="v9-note">主題照片待授權確認</span></div>}
+        <div class="body"><h3>{c.name}</h3><p>{c.desc}</p><span class="go">{c.id === 'high-risk' ? '風險辨識與求助' : `${c.count} 種工具`} →</span></div></a>); })}</div>
+  </section>
 
-  <!-- 2. 十二大融資知識圖片入口 -->
-  <section class="section" aria-labelledby="fin-h"><div class="wrap">
-    <div class="sec-head"><div><span class="eyebrow">12 FINANCING CATEGORIES</span><h2 id="fin-h">十二大融資知識</h2><p>從銀行到當舖、從房貸到標會：每一類都有制度圖解、法律依據、試算工具與官方來源。</p></div><a class="more" href="/financing/">融資百科</a></div>
-    <div class="fin12">{FIN_CATS.map((c) => (
-      <a class:list={['fin12-c', { warn: c.id === 'high-risk' }]} href={`/financing/${c.id}/`}><CategoryArt id={c.id} label={c.name} height={96} /><span class="fin12-t">{c.name}</span><span class="fin12-n">{c.id === 'high-risk' ? '風險辨識與求助' : `${c.count} 種工具`}</span></a>))}</div>
-  </div></section>
+  <!-- 第五區：全台銀行 VIP 權益研究中心（demo .vip-banner） -->
+  <section class="v9-section" aria-labelledby="vip-h">
+    <div class="v9-vip-banner">
+      <div class="body"><div class="eyebrow">BANKING PRIVILEGES INDEX</div><h2 id="vip-h">全台銀行 VIP 權益比較中心</h2>
+        <p>不只比資產門檻。也比資產認列、房貸與信貸往來、換匯、手續費、家庭會員與到期條件。</p>
+        <div class="v9-stats" style="margin-top:18px"><div><strong>{vipDom}</strong><small>本國銀行研究名錄</small></div><div><strong>{banks.length - vipDom}</strong><small>外銀／陸銀分行名錄</small></div><div><strong>{vipPartial}</strong><small>已有部分官方資料</small></div></div>
+        <form class="v9-search" action="/bank-vip/" method="get" style="max-width:520px"><label class="sr" for="vip-q">搜尋銀行</label><input id="vip-q" name="q" placeholder="搜尋銀行、方案、權益" /><button class="btn" type="submit">搜尋並比較</button></form>
+        <p class="v9-note">研究初稿・待 Simon 審核；比較公開條件，非申請資格判定。</p></div>
+      <div class="v9-photo">{vipPhoto && <><Picture asset={vipPhoto} sizes="(max-width:600px) 100vw, 480px" /><span class="credit">{credit(vipPhoto)}・情境示意，非台灣特定銀行</span></>}</div>
+    </div>
+  </section>
 
-  <!-- 3. 60 種資金工具百科 -->
-  <section class="section alt" aria-labelledby="inst-h"><div class="wrap">
-    <div class="sec-head"><div><span class="eyebrow">60 INSTRUMENTS</span><h2 id="inst-h">60 種資金工具百科</h2><p>每一種都標示契約類型、主管機關、法律依據、利息計算、提前清償、違約後果與申訴管道；查不到可靠資料的欄位直接寫「尚未查證」。</p></div><a class="more" href="/financing/">看全部 60 種</a></div>
+  <!-- 第六區：60 項資金工具百科 -->
+  <section class="v9-section" aria-labelledby="inst-h">
+    <div class="v9-section-head"><div><div class="eyebrow">{INSTRUMENTS.length} INSTRUMENTS</div><h2 id="inst-h">{INSTRUMENTS.length} 項資金工具百科</h2><p>契約類型、主管機關、法律依據、利息計算、提前清償、違約後果與申訴管道；查不到可靠資料的欄位寫「尚未查證」。</p></div><a href="/instruments/">比較中心 →</a></div>
     <div class="instw">{FIN_CATS.filter((c) => c.id !== 'high-risk').slice(0, 8).map((c) => (
       <div class="instg"><h3><a href={`/financing/${c.id}/`}>{c.name}</a></h3><p>{INSTRUMENTS.filter((i) => i.category === c.id).map((i, k) => <>{k > 0 && '・'}<a href={`/instruments/${i.instrument_id}/`}>{i.name_zh_tw}</a></>)}</p></div>))}</div>
-  </div></section>
+  </section>
 
-  <!-- 4. 熱門融資知識 -->
-  <section class="section"><div class="wrap">
-    <div class="sec-head"><div><span class="eyebrow">POPULAR</span><h2>熱門融資知識</h2></div><a class="more" href="/learn/">融資學習中心</a></div>
-    <div class="feature">
-      <ArticleCard a={featured[0]} used={used} big sizes="(max-width: 900px) 100vw, 640px" />
-      <div class="stack">{featured.slice(1).map((a) => <ArticleCard a={a} used={used} sizes="(max-width: 900px) 40vw, 200px" />)}</div>
-    </div>
-  </div></section>
+  <!-- 第七區：銀行 VIP 權益排行榜（只用可客觀比較的公開條件） -->
+  <section class="v9-section" aria-labelledby="rank-h">
+    <div class="v9-section-head"><div><div class="eyebrow">BANK VIP INDEX</div><h2 id="rank-h">公開 VIP 入門門檻</h2><p>只列已找到明確公開數字的銀行；不是「最佳銀行」排名，門檻認列方式各行不同。</p></div><a href="/bank-vip/rankings/">完整公開條件排行 →</a></div>
+    <div class="v9-table-wrap" tabindex="0" aria-label="VIP 入門門檻，可橫向捲動"><table><thead><tr><th>銀行</th><th>入門門檻</th><th>級距</th><th>認列方式（公開摘要）</th><th>狀態</th></tr></thead>
+      <tbody>{vipThr.map((b) => <tr><td><b><a href={`/bank-vip/${b.id}/`}>{b.name}</a></b><br /><span class="v9-tag">{b.group}</span></td><td class="v9-num">{b.vip.entry_wan.toLocaleString()} 萬</td><td>{b.vip.program}</td><td>{(b.vip.benefits_summary ?? '').slice(0, 60)}</td><td><span class="v9-tag warn">待逐項核對</span></td></tr>)}</tbody></table></div>
+  </section>
 
-  <!-- 5. 非銀行與台灣民間金融專題 -->
-  <section class="section" aria-labelledby="nb-h"><div class="wrap">
-    <div class="sec-head"><div><span class="eyebrow">NON-BANK & PRIVATE FINANCE</span><h2 id="nb-h">非銀行與台灣民間金融</h2><p>銀行以外的資金管道最容易看不清成本與風險。每一篇都逐條核對法規原文。</p></div></div>
-    <div class="nb4">{NB.map((n) => (
-      <a class="nb-c" href={n.u}><CategoryArt id={n.id} label={n.t} height={110} /><div class="nb-in"><h3>{n.t}</h3><p>{n.d}</p><span class="more">{n.cta}</span></div></a>))}</div>
-  </div></section>
+  <!-- 第八區：當舖、標會、跟會及融資租賃研究 -->
+  <section class="v9-section" aria-labelledby="nb-h">
+    <div class="v9-section-head"><div><div class="eyebrow">NON-BANK & PRIVATE FINANCE</div><h2 id="nb-h">當舖、標會與融資租賃研究</h2><p>銀行以外的資金管道最容易看不清成本與風險；每篇逐條核對法規原文。</p></div></div>
+    <div class="v9-cards">{PRIV.map((n) => { const ph = catPhoto(n.img); return (
+      <a class="v9-card" href={n.u}>{ph ? <div class="v9-photo"><Picture asset={ph} sizes="(max-width:600px) 50vw, 300px" /><span class="credit">{credit(ph)}</span></div> : <div class="v9-photo" style="display:grid;place-content:center"><span class="v9-note">主題照片待授權確認</span></div>}<div class="body"><h3>{n.t}</h3><p>{n.d}</p></div></a>); })}</div>
+  </section>
 
-  <!-- 6. 金融槓桿風險實驗室 -->
-  <section class="section alt" aria-labelledby="lab-h"><div class="wrap lab-home">
-    <div><span class="eyebrow">FINANCIAL LEVERAGE LAB</span><h2 id="lab-h">金融槓桿風險實驗室</h2>
-      <p>槓桿放大報酬，也放大虧損。用資產負債表、槓桿倍數、利率敏感度、擔保品下跌與債務到期分布，做單一與複合壓力測試。所有運算都在你的瀏覽器裡完成。</p>
-      <p><a class="btn gold" href="/lab/">進入實驗室</a></p>
-      <p class="hint">本實驗室不提供「安全」的槓桿倍數，也不建議你借多少或投資什麼。</p></div>
+  <!-- 第九區：金融槓桿風險實驗室 -->
+  <section class="v9-section" aria-labelledby="lab-h"><div class="v9-compare lab-home">
+    <div><div class="eyebrow">LEVERAGE LAB</div><h2 id="lab-h" style="margin:4px 0">金融槓桿風險實驗室</h2>
+      <p>槓桿放大報酬，也放大虧損。用資產負債表、槓桿倍數、利率敏感度、擔保品下跌與債務到期分布做壓力測試；運算都在你的瀏覽器裡完成。</p>
+      <p><a class="btn" href="/lab/">進入實驗室</a></p><p class="v9-note">試算只是教育，不保證核貸、不提供投資推薦，也不提供「安全」的槓桿倍數。</p></div>
     <ul class="lab-list">{LAB.map((t) => <li><a href={`/tools/${t.slug}/`}>{t.name}</a></li>)}</ul>
   </div></section>
 
-  <!-- 7. 20 套免費金融試算工具 -->
-  <section class="section"><div class="wrap">
-    <div class="sec-head"><div><span class="eyebrow">TOOLS</span><h2>{TOOLS.length} 套免費金融試算工具</h2><p>所有計算都在你的瀏覽器裡完成，輸入的數字不會傳到伺服器。</p></div><a class="more" href="/tools/">全部 {TOOLS.length} 套工具</a></div>
-    <div class="grid">{TOOLS.filter((t) => FEATURED_TOOLS.includes(t.slug)).map((t) => <a class="card" href={`/tools/${t.slug}/`}><Icon name="tool" /><h3>{t.name}</h3><p>{t.short}</p></a>)}</div>
-  </div></section>
-
-  <!-- 8a. 資金成本觀測（首頁精選 6 項） -->
-  <section class="section obs-sec" aria-labelledby="obs-h"><div class="wrap">
-    <div class="sec-head"><div><span class="eyebrow">FUNDING COST MONITOR</span><h2 id="obs-h">全球資金成本觀測站</h2><p>美國利率決定全球資金成本，台灣央行與銀行決定你借錢的成本。每個數字都標示資料期間、公布時程、官方來源與本站擷取時間；官方尚未公布新一期時，不會把舊數字說成最新。</p></div><a class="more" href="/data/">完整數據與歷史圖</a></div>
-    <Observatory ids={OBS} compact />
-    <p style="margin-top:14px"><a href="/data/">看全部核心數據、殖利率曲線與央行選擇性信用管制（自 {CC.effective} 起適用）→</a></p>
-    <p class="hint" style="margin-top:10px">數據更新：{fmtDT(indicatorsUpdated)}（台灣時間）</p>
-  </div></section>
-
-  <!-- 8b. 今日金融政策深度解讀 -->
-  <section class="section alt"><div class="wrap">
-    <div class="sec-head"><div><span class="eyebrow">TODAY</span><h2>今日金融深度解讀</h2><p>Fed、中央銀行、金管會與 ECB 的官方公告，經規則查證後發布，並告訴你它和借錢、利率、資產的關係。</p></div><a class="more" href="/daily/">每日金融資訊</a></div>
-    {latest.length ? <DeepRead items={latest} used={used} /> : <p class="empty">資料管線尚未取得最新的官方公告。</p>}
-  </div></section>
-
-  <!-- 9. 科技業金融學習中心 -->
-  <section class="banner" aria-labelledby="tech-h">
-    <Picture asset={techImg} sizes="100vw" />
-    <div class="wrap">
-      <span class="kicker">Tech Scenarios</span>
-      <h2 id="tech-h" style="color:#fff;margin-top:4px">科技業金融情境學習</h2>
-      <p style="color:#E6ECF3;max-width:720px;margin:.3em 0 0">工程師常遇到的四個融資情境：先看懂制度與成本，再自己做決定。本站只做教育，不做貸款媒合。</p>
-      <div class="scen">{SCEN.map((c) => (
-        <article class="scen-c"><span class="scen-q">情境</span><h3>{c.q}</h3><p>{c.d}</p>
-          <p class="scen-l"><a href={`/articles/${c.a}/`}>讀懂制度 →</a><a href={`/tools/${c.t}/`}>{c.tn}</a></p></article>))}</div>
-      <p style="margin-top:14px"><a class="btn gold" href="/learn/tech/">科技業人士金融學習地圖</a></p>
-    </div>
+  <!-- 第十區：20 套免費金融試算工具 -->
+  <section class="v9-section" aria-labelledby="tools-h">
+    <div class="v9-section-head"><div><div class="eyebrow">FREE TOOLS</div><h2 id="tools-h">{TOOLS.length} 套免費金融試算工具</h2><p>計算在瀏覽器完成，輸入的數字不會傳到伺服器。</p></div><a href="/tools/">全部工具 →</a></div>
+    <div class="v9-cards">{TOOLS.filter((t) => FEATURED_TOOLS.includes(t.slug)).map((t) => <a class="v9-card" href={`/tools/${t.slug}/`}><div class="body"><h3>{t.name}</h3><p>{t.short}</p></div></a>)}</div>
   </section>
 
-  <!-- 10b. 金融圖解 -->
-  <section class="section alt"><div class="wrap">
-    <div class="sec-head"><div><span class="eyebrow">VISUAL GUIDES</span><h2>金融圖解</h2><p>用公式算出來的圖，不是示意插畫：每張都標示假設條件、公式與依據。</p></div></div>
-    <Transmission />
-    <ul class="vizlist">{vizOrder.map((id) => <li><a href={`/articles/${VIZ[id].article}/#viz-${id}`}><Icon name={({ realestate: 'home', bonds: 'data', stocks: 'basics', banking: 'credit', insurance: 'shield', business: 'business', policy: 'policy' } as Record<string, string>)[VIZ[id].theme] ?? 'data'} />{VIZ[id].title}</a></li>)}</ul>
+  <!-- 第十一區：科技業金融學習中心及 Simon 原創研究 -->
+  <section class="v9-section" aria-labelledby="tech-h">
+    <div class="v9-section-head"><div><div class="eyebrow">TECH & ORIGINAL RESEARCH</div><h2 id="tech-h">科技業金融學習中心</h2><p>工程師常遇到的融資情境：先看懂制度與成本，再自己做決定。</p></div><a href="/learn/tech/">學習地圖 →</a></div>
+    <div class="v9-cards">{SCEN.map((c) => <article class="v9-card"><div class="body"><div class="eyebrow">情境</div><h3>{c.q}</h3><p>{c.d}</p><p><a href={`/articles/${c.a}/`}>讀懂制度 →</a>　<a href={`/tools/${c.t}/`}>{c.tn}</a></p></div></article>)}</div>
+  </section>
+  </div>
+
+  <!-- 第十二區：SIMON HC 品牌研究週報 -->
+  <section class="v9-section" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap">
+    <div class="v9-section-head"><div><div class="eyebrow">SIMON HC WEEKLY</div><h2>SIMON HC 研究週報</h2><p>每週六早上寄出一封，網站每天更新；不會因每日更新而增加寄信頻率。</p></div><a href="/newsletter/archive/">每日重點存檔 →</a></div>
+    <Subscribe source="home-v9" compact title="訂閱 SIMON HC 研究週報" tagline="每週一種融資方式＋相關利率・免費，隨時一鍵退訂" />
   </div></section>
 
-  <!-- 10. 電子報及品牌信任資訊 -->
-  <section class="section"><div class="wrap">
-    <div class="sec-head"><div><span class="eyebrow">NEWSLETTER</span><h2>SIMON HC 研究週報</h2><p>本站的融資教學併入 SIMON HC 全品牌共用的研究週報，每週六早上寄出一封。下面是過去的每日金融重點網頁版，網站仍每天更新。</p></div><a class="more" href="/newsletter/archive/">每日重點存檔</a></div>
-    <div class="nl-grid">
-    {issues.length ? <div class="acards">{issues.slice(0, 2).map((i: any) => { const img = (i.cover?.asset_id && byId[i.cover.asset_id] && !used.has(i.cover.asset_id) ? (used.add(i.cover.asset_id), byId[i.cover.asset_id]) : themeCover(i.cover_theme || 'policy', used)); return (
-      <a class="acard" href={`/newsletter/${i.date}/`}><Picture asset={img} sizes="(max-width: 700px) 100vw, 380px" /><div class="ac-in"><span class="ac-k">第 {i.number} 期・{i.date}</span><h3>{i.subject.replace(/^Simon 金融早報 第 \d+ 期[^：]*：/, '')}</h3><span class="meta">{i.sections.filter((s: any) => s.items).reduce((n: number, s: any) => n + s.items.length, 0)} 則已查證政策資訊・1 則融資知識</span></div></a>); })}</div>
-      : <p class="empty">第一期電子報產生後會出現在這裡。</p>}
-      <aside class="card nl-what" aria-label="每期電子報內容">
-        <h3>週報裡的融資內容</h3>
-        <ol>
-          <li><strong>本週一種融資方式</strong>：房貸、信貸、質押、保單借款、融資租賃、當舖、標會…用白話說明怎麼運作、成本與風險。</li>
-          <li><strong>與借款成本有關的官方利率</strong>：央行利率、房貸利率，附資料日期與官方來源，不做預測。</li>
-          <li><strong>提醒</strong>：借來的錢是負債，不是收入。</li>
-        </ol>
-        <p class="hint">同一封週報還有新竹房市、被動收入研究與凶宅資料更新。每週六早上寄出，免費、隨時一鍵退訂。不推薦個股、不賣金融商品。<a href="https://simonhc.com/newsletter/preview/">看本期試閱版</a></p>
-        <a class="btn gold" href="#sub-home-hero-h">免費訂閱</a>
-      </aside>
-    </div>
-  </div></section>
-
-  <!-- 12. 品牌介紹、編輯政策、官方來源及法律聲明 -->
-  <section class="section alt"><div class="wrap about-home">
+  <!-- 第十三區：About 品牌介紹與編輯政策 -->
+  <div class="wrap"><section class="v9-section about-home">
     <img src="/founder.jpg" alt="Simon 哥（Simon Chao）" width="200" height="250" loading="lazy" decoding="async" />
-    <div><span class="eyebrow">ABOUT</span><h2 style="margin-top:0">關於 Simon</h2>
+    <div><div class="eyebrow">ABOUT</div><h2 style="margin-top:4px">關於 Simon 融資知識研究所</h2>
       <p>{S.founder.bio[0]}</p><p>{S.founder.bio[1]}</p>
-      <p><a href="/about/">了解 Simon 與本站編輯原則 →</a></p></div>
-  </div></section>
-
-  <!-- 資料來源、編輯與隱私 -->
-  <section class="section"><div class="wrap">
-    <div class="sec-head"><div><span class="eyebrow">TRUST</span><h2>資料來源、編輯與隱私</h2></div></div>
-    <div class="grid">
-      <a class="card" href="/sources/"><Icon name="globe" /><h3>官方資料來源</h3><p>Fed、FRED、中央銀行、金管會等來源清單與每個來源的健康狀態。</p></a>
-      <a class="card" href="/editorial/"><Icon name="check" /><h3>編輯與查證政策</h3><p>綠／黃／紅三級發布機制，以及 AI 在本站做什麼、不做什麼。</p></a>
-      <a class="card" href="/credits/"><Icon name="book" /><h3>圖片來源與授權</h3><p>每張圖片的作者、來源與授權；只使用允許商用與改作的圖片。</p></a>
-      <a class="card" href="/privacy/"><Icon name="shield" /><h3>隱私權政策</h3><p>只收 Email、雙重確認、一鍵退訂，可申請查詢或刪除個資。</p></a>
-    </div>
-  </div></section>
+      <p><a href="/about/">品牌宗旨、研究方法與編輯政策 →</a>　<a href="/sources/">官方資料來源</a>　<a href="/editorial/">編輯與查證政策</a>　<a href="/credits/">圖片授權</a>　<a href="/privacy/">隱私權</a></p></div>
+  </section></div>
 </Base>
 <style>
+  .lab-home { display: grid; }
   .about-home { display: grid; grid-template-columns: 200px 1fr; gap: 28px; align-items: center; }
   .about-home img { border-radius: 12px; object-fit: cover; aspect-ratio: 4 / 5; width: 200px; height: auto; }
   .banner .path li { background: rgba(255,255,255,.96); }

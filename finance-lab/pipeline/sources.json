@@ -516,6 +516,23 @@
       "parser_version": "1.0",
       "topic": "rates",
       "verification": "BoE Interactive Database CSV 匯出，待首次排程確認"
+    },
+    {
+      "source_id": "fed_h15",
+      "priority": 1,
+      "institution": "Federal Reserve Board (H.15)",
+      "country": "US",
+      "source_type": "html",
+      "endpoint": "https://www.federalreserve.gov/releases/h15/",
+      "update_frequency": "daily",
+      "poll_minutes": 360,
+      "rate_limit": "每日數次以內",
+      "authorization_requirements": "無",
+      "licensing_status": "美國聯邦政府公開資訊（public domain）",
+      "parser": "h15_html",
+      "parser_version": "1.0",
+      "topic": "rates",
+      "verification": "2026-12-21 以 WebFetch 讀取確認含 Treasury constant maturities Nominal 表（最近 5 個交易日）；美債第一備援"
     }
   ],
   "indicators": [

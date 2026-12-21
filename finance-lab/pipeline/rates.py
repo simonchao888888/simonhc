@@ -54,6 +54,44 @@ def parse_treasury_csv(raw: bytes) -> dict[str, dict[str, float]]:
     return out
 
 
+H15_URL = "https://www.federalreserve.gov/releases/h15/"
+H15_LABEL = {"1-month": "1M", "3-month": "3M", "6-month": "6M", "1-year": "1Y", "2-year": "2Y", "3-year": "3Y", "5-year": "5Y",
+             "7-year": "7Y", "10-year": "10Y", "20-year": "20Y", "30-year": "30Y"}
+
+
+def parse_h15(raw: bytes) -> dict[str, dict[str, float]]:
+    """Fed H.15 每日發布頁 → {日期: {天期: 值}}；只取「Treasury constant maturities / Nominal」區段（不取抗通膨 TIPS 區段）。"""
+    import html as _h, re as _re
+    t = raw.decode("utf-8", "replace")
+    rows = []
+    for tr in _re.findall(r"(?is)<tr[^>]*>(.*?)</tr>", t):
+        cells = [_h.unescape(_re.sub(r"(?s)<[^>]+>", " ", c)).split() for c in _re.findall(r"(?is)<t[hd][^>]*>(.*?)</t[hd]>", tr)]
+        rows.append([" ".join(c) for c in cells])
+    dates, out, in_nominal, seen = None, {}, False, set()
+    MON = {m: i for i, m in enumerate("Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(), 1)}
+    for r in rows:
+        if dates is None and sum(bool(_re.match(r"^\d{4} [A-Z][a-z]{2} \d{1,2}$", c)) for c in r) >= 3:
+            dates = [f"{c[:4]}-{MON[c[5:8]]:02d}-{int(c[9:]):02d}" for c in r if _re.match(r"^\d{4} [A-Z][a-z]{2} \d{1,2}$", c)]
+            continue
+        label = (r[0] if r else "").lower()
+        if label.startswith("nominal"):
+            in_nominal = True; continue
+        if label.startswith("inflation"):
+            in_nominal = False; continue
+        key = H15_LABEL.get(label.split(" ")[0]) if label else None
+        if in_nominal and dates and key and key not in seen:
+            vals = r[1:1 + len(dates)]
+            for d, v in zip(dates, vals):
+                try:
+                    out.setdefault(d, {})[key] = float(v)
+                except ValueError:
+                    pass  # ND（無資料）等
+            seen.add(key)
+    if not out:
+        raise ValueError("H.15 頁面找不到 Treasury constant maturities Nominal 資料")
+    return out
+
+
 def _fred_series(sid: str, start: str) -> dict[str, float]:
     from . import parsers
     raw = fetch(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}&cosd={start}", accept="text/csv")
@@ -110,7 +148,19 @@ def treasury() -> dict:
         source_used = "U.S. Treasury Daily Treasury Par Yield Curve Rates"
     else:
         record("treasury_csv", False, " ｜ ".join(errors)[:500])
-        # 備援：FRED（序列同為財政部名目固定期限殖利率）；只補官方 CSV 沒有的日期，不覆寫、不平均
+        # 第一備援：Fed H.15（同為財政部名目固定期限殖利率，最近 5 個交易日）；只補缺的日期與天期，不覆寫、不平均
+        try:
+            added = 0
+            for d, v in parse_h15(fetch(H15_URL, accept="text/html", use_cache=False)).items():
+                for tn, x in v.items():
+                    if tn not in rows.get(d, {}):
+                        rows.setdefault(d, {})[tn] = x; added += 1
+            record("fed_h15", True, items=added)
+            if added:
+                source_used = "Federal Reserve H.15（財政部官方 CSV 暫時無法取得）"
+        except (FetchError, ValueError) as e:
+            record("fed_h15", False, str(e)); errors.append(f"H.15: {e}")
+        # 第二備援：FRED（序列同為財政部名目固定期限殖利率）；只補官方 CSV 沒有的日期，不覆寫、不平均
         try:
             start = (t.date() - timedelta(days=40)).isoformat()
             added = 0
