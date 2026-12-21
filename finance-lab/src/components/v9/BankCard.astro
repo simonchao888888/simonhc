@@ -1,0 +1,11 @@
+---
+// 銀行 VIP 卡片：銀行名稱、類別、公開門檻、方案、查證狀態（不使用銀行 Logo，避免暗示合作或背書）
+import { STATUS_ZH, thr } from '../../lib/banks';
+interface Props { b: any }
+const { b } = Astro.props;
+const st = STATUS_ZH[b.status];
+---
+<a class="v9-card bankcard" href={`/bank-vip/${b.id}/`}><div class="body">
+  <span class="v9-tag">{b.group}</span> <span class={`v9-tag ${st[0]}`}>{st[1]}</span>
+  <h3 style="margin-top:8px">{b.name}</h3><b class="v9-num">{thr(b)}</b>
+  <p>{b.vip.program ?? '尚未取得公開方案'}</p><span class="go">看詳細欄位 →</span></div></a>

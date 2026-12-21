@@ -1,6 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { banks, STATUS_ZH, FIELD_GROUPS, thr, watch, doc } from '../../lib/banks';
+import { banks, STATUS_ZH, FIELD_GROUPS, thr, watch, doc, eventState, EVENT_ZH } from '../../lib/banks';
+import SourceReference from '../../components/v9/SourceReference.astro';
+import RiskDisclosure from '../../components/v9/RiskDisclosure.astro';
 import { fmtDT } from '../../lib/data';
 export function getStaticPaths() { return banks.map((b) => ({ params: { id: b.id }, props: { b } })); }
 const { b } = Astro.props as { b: any };
@@ -8,7 +10,7 @@ const w = watch[b.id];
 const st = STATUS_ZH[b.status];
 const WZ: Record<string, string> = { unchanged: '官方頁面無變動', changed: '官方頁面有變動・待重新查證', error: '來源連線異常（保留上次資料）', new: '已建立監測基準' };
 ---
-<Base title={`${b.name}財富管理 VIP 權益研究｜門檻、級距與官方來源`} description={`${b.name}（${b.group}）個人財富管理／VIP 方案的公開資訊研究：${b.vip.program ?? '方案待查'}、公開入門門檻 ${thr(b)}、查證狀態與官方來源。`} crumbs={[['銀行 VIP 權益百科', '/bank-vip/'], [b.name]]} kicker={`${b.group}${b.code ? `・銀行代碼 ${b.code}` : ''}`} lead="研究初稿・待 Simon 審核。本頁只整理銀行公開資訊；未查得的欄位顯示「尚未查得公開資訊」，不代表沒有該權益。實際資格與優惠以銀行審核、權益手冊與契約為準。">
+<Base title={`${b.name}財富管理 VIP 權益研究｜門檻、級距與官方來源`} description={`${b.name}（${b.group}）個人財富管理／VIP 方案的公開資訊研究：${b.vip.program ?? '方案待查'}、公開入門門檻 ${thr(b)}、查證狀態與官方來源。`} crumbs={[['全台銀行VIP權益百科', '/bank-vip/'], [b.name]]} kicker={`${b.group}${b.code ? `・銀行代碼 ${b.code}` : ''}`} lead="研究初稿・待 Simon 審核。本頁只整理銀行公開資訊；未查得的欄位顯示「尚未查得公開資訊」，不代表沒有該權益。實際資格與優惠以銀行審核、權益手冊與契約為準。">
   <div class="wrap v9-section">
     <div class="v9-compare">
       <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><span class={`v9-tag ${st[0]}`}>{st[1]}</span><span class="v9-tag">查證日期 {b.checked}</span>{w && <span class={`v9-tag ${w.status === 'changed' ? 'warn' : w.status === 'error' ? 'off' : 'ok'}`}>每日監測：{WZ[w.status] ?? w.status}（{fmtDT(w.checked_at)}）</span>}</div>
@@ -18,7 +20,7 @@ const WZ: Record<string, string> = { unchanged: '官方頁面無變動', changed
         <article><h3>公開權益摘要</h3><p>{b.vip.benefits_summary ?? '尚未查得公開資訊'}</p></article>
         <article><h3>注意事項</h3><p>{b.vip.note ?? '—'}</p></article>
       </div>
-      {b.events.map((e: any) => <p class="notice" style="margin-top:12px">{e.date}：{e.text}</p>)}
+      {b.events.map((e: any) => { const s = eventState(e); return <p class="v9-note" style="margin-top:10px"><span class={`v9-tag ${s[0]}`}>{EVENT_ZH[e.type] ?? e.type}・{s[1]}</span> {e.date}：{e.text}</p>; })}
       <p class="v9-note">官方來源：{b.vip.source ? <a href={b.vip.source} rel="noopener external" target="_blank">{b.vip.source}</a> : '尚未找到 VIP 專頁'}・官方網站：<a href={b.website} rel="noopener external" target="_blank">{b.website}</a></p>
     </div>
     {FIELD_GROUPS.map(([title, fields]) => (
@@ -26,6 +28,8 @@ const WZ: Record<string, string> = { unchanged: '官方頁面無變動', changed
         <div class="v9-table-wrap"><table style="min-width:560px"><thead><tr><th>項目</th><th>內容</th><th>適用等級／條件</th><th>來源與查證</th></tr></thead>
           <tbody>{fields.map(([k, label]) => { const v = b.fields[k]; return <tr><td>{label}</td><td>{v?.value ?? <span class="v9-tag">尚未查得公開資訊</span>}</td><td>{v?.tier ?? '—'}{v?.limit && <><br /><small>{v.limit}</small></>}{v?.expires && <><br /><small>有效至 {v.expires}</small></>}</td><td>{v?.source ? <a href={v.source} rel="noopener external" target="_blank">官方 ↗</a> : '—'}{v?.checked && <><br /><small>{v.checked}</small></>}</td></tr>; })}</tbody></table></div>
       </section>))}
+    <SourceReference sources={[...(b.vip.source ? [{ title: `${b.name}官方 VIP／財富管理資料`, url: b.vip.source }] : []), { title: `${b.name}官方網站`, url: b.website }, { title: '名錄基準：中央存款保險公司要保機構名單', url: doc.roster_basis }]} checked={b.checked} />
+    <RiskDisclosure text="銀行 VIP 資格與優惠以銀行審核、權益手冊與契約為準；本頁為研究初稿・待 Simon 審核，不構成金融商品推薦或貸款媒合。" />
     <h2>版本紀錄</h2>
     <ul>{b.history.map((h: any) => <li>{h.date}：{h.change}</li>)}</ul>
     <p class="v9-note">個別議價條件（利率、成數、費用）依銀行審核及實際契約為準。本站為獨立金融教育研究，未與任何銀行合作，不提供貸款媒合或商品推薦。名錄基準：<a href={doc.roster_basis} rel="noopener external" target="_blank">中央存款保險公司要保機構名單</a>。<a href="/report/">回報錯誤</a></p>

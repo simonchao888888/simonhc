@@ -71,12 +71,24 @@ const heroSizes = '(max-width: 900px) 100vw, (max-width: 1180px) 78vw, 70vw';
 const cr = hero ? credit(hero) : '';
 // ---- V9.2 首頁（依 V9 UI Kit demo.html 母版）----
 import { catPhoto } from '../lib/catphoto';
+import PhotoCategoryCard from '../components/v9/PhotoCategoryCard.astro';
+import SectionHeading from '../components/v9/SectionHeading.astro';
+import RateCard from '../components/v9/RateCard.astro';
 import { banks } from '../lib/banks';
 import { centralBanks } from '../lib/rates';
 const vipDom = banks.filter((b) => !b.group.includes('在臺分行')).length;
 const vipPartial = banks.filter((b) => b.status === 'partial').length;
 const vipThr = banks.filter((b) => b.vip.entry_wan != null).sort((a, b) => a.vip.entry_wan - b.vip.entry_wan).slice(0, 5);
-const vipPhoto = catPhoto('vip');
+const vipPhoto = byId['bk-hydepark-lobby'];
+// V9.3 六大研究中心（真實攝影封面、統一 16:9）
+const CENTERS = [
+  { t: '融資知識百科', d: '十二大融資分類、60 項資金工具：契約、法律依據、成本與風險。', u: '/financing/', a: 're-gavel-keys', c: '進入融資百科' },
+  { t: '全台銀行VIP權益百科', d: `${banks.length} 家銀行研究名錄：VIP 門檻、資產認列、權益與官方來源，可搜尋與四家比較。`, u: '/bank-vip/', a: 'v9-vip-lounge', c: '搜尋與比較銀行', n: '情境示意，非台灣特定銀行' },
+  { t: '全球金融情報', d: '八大央行利率、每日國內外金融融資新聞、央行利率決議逐字查證。', u: '/news/', a: 'po-fed-boardroom', c: '看今日資金情報' },
+  { t: '債券殖利率中心', d: '美國公債 1 個月到 30 年期、殖利率曲線、10 年歷史與利差。', u: '/rates/treasury/', a: 'bd-treasury-aerial', c: '看殖利率曲線' },
+  { t: '金融槓桿實驗室', d: '資產負債、槓桿倍數、利率與擔保品壓力測試，運算在瀏覽器完成。', u: '/lab/', a: 'st-laptop-trading', c: '開始壓力測試' },
+  { t: '台灣民間金融', d: '當舖、標會與跟會、民間借貸與高利貸辨識，逐條核對法規。', u: '/financing/private/', a: 'v9-pawnshop-counter', c: '了解民間金融', n: '菲律賓當舖，非台灣' },
+];
 const CB = centralBanks.filter((b) => ['CBC', 'FED', 'ECB', 'BOJ'].includes(b.id));
 const cbVal = (b: any) => b.value == null ? '—' : Array.isArray(b.value) ? `${pct(b.value[0])}–${pct(b.value[1])}` : pct(b.value);
 const tw = pub.filter((e) => e.country === 'TW').slice(0, 4), intl = pub.filter((e) => e.country !== 'TW').slice(0, 4);
@@ -98,7 +110,7 @@ const PRIV = [
 ];
 
 ---
-<Base title="HOME" description={`Simon 融資知識研究所｜${S.slogan}免費融資教學：十二大融資分類、60 項資金工具、全台銀行 VIP 權益百科、全球央行利率與美國公債殖利率、20 套試算工具；不推薦個股、不賣金融商品。`} jsonld={ld}
+<Base title="HOME" description={`Simon 融資知識研究所｜${S.slogan}免費融資教學：十二大融資分類、60 項資金工具、全台銀行VIP權益百科、全球央行利率與美國公債殖利率、20 套試算工具；不推薦個股、不賣金融商品。`} jsonld={ld}
   preload={hero ? { srcset: srcset(hero, 'avif'), sizes: '(max-width: 600px) 100vw, 50vw', type: 'image/avif' } : undefined}>
 
   <!-- 第一區：品牌主視覺、核心標語、全站搜尋（demo .hero） -->
@@ -108,7 +120,7 @@ const PRIV = [
       <h1 id="hero-h">借錢是一門技術，<br />理解風險是一門學問。</h1>
       <p>{SUB}</p>
       <form class="v9-search" role="search" action="/search/" method="get"><label class="sr" for="hero-q">搜尋</label><input id="hero-q" name="q" type="search" placeholder="搜尋銀行名稱、VIP、融資方式…" autocomplete="off" /><button class="btn gold" type="submit">搜尋</button></form>
-      <nav class="v9-chips" aria-label="熱門融資主題">{HOT.map(([t, u]) => <a href={u}>{t}</a>)}</nav>
+      <nav class="v9-chips" aria-label="熱門融資主題"><a href="/bank-vip/" style="border-color:#d5b878;color:#d5b878">全台銀行VIP權益百科</a>{HOT.map(([t, u]) => <a href={u}>{t}</a>)}</nav>
       <div class="v9-stats"><div><strong>12</strong><small>融資分類</small></div><div><strong>{INSTRUMENTS.length}</strong><small>研究項目</small></div><div><strong>{TOOLS.length}</strong><small>試算工具</small></div><div><strong>{banks.length}</strong><small>銀行研究名錄</small></div></div>
     </div>
     <div class="v9-photo v9-hero-photo">{hero && <><Picture asset={hero} priority sizes="(max-width: 600px) 100vw, 50vw" />{cr && <a class="credit" href={hero.source_url} rel="noopener external" target="_blank">{cr}</a>}</>}</div>
@@ -116,9 +128,15 @@ const PRIV = [
 
   <!-- 第二區：全球央行政策利率及美國公債殖利率（demo .strip/.rates） -->
   <section class="v9-strip" aria-label="今日利率資訊"><div class="wrap">
-    <div class="v9-rates">{STRIP6.map((x) => <div class="v9-rate"><a href={x.href}>{x.k}<b>{x.v}</b>{x.d}</a></div>)}</div>
+    <div class="v9-rates">{STRIP6.map((x) => <RateCard label={x.k} value={x.v} sub={x.d} href={x.href} />)}</div>
     <p class="v9-note">美債為美國財政部每日收盤後公布的官方殖利率，非即時行情；美債 5 年 {pct(T5?.value)}。全球央行：{CB.map((b) => `${b.name} ${cbVal(b)}`).join('、')}。<a href="/rates/">八大央行 →</a>　<a href="/rates/treasury/">殖利率曲線與利差 →</a></p>
   </div></section>
+
+  <!-- V9.3：六大研究中心（桌面三欄兩列、手機兩欄三列、窄螢幕單欄） -->
+  <div class="wrap"><section class="v9-section" aria-labelledby="centers-h">
+    <SectionHeading eyebrow="SIX RESEARCH CENTERS" title="六大研究中心" id="centers-h" desc="每個入口都通往實際可操作的頁面：百科、比較、情報、數據、試算與法規。" />
+    <div class="v9-centers">{CENTERS.map((c) => <PhotoCategoryCard href={c.u} title={c.t} desc={c.d} asset={c.a} cta={c.c} note={c.n} />)}</div>
+  </section></div>
 
   <div class="wrap">
   <!-- 第三區：今日重要金融政策與融資新聞（demo .split/.story/.list） -->
@@ -144,10 +162,11 @@ const PRIV = [
   <!-- 第五區：全台銀行 VIP 權益研究中心（demo .vip-banner） -->
   <section class="v9-section" aria-labelledby="vip-h">
     <div class="v9-vip-banner">
-      <div class="body"><div class="eyebrow">BANKING PRIVILEGES INDEX</div><h2 id="vip-h">全台銀行 VIP 權益比較中心</h2>
+      <div class="body"><div class="eyebrow">BANKING PRIVILEGES INDEX</div><h2 id="vip-h">全台銀行VIP權益百科</h2>
         <p>不只比資產門檻。也比資產認列、房貸與信貸往來、換匯、手續費、家庭會員與到期條件。</p>
         <div class="v9-stats" style="margin-top:18px"><div><strong>{vipDom}</strong><small>本國銀行研究名錄</small></div><div><strong>{banks.length - vipDom}</strong><small>外銀／陸銀分行名錄</small></div><div><strong>{vipPartial}</strong><small>已有部分官方資料</small></div></div>
         <form class="v9-search" action="/bank-vip/" method="get" style="max-width:520px"><label class="sr" for="vip-q">搜尋銀行</label><input id="vip-q" name="q" placeholder="搜尋銀行、方案、權益" /><button class="btn" type="submit">搜尋並比較</button></form>
+        <p><a href="/bank-vip/">銀行名錄</a>　<a href="/bank-vip/rankings/">公開條件排行</a>　<a href="/bank-vip/#compare">四家並排比較</a></p>
         <p class="v9-note">研究初稿・待 Simon 審核；比較公開條件，非申請資格判定。</p></div>
       <div class="v9-photo">{vipPhoto && <><Picture asset={vipPhoto} sizes="(max-width:600px) 100vw, 480px" /><span class="credit">{credit(vipPhoto)}・情境示意，非台灣特定銀行</span></>}</div>
     </div>
@@ -170,8 +189,7 @@ const PRIV = [
   <!-- 第八區：當舖、標會、跟會及融資租賃研究 -->
   <section class="v9-section" aria-labelledby="nb-h">
     <div class="v9-section-head"><div><div class="eyebrow">NON-BANK & PRIVATE FINANCE</div><h2 id="nb-h">當舖、標會與融資租賃研究</h2><p>銀行以外的資金管道最容易看不清成本與風險；每篇逐條核對法規原文。</p></div></div>
-    <div class="v9-cards">{PRIV.map((n) => { const ph = byId[n.img]; return (
-      <a class="v9-card" href={n.u}>{ph ? <div class="v9-photo"><Picture asset={ph} sizes="(max-width:600px) 50vw, 300px" /><span class="credit">{credit(ph)}</span></div> : <div class="v9-photo" style="display:grid;place-content:center"><span class="v9-note">主題照片待授權確認</span></div>}<div class="body"><h3>{n.t}</h3><p>{n.d}</p></div></a>); })}</div>
+    <div class="v9-cards">{PRIV.map((n) => <a class="v9-card" href={n.u}><div class="body"><div class="eyebrow">民間金融研究</div><h3>{n.t}</h3><p>{n.d}</p><span class="go">閱讀研究 →</span></div></a>)}</div>
   </section>
 
   <!-- 第九區：金融槓桿風險實驗室 -->

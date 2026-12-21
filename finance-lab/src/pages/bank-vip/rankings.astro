@@ -3,8 +3,9 @@ import Base from '../../layouts/Base.astro';
 import { banks } from '../../lib/banks';
 // 只依「公開、可客觀比較」的條件排序；資料不足的項目如實顯示，不做綜合最佳銀行排名
 const byThr = banks.filter((b) => b.vip.entry_wan != null).sort((a, b) => a.vip.entry_wan - b.vip.entry_wan || a.name.localeCompare(b.name, 'zh-TW'));
+const TRANSFER = banks.filter((b) => /跨轉|跨提|跨行|自動化費用/.test(`${b.vip.benefits_summary ?? ''}`));
 const PENDING = [
-  ['跨行轉帳／提款優惠比較', '各行優惠次數依等級不同，已整理到的只有少數銀行的部分級別，需逐行讀取 2026 年度權益手冊後才能公平比較。'],
+  ['跨行轉帳／提款優惠排名', '上方已並列公開數字；各行計算單位與適用等級不同，需逐行讀取 2026 年度權益手冊後才能公平排序。'],
   ['外幣換匯優惠比較', '換匯減碼多為限時活動或依幣別、通路而異，公開資料不足以排序。'],
   ['公開融資權益比較', '房貸、信貸與質借優惠多為個別議價，公開條款極少揭露具體數字。'],
   ['機場接送及貴賓室權益比較', '多數與特定信用卡綁定，須與銀行 VIP 直接權益分開整理。'],
@@ -12,7 +13,7 @@ const PENDING = [
   ['私人銀行公開門檻比較', '多數私人銀行採邀請制或未公開門檻，目前可比較資料不足。'],
 ];
 ---
-<Base title="銀行 VIP 公開條件排行｜依可客觀比較的資料" description="依銀行公開揭露、可客觀比較的條件排序（目前為 VIP 入門資產門檻）；資料不足的項目如實標示，不提供綜合最佳銀行排名。" crumbs={[['銀行 VIP 權益百科', '/bank-vip/'], ['公開條件排行']]} kicker="BANK VIP INDEX" lead="這裡不是「最佳銀行」排行。我們只把各行公開揭露、定義可以對齊的單一條件並列；門檻計算方式不同時會在表中註明。">
+<Base title="銀行 VIP 公開條件排行｜依可客觀比較的資料" description="依銀行公開揭露、可客觀比較的條件排序（目前為 VIP 入門資產門檻）；資料不足的項目如實標示，不提供綜合最佳銀行排名。" crumbs={[['全台銀行VIP權益百科', '/bank-vip/'], ['公開條件排行']]} kicker="BANK VIP INDEX" lead="這裡不是「最佳銀行」排行。我們只把各行公開揭露、定義可以對齊的單一條件並列；門檻計算方式不同時會在表中註明。">
   <div class="wrap v9-section">
     <h2>VIP 入門資產門檻（由低到高）</h2>
     <p class="v9-note">只列已找到明確公開數字的 {byThr.length} 家；其餘 {banks.length - byThr.length} 家門檻待查或未公開，不代表門檻較高或較低。門檻認列方式（平均、每日最低、是否含房貸等）不同，數字相同不代表難易相同。</p>
@@ -20,6 +21,10 @@ const PENDING = [
       <thead><tr><th>#</th><th>銀行</th><th>入門門檻</th><th>級距</th><th>認列方式與條件（公開摘要）</th><th>來源</th></tr></thead>
       <tbody>{byThr.map((b, i) => <tr><td>{i + 1}</td><td><b><a href={`/bank-vip/${b.id}/`}>{b.name}</a></b><br /><span class="v9-tag">{b.group}</span></td><td class="v9-num">{b.vip.entry_wan.toLocaleString()} 萬</td><td>{b.vip.program}</td><td>{b.vip.benefits_summary}<br /><small style="color:var(--muted)">{b.vip.note}</small></td><td><a href={b.vip.source ?? b.website} rel="noopener external" target="_blank">官方 ↗</a><br /><span class="v9-tag warn">待逐項核對</span></td></tr>)}</tbody>
     </table></div>
+    <h2>跨行轉帳／提款優惠：已整理到的公開數字（不排序）</h2>
+    <p class="v9-note">各行次數依會員等級、每月或每日計算方式不同（例如「每月 30 次」與「每日 15 次」無法直接比較），因此只並列、不排名。</p>
+    <div class="v9-table-wrap" tabindex="0"><table style="min-width:600px"><thead><tr><th>銀行</th><th>公開摘要中的次數與條件</th><th>來源</th></tr></thead>
+      <tbody>{TRANSFER.map((b) => <tr><td><b><a href={`/bank-vip/${b.id}/`}>{b.name}</a></b></td><td>{b.vip.benefits_summary}<br /><small style="color:var(--muted)">{b.vip.note}</small></td><td><a href={b.vip.source ?? b.website} rel="noopener external" target="_blank">官方 ↗</a><br /><span class="v9-tag warn">待逐項核對</span></td></tr>)}</tbody></table></div>
     <h2>尚未建立的比較</h2>
     <div class="v9-table-wrap"><table style="min-width:560px"><thead><tr><th>項目</th><th>目前狀態</th></tr></thead><tbody>{PENDING.map(([k, v]) => <tr><td>{k}</td><td>{v}</td></tr>)}</tbody></table></div>
     <p class="v9-note">研究初稿・待 Simon 審核。不同資格、活動期間及適用條件以銀行公告為準；本站不提供個人化金融商品推薦或貸款媒合。</p>

@@ -1,0 +1,6 @@
+---
+// 風險與教育聲明（全站一致）
+interface Props { text?: string }
+const { text = '本站內容僅供金融教育參考，不構成投資、貸款、保險或稅務建議；不提供個股推薦、貸款媒合或保證核貸。實際條件以金融機構與主管機關公告及契約為準。' } = Astro.props;
+---
+<p class="v9-risk" role="note"><strong>風險提醒</strong>　{text}</p>

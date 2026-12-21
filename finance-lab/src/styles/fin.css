@@ -625,3 +625,15 @@ a.v9-card:hover { border-color: var(--blue); }
 .v9-photo .pic { position: absolute; inset: 0; aspect-ratio: auto; height: 100%; margin: 0; border-radius: 0; } .v9-photo .pic img { width: 100%; height: 100%; object-fit: cover; }
 .v9-toolbar select, .v9-toolbar button { width: auto; flex: 0 0 auto; }
 @media (max-width: 600px) { .v9-toolbar select, .v9-toolbar button { width: 100%; } .v9-rate b { font-size: 16px; } }
+/* V9.3 共用元件 */
+.v9-source { background: #fff; border: 1px solid var(--line); border-left: 3px solid var(--gold); border-radius: 8px; padding: 14px 18px; margin: 18px 0; font-size: 14px; }
+.v9-source ul { margin: 6px 0 0; padding-left: 18px; } .v9-source .v9-tag { margin-left: 8px; }
+.v9-risk { background: #fbf6ea; border: 1px solid #ead9b0; border-radius: 8px; padding: 12px 16px; font-size: 13px; color: #5a4a26; }
+.v9-centers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+@media (max-width: 900px) { .v9-centers { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 360px) { .v9-centers { grid-template-columns: 1fr; } }
+@media (max-width: 600px) { .v9-centers { gap: 10px; } .v9-centers .v9-card .body { padding: 10px 11px; } .v9-centers .v9-card h3 { font-size: 15px; } .v9-centers .v9-card p { font-size: 12px; } .v9-centers .credit { font-size: 8px; padding: 2px 4px; } }
+.v9-centers .v9-card .v9-photo { aspect-ratio: 16/9; }
+.bankcard .v9-num { display: block; margin: 4px 0; }
+.v9-chips-light a { color: var(--navy); border-color: var(--line); background: #fff; }
+.v9-chips-light a:hover { color: var(--blue); border-color: var(--blue); }

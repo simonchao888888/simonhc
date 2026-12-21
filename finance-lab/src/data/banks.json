@@ -67,7 +67,13 @@
     "events": null,
     "card_fee": null
    },
-   "events": [],
+   "events": [
+    {
+     "type": "effective",
+     "date": "2026-09-22",
+     "text": "研究種子資料記載：2026/9/22開辦高資產業務（待查證）"
+    }
+   ],
    "history": [
     {
      "date": "2026-12-21",
@@ -571,7 +577,13 @@
     "events": null,
     "card_fee": null
    },
-   "events": [],
+   "events": [
+    {
+     "type": "effective",
+     "date": "2026-08-21",
+     "text": "研究種子資料記載：2026/8/21生效（待查證）"
+    }
+   ],
    "history": [
     {
      "date": "2026-12-21",
@@ -1075,7 +1087,13 @@
     "events": null,
     "card_fee": null
    },
-   "events": [],
+   "events": [
+    {
+     "type": "effective",
+     "date": "2026-06-18",
+     "text": "研究種子資料記載：2026/6/18獲准開辦高資產業務（待查證）"
+    }
+   ],
    "history": [
     {
      "date": "2026-12-21",
@@ -1296,6 +1314,11 @@
      "type": "merger",
      "date": "2027-01-01",
      "text": "研究種子資料記載：預定 2027-01-01 併入永豐銀行；原貴賓權益過渡安排以兩行公告為準（待查證）"
+    },
+    {
+     "type": "mention",
+     "date": "2026-12-21",
+     "text": "研究種子資料記載：2026/12/21仍分列（待查證）"
     }
    ],
    "history": [
@@ -2017,7 +2040,13 @@
     "events": null,
     "card_fee": null
    },
-   "events": [],
+   "events": [
+    {
+     "type": "effective",
+     "date": "2026-06-01",
+     "text": "研究種子資料記載：2026/6/1調整分級及優惠（待查證）"
+    }
+   ],
    "history": [
     {
      "date": "2026-12-21",
@@ -2305,7 +2334,13 @@
     "events": null,
     "card_fee": null
    },
-   "events": [],
+   "events": [
+    {
+     "type": "effective",
+     "date": "2026-01-01",
+     "text": "研究種子資料記載：2026/1/1調整（待查證）"
+    }
+   ],
    "history": [
     {
      "date": "2026-12-21",
@@ -2377,7 +2412,13 @@
     "events": null,
     "card_fee": null
    },
-   "events": [],
+   "events": [
+    {
+     "type": "expiry",
+     "date": "2026-12-31",
+     "text": "研究種子資料記載：2026/12/31到期（待查證）"
+    }
+   ],
    "history": [
     {
      "date": "2026-12-21",
@@ -2746,7 +2787,7 @@
    ]
   },
   {
-   "id": "中國輸出入銀行",
+   "id": "eximbank",
    "code": "",
    "name": "中國輸出入銀行",
    "group": "政策性銀行",

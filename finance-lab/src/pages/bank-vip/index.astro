@@ -1,7 +1,9 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Picture from '../../components/Picture.astro';
-import { banks, doc, GROUPS, STATUS_ZH, KEYS, thr, watch, watchUpdated } from '../../lib/banks';
+import { banks, doc, GROUPS, STATUS_ZH, KEYS, thr, watch, watchUpdated, BENEFIT_VIEWS, EVENT_ZH, eventState } from '../../lib/banks';
+import SourceReference from '../../components/v9/SourceReference.astro';
+import RiskDisclosure from '../../components/v9/RiskDisclosure.astro';
 import { credit } from '../../lib/media';
 import { catPhoto } from '../../lib/catphoto';
 import { fmtDT } from '../../lib/data';
@@ -14,9 +16,12 @@ const rows = banks.map((b) => ({
   source: b.vip.source, website: b.website, k: Object.fromEntries(Object.entries(KEYS).map(([k, re]) => [k, re.test(`${b.vip.program ?? ''} ${b.vip.benefits_summary ?? ''}`)])), events: b.events,
   watch: watch[b.id]?.status ?? null,
 }));
+const txt = (b: any) => `${b.vip.program ?? ''} ${b.vip.benefits_summary ?? ''} ${b.vip.note ?? ''}`;
+const views = BENEFIT_VIEWS.map(([id, label, re]) => ({ id, label, list: banks.filter((b) => re.test(txt(b))) }));
+const evs = banks.flatMap((b) => b.events.map((e: any) => ({ ...e, bank: b }))).sort((a, b) => (a.date < b.date ? 1 : -1));
 const ld = { '@context': 'https://schema.org', '@type': 'Dataset', name: '全台銀行 VIP 權益研究名錄', description: '台灣本國銀行、外銀與陸銀在臺分行的個人財富管理／VIP 方案公開資訊研究名錄，含查證狀態與官方來源。', isAccessibleForFree: true, creator: { '@type': 'Organization', name: 'Simon 融資知識研究所' } };
 ---
-<Base title="全台銀行 VIP 權益百科｜財富管理貴賓門檻、資產認列與權益比較" description={`${banks.length} 家銀行／在臺分行的財富管理 VIP 研究名錄：公開資產門檻、級距、權益摘要、官方來源與查證狀態，可搜尋、篩選並最多四家並排比較。`} crumbs={[['銀行 VIP 權益百科']]} kicker="TAIWAN BANK VIP RESEARCH CENTER" lead="比較的是銀行公開的財富管理會員制度：資產門檻、資產怎麼認列、往來與融資權益、換匯與手續費、家庭會員與有效期限。不是申請資格判定，也不提供貸款媒合或商品推薦。" jsonld={ld}>
+<Base title="全台銀行VIP權益百科｜財富管理貴賓門檻、資產認列與權益比較" description={`${banks.length} 家銀行／在臺分行的財富管理 VIP 研究名錄：公開資產門檻、級距、權益摘要、官方來源與查證狀態，可搜尋、篩選並最多四家並排比較。`} crumbs={[['全台銀行VIP權益百科']]} kicker="TAIWAN BANK VIP RESEARCH CENTER" lead="比較的是銀行公開的財富管理會員制度：資產門檻、資產怎麼認列、往來與融資權益、換匯與手續費、家庭會員與有效期限。不是申請資格判定，也不提供貸款媒合或商品推薦。" jsonld={ld}>
   <div class="wrap v9-section">
     <section class="v9-vip-banner" aria-labelledby="vip-h">
       <div class="body">
@@ -50,6 +55,24 @@ const ld = { '@context': 'https://schema.org', '@type': 'Dataset', name: '全台
     </div>
     <p class="v9-note">名錄基準：<a href={doc.roster_basis} rel="noopener external" target="_blank">中央存款保險公司 2026/11/30 要保機構名單</a>（不含郵政；另列中國輸出入銀行為政策性銀行）。分行與本國法人分開列；列入名錄不代表該行提供個人 VIP。未查全、過期或條件不明的內容不得當成現行優惠。官方來源每日自動檢查是否變動{watchUpdated ? `（最近一次 ${fmtDT(watchUpdated)}）` : ''}，變動後需重新人工查證。</p>
     <p><a class="btn" href="/bank-vip/rankings/">看可客觀比較的公開條件排行 →</a></p>
+
+
+    <h2 id="benefits">權益分類比較</h2>
+    <p class="v9-note">依各行公開摘要文字分類，條件、級別與活動期間不同，<strong>不做排序</strong>；點銀行名稱看完整欄位與官方來源。尚未出現在某類別，不代表該行沒有該權益，只是尚未查得公開資訊。</p>
+    <nav class="v9-chips v9-chips-light" aria-label="權益分類">{views.map((v) => <a href={`#v-${v.id}`}>{v.label}（{v.list.length}）</a>)}</nav>
+    {views.map((v) => (
+      <section id={`v-${v.id}`} style="margin-top:18px"><h3>{v.label}</h3>
+        {v.list.length ? <div class="v9-table-wrap" tabindex="0"><table style="min-width:640px"><thead><tr><th>銀行</th><th>方案／級距</th><th>公開摘要（含條件）</th><th>來源</th></tr></thead>
+          <tbody>{v.list.map((b) => <tr><td><b><a href={`/bank-vip/${b.id}/`}>{b.name}</a></b><br /><span class="v9-tag">{b.group}</span></td><td>{b.vip.program}</td><td>{b.vip.benefits_summary}<br /><small style="color:var(--muted)">{b.vip.note}</small></td><td><a href={b.vip.source ?? b.website} rel="noopener external" target="_blank">官方 ↗</a><br /><span class="v9-tag warn">待逐項核對</span></td></tr>)}</tbody></table></div>
+          : <p class="v9-note">目前沒有銀行的公開摘要提到這一類權益。</p>}
+      </section>))}
+
+    <h2 id="events">最新銀行優惠、到期與版本紀錄</h2>
+    <div class="v9-table-wrap" tabindex="0"><table style="min-width:600px"><thead><tr><th>日期</th><th>銀行</th><th>類型</th><th>狀態</th><th>內容</th></tr></thead>
+      <tbody>{evs.map((e) => { const st = eventState(e); return <tr><td class="v9-num" style="font-size:14px">{e.date}</td><td><a href={`/bank-vip/${e.bank.id}/`}>{e.bank.name}</a></td><td>{EVENT_ZH[e.type] ?? e.type}</td><td><span class={`v9-tag ${st[0]}`}>{st[1]}</span></td><td>{e.text}</td></tr>; })}</tbody></table></div>
+    <p class="v9-note">每家銀行的版本紀錄在詳細頁底部；每日監測發現官方頁面變動時，會標示「待重新查證」並保留上一版。</p>
+    <SourceReference sources={[{ title: '中央存款保險公司 要保機構名單（2026-11-30）', url: doc.roster_basis }, { title: '中央銀行 金融機構一覽', url: 'https://www.cbc.gov.tw/' }]} checked={doc.checked} note="與金管會銀行局最新名錄的逐家核對尚未完成。" />
+    <RiskDisclosure />
 
     <h2>讀這張表之前</h2>
     <ul>
