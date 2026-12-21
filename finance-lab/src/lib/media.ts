@@ -82,7 +82,7 @@ export function eventImage(e: any, used?: Set<string>) {
   const theme = asg?.theme ?? (e.topic === 'fsc' ? 'banking' : 'policy');
   if (asg) {
     // V5.3：只用配對引擎 80 分以上的候選（國家／機構不符已排除）；都用過或沒有時改用品牌分類插圖，不再從主題圖庫隨機補位
-    const c = (asg.candidates as string[]).map((id) => byId[id]).filter(Boolean);
+    const c = (asg.candidates as string[]).map((id) => byId[id]).filter((x) => x && x.category !== 'archive');  // V9.2：已人工移出圖庫的圖片不再配圖
     let a = c.find((x) => !used || !used.has(x.asset_id));
     if (!a && c.length && used) {
       // 候選都用過：改用其中「最久以前用過」的那張，讓重複的圖彼此離得最遠（仍只限 80 分以上的候選）

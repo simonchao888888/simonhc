@@ -1,0 +1,7 @@
+---
+// V9 設計母版 .section-head：眉標、標題、說明與右側連結
+interface Props { eyebrow: string; title: string; id?: string; desc?: string; href?: string; link?: string; level?: 'h1' | 'h2' }
+const { eyebrow, title, id, desc, href, link, level = 'h2' } = Astro.props;
+const H = level;
+---
+<div class="v9-section-head"><div><div class="eyebrow">{eyebrow}</div><H id={id}>{title}</H>{desc && <p>{desc}</p>}</div>{href && <a href={href}>{link ?? '看全部'} →</a>}</div>

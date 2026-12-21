@@ -1,0 +1,159 @@
+{
+  "_說明": "全球八大央行登錄表。CBC、FED 由 indicators.json 取得；ECB、BOE、BOC、RBA 由官方資料 API 自動擷取；BOJ、PBOC 尚無穩定機器可讀官方端點，改為人工查證並記錄查證日期與方式。下次會議日期只填已核對官方行事曆者，其餘為 null（頁面顯示『待查證／待公布』，不自行推算）。",
+  "banks": [
+    {
+      "id": "CBC",
+      "name": "台灣中央銀行",
+      "en": "Central Bank of the Republic of China (Taiwan)",
+      "rate_name": "重貼現率",
+      "unit": "%",
+      "official": "https://www.cbc.gov.tw/tw/lp-370-1.html",
+      "statement": "https://www.cbc.gov.tw/tw/cp-1123-197349-329fb-1.html",
+      "decided": "2026-12-17",
+      "next_meeting": {
+        "date": "2027-03-18",
+        "source": "https://www.cbc.gov.tw/tw/cp-302-197354-6795d-1.html",
+        "note": "116 年理監事聯席會議預定日期：3/18、6/17、9/23、12/16"
+      },
+      "source": "中央銀行貼放利率頁（自動擷取）"
+    },
+    {
+      "id": "FED",
+      "name": "美國聯準會",
+      "en": "Federal Reserve (FOMC)",
+      "rate_name": "聯邦基金目標利率區間",
+      "unit": "%",
+      "kind": "range",
+      "official": "https://www.federalreserve.gov/monetarypolicy/openmarket.htm",
+      "statement": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+      "decided": "2026-12-09",
+      "next_meeting": {
+        "date": "2027-01-27",
+        "start": "2027-01-26",
+        "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm",
+        "note": "2027 年修訂後暫定日程；10/26–27 為策略討論會議，不作政策決議"
+      },
+      "source": "FOMC 聲明（Federal Reserve 官網，自動擷取）；歷史序列 FRED"
+    },
+    {
+      "id": "ECB",
+      "name": "歐洲央行",
+      "en": "European Central Bank",
+      "rate_name": "存款機制利率（DFR）",
+      "unit": "%",
+      "official": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/key_ecb_interest_rates/html/index.en.html",
+      "statement": "https://www.ecb.europa.eu/press/pr/html/index.en.html",
+      "next_meeting": null,
+      "source": "ECB Data Portal FM.D.U2.EUR.4F.KR.DFR.LEV（自動擷取）",
+      "announced": [
+        {
+          "value": 2.75,
+          "effective": "2026-12-23",
+          "announced": "2026-12-17",
+          "source": "https://www.ecb.europa.eu/press/pr/html/index.en.html",
+          "verified_how": "2026-12-19 讀取 ECB 2026-12-17 Monetary policy decisions 新聞稿（西班牙央行轉載之官方 PDF）：存款機制利率、主要再融資利率、邊際放款利率調升至 2.75%、2.90%、3.15%，2026-12-23 起生效"
+        }
+      ],
+      "decided": "2026-12-17"
+    },
+    {
+      "id": "BOJ",
+      "name": "日本央行",
+      "en": "Bank of Japan",
+      "rate_name": "無擔保隔夜拆款利率目標",
+      "unit": "%",
+      "official": "https://www.boj.or.jp/en/mopo/mpmdeci/index.htm",
+      "statement": "https://www.boj.or.jp/en/mopo/mpmdeci/index.htm",
+      "decided": "2026-12-18",
+      "next_meeting": null,
+      "source": "人工查證",
+      "manual": {
+        "value": 1.5,
+        "effective": "2026-12-21",
+        "history": [
+          {
+            "date": "2026-06-16",
+            "v": 1.0
+          },
+          {
+            "date": "2026-09-18",
+            "v": 1.25
+          },
+          {
+            "date": "2026-12-21",
+            "v": 1.5
+          }
+        ],
+        "verified_at": "2026-12-19",
+        "verified_how": "以 Japan Times、時事通信（nippon.com）等多家媒體 2026-12-18 報導交叉核對：12/18 決議由 1.25% 調升至 1.5%（7 比 2），2026-12-21 起適用；6 月、9 月兩次調升的生效日以決議日記錄。日本央行官方聲明原文尚待人工核對。"
+      }
+    },
+    {
+      "id": "PBOC",
+      "name": "中國人民銀行",
+      "en": "People's Bank of China",
+      "rate_name": "7 天期逆回購利率",
+      "unit": "%",
+      "official": "http://www.pbc.gov.cn/",
+      "statement": "http://www.pbc.gov.cn/",
+      "next_meeting": null,
+      "source": "人工查證",
+      "lpr": {
+        "one_year": 3.0,
+        "five_year": 3.5,
+        "date": "2026-11-20",
+        "note": "貸款市場報價利率（LPR）由全國銀行間同業拆借中心每月 20 日（遇假日順延）公布，是銀行貸款定價參考，不是央行政策利率；與 7 天期逆回購利率分開呈現。",
+        "verified_how": "以中新網、澎湃新聞 2026-11-20 轉述人民銀行公告核對；連續 18 個月不變。"
+      },
+      "manual": {
+        "value": 1.4,
+        "effective": "2025-05-08",
+        "history": [
+          {
+            "date": "2024-09-27",
+            "v": 1.5
+          },
+          {
+            "date": "2025-05-08",
+            "v": 1.4
+          }
+        ],
+        "verified_at": "2026-12-19",
+        "verified_how": "依 2026-11-20 媒體報導：7 天期逆回購利率自 2025 年 5 月下調後未再調整；人民銀行公告原文尚待人工核對。"
+      }
+    },
+    {
+      "id": "BOE",
+      "name": "英國央行",
+      "en": "Bank of England",
+      "rate_name": "Bank Rate",
+      "unit": "%",
+      "official": "https://www.bankofengland.co.uk/monetary-policy/the-interest-rate-bank-rate",
+      "statement": "https://www.bankofengland.co.uk/news/news",
+      "next_meeting": null,
+      "source": "BoE Interactive Database IUDBEDR（自動擷取）"
+    },
+    {
+      "id": "RBA",
+      "name": "澳洲央行",
+      "en": "Reserve Bank of Australia",
+      "rate_name": "現金利率目標",
+      "unit": "%",
+      "official": "https://www.rba.gov.au/statistics/cash-rate/",
+      "statement": "https://www.rba.gov.au/media-releases/",
+      "next_meeting": null,
+      "source": "RBA 統計表 F1.1 FIRMMCRTD（自動擷取）"
+    },
+    {
+      "id": "BOC",
+      "name": "加拿大央行",
+      "en": "Bank of Canada",
+      "rate_name": "隔夜利率目標",
+      "unit": "%",
+      "official": "https://www.bankofcanada.ca/core-functions/monetary-policy/key-interest-rate/",
+      "statement": "https://www.bankofcanada.ca/press/",
+      "next_meeting": null,
+      "source": "Bank of Canada Valet API V39079（自動擷取）"
+    }
+  ]
+}

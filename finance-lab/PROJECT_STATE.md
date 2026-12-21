@@ -1,4 +1,11 @@
-# PROJECT_STATE（最後更新 2026-12-14 22:30 台北）
+# PROJECT_STATE（最後更新 2026-12-21 台北）
+
+## V9.2＋V8.0（分支 `feat/finance-v80`，PR #24，待 Simon 合併上線）
+- 設計母版：Simon_Finance_V9_UI_Kit/demo.html。Token 與元件在 src/styles/fin.css 末段「V9.2 設計母版」（v9- 前綴，DOM 結構同 demo）。首頁依規格 13 區重排（src/pages/index.astro）。
+- 銀行 VIP：src/data/banks.json（69 筆研究種子，名錄基準存保 2026-11-30；研究初稿・待 Simon 審核）、src/lib/banks.ts、/bank-vip/（搜尋、篩選、最多 4 家比較）、/bank-vip/<代碼>/（五大類欄位，未查得顯示「尚未查得公開資訊」）、/bank-vip/rankings/（只排公開入門門檻）。每日 18:00 pipeline/banks.py 監測官方頁內容雜湊（bank_watch.json），不自動改寫權益。
+- 圖片：分類封面 src/lib/catphoto.ts；人工設定 src/data/media_overrides.json（港口與歷史債券圖 archive；當舖／合會／汽車／法律照片為專屬分類）。盤點 docs/IMAGE_AUDIT_V92.md。
+- 美債：財政部 CSV → Fed H.15 → FRED 三層；V8.0 其餘見 docs/V80_REPORT.md；V9.2 交付見 docs/V92_REPORT.md。
+
 
 ## V7.0 增量優化（分支 `feat/finance-v53`，PR #7）
 - 先讀 docs/FEATURE_MATRIX.md（功能完成度矩陣）。

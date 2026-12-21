@@ -108,11 +108,18 @@ def main(argv: list[str]) -> int:
                            "newsletter": lambda: {k: v for k, v in newsletter.build(day).items() if k in ("number", "mode", "subject")},
                            "precheck": lambda: precheck(day), "send": lambda: send(day),
                            "weekly": lambda: report("weekly", day), "monthly": lambda: report("monthly", day),
-                           "health": lambda: {"sources": len(health.summary())}, "probe": probe, "media": media_assign.run}[st]()
+                           "health": lambda: {"sources": len(health.summary())}, "probe": probe, "media": media_assign.run, "banks": lambda: __import__("pipeline.banks", fromlist=["run"]).run()}[st]()
         except Exception as e:  # noqa: BLE001
             fails += 1
             log(st, "error", f"{type(e).__name__}: {e}")
             results[st] = {"error": str(e)}
+    # 事件驅動：15 分鐘排程發現新的官方利率決議時，不等下一次每日擷取，立即更新政策利率、殖利率與全球央行資料
+    if (results.get("events") or {}).get("rate_decisions") and "indicators" not in plan:
+        try:
+            results["indicators_priority"] = indicators.run()
+            log("indicators", "ok", "偵測到新的官方利率決議，已優先更新數據")
+        except Exception as e:  # noqa: BLE001
+            log("indicators", "error", f"優先更新失敗：{type(e).__name__}: {e}")
     # 自我修復：GitHub 排程常延遲或略過 06:30 的電子報工作（2026-12-10～12-14 連續 5 天沒有產生）。
     # 任何一次擷取工作（每 15 分鐘的 events 最可靠）發現「台北時間已過 05:00、今天的電子報還不存在」就補產生。
     # 07:20 以後補產生的只發布網頁版並標示，不會被當成已寄出（寄送仍只由 07:30 的寄送工作負責）。

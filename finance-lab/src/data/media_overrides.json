@@ -1,0 +1,23 @@
+{
+  "_說明": "人工確認的圖片設定（V9.2，2026-12-21）。targets：指定頁面使用的圖片；categories：把圖片移出原主題圖庫（archive＝只保留授權紀錄，不再自動配圖）。自動化排程不會覆寫本檔。；pawn／private／vehicle／legal 為專屬分類，只用於對應的分類頁與文章，不進入一般主題隨機配圖。",
+  "targets": {
+    "topic:business": "bz-factory-line"
+  },
+  "categories": {
+    "bz-container-ships": "archive",
+    "bz-kaohsiung-aerial": "archive",
+    "bz-kaohsiung-crane": "archive",
+    "bd-chargeurs-1000f": "archive",
+    "bd-swiss-transport": "archive",
+    "bd-gold-loan-coupons": "archive",
+    "bd-us-savings-e": "archive",
+    "v9-pawnshop-counter": "pawn",
+    "v9-gold-ornaments": "pawn",
+    "v9-ntd-coin-red": "private",
+    "v9-red-envelope": "private",
+    "v9-car-showroom": "vehicle",
+    "v9-taipei-scooters": "vehicle",
+    "v9-contract-sign": "legal",
+    "v9-law-books": "legal"
+  }
+}

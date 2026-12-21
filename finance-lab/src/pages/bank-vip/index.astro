@@ -1,0 +1,115 @@
+---
+import Base from '../../layouts/Base.astro';
+import Picture from '../../components/Picture.astro';
+import { banks, doc, GROUPS, STATUS_ZH, KEYS, thr, watch, watchUpdated, BENEFIT_VIEWS, EVENT_ZH, eventState } from '../../lib/banks';
+import SourceReference from '../../components/v9/SourceReference.astro';
+import RiskDisclosure from '../../components/v9/RiskDisclosure.astro';
+import { credit } from '../../lib/media';
+import { catPhoto } from '../../lib/catphoto';
+import { fmtDT } from '../../lib/data';
+const dom = banks.filter((b) => !b.group.includes('在臺分行')).length;
+const branch = banks.length - dom;
+const partial = banks.filter((b) => b.status === 'partial').length;
+const verifiedFields = banks.reduce((n, b) => n + Object.values(b.fields).filter((v: any) => v?.verified).length, 0);
+const verifiedBanks = banks.filter((b) => Object.values(b.fields).some((v: any) => v?.verified)).length;
+const photo = catPhoto('vip');
+const rows = banks.map((b) => ({
+  id: b.id, name: b.name, code: b.code, group: b.group, status: b.status, entry: b.vip.entry_wan, program: b.vip.program ?? '', benefits: b.vip.benefits_summary ?? '', note: b.vip.note ?? '',
+  source: b.vip.source, website: b.website, k: Object.fromEntries(Object.entries(KEYS).map(([k, re]) => [k, re.test(`${b.vip.program ?? ''} ${b.vip.benefits_summary ?? ''}`)])), events: b.events,
+  watch: watch[b.id]?.status ?? null,
+}));
+const txt = (b: any) => `${b.vip.program ?? ''} ${b.vip.benefits_summary ?? ''} ${b.vip.note ?? ''}`;
+const views = BENEFIT_VIEWS.map(([id, label, re]) => ({ id, label, list: banks.filter((b) => re.test(txt(b))) }));
+const evs = banks.flatMap((b) => b.events.map((e: any) => ({ ...e, bank: b }))).sort((a, b) => (a.date < b.date ? 1 : -1));
+const ld = { '@context': 'https://schema.org', '@type': 'Dataset', name: '全台銀行 VIP 權益研究名錄', description: '台灣本國銀行、外銀與陸銀在臺分行的個人財富管理／VIP 方案公開資訊研究名錄，含查證狀態與官方來源。', isAccessibleForFree: true, creator: { '@type': 'Organization', name: 'Simon 融資知識研究所' } };
+---
+<Base title="全台銀行VIP權益百科｜財富管理貴賓門檻、資產認列與權益比較" description={`${banks.length} 家銀行／在臺分行的財富管理 VIP 研究名錄：公開資產門檻、級距、權益摘要、官方來源與查證狀態，可搜尋、篩選並最多四家並排比較。`} crumbs={[['全台銀行VIP權益百科']]} kicker="TAIWAN BANK VIP RESEARCH CENTER" lead="比較的是銀行公開的財富管理會員制度：資產門檻、資產怎麼認列、往來與融資權益、換匯與手續費、家庭會員與有效期限。不是申請資格判定，也不提供貸款媒合或商品推薦。" jsonld={ld}>
+  <div class="wrap v9-section">
+    <section class="v9-vip-banner" aria-labelledby="vip-h">
+      <div class="body">
+        <div class="eyebrow">BANKING PRIVILEGES INDEX</div>
+        <h2 id="vip-h">全台銀行 VIP 權益比較中心</h2>
+        <p>不只比資產門檻。也比資產認列、房貸與信貸往來、換匯、手續費、家庭會員與到期條件。</p>
+        <div class="v9-stats" style="margin-top:18px">
+          <div><strong>{dom}</strong><small>本國銀行研究名錄</small></div>
+          <div><strong>{branch}</strong><small>外銀／陸銀分行名錄</small></div>
+          <div><strong>{partial}</strong><small>已有部分官方資料</small></div>
+          <div><strong>{verifiedFields}</strong><small>已逐項核對欄位（{verifiedBanks} 家）</small></div>
+        </div>
+        <p class="v9-note" style="margin-top:14px">研究初稿・待 Simon 審核。查證日期 {doc.checked}；名錄基準為中央存款保險公司 2026-11-30 要保銀行名單與央行金融機構一覽，與金管會銀行局最新名錄的逐家核對尚在進行中。</p>
+      </div>
+      <div class="v9-photo">{photo && <><Picture asset={photo} sizes="(max-width:600px) 100vw, 480px" /><a class="credit" href="/credits/">{credit(photo)}・情境示意，非台灣特定銀行</a></>}</div>
+    </section>
+
+    <div class="v9-toolbar" role="search">
+      <input id="q" placeholder="搜尋銀行、方案、權益" aria-label="搜尋銀行" />
+      <select id="group" aria-label="銀行類別"><option value="">全部銀行</option>{GROUPS.map((g) => <option>{g}</option>)}</select>
+      <select id="thr" aria-label="公開門檻"><option value="">所有門檻</option><option value="100">100 萬以下</option><option value="300">300 萬以下</option><option value="1000">1000 萬以下</option><option value="unknown">門檻待查</option></select>
+      <select id="kind" aria-label="權益類型"><option value="">所有權益類型</option><option value="loan">融資權益</option><option value="fx">存款、換匯與手續費</option><option value="life">生活禮遇</option><option value="private">私人銀行／高資產</option></select>
+      <select id="st" aria-label="查證進度"><option value="">所有查證狀態</option><option value="partial">部分官方資料</option><option value="pending">僅名錄</option><option value="events">有合併或到期事件</option></select>
+      <button class="btn outline" id="reset" type="button">清除篩選</button>
+    </div>
+    <p class="v9-note" id="count" aria-live="polite"></p>
+    <div class="v9-compare" id="compare"><strong>並排比較（最多 4 家）</strong><p>請在下方勾選銀行。比較公開條件，非申請資格判定。</p></div>
+    <div class="v9-table-wrap" tabindex="0" aria-label="銀行比較表，可橫向捲動">
+      <table><thead><tr><th>比較</th><th>銀行</th><th>已查入門門檻</th><th>公開方案／級距</th><th>公開權益／注意事項</th><th>官方來源</th></tr></thead><tbody id="rows">
+        {rows.map((b) => <tr><td><input type="checkbox" data-id={b.id} aria-label={`比較${b.name}`} /></td><td><b><a href={`/bank-vip/${b.id}/`}>{b.name}</a></b><br /><span class="v9-tag">{b.group}</span> <small>{b.code}</small></td><td class="v9-num">{b.entry == null ? '待查' : `${b.entry.toLocaleString()} 萬`}</td><td>{b.program || '尚未取得公開方案'}</td><td>{b.benefits || '尚未查得公開資訊'}<br /><small style="color:var(--muted)">{b.note}</small></td><td><a href={b.source || b.website} rel="noopener external" target="_blank">{b.source ? '官方資料' : '官方網站'} ↗</a><br /><span class={`v9-tag ${STATUS_ZH[b.status][0]}`}>{STATUS_ZH[b.status][1]}</span></td></tr>)}
+      </tbody></table>
+    </div>
+    <p class="v9-note">名錄基準：<a href={doc.roster_basis} rel="noopener external" target="_blank">中央存款保險公司 2026/11/30 要保機構名單</a>（不含郵政；另列中國輸出入銀行為政策性銀行）。分行與本國法人分開列；列入名錄不代表該行提供個人 VIP。未查全、過期或條件不明的內容不得當成現行優惠。官方來源每日自動檢查是否變動{watchUpdated ? `（最近一次 ${fmtDT(watchUpdated)}）` : ''}，變動後需重新人工查證。</p>
+    <p><a class="btn" href="/bank-vip/rankings/">看可客觀比較的公開條件排行 →</a></p>
+
+
+    <h2 id="benefits">權益分類比較</h2>
+    <p class="v9-note">依各行公開摘要文字分類，條件、級別與活動期間不同，<strong>不做排序</strong>；點銀行名稱看完整欄位與官方來源。尚未出現在某類別，不代表該行沒有該權益，只是尚未查得公開資訊。</p>
+    <nav class="v9-chips v9-chips-light" aria-label="權益分類">{views.map((v) => <a href={`#v-${v.id}`}>{v.label}（{v.list.length}）</a>)}</nav>
+    {views.map((v) => (
+      <section id={`v-${v.id}`} style="margin-top:18px"><h3>{v.label}</h3>
+        {v.list.length ? <div class="v9-table-wrap" tabindex="0"><table style="min-width:640px"><thead><tr><th>銀行</th><th>方案／級距</th><th>公開摘要（含條件）</th><th>來源</th></tr></thead>
+          <tbody>{v.list.map((b) => <tr><td><b><a href={`/bank-vip/${b.id}/`}>{b.name}</a></b><br /><span class="v9-tag">{b.group}</span></td><td>{b.vip.program}</td><td>{b.vip.benefits_summary}<br /><small style="color:var(--muted)">{b.vip.note}</small></td><td><a href={b.vip.source ?? b.website} rel="noopener external" target="_blank">官方 ↗</a><br /><span class="v9-tag warn">待逐項核對</span></td></tr>)}</tbody></table></div>
+          : <p class="v9-note">目前沒有銀行的公開摘要提到這一類權益。</p>}
+      </section>))}
+
+    <h2 id="events">最新銀行優惠、到期與版本紀錄</h2>
+    <div class="v9-table-wrap" tabindex="0"><table style="min-width:600px"><thead><tr><th>日期</th><th>銀行</th><th>類型</th><th>狀態</th><th>內容</th></tr></thead>
+      <tbody>{evs.map((e) => { const st = eventState(e); return <tr><td class="v9-num" style="font-size:14px">{e.date}</td><td><a href={`/bank-vip/${e.bank.id}/`}>{e.bank.name}</a></td><td>{EVENT_ZH[e.type] ?? e.type}</td><td><span class={`v9-tag ${st[0]}`}>{st[1]}</span></td><td>{e.text}</td></tr>; })}</tbody></table></div>
+    <p class="v9-note">每家銀行的版本紀錄在詳細頁底部；每日監測發現官方頁面變動時，會標示「待重新查證」並保留上一版。</p>
+    <SourceReference sources={[{ title: '中央存款保險公司 要保機構名單（2026-11-30）', url: doc.roster_basis }, { title: '中央銀行 金融機構一覽', url: 'https://www.cbc.gov.tw/' }]} checked={doc.checked} note="與金管會銀行局最新名錄的逐家核對尚未完成。" />
+    <RiskDisclosure />
+
+    <h2>讀這張表之前</h2>
+    <ul>
+      <li><strong>資產門檻定義不同</strong>：有的以「近三個月平均往來資產」、有的看「連續數週每日最低餘額」，是否計入存款、保險、信託或房貸餘額也不同，數字相同不代表難易相同。</li>
+      <li><strong>銀行 VIP 權益 ≠ 信用卡權益</strong>：機場接送、貴賓室常綁定特定信用卡與消費門檻，本站分開記錄，不混為一談。</li>
+      <li><strong>融資優惠多為個別議價</strong>：利率、成數與費用依銀行審核及實際契約為準，本站不列推測數字。</li>
+      <li><strong>邀請制與私人銀行</strong>：部分級別須邀約或另經核准，不能單憑資產判定。</li>
+    </ul>
+  </div>
+  <script type="application/json" id="bankdata" set:html={JSON.stringify(rows)}></script>
+  <script is:inline>
+  (() => {
+    const B = JSON.parse(document.getElementById('bankdata').textContent), $ = (id) => document.getElementById(id), chosen = new Set();
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const ST = { partial: ['warn', '部分官方資料・待逐項核對'], pending: ['', '僅名錄・尚未查得公開 VIP 資訊'] };
+    function render() {
+      const q = $('q').value.trim().toLowerCase(), g = $('group').value, t = $('thr').value, k = $('kind').value, s = $('st').value;
+      const shown = B.filter((b) => (!q || [b.name, b.code, b.program, b.benefits, b.note].join(' ').toLowerCase().includes(q)) && (!g || b.group === g)
+        && (!s || (s === 'events' ? b.events.length > 0 : b.status === s)) && (!k || b.k[k])
+        && (!t || (t === 'unknown' ? b.entry === null : b.entry !== null && b.entry <= Number(t))));
+      $('count').textContent = `顯示 ${shown.length} / ${B.length} 家／機構；已選 ${chosen.size} 家。門檻篩選只適用已有明確公開數字的資料；權益類型篩選依已整理的公開摘要文字。`;
+      $('rows').innerHTML = shown.map((b) => `<tr><td><input type="checkbox" data-id="${esc(b.id)}" aria-label="比較${esc(b.name)}" ${chosen.has(b.id) ? 'checked' : ''}></td><td><b><a href="/bank-vip/${esc(b.id)}/">${esc(b.name)}</a></b><br><span class="v9-tag">${esc(b.group)}</span> <small>${esc(b.code)}</small></td><td class="v9-num">${b.entry === null ? '待查' : b.entry.toLocaleString() + ' 萬'}</td><td>${esc(b.program || '尚未取得公開方案')}</td><td>${esc(b.benefits || '尚未查得公開資訊')}<br><small style="color:var(--muted)">${esc(b.note)}</small>${b.events.map((e) => `<br><span class="v9-tag warn">${esc(e.date)}・${esc(e.text)}</span>`).join('')}</td><td><a href="${esc(b.source || b.website)}" target="_blank" rel="noopener external">${b.source ? '官方資料' : '官方網站'} ↗</a><br><span class="v9-tag ${ST[b.status][0]}">${ST[b.status][1]}</span></td></tr>`).join('') || '<tr><td colspan="6">沒有符合條件的銀行</td></tr>';
+      $('rows').querySelectorAll('input').forEach((i) => i.addEventListener('change', () => {
+        if (i.checked && chosen.size >= 4) { i.checked = false; $('count').textContent = '最多比較 4 家，請先取消一家。'; return; }
+        i.checked ? chosen.add(i.dataset.id) : chosen.delete(i.dataset.id); render();
+      }));
+      const sel = B.filter((b) => chosen.has(b.id));
+      $('compare').innerHTML = '<strong>並排比較（最多 4 家）</strong>' + (!sel.length ? '<p>請在下方勾選銀行。比較公開條件，非申請資格判定。</p>' : '<div class="v9-compare-grid">' + sel.map((b) => `<article><h3>${esc(b.name)}</h3><b class="v9-num">${b.entry === null ? '門檻待查' : b.entry.toLocaleString() + ' 萬'}</b><dl><dt>會員等級</dt><dd>${esc(b.program || '尚未取得公開方案')}</dd><dt>資產認列／公開權益</dt><dd>${esc(b.benefits || '尚未查得公開資訊')}</dd><dt>注意事項</dt><dd>${esc(b.note || '—')}</dd><dt>查證狀態</dt><dd>${ST[b.status][1]}</dd></dl><a href="${esc(b.source || b.website)}" target="_blank" rel="noopener external">官方來源 ↗</a>　<a href="/bank-vip/${esc(b.id)}/">完整欄位 →</a></article>`).join('') + '</div><button class="btn outline" id="clearCompare" type="button" style="margin-top:12px">清除比較</button>');
+      if ($('clearCompare')) $('clearCompare').onclick = () => { chosen.clear(); render(); };
+    }
+    ['q', 'group', 'thr', 'kind', 'st'].forEach((id) => $(id).addEventListener(id === 'q' ? 'input' : 'change', render));
+    $('reset').onclick = () => { ['q', 'group', 'thr', 'kind', 'st'].forEach((id) => ($(id).value = '')); render(); };
+    const u = new URLSearchParams(location.search); if (u.get('q')) $('q').value = u.get('q');
+    render();
+  })();
+  </script>
+</Base>

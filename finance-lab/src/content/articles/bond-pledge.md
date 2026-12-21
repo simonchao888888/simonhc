@@ -32,7 +32,7 @@ order: 14
 level: 進階
 reviewed: false
 theme: bonds
-cover: bd-gold-loan-coupons
+cover: bd-treasury-aerial
 diagrams: [bond-price-yield, bond-cashflow]
 flow:
   title: "債券質借流程"
