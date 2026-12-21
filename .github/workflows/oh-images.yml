@@ -1,0 +1,31 @@
+# 台灣老屋再生研究所 V9 圖片：搜尋開放授權候選圖（discover）→ 人工挑選 → 下載轉檔（fetch）
+# 只在 old-house 功能分支執行；產物提交回同一分支，不觸發正式部署。
+name: Old-house images
+on:
+  workflow_dispatch:
+  push:
+    branches: ['feat/old-house-v9']
+    paths: ['scripts/old_house/image_queries.json', 'scripts/old_house/image_picks.json', 'scripts/old_house/oh_images.py', '.github/workflows/oh-images.yml']
+permissions:
+  contents: write
+concurrency:
+  group: oh-images-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  images:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: '${{ github.ref_name }}' }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -q "pillow>=11.3"
+      - run: python3 scripts/old_house/oh_images.py auto
+      - name: 提交圖片與清單
+        run: |
+          for f in public/old-house/img scripts/old_house/image_candidates.json docs/old-house/image-candidates; do [ -e "$f" ] && git add -A "$f"; done
+          git diff --cached --quiet && exit 0
+          git -c user.name=data-bot -c user.email=data-bot@users.noreply.github.com commit -qm "oh-images: 更新候選圖／圖片素材"
+          git config user.name data-bot && git config user.email data-bot@users.noreply.github.com
+          git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}"
