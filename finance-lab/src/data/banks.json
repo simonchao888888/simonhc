@@ -12,20 +12,34 @@
       "roster_source": "https://www.cdic.gov.tw/main_ch/docdetail.aspx?docid=1760&pid=9&uid=35",
       "status": "partial",
       "status_label": "部分官方資料",
-      "checked": "2026-12-21",
+      "checked": "2026-12-22",
       "vip": {
         "program": "財管貴賓／高資產服務",
         "entry_wan": null,
         "benefits_summary": "新申購基金費用優惠；2026/9/22開辦高資產業務",
         "note": "門檻及當期完整權益待核",
-        "source": "https://www.bot.com.tw/tw/personal-banking?s=1&vm=r"
+        "source": "https://www.bot.com.tw/Images/File/GetFileId/b6f82c1e-ec0e-4667-be93-a8c331ed0fd7"
       },
       "fields": {
         "asset_recognition": null,
         "avg_period": null,
-        "qualify": null,
+        "qualify": {
+          "value": "資產總額達財富管理貴賓客戶標準且留有手機或電子郵件者，於特定時點自動檢核，第三個營業日之次日起享優惠；手冊未列門檻金額",
+          "tier": "財富管理貴賓客戶",
+          "limit": null,
+          "source": "https://www.bot.com.tw/Images/File/GetFileId/b6f82c1e-ec0e-4667-be93-a8c331ed0fd7",
+          "checked": "2026-12-22",
+          "verified": true
+        },
         "maintain": null,
-        "family": null,
+        "family": {
+          "value": "家庭理財戶須由理財專員經管貴賓客戶之主戶書面申請，經審核後自次日起生效",
+          "tier": "家庭理財戶",
+          "limit": null,
+          "source": "https://www.bot.com.tw/Images/File/GetFileId/b6f82c1e-ec0e-4667-be93-a8c331ed0fd7",
+          "checked": "2026-12-22",
+          "verified": true
+        },
         "invite_private": null,
         "mortgage": null,
         "personal_loan": null,
@@ -78,8 +92,13 @@
         {
           "date": "2026-12-21",
           "change": "匯入 V9 UI Kit 研究種子資料"
+        },
+        {
+          "date": "2026-12-22",
+          "change": "逐項核對官方頁面：官方財富管理客戶權益手冊：資格檢核方式與家庭理財戶申請已核對；門檻金額與手續費次數手冊未列"
         }
-      ]
+      ],
+      "status_note": "2 個欄位已逐項核對官方頁面；其餘欄位尚未查得"
     },
     {
       "id": "005",
@@ -90,12 +109,12 @@
       "roster_source": "https://www.cdic.gov.tw/main_ch/docdetail.aspx?docid=1760&pid=9&uid=35",
       "status": "partial",
       "status_label": "部分官方資料",
-      "checked": "2026-12-21",
+      "checked": "2026-12-22",
       "vip": {
         "program": "土銀財富管理貴賓",
         "entry_wan": null,
         "benefits_summary": "理財提醒、貴賓活動",
-        "note": "門檻待核",
+        "note": "2026-12-22 查官網貴賓專區：權益手冊為 2012 年掃描版、優惠項目連結已失效，未查得現行門檻",
         "source": "https://www.landbank.com.tw/Category/Items/貴賓專區"
       },
       "fields": {
@@ -150,6 +169,10 @@
         {
           "date": "2026-12-21",
           "change": "匯入 V9 UI Kit 研究種子資料"
+        },
+        {
+          "date": "2026-12-22",
+          "change": "查核官方頁面：2026-12-22 查官網貴賓專區：權益手冊為 2012 年掃描版、優惠項目連結已失效，未查得現行門檻"
         }
       ]
     },
@@ -253,7 +276,7 @@
       "roster_source": "https://www.cdic.gov.tw/main_ch/docdetail.aspx?docid=1760&pid=9&uid=35",
       "status": "partial",
       "status_label": "部分官方資料",
-      "checked": "2026-12-21",
+      "checked": "2026-12-22",
       "vip": {
         "program": "第一／菁英／專業／鑽石／瑰璽等",
         "entry_wan": null,
@@ -262,11 +285,32 @@
         "source": "https://wealth.firstbank.com.tw/-/media/fcb/files/promotion/announcement/management-vip/2026vip.pdf"
       },
       "fields": {
-        "asset_recognition": null,
+        "asset_recognition": {
+          "value": "臺外幣活定存、投資組合、信託資產、附買回債券、黃金存摺及已簽個資同意書之保單餘額（已繳保費－已提領）",
+          "tier": null,
+          "limit": null,
+          "source": "https://wealth.firstbank.com.tw/-/media/fcb/files/promotion/announcement/management-vip/2026vip.pdf",
+          "checked": "2026-12-22",
+          "verified": true
+        },
         "avg_period": null,
-        "qualify": null,
+        "qualify": {
+          "value": "往來期間 6 個月以上，且平均總往來資產、平均信託資產、近一年或近二年理財貢獻度符合其一；個人級別總往來資產門檻由第一理財戶 300 萬元起至璀璨理財戶 1 億元",
+          "tier": "第一／菁英／尊榮／鑽石／璀璨",
+          "limit": null,
+          "source": "https://wealth.firstbank.com.tw/-/media/fcb/files/promotion/announcement/management-vip/2026vip.pdf",
+          "checked": "2026-12-22",
+          "verified": true
+        },
         "maintain": null,
-        "family": null,
+        "family": {
+          "value": "家庭財管戶：精彩家庭 1,000 萬、樂活家庭 3,000 萬、逸品家庭 6,000 萬元總往來資產（或信託資產、理財貢獻度符合其一）",
+          "tier": "精彩／樂活／逸品家庭",
+          "limit": null,
+          "source": "https://wealth.firstbank.com.tw/-/media/fcb/files/promotion/announcement/management-vip/2026vip.pdf",
+          "checked": "2026-12-22",
+          "verified": true
+        },
         "invite_private": null,
         "mortgage": null,
         "personal_loan": null,
@@ -290,14 +334,35 @@
         "private_banking": null,
         "family_trust": null,
         "succession": null,
-        "interbank_transfer": null,
-        "interbank_atm": null,
+        "interbank_transfer": {
+          "value": "自動化設備跨行轉帳每月免手續費 10～99 次，依級別而定",
+          "tier": "依級別",
+          "limit": "10–99 次／月",
+          "source": "https://wealth.firstbank.com.tw/-/media/fcb/files/promotion/announcement/management-vip/2026vip.pdf",
+          "checked": "2026-12-22",
+          "verified": true
+        },
+        "interbank_atm": {
+          "value": "金融卡國內跨行提款每月免手續費 10～99 次，依級別而定（每一 ID 歸戶）",
+          "tier": "依級別",
+          "limit": "10–99 次／月",
+          "source": "https://wealth.firstbank.com.tw/-/media/fcb/files/promotion/announcement/management-vip/2026vip.pdf",
+          "checked": "2026-12-22",
+          "verified": true
+        },
         "remittance": null,
         "overseas_remittance": null,
         "priority_counter": null,
         "dedicated_service": null,
         "safe_box": null,
-        "airport_transfer": null,
+        "airport_transfer": {
+          "value": "機場接送依級別每年 2～8 次（家庭戶為家庭共享）",
+          "tier": "依級別",
+          "limit": "每年 2–8 次",
+          "source": "https://wealth.firstbank.com.tw/-/media/fcb/files/promotion/announcement/management-vip/2026vip.pdf",
+          "checked": "2026-12-22",
+          "verified": true
+        },
         "airport_lounge": null,
         "golf": null,
         "hotel": null,
@@ -313,8 +378,13 @@
         {
           "date": "2026-12-21",
           "change": "匯入 V9 UI Kit 研究種子資料"
+        },
+        {
+          "date": "2026-12-22",
+          "change": "逐項核對官方頁面：官方 2026 年財管貴賓權益一覽表（PDF）：門檻組合、資產定義、家庭戶門檻與次數區間已核對；PDF 表格欄位對應以區間呈現"
         }
-      ]
+      ],
+      "status_note": "6 個欄位已逐項核對官方頁面；其餘欄位尚未查得"
     },
     {
       "id": "008",
@@ -325,12 +395,12 @@
       "roster_source": "https://www.cdic.gov.tw/main_ch/docdetail.aspx?docid=1760&pid=9&uid=35",
       "status": "pending",
       "status_label": "待查",
-      "checked": "",
+      "checked": "2026-12-22",
       "vip": {
         "program": null,
         "entry_wan": null,
         "benefits_summary": null,
-        "note": "僅列名錄；尚未查證是否有台灣個人VIP方案",
+        "note": "2026-12-22 查官網：未找到公開的財管貴賓門檻或權益頁",
         "source": null
       },
       "fields": {
@@ -385,6 +455,10 @@
         {
           "date": "",
           "change": "匯入 V9 UI Kit 研究種子資料"
+        },
+        {
+          "date": "2026-12-22",
+          "change": "查核官方頁面：2026-12-22 查官網：未找到公開的財管貴賓門檻或權益頁"
         }
       ]
     },
@@ -397,18 +471,32 @@
       "roster_source": "https://www.cdic.gov.tw/main_ch/docdetail.aspx?docid=1760&pid=9&uid=35",
       "status": "partial",
       "status_label": "部分官方資料",
-      "checked": "2026-12-21",
+      "checked": "2026-12-22",
       "vip": {
-        "program": "高資產客戶服務",
-        "entry_wan": null,
+        "program": "理財貴賓A1／A2 300萬、VP 1000萬、SVP 3000萬、高資產HNW",
+        "entry_wan": 300,
         "benefits_summary": "家族傳承、信託、資產規劃",
         "note": "一般VIP門檻待核",
-        "source": "https://www.bankchb.com/frontend/mashup.jsp?funcId=b4647f9a17"
+        "source": "https://www.bankchb.com/frontend/mashup.jsp?funcId=776d384d15"
       },
       "fields": {
-        "asset_recognition": null,
+        "asset_recognition": {
+          "value": "臺外幣活存／定存、臺外幣金融商品投資組合（基金、外國債、境外 ETF、境外結構型、組合式商品、個人信託）及保險保單餘額",
+          "tier": null,
+          "limit": null,
+          "source": "https://www.bankchb.com/frontend/mashup.jsp?funcId=776d384d15",
+          "checked": "2026-12-22",
+          "verified": true
+        },
         "avg_period": null,
-        "qualify": null,
+        "qualify": {
+          "value": "往來期間 6 個月以上，平均總往來資產或 RFM 評級：A1／A2 300 萬、VP 1,000 萬、SVP 3,000 萬元，並達理財業務參與度 100／1,500／3,500／6,000 點；HNW 為高資產客戶准入",
+          "tier": "A1／A2／VP／SVP／HNW",
+          "limit": null,
+          "source": "https://www.bankchb.com/frontend/mashup.jsp?funcId=776d384d15",
+          "checked": "2026-12-22",
+          "verified": true
+        },
         "maintain": null,
         "family": null,
         "invite_private": null,
@@ -434,10 +522,38 @@
         "private_banking": null,
         "family_trust": null,
         "succession": null,
-        "interbank_transfer": null,
-        "interbank_atm": null,
-        "remittance": null,
-        "overseas_remittance": null,
+        "interbank_transfer": {
+          "value": "自動化設備跨行轉帳每月免手續費：A1 10／A2 30／VP 60／SVP 98 次，HNW 無限次",
+          "tier": "A1／A2／VP／SVP／HNW",
+          "limit": "10 次–無限次／月",
+          "source": "https://www.bankchb.com/frontend/mashup.jsp?funcId=776d384d15",
+          "checked": "2026-12-22",
+          "verified": true
+        },
+        "interbank_atm": {
+          "value": "晶片金融卡國內跨行提款每月免手續費：A1 10／A2 30／VP 60／SVP 98 次，HNW 無限次",
+          "tier": "A1／A2／VP／SVP／HNW",
+          "limit": "10 次–無限次／月",
+          "source": "https://www.bankchb.com/frontend/mashup.jsp?funcId=776d384d15",
+          "checked": "2026-12-22",
+          "verified": true
+        },
+        "remittance": {
+          "value": "臺幣匯款（限存摺轉帳）每月免手續費：A1 2／A2 4／VP 10／SVP 20／HNW 30 次",
+          "tier": "A1／A2／VP／SVP／HNW",
+          "limit": null,
+          "source": "https://www.bankchb.com/frontend/mashup.jsp?funcId=776d384d15",
+          "checked": "2026-12-22",
+          "verified": true
+        },
+        "overseas_remittance": {
+          "value": "外匯匯出匯款：A2 每月 3 次每筆最高收 100 元；VP 4／SVP 5／HNW 10 次免手續費",
+          "tier": "A2／VP／SVP／HNW",
+          "limit": null,
+          "source": "https://www.bankchb.com/frontend/mashup.jsp?funcId=776d384d15",
+          "checked": "2026-12-22",
+          "verified": true
+        },
         "priority_counter": null,
         "dedicated_service": null,
         "safe_box": null,
@@ -457,8 +573,13 @@
         {
           "date": "2026-12-21",
           "change": "匯入 V9 UI Kit 研究種子資料"
+        },
+        {
+          "date": "2026-12-22",
+          "change": "逐項核對官方頁面：官方 115 年財管貴賓專屬權益一覽表（適用 115/01/02–115/12/31）：五級門檻與手續費次數已核對"
         }
-      ]
+      ],
+      "status_note": "6 個欄位已逐項核對官方頁面；其餘欄位尚未查得"
     },
     {
       "id": "011",
@@ -674,11 +795,39 @@
         "private_banking": null,
         "family_trust": null,
         "succession": null,
-        "interbank_transfer": null,
-        "interbank_atm": null,
+        "interbank_transfer": {
+          "value": "自動化通路跨行轉帳每月免手續費：穩富 10／智富 30／恆富 100 次",
+          "tier": "穩富／智富／恆富",
+          "limit": "10／30／100 次／月",
+          "source": "https://www.fubon.com/banking/personal/vip/Platinum.htm",
+          "checked": "2026-12-22",
+          "verified": true
+        },
+        "interbank_atm": {
+          "value": "ATM 跨行提款每月免手續費：穩富 30／智富 50／恆富 100 次",
+          "tier": "穩富／智富／恆富",
+          "limit": "30／50／100 次／月",
+          "source": "https://www.fubon.com/banking/personal/vip/Platinum.htm",
+          "checked": "2026-12-22",
+          "verified": true
+        },
         "remittance": null,
-        "overseas_remittance": null,
-        "priority_counter": null,
+        "overseas_remittance": {
+          "value": "外幣／國外作業交易每月合計免手續費：穩富 3／智富 5／恆富 10 次",
+          "tier": "穩富／智富／恆富",
+          "limit": null,
+          "source": "https://www.fubon.com/banking/personal/vip/Platinum.htm",
+          "checked": "2026-12-22",
+          "verified": true
+        },
+        "priority_counter": {
+          "value": "七項國內作業交易每月合計免手續費：穩富 3／智富 5／恆富 10 次；分行優先叫號",
+          "tier": "穩富／智富／恆富",
+          "limit": null,
+          "source": "https://www.fubon.com/banking/personal/vip/Platinum.htm",
+          "checked": "2026-12-22",
+          "verified": true
+        },
         "dedicated_service": null,
         "safe_box": null,
         "airport_transfer": null,
@@ -706,10 +855,10 @@
         },
         {
           "date": "2026-12-22",
-          "change": "逐項核對官方頁面：官方公告 2026/7/7，2026/8/21 生效：門檻、6 週計算、資產認列、家庭會員已核對；個別手續費優惠次數公告未列"
+          "change": "逐項核對官方頁面：官方公告（2026/8/21 生效）與三個級別頁：門檻、6 週計算、資產認列、家庭會員、跨提跨轉與臨櫃次數已核對"
         }
       ],
-      "status_note": "5 個欄位已逐項核對官方頁面；其餘欄位尚未查得"
+      "status_note": "9 個欄位已逐項核對官方頁面；其餘欄位尚未查得"
     },
     {
       "id": "013",
@@ -825,12 +974,12 @@
       "roster_source": "https://www.cdic.gov.tw/main_ch/docdetail.aspx?docid=1760&pid=9&uid=35",
       "status": "partial",
       "status_label": "部分官方資料",
-      "checked": "2026-12-21",
+      "checked": "2026-12-22",
       "vip": {
         "program": "財富管理／高資產服務",
         "entry_wan": null,
         "benefits_summary": "專屬理財人員；優惠依當年公告",
-        "note": "門檻待核",
+        "note": "2026-12-22 查官網：財富管理頁導向問卷表單，未查得公開門檻",
         "source": "https://www.bok.com.tw/zh/asset-management"
       },
       "fields": {
@@ -885,6 +1034,10 @@
         {
           "date": "2026-12-21",
           "change": "匯入 V9 UI Kit 研究種子資料"
+        },
+        {
+          "date": "2026-12-22",
+          "change": "查核官方頁面：2026-12-22 查官網：財富管理頁導向問卷表單，未查得公開門檻"
         }
       ]
     },
@@ -1188,7 +1341,7 @@
       "roster_source": "https://www.cdic.gov.tw/main_ch/docdetail.aspx?docid=1760&pid=9&uid=35",
       "status": "partial",
       "status_label": "部分官方資料",
-      "checked": "2026-12-21",
+      "checked": "2026-12-22",
       "vip": {
         "program": "財富無限卡（邀請制）",
         "entry_wan": null,
@@ -1202,7 +1355,14 @@
         "qualify": null,
         "maintain": null,
         "family": null,
-        "invite_private": null,
+        "invite_private": {
+          "value": "財富無限卡限本行邀請之貴賓申辦，活動期間往來資產月平均 300 萬元以上經專屬理專申請",
+          "tier": "財富無限卡",
+          "limit": null,
+          "source": "https://www.o-bank.com/zh-TW/retail/debit/VIP-Card",
+          "checked": "2026-12-22",
+          "verified": true
+        },
         "mortgage": null,
         "personal_loan": null,
         "home_equity": null,
@@ -1232,8 +1392,22 @@
         "priority_counter": null,
         "dedicated_service": null,
         "safe_box": null,
-        "airport_transfer": null,
-        "airport_lounge": null,
+        "airport_transfer": {
+          "value": "機場接送最多 6 次（2026 年權益）",
+          "tier": "財富無限卡",
+          "limit": "最多 6 次",
+          "source": "https://www.o-bank.com/zh-TW/retail/debit/VIP-Card",
+          "checked": "2026-12-22",
+          "verified": true
+        },
+        "airport_lounge": {
+          "value": "全球機場貴賓室最多 4 次（2026 年權益）",
+          "tier": "財富無限卡",
+          "limit": "最多 4 次",
+          "source": "https://www.o-bank.com/zh-TW/retail/debit/VIP-Card",
+          "checked": "2026-12-22",
+          "verified": true
+        },
         "golf": null,
         "hotel": null,
         "dining": null,
@@ -1241,15 +1415,27 @@
         "travel": null,
         "health_check": null,
         "events": null,
-        "card_fee": null
+        "card_fee": {
+          "value": "年費 5,000 元、首年免年費；前一年累積消費 40 萬元或扣年費前一月資產月均 200 萬元可免次年年費",
+          "tier": "財富無限卡",
+          "limit": null,
+          "source": "https://www.o-bank.com/zh-TW/retail/debit/VIP-Card",
+          "checked": "2026-12-22",
+          "verified": true
+        }
       },
       "events": [],
       "history": [
         {
           "date": "2026-12-21",
           "change": "匯入 V9 UI Kit 研究種子資料"
+        },
+        {
+          "date": "2026-12-22",
+          "change": "逐項核對官方頁面：官方財富無限卡頁：邀請資格、年費與機場權益已核對（屬卡片權益，非分級會員制度）"
         }
-      ]
+      ],
+      "status_note": "4 個欄位已逐項核對官方頁面；其餘欄位尚未查得"
     },
     {
       "id": "050",
@@ -1260,12 +1446,12 @@
       "roster_source": "https://www.cdic.gov.tw/main_ch/docdetail.aspx?docid=1760&pid=9&uid=35",
       "status": "partial",
       "status_label": "部分官方資料",
-      "checked": "2026-12-21",
+      "checked": "2026-12-22",
       "vip": {
         "program": "財富管理／財管2.0",
         "entry_wan": null,
         "benefits_summary": "2026/6/18獲准開辦高資產業務",
-        "note": "普通VIP級距待核",
+        "note": "官方新聞稿：2026/6/18 獲准開辦高資產業務（財管2.0）；未公布級別門檻與數字權益",
         "source": "https://www.tbb.com.tw/zh-tw/about/information/announcement/news/press-announcements/1150618"
       },
       "fields": {
@@ -1326,6 +1512,10 @@
         {
           "date": "2026-12-21",
           "change": "匯入 V9 UI Kit 研究種子資料"
+        },
+        {
+          "date": "2026-12-22",
+          "change": "查核官方頁面：官方新聞稿：2026/6/18 獲准開辦高資產業務（財管2.0）；未公布級別門檻與數字權益"
         }
       ]
     },
@@ -1529,7 +1719,7 @@
       "roster_source": "https://www.cdic.gov.tw/main_ch/docdetail.aspx?docid=1760&pid=9&uid=35",
       "status": "partial",
       "status_label": "部分官方資料",
-      "checked": "2026-12-21",
+      "checked": "2026-12-22",
       "vip": {
         "program": "原京城貴賓／合併過渡",
         "entry_wan": null,
@@ -1541,7 +1731,14 @@
         "asset_recognition": null,
         "avg_period": null,
         "qualify": null,
-        "maintain": null,
+        "maintain": {
+          "value": "2026/11/30 符合京城貴賓財富管理會員（月底資產 300 萬元以上）者，2027/1/1–4/15 享過渡權益；之後改依永豐尊榮理財會員制度",
+          "tier": "原京城貴賓",
+          "limit": null,
+          "source": "https://bank.sinopac.com/sinopacBT/merge/merge/FAQ/QA03.html",
+          "checked": "2026-12-22",
+          "verified": true
+        },
         "family": null,
         "invite_private": null,
         "mortgage": null,
@@ -1567,7 +1764,14 @@
         "family_trust": null,
         "succession": null,
         "interbank_transfer": null,
-        "interbank_atm": null,
+        "interbank_atm": {
+          "value": "過渡期國內 ATM 跨行提款＋轉帳合計 50 次免手續費（頁面同時寫每月與每週期，以官方說明為準）",
+          "tier": "原京城貴賓",
+          "limit": "50 次",
+          "source": "https://bank.sinopac.com/sinopacBT/merge/merge/FAQ/QA03.html",
+          "checked": "2026-12-22",
+          "verified": true
+        },
         "remittance": null,
         "overseas_remittance": null,
         "priority_counter": null,
@@ -1600,8 +1804,13 @@
         {
           "date": "2026-12-21",
           "change": "匯入 V9 UI Kit 研究種子資料"
+        },
+        {
+          "date": "2026-12-22",
+          "change": "逐項核對官方頁面：官方合併 FAQ：京城貴賓過渡權益與 2027/4/15 後改用永豐制度已核對"
         }
-      ]
+      ],
+      "status_note": "2 個欄位已逐項核對官方頁面；其餘欄位尚未查得"
     },
     {
       "id": "081",
@@ -2001,18 +2210,25 @@
       "roster_source": "https://www.cdic.gov.tw/main_ch/docdetail.aspx?docid=1760&pid=9&uid=35",
       "status": "partial",
       "status_label": "部分官方資料",
-      "checked": "2026-12-21",
+      "checked": "2026-12-22",
       "vip": {
-        "program": "財富管理",
-        "entry_wan": null,
+        "program": "菁英150／尊爵300／黃金500／白金1000／鑽石3000／金鑽5000萬",
+        "entry_wan": 150,
         "benefits_summary": "官方2026財管業務消息；未取得VIP權益表",
         "note": "待查",
-        "source": "https://www.sunnybank.com.tw/net/Prg/NewsInfosView/936"
+        "source": "https://www.sunnybank.com.tw/net/Prg/ActNewsView/1969"
       },
       "fields": {
         "asset_recognition": null,
         "avg_period": null,
-        "qualify": null,
+        "qualify": {
+          "value": "每月往來資產總額：菁英 150 萬、尊爵 300 萬、黃金 500 萬、白金 1,000 萬、鑽石 3,000 萬、金鑽 5,000 萬元（含）以上",
+          "tier": "菁英／尊爵／黃金／白金／鑽石／金鑽",
+          "limit": null,
+          "source": "https://www.sunnybank.com.tw/net/Prg/ActNewsView/1969",
+          "checked": "2026-12-22",
+          "verified": true
+        },
         "maintain": null,
         "family": null,
         "invite_private": null,
@@ -2029,8 +2245,22 @@
         "twd_demand": null,
         "twd_time": null,
         "fx_deposit": null,
-        "fx_spread": null,
-        "fund_fee": null,
+        "fx_spread": {
+          "value": "美元換匯讓分：菁英～黃金 3 分，白金～金鑽 3.5 分",
+          "tier": "依級別",
+          "limit": null,
+          "source": "https://www.sunnybank.com.tw/net/Prg/ActNewsView/1969",
+          "checked": "2026-12-22",
+          "verified": true
+        },
+        "fund_fee": {
+          "value": "生日當月臨櫃申購信託交易手續費 3 折（基金、海外債、國外股票與 ETF）",
+          "tier": "全級別",
+          "limit": null,
+          "source": "https://www.sunnybank.com.tw/net/Prg/ActNewsView/1969",
+          "checked": "2026-12-22",
+          "verified": true
+        },
         "trust_fee": null,
         "overseas_stock": null,
         "bond_trading": null,
@@ -2038,8 +2268,22 @@
         "private_banking": null,
         "family_trust": null,
         "succession": null,
-        "interbank_transfer": null,
-        "interbank_atm": null,
+        "interbank_transfer": {
+          "value": "轉帳每月免手續費：菁英／尊爵／黃金 5 次，白金／鑽石 10 次，金鑽 20 次",
+          "tier": "依級別",
+          "limit": "5–20 次／月",
+          "source": "https://www.sunnybank.com.tw/net/Prg/ActNewsView/1969",
+          "checked": "2026-12-22",
+          "verified": true
+        },
+        "interbank_atm": {
+          "value": "跨行提款每月免手續費：菁英／尊爵／黃金 5 次，白金／鑽石 10 次，金鑽 20 次",
+          "tier": "依級別",
+          "limit": "5–20 次／月",
+          "source": "https://www.sunnybank.com.tw/net/Prg/ActNewsView/1969",
+          "checked": "2026-12-22",
+          "verified": true
+        },
         "remittance": null,
         "overseas_remittance": null,
         "priority_counter": null,
@@ -2061,8 +2305,13 @@
         {
           "date": "2026-12-21",
           "change": "匯入 V9 UI Kit 研究種子資料"
+        },
+        {
+          "date": "2026-12-22",
+          "change": "逐項核對官方頁面：官方 2026 年度財富管理會員權益圖：六級門檻、跨提跨轉、換匯讓分已核對"
         }
-      ]
+      ],
+      "status_note": "5 個欄位已逐項核對官方頁面；其餘欄位尚未查得"
     },
     {
       "id": "118",
@@ -2217,12 +2466,12 @@
       "roster_source": "https://www.cdic.gov.tw/main_ch/docdetail.aspx?docid=1760&pid=9&uid=35",
       "status": "partial",
       "status_label": "部分官方資料",
-      "checked": "2026-12-21",
+      "checked": "2026-12-22",
       "vip": {
         "program": "財富管理／尊榮級1000萬",
         "entry_wan": null,
         "benefits_summary": "月平均往來資產及財管往來；未達300萬另有貴賓理財服務",
-        "note": "手冊有效版本及完整級距待核",
+        "note": "2026-12-22 查官網：客戶權益手冊連結無法開啟，未查得公開門檻",
         "source": "https://www.ubot.com.tw/file/客戶權益手冊.pdf"
       },
       "fields": {
@@ -2277,6 +2526,10 @@
         {
           "date": "2026-12-21",
           "change": "匯入 V9 UI Kit 研究種子資料"
+        },
+        {
+          "date": "2026-12-22",
+          "change": "查核官方頁面：2026-12-22 查官網：客戶權益手冊連結無法開啟，未查得公開門檻"
         }
       ]
     },
@@ -2415,12 +2668,12 @@
       "roster_source": "https://www.cdic.gov.tw/main_ch/docdetail.aspx?docid=1760&pid=9&uid=35",
       "status": "partial",
       "status_label": "部分官方資料",
-      "checked": "2026-12-21",
+      "checked": "2026-12-22",
       "vip": {
         "program": "富樂理財",
         "entry_wan": null,
         "benefits_summary": "2026/6/1調整分級及優惠",
-        "note": "完整級距待核",
+        "note": "官方公告：2026/6/1 起取消原富樂理財、改為富樂會員2.0（每月依前月結果定級）；各級門檻未於公告列出",
         "source": "https://www.yuantabank.com.tw/bankwebIMG/dwn/DWN_68b1edab9f000000f74d696e523751e3.pdf"
       },
       "fields": {
@@ -2481,6 +2734,10 @@
         {
           "date": "2026-12-21",
           "change": "匯入 V9 UI Kit 研究種子資料"
+        },
+        {
+          "date": "2026-12-22",
+          "change": "查核官方頁面：官方公告：2026/6/1 起取消原富樂理財、改為富樂會員2.0（每月依前月結果定級）；各級門檻未於公告列出"
         }
       ]
     },
@@ -2519,7 +2776,14 @@
           "checked": "2026-12-22",
           "verified": true
         },
-        "maintain": null,
+        "maintain": {
+          "value": "各級權益效期 9 個月（不含生效當月）；以連續 2 個月平均資產定級",
+          "tier": null,
+          "limit": null,
+          "source": "https://bank.sinopac.com/sinopacBT/merge/merge/FAQ/QA03.html",
+          "checked": "2026-12-22",
+          "verified": true
+        },
         "family": null,
         "invite_private": null,
         "mortgage": null,
@@ -2573,7 +2837,7 @@
           "change": "逐項核對官方頁面：官方 VIP 頁：門檻與連續 2 個月計算已核對；各級手續費數字頁面未列"
         }
       ],
-      "status_note": "2 個欄位已逐項核對官方頁面；其餘欄位尚未查得"
+      "status_note": "3 個欄位已逐項核對官方頁面；其餘欄位尚未查得"
     },
     {
       "id": "808",
@@ -2584,20 +2848,55 @@
       "roster_source": "https://www.cdic.gov.tw/main_ch/docdetail.aspx?docid=1760&pid=9&uid=35",
       "status": "partial",
       "status_label": "部分官方資料",
-      "checked": "2026-12-21",
+      "checked": "2026-12-22",
       "vip": {
-        "program": "新富／菁英／登峰／極致",
+        "program": "新富300／菁英1000／登峰3000萬／極致（邀請制）",
         "entry_wan": null,
         "benefits_summary": "邀請制、經核准；臺外幣、理財及禮賓優惠",
         "note": "門檻待核；不可單憑資產判定",
-        "source": "https://wealth.esunbank.com/zh-tw/vvip"
+        "source": "https://wealth.esunbank.com/zh-tw/vvip/financial"
       },
       "fields": {
-        "asset_recognition": null,
-        "avg_period": null,
-        "qualify": null,
-        "maintain": null,
-        "family": null,
+        "asset_recognition": {
+          "value": "臺外幣存款、基金、海外 ETF／債券／股票、DCI、結構型商品、個人金錢信託、黃金存摺、附買回債券（以原始本金計）及要保人之有效保單已繳保費",
+          "tier": null,
+          "limit": null,
+          "source": "https://wealth.esunbank.com/zh-tw/vvip/financial",
+          "checked": "2026-12-22",
+          "verified": true
+        },
+        "avg_period": {
+          "value": "月均＝當月每日往來資產餘額加總÷當月天數，須每月維持",
+          "tier": null,
+          "limit": null,
+          "source": "https://wealth.esunbank.com/zh-tw/vvip/financial",
+          "checked": "2026-12-22",
+          "verified": true
+        },
+        "qualify": {
+          "value": "新富 300 萬、菁英 1,000 萬、登峰 3,000 萬元（含）以上月均往來資產，採邀請制；極致會員依其注意事項以 1 億元為降等界線",
+          "tier": "新富／菁英／登峰／極致",
+          "limit": null,
+          "source": "https://wealth.esunbank.com/zh-tw/vvip/financial",
+          "checked": "2026-12-22",
+          "verified": true
+        },
+        "maintain": {
+          "value": "連續六個月未達門檻，次月起取消資格（依實際資產調整級別）",
+          "tier": null,
+          "limit": null,
+          "source": "https://wealth.esunbank.com/zh-tw/vvip/financial",
+          "checked": "2026-12-22",
+          "verified": true
+        },
+        "family": {
+          "value": "極致會員之配偶或一親等直系親屬可加入極致家庭成員共享權益；菁英最多三個關係帳戶共享外匯與存款減免次數",
+          "tier": null,
+          "limit": null,
+          "source": "https://wealth.esunbank.com/zh-tw/vvip",
+          "checked": "2026-12-22",
+          "verified": true
+        },
         "invite_private": null,
         "mortgage": null,
         "personal_loan": null,
@@ -2621,10 +2920,31 @@
         "private_banking": null,
         "family_trust": null,
         "succession": null,
-        "interbank_transfer": null,
-        "interbank_atm": null,
+        "interbank_transfer": {
+          "value": "跨行轉帳每月免費：新富 10／菁英 30／登峰 100／極致 100 次",
+          "tier": "新富／菁英／登峰／極致",
+          "limit": "10–100 次／月",
+          "source": "https://wealth.esunbank.com/zh-tw/vvip",
+          "checked": "2026-12-22",
+          "verified": true
+        },
+        "interbank_atm": {
+          "value": "跨行提款每月免費：新富 10／菁英 30／登峰 100／極致 100 次",
+          "tier": "新富／菁英／登峰／極致",
+          "limit": "10–100 次／月",
+          "source": "https://wealth.esunbank.com/zh-tw/vvip",
+          "checked": "2026-12-22",
+          "verified": true
+        },
         "remittance": null,
-        "overseas_remittance": null,
+        "overseas_remittance": {
+          "value": "匯出／匯入匯款等臨櫃優惠每月：新富 1／菁英 2／登峰 8／極致 13 筆",
+          "tier": "新富／菁英／登峰／極致",
+          "limit": null,
+          "source": "https://wealth.esunbank.com/zh-tw/vvip",
+          "checked": "2026-12-22",
+          "verified": true
+        },
         "priority_counter": null,
         "dedicated_service": null,
         "safe_box": null,
@@ -2644,8 +2964,13 @@
         {
           "date": "2026-12-21",
           "change": "匯入 V9 UI Kit 研究種子資料"
+        },
+        {
+          "date": "2026-12-22",
+          "change": "逐項核對官方頁面：官方新富／菁英／登峰／極致頁：門檻、月均計算、資產認列、跨提跨轉與匯款筆數已核對"
         }
-      ]
+      ],
+      "status_note": "8 個欄位已逐項核對官方頁面；其餘欄位尚未查得"
     },
     {
       "id": "809",
@@ -2867,7 +3192,7 @@
       "status_label": "部分官方資料",
       "checked": "2026-12-22",
       "vip": {
-        "program": "富裕會員 100 萬（其他級別尚未查得）",
+        "program": "富裕100／尊爵300／千萬1000／金鑽3000萬",
         "entry_wan": 100,
         "benefits_summary": "連續三個月各月平均資產；富裕會員指定換匯優惠",
         "note": "禮遇期間 2026/1/1–12/31；2027 年版尚未公告前以官網為準",
@@ -2884,8 +3209,8 @@
         },
         "avg_period": null,
         "qualify": {
-          "value": "富裕會員：往來資產總額連續三個月月平均皆達 100 萬元（含）以上，次月第二個工作日自動升級",
-          "tier": "富裕會員",
+          "value": "往來資產總額連續三個月月平均：富裕 100 萬、尊爵 300 萬、千萬 1,000 萬、金鑽 3,000 萬元（含）以上，次月第二個工作日自動升級",
+          "tier": "富裕／尊爵／千萬／金鑽",
           "limit": null,
           "source": "https://www.taishinbank.com.tw/TSB/personal/wealth/personal/affluent-member/",
           "checked": "2026-12-22",
@@ -2899,7 +3224,14 @@
           "checked": "2026-12-22",
           "verified": true
         },
-        "family": null,
+        "family": {
+          "value": "家庭金鑽會員：主戶往來資產月均 1,000 萬元且整戶月均達 6,000 萬元（主戶與整戶皆須符合）",
+          "tier": "家庭金鑽",
+          "limit": null,
+          "source": "https://www.taishinbank.com.tw/TSB/personal/wealth/other/family-member/",
+          "checked": "2026-12-22",
+          "verified": true
+        },
         "invite_private": null,
         "mortgage": null,
         "personal_loan": null,
@@ -2915,8 +3247,8 @@
         "twd_time": null,
         "fx_deposit": null,
         "fx_spread": {
-          "value": "網銀／行銀牌告優惠：美元即期 ±0.02～成本價、美元現鈔 ±0.06；雜幣（牌告－中價）×40%",
-          "tier": "富裕會員",
+          "value": "網銀／行銀美元即期：富裕 ±0.02、尊爵 ±0.03、千萬與金鑽 ±0.04～成本價；雜幣（牌告－中價）×40%／50%",
+          "tier": "富裕／尊爵／千萬／金鑽",
           "limit": null,
           "source": "https://www.taishinbank.com.tw/TSB/personal/wealth/personal/affluent-member/",
           "checked": "2026-12-22",
@@ -2931,25 +3263,25 @@
         "family_trust": null,
         "succession": null,
         "interbank_transfer": {
-          "value": "跨行轉帳／存款／繳款合計每月 3 次免手續費",
-          "tier": "富裕會員",
-          "limit": "3 次／月",
+          "value": "跨行轉帳／存款／繳款合計每月免手續費：富裕 3／尊爵 5／千萬 30／金鑽 100 次",
+          "tier": "富裕／尊爵／千萬／金鑽",
+          "limit": "3–100 次／月",
           "source": "https://www.taishinbank.com.tw/TSB/personal/wealth/personal/affluent-member/",
           "checked": "2026-12-22",
           "verified": true
         },
         "interbank_atm": {
-          "value": "跨行提款每月 15 次免手續費（不適用 Richart 帳戶）",
-          "tier": "富裕會員",
-          "limit": "15 次／月",
+          "value": "跨行提款每月免手續費：富裕 15／尊爵 100／千萬 100／金鑽 100 次（不適用 Richart 帳戶）",
+          "tier": "富裕／尊爵／千萬／金鑽",
+          "limit": "15–100 次／月",
           "source": "https://www.taishinbank.com.tw/TSB/personal/wealth/personal/affluent-member/",
           "checked": "2026-12-22",
           "verified": true
         },
         "remittance": {
-          "value": "臨櫃現金／轉帳跨行匯款每月 3 次免手續費，限 200 萬元內",
-          "tier": "富裕會員",
-          "limit": "3 次／月",
+          "value": "臨櫃現金／轉帳跨行匯款每月免手續費：富裕 3／尊爵 5／千萬 5 次／金鑽無限次，限 200 萬元內",
+          "tier": "富裕／尊爵／千萬／金鑽",
+          "limit": null,
           "source": "https://www.taishinbank.com.tw/TSB/personal/wealth/personal/affluent-member/",
           "checked": "2026-12-22",
           "verified": true
@@ -2958,14 +3290,21 @@
         "priority_counter": null,
         "dedicated_service": null,
         "safe_box": {
-          "value": "保管箱年租金減免上限 1,000 元，以一箱為限",
-          "tier": "富裕會員",
-          "limit": "1,000 元／年",
+          "value": "保管箱年租金減免上限：富裕 1,000／尊爵 3,000／千萬 8,800／金鑽 16,800 元，以一箱為限",
+          "tier": "富裕／尊爵／千萬／金鑽",
+          "limit": null,
           "source": "https://www.taishinbank.com.tw/TSB/personal/wealth/personal/affluent-member/",
           "checked": "2026-12-22",
           "verified": true
         },
-        "airport_transfer": null,
+        "airport_transfer": {
+          "value": "金鑽年度禮二選一：國內機場接送 2 次或高鐵標準車廂票 2 張",
+          "tier": "金鑽",
+          "limit": "每年 2 次",
+          "source": "https://www.taishinbank.com.tw/TSB/personal/wealth/personal/diamond-member/",
+          "checked": "2026-12-22",
+          "verified": true
+        },
         "airport_lounge": null,
         "golf": null,
         "hotel": null,
@@ -2990,10 +3329,10 @@
         },
         {
           "date": "2026-12-22",
-          "change": "逐項核對官方頁面：官方富裕會員頁：門檻、資產定義、手續費次數、匯率與保管箱已核對；禮遇期間 2026/1/1–12/31；其他級別尚未查得"
+          "change": "逐項核對官方頁面：官方富裕／尊爵／千萬／金鑽與家庭會員頁：四級門檻、手續費次數、匯率、保管箱與金鑽年度禮已核對；禮遇期間 2026/1/1–12/31"
         }
       ],
-      "status_note": "8 個欄位已逐項核對官方頁面；其餘欄位尚未查得"
+      "status_note": "10 個欄位已逐項核對官方頁面；其餘欄位尚未查得"
     },
     {
       "id": "816",

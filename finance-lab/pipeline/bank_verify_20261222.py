@@ -20,6 +20,28 @@ SCSB = "https://fund.scsb.com.tw/CustomerFile/html/vip-client-rights.html"
 ENTIE = "https://www.entiebank.com.tw/EntieWebMigrateFiles/wealth/VIP/index-page1.html"
 KGI = "https://www.kgibank.com.tw/webpages/wealth-management/index.html"
 TCB = "https://www.tcb-bank.com.tw/-/media/files/personal-banking/wealth/annoucement/manual1.pdf"
+FUBON_T = "https://www.fubon.com/banking/personal/vip/Platinum.htm"
+TAISHIN_D = "https://www.taishinbank.com.tw/TSB/personal/wealth/personal/diamond-member/"
+TAISHIN_F = "https://www.taishinbank.com.tw/TSB/personal/wealth/other/family-member/"
+ESUN_F = "https://wealth.esunbank.com/zh-tw/vvip/financial"
+ESUN_ALL = "https://wealth.esunbank.com/zh-tw/vvip"
+FIRST = "https://wealth.firstbank.com.tw/-/media/fcb/files/promotion/announcement/management-vip/2026vip.pdf"
+CHB = "https://www.bankchb.com/frontend/mashup.jsp?funcId=776d384d15"
+SUNNY = "https://www.sunnybank.com.tw/net/Prg/ActNewsView/1969"
+BOT = "https://www.bot.com.tw/Images/File/GetFileId/b6f82c1e-ec0e-4667-be93-a8c331ed0fd7"
+KTB_MERGE = "https://bank.sinopac.com/sinopacBT/merge/merge/FAQ/QA03.html"
+OBANK = "https://www.o-bank.com/zh-TW/retail/debit/VIP-Card"
+
+# 查過官方頁面但沒有公開數字的銀行：只更新說明，不標示已核對
+NOTES = {
+  "005": "2026-12-22 查官網貴賓專區：權益手冊為 2012 年掃描版、優惠項目連結已失效，未查得現行門檻",
+  "008": "2026-12-22 查官網：未找到公開的財管貴賓門檻或權益頁",
+  "016": "2026-12-22 查官網：財富管理頁導向問卷表單，未查得公開門檻",
+  "050": "官方新聞稿：2026/6/18 獲准開辦高資產業務（財管2.0）；未公布級別門檻與數字權益",
+  "803": "2026-12-22 查官網：客戶權益手冊連結無法開啟，未查得公開門檻",
+  "806": "官方公告：2026/6/1 起取消原富樂理財、改為富樂會員2.0（每月依前月結果定級）；各級門檻未於公告列出",
+}
+
 
 # code -> (source, {field: (value, tier, limit)}, summary)
 DATA = {
@@ -29,7 +51,11 @@ DATA = {
     "maintain": ("每年依前一年度日平均餘額複核，達標者可續享該級一年", None, None),
     "asset_recognition": ("臺外幣存款、國內外基金、結構型／組合式商品、債券附買回、海外股票／ETF、海外債、個人金錢信託、本行銷售且本人為要保人之保險、黃金存摺、奈米投等；投資以投入本金計", None, None),
     "family": ("申請人須已是理財會員；家庭往來資產合計 穩富家庭 600 萬／智富家庭 2,000 萬／恆富家庭 6,000 萬，以連續 6 週每日最低餘額計，至少 2 人", "穩富家庭／智富家庭／恆富家庭", None),
-  }, "官方公告 2026/7/7，2026/8/21 生效：門檻、6 週計算、資產認列、家庭會員已核對；個別手續費優惠次數公告未列"),
+    "interbank_atm": ("ATM 跨行提款每月免手續費：穩富 30／智富 50／恆富 100 次", "穩富／智富／恆富", "30／50／100 次／月", FUBON_T),
+    "interbank_transfer": ("自動化通路跨行轉帳每月免手續費：穩富 10／智富 30／恆富 100 次", "穩富／智富／恆富", "10／30／100 次／月", FUBON_T),
+    "priority_counter": ("七項國內作業交易每月合計免手續費：穩富 3／智富 5／恆富 10 次；分行優先叫號", "穩富／智富／恆富", None, FUBON_T),
+    "overseas_remittance": ("外幣／國外作業交易每月合計免手續費：穩富 3／智富 5／恆富 10 次", "穩富／智富／恆富", None, FUBON_T),
+  }, "官方公告（2026/8/21 生效）與三個級別頁：門檻、6 週計算、資產認列、家庭會員、跨提跨轉與臨櫃次數已核對"),
   "013": (CATHAY, {
     "qualify": ("黃金 VIP 300 萬～未滿 1,000 萬；白金 VIP 1,000 萬～未滿 3,000 萬；鑽石 VIP 3,000 萬以上", "黃金／白金／鑽石", None),
     "avg_period": ("以近三個月平均往來資產認定；等級有效一年，自次月 6 日起算；每月優惠次數於 6 日重置、不可遞延", None, None),
@@ -70,15 +96,64 @@ DATA = {
     "fx_spread": ("生日當月換匯最高減 7 分（前月資產須達 300 萬）", "豐盛理財", None),
   }, "官方權益頁：門檻、資產定義、跨提跨轉、機場接送已核對；權益期間 2026/1/1–12/31"),
   "812": (TAISHIN, {
-    "qualify": ("富裕會員：往來資產總額連續三個月月平均皆達 100 萬元（含）以上，次月第二個工作日自動升級", "富裕會員", None),
+    "qualify": ("往來資產總額連續三個月月平均：富裕 100 萬、尊爵 300 萬、千萬 1,000 萬、金鑽 3,000 萬元（含）以上，次月第二個工作日自動升級", "富裕／尊爵／千萬／金鑽", None),
     "asset_recognition": ("臺外幣存款、Richart 數位存款、基金、結構型商品、信託及保險費總額；按當月日曆天數計月平均", None, None),
     "maintain": ("連續六個月（不含生效當月）未達標，會員禮遇資格消失", None, None),
-    "interbank_atm": ("跨行提款每月 15 次免手續費（不適用 Richart 帳戶）", "富裕會員", "15 次／月"),
-    "interbank_transfer": ("跨行轉帳／存款／繳款合計每月 3 次免手續費", "富裕會員", "3 次／月"),
-    "remittance": ("臨櫃現金／轉帳跨行匯款每月 3 次免手續費，限 200 萬元內", "富裕會員", "3 次／月"),
-    "fx_spread": ("網銀／行銀牌告優惠：美元即期 ±0.02～成本價、美元現鈔 ±0.06；雜幣（牌告－中價）×40%", "富裕會員", None),
-    "safe_box": ("保管箱年租金減免上限 1,000 元，以一箱為限", "富裕會員", "1,000 元／年"),
-  }, "官方富裕會員頁：門檻、資產定義、手續費次數、匯率與保管箱已核對；禮遇期間 2026/1/1–12/31；其他級別尚未查得"),
+    "interbank_atm": ("跨行提款每月免手續費：富裕 15／尊爵 100／千萬 100／金鑽 100 次（不適用 Richart 帳戶）", "富裕／尊爵／千萬／金鑽", "15–100 次／月"),
+    "interbank_transfer": ("跨行轉帳／存款／繳款合計每月免手續費：富裕 3／尊爵 5／千萬 30／金鑽 100 次", "富裕／尊爵／千萬／金鑽", "3–100 次／月"),
+    "remittance": ("臨櫃現金／轉帳跨行匯款每月免手續費：富裕 3／尊爵 5／千萬 5 次／金鑽無限次，限 200 萬元內", "富裕／尊爵／千萬／金鑽", None),
+    "fx_spread": ("網銀／行銀美元即期：富裕 ±0.02、尊爵 ±0.03、千萬與金鑽 ±0.04～成本價；雜幣（牌告－中價）×40%／50%", "富裕／尊爵／千萬／金鑽", None),
+    "safe_box": ("保管箱年租金減免上限：富裕 1,000／尊爵 3,000／千萬 8,800／金鑽 16,800 元，以一箱為限", "富裕／尊爵／千萬／金鑽", None),
+    "airport_transfer": ("金鑽年度禮二選一：國內機場接送 2 次或高鐵標準車廂票 2 張", "金鑽", "每年 2 次", TAISHIN_D),
+    "family": ("家庭金鑽會員：主戶往來資產月均 1,000 萬元且整戶月均達 6,000 萬元（主戶與整戶皆須符合）", "家庭金鑽", None, TAISHIN_F),
+  }, "官方富裕／尊爵／千萬／金鑽與家庭會員頁：四級門檻、手續費次數、匯率、保管箱與金鑽年度禮已核對；禮遇期間 2026/1/1–12/31"),
+  "808": (ESUN_F, {
+    "qualify": ("新富 300 萬、菁英 1,000 萬、登峰 3,000 萬元（含）以上月均往來資產，採邀請制；極致會員依其注意事項以 1 億元為降等界線", "新富／菁英／登峰／極致", None),
+    "avg_period": ("月均＝當月每日往來資產餘額加總÷當月天數，須每月維持", None, None),
+    "maintain": ("連續六個月未達門檻，次月起取消資格（依實際資產調整級別）", None, None),
+    "asset_recognition": ("臺外幣存款、基金、海外 ETF／債券／股票、DCI、結構型商品、個人金錢信託、黃金存摺、附買回債券（以原始本金計）及要保人之有效保單已繳保費", None, None),
+    "interbank_atm": ("跨行提款每月免費：新富 10／菁英 30／登峰 100／極致 100 次", "新富／菁英／登峰／極致", "10–100 次／月", ESUN_ALL),
+    "interbank_transfer": ("跨行轉帳每月免費：新富 10／菁英 30／登峰 100／極致 100 次", "新富／菁英／登峰／極致", "10–100 次／月", ESUN_ALL),
+    "overseas_remittance": ("匯出／匯入匯款等臨櫃優惠每月：新富 1／菁英 2／登峰 8／極致 13 筆", "新富／菁英／登峰／極致", None, ESUN_ALL),
+    "family": ("極致會員之配偶或一親等直系親屬可加入極致家庭成員共享權益；菁英最多三個關係帳戶共享外匯與存款減免次數", None, None, ESUN_ALL),
+  }, "官方新富／菁英／登峰／極致頁：門檻、月均計算、資產認列、跨提跨轉與匯款筆數已核對"),
+  "007": (FIRST, {
+    "qualify": ("往來期間 6 個月以上，且平均總往來資產、平均信託資產、近一年或近二年理財貢獻度符合其一；個人級別總往來資產門檻由第一理財戶 300 萬元起至璀璨理財戶 1 億元", "第一／菁英／尊榮／鑽石／璀璨", None),
+    "asset_recognition": ("臺外幣活定存、投資組合、信託資產、附買回債券、黃金存摺及已簽個資同意書之保單餘額（已繳保費－已提領）", None, None),
+    "family": ("家庭財管戶：精彩家庭 1,000 萬、樂活家庭 3,000 萬、逸品家庭 6,000 萬元總往來資產（或信託資產、理財貢獻度符合其一）", "精彩／樂活／逸品家庭", None),
+    "interbank_atm": ("金融卡國內跨行提款每月免手續費 10～99 次，依級別而定（每一 ID 歸戶）", "依級別", "10–99 次／月"),
+    "interbank_transfer": ("自動化設備跨行轉帳每月免手續費 10～99 次，依級別而定", "依級別", "10–99 次／月"),
+    "airport_transfer": ("機場接送依級別每年 2～8 次（家庭戶為家庭共享）", "依級別", "每年 2–8 次"),
+  }, "官方 2026 年財管貴賓權益一覽表（PDF）：門檻組合、資產定義、家庭戶門檻與次數區間已核對；PDF 表格欄位對應以區間呈現"),
+  "009": (CHB, {
+    "qualify": ("往來期間 6 個月以上，平均總往來資產或 RFM 評級：A1／A2 300 萬、VP 1,000 萬、SVP 3,000 萬元，並達理財業務參與度 100／1,500／3,500／6,000 點；HNW 為高資產客戶准入", "A1／A2／VP／SVP／HNW", None),
+    "asset_recognition": ("臺外幣活存／定存、臺外幣金融商品投資組合（基金、外國債、境外 ETF、境外結構型、組合式商品、個人信託）及保險保單餘額", None, None),
+    "interbank_atm": ("晶片金融卡國內跨行提款每月免手續費：A1 10／A2 30／VP 60／SVP 98 次，HNW 無限次", "A1／A2／VP／SVP／HNW", "10 次–無限次／月"),
+    "interbank_transfer": ("自動化設備跨行轉帳每月免手續費：A1 10／A2 30／VP 60／SVP 98 次，HNW 無限次", "A1／A2／VP／SVP／HNW", "10 次–無限次／月"),
+    "remittance": ("臺幣匯款（限存摺轉帳）每月免手續費：A1 2／A2 4／VP 10／SVP 20／HNW 30 次", "A1／A2／VP／SVP／HNW", None),
+    "overseas_remittance": ("外匯匯出匯款：A2 每月 3 次每筆最高收 100 元；VP 4／SVP 5／HNW 10 次免手續費", "A2／VP／SVP／HNW", None),
+  }, "官方 115 年財管貴賓專屬權益一覽表（適用 115/01/02–115/12/31）：五級門檻與手續費次數已核對"),
+  "108": (SUNNY, {
+    "qualify": ("每月往來資產總額：菁英 150 萬、尊爵 300 萬、黃金 500 萬、白金 1,000 萬、鑽石 3,000 萬、金鑽 5,000 萬元（含）以上", "菁英／尊爵／黃金／白金／鑽石／金鑽", None),
+    "interbank_atm": ("跨行提款每月免手續費：菁英／尊爵／黃金 5 次，白金／鑽石 10 次，金鑽 20 次", "依級別", "5–20 次／月"),
+    "interbank_transfer": ("轉帳每月免手續費：菁英／尊爵／黃金 5 次，白金／鑽石 10 次，金鑽 20 次", "依級別", "5–20 次／月"),
+    "fx_spread": ("美元換匯讓分：菁英～黃金 3 分，白金～金鑽 3.5 分", "依級別", None),
+    "fund_fee": ("生日當月臨櫃申購信託交易手續費 3 折（基金、海外債、國外股票與 ETF）", "全級別", None),
+  }, "官方 2026 年度財富管理會員權益圖：六級門檻、跨提跨轉、換匯讓分已核對"),
+  "004": (BOT, {
+    "qualify": ("資產總額達財富管理貴賓客戶標準且留有手機或電子郵件者，於特定時點自動檢核，第三個營業日之次日起享優惠；手冊未列門檻金額", "財富管理貴賓客戶", None),
+    "family": ("家庭理財戶須由理財專員經管貴賓客戶之主戶書面申請，經審核後自次日起生效", "家庭理財戶", None),
+  }, "官方財富管理客戶權益手冊：資格檢核方式與家庭理財戶申請已核對；門檻金額與手續費次數手冊未列"),
+  "054": (KTB_MERGE, {
+    "maintain": ("2026/11/30 符合京城貴賓財富管理會員（月底資產 300 萬元以上）者，2027/1/1–4/15 享過渡權益；之後改依永豐尊榮理財會員制度", "原京城貴賓", None),
+    "interbank_atm": ("過渡期國內 ATM 跨行提款＋轉帳合計 50 次免手續費（頁面同時寫每月與每週期，以官方說明為準）", "原京城貴賓", "50 次"),
+  }, "官方合併 FAQ：京城貴賓過渡權益與 2027/4/15 後改用永豐制度已核對"),
+  "048": (OBANK, {
+    "invite_private": ("財富無限卡限本行邀請之貴賓申辦，活動期間往來資產月平均 300 萬元以上經專屬理專申請", "財富無限卡", None),
+    "card_fee": ("年費 5,000 元、首年免年費；前一年累積消費 40 萬元或扣年費前一月資產月均 200 萬元可免次年年費", "財富無限卡", None),
+    "airport_transfer": ("機場接送最多 6 次（2026 年權益）", "財富無限卡", "最多 6 次"),
+    "airport_lounge": ("全球機場貴賓室最多 4 次（2026 年權益）", "財富無限卡", "最多 4 次"),
+  }, "官方財富無限卡頁：邀請資格、年費與機場權益已核對（屬卡片權益，非分級會員制度）"),
   "822": (CTBC, {
     "qualify": ("創富家 50 萬～未滿 300 萬；首富家 300 萬～未滿 1,500 萬；鼎富家 1,500 萬～未滿 3,000 萬；傳富家 3,000 萬以上；臻富家 1.5 億以上且經本行邀約", "創富／首富／鼎富／傳富／臻富", None),
     "avg_period": ("以最近 6 週每日最低餘額計算往來總額", None, None),
@@ -134,9 +209,10 @@ def main():
     total = 0
     for code, (src, fields, summary) in DATA.items():
         b = by[code]
-        for k, (value, tier, limit) in fields.items():
+        for k, spec in fields.items():
+            value, tier, limit = spec[:3]
             assert k in b["fields"], (code, k)
-            b["fields"][k] = {"value": value, "tier": tier, "limit": limit, "source": src, "checked": DAY, "verified": True}
+            b["fields"][k] = {"value": value, "tier": tier, "limit": limit, "source": spec[3] if len(spec) > 3 else src, "checked": DAY, "verified": True}
         n = sum(1 for v in b["fields"].values() if v and v.get("verified"))
         total += len(fields)
         b["checked"] = DAY
@@ -153,6 +229,23 @@ def main():
     by["812"]["vip"]["note"] = "禮遇期間 2026/1/1–12/31；2027 年版尚未公告前以官網為準"
     by["017"]["vip"]["note"] = "多數權益標示至 2026/12/31；高鐵升等官網註明 2027/1/1 結束"
     by["810"]["vip"]["note"] = "權益期間 2026/1/1–12/31；較高級別（私人客戶）頁面未列"
+    for code, note in NOTES.items():
+        by[code]["vip"]["note"] = note
+        by[code]["checked"] = DAY
+        by[code]["history"] = [h for h in by[code].get("history", []) if not (h.get("date") == DAY and h.get("change", "").startswith("查核官方頁面"))]
+        by[code]["history"].append({"date": DAY, "change": "查核官方頁面：" + note})
+    by["807"]["fields"]["maintain"] = {"value": "各級權益效期 9 個月（不含生效當月）；以連續 2 個月平均資產定級", "tier": None, "limit": None, "source": KTB_MERGE, "checked": DAY, "verified": True}
+    by["808"]["vip"]["program"] = "新富300／菁英1000／登峰3000萬／極致（邀請制）"
+    by["812"]["vip"]["program"] = "富裕100／尊爵300／千萬1000／金鑽3000萬"
+    by["812"]["vip"]["entry_wan"] = 100
+    by["108"]["vip"]["program"] = "菁英150／尊爵300／黃金500／白金1000／鑽石3000／金鑽5000萬"
+    by["108"]["vip"]["entry_wan"] = 150
+    by["009"]["vip"]["program"] = "理財貴賓A1／A2 300萬、VP 1000萬、SVP 3000萬、高資產HNW"
+    by["009"]["vip"]["entry_wan"] = 300
+    for b in d["banks"]:
+        n = sum(1 for v in b["fields"].values() if v and v.get("verified"))
+        if n:
+            b["status_note"] = f"{n} 個欄位已逐項核對官方頁面；其餘欄位尚未查得"
     d["checked"] = DAY
     P.write_text(json.dumps(d, ensure_ascii=False, indent=2) + "\n")
     print("寫入欄位", total, "家數", len(DATA))
