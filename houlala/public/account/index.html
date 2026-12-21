@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="../site.css">
 </head>
 <body>
-<nav class="nav"><div class="w"><a class="logo" href="../"><i>H</i>Houlala</a><span class="sp"></span><a class="btn pri" href="../app/">開始剪輯</a></div></nav>
+<nav class="nav"><div class="w"><a class="logo" href="../"><i>H</i>Houlala</a><span class="sp"></span><a class="btn ghost" href="../admin/" id="adminLink" hidden>管理後台</a><a class="btn pri" href="../app/">開始剪輯</a></div></nav>
 <main class="doc">
   <h1>會員中心</h1>
   <div id="payMsg"></div>
@@ -22,6 +22,8 @@
     <div class="box">
       <p class="note">登入帳號</p>
       <p style="font-size:18px;font-weight:700" data-hl-email></p>
+      <p class="note" style="margin-top:12px">帳號狀態</p>
+      <div id="stBox"></div>
       <p class="note" style="margin-top:12px">目前方案</p>
       <p style="font-size:20px;font-weight:900" id="planName"></p>
       <p class="note" id="planUntil"></p>

@@ -8,6 +8,20 @@ const subs = [];
 HL.onChange = (f) => { subs.push(f); if (HL.loaded) f(HL.user); };
 const emit = () => subs.forEach((f) => { try { f(HL.user); } catch (e) { console.error(e); } });
 HL.isPro = () => HL.user?.plan === 'pro';
+// 帳號狀態：approved 才能匯出、用自動字幕；pending 等管理員同意
+HL.approved = () => !HL.user || HL.user.status === 'approved';
+HL.STATUS = { pending: '審核中', approved: '已開通', rejected: '未通過', disabled: '已停用' };
+HL.needApproved = (what = '這個功能') => {
+  if (!HL.user || HL.user.status === 'approved') return false;
+  const u = HL.user, rej = u.status === 'rejected';
+  const m = open(`<h3>${rej ? '會員申請未通過' : '帳號審核中'}</h3>
+    <p>${rej ? `很抱歉，你的會員申請沒有通過，暫時無法使用${esc(what)}。如有疑問請來信聯絡。` : `新會員需要經過管理員同意，通過後就能使用${esc(what)}，並會寄 Email 通知你。審核前可以先試剪、看效果。`}</p>
+    ${!u.email_verified && !rej ? '<div class="why">你的 Email 還沒確認：請到信箱點開確認信（也看一下垃圾郵件匣）。確認 Email 後，管理員才會收到你的申請。</div><button class="b b2" id="hl-rs">重寄確認信</button>' : ''}
+    <button class="b" id="hl-ok">知道了</button>`);
+  m.querySelector('#hl-ok').onclick = close;
+  const rs = m.querySelector('#hl-rs'); if (rs) rs.onclick = async () => { rs.disabled = true; try { await api('/api/verify/resend', {}); rs.textContent = '已重寄，請查看信箱'; } catch (e) { rs.textContent = e.message; } };
+  return true;
+};
 HL.payOff = () => HL.cfg?.payMode === 'unavailable'; // 付費方案未開放：隱藏價格與升級入口
 
 // 預覽模式：網站還沒有後端（例如放在 simonhc.com 預覽）時，會員與付款在這支手機上模擬
@@ -139,7 +153,7 @@ HL.openAuth = (mode = 'login', why = '', then = null) => {
     const data = { email: f.email.value.trim(), password: f.password.value, agree: reg ? f.agree.checked : undefined };
     if (reg && !data.agree) { er.textContent = '請先勾選同意服務條款與隱私權政策'; return; }
     btn.disabled = true;
-    try { const j = await api(reg ? '/api/register' : '/api/login', data); HL.user = j.user; done(reg ? '註冊成功，歡迎加入！' : '已登入'); }
+    try { const j = await api(reg ? '/api/register' : '/api/login', data); HL.user = j.user; done(reg ? (j.user.status === 'approved' ? '註冊成功！請到信箱點確認連結' : '註冊成功！請到信箱確認 Email，管理員同意後即可開通') : '已登入'); }
     catch (err) { er.textContent = err.message; btn.disabled = false; }
   };
   if (HL.cfg?.googleClientId) googleButton(m.querySelector('#hl-g'));
@@ -152,10 +166,10 @@ function done(msg) {
 function googleButton(el) {
   const render = () => {
     window.google.accounts.id.initialize({ client_id: HL.cfg.googleClientId, callback: async (r) => {
-      try { const j = await api('/api/google', { credential: r.credential }); HL.user = j.user; done('已用 Google 登入'); } catch (e) { const er = document.getElementById('hl-er'); if (er) er.textContent = e.message; }
+      try { const j = await api('/api/google', { credential: r.credential }); HL.user = j.user; done(j.user.status === 'pending' ? '已用 Google 登入，帳號審核中，通過後會寄信通知' : '已用 Google 登入'); } catch (e) { const er = document.getElementById('hl-er'); if (er) er.textContent = e.message; }
     } });
     window.google.accounts.id.renderButton(el, { theme: 'filled_black', size: 'large', shape: 'pill', width: Math.min(400, el.clientWidth || 320), text: 'continue_with', locale: 'zh-TW' });
-    el.insertAdjacentHTML('afterend', '<div class="or">或用 Email</div>');
+    el.insertAdjacentHTML('afterend', `<p style="margin:6px 0 0;font-size:11.5px;text-align:center">使用 Google 繼續，即表示你同意<a href="${HL.url('/terms/')}" target="_blank">服務條款</a>與<a href="${HL.url('/privacy/')}" target="_blank">隱私權政策</a></p><div class="or">或用 Email</div>`);
   };
   if (window.google?.accounts?.id) return render();
   const s = document.createElement('script'); s.src = 'https://accounts.google.com/gsi/client'; s.async = true; s.onload = render; document.head.appendChild(s);

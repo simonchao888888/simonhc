@@ -1,5 +1,6 @@
 // Houlala Worker：/api/* 會員、登入、付款；其他路徑交給靜態檔（public/）
 import { creds, verify, checkoutParams, ENDPOINT } from './ecpay.js';
+import { setSetting, mailVerify, mailAdminNew, mailApproved, mailRejected } from './mail.js';
 
 const DAY = 86400e3;
 const SESSION_DAYS = 30;
@@ -25,7 +26,21 @@ async function ensureTables(env) {
     env.DB.prepare(`CREATE TABLE IF NOT EXISTS orders (trade_no TEXT PRIMARY KEY, user_id INTEGER NOT NULL, amount INTEGER NOT NULL, mode TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'pending',
       created_at INTEGER NOT NULL, paid_at INTEGER, pay_type TEXT, ecpay_trade_no TEXT, note TEXT)`),
     env.DB.prepare(`CREATE INDEX IF NOT EXISTS orders_user ON orders(user_id)`),
+    env.DB.prepare(`CREATE TABLE IF NOT EXISTS settings (k TEXT PRIMARY KEY, v TEXT)`),
   ]);
+  // 會員審核欄位（舊會員預設為已通過）
+  const cols = new Set((await env.DB.prepare('PRAGMA table_info(users)').all()).results.map((c) => c.name));
+  const add = [];
+  if (!cols.has('status')) add.push(`ALTER TABLE users ADD COLUMN status TEXT NOT NULL DEFAULT 'approved'`);
+  if (!cols.has('email_verified')) add.push('ALTER TABLE users ADD COLUMN email_verified INTEGER NOT NULL DEFAULT 0');
+  if (!cols.has('verify_hash')) add.push('ALTER TABLE users ADD COLUMN verify_hash TEXT');
+  if (!cols.has('verify_exp')) add.push('ALTER TABLE users ADD COLUMN verify_exp INTEGER');
+  if (!cols.has('reviewed_at')) add.push('ALTER TABLE users ADD COLUMN reviewed_at INTEGER');
+  if (add.length) {
+    await env.DB.batch(add.map((q) => env.DB.prepare(q)));
+    await env.DB.prepare('UPDATE users SET email_verified = 1 WHERE google_sub IS NOT NULL').run();
+  }
+  await env.DB.prepare('CREATE INDEX IF NOT EXISTS users_status ON users(status, created_at)').run();
   ready = true;
 }
 
@@ -70,11 +85,27 @@ async function newSession(env, userId) {
 }
 async function currentUser(env, request) {
   const token = getCookie(request, cookieName(env)); if (!token || token.length > 100) return null;
-  const row = await env.DB.prepare('SELECT u.id, u.email, u.pro_until, u.created_at, u.pw_hash IS NOT NULL AS has_pw, s.token_hash FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token_hash = ?1 AND s.expires_at > ?2')
+  const row = await env.DB.prepare("SELECT u.id, u.email, u.pro_until, u.created_at, u.status, u.email_verified, u.google_sub IS NOT NULL AS google, u.pw_hash IS NOT NULL AS has_pw, s.token_hash FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token_hash = ?1 AND s.expires_at > ?2 AND u.status != 'disabled'")
     .bind(await sha256(token), Date.now()).first();
   return row || null;
 }
-const publicUser = (u) => u && { email: u.email, plan: u.pro_until > Date.now() ? 'pro' : 'free', pro_until: u.pro_until > Date.now() ? u.pro_until : null, has_password: !!u.has_pw };
+// 管理員：Email 在 ADMIN_EMAILS 名單內，而且信箱已驗證（Google 登入或點過驗證信）
+const adminList = (env) => String(env.ADMIN_EMAILS || '').toLowerCase().split(/[,\s]+/).filter(Boolean);
+const isAdmin = (env, u) => !!(u && u.email_verified && adminList(env).includes(String(u.email).toLowerCase()));
+const publicUser = (u, env) => u && { email: u.email, plan: u.pro_until > Date.now() ? 'pro' : 'free', pro_until: u.pro_until > Date.now() ? u.pro_until : null, has_password: !!u.has_pw,
+  status: u.status || 'approved', email_verified: !!u.email_verified, is_admin: env ? isAdmin(env, u) : false };
+
+// ---------- 會員審核 ----------
+async function getSetting(env, k, def) { const r = await env.DB.prepare('SELECT v FROM settings WHERE k = ?1').bind(k).first(); return r ? r.v : def; }
+const approvalOn = async (env) => (await getSetting(env, 'approval_required', env.APPROVAL_DEFAULT || 'on')) !== 'off';
+async function startVerify(env, ctx, userId, email) {
+  const token = randomToken();
+  await env.DB.prepare('UPDATE users SET verify_hash = ?1, verify_exp = ?2 WHERE id = ?3').bind(await sha256(token), Date.now() + 3 * DAY, userId).run();
+  ctx.waitUntil(mailVerify(env, email, `${env.SITE_URL}/api/verify?t=${token}`));
+}
+function notifyAdmins(env, ctx, who, on) {
+  const to = adminList(env).filter((e) => e !== String(who.email).toLowerCase()); if (to.length) ctx.waitUntil(mailAdminNew(env, to, who, on));
+}
 
 // ---------- 會員資格 ----------
 async function grantPro(env, userId, days) {
@@ -106,15 +137,27 @@ async function api(request, env, ctx) {
   }
   if (path === '/api/me' && method === 'GET') {
     const u = await currentUser(env, request);
-    return json({ ok: true, user: publicUser(u) });
+    return json({ ok: true, user: publicUser(u, env) });
+  }
+  // 驗證信連結（GET，從信箱點開）
+  if (path === '/api/verify' && method === 'GET') {
+    const t = url.searchParams.get('t') || '';
+    const back = (q) => Response.redirect(`${siteOf(env, request)}/account/?verify=${q}`, 303);
+    if (!t || t.length > 100) return back('invalid');
+    const v = await env.DB.prepare('SELECT id, email, status, email_verified FROM users WHERE verify_hash = ?1 AND verify_exp > ?2').bind(await sha256(t), Date.now()).first();
+    if (!v) return back('invalid');
+    await env.DB.prepare('UPDATE users SET email_verified = 1, verify_hash = NULL, verify_exp = NULL WHERE id = ?1').bind(v.id).run();
+    if (!v.email_verified) notifyAdmins(env, ctx, { email: v.email, google: false }, v.status === 'pending');
+    return back('ok');
   }
 
   // 綠界背景通知（伺服器對伺服器）
   if (path === '/api/pay/notify' && method === 'POST') return payNotify(request, env, false);
   if (path === '/api/pay/return' && method === 'POST') return payNotify(request, env, true);
 
+  const bearer = path.startsWith('/api/admin/') && (request.headers.get('authorization') || '').startsWith('Bearer ');
   if (method !== 'POST' && path !== '/api/orders' && !path.startsWith('/api/admin/')) return err('不支援的方法', 405);
-  if (method === 'POST' && !path.startsWith('/api/admin/') && !sameOrigin(request, env)) return err('來源不符', 403);
+  if (method === 'POST' && !bearer && !sameOrigin(request, env)) return err('來源不符', 403);
 
   if (path === '/api/register') {
     if (await limited(ctx, request, 'reg', 10, 3600)) return err('嘗試太多次，請稍後再試', 429);
@@ -125,9 +168,11 @@ async function api(request, env, ctx) {
     const exists = await env.DB.prepare('SELECT id FROM users WHERE email = ?1').bind(email).first();
     if (exists) return err('這個 Email 已經註冊過，請直接登入', 409);
     const { hash, salt } = await hashPw(pw);
-    const r = await env.DB.prepare('INSERT INTO users (email, pw_hash, pw_salt, created_at) VALUES (?1, ?2, ?3, ?4)').bind(email, hash, salt, Date.now()).run();
+    const on = await approvalOn(env), status = on && !adminList(env).includes(email) ? 'pending' : 'approved';
+    const r = await env.DB.prepare('INSERT INTO users (email, pw_hash, pw_salt, created_at, status, email_verified) VALUES (?1, ?2, ?3, ?4, ?5, 0)').bind(email, hash, salt, Date.now(), status).run();
     const id = r.meta.last_row_id;
-    return json({ ok: true, user: publicUser({ email, pro_until: 0, has_pw: 1 }) }, 200, { 'set-cookie': await newSession(env, id) });
+    await startVerify(env, ctx, id, email); // 管理員要等信箱驗證後才通知（避免用別人的信箱亂註冊）
+    return json({ ok: true, user: publicUser({ email, pro_until: 0, has_pw: 1, status, email_verified: 0 }, env), verify_sent: true }, 200, { 'set-cookie': await newSession(env, id) });
   }
   if (path === '/api/login') {
     if (await limited(ctx, request, 'login', 20, 900)) return err('嘗試太多次，請 15 分鐘後再試', 429);
@@ -136,7 +181,8 @@ async function api(request, env, ctx) {
     if (!u || !u.pw_hash) { await hashPw(pw || 'x'); return err('Email 或密碼不正確', 401); }
     const { hash } = await hashPw(pw, u.pw_salt);
     if (!safeEq(hash, u.pw_hash)) return err('Email 或密碼不正確', 401);
-    return json({ ok: true, user: publicUser({ ...u, has_pw: 1 }) }, 200, { 'set-cookie': await newSession(env, u.id) });
+    if (u.status === 'disabled') return err('這個帳號已停用，如有疑問請來信聯絡', 403);
+    return json({ ok: true, user: publicUser({ ...u, has_pw: 1, google: !!u.google_sub }, env) }, 200, { 'set-cookie': await newSession(env, u.id) });
   }
   if (path === '/api/google') {
     if (!env.GOOGLE_CLIENT_ID) return err('尚未啟用 Google 登入', 404);
@@ -148,9 +194,20 @@ async function api(request, env, ctx) {
     if (info.aud !== env.GOOGLE_CLIENT_ID || !['accounts.google.com', 'https://accounts.google.com'].includes(info.iss) || String(info.email_verified) !== 'true' || +info.exp * 1000 < Date.now()) return err('Google 驗證失敗', 401);
     const email = String(info.email).toLowerCase();
     let u = await env.DB.prepare('SELECT * FROM users WHERE google_sub = ?1 OR email = ?2 ORDER BY google_sub IS NULL LIMIT 1').bind(info.sub, email).first();
-    if (!u) { const ins = await env.DB.prepare('INSERT INTO users (email, google_sub, created_at) VALUES (?1, ?2, ?3)').bind(email, info.sub, Date.now()).run(); u = { id: ins.meta.last_row_id, email, pro_until: 0 }; }
-    else if (!u.google_sub) await env.DB.prepare('UPDATE users SET google_sub = ?1 WHERE id = ?2').bind(info.sub, u.id).run();
-    return json({ ok: true, user: publicUser(u) }, 200, { 'set-cookie': await newSession(env, u.id) });
+    if (!u) {
+      const on = await approvalOn(env), status = on && !adminList(env).includes(email) ? 'pending' : 'approved';
+      const ins = await env.DB.prepare('INSERT INTO users (email, google_sub, created_at, status, email_verified) VALUES (?1, ?2, ?3, ?4, 1)').bind(email, info.sub, Date.now(), status).run();
+      u = { id: ins.meta.last_row_id, email, pro_until: 0, status, email_verified: 1, google_sub: info.sub };
+      notifyAdmins(env, ctx, { email, google: true }, on);
+    } else {
+      if (u.status === 'disabled') return err('這個帳號已停用，如有疑問請來信聯絡', 403);
+      // Google 已確認這個信箱屬於本人
+      const firstVerify = !u.email_verified;
+      await env.DB.prepare('UPDATE users SET google_sub = COALESCE(google_sub, ?1), email_verified = 1 WHERE id = ?2').bind(info.sub, u.id).run();
+      if (firstVerify && u.status === 'pending') notifyAdmins(env, ctx, { email, google: true }, true);
+      u = { ...u, email_verified: 1, google_sub: info.sub };
+    }
+    return json({ ok: true, user: publicUser({ ...u, has_pw: !!u.pw_hash }, env) }, 200, { 'set-cookie': await newSession(env, u.id) });
   }
   if (path === '/api/logout') {
     const token = getCookie(request, cookieName(env));
@@ -160,8 +217,15 @@ async function api(request, env, ctx) {
 
   // ---- 以下需要登入 ----
   const u = await currentUser(env, request);
-  if (path.startsWith('/api/admin/')) return admin(request, env, path);
+  if (path.startsWith('/api/admin/')) return admin(request, env, ctx, path, url, u);
   if (!u) return err('請先登入', 401);
+
+  if (path === '/api/verify/resend') {
+    if (u.email_verified) return json({ ok: true, already: true });
+    if (await limited(ctx, request, 'vr', 5, 3600)) return err('寄太多次了，請稍後再試', 429);
+    await startVerify(env, ctx, u.id, u.email);
+    return json({ ok: true });
+  }
 
   if (path === '/api/password') {
     const b = await body(request); const pw = String(b.password || '');
@@ -216,21 +280,69 @@ async function payNotify(request, env, browser) {
 }
 
 // 管理：手動開通（例如銀行轉帳）。Authorization: Bearer ADMIN_TOKEN
-async function admin(request, env, path) {
+// 管理：管理員登入後台（ADMIN_EMAILS），或用 Authorization: Bearer ADMIN_TOKEN 呼叫
+const STATUSES = ['pending', 'approved', 'rejected', 'disabled'];
+async function admin(request, env, ctx, path, url, me) {
   const auth = request.headers.get('authorization') || '';
-  if (!env.ADMIN_TOKEN || !safeEq(auth, `Bearer ${env.ADMIN_TOKEN}`)) return err('未授權', 401);
-  if (path === '/api/admin/grant' && request.method === 'POST') {
+  const byToken = !!env.ADMIN_TOKEN && safeEq(auth, `Bearer ${env.ADMIN_TOKEN}`);
+  if (!byToken && !isAdmin(env, me)) return err(me ? '沒有管理權限' : '請先登入', me ? 403 : 401);
+  const m = request.method;
+  if (path === '/api/admin/grant' && m === 'POST') {
     const b = await body(request); const email = String(b.email || '').trim().toLowerCase(), days = Math.round(+b.days || 0);
     if (!days || Math.abs(days) > 3650) return err('天數不正確');
     const u = await env.DB.prepare('SELECT id FROM users WHERE email = ?1').bind(email).first(); if (!u) return err('找不到這個會員', 404);
     const until = days > 0 ? await grantPro(env, u.id, days) : (await env.DB.prepare('UPDATE users SET pro_until = 0 WHERE id = ?1').bind(u.id).run(), 0);
     return json({ ok: true, email, pro_until: until });
   }
-  if (path === '/api/admin/stats' && request.method === 'GET') {
+  if (path === '/api/admin/stats' && m === 'GET') {
     const now = Date.now();
-    const r = await env.DB.prepare('SELECT (SELECT COUNT(*) FROM users) AS users, (SELECT COUNT(*) FROM users WHERE pro_until > ?1) AS pro, (SELECT COUNT(*) FROM orders WHERE status = \'paid\' AND mode = \'prod\') AS paid_orders, (SELECT COALESCE(SUM(amount),0) FROM orders WHERE status = \'paid\' AND mode = \'prod\') AS revenue').bind(now).first();
+    const r = await env.DB.prepare("SELECT (SELECT COUNT(*) FROM users) AS users, (SELECT COUNT(*) FROM users WHERE pro_until > ?1) AS pro, (SELECT COUNT(*) FROM users WHERE status = 'pending') AS pending, (SELECT COUNT(*) FROM orders WHERE status = 'paid' AND mode = 'prod') AS paid_orders, (SELECT COALESCE(SUM(amount),0) FROM orders WHERE status = 'paid' AND mode = 'prod') AS revenue").bind(now).first();
     return json({ ok: true, ...r });
   }
+  if (path === '/api/admin/users' && m === 'GET') {
+    const st = url.searchParams.get('status') || 'pending', q = (url.searchParams.get('q') || '').trim().toLowerCase().slice(0, 100);
+    const ver = url.searchParams.get('verified'), via = url.searchParams.get('via');
+    const page = Math.max(1, Math.min(1000, +url.searchParams.get('page') || 1)), size = 50;
+    const w = [], args = [];
+    if (STATUSES.includes(st)) { args.push(st); w.push(`status = ?${args.length}`); }
+    if (q) { args.push(`%${q.replace(/[%_\\]/g, (c) => '\\' + c)}%`); w.push(`email LIKE ?${args.length} ESCAPE '\\'`); }
+    if (ver === '1' || ver === '0') { args.push(+ver); w.push(`email_verified = ?${args.length}`); }
+    if (via === 'google') w.push('google_sub IS NOT NULL'); else if (via === 'email') w.push('google_sub IS NULL');
+    const where = w.length ? 'WHERE ' + w.join(' AND ') : '';
+    const total = (await env.DB.prepare(`SELECT COUNT(*) AS n FROM users ${where}`).bind(...args).first()).n;
+    const { results } = await env.DB.prepare(`SELECT id, email, status, email_verified, google_sub IS NOT NULL AS google, pw_hash IS NOT NULL AS has_pw, created_at, last_login, reviewed_at, pro_until FROM users ${where} ORDER BY created_at DESC LIMIT ${size} OFFSET ${(page - 1) * size}`).bind(...args).all();
+    const counts = Object.fromEntries(STATUSES.map((s) => [s, 0])); let all = 0;
+    for (const r of (await env.DB.prepare('SELECT status, COUNT(*) AS n FROM users GROUP BY status').all()).results) { counts[r.status] = r.n; all += r.n; }
+    counts.all = all;
+    return json({ ok: true, users: results.map((r) => ({ ...r, google: !!r.google, has_pw: !!r.has_pw, email_verified: !!r.email_verified, admin: adminList(env).includes(r.email) })), total, page, size, counts });
+  }
+  if (path === '/api/admin/review' && m === 'POST') {
+    const b = await body(request);
+    const ids = (Array.isArray(b.ids) ? b.ids : []).map(Number).filter((n) => Number.isInteger(n) && n > 0).slice(0, 200);
+    const act = String(b.action || ''), to = { approve: 'approved', reject: 'rejected', disable: 'disabled', enable: 'approved', pending: 'pending' }[act];
+    if (!ids.length || !to) return err('請選擇會員與動作');
+    const rows = (await env.DB.prepare(`SELECT id, email, status, email_verified FROM users WHERE id IN (${ids.map(() => '?').join(',')})`).bind(...ids).all()).results;
+    let changed = 0, mailed = 0;
+    for (const r of rows) {
+      if (me && r.email === me.email && to !== 'approved') continue; // 不能停用或拒絕自己
+      if (r.status === to) continue;
+      await env.DB.prepare('UPDATE users SET status = ?1, reviewed_at = ?2 WHERE id = ?3').bind(to, Date.now(), r.id).run();
+      if (to === 'disabled') await env.DB.prepare('DELETE FROM sessions WHERE user_id = ?1').bind(r.id).run();
+      changed++;
+      if (b.notify !== false && act === 'approve') { ctx.waitUntil(mailApproved(env, r.email)); mailed++; }
+      if (b.notify === true && act === 'reject') { ctx.waitUntil(mailRejected(env, r.email)); mailed++; }
+    }
+    return json({ ok: true, changed, mailed });
+  }
+  if (path === '/api/admin/settings') {
+    if (m === 'POST') {
+      const b = await body(request);
+      if (typeof b.approval_required === 'boolean') await setSetting(env, 'approval_required', b.approval_required ? 'on' : 'off');
+    }
+    return json({ ok: true, approval_required: await approvalOn(env), mail_ready: !!env.RESEND_API_KEY, mail_from: env.MAIL_FROM || 'noreply@houlala.win',
+      mail_last_ok: await getSetting(env, 'mail_last_ok', null), mail_last_error: await getSetting(env, 'mail_last_error', null), admins: adminList(env), google_login: !!env.GOOGLE_CLIENT_ID });
+  }
+  if (path === '/api/admin/dev-mail' && m === 'GET' && env.DEV_MAIL_LOG === '1') return json({ ok: true, mail: JSON.parse(await getSetting(env, 'dev_last_mail', 'null')) });
   return err('找不到這個 API', 404);
 }
 

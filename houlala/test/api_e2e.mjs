@@ -32,7 +32,7 @@ r = await call('/api/me'); ok(r.j.user.plan === 'pro', '付款後變付費會員
 const until1 = r.j.user.pro_until; ok(Math.abs(until1 - Date.now() - 365 * 864e5) < 6e4, '效期一年');
 await notify(); r = await call('/api/me'); ok(r.j.user.pro_until === until1, '重複通知不重複加天數');
 r = await call('/api/orders'); ok(r.j.orders[0].status === 'paid', '訂單紀錄為已付款');
-r = await call('/api/admin/grant', { email, days: 30 }); ok(r.s === 401, '沒有管理密碼不能開通');
+r = await call('/api/admin/grant', { email, days: 30 }); ok(r.s === 401 || r.s === 403, '沒有管理密碼不能開通');
 r = await call('/api/admin/grant', { email, days: 30 }, { authorization: 'Bearer dev-admin-token' }); ok(r.s === 200 && r.j.pro_until > until1, '管理員手動加天數');
 r = await call('/api/password', { old: 'password123', password: 'newpassword9' }); ok(r.s === 200, '變更密碼');
 await call('/api/logout', {}); r = await call('/api/login', { email, password: 'newpassword9' }); ok(r.s === 200, '新密碼可登入');

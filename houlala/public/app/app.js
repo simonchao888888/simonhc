@@ -1061,6 +1061,7 @@ $('#asrBtn').addEventListener('click', async () => {
   if (asrBusy) { asrCancel = true; $('#asrBtn').textContent = '停止中…'; return; }
   if (!segs.length) { toast('請先加入影片'); return; }
   if (!HL.user) { HL.openAuth('register', '免費註冊就能使用自動辨識字幕。'); return; }
+  if (HL.needApproved('自動辨識字幕')) return;
   const P = plan();
   if (MODELS[S.model].pro && !P.pro) { needPro('高精準模式是付費功能。'); return; }
   asrBusy = true; asrCancel = false; $('#asrBtn').textContent = '停止辨識'; $('#asrNote').textContent = '';
@@ -1372,7 +1373,7 @@ cmp.addEventListener('contextmenu', (e) => e.preventDefault());
 HL.onChange((u) => {
   const P = plan();
   $('#acctBtn').textContent = u ? (P.pro ? '付費會員' : HL.payOff() ? '會員' : '升級') : '登入';
-  $('#planTag').textContent = !u ? '未登入・可先試剪，匯出前免費註冊' : P.pro ? '付費會員・影片不上傳' : '免費會員・影片不上傳';
+  $('#planTag').textContent = !u ? '未登入・可先試剪，匯出前免費註冊' : u.status !== 'approved' ? `帳號${HL.STATUS[u.status] || '審核中'}・可先試剪` : P.pro ? '付費會員・影片不上傳' : '免費會員・影片不上傳';
   if (!P.pro) { if (S.q === 1080) S.q = 720; }
   syncUI();
 });
@@ -1396,6 +1397,7 @@ async function makeSink() {
 $('#exportBtn').addEventListener('click', async () => {
   if (!segs.length || exporting) return;
   if (!HL.user) { HL.openAuth('register', '免費註冊就能匯出影片，只要 10 秒。'); return; }
+  if (HL.needApproved('匯出影片')) return;
   const used = proUsed(); if (used.length) { needPro(`這支影片用到付費功能：${used.join('、')}。升級後即可匯出，或先移除這些設定。`); return; }
   const mime = pickMime();
   if (mime === null || !cv.captureStream) { toast('這個瀏覽器不支援匯出，請用最新版 Chrome 或 Safari', 4000); return; }

@@ -2,7 +2,11 @@
 (() => {
 const $ = (s) => document.querySelector(s);
 const d = (ms) => { const t = new Date(ms); return `${t.getFullYear()}/${t.getMonth() + 1}/${t.getDate()}`; };
-const q = new URLSearchParams(location.search).get('pay');
+const qs = new URLSearchParams(location.search), q = qs.get('pay'), vq = qs.get('verify');
+if (vq) {
+  $('#payMsg').innerHTML = vq === 'ok' ? '<div class="box" style="background:#173b2a;color:#8ff0bf;border:0">Email 確認完成！</div>' : '<div class="box" style="background:#3a1717;color:#ffb4b4;border:0">確認連結無效或已過期，請登入後重寄確認信。</div>';
+  history.replaceState(null, '', location.pathname);
+}
 const MSG = {
   ok: ['付款成功，付費會員已開通！', '#173b2a', '#8ff0bf'],
   waiting: ['已取得繳費資訊（ATM／超商），完成繳費後會自動開通。', '#13283a', '#9fd0ff'],
@@ -25,6 +29,11 @@ async function orders() {
 }
 HL.onChange((u) => {
   if (!u) return;
+  $('#adminLink').hidden = !u.is_admin;
+  const st = { approved: ['已開通，可以匯出影片、使用自動字幕', '#8ff0bf'], pending: ['審核中：管理員同意後會寄 Email 通知你，審核前可以先試剪', '#f3d48a'], rejected: ['會員申請未通過，如有疑問請來信聯絡', '#ffb4b4'] }[u.status] || ['', '#fff'];
+  $('#stBox').innerHTML = `<p style="font-size:16px;font-weight:800;color:${st[1]}">${HL.STATUS[u.status] || ''}</p><p class="note">${st[0]}</p>` +
+    (u.email_verified ? '<p class="note">Email：已確認</p>' : '<p class="note">Email：尚未確認，請到信箱點開確認信（也看一下垃圾郵件匣）。 <button class="btn" id="resend" style="margin-top:6px">重寄確認信</button></p>');
+  const rs = document.getElementById('resend'); if (rs) rs.onclick = async () => { rs.disabled = true; try { await HL.api('/api/verify/resend', {}); rs.textContent = '已重寄，請查看信箱'; } catch (e) { rs.textContent = e.message; } };
   $('#planName').textContent = u.plan === 'pro' ? '付費會員' : '免費會員';
   $('#planUntil').textContent = u.plan === 'pro' ? `有效期限到 ${d(u.pro_until)}（到期不會自動扣款）` : (HL.payOff() ? '目前開放免費功能，進階功能尚未開放。' : '升級後可合併 20 分鐘影片、文字快剪、1080p 無浮水印匯出等功能。');
   $('#pwOld').hidden = !u.has_password;
