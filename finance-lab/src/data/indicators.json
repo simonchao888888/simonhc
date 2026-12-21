@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-21T14:57:29+08:00",
+ "updated_at": "2026-12-22T03:41:08+08:00",
  "items": [
   {
    "id": "fed_target",
@@ -130,7 +130,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-21T14:57:06+08:00",
+   "fetched_at": "2026-12-22T03:40:47+08:00",
    "revisions": [],
    "stale": false
   },
@@ -218,7 +218,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-21T14:57:08+08:00",
+   "fetched_at": "2026-12-22T03:40:50+08:00",
    "revisions": [],
    "stale": false
   },
@@ -382,7 +382,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-21T14:57:08+08:00",
+   "fetched_at": "2026-12-22T03:40:50+08:00",
    "revisions": [],
    "stale": false
   },
@@ -549,7 +549,7 @@
    "fetched_at": "2026-12-19T00:04:49+08:00",
    "revisions": [],
    "stale": false,
-   "error_at": "2026-12-21T14:57:08+08:00",
+   "error_at": "2026-12-22T03:40:51+08:00",
    "note": "最新一次擷取失敗，顯示上一次成功取得的資料。"
   },
   {
@@ -712,7 +712,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-21T14:57:08+08:00",
+   "fetched_at": "2026-12-22T03:40:51+08:00",
    "revisions": [],
    "stale": false
   },
@@ -876,7 +876,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-21T14:57:08+08:00",
+   "fetched_at": "2026-12-22T03:40:51+08:00",
    "revisions": [],
    "stale": false
   },
@@ -1042,7 +1042,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-21T14:57:08+08:00",
+   "fetched_at": "2026-12-22T03:40:51+08:00",
    "revisions": [],
    "stale": false
   },
@@ -1206,7 +1206,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-21T14:57:17+08:00",
+   "fetched_at": "2026-12-22T03:40:58+08:00",
    "revisions": [],
    "stale": false
   },
@@ -1389,7 +1389,7 @@
    "stale": false,
    "error_at": "2026-12-19T20:31:10+08:00",
    "note": "新聞列表第一頁沒有新的『五大銀行新承做放款』新聞稿，沿用最近一期官方數值",
-   "checked_at": "2026-12-21T14:57:18+08:00"
+   "checked_at": "2026-12-22T03:40:59+08:00"
   },
   {
    "id": "tw_mortgage_balance",
@@ -1551,7 +1551,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-21T14:57:20+08:00",
+   "fetched_at": "2026-12-22T03:41:01+08:00",
    "revisions": [],
    "stale": false
   },
@@ -1567,8 +1567,8 @@
    "release": "每個台北外匯市場營業日收盤後更新",
    "series_code": "央行 OpenData FTDOpenData_Day（備援 FRED DEXTAUS）",
    "source_url": "https://data.gov.tw/dataset/7232",
-   "value": 33.105,
-   "period": "2026-12-18",
+   "value": 33.032,
+   "period": "2026-12-21",
    "history": [
     {
      "date": "2024-01-31",
@@ -1711,12 +1711,12 @@
      "v": 32.946
     },
     {
-     "date": "2026-12-18",
-     "v": 33.105
+     "date": "2026-12-21",
+     "v": 33.032
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-21T14:57:23+08:00",
+   "fetched_at": "2026-12-22T03:41:03+08:00",
    "revisions": [],
    "stale": false
   },
@@ -1883,7 +1883,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-21T14:57:23+08:00",
+   "fetched_at": "2026-12-22T03:41:03+08:00",
    "revisions": [],
    "stale": false
   },
@@ -2050,7 +2050,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-21T14:57:23+08:00",
+   "fetched_at": "2026-12-22T03:41:03+08:00",
    "revisions": [],
    "stale": false
   },
@@ -2217,7 +2217,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-21T14:57:23+08:00",
+   "fetched_at": "2026-12-22T03:41:03+08:00",
    "revisions": [],
    "stale": false
   },
@@ -2383,7 +2383,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-21T14:57:23+08:00",
+   "fetched_at": "2026-12-22T03:41:03+08:00",
    "revisions": [],
    "stale": false
   },
@@ -2549,7 +2549,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-21T14:57:23+08:00",
+   "fetched_at": "2026-12-22T03:41:03+08:00",
    "revisions": [],
    "stale": false
   },
@@ -2715,7 +2715,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-21T14:57:23+08:00",
+   "fetched_at": "2026-12-22T03:41:03+08:00",
    "revisions": [],
    "stale": false
   },
@@ -2731,7 +2731,7 @@
    "release": "紐約聯準銀行每營業日 09:00（美東）公布前一營業日數值",
    "series_code": "NY Fed EFFR（備援 FRED EFFR）",
    "value": 4.14,
-   "period": "2026-12-17",
+   "period": "2026-12-18",
    "history": [
     {
      "date": "2025-12-31",
@@ -2782,12 +2782,12 @@
      "v": 3.89
     },
     {
-     "date": "2026-12-17",
+     "date": "2026-12-18",
      "v": 4.14
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-21T14:57:23+08:00",
+   "fetched_at": "2026-12-22T03:41:03+08:00",
    "revisions": [],
    "stale": false
   },
@@ -2954,7 +2954,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-21T14:57:23+08:00",
+   "fetched_at": "2026-12-22T03:41:03+08:00",
    "revisions": [],
    "stale": false
   },
@@ -3120,7 +3120,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-21T14:57:25+08:00",
+   "fetched_at": "2026-12-22T03:41:05+08:00",
    "revisions": [],
    "stale": false
   },
@@ -3286,7 +3286,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-21T14:57:26+08:00",
+   "fetched_at": "2026-12-22T03:41:06+08:00",
    "revisions": [],
    "stale": false
   },
@@ -3452,7 +3452,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-21T14:57:27+08:00",
+   "fetched_at": "2026-12-22T03:41:07+08:00",
    "revisions": [],
    "stale": false
   },
@@ -3618,7 +3618,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-21T14:57:29+08:00",
+   "fetched_at": "2026-12-22T03:41:08+08:00",
    "revisions": [],
    "stale": false
   }

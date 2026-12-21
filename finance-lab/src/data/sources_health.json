@@ -1,20 +1,20 @@
 {
  "fred_csv": {
   "last_success_at": "2026-12-19T08:49:32+08:00",
-  "last_error_at": "2026-12-21T14:57:08+08:00",
-  "retry_count": 22,
+  "last_error_at": "2026-12-22T03:40:51+08:00",
+  "retry_count": 24,
   "health_status": "down",
   "last_error": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=PCEPI&cosd=2020-01-01 → HTTP 403"
  },
  "cbc_rates_page": {
-  "last_success_at": "2026-12-21T14:57:08+08:00",
+  "last_success_at": "2026-12-22T03:40:50+08:00",
   "last_error_at": null,
   "retry_count": 0,
   "health_status": "healthy",
   "last_error": null
  },
  "fed_press_all": {
-  "last_success_at": "2026-12-22T03:33:14+08:00",
+  "last_success_at": "2026-12-22T03:41:17+08:00",
   "last_error_at": "2026-12-17T15:24:42+08:00",
   "retry_count": 0,
   "health_status": "healthy",
@@ -22,7 +22,7 @@
   "last_items": 20
  },
  "fed_monetary": {
-  "last_success_at": "2026-12-22T03:33:14+08:00",
+  "last_success_at": "2026-12-22T03:41:17+08:00",
   "last_error_at": null,
   "retry_count": 0,
   "health_status": "healthy",
@@ -30,7 +30,7 @@
   "last_items": 15
  },
  "cbc_press": {
-  "last_success_at": "2026-12-22T03:33:16+08:00",
+  "last_success_at": "2026-12-22T03:41:18+08:00",
   "last_error_at": "2026-12-19T20:31:10+08:00",
   "retry_count": 0,
   "health_status": "healthy",
@@ -39,14 +39,14 @@
  },
  "fsc_news": {
   "last_success_at": "2026-12-18T16:30:13+08:00",
-  "last_error_at": "2026-12-22T03:33:18+08:00",
-  "retry_count": 11,
+  "last_error_at": "2026-12-22T03:41:20+08:00",
+  "retry_count": 12,
   "health_status": "down",
   "last_error": "https://www.fsc.gov.tw/RSS/Messages?serno=201202290009&language=chinese → HTTP 403 ｜ https://www.fsc.gov.tw/ch/home.jsp?id=96&parentpath=0,2 → HTTP 403",
   "last_items": 15
  },
  "ecb_press": {
-  "last_success_at": "2026-12-22T03:33:18+08:00",
+  "last_success_at": "2026-12-22T03:41:21+08:00",
   "last_error_at": null,
   "retry_count": 0,
   "health_status": "healthy",
@@ -54,35 +54,35 @@
   "last_items": 15
  },
  "dgbas_opendata": {
-  "last_success_at": "2026-12-21T14:57:17+08:00",
+  "last_success_at": "2026-12-22T03:40:58+08:00",
   "last_error_at": null,
   "retry_count": 0,
   "health_status": "healthy",
   "last_error": null
  },
  "datagov_consumer_loans": {
-  "last_success_at": "2026-12-21T14:57:20+08:00",
+  "last_success_at": "2026-12-22T03:41:01+08:00",
   "last_error_at": null,
   "retry_count": 0,
   "health_status": "healthy",
   "last_error": null
  },
  "cbc_opendata_csv": {
-  "last_success_at": "2026-12-21T14:57:29+08:00",
+  "last_success_at": "2026-12-22T03:41:08+08:00",
   "last_error_at": null,
   "retry_count": 0,
   "health_status": "healthy",
   "last_error": null
  },
  "cbc_fx_api": {
-  "last_success_at": "2026-12-21T14:57:23+08:00",
+  "last_success_at": "2026-12-22T03:41:03+08:00",
   "last_error_at": null,
   "retry_count": 0,
   "health_status": "healthy",
   "last_error": null
  },
  "treasury_csv": {
-  "last_success_at": "2026-12-21T14:57:06+08:00",
+  "last_success_at": "2026-12-22T03:40:47+08:00",
   "last_error_at": null,
   "retry_count": 0,
   "health_status": "healthy",
@@ -90,7 +90,7 @@
   "last_items": 2741
  },
  "bls_api": {
-  "last_success_at": "2026-12-21T14:57:08+08:00",
+  "last_success_at": "2026-12-22T03:40:50+08:00",
   "last_error_at": null,
   "retry_count": 0,
   "health_status": "healthy",
@@ -98,7 +98,7 @@
   "last_items": 175
  },
  "nyfed_api": {
-  "last_success_at": "2026-12-21T14:57:23+08:00",
+  "last_success_at": "2026-12-22T03:41:03+08:00",
   "last_error_at": null,
   "retry_count": 0,
   "health_status": "healthy",
@@ -106,7 +106,7 @@
   "last_items": 260
  },
  "ecb_data": {
-  "last_success_at": "2026-12-21T14:57:33+08:00",
+  "last_success_at": "2026-12-22T03:41:14+08:00",
   "last_error_at": null,
   "retry_count": 0,
   "health_status": "healthy",
@@ -114,7 +114,7 @@
   "last_items": 23
  },
  "boe_iadb": {
-  "last_success_at": "2026-12-21T14:57:33+08:00",
+  "last_success_at": "2026-12-22T03:41:15+08:00",
   "last_error_at": null,
   "retry_count": 0,
   "health_status": "healthy",
@@ -123,14 +123,14 @@
  },
  "rba_csv": {
   "last_success_at": "2026-12-19T22:21:32+08:00",
-  "last_error_at": "2026-12-21T14:57:35+08:00",
-  "retry_count": 2,
-  "health_status": "degraded",
+  "last_error_at": "2026-12-22T03:41:16+08:00",
+  "retry_count": 3,
+  "health_status": "down",
   "last_error": "RBA F1.1 欄 1 的數值不像現金利率目標（例：('2026-11-30', 4.83)），拒用以免顯示錯誤數字",
   "last_items": 45
  },
  "boc_valet": {
-  "last_success_at": "2026-12-21T14:57:35+08:00",
+  "last_success_at": "2026-12-22T03:41:17+08:00",
   "last_error_at": null,
   "retry_count": 0,
   "health_status": "healthy",
