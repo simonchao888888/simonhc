@@ -3931,5 +3931,59 @@
     "sources": 23
    }
   }
+ },
+ {
+  "at": "2026-12-21T14:57:35+08:00",
+  "stage": "indicators",
+  "day": "2026-12-21",
+  "ok": true,
+  "results": {
+   "indicators": {
+    "ok": 22,
+    "bad": 1
+   }
+  }
+ },
+ {
+  "at": "2026-12-21T14:57:45+08:00",
+  "stage": "events",
+  "day": "2026-12-21",
+  "ok": true,
+  "results": {
+   "events": {
+    "green": 0,
+    "yellow": 0,
+    "red": 0,
+    "ai": 0,
+    "backfill": 0
+   },
+   "media": {
+    "events": 95,
+    "themes": {
+     "policy": 61,
+     "insurance": 2,
+     "banking": 20,
+     "bonds": 3,
+     "stocks": 6,
+     "tech": 1,
+     "realestate": 2
+    },
+    "changed": true
+   }
+  }
+ },
+ {
+  "at": "2026-12-21T15:03:10+08:00",
+  "stage": "banks",
+  "day": "2026-12-21",
+  "ok": true,
+  "results": {
+   "banks": {
+    "unchanged": 0,
+    "changed": 0,
+    "error": 7,
+    "new": 62
+   }
+  }
  }
 ]
