@@ -2,7 +2,7 @@
 from __future__ import annotations
 import csv, html, io, json, re, urllib.parse
 import xml.etree.ElementTree as ET
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from .common import TW
 
@@ -39,9 +39,12 @@ def rss(raw: bytes) -> list[dict]:
     for it in root.iter("item"):
         d = it.findtext("pubDate") or it.findtext("{http://purl.org/dc/elements/1.1/}date")
         try:
-            pub = to_tw(parsedate_to_datetime(d)) if d and not re.match(r"\d{4}-", d) else to_tw(datetime.fromisoformat(d.replace("Z", "+00:00")))
+            pub = to_tw(parsedate_to_datetime(d)) if d and not re.match(r"\d{4}[-/]", d) else to_tw(datetime.fromisoformat(d.replace("Z", "+00:00").replace("/", "-")))
         except Exception:
-            continue
+            m = re.match(r"(\d{4})[/-](\d{1,2})[/-](\d{1,2})", (d or "").strip())  # 金管會 RSS 等：2026/12/18 或 2026/12/18 10:00
+            if not m:
+                continue
+            pub = to_tw(datetime(int(m[1]), int(m[2]), int(m[3]), 12, tzinfo=timezone(timedelta(hours=8))))
         items.append({"title": clean(it.findtext("title")), "url": (it.findtext("link") or "").strip(), "published": pub.isoformat(), "summary": clean(it.findtext("description"))[:600]})
     for e in root.findall("a:entry", ns):
         link = e.find("a:link", ns)

@@ -68,6 +68,12 @@ class TestPreview:
         for n in (v['kpi']['records'], v['kpi']['registry_units'], v['kpi']['judicial_cases']):
             assert f'>{n:,}<' in h, n
         assert '年份未知' in h and '不能再相加' in h
+        # V7 四項核心統計：全部收錄、已確認住宅相關、交易揭露、縣市索引（由資料計算，不寫死）
+        k = re.findall(r'<a class="kc" href="[^"]+"><small>([^<]+)</small><span class="kv"><b class="num">([\d,]+)</b>', h)
+        assert [t for t, _ in k] == ['全部收錄紀錄', '已確認住宅相關', '交易揭露紀錄', '縣市索引'], k
+        assert [int(n.replace(',', '')) for _, n in k] == [v['kpi']['records'], v['kpi']['residential'], v['kpi']['registry_units'], 22], k
+        # 首屏地圖：22 縣市都有統計標記與真實行政區界，並標示「非事故位置」
+        assert h.count('<g class="mk" data-code=') == 22 and h.count('<path class="cty" data-code=') == 22 and '非事故位置' in h
 
     def test_map_and_stats_defer_heavy_libraries(self):
         """手機載入速度：地圖頁首屏是靜態分色預覽圖；MapLibre、ECharts 不放在 <script> 標籤，畫面出來後才由 map.js／stats.js 載入。"""
@@ -88,7 +94,8 @@ class TestPreview:
         for f in pages[:400] + [PREV / 'index.html', PREV / 'legal/index.html', PREV / 'disclosures/index.html']:
             h = f.read_text(encoding='utf-8')
             assert 'name="robots" content="noindex' in h, f
-            assert 'class="hcbar"' in h and 'by SIMON HC ASSET' in h, f
+            # V7：母品牌入口整合在頁首（by SIMON HC ASSET → 品牌中心），旗下品牌列在頁尾與選單
+            assert 'class="byhc" href="/brands/"' in h and 'by SIMON HC ASSET' in h and 'class="fbrands"' in h, f
         assert not (PREV / 'sitemap.xml').exists()
 
     def test_links_resolve(self):

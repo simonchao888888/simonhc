@@ -16,6 +16,12 @@ UA = "SimonFinanceLab/0.1 (+https://finance.simonhc.com/sources/; education; con
 # 只允許向 Source Registry 列出的主機發出請求（SSRF 防護）
 ALLOWED_HOSTS = {urllib.parse.urlparse(s["endpoint"].replace("{series}", "x")).hostname for s in REG["sources"]} | {
     "api.anthropic.com", "api.openai.com", "generativelanguage.googleapis.com"}
+# 銀行 VIP 研究名錄的官方網站（只用於每日變動監測，見 pipeline/banks.py）
+try:
+    _B = json.loads((ROOT / "src" / "data" / "banks.json").read_text(encoding="utf-8"))["banks"]
+    ALLOWED_HOSTS |= {urllib.parse.urlparse(u).hostname for b in _B for u in (b.get("website"), (b.get("vip") or {}).get("source")) if u and u.startswith("https://")}
+except (OSError, ValueError, KeyError):
+    pass
 
 
 def now() -> datetime:
@@ -110,3 +116,9 @@ def fetch(url: str, *, timeout: int = 30, retries: int = 3, accept: str = "*/*",
             last = f"{type(e).__name__}: {e}"
         time.sleep(min(30, 2 ** attempt))
     raise FetchError(f"{url} → {last}")
+
+
+def pct(v: float) -> str:
+    """百分比精確顯示：至少 2 位小數，有第 3 位時保留（2.125 → 2.125%，不四捨五入成 2.13%）。"""
+    r = round(float(v), 3)
+    return f"{r:.3f}%" if abs(round(r * 100) - r * 100) > 1e-6 else f"{r:.2f}%"

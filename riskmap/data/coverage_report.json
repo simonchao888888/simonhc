@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-21T22:49:46+08:00",
- "data_as_of": "2026-12-21",
- "version": "c54cdfb164ab",
+ "generated_at": "2026-12-22T06:52:36+08:00",
+ "data_as_of": "2026-12-22",
+ "version": "e7a7823cfeea",
  "inputs": {
   "official_rows": 1463,
-  "news_items": 829,
+  "news_items": 868,
   "registry_events": 306
  },
  "merged_pairs": [
@@ -87,6 +87,26 @@
   [
    "nfa-P14D17C1",
    "tw-2014-04-liujiao-home-fire"
+  ],
+  [
+   "nfa-G14I10I1",
+   "tw-2014-09-yongkang-fuxing-gas"
+  ],
+  [
+   "nfan-17740",
+   "tw-2025-01-kinmen-jinhu-yangming-fire"
+  ],
+  [
+   "nfan-21974",
+   "tw-2026-09-keelung-zhongchuan-fire"
+  ],
+  [
+   "nfa-E14B13P1",
+   "tw-2014-02-taichung-east-hanxi6-fire"
+  ],
+  [
+   "nfa-S14G16X1",
+   "tw-2014-07-linluo-zhongshan-fire"
   ]
  ],
  "merge_pending": 0,
@@ -101,7 +121,7 @@
    "獨立新聞來源不足 2 家，B 降為 C"
   ]
  },
- "published": 2574,
+ "published": 2608,
  "review_queue": 4,
  "review_reasons": [
   "nfa-H22L09Q1: 未核准事件不得進入公開資料",
@@ -134,9 +154,11 @@
   "高雄市"
  ],
  "years": [
+  1993,
   1998,
   2002,
   2003,
+  2004,
   2005,
   2006,
   2007,
@@ -219,13 +241,13 @@
   "司法資料：待授權確認"
  ],
  "totals": {
-  "events": 2574,
-  "verified": 2299,
+  "events": 2608,
+  "verified": 2326,
   "A": 1767,
-  "B": 532,
-  "C": 275,
+  "B": 559,
+  "C": 282,
   "official": 1461,
-  "news": 836,
+  "news": 876,
   "registry": 306,
   "judicial": 0,
   "deaths_official": 1955,
@@ -233,14 +255,14 @@
   "counties": 22,
   "districts_with_events": 316,
   "districts": 368,
-  "located_road": 1938,
+  "located_road": 1965,
   "located_address": 306,
-  "new_this_month": 2574,
+  "new_this_month": 2608,
   "month": "2026-12",
-  "merged": 20,
-  "view_residential": 1051,
-  "view_unknown_use": 1401,
-  "view_non_residential": 122,
+  "merged": 25,
+  "view_residential": 1084,
+  "view_unknown_use": 1398,
+  "view_non_residential": 126,
   "judicial_cases": 0
  }
 }

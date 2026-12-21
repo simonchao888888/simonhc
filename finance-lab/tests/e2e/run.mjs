@@ -60,7 +60,7 @@ for (const [vp, size] of [['desktop', { width: 1366, height: 900 }], ['mobile', 
   check(`${vp} 進階模式顯示進階學習`, await page.isVisible('.prose .adv'));
   await page.click('button[data-m=m3]');
   check(`${vp} 3 分鐘模式隱藏進階學習`, await page.isHidden('.prose .adv'));
-  if (vp === 'mobile') { await page.goto(BASE + '/'); await page.click('.menu-btn'); check('mobile 選單可展開', await page.isVisible('#nav a[href="/learn/"]')); await page.screenshot({ path: `${OUT}mobile_menu.png` }); }
+  if (vp === 'mobile') { await page.goto(BASE + '/'); await page.click('.menu-btn'); check('mobile 選單可展開', await page.isVisible('#nav a[href="/bank-vip/"]')); await page.screenshot({ path: `${OUT}mobile_menu.png` }); }
   await ctx.close();
 }
 // 訂閱表單：寄信服務尚未開放時顯示「即將開放」並停用；開放時維持可填寫
@@ -69,7 +69,7 @@ for (const open of [false, true]) {
   await c.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.fulfill({ status: 200, body: '' }));
   await c.route('**/api/health', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true, features: { subscribe: open, report: open, crm: open } }) }));
   await pg.goto(BASE + '/'); await pg.waitForTimeout(300);
-  const f = 'form[data-source=home-hero]';
+  const f = 'form[data-source=home-v9]';
   const disabled = await pg.isDisabled(`${f} input[name=email]`), btn = (await pg.textContent(`${f} button`)).trim();
   if (open) check('寄信服務開放時：訂閱表單可填寫', !disabled && btn !== '即將開放', btn);
   else check('名單服務未設定時：訂閱表單顯示即將開放並停用', disabled && btn === '即將開放' && /即將開放/.test(await pg.textContent(`${f} .msg`)), btn);
@@ -86,12 +86,12 @@ for (const open of [false, true]) {
       const m = await pg.evaluate(() => {
         const imgs = [...document.querySelectorAll('main img[data-asset]')];
         const ids = imgs.map((i) => i.dataset.asset);
-        const hero = document.querySelector('.hero2 img');
+        const hero = document.querySelector('.v9-hero img, .hero2 img');
         const pos = (sel) => { const e = document.querySelector(sel); return e ? e.getBoundingClientRect().bottom + scrollY : null; };
         let gap = Infinity; const last = new Map(); ids.forEach((id, i) => { if (id.startsWith('brand-')) return; if (last.has(id)) gap = Math.min(gap, i - last.get(id)); last.set(id, i); });
         return { n: imgs.length, dup: ids.length - new Set(ids).size, gap, noSize: imgs.filter((i) => !i.getAttribute('width') || !i.getAttribute('height')).length,
           ids: [...new Set(ids)], heroPri: hero ? hero.getAttribute('fetchpriority') === 'high' && hero.getAttribute('loading') === 'eager' : null,
-          search: pos('.hero2 .search'), sub: pos('.hero2 form.subform'), vh: innerHeight };
+          search: pos('.v9-hero .v9-search, .hero2 .search'), sub: pos('form.subform'), vh: innerHeight };
       });
       if (path === '/') check(`${vp} 首頁有圖片且完全不重複`, m.n > 0 && m.dup === 0, `${m.n} 張、重複 ${m.dup}`);
       else check(`${vp} ${path} 有圖片；圖片只用配對 80 分以上的候選，候選用完才循環且相鄰不重複（V5.3：準確優先於變化，間隔 ≥ 2；品牌分類插圖不計）`, m.n > 0 && (m.dup === 0 || m.gap >= 2), `${m.n} 張、重複 ${m.dup}、最近間隔 ${m.gap}`);
@@ -100,7 +100,7 @@ for (const open of [false, true]) {
       check(`${vp} ${path} 照片皆列於圖片來源與授權頁`, unlisted.length === 0, unlisted.join(','));
       if (path === '/') {
         check(`${vp} 首頁主視覺優先載入`, m.heroPri === true);
-        check(`${vp} 首頁搜尋與訂閱都在第一屏`, m.search !== null && m.sub !== null && m.search <= m.vh && m.sub <= m.vh, `搜尋 ${Math.round(m.search)}、訂閱 ${Math.round(m.sub)}、視窗 ${m.vh}`);
+        check(`${vp} 首頁搜尋在第一屏、週報訂閱在首頁（V9.2 依 demo.html 母版移至第十二區）`, m.search !== null && m.sub !== null && m.search <= m.vh, `搜尋 ${Math.round(m.search)}、訂閱 ${Math.round(m.sub)}、視窗 ${m.vh}`);
       }
     }
     await c.close();

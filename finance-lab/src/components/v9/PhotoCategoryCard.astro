@@ -1,0 +1,13 @@
+---
+// V9 設計母版 .card：16:9 真實攝影封面（手機 4:3）＋標題、說明、可操作連結；沒有照片時顯示「主題照片待授權確認」，不以線稿或無關照片代替
+import Picture from '../Picture.astro';
+import { byId, credit } from '../../lib/media';
+interface Props { href: string; title: string; desc: string; asset?: any; cta?: string; note?: string }
+const { href, title, desc, cta = '進入', note } = Astro.props;
+const a = typeof Astro.props.asset === 'string' ? byId[Astro.props.asset] : Astro.props.asset;
+---
+<a class="v9-card" href={href}>
+  {a ? <div class="v9-photo"><Picture asset={a} sizes="(max-width:600px) 100vw, (max-width:900px) 50vw, 420px" /><span class="credit">{credit(a)}{note && `・${note}`}</span></div>
+     : <div class="v9-photo" style="display:grid;place-content:center"><span class="v9-note">主題照片待授權確認</span></div>}
+  <div class="body"><h3>{title}</h3><p>{desc}</p><span class="go">{cta} →</span></div>
+</a>

@@ -1,0 +1,7 @@
+---
+// 官方來源與查證日期（全站一致的來源標示）
+interface Props { sources: { title: string; url: string }[]; checked?: string; note?: string }
+const { sources, checked, note } = Astro.props;
+---
+<aside class="v9-source" aria-label="官方來源"><strong>官方來源</strong>{checked && <span class="v9-tag">查證日期 {checked}</span>}
+  <ul>{sources.map((s) => <li><a href={s.url} rel="noopener external" target="_blank">{s.title}</a></li>)}</ul>{note && <p class="v9-note">{note}</p>}</aside>
