@@ -1197,12 +1197,12 @@
       "roster_source": "https://www.cdic.gov.tw/main_ch/docdetail.aspx?docid=1760&pid=9&uid=35",
       "status": "pending",
       "status_label": "待查",
-      "checked": "",
+      "checked": "2026-12-22",
       "vip": {
         "program": null,
         "entry_wan": null,
         "benefits_summary": null,
-        "note": "僅列名錄；尚未查證是否有台灣個人VIP方案",
+        "note": "2026-12-22 查官網：未見個人財富管理貴賓制度",
         "source": null
       },
       "fields": {
@@ -1257,6 +1257,10 @@
         {
           "date": "",
           "change": "匯入 V9 UI Kit 研究種子資料"
+        },
+        {
+          "date": "2026-12-22",
+          "change": "查核官方頁面：2026-12-22 查官網：未見個人財富管理貴賓制度"
         }
       ]
     },
@@ -1269,12 +1273,12 @@
       "roster_source": "https://www.cdic.gov.tw/main_ch/docdetail.aspx?docid=1760&pid=9&uid=35",
       "status": "pending",
       "status_label": "待查",
-      "checked": "",
+      "checked": "2026-12-22",
       "vip": {
         "program": null,
         "entry_wan": null,
         "benefits_summary": null,
-        "note": "僅列名錄；尚未查證是否有台灣個人VIP方案",
+        "note": "2026-12-22 查官網：citibank.com.tw 已導向花旗集團全球網站，未見臺灣個人貴賓理財方案",
         "source": null
       },
       "fields": {
@@ -1329,6 +1333,10 @@
         {
           "date": "",
           "change": "匯入 V9 UI Kit 研究種子資料"
+        },
+        {
+          "date": "2026-12-22",
+          "change": "查核官方頁面：2026-12-22 查官網：citibank.com.tw 已導向花旗集團全球網站，未見臺灣個人貴賓理財方案"
         }
       ]
     },
@@ -1647,13 +1655,13 @@
       "roster_source": "https://www.cdic.gov.tw/main_ch/docdetail.aspx?docid=1760&pid=9&uid=35",
       "status": "pending",
       "status_label": "待查",
-      "checked": "",
+      "checked": "2026-12-22",
       "vip": {
         "program": null,
         "entry_wan": null,
         "benefits_summary": null,
         "note": "僅列名錄；尚未查證是否有台灣個人VIP方案",
-        "source": null
+        "source": "https://www.tcbbank.com.tw/Wealth/I_17.html"
       },
       "fields": {
         "asset_recognition": null,
@@ -1675,7 +1683,14 @@
         "twd_demand": null,
         "twd_time": null,
         "fx_deposit": null,
-        "fx_spread": null,
+        "fx_spread": {
+          "value": "美元結售／結購最高讓 3／2／1 分（臨櫃外幣現鈔每人限 2 萬美元）",
+          "tier": "仟萬尊爵／尊榮／貴賓",
+          "limit": null,
+          "source": "https://www.tcbbank.com.tw/Wealth/I_17.html",
+          "checked": "2026-12-22",
+          "verified": true
+        },
         "fund_fee": null,
         "trust_fee": null,
         "overseas_stock": null,
@@ -1684,14 +1699,35 @@
         "private_banking": null,
         "family_trust": null,
         "succession": null,
-        "interbank_transfer": null,
-        "interbank_atm": null,
+        "interbank_transfer": {
+          "value": "跨行提款＋轉帳合併計算，每月 99／20／5 次免手續費（約定轉帳單筆 200 萬元內）",
+          "tier": "仟萬尊爵／尊榮／貴賓",
+          "limit": "5–99 次／月",
+          "source": "https://www.tcbbank.com.tw/Wealth/I_17.html",
+          "checked": "2026-12-22",
+          "verified": true
+        },
+        "interbank_atm": {
+          "value": "網銀／語音／ATM 跨行提款＋轉帳合併每月免手續費：仟萬尊爵 99／尊榮理財 20／貴賓理財 5 次",
+          "tier": "仟萬尊爵／尊榮／貴賓",
+          "limit": "5–99 次／月",
+          "source": "https://www.tcbbank.com.tw/Wealth/I_17.html",
+          "checked": "2026-12-22",
+          "verified": true
+        },
         "remittance": null,
         "overseas_remittance": null,
         "priority_counter": null,
         "dedicated_service": null,
         "safe_box": null,
-        "airport_transfer": null,
+        "airport_transfer": {
+          "value": "仟萬尊爵：最近一年往來資產 1,000 萬元以上且貢獻度 20 萬元以上，接或送機每年 2 次",
+          "tier": "仟萬尊爵",
+          "limit": "每年 2 次",
+          "source": "https://www.tcbbank.com.tw/Wealth/I_17.html",
+          "checked": "2026-12-22",
+          "verified": true
+        },
         "airport_lounge": null,
         "golf": null,
         "hotel": null,
@@ -1707,8 +1743,13 @@
         {
           "date": "",
           "change": "匯入 V9 UI Kit 研究種子資料"
+        },
+        {
+          "date": "2026-12-22",
+          "change": "逐項核對官方頁面：官方財富管理會員頁：三級跨提跨轉次數、美元讓分與機場接送條件已核對；各級資產門檻頁面未列"
         }
-      ]
+      ],
+      "status_note": "4 個欄位已逐項核對官方頁面；其餘欄位尚未查得"
     },
     {
       "id": "054",
@@ -1940,18 +1981,25 @@
       "roster_source": "https://www.cdic.gov.tw/main_ch/docdetail.aspx?docid=1760&pid=9&uid=35",
       "status": "pending",
       "status_label": "待查",
-      "checked": "",
+      "checked": "2026-12-22",
       "vip": {
         "program": null,
         "entry_wan": null,
         "benefits_summary": null,
         "note": "僅列名錄；尚未查證是否有台灣個人VIP方案",
-        "source": null
+        "source": "https://www.taipeistarbank.com.tw/Wealth/VIPCustomerBenefits"
       },
       "fields": {
         "asset_recognition": null,
         "avg_period": null,
-        "qualify": null,
+        "qualify": {
+          "value": "往來資產：瑞享 30 萬、瑞豐 100 萬、瑞富 300 萬、瑞鑫 1,000 萬元以上",
+          "tier": "瑞享／瑞豐／瑞富／瑞鑫",
+          "limit": null,
+          "source": "https://www.taipeistarbank.com.tw/Wealth/VIPCustomerBenefits",
+          "checked": "2026-12-22",
+          "verified": true
+        },
         "maintain": null,
         "family": null,
         "invite_private": null,
@@ -1977,10 +2025,31 @@
         "private_banking": null,
         "family_trust": null,
         "succession": null,
-        "interbank_transfer": null,
-        "interbank_atm": null,
+        "interbank_transfer": {
+          "value": "自動化跨轉每人每月免手續費：瑞享 3／瑞豐 30／瑞富 50／瑞鑫 99 次",
+          "tier": "瑞享／瑞豐／瑞富／瑞鑫",
+          "limit": "3–99 次／月",
+          "source": "https://www.taipeistarbank.com.tw/Wealth/VIPCustomerBenefits",
+          "checked": "2026-12-22",
+          "verified": true
+        },
+        "interbank_atm": {
+          "value": "自動化跨提每人每月免手續費：瑞享 3／瑞豐 30／瑞富 50／瑞鑫 99 次",
+          "tier": "瑞享／瑞豐／瑞富／瑞鑫",
+          "limit": "3–99 次／月",
+          "source": "https://www.taipeistarbank.com.tw/Wealth/VIPCustomerBenefits",
+          "checked": "2026-12-22",
+          "verified": true
+        },
         "remittance": null,
-        "overseas_remittance": null,
+        "overseas_remittance": {
+          "value": "國外匯款每人每月免手續費或匯出郵電費：瑞豐 1／瑞富 3／瑞鑫 5 次",
+          "tier": "瑞豐／瑞富／瑞鑫",
+          "limit": null,
+          "source": "https://www.taipeistarbank.com.tw/Wealth/VIPCustomerBenefits",
+          "checked": "2026-12-22",
+          "verified": true
+        },
         "priority_counter": null,
         "dedicated_service": null,
         "safe_box": null,
@@ -2000,8 +2069,13 @@
         {
           "date": "",
           "change": "匯入 V9 UI Kit 研究種子資料"
+        },
+        {
+          "date": "2026-12-22",
+          "change": "逐項核對官方頁面：官方 2026 VIP 客戶禮遇圖：四級門檻與跨提跨轉、匯款次數已核對"
         }
-      ]
+      ],
+      "status_note": "4 個欄位已逐項核對官方頁面；其餘欄位尚未查得"
     },
     {
       "id": "102",
@@ -2012,12 +2086,12 @@
       "roster_source": "https://www.cdic.gov.tw/main_ch/docdetail.aspx?docid=1760&pid=9&uid=35",
       "status": "pending",
       "status_label": "待查",
-      "checked": "",
+      "checked": "2026-12-22",
       "vip": {
         "program": null,
         "entry_wan": null,
         "benefits_summary": null,
-        "note": "僅列名錄；尚未查證是否有台灣個人VIP方案",
+        "note": "2026-12-22 查官網：財富管理選單僅有基金／ETF 等商品頁，未見貴賓分級權益",
         "source": null
       },
       "fields": {
@@ -2072,6 +2146,10 @@
         {
           "date": "",
           "change": "匯入 V9 UI Kit 研究種子資料"
+        },
+        {
+          "date": "2026-12-22",
+          "change": "查核官方頁面：2026-12-22 查官網：財富管理選單僅有基金／ETF 等商品頁，未見貴賓分級權益"
         }
       ]
     },
@@ -2322,18 +2400,32 @@
       "roster_source": "https://www.cdic.gov.tw/main_ch/docdetail.aspx?docid=1760&pid=9&uid=35",
       "status": "pending",
       "status_label": "待查",
-      "checked": "",
+      "checked": "2026-12-22",
       "vip": {
         "program": null,
         "entry_wan": null,
         "benefits_summary": null,
         "note": "僅列名錄；尚未查證是否有台灣個人VIP方案",
-        "source": null
+        "source": "https://www.bop.com.tw/api/ArticleFile/69a10ca5-a444-4e50-a413-5130657bed7d"
       },
       "fields": {
-        "asset_recognition": null,
+        "asset_recognition": {
+          "value": "臺外幣存款、信託資產、本行系統理財型保險保費總額",
+          "tier": null,
+          "limit": null,
+          "source": "https://www.bop.com.tw/api/ArticleFile/69a10ca5-a444-4e50-a413-5130657bed7d",
+          "checked": "2026-12-22",
+          "verified": true
+        },
         "avg_period": null,
-        "qualify": null,
+        "qualify": {
+          "value": "往來總資產維持：鑽石理財 500 萬、尊榮理財 300 萬、貴賓理財 100 萬元（含）以上",
+          "tier": "鑽石／尊榮／貴賓",
+          "limit": null,
+          "source": "https://www.bop.com.tw/api/ArticleFile/69a10ca5-a444-4e50-a413-5130657bed7d",
+          "checked": "2026-12-22",
+          "verified": true
+        },
         "maintain": null,
         "family": null,
         "invite_private": null,
@@ -2359,8 +2451,22 @@
         "private_banking": null,
         "family_trust": null,
         "succession": null,
-        "interbank_transfer": null,
-        "interbank_atm": null,
+        "interbank_transfer": {
+          "value": "國內跨行轉帳每月免手續費：貴賓 5／尊榮 10／鑽石 100 次（不含繳費稅）",
+          "tier": "貴賓／尊榮／鑽石",
+          "limit": "5–100 次／月",
+          "source": "https://www.bop.com.tw/api/ArticleFile/69a10ca5-a444-4e50-a413-5130657bed7d",
+          "checked": "2026-12-22",
+          "verified": true
+        },
+        "interbank_atm": {
+          "value": "國內跨行提款每月 30～100 次免手續費，依級別而定",
+          "tier": "依級別",
+          "limit": "30–100 次／月",
+          "source": "https://www.bop.com.tw/api/ArticleFile/69a10ca5-a444-4e50-a413-5130657bed7d",
+          "checked": "2026-12-22",
+          "verified": true
+        },
         "remittance": null,
         "overseas_remittance": null,
         "priority_counter": null,
@@ -2382,8 +2488,13 @@
         {
           "date": "",
           "change": "匯入 V9 UI Kit 研究種子資料"
+        },
+        {
+          "date": "2026-12-22",
+          "change": "逐項核對官方頁面：官方財富管理客戶權益手冊：三級門檻、資產定義與跨行次數已核對"
         }
-      ]
+      ],
+      "status_note": "4 個欄位已逐項核對官方頁面；其餘欄位尚未查得"
     },
     {
       "id": "147",
@@ -2394,12 +2505,12 @@
       "roster_source": "https://www.cdic.gov.tw/main_ch/docdetail.aspx?docid=1760&pid=9&uid=35",
       "status": "pending",
       "status_label": "待查",
-      "checked": "",
+      "checked": "2026-12-22",
       "vip": {
         "program": null,
         "entry_wan": null,
         "benefits_summary": null,
-        "note": "僅列名錄；尚未查證是否有台灣個人VIP方案",
+        "note": "2026-12-22 查官網：財富管理貴賓權益手冊為民國 100 年版，未查得現行門檻",
         "source": null
       },
       "fields": {
@@ -2454,6 +2565,10 @@
         {
           "date": "",
           "change": "匯入 V9 UI Kit 研究種子資料"
+        },
+        {
+          "date": "2026-12-22",
+          "change": "查核官方頁面：2026-12-22 查官網：財富管理貴賓權益手冊為民國 100 年版，未查得現行門檻"
         }
       ]
     },
@@ -3560,12 +3675,12 @@
       "roster_source": "https://www.cdic.gov.tw/main_ch/docdetail.aspx?docid=1760&pid=9&uid=35",
       "status": "pending",
       "status_label": "待查",
-      "checked": "",
+      "checked": "2026-12-22",
       "vip": {
         "program": null,
         "entry_wan": null,
         "benefits_summary": null,
-        "note": "僅列名錄；尚未查證是否有台灣個人VIP方案",
+        "note": "2026-12-22 查官網：未見分級貴賓制度；wmvip 頁為投資開戶活動（基金 0 手續費等）",
         "source": null
       },
       "fields": {
@@ -3620,6 +3735,10 @@
         {
           "date": "",
           "change": "匯入 V9 UI Kit 研究種子資料"
+        },
+        {
+          "date": "2026-12-22",
+          "change": "查核官方頁面：2026-12-22 查官網：未見分級貴賓制度；wmvip 頁為投資開戶活動（基金 0 手續費等）"
         }
       ]
     },
@@ -3632,12 +3751,12 @@
       "roster_source": "https://www.cdic.gov.tw/main_ch/docdetail.aspx?docid=1760&pid=9&uid=35",
       "status": "pending",
       "status_label": "待查",
-      "checked": "",
+      "checked": "2026-12-22",
       "vip": {
         "program": null,
         "entry_wan": null,
         "benefits_summary": null,
-        "note": "僅列名錄；尚未查證是否有台灣個人VIP方案",
+        "note": "2026-12-22 查官網：未見分級貴賓制度；首頁列有限時活動（每月最高 8 次跨提、50 次行動銀行跨轉免手續費，2026/12/17 公告）",
         "source": null
       },
       "fields": {
@@ -3692,6 +3811,10 @@
         {
           "date": "",
           "change": "匯入 V9 UI Kit 研究種子資料"
+        },
+        {
+          "date": "2026-12-22",
+          "change": "查核官方頁面：2026-12-22 查官網：未見分級貴賓制度；首頁列有限時活動（每月最高 8 次跨提、50 次行動銀行跨轉免手續費，2026/12/17 公告）"
         }
       ]
     },
@@ -3704,18 +3827,25 @@
       "roster_source": "https://www.cdic.gov.tw/main_ch/docdetail.aspx?docid=1760&pid=9&uid=35",
       "status": "pending",
       "status_label": "待查",
-      "checked": "",
+      "checked": "2026-12-22",
       "vip": {
         "program": null,
         "entry_wan": null,
         "benefits_summary": null,
         "note": "僅列名錄；尚未查證是否有台灣個人VIP方案",
-        "source": null
+        "source": "https://www.rakuten-bank.com.tw/portal/product/happy-program"
       },
       "fields": {
         "asset_recognition": null,
         "avg_period": null,
-        "qualify": null,
+        "qualify": {
+          "value": "快樂會員方案五級：前月月底存款餘額 超級VIP 100 萬、VIP 50 萬、尊榮 5 萬、進階 1 千元（含）以上，或當月指定交易 30／10／5／1 次（擇優）；每月 1 號更新",
+          "tier": "超級VIP／VIP／尊榮／進階／基礎",
+          "limit": null,
+          "source": "https://www.rakuten-bank.com.tw/portal/product/happy-program",
+          "checked": "2026-12-22",
+          "verified": true
+        },
         "maintain": null,
         "family": null,
         "invite_private": null,
@@ -3741,10 +3871,31 @@
         "private_banking": null,
         "family_trust": null,
         "succession": null,
-        "interbank_transfer": null,
-        "interbank_atm": null,
+        "interbank_transfer": {
+          "value": "網銀／APP 跨行轉出每月免費：超級VIP 20／VIP 15／尊榮 10／進階 5 次",
+          "tier": "超級VIP／VIP／尊榮／進階",
+          "limit": "5–20 次／月",
+          "source": "https://www.rakuten-bank.com.tw/portal/product/happy-program",
+          "checked": "2026-12-22",
+          "verified": true
+        },
+        "interbank_atm": {
+          "value": "國內提款每月免費：超級VIP 20／VIP 10／尊榮 5／進階 5 次",
+          "tier": "超級VIP／VIP／尊榮／進階",
+          "limit": "5–20 次／月",
+          "source": "https://www.rakuten-bank.com.tw/portal/product/happy-program",
+          "checked": "2026-12-22",
+          "verified": true
+        },
         "remittance": null,
-        "overseas_remittance": null,
+        "overseas_remittance": {
+          "value": "日本 ATM 提款（單筆 2 萬日圓以上）每月免手續費：超級VIP 20／VIP 10／尊榮 10／進階 5 次",
+          "tier": "超級VIP／VIP／尊榮／進階",
+          "limit": null,
+          "source": "https://www.rakuten-bank.com.tw/portal/product/happy-program",
+          "checked": "2026-12-22",
+          "verified": true
+        },
         "priority_counter": null,
         "dedicated_service": null,
         "safe_box": null,
@@ -3764,8 +3915,13 @@
         {
           "date": "",
           "change": "匯入 V9 UI Kit 研究種子資料"
+        },
+        {
+          "date": "2026-12-22",
+          "change": "逐項核對官方頁面：官方快樂會員方案頁：五級條件與每月免費次數已核對（純網銀，以存款餘額或交易次數定級）"
         }
-      ]
+      ],
+      "status_note": "4 個欄位已逐項核對官方頁面；其餘欄位尚未查得"
     },
     {
       "id": "eximbank",
@@ -3776,12 +3932,12 @@
       "roster_source": "https://www.cbc.gov.tw/public/data/EBOOKXLS/WLIST.pdf",
       "status": "pending",
       "status_label": "待查",
-      "checked": "",
+      "checked": "2026-12-22",
       "vip": {
         "program": null,
         "entry_wan": null,
         "benefits_summary": null,
-        "note": "僅列名錄；尚未查證是否有台灣個人VIP方案",
+        "note": "政策性銀行，不經營個人存款理財業務，無個人貴賓制度",
         "source": null
       },
       "fields": {
@@ -3836,6 +3992,10 @@
         {
           "date": "",
           "change": "匯入 V9 UI Kit 研究種子資料"
+        },
+        {
+          "date": "2026-12-22",
+          "change": "查核官方頁面：政策性銀行，不經營個人存款理財業務，無個人貴賓制度"
         }
       ]
     },
@@ -3848,12 +4008,12 @@
       "roster_source": "https://www.cdic.gov.tw/main_ch/docdetail.aspx?docid=1760&pid=9&uid=35",
       "status": "pending",
       "status_label": "待查",
-      "checked": "",
+      "checked": "2026-12-22",
       "vip": {
         "program": null,
         "entry_wan": null,
         "benefits_summary": null,
-        "note": "僅列名錄；尚未查證是否有台灣個人VIP方案",
+        "note": "外銀／陸銀在臺分行：官網為集團網站，未見臺灣個人貴賓分級方案；同集團個人理財請見其在臺子行（如星展、渣打、滙豐）",
         "source": null
       },
       "fields": {
@@ -3908,6 +4068,10 @@
         {
           "date": "",
           "change": "匯入 V9 UI Kit 研究種子資料"
+        },
+        {
+          "date": "2026-12-22",
+          "change": "查核官方頁面：外銀／陸銀在臺分行：官網為集團網站，未見臺灣個人貴賓分級方案；同集團個人理財請見其在臺子行（如星展、渣打、滙豐）"
         }
       ]
     },
@@ -3920,12 +4084,12 @@
       "roster_source": "https://www.cdic.gov.tw/main_ch/docdetail.aspx?docid=1760&pid=9&uid=35",
       "status": "pending",
       "status_label": "待查",
-      "checked": "",
+      "checked": "2026-12-22",
       "vip": {
         "program": null,
         "entry_wan": null,
         "benefits_summary": null,
-        "note": "僅列名錄；尚未查證是否有台灣個人VIP方案",
+        "note": "外銀／陸銀在臺分行：官網為集團網站，未見臺灣個人貴賓分級方案；同集團個人理財請見其在臺子行（如星展、渣打、滙豐）",
         "source": null
       },
       "fields": {
@@ -3980,6 +4144,10 @@
         {
           "date": "",
           "change": "匯入 V9 UI Kit 研究種子資料"
+        },
+        {
+          "date": "2026-12-22",
+          "change": "查核官方頁面：外銀／陸銀在臺分行：官網為集團網站，未見臺灣個人貴賓分級方案；同集團個人理財請見其在臺子行（如星展、渣打、滙豐）"
         }
       ]
     },
@@ -3992,12 +4160,12 @@
       "roster_source": "https://www.cdic.gov.tw/main_ch/docdetail.aspx?docid=1760&pid=9&uid=35",
       "status": "pending",
       "status_label": "待查",
-      "checked": "",
+      "checked": "2026-12-22",
       "vip": {
         "program": null,
         "entry_wan": null,
         "benefits_summary": null,
-        "note": "僅列名錄；尚未查證是否有台灣個人VIP方案",
+        "note": "2026-12-22 查官網：以企業金融與外勞匯款為主，未見個人貴賓分級",
         "source": null
       },
       "fields": {
@@ -4052,6 +4220,10 @@
         {
           "date": "",
           "change": "匯入 V9 UI Kit 研究種子資料"
+        },
+        {
+          "date": "2026-12-22",
+          "change": "查核官方頁面：2026-12-22 查官網：以企業金融與外勞匯款為主，未見個人貴賓分級"
         }
       ]
     },
@@ -4064,12 +4236,12 @@
       "roster_source": "https://www.cdic.gov.tw/main_ch/docdetail.aspx?docid=1760&pid=9&uid=35",
       "status": "pending",
       "status_label": "待查",
-      "checked": "",
+      "checked": "2026-12-22",
       "vip": {
         "program": null,
         "entry_wan": null,
         "benefits_summary": null,
-        "note": "僅列名錄；尚未查證是否有台灣個人VIP方案",
+        "note": "2026-12-22 查官網：未見個人貴賓分級或財富管理會員制度",
         "source": null
       },
       "fields": {
@@ -4124,6 +4296,10 @@
         {
           "date": "",
           "change": "匯入 V9 UI Kit 研究種子資料"
+        },
+        {
+          "date": "2026-12-22",
+          "change": "查核官方頁面：2026-12-22 查官網：未見個人貴賓分級或財富管理會員制度"
         }
       ]
     },
@@ -4136,12 +4312,12 @@
       "roster_source": "https://www.cdic.gov.tw/main_ch/docdetail.aspx?docid=1760&pid=9&uid=35",
       "status": "pending",
       "status_label": "待查",
-      "checked": "",
+      "checked": "2026-12-22",
       "vip": {
         "program": null,
         "entry_wan": null,
         "benefits_summary": null,
-        "note": "僅列名錄；尚未查證是否有台灣個人VIP方案",
+        "note": "外銀／陸銀在臺分行：官網為集團網站，未見臺灣個人貴賓分級方案；同集團個人理財請見其在臺子行（如星展、渣打、滙豐）",
         "source": null
       },
       "fields": {
@@ -4196,6 +4372,10 @@
         {
           "date": "",
           "change": "匯入 V9 UI Kit 研究種子資料"
+        },
+        {
+          "date": "2026-12-22",
+          "change": "查核官方頁面：外銀／陸銀在臺分行：官網為集團網站，未見臺灣個人貴賓分級方案；同集團個人理財請見其在臺子行（如星展、渣打、滙豐）"
         }
       ]
     },
@@ -4208,12 +4388,12 @@
       "roster_source": "https://www.cdic.gov.tw/main_ch/docdetail.aspx?docid=1760&pid=9&uid=35",
       "status": "pending",
       "status_label": "待查",
-      "checked": "",
+      "checked": "2026-12-22",
       "vip": {
         "program": null,
         "entry_wan": null,
         "benefits_summary": null,
-        "note": "僅列名錄；尚未查證是否有台灣個人VIP方案",
+        "note": "外銀／陸銀在臺分行：官網為集團網站，未見臺灣個人貴賓分級方案；同集團個人理財請見其在臺子行（如星展、渣打、滙豐）",
         "source": null
       },
       "fields": {
@@ -4268,6 +4448,10 @@
         {
           "date": "",
           "change": "匯入 V9 UI Kit 研究種子資料"
+        },
+        {
+          "date": "2026-12-22",
+          "change": "查核官方頁面：外銀／陸銀在臺分行：官網為集團網站，未見臺灣個人貴賓分級方案；同集團個人理財請見其在臺子行（如星展、渣打、滙豐）"
         }
       ]
     },
@@ -4280,12 +4464,12 @@
       "roster_source": "https://www.cdic.gov.tw/main_ch/docdetail.aspx?docid=1760&pid=9&uid=35",
       "status": "pending",
       "status_label": "待查",
-      "checked": "",
+      "checked": "2026-12-22",
       "vip": {
         "program": null,
         "entry_wan": null,
         "benefits_summary": null,
-        "note": "僅列名錄；尚未查證是否有台灣個人VIP方案",
+        "note": "外銀／陸銀在臺分行：官網為集團網站，未見臺灣個人貴賓分級方案；同集團個人理財請見其在臺子行（如星展、渣打、滙豐）",
         "source": null
       },
       "fields": {
@@ -4340,6 +4524,10 @@
         {
           "date": "",
           "change": "匯入 V9 UI Kit 研究種子資料"
+        },
+        {
+          "date": "2026-12-22",
+          "change": "查核官方頁面：外銀／陸銀在臺分行：官網為集團網站，未見臺灣個人貴賓分級方案；同集團個人理財請見其在臺子行（如星展、渣打、滙豐）"
         }
       ]
     },
@@ -4352,12 +4540,12 @@
       "roster_source": "https://www.cdic.gov.tw/main_ch/docdetail.aspx?docid=1760&pid=9&uid=35",
       "status": "pending",
       "status_label": "待查",
-      "checked": "",
+      "checked": "2026-12-22",
       "vip": {
         "program": null,
         "entry_wan": null,
         "benefits_summary": null,
-        "note": "僅列名錄；尚未查證是否有台灣個人VIP方案",
+        "note": "外銀／陸銀在臺分行：官網為集團網站，未見臺灣個人貴賓分級方案；同集團個人理財請見其在臺子行（如星展、渣打、滙豐）",
         "source": null
       },
       "fields": {
@@ -4412,6 +4600,10 @@
         {
           "date": "",
           "change": "匯入 V9 UI Kit 研究種子資料"
+        },
+        {
+          "date": "2026-12-22",
+          "change": "查核官方頁面：外銀／陸銀在臺分行：官網為集團網站，未見臺灣個人貴賓分級方案；同集團個人理財請見其在臺子行（如星展、渣打、滙豐）"
         }
       ]
     },
@@ -4424,12 +4616,12 @@
       "roster_source": "https://www.cdic.gov.tw/main_ch/docdetail.aspx?docid=1760&pid=9&uid=35",
       "status": "pending",
       "status_label": "待查",
-      "checked": "",
+      "checked": "2026-12-22",
       "vip": {
         "program": null,
         "entry_wan": null,
         "benefits_summary": null,
-        "note": "僅列名錄；尚未查證是否有台灣個人VIP方案",
+        "note": "外銀／陸銀在臺分行：官網為集團網站，未見臺灣個人貴賓分級方案；同集團個人理財請見其在臺子行（如星展、渣打、滙豐）",
         "source": null
       },
       "fields": {
@@ -4484,6 +4676,10 @@
         {
           "date": "",
           "change": "匯入 V9 UI Kit 研究種子資料"
+        },
+        {
+          "date": "2026-12-22",
+          "change": "查核官方頁面：外銀／陸銀在臺分行：官網為集團網站，未見臺灣個人貴賓分級方案；同集團個人理財請見其在臺子行（如星展、渣打、滙豐）"
         }
       ]
     },
@@ -4496,12 +4692,12 @@
       "roster_source": "https://www.cdic.gov.tw/main_ch/docdetail.aspx?docid=1760&pid=9&uid=35",
       "status": "pending",
       "status_label": "待查",
-      "checked": "",
+      "checked": "2026-12-22",
       "vip": {
         "program": null,
         "entry_wan": null,
         "benefits_summary": null,
-        "note": "僅列名錄；尚未查證是否有台灣個人VIP方案",
+        "note": "2026-12-22 查官網：台北分行提供存匯、企業融資、信託等服務，未見個人貴賓分級",
         "source": null
       },
       "fields": {
@@ -4556,6 +4752,10 @@
         {
           "date": "",
           "change": "匯入 V9 UI Kit 研究種子資料"
+        },
+        {
+          "date": "2026-12-22",
+          "change": "查核官方頁面：2026-12-22 查官網：台北分行提供存匯、企業融資、信託等服務，未見個人貴賓分級"
         }
       ]
     },
@@ -4568,12 +4768,12 @@
       "roster_source": "https://www.cdic.gov.tw/main_ch/docdetail.aspx?docid=1760&pid=9&uid=35",
       "status": "pending",
       "status_label": "待查",
-      "checked": "",
+      "checked": "2026-12-22",
       "vip": {
         "program": null,
         "entry_wan": null,
         "benefits_summary": null,
-        "note": "僅列名錄；尚未查證是否有台灣個人VIP方案",
+        "note": "外銀／陸銀在臺分行：官網為集團網站，未見臺灣個人貴賓分級方案；同集團個人理財請見其在臺子行（如星展、渣打、滙豐）",
         "source": null
       },
       "fields": {
@@ -4628,6 +4828,10 @@
         {
           "date": "",
           "change": "匯入 V9 UI Kit 研究種子資料"
+        },
+        {
+          "date": "2026-12-22",
+          "change": "查核官方頁面：外銀／陸銀在臺分行：官網為集團網站，未見臺灣個人貴賓分級方案；同集團個人理財請見其在臺子行（如星展、渣打、滙豐）"
         }
       ]
     },
@@ -4640,12 +4844,12 @@
       "roster_source": "https://www.cdic.gov.tw/main_ch/docdetail.aspx?docid=1760&pid=9&uid=35",
       "status": "pending",
       "status_label": "待查",
-      "checked": "",
+      "checked": "2026-12-22",
       "vip": {
         "program": null,
         "entry_wan": null,
         "benefits_summary": null,
-        "note": "僅列名錄；尚未查證是否有台灣個人VIP方案",
+        "note": "外銀／陸銀在臺分行：官網為集團網站，未見臺灣個人貴賓分級方案；同集團個人理財請見其在臺子行（如星展、渣打、滙豐）",
         "source": null
       },
       "fields": {
@@ -4700,6 +4904,10 @@
         {
           "date": "",
           "change": "匯入 V9 UI Kit 研究種子資料"
+        },
+        {
+          "date": "2026-12-22",
+          "change": "查核官方頁面：外銀／陸銀在臺分行：官網為集團網站，未見臺灣個人貴賓分級方案；同集團個人理財請見其在臺子行（如星展、渣打、滙豐）"
         }
       ]
     },
@@ -4712,12 +4920,12 @@
       "roster_source": "https://www.cdic.gov.tw/main_ch/docdetail.aspx?docid=1760&pid=9&uid=35",
       "status": "pending",
       "status_label": "待查",
-      "checked": "",
+      "checked": "2026-12-22",
       "vip": {
         "program": null,
         "entry_wan": null,
         "benefits_summary": null,
-        "note": "僅列名錄；尚未查證是否有台灣個人VIP方案",
+        "note": "外銀／陸銀在臺分行：官網為集團網站，未見臺灣個人貴賓分級方案；同集團個人理財請見其在臺子行（如星展、渣打、滙豐）",
         "source": null
       },
       "fields": {
@@ -4772,6 +4980,10 @@
         {
           "date": "",
           "change": "匯入 V9 UI Kit 研究種子資料"
+        },
+        {
+          "date": "2026-12-22",
+          "change": "查核官方頁面：外銀／陸銀在臺分行：官網為集團網站，未見臺灣個人貴賓分級方案；同集團個人理財請見其在臺子行（如星展、渣打、滙豐）"
         }
       ]
     },
@@ -4784,12 +4996,12 @@
       "roster_source": "https://www.cdic.gov.tw/main_ch/docdetail.aspx?docid=1760&pid=9&uid=35",
       "status": "pending",
       "status_label": "待查",
-      "checked": "",
+      "checked": "2026-12-22",
       "vip": {
         "program": null,
         "entry_wan": null,
         "benefits_summary": null,
-        "note": "僅列名錄；尚未查證是否有台灣個人VIP方案",
+        "note": "外銀／陸銀在臺分行：官網為集團網站，未見臺灣個人貴賓分級方案；同集團個人理財請見其在臺子行（如星展、渣打、滙豐）",
         "source": null
       },
       "fields": {
@@ -4844,6 +5056,10 @@
         {
           "date": "",
           "change": "匯入 V9 UI Kit 研究種子資料"
+        },
+        {
+          "date": "2026-12-22",
+          "change": "查核官方頁面：外銀／陸銀在臺分行：官網為集團網站，未見臺灣個人貴賓分級方案；同集團個人理財請見其在臺子行（如星展、渣打、滙豐）"
         }
       ]
     },
@@ -4856,12 +5072,12 @@
       "roster_source": "https://www.cdic.gov.tw/main_ch/docdetail.aspx?docid=1760&pid=9&uid=35",
       "status": "pending",
       "status_label": "待查",
-      "checked": "",
+      "checked": "2026-12-22",
       "vip": {
         "program": null,
         "entry_wan": null,
         "benefits_summary": null,
-        "note": "僅列名錄；尚未查證是否有台灣個人VIP方案",
+        "note": "外銀／陸銀在臺分行：官網為集團網站，未見臺灣個人貴賓分級方案；同集團個人理財請見其在臺子行（如星展、渣打、滙豐）",
         "source": null
       },
       "fields": {
@@ -4916,6 +5132,10 @@
         {
           "date": "",
           "change": "匯入 V9 UI Kit 研究種子資料"
+        },
+        {
+          "date": "2026-12-22",
+          "change": "查核官方頁面：外銀／陸銀在臺分行：官網為集團網站，未見臺灣個人貴賓分級方案；同集團個人理財請見其在臺子行（如星展、渣打、滙豐）"
         }
       ]
     },
@@ -4928,12 +5148,12 @@
       "roster_source": "https://www.cdic.gov.tw/main_ch/docdetail.aspx?docid=1760&pid=9&uid=35",
       "status": "pending",
       "status_label": "待查",
-      "checked": "",
+      "checked": "2026-12-22",
       "vip": {
         "program": null,
         "entry_wan": null,
         "benefits_summary": null,
-        "note": "僅列名錄；尚未查證是否有台灣個人VIP方案",
+        "note": "外銀／陸銀在臺分行：官網為集團網站，未見臺灣個人貴賓分級方案；同集團個人理財請見其在臺子行（如星展、渣打、滙豐）",
         "source": null
       },
       "fields": {
@@ -4988,6 +5208,10 @@
         {
           "date": "",
           "change": "匯入 V9 UI Kit 研究種子資料"
+        },
+        {
+          "date": "2026-12-22",
+          "change": "查核官方頁面：外銀／陸銀在臺分行：官網為集團網站，未見臺灣個人貴賓分級方案；同集團個人理財請見其在臺子行（如星展、渣打、滙豐）"
         }
       ]
     },
@@ -5000,12 +5224,12 @@
       "roster_source": "https://www.cdic.gov.tw/main_ch/docdetail.aspx?docid=1760&pid=9&uid=35",
       "status": "pending",
       "status_label": "待查",
-      "checked": "",
+      "checked": "2026-12-22",
       "vip": {
         "program": null,
         "entry_wan": null,
         "benefits_summary": null,
-        "note": "僅列名錄；尚未查證是否有台灣個人VIP方案",
+        "note": "外銀／陸銀在臺分行：官網為集團網站，未見臺灣個人貴賓分級方案；同集團個人理財請見其在臺子行（如星展、渣打、滙豐）",
         "source": null
       },
       "fields": {
@@ -5060,6 +5284,10 @@
         {
           "date": "",
           "change": "匯入 V9 UI Kit 研究種子資料"
+        },
+        {
+          "date": "2026-12-22",
+          "change": "查核官方頁面：外銀／陸銀在臺分行：官網為集團網站，未見臺灣個人貴賓分級方案；同集團個人理財請見其在臺子行（如星展、渣打、滙豐）"
         }
       ]
     },
@@ -5072,12 +5300,12 @@
       "roster_source": "https://www.cdic.gov.tw/main_ch/docdetail.aspx?docid=1760&pid=9&uid=35",
       "status": "pending",
       "status_label": "待查",
-      "checked": "",
+      "checked": "2026-12-22",
       "vip": {
         "program": null,
         "entry_wan": null,
         "benefits_summary": null,
-        "note": "僅列名錄；尚未查證是否有台灣個人VIP方案",
+        "note": "外銀／陸銀在臺分行：官網為集團網站，未見臺灣個人貴賓分級方案；同集團個人理財請見其在臺子行（如星展、渣打、滙豐）",
         "source": null
       },
       "fields": {
@@ -5132,6 +5360,10 @@
         {
           "date": "",
           "change": "匯入 V9 UI Kit 研究種子資料"
+        },
+        {
+          "date": "2026-12-22",
+          "change": "查核官方頁面：外銀／陸銀在臺分行：官網為集團網站，未見臺灣個人貴賓分級方案；同集團個人理財請見其在臺子行（如星展、渣打、滙豐）"
         }
       ]
     },
@@ -5144,12 +5376,12 @@
       "roster_source": "https://www.cdic.gov.tw/main_ch/docdetail.aspx?docid=1760&pid=9&uid=35",
       "status": "pending",
       "status_label": "待查",
-      "checked": "",
+      "checked": "2026-12-22",
       "vip": {
         "program": null,
         "entry_wan": null,
         "benefits_summary": null,
-        "note": "僅列名錄；尚未查證是否有台灣個人VIP方案",
+        "note": "外銀／陸銀在臺分行：官網為集團網站，未見臺灣個人貴賓分級方案；同集團個人理財請見其在臺子行（如星展、渣打、滙豐）",
         "source": null
       },
       "fields": {
@@ -5204,6 +5436,10 @@
         {
           "date": "",
           "change": "匯入 V9 UI Kit 研究種子資料"
+        },
+        {
+          "date": "2026-12-22",
+          "change": "查核官方頁面：外銀／陸銀在臺分行：官網為集團網站，未見臺灣個人貴賓分級方案；同集團個人理財請見其在臺子行（如星展、渣打、滙豐）"
         }
       ]
     },
@@ -5216,12 +5452,12 @@
       "roster_source": "https://www.cdic.gov.tw/main_ch/docdetail.aspx?docid=1760&pid=9&uid=35",
       "status": "pending",
       "status_label": "待查",
-      "checked": "",
+      "checked": "2026-12-22",
       "vip": {
         "program": null,
         "entry_wan": null,
         "benefits_summary": null,
-        "note": "僅列名錄；尚未查證是否有台灣個人VIP方案",
+        "note": "外銀／陸銀在臺分行：官網為集團網站，未見臺灣個人貴賓分級方案；同集團個人理財請見其在臺子行（如星展、渣打、滙豐）",
         "source": null
       },
       "fields": {
@@ -5276,6 +5512,10 @@
         {
           "date": "",
           "change": "匯入 V9 UI Kit 研究種子資料"
+        },
+        {
+          "date": "2026-12-22",
+          "change": "查核官方頁面：外銀／陸銀在臺分行：官網為集團網站，未見臺灣個人貴賓分級方案；同集團個人理財請見其在臺子行（如星展、渣打、滙豐）"
         }
       ]
     },
@@ -5288,12 +5528,12 @@
       "roster_source": "https://www.cdic.gov.tw/main_ch/docdetail.aspx?docid=1760&pid=9&uid=35",
       "status": "pending",
       "status_label": "待查",
-      "checked": "",
+      "checked": "2026-12-22",
       "vip": {
         "program": null,
         "entry_wan": null,
         "benefits_summary": null,
-        "note": "僅列名錄；尚未查證是否有台灣個人VIP方案",
+        "note": "外銀／陸銀在臺分行：官網為集團網站，未見臺灣個人貴賓分級方案；同集團個人理財請見其在臺子行（如星展、渣打、滙豐）",
         "source": null
       },
       "fields": {
@@ -5348,6 +5588,10 @@
         {
           "date": "",
           "change": "匯入 V9 UI Kit 研究種子資料"
+        },
+        {
+          "date": "2026-12-22",
+          "change": "查核官方頁面：外銀／陸銀在臺分行：官網為集團網站，未見臺灣個人貴賓分級方案；同集團個人理財請見其在臺子行（如星展、渣打、滙豐）"
         }
       ]
     },
@@ -5360,12 +5604,12 @@
       "roster_source": "https://www.cdic.gov.tw/main_ch/docdetail.aspx?docid=1760&pid=9&uid=35",
       "status": "pending",
       "status_label": "待查",
-      "checked": "",
+      "checked": "2026-12-22",
       "vip": {
         "program": null,
         "entry_wan": null,
         "benefits_summary": null,
-        "note": "僅列名錄；尚未查證是否有台灣個人VIP方案",
+        "note": "外銀／陸銀在臺分行：官網為集團網站，未見臺灣個人貴賓分級方案；同集團個人理財請見其在臺子行（如星展、渣打、滙豐）",
         "source": null
       },
       "fields": {
@@ -5420,6 +5664,10 @@
         {
           "date": "",
           "change": "匯入 V9 UI Kit 研究種子資料"
+        },
+        {
+          "date": "2026-12-22",
+          "change": "查核官方頁面：外銀／陸銀在臺分行：官網為集團網站，未見臺灣個人貴賓分級方案；同集團個人理財請見其在臺子行（如星展、渣打、滙豐）"
         }
       ]
     },
@@ -5432,12 +5680,12 @@
       "roster_source": "https://www.cdic.gov.tw/main_ch/docdetail.aspx?docid=1760&pid=9&uid=35",
       "status": "pending",
       "status_label": "待查",
-      "checked": "",
+      "checked": "2026-12-22",
       "vip": {
         "program": null,
         "entry_wan": null,
         "benefits_summary": null,
-        "note": "僅列名錄；尚未查證是否有台灣個人VIP方案",
+        "note": "外銀／陸銀在臺分行：官網為集團網站，未見臺灣個人貴賓分級方案；同集團個人理財請見其在臺子行（如星展、渣打、滙豐）",
         "source": null
       },
       "fields": {
@@ -5492,6 +5740,10 @@
         {
           "date": "",
           "change": "匯入 V9 UI Kit 研究種子資料"
+        },
+        {
+          "date": "2026-12-22",
+          "change": "查核官方頁面：外銀／陸銀在臺分行：官網為集團網站，未見臺灣個人貴賓分級方案；同集團個人理財請見其在臺子行（如星展、渣打、滙豐）"
         }
       ]
     },
@@ -5504,12 +5756,12 @@
       "roster_source": "https://www.cdic.gov.tw/main_ch/docdetail.aspx?docid=1760&pid=9&uid=35",
       "status": "pending",
       "status_label": "待查",
-      "checked": "",
+      "checked": "2026-12-22",
       "vip": {
         "program": null,
         "entry_wan": null,
         "benefits_summary": null,
-        "note": "僅列名錄；尚未查證是否有台灣個人VIP方案",
+        "note": "2026-12-22 查官網：僅有開戶、存款、匯款等定型化契約，未見個人貴賓分級",
         "source": null
       },
       "fields": {
@@ -5564,6 +5816,10 @@
         {
           "date": "",
           "change": "匯入 V9 UI Kit 研究種子資料"
+        },
+        {
+          "date": "2026-12-22",
+          "change": "查核官方頁面：2026-12-22 查官網：僅有開戶、存款、匯款等定型化契約，未見個人貴賓分級"
         }
       ]
     },
@@ -5576,12 +5832,12 @@
       "roster_source": "https://www.cdic.gov.tw/main_ch/docdetail.aspx?docid=1760&pid=9&uid=35",
       "status": "pending",
       "status_label": "待查",
-      "checked": "",
+      "checked": "2026-12-22",
       "vip": {
         "program": null,
         "entry_wan": null,
         "benefits_summary": null,
-        "note": "僅列名錄；尚未查證是否有台灣個人VIP方案",
+        "note": "外銀／陸銀在臺分行：官網為集團網站，未見臺灣個人貴賓分級方案；同集團個人理財請見其在臺子行（如星展、渣打、滙豐）",
         "source": null
       },
       "fields": {
@@ -5636,6 +5892,10 @@
         {
           "date": "",
           "change": "匯入 V9 UI Kit 研究種子資料"
+        },
+        {
+          "date": "2026-12-22",
+          "change": "查核官方頁面：外銀／陸銀在臺分行：官網為集團網站，未見臺灣個人貴賓分級方案；同集團個人理財請見其在臺子行（如星展、渣打、滙豐）"
         }
       ]
     },
@@ -5648,12 +5908,12 @@
       "roster_source": "https://www.cdic.gov.tw/main_ch/docdetail.aspx?docid=1760&pid=9&uid=35",
       "status": "pending",
       "status_label": "待查",
-      "checked": "",
+      "checked": "2026-12-22",
       "vip": {
         "program": null,
         "entry_wan": null,
         "benefits_summary": null,
-        "note": "僅列名錄；尚未查證是否有台灣個人VIP方案",
+        "note": "2026-12-22 查官網：以匯率與匯款服務為主，未見個人貴賓分級",
         "source": null
       },
       "fields": {
@@ -5708,6 +5968,10 @@
         {
           "date": "",
           "change": "匯入 V9 UI Kit 研究種子資料"
+        },
+        {
+          "date": "2026-12-22",
+          "change": "查核官方頁面：2026-12-22 查官網：以匯率與匯款服務為主，未見個人貴賓分級"
         }
       ]
     },
@@ -5720,12 +5984,12 @@
       "roster_source": "https://www.cdic.gov.tw/main_ch/docdetail.aspx?docid=1760&pid=9&uid=35",
       "status": "pending",
       "status_label": "待查",
-      "checked": "",
+      "checked": "2026-12-22",
       "vip": {
         "program": null,
         "entry_wan": null,
         "benefits_summary": null,
-        "note": "僅列名錄；尚未查證是否有台灣個人VIP方案",
+        "note": "外銀／陸銀在臺分行：官網為集團網站，未見臺灣個人貴賓分級方案；同集團個人理財請見其在臺子行（如星展、渣打、滙豐）",
         "source": null
       },
       "fields": {
@@ -5780,6 +6044,10 @@
         {
           "date": "",
           "change": "匯入 V9 UI Kit 研究種子資料"
+        },
+        {
+          "date": "2026-12-22",
+          "change": "查核官方頁面：外銀／陸銀在臺分行：官網為集團網站，未見臺灣個人貴賓分級方案；同集團個人理財請見其在臺子行（如星展、渣打、滙豐）"
         }
       ]
     },
@@ -5792,12 +6060,12 @@
       "roster_source": "https://www.cdic.gov.tw/main_ch/docdetail.aspx?docid=1760&pid=9&uid=35",
       "status": "pending",
       "status_label": "待查",
-      "checked": "",
+      "checked": "2026-12-22",
       "vip": {
         "program": null,
         "entry_wan": null,
         "benefits_summary": null,
-        "note": "僅列名錄；尚未查證是否有台灣個人VIP方案",
+        "note": "外銀／陸銀在臺分行：官網為集團網站，未見臺灣個人貴賓分級方案；同集團個人理財請見其在臺子行（如星展、渣打、滙豐）",
         "source": null
       },
       "fields": {
@@ -5852,6 +6120,10 @@
         {
           "date": "",
           "change": "匯入 V9 UI Kit 研究種子資料"
+        },
+        {
+          "date": "2026-12-22",
+          "change": "查核官方頁面：外銀／陸銀在臺分行：官網為集團網站，未見臺灣個人貴賓分級方案；同集團個人理財請見其在臺子行（如星展、渣打、滙豐）"
         }
       ]
     },
@@ -5864,12 +6136,12 @@
       "roster_source": "https://www.cdic.gov.tw/main_ch/docdetail.aspx?docid=1760&pid=9&uid=35",
       "status": "pending",
       "status_label": "待查",
-      "checked": "",
+      "checked": "2026-12-22",
       "vip": {
         "program": null,
         "entry_wan": null,
         "benefits_summary": null,
-        "note": "僅列名錄；尚未查證是否有台灣個人VIP方案",
+        "note": "外銀／陸銀在臺分行：官網為集團網站，未見臺灣個人貴賓分級方案；同集團個人理財請見其在臺子行（如星展、渣打、滙豐）",
         "source": null
       },
       "fields": {
@@ -5924,6 +6196,10 @@
         {
           "date": "",
           "change": "匯入 V9 UI Kit 研究種子資料"
+        },
+        {
+          "date": "2026-12-22",
+          "change": "查核官方頁面：外銀／陸銀在臺分行：官網為集團網站，未見臺灣個人貴賓分級方案；同集團個人理財請見其在臺子行（如星展、渣打、滙豐）"
         }
       ]
     },
@@ -5936,12 +6212,12 @@
       "roster_source": "https://www.cdic.gov.tw/main_ch/docdetail.aspx?docid=1760&pid=9&uid=35",
       "status": "pending",
       "status_label": "待查",
-      "checked": "",
+      "checked": "2026-12-22",
       "vip": {
         "program": null,
         "entry_wan": null,
         "benefits_summary": null,
-        "note": "僅列名錄；尚未查證是否有台灣個人VIP方案",
+        "note": "外銀／陸銀在臺分行：官網為集團網站，未見臺灣個人貴賓分級方案；同集團個人理財請見其在臺子行（如星展、渣打、滙豐）",
         "source": null
       },
       "fields": {
@@ -5996,6 +6272,10 @@
         {
           "date": "",
           "change": "匯入 V9 UI Kit 研究種子資料"
+        },
+        {
+          "date": "2026-12-22",
+          "change": "查核官方頁面：外銀／陸銀在臺分行：官網為集團網站，未見臺灣個人貴賓分級方案；同集團個人理財請見其在臺子行（如星展、渣打、滙豐）"
         }
       ]
     }
