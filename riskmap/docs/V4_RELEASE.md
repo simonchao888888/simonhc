@@ -1,6 +1,8 @@
 # V4.0 發布與回滾說明
 
-業主 2026-12-14 決定：**V4 先放預覽網址，看過再切換**。正式站 https://simonhc.com/risk-map/ 目前仍是 V3，每日新聞排程照常更新正式站。
+業主 2026-12-14 決定：**V4 先放預覽網址，看過再切換**。
+
+**2026-12-22 更新：業主看過 V7 預覽後同意切換，正式站 https://simonhc.com/risk-map/ 已改由 V7（V4 架構＋V7 介面）建置**（`site/PRODUCTION_EDITION`=v7，每日排程的 `python3 site/build_site.py` 會自動改建 V7）。原有網址全部保留，sitemap 只多了 checklist/ 與 disclosures/。回滾見 `docs/V7_REPORT.md`。以下為切換前的說明，保留備查。
 
 ## 預覽版
 - 網址：https://simonhc.com/risk-map-preview/（每頁 `noindex`、不寫 sitemap；canonical 指向預覽網址本身）

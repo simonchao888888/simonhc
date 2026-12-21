@@ -1,7 +1,17 @@
 /* 統計數據中心（Apache ECharts；看到圖表時才繪製；縣市×資料視圖×事件類型交叉篩選） */
 (function () {
-  const RM = window.RM;
+  const RM = window.RM, LIB = document.currentScript && document.currentScript.dataset.lib;
   const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  // 先畫出文字內容（瀏覽器回報 LCP；不支援時等下一個畫面，最多 3 秒），再下載資料與圖表元件（ECharts 只在圖表接近畫面時載入）
+  const painted = new Promise(res => {
+    let done = false; const go = () => { if (!done) { done = true; setTimeout(res, 0); } };
+    setTimeout(go, 3000);
+    try { if ((PerformanceObserver.supportedEntryTypes || []).includes('largest-contentful-paint')) { const po = new PerformanceObserver(() => { po.disconnect(); go(); }); po.observe({ type: 'largest-contentful-paint', buffered: true }); return; } } catch (e) { }
+    requestAnimationFrame(() => requestAnimationFrame(go));
+  });
+  let ech = null;
+  const needE = () => ech || (ech = window.echarts ? Promise.resolve() : new Promise((ok, no) => { if (!LIB) return no(new Error('echarts src')); const sc = document.createElement('script'); sc.src = LIB; sc.onload = ok; sc.onerror = () => no(new Error('echarts')); document.head.appendChild(sc); }));
+  painted.then(() => { const pre = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { pre.disconnect(); needE().catch(() => { }); } }, { rootMargin: '1200px 0px' }); document.querySelectorAll('.chart').forEach(el => pre.observe(el)); });
   const ORDER = ['台北市', '新北市', '桃園市', '台中市', '台南市', '高雄市', '基隆市', '新竹市', '新竹縣', '苗栗縣', '彰化縣', '南投縣', '雲林縣', '嘉義市', '嘉義縣', '屏東縣', '宜蘭縣', '花蓮縣', '台東縣', '澎湖縣', '金門縣', '連江縣'];
   const PREC = { address: '門牌或地號', road: '路段', landmark: '地標', district: '鄉鎮市區', city: '縣市' };
   const TYPE = { fire: '致死火災', co: '一氧化碳中毒', gas: '瓦斯氣爆', homicide: '刑事命案', suicide: '自殺相關', other: '其他非自然死亡', disclosed: '交易揭露的非自然死亡' };
@@ -13,7 +23,7 @@
   const tbl = document.getElementById('townTbl'), tc = document.getElementById('townCity');
   tc && tc.addEventListener('change', () => tbl.querySelectorAll('tbody tr').forEach(tr => { tr.hidden = !!tc.value && tr.dataset.city !== tc.value; }));
   const inc = (o, k, n = 1) => { o[k] = (o[k] || 0) + n; };
-  Promise.all([RM.json('aggregates.json'), RM.json('sources.json'), RM.json('index.json')]).then(([A0, SRC, IDX]) => {
+  painted.then(() => Promise.all([RM.json('aggregates.json'), RM.json('sources.json'), RM.json('index.json')])).then(([A0, SRC, IDX]) => {
     const C = {}; IDX.columns.forEach((c, i) => C[c] = i);
     const ROWS = IDX.rows.map(r => ({ id: r[C.id], year: r[C.year], date: r[C.date], dprec: r[C.date_precision], code: r[C.district_code], type: r[C.type], level: r[C.level], rel: r[C.relevance],
       src: r[C.source_type], cause: r[C.cause], lprec: r[C.location_precision], city: r[C.city], view: r[C.view], ev: r[C.ev] || '' }));
@@ -58,7 +68,7 @@
       series: [{ type: 'bar', barMaxWidth: 60, data: d.map(x => x[1]), itemStyle: { color: css(color), borderRadius: [4, 4, 0, 0] }, label: { show: true, position: 'top', color: css('--mute') } }] });
     const DEF = {
       kpi() {
-        csv.kpi = [['指標', '數值'], ['已收錄事件', T.events], ['已確認住宅相關', A.by_view.residential || 0], ['已查證（A+B）', T.verified], ['A 官方紀錄', T.A], ['B 多方查證', T.B], ['C 單一來源', T.C], ['可定位到路段或門牌', T.located_road], ['有紀錄的鄉鎮市區', T.districts_with_events], ['消防署官方來源件數', T.official], ['實價登錄備註件數', T.registry], ['新聞來源件數', T.news], ['司法資料', 0]];
+        csv.kpi = [['指標', '數值'], ['已收錄事件', T.events], ['已確認住宅相關', A.by_view.residential || 0], ['已查證（A+B）', T.verified], ['A 官方紀錄', T.A], ['B 多方查證', T.B], ['C 單一來源', T.C], ['可定位到路段或門牌', T.located_road], ['有紀錄的鄉鎮市區', T.districts_with_events], ['消防署官方來源件數', T.official], ['實價登錄備註件數', T.registry], ['新聞來源件數', T.news], ['司法研究裁判（另計，不是事故）', +(document.getElementById('judCount')?.textContent || 0)]];
         html('kpi', '<div class="grid g4">' + csv.kpi.slice(1, 9).map(([k, v]) => `<div class="card kpi" style="box-shadow:none"><b class="num">${RM.fmt(v)}</b><span>${k}</span></div>`).join('') + '</div>');
       },
       county() {
@@ -78,11 +88,14 @@
           series: [{ type: 'bar', barMaxWidth: 28, data: top.map(t => t.total), itemStyle: { color: css('--c4'), borderRadius: [0, 4, 4, 0] }, label: { show: true, position: 'right', color: css('--mute') } }] };
       },
       year() {
-        const Y = A.by_year; csv.year = [['事件發生年份', '件數', '資料範圍']].concat(Y.map(y => [y.year, y.count, SCOPE[y.scope]]));
-        if (!Y.length) return none('year');
+        /* V4：沒有事故發生年份的紀錄（實價登錄揭露只有交易日期）列為「年份未知」，不放進任何事故年份 */
+        const Y = A.by_year, U = FR.filter(r => !r.year).length;
+        csv.year = [['事件發生年份', '件數', '資料範圍']].concat(Y.map(y => [y.year, y.count, SCOPE[y.scope]])).concat(U ? [['年份未知', U, '實價登錄揭露只有交易日期，沒有事故發生日期']] : []);
+        if (!Y.length && !U) return none('year');
         const part = Y.filter(y => y.year >= 2025);
-        return { ...base(), tooltip: { trigger: 'axis', backgroundColor: css('--navy'), borderWidth: 0, textStyle: { color: '#fff' }, formatter: p => `${p[0].name} 年：${RM.fmt(p[0].value)} 筆<br>${SCOPE[scope(+p[0].name)]}` }, xAxis: { type: 'category', data: Y.map(y => y.year), ...axis() }, yAxis: { type: 'value', ...axis(), minInterval: 1 },
-          series: [{ type: 'bar', barMaxWidth: 44, data: Y.map(y => ({ value: y.count, itemStyle: { borderRadius: [4, 4, 0, 0], color: y.scope === 'official_complete' ? css('--c4') : css('--c2'), decal: y.scope === 'official_complete' ? null : { symbol: 'rect', dashArrayX: [1, 0], dashArrayY: [3, 5], rotation: -0.7854, color: 'rgba(255,255,255,.5)' } } })),
+        const X = Y.map(y => String(y.year)).concat(U ? ['年份未知'] : []);
+        return { ...base(), tooltip: { trigger: 'axis', backgroundColor: css('--navy'), borderWidth: 0, textStyle: { color: '#fff' }, formatter: p => p[0].name === '年份未知' ? `年份未知：${RM.fmt(p[0].value)} 筆<br>實價登錄揭露只有交易日期，不計入事故年份` : `${p[0].name} 年：${RM.fmt(p[0].value)} 筆<br>${SCOPE[scope(+p[0].name)]}` }, xAxis: { type: 'category', data: X, ...axis() }, yAxis: { type: 'value', ...axis(), minInterval: 1 },
+          series: [{ type: 'bar', barMaxWidth: 44, data: Y.map(y => ({ value: y.count, itemStyle: { borderRadius: [4, 4, 0, 0], color: y.scope === 'official_complete' ? css('--c4') : css('--c2'), decal: y.scope === 'official_complete' ? null : { symbol: 'rect', dashArrayX: [1, 0], dashArrayY: [3, 5], rotation: -0.7854, color: 'rgba(255,255,255,.5)' } } })).concat(U ? [{ value: U, itemStyle: { borderRadius: [4, 4, 0, 0], color: css('--warn'), decal: { symbol: 'rect', dashArrayX: [1, 0], dashArrayY: [3, 5], rotation: 0.7854, color: 'rgba(255,255,255,.45)' } } }] : []),
             markArea: part.length ? { silent: true, itemStyle: { color: 'rgba(217,119,6,.08)' }, label: { color: css('--warn'), fontSize: 11 }, data: [[{ name: '不完整年度', xAxis: String(part[0].year) }, { xAxis: String(part[part.length - 1].year) }]] } : undefined }] };
       },
       month() {
@@ -126,12 +139,18 @@
         return hbars(d.map(x => ({ name: x[0], value: x[1] })));
       },
       judicial() {
+        /* V4：司法研究另計（裁判不是事故），資料來自 data/judicial.json */
         const topics = JSON.parse(document.getElementById('judTopics')?.textContent || '[]');
-        csv.judicial = [['研究主題', '已收錄裁判數']].concat(topics.map(t => [t, 0]));
-        html('judicial', `<p style="margin:0 0 10px"><b>尚未收錄任何裁判資料。</b>研究架構與欄位已公開，取得司法院資料開放平台帳號並完成人工審閱後才會收錄；不以 AI 推測判決結果。</p><div style="display:flex;flex-wrap:wrap;gap:8px">${topics.map(t => `<span class="tag">${RM.esc(t)}　0</span>`).join('')}</div><p style="margin:12px 0 0"><a href="../legal/">看司法實證研究架構</a></p>`);
+        RM.json('judicial.json').then(J => {
+          const n = {}; J.cases.forEach(c => c.topics.forEach(t => inc(n, t)));
+          csv.judicial = [['研究主題', '已收錄裁判數']].concat(topics.map(t => [t, n[t] || 0]));
+          const d = topics.map(t => ({ name: t, value: n[t] || 0 })).reverse();
+          html('judicial', `<p style="margin:0 0 10px">已收錄 <b>${J.cases.length}</b> 件公開裁判（研究初稿，尚未經法律專業人員審查）；一件裁判可對應多個主題。裁判不是事故，不與事故紀錄相加。</p>` +
+            `<div class="bars">${d.slice().reverse().map(x => `<div class="bar" style="grid-template-columns:9em minmax(0,1fr) 2.4em"><span>${RM.esc(x.name)}</span><i style="width:${(x.value / Math.max(1, ...d.map(y => y.value))) * 100}%"></i><b>${x.value}</b></div>`).join('')}</div><p style="margin:12px 0 0"><a href="../legal/">看司法實證研究</a></p>`);
+        }).catch(() => html('judicial', '<p class="empty" style="margin:0">司法研究資料載入失敗。</p>'));
       },
       source() {
-        const d = [{ name: '司法資料', value: 0 }, { name: '新聞查證', value: A.by_source.news || 0 }, { name: '實價登錄備註', value: A.by_source.registry || 0 }, { name: '官方＋新聞（合併）', value: A.by_source['official+news'] || 0 }, { name: '消防署官方紀錄', value: A.by_source.official || 0 }];
+        const d = [{ name: '新聞查證', value: A.by_source.news || 0 }, { name: '實價登錄備註', value: A.by_source.registry || 0 }, { name: '官方＋新聞（合併）', value: A.by_source['official+news'] || 0 }, { name: '消防署官方紀錄', value: A.by_source.official || 0 }];
         csv.source = [['來源組合', '件數']].concat(d.slice().reverse().map(x => [x.name, x.value]));
         return T.events ? hbars(d) : none('source');
       },
@@ -187,16 +206,15 @@
         csv.completeness = [['年份', '消防署火災開放資料', '消防署災情公告', '新聞查證', '司法資料']].concat(years.map(y => [y, ...has(y)]));
         const g = [[1990, 2009], [2010, 2012], [2013, 2017], [2018, 2024], [2025, 2026]];
         html('completeness', '<div class="tbl-wrap"><table class="tbl" style="min-width:600px"><thead><tr><th>年份</th><th>消防署火災開放資料</th><th>消防署災情公告</th><th>新聞查證</th><th>司法資料</th></tr></thead><tbody>' +
-          g.map(([a, b]) => `<tr><td class="num">${a}–${b}</td><td>${a >= 2013 && b <= 2024 ? '✓ 完整年度' : '—'}</td><td>${a >= 2018 ? '✓ 重大事件' : '—'}</td><td>${a >= 2010 ? '逐案（新竹市較完整）' : '尚未回溯'}</td><td>尚未收錄</td></tr>`).join('') + '</tbody></table></div>');
+          g.map(([a, b]) => `<tr><td class="num">${a}–${b}</td><td>${a >= 2013 && b <= 2024 ? '✓ 完整年度' : '—'}</td><td>${a >= 2018 ? '✓ 重大事件' : '—'}</td><td>${a >= 2010 ? '逐案（新竹市較完整）' : '尚未回溯'}</td><td>${b >= 2021 ? '逐案（第一批 6 件）' : '—'}</td></tr>`).join('') + '</tbody></table></div>');
       },
       percapita() { csv.percapita = [['說明'], ['需要與事件年度一致的人口分母，尚未提供']]; html('percapita', '<p class="empty" style="margin:0">尚未提供：需要與事件年度一致的各縣市人口資料作為分母，且 2025 年後為不完整年度，目前不計算比率，避免誤導。</p>'); },
     };
-    const paint = (k, el, opt) => {
-      if (!window.echarts) { el.innerHTML = '<p class="empty">圖表元件載入失敗，可下載 CSV。</p>'; return; }
+    const paint = (k, el, opt) => needE().then(() => {
       if (!charts[k]) { el.innerHTML = ''; el.style.minHeight = el.dataset.h; charts[k] = echarts.init(el, null, { renderer: 'svg' }); }
       charts[k].setOption(opt, true);
       el.setAttribute('role', 'img'); el.setAttribute('aria-label', el.closest('section').querySelector('h3').textContent + '（可下載 CSV 取得數值）');
-    };
+    }, () => { el.innerHTML = '<p class="empty">圖表元件載入失敗，可下載 CSV。</p>'; });
     const draw = k => {
       const el = document.querySelector(`.chart[data-chart="${k}"]`); if (!el || !DEF[k]) return;
       drawn.add(k); const r = DEF[k](); if (r) paint(k, el, r);

@@ -33,7 +33,7 @@
 ## V4.0 新增（2026-12-14）
 | # | 項目 | 為什麼卡住 | 目前替代做法 | 需要誰做什麼 |
 |---|---|---|---|---|
-| 24 | **V4 切換上線** | 業主選擇「先放預覽網址」 | V4 在 https://simonhc.com/risk-map-preview/（noindex、不寫 sitemap），正式站仍為 V3，每日排程照常更新 | 業主看過預覽後回覆同意；切換指令與回滾見 `docs/V4_RELEASE.md` |
+| 24 | ~~V4 切換上線~~ **已解決（2026-12-22）** | 業主看過 V7 預覽後回覆「請完成任務」，同意切換 | 2026-12-22 已切換：正式站 https://simonhc.com/risk-map/ 改由 V7 產生器建置（`site/PRODUCTION_EDITION`=v7），原有網址全部保留；預覽版保留為測試站 | 回滾見 `docs/V7_REPORT.md`「回滾」 |
 | 25 | OpenFreeMap 街道底圖實測 | 雲端工作環境連不到 tiles.openfreemap.org（網路白名單），無法實測 CORS、Range 與載入速度 | 程式已接上；載入失敗自動退回行政區底圖並顯示說明；已測試退回路徑 | 業主用電腦與手機開預覽版地圖頁，確認街道與路名有顯示（深色模式也看一次） |
 | 26 | R2＋PMTiles 自有圖磚、衛星圖 | 需要 Cloudflare 帳號權限與圖資授權；衛星影像需合法授權 | 先用 OpenFreeMap（免費、免金鑰、標示 OpenStreetMap 出處） | 若要自架：建立 R2 bucket、上傳台灣 PMTiles（我可以準備檔案與設定） |
 | 27 | GA4 與 Google Search Console | 需要業主的 Google 帳號、GA4 評估 ID 與網域驗證；母站目前用自建的匿名造訪統計（/api/hit），沒有 GA4 | 預覽版不載入任何分析程式；正式站沿用既有匿名統計 | 提供 GA4 評估 ID（G-XXXX）並確認 Cookie 告知方式；在 GSC 驗證 simonhc.com 並提交 risk-map/sitemap.xml |
