@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""台灣凶宅資料研究所 V4 產生器。
+"""凶宅研究所（Property Incident Institute）V4 產生器，介面為 V6（品牌統一、首頁重構、GIS 地圖五種模式、地圖工作台與手機版）。
 用法（在 riskmap/ 執行）：
   python3 -m pipeline.v4_build && python3 site/v4/build_v4.py        預覽版 → public/risk-map-preview/（全部 noindex、不寫 sitemap）
   python3 -m pipeline.v4_build ../public/risk-map/data && python3 site/v4/build_v4.py --production
@@ -56,7 +56,7 @@ B.av = av
 def _sym(n):
     svg = (RM / 'node_modules/lucide-static/icons' / f'{n}.svg').read_text(encoding='utf-8')
     return f'<symbol id="i-{n}" viewBox="0 0 24 24">{re.search(r"<svg[^>]*>(.*)</svg>", svg, re.S)[1].strip()}</symbol>'
-B.ICONS = B.ICONS.replace('</svg>', ''.join(_sym(n) for n in ('clipboard-check', 'printer', 'landmark', 'receipt', 'history', 'newspaper', 'users', 'route', 'file-check')) + '</svg>', 1) if B.ICONS.rstrip().endswith('</svg>') else B.ICONS
+B.ICONS = B.ICONS.replace('</svg>', ''.join(_sym(n) for n in ('clipboard-check', 'printer', 'landmark', 'receipt', 'history', 'newspaper', 'users', 'route', 'file-check', 'panel-left-close', 'panel-left-open', 'arrow-up-right')) + '</svg>', 1) if B.ICONS.rstrip().endswith('</svg>') else B.ICONS
 
 # ---------- SIMON HC 母品牌（src/data/brand-registry.json，唯一來源；不建立假連結） ----------
 REG = json.loads((REPO / 'src/data/brand-registry.json').read_text(encoding='utf-8'))
@@ -65,8 +65,13 @@ BRANDS = sorted(REG['brands'], key=lambda b: b['display_order'])
 LIVE = [b for b in BRANDS if b['status'] == 'live']
 BID = {b['brand_id']: b for b in BRANDS}
 def bh(u): return re.sub(r'^https://simonhc\.com', '', u) or '/'
-SIGN_BY = 'by SimonHC Asset'
+SIGN_BY = B.POWERED            # 'by SIMON HC ASSET'
 SIGN = f'{B.BRAND} {SIGN_BY}'
+# 品牌標誌：房屋＋放大鏡（查房屋歷史）。深海軍藍底、青綠強調；不使用恐怖、鬼怪或紅黑意象
+LOGO = ('<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#10283D"/>'
+        '<path d="M6.5 15.5 16 8l9.5 7.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'
+        '<path d="M9.5 14v9.5h6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'
+        '<circle cx="20.5" cy="20" r="3.6" fill="none" stroke="#2DD4BF" stroke-width="2.2"/><path d="m23.2 22.7 2.8 2.8" stroke="#2DD4BF" stroke-width="2.2" stroke-linecap="round"/></svg>')
 
 def brand_bar():
     cols = ''
@@ -91,8 +96,8 @@ def footer(path):
     rel_b = [b for b in LIVE if b['brand_id'] != 'risk-map']
     social = [('Facebook', SOCIAL.get('facebook')), ('YouTube', SOCIAL.get('youtube')), ('Instagram', SOCIAL.get('instagram')), ('LINE 官方帳號', SOCIAL.get('line'))]
     return f'''<footer class="ftr v4"><div class="wrap">
-<div><b style="color:#fff;font-size:16px">{B.BRAND}</b><p style="margin:6px 0">{B.BRAND_EN}<br><span class="sig">{SIGN_BY}</span>｜{E(PARENT["endorsement"])}</p>
-<p style="margin:0 0 6px">買房之前，先查歷史。品牌核心：{E(PARENT["spirit"])}</p><p style="margin:0;font-size:13px">透過公開資料、事件查證及不動產研究，降低台灣購屋與租屋的資訊不對稱。</p></div>
+<div><p class="fb" style="margin:0">{LOGO}{B.BRAND}</p><p style="margin:8px 0">{B.BRAND_EN}<br><span class="sig">{SIGN_BY}</span>｜母品牌 <a href="{bh(PARENT["hub_url"])}">{E(B.PARENT_BRAND)}</a>・Simon HC Asset 資產研究體系</p>
+<p style="margin:0 0 6px">{B.SLOGAN}品牌精神：{E(PARENT["spirit"])}</p><p style="margin:0;font-size:13px">{B.MISSION}</p></div>
 <div><h2>查詢與研究</h2><ul>{''.join(f'<li><a href="{rel(path, p)}">{t}</a></li>' for p, t, _ in NAV[1:])}</ul></div>
 <div><h2>方法與政策</h2><ul>{''.join(f'<li><a href="{rel(path, p)}">{t}</a></li>' for p, t, _ in MORE)}</ul></div>
 <div><h2>SIMON HC 相關品牌</h2><ul>{''.join(f'<li><a href="{bh(b["canonical_url"])}">{E(b["brand_name"])}</a></li>' for b in rel_b)}<li><a href="{bh(PARENT["hub_url"])}">品牌中心</a></li></ul></div>
@@ -100,7 +105,7 @@ def footer(path):
 <p class="fine">資料版本 {VERSION}，資料整理至 {DATA_AS_OF}{"" if PRODUCTION else "（V4 預覽版，正式站仍為 V3）"}。本站資料來自政府公開資料、新聞查證與司法院公開裁判，每筆皆附來源；不公開當事人身分。實價登錄備註的紀錄依政府公開的門牌顯示，其他來源最細到路段。查無紀錄不代表該房屋或區域從未發生事故；收錄紀錄也不等於法律上認定的凶宅。本站資訊僅供參考，不構成法律意見。消防署資料依「政府資料開放授權條款第 1 版」使用。</p>
 </div></footer>'''
 
-def layout_v4(path, title, desc, body, crumbs=None, scripts=(), noindex=False, jsonld=None, active=None, head_extra='', main_cls='', full=False):
+def layout_v4(path, title, desc, body, crumbs=None, scripts=(), noindex=False, jsonld=None, active=None, head_extra='', main_cls='', full=False, extra_js=''):
     canon = B.BASE_URL + path
     active = active if active is not None else path
     nav = ''.join(f'<a href="{rel(path, p)}"{" aria-current=page" if p == active else ""}>{t}</a>' for p, t, _ in NAV)
@@ -122,8 +127,8 @@ def layout_v4(path, title, desc, body, crumbs=None, scripts=(), noindex=False, j
 <link rel="canonical" href="{canon}"><meta property="og:type" content="website"><meta property="og:site_name" content="{E(SIGN)}">
 <meta property="og:title" content="{E(full_title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{canon}">
 <meta property="og:image" content="{B.BASE_URL}og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="zh_TW">
-<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0B1829">
-<link rel="icon" href="{rel(path, 'assets/favicon.svg')}" type="image/svg+xml">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#F4F7FA" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0B1524" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="{rel(path, 'assets/favicon.svg')}?v={av('assets/favicon.svg')}" type="image/svg+xml">
 <script>try{{var t=localStorage.getItem('rm-theme');if(t)document.documentElement.dataset.theme=t}}catch(e){{}}window.RM={{base:'{rel(path, '') if path else './'}',idx:'',v:'{VERSION}'}};</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" media="print" onload="this.media='all'">
@@ -132,7 +137,7 @@ def layout_v4(path, title, desc, body, crumbs=None, scripts=(), noindex=False, j
 <a class="skip" href="#main">跳到主要內容</a>
 {brand_bar()}
 <header class="hdr"><div class="wrap">
-<a class="brand" href="{rel(path, '')}"><span class="logo">{ic('map-pin')}</span><span><b>{B.BRAND}</b><small class="sig"><span class="en">{B.BRAND_EN} </span><em>{SIGN_BY}</em></small></span></a>
+<a class="brand" href="{rel(path, '')}" aria-label="{B.BRAND} 首頁"><span class="logo6">{LOGO}</span><span><b>{B.BRAND}</b><small class="sig"><span class="en">{B.BRAND_EN} · </span><em>{SIGN_BY}</em></small></span></a>
 <nav class="nav" aria-label="主要導覽">{nav}</nav>
 <button class="iconbtn" id="themeBtn" type="button" aria-label="切換深色／淺色模式">{ic('moon')}</button>
 <button class="iconbtn menu-btn" id="menuBtn" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="drawer">{ic('menu')}</button>
@@ -141,7 +146,7 @@ def layout_v4(path, title, desc, body, crumbs=None, scripts=(), noindex=False, j
 {footer(path)}
 <nav class="bnav" aria-label="快速導覽">{bnav}</nav>
 <div class="tip" id="tip" role="tooltip"></div>
-<script src="{rel(path, 'assets/app.js')}?v={av('assets/app.js')}" defer></script>{sc}
+<script src="{rel(path, 'assets/app.js')}?v={av('assets/app.js')}" defer></script>{sc}{extra_js}
 {'<script src="/visits.js" defer></script>' if PRODUCTION else ''}
 </body></html>'''
 B.layout = layout_v4
@@ -174,16 +179,17 @@ B.county_cards = county_cards
 
 # ---------- 首頁 ----------
 def kpi_band():
+    """真實資料 KPI：全部從資料檔計算；每個數字標示單位，事故、交易揭露、司法裁判分開計算。"""
     items = [
-        (K['records'], '全部已收錄紀錄', f'事故紀錄 {fmt(K["incidents"])}＋交易揭露 {fmt(K["registry_units"])}', '可相加'),
-        (VIEW_INC.get('residential', 0), '已確認住宅事件', '事故紀錄中，來源明確記載發生在住宅內', '事故紀錄的子集合'),
-        (K['registry_units'], '實價登錄揭露紀錄', f'{fmt(K["registry_transactions"])} 筆交易、{fmt(K["registry_units"])} 個戶別；申報人填寫，非政府認證', '單位：戶別'),
-        (VIEW_INC.get('unknown_use', 0), '建物用途不明紀錄', '來源沒有記載建物用途（多為消防署火災資料），不一定是住宅', '事故紀錄的子集合'),
-        (K['judicial_cases'], '司法研究案件', '公開裁判書研究初稿；裁判不是事故，不與事故相加', '另計'),
-        (DATA_AS_OF, '最近資料更新', f'資料版本 {VERSION}', ''),
+        (K['records'], '筆', '全部已收錄紀錄', f'事故紀錄 {fmt(K["incidents"])} 件＋實價登錄揭露 {fmt(K["registry_units"])} 戶', '可相加'),
+        (VIEW_INC.get('residential', 0), '件', '已確認住宅事件', '事故紀錄中，來源明確記載發生在住宅內', '事故紀錄的子集合'),
+        (K['registry_units'], '戶', '實價登錄揭露', f'{fmt(K["registry_transactions"])} 筆交易；申報人填寫，非政府認證', '單位：戶別'),
+        (VIEW_INC.get('unknown_use', 0), '件', '建物用途不明', '來源沒有記載建物用途（多為消防署火災資料），不一定是住宅', '事故紀錄的子集合'),
+        (K['judicial_cases'], '件', '司法研究裁判', '公開裁判書研究初稿；裁判不是事故，不與事故相加', '另計'),
+        (DATA_AS_OF, '', '最近資料更新', f'資料版本 {VERSION}', ''),
     ]
-    h = ''.join(f'<div class="k{" date" if t == "最近資料更新" else ""}"><b class="num">{fmt(v)}</b><span>{t}</span><small>{s}</small>{"<i class=rel>" + r + "</i>" if r else ""}</div>' for v, t, s, r in items)
-    note = f'<div class="kpinote"><p>統計單位與重疊：「全部已收錄紀錄」＝事故紀錄＋實價登錄揭露（兩種單位不同，加總不等於事故數，更不等於凶宅數）；「已確認住宅事件」與「建物用途不明」都是事故紀錄的子集合，不能再相加；司法研究案件另計。</p></div>'
+    h = ''.join(f'<div class="k{"" if u else " date"}"><p class="kv"><b class="num">{fmt(v)}</b>{"<em>" + u + "</em>" if u else ""}</p><span>{t}</span><small>{s}</small>{"<i class=rel>" + r + "</i>" if r else ""}</div>' for v, u, t, s, r in items)
+    note = '<div class="kpinote"><p>統計單位與重疊：「全部已收錄紀錄」＝事故紀錄＋實價登錄揭露（兩種單位不同，加總不等於事故數，更不等於凶宅數）；「已確認住宅事件」與「建物用途不明」都是事故紀錄的子集合，不能再相加；司法研究案件另計。這些都是本站「已收錄」的數量，不是全台實際發生數。</p></div>'
     return f'<section class="kpiband" aria-label="資料庫現況"><div class="wrap">{h}</div>{note}</section>'
 
 def year_bars_v4(path=''):
@@ -198,87 +204,184 @@ def year_bars_v4(path=''):
             '<span><i style="background:repeating-linear-gradient(135deg,var(--c3) 0 4px,var(--c1) 4px 8px)"></i>* 不完整年度</span><span><i style="background:repeating-linear-gradient(135deg,var(--warn) 0 4px,rgba(217,119,6,.35) 4px 8px)"></i>事故年份未知</span></p>'
             f'<p class="mute" style="font-size:13px;margin:6px 0 0">「事故年份未知」{unk} 筆是實價登錄揭露：只有交易日期，沒有事故發生日期，所以不放進任何事故年份（交易年份另見<a href="{rel(path, "disclosures/")}">交易揭露專區</a>）。各年份加總 {sum(y["count"] for y in years):,}＋年份未知 {unk}＝全部 {K["records"]:,} 筆。</p>')
 
+def year_cols(path=''):
+    """首頁用的事故年份直條圖：2009 年以前件數很少，合併成一欄；不完整年度用斜線；實價登錄沒有事故年份，另以文字說明。"""
+    years = V4['incident_by_year']; unk = V4['disclosure_year_unknown'] + V4['incident_year_unknown']
+    early = [y for y in years if y['year'] < 2010]
+    cols = ([('≤09', f'{min(y["year"] for y in early)}–2009 年（僅新聞）', sum(y['count'] for y in early), False)] if early else []) + \
+           [(str(y['year'])[2:], f'{y["year"]} 年' + ('' if y['scope'] == 'official_complete' else '（不完整年度）'), y['count'], y['scope'] == 'official_complete') for y in years if y['year'] >= 2010]
+    mx = max(c for _, _, c, _ in cols)
+    bars = ''.join(f'<span class="{"" if full else "pt"}" title="{t} {c} 筆"><b>{c}</b><i style="--h:{c / mx * 100:.1f}%"></i><em>{lb}</em></span>' for lb, t, c, full in cols)
+    return (f'<div class="cols ycols" style="--n:{len(cols)}" role="img" aria-label="依事故發生年份：{"、".join(f"{t} {c} 筆" for _, t, c, _ in cols)}">{bars}</div>'
+            '<p class="legend" style="margin-top:10px"><span><i style="background:var(--c4)"></i>消防署完整年度（2013–2024）</span><span><i style="background:repeating-linear-gradient(135deg,var(--c3) 0 4px,var(--c1) 4px 8px)"></i>不完整年度（僅新聞或只有重大公告）</span></p>'
+            f'<p class="pn">「事故年份未知」{unk} 筆是實價登錄揭露：只有交易日期，沒有事故發生日期，所以不放進任何事故年份（交易年份另見<a href="{rel(path, "disclosures/")}">交易揭露專區</a>）。各年份加總 {sum(y["count"] for y in years):,}＋年份未知 {unk}＝全部 {K["records"]:,} 筆。</p>')
+
 def recent_verified(n=7):
     pool = [e for e in EVENTS.values() if e['source_type'] != 'registry' and e['location_precision'] in ('road', 'landmark') and e['verification_level'] in ('A', 'B')]
     pool.sort(key=lambda e: (e['last_verified_at'] or '', e['event_date'] or ''), reverse=True)
     return pool[:n]
 
-def build_home():
-    path = ''
+# 22 縣市快速查詢的分區（國發會區域劃分；宜蘭列北部，澎湖、金門、連江列離島）
+REGIONS = [('北部', ['台北市', '新北市', '基隆市', '桃園市', '新竹市', '新竹縣', '宜蘭縣']), ('中部', ['苗栗縣', '台中市', '彰化縣', '南投縣', '雲林縣']),
+           ('南部', ['嘉義市', '嘉義縣', '台南市', '高雄市', '屏東縣']), ('東部', ['花蓮縣', '台東縣']), ('離島', ['澎湖縣', '金門縣', '連江縣'])]
+assert sorted(n for _, ns in REGIONS for n in ns) == sorted(B.ORDER), '分區必須剛好涵蓋 22 縣市'
+HOME_BOUNDS = [[119.3, 21.85], [122.05, 25.35]]   # 首頁地圖：台灣本島＋澎湖（金門、連江另以連結呈現）
+
+def s6(sid, inner, tone=''):
+    return f'<section class="s6{" " + tone if tone else ""}" id="{sid}"><div class="wrap">{inner}</div></section>'
+def h6(eyebrow, title, desc=None, more=None):
+    m = f'<a class="more" href="{more[0]}">{more[1]} {ic("arrow-right", "ic sm")}</a>' if more else ''
+    return f'<div class="s6h"><div><p class="eyebrow">{eyebrow}</p><h2>{title}</h2>{"<p class=d>" + desc + "</p>" if desc else ""}</div>{m}</div>'
+def trunc(s, n): return s if len(s) <= n else s[:n].rstrip('，、；。 ') + '…'
+def page_exists(route):
+    """母站頁面是否真的存在（src/pages 下的 Astro 頁）；不存在就不放連結。"""
+    p = REPO / 'src/pages' / route.strip('/')
+    return route == '/' or p.with_suffix('.astro').exists() or (p / 'index.astro').exists()
+
+def tools_cards(path):
+    """SimonHC Asset 相關知識工具：只放 brand-registry 中 status=live 的品牌，以及母站實際存在的工具頁。"""
+    divname = {d['id']: d['name'] for d in DIVS}
+    out = []
+    def add(div, title, desc, href, go):
+        out.append(f'<a href="{href}"><span class="dv">{E(div)}</span><h3>{E(title)}</h3><p>{E(desc)}</p><span class="go">{go} →</span></a>')
+    hs = BID.get('hsinchu')
+    if hs and hs['status'] == 'live':
+        add(divname.get(hs['category'], ''), hs['brand_name'], '新竹房價、實價登錄、房市新聞與重大建設，免費公開。', bh(hs['canonical_url']), '看新竹房市')
+        if page_exists('/presale/'): add(f'{hs["brand_name"]}・行情工具', '新竹預售屋建案與實價登錄', '預售建案一覽、銷售期間與實價登錄每坪單價。', '/presale/', '查預售實價登錄')
+        if page_exists('/tools/'): add(f'{hs["brand_name"]}・試算工具', '免費買房試算工具', '收入負擔能力、買房總費用、房貸月付金、買房或租房比較。', '/tools/', '開始試算')
+    for bid, desc, go in (('passive-income', '租金現金流、出租投資與被動收入研究，收入與風險一起看。', '看被動收入研究'), ('finance', '房貸、利率、信貸與質押等融資知識，附官方利率。', '看融資知識')):
+        b = BID.get(bid)
+        if b and b['status'] == 'live': add(divname.get(b['category'], ''), b['brand_name'], desc, bh(b['canonical_url']), go)
+    add('SIMON HC', 'SIMON HC 品牌中心', f'{PARENT["brand_name"]} 旗下所有品牌、創辦人介紹與研究原則。', bh(PARENT['hub_url']), '前往品牌中心')
+    return '<div class="tools6">' + ''.join(out) + '</div>'
+
+def home_map(path):
+    """首頁台灣地圖：靜態分色 SVG（首屏與無 JavaScript 時使用）＋資料（給 home-map.js 換成 MapLibre）。件數與分級都由資料檔計算。"""
     main_feats = [f for f in B.GC['features'] if f['properties']['name'] not in ('金門縣', '連江縣')]
     ccounts = {B.CNAME[c['name']]['code']: c['total'] for c in B.AGG['by_city']}
-    svg, br = B.choropleth(main_feats, ccounts, 'code', lambda f: f['properties']['name'], href=lambda f: rel(path, f'city/{B.CNAME[f["properties"]["name"]]["slug"]}/'), w=380)
-    recent = recent_verified()
-    ev_link = lambda e: rel(path, 'event/' + e['event_id'] + '/')
-    lead = recent[0]
-    top_c = sorted(B.AGG['by_city'], key=lambda c: -c['total'])[:10]; mx = top_c[0]['total']
+    svg, br = B.choropleth(main_feats, ccounts, 'code', lambda f: f['properties']['name'], href=lambda f: rel(path, 'map/') + '?city=' + B.CNAME[f['properties']['name']]['slug'], w=380)
+    reg = collections.Counter(e['city_name'] for e in EVENTS.values() if e['source_type'] == 'registry')
+    data = {'br': br, 'bounds': HOME_BOUNDS, 'c': {B.CNAME[n]['code']: [B.CBY[n]['total'], B.CBY[n]['total'] - reg.get(n, 0), reg.get(n, 0), B.CNAME[n]['slug'], n] for n in B.ORDER}}
+    isl = '・'.join(f'<a href="{rel(path, "map/")}?city={B.CNAME[n]["slug"]}">{n} {B.CBY[n]["total"]:,} 筆</a>' for n in ('金門縣', '連江縣'))
+    return f'''<div class="hmap6" id="homeMap">
+ <div class="mt"><div><b>全台已收錄紀錄分布</b><small>縣市分色・依真實件數・<span class="nw">{DATA_AS_OF}</span></small></div><a href="{rel(path, 'map/')}">開啟完整地圖 {ic('arrow-right', 'ic sm')}</a></div>
+ <div class="hmap-canvas" id="hmapCanvas"><div class="hmap-svg">{svg}</div><p class="hmap-badge"><span class="bl"><b class="num">{K["records"]:,}</b>筆已收錄紀錄</span><small>{T["districts_with_events"]}／{T["districts"]} 個鄉鎮市區有紀錄・滑鼠移到縣市看件數</small></p></div>
+ <div class="mf">{B.legend_html(br)}<p>點選縣市可在完整地圖中查看。離島：{isl}。件數多半反映人口與建物密度，不代表危險程度；地圖不標示事故位置。</p><p id="hmapNote" aria-live="polite"></p></div>
+ <script type="application/json" id="hmapData">{B.J(data)}</script>
+</div>'''
+
+def build_home():
+    path = ''
+    ev = lambda e: rel(path, 'event/' + e['event_id'] + '/')
+    recent = recent_verified(); lead = recent[0]
+    inc = [e for e in EVENTS.values() if e['source_type'] != 'registry']
+    res_types = collections.Counter(e['event_type'] for e in inc if e['view'] == 'residential')
+    rmx = max(res_types.values())
+    vi = [VIEW_INC.get(k, 0) for k in ('residential', 'unknown_use', 'non_residential')]; vt = sum(vi) or 1
+    res_city = collections.Counter(e['city_name'] for e in inc if e['view'] == 'residential')
+    dis_city = collections.Counter(e['city_name'] for e in EVENTS.values() if e['source_type'] == 'registry')
+    ty = V4['disclosure_by_trade_year']; tmx = max(ty.values())
+    WD = V4['disclosure_by_wording']
     jc = sorted(JUD['cases'], key=lambda c: c['date'], reverse=True)
-    research = [('research/fatal-fires-2013-2024/', '台灣致死火災官方紀錄觀察 2013–2024', '消防署 12 個完整年度的件數、死亡人數與起火原因。'),
-                ('research/data-quality-2026-12/', '台灣房產歷史事件資料品質報告', '每筆紀錄 15 項稽核、7 個證據維度。'),
-                ('disclosures/', '實價登錄非自然死亡備註研究（初版）', f'{K["registry_transactions"]} 筆交易備註的年度、縣市與揭露類型。'),
-                ('legal/', '不動產交易告知義務司法案例研究（初版）', f'{K["judicial_cases"]} 件公開裁判的爭點與法院判斷。')]
-    asset = [b for b in (BID.get('hsinchu'), BID.get('passive-income'), BID.get('finance')) if b and b['status'] == 'live']
-    divname = {d['id']: d['name'] for d in DIVS}
-    body = f'''
-<section class="v4hero"><div class="wrap">
- <div class="htop">
-  <p class="eyebrow">{SIGN}</p>
-  <h1>買房之前，先查歷史。</h1>
-  <p class="sub">全台房產歷史事故、交易揭露與司法實證研究平台。</p>
-  <div class="search" id="heroSearch"><form action="{rel(path, 'events/')}" method="get" role="search">
-   <label class="visually-hidden" for="hq">輸入縣市、鄉鎮市區或路名</label>
-   <input id="hq" name="q" type="search" placeholder="輸入縣市、鄉鎮市區或路名，例如：中和區、慈雲路" autocomplete="off" aria-autocomplete="list" aria-controls="hsugg">
-   <button type="submit">{ic('search')}<span class="lg">免費查詢房產歷史</span><span class="sm">查詢</span></button></form>
+    jtop = collections.Counter(t for c in jc for t in c['topics']).most_common(4)
+    top_c = sorted(B.AGG['by_city'], key=lambda c: -c['total'])[:10]; cmx = top_c[0]['total']
+    bs = B.AGG['by_source']
+    sig_case = lambda c: f'<li><a href="{rel(path, "legal/" + c["id"] + "/")}"><span class="jm">{E(c["court"])}・{E(c["date"])}・{E(c["level"])}</span><b>{E(c["case_no"])}</b><span class="ji">{E(trunc(c["issue"], 62))}</span></a></li>'
+    quick = ''.join(f'<a href="{rel(path, "city/" + B.CNAME[n]["slug"] + "/")}">{n}</a>' for n in ('台北市', '新北市', '桃園市', '台中市', '台南市', '高雄市', '新竹市', '新竹縣'))
+    hero = f'''<section class="v6hero"><div class="wrap">
+ <div class="hl">
+  <p class="kicker"><i></i>{B.BRAND}<span>{B.BRAND_EN}</span></p>
+  <h1><span>買房之前，</span><span>先查歷史。</span></h1>
+  <p class="sub">整合全台房產歷史事件、交易揭露、司法實證與公開資料，讓每一次房產交易都有證據可循。</p>
+  <div class="search6" id="heroSearch"><form action="{rel(path, 'events/')}" method="get" role="search">
+   <label class="visually-hidden" for="hq">輸入縣市、行政區或道路名稱</label>{ic('search', 'ic si')}
+   <input id="hq" name="q" type="search" placeholder="輸入縣市、行政區或道路名稱" autocomplete="off" aria-autocomplete="list" aria-controls="hsugg">
+   <button type="submit">免費查詢房產歷史</button></form>
    <div class="sugg" id="hsugg" role="listbox" hidden></div></div>
+  <div class="cta"><a class="btn sec lg" href="{rel(path, 'map/')}">{ic('map', 'ic sm')}探索全台地圖</a><span class="free">查詢免費・不需註冊・不需留下 Email</span></div>
+  <div class="quick" aria-label="熱門縣市">熱門縣市{quick}</div>
+  <p class="hstat"><span><i></i>資料整理至 {DATA_AS_OF}</span><span>資料版本 {VERSION}</span></p>
  </div>
- <div class="hbot">
-  <div class="cta"><a class="btn ghost" href="{rel(path, 'statistics/')}">{ic('bar-chart-3', 'ic sm')}查看全台統計</a><a class="btn ghost" href="{rel(path, 'map/')}">{ic('map', 'ic sm')}開啟互動地圖</a><a class="btn ghost" href="{rel(path, 'checklist/')}">{ic('clipboard-check', 'ic sm')}免費查證清單</a></div>
-  <div class="chips">{''.join(f'<a class="chip" href="{rel(path, "city/" + B.CNAME[n]["slug"] + "/")}">{n}</a>' for n in ('台北市', '新北市', '桃園市', '台中市', '台南市', '高雄市', '新竹市', '新竹縣'))}</div>
-  <p class="hstat"><span><i></i>資料整理至 {DATA_AS_OF}</span><span>查詢免費、不需註冊、不需留下 Email</span></p>
- </div>
- <div class="hmap" id="homeMap"><div class="mhead"><b>全台已收錄紀錄分布</b><a href="{rel(path, 'map/')}">可縮放的互動地圖 →</a></div>{svg}{B.legend_html(br)}
-  <small>點選縣市查看縣市頁。金門縣 {B.CBY["金門縣"]["total"]} 筆、連江縣 {B.CBY["連江縣"]["total"]} 筆請由縣市資料查詢。件數多半反映人口與建物密度，不代表危險程度。</small></div>
-</div></section>
-{kpi_band()}
-{sec(head('三大查詢入口', '依資料性質分開查', None) + f"""<div class="entry3">
- <a href="{rel(path, 'events/')}?view=residential"><div class="card"><p class="eyebrow" style="margin:0">{ic('home', 'ic sm')} 住宅事件</p><b class="num">{fmt(VIEW_INC.get('residential', 0))}</b><h3>已確認住宅相關的事故</h3><p>來源明確記載發生在住宅、租屋處或店面兼住家內的致死火災、一氧化碳中毒、氣爆、命案與自殺相關事件。</p><span class="go">查詢住宅事件 →</span></div></a>
- <a href="{rel(path, 'disclosures/')}"><div class="card"><p class="eyebrow" style="margin:0">{ic('receipt', 'ic sm')} 交易揭露</p><b class="num">{fmt(K['registry_units'])}</b><h3>實價登錄備註揭露</h3><p>{fmt(K['registry_transactions'])} 筆交易在備註欄揭露曾發生非自然死亡。這是申報人填寫的內容，不是政府認證的凶宅。</p><span class="go">進入交易揭露專區 →</span></div></a>
- <a href="{rel(path, 'events/')}?src=official"><div class="card"><p class="eyebrow" style="margin:0">{ic('landmark', 'ic sm')} 官方事故</p><b class="num">{fmt(T['official'])}</b><h3>消防署官方紀錄</h3><p>內政部消防署火災事件資料（2013–2024 完整年度）與災情公告；多數沒有記載建物用途。</p><span class="go">查詢官方事故 →</span></div></a>
-</div>""")}
-{sec(head('統計', '年度與縣市分布', (rel(path, 'statistics/'), '完整統計數據中心')) + f"""<div class="grid g2">
- <div class="card"><h3>依事故發生年份</h3>{year_bars_v4(path)}</div>
- <div class="card"><h3>已收錄紀錄最多的縣市</h3><div class="bars">{''.join(f'<div class="bar" style="grid-template-columns:5em minmax(0,1fr) 3.4em"><span><a href="{rel(path, "city/" + B.CNAME[c["name"]]["slug"] + "/")}">{c["name"]}</a></span><i style="width:{c["total"] / mx * 100:.1f}%"></i><b>{c["total"]}</b></div>' for c in top_c)}</div>
- <p class="mute" style="font-size:13px">含事故紀錄與交易揭露。件數多半反映人口與建物密度；本站不提供危險排行、社區安全分數或凶宅折價率。</p></div>
-</div>""")}
-{sec(head('22 縣市', '縣市快速查詢', (rel(path, 'city/'), '所有縣市頁')) + B.county_cards(path))}
-{sec(head('近期完成查證', '最近查證的事件', (rel(path, 'events/'), '事件資料庫')) + f"""<div class="feat"><div class="lead"><article class="ev"><div class="meta"><span class="badge lv{lead['verification_level']}">{B.LV_L[lead['verification_level']]}</span><span>{B.TYPE_L[lead['event_type']]}</span><span>{ic('calendar', 'ic sm')} {E(lead['event_date'] or '')}</span><span>查證 {E(lead['last_verified_at'])}</span></div><div class="loc">{E(lead['public_location_label'])}</div><p>{E(lead['public_summary'])}</p><div class="act"><a class="btn sm" href="{ev_link(lead)}">{ic('list', 'ic sm')}證據卡與來源（{len(lead['sources'])}）</a></div></article></div>
-<div class="flist">{''.join(f'<a href="{ev_link(e)}"><time>{E(e["last_verified_at"])}</time><span><b>{E(e["public_location_label"])}</b><small>{B.TYPE_L[e["event_type"]]}・事件日期 {E(e["event_date"] or "不明")}・來源 {len(e["sources"])}</small></span></a>' for e in recent[1:])}</div></div>""")}
-{sec(f"""<div class="tri">
- <div class="card"><p class="eyebrow">司法實證研究</p><h2 style="margin-top:0">法院怎麼看「凶宅」爭議</h2><p class="mute" style="margin:0 0 8px"><span class="draft">{REVIEW}</span></p>
-  <ul style="padding-left:20px;margin:0 0 12px">{''.join(f'<li><a href="{rel(path, "legal/" + c["id"] + "/")}">{E(c["court"])} {E(c["case_no"])}</a><br><small class="mute">{E(c["issue"][:46])}…</small></li>' for c in jc[:4])}</ul>
-  <a class="btn sm" href="{rel(path, 'legal/')}">全部 {len(jc)} 件裁判研究</a></div>
- <div class="card panel-dark"><p class="eyebrow">購屋注意事項</p><h2 style="color:#fff;margin-top:0">買屋、租屋前的四個步驟</h2>
-  <ol class="steps"><li>在本站用<b>路名</b>與<b>鄉鎮市區</b>查詢，年份選全部。</li><li>請屋主在<b>建物現況確認書</b>書面勾選是否曾發生非自然死亡。</li><li>向管理員、管委會或里長詢問社區過去狀況。</li><li>比對實價登錄，同社區明顯偏低的成交要追問原因。</li></ol>
-  <a class="btn pri" href="{rel(path, 'guide/')}">購屋查證知識 {ic('arrow-right', 'ic sm')}</a></div>
-</div>""")}
-{sec(head('研究與方法', '研究報告及資料方法', (rel(path, 'research/'), '研究報告中心')) + '<div class="rlist">' + ''.join(f'<a class="card" href="{rel(path, p)}"><h3 style="margin:0 0 4px;font-size:18px">{t}</h3><p style="margin:0;color:var(--mute)">{d}</p></a>' for p, t, d in research) + f'</div><p style="margin-top:12px"><a class="btn sm" href="{rel(path, "methodology/")}">資料來源、查證等級與統計口徑</a> <a class="btn sm" href="{rel(path, "updates/")}">更新與更正紀錄</a></p>')}
-{sec(f"""<div class="card brandbox" id="brandBox">
- <div><p class="eyebrow">免費資源</p><h2>《SimonHC 買房前房屋歷史查證清單》</h2><p style="color:var(--mute);margin:0 0 8px">八個步驟：歷史事故查詢、建物現況確認書、住宅與公共區域、要問屋主與房仲的問題、實價登錄比對、瑕疵查證、文件保存與專業諮詢。可直接在網頁閱讀或下載 PDF，不需要留下 Email。</p>
- <p style="margin:0;font-size:14px"><b>電子報「Simon 房產風險觀察」：尚未開放。</b>寄信服務與寄件網域驗證還沒完成，目前不收任何 Email、不會寄信；開放後會採雙重確認、每封信可一鍵退訂。</p></div>
- <div style="display:flex;flex-wrap:wrap;gap:8px"><a class="btn pri" href="{rel(path, 'checklist/')}">{ic('clipboard-check', 'ic sm')}免費閱讀清單</a><a class="btn" href="{rel(path, 'assets/simonhc-house-history-checklist.pdf')}" download>{ic('download', 'ic sm')}下載 PDF</a><a class="btn" href="{E(SOCIAL['facebook'])}" rel="noopener" target="_blank">{ic('external-link', 'ic sm')}追蹤 Facebook 取得更新</a></div>
-</div>""")}
-{sec(head('SimonHC Asset', '相關知識工具', (bh(PARENT['hub_url']), '品牌中心')) + '<div class="brandgrid">' + ''.join(f'<a class="card" href="{bh(b["canonical_url"])}" style="text-decoration:none;color:inherit"><span class="div">{E(divname.get(b["category"], ""))}</span><h3>{E(b["brand_name"])}</h3><p>{E(b["description"])}</p></a>' for b in asset) + '<div class="card soon"><span class="div">Simon HC Asset</span><h3>老屋翻新與資產活化</h3><p>籌備中，母站正式建立後再串接；目前沒有連結。</p></div></div><p class="mute" style="font-size:13px;margin-top:8px">本站研究中立：事件的收錄與判斷不受任何商業導流或合作關係影響。</p>')}
-{sec(f"""<div class="grid g3">
- <div class="card"><h3 style="margin-top:0">關於{B.BRAND}</h3><p class="mute" style="margin:0 0 8px">{E(PARENT['brand_name'])} 旗下資產研究品牌，由創辦人 Simon 維護。</p><a href="{rel(path, 'about/')}">品牌與創辦人</a></div>
- <div class="card"><h3 style="margin-top:0">來源與編輯政策</h3><p class="mute" style="margin:0 0 8px">每筆附來源；不公開身分；不做恐懼行銷。</p><a href="{rel(path, 'policy/')}">編輯與資料政策</a>・<a href="{rel(path, 'methodology/')}">資料來源</a></div>
- <div class="card"><h3 style="margin-top:0">更正與聯絡</h3><p class="mute" style="margin:0 0 8px">發現錯誤、申請下架或提供線索。</p><a href="{rel(path, 'report/')}">資料更正及通報</a>・<a href="mailto:{E(SOCIAL['email'])}">Email</a></div>
-</div>""")}'''
+ {home_map(path)}
+</div></section>'''
+    # 1. 住宅事件查詢
+    s_inc = s6('s-incident', f'''<div class="split">
+ <div class="txt"><p class="eyebrow">住宅事件查詢</p><h2>先查已確認發生在住宅內的事故</h2>
+  <p>來源明確記載發生在住宅、租屋處或店面兼住家內的致死火災、一氧化碳中毒、瓦斯氣爆、刑事命案與自殺相關事件，共 <b class="num">{fmt(VIEW_INC.get("residential", 0))}</b> 件。查詢時預設排在最前面。</p>
+  <p class="fine">另有 {fmt(VIEW_INC.get("unknown_use", 0))} 件事故的來源沒有記載建物用途（多為消防署 2013–2024 火災資料），不一定是住宅；{fmt(VIEW_INC.get("non_residential", 0))} 件發生在非住宅、公共空間或戶外。</p>
+  <div class="acts"><a class="btn pri lg" href="{rel(path, 'events/')}?view=residential">{ic('search', 'ic sm')}查詢住宅事件</a><a class="btn sec lg" href="{rel(path, 'events/')}">全部事故紀錄</a></div></div>
+ <div class="panel6"><h3>事故紀錄的住宅關聯性<small>單位：件</small></h3>
+  <div class="comp"><div class="bar6" role="img" aria-label="已確認住宅 {vi[0]} 件、建物用途不明 {vi[1]} 件、非住宅 {vi[2]} 件"><span class="k1" style="width:{vi[0] / vt * 100:.1f}%"></span><span class="k2" style="width:{vi[1] / vt * 100:.1f}%"></span><span class="k3" style="width:{vi[2] / vt * 100:.1f}%"></span></div>
+  <ul><li><i class="k1"></i>已確認住宅 <b>{fmt(vi[0])}</b></li><li><i class="k2"></i>建物用途不明 <b>{fmt(vi[1])}</b></li><li><i class="k3"></i>非住宅／公共空間／戶外 <b>{fmt(vi[2])}</b></li></ul></div>
+  <h3>已確認住宅事件・依類型<small>點選可直接查詢</small></h3>
+  <div class="hbars">{''.join(f'<a class="hbar" href="{rel(path, "events/")}?view=residential&amp;type={k}"><span>{B.TYPE_L[k]}</span><i style="--w:{v / rmx * 100:.1f}%"></i><b>{v}</b></a>' for k, v in res_types.most_common())}</div>
+  <p class="pn">收錄數不是全台實際發生數，也不是凶宅數；件數多半反映人口與建物密度。</p></div>
+</div>''')
+    # 2. 實價登錄交易揭露
+    s_dis = s6('s-disclosure', f'''<div class="split">
+ <div class="txt"><p class="eyebrow">實價登錄交易揭露</p><h2>交易備註裡寫明的非自然死亡</h2>
+  <p>內政部實價登錄公開資料（2012 年第 3 季起）中，備註欄揭露曾發生非自然死亡的交易，逐筆人工判讀後收錄；同一戶別多次交易只算一筆。</p>
+  <div class="kpair"><div><b class="num">{fmt(K["registry_transactions"])}</b><span>筆交易</span></div><div><b class="num">{fmt(K["registry_units"])}</b><span>個戶別</span></div><div><b class="num">{fmt(WD.get("D", 0))}</b><span>筆記載標的本身曾發生</span></div></div>
+  <div class="tri3"><div><b>申報人填寫的備註</b><span>本專區收錄的是這一層</span></div><div><b>不是官方確認的事實</b><span>主管機關沒有逐筆查證備註內容</span></div><div><b>不是法律上的凶宅認定</b><span>要看契約與法院判斷</span></div></div>
+  <div class="acts"><a class="btn pri lg" href="{rel(path, 'disclosures/')}">{ic('receipt', 'ic sm')}進入交易揭露專區</a><a class="btn sec lg" href="{rel(path, 'events/')}?src=registry">查詢揭露紀錄</a></div></div>
+ <div class="panel6"><h3>揭露交易的交易年份<small>單位：筆；不是事故年份</small></h3>
+  <div class="cols" style="--n:{len(ty)}" role="img" aria-label="交易年份分布：{'、'.join(f'{y} 年 {v} 筆' for y, v in ty.items())}">{''.join(f'<span title="{y} 年 {v} 筆"><b>{v}</b><i style="--h:{v / tmx * 100:.1f}%"></i><em>{y[2:]}</em></span>' for y, v in ty.items())}</div>
+  <p class="pn">事故日期多半沒有記載，所以全站年度統計把這些紀錄列為「事故年份未知」。2012 年只有第 3、4 季。</p></div>
+</div>''', 'alt')
+    # 3. 司法實證研究
+    s_jud = s6('s-legal', f'''<div class="split">
+ <div class="txt"><p class="eyebrow">司法實證研究</p><h2>法院怎麼看凶宅爭議</h2><p><span class="draft">{REVIEW}</span></p>
+  <p>第一批 <b class="num">{len(jc)}</b> 件公開裁判，每件都打開司法院裁判書原文核對；當事人主張、法院認定事實、法律判斷與裁判結果分開記錄。</p>
+  <p class="fine">裁判不是事故，同一事故可能有多件裁判，不計入地圖與事故統計；本站不還原裁判書遮蔽的姓名與地址。</p>
+  <div class="tags6">{''.join(f'<span>{E(t)} {n}</span>' for t, n in jtop)}</div>
+  <div class="acts"><a class="btn pri lg" href="{rel(path, 'legal/')}">{ic('gavel', 'ic sm')}全部 {len(jc)} 件裁判研究</a></div></div>
+ <div><ul class="jlist">{''.join(sig_case(c) for c in jc[:4])}</ul></div>
+</div>''')
+    # 4. 全台歷年統計
+    s_stat = s6('s-stats', h6('全台歷年統計', '年度與縣市分布', '事故依發生年份統計；實價登錄揭露只有交易日期，列為「事故年份未知」。統計中心另有 20 多張可交叉篩選的圖表。', (rel(path, 'statistics/'), '完整統計數據中心')) + f'''<div class="g2s">
+ <div class="panel6"><h3>依事故發生年份<small>單位：筆</small></h3>{year_cols(path)}</div>
+ <div class="panel6"><h3>已收錄紀錄最多的縣市<small>單位：筆</small></h3><div class="bars">{''.join(f'<div class="bar" style="grid-template-columns:5em minmax(0,1fr) 3.4em"><span><a href="{rel(path, "city/" + B.CNAME[c["name"]]["slug"] + "/")}">{c["name"]}</a></span><i style="width:{c["total"] / cmx * 100:.1f}%"></i><b>{c["total"]}</b></div>' for c in top_c)}</div>
+ <p class="pn">含事故紀錄與交易揭露。本站不提供危險排行、社區安全分數或凶宅折價率。</p></div>
+</div>''', 'alt')
+    # 5. 22 縣市快速查詢
+    def grp(g, names):
+        tot = sum(B.CBY[n]['total'] for n in names)
+        return f'<div class="rg"><h3>{g}<small>{len(names)} 縣市・{tot:,} 筆</small></h3><ul>' + ''.join(f'<li><a href="{rel(path, "city/" + B.CNAME[n]["slug"] + "/")}"><b>{n}</b><span class="num">{B.CBY[n]["total"]:,}</span><small>住宅事件 {res_city.get(n, 0)}・交易揭露 {dis_city.get(n, 0)}</small></a></li>' for n in names) + '</ul></div>'
+    s_city = s6('s-cities', h6('22 縣市快速查詢', '依地區找縣市', '北部、中部、南部、東部與離島；每個縣市頁都有鄉鎮市區分布、歷年件數與資料限制。數字為已收錄紀錄（筆）。', (rel(path, 'city/'), '所有縣市頁')) + '<div class="regions">' + ''.join(grp(g, ns) for g, ns in REGIONS) + '</div>')
+    # 6. 最新完成查證的紀錄
+    s_recent = s6('s-recent', h6('最新完成查證的紀錄', '最近查證的事件', '依最後查證日期排序；只列出官方紀錄或兩家以上獨立來源（A、B 級）且可定位到路段的事故。', (rel(path, 'events/'), '事件資料庫')) + f'''<div class="feat"><div class="lead"><article class="ev"><div class="meta"><span class="badge lv{lead['verification_level']}">{B.LV_L[lead['verification_level']]}</span><span>{B.TYPE_L[lead['event_type']]}</span><span>{ic('calendar', 'ic sm')} {E(lead['event_date'] or '日期不明')}</span><span>查證 {E(lead['last_verified_at'])}</span></div><div class="loc">{E(lead['public_location_label'])}</div><p>{E(lead['public_summary'])}</p><div class="act"><a class="btn sm" href="{ev(lead)}">{ic('list', 'ic sm')}證據卡與來源（{len(lead['sources'])}）</a></div></article></div>
+<div class="flist">{''.join(f'<a href="{ev(e)}"><time>{E(e["last_verified_at"])}</time><span><b>{E(e["public_location_label"])}</b><small>{B.TYPE_L[e["event_type"]]}・事件日期 {E(e["event_date"] or "不明")}・來源 {len(e["sources"])}</small></span></a>' for e in recent[1:])}</div></div>''', 'alt')
+    # 7. 購屋及租屋查證指南
+    s_guide = s6('s-guide', f'''<div class="split">
+ <div class="txt"><p class="eyebrow">購屋及租屋查證指南</p><h2>買屋、租屋前的四個步驟</h2>
+  <ol class="steps"><li>在本站用<b>路名</b>與<b>鄉鎮市區</b>查詢，年份選全部；查到紀錄不代表那一戶，查不到也不代表沒有發生。</li><li>請屋主在<b>建物現況確認書</b>書面勾選是否曾發生非自然死亡。</li><li>向管理員、管委會或里長詢問社區過去狀況。</li><li>比對實價登錄，同社區明顯偏低的成交要追問原因。</li></ol></div>
+ <div><div class="gcard"><p class="eyebrow" style="margin:0 0 6px">免費資源</p><h3 style="margin:0 0 8px;font-size:20px">《SimonHC 買房前房屋歷史查證清單》</h3><p style="margin:0 0 16px">八個步驟：歷史事件查詢、建物現況確認書、住宅與公共區域、要問屋主與房仲的問題、實價登錄比對、瑕疵查證、文件保存與專業諮詢。可直接閱讀或下載 PDF，不需要留下 Email。</p>
+  <div style="display:flex;flex-wrap:wrap;gap:8px"><a class="btn pri" href="{rel(path, 'checklist/')}">{ic('clipboard-check', 'ic sm')}免費閱讀清單</a><a class="btn" href="{rel(path, 'assets/simonhc-house-history-checklist.pdf')}" download>{ic('download', 'ic sm')}下載 PDF</a><a class="btn" href="{rel(path, 'guide/')}">{ic('book-open', 'ic sm')}完整查證指南</a></div></div>
+  <ul class="alist">{''.join(f'<li><a href="{rel(path, "guide/" + s_ + "/")}"><span>{E(t)}</span>{ic("arrow-right", "ic sm")}</a></li>' for s_, t, _ in ARTICLES)}</ul></div>
+</div>''', 'navy')
+    # 8. 資料研究方法與來源
+    s_method = s6('s-method', h6('資料研究方法與來源', '每一筆都有來源，也都有限制', '事故紀錄、實價登錄揭露、司法裁判是三種不同的資料，分開統計；每筆紀錄有七個證據維度，不是 AI 評分。', (rel(path, 'methodology/'), '資料來源及方法')) + f'''<div class="src6">
+ <div><span class="badge lvA">官方</span><b class="num">{fmt(bs.get("official", 0) + bs.get("official+news", 0))}</b><h3>內政部消防署官方紀錄</h3><p>火災事件資料 2013–2024 完整年度與災情公告；其中 {fmt(bs.get("official+news", 0))} 筆另有新聞佐證、已合併。</p></div>
+ <div><span class="badge lvB">新聞</span><b class="num">{fmt(bs.get("news", 0))}</b><h3>新聞逐案查證</h3><p>兩家以上獨立媒體為 B 級；只有單一來源為 C 級並註明，不開放搜尋引擎索引。</p></div>
+ <div><span class="badge">實價登錄</span><b class="num">{fmt(bs.get("registry", 0))}</b><h3>實價登錄備註揭露（戶）</h3><p>內政部實價登錄公開資料，{fmt(K["registry_transactions"])} 筆交易；申報人填寫，非政府認證。</p></div>
+ <div><span class="badge">司法</span><b class="num">{fmt(K["judicial_cases"])}</b><h3>司法院公開裁判（件）</h3><p>研究初稿、另計；未經審核的裁判不會加入地圖或事故統計。</p></div>
+</div>
+<p class="lv6"><span><span class="badge lvA">A</span>官方紀錄 {fmt(T["A"])} 筆</span><span><span class="badge lvB">B</span>多方查證 {fmt(T["B"])} 筆</span><span><span class="badge lvC">C</span>單一來源 {fmt(T["C"])} 筆</span><span>合計 {fmt(K["records"])} 筆＝官方 {fmt(bs.get("official", 0))}＋官方與新聞 {fmt(bs.get("official+news", 0))}＋新聞 {fmt(bs.get("news", 0))}＋實價登錄 {fmt(bs.get("registry", 0))}</span></p>
+<div class="links6"><a class="btn sm" href="{rel(path, 'methodology/')}">{ic('shield-check', 'ic sm')}查證等級與統計口徑</a><a class="btn sm" href="{rel(path, 'research/')}">{ic('file-text', 'ic sm')}研究報告</a><a class="btn sm" href="{rel(path, 'updates/')}">{ic('refresh-cw', 'ic sm')}更新與更正紀錄</a><a class="btn sm" href="{rel(path, 'policy/')}">編輯與資料政策</a><a class="btn sm" href="{rel(path, 'report/')}">{ic('message-square-warning', 'ic sm')}回報錯誤或申請下架</a></div>''')
+    # 9. SimonHC Asset 相關知識工具（只放母站實際存在的頁面）
+    s_tools = s6('s-tools', h6('SimonHC Asset', '查完歷史，再看行情與財務', '以下是 SIMON HC 旗下實際上線的免費知識工具。本站的收錄與判斷不受任何導流或合作關係影響。', (bh(PARENT['hub_url']), '品牌中心')) + tools_cards(path), 'alt')
+    # 10. 電子報（只有訂閱入口；不在本站收 Email、不預先勾選）
+    s_news = s6('s-newsletter', f'''<div class="nl6"><div><p class="eyebrow">電子報</p><h2>訂閱 SIMON HC 研究週報</h2><p>每週整理凶宅資料更新、房地產與融資研究重點，每則附來源。訂閱在 SIMON HC 母站辦理：主題由你自己勾選、雙重確認、可隨時一鍵退訂。寄信服務正式開通前，送出的訂閱只會先保存，不會寄信。</p>
+ <ul><li>查詢本站不需要訂閱</li><li>不預先勾選同意</li><li>不做恐懼式行銷</li></ul></div>
+ <div class="acts"><a class="btn pri lg" href="/newsletter/?from=risk-map">{ic('mail', 'ic sm')}前往訂閱頁</a><a class="btn sec lg" href="{E(SOCIAL['facebook'])}" rel="noopener" target="_blank">{ic('external-link', 'ic sm')}追蹤 Facebook</a></div></div>''')
+    body = hero + kpi_band() + s_inc + s_dis + s_jud + s_stat + s_city + s_recent + s_guide + s_method + s_tools + s_news
     ld = [{'@context': 'https://schema.org', '@type': 'WebSite', 'name': B.BRAND, 'alternateName': B.BRAND_EN, 'url': B.BASE_URL,
            'potentialAction': {'@type': 'SearchAction', 'target': B.BASE_URL + 'events/?q={q}', 'query-input': 'required name=q'}},
-          {'@context': 'https://schema.org', '@type': 'Organization', 'name': B.BRAND, 'alternateName': B.BRAND_EN, 'url': B.BASE_URL, 'slogan': '買房之前，先查歷史。',
-           'parentOrganization': {'@type': 'Organization', 'name': PARENT['brand_name'], 'url': PARENT['hub_url']}}]
-    B.page(path, B.layout(path, f'{B.BRAND}｜買房之前，先查歷史', f'全台房產歷史事故、交易揭露與司法實證研究平台：以縣市、鄉鎮市區或路名免費查詢 {K["records"]:,} 筆有來源的紀錄（事故 {K["incidents"]:,}、實價登錄揭露 {K["registry_units"]}），每筆附來源。',
-        body, scripts=['assets/home.js'], jsonld=ld))
+          {'@context': 'https://schema.org', '@type': 'Organization', 'name': B.BRAND, 'alternateName': B.BRAND_EN, 'url': B.BASE_URL, 'slogan': B.SLOGAN, 'description': B.MISSION, 'logo': B.BASE_URL + 'assets/favicon.svg',
+           'parentOrganization': {'@type': 'Organization', 'name': B.PARENT_BRAND, 'alternateName': PARENT['brand_name'], 'url': B.MAIN}}]
+    lib, mcss = B.vsrc(path, 'assets/vendor/maplibre-gl.js'), B.vsrc(path, 'assets/vendor/maplibre-gl.css')
+    B.page(path, B.layout(path, B.SEO_TITLE, B.SEO_DESC, body, scripts=['assets/home.js', 'assets/gis.js'], jsonld=ld,
+           extra_js=f'<script src="{B.vsrc(path, "assets/home-map.js")}" defer data-lib="{lib}" data-css="{mcss}"></script>'))
 
 # ---------- 事件證據卡 ----------
 def fact_classes(e):
@@ -427,7 +530,7 @@ def build_disclosures():
 <h2 style="margin-top:32px">全部揭露紀錄（{len(dis)}）</h2><p class="mute" style="font-size:14px">位置依政府公開的實價登錄門牌顯示（業主 2026-12-09 決定，2026-12-14 確認維持）。同一門牌可能有多戶，<b>不要推論同棟其他住戶</b>。</p>
 <div class="tbl-wrap" style="max-height:640px"><table class="tbl" style="min-width:900px"><thead><tr><th>交易日期</th><th>類型</th><th>行政區</th><th>位置（實價登錄門牌）</th><th>揭露類型</th><th>事故日期</th><th>其他來源佐證</th><th>相關交易</th></tr></thead><tbody>{''.join(row(e) for e in dis)}</tbody></table></div>
 {HELP}'''
-    ld = [{'@context': 'https://schema.org', '@type': 'Dataset', 'name': '實價登錄非自然死亡備註揭露（台灣凶宅資料研究所）', 'description': f'{K["registry_transactions"]} 筆實價登錄交易備註揭露非自然死亡的整理與統計（申報人填寫，非政府認證）。',
+    ld = [{'@context': 'https://schema.org', '@type': 'Dataset', 'name': f'實價登錄非自然死亡備註揭露（{B.BRAND}）', 'description': f'{K["registry_transactions"]} 筆實價登錄交易備註揭露非自然死亡的整理與統計（申報人填寫，非政府認證）。',
            'url': B.BASE_URL + path, 'creator': {'@type': 'Organization', 'name': B.BRAND}, 'isBasedOn': ['https://plvr.land.moi.gov.tw/DownloadOpenData'], 'dateModified': DATA_AS_OF}]
     B.simple(path, '實價登錄凶宅備註｜交易揭露研究專區', f'實價登錄備註揭露非自然死亡的 {K["registry_transactions"]} 筆交易：交易年份、縣市、揭露類型、分組與人工審核紀錄；區分申報備註、官方事實與法律認定。', '實價登錄交易揭露研究專區', '交易揭露', c, '交易揭露', jsonld=ld)
 
@@ -448,7 +551,7 @@ def build_checklist():
     c = f'''<p class="lede">買房、租屋前，用這份清單逐項確認房屋的歷史與現況。免費閱讀與下載，不需要留下 Email。</p>
 <p class="noprint" style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn pri" href="{rel(path, "assets/simonhc-house-history-checklist.pdf")}" download>{ic("download", "ic sm")}下載 PDF</a><button class="btn" type="button" onclick="print()">{ic("printer", "ic sm")}列印</button><a class="btn" href="{rel(path, "events/")}">{ic("search", "ic sm")}開始查詢</a></p>
 <div class="grid g2" style="align-items:start">{secs}</div>
-<div class="note" style="margin-top:16px"><b>使用說明：</b>本清單由{SIGN}整理，版本 {DATA_AS_OF}。是查證輔助工具，不是法律意見；相關法規與裁判見<a href="{rel(path, "guide/")}">購屋查證知識</a>與<a href="{rel(path, "legal/")}">司法研究</a>。</div>
+<div class="note" style="margin-top:16px"><b>使用說明：</b>本清單由{B.BRAND}（{SIGN_BY}）整理，版本 {DATA_AS_OF}。是查證輔助工具，不是法律意見；相關法規與裁判見<a href="{rel(path, "guide/")}">購屋查證知識</a>與<a href="{rel(path, "legal/")}">司法研究</a>。</div>
 <p class="mute noprint" style="font-size:14px">電子報尚未開放：寄信服務與寄件網域驗證還沒完成，目前不收 Email。新研究會先在 <a href="{E(SOCIAL["facebook"])}" rel="noopener" target="_blank">Simon 的 Facebook</a> 公告。</p>'''
     ld = [{'@context': 'https://schema.org', '@type': 'HowTo', 'name': 'SimonHC 買房前房屋歷史查證清單', 'step': [{'@type': 'HowToStep', 'name': t, 'text': re.sub('<[^>]+>', '', '；'.join(xs))} for t, xs in CHECK]}]
     B.simple(path, '《SimonHC 買房前房屋歷史查證清單》免費下載', '買房、租屋前的房屋歷史查證清單：歷史事故查詢、建物現況確認書、公共區域、要問屋主與房仲的問題、實價登錄比對、瑕疵查證、文件保存與專業諮詢。免費閱讀與下載 PDF。',
@@ -524,8 +627,9 @@ def build_articles():
 # ---------- 關於、更新紀錄 ----------
 def build_about():
     c = f'''<div class="grid g2" style="align-items:start"><div class="prose"><p class="lede">{SIGN}（{B.BRAND_EN}）把分散在政府公開資料、新聞與公開裁判中的房產歷史事件，整理成可以查詢、可以查證的資料庫。</p>
-<h2>SIMON HC 母品牌</h2><p>{E(PARENT["brand_name"])}：{E(PARENT["tagline"])}。品牌核心：<b>{E(PARENT["spirit"])}</b>本站屬於 Simon HC Asset（資產研究）領域；三大事業領域是品牌架構，不代表另外成立的法律實體。</p>
-<h2>成立目的</h2><p><b>買房之前，先查歷史。</b>透過公開資料、事件查證及不動產研究，降低台灣購屋與租屋的資訊不對稱。</p>
+<h2>品牌名稱</h2><p>中文：<b>{B.BRAND}</b>；英文：<b>{B.BRAND_EN}</b>；署名：<b>{SIGN_BY}</b>。2026-12-21 起，本站過去使用的各個名稱統一為「{B.BRAND}」，網址不變。</p>
+<h2>SIMON HC 母品牌</h2><p>母品牌 {E(B.PARENT_BRAND)}（{E(PARENT["brand_name"])}：{E(PARENT["tagline"])}）。品牌精神：<b>{E(PARENT["spirit"])}</b>本站屬於 Simon HC Asset 資產研究體系；三大事業領域是品牌架構，不代表另外成立的法律實體。</p>
+<h2>品牌使命</h2><p><b>{B.SLOGAN}</b>{B.MISSION}</p>
 <h2>研究方法與編輯原則</h2><ul><li>每一筆都附來源；查不到不代表沒有發生。</li><li>事故紀錄、實價登錄揭露、司法裁判分開統計，不互相冒充。</li><li>不公開當事人身分；門牌只有政府在實價登錄公開的才顯示，其他來源最細到路段。</li><li>自殺相關事件不描述方式，並附求助專線；原因未確認的死亡只寫「原因待查」。</li><li>不做恐懼行銷，不提供危險排行、社區安全分數或凶宅折價率。</li><li>查詢免費，不需要留下 Email。</li></ul>
 <h2>研究獨立性與利益衝突</h2><p>創辦人在新竹從事中古屋買賣、整修與出租，與房產市場有直接利益關係。本站不評估個別待售物件，不因任何交易或商業合作新增、修改或隱藏資料。本站沒有取得政府、律師或學術機構的認證或背書；司法研究為研究初稿，尚未經法律專業人員審查。詳見<a href="{rel("about/", "policy/")}">編輯與資料政策</a>。</p>
 <h2>更正與申訴</h2><p>發現錯誤、隱私疑慮或希望下架，請到<a href="{rel("about/", "report/")}">資料更正及通報</a>；可能涉及隱私的通報會先下架再查證，處理結果記錄在<a href="{rel("about/", "updates/")}">更新紀錄</a>。</p>
@@ -542,7 +646,8 @@ def load_up():
     asg = next(n for n in fn.body if isinstance(n, ast.Assign) and getattr(n.targets[0], 'id', '') == 'up')
     return eval(compile(ast.Expression(asg.value), 'build_site.py', 'eval'), {'T': T_V3})
 def build_updates():
-    up = [('2026-12-14', 'V4.0 預覽版', f'母品牌 SIMON HC 導覽整合；事故紀錄、實價登錄揭露與司法研究分開統計（新增「事故年份未知」）；實價登錄改為同戶別分組（306 → {K["registry_units"]} 筆，可回復）；司法研究第一批 {K["judicial_cases"]} 件；交易揭露研究專區、免費查證清單與知識文章；地圖加上 OpenFreeMap 街道底圖。正式站目前仍為 V3。')] + load_up()
+    up = [('2026-12-21', 'V6.0 預覽版：品牌統一、首頁與地圖改版', f'品牌名稱統一為「{B.BRAND}」（{B.BRAND_EN}，{SIGN_BY}），網址不變；首頁改為搜尋＋台灣互動地圖首屏，KPI 標示統計單位；互動地圖新增五種模式（行政區分色、淺色街道、深色研究、年份時間軸、2.5D 立體行政區）、國土測繪中心通用電子地圖與底圖失敗自動退回；地圖工作台可收合，手機版改為頂部搜尋＋底部列表。資料與統計口徑沒有變動。'),
+          ('2026-12-14', 'V4.0 預覽版', f'母品牌 SIMON HC 導覽整合；事故紀錄、實價登錄揭露與司法研究分開統計（新增「事故年份未知」）；實價登錄改為同戶別分組（306 → {K["registry_units"]} 筆，可回復）；司法研究第一批 {K["judicial_cases"]} 件；交易揭露研究專區、免費查證清單與知識文章；地圖加上 OpenFreeMap 街道底圖。正式站目前仍為 V3。')] + load_up()
     runs = ''.join(f'<tr><td class="num">{E(r["date"])}</td><td>{E(r["task"])}<br><small class="mute">{E(r["scope"])}</small></td><td class="n">{fmt(r["candidates"])}</td><td class="n">{fmt(r["reviewed"])}</td><td class="n">{fmt(r["added"])}</td><td class="n">{fmt(r["duplicates"])}</td><td class="n">{fmt(r["pending"])}</td><td>{E(r["cost"])}</td><td>{"成功" if r["status"] == "success" else E(r["status"])}{"<br><small>版本 " + E(r["version"]) + "</small>" if r.get("version") else ""}</td></tr>' for r in reversed(V4['runs']))
     corr = ''.join(f'<tr><td class="num">{E(x["date"])}</td><td>{E(x["label"])}</td><td>{E(x["action"])}</td><td>{E(x["reason"])}</td></tr>' for x in reversed(V4['corrections']))
     c = f'''<p class="lede">資料更新、更正與下架都記錄在這裡。<b>「來源已檢查」不等於「資料有新增」</b>：每日排程有執行，不代表每天都有新事件。</p>
@@ -557,7 +662,7 @@ def build_updates():
 <tr><td>實價登錄新季檔</td><td>每季</td><td>人工執行（下一季：115S4）</td></tr>
 <tr><td>審核候選事件並發布</td><td>有候選時</td><td>人工進行；未審核事件不會自動公開</td></tr></tbody></table></div>
 <p class="mute" style="font-size:13px">維護者電腦關機時，網站仍提供雲端最近一次成功發布的資料。</p>'''
-    B.simple('updates/', '最新資料更新與更正紀錄', '台灣凶宅資料研究所的資料作業執行紀錄、版本紀錄、公開更正與自動更新排程。', '資料更新與更正紀錄', '更新紀錄', c, '更新紀錄')
+    B.simple('updates/', '最新資料更新與更正紀錄', f'{B.BRAND}的資料作業執行紀錄、版本紀錄、公開更正與自動更新排程。', '資料更新與更正紀錄', '更新紀錄', c, '更新紀錄')
 
 # ---------- 既有頁面的 V4 修正（文字口徑統一） ----------
 def must_sub(path, old, new, count=1):
@@ -572,7 +677,6 @@ def patch_pages():
 <li><b>實價登錄分組（V4）</b>：同縣市、同門牌、同移轉層次才列為同一戶別；門牌相同但樓層不同的交易各自成一筆並互相標示（V3 的 306 筆改為 {K["registry_units"]} 筆）。是否為同一事故一律標示「未經確認」；人工決定可撤銷。</li>
 <li><b>統計口徑（V4）</b>：事故紀錄（官方、新聞）、實價登錄揭露、司法裁判是三種不同的資料，分開統計；實價登錄只有交易日期，列為「事故年份未知」，交易年份另外統計，不拿成交年份冒充事故年份。首頁、地圖、統計與縣市頁使用同一個資料版本（{VERSION}）。</li>''')
     must_sub('policy/', '<li>只有單一來源的事件只顯示到縣市，且不開放搜尋引擎收錄。</li>', '<li>只有單一新聞來源的事件照報導標示路段或社區，註明「單一新聞來源」，且不開放搜尋引擎收錄。</li>')
-    must_sub('policy/', '本站由 Simon 房產情報站維護。', f'本站是 SIMON HC 旗下資產研究品牌（{SIGN_BY}），由創辦人 Simon 維護。')
     must_sub('statistics/', 'C 單一來源（只顯示到縣市）。', 'C 單一來源（照報導標示路段並註明）。')
     must_sub('statistics/', '九個研究主題的已收錄裁判數。資料尚未收錄。', f'九個研究主題的已收錄裁判數（第一批 {K["judicial_cases"]} 件，研究初稿；一件可對應多個主題）。')
     must_sub('statistics/', '依事件的來源組合。司法資料尚未收錄。', '依紀錄的來源組合。司法裁判另計（見「司法研究主題分布」），不與事故紀錄相加。')
@@ -604,16 +708,8 @@ def patch_pages():
         marker = '<section class="blk"><div class="wrap grid g2">\n <div class="card"><h2 style="font-size:20px">資料來源及限制</h2>'
         assert marker in B.PAGES[p], p
         B.PAGES[p] = B.PAGES[p].replace(marker, blk + marker, 1)
-    # 地圖：圖層說明
-    old = re.search(r'<details><summary style="font-size:12px">尚未開放的圖層</summary>.*?</details>', B.PAGES['map/'], re.S)[0]
-    must_sub('map/', old, '<label><input type="checkbox" id="m-street" checked> 街道底圖（OpenFreeMap）</label><details><summary style="font-size:12px">尚未開放的圖層</summary><p style="font-size:12px;margin:4px 0;color:var(--mute)">事件群聚、熱力圖：公開資料只到路段，沒有可公開的精確座標，不能用行政區中心點或隨機偏移冒充事故位置；以行政區分色圖呈現。<br>衛星圖：需要合法授權的影像圖磚，尚未取得。</p></details>')
-    must_sub('map/', '<p class="mattr">行政區界：內政部國土測繪中心｜事件：內政部消防署、新聞查證（台灣凶宅資料研究所）</p>',
-             '<p class="mattr">行政區界：國土測繪中心｜事件：消防署、實價登錄、新聞查證｜<span id="m-attr">底圖：<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> © <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></span>｜地圖不標示事故精確位置</p>')
-    # 地圖與統計的手機載入速度：首屏先畫出內容（地圖頁是靜態分色預覽圖），大型程式庫（MapLibre 約 280 KB、ECharts 約 340 KB，壓縮後）等畫面出來後才下載
-    svg, w, h = map_placeholder(); MAP_PH['svg'] = svg
-    must_sub('map/', '<div id="map" role="application" aria-label="可縮放的全台事件分色地圖"></div>',
-             f'<div id="map" role="application" aria-label="可縮放的全台事件分色地圖"></div><img id="mph" class="mph" src="{rel("map/", "assets/map-ph.svg")}?v={hashlib.sha1(svg.encode()).hexdigest()[:10]}" width="{w}" height="{h}" alt="全台各縣市已收錄紀錄分色圖（靜態預覽；互動地圖載入後可縮放）" fetchpriority="high">')
-    for p, lib, js in (('map/', 'assets/vendor/maplibre-gl.js', 'assets/map.js'), ('statistics/', 'assets/vendor/echarts.min.js', 'assets/stats.js')):
+    # 統計中心的手機載入速度：首屏先畫出內容，ECharts（壓縮後約 340 KB）等畫面出來後才由 stats.js 下載（地圖頁由 build_map 直接輸出相同做法）
+    for p, lib, js in (('statistics/', 'assets/vendor/echarts.min.js', 'assets/stats.js'),):
         lib, js = B.vsrc(p, lib), B.vsrc(p, js)
         must_sub(p, f'<script src="{lib}" defer></script>', '')
         must_sub(p, f'<script src="{js}" defer></script>', f'<script src="{js}" defer data-lib="{lib}"></script>')
@@ -698,9 +794,64 @@ def map_placeholder():
            f'{sty(lt)}@media (prefers-color-scheme:dark){{{sty(dk)}}}</style>{"".join(paths)}</svg>')
     return svg, W, H
 
+# ---------- 互動地圖工作台（V6：五種模式、可收合面板、手機頂部搜尋＋Bottom Sheet） ----------
+MAP_MODES = [('choropleth', '行政區分色', '預設・縣市 22／鄉鎮市區 368，依真實件數'), ('street', '淺色街道', '街道底圖＋半透明分色'),
+             ('dark', '深色研究', '深色底圖，適合研究與簡報'), ('timeline', '年份時間軸', '依事故發生年份逐年更新'), ('extrude', '2.5D 立體行政區', '高度＝已收錄紀錄數，不代表危險程度')]
+def build_map():
+    path = 'map/'
+    mcss = B.vsrc(path, 'assets/vendor/maplibre-gl.css')
+    head = f'<link rel="preload" as="style" href="{mcss}" onload="this.onload=null;this.rel=\'stylesheet\'"><noscript><link rel="stylesheet" href="{mcss}"></noscript>'
+    # 首屏先畫出靜態分色預覽圖，大型程式庫（MapLibre 壓縮後約 280 KB）等畫面出來後才下載
+    svg, w, h = map_placeholder(); MAP_PH['svg'] = svg
+    modes = ''.join(f'<label class="mchip" title="{E(d)}"><input type="radio" name="mode" value="{k}"{" checked" if k == "choropleth" else ""}><span>{t}</span></label>' for k, t, d in MAP_MODES)
+    jump = lambda cls: (f'<div class="mjump {cls}" role="group" aria-label="快速移動"><button class="btn sm" data-jump="tw" type="button">{ic("locate-fixed", "ic sm")}回到全台</button>'
+                        f'<button class="btn sm" data-jump="ph" type="button">澎湖</button><button class="btn sm" data-jump="km" type="button">金門</button><button class="btn sm" data-jump="lj" type="button">連江</button>'
+                        f'<button class="btn sm" data-share type="button">{ic("share-2", "ic sm")}分享查詢</button></div>')
+    filters = B.filters_html('m-').split('</div>', 1)[1]   # 關鍵字欄位改放在頂部搜尋列
+    body = f'''<h1 class="visually-hidden">全台互動地圖</h1>
+<div class="mapapp" id="mapApp" data-mode="choropleth">
+ <div class="mtop" role="search">{ic('search', 'ic sm msi')}<label class="visually-hidden" for="m-q">搜尋縣市、行政區或道路名稱</label><input type="search" id="m-q" placeholder="輸入縣市、行政區或道路名稱" autocomplete="off">
+  <button class="btn sm" type="button" id="m-ftoggle" aria-expanded="false" aria-controls="m-filters">{ic('sliders-horizontal', 'ic sm')}篩選<span id="m-fcount"></span></button></div>
+ <aside class="mpanel" id="mpanel" aria-label="查詢結果列表">
+  <div class="mhandle" id="mhandle" role="button" tabindex="0" aria-label="展開或收合結果列表"><span></span></div>
+  <div id="m-filters" class="mfilters" hidden>{filters}
+   <label style="display:flex;gap:8px;align-items:center;font-size:14px"><input type="checkbox" id="m-bbox"> 只列出目前地圖畫面內的紀錄</label>
+   <div class="fa"><button class="btn sm" type="button" id="m-reset">清除條件</button><button class="btn sm pri" type="button" id="m-fdone">完成</button></div></div>
+  <div class="mstat" id="mstat" aria-live="polite"><b class="num">{T["events"]:,}</b> 筆</div>
+  <div class="mlist" id="mlist">{B.map_prerender()}</div>
+ </aside>
+ <div class="mapwrap"><div id="map" role="application" aria-label="可縮放的全台已收錄紀錄行政區分色地圖"></div><img id="mph" class="mph" src="{rel(path, "assets/map-ph.svg")}?v={hashlib.sha1(svg.encode()).hexdigest()[:10]}" width="{w}" height="{h}" alt="全台各縣市已收錄紀錄分色圖（靜態預覽；互動地圖載入後可縮放）" fetchpriority="high">
+  <button class="mcollapse" id="m-collapse" type="button" aria-controls="mpanel" aria-expanded="true" aria-label="收合查詢面板">{ic('panel-left-close')}</button>
+  <div class="mtools">
+   <div class="mmodebar" role="radiogroup" aria-label="地圖模式">{modes}</div>
+   <div class="mright">
+    <details class="card mlayers" id="mlayers" open><summary>{ic('layers', 'ic sm')}圖層</summary>
+     <div class="mlbody">
+      <p class="mdesc" id="m-modedesc" aria-live="polite">{MAP_MODES[0][1]}：{MAP_MODES[0][2]}</p>
+      <fieldset class="mlevel"><legend>行政區層級</legend><label><input type="radio" name="layer" value="county" checked> 縣市（22）</label><label><input type="radio" name="layer" value="district"> 鄉鎮市區（368）</label></fieldset>
+      <label class="fld mbm" id="m-bmrow" hidden><span>街道底圖來源</span><select id="m-bm"><option value="ofm">OpenFreeMap 向量圖磚</option><option value="nlsc">國土測繪中心 臺灣通用電子地圖</option></select></label>
+      {jump('mjump-in')}
+      <details class="mnot"><summary>為什麼沒有熱力圖、衛星與地形？</summary><p>公開資料只到路段，沒有可公開的精確座標；本站不用行政區中心點或隨機偏移冒充事故位置，所以不做事件點位、群聚與熱力圖。衛星影像與地形圖磚的授權與費用尚未確認，暫不提供。</p></details>
+     </div></details>
+    {jump('mjump-out')}
+   </div>
+  </div>
+  <details class="mlegend card" id="mlegendBox" open><summary>圖例</summary>
+   <div class="mtime" id="mtime" hidden><button class="btn sm" id="m-play" type="button" aria-label="播放年度變化">▶</button><input type="range" id="m-year" min="1998" max="2026" step="1" aria-label="年份"><b id="m-yearlab" class="num"></b></div>
+   <div id="mlegend"></div><p class="mnote" id="m-attr" aria-live="polite"></p></details>
+  <div class="mdetail card" id="mdetail" hidden></div>
+  <button class="mview" id="m-listtoggle" type="button" aria-controls="mpanel">{ic('list', 'ic sm')}<span>列表</span></button>
+ </div>
+</div>
+<script>if(innerWidth<=1040)document.getElementById('mlayers').open=false;if(innerWidth<=760)document.getElementById('mlegendBox').open=false</script>'''
+    lib = B.vsrc(path, 'assets/vendor/maplibre-gl.js')
+    B.page(path, B.layout(path, '全台互動地圖｜凶宅與房產歷史事件分布', '全台互動地圖：依縣市與 368 鄉鎮市區顯示已收錄紀錄分布，提供行政區分色、淺色街道、深色研究、年份時間軸與 2.5D 立體行政區五種模式，可依年份、類型、來源與查證等級篩選並分享查詢條件。', body,
+        crumbs=None, scripts=['assets/filters.js', 'assets/gis.js'], head_extra=head, main_cls='mapmain', full=True,
+        extra_js=f'<script src="{B.vsrc(path, "assets/map.js")}" defer data-lib="{lib}"></script>'))
+
 # ---------- 輸出 ----------
 def write_all():
-    build_home(); B.build_cities(); B.build_events(); build_event_pages(); B.build_map(); B.build_stats(); B.build_guide(); B.build_methodology(); B.build_misc(); B.build_policy(); B.build_404()
+    build_home(); B.build_cities(); B.build_events(); build_event_pages(); build_map(); B.build_stats(); B.build_guide(); B.build_methodology(); B.build_misc(); B.build_policy(); B.build_404()
     rm0 = B.RM; B.RM = RM / 'audit' / 'v4'; B.build_research(); B.RM = rm0   # 資料品質報告讀 V4 稽核（python3 -m pipeline.v4_build 之後由 v4 建置腳本執行）
     build_legal(); build_disclosures(); build_checklist(); build_articles(); build_about(); build_updates(); patch_pages()
     keep = {'data', 'geo', 'og.jpg'}

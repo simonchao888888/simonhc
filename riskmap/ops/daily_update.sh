@@ -1,5 +1,5 @@
 #!/bin/bash
-# 台灣凶宅資料研究所｜Mac 每日更新（由 launchd 每天 07:17 執行；也可手動執行）
+# 凶宅研究所｜Mac 每日更新（由 launchd 每天 07:17 執行；也可手動執行）
 # 1. 從 GitHub 更新程式與「已收錄事件」清單（失敗就用現有版本）
 # 2. 抓消防署災情訊息最新 3 頁 → 新事件只進審核佇列，不會自動公開、不會推送任何東西
 # 3. 每週一檢查消防署火災開放資料是否出了新年度檔案
@@ -26,7 +26,7 @@ echo "程式來源： ${RAW}"
 # 通知文字以參數傳入（不拼進 AppleScript 程式碼），外部資料不會被當成指令執行
 notify() {
   if command -v osascript >/dev/null 2>&1; then
-    osascript -e 'on run argv' -e 'display notification (item 1 of argv) with title "台灣凶宅資料研究所"' -e 'end run' "$1" >/dev/null 2>&1 || true
+    osascript -e 'on run argv' -e 'display notification (item 1 of argv) with title "凶宅研究所"' -e 'end run' "$1" >/dev/null 2>&1 || true
   fi
 }
 

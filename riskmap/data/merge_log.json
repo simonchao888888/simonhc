@@ -310,5 +310,59 @@
   "basis": "人工核准：同一天（2013-12-30）凌晨、同在台中市中區、都是 3 人死亡；官方紀錄的起火原因是縱火，和報導當天不排除人為縱火的說法一致。官方紀錄沒有路名，中央社與中時都寫平等街。",
   "reviewed_by": "Claude（依來源文字複核，待業主確認）",
   "reviewed_at": "2026-12-21"
+ },
+ {
+  "news_id": "tw-2014-12-luzhu-home-fire",
+  "official_id": "nfa-I14L31A1",
+  "features": {
+   "date_diff": 0,
+   "road": null,
+   "district": true,
+   "deaths": true,
+   "news_deaths": 3,
+   "official_deaths": 3,
+   "n_candidates": 2,
+   "verdict": "needs_review"
+  },
+  "action": "merged",
+  "basis": "人工核准：同一天（2014-12-31）凌晨、同在桃園市蘆竹區、都是 3 人死亡；當天桃園只有這一筆致死火災。兩家報導只有中時寫出路名，依規則不補路段，只補建物用途（磚造平房民宅）與新聞來源。",
+  "reviewed_by": "Claude（依來源文字複核，待業主確認）",
+  "reviewed_at": "2026-12-21"
+ },
+ {
+  "news_id": "tw-2014-02-xitun-zhishan-fire",
+  "official_id": "nfa-E14B13A1",
+  "features": {
+   "date_diff": 0,
+   "road": null,
+   "district": true,
+   "deaths": false,
+   "news_deaths": 1,
+   "official_deaths": 3,
+   "n_candidates": 2,
+   "verdict": "needs_review"
+  },
+  "action": "merged",
+  "basis": "人工核准：同一天（2014-02-13）凌晨、同在台中市西屯區、都是 3 人死亡；當天台中另一筆致死火災在東區（1 人死亡）。官方紀錄沒有路名，中時與中廣都寫至善路。",
+  "reviewed_by": "Claude（依來源文字複核，待業主確認）",
+  "reviewed_at": "2026-12-21"
+ },
+ {
+  "news_id": "tw-2014-04-liujiao-home-fire",
+  "official_id": "nfa-P14D17C1",
+  "features": {
+   "date_diff": 0,
+   "road": null,
+   "district": true,
+   "deaths": true,
+   "news_deaths": 2,
+   "official_deaths": 2,
+   "n_candidates": 1,
+   "verdict": "needs_review"
+  },
+  "action": "merged",
+  "basis": "人工核准：同一天（2014-04-17）凌晨、同在嘉義縣六腳鄉、都是 2 人死亡；當天嘉義縣只有這一筆致死火災。兩家報導都沒有寫路名，合併後補上建物用途（透天民宅）與新聞來源。",
+  "reviewed_by": "Claude（依來源文字複核，待業主確認）",
+  "reviewed_at": "2026-12-21"
  }
 ]

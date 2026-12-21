@@ -88,7 +88,7 @@ class TestPreview:
         for f in pages[:400] + [PREV / 'index.html', PREV / 'legal/index.html', PREV / 'disclosures/index.html']:
             h = f.read_text(encoding='utf-8')
             assert 'name="robots" content="noindex' in h, f
-            assert 'class="hcbar"' in h and 'by SimonHC Asset' in h, f
+            assert 'class="hcbar"' in h and 'by SIMON HC ASSET' in h, f
         assert not (PREV / 'sitemap.xml').exists()
 
     def test_links_resolve(self):

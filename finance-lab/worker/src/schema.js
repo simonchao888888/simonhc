@@ -1,5 +1,5 @@
 // 由 scripts_embed_schema.mjs 自動產生，請勿手動修改
-export const SCHEMA_VERSION = "0001_init.sql,0002_media.sql,0003_crm.sql,0004_hc_weekly.sql,0005_finance_rename.sql";
+export const SCHEMA_VERSION = "0001_init.sql,0002_media.sql,0003_crm.sql,0004_hc_weekly.sql,0005_finance_rename.sql,0006_old_house.sql";
 export const STATEMENTS = [
  "CREATE TABLE IF NOT EXISTS subscribers (\n  id TEXT PRIMARY KEY,\n  email_hash TEXT NOT NULL UNIQUE,\n  email_enc TEXT NOT NULL,\n  email_hint TEXT NOT NULL,                 -- 遮罩後顯示用，例如 s***@gmail.com\n  status TEXT NOT NULL CHECK (status IN ('pending','active','unsubscribed','bounced','complained','deleted')),\n  source TEXT,\n  created_at TEXT NOT NULL,\n  confirmed_at TEXT,\n  unsubscribed_at TEXT,\n  confirm_sent_count INTEGER NOT NULL DEFAULT 0,\n  last_confirm_sent_at TEXT,\n  updated_at TEXT NOT NULL\n)",
  "CREATE INDEX IF NOT EXISTS idx_sub_status ON subscribers(status)",
@@ -60,5 +60,11 @@ export const STATEMENTS = [
  "INSERT OR IGNORE INTO brand_registry (brand_id, name, url, public, in_funnel, updated_at) VALUES\n ('passive-income', 'Simon 被動收入研究所', 'https://simonhc.com/passive-income/', 1, 1, datetime('now')),\n ('hsinchu', '新竹房產情報站', 'https://simonhc.com/', 1, 1, datetime('now')),\n ('finance', 'Simon 融資知識研究所', 'https://finance.simonhc.com/', 1, 1, datetime('now')),\n ('risk-map', '台灣凶宅資料研究所', 'https://simonhc.com/risk-map/', 1, 1, datetime('now')),\n ('odds', '勝算研究室', 'https://simonhc.com/odds/', 1, 0, datetime('now')),\n ('insight', '知行圖譜', 'https://insight.simonhc.com/', 1, 0, datetime('now'))",
  "INSERT OR IGNORE INTO settings (key, value, updated_at) VALUES ('crm_weekly_auto', 'false', datetime('now'))",
  "INSERT OR IGNORE INTO settings (key, value, updated_at) VALUES ('crm_weekly_paused', 'false', datetime('now'))",
- "UPDATE brand_registry SET name = 'Simon 融資知識研究所', updated_at = datetime('now') WHERE brand_id = 'finance'"
+ "UPDATE brand_registry SET name = 'Simon 融資知識研究所', updated_at = datetime('now') WHERE brand_id = 'finance'",
+ "CREATE TABLE IF NOT EXISTS renewal_leads (\n  id TEXT PRIMARY KEY,                 -- SH／SC／SP／SN-YYMMDD-XXXX\n  created_at TEXT NOT NULL, updated_at TEXT,\n  lead_type TEXT NOT NULL,             -- service／community／partner／subscription\n  landing TEXT, channel TEXT, utm_source TEXT, utm_medium TEXT, utm_campaign TEXT, referrer TEXT,\n  county TEXT, town TEXT,\n  house_json TEXT, community_json TEXT, partner_json TEXT, dedupe_key TEXT,\n  needs_json TEXT, categories_json TEXT, timing TEXT, budget TEXT, discussed TEXT,\n  message_enc TEXT, address_enc TEXT,\n  name_enc TEXT, phone_enc TEXT, email_enc TEXT, line_enc TEXT, pref TEXT, ptime TEXT,\n  contact_id TEXT,                     -- 有 Email 時連到中央 contacts（統一名單）\n  consent_service_at TEXT, consent_marketing_at TEXT, consent_version TEXT NOT NULL,\n  status TEXT NOT NULL DEFAULT '新名單', priority INTEGER NOT NULL DEFAULT 0, owner TEXT,\n  history_json TEXT, notes_enc TEXT,\n  is_test INTEGER NOT NULL DEFAULT 0, ip_hash TEXT\n)",
+ "CREATE INDEX IF NOT EXISTS idx_renewal_created ON renewal_leads(created_at)",
+ "CREATE INDEX IF NOT EXISTS idx_renewal_status ON renewal_leads(status)",
+ "CREATE TABLE IF NOT EXISTS renewal_notify (\n  id INTEGER PRIMARY KEY AUTOINCREMENT, lead_id TEXT, at TEXT NOT NULL,\n  target TEXT NOT NULL, channel TEXT NOT NULL, status TEXT NOT NULL, detail TEXT, is_test INTEGER NOT NULL DEFAULT 0\n)",
+ "CREATE TABLE IF NOT EXISTS renewal_spend (month TEXT NOT NULL, channel TEXT NOT NULL, amount INTEGER NOT NULL, updated_at TEXT NOT NULL, PRIMARY KEY (month, channel))",
+ "INSERT OR IGNORE INTO brand_registry (brand_id, name, url, public, in_funnel, updated_at) VALUES\n ('old-house', 'Simon HC 台灣老屋再生研究所', 'https://simonhc.com/old-house/', 1, 1, datetime('now'))"
 ];

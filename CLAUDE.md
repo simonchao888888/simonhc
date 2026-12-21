@@ -15,6 +15,11 @@
 - 中央名單服務在 `finance-lab/worker/src/crm.js`（finance.simonhc.com/api/crm/*），前端用 `public/pi-crm.js`、`src/components/PiLead.astro`。改 Worker 後跑 `cd finance-lab/worker && bash test/run-e2e.sh`；前端跑 `python3 tests/v12_e2e.py`（需本機 wrangler dev 與 :8811）。
 - 名單不得保存任何試算金額；行銷同意不得預先勾選；寄信服務通過授權測試信箱實測前，不得宣稱電子報已運作。
 
+## 台灣老屋再生研究所（/old-house/）
+- 說明：`docs/old-house/README.md`。前台 `public/old-house/`（內容在 `js/data.js`），改完要跑 `scripts/old_house/prerender.py` 重新產生靜態頁。
+- 名單 API 在中央服務 `finance-lab/worker/src/renewal.js`（/api/renewal/*、/api/admin/renewal/*）；改完跑 `cd finance-lab/worker && bash test/run-e2e.sh`。
+- 本站非政府申請平台；不得顯示虛構案件數或把未受理的補助標成可申請。
+
 ## 不可違反
 - 不捏造案例、收益、報酬率；未知寫 null／未揭露，不填 0。企業財報不能冒充個人案例；海外報酬不能冒充台灣報酬。
 - 年化票息不是預期報酬；FCN 等非保本結構型商品不得稱保本。

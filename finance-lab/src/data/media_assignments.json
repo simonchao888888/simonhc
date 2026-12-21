@@ -1,6 +1,36 @@
 {
- "updated_at": "2026-12-21T14:57:45+08:00",
+ "updated_at": "2026-12-21T19:36:31+08:00",
  "events": {
+  "db2f9ecb793e": {
+   "theme": "banking",
+   "institution": "ecb",
+   "country": "EU",
+   "confidence": 0.53,
+   "method": "rules",
+   "candidates": [
+    "po-ecb-dawn",
+    "po-ecb-construction",
+    "po-ecb-tower"
+   ],
+   "top_score": 91.5,
+   "fallback": null
+  },
+  "f5a2e9e44257": {
+   "theme": "policy",
+   "institution": "ecb",
+   "country": "EU",
+   "confidence": 1.0,
+   "method": "rules",
+   "candidates": [
+    "po-ecb-dawn",
+    "po-ecb-tower",
+    "po-ecb-construction",
+    "po-frankfurt-panorama",
+    "po-frankfurt"
+   ],
+   "top_score": 88.0,
+   "fallback": null
+  },
   "b3c0dd7ff87b": {
    "theme": "policy",
    "institution": "ecb",
@@ -139,11 +169,10 @@
    "confidence": 0.58,
    "method": "rules",
    "candidates": [
-    "v9-bank-branch-street",
-    "v9-bank-counter"
+    "brand-banking"
    ],
-   "top_score": 87.2,
-   "fallback": null
+   "top_score": null,
+   "fallback": "brand"
   },
   "9c8d4e8a9569": {
    "theme": "banking",
@@ -152,11 +181,10 @@
    "confidence": 1.0,
    "method": "rules",
    "candidates": [
-    "v9-bank-counter",
-    "v9-bank-branch-street"
+    "brand-banking"
    ],
-   "top_score": 82.0,
-   "fallback": null
+   "top_score": null,
+   "fallback": "brand"
   },
   "523dbfcb1fce": {
    "theme": "policy",
@@ -197,11 +225,10 @@
    "confidence": 1.0,
    "method": "rules",
    "candidates": [
-    "v9-bank-branch-street",
-    "v9-bank-counter"
+    "brand-banking"
    ],
-   "top_score": 87.2,
-   "fallback": null
+   "top_score": null,
+   "fallback": "brand"
   },
   "717c3e36920b": {
    "theme": "banking",
@@ -210,11 +237,10 @@
    "confidence": 1.0,
    "method": "rules",
    "candidates": [
-    "v9-bank-branch-street",
-    "v9-bank-counter"
+    "brand-banking"
    ],
-   "top_score": 82.0,
-   "fallback": null
+   "top_score": null,
+   "fallback": "brand"
   },
   "6aab92ab9a75": {
    "theme": "banking",
@@ -223,11 +249,10 @@
    "confidence": 1.0,
    "method": "rules",
    "candidates": [
-    "v9-bank-branch-street",
-    "v9-bank-counter"
+    "brand-banking"
    ],
-   "top_score": 82.0,
-   "fallback": null
+   "top_score": null,
+   "fallback": "brand"
   },
   "fbd667346a6a": {
    "theme": "bonds",
@@ -285,9 +310,7 @@
     "po-cbc-pair",
     "po-cbc-tower",
     "po-cbc-trees",
-    "po-cbc-buildings",
-    "v9-bank-branch-street",
-    "v9-bank-counter"
+    "po-cbc-buildings"
    ],
    "top_score": 91.5,
    "fallback": null
@@ -390,11 +413,10 @@
    "confidence": 1.0,
    "method": "rules",
    "candidates": [
-    "v9-bank-counter",
-    "v9-bank-branch-street"
+    "brand-banking"
    ],
-   "top_score": 87.2,
-   "fallback": null
+   "top_score": null,
+   "fallback": "brand"
   },
   "e9fddf7b95f7": {
    "theme": "banking",
@@ -403,11 +425,10 @@
    "confidence": 0.73,
    "method": "rules",
    "candidates": [
-    "v9-bank-counter",
-    "v9-bank-branch-street"
+    "brand-banking"
    ],
-   "top_score": 92.5,
-   "fallback": null
+   "top_score": null,
+   "fallback": "brand"
   },
   "bb330752790e": {
    "theme": "banking",
@@ -416,11 +437,10 @@
    "confidence": 1.0,
    "method": "rules",
    "candidates": [
-    "v9-bank-branch-street",
-    "v9-bank-counter"
+    "brand-banking"
    ],
-   "top_score": 82.0,
-   "fallback": null
+   "top_score": null,
+   "fallback": "brand"
   },
   "94b2dad1b023": {
    "theme": "policy",
@@ -457,11 +477,10 @@
    "confidence": 1.0,
    "method": "rules",
    "candidates": [
-    "v9-bank-branch-street",
-    "v9-bank-counter"
+    "brand-banking"
    ],
-   "top_score": 87.2,
-   "fallback": null
+   "top_score": null,
+   "fallback": "brand"
   },
   "7547f1ebafbf": {
    "theme": "policy",
@@ -486,11 +505,10 @@
    "confidence": 1.0,
    "method": "rules",
    "candidates": [
-    "v9-bank-counter",
-    "v9-bank-branch-street"
+    "brand-banking"
    ],
-   "top_score": 82.0,
-   "fallback": null
+   "top_score": null,
+   "fallback": "brand"
   },
   "7441bd175b32": {
    "theme": "banking",
@@ -503,9 +521,7 @@
     "po-cbc-buildings",
     "po-cbc-tower",
     "po-cbc-front",
-    "po-cbc-pair",
-    "v9-bank-counter",
-    "v9-bank-branch-street"
+    "po-cbc-pair"
    ],
    "top_score": 91.5,
    "fallback": null
@@ -686,7 +702,8 @@
    "candidates": [
     "po-ecb-construction",
     "po-ecb-tower",
-    "po-ecb-dawn"
+    "po-ecb-dawn",
+    "bd-chargeurs-1000f"
    ],
    "top_score": 91.5,
    "fallback": null
@@ -760,11 +777,10 @@
    "confidence": 1.0,
    "method": "rules",
    "candidates": [
-    "v9-bank-counter",
-    "v9-bank-branch-street"
+    "brand-banking"
    ],
-   "top_score": 82.0,
-   "fallback": null
+   "top_score": null,
+   "fallback": "brand"
   },
   "888c997f6f5a": {
    "theme": "policy",
@@ -825,9 +841,7 @@
     "po-cbc-pair",
     "po-cbc-trees",
     "po-cbc-front",
-    "po-cbc-tower",
-    "v9-bank-branch-street",
-    "v9-bank-counter"
+    "po-cbc-tower"
    ],
    "top_score": 91.5,
    "fallback": null
@@ -891,9 +905,7 @@
     "po-cbc-buildings",
     "po-cbc-front",
     "po-cbc-pair",
-    "po-cbc-trees",
-    "v9-bank-branch-street",
-    "v9-bank-counter"
+    "po-cbc-trees"
    ],
    "top_score": 91.5,
    "fallback": null
@@ -985,9 +997,7 @@
     "po-cbc-buildings",
     "po-cbc-pair",
     "po-cbc-tower",
-    "po-cbc-trees",
-    "v9-bank-counter",
-    "v9-bank-branch-street"
+    "po-cbc-trees"
    ],
    "top_score": 91.5,
    "fallback": null
@@ -1204,7 +1214,7 @@
     "bk-hydepark-lobby",
     "bk-bronze-clock",
     "bk-safe-boxes",
-    "v9-vip-lounge"
+    "bk-column-capitals"
    ],
    "top_score": 91.5,
    "fallback": null
@@ -1252,9 +1262,7 @@
     "po-cbc-trees",
     "po-cbc-pair",
     "po-cbc-front",
-    "po-cbc-buildings",
-    "v9-bank-counter",
-    "v9-bank-branch-street"
+    "po-cbc-buildings"
    ],
    "top_score": 91.5,
    "fallback": null

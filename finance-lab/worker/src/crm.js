@@ -188,6 +188,25 @@ async function lead(req, env) {
   return L.json(out, r.ok ? 200 : 502);
 }
 
+// 其他品牌表單（如老屋再生研究所）共用：建立／更新聯絡人；勾選行銷同意時加入中央名單（待雙重確認）。回傳 { contact_id, marketing }
+export async function subscribeFromForm(env, req, email, b, brand, wantsMarketing) {
+  const c = await upsertContact(env, req, email, b, brand);
+  if (!wantsMarketing) return { contact_id: c.contact_id, marketing: 'not_requested' };
+  const sub = await env.DB.prepare('SELECT status FROM subscriptions WHERE contact_id=? AND list_id=?').bind(c.contact_id, LIST).first();
+  if (sub?.status === 'active') return { contact_id: c.contact_id, marketing: 'already_active' };
+  if (sub?.status === 'complained') return { contact_id: c.contact_id, marketing: 'pending_confirm' };
+  const now = L.nowIso();
+  await env.DB.prepare(`INSERT INTO subscriptions (contact_id, list_id, brand_id, status, requested_at, updated_at) VALUES (?,?,?, 'pending', ?, ?)
+    ON CONFLICT(contact_id, list_id) DO UPDATE SET status='pending', updated_at=excluded.updated_at, requested_at=excluded.requested_at`).bind(c.contact_id, LIST, brand, now, now).run();
+  await consent(env, req, c.contact_id, 'marketing_email', 'granted', brand, b.page);
+  await bumpEvent(env, brand, 'newsletter_submit', classifySource(b.utm?.source, b.ref));
+  if (!emailReady(env)) return { contact_id: c.contact_id, marketing: 'pending_email_service' };
+  const recent = await env.DB.prepare("SELECT COUNT(*) n FROM email_delivery_logs WHERE contact_id=? AND kind='confirm' AND at > ?").bind(c.contact_id, new Date(Date.now() - 10 * 60e3).toISOString()).first();
+  if (recent.n > 0) return { contact_id: c.contact_id, marketing: 'confirm_sent' };
+  const r = await sendConfirm(env, c.contact_id, email);
+  return { contact_id: c.contact_id, marketing: r.ok ? 'confirm_sent' : 'confirm_failed' };
+}
+
 async function confirm(req, env) {
   const url = new URL(req.url), page = (s) => L.redirect(`${HUB(env)}?s=${s}`);
   const raw = url.searchParams.get('token') || '';
