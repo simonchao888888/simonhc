@@ -1,4 +1,4 @@
-// V4 預覽版瀏覽器測試（Chromium）。用法：node tests/v4_e2e.cjs [base]（預設 http://127.0.0.1:8765/risk-map-preview/）
+// V4／V7 預覽版瀏覽器測試（Chromium）。用法：node tests/v4_e2e.cjs [base]（預設 http://127.0.0.1:8765/risk-map-preview/）
 // 先在 simonhc/public 啟動靜態伺服器：python3 -m http.server 8765 --bind 127.0.0.1
 // 外部資源（Google Fonts、OpenFreeMap 圖磚）在測試環境連不到，屬預期；只記錄、不算失敗。
 const { chromium } = require('playwright');
@@ -20,7 +20,7 @@ const ok = (c, name, info = '') => { c ? pass++ : fail++; out.push(`${c ? 'PASS'
       pg.on('pageerror', e => errs.push(String(e))); pg.on('console', m => { if (m.type() === 'error' && !external(m.text())) errs.push(m.text()); });
       const r = await pg.goto(BASE + p, { waitUntil: 'load' }); await pg.waitForTimeout(p === 'map/' ? 2500 : 600);
       const ox = await pg.evaluate(() => document.documentElement.scrollWidth - innerWidth);
-      const brand = await pg.evaluate(() => !!document.querySelector('.hcbar .hc-logo') && /by SIMON HC ASSET/.test(document.querySelector('.hdr').textContent));
+      const brand = await pg.evaluate(() => !!document.querySelector('.hdr .byhc[href="/brands/"]') && /by SIMON HC ASSET/.test(document.querySelector('.hdr').textContent));
       ok(r.status() === 200 && ox <= 0 && !errs.length && brand, `${w}px ${p || '首頁'}`, ox > 0 ? `橫向溢出 ${ox}px` : errs.slice(0, 2).join(' | '));
       await pg.close();
     }
@@ -29,14 +29,26 @@ const ok = (c, name, info = '') => { c ? pass++ : fail++; out.push(`${c ? 'PASS'
   const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } }); const pg = await ctx.newPage();
   // 首頁：KPI 數字與資料一致、搜尋建議、母品牌選單
   await pg.goto(BASE, { waitUntil: 'load' });
-  const k = await pg.$$eval('.kpiband .k b', els => els.map(e => e.textContent.trim()));
-  ok(k.length === 6 && k[0] === V4.kpi.records.toLocaleString('en-US') && k[2] === String(V4.kpi.registry_units) && k[4] === String(V4.kpi.judicial_cases), '首頁 KPI 與 v4.json 一致', k.join(','));
+  // V7 四項核心統計
+  const k = await pg.$$eval('.kgrid .kc .kv b', els => els.map(e => e.textContent.trim()));
+  ok(k.length === 4 && k[0] === V4.kpi.records.toLocaleString('en-US') && k[1] === V4.kpi.residential.toLocaleString('en-US') && k[2] === V4.kpi.registry_units.toLocaleString('en-US') && k[3] === '22', '首頁四項核心統計與 v4.json 一致', k.join(','));
   await pg.fill('#hq', '中和'); await pg.waitForTimeout(800);
   ok(await pg.$$eval('#hsugg a', a => a.length) > 1, '首頁搜尋建議');
-  await pg.click('.hc-mega summary'); await pg.waitForTimeout(200);
-  const brands = await pg.$$eval('.hc-panel a', a => a.map(x => x.getAttribute('href')));
-  ok(brands.includes('/risk-map/') && brands.includes('/passive-income/') && brands.includes('/'), '母品牌選單列出 live 品牌', brands.join(' '));
-  ok(await pg.$$eval('#homeMap path[data-href]', a => a.length) >= 19, '首頁地圖可點選縣市');
+  const brands = await pg.$$eval('.ftr .fbrands a', a => a.map(x => x.getAttribute('href')));
+  ok(brands.includes('/passive-income/') && brands.includes('/') && brands.includes('/brands/'), '頁尾列出 SIMON HC 旗下上線品牌與品牌中心', brands.join(' '));
+  // V7 首屏地圖：22 縣市界與統計標記；點選縣市更新摘要；模式切換；縮放
+  const HD = await pg.evaluate(() => JSON.parse(document.getElementById('hmapData').textContent));
+  ok(await pg.$$eval('#homeMap .cty', a => a.length) === 22 && await pg.$$eval('#homeMap .mk', a => a.length) === 22, '首頁地圖：22 縣市界與統計標記');
+  const tp = Object.keys(HD.c).find(c => HD.c[c][4] === '台北市');
+  await pg.click(`#homeMap .mk[data-code="${tp}"] circle`); await pg.waitForTimeout(300);
+  ok(await pg.isVisible('#hmSel') && /台北市/.test(await pg.textContent('#hmSel')) && (await pg.textContent('#cdetail .ct')).trim() === '台北市', '首頁地圖：點選縣市更新摘要', await pg.textContent('#hmSel'));
+  await pg.click('#homeMap [data-mode=dis]'); await pg.waitForTimeout(200);
+  ok((await pg.textContent('#cdNum')).trim() === HD.c[tp][2].toLocaleString('zh-TW') && /交易揭露/.test(await pg.textContent('#cdMode')), '首頁地圖：模式切換（交易揭露）', await pg.textContent('#cdNum'));
+  const vb0 = await pg.getAttribute('#tw7', 'viewBox'); await pg.click('#homeMap [data-z=in]'); await pg.waitForTimeout(500);
+  const vb1 = await pg.getAttribute('#tw7', 'viewBox');
+  ok(+vb1.split(' ')[2] < +vb0.split(' ')[2], '首頁地圖：放大', vb0 + ' → ' + vb1);
+  await pg.click('#homeMap [data-isl=km]'); await pg.waitForTimeout(500);
+  ok((await pg.textContent('#cdetail .ct')).trim() === '金門縣', '首頁地圖：離島快速切換（金門）');
   // 地圖
   await pg.goto(BASE + 'map/', { waitUntil: 'load' }); await pg.waitForTimeout(3000);
   ok(await pg.$('#map canvas') !== null, '地圖畫布載入');
@@ -53,7 +65,13 @@ const ok = (c, name, info = '') => { c ? pass++ : fail++; out.push(`${c ? 'PASS'
   ok(/高度代表已收錄紀錄數，不代表危險程度/.test(await pg.textContent('#mlegend')) && /mode=extrude/.test(pg.url()), '2.5D 立體行政區（圖例說明、分享網址帶模式）', pg.url());
   // 統計中心：圖表實際繪製
   await pg.goto(BASE + 'statistics/', { waitUntil: 'load' });
-  for (let y = 0; y < 14000; y += 900) { await pg.mouse.wheel(0, 900); await pg.waitForTimeout(120); }
+  const tabs = await pg.$$eval('.tabs7 [role=tab]', a => a.map(x => x.id));
+  ok(tabs.length === 4, '統計中心四大頁籤', tabs.join(','));
+  for (const t of tabs) {
+    await pg.click('#' + t); await pg.waitForTimeout(200);
+    for (let y = 0; y < 9000; y += 900) { await pg.mouse.wheel(0, 900); await pg.waitForTimeout(120); }
+    await pg.evaluate(() => scrollTo(0, 0)); await pg.waitForTimeout(300);
+  }
   await pg.waitForTimeout(800);
   const charts = await pg.$$eval('.chart canvas, .chart svg', a => a.length), pending = await pg.$$eval('.chart .sk', a => a.length), cards = await pg.$$eval('.chart', a => a.length);
   ok(charts >= 13 && pending === 0, '統計圖表全部繪製（圖表＋表格）', `${cards} 個區塊、${charts} 張圖、未完成 ${pending}`);

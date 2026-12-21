@@ -1,0 +1,606 @@
+{
+ "meta": {
+  "title": "司法實證研究：候選裁判清單（V7 第一階段）",
+  "created": "2026-12-22",
+  "status": "內部候選清單，待 Simon 審核；不在網站公開",
+  "rules": "只記錄實際看過的法院、字號、日期與網址；看不到的欄位留 null。摘要由本站改寫，不寫姓名、公司名、地址、樓層與死亡方式。候選不是已收錄案例，審核與取得官方原文前不得公開或計入統計。",
+  "published_drafts": [
+   "jud-tpsv-115-taishang-65",
+   "jud-tcdv-114-zhongsu-307",
+   "jud-scdv-113-su-1340",
+   "jud-tphv-113-shangyi-628",
+   "jud-tphv-109-shang-81",
+   "jud-pcdv-112-jianshang-378"
+  ],
+  "web_calls_this_round": 33,
+  "note": "2026-12-22 以 judgment.judicial.gov.tw 與 lawplayer.com 網域限定搜尋，命中的 12 件開啟後都與凶宅無關（離婚、投資詐騙、漏水、地下室積水、化糞池、違建、車輛租賃、既成道路等），全部未列入；搜尋引擎對裁判書的關鍵字命中不可靠，候選一律開啟確認後才列主題。"
+ },
+ "candidates": [
+  {
+   "id": "cand-pcdv-113-su-520",
+   "court": "臺灣新北地方法院",
+   "case_no": "113年度訴字第520號",
+   "date": "2025-03-11",
+   "topics": [
+    "買賣告知義務",
+    "房屋價值減損",
+    "損害賠償"
+   ],
+   "summary": "交屋前屋內發生非自然死亡、賣方在現況說明書勾選否；法院准許減少價金，仲介公司與經紀人員負不真正連帶責任，消保法懲罰性賠償金駁回。",
+   "official_url": "https://judgment.judicial.gov.tw/FILES/PCDV/113%2c%e8%a8%b4%2c520%2c20250311%2c1.pdf",
+   "evidence": "已開啟司法院裁判書原文（2026-12-14 V4 研究時）",
+   "status": "待 Simon 審核",
+   "group": "A 已開啟官方原文、未收錄"
+  },
+  {
+   "id": "cand-hldv-114-su-2",
+   "court": "臺灣花蓮地方法院",
+   "case_no": "114年度訴字第2號",
+   "date": "2025-04-11",
+   "topics": [
+    "契約解除",
+    "買賣告知義務",
+    "損害賠償"
+   ],
+   "summary": "買方解除買賣契約、賣方返還價金；仲介人員與經紀業連帶賠償部分費用。賣方不爭執事件存在，法律分析較少。",
+   "official_url": "https://judgment.judicial.gov.tw/FILES/HLDV/114%2c%e8%a8%b4%2c2%2c20250411%2c1.pdf",
+   "evidence": "已開啟司法院裁判書原文（2026-12-14 V4 研究時）",
+   "status": "待 Simon 審核",
+   "group": "A 已開啟官方原文、未收錄"
+  },
+  {
+   "id": "cand-tydv-112-zhongsu-257",
+   "court": "臺灣桃園地方法院",
+   "case_no": "112年度重訴字第257號",
+   "date": "2024-02-29",
+   "topics": [
+    "專有部分與公共空間",
+    "租賃告知義務",
+    "損害賠償"
+   ],
+   "summary": "死亡事件涉及上層租屋處與下層住戶陽台兩處、送醫後才死亡；出租人對承租人與繼承人的請求全部駁回（價值減損屬純粹經濟損失、難認有加害故意）。",
+   "official_url": "https://judgment.judicial.gov.tw/FILES/TYDV/112%2c%e9%87%8d%e8%a8%b4%2c257%2c20240229%2c1.pdf",
+   "evidence": "已開啟司法院裁判書原文（2026-12-14 V4 研究時）",
+   "status": "待 Simon 審核",
+   "group": "A 已開啟官方原文、未收錄"
+  },
+  {
+   "id": "cand-mldv-111-su-497",
+   "court": "臺灣苗栗地方法院",
+   "case_no": "111年度訴字第497號",
+   "date": "2023-10-31",
+   "topics": [
+    "專有部分與公共空間",
+    "損害賠償",
+    "租賃告知義務"
+   ],
+   "summary": "承租人家屬在附屬陽台發生非自然死亡，法院認陽台屬專有部分，繼承人於遺產範圍內連帶賠償；判決主文與理由所載金額末位不一致，引用前須核對。",
+   "official_url": "https://judgment.judicial.gov.tw/FILES/MLDV/111%2c%e8%a8%b4%2c497%2c20231031%2c1.pdf",
+   "evidence": "已開啟司法院裁判書原文（2026-12-14 V4 研究時）",
+   "status": "待 Simon 審核",
+   "group": "A 已開啟官方原文、未收錄"
+  },
+  {
+   "id": "cand-tphv-109-shang-1605",
+   "court": "臺灣高等法院",
+   "case_no": "109年度上字第1605號",
+   "date": "2021-08-17",
+   "topics": [
+    "租賃告知義務",
+    "損害賠償"
+   ],
+   "summary": "屋主向受託出租的管理業者請求房屋貶值損失遭駁回；法院指出禁止自殺條款不在內政部公告的房屋租賃定型化契約應記載事項內。",
+   "official_url": "https://judgment.judicial.gov.tw/FILES/TPHV/109%2c%e4%b8%8a%2c1605%2c20210817%2c1.pdf",
+   "evidence": "已開啟司法院裁判書原文（2026-12-14 V4 研究時）",
+   "status": "待 Simon 審核",
+   "group": "A 已開啟官方原文、未收錄"
+  },
+  {
+   "id": "cand-tndv-112-zhongsu-31",
+   "court": "臺灣臺南地方法院",
+   "case_no": "112年度重訴字第31號",
+   "date": "2023-04-24",
+   "topics": [
+    "法拍公告特殊事項",
+    "契約解除",
+    "不動產非自然死亡爭議"
+   ],
+   "summary": "買方以曾有非自然死亡事件為由解約、減價；法院認拍賣公告與鑑價報告只是轉述管理人說法、查無報案紀錄，事實不成立而駁回。",
+   "official_url": "https://judgment.judicial.gov.tw/FILES/TNDV/112%2c%e9%87%8d%e8%a8%b4%2c31%2c20230424%2c1.pdf",
+   "evidence": "已開啟司法院裁判書原文（2026-12-14 V4 研究時）",
+   "status": "待 Simon 審核",
+   "group": "A 已開啟官方原文、未收錄"
+  },
+  {
+   "id": "cand-tydv-111-su-2429",
+   "court": "臺灣桃園地方法院",
+   "case_no": "111年度訴字第2429號",
+   "date": "2024-10-28",
+   "topics": [
+    "損害賠償",
+    "租賃告知義務"
+   ],
+   "summary": "承租人在租屋內自殺，法院認有間接故意，遺產管理人於遺產範圍內賠償房屋價值減損。",
+   "official_url": "https://judgment.judicial.gov.tw/FILES/TYDV/111,訴,2429,20241028,1.pdf",
+   "evidence": "已開啟司法院裁判書原文（2026-12-14 V4 研究時）",
+   "status": "待 Simon 審核",
+   "group": "A 已開啟官方原文、未收錄"
+  },
+  {
+   "id": "cand-tpdv-107-zhongsu-99",
+   "court": "臺灣臺北地方法院",
+   "case_no": "107年度重訴字第99號",
+   "date": "2019-01-16",
+   "topics": [
+    "損害賠償",
+    "租賃告知義務"
+   ],
+   "summary": "承租人在租屋內自殺，法院類推民法第 432 條並解釋租約，命連帶保證人給付；與高院 109 年度上字第 81 號（不得類推）見解相反。",
+   "official_url": "https://judgment.judicial.gov.tw/FILES/TPDV/107%2c%e9%87%8d%e8%a8%b4%2c99%2c20190116%2c2.pdf",
+   "evidence": "已開啟司法院裁判書原文（2026-12-14 V4 研究時）",
+   "status": "待 Simon 審核",
+   "group": "A 已開啟官方原文、未收錄"
+  },
+  {
+   "id": "cand-cydv-112-su-816",
+   "court": "臺灣嘉義地方法院",
+   "case_no": "112年度訴字第816號",
+   "date": "2025-10-22",
+   "topics": [
+    "房屋價值減損",
+    "損害賠償",
+    "租賃告知義務"
+   ],
+   "summary": "承租套房內發生自殺，依鑑定認定價值減損比例，繼承人與承租人負賠償責任，死者雇主免責；類推第 432 條第 2 項。",
+   "official_url": "https://judgment.judicial.gov.tw/FILES/CYDV/112%2c%e8%a8%b4%2c816%2c20251022%2c1.pdf",
+   "evidence": "已開啟司法院裁判書原文（2026-12-14 V4 研究時）",
+   "status": "待 Simon 審核",
+   "group": "A 已開啟官方原文、未收錄"
+  },
+  {
+   "id": "cand-tndv-114-su-158",
+   "court": "臺灣臺南地方法院",
+   "case_no": "114年度訴字第158號",
+   "date": "2026-03-06",
+   "topics": [
+    "損害賠償",
+    "租賃告知義務"
+   ],
+   "summary": "次承租人在分租房間自殺，遺產管理人依侵權、轉租人依民法第 444 條第 2 項負不真正連帶。",
+   "official_url": "https://judgment.judicial.gov.tw/FILES/TNDV/114%2c%e8%a8%b4%2c158%2c20260306%2c1.pdf",
+   "evidence": "已開啟司法院裁判書原文（2026-12-14 V4 研究時）",
+   "status": "待 Simon 審核",
+   "group": "A 已開啟官方原文、未收錄"
+  },
+  {
+   "id": "cand-pcdv-112-su-2938",
+   "court": "臺灣新北地方法院",
+   "case_no": "112年度訴字第2938號",
+   "date": "2024-12-31",
+   "topics": [
+    "不動產非自然死亡爭議",
+    "損害賠償"
+   ],
+   "summary": "租屋內發生死亡，出租人未能證明為自殺或房屋價值減損，請求駁回（舉證責任）。",
+   "official_url": "https://judgment.judicial.gov.tw/FILES/PCDV/112,訴,2938,20241231,1.pdf",
+   "evidence": "已開啟司法院裁判書原文（2026-12-14 V4 研究時）",
+   "status": "待 Simon 審核",
+   "group": "A 已開啟官方原文、未收錄"
+  },
+  {
+   "id": "cand-tpdv-114-zhongsu-146",
+   "court": "臺灣臺北地方法院",
+   "case_no": "114年度重訴字第146號",
+   "date": "2025-10-03",
+   "topics": [
+    "不動產非自然死亡爭議",
+    "損害賠償"
+   ],
+   "summary": "承租人在套房內意外死亡，法院認非自殺，交易價值減損請求駁回，只准清潔回復費用差額。",
+   "official_url": "https://judgment.judicial.gov.tw/FILES/TPDV/114%2c%e9%87%8d%e8%a8%b4%2c146%2c20251003%2c1.pdf",
+   "evidence": "已開啟司法院裁判書原文（2026-12-14 V4 研究時）",
+   "status": "待 Simon 審核",
+   "group": "A 已開啟官方原文、未收錄"
+  },
+  {
+   "id": "cand-tcdv-112-xiao-8",
+   "court": "臺灣臺中地方法院",
+   "case_no": "112年度消字第8號",
+   "date": "2025-01-03",
+   "topics": [],
+   "summary": "搜尋「凶宅」相關關鍵字時出現在結果中；內容尚未開啟，主題未確認。",
+   "official_url": "https://judgment.judicial.gov.tw/FILES/TCDV/112%2c%e6%b6%88%2c8%2c20250103%2c1.pdf",
+   "evidence": "官方網址出現在 2026-12-14 的搜尋結果，未開啟",
+   "status": "待確認主題後再送 Simon 審核",
+   "group": "B 官方網址已見、內容未確認"
+  },
+  {
+   "id": "cand-tphv-111-zhongshang-173",
+   "court": "臺灣高等法院",
+   "case_no": "111年度重上字第173號",
+   "date": "2022-10-19",
+   "topics": [],
+   "summary": "搜尋「凶宅」相關關鍵字時出現在結果中；內容尚未開啟，主題未確認。",
+   "official_url": "https://judgment.judicial.gov.tw/FILES/TPHV/111%2c%e9%87%8d%e4%b8%8a%2c173%2c20221019%2c1.pdf",
+   "evidence": "官方網址出現在 2026-12-14 的搜尋結果，未開啟",
+   "status": "待確認主題後再送 Simon 審核",
+   "group": "B 官方網址已見、內容未確認"
+  },
+  {
+   "id": "cand-tnhv-109-xiaoshang-1",
+   "court": "臺灣高等法院臺南分院",
+   "case_no": "109年度消上字第1號",
+   "date": "2021-04-06",
+   "topics": [],
+   "summary": "搜尋「凶宅」相關關鍵字時出現在結果中；內容尚未開啟，主題未確認。",
+   "official_url": "https://judgment.judicial.gov.tw/FILES/TNHV/109%2c%e6%b6%88%e4%b8%8a%2c1%2c20210406%2c3.pdf",
+   "evidence": "官方網址出現在 2026-12-14 的搜尋結果，未開啟",
+   "status": "待確認主題後再送 Simon 審核",
+   "group": "B 官方網址已見、內容未確認"
+  },
+  {
+   "id": "cand-tphv-112-shang-12",
+   "court": "臺灣高等法院",
+   "case_no": "112年度上字第12號",
+   "date": "2024-11-19",
+   "topics": [],
+   "summary": "搜尋「凶宅」相關關鍵字時出現在結果中；內容尚未開啟，主題未確認。",
+   "official_url": "https://judgment.judicial.gov.tw/FILES/TPHV/112,上,12,20241119,2.pdf",
+   "evidence": "官方網址出現在 2026-12-14 的搜尋結果，未開啟",
+   "status": "待確認主題後再送 Simon 審核",
+   "group": "B 官方網址已見、內容未確認"
+  },
+  {
+   "id": "cand-pcdv-112-su-943",
+   "court": "臺灣新北地方法院",
+   "case_no": "112年度訴字第943號",
+   "date": "2025-05-16",
+   "topics": [],
+   "summary": "搜尋「凶宅」相關關鍵字時出現在結果中；內容尚未開啟，主題未確認。",
+   "official_url": "https://judgment.judicial.gov.tw/FILES/PCDV/112%2c%e8%a8%b4%2c943%2c20250516%2c1.pdf",
+   "evidence": "官方網址出現在 2026-12-14 的搜尋結果，未開啟",
+   "status": "待確認主題後再送 Simon 審核",
+   "group": "B 官方網址已見、內容未確認"
+  },
+  {
+   "id": "cand-tpsv-104-taishang-1789",
+   "court": "最高法院",
+   "case_no": "104年度台上字第1789號",
+   "date": null,
+   "topics": [
+    "損害賠償",
+    "租賃告知義務"
+   ],
+   "summary": "法學期刊評釋的標題指出本判決處理承租人自殺致房屋成為凶宅的損害賠償責任；判決日期與原文尚未取得。",
+   "official_url": null,
+   "source": [
+    [
+     "法源法律網（月旦法學雜誌第 271 期，2017-11-15）",
+     "承租人自殺致房屋成為凶宅之損害賠償責任－最高法院一○四年度台上字第一七八九號判決評釋",
+     "https://www.lawbank.com.tw/treatise/pl_article.aspx?AID=P000234959",
+     "2017-11-15"
+    ]
+   ],
+   "evidence": "法學文獻標題（2026-12-22 搜尋）",
+   "status": "待以字號在司法院裁判書查詢系統取得原文後送 Simon 審核",
+   "group": "C 法學文獻提及"
+  },
+  {
+   "id": "cand-news-2025-12-1",
+   "court": "桃園地方法院",
+   "case_no": null,
+   "date": null,
+   "reported": "2025-12",
+   "topics": [
+    "買賣告知義務",
+    "不動產瑕疵",
+    "房屋價值減損"
+   ],
+   "summary": "賣方出售房屋時未告知屋內曾發生非自然死亡（死亡證明登記在醫院）；法院認屬物之瑕疵、違反告知義務，賣方返還約 285 萬元價金（報導稱減損比例約 25%），精神慰撫金駁回，可上訴。",
+   "official_url": null,
+   "source": [
+    [
+     "中時新聞網（房產）",
+     "隱瞞愛女7年前輕生屋主「凶宅」賣1260萬判賠285萬",
+     "https://house.chinatimes.com/20251209002195-264401",
+     "2025-12-09"
+    ],
+    [
+     "Yahoo 奇摩股市（房產專題）",
+     "凶宅交易判決成「教科書」：死亡地點不論屋內外，隱匿賠償25%起跳",
+     "https://tw.stock.yahoo.com/news/%E5%87%B6%E5%AE%85%E4%BA%A4%E6%98%93%E5%88%A4%E6%B1%BA%E6%88%90%E3%80%8C%E6%95%99%E7%A7%91%E6%9B%B8%E3%80%8D%EF%BC%9A%E6%AD%BB%E4%BA%A1%E5%9C%B0%E9%BB%9E%E4%B8%8D%E8%AB%96%E5%B1%8B%E5%85%A7%E5%A4%96%EF%BC%8C%E9%9A%B1%E5%8C%BF%E8%B3%A0%E5%84%9F25%E8%B5%B7%E8%B7%B3-023000903.html",
+     "2025-12-18"
+    ]
+   ],
+   "evidence": "已開啟新聞報導（2026-12-22）；報導未載裁判字號",
+   "status": "待以法院與報導日期在司法院裁判書查詢系統人工檢索字號，再送 Simon 審核",
+   "group": "D 新聞報導的判決（字號未載）"
+  },
+  {
+   "id": "cand-news-2026-04-2",
+   "court": null,
+   "case_no": null,
+   "date": null,
+   "reported": "2026-04",
+   "topics": [
+    "契約解除",
+    "買賣告知義務"
+   ],
+   "summary": "契約約定賣方保證房屋未發生非自然死亡，事後發現多年前曾發生；法院認賣方明知隱瞞，買方解除契約有效，賣方返還全部價金（報導稱 2,280 萬元）加計利息。報導未寫法院。",
+   "official_url": null,
+   "source": [
+    [
+     "中時新聞網（房產）",
+     "17年前輕生案翻出來！房仲一句話惹禍 2280萬房價全吐回",
+     "https://house.chinatimes.com/20260429002271-264401",
+     "2026-04-29"
+    ]
+   ],
+   "evidence": "已開啟新聞報導（2026-12-22）；報導未載裁判字號",
+   "status": "待以法院與報導日期在司法院裁判書查詢系統人工檢索字號，再送 Simon 審核",
+   "group": "D 新聞報導的判決（字號未載）"
+  },
+  {
+   "id": "cand-news-2026-12-3",
+   "court": "臺灣臺北地方法院",
+   "case_no": null,
+   "date": null,
+   "reported": "2026-12",
+   "topics": [
+    "專有部分與公共空間",
+    "買賣告知義務"
+   ],
+   "summary": "買方購屋後得知對門鄰戶曾發生非自然死亡，向屋主與仲介求償約 197 萬元；法院認事件不在買賣標的專有部分內、仲介無調查同棟他戶的義務，全部駁回，可上訴。",
+   "official_url": null,
+   "source": [
+    [
+     "鏡報（Yahoo 奇摩新聞轉載）",
+     "買房才知對門是凶宅！他怒告屋主、房仲求償197萬 法院：調查義務只到這",
+     "https://tw.news.yahoo.com/%E8%B2%B7%E6%88%BF%E6%89%8D%E7%9F%A5%E5%B0%8D%E9%96%80%E6%98%AF%E5%87%B6%E5%AE%85-%E4%BB%96%E6%80%92%E5%91%8A%E5%B1%8B%E4%B8%BB-%E6%88%BF%E4%BB%B2%E6%B1%82%E5%84%9F197%E8%90%AC-%E6%B3%95%E9%99%A2-%E8%AA%BF%E6%9F%A5%E7%BE%A9%E5%8B%99%E5%8F%AA%E5%88%B0%E9%80%99-040500602.html",
+     "2026-12-03"
+    ],
+    [
+     "三立新聞網（鏡週刊刊載）",
+     "凶宅在旁邊提告2樣情 1敗訴、1原屋買回",
+     "https://www.mirrormedia.mg/external/setn_1959318",
+     "2026-12-21"
+    ]
+   ],
+   "evidence": "已開啟新聞報導（2026-12-22）；報導未載裁判字號",
+   "status": "待以法院與報導日期在司法院裁判書查詢系統人工檢索字號，再送 Simon 審核",
+   "group": "D 新聞報導的判決（字號未載）"
+  },
+  {
+   "id": "cand-news-2025-05-4",
+   "court": "臺灣臺南地方法院",
+   "case_no": null,
+   "date": null,
+   "reported": "2025-05",
+   "topics": [
+    "買賣告知義務"
+   ],
+   "summary": "刑事案件：賣方隱瞞房屋曾發生非自然死亡出售，法院認屬惡意隱匿交易重要事項，以詐欺取財判處有期徒刑 2 年並沒收差價所得（報導稱 350 萬元）。",
+   "official_url": null,
+   "source": [
+    [
+     "聯合報（好房網轉載）",
+     "賣房瞞凶宅訊息 男詐欺取財判2年",
+     "https://news.housefun.com.tw/news/article/738136462915.html",
+     "2025-05-11"
+    ]
+   ],
+   "evidence": "已開啟新聞報導（2026-12-22）；報導未載裁判字號",
+   "status": "待以法院與報導日期在司法院裁判書查詢系統人工檢索字號，再送 Simon 審核",
+   "group": "D 新聞報導的判決（字號未載）"
+  },
+  {
+   "id": "cand-news-2026-05-5",
+   "court": "臺灣桃園地方法院",
+   "case_no": null,
+   "date": null,
+   "reported": "2026-05",
+   "topics": [
+    "損害賠償",
+    "房屋價值減損"
+   ],
+   "summary": "出租房屋內發生刑事命案，屋主向刑事被告請求房屋價值減損與租金損失；法院認行為與價值減損有因果關係，判賠約 145 萬元。",
+   "official_url": null,
+   "source": [
+    [
+     "自由時報",
+     "出租房屋卻變2死「凶宅」 殺人兇嫌判賠屋主上百萬損失",
+     "https://news.ltn.com.tw/news/society/breakingnews/5447773",
+     "2026-05-24"
+    ]
+   ],
+   "evidence": "已開啟新聞報導（2026-12-22）；報導未載裁判字號",
+   "status": "待以法院與報導日期在司法院裁判書查詢系統人工檢索字號，再送 Simon 審核",
+   "group": "D 新聞報導的判決（字號未載）"
+  },
+  {
+   "id": "cand-news-2026-01-6",
+   "court": "臺灣桃園地方法院",
+   "case_no": null,
+   "date": null,
+   "reported": "2026-01",
+   "topics": [
+    "契約解除",
+    "買賣告知義務",
+    "不動產瑕疵"
+   ],
+   "summary": "買方購屋後得知屋內曾發生非自然死亡事故；法院調閱相驗卷宗認屬一般社會觀念中的凶宅、賣方故意隱瞞，買方解除契約，雙方返還房屋與價金（報導稱 900 萬元），可上訴。",
+   "official_url": null,
+   "source": [
+    [
+     "工商時報",
+     "（工商時報：買到事故屋、法院判決退還價金報導）",
+     "https://www.ctee.com.tw/news/20260109700918-430601",
+     "2026-01-09"
+    ]
+   ],
+   "evidence": "已開啟新聞報導（2026-12-22）；報導未載裁判字號",
+   "status": "待以法院與報導日期在司法院裁判書查詢系統人工檢索字號，再送 Simon 審核",
+   "group": "D 新聞報導的判決（字號未載）"
+  },
+  {
+   "id": "cand-lead-udn-com-news-story-7321-9545423",
+   "court": "臺灣臺中地方法院",
+   "case_no": null,
+   "date": null,
+   "topics": [
+    "專有部分與公共空間",
+    "租賃告知義務"
+   ],
+   "summary": "聯合報 2026-06-04：台中地院駁回房東向房客父母請求150萬元",
+   "official_url": null,
+   "source": [
+    [
+     "新聞",
+     "",
+     "https://udn.com/news/story/7321/9545423",
+     null
+    ]
+   ],
+   "evidence": "V4（2026-12-14）記錄的新聞線索，報導未載字號",
+   "status": "待人工檢索字號",
+   "group": "E 既有新聞線索（字號未載）"
+  },
+  {
+   "id": "cand-lead-www-nownews-com-news-6687355",
+   "court": "臺灣新竹地方法院",
+   "case_no": null,
+   "date": null,
+   "topics": [
+    "租賃告知義務",
+    "損害賠償"
+   ],
+   "summary": "NOWnews 2025-05-25：新竹地院駁回房東對承租人的請求",
+   "official_url": null,
+   "source": [
+    [
+     "新聞",
+     "",
+     "https://www.nownews.com/news/6687355",
+     null
+    ]
+   ],
+   "evidence": "V4（2026-12-14）記錄的新聞線索，報導未載字號",
+   "status": "待人工檢索字號",
+   "group": "E 既有新聞線索（字號未載）"
+  },
+  {
+   "id": "cand-lead-udn-com-news-story-7321-9931106",
+   "court": "臺灣新竹地方法院",
+   "case_no": null,
+   "date": null,
+   "topics": [
+    "租賃告知義務",
+    "房屋價值減損",
+    "損害賠償"
+   ],
+   "summary": "聯合報 2026-12-10：新竹地院依租約的價值減損條款判賠474萬4,230元",
+   "official_url": null,
+   "source": [
+    [
+     "新聞",
+     "",
+     "https://udn.com/news/story/7321/9931106",
+     null
+    ]
+   ],
+   "evidence": "V4（2026-12-14）記錄的新聞線索，報導未載字號",
+   "status": "待人工檢索字號",
+   "group": "E 既有新聞線索（字號未載）"
+  },
+  {
+   "id": "cand-lead-www-nownews-com-news-6706524",
+   "court": null,
+   "case_no": null,
+   "date": null,
+   "topics": [
+    "專有部分與公共空間"
+   ],
+   "summary": "NOWnews 2025-07-13 的整理文章提到：一件死亡事件涉及頂樓與下方住戶露臺，法院未採內政部函釋而認下方住戶也屬凶宅（文章未載法院、字號、日期）。",
+   "official_url": null,
+   "source": [
+    [
+     "新聞",
+     "",
+     "https://www.nownews.com/news/6706524",
+     null
+    ]
+   ],
+   "evidence": "V4（2026-12-14）記錄的新聞線索，報導未載字號",
+   "status": "待人工檢索字號",
+   "group": "E 既有新聞線索（字號未載）"
+  },
+  {
+   "id": "cand-title-1",
+   "court": "臺灣桃園地方法院（依標題）",
+   "case_no": null,
+   "date": null,
+   "topics": [
+    "損害賠償"
+   ],
+   "summary": "租屋處發生雙屍命案後，房東向刑事被告求償的判決；可能與上方自由時報 2026-05-24 報導為同一案。",
+   "official_url": null,
+   "source": [
+    [
+     "TVBS",
+     "房客遭砍臟器外露雙亡！租屋處淪凶宅 桃園房東怒告凶手判賠出爐",
+     "https://news.tvbs.com.tw/local/3212891",
+     null
+    ]
+   ],
+   "evidence": "只看到搜尋結果標題（2026-12-22），未開啟",
+   "status": "待開啟報導確認後再列入",
+   "group": "F 新聞標題（未開啟）"
+  },
+  {
+   "id": "cand-title-2",
+   "court": null,
+   "case_no": null,
+   "date": null,
+   "topics": [
+    "損害賠償",
+    "租賃告知義務"
+   ],
+   "summary": "租屋處發生死亡事件後，房東向同住者求償的判決（標題稱判賠 187 萬元）。",
+   "official_url": null,
+   "source": [
+    [
+     "TVBS",
+     "（TVBS：租屋處死亡事件、房東向同住者求償判決報導）",
+     "https://news.tvbs.com.tw/amp/local/1366585",
+     null
+    ]
+   ],
+   "evidence": "只看到搜尋結果標題（2026-12-22），未開啟",
+   "status": "待開啟報導確認後再列入",
+   "group": "F 新聞標題（未開啟）"
+  },
+  {
+   "id": "cand-title-3",
+   "court": null,
+   "case_no": null,
+   "date": null,
+   "topics": [
+    "專有部分與公共空間",
+    "買賣告知義務"
+   ],
+   "summary": "買方以鄰近住戶曾發生非自然死亡求償 373 萬元，標題稱敗訴。",
+   "official_url": null,
+   "source": [
+    [
+     "分享網站（新聞整理）",
+     "「近鄰凶宅」買房才知！他求償373萬法院判敗訴",
+     "https://www.teepr.com/1971371/teepr/%E5%87%B6%E5%AE%85-2/",
+     null
+    ]
+   ],
+   "evidence": "只看到搜尋結果標題（2026-12-22），未開啟",
+   "status": "待開啟報導確認後再列入",
+   "group": "F 新聞標題（未開啟）"
+  }
+ ]
+}
