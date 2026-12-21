@@ -1,13 +1,15 @@
 ---
 import Base from '../../layouts/Base.astro';
 import CategoryArt from '../../components/CategoryArt.astro';
+import Picture from '../../components/Picture.astro';
+import { catPhoto } from '../../lib/catphoto';
 import { FIN_CATS, INSTRUMENTS } from '../../lib/financing';
 ---
 <Base title="台灣融資百科：十二大融資分類與 60 種資金工具" description="從房貸、信貸、證券質借、保單借款、汽車分期、融資租賃、當舖、合會到企業政策貸款，整理 60 種台灣資金工具的契約類型、法律依據、成本計算與風險。" crumbs={[['融資百科']]} kicker="FINANCING ENCYCLOPEDIA" lead="看懂借錢的工具，掌握資金的成本，理解槓桿的風險。每一種工具都標示契約類型、主管機關、法律依據、成本計算與風險；沒有可靠公開資料的欄位會直接標示「尚未查證」。">
   <div class="wrap section">
     <div class="fcats">{FIN_CATS.map((c) => (
       <a class:list={['fcat', { warn: c.id === 'high-risk' }]} href={`/financing/${c.id}/`}>
-        <CategoryArt id={c.id} label={c.name} height={120} />
+        {catPhoto(c.id) ? <div class="v9-photo" style="aspect-ratio:16/9"><Picture asset={catPhoto(c.id)} sizes="(max-width:600px) 100vw, 400px" /></div> : <CategoryArt id={c.id} label={c.name} height={120} />}
         <div class="fcat-in"><span class="eyebrow">{c.en}</span><h2>{c.name}</h2><p>{c.desc}</p><span class="hint">{c.id === 'high-risk' ? `${c.count} 種風險警示（不是資金來源）` : `${c.count} 種資金工具`}</span></div>
       </a>))}</div>
     <h2 style="margin-top:40px">60 種資金工具一覽</h2>

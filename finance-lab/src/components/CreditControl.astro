@@ -1,0 +1,22 @@
+---
+// 央行選擇性信用管制卡：資料只來自 Policy Registry（src/data/policy_registry.json）
+import { creditControl } from '../lib/policy';
+interface Props { compact?: boolean }
+const { compact = false } = Astro.props;
+const CC = creditControl();
+const hp = (o: any) => o ? Object.entries(o).map(([k, v]) => `${k} ${Number(v).toLocaleString('zh-TW')} 萬元以上`).join('、') : '—';
+---
+<section class="card" id="credit-controls" aria-labelledby="h-cc">
+  <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline">
+    <h2 id="h-cc" style="margin:0;font-size:1.15rem">{CC.title}</h2>
+    <span class="badge blue">自 {CC.effective} 起適用（{CC.decided} 理監事會決議）</span>
+  </div>
+  {CC.upcoming.map((u: any) => <p class="notice" style="margin-top:10px">即將生效：{u.effective} 起適用新版規定（{u.announced} 公布）。生效前仍以下表現行規定為準。</p>)}
+  <div class="tablewrap"><table style="margin-top:10px">
+    <thead><tr><th>貸款項目</th><th>現行規定</th>{!compact && <th>修正前</th>}</tr></thead>
+    <tbody>{CC.rows.filter((r: any) => !compact || r.changed).map((r: any) => <tr><td>{r.item}</td><td>{r.changed ? <strong>{r.rule}</strong> : r.rule}</td>{!compact && <td>{r.before ?? '—'}</td>}</tr>)}</tbody>
+  </table></div>
+  <p class="hint" style="margin:.6em 0 0">高價住宅認定：{hp(CC.high_price)}{CC.high_price_before && `（修正前：${hp(CC.high_price_before)}）`}。</p>
+  {!compact && <p class="hint" style="margin:.4em 0 0">{CC.note} 不動產貸款集中度：{CC.concentration.value}%（{CC.concentration.period}）—{CC.concentration.note}</p>}
+  <p class="hint" style="margin:.3em 0 0">查證：{CC.verified_by}，{CC.verified_at}。來源：<a href={CC.source_url} rel="noopener external" target="_blank">{CC.source_title}</a>。{compact && <a href="/data/#credit-controls">看完整對照表 →</a>}</p>
+</section>

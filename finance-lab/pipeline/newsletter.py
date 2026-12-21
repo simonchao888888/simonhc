@@ -3,7 +3,7 @@
 from __future__ import annotations
 import html, json, re, sys
 from datetime import date, timedelta
-from .common import DATA, ROOT, iso, load, log, now, save
+from .common import DATA, ROOT, iso, load, log, now, save, pct
 
 SITE = "https://finance.simonhc.com"
 CAT = {"mortgage": "房屋融資", "credit": "個人信用及銀行授信", "asset": "資產融資", "business": "企業融資", "basics": "金融基礎知識", "tech": "科技業金融知識", "risk": "金融風險教育"}
@@ -134,7 +134,7 @@ def fmt_ind(i: dict) -> str | None:
     if i.get("value") is None:
         return None
     v = i["value"]
-    val = f"{v[0]:.2f}%–{v[1]:.2f}%" if isinstance(v, list) else f"{v:,.2f}{'' if i['unit'] in ('千人', '億元', '新台幣／美元') else i['unit']}".replace(".00億", "億")
+    val = f"{pct(v[0])}–{pct(v[1])}" if isinstance(v, list) else pct(v) if i['unit'] == '%' else f"{v:,.2f}{'' if i['unit'] in ('千人', '億元', '新台幣／美元') else i['unit']}".replace(".00億", "億")
     if i["unit"] in ("千人", "億元"):
         val = f"{v:,.0f} {i['unit']}"
     if i["unit"] == "新台幣／美元":

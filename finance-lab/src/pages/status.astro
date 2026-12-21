@@ -1,7 +1,9 @@
 ---
 // 排程健康狀態：公開頁面，只顯示執行時間與成敗，不顯示任何訂閱者資料或金鑰。
 import Base from '../layouts/Base.astro';
-import { jobs, indicators, indicatorsUpdated, eventsUpdated, issues, health, fmtDT } from '../lib/data';
+import { jobs, indicators, indicatorsUpdated, eventsUpdated, issues, health, fmtDT, events } from '../lib/data';
+import { watchUpdated } from '../lib/banks';
+import { treasury } from '../lib/rates';
 const built = new Date();
 const ageH = (s?: string | null) => (s ? Math.round((built.getTime() - new Date(s).getTime()) / 36e5 * 10) / 10 : null);
 const recent = [...jobs].reverse().slice(0, 12);
@@ -9,13 +11,28 @@ const lastIssue = issues[0];
 const okInd = indicators.filter((i) => i.status === 'ok' && !i.stale).length;
 const staleInd = indicators.filter((i) => i.status === 'stale' || i.stale);
 const src = Object.entries(health).map(([k, v]: [string, any]) => ({ id: k, ...v })).sort((a, b) => a.id.localeCompare(b.id));
+// V9.2：五種成功分開記錄，單一 health 成功不代表全部成功
+const lastJob = [...jobs].reverse()[0];
+const srcVals = Object.values(health) as any[];
+const fetchOk = srcVals.filter((v) => v.health_status === 'healthy').length;
+const pubEv = events.filter((e) => e.tier === 'green' || e.review_status === 'approved');
+const aiN = pubEv.filter((e) => e.extract?.summary_zh).length;
+const verN = pubEv.filter((e) => e.verification).length;
+const SIGNALS = [
+  ['排程執行', lastJob ? (lastJob.ok ? 'ok' : 'warn') : 'off', lastJob ? `${fmtDT(lastJob.at)}・${lastJob.stage}・${lastJob.ok ? '成功' : '有錯誤'}` : '尚無紀錄'],
+  ['資料擷取', fetchOk === srcVals.length ? 'ok' : 'warn', `${fetchOk} / ${srcVals.length} 個來源最近一次擷取成功；核心數據 ${indicators.filter((i) => i.status === 'ok' && !i.stale).length} / ${indicators.length} 項正常；美債觀察日 ${treasury?.last_date ?? '—'}`],
+  ['AI 摘要', aiN ? 'ok' : 'off', aiN ? `${aiN} / ${pubEv.length} 則已發布公告有 AI 繁中摘要` : `0 / ${pubEv.length}：AI 服務金鑰尚未設定，只發布官方標題、官方摘要與原文連結`],
+  ['資料查證', verN === pubEv.length ? 'ok' : 'warn', `${verN} / ${pubEv.length} 則已發布公告有規則查證紀錄；政策數字以 Policy Registry 版本為準`],
+  ['網站發布', 'ok', `本頁建置於 ${fmtDT(new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 16))}（台灣時間）；銀行 VIP 來源監測 ${watchUpdated ? fmtDT(watchUpdated) : '尚未執行'}`],
+];
 const SCHEDULE = [
   ['05:00', '全部擷取：官方公告、核心數據、圖片配對、電子報草稿與檢查', 'Cloudflare Worker 整點觸發 → GitHub Actions'],
   ['06:00', '每日更新：數據、公告、網站內容與當日電子報（週一加週報、每月 1 日加月報）', 'Cloudflare Worker 整點觸發 → GitHub Actions'],
   ['07:00–23:00 每小時', '擷取 Fed、央行、金管會、ECB 新公告', 'Cloudflare Worker 整點觸發 → GitHub Actions'],
   ['每 15 分鐘', '官方公告擷取（備援）', 'GitHub Actions 內建排程（可能延遲）'],
   ['07:30', '寄送電子報（寄送總開關開啟且通過檢查才寄）', 'Cloudflare Worker cron，獨立於本站與 Claude 運作'],
-  ['12:00、18:00', '午間與傍晚數據、公告更新', 'Cloudflare Worker 整點觸發 → GitHub Actions'],
+  ['09:00、12:00、22:00', '台灣金融資訊、午間、國際金融動態更新', 'GitHub Actions 排程（Worker 每小時再觸發補位）'],
+  ['18:00', '晚間更新＋銀行 VIP 官方來源變動監測', 'GitHub Actions 排程'],
 ];
 ---
 <Base title="排程健康狀態" description="Simon 融資知識研究所自動化排程的執行紀錄、資料新鮮度與服務狀態。" crumbs={[['排程健康狀態']]} kicker="STATUS" lead="所有排程都在雲端執行（Cloudflare Worker 與 GitHub Actions），不依賴任何人開著電腦或對話視窗。本頁在每次網站建置時更新；服務狀態欄位由瀏覽器即時查詢。">
@@ -27,6 +44,8 @@ const SCHEDULE = [
       <div class="kpi"><div class="k">最新一期電子報</div><div class="v" style="font-size:1.1rem">{lastIssue ? `第 ${lastIssue.number} 期` : '—'}</div><div class="d">{lastIssue ? `${lastIssue.date}・產生於 ${fmtDT(lastIssue.built_at)}` : '尚未產生'}</div></div>
     </div>
 
+    <h2>五種成功分開檢查</h2>
+    <div class="v9-table-wrap"><table style="min-width:600px"><thead><tr><th>項目</th><th>狀態</th><th>說明</th></tr></thead><tbody>{SIGNALS.map(([k, st, d]) => <tr><td>{k}</td><td><span class={`v9-tag ${st}`}>{st === 'ok' ? '正常' : st === 'warn' ? '部分異常' : '未啟用'}</span></td><td>{d}</td></tr>)}</tbody></table></div>
     <h2>服務狀態（即時）</h2>
     <div class="tablewrap"><table id="svc"><thead><tr><th>項目</th><th>狀態</th></tr></thead><tbody>
       <tr><td>電子報訂閱與寄送（Email 服務）</td><td data-f="subscribe">查詢中…</td></tr>

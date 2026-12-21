@@ -1,0 +1,49 @@
+---
+import Base from '../layouts/Base.astro';
+import NewsList from '../components/NewsList.astro';
+import Subscribe from '../components/Subscribe.astro';
+import CreditControl from '../components/CreditControl.astro';
+import { events, eventsUpdated, queue, fmtDT } from '../lib/data';
+// Global Funding News Center：只收已通過規則驗證或人工審核的官方公告；同一事件已在管線去重聚合
+const pub = events.filter((e) => e.tier === 'green' || e.review_status === 'approved');
+const newest = pub[0]?.published ?? new Date().toISOString();
+const cut = (h: number) => new Date(Date.parse(newest) - h * 3600e3).toISOString();
+const recent = pub.filter((e) => (e.published ?? '') >= cut(72));
+const isTW = (e: any) => e.country === 'TW';
+const decisions = recent.filter((e) => e.importance === 'rate_decision');
+const tw = recent.filter((e) => isTW(e) && !decisions.includes(e));
+const intl = recent.filter((e) => !isTW(e) && !decisions.includes(e));
+const older = pub.filter((e) => !recent.includes(e)).slice(0, 20);
+const aiOn = pub.some((e) => e.extract?.summary_zh);
+const pend = queue.filter((q) => q.review_status === 'pending').length;
+const used = new Set<string>();
+---
+<Base title="每日金融融資新聞中心｜國內外央行、利率、授信與金融監理" description="每天彙整最近 72 小時影響資金成本與借款條件的官方公告：全球央行利率決議、台灣央行與金管會、銀行授信與金融監理，經去重與規則查證後發布。" crumbs={[['金融新聞']]} kicker="GLOBAL FUNDING NEWS" lead="資料管線每 15 分鐘檢查 Fed、台灣央行、金管會、歐洲央行等官方來源，同一事件只保留一則。新聞不足時如實呈現，不編造新聞湊數。">
+  <div class="wrap section">
+    <p class="notice">最近更新：{fmtDT(eventsUpdated)}（台灣時間）・最近 72 小時已查證 {recent.length} 則（國內 {tw.length + decisions.filter(isTW).length}、國際 {intl.length + decisions.filter((e) => !isTW(e)).length}）・待人工審核 {pend} 則。<a href="/editorial/">查證流程</a></p>
+    {!aiOn && <p class="hint">說明：AI 繁體中文摘要目前未啟用（尚未設定 AI 服務金鑰），以下只列官方標題、發布日期與原文連結；英文公告維持官方原文標題。本站不以固定關鍵字模板冒充事件解讀。</p>}
+
+    {decisions.length > 0 && <section aria-labelledby="h-dec"><h2 id="h-dec">今日重大金融事件：央行利率決議</h2>
+      <ul class="declist">{decisions.map((e) => <li><a href={e.url} rel="noopener external" target="_blank"><strong>{e.institution}</strong>　{e.decision_summary ?? e.title}</a><span class="hint">　{(e.published ?? '').slice(0, 10)}・數字逐字取自官方原文</span></li>)}</ul>
+    </section>}
+
+    <div class="grid g2" style="align-items:start;margin-top:10px">
+      <section aria-labelledby="h-tw"><h2 id="h-tw">今日國內金融融資新聞</h2><NewsList items={tw.slice(0, 15)} used={used} empty="最近 72 小時沒有新的國內官方公告。" /></section>
+      <section aria-labelledby="h-intl"><h2 id="h-intl">今日國際金融融資新聞</h2><NewsList items={intl.slice(0, 15)} used={used} empty="最近 72 小時沒有新的國際官方公告。" /></section>
+    </div>
+
+    <section style="margin-top:26px" aria-labelledby="h-cc-n"><h2 id="h-cc-n">最新台灣信用管制</h2><CreditControl compact /></section>
+
+    <section style="margin-top:26px"><h2>資金成本及信用市場研究</h2>
+      <ul>
+        <li><a href="/rates/">全球八大央行政策利率</a>：現行利率、上次利率、生效日與即將生效的決議。</li>
+        <li><a href="/rates/treasury/">美國公債殖利率觀測中心</a>：1 個月到 30 年期、殖利率曲線與利差。</li>
+        <li><a href="/data/">台灣資金成本數據</a>：五大銀行房貸利率、拆款利率、M2、逾放比、購置住宅貸款餘額。</li>
+      </ul>
+    </section>
+
+    {older.length > 0 && <section style="margin-top:26px"><h2>更早的官方公告</h2><NewsList items={older} used={used} /></section>}
+    <div style="margin-top:30px"><Subscribe source="news" compact /></div>
+  </div>
+</Base>
+<style>.declist { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; } .declist li { border-left: 4px solid var(--gold); padding: 8px 12px; background: var(--mist); border-radius: 6px; }</style>

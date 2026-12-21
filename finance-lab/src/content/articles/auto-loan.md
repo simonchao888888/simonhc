@@ -30,7 +30,7 @@ order: 5
 level: 入門
 reviewed: false
 theme: banking
-cover: bz-car-assembly
+cover: v9-car-showroom
 ---
 
 ## 定義

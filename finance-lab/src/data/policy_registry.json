@@ -1,0 +1,98 @@
+{
+  "_說明": "Policy Registry：全站政策的唯一資料來源（首頁、數據頁、融資百科、房貸文章、試算器預設值、電子報都從這裡讀）。人工核對官方公告原文後才新增版本；不得在其他頁面另外手寫政策數字。頁面依『生效日 ≤ 今天（台北）』決定現行版本，尚未生效的版本顯示為『即將生效』，不提前覆蓋現行規定。",
+  "policies": [
+    {
+      "id": "cbc_credit_control",
+      "title": "央行選擇性信用管制（不動產抵押貸款）",
+      "authority": "中央銀行",
+      "applies_to": "全體金融機構承作之不動產抵押貸款",
+      "rules_page": "https://www.cbc.gov.tw/tw/lp-302-1.html",
+      "versions": [
+        {
+          "version": "2026-09-18",
+          "announced": "2026-09-17",
+          "effective": "2026-09-18",
+          "source_title": "中央銀行理監事聯席會議決議新聞稿（2026-09-17）",
+          "source_url": "https://www.cbc.gov.tw/tw/cp-302-192864-4319f-1.html",
+          "verified_at": "2026-12-09",
+          "verified_by": "人工核對央行理監事會決議新聞稿原文",
+          "high_price": {"台北市": 7000, "新北市": 6000, "其他地區": 4000},
+          "rows": [
+            {"key": "second_home", "item": "自然人第 2 戶購屋貸款", "ltv": 0.7, "rule": "最高 7 成，無寬限期", "before": "最高 6 成，無寬限期"},
+            {"key": "first_with_house", "item": "自然人名下有房屋者的第 1 戶購屋貸款", "ltv": null, "rule": "無寬限期", "before": "無寬限期"},
+            {"key": "third_plus", "item": "自然人第 3 戶以上購屋貸款", "ltv": 0.3, "rule": "最高 3 成，無寬限期", "before": "最高 3 成，無寬限期"},
+            {"key": "high_price", "item": "自然人購置高價住宅貸款", "ltv": 0.3, "rule": "最高 3 成，無寬限期", "before": "最高 3 成，無寬限期"},
+            {"key": "corporate", "item": "公司法人購置住宅貸款", "ltv": 0.3, "rule": "最高 3 成，無寬限期", "before": "最高 3 成，無寬限期"},
+            {"key": "unsold", "item": "餘屋貸款", "ltv": 0.3, "rule": "最高 3 成", "before": "最高 3 成"},
+            {"key": "land", "item": "購地貸款", "ltv": 0.5, "rule": "最高 5 成，保留 1 成動工款，須檢附具體興建計畫", "before": "另須切結一定期間內動工（本次刪除）"},
+            {"key": "industrial_land", "item": "工業區閒置土地抵押貸款", "ltv": 0.4, "rule": "最高 4 成（已動工或切結 1 年內動工者除外）", "before": "同左"}
+          ],
+          "concentration": {"value": 34.44, "period": "2026-07", "note": "全體銀行不動產貸款占總放款比率（不動產貸款集中度），央行 2026-09-17 新聞稿公布；高點為 2024 年 6 月底 37.61%。"}
+        },
+        {
+          "version": "2026-12-18",
+          "announced": "2026-12-17",
+          "effective": "2026-12-18",
+          "source_title": "中央銀行理監事聯席會議決議（2026-12-17）",
+          "source_url": "https://www.cbc.gov.tw/tw/cp-1123-197349-329fb-1.html",
+          "verified_at": "2026-12-19",
+          "verified_by": "AI 讀取央行公告頁原文逐項核對（含修正重點對照表）；待 Simon 人工複核",
+          "high_price": {"台北市": 8000, "新北市": 7000, "其他地區": 5000},
+          "high_price_before": {"台北市": 7000, "新北市": 6000, "其他地區": 4000},
+          "rows": [
+            {"key": "second_home", "item": "自然人第 2 戶購屋貸款", "ltv": null, "rule": "取消央行貸款成數上限，仍無寬限期", "before": "最高 7 成，無寬限期", "changed": true},
+            {"key": "first_with_house", "item": "自然人名下有房屋者的第 1 戶購屋貸款", "ltv": null, "rule": "無寬限期（維持不變）", "before": "無寬限期"},
+            {"key": "third_plus", "item": "自然人第 3 戶以上購屋貸款", "ltv": 0.4, "rule": "最高 4 成，無寬限期", "before": "最高 3 成，無寬限期", "changed": true},
+            {"key": "high_price", "item": "自然人購置高價住宅貸款", "ltv": 0.4, "rule": "最高 4 成，無寬限期", "before": "最高 3 成，無寬限期", "changed": true},
+            {"key": "corporate", "item": "公司法人購置住宅貸款", "ltv": 0.4, "rule": "最高 4 成，無寬限期", "before": "最高 3 成，無寬限期", "changed": true},
+            {"key": "unsold", "item": "餘屋貸款", "ltv": 0.4, "rule": "最高 4 成", "before": "最高 3 成", "changed": true},
+            {"key": "land", "item": "購地貸款", "ltv": 0.5, "rule": "最高 5 成，保留 1 成動工款，須檢附具體興建計畫（維持不變）", "before": "同左"},
+            {"key": "industrial_land", "item": "工業區閒置土地抵押貸款", "ltv": null, "rule": "刪除管制規定", "before": "最高 4 成（符合特定條件者除外）", "changed": true}
+          ],
+          "concentration": {"value": 34.44, "period": "2026-07", "note": "此為 2026-09-17 新聞稿公布之數值；12 月決議的最新集中度尚待從央行附表擷取。"}
+        }
+      ],
+      "note": "首購或名下無房者的購屋貸款不受上述成數上限限制，依銀行授信規定辦理。「取消央行成數上限」不代表銀行一定核貸較高成數，實際核貸成數、利率與寬限期仍由銀行依個人條件與內規決定。"
+    },
+    {
+      "id": "cbc_policy_rates",
+      "title": "台灣央行政策利率",
+      "authority": "中央銀行",
+      "applies_to": "央行對金融機構融通",
+      "versions": [
+        {
+          "version": "2026-12-18",
+          "announced": "2026-12-17",
+          "effective": "2026-12-18",
+          "source_title": "中央銀行理監事聯席會議決議（2026-12-17）",
+          "source_url": "https://www.cbc.gov.tw/tw/cp-1123-197349-329fb-1.html",
+          "verified_at": "2026-12-19",
+          "verified_by": "AI 讀取央行公告頁原文核對，並與央行貼放利率頁自動擷取值交叉比對；待 Simon 人工複核",
+          "rates": {"重貼現率": 2.125, "擔保放款融通利率": 2.5, "短期融通利率": 4.375},
+          "before": {"重貼現率": 2.0, "擔保放款融通利率": 2.375, "短期融通利率": 4.25},
+          "change_bp": 12.5
+        }
+      ]
+    },
+    {
+      "id": "fed_target",
+      "title": "美國聯邦基金目標利率區間",
+      "authority": "Federal Reserve（FOMC）",
+      "applies_to": "美國聯邦資金市場",
+      "versions": [
+        {
+          "version": "2026-12-10",
+          "announced": "2026-12-09",
+          "effective": "2026-12-10",
+          "source_title": "Federal Reserve issues FOMC statement（2026-12-09）",
+          "source_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+          "verified_at": "2026-12-14",
+          "verified_by": "規則擷取 FOMC 聲明原文（目標區間、調整幅度、投票數），與 Fed 官網交叉核對",
+          "range": [4.0, 4.25],
+          "before": [3.75, 4.0],
+          "change_bp": 25
+        }
+      ]
+    }
+  ]
+}

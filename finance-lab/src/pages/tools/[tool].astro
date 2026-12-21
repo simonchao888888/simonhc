@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Subscribe from '../../components/Subscribe.astro';
 import { getCollection } from 'astro:content';
 import { TOOLS, type Tool } from '../../lib/tools';
+import CreditControl from '../../components/CreditControl.astro';
 export function getStaticPaths() { return TOOLS.map((t) => ({ params: { tool: t.slug }, props: { t } })); }
 const { t } = Astro.props as { t: Tool };
 const arts = (await getCollection('articles')).filter((a) => t.articles.includes(a.id));
@@ -24,6 +25,7 @@ const ld = { '@context': 'https://schema.org', '@type': 'WebApplication', name: 
       </form>
       <div>
         <div class="result" aria-live="polite" aria-busy="true"><p class="hint">計算中…（需要啟用 JavaScript）</p></div>
+        {['mortgage', 'grace', 'rate-stress', 'prepay'].includes(t.slug) && <div style="margin:22px 0"><p class="hint">試算不會自動套用央行成數上限；可貸金額由銀行依鑑價、還款能力與下列現行規定決定。</p><CreditControl compact /></div>}
         {t.formula && <><h2>計算公式</h2><ul>{t.formula.map((f) => <li>{f}</li>)}</ul></>}
         <details class="rates"><summary>名目利率、有效年利率、IRR、總費用年百分率有什麼不同？</summary>
           <ul><li><strong>名目利率</strong>：契約寫的年利率（例如月息 × 12、平息年利率），不考慮複利、預扣與還本速度。</li>

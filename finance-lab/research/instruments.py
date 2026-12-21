@@ -29,7 +29,7 @@ SRC = {
     "sec": ("證券交易法", LAW("G0400001")),
     "card": ("信用卡業務機構管理辦法", LAW("G0380055")),
     "debt": ("消費者債務清理條例", LAW("B0010042")),
-    "cbc_re": ("中央銀行選擇性信用管制（2026-09-17 理監事會新聞稿）", "https://www.cbc.gov.tw/tw/cp-302-192864-4319f-1.html"),
+    "cbc_re": ("中央銀行選擇性信用管制（2026-12-17 理監事會決議，2026-12-18 起實施）", "https://www.cbc.gov.tw/tw/cp-1123-197349-329fb-1.html"),
     "jcic": ("財團法人金融聯合徵信中心", "https://www.jcic.org.tw/"),
     "foi": ("財團法人金融消費評議中心", "https://www.foi.org.tw/"),
     "smeg": ("中小企業信用保證基金", "https://smeg.org.tw/"),
@@ -141,13 +141,13 @@ def add(iid, zh, en, cat, summary, arts=(), **ov):
 
 # 不動產融資 8
 add("first-home-mortgage", "首購房貸", "First-home Mortgage", "realestate", "名下無房者購買自住房屋的房貸；政府另有青年安心成家等專案，條件依各專案公告。", ["mortgage-basics"], eligibility="名下無自有住宅者等，依銀行與專案規定")
-add("general-mortgage", "一般房貸", "Standard Mortgage", "realestate", "以購買的房屋設定抵押權取得的購屋貸款；第 2 戶以上受央行選擇性信用管制成數上限。", ["mortgage-basics"], eligibility="依銀行授信審核；第 2 戶最高 7 成、第 3 戶以上最高 3 成且無寬限期（2026-09-18 起）")
+add("general-mortgage", "一般房貸", "Standard Mortgage", "realestate", "以購買的房屋設定抵押權取得的購屋貸款；名下已有房屋者受央行選擇性信用管制（寬限期、第 3 戶以上與高價住宅成數上限）。", ["mortgage-basics"], eligibility="依銀行授信審核；2026-12-18 起第 2 戶取消央行成數上限但仍無寬限期，第 3 戶以上與高價住宅最高 4 成且無寬限期（現行規定以本站央行政策頁為準）")
 add("home-equity-top-up", "房屋增貸", "Home Equity Top-up", "realestate", "以既有房屋的增值空間再借款。資金用途、還款能力與鑑價結果決定額度。", ["home-equity-top-up"])
 add("mortgage-refinance", "房貸轉貸", "Mortgage Refinance", "realestate", "把房貸移到另一家銀行，以取得不同利率或條件；需計算違約金與新的設定費用。", ["mortgage-refinance"], early_repayment="原貸款綁約期內轉出可能有違約金")
 add("revolving-mortgage", "理財型房貸", "Revolving Home Equity Line", "realestate", "以房屋設定抵押的循環額度，動用才計息；利率通常高於一般房貸。", ["revolving-mortgage"], repayment_structure="循環動用，依動用金額與天數計息")
 add("second-lien", "二順位抵押借款", "Second-lien Mortgage", "realestate", "在第一順位抵押權之後再設定抵押權借款；拍賣時第二順位排在後面受償，成本與風險通常較高。", [], provider_type="銀行、融資公司或民間（依個案）", consumer_protection="銀行適用金融消費者保護法；民間借貸無適用")
 add("land-loan", "土地融資", "Land Loan", "realestate", "以土地為擔保或購地用途的借款；購地貸款受央行選擇性信用管制（最高 5 成、保留 1 成動工款、須檢附興建計畫）。", [], eligibility="依銀行授信；購地貸款須檢附具體興建計畫")
-add("construction-loan", "建築融資", "Construction Loan", "realestate", "建商興建房屋期間的融資，常依工程進度分批撥款；餘屋貸款最高 3 成（選擇性信用管制）。", [], provider_type="銀行（以建商等企業為主）", consumer_protection="企業授信；是否適用金融消費者保護法依個案判斷（" + UNV + "）")
+add("construction-loan", "建築融資", "Construction Loan", "realestate", "建商興建房屋期間的融資，常依工程進度分批撥款；餘屋貸款最高 4 成（選擇性信用管制，2026-12-18 起）。", [], provider_type="銀行（以建商等企業為主）", consumer_protection="企業授信；是否適用金融消費者保護法依個案判斷（" + UNV + "）")
 # 銀行信用融資 5
 add("personal-loan", "一般信貸", "Personal Loan", "bank-credit", "不需擔保品的個人借款，以收入、職業與信用紀錄決定額度與利率。", ["personal-credit-loan"])
 add("payroll-loan", "薪轉信貸", "Payroll-linked Loan", "bank-credit", "薪資轉帳戶或往來戶申辦的信貸，銀行可直接看到收入紀錄。", ["personal-credit-loan", "tech-income-recognition"])

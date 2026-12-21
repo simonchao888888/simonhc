@@ -1,0 +1,6 @@
+---
+// V9 設計母版 .rate：利率數字卡（數值、觀察日或生效日、連結）
+interface Props { label: string; value: string; sub?: string; href?: string }
+const { label, value, sub, href } = Astro.props;
+---
+<div class="v9-rate">{href ? <a href={href}>{label}<b>{value}</b>{sub}</a> : <>{label}<b>{value}</b>{sub}</>}</div>
