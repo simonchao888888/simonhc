@@ -202,7 +202,7 @@
       ${row('age', '屋齡 ≥ 30 年', e.age != null ? e.age + ' 年' : '待查')}${row('floors', '地上 1–5 層', x.floors_max != null ? x.floors_max + ' 層' : '待查')}${row('elevator', '無電梯', esc(x.elevator || '未知'))}${row('type', '非排除型態', esc(x.building_type || '待查'))}</tbody></table></div>
       <dl class="kv" style="margin-top:20px"><dt>地址</dt><dd>${esc(x.address || '待查')}</dd><dt>戶數</dt><dd>${x.units != null ? x.units + ' 戶（不限戶數）' : '待查（不限戶數）'}</dd><dt>都更進度</dt><dd>${esc(x.ur_status || '未知；研究基地不等於正式都更案')}</dd>
         <dt>來源</dt><dd>${x.source_url ? `<a class="link" href="${esc(x.source_url)}" target="_blank" rel="noopener">原始資料</a>${x.verified_at ? '（查證 ' + esc(x.verified_at) + '）' : ''}` : '<span class="tag unknown">來源未取得（研究樣本）</span>'}</dd>
-        <dt>缺漏資料</dt><dd>${miss.length ? miss.join('、') : '無'}</dd><dt>更新</dt><dd>${esc(x.updated_at || D.checkedAt)}</dd></dl>
+        <dt>缺漏資料</dt><dd>${miss.length ? miss.join('、') : '無'}</dd><dt>更新</dt><dd>${esc(String(x.updated_at || D.checkedAt).slice(0, 10))}</dd></dl>
       <p class="note">${e.result === '資料不足' ? '資料不足，不評分。' : ''}電梯未知不列合格；混合棟別需逐棟驗證，不把全區面積套用到合格棟。</p></div>
       <aside class="aside"><div class="panel"><h3>是這個社區的住戶？</h3><p class="small">可自願登記社區資料，協助補齊研究缺口。</p><a class="btn" style="width:100%" href="#community-renewal" data-prefill="${esc(x.name)}">社區意願登記</a></div></aside></div></section>`;
   };
@@ -288,7 +288,7 @@
     if (id === 'radar') return R.radar();
     if (id === 'asset-calc') return R.calc();
     if (id === 'academy') return R.academy();
-    const imgk = { 'public-ur': 'urban', 'private-ur': 'urban', 'dangerous-old': 'urban', 'social-housing': 'social', renovation: 'renovation', subsidy: 'facade', 'joint-dev': 'radar', consulting: 'advisory' }[id] || 'improve';
+    const imgk = { 'public-ur': 'urban', 'private-ur': 'urban', 'dangerous-old': 'urban', 'social-housing': 'social', renovation: 'renovation', subsidy: 'stairs', 'joint-dev': 'radar', consulting: 'advisory' }[id] || 'improve';
     const parent = D.services6.find(s => s.subs.includes(id));
     return PHEAD(m.t, m.lead, parent ? `<a href="#${parent.href}">${parent.t}</a>` : '') + `<section class="sec tight"><div class="wrap layout"><div class="prose">${pic(IMG[imgk] ? imgk : 'improve', { r: 'r169' })}
       <p style="font-size:18px;color:var(--text);margin-top:22px">${m.body}</p><ul class="ticks">${m.pts.map(p => `<li>${p}</li>`).join('')}</ul>

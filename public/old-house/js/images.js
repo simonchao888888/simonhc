@@ -77,6 +77,43 @@ window.IMG = {
   "title": "Modern kitchen and dining area in a bright apartment on a sunny day with simple decor and furniture.jpg",
   "origin": "wikimedia"
  },
+ "social": {
+  "file": "img/social",
+  "widths": [
+   640,
+   960,
+   1600
+  ],
+  "w": 1600,
+  "h": 1067,
+  "alt": "台灣的社會住宅建築（情境照片）",
+  "pos": "50% 50%",
+  "color": "#768185",
+  "author": "Taiwankengo",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:2022_Minglun_Public_Housing_D0.jpg",
+  "title": "2022 Minglun Public Housing D0.jpg",
+  "origin": "wikimedia"
+ },
+ "stairs": {
+  "file": "img/stairs",
+  "widths": [
+   640,
+   960
+  ],
+  "w": 960,
+  "h": 640,
+  "alt": "明亮的公寓樓梯間（情境照片）",
+  "pos": "50% 50%",
+  "color": "#7c7c7c",
+  "author": "Jay Mantri",
+  "license": "CC0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "page": "https://stocksnap.io/photo/stairwell-stairway-5J59QBUYOW",
+  "title": "Stairwell Stairway",
+  "origin": "stocksnap"
+ },
  "advisory": {
   "file": "img/advisory",
   "widths": [
