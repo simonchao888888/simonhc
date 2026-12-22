@@ -12,7 +12,12 @@
   "min_capital_known": 158
  },
  "reviewed_by_simon": 0,
- "page_chars": "未測（尚未建置）",
+ "page_chars": {
+  "min": 6127,
+  "median": 8114,
+  "max": 13738,
+  "measured": 209
+ },
  "global_cases": 593,
  "modes_intl_pending": 0
 }
