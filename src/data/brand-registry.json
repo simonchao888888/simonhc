@@ -48,7 +48,7 @@
       "brand_name": "新竹房產情報站",
       "english_name": "Hsinchu Real Estate Insights",
       "category": "asset",
-      "description": "新竹縣市實價登錄、預售建案、租金、房市新聞與重大建設，免費、不需註冊。",
+      "description": "新竹房市新聞、政策解讀、重大建設與生活圈，另整理新竹預售建案與租金，免費、不需註冊。查成交紀錄與歷史房價，請用 Simon 台灣房價資料庫。",
       "canonical_url": "https://simonhc.com/",
       "logo": "/favicon.svg",
       "cover_image": "/og-v5.jpg",
@@ -61,11 +61,31 @@
       ],
       "display_order": 1,
       "related_brands": [
+        "market",
         "passive-income",
         "risk-map",
         "finance"
       ],
       "last_verified_at": "2026-12-11"
+    },
+    {
+      "brand_id": "market",
+      "brand_name": "Simon 台灣房價資料庫",
+      "english_name": "SIMON PROPERTY DATA",
+      "category": "asset",
+      "description": "查成交紀錄、歷史房價與區域統計。目前收錄 8 縣市。",
+      "canonical_url": "https://market.simonhc.com/",
+      "logo": "/brands-assets/market-mark.svg",
+      "cover_image": "/brands-assets/market-og.png",
+      "status": "live",
+      "founder": "Simon 哥（Simon Chao）",
+      "social_links": [],
+      "display_order": 2,
+      "related_brands": [
+        "hsinchu"
+      ],
+      "last_verified_at": "2026-12-22",
+      "notes": "2026-12-22 品牌定案（原名 Simon 行情系統）。收錄新竹市、新竹縣與六都；22 縣市資料驗證完成前不得宣稱涵蓋全台。私人版 radar.simonhc.com 不列入。"
     },
     {
       "brand_id": "passive-income",
@@ -82,7 +102,7 @@
         "https://www.facebook.com/simonchao888/",
         "https://www.youtube.com/@simonhouse168"
       ],
-      "display_order": 2,
+      "display_order": 3,
       "related_brands": [
         "hsinchu",
         "finance"
@@ -101,7 +121,7 @@
       "status": "live",
       "founder": "Simon 哥（Simon Chao）",
       "social_links": [],
-      "display_order": 3,
+      "display_order": 4,
       "related_brands": [
         "hsinchu"
       ],
@@ -120,7 +140,7 @@
       "status": "live",
       "founder": "Simon 哥（Simon Chao）",
       "social_links": [],
-      "display_order": 4,
+      "display_order": 5,
       "related_brands": [
         "passive-income",
         "hsinchu"
@@ -140,7 +160,7 @@
       "status": "live",
       "founder": "Simon 哥（Simon Chao）",
       "social_links": [],
-      "display_order": 5,
+      "display_order": 6,
       "related_brands": [],
       "independent": true,
       "age_notice": "18+",
@@ -159,7 +179,7 @@
       "status": "beta",
       "founder": "Simon 哥（Simon Chao）",
       "social_links": [],
-      "display_order": 6,
+      "display_order": 7,
       "related_brands": [],
       "last_verified_at": "2026-12-11",
       "notes": "營運者與客服資訊未填、品牌名稱商標檢索中、外部專家審查未完成，維持公開測試。"
@@ -176,7 +196,7 @@
       "status": "coming_soon",
       "founder": "Simon 哥（Simon Chao）",
       "social_links": [],
-      "display_order": 7,
+      "display_order": 8,
       "related_brands": [],
       "last_verified_at": "2026-12-11",
       "notes": "目前網址只有一頁 2027/1/9 實體課程報名頁（授課 T娜、火辣辣共享空間），不是品牌平台，暫不列入前台。"
