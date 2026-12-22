@@ -1,40 +1,5 @@
 [
  {
-  "at": "2026-12-10T18:42:49+08:00",
-  "env": "production",
-  "job": "indicators",
-  "status": "ok",
-  "msg": "成功 19、失敗 0"
- },
- {
-  "at": "2026-12-10T18:42:52+08:00",
-  "env": "production",
-  "job": "events",
-  "status": "ok",
-  "msg": "新增 0 則：綠 0、黃 0、紅 0；AI 萃取 0 則（AI 未設定金鑰，改用規則萃取）"
- },
- {
-  "at": "2026-12-10T18:42:52+08:00",
-  "env": "production",
-  "job": "media",
-  "status": "ok",
-  "msg": "新聞圖片配對 67 則：banking 14、bonds 2、policy 44、realestate 2、stocks 4、tech 1"
- },
- {
-  "at": "2026-12-11T03:11:28+08:00",
-  "env": "production",
-  "job": "indicators",
-  "status": "ok",
-  "msg": "成功 19、失敗 0"
- },
- {
-  "at": "2026-12-11T03:11:33+08:00",
-  "env": "production",
-  "job": "events",
-  "status": "ok",
-  "msg": "新增 1 則：綠 0、黃 1、紅 0；AI 萃取 0 則（AI 未設定金鑰，改用規則萃取）"
- },
- {
   "at": "2026-12-11T03:11:33+08:00",
   "env": "production",
   "job": "media",
@@ -3498,5 +3463,40 @@
   "job": "newsletter",
   "status": "warn",
   "msg": "排程未產生今日電子報，由 events 工作自動補產生第 12 期"
+ },
+ {
+  "at": "2026-12-23T07:58:27+08:00",
+  "env": "production",
+  "job": "rates",
+  "status": "ok",
+  "msg": "美國公債 2743 個交易日，最新 2026-12-22（ok）"
+ },
+ {
+  "at": "2026-12-23T07:58:59+08:00",
+  "env": "production",
+  "job": "indicators",
+  "status": "ok",
+  "msg": "成功 23、失敗 0"
+ },
+ {
+  "at": "2026-12-23T07:59:02+08:00",
+  "env": "production",
+  "job": "collect",
+  "status": "error",
+  "msg": "fsc_news: ['https://www.fsc.gov.tw/RSS/Messages?serno=201202290009&language=chinese → HTTP 403', 'https://www.fsc.gov.tw/ch/home.jsp?id=96&parentpath=0,2 → HTTP 403']"
+ },
+ {
+  "at": "2026-12-23T07:59:11+08:00",
+  "env": "production",
+  "job": "events",
+  "status": "ok",
+  "msg": "新增 0 則：綠 0、黃 0、紅 0；AI 萃取 0 則（AI 未設定金鑰，改用規則萃取）"
+ },
+ {
+  "at": "2026-12-23T07:59:12+08:00",
+  "env": "production",
+  "job": "media",
+  "status": "ok",
+  "msg": "新聞圖片配對 99 則：banking 21、bonds 3、insurance 2、policy 64、realestate 2、stocks 6、tech 1"
  }
 ]

@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-23T04:13:34+08:00",
+ "updated_at": "2026-12-23T07:58:51+08:00",
  "items": [
   {
    "id": "fed_target",
@@ -130,7 +130,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-23T04:13:13+08:00",
+   "fetched_at": "2026-12-23T07:58:29+08:00",
    "revisions": [],
    "stale": false
   },
@@ -218,7 +218,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-23T04:13:15+08:00",
+   "fetched_at": "2026-12-23T07:58:31+08:00",
    "revisions": [],
    "stale": false
   },
@@ -382,7 +382,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-23T04:13:15+08:00",
+   "fetched_at": "2026-12-23T07:58:31+08:00",
    "revisions": [],
    "stale": false
   },
@@ -546,7 +546,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-23T04:13:16+08:00",
+   "fetched_at": "2026-12-23T07:58:32+08:00",
    "revisions": [],
    "stale": false
   },
@@ -710,7 +710,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-23T04:13:16+08:00",
+   "fetched_at": "2026-12-23T07:58:32+08:00",
    "revisions": [],
    "stale": false
   },
@@ -874,7 +874,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-23T04:13:16+08:00",
+   "fetched_at": "2026-12-23T07:58:32+08:00",
    "revisions": [],
    "stale": false
   },
@@ -890,7 +890,7 @@
    "release": "每個美國交易日收盤後更新",
    "series_code": "U.S. Treasury Par Yield Curve：10Y（備援 FRED DGS10）",
    "value": 5.02,
-   "period": "2026-12-21",
+   "period": "2026-12-22",
    "source_url": "https://home.treasury.gov/policy-issues/financing-the-government/interest-rate-statistics",
    "data_source": "U.S. Treasury Daily Treasury Par Yield Curve Rates",
    "history": [
@@ -1035,12 +1035,12 @@
      "v": 4.93
     },
     {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "v": 5.02
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-23T04:13:16+08:00",
+   "fetched_at": "2026-12-23T07:58:32+08:00",
    "revisions": [],
    "stale": false
   },
@@ -1204,7 +1204,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-23T04:13:24+08:00",
+   "fetched_at": "2026-12-23T07:58:39+08:00",
    "revisions": [],
    "stale": false
   },
@@ -1383,7 +1383,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-23T04:13:26+08:00",
+   "fetched_at": "2026-12-23T07:58:42+08:00",
    "revisions": [],
    "stale": false
   },
@@ -1547,7 +1547,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-23T04:13:28+08:00",
+   "fetched_at": "2026-12-23T07:58:44+08:00",
    "revisions": [],
    "stale": false
   },
@@ -1712,7 +1712,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-23T04:13:30+08:00",
+   "fetched_at": "2026-12-23T07:58:45+08:00",
    "revisions": [],
    "stale": false
   },
@@ -1729,7 +1729,7 @@
    "release": "每個美國交易日收盤後更新",
    "series_code": "U.S. Treasury Par Yield Curve：3M（備援 FRED DGS3MO）",
    "value": 4.45,
-   "period": "2026-12-21",
+   "period": "2026-12-22",
    "source_url": "https://home.treasury.gov/policy-issues/financing-the-government/interest-rate-statistics",
    "data_source": "U.S. Treasury Daily Treasury Par Yield Curve Rates",
    "history": [
@@ -1874,12 +1874,12 @@
      "v": 4.32
     },
     {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "v": 4.45
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-23T04:13:30+08:00",
+   "fetched_at": "2026-12-23T07:58:45+08:00",
    "revisions": [],
    "stale": false
   },
@@ -1895,8 +1895,8 @@
    "group": "curve",
    "release": "每個美國交易日收盤後更新",
    "series_code": "U.S. Treasury Par Yield Curve：2Y（備援 FRED DGS2）",
-   "value": 4.86,
-   "period": "2026-12-21",
+   "value": 4.85,
+   "period": "2026-12-22",
    "source_url": "https://home.treasury.gov/policy-issues/financing-the-government/interest-rate-statistics",
    "data_source": "U.S. Treasury Daily Treasury Par Yield Curve Rates",
    "history": [
@@ -2041,12 +2041,12 @@
      "v": 4.74
     },
     {
-     "date": "2026-12-21",
-     "v": 4.86
+     "date": "2026-12-22",
+     "v": 4.85
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-23T04:13:30+08:00",
+   "fetched_at": "2026-12-23T07:58:45+08:00",
    "revisions": [],
    "stale": false
   },
@@ -2063,7 +2063,7 @@
    "release": "每個美國交易日收盤後更新",
    "series_code": "U.S. Treasury Par Yield Curve：30Y（備援 FRED DGS30）",
    "value": 5.41,
-   "period": "2026-12-21",
+   "period": "2026-12-22",
    "source_url": "https://home.treasury.gov/policy-issues/financing-the-government/interest-rate-statistics",
    "data_source": "U.S. Treasury Daily Treasury Par Yield Curve Rates",
    "history": [
@@ -2208,12 +2208,12 @@
      "v": 5.31
     },
     {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "v": 5.41
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-23T04:13:30+08:00",
+   "fetched_at": "2026-12-23T07:58:45+08:00",
    "revisions": [],
    "stale": false
   },
@@ -2228,8 +2228,8 @@
    "explain": "美國財政部每日公布的名目固定期限殖利率（收盤後資料，非盤中行情）。",
    "release": "美東交易日收盤後公布（約台灣時間隔日清晨）",
    "series_code": "U.S. Treasury Par Yield Curve：1Y（備援 FRED DGS1）",
-   "value": 4.76,
-   "period": "2026-12-21",
+   "value": 4.74,
+   "period": "2026-12-22",
    "source_url": "https://home.treasury.gov/policy-issues/financing-the-government/interest-rate-statistics",
    "data_source": "U.S. Treasury Daily Treasury Par Yield Curve Rates",
    "history": [
@@ -2374,12 +2374,12 @@
      "v": 4.64
     },
     {
-     "date": "2026-12-21",
-     "v": 4.76
+     "date": "2026-12-22",
+     "v": 4.74
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-23T04:13:30+08:00",
+   "fetched_at": "2026-12-23T07:58:45+08:00",
    "revisions": [],
    "stale": false
   },
@@ -2395,7 +2395,7 @@
    "release": "美東交易日收盤後公布（約台灣時間隔日清晨）",
    "series_code": "U.S. Treasury Par Yield Curve：5Y（備援 FRED DGS5）",
    "value": 4.86,
-   "period": "2026-12-21",
+   "period": "2026-12-22",
    "source_url": "https://home.treasury.gov/policy-issues/financing-the-government/interest-rate-statistics",
    "data_source": "U.S. Treasury Daily Treasury Par Yield Curve Rates",
    "history": [
@@ -2540,12 +2540,12 @@
      "v": 4.76
     },
     {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "v": 4.86
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-23T04:13:30+08:00",
+   "fetched_at": "2026-12-23T07:58:45+08:00",
    "revisions": [],
    "stale": false
   },
@@ -2561,7 +2561,7 @@
    "release": "美東交易日收盤後公布（約台灣時間隔日清晨）",
    "series_code": "U.S. Treasury Par Yield Curve：20Y（備援 FRED DGS20）",
    "value": 5.44,
-   "period": "2026-12-21",
+   "period": "2026-12-22",
    "source_url": "https://home.treasury.gov/policy-issues/financing-the-government/interest-rate-statistics",
    "data_source": "U.S. Treasury Daily Treasury Par Yield Curve Rates",
    "history": [
@@ -2706,12 +2706,12 @@
      "v": 5.35
     },
     {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "v": 5.44
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-23T04:13:30+08:00",
+   "fetched_at": "2026-12-23T07:58:45+08:00",
    "revisions": [],
    "stale": false
   },
@@ -2783,7 +2783,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-23T04:13:30+08:00",
+   "fetched_at": "2026-12-23T07:58:46+08:00",
    "revisions": [],
    "stale": false
   },
@@ -2799,8 +2799,8 @@
    "group": "curve",
    "release": "每個美國交易日收盤後更新",
    "series_code": "U.S. Treasury Par Yield Curve：10Y-2Y（備援 FRED T10Y2Y）",
-   "value": 0.16,
-   "period": "2026-12-21",
+   "value": 0.17,
+   "period": "2026-12-22",
    "source_url": "https://home.treasury.gov/policy-issues/financing-the-government/interest-rate-statistics",
    "data_source": "U.S. Treasury Daily Treasury Par Yield Curve Rates",
    "history": [
@@ -2945,12 +2945,12 @@
      "v": 0.19
     },
     {
-     "date": "2026-12-21",
-     "v": 0.16
+     "date": "2026-12-22",
+     "v": 0.17
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-23T04:13:30+08:00",
+   "fetched_at": "2026-12-23T07:58:46+08:00",
    "revisions": [],
    "stale": false
   },
@@ -3116,7 +3116,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-23T04:13:31+08:00",
+   "fetched_at": "2026-12-23T07:58:47+08:00",
    "revisions": [],
    "stale": false
   },
@@ -3282,7 +3282,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-23T04:13:33+08:00",
+   "fetched_at": "2026-12-23T07:58:48+08:00",
    "revisions": [],
    "stale": false
   },
@@ -3448,7 +3448,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-23T04:13:33+08:00",
+   "fetched_at": "2026-12-23T07:58:49+08:00",
    "revisions": [],
    "stale": false
   },
@@ -3614,7 +3614,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-23T04:13:34+08:00",
+   "fetched_at": "2026-12-23T07:58:51+08:00",
    "revisions": [],
    "stale": false
   }
