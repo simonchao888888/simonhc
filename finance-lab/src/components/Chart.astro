@@ -15,6 +15,9 @@ const COLORS = ['#2457A6', '#B89B62', '#10243A', '#6C8FC7'];
 const fmt = (v: number) => Math.abs(v) >= 1000 ? v.toLocaleString('zh-TW', { maximumFractionDigits: 0 }) : String(+v.toFixed(3));
 const ticks = Array.from({ length: 5 }, (_, i) => ymin + ((ymax - ymin) * i) / 4);
 const every = Math.ceil(n / 8);
+// 一定標出最後一個（最新）日期；若與前一個刻度太近，就略過那一個以免文字重疊
+const lastTick = Math.floor((n - 1) / every) * every;
+const showTick = (i: number) => i === n - 1 || (i % every === 0 && !(i === lastTick && n - 1 - i < every * 0.6 && i !== n - 1));
 const id = 'c' + Math.abs([...title].reduce((a, c) => (a * 31 + c.charCodeAt(0)) | 0, 7)).toString(36);
 ---
 <figure class="chartbox" aria-labelledby={`${id}-t`}>
@@ -27,7 +30,7 @@ const id = 'c' + Math.abs([...title].reduce((a, c) => (a * 31 + c.charCodeAt(0))
       const pts = s.values.map((v, i) => (typeof v === 'number' ? `${x(i)},${y(v)}` : null)).filter(Boolean);
       return <polyline points={pts.join(' ')} fill="none" stroke={COLORS[si % 4]} stroke-width="2.4" stroke-linejoin="round" />;
     })}
-    {labels.map((l, i) => i % every === 0 && <text x={x(i)} y={H - B + 18} text-anchor="middle" font-size="11" fill="#5A6675">{l}</text>)}
+    {labels.map((l, i) => showTick(i) && <text x={x(i)} y={H - B + 18} text-anchor="middle" font-size="11" fill="#5A6675">{l}</text>)}
     {series.length > 1 && series.map((s, si) => <g><rect x={L + si * 170} y={H - 14} width="12" height="12" fill={COLORS[si % 4]} /><text x={L + 16 + si * 170} y={H - 4} font-size="11.5" fill="#1B2533">{s.name}</text></g>)}
   </svg>
   <details><summary class="hint">查看數值表格</summary>
