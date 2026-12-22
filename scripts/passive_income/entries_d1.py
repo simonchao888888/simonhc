@@ -21,13 +21,13 @@ R(id="post-office-time-savings", seed="郵局定期儲金", name="郵局定期�
          F("活期儲金利率", "約 0.83%，活存超過 100 萬元部分不計息", "bt-post-2026", "2026-03-01"),
          F("線上綜存轉定期上限", "單筆、每日、每月併計 100 萬元（2026/3/14 起）", "bt-post-2026", "2026-03-01"),
          F("郵政儲金規模", "約 7.47 兆元（114/11 底），定存約 4.42 兆元", "ctee-post-2026", "2026-01-19")],
-  scenario=dict(anchored=True, capital=1000000, capitalItems=[["儲金本金", 1000000]], gross=17250,
-    grossBasis="100 萬 × 1.725%（一年期定期儲金固定利率）", costs=[], tax=dict(model="interest"), nhi=False,
-    nhiNote="按月領息每次約 1,438 元，未達 2 萬元門檻", principalRetained=True, years=10),
+  scenario=dict(anchored=True, capital=1000000, capitalItems=[["儲金本金", 1000000]], gross=18500,
+    grossBasis="100 萬 × 1.85%（一年期定期儲金固定利率，2026/12/23 起）", costs=[], tax=dict(model="interest"), nhi=False,
+    nhiNote="按月領息每次約 1,542 元，未達 2 萬元門檻", principalRetained=True, years=10),
   stress=dict(drop=0.3, label="降息、利率下滑 30%（1.725% → 約 1.21%）"),
   drawdown="名目本金不虧損；實質購買力受通膨侵蝕。",
   sources=["bt-post-2026", "ctee-post-2026"], credibility="B",
-  faq=[["郵局活存放 300 萬有利息嗎？", "活期儲金超過 100 萬元的部分不計息。300 萬放活存，只有前 100 萬有約 0.83% 的利息，其餘 200 萬一毛都沒有。"],
+  faq=[["郵局活存放 300 萬有利息嗎？", "活期儲金超過 100 萬元的部分不計息。300 萬放活存，只有前 100 萬有利息（2026/12/23 起 0.91%），其餘 200 萬一毛都沒有。"],
        ["為什麼線上轉不了 300 萬定存？", "2026/3/14 起，網路與行動郵局綜存轉定期每月併計上限改成 100 萬元，超過要帶儲金簿與印鑑到開戶郵局臨櫃辦理。"]])
 
 R(id="money-market-fund", seed="貨幣市場基金", name="貨幣市場基金", en="Money Market Fund", cat20="deposits",
