@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Simon HC 室內設計工作室｜B5.0 測試版</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="上傳平面圖，在自己的瀏覽器裡看見 2D 配置與可走動的 3D 空間，試搭八種風格並估算裝修預算。">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="b50/style.css">
+</head>
+<body>
+<main id="app"><div id="page"></div>
+<div class="studio" id="studio" hidden><header id="sh"></header>
+<div class="desk" id="desk"><nav class="tools" id="rail" aria-label="設計工具"></nav><aside class="panel" id="panel" aria-label="工具面板"></aside>
+<section class="stage" id="stage"><div id="v3"></div><div id="v2"></div><div id="poster" hidden><img alt=""><span></span></div>
+<div id="split" hidden role="slider" tabindex="0" aria-label="比較分隔線" aria-valuemin="5" aria-valuemax="95" aria-valuenow="50"></div>
+<div class="top"><span class="tag" id="tagL"></span><div class="rt"><button type="button" class="tag" id="tagR" hidden></button><div id="side"></div></div></div>
+<div id="tip" role="status"></div><div id="load" hidden><span id="lt"></span><i><b id="lb"></b></i></div><div class="dock" id="dock"></div></section></div></div></main>
+<div id="drop" hidden>放開以讀取平面圖</div><dialog id="dlg"></dialog><div id="toast" role="status"></div>
+<input type="file" id="file" accept="image/jpeg,image/png,image/webp,application/pdf,.pdf" class="vh" tabindex="-1" aria-hidden="true"><input type="file" id="jf" accept="application/json,.json" class="vh" tabindex="-1" aria-hidden="true">
+<noscript>這個工具需要開啟 JavaScript。</noscript>
+<script type="module" src="b50/app.js"></script>
+</body>
+</html>
