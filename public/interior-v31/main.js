@@ -65,7 +65,7 @@ function enterRoom(id) { lastRoom = id; const r = plan.rooms.find((q) => q.id ==
 
 // ── 家具操作 ──
 const item = () => P.items.find((i) => i.id === sel);
-function pick(id) { sel = id; repl = null; if (D2) { D2.sel = id; D2.bad = false; D2.draw(); } if (V && W) { V.bad = false; V.select(id); } inspector(); if (id && mobile()) $('#panel').classList.add('off'), (tab = null), rail(); if (id && mobile() && view === '2d') { const i = item(), y = i.y * D2.t.k + D2.t.oy, h = $('#v2').clientHeight; if (y > h * .5) { D2.py -= y - h * .36; D2.draw(); } } }
+function pick(id) { sel = id; repl = null; if (D2) { D2.sel = id; D2.bad = false; D2.draw(); } if (V && W) { V.bad = false; V.select(id); } inspector(); lift(); if (id && mobile()) $('#panel').classList.add('off'), (tab = null), rail(); if (id && mobile() && view === '2d') { const i = item(), y = i.y * D2.t.k + D2.t.oy, h = $('#v2').clientHeight; if (y > h * .5) { D2.py -= y - h * .36; D2.draw(); } } }
 let dstart = null, dlast = null, dmsg = null;
 function dragTo(id, x, y) { const i = P.items.findIndex((q) => q.id === id), it = P.items[i]; if (!it) return; if (!dstart) { dstart = snap(); dlast = { ...it }; } x = Math.round(x / .05) * .05; y = Math.round(y / .05) * .05; const t = { ...it, x, y }; dmsg = clash(plan, t, P.items); P.items[i] = t; if (!dmsg) dlast = t; D2.bad = V && (V.bad = !!dmsg), (D2.bad = !!dmsg); live(t); }
 const live = (t) => { if (view === '2d') D2.set(plan, P); else { const e = W.items.get(t.id); W.project = P; e?.o && W.pose(e.o, t); V.shadowsDirty = true; V.select(t.id); } };
@@ -87,7 +87,7 @@ function calib(q) { D2.cal.push(q); D2.draw(); if (D2.cal.length < 2) return tip
 
 // ── 面板 ──
 const rail = () => $$('#rail button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.t === tab));
-function openTab(t) { tab = t; $('#panel').classList.toggle('off', !t); if (t && mobile()) { sel && pick(null); $('#panel').classList.remove('off'); } D2.markOpen = t === 'plan'; if (t !== 'furn') repl = null; rail(); panel(); if (view === '2d') D2.draw(); }
+function openTab(t) { tab = t; $('#panel').classList.toggle('off', !t); if (t && mobile()) { sel && pick(null); $('#panel').classList.remove('off'); } D2.markOpen = t === 'plan'; if (t !== 'furn') repl = null; rail(); panel(); lift(); if (view === '2d') D2.draw(); }
 const swb = (id, on, a) => `<button data-${a}="${id}" aria-pressed="${on}" title="${MATS[id].name}" aria-label="${MATS[id].name}"><img src="thumbs/sw_${id}.webp" alt="">${a === 'mat' ? MATS[id].name : ''}</button>`, ids = (c) => Object.keys(MATS).filter((k) => MATS[k].cat === c);
 const PANELS = {
   plan() {
@@ -119,8 +119,9 @@ function inspector() {
 function ui() {
   if (!P) return; $('#pname').value = P.name; $('#slot').textContent = P.slot === 'demo' ? '示範屋' : P.cal ? '' : '尺寸為估算'; $('#undo').disabled = !past.length; $('#redo').disabled = !future.length; $$('#views button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === view)); $('#cmp').setAttribute('aria-pressed', !!W2); $('#dn use').setAttribute('href', P.time === 'day' ? '#i-moon' : '#i-sun'); $('#dn').hidden = view === '2d'; $('#padc').hidden = !(view === 'eye' && matchMedia('(pointer:coarse)').matches);
   const c = $('#chips'); if (W2) c.innerHTML = Object.entries(STYLES).filter(([k]) => k !== P.style).map(([k, s]) => `<button data-cs="${k}" aria-pressed="${k === cmpS}">右側：${s.name}</button>`).join(''); else if (view === 'eye') { const now = V?.room?.id ?? lastRoom, cnt = {}; c.innerHTML = plan.rooms.filter((r) => !['none', 'storage'].includes(r.type)).map((r) => { const n = (cnt[r.type] = (cnt[r.type] || 0) + 1), m = plan.rooms.filter((q) => q.type === r.type).length > 1; return `<button data-r="${r.id}" aria-pressed="${r.id === now}">${TYPES[r.type]}${m ? ' ' + n : ''}</button>`; }).join(''); } else if (view === 'bird') c.innerHTML = `<button data-b="iso" aria-pressed="${V?.auto !== 'top'}">斜角</button><button data-b="top" aria-pressed="${V?.auto === 'top'}">正上方</button>`; else c.innerHTML = `<button data-b="fit">顯示全圖</button>`;
-  panel(); inspector();
+  panel(); inspector(); lift();
 }
+const lift = () => V && V.lift(mobile() && ((tab && !$('#panel').classList.contains('off')) || !$('#insp').hidden) ? .2 : 0); // 手機開面板時把畫面往上移
 // ── 下載 ──
 async function saveFile(url, name) { const b = await (async () => { const [h, d] = url.split(','), s = atob(d), a = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); return new Blob([a], { type: h.slice(5, h.indexOf(';')) }); })(); if (window.claude?.use) { const dl = await Promise.race([window.claude.use('downloads'), new Promise((r) => setTimeout(() => r(null), 4000))]); if (dl) { try { await dl.save({ filename: name, data: b }); toast('已送出下載'); } catch (e) { toast('沒有下載', 1); } return; } } const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 9000); toast('已下載'); }
 function download() { const n = P.name.replace(/[\\/:*?"<>|]/g, '') || '我的家', d = dialog(`<h2>下載圖片</h2><p>PNG 格式，內容就是現在的設計。</p><div class="row"><button class="b2 k" data-d="2">2D 配置圖</button><button class="b2 k" data-d="3" ${view === '2d' ? 'disabled' : ''}>目前的 3D 畫面</button></div>${view === '2d' ? '<p style="margin-top:12px">要存 3D 畫面，請先切到鳥瞰或走進房間。</p>' : ''}<div class="row"><button class="b2" data-x>關閉</button></div>`); $('[data-d="2"]').onclick = () => { d.close(); saveFile(D2.export(), `${n}-2D配置圖.png`); }; $('[data-d="3"]').onclick = () => { d.close(); saveFile(V.snapshot(), `${n}-${STYLES[P.style].name}.png`); }; }
