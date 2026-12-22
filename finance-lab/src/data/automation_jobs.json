@@ -1,39 +1,5 @@
 [
  {
-  "at": "2026-12-08T13:40:37+08:00",
-  "stage": "all",
-  "day": "2026-12-08",
-  "ok": true,
-  "results": {
-   "indicators": {
-    "ok": 10,
-    "bad": 1
-   },
-   "events": {
-    "green": 0,
-    "yellow": 0,
-    "red": 0,
-    "ai": 0
-   },
-   "newsletter": {
-    "number": 1,
-    "mode": "daily",
-    "subject": "Simon 金融早報 第 1 期：因應近期金融資安事件，金管會督促業者加速檢視防護並加快應變步調"
-   },
-   "precheck": {
-    "at": "2026-12-08T13:40:23+08:00",
-    "ok": true,
-    "errors": [],
-    "links": 7
-   },
-   "probe": {
-    "9158": "ok",
-    "6019": "ok",
-    "6549": "ok"
-   }
-  }
- },
- {
   "at": "2026-12-08T17:54:09+08:00",
   "stage": "indicators",
   "day": "2026-12-08",
@@ -4301,6 +4267,46 @@
      "realestate": 2
     },
     "changed": false
+   }
+  }
+ },
+ {
+  "at": "2026-12-23T05:08:20+08:00",
+  "stage": "events",
+  "day": "2026-12-23",
+  "ok": true,
+  "results": {
+   "events": {
+    "green": 0,
+    "yellow": 0,
+    "red": 0,
+    "ai": 0,
+    "backfill": 0
+   },
+   "media": {
+    "events": 99,
+    "themes": {
+     "policy": 64,
+     "banking": 21,
+     "insurance": 2,
+     "bonds": 3,
+     "stocks": 6,
+     "tech": 1,
+     "realestate": 2
+    },
+    "changed": false
+   },
+   "newsletter_selfheal": {
+    "number": 12,
+    "mode": "knowledge_feature",
+    "subject": "Simon 金融早報 第 12 期｜今日知識專題：家庭財務壓力測試：收入中斷、利率上升、資產下跌三種情境怎麼算",
+    "late": null
+   },
+   "precheck": {
+    "at": "2026-12-23T05:08:20+08:00",
+    "ok": true,
+    "errors": [],
+    "links": 9
    }
   }
  }

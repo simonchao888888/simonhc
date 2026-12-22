@@ -1,0 +1,145 @@
+{
+ "date": "2026-12-23",
+ "number": 12,
+ "mode": "knowledge_feature",
+ "subject": "Simon 金融早報 第 12 期｜今日知識專題：家庭財務壓力測試：收入中斷、利率上升、資產下跌三種情境怎麼算",
+ "sections": [
+  {
+   "no": "01",
+   "title": "每日融資知識",
+   "article": {
+    "slug": "stress-test",
+    "title": "家庭財務壓力測試：收入中斷、利率上升、資產下跌三種情境怎麼算",
+    "description": "壓力測試是用「不利但可能發生」的情境檢查家庭財務能否撐過去。本文用假設家庭試算收入中斷、房貸利率上升 1 個百分點、股價與房價下跌三種情境，以及三者同時發生時的現金流、預備金可撐月數與淨值變化。",
+    "category": "risk",
+    "order": 30,
+    "summary": [
+     "壓力測試不是預測，而是假設壞事發生，檢查現金流與資產能不能撐住。",
+     "三個基本情境：收入中斷、利率上升、資產價格下跌，最後要測「同時發生」。",
+     "收入中斷看每月缺口與緊急預備金可撐幾個月；利率上升看月付增加多少。"
+    ],
+    "theme": "policy",
+    "cover": "in-bridge-rain",
+    "case": {
+     "title": "假設家庭在不同壓力情境下的每月現金流結餘",
+     "pairs": [
+      "基準：32,030 元",
+      "收入中斷：-37,970 元",
+      "利率上升 1%：26,753 元"
+     ],
+     "note": "假設稅後月收入 12 萬元（收入中斷時剩 5 萬元）、生活支出 5 萬元、房貸 1,000 萬元 30 年本息平均攤還，利率由 2.2% 升至 3.2%；資產下跌情境不影響當月現金流。"
+    },
+    "sources": [
+     {
+      "name": "中央銀行｜金融穩定報告（115 年 5 月）家庭部門",
+      "url": "https://www.cbc.gov.tw/dl-227206-9d7d6b6c3ff8422e92fe0499a5e8bb8c.html"
+     },
+     {
+      "name": "中央銀行｜金融穩定報告（115 年 5 月）目次與全文",
+      "url": "https://www.cbc.gov.tw/tw/cp-899-191320-e001b-1.html"
+     }
+    ],
+    "url": "https://finance.simonhc.com/articles/stress-test/",
+    "category_name": "金融風險教育"
+   }
+  },
+  {
+   "no": "02",
+   "title": "每日一種融資工具",
+   "note": {
+    "title": "微型創業鳳凰貸款（Phoenix Micro-startup Loan）",
+    "body": "勞動部推動的微型創業貸款，對象與條件依勞動部公告。 契約類型：企業授信（借款、保證、票據或應收帳款相關）。主要風險：營收波動、負責人連帶保證、續約風險。",
+    "url": "https://finance.simonhc.com/instruments/phoenix-loan/"
+   }
+  },
+  {
+   "no": "03",
+   "title": "全球金融政策",
+   "items": [],
+   "empty": "今天沒有新的已查證重大官方公告，本期以已查證的金融教育專題為主。"
+  },
+  {
+   "no": "04",
+   "title": "台灣金融政策",
+   "items": [],
+   "empty": "過去 24 小時沒有新的已查證台灣金融政策公告。"
+  },
+  {
+   "no": "05",
+   "title": "資金成本觀測站",
+   "lines": [
+    "美國聯邦基金目標利率區間：4.00%–4.25%（自 2026-12-10 起適用）",
+    "美國 10 年期公債殖利率：5.02%（資料期間 2026-12-21）",
+    "美債 10 年減 2 年利差：+0.16 個百分點（資料期間 2026-12-21）",
+    "台灣央行重貼現率：2.125%（自 2026-12-18 起適用）",
+    "五大銀行新承做購屋貸款利率：2.357%（資料期間 2026-11）",
+    "台灣金融業隔夜拆款利率（月均）：0.811%（資料期間 2026-10）",
+    "台灣 M2 貨幣總計數年增率：7.11%（資料期間 2026-10）",
+    "美元兌新台幣匯率：33.120（資料期間 2026-12-22）"
+   ],
+   "url": "https://finance.simonhc.com/data/",
+   "empty": "數據擷取中，請至網站核心數據頁查看最新狀態。"
+  },
+  {
+   "no": "06",
+   "title": "金融事件行事曆",
+   "calendar": [],
+   "url": "https://finance.simonhc.com/calendar/",
+   "empty": "未來 7 天沒有已排定的重點事件。"
+  },
+  {
+   "no": "07",
+   "title": "Simon 金融知識筆記",
+   "note": {
+    "title": "聯徵查詢次數也是信用紀錄的一部分",
+    "body": "短期內密集申請貸款或信用卡，被查詢紀錄會增加。先算清楚需求再申請，比到處詢價更不傷信用。",
+    "article": "jcic-credit-report",
+    "author": "編輯部"
+   }
+  },
+  {
+   "no": "08",
+   "title": "金融槓桿風險提醒",
+   "note": {
+    "title": "利率上升 1 個百分點，月付增加多少？",
+    "body": "機動利率借款的月付會跟著利率走。用壓力測試看月付占收入比例是否仍在可承受範圍。",
+    "url": "https://finance.simonhc.com/tools/rate-stress/"
+   }
+  },
+  {
+   "no": "09",
+   "title": "今日小測驗",
+   "quiz": {
+    "id": "q-sme",
+    "article": "sme-loan",
+    "q": "中小企業擔保品不足時，銀行可以向哪個機構申請信用保證？",
+    "options": [
+     "中小企業信用保證基金",
+     "中央存款保險公司",
+     "財團法人金融聯合徵信中心"
+    ],
+    "answer": 0,
+    "explain": "中小企業信用保證基金提供保證，分擔銀行的授信風險，幫助擔保品不足但具發展潛力的企業取得融資。"
+   }
+  }
+ ],
+ "built_at": "2026-12-23T05:08:20+08:00",
+ "web_url": "https://finance.simonhc.com/newsletter/2026-12-23/",
+ "event_ids": [],
+ "cover": {
+  "asset_id": "in-bridge-rain",
+  "url": "https://finance.simonhc.com/media/insurance/in-bridge-rain-97a90a5e-960.jpg",
+  "alt": "雨雪中撐傘走過橋上的行人剪影（黑白）",
+  "credit": "Thomas Leuthard from Hünenberg See, Switzerland／Wikimedia Commons／CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Guy_with_an_umbrella_battling_rain_and_snow_on_a_bridge.jpg"
+ },
+ "og_image": "https://finance.simonhc.com/social/og/newsletter-2026-12-23.jpg",
+ "html": "<!DOCTYPE html><html lang=\"zh-Hant-TW\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Simon 金融早報 第 12 期｜今日知識專題：家庭財務壓力測試：收入中斷、利率上升、資產下跌三種情境怎麼算</title></head>\n<body style=\"margin:0;background:#F4F6F9;font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',Arial,sans-serif;color:#1B2533;line-height:1.7;font-size:15px\">\n<div style=\"display:none;max-height:0;overflow:hidden\">Simon 金融早報 第 12 期｜今日知識專題：家庭財務壓力測試：收入中斷、利率上升、資產下跌三種情境怎麼算</div>\n<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\"><tr><td align=\"center\" style=\"padding:16px 8px\">\n<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"max-width:640px;background:#FFFFFF;border-radius:10px;overflow:hidden\">\n<tr><td style=\"background:#10243A;padding:20px 24px;border-bottom:3px solid #B89B62\"><div style=\"color:#B89B62;font-weight:700;font-size:13px;letter-spacing:3px\">SIMON FINANCE DAILY</div><div style=\"color:#FFFFFF;font-size:22px;font-weight:700\">Simon 金融早報</div><div style=\"color:#C9D3E0;font-size:13px\">2026 年 12 月 23 日（三）・第 12 期・<a href=\"https://finance.simonhc.com/newsletter/2026-12-23/\" style=\"color:#FFFFFF\">網頁版</a></div></td></tr>\n<tr><td style=\"padding:0\"><a href=\"https://finance.simonhc.com/newsletter/2026-12-23/\"><img src=\"https://finance.simonhc.com/media/insurance/in-bridge-rain-97a90a5e-960.jpg\" width=\"640\" alt=\"雨雪中撐傘走過橋上的行人剪影（黑白）\" style=\"display:block;width:100%;max-width:640px;height:auto;border:0\"></a><div style=\"padding:4px 24px 0;color:#8A94A3;font-size:11px\">封面圖片：Thomas Leuthard from Hünenberg See, Switzerland／Wikimedia Commons／CC BY 2.0</div></td></tr><tr><td style=\"padding:18px 24px;border-top:1px solid #DCE2EA\"><div style=\"color:#7A6331;font-weight:700;font-size:12px;letter-spacing:2px\">01</div><h2 style=\"margin:2px 0 10px;font-size:18px;color:#10243A\">每日融資知識</h2><p style=\"margin:0 0 6px\"><b>家庭財務壓力測試：收入中斷、利率上升、資產下跌三種情境怎麼算</b>（金融風險教育）</p><ul style=\"margin:0 0 8px;padding-left:20px\"><li>壓力測試不是預測，而是假設壞事發生，檢查現金流與資產能不能撐住。</li><li>三個基本情境：收入中斷、利率上升、資產價格下跌，最後要測「同時發生」。</li><li>收入中斷看每月缺口與緊急預備金可撐幾個月；利率上升看月付增加多少。</li></ul><div style=\"background:#F4F6F9;border-radius:6px;padding:10px 12px;margin:0 0 8px\"><b style=\"font-size:13px;color:#7A6331\">數字案例</b><br><span style=\"font-size:14px\">假設家庭在不同壓力情境下的每月現金流結餘</span><br>・基準：32,030 元<br>・收入中斷：-37,970 元<br>・利率上升 1%：26,753 元<br><span style=\"color:#5A6675;font-size:12px\">假設稅後月收入 12 萬元（收入中斷時剩 5 萬元）、生活支出 5 萬元、房貸 1,000 萬元 30 年本息平均攤還，利率由 2.2% 升至 3.2%；資產下跌情境不影響當月現金流。</span></div><p style=\"margin:0 0 6px;font-size:13px;color:#5A6675\">官方依據：<a href=\"https://www.cbc.gov.tw/dl-227206-9d7d6b6c3ff8422e92fe0499a5e8bb8c.html\" style=\"color:#2457A6\">中央銀行｜金融穩定報告（115 年 5 月）家庭部門</a>、<a href=\"https://www.cbc.gov.tw/tw/cp-899-191320-e001b-1.html\" style=\"color:#2457A6\">中央銀行｜金融穩定報告（115 年 5 月）目次與全文</a></p><a href=\"https://finance.simonhc.com/articles/stress-test/\" style=\"color:#2457A6\">閱讀 3 分鐘完整圖文 →</a></td></tr><tr><td style=\"padding:18px 24px;border-top:1px solid #DCE2EA\"><div style=\"color:#7A6331;font-weight:700;font-size:12px;letter-spacing:2px\">02</div><h2 style=\"margin:2px 0 10px;font-size:18px;color:#10243A\">每日一種融資工具</h2><p style=\"margin:0 0 6px\"><b>微型創業鳳凰貸款（Phoenix Micro-startup Loan）</b></p><p style=\"margin:0\">勞動部推動的微型創業貸款，對象與條件依勞動部公告。 契約類型：企業授信（借款、保證、票據或應收帳款相關）。主要風險：營收波動、負責人連帶保證、續約風險。</p><p style=\"margin:6px 0 0\"><a href=\"https://finance.simonhc.com/instruments/phoenix-loan/\" style=\"color:#2457A6;font-size:13px\">看完整說明與試算 →</a></p></td></tr><tr><td style=\"padding:18px 24px;border-top:1px solid #DCE2EA\"><div style=\"color:#7A6331;font-weight:700;font-size:12px;letter-spacing:2px\">03</div><h2 style=\"margin:2px 0 10px;font-size:18px;color:#10243A\">全球金融政策</h2><p style=\"color:#5A6675\">今天沒有新的已查證重大官方公告，本期以已查證的金融教育專題為主。</p></td></tr><tr><td style=\"padding:18px 24px;border-top:1px solid #DCE2EA\"><div style=\"color:#7A6331;font-weight:700;font-size:12px;letter-spacing:2px\">04</div><h2 style=\"margin:2px 0 10px;font-size:18px;color:#10243A\">台灣金融政策</h2><p style=\"color:#5A6675\">過去 24 小時沒有新的已查證台灣金融政策公告。</p></td></tr><tr><td style=\"padding:18px 24px;border-top:1px solid #DCE2EA\"><div style=\"color:#7A6331;font-weight:700;font-size:12px;letter-spacing:2px\">05</div><h2 style=\"margin:2px 0 10px;font-size:18px;color:#10243A\">資金成本觀測站</h2><ul style=\"margin:0;padding-left:20px\"><li>美國聯邦基金目標利率區間：4.00%–4.25%（自 2026-12-10 起適用）</li><li>美國 10 年期公債殖利率：5.02%（資料期間 2026-12-21）</li><li>美債 10 年減 2 年利差：+0.16 個百分點（資料期間 2026-12-21）</li><li>台灣央行重貼現率：2.125%（自 2026-12-18 起適用）</li><li>五大銀行新承做購屋貸款利率：2.357%（資料期間 2026-11）</li><li>台灣金融業隔夜拆款利率（月均）：0.811%（資料期間 2026-10）</li><li>台灣 M2 貨幣總計數年增率：7.11%（資料期間 2026-10）</li><li>美元兌新台幣匯率：33.120（資料期間 2026-12-22）</li></ul><p style=\"margin:8px 0 0\"><a href=\"https://finance.simonhc.com/data/\" style=\"color:#2457A6;font-size:13px\">看歷史圖表與資料來源 →</a></p></td></tr><tr><td style=\"padding:18px 24px;border-top:1px solid #DCE2EA\"><div style=\"color:#7A6331;font-weight:700;font-size:12px;letter-spacing:2px\">06</div><h2 style=\"margin:2px 0 10px;font-size:18px;color:#10243A\">金融事件行事曆</h2><p style=\"color:#5A6675\">未來 7 天沒有已排定的重點事件。</p></td></tr><tr><td style=\"padding:18px 24px;border-top:1px solid #DCE2EA\"><div style=\"color:#7A6331;font-weight:700;font-size:12px;letter-spacing:2px\">07</div><h2 style=\"margin:2px 0 10px;font-size:18px;color:#10243A\">Simon 金融知識筆記</h2><p style=\"margin:0 0 6px\"><b>聯徵查詢次數也是信用紀錄的一部分</b></p><p style=\"margin:0\">短期內密集申請貸款或信用卡，被查詢紀錄會增加。先算清楚需求再申請，比到處詢價更不傷信用。</p><p style=\"margin:6px 0 0\"><a href=\"https://finance.simonhc.com/articles/jcic-credit-report/\" style=\"color:#2457A6;font-size:13px\">延伸閱讀 →</a></p></td></tr><tr><td style=\"padding:18px 24px;border-top:1px solid #DCE2EA\"><div style=\"color:#7A6331;font-weight:700;font-size:12px;letter-spacing:2px\">08</div><h2 style=\"margin:2px 0 10px;font-size:18px;color:#10243A\">金融槓桿風險提醒</h2><p style=\"margin:0 0 6px\"><b>利率上升 1 個百分點，月付增加多少？</b></p><p style=\"margin:0\">機動利率借款的月付會跟著利率走。用壓力測試看月付占收入比例是否仍在可承受範圍。</p><p style=\"margin:6px 0 0\"><a href=\"https://finance.simonhc.com/tools/rate-stress/\" style=\"color:#2457A6;font-size:13px\">看完整說明與試算 →</a></p></td></tr><tr><td style=\"padding:18px 24px;border-top:1px solid #DCE2EA\"><div style=\"color:#7A6331;font-weight:700;font-size:12px;letter-spacing:2px\">09</div><h2 style=\"margin:2px 0 10px;font-size:18px;color:#10243A\">今日小測驗</h2><p style=\"margin:0 0 6px\"><b>中小企業擔保品不足時，銀行可以向哪個機構申請信用保證？</b></p><ol type=\"A\" style=\"margin:0 0 10px;padding-left:22px\"><li>中小企業信用保證基金</li><li>中央存款保險公司</li><li>財團法人金融聯合徵信中心</li></ol><p style=\"margin:0;color:#5A6675;font-size:13px\">答案：A。中小企業信用保證基金提供保證，分擔銀行的授信風險，幫助擔保品不足但具發展潛力的企業取得融資。</p></td></tr>\n<tr><td style=\"padding:18px 24px;background:#F4F6F9;color:#5A6675;font-size:12px;line-height:1.6\">本電子報僅供金融教育參考，不構成投資、貸款、保險或稅務建議；不推薦個股、不銷售金融商品。內容經自動查證規則篩選，涉及政策變更者須經人工審核後才收錄。<br>\n你收到這封信是因為你在 finance.simonhc.com 訂閱並完成 Email 確認。<a href=\"{{PREFS_URL}}\" style=\"color:#2457A6\">訂閱偏好設定</a>｜<a href=\"{{UNSUB_URL}}\" style=\"color:#2457A6\">一鍵取消訂閱</a>｜<a href=\"https://finance.simonhc.com/privacy/\" style=\"color:#2457A6\">隱私權政策</a><br>\n營運主體：{{OPERATOR}}｜聯絡：{{CONTACT}}</td></tr>\n</table></td></tr></table></body></html>",
+ "text": "Simon 金融早報｜第 12 期｜2026-12-23\n網頁版：https://finance.simonhc.com/newsletter/2026-12-23/\n\n【01 每日融資知識】\n家庭財務壓力測試：收入中斷、利率上升、資產下跌三種情境怎麼算\n・壓力測試不是預測，而是假設壞事發生，檢查現金流與資產能不能撐住。\n・三個基本情境：收入中斷、利率上升、資產價格下跌，最後要測「同時發生」。\n・收入中斷看每月缺口與緊急預備金可撐幾個月；利率上升看月付增加多少。\n數字案例：假設家庭在不同壓力情境下的每月現金流結餘\n  ・基準：32,030 元\n  ・收入中斷：-37,970 元\n  ・利率上升 1%：26,753 元\n官方依據：中央銀行｜金融穩定報告（115 年 5 月）家庭部門 https://www.cbc.gov.tw/dl-227206-9d7d6b6c3ff8422e92fe0499a5e8bb8c.html\n官方依據：中央銀行｜金融穩定報告（115 年 5 月）目次與全文 https://www.cbc.gov.tw/tw/cp-899-191320-e001b-1.html\nhttps://finance.simonhc.com/articles/stress-test/\n\n【02 每日一種融資工具】\n微型創業鳳凰貸款（Phoenix Micro-startup Loan）\n勞動部推動的微型創業貸款，對象與條件依勞動部公告。 契約類型：企業授信（借款、保證、票據或應收帳款相關）。主要風險：營收波動、負責人連帶保證、續約風險。\nhttps://finance.simonhc.com/instruments/phoenix-loan/\n\n【03 全球金融政策】\n今天沒有新的已查證重大官方公告，本期以已查證的金融教育專題為主。\n\n【04 台灣金融政策】\n過去 24 小時沒有新的已查證台灣金融政策公告。\n\n【05 資金成本觀測站】\n・美國聯邦基金目標利率區間：4.00%–4.25%（自 2026-12-10 起適用）\n・美國 10 年期公債殖利率：5.02%（資料期間 2026-12-21）\n・美債 10 年減 2 年利差：+0.16 個百分點（資料期間 2026-12-21）\n・台灣央行重貼現率：2.125%（自 2026-12-18 起適用）\n・五大銀行新承做購屋貸款利率：2.357%（資料期間 2026-11）\n・台灣金融業隔夜拆款利率（月均）：0.811%（資料期間 2026-10）\n・台灣 M2 貨幣總計數年增率：7.11%（資料期間 2026-10）\n・美元兌新台幣匯率：33.120（資料期間 2026-12-22）\n\n【06 金融事件行事曆】\n未來 7 天沒有已排定的重點事件。\n\n【07 Simon 金融知識筆記】\n聯徵查詢次數也是信用紀錄的一部分\n短期內密集申請貸款或信用卡，被查詢紀錄會增加。先算清楚需求再申請，比到處詢價更不傷信用。\n\n【08 金融槓桿風險提醒】\n利率上升 1 個百分點，月付增加多少？\n機動利率借款的月付會跟著利率走。用壓力測試看月付占收入比例是否仍在可承受範圍。\nhttps://finance.simonhc.com/tools/rate-stress/\n\n【09 今日小測驗】\n中小企業擔保品不足時，銀行可以向哪個機構申請信用保證？\n  A. 中小企業信用保證基金\n  B. 中央存款保險公司\n  C. 財團法人金融聯合徵信中心\n答案：A。中小企業信用保證基金提供保證，分擔銀行的授信風險，幫助擔保品不足但具發展潛力的企業取得融資。\n\n——\n僅供金融教育參考，不構成投資、貸款、保險或稅務建議。\n訂閱偏好：{{PREFS_URL}}\n取消訂閱：{{UNSUB_URL}}\n營運主體：{{OPERATOR}}｜聯絡：{{CONTACT}}",
+ "precheck": {
+  "at": "2026-12-23T05:08:20+08:00",
+  "ok": true,
+  "errors": [],
+  "links": 9
+ }
+}
