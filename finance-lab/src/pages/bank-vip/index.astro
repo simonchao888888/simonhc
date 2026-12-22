@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Picture from '../../components/Picture.astro';
-import { banks, doc, GROUPS, STATUS_ZH, KEYS, thr, watch, watchUpdated, BENEFIT_VIEWS, EVENT_ZH, eventState } from '../../lib/banks';
+import { banks, doc, GROUPS, STATUS_ZH, disclosure, KEYS, thr, watch, watchUpdated, BENEFIT_VIEWS, EVENT_ZH, eventState } from '../../lib/banks';
 import SourceReference from '../../components/v9/SourceReference.astro';
 import RiskDisclosure from '../../components/v9/RiskDisclosure.astro';
 import { credit } from '../../lib/media';
@@ -14,7 +14,7 @@ const verifiedFields = banks.reduce((n, b) => n + Object.values(b.fields).filter
 const verifiedBanks = banks.filter((b) => Object.values(b.fields).some((v: any) => v?.verified)).length;
 const photo = catPhoto('vip');
 const rows = banks.map((b) => ({
-  id: b.id, name: b.name, code: b.code, group: b.group, status: b.status, entry: b.vip.entry_wan, program: b.vip.program ?? '', benefits: b.vip.benefits_summary ?? '', note: b.vip.note ?? '',
+  id: b.id, name: b.name, code: b.code, group: b.group, status: b.status, disc: disclosure(b), entry: b.vip.entry_wan, program: b.vip.program ?? '', benefits: b.vip.benefits_summary ?? '', note: b.vip.note ?? '',
   source: b.vip.source, website: b.website, k: Object.fromEntries(Object.entries(KEYS).map(([k, re]) => [k, re.test(`${b.vip.program ?? ''} ${b.vip.benefits_summary ?? ''}`)])), events: b.events,
   watch: watch[b.id]?.status ?? null,
 }));
@@ -53,7 +53,7 @@ const ld = { '@context': 'https://schema.org', '@type': 'Dataset', name: '全台
     <div class="v9-compare" id="compare"><strong>並排比較（最多 4 家）</strong><p>請在下方勾選銀行。比較公開條件，非申請資格判定。</p></div>
     <div class="v9-table-wrap" tabindex="0" aria-label="銀行比較表，可橫向捲動">
       <table><thead><tr><th>比較</th><th>銀行</th><th>已查入門門檻</th><th>公開方案／級距</th><th>公開權益／注意事項</th><th>官方來源</th></tr></thead><tbody id="rows">
-        {rows.map((b) => <tr><td><input type="checkbox" data-id={b.id} aria-label={`比較${b.name}`} /></td><td><b><a href={`/bank-vip/${b.id}/`}>{b.name}</a></b><br /><span class="v9-tag">{b.group}</span> <small>{b.code}</small></td><td class="v9-num">{b.entry == null ? '待查' : `${b.entry.toLocaleString()} 萬`}</td><td>{b.program || '尚未取得公開方案'}</td><td>{b.benefits || '尚未查得公開資訊'}<br /><small style="color:var(--muted)">{b.note}</small></td><td><a href={b.source || b.website} rel="noopener external" target="_blank">{b.source ? '官方資料' : '官方網站'} ↗</a><br /><span class={`v9-tag ${STATUS_ZH[b.status][0]}`}>{STATUS_ZH[b.status][1]}</span></td></tr>)}
+        {rows.map((b) => <tr><td><input type="checkbox" data-id={b.id} aria-label={`比較${b.name}`} /></td><td><b><a href={`/bank-vip/${b.id}/`}>{b.name}</a></b><br /><span class="v9-tag">{b.group}</span> <small>{b.code}</small></td><td class="v9-num">{b.entry == null ? '待查' : `${b.entry.toLocaleString()} 萬`}</td><td>{b.program || '尚未取得公開方案'}</td><td>{b.benefits || '尚未查得公開資訊'}<br /><small style="color:var(--muted)">{b.note}</small></td><td><a href={b.source || b.website} rel="noopener external" target="_blank">{b.source ? '官方資料' : '官方網站'} ↗</a><br /><span class={`v9-tag ${b.disc[0]}`}>{b.disc[1]}</span></td></tr>)}
       </tbody></table>
     </div>
     <p class="v9-note">名錄基準：<a href={doc.roster_basis} rel="noopener external" target="_blank">中央存款保險公司 2026/11/30 要保機構名單</a>（不含郵政；另列中國輸出入銀行為政策性銀行）。分行與本國法人分開列；列入名錄不代表該行提供個人 VIP。未查全、過期或條件不明的內容不得當成現行優惠。官方來源每日自動檢查是否變動{watchUpdated ? `（最近一次 ${fmtDT(watchUpdated)}）` : ''}，變動後需重新人工查證。</p>

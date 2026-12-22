@@ -187,8 +187,8 @@
       "status_label": "部分官方資料",
       "checked": "2026-12-22",
       "vip": {
-        "program": "財富管理貴賓",
-        "entry_wan": null,
+        "program": "白金貴賓戶1000萬／貴賓戶300萬／潛力貴賓戶",
+        "entry_wan": 300,
         "benefits_summary": "公開客戶權益手冊；逐級優惠待核",
         "note": "手冊版本及級距待核",
         "source": "https://www.tcb-bank.com.tw/-/media/files/personal-banking/wealth/annoucement/manual1.pdf"
@@ -278,8 +278,8 @@
       "status_label": "部分官方資料",
       "checked": "2026-12-22",
       "vip": {
-        "program": "第一／菁英／專業／鑽石／瑰璽等",
-        "entry_wan": null,
+        "program": "第一／菁英／尊榮／鑽石／璀璨理財戶（另有精彩／樂活／逸品家庭）",
+        "entry_wan": 300,
         "benefits_summary": "2026年度權益表含國外匯款優惠及家庭級別",
         "note": "需逐級讀取官方PDF及核對有效期",
         "source": "https://wealth.firstbank.com.tw/-/media/fcb/files/promotion/announcement/management-vip/2026vip.pdf"
@@ -592,8 +592,8 @@
       "status_label": "部分官方資料",
       "checked": "2026-12-22",
       "vip": {
-        "program": "財富管理貴賓",
-        "entry_wan": null,
+        "program": "優先理財100萬／貴賓理財300萬／VVIP 3000萬",
+        "entry_wan": 100,
         "benefits_summary": "近三月平均資產及近一年理財貢獻度；轉帳及基金費用優惠",
         "note": "級距與2026版本待核",
         "source": "https://fund.scsb.com.tw/CustomerFile/html/vip-client-rights.html"
@@ -934,13 +934,48 @@
         "private_banking": null,
         "family_trust": null,
         "succession": null,
-        "interbank_transfer": null,
-        "interbank_atm": null,
+        "interbank_transfer": {
+          "value": "國內自動化通路跨行轉帳每月免手續費：黃金 10／白金 15／鑽石 50 次",
+          "tier": "黃金／白金／鑽石",
+          "limit": "10／15／50 次／月",
+          "source": "https://www.cathaybk.com.tw/cathaybk/-/media/3a22a50e20e0478ab734626c02cc86a5.pdf",
+          "checked": "2026-12-22",
+          "verified": true
+        },
+        "interbank_atm": {
+          "value": "國內 ATM 跨行提款每月免手續費：黃金 20／白金 30／鑽石 50 次（當月 6 日至次月 5 日）",
+          "tier": "黃金／白金／鑽石",
+          "limit": "20／30／50 次／月",
+          "source": "https://www.cathaybk.com.tw/cathaybk/-/media/3a22a50e20e0478ab734626c02cc86a5.pdf",
+          "checked": "2026-12-22",
+          "verified": true
+        },
         "remittance": null,
-        "overseas_remittance": null,
-        "priority_counter": null,
+        "overseas_remittance": {
+          "value": "國內外匯款手續費及郵電費優惠每月：黃金 3／白金 4／鑽石 5 次",
+          "tier": "黃金／白金／鑽石",
+          "limit": null,
+          "source": "https://www.cathaybk.com.tw/cathaybk/-/media/3a22a50e20e0478ab734626c02cc86a5.pdf",
+          "checked": "2026-12-22",
+          "verified": true
+        },
+        "priority_counter": {
+          "value": "臨櫃 11 項交易手續費優惠每月：黃金 3／白金 4／鑽石 5 次；分行與客服優先服務",
+          "tier": "黃金／白金／鑽石",
+          "limit": null,
+          "source": "https://www.cathaybk.com.tw/cathaybk/-/media/3a22a50e20e0478ab734626c02cc86a5.pdf",
+          "checked": "2026-12-22",
+          "verified": true
+        },
         "dedicated_service": null,
-        "safe_box": null,
+        "safe_box": {
+          "value": "保管箱租金每年一箱：黃金 7 折／白金 5 折／鑽石 3 折，單次減免上限 1,500 元",
+          "tier": "黃金／白金／鑽石",
+          "limit": null,
+          "source": "https://www.cathaybk.com.tw/cathaybk/-/media/3a22a50e20e0478ab734626c02cc86a5.pdf",
+          "checked": "2026-12-22",
+          "verified": true
+        },
         "airport_transfer": null,
         "airport_lounge": null,
         "golf": null,
@@ -960,10 +995,10 @@
         },
         {
           "date": "2026-12-22",
-          "change": "逐項核對官方頁面：官方 VIP 頁：門檻、三個月平均、資產認列已核對；手續費次數在權益手冊，尚未逐項核對"
+          "change": "逐項核對官方頁面：官方 VIP 頁與貴賓權益手冊：門檻、三個月平均、資產認列、跨提跨轉、匯款、臨櫃與保管箱已核對"
         }
       ],
-      "status_note": "4 個欄位已逐項核對官方頁面；其餘欄位尚未查得"
+      "status_note": "9 個欄位已逐項核對官方頁面；其餘欄位尚未查得"
     },
     {
       "id": "016",
@@ -1657,7 +1692,7 @@
       "status_label": "待查",
       "checked": "2026-12-22",
       "vip": {
-        "program": null,
+        "program": "仟萬尊爵／尊榮理財／貴賓理財（各級資產門檻未公開）",
         "entry_wan": null,
         "benefits_summary": null,
         "note": "僅列名錄；尚未查證是否有台灣個人VIP方案",
@@ -1920,8 +1955,22 @@
         "private_banking": null,
         "family_trust": null,
         "succession": null,
-        "interbank_transfer": null,
-        "interbank_atm": null,
+        "interbank_transfer": {
+          "value": "跨行提款與轉帳合併計算，每月 50 次內免手續費",
+          "tier": "卓越理財",
+          "limit": "50 次／月",
+          "source": "https://www.hsbc.com.tw/content/dam/hsbc/tw/docs/help/tariffs-banking-services.pdf",
+          "checked": "2026-12-22",
+          "verified": true
+        },
+        "interbank_atm": {
+          "value": "卓越理財帳戶跨行提款／轉帳／他行 ATM 行內互轉合計每月 50 次內免手續費，第 51 次起收費",
+          "tier": "卓越理財",
+          "limit": "50 次／月",
+          "source": "https://www.hsbc.com.tw/content/dam/hsbc/tw/docs/help/tariffs-banking-services.pdf",
+          "checked": "2026-12-22",
+          "verified": true
+        },
         "remittance": null,
         "overseas_remittance": null,
         "priority_counter": {
@@ -1967,10 +2016,10 @@
         },
         {
           "date": "2026-12-22",
-          "change": "逐項核對官方頁面：官方卓越尊尚頁：門檻、資產定義、臨櫃與機場接送已核對；ATM 次數頁面未列"
+          "change": "逐項核對官方頁面：官方卓越尊尚頁：門檻、資產定義、臨櫃、機場接送與收費標準之跨提跨轉次數已核對"
         }
       ],
-      "status_note": "6 個欄位已逐項核對官方頁面；其餘欄位尚未查得"
+      "status_note": "8 個欄位已逐項核對官方頁面；其餘欄位尚未查得"
     },
     {
       "id": "101",
@@ -1983,8 +2032,8 @@
       "status_label": "待查",
       "checked": "2026-12-22",
       "vip": {
-        "program": null,
-        "entry_wan": null,
+        "program": "瑞享30萬／瑞豐100萬／瑞富300萬／瑞鑫1000萬",
+        "entry_wan": 30,
         "benefits_summary": null,
         "note": "僅列名錄；尚未查證是否有台灣個人VIP方案",
         "source": "https://www.taipeistarbank.com.tw/Wealth/VIPCustomerBenefits"
@@ -2164,8 +2213,8 @@
       "status_label": "部分官方資料",
       "checked": "2026-12-22",
       "vip": {
-        "program": "財管貴賓／家庭會員",
-        "entry_wan": null,
+        "program": "貴賓會員100萬（更高級別門檻須洽理專）",
+        "entry_wan": 100,
         "benefits_summary": "跨行提款及轉帳優惠、生日活動、家庭會員",
         "note": "級距、次數及合併時程待核",
         "source": "https://www.skbank.com.tw/WM-mbship_w1/"
@@ -2402,8 +2451,8 @@
       "status_label": "待查",
       "checked": "2026-12-22",
       "vip": {
-        "program": null,
-        "entry_wan": null,
+        "program": "貴賓100萬／尊榮300萬／鑽石500萬",
+        "entry_wan": 100,
         "benefits_summary": null,
         "note": "僅列名錄；尚未查證是否有台灣個人VIP方案",
         "source": "https://www.bop.com.tw/api/ArticleFile/69a10ca5-a444-4e50-a413-5130657bed7d"
@@ -2923,10 +2972,38 @@
         "private_banking": null,
         "family_trust": null,
         "succession": null,
-        "interbank_transfer": null,
-        "interbank_atm": null,
-        "remittance": null,
-        "overseas_remittance": null,
+        "interbank_transfer": {
+          "value": "跨行提款與轉帳合併計算：永聚 20／永富 50／永傳 100 次",
+          "tier": "永聚／永富／永傳",
+          "limit": "20／50／100 次／月",
+          "source": "https://bank.sinopac.com/sinopacBT/webevents/wealth_vip/member-01.html",
+          "checked": "2026-12-22",
+          "verified": true
+        },
+        "interbank_atm": {
+          "value": "國內自動化通路跨行提款／轉帳合併每月免手續費：永聚 20／永富 50／永傳 100 次（當月 16 日至次月 15 日）",
+          "tier": "永聚／永富／永傳",
+          "limit": "20／50／100 次／月",
+          "source": "https://bank.sinopac.com/sinopacBT/webevents/wealth_vip/member-01.html",
+          "checked": "2026-12-22",
+          "verified": true
+        },
+        "remittance": {
+          "value": "臨櫃國內匯款每月免手續費：永聚 3／永富 10／永傳 30 次",
+          "tier": "永聚／永富／永傳",
+          "limit": null,
+          "source": "https://bank.sinopac.com/sinopacBT/webevents/wealth_vip/member-01.html",
+          "checked": "2026-12-22",
+          "verified": true
+        },
+        "overseas_remittance": {
+          "value": "國外匯入無限次免手續費；國外匯出每年免手續費：永聚 3／永富 5／永傳 10 次",
+          "tier": "永聚／永富／永傳",
+          "limit": null,
+          "source": "https://bank.sinopac.com/sinopacBT/webevents/wealth_vip/member-01.html",
+          "checked": "2026-12-22",
+          "verified": true
+        },
         "priority_counter": null,
         "dedicated_service": null,
         "safe_box": null,
@@ -2949,10 +3026,10 @@
         },
         {
           "date": "2026-12-22",
-          "change": "逐項核對官方頁面：官方 VIP 頁：門檻與連續 2 個月計算已核對；各級手續費數字頁面未列"
+          "change": "逐項核對官方頁面：官方永聚／永富／永傳頁（2026 年權益）：門檻、2 個月計算與跨提跨轉、匯款次數已核對"
         }
       ],
-      "status_note": "3 個欄位已逐項核對官方頁面；其餘欄位尚未查得"
+      "status_note": "7 個欄位已逐項核對官方頁面；其餘欄位尚未查得"
     },
     {
       "id": "808",
@@ -3098,8 +3175,8 @@
       "status_label": "部分官方資料",
       "checked": "2026-12-22",
       "vip": {
-        "program": "金采／白金／菁英",
-        "entry_wan": null,
+        "program": "菁英100萬／金采300萬／白金1000萬／鑽石3000萬／私人銀行1億",
+        "entry_wan": 100,
         "benefits_summary": "級別優惠；生日月重認定，卡片權益另有條件",
         "note": "完整級距待核",
         "source": "https://www.kgibank.com.tw/webpages/wealth-management/index.html"
@@ -3460,8 +3537,8 @@
       "status_label": "部分官方資料",
       "checked": "2026-12-22",
       "vip": {
-        "program": "富級／尊級／家庭理財",
-        "entry_wan": null,
+        "program": "富級10萬（尊級、富貴傳家門檻未公開）",
+        "entry_wan": 10,
         "benefits_summary": "官網分級服務，開戶約定書與會員級距須分開",
         "note": "門檻定義不宜混用，待核",
         "source": "https://www.entiebank.com.tw/EntieWebMigrateFiles/wealth/VIP/index-page1.html"
@@ -3635,10 +3712,31 @@
         "private_banking": null,
         "family_trust": null,
         "succession": null,
-        "interbank_transfer": null,
-        "interbank_atm": null,
+        "interbank_transfer": {
+          "value": "櫃檯帳務服務（含自動化跨行轉帳）每月免手續費：臻富 99／傳富 66／鼎富 33／首富 22／創富 1 筆",
+          "tier": "臻富／傳富／鼎富／首富／創富",
+          "limit": "1–99 筆／月",
+          "source": "https://service.ctbcbank.com/FAQ/Page01?kmid=4703",
+          "checked": "2026-12-22",
+          "verified": true
+        },
+        "interbank_atm": {
+          "value": "ATM 跨行提領每月免手續費：臻富／傳富／鼎富／首富 99 筆，創富 5 筆",
+          "tier": "臻富／傳富／鼎富／首富／創富",
+          "limit": "5–99 筆／月",
+          "source": "https://service.ctbcbank.com/FAQ/Page01?kmid=4703",
+          "checked": "2026-12-22",
+          "verified": true
+        },
         "remittance": null,
-        "overseas_remittance": null,
+        "overseas_remittance": {
+          "value": "首富家以上免收國外 ATM 提款手續費每筆 70 元（2024/1/20 起）；創富家無此減免",
+          "tier": "首富家以上",
+          "limit": null,
+          "source": "https://service.ctbcbank.com/FAQ/Page01?kmid=4703",
+          "checked": "2026-12-22",
+          "verified": true
+        },
         "priority_counter": null,
         "dedicated_service": null,
         "safe_box": null,
@@ -3661,10 +3759,10 @@
         },
         {
           "date": "2026-12-22",
-          "change": "逐項核對官方頁面：官方常見問題：五級門檻、6 週最低餘額、貸款 40% 加計、家庭會員已核對；費用權益頁面未列"
+          "change": "逐項核對官方頁面：官方常見問題：五級門檻、6 週最低餘額、貸款 40% 加計、家庭會員與手續費減免筆數已核對"
         }
       ],
-      "status_note": "5 個欄位已逐項核對官方頁面；其餘欄位尚未查得"
+      "status_note": "8 個欄位已逐項核對官方頁面；其餘欄位尚未查得"
     },
     {
       "id": "823",
@@ -3829,8 +3927,8 @@
       "status_label": "待查",
       "checked": "2026-12-22",
       "vip": {
-        "program": null,
-        "entry_wan": null,
+        "program": "快樂會員：基礎／進階／尊榮5萬／VIP 50萬／超級VIP 100萬",
+        "entry_wan": 5,
         "benefits_summary": null,
         "note": "僅列名錄；尚未查證是否有台灣個人VIP方案",
         "source": "https://www.rakuten-bank.com.tw/portal/product/happy-program"

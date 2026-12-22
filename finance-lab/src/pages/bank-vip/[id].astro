@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { banks, STATUS_ZH, FIELD_GROUPS, thr, watch, doc, eventState, EVENT_ZH } from '../../lib/banks';
+import { banks, STATUS_ZH, disclosure, FIELD_GROUPS, thr, watch, doc, eventState, EVENT_ZH } from '../../lib/banks';
 import SourceReference from '../../components/v9/SourceReference.astro';
 import RiskDisclosure from '../../components/v9/RiskDisclosure.astro';
 import { fmtDT } from '../../lib/data';
@@ -16,7 +16,7 @@ const WZ: Record<string, string> = { unchanged: '官方頁面無變動', changed
       <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><span class={`v9-tag ${st[0]}`}>{st[1]}</span><span class="v9-tag">查證日期 {b.checked}</span>{w && <span class={`v9-tag ${w.status === 'changed' ? 'warn' : w.status === 'error' ? 'off' : 'ok'}`}>每日監測：{WZ[w.status] ?? w.status}（{fmtDT(w.checked_at)}）</span>}</div>
       <div class="v9-compare-grid">
         <article><h3>公開入門門檻</h3><b class="v9-num">{thr(b)}</b></article>
-        <article><h3>方案／會員等級</h3><p>{b.vip.program ?? '尚未取得公開方案'}</p></article>
+        <article><h3>方案／會員等級</h3><p>{b.vip.program ?? '尚未取得公開方案'}</p><p><span class={`v9-tag ${disclosure(b)[0]}`}>{disclosure(b)[1]}</span></p></article>
         <article><h3>公開權益摘要</h3><p>{b.vip.benefits_summary ?? '尚未查得公開資訊'}</p></article>
         <article><h3>注意事項</h3><p>{b.vip.note ?? '—'}</p></article>
       </div>
