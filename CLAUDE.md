@@ -21,9 +21,9 @@
 - 本站非政府申請平台；不得顯示虛構案件數或把未受理的補助標成可申請。
 
 ## 室內設計（/interior/）
-- 說明、授權、回復方式：`docs/interior-v31/`。舊版備份在 `public/interior-v1/`。改版時 `js31/` 要換資料夾名（正式站快取 JS 1 小時且忽略查詢字串）。
-- 測試：`python3 -m http.server 8766 -d public` 後跑 `tests/interior-v31/ui.mjs`。
-- B5.0 測試版在 `public/interior-b50/`（說明 `docs/interior-b50/README.md`，測試 `tests/interior-b50/ui.cjs`）；未經 Simon 確認不得換掉 `/interior/`。
+- 正式版是 B5.0：說明、授權、回復方式在 `docs/interior-b50/README.md`。舊版備份：`public/interior-v31/`、`public/interior-v1/`（noindex）。
+- 正式站快取忽略查詢字串（JS 1 小時、圖片 7 天）：改 JS 要換 `b50/` 資料夾名，改圖要換 `thumbs50/`、`shots50/` 資料夾名。
+- 測試：`python3 -m http.server 8766 -d public` 後跑 `node tests/interior-b50/ui.cjs layout|edit|plan|store|upload|upload2|report|houses`。
 
 ## 不可違反
 - 不捏造案例、收益、報酬率；未知寫 null／未揭露，不填 0。企業財報不能冒充個人案例；海外報酬不能冒充台灣報酬。

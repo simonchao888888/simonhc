@@ -2,7 +2,7 @@
 //   node tests/interior-v31/ui.mjs desktop|tablet|mobile|upload|pdf|fail|other
 import { createRequire } from 'node:module'; import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path';
 const { chromium } = createRequire(import.meta.url)('playwright');
-const mode = process.argv[2], OUT = process.argv[3] || os.tmpdir(), BASE = process.env.BASE || 'http://localhost:8766/interior/', S = { desktop: [1440, 900], tablet: [768, 1024], mobile: [390, 844], upload: [1440, 900], pdf: [1440, 900], fail: [1440, 900], other: [1440, 900] }[mode];
+const mode = process.argv[2], OUT = process.argv[3] || os.tmpdir(), BASE = process.env.BASE || 'http://localhost:8766/interior-v31/', S = { desktop: [1440, 900], tablet: [768, 1024], mobile: [390, 844], upload: [1440, 900], pdf: [1440, 900], fail: [1440, 900], other: [1440, 900] }[mode];
 const b = await chromium.launch({ env: { ...process.env, LANG: 'C.UTF-8', LC_ALL: 'C.UTF-8' }, args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', ...(mode === 'fail' ? ['--disable-3d-apis'] : [])] });
 const ctx = await b.newContext({ viewport: { width: S[0], height: S[1] }, hasTouch: mode === 'mobile', acceptDownloads: true }), p = await ctx.newPage(), reqs = [], errs = []; let bad = 0;
 p.on('request', (r) => reqs.push([r.method(), r.url(), r.postData() || ''])); p.on('pageerror', (e) => errs.push(e.message)); p.on('console', (m) => m.type() === 'error' && errs.push(m.text().slice(0, 160)));
