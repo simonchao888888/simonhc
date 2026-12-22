@@ -187,8 +187,8 @@
       "status_label": "部分官方資料",
       "checked": "2026-12-22",
       "vip": {
-        "program": "財富管理貴賓",
-        "entry_wan": null,
+        "program": "白金貴賓戶1000萬／貴賓戶300萬／潛力貴賓戶",
+        "entry_wan": 300,
         "benefits_summary": "公開客戶權益手冊；逐級優惠待核",
         "note": "手冊版本及級距待核",
         "source": "https://www.tcb-bank.com.tw/-/media/files/personal-banking/wealth/annoucement/manual1.pdf"
@@ -278,8 +278,8 @@
       "status_label": "部分官方資料",
       "checked": "2026-12-22",
       "vip": {
-        "program": "第一／菁英／專業／鑽石／瑰璽等",
-        "entry_wan": null,
+        "program": "第一／菁英／尊榮／鑽石／璀璨理財戶（另有精彩／樂活／逸品家庭）",
+        "entry_wan": 300,
         "benefits_summary": "2026年度權益表含國外匯款優惠及家庭級別",
         "note": "需逐級讀取官方PDF及核對有效期",
         "source": "https://wealth.firstbank.com.tw/-/media/fcb/files/promotion/announcement/management-vip/2026vip.pdf"
@@ -592,8 +592,8 @@
       "status_label": "部分官方資料",
       "checked": "2026-12-22",
       "vip": {
-        "program": "財富管理貴賓",
-        "entry_wan": null,
+        "program": "優先理財100萬／貴賓理財300萬／VVIP 3000萬",
+        "entry_wan": 100,
         "benefits_summary": "近三月平均資產及近一年理財貢獻度；轉帳及基金費用優惠",
         "note": "級距與2026版本待核",
         "source": "https://fund.scsb.com.tw/CustomerFile/html/vip-client-rights.html"
@@ -1692,7 +1692,7 @@
       "status_label": "待查",
       "checked": "2026-12-22",
       "vip": {
-        "program": null,
+        "program": "仟萬尊爵／尊榮理財／貴賓理財（各級資產門檻未公開）",
         "entry_wan": null,
         "benefits_summary": null,
         "note": "僅列名錄；尚未查證是否有台灣個人VIP方案",
@@ -2032,8 +2032,8 @@
       "status_label": "待查",
       "checked": "2026-12-22",
       "vip": {
-        "program": null,
-        "entry_wan": null,
+        "program": "瑞享30萬／瑞豐100萬／瑞富300萬／瑞鑫1000萬",
+        "entry_wan": 30,
         "benefits_summary": null,
         "note": "僅列名錄；尚未查證是否有台灣個人VIP方案",
         "source": "https://www.taipeistarbank.com.tw/Wealth/VIPCustomerBenefits"
@@ -2213,8 +2213,8 @@
       "status_label": "部分官方資料",
       "checked": "2026-12-22",
       "vip": {
-        "program": "財管貴賓／家庭會員",
-        "entry_wan": null,
+        "program": "貴賓會員100萬（更高級別門檻須洽理專）",
+        "entry_wan": 100,
         "benefits_summary": "跨行提款及轉帳優惠、生日活動、家庭會員",
         "note": "級距、次數及合併時程待核",
         "source": "https://www.skbank.com.tw/WM-mbship_w1/"
@@ -2451,8 +2451,8 @@
       "status_label": "待查",
       "checked": "2026-12-22",
       "vip": {
-        "program": null,
-        "entry_wan": null,
+        "program": "貴賓100萬／尊榮300萬／鑽石500萬",
+        "entry_wan": 100,
         "benefits_summary": null,
         "note": "僅列名錄；尚未查證是否有台灣個人VIP方案",
         "source": "https://www.bop.com.tw/api/ArticleFile/69a10ca5-a444-4e50-a413-5130657bed7d"
@@ -3175,8 +3175,8 @@
       "status_label": "部分官方資料",
       "checked": "2026-12-22",
       "vip": {
-        "program": "金采／白金／菁英",
-        "entry_wan": null,
+        "program": "菁英100萬／金采300萬／白金1000萬／鑽石3000萬／私人銀行1億",
+        "entry_wan": 100,
         "benefits_summary": "級別優惠；生日月重認定，卡片權益另有條件",
         "note": "完整級距待核",
         "source": "https://www.kgibank.com.tw/webpages/wealth-management/index.html"
@@ -3537,8 +3537,8 @@
       "status_label": "部分官方資料",
       "checked": "2026-12-22",
       "vip": {
-        "program": "富級／尊級／家庭理財",
-        "entry_wan": null,
+        "program": "富級10萬（尊級、富貴傳家門檻未公開）",
+        "entry_wan": 10,
         "benefits_summary": "官網分級服務，開戶約定書與會員級距須分開",
         "note": "門檻定義不宜混用，待核",
         "source": "https://www.entiebank.com.tw/EntieWebMigrateFiles/wealth/VIP/index-page1.html"
@@ -3927,8 +3927,8 @@
       "status_label": "待查",
       "checked": "2026-12-22",
       "vip": {
-        "program": null,
-        "entry_wan": null,
+        "program": "快樂會員：基礎／進階／尊榮5萬／VIP 50萬／超級VIP 100萬",
+        "entry_wan": 5,
         "benefits_summary": null,
         "note": "僅列名錄；尚未查證是否有台灣個人VIP方案",
         "source": "https://www.rakuten-bank.com.tw/portal/product/happy-program"

@@ -1,6 +1,8 @@
 // V9.3 驗收：入口（桌面選單、手機選單、首頁主視覺、六大研究中心、VIP 區塊、頁尾、sitemap、站內搜尋）＋銀行 VIP 功能＋截圖
 import { chromium } from 'playwright';
 const [base, out] = process.argv.slice(2);
+import { readFileSync } from 'node:fs';
+const EXPECT_LE100 = JSON.parse(readFileSync(new URL('../../src/data/banks.json', import.meta.url))).banks.filter((x) => x.vip.entry_wan != null && x.vip.entry_wan <= 100).length;
 const b = await chromium.launch(); const R = []; const ok = (k, v, d = '') => R.push({ k, ok: !!v, d });
 const shot = async (pg, name, full = false) => pg.screenshot({ path: `${out}/${name}.png`, fullPage: full });
 for (const [w, h] of [[390, 844], [768, 1024], [1440, 900]]) {
@@ -24,7 +26,7 @@ for (const [w, h] of [[390, 844], [768, 1024], [1440, 900]]) {
   await pg.fill('#q', '國泰'); ok(`${w} 搜尋國泰`, (await pg.locator('#rows tr').count()) === 1); await pg.fill('#q', '');
   await pg.selectOption('#group', '外銀在臺分行'); ok(`${w} 篩選外銀分行`, (await pg.locator('#rows tr').count()) === 27); await pg.selectOption('#group', '');
   await pg.selectOption('#kind', 'transfer').catch(() => {}); await pg.selectOption('#kind', '');
-  await pg.selectOption('#thr', '100'); ok(`${w} 門檻 100 萬以下`, (await pg.locator('#rows tr').count()) === 4, String(await pg.locator('#rows tr').count())); await pg.selectOption('#thr', '');
+  await pg.selectOption('#thr', '100'); ok(`${w} 門檻 100 萬以下`, (await pg.locator(`#rows tr`).count()) === EXPECT_LE100, String(await pg.locator('#rows tr').count())); await pg.selectOption('#thr', '');
   for (const id of ['012', '013', '017', '822', '807']) await pg.locator(`#rows input[data-id="${id}"]`).check({ force: true }).catch(() => {});
   ok(`${w} 四家比較上限`, (await pg.locator('.v9-compare-grid article').count()) === 4);
   await pg.locator('#compare').scrollIntoViewIfNeeded(); await pg.locator('#compare').screenshot({ path: `${out}/${w}_compare4.png` });

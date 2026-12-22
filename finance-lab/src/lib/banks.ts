@@ -32,3 +32,12 @@ export const BENEFIT_VIEWS: [string, string, RegExp][] = [
 export const today = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);
 export const EVENT_ZH: Record<string, string> = { merger: '合併', expiry: '到期', effective: '生效／調整', mention: '日期註記' };
 export const eventState = (e: any) => e.type === 'expiry' ? (e.date < today ? ['off', '已到期'] : ['warn', '即將到期']) : e.date > today ? ['warn', '即將生效'] : ['', '已生效'];
+
+/** 官網公開程度：只依已核對官方頁面的欄位判斷，不推測 */
+export const disclosure = (b: any): [string, string] => {
+  const ok = (k: string) => !!b.fields?.[k]?.verified;
+  if (ok('interbank_atm') || ok('interbank_transfer')) return ['ok', '官網已公開各級手續費優惠'];
+  if (ok('qualify') || ok('invite_private') || ok('maintain')) return ['warn', '官網僅公開等級／門檻・未列各級權益次數'];
+  if (b.checked && b.vip?.note && /查官網|官方/.test(b.vip.note)) return ['', '已查官網・未公開分級權益'];
+  return ['', '尚未查得公開資訊'];
+};
