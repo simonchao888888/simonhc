@@ -1,6 +1,86 @@
 {
- "updated_at": "2026-12-22T15:17:29+08:00",
+ "updated_at": "2026-12-22T19:00:28+08:00",
  "items": [
+  {
+   "id": "37fe69299412",
+   "url": "https://www.cbc.gov.tw/tw/cp-302-197392-bdc7e-1.html",
+   "url_key": "https://www.cbc.gov.tw/tw/cp-302-197392-bdc7e-1.html",
+   "title": "媒體報導學者對央行匯率政策及政府成立主權基金相關議題之看法，與事實不符",
+   "institution": "中央銀行",
+   "country": "TW",
+   "topic": "cbc",
+   "source_id": "cbc_press",
+   "published": "2026-12-22T00:00:00+08:00",
+   "collected_at": "2026-12-22T19:00:17+08:00",
+   "extract": null,
+   "official_summary": null,
+   "scores": {
+    "financing": 30,
+    "taiwan": 95,
+    "credibility": 100,
+    "education": 40,
+    "timeliness": 100
+   },
+   "score": 65.2,
+   "method": "rule",
+   "content_hash": "9e9fff53a4df99f3",
+   "verification": {
+    "rules": [
+     "✓ 來源連結有效且可讀取",
+     "✓ 發布日期 2026-12-22"
+    ],
+    "facts": [
+     "— 未做 AI 萃取：只發布官方標題與原文連結，沒有需要查證的摘要"
+    ]
+   },
+   "tier": "green",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-12-22",
+    "— 未做 AI 萃取：只發布官方標題與原文連結，沒有需要查證的摘要"
+   ],
+   "newsletter_candidate": false
+  },
+  {
+   "id": "436d5753c225",
+   "url": "https://www.cbc.gov.tw/tw/cp-302-197393-f7d4e-1.html",
+   "url_key": "https://www.cbc.gov.tw/tw/cp-302-197393-f7d4e-1.html",
+   "title": "115年11月份台北外匯市場概況",
+   "institution": "中央銀行",
+   "country": "TW",
+   "topic": "cbc",
+   "source_id": "cbc_press",
+   "published": "2026-12-22T00:00:00+08:00",
+   "collected_at": "2026-12-22T19:00:19+08:00",
+   "extract": null,
+   "official_summary": null,
+   "scores": {
+    "financing": 30,
+    "taiwan": 95,
+    "credibility": 100,
+    "education": 40,
+    "timeliness": 100
+   },
+   "score": 65.2,
+   "method": "rule",
+   "content_hash": "cb4e389c9a24125d",
+   "verification": {
+    "rules": [
+     "✓ 來源連結有效且可讀取",
+     "✓ 發布日期 2026-12-22"
+    ],
+    "facts": [
+     "— 未做 AI 萃取：只發布官方標題與原文連結，沒有需要查證的摘要"
+    ]
+   },
+   "tier": "green",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-12-22",
+    "— 未做 AI 萃取：只發布官方標題與原文連結，沒有需要查證的摘要"
+   ],
+   "newsletter_candidate": false
+  },
   {
    "id": "db2f9ecb793e",
    "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261221_1~3342f1c4a1.en.html",

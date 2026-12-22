@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-22T15:17:29+08:00",
+ "updated_at": "2026-12-22T19:00:28+08:00",
  "items": [
   {
    "id": "a6ea598a526f",
@@ -672,6 +672,48 @@
    "checks": [
     "✓ 來源連結有效且可讀取",
     "✓ 發布日期 2026-12-22",
+    "— 未做 AI 萃取：只發布官方標題與原文連結，沒有需要查證的摘要",
+    "△ 涉及政策變更或法規，需人工審核"
+   ],
+   "newsletter_candidate": false,
+   "review_status": "pending"
+  },
+  {
+   "id": "2813761440f9",
+   "url": "https://www.cbc.gov.tw/tw/cp-302-197391-7c8eb-1.html",
+   "url_key": "https://www.cbc.gov.tw/tw/cp-302-197391-7c8eb-1.html",
+   "title": "115年11月五大銀行新承做放款平均利率",
+   "institution": "中央銀行",
+   "country": "TW",
+   "topic": "cbc",
+   "source_id": "cbc_press",
+   "published": "2026-12-18T00:00:00+08:00",
+   "collected_at": "2026-12-22T19:00:20+08:00",
+   "extract": null,
+   "official_summary": null,
+   "scores": {
+    "financing": 90,
+    "taiwan": 95,
+    "credibility": 100,
+    "education": 70,
+    "timeliness": 70
+   },
+   "score": 89.2,
+   "method": "rule",
+   "content_hash": "b507d16d0bec0b15",
+   "verification": {
+    "rules": [
+     "✓ 來源連結有效且可讀取",
+     "✓ 發布日期 2026-12-18"
+    ],
+    "facts": [
+     "— 未做 AI 萃取：只發布官方標題與原文連結，沒有需要查證的摘要"
+    ]
+   },
+   "tier": "yellow",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-12-18",
     "— 未做 AI 萃取：只發布官方標題與原文連結，沒有需要查證的摘要",
     "△ 涉及政策變更或法規，需人工審核"
    ],
