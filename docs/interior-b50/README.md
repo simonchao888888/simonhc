@@ -1,12 +1,12 @@
-# Simon HC Interior Studio B5.0（測試版 /interior-b50/，尚未上線）
+# Simon HC Interior Studio B5.0（正式版 /interior/，2026-12-22 上線）
 
-正式站仍是 V3.1（`public/interior/`）。本版未經 Simon 確認，不得合併到 main。
+V3.1 備份在 `public/interior-v31/`（noindex）。
 
 ## 結構
-- 畫面：`public/interior-b50/index.html`、`b50/style.css`（沿用交接包 ui.css）、`b50/app.js`。
+- 畫面：`public/interior/index.html`、`b50/style.css`（沿用交接包 ui.css）、`b50/app.js`。
 - 資料：`houses.js` 六戶獨立格局、`plan.js` 辨識後的平面／配置／三方案、`cam.js` 鏡位、`health.js` 健檢、`budget.js` 預算、`store.js` IndexedDB、`pdf.js` 提案 PDF。
 - 3D：`engine.js`、`materials.js`、`loader.js`、`catalog.js`；模型由 `scripts/interior/build_models_b50.py` 產生，`optimize_b50.mjs` 壓縮。
-- `shots/`、`thumbs/` 全部由同一套 3D 模型算出，沒有使用交接包的 AI 情境圖。改模型或格局後要重新產生。
+- `shots50/`、`thumbs50/` 全部由同一套 3D 模型算出，沒有使用交接包的 AI 情境圖。改模型或格局後要重新產生。
 
 ## 相對 V3.1 的改變
 1. 衛浴：小空間改用「剖視鏡位」（切開鏡頭側的牆、門改為關上），畫面左上會標示「剖視」。走動時回到室內。
@@ -31,5 +31,6 @@
 - `kh_chair` CC0；`kh_glam_sofa` CC BY 4.0；`kh_plant` CC BY 4.0 與 CC0（Khronos glTF Sample Assets，作者標示在頁面「模型來源與授權」）。其餘模型、材質、窗景為本專案自製。
 - three.js MIT；PDF.js Apache-2.0；Noto Serif TC OFL 1.1（子集字型）。
 
-## 上線與回復
-上線前把 `b50/` 內容換到 `public/interior/`，保留資料夾名 `b50/` 避開正式站 1 小時 JS 快取，移除 `noindex`，並把 V3.1 備份為 `public/interior-v31/`。回復時把備份換回即可。測試版不需要時，直接刪除 `public/interior-b50/`。
+## 快取與回復
+正式站 JS 快取 1 小時、圖片 7 天，且忽略查詢字串，所以改版要換 `b50/`、`thumbs50/`、`shots50/` 的資料夾名。
+回復：把 `public/interior/` 換成 `public/interior-v31/` 的內容並移除 noindex，推到 main。
