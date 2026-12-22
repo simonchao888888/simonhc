@@ -61,7 +61,7 @@ function mkViewer() { const v = new E.Viewer($('#v3'), { mobile: mobile() || (na
 async function setView(v) {
   if (v !== '2d' && !(await ensure3D())) v = '2d'; view = v; $('#v2').style.visibility = v === '2d' ? '' : 'hidden'; $('#v3').style.visibility = v === '2d' ? 'hidden' : ''; if (v === '2d') { stopCompare(); D2.sel = sel; D2.draw(); if (V) V.paused = true; } else { V.paused = false; V.resize(); if (v === 'bird') V.bird('iso'); else enterRoom(lastRoom); V.select(sel); } loading('');
   tip(v === '2d' ? (mobile() ? '點選家具後拖曳移動，雙指縮放' : '拖曳家具可移動，滾輪縮放') : v === 'bird' ? (mobile() ? '單指旋轉，雙指縮放' : '拖曳旋轉，滾輪縮放，點家具可編輯') : mobile() ? '滑動環顧，點地板往前走' : '拖曳環顧，點地板或用 W A S D 走動'); ui(); }
-function enterRoom(id) { lastRoom = id; const r = plan.rooms.find((q) => q.id === id); if (P.slot === 'demo' && r?.type === 'livdin') { const n = V.cam.aspect < 1; V.eye(plan.box.x0 + .1 + (n ? 3.9 : 4.35), plan.box.y0 + .1 + (n ? 8.9 : 8.75), n ? .55 : .78, n ? -.12 : -.09); } else V.eyeRoom(id); }
+function enterRoom(id) { lastRoom = id; const r = plan.rooms.find((q) => q.id === id); if (P.slot === 'demo' && r?.type === 'livdin') { const n = V.cam.aspect < 1; V.eye(plan.box.x0 + .1 + (n ? 3.9 : 4.35), plan.box.y0 + .1 + (n ? 8.9 : 8.75), n ? .55 : .78, n ? -.17 : -.14); } else V.eyeRoom(id); }
 
 // ── 家具操作 ──
 const item = () => P.items.find((i) => i.id === sel);
