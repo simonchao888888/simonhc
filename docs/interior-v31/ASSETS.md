@@ -2,7 +2,7 @@
 
 | 檔案 | 來源 | 作者 | 授權 | 商用／再散布 | 修改 |
 |---|---|---|---|---|---|
-| `models/*.glb`（下列三件以外） | 本專案 `build_models.py` | Simon HC Interior | 自有 | 可 | — |
+| `public/interior/models/*.glb`（下列三件以外） | 本專案 `build_models.py` | Simon HC Interior | 自有 | 可 | — |
 | `kh_chair.glb` | Khronos glTF-Sample-Assets／SheenChair | Eric Chadwick，Wayfair，2020 | CC0 1.0 | 可，免標示 | 縮放、換材質、重算 UV |
 | `kh_glam_sofa.glb` | 同上／GlamVelvetSofa | Eric Chadwick，Wayfair，2021 | CC BY 4.0 | 可，須標示 | 縮放、換材質、重算 UV |
 | `kh_plant.glb` | 同上／DiffuseTransmissionPlant | Eric Chadwick，DGG，2024；原始模型 Rico Cilliers，2021 | CC BY 4.0；CC0 | 可，須標示 | 移除動畫與燈光、簡化、縮圖 |

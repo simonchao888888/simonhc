@@ -1,5 +1,5 @@
 // 3D 引擎：World（一個專案＋一種風格的場景）與 Viewer（相機、光、渲染、操作）
-import * as T from './vendor/three.bundle.js';
+import * as T from '../vendor/three.bundle.js';
 import { MODELS, STYLES, floorOf } from './catalog.js';
 import { pbr, fixed, litLevel, MATS } from './materials.js';
 import { instance, studioEnv } from './loader.js';

@@ -1,5 +1,5 @@
 // 模型載入（按需、快取）與縮圖渲染
-import * as T from './vendor/three.bundle.js';
+import * as T from '../vendor/three.bundle.js';
 import { MODELS } from './catalog.js';
 import { MATS, pbr, fixed } from './materials.js';
 const gl = new T.GLTFLoader(), cache = new Map();

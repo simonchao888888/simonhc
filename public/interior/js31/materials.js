@@ -1,5 +1,5 @@
 // PBR 材質：程序產生的可無縫貼圖，尺寸以公尺計（模型 UV 1 = 1 m）。
-import * as T from './vendor/three.bundle.js';
+import * as T from '../vendor/three.bundle.js';
 
 // kind 決定紋理；size = 貼圖涵蓋的實際公尺數
 export const MATS = {
