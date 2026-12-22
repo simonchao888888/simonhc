@@ -16,8 +16,8 @@
       "vip": {
         "program": "財管貴賓／高資產服務",
         "entry_wan": null,
-        "benefits_summary": "新申購基金費用優惠；2026/9/22開辦高資產業務",
-        "note": "門檻及當期完整權益待核",
+        "benefits_summary": "資產達財管貴賓標準者自動檢核升級；家庭理財戶須由理專經管貴賓主戶申請",
+        "note": "權益手冊未列門檻金額與手續費次數",
         "source": "https://www.bot.com.tw/Images/File/GetFileId/b6f82c1e-ec0e-4667-be93-a8c331ed0fd7"
       },
       "fields": {
@@ -189,8 +189,8 @@
       "vip": {
         "program": "白金貴賓戶1000萬／貴賓戶300萬／潛力貴賓戶",
         "entry_wan": 300,
-        "benefits_summary": "公開客戶權益手冊；逐級優惠待核",
-        "note": "手冊版本及級距待核",
+        "benefits_summary": "白金貴賓 1,000 萬／貴賓 300 萬；手冊列有跨提、外匯、基金、保管箱等優惠類別",
+        "note": "權益手冊（113 年 2 月版）未列各級數字",
         "source": "https://www.tcb-bank.com.tw/-/media/files/personal-banking/wealth/annoucement/manual1.pdf"
       },
       "fields": {
@@ -475,8 +475,8 @@
       "vip": {
         "program": "理財貴賓A1／A2 300萬、VP 1000萬、SVP 3000萬、高資產HNW",
         "entry_wan": 300,
-        "benefits_summary": "家族傳承、信託、資產規劃",
-        "note": "一般VIP門檻待核",
+        "benefits_summary": "A1 跨提跨轉各 10 次、A2 30 次、VP 60 次、SVP 98 次、HNW 無限次；往來須滿 6 個月",
+        "note": "適用期間 115/01/02–115/12/31",
         "source": "https://www.bankchb.com/frontend/mashup.jsp?funcId=776d384d15"
       },
       "fields": {
@@ -594,8 +594,8 @@
       "vip": {
         "program": "優先理財100萬／貴賓理財300萬／VVIP 3000萬",
         "entry_wan": 100,
-        "benefits_summary": "近三月平均資產及近一年理財貢獻度；轉帳及基金費用優惠",
-        "note": "級距與2026版本待核",
+        "benefits_summary": "近三月平均資產；跨行轉帳／提款合計每月 5／10／20 次；網銀換匯美元 ±3.5 分",
+        "note": "VVIP 另需近一年理財貢獻度 30 萬元",
         "source": "https://fund.scsb.com.tw/CustomerFile/html/vip-client-rights.html"
       },
       "fields": {
@@ -727,8 +727,8 @@
       "vip": {
         "program": "穩富300／智富1000／恆富3000萬",
         "entry_wan": 300,
-        "benefits_summary": "連續6週每日餘額；家庭會員600／2000／6000萬，可同享相應權益",
-        "note": "2026/8/21生效；個別費用另查",
+        "benefits_summary": "連續 6 週每日餘額；跨提每月 30／50／100 次、跨轉 10／30／100 次；家庭會員 600／2,000／6,000 萬",
+        "note": "2026/8/21 新制生效",
         "source": "https://www.fubon.com/banking/news/wm/news20260707_1.htm"
       },
       "fields": {
@@ -873,8 +873,8 @@
       "vip": {
         "program": "黃金300／白金1000／鑽石3000萬",
         "entry_wan": 300,
-        "benefits_summary": "近三月平均往來資產；含指定存款、信託及保險等",
-        "note": "三個月平均資產；優惠次數另查",
+        "benefits_summary": "近三月平均資產；跨提每月 20／30／50 次、跨轉 10／15／50 次；保管箱 7／5／3 折",
+        "note": "每月優惠次數於 6 日重置，不可遞延",
         "source": "https://www.cathay-cube.com.tw/cathaybk/personal/product/wealth/vip"
       },
       "fields": {
@@ -1388,8 +1388,8 @@
       "vip": {
         "program": "財富無限卡（邀請制）",
         "entry_wan": null,
-        "benefits_summary": "卡片權益與消費門檻另計，不等同一般VIP",
-        "note": "VIP制度及門檻待核",
+        "benefits_summary": "財富無限卡限邀請，月均資產 300 萬元以上；機場接送最多 6 次、貴賓室最多 4 次",
+        "note": "屬卡片權益，非分級會員制度",
         "source": "https://www.o-bank.com/zh-TW/retail/debit/VIP-Card"
       },
       "fields": {
@@ -1799,8 +1799,8 @@
       "vip": {
         "program": "原京城貴賓／合併過渡",
         "entry_wan": null,
-        "benefits_summary": "預定2027/1/1併入永豐；原符合資格者過渡期跨提轉優惠",
-        "note": "2026/12/21仍分列；待核原級距",
+        "benefits_summary": "2026/11/30 符合京城貴賓者，2027/1/1–4/15 享跨提＋跨轉合計 50 次過渡權益",
+        "note": "2027/4/15 後改依永豐尊榮理財制度",
         "source": "https://bank.sinopac.com/sinopacBT/merge/merge/FAQ/QA03.html"
       },
       "fields": {
@@ -1901,8 +1901,8 @@
       "vip": {
         "program": "卓越理財／尊尚3000萬",
         "entry_wan": null,
-        "benefits_summary": "尊尚為既有卓越理財客戶且月平均餘額達3000萬；跨境帳戶連結等",
-        "note": "卓越入門門檻及信用卡條件待核",
+        "benefits_summary": "卓越理財 300 萬：跨提＋跨轉合計每月 50 次；尊尚 3,000 萬：臨櫃與電話交易不限次數免手續費",
+        "note": "卓越理財未達門檻每月收 1,000 元",
         "source": "https://www.hsbc.com.tw/premier/premier-elite/"
       },
       "fields": {
@@ -2215,8 +2215,8 @@
       "vip": {
         "program": "貴賓會員100萬（更高級別門檻須洽理專）",
         "entry_wan": 100,
-        "benefits_summary": "跨行提款及轉帳優惠、生日活動、家庭會員",
-        "note": "級距、次數及合併時程待核",
+        "benefits_summary": "貴賓會員 100 萬：跨轉＋跨提合計每月 10 次、臨櫃跨行匯款 1 次",
+        "note": "更高級別門檻官網未公開，須洽理專",
         "source": "https://www.skbank.com.tw/WM-mbship_w1/"
       },
       "fields": {
@@ -2341,8 +2341,8 @@
       "vip": {
         "program": "菁英150／尊爵300／黃金500／白金1000／鑽石3000／金鑽5000萬",
         "entry_wan": 150,
-        "benefits_summary": "官方2026財管業務消息；未取得VIP權益表",
-        "note": "待查",
+        "benefits_summary": "六級 150 萬～5,000 萬；跨提與轉帳每月 5／10／20 次；美元換匯讓 3～3.5 分",
+        "note": "2026 年度權益",
         "source": "https://www.sunnybank.com.tw/net/Prg/ActNewsView/1969"
       },
       "fields": {
@@ -2918,8 +2918,8 @@
       "vip": {
         "program": "永聚300／永富1000／永傳3000萬",
         "entry_wan": 300,
-        "benefits_summary": "連續2月往來資產規模；生日禮及家屬體驗等依級別",
-        "note": "2026權益到期及合併過渡期需重核",
+        "benefits_summary": "連續 2 個月往來資產；跨提＋跨轉合計每月 20／50／100 次；臨櫃國內匯款 3／10／30 次",
+        "note": "2026 年權益適用至 2026/12/31；各級效期 9 個月",
         "source": "https://bank.sinopac.com/sinopacBT/webevents/wealth_vip/index.html"
       },
       "fields": {
@@ -3044,8 +3044,8 @@
       "vip": {
         "program": "新富300／菁英1000／登峰3000萬／極致（邀請制）",
         "entry_wan": null,
-        "benefits_summary": "邀請制、經核准；臺外幣、理財及禮賓優惠",
-        "note": "門檻待核；不可單憑資產判定",
+        "benefits_summary": "新富 300 萬／菁英 1,000 萬／登峰 3,000 萬；跨提、跨轉每月各 10／30／100 次",
+        "note": "採邀請制；連續 6 個月未達門檻取消資格",
         "source": "https://wealth.esunbank.com/zh-tw/vvip/financial"
       },
       "fields": {
@@ -3177,8 +3177,8 @@
       "vip": {
         "program": "菁英100萬／金采300萬／白金1000萬／鑽石3000萬／私人銀行1億",
         "entry_wan": 100,
-        "benefits_summary": "級別優惠；生日月重認定，卡片權益另有條件",
-        "note": "完整級距待核",
+        "benefits_summary": "菁英 100 萬／金采 300 萬／白金 1,000 萬／鑽石 3,000 萬／私人銀行 1 億",
+        "note": "官網未列各級手續費次數與資產計算方式",
         "source": "https://www.kgibank.com.tw/webpages/wealth-management/index.html"
       },
       "fields": {
@@ -3539,8 +3539,8 @@
       "vip": {
         "program": "富級10萬（尊級、富貴傳家門檻未公開）",
         "entry_wan": 10,
-        "benefits_summary": "官網分級服務，開戶約定書與會員級距須分開",
-        "note": "門檻定義不宜混用，待核",
+        "benefits_summary": "富級 10 萬起；智富（50 萬）跨提跨轉每月各 5 次、安富（10 萬）各 3 次",
+        "note": "官網表格級別名稱與富級／尊級未對齊",
         "source": "https://www.entiebank.com.tw/EntieWebMigrateFiles/wealth/VIP/index-page1.html"
       },
       "fields": {
@@ -3644,8 +3644,8 @@
       "vip": {
         "program": "創富50／首富300／鼎富1500／傳富3000／臻富15000萬",
         "entry_wan": 50,
-        "benefits_summary": "最近6週每日最低餘額；已成會員後可依規則加計房貸與信貸餘額40%",
-        "note": "首次入會不加貸款；臻富須邀約；費用權益待核",
+        "benefits_summary": "最近 6 週每日最低餘額；ATM 跨提首富以上每月 99 筆；櫃檯含跨轉 99／66／33／22／1 筆",
+        "note": "入會後可加計房貸與信貸餘額 40%；臻富家須邀約",
         "source": "https://service.ctbcbank.com/FAQ/Page01?KM=&kmid=8389"
       },
       "fields": {
