@@ -1,73 +1,5 @@
 [
  {
-  "at": "2026-12-08T13:36:53+08:00",
-  "stage": "all",
-  "day": "2026-12-08",
-  "ok": true,
-  "results": {
-   "indicators": {
-    "ok": 10,
-    "bad": 1
-   },
-   "events": {
-    "green": 17,
-    "yellow": 4,
-    "red": 2,
-    "ai": 0
-   },
-   "newsletter": {
-    "number": 1,
-    "mode": "daily",
-    "subject": "Simon 金融早報 第 1 期：因應近期金融資安事件，金管會督促業者加速檢視防護並加快應變步調"
-   },
-   "precheck": {
-    "at": "2026-12-08T13:36:36+08:00",
-    "ok": true,
-    "errors": [],
-    "links": 7
-   },
-   "probe": {
-    "9158": "ok",
-    "6019": "ok",
-    "6549": "ok"
-   }
-  }
- },
- {
-  "at": "2026-12-08T13:39:05+08:00",
-  "stage": "all",
-  "day": "2026-12-08",
-  "ok": true,
-  "results": {
-   "indicators": {
-    "ok": 11,
-    "bad": 0
-   },
-   "events": {
-    "green": 0,
-    "yellow": 0,
-    "red": 0,
-    "ai": 0
-   },
-   "newsletter": {
-    "number": 1,
-    "mode": "daily",
-    "subject": "Simon 金融早報 第 1 期：因應近期金融資安事件，金管會督促業者加速檢視防護並加快應變步調"
-   },
-   "precheck": {
-    "at": "2026-12-08T13:38:45+08:00",
-    "ok": true,
-    "errors": [],
-    "links": 7
-   },
-   "probe": {
-    "9158": "ok",
-    "6019": "ok",
-    "6549": "ok"
-   }
-  }
- },
- {
   "at": "2026-12-08T13:40:37+08:00",
   "stage": "all",
   "day": "2026-12-08",
@@ -4329,6 +4261,46 @@
     "changed": 13,
     "error": 7,
     "new": 2
+   }
+  }
+ },
+ {
+  "at": "2026-12-23T04:13:42+08:00",
+  "stage": "indicators",
+  "day": "2026-12-23",
+  "ok": true,
+  "results": {
+   "indicators": {
+    "ok": 23,
+    "bad": 0
+   }
+  }
+ },
+ {
+  "at": "2026-12-23T04:13:55+08:00",
+  "stage": "events",
+  "day": "2026-12-23",
+  "ok": true,
+  "results": {
+   "events": {
+    "green": 0,
+    "yellow": 0,
+    "red": 0,
+    "ai": 0,
+    "backfill": 0
+   },
+   "media": {
+    "events": 99,
+    "themes": {
+     "policy": 64,
+     "banking": 21,
+     "insurance": 2,
+     "bonds": 3,
+     "stocks": 6,
+     "tech": 1,
+     "realestate": 2
+    },
+    "changed": false
    }
   }
  }
