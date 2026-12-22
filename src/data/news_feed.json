@@ -1,95 +1,361 @@
 {
- "updated": "2026-12-22 08:58",
+ "updated": "2026-12-22 22:31",
  "rules": "新竹相關優先；全國只收央行、房貸、青安、稅制等影響新竹買方的政策；排除海外與只談其他縣市的報導；同一事件合併",
  "items": [
   {
-   "title": "房貸大鬆綁1／早點放寬能救5千家庭？專家點名「3種人」成最慘冤大頭",
-   "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNcUJIcjVfVzFyV0FGUzZCRFpFQWNZU29MeFE5MTVMQTNSaWU2OUQxbjk3R3JjZ0R6Wm42ZzR3cXcxNHd1Sjl6dmdKVHZwbUFvMWN0Y1QxRUxQOHFVZmVxUlE5bS1qNkxxWG54WWx6QkZSX05tdUUyMG4xU2tETFVHa3RFcWF5Wnln?oc=5",
-   "source": "PChome Online 新聞",
-   "date": "2026-12-22",
-   "time": "06:00",
-   "topic": "房貸利率",
-   "scope": "national",
-   "also": [
-    {
-     "source": "CTWANT",
-     "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFB1X2lzMFlsbzA3MGR6ZVZGcVBub2pMem5vNzFaaFVMZ0J3Ujg4aXFwTGZqYXB0V095QWR3VVhwN0MtTEdzenVZQTFZMGpmcm_SAVRBVV95cUxNYnBHMmJ6elZtZVMtVWx2NU4zUUdVSmRqdjB6NWVWY2Q3OFRHdmRoWlA5aUtFS1pPMEdzOHlXbmFpZ1B3dm1ZLTNuVWIwQjZoeS1MeGE?oc=5"
-    }
-   ]
-  },
-  {
-   "title": "股市震盪牽動買氣！璞園董座看房市變數 點名「利率警戒線」",
-   "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9qaGNPb2plM2tISmdCRzFUVnhoYlZLWUhWcVNoODVvZmNjZFpwdFdlYnNaMXBOWVo1ZjhpMzFMMHRHWnRkTDk4bjBIUUszMnYyNHlydk14T2k1bzFiM2JYVDByU1JGQQ?oc=5",
-   "source": "鏡週刊Mirror Media",
-   "date": "2026-12-22",
-   "time": "03:24",
-   "topic": "房貸利率",
-   "scope": "national",
-   "also": []
-  },
-  {
-   "title": "預售屋每月解約近600件 換約轉售限制是否鬆綁？內政部：將檢討",
-   "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1TVXJ6WjdHaVhqQ3RPQ2k4S3VrdlUydGZhY2lvaVJVWDZ3XzExWDhLQTdQeDFCN1dnaFVDdEdjQXpkMGtyclZBd1FIVWNyU1hWNnBuV2c4azlWLUsxV2hhVEt1MDdwdUF0OVU0bGFR?oc=5",
+   "title": "央行放寬房市4大信用管制",
+   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFB3Q3dEc1FicEM1V2ctaUYxX3FnTUxBYTlPb0dzbkxiVmttZmdPWDFIc1RlTlRKcGlOTjBsN2ZLTjRpclNjdFlqV1lMVF9Ra18xRHJQRkxGMHZyQ3lsYUY0S3RGOURQUzZCMEV3?oc=5",
    "source": "中時新聞網",
    "date": "2026-12-22",
-   "time": "03:17",
-   "topic": "稅制與法規",
+   "time": "22:22",
+   "topic": "央行",
    "scope": "national",
    "also": [
     {
-     "source": "udn房地產",
-     "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBvUHU3ODFIdDh6MEpKY0lJeUFJbXE3RUJJeWhxOVB5Ry14LW1VOGhSRDFhVU5QLTRHa2k1cmxjQXVSQnBWQ0ozTnVJNnZZS094bG1mUXNXZkJyUjVpdy1WdERxNFpBSlpDQVk1OHJOMnlaeC1SVXBRQVZ2UVRDekE?oc=5"
+     "source": "蕃新聞",
+     "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9KaWVpVzhDcndUR1lOb080VTRMeUdGaTBGVFR2Yzh5Q2JNSkVhV19uVks2cXVWakg5bVQzNGhSazVFRGh3czVKbS1WcjByTGxabVE?oc=5"
+    },
+    {
+     "source": "好房網News",
+     "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBNNWNrRHB6aVdHYXZ6MUtwZlRHT3NjWnJhQ2hSOUkyYlJWVy1yR3RLUXhKVkRoc0xHTHY0TDIxNUtaZHJfYmhCd2JZanNPUjhidUZGeExHaGRydWNMdzUyQ2k2TVpDc2ltbnRn0gFwQVVfeXFMTnMtczRDV0RqSkgyRW5nU0EwYk5XS3Z4RGxZWjBkUHB1YVNSNzNZRFY3SFhyYVhuZnV6dXlFQmJJdmllR2hoNFJ2OF9xQ1E4WHVrNTktbU4wLWYwYU14VE1oMDNYSEVKUjktUGoxYzNLcg?oc=5"
+    },
+    {
+     "source": "Yahoo新聞",
+     "link": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxQV3FLamdPQ3RDQldBVnY5UE5qMnZ6MHd5OUxLQkh0aDZmWEJTOFJzQm9RV0NGbEdlazJOc3pfRGozZGk4UXE3NF93N0Y4RDc5SEtCY2YteXVLdDJSdmVKY0tYUDNsZ3BmOTF2Mnc3cDYyb0dpcENGYjBvaFJuUjhqWGo5dGlRY2NZY1QwdlAyU1F4Z1FHSU9pNVE0ZlFHZ3l1eDgtUTQwbDBya05JY0YwODFCSnNnakpuTmllMFdhUVZBVi1ENFpoY0phRVI2b25OTkZscGVkQnJSdE5VMUVCVTZ4U20wUXd1M1NKVVpfZUZNOGM?oc=5"
+    },
+    {
+     "source": "Yahoo 財經",
+     "link": "https://news.google.com/rss/articles/CBMiigRBVV95cUxNYW9OeG8tWlZHcjczb3VFQmFtOVZjRUtsaURMOXJhdHZrYTV3MnNqZEZWUzZKcTJDeUR3MlpfQlF0ODVqSUJEVl9qMjZkRjVpTmlUU05hQkdLOWhHRXdLdTdsYUUtaDhxNlZUM2gxNk1rTGpvMmhwNzdnMkstWERjVS1Kd1FQSC1QUnNaS19FQ1dkeGxraWtrYnFlU0s5MFRkbGVyS01Gak1hTzRWaDB5LXpPazl0RWFsYzFnUk80VktLdE0zcERCODJrX0tYYW5vZlE3NGhlMmZuZ3ZYUmRHZ3JKR3BDcVBOaTJsLU1WY3VEbFh1N3R1UjVOcVRXR2VYRzdLaTRYenZWU3lmQUNENHRjOU54aGFrTDNadzN4eDNkOVVDRllkNTZqeTZhR1dKQ3g3QXBkcnBXZjZWOGhTdjl3M3Y0ODE1UU4tYW90NmV5ZUJ5b1NYX3NOVzl4VS16ZE1EVWhKdkxRS1d1czVuV2UtaTFteU52NGlmZ0I1RXdMcFN3LTVCVlhqb1lwVlh2R1liaGt5RkkySFFzdnhIekNUektqVGZLcDZ1YlVSYjhJVV94TVlGajY1T2ZVcVJOdDh3RW5TVlg1VHNaVFA1UWxjWVh4eWJrREZpQ2J4Q1Nablgzd2J3QnZ0Q3lGNV9mRHJGWkkxMzZRSTJRVHJwQm9PbGZDTms3N3c?oc=5"
+    },
+    {
+     "source": "富聯網",
+     "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOUHpLb2poWHVTYkd3MGN1RmZ3bGNrQmhXUmprd2FlTVRYX3psLXlYZGxEMldhNTZXa3UwczVsbC14RFE0OHlxeUdiZ3o3SUFnZ2FydE4zOUczaUNxZGlZMllIaVBlbzdmcU5PcGJxMWFpUWZxbHBMMllSeG1COVNNMDA2dGw3amtf?oc=5"
+    },
+    {
+     "source": "591新聞",
+     "link": "https://news.google.com/rss/articles/CBMiSkFVX3lxTFBhTGk1Z2pZbFhlOHFWQ2tFelNGSTFiUVdaMC1fNFBTQVNBYzNCLTB2VGJId0tPc2M0dlBBWDNnVGdGcGFFRFctNVRR0gFPQVVfeXFMTkF4QnVBbmhZY19Wb1BXeWlkRHRXeWZIY2RKNmVsSUJUWC0zeGpDLXlMSzQ5TEpkTXhFN1VWQnhBOVp2UlcwQmZyUm01bDl5OA?oc=5"
     }
    ]
   },
   {
-   "title": "央行：預售屋解約已明顯收斂- 日報",
-   "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFAxMXE3Y0tGRnUzd2NwZjJ5VlFTMTQySWx1dFZIa1dlQU1yTWdRUXZVM3lJZVk1Sl9XVlZTZ1dIVFhZNGNRYkpZTTdENFYzQUhKQ2NwVnpKOXVOZ1VtbXZB?oc=5",
-   "source": "工商時報",
+   "title": "央行鬆綁信用管制 信義代銷估2027預售市場「價盤量增」",
+   "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5RemJwdzN3dnp0cVBNaVNPbXhvb3BoNk5JMnd3ajRBVUNZVWJ2WGFKRkRpcGg3MTNUejF6Nm5WbEpQWlpkTlNTVkNkaFFBakRjU0E?oc=5",
+   "source": "蕃新聞",
    "date": "2026-12-22",
-   "time": "03:00",
+   "time": "21:24",
    "topic": "央行",
    "scope": "national",
    "also": []
   },
   {
-   "title": "新青安出現解約潮 白營提出警訊",
-   "link": "https://news.google.com/rss/articles/CBMihAJBVV95cUxNUUxocjZ0UnBRMUtwdFlCaVJJY01laVpscVRfeThNQmlmWEpPQ05aM0Roc2N0OHJSRDhhU2N3RFBJS0JLNlZXMU1NZUtlbENVSkp3MDhFZUIyOHFpakxha2t6bFR5WjJVbktPRVBHWmNZLVE2OHJGMEpHa25vM3hDa0FRQWVKUHNsMFBiOUFveDgwVlVHT1RoV2VSelEyYXRGSUdBX1JTX25qU2szQ05OTXBQZUpiZjdsWTdhRnJ3WHFGN0Y1RHhMTzRrXzB0ZFRQeUc4RUNVUkptOWlKU0dRcmVUYmp1N01PTnJmUjh2N09wQTNILVZXc3gtSU8zeHBtaHpuZw?oc=5",
-   "source": "Yahoo股市",
+   "title": "青安貸款占比驟降 5大銀行房貸利率走揚",
+   "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9ndGZBOUZUWFJIeEZ0NU5TVVZGOTZnelpFSzNBcDllTW1TR0xmcGNNSWVrak9UbnJYaWhialBKcnp5alV5RWZvXzRzQkhNN3VIT2JR?oc=5",
+   "source": "中天新聞網",
    "date": "2026-12-22",
-   "time": "01:53",
+   "time": "20:50",
+   "topic": "青安貸款",
+   "scope": "national",
+   "also": [
+    {
+     "source": "BigGo 財經",
+     "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5xVEhiVjhpeVV4UDNrMGxMQ3lSdXEwOFo5OF9zaDdsVkM4SkdqRzhISHMySm1mN3ZLOHk1aTg4Y0JKYTA1ZUlKd1dwT3J6emIwMF9tSGlMMFZwU21OYUdPQnJacFZyWTVwem90V0xUcmY1bDd0LXdtMkFR?oc=5"
+    },
+    {
+     "source": "大紀元",
+     "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5nUFlhWlhqOFFUekJZcTllWkJsTS0zSGZkQXFWOENIY1V1U0pFMFBnRDFEbmhqbl9lMjd4WEdKZ3JjdzFpb1lJT0N5M2NJdGNnZXUtV0c5VFF6YlBUQjh3N1Nn0gFnQVVfeXFMT3RhTnl1YXI5c2FvTnZKNTNwU3lQMTVUY1U0STJFZ0FCelRzSDV3dGdsVnNMVXlZNjUyclVpSndWcVE4RWtyVUY0bjNYM2ZEb19EVmZfU3N5Uk1wMU5xRVBZT3d2YV9uNA?oc=5"
+    },
+    {
+     "source": "Yahoo股市",
+     "link": "https://news.google.com/rss/articles/CBMingNBVV95cUxPNDRiRTFza2Z4Q04teldZOGdlSXZJMXVsSE1HNzFpY2Rtck1TWU96MGpVcXJBeU11ZDFwLTFlQ0VfdEpjeV83T0I5UzYwLUVCcTl5cUFaT3huU0Q5OTFDZDk0Q1p4NmcwTkZwZ09VZG9zQ3MyRmtiUjlfVmNUQlY3WXoxSHZyUzc2b0hERzhKRzNEQk5hSXQ2Ni1hZUFOTGJQY3ZfdTBYblJDWUxfRFlwc3QxZHBKNFdUMV9QZHhBZmVBdHk1OE52WFVUYTRvWUtOZTdTZkdSR2lTMVhqR1V6M2x3bmNPTmlXcWU0QXhnRXBCY3p4MGF4dHF4MnZnVGVvaE9IRkVydk5YVTBYMDNOcmhnS0FEdkxTS3dLWDlQZDBBM2hxX0IyY3R6SGpVd2NldkdlNlJxaHBpY05CTWtaZU12OE5TSk82MmEybjVuSW1rWUMxUGhTQ21QeV9YTUJ2c0hWcExqQlhlSERYSE1FZkU2YlhpRHdLdFZDWVhJVVNHSXl2SElFeWxqMzlsM2ZrQWxnVVpvQXNlTTJuOVE?oc=5"
+    },
+    {
+     "source": "CMoney",
+     "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9MR0NjU1hPa01LVVk0UmFjVjBESXhJRzJub3ZKcFFDOEI5Ym4tUi1MNlJsNHFTVk1DLTVfZkx2bE9tYVFURU94Mll3eElaUV9DZk1xdnpsLUs?oc=5"
+    },
+    {
+     "source": "鉅亨網",
+     "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1QY1V2QXV4aXpoQ1YtRTZ1NGNGUWgxcUpNYURvWlI2Wmt2aDgtN1pXV3Q2enhzQU9mLTAtNk5BeDRPeXMwV1BhOGIyN3UtX28?oc=5"
+    },
+    {
+     "source": "LINE TODAY",
+     "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9IVUNPMW5mcThYRUlJOGxuY1FZc2JPUC1qZzdObGZ2dXQ0TFg1X05XNGJQM1pvR3Zvb1FvVkNuRjlDNkFCcWpuWjNoNFVuSU8xWEJsV0Jn?oc=5"
+    }
+   ]
+  },
+  {
+   "title": "這原因！5大行庫新增房貸少202億、利率新高 | NOWNEWS今日新聞",
+   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1COU5vTmtlQk9kME1SdWRNQ3czSWRVa20wMmFOMHI1ZHA0WXFrU05DMmhfTTB1WkRVVjQtM3hza0tZUmlPU0QyaUZHdEVwVjdBTnhvS093?oc=5",
+   "source": "LINE TODAY",
+   "date": "2026-12-22",
+   "time": "20:31",
+   "topic": "房貸利率",
+   "scope": "national",
+   "also": []
+  },
+  {
+   "title": "2027經濟新變局1／央行房價態度變了？楊金龍喊「該漲就漲」 三大觀察看懂房市新變局",
+   "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE44NGFQY1J4LVVFMncxZENxZERHSFdTUkJQal9aaGtzVm10VnZvR0JDM01abkRQcFJxajB5QWtyYVl6cnJLZXAzMUhncEFSWEN1SkxkMld1QnFhcFBjWTdidHB30gFiQVVfeXFMTjg0YVBjUngtVUUydzFkQ3FkREdIV1NSQlBqX1poa3NWbXRWdm9HQkMzTVpuRFBwUnFqMHlBa3JhWXpycktlcDMxSGdwQVJYQ3VKTGQyV3VCcWFwUGNZN2J0cHc?oc=5",
+   "source": "經濟日報",
+   "date": "2026-12-22",
+   "time": "19:30",
+   "topic": "央行",
+   "scope": "national",
+   "also": []
+  },
+  {
+   "title": "「青安2.0末班車」開走了11月新增房貸金額驟降- 金融",
+   "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5KejZtNVRld0h6Wnc3UDVKTEIzSFBXT3ZnZEg4OWNQaWJ2MVdncWtCbldkZjZpMGg2Ui0tNGJ5MWxKRTV0dC1yX19yaUF2X1BZM3ZLWWdqZkpPRmlaYjlN?oc=5",
+   "source": "工商時報",
+   "date": "2026-12-22",
+   "time": "19:30",
    "topic": "青安貸款",
    "scope": "national",
    "also": []
+  },
+  {
+   "title": "2027房市展望「轉」字訣 央行鬆綁信用管制 房仲全聯會：最壞時刻已過",
+   "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE4taHNteHJDQmJzX0ctRXdMTmhoaVFfNXZ0cEFXNmZhN1FZVkNzVkduRUtzTWtzcVJjN0hob1Fta0NibVg3OGF1YnItaHNNcHR0TjFrN2FHQjlsVVdHbnE2bUlJTQ?oc=5",
+   "source": "AN不動產新聞網",
+   "date": "2026-12-22",
+   "time": "18:51",
+   "topic": "央行",
+   "scope": "national",
+   "also": []
+  },
+  {
+   "title": "信用管制鬆綁 成2027年房市復甦關鍵？",
+   "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5pbmgybHpXMERzcU9xYXJGZ0JudFBXZk85UVFvUzRGak9xRG44MHVBMVVtRVFFMXhreHQ5NmVnbW9GbU1OQlMtbmhPcFpla01KM0ZSTHdRb2hxTkxaZmN6NHBYQWVlSkNzWjJLUmVlYW1zbmpHSnJMcUVoQQ?oc=5",
+   "source": "財訊",
+   "date": "2026-12-22",
+   "time": "17:28",
+   "topic": "央行",
+   "scope": "national",
+   "also": []
+  },
+  {
+   "title": "預售屋換約限制快滿四年 立委喊「原價轉讓」解套 網問：這叫放寬打炒房，還是幫投資客開後門？",
+   "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPcXZPb1d5cWp0c2RXU3ZHU0dvSlhPTmFqYVZKQU1GWlk3WnpMRG1oRXFQc1N5cEJXY1pBVWxpSzFHMUdGRC1seERPdThyWnVqR2Vib3VULUdLTDhYcVd1VVE3UU1YaE9qMW03REFGMkZPRlYzcUZSV2t2cWl1bDY0ajhLbng4MGZK?oc=5",
+   "source": "PChome Online 新聞",
+   "date": "2026-12-22",
+   "time": "17:00",
+   "topic": "房貸利率",
+   "scope": "national",
+   "also": [
+    {
+     "source": "newsdaily.tw",
+     "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE1VRGs4S194WDlmcE1ZeFdDYTNyUmd0X1psdXVfTjhtTHM5VjE1M2NXMWlGZWd1b2tYbjBEUTM0RVN5SWdHSFZFaUlBM0x0UQ?oc=5"
+    }
+   ]
+  },
+  {
+   "title": "愛山林法說會／明年迎198億交屋潮！央行鬆綁後...看好房市買氣回籠| 金融要聞| 產經",
+   "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE5JU1pkc3dsNGI4WG9pMS1WWXdBckE1N3AxUU1idDNIQzVRT0J5SFlxTjNyYV9QRlBXcGZzZUdRb2VhbjJod3U3OWpZbmRrRndrLW9laDhqYkE5OHBvakZlSWJySGluTkp3b0QxSm1xTHF0UQ?oc=5",
+   "source": "udn",
+   "date": "2026-12-22",
+   "time": "16:52",
+   "topic": "央行",
+   "scope": "national",
+   "also": []
+  },
+  {
+   "title": "ETtoday新聞雲. . 【房市趨勢分享】\n台北人口大減，桃園龜山卻逆勢衝上全台第一！科技大廠重金加碼、機捷串聯醫療與商圈，A7正瞄準「竹北2.0」強勢崛起！全台銷冠「長耀辰」坐擁近2千坪大基地，林口豪宅品牌、飯店級泳池花園，首付38萬起輕鬆成家！\n看更多 ➡️ https://pse.is/a2lagx",
+   "link": "https://news.google.com/rss/articles/CBMingNBVV95cUxPRkhZSEV4YVJQVnBDb3ZYa0dJdmozNkJOMXFnUVQ0STdjODdvVHQxY05IYWFlby1IZHJsR2RRRU9XMGpoYjZKZGhsY1hpVzJqd2tNcV9fdzF6SXBzM1NHZGVKZk5weC1MYU9RcG5sMERhakN5OVM4OXMySjBYd2dpZ29sZGwyQzV2UXNnanZ3aHBraUMyQjY3ajBrV2NlNHV4TWFDRGFWZElMQVI4Xy1kZ1RkM0JOS21kanhodEl1NlBSNnNaUUV5MVlRNlFDV3dLamtZTjQ3SGlYekxQWkNMLUR5YXg2WHpBOFVTUE5acS14OUVsVzBJOFJPNDE3WHdYb25RUXEzVXBWOFRzSVR2cHczUHNCS2lMYnA1UWE2aDh1UjFsZGhtTHNJTm9LUE5IeTZJZlM0bV9rUGx3bDRhR1J4cV9rVGpVUDBuUzRpN09IZTlBLV95SjdtZjVmZmlzWjRLb2hKQWQ5UnpteVU1MTVvaFdwdnI4VzkyMDI4RGxCZmFqS29MS1RYX09kWC1yeHpmdlQ5Zk1xZGExaHc?oc=5",
+   "source": "Facebook",
+   "date": "2026-12-22",
+   "time": "16:01",
+   "topic": "新竹房市",
+   "scope": "hsinchu",
+   "also": []
+  },
+  {
+   "title": "青安3.0政策：逾4成民眾認為有助於購屋",
+   "link": "https://news.google.com/rss/articles/CBMiSkFVX3lxTFBqc3d5b1FNVGVyQlp0VV9fdzhLNXVHcjJzaVg2djYzMzFnaDJuTGhBZmpyNy1oMmFUekZkQkZhMHRnVldheXRIaE9B0gFPQVVfeXFMTnFHZ3JkRXEzVmVweHZkODVqLUthdk5BS1ZRRUdWdkpaWTZsdEE3OEZneVZIb3ZXeG5kWGNtaVRvLVNFUUZqQXZ5WWdOelpxWQ?oc=5",
+   "source": "591新聞",
+   "date": "2026-12-22",
+   "time": "15:07",
+   "topic": "青安貸款",
+   "scope": "national",
+   "also": []
+  },
+  {
+   "title": "央行升息「一緊一鬆」 李同榮：房市三大轉折、五大利基與兩大隱憂",
+   "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5aS2I1cjNqU3hfRTdDLVZtbkMwMERwOU5uMENBVEt5LTFOX1NRUHZ5bXNoR3Z0azdINm5QRU9QWUdVUllzWjV2bG5GSlpNY1VBdGNmeDBFd3c1RXc?oc=5",
+   "source": "Newtalk新聞",
+   "date": "2026-12-22",
+   "time": "13:35",
+   "topic": "央行",
+   "scope": "national",
+   "also": []
+  },
+  {
+   "title": "青安3.0十一月受理戶數回升 育兒家庭撥貸金額占兩成",
+   "link": "https://news.google.com/rss/articles/CBMi0wJBVV95cUxOcXdrYzB3cGJlWnJwNFhqYUFySXZxOEtLcFJaaDliMjh5NkM5a242TS1oZ2ctQVJyb2RwRXlxTk9OS0VYY0w4b2NwcEFWZTFKZHJoZFlGdFBQZEpqTHlCRFdQeHNHeFJVeFlVa1RFUWtSMFNfSS1KcjRrdkdRQmZHTVI5YmVnTkRvRzJ5a2ZLTFJVazZHeEQzaGFydkNFNWpWUENUTnh3Wm9hUzJOX0puZFVPUzZoTnB6RDBId3FiamlhZ3hoVjBsMzBxSElyeWVhcDNmVDVVbmlEcnhCQ3RNRVNkbzZOeHZ6OUlqcmlzaHBMd2s4TW0wbFZtUHM4eU1aLUV6ZUptdi01X2dnSUQ5RHliQ3BIQTQwa2hGY2trZERKdkZiTTF1VHFDRUxQVzlwdWE2YnpfMElGTGtxcUMyT1diNlRrYVU0eXVTY3YxMlE5WTA?oc=5",
+   "source": "LIFE 生活網",
+   "date": "2026-12-22",
+   "time": "12:50",
+   "topic": "青安貸款",
+   "scope": "national",
+   "also": []
+  },
+  {
+   "title": "包租公快看！房屋稅最高恐噴4.8％　「這天前」申請稅率直接砍半",
+   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBSck5TR0ZLdmxSZWREZUJpS2k3ODVlOTBzUXVWVzFFWnlqQkphVmRDYnZlcGI1by1QZl8yYVEzWFdxMEx0ZEJfWUZiSjQzX0ZBUEhTTWtVejlLdXpQWm04YS1yQTRjcUJScVJV0gFwQVVfeXFMTnpYeG90SnJPalU5UzZhazRNTTZ2SFNmbUNQZlhaSTQ5YkxlOUFMOW9zQXRSdTRqZzRPQUY3eU9mRWhWYXZ6ZGlMU0ZQWmVDTDVVajZ0RzJSMWJwSGZIcWFpQ1JCVTdNWE1taG53ekIzUg?oc=5",
+   "source": "好房網News",
+   "date": "2026-12-22",
+   "time": "12:38",
+   "topic": "稅制與法規",
+   "scope": "national",
+   "also": []
+  },
+  {
+   "title": "豪宅限貸門檻調升！台中西屯、竹北換屋族受惠程度曝光",
+   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBtTlhOb24wd0FibkdqOEg4aFF3M290THJhanhvU0Fpb1ZieWY5eGxFZC1QOG1fWTBNMlNLZUxZZzl6cGtuTUZTcDRyaXlFSEtPZnVKaWoyS2FkM2VFdkFINmxGdmRXYmxuNWZF0gFwQVVfeXFMUDY1YnJoYUlzdUo4WUlOeWgyOUpqQzd6b1hUbVkxTWZrUGhTMFBydlRNd1gyYlgxTVZoMVlCbDgtOWVJZXpxLVFPcXNyX1JEd2ZCSlVRUTRnWjBkMTJyTDlLYlFIb0E5QXY3VFNjZ2l0Tg?oc=5",
+   "source": "好房網News",
+   "date": "2026-12-22",
+   "time": "12:36",
+   "topic": "新竹房市",
+   "scope": "hsinchu",
+   "also": []
+  },
+  {
+   "title": "剛買新房竟要繳「16個月」房屋稅？稅務局揭關鍵時間點：不是算錯錢",
+   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE41OVZrcExzZ29SLTBhLThCYTFTUnprMFZ6d0RITTlUbVI0bXN3eUJZY0tWOGVDYXBCcTBWeWFpSlJLUzF2aTFjQ2NIaUNCMmxXRUVOQ2lJSDVwTDBHUUVsLUZseXI0VXdOMjgw0gFwQVVfeXFMUHFESEZoaVMyd0V4c2lCekdqN2QxZjdsVlViZ2REM0V3cVBkSzRCN09aV2xIdzJUOUdBMFpXOFBWYXpGWEJGaWY3QUlmQUVIOTJkamVEMWVRbWJtZEJDLU5mMWxDcTJtcFRGUHZ6Qm14TQ?oc=5",
+   "source": "好房網News",
+   "date": "2026-12-22",
+   "time": "12:35",
+   "topic": "稅制與法規",
+   "scope": "national",
+   "also": []
+  },
+  {
+   "title": "買房最怕養不起！54%消費者看重青安3.0「低利率」",
+   "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBIbjhoN2E0VWVVc3RlZWtQVzJYNGI3S3JwQkd4aXdkdTR2UkIwVVFiYnlfdnA4WUxuY24tc0hzSnRnQ1BrWnAxNUROQmt3bjkwdXc?oc=5",
+   "source": "蕃新聞",
+   "date": "2026-12-22",
+   "time": "12:20",
+   "topic": "青安貸款",
+   "scope": "national",
+   "also": [
+    {
+     "source": "CMoney",
+     "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1aY1RrZTVYb2JsTTVxTXBhRE5wRVlFeEJsZjZqbURSM2tCaFZYOHN6bVk3V0YzMUNaOWd6TmlDVVpkaEtmOVBQRGUwdmhUYUdYNkJhZDVuWkc?oc=5"
+    },
+    {
+     "source": "LINE TODAY",
+     "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5GQ1l0a3FYdWJUazZsSGs3aTAzT1ZYWU94Qi03Q3BIeEZMWkE3TlR4QmRDSjlxeE9Tb0htaEEyZzctelpNQVFOV2JpTXBzbHltak5CWG4tOFVibGloMzBuLU1QS2c?oc=5"
+    },
+    {
+     "source": "民視新聞網",
+     "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1IbXJDSUdUOFpsUzBWak16TU43VkpreTZiVFFublU5YWFBZ3dMUWQ1Ymw0MTdWakpJRm9Zc2RRZG5wV3RFUE9fcERtQlF6Nk9XVUhTRl9qN1liR2dsSXBHdA?oc=5"
+    }
+   ]
   },
   {
    "title": "房仲：青安3.0逾4成消費者認助買房 低利率最受青睞",
    "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE12SlJVdHdBTE83Um1qVG5IZFhXcFE4YlA0dE0tR2dJTXpFZElpbHBybGY0eGtNTkxNazhUY1h3S0s2N2hYU3hHUTRYSEg?oc=5",
    "source": "聚財網",
    "date": "2026-12-22",
-   "time": "01:32",
+   "time": "11:41",
    "topic": "青安貸款",
    "scope": "national",
    "also": [
+    {
+     "source": "蕃新聞",
+     "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5qNFAzUUFDb0oyWTlIOHhzbnNlSXJ2Sm1SZVRUWWJDU0w0al9sQVB4VkNnYjFiNVFYVVZoV1JpSTlsbjVmeUlHcFJXSEg1cDRKa3c?oc=5"
+    },
+    {
+     "source": "好房網News",
+     "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5JWG9UXzNOWVU4SjZtOURVRlI3UEwwUGVfSlRjak11aFNHNHlBdUtNWE5NVHM1NnpEVmMzLU1hdVpNMW9aZ3YyQXVPUGdERTVoVDZ3c0JvaXBiOG1Ud2hUWTYzOEJMRlBOSlhV0gFwQVVfeXFMTmx6WTVxellMTVlfbG1xd3JxRmpackpKRkdJMHpaci1JZFlweXFHeGtTMEgtY2JzY2RLYmxqbmx3T216VHVIMW1xdmNQdWFkZ3ozVW9WaS05OUgzN0RWU1B1aVNvcUxVdDVZS2VoN1d0NQ?oc=5"
+    },
     {
      "source": "LINE TODAY",
      "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFB4VmczczZIZkJUdnMtbExJNVZtWm4wMHJieDZidnZqQW9vM0dZWVVNZ1pjdDdQck41c1NNaHNzX0J3MDlrLUs0ZTVYQXNJOXNyZEVqSGxQa19uY0pSRTNoWktvXzQ?oc=5"
     },
     {
-     "source": "Yahoo新聞",
-     "link": "https://news.google.com/rss/articles/CBMi1wJBVV95cUxPYnhKZGZXX3JoaG8zOHM4bG9WSzMxY0FJM1NHaUwtdVladV9uc29XZVdJUkx5eEdwX1J1ejBPd29wd1NKRGNoU0dNcUNnQVMzNUY2RVczRFhWekdMTWVFTzAtWTVaaEo5QlF5NmI4blFiUThacG1jMWROd0RkRlV5dzVLaTd0VE9rRFBpNDBUNzJJUGw4Qlhmc1lCV2JyeDNiR3o2Qnl3VmhwWkkwUTFlS0RCTTUwQWZzN1RndFh1dWRIM2dVTmxVM01fd3pyQzlaWWM5RlFkLUxOc3RzYUFEVkJTRWNkOFdxakQ1ZWt6a21Ub3dGUUVuU3Q2NXNDNFpRd0RPcnE3RTNnRDJ0WVFhVUNrYVZIWjRUYy14b0tzWDVLSUdJTFpPLTNPOFptUlFYV19EVlk1U3VfUVptSXNsRGZIWE5rUXdPVmJFbk1RT09hMms4Y0NZ?oc=5"
+     "source": "太報 TaiSounds",
+     "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBjRnZWNllIUEJwMGM4cDR4bGRPbFNuVTlIdkxYa0ZfaWVKdUZVdnBrdlpZSXUyMjNZazQ3U2tVMmN0cDUtU05FR0ZLXzc3NjVfc1ZVMXRYdTlrek5v?oc=5"
     },
     {
      "source": "經濟日報",
      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFA1dGZHaDFUSkE1U2JVdVB3azFTVDh3YTNwSGNIaFZ3NTRabUZNbm5NSlFXakpYNXVjQXBPRUVrQTFTcWRzODkzOEVBWVR0dkRaY3hGSjJYN2hkd9IBX0FVX3lxTFBManpVemltRUlCYzlRcmVKWDJxckUxNy1CdEhkQkVqUWhSNTFWOTl2X2F0eDNRS1J2WElNN2NaOE9nZkEyOWF3b1lveGJVM0ZNNWpXUldDMU12azR5c284?oc=5"
     },
     {
-     "source": "Yahoo股市",
-     "link": "https://news.google.com/rss/articles/CBMimgNBVV95cUxNMHR2T1hWczVRLUN4MkcyZ0R1NHJia2hQYm1QVEs0bWVPcDVkakU1bmhqTFZldml3ZXJucXdzR2dHQXdTellkWF9tUm00c09Ub3B0S1hQQ3piMDNYY01WUWVWNDEyQmpNd0g2M3FjeUxkcDI0VjFGa2g0azBndU9LSlI1YkNKSXNCZTlGYWZhYVVJNUljSFhuRGNPVjdrZWc3UmdPUGNaT3NyR19ySS1GMnEyZzMwVy12djYyUWdORUhVV1J4eHlId2s1cGFDUUxteG9OOU5JdmpkOWVLLXVUQTY2NXF1VlQ0dWhWSWRYcnZxN2MxQ3BTX095Wkp0YklTbnJpR1NjWm12eEtkYzdEaEFaRlVKMWUwVXhTOFpEeUNqREVVNkpjRndCdnduNlZ0SE15ay1aX0ZZMXdsRUtYUy10Sk9oc3ozbjk5Q0ViV182b280UUlQMEhfSjB3SnVBMHp2Mmtna3N3MHpWdTAzZ0xJbjRVeDZRQ1YwaEExNHJyci1FRFNPclZOZ1BUcGxoWjQtWEtUUGFhZw?oc=5"
+     "source": "匯流新聞網",
+     "link": "https://news.google.com/rss/articles/CBMiuwJBVV95cUxOXy0yc1QyOXlLLWFZQlVUZ3FHYUdRX2xPdFAzLWluWG1BM29qaFpTdGxaMkVBVVhNbEVvck50ejlmVlNyTkI1dFBuVkpHTXJXWW9YTncyMDFKbnV5MlVNWW9VMi1wOUF1aC1RLWFNMXktN3V1VGw4Snk3dUowZWdEWElGcHBmQnRZcExhcDFXeUFuSzRrSVlGUUx6V3lJZTc5bzVoTXA2LVdJUVdmUlhEVXIxcHlIMlBKdUcxMHIxamtaeFUxZHR1WlQxR0lhc3VVb2p4Z2NlNUtFa2Ftc0pVRWptaVdPNEZfZmkzZ2QwcGpuTGtXd2wwNWczT0EzLUNMMXNibUZTcnYwckRwdnhPOFg2dEd2bzBxdHhfcVQ1ckxHRGMxTUJhRTRYMURwVVlkWWttdngzR0RQVEU?oc=5"
+    }
+   ]
+  },
+  {
+   "title": "空屋改自住、戶籍遷了還不夠！少一動作房屋稅暴增3倍",
+   "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1HV0FhTFhWN3l0cWJxeU9Ub05nalhGeGoxQ0JSNEZUOVpMMWZ3Ql9OeDFlZ2c4RDBEa3dVYjhrOFVSSW83aWNEekZCeFZxSXBrcGpN?oc=5",
+   "source": "中天新聞網",
+   "date": "2026-12-22",
+   "time": "10:53",
+   "topic": "稅制與法規",
+   "scope": "national",
+   "also": []
+  },
+  {
+   "title": "守規矩存頭期款的首購族，會輸給重新取得貸款空間的有房族嗎？",
+   "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5qQ3R3ck9USTdtS2ZJSFNTLWNIS1paVWxkcnctdkcwaUNLNU51bzgyLUdfSTUtLUhSSmwwTmVGTy00eFRCVlpiSng0bThzZw?oc=5",
+   "source": "newsdaily.tw",
+   "date": "2026-12-22",
+   "time": "09:31",
+   "topic": "房貸利率",
+   "scope": "national",
+   "also": []
+  },
+  {
+   "title": "名下已有繼承房還能享房貸寬限期？央行新制上路 「這類房屋」可排除計算",
+   "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE54R3gwNzF6dXh6Q0hUTUl3cFNYbTUzSFRQVXl3YXJycGtaZVpmbFpPQ0d1RE5aVXdFbW82QnY2WGUxeFpnNDFQZy02RjZfTS15Q0FLV1ctZUZPRE9ZX1E?oc=5",
+   "source": "鉅聞天下",
+   "date": "2026-12-22",
+   "time": "09:26",
+   "topic": "央行",
+   "scope": "national",
+   "also": []
+  },
+  {
+   "title": "房貸大鬆綁1／早點放寬能救5千家庭？專家點名「3種人」成最慘冤大頭 | 財經 | CTWANT",
+   "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFB1X2lzMFlsbzA3MGR6ZVZGcVBub2pMem5vNzFaaFVMZ0J3Ujg4aXFwTGZqYXB0V095QWR3VVhwN0MtTEdzenVZQTFZMGpmcm_SAVRBVV95cUxNYnBHMmJ6elZtZVMtVWx2NU4zUUdVSmRqdjB6NWVWY2Q3OFRHdmRoWlA5aUtFS1pPMEdzOHlXbmFpZ1B3dm1ZLTNuVWIwQjZoeS1MeGE?oc=5",
+   "source": "CTWANT",
+   "date": "2026-12-22",
+   "time": "06:00",
+   "topic": "房貸利率",
+   "scope": "national",
+   "also": []
+  },
+  {
+   "title": "央行：預售屋解約已明顯收斂- 日報",
+   "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFAxMXE3Y0tGRnUzd2NwZjJ5VlFTMTQySWx1dFZIa1dlQU1yTWdRUXZVM3lJZVk1Sl9XVlZTZ1dIVFhZNGNRYkpZTTdENFYzQUhKQ2NwVnpKOXVOZ1VtbXZB?oc=5",
+   "source": "工商時報",
+   "date": "2026-12-22",
+   "time": "04:10",
+   "topic": "央行",
+   "scope": "national",
+   "also": [
+    {
+     "source": "中時新聞網",
+     "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE43ZnczbGRnalFRX3RXVVdSU2l1ZDFZWS1tbF95SnhCVWE2X1ZkS1Q3anlYSW80S1A0LVVVb1hHR09zVmp3cDZvUmhxNlBja0ZkbjFOOUVWanNaRVZkRmJ3d00zcmo1Tms4Qy1F?oc=5"
+    }
+   ]
+  },
+  {
+   "title": "預售屋解約潮升溫每月達600件 內政部將檢討換約限制",
+   "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9PaFM1c1Jmdm1jeFgtSkhFQkZCampCaU9zRkViTEdZUTBCb0YyZ0ZEbkhwUFhHYzRXU0JZeUZ3dGVOQXpxV2tvVEo4MUEzM0Q30gFWQVVfeXFMUGdzaDVvZWxBSzVDZFRDbHMtVHdHaVY4T2I5VHRUWng2b243YzM1c2lnNkFnZFpMby1sNkc0S0lhc213MjY1S2xHVUptVjc4NzBZbTJxeWc?oc=5",
+   "source": "UDN",
+   "date": "2026-12-22",
+   "time": "03:17",
+   "topic": "稅制與法規",
+   "scope": "national",
+   "also": [
+    {
+     "source": "udn",
+     "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5JWGtOaHhqbWpZX3BVTWpSWnZjRGF6TUNrQ25UZUxNLXlrUGVFTm5VTW9lazVKWi0zS09KN25pQlVpZU0wUTZFNDB1NU1qRzZV0gFWQVVfeXFMTnA4VlFiYjQ0X211N0lQYm9uTVdVZ2FKYlBGd2tmbGhJX1JZZ3JLMEttSW9FNEp1MWdxZWlKWHZLTEhxaVFwYkw2VlRCY3RRSnNsanpoREE?oc=5"
     },
     {
      "source": "中時新聞網",
-     "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBkRkFPXy1kVHdPV2xBQTJIRXJ5Q3Z5Z196RHBlTmstb25uRXJJRzlzWnZScF9qUlJnREVESjhlbDlnWk9fTVBYZWdwOFo1SVdPMmFDUXcxUjZyaVhOb1ZFLTdGZWxwY1NjM2JoRVpR?oc=5"
+     "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1TVXJ6WjdHaVhqQ3RPQ2k4S3VrdlUydGZhY2lvaVJVWDZ3XzExWDhLQTdQeDFCN1dnaFVDdEdjQXpkMGtyclZBd1FIVWNyU1hWNnBuV2c4azlWLUsxV2hhVEt1MDdwdUF0OVU0bGFR?oc=5"
     }
    ]
   },
@@ -124,34 +390,11 @@
    "also": [
     {
      "source": "udn",
-     "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE81YmNYcHcyckc5XzljLV9OX2NfQ2xVb2tSTzlMVFczUkFfMkJDSi12MTJBM2FQV0EyV0c5RzV4Y2h0a1pRM1BGQXF4YTJjQ3NZ?oc=5"
+     "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOU2NkaDVyZXlOUjA0TE02Y0paN1lYeHZjanZVbmZGdWdMamVDLTZqN1BZeUNtRHlhRWU4SXRqVTRySzNodlFMRHhtMlFxQVNnMG5pQXhDMHFfc192SlREdkplVGc1YldOaHlLVGpyQUF4QjlldHJDWTc4OF84SHNfMQ?oc=5"
     },
     {
      "source": "經濟日報",
-     "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNQTNjSHlFbHllVm5UeWVsNGxqTkFFclgzUi1EdHFnODJQa0tWd3NvSUc1bnl3Z1h3ZG0zd2pxR0pmc1RWQTY4cDE0Zy1MeUMwSTZldnhfaGJ4cHRXUnJvOHQxeklXYm1kUDlvQVBRMDg4SzcyTTFQdV9nU0V6cGFveNIBX0FVX3lxTE9aQ0JwTDVxcWsyNEF1VnBEYTlzenlDdWtxYW4tOFdIeHBBYTYzSWFieTBWR1NzZ0NqR0s4OTBmZVFrVUhHanhsUzFMR0lscUZocjBXMWgwcDFOUXNMMTBv?oc=5"
-    }
-   ]
-  },
-  {
-   "title": "買房最怕養不起！54%消費者看重青安3.0「低利率」",
-   "link": "https://news.google.com/rss/articles/CBMiiANBVV95cUxQdy1nc1piajFrNXluN3Y4TC1hS0tBZ28wbDJVSHAwREdZNFZrZ0t3elJUTU1TOTJyb2NiZWVZcVRILU85SHdKUVFtY19YUnF2d1lJdUdzd3dlWHhBOTZyenk1M2FibC1Ublp3VHF4TlVQd2dxOTRUQzFhOHpwenFoOG0xTHNaNWZONHF1b3E0SE96LWNLQjhITWttSXFRSzFxdWYxc21zSGdGMkhJNDN6b1hMUjB4UWh4aHdtb0doRjdiV3lFSlRoMDhzZGJSNG44Vm9oeFRTcWg4RmZhWkxIdkVZLVc3MUFhVENHZDJLVkthY3lMbWVTQ2hWVXhMVllPSFhEWmxLTmprY044b2dzVDBHZC05dS1JTHIzU19jb21QTjJ3TC1NMHNkNElZZG9ibVdkaS1mTl9rT2JHWDVWRnBqdzhyWHp3dXNxeEVLSzFfelM0eXZhS3gtaVk4UDN2VmhjQmk0ZnROX0EycWI3U0RsNUpRSmdsd1hDM0E3dkQxVXFwVWcteA?oc=5",
-   "source": "台灣好新聞",
-   "date": "2026-12-21",
-   "time": "19:07",
-   "topic": "青安貸款",
-   "scope": "national",
-   "also": [
-    {
-     "source": "LINE TODAY",
-     "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5GQ1l0a3FYdWJUazZsSGs3aTAzT1ZYWU94Qi03Q3BIeEZMWkE3TlR4QmRDSjlxeE9Tb0htaEEyZzctelpNQVFOV2JpTXBzbHltak5CWG4tOFVibGloMzBuLU1QS2c?oc=5"
-    },
-    {
-     "source": "民視新聞網",
-     "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1IbXJDSUdUOFpsUzBWak16TU43VkpreTZiVFFublU5YWFBZ3dMUWQ1Ymw0MTdWakpJRm9Zc2RRZG5wV3RFUE9fcERtQlF6Nk9XVUhTRl9qN1liR2dsSXBHdA?oc=5"
-    },
-    {
-     "source": "蕃新聞",
-     "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBIbjhoN2E0VWVVc3RlZWtQVzJYNGI3S3JwQkd4aXdkdTR2UkIwVVFiYnlfdnA4WUxuY24tc0hzSnRnQ1BrWnAxNUROQmt3bjkwdXc?oc=5"
+     "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNd1hWZ0g2RmZjQ1BBczAzZFJDU2RIOTBCTTM1Z0MyMHpmekFCZDNnbXVSWW4wMDZVczZaMzNEVS03QmlNVHNuck9pRUVpOGRmSWRhRVpxcmd3OHY1VzRyck1kaU9EaGVYdTNvRF9ZS0g0MUp3OElrY0QtY1doYlphd9IBX0FVX3lxTE9aQ0JwTDVxcWsyNEF1VnBEYTlzenlDdWtxYW4tOFdIeHBBYTYzSWFieTBWR1NzZ0NqR0s4OTBmZVFrVUhHanhsUzFMR0lscUZocjBXMWgwcDFOUXNMMTBv?oc=5"
     }
    ]
   },
@@ -161,16 +404,6 @@
    "source": "Yahoo新聞",
    "date": "2026-12-21",
    "time": "16:48",
-   "topic": "青安貸款",
-   "scope": "national",
-   "also": []
-  },
-  {
-   "title": "預售屋解約金狂飆863億！民眾黨示警新青安後遺症 2028年恐掀賣房潮",
-   "link": "https://news.google.com/rss/articles/CBMilwNBVV95cUxOM1JvZEd6cjZTbXZJMWdfVHFWNXRjdExFVTQ1OE1EOEdtT2lLLWRuZEIxSURMYi1LcXNGc0RMbWtsbHRsTHQ2WGcxNC1ROGp4UFZwX25VR3Q1cG5hQ1c1NG9YaEN1N0xyS2YzMThaUWxPWXlWTzhfSnpPa09EZWwxakNVbk1nRmNLRl9UTWRkNVpwcURCby1MRGFMelZIaV80RnNCdjNhVHpsU0J1STA3UGd3ZkViUkFvYXVYZy1LZVAxM2x2eGx6MEI1bnREU0lNVGhtZC10VHFqNU9MYWZVYmRKZTB5NDh4X3RXbGVWSy1QZEVKSGNkdlRMTTQzZUl1SzllTDJuQUFaQTE1bzlUQ3pEckI2czlPOHY1Vk9VWDY4NjdhSktLMHpjanpVQ1RPMkhfMGNqTVBkcmo5RjZ4X1FJOTRjTllzMENXQ29SM3otaDJXX2NzRjJJWlBGR3Q5aG1QVkF4UlFEY2w0cE9Fc1FjTVppZVVyaGRaYmdLOVE0ZldLY2tuOVJ6M1lnbExvU0U2QUliaw?oc=5",
-   "source": "Yahoo新聞",
-   "date": "2026-12-21",
-   "time": "16:42",
    "topic": "青安貸款",
    "scope": "national",
    "also": []
@@ -205,136 +438,7 @@
    "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE9jR1FXMHB0S2w2cURXX08tM1hoM2x6Q3hPLUgtWWxxZmIybkZUZkZIQmdweVkxNDJOVDZ5a2wyNF9UMU1Sb2cwajRHbllHUdIBX0FVX3lxTFBZdVowYndzU3Itb0xranpXa1hLblJLR2lYQWY1Q3BsOTVLNExJcGJRSmdfamtUSjVmRXA0YVZDSWdUQVZIQTZBdFJSeDktV1pMT2tOLUpRdDMwSTRIVVlF?oc=5",
    "source": "富房網",
    "date": "2026-12-21",
-   "time": "15:41",
-   "topic": "央行",
-   "scope": "national",
-   "also": []
-  },
-  {
-   "title": "央行放寬房市4大信用管制",
-   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFB3Q3dEc1FicEM1V2ctaUYxX3FnTUxBYTlPb0dzbkxiVmttZmdPWDFIc1RlTlRKcGlOTjBsN2ZLTjRpclNjdFlqV1lMVF9Ra18xRHJQRkxGMHZyQ3lsYUY0S3RGOURQUzZCMEV3?oc=5",
-   "source": "中時新聞網",
-   "date": "2026-12-21",
-   "time": "15:30",
-   "topic": "央行",
-   "scope": "national",
-   "also": [
-    {
-     "source": "鏡週刊Mirror Media",
-     "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9OTjd5V0htQjRtTW9xRmRUUFJoUEFLc2E1UzlKcTZpZ0ZrX0w3SURlZFA5THg1UEdyQ3c5azh3dWpWTlR1YWFaT0JCX2owTkY5TUhyeUtQSUxWM2M?oc=5"
-    },
-    {
-     "source": "中央社 CNA",
-     "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE96MUdBODhUdkY0cExqU1hmNDhGeGx1MThMYlRBa3dNblA4NkhZdTZYejRjQ0dOWGRoQXJYUnd2UnZrd2RUcWtLa0N5YXRqakhmMFY0dlJRMkExUQ?oc=5"
-    },
-    {
-     "source": "蕃新聞",
-     "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9KaWVpVzhDcndUR1lOb080VTRMeUdGaTBGVFR2Yzh5Q2JNSkVhV19uVks2cXVWakg5bVQzNGhSazVFRGh3czVKbS1WcjByTGxabVE?oc=5"
-    },
-    {
-     "source": "好房網News",
-     "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBNNWNrRHB6aVdHYXZ6MUtwZlRHT3NjWnJhQ2hSOUkyYlJWVy1yR3RLUXhKVkRoc0xHTHY0TDIxNUtaZHJfYmhCd2JZanNPUjhidUZGeExHaGRydWNMdzUyQ2k2TVpDc2ltbnRn0gFwQVVfeXFMTnMtczRDV0RqSkgyRW5nU0EwYk5XS3Z4RGxZWjBkUHB1YVNSNzNZRFY3SFhyYVhuZnV6dXlFQmJJdmllR2hoNFJ2OF9xQ1E4WHVrNTktbU4wLWYwYU14VE1oMDNYSEVKUjktUGoxYzNLcg?oc=5"
-    },
-    {
-     "source": "Yahoo股市",
-     "link": "https://news.google.com/rss/articles/CBMilANBVV95cUxObGFFeERFV0VMRWNHQ2pkc056NWhLYnVSQXA2UHR3NkVQNUg1cTRxN2l6NGx5UGtoblNZZUpEUkNOVWI5YjYwaGFwWl9ubVRGYk9XSjl4Y1FITzZOUW1HS0lBeGFUUExxeldpVGVqNWVSRTgxeWR1WGhuNUJOLVRnTDlrdDV6NGdtUnFVVUl5V29zMkxRdXhkZkNYMzdHV1JjVHplLU56eTYzb1p0V0FSbGl3d2owOEdvTUJMd0tfRDFZWDEwdlNhQTBnS3lTNi14VjMyQ3V2QzV4amdMT2VhZlhST3hNZGFlQ0w3NzJOTVB0MjA1ZVh0QXN2bXY2R0syTVYtU016eUFHSl94ZERERGxLeDkyMDZwMnNuQWRJelpQOHVBMGFtam44QzJiYVRoejRnRFdfV09Eb0dCcFBFTnJMcG5RRFJTd0R4S3hDZ2FvSzNPa3BYaG9WNkVPdUZhUkkyR1UxRWxFNDlvakZGSklxYUxvQS03UWlIdlNZU2ZjaS11UTdfTkRTVFA2eGY3YW9UOA?oc=5"
-    },
-    {
-     "source": "Yahoo新聞",
-     "link": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxQV3FLamdPQ3RDQldBVnY5UE5qMnZ6MHd5OUxLQkh0aDZmWEJTOFJzQm9RV0NGbEdlazJOc3pfRGozZGk4UXE3NF93N0Y4RDc5SEtCY2YteXVLdDJSdmVKY0tYUDNsZ3BmOTF2Mnc3cDYyb0dpcENGYjBvaFJuUjhqWGo5dGlRY2NZY1QwdlAyU1F4Z1FHSU9pNVE0ZlFHZ3l1eDgtUTQwbDBya05JY0YwODFCSnNnakpuTmllMFdhUVZBVi1ENFpoY0phRVI2b25OTkZscGVkQnJSdE5VMUVCVTZ4U20wUXd1M1NKVVpfZUZNOGM?oc=5"
-    }
-   ]
-  },
-  {
-   "title": "新青安、限貸令接連上路！他不解房價依舊高漲 網揭殘酷真相：成本越來越貴",
-   "link": "https://news.google.com/rss/articles/CBMizANBVV95cUxNSzM2VEVQdDhPakJYazZFem56aTZhdWxWZENGN2U2OUhldXlEV1V1S1AybFJScFg3UzRONjdUNUwtSWl0Ym5UREM4UHBIUUZUOHA3aWNIQndINE9VdEc5Q0I4VzctaXNMQmJyaUVEZXUycERuV1laRmJKTjNOcktOMVhYTmdhd0pBUzNwUWZ4Zjd4V3E0MUo2TWtIcFVTb2UxR2w2MTBLRl9XdTFyOXFBVWowTmw4c1ZiQ2FCdW55blc1a0M2SDhYVUttOXFfbzlQMm5TQWZsNC05TlVfckM4LUhBT2FGRElDR1NiS2QwZF9RbTZIQTNMYkRERzV0RnJKOW14ZU9JVEtyU0p0d0x5eTBfcVA4ZVpRVGQ3a2VMNndTcE5MekVqYWtET3h1M3NwZmk0dWwwRllWZXMtRlI3QkVKLXZqMjBGN2NkZ01nUGZUU2hpUVZkZmwyb1Bpb2pVVnBWckNPWHEwN2x4eUpwYnBwSVM3YkJfbUhxZGdKVVRYMWpyX1lPSm9RQnE5STh4Sno3UWZRa2d3cUlESzUxc1dUaTFxSmtDTFdXMDlMc0hQaXZHOGtXR2NwSkstRHNZc3cwSlhOeklXWXZB?oc=5",
-   "source": "Yahoo新聞",
-   "date": "2026-12-21",
-   "time": "14:32",
-   "topic": "央行",
-   "scope": "national",
-   "also": []
-  },
-  {
-   "title": "房貸撥款恐更慢！專家斥央行政策「放火又救火」：建商應降價加速餘屋去化",
-   "link": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE5abGpBMUg3MlEtRmZ4cHJYY3FiQjhkem5Ed3dOTmktY3kxTTZ3RGRaNUdGek9yQzhjY0tkYThKRS1TNGVZTndPTA?oc=5",
-   "source": "5168實價登錄比價王",
-   "date": "2026-12-21",
-   "time": "10:15",
-   "topic": "央行",
-   "scope": "national",
-   "also": []
-  },
-  {
-   "title": "第2戶房貸成數解禁別急著換屋！房仲揭「先買後賣」3大資金風險",
-   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFAtVW01UXVtOWpJUE0zLXpEaUFERkhwOWl5WHhmd0tmWWhldFJpZERVMnJkblNoY2hXZHdhenltUloxR1dUMHpndU94ekowT2JFNURMY1RrcHVxeEJpQkZiLUczRjdUMmxWQ3Fr0gFwQVVfeXFMUExUanUtdW80amZMTGZoYXpSVkFhbE03UHFNQWFGVUlHc25KdXFoRVZxNHNrdnV3ZG84Q005TXlQNkRjNWdxZzlhWExjdTR1dmI4T3d2TmQ0UU54RWh1M0tXOVl1MzNsc1Q5MW4zY3k4SQ?oc=5",
-   "source": "好房網News",
-   "date": "2026-12-21",
-   "time": "09:52",
-   "topic": "房貸利率",
-   "scope": "national",
-   "also": []
-  },
-  {
-   "title": "屋主買房僅1年、裝潢後加價150萬出售！首購族苦惱如何下斡旋　過來人揭3大風險",
-   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1lc0R3eUlxaFFNazY0NTkzdVlJVjNEdzZ2Rl9oWXliLXlHalFMdTVqRUhlUEpzeXBDSFduOHRsR0djeTZWbjlSeTh3RGlvUkJSdG5aYzF0WWRxS0RwajlkRmZRWUFJdDlUMHdF0gFwQVVfeXFMTWp0MWNvWGgxMGRocFQ3NFJYb0RscTBvamhGbFFiNVFOcG4xUlFvS0IwamVrUkRzdXFBSmJJTGVtYU1CTnVwTjN0bkctWjdhZjF6WDQ5cXFsc1liR05WRTlPMWd3Z255elU3Mjh1ZEpqaQ?oc=5",
-   "source": "好房網News",
-   "date": "2026-12-21",
-   "time": "09:44",
-   "topic": "房貸利率",
-   "scope": "national",
-   "also": []
-  },
-  {
-   "title": "青安貸款迎升息、補貼退場雙重考驗！不同撥貸年份還款負擔大不同",
-   "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQLU5kOHloM214YTZMUGktaU5nZ0pUYzkyckt0VTdBLTZBMUw5cDIwWGVRSkNUOVEzLU8tVHRTYmRUTmFTMEozMkx4d2Z6bm85ajBMUjRaZDlocE1DUGxLYlJFeFB4WW1oLW83Ml9SU3ZydDNMRWs5YTNiTHZ0Q3Z2SjhRVDlIbXhO?oc=5",
-   "source": "PChome Online 新聞",
-   "date": "2026-12-21",
-   "time": "09:16",
-   "topic": "央行",
-   "scope": "national",
-   "also": [
-    {
-     "source": "newsdaily.tw",
-     "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE11WnVyRTRqZ2VZaDl6NlVKQWFsXzFBZ2tFMmZMNXJvQTVGVG1MSzZlejMtb0tzLUJUSWd5U3NlZ2dVWXA0OGc2b1J1NEFFQQ?oc=5"
-    }
-   ]
-  },
-  {
-   "title": "央行打開房市大門2027一旦再升息 首購恐掀「脫北潮」退往都會外圍",
-   "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1Ec1Q4ZlRwU3VMMmZucG9hTHdQYjdmX3lXMXVKODcxVEJoZ1NIdEpyQmdrN0xJTDFxSFhsR18yTXNYWS1vbTdENWNfZl9YZDVubXdB?oc=5",
-   "source": "鏡報",
-   "date": "2026-12-21",
-   "time": "07:00",
-   "topic": "央行",
-   "scope": "national",
-   "also": []
-  },
-  {
-   "title": "升息效應+補貼逐年退場 青安3.0申貸戶兩壓力夾擊",
-   "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE85WFFaY2RxMEhBLTNZMWJxU0c4YW9lRVN6R1NVWFFfaGpZN2RKcjZkbS1ybzVVNzFkOHg2ODBzYzZKNW9DU2ZMaWVVWDdOSG550gFWQVVfeXFMTUNvR1RBbU1acmpaeTVkSkZacF9XTl90aXpIWU5SOF9NTUttOFVzRFJYdEpBelUzd1hoYkVuYUx2MHFmU1ZkeWEyRE1MVFBQX1kwaWRFREE?oc=5",
-   "source": "UDN",
-   "date": "2026-12-21",
-   "time": "02:24",
-   "topic": "央行",
-   "scope": "national",
-   "also": [
-    {
-     "source": "udn房地產",
-     "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQWjdfdlFuaW96aWJhMHBVYWEwWERiM29Ma2tyNC1VOWxZaGhCMmJDREhyNFJVOUlsU3MwX2xxSE15TGs0QUU5bzFPa2pmbk16dndweGNUbkg2T0x2RlBzRWotdHJGWUlkdDE3LUl6M3c5VFdwOHZuQjB3X1AwZW9mWFMybw?oc=5"
-    },
-    {
-     "source": "CMoney",
-     "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1EQVhQazRJY3dyZzc0LXRMQ3VUTFRYVWt3WUJVU2Nqa2ZMSG1PSHJFME9yQ3ZjTkNGUXFIZEhSbk9ISExFa2NuN3pzZFRoSHN3VFNuLUNFdUE?oc=5"
-    }
-   ]
-  },
-  {
-   "title": "升息壓力 新青安利率漲不漲 市場緊盯",
-   "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBXRm1hc0NBYzhoRU9uUm81NzViT1V4VDItMzYwMG5vUl9saWhDdmYtX1BfRmpfcHRHcUZxYVhlZnpTYldVM052cjRHSFFIZFgw0gFWQVVfeXFMT3V5bVppUkJCNVRIN1Z3dE9nZ2tMdlFXa3ozaTdOa1BfYTFySG5MMW1naDBIa0MwMERaemZQZ1V2WVpwWDdLSkE3ajNVRHh1RENjSkxOVlE?oc=5",
-   "source": "UDN",
-   "date": "2026-12-21",
-   "time": "00:00",
+   "time": "15:44",
    "topic": "央行",
    "scope": "national",
    "also": []
@@ -363,61 +467,6 @@
    ]
   },
   {
-   "title": "央行理監事會本週登場！升息降息？信用管制鬆綁？能買房子了？市調出爐",
-   "link": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE5JSWlZMkt6UjkzYUtaU2ZfQjRJaG9VSXloS1NDcC1UcmJyVlI2aHczeXRQaGlnT0xiaDJhWm1DaHhzOFRvWlpxYtIBTEFVX3lxTE5uV2JkUHlQUmo0TVVmVFl6eUZnaUgwMlZSOWFjNWFqTjU2SmlaamI2S0l5blV6RkQ2ZGlFcXlaNmdpdHRISWV6WWlpc2E?oc=5",
-   "source": "三立新聞",
-   "date": "2026-12-20",
-   "time": "21:49",
-   "topic": "央行",
-   "scope": "national",
-   "also": []
-  },
-  {
-   "title": "央行升息卻鬆綁房市「放火又救火」？學者點出2大問題砲轟：長官從不關心社會撕裂| 張庭維 | 新聞",
-   "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5LQ0MxeHpvUDNCQV9ZcEdKOGhYUFppeF9mT1JBaXd2a2M2ak81Z3FlVFRCcVlpUXQxOEYxc1BZMWlOZWp6UGVIYS1HRHBJUQ?oc=5",
-   "source": "風傳媒",
-   "date": "2026-12-20",
-   "time": "19:15",
-   "topic": "央行",
-   "scope": "national",
-   "also": []
-  },
-  {
-   "title": "新聞幕後／新青安2.0排富？學者批「根本是劫貧濟富」：一開始就是錯誤",
-   "link": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFBTSHdnamd6MWdYX2xGRFZFMlJieUVhX0tsTHpEdUVwMHlqVnZJeENwYWI5Nk9wdGFxVi1oaWF3VFZoQlczZDJmaNIBTEFVX3lxTE5BZ0Z6ZkZ6TzFEMllOaFFITWpPNzA1NUFTYjBRWWVqYUZYQlJkYXJEcmZLZS1TRmpSd1gwZGlyeVhGVFFiUV8tZVpfMDg?oc=5",
-   "source": "三立新聞",
-   "date": "2026-12-20",
-   "time": "18:44",
-   "topic": "青安貸款",
-   "scope": "national",
-   "also": []
-  },
-  {
-   "title": "限貸令鬆綁 房仲公會喊話銀行別再卡房貸",
-   "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBTYVo2X2Rpa2F2eXpadHBuVklJR3lDb0czVGVfMWlpelpoWkRoMkFoUGlUNF82MFVaUlBBMHc3NFFGNlh4SmV0bXdCWmxvaVZUcTBmZGM4TjVDREd2?oc=5",
-   "source": "鏡週刊Mirror Media",
-   "date": "2026-12-20",
-   "time": "17:50",
-   "topic": "央行",
-   "scope": "national",
-   "also": [
-    {
-     "source": "富房網",
-     "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5CTGJsbFVwNm5wTkc0WVJDdndYSE1PaDhBaGpBcEREUHFlajE2N3NmX214U0VfWWhBVlRMNFJ1dTg5ZGZiY083NWxjelpJUdIBX0FVX3lxTFBaOXlHNGYzYmNpdnRYcWZ4OV85VVRCZnNyY0pKYmY1elVCR29xbFpLQlhtSmFPSXJKQ1FiOHpTQWU0TEk4YThUT3MtekphQ29hWW1mWGkzd2FUZWlVYzFV?oc=5"
-    }
-   ]
-  },
-  {
-   "title": "青安3.0將上路！房貸補貼3＋3年　1圖看懂新舊制7年利率變化",
-   "link": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFBfSnBCaHo4SzV0dmNBMm52d1lJZ1hnZXpWNUwycGs2UGIzTUJKc3lici1vUm1PRVlydjZYQkhPcXJacnZpWVFMcNIBTEFVX3lxTFBaSXlZN1RhWDVxTXJqRW1uYjR1NXlieUdRbnFKUEhlWXNBWDItMU95cGlRWkVvLUVVNFdMejI0Y1lpdUFzUEVDQ3ZjTjE?oc=5",
-   "source": "三立新聞",
-   "date": "2026-12-20",
-   "time": "17:19",
-   "topic": "青安貸款",
-   "scope": "national",
-   "also": []
-  },
-  {
    "title": "租屋族想買房卻只剩嘆息！小宅房價飆漲超大宅　新竹5年暴漲7成6最扯",
    "link": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE93eUlPUVppR0tNV19WbmF0Y3Fld1FtYndTc0NNajVKN0hlQm12N096WjFkRW5nTFJlYUVIaGt5TzlXQ01Rcnh4M9IBTEFVX3lxTFBBRERXODA0RWJYUTVyakhBVVlJUm0zcTNoOWExeG8wT0xFYlpjdmpOaWp0bmNrV19feFdRSC0ybVlzU3pkT0lOZXlQMjI?oc=5",
    "source": "三立新聞",
@@ -425,16 +474,6 @@
    "time": "16:58",
    "topic": "新竹房市",
    "scope": "hsinchu",
-   "also": []
-  },
-  {
-   "title": "房市瞭望》央行放寬豪宅線 全台四縣市最受惠",
-   "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTFB1UllrVzV3UXBIWXVLRjQ0ZWkyd1dIRWRBYk9rTkoxa254VTVMYjlSdWUtLTJGZHZTZEhlODFsWHNwYzRqRkI5Z2xxQ3ltajJ0SFMwbXJjUHJnS09GR1RBMjRTUndGZ0NDWUY4OTVRcTF1NFk?oc=5",
-   "source": "民報",
-   "date": "2026-12-20",
-   "time": "16:00",
-   "topic": "央行",
-   "scope": "national",
    "also": []
   },
   {
@@ -458,34 +497,14 @@
    "also": []
   },
   {
-   "title": "竹縣關西鳳山溪污染案延燒租糾紛 違建廠房遭拆求償166萬敗訴",
-   "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBMSnJGRDV2c2pkbjBPSzhBOVVVS090YzY4MTRDYnI2YUQtclVtNHZNWHdQejBNaHNSMURCT0xkd1FPNDM0ZS1qeURyQkd2RUFTNXhVZ1JLNTBJbGpmYnRhaEJYSmhyUzdW0gFuQVVfeXFMT284dnRhZGZKVUxvalZwbTlaSWtNbHlPUW5ZRU1iWDE1TDBqUDgzVFR4bkNpMGlJQmR3TlM1T3ZCVGNlU2hqZ1dLaVVrU0hIRU40WEFla0xTSm5rX1NYRkgwdUtEejZpR0pZdlFzNkE?oc=5",
-   "source": "自由時報",
-   "date": "2026-12-20",
-   "time": "11:51",
-   "topic": "新竹房市",
-   "scope": "hsinchu",
-   "also": [
-    {
-     "source": "UDN",
-     "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5rRWd2UHphcWc3NGU1QnhBUVRJNHRtYjVvY0VFeXRPZzJ0M1ZWMFVaNWc4dGpiZGlwdi1pSGdJYmQ4ZmdtWllmQXJKamMwcExF0gFWQVVfeXFMUFJZSnNMNHEzNmMxc2JDV21vd0xvcEFkdDJvbm5DRlhURldmb3dwRDZnMGpJOU9hYm5RWUdSaEFDbko4WGtVRENGV1l5SmNiQVpxbUx5OHc?oc=5"
-    }
-   ]
-  },
-  {
    "title": "竹科周邊租買雙漲 非科技族購屋難",
-   "link": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxNOXA3NDBvcmtmem1fMnVITDFHaEVhZTNIdzNHQzZ5V3cxRmRaNnNGUEQ1c2lpa0daNy1kMFJqTmZwSGFKaXdiOXVkelBRVkRhX2hhRWNZMGlDenI3c3N1WkdnM0dSQkF4UkpBb2ZncndqOTdLX1RVVE5vd2VXVUVKeFRVWFRQaXFFRFF0cXNhQnNCMWlKRlJYbHA5ZXQycWc2eDBvWGZtQ0RwdWtJVHhqZTEzNnpqcVYxdk0yc0U4b2xjaFNfRWhzYTRCa000ZXV6OVR4Z3pvMlVGYk5CS05LWGFXbExBNHVWSmlFel9uMEw2eXY3RlloeGF6Z196eGxuNWl1aWtlaEo?oc=5",
-   "source": "Yahoo新聞",
+   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBZUzBSYmVMSnNIY1pXdEtUSjk5Ymd6TkQySkRlMS1TeHVuTE5iYlg4N1ZrVERxc0EzQVg5bnpOWjB3N0M4RFRSN05oNzYtU1M5VzVncDk2NjhYWk1fWHZuazdEbXpUTjlCU25N?oc=5",
+   "source": "中時新聞網",
    "date": "2026-12-20",
    "time": "04:10",
    "topic": "新竹房市",
    "scope": "hsinchu",
-   "also": [
-    {
-     "source": "中時新聞網",
-     "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBZUzBSYmVMSnNIY1pXdEtUSjk5Ymd6TkQySkRlMS1TeHVuTE5iYlg4N1ZrVERxc0EzQVg5bnpOWjB3N0M4RFRSN05oNzYtU1M5VzVncDk2NjhYWk1fWHZuazdEbXpUTjlCU25N?oc=5"
-    }
-   ]
+   "also": []
   },
   {
    "title": "房市冷、賣房稅金卻暴增　新竹縣單月年增186.6%稱霸全台",
@@ -493,51 +512,6 @@
    "source": "ETtoday房產雲",
    "date": "2026-12-19",
    "time": "15:00",
-   "topic": "新竹房市",
-   "scope": "hsinchu",
-   "also": []
-  },
-  {
-   "title": "豪宅線放寬！門檻一口氣拉高1,000萬哪裡最受惠？台中西屯奪冠、竹北居次- 房市",
-   "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1pZkVyRFlydmtLUkRRc3JlZUpnekpaUVpka1pMSUpISzJoUEZwaHM3ZElIc1Y4RmpXeVNVS3FMYmt5ZXVXMWtZQ1p6bmpwZS1sVG03Nk1sM2FWaGZfQkdF?oc=5",
-   "source": "工商時報",
-   "date": "2026-12-19",
-   "time": "02:30",
-   "topic": "新竹房市",
-   "scope": "hsinchu",
-   "also": [
-    {
-     "source": "經濟日報",
-     "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBDOEhfZUs5dllobmtfa05fNVBfZXBubW5icC1nWDJzZi1Obi03NkFhdUdqaGpQSzlIR0QtZV84RTMwNWJLc1czLTM0N2p4dUZRV3FWNHJTUUJLaG1IM3lv0gFfQVVfeXFMUEM4SF9lSzl2WWhua19rTl81UF9lcG5tbmJwLWdYMnNmLU5uLTc2QWF1R2poalBLOUhHRC1lXzhFMzA1YktzVzMtMzQ3anh1RlFXcVY0clNRQktobUgzeW8?oc=5"
-    },
-    {
-     "source": "遠見雜誌",
-     "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5sX011WEZxRU5NS2lKTGlCVU5JM19kWGxUbmI5b24tdGlhRWxJX29wV1hzbGNzR1dYemxYd0Fzb3kxek8wQkdlRjhhaTF1dw?oc=5"
-    },
-    {
-     "source": "富聯網",
-     "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNTUVfNThtbVFkNXlIR2JnY2VabTBJMHJSUXN4d3FxNlFxMndoSEJWTWl6ZTJuWFE3aHdtVU40VHNJUTJXWThKQUxYbTJxVTlNcDhBMXlVcnZkR3FwTGd2RmpSa2dZX0poUHdEUm5TV2p0cldwZGNrTFAzeEx1X0FRbkJkY3VzTDk1?oc=5"
-    },
-    {
-     "source": "AN不動產新聞網",
-     "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFAzQkxRZDk4M19YSVVQQzU2NWx4RkVobi1oVTVITk9RQ2IxYW5JMDZJVFBTT2I1ckJ1dmpiZm94eUl4Y29Zenhrc284UG5tbVpQNlBMaWdLUU8yeW9Xdmd0cllYTQ?oc=5"
-    },
-    {
-     "source": "UDN",
-     "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBlUUpUd2xNQ2NlSkxTTnlENm84U0FocDEyQzF6alpBektBVmt6TXZHM1dNUUxpWlo3YW5RblFUTlNjeFZIRkxRSVlhdU1SUkZE0gFWQVVfeXFMTTNwU0c2NDR2LW5pX3Ftd0RuX0RsM1VIWnE0NTZzRUhxNzI4OTZtdVBhVVB2NXhQWGNFVDBKd1lRRDJzZURHZXNPeU1ZYXpqS2RGX0dNemc?oc=5"
-    },
-    {
-     "source": "udn房地產",
-     "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9scTR5S0ZpREhBQ0M2djlwWHZRRHhTQ2tzQWxMeEdNUC0wZ2RaVnp6X2dtYmJheXJxTWl2SzVlSy05eXpHVzJxTUZVbUh6MkhvVkZKN3JGQnpxeEZj?oc=5"
-    }
-   ]
-  },
-  {
-   "title": "新竹高鐵站前特區　2字頭有感房價",
-   "link": "https://news.google.com/rss/articles/CBMiR0FVX3lxTE1GWWFqTjJtSHlPTFhsM0ZQZFJNVVV4ODJWWWlEWkN0dWh3TU5sT3JoU0FuTXNZT2ZpenhQU3IweGk1RERtYzV30gFLQVVfeXFMT0RaUFVMS1ZFcFhJZHpnVjNrNUlwSEc3dHJfTDZnX1BqVjVBbXhPTUNpSHA5V3NJTHZnNUFSMDJDREpwTzFETkt0NHBJ?oc=5",
-   "source": "三立新聞",
-   "date": "2026-12-19",
-   "time": "00:50",
    "topic": "新竹房市",
    "scope": "hsinchu",
    "also": []
@@ -558,41 +532,6 @@
    ]
   },
   {
-   "title": "每坪省15~20萬太香！　青埔A18房仲：3成買盤來自新竹　",
-   "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9ULXFhV1lkbXFiVDdHSDZyV0RVU3U3NFRQU3lITDQ5OHJuUkxxaHBVc3c5ci04b1ZqX0I5Z1M0a2I0ekpVeXdBNk1qbElCRVdtU0HSAVBBVV95cUxQNjZSSTI4TlNpRmxkZ2tJZzNkV2pUV3ZsU2RDTXhpeUZqcFBiSmRmZTVEeDNCMDRBOC0xNG9xWnB5czNBMm1JSnUwMjZqbE1RYQ?oc=5",
-   "source": "ETtoday財經雲",
-   "date": "2026-12-18",
-   "time": "18:02",
-   "topic": "新竹房市",
-   "scope": "hsinchu",
-   "also": []
-  },
-  {
-   "title": "卸任前迎重大建設！竹縣立總圖今開館 楊文科打造「森林中的圖書館」",
-   "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9aUWJ4Q09QYVh0bXRJRVdQdjdmNm5UMndPcmJkUFdZY1BhaC1OQWlwZlpZcExHNC1ST2g5c3NaUkFxRWdldVdCcUNxNV9WbUJGUG9CQWl3NWdfMVBrd1BIOXZB0gFiQVVfeXFMT1pRYnhDT1BhWHRtdElFV1B2N2Y2blQyd09yYmRQV1ljUGFoLU5BaXBmWllwTEc0LVJPaDlzc1pSQXFFZ2V1V0JxQ3E1X1ZtQkZQb0JBaXc1Z18xUGt3UEg5dkE?oc=5",
-   "source": "經濟日報",
-   "date": "2026-12-18",
-   "time": "16:10",
-   "topic": "新竹房市",
-   "scope": "hsinchu",
-   "also": [
-    {
-     "source": "今周刊",
-     "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOalRacnNKRzJ0cFB6QjBHWlV2VDlWTFFHbFZHOExLQWU0YVE0ZjhwSFEyT24yVjQ3djZhSXdaVC1vb21JU1FCaXgxa0U2LTRnQTU3RjVaeHMzVjQwdlhRMXJkOC1SaEMzeE85OUY0Uzludk1reWg3QlFEWHBSOHRybQ?oc=5"
-    }
-   ]
-  },
-  {
-   "title": "豪宅線拉高竹北大四房卡關解除？網嘆「又要噴了」：不是工程師只能回鄉賣滷肉飯",
-   "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9FY2h0emRfVkx0MDdYS1lVVVIwU1VvUFVJN0FFM1BpUTRrYjN2YmlFOUpVNUhUYnIzVG8wNUg5TnlILUdHb3ZMNUtxRW1mRllwS1dtMDBiNWFsNnI50gFiQVVfeXFMTUxTU3REQWN3QUxLMjJ2U3ZuZjNkZEhPMzI0SEdQTm45UlVQWEljc3RhWjRRc003c0dfbE4yTTN5dHAwRnBlcm14OWNqR2c2S2JCbC1tSEtoYTBsM09ZU3haZ0E?oc=5",
-   "source": "udn房地產",
-   "date": "2026-12-18",
-   "time": "14:18",
-   "topic": "新竹房市",
-   "scope": "hsinchu",
-   "also": []
-  },
-  {
    "title": "【開箱筆記】大和邑容邑｜新竹市區兩房預算住三房 成家不必在房間數上妥協",
    "link": "https://news.google.com/rss/articles/CBMixwJBVV95cUxQdWFBaHdRWkZBVFNqOW5zaHF0b19wdW1RYzQwVURFZkhRejVwcEZLai1mS2NaVmxwQmFoT2VLTVM5aE4zQjltRU9nVzlRUlJnbTdWTEJfRU5EVlZMbDJ3bUZzMm9IbjJsTjN5cS1LSjZvRzJ3NmFkYTItaExiYzZKYThGcElrVFo5RlkwMVV2cE9WcHVHZ0NSakdBSWhDT1RCY24tREI4U1d5R0FiX1ZFTUROazBvX1VqUFlUazFvUEYwLVFIZzZBNEVpMkZ4WFBnVW5mNWFyMDFkdFVkQmVVcjBWYllvSUNNejNXVnBHcy05RHB6c3F2NnQ0b0x6dmphU1dEUXFXVGNmOXlrdDBUTE55ZEIwQWF5ZVk3QmRxQjY0WXZSVURJbF81U055UHpycG1wMm1WNWc2WVhTQmNHTnVEVzBJN0U?oc=5",
    "source": "草根影響力新視野",
@@ -603,44 +542,34 @@
    "also": []
   },
   {
+   "title": "房貸利率3％亮警訊！璞園李忠恕看2027房市：雙北免驚、新竹以南壓力大",
+   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBTeWxPN0x1WHRfVFBoWGlpdDI2NjM2UnpGV2d1Z1M5Wi1FQy15UnBSNHJJZk1FTGotVl9ucm1vbG9kUkdoUFJUQXBmeEVfSkQyejRodTNFUDBoQ1pLS3Q0T1l2QjlteGZaMUE40gFwQVVfeXFMT0lfdklFWUR6ckhKa0JDbUE2ZmwyT09xclZLNjQ3M1BjcFJ5UTZGbExlcGJEcHJXd2lNZk9yVWRYeEJybjVkTFRSV29PUkd1NU1KZnFVdFd6OFlXV000SWRyN1pvZDQ0SjJrNGhER0c2NA?oc=5",
+   "source": "好房網News",
+   "date": "2026-12-18",
+   "time": "09:35",
+   "topic": "新竹房市",
+   "scope": "hsinchu",
+   "also": [
+    {
+     "source": "民生電子報",
+     "link": "https://news.google.com/rss/articles/CBMiREFVX3lxTFBieS1tRUVicXlMeDRvUHg3aHdrUVpIOFphb2hob2EtMnhUUVU4cjZTUmdHZDZZWGx3MnpuclgzTHNoUmI5?oc=5"
+    },
+    {
+     "source": "Yahoo股市",
+     "link": "https://news.google.com/rss/articles/CBMiygNBVV95cUxPZG51dkl2REFDMGJTWXhoUHQ0UGxUaXI2MWJocldOSEYwM1kxN1hnYVdpR0ZqRUktdndwM1FPdTNENmplXzhJczUyMHJJSXFYNW1UekdTZDlhUXRXYUZmRW43bkp1S1BPSGo2cUxsaHhwbTFNWWluN2xLMjd5cGdKMVpvbUt5c2xTNThnQWFwWjJEb1J3TTNlUWM1dUZCaEZtVkloVGZCbmNMN1llcHNyQy1YaENKS3dVRVhFdTJLdTAtXy1XUTY2QVRLM3JlTmlKd3ZLdEc4OEpnY3F1LWVndHF0M3c2NzBwTjE2MEtVeFBpZFNjQlVfQ3p1c0Jpdk9qenp2NWFLNUN4cWVuQTB2T0RNZzRvV0U4V3ZEcWZ1VkJleXFNU3ZmdklSN0ZBeUhoWlpIT1pyR2xBX2ZESWg4RWhQUURBMFlua2VDbDdZQnJIZG03TVJhUEpRV1RZOXNKQ09iS0FDXy1XNXlEazlBMXp1NC1Rc29kcmJkMExhSWpOQmZ0NE43VmxNNkVSTldWeU9JajBMR3FuMDg1UWp4dWRnc1N2cWZKQ3RtUUlLRHgzS0pPcFgwOWRzMTl5ZUFGTGlNQ3pQbVY1UQ?oc=5"
+    },
+    {
+     "source": "住展雜誌",
+     "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5EaHBud01iY203ampCWkUyTXdVdVFBcE53WHFocUVldk9ZVDRaaE9CQ1RnNHVZdlBBU1hIRDE2NlZlSE5oYmN4M1dlYlBCMk5zS3l6TQ?oc=5"
+    }
+   ]
+  },
+  {
    "title": "新竹縣前11月房地合一稅收增45.9％ 想看區域買氣還要查什麼？",
    "link": "https://news.google.com/rss/articles/CBMihgNBVV95cUxPNUZuLUYzaW8zNVBDUHhKc0FXajBDa0xmbEZLM0lRQW5lcDdibVJaOGdya2dld24xX3BUbnRHcUdmbTVvRHFJOUtYbFRLNUZTdi1ZNXUwemxlUUxyYTN4TVlieXV3ZnRBUGZ1azVEVEc5dWc5OEhmYnF4SVA0d0JyUHFwaWk5NlpaTG1hcERRQ0xNUXlZUmNJY1pIWXQzbzllVjhjVldIclN6bkhKQnVBSXRQRzlwLW4zS2dVNGpZQkRERkNCWEo3cnB6dVpPNDFvd3VKZ1lKRG1VQ25oQURVUTB4cUdUSENyS3ZtSzI3OHdYWVJpaEV6WFRyRUJmbVFkYUdqZGU5cFJtMHZNOXRuck9jTlpWYUkwNVZITDQtT05vck02MkRtZGVBRG9pRUhjYU5BRXdXQm53NFRkYkg5MTkwVmhOc1RLMWdSQUF5ZGhFOGF5ZU1YUWZpckFWa1hHNElWQ3ZaWk5nQkhXRWRyd1JsV1llZVRzbjM3OHpGcGVFRHZJNGc?oc=5",
    "source": "台灣好新聞",
    "date": "2026-12-18",
    "time": "01:06",
-   "topic": "新竹房市",
-   "scope": "hsinchu",
-   "also": []
-  },
-  {
-   "title": "房貸利率3％亮警訊！璞園李忠恕看2027房市：雙北免驚、新竹以南壓力大",
-   "link": "https://news.google.com/rss/articles/CBMiREFVX3lxTFBieS1tRUVicXlMeDRvUHg3aHdrUVpIOFphb2hob2EtMnhUUVU4cjZTUmdHZDZZWGx3MnpuclgzTHNoUmI5?oc=5",
-   "source": "民生電子報",
-   "date": "2026-12-17",
-   "time": "19:31",
-   "topic": "新竹房市",
-   "scope": "hsinchu",
-   "also": [
-    {
-     "source": "LINE TODAY",
-     "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1IZlF5Sk9VVTVPenZVX2YzbmwxeGFEcmhsTm9BTENqcnJLZmNaYzZ6a1FRQnJ3NGZHWkRISmVOeU50Zmp4VF9hY2NpcVRFU0Z4UW9maFBJWGgtUEcydGFiZmVqODg?oc=5"
-    },
-    {
-     "source": "住展雜誌",
-     "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5EaHBud01iY203ampCWkUyTXdVdVFBcE53WHFocUVldk9ZVDRaaE9CQ1RnNHVZdlBBU1hIRDE2NlZlSE5oYmN4M1dlYlBCMk5zS3l6TQ?oc=5"
-    },
-    {
-     "source": "蕃新聞",
-     "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBhQWhlSmNTMnpCQk5CMGVST2kyWXJNekxnZVJia0p6azZfcVplNFRzMUxRRGdGVG8xLWMwZF91UklVU3hiblVtZGlwSWFCMHEyQ1E?oc=5"
-    }
-   ]
-  },
-  {
-   "title": "竹科分紅行情點燃買氣！「御邸-光明之心」卡位遠百核心 | 財經 | CTWANT",
-   "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFAwdzF0NU85NWpUcmNJNjBzdXF4bmc5MnoxaHJ6NlIyLTZ4eldlQkZfNjhhcmlVWk40Y2lsN3FYYm9STUc1OUstbWdFRlZzUzDSAVRBVV95cUxQODBVVklDRWJraUhmUHNETWRGYk8wdWJPOWlXcDFmM3lrRndTdWFfUVdPeFpvOTJpdWlBQ0RhVWVfZEcya1VuQ3A5Sy1kWjRCU3ZKVkY?oc=5",
-   "source": "CTWANT",
-   "date": "2026-12-17",
-   "time": "15:52",
    "topic": "新竹房市",
    "scope": "hsinchu",
    "also": []
@@ -666,21 +595,11 @@
    "also": []
   },
   {
-   "title": "科技業分紅挹注 竹北購屋買氣升溫",
-   "link": "https://news.google.com/rss/articles/CBMikAJBVV95cUxOMXMwd0xiMGF1Qk95c0ZQQjR6QWdDNndmM19ySllmMm4ta3podE1GbTNkLW1SV3Z6QUlzQW1OMmVrNURuM29LcF9kWTh2dEZBa1ZrbW5zbV9HLVd0YTAzQi1WTS1Md1N4bHZIYnpCeXVxV3JQLUZxLVpXMXlxcEJnQ0luUVJuY1NlVVAzaG1XM3ZxMTRYRnEyRDBRWTh3NXVrZGcxaGhFLWxkbHIzWUJzZ3NScUJEOUxTRWdIaWhFbFM0Q2FWWGl5cWVYOVRZZ3FWY0hQbjk5YWFRTkt4OUhnS09LVk9PY2dXLVZvNS1pVUxDV2s2aUdNN3hBNk1LSVIyQ1lnanBrUnVfMHFwaS1mTQ?oc=5",
-   "source": "Yahoo股市",
+   "title": "住老家近39年偷換鎖害家人進不去！法官怒判新竹男要搬離還需付房租- 社會",
+   "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTFAtSXZOT1lZTFRud0ZMSEM3QjZJVm42b1pINXdTUGRuVFVwTWw2eVcwazhlWEFueDVvTnY5ZnZCcVhJUzg1RHNzSnEwRDY2OHczRHE1LVJKWnQ0UVc4QS04U1hiOHRWc3hiUWFPakFR?oc=5",
+   "source": "中時新聞網",
    "date": "2026-12-16",
-   "time": "11:39",
-   "topic": "新竹房市",
-   "scope": "hsinchu",
-   "also": []
-  },
-  {
-   "title": "建商30年前蓋錯位置！新竹7住戶無奈挨告 法官判填平停車場坡道",
-   "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5aZVNIRWhxX0pvdzJIVnhnV2hpeFpKdmdERTlKd1lsMi11SllQZnpjZk9ZYTJZMnVkaVEzdjhNSVRJNlZ0LXVITHhHVWhhak5v0gFWQVVfeXFMT1VPNUh0TmtlUFRmRFRyV1BTT1otODhTTTg3a3d3SXlBVy05YzV6SlNjZUdEZXVNVnZvdFhrNGNQWFRJSXNFbXk3dWNGbVQ2SkZUbldVTXc?oc=5",
-   "source": "UDN",
-   "date": "2026-12-16",
-   "time": "10:37",
+   "time": "14:39",
    "topic": "新竹房市",
    "scope": "hsinchu",
    "also": []
@@ -701,16 +620,6 @@
    ]
   },
   {
-   "title": "竹市115年公共建設獲9獎校舍古蹟公園各有亮點- 地方",
-   "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBPYW9hX29NRjBmQWk4ZHM0VVVDY3dYTWRuSkJEU3JabHRvMXBhbGJuak5oSVNVVmNHcktwX1RZNGtCbENoek5ESlMwQjZsQ0c1QWNnNHhqenNSaVM5QTFzaEpiSmNHX29ZaTJmdlB3?oc=5",
-   "source": "華視新聞網",
-   "date": "2026-12-15",
-   "time": "17:36",
-   "topic": "新竹房市",
-   "scope": "hsinchu",
-   "also": []
-  },
-  {
    "title": "竹科歡慶46歲生日！沙畫重溫篳路藍縷歷程 攜手園區廠商鞏固全球競爭優勢",
    "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBhc0VtLUs2M09SdHdoSDFyNFE1ampKRlZkYWYwT19pcjBxVG4yTVdrdjg5dUV4SDhxdHJuTGpkSHh4STFpT3ZLaTdnWjFSaHdDRVlHcEJpQUlod0NLMlktTF9SZy13TmxmMzdv?oc=5",
    "source": "住展雜誌",
@@ -719,6 +628,21 @@
    "topic": "新竹房市",
    "scope": "hsinchu",
    "also": []
+  },
+  {
+   "title": "科技業撐腰！竹縣房地合一稅收大增46%冠全台",
+   "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5oOWZwemJ6c2VmX0VHREVSQ2ZtT3E5NHhsdkZGMFJPMkdtMmoxdV9WakxLX0xJXy1DQ2VjX3dfdHBQMEF4UVV4NC1kcWowX2JYblE?oc=5",
+   "source": "蕃新聞",
+   "date": "2026-12-14",
+   "time": "16:00",
+   "topic": "新竹房市",
+   "scope": "hsinchu",
+   "also": [
+    {
+     "source": "AN不動產新聞網",
+     "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBSdk1TT0MtUXBvQk91THdlb3BlYmU3aEQ1MlUxTjNCZHViQk5zblIwLWtYVWJoZnhJc3ZDNUFUMWtYdWRqZWxWcWs4TUdHNW5LMXc1b2JydDJRUWRqOUVvbUtmSQ?oc=5"
+    }
+   ]
   },
   {
    "title": "竹科人買房最怕塞車！「昌益鉑翡」卡位關埔　一橋直達園區",
@@ -736,31 +660,6 @@
    ]
   },
   {
-   "title": "科技業撐腰！竹縣房地合一稅收大增46%冠全台",
-   "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5oOWZwemJ6c2VmX0VHREVSQ2ZtT3E5NHhsdkZGMFJPMkdtMmoxdV9WakxLX0xJXy1DQ2VjX3dfdHBQMEF4UVV4NC1kcWowX2JYblE?oc=5",
-   "source": "蕃新聞",
-   "date": "2026-12-14",
-   "time": "14:22",
-   "topic": "新竹房市",
-   "scope": "hsinchu",
-   "also": [
-    {
-     "source": "AN不動產新聞網",
-     "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBSdk1TT0MtUXBvQk91THdlb3BlYmU3aEQ1MlUxTjNCZHViQk5zblIwLWtYVWJoZnhJc3ZDNUFUMWtYdWRqZWxWcWs4TUdHNW5LMXc1b2JydDJRUWRqOUVvbUtmSQ?oc=5"
-    }
-   ]
-  },
-  {
-   "title": "打通竹科園區道路瓶頸 經國大橋工程動土預計這時間完工",
-   "link": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE1QTE9zcmItRGw3a2NxbVAtVlNpNXY0UnYwdG9JekV5NDJ1dkJsM3Z1LTB3VEt2bnAxaGRWZDhVUm1nSWdyQ0o0SA?oc=5",
-   "source": "5168實價登錄比價王",
-   "date": "2026-12-14",
-   "time": "13:58",
-   "topic": "新竹房市",
-   "scope": "hsinchu",
-   "also": []
-  },
-  {
    "title": "只差一座橋房價翻倍？竹北單價破百萬、10個工程師為何8個買這不選新竹市區：死守主因曝光",
    "link": "https://news.google.com/rss/articles/CBMivwRBVV95cUxNUm9tR19WWWlIVnl4Qzc5aGxEQUppaWpKeFJWZjk4UHBsbE9Ub2pYWWQxY1p0LXFTa0UtbmtTajZOZkxvU2VGLTZDY2xCVDhic3dkZW83S3JEam9IWU1LOG1nQU50QWhhWWlmQW01b3pKVzRheE9jTlNibk81LXVfRU1fWFFveElIZjlYeVd1eV9QYzdkb245bnNTcnZSVEx4V2t0U242TURVeW9XaGJIY1MzUDhwREkzT1VfMXh1ajFtTHk0R2FrYWJxcUxsdlhVTVB4SnRjZkQ5SFdjdHluYWljNnlDd2t6aXMzTmN6bW5CUjhXM25scWtWeEdLYWFsbm0weHhkQXRQOFkyUmVfR2U0dFdVd3RRRTdPTG9BY2c5SmhYaW9YT2UxLXBqTFlxak5ZSDhacmotYlpxYUF3YzMyeWdrUUxCc0lGQ1h2S3pxbV9lVzlMS213eWtOR242ZUFvUnBGMzFDSXh0b2V4dHR3Qm1lTHFRYkxkZDlTcDJDQURkaUZ3MHpkYkFnbGk5Z216OG1zanc4X0ZnRU95blVKaUhySXBxaG1nSmQtTHRROGV4WGtQYkNJdE90N3lid25aX0Q1ekVnV05mYUZvMEU4X0NMZDRvalJpR25JUGF1Y2hMQU9HcC02Q2J3UFNWX3I3MTF2cmpyOFUxY3hvWTY5dlQtZ1ZsUGRNNDZjNEVHMERFcHNjVGk0SVFHc1NsZDdsQjgteTVtVzExZ1FIR2t6RFQxV2RBcVFCSVJvSQ?oc=5",
    "source": "Yahoo股市",
@@ -769,41 +668,6 @@
    "topic": "新竹房市",
    "scope": "hsinchu",
    "also": []
-  },
-  {
-   "title": "新竹市第3季買賣移轉1269棟、季增13.51% 預售屋議價率平均約4.03%",
-   "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9TZDdyTVhwTDloZ1RmYTljbzZmR29WZ0R1VHVHYWFlR2gyOTVtRE43dHBZdG94TFQzZ2VOODdmSDF0Vnl5QnVtejBzUks5QmwtYl9YazZMa2xPWDg2WjJja0xONHVneTkzZUtVV042TDQ2dXVmZzVkeFpB?oc=5",
-   "source": "住展雜誌",
-   "date": "2026-12-12",
-   "time": "19:45",
-   "topic": "新竹房市",
-   "scope": "hsinchu",
-   "also": []
-  },
-  {
-   "title": "竹北凶宅判賠474萬！房東求償1,277萬敗陣 土地賣5千萬不算「沒損失」",
-   "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE9XejB4ekM4aU9EQkxDbnpyZHdQSmpOUmdIRXJCTGp1R3NWa2N2UVNKeU9YcmVPa0FrZWZ4ZWhBZUQtc2hxYlZuYjBuV2E3QQ?oc=5",
-   "source": "newsdaily.tw",
-   "date": "2026-12-12",
-   "time": "10:15",
-   "topic": "新竹房市",
-   "scope": "hsinchu",
-   "also": []
-  },
-  {
-   "title": "富宇天湖‧3-4房・即將落成 竹科寶山畔森活圈",
-   "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9qaHd4MTRQZ2l5ckVpTTZOU084WEVFT2RieXVqUEtUQ3AxeHhGMDgzYklFbU9hTUp2OEM5c2M3RGlDdlFFVkxfeUZKZ1d2N3c?oc=5",
-   "source": "品傳媒",
-   "date": "2026-12-12",
-   "time": "09:00",
-   "topic": "新竹房市",
-   "scope": "hsinchu",
-   "also": [
-    {
-     "source": "PChome Online 新聞",
-     "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPSzQ3SVVPRFFhNmk4U0V6dVRFZlN3WEhmRmZrd0NUT080R256NTVwU0tpc2p2MFY0d0JtQ3BWX0E2MzRWNVh3R3MtNGltRk5fRkpvWHhvRTdHVTlTLUI1RC1HTTZ6N25VdXhLS1JaelpWbXF6dzBaRk1MWEJQeDcwbnFaUVNzZ0lTRTQyMUl2S3VzQQ?oc=5"
-    }
-   ]
   }
  ]
 }
