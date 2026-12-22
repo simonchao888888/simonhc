@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-22T03:41:29+08:00",
+ "updated_at": "2026-12-22T08:46:06+08:00",
  "items": [
   {
    "id": "a6ea598a526f",
@@ -635,6 +635,48 @@
    ],
    "newsletter_candidate": false,
    "review_status": "blocked"
+  },
+  {
+   "id": "74775371bbd9",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261221a.htm",
+   "url_key": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261221a.htm",
+   "title": "Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revising the requirement takes effect",
+   "institution": "Federal Reserve Board",
+   "country": "US",
+   "topic": "fed",
+   "source_id": "fed_press_all",
+   "published": "2026-12-22T05:00:00+08:00",
+   "collected_at": "2026-12-22T08:46:00+08:00",
+   "extract": null,
+   "official_summary": "Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revising the requirement takes effect",
+   "scores": {
+    "financing": 90,
+    "taiwan": 70,
+    "credibility": 100,
+    "education": 70,
+    "timeliness": 100
+   },
+   "score": 84.5,
+   "method": "rule",
+   "content_hash": "b4a27ab6ed8ebed1",
+   "verification": {
+    "rules": [
+     "✓ 來源連結有效且可讀取",
+     "✓ 發布日期 2026-12-22"
+    ],
+    "facts": [
+     "— 未做 AI 萃取：只發布官方標題與原文連結，沒有需要查證的摘要"
+    ]
+   },
+   "tier": "yellow",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-12-22",
+    "— 未做 AI 萃取：只發布官方標題與原文連結，沒有需要查證的摘要",
+    "△ 涉及政策變更或法規，需人工審核"
+   ],
+   "newsletter_candidate": false,
+   "review_status": "pending"
   }
  ]
 }

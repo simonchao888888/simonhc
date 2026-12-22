@@ -1,54 +1,5 @@
 [
  {
-  "at": "2026-12-08T13:34:38+08:00",
-  "env": "production",
-  "job": "indicators",
-  "status": "error",
-  "msg": "tw_mortgage_balance: CSV 沒有可用資料列"
- },
- {
-  "at": "2026-12-08T13:34:38+08:00",
-  "env": "production",
-  "job": "indicators",
-  "status": "partial",
-  "msg": "成功 8、失敗 2"
- },
- {
-  "at": "2026-12-08T13:34:46+08:00",
-  "env": "production",
-  "job": "events",
-  "status": "error",
-  "msg": "TypeError: 'NoneType' object is not subscriptable"
- },
- {
-  "at": "2026-12-08T13:34:46+08:00",
-  "env": "production",
-  "job": "newsletter",
-  "status": "ok",
-  "msg": "第 1 期（daily）已產生，事件 1 則"
- },
- {
-  "at": "2026-12-08T13:34:46+08:00",
-  "env": "production",
-  "job": "precheck",
-  "status": "ok",
-  "msg": "通過，7 個連結"
- },
- {
-  "at": "2026-12-08T13:36:25+08:00",
-  "env": "production",
-  "job": "indicators",
-  "status": "error",
-  "msg": "tw_mortgage_rate: month must be in 1..12"
- },
- {
-  "at": "2026-12-08T13:36:27+08:00",
-  "env": "production",
-  "job": "indicators",
-  "status": "partial",
-  "msg": "成功 10、失敗 1"
- },
- {
   "at": "2026-12-08T13:36:36+08:00",
   "env": "production",
   "job": "events",
@@ -3498,5 +3449,54 @@
   "job": "banks",
   "status": "ok",
   "msg": "銀行官方來源監測：{'unchanged': 49, 'changed': 10, 'error': 9, 'new': 1}"
+ },
+ {
+  "at": "2026-12-22T08:44:55+08:00",
+  "env": "production",
+  "job": "rates",
+  "status": "ok",
+  "msg": "美國公債 2742 個交易日，最新 2026-12-21（ok）"
+ },
+ {
+  "at": "2026-12-22T08:45:55+08:00",
+  "env": "production",
+  "job": "indicators",
+  "status": "ok",
+  "msg": "成功 23、失敗 0"
+ },
+ {
+  "at": "2026-12-22T08:45:59+08:00",
+  "env": "production",
+  "job": "collect",
+  "status": "error",
+  "msg": "fsc_news: ['https://www.fsc.gov.tw/RSS/Messages?serno=201202290009&language=chinese → HTTP 403', 'https://www.fsc.gov.tw/ch/home.jsp?id=96&parentpath=0,2 → HTTP 403']"
+ },
+ {
+  "at": "2026-12-22T08:46:06+08:00",
+  "env": "production",
+  "job": "events",
+  "status": "ok",
+  "msg": "新增 1 則：綠 0、黃 1、紅 0；AI 萃取 0 則（AI 未設定金鑰，改用規則萃取）"
+ },
+ {
+  "at": "2026-12-22T08:46:06+08:00",
+  "env": "production",
+  "job": "media",
+  "status": "ok",
+  "msg": "新聞圖片配對 97 則：banking 21、bonds 3、insurance 2、policy 62、realestate 2、stocks 6、tech 1"
+ },
+ {
+  "at": "2026-12-22T08:46:06+08:00",
+  "env": "production",
+  "job": "newsletter",
+  "status": "ok",
+  "msg": "第 11 期（knowledge_feature）已產生，事件 0 則"
+ },
+ {
+  "at": "2026-12-22T08:46:06+08:00",
+  "env": "production",
+  "job": "precheck",
+  "status": "ok",
+  "msg": "通過，9 個連結"
  }
 ]

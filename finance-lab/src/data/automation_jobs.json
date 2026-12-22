@@ -4053,5 +4053,53 @@
     "new": 1
    }
   }
+ },
+ {
+  "at": "2026-12-22T08:46:27+08:00",
+  "stage": "all",
+  "day": "2026-12-22",
+  "ok": true,
+  "results": {
+   "indicators": {
+    "ok": 23,
+    "bad": 0
+   },
+   "events": {
+    "green": 0,
+    "yellow": 1,
+    "red": 0,
+    "ai": 0,
+    "backfill": 0
+   },
+   "media": {
+    "events": 97,
+    "themes": {
+     "banking": 21,
+     "policy": 62,
+     "insurance": 2,
+     "bonds": 3,
+     "stocks": 6,
+     "tech": 1,
+     "realestate": 2
+    },
+    "changed": false
+   },
+   "newsletter": {
+    "number": 11,
+    "mode": "knowledge_feature",
+    "subject": "Simon 金融早報 第 11 期｜今日知識專題：金融詐騙怎麼辨識？假投資、假貸款、代辦陷阱與 165 查證管道"
+   },
+   "precheck": {
+    "at": "2026-12-22T08:46:06+08:00",
+    "ok": true,
+    "errors": [],
+    "links": 9
+   },
+   "probe": {
+    "9158": "ok",
+    "6019": "ok",
+    "6549": "ok"
+   }
+  }
  }
 ]
