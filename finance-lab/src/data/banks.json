@@ -1955,8 +1955,22 @@
         "private_banking": null,
         "family_trust": null,
         "succession": null,
-        "interbank_transfer": null,
-        "interbank_atm": null,
+        "interbank_transfer": {
+          "value": "跨行提款與轉帳合併計算，每月 50 次內免手續費",
+          "tier": "卓越理財",
+          "limit": "50 次／月",
+          "source": "https://www.hsbc.com.tw/content/dam/hsbc/tw/docs/help/tariffs-banking-services.pdf",
+          "checked": "2026-12-22",
+          "verified": true
+        },
+        "interbank_atm": {
+          "value": "卓越理財帳戶跨行提款／轉帳／他行 ATM 行內互轉合計每月 50 次內免手續費，第 51 次起收費",
+          "tier": "卓越理財",
+          "limit": "50 次／月",
+          "source": "https://www.hsbc.com.tw/content/dam/hsbc/tw/docs/help/tariffs-banking-services.pdf",
+          "checked": "2026-12-22",
+          "verified": true
+        },
         "remittance": null,
         "overseas_remittance": null,
         "priority_counter": {
@@ -2002,10 +2016,10 @@
         },
         {
           "date": "2026-12-22",
-          "change": "逐項核對官方頁面：官方卓越尊尚頁：門檻、資產定義、臨櫃與機場接送已核對；ATM 次數頁面未列"
+          "change": "逐項核對官方頁面：官方卓越尊尚頁：門檻、資產定義、臨櫃、機場接送與收費標準之跨提跨轉次數已核對"
         }
       ],
-      "status_note": "6 個欄位已逐項核對官方頁面；其餘欄位尚未查得"
+      "status_note": "8 個欄位已逐項核對官方頁面；其餘欄位尚未查得"
     },
     {
       "id": "101",

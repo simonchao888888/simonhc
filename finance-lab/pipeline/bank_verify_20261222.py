@@ -39,6 +39,7 @@ TSTAR = "https://www.taipeistarbank.com.tw/Wealth/VIPCustomerBenefits"
 
 CATHAY_PDF = "https://www.cathaybk.com.tw/cathaybk/-/media/3a22a50e20e0478ab734626c02cc86a5.pdf"
 SINOPAC_1 = "https://bank.sinopac.com/sinopacBT/webevents/wealth_vip/member-01.html"
+HSBC_FEE = "https://www.hsbc.com.tw/content/dam/hsbc/tw/docs/help/tariffs-banking-services.pdf"
 CTBC_FEE = "https://service.ctbcbank.com/FAQ/Page01?kmid=4703"
 
 # 查過官方頁面但沒有公開數字的銀行：只更新說明，不標示已核對
@@ -225,7 +226,9 @@ DATA = {
     "airport_transfer": ("尊尚每年 2 次海外前十大機場接送；卓越理財信用卡國內機場接送最多 36 次", "卓越尊尚", None),
     "card_fee": ("各卡別年費全免", "卓越尊尚", None),
     "mortgage": ("房貸開辦費減免", "卓越尊尚", None),
-  }, "官方卓越尊尚頁：門檻、資產定義、臨櫃與機場接送已核對；ATM 次數頁面未列"),
+    "interbank_atm": ("卓越理財帳戶跨行提款／轉帳／他行 ATM 行內互轉合計每月 50 次內免手續費，第 51 次起收費", "卓越理財", "50 次／月", HSBC_FEE),
+    "interbank_transfer": ("跨行提款與轉帳合併計算，每月 50 次內免手續費", "卓越理財", "50 次／月", HSBC_FEE),
+  }, "官方卓越尊尚頁：門檻、資產定義、臨櫃、機場接送與收費標準之跨提跨轉次數已核對"),
   "103": (SKB, {
     "qualify": ("貴賓會員：近一個月往來總資產月平均餘額達 100 萬元以上", "貴賓會員", None),
     "asset_recognition": ("存款、理財投資及保險（依實繳保費），外幣依每日匯率換算新臺幣", None, None),
