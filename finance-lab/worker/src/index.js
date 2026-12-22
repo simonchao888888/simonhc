@@ -561,6 +561,11 @@ async function api(req, env, p) {
   if (req.method === 'OPTIONS') return new Response(null, { status: 204 });
   await ensureSchema(env);
   if (p === '/api/health') return L.json({ ok: true, at: L.nowIso(), features: features(env) });
+  // 排程診斷（公開、唯讀）：只回傳最近 12 筆觸發紀錄的狀態與 HTTP 碼，不含任何金鑰或個資
+  if (p === '/api/scheduler-status') {
+    const rows = await env.DB.prepare("SELECT job, status, substr(message,1,200) AS message, at FROM automation_logs WHERE job LIKE 'dispatch:%' ORDER BY id DESC LIMIT 12").all().catch(() => ({ results: [] }));
+    return L.json({ ok: true, at: L.nowIso(), scheduler: !!env.GH_DISPATCH_TOKEN, recent: rows.results || [] });
+  }
   if (!hasKeys(env)) return notReady(env, p);
   if (p === '/api/subscribe' && req.method === 'POST') return subscribe(req, env);
   if (p === '/api/confirm' && req.method === 'GET') return confirm(req, env);
