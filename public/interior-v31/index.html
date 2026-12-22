@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>平面圖轉 2D／3D 室內設計｜Simon HC 室內設計</title>
+<meta name="description" content="上傳建物平面圖（JPG、PNG、PDF），在自己的瀏覽器裡看見 2D 家具配置與可走動的 3D 空間。可換家具、材質、燈光與風格，圖檔不會上傳。">
+<link rel="canonical" href="https://simonhc.com/interior/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://simonhc.com/interior/">
+<meta property="og:title" content="一張平面圖，看見家的更多可能｜Simon HC 室內設計">
+<meta property="og:description" content="上傳平面圖，產生 2D 家具配置與可走動的 3D 空間，換家具、換材質、換風格。">
+<meta property="og:image" content="https://simonhc.com/interior/shots/og.jpg">
+<meta property="og:locale" content="zh_TW">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="js31/style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-plan" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 11h7M11 4v10M11 17v3M15 14h5"/></symbol>
+<symbol id="i-sofa" viewBox="0 0 24 24"><path d="M6 11V8a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v3M3 12a2 2 0 0 1 4 0v2h10v-2a2 2 0 0 1 4 0v5H3zM5 17v2M19 17v2"/></symbol>
+<symbol id="i-mat" viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13l7 7M13 17l3 3M17 13l3 3"/></symbol>
+<symbol id="i-style" viewBox="0 0 24 24"><path d="M4 18 14 4l4 3-10 14H4zM12 7l4 3"/></symbol>
+<symbol id="i-light" viewBox="0 0 24 24"><path d="M12 3v3M8 16h8l2-3a6.5 6.5 0 1 0-12 0zM9.500 19h5M10.500 21.500h3"/></symbol>
+<symbol id="i-undo" viewBox="0 0 24 24"><path d="M8 5 4 9l4 4M4 9h10a5 5 0 0 1 0 10h-3"/></symbol>
+<symbol id="i-redo" viewBox="0 0 24 24"><path d="m16 5 4 4-4 4M20 9H10a5 5 0 0 0 0 10h3"/></symbol>
+<symbol id="i-cmp" viewBox="0 0 24 24"><path d="M12 3v18M4 6h5v12H4zM15 6h5v12h-5z"/></symbol>
+<symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><path d="M6 11h12v9H6zM8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h14l-3-3M20 16H6l3 3"/></symbol>
+<symbol id="i-del" viewBox="0 0 24 24"><path d="M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13"/></symbol>
+<symbol id="i-rot" viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2-5M17 3v4h-4"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600 7 7M17 17l1.400 1.400M5.600 18.400 7 17M17 7l1.400-1.400"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M19 14A8 8 0 0 1 10 5a8 8 0 1 0 9 9z"/></symbol>
+</defs></svg>
+
+<div id="home">
+  <header class="bar wrap"><a class="logo" href="#top"><b>Simon HC</b><span>Interior Studio</span></a><nav><a href="#styles">居家風格</a><a href="#how">怎麼做</a><a href="#pieces">家具與材質</a></nav><button class="btn dark" data-go="demo">開啟工作室</button></header>
+  <main id="top">
+    <section class="hero wrap">
+      <div class="lead"><h1>一張平面圖，<br>看見家的更多可能。</h1><p>上傳格局圖，直接走進 3D 裡的客廳。換沙發、換地板、換光線，不用懂設計，也不用裝軟體。</p>
+        <div class="cta"><button class="btn dark" data-go="upload">選擇平面圖</button><button class="btn" data-go="demo">體驗示範屋</button></div>
+        <button class="resume" id="resume" hidden></button>
+        <p class="note">JPG、PNG、PDF 都可以。圖只在你的瀏覽器裡處理，不會上傳。</p></div>
+      <button class="stage" data-go="demo" aria-label="進入示範屋工作室"><img src="shots/hero.webp" alt="現代簡約客餐廳：胡桃木格柵牆、米白圈絨沙發與洞石茶几" width="1800" height="1200"><span class="cap">現代簡約<i>本站 3D 模型的實際畫面</i></span></button>
+    </section>
+    <section id="styles" class="wrap"><h2>同一個家，四種樣子</h2><p class="sub">選一個風格走進去看。家具位置不變，換的是造型、材質與燈光。</p><div class="deck" id="deck"></div></section>
+    <section id="how" class="band"><div class="wrap"><h2>從圖紙到走進去</h2><ol class="steps">
+      <li><img src="shots/s_plan.webp" alt="2D 平面配置圖" loading="lazy"><h3>放上平面圖</h3><p>自動找出牆、門窗和房間。看不清楚的缺口會標成「待確認」，由你決定是門、窗還是牆。</p></li>
+      <li><img src="shots/s_bird.webp" alt="全屋鳥瞰 3D 模型" loading="lazy"><h3>看全屋鳥瞰</h3><p>家具依真實尺寸擺好，會避開門片開啟的範圍。拖曳就能移動，碰到牆會提醒。</p></li>
+      <li><img src="shots/s_night.webp" alt="夜間人視角的客餐廳" loading="lazy"><h3>走進房間</h3><p>用站立的視線高度看空間，點地板就往前走，也能切換白天與夜晚。</p></li></ol></div></section>
+    <section id="pieces" class="wrap"><h2>每一件都是立體模型</h2><p class="sub">家具照真實公分數建模，布料、木紋與石材可以逐件更換。</p><div class="pieces" id="pieces-row"></div><div class="sws" id="sws-row"></div></section>
+    <section class="wrap end"><h2>手上有平面圖嗎？</h2><p>建商的銷售圖、權狀附圖或手機截圖都可以試。牆線清楚、背景乾淨的圖效果最好。</p><button class="btn dark" data-go="upload">選擇平面圖</button></section>
+  </main>
+  <footer class="wrap"><p>配置與尺寸僅供討論參考，施工請以現場丈量及合格設計、營造人員的圖說為準。</p><p><a href="/">新竹房產情報站</a>．<button class="lnk" id="credits">模型來源與授權</button></p></footer>
+</div>
+
+<div id="studio" hidden>
+  <header class="top">
+    <button class="ic" id="back" aria-label="回首頁"><svg><use href="#i-back"/></svg></button>
+    <input id="pname" aria-label="專案名稱" maxlength="30"><span id="slot"></span>
+    <div class="grp"><button class="ic" id="undo" aria-label="復原"><svg><use href="#i-undo"/></svg></button><button class="ic" id="redo" aria-label="重做"><svg><use href="#i-redo"/></svg></button></div>
+    <div class="seg" id="views" role="group" aria-label="檢視"><button data-v="2d">2D 平面</button><button data-v="bird">全屋鳥瞰</button><button data-v="eye">走進房間</button></div>
+    <div class="grp r"><button class="ic t" id="cmp"><svg><use href="#i-cmp"/></svg><span>比較</span></button><button class="ic" id="full" aria-label="全螢幕"><svg><use href="#i-full"/></svg></button><button class="ic t" id="dl"><svg><use href="#i-down"/></svg><span>下載</span></button></div>
+  </header>
+  <nav class="rail" id="rail" aria-label="工具"><button data-t="plan"><svg><use href="#i-plan"/></svg>格局</button><button data-t="furn"><svg><use href="#i-sofa"/></svg>家具</button><button data-t="mat"><svg><use href="#i-mat"/></svg>材質</button><button data-t="style"><svg><use href="#i-style"/></svg>風格</button><button data-t="light"><svg><use href="#i-light"/></svg>燈光</button></nav>
+  <aside class="panel" id="panel"><div class="ph"><h2 id="pt"></h2><button class="ic" id="pclose" aria-label="收合面板"><svg><use href="#i-x"/></svg></button></div><div class="pb" id="pb"></div></aside>
+  <div class="view" id="view"><div id="v3"></div><div id="v2"></div>
+    <div class="load" id="load" role="status"><div><b id="lt">準備模型</b><i><u id="lb"></u></i></div></div>
+    <div class="split" id="split" hidden><i></i><span class="a" id="sa"></span><span class="b" id="sb"></span></div>
+    <div class="chips" id="chips"></div><div class="tip" id="tip"></div>
+    <div class="pad" id="padc" hidden><button data-m="f" aria-label="前進">↑</button><button data-m="l" aria-label="左轉">↺</button><button data-m="b" aria-label="後退">↓</button><button data-m="r" aria-label="右轉">↻</button></div>
+    <button class="ic daynight" id="dn" aria-label="切換白天夜晚"><svg><use href="#i-moon"/></svg></button>
+  </div>
+  <aside class="insp" id="insp" hidden></aside>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<dialog id="dlg"></dialog>
+<input type="file" id="file" accept="image/png,image/jpeg,image/webp,application/pdf,.pdf" hidden>
+<div id="drop" hidden>放開就開始辨識</div>
+<noscript><p class="wrap">這個工具需要開啟 JavaScript。</p></noscript>
+<script type="module" src="js31/main.js"></script>
+</body>
+</html>

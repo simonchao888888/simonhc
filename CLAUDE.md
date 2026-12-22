@@ -23,6 +23,7 @@
 ## 室內設計（/interior/）
 - 說明、授權、回復方式：`docs/interior-v31/`。舊版備份在 `public/interior-v1/`。改版時 `js31/` 要換資料夾名（正式站快取 JS 1 小時且忽略查詢字串）。
 - 測試：`python3 -m http.server 8766 -d public` 後跑 `tests/interior-v31/ui.mjs`。
+- B5.0 測試版在 `public/interior-b50/`（說明 `docs/interior-b50/README.md`，測試 `tests/interior-b50/ui.cjs`）；未經 Simon 確認不得換掉 `/interior/`。
 
 ## 不可違反
 - 不捏造案例、收益、報酬率；未知寫 null／未揭露，不填 0。企業財報不能冒充個人案例；海外報酬不能冒充台灣報酬。
