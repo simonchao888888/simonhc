@@ -452,5 +452,23 @@
   "basis": "人工核准：同一天（2014-07-16）深夜、同在屏東縣麟洛鄉、都是 1 人死亡，消防署起火原因記為縱火；當天麟洛只有這一筆致死火災。官方紀錄沒有路名，中央社與中時都寫中山路的民宅。",
   "reviewed_by": "Claude（依來源文字複核，待業主確認）",
   "reviewed_at": "2026-12-22"
+ },
+ {
+  "news_id": "tw-2021-01-zhongli-rental-co-four",
+  "official_id": "nfan-9250",
+  "features": {
+   "date_diff": 0,
+   "road": null,
+   "district": true,
+   "deaths": true,
+   "news_deaths": 4,
+   "official_deaths": 4,
+   "n_candidates": 1,
+   "verdict": "needs_review"
+  },
+  "action": "merged",
+  "basis": "人工核准：同一天（2021-01-22）、同在桃園市中壢區、都是一氧化碳中毒 4 人死亡；中央社寫一戶民宅、自由時報寫出租房屋的一家四口。兩家都沒有寫路名，合併後只補建物用途與新聞來源，位置仍只到行政區。",
+  "reviewed_by": "Claude（依來源文字複核，待業主確認）",
+  "reviewed_at": "2026-12-23"
  }
 ]
