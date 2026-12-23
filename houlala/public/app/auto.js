@@ -18,7 +18,8 @@ function perf(k, ms) {
 const srcSec = () => A.clips.reduce((s, c) => s + c.out - c.in, 0);
 const localSpeed = () => +A.lsGet('hl:lspeed') || (A.IS_MOBILE ? .95 : 9); // 本機辨識是影片長度的幾倍速（用過之後改用這台裝置的實際值）
 const cloudSec = (sec) => 3 + Math.ceil(sec / 25 / 6) * 4;
-const expSec = (q, sec) => A.exportEta(q, sec) ?? (A.exportEta(q === 720 ? 1080 : 720, sec) ?? sec * (A.IS_MOBILE ? .35 : .12)) * (q === 720 ? .5 : 1);
+// 匯出要幾秒：這個畫質跑過就用實際值；沒有就用高一級的實際值換算
+const expSec = (q, sec) => { const up = +Object.keys(A.FASTER).find((k) => A.FASTER[k][0] === q); return A.exportEta(q, sec) ?? (up ? expSec(up, sec) * A.FASTER[up][1] : sec * (A.IS_MOBILE ? .35 : .12)); };
 function estimate(sec = srcSec()) {
   return { audio: (A.IS_MOBILE ? 1.5 : .6) + sec * .006, asr: A.asrMode() === 'cloud' ? cloudSec(sec) : sec / localSpeed() + (A.lsGet('hl:lspeed') ? 0 : 15), plan: A.asrMode() === 'cloud' ? 4 : 1, style: .5, exp: expSec(A.S.q, sec / A.S.speed) };
 }
@@ -65,10 +66,14 @@ function tipCheck(r) {
   }
   const up = r.tipA && !$('#auTip').hidden; // 已經顯示時，差很多才改數字，不要一直跳
   const e = A.job?.state === 'run' && A.job.eta != null ? A.job.eta / Math.max(.02, 1 - A.job.p) : r.est.exp;
-  if (A.S.q >= 1080 && (r.known || (A.job?.state === 'run' && A.job.eta != null)) && r.p.exp < .5 && (all > (up ? 105 : 120) || (A.IS_MOBILE && e > (up ? 52 : 60)))) { if (up && Math.abs(all - r.tipA) < Math.max(20, r.tipA * .2)) return; r.tipA = all; tip(`這台裝置匯出 1080p 大約要 ${secTxt(e)}，全部完成大約 ${secTxt(all)}。改用 720p 大約 ${secTxt(e * .5)}，在手機上看差別不大。`, [['改用 720p', () => to720(r)]]); return; }
+  const q = A.S.q, dn = A.FASTER[q]; // 1080p 太慢建議 720p，720p 還是超過 2 分鐘建議 540p；沒有更快的選項時至少說清楚要多久
+  if ((r.known || (A.job?.state === 'run' && A.job.eta != null)) && r.p.exp < .5 && (all > (up ? 105 : 120) || (q >= 1080 && A.IS_MOBILE && e > (up ? 52 : 60)))) {
+    if (up && Math.abs(all - r.tipA) < Math.max(20, r.tipA * .2)) return; r.tipA = all; const t = `這台裝置匯出 ${q}p 大約要 ${secTxt(e)}，全部完成大約 ${secTxt(all)}。`;
+    if (dn) tip(`${t}改用 ${dn[0]}p 匯出大約 ${secTxt(e * dn[1])}，${dn[2]}。`, [[`改用 ${dn[0]}p`, () => faster(r, dn)]]); else tip(`${t}可以先看預覽，完成後就能下載。`); return;
+  }
   tip('');
 }
-function to720(r) { A.S.q = 720; A.S.qPicked = true; r.est.exp *= .5; r.known = false; tip(''); A.syncUI(); A.save(); if (A.job?.state === 'run') { r.redo = true; A.job.cancel(); } toast('改用 720p 匯出'); }
+function faster(r, [q, k]) { A.S.q = q; A.S.qPicked = true; r.est.exp = A.exportEta(q, srcSec() / A.S.speed) ?? r.est.exp * k; r.tipA = 0; tip(''); A.syncUI(); A.save(); if (A.job?.state === 'run') { r.redo = true; A.job.cancel(); } toast(`改用 ${q}p 匯出`); if (R === r) setTimeout(() => tipCheck(r), 300); }
 
 // ---------- 標題、主題 ----------
 const curSents = () => HLT.sentences(A.S.subs.filter((x) => !x.del).map((x) => ({ ...x, text: A.subText(x), t: A.subTL(x)?.[0] })).filter((x) => x.t != null && x.text).sort((a, b) => a.t - b.t));
