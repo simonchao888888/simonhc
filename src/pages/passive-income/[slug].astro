@@ -11,7 +11,7 @@ import PiImg from '../../components/PiImg.astro';
 import PiCalc from '../../components/PiCalc.astro';
 import PiNewsletter from '../../components/PiNewsletter.astro';
 import { entries, metricsById, srcById, BASE, levels, catById, natureLabel, taxonomy, entryImg, domainOf, cqiText, dciText, globalOf, searchLogOf, casesOf, caseAnalysis, caseTypeCls, caseFields } from '../../lib/pi';
-import { fmtMoney, fmtPct, fmtYears, DEFAULT_MARGINAL, CQI_WEIGHTS, CQI_LABELS, replOf, scenarios, cumulative, utilCurve, sensitivity, costTotals, hurdleOf, DCI_LABELS, BENCHMARK } from '../../lib/pi-calc.mjs';
+import { fmtMoney, fmtPct, fmtYears, DEFAULT_MARGINAL, CQI_WEIGHTS, CQI_LABELS, replOf, scenarios, cumulative, utilCurve, sensitivity, costTotals, hurdleOf, DCI_LABELS, BENCHMARK, taxPreset } from '../../lib/pi-calc.mjs';
 import { flow, capitalBar, waterfall, riskMatrix } from '../../lib/pi-svg.mjs';
 import { donut, stacked, lines, radar, heatmap } from '../../lib/pi-charts.mjs';
 export function getStaticPaths() { return entries.map((e) => ({ params: { slug: e.id }, props: { e } })); }
@@ -48,9 +48,9 @@ const cap = sc?.capital, yld = sc && sc.capital > 0 ? +(sc.gross / sc.capital * 
 const calcFor = (): { id: string; preset: Record<string, number>; note: string } | null => {
   const note = '已帶入本研究的基準情境數字；其他欄位為示範預設值。';
   switch (e.cat20) {
-    case 'deposits': return { id: 'deposit', preset: cap ? { principal: cap, rate: yld! } : {}, note };
+    case 'deposits': return { id: 'deposit', preset: cap ? { principal: cap, rate: yld!, ...taxPreset('deposit', sc) } : {}, note: e.id === 'usd-deposit' ? note + '外幣存款能不能用 27 萬扣除額，本站沒有取得國稅局明文，先當成扣除額已用完（偏保守）；換匯價差不在這個試算器裡。' : note };
     case 'equities': return e.id === 'withdraw-4pct' ? { id: 'withdraw', preset: cap ? { assets: cap } : {}, note } : { id: 'dividend', preset: cap ? { principal: cap, yield: yld!, share: (sc.tax?.taxableShare ?? 1) * 100 } : {}, note };
-    case 'fixed-income': return { id: 'bond', preset: cap ? { amount: cap, coupon: yld! } : {}, note };
+    case 'fixed-income': return { id: 'bond', preset: cap ? { amount: cap, coupon: yld!, ...taxPreset('bond', sc) } : {}, note };
     case 'lending': return e.id === 'stock-lending' ? { id: 'lending', preset: cap ? { value: cap } : {}, note } : null;
     case 'residential': case 'commercial': case 'land-space': return sc && !sc.nonCapital ? { id: 'rental', preset: { price: cap, rent: Math.round(sc.gross / 12 / 100) * 100, vacancy: 0 }, note: '已帶入本研究的本金與月租（研究頁已扣空租，這裡空租設 0）；其他費用為示範預設值，以研究頁成本表為準。' } : { id: 'rental', preset: {}, note: '示範預設值。' };
     case 'space-ops': return e.id === 'reits' ? { id: 'dividend', preset: cap ? { principal: cap, yield: yld!, share: 0 } : {}, note: '已帶入本研究數字；REITs 為 10% 分離課稅，股利所得比例設 0，稅額以研究頁為準。' } : null;
@@ -70,8 +70,6 @@ const routes = routesFor(e);
 const calc0 = MODEL_OVERRIDE.has(e.id) ? null : calcFor();
 const calc = calc0 ?? (model.id ? { id: model.id, preset: {}, note: model.note } : null);
 const calcNA = calc ? null : model.reason;
-// 互動試算的悲觀／樂觀，用本頁「三種情境」同一份收入倍數（只在試算器帶入本頁數字時）
-const calcRatios = calc0 && scen && scen[1].gross > 0 ? { bear: scen[0].gross / scen[1].gross, bull: scen[2].gross / scen[1].gross, bearLabel: scen[0].basis.replace(/（.*$/, '').slice(0, 40), bullLabel: scen[2].basis.replace(/（.*$/, '').slice(0, 40) } : null;
 const extra = sc?.extraDist ?? null; // 配息中不是股利或利息支撐的部分（賣股價差、平準金），另外顯示、不併入主要數字
 const donutSegs = sc && m.netPre != null ? [
   { label: '營運成本', value: ct!.total, color: '#e0692e' }, { label: '所得稅與補充保費', value: Math.max(0, (m.tax ?? 0) + (m.nhi ?? 0)), color: '#6B7785' },
@@ -197,7 +195,7 @@ const chartMeta = (unit: string) => `單位：${unit} ／ 資料期間：${perio
           {e.facts.map((f: any) => <tr><td>{f.k}</td><td><b>{f.v}</b></td><td><a href={srcById[f.src].url} target="_blank" rel="noopener">{srcById[f.src].title}</a> <span class={gradeCls(srcById[f.src].grade)}>{srcById[f.src].grade}</span></td><td style="white-space:nowrap">{f.date}</td></tr>)}
         </tbody></table></div></>}
 
-        {calc && <><h2 id="calc">互動收益試算</h2><PiCalc id={calc.id} preset={calc.preset} presetNote={calc.note} ratios={calcRatios} /></>}
+        {calc && <><h2 id="calc">互動收益試算</h2><PiCalc id={calc.id} preset={calc.preset} presetNote={calc.note} single={!!scen} /></>}
         {calcNA && <><h2 id="calc">互動收益試算</h2><p class="note" role="note"><b>不提供試算：</b>{calcNA}</p></>}
         {e.id === 'fixed-coupon-note' && <p class="note"><a href={BASE + 'fcn/'}>前往 FCN 研究中心：路徑模擬、Payoff 圖與歷史回測 →</a></p>}
 

@@ -8,7 +8,7 @@ import { STATS } from '../../lib/pi-stats';
 // 只放資料足夠、真正屬於收入的模式（資料不足、融資、本金返還都不進推薦）
 const firstSentence = (t: string) => { const x = String(t || '').split(/(?<=。)/).slice(0, 2).join('').trim(); return x.length > 130 ? x.slice(0, 128) + '…' : x; }; // 最壞情況：研究頁「最大跌幅」前兩句
 const slim = entries.filter((e) => e.cat20 && dataReady(e) && ['inv', 'rent', 'op'].includes(e.nature)).map((e) => ({ id: e.id, n: e.name, c: e.cat20, r: e.principalRisk, l: e.liquidity, p: e.passivity, h: e.monthlyHours ?? null, m: e.minCapital?.v ?? null, t: e.typicalCapital?.v ?? null, cr: e.credibility,
-  w: firstSentence(e.drawdown || e.failures?.[0] || e.cons?.[0] || '') }));
+  w: firstSentence(/沒有查到|查不到|待查證/.test(String(e.drawdown || '').slice(0, 40)) || !e.drawdown ? [e.cons?.[0], e.failures?.[0]].filter(Boolean).join('；') : e.drawdown) }));
 const catName = Object.fromEntries(cats.map((c) => [c.id, c.name]));
 const ASSETS: [string, string, string[]][] = [
   ['home', '自住房屋', ['residential', 'lending']], ['rental', '出租中的房屋', ['residential', 'space-ops']], ['idle', '閒置房屋或店面', ['residential', 'commercial', 'space-ops']],
@@ -86,9 +86,9 @@ const ld = { '@context': 'https://schema.org', '@type': 'WebApplication', name: 
   .ck-out .kpi{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border:1px solid #e3dccb;border-radius:12px;background:#fff}
   .ck-out .kpi .k{font-size:13px;color:#5b6573}.ck-out .kpi .v{font-size:26px;font-weight:700;color:#14233c}.ck-out .kpi .s{font-size:12.5px;color:#6b7785}
   .ck-list{display:grid;gap:8px;padding-left:20px}
-  .ck-list li{padding:4px 0}
-  .ck-list small{display:block;color:#6b7785;margin-top:2px}
-  .ck-list .ck-high{list-style:none;margin-left:-20px;padding:12px 14px;border-radius:10px;background:#fdf3f1;border-left:4px solid #c0392b}
+  .ck-list :global(li){padding:6px 0}
+  .ck-list :global(small){display:block;font-size:14.5px;line-height:1.6;color:#6b7785;margin-top:2px}
+  .ck-list :global(.ck-high){list-style:none;margin-left:-20px;padding:12px 14px;border-radius:10px;background:#fdf3f1;border-left:4px solid #c0392b}
   .ck-next{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
   .callout.warn{border-left-color:#c0392b;background:#fdf3f1}
 </style>
