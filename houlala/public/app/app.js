@@ -1863,15 +1863,33 @@ function exportSig() {
   const { gapMin, model, modelPicked, asrWords, qPicked, auto, ...o } = S;
   return JSON.stringify([o, plan().pro, clips.map((c) => [c.key, c.in, c.out, c.cuts.filter((x) => !x.off).map((x) => [x.s, x.e]), ...(S.pk.on ? [c.vg || 1, c.face || 0] : [])])]);
 }
-const encCaps = new Map();
-async function encConfig(W, H, q) {
-  const k = W + 'x' + H; if (encCaps.has(k)) return encCaps.get(k);
-  for (const hw of ['prefer-hardware', 'no-preference']) for (const codec of ['avc1.640028', 'avc1.4d0028', 'avc1.42E028', 'avc1.640033']) {
-    const c = { codec, width: W, height: H, bitrate: q >= 1080 ? 8e6 : q >= 720 ? 5e6 : 3.2e6, framerate: FPS, hardwareAcceleration: hw, avc: { format: 'avc' } };
-    try { if ((await VideoEncoder.isConfigSupported(c)).supported) { encCaps.set(k, c); return c; } } catch (e) {}
-  }
-  return null;
+/* 挑 H.264 設定。不能只問瀏覽器「支不支援」：有些 Safari（iPhone）說支援 High，實際上送幾格就卡住不動，有些裝置則是一編就出錯，成片會退回「影片多長等多久」。
+   所以先用幾格真的編一次，順利吐出資料才用；每種尺寸測一次就記在這台裝置 */
+const encCaps = new Map(), encBad = new Set(), encWhy = new Map(), encKey = (c) => `${c.codec} ${c.hardwareAcceleration}`, encMem = () => { try { return JSON.parse(lsGet('hl:enc')) || {}; } catch (e) { return {}; } };
+async function encTry(c, N = 24) {
+  let out = 0, err = null, base = null, e = null, act = performance.now(), naps = 0;
+  // 主執行緒忙的時候不算：時間到了、而且真的讓出去等過很多次都沒有動靜，才算卡住
+  const wait = async (ok) => { naps = 0; act = performance.now(); let n = out; while (!ok() && !err) { await new Promise((r) => setTimeout(r, 3)); if (out !== n) { n = out; naps = 0; act = performance.now(); } if (++naps > 80 && performance.now() - act > 2000) return false; } return !err; };
+  try { base = new VideoFrame(new Uint8Array(c.width * c.height * 4).fill(128), { format: 'RGBA', codedWidth: c.width, codedHeight: c.height, timestamp: 0 }); } catch (x) { return 'skip'; } // 這個瀏覽器不能這樣測，就照它說的
+  try {
+    e = new VideoEncoder({ output: () => out++, error: (x) => { err = x; } }); e.configure(c);
+    for (let i = 0; i < N && !err; i++) { const f = new VideoFrame(base, { timestamp: Math.round(i * 1e6 / FPS) }); e.encode(f, { keyFrame: !i }); f.close(); if (e.encodeQueueSize > 8 && !await wait(() => e.encodeQueueSize <= 8)) return err ? 'err' : 'hang'; }
+    let end = 0; e.flush().then(() => { end = 1; }, (x) => { err = err || x; }); return await wait(() => end) ? (out === N ? 'ok' : 'err') : err ? 'err' : 'hang';
+  } catch (x) { return 'err'; } finally { base.close(); try { if (e && e.state !== 'closed') e.close(); } catch (x) {} }
 }
+async function pickEnc(W, H, q, k) {
+  const mem = encMem(), old = mem[k], all = []; let bad = 0;
+  for (const hw of ['prefer-hardware', 'no-preference']) for (const codec of ['avc1.640028', 'avc1.42E028', 'avc1.4d0028', 'avc1.640033']) all.push({ codec, width: W, height: H, bitrate: q >= 1080 ? 8e6 : q >= 720 ? 5e6 : 3.2e6, framerate: FPS, hardwareAcceleration: hw, avc: { format: 'avc' } });
+  for (const c of old ? [...all.filter((x) => encKey(x) === old), ...all] : all) {
+    if (encBad.has(k + encKey(c))) { bad ||= 1; continue; } let sup = false; try { sup = (await VideoEncoder.isConfigSupported(c)).supported; } catch (e) {} if (!sup) continue;
+    if (encKey(c) === old) return c; const r = await encTry(c); if (r === 'skip') return c;
+    if (r === 'ok') { lsSet('hl:enc', JSON.stringify({ ...encMem(), [k]: encKey(c) })); return c; } encBad.add(k + encKey(c)); console.warn('H.264 設定不能用，換下一種', encKey(c), k, r); if (++bad > 3) break;
+  }
+  if (bad) encWhy.set(k, '這台裝置的影片編碼器沒有回應'); return null;
+}
+function encConfig(W, H, q) { const k = W + 'x' + H; if (!encCaps.has(k)) encCaps.set(k, pickEnc(W, H, q, k)); return encCaps.get(k); }
+// 正式匯出時還是卡住：這個設定之後不再用，重新挑一種
+function encDrop(c) { const k = c.width + 'x' + c.height, m = encMem(); encBad.add(k + encKey(c)); encCaps.delete(k); delete m[k]; lsSet('hl:enc', JSON.stringify(m)); }
 // 這組影片能不能逐格處理；不行時說明原因（只有這種情況才用即時錄製）
 let deadWhy = '', stall = 0; // 這次開啟頁面後，影片編碼器或解碼器曾經完全沒有回應（stall：試跑時就沒有回應，正式匯出時少等一點）
 async function fastSupport(q = S.q) {
@@ -1879,7 +1897,7 @@ async function fastSupport(q = S.q) {
   if (typeof VideoEncoder === 'undefined' || typeof VideoFrame === 'undefined' || typeof VideoDecoder === 'undefined' || !OACx) return { ok: false, why: '這個瀏覽器版本不支援逐格匯出' };
   try { await Promise.all([loadMedia(), loadScript('vendor/mp4-muxer.min.js')]); } catch (e) { return { ok: false, why: e.message }; } warmAac();
   if (deadWhy) return { ok: false, why: deadWhy };
-  const [W, H] = outSize(q), vcfg = await encConfig(W, H, q); if (!vcfg) return { ok: false, why: '這台裝置沒有 H.264 編碼器' };
+  const [W, H] = outSize(q), vcfg = await encConfig(W, H, q); if (!vcfg) return { ok: false, why: encWhy.get(W + 'x' + H) || '這台裝置沒有 H.264 編碼器' };
   for (const c of clips) {
     if (!c.vd) { try { c.vd = await HLVD.open(c.file); } catch (e) { c.vd = null; } }
     if (!c.vd) return { ok: false, why: `「${c.name}」的格式無法逐格解碼` };
@@ -1989,7 +2007,7 @@ const crashed = (async () => {
   if (gx === 'run') { lsSet('hl:gxrun', null); lsSet('hl:gxoff', Date.now()); lsSet('hl:path', null); for (const q of [1080, 720, 540, 360]) lsSet(fpsKey(q), null); gxLost(); }
 })();
 addEventListener('pagehide', () => { for (const k of held) lsSet(k, null); });
-if (lsGet('hl:ua') !== navigator.userAgent) { for (const k of ['path', 'gx', 'gxok', 'gxlost', 'gxoff', 'aenc', 'benchn', 'benchv']) lsSet('hl:' + k, null); lsSet('hl:ua', navigator.userAgent); } // 瀏覽器更新後重新挑一次最快的畫法
+if (lsGet('hl:ua') !== navigator.userAgent) { for (const k of ['path', 'gx', 'gxok', 'gxlost', 'gxoff', 'aenc', 'enc', 'benchn', 'benchv']) lsSet('hl:' + k, null); lsSet('hl:ua', navigator.userAgent); } // 瀏覽器更新後重新挑一次最快的畫法
 // 匯出中的剩餘秒數：剛開始只做了幾格，碰到第一次載入的停頓會差十倍；所以先以這台裝置量過的速度（prior）為底，做得越多越照實際速度。沒量過就等 2.5 秒再說
 const etaSec = (done, left, el, prior) => (prior > 0 ? left * (el + 120 / prior) / (done + 120) + .5 : el > 2.5 || done > 120 ? left * el / done + .5 : null);
 // 預估匯出要幾秒：用這台裝置上次的實際速度；沒有紀錄回傳 null
@@ -2004,14 +2022,14 @@ function startJob(q = S.q, opt = {}) {
   const st = JSON.parse(JSON.stringify({ ...S, q })), map = new Map(), cl = clips.map((c) => { const x = { ...c, cuts: c.cuts.map((y) => ({ ...y })), thumbs: [] }; map.set(c, x); return x; }), t = timeline(cl, st), [W, H] = outSize(q);
   if (opt.bench) { if (st.filter === 'none') st.filter = 'bright'; st.fx.kenburns = true; } // 試跑時加上常見的濾鏡和推近，估的時間才準
   const cv2 = mkCanvas(), ba2 = mkCanvas(), wk2 = mkCanvas(), rd = needRead(st); const path = opt.path || pathFor(); cv2._direct = path !== 'w'; cv2._gx = path === 'g' ? window.HLGL?.mix()?.start(W, H) : null; cv2.width = W; cv2.height = H; wk2._read = rd;
-  const j = { id: uid(), sig: exportSig(), q, W, H, path, st, sg: t.segs, len: t.total, dur: t.total / st.speed, music: musicBuf, voice: {}, state: 'run', p: 0, eta: null, fps: 0, bg: !!opt.bg, bench: opt.bench || 0, from: opt.from || 0, gx: cv2._gx, nochk: opt.nochk, t0: performance.now(), mem: !!opt.mem, reaud: opt.reaud, blob: null, err: null, stop: false };
+  const j = { id: uid(), sig: exportSig(), q, W, H, path, st, sg: t.segs, len: t.total, dur: t.total / st.speed, music: musicBuf, voice: {}, state: 'run', p: 0, eta: null, fps: 0, bg: !!opt.bg, bench: opt.bench || 0, from: opt.from || 0, gx: cv2._gx, nochk: opt.nochk, t0: performance.now(), mem: !!opt.mem, reaud: opt.reaud, reenc: opt.reenc, blob: null, err: null, stop: false };
   j.v = [st, cl, t.segs, t.bounds, t.vtotal, t.total, 0, 0, false, null, new Map(), true, false, 'clips', null, null, '', -1, null, -1, false, cv2, cv2.getContext('2d', cv2._gx && !FILTER_OK ? { willReadFrequently: true } : undefined), wk2, wk2.getContext('2d', rd ? { willReadFrequently: true } : undefined), ba2, ba2.getContext('2d'), outroImg, musicBuf];
   j.ev = inside(j, () => sfxEvents()); j.duck = st.pk.on && st.pk.duck ? inside(j, () => pkPlan().duck) : null; j.cancel = () => { if (j.state === 'run') { j.stop = true; j.wake?.(); setTimeout(() => j.kill?.(new Error('cancel')), 2500); } };
   const rel = cv2._gx ? guard('hl:gxrun') : null; j.done = runJob(j).then((r) => { j.state = 'done'; j.p = 1; j.eta = 0; Object.assign(j, r); }, (e) => { j.state = e?.message === 'cancel' ? 'cancel' : 'fail'; j.why = e?.message || String(e); j.error = e; if (j.state === 'fail' && !e?.unsupported) console.error('匯出失敗', e); }).then(() => { rel?.(); j.took = (performance.now() - j.t0) / 1000; if (!j.bench) jobEvt(j); return j; });
   return j;
 }
 async function runJob(j) {
-  const { W, H, st, dur } = j, prior = +lsGet(fpsKey(j.q)) || 0, sup = await fastSupport(j.q); if (!sup.ok) throw Object.assign(new Error(sup.why), { unsupported: 1 });
+  const { W, H, st, dur } = j, prior = +lsGet(fpsKey(j.q)) || 0, sup = await Promise.race([fastSupport(j.q), new Promise((_, x) => { j.kill = x; })]); if (j.stop) throw new Error('cancel'); if (!sup.ok) throw Object.assign(new Error(sup.why), { unsupported: 1 });
   inside(j, () => clips.forEach((c) => { c.vd = c.vd || HLVD_OF(c); }));
   const N = j.bench ? Math.min(j.bench, Math.round((dur - j.from) * FPS)) : Math.max(1, Math.round(dur * FPS)), sp = st.speed, stopped = () => { if (j.stop) throw new Error('cancel'); if (j.err) throw j.err; if (file?.err) throw Object.assign(file.err, { retry: 'mem' }); if (j.gx?.lost()) throw Object.assign(new Error('顯示卡中途停止'), { retry: 'gl' }); };
   let file = null, muxer = null, aud = null, vt = 0, idle = 0, got = 0;
@@ -2020,7 +2038,7 @@ async function runJob(j) {
   let hang = null, at0 = 'enc'; const alive = () => { idle = 0; }, tm = j.tm = { dec: 0, draw: 0, enc: 0, aud: 0 }, live = (p, w) => new Promise((res, rej) => { const t = performance.now(), end = (f) => (x) => { tm[w] += performance.now() - t; f(x); }; at0 = w; hang = rej; p.then(end(res), end(rej)); }); j.kill = (e) => { j.err = j.err || e; hang?.(e); j.wake(); }; j.wake = () => {};
   const watch = setInterval(() => {
     if (document.hidden || ++idle < (j.bench ? 8 : stall ? 10 : 20)) return; const w = { dec: '影片解碼器', enc: '影片編碼器', aud: '聲音編碼器' }[at0], e = new Error(got ? `匯出到一半，${w}沒有回應` : `這台裝置的${w}沒有回應`);
-    if (at0 === 'aud' && !j.reaud) { j.hungAud = 1; lsSet('hl:aenc', j.aenc && !aud?.native ? 'native' : null); e.retry = 'aud'; } else { e.unsupported = 1; if (j.bench) stall = 1; else if (!got) deadWhy = e.message; }
+    if (at0 === 'aud' && !j.reaud) { j.hungAud = 1; lsSet('hl:aenc', j.aenc && !aud?.native ? 'native' : null); e.retry = 'aud'; } else if (at0 === 'enc' && !got && !j.bench && !j.reenc) { encDrop(sup.vcfg); e.retry = 'enc'; } else { e.unsupported = 1; if (at0 === 'enc' && (j.bench || !got)) encDrop(sup.vcfg); if (j.bench) stall = 1; else if (!got) deadWhy = e.message; }
     j.kill(e);
   }, 1000);
   if (!j.bench) {
@@ -2109,7 +2127,7 @@ async function exportJob(q, opt = {}) {
   const rel = guard('hl:bgexp'), tried = new Set(); let j;
   try {
     for (let k = 0; k < 5; k++) {
-      j = job = startJob(q, opt); jobEvt(j); await j.done; if (j.state !== 'fail' || !j.error?.retry) break; tried.add(j.path); if (j.error.retry === 'mem') opt = { ...opt, mem: true }; if (j.error.retry === 'aud') opt = { ...opt, reaud: 1 };
+      j = job = startJob(q, opt); jobEvt(j); await j.done; if (j.state !== 'fail' || !j.error?.retry) break; tried.add(j.path); if (j.error.retry === 'mem') opt = { ...opt, mem: true }; if (j.error.retry === 'aud') opt = { ...opt, reaud: 1 }; if (j.error.retry === 'enc') opt = { ...opt, reenc: 1 };
       if (j.error.retry === 'gl') {
         if (j.error.bad) ownPath = { key: clipKey(), path: 'd' }; else if (j.path === 'g') gxLost();
         const next = !tried.has('d') ? 'd' : !tried.has('g') && j.error.cant && lsGet('hl:gx') !== 'no' && await gxProof(q) ? 'g' : ''; if (!next) break; opt = { ...opt, path: next };
