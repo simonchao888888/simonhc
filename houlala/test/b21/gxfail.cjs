@@ -13,6 +13,18 @@ main(async () => {
     const back = kind === '畫面不對' || kind === '中途失去顯示卡', dev = kind === '中途失去顯示卡'; ok(r.st === 'done' && Math.abs(r.dur - 8) < .2 && r.lum > 90, `${kind}：照樣做出 ${r.dur?.toFixed(2)} 秒的成片，畫面正常（亮度 ${r.lum}） ${r.why || ''}`); if (kind === '中途失去顯示卡') ok(r.first[0] === 'g' && !r.first[1], '中途失去顯示卡：只發生一次時，下次匯出還是先試顯示卡'); ok(back ? !r.used && (dev ? r.path === 'd' && r.gx === 'no' : r.path === 'g' && !r.gx && r.again === 'd') : r.path === 'g' && !r.gx, `${kind}：${dev ? '自動改用原本的畫法，之後也不再試' : back ? '這支影片改用原本的畫法，下一支還是可以用顯示卡' : kind === '正常' ? '用顯示卡合成' : '直接用原本的畫法'}（畫了 ${r.n} 格）`);
     const e2 = errs.filter((x) => !/匯出失敗|顯示卡|WebGL|CONTEXT_LOST/i.test(x)); ok(!e2.length, `${kind}：沒有其他程式錯誤 ${e2.join('｜').slice(0, 300)}`); await b.close();
   }
+  { // 顯示卡加速的一般畫布全都讀不到（Safari 虛擬機的情況，記憶體很滿時也會）：試跑、核對、匯出都要能只靠顯示卡做完
+    const { b, p, errs } = await open(); await p.setInputFiles('#file', flat(8)); await p.waitForFunction(() => HLApp.vtotal > 7);
+    const r = await p.evaluate(async () => {
+      const S = HLApp.S; HLApp.applyTemplate('house', true); S.title.text = '竹北三房'; S.outro.on = false; HLApp.rebuild(); await HLApp.loadMedia(); for (const k of ['path', 'gx', 'gxok']) localStorage.removeItem('hl:' + k);
+      const cpu = new WeakSet(), C = [OffscreenCanvas.prototype, HTMLCanvasElement.prototype]; for (const P of C) { const o = P.getContext; P.getContext = function (t, a) { const g = o.call(this, t, a); if (t !== '2d' || a?.willReadFrequently) cpu.add(this); return g; }; }
+      const V = window.VideoFrame, bad = (c) => c?.getContext && !cpu.has(c); window.VideoFrame = new Proxy(V, { construct(T, [src, o]) { if (bad(src)) throw new DOMException('Canvas has no frame', 'InvalidStateError'); return new T(src, o); } });
+      for (const X of [OffscreenCanvasRenderingContext2D, CanvasRenderingContext2D]) { const g = X.prototype.getImageData; X.prototype.getImageData = function (...a) { if (bad(this.canvas)) throw new DOMException('讀不到', 'InvalidStateError'); return g.apply(this, a); }; }
+      await HLApp.benchExport(360); const j = await HLApp.exportJob(360, {}); return { paths: HLApp.paths, path: localStorage['hl:path'], ok: localStorage['hl:gxok'], st: j.state, why: j.why, used: j.path, unsure: HLGL.mix()?.unsure };
+    });
+    ok(r.st === 'done' && r.used === 'g' && r.path === 'g' && r.ok === '1', `一般畫布都讀不到：照樣用顯示卡做出成片（試跑每秒格數 一般 ${r.paths?.w?.toFixed(0)}、直接 ${r.paths?.d?.toFixed(0)}、顯示卡 ${r.paths?.g?.toFixed(0)}；${r.unsure} 格沒辦法比對） ${r.why || ''}`);
+    const e2 = errs.filter((x) => !/匯出失敗|顯示卡|WebGL|讀不到/i.test(x)); ok(!e2.length, `一般畫布都讀不到：沒有其他程式錯誤 ${e2.join('｜').slice(0, 300)}`); await b.close();
+  }
   // 編碼再解碼的核對：正常要過；編碼器拿到的畫面上下顛倒、慢一格、顏色跑掉都要抓得出來
   const { b, p } = await open(); await p.setInputFiles('#file', flat(8)); await p.waitForFunction(() => HLApp.vtotal > 7); await p.evaluate(() => { HLApp.applyTemplate('house', true); });
   for (const [k, good] of [['正常', 1], ['上下顛倒', 0], ['慢一格', 0], ['顏色跑掉', 0]]) {

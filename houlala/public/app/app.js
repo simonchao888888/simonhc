@@ -549,7 +549,7 @@ function fitCanvasCss() {
 
 // ---------- 特效 ----------
 let grainC = null;
-function grain() { if (grainC) return grainC; grainC = document.createElement('canvas'); grainC.width = grainC.height = 256; const g = grainC.getContext('2d'), im = g.createImageData(256, 256); for (let i = 0; i < im.data.length; i += 4) { const v = Math.random() * 255; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; } g.putImageData(im, 0, 0); return grainC; }
+function grain() { if (grainC) return grainC; grainC = document.createElement('canvas'); grainC.width = grainC.height = 256; const g = grainC.getContext('2d', FILTER_OK ? undefined : { willReadFrequently: true }), im = g.createImageData(256, 256); for (let i = 0; i < im.data.length; i += 4) { const v = Math.random() * 255; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; } g.putImageData(im, 0, 0); return grainC; }
 /* 卡點：成片第 ot 秒時，配樂走到第幾拍（整數＝正好在拍點上）。內建配樂照樂譜的速度，自己匯入的音樂照偵測到的拍點，都從「從第幾秒」開始算；
    沒有音樂、或音樂的節奏不明顯時，才用固定每分鐘 120 拍；音樂已經播完就沒有拍點 */
 const beatOf = new WeakMap(); // 匯入的音樂 → 偵測到的拍點
@@ -2059,14 +2059,20 @@ async function runJob(j) {
 }
 // 顯示卡合成做完一次就把大張貼圖放掉
 function cv2Rest(j) { try { inside(j, () => cv._gx?.rest()); } catch (e) {} }
-/* 核對顯示卡合成：同一格再用原本的畫法畫一次，縮小後逐點比。差太多（顯示卡或驅動程式有問題、HDR 影片顏色不同）就改用原本的畫法重做
-   原本的畫法只多畫這幾格，不影響速度 */
-let chkA = null, chkB = null;
+/* 核對顯示卡合成：同一格再用原本的畫法畫一次，兩張都縮成 36×64 格的平均顏色來比。差太多（顯示卡或驅動程式有問題、HDR 影片顏色不同）就改用原本的畫法重做
+   顯示卡那張直接從顯示卡讀回來，不經過一般畫布；原本的畫法在這台裝置讀不到時（記憶體不足）沒辦法比，就看 gxProof 有沒有過。只多畫這幾格，不影響速度 */
+function cells(d, W, H, flip) {
+  const o = new Float32Array(36 * 64 * 3), n = new Uint16Array(36 * 64), st = Math.max(2, Math.round(W / 216));
+  for (let y = st >> 1; y < H; y += st) { const r = (flip ? H - 1 - y : y) * W * 4, cy = (y * 64 / H | 0) * 36; for (let x = st >> 1; x < W; x += st) { const i = r + x * 4, c = cy + (x * 36 / W | 0); o[c * 3] += d[i]; o[c * 3 + 1] += d[i + 1]; o[c * 3 + 2] += d[i + 2]; n[c]++; } }
+  for (let c = 0; c < n.length; c++) for (let k = 0; k < 3; k++) o[c * 3 + k] /= n[c] || 1; return o;
+}
 function sameGX(g) {
-  const small = (src, o) => { const c = (o ||= Object.assign(document.createElement('canvas'), { width: 36, height: 64 })).getContext('2d', { willReadFrequently: true }); c.drawImage(src, 0, 0, 36, 64); return [o, c.getImageData(0, 0, 36, 64).data]; };
-  let a, b, d = 0; try { [chkA, a] = small(g.canvas, chkA); cv._gx = null; GX = null; try { lastWorkKey = ''; render(); [chkB, b] = small(cv, chkB); } finally { cv._gx = g; } } catch (e) { throw Object.assign(new Error('顯示卡合成的畫面無法核對'), { cause: e, retry: 'gl', bad: 1 }); }
-  for (let i = 0; i < a.length; i += 4) d += Math.abs(a[i] - b[i]) + Math.abs(a[i + 1] - b[i + 1]) + Math.abs(a[i + 2] - b[i + 2]); d /= a.length * .75; g.diff = Math.max(g.diff || 0, d);
-  if (d > 6 || g.lost()) throw Object.assign(new Error(`顯示卡合成的畫面和原本不一致（差 ${d.toFixed(1)}）`), { retry: 'gl', bad: !g.lost() });
+  const W = cv.width, H = cv.height, a = cells(g.read(), W, H, true); let b = null, d = 0;
+  cv._gx = null; GX = null; try { lastWorkKey = ''; render(); b = cells(ctx.getImageData(0, 0, W, H).data, W, H); } catch (e) { if (!g.unsure++) console.warn('原本的畫法讀不到，沒辦法比對', e); } finally { cv._gx = g; }
+  if (g.lost()) throw Object.assign(new Error('顯示卡中途停止'), { retry: 'gl' });
+  if (!b) { if (a.every((v) => v < 2)) throw Object.assign(new Error('顯示卡合成的畫面是黑的'), { retry: 'gl', bad: 1 }); return; }
+  for (let i = 0; i < a.length; i++) d += Math.abs(a[i] - b[i]); d /= a.length; g.diff = Math.max(g.diff, d);
+  if (d > 6) throw Object.assign(new Error(`顯示卡合成的畫面和原本不一致（差 ${d.toFixed(1)}）`), { retry: 'gl', bad: 1 });
 }
 const HLVD_OF = (c) => clipReg.get(c.id)?.vd || clips.find((x) => x.url === c.url && x.vd)?.vd || null;
 // 執行到成功為止：內建聲音編碼器失敗 → 換備援編碼器；檔案空間不足 → 改放記憶體；顯示卡合成出問題 → 改用一般畫布（畫面不對：這支影片都改用；中斷過兩次：這台裝置之後都改用）。各重試一次
@@ -2106,7 +2112,7 @@ async function gxProof(q) {
     } finally { for (const c of [enc, dec]) try { if (c.state !== 'closed') c.close(); } catch (e) {} }
   };
   try {
-    const c2 = mkCanvas(); c2.width = W; c2.height = H; const x = c2.getContext('2d', FILTER_OK ? undefined : { willReadFrequently: true });
+    const c2 = mkCanvas(); c2.width = W; c2.height = H; const x = c2.getContext('2d', { willReadFrequently: true });
     const a = await pass(c2, (i) => lay(i, (l, t, w, h, c) => { x.fillStyle = c; x.fillRect(l, t, w, h); })), b = await pass(g.canvas, (i) => lay(i, (l, t, w, h, c) => g.box(l, t, w, h, c)));
     const d = a.length === N && b.length === N ? Math.max(...a.flatMap((r, i) => r.map((v, k) => Math.abs(v - b[i][k])))) : 999; HLApp.gxDiff = d; if (d > 12) { console.warn('顯示卡合成編碼後和原本不一致', d); return false; } lsSet('hl:gxok', 1); return true;
   } catch (e) { console.warn('顯示卡合成核對失敗', e); HLApp.gxDiff = String(e.message || e); return false; } finally { g.rest(); }

@@ -78,10 +78,10 @@ function build() {
   const show = (l, x, y, w, h, a) => { send(l.t); gl.uniform1f(use(L).a, a); put(L, x, y, w, h); };
   const fit = (l, w, h) => { const c = (l.g ||= mk2d(w, h)).canvas; if (c.width !== w || c.height !== h) { c.width = w; c.height = h; } else { l.g.setTransform(1, 0, 0, 1, 0, 0); l.g.clearRect(0, 0, w, h); } return l.g; };
   const me = {
-    canvas: cv, gl, hit: false, get uploads() { return up; },
+    canvas: cv, gl, hit: false, diff: 0, unsure: 0, get uploads() { return up; },
     lost: () => gl.isContextLost(),
     // 開始一次匯出：設定尺寸、忘掉上一次的貼圖
-    start(w, h) { W = w; H = h; cv.width = w; cv.height = h; gl.viewport(0, 0, w, h); for (const P of [V, L, B]) { gl.useProgram(P.p); gl.uniform2f(P.u.z, w, h); } cur = null; lay.forEach((l) => { l.key = null; }); sc = null; up = 0; me.hit = false; return me; },
+    start(w, h) { W = w; H = h; cv.width = w; cv.height = h; gl.viewport(0, 0, w, h); for (const P of [V, L, B]) { gl.useProgram(P.p); gl.uniform2f(P.u.z, w, h); } cur = null; lay.forEach((l) => { l.key = null; }); sc = null; up = 0; me.hit = false; me.diff = 0; me.unsure = 0; return me; },
     /* 影片。c：{ k: [亮度, 對比, 飽和度, 復古], css, a, b 色調與色溫 [r,g,b,a], flash, vig, u 短邊, grain 顆粒圖, gx, gy, sw, sh 原始畫面的寬高 } */
     video(src, rot, x, y, w, h, c) {
       const u = use(V), m = ROT[rot] || ROT[0], Z = [0, 0, 0, 0]; gl.disable(gl.BLEND); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); send(vt, src); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
@@ -108,6 +108,8 @@ function build() {
     box(x, y, w, h, col, a = 1) { if (w <= 0 || h <= 0 || a <= 0) return; const u = use(B), c = rgba(col), x0 = Math.floor(x), y0 = Math.floor(y); gl.uniform4f(u.c, c[0], c[1], c[2], c[3] * a); gl.uniform4f(u.e, x, y, x + w, y + h); put(B, x0, y0, Math.ceil(x + w) - x0, Math.ceil(y + h) - y0); },
     // 這一格是照原本的流程畫在一般畫布上的：整張貼上去，讓所有影格都從同一張畫布出去
     full(src) { gl.disable(gl.BLEND); send(ft, src); gl.uniform1f(use(L).a, 1); put(L, 0, 0, W, H); gl.enable(gl.BLEND); },
+    // 讀回目前這一格的像素（由下往上排）；要在畫完的同一輪裡呼叫
+    read() { const d = new Uint8Array(W * H * 4); gl.readPixels(0, 0, W, H, gl.RGBA, gl.UNSIGNED_BYTE, d); return d; },
     // 做完了：把大張的貼圖縮掉，留著畫布下次用
     rest() { if (gl.isContextLost()) return; const px = new Uint8Array(4); for (const t of [vt, ft, ...[...lay.values()].map((l) => l.t)]) { gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, px); } lay.forEach((l) => { l.key = null; if (l.g) l.g.canvas.width = l.g.canvas.height = 1; }); if (sc) sc.canvas.width = sc.canvas.height = 1; sc = null; cv.width = cv.height = 2; },
   };
