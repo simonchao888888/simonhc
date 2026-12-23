@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-23T16:29:04+08:00",
+ "generated_at": "2026-12-23T21:32:09+08:00",
  "data_as_of": "2026-12-23",
- "version": "70776e6c370e",
+ "version": "1e8eafd97cd8",
  "inputs": {
   "official_rows": 1463,
-  "news_items": 1161,
+  "news_items": 1178,
   "registry_events": 306
  },
  "merged_pairs": [
@@ -155,6 +155,14 @@
   [
    "nfan-18035",
    "tw-2025-02-minxiong-xiulin-rental-fire"
+  ],
+  [
+   "nfan-19170",
+   "tw-2025-07-chiayi-west-fuzhou8-fire"
+  ],
+  [
+   "nfan-17939",
+   "tw-2025-02-pingtung-qingbai-fire"
   ]
  ],
  "merge_pending": 0,
@@ -169,7 +177,7 @@
    "獨立新聞來源不足 2 家，B 降為 C"
   ]
  },
- "published": 2889,
+ "published": 2904,
  "review_queue": 4,
  "review_reasons": [
   "nfa-H22L09Q1: 未核准事件不得進入公開資料",
@@ -296,13 +304,13 @@
   "司法資料：待授權確認"
  ],
  "totals": {
-  "events": 2889,
-  "verified": 2562,
+  "events": 2904,
+  "verified": 2611,
   "A": 1767,
-  "B": 795,
-  "C": 327,
+  "B": 844,
+  "C": 293,
   "official": 1461,
-  "news": 1343,
+  "news": 1449,
   "registry": 306,
   "judicial": 0,
   "deaths_official": 1955,
@@ -310,14 +318,14 @@
   "counties": 22,
   "districts_with_events": 317,
   "districts": 368,
-  "located_road": 2137,
+  "located_road": 2152,
   "located_address": 306,
-  "new_this_month": 2889,
+  "new_this_month": 2904,
   "month": "2026-12",
-  "merged": 37,
-  "view_residential": 1479,
-  "view_unknown_use": 1240,
-  "view_non_residential": 170,
+  "merged": 39,
+  "view_residential": 1578,
+  "view_unknown_use": 1151,
+  "view_non_residential": 175,
   "judicial_cases": 0
  }
 }
