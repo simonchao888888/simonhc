@@ -1983,6 +1983,8 @@ const crashed = (async () => {
 })();
 addEventListener('pagehide', () => { for (const k of held) lsSet(k, null); });
 if (lsGet('hl:ua') !== navigator.userAgent) { for (const k of ['path', 'gx', 'gxok', 'gxlost', 'gxoff', 'aenc']) lsSet('hl:' + k, null); lsSet('hl:ua', navigator.userAgent); } // 瀏覽器更新後重新挑一次最快的畫法
+// 匯出中的剩餘秒數：剛開始只做了幾格，碰到第一次載入的停頓會差十倍；所以先以這台裝置量過的速度（prior）為底，做得越多越照實際速度。沒量過就等 2.5 秒再說
+const etaSec = (done, left, el, prior) => (prior > 0 ? left * (el + 120 / prior) / (done + 120) + .5 : el > 2.5 || done > 120 ? left * el / done + .5 : null);
 // 預估匯出要幾秒：用這台裝置上次的實際速度；沒有紀錄回傳 null
 // 比目前快一級的畫質，和大約剩下幾成時間（實測：1080p → 720p 約 0.6，720p → 540p 約 0.67）
 const FASTER = { 1080: [720, .6, '在手機上看差別不大'], 720: [540, .67, '畫質會差一點，適合先看效果或傳訊息'] };
@@ -2002,7 +2004,7 @@ function startJob(q = S.q, opt = {}) {
   return j;
 }
 async function runJob(j) {
-  const { W, H, st, dur } = j, sup = await fastSupport(j.q); if (!sup.ok) throw Object.assign(new Error(sup.why), { unsupported: 1 });
+  const { W, H, st, dur } = j, prior = +lsGet(fpsKey(j.q)) || 0, sup = await fastSupport(j.q); if (!sup.ok) throw Object.assign(new Error(sup.why), { unsupported: 1 });
   inside(j, () => clips.forEach((c) => { c.vd = c.vd || HLVD_OF(c); }));
   const N = j.bench ? Math.min(j.bench, Math.round((dur - j.from) * FPS)) : Math.max(1, Math.round(dur * FPS)), sp = st.speed, stopped = () => { if (j.stop) throw new Error('cancel'); if (j.err) throw j.err; if (file?.err) throw Object.assign(file.err, { retry: 'mem' }); if (j.gx?.lost()) throw Object.assign(new Error('顯示卡中途停止'), { retry: 'gl' }); };
   let file = null, muxer = null, aud = null, vt = 0, idle = 0, got = 0;
@@ -2060,7 +2062,7 @@ async function runJob(j) {
       if (k % 30 === 0) j.wake();
       const n = performance.now();
       if (n - slice > (playing ? 14 : 25)) { await tick(); slice = performance.now(); } // 邊播預覽邊匯出：每 14 毫秒讓一次，預覽照樣會動
-      if (n - hook > 200 && k > 12) { hook = n; j.p = (k + 1) / N; j.fps = (k - 10) / Math.max(.001, (n - t0) / 1000); j.eta = (N - k) / j.fps + .5; if (!j.bench) jobEvt(j); }
+      if (n - hook > 200 && k > 12) { hook = n; j.p = (k + 1) / N; j.fps = (k - 10) / Math.max(.001, (n - t0) / 1000); j.eta = etaSec(k - 10, N - k, (n - t0) / 1000, prior); if (!j.bench) jobEvt(j); }
       if (j.bench && k > 15 && n - t0 > 800) { used = k + 1; break; } // 試跑最多不到 1 秒
     }
     vt = Infinity; j.wake(); await live(venc.flush(), 'enc'); stopped(); j.fps = Math.max(1, used - 10) / Math.max(.001, (performance.now() - (t0 || j.t0)) / 1000);
@@ -2406,7 +2408,7 @@ $('#wizBtn').addEventListener('click', () => { if (!clips.length) { warmUp(); $(
 window.HLApp = {
   get S() { return S; }, get clips() { return clips; }, get segs() { return segs; }, get total() { return total; }, get vtotal() { return vtotal; }, get pos() { return pos; }, get playing() { return playing; }, get job() { return job; }, get asrBusy() { return asrBusy; }, set asrBusy(v) { asrBusy = v; }, get musicBuf() { return musicBuf; }, get bgWhy() { return bgWhy; }, get tab() { return tab; },
   $, clamp, fmt, escH, toast, secTxt, chips, rr, cv, titleBottom, touch: () => { dirty = true; }, get pid() { return pid; }, TEMPLATES, MUSIC, IS_MOBILE, WIZ_TPLS, FILLER, jobHooks, lsGet, lsSet, warmUp, rebuild, save, histPush, syncUI, syncTitle, renderClips, renderSubList, renderTpls, setTab, syncPack, moodMusic, facesSoon, seek, toTL, subTL, toSrc, playRange, togglePlay, stopPlay, startPreview, plan, proUsed, needPro,
-  subText, mkSub, takeCuts, asCut, KN, cutName, asrMode, setAsrMode, transcribe, decode16k, findFaces, liveSubs, findSilence, loadMedia, loadScript, loadOpenCC, textFixer, ensureFont, applyTemplate, setMusic, musicBufFor, exportSig, exportJob, startJob, gxProof, benchExport, exportEta, FASTER, fastSupport, bgAllowed, bgSoon, jobFresh, openExport, resultFile, wizOpen,
+  subText, mkSub, takeCuts, asCut, KN, cutName, asrMode, setAsrMode, transcribe, decode16k, findFaces, liveSubs, findSilence, loadMedia, loadScript, loadOpenCC, textFixer, ensureFont, applyTemplate, setMusic, musicBufFor, exportSig, exportJob, startJob, gxProof, benchExport, exportEta, etaSec, FASTER, fastSupport, bgAllowed, bgSoon, jobFresh, openExport, resultFile, wizOpen,
 };
 
 // ---------- 啟動 ----------
