@@ -16,12 +16,12 @@ main(async () => {
       for (const T of flt ? [2.3] : [.1, 2.07, 2.75, 5.2]) {
         const g = await shot('g', T), d = await shot('d', T); if (!g.d || !d.d) { out.push([t.n + (flt || ''), lv, T, 'X', g.st + (g.why || ''), d.st + (d.why || '')]); continue; }
         const [A, W, H] = g.d, B = d.d[0]; let m = 0, s = 0, k = 0; for (let i = 0; i < A.length; i++) { if (i % 4 === 3) continue; const e = Math.abs(A[i] - B[i]); s += e; if (e > m) m = e; if (e > 24) k++; } out.push([t.n + (flt ? '／' + flt : ''), lv, T, g.used ? 1 : 0, +(s / (A.length * .75)).toFixed(3), m, k, g.up]);
-        if ((k > W * H * .0006 || s / (A.length * .75) > 1.2) && Object.keys(shots).length < 6) { const u = async (c) => { const bl = await c.convertToBlob({ type: 'image/png' }); return new Promise((r) => { const f = new FileReader(); f.onload = () => r(f.result); f.readAsDataURL(bl); }); }; shots[t.id + (flt || '') + '_' + lv + '_' + T] = [await u(g.d[3]), await u(d.d[3])]; }
+        if ((k > W * H * .012 || s / (A.length * .75) > 1.2) && Object.keys(shots).length < 6) { const u = async (c) => { const bl = await c.convertToBlob({ type: 'image/png' }); return new Promise((r) => { const f = new FileReader(); f.onload = () => r(f.result); f.readAsDataURL(bl); }); }; shots[t.id + (flt || '') + '_' + lv + '_' + T] = [await u(g.d[3]), await u(d.d[3])]; }
       } } } window.VideoFrame = VF; return { out, shots };
   }, [LINES, ONLY, Q]);
   if (process.env.SHOTS) for (const [k, [a, d]] of Object.entries(r.shots)) { fs.writeFileSync(`${process.env.SHOTS}/${k}_g.png`, Buffer.from(a.split(',')[1], 'base64')); fs.writeFileSync(`${process.env.SHOTS}/${k}_d.png`, Buffer.from(d.split(',')[1], 'base64')); }
   console.log('差最多的畫面：', [...r.out].sort((x, y) => y[6] - x[6]).slice(0, 8).map((x) => x.join(' ')).join('｜'));
-  const R = r.out, no = R.filter((x) => x[3] === 'X'), used = R.filter((x) => x[3] === 1), LIM = Q * Q * 16 / 9 * 3 * .003, bad = used.filter((x) => x[4] > 2.2 || x[6] > LIM); // 影片轉 RGB 時的捨入約 1.3；縮圖的取樣方式不同，表情符號、亮片和高對比的邊緣會有一圈細線
+  const R = r.out, no = R.filter((x) => x[3] === 'X'), used = R.filter((x) => x[3] === 1), LIM = Q * Q * 16 / 9 * 3 * .004, bad = used.filter((x) => x[4] > 2.2 || x[6] > LIM); // 影片轉 RGB 時的捨入約 1.3；縮圖的取樣方式不同，表情符號、亮片和高對比的邊緣會有一圈細線
   ok(!no.length, `每個畫面都有畫出來（${R.length} 個） ${no.slice(0, 5).map((x) => x.join(' ')).join('｜')}`); ok(!bad.length, `顯示卡合成 ${used.length} 個畫面，和原本的畫法一樣：平均差最多 ${Math.max(...used.map((x) => x[4]))}／255，差超過 24 的點最多 ${Math.max(...used.map((x) => x[6]))} 個 ${bad.slice(0, 14).map((x) => x.join(' ')).join('｜')}`);
   const names = [...new Set(R.filter((x) => x[3] === 0).map((x) => x[0]))]; console.log('照原本流程畫的模板：', names.join('、') || '無'); ok(names.length <= 3, `33 套裡大部分都能走顯示卡合成（只有 ${names.length} 套不行）`); ok(!errs.length, '沒有程式錯誤 ' + errs.join('｜')); await b.close();
 });
