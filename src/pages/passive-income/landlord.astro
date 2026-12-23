@@ -63,7 +63,7 @@ const ideaData = Object.fromEntries(Object.entries(A).map(([k, v]) => [k, v.idea
   .ck .grid2 label{display:flex;flex-direction:column;gap:4px;font-size:14px}
   .ck input[type=number]{padding:9px 10px;border:1px solid #d8d1bf;border-radius:8px;font-size:16px}
   .ck .lg{padding:14px 22px;font-size:17px;justify-self:start}
-  .ck-out{margin-top:28px}.ck-out .kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin:12px 0}
+  .ck-out{margin-top:28px}.ck-out .kpis{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0;background:none;border:0}.ck-out .kpis>div{flex:1 1 200px}
   .ck-out .kpi{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border:1px solid #e3dccb;border-radius:12px;background:#fff}
   .ck-out .kpi .k{font-size:13px;color:#5b6573}.ck-out .kpi .v{font-size:26px;font-weight:700;color:#14233c}.ck-out .kpi .s{font-size:12.5px;color:#6b7785}
   .ck-list{display:grid;gap:8px;padding-left:20px}.ck-list small{display:block;color:#6b7785}.ck-next{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
@@ -72,7 +72,7 @@ const ideaData = Object.fromEntries(Object.entries(A).map(([k, v]) => [k, v.idea
   const D = JSON.parse(document.getElementById('ll-data')!.textContent!);
   const f = document.getElementById('ll') as HTMLFormElement, out = document.getElementById('ll-out')!;
   const o = (k: string) => out.querySelector(`[data-o="${k}"]`) as HTMLElement;
-  const money = (v: number) => (Math.abs(v) >= 1e4 ? `${(v / 1e4).toLocaleString('zh-TW', { maximumFractionDigits: 1 })} 萬` : Math.round(v).toLocaleString('zh-TW')) + ' 元';
+  const money = (v: number) => (Math.abs(v) >= 1e4 ? `${(v / 1e4).toLocaleString('zh-TW', { maximumFractionDigits: 1 })} 萬元` : Math.round(v).toLocaleString('zh-TW') + ' 元');
   const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
   f.addEventListener('submit', (ev) => {
     ev.preventDefault();

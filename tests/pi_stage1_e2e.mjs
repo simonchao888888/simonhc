@@ -4,6 +4,7 @@
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)('playwright'); // 全域安裝的 playwright（CommonJS 解析會讀 NODE_PATH）
+import { scaleToCapital } from '../src/lib/pi-calc.mjs';
 const BASE = (process.argv[2] || 'http://localhost:8790').replace(/\/$/, '') + '/passive-income/';
 const browser = await chromium.launch();
 const fails = [];
@@ -29,15 +30,31 @@ for (const [cap, risk, hours, goal] of CASES) {
   await page.fill('input[name=goal]', String(goal)); await page.click('#ck button[type=submit]'); await page.waitForTimeout(200);
   const ids = await page.$$eval('[data-o="ideas"] li a', (as) => as.map((a) => a.getAttribute('href').split('/').filter(Boolean).pop()));
   const reasons = await page.$$eval('[data-o="ideas"] li:not(.ck-high)', (ls) => ls.map((l) => l.textContent));
-  const high = await page.locator('[data-o="ideas"] .ck-high').count(), need = goal * 12 / (+cap * 1e4), bestY = Math.max(0, ...ids.map((id) => byId[id].y));
+  const high = await page.locator('[data-o="ideas"] .ck-high').count(), need = goal * 12 / (+cap * 1e4), bestY = Math.max(0, ...ids.map((id) => scaleToCapital(byId[id].pm, +cap * 1e4).year / (+cap * 1e4)));
   const okAll = ids.every((id) => { const e = byId[id]; return e && e.r <= +risk && e.h <= HMAX[hours] && e.m != null && e.m <= +cap * 1e4; });
-  check(ids.length <= 3 && okAll && reasons.every((t) => t.includes('為什麼適合你先研究') && t.includes('最壞情況')) && high === (need > bestY + 0.0005 ? 1 : 0),
+  check(ids.length <= 3 && okAll && reasons.every((t) => t.includes('為什麼適合你先研究') && t.includes('最壞情況')) && high === (need > bestY + 0.0001 ? 1 : 0),
     `健檢 ${cap} 萬／風險 ${risk}／時間 ${hours}／每月 ${goal}：${ids.length} 個方向${high ? '＋目標偏高說明' : ''}`);
 }
 check(await page.$eval('[data-o="ideas"] small', (x) => getComputedStyle(x).display) === 'block', '健檢方向的說明分行顯示');
 const widths = await page.$$eval('#ck-out .kpis .kpi', (ks) => ks.map((k) => k.getBoundingClientRect().width));
 const box = await page.$eval('#ck-out .kpis', (k) => k.getBoundingClientRect().width);
 check(widths.length === 3 && widths.reduce((a, b) => a + b, 0) > box * 0.9, '健檢結果三張卡填滿整列，沒有灰色空白');
+
+// 試算器四項卡在各寬度都填滿，沒有灰格
+for (const w of [390, 768, 1024, 1280, 1920]) {
+  await page.setViewportSize({ width: w, height: 900 }); await page.goto(BASE + 'co-living/');
+  const gap = await page.$eval('.std4', (g) => { const a = g.clientWidth * g.clientHeight; return 1 - [...g.children].reduce((s, c) => s + c.offsetWidth * c.offsetHeight, 0) / a; });
+  check(gap < 0.03, `試算器卡片寬 ${w} 沒有灰格`);
+}
+for (const w of [390, 768, 1280, 1440]) {
+  await page.setViewportSize({ width: w, height: 900 });
+  for (const [u, sel, act] of [['landlord/', '#ll-out .kpis', 'main form.ck button'], ['retirement/', '.corem', null], ['high-dividend-etf/', '.corem', null]]) {
+    await page.goto(BASE + u); if (act) { await page.locator(act).first().click(); await page.waitForTimeout(200); }
+    const g = await page.locator(sel).first().evaluate((x) => { const r = x.getBoundingClientRect(); return r.right - Math.max(...[...x.children].map((c) => c.getBoundingClientRect().right)) + (r.bottom - x.lastElementChild.getBoundingClientRect().bottom) + (r.right - x.lastElementChild.getBoundingClientRect().right); });
+    check(g < 8, `${u} 寬 ${w} 的指標卡沒有空格`);
+  }
+}
+await page.setViewportSize({ width: 1280, height: 900 });
 
 // L. 內部頁
 for (const p of ['studio/', 'dashboard/', 'admin/progress/', 'admin/images/']) {
@@ -69,11 +86,12 @@ check(await page.locator('#mtable tbody tr').count() >= 20 && (await page.textCo
 {
   const { metrics, fmtMoney } = await import('../src/lib/pi-calc.mjs'); const fs = await import('node:fs');
   const entries = JSON.parse(fs.readFileSync(new URL('../src/data/passive_income/entries.json', import.meta.url)));
-  const COND = new Set(['convertible-bond', 'cash-secured-put', 'covered-call', 'fixed-coupon-note', 'equity-linked-note', 'autocallable-note', 'dual-currency-investment', 'crypto-staking', 'crypto-lending', 'validator-node', 'principal-protected-note']);
+  const COND = new Set(['dual-currency-investment', 'principal-protected-note', 'convertible-bond', 'cash-secured-put', 'covered-call', 'fixed-coupon-note', 'equity-linked-note', 'autocallable-note', 'crypto-staking', 'crypto-lending', 'validator-node']);
   const bad = []; let n = 0; const errs = []; page.on('pageerror', (e) => errs.push(e.message));
   for (const e of entries.filter((x) => x.scenario && !COND.has(x.id))) {
     const m = metrics(e); if (m.netPre == null) continue;
     await page.goto(BASE + e.id + '/', { waitUntil: 'domcontentloaded' });
+    if (!await page.locator('.calc5').count()) continue; // 明確寫「不提供試算」的頁
     const v = await page.locator('[data-std] div', { hasText: '經濟淨收益（年）' }).locator('b').first().textContent({ timeout: 5000 }).catch(() => null);
     const want = (m.netAfter ?? m.netPre) - (m.depr || 0); n++;
     const num = (x) => { const k = parseFloat(x.replace('−', '-').replace(/,/g, '')); return /億/.test(x) ? k * 1e8 : /萬/.test(x) ? k * 1e4 : k; };
