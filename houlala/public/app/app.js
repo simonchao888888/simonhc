@@ -1967,7 +1967,22 @@ const FCH = 8 << 20;
 let job = null, bgT = 0; const jobHooks = [];
 const jobEvt = (j) => jobHooks.forEach((f) => { try { f(j); } catch (e) { console.error(e); } });
 const fpsKey = (q) => 'hl:fps2_' + q; // 畫法改版時換名稱，讓每台裝置重新量一次
-if (lsGet('hl:ua') !== navigator.userAgent) { for (const k of ['path', 'gx', 'gxok', 'gxlost', 'aenc']) lsSet('hl:' + k, null); lsSet('hl:ua', navigator.userAgent); } // 瀏覽器更新後重新挑一次最快的畫法
+/* 匯出途中整頁被系統關掉（多半是手機記憶體不足）：開始時記下來、做完清掉，下次開啟還留著就是上次沒做完 → 一天內不在背景匯出；
+   當時是用顯示卡合成的，也先改用原本的畫法，發生兩次就一直用原本的。用瀏覽器的鎖分辨「另一個分頁正在匯出」和「上次沒做完」 */
+const LOCK = 'hl:exp:' + uid(), held = new Set(), in24h = (k) => Date.now() - (+lsGet(k) || 0) < 864e5;
+const others = async () => { try { return (await navigator.locks.query()).held.some((x) => x.name.startsWith('hl:exp:') && x.name !== LOCK); } catch (e) { return false; } };
+function guard(k) {
+  let free; const p = new Promise((r) => { free = r; }); try { navigator.locks.request(LOCK, { mode: 'shared' }, () => p).catch(() => {}); } catch (e) {}
+  if (k) { held.add(k); lsSet(k, 'run'); } return () => { free(); if (k) { held.delete(k); lsSet(k, null); } };
+}
+const gxLost = () => { const n = (+lsGet('hl:gxlost') || 0) + 1; lsSet('hl:gxlost', n); if (n > 1) { lsSet('hl:gx', 'no'); lsSet('hl:path', 'd'); } };
+const crashed = (async () => {
+  const bg = lsGet('hl:bgexp'), gx = lsGet('hl:gxrun'); if (bg === 'bad') lsSet('hl:bgexp', null); if ((bg !== 'run' && gx !== 'run') || await others()) return;
+  if (bg === 'run') { lsSet('hl:bgexp', null); lsSet('hl:bgoff', Date.now()); }
+  if (gx === 'run') { lsSet('hl:gxrun', null); lsSet('hl:gxoff', Date.now()); lsSet('hl:path', null); for (const q of [1080, 720, 540, 360]) lsSet(fpsKey(q), null); gxLost(); }
+})();
+addEventListener('pagehide', () => { for (const k of held) lsSet(k, null); });
+if (lsGet('hl:ua') !== navigator.userAgent) { for (const k of ['path', 'gx', 'gxok', 'gxlost', 'gxoff', 'aenc']) lsSet('hl:' + k, null); lsSet('hl:ua', navigator.userAgent); } // 瀏覽器更新後重新挑一次最快的畫法
 // 預估匯出要幾秒：用這台裝置上次的實際速度；沒有紀錄回傳 null
 // 比目前快一級的畫質，和大約剩下幾成時間（實測：1080p → 720p 約 0.6，720p → 540p 約 0.67）
 const FASTER = { 1080: [720, .6, '在手機上看差別不大'], 720: [540, .67, '畫質會差一點，適合先看效果或傳訊息'] };
@@ -1975,7 +1990,7 @@ const exportEta = (q = S.q, sec = total / S.speed) => { const f = +lsGet(fpsKey(
 /* 建立並執行一個匯出工作。opt.bg：背景先做；opt.bench：只試跑幾格量速度。
    j：{ state:'run'|'done'|'fail'|'cancel', p, eta, fps, blob, W, H, dur, took, label, why } */
 const clipKey = () => clips.map((c) => c.key || c.url).join('|'); let ownPath = { key: '', path: '' }; // 這組影片專用的畫法（例如 HDR 影片在顯示卡合成後顏色不同），不影響之後的影片
-const pathFor = () => (ownPath.key === clipKey() ? ownPath.path : lsGet('hl:path')) || 'w';
+const pathFor = () => { const p = (ownPath.key === clipKey() ? ownPath.path : lsGet('hl:path')) || 'w'; return p === 'g' && in24h('hl:gxoff') ? 'd' : p; };
 function startJob(q = S.q, opt = {}) {
   const st = JSON.parse(JSON.stringify({ ...S, q })), map = new Map(), cl = clips.map((c) => { const x = { ...c, cuts: c.cuts.map((y) => ({ ...y })), thumbs: [] }; map.set(c, x); return x; }), t = timeline(cl, st), [W, H] = outSize(q);
   if (opt.bench) { if (st.filter === 'none') st.filter = 'bright'; st.fx.kenburns = true; } // 試跑時加上常見的濾鏡和推近，估的時間才準
@@ -1983,7 +1998,7 @@ function startJob(q = S.q, opt = {}) {
   const j = { id: uid(), sig: exportSig(), q, W, H, path, st, sg: t.segs, len: t.total, dur: t.total / st.speed, music: musicBuf, voice: {}, state: 'run', p: 0, eta: null, fps: 0, bg: !!opt.bg, bench: opt.bench || 0, from: opt.from || 0, gx: cv2._gx, nochk: opt.nochk, t0: performance.now(), mem: !!opt.mem, blob: null, err: null, stop: false };
   j.v = [st, cl, t.segs, t.bounds, t.vtotal, t.total, 0, 0, false, null, new Map(), true, false, 'clips', null, null, '', -1, null, -1, false, cv2, cv2.getContext('2d', cv2._gx && !FILTER_OK ? { willReadFrequently: true } : undefined), wk2, wk2.getContext('2d', rd ? { willReadFrequently: true } : undefined), ba2, ba2.getContext('2d'), outroImg, musicBuf];
   j.ev = inside(j, () => sfxEvents()); j.duck = st.pk.on && st.pk.duck ? inside(j, () => pkPlan().duck) : null; j.cancel = () => { if (j.state === 'run') { j.stop = true; j.wake?.(); setTimeout(() => j.kill?.(new Error('cancel')), 2500); } };
-  j.done = runJob(j).then((r) => { j.state = 'done'; j.p = 1; j.eta = 0; Object.assign(j, r); }, (e) => { j.state = e?.message === 'cancel' ? 'cancel' : 'fail'; j.why = e?.message || String(e); j.error = e; if (j.state === 'fail' && !e?.unsupported) console.error('匯出失敗', e); }).then(() => { j.took = (performance.now() - j.t0) / 1000; if (!j.bench) jobEvt(j); return j; });
+  const rel = cv2._gx ? guard('hl:gxrun') : null; j.done = runJob(j).then((r) => { j.state = 'done'; j.p = 1; j.eta = 0; Object.assign(j, r); }, (e) => { j.state = e?.message === 'cancel' ? 'cancel' : 'fail'; j.why = e?.message || String(e); j.error = e; if (j.state === 'fail' && !e?.unsupported) console.error('匯出失敗', e); }).then(() => { rel?.(); j.took = (performance.now() - j.t0) / 1000; if (!j.bench) jobEvt(j); return j; });
   return j;
 }
 async function runJob(j) {
@@ -2080,9 +2095,10 @@ const HLVD_OF = (c) => clipReg.get(c.id)?.vd || clips.find((x) => x.url === c.ur
 async function exportJob(q, opt = {}) {
   if (benching) await benching; // 量速度的試跑還沒結束（最多幾秒），等它做完
   if (job && job.state === 'run') { if (job.sig === exportSig() && job.q === q) { job.bg = job.bg && !!opt.bg; return job.done; } job.cancel(); await job.done; }
-  if (opt.bg) lsSet('hl:bgexp', 'run'); let j;
-  for (let k = 0; k < 4; k++) { j = job = startJob(q, opt); jobEvt(j); await j.done; if (j.state !== 'fail' || !j.error?.retry) break; if (j.error.retry === 'mem') opt = { ...opt, mem: true }; if (j.error.retry === 'gl') { if (j.error.bad) ownPath = { key: clipKey(), path: 'd' }; else if (j.path === 'g') { const n = (+lsGet('hl:gxlost') || 0) + 1; lsSet('hl:gxlost', n); if (n > 1) { lsSet('hl:gx', 'no'); lsSet('hl:path', 'd'); } } opt = { ...opt, path: 'd' }; } }
-  if (lsGet('hl:bgexp') === 'run') lsSet('hl:bgexp', null);
+  const rel = guard(opt.bg ? 'hl:bgexp' : ''); let j;
+  try {
+    for (let k = 0; k < 4; k++) { j = job = startJob(q, opt); jobEvt(j); await j.done; if (j.state !== 'fail' || !j.error?.retry) break; if (j.error.retry === 'mem') opt = { ...opt, mem: true }; if (j.error.retry === 'gl') { if (j.error.bad) ownPath = { key: clipKey(), path: 'd' }; else if (j.path === 'g') gxLost(); opt = { ...opt, path: 'd' }; } }
+  } finally { rel(); }
   if (j.state === 'done') sweepExports(j.file); return j;
 }
 // 只留最近兩個匯出檔，其他的清掉
@@ -2094,10 +2110,10 @@ async function sweepExports(keep) {
 let benching = null;
 function benchExport(q = S.q) { return benching || (benching = benchRun(q).finally(() => { benching = null; })); }
 async function benchRun(q) {
-  if (job?.state === 'run') return job.fps || null; const run = async (path) => { if (stall) return 0; const j = startJob(q, { bench: 45, path }); await j.done; if (j.error?.bad) bad = true; return j.state === 'done' ? j.fps : 0; }; let bad = false;
-  const w = await run('w'), d = await run('d'), old = Math.max(w, d), gx = lsGet('hl:gx') !== 'no' && window.HLGL?.mix() ? await run('g') : 0; HLApp.paths = { w, d, g: gx };
+  if (job?.state === 'run') return job.fps || null; const run = async (path) => { if (stall) return 0; const j = startJob(q, { bench: 45, path }); await j.done; if (j.error?.bad) bad = true; return j.state === 'done' ? j.fps : 0; }; let bad = false; await crashed; const off = in24h('hl:gxoff');
+  const w = await run('w'), d = await run('d'), old = Math.max(w, d), gx = lsGet('hl:gx') !== 'no' && !off && window.HLGL?.mix() ? await run('g') : 0; HLApp.paths = { w, d, g: gx };
   const g = gx > old * 1.05 && await gxProof(q); if (gx > old * 1.05 && !g) lsSet('hl:gx', 'no');
-  const best = g ? gx : old, pick = g ? 'g' : d > w * 1.05 ? 'd' : 'w'; if (!best) return null; if (bad) ownPath = { key: clipKey(), path: pick }; lsSet('hl:path', bad ? null : pick); lsSet(fpsKey(q), best.toFixed(1)); return best; // 只有這支影片不適合時不記下來，下一支重新挑
+  const best = g ? gx : old, pick = g ? 'g' : d > w * 1.05 ? 'd' : 'w'; if (!best) return null; if (bad || off) ownPath = { key: clipKey(), path: pick }; if (lsGet('hl:gx') !== 'no' || !off) lsSet('hl:path', bad || off ? null : pick); lsSet(fpsKey(q), best.toFixed(1)); return best; // 只有這支影片不適合時不記下來，下一支重新挑
 }
 /* 用顯示卡合成之前的最後一關：同一組色塊分別用一般畫布和顯示卡畫布編碼，再解碼回來，逐格比對方向、順序和顏色
    （畫布上看起來對，不代表編碼器拿到的是對的，例如上下顛倒或慢了一格）。每種瀏覽器版本測一次就好 */
@@ -2112,23 +2128,23 @@ async function gxProof(q) {
       await lim(enc.flush()); if (bad) throw bad; dec.configure(dc); part.forEach((c) => dec.decode(c)); await lim(dec.flush()); if (bad) throw bad; return out;
     } finally { for (const c of [enc, dec]) try { if (c.state !== 'closed') c.close(); } catch (e) {} }
   };
+  const rel = guard('hl:gxrun');
   try {
     const c2 = mkCanvas(); c2.width = W; c2.height = H; const x = c2.getContext('2d', { willReadFrequently: true });
     const a = await pass(c2, (i) => lay(i, (l, t, w, h, c) => { x.fillStyle = c; x.fillRect(l, t, w, h); })), b = await pass(g.canvas, (i) => lay(i, (l, t, w, h, c) => g.box(l, t, w, h, c)));
     const d = a.length === N && b.length === N ? Math.max(...a.flatMap((r, i) => r.map((v, k) => Math.abs(v - b[i][k])))) : 999; HLApp.gxDiff = d; if (d > 12) { console.warn('顯示卡合成編碼後和原本不一致', d); return false; } lsSet('hl:gxok', 1); return true;
-  } catch (e) { console.warn('顯示卡合成核對失敗', e); HLApp.gxDiff = String(e.message || e); return false; } finally { g.rest(); }
+  } catch (e) { console.warn('顯示卡合成核對失敗', e); HLApp.gxDiff = String(e.message || e); return false; } finally { rel(); g.rest(); }
 }
 // ---- 背景先匯出：停下操作 2 秒後開始；設定改了就取消重做 ----
 let bgWhy = '';
 async function bgAllowed() {
   if (!clips.length || proUsed().length) { bgWhy = ''; return false; }
-  if (/run|bad/.test(lsGet('hl:bgexp') || '')) { bgWhy = '上次在背景匯出時頁面被系統關閉，這次改成按「匯出」才開始'; return false; }
+  await crashed; if (in24h('hl:bgoff')) { bgWhy = '上次在背景匯出時頁面被系統關閉，一天內先改成按「匯出」才開始'; return false; }
+  if (await others()) { bgWhy = '另一個分頁正在匯出，這裡按「匯出」才開始'; return false; }
   if (navigator.deviceMemory && navigator.deviceMemory < 4) { bgWhy = '這台裝置記憶體較小，按「匯出」才開始'; return false; }
   try { const b = await navigator.getBattery?.(); if (b && !b.charging && b.level < .2) { bgWhy = '電量低於 20%，先不在背景匯出；按「匯出」才開始'; return false; } } catch (e) {}
   bgWhy = ''; return true;
 }
-if (lsGet('hl:bgexp') === 'run') lsSet('hl:bgexp', 'bad'); // 上次開著背景匯出時整頁被關掉（多半是記憶體不足）
-addEventListener('pagehide', () => { if (lsGet('hl:bgexp') === 'run') lsSet('hl:bgexp', null); });
 const bgOn = () => !!(S.auto?.done || expOnce); let expOnce = false;
 function bgSoon(ms = 2000) {
   clearTimeout(bgT); if (job?.state === 'run' && job.bg && job.sig !== exportSig()) job.cancel();
