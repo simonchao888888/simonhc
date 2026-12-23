@@ -1989,7 +1989,7 @@ const crashed = (async () => {
   if (gx === 'run') { lsSet('hl:gxrun', null); lsSet('hl:gxoff', Date.now()); lsSet('hl:path', null); for (const q of [1080, 720, 540, 360]) lsSet(fpsKey(q), null); gxLost(); }
 })();
 addEventListener('pagehide', () => { for (const k of held) lsSet(k, null); });
-if (lsGet('hl:ua') !== navigator.userAgent) { for (const k of ['path', 'gx', 'gxok', 'gxlost', 'gxoff', 'aenc']) lsSet('hl:' + k, null); lsSet('hl:ua', navigator.userAgent); } // 瀏覽器更新後重新挑一次最快的畫法
+if (lsGet('hl:ua') !== navigator.userAgent) { for (const k of ['path', 'gx', 'gxok', 'gxlost', 'gxoff', 'aenc', 'benchn', 'benchv']) lsSet('hl:' + k, null); lsSet('hl:ua', navigator.userAgent); } // 瀏覽器更新後重新挑一次最快的畫法
 // 匯出中的剩餘秒數：剛開始只做了幾格，碰到第一次載入的停頓會差十倍；所以先以這台裝置量過的速度（prior）為底，做得越多越照實際速度。沒量過就等 2.5 秒再說
 const etaSec = (done, left, el, prior) => (prior > 0 ? left * (el + 120 / prior) / (done + 120) + .5 : el > 2.5 || done > 120 ? left * el / done + .5 : null);
 // 預估匯出要幾秒：用這台裝置上次的實際速度；沒有紀錄回傳 null
@@ -2039,7 +2039,8 @@ async function runJob(j) {
   let t0 = 0, slice = performance.now(), hook = 0, used = N;
   try {
     for (let k = 0; k < N; k++) {
-      stopped(); if (k === 10) t0 = performance.now(); // 前幾格要暖機，不列入速度計算
+      // 前幾格要暖機，不列入速度計算；試跑時還要等前幾格真的編完，剛開始的準備時間（建立編碼器、顯示卡編譯程式）才不會算進去
+      stopped(); if (k === 10) { if (j.bench) { await live(venc.flush(), 'enc'); stopped(); } t0 = performance.now(); }
       const outT = j.from + k / FPS, T = Math.min(j.len - 1e-4, outT * sp); vt = outT;
       const at = inside(j, () => { pos = T; return isOutroAt(T) ? null : toSrc(T); });
       if (!at) {
@@ -2076,7 +2077,7 @@ async function runJob(j) {
     vt = Infinity; j.wake(); await live(venc.flush(), 'enc'); stopped(); j.fps = Math.max(1, used - 10) / Math.max(.001, (performance.now() - (t0 || j.t0)) / 1000);
     if (j.bench) return {};
     await live(audio, 'aud'); stopped(); muxer.finalize(); const blob = await file.close(); if (!blob.size) throw new Error('匯出的檔案是空的');
-    if (N > 60) lsSet(fpsKey(j.q), j.fps.toFixed(1));
+    if (N > 60) { lsSet(fpsKey(j.q), j.fps.toFixed(1)); lsSet('hl:real_' + j.q, 1); }
     return { blob, label: `MP4（H.264＋${aud.label}）`, file: file.name };
   } catch (e) { file?.abort(); throw j.stop ? new Error('cancel') : e; }
   finally {
@@ -2126,10 +2127,16 @@ async function sweepExports(keep) {
 let benching = null;
 function benchExport(q = S.q) { return benching || (benching = benchRun(q).finally(() => { benching = null; })); }
 async function benchRun(q) {
-  if (job?.state === 'run') return job.fps || null; const run = async (path) => { if (stall) return 0; const j = startJob(q, { bench: 45, path }); await j.done; if (j.error?.bad) bad = true; return j.state === 'done' ? j.fps : 0; }; let bad = false; await crashed; const off = in24h('hl:gxoff');
-  const w = await run('w'), d = await run('d'), old = Math.max(w, d), gx = lsGet('hl:gx') !== 'no' && !off && window.HLGL?.mix() ? await run('g') : 0; HLApp.paths = { w, d, g: gx };
-  const g = gx > old * 1.05 && await gxProof(q); if (gx > old * 1.05 && !g) lsSet('hl:gx', 'no');
-  const best = g ? gx : old, pick = g ? 'g' : d > w * 1.05 ? 'd' : 'w'; if (!best) return null; if (bad || off) ownPath = { key: clipKey(), path: pick }; if (lsGet('hl:gx') !== 'no' || !off) lsSet('hl:path', bad || off ? null : pick); lsSet(fpsKey(q), best.toFixed(1)); return best; // 只有這支影片不適合時不記下來，下一支重新挑
+  if (job?.state === 'run') return job.fps || null; await crashed; const off = in24h('hl:gxoff'), n = +lsGet('hl:benchn') || 0, top = { w: 0, d: 0, g: 0 }; let bad = false;
+  try { const o = JSON.parse(lsGet('hl:benchv') || '{}'); if (o.q === q) for (const x in top) top[x] = +o[x] || 0; } catch (e) {}
+  const run = async (path) => { if (stall) return; const j = startJob(q, { bench: 45, path }); await j.done; if (j.error?.bad) bad = true; if (j.state === 'done') top[path] = Math.max(top[path], j.fps); }, canG = () => lsGet('hl:gx') !== 'no' && !off && !bad && !!window.HLGL?.mix();
+  await run('w'); await run('d'); if (canG()) await run('g');
+  // 這台裝置第一次使用：剛才編碼器、顯示卡和程式都還在暖機，量到的會偏低、選錯畫法（實測過 135 秒和 64 秒的差別）。沒有明顯分出快慢（差兩倍）就趁暖機後再量，取快的
+  const unsure = () => canG() && top.g < Math.max(top.w, top.d) * 2; if (!n && unsure()) { await run('g'); if (unsure()) await run(top.d > top.w ? 'd' : 'w'); }
+  const old = Math.max(top.w, top.d), gx = off || lsGet('hl:gx') === 'no' ? 0 : top.g, g = gx > old * 1.05 && await gxProof(q); HLApp.paths = { ...top }; if (gx > old * 1.05 && !g) lsSet('hl:gx', 'no');
+  const best = g ? gx : old, pick = g ? 'g' : top.d > top.w * 1.05 ? 'd' : 'w'; if (!best) return null; if (bad || off) ownPath = { key: clipKey(), path: pick }; // 只有這支影片不適合時不記下來，下一支重新挑
+  const was = lsGet('hl:path'); if (lsGet('hl:gx') !== 'no' || !off) lsSet('hl:path', bad || off ? null : pick); if (!bad && !off) { lsSet('hl:benchn', n + 1); lsSet('hl:benchv', JSON.stringify({ q, ...top })); }
+  if (was !== pick || !lsGet('hl:real_' + q)) lsSet(fpsKey(q), best.toFixed(1)); return +lsGet(fpsKey(q)); // 已經有實際匯出的速度就不用試跑的數字蓋掉
 }
 /* 用顯示卡合成之前的最後一關：同一組色塊分別用一般畫布和顯示卡畫布編碼，再解碼回來，逐格比對方向、順序和顏色
    （畫布上看起來對，不代表編碼器拿到的是對的，例如上下顛倒或慢了一格）。每種瀏覽器版本測一次就好 */
@@ -2422,7 +2429,7 @@ $('#wizBtn').addEventListener('click', () => { if (!clips.length) { warmUp(); $(
 window.HLApp = {
   get S() { return S; }, get clips() { return clips; }, get segs() { return segs; }, get total() { return total; }, get vtotal() { return vtotal; }, get pos() { return pos; }, get playing() { return playing; }, get job() { return job; }, get asrBusy() { return asrBusy; }, set asrBusy(v) { asrBusy = v; }, get musicBuf() { return musicBuf; }, get bgWhy() { return bgWhy; }, get tab() { return tab; },
   $, clamp, fmt, escH, toast, secTxt, chips, rr, cv, titleBottom, touch: () => { dirty = true; }, get pid() { return pid; }, TEMPLATES, MUSIC, IS_MOBILE, WIZ_TPLS, FILLER, jobHooks, lsGet, lsSet, warmUp, rebuild, save, histPush, syncUI, syncTitle, renderClips, renderSubList, renderTpls, setTab, syncPack, moodMusic, facesSoon, seek, toTL, subTL, toSrc, playRange, togglePlay, stopPlay, startPreview, plan, proUsed, needPro,
-  subText, mkSub, takeCuts, asCut, KN, cutName, asrMode, setAsrMode, transcribe, decode16k, findFaces, liveSubs, findSilence, loadMedia, warmAac, loadScript, loadOpenCC, textFixer, ensureFont, applyTemplate, setMusic, musicBufFor, exportSig, exportJob, startJob, gxProof, benchExport, exportEta, etaSec, FASTER, fastSupport, bgAllowed, bgSoon, jobFresh, openExport, resultFile, wizOpen,
+  subText, mkSub, takeCuts, asCut, KN, cutName, asrMode, setAsrMode, transcribe, decode16k, findFaces, liveSubs, findSilence, loadMedia, warmAac, loadScript, loadOpenCC, textFixer, ensureFont, applyTemplate, setMusic, musicBufFor, exportSig, exportJob, startJob, gxProof, benchExport, exportEta, benchDone: () => !!lsGet('hl:path') && +lsGet('hl:benchn') > 1, etaSec, FASTER, fastSupport, bgAllowed, bgSoon, jobFresh, openExport, resultFile, wizOpen,
 };
 
 // ---------- 啟動 ----------
