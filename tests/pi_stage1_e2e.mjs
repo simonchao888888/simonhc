@@ -23,15 +23,15 @@ const data = JSON.parse(await page.locator('#ck-data').textContent());
 const byId = Object.fromEntries(data.e.map((e) => [e.id, e]));
 for (const bad of ['settlement-lending', 'repurchase-agreement', 'power-bank-kiosk-host']) check(!byId[bad], `健檢資料不含資料不足的「${bad}」`);
 const HMAX = { 1: 2, 6: 10, 25: 40, 60: Infinity };
-const CASES = [['200', '2', '6', 10000], ['200', '2', '1', 5000], ['30', '2', '1', 1000], ['75', '3', '6', 3000], ['600', '3', '25', 20000], ['1500', '5', '60', 50000], ['200', '5', '6', 8000], ['30', '5', '25', 30000], ['600', '2', '1', 15000], ['75', '3', '60', 100000]];
+const CASES = [['200', '2', '6', 10000], ['200', '2', '1', 5000], ['30', '2', '1', 1000], ['75', '3', '6', 3000], ['600', '3', '25', 20000], ['1500', '5', '60', 50000], ['200', '5', '6', 8000], ['30', '5', '25', 30000], ['600', '2', '1', 15000], ['75', '3', '60', 100000], ['1500', '2', '6', 50000]];
 for (const [cap, risk, hours, goal] of CASES) {
   await page.check(`input[name=cap][value="${cap}"]`); await page.check(`input[name=risk][value="${risk}"]`); await page.check(`input[name=hours][value="${hours}"]`);
   await page.fill('input[name=goal]', String(goal)); await page.click('#ck button[type=submit]'); await page.waitForTimeout(200);
   const ids = await page.$$eval('[data-o="ideas"] li a', (as) => as.map((a) => a.getAttribute('href').split('/').filter(Boolean).pop()));
   const reasons = await page.$$eval('[data-o="ideas"] li:not(.ck-high)', (ls) => ls.map((l) => l.textContent));
-  const high = await page.locator('[data-o="ideas"] .ck-high').count();
+  const high = await page.locator('[data-o="ideas"] .ck-high').count(), need = goal * 12 / (+cap * 1e4), bestY = Math.max(0, ...ids.map((id) => byId[id].y));
   const okAll = ids.every((id) => { const e = byId[id]; return e && e.r <= +risk && e.h <= HMAX[hours] && e.m != null && e.m <= +cap * 1e4; });
-  check(ids.length <= 3 && okAll && reasons.every((t) => t.includes('為什麼適合你先研究') && t.includes('最壞情況')) && (ids.length > 0 || high === 1),
+  check(ids.length <= 3 && okAll && reasons.every((t) => t.includes('為什麼適合你先研究') && t.includes('最壞情況')) && high === (need > bestY + 0.0005 ? 1 : 0),
     `健檢 ${cap} 萬／風險 ${risk}／時間 ${hours}／每月 ${goal}：${ids.length} 個方向${high ? '＋目標偏高說明' : ''}`);
 }
 check(await page.$eval('[data-o="ideas"] small', (x) => getComputedStyle(x).display) === 'block', '健檢方向的說明分行顯示');
@@ -65,6 +65,23 @@ check(!t.includes('5,202 元') && t.includes('1,984 元'), '首頁高股息 ETF 
 check(/42\.02%/.test(t) && /-17\.95%/.test(t) && t.includes('近一年含息總報酬'), '首頁直接列出近一年含息總報酬與跌價風險');
 await page.goto(BASE + 'million/');
 check(await page.locator('#mtable tbody tr').count() >= 20 && (await page.textContent('#mtable')).includes('-17.95%'), '百萬本金比較表可用，並列出含息總報酬');
+// 全部研究頁：試算器一打開顯示的經濟淨收益，必須等於本頁收益試算（條件式商品除外）
+{
+  const { metrics, fmtMoney } = await import('../src/lib/pi-calc.mjs'); const fs = await import('node:fs');
+  const entries = JSON.parse(fs.readFileSync(new URL('../src/data/passive_income/entries.json', import.meta.url)));
+  const COND = new Set(['convertible-bond', 'cash-secured-put', 'covered-call', 'fixed-coupon-note', 'equity-linked-note', 'autocallable-note', 'dual-currency-investment', 'crypto-staking', 'crypto-lending', 'validator-node', 'principal-protected-note']);
+  const bad = []; let n = 0; const errs = []; page.on('pageerror', (e) => errs.push(e.message));
+  for (const e of entries.filter((x) => x.scenario && !COND.has(x.id))) {
+    const m = metrics(e); if (m.netPre == null) continue;
+    await page.goto(BASE + e.id + '/', { waitUntil: 'domcontentloaded' });
+    const v = await page.locator('[data-std] div', { hasText: '經濟淨收益（年）' }).locator('b').first().textContent({ timeout: 5000 }).catch(() => null);
+    const want = (m.netAfter ?? m.netPre) - (m.depr || 0); n++;
+    const num = (x) => { const k = parseFloat(x.replace('−', '-').replace(/,/g, '')); return /億/.test(x) ? k * 1e8 : /萬/.test(x) ? k * 1e4 : k; };
+    if (v == null || Math.abs(num(v) - num(fmtMoney(want))) > Math.max(25, Math.abs(want) * 0.02)) bad.push(`${e.id} 試算器 ${v}／研究頁 ${fmtMoney(want)}`);
+  }
+  check(bad.length === 0 && n > 150, `${n} 個研究頁的試算器與本頁結論相同${bad.length ? '：' + bad.slice(0, 8).join('、') : ''}`);
+  check(errs.length === 0, `沒有 JS 錯誤${errs[0] ? '：' + errs[0] : ''}`);
+}
 await browser.close();
 assert.deepEqual(fails, [], '\n' + fails.join('\n'));
 console.log('pi_stage1_e2e：全部通過');

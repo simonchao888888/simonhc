@@ -103,7 +103,7 @@ for c in cands:
 
 V8 = ROOT / 'docs/passive-income/v8'; V8.mkdir(parents=True, exist_ok=True)
 PUB = ROOT / 'public/passive-income/data'; PUB.mkdir(parents=True, exist_ok=True)
-for path in (V8 / 'image-audit.csv', PUB / 'image-audit.csv'):
+for path in (V8 / 'image-audit.csv',):  # 內部審核紀錄，不放公開目錄
     with open(path, 'w', newline='', encoding='utf-8-sig') as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
 (D / 'image_audit.json').write_text(json.dumps(rows, ensure_ascii=False))
