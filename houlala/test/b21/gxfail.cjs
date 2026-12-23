@@ -13,4 +13,14 @@ main(async () => {
     const back = kind === '畫面不對' || kind === '中途失去顯示卡'; ok(r.st === 'done' && Math.abs(r.dur - 8) < .2 && r.lum > 90, `${kind}：照樣做出 ${r.dur?.toFixed(2)} 秒的成片，畫面正常（亮度 ${r.lum}） ${r.why || ''}`); if (kind === '中途失去顯示卡') ok(r.first[0] === 'g' && !r.first[1], '中途失去顯示卡：只發生一次時，下次匯出還是先試顯示卡'); ok(back ? r.path === 'd' && r.gx === 'no' && !r.used : r.path === 'g' && !r.gx, `${kind}：${back ? '自動改用原本的畫法，之後也不再試' : kind === '正常' ? '用顯示卡合成' : '直接用原本的畫法'}（畫了 ${r.n} 格）`);
     const e2 = errs.filter((x) => !/匯出失敗|顯示卡|WebGL|CONTEXT_LOST/i.test(x)); ok(!e2.length, `${kind}：沒有其他程式錯誤 ${e2.join('｜').slice(0, 300)}`); await b.close();
   }
+  // 編碼再解碼的核對：正常要過；編碼器拿到的畫面上下顛倒、慢一格、顏色跑掉都要抓得出來
+  const { b, p } = await open(); await p.setInputFiles('#file', flat(8)); await p.waitForFunction(() => HLApp.vtotal > 7); await p.evaluate(() => { HLApp.applyTemplate('house', true); });
+  for (const [k, good] of [['正常', 1], ['上下顛倒', 0], ['慢一格', 0], ['顏色跑掉', 0]]) {
+    const r = await p.evaluate(async (k) => {
+      await HLApp.loadMedia(); localStorage.removeItem('hl:gxok'); const V = window.VideoFrame, G = HLGL.mix().canvas; let last = null;
+      if (k !== '正常') window.VideoFrame = new Proxy(V, { construct(t, [src, o]) { if (src !== G) return new t(src, o); const c = new OffscreenCanvas(G.width, G.height), x = c.getContext('2d'); if (k === '上下顛倒') { x.translate(0, c.height); x.scale(1, -1); } if (k === '顏色跑掉') x.filter = 'hue-rotate(25deg)'; x.drawImage(src, 0, 0); if (k === '慢一格') { const l = last || c; last = c; return new t(l, o); } return new t(c, o); } });
+      const t = performance.now(), ok = await HLApp.gxProof(720); window.VideoFrame = V; return [ok, HLApp.gxDiff, Math.round(performance.now() - t), localStorage['hl:gxok'] || ''];
+    }, k); ok(r[0] === !!good && !!r[3] === !!good, `編碼再解碼核對（${k}）：${r[0] ? '一致' : '抓到不一致'}，最大差 ${r[1]}，花 ${r[2]} 毫秒`);
+  }
+  await b.close();
 });

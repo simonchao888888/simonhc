@@ -1,0 +1,20 @@
+/* 編碼器或解碼器完全沒有回應（實際在一台 Mac 虛擬主機的 Safari 上遇過）：不能一直卡在匯出，要說明原因並提供其他方式；取消也要能馬上停 */
+const { open, ok, main, speechVideo, flat, fixture } = require('./lib.cjs');
+const DEAD = () => { const V = window.VideoEncoder; window.VideoEncoder = class extends EventTarget { constructor() { super(); this.encodeQueueSize = 0; this.state = 'unconfigured'; this.ondequeue = null; } configure() { this.state = 'configured'; } encode() { this.encodeQueueSize++; } flush() { return new Promise(() => {}); } close() { this.state = 'closed'; } static isConfigSupported(c) { return V.isConfigSupported(c); } }; };
+const HALF = () => { const V = window.VideoEncoder; window.VideoEncoder = class extends V { constructor(o) { super(o); this.n = 0; } get dead() { return this.n > 120; } encode(f, o) { if (++this.n <= 120) super.encode(f, o); } get encodeQueueSize() { return this.dead ? 99 : super.encodeQueueSize; } flush() { return this.dead ? new Promise(() => {}) : super.flush(); } }; };
+main(async () => {
+  // 1. 一鍵成片全程：辨識、分析照常，預覽照播，最後說明原因並提供即時錄製
+  { const name = 'fin180', { b, p, errs } = await open({ auto: true, fix: name }); await p.evaluate(DEAD); const t = Date.now(); await p.setInputFiles('#file', speechVideo(name));
+    await p.waitForFunction(() => HLApp.S.auto?.done && !HLApp.asrBusy, null, { timeout: 60000 }); ok(true, `編碼器沒有回應：成片預覽照樣出來（${((Date.now() - t) / 1000).toFixed(1)} 秒）`);
+    await p.waitForFunction(() => /即時錄製/.test(document.querySelector('#auGetInfo').textContent), null, { timeout: 40000 }); const m = await p.textContent('#auGetInfo'); ok(/影片編碼器沒有回應.*即時錄製.*按「匯出」開始/.test(m), `${((Date.now() - t) / 1000).toFixed(1)} 秒時說明原因：` + m);
+    await p.click('#exportBtn'); await p.waitForSelector('#expAsk:not([hidden])', { timeout: 5000 }); const a = await p.textContent('#expAskTxt'); ok(/影片編碼器沒有回應.*即時錄製.*大約需要 \d+ 分/.test(a) && await p.isVisible('#expGo'), '按「匯出」直接說要多久：' + a.slice(0, 80)); const e2 = errs.filter((x) => !/匯出失敗/.test(x)); ok(!e2.length, '沒有其他程式錯誤 ' + e2.join('｜')); await b.close(); }
+  // 2. 做到一半停住、解碼器沒回應
+  for (const [k, f, re] of [['做到一半停住', HALF, /匯出到一半，影片編碼器沒有回應/], ['解碼器沒有回應', () => { HLVD.frames = () => ({ next: () => new Promise(() => {}), return: () => new Promise(() => {}) }); }, /影片解碼器沒有回應/]]) {
+    const { b, p, errs } = await open(); await p.setInputFiles('#file', flat(12)); await p.waitForFunction(() => HLApp.vtotal > 11); await p.evaluate(() => HLApp.loadMedia()); await p.evaluate(f); const t = Date.now(); await p.click('#exportBtn');
+    await p.waitForSelector('#expAsk:not([hidden])', { timeout: 40000 }); const a = await p.textContent('#expAskTxt'); ok(re.test(a) && /即時錄製/.test(a), `${k}：${((Date.now() - t) / 1000).toFixed(0)} 秒後說明原因並改用其他方式：` + a.slice(0, 50)); const e2 = errs.filter((x) => !/匯出失敗/.test(x)); ok(!e2.length, k + '：沒有其他程式錯誤 ' + e2.join('｜')); await b.close(); }
+  // 3. 聲音編碼器沒有回應：自動換備援編碼器，照樣做完
+  { const { b, p } = await open(); await p.setInputFiles('#file', flat(8)); await p.waitForFunction(() => HLApp.vtotal > 7); await p.evaluate(() => { window.AudioEncoder = class { constructor() { this.state = 'configured'; } configure() {} encode() {} flush() { return new Promise(() => {}); } close() { this.state = 'closed'; } static async isConfigSupported() { return { supported: true }; } }; });
+    const t = Date.now(), r = await p.evaluate(async () => { const j = await HLApp.exportJob(360, {}); return [j.state, j.label, j.dur, localStorage['hl:aenc']]; }); ok(r[0] === 'done' && /AAC/.test(r[1]) && r[3] === 'wasm', `聲音編碼器沒有回應：自動改用備援，${((Date.now() - t) / 1000).toFixed(0)} 秒做完 ${r[1]}`); await b.close(); }
+  // 4. 卡住時按取消
+  { const { b, p } = await open(); await p.setInputFiles('#file', flat(12)); await p.waitForFunction(() => HLApp.vtotal > 11); await p.evaluate(DEAD); const r = await p.evaluate(async () => { const d = HLApp.exportJob(360, {}); await new Promise((r) => setTimeout(r, 2500)); const t = performance.now(); HLApp.job.cancel(); const j = await d; return [j.state, Math.round(performance.now() - t)]; }); ok(r[0] === 'cancel' && r[1] < 4500, `卡住時按取消，${(r[1] / 1000).toFixed(1)} 秒內停下來（${r[0]}）`); await b.close(); }
+});
