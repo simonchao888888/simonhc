@@ -847,6 +847,29 @@ def _kh(name):
 def kh_glam_sofa(): _kh('kh_glam_sofa')
 def kh_chair(): _kh('kh_chair')
 
+# ═════════ B6.5 重做：每個客廳都看得到的陽台椅、冰箱 ═════════
+def outdoor_set():
+    """陽台休閒椅：鋁管框、編繩椅背、坐墊與腰靠；木紋小圓桌"""
+    for sx in (-1, 1):
+        cx = sx * .52; o = lambda x, y, z: (cx + sx * x, y, z) # 椅背在外側（sx 方向），兩椅相對
+        for t in (-1, 1): tube([o(-.23, t * .22, 0), o(-.225, t * .22, .36), o(-.2, t * .222, .5), o(.0, t * .226, .525), o(.2, t * .222, .53), o(.225, t * .22, .5), o(.24, t * .22, .0)], .0095, 'iron', seg=12)
+        tube([o(-.215, -.215, .335), o(-.215, .215, .335), o(.215, .215, .335), o(.215, -.215, .335)], .009, 'iron', True, 12)
+        tube([o(.2, -.215, .335), o(.225, -.212, .56), o(.245, -.185, .705), o(.25, 0, .72), o(.245, .185, .705), o(.225, .212, .56), o(.2, .215, .335)], .0095, 'iron', seg=12)
+        for i in range(15): # 直編繩
+            y = -.175 + .35 * i / 14; top = .717 - .012 * (abs(y) / .175) ** 2; tube([o(.215, y, .335), o(.232, y, .5), o(.249, y, top)], .0042, 'cord', seg=6)
+        for i in range(11): x = -.2 + .4 * i / 10; tube([o(x, -.215, .335), o(x, .215, .335)], .004, 'cord', seg=6)
+        soft(.41, .42, .07, cx - sx * .01, 0, .338, 'fabric', .03, .016, n=12, pipe=True); soft(.3, .1, .2, cx + sx * .155, 0, .405, 'fabric2', .045, .02, (0, sx * .16, math.pi / 2), n=12)
+    lathe([(0, 0), (.225, 0), (.24, .006), (.24, .018), (.232, .024), (0, .024)], 0, 0, .446, 'wood', 56); lathe([(0, 0), (.15, 0), (.152, .008), (.05, .014), (.016, .03), (.014, .4), (.03, .432), (.09, .446), (0, .446)], 0, 0, 0, 'iron', 40); vase(0, 0, .47, .5)
+def fridge():
+    """四門冰箱：圓角門板、凹槽把手、門縫、顯示面板與散熱踢腳"""
+    box(.72, .62, 1.77, 0, .03, .045, 'dark', .008); box(.7, .5, .045, 0, .06, 0, 'dark', .003)
+    for sx in (-1, 1):
+        for z, h in ((.05, .66), (.722, 1.095)):
+            rloft([(.352, .05, .012, 0), (.356, .056, .014, .004), (.356, .056, .014, h - .004), (.352, .05, .012, h)], sx * .18, -.312, z, 'steel', k=6)
+        for z, L in ((.4, .3), (.735, .42)): box(.016, .006, L, sx * .014, -.3425, z, 'dark', .002)
+    box(.1, .002, .05, -.18, -.3412, 1.36, 'screen', .001); [box(.012, .001, .004, -.21 + i * .03, -.3424, 1.385, 'light', 0) for i in range(3)]
+    for i in range(9): box(.6, .003, .002, 0, -.192, .008 + i * .004, 'metal', 0)
+
 ALL = ['sofa_modern', 'sofa_chaise', 'sofa_wood', 'sofa_country', 'sofa_nordic', 'sofa_two', 'sofa_curve', 'sofa_lux', 'sofa_chester', 'kh_glam_sofa', 'armchair', 'armchair_leather', 'kh_chair', 'coffee_stone', 'coffee_round', 'table_low', 'coffee_country', 'coffee_nordic', 'coffee_block', 'coffee_brass', 'coffee_iron', 'table_small', 'table_dining', 'table_round', 'table_country', 'chair_modern', 'chair_wood', 'chair_wish', 'chair_french', 'chair_luxe', 'chair_cream', 'chair_metal',
        'media', 'media_low', 'media_frame', 'media_round', 'media_iron', 'media_brass', 'media_slat', 'cabinet', 'shelf_iron', 'cab_french', 'cab_country', 'cab_japanese', 'cab_nordic', 'cab_luxe', 'cab_cream', 'sideboard', 'shoe_cabinet', 'wardrobe', 'wardrobe_two'] + ['ward_%s%s' % (s, t) for s in ('frame', 'round', 'iron', 'brass', 'slat') for t in ('', '_two')] + [
        'pendant_disc', 'pendant_paper', 'pendant_country', 'chandelier', 'pendant_iron', 'pendant_globe', 'lamp_arc', 'lamp_paper', 'lamp_mush', 'lamp_floor', 'lamp_table', 'rug', 'art', 'art_trio', 'mirror_round', 'plant_tall', 'plant_olive', 'plant_leafy', 'curtain', 'curtain_linen', 'curtain_roman', 'curtain_wood',
