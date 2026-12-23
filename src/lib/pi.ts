@@ -24,6 +24,8 @@ export const cats = taxonomy.cats as { id: string; group: string; name: string; 
 export const catById = Object.fromEntries(cats.map((c) => [c.id, c]));
 export const entryById = Object.fromEntries(entries.map((e) => [e.id, e]));
 export const srcById = Object.fromEntries(sources.map((s) => [s.id, s]));
+/** 資料是否足以對外推薦：收益有市場數據錨定、至少一筆 A／B 級來源、不是「資料不足／待法規確認」。內容工作台、健檢共用同一個判斷 */
+export const dataReady = (e: any) => !!e.scenario?.anchored && (e.facts || []).some((f: any) => ['A', 'B'].includes(srcById[f.src]?.grade)) && !['資料不足', '待法規確認'].includes(e.status);
 export const metricsById: Record<string, any> = Object.fromEntries(entries.map((e) => [e.id, metrics(e, { sources: srcById })]));
 export const CATS: Record<string, string> = { finance: '金融資產', realestate: '不動產', business: '實體事業', digital: '數位與知識' };
 export const BASE = '/passive-income/';
@@ -97,11 +99,14 @@ export const domainImg = (d: string) => { const x = domains.find((y) => y.id ===
 
 // ───────── V6：市場行情（人工查證層＋自動更新層） ─────────
 export const market = marketRaw as { items: any[]; auto: string[]; built: string };
+
 /** 自動更新層：Simon 融資知識研究所資料管線（中央銀行、主計總處公開資料；排程更新、保留版本與異常標記） */
 export const marketAuto = (market.auto.map((id) => (indRaw as any).items.find((x: any) => x.id === id)).filter(Boolean)) as any[];
 export const marketAutoUpdated = (indRaw as any).updated_at as string;
 export const DAY = 864e5;
-export const isStale = (date: string, cadence: number, asOf = '2026-12-09') => (new Date(asOf).getTime() - new Date(String(date).slice(0, 10)).getTime()) / DAY > cadence;
+/** 行情是否過期：資料日期（區間取結束日）距離建置日超過更新週期（原本寫死 2026-12-09，過期也不會被標出）。過期的不放首頁、比較圖與健檢 */
+export const isStale = (date: string, cadence: number, asOf = new Date().toISOString().slice(0, 10)) => !!cadence && (new Date(asOf).getTime() - new Date(String(date).slice(-10)).getTime()) / DAY > cadence;
+for (const x of market.items) x.stale = isStale(x.date, x.cadence);
 
 // V6.1 全網真實案例：依研究條目取出，並與本站基準情境比較（只用來源揭露或明確換算的數字）
 import casesRaw from '../data/passive_income/cases.json';

@@ -1,20 +1,7 @@
 ---
-// 內部進度看板（noindex）：全部數字讀 progress.json（gen_tasks.py 依資料計算），不手填。
-import PiLayout from '../../../layouts/PiLayout.astro';
-import P from '../../../data/passive_income/progress.json';
-const LABEL: Record<string, string> = { HUMAN_REVIEW_REQUIRED: '通過自動門檻、待 Simon 審核', BLOCKED: '國際比較待補搜', QA_FAILED: '未過硬門檻', PENDING: '尚無研究頁', RELEASE_READY: '可正式發布' };
-const W: Record<string, string> = { sources_target6: '來源未達 6 個（目標）', evidence_target3: '證據未達 3 筆（目標）', steps: '執行步驟少於 3 步', min_capital_known: '最低資金未查證', intl_searched: '國際比較尚未搜尋', intl_2markets: '國際比較未達 2 個市場', intl_cases: '沒有國際案例', sources_ge2: '來源少於 2 個', evidence_ge1: '沒有可追溯證據' };
+// 內部頁：正式站只輸出佔位頁；本機開發或設定 PI_INTERNAL=1 建置時才輸出真正內容（src/internal/passive-income/admin/progress.astro）
+import Real from '../../../internal/passive-income/admin/progress.astro';
+import Stub from '../../../components/PiInternalStub.astro';
+const INTERNAL = !import.meta.env.PROD || process.env.PI_INTERNAL === '1';
 ---
-<PiLayout title="V10 研究進度（內部）" description="被動收入研究所內部進度看板" active="library" crumbs={[['內部進度']]} noindex>
-  <div class="wrap">
-    <header class="pagehead"><span class="eyebrow">Internal</span><h1>V10 研究進度</h1><p class="lead">由 scripts/passive_income/v10/gen_tasks.py 依資料與確定性檢查產生；經 Simon 人工審核：{P.reviewed_by_simon} 篇。</p></header>
-    <div class="stats s6">
-      <div><b>{P.candidates}</b><span>候選模式</span></div><div><b>{P.researched_modes}</b><span>有研究頁的模式</span></div><div><b>{P.articles}</b><span>研究頁篇數</span><small>含方法論 {P.methodology_articles}</small></div>
-      <div><b>{P.global_cases}</b><span>國際／全球案例</span></div><div><b>{P.modes_intl_pending}</b><span>國際比較待補搜</span></div><div><b>{(P.page_chars as any).median ?? '未測'}</b><span>正文字數中位數</span></div>
-    </div>
-    <h2>任務狀態</h2>
-    <div class="pi-tw"><table class="t"><tbody>{Object.entries(P.status).map(([k, v]) => <tr><td>{LABEL[k] ?? k}</td><td>{v as number}</td></tr>)}</tbody></table></div>
-    <h2>硬門檻失敗與警示</h2>
-    <div class="pi-tw"><table class="t"><tbody>{[...Object.entries(P.hard_failures), ...Object.entries(P.warnings)].map(([k, v]) => <tr><td>{W[k] ?? k}</td><td>{v as number}</td></tr>)}</tbody></table></div>
-  </div>
-</PiLayout>
+{INTERNAL ? <Real /> : <Stub title="V10 研究進度" />}

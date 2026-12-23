@@ -7,3 +7,6 @@ export function terms(q, syn) {
 }
 export const hayOf = (x, catName = {}, nature = {}) => norm(x.name + x.en + (catName[x.cat] || '') + x.sum + (nature[x.nature] || '') + (x.alias || ''));
 export const matches = (x, T, catName, nature) => { if (!T.size) return true; const h = hayOf(x, catName, nature); return [...T].some((t) => h.includes(t)); };
+/** 搜尋字是否屬於融資或資產活化（借款不是收入）：命中才顯示 #finbanner。tests/search.test.mjs 有正反例。 */
+export const FIN_RE = /質押|質借|借款|貸款|增貸|以房養老|保單借|融資|售後回租|不限用途/;
+export const isFinQuery = (q) => FIN_RE.test(String(q || ''));

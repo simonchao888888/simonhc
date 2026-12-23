@@ -9,6 +9,9 @@
 - 財務模型：`src/lib/pi-calc.mjs`（單一公式來源）、模式對應 `src/lib/pi-models.mjs`；測試 `node tests/calc10.test.mjs`。
 - 公開統計只從 `src/lib/pi-stats.ts` 讀，不手填完成率。
 - 發布前：`python3 scripts/passive_income/v10/release_check.py` 必須 PASS。
+- `npm run build` 會先跑 `tests/pi_consistency.test.mjs`（存款 27 萬扣除額、配息只算股利／利息支撐、情境與行情一致），失敗就不部署；瀏覽器實測 `tests/pi_stage1_e2e.mjs`（先 `python3 -m http.server 8790 -d dist`）。
+- 配息型試算的 gross 只放股利或利息支撐的部分，賣股價差與平準金放 `scenario.extraDist`；存款利息用 `tax.savingsDeduction`。只改試算部分欄位時用 patches 的 `merge=dict(scenario=…)`。
+- 內部頁（內容工作台、商業驗證儀表板、研究進度、圖片審核）在 `src/internal/`，正式站只輸出佔位頁；本機用 `PI_INTERNAL=1 npm run dev` 看。
 
 ## V12 名單與行銷（/passive-income/）
 - 規格：`docs/passive-income/MASTER_SPEC_V12.md`；交付與阻礙：`docs/passive-income/v12/`、`BLOCKERS.md`（C1–C9）。

@@ -30,7 +30,7 @@ const COND: Record<string, [string, string, string, string]> = (() => {
 })();
 const cond = COND[e.id], condOnly = !!sc && !!cond;
 const TAX_NAME: Record<string, string> = { interest: '利息所得', dividend: '股利所得合併計稅', separate: '分離課稅', rent: '租賃所得', business: '營利所得（簡化）', other: '其他所得', overseas: '海外所得', none: '免稅或不計稅', unknown: '未確認，不估稅' };
-const rp = replOf(e), scen = sc ? scenarios(e, m) : null, cum = sc ? cumulative(e, m) : null, util = sc ? utilCurve(e, m) : null, sens = sc ? sensitivity(e) : null;
+const rp = replOf(e), scen = sc ? scenarios(e, m) : null, cum = sc ? cumulative(e, m) : null, util = sc ? utilCurve(e, m) : null, sens = sc && costTotals(sc).total > 0 ? sensitivity(e) : null; // 沒有成本的模式，成本 ±30% 整列相同，不顯示
 const isInc = ['inv', 'rent', 'op'].includes(e.nature);
 const gradeCls = (g: string) => (g === 'A' ? 'src-a' : g === 'B' ? 'src-b' : 'src-c');
 const cs = casesOf(e.id);
@@ -70,6 +70,9 @@ const routes = routesFor(e);
 const calc0 = MODEL_OVERRIDE.has(e.id) ? null : calcFor();
 const calc = calc0 ?? (model.id ? { id: model.id, preset: {}, note: model.note } : null);
 const calcNA = calc ? null : model.reason;
+// 互動試算的悲觀／樂觀，用本頁「三種情境」同一份收入倍數（只在試算器帶入本頁數字時）
+const calcRatios = calc0 && scen && scen[1].gross > 0 ? { bear: scen[0].gross / scen[1].gross, bull: scen[2].gross / scen[1].gross, bearLabel: scen[0].basis.replace(/（.*$/, '').slice(0, 40), bullLabel: scen[2].basis.replace(/（.*$/, '').slice(0, 40) } : null;
+const extra = sc?.extraDist ?? null; // 配息中不是股利或利息支撐的部分（賣股價差、平準金），另外顯示、不併入主要數字
 const donutSegs = sc && m.netPre != null ? [
   { label: '營運成本', value: ct!.total, color: '#e0692e' }, { label: '所得稅與補充保費', value: Math.max(0, (m.tax ?? 0) + (m.nhi ?? 0)), color: '#6B7785' },
   { label: '本金回收（折舊）', value: Math.min(m.depr, Math.max(0, sc.gross - ct!.total)), color: '#b8860b' }, { label: '經濟淨收益', value: Math.max(0, (m.netAfter ?? m.netPre) - m.depr), color: '#0b9e7c' }] : null;
@@ -111,7 +114,8 @@ const chartMeta = (unit: string) => `單位：${unit} ／ 資料期間：${perio
     <p class="draftbar" role="note"><b>研究初稿</b>：AI 協助整理、尚未經 Simon 人工審核，不是正式研究報告。數字皆附來源與日期，缺資料處標示「待查證」。</p>
     <div class="rlayout">
       <article class="rmain">
-        <section class="summary1" id="summary"><h2>一分鐘研究摘要</h2><ul>{summary.map(([k, v]) => <li><b>{k}：</b>{v}</li>)}</ul></section>
+        <section class="summary1" id="summary"><h2>一分鐘研究摘要</h2><ul>{summary.map(([k, v]) => <li><b>{k}：</b>{v}</li>)}</ul>
+          {extra && <p class="xdist"><b>另外領到、但不算進上面數字：</b>約 {fmtMoney(extra.v)}／年。{extra.label}</p>}</section>
 
         <h2 id="metrics" style="margin-top:var(--s5)">核心指標</h2>
         <div class="corem">
@@ -193,7 +197,7 @@ const chartMeta = (unit: string) => `單位：${unit} ／ 資料期間：${perio
           {e.facts.map((f: any) => <tr><td>{f.k}</td><td><b>{f.v}</b></td><td><a href={srcById[f.src].url} target="_blank" rel="noopener">{srcById[f.src].title}</a> <span class={gradeCls(srcById[f.src].grade)}>{srcById[f.src].grade}</span></td><td style="white-space:nowrap">{f.date}</td></tr>)}
         </tbody></table></div></>}
 
-        {calc && <><h2 id="calc">互動收益試算</h2><PiCalc id={calc.id} preset={calc.preset} presetNote={calc.note} /></>}
+        {calc && <><h2 id="calc">互動收益試算</h2><PiCalc id={calc.id} preset={calc.preset} presetNote={calc.note} ratios={calcRatios} /></>}
         {calcNA && <><h2 id="calc">互動收益試算</h2><p class="note" role="note"><b>不提供試算：</b>{calcNA}</p></>}
         {e.id === 'fixed-coupon-note' && <p class="note"><a href={BASE + 'fcn/'}>前往 FCN 研究中心：路徑模擬、Payoff 圖與歷史回測 →</a></p>}
 

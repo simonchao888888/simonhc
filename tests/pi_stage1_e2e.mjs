@@ -1,0 +1,63 @@
+// 被動收入研究所：瀏覽器實測（搜尋提示、健檢推薦、內部頁、研究頁與首頁數字）。
+// 用法：npm run build 後，python3 -m http.server 8790 -d dist，再 node tests/pi_stage1_e2e.mjs [網址，預設 http://localhost:8790]
+// 也可以直接對正式站跑：node tests/pi_stage1_e2e.mjs https://simonhc.com
+import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+const { chromium } = createRequire(import.meta.url)('playwright'); // 全域安裝的 playwright（CommonJS 解析會讀 NODE_PATH）
+const BASE = (process.argv[2] || 'http://localhost:8790').replace(/\/$/, '') + '/passive-income/';
+const browser = await chromium.launch();
+const fails = [];
+const check = (ok, msg) => { if (!ok) fails.push(msg); else console.log('✓', msg); };
+const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+
+// A. 搜尋提示
+await page.goto(BASE + 'library/');
+for (const [q, want] of [['定存', false], ['收租', false], ['0050', false], ['股票質押', true]]) {
+  await page.fill('#q', q); await page.waitForTimeout(300);
+  check((await page.locator('#finbanner').isVisible()) === want, `搜「${q}」${want ? '出現' : '不出現'}融資提示`);
+}
+
+// F、P. 健檢：10 組情境，推薦都要符合資金、時間、風險，最多 3 個，資料不足的不推薦
+await page.goto(BASE + 'checkup/');
+const data = JSON.parse(await page.locator('#ck-data').textContent());
+const byId = Object.fromEntries(data.e.map((e) => [e.id, e]));
+for (const bad of ['settlement-lending', 'repurchase-agreement', 'power-bank-kiosk-host']) check(!byId[bad], `健檢資料不含資料不足的「${bad}」`);
+const HMAX = { 1: 2, 6: 10, 25: 40, 60: Infinity };
+const CASES = [['200', '2', '6', 10000], ['200', '2', '1', 5000], ['30', '2', '1', 1000], ['75', '3', '6', 3000], ['600', '3', '25', 20000], ['1500', '5', '60', 50000], ['200', '5', '6', 8000], ['30', '5', '25', 30000], ['600', '2', '1', 15000], ['75', '3', '60', 100000]];
+for (const [cap, risk, hours, goal] of CASES) {
+  await page.check(`input[name=cap][value="${cap}"]`); await page.check(`input[name=risk][value="${risk}"]`); await page.check(`input[name=hours][value="${hours}"]`);
+  await page.fill('input[name=goal]', String(goal)); await page.click('#ck button[type=submit]'); await page.waitForTimeout(200);
+  const ids = await page.$$eval('[data-o="ideas"] li a', (as) => as.map((a) => a.getAttribute('href').split('/').filter(Boolean).pop()));
+  const reasons = await page.$$eval('[data-o="ideas"] li:not(.ck-high)', (ls) => ls.map((l) => l.textContent));
+  const high = await page.locator('[data-o="ideas"] .ck-high').count();
+  const okAll = ids.every((id) => { const e = byId[id]; return e && e.r <= +risk && e.h <= HMAX[hours] && e.m != null && e.m <= +cap * 1e4; });
+  check(ids.length <= 3 && okAll && reasons.every((t) => t.includes('為什麼適合你先研究') && t.includes('最壞情況')) && (ids.length > 0 || high === 1),
+    `健檢 ${cap} 萬／風險 ${risk}／時間 ${hours}／每月 ${goal}：${ids.length} 個方向${high ? '＋目標偏高說明' : ''}`);
+}
+const widths = await page.$$eval('#ck-out .kpis .kpi', (ks) => ks.map((k) => k.getBoundingClientRect().width));
+const box = await page.$eval('#ck-out .kpis', (k) => k.getBoundingClientRect().width);
+check(widths.length === 3 && widths.reduce((a, b) => a + b, 0) > box * 0.9, '健檢結果三張卡填滿整列，沒有灰色空白');
+
+// L. 內部頁
+for (const p of ['studio/', 'dashboard/', 'admin/progress/', 'admin/images/']) {
+  await page.goto(BASE + p);
+  const t = await page.textContent('body');
+  check(!/Facebook 貼文|資料不足，暫不發布|第 30 天 目標|圖片審核總覽：/.test(t) && /已移出公開網站/.test(t), `內部頁 ${p} 不公開內容`);
+}
+
+// B、C、O. 研究頁與首頁
+await page.goto(BASE + 'twd-deposit/');
+let t = await page.textContent('body');
+check(!t.includes('敏感度矩陣'), '台幣定存沒有成本，不顯示成本敏感度');
+await page.goto(BASE + 'high-dividend-etf/');
+t = await page.textContent('body');
+check(t.includes('另外領到、但不算進上面數字'), '高股息 ETF 價差與平準金另外列出');
+check(/與本頁「三種情境」相同/.test(t), '高股息 ETF 互動試算使用本頁情境');
+await page.goto(BASE);
+t = await page.innerHTML('body');
+check(t.includes('1,521 元') && !t.includes('1,338 元'), '首頁定存每 100 萬每月 1,521 元（已扣 27 萬扣除額）');
+check(!t.includes('5,202 元') && t.includes('1,984 元'), '首頁高股息 ETF 改用成分股股利（每月 1,984 元）');
+
+await browser.close();
+assert.deepEqual(fails, [], '\n' + fails.join('\n'));
+console.log('pi_stage1_e2e：全部通過');
