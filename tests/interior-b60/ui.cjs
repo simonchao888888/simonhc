@@ -1,4 +1,4 @@
-// 用法：node ui.cjs layout|edit|edit2|plan|store|upload|upload2|report|houses   （需先在 public/ 開靜態伺服器 :8766）
+// 用法：node ui.cjs layout|edit|edit2|edit3|plan|store|upload|upload2|report|houses   （需先在 public/ 開靜態伺服器 :8766）
 const { chromium } = require('playwright'), fs = require('fs'), os = require('os'), path = require('path');
 const BASE = process.env.BASE || 'http://localhost:8766/interior-b60/index.html', M = process.argv[2], tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'b60-'));
 let bad = 0; const ok = (c, n, x = '') => { if (!c) bad++; console.log(`${c ? 'PASS' : 'FAIL'} [${M}] ${n}${x !== '' ? ' — ' + x : ''}`); };
@@ -20,6 +20,9 @@ let bad = 0; const ok = (c, n, x = '') => { if (!c) bad++; console.log(`${c ? 'P
     const p = await open(1280, 800); await house(p); const cam = () => st(p, () => [__app.V.cam.position.toArray(), __app.V.yaw].flat().map((v) => +v.toFixed(4)).join()), I = () => st(p, () => __app.P.items.map((i) => ({ ...i })));
     const c0 = await cam(), a0 = await I(), sofa = a0.find((i) => /^sofa/.test(i.model)); await st(p, (id) => __app.pick(id), sofa.id); await click(p, 'lock'); await wait(p, 200); await click(p, 'unsel'); await click(p, 'tool:0'); await wait(p, 100); await st(p, () => document.querySelector('[data-a="tool:0"]').getAttribute('aria-pressed') !== 'true' && document.querySelector('[data-a="tool:0"]').click()); await click(p, 'style:industrial'); await wait(p, 2500); const a1 = await I(), s1 = a1.find((i) => i.id === sofa.id);
     ok(s1.model === sofa.model && s1.x === sofa.x, '換風格：鎖定家具不變'); ok(await cam() === c0, '換風格：鏡頭不漂移'); ok(a1.some((i) => i.model === 'pendant_iron') && a1.some((i) => i.model === 'armchair_leather'), '換風格：家具造型真的替換'); await click(p, 'undo'); await wait(p, 800); ok((await st(p, () => __app.P.style)) === 'modern', '復原'); await click(p, 'redo'); await wait(p, 800); ok((await st(p, () => __app.P.style)) === 'industrial', '重做'); await click(p, 'undo'); await wait(p, 500);
+  }
+  if (M === 'edit3') {
+    const p = await open(1280, 800); await house(p, 'solo');
     await click(p, 'tool:2'); await click(p, 'mat:walnut-plank'); await wait(p, 800); ok(await st(p, () => __app.P.floors[1] === 'walnut-plank' && __app.W.floorId(__app.plan.rooms[0]) === 'walnut-plank'), '地板材質即時套用到 3D');
     for (const t of ['dusk', 'night', 'day']) { await st(p, () => document.querySelector('[data-a="tool:4"]').getAttribute('aria-pressed') !== 'true' && document.querySelector('[data-a="tool:4"]').click()); await st(p, (t) => document.querySelector(`[data-a="time:${t}"]`).click(), t); await wait(p, 350); } ok(await st(p, () => __app.V.time === 'day' && __app.V.sun.intensity > 0), '日夜光源切換');
   }

@@ -9,7 +9,7 @@ const PING = 3.305785;
 // 輸入坪數時反覆修正比例，讓「含牆總面積」等於使用者輸入值
 export { toUV, fromUV };
 export function buildPlan(src, opt, over = {}) {
-  let p = build(src, opt, over); if (opt.alg === 6 || opt.scaleMode === 'width' || !opt.ping) return p; // B6.0 演算法直接解出比例，不必反覆修正
+  let p = build(src, opt, over); if (opt.alg === 6 && opt.ping && opt.scaleMode !== 'width' && over.at?.some((t) => t.del)) { const q = build(src, { ...opt, ping: opt.ping * opt.ping / (p.area.gross / PING) }, over); if (q.rooms.length === p.rooms.length) p = q; } if (opt.alg === 6 || opt.scaleMode === 'width' || !opt.ping) return p; // B6.0 演算法直接解出比例，不必反覆修正
   let ping = opt.ping; for (let i = 0; i < 3; i++) { const g = p.area.gross / PING; if (Math.abs(g - opt.ping) < .04) break; ping *= opt.ping / g; const q = build(src, { ...opt, ping }, over); if (q.rooms.length !== p.rooms.length) break; p = q; }
   return p;
 }
@@ -20,12 +20,20 @@ function build(src, opt, over) {
   if (!A.rooms.length) throw new Error('沒有辨識到封閉的房間');
   const { gw, gh, m, walls, lab } = A, plan = { ...A, over };
   for (const r of A.rooms) if (over.types?.[r.id]) r.type = over.types[r.id];
-  for (const t of over.at || []) { const r = roomNear(A, t.u, t.v); if (!r) continue; if (t.type) r.type = t.type; if (t.name) r.name = t.name; r.confirmed = true; }
+  for (const t of over.at || []) { const r = roomNear(A, t.u, t.v); if (!r) continue; if (t.type) r.type = t.type; if (t.name) r.name = t.name; if (t.del) r.del = true; r.confirmed = true; }
   plan.openings = six ? A.openings : findOpenings(A);
   if (!six && over.addOps?.length) for (const f of forcedOps(walls, gw, gh, A.W, A.H, m, over.addOps)) plan.openings = [...plan.openings.filter((o) => o.hor !== f.hor || (f.hor ? o.gx1 < f.s || o.gx0 > f.e || o.gy1 < f.a0 - 2 || o.gy0 > f.a1 + 2 : o.gy1 < f.s || o.gy0 > f.e || o.gx1 < f.a0 - 2 || o.gx0 > f.a1 + 2)), userOp(A, f)];
+  if (plan.rooms.some((r) => r.del)) cutRooms(plan);
   for (const o of plan.openings) { const v = over.openings?.[o.key]; if (v) Object.assign(o, v, { confirmed: true, conf: 1 }); }
   plan.openings = plan.openings.filter((o) => { if (o.type !== 'wall') return true; for (let y = o.gy0; y <= o.gy1; y++) for (let x = o.gx0; x <= o.gx1; x++) walls[y * gw + x] = 1; return false; });
   return finish(plan);
+}
+/** 使用者刪除的空間：標成室外，連同只屬於它的牆與門窗一起拿掉 */
+function cutRooms(p) {
+  const { gw, gh, m, lab, walls } = p, gone = new Set(p.rooms.filter((r) => r.del).map((r) => r.id)), left = p.rooms.filter((r) => !r.del); if (!left.length) throw new Error('至少要保留一個空間'); p.rooms = left;
+  for (let i = 0; i < lab.length; i++) if (gone.has(lab[i])) lab[i] = -1; const keep = new Uint8Array(gw * gh); for (let i = 0; i < keep.length; i++) keep[i] = lab[i] >= 1 ? 1 : 0; const near = dilate(keep, gw, gh, Math.round(.36 / m));
+  p.openings = p.openings.filter((o) => { if (gone.has(o.a)) o.a = -1; if (gone.has(o.b)) o.b = -1; o.inner = o.a >= 1 && o.b >= 1; return o.a >= 1 || o.b >= 1; }); const b = { x0: gw, y0: gh, x1: -1, y1: -1 };
+  for (let y = 0; y < gh; y++) for (let x = 0; x < gw; x++) { const i = y * gw + x; if (walls[i] && !near[i]) walls[i] = 0; if (walls[i] || keep[i]) { b.x0 = Math.min(b.x0, x); b.x1 = Math.max(b.x1, x); b.y0 = Math.min(b.y0, y); b.y1 = Math.max(b.y1, y); } } p.bounds = b;
 }
 function roomNear({ lab, gw, gh, W, H, rooms }, u, v) { const x = Math.floor(u * W / 3), y = Math.floor(v * H / 3); for (let r = 0; r < 9; r++) for (let j = -r; j <= r; j++) for (let i = -r; i <= r; i++) { if (Math.max(Math.abs(i), Math.abs(j)) !== r) continue; const a = x + i, b = y + j; if (a >= 0 && b >= 0 && a < gw && b < gh && lab[b * gw + a] >= 1) return rooms.find((q) => q.id === lab[b * gw + a]); } return null; }
 function userOp({ lab, gw, gh, m }, f) { const g = f.hor ? { gx0: f.s, gx1: f.e, gy0: f.a0, gy1: f.a1 } : { gx0: f.a0, gx1: f.a1, gy0: f.s, gy1: f.e }, L = (x, y) => (x < 0 || y < 0 || x >= gw || y >= gh ? -1 : Math.max(-1, lab[y * gw + x])), c = (f.s + f.e) >> 1, a = f.hor ? L(c, f.a0 - 3) : L(f.a0 - 3, c), b = f.hor ? L(c, f.a1 + 3) : L(f.a1 + 3, c); return { hor: f.hor, ...g, x0: g.gx0 * m, y0: g.gy0 * m, x1: (g.gx1 + 1) * m, y1: (g.gy1 + 1) * m, a, b, len: (f.e - f.s + 1) * m, thick: (f.a1 - f.a0 + 1) * m, inner: a >= 1 && b >= 1, hinge: f.hinge, side: f.side, type: f.type, key: f.key, user: true, confirmed: true, conf: 1 }; }

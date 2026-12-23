@@ -60,3 +60,7 @@ body.st{overflow:hidden;position:fixed;inset:0}.studio{height:100dvh;display:gri
 @media(max-height:560px) and (max-width:1000px){#side{grid-template-rows:auto;grid-auto-flow:column;flex-direction:row;direction:ltr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media print{#page>header,footer,.pt,.pad,.pg0,.svc,.studio,#toast,.vh,dialog{display:none!important}body,.wrap{background:#fff;padding:0!important;width:100%}.pgs{display:block;margin:0}.pgs img{border:0;width:100%;break-after:page}@page{size:A4;margin:0}}
+
+/* 確認格局階段 */
+.st2{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:0 0 12px;padding:0;font-size:13px}.st2 li{border-top:3px solid var(--b);padding-top:6px;color:var(--m)}.st2 .on{border-color:var(--n);color:var(--ink);font-weight:600}.fsb{border:1px solid #c9a063;background:#fdf8ee;border-radius:12px;padding:12px;margin:0 0 16px}.fsb .tl,.fsb .two,.fsb>button{margin-top:8px}.fsb .tl{grid-template-columns:repeat(3,1fr)}.fsb input{width:88px}button.del{border:1px solid #b5432b;color:#a33a24;background:#fff}.draft #rail button:not(:nth-child(4)),.draft .tabs button:not(:nth-child(3)){opacity:.4}
+@media(max-width:800px){.studio:not([hidden])~#toast,body.st #toast{bottom:auto;top:168px;max-width:calc(100% - 32px)}.draft #side{grid-auto-flow:column;grid-template-rows:auto;direction:ltr}}

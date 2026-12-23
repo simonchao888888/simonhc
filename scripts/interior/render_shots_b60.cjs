@@ -9,7 +9,7 @@ const { chromium } = require('playwright'), fs = require('fs'), path = require('
     const V = new E.Viewer(document.getElementById('q'), {}), W = new E.World(pl, pr); V.paused = true; W.buildArch(); await W.sync(pr); await M.texReady(); V.time = time; V.setWorld(W); const S = C.scenes(pl, pr.items); if (W.failed) console.log('failed', W.failed);
     for (const [n, k, i = 0, w = 1200, h = 800] of list) { if (k === 'plan') continue; const s = S.find((q) => q.key === k) || (k === 'living' && S[0]) || (k === 'kitchen' && S.find((q) => q.set === 'kitchen')); if (k !== 'iso' && !s) { res.push([n, null]); continue; } res.push([n, await V.shotFine(w, h, () => { k === 'iso' ? V.bird('iso') : V.scene(s, i); V.relight(); }, +N, null, .95)]); } return res; }, [house, style, time, list, reno, N]);
   const put = (r) => { for (const [n, u] of r) u ? save(n, u) : console.log('NONE', n); };
-  if (kind === 'house') put(await render(id, 'modern', 'day', [['p_' + id, 'plan'], ['h_' + id, 'iso'], ['l_' + id, 'living'], ['m_' + id, 'master'], ['k_' + id, 'kitchen'], ['b_' + id, 'bath']]));
+  if (kind === 'house') put(await render(id, 'modern', 'day', [['p_' + id, 'plan'], ['h_' + id, 'iso'], ['l_' + id, 'living'], id === 'solo' ? ['m_solo', 'living', 1] : ['m_' + id, 'master'], ['k_' + id, 'kitchen'], ['b_' + id, 'bath']]));
   if (kind === 'style') put(await render('hsinchu', id, 'day', [['st_' + id, 'living', 0, 1440, 960]]));
   if (kind === 'hero') put(await render('hsinchu', 'modern', 'day', [['hero_' + id, id, 0, 1560, 1000]]));
   if (kind === 'reno') put(await render('hsinchu', 'modern', 'day', [['ba_' + id, 'living', 0, 1440, 960]], id === 'D' ? null : id));
