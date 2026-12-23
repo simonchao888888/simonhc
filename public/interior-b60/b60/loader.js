@@ -4,7 +4,7 @@ import { MODELS } from './catalog.js';
 import { MATS, pbr, fixed, texReady } from './materials.js';
 const gl = new T.GLTFLoader(), cache = new Map();
 export function load(id) {
-  if (!cache.has(id)) cache.set(id, fetch(`models/${id}.bin`).then((r) => { if (!r.ok) throw new Error(r.status); return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); }).then((b) => gl.parseAsync(b, '')).then((g) => { const o = g.scene; o.updateMatrixWorld(true); return o; }).catch((e) => { cache.delete(id); throw e; }));
+  if (!cache.has(id)) cache.set(id, fetch(`models60/${id}.bin`).then((r) => { if (!r.ok) throw new Error(r.status); return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); }).then((b) => gl.parseAsync(b, '')).then((g) => { const o = g.scene; o.updateMatrixWorld(true); return o; }).catch((e) => { cache.delete(id); throw e; }));
   return cache.get(id);
 }
 const NOSHADOW = new Set(['sheer', 'glass', 'glasspot', 'light', 'paperlight', 'shade']);
