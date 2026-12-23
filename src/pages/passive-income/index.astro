@@ -4,7 +4,7 @@ const gst = globalStats();
 import PiLayout from '../../layouts/PiLayout.astro';
 import PiImg from '../../components/PiImg.astro';
 import PiNewsletter from '../../components/PiNewsletter.astro';
-import { entries, metricsById, candidates, cats, sources, activation, BASE, rankings, natureLabel, domains, centers, img, entryImg, domainImg, entryById, srcById, factcheck, candsOfDomain, cqiText, market, marketAuto } from '../../lib/pi';
+import { entries, metricsById, candidates, cats, sources, activation, BASE, rankings, natureLabel, domains, centers, img, entryImg, domainImg, entryById, srcById, factcheck, candsOfDomain, cqiText, market, marketAuto, perfOf } from '../../lib/pi';
 import { fmtPct, fmtMoney, CALCS, perMillion, GOAL_PRESETS, BENCHMARK } from '../../lib/pi-calc.mjs';
 import { hbars } from '../../lib/pi-charts.mjs';
 import assetMap from '../../data/passive_income/asset_map.json';
@@ -24,9 +24,7 @@ const cmpIds = ['twd-deposit', 'high-dividend-etf', 'whole-unit-rental', 'roofto
 const L1 = candidates.filter((c: any) => c.level === 'L1').length, L2 = entries.length, ranked = entries.filter((e) => metricsById[e.id].ranked).length;
 const pmIds = ['twd-deposit', 'usd-deposit', 'high-dividend-etf', 'reits', 'whole-unit-rental', 'parking-space', 'social-housing-lease', 'rooftop-solar'];
 const NC: Record<string, string> = { inv: '#2370cd', rent: '#0b9e7c', op: '#e0692e' };
-// 配息型旁邊固定放「近一年含息總報酬」與近期跌幅（研究頁事實，日期跟數字放一起）
-const perfOf = (e: any) => { const tr = e.facts.find((f: any) => /近 1 年含息報酬/.test(f.k)); const dd = e.facts.find((f: any) => /近期跌幅/.test(f.k)); return [tr ? `近一年含息總報酬 ${tr.v.split('（')[0]}（資料至 ${tr.date}）` : '', dd ? `${dd.v.split('；').pop()}` : ''].filter(Boolean).join('；'); };
-const pmChart = hbars(pmIds.map((id) => { const e = entryById[id]; const pm = perMillion(e, metricsById[id]); return pm ? { label: e.name, value: pm.month, color: NC[e.nature] ?? '#6B7785', note: (pm.afterTax ? '稅後' : '稅前') + (pm.cashYear > pm.year + 1 ? `；已扣本金回收，未扣前每月 ${fmtMoney(pm.cashYear / 12)}` : '') + (e.scenario.extraDist ? `；另有價差與平準金約每月 ${fmtMoney(e.scenario.extraDist.v / e.scenario.capital * 1e6 / 12)}，不算進來` : '') + (perfOf(e) ? `；${perfOf(e)}` : '') + (e.scenario.tax?.savingsDeduction ? '；已扣 27 萬儲蓄投資特別扣除額' : '') } : null; }).filter(Boolean) as any[], { label: '每 100 萬元本金的每月淨現金流', fmt: (v: number) => fmtMoney(v) });
+const pmChart = hbars(pmIds.map((id) => { const e = entryById[id]; const pm = perMillion(e, metricsById[id]); return pm ? { label: e.name, value: pm.month, color: NC[e.nature] ?? '#6B7785', note: (pm.afterTax ? '稅後' : '稅前') + (pm.cashYear > pm.year + 1 ? `；已扣本金回收，未扣前每月 ${fmtMoney(pm.cashYear / 12)}` : '') + (e.scenario.extraDist ? `；另有價差與平準金約每月 ${fmtMoney(e.scenario.extraDist.v / e.scenario.capital * 1e6 / 12)}，不算進來` : '') + (e.scenario.tax?.savingsDeduction ? '；已扣 27 萬儲蓄投資特別扣除額' : '') } : null; }).filter(Boolean) as any[], { label: '每 100 萬元本金的每月淨現金流', fmt: (v: number) => fmtMoney(v) });
 const mItems = ['bot-1y', '00878-2026', 'hc-rent-unit', 'hc-park-rent', 'fit-115', 'excavator-day'].map((id) => market.items.find((x: any) => x.id === id)).filter((x: any) => x && !x.stale) as any[];
 const autos = marketAuto.filter((x) => ['tw_cpi', 'tw_mortgage_rate', 'usd_twd', 'tw_10y'].includes(x.id));
 const cmpChart = hbars(cmpIds.map((id) => ({ label: entryById[id].name, value: metricsById[id].yieldEcon })), { label: '經濟淨收益率比較', refs: [{ value: BENCHMARK.rate, label: `定存 ${BENCHMARK.text}` }] });
@@ -127,7 +125,10 @@ const jsonld = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Si
         <h3 class="ct">每 100 萬元本金：每月淨現金流</h3>
         <p class="meta">單位：元／月 ／ 全額自有資金 ／ 顏色＝收入本質（藍投資、綠租賃），不代表好壞</p>
         <Fragment set:html={pmChart} />
-        <p class="src">來源：各研究頁查證數據；稅後以邊際稅率 12% 試算，存款利息先扣全戶 27 萬元儲蓄投資特別扣除額。設備型（屋頂光電）已扣本金回收；高股息 ETF 只算成分股股利，賣股價差與平準金不算進來，因為股價下跌會讓配息率看起來變高（滑過長條看近一年含息總報酬與跌幅）。</p>
+        <p class="src">來源：各研究頁查證數據；稅後以邊際稅率 12% 試算，存款利息先扣全戶 27 萬元儲蓄投資特別扣除額。設備型（屋頂光電）已扣本金回收；高股息 ETF 只算成分股股利，賣股價差與平準金不算進來，因為股價下跌會讓配息率看起來變高。</p>
+        <ul class="perf dots"><li><b>領到的現金不等於賺到的錢：</b></li>
+          {pmIds.map((id) => [entryById[id], perfOf(entryById[id])] as const).filter(([, p]) => p.tr).map(([e, p]) => <li><a href={`${BASE}${e.id}/`}>{e.name}</a>：近一年含息總報酬 <b>{p.tr}</b>（至 {p.date}）；過去虧過：{p.worst}</li>)}
+          <li>其他項目沒有公開的含息報酬統計；房價與匯率下跌的影響寫在各研究頁。</li></ul>
       </figure>
       <div>
         <span class="eyebrow">Per NT$1M</span><h2 id="pm" style="margin-top:6px">每 100 萬元本金，一年拿回多少？</h2>

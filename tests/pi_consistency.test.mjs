@@ -2,7 +2,7 @@
 // 建置前執行（package.json 的 build 會先跑這支）：任何一項不一致就停止建置，部署也就不會發生。
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { metrics, perMillion, scenarios, calcScenarios, CALCS, SAVINGS_DEDUCTION, DEFAULT_MARGINAL, sensitivity, costTotals } from '../src/lib/pi-calc.mjs';
+import { metrics, perMillion, taxPreset, CALCS, SAVINGS_DEDUCTION, DEFAULT_MARGINAL, sensitivity, costTotals } from '../src/lib/pi-calc.mjs';
 import { isFinQuery } from '../src/lib/pi-search.mjs';
 const rd = (p) => JSON.parse(fs.readFileSync(new URL(p, import.meta.url)));
 const entries = rd('../src/data/passive_income/entries.json');
@@ -51,18 +51,18 @@ for (const e of entries) {
 // 設備型：每 100 萬的主要數字已扣本金回收
 for (const e of entries) { const m = metrics(e), pm = perMillion(e, m); if (pm && m.depr > 0) check(pm.month < pm.cashYear / 12, `${e.id}：每 100 萬的主要數字沒有扣本金回收`); }
 
-// D. 互動試算的悲觀／樂觀與研究頁三種情境用同一份倍數
-for (const id of ['high-dividend-etf', 'twd-deposit', 'whole-unit-rental']) {
-  const e = E[id], m = metrics(e), sc = scenarios(e, m);
-  const r = { bear: sc[0].gross / sc[1].gross, bull: sc[2].gross / sc[1].gross, bearLabel: 'x', bullLabel: 'y' };
-  const calcId = id === 'high-dividend-etf' ? 'dividend' : id === 'twd-deposit' ? 'deposit' : 'rental';
-  const p = Object.fromEntries(CALCS[calcId].inputs.map(([k, , d]) => [k, d]));
-  const cs = calcScenarios(calcId, p, r), k = CALCS[calcId].driver[0];
-  check(cs.length === 3 && cs[0].label.includes('x') && cs[2].label.includes('y'), `${id}：互動試算沒有用研究頁情境`);
-  const base = CALCS[calcId].std(p, CALCS[calcId].run(p)), bear = CALCS[calcId].std({ ...p, [k]: p[k] * r.bear }, CALCS[calcId].run({ ...p, [k]: p[k] * r.bear }));
-  for (const kk of ['econ', 'op', 'rev']) if (bear[kk] != null) check(Math.abs(cs[0][kk] - bear[kk]) < 1e-6, `${id}：悲觀情境 ${kk} 不一致`);
-  check(!!base, `${id}：基準缺`);
+// B2. 研究頁帶入試算器後，稅額要和研究頁收益試算相同（存款、票券、債券）
+for (const e of entries) {
+  const sc = e.scenario, id = e.cat20 === 'deposits' ? 'deposit' : e.cat20 === 'fixed-income' ? 'bond' : null;
+  if (!sc || !id || !['interest', 'separate', 'none', 'overseas'].includes(sc.tax?.model)) continue;
+  const p = { ...Object.fromEntries(CALCS[id].inputs.map(([k, , d]) => [k, d])), ...(id === 'deposit' ? { principal: sc.capital, rate: sc.gross / sc.capital * 100 } : { amount: sc.capital, coupon: sc.gross / sc.capital * 100 }), ...taxPreset(id, sc) };
+  const got = -CALCS[id].run(p).find((r) => r.k === (id === 'deposit' ? '所得稅' : '稅')).v;
+  const want = sc.tax.model === 'interest' && !sc.tax.savingsDeduction ? sc.gross * DEFAULT_MARGINAL : metrics(e).tax;
+  check(Math.abs(got - want) < 1, `${e.id}：試算器稅額 ${Math.round(got)} ≠ 研究頁 ${Math.round(want)}`);
 }
+
+// D. 研究頁只有一套情境：已有「三種情境」時，試算器不再畫 ±20%
+check(/single=\{!!scen\}/.test(fs.readFileSync(new URL('../src/pages/passive-income/[slug].astro', import.meta.url), 'utf8')), '研究頁試算器沒有關掉第二套情境');
 
 // E. 同一指標全站一致：市場行情頁的百分比必須和研究頁事實相同
 for (const x of market.items) {

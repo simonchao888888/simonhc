@@ -34,6 +34,7 @@ for (const [cap, risk, hours, goal] of CASES) {
   check(ids.length <= 3 && okAll && reasons.every((t) => t.includes('為什麼適合你先研究') && t.includes('最壞情況')) && (ids.length > 0 || high === 1),
     `健檢 ${cap} 萬／風險 ${risk}／時間 ${hours}／每月 ${goal}：${ids.length} 個方向${high ? '＋目標偏高說明' : ''}`);
 }
+check(await page.$eval('[data-o="ideas"] small', (x) => getComputedStyle(x).display) === 'block', '健檢方向的說明分行顯示');
 const widths = await page.$$eval('#ck-out .kpis .kpi', (ks) => ks.map((k) => k.getBoundingClientRect().width));
 const box = await page.$eval('#ck-out .kpis', (k) => k.getBoundingClientRect().width);
 check(widths.length === 3 && widths.reduce((a, b) => a + b, 0) > box * 0.9, '健檢結果三張卡填滿整列，沒有灰色空白');
@@ -52,12 +53,18 @@ check(!t.includes('敏感度矩陣'), '台幣定存沒有成本，不顯示成�
 await page.goto(BASE + 'high-dividend-etf/');
 t = await page.textContent('body');
 check(t.includes('另外領到、但不算進上面數字'), '高股息 ETF 價差與平準金另外列出');
-check(/與本頁「三種情境」相同/.test(t), '高股息 ETF 互動試算使用本頁情境');
+for (const id of ['high-dividend-etf', 'government-bond', 'negotiable-cd', 'usd-deposit', 'excavator-rental', 'rooftop-solar', 'whole-unit-rental']) {
+  await page.goto(BASE + id + '/');
+  check(await page.locator('[data-scchart]').count() === 0 && await page.locator('#scen').count() === 1 && await page.locator('[data-rows] .r').count() > 0, `${id} 只有一套情境，試算器仍可用`);
+}
 await page.goto(BASE);
 t = await page.innerHTML('body');
 check(t.includes('1,521 元') && !t.includes('1,338 元'), '首頁定存每 100 萬每月 1,521 元（已扣 27 萬扣除額）');
 check(!t.includes('5,202 元') && t.includes('1,984 元'), '首頁高股息 ETF 改用成分股股利（每月 1,984 元）');
 
+check(/42\.02%/.test(t) && /-17\.95%/.test(t) && t.includes('近一年含息總報酬'), '首頁直接列出近一年含息總報酬與跌價風險');
+await page.goto(BASE + 'million/');
+check(await page.locator('#mtable tbody tr').count() >= 20 && (await page.textContent('#mtable')).includes('-17.95%'), '百萬本金比較表可用，並列出含息總報酬');
 await browser.close();
 assert.deepEqual(fails, [], '\n' + fails.join('\n'));
 console.log('pi_stage1_e2e：全部通過');
