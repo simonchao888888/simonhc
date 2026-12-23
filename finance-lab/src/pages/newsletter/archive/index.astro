@@ -2,8 +2,9 @@
 import Base from '../../../layouts/Base.astro';
 import { issues, reports } from '../../../lib/data';
 ---
-<Base title="電子報歷史存檔" description="Simon 金融早報每一期的網頁版存檔，以及金融政策週報與月回顧。" crumbs={[['電子報', '/newsletter/'], ['歷史存檔']]} kicker="ARCHIVE" lead="每一期電子報都有永久網址的網頁版。網頁版產生不等於 Email 已寄出：Email 寄送服務目前尚未啟用，寄送狀態以排程健康狀態頁為準。">
+<Base title="電子報歷史存檔" description="Simon 金融早報每一期的網頁版存檔，以及金融政策週報與月回顧。" crumbs={[['電子報', '/newsletter/'], ['歷史存檔']]} kicker="ARCHIVE" lead="每一期電子報都有永久網址的網頁版。網頁版產生不等於 Email 已寄出；目前的寄送狀態見下方。">
   <div class="wrap section">
+    <p class="nl-status" data-nl-status>寄送狀態讀取中；也可到 <a href="/status/">排程健康狀態頁</a> 查看。</p>
     {issues.length ? <div class="tablewrap"><table><thead><tr><th>日期</th><th>期數</th><th>標題</th><th>類型</th></tr></thead><tbody>
       {issues.map((i) => <tr><td style="white-space:nowrap">{i.date}</td><td>第 {i.number} 期</td><td><a href={`/newsletter/${i.date}/`}>{i.subject.replace(/^Simon 金融早報 第 \d+ 期[^：]*：/, '')}</a></td><td>{({ daily: '每日', weekly_review: '一週回顧', knowledge_special: '知識專題' } as any)[i.mode]}</td></tr>)}
     </tbody></table></div> : <p class="empty">尚無電子報。</p>}
@@ -12,3 +13,4 @@ import { issues, reports } from '../../../lib/data';
     <p class="hint">電子報網頁版顯示的是寄出當時的內容；若事後發現錯誤，會在該期註明更正。</p>
   </div>
 </Base>
+<script is:inline src="/js/nl-status.js" data-api="/api" defer></script>

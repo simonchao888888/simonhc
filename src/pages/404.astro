@@ -3,6 +3,8 @@ import PageBanner from '../components/PageBanner.astro';
 import Base from '../layouts/Base.astro';
 ---
 <Base title="找不到這個頁面" description="找不到這個頁面。">
+  {/* 子站底下打錯的網址，改到子站自己的錯誤頁；/404/ 本身除外，避免重複轉址 */}
+  <script is:inline slot="head">(function(){var m=location.pathname.match(/^\/(gei-[0-9a-f]{12})\/(?!404\/)/);if(m)location.replace('/'+m[1]+'/404/')})()</script>
   <PageBanner tone="view" kicker="找不到頁面" title="找不到這個頁面" />
   <p><a href="/">回首頁</a>・<a href="/region/">查新竹各區房價</a></p>
 </Base>

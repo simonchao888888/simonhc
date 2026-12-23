@@ -12,7 +12,7 @@ const n = (i: number) => String(i).padStart(2, '0');
     <div class="pi-tw"><table class="t"><thead><tr><th>領域</th><th>模式數</th><th>有研究頁</th><th>已知最低資金</th><th>經濟淨收益率範圍</th>{full && <th>平均本金風險</th>}</tr></thead><tbody>
       {G.domainRows.map((d) => <tr><td><b>{d.name}</b>{full && <div class="caption">{d.desc}</div>}</td><td>{d.modes}</td><td>{d.researched}</td><td>{G.fmtM(d.capMin)}<div class="caption">{d.capKnown} 篇有資料</div></td><td>{d.yieldRange ? `${G.fmtP(d.yieldRange[0])}～${G.fmtP(d.yieldRange[1])}` : '待查證'}<div class="caption">{d.yieldN} 篇可試算</div></td>{full && <td>{d.avgRisk != null ? `${d.avgRisk.toFixed(1)}／5` : '待查證'}</td>}</tr>)}
     </tbody></table></div>
-    <p class="caption">經濟淨收益率＝扣除成本、稅與本金回收後的收益率，來自各研究頁的情境試算；範圍很大代表同一領域內差異很大，不代表可以達到最高值。</p>
+    <p class="caption">經濟淨收益率＝扣除成本與本金回收後、所得稅前的收益率，來自各研究頁的情境試算；範圍很大代表同一領域內差異很大，不代表可以達到最高值。</p>
   </section>
   <section class="g-sec"><h2><span>{n(2)}</span>收益原理：先分清楚七種現金流</h2>
     <div class="g-grid">{G.NATURES.map(([t, d]) => <div class="panel"><b>{t}</b><p>{d}</p></div>)}</div>

@@ -1,3 +1,5 @@
+/* hidden 屬性一律隱藏：避免元件自己的 display 規則蓋掉 hidden */
+[hidden]{display:none!important}
 /* 竹房知識站 — 風城測量圖風格
    paper 測量紙  ink 石板墨  bamboo 竹綠  wind 風藍  seal 謄本印紅  mist 霧 */
 :root{

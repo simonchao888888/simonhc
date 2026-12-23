@@ -3,9 +3,17 @@
 // 輸出是「假設收益率下的教育性試算」與研究方向，不是預期報酬，也不是個別金融商品建議。
 import PiShell from '../../components/PiShell.astro';
 import PiLead from '../../components/PiLead.astro';
-import { BASE, entries, cats } from '../../lib/pi';
+import { BASE, entries, cats, dataReady, metricsById } from '../../lib/pi';
+import { perMillion } from '../../lib/pi-calc.mjs';
 import { STATS } from '../../lib/pi-stats';
-const slim = entries.filter((e) => e.cat20).map((e) => ({ id: e.id, n: e.name, c: e.cat20, r: e.principalRisk, l: e.liquidity, p: e.passivity, h: e.monthlyHours ?? null, m: e.minCapital?.v ?? null, t: e.typicalCapital?.v ?? null, cr: e.credibility }));
+// 只放資料足夠、真正屬於收入的模式（資料不足、融資、本金返還都不進推薦）
+const firstSentence = (t: string) => { const x = String(t || '').split(/(?<=。)/).slice(0, 2).join('').trim(); return x.length > 130 ? x.slice(0, 128) + '…' : x; }; // 最壞情況：研究頁「最大跌幅」前兩句
+// 研究頁沒有查到跌幅的，直接寫明，不拿稅或配息當「最壞情況」
+const WORST: Record<string, string> = { 'overseas-reits': '股價和匯率都可能下跌，會虧到本金。本站沒有查到可引用的最大跌幅，不能當成不會虧。', 'parking-space': '車位價格下跌時會虧本金，空租時還要自己付管理費和稅。本站沒有查到車位跌幅統計，不能當成不會虧。' };
+const slim = entries.filter((e) => e.cat20 && dataReady(e) && ['inv', 'rent', 'op'].includes(e.nature)).map((e) => ({ id: e.id, n: e.name, c: e.cat20, r: e.principalRisk, l: e.liquidity, p: e.passivity, h: e.monthlyHours ?? null, 
+  // 最低資金如果是「自備款＋貸款」，改用不貸款的總價（本站收益率都不含槓桿）
+  m: e.minCapital?.v == null ? null : /貸款|自備|貸七成/.test(e.minCapital.note) ? Math.max(e.minCapital.v, e.scenario.capital) : e.minCapital.v, loan: /貸款|自備|貸七成/.test(e.minCapital?.note ?? ''), y: (perMillion(e, metricsById[e.id])?.year ?? 0) / 1e6, t: e.typicalCapital?.v ?? null, cr: e.credibility,
+  w: WORST[e.id] ?? firstSentence(/沒有查到|查不到|待查證/.test(String(e.drawdown || '').slice(0, 40)) || !e.drawdown ? [e.cons?.[0], e.failures?.[0]].filter(Boolean).join('；') : e.drawdown) }));
 const catName = Object.fromEntries(cats.map((c) => [c.id, c.name]));
 const ASSETS: [string, string, string[]][] = [
   ['home', '自住房屋', ['residential', 'lending']], ['rental', '出租中的房屋', ['residential', 'space-ops']], ['idle', '閒置房屋或店面', ['residential', 'commercial', 'space-ops']],
@@ -57,8 +65,8 @@ const ld = { '@context': 'https://schema.org', '@type': 'WebApplication', name: 
     <p class="caption">表中收益率是假設值，用來看「要多少收益率才夠」，不是預期報酬，也不是任何商品的報價。淨收益率指扣掉成本、稅與本金回收後的比率。</p>
     <h3>管理時間與收入模式</h3>
     <p data-o="time"></p>
-    <h3>可以先研究的方向</h3>
-    <p class="caption">依你的資金、時間、風險偏好與現有資產，從研究資料庫篩選出符合條件的模式（教育性研究方向，不是推薦）。最低資金「待查證」表示公開資料不足。</p>
+    <h3>可以先研究的方向（最多 3 個）</h3>
+    <p class="caption">只列同時符合你的資金、每月時間與風險偏好，而且資料足夠的模式；資料不足的不列。這是研究方向，不是投資建議。</p>
     <ol class="ck-list" data-o="ideas"></ol>
     <h3>本金、流動性與風險提醒</h3>
     <ul class="dots" data-o="notes"></ul>
@@ -79,12 +87,13 @@ const ld = { '@context': 'https://schema.org', '@type': 'WebApplication', name: 
   .ck input[type=number]{padding:9px 10px;border:1px solid #d8d1bf;border-radius:8px;font-size:16px;width:150px}
   .ck .lg{padding:14px 22px;font-size:17px;justify-self:start}
   .ck-out{margin-top:28px}
-  .ck-out .kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin:12px 0}
+  .ck-out .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:12px 0;background:none;border:0}
   .ck-out .kpi{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border:1px solid #e3dccb;border-radius:12px;background:#fff}
   .ck-out .kpi .k{font-size:13px;color:#5b6573}.ck-out .kpi .v{font-size:26px;font-weight:700;color:#14233c}.ck-out .kpi .s{font-size:12.5px;color:#6b7785}
   .ck-list{display:grid;gap:8px;padding-left:20px}
-  .ck-list li{padding:4px 0}
-  .ck-list small{display:block;color:#6b7785}
+  .ck-list :global(li){padding:6px 0}
+  .ck-list :global(small){display:block;font-size:14.5px;line-height:1.6;color:#6b7785;margin-top:2px}
+  .ck-list :global(.ck-high){list-style:none;margin-left:-20px;padding:12px 14px;border-radius:10px;background:#fdf3f1;border-left:4px solid #c0392b}
   .ck-next{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
   .callout.warn{border-left-color:#c0392b;background:#fdf3f1}
 </style>
@@ -92,7 +101,7 @@ const ld = { '@context': 'https://schema.org', '@type': 'WebApplication', name: 
   const D = JSON.parse(document.getElementById('ck-data')!.textContent!);
   const f = document.getElementById('ck') as HTMLFormElement, out = document.getElementById('ck-out')!;
   const o = (k: string) => out.querySelector(`[data-o="${k}"]`) as HTMLElement;
-  const money = (v: number) => (Math.abs(v) >= 1e4 ? `${(v / 1e4).toLocaleString('zh-TW', { maximumFractionDigits: 1 })} 萬` : Math.round(v).toLocaleString('zh-TW')) + ' 元';
+  const money = (v: number) => (Math.abs(v) >= 1e4 ? `${(v / 1e4).toLocaleString('zh-TW', { maximumFractionDigits: 1 })} 萬元` : Math.round(v).toLocaleString('zh-TW') + ' 元');
   const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
   let started = false;
   f.addEventListener('input', () => { if (!started) { started = true; (window as any).piTrack?.('asset_checkup_start'); } });
@@ -119,11 +128,17 @@ const ld = { '@context': 'https://schema.org', '@type': 'WebApplication', name: 
       : '每月 40 小時以上：已經是一份工作，收入其實包含你的勞務報酬，不能全部算成被動收入。';
     // 篩選研究方向
     const cats = new Set<string>([...fd.getAll('assets').flatMap((a) => D.assets[String(a)] || []), ...fd.getAll('int').flatMap((i) => D.ints[String(i)] || [])]);
-    const scored = D.e.filter((e: any) => (e.r ?? 5) <= risk && (e.h == null || e.h <= hours * 1.5) && (e.m == null || e.m <= cap))
+    // 三項條件都要符合：資金 ≥ 已查證的最低資金、每月時間 ≤ 你能給的、本金風險 ≤ 你的偏好（未知就不推薦）
+    const scored = D.e.filter((e: any) => e.r != null && e.r <= risk && e.h != null && e.h <= (({ 1: 2, 6: 10, 25: 40 } as Record<number, number>)[hours] ?? Infinity) && e.m != null && e.m <= cap)
       .map((e: any) => ({ ...e, s: (cats.has(e.c) ? 3 : 0) + (e.p || 0) * 0.5 + (e.cr === 'A' ? 1 : e.cr === 'B' ? 0.5 : 0) + (e.l || 0) * 0.2 }))
-      .sort((a: any, b: any) => b.s - a.s).slice(0, 8);
-    o('ideas').innerHTML = scored.length ? scored.map((e: any) => `<li><a href="${D.base}${e.id}/">${esc(e.n)}</a><small>${esc(D.cat[e.c] || '')}・本金風險 ${e.r}/5・被動程度 ${e.p}/5・最低資金 ${e.m == null ? '待查證' : money(e.m)}${cats.has(e.c) ? '・符合你的資產或興趣' : ''}</small></li>`).join('')
-      : '<li>沒有同時符合條件的模式：可以放寬風險偏好或管理時間，或先從<a href="' + D.base + 'library/">收入大全</a>瀏覽。</li>';
+      .sort((a: any, b: any) => b.s - a.s).slice(0, 3);
+    const HRS: Record<number, string> = { 1: '2 小時', 6: '10 小時', 25: '40 小時', 60: '40 小時以上' };
+    const RSK: Record<number, string> = { 2: '保守', 3: '穩健', 5: '積極' };
+    const best = scored.length ? Math.max(...scored.map((e: any) => e.y)) : 0;
+    const short = need > best + 0.0005; // 這些方向的試算收益率達不到目標
+    const base = Math.min(0.04, Math.max(best, 0.015)), pc = (base * 100).toFixed(1);
+    const advice = `<li class="ck-high"><b>${scored.length ? '目標高於這些方向做得到的水準。' : '沒有同時符合三項條件、資料又足夠的方向。'}</b>以你的資金 ${money(cap)}，每月 ${money(goal)} 需要 ${(need * 100).toFixed(1)}% 的淨收益率${scored.length ? `，上面方向的試算最高約 ${(best * 100).toFixed(1)}%` : ''}。比較務實的三條路（以 ${pc}% 計）：① 把本金提高到約 ${money(annual / base)}；② 把每月目標降到約 ${money(cap * base / 12)}；③ 拉長時間，先每月存錢、累積本金。</li>`;
+    o('ideas').innerHTML = scored.map((e: any) => `<li><a href="${D.base}${e.id}/"><b>${esc(e.n)}</b></a><small><b>為什麼適合你先研究：</b>${e.loan ? '不貸款買下約 ' : '最低資金 '}${money(e.m)}，在你的 ${money(cap)} 以內；每月約 ${e.h} 小時，在你可投入的 ${HRS[hours] || hours + ' 小時'} 以內；本金風險 ${e.r}/5，符合「${RSK[risk] || ''}」${cats.has(e.c) ? '；也符合你勾選的資產或興趣' : ''}。</small><small><b>最壞情況：</b>${esc(e.w || '請看研究頁的風險段落')}</small></li>`).join('') + (short ? advice : '');
     const notes = [
       '借款、增貸、股票質押拿到的錢是負債，不是收入；本站的收益率都不含槓桿。',
       '設備、車輛、裝修會折舊，要先扣掉本金回收，剩下的才是真正的淨收益。',

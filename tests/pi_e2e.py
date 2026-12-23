@@ -133,7 +133,8 @@ async def main():
         vis = await pg.locator('.case:visible .pill').all_inner_texts()
         check('案例篩選：只顯示失敗案例', vis and all(v == '失敗' for v in vis), str(vis))
         await pg.goto(BASE + 'studio/', wait_until='networkidle')
-        check('內容工作台不被收錄且標示草稿', 'noindex' in await pg.content() and await pg.locator('summary:has-text("草稿・待審核")').count() >= 30)
+        # 內容工作台已移出公開網站（2026-12-23）：正式建置只剩不收錄的佔位頁，看不到任何草稿
+        check('內容工作台不公開草稿且不被收錄', 'noindex' in await pg.content() and await pg.locator('summary:has-text("草稿・待審核")').count() == 0 and '已移出公開網站' in await pg.content())
         # 研究頁：四維度標示
         await pg.goto(BASE + 'twd-deposit/', wait_until='networkidle')
         rp = await pg.locator('.raside').inner_text()

@@ -24,6 +24,8 @@ export const cats = taxonomy.cats as { id: string; group: string; name: string; 
 export const catById = Object.fromEntries(cats.map((c) => [c.id, c]));
 export const entryById = Object.fromEntries(entries.map((e) => [e.id, e]));
 export const srcById = Object.fromEntries(sources.map((s) => [s.id, s]));
+/** 資料是否足以對外推薦：收益有市場數據錨定、至少一筆 A／B 級來源、不是「資料不足／待法規確認」。內容工作台、健檢共用同一個判斷 */
+export const dataReady = (e: any) => !!e.scenario?.anchored && (e.facts || []).some((f: any) => ['A', 'B'].includes(srcById[f.src]?.grade)) && !['資料不足', '待法規確認'].includes(e.status);
 export const metricsById: Record<string, any> = Object.fromEntries(entries.map((e) => [e.id, metrics(e, { sources: srcById })]));
 export const CATS: Record<string, string> = { finance: '金融資產', realestate: '不動產', business: '實體事業', digital: '數位與知識' };
 export const BASE = '/passive-income/';
@@ -97,11 +99,14 @@ export const domainImg = (d: string) => { const x = domains.find((y) => y.id ===
 
 // ───────── V6：市場行情（人工查證層＋自動更新層） ─────────
 export const market = marketRaw as { items: any[]; auto: string[]; built: string };
+
 /** 自動更新層：Simon 融資知識研究所資料管線（中央銀行、主計總處公開資料；排程更新、保留版本與異常標記） */
 export const marketAuto = (market.auto.map((id) => (indRaw as any).items.find((x: any) => x.id === id)).filter(Boolean)) as any[];
 export const marketAutoUpdated = (indRaw as any).updated_at as string;
 export const DAY = 864e5;
-export const isStale = (date: string, cadence: number, asOf = '2026-12-09') => (new Date(asOf).getTime() - new Date(String(date).slice(0, 10)).getTime()) / DAY > cadence;
+/** 行情是否過期：資料日期（區間取結束日）距離建置日超過更新週期（原本寫死 2026-12-09，過期也不會被標出）。過期的不放首頁、比較圖與健檢 */
+export const isStale = (date: string, cadence: number, asOf = new Date().toISOString().slice(0, 10)) => !!cadence && (new Date(asOf).getTime() - new Date(String(date).slice(-10)).getTime()) / DAY > cadence;
+for (const x of market.items) x.stale = isStale(x.date, x.cadence);
 
 // V6.1 全網真實案例：依研究條目取出，並與本站基準情境比較（只用來源揭露或明確換算的數字）
 import casesRaw from '../data/passive_income/cases.json';
@@ -152,3 +157,16 @@ export const searchLogOf = (entryId: string) => { const cid = candidates.find((c
 export const globalByCand = (cid: string) => globalCases.filter((g) => g.entry_id === cid);
 export const fmtCur = (v: number | null | undefined, cur: string) => v == null ? '未揭露' : (cur === 'USD' ? 'US$' : cur === 'JPY' ? '¥' : cur + ' ') + (Math.abs(v) >= 1e8 ? (v / 1e8).toLocaleString('zh-TW', { maximumFractionDigits: 2 }) + ' 億' : Math.abs(v) >= 1e4 ? (v / 1e4).toLocaleString('zh-TW', { maximumFractionDigits: 1 }) + ' 萬' : v.toLocaleString('zh-TW'));
 export const fmtTwd = (v: number | null | undefined) => v == null ? null : 'NT$' + (Math.abs(v) >= 1e8 ? (v / 1e8).toLocaleString('zh-TW', { maximumFractionDigits: 1 }) + ' 億' : Math.abs(v) >= 1e4 ? (v / 1e4).toLocaleString('zh-TW', { maximumFractionDigits: 1 }) + ' 萬' : v.toLocaleString('zh-TW'));
+
+/** 每 100 萬比較旁邊固定顯示的「近一年含息總報酬」與「最壞曾跌多少」。只讀研究頁事實；沒有公開統計就寫明，不估 */
+const PERF_FACT: Record<string, [string, RegExp]> = { 'high-dividend-etf': ['00878 近 1 年含息報酬', /[-−]?[\d.]+%/], reits: ['01002T 持有報酬', /[-−]?[\d.]+%/], 'market-cap-etf': ['近一年含息報酬（截至 2026/11/27）', /0050 為 ([\d.]+%)/], 'ig-bond-etf': ['00937B 含息報酬', /[-−]?[\d.]+%/], 'bond-etf': ['00679B 近 5 年含息年化', /近一年 ([-−]?[\d.]+%)/], 'emerging-market-debt': ['00870B 含息報酬', /近一年 ([-−]?[\d.]+%)/], 'high-yield-bond': ['00981D 最新配息與含息報酬', /近一年含息報酬 ([-−]?[\d.]+%)/], 'option-income-etf': ['00406A 上市以來報酬', /[-−]?[\d.]+%/] };
+export const perfOf = (e: any): { tr: string | null; date: string | null; dd: string; worst: string } => {
+  const pf = PERF_FACT[e.id], f = pf && e.facts.find((x: any) => x.k === pf[0]), m = f && f.v.match(pf[1]);
+  if (pf && !m) throw new Error(`perfOf：${e.id} 找不到「${pf[0]}」的報酬數字`);
+  const dd = String(e.drawdown || '').split(/(?<=。)/)[0].trim();
+  // 首頁用的短句：數字必須真的出現在研究頁 drawdown 文字裡，否則建置失敗
+  const SHORT: Record<string, [string, string[]]> = { 'high-dividend-etf': ['0056 在 2008 年 −48.1%（含息）', ['2008 年下跌 48.1%']], reits: ['01002T 持有 3 年 −25.99%（含息）', ['3 年 -25.99%']] };
+  const sh = SHORT[e.id];
+  if (sh && !sh[1].every((x) => String(e.drawdown).includes(x))) throw new Error(`perfOf：${e.id} 的最大跌幅與研究頁不一致`);
+  return { tr: m ? (e.id === 'option-income-etf' ? '上市以來 ' : '') + (m[1] ?? m[0]) : null, date: m ? f.date : null, dd: dd || '沒有公開統計', worst: sh ? sh[0] : dd };
+};

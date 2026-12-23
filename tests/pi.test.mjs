@@ -17,9 +17,9 @@ const SRC = Object.fromEntries(S.map((x) => [x.id, x]));
 const MS = (e) => metrics(e, { sources: SRC });
 
 // ---- 公式 ----
-ok('定存利息稅', () => { const m = metrics(byId['twd-deposit']); near(m.netPre, 18250); near(m.tax, 2190); near(m.netAfter, 16060); assert.equal(m.payback, null); });
+ok('定存利息稅（27 萬儲蓄投資特別扣除額內不課稅；用完才課）', () => { const m = metrics(byId['twd-deposit']); near(m.netPre, 18250); near(m.tax, 0); near(m.netAfter, 18250); assert.equal(m.payback, null); const u = metrics(byId['twd-deposit'], { savingsLeft: 0 }); near(u.tax, 2190); near(u.netAfter, 16060); });
 ok('股利合併計稅抵減', () => { near(taxOf({ gross: 100000, tax: { model: 'dividend' } }, 100000, 0.12), 3500); near(taxOf({ gross: 2000000, tax: { model: 'dividend' } }, 0, 0.12), 2000000 * 0.12 - 80000); });
-ok('股利補充保費只計股利所得部分', () => { const e = structuredClone(byId['high-dividend-etf']); e.scenario.nhi = true; const m = metrics(e); near(m.nhi, e.scenario.gross * e.scenario.tax.taxableShare * 0.0211, 0.01); });
+ok('股利補充保費只計股利所得部分', () => { const e = structuredClone(byId['high-dividend-etf']); e.scenario.nhi = true; const m = metrics(e); near(m.nhi, e.scenario.gross * (e.scenario.tax.taxableShare ?? 1) * 0.0211, 0.01); });
 ok('股利所得比例計稅', () => { near(taxOf({ gross: 100000, tax: { model: 'dividend', taxableShare: 0.5 } }, 0, 0.12), 50000 * 0.12 - 50000 * 0.085); });
 ok('分離課稅', () => { near(taxOf({ gross: 29200, tax: { model: 'separate', rate: 0.1 } }, 0, 0.3), 2920); });
 ok('租金 43% 與免稅額', () => {
@@ -39,7 +39,7 @@ ok('CQI 0~100、權重合計 1', () => { near(Object.values(CQI_WEIGHTS).reduce(
 ok('收益效率：達門檻 50 分、單年資料收斂', () => { near(efficiencyScore(hurdleOf(1), 1), 50, 1e-9); near(efficiencyScore(hurdleOf(2) + 0.03, 2), 100, 1e-9); near(efficiencyScore(hurdleOf(2) + 0.03, 2, 1), 75, 1e-9); });
 ok('正式排名資料資格（V1.0）', () => E.forEach((e) => { const m = MS(e); if (m.ranked) { assert.ok(e.scenario.anchored && m.dci.score >= DCI_RANK_MIN && m.dci.recentAB && m.netPre > 0 && ['inv', 'rent', 'op'].includes(e.nature) && !e.scenario.timeLimited, e.id); } }));
 ok('提領與限時優惠不排名', () => { assert.equal(MS(byId['withdraw-4pct']).ranked, false); assert.equal(MS(byId['digital-savings']).ranked, false); assert.equal(byId['withdraw-4pct'].nature, 'sale'); });
-ok('高股息 ETF 用可持續配息', () => { const sc = byId['high-dividend-etf'].scenario; near(sc.gross / sc.capital, 1.77 / 27.97, 1e-4); });
+ok('高股息 ETF 只用成分股股利（價差與平準金另列）', () => { const sc = byId['high-dividend-etf'].scenario; near(sc.gross / sc.capital, 0.69 / 27.97, 1e-4); assert.ok(sc.extraDist.v > 0); });
 ok('壓力測試套組', () => E.forEach((e) => { const m = metrics(e); if (m.hasScenario) { assert.ok(m.stressSuite.length >= 3); m.stressSuite.forEach((r) => { if (r.applicable && r.net != null) assert.ok(Number.isFinite(r.net), e.id + r.k); }); } }));
 ok('耗損資產扣本金回收（v0.2）', () => {
   const sc = byId['rooftop-solar'].scenario; const m = metrics(byId['rooftop-solar']);
@@ -116,7 +116,7 @@ ok('定存研究揭露存款保險與通膨', () => ['twd-deposit', 'usd-deposit
 ok('外幣存款揭露匯率風險', () => assert.ok(byId['usd-deposit'].cons.some((c) => c.includes('匯率'))));
 ok('gradeOf 邊界', () => { assert.equal(gradeOf(70), 'A'); assert.equal(gradeOf(69.99), 'B'); assert.equal(gradeOf(55), 'B'); assert.equal(gradeOf(40), 'C'); assert.equal(gradeOf(39.9), 'D'); assert.equal(gradeOf(null), null); });
 // ---- 百萬本金、規劃器、規模化 ----
-ok('每百萬：定存＝稅後 1.825% × (1 − 12%)', () => { const e = byId['twd-deposit']; const pm = perMillion(e, metrics(e)); near(pm.year, 1e6 * BENCHMARK.rate * 0.88, 1); near(pm.month * 12, pm.year, 1e-6); });
+ok('每百萬：定存＝1.825%（27 萬扣除額內不課稅）', () => { const e = byId['twd-deposit']; const pm = perMillion(e, metrics(e)); near(pm.year, 1e6 * BENCHMARK.rate, 1); near(pm.month * 12, pm.year, 1e-6); });
 ok('每百萬：非資本驅動不換算', () => E.forEach((e) => { if (e.scenario?.nonCapital || !e.scenario) assert.equal(perMillion(e, metrics(e)), null, e.id); }));
 ok('本金換算：低於門檻標示 below', () => { const e = byId['whole-unit-rental']; const pm = perMillion(e, metrics(e)); const r = scaleToCapital(pm, 100000); assert.equal(r.below, pm.minCapital != null && 100000 < pm.minCapital); near(scaleToCapital(pm, 2e6).year, pm.year * 2, 1e-6); });
 ok('規劃器：收益率法＝月需求×12÷收益率', () => { const g = goalPlan({ target: 50000, years: 0, inflation: 2, cashYield: 5, withdrawRate: 4, expReturn: 5, assets: 0, monthlySave: 0, interruptMonths: 6 }); near(g.byYield, 12e6, 1); near(g.byWithdraw, 15e6, 1); near(g.buffer, 300000, 1); });

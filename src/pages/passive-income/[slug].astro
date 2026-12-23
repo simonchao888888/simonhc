@@ -11,7 +11,7 @@ import PiImg from '../../components/PiImg.astro';
 import PiCalc from '../../components/PiCalc.astro';
 import PiNewsletter from '../../components/PiNewsletter.astro';
 import { entries, metricsById, srcById, BASE, levels, catById, natureLabel, taxonomy, entryImg, domainOf, cqiText, dciText, globalOf, searchLogOf, casesOf, caseAnalysis, caseTypeCls, caseFields } from '../../lib/pi';
-import { fmtMoney, fmtPct, fmtYears, DEFAULT_MARGINAL, CQI_WEIGHTS, CQI_LABELS, replOf, scenarios, cumulative, utilCurve, sensitivity, costTotals, hurdleOf, DCI_LABELS, BENCHMARK } from '../../lib/pi-calc.mjs';
+import { fmtMoney, fmtPct, fmtYears, DEFAULT_MARGINAL, CQI_WEIGHTS, CQI_LABELS, replOf, scenarios, cumulative, utilCurve, sensitivity, costTotals, hurdleOf, DCI_LABELS, BENCHMARK, ownPreset, calcMatches } from '../../lib/pi-calc.mjs';
 import { flow, capitalBar, waterfall, riskMatrix } from '../../lib/pi-svg.mjs';
 import { donut, stacked, lines, radar, heatmap } from '../../lib/pi-charts.mjs';
 export function getStaticPaths() { return entries.map((e) => ({ params: { slug: e.id }, props: { e } })); }
@@ -30,7 +30,7 @@ const COND: Record<string, [string, string, string, string]> = (() => {
 })();
 const cond = COND[e.id], condOnly = !!sc && !!cond;
 const TAX_NAME: Record<string, string> = { interest: '利息所得', dividend: '股利所得合併計稅', separate: '分離課稅', rent: '租賃所得', business: '營利所得（簡化）', other: '其他所得', overseas: '海外所得', none: '免稅或不計稅', unknown: '未確認，不估稅' };
-const rp = replOf(e), scen = sc ? scenarios(e, m) : null, cum = sc ? cumulative(e, m) : null, util = sc ? utilCurve(e, m) : null, sens = sc ? sensitivity(e) : null;
+const rp = replOf(e), scen = sc ? scenarios(e, m) : null, cum = sc ? cumulative(e, m) : null, util = sc ? utilCurve(e, m) : null, sens = sc && costTotals(sc).total > 0 ? sensitivity(e) : null; // 沒有成本的模式，成本 ±30% 整列相同，不顯示
 const isInc = ['inv', 'rent', 'op'].includes(e.nature);
 const gradeCls = (g: string) => (g === 'A' ? 'src-a' : g === 'B' ? 'src-b' : 'src-c');
 const cs = casesOf(e.id);
@@ -44,7 +44,7 @@ const rbUrl = dom?.id === 'property' ? '/rent/' : rb?.canonical_url;
 const allSrc = [...new Set([...gcs.flatMap((g: any) => [g.source, g.src2].filter(Boolean)), ...cs.flatMap((c: any) => [c.src, c.src2].filter(Boolean)), ...e.sources, ...e.facts.map((f: any) => f.src), ...(e.cases || []).map((c: any) => c.src), ...(e.upside?.src ? [e.upside.src] : [])])].map((id) => srcById[id]).filter(Boolean);
 const period = (() => { const ds = e.facts.map((f: any) => f.date).filter(Boolean).sort(); return ds.length ? `${ds[0].slice(0, 7)} ～ ${ds[ds.length - 1].slice(0, 7)}` : '待查證'; })();
 const srcLine = (() => { const g = [...new Set(e.facts.map((f: any) => srcById[f.src]?.title).filter(Boolean))].slice(0, 2); return g.length ? g.join('；') : '研究情境假設'; })();
-const cap = sc?.capital, yld = sc && sc.capital > 0 ? +(sc.gross / sc.capital * 100).toFixed(2) : null;
+const cap = sc?.capital, yld = sc && sc.capital > 0 ? +(sc.gross / sc.capital * 100).toFixed(4) : null;
 const calcFor = (): { id: string; preset: Record<string, number>; note: string } | null => {
   const note = '已帶入本研究的基準情境數字；其他欄位為示範預設值。';
   switch (e.cat20) {
@@ -68,8 +68,12 @@ const model = modelOf(e);
 const lowQuality = (tasksRaw as any).tasks.some((t: any) => t.entry === e.id && t.status === 'QA_FAILED');
 const routes = routesFor(e);
 const calc0 = MODEL_OVERRIDE.has(e.id) ? null : calcFor();
-const calc = calc0 ?? (model.id ? { id: model.id, preset: {}, note: model.note } : null);
+const native = calc0 ?? (model.id ? { id: model.id, preset: {}, note: model.note } : null);
+// 有收益試算的頁：專用試算器算出來要和本頁相同才用，否則改用「換成你的數字」（全部欄位由本頁帶入）。條件式商品（選擇權、FCN 等）保留專用試算器看不同股價的結果
+const calc = !sc || m.netPre == null || (condOnly && native) ? native : native && calcMatches(native.id, native.preset, sc, m) ? native
+  : { id: 'own', preset: ownPreset(sc, m), note: '已帶入本頁的收益試算，改成你自己的數字就會重算。' + (m.tax == null ? '本頁稅制還沒確認，稅先填 0。' : '') };
 const calcNA = calc ? null : model.reason;
+const extra = sc?.extraDist ?? null; // 配息中不是股利或利息支撐的部分（賣股價差、平準金），另外顯示、不併入主要數字
 const donutSegs = sc && m.netPre != null ? [
   { label: '營運成本', value: ct!.total, color: '#e0692e' }, { label: '所得稅與補充保費', value: Math.max(0, (m.tax ?? 0) + (m.nhi ?? 0)), color: '#6B7785' },
   { label: '本金回收（折舊）', value: Math.min(m.depr, Math.max(0, sc.gross - ct!.total)), color: '#b8860b' }, { label: '經濟淨收益', value: Math.max(0, (m.netAfter ?? m.netPre) - m.depr), color: '#0b9e7c' }] : null;
@@ -79,7 +83,7 @@ const summary = [
   ['這是什麼', e.summary],
   ['錢從哪裡來', `${natureLabel[e.nature]}：${e.income}`],
   ['要投入多少', e.minCapital?.v != null ? `最低約 ${fmtMoney(e.minCapital.v)}（${e.minCapital.note}）` : `沒有可引用的最低金額。${e.minCapital?.note ?? ''}`],
-  [condOnly ? cond[0] : '一年可拿回', sc ? `${fmtMoney(m.netAfter ?? m.netPre)}（以 ${fmtMoney(sc.capital)} 試算、${m.netAfter != null ? '稅後' : '稅前'}），${m.yieldEcon != null ? `扣本金回收後經濟淨收益率 ${fmtPct(m.yieldEcon)}` : condOnly ? cond[3] : '主要投入是時間、作品或保費，不計算收益率'}${sc.anchored ? '' : '。含研究假設，請換成你自己的數字'}` : '缺少可信數據，本站不估算'],
+  [condOnly ? cond[0] : '一年可拿回', sc ? `${fmtMoney(m.netAfter ?? m.netPre)}（以 ${fmtMoney(sc.capital)} 試算、${m.netAfter != null ? '稅後' : '稅前'}），${m.yieldEcon != null ? `扣本金回收後（所得稅前）經濟淨收益率 ${fmtPct(m.yieldEcon)}` : condOnly ? cond[3] : '主要投入是時間、作品或保費，不計算收益率'}${sc.anchored ? '' : '。含研究假設，請換成你自己的數字'}` : '缺少可信數據，本站不估算'],
   ['最大風險', [e.cons[0], e.failures[0]].filter(Boolean).join('；')],
   ['適合誰', `每月可投入約 ${e.monthlyHours} 小時、能接受本金風險「${levels.principalRisk[e.principalRisk]}」、專業門檻 ${e.skill}/5 的人`],
 ];
@@ -111,7 +115,8 @@ const chartMeta = (unit: string) => `單位：${unit} ／ 資料期間：${perio
     <p class="draftbar" role="note"><b>研究初稿</b>：AI 協助整理、尚未經 Simon 人工審核，不是正式研究報告。數字皆附來源與日期，缺資料處標示「待查證」。</p>
     <div class="rlayout">
       <article class="rmain">
-        <section class="summary1" id="summary"><h2>一分鐘研究摘要</h2><ul>{summary.map(([k, v]) => <li><b>{k}：</b>{v}</li>)}</ul></section>
+        <section class="summary1" id="summary"><h2>一分鐘研究摘要</h2><ul>{summary.map(([k, v]) => <li><b>{k}：</b>{v}</li>)}</ul>
+          {extra && <p class="xdist"><b>另外領到、但不算進上面數字：</b>約 {fmtMoney(extra.v)}／年。{extra.label}</p>}</section>
 
         <h2 id="metrics" style="margin-top:var(--s5)">核心指標</h2>
         <div class="corem">
@@ -119,7 +124,7 @@ const chartMeta = (unit: string) => `單位：${unit} ／ 資料期間：${perio
           <div><small>每月管理時間</small><b>{e.monthlyHours} 小時</b><span>建置約 {e.setupHours} 小時</span></div>
           <div><small>被動程度 PI</small><b>{Math.round(m.pi.score)}</b><span>{levels.passivity[e.passivity]}・每月 {e.monthlyHours} 小時</span></div>
           <div><small>{condOnly ? cond[0] : '淨收益（年）'}</small><b class={!condOnly && m.netAfter != null ? (m.netAfter >= 0 ? 'pos' : 'neg') : ''}>{m.netAfter != null ? fmtMoney(m.netAfter) : m.netPre != null ? fmtMoney(m.netPre) : '資料不足'}</b><span>{condOnly ? cond[1] : m.netAfter != null ? '稅後' : m.netPre != null ? '稅前（稅制待查證）' : '缺少可信數據'}</span></div>
-          <div><small>經濟淨收益率</small><b class={m.yieldEcon != null ? (m.yieldEcon >= BENCHMARK.rate ? 'pos' : 'neg') : ''}>{m.yieldEcon != null ? fmtPct(m.yieldEcon) : m.hasScenario ? '不適用' : '資料不足'}</b><span>{m.yieldEcon == null ? (condOnly ? '不是固定報酬' : sc ? '主要投入不是本金' : '缺少可信數據') : m.depr > 0 ? '已扣本金回收' : `對照定存 ${BENCHMARK.text}`}</span></div>
+          <div><small>經濟淨收益率</small><b class={m.yieldEcon != null ? (m.yieldEcon >= BENCHMARK.rate ? 'pos' : 'neg') : ''}>{m.yieldEcon != null ? fmtPct(m.yieldEcon) : m.hasScenario ? '不適用' : '資料不足'}</b><span>{m.yieldEcon == null ? (condOnly ? '不是固定報酬' : sc ? '主要投入不是本金' : '缺少可信數據') : m.depr > 0 ? '稅前，已扣本金回收' : `稅前，對照定存 ${BENCHMARK.text}`}</span></div>
           <div><small>可複製性</small><b>{Math.round(rp.score)}</b><span>資本 {rp.capital}／系統 {rp.system}（滿分 5）</span></div>
           <div><small>資產流動性</small><b>{levels.liquidity[e.liquidity]}</b><span>本金風險：{levels.principalRisk[e.principalRisk]}</span></div>
           <div><small>現金流品質 CQI</small><b>{cqiText(m)}</b><span>{m.cqi != null ? (m.ranked ? '已達正式排名門檻' : '未排名：' + m.cqiReason) : m.cqiReason}</span></div>
@@ -193,7 +198,7 @@ const chartMeta = (unit: string) => `單位：${unit} ／ 資料期間：${perio
           {e.facts.map((f: any) => <tr><td>{f.k}</td><td><b>{f.v}</b></td><td><a href={srcById[f.src].url} target="_blank" rel="noopener">{srcById[f.src].title}</a> <span class={gradeCls(srcById[f.src].grade)}>{srcById[f.src].grade}</span></td><td style="white-space:nowrap">{f.date}</td></tr>)}
         </tbody></table></div></>}
 
-        {calc && <><h2 id="calc">互動收益試算</h2><PiCalc id={calc.id} preset={calc.preset} presetNote={calc.note} /></>}
+        {calc && <><h2 id="calc">互動收益試算</h2><PiCalc id={calc.id} preset={calc.preset} presetNote={calc.note} single={!!scen} /></>}
         {calcNA && <><h2 id="calc">互動收益試算</h2><p class="note" role="note"><b>不提供試算：</b>{calcNA}</p></>}
         {e.id === 'fixed-coupon-note' && <p class="note"><a href={BASE + 'fcn/'}>前往 FCN 研究中心：路徑模擬、Payoff 圖與歷史回測 →</a></p>}
 

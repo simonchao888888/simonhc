@@ -100,11 +100,11 @@ def main(argv: list[str]) -> int:
     stage = argv[0] if argv else "all"
     day = date.fromisoformat(argv[1]) if len(argv) > 1 else now().date()
     results, fails = {}, 0
-    plan = {"all": ["indicators", "events", "media", "newsletter", "precheck", "probe"], "daily": ["indicators", "events", "media", "newsletter", "precheck"],
-            "events": ["events", "media"]}.get(stage, [stage])
+    plan = {"all": ["indicators", "events", "calendar", "media", "newsletter", "precheck", "probe"], "daily": ["indicators", "events", "calendar", "media", "newsletter", "precheck"],
+            "events": ["events", "calendar", "media"]}.get(stage, [stage])
     for st in plan:
         try:
-            results[st] = {"indicators": indicators.run, "events": events.run,
+            results[st] = {"indicators": indicators.run, "events": events.run, "calendar": lambda: __import__("pipeline.calendar_watch", fromlist=["run"]).run(),
                            "newsletter": lambda: {k: v for k, v in newsletter.build(day).items() if k in ("number", "mode", "subject")},
                            "precheck": lambda: precheck(day), "send": lambda: send(day),
                            "weekly": lambda: report("weekly", day), "monthly": lambda: report("monthly", day),
