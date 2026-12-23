@@ -7,7 +7,8 @@ HL.url = (p) => new URL(String(p).replace(/^\//, ''), HL.base).href;
 const subs = [];
 HL.onChange = (f) => { subs.push(f); if (HL.loaded) f(HL.user); };
 const emit = () => subs.forEach((f) => { try { f(HL.user); } catch (e) { console.error(e); } });
-HL.isPro = () => HL.user?.plan === 'pro';
+HL.open = () => !!HL.cfg?.openAccess; // 全開放模式
+HL.isPro = () => HL.open() || HL.user?.plan === 'pro';
 // 學員專屬：開通期限內（active）才能使用剪輯器
 const fmtD = (ms) => { const t = new Date(ms); return `${t.getFullYear()}/${t.getMonth() + 1}/${t.getDate()}`; };
 HL.fmtDate = fmtD;
@@ -23,6 +24,7 @@ HL.redeemForm = (sel, after) => {
   };
 };
 HL.needActive = (what = '剪輯器') => {
+  if (HL.open()) return false;
   if (!HL.user) { HL.openAuth('register', `使用${what}請先註冊（需要開通碼）或登入。`); return true; }
   if (HL.user.active) return false;
   const expired = !!HL.user.expires;
@@ -67,7 +69,8 @@ HL.ready = fetch(HL.url('/api/config'), { credentials: 'same-origin' })
   .then((r) => (r.ok && /json/.test(r.headers.get('content-type') || '') ? r.json() : Promise.reject(0)))
   .then((j) => (HL.cfg = j))
   .catch(() => { HL.demo = true; HL.cfg = { price: 888, days: 365, payMode: 'demo', googleClientId: '', contact: '', operator: '' }; demoBanner(); })
-  .then(() => { const on = !HL.payOff(); document.querySelectorAll('[data-pay]').forEach((el) => (el.hidden = (el.dataset.pay === 'on') !== on)); return HL.refresh(); });
+  .then(() => { document.querySelectorAll('[data-open]').forEach((el) => (el.hidden = (el.dataset.open === 'on') !== HL.open()));
+    const on = !HL.payOff(); document.querySelectorAll('[data-pay]').forEach((el) => (el.hidden = (el.dataset.pay === 'on') !== on)); return HL.refresh(); });
 function demoBanner() {
   const m = document.createElement('meta'); m.name = 'robots'; m.content = 'noindex'; document.head.appendChild(m);
   const go = () => { const b = document.createElement('div'); b.id = 'hl-demo'; b.style.cssText = 'flex:none;background:#2f6fd6;color:#fff;font:700 11.5px/1.4 "Noto Sans TC",system-ui,sans-serif;text-align:center;padding:calc(env(safe-area-inset-top) + 3px) 8px 3px'; b.textContent = '預覽版：會員與付款為模擬，正式站 edit.houlala.win 上線後才會真的註冊、收款'; (document.querySelector('.app') || document.body).prepend(b); };

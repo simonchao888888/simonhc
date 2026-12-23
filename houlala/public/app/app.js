@@ -1061,7 +1061,7 @@ const liveRender = () => { clearTimeout(subRenderT); subRenderT = setTimeout(() 
 $('#asrBtn').addEventListener('click', async () => {
   if (asrBusy) { asrCancel = true; $('#asrBtn').textContent = '停止中…'; return; }
   if (!segs.length) { toast('請先加入影片'); return; }
-  if (!HL.user) { HL.needActive('自動辨識字幕'); return; }
+  if (!HL.user && !HL.open()) { HL.needActive('自動辨識字幕'); return; }
   if (HL.needActive('自動辨識字幕')) return;
   const P = plan();
   if (MODELS[S.model].pro && !P.pro) { needPro('高精準模式是付費功能。'); return; }
@@ -1374,7 +1374,7 @@ cmp.addEventListener('contextmenu', (e) => e.preventDefault());
 HL.onChange((u) => {
   const P = plan();
   $('#acctBtn').textContent = u ? '會員' : '登入';
-  $('#planTag').textContent = !u ? '學員專屬・登入後使用' : u.active ? (u.is_admin && !(u.expires > Date.now()) ? '管理員' : `學員・使用到 ${HL.fmtDate(u.expires)}`) : u.expires ? '使用期限已到・輸入開通碼續用' : '尚未開通・輸入開通碼即可使用';
+  $('#planTag').textContent = HL.open() ? '開放體驗中・免登入・影片不上傳' : !u ? '學員專屬・登入後使用' : u.active ? (u.is_admin && !(u.expires > Date.now()) ? '管理員' : `學員・使用到 ${HL.fmtDate(u.expires)}`) : u.expires ? '使用期限已到・輸入開通碼續用' : '尚未開通・輸入開通碼即可使用';
   if (!P.pro) { if (S.q === 1080) S.q = 720; }
   syncUI();
 });
@@ -1397,7 +1397,7 @@ async function makeSink() {
 }
 $('#exportBtn').addEventListener('click', async () => {
   if (!segs.length || exporting) return;
-  if (!HL.user) { HL.needActive('匯出影片'); return; }
+  if (!HL.user && !HL.open()) { HL.needActive('匯出影片'); return; }
   if (HL.needActive('匯出影片')) return;
   const used = proUsed(); if (used.length) { needPro(`這支影片用到付費功能：${used.join('、')}。升級後即可匯出，或先移除這些設定。`); return; }
   const mime = pickMime();

@@ -122,6 +122,12 @@ HL.onChange(async (u) => {
   if (!u.is_admin) { $('#main').hidden = true; g.hidden = false; g.innerHTML = `<p>這個帳號（${esc(u.email)}）沒有管理權限。</p>`; return; }
   g.hidden = true; $('#main').hidden = false;
   if (started) return; started = true; loadMembers();
-  try { const s = await HL.api('/api/admin/settings'); if (!s.mail_ready) $('#notes').innerHTML = '<div class="warn">通知信（Email 確認、忘記密碼、到期提醒）尚未啟用，下一版設定。</div>'; } catch (e) {}
+  const showOpen = (on) => { $('#openAcc').checked = on; $('#openNote').textContent = on ? '開啟中：任何人不用登入、不用開通碼就能使用全部功能。要鎖回學員專屬，取消勾選即可。' : '關閉中：只有輸入開通碼的學員可以使用。'; };
+  $('#openAcc').onchange = async (e) => {
+    const on = e.target.checked;
+    if (!confirm(on ? '開啟後任何人不用登入就能使用全部功能，確定嗎？' : '關閉後只有學員（開通碼）可以使用，確定嗎？')) { e.target.checked = !on; return; }
+    try { showOpen((await HL.api('/api/admin/settings', { open_access: on })).open_access); HL.toast(on ? '已開啟全開放模式' : '已鎖回學員專屬'); } catch (err) { HL.toast(err.message); e.target.checked = !on; }
+  };
+  try { const s = await HL.api('/api/admin/settings'); showOpen(s.open_access); if (!s.mail_ready) $('#notes').innerHTML = '<div class="warn">通知信（Email 確認、忘記密碼、到期提醒）尚未啟用，下一版設定。</div>'; } catch (e) {}
 });
 })();
