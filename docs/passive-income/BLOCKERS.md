@@ -6,7 +6,10 @@
 ## B2 來源少於 2 個（QA_FAILED，10 篇）— 已解決（2026-12-19，QA_FAILED=0）
 bond-lending、building-land-lease、billboard-wall、land-lease、container-leasing、lighting-rental、self-service-pet-wash、small-hydro、agribusiness-equity、private-company-equity。需在下一輪搜尋時補第二個獨立來源；在補齊前頁面維持研究初稿、不進排名。
 
-## B3 最低資金未查證（2026-12-20 為 159 篇）
+## B3 最低資金未揭露（2026-12-23 剩 54 個模式；原 158）
+剩下的頁都寫明查過什麼。另有 25 頁沒有收益試算，缺項列在各頁「缺少的關鍵資料」。
+
+（2026-12-20 記錄）
 未知一律顯示「待查證」（null），本輪把 28 篇原本沒有依據填 0 的頁面改為 null 或保留有說明的 0（例如「屋主不需出資」）。
 
 ## B4 匯率

@@ -53,7 +53,7 @@ const localRows = [
     <div class="kpi"><div class="k">00878 2026 配息</div><div class="v">3.34 元</div><div class="s">2025 年 1.77 元；成分股股利僅約 0.69 元</div></div>
     <div class="kpi"><div class="k">新竹車位毛報酬</div><div class="v">{fmtPct(A.parking.grossYield)}</div><div class="s">成交 {fmtMoney(A.parking.price.median)}、月租 {A.parking.rent.median.toLocaleString()} 元</div></div>
     <div class="kpi"><div class="k">新竹店面毛報酬</div><div class="v">{fmtPct(A.shop.grossYield)}</div><div class="s">每坪月租 {A.shop.rentPerPing.median.toLocaleString()} 元</div></div>
-    <div class="kpi"><div class="k">可評分模式</div><div class="v">{anchored.length} / 30</div><div class="s">本次新增 {newScored.length} 種（車位、店面、光電）</div></div>
+    <div class="kpi"><div class="k">可評分模式</div><div class="v">{anchored.length} / {entries.length}</div><div class="s">本次新增 {newScored.length} 種（車位、店面、光電）</div></div>
   </div>
 
   <h2>各模式經濟淨收益率（稅前、不含貸款）</h2>

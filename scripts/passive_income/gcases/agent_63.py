@@ -1,0 +1,66 @@
+"""研究代理人 63：台灣（TW）補缺案例——私募信貸、學生宿舍、共居、透天分層、寄物櫃、共享工作室。2026-12-23 查證。"""
+from global_cases import C, M
+D = '2026-12-23'
+
+SOURCES = {
+ 'a63-cna-ncnu-dorm': dict(t='中央社：不受少子化影響，暨南大學規劃建 500 床全新宿舍（2023/07/21）', u='https://www.cna.com.tw/news/aspt/202307210102.aspx', g='B',
+     note='暨大以民間參與方式（BOT）規劃至少 500 床、以 1～2 人套房為主，許可年限以 50 年為原則；全校學生 6,381 人，現有宿舍約 2,800 床、只夠 4 成多學生；每年破千人候補。報導沒有寫投資金額、每床租金與後續是否簽約'),
+ 'a63-inside-9floor': dict(t='INSIDE（專欄作者陶迪）：「萬華玖樓」實驗失敗，突顯租房多元化（2020/11/06）', u='https://www.inside.com.tw/article/21484-9-floors', g='C',
+     note='評論文章：22 間套房；玖樓負責營運，每月要付兆基物業 44 萬元（兆基是和房東簽 12 年約的二房東）；總投入資金高達 2,000 萬元，沒有寫明是誰出的；報導的住客月租 1.6 萬～1.7 萬元，作者自估 1.75 萬～2 萬元；全部滿租也只勉強打平 44 萬元；玖樓付不出租金，作者認為主因是裝修成本與財務模型。沒有公布實際入住率與虧損金額'),
+ 'a63-tpdv-3788': dict(t='臺灣臺北地方法院 112 年度訴字第 3788 號判決（2024/02/27）：未經同意隔間轉租', u='https://judgment.judicial.gov.tw/FILES/TPDV/112%2c%e8%a8%b4%2c3788%2c20240227%2c1.pdf', g='A',
+     note='臺北市一間 2 樓房屋，法院以約定月租 23,000 元計算；承租人原稱要裝修成營養諮詢工作室，後來未經同意拆隔間、加衛浴，交給他人隔成兩室轉租，每月 23,500 元與 26,500 元；被告稱裝修花近百萬元（另一人稱 100 多萬元）；法院判三名被告騰空返還房屋，並在返還前按月給付 23,000 元。一審判決；不是美業共享空間'),
+}
+
+CASES = [
+ C(case_id='a63-tw-private-credit-obu', entry_id='private-credit', case_name='台灣私募信貸曝險：國銀不得投資，一檔 OBU 產品受影響約 2.5 億元', country='TW', operator_name='國內銀行（報導未列銀行名稱）', operator_type='銀行業',
+   business_model='銀行透過國際金融業務分行（OBU），把境外私募信貸基金賣給境外客戶', asset_type='境外私募信貸基金', asset_count='1 檔', reporting_period='2026 年 4 月報導', original_currency='TWD', accessed_at=D,
+   source_date='2026-04-02', source_type='媒體報導', evidence_type='D', source='udn-pc-gating-2026', src2='p16-udn-pe-pilot', outcome='海外基金限制或遞延贖回，台灣有一檔產品受影響', metrics=[],
+   calculation_method='直接引用報導金額約 2.5 億元，不換算報酬，也不把它當成損失金額。',
+   case_limitations='2.5 億元是受影響的金額，不是已確定的虧損；報導沒有寫投資人數、配息、費用與最後拿回多少。',
+   taiwan_applicability='存在重大法規限制', taiwan_notes='一般投資人多半買不到。2026 年 11 月修正的試辦原則是逐檔申請核准，不是全面開放。'),
+ C(case_id='a63-tw-ncnu-dorm-bot', entry_id='student-housing', case_name='暨南大學民間參與興建宿舍：至少 500 床、許可年限以 50 年為原則', country='TW', city='南投縣', operator_name='國立暨南國際大學（招商機關）', operator_type='公立大學',
+   business_model='學校提供土地，民間出資蓋宿舍並經營，按約收學生住宿費，期滿移轉', asset_type='學生宿舍', asset_count='規劃至少 500 床', reporting_period='2023 年 7 月招商公告', original_currency='TWD', accessed_at=D,
+   source_date='2023-07-21', source_type='媒體報導（校方說明）', evidence_type='J', source='a63-cna-ncnu-dorm', outcome='報導時為招商階段，後續是否簽約未查到', metrics=[],
+   calculation_method='現有約 2,800 床 ÷ 全校 6,381 名學生 ≈ 44%（本站換算），和報導的「4 成多」相符。',
+   case_limitations='只看到需求與招商條件，沒有投資金額、每床租金、住宿率與利潤。候補人數多不等於校外套房一定租得掉。',
+   taiwan_applicability='台灣已有成熟市場', taiwan_notes='校方蓋新宿舍會直接搶走校外房客。買學區套房前，要先查那所學校有沒有新宿舍或 BOT 計畫。'),
+ C(case_id='a63-tw-9floor-wanhua', entry_id='co-living', case_name='萬華玖樓：22 間共居套房，每月要付 44 萬元租金，最後撐不下去', country='TW', city='臺北市', operator_name='玖樓（共宅一生股份有限公司）', operator_type='共居營運公司',
+   business_model='把舊旅社改成整棟共居公寓；營運方按月付租金給二房東，再收住客房租', asset_type='整棟共居公寓', asset_count='22 間套房', reporting_period='2019－2020 年', original_currency='TWD', accessed_at=D,
+   fixed_costs=5_280_000, source_date='2020-11-06', source_type='媒體專欄與報導', evidence_type='B', source='a63-inside-9floor', src2='tnl-9floor', outcome='專欄稱營運方付不出租金、實驗失敗',
+   metrics=[], calculation_method='只換算租金：44 萬元 × 12＝528 萬元。22 間以月租 1.6 萬～1.7 萬元全滿計，每月 35.2 萬～37.4 萬元，低於 44 萬元。固定成本欄只填租金，不含人事、水電。',
+   case_limitations='專欄作者推算與轉述，不是公司財報；沒有實際入住率與虧損金額。專欄說總投入 2,000 萬元，另一篇報導說進駐時斥資千萬，兩者口徑不同，也沒寫明由誰出資，所以投入金額欄留空。',
+   taiwan_applicability='台灣已有市場但規模有限', taiwan_notes='先算「全部租滿時，房租夠不夠付給屋主」。租滿都打不平，社群做得再好也救不回來。'),
+ C(case_id='a63-tw-townhouse-roof', entry_id='townhouse-split-rental', case_name='苗栗市透天只出租頂樓：電信業者每月付 21,000 元', country='TW', city='苗栗縣', operator_name='透天屋主（判決未公開姓名）', operator_type='個人',
+   business_model='透天屋主把頂樓單獨出租給電信業者放基地台，樓下另作他用', asset_type='透天建物的頂樓', asset_count='1 處頂樓', reporting_period='2017 年 12 月起', original_currency='TWD', accessed_at=D,
+   rental_revenue=252_000, source_date='2026-02-04', source_type='法院判決', evidence_type='B', source='a49-sldv-tower-1267', outcome='設備越界占用隔壁棟，業者被判賠',
+   metrics=[], calculation_method='每月 21,000 元 × 12＝252,000 元（本站換算）；2017/12/1 以前的原年租是 276,000 元。',
+   case_limitations='只有頂樓一層的租金，不是整棟各層分租的收入；沒有房價、稅費與修繕，不能算報酬率。一審判決，可上訴。',
+   taiwan_applicability='台灣已有市場但規模有限', taiwan_notes='頂樓出租也要先確認權屬與界線。本案設備越界不到 1 坪，法院仍酌定每月 9,000 元，判賠 410,700 元。'),
+ C(case_id='a63-tw-nangang-locker', entry_id='self-service-lockers', case_name='南港車站智慧寄物櫃：小格一天 90～100 元，大格 490～560 元', country='TW', city='臺北市', operator_name='收多易（快存櫃）', operator_type='迷你倉與寄物業者',
+   business_model='業者在車站設置智慧寄物櫃，旅客按小時或按日付費', asset_type='自助寄物櫃', reporting_period='2026 年 12 月查到的收費', original_currency='TWD', accessed_at=D,
+   source_date='2026-12-11', source_type='第三方整理的收費表', evidence_type='G', source='uptogo-locker-nangang', src2='forest-locker-contract', metrics=[],
+   calculation_method='只記錄收費：XS 日租 90～100 元、S3 日租 150～190 元、L 型日租 490～560 元。沒有乘上格數或天數推估營收。',
+   case_limitations='沒有格數、每天租出幾格、場地費與設備成本，看不出賺不賺錢。收費由第三方整理，以現場公告為準。',
+   taiwan_applicability='台灣已有成熟市場', taiwan_notes='公有車站場地通常要標租。林業保育署的車站儲物櫃契約範本規定不得轉租，契約結束後 10 日內要拆除。'),
+ C(case_id='a63-tw-songshan-beauty-studio', entry_id='shared-studio', case_name='台北松山美業共享空間：8 間獨立工作室，月租開價 12,500～18,000 元', country='TW', city='臺北市', operator_name='591 刊登業者（未具名）', operator_type='空間出租業者',
+   business_model='把一處空間隔成獨立工作室，按月租給美甲、美睫等個人工作者', asset_type='美業共享工作室', asset_count='8 間房型', reporting_period='2026 年 9 月刊登', original_currency='TWD', accessed_at=D,
+   source_date='2026-09-01', source_type='公開租屋刊登', evidence_type='G', source='591-beauty-share', src2='p36-591-wanhua', metrics=[],
+   calculation_method='8 間 × 12,500～18,000 元＝全滿時每月 10 萬～14.4 萬元（本站換算，是開價，不是實收）。',
+   case_limitations='這是開價，不是成交；沒有整層租金、裝修費與出租率，不能算利潤。',
+   taiwan_applicability='台灣已有市場但規模有限', taiwan_notes='另一則萬華 6 坪空間開價 9,999 元含水電。開價都含水電，夏天冷氣用得多，利潤會先被吃掉。'),
+ C(case_id='a63-tw-sublet-eviction', entry_id='shared-studio', case_name='台北一間 2 樓房屋：裝修近百萬元隔間轉租，因沒經屋主同意被判搬走', country='TW', city='臺北市', operator_name='承租人與轉租人（一審判決）', operator_type='個人',
+   business_model='承租人稱要做工作室，後來拆隔間、加衛浴，隔成兩室高價轉租', asset_type='住宅改隔間轉租', asset_count='2 室', reporting_period='2022－2023 年租約', original_currency='TWD', accessed_at=D,
+   source_date='2024-02-27', source_type='法院判決', evidence_type='B', source='a63-tpdv-3788', outcome='一審判決騰空返還房屋', metrics=[],
+   calculation_method='轉租 23,500＋26,500＝每月 50,000 元，扣付給屋主的 23,000 元，帳面差額 27,000 元（本站換算，未扣水電、修繕與空租）。',
+   case_limitations='不是美業共享空間，而是住宅隔間轉租；裝修金額是被告在法庭上的說法。差額只收了短短一段時間，不能換算年報酬。',
+   taiwan_applicability='存在重大法規限制', taiwan_notes='分租工作室前，轉租與隔間都要拿到屋主書面同意，否則裝修費可能全部付諸流水。'),
+]
+
+SEARCH_LOG = {
+ 'private-credit': dict(markets=['TW', 'US'], queries=['沿用站內 2026/04 台灣曝險報導'], date=D, found=True, note='沒有另外查到台灣可申購產品的最低金額與淨報酬。'),
+ 'student-housing': dict(markets=['TW', 'JP'], queries=['學生宿舍 BOT 大學 住宿率 每床租金 民間投資金額 太子學舍 政大 成大 台大 營收'], date=D, found=True, note='BOT 宿舍的投資金額與住宿率沒有讀到。'),
+ 'co-living': dict(markets=['TW', 'GB'], queries=['玖樓 共生公寓 房間數 出租率 平均月租 營收 管理戶數 2025', '共生公寓 台北 整棟 房間 月租 入住率 玖樓 9floor 幾間房 老屋改造 投資 萬'], date=D, found=True),
+ 'townhouse-split-rental': dict(markets=['TW', 'GB'], queries=['透天厝 分層出租 一樓店面 樓上套房 月租 總價 投報率 實例', '透天房屋 1樓店面 2樓 3樓 分別出租 每月租金 判決'], date=D, found=True, note='沒有找到同一棟透天逐層租金都公開的案例，只找到頂樓單獨出租的判決。'),
+ 'self-service-lockers': dict(markets=['TW', 'JP'], queries=['車站 自動寄物櫃 標租 權利金 決標 每月 台鐵 捷運', '智慧寄物櫃 電子鎖置物櫃 設備價格 一組 格 萬元 採購 決標金額'], date=D, found=True, note='標租權利金與櫃體單價都沒有查到。'),
+ 'shared-studio': dict(markets=['TW', 'US'], queries=['共享工作室 美甲 美睫 分租 隔間 裝潢費 房東 判決 轉租 工作室 月租 二房東 台北'], date=D, found=True),
+}

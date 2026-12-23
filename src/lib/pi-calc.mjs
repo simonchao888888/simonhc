@@ -32,6 +32,12 @@ export function costTotals(sc) {
   return { fixed, variable, total: fixed + variable };
 }
 
+/** 成本中已提列的本金回收（折舊、汰換、攤提、跌價）：算回本期時要加回，否則本金被扣兩次 */
+export function recoveredCapital(sc) {
+  if (!sc.depreciationIncluded) return 0;
+  return sum((sc.costs || []).filter((c) => /折舊|汰換|攤提|換新|本金回收|價下跌/.test(c.k)).map((c) => c.v));
+}
+
 /** 所得稅估算（年）。回傳 null 代表稅制待查證，不估。 */
 export function taxOf(sc, netPre, m = DEFAULT_MARGINAL) {
   const t = sc.tax || { model: 'unknown' };
@@ -70,13 +76,15 @@ export function metrics(entry, opts = {}) {
   const nhiBase = sc.tax?.model === 'dividend' ? sc.gross * (sc.tax.taxableShare ?? 1) : sc.gross;
   const nhi = sc.nhi ? Math.min(nhiBase, NHI_CAP) * NHI_RATE : 0;
   const netAfter = tax == null ? null : netPre - tax - nhi;
-  const yieldPre = sc.capital > 0 ? netPre / sc.capital : null;
+  // 非資本驅動型（內容、軟體、授權、年金等）投入很小，除出來的收益率沒有比較意義，一律不給
+  const yieldPre = sc.capital > 0 && !sc.nonCapital ? netPre / sc.capital : null;
   // 本金會隨時間耗盡的資產（設備、裝修），若成本中未提列折舊，收益率需扣掉「本金回收」才不會高估
   const depr = !sc.principalRetained && !sc.depreciationIncluded && sc.years && sc.capital > 0 ? sc.capital / sc.years : 0;
-  const yieldEcon = sc.capital > 0 ? (netPre - depr) / sc.capital : null;
+  const yieldEcon = sc.capital > 0 && !sc.nonCapital ? (netPre - depr) / sc.capital : null;
   const cse = sc.capital > 0 && !sc.nonCapital ? (netPre / sc.capital) * 1e6 : null;
   const basisNet = netAfter ?? netPre;
-  const payback = sc.principalRetained ? null : basisNet > 0 ? sc.capital / basisNet : Infinity;
+  const recovered = recoveredCapital(sc);
+  const payback = sc.principalRetained || sc.nonCapital ? null : basisNet > 0 ? sc.capital / (basisNet + recovered) : Infinity;
   const varRatio = sc.gross > 0 ? ct.variable / sc.gross : 0;
   const breakevenGross = varRatio < 1 ? ct.fixed / (1 - varRatio) : null;
   const yearHours = entry.monthlyHours * 12;
@@ -162,7 +170,7 @@ export function replOf(e) {
     time: [hoursScore(e.monthlyHours), `每月管理約 ${e.monthlyHours} 小時`],
     marginal: o.marginal || MARGINAL[cat] || [3, '依分類規則'],
     market: o.market || MARKET[cat] || [3, '依分類規則'],
-    scale: [scaleS, capS == null ? `資金門檻待查證；專業門檻 ${e.skill}/5` : `最低資金 ${fmtMoney(e.minCapital.v)}、專業門檻 ${e.skill}/5`],
+    scale: [scaleS, capS == null ? `最低資金未揭露；專業門檻 ${e.skill}/5` : `最低資金 ${fmtMoney(e.minCapital.v)}、專業門檻 ${e.skill}/5`],
   };
   const parts = Object.keys(REPL_WEIGHTS).map((k) => ({ k, label: REPL_LABELS[k], w: REPL_WEIGHTS[k], score: P[k][0], pts: P[k][0] * 20, why: P[k][1], pending: k === 'scale' && capS == null }));
   return { parts, score: sum(parts.map((p) => p.pts * p.w)), capital: e.rciCapital, system: e.rciSystem };
@@ -173,7 +181,7 @@ export function scenarios(e, mt) {
   const sc = e.scenario; if (!sc) return null;
   const ct = costTotals(sc), vr = sc.gross > 0 ? ct.variable / sc.gross : 0, depr = mt.depr || 0;
   const netAt = (g) => g - ct.fixed - vr * g;
-  const mk = (k, label, g, basis, assumed) => { const net = netAt(g); return { k, label, gross: g, net, econ: sc.capital > 0 ? (net - depr) / sc.capital : null, basis, assumed }; };
+  const mk = (k, label, g, basis, assumed) => { const net = netAt(g); return { k, label, gross: g, net, econ: sc.capital > 0 && !sc.nonCapital ? (net - depr) / sc.capital : null, basis, assumed }; };
   const drop = e.stress?.drop ?? 0.3, up = e.upside;
   return [mk('bear', '悲觀', sc.gross * (1 - drop), e.stress?.label || '收入下降 30%', !e.stress?.label),
     mk('base', '基準', sc.gross, sc.grossBasis, !sc.anchored),
@@ -182,7 +190,7 @@ export function scenarios(e, mt) {
 /** 累積現金流：本金會耗盡的資產從 −本金起算（看回本年）；本金仍在者只累計收入 */
 export function cumulative(e, mt) {
   const sc = e.scenario; if (!sc || sc.nonCapital) return null;
-  const N = sc.principalRetained ? 10 : Math.min(25, sc.years || 15), base = mt.netAfter ?? mt.netPre, bear = mt.stressedNet - (mt.netPre - base);
+  const N = sc.principalRetained ? 10 : Math.min(25, sc.years || 15), base = (mt.netAfter ?? mt.netPre) + recoveredCapital(sc), bear = mt.stressedNet - (mt.netPre - base);
   const start = sc.principalRetained ? 0 : -sc.capital, pts = (v) => Array.from({ length: N + 1 }, (_, y) => [y, start + v * y]);
   return { N, retained: !!sc.principalRetained, base: pts(base), bear: pts(bear), payback: sc.principalRetained ? null : base > 0 ? sc.capital / base : null };
 }

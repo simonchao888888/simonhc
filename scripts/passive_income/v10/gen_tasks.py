@@ -34,12 +34,13 @@ for c in cands:
         intl_searched=bool(sl) and not sl.get('pending'), intl_2markets=bool(sl) and len(sl.get('markets', [])) >= 2, intl_cases=gc_by.get(c['id'], 0) > 0,
         image=e['id'] in audit and audit[e['id']]['audit_status'] in ('PASS', 'GENERIC'),
         depth_1500=None if chars is None else chars >= 1500,
+        exit_plan=len(e.get('exit') or '') >= 40, scenario=bool(e.get('scenario')), scenario_or_reason=bool(e.get('scenario') or e.get('missing')),
         not_reviewed_flag=True,
     )
     t['checks'] = ck; t['page_chars'] = chars; t['source_count'] = len(s_ok); t['evidence_count'] = evidence; t['intl_cases'] = gc_by.get(c['id'], 0); t['credibility'] = e.get('credibility')
-    HARD = ['sources_ge2', 'evidence_ge1', 'sources_have_url_date', 'stress_test', 'faq', 'pros_cons', 'law_tax', 'model_or_na', 'image']
+    HARD = ['sources_ge2', 'evidence_ge1', 'sources_have_url_date', 'stress_test', 'faq', 'pros_cons', 'law_tax', 'model_or_na', 'image', 'exit_plan', 'scenario_or_reason']
     t['missing'] = [k for k in HARD if not ck[k]] + (['depth_1500'] if ck['depth_1500'] is False else [])
-    t['warnings'] = [k for k in ('sources_target6', 'evidence_target3', 'steps', 'min_capital_known', 'intl_searched', 'intl_2markets', 'intl_cases', 'failures') if not ck[k]]
+    t['warnings'] = [k for k in ('sources_target6', 'evidence_target3', 'steps', 'min_capital_known', 'scenario', 'intl_searched', 'intl_2markets', 'intl_cases', 'failures') if not ck[k]]
     t['status'] = 'QA_FAILED' if t['missing'] else ('BLOCKED' if not ck['intl_searched'] else 'HUMAN_REVIEW_REQUIRED')
     if t['status'] == 'BLOCKED': t['blocker'] = '國際市場搜尋待補（本輪 WebSearch 額度用盡）'
     tasks.append(t)
