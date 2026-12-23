@@ -343,9 +343,11 @@ const MUSIC_LIST = [
 const MUSIC = Object.fromEntries(MUSIC_LIST.map(([id, n, cat, bpm, p, k, d, b, t]) => [id, { n, cat, bpm, p, k, d, b, t }]));
 const MUSIC_CATS = [...new Set(MUSIC_LIST.map((x) => x[2]))];
 function seedOf(s) { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; }
+const barsOf = (m) => Math.max(8, Math.min(24, Math.round(m.bpm / 32) * 4)); // 每首約 30 秒，取整數個 4 小節
+const musicSec = (id) => barsOf(MUSIC[id]) * 240 / MUSIC[id].bpm; // 音檔尾端多留 0.05 秒，循環要接在這裡拍子才不會跑掉
 async function genMusic(id) {
   const m = MUSIC[id]; if (!m || !OAC) return null;
-  const beat = 60 / m.bpm, bar = beat * 4, bars = Math.max(8, Math.min(24, Math.round(30 / bar / 4) * 4)), dur = bars * bar;
+  const beat = 60 / m.bpm, bar = beat * 4, bars = barsOf(m), dur = bars * bar;
   const oc = new OAC(2, Math.ceil(SR * (dur + .05)), SR), nb = noiseBuf(oc, 1), r = rng(seedOf(id));
   const comp = oc.createDynamicsCompressor(); comp.threshold.value = -16; comp.ratio.value = 4; comp.connect(oc.destination);
   const master = oc.createGain(); master.gain.value = .6; master.connect(comp);
@@ -410,5 +412,5 @@ async function decodeFile(file) {
   return new Promise((res, rej) => { const p = oc.decodeAudioData(buf, res, rej); if (p && p.then) p.then(res, rej); });
 }
 
-window.HLM = { TRANS, RANDOM, composeTrans, OUTROS, TAPS, drawOutro, SFX, genSfx, MUSIC, MUSIC_CATS, genMusic, decodeFile };
+window.HLM = { TRANS, RANDOM, composeTrans, OUTROS, TAPS, drawOutro, SFX, genSfx, MUSIC, MUSIC_CATS, genMusic, musicSec, decodeFile };
 })();

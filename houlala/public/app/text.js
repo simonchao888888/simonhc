@@ -136,7 +136,7 @@ function lines(cs, { max = 14, gap = .5 } = {}) {
 }
 /* 字幕的顯示時間：開頭提早一點點，結尾延到下一句前（最多 0.3 秒），避免閃爍 */
 function pad(ls) { ls.forEach((x, i) => { const nx = ls[i + 1]; x.s = Math.max(0, x.s - .04); x.e = nx ? Math.min(Math.max(x.e, x.s + .4), Math.max(x.s + .2, nx.s - .04)) : Math.max(x.e + .15, x.s + .4); if (nx && nx.s - x.e > .04 && nx.s - x.e < .35) x.e = nx.s - .04; }); return ls; }
-const pack = (cs) => cs.map((x) => [x.c, r2(x.s), r2(x.e)]);
+const pack = (cs) => cs.map((x) => (x.q ? [x.c, r2(x.s), r2(x.e), 1] : [x.c, r2(x.s), r2(x.e)])); // 第 4 格 1＝時間是估的（本機辨識沒有逐字時間）
 
 /* 內建詞庫：辨識時當提示，也用來把同音錯字換回來。使用者可在「字幕」分頁修改
    只放聽錯機會高、又不容易誤傷一般用語的詞（買方／賣方、公證／公正、收付／首付這類音近但都常用的不放） */
