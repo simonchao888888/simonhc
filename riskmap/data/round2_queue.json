@@ -2074,9 +2074,12 @@
    "date": "2016-08-12",
    "cause": "玩火",
    "deaths": 2,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "unclear",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-T16H21E1",
@@ -2135,9 +2138,12 @@
    "date": "2015-01-14",
    "cause": "電氣",
    "deaths": 2,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-G15D06C1",
@@ -2180,9 +2186,12 @@
    "date": "2015-10-22",
    "cause": "其他",
    "deaths": 2,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-H15B26A1",
@@ -2193,9 +2202,12 @@
    "date": "2015-02-26",
    "cause": "遺留火種",
    "deaths": 4,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-H15F27V1",
@@ -2206,9 +2218,12 @@
    "date": "2015-06-27",
    "cause": "其他",
    "deaths": 4,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "unclear",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-I15D23E1",
@@ -2219,9 +2234,12 @@
    "date": "2015-04-23",
    "cause": "電氣",
    "deaths": 2,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-I15G25R1",
@@ -2232,9 +2250,12 @@
    "date": "2015-07-25",
    "cause": "電氣",
    "deaths": 2,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-I15I12E1",
@@ -2245,9 +2266,12 @@
    "date": "2015-09-12",
    "cause": "其他",
    "deaths": 2,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-K15A27V1",
@@ -2258,9 +2282,12 @@
    "date": "2015-01-27",
    "cause": "電氣",
    "deaths": 2,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-K15D24E1",
@@ -2271,9 +2298,12 @@
    "date": "2015-04-24",
    "cause": "不明",
    "deaths": 2,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-K15L27E1",
@@ -2284,9 +2314,12 @@
    "date": "2015-12-27",
    "cause": "祭祀燈燭",
    "deaths": 8,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-P15F02P1",
@@ -2297,9 +2330,12 @@
    "date": "2015-06-02",
    "cause": "電氣",
    "deaths": 2,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-U15B12B1",
@@ -2310,9 +2346,12 @@
    "date": "2015-02-12",
    "cause": "菸蒂",
    "deaths": 3,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-U15I01L1",
@@ -2323,9 +2362,12 @@
    "date": "2015-09-01",
    "cause": "玩火",
    "deaths": 2,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-A24B15D1",
@@ -2336,9 +2378,12 @@
    "date": "2024-02-15",
    "cause": "菸蒂",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-A24F16E1",
@@ -2349,9 +2394,12 @@
    "date": "2024-06-16",
    "cause": "電氣",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-A24J07A1",
@@ -2362,9 +2410,12 @@
    "date": "2024-10-07",
    "cause": "菸蒂",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-A24K09N1",
@@ -2375,9 +2426,12 @@
    "date": "2024-11-09",
    "cause": "瓦斯",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-A24K24O1",
@@ -2388,9 +2442,12 @@
    "date": "2024-11-24",
    "cause": "爐火",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-A24L01E1",
@@ -2401,9 +2458,12 @@
    "date": "2024-12-01",
    "cause": "電氣",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-B24B12O1",
@@ -2414,9 +2474,12 @@
    "date": "2024-02-12",
    "cause": "菸蒂",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-B24D03X1",
@@ -2427,9 +2490,12 @@
    "date": "2024-04-03",
    "cause": "遺留火種",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-B24F05X1",
@@ -2440,9 +2506,12 @@
    "date": "2024-06-05",
    "cause": "其他",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-B24G04J1",
@@ -2453,9 +2522,12 @@
    "date": "2024-07-04",
    "cause": "遺留火種",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-B24G30V1",
@@ -2466,9 +2538,12 @@
    "date": "2024-07-30",
    "cause": "爐火",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-B24H10W1",
@@ -2479,9 +2554,12 @@
    "date": "2024-08-10",
    "cause": "縱火",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-B24J23G1",
@@ -2492,9 +2570,12 @@
    "date": "2024-10-23",
    "cause": "菸蒂",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-B24K14I1",
@@ -2505,9 +2586,12 @@
    "date": "2024-11-14",
    "cause": "電氣",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-C24A02P1",
@@ -2518,9 +2602,12 @@
    "date": "2024-01-02",
    "cause": "電氣",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-C24H11V1",
@@ -2531,9 +2618,12 @@
    "date": "2024-08-11",
    "cause": "電氣",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-E24A10E2",
@@ -2544,9 +2634,12 @@
    "date": "2024-01-10",
    "cause": "電氣",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-E24A29C1",
@@ -2557,9 +2650,12 @@
    "date": "2024-01-29",
    "cause": "遺留火種",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-E24D09I1",
@@ -2570,9 +2666,12 @@
    "date": "2024-04-09",
    "cause": "縱火",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-E24D23N1",
@@ -2583,9 +2682,12 @@
    "date": "2024-04-23",
    "cause": "電氣",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-E24G06Q2",
@@ -2596,9 +2698,12 @@
    "date": "2024-07-06",
    "cause": "電氣",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-E24J19A1",
@@ -2609,9 +2714,12 @@
    "date": "2024-10-19",
    "cause": "菸蒂",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-E24J30B2",
@@ -2622,9 +2730,12 @@
    "date": "2024-10-30",
    "cause": "菸蒂",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-E24K01H1",
@@ -2635,9 +2746,12 @@
    "date": "2024-11-01",
    "cause": "瓦斯",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-E24K30V2",
@@ -2648,9 +2762,12 @@
    "date": "2024-11-30",
    "cause": "電氣",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-F24C21A1",
@@ -2661,9 +2778,12 @@
    "date": "2024-03-21",
    "cause": "電氣",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-G24B14I1",
@@ -2674,9 +2794,12 @@
    "date": "2024-02-14",
    "cause": "電氣",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-G24B28Q1",
@@ -2687,9 +2810,12 @@
    "date": "2024-02-28",
    "cause": "菸蒂",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-G24C08M1",
@@ -2700,9 +2826,12 @@
    "date": "2024-03-08",
    "cause": "電氣",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-G24G01L1",
@@ -2713,9 +2842,12 @@
    "date": "2024-07-01",
    "cause": "遺留火種",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-H24A06U1",
@@ -2726,9 +2858,12 @@
    "date": "2024-01-06",
    "cause": "電氣",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-H24A23K1",
@@ -2739,9 +2874,12 @@
    "date": "2024-01-23",
    "cause": "電氣",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-H24B11S2",
@@ -2752,9 +2890,12 @@
    "date": "2024-02-11",
    "cause": "電氣",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-H24B15X1",
@@ -2765,9 +2906,12 @@
    "date": "2024-02-15",
    "cause": "電氣",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-H24B23O1",
@@ -2778,9 +2922,12 @@
    "date": "2024-02-23",
    "cause": "電氣",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-H24E04K1",
@@ -2791,9 +2938,12 @@
    "date": "2024-05-04",
    "cause": "電氣",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-H24E17H1",
@@ -2804,9 +2954,12 @@
    "date": "2024-05-17",
    "cause": "遺留火種",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-H24G16S1",
@@ -2817,9 +2970,12 @@
    "date": "2024-07-16",
    "cause": "電氣",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-H24H09B1",
@@ -2830,9 +2986,12 @@
    "date": "2024-08-09",
    "cause": "菸蒂",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-H24H22C1",
@@ -2843,9 +3002,12 @@
    "date": "2024-08-22",
    "cause": "電氣",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-H24I18G1",
@@ -2856,9 +3018,12 @@
    "date": "2024-09-18",
    "cause": "遺留火種",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-H24K11F1",
@@ -2869,9 +3034,12 @@
    "date": "2024-11-11",
    "cause": "遺留火種",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-H24K19G1",
@@ -2882,9 +3050,12 @@
    "date": "2024-11-19",
    "cause": "菸蒂",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-H24L15O1",
@@ -2895,9 +3066,12 @@
    "date": "2024-12-15",
    "cause": "縱火",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-H24L24P1",
@@ -2908,9 +3082,12 @@
    "date": "2024-12-24",
    "cause": "遺留火種",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-H24L31N1",
@@ -2921,9 +3098,12 @@
    "date": "2024-12-31",
    "cause": "電氣",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-I24A05R1",
@@ -2934,9 +3114,12 @@
    "date": "2024-01-05",
    "cause": "電氣",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-I24D12L1",
@@ -2947,9 +3130,12 @@
    "date": "2024-04-12",
    "cause": "瓦斯",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-I24G02X1",
@@ -2960,9 +3146,12 @@
    "date": "2024-07-02",
    "cause": "電氣",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "unclear",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-I24I08X1",
@@ -2973,9 +3162,12 @@
    "date": "2024-09-08",
    "cause": "電氣",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-I24K14S3",
@@ -2986,9 +3178,12 @@
    "date": "2024-11-14",
    "cause": "縱火",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-J24I16T1",
@@ -2999,9 +3194,12 @@
    "date": "2024-09-16",
    "cause": "遺留火種",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-M24A27G1",
@@ -3012,9 +3210,12 @@
    "date": "2024-01-27",
    "cause": "縱火",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-M24C07H1",
@@ -3025,9 +3226,12 @@
    "date": "2024-03-07",
    "cause": "菸蒂",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-M24D01B1",
@@ -3038,9 +3242,12 @@
    "date": "2024-04-01",
    "cause": "縱火",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-M24D24E1",
@@ -3051,9 +3258,12 @@
    "date": "2024-04-24",
    "cause": "電氣",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-M24E06J1",
@@ -3064,9 +3274,12 @@
    "date": "2024-05-06",
    "cause": "遺留火種",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-M24E30N2",
@@ -3077,9 +3290,12 @@
    "date": "2024-05-30",
    "cause": "縱火",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-M24I18R1",
@@ -3090,9 +3306,12 @@
    "date": "2024-09-18",
    "cause": "菸蒂",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-S24C17K2",
@@ -3103,9 +3322,12 @@
    "date": "2024-03-17",
    "cause": "施工",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "unclear",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-S24E09J1",
@@ -3116,9 +3338,12 @@
    "date": "2024-05-09",
    "cause": "瓦斯",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-S24G23A1",
@@ -3129,9 +3354,12 @@
    "date": "2024-07-23",
    "cause": "電氣",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-S24K09V1",
@@ -3142,9 +3370,12 @@
    "date": "2024-11-09",
    "cause": "菸蒂",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-S24K11E1",
@@ -3155,9 +3386,12 @@
    "date": "2024-11-11",
    "cause": "其他",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-T24F05R1",
@@ -3168,9 +3402,12 @@
    "date": "2024-06-05",
    "cause": "電氣",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-T24F12L1",
@@ -3181,9 +3418,12 @@
    "date": "2024-06-12",
    "cause": "電氣",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-T24F15L1",
@@ -3194,9 +3434,12 @@
    "date": "2024-06-15",
    "cause": "電氣",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019b",
-   "claimed_at": "2026-12-23T21:06:46+08:00"
+   "claimed_at": "2026-12-23T21:06:46+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-A23C10G1",
@@ -3207,9 +3450,12 @@
    "date": "2023-03-10",
    "cause": "爐火",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019b",
-   "claimed_at": "2026-12-23T21:06:46+08:00"
+   "claimed_at": "2026-12-23T21:06:46+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-A23F06C1",
@@ -3220,9 +3466,12 @@
    "date": "2023-06-06",
    "cause": "電氣",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019b",
-   "claimed_at": "2026-12-23T21:06:46+08:00"
+   "claimed_at": "2026-12-23T21:06:46+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-A23F10J1",
@@ -3233,9 +3482,12 @@
    "date": "2023-06-10",
    "cause": "電氣",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019b",
-   "claimed_at": "2026-12-23T21:06:46+08:00"
+   "claimed_at": "2026-12-23T21:06:46+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-A23G09X1",
@@ -3246,9 +3498,12 @@
    "date": "2023-07-09",
    "cause": "菸蒂",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019b",
-   "claimed_at": "2026-12-23T21:06:46+08:00"
+   "claimed_at": "2026-12-23T21:06:46+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-A23I09Q1",
@@ -3259,9 +3514,12 @@
    "date": "2023-09-09",
    "cause": "電氣",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019b",
-   "claimed_at": "2026-12-23T21:06:46+08:00"
+   "claimed_at": "2026-12-23T21:06:46+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-A23K03J1",
@@ -3272,9 +3530,12 @@
    "date": "2023-11-03",
    "cause": "電氣",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019b",
-   "claimed_at": "2026-12-23T21:06:46+08:00"
+   "claimed_at": "2026-12-23T21:06:46+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-A23L13L1",
@@ -3285,9 +3546,12 @@
    "date": "2023-12-13",
    "cause": "電氣",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019b",
-   "claimed_at": "2026-12-23T21:06:46+08:00"
+   "claimed_at": "2026-12-23T21:06:46+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-B23A03E1",
@@ -3298,9 +3562,12 @@
    "date": "2023-01-03",
    "cause": "電氣",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019b",
-   "claimed_at": "2026-12-23T21:06:46+08:00"
+   "claimed_at": "2026-12-23T21:06:46+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-B23A26J1",
@@ -3311,9 +3578,12 @@
    "date": "2023-01-26",
    "cause": "電氣",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019b",
-   "claimed_at": "2026-12-23T21:06:46+08:00"
+   "claimed_at": "2026-12-23T21:06:46+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-B23C27L2",
@@ -3324,9 +3594,12 @@
    "date": "2023-03-27",
    "cause": "遺留火種",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019b",
-   "claimed_at": "2026-12-23T21:06:46+08:00"
+   "claimed_at": "2026-12-23T21:06:46+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-B23I08I1",
@@ -3337,9 +3610,12 @@
    "date": "2023-09-08",
    "cause": "爐火",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019b",
-   "claimed_at": "2026-12-23T21:06:46+08:00"
+   "claimed_at": "2026-12-23T21:06:46+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-B23L30P1",
@@ -3350,9 +3626,12 @@
    "date": "2023-12-30",
    "cause": "電氣",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019b",
-   "claimed_at": "2026-12-23T21:06:46+08:00"
+   "claimed_at": "2026-12-23T21:06:46+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-C23D04D1",
@@ -3363,9 +3642,12 @@
    "date": "2023-04-04",
    "cause": "電氣",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019b",
-   "claimed_at": "2026-12-23T21:06:46+08:00"
+   "claimed_at": "2026-12-23T21:06:46+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-C23K23I1",
@@ -3376,9 +3658,12 @@
    "date": "2023-11-23",
    "cause": "爐火",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019b",
-   "claimed_at": "2026-12-23T21:06:46+08:00"
+   "claimed_at": "2026-12-23T21:06:46+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-E23A24B2",
@@ -3389,9 +3674,12 @@
    "date": "2023-01-24",
    "cause": "遺留火種",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019b",
-   "claimed_at": "2026-12-23T21:06:46+08:00"
+   "claimed_at": "2026-12-23T21:06:46+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-E23A26T1",
@@ -3402,9 +3690,12 @@
    "date": "2023-01-26",
    "cause": "電氣",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019b",
-   "claimed_at": "2026-12-23T21:06:46+08:00"
+   "claimed_at": "2026-12-23T21:06:46+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-E23A28E1",
@@ -3415,9 +3706,12 @@
    "date": "2023-01-28",
    "cause": "菸蒂",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019b",
-   "claimed_at": "2026-12-23T21:06:46+08:00"
+   "claimed_at": "2026-12-23T21:06:46+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-E23B20H1",
@@ -3428,9 +3722,12 @@
    "date": "2023-02-20",
    "cause": "爐火",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019b",
-   "claimed_at": "2026-12-23T21:06:46+08:00"
+   "claimed_at": "2026-12-23T21:06:46+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-E23C28Q1",
@@ -3441,9 +3738,12 @@
    "date": "2023-03-28",
    "cause": "菸蒂",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019b",
-   "claimed_at": "2026-12-23T21:06:46+08:00"
+   "claimed_at": "2026-12-23T21:06:46+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-E23F04L2",
@@ -3454,9 +3754,12 @@
    "date": "2023-06-04",
    "cause": "電氣",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019b",
-   "claimed_at": "2026-12-23T21:06:46+08:00"
+   "claimed_at": "2026-12-23T21:06:46+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-E23F07S1",
@@ -3467,9 +3770,12 @@
    "date": "2023-06-07",
    "cause": "電氣",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019b",
-   "claimed_at": "2026-12-23T21:06:46+08:00"
+   "claimed_at": "2026-12-23T21:06:46+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-E23G14A1",
@@ -3480,9 +3786,12 @@
    "date": "2023-07-14",
    "cause": "電氣",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019b",
-   "claimed_at": "2026-12-23T21:06:46+08:00"
+   "claimed_at": "2026-12-23T21:06:46+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-E23G24S1",
@@ -3493,9 +3802,12 @@
    "date": "2023-07-24",
    "cause": "縱火",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019b",
-   "claimed_at": "2026-12-23T21:06:46+08:00"
+   "claimed_at": "2026-12-23T21:06:46+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-E23K16L3",
@@ -3506,9 +3818,12 @@
    "date": "2023-11-16",
    "cause": "電氣",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019b",
-   "claimed_at": "2026-12-23T21:06:46+08:00"
+   "claimed_at": "2026-12-23T21:06:46+08:00",
+   "result": "unclear",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-E23K17E1",
@@ -3519,9 +3834,12 @@
    "date": "2023-11-17",
    "cause": "遺留火種",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019b",
-   "claimed_at": "2026-12-23T21:06:46+08:00"
+   "claimed_at": "2026-12-23T21:06:46+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-E23L01K1",
@@ -3532,9 +3850,12 @@
    "date": "2023-12-01",
    "cause": "爐火",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019b",
-   "claimed_at": "2026-12-23T21:06:46+08:00"
+   "claimed_at": "2026-12-23T21:06:46+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-E23L21N1",
@@ -3545,9 +3866,12 @@
    "date": "2023-12-21",
    "cause": "電氣",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019b",
-   "claimed_at": "2026-12-23T21:06:46+08:00"
+   "claimed_at": "2026-12-23T21:06:46+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-F23D22W1",
@@ -3558,9 +3882,12 @@
    "date": "2023-04-22",
    "cause": "電氣",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019b",
-   "claimed_at": "2026-12-23T21:06:46+08:00"
+   "claimed_at": "2026-12-23T21:06:46+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-F23J01F1",
@@ -3571,9 +3898,12 @@
    "date": "2023-10-01",
    "cause": "電氣",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019b",
-   "claimed_at": "2026-12-23T21:06:46+08:00"
+   "claimed_at": "2026-12-23T21:06:46+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-G23F30S1",
@@ -3584,9 +3914,12 @@
    "date": "2023-06-30",
    "cause": "菸蒂",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019b",
-   "claimed_at": "2026-12-23T21:06:46+08:00"
+   "claimed_at": "2026-12-23T21:06:46+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-G23J28W1",
@@ -3597,9 +3930,12 @@
    "date": "2023-10-28",
    "cause": "菸蒂",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019b",
-   "claimed_at": "2026-12-23T21:06:46+08:00"
+   "claimed_at": "2026-12-23T21:06:46+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-H23B15M1",
@@ -3610,9 +3946,12 @@
    "date": "2023-02-15",
    "cause": "遺留火種",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019b",
-   "claimed_at": "2026-12-23T21:06:46+08:00"
+   "claimed_at": "2026-12-23T21:06:46+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-H23D03R1",
@@ -3623,9 +3962,12 @@
    "date": "2023-04-03",
    "cause": "爐火",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019b",
-   "claimed_at": "2026-12-23T21:06:46+08:00"
+   "claimed_at": "2026-12-23T21:06:46+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-H23D30A1",
@@ -3636,9 +3978,12 @@
    "date": "2023-04-30",
    "cause": "電氣",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019b",
-   "claimed_at": "2026-12-23T21:06:46+08:00"
+   "claimed_at": "2026-12-23T21:06:46+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-H23E10C1",
@@ -3649,9 +3994,12 @@
    "date": "2023-05-10",
    "cause": "縱火",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019b",
-   "claimed_at": "2026-12-23T21:06:46+08:00"
+   "claimed_at": "2026-12-23T21:06:46+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-H23E10Q1",
@@ -3662,9 +4010,12 @@
    "date": "2023-05-10",
    "cause": "爐火",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019b",
-   "claimed_at": "2026-12-23T21:06:46+08:00"
+   "claimed_at": "2026-12-23T21:06:46+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-H23F10A1",
@@ -3675,9 +4026,12 @@
    "date": "2023-06-10",
    "cause": "電氣",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019b",
-   "claimed_at": "2026-12-23T21:06:46+08:00"
+   "claimed_at": "2026-12-23T21:06:46+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-H23F17G1",
@@ -3688,9 +4042,12 @@
    "date": "2023-06-17",
    "cause": "電氣",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019b",
-   "claimed_at": "2026-12-23T21:06:46+08:00"
+   "claimed_at": "2026-12-23T21:06:46+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-H23F25O1",
@@ -3701,9 +4058,12 @@
    "date": "2023-06-25",
    "cause": "縱火",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019b",
-   "claimed_at": "2026-12-23T21:06:46+08:00"
+   "claimed_at": "2026-12-23T21:06:46+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-H23G01N1",
@@ -3714,9 +4074,12 @@
    "date": "2023-07-01",
    "cause": "電氣",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019b",
-   "claimed_at": "2026-12-23T21:06:46+08:00"
+   "claimed_at": "2026-12-23T21:06:46+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-H23H18V2",
@@ -3727,9 +4090,12 @@
    "date": "2023-08-18",
    "cause": "菸蒂",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019b",
-   "claimed_at": "2026-12-23T21:06:46+08:00"
+   "claimed_at": "2026-12-23T21:06:46+08:00",
+   "result": "unclear",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-H23I12Q1",
@@ -3740,9 +4106,12 @@
    "date": "2023-09-12",
    "cause": "遺留火種",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019b",
-   "claimed_at": "2026-12-23T21:06:46+08:00"
+   "claimed_at": "2026-12-23T21:06:46+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-H23J16X1",
@@ -3753,9 +4122,12 @@
    "date": "2023-10-16",
    "cause": "菸蒂",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019b",
-   "claimed_at": "2026-12-23T21:06:46+08:00"
+   "claimed_at": "2026-12-23T21:06:46+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-I23B05R1",
@@ -3766,9 +4138,12 @@
    "date": "2023-02-05",
    "cause": "爐火",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019b",
-   "claimed_at": "2026-12-23T21:06:46+08:00"
+   "claimed_at": "2026-12-23T21:06:46+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-I23B07J1",
@@ -3779,9 +4154,12 @@
    "date": "2023-02-07",
    "cause": "縱火",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019b",
-   "claimed_at": "2026-12-23T21:06:46+08:00"
+   "claimed_at": "2026-12-23T21:06:46+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-I23B26K1",
@@ -3792,9 +4170,12 @@
    "date": "2023-02-26",
    "cause": "電氣",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019b",
-   "claimed_at": "2026-12-23T21:06:46+08:00"
+   "claimed_at": "2026-12-23T21:06:46+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-I23C06N1",
@@ -3805,9 +4186,12 @@
    "date": "2023-03-06",
    "cause": "遺留火種",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019b",
-   "claimed_at": "2026-12-23T21:06:46+08:00"
+   "claimed_at": "2026-12-23T21:06:46+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-I23C23F1",
@@ -3818,9 +4202,12 @@
    "date": "2023-03-23",
    "cause": "縱火",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019b",
-   "claimed_at": "2026-12-23T21:06:46+08:00"
+   "claimed_at": "2026-12-23T21:06:46+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-I23D09C1",
@@ -3831,9 +4218,12 @@
    "date": "2023-04-09",
    "cause": "電氣",
    "deaths": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019b",
-   "claimed_at": "2026-12-23T21:06:46+08:00"
+   "claimed_at": "2026-12-23T21:06:46+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-I23D21W1",
@@ -3844,9 +4234,12 @@
    "date": "2023-04-21",
    "cause": "電氣",
    "deaths": 1,
-   "status": "claimed",
-   "claimed_by": "1223-1515-main",
-   "claimed_at": "2026-12-23T16:30:07+08:00"
+   "status": "done",
+   "claimed_by": "1223-2019c",
+   "claimed_at": "2026-12-23T21:33:25+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-23T21:40:47+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-I23E11U2",
@@ -3857,9 +4250,12 @@
    "date": "2023-05-11",
    "cause": "電氣",
    "deaths": 1,
-   "status": "claimed",
-   "claimed_by": "1223-1515-main",
-   "claimed_at": "2026-12-23T16:30:07+08:00"
+   "status": "done",
+   "claimed_by": "1223-2019c",
+   "claimed_at": "2026-12-23T21:33:25+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-23T21:40:47+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-I23F20K1",
@@ -3870,9 +4266,12 @@
    "date": "2023-06-20",
    "cause": "電氣",
    "deaths": 1,
-   "status": "claimed",
-   "claimed_by": "1223-1515-main",
-   "claimed_at": "2026-12-23T16:30:07+08:00"
+   "status": "done",
+   "claimed_by": "1223-2019c",
+   "claimed_at": "2026-12-23T21:33:25+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-23T21:40:47+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-I23H11D1",
@@ -3883,9 +4282,12 @@
    "date": "2023-08-11",
    "cause": "電氣",
    "deaths": 1,
-   "status": "claimed",
-   "claimed_by": "1223-1515-main",
-   "claimed_at": "2026-12-23T16:30:07+08:00"
+   "status": "done",
+   "claimed_by": "1223-2019c",
+   "claimed_at": "2026-12-23T21:33:25+08:00",
+   "result": "unclear",
+   "done_at": "2026-12-23T21:40:47+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-I23I05P1",
@@ -3896,9 +4298,12 @@
    "date": "2023-09-05",
    "cause": "祭祀燈燭",
    "deaths": 1,
-   "status": "claimed",
-   "claimed_by": "1223-1515-main",
-   "claimed_at": "2026-12-23T16:30:07+08:00"
+   "status": "done",
+   "claimed_by": "1223-2019c",
+   "claimed_at": "2026-12-23T21:33:25+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-23T21:40:47+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-I23K08C1",
@@ -3909,9 +4314,12 @@
    "date": "2023-11-08",
    "cause": "遺留火種",
    "deaths": 1,
-   "status": "claimed",
-   "claimed_by": "1223-1515-main",
-   "claimed_at": "2026-12-23T16:30:07+08:00"
+   "status": "done",
+   "claimed_by": "1223-2019c",
+   "claimed_at": "2026-12-23T21:33:25+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:40:47+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-I23L04S1",
@@ -3922,9 +4330,12 @@
    "date": "2023-12-04",
    "cause": "電氣",
    "deaths": 1,
-   "status": "claimed",
-   "claimed_by": "1223-1515-main",
-   "claimed_at": "2026-12-23T16:30:07+08:00"
+   "status": "done",
+   "claimed_by": "1223-2019c",
+   "claimed_at": "2026-12-23T21:33:25+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:40:47+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-I23L26Q1",
@@ -3935,9 +4346,12 @@
    "date": "2023-12-26",
    "cause": "其他",
    "deaths": 1,
-   "status": "claimed",
-   "claimed_by": "1223-1515-main",
-   "claimed_at": "2026-12-23T16:30:07+08:00"
+   "status": "done",
+   "claimed_by": "1223-2019c",
+   "claimed_at": "2026-12-23T21:33:25+08:00",
+   "result": "unclear",
+   "done_at": "2026-12-23T21:40:47+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-J23L25T1",
@@ -3948,9 +4362,12 @@
    "date": "2023-12-25",
    "cause": "電氣",
    "deaths": 1,
-   "status": "claimed",
-   "claimed_by": "1223-1515-main",
-   "claimed_at": "2026-12-23T16:30:07+08:00"
+   "status": "done",
+   "claimed_by": "1223-2019c",
+   "claimed_at": "2026-12-23T21:33:25+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:40:47+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-J23L28H1",
@@ -3961,9 +4378,12 @@
    "date": "2023-12-28",
    "cause": "菸蒂",
    "deaths": 1,
-   "status": "claimed",
-   "claimed_by": "1223-1515-main",
-   "claimed_at": "2026-12-23T16:30:07+08:00"
+   "status": "done",
+   "claimed_by": "1223-2019c",
+   "claimed_at": "2026-12-23T21:33:25+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:40:47+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-K23K27H1",
@@ -3974,9 +4394,12 @@
    "date": "2023-11-27",
    "cause": "電氣",
    "deaths": 1,
-   "status": "claimed",
-   "claimed_by": "1223-1515-main",
-   "claimed_at": "2026-12-23T16:30:07+08:00"
+   "status": "done",
+   "claimed_by": "1223-2019c",
+   "claimed_at": "2026-12-23T21:33:25+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-23T21:40:47+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-M23A21K3",
@@ -3987,9 +4410,12 @@
    "date": "2023-01-21",
    "cause": "祭祀燈燭",
    "deaths": 1,
-   "status": "claimed",
-   "claimed_by": "1223-1515-main",
-   "claimed_at": "2026-12-23T16:30:07+08:00"
+   "status": "done",
+   "claimed_by": "1223-2019c",
+   "claimed_at": "2026-12-23T21:33:25+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-23T21:40:47+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-M23C19W1",
@@ -4000,9 +4426,12 @@
    "date": "2023-03-19",
    "cause": "其他",
    "deaths": 1,
-   "status": "claimed",
-   "claimed_by": "1223-1515-main",
-   "claimed_at": "2026-12-23T16:30:07+08:00"
+   "status": "done",
+   "claimed_by": "1223-2019c",
+   "claimed_at": "2026-12-23T21:33:25+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-23T21:40:47+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-M23F16V1",
@@ -4013,9 +4442,12 @@
    "date": "2023-06-16",
    "cause": "菸蒂",
    "deaths": 1,
-   "status": "claimed",
-   "claimed_by": "1223-1515-main",
-   "claimed_at": "2026-12-23T16:30:07+08:00"
+   "status": "done",
+   "claimed_by": "1223-2019c",
+   "claimed_at": "2026-12-23T21:33:25+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-23T21:40:47+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-M23G07K1",
@@ -4026,9 +4458,12 @@
    "date": "2023-07-07",
    "cause": "電氣",
    "deaths": 1,
-   "status": "claimed",
-   "claimed_by": "1223-1515-main",
-   "claimed_at": "2026-12-23T16:30:07+08:00"
+   "status": "done",
+   "claimed_by": "1223-2019c",
+   "claimed_at": "2026-12-23T21:33:25+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:40:47+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-M23J06C1",
@@ -4039,9 +4474,12 @@
    "date": "2023-10-06",
    "cause": "電氣",
    "deaths": 1,
-   "status": "claimed",
-   "claimed_by": "1223-1515-main",
-   "claimed_at": "2026-12-23T16:30:07+08:00"
+   "status": "done",
+   "claimed_by": "1223-2019c",
+   "claimed_at": "2026-12-23T21:33:25+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-23T21:40:47+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-M23J22F1",
@@ -4052,9 +4490,12 @@
    "date": "2023-10-22",
    "cause": "電氣",
    "deaths": 1,
-   "status": "claimed",
-   "claimed_by": "1223-1515-main",
-   "claimed_at": "2026-12-23T16:30:07+08:00"
+   "status": "done",
+   "claimed_by": "1223-2019c",
+   "claimed_at": "2026-12-23T21:33:25+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-23T21:40:47+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-N23G09A1",
@@ -4065,9 +4506,12 @@
    "date": "2023-07-09",
    "cause": "電氣",
    "deaths": 1,
-   "status": "claimed",
-   "claimed_by": "1223-1515-main",
-   "claimed_at": "2026-12-23T16:30:07+08:00"
+   "status": "done",
+   "claimed_by": "1223-2019c",
+   "claimed_at": "2026-12-23T21:33:25+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-23T21:40:47+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-N23G09Q1",
@@ -4078,9 +4522,12 @@
    "date": "2023-07-09",
    "cause": "菸蒂",
    "deaths": 1,
-   "status": "claimed",
-   "claimed_by": "1223-1515-main",
-   "claimed_at": "2026-12-23T16:30:07+08:00"
+   "status": "done",
+   "claimed_by": "1223-2019c",
+   "claimed_at": "2026-12-23T21:33:25+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:40:47+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-N23K08T1",
@@ -4091,9 +4538,12 @@
    "date": "2023-11-08",
    "cause": "電氣",
    "deaths": 1,
-   "status": "claimed",
-   "claimed_by": "1223-1515-main",
-   "claimed_at": "2026-12-23T16:30:07+08:00"
+   "status": "done",
+   "claimed_by": "1223-2019c",
+   "claimed_at": "2026-12-23T21:33:25+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-23T21:40:47+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-O23C26A1",
@@ -4104,9 +4554,12 @@
    "date": "2023-03-26",
    "cause": "菸蒂",
    "deaths": 1,
-   "status": "claimed",
-   "claimed_by": "1223-1515-main",
-   "claimed_at": "2026-12-23T16:30:07+08:00"
+   "status": "done",
+   "claimed_by": "1223-2019c",
+   "claimed_at": "2026-12-23T21:33:25+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-23T21:40:47+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-O23G13E1",
@@ -4117,9 +4570,12 @@
    "date": "2023-07-13",
    "cause": "菸蒂",
    "deaths": 1,
-   "status": "claimed",
-   "claimed_by": "1223-1515-main",
-   "claimed_at": "2026-12-23T16:30:07+08:00"
+   "status": "done",
+   "claimed_by": "1223-2019c",
+   "claimed_at": "2026-12-23T21:33:25+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-23T21:40:47+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-P23G31S1",
@@ -4130,9 +4586,12 @@
    "date": "2023-07-31",
    "cause": "電氣",
    "deaths": 1,
-   "status": "claimed",
-   "claimed_by": "1223-1515-main",
-   "claimed_at": "2026-12-23T16:30:07+08:00"
+   "status": "done",
+   "claimed_by": "1223-2019c",
+   "claimed_at": "2026-12-23T21:33:25+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:40:47+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-S23I09S1",
@@ -4143,9 +4602,12 @@
    "date": "2023-09-09",
    "cause": "電氣",
    "deaths": 1,
-   "status": "claimed",
-   "claimed_by": "1223-1515-main",
-   "claimed_at": "2026-12-23T16:30:07+08:00"
+   "status": "done",
+   "claimed_by": "1223-2019c",
+   "claimed_at": "2026-12-23T21:33:25+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:40:47+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-S23K22S1",
@@ -4156,9 +4618,12 @@
    "date": "2023-11-22",
    "cause": "電氣",
    "deaths": 1,
-   "status": "claimed",
-   "claimed_by": "1223-1515-main",
-   "claimed_at": "2026-12-23T16:30:07+08:00"
+   "status": "done",
+   "claimed_by": "1223-2019c",
+   "claimed_at": "2026-12-23T21:33:25+08:00",
+   "result": "unclear",
+   "done_at": "2026-12-23T21:40:47+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-T23A25W1",
@@ -4169,9 +4634,12 @@
    "date": "2023-01-25",
    "cause": "瓦斯",
    "deaths": 1,
-   "status": "claimed",
-   "claimed_by": "1223-1515-main",
-   "claimed_at": "2026-12-23T16:30:07+08:00"
+   "status": "done",
+   "claimed_by": "1223-2019c",
+   "claimed_at": "2026-12-23T21:33:25+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:40:47+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-T23E03C1",
@@ -4182,9 +4650,12 @@
    "date": "2023-05-03",
    "cause": "遺留火種",
    "deaths": 1,
-   "status": "claimed",
-   "claimed_by": "1223-1515-main",
-   "claimed_at": "2026-12-23T16:30:07+08:00"
+   "status": "done",
+   "claimed_by": "1223-2019c",
+   "claimed_at": "2026-12-23T21:33:25+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-23T21:40:47+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-U23I28U2",
@@ -4195,9 +4666,12 @@
    "date": "2023-09-28",
    "cause": "菸蒂",
    "deaths": 1,
-   "status": "claimed",
-   "claimed_by": "1223-1515-main",
-   "claimed_at": "2026-12-23T16:30:07+08:00"
+   "status": "done",
+   "claimed_by": "1223-2019c",
+   "claimed_at": "2026-12-23T21:33:25+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-23T21:40:47+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-U23K12A1",
@@ -4208,9 +4682,12 @@
    "date": "2023-11-12",
    "cause": "遺留火種",
    "deaths": 1,
-   "status": "claimed",
-   "claimed_by": "1223-1515-main",
-   "claimed_at": "2026-12-23T16:30:07+08:00"
+   "status": "done",
+   "claimed_by": "1223-2019c",
+   "claimed_at": "2026-12-23T21:33:25+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:40:47+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-V23A15B1",
@@ -4221,9 +4698,12 @@
    "date": "2023-01-15",
    "cause": "玩火",
    "deaths": 1,
-   "status": "claimed",
-   "claimed_by": "1223-1515-main",
-   "claimed_at": "2026-12-23T16:30:07+08:00"
+   "status": "done",
+   "claimed_by": "1223-2019c",
+   "claimed_at": "2026-12-23T21:33:25+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:40:47+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-V23A31L1",
@@ -4234,9 +4714,12 @@
    "date": "2023-01-31",
    "cause": "電氣",
    "deaths": 1,
-   "status": "claimed",
-   "claimed_by": "1223-1515-main",
-   "claimed_at": "2026-12-23T16:30:07+08:00"
+   "status": "done",
+   "claimed_by": "1223-2019c",
+   "claimed_at": "2026-12-23T21:33:25+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-23T21:40:47+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-V23D13A1",
@@ -4247,9 +4730,12 @@
    "date": "2023-04-13",
    "cause": "菸蒂",
    "deaths": 1,
-   "status": "claimed",
-   "claimed_by": "1223-1515-main",
-   "claimed_at": "2026-12-23T16:30:07+08:00"
+   "status": "done",
+   "claimed_by": "1223-2019c",
+   "claimed_at": "2026-12-23T21:33:25+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:40:47+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-V23E31X1",
@@ -4260,9 +4746,12 @@
    "date": "2023-05-31",
    "cause": "電氣",
    "deaths": 1,
-   "status": "claimed",
-   "claimed_by": "1223-1515-main",
-   "claimed_at": "2026-12-23T16:30:07+08:00"
+   "status": "done",
+   "claimed_by": "1223-2019c",
+   "claimed_at": "2026-12-23T21:33:25+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:40:47+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-V23L06N1",
@@ -4273,9 +4762,12 @@
    "date": "2023-12-06",
    "cause": "玩火",
    "deaths": 1,
-   "status": "claimed",
-   "claimed_by": "1223-1515-main",
-   "claimed_at": "2026-12-23T16:30:07+08:00"
+   "status": "done",
+   "claimed_by": "1223-2019c",
+   "claimed_at": "2026-12-23T21:33:25+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:40:47+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-A22E12H1",
@@ -4286,9 +4778,12 @@
    "date": "2022-05-12",
    "cause": "爐火",
    "deaths": 1,
-   "status": "claimed",
-   "claimed_by": "1223-1515-main",
-   "claimed_at": "2026-12-23T16:30:07+08:00"
+   "status": "done",
+   "claimed_by": "1223-2019c",
+   "claimed_at": "2026-12-23T21:33:25+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:40:47+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-A22J07J1",
@@ -4299,9 +4794,12 @@
    "date": "2022-10-07",
    "cause": "其他",
    "deaths": 1,
-   "status": "claimed",
-   "claimed_by": "1223-1515-main",
-   "claimed_at": "2026-12-23T16:30:07+08:00"
+   "status": "done",
+   "claimed_by": "1223-2019c",
+   "claimed_at": "2026-12-23T21:33:25+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-23T21:40:47+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-A22L24Q1",
@@ -4312,9 +4810,12 @@
    "date": "2022-12-24",
    "cause": "菸蒂",
    "deaths": 1,
-   "status": "claimed",
-   "claimed_by": "1223-1515-main",
-   "claimed_at": "2026-12-23T16:30:07+08:00"
+   "status": "done",
+   "claimed_by": "1223-2019c",
+   "claimed_at": "2026-12-23T21:33:25+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-23T21:40:47+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-B22E20L1",
@@ -4325,9 +4826,12 @@
    "date": "2022-05-20",
    "cause": "祭祀燈燭",
    "deaths": 1,
-   "status": "claimed",
-   "claimed_by": "1223-1515-main",
-   "claimed_at": "2026-12-23T16:30:07+08:00"
+   "status": "done",
+   "claimed_by": "1223-2019c",
+   "claimed_at": "2026-12-23T21:33:25+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-23T21:40:47+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-B22E28I1",
@@ -4338,9 +4842,12 @@
    "date": "2022-05-28",
    "cause": "遺留火種",
    "deaths": 1,
-   "status": "claimed",
-   "claimed_by": "1223-1515-main",
-   "claimed_at": "2026-12-23T16:30:07+08:00"
+   "status": "done",
+   "claimed_by": "1223-2019c",
+   "claimed_at": "2026-12-23T21:33:25+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-23T21:40:47+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-B22G26I1",
@@ -4351,9 +4858,12 @@
    "date": "2022-07-26",
    "cause": "電氣",
    "deaths": 1,
-   "status": "claimed",
-   "claimed_by": "1223-1515-main",
-   "claimed_at": "2026-12-23T16:30:07+08:00"
+   "status": "done",
+   "claimed_by": "1223-2019c",
+   "claimed_at": "2026-12-23T21:33:25+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:40:47+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-B22H08N2",
@@ -4364,9 +4874,12 @@
    "date": "2022-08-08",
    "cause": "電氣",
    "deaths": 1,
-   "status": "claimed",
-   "claimed_by": "1223-1515-main",
-   "claimed_at": "2026-12-23T16:30:07+08:00"
+   "status": "done",
+   "claimed_by": "1223-2019c",
+   "claimed_at": "2026-12-23T21:33:25+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:40:47+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-B22I17W1",
@@ -4377,9 +4890,12 @@
    "date": "2022-09-17",
    "cause": "電氣",
    "deaths": 1,
-   "status": "claimed",
-   "claimed_by": "1223-1515-main",
-   "claimed_at": "2026-12-23T16:30:08+08:00"
+   "status": "done",
+   "claimed_by": "1223-2019c",
+   "claimed_at": "2026-12-23T21:33:25+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:40:47+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-B22K03O1",
@@ -4390,9 +4906,12 @@
    "date": "2022-11-03",
    "cause": "其他",
    "deaths": 1,
-   "status": "claimed",
-   "claimed_by": "1223-1515-main",
-   "claimed_at": "2026-12-23T16:30:08+08:00"
+   "status": "done",
+   "claimed_by": "1223-2019c",
+   "claimed_at": "2026-12-23T21:33:25+08:00",
+   "result": "unclear",
+   "done_at": "2026-12-23T21:40:47+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-E22B12R1",
@@ -4403,9 +4922,12 @@
    "date": "2022-02-12",
    "cause": "菸蒂",
    "deaths": 1,
-   "status": "claimed",
-   "claimed_by": "1223-1515-main",
-   "claimed_at": "2026-12-23T16:30:08+08:00"
+   "status": "done",
+   "claimed_by": "1223-2019c",
+   "claimed_at": "2026-12-23T21:33:25+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:40:47+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-E22C21S1",
@@ -4416,9 +4938,12 @@
    "date": "2022-03-21",
    "cause": "菸蒂",
    "deaths": 1,
-   "status": "claimed",
-   "claimed_by": "1223-1515-main",
-   "claimed_at": "2026-12-23T16:30:08+08:00"
+   "status": "done",
+   "claimed_by": "1223-2019c",
+   "claimed_at": "2026-12-23T21:33:25+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:40:47+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-E22D30B1",
@@ -4429,9 +4954,12 @@
    "date": "2022-04-30",
    "cause": "電氣",
    "deaths": 1,
-   "status": "claimed",
-   "claimed_by": "1223-1515-main",
-   "claimed_at": "2026-12-23T16:30:08+08:00"
+   "status": "done",
+   "claimed_by": "1223-2019c",
+   "claimed_at": "2026-12-23T21:33:25+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-23T21:40:47+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-E22E01B1",
@@ -4442,9 +4970,12 @@
    "date": "2022-05-01",
    "cause": "電氣",
    "deaths": 1,
-   "status": "claimed",
-   "claimed_by": "1223-1515-main",
-   "claimed_at": "2026-12-23T16:30:08+08:00"
+   "status": "done",
+   "claimed_by": "1223-2019c",
+   "claimed_at": "2026-12-23T21:33:25+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:40:47+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-E22F01O1",
@@ -4455,9 +4986,12 @@
    "date": "2022-06-01",
    "cause": "電氣",
    "deaths": 1,
-   "status": "claimed",
-   "claimed_by": "1223-1515-main",
-   "claimed_at": "2026-12-23T16:30:08+08:00"
+   "status": "done",
+   "claimed_by": "1223-2019c",
+   "claimed_at": "2026-12-23T21:33:25+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:40:47+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-E22I05D1",
@@ -4468,9 +5002,12 @@
    "date": "2022-09-05",
    "cause": "電氣",
    "deaths": 1,
-   "status": "claimed",
-   "claimed_by": "1223-1515-main",
-   "claimed_at": "2026-12-23T16:30:08+08:00"
+   "status": "done",
+   "claimed_by": "1223-2019c",
+   "claimed_at": "2026-12-23T21:33:25+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:40:47+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-E22J11P5",
@@ -4481,9 +5018,12 @@
    "date": "2022-10-11",
    "cause": "電氣",
    "deaths": 1,
-   "status": "claimed",
-   "claimed_by": "1223-1515-main",
-   "claimed_at": "2026-12-23T16:30:08+08:00"
+   "status": "done",
+   "claimed_by": "1223-2019c",
+   "claimed_at": "2026-12-23T21:33:25+08:00",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:40:47+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-F22L25E1",
@@ -4495,8 +5035,8 @@
    "cause": "電氣",
    "deaths": 1,
    "status": "claimed",
-   "claimed_by": "1223-1515-main",
-   "claimed_at": "2026-12-23T16:30:08+08:00"
+   "claimed_by": "1223-2219-a",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-G22A26K1",
@@ -4508,8 +5048,8 @@
    "cause": "菸蒂",
    "deaths": 1,
    "status": "claimed",
-   "claimed_by": "1223-1515-main",
-   "claimed_at": "2026-12-23T16:30:08+08:00"
+   "claimed_by": "1223-2219-a",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-G22G20L1",
@@ -4521,8 +5061,8 @@
    "cause": "機械",
    "deaths": 1,
    "status": "claimed",
-   "claimed_by": "1223-1515-main",
-   "claimed_at": "2026-12-23T16:30:08+08:00"
+   "claimed_by": "1223-2219-a",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-G22H26B1",
@@ -4534,8 +5074,8 @@
    "cause": "電氣",
    "deaths": 1,
    "status": "claimed",
-   "claimed_by": "1223-1515-main",
-   "claimed_at": "2026-12-23T16:30:08+08:00"
+   "claimed_by": "1223-2219-a",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-G22L23H1",
@@ -4547,8 +5087,8 @@
    "cause": "電氣",
    "deaths": 1,
    "status": "claimed",
-   "claimed_by": "1223-1515-main",
-   "claimed_at": "2026-12-23T16:30:08+08:00"
+   "claimed_by": "1223-2219-a",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-H22A10R1",
@@ -4560,8 +5100,8 @@
    "cause": "電氣",
    "deaths": 1,
    "status": "claimed",
-   "claimed_by": "1223-1515-main",
-   "claimed_at": "2026-12-23T16:30:08+08:00"
+   "claimed_by": "1223-2219-a",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-H22A24X1",
@@ -4573,8 +5113,8 @@
    "cause": "電氣",
    "deaths": 1,
    "status": "claimed",
-   "claimed_by": "1223-1515-main",
-   "claimed_at": "2026-12-23T16:30:08+08:00"
+   "claimed_by": "1223-2219-a",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-H22B10R1",
@@ -4586,8 +5126,8 @@
    "cause": "菸蒂",
    "deaths": 1,
    "status": "claimed",
-   "claimed_by": "1223-1515-main",
-   "claimed_at": "2026-12-23T16:30:08+08:00"
+   "claimed_by": "1223-2219-a",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-H22B21M1",
@@ -4599,8 +5139,8 @@
    "cause": "瓦斯",
    "deaths": 1,
    "status": "claimed",
-   "claimed_by": "1223-1515-main",
-   "claimed_at": "2026-12-23T16:30:08+08:00"
+   "claimed_by": "1223-2219-a",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-H22B25D1",
@@ -4612,8 +5152,8 @@
    "cause": "電氣",
    "deaths": 1,
    "status": "claimed",
-   "claimed_by": "1223-1515-main",
-   "claimed_at": "2026-12-23T16:30:08+08:00"
+   "claimed_by": "1223-2219-a",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-H22C01E1",
@@ -4625,8 +5165,8 @@
    "cause": "爐火",
    "deaths": 1,
    "status": "claimed",
-   "claimed_by": "1223-1515-main",
-   "claimed_at": "2026-12-23T16:30:08+08:00"
+   "claimed_by": "1223-2219-a",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-H22H24J2",
@@ -4638,8 +5178,8 @@
    "cause": "電氣",
    "deaths": 1,
    "status": "claimed",
-   "claimed_by": "1223-1515-main",
-   "claimed_at": "2026-12-23T16:30:08+08:00"
+   "claimed_by": "1223-2219-a",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-H22J17B2",
@@ -4651,8 +5191,8 @@
    "cause": "電氣",
    "deaths": 1,
    "status": "claimed",
-   "claimed_by": "1223-1515-main",
-   "claimed_at": "2026-12-23T16:30:08+08:00"
+   "claimed_by": "1223-2219-a",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-H22K26F1",
@@ -4664,8 +5204,8 @@
    "cause": "電氣",
    "deaths": 1,
    "status": "claimed",
-   "claimed_by": "1223-1515-main",
-   "claimed_at": "2026-12-23T16:30:08+08:00"
+   "claimed_by": "1223-2219-a",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-H22K27B1",
@@ -4677,8 +5217,8 @@
    "cause": "菸蒂",
    "deaths": 1,
    "status": "claimed",
-   "claimed_by": "1223-1515-main",
-   "claimed_at": "2026-12-23T16:30:08+08:00"
+   "claimed_by": "1223-2219-a",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-I22A03Q1",
@@ -4690,8 +5230,8 @@
    "cause": "菸蒂",
    "deaths": 1,
    "status": "claimed",
-   "claimed_by": "1223-1515-main",
-   "claimed_at": "2026-12-23T16:30:08+08:00"
+   "claimed_by": "1223-2219-a",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-I22A28E1",
@@ -4703,8 +5243,8 @@
    "cause": "其他",
    "deaths": 1,
    "status": "claimed",
-   "claimed_by": "1223-1515-main",
-   "claimed_at": "2026-12-23T16:30:08+08:00"
+   "claimed_by": "1223-2219-a",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-I22B22G1",
@@ -4716,8 +5256,8 @@
    "cause": "電氣",
    "deaths": 1,
    "status": "claimed",
-   "claimed_by": "1223-1515-main",
-   "claimed_at": "2026-12-23T16:30:08+08:00"
+   "claimed_by": "1223-2219-a",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-I22C01T2",
@@ -4729,8 +5269,8 @@
    "cause": "其他",
    "deaths": 1,
    "status": "claimed",
-   "claimed_by": "1223-1515-main",
-   "claimed_at": "2026-12-23T16:30:08+08:00"
+   "claimed_by": "1223-2219-a",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-I22D11D1",
@@ -4742,8 +5282,8 @@
    "cause": "縱火",
    "deaths": 1,
    "status": "claimed",
-   "claimed_by": "1223-1515-main",
-   "claimed_at": "2026-12-23T16:30:08+08:00"
+   "claimed_by": "1223-2219-a",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-I22F09M1",
@@ -4755,8 +5295,8 @@
    "cause": "遺留火種",
    "deaths": 1,
    "status": "claimed",
-   "claimed_by": "1223-1515-main",
-   "claimed_at": "2026-12-23T16:30:08+08:00"
+   "claimed_by": "1223-2219-a",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-I22H18N5",
@@ -4768,8 +5308,8 @@
    "cause": "電氣",
    "deaths": 1,
    "status": "claimed",
-   "claimed_by": "1223-1515-main",
-   "claimed_at": "2026-12-23T16:30:08+08:00"
+   "claimed_by": "1223-2219-a",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-I22H20C5",
@@ -4781,8 +5321,8 @@
    "cause": "電氣",
    "deaths": 1,
    "status": "claimed",
-   "claimed_by": "1223-1515-main",
-   "claimed_at": "2026-12-23T16:30:08+08:00"
+   "claimed_by": "1223-2219-a",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-I22J13D1",
@@ -4794,8 +5334,8 @@
    "cause": "縱火",
    "deaths": 1,
    "status": "claimed",
-   "claimed_by": "1223-1515-main",
-   "claimed_at": "2026-12-23T16:30:08+08:00"
+   "claimed_by": "1223-2219-a",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-I22K19G1",
@@ -4807,8 +5347,8 @@
    "cause": "菸蒂",
    "deaths": 1,
    "status": "claimed",
-   "claimed_by": "1223-1515-main",
-   "claimed_at": "2026-12-23T16:30:08+08:00"
+   "claimed_by": "1223-2219-a",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-I22L23G2",
@@ -4820,8 +5360,8 @@
    "cause": "電氣",
    "deaths": 1,
    "status": "claimed",
-   "claimed_by": "1223-1515-main",
-   "claimed_at": "2026-12-23T16:30:08+08:00"
+   "claimed_by": "1223-2219-a",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-J22L11S1",
@@ -4833,8 +5373,8 @@
    "cause": "祭祀燈燭",
    "deaths": 1,
    "status": "claimed",
-   "claimed_by": "1223-1515-main",
-   "claimed_at": "2026-12-23T16:30:08+08:00"
+   "claimed_by": "1223-2219-a",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-M22A07E1",
@@ -4846,8 +5386,8 @@
    "cause": "電氣",
    "deaths": 1,
    "status": "claimed",
-   "claimed_by": "1223-1515-main",
-   "claimed_at": "2026-12-23T16:30:08+08:00"
+   "claimed_by": "1223-2219-a",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-M22B28C1",
@@ -4859,8 +5399,8 @@
    "cause": "電氣",
    "deaths": 1,
    "status": "claimed",
-   "claimed_by": "1223-1515-main",
-   "claimed_at": "2026-12-23T16:30:08+08:00"
+   "claimed_by": "1223-2219-a",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-M22E01D1",
@@ -4872,8 +5412,8 @@
    "cause": "菸蒂",
    "deaths": 1,
    "status": "claimed",
-   "claimed_by": "1223-1515-main",
-   "claimed_at": "2026-12-23T16:30:08+08:00"
+   "claimed_by": "1223-2219-a",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-M22F02O1",
@@ -4885,8 +5425,8 @@
    "cause": "菸蒂",
    "deaths": 1,
    "status": "claimed",
-   "claimed_by": "1223-1515-main",
-   "claimed_at": "2026-12-23T16:30:08+08:00"
+   "claimed_by": "1223-2219-a",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-M22F30Q1",
@@ -4898,8 +5438,8 @@
    "cause": "電氣",
    "deaths": 1,
    "status": "claimed",
-   "claimed_by": "1223-1515-main",
-   "claimed_at": "2026-12-23T16:30:08+08:00"
+   "claimed_by": "1223-2219-a",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-M22F30T1",
@@ -4911,8 +5451,8 @@
    "cause": "菸蒂",
    "deaths": 1,
    "status": "claimed",
-   "claimed_by": "1223-1515-main",
-   "claimed_at": "2026-12-23T16:30:08+08:00"
+   "claimed_by": "1223-2219-a",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-N22H07S2",
@@ -4924,8 +5464,8 @@
    "cause": "瓦斯",
    "deaths": 1,
    "status": "claimed",
-   "claimed_by": "1223-1515-main",
-   "claimed_at": "2026-12-23T16:30:08+08:00"
+   "claimed_by": "1223-2219-a",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-N22I27R1",
@@ -4937,8 +5477,8 @@
    "cause": "菸蒂",
    "deaths": 1,
    "status": "claimed",
-   "claimed_by": "1223-1515-main",
-   "claimed_at": "2026-12-23T16:30:08+08:00"
+   "claimed_by": "1223-2219-a",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-O22J26C1",
@@ -4950,8 +5490,8 @@
    "cause": "菸蒂",
    "deaths": 1,
    "status": "claimed",
-   "claimed_by": "1223-1515-main",
-   "claimed_at": "2026-12-23T16:30:08+08:00"
+   "claimed_by": "1223-2219-b",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-O22K01A1",
@@ -4962,7 +5502,9 @@
    "date": "2022-11-01",
    "cause": "菸蒂",
    "deaths": 1,
-   "status": "pending"
+   "status": "claimed",
+   "claimed_by": "1223-2219-b",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-O22L03R1",
@@ -4973,7 +5515,9 @@
    "date": "2022-12-03",
    "cause": "電氣",
    "deaths": 1,
-   "status": "pending"
+   "status": "claimed",
+   "claimed_by": "1223-2219-b",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-S22E24N1",
@@ -4984,7 +5528,9 @@
    "date": "2022-05-24",
    "cause": "縱火",
    "deaths": 1,
-   "status": "pending"
+   "status": "claimed",
+   "claimed_by": "1223-2219-b",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-S22F04B1",
@@ -4995,7 +5541,9 @@
    "date": "2022-06-04",
    "cause": "瓦斯",
    "deaths": 1,
-   "status": "pending"
+   "status": "claimed",
+   "claimed_by": "1223-2219-b",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-S22G05N1",
@@ -5006,7 +5554,9 @@
    "date": "2022-07-05",
    "cause": "玩火",
    "deaths": 1,
-   "status": "pending"
+   "status": "claimed",
+   "claimed_by": "1223-2219-b",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-S22L19P1",
@@ -5017,7 +5567,9 @@
    "date": "2022-12-19",
    "cause": "施工",
    "deaths": 1,
-   "status": "pending"
+   "status": "claimed",
+   "claimed_by": "1223-2219-b",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-U22E31A1",
@@ -5028,7 +5580,9 @@
    "date": "2022-05-31",
    "cause": "菸蒂",
    "deaths": 1,
-   "status": "pending"
+   "status": "claimed",
+   "claimed_by": "1223-2219-b",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-V22A16R2",
@@ -5039,7 +5593,9 @@
    "date": "2022-01-16",
    "cause": "玩火",
    "deaths": 1,
-   "status": "pending"
+   "status": "claimed",
+   "claimed_by": "1223-2219-b",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-A21C11A1",
@@ -5050,7 +5606,9 @@
    "date": "2021-03-11",
    "cause": "菸蒂",
    "deaths": 1,
-   "status": "pending"
+   "status": "claimed",
+   "claimed_by": "1223-2219-b",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-A21C29S1",
@@ -5061,7 +5619,9 @@
    "date": "2021-03-29",
    "cause": "菸蒂",
    "deaths": 1,
-   "status": "pending"
+   "status": "claimed",
+   "claimed_by": "1223-2219-b",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-A21G23L1",
@@ -5072,7 +5632,9 @@
    "date": "2021-07-23",
    "cause": "縱火",
    "deaths": 1,
-   "status": "pending"
+   "status": "claimed",
+   "claimed_by": "1223-2219-b",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-B21A06F1",
@@ -5083,7 +5645,9 @@
    "date": "2021-01-06",
    "cause": "電氣",
    "deaths": 1,
-   "status": "pending"
+   "status": "claimed",
+   "claimed_by": "1223-2219-b",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-B21D30S1",
@@ -5094,7 +5658,9 @@
    "date": "2021-04-30",
    "cause": "電氣",
    "deaths": 1,
-   "status": "pending"
+   "status": "claimed",
+   "claimed_by": "1223-2219-b",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-B21J06L1",
@@ -5105,7 +5671,9 @@
    "date": "2021-10-06",
    "cause": "電氣",
    "deaths": 1,
-   "status": "pending"
+   "status": "claimed",
+   "claimed_by": "1223-2219-b",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-C21A13R1",
@@ -5116,7 +5684,9 @@
    "date": "2021-01-13",
    "cause": "電氣",
    "deaths": 1,
-   "status": "pending"
+   "status": "claimed",
+   "claimed_by": "1223-2219-b",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-C21A30V1",
@@ -5127,7 +5697,9 @@
    "date": "2021-01-30",
    "cause": "電氣",
    "deaths": 1,
-   "status": "pending"
+   "status": "claimed",
+   "claimed_by": "1223-2219-b",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-E21A24N3",
@@ -5138,7 +5710,9 @@
    "date": "2021-01-24",
    "cause": "電氣",
    "deaths": 1,
-   "status": "pending"
+   "status": "claimed",
+   "claimed_by": "1223-2219-b",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-E21C01D1",
@@ -5149,7 +5723,9 @@
    "date": "2021-03-01",
    "cause": "電氣",
    "deaths": 1,
-   "status": "pending"
+   "status": "claimed",
+   "claimed_by": "1223-2219-b",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-E21D12K1",
@@ -5160,7 +5736,9 @@
    "date": "2021-04-12",
    "cause": "電氣",
    "deaths": 1,
-   "status": "pending"
+   "status": "claimed",
+   "claimed_by": "1223-2219-b",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-E21F19T2",
@@ -5171,7 +5749,9 @@
    "date": "2021-06-19",
    "cause": "爐火",
    "deaths": 1,
-   "status": "pending"
+   "status": "claimed",
+   "claimed_by": "1223-2219-b",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-E21G21G2",
@@ -5182,7 +5762,9 @@
    "date": "2021-07-21",
    "cause": "菸蒂",
    "deaths": 1,
-   "status": "pending"
+   "status": "claimed",
+   "claimed_by": "1223-2219-b",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-E21H14M1",
@@ -5193,7 +5775,9 @@
    "date": "2021-08-14",
    "cause": "縱火",
    "deaths": 1,
-   "status": "pending"
+   "status": "claimed",
+   "claimed_by": "1223-2219-b",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-E21J01D1",
@@ -5204,7 +5788,9 @@
    "date": "2021-10-01",
    "cause": "電氣",
    "deaths": 1,
-   "status": "pending"
+   "status": "claimed",
+   "claimed_by": "1223-2219-b",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-E21L29K1",
@@ -5215,7 +5801,9 @@
    "date": "2021-12-29",
    "cause": "其他",
    "deaths": 1,
-   "status": "pending"
+   "status": "claimed",
+   "claimed_by": "1223-2219-b",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-E21L31I1",
@@ -5226,7 +5814,9 @@
    "date": "2021-12-31",
    "cause": "其他",
    "deaths": 1,
-   "status": "pending"
+   "status": "claimed",
+   "claimed_by": "1223-2219-b",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-F21J14M1",
@@ -5237,7 +5827,9 @@
    "date": "2021-10-14",
    "cause": "電氣",
    "deaths": 1,
-   "status": "pending"
+   "status": "claimed",
+   "claimed_by": "1223-2219-b",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-G21I25O1",
@@ -5248,7 +5840,9 @@
    "date": "2021-09-25",
    "cause": "菸蒂",
    "deaths": 1,
-   "status": "pending"
+   "status": "claimed",
+   "claimed_by": "1223-2219-b",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-H21A28C1",
@@ -5259,7 +5853,9 @@
    "date": "2021-01-28",
    "cause": "菸蒂",
    "deaths": 1,
-   "status": "pending"
+   "status": "claimed",
+   "claimed_by": "1223-2219-b",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-H21B26B1",
@@ -5270,7 +5866,9 @@
    "date": "2021-02-26",
    "cause": "電氣",
    "deaths": 1,
-   "status": "pending"
+   "status": "claimed",
+   "claimed_by": "1223-2219-b",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-H21D05E1",
@@ -5281,7 +5879,9 @@
    "date": "2021-04-05",
    "cause": "電氣",
    "deaths": 1,
-   "status": "pending"
+   "status": "claimed",
+   "claimed_by": "1223-2219-b",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-H21E26D1",
@@ -5292,7 +5892,9 @@
    "date": "2021-05-26",
    "cause": "菸蒂",
    "deaths": 1,
-   "status": "pending"
+   "status": "claimed",
+   "claimed_by": "1223-2219-b",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-H21H05I1",
@@ -5303,7 +5905,9 @@
    "date": "2021-08-05",
    "cause": "電氣",
    "deaths": 1,
-   "status": "pending"
+   "status": "claimed",
+   "claimed_by": "1223-2219-b",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-H21I21I1",
@@ -5314,7 +5918,9 @@
    "date": "2021-09-21",
    "cause": "電氣",
    "deaths": 1,
-   "status": "pending"
+   "status": "claimed",
+   "claimed_by": "1223-2219-b",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-H21K28G1",
@@ -5325,7 +5931,9 @@
    "date": "2021-11-28",
    "cause": "電氣",
    "deaths": 1,
-   "status": "pending"
+   "status": "claimed",
+   "claimed_by": "1223-2219-b",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-H21L22R1",
@@ -5336,7 +5944,9 @@
    "date": "2021-12-22",
    "cause": "電氣",
    "deaths": 1,
-   "status": "pending"
+   "status": "claimed",
+   "claimed_by": "1223-2219-c",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-I21B14Q1",
@@ -5347,7 +5957,9 @@
    "date": "2021-02-14",
    "cause": "爐火",
    "deaths": 1,
-   "status": "pending"
+   "status": "claimed",
+   "claimed_by": "1223-2219-c",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-I21B15J1",
@@ -5358,7 +5970,9 @@
    "date": "2021-02-15",
    "cause": "遺留火種",
    "deaths": 1,
-   "status": "pending"
+   "status": "claimed",
+   "claimed_by": "1223-2219-c",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-I21D11P1",
@@ -5369,7 +5983,9 @@
    "date": "2021-04-11",
    "cause": "電氣",
    "deaths": 1,
-   "status": "pending"
+   "status": "claimed",
+   "claimed_by": "1223-2219-c",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-I21E01V1",
@@ -5380,7 +5996,9 @@
    "date": "2021-05-01",
    "cause": "遺留火種",
    "deaths": 1,
-   "status": "pending"
+   "status": "claimed",
+   "claimed_by": "1223-2219-c",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-I21H16L1",
@@ -5391,7 +6009,9 @@
    "date": "2021-08-16",
    "cause": "縱火",
    "deaths": 1,
-   "status": "pending"
+   "status": "claimed",
+   "claimed_by": "1223-2219-c",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-I21L17V1",
@@ -5402,7 +6022,9 @@
    "date": "2021-12-17",
    "cause": "菸蒂",
    "deaths": 1,
-   "status": "pending"
+   "status": "claimed",
+   "claimed_by": "1223-2219-c",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-I21L24X1",
@@ -5413,7 +6035,9 @@
    "date": "2021-12-24",
    "cause": "電氣",
    "deaths": 1,
-   "status": "pending"
+   "status": "claimed",
+   "claimed_by": "1223-2219-c",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-J21L30A1",
@@ -5424,7 +6048,9 @@
    "date": "2021-12-30",
    "cause": "菸蒂",
    "deaths": 1,
-   "status": "pending"
+   "status": "claimed",
+   "claimed_by": "1223-2219-c",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-K21G11X1",
@@ -5435,7 +6061,9 @@
    "date": "2021-07-11",
    "cause": "電氣",
    "deaths": 1,
-   "status": "pending"
+   "status": "claimed",
+   "claimed_by": "1223-2219-c",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-M21C09P01",
@@ -5446,7 +6074,9 @@
    "date": "2021-03-09",
    "cause": "機械",
    "deaths": 1,
-   "status": "pending"
+   "status": "claimed",
+   "claimed_by": "1223-2219-c",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-M21D07S1",
@@ -5457,7 +6087,9 @@
    "date": "2021-04-07",
    "cause": "菸蒂",
    "deaths": 1,
-   "status": "pending"
+   "status": "claimed",
+   "claimed_by": "1223-2219-c",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-M21F26P1",
@@ -5468,7 +6100,9 @@
    "date": "2021-06-26",
    "cause": "瓦斯",
    "deaths": 1,
-   "status": "pending"
+   "status": "claimed",
+   "claimed_by": "1223-2219-c",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-M21H27D1",
@@ -5479,7 +6113,9 @@
    "date": "2021-08-27",
    "cause": "電氣",
    "deaths": 1,
-   "status": "pending"
+   "status": "claimed",
+   "claimed_by": "1223-2219-c",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-M21L11P1",
@@ -5490,7 +6126,9 @@
    "date": "2021-12-11",
    "cause": "電氣",
    "deaths": 1,
-   "status": "pending"
+   "status": "claimed",
+   "claimed_by": "1223-2219-c",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-N21B02K1",
@@ -5501,7 +6139,9 @@
    "date": "2021-02-02",
    "cause": "電氣",
    "deaths": 1,
-   "status": "pending"
+   "status": "claimed",
+   "claimed_by": "1223-2219-c",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-N21E05E1",
@@ -5512,7 +6152,9 @@
    "date": "2021-05-05",
    "cause": "電氣",
    "deaths": 1,
-   "status": "pending"
+   "status": "claimed",
+   "claimed_by": "1223-2219-c",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-N21F30D1",
@@ -5523,7 +6165,9 @@
    "date": "2021-06-30",
    "cause": "電氣",
    "deaths": 1,
-   "status": "pending"
+   "status": "claimed",
+   "claimed_by": "1223-2219-c",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-N21I19A1",
@@ -5534,7 +6178,9 @@
    "date": "2021-09-19",
    "cause": "祭祀燈燭",
    "deaths": 1,
-   "status": "pending"
+   "status": "claimed",
+   "claimed_by": "1223-2219-c",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-N21J01F1",
@@ -5545,7 +6191,9 @@
    "date": "2021-10-01",
    "cause": "電氣",
    "deaths": 1,
-   "status": "pending"
+   "status": "claimed",
+   "claimed_by": "1223-2219-c",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-N21J31W1",
@@ -5556,7 +6204,9 @@
    "date": "2021-10-31",
    "cause": "菸蒂",
    "deaths": 1,
-   "status": "pending"
+   "status": "claimed",
+   "claimed_by": "1223-2219-c",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-O21B17I1",
@@ -5567,7 +6217,9 @@
    "date": "2021-02-17",
    "cause": "瓦斯",
    "deaths": 1,
-   "status": "pending"
+   "status": "claimed",
+   "claimed_by": "1223-2219-c",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-O21C24U1",
@@ -5578,7 +6230,9 @@
    "date": "2021-03-24",
    "cause": "菸蒂",
    "deaths": 1,
-   "status": "pending"
+   "status": "claimed",
+   "claimed_by": "1223-2219-c",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-O21K20W1",
@@ -5589,7 +6243,9 @@
    "date": "2021-11-20",
    "cause": "菸蒂",
    "deaths": 1,
-   "status": "pending"
+   "status": "claimed",
+   "claimed_by": "1223-2219-c",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-O21L22L1",
@@ -5600,7 +6256,9 @@
    "date": "2021-12-22",
    "cause": "電氣",
    "deaths": 1,
-   "status": "pending"
+   "status": "claimed",
+   "claimed_by": "1223-2219-c",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-T21E02V1",
@@ -5611,7 +6269,9 @@
    "date": "2021-05-02",
    "cause": "菸蒂",
    "deaths": 1,
-   "status": "pending"
+   "status": "claimed",
+   "claimed_by": "1223-2219-c",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-A20F10B1",
@@ -5622,7 +6282,9 @@
    "date": "2020-06-10",
    "cause": "菸蒂",
    "deaths": 1,
-   "status": "pending"
+   "status": "claimed",
+   "claimed_by": "1223-2219-c",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-A20G09P1",
@@ -5633,7 +6295,9 @@
    "date": "2020-07-09",
    "cause": "電氣",
    "deaths": 1,
-   "status": "pending"
+   "status": "claimed",
+   "claimed_by": "1223-2219-c",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-B20A09M1",
@@ -5644,7 +6308,9 @@
    "date": "2020-01-09",
    "cause": "電氣",
    "deaths": 1,
-   "status": "pending"
+   "status": "claimed",
+   "claimed_by": "1223-2219-c",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-B20C05D1",
@@ -5655,7 +6321,9 @@
    "date": "2020-03-05",
    "cause": "縱火",
    "deaths": 1,
-   "status": "pending"
+   "status": "claimed",
+   "claimed_by": "1223-2219-c",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-B20C06T1",
@@ -5666,7 +6334,9 @@
    "date": "2020-03-06",
    "cause": "其他",
    "deaths": 1,
-   "status": "pending"
+   "status": "claimed",
+   "claimed_by": "1223-2219-c",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-B20C18Q1",
@@ -5677,7 +6347,9 @@
    "date": "2020-03-18",
    "cause": "菸蒂",
    "deaths": 1,
-   "status": "pending"
+   "status": "claimed",
+   "claimed_by": "1223-2219-c",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-B20F10D1",
@@ -5688,7 +6360,9 @@
    "date": "2020-06-10",
    "cause": "遺留火種",
    "deaths": 1,
-   "status": "pending"
+   "status": "claimed",
+   "claimed_by": "1223-2219-c",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-B20J18K1",
@@ -5699,7 +6373,9 @@
    "date": "2020-10-18",
    "cause": "電氣",
    "deaths": 1,
-   "status": "pending"
+   "status": "claimed",
+   "claimed_by": "1223-2219-c",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-B20L30P3",
@@ -5710,7 +6386,9 @@
    "date": "2020-12-30",
    "cause": "電氣",
    "deaths": 1,
-   "status": "pending"
+   "status": "claimed",
+   "claimed_by": "1223-2219-c",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "nfa-E20A28G1",
@@ -12343,7 +13021,10 @@
    "date": "2023-08-13",
    "cause": "自殺",
    "deaths": 1,
-   "status": "pending"
+   "status": "done",
+   "result": "confirmed",
+   "done_at": "2026-12-23T21:40:47+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "nfa-M23B05E1",
@@ -15275,9 +15956,12 @@
     ]
    ],
    "tried": 1,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "tw-2026-08-magong-xiwei-rental-fire",
@@ -15298,9 +15982,12 @@
     ]
    ],
    "tried": 0,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "tw-2026-08-xinzhuang-community-parking-fall",
@@ -15317,9 +16004,12 @@
     ]
    ],
    "tried": 0,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "found",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "tw-2026-07-changhua-yongle-fire",
@@ -15336,9 +16026,12 @@
     ]
    ],
    "tried": 0,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "found",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "tw-2026-07-zhonghe-fall",
@@ -15355,9 +16048,12 @@
     ]
    ],
    "tried": 0,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "found",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "tw-2026-07-xinzhuang-siyuan-fall",
@@ -15374,9 +16070,12 @@
     ]
    ],
    "tried": 0,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "found",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "tw-2026-06-taichung-west-home-man",
@@ -15393,9 +16092,12 @@
     ]
    ],
    "tried": 0,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "found",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "tw-2026-06-xinzhuang-longan-community-fall",
@@ -15412,9 +16114,12 @@
     ]
    ],
    "tried": 0,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "found",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "tw-2026-05-changhua-fall",
@@ -15431,9 +16136,12 @@
     ]
    ],
    "tried": 0,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "found",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "tw-2026-05-beitun-liuyang-w-fall",
@@ -15450,9 +16158,12 @@
     ]
    ],
    "tried": 0,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "found",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "tw-2026-04-nantun-liming2-fall",
@@ -15469,9 +16180,12 @@
     ]
    ],
    "tried": 0,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "found",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "tw-2026-02-fenyuan-rental-death",
@@ -15492,9 +16206,12 @@
     ]
    ],
    "tried": 0,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "found",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "tw-2025-12-xihu-house-fire",
@@ -15511,9 +16228,12 @@
     ]
    ],
    "tried": 0,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "found",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "tw-2025-11-gushan-community",
@@ -15530,9 +16250,12 @@
     ]
    ],
    "tried": 0,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "found",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "tw-2025-10-linkou-wenhua3-fall",
@@ -15549,9 +16272,12 @@
     ]
    ],
    "tried": 0,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "found",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "tw-2025-10-puli-home-aunt",
@@ -15572,9 +16298,12 @@
     ]
    ],
    "tried": 0,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "found",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "tw-2025-10-liujiao-fire",
@@ -15591,9 +16320,12 @@
     ]
    ],
    "tried": 0,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "found",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "tw-2025-08-tucheng-yanji",
@@ -15610,9 +16342,12 @@
     ]
    ],
    "tried": 0,
-   "status": "claimed",
-   "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "status": "done",
+   "claimed_by": "1223-2019c",
+   "claimed_at": "2026-12-23T21:33:25+08:00",
+   "result": "found",
+   "done_at": "2026-12-23T21:40:47+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "tw-2025-07-lucao-fire",
@@ -15633,9 +16368,12 @@
     ]
    ],
    "tried": 0,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "tw-2025-07-taichung-west-meicun1-fall",
@@ -15652,9 +16390,12 @@
     ]
    ],
    "tried": 0,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "found",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "tw-2025-07-xindian-anxing-fall",
@@ -15671,9 +16412,12 @@
     ]
    ],
    "tried": 0,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "tw-2025-06-jiaoxi-rental",
@@ -15690,9 +16434,12 @@
     ]
    ],
    "tried": 0,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "found",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "tw-2025-05-xinzhuang-home-woman",
@@ -15709,9 +16456,12 @@
     ]
    ],
    "tried": 0,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "found",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "tw-2025-05-taichung-west-meicun-fall",
@@ -15728,9 +16478,12 @@
     ]
    ],
    "tried": 0,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "found",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "tw-2025-05-guishan-shanying-dorm",
@@ -15747,9 +16500,12 @@
     ]
    ],
    "tried": 0,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "found",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "tw-2025-04-banqiao-wensheng-exwife",
@@ -15766,9 +16522,12 @@
     ]
    ],
    "tried": 0,
-   "status": "claimed",
-   "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "status": "done",
+   "claimed_by": "1223-2019c",
+   "claimed_at": "2026-12-23T21:33:25+08:00",
+   "result": "found",
+   "done_at": "2026-12-23T21:40:47+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "tw-2025-04-tainan-north-wenxian-fire",
@@ -15785,9 +16544,12 @@
     ]
    ],
    "tried": 0,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "found",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "tw-2025-03-jian-fuxing-home",
@@ -15804,9 +16566,12 @@
     ]
    ],
    "tried": 0,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "found",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "tw-2025-02-meishan-zunbei-gas",
@@ -15823,9 +16588,12 @@
     ]
    ],
    "tried": 0,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "found",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "tw-2024-11-sanmin-hedi-community-fall",
@@ -15842,9 +16610,12 @@
     ]
    ],
    "tried": 0,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "found",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "tw-2024-10-douliu-home-abuse",
@@ -15861,9 +16632,12 @@
     ]
    ],
    "tried": 0,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "found",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "tw-2024-09-beitun-rental-fall",
@@ -15880,9 +16654,12 @@
     ]
    ],
    "tried": 0,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "found",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "tw-2024-09-lingya-wuling-rental-two",
@@ -15903,9 +16680,12 @@
     ]
    ],
    "tried": 0,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "found",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "tw-2024-08-xitun-rental-fall",
@@ -15922,9 +16702,12 @@
     ]
    ],
    "tried": 0,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "found",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "tw-2024-06-houli-home-gas",
@@ -15941,9 +16724,12 @@
     ]
    ],
    "tried": 0,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "tw-2024-06-taichung-east-tower-death",
@@ -15960,9 +16746,12 @@
     ]
    ],
    "tried": 0,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "found",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "tw-2024-06-beitun-junhe-fall",
@@ -15979,9 +16768,12 @@
     ]
    ],
    "tried": 0,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "tw-2024-05-rende-worker-dorm",
@@ -15998,9 +16790,12 @@
     ]
    ],
    "tried": 0,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "found",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "tw-2024-04-anle-leli2-fall",
@@ -16017,9 +16812,12 @@
     ]
    ],
    "tried": 0,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "tw-2024-04-rende-community-fall",
@@ -16036,9 +16834,12 @@
     ]
    ],
    "tried": 0,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "tw-2024-03-wufeng-liufeng-dorm",
@@ -16055,9 +16856,12 @@
     ]
    ],
    "tried": 0,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019b",
-   "claimed_at": "2026-12-23T21:06:47+08:00"
+   "claimed_at": "2026-12-23T21:06:47+08:00",
+   "result": "found",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "tw-2024-03-yilan-city-rental",
@@ -16074,9 +16878,12 @@
     ]
    ],
    "tried": 0,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019b",
-   "claimed_at": "2026-12-23T21:06:47+08:00"
+   "claimed_at": "2026-12-23T21:06:47+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "tw-2024-01-taichung-central-zhonghua-suite",
@@ -16093,9 +16900,12 @@
     ]
    ],
    "tried": 0,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019b",
-   "claimed_at": "2026-12-23T21:06:47+08:00"
+   "claimed_at": "2026-12-23T21:06:47+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "tw-2024-01-hemei-home-unexplained",
@@ -16112,9 +16922,12 @@
     ]
    ],
    "tried": 0,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019b",
-   "claimed_at": "2026-12-23T21:06:47+08:00"
+   "claimed_at": "2026-12-23T21:06:47+08:00",
+   "result": "found",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "tw-2024-01-nantou-rental-partner",
@@ -16131,9 +16944,12 @@
     ]
    ],
    "tried": 0,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019b",
-   "claimed_at": "2026-12-23T21:06:47+08:00"
+   "claimed_at": "2026-12-23T21:06:47+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "tw-2023-12-xitun-building-fall",
@@ -16150,9 +16966,12 @@
     ]
    ],
    "tried": 0,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019b",
-   "claimed_at": "2026-12-23T21:06:47+08:00"
+   "claimed_at": "2026-12-23T21:06:47+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "tw-2023-10-xinzhuang-changping-fall",
@@ -16169,9 +16988,12 @@
     ]
    ],
    "tried": 0,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019b",
-   "claimed_at": "2026-12-23T21:06:47+08:00"
+   "claimed_at": "2026-12-23T21:06:47+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "tw-2023-09-xindian-beiyi2-home",
@@ -16188,9 +17010,12 @@
     ]
    ],
    "tried": 0,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019b",
-   "claimed_at": "2026-12-23T21:06:47+08:00"
+   "claimed_at": "2026-12-23T21:06:47+08:00",
+   "result": "found",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "tw-2023-08-wanhua-neighbor-stab",
@@ -16207,9 +17032,12 @@
     ]
    ],
    "tried": 0,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019b",
-   "claimed_at": "2026-12-23T21:06:47+08:00"
+   "claimed_at": "2026-12-23T21:06:47+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "tw-2023-07-taichung-home-exwife",
@@ -16226,9 +17054,12 @@
     ]
    ],
    "tried": 0,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019b",
-   "claimed_at": "2026-12-23T21:06:47+08:00"
+   "claimed_at": "2026-12-23T21:06:47+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "tw-2023-03-neihu-home-stab",
@@ -16245,9 +17076,12 @@
     ]
    ],
    "tried": 0,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019b",
-   "claimed_at": "2026-12-23T21:06:47+08:00"
+   "claimed_at": "2026-12-23T21:06:47+08:00",
+   "result": "found",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "tw-2022-08-xinxing-rental-fall",
@@ -16286,9 +17120,12 @@
     ]
    ],
    "tried": 0,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019b",
-   "claimed_at": "2026-12-23T21:06:47+08:00"
+   "claimed_at": "2026-12-23T21:06:47+08:00",
+   "result": "found",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "tw-2022-06-anle-community-fall",
@@ -16305,9 +17142,12 @@
     ]
    ],
    "tried": 0,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019b",
-   "claimed_at": "2026-12-23T21:06:47+08:00"
+   "claimed_at": "2026-12-23T21:06:47+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "tw-2022-06-taichung-south-fall",
@@ -16324,9 +17164,12 @@
     ]
    ],
    "tried": 0,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019b",
-   "claimed_at": "2026-12-23T21:06:47+08:00"
+   "claimed_at": "2026-12-23T21:06:47+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "tw-2022-02-banqiao-wenhua-community-fall",
@@ -16343,9 +17186,12 @@
     ]
    ],
    "tried": 0,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019b",
-   "claimed_at": "2026-12-23T21:06:47+08:00"
+   "claimed_at": "2026-12-23T21:06:47+08:00",
+   "result": "found",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "tw-2022-01-yuanli-home-fall",
@@ -16388,9 +17234,12 @@
     ]
    ],
    "tried": 0,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019b",
-   "claimed_at": "2026-12-23T21:06:47+08:00"
+   "claimed_at": "2026-12-23T21:06:47+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "tw-2021-11-dalin-rental-suite",
@@ -16407,9 +17256,12 @@
     ]
    ],
    "tried": 0,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:25:10+08:00"
+   "claimed_at": "2026-12-23T20:25:10+08:00",
+   "result": "found",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "tw-2021-10-guishan-nanshang-community",
@@ -16426,9 +17278,12 @@
     ]
    ],
    "tried": 0,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019b",
-   "claimed_at": "2026-12-23T21:06:47+08:00"
+   "claimed_at": "2026-12-23T21:06:47+08:00",
+   "result": "found",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "tw-2021-09-taoyuan-jingguo-fall",
@@ -16445,9 +17300,12 @@
     ]
    ],
    "tried": 0,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019b",
-   "claimed_at": "2026-12-23T21:06:47+08:00"
+   "claimed_at": "2026-12-23T21:06:47+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "tw-2021-03-dayuan-guolin-rental",
@@ -16486,9 +17344,12 @@
     ]
    ],
    "tried": 0,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019b",
-   "claimed_at": "2026-12-23T21:06:47+08:00"
+   "claimed_at": "2026-12-23T21:06:47+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "tw-2020-12-beitou-community-child-fall",
@@ -16505,9 +17366,12 @@
     ]
    ],
    "tried": 0,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019b",
-   "claimed_at": "2026-12-23T21:06:47+08:00"
+   "claimed_at": "2026-12-23T21:06:47+08:00",
+   "result": "found",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "tw-2020-11-yuanlin-home",
@@ -16524,9 +17388,12 @@
     ]
    ],
    "tried": 0,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019b",
-   "claimed_at": "2026-12-23T21:06:47+08:00"
+   "claimed_at": "2026-12-23T21:06:47+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "tw-2019-12-beitou-home-man",
@@ -16609,9 +17476,12 @@
     ]
    ],
    "tried": 0,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019b",
-   "claimed_at": "2026-12-23T21:06:47+08:00"
+   "claimed_at": "2026-12-23T21:06:47+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "tw-2019-05-banqiao-wende-home",
@@ -16672,9 +17542,12 @@
     ]
    ],
    "tried": 0,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019b",
-   "claimed_at": "2026-12-23T21:06:47+08:00"
+   "claimed_at": "2026-12-23T21:06:47+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "tw-2019-02-zhongshan-tongren-basement",
@@ -16735,9 +17608,12 @@
     ]
    ],
    "tried": 0,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019b",
-   "claimed_at": "2026-12-23T21:06:47+08:00"
+   "claimed_at": "2026-12-23T21:06:47+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "tw-2018-11-xinyi-fude-community-fall",
@@ -16798,9 +17674,12 @@
     ]
    ],
    "tried": 0,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019b",
-   "claimed_at": "2026-12-23T21:06:47+08:00"
+   "claimed_at": "2026-12-23T21:06:47+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "tw-2018-10-taibao-rental-child",
@@ -16861,9 +17740,12 @@
     ]
    ],
    "tried": 0,
-   "status": "claimed",
-   "claimed_by": "1223-1515-main",
-   "claimed_at": "2026-12-23T15:12:41+08:00"
+   "status": "done",
+   "claimed_by": "1223-2019c",
+   "claimed_at": "2026-12-23T21:33:25+08:00",
+   "result": "found",
+   "done_at": "2026-12-23T21:40:47+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "tw-2018-09-zhonghe-jingping-apartment",
@@ -16946,9 +17828,12 @@
     ]
    ],
    "tried": 0,
-   "status": "claimed",
-   "claimed_by": "1223-1515-main",
-   "claimed_at": "2026-12-23T15:12:41+08:00"
+   "status": "done",
+   "claimed_by": "1223-2019c",
+   "claimed_at": "2026-12-23T21:33:25+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-23T21:40:47+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "tw-2018-08-zhongli-linsen-apartment-two",
@@ -17009,9 +17894,12 @@
     ]
    ],
    "tried": 0,
-   "status": "claimed",
-   "claimed_by": "1223-1515-main",
-   "claimed_at": "2026-12-23T15:12:41+08:00"
+   "status": "done",
+   "claimed_by": "1223-2019c",
+   "claimed_at": "2026-12-23T21:33:25+08:00",
+   "result": "found",
+   "done_at": "2026-12-23T21:40:47+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "tw-2018-06-annan-anhe1-home-two",
@@ -17028,9 +17916,12 @@
     ]
    ],
    "tried": 1,
-   "status": "claimed",
-   "claimed_by": "1223-1515-main",
-   "claimed_at": "2026-12-23T15:12:41+08:00"
+   "status": "done",
+   "claimed_by": "1223-2019c",
+   "claimed_at": "2026-12-23T21:33:25+08:00",
+   "result": "found",
+   "done_at": "2026-12-23T21:40:47+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "tw-2018-05-zhongshan-fuxing-apartment-couple",
@@ -17069,9 +17960,12 @@
     ]
    ],
    "tried": 0,
-   "status": "claimed",
-   "claimed_by": "1223-1619",
-   "claimed_at": "2026-12-23T16:21:19+08:00"
+   "status": "done",
+   "claimed_by": "1223-2019c",
+   "claimed_at": "2026-12-23T21:33:25+08:00",
+   "result": "found",
+   "done_at": "2026-12-23T21:40:47+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "tw-2018-05-tamsui-denggong-rental",
@@ -17088,9 +17982,12 @@
     ]
    ],
    "tried": 0,
-   "status": "claimed",
-   "claimed_by": "1223-1619",
-   "claimed_at": "2026-12-23T16:21:19+08:00"
+   "status": "done",
+   "claimed_by": "1223-2019c",
+   "claimed_at": "2026-12-23T21:33:25+08:00",
+   "result": "found",
+   "done_at": "2026-12-23T21:40:47+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "n-2018-04-rental-found",
@@ -17107,9 +18004,12 @@
     ]
    ],
    "tried": 0,
-   "status": "claimed",
-   "claimed_by": "1223-1619",
-   "claimed_at": "2026-12-23T16:21:19+08:00"
+   "status": "done",
+   "claimed_by": "1223-2019c",
+   "claimed_at": "2026-12-23T21:33:25+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-23T21:40:47+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "tw-2018-01-xinzhuang-zhongzheng-suite",
@@ -17126,9 +18026,12 @@
     ]
    ],
    "tried": 1,
-   "status": "claimed",
-   "claimed_by": "1223-1619",
-   "claimed_at": "2026-12-23T16:21:19+08:00"
+   "status": "done",
+   "claimed_by": "1223-2019c",
+   "claimed_at": "2026-12-23T21:33:25+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-23T21:40:47+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "tw-2018-01-tanzi-home-two",
@@ -17145,9 +18048,12 @@
     ]
    ],
    "tried": 0,
-   "status": "claimed",
-   "claimed_by": "1223-1619",
-   "claimed_at": "2026-12-23T16:21:19+08:00"
+   "status": "done",
+   "claimed_by": "1223-2019c",
+   "claimed_at": "2026-12-23T21:33:25+08:00",
+   "result": "found",
+   "done_at": "2026-12-23T21:40:47+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "new-2017-12-rental-co",
@@ -17164,9 +18070,12 @@
     ]
    ],
    "tried": 0,
-   "status": "claimed",
-   "claimed_by": "1223-1619",
-   "claimed_at": "2026-12-23T16:21:19+08:00"
+   "status": "done",
+   "claimed_by": "1223-2019c",
+   "claimed_at": "2026-12-23T21:33:25+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-23T21:40:47+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "tw-2017-11-guishan-apartment-rental",
@@ -17183,9 +18092,12 @@
     ]
    ],
    "tried": 0,
-   "status": "claimed",
-   "claimed_by": "1223-1619",
-   "claimed_at": "2026-12-23T16:21:19+08:00"
+   "status": "done",
+   "claimed_by": "1223-2019c",
+   "claimed_at": "2026-12-23T21:33:25+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-23T21:40:47+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "tw-2017-11-caotun-zhongzheng-home-two",
@@ -17206,9 +18118,12 @@
     ]
    ],
    "tried": 1,
-   "status": "claimed",
-   "claimed_by": "1223-1619",
-   "claimed_at": "2026-12-23T16:21:19+08:00"
+   "status": "done",
+   "claimed_by": "1223-2019c",
+   "claimed_at": "2026-12-23T21:33:25+08:00",
+   "result": "found",
+   "done_at": "2026-12-23T21:40:47+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "tw-2017-11-sanxia-jieshou3-home",
@@ -17225,9 +18140,12 @@
     ]
    ],
    "tried": 0,
-   "status": "claimed",
-   "claimed_by": "1223-1619",
-   "claimed_at": "2026-12-23T16:21:19+08:00"
+   "status": "done",
+   "claimed_by": "1223-2019c",
+   "claimed_at": "2026-12-23T21:33:25+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-23T21:40:47+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "tw-2017-10-kaohsiung-zhonghua-rental-fall",
@@ -17244,9 +18162,12 @@
     ]
    ],
    "tried": 1,
-   "status": "claimed",
-   "claimed_by": "1223-1619",
-   "claimed_at": "2026-12-23T16:21:19+08:00"
+   "status": "done",
+   "claimed_by": "1223-2019c",
+   "claimed_at": "2026-12-23T21:33:25+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-23T21:40:47+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "tw-2017-10-pingzhen-xinfu5-fall",
@@ -17263,9 +18184,12 @@
     ]
    ],
    "tried": 0,
-   "status": "claimed",
-   "claimed_by": "1223-1619",
-   "claimed_at": "2026-12-23T16:21:19+08:00"
+   "status": "done",
+   "claimed_by": "1223-2019c",
+   "claimed_at": "2026-12-23T21:33:25+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-23T21:40:47+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "tw-2017-09-sanchong-home-co-two",
@@ -17282,9 +18206,12 @@
     ]
    ],
    "tried": 1,
-   "status": "claimed",
-   "claimed_by": "1223-1619",
-   "claimed_at": "2026-12-23T16:21:19+08:00"
+   "status": "done",
+   "claimed_by": "1223-2019c",
+   "claimed_at": "2026-12-23T21:33:25+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-23T21:40:47+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "tw-2017-09-xinzhuang-jianan-fall",
@@ -17301,9 +18228,12 @@
     ]
    ],
    "tried": 0,
-   "status": "claimed",
-   "claimed_by": "1223-1619",
-   "claimed_at": "2026-12-23T16:21:19+08:00"
+   "status": "done",
+   "claimed_by": "1223-2019c",
+   "claimed_at": "2026-12-23T21:33:25+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-23T21:40:47+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "tw-2017-04-daan-tonghua-suite",
@@ -17320,9 +18250,12 @@
     ]
    ],
    "tried": 0,
-   "status": "claimed",
-   "claimed_by": "1223-1619",
-   "claimed_at": "2026-12-23T16:21:19+08:00"
+   "status": "done",
+   "claimed_by": "1223-2019c",
+   "claimed_at": "2026-12-23T21:33:25+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-23T21:40:47+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "tw-2017-03-xiluo-home-mother-son",
@@ -17344,8 +18277,8 @@
    ],
    "tried": 0,
    "status": "claimed",
-   "claimed_by": "1223-1619",
-   "claimed_at": "2026-12-23T16:21:19+08:00"
+   "claimed_by": "1223-2219-d",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "tw-2017-03-chiayi-chuiyang-home",
@@ -17363,8 +18296,8 @@
    ],
    "tried": 0,
    "status": "claimed",
-   "claimed_by": "1223-1619",
-   "claimed_at": "2026-12-23T16:21:19+08:00"
+   "claimed_by": "1223-2219-d",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "tw-2017-03-guishan-home-child",
@@ -17382,8 +18315,8 @@
    ],
    "tried": 0,
    "status": "claimed",
-   "claimed_by": "1223-1619",
-   "claimed_at": "2026-12-23T16:21:19+08:00"
+   "claimed_by": "1223-2219-d",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "n-2016-12-rental-suite-two",
@@ -17401,8 +18334,8 @@
    ],
    "tried": 1,
    "status": "claimed",
-   "claimed_by": "1223-1619",
-   "claimed_at": "2026-12-23T16:21:19+08:00"
+   "claimed_by": "1223-2219-d",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "tw-2016-11-gushan-longde-rental",
@@ -17420,8 +18353,8 @@
    ],
    "tried": 0,
    "status": "claimed",
-   "claimed_by": "1223-1619",
-   "claimed_at": "2026-12-23T16:21:19+08:00"
+   "claimed_by": "1223-2219-d",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "tw-2016-10-zhubei-fuxing1-fall",
@@ -17439,8 +18372,8 @@
    ],
    "tried": 1,
    "status": "claimed",
-   "claimed_by": "1223-1619",
-   "claimed_at": "2026-12-23T16:21:19+08:00"
+   "claimed_by": "1223-2219-d",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "tw-2016-10-taoyuan-home-balcony-fall",
@@ -17458,8 +18391,8 @@
    ],
    "tried": 1,
    "status": "claimed",
-   "claimed_by": "1223-1619",
-   "claimed_at": "2026-12-23T16:21:19+08:00"
+   "claimed_by": "1223-2219-d",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "tw-2016-09-kaohsiung-linsen-suite-two",
@@ -17477,8 +18410,8 @@
    ],
    "tried": 0,
    "status": "claimed",
-   "claimed_by": "1223-1619",
-   "claimed_at": "2026-12-23T16:21:19+08:00"
+   "claimed_by": "1223-2219-d",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "tw-2016-08-yonghe-zhongzheng-rental",
@@ -17496,8 +18429,8 @@
    ],
    "tried": 0,
    "status": "claimed",
-   "claimed_by": "1223-1619",
-   "claimed_at": "2026-12-23T16:21:19+08:00"
+   "claimed_by": "1223-2219-d",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "tw-2016-07-banqiao-nanya-w-home-two",
@@ -17515,8 +18448,8 @@
    ],
    "tried": 0,
    "status": "claimed",
-   "claimed_by": "1223-1619",
-   "claimed_at": "2026-12-23T16:21:19+08:00"
+   "claimed_by": "1223-2219-d",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "tw-2016-06-mingjian-factory-dorm",
@@ -17534,8 +18467,8 @@
    ],
    "tried": 0,
    "status": "claimed",
-   "claimed_by": "1223-1619",
-   "claimed_at": "2026-12-23T16:21:19+08:00"
+   "claimed_by": "1223-2219-d",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "tw-2016-05-hsinchu-county-home-shop",
@@ -17553,8 +18486,8 @@
    ],
    "tried": 1,
    "status": "claimed",
-   "claimed_by": "1223-1619",
-   "claimed_at": "2026-12-23T16:21:19+08:00"
+   "claimed_by": "1223-2219-d",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "tw-2016-01-puzi-home-drinking",
@@ -17572,8 +18505,8 @@
    ],
    "tried": 1,
    "status": "claimed",
-   "claimed_by": "1223-1619",
-   "claimed_at": "2026-12-23T16:21:19+08:00"
+   "claimed_by": "1223-2219-d",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "tw-2015-12-bade-luguang-fall",
@@ -17591,8 +18524,8 @@
    ],
    "tried": 0,
    "status": "claimed",
-   "claimed_by": "1223-1619",
-   "claimed_at": "2026-12-23T16:21:19+08:00"
+   "claimed_by": "1223-2219-d",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "tw-2015-11-tamsui-xinshi1-apartment",
@@ -17610,8 +18543,8 @@
    ],
    "tried": 0,
    "status": "claimed",
-   "claimed_by": "1223-1619",
-   "claimed_at": "2026-12-23T16:21:19+08:00"
+   "claimed_by": "1223-2219-d",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "n-2015-11-guanghua-suite",
@@ -17633,8 +18566,8 @@
    ],
    "tried": 1,
    "status": "claimed",
-   "claimed_by": "1223-1619",
-   "claimed_at": "2026-12-23T16:21:19+08:00"
+   "claimed_by": "1223-2219-d",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "tw-2015-11-shetou-zhongyi-home",
@@ -17652,8 +18585,8 @@
    ],
    "tried": 1,
    "status": "claimed",
-   "claimed_by": "1223-1619",
-   "claimed_at": "2026-12-23T16:21:19+08:00"
+   "claimed_by": "1223-2219-d",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "tw-2015-11-beitou-sanhe2-apartment",
@@ -17671,8 +18604,8 @@
    ],
    "tried": 1,
    "status": "claimed",
-   "claimed_by": "1223-1619",
-   "claimed_at": "2026-12-23T16:21:19+08:00"
+   "claimed_by": "1223-2219-d",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "tw-2015-10-yonghe-home",
@@ -17690,8 +18623,8 @@
    ],
    "tried": 0,
    "status": "claimed",
-   "claimed_by": "1223-1619",
-   "claimed_at": "2026-12-23T16:21:19+08:00"
+   "claimed_by": "1223-2219-d",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "tw-2015-09-xinzhuang-rental-two",
@@ -17709,8 +18642,8 @@
    ],
    "tried": 1,
    "status": "claimed",
-   "claimed_by": "1223-1619",
-   "claimed_at": "2026-12-23T16:21:19+08:00"
+   "claimed_by": "1223-2219-d",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "tw-2015-08-taichung-campus-dorm",
@@ -17728,8 +18661,8 @@
    ],
    "tried": 0,
    "status": "claimed",
-   "claimed_by": "1223-1619",
-   "claimed_at": "2026-12-23T16:21:19+08:00"
+   "claimed_by": "1223-2219-d",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "tw-2015-08-taipei-keqiang-suite",
@@ -17751,8 +18684,8 @@
    ],
    "tried": 0,
    "status": "claimed",
-   "claimed_by": "1223-1619",
-   "claimed_at": "2026-12-23T16:21:19+08:00"
+   "claimed_by": "1223-2219-d",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "tw-2015-08-beitou-rental-homicide",
@@ -17770,8 +18703,8 @@
    ],
    "tried": 1,
    "status": "claimed",
-   "claimed_by": "1223-1619",
-   "claimed_at": "2026-12-23T16:21:19+08:00"
+   "claimed_by": "1223-2219-d",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "tw-2015-07-sanxia-yongan-home",
@@ -17789,8 +18722,8 @@
    ],
    "tried": 1,
    "status": "claimed",
-   "claimed_by": "1223-1619",
-   "claimed_at": "2026-12-23T16:21:19+08:00"
+   "claimed_by": "1223-2219-d",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "tw-2015-06-dayuan-rental-two",
@@ -17812,8 +18745,8 @@
    ],
    "tried": 0,
    "status": "claimed",
-   "claimed_by": "1223-1619",
-   "claimed_at": "2026-12-23T16:21:19+08:00"
+   "claimed_by": "1223-2219-d",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "tw-2015-04-taibao-suite",
@@ -17831,8 +18764,8 @@
    ],
    "tried": 1,
    "status": "claimed",
-   "claimed_by": "1223-1619",
-   "claimed_at": "2026-12-23T16:21:19+08:00"
+   "claimed_by": "1223-2219-d",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "tw-2015-04-taoyuan-suite-student",
@@ -17854,8 +18787,8 @@
    ],
    "tried": 1,
    "status": "claimed",
-   "claimed_by": "1223-1619",
-   "claimed_at": "2026-12-23T16:21:19+08:00"
+   "claimed_by": "1223-2219-d",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "tw-2015-04-toufen-suite-two",
@@ -17873,8 +18806,8 @@
    ],
    "tried": 0,
    "status": "claimed",
-   "claimed_by": "1223-1619",
-   "claimed_at": "2026-12-23T16:21:19+08:00"
+   "claimed_by": "1223-2219-d",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "tw-2015-03-miaoli-home-death",
@@ -17892,8 +18825,8 @@
    ],
    "tried": 0,
    "status": "claimed",
-   "claimed_by": "1223-1619",
-   "claimed_at": "2026-12-23T16:21:19+08:00"
+   "claimed_by": "1223-2219-d",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "tw-2015-03-neimen-zhongzheng-fire-two",
@@ -17911,8 +18844,8 @@
    ],
    "tried": 1,
    "status": "claimed",
-   "claimed_by": "1223-1619",
-   "claimed_at": "2026-12-23T16:21:19+08:00"
+   "claimed_by": "1223-2219-d",
+   "claimed_at": "2026-12-23T22:22:00+08:00"
   },
   {
    "key": "n-2015-03-home-rooftop-fall",
@@ -21017,253 +21950,311 @@
    "key": "lead-9afe2939b5",
    "pool": "leads",
    "slice": "2025-新北市",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "keep",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "lead-523b32a82c",
    "pool": "leads",
    "slice": "2026-宜蘭縣",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "keep",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "lead-202672fa99",
    "pool": "leads",
    "slice": "2026-雲林縣",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "new_event",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "lead-4cf34c55f8",
    "pool": "leads",
    "slice": "2026-南投縣",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "keep",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "lead-942a43197f",
    "pool": "leads",
    "slice": "2025-基隆市",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "close",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "lead-54dfcea9cf",
    "pool": "leads",
    "slice": "2021-嘉義縣",
-   "status": "claimed",
-   "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "status": "done",
+   "result": "close",
+   "done_at": "2026-12-23T21:27:09+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "lead-fdc180acce",
    "pool": "leads",
    "slice": "2025-台東縣",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "close",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "lead-97a6957fef",
    "pool": "leads",
    "slice": "2025-台東縣",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "close",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "lead-703ce41549",
    "pool": "leads",
    "slice": "2025-澎湖縣",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "close",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "lead-12ea2c53b1",
    "pool": "leads",
    "slice": "2024-基隆市",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "keep",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "lead-30c65b052f",
    "pool": "leads",
    "slice": "2024-彰化縣",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "close",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "lead-4c8786c6f4",
    "pool": "leads",
    "slice": "2026-台中市",
-   "status": "claimed",
-   "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "status": "done",
+   "result": "close",
+   "done_at": "2026-12-23T21:27:09+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "lead-05f29018a8",
    "pool": "leads",
    "slice": "2025-嘉義縣",
-   "status": "claimed",
-   "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "status": "done",
+   "result": "close",
+   "done_at": "2026-12-23T21:27:09+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "lead-f6eab02a7e",
    "pool": "leads",
    "slice": "2025-嘉義縣",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "close",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "lead-306c3a1910",
    "pool": "leads",
    "slice": "2025-屏東縣",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "close",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "lead-63130fd2fc",
    "pool": "leads",
    "slice": "2024-花蓮縣",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "close",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "lead-cccd70ac0c",
    "pool": "leads",
    "slice": "2026-高雄市",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "keep",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "lead-b2a6208d2e",
    "pool": "leads",
    "slice": "2026-基隆市",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "keep",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "lead-901f1f3ccf",
    "pool": "leads",
    "slice": "2023-彰化縣",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "new_event",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "lead-4ba7afe823",
    "pool": "leads",
    "slice": "2023-彰化縣",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "new_event",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "lead-7e86e77b2c",
    "pool": "leads",
    "slice": "2025-新竹市",
    "status": "claimed",
-   "claimed_by": "1223-1619",
-   "claimed_at": "2026-12-23T16:21:19+08:00"
+   "claimed_by": "1223-2219-e",
+   "claimed_at": "2026-12-23T22:22:01+08:00"
   },
   {
    "key": "lead-6a2ddf046f",
    "pool": "leads",
    "slice": "2023-台南市",
    "status": "claimed",
-   "claimed_by": "1223-1619",
-   "claimed_at": "2026-12-23T16:21:19+08:00"
+   "claimed_by": "1223-2219-e",
+   "claimed_at": "2026-12-23T22:22:01+08:00"
   },
   {
    "key": "lead-ee366656c0",
    "pool": "leads",
    "slice": "2010-連江縣",
    "status": "claimed",
-   "claimed_by": "1223-1619",
-   "claimed_at": "2026-12-23T16:21:19+08:00"
+   "claimed_by": "1223-2219-e",
+   "claimed_at": "2026-12-23T22:22:01+08:00"
   },
   {
    "key": "lead-c11504b1fc",
    "pool": "leads",
    "slice": "2026-台北市",
    "status": "claimed",
-   "claimed_by": "1223-1619",
-   "claimed_at": "2026-12-23T16:21:19+08:00"
+   "claimed_by": "1223-2219-e",
+   "claimed_at": "2026-12-23T22:22:01+08:00"
   },
   {
    "key": "lead-60c857a156",
    "pool": "leads",
    "slice": "2022-台北市",
    "status": "claimed",
-   "claimed_by": "1223-1619",
-   "claimed_at": "2026-12-23T16:21:19+08:00"
+   "claimed_by": "1223-2219-e",
+   "claimed_at": "2026-12-23T22:22:01+08:00"
   },
   {
    "key": "lead-ab00802efa",
    "pool": "leads",
    "slice": "2023-嘉義縣",
    "status": "claimed",
-   "claimed_by": "1223-1619",
-   "claimed_at": "2026-12-23T16:21:19+08:00"
+   "claimed_by": "1223-2219-e",
+   "claimed_at": "2026-12-23T22:22:01+08:00"
   },
   {
    "key": "lead-65a1b7da27",
    "pool": "leads",
    "slice": "2026-基隆市",
    "status": "claimed",
-   "claimed_by": "1223-1619",
-   "claimed_at": "2026-12-23T16:21:19+08:00"
+   "claimed_by": "1223-2219-e",
+   "claimed_at": "2026-12-23T22:22:01+08:00"
   },
   {
    "key": "lead-7d306d04dc",
    "pool": "leads",
    "slice": "2026-新北市",
    "status": "claimed",
-   "claimed_by": "1223-1619",
-   "claimed_at": "2026-12-23T16:21:19+08:00"
+   "claimed_by": "1223-2219-e",
+   "claimed_at": "2026-12-23T22:22:01+08:00"
   },
   {
    "key": "lead-61d68d7d5f",
    "pool": "leads",
    "slice": "2022-桃園市",
    "status": "claimed",
-   "claimed_by": "1223-1619",
-   "claimed_at": "2026-12-23T16:21:19+08:00"
+   "claimed_by": "1223-2219-e",
+   "claimed_at": "2026-12-23T22:22:01+08:00"
   },
   {
    "key": "lead-f867f28226",
    "pool": "leads",
    "slice": "2020-新竹市",
    "status": "claimed",
-   "claimed_by": "1223-1619",
-   "claimed_at": "2026-12-23T16:21:19+08:00"
+   "claimed_by": "1223-2219-e",
+   "claimed_at": "2026-12-23T22:22:01+08:00"
   },
   {
    "key": "lead-19c4b1a327",
    "pool": "leads",
    "slice": "2012-花蓮縣",
-   "status": "pending"
+   "status": "claimed",
+   "claimed_by": "1223-2219-e",
+   "claimed_at": "2026-12-23T22:22:01+08:00"
   },
   {
    "key": "lead-fd6340f058",
    "pool": "leads",
    "slice": "2021-桃園市",
-   "status": "pending"
+   "status": "claimed",
+   "claimed_by": "1223-2219-e",
+   "claimed_at": "2026-12-23T22:22:01+08:00"
   },
   {
    "key": "lead-40ca857a20",
@@ -22222,9 +23213,12 @@
    "city": "連江縣",
    "year": 2024,
    "queries": 3,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "done",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "slice-2024-雲林縣",
@@ -22232,9 +23226,12 @@
    "city": "雲林縣",
    "year": 2024,
    "queries": 4,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "done",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "slice-2024-嘉義縣",
@@ -22242,9 +23239,12 @@
    "city": "嘉義縣",
    "year": 2024,
    "queries": 4,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "done",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "slice-2024-花蓮縣",
@@ -22252,9 +23252,12 @@
    "city": "花蓮縣",
    "year": 2024,
    "queries": 4,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "done",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "slice-2024-台東縣",
@@ -22262,9 +23265,12 @@
    "city": "台東縣",
    "year": 2024,
    "queries": 4,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "done",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "slice-2024-澎湖縣",
@@ -22272,9 +23278,12 @@
    "city": "澎湖縣",
    "year": 2024,
    "queries": 4,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "done",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "slice-2024-金門縣",
@@ -22282,9 +23291,12 @@
    "city": "金門縣",
    "year": 2024,
    "queries": 4,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "done",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "slice-2024-嘉義市",
@@ -22292,9 +23304,12 @@
    "city": "嘉義市",
    "year": 2024,
    "queries": 5,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1223-2019",
-   "claimed_at": "2026-12-23T20:22:19+08:00"
+   "claimed_at": "2026-12-23T20:22:19+08:00",
+   "result": "done",
+   "done_at": "2026-12-23T21:26:49+08:00",
+   "run": "第 58 次"
   },
   {
    "key": "slice-2024-屏東縣",
@@ -27438,6 +28453,171 @@
    "city": "新竹市／新竹縣",
    "year": 1990,
    "queries": 4,
+   "status": "pending"
+  },
+  {
+   "key": "tw-2026-10-hualien-zhongzheng-suite-assault",
+   "pool": "second_source",
+   "city": "花蓮縣",
+   "dist": "花蓮市",
+   "road": "中正路",
+   "date": "2026-10-21",
+   "summary": "花蓮市中正路一處出租套房，2026 年 10 月 21 日凌晨一名六十多歲男子與友人飲酒後發生衝突、遭毆打受傷，送醫後當天下午不治；死因與經過由檢警調查。",
+   "src": [
+    [
+     "三立新聞網",
+     "https://www.setn.com/news/1929192"
+    ]
+   ],
+   "tried": 0,
+   "status": "pending"
+  },
+  {
+   "key": "tw-2026-09-fengshan-wenlong-e-residential-fall",
+   "pool": "second_source",
+   "city": "高雄市",
+   "dist": "鳳山區",
+   "road": "文龍東路",
+   "date": "2026-09-05",
+   "summary": "鳳山區文龍東路旁一棟大樓，2026 年 9 月 5 日清晨一名獨居的中年女住戶疑自住處高處墜落，警消到場時已明顯死亡；初步鑑識未發現外力介入，報請檢察官相驗。",
+   "src": [
+    [
+     "聯合新聞網",
+     "https://udn.com/news/story/7320/9736138"
+    ]
+   ],
+   "tried": 0,
+   "status": "pending"
+  },
+  {
+   "key": "tw-2026-08-lunbei-tin-house-fire",
+   "pool": "second_source",
+   "city": "雲林縣",
+   "dist": "崙背鄉",
+   "road": "民主路",
+   "date": "2026-08-25",
+   "summary": "崙背鄉一棟三代同住的鐵皮平房住家，2026 年 8 月 25 日清晨起火，消防救出三人送醫，其中一名六十多歲的男屋主送醫後不治，另兩人受傷；起火原因待查。",
+   "src": [
+    [
+     "中國時報",
+     "https://www.chinatimes.com/newspapers/20260826000603-260107"
+    ],
+    [
+     "中央社（Focus Taiwan 英文）",
+     "https://focustaiwan.tw/society/202608250006"
+    ]
+   ],
+   "tried": 0,
+   "status": "pending"
+  },
+  {
+   "key": "tw-2026-06-dajia-home-man",
+   "pool": "second_source",
+   "city": "台中市",
+   "dist": "大甲區",
+   "road": "",
+   "date": "2026-06-15",
+   "summary": "大甲區一處住家，2026 年 6 月 15 日中午一名三十多歲男子被家人發現倒臥在自己房內，警消到場時已明顯死亡；警方初步排除外力介入，報請檢方相驗。",
+   "src": [
+    [
+     "壹蘋新聞網",
+     "https://news.nextapple.com/local/20260617/A2C08F6904494EE1BF20F7F50C6A8789"
+    ]
+   ],
+   "tried": 0,
+   "status": "pending"
+  },
+  {
+   "key": "tw-2026-04-guishan-xingfu9-fire",
+   "pool": "second_source",
+   "city": "桃園市",
+   "dist": "龜山區",
+   "road": "幸福九街",
+   "date": "2026-04-28",
+   "summary": "龜山區幸福九街一處公寓住家上午起火，鄰居見黑煙報案，消防人員救出屋內一名女子時已無呼吸心跳，送醫後不治；起火原因待消防與警方釐清。",
+   "src": [
+    [
+     "聯合新聞網",
+     "https://udn.com/news/story/7320/9469237"
+    ]
+   ],
+   "tried": 0,
+   "status": "pending"
+  },
+  {
+   "key": "lead-6ff284b1fd",
+   "pool": "leads",
+   "slice": "2015-桃園市",
+   "status": "pending"
+  },
+  {
+   "key": "lead-429e060085",
+   "pool": "leads",
+   "slice": "2026-新北市",
+   "status": "pending"
+  },
+  {
+   "key": "lead-524c82b248",
+   "pool": "leads",
+   "slice": "2025-台中市",
+   "status": "pending"
+  },
+  {
+   "key": "lead-acf8140932",
+   "pool": "leads",
+   "slice": "2026-嘉義縣",
+   "status": "pending"
+  },
+  {
+   "key": "lead-1d68951ed0",
+   "pool": "leads",
+   "slice": "2026-台中市",
+   "status": "pending"
+  },
+  {
+   "key": "lead-da38a558d7",
+   "pool": "leads",
+   "slice": "2026-台中市",
+   "status": "pending"
+  },
+  {
+   "key": "lead-8b1c6efe1b",
+   "pool": "leads",
+   "slice": "2025-台中市",
+   "status": "pending"
+  },
+  {
+   "key": "tw-2018-11-tamsui-community-fall",
+   "pool": "second_source",
+   "city": "新北市",
+   "dist": "淡水區",
+   "road": "",
+   "date": "2018-11-28",
+   "summary": "淡水區一處社區大樓，早上一名男住戶自高處墜落到中庭，當場死亡；警方初步排除他殺與外力介入，詳細原因當時仍待調查。",
+   "src": [
+    [
+     "中時新聞網",
+     "https://www.chinatimes.com/realtimenews/20181128002086-263203"
+    ]
+   ],
+   "tried": 0,
+   "status": "pending"
+  },
+  {
+   "key": "tw-2018-08-neihu-neihu3-community-fall",
+   "pool": "second_source",
+   "city": "台北市",
+   "dist": "內湖區",
+   "road": "內湖路三段",
+   "date": "2018-08-09",
+   "summary": "內湖路三段一處社區大樓，2018 年 8 月 9 日下午一名男子自高處墜落死亡；警方初步排除外力介入，詳細情形當時仍在釐清。",
+   "src": [
+    [
+     "自由時報",
+     "https://news.ltn.com.tw/news/society/breakingnews/2514337"
+    ]
+   ],
+   "tried": 0,
    "status": "pending"
   }
  ]
