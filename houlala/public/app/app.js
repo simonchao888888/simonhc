@@ -1979,7 +1979,7 @@ function startJob(q = S.q, opt = {}) {
   const st = JSON.parse(JSON.stringify({ ...S, q })), map = new Map(), cl = clips.map((c) => { const x = { ...c, cuts: c.cuts.map((y) => ({ ...y })), thumbs: [] }; map.set(c, x); return x; }), t = timeline(cl, st), [W, H] = outSize(q);
   if (opt.bench) { if (st.filter === 'none') st.filter = 'bright'; st.fx.kenburns = true; } // 試跑時加上常見的濾鏡和推近，估的時間才準
   const cv2 = mkCanvas(), ba2 = mkCanvas(), wk2 = mkCanvas(), rd = needRead(st); const path = opt.path || pathFor(); cv2._direct = path !== 'w'; cv2._gx = path === 'g' ? window.HLGL?.mix()?.start(W, H) : null; cv2.width = W; cv2.height = H; wk2._read = rd;
-  const j = { id: uid(), sig: exportSig(), q, W, H, path, st, sg: t.segs, len: t.total, dur: t.total / st.speed, music: musicBuf, voice: {}, state: 'run', p: 0, eta: null, fps: 0, bg: !!opt.bg, bench: opt.bench || 0, from: opt.from || 0, gx: cv2._gx, t0: performance.now(), mem: !!opt.mem, blob: null, err: null, stop: false };
+  const j = { id: uid(), sig: exportSig(), q, W, H, path, st, sg: t.segs, len: t.total, dur: t.total / st.speed, music: musicBuf, voice: {}, state: 'run', p: 0, eta: null, fps: 0, bg: !!opt.bg, bench: opt.bench || 0, from: opt.from || 0, gx: cv2._gx, nochk: opt.nochk, t0: performance.now(), mem: !!opt.mem, blob: null, err: null, stop: false };
   j.v = [st, cl, t.segs, t.bounds, t.vtotal, t.total, 0, 0, false, null, new Map(), true, false, 'clips', null, null, '', -1, null, -1, false, cv2, cv2.getContext('2d', cv2._gx && !FILTER_OK ? { willReadFrequently: true } : undefined), wk2, wk2.getContext('2d', rd ? { willReadFrequently: true } : undefined), ba2, ba2.getContext('2d'), outroImg, musicBuf];
   j.ev = inside(j, () => sfxEvents()); j.duck = st.pk.on && st.pk.duck ? inside(j, () => pkPlan().duck) : null; j.cancel = () => { if (j.state === 'run') { j.stop = true; j.wake?.(); setTimeout(() => j.kill?.(new Error('cancel')), 2500); } };
   j.done = runJob(j).then((r) => { j.state = 'done'; j.p = 1; j.eta = 0; Object.assign(j, r); }, (e) => { j.state = e?.message === 'cancel' ? 'cancel' : 'fail'; j.why = e?.message || String(e); j.error = e; if (j.state === 'fail' && !e?.unsupported) console.error('匯出失敗', e); }).then(() => { j.took = (performance.now() - j.t0) / 1000; if (!j.bench) jobEvt(j); return j; });
@@ -2036,7 +2036,7 @@ async function runJob(j) {
       const bf = br?.list.length && at ? await HLBr.jobStep(br, T, .5 / FPS) : null;
       const vf = inside(j, () => {
         brFrames = bf || new Map(); if (at && cur) { frameOverride = { img: cur, rot: at.c.vd.rot }; exportSt = at.st; }
-        const g = cv._gx; lastWorkKey = ''; try { render(); if (g) { if (!g.hit) g.full(cv); else if (j.bench ? k === 3 : k === 0 || k === 45 || k % 900 === 150) sameGX(g); } } finally { brFrames = null; GX = null; }
+        const g = cv._gx; lastWorkKey = ''; try { render(); if (g) { if (!g.hit) g.full(cv); else if (!j.nochk && (j.bench ? k === 3 : k === 0 || k === 45 || k % 900 === 150)) sameGX(g); } } finally { brFrames = null; GX = null; }
         try { return new VideoFrame(g ? g.canvas : cv, { timestamp: Math.round(outT * 1e6), duration: Math.round(1e6 / FPS) }); } catch (e) { throw Object.assign(new Error('瀏覽器讀不到畫面內容，可能是記憶體不足'), { cause: e, unsupported: 1, retry: j.path === 'd' ? '' : 'gl' }); }
       });
       venc.encode(vf, { keyFrame: k % (FPS * 2) === 0 }); vf.close(); alive();

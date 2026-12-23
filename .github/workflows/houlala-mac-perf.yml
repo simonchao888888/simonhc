@@ -3,12 +3,13 @@
 # chrome、safari＝用執行時選的分支量（本機伺服器，辨識用存好的結果、固定等 5 秒，不花雲端額度），還沒上線的程式也能測
 # ios＝iPhone 模擬器的 Safari（模擬器的編碼器沒有回應，只能找匯出以外的錯誤，速度不能代表真機）
 # bench＝不做成片，只比較 Safari、Chrome 各種畫法的匯出速度
+# diag＝在 Safari 逐項診斷匯出：每種畫布能不能讀、三種畫法的錯誤、成片解碼回來的截圖與聲音對齊（結果都印在記錄裡）
 # os：排不到 macos-15 時可改用 macos-14、macos-15-intel、macos-26
 name: Houlala Mac 量時間
 on:
   workflow_dispatch:
     inputs:
-      what: { description: 'now、chrome、safari、ios、bench 或 before', default: 'now', required: false }
+      what: { description: 'now、chrome、safari、diag、ios、bench 或 before', default: 'now', required: false }
       os: { description: '主機', default: 'macos-15', required: false }
 permissions:
   contents: read
@@ -70,7 +71,7 @@ jobs:
           echo '== 改版前，手機模式（模擬）'; node old.mjs "$V" 1 phone
           echo '== 現在，手機模式（模擬）'; node run.mjs chrome "$V" 1 "$N" phone
   ios:
-    if: inputs.what == 'ios' || inputs.what == 'safari' || inputs.what == 'bench'
+    if: inputs.what == 'ios' || inputs.what == 'safari' || inputs.what == 'bench' || inputs.what == 'diag'
     needs: videos
     runs-on: ${{ inputs.os || 'macos-15' }}
     timeout-minutes: 75
@@ -83,6 +84,10 @@ jobs:
         if: inputs.what == 'bench'
         run: |
           mkdir -p "$RUNNER_TEMP/w"; for b in SAFARI CHROME; do echo "== $b"; env $b=1 LIMIT=600 OUT="$RUNNER_TEMP/w" node houlala/test/mac/ios.mjs "$RUNNER_TEMP/v/t180.mp4" bench; killall Safari "Google Chrome" 2>/dev/null || true; done
+      - name: 診斷 Safari 匯出
+        if: inputs.what == 'diag'
+        run: |
+          mkdir -p "$RUNNER_TEMP/w"; for m in diag diag720; do echo "== $m"; SAFARI=1 FIX=fin180 LIMIT=500 OUT="$RUNNER_TEMP/w" node houlala/test/mac/ios.mjs "$RUNNER_TEMP/v/t180.mp4" $m; killall Safari || true; sleep 2; done
       - name: 電腦版 Safari
         if: inputs.what == 'safari'
         run: |
