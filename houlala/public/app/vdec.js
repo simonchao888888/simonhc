@@ -78,7 +78,10 @@ async function* frames(v, ranges, to0) {
   const runs = plan(S, ranges), end = ranges[ranges.length - 1][1], AHEAD = v.ahead || 6;
   const queue = []; let done = false, error = null, ended = false, wake = null, gate = null;
   const notify = () => { if (wake) { const w = wake; wake = null; w(); } }, open = () => { if (gate) { const g = gate; gate = null; g(); } };
-  const dec = new VideoDecoder({ output: (f) => { if (done) { f.close(); return; } queue.push(f); notify(); }, error: (e) => { error = e; notify(); open(); } });
+  // Safari 的解碼器有時照「解碼順序」吐畫面，有 B 格的影片（iPhone、很多手機拍的）會前後顛倒。所以先留在 held 排好：收到比手上都晚的一格，就代表前面的都到齊了
+  const held = [], release = () => { if (held.length) { queue.push(...held.splice(0)); notify(); } };
+  const take = (f) => { if (done) { f.close(); return; } if (held.length && f.timestamp >= held[held.length - 1].timestamp) release(); let i = held.length; while (i && held[i - 1].timestamp > f.timestamp) i--; held.splice(i, 0, f); };
+  const dec = new VideoDecoder({ output: take, error: (e) => { error = e; notify(); open(); } });
   const evt = 'ondequeue' in dec; if (evt) dec.addEventListener('dequeue', open);
   dec.configure(v.config);
   const full = () => !done && !error && (dec.decodeQueueSize > 12 || queue.length > AHEAD);
@@ -86,7 +89,7 @@ async function* frames(v, ranges, to0) {
   const feeder = (async () => {
     try {
       for (const [n, [first, last]] of runs.entries()) {
-        if (n) await dec.flush(); // 跳過一大段：先把前面的畫面收完，再從關鍵格開始
+        if (n) { await dec.flush(); release(); } // 跳過一大段：先把前面的畫面收完，再從關鍵格開始
         for (let i = first; i <= last && !done && !error;) {
           // 一次讀一批連續樣本，減少讀檔次數
           let j = i, lo = S[i].off, hi = S[i].off + S[i].size;
@@ -101,7 +104,7 @@ async function* frames(v, ranges, to0) {
           i = j + 1;
         }
       }
-      if (!done && !error) await dec.flush();
+      if (!done && !error) { await dec.flush(); release(); }
     } catch (e) { error = error || e; }
     ended = true; notify();
   })();
@@ -113,7 +116,7 @@ async function* frames(v, ranges, to0) {
       yield f;
     }
   } finally {
-    done = true; open(); while (queue.length) queue.shift().close();
+    done = true; open(); for (const f of [...queue.splice(0), ...held.splice(0)]) f.close();
     try { if (dec.state !== 'closed') dec.close(); } catch (e) {}
     await feeder.catch(() => {});
   }

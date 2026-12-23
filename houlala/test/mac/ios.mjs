@@ -31,6 +31,7 @@ http.createServer(async (q, r) => {
   const u = new URL(q.url, 'http://x'); try {
     if (u.pathname === '/__t.js') { r.writeHead(200, { 'content-type': 'text/javascript' }); return r.end((FIX || '') + (process.env.PLAIN ? '' : (/bench|diag|^enc/.test(MODE) ? fs.readFileSync(new URL(`./${/diag/.test(MODE) ? 'diag' : /^enc/.test(MODE) ? 'enc' : 'bench'}-page.js`, import.meta.url), 'utf8') : '') + PAGE)); }
     if (u.pathname === '/__v') { r.writeHead(200, { 'content-type': 'application/octet-stream', 'content-length': fs.statSync(FILE).size }); return fs.createReadStream(FILE).pipe(r); }
+    if (u.pathname.startsWith('/__m/')) { r.writeHead(200, { 'content-type': 'video/mp4' }); return r.end(fs.readFileSync(new URL('./' + path.basename(u.pathname), import.meta.url))); }
     if (u.pathname === '/__shot') { shot(u.search.slice(1)); r.writeHead(204); return r.end(); }
     if (u.pathname === '/__f') { const w = fs.createWriteStream(path.join(OUT, 'out-ios.mp4')); q.pipe(w); w.on('finish', () => { console.log(at(), '存檔', fs.statSync(path.join(OUT, 'out-ios.mp4')).size); r.writeHead(204); r.end(); }); return; }
     const body = async () => { const a = []; for await (const c of q) a.push(c); return Buffer.concat(a); };
