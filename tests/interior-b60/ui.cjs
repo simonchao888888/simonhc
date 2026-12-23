@@ -1,6 +1,6 @@
 // 用法：node ui.cjs layout|edit|edit2|edit3|plan|store|upload|upload2|report|houses   （需先在 public/ 開靜態伺服器 :8766）
 const { chromium } = require('playwright'), fs = require('fs'), os = require('os'), path = require('path');
-const BASE = process.env.BASE || 'http://localhost:8766/interior-b60/index.html', M = process.argv[2], tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'b60-'));
+const BASE = process.env.BASE || 'http://localhost:8766/interior/index.html', M = process.argv[2], tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'b60-'));
 let bad = 0; const ok = (c, n, x = '') => { if (!c) bad++; console.log(`${c ? 'PASS' : 'FAIL'} [${M}] ${n}${x !== '' ? ' — ' + x : ''}`); };
 (async () => {
   const b = await chromium.launch({ env: { ...process.env, LANG: 'C.UTF-8', LC_ALL: 'C.UTF-8' }, args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }), errs = [], ext = [];

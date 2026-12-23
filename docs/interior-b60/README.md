@@ -1,6 +1,6 @@
-# Simon HC Interior Studio B6.0（測試版，尚未上線）
+# Simon HC Interior Studio B6.0（正式版 /interior/，2026-12-23 上線）
 
-正式站 `/interior/` 仍是 B5.0。B6.0 在 `public/interior-b60/`（noindex）。回復節點：commit 9349a484。
+程式在 `public/interior/`。B5.0 備份在 `public/interior-b50/`；開發前的回復節點：commit 9349a484。
 
 ## 結構
 - 畫面：`index.html`、`b60/style.css`、`b60/app.js`（工作室）、`home.js`（首頁）。
@@ -23,10 +23,9 @@
 - `node tests/interior-b60/ui6.cjs fix1|fix2|fix3|fixm|migrate|compare|states|health|money|draw|view|view2|mobile`
 - `node tests/interior-b60/houses.mjs`、`tests/interior-b60/detect/`（見該處 README）
 
-## 上線方式（需 Simon 同意）
-1. 把 `public/interior/` 複製成 `public/interior-b50/` 並加 noindex。
-2. 用 `public/interior-b60/` 取代 `public/interior/`，移除 noindex 與「測試版」字樣；資料夾 `b60/`、`thumbs60/`、`shots60/`、`models60/` 都是新名稱（正式站快取忽略查詢字串，JS 1 小時、圖片 7 天）。
-3. 回復：反向操作，或還原該次合併。專案存在同一個瀏覽器資料庫，B5.0 專案可直接開啟。
+## 上線與回復
+2026-12-23 上線於 `/interior/`。B5.0 備份在 `public/interior-b50/`（noindex）。
+回復：把 `public/interior/` 換回 `public/interior-b50/` 的內容並移除 noindex，推到 main；或還原該次合併。專案存在同一個瀏覽器資料庫。
 
 ## 素材授權
 - 家具模型、材質、窗景：程式產生，本專案自製。

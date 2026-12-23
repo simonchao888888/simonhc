@@ -1,6 +1,6 @@
 // 產生 B6.0 首頁、案例、風格與預覽圖：全部由網站自己的 3D 引擎算出（不是照片或 AI 情境圖）。
 // 用法：node scripts/interior/render_shots_b60.cjs <輸出資料夾> house:<id>|style:<id>|hero|reno|ui   （需先在 public/ 開 :8766）
-const { chromium } = require('playwright'), fs = require('fs'), path = require('path'); const [, , out, job, N = '8'] = process.argv, BASE = (process.env.BASE || 'http://localhost:8766') + '/interior-b60/index.html'; fs.mkdirSync(out, { recursive: true });
+const { chromium } = require('playwright'), fs = require('fs'), path = require('path'); const [, , out, job, N = '8'] = process.argv, BASE = (process.env.BASE || 'http://localhost:8766') + '/interior/index.html'; fs.mkdirSync(out, { recursive: true });
 (async () => {
   const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }), p = await b.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 }); p.on('pageerror', (e) => console.log('ERR', e.message)); p.on('console', (m) => m.type() === 'error' && /models/.test(m.location().url || '') && console.log('MISS', m.location().url)); await p.goto(BASE); const save = (n, u) => fs.writeFileSync(path.join(out, n + '.png'), Buffer.from(u.split(',')[1], 'base64'));
   const [kind, id] = job.split(':'); const render = (house, style, time, list, reno) => p.evaluate(async ([house, style, time, list, reno, N]) => {
