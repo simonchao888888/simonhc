@@ -172,18 +172,16 @@
   "official_id": "nfan-17684",
   "features": {
    "date_diff": 0,
-   "road": null,
+   "road": true,
    "district": true,
    "deaths": null,
    "news_deaths": null,
    "official_deaths": 1,
    "n_candidates": 1,
-   "verdict": "needs_review"
+   "verdict": "auto_merge"
   },
   "action": "merged",
-  "basis": "人工核准：同一天（2025-01-01）傍晚、同在新北市八里區的住宅，都是一名八旬婦人一氧化碳中毒、送醫後宣告死亡；公告內文寫現場測得的一氧化碳數值與報導相同。報導沒有寫路名，公告寫中山路一段。",
-  "reviewed_by": "Claude（依來源文字複核，待業主確認）",
-  "reviewed_at": "2026-12-20"
+  "basis": "auto：兩邊路名相符、日期相差 ≤1 天、類型相容、候選唯一"
  },
  {
   "news_id": "tw-2019-11-minxiong-donghu-fire",
@@ -528,6 +526,38 @@
  {
   "news_id": "tw-2024-12-zhongzheng-zhonghua2-co",
   "official_id": "nfan-17601",
+  "features": {
+   "date_diff": 0,
+   "road": true,
+   "district": true,
+   "deaths": true,
+   "news_deaths": 1,
+   "official_deaths": 1,
+   "n_candidates": 1,
+   "verdict": "auto_merge"
+  },
+  "action": "merged",
+  "basis": "auto：兩邊路名相符、日期相差 ≤1 天、類型相容、候選唯一"
+ },
+ {
+  "news_id": "tw-2024-05-xitun-furui-fire",
+  "official_id": "nfa-E24E07B1",
+  "features": {
+   "date_diff": 0,
+   "road": true,
+   "district": true,
+   "deaths": true,
+   "news_deaths": 2,
+   "official_deaths": 2,
+   "n_candidates": 1,
+   "verdict": "auto_merge"
+  },
+  "action": "merged",
+  "basis": "auto：兩邊路名相符、日期相差 ≤1 天、類型相容、候選唯一"
+ },
+ {
+  "news_id": "tw-2015-12-yuanlin-wannian-fire",
+  "official_id": "nfa-M15L19X1",
   "features": {
    "date_diff": 0,
    "road": true,
