@@ -11,6 +11,7 @@
 - 發布前：`python3 scripts/passive_income/v10/release_check.py` 必須 PASS。
 - `npm run build` 會先跑 `tests/pi_consistency.test.mjs`（存款 27 萬扣除額、配息只算股利／利息支撐、情境與行情一致），失敗就不部署；瀏覽器實測 `tests/pi_stage1_e2e.mjs`（先 `python3 -m http.server 8790 -d dist`）。
 - 配息型試算的 gross 只放股利或利息支撐的部分，賣股價差與平準金放 `scenario.extraDist`；存款利息用 `tax.savingsDeduction`。研究頁試算器必須和本頁結論相同（`calcMatches`，不符就用 `OWN_CALC`）；限額優惠用 `maxCapital`。只改試算部分欄位時用 patches 的 `merge=dict(scenario=…)`。
+- 首頁固定 6 個區塊、導覽 5 項、手機 8 個螢幕以內（`tests/pi_stage2_e2e.mjs`）；首頁五項比較在 `pi.ts` 的 `home5()`。債券跌價放 `scenario.priceLoss`（不扣現金流，但扣經濟淨收益率與排名）。每次 Deploy 後由 `pi-postdeploy.yml` 實測正式站。
 - 內部頁（內容工作台、商業驗證儀表板、研究進度、圖片審核）在 `src/internal/`，正式站只輸出佔位頁；本機用 `PI_INTERNAL=1 npm run dev` 看。
 
 ## V12 名單與行銷（/passive-income/）

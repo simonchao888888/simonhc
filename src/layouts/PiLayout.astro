@@ -12,10 +12,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const og = new URL(ogImage ?? '/passive-income/og-launch.jpg', Astro.site).href;
 const robots = noindex || !config.publish ? 'noindex, follow' : 'index, follow, max-image-preview:large';
 const nav: [string, string, string][] = [
-  ['library', BASE + 'library/', '收入大全'], ['million', BASE + 'million/', '百萬本金比較'], ['activation', BASE + 'asset-map/', '資產活化'], ['goal', BASE + 'goal/', '財務自由規劃'],
-  ['tools', BASE + 'tools/', '試算工具'], ['market', BASE + 'market/', '市場行情'], ['cases', BASE + 'cases/', '實戰案例'], ['newsletter', BASE + 'newsletter/', '研究週報'],
+  ['million', BASE + 'million/', '收入比較'], ['activation', BASE + 'asset-map/', '我的資產'], ['tools', BASE + 'tools/', '試算工具'], ['cases', BASE + 'cases/', '研究案例'], ['newsletter', BASE + 'newsletter/', '週報'],
 ];
 const more: [string, string][] = [
+  [BASE + 'library/', '全部收入模式'], [BASE + 'checkup/', '60 秒現金流健檢'], [BASE + 'landlord/', '屋主健檢'], [BASE + 'goal/', '財務自由規劃'], [BASE + 'market/', '市場行情'], [BASE + 'global/', '國際案例'],
   [BASE + 'my/', '個人現金流儀表板'], [BASE + 'compare/', '收入模式比較'], [BASE + 'scale/', '規模化模擬器'], [BASE + 'activation/', '資產融資中心'], [BASE + 'retirement/', '退休與資產提領中心'],
   [BASE + 'guide/', '免費被動收入入門指南'], [BASE + 'fire/', '財務自由計算機（FIRE）'], [BASE + 'topics/', '研究專題'],
   [BASE + 'insights/', '數據分析'], [BASE + 'methodology/', '研究方法與評分模型'], [BASE + 'fact-check/', '事實查核報告'], [BASE + 'saved/', '我的收藏'],
@@ -74,7 +74,6 @@ const icon = (d: string) => `<svg viewBox="0 0 24 24" fill="none" stroke="curren
       <div class="ph-act">
         <button class="ibtn" type="button" data-open-search aria-label="全站搜尋"><Fragment set:html={icon(I.search)} /><span class="hide-m">搜尋</span></button>
         <a class="ibtn hide-m" href={BASE + 'saved/'} aria-label="我的收藏"><Fragment set:html={icon(I.heart)} /><span class="badge" data-fav-count hidden>0</span></a>
-        <a class="btn-sub hide-m" href={BASE + 'newsletter/#subscribe'}>研究週報</a>
         <button class="ibtn ph-menu-btn" type="button" data-open-menu aria-label="開啟選單" aria-expanded="false" aria-controls="pi-drawer"><Fragment set:html={icon(I.menu)} /></button>
       </div>
     </div>
@@ -94,7 +93,6 @@ const icon = (d: string) => `<svg viewBox="0 0 24 24" fill="none" stroke="curren
     <nav>{domains.map((d) => <a href={`${BASE}domain/${d.id}/`}>{d.name}</a>)}</nav>
     <p class="h4">工具與研究</p>
     <nav>{more.map(([u, t]) => <a href={u}>{t}</a>)}</nav>
-    <p style="margin-top:20px"><a class="btn gold" href={BASE + 'newsletter/#subscribe'}>Simon 現金流研究週報（尚未開放訂閱）</a></p>
   </aside>
   {crumbs.length > 0 && <nav class="crumbs wrap" aria-label="麵包屑"><ol><li><a href={BASE}>研究所首頁</a></li>{crumbs.map(([n, h], i) => <li>{h && i < crumbs.length - 1 ? <a href={h}>{n}</a> : <span aria-current={i === crumbs.length - 1 ? 'page' : undefined}>{n}</span>}</li>)}</ol></nav>}
   <main id="main" class="pi"><slot /></main>
@@ -107,10 +105,10 @@ const icon = (d: string) => `<svg viewBox="0 0 24 24" fill="none" stroke="curren
           <p>讓資產替你工作，創造人生更多選擇。台灣全資產現金流百科暨資產活化研究平台：看懂價差，先算風險；不把借款當收入，不把本金返還當獲利。</p>
           <p><a href="https://www.facebook.com/simonchao888/" rel="noopener" style="display:inline">Facebook</a>・<a href="https://www.youtube.com/@simonhouse168" rel="noopener" style="display:inline">YouTube</a>・<a href="mailto:simon.chao888@gmail.com" style="display:inline">Email</a></p>
         </div>
-        <div><p class="h4">八大領域</p>{domains.map((d) => <a href={`${BASE}domain/${d.id}/`}>{d.name}</a>)}{centers.map((c) => <a href={BASE + c.href}>{c.name}</a>)}</div>
-        <div><p class="h4">工具</p><a href={BASE + "checkup/"}>免費資產現金流健檢</a><a href={BASE + "landlord/"}>房東及閒置資產健檢</a><a href={BASE + "guide/"}>研究手冊</a><a href={BASE + "million/"}>百萬本金比較</a><a href={BASE + "goal/"}>財務自由規劃器</a><a href={BASE + "scale/"}>規模化模擬器</a><a href={BASE + "market/"}>市場行情</a><a href={BASE + "my/"}>個人現金流儀表板</a><a href={BASE + 'tools/'}>試算工具</a><a href={BASE + 'compare/'}>收入比較</a><a href={BASE + 'asset-map/'}>資產活化地圖</a><a href={BASE + 'activation/'}>資產活化與融資</a><a href={BASE + 'fire/'}>財務自由計算機</a><a href={BASE + 'saved/'}>我的收藏</a></div>
-        <div><p class="h4">研究</p><a href={BASE + 'library/'}>收入大全</a><a href={BASE + 'methodology/'}>研究方法</a><a href={BASE + 'fact-check/'}>事實查核</a><a href={BASE + 'insights/'}>數據分析</a><a href={BASE + 'topics/'}>研究專題</a><a href={BASE + 'guide/'}>免費入門指南</a></div>
-        <div><p class="h4">關於</p><a href="/about/">關於 Simon</a><a href={BASE + 'cases/#submit'}>投稿真實案例</a><a href={BASE + 'contact/'}>提出研究需求</a><a href={BASE + 'image-credits/'}>圖片來源與授權</a><a href={BASE + 'privacy/'}>隱私權政策</a><a href="/">回到新竹房產情報站</a></div>
+        <details class="pfg" open><summary class="h4">八大領域</summary>{domains.map((d) => <a href={`${BASE}domain/${d.id}/`}>{d.name}</a>)}{centers.map((c) => <a href={BASE + c.href}>{c.name}</a>)}</details>
+        <details class="pfg" open><summary class="h4">工具</summary><a href={BASE + "checkup/"}>免費資產現金流健檢</a><a href={BASE + "landlord/"}>房東及閒置資產健檢</a><a href={BASE + "guide/"}>研究手冊</a><a href={BASE + "million/"}>百萬本金比較</a><a href={BASE + "goal/"}>財務自由規劃器</a><a href={BASE + "scale/"}>規模化模擬器</a><a href={BASE + "market/"}>市場行情</a><a href={BASE + "my/"}>個人現金流儀表板</a><a href={BASE + 'tools/'}>試算工具</a><a href={BASE + 'compare/'}>收入比較</a><a href={BASE + 'asset-map/'}>資產活化地圖</a><a href={BASE + 'activation/'}>資產活化與融資</a><a href={BASE + 'fire/'}>財務自由計算機</a><a href={BASE + 'saved/'}>我的收藏</a></details>
+        <details class="pfg" open><summary class="h4">研究</summary><a href={BASE + 'library/'}>收入大全</a><a href={BASE + 'methodology/'}>研究方法</a><a href={BASE + 'fact-check/'}>事實查核</a><a href={BASE + 'insights/'}>數據分析</a><a href={BASE + 'topics/'}>研究專題</a><a href={BASE + 'guide/'}>免費入門指南</a></details>
+        <details class="pfg" open><summary class="h4">關於</summary><a href="/about/">關於 Simon</a><a href={BASE + 'cases/#submit'}>投稿真實案例</a><a href={BASE + 'contact/'}>提出研究需求</a><a href={BASE + 'image-credits/'}>圖片來源與授權</a><a href={BASE + 'privacy/'}>隱私權政策</a><a href="/">回到新竹房產情報站</a></details>
       </div>
       <div class="pf-bot">
         <p>本研究所內容為教育與研究用途，不構成投資、稅務或法律建議，不推薦或銷售任何金融商品，不保證任何收益。研究情境為不含貸款的全額自有資金試算；借款與資產提領不是收入。評分模型 {modelVersion}；稅務以 115 年度級距試算。照片為開放授權素材之情境示意，不代表真實投資案例。</p>
@@ -118,6 +116,7 @@ const icon = (d: string) => `<svg viewBox="0 0 24 24" fill="none" stroke="curren
       </div>
     </div>
   </footer>
+  <script is:inline>if (matchMedia('(max-width:700px)').matches) document.querySelectorAll('.pfg').forEach(function (d) { d.open = false; });</script>
   <div class="tip" role="tooltip" data-tipbox></div>
   <script is:inline src="/pi-crm.js" defer></script>
   <script is:inline src="/pi-track.js" defer></script>

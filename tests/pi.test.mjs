@@ -148,11 +148,13 @@ if (fs.existsSync(dist)) {
     assert.ok(h.includes('creativeWorkStatus') && h.includes('"author"'), e.id + ' 作者與審核狀態');
     assert.ok(h.includes('FAQPage') && h.includes('"Article"'), e.id + ' 結構化資料');
   }));
-  ok('首頁 15 區塊與統計來自資料庫', () => {
-    const h = fs.readFileSync(new URL('index.html', dist), 'utf8');
-    const order = ['免費資產現金流健檢（60 秒）', '開始免費健檢', '研究完成度與可信度', '你現在想解決什麼問題', '八大資產領域', '每 100 萬元本金', '資產研究手冊', '全球被動收入實證研究', '熱門試算工具', 'Simon 全球現金流研究週報', '創辦人 Simon 與研究方法', '相關品牌與社群', '研究免責聲明']; // V12 首頁結構 let pos = -1; for (const k of order) { const i = h.indexOf(k, pos + 1); assert.ok(i > pos, '首頁順序：' + k); pos = i; }
-    assert.ok(!/最佳投資/.test(h.replace(/不標示「最佳投資」|不會標示「最佳投資」|不是最佳投資/g, '')), '不得標示最佳投資');
-    assert.ok(h.includes(`<b>${C.length}</b>`) && h.includes(`<b>${E.length}</b>`), '統計數字');
+  ok('首頁 6 區塊；統計移到研究方法頁且來自資料庫', () => {
+    const h = fs.readFileSync(new URL('index.html', dist), 'utf8'), me = fs.readFileSync(new URL('methodology/index.html', dist), 'utf8');
+    let pos = -1; for (const k of ['60 秒算我的現金流', '你的情況是哪一種', '同樣 100 萬元', 'Simon 哥怎麼算', '精選研究', '訂閱 SIMON HC 研究週報']) { const i = h.indexOf(k, pos + 1); assert.ok(i > pos, '首頁順序：' + k); pos = i; }
+    assert.equal((h.split('<main')[1].split('</main>')[0].match(/<section class="(?:hero|sec)/g) || []).length, 6);
+    assert.ok(!/最佳投資/.test(h), '不得標示最佳投資');
+    assert.ok(me.includes(`<b>${C.length}</b>`) || me.includes(`收錄 ${C.length} 種`), '候選數'); assert.ok(me.includes(`<b>${E.length}</b>`), '研究頁數');
+    assert.ok(me.includes('篇經 Simon 人工審核'), '審核數仍公開在研究方法頁');
   });
   ok('分類頁 20 張插圖存在', () => TX.cats.forEach((c) => assert.ok(fs.existsSync(new URL('../dist/pi-art/' + c.id + '.svg', import.meta.url)), c.id)));
   ok('V5 頁面：資產地圖 15 種、比較最多 4 項、表單送 /api/feedback、週報誠實狀態', () => {

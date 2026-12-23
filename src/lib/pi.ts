@@ -10,7 +10,7 @@ import cfg from '../data/passive_income/config.json';
 import manRaw from '../data/passive_income/image_manifest.json';
 import marketRaw from '../data/passive_income/market.json';
 import indRaw from '../../finance-lab/src/data/indicators.json';
-import { metrics, MODEL_VERSION, NATURE_LABEL } from './pi-calc.mjs';
+import { metrics, MODEL_VERSION, NATURE_LABEL, perMillion, cashMinCapital, fmtMoney } from './pi-calc.mjs';
 
 export const config = cfg as { publish: boolean; lineUrl: string | null; brand: string; brandEn: string; newsletterApi?: string | null };
 export const entries = entriesRaw as any[];
@@ -170,3 +170,20 @@ export const perfOf = (e: any): { tr: string | null; date: string | null; dd: st
   if (sh && !sh[1].every((x) => String(e.drawdown).includes(x))) throw new Error(`perfOf：${e.id} 的最大跌幅與研究頁不一致`);
   return { tr: m ? (e.id === 'option-income-etf' ? '上市以來 ' : '') + (m[1] ?? m[0]) : null, date: m ? f.date : null, dd: dd || '沒有公開統計', worst: sh ? sh[0] : dd };
 };
+
+/** 首頁「100 萬元的真實比較」五項。短句裡的數字都要能在研究頁找到（第三欄），找不到就停止建置 */
+const HOME5: [string, string, string, [string, string][]][] = [
+  ['twd-deposit', '台幣定存', '帳面本金不會少，但利息可能追不上物價。', [['drawdown', '購買力受通膨侵蝕']]],
+  ['ig-bond-etf', '投資等級債 ETF（00937B）', '00720B 近五年連利息算進去，平均每年虧 0.73%。', [['drawdown', '-0.73%']]],
+  ['high-dividend-etf', '高股息 ETF（00878）', '0056 在 2008 年跌 48.1%（含息）。', [['drawdown', '2008 年下跌 48.1%']]],
+  ['reits', '台灣 REITs（01002T）', '01002T 持有三年，連配息算進去虧 25.99%。', [['drawdown', '3 年 -25.99%']]],
+  ['whole-unit-rental', '新竹整層出租', '房價跌 10%，就賠掉六年以上的淨租金。', [['drawdown', '跌 10%'], ['drawdown', '六年的稅前淨租金']]],
+];
+export const home5 = () => HOME5.map(([id, name, worst, need]) => {
+  const e = entryById[id], m = metricsById[id], pm = perMillion(e, m)!, p = perfOf(e);
+  for (const [f, t] of need) if (!String(e[f]).includes(t)) throw new Error(`首頁比較：${id} 的「${t}」不在研究頁 ${f}`);
+  const h = e.monthlyHours;
+  return { id, name, month: pm.month, afterTax: pm.afterTax, worst, hours: h < 0.5 ? '幾乎不用管' : `每月約 ${h} 小時`, tr: id === 'twd-deposit' ? null : p.tr, trDate: p.date,
+    extra: e.scenario.extraDist ? { text: '另外領到賣股價差與平準金，不保證每年有', v: (e.scenario.extraDist.v / e.scenario.capital) * 1e6 / 12, sign: 1 } : pm.priceDrop ? { text: '近一年價格另外跌掉', v: pm.priceDrop / 12, sign: -1 } : null,
+    note: id === 'whole-unit-rental' ? `不貸款買一間約要 ${fmtMoney(cashMinCapital(e))}，這裡換算成每 100 萬` : null };
+});

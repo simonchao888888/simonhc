@@ -5,6 +5,7 @@ import { BASE } from '../lib/pi';
 interface Props { form: 'guide' | 'newsletter' | 'checkup' | 'landlord' | 'fire'; title?: string; lead?: string; compact?: boolean; id?: string }
 const { form, title, lead, compact = false, id = `lead-${form}` } = Astro.props;
 const INTERESTS: [string, string][] = [['hsinchu', '新竹房市'], ['financing', '融資方式'], ['risk-map', '凶宅資料更新'], ['real-estate', '房地產投資'], ['activation', '老屋及閒置資產活化'], ['stocks-etf', '股票及 ETF'], ['bonds', '債券及金融知識'], ['fcn', 'FCN 及結構型商品教育'], ['retirement', '退休及財務自由'], ['equipment', '設備出租及自動化事業'], ['digital', '數位產品及知識變現'], ['business-ai', '企業經營及 AI 應用']];
+const MAIN: Record<string, string> = { 'real-estate': '收租與房產', activation: '房子車位活化', 'stocks-etf': '股票與 ETF', retirement: '退休現金流' }; // 只問 4 個，其餘確認信箱後在偏好頁選
 const isGuide = form === 'guide';
 const T = title ?? (isGuide ? '免費取得完整版研究手冊' : '訂閱 SIMON HC 研究週報');
 const D = lead ?? (isGuide ? '留下 Email 即可下載完整版 PDF。要不要另外訂閱研究週報，由你自己決定。' : '每週六早上一封：被動收入研究、新竹房市、融資知識、凶宅資料更新。免費，雙重確認，每封都能一鍵退訂。');
@@ -17,14 +18,15 @@ const D = lead ?? (isGuide ? '留下 Email 即可下載完整版 PDF。要不要
       <label>Email<input type="email" name="email" required autocomplete="email" inputmode="email" placeholder="you@example.com" maxlength="254" /></label>
       {isGuide && <label>稱呼（選填）<input type="text" name="name" autocomplete="nickname" maxlength="40" /></label>}
     </div>
-    <fieldset class="tags"><legend>你想看哪些研究？（選填，可隨時修改）</legend>
-      {INTERESTS.map(([k, v]) => <label class="chip"><input type="checkbox" name="interests" value={k} /><span>{v}</span></label>)}
+    <fieldset class="tags"><legend>想看哪些主題？（選填，其他主題確認信箱後可以再選）</legend>
+      {[...INTERESTS].sort((a, b) => Number(b[0] in MAIN) - Number(a[0] in MAIN)).map(([k, v]) => <label class="chip" hidden={!(k in MAIN)}><input type="checkbox" name="interests" value={k} /><span>{MAIN[k] ?? v}</span></label>)}
     </fieldset>
     {isGuide && <label class="c"><input type="checkbox" name="guide_consent" /> <span>同意本站保存我的 Email，用於提供研究手冊及手冊更新通知（不含行銷內容）。</span></label>}
     <label class="c"><input type="checkbox" name="marketing" /> <span>{isGuide ? '（選填）' : ''}我想訂閱「SIMON HC 研究週報」：同意每週收到研究與 SIMON HC 相關品牌資訊，送出後需到信箱點確認連結才會開始寄送。</span></label>
     <input type="text" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true" />
     <button class="btn gold" type="submit">{isGuide ? '取得完整版手冊' : '免費訂閱'}</button>
     <p class="msg" role="status" aria-live="polite"></p>
+    <p class="caption" data-mail-state hidden></p>
     <p class="caption">只保存 Email、選填稱呼、你勾選的興趣、來源頁面與同意紀錄；不保存任何試算金額，不收身分證或帳號，不出售名單。詳見<a href={BASE + 'privacy/'}>隱私權政策</a>。</p>
   </form>
 </section>
@@ -57,6 +59,8 @@ const D = lead ?? (isGuide ? '留下 Email 即可下載完整版 PDF。要不要
   for (const box of document.querySelectorAll<HTMLElement>('.pi-lead')) {
     const f = box.querySelector('form')!, msg = box.querySelector('.msg') as HTMLElement, form = box.dataset.lead!;
     const t = Date.now();
+    // 寄信服務狀態以名單服務為準（單一來源），使用者開始填表時才查，不寫死
+    f.addEventListener('focusin', () => { (window as any).piCrm?.status?.().then((j: any) => { const m = box.querySelector('[data-mail-state]') as HTMLElement; if (j?.ok && !j.email_ready) { m.textContent = '目前寄信服務還在開通：現在送出會先登記，開通後才寄確認信。'; m.hidden = false; } }).catch(() => {}); }, { once: true });
     f.addEventListener('submit', async (ev) => {
       ev.preventDefault();
       const fd = new FormData(f), email = String(fd.get('email') || '').trim();

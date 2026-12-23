@@ -1,0 +1,45 @@
+// 被動收入研究所：首頁、導覽與四個入口的瀏覽器實測。用法同 pi_stage1_e2e.mjs（可加網址測正式站）。
+import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+const { chromium } = createRequire(import.meta.url)('playwright');
+const ORIGIN = (process.argv[2] || 'http://localhost:8790').replace(/\/$/, ''), BASE = ORIGIN + '/passive-income/';
+const br = await chromium.launch(), fails = [], errs = [];
+const check = (ok, msg) => { if (ok) console.log('✓', msg); else fails.push(msg); };
+const b = { newPage: async (o) => { const ctx = await br.newContext(o);
+  await ctx.route((u) => u.origin !== ORIGIN && u.protocol.startsWith('http'), (r) => r.abort()); // 不把測試點擊送進正式統計或名單
+  return ctx.newPage(); } };
+const m = await b.newPage({ viewport: { width: 390, height: 844 } }); m.on('pageerror', (e) => errs.push(e.message));
+await m.goto(BASE); await m.waitForTimeout(500);
+const H = await m.evaluate(() => document.documentElement.scrollHeight / innerHeight);
+check(H <= 8, `手機首頁 ${H.toFixed(1)} 個螢幕（上限 8）`);
+check(await m.$eval('.hero .btn', (e) => e.getBoundingClientRect().bottom < innerHeight && e.textContent.includes('60 秒算我的現金流')), '健檢按鈕在手機第 1 個螢幕');
+check(await m.locator('main > section').count() === 6, '首頁只有 6 個區塊');
+check(await m.locator('.hero .btn').count() === 1, '主視覺只有一個按鈕');
+check(!/0\s*篇經 Simon/.test(await m.textContent('main')), '首頁不再用大字顯示 0 篇審核');
+check(await m.locator('#lead-newsletter .chip:visible').count() === 4, '訂閱興趣只問 4 個');
+check(await m.locator('#lead-newsletter input[name=marketing]').isChecked() === false, '訂閱同意沒有預先勾選');
+await m.click('[data-open-menu]'); check(await m.locator('#pi-drawer nav').first().locator('a').count() === 5, '手機選單主導覽 5 項');
+const s = m.locator('.pfg').first(); await m.keyboard.press('Escape'); await s.locator('summary').click(); check(await s.locator('a').first().isVisible(), '手機頁尾可以展開');
+for (const w of [390, 768, 1024, 1280, 1920]) {
+  const p = await b.newPage({ viewport: { width: w, height: 900 } }); p.on('pageerror', (e) => errs.push(e.message)); await p.goto(BASE);
+  check(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `首頁寬 ${w} 沒有橫向溢出`);
+  if (w >= 1280) { const t = await p.locator('.ph-nav a').allInnerTexts(); check(t.join('｜') === '收入比較｜我的資產｜試算工具｜研究案例｜週報', '導覽 5 項：' + t.join('｜')); }
+  await p.close();
+}
+const p = await b.newPage({ viewport: { width: 1280, height: 900 } }); p.on('pageerror', (e) => errs.push(e.message));
+await p.goto(BASE);
+const rows = await p.$$eval('.c5r', (r) => r.map((x) => x.textContent.replace(/\s+/g, ' ')));
+check(rows.length === 5 && rows.every((r) => /[\d,]+ 元/.test(r) && r.includes('最壞') && r.includes('時間')), '比較區 5 項都有現金流、最壞情況與時間');
+// 四個入口：第 1 次點擊到頁面，第 2 次以內看到答案
+const go = async (t, url, act, sel) => { await p.goto(BASE); await p.locator('.door', { hasText: t }).click(); await p.waitForURL('**' + url); if (act) await p.locator(act).first().click(); await p.waitForTimeout(400); check(await p.locator(sel).first().isVisible(), `入口「${t}」2 次點擊內有答案`); };
+await go('我有一筆錢', '/checkup/', '#ck button[type=submit]', '#ck-out');
+await go('我有房子', '/landlord/', '#ll button[type=submit]', '#ll-out');
+await go('我在比較', '/million/', null, '#mtable tbody tr');
+await go('銀行推薦', '/fcn/', null, 'main h1');
+check(await p.evaluate(() => document.querySelector('main').innerText.includes('虧')), 'FCN 頁說明什麼時候會虧');
+// 訂閱：沒勾同意不能送出（不會真的送出名單）
+await p.goto(BASE + 'newsletter/'); await p.fill('#lead-newsletter input[name=email]', 'test@example.com'); await p.click('#lead-newsletter button[type=submit]'); await p.waitForTimeout(300);
+check((await p.textContent('#lead-newsletter .msg')).includes('請勾選訂閱同意'), '訂閱：沒勾同意不會送出');
+check(!errs.length, '沒有 JS 錯誤' + (errs[0] ? '：' + errs[0] : ''));
+await br.close();
+assert.deepEqual(fails, [], '\n' + fails.join('\n')); console.log('pi_stage2_e2e：全部通過');
