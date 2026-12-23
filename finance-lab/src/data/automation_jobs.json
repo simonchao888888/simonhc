@@ -1,31 +1,5 @@
 [
  {
-  "at": "2026-12-10T16:37:01+08:00",
-  "stage": "events",
-  "day": "2026-12-10",
-  "ok": true,
-  "results": {
-   "events": {
-    "green": 6,
-    "yellow": 0,
-    "red": 0,
-    "ai": 0
-   },
-   "media": {
-    "events": 67,
-    "themes": {
-     "policy": 44,
-     "banking": 14,
-     "tech": 1,
-     "stocks": 4,
-     "bonds": 2,
-     "realestate": 2
-    },
-    "changed": true
-   }
-  }
- },
- {
   "at": "2026-12-10T17:54:31+08:00",
   "stage": "indicators",
   "day": "2026-12-10",
@@ -4375,6 +4349,53 @@
     "9158": "ok",
     "6019": "ok",
     "6549": "ok"
+   }
+  }
+ },
+ {
+  "at": "2026-12-24T06:01:49+08:00",
+  "stage": "daily",
+  "day": "2026-12-24",
+  "ok": true,
+  "results": {
+   "indicators": {
+    "ok": 23,
+    "bad": 0
+   },
+   "events": {
+    "green": 0,
+    "yellow": 0,
+    "red": 0,
+    "ai": 0,
+    "backfill": 0
+   },
+   "calendar": {
+    "pending": 0,
+    "added": 0
+   },
+   "media": {
+    "events": 101,
+    "themes": {
+     "policy": 66,
+     "banking": 21,
+     "insurance": 2,
+     "bonds": 3,
+     "stocks": 6,
+     "tech": 1,
+     "realestate": 2
+    },
+    "changed": false
+   },
+   "newsletter": {
+    "number": 13,
+    "mode": "knowledge_feature",
+    "subject": "Simon 金融早報 第 13 期｜今日知識專題：RSU 與 ESPP：外商員工股票的財力證明、匯率與集中持股風險"
+   },
+   "precheck": {
+    "at": "2026-12-24T06:01:49+08:00",
+    "ok": true,
+    "errors": [],
+    "links": 9
    }
   }
  }
