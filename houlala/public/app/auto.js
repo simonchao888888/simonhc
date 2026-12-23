@@ -169,7 +169,7 @@ async function work(r) {
   await Promise.race([Promise.all([fonts, faces, A.ensureFont(S().title.text + S().label)]), new Promise((x) => setTimeout(x, 2500))]); clips.forEach((c) => { c.face ||= []; }); // 還沒找完就不等了，推近改以畫面中間偏上為準
   A.rebuild(); A.syncUI(); A.save(); A.histPush(true); r.p.style = 1; perf('style', now() - t2);
   // 直接播放成片，同時在背景匯出
-  await bench; stop(); if (A.tab === 'auto') refresh(); A.startPreview(); perf('preview', now() - r.t0);
+  await Promise.race([bench, new Promise((x) => setTimeout(x, 6000))]); stop(); if (A.tab === 'auto') refresh(); A.startPreview(); /* 編碼器很慢或沒有回應時不要讓人一直等，先播預覽，試跑在背景繼續 */ perf('preview', now() - r.t0);
   step(r, 'exp'); A.asrBusy = false;
   if (!(await A.bgAllowed())) { if (A.proUsed().length) idleNote = ''; else idleNote = A.bgWhy; return; }
   tipCheck(r); let j = await A.exportJob(S().q, { bg: true }); while (r.redo && !sig.aborted) { r.redo = false; j = await A.exportJob(S().q, { bg: true }); }

@@ -12,6 +12,7 @@ main(async () => {
   const run = async (kind, bf, cuts) => {
     const { b, p, errs } = await open(); if (kind) await p.evaluate(DECODE_ORDER); await p.setInputFiles('#file', clip(6, bf)); await p.waitForFunction(() => HLApp.vtotal > 5.9);
     const r = await p.evaluate(async (cuts) => { const S = HLApp.S; S.title.text = ''; S.filter = 'none'; S.outro.on = false; S.music.id = ''; S.pk.on = false; S.trans = 'none'; S.fx = Object.fromEntries(Object.keys(S.fx).map((k) => [k, false])); HLApp.clips[0].cuts = cuts; HLApp.rebuild(); const j = await HLApp.exportJob(360, {}); return { st: j.state, why: j.why || '', mixed: window.__mixed || 0 }; }, cuts);
+    if (r.st !== 'done') { ok(false, `匯出沒有做完：${r.st} ${r.why} ${errs.join('｜')}`); return b.close(); }
     const got = ids(await save(p, 'o' + bf + (kind ? 'd' : 'n') + cuts.length)), want = []; for (let t = 0; t < 180; t++) if (!cuts.some((c) => t / 30 >= c.s - 1e-6 && t / 30 < c.e - 1e-6)) want.push(t);
     const bad = want.filter((x, i) => got[i] !== x).length, back = got.filter((x, i) => i && x < got[i - 1]).length; ok(r.st === 'done' && got.length === want.length && !bad && !errs.length && (!kind || r.mixed > 20), `${kind ? '照解碼順序吐畫面的瀏覽器' : '一般瀏覽器'}，${bf ? '有' : '沒有'} B 格${cuts.length ? '、中間剪掉兩段' : ''}：${got.length} 格，錯 ${bad} 格、倒退 ${back} 次${kind ? `（解碼器亂序 ${r.mixed} 次）` : ''} ${r.why}${errs.join('｜')}`); await b.close();
   };
