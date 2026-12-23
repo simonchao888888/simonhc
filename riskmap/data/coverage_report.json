@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-23T14:48:06+08:00",
+ "generated_at": "2026-12-23T16:29:04+08:00",
  "data_as_of": "2026-12-23",
- "version": "10a511cd0fe1",
+ "version": "70776e6c370e",
  "inputs": {
   "official_rows": 1463,
   "news_items": 1161,
@@ -302,7 +302,7 @@
   "B": 795,
   "C": 327,
   "official": 1461,
-  "news": 1219,
+  "news": 1343,
   "registry": 306,
   "judicial": 0,
   "deaths_official": 1955,
@@ -315,9 +315,9 @@
   "new_this_month": 2889,
   "month": "2026-12",
   "merged": 37,
-  "view_residential": 1372,
-  "view_unknown_use": 1364,
-  "view_non_residential": 153,
+  "view_residential": 1479,
+  "view_unknown_use": 1240,
+  "view_non_residential": 170,
   "judicial_cases": 0
  }
 }
