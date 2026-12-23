@@ -1,0 +1,95 @@
+import {PURPOSE,purposeBudget} from './purpose.js';
+import {totals} from './budget.js';
+const keys=['reno','furn'];
+const round=x=>Math.round((x+1e-9)*10)/10;
+export function split(t){
+ const furn=round(t.rows.filter(r=>r.on&&['furn','app'].includes(r.k)).reduce((a,r)=>a+r.sum,0));
+ return {reno:round(round(t.total)-furn),furn};
+}
+export function sync(p,t,force=false){
+ const src=split(t), v=p.invest??={}, m=p.manual65??=Object.fromEntries(keys.map(k=>[k,v[k]!=null]));
+ if(force)p.link65=true;
+ for(const k of keys){
+   if(force)m[k]=false;
+   if(p.link65&&!m[k])v[k]=src[k];
+ }
+}
+export function input(p,k,value){
+ const v=p.invest??={};
+ if(keys.includes(k)){p.manual65??=Object.fromEntries(keys.map(x=>[x,v[x]!=null]));p.manual65[k]=true}
+ if(value==='')delete v[k];else v[k]=Math.max(0,+value||0);
+}
+export function preview(p,plan,k,items){
+ const budget=purposeBudget(p.budget,k);
+ const t=totals(budget,plan,items);
+ for(const r of t.rows)r.pinned=!!budget.over[r.k]?.manual65;
+ return {budget,items,t};
+}
+// Keep unit prices fixed. Only postpone discretionary finishes.
+export function phase(t,cap,reserve){
+ let sub=t.sub;const later=[];
+ const missing=t.rows.filter(r=>r.need&&(!r.on||r.blank||(!r.sum&&r.qty>0))).map(r=>r.name),off=t.rows.filter(r=>r.need&&!r.on).map(r=>r.name);
+ const total=()=>sub*(1+reserve/100);
+ for(const k of ['wood','curtain','ceil','cab']){
+   if(total()<=cap+1e-8)break;
+   const r=t.cuts.find(r=>r.k===k);
+   if(r&&!r.pinned){sub-=r.sum;later.push(r.name)}
+ }
+ return {later,total:total(),gap:total()-cap,missing,off};
+}
+export function compare(p,offers){
+ const cap=p.budget.limit,rs=p.budget.reserve;
+ return ['rent','flip','live'].map(k=>{
+  const q=PURPOSE[k],t=offers[k].t,d=phase(t,cap,rs);
+  const status=d.missing.length?'必要工項待核對':d.gap>1e-8?'尚缺 '+Math.max(.1,d.gap).toFixed(1)+' 萬':'餘裕 '+Math.max(0,-d.gap).toFixed(1)+' 萬';
+  return `<article class="choice65 ${p.purpose===k?'chosen':''}"><img alt="竹科小家庭風格示意" src="shots60/st_${q.style}.webp"><div><b>${q.name}</b><strong>${t.total.toFixed(1)} <small>萬</small></strong>
+  <p>必要項 ${t.need.toFixed(1)} ＋ 選配 ${(t.sub-t.need).toFixed(1)} ＋ 預備金 ${t.res.toFixed(1)}</p>
+  <meter class="${t.total>cap?'over65':''}" aria-label="預算使用比例" min="0" max="${Math.max(.001,cap)}" value="${Math.min(cap,t.total)}"></meter>
+  <p>${d.missing.length?'待核對 '+d.missing.join('、'):d.later.length?'建議延後 '+d.later.join('、'):'按完整方案估算'}</p>
+  <div class="gap65"><b>首期 ${d.total.toFixed(1)} 萬</b>　<span class="${d.gap>0||d.missing.length?'bad65':''}">${status}</span></div>
+  <button class="edge" data-a="purpose:${k}">套用完整方案</button>${d.later.length&&!d.off.length?`<button class="edge" data-a="purpose:${k}:part">套用首期預算 · ${d.total.toFixed(1)} 萬</button>`:''}</div></article>`
+ }).join('');
+}
+export function panel(p,offers){
+ return `<section class="panel65"><div class="head65"><div><small>SIMON HC　/　B6.5</small><h2>這筆預算，可以改到哪裡？</h2></div><label>預算上限　<input type="number" min="0" step="0.1" data-c="cap65" value="${Number(p.budget.limit)}"> 萬</label></div>
+ <div id="list65" aria-live="polite">${compare(p,offers)}</div>
+ <p class="note">圖片為竹科小家庭風格示意。依目前格局、示範或自訂單價估算，含 ${Number(p.budget.reserve)}% 預備金。超支依序延後木作造型、窗簾、天花板、系統櫃，仍須現場確認。首期僅調整預算，3D 保留完整配置。金額分項四捨五入。套用會更新配置及工項，保留鎖定家具、自填數量與單價。</p></section>`
+}
+export function origin(p,t){
+ const m=keys.filter(k=>p.manual65?.[k]).map(k=>k==='reno'?'裝修工程':'家具家電');
+ const prev=p.delta65;
+ return `${t.blank.length?'<span class="warn65">'+t.blank.join('、')+' 還沒有單價，沒有計入總額。</span><br>':''}${t.later.length?'延後項目：'+t.later.join('、')+'<br>':''}<b>${PURPOSE[p.purpose]?.name||'目前設計'} · ${p.budget.phase65?'首期':'目前'}預算 ${t.total.toFixed(1)} 萬</b>　${Number.isFinite(prev)?'上次切換 '+(prev>0?'+':'')+prev.toFixed(1)+' 萬':''}<br>${p.link65?'未自填欄位自動同步':'可按下方按鈕帶入預算'}${m.length?'　保留自填或舊版欄位「'+m.join('、')+'」，試算可能不同。重新帶入可恢復同步。':''}`
+}
+
+export function stage65(offer,cap){
+ const b=structuredClone(offer.budget),d=phase(offer.t,cap,b.reserve);
+ b.limit=cap;
+ for(const r of offer.t.rows)if(d.later.includes(r.name))
+   b.over[r.k]={...b.over[r.k],on:false,defer65:true};
+ b.phase65=true;
+ return b;
+}
+
+/** B6.0 以前的專案沒有記錄「工項勾選是誰改的」。和使用目的預設不同的，一定是使用者改的，保留；相同的無法分辨，列出來讓使用者決定。 */
+export function adopt65(p){
+ const b=p.budget;if(!b||b.v65)return [];
+ const q=PURPOSE[p.purpose],same=[];
+ b.over=Object.fromEntries(Object.entries(b.over).map(([k,o])=>{
+  if(o.on===undefined||o.manual65)return [k,o];
+  const preset=q?(q.on.includes(k)?true:q.off.includes(k)?false:null):null;
+  if(preset===o.on){same.push(k);return [k,o]}
+  return [k,{...o,manual65:true}];
+ }));
+ b.v65=1;if(same.length)b.ask65=same;
+ return same;
+}
+/** 復原時：工項勾選與方案回到過去，使用者填的單價、數量、上限、預備金與屋況留下。 */
+export function restore65(now,then){
+ const over=structuredClone(then.over);
+ for(const k of new Set([...Object.keys(now.over),...Object.keys(over)])){
+  const a={...over[k]};for(const f of ['qty','price','date']){delete a[f];if(now.over[k]?.[f]!==undefined)a[f]=now.over[k][f]}
+  if(now.over[k]?.manual65){a.on=now.over[k].on;a.manual65=true;delete a.defer65}
+  if(Object.keys(a).length)over[k]=a;else delete over[k];
+ }
+ return {...then,over,limit:now.limit,reserve:now.reserve,site:now.site,ask65:now.ask65,v65:now.v65};
+}
