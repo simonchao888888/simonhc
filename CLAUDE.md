@@ -41,6 +41,7 @@
 - simonhc.com 不放剪輯工具：舊網址 `/houlala-preview/…`、`/video-editor/` 只留轉址頁（`scripts/houlala_redirect.mjs`，由 deploy.yml 產生），工具頁也不連到剪輯工具。
 - 獨立的 Cloudflare Worker `houlala-editor`：`houlala/public/` 網頁（剪輯器 `/app/`），`houlala/src/` 會員與綠界付款 API，D1 `houlala`。部署見 `houlala/DEPLOY.md`、`.github/workflows/houlala-deploy.yml`。
 - 測試：`cd houlala && npm test`；`npm run dev` 後 `node test/api_e2e.mjs`。
+- B2.0：盤點 `docs/B2-AUDIT.md`、交付與驗收 `docs/B2-REPORT.md`、測試 `houlala/test/b2/`。模板定義在 `public/app/templates.js`；預備環境 `npx wrangler deploy --env staging`。新開通碼只存雜湊，產生時只顯示一次。
 - 全開放模式（2026-12-23 20:47 依 Simon 要求重新開啟，供其他 AI agent 檢視；等通知再關）：`OPEN_ACCESS`／後台開關 `settings.open_access`，開啟時不用登入、不用開通碼即可用全部功能。
 - 學員專屬：註冊需開通碼（`codes` 表），到期日在 `users.pro_until`；後台 `/admin/` 管理開通碼與會員，管理員名單 `ADMIN_EMAILS`。測試 `test/codes_e2e.mjs`。
 - 付費方案目前關閉（`ECPAY_MODE=off`）：新增頁面文字時用 `data-pay="on|off"` 區分。`stage` 的金鑰是公開的，不可用在正式站。`stage` 期間不得宣稱已能正式收款；免費／付費功能表在 `public/auth.js` 的 `HL.FEATURES`，限制在 `public/app/app.js` 的 `plan()`／`proUsed()`，兩邊要一致。

@@ -105,7 +105,7 @@
       <h3>網感模板 <small>一鍵套用濾鏡、字幕樣式、標題與特效</small></h3>
       <input class="inp" id="tplSearch" type="search" placeholder="搜尋模板，例如：房產、口播、電影" aria-label="搜尋模板" style="margin-bottom:8px">
       <div class="chips" id="tplCats" style="margin-bottom:10px"></div>
-      <div class="tplundo" id="tplUndo" hidden>已套用「<span id="tplUndoName"></span>」<button class="btn sm ghost" id="tplUndoBtn">↶ 復原套用</button></div>
+      <div class="tplundo" id="tplUndo" hidden><span>已套用「<span id="tplUndoName"></span>」</span><button class="btn sm ghost" id="tplUndoBtn">↶ 復原套用</button></div>
       <div class="tpls" id="tpls"></div>
       <p class="note" style="margin-top:12px">套用後可到「字幕」「文字」「濾鏡」「片段」分頁個別微調。標題範例文字請改成你自己的內容。</p>
     </div>
@@ -133,8 +133,9 @@
         <div class="btns">
           <button class="btn sm" id="genSub">用講稿產生字幕</button>
           <button class="btn sm" id="addSub">＋ 在目前時間加一句</button>
-          <label class="btn sm upl">匯入 SRT<input type="file" accept=".srt,.vtt,text/plain" id="srtIn"></label>
+          <label class="btn sm upl">匯入 SRT／VTT<input type="file" accept=".srt,.vtt,text/plain" id="srtIn"></label>
           <button class="btn sm" id="srtOut">匯出 SRT</button>
+          <button class="btn sm" id="vttOut">匯出 VTT</button>
           <button class="btn sm ghost" id="clrSub">清空</button>
         </div>
       </div>

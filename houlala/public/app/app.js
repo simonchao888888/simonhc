@@ -685,7 +685,7 @@ async function addFiles(list) {
     if (!shown) { shown = true; showClips(true, files.length === 1); } else { rebuild(); renderClips(); }
   }
   adding = false; $('#hint').hidden = tab !== 'wm'; if (tab === 'wm') $('#hint').textContent = '在畫面上拖曳框出浮水印';
-  if (!clips.length) { $('#empty').hidden = false; toast(failed ? '這個影片格式在此瀏覽器無法播放（部分 Android 不支援 iPhone 的 HEVC），請先轉成 MP4' : '沒有加入影片', 5000); return; }
+  if (!clips.length) { $('#empty').hidden = false; toast(failed ? '讀不到這支影片：檔案可能損壞，或此瀏覽器不支援它的格式（例如部分 Android 不支援 iPhone 的 HEVC）。請換一支，或先轉成 MP4' : '沒有加入影片', 5000); return; }
   if (first && files.length > 1) restoreProject();
   if (failed) toast(`有 ${failed} 支影片無法讀取（格式不支援）`, 4000);
   if (skipped || trimmed) {
@@ -1075,12 +1075,15 @@ $('#srtIn').addEventListener('change', async (e) => {
   S.subs = S.subs.filter((x) => x.del); items.forEach(([a, b, t]) => { if (a < total) { const x = subAtTL(a, b, t); if (x) S.subs.push(x); } });
   ensureFont(items.map((x) => x[2]).join('')); renderSubList(); save(); toast(`已匯入 ${items.length} 句（時間以剪好的影片為準）`);
 });
-$('#srtOut').addEventListener('click', () => {
+function subFile(kind) {
   const list = subsSorted().filter((o) => !o.x.del && o.t != null); if (!list.length) { toast('目前沒有字幕'); return; }
-  const ts = (t) => { t /= S.speed; const h = Math.floor(t / 3600), m = Math.floor(t / 60) % 60, s = Math.floor(t) % 60, ms = Math.round((t % 1) * 1000) % 1000; return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')},${String(ms).padStart(3, '0')}`; };
-  const body = list.map(({ x, t }, i) => `${i + 1}\n${ts(t)} --> ${ts(toTL(x.clip, x.e) ?? t + (x.e - x.s))}\n${x.text.replace(/\*/g, '')}\n`).join('\n');
-  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([body], { type: 'text/plain' })); a.download = 'subtitles.srt'; a.click();
-});
+  const vtt = kind === 'vtt';
+  const ts = (t) => { const v = Math.max(0, Math.round(t / S.speed * 1000)), p = (n, w = 2) => String(n).padStart(w, '0'); return `${p(Math.floor(v / 3600000))}:${p(Math.floor(v / 60000) % 60)}:${p(Math.floor(v / 1000) % 60)}${vtt ? '.' : ','}${p(v % 1000, 3)}`; };
+  const body = (vtt ? 'WEBVTT\n\n' : '') + list.map(({ x, t }, i) => `${i + 1}\n${ts(t)} --> ${ts(toTL(x.clip, x.e) ?? t + (x.e - x.s))}\n${x.text.replace(/\*/g, '')}\n`).join('\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([body], { type: vtt ? 'text/vtt' : 'text/plain' })); a.download = 'subtitles.' + kind; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+}
+$('#srtOut').addEventListener('click', () => subFile('srt'));
+$('#vttOut').addEventListener('click', () => subFile('vtt'));
 
 // ---------- 自動辨識字幕 ----------
 const audioCache = new Map();
