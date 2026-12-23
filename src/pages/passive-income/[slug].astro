@@ -70,8 +70,12 @@ const routes = routesFor(e);
 const calc0 = MODEL_OVERRIDE.has(e.id) ? null : calcFor();
 const native = calc0 ?? (model.id ? { id: model.id, preset: {}, note: model.note } : null);
 // 有收益試算的頁：專用試算器算出來要和本頁相同才用，否則改用「換成你的數字」（全部欄位由本頁帶入）。條件式商品（選擇權、FCN 等）保留專用試算器看不同股價的結果
-const calc = !sc || m.netPre == null || (condOnly && native) ? native : native && calcMatches(native.id, native.preset, sc, m) ? native
-  : { id: 'own', preset: ownPreset(sc, m), note: '已帶入本頁的收益試算，改成你自己的數字就會重算。' + (m.tax == null ? '本頁稅制還沒確認，稅先填 0。' : '') };
+const ONCE = new Set(['dual-currency-investment', 'principal-protected-note', 'convertible-bond']); // 單次商品：沒有合適的專用試算器，用本頁數字
+const KNOCK = new Set(['fixed-coupon-note', 'equity-linked-note', 'autocallable-note']);
+const own = sc ? { id: ONCE.has(e.id) ? 'own-once' : 'own', preset: ownPreset(sc, m), note: '已帶入本頁的收益試算，改成你自己的數字就會重算。' + (ONCE.has(e.id) ? '這是單次結果，不是一年的收益，也不能乘成年報酬；匯率和到期條件都可能讓你虧本金。' : '') + (sc.nonCapital && !ONCE.has(e.id) ? '這個模式主要投入的不是本金，所以不算收益率。' : '') + (m.tax == null ? '本頁稅制還沒確認，稅先填 0。' : '') } : null;
+const calc = !native ? null : !sc || m.netPre == null ? native : ONCE.has(e.id) ? own
+  : condOnly ? { ...native, preset: e.id === 'covered-call' ? { ...native.preset, strike: 105, final: 100, mode: 2 } : native.preset, note: KNOCK.has(e.id) ? '這裡預設示範「跌破條件、虧到本金」的結果，和下方沒觸發虧損的基準情境不同；把到期價格調高，就能看到沒跌破時的結果。' : '示範不同到期股價的結果，不是本頁基準情境；請換成你要看的條件。' }
+  : calcMatches(native.id, native.preset, sc, m) ? native : own;
 const calcNA = calc ? null : model.reason;
 const extra = sc?.extraDist ?? null; // 配息中不是股利或利息支撐的部分（賣股價差、平準金），另外顯示、不併入主要數字
 const donutSegs = sc && m.netPre != null ? [
@@ -198,7 +202,7 @@ const chartMeta = (unit: string) => `單位：${unit} ／ 資料期間：${perio
           {e.facts.map((f: any) => <tr><td>{f.k}</td><td><b>{f.v}</b></td><td><a href={srcById[f.src].url} target="_blank" rel="noopener">{srcById[f.src].title}</a> <span class={gradeCls(srcById[f.src].grade)}>{srcById[f.src].grade}</span></td><td style="white-space:nowrap">{f.date}</td></tr>)}
         </tbody></table></div></>}
 
-        {calc && <><h2 id="calc">互動收益試算</h2><PiCalc id={calc.id} preset={calc.preset} presetNote={calc.note} single={!!scen} /></>}
+        {calc && <><h2 id="calc">互動收益試算</h2><PiCalc id={calc.id} preset={calc.preset} presetNote={calc.note} single={!!scen} hide={ONCE.has(e.id) ? ['recov', ...(sc.nonCapital ? ['capital'] : [])] : calc.id === 'own' && sc.nonCapital ? ['capital'] : []} /></>}
         {calcNA && <><h2 id="calc">互動收益試算</h2><p class="note" role="note"><b>不提供試算：</b>{calcNA}</p></>}
         {e.id === 'fixed-coupon-note' && <p class="note"><a href={BASE + 'fcn/'}>前往 FCN 研究中心：路徑模擬、Payoff 圖與歷史回測 →</a></p>}
 

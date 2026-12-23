@@ -11,7 +11,7 @@ import copy, glob, importlib, os, re
 SETTABLE = {'summary', 'how', 'income', 'tw', 'minCapital', 'typicalCapital', 'setupHours', 'monthlyHours', 'fixedCosts', 'variableCosts', 'tax', 'law',
             'financing', 'capexReserve', 'pros', 'cons', 'failures', 'scaleCost', 'steps', 'stress', 'drawdown', 'credibility', 'scenario', 'exit', 'missing', 'upside'}
 # merge=dict(scenario={...})：只改既有試算的部分欄位（不必重寫整份 scenario）
-MERGEABLE = {'tax', 'gross', 'grossBasis', 'grossCalc', 'nhiNote', 'extraDist', 'anchored', 'maxCapital', 'scaleNote'}
+MERGEABLE = {'tax', 'gross', 'grossBasis', 'grossCalc', 'nhiNote', 'extraDist', 'anchored', 'maxCapital', 'scaleNote', 'payouts'}
 TAX_MODELS = {'interest', 'dividend', 'separate', 'rent', 'other', 'business', 'overseas', 'none', 'unknown'}
 LISTS = {'fixedCosts', 'variableCosts', 'pros', 'cons', 'failures', 'steps'}
 HERE = os.path.dirname(os.path.abspath(__file__))

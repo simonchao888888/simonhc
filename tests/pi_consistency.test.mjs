@@ -2,7 +2,7 @@
 // 建置前執行（package.json 的 build 會先跑這支）：任何一項不一致就停止建置，部署也就不會發生。
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { metrics, perMillion, scaleToCapital, ownPreset, OWN_CALC, CALCS, SAVINGS_DEDUCTION, DEFAULT_MARGINAL, sensitivity, costTotals } from '../src/lib/pi-calc.mjs';
+import { metrics, perMillion, scaleToCapital, cashMinCapital, ownPreset, OWN_CALC, CALCS, SAVINGS_DEDUCTION, DEFAULT_MARGINAL, sensitivity, costTotals } from '../src/lib/pi-calc.mjs';
 import { isFinQuery } from '../src/lib/pi-search.mjs';
 const rd = (p) => JSON.parse(fs.readFileSync(new URL(p, import.meta.url)));
 const entries = rd('../src/data/passive_income/entries.json');
@@ -61,7 +61,15 @@ for (const e of entries) {
 // B3. 放大本金：27 萬以上利息要課稅、限額優惠不得等比例放大
 {
   const S = (id, cap) => scaleToCapital(perMillion(E[id], metrics(E[id])), cap);
-  check(Math.abs(S('twd-deposit', 3e7).year - (547500 - (547500 - 270000) * 0.12)) < 1, '定存 3,000 萬：超過 27 萬的利息沒有課稅');
+  check(Math.abs(S('twd-deposit', 3e7).year - (547500 - (547500 - 270000) * 0.12 - 547500 * 0.0211)) < 1, '定存 3,000 萬：超過 27 萬的利息沒有課稅');
+  { // 三個頁面同一個答案：百萬本金頁＝健檢＝工具頁存款試算器
+    const p = { ...Object.fromEntries(CALCS.deposit.inputs.map(([k, , d]) => [k, d])), principal: 3e7, rate: 1.825 };
+    check(Math.abs(CALCS.deposit.std(p, CALCS.deposit.run(p)).op - S('twd-deposit', 3e7).year) < 1, '定存 3,000 萬：百萬本金頁與存款試算器不同');
+  }
+  check(S('post-office-time-savings', 1e7).month < 8200, '郵局 1,000 萬：沒有改用大額利率');
+  check(cashMinCapital(E['whole-unit-rental']) >= 1e7, '整層出租的門檻不能含貸款');
+  for (const e of entries) if (e.scenario?.nonCapital) check(!OWN_CALC.run(ownPreset(e.scenario, metrics(e))).some((r) => r.f === 'pct'), `${e.id}：非資本型不該顯示收益率`);
+  { const e = E['co-living'], q = { ...ownPreset(e.scenario, metrics(e)), gross: 9e6 }; const r = OWN_CALC.run(q); check(r[1].v + q.gross <= 0 || r[2].v < 0, '虧損頁改成獲利後沒有課稅'); }
   check(S('twd-deposit', 1e7).note?.includes('0.895%'), '定存 1,000 萬：沒有提示大額利率');
   check(Math.abs(S('digital-savings', 3e7).year - 10500) < 1 && S('digital-savings', 3e7).capped, '數位帳戶優惠只到 30 萬，不能放大');
 }

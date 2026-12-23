@@ -1,12 +1,12 @@
 ---
 import PiShell from '../../components/PiShell.astro';
 import { entries, metricsById, BASE, natureLabel, levels, perfOf } from '../../lib/pi';
-import { perMillion, fmtMoney, fmtPct, NATURE_LABEL } from '../../lib/pi-calc.mjs';
+import { perMillion, cashMinCapital, fmtMoney, fmtPct, NATURE_LABEL } from '../../lib/pi-calc.mjs';
 // 只收「資本驅動、有收益情境」的研究；非資本驅動（課程、YouTube）與缺數據者列在下方，不硬算
 const rows = entries.map((e) => { const m = metricsById[e.id]; const pm = perMillion(e, m); return pm ? {
   id: e.id, name: e.name, nature: e.nature, natureLabel: natureLabel[e.nature], pm, risk: e.principalRisk, liq: e.liquidity, hours: e.monthlyHours,
   vol: e.recessionRisk, tax: e.scenario.tax?.model ?? 'unknown', taxNote: pm.afterTax ? (e.scenario.tax?.savingsDeduction ? '稅後（存款利息先扣全戶 27 萬儲蓄投資特別扣除額，扣除額用完時每 100 萬約少 ' + fmtMoney(e.scenario.gross / e.scenario.capital * 1e6 * 0.12) + '／年）' : '稅後（邊際稅率 12% 試算）') : '稅前（稅制待查證）',
-  dci: Math.round(m.dci?.score ?? 0), dciLevel: m.dci?.level ?? '—', anchored: !!e.scenario.anchored, minCap: e.minCapital?.v ?? null, capital: e.scenario.capital,
+  dci: Math.round(m.dci?.score ?? 0), dciLevel: m.dci?.level ?? '—', anchored: !!e.scenario.anchored, minCap: cashMinCapital(e), capital: e.scenario.capital,
   perf: perfOf(e), limited: !!e.scenario.timeLimited } : null; }).filter(Boolean) as any[];
 const skipped = entries.filter((e) => !rows.some((r) => r.id === e.id));
 const TAXN: Record<string, string> = { interest: '利息所得', dividend: '股利（合併計稅）', separate: '分離課稅', rent: '租賃所得', business: '營利所得', other: '其他所得', overseas: '海外所得', none: '免稅', unknown: '待查證' };
@@ -55,7 +55,7 @@ const data = rows.map((r) => ({ ...r, taxLabel: TAXN[r.tax] ?? r.tax }));
       const S = L.map((r: any) => ({ r, s: scaleToCapital(r.pm, cap) }));
       $('mchart').innerHTML = S.length ? hbars(S.map(({ r, s }: any) => ({ label: r.name, value: s.month, color: s.below ? '#C9CFD3' : COL[r.nature] || '#6B7785', note: (s.below ? `低於最低資金門檻 ${fmtMoney(r.minCap)}；` : '') + (s.capped ? `優惠只到 ${fmtMoney(r.pm.maxCapital)}，超過的錢不計；` : '') + (s.note ? s.note + '；' : '') + (r.pm.priceLoss > 0 ? '已扣近一年跌價；' : '') + r.taxNote + (r.pm.cashYear > r.pm.year + 1 ? `；已扣本金回收，未扣前每月 ${fmtMoney(s.cashYear / 12)}` : '') })), { label: '依本金換算的每月淨現金流', fmt: (v: number) => fmtMoney(v) }) : '<p class="muted">沒有符合條件的研究。</p>';
       $('mtable').tBodies[0].innerHTML = S.map(({ r, s }: any) => `<tr><th scope="row"><a href="/passive-income/${r.id}/">${r.name}</a>${r.limited ? '<br><small>限時優惠</small>' : ''}${r.anchored ? '' : '<br><small>含關鍵假設</small>'}</th><td>${r.natureLabel}</td><td class="n">${fmtMoney(r.pm.year)}${r.pm.cashYear > r.pm.year + 1 ? `<br><small>未扣本金回收 ${fmtMoney(r.pm.cashYear)}</small>` : ''}</td><td class="n">${fmtMoney(r.pm.month)}</td><td class="n">${s.below ? `<small>本金低於門檻 ${fmtMoney(r.minCap)}</small>` : fmtMoney(s.month)}${s.capped ? `<br><small>優惠只到 ${fmtMoney(r.pm.maxCapital)}</small>` : ''}${s.note ? `<br><small>${s.note}</small>` : ''}${r.pm.priceLoss > 0 ? '<br><small>已扣近一年跌價，不是領到的現金</small>' : ''}</td><td>${r.risk}／5 ${R[r.risk]}</td><td>${r.liq}／5 ${Q[r.liq]}</td><td class="n">${r.hours}</td><td>${r.vol}／5</td><td>${r.taxLabel}<br><small>${r.taxNote}</small></td><td>${r.dci}・${r.dciLevel}</td><td>${r.perf.tr ? `<b>${r.perf.tr}</b><br><small>至 ${r.perf.date}</small>` : '沒有公開統計'}</td><td><small>${r.perf.dd}</small></td></tr>`).join('');
-      $('mnote').textContent = `依本金 ${fmtMoney(cap)} 換算 ${S.length} 項研究。`;
+      $('mnote').textContent = `依本金 ${fmtMoney(cap)} 換算 ${S.length} 項研究。房產門檻是不貸款的總價。定存、郵局、數位帳戶與高股息 ETF 已算單次領滿 2 萬元的 2.11% 補充保費；其他配息型放大本金後可能還要再扣。`;
       if (!first) history.replaceState(null, '', '?cap=' + cap); first = false;
     }
     document.querySelectorAll<HTMLButtonElement>('[data-cap]').forEach((b) => b.addEventListener('click', () => { $('cap').value = b.dataset.cap; draw(); }));
