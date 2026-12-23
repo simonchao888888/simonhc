@@ -1,6 +1,22 @@
 {
- "updated_at": "2026-12-23T10:49:38+08:00",
+ "updated_at": "2026-12-23T19:09:10+08:00",
  "events": {
+  "1820ef45d4bc": {
+   "theme": "policy",
+   "institution": "cbc",
+   "country": "TW",
+   "confidence": 1.0,
+   "method": "rules",
+   "candidates": [
+    "po-cbc-trees",
+    "po-cbc-pair",
+    "po-cbc-tower",
+    "po-cbc-buildings",
+    "po-cbc-front"
+   ],
+   "top_score": 88.0,
+   "fallback": null
+  },
   "37fe69299412": {
    "theme": "policy",
    "institution": "cbc",
