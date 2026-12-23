@@ -1,0 +1,51 @@
+"""研究代理人 72：替店面出租、套房分租、基礎建設基金、BDC 四頁補台灣案例。2026-12-23 查證。"""
+from global_cases import C, M
+D = '2026-12-23'
+
+SOURCES = {
+ 'a72-yahoo-fsitc-infra-perf': dict(t='Yahoo 股市：第一金全球水電瓦斯及基礎建設收益基金（配息型・新臺幣 N）績效', u='https://tw.stock.yahoo.com/fund/F00000ZJY5:FO/performance', g='B',
+     note='2026/10/15 更新：新臺幣 N 級別一年報酬 10.46%、三年年化 12.19%、五年年化 8.52%；頁面沒有歷年逐年報酬與配息來源'),
+ 'a72-pts-ntpc-suites': dict(t='公視新聞：新北查出 205 件違建分租套房，限期強制拆除（2017/11/30）', u='https://news.pts.org.tw/article/378456', g='B',
+     note='新北市中和縱火案後清查，查出 205 件頂樓分租套房；專案列管 930 件、已拆除 725 件；屋主須在 2017/12/8 前自行拆除或改善，否則強制拆除；沒有寫每件隔幾間與罰款金額'),
+}
+
+CASES = [
+ C(case_id='a72-tw-yonghe-shop', entry_id='shop-rental', case_name='永和透天店面：月租 15.5 萬元，毛租金報酬約 2.4%', country='TW', city='新北永和', operator_name='透天店面屋主（本站未記錄姓名）', operator_type='個人或公司未揭露',
+   business_model='持有透天店面，租給連鎖藥妝店，簽長約收固定月租並約定調漲', asset_type='透天店面', asset_count='1 棟', acquisition_cost=77_000_000, rental_revenue=1_860_000, gross_revenue=1_860_000,
+   reporting_period='2017 年取得、2026 年報導', original_currency='TWD', accessed_at=D, source_date='2026', source_type='媒體報導', evidence_type='B', source='udn-yonghe-shop',
+   metrics=[M('gross_yield', 2.42, '月租 15.5 萬元 × 12 ＝ 186 萬元', '2017 年取得價 7,700 萬元', '2026 年', pre_tax=True, incl_dep=False)],
+   calculation_method='155,000 × 12 ÷ 77,000,000 ＝ 2.42%，與報導所寫約 2.4% 一致。分母是 2017 年取得價，不是目前市價。',
+   case_limitations='只有毛租金，沒有扣房屋稅、地價稅、修繕、空租、仲介費與所得稅；報導也提到租金低於市場行情出租。單一店面不能代表全部商圈。',
+   taiwan_applicability='台灣已有成熟市場', taiwan_notes='簽 9 年長約並附調漲，換到的是穩定而不是高租金；用現在的市價重買，報酬率會不同。'),
+ C(case_id='a72-tw-tonglin-shop', entry_id='shop-rental', case_name='東區統領大樓 19 坪店面：月租 9 年少了 42.5%', country='TW', city='台北大安', operator_name='統領大樓店面屋主（未揭露）', operator_type='個人或公司未揭露',
+   business_model='持有商圈店面出租，租金隨商圈興衰調整', asset_type='店面 19 坪', asset_count='1 間', rental_revenue=2_760_000, reporting_period='2016 年與 2025 年對照', original_currency='TWD', accessed_at=D,
+   source_date='2025', source_type='媒體報導', evidence_type='B', source='udn-east-shop', src2='p41-ltn-east-shop', metrics=[], outcome='租金大幅下滑',
+   calculation_method='40 萬元降到 23 萬元，1－23÷40＝42.5%；2025 年月租 23 萬元 × 12 ＝ 276 萬元（未扣空租）。沒有取得價，所以不算報酬率。',
+   case_limitations='沒有揭露屋主成本、空置多久與實際收租月數；東區是特定商圈，不代表全台店面。',
+   taiwan_applicability='台灣已有成熟市場', taiwan_notes='買店面前，至少把租金掉四成的情境算一次，並問清楚前一位租客為什麼離開。'),
+ C(case_id='a72-tw-taipei-studio-2026h1', entry_id='studio-rental', case_name='台北市租補資料：獨立套房中位數 1.5 萬元，分租套雅房 9,800 元', country='TW', city='台北', operator_name='內政部租金補貼資料（統計機關）', operator_type='政府統計',
+   business_model='房東把公寓隔成多間套房或雅房，分別出租收月租', asset_type='獨立套房與分租套雅房', reporting_period='2026 年上半年', original_currency='TWD', accessed_at=D,
+   source_date='2026-09-01', source_type='官方統計（媒體報導）', evidence_type='D', source='udn-tpe-rent-2026h1', metrics=[],
+   calculation_method='直接引用中位數。分租套雅房由去年 9,300 元升到 9,800 元，9,800÷9,300－1＝5.4%。沒有房價與裝修成本，所以不算報酬率。',
+   case_limitations='樣本是申請租金補貼的租客，行情會偏低；分租資料把套房與雅房合在一起，不能直接當成套房租金。',
+   taiwan_applicability='台灣已有成熟市場', taiwan_notes='可拿來核對自己的開價，但各區差很多；分租套雅房最高的松山區是 1.2 萬元，部分行政區在萬元以下。'),
+ C(case_id='a72-tw-ntpc-rooftop-suites', entry_id='studio-rental', case_name='新北清查頂樓分租套房：205 件限期拆除或改善', country='TW', city='新北', operator_name='新北市政府（查處機關）', operator_type='政府機關',
+   business_model='屋主把頂樓加蓋隔成套房分租，收多份月租', asset_type='頂樓加蓋分租套房', asset_count='查出 205 件；列管 930 件、已拆 725 件', reporting_period='2017 年 11 月', original_currency='TWD', accessed_at=D,
+   source_date='2017-11-30', source_type='媒體報導', evidence_type='B', source='a72-pts-ntpc-suites', metrics=[], outcome='違建遭拆除',
+   calculation_method='只記錄件數：205 件＋725 件＝930 件。報導沒有租金、裝修費與罰款金額，不推算損失。',
+   case_limitations='2017 年的專案清查，不是現在的數字；拆除優先順序各縣市不同，也會改。',
+   taiwan_applicability='存在重大法規限制', taiwan_notes='買隔套物件前先查使用執照與違建紀錄；頂加被拆，租金和裝修費會一起沒有。'),
+ C(case_id='a72-tw-fsitc-infra-fund', entry_id='infrastructure-fund', case_name='第一金全球水電瓦斯基金：新臺幣級別五年年化 8.52%，配息率約 5.5%', country='TW', operator_name='第一金投信', operator_type='投信公司',
+   business_model='投信發行的境內基金，買全球電力、自來水、機場與管線公司的股票，每月配息給投資人', asset_type='全球基礎建設股票', reporting_period='截至 2026 年 10 月', original_currency='TWD', accessed_at=D,
+   source_date='2026-10-15', source_type='基金資料平台', evidence_type='E', source='a72-yahoo-fsitc-infra-perf', src2='mdj-fsitc-infra',
+   metrics=[M('annualized_return', 8.52, '平台公布的新臺幣 N 級別績效', '五年前投入金額', '五年，截至 2026 年 10 月', pre_tax=True)],
+   calculation_method='採用平台公布的五年年化 8.52%；同時列一年 10.46%、三年年化 12.19%。配息率約 5.49%～5.51% 是配發比例，不是報酬率，兩者分開看。',
+   case_limitations='過去績效不代表未來，頁面也沒有說明配息是否再投入；這五年包含台幣兌美元的匯率變化。資料沒有配息來源組成，不知道多少來自本金；配息率取自 B 級別，績效取自 N 級別。',
+   taiwan_applicability='台灣已有成熟市場', taiwan_notes='單筆最低認購 10 萬元，經理費 1.80%。比較時請用同一段期間、同一幣別的含息總報酬。'),
+ C(case_id='a72-tw-fsc-private-credit-2026', entry_id='business-development-company', case_name='金管會盤點私募信貸：國內只有 1 家銀行賣 1 檔，約 2.5 億元', country='TW', operator_name='金管會（統計機關）', operator_type='政府機關',
+   business_model='銀行透過國際金融業務分行（OBU），把海外私募信貸基金賣給境外客戶，賺銷售服務費', asset_type='海外私募信貸基金', asset_count='1 家銀行、1 檔基金', reporting_period='2026 年 2 月底', original_currency='TWD', accessed_at=D,
+   source_date='2026-04-02', source_type='主管機關說明（媒體報導）', evidence_type='D', source='udn-pc-gating-2026', metrics=[],
+   calculation_method='引用金管會數字：銷售餘額約 2.5 億元，對象限 OBU 境外客戶；本國銀行不得投資私募基金，自有部位為零。',
+   case_limitations='統計範圍是私募信貸基金，不是在美國掛牌的 BDC 股票；台灣人用複委託買 BDC 的金額沒有公開統計，也沒有台灣投資人的報酬資料。',
+   taiwan_applicability='台灣已有市場但規模有限', taiwan_notes='台灣沒有 BDC 制度，一般人買得到的是美股 BDC；非上市型有每季贖回上限，別把它當成隨時能賣的股票。'),
+]
