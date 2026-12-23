@@ -30,7 +30,7 @@ ADMIN_EMAILS = "simon.chao888@gmail.com"
 # 會員通知信寄件人（houlala.win 需在 Resend 驗證，並設定機密 RESEND_API_KEY）
 MAIL_FROM = "Houlala 網感剪輯 <noreply@houlala.win>"
 # 全開放模式預設值：1＝不用登入、不用開通碼就能使用全部功能；之後在後台切換（後台設定優先）
-OPEN_ACCESS = "0"
+OPEN_ACCESS = "1"
 
 # 不填 database_id：wrangler deploy 會自動建立名為 houlala 的 D1 資料庫（自動佈建）。若部署失敗，見 DEPLOY.md 手動建立並填入 ID
 [[d1_databases]]
