@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-23T06:52:08+08:00",
+ "generated_at": "2026-12-23T08:53:26+08:00",
  "data_as_of": "2026-12-23",
- "version": "2d146cc632fb",
+ "version": "dfdfe500dd75",
  "inputs": {
   "official_rows": 1463,
-  "news_items": 944,
+  "news_items": 952,
   "registry_events": 306
  },
  "merged_pairs": [
@@ -127,6 +127,14 @@
   [
    "nfan-17601",
    "tw-2024-12-zhongzheng-zhonghua2-co"
+  ],
+  [
+   "nfa-E24E07B1",
+   "tw-2024-05-xitun-furui-fire"
+  ],
+  [
+   "nfa-M15L19X1",
+   "tw-2015-12-yuanlin-wannian-fire"
   ]
  ],
  "merge_pending": 0,
@@ -141,7 +149,7 @@
    "獨立新聞來源不足 2 家，B 降為 C"
   ]
  },
- "published": 2679,
+ "published": 2685,
  "review_queue": 4,
  "review_reasons": [
   "nfa-H22L09Q1: 未核准事件不得進入公開資料",
@@ -174,6 +182,7 @@
   "高雄市"
  ],
  "years": [
+  1991,
   1993,
   1995,
   1996,
@@ -265,13 +274,13 @@
   "司法資料：待授權確認"
  ],
  "totals": {
-  "events": 2679,
-  "verified": 2391,
+  "events": 2685,
+  "verified": 2397,
   "A": 1767,
-  "B": 624,
+  "B": 630,
   "C": 288,
   "official": 1461,
-  "news": 961,
+  "news": 969,
   "registry": 306,
   "judicial": 0,
   "deaths_official": 1955,
@@ -279,14 +288,14 @@
   "counties": 22,
   "districts_with_events": 317,
   "districts": 368,
-  "located_road": 2008,
+  "located_road": 2013,
   "located_address": 306,
-  "new_this_month": 2679,
+  "new_this_month": 2685,
   "month": "2026-12",
-  "merged": 30,
-  "view_residential": 1158,
-  "view_unknown_use": 1389,
-  "view_non_residential": 132,
+  "merged": 32,
+  "view_residential": 1165,
+  "view_unknown_use": 1387,
+  "view_non_residential": 133,
   "judicial_cases": 0
  }
 }
