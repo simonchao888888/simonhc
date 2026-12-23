@@ -1244,7 +1244,7 @@ function subAtTL(T0, T1, text, extra = {}) {
 function splitScript(txt) {
   const out = [];
   for (const raw of txt.split(/\n+/)) {
-    const parts = raw.split(/(?<=[。！？!?；;…])|[，,、]\s*/).map((x) => x.replace(/[。；;]$/, '').trim()).filter(Boolean);
+    const parts = raw.replace(/([。！？!?；;…])/g, '$1\n').split(/\n|[，,、]\s*/).map((x) => x.replace(/[。；;]$/, '').trim()).filter(Boolean);
     for (let p of parts) { while ([...p.replace(/\*/g, '')].length > 18) { const arr = [...p]; out.push(arr.slice(0, 16).join('')); p = arr.slice(16).join(''); } if (p) out.push(p); }
   }
   return out.map((s) => ((s.match(/\*/g) || []).length % 2 ? s.replace(/\*/g, '') : s));

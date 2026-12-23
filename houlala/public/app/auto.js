@@ -193,7 +193,7 @@ function draw() {
   $('#auNotes').innerHTML = (S.auto.notes || []).map((n) => `<li>${escH(n)}</li>`).join(''); $('#auNotes').hidden = !(S.auto.notes || []).length;
   const ti = $('#auTitle'); if (document.activeElement !== ti) ti.value = plain(S.title.text).replace(/\n/g, ' ');
   A.chips($('#auTitles'), [...(S.auto.titles || []).map((t) => [t, escH(t)]), ['', '不要標題']], plain(S.title.text), (v) => { S.title.text = starTitle(v); A.ensureFont(v); A.syncTitle(); A.save(); refresh(); });
-  A.syncPack(); const ks = keyLines(); $('#auKeyN').textContent = ks.length ? `${ks.length} 個` : '沒有'; $('#auKeys').innerHTML = ks.map((k) => `<button class="chip" data-id="${k.id}" aria-label="拿掉重點詞 ${escH(k.w)}">${escH(k.w)}</button>`).join('');
+  A.syncPack(); const ks = keyLines(); $('#auKeyBox').hidden = !A.S.subs.length; $('#auKeyN').textContent = ks.length ? `${ks.length} 個` : '沒有'; $('#auKeys').innerHTML = ks.map((k) => `<button class="chip" data-id="${k.id}" aria-label="拿掉重點詞 ${escH(k.w)}">${escH(k.w)}</button>`).join('');
   $('#auTpls').innerHTML = A.WIZ_TPLS.map((id) => A.TEMPLATES.find((t) => t.id === id)).filter(Boolean).map((t) => `<button class="tpl${S.tpl === t.id ? ' on' : ''}" data-id="${t.id}"><div class="th" style="background:${t.bg}">${t.e}</div><b>${escH(t.n)}</b></button>`).join('');
   const m = S.music.id, sug = [...new Set([m && m !== 'file' ? m : '', ...Object.keys(A.MUSIC).filter((k) => A.MUSIC[k].cat === (A.MUSIC[m]?.cat || moodOf(S.tpl)))])].filter(Boolean).slice(0, 5);
   A.chips($('#auMusic'), [...(m === 'file' ? [['file', escH(S.music.name || '我的音樂')]] : []), ...sug.map((k) => [k, escH(A.MUSIC[k].n)]), ['', '不要音樂'], ['more', '更多…']], m, async (k) => {
