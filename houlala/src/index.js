@@ -1,6 +1,7 @@
 // Houlala Worker：/api/* 會員、登入、付款；其他路徑交給靜態檔（public/）
 import { creds, verify, checkoutParams, ENDPOINT } from './ecpay.js';
 import { mailVerify, setSetting } from './mail.js';
+import { handleAsr, handleQuota } from './asr.js';
 
 const DAY = 86400e3;
 const SESSION_DAYS = 30;
@@ -44,6 +45,9 @@ async function ensureTables(env) {
     await env.DB.prepare('UPDATE users SET email_verified = 1 WHERE google_sub IS NOT NULL').run();
   }
   await env.DB.prepare('CREATE INDEX IF NOT EXISTS users_status ON users(status, created_at)').run();
+  // 開通碼末四碼（新碼只存雜湊，顯示用）；只新增欄位，不改既有資料
+  const ccols = new Set((await env.DB.prepare('PRAGMA table_info(codes)').all()).results.map((c) => c.name));
+  if (!ccols.has('hint')) await env.DB.prepare('ALTER TABLE codes ADD COLUMN hint TEXT').run();
   ready = true;
 }
 
@@ -109,12 +113,23 @@ function newCode() { const b = crypto.getRandomValues(new Uint8Array(8)); return
 // 先「保留」開通碼（條件更新，同一組碼只有一個人能搶到），再綁定帳號
 async function reserveCode(env, input) {
   const raw = normCode(input); if (raw.length !== 8) return { error: '開通碼格式不正確（例如 HL-AB12-CD34）' };
-  const code = fmtCode(raw), now = Date.now();
-  const r = await env.DB.prepare('UPDATE codes SET used_by = 0, used_at = ?1 WHERE code = ?2 AND used_by IS NULL AND revoked = 0 AND (expires_at IS NULL OR expires_at > ?1)').bind(now, code).run();
-  if (r.meta.changes) return { code, days: (await env.DB.prepare('SELECT days FROM codes WHERE code = ?1').bind(code).first()).days };
-  const c = await env.DB.prepare('SELECT used_by, revoked, expires_at FROM codes WHERE code = ?1').bind(code).first();
+  const now = Date.now(), hashed = await codeHash(env, raw), legacy = fmtCode(raw);
+  let code = null;
+  for (const k of [hashed, legacy]) {
+    const r = await env.DB.prepare('UPDATE codes SET used_by = 0, used_at = ?1 WHERE code = ?2 AND used_by IS NULL AND revoked = 0 AND (expires_at IS NULL OR expires_at > ?1)').bind(now, k).run();
+    if (r.meta.changes) { code = k; break; }
+  }
+  if (code) return { code, days: (await env.DB.prepare('SELECT days FROM codes WHERE code = ?1').bind(code).first()).days };
+  const c = await env.DB.prepare('SELECT used_by, revoked, expires_at FROM codes WHERE code IN (?1, ?2) ORDER BY code LIKE \'h1:%\' DESC LIMIT 1').bind(hashed, legacy).first();
   return { error: !c ? '找不到這組開通碼，請確認有沒有打錯' : c.revoked ? '這組開通碼已作廢' : c.used_by !== null ? '這組開通碼已經被使用過了' : '這組開通碼已超過使用期限' };
 }
+// 新產生的開通碼只存雜湊（h1:），舊的明碼開通碼照常可用、不改動既有資料
+async function codeHash(env, raw) {
+  const key = await crypto.subtle.importKey('raw', enc.encode('houlala-code:' + (env.CODE_PEPPER || 'v1')), { name: 'PBKDF2' }, false, ['deriveBits']);
+  const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: enc.encode(raw), iterations: 2000 }, key, 256);
+  return 'h1:' + hex(bits);
+}
+const codeLabel = (c) => (c && c.startsWith('h1:') ? null : c);
 const releaseCode = (env, code) => env.DB.prepare('UPDATE codes SET used_by = NULL, used_at = NULL WHERE code = ?1 AND used_by = 0').bind(code).run();
 async function bindCode(env, code, userId, days) {
   await env.DB.prepare('UPDATE codes SET used_by = ?1 WHERE code = ?2').bind(userId, code).run();
@@ -172,6 +187,9 @@ async function api(request, env, ctx) {
     return back('ok');
   }
 
+  // 雲端字幕辨識（不需登入；額度限制在 asr.js）
+  if (path === '/api/asr/quota' && method === 'GET') return handleQuota(env, clientIp(request), json);
+
   // 綠界背景通知（伺服器對伺服器）
   if (path === '/api/pay/notify' && method === 'POST') return payNotify(request, env, false);
   if (path === '/api/pay/return' && method === 'POST') return payNotify(request, env, true);
@@ -179,6 +197,8 @@ async function api(request, env, ctx) {
   const bearer = path.startsWith('/api/admin/') && (request.headers.get('authorization') || '').startsWith('Bearer ');
   if (method !== 'POST' && path !== '/api/orders' && !path.startsWith('/api/admin/')) return err('不支援的方法', 405);
   if (method === 'POST' && !bearer && !sameOrigin(request, env)) return err('來源不符', 403);
+
+  if (path === '/api/asr') return handleAsr(request, env, clientIp(request), json, err);
 
   if (path === '/api/register') {
     if (await limited(ctx, request, 'reg', 10, 3600)) return err('嘗試太多次，請稍後再試', 429);
@@ -265,6 +285,18 @@ async function api(request, env, ctx) {
     return json({ ok: true });
   }
 
+  // 刪除帳號：刪掉帳號與登入狀態；付款紀錄依法保留（不含 Email）、開通碼保留使用紀錄供稽核
+  if (path === '/api/account/delete') {
+    const b = await body(request);
+    if (String(b.confirm || '') !== '刪除帳號') return err('請輸入「刪除帳號」確認');
+    const full = await env.DB.prepare('SELECT pw_hash, pw_salt FROM users WHERE id = ?1').bind(u.id).first();
+    if (full?.pw_hash) { const { hash } = await hashPw(String(b.password || ''), full.pw_salt); if (!safeEq(hash, full.pw_hash)) return err('密碼不正確', 401); }
+    await env.DB.batch([
+      env.DB.prepare('DELETE FROM sessions WHERE user_id = ?1').bind(u.id),
+      env.DB.prepare('DELETE FROM users WHERE id = ?1').bind(u.id),
+    ]);
+    return json({ ok: true }, 200, { 'set-cookie': sessionCookie(env, '', 0) });
+  }
   if (path === '/api/password') {
     const b = await body(request); const pw = String(b.password || '');
     if (pw.length < 8 || pw.length > 200) return err('新密碼至少 8 個字元');
@@ -347,7 +379,7 @@ async function admin(request, env, ctx, path, url, me) {
     const where = w.length ? 'WHERE ' + w.join(' AND ') : '';
     const total = (await env.DB.prepare(`SELECT COUNT(*) AS n FROM users ${where}`).bind(...args).first()).n;
     const { results } = await env.DB.prepare(`SELECT u.id, u.email, u.status, u.google_sub IS NOT NULL AS google, u.created_at, u.last_login, u.pro_until,
-      (SELECT code FROM codes WHERE used_by = u.id ORDER BY used_at DESC LIMIT 1) AS code, (SELECT batch FROM codes WHERE used_by = u.id ORDER BY used_at DESC LIMIT 1) AS batch
+      (SELECT CASE WHEN code LIKE 'h1:%' THEN 'HL-••••-' || COALESCE(hint, '????') ELSE code END FROM codes WHERE used_by = u.id ORDER BY used_at DESC LIMIT 1) AS code, (SELECT batch FROM codes WHERE used_by = u.id ORDER BY used_at DESC LIMIT 1) AS batch
       FROM users u ${where.replace(/\b(status|pro_until|email)\b/g, 'u.$1')} ORDER BY ${st === 'expiring' ? 'u.pro_until ASC' : 'u.created_at DESC'} LIMIT ${size} OFFSET ${(page - 1) * size}`).bind(...args).all();
     const counts = {}; for (const [k, c] of Object.entries(COND)) counts[k] = (await env.DB.prepare(`SELECT COUNT(*) AS n FROM users WHERE ${c}`).first()).n;
     counts.all = (await env.DB.prepare('SELECT COUNT(*) AS n FROM users').first()).n;
@@ -382,11 +414,11 @@ async function admin(request, env, ctx, path, url, me) {
     if (days < 1 || days > 3650) return err('開通天數不正確');
     const out = [], exp = valid > 0 ? now + valid * DAY : null;
     while (out.length < count) {
-      const c = newCode();
-      const r = await env.DB.prepare('INSERT OR IGNORE INTO codes (code, batch, days, created_at, expires_at, note) VALUES (?1, ?2, ?3, ?4, ?5, ?6)').bind(c, batch, days, now, exp, String(b.note || '').slice(0, 100) || null).run();
+      const c = newCode(), raw = normCode(c);
+      const r = await env.DB.prepare('INSERT OR IGNORE INTO codes (code, batch, days, created_at, expires_at, note, hint) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)').bind(await codeHash(env, raw), batch, days, now, exp, String(b.note || '').slice(0, 100) || null, raw.slice(4)).run();
       if (r.meta.changes) out.push(c);
     }
-    return json({ ok: true, codes: out, batch, days, expires_at: exp });
+    return json({ ok: true, codes: out, batch, days, expires_at: exp, note: '開通碼只會顯示這一次（資料庫只存雜湊），請立即複製保存。' });
   }
   if (path === '/api/admin/codes' && m === 'GET') {
     const st = url.searchParams.get('state') || 'all', batch = url.searchParams.get('batch') || '', q = normCode(url.searchParams.get('q'));
@@ -395,16 +427,19 @@ async function admin(request, env, ctx, path, url, me) {
     else if (st === 'used') w.push('c.used_by IS NOT NULL'); else if (st === 'revoked') w.push('c.revoked = 1');
     else if (st === 'expired') w.push(`c.used_by IS NULL AND c.revoked = 0 AND c.expires_at <= ${now}`);
     if (batch) { args.push(batch); w.push(`c.batch = ?${args.length}`); }
-    if (q) { args.push(`%${q.slice(0, 8)}%`); w.push(`(REPLACE(c.code, '-', '') LIKE ?${args.length} OR u.email LIKE ?${args.length})`); }
+    if (q) { args.push(`%${q.slice(0, 8)}%`); w.push(`(REPLACE(c.code, '-', '') LIKE ?${args.length} OR u.email LIKE ?${args.length} OR (c.hint IS NOT NULL AND ?${args.length} LIKE '%' || c.hint || '%'))`); }
     const where = w.length ? 'WHERE ' + w.join(' AND ') : '';
-    const { results } = await env.DB.prepare(`SELECT c.code, c.batch, c.days, c.created_at, c.expires_at, c.used_at, c.revoked, c.used_by, u.email FROM codes c LEFT JOIN users u ON u.id = c.used_by ${where} ORDER BY c.created_at DESC, c.code LIMIT 500`).bind(...args).all();
+    const { results: rows0 } = await env.DB.prepare(`SELECT c.code, c.hint, c.batch, c.days, c.created_at, c.expires_at, c.used_at, c.revoked, c.used_by, u.email FROM codes c LEFT JOIN users u ON u.id = c.used_by ${where} ORDER BY c.created_at DESC, c.code LIMIT 500`).bind(...args).all();
     const batches = (await env.DB.prepare('SELECT batch, COUNT(*) AS n, SUM(used_by IS NOT NULL) AS used FROM codes GROUP BY batch ORDER BY MAX(created_at) DESC').all()).results;
+    const results = rows0.map(({ hint, ...r }) => ({ ...r, key: r.code, code: codeLabel(r.code) || `HL-••••-${hint || '????'}`, hashed: !codeLabel(r.code) }));
     return json({ ok: true, codes: results, batches });
   }
   if (path === '/api/admin/codes/revoke' && m === 'POST') {
     const b = await body(request); const list = (Array.isArray(b.codes) ? b.codes : []).map((c) => fmtCode(normCode(c))).slice(0, 500);
     let changed = 0;
-    for (const c of list) changed += (await env.DB.prepare('UPDATE codes SET revoked = 1 WHERE code = ?1 AND used_by IS NULL').bind(c).run()).meta.changes;
+    // 後台列表用內部 key 作廢（新開通碼只存雜湊，畫面上只看得到末四碼）
+    for (const k of (Array.isArray(b.keys) ? b.keys : []).slice(0, 500)) changed += (await env.DB.prepare('UPDATE codes SET revoked = 1 WHERE code = ?1 AND used_by IS NULL').bind(String(k).slice(0, 80)).run()).meta.changes;
+    for (const c of list) changed += (await env.DB.prepare('UPDATE codes SET revoked = 1 WHERE code IN (?1, ?2) AND used_by IS NULL').bind(c, await codeHash(env, normCode(c))).run()).meta.changes;
     return json({ ok: true, changed });
   }
   if (path === '/api/admin/settings') {

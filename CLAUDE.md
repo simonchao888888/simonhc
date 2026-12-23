@@ -24,11 +24,12 @@
 - 本站非政府申請平台；不得顯示虛構案件數或把未受理的補助標成可申請。
 
 ## 室內設計（/interior/）
-- 正式版是 B6.0：說明、授權、測試、回復方式在 `docs/interior-b60/README.md`。舊版備份：`public/interior-b50/`、`interior-v31/`、`interior-v1/`（noindex）。
+- 正式版是 B6.5：說明、測試、回復方式在 `docs/interior-b65/README.md`（沒寫到的沿用 `docs/interior-b60/README.md`，含素材授權）。舊版備份：`public/interior-b60/`、`interior-b50/`、`interior-v31/`、`interior-v1/`（noindex）。
 - 上傳平面圖後先「確認格局」（`P.draft`，可點圖修改、刪除、「加空間」），確認後才配置家具；B5.0 專案沿用 `detect5.js`，不可改動其結果。
-- 正式站快取忽略查詢字串（JS 1 小時、圖片 7 天）：改 JS 要換 `b61/` 資料夾名，改圖或模型要換 `thumbs60/`、`shots60/`、`models60/` 資料夾名。
-- 服務聯絡方式在 `b61/site.js`，沒確認的管道留空。
-- 測試：`python3 -m http.server 8766 -d public` 後跑 `tests/interior-b60/ui.cjs`、`ui6.cjs`（可分組並行）與 `houses.mjs`。
+- 正式站快取忽略查詢字串（JS 1 小時、圖片 7 天）：改 JS 要換 `b65/` 資料夾名，改圖或模型要換 `thumbs65/`、`shots65/`、`models60/` 資料夾名（或用新檔名）。
+- `public/interior/` 裡的 `b61/`、`thumbs60/`、`shots60/` 是 B6.0 備份要用的，不可刪。預算的屋況工項沒有單價就標待填，不可用係數推估。
+- 服務聯絡方式在 `b65/site.js`，沒確認的管道留空。
+- 測試：`python3 -m http.server 8766 -d public` 後跑 `tests/interior-b65/ui.cjs`、`ui6.cjs`（可分組並行）與 `houses.mjs`。
 
 ## 不可違反
 - 不捏造案例、收益、報酬率；未知寫 null／未揭露，不填 0。企業財報不能冒充個人案例；海外報酬不能冒充台灣報酬。
@@ -44,6 +45,7 @@
 - simonhc.com 不放剪輯工具：舊網址 `/houlala-preview/…`、`/video-editor/` 只留轉址頁（`scripts/houlala_redirect.mjs`，由 deploy.yml 產生），工具頁也不連到剪輯工具。
 - 獨立的 Cloudflare Worker `houlala-editor`：`houlala/public/` 網頁（剪輯器 `/app/`），`houlala/src/` 會員與綠界付款 API，D1 `houlala`。部署見 `houlala/DEPLOY.md`、`.github/workflows/houlala-deploy.yml`。
 - 測試：`cd houlala && npm test`；`npm run dev` 後 `node test/api_e2e.mjs`。
+- B2.0：盤點 `docs/B2-AUDIT.md`、交付與驗收 `docs/B2-REPORT.md`、測試 `houlala/test/b2/`。模板定義在 `public/app/templates.js`；預備環境 `npx wrangler deploy --env staging`。新開通碼只存雜湊，產生時只顯示一次。
 - 全開放模式（2026-12-23 20:47 依 Simon 要求重新開啟，供其他 AI agent 檢視；等通知再關）：`OPEN_ACCESS`／後台開關 `settings.open_access`，開啟時不用登入、不用開通碼即可用全部功能。
 - 學員專屬：註冊需開通碼（`codes` 表），到期日在 `users.pro_until`；後台 `/admin/` 管理開通碼與會員，管理員名單 `ADMIN_EMAILS`。測試 `test/codes_e2e.mjs`。
 - 付費方案目前關閉（`ECPAY_MODE=off`）：新增頁面文字時用 `data-pay="on|off"` 區分。`stage` 的金鑰是公開的，不可用在正式站。`stage` 期間不得宣稱已能正式收款；免費／付費功能表在 `public/auth.js` 的 `HL.FEATURES`，限制在 `public/app/app.js` 的 `plan()`／`proUsed()`，兩邊要一致。
