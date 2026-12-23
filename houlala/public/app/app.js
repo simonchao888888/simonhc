@@ -185,7 +185,7 @@ function segIndex(T) { if (!segs.length) return -1; for (let i = 0; i < segs.len
 function toSrc(T) { const i = segIndex(T); if (i < 0) return null; const sg = segs[i]; return { i, sg, c: sg.c, st: clamp(sg.s + (T - sg.t0), sg.s, sg.e) }; }
 function toTL(clipId, st) { for (const sg of segs) if (sg.c.id === clipId && st >= sg.s - .001 && st <= sg.e + .001) return sg.t0 + (st - sg.s); return null; }
 const curClip = () => segs[curSeg]?.c || null;
-const srcTime = () => { const sg = segs[curSeg]; return sg ? clamp(active.currentTime, sg.s, sg.e) : 0; };
+const srcTime = () => { const sg = segs[curSeg]; return sg ? clamp(exportSt != null ? exportSt : active.currentTime, sg.s, sg.e) : 0; };
 
 // ---------- 播放器（兩個 video 輪流，切換片段時預先載入下一段；最後接片尾動畫）----------
 vids.forEach((v) => {
@@ -504,8 +504,8 @@ const today = (() => { const d = new Date(); return `'${String(d.getFullYear()).
 // ---------- 繪製 ----------
 let lastWorkKey = '', lastWorkT = -1, lastWorkV = null;
 function drawWork() {
-  const v = active; if (!v || v.readyState < 2 || !work.width) return;
-  const t = v.currentTime, key = JSON.stringify([S.filter, S.adj, S.beauty, S.wms, compareRaw, work.width]);
+  const v = frameOverride || active; if (!v || (!frameOverride && v.readyState < 2) || !work.width) return;
+  const t = frameOverride ? -1 : v.currentTime, key = JSON.stringify([S.filter, S.adj, S.beauty, S.wms, compareRaw, work.width]);
   if (t === lastWorkT && v === lastWorkV && key === lastWorkKey) return;
   lastWorkT = t; lastWorkV = v; lastWorkKey = key;
   const W = work.width, H = work.height;
@@ -662,7 +662,7 @@ cv.addEventListener('pointerup', endDrag); cv.addEventListener('pointercancel', 
 
 // ---------- 加入影片 ----------
 // 讀影片長度與尺寸。iPhone/iPad 的 Safari 有時要放進頁面、等到 loadeddata 才拿得到尺寸
-function probe(file) {
+function probeVideo(file) {
   return new Promise((res) => {
     const v = document.createElement('video'); v.preload = 'metadata'; v.muted = true; v.playsInline = true; v.setAttribute('playsinline', '');
     v.style.cssText = 'position:fixed;width:2px;height:2px;opacity:0;pointer-events:none;left:0;top:0';
@@ -681,6 +681,16 @@ function probe(file) {
     v.src = url;
   });
 }
+// <video> 讀不到時（某些格式只能解碼、不能直接播放），改用 mp4box 讀長度與尺寸
+async function probe(file) {
+  const r = await probeVideo(file); if (r) return r;
+  try {
+    await loadScript('vendor/mp4box.min.js'); await loadScript('vdec.js?v=1');
+    const v = await HLVD.open(file); if (!v || !v.samples.length) return null;
+    const last = v.samples.reduce((m, x) => Math.max(m, x.cts + x.dur), 0);
+    return { url: URL.createObjectURL(file), dur: last, vw: v.displayW, vh: v.displayH, vd: v };
+  } catch (e) { return null; }
+}
 let adding = false;
 async function addFiles(list) {
   const files = [...list].filter((f) => /^video\//.test(f.type) || /\.(mp4|mov|m4v|webm|3gp|mkv|hevc)$/i.test(f.name));
@@ -694,7 +704,7 @@ async function addFiles(list) {
     const used = clips.reduce((s, c) => s + c.out - c.in, 0), room = P.maxTotal - used;
     if (room < 1) { skipped++; continue; }
     const m = await probe(f); if (!m) { failed++; continue; }
-    const c = { id: uid(), file: f, url: m.url, key: f.name + ':' + f.size, name: f.name, dur: m.dur, vw: m.vw, vh: m.vh, in: 0, out: m.dur, cuts: [], thumbs: [] };
+    const c = { id: uid(), file: f, url: m.url, key: f.name + ':' + f.size, name: f.name, dur: m.dur, vw: m.vw, vh: m.vh, in: 0, out: m.dur, cuts: [], thumbs: [], vd: m.vd || null };
     if (c.out > room) { c.out = room; trimmed = true; }
     clips.push(c); makeThumbs(c);
     if (!shown) { shown = true; showClips(true, files.length === 1); } else { rebuild(); renderClips(); }
@@ -844,6 +854,7 @@ function loop() {
     }
     if (playing) { sfxTick(); if (stopAt != null && pos >= stopAt) stopPlay(); }
   }
+  if (fastRunning) return;
   if (exporting) exportTick();
   if (playing || dirty) {
     dirty = false; render(); updateTimeline();
@@ -990,7 +1001,7 @@ async function decode16k(c, onProgress = () => {}) {
   if (audioCache.has(c.url)) return audioCache.get(c.url);
   let out = null;
   try {
-    await loadScript('vendor/mp4box.min.js'); await loadScript('aac.js?v=2');
+    await loadScript('vendor/mp4box.min.js'); await loadScript('aac.js?v=3');
     const chunks = await HLAAC.extractAdts(c.file, { chunkSec: 60, onProgress: (p) => onProgress(p * .3) });
     if (chunks && chunks.length) {
       out = new Float32Array(Math.ceil((c.dur + 2) * 16000));
@@ -1487,6 +1498,158 @@ HL.onChange((u) => {
 $('#acctBtn').addEventListener('click', () => { if (!HL.user) HL.openAuth('login'); else location.href = HL.url('/account/'); });
 
 // ---------- 匯出 ----------
+// ---------- 精準匯出（WebCodecs）：逐格解碼原始影片 → 套用與預覽相同的畫面處理 → H.264 編碼 → MP4 ----------
+// 聲音另外離線混音（原聲＋配樂＋音效），以時間戳對齊畫面，不受手機效能或背景切換影響
+let fastLabel = '';
+const FPS = 30;
+async function fastSupport() {
+  if (typeof VideoEncoder === 'undefined' || typeof AudioEncoder === 'undefined' || typeof VideoFrame === 'undefined' || typeof VideoDecoder === 'undefined' || !OACx) return { ok: false, why: '這個瀏覽器不支援 WebCodecs' };
+  try { await loadScript('vendor/mp4box.min.js'); await loadScript('aac.js?v=3'); await loadScript('vdec.js?v=1'); await loadScript('vendor/mp4-muxer.min.js'); } catch (e) { return { ok: false, why: e.message }; }
+  const [W, H] = outSize(); let vcfg = null;
+  for (const codec of ['avc1.640028', 'avc1.4d0028', 'avc1.42E028', 'avc1.640033']) {
+    const c = { codec, width: W, height: H, bitrate: S.q >= 1080 ? 8e6 : 5e6, framerate: FPS, avc: { format: 'avc' } };
+    try { if ((await VideoEncoder.isConfigSupported(c)).supported) { vcfg = c; break; } } catch (e) {}
+  }
+  if (!vcfg) return { ok: false, why: '這台裝置沒有 H.264 編碼器' };
+  let acfg = null;
+  for (const codec of ['mp4a.40.2', 'opus']) { const c = { codec, sampleRate: 48000, numberOfChannels: 2, bitrate: 128000 }; try { if ((await AudioEncoder.isConfigSupported(c)).supported) { acfg = c; break; } } catch (e) {} }
+  if (!acfg) return { ok: false, why: '這台裝置沒有聲音編碼器' };
+  for (const c of clips) {
+    if (!c.vd) { try { c.vd = await HLVD.open(c.file); } catch (e) { c.vd = null; } }
+    if (!c.vd) return { ok: false, why: `「${c.name}」無法逐格解碼（格式或編碼不支援）` };
+  }
+  return { ok: true, vcfg, acfg };
+}
+// 原聲：依片段解碼成原始取樣率（MP4/MOV 只抽聲音軌、每段 60 秒；其他格式整檔解碼）
+const fullAudio = new Map();
+async function clipAudioChunks(c) {
+  if (fullAudio.has(c.url)) return fullAudio.get(c.url);
+  const p = (async () => {
+    let out = [];
+    try { const ch = await HLAAC.extractAdts(c.file, { chunkSec: 60 }); if (ch && ch.length) for (const x of ch) out.push({ t0: x.t0, buf: await decodeAB(await x.blob.arrayBuffer()) }); } catch (e) { out = []; }
+    if (!out.length) { try { out = [{ t0: 0, buf: await decodeAB(await c.file.arrayBuffer()) }]; } catch (e) { out = []; } } // 沒有聲音軌時就是靜音
+    return out;
+  })();
+  fullAudio.set(c.url, p); if (fullAudio.size > 3) fullAudio.delete(fullAudio.keys().next().value);
+  return p;
+}
+async function mixBlock(B0, B1) {
+  const SRm = 48000, len = Math.max(1, Math.round((B1 - B0) * SRm)), oc = new OACx(2, len, SRm), sp = S.speed;
+  const T0 = B0 * sp, T1 = B1 * sp;
+  const vg = oc.createGain(); vg.gain.value = S.mute ? 0 : S.orig; vg.connect(oc.destination);
+  for (const sg of segs) {
+    const a = Math.max(T0, sg.t0), b = Math.min(T1, sg.t0 + (sg.e - sg.s)); if (b <= a) continue;
+    const ss = sg.s + (a - sg.t0), se = sg.s + (b - sg.t0), when = (a - T0) / sp;
+    for (const ch of await clipAudioChunks(sg.c)) {
+      const x = Math.max(ss, ch.t0), y = Math.min(se, ch.t0 + ch.buf.duration); if (y <= x) continue;
+      const n = oc.createBufferSource(); n.buffer = ch.buf; n.playbackRate.value = sp; n.connect(vg);
+      n.start(when + (x - ss) / sp, x - ch.t0, y - x);
+    }
+  }
+  if (musicBuf && S.music.id) {
+    const mg = oc.createGain(); mg.connect(oc.destination); const d = musicBuf.duration, totalOut = total / sp;
+    mg.gain.setValueAtTime(S.music.vol, 0);
+    if (S.music.fade) { const fs = Math.min(2, totalOut), st = totalOut - fs - B0; if (st < B1 - B0) { mg.gain.setValueAtTime(S.music.vol * clamp((totalOut - Math.max(B0, st + B0)) / fs, 0, 1), Math.max(0, st)); mg.gain.linearRampToValueAtTime(0, Math.max(0, totalOut - B0)); } }
+    const off = S.music.offset + B0;
+    if (S.music.loop || off < d) { const n = oc.createBufferSource(); n.buffer = musicBuf; n.loop = S.music.loop; n.connect(mg); n.start(0, S.music.loop ? off % d : off); }
+  }
+  const sg2 = oc.createGain(); sg2.gain.value = S.sfxVol; sg2.connect(oc.destination);
+  for (const [T, k] of sfxEvents()) { if (T < T0 - 3 || T >= T1) continue; const buf = sfxBufs.get(k) || await loadSfx(k); if (!buf) continue; const n = oc.createBufferSource(); n.buffer = buf; n.connect(sg2); const w = (T - T0) / sp; if (w >= 0) n.start(w); else if (-w < buf.duration) n.start(0, -w); }
+  return oc.startRendering();
+}
+let frameOverride = null, exportSt = null, fastRunning = false;
+async function runFastExport(sup) {
+  fastRunning = true;
+  const { vcfg, acfg } = sup, W = vcfg.width, H = vcfg.height, outDur = total / S.speed, N = Math.max(1, Math.round(outDur * FPS));
+  let target, fileHandle = null, writable = null;
+  try {
+    if (!navigator.storage?.getDirectory || !('createWritable' in FileSystemFileHandle.prototype)) throw 0;
+    const root = await navigator.storage.getDirectory(); fileHandle = await root.getFileHandle('houlala-export.mp4', { create: true }); writable = await fileHandle.createWritable();
+    target = new Mp4Muxer.FileSystemWritableFileStreamTarget(writable);
+  } catch (e) { target = new Mp4Muxer.ArrayBufferTarget(); writable = null; }
+  const aac = acfg.codec === 'mp4a.40.2';
+  const muxer = new Mp4Muxer.Muxer({ target, video: { codec: 'avc', width: W, height: H, frameRate: FPS }, audio: { codec: aac ? 'aac' : 'opus', numberOfChannels: 2, sampleRate: 48000 }, fastStart: writable ? false : 'in-memory', firstTimestampBehavior: 'offset' });
+  let encErr = null;
+  const venc = new VideoEncoder({ output: (ch, meta) => muxer.addVideoChunk(ch, meta), error: (e) => { encErr = e; } });
+  venc.configure(vcfg);
+  const aenc = new AudioEncoder({ output: (ch, meta) => muxer.addAudioChunk(ch, meta), error: (e) => { encErr = e; } });
+  aenc.configure(acfg);
+  fastLabel = `MP4（H.264${aac ? '＋AAC' : '＋Opus'}）`;
+  const rc = document.createElement('canvas'), t0w = performance.now();
+  let gen = null, genClip = null, cur = null, nxt = null, lastSegIdx = -1, outroEntered = false, audioDone = 0;
+  const closeGen = async () => { if (cur) { cur.close(); cur = null; } if (nxt) { nxt.close(); nxt = null; } if (gen) { try { await gen.return(); } catch (e) {} gen = null; } genClip = null; };
+  const BLOCK = 10;
+  try {
+    for (let k = 0; k < N; k++) {
+      if (expCancel) throw new Error('cancel'); if (encErr) throw encErr;
+      const outT = k / FPS, T = Math.min(total - 1e-4, outT * S.speed);
+      // 聲音：每 10 秒一塊，先於畫面送進編碼器
+      while (audioDone < Math.min(outDur, outT + BLOCK) - 1e-6) {
+        const b0 = audioDone, b1 = Math.min(outDur, b0 + BLOCK), buf = await mixBlock(b0, b1);
+        const n = buf.length, data = new Float32Array(n * 2); data.set(buf.getChannelData(0), 0); data.set(buf.getChannelData(1), n);
+        const ad = new AudioData({ format: 'f32-planar', sampleRate: 48000, numberOfFrames: n, numberOfChannels: 2, timestamp: Math.round(b0 * 1e6), data }); aenc.encode(ad); ad.close();
+        audioDone = b1;
+      }
+      pos = T;
+      if (isOutroAt(T)) {
+        if (!outroEntered) { outroEntered = true; if (bounds.length && lastSegIdx >= 0) transCache.set(vtotal.toFixed(2), copyCanvas(baseC)); outroBg = copyCanvas(work); await closeGen(); }
+        frameOverride = null; exportSt = null; inOutro = true;
+      } else {
+        const r = toSrc(T);
+        if (r.i !== lastSegIdx) {
+          const b = bounds.find((x) => Math.abs(x - r.sg.t0) < .01);
+          if (lastSegIdx >= 0 && b != null) transCache.set(b.toFixed(2), copyCanvas(baseC));
+          // 同一段影片的連續區間用同一個解碼器往下讀；換影片或往回跳才重開
+          const prev = segs[lastSegIdx];
+          if (!gen || genClip !== r.c || (prev && r.sg.s < prev.e - .01) || (prev && r.sg.s - prev.e > 3)) {
+            await closeGen(); genClip = r.c;
+            let to = r.sg.e; for (let j = r.i + 1; j < segs.length && segs[j].c === r.c; j++) to = segs[j].e;
+            gen = HLVD.frames(r.c.vd, r.sg.s, to);
+          }
+          lastSegIdx = r.i; curSeg = r.i; setWork();
+        }
+        // 取到「時間 ≤ 目前來源時間」的最新一格
+        const st = r.st + .5 / FPS * S.speed;
+        if (!cur) { const x = await gen.next(); cur = x.done ? null : x.value; }
+        while (true) {
+          if (!nxt) { const x = await gen.next(); nxt = x.done ? null : x.value; }
+          if (nxt && nxt.timestamp / 1e6 <= st) { if (cur) cur.close(); cur = nxt; nxt = null; } else break;
+        }
+        if (cur) frameOverride = HLVD.oriented(r.c.vd, cur, rc);
+        exportSt = r.st; inOutro = false;
+      }
+      lastWorkKey = ''; render();
+      const vf = new VideoFrame(cv, { timestamp: Math.round(outT * 1e6), duration: Math.round(1e6 / FPS) });
+      venc.encode(vf, { keyFrame: k % (FPS * 2) === 0 }); vf.close();
+      while (venc.encodeQueueSize > 6) await new Promise((r) => setTimeout(r, 2));
+      if (k % 6 === 0) {
+        const pc = (k + 1) / N, el = (performance.now() - t0w) / 1000;
+        $('#expBar').style.width = (pc * 100).toFixed(1) + '%';
+        $('#expTxt').textContent = `精準匯出 ${Math.round(pc * 100)}%・約剩 ${Math.max(0, Math.round(el / pc - el))} 秒（不用保持畫面播放，但請不要關閉頁面）`;
+        await new Promise((r) => setTimeout(r, 0));
+      }
+    }
+    await venc.flush(); await aenc.flush(); if (encErr) throw encErr;
+    muxer.finalize();
+    let blob;
+    if (writable) { await writable.close(); blob = new Blob([await fileHandle.getFile()], { type: 'video/mp4' }); }
+    else blob = new Blob([target.buffer], { type: 'video/mp4' });
+    return blob;
+  } finally {
+    fastRunning = false; await closeGen(); frameOverride = null; exportSt = null; inOutro = false;
+    try { if (venc.state !== 'closed') venc.close(); } catch (e) {} try { if (aenc.state !== 'closed') aenc.close(); } catch (e) {}
+    if (writable && expCancel) { try { await writable.abort(); } catch (e) {} }
+  }
+}
+function showExportResult(blob, type, label) {
+  if (outUrl) URL.revokeObjectURL(outUrl); outUrl = URL.createObjectURL(blob);
+  const ext = type.includes('mp4') ? 'mp4' : 'webm', name = `houlala_${new Date().toISOString().slice(0, 16).replace(/[-:T]/g, '')}.${ext}`;
+  $('#outv').src = outUrl; $('#dlBtn').href = outUrl; $('#dlBtn').download = name;
+  const f = new File([blob], name, { type }), canShare = navigator.canShare && navigator.canShare({ files: [f] });
+  $('#shareBtn').hidden = !canShare; $('#shareBtn').onclick = () => navigator.share({ files: [f], title: 'Houlala 剪輯' }).catch(() => {});
+  $('#expInfo').textContent = `${label || ext.toUpperCase()}・${(blob.size / 1048576).toFixed(1)} MB・${cv.width}×${cv.height}・${fmt(total / S.speed)}` + (ext === 'webm' ? '。WebM 可直接上傳 YouTube；其他平台若不支援，可再轉成 MP4。' : '') + (/iPhone|iPad/.test(navigator.userAgent) ? '。iPhone 請按「分享／存到相簿」→「儲存影片」。' : '');
+  $('#expRun').hidden = true; $('#expDone').hidden = false;
+}
 let rec = null, sink = null, writeChain = Promise.resolve(), expCancel = false, outUrl = '', expMime = '';
 function pickMime() {
   if (!window.MediaRecorder) return null;
@@ -1506,6 +1669,19 @@ $('#exportBtn').addEventListener('click', async () => {
   if (!HL.user && !HL.open()) { HL.needActive('匯出影片'); return; }
   if (HL.needActive('匯出影片')) return;
   const used = proUsed(); if (used.length) { needPro(`這支影片用到付費功能：${used.join('、')}。升級後即可匯出，或先移除這些設定。`); return; }
+  // 精準匯出：真正的 MP4（H.264），逐格處理、與預覽一致
+  playing = false; vids.forEach((v) => v.pause()); setPlayIco(false); musicStop(); selWm = -1;
+  $('#exp').hidden = false; $('#expRun').hidden = false; $('#expDone').hidden = true; $('#expBar').style.width = '0%'; $('#expTxt').textContent = '檢查裝置支援的格式…';
+  exporting = true; expCancel = false; setCanvasSize();
+  const sup = await fastSupport();
+  if (sup.ok && !expCancel) {
+    try { const blob = await runFastExport(sup); finishUI(); showExportResult(blob, 'video/mp4', fastLabel); seek(0); return; }
+    catch (e) {
+      finishUI(); if (expCancel || e.message === 'cancel') { $('#exp').hidden = true; toast('已取消匯出'); seek(0); return; }
+      console.error(e); $('#exp').hidden = true; toast('精準匯出失敗（' + (e.message || e) + '），改用即時錄製', 4500);
+    }
+  } else { finishUI(); if (expCancel) { $('#exp').hidden = true; return; } console.info('精準匯出不可用：', sup.why); }
+  if (sup.why) toast(`改用即時錄製（${sup.why}），影片多長大約要等多久`, 4000);
   const mime = pickMime();
   if (mime === null || !cv.captureStream) { toast('這個瀏覽器不支援匯出，請用最新版 Chrome 或 Safari', 4000); return; }
   ensureAudio(); unlock();
@@ -1532,6 +1708,7 @@ $('#exportBtn').addEventListener('click', async () => {
   musicStart(); switching = false; preloadNext();
 });
 function exportTick() {
+  if (fastRunning) return;
   const pc = clamp(pos / Math.max(.01, total), 0, 1);
   $('#expBar').style.width = (pc * 100).toFixed(1) + '%';
   $('#expTxt').textContent = `${Math.round(pc * 100)}%・剩約 ${Math.max(0, Math.ceil((total - pos) / S.speed))} 秒`;
@@ -1550,15 +1727,9 @@ async function onRecStop() {
   let file; try { file = await sink.close(); } catch (e) { file = null; }
   const blob = file ? new Blob([file], { type }) : null;
   if (!blob || !blob.size) { $('#exp').hidden = true; toast('匯出失敗：沒有錄到畫面，請保持畫面開啟再試一次', 4000); return; }
-  if (outUrl) URL.revokeObjectURL(outUrl); outUrl = URL.createObjectURL(blob);
-  const ext = type.includes('mp4') ? 'mp4' : 'webm', name = `houlala_${new Date().toISOString().slice(0, 16).replace(/[-:T]/g, '')}.${ext}`;
-  $('#outv').src = outUrl; $('#dlBtn').href = outUrl; $('#dlBtn').download = name;
-  const f = new File([blob], name, { type }), canShare = navigator.canShare && navigator.canShare({ files: [f] });
-  $('#shareBtn').hidden = !canShare; $('#shareBtn').onclick = () => navigator.share({ files: [f], title: 'Houlala 剪輯' }).catch(() => {});
-  $('#expInfo').textContent = `${ext.toUpperCase()}・${(blob.size / 1048576).toFixed(1)} MB・${cv.width}×${cv.height}・${fmt(total / S.speed)}` + (ext === 'webm' ? '。WebM 可直接上傳 YouTube；其他平台若不支援，可再轉成 MP4。' : '') + (/iPhone|iPad/.test(navigator.userAgent) ? '。iPhone 請按「分享／存到相簿」→「儲存影片」。' : '');
-  $('#expRun').hidden = true; $('#expDone').hidden = false; seek(0);
+  showExportResult(blob, type, (type.includes('mp4') ? 'MP4' : 'WebM') + '（即時錄製）'); seek(0);
 }
-$('#expCancel').addEventListener('click', () => stopExport(true));
+$('#expCancel').addEventListener('click', () => { if (fastRunning || (exporting && !rec)) { expCancel = true; $('#expTxt').textContent = '取消中…'; return; } stopExport(true); });
 $('#expClose').addEventListener('click', () => { $('#exp').hidden = true; $('#outv').pause(); });
 document.addEventListener('visibilitychange', () => { if (document.hidden && exporting) toast('匯出中請不要離開畫面，否則影片會中斷', 4000); });
 
