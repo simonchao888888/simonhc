@@ -114,7 +114,7 @@ async function start(o = {}) {
   if (!A.segs.length) { toast('請先選擇影片'); return; }
   if (A.asrBusy) { toast('字幕辨識中，請先等它完成或按停止'); return; }
   if (HL.needActive('一鍵成片')) return;
-  const sec = srcSec(), r = R = { t0: o.t0 || now(), ts: now(), ctl: new AbortController(), skip: new AbortController(), est: estimate(sec), p: { audio: 0, asr: 0, plan: 0, style: 0, exp: 0 }, step: 'audio', best: 0, n: 0, known: A.exportEta(A.S.q) != null && A.benchDone() };
+  const sec = srcSec(), r = R = { t0: o.t0 || now(), ts: now(), ctl: new AbortController(), skip: new AbortController(), est: estimate(sec), p: { audio: 0, asr: 0, plan: 0, style: 0, exp: 0 }, step: 'audio', best: 0, n: 0, known: A.exportEta(A.S.q) != null && !!A.lsGet('hl:path') };
   Object.assign(pd, { audio: null, asr: null, plan: null, style: null, preview: null, export: null, total: null, sec: Math.round(sec), mode: A.asrMode() === 'cloud' ? '雲端辨識' : '本機辨識' });
   A.asrBusy = true; idleNote = ''; A.stopPlay(); if (A.job?.state === 'run') A.job.cancel(); A.histPush(true); $('#auLines').innerHTML = ''; tip(''); A.setTab('auto'); r.timer = setInterval(paint, 250); step(r, 'audio'); draw();
   try { await work(r); }
@@ -134,7 +134,7 @@ async function work(r) {
   const audio = Promise.all(clips.map((c) => A.decode16k(c).then((a) => { sil.set(c.id, a); }, () => {}))).then(() => { tB = now(); perf('audio', tB - tA); r.p.audio = 1; if (r.step === 'audio') step(r, 'asr'); });
   // 等辨識的同時：載入匯出程式、字型，並量一下這台裝置的匯出速度
   const pre = Promise.all([A.loadMedia(), A.loadScript('vendor/mp4-muxer.min.js'), A.warmAac(), A.loadOpenCC(), A.textFixer(), A.ensureFont('的一是在不了有和人這中大為上個國我以要他時來用們生到作地於出就分對成會可主發年動同工也能下過子說產種面而方後多定行學法所民得經')]).catch((e) => console.warn('預先載入', e));
-  const bench = Promise.all([audio, pre]).then(async () => { if (sig.aborted) return; if (!r.known) await A.benchExport(S().q); const e = A.exportEta(S().q, srcSec() / S().speed); if (e != null) { r.est.exp = e; r.known = true; } tipCheck(r); }).catch(() => {});
+  const bench = Promise.all([audio, pre]).then(async () => { if (sig.aborted) return; if (!r.known || !A.benchDone()) await A.benchExport(S().q); const e = A.exportEta(S().q, srcSec() / S().speed); if (e != null) { r.est.exp = e; r.known = true; } tipCheck(r); }).catch(() => {});
   // 找臉（推近時以臉為中心）排在量速度之後，兩件事都要用到解碼器
   const faces = bench.then(async () => { for (const c of clips) { if (sig.aborted) return; await A.findFaces(c, sig); } }).catch(() => {});
   const T = await A.transcribe({ signal: sig, skip: r.skip.signal, onStat: (x) => {
