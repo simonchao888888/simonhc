@@ -25,5 +25,9 @@ main(async () => {
   // 不用一鍵成片：自己按辨識 → 快剪兩個按鈕 → 進階模式的建議
   const o = await open({ fix: 'ng75' }), q = o.p; await q.setInputFiles('#file', src); await q.waitForFunction(() => HLApp.vtotal > 80); await q.evaluate(() => HLApp.setTab('sub')); await q.click('#asrBtn'); await q.waitForFunction(() => /完成/.test(document.querySelector('#asrStat').textContent), null, { timeout: 20000 });
   const cuts = () => q.evaluate(() => HLApp.clips[0].cuts.filter((x) => !x.off).map((x) => x.k)); await q.evaluate(() => HLApp.setTab('cut')); await q.click('#takeBtn'); await q.waitForFunction(() => HLApp.clips[0].cuts.length > 3); let m = await cuts(); ok(cnt(m, 'rep') === 5 && !cnt(m, 'fil', 'stu'), `手動流程「刪除重講的句子」：${cnt(m, 'rep')} 處`); await q.click('#fillerBtn'); await q.waitForFunction(() => HLApp.clips[0].cuts.some((x) => x.k === 'stu')); m = await cuts(); ok(cnt(m, 'fil', 'stu') === 3, `手動流程「刪除語助詞與口吃」：${cnt(m, 'fil', 'stu')} 處`); const txt = await q.evaluate(() => HLApp.S.subs.filter((x) => HLApp.subTL(x)).map((x) => HLApp.subText(x)).join('|')); ok(!/[嗯呃]|不對我重來|就是，就是/.test(txt), '手動流程的字幕也不會留下剪掉的字');
+  // 停頓的剪輯不會藏掉字幕的字（辨識常把第一個字從 0 秒開始算，剛好落在開頭的停頓裡）；手動剪的照樣要藏
+  const hide = await q.evaluate(() => { const A = HLApp, c = A.clips[0], keep = c.cuts, x = A.S.subs.filter((y) => !y.del && y.w?.length > 4)[0], w0 = x.w, full = x.text, out = {}; const t = x.w[1][1];
+    x.w = [[x.w[0][0], x.s, t], ...x.w.slice(1)]; const cut = (k) => { c.cuts = [{ s: x.s - .01, e: t - .02, k }]; A.rebuild(); return A.subText(x); }; out.full = full; out.sil = cut('sil'); out.man = cut('man'); x.w = w0; c.cuts = keep; A.rebuild(); return out; });
+  ok(hide.sil === hide.full && hide.man !== hide.full && hide.full.endsWith(hide.man.replace(/^\*/, '')), `停頓不藏字「${hide.sil}」，手動剪會藏「${hide.man}」`);
   ok(!o.errs.length, '沒有程式錯誤 ' + o.errs.join('｜')); await o.b.close();
 });

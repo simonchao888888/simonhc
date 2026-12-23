@@ -183,11 +183,12 @@ function toSrc(T) { const i = segIndex(T); if (i < 0) return null; const sg = se
 function toTL(clipId, st) { for (const sg of segs) if (sg.c.id === clipId && st >= sg.s - .001 && st <= sg.e + .001) return sg.t0 + (st - sg.s); return null; }
 // 字幕在時間軸上的 [起, 訖]：頭尾剛好落在剪掉的地方時取留下來的部分；整句都剪掉才是 null
 function subTL(x) { let a = null, b = null; for (const sg of segs) { if (sg.c.id !== x.clip) continue; const s = Math.max(sg.s, x.s), e = Math.min(sg.e, x.e); if (e - s <= .02) continue; a ??= sg.t0 + s - sg.s; b = sg.t0 + e - sg.s; } return a == null ? null : [a, b]; }
-/* 字幕實際顯示的字：剪掉的地方（重講、語助詞、手動剪）不顯示，把剪輯還原就會回來。g 是每個字的時間 */
+/* 字幕實際顯示的字：剪掉的地方（重講、語助詞、手動剪）不顯示，把剪輯還原就會回來。g 是每個字的時間
+   停頓不算：那裡沒有人說話，字落在裡面只是辨識的時間不準（最常見的是整段的第一個字從 0 秒開始算） */
 let cutRev = 0; const subVC = new WeakMap();
 function subView(x) {
   const k = subVC.get(x); if (k && k.rev === cutRev && k.text === x.text && k.s === x.s && k.e === x.e) return k;
-  const c = clips.find((y) => y.id === x.clip), cs = c ? c.cuts.filter((y) => !y.off && y.s < x.e && y.e > x.s) : [], w = x.w?.length && x.w[0][1] > x.s - .5 && x.w[x.w.length - 1][2] < x.e + .5 ? x.w : null; // 起訖點被大幅改過就不用原本的逐字時間
+  const c = clips.find((y) => y.id === x.clip), cs = c ? c.cuts.filter((y) => !y.off && y.k !== 'sil' && y.s < x.e && y.e > x.s) : [], w = x.w?.length && x.w[0][1] > x.s - .5 && x.w[x.w.length - 1][2] < x.e + .5 ? x.w : null; // 起訖點被大幅改過就不用原本的逐字時間
   const g = HLT.align(x.text, w, x.s, x.e), v = cs.length ? HLT.visible(g, (t) => cs.some((y) => t >= y.s && t <= y.e)) : null, r = { rev: cutRev, text: x.text, s: x.s, e: x.e, all: g, g: v || g, t: v ? HLT.join(v) : x.text, cut: !!v };
   subVC.set(x, r); return r;
 }
