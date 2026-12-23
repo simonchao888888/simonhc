@@ -746,7 +746,7 @@
   },
   "k-aquavoltaics": {
    "i": 1,
-   "alt": "水面型太陽能（情境示意）",
+   "alt": "湖面上的浮動式太陽能板，和魚塭型漁電共生不同（情境示意）",
    "pos": "50% 50%",
    "from": "p8:aquavoltaics"
   },
@@ -793,10 +793,10 @@
    "from": "c1219:k-aquaculture-facility"
   },
   "k-agri-processing-equipment": {
-   "i": 4,
-   "alt": "魚類加工機械（情境示意）",
+   "i": 0,
+   "alt": "農村碾米廠的碾米機（寮國，情境示意）",
    "pos": "50% 50%",
-   "from": "p8:agri-processing-equipment"
+   "from": "v15:r-agri-processing-equipment"
   },
   "k-irrigation-equipment": {
    "i": 5,
