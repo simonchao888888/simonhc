@@ -253,45 +253,153 @@ async function genSfx(k) {
   sfxCache.set(k, p); return p;
 }
 const hz = (m) => 440 * Math.pow(2, (m - 69) / 12);
-const PROG = [[60, 64, 67], [55, 59, 62], [57, 60, 64], [53, 57, 60]]; // C G Am F
-const MUSIC = {
-  upbeat: { n: '輕快陽光', bpm: 118, bars: 16 },
-  lofi: { n: 'Lo-fi 放鬆', bpm: 80, bars: 8 },
-  edm: { n: '動感節拍', bpm: 126, bars: 16 },
-  chill: { n: '溫暖氛圍', bpm: 88, bars: 8 },
+// ---- 程式作曲的配樂庫（50 首，全部原創合成，沒有版權問題）----
+const CHORD = { M: [0, 4, 7], m: [0, 3, 7], M7: [0, 4, 7, 11], m7: [0, 3, 7, 10], D7: [0, 4, 7, 10], sus: [0, 5, 7], add9: [0, 4, 7, 14] };
+const PROGS = {
+  pop: [[0, 'M'], [7, 'M'], [9, 'm'], [5, 'M']], sad: [[9, 'm'], [5, 'M'], [0, 'M'], [7, 'M']], fifties: [[0, 'M'], [9, 'm'], [5, 'M'], [7, 'M']],
+  jazz: [[2, 'm7'], [7, 'D7'], [0, 'M7'], [9, 'm7']], royal: [[5, 'M7'], [7, 'D7'], [4, 'm7'], [9, 'm7']], dream: [[0, 'M7'], [5, 'M7'], [0, 'M7'], [5, 'M7']],
+  happy: [[0, 'M'], [5, 'M'], [0, 'M'], [7, 'M']], lift: [[5, 'M'], [7, 'M'], [9, 'm'], [0, 'add9']], warm: [[0, 'add9'], [4, 'm'], [5, 'M7'], [7, 'sus']],
+  minor: [[0, 'm'], [8, 'M'], [3, 'M'], [10, 'M']], dark: [[0, 'm'], [5, 'm'], [7, 'm'], [0, 'm']], epic: [[0, 'm'], [10, 'M'], [8, 'M'], [10, 'M']],
+  tense: [[0, 'm'], [1, 'M'], [0, 'm'], [6, 'M']], cyber: [[0, 'm7'], [10, 'M'], [8, 'M7'], [7, 'm']], lofi: [[2, 'm7'], [7, 'D7'], [0, 'M7'], [0, 'M7']],
 };
+const MINOR = new Set(['minor', 'dark', 'epic', 'tense', 'cyber']);
+const DRUMS = {
+  pop: { k: 'x.......x.x.....', s: '....x.......x...', h: 'x.x.x.x.x.x.x.x.' },
+  four: { k: 'x...x...x...x...', s: '....x.......x...', h: '..x...x...x...x.', clap: 1 },
+  hiphop: { k: 'x......x..x.....', s: '....x.......x...', h: 'xxxxxxxxxxxxxxxx', sw: .12 },
+  trap: { k: 'x.........x..x..', s: '........x.......', h: 'x.x.xxx.x.x.xxxx' },
+  lofi: { k: 'x.........x.....', s: '....x.......x...', h: 'x.x.x.x.x.x.x.x.', sw: .16, soft: 1 },
+  rock: { k: 'x.....x.x.......', s: '....x.......x...', h: 'x.x.x.x.x.x.x.x.', loud: 1 },
+  dembow: { k: 'x...x...x...x...', s: '...x..x....x..x.', h: 'x.x.x.x.x.x.x.x.' },
+  funk: { k: 'x..x....x.x.....', s: '....x..o....x..o', h: 'xxxxxxxxxxxxxxxx', sw: .06 },
+  half: { k: 'x.........x.....', s: '........x.......', h: 'x...x...x...x...' },
+  march: { k: 'x.......x.......', s: '..x...x.x.x...x.', tom: 'x.......x...x.x.', h: '' },
+  tick: { k: 'x...............', s: '', h: '..x...x...x...x.', soft: 1 },
+  shuffle: { k: 'x.....x.x.......', s: '....x.......x...', h: 'x..x..x.x..x..x.', soft: 1 },
+};
+// 音色：波形、濾波、起音、餘音、音量
+const INST = {
+  piano: { w: 'triangle', f: 3200, a: .005, d: .9, v: .2, h: .35 }, epiano: { w: 'sine', f: 2600, a: .01, d: 1.1, v: .22, h: .5 },
+  synth: { w: 'sawtooth', f: 2600, a: .01, d: .35, v: .08 }, pluck: { w: 'square', f: 2200, a: .003, d: .22, v: .07 },
+  bell: { w: 'sine', f: 8000, a: .002, d: 1.2, v: .13, bell: 1 }, pad: { w: 'sawtooth', f: 1100, a: .5, d: 2.4, v: .045, det: 1 },
+  string: { w: 'sawtooth', f: 1800, a: .35, d: 1.8, v: .05, det: 1 }, brass: { w: 'sawtooth', f: 1600, a: .05, d: .5, v: .08 },
+  chip: { w: 'square', f: 6000, a: .002, d: .14, v: .06 }, marimba: { w: 'sine', f: 5000, a: .002, d: .35, v: .2, h: .25 },
+  guitar: { w: 'triangle', f: 2400, a: .003, d: .6, v: .16, h: .3 }, organ: { w: 'square', f: 1400, a: .02, d: .6, v: .05 },
+  whistle: { w: 'sine', f: 6000, a: .04, d: .4, v: .12 }, glass: { w: 'triangle', f: 7000, a: .002, d: 1.6, v: .1, bell: 1 },
+};
+// 50 首：p＝和弦進行、k＝調、d＝鼓、b＝貝斯、t＝上層［樂句, 音色］
+const MUSIC_LIST = [
+  ['upbeat', '輕快陽光', '輕快', 118, 'pop', 0, 'pop', 'root8', [['stab', 'piano'], ['lead', 'whistle']]],
+  ['sunny', '早安晴天', '輕快', 112, 'happy', 7, 'pop', 'rootq', [['pluck', 'guitar'], ['bell', 'marimba']]],
+  ['soda', '夏日汽水', '輕快', 124, 'lift', 2, 'four', 'off', [['arp16', 'pluck'], ['lead', 'chip']]],
+  ['stroll', '散步去', '輕快', 100, 'fifties', 5, 'shuffle', 'walk', [['piano', 'piano'], ['bell', 'glass']]],
+  ['bike', '單車小旅行', '輕快', 128, 'pop', 9, 'pop', 'root8', [['arp8', 'guitar'], ['lead', 'whistle']]],
+  ['picnic', '野餐日', '輕快', 108, 'happy', 4, 'tick', 'bounce', [['pizz', 'pluck'], ['bell', 'marimba']]],
+  ['chill', '溫暖氛圍', '溫馨', 88, 'warm', 0, 'tick', 'sub', [['pad', 'pad'], ['arp8', 'glass']]],
+  ['home', '回家的路', '溫馨', 80, 'sad', 2, 'tick', 'rootq', [['piano', 'piano'], ['pad', 'string']]],
+  ['letter', '寫給你的信', '溫馨', 72, 'royal', 5, null, 'sub', [['piano', 'epiano'], ['bell', 'glass']]],
+  ['morning', '慢慢早晨', '溫馨', 92, 'dream', 7, 'lofi', 'rootq', [['pluck', 'guitar'], ['pad', 'pad']]],
+  ['family', '一家人', '溫馨', 96, 'fifties', 0, 'shuffle', 'walk', [['piano', 'piano'], ['lead', 'whistle']]],
+  ['edm', '動感節拍', '動感', 126, 'minor', 9, 'four', 'off', [['stab', 'synth'], ['arp16', 'pluck']]],
+  ['party', '派對開始', '動感', 124, 'pop', 2, 'four', 'off', [['stab', 'organ'], ['lead', 'synth']]],
+  ['drop', '能量爆發', '動感', 128, 'epic', 4, 'four', 'root8', [['arp16', 'synth'], ['pad', 'pad']]],
+  ['house', '午夜浩室', '動感', 122, 'jazz', 5, 'four', 'off', [['stab', 'epiano'], ['pad', 'pad']]],
+  ['rave', '霓虹舞池', '動感', 130, 'cyber', 7, 'four', 'root8', [['arp16', 'chip'], ['stab', 'synth']]],
+  ['dance', '一起跳', '動感', 100, 'minor', 0, 'dembow', 'reggae', [['pluck', 'pluck'], ['lead', 'whistle']]],
+  ['lofi', 'Lo-fi 放鬆', 'Lo-fi', 80, 'lofi', 0, 'lofi', 'rootq', [['piano', 'epiano'], ['pad', 'pad']]],
+  ['study', '讀書時光', 'Lo-fi', 76, 'jazz', 3, 'lofi', 'walk', [['piano', 'epiano'], ['bell', 'glass']]],
+  ['rain', '雨天咖啡', 'Lo-fi', 72, 'royal', 8, 'lofi', 'sub', [['piano', 'piano'], ['pad', 'pad']]],
+  ['desk', '深夜書桌', 'Lo-fi', 84, 'dream', 10, 'hiphop', 'rootq', [['pluck', 'guitar'], ['pad', 'pad']]],
+  ['tape', '舊卡帶', 'Lo-fi', 78, 'lofi', 5, 'lofi', 'walk', [['stab', 'organ'], ['bell', 'marimba']]],
+  ['epic', '史詩序章', '電影感', 90, 'epic', 2, 'march', 'sub', [['pad', 'string'], ['stab', 'brass']]],
+  ['hope', '希望之光', '電影感', 84, 'lift', 0, 'half', 'rootq', [['piano', 'piano'], ['pad', 'string']]],
+  ['journey', '遠方旅程', '電影感', 96, 'sad', 7, 'march', 'root8', [['arp8', 'pluck'], ['pad', 'string']]],
+  ['hero', '英雄登場', '電影感', 100, 'minor', 5, 'march', 'root8', [['stab', 'brass'], ['pad', 'string']]],
+  ['dawn', '黎明', '電影感', 70, 'warm', 9, null, 'sub', [['pad', 'string'], ['bell', 'glass']]],
+  ['cute', '小可愛', '可愛搞笑', 116, 'happy', 0, 'tick', 'bounce', [['pizz', 'marimba'], ['bell', 'glass']]],
+  ['funny', '搞笑日常', '可愛搞笑', 112, 'fifties', 5, 'shuffle', 'bounce', [['pizz', 'pluck'], ['lead', 'chip']]],
+  ['oops', '出包了', '可愛搞笑', 104, 'tense', 7, 'tick', 'bounce', [['pizz', 'marimba']]],
+  ['boing', '彈跳彈跳', '可愛搞笑', 124, 'happy', 2, 'pop', 'bounce', [['arp8', 'chip'], ['bell', 'marimba']]],
+  ['toy', '玩具盒', '可愛搞笑', 98, 'dream', 9, null, 'bounce', [['arp16', 'glass'], ['pizz', 'marimba']]],
+  ['runway', '伸展台', '時尚', 120, 'cyber', 2, 'four', 'off', [['stab', 'synth'], ['pad', 'pad']]],
+  ['vogue', '時尚週', '時尚', 116, 'minor', 4, 'four', 'funk', [['pluck', 'pluck'], ['stab', 'organ']]],
+  ['citypop', '城市流行', '時尚', 108, 'royal', 0, 'funk', 'funk', [['stab', 'epiano'], ['lead', 'synth']]],
+  ['tipsy', '微醺時刻', '時尚', 92, 'jazz', 7, 'hiphop', 'walk', [['piano', 'epiano'], ['pad', 'pad']]],
+  ['tech', '未來科技', '科技', 120, 'cyber', 9, 'half', 'off', [['arp16', 'pluck'], ['pad', 'pad']]],
+  ['data', '數據流', '科技', 128, 'dark', 2, 'four', 'root8', [['arp16', 'chip'], ['pad', 'pad']]],
+  ['pulse', '脈衝', '科技', 110, 'minor', 5, 'tick', 'root8', [['arp8', 'synth'], ['bell', 'glass']]],
+  ['cyber', '賽博城市', '科技', 100, 'cyber', 0, 'trap', 'sub', [['arp16', 'synth'], ['pad', 'pad']]],
+  ['heart', '心動', '浪漫', 88, 'royal', 2, 'lofi', 'rootq', [['piano', 'epiano'], ['bell', 'glass']]],
+  ['slow', '慢舞', '浪漫', 76, 'sad', 5, 'shuffle', 'sub', [['pad', 'string'], ['piano', 'piano']]],
+  ['sweet', '甜甜的', '浪漫', 100, 'lift', 9, 'pop', 'rootq', [['pluck', 'guitar'], ['bell', 'marimba']]],
+  ['stars', '星空下', '浪漫', 68, 'dream', 4, null, 'sub', [['arp8', 'glass'], ['pad', 'pad']]],
+  ['mystery', '懸疑追查', '懸疑', 96, 'dark', 2, 'tick', 'sub', [['arp8', 'pluck'], ['pad', 'pad']]],
+  ['tense', '緊張時刻', '懸疑', 120, 'tense', 4, 'half', 'root8', [['arp16', 'synth'], ['pad', 'string']]],
+  ['shadow', '暗影', '懸疑', 80, 'tense', 7, 'march', 'sub', [['pad', 'string'], ['bell', 'glass']]],
+  ['sport', '熱血運動', '運動', 140, 'epic', 9, 'rock', 'root8', [['stab', 'brass'], ['arp8', 'synth']]],
+  ['sprint', '衝刺', '運動', 150, 'minor', 2, 'rock', 'root8', [['arp16', 'synth'], ['stab', 'organ']]],
+  ['victory', '勝利時刻', '運動', 132, 'lift', 0, 'pop', 'root8', [['stab', 'brass'], ['lead', 'synth']]],
+];
+const MUSIC = Object.fromEntries(MUSIC_LIST.map(([id, n, cat, bpm, p, k, d, b, t]) => [id, { n, cat, bpm, p, k, d, b, t }]));
+const MUSIC_CATS = [...new Set(MUSIC_LIST.map((x) => x[2]))];
+function seedOf(s) { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; }
 async function genMusic(id) {
   const m = MUSIC[id]; if (!m || !OAC) return null;
-  const b = 60 / m.bpm, dur = m.bars * 4 * b, oc = new OAC(2, Math.ceil(SR * dur), SR), nb = noiseBuf(oc, 1);
-  const master = oc.createGain(); master.gain.value = .55; master.connect(oc.destination);
-  const lp = oc.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = id === 'lofi' ? 1400 : 4200; lp.connect(master);
-  const kick = (t, v = .9) => tone(oc, master, 150, t, .32, 'sine', v, .002, 42);
-  const hat = (t, v = .12) => noise(oc, master, nb, t, .04, v, 'highpass', 7000);
-  const snare = (t, v = .35) => { noise(oc, master, nb, t, .16, v, 'bandpass', 1800, null, .7); tone(oc, master, 190, t, .1, 'triangle', v * .5); };
-  const pad = (ch, t, len, v = .07, type = 'sawtooth') => ch.forEach((n) => tone(oc, lp, hz(n), t, len, type, v, .25));
-  for (let bar = 0; bar < m.bars; bar++) {
-    const t0 = bar * 4 * b, ch = PROG[bar % 4];
-    if (id === 'upbeat') {
-      for (let i = 0; i < 4; i++) { kick(t0 + i * b, i % 2 ? .6 : .85); hat(t0 + i * b + b / 2); }
-      snare(t0 + b, .25); snare(t0 + 3 * b, .25);
-      for (let i = 0; i < 8; i++) if (i % 2 === 0 || i === 3 || i === 7) ch.forEach((n) => tone(oc, lp, hz(n + 12), t0 + i * b / 2, b * .35, 'triangle', .05));
-      tone(oc, lp, hz(ch[0] - 24), t0, b * 1.8, 'triangle', .22); tone(oc, lp, hz(ch[0] - 24), t0 + 2 * b, b * 1.8, 'triangle', .22);
-      const mel = [ch[2] + 12, ch[1] + 12, ch[0] + 12, ch[1] + 12]; mel.forEach((n, i) => tone(oc, lp, hz(n), t0 + i * b, b * .6, 'sine', .07));
-    } else if (id === 'lofi') {
-      kick(t0, .7); kick(t0 + 2.5 * b, .55); snare(t0 + b, .2); snare(t0 + 3 * b, .2);
-      for (let i = 0; i < 8; i++) hat(t0 + i * b / 2 + (i % 2 ? b * .08 : 0), .06);
-      pad(ch.map((n) => n - 12).concat([ch[0] + 11]), t0, 4 * b, .05, 'triangle');
-      tone(oc, lp, hz(ch[0] - 24), t0, 1.5 * b, 'sine', .25); tone(oc, lp, hz(ch[1] - 24), t0 + 2 * b, 1.5 * b, 'sine', .2);
-      for (let i = 0; i < 6; i++) noise(oc, master, nb, t0 + Math.random() * 4 * b, .01, .05, 'highpass', 3000);
-    } else if (id === 'edm') {
-      for (let i = 0; i < 4; i++) { kick(t0 + i * b, .95); hat(t0 + i * b + b / 2, .16); tone(oc, lp, hz(ch[0] - 12), t0 + i * b + b / 2, b * .4, 'sawtooth', .12); }
-      snare(t0 + b, .4); snare(t0 + 3 * b, .4);
-      if (bar % 2 === 1) for (let i = 0; i < 4; i++) ch.forEach((n) => tone(oc, lp, hz(n + 12), t0 + i * b + b * .75, b * .2, 'square', .03));
-    } else {
-      pad(ch, t0, 4 * b, .045, 'sine'); pad(ch.map((n) => n + 12), t0, 4 * b, .02, 'triangle');
-      tone(oc, lp, hz(ch[0] - 24), t0, 4 * b, 'sine', .16, .4);
-      for (let i = 0; i < 8; i++) tone(oc, lp, hz(ch[i % 3] + 24), t0 + i * b / 2, b * 1.2, 'sine', .035);
-      if (bar % 2 === 0) kick(t0, .35);
+  const beat = 60 / m.bpm, bar = beat * 4, bars = Math.max(8, Math.min(24, Math.round(30 / bar / 4) * 4)), dur = bars * bar;
+  const oc = new OAC(2, Math.ceil(SR * (dur + .05)), SR), nb = noiseBuf(oc, 1), r = rng(seedOf(id));
+  const comp = oc.createDynamicsCompressor(); comp.threshold.value = -16; comp.ratio.value = 4; comp.connect(oc.destination);
+  const master = oc.createGain(); master.gain.value = .6; master.connect(comp);
+  const bus = (f) => { const lp = oc.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = f; lp.connect(master); return lp; };
+  const prog = PROGS[m.p], minor = MINOR.has(m.p), root = 48 + m.k, scale = minor ? [0, 2, 3, 5, 7, 8, 10] : [0, 2, 4, 5, 7, 9, 11];
+  const d = m.d && DRUMS[m.d], st = bar / 16, sw = d?.sw || 0, at = (bi, s) => bi * bar + s * st + (s % 2 ? sw * st : 0);
+  const vol = d?.soft ? .55 : d?.loud ? 1.1 : .85;
+  const note = (inst, midi, t, len, vel = 1) => {
+    const I = INST[inst], out = bus(I.f), f = hz(midi), peak = I.v * vel, dec = Math.min(I.d, Math.max(.08, len * 1.6));
+    const mk = (type, fr, pk) => { const o = oc.createOscillator(), g = oc.createGain(); o.type = type; o.frequency.value = fr; env(g, t, I.a, pk, dec); o.connect(g); g.connect(out); o.start(t); o.stop(t + I.a + dec + .05); return o; };
+    mk(I.w, f, peak); if (I.det) { mk(I.w, f * 1.006, peak * .8); mk(I.w, f * .994, peak * .8); }
+    if (I.h) mk('sine', f * 2, peak * I.h); if (I.bell) mk('sine', f * 2.76, peak * .35);
+  };
+  // 簡單旋律：每兩小節一個動機，B 段移到新和弦
+  const motif = Array.from({ length: 8 }, () => (r() < .72 ? Math.floor(r() * 5) : null));
+  for (let bi = 0; bi < bars; bi++) {
+    const [deg, q] = prog[bi % prog.length], cr = root + deg, tones = CHORD[q].map((x) => cr + 12 + x), t0 = bi * bar;
+    // 鼓
+    if (d) {
+      for (let s = 0; s < 16; s++) {
+        const t = at(bi, s);
+        if (d.k[s] === 'x') tone(oc, master, 150, t, .3, 'sine', .9 * vol, .002, 42);
+        if (d.s && d.s[s] && d.s[s] !== '.') { const v = (d.s[s] === 'o' ? .12 : .32) * vol; if (d.clap) { for (let c = 0; c < 3; c++) noise(oc, master, nb, t + c * .008, .1, v, 'bandpass', 1500, null, .9); } else { noise(oc, master, nb, t, .15, v, 'bandpass', 1900, null, .7); tone(oc, master, 190, t, .08, 'triangle', v * .5); } }
+        if (d.h && d.h[s] === 'x') noise(oc, master, nb, t, d.h === 'x...x...x...x...' ? .12 : .035, (s % 4 === 2 ? .12 : .08) * vol, 'highpass', 7500);
+        if (d.tom && d.tom[s] === 'x') tone(oc, master, 110, t, .4, 'sine', .55, .003, 60);
+      }
+      if (bi % 8 === 7) noise(oc, master, nb, t0 + bar - beat, beat, .08, 'highpass', 2500, 9000); // 每 8 小節一個過門
+    }
+    // 貝斯
+    const bp = { root8: [0, 2, 4, 6, 8, 10, 12, 14], rootq: [0, 4, 8, 12], off: [2, 6, 10, 14], sub: [0], walk: [0, 4, 8, 12], funk: [0, 3, 6, 8, 10, 13], bounce: [0, 4, 8, 12], reggae: [0, 3, 6, 8, 11, 14] }[m.b] || [0];
+    bp.forEach((s, i) => {
+      let n = cr - 12;
+      if (m.b === 'walk') n += [0, CHORD[q][1], 7, i === 3 ? 9 : 5][i] ?? 0;
+      if (m.b === 'funk') n += [0, 12, 0, 0, 12, 7][i];
+      if (m.b === 'bounce') n += i % 2 ? 7 : 0;
+      const len = m.b === 'sub' ? bar * .95 : m.b === 'bounce' ? st * 1.2 : st * (m.b === 'rootq' ? 3.5 : 1.7);
+      tone(oc, bus(m.b === 'sub' ? 600 : 900), hz(n), at(bi, s), len, m.b === 'sub' || m.b === 'walk' ? 'sine' : 'triangle', .3, .006);
+    });
+    // 上層
+    for (const [pat, inst] of m.t) {
+      if (pat === 'pad') tones.forEach((n) => note(inst, n, t0, bar * .98, .9));
+      else if (pat === 'stab') [2, 6, 10, 14].forEach((s) => tones.forEach((n) => note(inst, n, at(bi, s), st * 1.2, .9)));
+      else if (pat === 'piano') { note(inst, cr, t0, bar * .5); [4, 8, 12].forEach((s, i) => tones.forEach((n, j) => note(inst, n, at(bi, s) + j * .012, st * 3, i === 1 ? .9 : .7))); }
+      else if (pat === 'pluck') [0, 3, 6, 8, 11, 14].forEach((s, i) => note(inst, tones[i % tones.length] + (i === 3 ? 12 : 0), at(bi, s), st * 1.5));
+      else if (pat === 'pizz') [0, 2, 4, 6, 8, 10, 12, 14].forEach((s, i) => note(inst, tones[[0, 2, 1, 2][i % 4]] + 12, at(bi, s), st * .6, .9));
+      else if (pat === 'arp16' || pat === 'arp8') { const step = pat === 'arp16' ? 1 : 2, seq = [...tones, ...tones.slice(1, -1).reverse()]; for (let s = 0, i = 0; s < 16; s += step, i++) note(inst, seq[i % seq.length] + 12, at(bi, s), st * step * .9, .8); }
+      else if (pat === 'bell' || pat === 'lead') {
+        const half = bi % 2, sec = Math.floor(bi / 4) % 2, step = pat === 'lead' ? 2 : 4;
+        for (let s = 0, i = 0; s < 16; s += step, i++) {
+          const mi = motif[(half * (16 / step) + i) % motif.length]; if (mi == null) continue;
+          const sd = (mi + (sec ? 2 : 0)) % scale.length, n = root + 24 + scale[sd] + (CHORD[q].includes(scale[sd] - deg) ? 0 : 0);
+          note(inst, n, at(bi, s), st * step * .85, pat === 'lead' ? .9 : 1);
+        }
+      }
     }
   }
   return oc.startRendering();
@@ -302,5 +410,5 @@ async function decodeFile(file) {
   return new Promise((res, rej) => { const p = oc.decodeAudioData(buf, res, rej); if (p && p.then) p.then(res, rej); });
 }
 
-window.HLM = { TRANS, RANDOM, composeTrans, OUTROS, TAPS, drawOutro, SFX, genSfx, MUSIC, genMusic, decodeFile };
+window.HLM = { TRANS, RANDOM, composeTrans, OUTROS, TAPS, drawOutro, SFX, genSfx, MUSIC, MUSIC_CATS, genMusic, decodeFile };
 })();

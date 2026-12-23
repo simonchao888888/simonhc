@@ -37,31 +37,49 @@ const SUBSTYLES = {
   pop: { n: '跳動大字', fill: '#fff', stroke: '#000', sw: .22, w: 900, pop: 1 }, kara: { n: '逐字亮起', fill: '#fff', stroke: '#000', sw: .18, w: 900, kara: 1 },
   neon: { n: '霓虹發光', fill: '#fff', glow: '#ff3df2', w: 700 }, clean: { n: '清新細字', fill: '#fff', shadow: 'rgba(0,0,0,.75)', w: 500 },
 };
-const TITLESTYLES = { box: '色塊大字', yellow: '黃字黑框', outline: '白字色框', cinema: '電影字卡', hand: '生活手記', neon: '霓虹' };
+const TITLESTYLES = { box: '色塊大字', yellow: '黃字黑框', outline: '白字色框', cinema: '電影字卡', hand: '生活手記', neon: '霓虹', news: '新聞下標', tag: '斜角標籤', typing: '打字機', bubble: '對話泡泡', gradient: '漸層大字' };
 const ACCENTS = ['#FFD400', '#FF4D4F', '#D4A04B', '#2EE59D', '#3AA0FF', '#FF5FC8', '#FFFFFF'];
 const STICKERS = ['', '🔥', '⭐', '👉', '❗', '💰', '🏠', '😱', '👍', '❤️', '✨', '🎉'];
-const FX = { progress: '進度條', intro: '開場放大', pulse: '卡點縮放', flash: '卡點閃白', grain: '底片顆粒', vignette: '暗角', letterbox: '電影黑邊', date: '日期戳記', frame: '白色相框' };
+const FX = { progress: '進度條', intro: '開場放大', pulse: '卡點縮放', flash: '卡點閃白', grain: '底片顆粒', vignette: '暗角', letterbox: '電影黑邊', date: '日期戳記', frame: '白色相框' , kenburns: '緩慢推近', shake: '手持晃動', rgb: '故障分色', sparkle: '閃亮光點', hearts: '飄愛心', rec: 'DV 錄影框', bars: '新聞色條' };
 const fxOf = (...k) => Object.fromEntries(Object.keys(FX).map((x) => [x, k.includes(x)]));
 const TEMPLATES = [
-  { id: 'none', n: '原片', d: '不套任何效果', e: '🎬', bg: '#2E323A', set: { filter: 'none', fx: fxOf(), sub: 'classic', title: 'box', accent: '#FFD400' } },
-  { id: 'talk', n: '知識口播', d: '大標題＋黃字幕＋進度條', e: '🎤', bg: 'linear-gradient(135deg,#1b2a6b,#3a7bd5)', sample: '3 個*一定要知道*的重點', set: { filter: 'bright', fx: fxOf('progress', 'intro'), sub: 'yellow', title: 'box', accent: '#FFD400' } },
-  { id: 'vlog', n: 'Vlog 日常', d: '奶油色調＋日期戳記', e: '☕', bg: 'linear-gradient(135deg,#d7b08a,#f6e6cf)', sample: '週末的*小日子*', set: { filter: 'cream', fx: fxOf('date'), sub: 'clean', title: 'hand', accent: '#FFFFFF' } },
-  { id: 'jp', n: '清新日系', d: '低對比淡藍調', e: '🌿', bg: 'linear-gradient(135deg,#a1c4fd,#c2e9fb)', sample: '慢慢生活', set: { filter: 'jp', fx: fxOf(), sub: 'clean', title: 'hand', accent: '#FFFFFF' } },
-  { id: 'retro', n: '復古底片', d: '顆粒＋暗角＋相框', e: '📼', bg: 'linear-gradient(135deg,#8e5b2f,#e8c39e)', sample: '那年夏天', set: { filter: 'retro', fx: fxOf('grain', 'vignette', 'date', 'frame'), sub: 'classic', title: 'hand', accent: '#FF8A2A' } },
-  { id: 'bw', n: '黑白質感', d: '高反差黑白＋顆粒', e: '🖤', bg: 'linear-gradient(135deg,#000,#777)', sample: '回憶', set: { filter: 'bw', fx: fxOf('grain', 'vignette'), sub: 'classic', title: 'cinema', titleDur: 3, accent: '#FFFFFF' } },
-  { id: 'house', pro: 1, n: '房產開箱', d: '金色標題＋黑底字幕', e: '🏠', bg: 'linear-gradient(135deg,#122B40,#D4A04B)', sample: '新竹三房*開箱*', set: { filter: 'bright', fx: fxOf('progress', 'intro'), sub: 'box', title: 'box', accent: '#D4A04B', label: '開箱' } },
-  { id: 'kara', pro: 1, n: '逐字字幕', d: '字幕跟著講話亮起', e: '💬', bg: 'linear-gradient(135deg,#232526,#5b5f66)', sample: '一分鐘*看懂*', set: { filter: 'bright', fx: fxOf('progress'), sub: 'kara', title: 'yellow', accent: '#FFE100' } },
-  { id: 'beat', pro: 1, n: '快節奏卡點', d: '跟拍縮放＋閃白＋跳字', e: '⚡', bg: 'linear-gradient(135deg,#ff0844,#ffb199)', sample: '*30 秒*看完', set: { filter: 'vivid', fx: fxOf('pulse', 'flash', 'progress'), sub: 'pop', title: 'yellow', accent: '#FFE100', trans: 'white' } },
-  { id: 'cinema', pro: 1, n: '電影感', d: '黑邊＋青橙調＋字卡', e: '🎞️', bg: 'linear-gradient(135deg,#0f3443,#d98c3a)', sample: '這一天', set: { filter: 'film', fx: fxOf('letterbox', 'vignette', 'intro'), sub: 'clean', title: 'cinema', titleDur: 3, accent: '#FFFFFF', trans: 'black' } },
-  { id: 'food', pro: 1, n: '美食探店', d: '暖色＋黃底字幕＋貼圖', e: '🍜', bg: 'linear-gradient(135deg,#f12711,#f5af19)', sample: '這家*必吃*', set: { filter: 'food', fx: fxOf('intro', 'progress'), sub: 'bubble', title: 'yellow', accent: '#FF4D4F', sticker: '🔥', trans: 'zoom' } },
-  { id: 'neon', pro: 1, n: '霓虹夜景', d: '紫調＋發光字', e: '🌃', bg: 'linear-gradient(135deg,#200122,#6f0000 60%,#ff3df2)', sample: 'CITY *NIGHT*', set: { filter: 'night', fx: fxOf('vignette', 'pulse'), sub: 'neon', title: 'neon', accent: '#FF5FC8' } },
+  { id: 'none', cat: '口播', n: '原片', d: '不套任何效果', e: '🎬', bg: '#2E323A', set: { filter: 'none', fx: fxOf(), sub: 'classic', title: 'box', accent: '#FFD400' } },
+  { id: 'talk', cat: '口播', n: '知識口播', d: '大標題＋黃字幕＋進度條', e: '🎤', bg: 'linear-gradient(135deg,#1b2a6b,#3a7bd5)', sample: '3 個*一定要知道*的重點', set: { filter: 'bright', fx: fxOf('progress', 'intro'), sub: 'yellow', title: 'box', accent: '#FFD400' } },
+  { id: 'vlog', cat: '生活', n: 'Vlog 日常', d: '奶油色調＋日期戳記', e: '☕', bg: 'linear-gradient(135deg,#d7b08a,#f6e6cf)', sample: '週末的*小日子*', set: { filter: 'cream', fx: fxOf('date'), sub: 'clean', title: 'hand', accent: '#FFFFFF' } },
+  { id: 'jp', cat: '生活', n: '清新日系', d: '低對比淡藍調', e: '🌿', bg: 'linear-gradient(135deg,#a1c4fd,#c2e9fb)', sample: '慢慢生活', set: { filter: 'jp', fx: fxOf(), sub: 'clean', title: 'hand', accent: '#FFFFFF' } },
+  { id: 'retro', cat: '電影', n: '復古底片', d: '顆粒＋暗角＋相框', e: '📼', bg: 'linear-gradient(135deg,#8e5b2f,#e8c39e)', sample: '那年夏天', set: { filter: 'retro', fx: fxOf('grain', 'vignette', 'date', 'frame'), sub: 'classic', title: 'hand', accent: '#FF8A2A' } },
+  { id: 'bw', cat: '電影', n: '黑白質感', d: '高反差黑白＋顆粒', e: '🖤', bg: 'linear-gradient(135deg,#000,#777)', sample: '回憶', set: { filter: 'bw', fx: fxOf('grain', 'vignette'), sub: 'classic', title: 'cinema', titleDur: 3, accent: '#FFFFFF' } },
+  { id: 'house', cat: '商業', pro: 1, n: '房產開箱', d: '金色標題＋黑底字幕', e: '🏠', bg: 'linear-gradient(135deg,#122B40,#D4A04B)', sample: '新竹三房*開箱*', set: { filter: 'bright', fx: fxOf('progress', 'intro'), sub: 'box', title: 'box', accent: '#D4A04B', label: '開箱' } },
+  { id: 'kara', cat: '口播', pro: 1, n: '逐字字幕', d: '字幕跟著講話亮起', e: '💬', bg: 'linear-gradient(135deg,#232526,#5b5f66)', sample: '一分鐘*看懂*', set: { filter: 'bright', fx: fxOf('progress'), sub: 'kara', title: 'yellow', accent: '#FFE100' } },
+  { id: 'beat', cat: '動感', pro: 1, n: '快節奏卡點', d: '跟拍縮放＋閃白＋跳字', e: '⚡', bg: 'linear-gradient(135deg,#ff0844,#ffb199)', sample: '*30 秒*看完', set: { filter: 'vivid', fx: fxOf('pulse', 'flash', 'progress'), sub: 'pop', title: 'yellow', accent: '#FFE100', trans: 'white' } },
+  { id: 'cinema', cat: '電影', pro: 1, n: '電影感', d: '黑邊＋青橙調＋字卡', e: '🎞️', bg: 'linear-gradient(135deg,#0f3443,#d98c3a)', sample: '這一天', set: { filter: 'film', fx: fxOf('letterbox', 'vignette', 'intro'), sub: 'clean', title: 'cinema', titleDur: 3, accent: '#FFFFFF', trans: 'black' } },
+  { id: 'food', cat: '生活', pro: 1, n: '美食探店', d: '暖色＋黃底字幕＋貼圖', e: '🍜', bg: 'linear-gradient(135deg,#f12711,#f5af19)', sample: '這家*必吃*', set: { filter: 'food', fx: fxOf('intro', 'progress'), sub: 'bubble', title: 'yellow', accent: '#FF4D4F', sticker: '🔥', trans: 'zoom' } },
+  { id: 'neon', cat: '動感', pro: 1, n: '霓虹夜景', d: '紫調＋發光字', e: '🌃', bg: 'linear-gradient(135deg,#200122,#6f0000 60%,#ff3df2)', sample: 'CITY *NIGHT*', set: { filter: 'night', fx: fxOf('vignette', 'pulse'), sub: 'neon', title: 'neon', accent: '#FF5FC8' } },
+  { id: 'news', cat: '口播', pro: 1, n: '新聞快報', d: '新聞下標＋色條＋進度條', e: '📰', bg: 'linear-gradient(135deg,#8E0E00,#1F1C18)', sample: '今日*重點*一次看', set: { filter: 'bright', fx: fxOf('bars', 'progress'), sub: 'box', title: 'news', accent: '#E8322C' } },
+  { id: 'finance', cat: '口播', pro: 1, n: '財經觀點', d: '金色下標＋黑底字幕', e: '📈', bg: 'linear-gradient(135deg,#0f2027,#2c5364)', sample: '房價*還會漲*嗎？', set: { filter: 'cool', fx: fxOf('progress', 'intro'), sub: 'box', title: 'news', accent: '#D4A04B' } },
+  { id: 'interview', cat: '口播', pro: 1, n: '街頭訪問', d: '黃色下標＋手持晃動', e: '🎙️', bg: 'linear-gradient(135deg,#f7971e,#ffd200)', sample: '你*最想買*哪一區？', set: { filter: 'bright', fx: fxOf('shake', 'progress'), sub: 'yellow', title: 'news', accent: '#FFD400' } },
+  { id: 'study', cat: '口播', pro: 1, n: '讀書筆記', d: '打字機標題＋清新色調', e: '📚', bg: 'linear-gradient(135deg,#e0eafc,#cfdef3)', sample: '今天學到的*一件事*', set: { filter: 'jp', fx: fxOf('progress'), sub: 'clean', title: 'typing', accent: '#3AA0FF' } },
+  { id: 'tech', cat: '商業', pro: 1, n: '科技評測', d: '冷色調＋藍框大字＋分色', e: '💻', bg: 'linear-gradient(135deg,#000428,#004e92)', sample: '這台*值得買*嗎', set: { filter: 'cool', fx: fxOf('rgb', 'progress', 'intro'), sub: 'classic', title: 'outline', accent: '#3AA0FF' } },
+  { id: 'ecom', cat: '商業', pro: 1, n: '好物開箱', d: '斜角標籤＋泡泡字幕＋錢貼圖', e: '🛍️', bg: 'linear-gradient(135deg,#ff416c,#ff4b2b)', sample: '這個*真的好用*', set: { filter: 'bright', fx: fxOf('intro', 'progress', 'sparkle'), sub: 'bubble', title: 'tag', accent: '#FF4D4F', sticker: '💰' } },
+  { id: 'recipe', cat: '生活', pro: 1, n: '料理教學', d: '對話泡泡＋暖色緩慢推近', e: '🍳', bg: 'linear-gradient(135deg,#f46b45,#eea849)', sample: '3 步驟*零失敗*', set: { filter: 'food', fx: fxOf('kenburns', 'progress'), sub: 'yellow', title: 'bubble', accent: '#FF8A2A' } },
+  { id: 'travel', cat: '生活', pro: 1, n: '旅行紀錄', d: '暖陽＋緩慢推近＋日期', e: '✈️', bg: 'linear-gradient(135deg,#56ccf2,#2f80ed)', sample: '說走*就走*', set: { filter: 'warm', fx: fxOf('kenburns', 'date'), sub: 'clean', title: 'hand', accent: '#FFFFFF', trans: 'cross' } },
+  { id: 'pet', cat: '可愛', pro: 1, n: '萌寵萌娃', d: '飄愛心＋對話泡泡', e: '🐶', bg: 'linear-gradient(135deg,#ffecd2,#fcb69f)', sample: '今天也*超可愛*', set: { filter: 'cream', fx: fxOf('hearts'), sub: 'bubble', title: 'bubble', accent: '#FF5FC8', sticker: '❤️' } },
+  { id: 'love', cat: '可愛', pro: 1, n: '甜蜜戀愛', d: '粉色重點＋愛心＋光點', e: '💕', bg: 'linear-gradient(135deg,#ff9a9e,#fecfef)', sample: '和你的*每一天*', set: { filter: 'cream', fx: fxOf('hearts', 'sparkle'), sub: 'clean', title: 'hand', accent: '#FF5FC8', trans: 'cross' } },
+  { id: 'kstyle', cat: '可愛', pro: 1, n: '韓系質感', d: '奶油色＋漸層字＋光點', e: '🌸', bg: 'linear-gradient(135deg,#fbc2eb,#a6c1ee)', sample: '今日*穿搭*', set: { filter: 'cream', fx: fxOf('sparkle'), sub: 'clean', title: 'gradient', accent: '#FF5FC8' } },
+  { id: 'festival', cat: '可愛', pro: 1, n: '節慶祝賀', d: '漸層大字＋閃亮光點＋彩帶貼圖', e: '🎉', bg: 'linear-gradient(135deg,#f83600,#f9d423)', sample: '*新年快樂*', set: { filter: 'vivid', fx: fxOf('sparkle', 'intro'), sub: 'pop', title: 'gradient', accent: '#FFD400', sticker: '🎉' } },
+  { id: 'fitness', cat: '動感', pro: 1, n: '健身運動', d: '斜角標籤＋卡點＋晃動', e: '💪', bg: 'linear-gradient(135deg,#11998e,#38ef7d)', sample: '*10 分鐘*燃脂', set: { filter: 'vivid', fx: fxOf('pulse', 'shake', 'progress'), sub: 'pop', title: 'tag', accent: '#2EE59D', trans: 'zoom' } },
+  { id: 'glitch', cat: '動感', pro: 1, n: '故障藝術', d: '分色故障＋閃白＋霓虹', e: '📺', bg: 'linear-gradient(135deg,#0f0c29,#302b63,#24243e)', sample: 'ERROR *404*', set: { filter: 'night', fx: fxOf('rgb', 'flash', 'grain'), sub: 'pop', title: 'neon', accent: '#3AA0FF', trans: 'glitch' } },
+  { id: 'sport', cat: '動感', pro: 1, n: '運動賽事', d: '黃字大標＋晃動＋縮放轉場', e: '🏀', bg: 'linear-gradient(135deg,#f12711,#2c3e50)', sample: '*絕殺*瞬間', set: { filter: 'vivid', fx: fxOf('shake', 'flash', 'intro'), sub: 'yellow', title: 'yellow', accent: '#FFD400', trans: 'zoom' } },
+  { id: 'dv', cat: '電影', pro: 1, n: '復古 DV', d: 'REC 錄影框＋打字機＋顆粒', e: '📹', bg: 'linear-gradient(135deg,#434343,#000)', sample: '2006 年的夏天', set: { filter: 'retro', fx: fxOf('rec', 'grain'), sub: 'classic', title: 'typing', accent: '#FF8A2A' } },
+  { id: 'moody', cat: '電影', pro: 1, n: '夜晚心情', d: '電影黑邊＋低調＋顆粒', e: '🌙', bg: 'linear-gradient(135deg,#141e30,#243b55)', sample: '有些話*只想說給自己聽*', set: { filter: 'film', fx: fxOf('letterbox', 'grain', 'vignette'), sub: 'clean', title: 'cinema', titleDur: 4, accent: '#FFFFFF', trans: 'black' } },
+  { id: 'drama', cat: '電影', pro: 1, n: '劇情短片', d: '打字機字卡＋黑邊＋暗角', e: '🎭', bg: 'linear-gradient(135deg,#3a1c71,#d76d77,#ffaf7b)', sample: '第一集：*相遇*', set: { filter: 'film', fx: fxOf('letterbox', 'vignette', 'intro'), sub: 'classic', title: 'typing', titleDur: 4, accent: '#FFFFFF', trans: 'black' } },
 ];
 const ASPECT_N = { '9:16': '9:16 直式', '1:1': '1:1 方形', '4:5': '4:5 IG', '16:9': '16:9 橫式', orig: '原始比例' };
 const ASPECTS = { '9:16': [9, 16], '1:1': [1, 1], '4:5': [4, 5], '16:9': [16, 9], orig: null };
 const FITS = { cover: '填滿裁切', blur: '完整＋模糊背景', black: '完整＋黑邊' };
 const WMMODES = { fill: '智慧填補', blur: '模糊', mosaic: '馬賽克' };
 const { TRANS, OUTROS, SFX, MUSIC, RANDOM: TRANS_RANDOM } = window.HLM;
-const MODELS = { tiny: { n: '輕量（約 40 MB，手機建議）', id: 'Xenova/whisper-tiny' }, base: { n: '標準（約 80 MB）', id: 'Xenova/whisper-base' }, small: { n: '高精準（約 250 MB）', id: 'Xenova/whisper-small', pro: 1 } };
+const MODELS = { base: { n: '標準（約 80 MB，建議）', id: 'Xenova/whisper-base' }, tiny: { n: '輕量（約 40 MB，錯字較多）', id: 'Xenova/whisper-tiny' }, small: { n: '高精準（約 250 MB）', id: 'Xenova/whisper-small', pro: 1 } };
 const IS_MOBILE = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 
 // ---------- 方案 ----------
@@ -97,7 +115,7 @@ const DEF = () => ({
   aspect: '9:16', fit: 'blur', posX: 0, posY: 0, q: 720, speed: 1, mute: false, trans: 'none',
   tpl: 'none', filter: 'none', adj: { b: 1, c: 1, s: 1, t: 0 }, beauty: { smooth: 0, white: 0 }, fx: fxOf(), accent: '#FFD400', label: '',
   title: { text: '', style: 'box', dur: 0, y: .14, size: 1, sticker: '' },
-  sub: { style: 'classic', y: .76, size: 1 }, subs: [], wms: [], gapMin: .6, model: IS_MOBILE ? 'tiny' : 'base', modelPicked: false,
+  sub: { style: 'classic', y: .76, size: 1 }, subs: [], wms: [], gapMin: .6, model: 'base', modelPicked: false, asrWords: '',
   transSfx: true, orig: 1, sfxVol: .9, sfx: [],
   music: { id: '', name: '', vol: .45, offset: 0, loop: true, fade: true },
   outro: { on: false, tpl: 'yt', dur: 5, name: '', sub: '', photo: '', sfx: true },
@@ -108,7 +126,7 @@ function normS(o) { // 讀回儲存的設定時補齊欄位、轉換舊版設定
   r.music = Object.assign(DEF().music, o.music); r.outro = Object.assign(DEF().outro, o.outro); r.sub = Object.assign(DEF().sub, o.sub); r.title = Object.assign(DEF().title, o.title);
   if (!TRANS[r.trans]) r.trans = r.trans === 'fade' ? 'black' : 'none';
   if (r.music.id === 'file') r.music.id = '';
-  if (!MODELS[r.model] || (IS_MOBILE && !r.modelPicked)) r.model = IS_MOBILE ? 'tiny' : 'base'; // 匯入的音樂重新整理後要重新匯入
+  if (!MODELS[r.model] || !r.modelPicked) r.model = 'base'; // 匯入的音樂重新整理後要重新匯入
   r.sfx = (r.sfx || []).filter((x) => !String(x.k).startsWith('file:'));
   return r;
 }
@@ -478,6 +496,7 @@ function zoomFx(ot, T) {
   let z = 1;
   if (S.fx.intro && ot < .8) z *= 1 + .18 * Math.pow(1 - ot / .8, 3);
   if (S.fx.pulse) z *= 1 + .06 * Math.max(0, 1 - beatPhase(ot) * 4);
+  if (S.fx.kenburns) z *= 1 + .1 * clamp(T / Math.max(1, vtotal), 0, 1);
   return z;
 }
 const today = (() => { const d = new Date(); return `'${String(d.getFullYear()).slice(2)} ${d.getMonth() + 1} ${d.getDate()}`; })();
@@ -507,6 +526,7 @@ function drawBase(T, ot) {
   const cover = S.fit === 'cover', z = zoomFx(ot, T), sc = (cover ? Math.max(W / sw, H / sh) : Math.min(W / sw, H / sh)) * z;
   const dw = sw * sc, dh = sh * sc; let dx = (W - dw) / 2, dy = (H - dh) / 2;
   if (cover) { if (dw > W) dx = (W - dw) / 2 * (1 + S.posX); if (dh > H) dy = (H - dh) / 2 * (1 + S.posY); }
+  if (S.fx.shake) { const k = Math.min(W, H) * .006; dx += Math.sin(ot * 13.1) * k + Math.sin(ot * 5.3) * k * .6; dy += Math.cos(ot * 11.7) * k + Math.sin(ot * 3.1) * k * .5; }
   c.drawImage(work, dx, dy, dw, dh);
 }
 function drawOutroBase(t) {
@@ -533,10 +553,17 @@ function render() {
   if (tr) HLM.composeTrans(ctx, tr.type, tr.prev, baseC, tr.p, W, H, tr.seed); else ctx.drawImage(baseC, 0, 0);
   if (outro) { drawMark(W, H, u); return; }
   if (S.fx.flash) { const ph = beatPhase(ot); if (ph < .12) { ctx.fillStyle = `rgba(255,255,255,${(.12 - ph) / .12 * .35})`; ctx.fillRect(0, 0, W, H); } }
+  if (S.fx.rgb) { const ph = beatPhase(ot); if (ph < .16) { const k = u * .014 * (1 - ph / .16); ctx.save(); ctx.globalAlpha = .45; ctx.globalCompositeOperation = 'screen'; ctx.drawImage(baseC, k, 0); ctx.drawImage(baseC, -k, k * .4); ctx.restore(); } }
+  if (S.fx.sparkle) { ctx.save(); for (let i = 0; i < 16; i++) { const x = ((i * 137.5) % 100) / 100 * W, y = ((i * 71.3 + 13) % 100) / 100 * H, a = Math.max(0, Math.sin(ot * 2.2 + i * 1.7)); if (a < .2) continue; const r = u * (.008 + (i % 3) * .004) * a; ctx.globalAlpha = a * .9; ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.moveTo(x, y - r * 3); ctx.quadraticCurveTo(x, y, x + r * 3, y); ctx.quadraticCurveTo(x, y, x, y + r * 3); ctx.quadraticCurveTo(x, y, x - r * 3, y); ctx.quadraticCurveTo(x, y, x, y - r * 3); ctx.fill(); } ctx.restore(); }
+  if (S.fx.hearts) { ctx.save(); ctx.font = `${u * .06}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`; ctx.textAlign = 'center'; for (let i = 0; i < 7; i++) { const p = ((ot * .25 + i / 7) % 1), x = W * (.78 + Math.sin(ot * 1.5 + i) * .06 + (i % 3) * .05), y = H * (.95 - p * .75); ctx.globalAlpha = Math.sin(p * Math.PI) * .9; ctx.fillText(['❤️', '💕', '💖'][i % 3], x, y); } ctx.restore(); }
   if (S.fx.vignette) { const g = ctx.createRadialGradient(W / 2, H / 2, u * .35, W / 2, H / 2, Math.hypot(W, H) / 2); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.6)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
   if (S.fx.grain) { ctx.save(); ctx.globalAlpha = .13; ctx.globalCompositeOperation = 'overlay'; const p = ctx.createPattern(grain(), 'repeat'); ctx.translate(Math.random() * 256, Math.random() * 256); ctx.fillStyle = p; ctx.fillRect(-256, -256, W + 512, H + 512); ctx.restore(); }
   if (S.fx.frame) { const b = u * .035; ctx.fillStyle = '#F7F3EA'; ctx.fillRect(0, 0, W, b); ctx.fillRect(0, H - b, W, b); ctx.fillRect(0, 0, b, H); ctx.fillRect(W - b, 0, b, H); }
   if (S.fx.letterbox) { const bh = W < H ? H * .085 : Math.max(0, (H - W / 2.39) / 2); ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, bh); ctx.fillRect(0, H - bh, W, bh); }
+  if (S.fx.rec) { ctx.save(); const m = u * .05, L = u * .07, lw = Math.max(2, u * .005); ctx.strokeStyle = 'rgba(255,255,255,.85)'; ctx.lineWidth = lw; [[m, m, 1, 1], [W - m, m, -1, 1], [m, H - m, 1, -1], [W - m, H - m, -1, -1]].forEach(([x, y, sx, sy]) => { ctx.beginPath(); ctx.moveTo(x, y + L * sy); ctx.lineTo(x, y); ctx.lineTo(x + L * sx, y); ctx.stroke(); });
+    const fs = u * .04; ctx.font = `700 ${fs}px "Courier New",ui-monospace,monospace`; ctx.textBaseline = 'middle'; if (Math.floor(ot * 2) % 2 === 0) { ctx.fillStyle = '#ff2a2a'; ctx.beginPath(); ctx.arc(m * 1.6, m * 1.9, fs * .3, 0, Math.PI * 2); ctx.fill(); } ctx.fillStyle = '#fff'; ctx.fillText('REC', m * 1.6 + fs * .55, m * 1.9);
+    const tc = (x) => String(Math.floor(x)).padStart(2, '0'); ctx.textAlign = 'right'; ctx.fillText(`${tc(ot / 3600)}:${tc(ot / 60 % 60)}:${tc(ot % 60)}`, W - m * 1.6, H - m * 1.9); ctx.restore(); }
+  if (S.fx.bars) { const bh = u * .022; ctx.fillStyle = S.accent; ctx.fillRect(0, 0, W, bh); ctx.fillRect(0, H - bh, W, bh); }
   drawTitle(ot, u, W, H);
   // 字幕（原始時間＝目前片段＋影片時間）
   const c = curClip(), st = srcTime();
@@ -566,10 +593,22 @@ function drawTitle(ot, u, W, H) {
   let r;
   switch (Tt.style) {
     case 'yellow': r = drawText(ctx, Tt.text, { cx: W / 2, cy, size, weight: 900, fill: '#FFE100', hl: acc === '#FFE100' || acc === '#FFD400' ? '#fff' : acc, stroke: '#000', sw: .24, maxW, alpha, lh: 1.22 }); break;
-    case 'outline': r = drawText(ctx, Tt.text, { cx: W / 2, cy, size, weight: 900, fill: '#fff', hl: acc, stroke: acc === '#FFFFFF' ? '#000' : acc, sw: .22, maxW, alpha, lh: 1.22 }); break;
+    case 'outline': r = drawText(ctx, Tt.text, { cx: W / 2, cy, size, weight: 900, fill: '#fff', hl: lum(acc) > 150 && acc !== '#FFFFFF' ? '#111' : '#FFE100', stroke: acc === '#FFFFFF' ? '#000' : acc, sw: .22, maxW, alpha, lh: 1.22 }); break;
     case 'cinema': r = drawText(ctx, Tt.text, { cx: W / 2, cy, size: size * .8, weight: 700, family: SERIF, fill: '#fff', hl: acc, ls: size * .25, maxW, alpha, shadow: 'rgba(0,0,0,.6)' }); break;
     case 'hand': r = drawText(ctx, Tt.text, { cx: W / 2, cy, size: size * .85, weight: 900, family: SERIF, fill: '#fff', hl: acc === '#FFFFFF' ? '#FFE9A8' : acc, maxW, alpha, shadow: 'rgba(0,0,0,.7)', ls: size * .04 }); break;
     case 'neon': r = drawText(ctx, Tt.text, { cx: W / 2, cy, size, weight: 900, fill: '#fff', hl: '#fff', glow: acc === '#FFFFFF' ? '#3df2ff' : acc, maxW, alpha }); break;
+    case 'news': {
+      ctx.save(); ctx.globalAlpha = alpha; const fs = size * .62; ctx.font = `900 ${fs}px ${FONT}`; const txt = Tt.text.replace(/\*/g, '').split('\n')[0], tw = Math.min(W * .86, ctx.measureText(txt).width), bx = W * .06, bw = tw + fs * 1.4, bh = fs * 1.7, slide = clamp(ot / .35, 0, 1), x0 = bx - (1 - slide) * (bw + bx);
+      ctx.fillStyle = acc; ctx.fillRect(x0, cy - bh / 2 - fs * .55, fs * 3.2, fs * .55); ctx.fillStyle = darkTxt ? '#111' : '#fff'; ctx.font = `900 ${fs * .4}px ${FONT}`; ctx.textBaseline = 'middle'; ctx.fillText('焦點', x0 + fs * .3, cy - bh / 2 - fs * .27);
+      ctx.fillStyle = 'rgba(255,255,255,.95)'; ctx.fillRect(x0, cy - bh / 2, bw, bh); ctx.fillStyle = acc; ctx.fillRect(x0, cy - bh / 2, fs * .22, bh);
+      ctx.fillStyle = '#111'; ctx.font = `900 ${fs}px ${FONT}`; ctx.fillText(txt, x0 + fs * .6, cy, tw); ctx.restore(); r = { w: bw, h: bh, top: cy - bh / 2 }; break;
+    }
+    case 'tag': ctx.save(); ctx.translate(W / 2, cy); ctx.rotate(-.06); ctx.translate(-W / 2, -cy); r = drawText(ctx, Tt.text, { cx: W / 2, cy, size, weight: 900, fill: darkTxt ? '#111' : '#fff', hl: darkTxt ? '#E8322C' : '#FFE100', box: acc, maxW, alpha, lh: 1.36, shadow: 'rgba(0,0,0,.45)' }); ctx.restore(); break;
+    case 'typing': { const n = [...Tt.text.replace(/\*/g, '')].length, k = Math.floor(clamp((exporting || playing ? ot : 99) / Math.max(.6, n * .09), 0, 1) * n); let cnt = 0, out = ''; for (const ch of Tt.text) { if (ch !== '*' && ch !== '\n') cnt++; if (cnt > k) break; out += ch; } r = drawText(ctx, out + (k < n && Math.floor(ot * 3) % 2 === 0 ? '▍' : ''), { cx: W / 2, cy, size: size * .8, weight: 700, family: '"Courier New",ui-monospace,' + FONT, fill: '#fff', hl: acc === '#FFFFFF' ? '#FFE100' : acc, maxW, alpha, shadow: 'rgba(0,0,0,.7)' }); break; }
+    case 'bubble': { ctx.save(); ctx.globalAlpha = alpha; ctx.font = `900 ${size * .8}px ${FONT}`; const lines = Tt.text.replace(/\*/g, '').split('\n'), tw = Math.min(maxW, Math.max(...lines.map((l) => ctx.measureText(l).width))), bw = tw + size * 1.1, bh = lines.length * size * 1.05 + size * .7, bx = W / 2 - bw / 2, by = cy - bh / 2;
+      ctx.shadowColor = 'rgba(0,0,0,.35)'; ctx.shadowBlur = size * .4; ctx.fillStyle = '#fff'; rr(ctx, bx, by, bw, bh, size * .45); ctx.fill(); ctx.beginPath(); ctx.moveTo(bx + bw * .22, by + bh - 2); ctx.lineTo(bx + bw * .16, by + bh + size * .55); ctx.lineTo(bx + bw * .36, by + bh - 2); ctx.fill(); ctx.restore();
+      r = drawText(ctx, Tt.text, { cx: W / 2, cy, size: size * .8, weight: 900, fill: '#111', hl: acc === '#FFFFFF' || acc === '#FFD400' ? '#E8322C' : acc, maxW, alpha, lh: 1.3 }); break; }
+    case 'gradient': { const g = ctx.createLinearGradient(0, cy - size, 0, cy + size); g.addColorStop(0, '#fff'); g.addColorStop(1, acc === '#FFFFFF' ? '#FFD400' : acc); r = drawText(ctx, Tt.text, { cx: W / 2, cy, size: size * 1.05, weight: 900, fill: g, hl: '#fff', stroke: 'rgba(0,0,0,.85)', sw: .2, maxW, alpha, lh: 1.2 }); break; }
     default: r = drawText(ctx, Tt.text, { cx: W / 2, cy, size, weight: 900, fill: darkTxt ? '#111' : '#fff', hl: darkTxt ? '#E8322C' : '#FFE100', box: acc, maxW, alpha, lh: 1.36 });
   }
   if (Tt.sticker && r) {
@@ -682,7 +721,7 @@ function showClips(first, restore) {
 function restoreProject() {
   let saved = null; try { saved = JSON.parse(localStorage.getItem(projKey()) || 'null'); } catch (e) {}
   if (saved && saved.clips?.length === clips.length) {
-    S = normS(saved.S); loadOutroImg(); if (MUSIC[S.music.id]) HLM.genMusic(S.music.id).then((b) => { musicBuf = b; renderAudio(); }).catch(() => {});
+    S = normS(saved.S); loadOutroImg(); if (MUSIC[S.music.id]) musicBufFor(S.music.id).then((b) => { musicBuf = b; renderAudio(); }).catch(() => {});
     saved.clips.forEach((m, i) => { const c = clips[i]; c.id = m.id; c.in = clamp(m.in, 0, c.dur); c.out = clamp(m.out, c.in + .3, c.dur); c.cuts = m.cuts || []; });
     if (!plan().pro) { const room = 180; let used = 0; clips.forEach((c) => { if (used + c.out - c.in > room) c.out = Math.max(c.in + .3, c.in + room - used); used += c.out - c.in; }); }
     toast('已還原這組影片上次的編輯');
@@ -859,9 +898,12 @@ function applyTemplate(id, silent) {
   S.adj = DEF().adj; ensureFont(S.title.text + S.label);
   if (!silent) { syncUI(); save(); toast(`已套用「${tp.n}」`); }
 }
+let tplCat = '全部';
+const TPL_CATS = ['全部', '口播', '生活', '商業', '動感', '電影', '可愛'];
 function renderTpls() {
   const pro = plan().pro;
-  $('#tpls').innerHTML = TEMPLATES.map((t) => `<button class="tpl${S.tpl === t.id ? ' on' : ''}" data-id="${t.id}">${t.pro && !pro ? lockTag : ''}<div class="th" style="background:${t.bg}">${t.e}<em>${escH((t.sample || '').replace(/\*/g, ''))}</em></div><b>${t.n}</b><span>${t.d}</span></button>`).join('');
+  if ($('#tplCats')) chips($('#tplCats'), TPL_CATS.map((c) => [c, c === '全部' ? `全部 ${TEMPLATES.length}` : c]), tplCat, (v) => { tplCat = v; renderTpls(); });
+  $('#tpls').innerHTML = TEMPLATES.filter((t) => tplCat === '全部' || t.cat === tplCat).map((t) => `<button class="tpl${S.tpl === t.id ? ' on' : ''}" data-id="${t.id}">${t.pro && !pro ? lockTag : ''}<div class="th" style="background:${t.bg}">${t.e}<em>${escH((t.sample || '').replace(/\*/g, ''))}</em></div><b>${t.n}</b><span>${t.d}</span></button>`).join('');
 }
 $('#tpls').addEventListener('click', (e) => { const b = e.target.closest('.tpl'); if (b) applyTemplate(b.dataset.id); });
 
@@ -996,7 +1038,7 @@ function speechWindows(a, from, to) {
   if (!n) return [];
   const sorted = Float32Array.from(rms).sort(), q = (p) => sorted[Math.min(n - 1, Math.floor(n * p))];
   const noise = q(.1), speech = q(.9), thr = Math.max(.004, noise + (speech - noise) * .1);
-  if (speech < .006) return []; // 幾乎沒有聲音
+  if (speech < .0004) return []; // 幾乎沒有聲音（小聲的錄音也要抓得到）
   let spans = [], st = -1, quiet = 0;
   for (let k = 0; k <= n; k++) {
     const loud = k < n && rms[k] >= thr;
@@ -1015,6 +1057,29 @@ function speechWindows(a, from, to) {
     out.push([x, y]);
   }
   return out.map(([x, y]) => [from + x * fs, from + y * fs]);
+}
+// 音量正規化：小聲的錄音放大到接近滿格（最多放大 30 倍）
+function normalizeAudio(a) { let m = 0; for (let i = 0; i < a.length; i++) { const v = Math.abs(a[i]); if (v > m) m = v; } const g = m > 0 ? Math.min(30, .9 / m) : 1; if (Math.abs(g - 1) < .05) return a; const o = new Float32Array(a.length); for (let i = 0; i < a.length; i++) o[i] = a[i] * g; return o; }
+const asrWordList = () => [...new Set(String(S.asrWords || '').split(/[\s,，、;；\n]+/).map((w) => w.trim()).filter((w) => w.length >= 2 && w.length <= 12))].slice(0, 40);
+// 同音字校正：辨識結果裡和「常用詞」唸法相同（不分聲調、zh/z、ing/in 等台灣口音常混）的字，換成常用詞
+async function wordFixer(words) {
+  const han = words.filter((w) => /\p{Script=Han}/u.test(w)); if (!han.length) return (t) => t;
+  try { await loadScript('vendor/pinyin-pro.min.js'); } catch (e) { return (t) => t; }
+  const P = window.pinyinPro; if (!P) return (t) => t;
+  const fz = (y) => y.replace(/^zh/, 'z').replace(/^ch/, 'c').replace(/^sh/, 's').replace(/ing$/, 'in').replace(/eng$/, 'en').replace(/^n(?=[aeiou])/, 'l');
+  const py = (s) => P.pinyin(s, { toneType: 'none', type: 'array' }).map(fz);
+  const list = han.map((w) => ({ w, chars: [...w], p: py(w) })).filter((x) => x.p.length === x.chars.length).sort((a, b) => b.chars.length - a.chars.length);
+  return (text) => {
+    const ch = [...text], tp = py(text); if (tp.length !== ch.length) return text;
+    for (const k of list) {
+      const n = k.chars.length;
+      for (let i = 0; i + n <= ch.length; i++) {
+        let ok = true; for (let j = 0; j < n; j++) if (tp[i + j] !== k.p[j] || !/\p{Script=Han}/u.test(ch[i + j])) { ok = false; break; }
+        if (ok) { for (let j = 0; j < n; j++) { ch[i + j] = k.chars[j]; tp[i + j] = k.p[j]; } i += n - 1; }
+      }
+    }
+    return ch.join('');
+  };
 }
 let asrCancel = false; const asrWait = new Map(); let asrHello = null;
 const STAGE_MSG = {
@@ -1037,7 +1102,7 @@ function asrWorker() {
       else if (m.type === 'fatal') { clearTimeout(to); const err = asrFail(m.stage, m.message); rej(err); asrReset(err); }
       else if (m.type === 'load') { const p = m.total ? m.loaded / m.total : 0; $('#asrBarW').hidden = false; $('#asrBar').style.width = (p * 100).toFixed(1) + '%'; $('#asrStat').textContent = `下載語音模型 ${Math.round(p * 100)}%（只有第一次需要，之後會快取）`; asrPing(); }
       else if (m.type === 'ready') { $('#asrStat').textContent = `模型就緒（${m.device === 'webgpu' ? 'GPU 加速' : '一般模式'}），開始辨識…`; asrPing(); }
-      else if (asrWait.has(m.id)) { const w = asrWait.get(m.id); asrWait.delete(m.id); clearTimeout(w.to); if (m.type === 'done') w.res(m.chunks); else w.rej(asrFail(m.stage || 'run', m.message)); }
+      else if (asrWait.has(m.id)) { const w = asrWait.get(m.id); asrWait.delete(m.id); clearTimeout(w.to); if (m.type === 'done') w.res(m.chunks || [{ s: 0, e: null, text: m.text || '' }]); else w.rej(asrFail(m.stage || 'run', m.message)); }
     };
     asrW.onerror = (e) => { clearTimeout(to); e.preventDefault?.(); const err = asrFail(asrHello && asrW ? 'killed' : 'import', e.message); rej(err); asrReset(err); };
   });
@@ -1046,14 +1111,14 @@ function asrWorker() {
 }
 // 下載模型時有進度就重設逾時計時
 let asrPing = () => {};
-async function asrRun(audio, model) {
+async function asrRun(audio, model, prompt) {
   await asrWorker();
   return new Promise((res, rej) => {
     const id = uid(), lim = () => 90000 + audio.length / 16000 * 8000;
     const w = { res, rej, to: 0 };
     const arm = () => { clearTimeout(w.to); w.to = setTimeout(() => { asrWait.delete(id); const err = asrFail('timeout'); rej(err); asrReset(err); }, lim()); };
     asrPing = arm; arm(); asrWait.set(id, w);
-    asrW.postMessage({ id, audio, model: MODELS[model].id, lite: IS_MOBILE || model === 'tiny' }, [audio.buffer]);
+    asrW.postMessage({ id, audio, model: MODELS[model].id, lite: IS_MOBILE || model === 'tiny', prompt: prompt || '', words: asrWordList() }, [audio.buffer]);
   });
 }
 let subRenderT = 0;
@@ -1078,7 +1143,11 @@ $('#asrBtn').addEventListener('click', async () => {
       let a; try { a = await decode16k(c, (p) => { $('#asrStat').textContent = `讀取${lab}的聲音 ${Math.round(p * 100)}%…`; }); }
       catch (e) { console.warn(e); notes.push(`第 ${i + 1} 段讀不到聲音（${e.message || '可能沒有聲音軌'}），已略過`); $('#asrNote').textContent = notes.join('；'); continue; }
       let s0 = c.in, s1 = c.out; if (s1 - s0 > P.asrLimit) { s1 = s0 + P.asrLimit; limited = true; }
-      const wins = speechWindows(a, s0, s1);
+      let wins = speechWindows(a, s0, s1);
+      if (!wins.length) { // 偵測不到講話段落但有聲音：改成每 20 秒一段整段辨識，不漏掉
+        let m = 0; for (let x = Math.floor(s0 * 16000), y = Math.min(a.length, Math.floor(s1 * 16000)); x < y; x += 4) m = Math.max(m, Math.abs(a[x]));
+        if (m > .002) for (let t = s0; t < s1 - .3; t += 20) wins.push([t, Math.min(s1, t + 20)]);
+      }
       if (!wins.length) { notes.push(`第 ${i + 1} 段沒有偵測到說話聲`); $('#asrNote').textContent = notes.join('；'); }
       for (const [ws, we] of wins) { jobs.push({ c, a, ws, we, i }); totalSpeech += we - ws; }
       S.subs = S.subs.filter((x) => !(x.clip === c.id && x.auto && x.s >= s0 - .01 && x.s < s1));
@@ -1087,13 +1156,24 @@ $('#asrBtn').addEventListener('click', async () => {
     if (!jobs.length) { $('#asrStat').textContent = '沒有偵測到說話的聲音。'; throw null; }
     $('#asrBarW').hidden = false; $('#asrBar').style.width = '0%';
     // 2) 一小段一小段辨識，辨識好就先出字幕
+    const words = asrWordList(), prompt = words.length ? `以下是繁體中文的影片字幕，內容有標點符號。關鍵字：${words.join('、')}。` : '';
+    const fix = await wordFixer(words);
+    let model = S.model;
     for (const [k, j] of jobs.entries()) {
       if (asrCancel) break;
-      const audio = j.a.slice(Math.floor(j.ws * 16000), Math.floor(j.we * 16000));
-      const chunks = await asrRun(audio, S.model);
+      const audio = normalizeAudio(j.a.slice(Math.floor(j.ws * 16000), Math.floor(j.we * 16000)));
+      let chunks;
+      try { chunks = await asrRun(audio.slice(), model, prompt); }
+      catch (err) {
+        // 標準模型在手機上撐不住：自動改用輕量模型，從這一小段重來
+        if (model !== 'tiny' && ['killed', 'timeout', 'run', 'model'].includes(err.stage)) { model = 'tiny'; notes.push('手機記憶體不足，已自動改用「輕量」模式'); $('#asrNote').textContent = notes.join('；'); chunks = await asrRun(audio.slice(), model, prompt); }
+        else throw err;
+      }
+      // 常用詞被模型「照念」（同一詞在一小段出現兩次以上）：這段改用不加提示重新辨識
+      if (prompt && chunks.length === 1 && words.some((w) => conv(chunks[0].text || '').split(w).length > 2)) { try { const c2 = await asrRun(audio.slice(), model, ''); if (c2[0] && c2[0].text && c2[0].text.trim().length >= 2) chunks = c2; } catch (e) {} }
       const len = j.we - j.ws, list = chunks.filter((x) => x.text && x.text.trim());
       for (const [ci, ch] of list.entries()) {
-        const text = dedupe(conv(ch.text)); if (!text || HALLU.test(text) || !/[\p{L}\p{N}]/u.test(text)) continue;
+        const text = fix(dedupe(conv(ch.text))); if (!text || HALLU.test(text) || !/[\p{L}\p{N}]/u.test(text)) continue;
         // 只有一句時直接用講話段落的起訖時間（比模型給的時間準）
         let s = j.ws + (list.length === 1 ? 0 : clamp(ch.s ?? 0, 0, len)), e = j.ws + (list.length === 1 ? len : clamp(ch.e ?? len, 0, len));
         if (ci === list.length - 1) e = j.we; if (e - s < .4) e = Math.min(j.we, s + .4);
@@ -1114,6 +1194,13 @@ $('#asrBtn').addEventListener('click', async () => {
   }
   clearTimeout(subRenderT); rebuild(); renderSubList(); save();
   asrBusy = false; asrCancel = false; $('#asrBtn').textContent = '開始辨識';
+});
+$('#asrWords').addEventListener('input', (e) => { S.asrWords = e.target.value; save(); });
+$('#repBtn').addEventListener('click', () => {
+  const a = $('#repFrom').value, b = $('#repTo').value; if (!a) { toast('請輸入要找的字'); return; }
+  let n = 0; S.subs.forEach((x) => { if (x.text.includes(a)) { x.text = x.text.split(a).join(b); n++; } });
+  if (b && b.length >= 2 && !asrWordList().includes(b)) { S.asrWords = (S.asrWords ? S.asrWords + '、' : '') + b; $('#asrWords').value = S.asrWords; }
+  renderSubList(); save(); toast(n ? `已取代 ${n} 句；「${b}」也加進常用詞，下次辨識會更準` : '沒有找到');
 });
 $('#asrNote').addEventListener('click', (e) => { if (e.target.id === 'asrUp') { e.preventDefault(); needPro('自動字幕不限長度。'); } });
 
@@ -1234,13 +1321,11 @@ const sfxFiles = new Map(); // 匯入的音效：'file:xxx' → 名稱
 const sfxName = (k) => SFX[k]?.n || sfxFiles.get(k) || '音效';
 function setMusic(id, buf, name) { musicStop(); S.music.id = id; S.music.name = name || ''; S.music.offset = 0; musicBuf = buf; renderAudio(); save(); if (playing) musicStart(); }
 function renderAudio() {
-  const items = Object.entries(MUSIC).map(([k, m]) => [k, '🎵 ' + m.n]); if (S.music.id === 'file') items.push(['file', '📁 ' + escH(S.music.name)]);
-  chips($('#musicList'), items, S.music.id, async (v) => {
-    if (v === 'file' || v === S.music.id) return;
-    ensureAudio(); $('#musicInfo').textContent = '產生音樂中…';
-    try { const b = await HLM.genMusic(v); setMusic(v, b, MUSIC[v].n); if (!playing && segs.length) playRange(pos >= total - 1 ? 0 : pos, Math.min(total - .01, (pos >= total - 1 ? 0 : pos) + 6)); }
-    catch (e) { $('#musicInfo').textContent = '產生失敗：' + e.message; }
-  });
+  // 配樂庫：分類＋每首可試聽、按「使用」才套用
+  chips($('#musicCats'), ['全部', ...HLM.MUSIC_CATS].map((c) => [c, c === '全部' ? `全部 ${Object.keys(MUSIC).length}` : c]), musicCat, (v) => { musicCat = v; renderAudio(); });
+  const rows = Object.entries(MUSIC).filter(([, m]) => musicCat === '全部' || m.cat === musicCat);
+  if (S.music.id === 'file') rows.unshift(['file', { n: S.music.name || '我的音樂', cat: '匯入' }]);
+  $('#musicList').innerHTML = rows.map(([k, m]) => `<div class="mrow${S.music.id === k ? ' on' : ''}" data-k="${k}"><button class="pv" data-a="pv" aria-label="試聽">${previewId === k ? '■' : '▶'}</button><div class="mn"><b>${escH(m.n)}</b><span>${escH(m.cat)}${m.bpm ? `・${m.bpm} BPM` : ''}</span></div>${k === 'file' ? '<span class="note">使用中</span>' : `<button class="btn sm${S.music.id === k ? ' pri' : ''}" data-a="use">${S.music.id === k ? '使用中' : '使用'}</button>`}</div>`).join('');
   const has = !!S.music.id && !!musicBuf;
   $('#musicCtl').hidden = !has;
   $('#musicInfo').textContent = has ? `目前：${S.music.name}（${Math.round(musicBuf.duration)} 秒${S.music.loop ? '，影片比較長時會循環' : ''}）` : S.music.id ? '音樂載入中…' : '目前沒有背景音樂。';
@@ -1255,6 +1340,26 @@ function renderAudio() {
   const list = S.sfx.map((x) => ({ x, T: x.outro ? (S.outro.on ? vtotal + x.t : null) : toTL(x.clip, x.st) })).sort((a, b) => (a.T ?? 1e9) - (b.T ?? 1e9));
   $('#sfxList').innerHTML = list.length ? list.map(({ x, T }) => `<div class="si" data-id="${x.id}"><div class="tm"><button data-a="go">${T == null ? '（已剪掉）' : fmt(T / S.speed)}</button><span>🔊 ${escH(sfxName(x.k))}</span><button class="x" data-a="del" aria-label="刪除">✕</button></div></div>`).join('') : '<p class="note">還沒加音效。播放到想要的位置，再按音效旁邊的 ＋。</p>';
 }
+let musicCat = '全部', previewId = '', previewSrc = null;
+const musicCache = new Map();
+async function musicBufFor(k) { if (musicCache.has(k)) return musicCache.get(k);
+  // 先讀預先做好的音檔（秒開）；讀不到才在手機上即時作曲
+  const p = fetch(`music/${k}.m4a?v=1`).then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(r.status)))).then(decodeAB).catch(() => HLM.genMusic(k)); musicCache.set(k, p); if (musicCache.size > 6) musicCache.delete(musicCache.keys().next().value); return p; }
+function stopPreview() { if (previewSrc) { try { previewSrc.stop(); } catch (e) {} previewSrc = null; } previewId = ''; }
+$('#musicList').addEventListener('click', async (e) => {
+  const b = e.target.closest('button'); if (!b) return; const k = b.closest('.mrow').dataset.k; ensureAudio();
+  if (b.dataset.a === 'pv') {
+    if (previewId === k) { stopPreview(); renderAudio(); return; }
+    stopPreview(); previewId = k; b.textContent = '…';
+    try { const buf = k === 'file' ? musicBuf : await musicBufFor(k); if (previewId !== k || !buf) return; const src = actx.createBufferSource(); src.buffer = buf; const g = actx.createGain(); g.gain.value = .8; src.connect(g); g.connect(spk); src.start(0, 0, Math.min(12, buf.duration)); previewSrc = src; src.onended = () => { if (previewSrc === src) { previewId = ''; previewSrc = null; renderAudio(); } }; }
+    catch (err) { previewId = ''; toast('產生音樂失敗：' + err.message); }
+    renderAudio(); return;
+  }
+  if (b.dataset.a === 'use') {
+    stopPreview(); $('#musicInfo').textContent = '產生音樂中…';
+    try { setMusic(k, await musicBufFor(k), MUSIC[k].n); toast(`已套用「${MUSIC[k].n}」`); } catch (err) { $('#musicInfo').textContent = '產生失敗：' + err.message; }
+  }
+});
 $('#musLoop').addEventListener('change', (e) => { S.music.loop = e.target.checked; if (musicSrc) musicStart(); renderAudio(); save(); });
 $('#musFade').addEventListener('change', (e) => { S.music.fade = e.target.checked; if (musicSrc) musicStart(); save(); });
 $('#musicOff').addEventListener('click', () => setMusic('', null, ''));
@@ -1354,6 +1459,7 @@ function syncTitle() {
 $('#titleText').addEventListener('input', (e) => { S.title.text = e.target.value; ensureFont(e.target.value); save(); });
 $('#labelText').addEventListener('input', (e) => { S.label = e.target.value.trim(); ensureFont(S.label); save(); });
 function syncSub() {
+  if ($('#asrWords') && document.activeElement !== $('#asrWords')) $('#asrWords').value = S.asrWords || '';
   const pro = plan().pro;
   chips($('#subStyles'), Object.entries(SUBSTYLES).map(([k, v]) => [k, v.n]), S.sub.style, (v) => { S.sub.style = v; syncSub(); save(); });
   range('subSize', () => S.sub.size, (v) => (S.sub.size = v), pct); range('subY', () => S.sub.y, (v) => (S.sub.y = v), pct);
@@ -1458,7 +1564,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden && exp
 
 // ---------- 啟動 ----------
 try { const st = JSON.parse(localStorage.getItem('hl:style') || 'null'); if (st) S = normS({ ...st, subs: [], wms: [], sfx: [] }); } catch (e) {}
-loadOutroImg(); if (MUSIC[S.music.id]) HLM.genMusic(S.music.id).then((b) => { musicBuf = b; renderAudio(); }).catch(() => {});
+loadOutroImg(); if (MUSIC[S.music.id]) musicBufFor(S.music.id).then((b) => { musicBuf = b; renderAudio(); }).catch(() => {});
 setTab('clips'); syncUI(); setCanvasSize();
 ctx.fillStyle = '#000'; ctx.fillRect(0, 0, cv.width, cv.height);
 window.__hl = { speechWindows, dedupe, decode16k, get S() { return S; }, get clips() { return clips; }, get segs() { return segs; }, get total() { return total; }, get pos() { return pos; }, get vtotal() { return vtotal; }, get bounds() { return bounds; }, get transCache() { return transCache; }, playRange, seek, findSilence, splitChunk, rebuild };
