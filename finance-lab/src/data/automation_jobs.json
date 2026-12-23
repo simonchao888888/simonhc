@@ -1,17 +1,5 @@
 [
  {
-  "at": "2026-12-09T14:00:55+08:00",
-  "stage": "indicators",
-  "day": "2026-12-09",
-  "ok": true,
-  "results": {
-   "indicators": {
-    "ok": 19,
-    "bad": 0
-   }
-  }
- },
- {
   "at": "2026-12-09T14:00:59+08:00",
   "stage": "events",
   "day": "2026-12-09",
@@ -4331,6 +4319,20 @@
      "realestate": 2
     },
     "changed": true
+   }
+  }
+ },
+ {
+  "at": "2026-12-23T11:21:11+08:00",
+  "stage": "precheck",
+  "day": "2026-12-23",
+  "ok": true,
+  "results": {
+   "precheck": {
+    "at": "2026-12-23T11:21:11+08:00",
+    "ok": true,
+    "errors": [],
+    "links": 9
    }
   }
  }
