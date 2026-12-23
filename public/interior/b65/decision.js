@@ -42,7 +42,7 @@ export function compare(p,offers){
  return ['rent','flip','live'].map(k=>{
   const q=PURPOSE[k],t=offers[k].t,d=phase(t,cap,rs);
   const status=d.missing.length?'必要工項待核對':d.gap>1e-8?'尚缺 '+Math.max(.1,d.gap).toFixed(1)+' 萬':'餘裕 '+Math.max(0,-d.gap).toFixed(1)+' 萬';
-  return `<article class="choice65 ${p.purpose===k?'chosen':''}"><img alt="竹科小家庭風格示意" src="shots60/st_${q.style}.webp"><div><b>${q.name}</b><strong>${t.total.toFixed(1)} <small>萬</small></strong>
+  return `<article class="choice65 ${p.purpose===k?'chosen':''}"><img alt="竹科小家庭風格示意" src="shots65/st_${q.style}.webp"><div><b>${q.name}</b><strong>${t.total.toFixed(1)} <small>萬</small></strong>
   <p>必要項 ${t.need.toFixed(1)} ＋ 選配 ${(t.sub-t.need).toFixed(1)} ＋ 預備金 ${t.res.toFixed(1)}</p>
   <meter class="${t.total>cap?'over65':''}" aria-label="預算使用比例" min="0" max="${Math.max(.001,cap)}" value="${Math.min(cap,t.total)}"></meter>
   <p>${d.missing.length?'待核對 '+d.missing.join('、'):d.later.length?'建議延後 '+d.later.join('、'):'按完整方案估算'}</p>
