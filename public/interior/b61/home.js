@@ -35,7 +35,7 @@ export function purpose(c) {
 }
 export function consult(c, k) {
   const s = SERVICES.find((q) => q[0] === k) || SERVICES[0], ch = [SERVICE.email && ['email', '寫信', SERVICE.email], SERVICE.phone && ['tel', '電話', SERVICE.phone], SERVICE.line && ['line', 'LINE', SERVICE.line], SERVICE.form && ['form', '線上表單', SERVICE.form]].filter(Boolean);
-  if (!ch.length) return `<p>聯絡管道尚未設定。</p><p class="note">網站管理者可在 b60/site.js 填入信箱、電話或表單網址。</p>`;
+  if (!ch.length) return `<p>聯絡管道尚未設定。</p><p class="note">網站管理者可在 b61/site.js 填入信箱、電話或表單網址。</p>`;
   return `<p>${s[2]}。</p><div class="own"><label class="ck"><input type="checkbox" id="cs"> 在信件裡附上專案摘要（坪數、房數與風格）</label></div><p class="note">按下後只會打開你自己的信件程式，內容由你確認再寄出。平面圖和設計檔不會自動附上，想提供時請自己用「匯出專案」加入附件。</p>${ch.map(([t, n, v]) => t === 'email' ? c.B('打開信件程式', 'mail:' + s[0], 'primary full') + `<p class="note">或直接寄到 <b>${v}</b></p>` : `<a class="btn edge full" href="${t === 'tel' ? 'tel:' + v.replace(/[^\d+]/g, '') : v}" ${t === 'tel' ? '' : 'target="_blank" rel="noopener"'}>${n}　${t === 'tel' ? v : ''}</a>`).join('')}`;
 }
 export const mailto = (k, sum) => { const s = SERVICES.find((q) => q[0] === k) || SERVICES[0]; return `mailto:${SERVICE.email}?subject=${encodeURIComponent('想詢問：' + s[1])}&body=${encodeURIComponent(`你好，我想詢問${s[1]}。\n\n房屋地區：\n目前狀況：\n希望的時間：\n${sum ? '\n專案摘要：' + sum + '\n' : ''}`)}`; };

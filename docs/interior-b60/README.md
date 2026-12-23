@@ -3,7 +3,7 @@
 程式在 `public/interior/`。B5.0 備份在 `public/interior-b50/`；開發前的回復節點：commit 9349a484。
 
 ## 結構
-- 畫面：`index.html`、`b60/style.css`、`b60/app.js`（工作室）、`home.js`（首頁）。
+- 畫面：`index.html`、`b61/style.css`、`b61/app.js`（工作室）、`home.js`（首頁）。
 - 辨識：`detect.js`（B6 演算法 `opt.alg=6`）、`detect5.js`（舊專案沿用，結果不變）、`detectw.js`（背景執行緒）、`ocr.js`（本機讀房名）。
 - 平面：`plan.js`、`plan2d.js`、`houses.js`（十戶）、`fit.js`、`layout.js`。
 - 3D：`engine.js`、`cam.js`、`materials.js`、`tex.js`、`loader.js`、`catalog.js`。
@@ -13,6 +13,7 @@
 ## 上傳流程：先確認格局，再配置家具
 1. 上傳後專案為 `P.draft=true`，只有 2D 平面與格局工具；3D、家具、預算、提案都要確認後才開放。
 2. 點圖上的牆、門窗、房間即可選取：刪除、拖曳、改類型、改寬度、改用途、刪除誤抓的空間。每一步可復原。
+   漏掉的空間用「加空間」拖方框補上；完全認不出時改為手動框格局（`opt.blank`＝外框）。
 3. 刪外牆若會讓房間變成室外，系統還原並說明。
 4. 按「確認格局」才自動配置家具。之後可「回到格局確認」，保留或重配家具。
 - 修正記在 `over.edits`（矩形 `r` 為圖片比例座標，不受尺寸校正影響）、`over.addOps`、`over.openings`、`over.at`（`del:1` 為刪除空間）。
