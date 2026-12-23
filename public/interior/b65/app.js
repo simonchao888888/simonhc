@@ -196,10 +196,22 @@ function grab(q) {
   if (P.kind !== 'user' || !fs) return null; const e = Math.max(.08, 12 / D2.t.k), hit = (r) => q.x > r[0] - e && q.x < r[2] + e && q.y > r[1] - e && q.y < r[3] + e;
   if (fs.k === 'wall' && hit(fs.w.r) && !fs.w.ops.some((o) => q.x > o.x0 && q.x < o.x1 && q.y > o.y0 - e && q.y < o.y1 + e)) return { r: fs.w.r, ax: fs.w.hor ? 'y' : 'x', w: fs.w }; const o = fs.k === 'open' && plan.openings.find((z) => z.key === fs.key); return o && hit([o.x0, o.y0, o.x1, o.y1]) ? { r: [o.x0, o.y0, o.x1, o.y1], ax: o.hor ? 'x' : 'y', o } : null;
 }
+/** 移牆時兩端相連的牆：後方的牆延伸到新位置，前方多出來的一小截收掉 */
+function joints(w, d) {
+  const { m, gw, gh, walls, open } = plan, C = (n, t) => (w.hor ? [n, t] : [t, n]), wall = (n, t) => { const [x, y] = C(n, t); return x >= 0 && y >= 0 && x < gw && y < gh && walls[y * gw + x] === 1; }, opn = (n, t) => { const [x, y] = C(n, t); return x >= 0 && y >= 0 && x < gw && y < gh && open[y * gw + x] >= 0; }, R = w.r.map((v) => Math.round(v / m)), [n0, n1, t0, t1] = w.hor ? [R[0], R[2], R[1], R[3]] : [R[1], R[3], R[0], R[2]], D = Math.round(d / m), gap = Math.max(3, Math.round(.1 / m) + 1), mid = (t0 + t1) >> 1, out = [], put = (op, a, b, u, v) => { const q = [C(a, u), C(b, v)]; out.push([op, [Math.min(q[0][0], q[1][0]) * m, Math.min(q[0][1], q[1][1]) * m, Math.max(q[0][0], q[1][0]) * m, Math.max(q[0][1], q[1][1]) * m]]); };
+  for (const [e, k] of [[n0 - 1, -1], [n1, 1]]) {
+    const far = (t) => { let i = 0; while (i * m < .6 && (wall(e + k * i, t) || opn(e + k * i, t))) i++; return i; }, ahead = D > 0 ? t1 - 1 + gap : t0 - gap, back = D > 0 ? t0 - gap : t1 - 1 + gap, A = far(ahead), B = far(back), n = Math.min(A || 1e9, B || 1e9); if (n * m > .5) continue;
+    const a = k > 0 ? e : e - n + 1, b = a + n, line = wall(e + k * (n + 1), mid) || opn(e + k * (n + 1), mid);
+    if (!A) put('add', a, b, D > 0 ? t0 : t0 + D, D > 0 ? t1 + D : t1);
+    else if (!B && !line) { const u = D > 0 ? t0 - 1 : t1 + D, v = D > 0 ? t0 + D : t1 + 1; let free = Math.abs(D) > t1 - t0; for (let i = a; i < b && free; i++) for (let j = u; j < v; j++) if (opn(i, j)) { free = false; break; } if (free) put('erase', a, b, u, v); }
+  }
+  return out;
+}
 function moved(g, d) {
   if (Math.abs(d) < .04) return; if (g.o) return reop(g.o, d); const w = g.w, sh = (r) => (w.hor ? [r[0], r[1] + d, r[2], r[3] + d] : [r[0] + d, r[1], r[2] + d, r[3]]), keys = w.ops.map((o) => o.key);
+  const J = joints(w, d);
   const ops = w.ops.map((o) => { const r = sh([o.x0, o.y0, o.x1, o.y1]), c = w.hor ? (r[1] + r[3]) / 2 : (r[0] + r[2]) / 2; return { type: o.type === 'rail' ? 'open' : o.type, a: uv(...(w.hor ? [r[0], c] : [c, r[1]])), b: uv(...(w.hor ? [r[2], c] : [c, r[3]])), hinge: o.hinge || 0, side: o.side || 1 }; });
-  if (geo(() => { P.over = { ...P.over, edits: [...(P.over.edits || []), rectUV(pad(w), 'erase'), rectUV(sh(w.r), 'add')], addOps: [...(P.over.addOps || []).filter((q) => !keys.includes(opKey(q))), ...ops] }; }, true)) { const r = sh(w.r); shape({ x: (r[0] + r[2]) / 2, y: (r[1] + r[3]) / 2 }); }
+  if (geo(() => { P.over = { ...P.over, edits: [...(P.over.edits || []), rectUV(pad(w), 'erase'), ...J.filter((q) => q[0] === 'erase').map((q) => rectUV(q[1], q[0])), rectUV(sh(w.r), 'add'), ...J.filter((q) => q[0] === 'add').map((q) => rectUV(q[1], q[0]))], addOps: [...(P.over.addOps || []).filter((q) => !keys.includes(opKey(q))), ...ops] }; }, true)) { const r = sh(w.r); shape({ x: (r[0] + r[2]) / 2, y: (r[1] + r[3]) / 2 }); }
 }
 const pad = (w) => { const p = plan.m, r = w.r; return w.hor ? [r[0], r[1] - p, r[2], r[3] + p] : [r[0] - p, r[1], r[2] + p, r[3]]; };
 function addOn(type) {
