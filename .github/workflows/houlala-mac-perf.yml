@@ -4,17 +4,21 @@
 # ios＝iPhone 模擬器的 Safari（模擬器的編碼器沒有回應，只能找匯出以外的錯誤，速度不能代表真機）
 # bench＝不做成片，只比較 Safari、Chrome 各種畫法的匯出速度
 # diag＝在 Safari 逐項診斷匯出：每種畫布能不能讀、三種畫法的錯誤、成片解碼回來的截圖與聲音對齊（結果都印在記錄裡）
+# enc＝只比較各種 H.264 規格在 Safari、iPhone 模擬器會不會卡住（ver 可指定 iOS 版本，空白分隔）
 # os：排不到 macos-15 時可改用 macos-26、macos-15-intel（Intel 主機沒有顯示卡與硬體編碼器，Safari 匯出不能用）
 name: Houlala Mac 量時間
+run-name: Mac ${{ inputs.what }} ${{ inputs.os }} ${{ inputs.ver }}
 on:
   workflow_dispatch:
     inputs:
-      what: { description: 'now、chrome、safari、diag、ios、bench 或 before', default: 'now', required: false }
+      what: { description: 'now、chrome、safari、diag、ios、enc、bench 或 before', default: 'now', required: false }
+      ver: { description: '模擬器的 iOS 版本（enc、ios 用）', default: '', required: false }
       os: { description: '主機', default: 'macos-15', required: false }
 permissions:
   contents: read
 jobs:
   videos:
+    if: inputs.what != 'enc'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -76,6 +80,20 @@ jobs:
           done
           echo '== 改版前，手機模式（模擬）'; node old.mjs "$V" 1 phone
           echo '== 現在，手機模式（模擬）'; node run.mjs chrome "$V" 1 "$N" phone
+  enc:
+    if: inputs.what == 'enc'
+    runs-on: ${{ inputs.os || 'macos-15' }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "houlala/public\nhoulala/test/mac\nhoulala/test/fixtures", fetch-depth: 1 }
+      - name: 電腦版 Safari
+        run: SAFARI=1 LIMIT=420 OUT="$RUNNER_TEMP" node houlala/test/mac/ios.mjs houlala/test/mac/make.sh enc; killall Safari || true
+      - name: iPhone 模擬器
+        if: always()
+        run: |
+          xcrun simctl list runtimes | grep iOS || true
+          for v in ${{ inputs.ver || '""' }}; do echo "== iOS $v"; IOS=$v LIMIT=1200 OUT="$RUNNER_TEMP" node houlala/test/mac/ios.mjs houlala/test/mac/make.sh enc; xcrun simctl shutdown all || true; done
   ios:
     if: inputs.what == 'ios' || inputs.what == 'safari' || inputs.what == 'bench' || inputs.what == 'diag'
     needs: videos

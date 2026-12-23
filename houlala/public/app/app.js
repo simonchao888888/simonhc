@@ -2127,13 +2127,14 @@ async function sweepExports(keep) {
 let benching = null;
 function benchExport(q = S.q) { return benching || (benching = benchRun(q).finally(() => { benching = null; })); }
 async function benchRun(q) {
-  if (job?.state === 'run') return job.fps || null; await crashed; const off = in24h('hl:gxoff'), n = +lsGet('hl:benchn') || 0, top = { w: 0, d: 0, g: 0 }; let bad = false;
+  if (job?.state === 'run') return job.fps || null; await crashed; const off = in24h('hl:gxoff'), n = +lsGet('hl:benchn') || 0, top = { w: 0, d: 0, g: 0 }, now = {}; let bad = false; // top：這台裝置量過最快的；now：這支影片這次真的跑得完的
   try { const o = JSON.parse(lsGet('hl:benchv') || '{}'); if (o.q === q) for (const x in top) top[x] = +o[x] || 0; } catch (e) {}
-  const run = async (path) => { if (stall) return; const j = startJob(q, { bench: 45, path }); await j.done; if (j.error?.bad) bad = true; if (j.state === 'done') top[path] = Math.max(top[path], j.fps); }, canG = () => lsGet('hl:gx') !== 'no' && !off && !bad && !!window.HLGL?.mix();
+  const run = async (path) => { if (stall) return; const j = startJob(q, { bench: 45, path }); await j.done; if (j.error?.bad) bad = true; if (j.state === 'done') { now[path] = 1; top[path] = Math.max(top[path], j.fps); } }, canG = () => lsGet('hl:gx') !== 'no' && !off && !bad && !!window.HLGL?.mix();
   await run('w'); await run('d'); if (canG()) await run('g');
   // 這台裝置第一次使用：剛才編碼器、顯示卡和程式都還在暖機，量到的會偏低、選錯畫法（實測過 135 秒和 64 秒的差別）。沒有明顯分出快慢（差兩倍）就趁暖機後再量，取快的
   const unsure = () => canG() && top.g < Math.max(top.w, top.d) * 2; if (!n && unsure()) { await run('g'); if (unsure()) await run(top.d > top.w ? 'd' : 'w'); }
-  const old = Math.max(top.w, top.d), gx = off || lsGet('hl:gx') === 'no' ? 0 : top.g, g = gx > old * 1.05 && await gxProof(q); HLApp.paths = { ...top }; if (gx > old * 1.05 && !g) lsSet('hl:gx', 'no');
+  for (const x in top) if (!now[x]) top[x] = 0;
+  const old = Math.max(top.w, top.d), gx = off || bad || lsGet('hl:gx') === 'no' ? 0 : top.g, g = gx > old * 1.05 && await gxProof(q); HLApp.paths = { ...top }; if (gx > old * 1.05 && !g) lsSet('hl:gx', 'no');
   const best = g ? gx : old, pick = g ? 'g' : top.d > top.w * 1.05 ? 'd' : 'w'; if (!best) return null; if (bad || off) ownPath = { key: clipKey(), path: pick }; // 只有這支影片不適合時不記下來，下一支重新挑
   const was = lsGet('hl:path'); if (lsGet('hl:gx') !== 'no' || !off) lsSet('hl:path', bad || off ? null : pick); if (!bad && !off) { lsSet('hl:benchn', n + 1); lsSet('hl:benchv', JSON.stringify({ q, ...top })); }
   if (was !== pick || !lsGet('hl:real_' + q)) lsSet(fpsKey(q), best.toFixed(1)); return +lsGet(fpsKey(q)); // 已經有實際匯出的速度就不用試跑的數字蓋掉

@@ -12,5 +12,11 @@ main(async () => {
   });
   const s = (x) => Object.entries(x).map(([k, v]) => `${k} ${v.toFixed(0)}`).join('、');
   ok(r.one.path === 'g', `暖機時量到很慢的顯示卡畫法，暖機後再量一輪就選對了：${r.one.path}（每秒格數 ${s(r.one.paths)}），花 ${(r.one.ms / 1000).toFixed(1)} 秒`);
-  ok(r.st === 'done' && r.used === 'g', `正式匯出用選到的畫法，每秒 ${r.real} 格`); ok(!r.one.done && r.two.done && r.two.n === '2' && r.two.path === 'g', '第二支影片會再量一次，之後才固定'); ok(r.two.kept, '有實際匯出的速度之後，預估時間不會被試跑的數字蓋掉'); ok(!errs.length, '沒有程式錯誤 ' + errs.join('｜')); await b.close();
+  ok(r.st === 'done' && r.used === 'g', `正式匯出用選到的畫法，每秒 ${r.real} 格`); ok(!r.one.done && r.two.done && r.two.n === '2' && r.two.path === 'g', '第二支影片會再量一次，之後才固定'); ok(r.two.kept, '有實際匯出的速度之後，預估時間不會被試跑的數字蓋掉'); ok(!errs.length, '沒有程式錯誤 ' + errs.join('｜'));
+  // 換一支不適合用顯示卡合成的影片（顏色對不上，例如 HDR）：不可以拿上一支影片的速度當這一支的，試跑發現不對就直接用原本的畫法，不用等匯出失敗再重做
+  const x = await p.evaluate(async () => {
+    const g = HLGL.mix(), rd = g.read; g.read = function (...a) { const d = rd.apply(this, a); return new Uint8Array(d.length).fill(255); }; localStorage['hl:benchn'] = 1; await HLApp.benchExport(360); const o = { ls: localStorage['hl:path'] || '', g: HLApp.paths.g, n: localStorage['hl:benchn'] };
+    const j = await HLApp.exportJob(360, {}); g.read = rd; return { ...o, st: j.state, used: j.path, next: localStorage['hl:path'] || '', gx: localStorage['hl:gx'] || '' };
+  }), bad = errs.filter((e) => /不一致/.test(e)).length;
+  ok(x.st === 'done' && x.used !== 'g' && bad === 1, `顏色對不上的影片：試跑就發現，匯出直接用原本的畫法（${x.used}，失敗 ${bad} 次）`); ok(!x.ls && x.n === '1' && !x.next && !x.gx, '只有這支影片改用，下一支重新挑'); await b.close();
 });
