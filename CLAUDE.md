@@ -24,8 +24,9 @@
 - 正式版是 B6.0：說明、授權、測試、回復方式在 `docs/interior-b60/README.md`。舊版備份：`public/interior-b50/`、`interior-v31/`、`interior-v1/`（noindex）。
 - 上傳平面圖後先「確認格局」（`P.draft`，可點圖修改、刪除、「加空間」），確認後才配置家具；B5.0 專案沿用 `detect5.js`，不可改動其結果。
 - 正式站快取忽略查詢字串（JS 1 小時、圖片 7 天）：改 JS 要換 `b61/` 資料夾名，改圖或模型要換 `thumbs60/`、`shots60/`、`models60/` 資料夾名。
-- 服務聯絡方式在 `b61/site.js`，沒確認的管道留空。
-- 測試：`python3 -m http.server 8766 -d public` 後跑 `tests/interior-b60/ui.cjs`、`ui6.cjs`（可分組並行）與 `houses.mjs`。
+- B6.5 測試版（未上線，等 Simon 同意才合併 main）：程式 `b65/`、圖片 `thumbs65/`、`shots65/`，說明與測試在 `docs/interior-b65/`、`tests/interior-b65/`。`b61/`、`thumbs60/`、`shots60/` 是 B6.0 備份要用的，不可刪。屋況工項沒有單價就標待填，不可用係數推估。
+- 服務聯絡方式在 `b61/site.js`（B6.5 為 `b65/site.js`），沒確認的管道留空。
+- 測試：`python3 -m http.server 8766 -d public` 後跑 `tests/interior-b65/ui.cjs`、`ui6.cjs`（可分組並行）與 `houses.mjs`。
 
 ## 不可違反
 - 不捏造案例、收益、報酬率；未知寫 null／未揭露，不填 0。企業財報不能冒充個人案例；海外報酬不能冒充台灣報酬。

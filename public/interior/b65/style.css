@@ -68,3 +68,6 @@ body.st{overflow:hidden;position:fixed;inset:0}.studio{height:100dvh;display:gri
 @media(max-width:800px){#page>header>.line{flex-wrap:nowrap;gap:3px}#page>header>.line button{padding-inline:9px;font-size:14px}#page>header .logo{gap:6px}#page>header .logo b{font-size:21px}#page>header .primary svg{display:none}#page>header .emblem{width:25px}}
 .choice65 meter{accent-color:#476856}.choice65 meter.over65{accent-color:#b75e3a}.choice65 button{min-height:44px}.choice65 button+button{margin-top:8px}.choice65{display:flex;flex-direction:column}.choice65>div{flex:1;display:flex;flex-direction:column}.choice65 button:first-of-type{margin-top:auto}.choice65 .gap65{padding-bottom:15px}.panel65 .note{line-height:1.8}
 .site65{margin:20px 0}.site65 .fm{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px 18px}.site65 select,.site65 input{min-height:44px;font-size:16px}.site65 ul{padding-left:20px;line-height:1.8}.site65 h4{margin:18px 0 6px}.warn65{color:#ffd9a8}.ask65{margin:16px 0}
+
+.fm label{display:grid;gap:6px;align-content:start}.fm label>span{display:flex;align-items:center;gap:8px;white-space:nowrap}.fm label>span input,.fm label>span select{flex:1 1 0;min-width:0;max-width:150px}.fm label>small{line-height:1.5}
+@media(max-width:600px){.site65 .fm{grid-template-columns:repeat(2,minmax(0,1fr))}}
