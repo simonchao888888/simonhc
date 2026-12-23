@@ -1,22 +1,24 @@
 # 用 GitHub 的 macOS 主機（真的 Chrome、Safari）量一鍵成片的時間。手動執行；公開專案不收費
-# what：now＝量正式站（預設）；before＝在同一種主機量改版前的 B2.0 與手機模式（模擬）
+# what：now＝量正式站（預設，Chrome 與 Safari）；safari＝只跑 Safari；before＝在同一種主機量改版前的 B2.0 與手機模式（模擬）
+# os：排不到 macos-15 時可改用 macos-14、macos-15-intel、macos-26
 name: Houlala Mac 量時間
 on:
   workflow_dispatch:
     inputs:
-      what: { description: 'now 或 before', default: 'now', required: false }
+      what: { description: 'now、safari 或 before', default: 'now', required: false }
+      os: { description: '主機', default: 'macos-15', required: false }
 permissions:
   contents: read
 jobs:
   mac:
     if: inputs.what != 'before'
-    runs-on: macos-15
+    runs-on: ${{ inputs.os || 'macos-15' }}
     timeout-minutes: 45
     continue-on-error: true
     strategy:
       fail-fast: false
       matrix:
-        browser: [chrome, safari]
+        browser: ${{ fromJSON(inputs.what == 'safari' && '["safari"]' || '["chrome","safari"]') }}
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: houlala/test/mac, fetch-depth: 1 }
@@ -26,9 +28,9 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/w" && cd "$RUNNER_TEMP/w" && cp "$GITHUB_WORKSPACE/houlala/test/mac/run.mjs" . && npm init -y >/dev/null && npm i --silent playwright-core@1.56 >/dev/null 2>&1
           [ "${{ matrix.browser }}" = safari ] && sudo safaridriver --enable
-          node run.mjs ${{ matrix.browser }} "$RUNNER_TEMP/v/t180.mp4" 5
-          node run.mjs ${{ matrix.browser }} "$RUNNER_TEMP/v/t180.mp4" 3 "" q720
           node run.mjs ${{ matrix.browser }} "$RUNNER_TEMP/v/hevc60.mov" 1
+          node run.mjs ${{ matrix.browser }} "$RUNNER_TEMP/v/t180.mp4" ${{ inputs.what == 'safari' && 2 || 5 }}
+          node run.mjs ${{ matrix.browser }} "$RUNNER_TEMP/v/t180.mp4" ${{ inputs.what == 'safari' && 1 || 3 }} "" q720
           for f in out-*.mp4; do echo "$f"; ffprobe -v error -show_entries stream=codec_name,width,height,nb_frames,duration -of compact "$f"; done
       - uses: actions/upload-artifact@v4
         if: always()
