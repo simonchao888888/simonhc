@@ -8,7 +8,7 @@ const shot = (p, t) => p.evaluate(async (t) => {
   const P = CanvasRenderingContext2D.prototype, f0 = P.fillText, d0 = P.drawImage, tx = [], im = []; const cv = document.querySelector('#cv');
   P.fillText = function (s, x, y, ...a) { if (this.canvas === cv) { const m = this.getTransform(), q = m.transformPoint({ x, y }), z = Math.hypot(m.a, m.b), size = parseFloat(this.font.match(/([\d.]+)px/)[1]) * z; tx.push({ s, x: q.x / cv.width, y: q.y / cv.height, w: this.measureText(s).width * z / cv.width, size, c: this.fillStyle, a: this.globalAlpha }); } return f0.call(this, s, x, y, ...a); };
   P.drawImage = function (s, ...a) { if (this.canvas !== cv && a.length === 4 && a[2] >= cv.width * .9) im.push([a[0] / cv.width, a[1] / cv.height, a[2] / cv.width, a[3] / cv.height]); return d0.call(this, s, ...a); };
-  try { HLApp.touch(); await new Promise((r) => setTimeout(r, 90)); } finally { P.fillText = f0; P.drawImage = d0; } const n = tx.length; return { tx: tx.slice(0, 400), im: im[im.length - 1], n, first: im.length };
+  cv._ly = null; /* 清掉存起來的圖層，才看得到每個字 */ try { HLApp.touch(); await new Promise((r) => setTimeout(r, 90)); } finally { P.fillText = f0; P.drawImage = d0; } const n = tx.length; return { tx: tx.slice(0, 400), im: im[im.length - 1], n, first: im.length };
 }, t);
 const uniq = (a) => { const m = new Map(); for (const x of a) m.set(`${x.s}${x.x.toFixed(3)}${x.y.toFixed(3)}`, x); return [...m.values()]; };
 main(async () => {

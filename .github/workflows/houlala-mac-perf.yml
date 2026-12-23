@@ -7,7 +7,7 @@ permissions:
 jobs:
   mac:
     runs-on: macos-15
-    timeout-minutes: 25
+    timeout-minutes: 45
     continue-on-error: true
     strategy:
       fail-fast: false
@@ -23,8 +23,9 @@ jobs:
           mkdir -p "$RUNNER_TEMP/w" && cd "$RUNNER_TEMP/w" && cp "$GITHUB_WORKSPACE/houlala/test/mac/run.mjs" . && npm init -y >/dev/null && npm i --silent playwright-core@1.56 >/dev/null 2>&1
           [ "${{ matrix.browser }}" = safari ] && sudo safaridriver --enable
           node run.mjs ${{ matrix.browser }} "$RUNNER_TEMP/v/t180.mp4" 5
+          node run.mjs ${{ matrix.browser }} "$RUNNER_TEMP/v/t180.mp4" 3 "" q720
           node run.mjs ${{ matrix.browser }} "$RUNNER_TEMP/v/hevc60.mov" 1
-          for f in out-*.mp4; do ffprobe -v error -show_entries stream=codec_name,width,height,nb_frames,duration -of compact "$f"; done
+          for f in out-*.mp4; do echo "$f"; ffprobe -v error -show_entries stream=codec_name,width,height,nb_frames,duration -of compact "$f"; done
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: 'perf-${{ matrix.browser }}', path: '${{ runner.temp }}/w/*.png', retention-days: 3 }

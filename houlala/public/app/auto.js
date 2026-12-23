@@ -109,7 +109,7 @@ async function start(o = {}) {
   if (!A.segs.length) { toast('請先選擇影片'); return; }
   if (A.asrBusy) { toast('字幕辨識中，請先等它完成或按停止'); return; }
   if (HL.needActive('一鍵成片')) return;
-  const sec = srcSec(), r = R = { t0: o.t0 || now(), ts: now(), ctl: new AbortController(), skip: new AbortController(), est: estimate(sec), p: { audio: 0, asr: 0, plan: 0, style: 0, exp: 0 }, step: 'audio', best: 0, n: 0, known: A.exportEta(A.S.q) != null };
+  const sec = srcSec(), r = R = { t0: o.t0 || now(), ts: now(), ctl: new AbortController(), skip: new AbortController(), est: estimate(sec), p: { audio: 0, asr: 0, plan: 0, style: 0, exp: 0 }, step: 'audio', best: 0, n: 0, known: A.exportEta(A.S.q) != null && !!A.lsGet('hl:path') };
   Object.assign(pd, { audio: null, asr: null, plan: null, style: null, preview: null, export: null, total: null, sec: Math.round(sec), mode: A.asrMode() === 'cloud' ? '雲端辨識' : '本機辨識' });
   A.asrBusy = true; idleNote = ''; A.stopPlay(); if (A.job?.state === 'run') A.job.cancel(); A.histPush(true); $('#auLines').innerHTML = ''; tip(''); A.setTab('auto'); r.timer = setInterval(paint, 250); step(r, 'audio'); draw();
   try { await work(r); }

@@ -393,11 +393,11 @@ function blit(tc, src, w, h, rot) {
   if (!rot) { tc.drawImage(src, 0, 0, w, h); return; }
   tc.save(); tc.translate(w / 2, h / 2); tc.rotate(rot * Math.PI / 180); if (rot % 180) tc.drawImage(src, -h / 2, -w / 2, h, w); else tc.drawImage(src, -w / 2, -h / 2, w, h); tc.restore();
 }
-function colorDraw(tc, source, w, h, f, a, raw, rot = 0) {
+function colorDraw(tc, source, w, h, f, a, raw, rot = 0, gw = w, gh = h) {
   const plain = f === FILTERS.none && a.b === 1 && a.c === 1 && a.s === 1; let g;
   if (raw || plain) blit(tc, source, w, h, rot);
   else if (FILTER_OK) { tc.filter = cssFilter(f, a); blit(tc, source, w, h, rot); tc.filter = 'none'; }
-  else if (useGL() && (g = HLGL.draw(source, w, h, { b: (f.b || 1) * a.b, c: (f.c || 1) * a.c, s: (f.s ?? 1) * a.s, sep: f.sep || 0 }, rot))) tc.drawImage(g, 0, 0, w, h);
+  else if (useGL() && (g = HLGL.draw(source, gw, gh, { b: (f.b || 1) * a.b, c: (f.c || 1) * a.c, s: (f.s ?? 1) * a.s, sep: f.sep || 0 }, rot))) tc.drawImage(g, 0, 0, w, h);
   else { blit(tc, source, w, h, rot); const img = tc.getImageData(0, 0, w, h); if (pixelColor(img, f, a)) tc.putImageData(img, 0, 0); }
   if (raw) return;
   tc.globalCompositeOperation = 'soft-light';
@@ -593,7 +593,7 @@ function drawWork() {
   const v = frameOverride ? frameOverride.img : active; if (!v || (!frameOverride && v.readyState < 2) || !work.width) return;
   const t = frameOverride ? -1 : v.currentTime, key = JSON.stringify([S.filter, S.adj, S.beauty, S.wms, compareRaw, work.width]);
   if (t === lastWorkT && v === lastWorkV && key === lastWorkKey) return;
-  lastWorkT = t; lastWorkV = v; lastWorkKey = key;
+  lastWorkT = t; lastWorkV = v; lastWorkKey = key; work._skip = false;
   const W = work.width, H = work.height;
   colorDraw(wctx, v, W, H, FILTERS[S.filter] || FILTERS.none, S.adj, compareRaw, frameOverride ? frameOverride.rot : 0);
   if (!compareRaw) { beauty(W, H); applyWm(pos); }
@@ -605,13 +605,17 @@ function faceFor(plan, ot) {
   const r = p && toSrc(p.t * S.speed + .01), t = r && r.c === c ? r.st : segs[curSeg].s; let b = f[0]; for (const x of f) if (Math.abs(x.t - t) < Math.abs(b.t - t)) b = x; if (p) { p.f = b; p.fc = c.id; } return b;
 }
 // 背景＋影片畫面（含縮放特效）畫在 baseC，轉場時兩張 baseC 疊在一起
-function drawBase(T, ot) {
-  const W = cv.width, H = cv.height, c = bctx, sw = work.width, sh = work.height;
-  if (baseC.width !== W || baseC.height !== H) { baseC.width = W; baseC.height = H; }
+// 匯出時的捷徑：不需要中間畫布的影片（沒有美顏、去浮水印、轉場、分色），濾鏡和推近一次畫到成片上，少搬兩次整張畫面
+// 哪一種快要看裝置（有沒有顯示卡），由 benchExport 試跑後決定；靠近轉場或片尾時照原本的流程，因為轉場要用到前一段的最後一格
+const canDirect = (T) => cv._direct && !!frameOverride && !compareRaw && !S.fx.rgb && !S.wms.length && !(S.beauty.smooth > 0) && !(S.beauty.white > 0) && (S.trans === 'none' || !bounds.some((b) => T > b - .25 * S.speed && T < b + TRANS_D * S.speed));
+function drawBase(T, ot, direct) {
+  const W = cv.width, H = cv.height, c = direct ? ctx : bctx, sw = work.width, sh = work.height;
+  if (!direct && (baseC.width !== W || baseC.height !== H)) { baseC.width = W; baseC.height = H; }
   c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1;
   const cover = S.fit === 'cover', own = pkZoom() && pkPlan().zoom, z = zoomFx(ot, T), z1 = own ? 1 : z, sc = (cover ? Math.max(W / sw, H / sh) : Math.min(W / sw, H / sh)) * z1;
-  let dw = sw * sc, dh = sh * sc, dx = (W - dw) / 2, dy = (H - dh) / 2;
-  if (!S.fx.shake && dw >= W - .5 && dh >= H - .5) { /* 影片已經蓋滿整個畫面，不用畫背景 */ }
+  let dw = sw * sc, dh = sh * sc, dx = (W - dw) / 2, dy = (H - dh) / 2; const full = !S.fx.shake && dw >= W - .5 && dh >= H - .5; // 影片已經蓋滿整個畫面，不用畫背景
+  if (direct && !full) { drawWork(); direct = false; }
+  if (full) { /* 不用背景 */ }
   else if (S.fit === 'blur') {
     bgc.width = Math.max(4, Math.round(sw / 24)); bgc.height = Math.max(4, Math.round(sh / 24)); bgctx.drawImage(work, 0, 0, bgc.width, bgc.height);
     const s = Math.max(W / sw, H / sh) * 1.1; c.imageSmoothingEnabled = true; c.drawImage(bgc, (W - sw * s) / 2, (H - sh * s) / 2, sw * s, sh * s);
@@ -620,7 +624,8 @@ function drawBase(T, ot) {
   if (cover) { if (dw > W) dx = (W - dw) / 2 * (1 + S.posX); if (dh > H) dy = (H - dh) / 2 * (1 + S.posY); }
   if (own) { const r = HLK.zoomRect({ x: dx, y: dy, w: dw, h: dh }, z * HLK.zoomAt(own, ot), faceFor(own, ot), W, H); dx = r.x; dy = r.y; dw = r.w; dh = r.h; }
   if (S.fx.shake) { const k = Math.min(W, H) * .006; dx += Math.sin(ot * 13.1) * k + Math.sin(ot * 5.3) * k * .6; dy += Math.cos(ot * 11.7) * k + Math.sin(ot * 3.1) * k * .5; }
-  c.drawImage(work, dx, dy, dw, dh); if (S.br.length) window.HLBr?.draw(c, W, H, T, brFrames);
+  if (direct) { work._skip = true; c.save(); c.translate(dx, dy); colorDraw(c, frameOverride.img, dw, dh, FILTERS[S.filter] || FILTERS.none, S.adj, false, frameOverride.rot, sw, sh); c.restore(); } else c.drawImage(work, dx, dy, dw, dh);
+  if (S.br.length) window.HLBr?.draw(c, W, H, T, brFrames);
 }
 let brFrames = null; // 匯出時影片素材的這一格
 function drawOutroBase(t) {
@@ -639,12 +644,12 @@ function transAt(T) {
 }
 function render() {
   if (!segs.length) return;
-  const W = cv.width, H = cv.height, T = pos, ot = T / S.speed, u = Math.min(W, H), outro = isOutroAt(T);
+  const W = cv.width, H = cv.height, T = pos, ot = T / S.speed, u = Math.min(W, H), outro = isOutroAt(T); let direct = false;
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
   if (tab === 'wm' && !exporting && !outro) { drawWork(); ctx.drawImage(work, 0, 0, W, H); drawWmBoxes(); return; }
-  if (outro) drawOutroBase(Math.max(0, (T - vtotal) / S.speed)); else { drawWork(); drawBase(T, ot); }
-  const tr = transAt(T);
-  if (tr) HLM.composeTrans(ctx, tr.type, tr.prev, baseC, tr.p, W, H, tr.seed); else ctx.drawImage(baseC, 0, 0);
+  if (outro) drawOutroBase(Math.max(0, (T - vtotal) / S.speed)); else if (canDirect(T)) direct = true; else { drawWork(); drawBase(T, ot); }
+  const tr = direct ? null : transAt(T);
+  if (direct) drawBase(T, ot, true); else if (tr) HLM.composeTrans(ctx, tr.type, tr.prev, baseC, tr.p, W, H, tr.seed); else ctx.drawImage(baseC, 0, 0);
   if (outro) { drawMark(W, H, u); return; }
   if (S.fx.flash) { const ph = beatPhase(ot); if (ph < .12) { ctx.fillStyle = `rgba(255,255,255,${(.12 - ph) / .12 * .35})`; ctx.fillRect(0, 0, W, H); } }
   if (S.fx.rgb) { const ph = beatPhase(ot); if (ph < .16) { const k = u * .014 * (1 - ph / .16); ctx.save(); ctx.globalAlpha = .45; ctx.globalCompositeOperation = 'screen'; ctx.drawImage(baseC, k, 0); ctx.drawImage(baseC, -k, k * .4); ctx.restore(); } }
@@ -674,7 +679,8 @@ function render() {
     else if (on && P.anim === 'type') o.vis = (i) => i === 0 || (view.g[i]?.s ?? 0) <= st + .04;
     if (sty.kara || (on && P.anim === 'kara')) o.kara = (view.g.filter((q) => q.s <= st).length + .001) / Math.max(1, view.g.length);
     if (on && P.key) { const cl = P.ks === 'color' && o.kara == null ? sty.hl || (S.accent === '#FFFFFF' ? '#FFD38B' : S.accent) : acc; o.key = { z: 1 + .2 * (L < 1 ? .6 : L > 1 ? 1.3 : 1), amp: .2 * L, style: o.kara != null && P.ks === 'color' ? 'box' : P.ks, color: cl, at: (i) => { let k = i; while (k > 0 && view.g[k - 1]?.hl) k--; return (st - (view.g[k]?.s ?? cur.s)) / S.speed + .03; } }; }
-    drawText(ctx, view.t, o);
+    const kst = o.key ? view.g.map((q, i) => (q.hl && !view.g[i - 1]?.hl ? clamp(o.key.at(i), -.001, .5).toFixed(3) : '')).filter(Boolean).join() : '';
+    layer('sub', JSON.stringify([W, H, view.t, S.sub, S.accent, on && [P.key, P.ks, P.anim, P.lv, P.safe], fontRev, o.scale.toFixed(4), (o.dy || 0).toFixed(2), (o.alpha ?? 1).toFixed(3), (o.kara ?? -1).toFixed(4), o.vis ? view.g.filter((_, i) => o.vis(i)).length : -1, kst]), H, W, size * 1.1, () => drawText(ctx, view.t, o));
   }
   if (S.label) {
     ctx.save(); const fs = u * .044; ctx.font = `900 ${fs}px ${FONT}`; ctx.textBaseline = 'middle';
@@ -686,6 +692,15 @@ function render() {
   if (S.fx.progress) { const bh = Math.max(5, u * .009), p = clamp(T / Math.max(.01, vtotal), 0, 1); ctx.fillStyle = 'rgba(255,255,255,.25)'; ctx.fillRect(0, H - bh, W, bh); ctx.fillStyle = S.accent; ctx.fillRect(0, H - bh, W * p, bh); }
   drawMark(W, H, u);
 }
+/* 圖層：標題、字幕停下來不動的時候，只畫一次存成一張圖，之後直接貼上（描邊、陰影每格重畫很花時間）
+   key 是影響長相的所有設定；第一次照常畫，第二次還一樣才存。fn 要回傳 { top, h }（畫到哪裡） */
+function layer(name, key, H, W, pad, fn) {
+  const L = (cv._ly ||= {}), o = (L[name] ||= { k: null }); if (o.k !== key) { o.k = key; o.y = null; return (o.r = fn()); } if (!o.r) return o.r;
+  if (o.y == null) {
+    const y0 = Math.max(0, Math.floor(o.r.top - pad)), y1 = Math.min(H, Math.ceil((o.r.bot ?? o.r.top + o.r.h) + pad)); if (y1 - y0 < 2) return (o.r = fn()); o.c ||= document.createElement('canvas'); o.c.width = W; o.c.height = y1 - y0; const x = o.c.getContext('2d'), keep = ctx; x.translate(0, -y0); ctx = x; try { fn(); } finally { ctx = keep; } o.y = y0;
+  }
+  ctx.drawImage(o.c, 0, o.y); return o.r;
+}
 function drawMark(W, H, u) { if (!plan().pro) { ctx.save(); const fs = u * .03; ctx.font = `900 ${fs}px ${FONT}`; ctx.textAlign = 'right'; ctx.textBaseline = 'bottom'; ctx.fillStyle = 'rgba(255,255,255,.7)'; ctx.shadowColor = 'rgba(0,0,0,.6)'; ctx.shadowBlur = fs * .3; ctx.fillText('houlala.win', W - u * .035, H - u * .035 - (S.fx.progress ? u * .015 : 0)); ctx.restore(); } }
 function drawTitle(ot, u, W, H) {
   const Tt = S.title; if (!Tt.text.trim()) return;
@@ -696,6 +711,8 @@ function drawTitle(ot, u, W, H) {
   const P = S.pk, safe = safeOn(W, H), hook = P.on && P.hook, big = 1 + .16 * HLK.LV[P.lv], hz = hook ? 1 + (big - 1) * (1 - smooth((ot - 2.6) / .4)) : 1;
   const size = u * .095 * Tt.size, maxW = W * (safe ? HLK.AVOID.title : .84) / (hook ? big : 1), acc = S.accent, darkTxt = lum(acc) > 150, cyOf = (h) => (safe ? HLK.fitY(H * Tt.y, h * hz, H) : H * Tt.y);
   const put = (txt, o) => { o = { cx: W / 2, size, weight: 900, maxW, alpha, scale: hz, ...o }; return drawText(ctx, txt, { ...o, cy: cyOf(textBox(ctx, txt, o).h) }); };
+  const live = Tt.style === 'typing' ? (ot < 9 ? ot : Math.floor(ot * 2) % 2) : Tt.style === 'news' ? Math.min(ot, .36) : 0, key = JSON.stringify([W, H, Tt, acc, P.on, P.hook, P.safe, P.lv, fontRev, hz.toFixed(4), alpha.toFixed(3), live, exporting || playing]);
+  const r = layer('title', key, H, W, u * .13, () => {
   let r;
   switch (Tt.style) {
     case 'yellow': r = put(Tt.text, { fill: '#FFE100', hl: acc === '#FFE100' || acc === '#FFD400' ? '#fff' : acc, stroke: '#000', sw: .24, lh: 1.22 }); break;
@@ -720,6 +737,7 @@ function drawTitle(ot, u, W, H) {
     case 'gradient': { const h = textBox(ctx, Tt.text, { size: size * 1.05, weight: 900, maxW, lh: 1.2 }).h, cy = cyOf(h), g = ctx.createLinearGradient(0, cy - size, 0, cy + size); g.addColorStop(0, '#fff'); g.addColorStop(1, acc === '#FFFFFF' ? '#FFD400' : acc); r = put(Tt.text, { size: size * 1.05, fill: g, hl: '#fff', stroke: 'rgba(0,0,0,.85)', sw: .2, lh: 1.2 }); break; }
     default: r = put(Tt.text, { fill: darkTxt ? '#111' : '#fff', hl: darkTxt ? '#E8322C' : '#FFE100', box: acc, lh: 1.36 });
   }
+  return r; });
   if (Tt.sticker && r) {
     const bob = Math.sin(ot * 6) * u * .01, s = size * 1.05;
     ctx.save(); ctx.globalAlpha = alpha; ctx.font = `${s}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
@@ -1929,7 +1947,8 @@ const exportEta = (q = S.q, sec = total / S.speed) => { const f = +lsGet(fpsKey(
    j：{ state:'run'|'done'|'fail'|'cancel', p, eta, fps, blob, W, H, dur, took, label, why } */
 function startJob(q = S.q, opt = {}) {
   const st = JSON.parse(JSON.stringify({ ...S, q })), map = new Map(), cl = clips.map((c) => { const x = { ...c, cuts: c.cuts.map((y) => ({ ...y })), thumbs: [] }; map.set(c, x); return x; }), t = timeline(cl, st), [W, H] = outSize(q);
-  const cv2 = mkCanvas(), ba2 = mkCanvas(), wk2 = mkCanvas(), rd = needRead(st); cv2.width = W; cv2.height = H; wk2._read = rd;
+  if (opt.bench) { if (st.filter === 'none') st.filter = 'bright'; st.fx.kenburns = true; } // 試跑時加上常見的濾鏡和推近，估的時間才準
+  const cv2 = mkCanvas(), ba2 = mkCanvas(), wk2 = mkCanvas(), rd = needRead(st); cv2._direct = (opt.path || lsGet('hl:path')) === 'd'; cv2.width = W; cv2.height = H; wk2._read = rd;
   const j = { id: uid(), sig: exportSig(), q, W, H, st, sg: t.segs, len: t.total, dur: t.total / st.speed, music: musicBuf, voice: {}, state: 'run', p: 0, eta: null, fps: 0, bg: !!opt.bg, bench: opt.bench || 0, t0: performance.now(), mem: !!opt.mem, blob: null, err: null, stop: false };
   j.v = [st, cl, t.segs, t.bounds, t.vtotal, t.total, 0, 0, false, null, new Map(), true, false, 'clips', null, null, '', -1, null, -1, false, cv2, cv2.getContext('2d'), wk2, wk2.getContext('2d', rd ? { willReadFrequently: true } : undefined), ba2, ba2.getContext('2d'), outroImg, musicBuf];
   j.ev = inside(j, () => sfxEvents()); j.duck = st.pk.on && st.pk.duck ? inside(j, () => pkPlan().duck) : null; j.cancel = () => { if (j.state === 'run') { j.stop = true; j.wake?.(); } };
@@ -1955,14 +1974,14 @@ async function runJob(j) {
     aud = await audioEnc(j, muxer); for (let b0 = 0; b0 < dur - 1e-6; b0 += 10) { while (!j.stop && !j.err && b0 > vt + 20) await new Promise((r) => wakes.push(r)); if (j.stop || j.err) return; const b1 = Math.min(dur, b0 + 10); await aud.push(await mixBlock(j, b0, b1), b0); }
     await aud.end();
   })(); audio?.catch((e) => { j.err = j.err || e; });
-  let t0 = 0, slice = performance.now(), hook = 0;
+  let t0 = 0, slice = performance.now(), hook = 0, used = N;
   try {
     for (let k = 0; k < N; k++) {
       stopped(); if (k === 10) t0 = performance.now(); // 前幾格要暖機，不列入速度計算
       const outT = k / FPS, T = Math.min(j.len - 1e-4, outT * sp); vt = outT;
       const at = inside(j, () => { pos = T; return isOutroAt(T) ? null : toSrc(T); });
       if (!at) {
-        if (!outro) { outro = true; inside(j, () => { if (bounds.length && last >= 0) transCache.set(vtotal.toFixed(2), copyCanvas(baseC)); outroBg = copyCanvas(work); frameOverride = null; exportSt = null; inOutro = true; }); await closeGen(); }
+        if (!outro) { outro = true; inside(j, () => { if (work._skip && cur) { frameOverride = { img: cur, rot: genClip.vd.rot }; lastWorkKey = ''; drawWork(); } if (bounds.length && last >= 0) transCache.set(vtotal.toFixed(2), copyCanvas(baseC)); outroBg = copyCanvas(work); frameOverride = null; exportSt = null; inOutro = true; }); await closeGen(); }
       } else {
         if (at.i !== last) {
           const prev = j.sg[last]; inside(j, () => { const b = bounds.find((x) => Math.abs(x - at.sg.t0) < .01); if (last >= 0 && b != null) transCache.set(b.toFixed(2), copyCanvas(baseC)); curSeg = at.i; setWork(); });
@@ -1989,8 +2008,9 @@ async function runJob(j) {
       const n = performance.now();
       if (n - slice > (playing ? 14 : 25)) { await tick(); slice = performance.now(); } // 邊播預覽邊匯出：每 14 毫秒讓一次，預覽照樣會動
       if (n - hook > 200 && k > 12) { hook = n; j.p = (k + 1) / N; j.fps = (k - 10) / Math.max(.001, (n - t0) / 1000); j.eta = (N - k) / j.fps + .5; if (!j.bench) jobEvt(j); }
+      if (j.bench && k > 15 && n - t0 > 800) { used = k + 1; break; } // 試跑最多不到 1 秒
     }
-    vt = Infinity; j.wake(); await venc.flush(); stopped(); j.fps = Math.max(1, N - 10) / Math.max(.001, (performance.now() - (t0 || j.t0)) / 1000);
+    vt = Infinity; j.wake(); await venc.flush(); stopped(); j.fps = Math.max(1, used - 10) / Math.max(.001, (performance.now() - (t0 || j.t0)) / 1000);
     if (j.bench) return {};
     await audio; stopped(); muxer.finalize(); const blob = await file.close(); if (!blob.size) throw new Error('匯出的檔案是空的');
     if (N > 60) lsSet(fpsKey(j.q), j.fps.toFixed(1));
@@ -2014,7 +2034,11 @@ async function sweepExports(keep) {
   try { const d = await (await navigator.storage.getDirectory()).getDirectoryHandle('exports'), names = []; for await (const [n] of d.entries()) names.push(n); names.sort(); for (const n of names.slice(0, -2)) if (n !== keep) await d.removeEntry(n).catch(() => {}); } catch (e) {}
 }
 // 量一下這台裝置的匯出速度（試跑 45 格，不存檔），用來在開始前告訴使用者大約要多久
-async function benchExport(q = S.q) { if (job?.state === 'run') return job.fps || null; const j = startJob(q, { bench: 45 }); await j.done; if (j.state !== 'done') return null; lsSet(fpsKey(q), j.fps.toFixed(1)); return j.fps; }
+// 兩種畫法各試跑一次（中間畫布、直接畫到成片），之後用比較快的那一種
+async function benchExport(q = S.q) {
+  if (job?.state === 'run') return job.fps || null; const run = async (path) => { const j = startJob(q, { bench: 45, path }); await j.done; return j.state === 'done' ? j.fps : 0; };
+  const w = await run('w'), d = w ? await run('d') : 0; if (!w) return null; lsSet('hl:path', d > w * 1.05 ? 'd' : 'w'); lsSet(fpsKey(q), Math.max(w, d).toFixed(1)); return Math.max(w, d);
+}
 // ---- 背景先匯出：停下操作 2 秒後開始；設定改了就取消重做 ----
 let bgWhy = '';
 async function bgAllowed() {

@@ -1,7 +1,8 @@
 // 在真的瀏覽器量「選好影片 → 成片可以下載」的秒數（只印秒數與長度，不印字幕內容）
-// 用法：node run.mjs chrome|safari <影片> <次數> [網址]
+// 用法：node run.mjs chrome|safari <影片> <次數> [網址] [q720]
+// q720：選影片前先改成 720p（量「更快的選項」要多久）
 import fs from 'node:fs'; import { spawn } from 'node:child_process'; import os from 'node:os';
-const [, , kind, FILE, N = '1', URL0 = 'https://edit.houlala.win/app/?perf=1'] = process.argv, wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const [, , kind, FILE, N = '1', U = '', MODE = ''] = process.argv, URL0 = U || 'https://edit.houlala.win/app/?perf=1', wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const READ = `const A=window.HLApp,j=A&&A.job; return JSON.stringify({d:window.HLAuto&&HLAuto.data,step:(document.querySelector('#auStep')||{}).textContent,prog:!document.querySelector('#auProg').hidden,done:!document.querySelector('#auDone').hidden,note:document.querySelector('#auIdleNote').textContent,tip:document.querySelector('#auTip').hidden?'':document.querySelector('#auTipTxt').textContent,job:j&&{st:j.state,W:j.W,H:j.H,fps:Math.round(j.fps||0),took:j.took,size:j.blob&&j.blob.size,label:j.label,why:j.why},fresh:!!(A&&A.jobFresh()),out:A?A.total/A.S.speed:0,src:A&&A.clips[0]?A.clips[0].dur:0,subs:A?A.S.subs.length:0,playing:A&&A.playing,errs:window.__errs||[]})`;
 const CAPS = `return JSON.stringify({ua:navigator.userAgent,cores:navigator.hardwareConcurrency,gpu:(()=>{try{const g=document.createElement('canvas').getContext('webgl'),e=g.getExtension('WEBGL_debug_renderer_info');return g.getParameter(e?e.UNMASKED_RENDERER_WEBGL:g.RENDERER)}catch(e){return String(e)}})(),filter:'filter' in CanvasRenderingContext2D.prototype,aenc:typeof AudioEncoder,venc:typeof VideoEncoder,webgpu:!!navigator.gpu,opfs:!!(navigator.storage&&navigator.storage.getDirectory)})`;
 // 這台主機光是編碼 1080×1920 每秒幾格（不含剪輯），用來判斷慢在哪裡
@@ -22,12 +23,12 @@ async function safari() {
 const drv = await (kind === 'safari' ? safari() : chrome()); console.log('主機', os.cpus()[0].model, os.cpus().length, '核心', Math.round(os.totalmem() / 2 ** 30), 'GB', os.release());
 try {
   for (let k = 1; k <= +N; k++) await drv.run(async (d) => {
-    if (k === 1) { console.log('環境', await d.js(CAPS)); await d.js(BENCH); let r = null; for (let i = 0; i < 60 && !r; i++) { await wait(500); r = await d.js('return window.__bench||null'); } console.log('純編碼速度', r); } const t0 = Date.now(); await d.file(); let s, tip = '', shot = 0, seen = 0;
+    if (k === 1) { console.log('環境', await d.js(CAPS)); await d.js(BENCH); let r = null; for (let i = 0; i < 60 && !r; i++) { await wait(500); r = await d.js('return window.__bench||null'); } console.log('純編碼速度', r); } if (MODE === 'q720') await d.js('HLApp.S.q = 720; HLApp.S.qPicked = true; HLApp.syncUI();'); const t0 = Date.now(); await d.file(); let s, tip = '', shot = 0, seen = 0;
     for (;;) { await wait(400); s = JSON.parse(await d.js(READ)); if (s.tip && s.tip !== tip) { tip = s.tip; console.log(`  ${((Date.now() - t0) / 1000).toFixed(1)}s 提示：${tip}`); } if (s.done && !shot) { shot = 1; await wait(1200); await d.shot(`shot-${kind}-${k}.png`); }
       if (s.prog || s.done) seen = 1; if (s.fresh || (seen && !s.prog && s.note) || Date.now() - t0 > 400e3) break; }
     const x = s.d || {}, v = (n) => (x[n] == null ? '-' : (x[n] / 1000).toFixed(1));
     console.log(`#${k} ${s.fresh ? '完成' : '沒有完成'} 總計 ${v('total')} 秒｜匯入 ${v('import')}・聲音 ${v('audio')}・辨識 ${v('asr')}・分析 ${v('plan')}・套用 ${v('style')}・看到成片 ${v('preview')}・匯出 ${v('export')}（每秒 ${s.job?.fps} 格）｜原片 ${s.src.toFixed(1)} → ${s.out.toFixed(1)} 秒・字幕 ${s.subs} 句｜${s.job ? `${s.job.W}×${s.job.H} ${(s.job.size / 1048576 || 0).toFixed(1)} MB ${s.job.label || s.job.why || ''}` : ''} ${s.note} ${s.errs.length ? '錯誤 ' + JSON.stringify(s.errs) : ''}`);
-    if (k === 1 && s.fresh) { await d.save(`out-${kind}.mp4`); console.log('存檔', fs.statSync(`out-${kind}.mp4`).size); }
+    if (k === 1 && s.fresh) { const o = `out-${kind}-${s.job.W}.mp4`; await d.save(o); console.log('存檔', o, fs.statSync(o).size); }
   });
 } catch (e) { console.log('驅動程式錯誤', e.message); } finally { await drv.close(); }
 process.exit(0);
