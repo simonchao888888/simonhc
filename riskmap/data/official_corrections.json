@@ -1178,5 +1178,2227 @@
   "reason": "同為 2015-09-27 上午、台南市東區大同路，起火原因同為縱火；報導寫一人重傷命危，消防署紀錄 1 人死亡",
   "checked": "2026-12-23",
   "by": "新聞搜尋排程第 55 次（一次完成版）"
+ },
+ "nfa-B24I20B1": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "ETtoday 寫鳳山區新安街一棟透天建物凌晨起火，一家五口送醫，屋內一名少年死亡、另一名少年當時仍在急救；消防署資料記 2 人死亡，起火原因報導時未定，電氣是依消防署。同一晚鳳山另有一場火警，與這一筆無關。",
+  "src": [
+   [
+    "ETtoday",
+    "（ETtoday：鳳山新安街透天厝火警一家五口送醫報導）",
+    "https://www.ettoday.net/news/20240920/2820222.htm",
+    "2024-09-20"
+   ]
+  ],
+  "reason": "2024-09-20、鳳山區新安街相符；報導寫 1 死 1 命危，消防署為 2 死，路名與日期都對得上。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-B24K07A1": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "TVBS 寫三民區鼎中路一棟民宅凌晨起火，一家四口與來訪的親友共五人死亡；報導沒有寫起火原因，電氣是依消防署資料。",
+  "src": [
+   [
+    "TVBS新聞網",
+    "（TVBS：三民區鼎中路民宅火警五人死亡報導）",
+    "https://news.tvbs.com.tw/local/2679404",
+    "2024-11-08"
+   ]
+  ],
+  "reason": "2024-11-07、三民區鼎中路、5 人死亡，全部相符。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-E24D11O1": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "自由時報寫大雅區雅楓街一處透天住宅，因房屋點交糾紛遭人潑灑汽油縱火，三人死亡、一人受傷送醫。",
+  "src": [
+   [
+    "自由時報",
+    "（自由時報：大雅雅楓街透天住宅點交糾紛縱火報導）",
+    "https://news.ltn.com.tw/news/society/breakingnews/4638155",
+    "2024-04-11"
+   ]
+  ],
+  "reason": "2024-04-11、大雅區雅楓街、縱火、3 人死亡，全部相符。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-G24A25O1": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "TVBS 寫新營區中正路一處三層樓民宅起火，屋內母子兩人送醫不治，女兒仍在急救；消防署資料記 3 人死亡，起火原因報導時未定，電氣是依消防署。",
+  "src": [
+   [
+    "TVBS新聞網",
+    "（TVBS：新營中正路民宅火警報導）",
+    "https://news.tvbs.com.tw/local/2378392",
+    "2024-01-25"
+   ]
+  ],
+  "reason": "2024-01-25、新營區中正路相符；報導寫 2 死 1 急救，消防署為 3 死。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-G24B23S2": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "ETtoday 寫中西區開山路巷內一處磚造平房民宅起火，同住的母子兩人死亡；報導時原因待查，遺留火種是依消防署資料。",
+  "src": [
+   [
+    "ETtoday",
+    "（ETtoday：台南中西區開山路民宅火警報導）",
+    "https://www.ettoday.net/news/20240223/2688187.htm",
+    "2024-02-23"
+   ]
+  ],
+  "reason": "2024-02-23、中西區開山路、2 人死亡，全部相符。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-G24H13C1": {
+  "building_use": "mixed",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "中央社寫六甲區珊瑚路一棟民宅起火，屋內開設農機行，一家五口受困後死亡；報導時原因待查，電氣是依消防署資料。",
+  "src": [
+   [
+    "中央社",
+    "（中央社：六甲珊瑚路農機行民宅火警五人死亡報導）",
+    "https://www.cna.com.tw/news/asoc/202408130034.aspx",
+    "2024-08-13"
+   ]
+  ],
+  "reason": "2024-08-13、六甲區珊瑚路、5 人死亡，全部相符；中央社同時寫「民宅」與「農機行」，屬店面兼住家。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-H24F13D1": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "中時寫土城區延壽路巷內一棟公寓住宅起火並延燒到頂樓，三人死亡，疑似客廳充電中的鋰電池爆炸引起；消防署資料記為電氣。",
+  "src": [
+   [
+    "中時新聞網",
+    "（中時：土城延壽路公寓住宅火警三人死亡報導）",
+    "https://www.chinatimes.com/realtimenews/20240613001039-260402",
+    "2024-06-13"
+   ]
+  ],
+  "reason": "2024-06-13、土城區延壽路、3 人死亡，全部相符。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-H24G01L1": {
+  "building_use": "mixed",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "ETtoday 寫三重區光明路巷內一棟透天厝起火，一樓出租開餐廳、樓上自住；兩名受困者救出後恢復心跳，刊出時仍在急救，還沒有人死亡。死亡人數與電氣起火都依消防署資料。",
+  "src": [
+   [
+    "ETtoday",
+    "（ETtoday：三重光明路透天厝火警兩人命危報導）",
+    "https://www.ettoday.net/news/20240701/2768363.htm",
+    "2024-07-01"
+   ]
+  ],
+  "reason": "2024-07-01、三重區光明路相符，受困命危 2 人與消防署 2 死人數一致；報導刊出時尚未宣告死亡。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-I24B10Q1": {
+  "building_use": "mixed",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "自由時報寫大園區中山北路一棟透天厝起火，一樓是夾娃娃機店、樓上有人租住，三名外籍移工死亡；報導沒有寫起火原因，電氣是依消防署資料。",
+  "src": [
+   [
+    "自由時報",
+    "（自由時報：大園中山北路透天厝火警三人死亡報導）",
+    "https://news.ltn.com.tw/news/society/breakingnews/4576942",
+    "2024-02-10"
+   ]
+  ],
+  "reason": "2024-02-10、大園區中山北路、3 人死亡，全部相符。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-I24C28B1": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "中時寫八德區介壽路二段巷內一處住宅起火，三名住戶一度無呼吸心跳，送醫後恢復；刊出時沒有人死亡。死亡人數 3 人與起火原因都依消防署資料。",
+  "src": [
+   [
+    "中時新聞網",
+    "（中時：八德介壽路住宅火警三名住戶命危報導）",
+    "https://www.chinatimes.com/realtimenews/20240328000923-260402",
+    "2024-03-28"
+   ]
+  ],
+  "reason": "2024-03-28、八德區介壽路二段相符，報導的 3 名命危住戶與消防署 3 死人數一致；報導刊出時尚無人死亡。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-P24E07V1": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "中央社寫太保市民生路附近一處民宅起火，母親與兩名子女共三人死亡、一人燒燙傷；報導時原因調查中，玩火是依消防署資料。",
+  "src": [
+   [
+    "中央社",
+    "（中央社：太保民生路民宅火警三人死亡報導）",
+    "https://www.cna.com.tw/news/asoc/202405080021.aspx",
+    "2024-05-08"
+   ]
+  ],
+  "reason": "報導刊於 2024-05-08 上午，與消防署的 05-07 相差一天內；太保市民生路、3 人死亡相符。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-S24J03H1": {
+  "building_use": "non_residential",
+  "space_type": "non_residential",
+  "residential_relevance": "not_residential",
+  "caveat": "ETtoday 寫東港鎮安泰醫院機房起火，濃煙影響病房大樓，檢方相驗後死亡人數由九人下修為八人；起火的是醫院，不是住宅。報導沒有寫路名，路名依消防署資料。",
+  "src": [
+   [
+    "ETtoday",
+    "（ETtoday：東港安泰醫院火警死亡人數下修報導）",
+    "https://www.ettoday.net/news/20241004/2829157.htm",
+    "2024-10-04"
+   ]
+  ],
+  "reason": "2024-10-03、東港鎮、8 人死亡相符；中正路一段的八死火警就是安泰醫院這一場。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-U24A24P1": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "自由時報寫新城鄉嘉里一帶一棟鐵皮加蓋的兩層民宅起火，屋主自住並分租房間；兩名幼童死亡、兩名長者重傷。報導寫的路名是嘉里四路，消防署資料記為嘉里四街；玩火是依消防署資料。",
+  "src": [
+   [
+    "自由時報",
+    "（自由時報：花蓮新城民宅火警兩名幼童死亡報導）",
+    "https://news.ltn.com.tw/news/Hualien/breakingnews/4562168",
+    "2024-01-24"
+   ]
+  ],
+  "reason": "2024-01-24、新城鄉、2 人死亡相符，路名只差「路／街」，同日同鄉沒有另一場兩死火警。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-A23L01J1": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "TVBS 寫萬華區中華路二段南機場國宅一處分租套房起火，一名男住戶死亡、兩人受傷送醫；消防署資料記 2 人死亡，菸蒂也是依消防署。",
+  "src": [
+   [
+    "TVBS新聞網",
+    "（TVBS：萬華南機場國宅火警報導）",
+    "https://news.tvbs.com.tw/local/2322049",
+    "2023-12-01"
+   ]
+  ],
+  "reason": "2023-12-01、萬華區中華路二段相符；報導當天寫 1 死 2 傷，消防署為 2 死。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-E23A06D2": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "中央社寫大里區東南路一處透天住宅凌晨起火，三代同堂的五人死亡，屋主因涉放火罪嫌遭羈押；縱火是消防署的分類，報導時案件還在偵辦。",
+  "src": [
+   [
+    "中央社",
+    "（中央社：大里東南路透天住宅火警五人死亡報導）",
+    "https://www.cna.com.tw/news/asoc/202301070019.aspx",
+    "2023-01-07"
+   ]
+  ],
+  "reason": "2023-01-06、大里區東南路、5 人死亡，全部相符。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-E23A21Q5": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "ETtoday 寫大雅區永和路一戶民宅在除夕當天起火，一人當場死亡，另一人送醫八天後不治，另有兩人嗆傷；報導沒有寫起火原因，菸蒂是依消防署資料。",
+  "src": [
+   [
+    "ETtoday",
+    "（ETtoday：大雅永和路民宅除夕火警兩人死亡報導）",
+    "https://www.ettoday.net/news/20230129/2429595.htm",
+    "2023-01-29"
+   ]
+  ],
+  "reason": "除夕即 2023-01-21，大雅區永和路、2 人死亡，全部相符。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-E23C04C1": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "中央社寫后里區智生路一處透天厝凌晨起火，屋內住著三代同堂的一家人，三人送醫不治、一人受傷；報導時原因待查，菸蒂是依消防署資料。",
+  "src": [
+   [
+    "中央社",
+    "（中央社：后里智生路透天厝火警三人不治報導）",
+    "https://www.cna.com.tw/news/asoc/202303040014.aspx",
+    "2023-03-04"
+   ]
+  ],
+  "reason": "2023-03-04、后里區智生路、3 人死亡，全部相符。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-E23K03C1": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "ETtoday 寫太平區中山路一處住宅起火，屋內夫妻兩人死亡；報導時原因待釐清，路段的段別與電氣起火依消防署資料。",
+  "src": [
+   [
+    "ETtoday",
+    "（ETtoday：太平中山路住宅火警夫妻死亡報導）",
+    "https://www.ettoday.net/news/20231103/2615365.htm",
+    "2023-11-03"
+   ]
+  ],
+  "reason": "2023-11-03、太平區中山路、2 人死亡，全部相符。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-H23D19X1": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "中央社寫淡水區淡海路巷內一處公寓深夜起火，同住的一家八口中有四人死亡，調查方向以神明桌起火可能性較大；消防署資料記為電氣。",
+  "src": [
+   [
+    "中央社",
+    "（中央社：淡水淡海路公寓火警四人死亡報導）",
+    "https://www.cna.com.tw/news/asoc/202304200237.aspx",
+    "2023-04-20"
+   ]
+  ],
+  "reason": "報導寫前一晚約 11 時起火，即 2023-04-19；淡水區淡海路、4 人死亡，全部相符。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-I23G02J1": {
+  "building_use": "non_residential",
+  "space_type": "non_residential",
+  "residential_relevance": "not_residential",
+  "caveat": "ETtoday 寫楊梅區中興紡織廠的廠房上午起火，兩人死亡；起火的是工廠，不是住宅。報導沒有寫路名，路名與起火原因依消防署資料。",
+  "src": [
+   [
+    "ETtoday",
+    "（ETtoday：楊梅中興紡織廠火警兩人死亡報導）",
+    "https://www.ettoday.net/news/20230703/2532562.htm",
+    "2023-07-03"
+   ]
+  ],
+  "reason": "2023-07-02、楊梅區、2 人死亡相符，同日楊梅沒有另一場兩死火警。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-K23K28C1": {
+  "building_use": "mixed",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "中央社寫頭份市中華路一棟三層樓民宅凌晨起火，平日由屋主經營越南小吃店，樓上住著屋主一家與外籍租客，共五人死亡；中時當天也寫是住宅。起火原因報導時待查，遺留火種是依消防署資料。",
+  "src": [
+   [
+    "中央社",
+    "（中央社：頭份中華路小吃店民宅火警五人死亡報導）",
+    "https://www.cna.com.tw/news/asoc/202311280010.aspx",
+    "2023-11-28"
+   ],
+   [
+    "中時新聞網",
+    "（中時：頭份中華路住宅火警五人死亡報導）",
+    "https://www.chinatimes.com/realtimenews/20231128002355-260402",
+    "2023-11-28"
+   ]
+  ],
+  "reason": "2023-11-28、頭份市中華路、5 人死亡，全部相符。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-M23D25G1": {
+  "building_use": "non_residential",
+  "space_type": "non_residential",
+  "residential_relevance": "not_residential",
+  "caveat": "ETtoday 當天寫北斗鎮四海路一段的聯華食品廠起火，九人無生命跡象；中央社隔年寫彰化廠油炸鍋溫控故障起火，造成九人死亡。起火的是工廠，不是住宅。",
+  "src": [
+   [
+    "中央社",
+    "（中央社：聯華食品彰化廠火警起訴報導）",
+    "https://www.cna.com.tw/news/asoc/202401040183.aspx",
+    "2024-01-04"
+   ],
+   [
+    "ETtoday",
+    "（ETtoday：北斗聯華食品廠火警報導）",
+    "https://www.ettoday.net/news/20230425/2485740.htm",
+    "2023-04-25"
+   ]
+  ],
+  "reason": "2023-04-25、北斗鎮四海路一段、9 人死亡，全部相符。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-S23I22R1": {
+  "building_use": "non_residential",
+  "space_type": "non_residential",
+  "residential_relevance": "not_residential",
+  "caveat": "ETtoday 寫屏東科技園區內明揚國際公司的工廠爆炸起火，員工與消防員共十人死亡、逾百人受傷；起火的是工廠，不是住宅。報導沒有寫路名，路名依消防署資料。",
+  "src": [
+   [
+    "ETtoday",
+    "（ETtoday：屏東明揚工廠大火原因調查報導）",
+    "https://www.ettoday.net/news/20240130/2674286.htm",
+    "2024-01-30"
+   ]
+  ],
+  "reason": "2023-09-22、屏東、10 人死亡相符；當天屏東只有這一場十死火警。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-T23G24Q2": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "自由時報寫礁溪鄉興農路一間鐵皮屋先起火，延燒到緊鄰的三層樓民宅，在民宅裡的母子兩人送醫不治；起火處是隔壁鐵皮屋，死者所在的是住宅。起火原因報導時仍在查。",
+  "src": [
+   [
+    "自由時報",
+    "（自由時報：礁溪興農路鐵皮屋延燒民宅兩人死亡報導）",
+    "https://news.ltn.com.tw/news/society/breakingnews/4374637",
+    "2023-07-25"
+   ]
+  ],
+  "reason": "事件日 2023-07-24、礁溪鄉興農路、2 人死亡，全部相符。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-B22F10G1": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "自由時報寫岡山區民族路一棟透天住宅清晨起火，一名年長婦人死亡，另一名年長男住戶燒燙傷，當時沒有生命危險；消防署資料記 2 人死亡，電氣起火也依消防署。",
+  "src": [
+   [
+    "自由時報",
+    "（自由時報：岡山民族路透天住宅火警報導）",
+    "https://news.ltn.com.tw/news/society/breakingnews/3955490/",
+    "2022-06-10"
+   ]
+  ],
+  "reason": "2022-06-10、岡山區民族路相符；報導當天寫 1 死 1 傷，消防署為 2 死。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-B22I10G1": {
+  "building_use": "mixed",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "中時寫鳳山區建國路一處住宅早上起火，一樓是販賣電池的店面，屋主夫妻平時住在裡面，兩人送醫不治；起火原因報導寫為電器短路，路段的段別依消防署資料。",
+  "src": [
+   [
+    "中時新聞網",
+    "（中時：鳳山建國路電池行住宅火警夫妻死亡報導）",
+    "https://www.chinatimes.com/realtimenews/20220910001665-260402",
+    "2022-09-10"
+   ]
+  ],
+  "reason": "2022-09-10、鳳山區建國路、電氣、2 人死亡，全部相符。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-B22L07D1": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "中時寫前鎮區崗山中街一棟透天住宅起火，一名來訪的女子送醫不治，疑似一樓神明廳附近雜物起火；消防署資料記 2 人死亡、原因為電氣。",
+  "src": [
+   [
+    "中時新聞網",
+    "（中時：前鎮崗山中街透天住宅火警報導）",
+    "https://www.chinatimes.com/realtimenews/20221207001001-260402",
+    "2022-12-07"
+   ]
+  ],
+  "reason": "2022-12-07、前鎮區崗山中街相符；報導當天寫 1 死，消防署為 2 死。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-E22C06Q1": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "ETtoday 寫中區興中街一棟七層樓的舊飯店改成的出租套房大樓起火，六人死亡、六人受傷；報導時原因待釐清，縱火是依消防署資料。",
+  "src": [
+   [
+    "ETtoday",
+    "（ETtoday：台中興中街出租套房大樓火警報導）",
+    "https://www.ettoday.net/news/20220306/2202558.htm",
+    "2022-03-06"
+   ]
+  ],
+  "reason": "2022-03-06、中區興中街、6 人死亡，全部相符。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-E22F21V1": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "中時寫南區復興路與民生路口一帶一棟三層樓民宅深夜起火，兩人死亡、另兩人受傷；報導時原因待釐清，路段的段別與電氣起火依消防署資料。",
+  "src": [
+   [
+    "中時新聞網",
+    "（中時：台中南區復興路民宅火警兩人死亡報導）",
+    "https://www.chinatimes.com/realtimenews/20220622000981-260402",
+    "2022-06-22"
+   ]
+  ],
+  "reason": "2022-06-21 深夜、南區復興路、2 人死亡，全部相符。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-E22L29T2": {
+  "building_use": "non_residential",
+  "space_type": "non_residential",
+  "residential_relevance": "not_residential",
+  "caveat": "中央社寫豐原區東洲路一處工廠（文中也稱倉庫）晚間起火，不排除電焊火花引燃油漆溶劑揮發氣體，四人死亡；起火的是工廠，不是住宅。",
+  "src": [
+   [
+    "中央社",
+    "（中央社：豐原東洲路工廠火警四人死亡報導）",
+    "https://www.cna.com.tw/news/asoc/202212300092.aspx",
+    "2022-12-30"
+   ]
+  ],
+  "reason": "2022-12-29、豐原區東洲路、4 人死亡、施工起火，全部相符。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-G22I11R1": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "自由時報寫永康區復國一路巷內一棟三層樓民宅傍晚起火，祖孫三人死亡，疑似延長線起火；消防署資料記為電氣。",
+  "src": [
+   [
+    "自由時報",
+    "（自由時報：永康復國一路民宅火警祖孫死亡報導）",
+    "https://news.ltn.com.tw/news/society/breakingnews/4054915",
+    "2022-09-11"
+   ]
+  ],
+  "reason": "2022-09-11、永康區復國一路、3 人死亡、電氣，全部相符。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-H22A08K1": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "中時寫淡水區清水街一棟公寓的住家起火，同住的年長夫妻兩人送醫後死亡，家屬懷疑是老舊電器；消防署資料記為電氣。",
+  "src": [
+   [
+    "中時新聞網",
+    "（中時：淡水清水街公寓火警夫妻死亡報導）",
+    "https://www.chinatimes.com/realtimenews/20220108003339-260402",
+    "2022-01-08"
+   ]
+  ],
+  "reason": "2022-01-08、淡水區清水街、2 人死亡，全部相符。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-H22F29A1": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "自由時報寫三重區大同南路一棟透天民宅凌晨起火，一家三人命危送醫；中時九天後寫同一場民宅火警最後造成三人死亡。起火原因報導時待查，電氣是依消防署資料。",
+  "src": [
+   [
+    "自由時報",
+    "（自由時報：三重大同南路透天民宅火警報導）",
+    "https://news.ltn.com.tw/news/society/breakingnews/3975293",
+    "2022-06-29"
+   ],
+   [
+    "中時新聞網",
+    "（中時：三重民宅火警三人死亡後續報導）",
+    "https://www.chinatimes.com/realtimenews/20220708003090-263201",
+    "2022-07-08"
+   ]
+  ],
+  "reason": "2022-06-29、三重區大同南路、3 人死亡，全部相符。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-I22A17F1": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "自由時報寫大園區大觀路巷內一棟平房民宅清晨起火，同住的年長夫妻兩人死亡，疑似電線走火；消防署資料記為電氣。",
+  "src": [
+   [
+    "自由時報",
+    "（自由時報：大園大觀路民宅火警夫妻死亡報導）",
+    "https://news.ltn.com.tw/news/society/breakingnews/3803205",
+    "2022-01-17"
+   ]
+  ],
+  "reason": "2022-01-17、大園區大觀路、2 人死亡、電氣，全部相符。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-I22I09X1": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "ETtoday 寫中壢區民權路二段巷內一棟出租套房深夜起火，火勢由一樓車庫往上竄，租住的母子兩人送醫不治；初判可能與電動自行車用延長線充電有關，消防署資料的原因記為「其他」。",
+  "src": [
+   [
+    "ETtoday",
+    "（ETtoday：中壢民權路出租套房火警母子死亡報導）",
+    "https://www.ettoday.net/news/20220910/2335068.htm",
+    "2022-09-10"
+   ]
+  ],
+  "reason": "2022-09-09 深夜、中壢區民權路二段、2 人死亡，全部相符。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-K22L03M2": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "中央社寫銅鑼鄉永樂路一棟透天民宅午後起火，屋內三人送醫不治；起火原因報導時待鑑識，消防署資料記為不明。",
+  "src": [
+   [
+    "中央社",
+    "（中央社：銅鑼永樂路民宅火警三人死亡報導）",
+    "https://www.cna.com.tw/news/asoc/202212035004.aspx",
+    "2022-12-03"
+   ]
+  ],
+  "reason": "2022-12-03、銅鑼鄉永樂路、3 人死亡，全部相符。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-O22C02A1": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "中時寫古坑鄉桂林村一棟木磚造平房發生住宅火警，屋內的堂兄弟一人死亡、一人急救後恢復心跳；TVBS 隔天的報導人數相同。消防署資料記 2 人死亡、地點寫景水、原因為菸蒂，報導都沒有寫地名景水。",
+  "src": [
+   [
+    "中時新聞網",
+    "（中時：古坑桂林村平房住宅火警報導）",
+    "https://chinatimes.com/realtimenews/20220302001310-260503?chdtv=",
+    "2022-03-02"
+   ],
+   [
+    "TVBS新聞網",
+    "（TVBS：古坑平房民宅火警報導）",
+    "https://news.tvbs.com.tw/local/1730244",
+    "2022-03-03"
+   ]
+  ],
+  "reason": "2022-03-02、古坑鄉相符，當天古坑只有這一場死亡火警；報導寫 1 死 1 傷重，消防署為 2 死；報導的桂林村與消防署的「景水」沒有直接對上，用日期與鄉鎮判定。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-A21F25D1": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "自由時報寫萬華區西園路二段巷內一棟舊公寓的頂樓加蓋起火，兩名年長住戶死亡；報導時原因調查中，電氣是依消防署資料。",
+  "src": [
+   [
+    "自由時報",
+    "（自由時報：萬華西園路公寓頂樓加蓋火警報導）",
+    "https://news.ltn.com.tw/news/society/breakingnews/3581675",
+    "2021-06-25"
+   ]
+  ],
+  "reason": "2021-06-25、萬華區西園路二段、2 人死亡，全部相符。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-A21L03C2": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "自由時報寫台北市水源路一處社區大樓凌晨火警，一名男住戶死亡，同戶一名女子急救後恢復生命跡象，樓上另有一人不適；中央社當天的人數相同。兩則都沒有寫行政區。消防署資料記 2 人死亡，中正區與電氣起火都依消防署。",
+  "src": [
+   [
+    "自由時報",
+    "（自由時報：台北水源路社區大樓火警報導）",
+    "https://news.ltn.com.tw/news/society/breakingnews/3756385",
+    "2021-12-03"
+   ],
+   [
+    "中央社",
+    "（中央社：台北水源路大樓火警報導）",
+    "https://www.cna.com.tw/news/firstnews/202112030020.aspx",
+    "2021-12-03"
+   ]
+  ],
+  "reason": "2021-12-03、台北市水源路相符；報導當天寫 1 死 1 人急救後恢復，消防署為 2 死；行政區報導沒寫，以同日同路名判定。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-B21A15E1": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "中央社寫鳳山區五甲一路一棟透天厝凌晨起火，屋主一家三代四人死亡，其中一人隔天才宣告不治；初步不排除電線走火或其他人為疏失，消防署資料記為電氣。",
+  "src": [
+   [
+    "中央社",
+    "（中央社：鳳山五甲一路透天厝火警一家四人死亡報導）",
+    "https://www.cna.com.tw/news/firstnews/202101165003.aspx",
+    "2021-01-16"
+   ]
+  ],
+  "reason": "報導寫前一天凌晨起火，即 2021-01-15；鳳山區五甲一路、4 人死亡，全部相符。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-B21I14F1": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "自由時報寫前鎮區復興新巷一棟公寓民宅清晨起火，住在低樓層的夫妻中丈夫送醫不治、妻子恢復生命徵象但仍昏迷；消防署資料記 2 人死亡，電氣起火也依消防署。",
+  "src": [
+   [
+    "自由時報",
+    "（自由時報：前鎮復興新巷公寓火警報導）",
+    "https://news.ltn.com.tw/news/society/breakingnews/3670837",
+    "2021-09-14"
+   ]
+  ],
+  "reason": "2021-09-14、前鎮區復興新巷相符；報導當天寫 1 死 1 昏迷，消防署為 2 死。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-B21I19F1": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "自由時報寫鳥松區本館路一棟透天厝起火，三代同堂的一家人同住，一名男子不治、一名兒童在加護病房、一名長者燒燙傷；消防署資料記 2 人死亡，電氣起火也依消防署。",
+  "src": [
+   [
+    "自由時報",
+    "（自由時報：鳥松本館路透天厝火警報導）",
+    "https://news.ltn.com.tw/news/society/breakingnews/3676820",
+    "2021-09-19"
+   ]
+  ],
+  "reason": "2021-09-19、鳥松區本館路相符；報導當天寫 1 死 1 命危，消防署為 2 死。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-B21J14C1": {
+  "building_use": "mixed",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "中央社寫鹽埕區城中城大樓起火，四十六人死亡、四十一人受傷；這棟大樓原本是商場與辦公用途，後來低樓層廢棄，高樓層隔成住家與出租套房。報導沒有寫路名，路名與遺留火種依消防署資料。",
+  "src": [
+   [
+    "中央社",
+    "（中央社：高雄城中城大樓火警四十六人死亡報導）",
+    "https://www.cna.com.tw/news/firstnews/202110140355.aspx",
+    "2021-10-14"
+   ]
+  ],
+  "reason": "2021-10-14、鹽埕區、46 人死亡，全部相符，就是城中城大樓火警。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-E21C27C2": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "中央社寫清水區清水街一棟分層出租的透天民宅起火，租住的母子兩人死亡；報導時原因待查，菸蒂是依消防署資料。",
+  "src": [
+   [
+    "中央社",
+    "（中央社：清水街出租透天厝火警母子死亡報導）",
+    "https://www.cna.com.tw/news/asoc/202103270026.aspx",
+    "2021-03-27"
+   ]
+  ],
+  "reason": "2021-03-27、清水區清水街、2 人死亡，全部相符。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-E21D18X1": {
+  "building_use": "mixed",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "中央社寫中華路二段一處住宅晚間起火，建物一樓是美髮店，樓上隔成多間房出租或作員工宿舍，起火處在樓上房間，三人送醫不治；報導時原因仍在調查，消防署資料記為玩火。",
+  "src": [
+   [
+    "中央社",
+    "（中央社：台中中區中華路住宅夜間火警三人死亡報導）",
+    "https://www.cna.com.tw/news/firstnews/202104190005.aspx",
+    "2021-04-19"
+   ]
+  ],
+  "reason": "2021-04-18 晚間、台中市中區中華路二段、3 人死亡，全部相符。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-G21C12C1": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "中時寫佳里區塭內里一間木造平房凌晨起火，平時有兩人居住，現場發現兩名罹難者；報導時原因待鑑識，地名與起火原因依消防署資料。",
+  "src": [
+   [
+    "中時新聞網",
+    "（中時：佳里木造平房凌晨火警兩人死亡報導）",
+    "https://www.chinatimes.com/realtimenews/20210312001082-260402",
+    "2021-03-12"
+   ]
+  ],
+  "reason": "2021-03-12、台南市佳里區、2 人死亡相符；報導只寫到塭內里，沒有寫蚶寮。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-H21G22C2": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "自由時報寫南雅西路二段一棟老公寓凌晨起火，隔天死亡人數增為四人；中時寫起火的那一層是計程車行的員工宿舍，隔成多間房。兩則報導都還沒有確定起火原因，消防署資料記為電氣。",
+  "src": [
+   [
+    "自由時報",
+    "（自由時報：板橋南雅西路公寓火警死亡增為四人報導）",
+    "https://news.ltn.com.tw/news/society/breakingnews/3613968",
+    "2021-07-23"
+   ],
+   [
+    "中時新聞網",
+    "（中時：板橋公寓員工宿舍凌晨火警報導）",
+    "https://www.chinatimes.com/realtimenews/20210722000759-260402",
+    "2021-07-22"
+   ]
+  ],
+  "reason": "2021-07-22 凌晨、新北市板橋區南雅西路二段、4 人死亡，全部相符。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-H21H11B1": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "中時寫民生街某社區一戶住家凌晨起火，當時一家人在睡覺、客廳設有簡易靈堂，到 8 月 21 日累計五人死亡；報導寫疑因電源線短路，消防署資料記為祭祀燈燭。",
+  "src": [
+   [
+    "中時新聞網",
+    "（中時：三峽民生街社區住家火警死亡增為五人報導）",
+    "https://www.chinatimes.com/realtimenews/20210821002059-260402",
+    "2021-08-21"
+   ]
+  ],
+  "reason": "2021-08-11 凌晨、新北市三峽區民生街、5 人死亡，全部相符；起火原因兩邊寫法不同。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-H21J02F2": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "中時寫明志路一段一棟公寓內的民宅清晨起火，一家人受困，三人送醫不治；報導時原因待釐清，消防署資料記為電氣。",
+  "src": [
+   [
+    "中時新聞網",
+    "（中時：泰山明志路公寓清晨火警三人死亡報導）",
+    "https://www.chinatimes.com/realtimenews/20211002000793-260402",
+    "2021-10-02"
+   ]
+  ],
+  "reason": "2021-10-02 清晨、新北市泰山區明志路一段、3 人死亡，全部相符。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-I21D26G1": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "中央社寫介壽路一段一棟舊式公寓的住戶清晨起火，三名住戶送醫不治；報導時原因待調查，消防署資料記為電氣。",
+  "src": [
+   [
+    "中央社",
+    "（中央社：八德介壽路公寓清晨火警三人死亡報導）",
+    "https://www.cna.com.tw/news/firstnews/202104260026.aspx",
+    "2021-04-26"
+   ]
+  ],
+  "reason": "2021-04-26 清晨、桃園市八德區介壽路一段、3 人死亡，全部相符。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-M21F30T1": {
+  "building_use": "non_residential",
+  "space_type": "non_residential",
+  "residential_relevance": "not_residential",
+  "caveat": "Newtalk 寫起火的是彰化火車站附近一棟高樓，火從低樓層竄出，樓上是防疫旅館，不是住宅；四名死者是三名房客與一名消防員。報導時原因待釐清，消防署資料記為菸蒂。",
+  "src": [
+   [
+    "Newtalk新聞",
+    "（Newtalk：彰化車站附近大樓防疫旅館火警四人死亡報導）",
+    "https://newtalk.tw/news/view/2021-07-01/597071",
+    "2021-07-01"
+   ]
+  ],
+  "reason": "2021-06-30 晚間、彰化市三民路（報導寫大樓前方是三民路）、4 人死亡，全部相符。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-M21K15D1": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "中時寫大村鄉一處兩層樓的民宅凌晨起火，兩名家人死亡；報導沒有寫路名，原因待調查，路名與起火原因依消防署資料。",
+  "src": [
+   [
+    "中時新聞網",
+    "（中時：大村民宅凌晨火警兩人死亡報導）",
+    "https://www.chinatimes.com/realtimenews/20211115001606-260402",
+    "2021-11-15"
+   ]
+  ],
+  "reason": "2021-11-15 凌晨、彰化縣大村鄉、2 人死亡相符。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-U21K09N1": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "自由時報寫國福街一間老舊鐵皮平房中午起火，有幾名長者同住，兩人死亡、一人重傷；報導時原因待調查，消防署資料記為遺留火種。",
+  "src": [
+   [
+    "自由時報",
+    "（自由時報：花蓮市國福街平房火警兩人死亡報導）",
+    "https://news.ltn.com.tw/news/society/breakingnews/3730835",
+    "2021-11-09"
+   ]
+  ],
+  "reason": "2021-11-09、花蓮市國福街、2 人死亡，全部相符。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-V21L21B1": {
+  "building_use": "mixed",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "中央社與 ETtoday 寫新生路一間老藥房凌晨起火，屋主一家與看護都在樓上被救出，兩人死亡、兩人受傷；報導沒有直接寫樓上是住家，因為一家人深夜都在屋內，列為店面兼住家。報導時原因待調查，消防署資料記為縱火。",
+  "src": [
+   [
+    "中央社",
+    "（中央社：台東新生路藥房凌晨火警兩人死亡報導）",
+    "https://www.cna.com.tw/news/firstnews/202112210028.aspx",
+    "2021-12-21"
+   ],
+   [
+    "ETtoday新聞雲",
+    "（ETtoday：台東新生路藥局凌晨火警報導）",
+    "https://www.ettoday.net/news/20211221/2150924.htm",
+    "2021-12-21"
+   ]
+  ],
+  "reason": "2021-12-21 凌晨、台東市新生路、2 人死亡，全部相符。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-A20C14G1": {
+  "building_use": "mixed",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "公視寫華西街一棟老舊公寓清晨起火，一樓是茶藝館，樓上隔成多間出租雅房；當天報導時五人死亡、一人命危，消防署資料為六人。報導時原因待調查，消防署資料記為電氣。",
+  "src": [
+   [
+    "公視新聞網",
+    "（公視：萬華華西街老公寓清晨火警報導）",
+    "https://news.pts.org.tw/article/470423",
+    "2020-03-14"
+   ]
+  ],
+  "reason": "2020-03-14 清晨、台北市萬華區華西街相符；報導時 5 人死亡、1 人命危，與消防署 6 人死亡相合。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-A20D26K1": {
+  "building_use": "non_residential",
+  "space_type": "non_residential",
+  "residential_relevance": "not_residential",
+  "caveat": "中時寫起火的是林森北路一間邊施工邊營業的 KTV，不是住宅，六人死亡；起火原因依消防署資料。",
+  "src": [
+   [
+    "中時新聞網",
+    "（中時：林森北路 KTV 大火起訴報導）",
+    "https://www.chinatimes.com/realtimenews/20201008001644-260402",
+    "2020-10-08"
+   ]
+  ],
+  "reason": "2020-04-26、台北市中山區林森北路、6 人死亡，全部相符。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-A20E10F1": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "中央社寫羅斯福路五段一棟公寓的住戶清晨起火，一對母子受困，一人死亡、一人送醫時已無呼吸心跳；消防署資料為兩人死亡。報導時原因待調查，消防署資料記為電氣。",
+  "src": [
+   [
+    "中央社",
+    "（中央社：文山羅斯福路公寓清晨火警報導）",
+    "https://www.cna.com.tw/news/firstnews/202005100010.aspx",
+    "2020-05-10"
+   ]
+  ],
+  "reason": "2020-05-10 清晨、台北市文山區羅斯福路五段相符；報導時 1 人死亡、1 人搶救中，與消防署 2 人死亡相合。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-A20I22O1": {
+  "building_use": "non_residential",
+  "space_type": "non_residential",
+  "residential_relevance": "not_residential",
+  "caveat": "中央社寫起火的是康寧路一段一處沒有取得許可的私人安養中心，業者承租地下室與一樓經營，三名男子死亡；報導沒有寫整棟建物的用途，因起火處是安養機構，列為非住宅。檢方認為是住民使用打火機引燃，消防署資料記為縱火。",
+  "src": [
+   [
+    "中央社",
+    "（中央社：內湖未立案安養中心火警起訴報導）",
+    "https://www.cna.com.tw/news/asoc/202104260200.aspx",
+    "2021-04-26"
+   ]
+  ],
+  "reason": "2020-09-22、台北市內湖區康寧路一段、3 人死亡，全部相符；人為起火也與消防署原因相合。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-A20L20V1": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "TVBS 寫仁愛路一棟大樓的高樓層住戶晚間起火，兩人死亡；起火處在客廳，初步判斷可能是電器因素。路段的段別依消防署資料。",
+  "src": [
+   [
+    "TVBS新聞網",
+    "（TVBS：大安仁愛路大樓住戶夜間火警兩人死亡報導）",
+    "https://news.tvbs.com.tw/local/1435792",
+    "2020-12-21"
+   ]
+  ],
+  "reason": "2020-12-20 晚間、台北市大安區仁愛路、2 人死亡，全部相符；電器因素也與消防署原因相合。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-B20E03H1": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "ETtoday 寫大連街一棟透天民宅起火，同住的五名家人送醫不治；報導沒有寫起火原因，消防署資料記為電氣。",
+  "src": [
+   [
+    "ETtoday新聞雲",
+    "（ETtoday：高雄大連街透天民宅火警五人死亡報導）",
+    "https://www.ettoday.net/news/20200503/1705447.htm",
+    "2020-05-03"
+   ]
+  ],
+  "reason": "2020-05-03、高雄市三民區大連街、5 人死亡，全部相符。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-G20F23C1": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "自由時報寫四維街一處平房民宅凌晨起火，屋內六人中四人死亡；報導時原因仍在調查，消防署資料記為縱火。",
+  "src": [
+   [
+    "自由時報",
+    "（自由時報：關廟四維街平房凌晨火警四人死亡報導）",
+    "https://news.ltn.com.tw/news/society/breakingnews/3206096",
+    "2020-06-23"
+   ]
+  ],
+  "reason": "2020-06-23 凌晨、台南市關廟區四維街、4 人死亡，全部相符。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-I20J28D1": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "中央社寫永康街一處多層樓民宅凌晨起火，同住的兩名家人送醫不治，另有住戶獲救與疏散；報導時原因待調查，消防署資料記為電氣。",
+  "src": [
+   [
+    "中央社",
+    "（中央社：桃園永康街民宅凌晨火警兩人死亡報導）",
+    "https://www.cna.com.tw/news/asoc/202010280018.aspx",
+    "2020-10-28"
+   ]
+  ],
+  "reason": "2020-10-28 凌晨、桃園市桃園區永康街、2 人死亡，全部相符。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-M20I22M1": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "中國時報寫合和巷一棟透天厝民宅起火，屋內兩人送醫不治；現場研判疑似電線短路，當時仍待鑑定，消防署資料記為電氣。",
+  "src": [
+   [
+    "中國時報",
+    "（中國時報：二林透天民宅火警兩人死亡報導）",
+    "https://www.chinatimes.com/realtimenews/20200923000580-263201",
+    "2020-09-23"
+   ]
+  ],
+  "reason": "2020-09-22、彰化縣二林鎮合和巷、2 人死亡，全部相符。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-O20H10C1": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "ETtoday 寫大同路口一處堆放舊電腦的倉庫凌晨起火，延燒到旁邊的民宅，受困的是民宅裡的一家人；當天兩家報導時一人死亡、三人命危，消防署資料為三人死亡。因死傷者都在民宅內，列為住宅；報導時原因待調查，消防署資料記為電氣。",
+  "src": [
+   [
+    "中時新聞網",
+    "（中時：斗南大同路民宅凌晨火警報導）",
+    "https://www.chinatimes.com/realtimenews/20200810000792-260402",
+    "2020-08-10"
+   ],
+   [
+    "ETtoday新聞雲",
+    "（ETtoday：斗南倉庫起火延燒隔壁民宅報導）",
+    "https://www.ettoday.net/news/20200810/1780930.htm",
+    "2020-08-10"
+   ]
+  ],
+  "reason": "2020-08-10 凌晨、雲林縣斗南鎮大同路相符；報導時 1 人死亡、3 人命危，與消防署 3 人死亡相合。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-V20C17R1": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "自由時報寫卑南鄉龍過脈一間獨棟平房傍晚起火、疑有兩人受困，刊出時還在搜尋；MamiDaily 隔天綜合報導寫是一棟木造民宅，屋內兩人死亡。報導時原因待調查，消防署資料記為遺留火種。",
+  "src": [
+   [
+    "自由時報",
+    "（自由時報：卑南龍過脈平房火警報導）",
+    "https://news.ltn.com.tw/news/society/breakingnews/3102928",
+    "2020-03-17"
+   ],
+   [
+    "MamiDaily親子日常",
+    "（MamiDaily：台東卑南木造民宅火警兩人死亡報導）",
+    "https://mamidaily.com/article/84545/%E5%B1%8B%E4%BC%81%E8%B5%B7%E7%81%AB-%E6%AF%8D%E8%A6%AA%E8%88%876%E6%9C%88%E5%A4%A7%E7%94%B7%E5%AC%B0%E9%80%83%E7%94%9F%E4%B8%8D%E5%8F%8A-%E6%85%98%E6%88%90%E7%84%A6%E5%B1%8D-%E4%B8%88%E5%A4%AB%E8%B6%95%E5%9B%9E%E5%AE%B6-%E7%B7%8A%E6%8A%B12%E5%B9%BC%E5%AD%90%E7%97%9B%E5%93%AD",
+    "2020-03-18"
+   ]
+  ],
+  "reason": "2020-03-17、台東縣卑南鄉龍過脈、2 人死亡，全部相符。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-A19H04D2": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "中時寫康樂街一棟公寓的住戶凌晨起火，同住的兩名家人送醫不治；報導時原因仍在調查，消防署資料記為電氣。",
+  "src": [
+   [
+    "中時新聞網",
+    "（中時：內湖康樂街公寓凌晨火警兩人死亡報導）",
+    "https://www.chinatimes.com/realtimenews/20190804000777-260402",
+    "2019-08-04"
+   ]
+  ],
+  "reason": "2019-08-04 凌晨、台北市內湖區康樂街、2 人死亡，全部相符。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-A19H13E1": {
+  "building_use": "mixed",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "自由時報寫起火處是明德路一家汽車修理廠樓上的鐵皮屋，兩名死者是租住在那裡的房客，火勢還延燒旁邊公寓；報導時原因待調查，消防署資料記為電氣。",
+  "src": [
+   [
+    "自由時報",
+    "（自由時報：北投明德路凌晨火警兩人死亡報導）",
+    "https://news.ltn.com.tw/news/society/breakingnews/2882494",
+    "2019-08-13"
+   ]
+  ],
+  "reason": "2019-08-13 凌晨、台北市北投區明德路、2 人死亡，全部相符；一樓是修車廠、樓上出租住人，列為兼住家。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-B19E07A1": {
+  "building_use": "mixed",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "中央社寫小港區一間老書局凌晨起火，建物是多層樓透天厝，樓上有臥室，一家人從樓上逃生；ETtoday 寫是文具店，同一天下午死亡人數增為兩人。兩則報導都沒有寫路名，原因待調查，路名與起火原因依消防署資料。",
+  "src": [
+   [
+    "ETtoday新聞雲",
+    "（ETtoday：小港文具店凌晨火警兩人死亡報導）",
+    "https://www.ettoday.net/news/20190507/1439086.htm",
+    "2019-05-07"
+   ],
+   [
+    "中央社",
+    "（中央社：小港老書局凌晨火警報導）",
+    "https://www.cna.com.tw/news/firstnews/201905070024.aspx",
+    "2019-05-07"
+   ]
+  ],
+  "reason": "2019-05-07 凌晨、高雄市小港區、2 人死亡相符；一樓店面、樓上有臥室，列為店面兼住家。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-E19C31C1": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "公視寫五權路一戶民宅凌晨起火，屋主夫妻死亡、三名家人嗆傷，其中一人當時在加護病房；消防署資料為三人死亡。報導沒有寫起火原因，消防署資料記為電氣。",
+  "src": [
+   [
+    "公視新聞網",
+    "（公視：清水五權路民宅凌晨火警報導）",
+    "https://news.pts.org.tw/article/427475",
+    "2019-04-01"
+   ]
+  ],
+  "reason": "2019-03-31 凌晨、台中市清水區五權路相符；報導時 2 人死亡、1 人在加護病房，與消防署 3 人死亡相合。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-E19J03B2": {
+  "building_use": "non_residential",
+  "space_type": "non_residential",
+  "residential_relevance": "not_residential",
+  "caveat": "自由時報寫起火的是中和六路的免洗餐具工廠與物流倉庫，不是住宅，兩名死者都是救火的消防員；報導沒有寫起火原因，消防署資料記為電氣。",
+  "src": [
+   [
+    "自由時報",
+    "（自由時報：大雅中和六路工廠凌晨大火報導）",
+    "https://news.ltn.com.tw/news/society/breakingnews/2934577",
+    "2019-10-03"
+   ]
+  ],
+  "reason": "2019-10-03 凌晨、台中市大雅區中和六路、2 人死亡，全部相符。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-F19F30I1": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "中時寫美源街一處兩層樓的鐵皮屋民宅上午起火，屋內兩人死亡；報導沒有寫起火原因，消防署資料記為電氣。",
+  "src": [
+   [
+    "中時新聞網",
+    "（中時：嘉義市美源街鐵皮屋民宅火警兩人死亡報導）",
+    "https://www.chinatimes.com/realtimenews/20190630000986-260402",
+    "2019-06-30"
+   ]
+  ],
+  "reason": "2019-06-30、嘉義市美源街、2 人死亡，全部相符；行政區依消防署資料。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-G19L14B1": {
+  "building_use": "mixed",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "中央社稱起火處是玉井區三埔里的集合住宅，也是一個宗教團體的道場，住了四十多人；公視稱為佛堂，住戶白天外出工作、晚上回來居住。因為同時是宗教場所與居住處，列為兼住家。七人死亡，一名男子自稱潑汽油縱火。",
+  "src": [
+   [
+    "中央社",
+    "（中央社：玉井集合住宅凌晨遭縱火七人死亡報導）",
+    "https://www.cna.com.tw/news/firstnews/201912140016.aspx",
+    "2019-12-14"
+   ],
+   [
+    "公視新聞網",
+    "（公視：玉井佛堂凌晨遭縱火報導）",
+    "https://news.pts.org.tw/article/458630",
+    "2019-12-14"
+   ]
+  ],
+  "reason": "2019-12-14 凌晨、台南市玉井區三埔里、7 人死亡、縱火，全部相符。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-H19G06B1": {
+  "building_use": "non_residential",
+  "space_type": "non_residential",
+  "residential_relevance": "not_residential",
+  "caveat": "中央社寫起火的是石碇區南勢坑一處教會園區，平時作為更生人的中途之家，火場平常住有五人，兩人送醫不治。因為是團體安置處所、不是一般住家，列為非住宅；報導時原因待調查，消防署資料記為菸蒂。",
+  "src": [
+   [
+    "中央社",
+    "（中央社：石碇福音園凌晨火警兩人死亡報導）",
+    "https://www.cna.com.tw/news/firstnews/201907060017.aspx",
+    "2019-07-06"
+   ]
+  ],
+  "reason": "2019-07-06 凌晨、新北市石碇區南勢坑、2 人死亡，全部相符。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-H19J21B1": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "中時寫德昌二街一棟透天民宅凌晨起火，三名家人死亡、一人受傷；報導時原因待查，消防署資料記為電氣。",
+  "src": [
+   [
+    "中時新聞網",
+    "（中時：鶯歌德昌二街透天厝凌晨火警三人死亡報導）",
+    "https://www.chinatimes.com/realtimenews/20191021000810-260402",
+    "2019-10-21"
+   ]
+  ],
+  "reason": "2019-10-21 凌晨、新北市鶯歌區德昌二街、3 人死亡，全部相符。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-I19B06K1": {
+  "building_use": "non_residential",
+  "space_type": "non_residential",
+  "residential_relevance": "not_residential",
+  "caveat": "中央社寫起火的是桃科二路一處物流公司廠區的倉儲大樓，不是住宅，受困的是春節期間施工的外籍移工；當天報導時一人死亡、一人命危、兩人失聯，消防署資料為三人死亡。報導沒有寫起火原因，消防署資料記為電氣。",
+  "src": [
+   [
+    "中央社",
+    "（中央社：觀音桃科二路物流廠區大火報導）",
+    "https://www.cna.com.tw/news/firstnews/201902060104.aspx",
+    "2019-02-06"
+   ]
+  ],
+  "reason": "2019-02-06、桃園市觀音區桃科二路相符；報導時 1 人死亡、1 人命危、2 人失聯，與消防署 3 人死亡相合。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-J19H15A1": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "自由時報寫東海三街一棟透天厝凌晨起火，屋主夫妻在樓上死亡；報導寫不排除是菸蒂引發，消防署資料也記為菸蒂。",
+  "src": [
+   [
+    "自由時報",
+    "（自由時報：竹北東海三街透天厝凌晨火警兩人死亡報導）",
+    "https://news.ltn.com.tw/news/society/breakingnews/2884945",
+    "2019-08-15"
+   ]
+  ],
+  "reason": "2019-08-15 凌晨、新竹縣竹北市東海三街、2 人死亡，起火原因也相符。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-S19E22U1": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "中時寫高樹鄉一處民宅夜間起火，屋內兩人送醫不治；現場不排除是玩火引起，當時仍在釐清，消防署資料記為玩火。報導沒有寫路名與確切起火日期，依消防署資料。",
+  "src": [
+   [
+    "中時新聞網",
+    "（中時：屏東高樹民宅夜間火警兩人死亡報導）",
+    "https://chinatimes.com/realtimenews/20190523003345-260503?chdtv=",
+    "2019-05-23"
+   ]
+  ],
+  "reason": "報導 2019-05-23 刊出、寫前一晚的火警，屏東縣高樹鄉、2 人死亡、玩火，與消防署 2019-05-22 紀錄相符。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-S19K14F1": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "中時寫內埔鄉一棟透天民宅凌晨起火，一家三代四人死亡，加裝的防盜窗阻斷逃生路線；報導沒有寫路名與起火原因，依消防署資料。",
+  "src": [
+   [
+    "中時新聞網",
+    "（中時：內埔透天民宅凌晨火警四人死亡報導）",
+    "https://www.chinatimes.com/realtimenews/20191115001341-260503",
+    "2019-11-15"
+   ]
+  ],
+  "reason": "2019-11-14 凌晨、屏東縣內埔鄉、4 人死亡相符。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-T19C09R1": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "ETtoday 寫聖賢路一棟透天民宅傍晚發生氣爆並起火，一家三人送醫不治；現場發現瓦斯桶，詳細原因當時仍待鑑識，消防署資料記為瓦斯。",
+  "src": [
+   [
+    "ETtoday新聞雲",
+    "（ETtoday：蘇澳聖賢路民宅氣爆三人死亡報導）",
+    "https://www.ettoday.net/news/20190309/1395609.htm",
+    "2019-03-09"
+   ]
+  ],
+  "reason": "2019-03-09 傍晚、宜蘭縣蘇澳鎮聖賢路、3 人死亡，全部相符。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-T19I22C1": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "ETtoday 寫日新路兩間相連的民宅凌晨起火，兩名家人送醫不治、五人受傷；初判是電動機車充電的延長線短路，當時仍待鑑定，消防署資料記為電氣。",
+  "src": [
+   [
+    "ETtoday新聞雲",
+    "（ETtoday：冬山日新路民宅凌晨火警兩人死亡報導）",
+    "https://www.ettoday.net/news/20190922/1540644.htm",
+    "2019-09-22"
+   ]
+  ],
+  "reason": "2019-09-22 凌晨、宜蘭縣冬山鄉日新路、2 人死亡，全部相符；電器因素也相合。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-A18F02E1": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "自由時報寫太原路巷內一間木造民宅清晨起火，當時兩人死亡、屋主仍在急救；消防署資料為三人死亡。報導時原因待調查，消防署資料記為菸蒂。",
+  "src": [
+   [
+    "自由時報",
+    "（自由時報：大同區太原路民宅清晨火警報導）",
+    "https://news.ltn.com.tw/news/society/breakingnews/2445211",
+    "2018-06-02"
+   ]
+  ],
+  "reason": "2018-06-02 清晨、台北市大同區太原路相符；報導時 2 人死亡、1 人急救中，與消防署 3 人死亡相合。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-A18F13H1": {
+  "building_use": "mixed",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "中時寫和平東路三段附近一處宮廟起火，建物是多層鐵皮屋，樓上住著宮廟負責人一家，一樓與旁邊隔成雅房出租；三人死亡，多數是承租的房客。因為是宗教場所兼住家，列為兼住家；報導時原因待調查，消防署資料記為瓦斯。",
+  "src": [
+   [
+    "中時新聞網",
+    "（中時：大安區宮廟與出租雅房火警三人死亡報導）",
+    "https://www.chinatimes.com/realtimenews/20180613001186-260402",
+    "2018-06-13"
+   ]
+  ],
+  "reason": "2018-06-13、台北市大安區和平東路三段、3 人死亡，全部相符。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-B18E24E1": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "公視寫鼓山區一處加蓋鐵皮屋的出租雅房凌晨起火，屋主與房客共三人死亡；報導沒有寫路名，原因待鑑定，路名與起火原因依消防署資料。",
+  "src": [
+   [
+    "公視新聞網",
+    "（公視：高雄鼓山出租雅房凌晨火警三人死亡報導）",
+    "https://news.pts.org.tw/article/394801",
+    "2018-05-24"
+   ]
+  ],
+  "reason": "2018-05-24 凌晨、高雄市鼓山區、3 人死亡相符。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-E18A19G1": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "中時寫東南街一棟套房大樓的住戶清晨起火，同住的兩名長者死亡，另有一人輕微嗆傷；報導時原因待調查，消防署資料記為電氣。",
+  "src": [
+   [
+    "中時新聞網",
+    "（中時：台中東南街套房大樓清晨火警兩人死亡報導）",
+    "https://chinatimes.com/realtimenews/20180119001858-260402?chdtv=",
+    "2018-01-19"
+   ]
+  ],
+  "reason": "2018-01-19 清晨、台中市東區東南街、2 人死亡，全部相符。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-E18B22E1": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "自由時報寫雷中街一戶兩層樓、頂樓有鐵皮加蓋的民宅清晨起火，三人死亡、一人燒燙傷；報導時原因待調查，消防署資料記為電氣。",
+  "src": [
+   [
+    "自由時報",
+    "（自由時報：北屯雷中街民宅清晨火警三人死亡報導）",
+    "https://news.ltn.com.tw/news/society/breakingnews/2346136",
+    "2018-02-22"
+   ]
+  ],
+  "reason": "2018-02-22 清晨、台中市北屯區雷中街、3 人死亡，全部相符。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-E18L16A2": {
+  "building_use": "outdoor",
+  "space_type": "outdoor",
+  "residential_relevance": "not_residential",
+  "caveat": "ETtoday 寫中清路九段巷口起火的是一輛自小客車，不是建物，車內兩人死亡；報導時原因不明，消防署資料記為電氣。",
+  "src": [
+   [
+    "ETtoday新聞雲",
+    "（ETtoday：台中清水路邊車輛起火兩人死亡報導）",
+    "https://www.ettoday.net/news/20181216/1332041.htm",
+    "2018-12-16"
+   ]
+  ],
+  "reason": "2018-12-16 凌晨、台中市清水區中清路九段、2 人死亡，全部相符。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-H18D02E1": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "中時寫大同北路巷內一棟公寓凌晨發生瓦斯氣爆，兩名住戶死亡、五人受傷；詳細原因當時仍待調查，消防署資料記為瓦斯。",
+  "src": [
+   [
+    "中時新聞網",
+    "（中時：三重大同北路公寓凌晨氣爆兩人死亡報導）",
+    "https://www.chinatimes.com/realtimenews/20180402000868-260503",
+    "2018-04-02"
+   ]
+  ],
+  "reason": "2018-04-02 凌晨、新北市三重區大同北路、2 人死亡、瓦斯，全部相符。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-H18H04I1": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "ETtoday 寫華峰三街一處民宅上午起火，當天兩人死亡、一人恢復生命徵象；中時 2019 年 12 月報導寫同一家共三人罹難。兩則報導都沒有寫起火原因，消防署資料記為蚊香。",
+  "src": [
+   [
+    "ETtoday新聞雲",
+    "（ETtoday：八里華峰三街民宅火警報導）",
+    "https://www.ettoday.net/news/20180804/1227653.htm",
+    "2018-08-04"
+   ],
+   [
+    "中時新聞網",
+    "（中時：八里火警受災家屬捐贈救護車報導）",
+    "https://www.chinatimes.com/realtimenews/20191218003102-260503?chdtv=",
+    "2019-12-18"
+   ]
+  ],
+  "reason": "2018-08-04 上午、新北市八里區華峰三街、3 人死亡，全部相符。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-H18H08D1": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "中國時報寫淡水區中山路一處老舊公寓凌晨起火，祖孫三人死亡、一人重傷；報導時原因仍在調查，消防署資料記為蚊香。",
+  "src": [
+   [
+    "中國時報",
+    "（中國時報：淡水中山路公寓火警祖孫三人死亡報導）",
+    "https://www.chinatimes.com/realtimenews/20180809000630-263203",
+    "2018-08-09"
+   ]
+  ],
+  "reason": "2018-08-08、淡水區中山路、3 人死亡，全部相符。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-H18H13E1": {
+  "building_use": "non_residential",
+  "space_type": "non_residential",
+  "residential_relevance": "not_residential",
+  "caveat": "中央社與自由時報寫起火的是新莊區台北醫院的護理之家，不是住宅。自由時報隔日報導時累計 12 人死亡，消防署資料為 13 人；中央社寫初步認為與床墊電源線有關，消防署資料記為電氣。路名依消防署資料。",
+  "src": [
+   [
+    "中央社",
+    "（中央社：新莊台北醫院護理之家火警報導）",
+    "https://www.cna.com.tw/news/firstnews/201808135003.aspx",
+    "2018-08-13"
+   ],
+   [
+    "自由時報",
+    "（自由時報：新莊台北醫院護理之家火警死亡人數增加報導）",
+    "https://news.ltn.com.tw/news/society/breakingnews/2519529",
+    "2018-08-14"
+   ]
+  ],
+  "reason": "2018-08-13 凌晨、新莊區、起火原因同為電氣類；死亡人數報導當時 12 人、消防署 13 人，報導為隔日的累計數。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-I18D28V1": {
+  "building_use": "non_residential",
+  "space_type": "non_residential",
+  "residential_relevance": "not_residential",
+  "caveat": "中央社與自由時報寫起火的是平鎮區一家印刷電路板工廠，不是住宅。中央社隔日報導時為 7 人死亡，自由時報 2024 年報導一審判決時寫 8 人死亡（6 名消防員、2 名移工），與消防署資料相符。路名依消防署資料。",
+  "src": [
+   [
+    "中央社",
+    "（中央社：平鎮電路板工廠火警報導）",
+    "https://www.cna.com.tw/news/firstnews/201804290222.aspx",
+    "2018-04-29"
+   ],
+   [
+    "自由時報",
+    "（自由時報：平鎮電路板工廠火警一審判決報導）",
+    "https://news.ltn.com.tw/news/society/breakingnews/4572642",
+    "2024-02-05"
+   ]
+  ],
+  "reason": "2018-04-28 晚間、平鎮區、8 人死亡，相符。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-I18G26W3": {
+  "building_use": "mixed",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "中時寫萬壽路二段一間機車行深夜起火，屋主家人住在樓上，三人死亡、三人受傷；報導寫疑似配電盤電線走火，消防署資料記為電氣。",
+  "src": [
+   [
+    "中時新聞網",
+    "（中時：龜山萬壽路機車行火警三人死亡報導）",
+    "https://www.chinatimes.com/realtimenews/20180728001400-263203",
+    "2018-07-28"
+   ]
+  ],
+  "reason": "2018-07-26、龜山區萬壽路二段、3 人死亡、起火原因，全部相符。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-M18C04D1": {
+  "building_use": "mixed",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "中時寫永安街一棟透天厝凌晨起火，一樓是服飾店、樓上有人居住，母子兩人送醫後不治；報導寫不排除電線走火，消防署資料記為電氣。",
+  "src": [
+   [
+    "中時新聞網",
+    "（中時：彰化市永安街服飾店住宅火警兩人死亡報導）",
+    "https://www.chinatimes.com/realtimenews/20180304000810-260402",
+    "2018-03-04"
+   ]
+  ],
+  "reason": "2018-03-04、彰化市永安街、2 人死亡，全部相符。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-M18L29B1": {
+  "building_use": "mixed",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "ETtoday 寫福興鄉彰鹿路一處透天民宅凌晨起火，一樓是屋主經營的汽車電機營業處所、家人住在同一棟，母子兩人送醫後不治；報導時原因仍在調查，消防署資料記為電氣，路段的段別依消防署資料。",
+  "src": [
+   [
+    "ETtoday新聞雲",
+    "（ETtoday：福興彰鹿路透天民宅火警兩人死亡報導）",
+    "https://www.ettoday.net/news/20181229/1343488.htm",
+    "2018-12-29"
+   ]
+  ],
+  "reason": "2018-12-29、福興鄉彰鹿路、2 人死亡，全部相符。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-A17G09B1": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "ETtoday 寫興隆路四段一處民宅凌晨起火，兩名男子到院前已無呼吸心跳；報導刊出時傷亡人數仍待確認，死亡人數與起火原因（菸蒂）依消防署資料。",
+  "src": [
+   [
+    "ETtoday新聞雲",
+    "（ETtoday：文山區興隆路民宅火警報導）",
+    "https://www.ettoday.net/news/20170709/962593.htm",
+    "2017-07-09"
+   ]
+  ],
+  "reason": "2017-07-09、文山區興隆路四段、2 人，全部相符。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-A17H10T1": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "中時寫承德路四段一處連棟公寓的頂樓加蓋處晚間起火，屋內有房間出租，兩人在屋內死亡；報導沒有寫起火原因，消防署資料記為電氣。",
+  "src": [
+   [
+    "中時新聞網",
+    "（中時：士林承德路公寓火警兩人死亡報導）",
+    "https://www.chinatimes.com/realtimenews/20170810006684-260503",
+    "2017-08-10"
+   ]
+  ],
+  "reason": "2017-08-10、士林區承德路四段、2 人死亡，全部相符。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-B17A04E1": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "中國時報寫本館路一棟透天厝凌晨起火，一家七口同住，兩姊妹送醫後不治、四人受傷；報導寫疑似客廳電線走火，消防署資料記為電氣。",
+  "src": [
+   [
+    "中國時報",
+    "（中國時報：鳥松本館路透天厝火警兩人死亡報導）",
+    "https://www.chinatimes.com/realtimenews/20170105000623-260503",
+    "2017-01-05"
+   ]
+  ],
+  "reason": "2017-01-04、鳥松區本館路、2 人死亡、起火原因，全部相符。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-B17A28D1": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "ETtoday 寫大樹區和山里一間作住宅使用的鐵皮屋凌晨起火，母子兩人死亡；報導沒有寫路名、原因仍在調查，路名與起火原因（菸蒂）依消防署資料。",
+  "src": [
+   [
+    "ETtoday新聞雲",
+    "（ETtoday：大樹區鐵皮住宅火警兩人死亡報導）",
+    "https://www.ettoday.net/news/20170128/858001.htm",
+    "2017-01-28"
+   ]
+  ],
+  "reason": "2017-01-28、大樹區（報導寫和山里，消防署寫和山路）、2 人死亡，相符。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-B17B13A1": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "中時寫八德二路一棟隔間出租的透天套房凌晨起火，兩名男子救出時已無呼吸心跳、兩人受傷；報導初步懷疑與房內燒香有關，消防署資料記為菸蒂。",
+  "src": [
+   [
+    "中時新聞網",
+    "（中時：新興區八德二路出租套房火警兩人死亡報導）",
+    "https://www.chinatimes.com/realtimenews/20170213000903-260503",
+    "2017-02-13"
+   ]
+  ],
+  "reason": "2017-02-13、新興區八德二路、2 人死亡，相符。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-H17C05X1": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "中央社寫蘆洲區中興街一處住宅大樓晚間起火，屋內住著一家四口，父子兩人送醫不治；路名與消防署資料的中興路不同，日期、行政區與死亡人數相符。報導沒有寫起火原因，消防署資料記為玩火。",
+  "src": [
+   [
+    "中央社",
+    "（中央社：蘆洲中興街大樓住宅火警兩人死亡報導）",
+    "https://www.cna.com.tw/news/firstnews/201703065004.aspx",
+    "2017-03-06"
+   ]
+  ],
+  "reason": "2017-03-05 晚間、蘆洲區、2 人死亡，相符；路名不同（消防署中興路，中央社中興街）。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-H17K30U1": {
+  "building_use": "mixed",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "中時寫中央路一段一棟公寓一樓的鵝肉店晚間遭人縱火，樓上各層是住家，報導當天為 1 人死亡；ETtoday 2021 年報導判決時寫 2 人死亡、3 人受傷，與消防署資料相符。",
+  "src": [
+   [
+    "中時新聞網",
+    "（中時：土城中央路鵝肉店縱火報導）",
+    "https://www.chinatimes.com/realtimenews/20171130006008-260402",
+    "2017-11-30"
+   ],
+   [
+    "ETtoday新聞雲",
+    "（ETtoday：土城鵝肉店縱火案二審判決報導）",
+    "https://www.ettoday.net/news/20210311/1935758.htm",
+    "2021-03-11"
+   ]
+  ],
+  "reason": "2017-11-30、土城區中央路一段、起火原因同為縱火、2 人死亡，相符。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-C17D12F1": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "中國時報寫基隆八堵路一棟兩層透天民宅清晨起火，住在屋內的老夫婦死亡；一樓原本經營機車行、報導寫已經停業，仍放有機車與油料。報導時原因仍待調查，行政區與起火原因（電氣）依消防署資料。",
+  "src": [
+   [
+    "中國時報",
+    "（中國時報：基隆八堵路民宅火警兩人死亡報導）",
+    "https://www.chinatimes.com/realtimenews/20170413000475-260503",
+    "2017-04-13"
+   ]
+  ],
+  "reason": "2017-04-12 清晨、基隆市八堵路、2 人死亡，全部相符。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-I17B04D1": {
+  "building_use": "mixed",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "中時寫環南路兩間相連、利用自宅經營的早餐店清晨起火，母女兩人送醫後不治；ETtoday 引述消防單位寫是三層透天住宅的一樓起火，樓上有人居住。兩則都沒有寫起火原因，消防署資料記為電氣。",
+  "src": [
+   [
+    "中時新聞網",
+    "（中時：平鎮環南路早餐店火警兩人死亡報導）",
+    "https://www.chinatimes.com/realtimenews/20170204001036-260402",
+    "2017-02-04"
+   ],
+   [
+    "ETtoday新聞雲",
+    "（ETtoday：平鎮透天住宅火警兩人死亡報導）",
+    "https://www.ettoday.net/news/20170204/860601.htm",
+    "2017-02-04"
+   ]
+  ],
+  "reason": "2017-02-04、平鎮區環南路、2 人死亡，全部相符。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-I17C10F1": {
+  "building_use": "non_residential",
+  "space_type": "non_residential",
+  "residential_relevance": "not_residential",
+  "caveat": "ETtoday 寫起火的是龍潭區龍元路一家私立長期照顧中心，不是一般住宅，四名住民死亡；報導寫疑似以蠟燭照明不慎引起，消防署資料記為祭祀燈燭。",
+  "src": [
+   [
+    "ETtoday新聞雲",
+    "（ETtoday：龍潭龍元路長照中心火警四人死亡報導）",
+    "https://www.ettoday.net/news/20170310/881776.htm",
+    "2017-03-10"
+   ]
+  ],
+  "reason": "2017-03-10、龍潭區龍元路、4 人死亡，全部相符。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-E17C22E1": {
+  "building_use": "mixed",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "中時寫仁義街一處家庭工廠清晨起火，家人平時也住在裡面，一家四人死亡；報導沒有寫起火原因，消防署資料記為電氣。",
+  "src": [
+   [
+    "中時新聞網",
+    "（中時：烏日仁義街家庭工廠火警四人死亡報導）",
+    "https://www.chinatimes.com/realtimenews/20170322001142-260503",
+    "2017-03-22"
+   ]
+  ],
+  "reason": "2017-03-22、烏日區仁義街、4 人死亡，全部相符。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-I17L24C1": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "自由時報寫復興區三民里基國派一間鐵皮民宅凌晨起火，屋主夫妻兩人死亡；報導時原因仍待調查，路名與起火原因分類依消防署資料。",
+  "src": [
+   [
+    "自由時報",
+    "（自由時報：復興區基國派民宅火警兩人死亡報導）",
+    "https://news.ltn.com.tw/news/society/breakingnews/2292235",
+    "2017-12-24"
+   ]
+  ],
+  "reason": "2017-12-24、復興區基國派、2 人死亡，全部相符。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-E17F17E2": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "中國時報寫東區忠孝路一排連棟透天住宅凌晨起火、延燒六戶，母女兩人死亡；報導寫警方初步懷疑電線走火，消防署資料記為菸蒂。",
+  "src": [
+   [
+    "中國時報",
+    "（中國時報：台中東區忠孝路連棟住宅火警兩人死亡報導）",
+    "https://chinatimes.com/realtimenews/20170618000367-260503?chdtv=",
+    "2017-06-18"
+   ]
+  ],
+  "reason": "2017-06-17、東區忠孝路、2 人死亡，相符；起火原因報導為初步研判，與消防署不同。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-I17L14C5": {
+  "building_use": "non_residential",
+  "space_type": "non_residential",
+  "residential_relevance": "not_residential",
+  "caveat": "中央社寫大有街一家生產汽車隔熱紙的工廠凌晨起火，起火處是廠內供移工居住的鐵皮宿舍，現場尋獲六具遺體；屬於工廠內的員工宿舍，不是一般住宅。報導沒有寫起火原因，消防署資料記為電氣。",
+  "src": [
+   [
+    "中央社",
+    "（中央社：蘆竹大有街工廠宿舍火警六人死亡報導）",
+    "https://www.cna.com.tw/news/firstnews/201712140148.aspx",
+    "2017-12-14"
+   ]
+  ],
+  "reason": "2017-12-14、蘆竹區大有街、6 人死亡，全部相符。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-T17J02G1": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "中國時報寫蘇澳鎮南方澳天主巷一棟鐵皮加蓋民宅清晨起火，母子兩人死亡；報導寫初步研判是電線老舊短路，消防署資料記為電氣。",
+  "src": [
+   [
+    "中國時報",
+    "（中國時報：蘇澳南方澳民宅火警兩人死亡報導）",
+    "https://www.chinatimes.com/realtimenews/20171003000427-263201",
+    "2017-10-03"
+   ]
+  ],
+  "reason": "2017-10-02、蘇澳鎮天主巷、2 人死亡、起火原因，全部相符。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-E16G18P1": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "中央社寫霧峰區吉峰路一處住宅火警，三人送醫後不治、一人重傷；報導沒有寫起火原因，消防署資料記為爐火。",
+  "src": [
+   [
+    "中央社",
+    "（中央社：霧峰吉峰路住宅火警三人死亡報導）",
+    "https://www.cna.com.tw/news/firstnews/201607185015.aspx",
+    "2016-07-18"
+   ]
+  ],
+  "reason": "2016-07-18、霧峰區吉峰路、3 人死亡，全部相符。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-A16D14C1": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "中時寫西園路一棟公寓內的出租套房凌晨起火，承租的兩人送醫後不治；報導時是否人為縱火仍在調查，消防署資料記為縱火。",
+  "src": [
+   [
+    "中時新聞網",
+    "（中時：萬華西園路公寓套房火警兩人死亡報導）",
+    "https://www.chinatimes.com/realtimenews/20160414003757-260503",
+    "2016-04-14"
+   ]
+  ],
+  "reason": "2016-04-14、萬華區西園路、2 人死亡，全部相符。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-B16C02R1": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "三立寫鳳山區民興路一棟原本是美容院的透天民宅傍晚起火，母子兩人送醫後不治；路名與消防署資料的鳳仁路不同，日期、行政區與死亡人數相符。報導寫初步排除人為縱火、可能是電線走火，消防署資料記為電氣。",
+  "src": [
+   [
+    "三立新聞網",
+    "（三立：鳳山透天民宅火警母子兩人死亡報導）",
+    "https://www.setn.com/News.aspx?NewsID=127541",
+    "2016-03-02"
+   ]
+  ],
+  "reason": "2016-03-02、鳳山區、2 人死亡、起火原因相符；路名不同（消防署鳳仁路，三立民興路）。當天鳳山區消防署只有這一筆致死火警。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-G16D12I1": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "ETtoday 兩則當天報導寫學甲區一間出租的平房民宅上午起火，兩名同住男子死亡、一名孕婦命危；報導刊出時為兩人死亡，消防署資料為 3 人。較晚的一則寫警方懷疑是人為縱火、仍在調查，消防署資料的起火原因分類為其他；路名依消防署資料。",
+  "src": [
+   [
+    "ETtoday新聞雲",
+    "（ETtoday：學甲民宅火警傷亡報導）",
+    "https://www.ettoday.net/news/20160412/679013.htm",
+    "2016-04-12"
+   ],
+   [
+    "ETtoday新聞雲",
+    "（ETtoday：學甲出租平房火警起火原因調查報導）",
+    "https://www.ettoday.net/news/20160412/679385.htm",
+    "2016-04-12"
+   ]
+  ],
+  "reason": "2016-04-12、學甲區相符；報導當天為兩人死亡、一人命危，消防署 3 人。資料庫同日學甲區只有這一筆。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-G16L17B1": {
+  "building_use": "mixed",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "ETtoday 寫長榮路一段一間鐵皮搭建的貨運行兼住家凌晨起火，屋主一家五人死亡；中時也寫起火的是鐵皮貨運行。報導時原因仍待鑑識，消防署資料記為菸蒂。",
+  "src": [
+   [
+    "ETtoday新聞雲",
+    "（ETtoday：新營長榮路貨運行兼住家火警五人死亡報導）",
+    "https://www.ettoday.net/news/20161217/831396.htm?from=pctaglist&redirect=1",
+    "2016-12-17"
+   ],
+   [
+    "中時新聞網",
+    "（中時：新營鐵皮貨運行火警一家五人死亡報導）",
+    "https://chinatimes.com/realtimenews/20161217001041-260503?chdtv=",
+    "2016-12-17"
+   ]
+  ],
+  "reason": "2016-12-17、新營區長榮路一段、5 人死亡，全部相符。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-H16C23D1": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "中央社寫三重區六張街一棟老舊公寓凌晨起火，火勢從樓下機車往上延燒，六人死亡；報導沒有寫機車起火的原因，消防署資料記為縱火。",
+  "src": [
+   [
+    "中央社",
+    "（中央社：三重六張街公寓火警六人死亡報導）",
+    "https://www.cna.com.tw/news/firstnews/201603235001.aspx",
+    "2016-03-23"
+   ]
+  ],
+  "reason": "2016-03-23、三重區六張街、6 人死亡，全部相符。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-H16G06H1": {
+  "building_use": "non_residential",
+  "space_type": "non_residential",
+  "residential_relevance": "not_residential",
+  "caveat": "中央社寫起火的是新店區一家私立老人長期照護中心，不是一般住宅，六人死亡、二十八人受傷；報導沒有寫路名與起火原因，兩項依消防署資料。",
+  "src": [
+   [
+    "中央社",
+    "（中央社：新店長照中心火警六人死亡報導）",
+    "https://www.cna.com.tw/news/firstnews/201607060419.aspx",
+    "2016-07-06"
+   ]
+  ],
+  "reason": "2016-07-06、新店區、6 人死亡，相符。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-H16H03F1": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "中央社與自由時報寫汐止區林森街一處社區大樓的住家清晨起火，四人送醫後不治；自由時報寫住家鐵窗沒有留逃生窗。兩則都沒有寫起火原因，消防署資料記為不明。自由時報內文對屋主是否獲救前後寫法不一，死亡人數以中央社與消防署資料的四人為準。",
+  "src": [
+   [
+    "中央社",
+    "（中央社：汐止林森街社區火警四人死亡報導）",
+    "https://www.cna.com.tw/news/firstnews/201608035002.aspx",
+    "2016-08-03"
+   ],
+   [
+    "自由時報",
+    "（自由時報：汐止林森街社區大樓住家火警報導）",
+    "https://news.ltn.com.tw/news/society/breakingnews/1783288",
+    "2016-08-03"
+   ]
+  ],
+  "reason": "2016-08-03、汐止區林森街、4 人死亡，全部相符。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-H16J14A1": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "ETtoday 寫新春街一棟集合住宅大樓凌晨起火，報導刊出時為一人死亡、七人輕重傷；消防署資料的死亡人數為 2 人。報導時原因仍待釐清，消防署資料記為蚊香。",
+  "src": [
+   [
+    "ETtoday新聞雲",
+    "（ETtoday：淡水新春街集合住宅火警傷亡報導）",
+    "https://www.ettoday.net/news/20161014/792936.htm",
+    "2016-10-14"
+   ]
+  ],
+  "reason": "2016-10-14、淡水區新春街相符；報導當天為 1 人死亡，消防署 2 人。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-I16B07T1": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "自由時報寫龍潭區中豐路一處住宅在除夕晚間遭人縱火，一名家人涉嫌，兩天後死亡人數增為六人、另有四人受傷；與消防署資料的縱火及死亡人數相符。",
+  "src": [
+   [
+    "自由時報",
+    "（自由時報：龍潭中豐路住宅縱火案死亡人數增為六人報導）",
+    "https://news.ltn.com.tw/news/society/breakingnews/1599219",
+    "2016-02-09"
+   ]
+  ],
+  "reason": "2016-02-07 除夕、龍潭區中豐路、6 人死亡、縱火，全部相符。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-J16K11C1": {
+  "building_use": "mixed",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "中國時報寫新豐鄉濱海地區一處釣魚場兼住家凌晨起火，一家四口住在裡面，三人送醫後不治；報導沒有寫路名，懷疑是延長線的電線走火，消防署資料記為電氣，路名依消防署資料。",
+  "src": [
+   [
+    "中國時報",
+    "（中國時報：新豐釣魚場兼住家火警三人死亡報導）",
+    "https://chinatimes.com/realtimenews/20161112000448-260503?chdtv=",
+    "2016-11-12"
+   ]
+  ],
+  "reason": "2016-11-11、新豐鄉、3 人死亡、起火原因，相符。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-K16G28E1": {
+  "building_use": "mixed",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "中時寫銅鑼鄉新興路一間雜貨店起火，起火處在樓上家人的房間，三人死亡；報導時原因仍待鑑識，消防署資料記為電氣。同鄉 2022 年另有一起三人死亡的住宅火警，是不同事件。",
+  "src": [
+   [
+    "中時新聞網",
+    "（中時：銅鑼新興路雜貨店火警三人死亡報導）",
+    "https://www.chinatimes.com/realtimenews/20160728004692-260402",
+    "2016-07-28"
+   ]
+  ],
+  "reason": "2016-07-28、銅鑼鄉新興路、3 人死亡，全部相符。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-T16H21E1": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "自由時報寫蘇澳鎮大同路一棟三層民宅凌晨起火，三人死亡、三人受傷；報導沒有寫確定的起火原因，消防署資料記為電氣。",
+  "src": [
+   [
+    "自由時報",
+    "（自由時報：蘇澳大同路民宅火警三人死亡報導）",
+    "https://news.ltn.com.tw/news/society/breakingnews/1801758",
+    "2016-08-21"
+   ]
+  ],
+  "reason": "2016-08-21、蘇澳鎮大同路、3 人死亡，全部相符。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-T16H23A1": {
+  "building_use": "mixed",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "自由時報寫羅東鎮維揚路一處連棟店面的帆布行凌晨起火，一樓是店面、樓上是起居室，老闆夫妻兩人死亡；報導時原因仍待調查，消防署資料記為電氣。",
+  "src": [
+   [
+    "自由時報",
+    "（自由時報：羅東維揚路帆布行火警兩人死亡報導）",
+    "https://news.ltn.com.tw/news/society/breakingnews/1803415",
+    "2016-08-23"
+   ]
+  ],
+  "reason": "2016-08-23、羅東鎮維揚路、2 人死亡，全部相符。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
+ },
+ "nfa-V16A25C1": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "中時寫太麻里鄉民權路一排老舊連棟民宅凌晨起火，六戶半毀、三人死亡；報導寫疑似電線走火、仍在調查，消防署資料記為爐火。",
+  "src": [
+   [
+    "中時新聞網",
+    "（中時：太麻里民權路連棟民宅火警三人死亡報導）",
+    "https://www.chinatimes.com/realtimenews/20160125002819-260503",
+    "2016-01-25"
+   ]
+  ],
+  "reason": "2016-01-25、太麻里鄉民權路、3 人死亡，相符；起火原因報導為初步研判，與消防署不同。",
+  "checked": "2026-12-23",
+  "by": "新聞搜尋排程第 57 次（第二輪）"
  }
 }
