@@ -120,3 +120,6 @@ html,body{background:var(--bg)}
 .wfoot{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:14px}
 .wnote{font-size:12px;color:var(--m);background:#16171d;border-radius:8px;padding:8px 10px}
 .empty .recent .btn{pointer-events:auto}.recent{cursor:default}
+.tpl .fav{position:absolute;left:6px;top:6px;z-index:2;width:28px;height:28px;border-radius:50%;background:#000a;color:#fff;display:grid;place-items:center;font-size:15px;line-height:1}
+.tpl .fav.on{color:var(--gold)}
+.tplundo{display:flex;align-items:center;gap:8px;justify-content:space-between;background:#2c1f1c;color:var(--gold);border-radius:10px;padding:6px 6px 6px 12px;margin-bottom:10px;font-size:13px}

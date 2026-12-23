@@ -42,38 +42,11 @@ const ACCENTS = ['#FFD400', '#FF4D4F', '#D4A04B', '#2EE59D', '#3AA0FF', '#FF5FC8
 const STICKERS = ['', '🔥', '⭐', '👉', '❗', '💰', '🏠', '😱', '👍', '❤️', '✨', '🎉'];
 const FX = { progress: '進度條', intro: '開場放大', pulse: '卡點縮放', flash: '卡點閃白', grain: '底片顆粒', vignette: '暗角', letterbox: '電影黑邊', date: '日期戳記', frame: '白色相框' , kenburns: '緩慢推近', shake: '手持晃動', rgb: '故障分色', sparkle: '閃亮光點', hearts: '飄愛心', rec: 'DV 錄影框', bars: '新聞色條' };
 const fxOf = (...k) => Object.fromEntries(Object.keys(FX).map((x) => [x, k.includes(x)]));
-const TEMPLATES = [
-  { id: 'none', cat: '口播', n: '原片', d: '不套任何效果', e: '🎬', bg: '#2E323A', set: { filter: 'none', fx: fxOf(), sub: 'classic', title: 'box', accent: '#FFD400' } },
-  { id: 'talk', cat: '口播', n: '知識口播', d: '大標題＋黃字幕＋進度條', e: '🎤', bg: 'linear-gradient(135deg,#1b2a6b,#3a7bd5)', sample: '3 個*一定要知道*的重點', set: { filter: 'bright', fx: fxOf('progress', 'intro'), sub: 'yellow', title: 'box', accent: '#FFD400' } },
-  { id: 'vlog', cat: '生活', n: 'Vlog 日常', d: '奶油色調＋日期戳記', e: '☕', bg: 'linear-gradient(135deg,#d7b08a,#f6e6cf)', sample: '週末的*小日子*', set: { filter: 'cream', fx: fxOf('date'), sub: 'clean', title: 'hand', accent: '#FFFFFF' } },
-  { id: 'jp', cat: '生活', n: '清新日系', d: '低對比淡藍調', e: '🌿', bg: 'linear-gradient(135deg,#a1c4fd,#c2e9fb)', sample: '慢慢生活', set: { filter: 'jp', fx: fxOf(), sub: 'clean', title: 'hand', accent: '#FFFFFF' } },
-  { id: 'retro', cat: '電影', n: '復古底片', d: '顆粒＋暗角＋相框', e: '📼', bg: 'linear-gradient(135deg,#8e5b2f,#e8c39e)', sample: '那年夏天', set: { filter: 'retro', fx: fxOf('grain', 'vignette', 'date', 'frame'), sub: 'classic', title: 'hand', accent: '#FF8A2A' } },
-  { id: 'bw', cat: '電影', n: '黑白質感', d: '高反差黑白＋顆粒', e: '🖤', bg: 'linear-gradient(135deg,#000,#777)', sample: '回憶', set: { filter: 'bw', fx: fxOf('grain', 'vignette'), sub: 'classic', title: 'cinema', titleDur: 3, accent: '#FFFFFF' } },
-  { id: 'house', cat: '商業', pro: 1, n: '房產開箱', d: '金色標題＋黑底字幕', e: '🏠', bg: 'linear-gradient(135deg,#122B40,#D4A04B)', sample: '新竹三房*開箱*', set: { filter: 'bright', fx: fxOf('progress', 'intro'), sub: 'box', title: 'box', accent: '#D4A04B', label: '開箱' } },
-  { id: 'kara', cat: '口播', pro: 1, n: '逐字字幕', d: '字幕跟著講話亮起', e: '💬', bg: 'linear-gradient(135deg,#232526,#5b5f66)', sample: '一分鐘*看懂*', set: { filter: 'bright', fx: fxOf('progress'), sub: 'kara', title: 'yellow', accent: '#FFE100' } },
-  { id: 'beat', cat: '動感', pro: 1, n: '快節奏卡點', d: '跟拍縮放＋閃白＋跳字', e: '⚡', bg: 'linear-gradient(135deg,#ff0844,#ffb199)', sample: '*30 秒*看完', set: { filter: 'vivid', fx: fxOf('pulse', 'flash', 'progress'), sub: 'pop', title: 'yellow', accent: '#FFE100', trans: 'white' } },
-  { id: 'cinema', cat: '電影', pro: 1, n: '電影感', d: '黑邊＋青橙調＋字卡', e: '🎞️', bg: 'linear-gradient(135deg,#0f3443,#d98c3a)', sample: '這一天', set: { filter: 'film', fx: fxOf('letterbox', 'vignette', 'intro'), sub: 'clean', title: 'cinema', titleDur: 3, accent: '#FFFFFF', trans: 'black' } },
-  { id: 'food', cat: '生活', pro: 1, n: '美食探店', d: '暖色＋黃底字幕＋貼圖', e: '🍜', bg: 'linear-gradient(135deg,#f12711,#f5af19)', sample: '這家*必吃*', set: { filter: 'food', fx: fxOf('intro', 'progress'), sub: 'bubble', title: 'yellow', accent: '#FF4D4F', sticker: '🔥', trans: 'zoom' } },
-  { id: 'neon', cat: '動感', pro: 1, n: '霓虹夜景', d: '紫調＋發光字', e: '🌃', bg: 'linear-gradient(135deg,#200122,#6f0000 60%,#ff3df2)', sample: 'CITY *NIGHT*', set: { filter: 'night', fx: fxOf('vignette', 'pulse'), sub: 'neon', title: 'neon', accent: '#FF5FC8' } },
-  { id: 'news', cat: '口播', pro: 1, n: '新聞快報', d: '新聞下標＋色條＋進度條', e: '📰', bg: 'linear-gradient(135deg,#8E0E00,#1F1C18)', sample: '今日*重點*一次看', set: { filter: 'bright', fx: fxOf('bars', 'progress'), sub: 'box', title: 'news', accent: '#E8322C' } },
-  { id: 'finance', cat: '口播', pro: 1, n: '財經觀點', d: '金色下標＋黑底字幕', e: '📈', bg: 'linear-gradient(135deg,#0f2027,#2c5364)', sample: '房價*還會漲*嗎？', set: { filter: 'cool', fx: fxOf('progress', 'intro'), sub: 'box', title: 'news', accent: '#D4A04B' } },
-  { id: 'interview', cat: '口播', pro: 1, n: '街頭訪問', d: '黃色下標＋手持晃動', e: '🎙️', bg: 'linear-gradient(135deg,#f7971e,#ffd200)', sample: '你*最想買*哪一區？', set: { filter: 'bright', fx: fxOf('shake', 'progress'), sub: 'yellow', title: 'news', accent: '#FFD400' } },
-  { id: 'study', cat: '口播', pro: 1, n: '讀書筆記', d: '打字機標題＋清新色調', e: '📚', bg: 'linear-gradient(135deg,#e0eafc,#cfdef3)', sample: '今天學到的*一件事*', set: { filter: 'jp', fx: fxOf('progress'), sub: 'clean', title: 'typing', accent: '#3AA0FF' } },
-  { id: 'tech', cat: '商業', pro: 1, n: '科技評測', d: '冷色調＋藍框大字＋分色', e: '💻', bg: 'linear-gradient(135deg,#000428,#004e92)', sample: '這台*值得買*嗎', set: { filter: 'cool', fx: fxOf('rgb', 'progress', 'intro'), sub: 'classic', title: 'outline', accent: '#3AA0FF' } },
-  { id: 'ecom', cat: '商業', pro: 1, n: '好物開箱', d: '斜角標籤＋泡泡字幕＋錢貼圖', e: '🛍️', bg: 'linear-gradient(135deg,#ff416c,#ff4b2b)', sample: '這個*真的好用*', set: { filter: 'bright', fx: fxOf('intro', 'progress', 'sparkle'), sub: 'bubble', title: 'tag', accent: '#FF4D4F', sticker: '💰' } },
-  { id: 'recipe', cat: '生活', pro: 1, n: '料理教學', d: '對話泡泡＋暖色緩慢推近', e: '🍳', bg: 'linear-gradient(135deg,#f46b45,#eea849)', sample: '3 步驟*零失敗*', set: { filter: 'food', fx: fxOf('kenburns', 'progress'), sub: 'yellow', title: 'bubble', accent: '#FF8A2A' } },
-  { id: 'travel', cat: '生活', pro: 1, n: '旅行紀錄', d: '暖陽＋緩慢推近＋日期', e: '✈️', bg: 'linear-gradient(135deg,#56ccf2,#2f80ed)', sample: '說走*就走*', set: { filter: 'warm', fx: fxOf('kenburns', 'date'), sub: 'clean', title: 'hand', accent: '#FFFFFF', trans: 'cross' } },
-  { id: 'pet', cat: '可愛', pro: 1, n: '萌寵萌娃', d: '飄愛心＋對話泡泡', e: '🐶', bg: 'linear-gradient(135deg,#ffecd2,#fcb69f)', sample: '今天也*超可愛*', set: { filter: 'cream', fx: fxOf('hearts'), sub: 'bubble', title: 'bubble', accent: '#FF5FC8', sticker: '❤️' } },
-  { id: 'love', cat: '可愛', pro: 1, n: '甜蜜戀愛', d: '粉色重點＋愛心＋光點', e: '💕', bg: 'linear-gradient(135deg,#ff9a9e,#fecfef)', sample: '和你的*每一天*', set: { filter: 'cream', fx: fxOf('hearts', 'sparkle'), sub: 'clean', title: 'hand', accent: '#FF5FC8', trans: 'cross' } },
-  { id: 'kstyle', cat: '可愛', pro: 1, n: '韓系質感', d: '奶油色＋漸層字＋光點', e: '🌸', bg: 'linear-gradient(135deg,#fbc2eb,#a6c1ee)', sample: '今日*穿搭*', set: { filter: 'cream', fx: fxOf('sparkle'), sub: 'clean', title: 'gradient', accent: '#FF5FC8' } },
-  { id: 'festival', cat: '可愛', pro: 1, n: '節慶祝賀', d: '漸層大字＋閃亮光點＋彩帶貼圖', e: '🎉', bg: 'linear-gradient(135deg,#f83600,#f9d423)', sample: '*新年快樂*', set: { filter: 'vivid', fx: fxOf('sparkle', 'intro'), sub: 'pop', title: 'gradient', accent: '#FFD400', sticker: '🎉' } },
-  { id: 'fitness', cat: '動感', pro: 1, n: '健身運動', d: '斜角標籤＋卡點＋晃動', e: '💪', bg: 'linear-gradient(135deg,#11998e,#38ef7d)', sample: '*10 分鐘*燃脂', set: { filter: 'vivid', fx: fxOf('pulse', 'shake', 'progress'), sub: 'pop', title: 'tag', accent: '#2EE59D', trans: 'zoom' } },
-  { id: 'glitch', cat: '動感', pro: 1, n: '故障藝術', d: '分色故障＋閃白＋霓虹', e: '📺', bg: 'linear-gradient(135deg,#0f0c29,#302b63,#24243e)', sample: 'ERROR *404*', set: { filter: 'night', fx: fxOf('rgb', 'flash', 'grain'), sub: 'pop', title: 'neon', accent: '#3AA0FF', trans: 'glitch' } },
-  { id: 'sport', cat: '動感', pro: 1, n: '運動賽事', d: '黃字大標＋晃動＋縮放轉場', e: '🏀', bg: 'linear-gradient(135deg,#f12711,#2c3e50)', sample: '*絕殺*瞬間', set: { filter: 'vivid', fx: fxOf('shake', 'flash', 'intro'), sub: 'yellow', title: 'yellow', accent: '#FFD400', trans: 'zoom' } },
-  { id: 'dv', cat: '電影', pro: 1, n: '復古 DV', d: 'REC 錄影框＋打字機＋顆粒', e: '📹', bg: 'linear-gradient(135deg,#434343,#000)', sample: '2006 年的夏天', set: { filter: 'retro', fx: fxOf('rec', 'grain'), sub: 'classic', title: 'typing', accent: '#FF8A2A' } },
-  { id: 'moody', cat: '電影', pro: 1, n: '夜晚心情', d: '電影黑邊＋低調＋顆粒', e: '🌙', bg: 'linear-gradient(135deg,#141e30,#243b55)', sample: '有些話*只想說給自己聽*', set: { filter: 'film', fx: fxOf('letterbox', 'grain', 'vignette'), sub: 'clean', title: 'cinema', titleDur: 4, accent: '#FFFFFF', trans: 'black' } },
-  { id: 'drama', cat: '電影', pro: 1, n: '劇情短片', d: '打字機字卡＋黑邊＋暗角', e: '🎭', bg: 'linear-gradient(135deg,#3a1c71,#d76d77,#ffaf7b)', sample: '第一集：*相遇*', set: { filter: 'film', fx: fxOf('letterbox', 'vignette', 'intro'), sub: 'classic', title: 'typing', titleDur: 4, accent: '#FFFFFF', trans: 'black' } },
-];
+// 模板定義在 templates.js（可版本化 JSON）；這裡轉成剪輯器內部格式，未知的代號會被忽略
+const TEMPLATES = ((window.HL_TEMPLATES && window.HL_TEMPLATES.templates) || [{ id: 'none', v: 1, name: '原片', category: '全部', desc: '不套任何效果', thumb: { emoji: '🎬', bg: '#2E323A' }, style: { filter: 'none', fx: [], subtitle: 'classic', title: 'box', accent: '#FFD400' } }]).map((t) => ({
+  id: t.id, v: t.v || 1, cat: t.category, n: t.name, d: t.desc, e: t.thumb?.emoji || '🎬', bg: t.thumb?.bg || '#2E323A', sample: t.sample || '', pro: t.pro ? 1 : 0,
+  set: { filter: t.style.filter, fx: fxOf(...(t.style.fx || [])), sub: t.style.subtitle, title: t.style.title, titleDur: t.style.titleDur || 0, accent: t.style.accent || '#FFD400', sticker: t.style.sticker || '', label: t.style.label || '', trans: t.style.transition || 'none' },
+}));
 const ASPECT_N = { '9:16': '9:16 直式', '1:1': '1:1 方形', '4:5': '4:5 IG', '16:9': '16:9 橫式', orig: '原始比例' };
 const ASPECTS = { '9:16': [9, 16], '1:1': [1, 1], '4:5': [4, 5], '16:9': [16, 9], orig: null };
 const FITS = { cover: '填滿裁切', blur: '完整＋模糊背景', black: '完整＋黑邊' };
@@ -1014,7 +987,8 @@ const pct = (v) => Math.round(v * 100) + '%';
 function applyTemplate(id, silent) {
   const tp = TEMPLATES.find((x) => x.id === id) || TEMPLATES[0];
   if (tp.pro && !plan().pro && !silent) { needPro(`「${tp.n}」是付費模板。免費會員可用 6 套基本模板。`); return; }
-  const st = tp.set;
+  const st = { ...tp.set }; if (!FILTERS[st.filter]) st.filter = 'none'; if (!SUBSTYLES[st.sub]) st.sub = 'classic'; if (!TITLESTYLES[st.title]) st.title = 'box'; if (!TRANS[st.trans]) st.trans = 'none';
+  tplUndo = { id: tp.id, prev: hist.length ? hist[hist.length - 1] : null };
   S.tpl = tp.id; S.filter = st.filter; S.fx = { ...st.fx }; S.sub.style = st.sub; S.title.style = st.title; S.accent = st.accent;
   S.title.dur = st.titleDur || 0; S.title.sticker = st.sticker || ''; S.label = st.label || ''; S.trans = st.trans || 'none';
   if (tp.sample && (!S.title.text.trim() || TEMPLATES.some((x) => x.sample === S.title.text))) S.title.text = tp.sample;
@@ -1022,14 +996,23 @@ function applyTemplate(id, silent) {
   S.adj = DEF().adj; ensureFont(S.title.text + S.label);
   if (!silent) { syncUI(); save(); toast(`已套用「${tp.n}」`); }
 }
-let tplCat = '全部';
-const TPL_CATS = ['全部', '口播', '生活', '商業', '動感', '電影', '可愛'];
+let tplCat = '全部', tplQ = '', tplUndo = null;
+const TPL_CATS = ['全部', '收藏', '房產', '知識', '企業', '生活', '動感', '電影'];
+const favs = new Set(JSON.parse(localStorage.getItem('hl:fav') || '[]'));
 function renderTpls() {
   const pro = plan().pro;
-  if ($('#tplCats')) chips($('#tplCats'), TPL_CATS.map((c) => [c, c === '全部' ? `全部 ${TEMPLATES.length}` : c]), tplCat, (v) => { tplCat = v; renderTpls(); });
-  $('#tpls').innerHTML = TEMPLATES.filter((t) => tplCat === '全部' || t.cat === tplCat).map((t) => `<button class="tpl${S.tpl === t.id ? ' on' : ''}" data-id="${t.id}">${t.pro && !pro ? lockTag : ''}<div class="th" style="background:${t.bg}">${t.e}<em>${escH((t.sample || '').replace(/\*/g, ''))}</em></div><b>${t.n}</b><span>${t.d}</span></button>`).join('');
+  if ($('#tplCats')) chips($('#tplCats'), TPL_CATS.map((c) => [c, c === '全部' ? `全部 ${TEMPLATES.length}` : c === '收藏' ? `★ 收藏 ${favs.size}` : c]), tplCat, (v) => { tplCat = v; renderTpls(); });
+  const q = tplQ.trim().toLowerCase();
+  const list = TEMPLATES.filter((t) => (tplCat === '全部' || (tplCat === '收藏' ? favs.has(t.id) : t.cat === tplCat)) && (!q || (t.n + t.d + t.cat).toLowerCase().includes(q)));
+  if ($('#tplUndo')) { $('#tplUndo').hidden = !tplUndo; if (tplUndo) $('#tplUndoName').textContent = TEMPLATES.find((t) => t.id === tplUndo.id)?.n || ''; }
+  $('#tpls').innerHTML = (list.length ? '' : `<p class="note">${tplCat === '收藏' ? '還沒有收藏的模板，點模板右上角的 ☆ 收藏。' : '找不到符合的模板。'}</p>`) + list.map((t) => `<button class="tpl${S.tpl === t.id ? ' on' : ''}" data-id="${t.id}" aria-label="套用模板：${escH(t.n)}">${t.pro && !pro ? lockTag : ''}<span class="fav${favs.has(t.id) ? ' on' : ''}" data-fav="${t.id}" role="button" aria-label="${favs.has(t.id) ? '取消收藏' : '收藏'}">${favs.has(t.id) ? '★' : '☆'}</span><div class="th" style="background:${t.bg}">${t.e}<em>${escH((t.sample || '').replace(/\*/g, ''))}</em></div><b>${t.n}</b><span>${t.d}</span></button>`).join('');
 }
-$('#tpls').addEventListener('click', (e) => { const b = e.target.closest('.tpl'); if (b) applyTemplate(b.dataset.id); });
+$('#tpls').addEventListener('click', (e) => {
+  const f = e.target.closest('[data-fav]'); if (f) { e.stopPropagation(); const id = f.dataset.fav; favs.has(id) ? favs.delete(id) : favs.add(id); localStorage.setItem('hl:fav', JSON.stringify([...favs])); renderTpls(); return; }
+  const b = e.target.closest('.tpl'); if (b) applyTemplate(b.dataset.id);
+});
+$('#tplSearch')?.addEventListener('input', (e) => { tplQ = e.target.value; renderTpls(); });
+$('#tplUndoBtn')?.addEventListener('click', () => { if (!tplUndo) return; if (tplUndo.prev) { flushHist(); while (hist.length > 1 && hist[hist.length - 1] !== tplUndo.prev) fut.push(hist.pop()); applySnap(hist[hist.length - 1]); } tplUndo = null; renderTpls(); toast('已復原模板套用'); });
 
 // ---------- 字幕 ----------
 function subsSorted() { return S.subs.map((x) => ({ x, t: toTL(x.clip, x.s) })).sort((a, b) => (a.t ?? 1e9) - (b.t ?? 1e9) || a.x.s - b.x.s); }
