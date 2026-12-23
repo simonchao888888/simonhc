@@ -1,0 +1,31 @@
+# GEI 灰色產業研究所（公開測試版）
+
+> 獨立民間研究資訊平台，研究合法但有爭議、非正式經濟、新興監管落差與犯罪防制的制度與社會影響。不含毒品產業，不提供犯罪操作或規避監管資訊。
+
+網址：https://simonhc.com/gei-f24cf9f7ba49/
+狀態：測試版，全站 noindex。研究內容尚未完成人工與法律審核，所以「已審核內容」為 0，議題頁顯示「待研究」。這是刻意設計，不是載入失敗。
+
+## 主要頁面
+- [首頁](https://simonhc.com/gei-f24cf9f7ba49/)：指標、世界地圖、區域索引
+- [地理研究圖譜](https://simonhc.com/gei-f24cf9f7ba49/atlas/)、[亞洲](https://simonhc.com/gei-f24cf9f7ba49/regions/asia/)、[台灣法域頁](https://simonhc.com/gei-f24cf9f7ba49/jurisdictions/J-TW/)
+- [產業百科](https://simonhc.com/gei-f24cf9f7ba49/encyclopedia/)：12 個研究中心、60 項議題
+- [議題頁範例](https://simonhc.com/gei-f24cf9f7ba49/topics/T032/)
+- [產業生態與制度](https://simonhc.com/gei-f24cf9f7ba49/ecosystem/)、[跨國法律比較](https://simonhc.com/gei-f24cf9f7ba49/compare/)
+- [研究報告](https://simonhc.com/gei-f24cf9f7ba49/reports/)、[資料來源](https://simonhc.com/gei-f24cf9f7ba49/sources/)、[司法案例](https://simonhc.com/gei-f24cf9f7ba49/cases/)
+- [研究方法](https://simonhc.com/gei-f24cf9f7ba49/method/)、[更正申請](https://simonhc.com/gei-f24cf9f7ba49/corrections/)（尚未開放）
+
+## 機器可讀資料
+- [公開資料](https://simonhc.com/gei-f24cf9f7ba49/data/bootstrap.json)：中心、議題、325 個法域、統計數
+- [地圖圖形](https://simonhc.com/gei-f24cf9f7ba49/data/geo.json)：Natural Earth 4.1.0、1:50m、Equal Earth 投影
+
+## 技術
+原生 JavaScript、無前端框架。此網址是正式公開服務的靜態快照；完整系統另有 PostgreSQL、登入審核台與情報工作者，不在此網址對外。
+
+## 歡迎分析的面向
+資訊架構與導覽、首頁對新訪客是否清楚、空狀態的說明方式、手機體驗、無障礙、效能、SEO 與結構化資料準備度、品牌信任感與法律揭露、內容上線順序。
+
+## 不可更動的前提
+- 品牌、深色配色、介面風格與 60 個議題編號（T001–T060）
+- 不得建議虛構內容、數據、案例或作者資歷來填滿空頁
+- 不得建議繞過人工與法律審核
+- 不做監管寬鬆程度排名或犯罪風險地圖
