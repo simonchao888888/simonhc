@@ -2,7 +2,7 @@
 // 建置前執行（package.json 的 build 會先跑這支）：任何一項不一致就停止建置，部署也就不會發生。
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { metrics, perMillion, taxPreset, CALCS, SAVINGS_DEDUCTION, DEFAULT_MARGINAL, sensitivity, costTotals } from '../src/lib/pi-calc.mjs';
+import { metrics, perMillion, scaleToCapital, ownPreset, OWN_CALC, CALCS, SAVINGS_DEDUCTION, DEFAULT_MARGINAL, sensitivity, costTotals } from '../src/lib/pi-calc.mjs';
 import { isFinQuery } from '../src/lib/pi-search.mjs';
 const rd = (p) => JSON.parse(fs.readFileSync(new URL(p, import.meta.url)));
 const entries = rd('../src/data/passive_income/entries.json');
@@ -51,14 +51,19 @@ for (const e of entries) {
 // 設備型：每 100 萬的主要數字已扣本金回收
 for (const e of entries) { const m = metrics(e), pm = perMillion(e, m); if (pm && m.depr > 0) check(pm.month < pm.cashYear / 12, `${e.id}：每 100 萬的主要數字沒有扣本金回收`); }
 
-// B2. 研究頁帶入試算器後，稅額要和研究頁收益試算相同（存款、票券、債券）
+// B2. 研究頁的「換成你的數字」試算器：帶入後的收入與經濟淨收益必須和研究頁相同
 for (const e of entries) {
-  const sc = e.scenario, id = e.cat20 === 'deposits' ? 'deposit' : e.cat20 === 'fixed-income' ? 'bond' : null;
-  if (!sc || !id || !['interest', 'separate', 'none', 'overseas'].includes(sc.tax?.model)) continue;
-  const p = { ...Object.fromEntries(CALCS[id].inputs.map(([k, , d]) => [k, d])), ...(id === 'deposit' ? { principal: sc.capital, rate: sc.gross / sc.capital * 100 } : { amount: sc.capital, coupon: sc.gross / sc.capital * 100 }), ...taxPreset(id, sc) };
-  const got = -CALCS[id].run(p).find((r) => r.k === (id === 'deposit' ? '所得稅' : '稅')).v;
-  const want = sc.tax.model === 'interest' && !sc.tax.savingsDeduction ? sc.gross * DEFAULT_MARGINAL : metrics(e).tax;
-  check(Math.abs(got - want) < 1, `${e.id}：試算器稅額 ${Math.round(got)} ≠ 研究頁 ${Math.round(want)}`);
+  const sc = e.scenario; if (!sc) continue;
+  const m = metrics(e); if (m.netPre == null) continue;
+  const st = OWN_CALC.std(ownPreset(sc, m), OWN_CALC.run(ownPreset(sc, m))), want = (m.netAfter ?? m.netPre) - (m.depr || 0);
+  check(Math.abs(st.econ - want) <= 5 + Math.abs(sc.gross) * 1e-5, `${e.id}：試算器 ${Math.round(st.econ)} ≠ 研究頁 ${Math.round(want)}`);
+}
+// B3. 放大本金：27 萬以上利息要課稅、限額優惠不得等比例放大
+{
+  const S = (id, cap) => scaleToCapital(perMillion(E[id], metrics(E[id])), cap);
+  check(Math.abs(S('twd-deposit', 3e7).year - (547500 - (547500 - 270000) * 0.12)) < 1, '定存 3,000 萬：超過 27 萬的利息沒有課稅');
+  check(S('twd-deposit', 1e7).note?.includes('0.895%'), '定存 1,000 萬：沒有提示大額利率');
+  check(Math.abs(S('digital-savings', 3e7).year - 10500) < 1 && S('digital-savings', 3e7).capped, '數位帳戶優惠只到 30 萬，不能放大');
 }
 
 // D. 研究頁只有一套情境：已有「三種情境」時，試算器不再畫 ±20%
@@ -70,6 +75,7 @@ for (const x of market.items) {
   check(!!f, `行情 ${x.id} 找不到研究頁事實`);
   if (!f) continue;
   const p1 = x.value.match(/(\d+(?:\.\d+)?)\s*%/), p2 = f.v.replace(/,/g, '').match(/(\d+(?:\.\d+)?)\s*%/);
+  for (const n of x.value.replace(/,/g, '').match(/\d+(?:\.\d+)?/g) || []) check(f.v.replace(/,/g, '').includes(n), `行情 ${x.id} 的 ${n} 不在研究頁事實中`);
   if (p1 && p2) check(p1[1] === p2[1], `行情 ${x.id} ${p1[1]}% 與研究頁 ${p2[1]}% 不一致`);
 }
 

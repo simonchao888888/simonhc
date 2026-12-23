@@ -127,7 +127,7 @@ const jsonld = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Si
         <Fragment set:html={pmChart} />
         <p class="src">來源：各研究頁查證數據；稅後以邊際稅率 12% 試算，存款利息先扣全戶 27 萬元儲蓄投資特別扣除額。設備型（屋頂光電）已扣本金回收；高股息 ETF 只算成分股股利，賣股價差與平準金不算進來，因為股價下跌會讓配息率看起來變高。</p>
         <ul class="perf dots"><li><b>領到的現金不等於賺到的錢：</b></li>
-          {pmIds.map((id) => [entryById[id], perfOf(entryById[id])] as const).filter(([, p]) => p.tr).map(([e, p]) => <li><a href={`${BASE}${e.id}/`}>{e.name}</a>：近一年含息總報酬 <b>{p.tr}</b>（至 {p.date}）；過去虧過：{p.worst}</li>)}
+          {pmIds.map((id) => [entryById[id], perfOf(entryById[id])] as const).filter(([, p]) => p.tr).map(([e, p]) => <li><a href={`${BASE}${e.id}/`}>{e.name}</a>{e.id === 'high-dividend-etf' ? '（00878）' : '（01002T）'}：近一年含息總報酬 <b>{p.tr}</b>（至 {p.date}）；過去虧過：{p.worst}</li>)}
           <li>其他項目沒有公開的含息報酬統計；房價與匯率下跌的影響寫在各研究頁。</li></ul>
       </figure>
       <div>

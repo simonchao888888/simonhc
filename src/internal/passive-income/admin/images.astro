@@ -12,7 +12,7 @@ const ST = ['PASS', 'MISMATCH', 'DUPLICATE', 'GENERIC', 'BROKEN', 'LICENSE_UNKNO
   <div class="wrap" style="padding:24px 0 64px">
     <h1>圖片審核總覽（內部）</h1>
     <p class="lead" style="font-size:1rem">共 {rows.length} 種收入模式，逐一實際檢視。{ST.filter((s) => count('audit_status', s)).map((s) => `${s} ${count('audit_status', s)}`).join('・')}。圖片類型：研究封面 {count('image_kind', 'research')}、專屬照片 {count('image_kind', 'photo')}、自製流程圖 {count('image_kind', 'flow')}、仍沿用分類圖 {count('image_kind', 'category')}。
-      <a href="/passive-income/data/image-audit.csv" download>匯出審核報告（CSV）</a></p>
+      審核報告檔在 repo 的 docs/passive-income/v8/image-audit.csv</p>
     <div class="af" role="group" aria-label="篩選">
       <label>領域<select data-f="domain"><option value="">全部</option>{uniq('domain').map((d) => <option>{d}</option>)}</select></label>
       <label>細分類<select data-f="category"><option value="">全部</option>{uniq('category').map((d) => <option>{d}</option>)}</select></label>

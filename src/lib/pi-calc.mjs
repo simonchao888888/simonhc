@@ -284,7 +284,7 @@ export const CALCS = {
       const inc = p.principal * p.rate / 100, tax = p.sep > 0 ? inc * p.sep / 100 : Math.max(0, inc - Math.max(0, SAVINGS_DEDUCTION - (p.used || 0))) * p.marginal / 100, per = inc / p.payouts, nhi = per >= NHI_THRESHOLD ? Math.min(per, NHI_CAP) * NHI_RATE * p.payouts : 0, net = inc - tax - nhi, real = net - p.principal * p.cpi / 100;
       return [R('年利息（稅前）', inc), R('所得稅', -tax, 'money', 'tax'), R('補充保費', -nhi, 'money', 'tax'), R('稅後利息', net), R('扣通膨後實質收益', real, 'money', real >= 0 ? 'income' : 'warn'), R('稅後收益率', net / p.principal, 'pct')];
     },
-    std: (p, rows) => ({ rev: rows[0].v, op: rows[3].v, econ: rows[4].v, prin: null }),
+    std: (p, rows) => ({ rev: rows[0].v, op: rows[3].v, econ: rows[3].v, prin: null }), // 本金不減損，經濟淨收益＝稅後利息；扣通膨的實質收益另列一行
   },
   dividend: {
     title: '股息收入計算機', nature: 'inv', desc: '配息 ≠ 總報酬。股利所得可選合併計稅（8.5% 抵減，上限 8 萬）或分開計稅 28%。',
@@ -711,24 +711,46 @@ export function fmtCalc(r) {
 export function perMillion(e, m) {
   const sc = e.scenario;
   if (!sc || sc.nonCapital || !(sc.capital > 0) || m.netPre == null) return null;
-  const afterTax = m.netAfter != null;
-  const net = afterTax ? m.netAfter : m.netPre;
-  const econ = net - (m.depr || 0);
+  const afterTax = m.netAfter != null, net = afterTax ? m.netAfter : m.netPre;
   // 主要數字＝扣掉本金回收（折舊）後的淨收益；cashYear 是未扣本金回收的帳面現金流，只當註記
-  return { year: (econ / sc.capital) * 1e6, month: (econ / sc.capital) * 1e6 / 12, econYear: (econ / sc.capital) * 1e6, cashYear: (net / sc.capital) * 1e6, afterTax, minCapital: e.minCapital?.v ?? null, capital: sc.capital, retained: !!sc.principalRetained };
+  const pm = { baseYear: ((net - (m.depr || 0)) / sc.capital) * 1e6, baseCash: (net / sc.capital) * 1e6, grossYear: (sc.gross / sc.capital) * 1e6, savings: !!sc.tax?.savingsDeduction, maxCapital: sc.maxCapital ?? null, scaleNote: sc.scaleNote ?? null,
+    afterTax, minCapital: e.minCapital?.v ?? null, capital: sc.capital, retained: !!sc.principalRetained, priceLoss: ((sc.costs || []).filter((c) => /價格下跌|淨值下跌|淨值減少/.test(c.k)).reduce((a, c) => a + c.v, 0) / sc.capital) * 1e6 };
+  const one = scaleToCapital(pm, 1e6);
+  return { ...pm, year: one.year, month: one.month, econYear: one.year, cashYear: one.cashYear };
 }
-/** 研究頁的稅制 → 試算器預設值，讓互動試算的稅和研究頁收益試算相同 */
-export function taxPreset(calcId, sc) {
-  const t = sc?.tax || {}, m = DEFAULT_MARGINAL * 100;
-  if (calcId === 'deposit') return t.model === 'separate' ? { sep: t.rate * 100 } : t.model === 'interest' ? { marginal: m, used: t.savingsDeduction ? 0 : SAVINGS_DEDUCTION } : { marginal: 0 };
-  if (calcId === 'bond') return { marginal: t.model === 'separate' ? t.rate * 100 : t.model === 'interest' ? m : 0 };
-  return {};
-}
-/** 依使用者本金換算（線性換算只在「最低資金門檻以上」才顯示；低於門檻回傳 below=true） */
+/** 依使用者本金換算。大多是等比例；兩個例外要重算：存款利息超過 27 萬扣除額的部分要課稅、限額優惠（maxCapital）超過額度的錢不計息。低於最低資金回傳 below=true */
 export function scaleToCapital(pm, capital) {
   if (!pm) return null;
   const below = pm.minCapital != null && capital < pm.minCapital;
-  return { below, year: (pm.year * capital) / 1e6, month: (pm.month * capital) / 1e6, econYear: (pm.econYear * capital) / 1e6, cashYear: (pm.cashYear * capital) / 1e6 };
+  const used = pm.maxCapital ? Math.min(capital, pm.maxCapital) : capital, capped = used < capital;
+  let year = (pm.baseYear * used) / 1e6, cashYear = (pm.baseCash * used) / 1e6;
+  if (pm.savings) { const g = (pm.grossYear * used) / 1e6; year = cashYear = g - Math.max(0, g - SAVINGS_DEDUCTION) * DEFAULT_MARGINAL; }
+  const note = pm.scaleNote && capital >= pm.scaleNote.from ? pm.scaleNote.text : null;
+  return { below, capped, note, year, month: year / 12, econYear: year, cashYear };
+}
+
+/** 研究頁專用試算器：收入、成本、稅與本金回收全部由該頁收益試算帶入，結果必定和研究頁相同（不列入工具頁） */
+export const OWN_CALC = {
+  title: '換成你的數字', nature: 'inv', desc: '欄位已帶入本頁的收益試算，改成你自己的數字就會重算。',
+  inputs: [['capital', '投入本金', 1000000, 1000, '元', 0, 100000000], ['gross', '一年收入', 50000, 100, '元', 0, 50000000], ['fixed', '一年固定成本', 0, 100, '元', 0, 50000000], ['varPct', '隨收入變動的成本（占收入）', 0, 0.1, '%', 0, 100], ['taxPct', '所得稅與補充保費（占收入）', 0, 0.1, '%', -10, 40], ['recov', '每年要攤回的本金（設備、裝修折舊）', 0, 100, '元', 0, 50000000]],
+  driver: ['gross', 1, '年收入'],
+  formula: ['淨現金流 = 收入 − 固定成本 − 收入 × 變動成本比例', '稅與補充保費 = 收入 × 比例（由本頁試算換算；你的稅率不同請自行調整）', '經濟淨收益 = 淨現金流 − 稅與補充保費 − 每年攤回的本金'],
+  run: (p) => {
+    const v = p.gross * p.varPct / 100, net = p.gross - p.fixed - v, tax = p.gross * p.taxPct / 100, econ = net - tax - p.recov;
+    return [R('一年收入', p.gross), R('成本合計', -(p.fixed + v), 'money', 'cost'), R('所得稅與補充保費', -tax, 'money', 'tax'), R('每年攤回的本金', -p.recov, 'money', 'principal'), R('一年真正賺到', econ, 'money', econ >= 0 ? 'income' : 'warn'), R('平均每月', econ / 12, 'money', econ >= 0 ? 'income' : 'warn'), R('占投入本金', p.capital > 0 ? econ / p.capital : null, 'pct', econ >= 0 ? 'income' : 'warn')];
+  },
+  std: (p, rows) => ({ rev: rows[0].v, op: p.gross - p.fixed - p.gross * p.varPct / 100, econ: rows[4].v, prin: p.recov || null }),
+};
+export function ownPreset(sc, m) {
+  const ct = costTotals(sc), r = (x) => +x.toFixed(3);
+  return { capital: Math.round(sc.capital), gross: Math.round(sc.gross), fixed: Math.round(ct.fixed), varPct: r(ct.variable / sc.gross * 100), taxPct: r(((m.tax ?? 0) + (m.tax == null ? 0 : m.nhi ?? 0)) / sc.gross * 100), recov: Math.round(m.depr || 0) };
+}
+/** 專用試算器帶入本頁數字後，收入與經濟淨收益是否和研究頁相同（誤差 1% 或 20 元內） */
+export function calcMatches(id, preset, sc, m) {
+  const c = CALCS[id]; if (!c) return false;
+  const p = { ...Object.fromEntries(c.inputs.map(([k, , d]) => [k, d])), ...preset }, st = c.std(p, c.run(p)), want = (m.netAfter ?? m.netPre) - (m.depr || 0);
+  const near = (a, b) => a != null && Math.abs(a - b) <= Math.max(20, Math.abs(b) * 0.01);
+  return near(st.rev, sc.gross) && near(st.econ, want);
 }
 
 /** 反向財務自由規劃：目標月收入 → 所需資產（現金收益率法 vs 可持續提領率法）、累積路徑與中斷壓力 */
