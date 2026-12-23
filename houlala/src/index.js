@@ -2,6 +2,7 @@
 import { creds, verify, checkoutParams, ENDPOINT } from './ecpay.js';
 import { mailVerify, setSetting } from './mail.js';
 import { handleAsr, handleQuota } from './asr.js';
+import { handleAnalyze } from './analyze.js';
 
 const DAY = 86400e3;
 const SESSION_DAYS = 30;
@@ -199,6 +200,7 @@ async function api(request, env, ctx) {
   if (method === 'POST' && !bearer && !sameOrigin(request, env)) return err('來源不符', 403);
 
   if (path === '/api/asr') return handleAsr(request, env, clientIp(request), json, err);
+  if (path === '/api/analyze') return handleAnalyze(request, env, clientIp(request), json, err);
 
   if (path === '/api/register') {
     if (await limited(ctx, request, 'reg', 10, 3600)) return err('嘗試太多次，請稍後再試', 429);
