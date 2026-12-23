@@ -52,3 +52,26 @@ $('#pw').onsubmit = async (e) => {
   catch (err) { $('#pwMsg').textContent = err.message; }
 };
 })();
+
+// ---------- B2：本機用量、清除專案、刪除帳號 ----------
+(async () => {
+  const el = document.getElementById('localUse'); if (!el || !window.HLP) return;
+  const mb = (n) => (n / 1048576).toFixed(n > 1048576 * 100 ? 0 : 1) + ' MB';
+  async function show() {
+    const [list, est] = await Promise.all([HLP.list().catch(() => []), HLP.estimate()]);
+    el.textContent = `${list.length} 個專案・已用 ${mb(est.usage || 0)}${est.quota ? `／可用約 ${mb(est.quota)}` : ''}`;
+  }
+  show();
+  document.getElementById('clearLocal').addEventListener('click', async () => {
+    const list = await HLP.list().catch(() => []); if (!list.length) { HL.toast('這台裝置沒有專案'); return; }
+    if (!confirm(`清除這台裝置的 ${list.length} 個專案？影片複本與剪輯設定都會刪除，原始影片不受影響。`)) return;
+    for (const p of list) await HLP.del(p.id); HL.toast('已清除'); show();
+  });
+})();
+document.getElementById('delForm')?.addEventListener('submit', async (e) => {
+  e.preventDefault(); const msg = document.getElementById('delMsg');
+  if (document.getElementById('delConfirm').value.trim() !== '刪除帳號') { msg.textContent = '請輸入「刪除帳號」四個字確認'; return; }
+  if (!confirm('確定要永久刪除帳號嗎？這個動作無法復原。')) return;
+  try { await HL.api('/api/account/delete', { confirm: '刪除帳號', password: document.getElementById('delPw').value }); alert('帳號已刪除。'); location.href = '../'; }
+  catch (err) { msg.textContent = err.message; }
+});

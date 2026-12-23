@@ -62,7 +62,7 @@ async function loadCodes() {
   const cur = cs.batch;
   $('#cbatch').innerHTML = '<option value="">全部批次</option>' + j.batches.map((b) => `<option value="${esc(b.batch)}"${b.batch === cur ? ' selected' : ''}>${esc(b.batch)}（已用 ${b.used}／${b.n}）</option>`).join('');
   $('#crows').innerHTML = j.codes.length ? j.codes.map((c) => { const [t, k] = codeState(c); return `<tr>
-    <td>${!c.used_by && !c.revoked ? `<input type="checkbox" data-csel="${c.code}">` : ''}</td>
+    <td>${!c.used_by && !c.revoked ? `<input type="checkbox" data-csel="${esc(c.key || c.code)}">` : ''}</td>
     <td class="mono">${esc(c.code)}</td><td><span class="pill ${k}">${t}</span></td><td>${esc(c.batch)}</td><td class="hm">${c.days}</td>
     <td class="em">${c.email ? esc(c.email) : '<span class="sm">—</span>'}</td><td class="hm">${d(c.used_at)}</td>
     <td class="hm">${c.expires_at ? `${d(c.expires_at)} 前` : '不限'}</td><td class="hm">${d(c.created_at)}</td></tr>`; }).join('') : '<tr><td colspan="9" class="sm">還沒有開通碼，先在上方產生一批</td></tr>';
@@ -104,7 +104,7 @@ document.addEventListener('click', async (e) => {
   else if (ds.cbulk === 'copy') copy([...csel].join('\n'));
   else if (ds.cbulk === 'revoke') {
     if (!confirm(`確定作廢 ${csel.size} 組開通碼？作廢後就不能再使用。`)) return;
-    try { const r = await HL.api('/api/admin/codes/revoke', { codes: [...csel] }); HL.toast(`已作廢 ${r.changed} 組`); } catch (err) { HL.toast(err.message); }
+    try { const r = await HL.api('/api/admin/codes/revoke', { keys: [...csel] }); HL.toast(`已作廢 ${r.changed} 組`); } catch (err) { HL.toast(err.message); }
     loadCodes();
   }
 });

@@ -37,6 +37,24 @@ OPEN_ACCESS = "1"
 binding = "DB"
 database_name = "houlala"
 
+# 預備環境（staging）：獨立的 Worker 與 D1，不碰正式會員資料；付款關閉。部署：npx wrangler deploy --env staging
+[env.staging]
+name = "houlala-editor-staging"
+workers_dev = true
+[env.staging.vars]
+SITE_URL = "https://houlala-editor-staging.simon-chao888.workers.dev"
+ECPAY_MODE = "off"
+PRO_PRICE = "888"
+PRO_DAYS = "365"
+GOOGLE_CLIENT_ID = ""
+OPERATOR_NAME = "Simon Chao（個人經營）"
+CONTACT_EMAIL = "simon.chao888@gmail.com"
+ADMIN_EMAILS = ""
+OPEN_ACCESS = "1"
+[[env.staging.d1_databases]]
+binding = "DB"
+database_name = "houlala-staging"
+
 [env.dev]
 name = "houlala-editor-dev"
 [env.dev.vars]

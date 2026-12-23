@@ -238,7 +238,7 @@ HL.logout = async () => { try { await api('/api/logout', {}); } catch (e) {} HL.
 let tt = 0;
 HL.toast = (msg, ms = 2400) => {
   injectCss(); let el = document.getElementById('hl-toast');
-  if (!el) { el = document.createElement('div'); el.id = 'hl-toast'; el.style.cssText = 'position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 90px);transform:translateX(-50%);background:#fff;color:#111;padding:9px 16px;border-radius:999px;font:700 13px/1.4 "Noto Sans TC",system-ui,sans-serif;z-index:1100;box-shadow:0 6px 24px rgba(0,0,0,.4);max-width:90vw;text-align:center'; document.body.appendChild(el); }
+  if (!el) { el = document.createElement('div'); el.id = 'hl-toast'; el.setAttribute('role', 'status'); el.setAttribute('aria-live', 'polite'); el.style.cssText = 'position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 90px);transform:translateX(-50%);background:#fff;color:#111;padding:9px 16px;border-radius:999px;font:700 13px/1.4 "Noto Sans TC",system-ui,sans-serif;z-index:1100;box-shadow:0 6px 24px rgba(0,0,0,.4);max-width:90vw;text-align:center'; document.body.appendChild(el); }
   el.textContent = msg; el.hidden = false; clearTimeout(tt); tt = setTimeout(() => (el.hidden = true), ms);
 };
 

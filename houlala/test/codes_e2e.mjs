@@ -39,9 +39,10 @@ if (r.s === 409) r = await a('/api/login', { email: 'admin@example.com', passwor
 ok(r.s === 200, '管理員不需開通碼即可註冊／登入');
 r = await u('/api/admin/users'); ok(r.s === 403, '一般學員不能讀後台');
 r = await tok('/api/admin/users?status=active&q=' + encodeURIComponent(email)); const row = r.users[0];
-ok(row && row.code === c4 && row.batch === 'E2E 測試班' && r.counts.active >= 1, '後台列出使用中的學員與開通碼、批次');
+const masked = (c) => 'HL-••••-' + c.slice(-4); // 新開通碼只存雜湊，後台只顯示末四碼
+ok(row && row.code === masked(c4) && row.batch === 'E2E 測試班' && r.counts.active >= 1, '後台列出使用中的學員與開通碼（末四碼）、批次');
 r = await tok('/api/admin/codes?batch=' + encodeURIComponent('E2E 測試班'));
-ok(r.codes.length === 4 && r.codes.find((c) => c.code === c4).email === email && r.batches.some((b) => b.batch === 'E2E 測試班'), '開通碼清單顯示誰用了哪組碼');
+ok(r.codes.length === 4 && r.codes.find((c) => c.code === masked(c4)).email === email && r.batches.some((b) => b.batch === 'E2E 測試班'), '開通碼清單顯示誰用了哪組碼（末四碼）');
 r = await tok('/api/admin/codes?state=unused&batch=' + encodeURIComponent('E2E 測試班')); ok(r.codes.length === 0, '依狀態篩選開通碼');
 
 // 到期：減天數 → 已到期 → 鎖住；加天數 → 恢復

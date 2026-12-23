@@ -42,38 +42,11 @@ const ACCENTS = ['#FFD400', '#FF4D4F', '#D4A04B', '#2EE59D', '#3AA0FF', '#FF5FC8
 const STICKERS = ['', '🔥', '⭐', '👉', '❗', '💰', '🏠', '😱', '👍', '❤️', '✨', '🎉'];
 const FX = { progress: '進度條', intro: '開場放大', pulse: '卡點縮放', flash: '卡點閃白', grain: '底片顆粒', vignette: '暗角', letterbox: '電影黑邊', date: '日期戳記', frame: '白色相框' , kenburns: '緩慢推近', shake: '手持晃動', rgb: '故障分色', sparkle: '閃亮光點', hearts: '飄愛心', rec: 'DV 錄影框', bars: '新聞色條' };
 const fxOf = (...k) => Object.fromEntries(Object.keys(FX).map((x) => [x, k.includes(x)]));
-const TEMPLATES = [
-  { id: 'none', cat: '口播', n: '原片', d: '不套任何效果', e: '🎬', bg: '#2E323A', set: { filter: 'none', fx: fxOf(), sub: 'classic', title: 'box', accent: '#FFD400' } },
-  { id: 'talk', cat: '口播', n: '知識口播', d: '大標題＋黃字幕＋進度條', e: '🎤', bg: 'linear-gradient(135deg,#1b2a6b,#3a7bd5)', sample: '3 個*一定要知道*的重點', set: { filter: 'bright', fx: fxOf('progress', 'intro'), sub: 'yellow', title: 'box', accent: '#FFD400' } },
-  { id: 'vlog', cat: '生活', n: 'Vlog 日常', d: '奶油色調＋日期戳記', e: '☕', bg: 'linear-gradient(135deg,#d7b08a,#f6e6cf)', sample: '週末的*小日子*', set: { filter: 'cream', fx: fxOf('date'), sub: 'clean', title: 'hand', accent: '#FFFFFF' } },
-  { id: 'jp', cat: '生活', n: '清新日系', d: '低對比淡藍調', e: '🌿', bg: 'linear-gradient(135deg,#a1c4fd,#c2e9fb)', sample: '慢慢生活', set: { filter: 'jp', fx: fxOf(), sub: 'clean', title: 'hand', accent: '#FFFFFF' } },
-  { id: 'retro', cat: '電影', n: '復古底片', d: '顆粒＋暗角＋相框', e: '📼', bg: 'linear-gradient(135deg,#8e5b2f,#e8c39e)', sample: '那年夏天', set: { filter: 'retro', fx: fxOf('grain', 'vignette', 'date', 'frame'), sub: 'classic', title: 'hand', accent: '#FF8A2A' } },
-  { id: 'bw', cat: '電影', n: '黑白質感', d: '高反差黑白＋顆粒', e: '🖤', bg: 'linear-gradient(135deg,#000,#777)', sample: '回憶', set: { filter: 'bw', fx: fxOf('grain', 'vignette'), sub: 'classic', title: 'cinema', titleDur: 3, accent: '#FFFFFF' } },
-  { id: 'house', cat: '商業', pro: 1, n: '房產開箱', d: '金色標題＋黑底字幕', e: '🏠', bg: 'linear-gradient(135deg,#122B40,#D4A04B)', sample: '新竹三房*開箱*', set: { filter: 'bright', fx: fxOf('progress', 'intro'), sub: 'box', title: 'box', accent: '#D4A04B', label: '開箱' } },
-  { id: 'kara', cat: '口播', pro: 1, n: '逐字字幕', d: '字幕跟著講話亮起', e: '💬', bg: 'linear-gradient(135deg,#232526,#5b5f66)', sample: '一分鐘*看懂*', set: { filter: 'bright', fx: fxOf('progress'), sub: 'kara', title: 'yellow', accent: '#FFE100' } },
-  { id: 'beat', cat: '動感', pro: 1, n: '快節奏卡點', d: '跟拍縮放＋閃白＋跳字', e: '⚡', bg: 'linear-gradient(135deg,#ff0844,#ffb199)', sample: '*30 秒*看完', set: { filter: 'vivid', fx: fxOf('pulse', 'flash', 'progress'), sub: 'pop', title: 'yellow', accent: '#FFE100', trans: 'white' } },
-  { id: 'cinema', cat: '電影', pro: 1, n: '電影感', d: '黑邊＋青橙調＋字卡', e: '🎞️', bg: 'linear-gradient(135deg,#0f3443,#d98c3a)', sample: '這一天', set: { filter: 'film', fx: fxOf('letterbox', 'vignette', 'intro'), sub: 'clean', title: 'cinema', titleDur: 3, accent: '#FFFFFF', trans: 'black' } },
-  { id: 'food', cat: '生活', pro: 1, n: '美食探店', d: '暖色＋黃底字幕＋貼圖', e: '🍜', bg: 'linear-gradient(135deg,#f12711,#f5af19)', sample: '這家*必吃*', set: { filter: 'food', fx: fxOf('intro', 'progress'), sub: 'bubble', title: 'yellow', accent: '#FF4D4F', sticker: '🔥', trans: 'zoom' } },
-  { id: 'neon', cat: '動感', pro: 1, n: '霓虹夜景', d: '紫調＋發光字', e: '🌃', bg: 'linear-gradient(135deg,#200122,#6f0000 60%,#ff3df2)', sample: 'CITY *NIGHT*', set: { filter: 'night', fx: fxOf('vignette', 'pulse'), sub: 'neon', title: 'neon', accent: '#FF5FC8' } },
-  { id: 'news', cat: '口播', pro: 1, n: '新聞快報', d: '新聞下標＋色條＋進度條', e: '📰', bg: 'linear-gradient(135deg,#8E0E00,#1F1C18)', sample: '今日*重點*一次看', set: { filter: 'bright', fx: fxOf('bars', 'progress'), sub: 'box', title: 'news', accent: '#E8322C' } },
-  { id: 'finance', cat: '口播', pro: 1, n: '財經觀點', d: '金色下標＋黑底字幕', e: '📈', bg: 'linear-gradient(135deg,#0f2027,#2c5364)', sample: '房價*還會漲*嗎？', set: { filter: 'cool', fx: fxOf('progress', 'intro'), sub: 'box', title: 'news', accent: '#D4A04B' } },
-  { id: 'interview', cat: '口播', pro: 1, n: '街頭訪問', d: '黃色下標＋手持晃動', e: '🎙️', bg: 'linear-gradient(135deg,#f7971e,#ffd200)', sample: '你*最想買*哪一區？', set: { filter: 'bright', fx: fxOf('shake', 'progress'), sub: 'yellow', title: 'news', accent: '#FFD400' } },
-  { id: 'study', cat: '口播', pro: 1, n: '讀書筆記', d: '打字機標題＋清新色調', e: '📚', bg: 'linear-gradient(135deg,#e0eafc,#cfdef3)', sample: '今天學到的*一件事*', set: { filter: 'jp', fx: fxOf('progress'), sub: 'clean', title: 'typing', accent: '#3AA0FF' } },
-  { id: 'tech', cat: '商業', pro: 1, n: '科技評測', d: '冷色調＋藍框大字＋分色', e: '💻', bg: 'linear-gradient(135deg,#000428,#004e92)', sample: '這台*值得買*嗎', set: { filter: 'cool', fx: fxOf('rgb', 'progress', 'intro'), sub: 'classic', title: 'outline', accent: '#3AA0FF' } },
-  { id: 'ecom', cat: '商業', pro: 1, n: '好物開箱', d: '斜角標籤＋泡泡字幕＋錢貼圖', e: '🛍️', bg: 'linear-gradient(135deg,#ff416c,#ff4b2b)', sample: '這個*真的好用*', set: { filter: 'bright', fx: fxOf('intro', 'progress', 'sparkle'), sub: 'bubble', title: 'tag', accent: '#FF4D4F', sticker: '💰' } },
-  { id: 'recipe', cat: '生活', pro: 1, n: '料理教學', d: '對話泡泡＋暖色緩慢推近', e: '🍳', bg: 'linear-gradient(135deg,#f46b45,#eea849)', sample: '3 步驟*零失敗*', set: { filter: 'food', fx: fxOf('kenburns', 'progress'), sub: 'yellow', title: 'bubble', accent: '#FF8A2A' } },
-  { id: 'travel', cat: '生活', pro: 1, n: '旅行紀錄', d: '暖陽＋緩慢推近＋日期', e: '✈️', bg: 'linear-gradient(135deg,#56ccf2,#2f80ed)', sample: '說走*就走*', set: { filter: 'warm', fx: fxOf('kenburns', 'date'), sub: 'clean', title: 'hand', accent: '#FFFFFF', trans: 'cross' } },
-  { id: 'pet', cat: '可愛', pro: 1, n: '萌寵萌娃', d: '飄愛心＋對話泡泡', e: '🐶', bg: 'linear-gradient(135deg,#ffecd2,#fcb69f)', sample: '今天也*超可愛*', set: { filter: 'cream', fx: fxOf('hearts'), sub: 'bubble', title: 'bubble', accent: '#FF5FC8', sticker: '❤️' } },
-  { id: 'love', cat: '可愛', pro: 1, n: '甜蜜戀愛', d: '粉色重點＋愛心＋光點', e: '💕', bg: 'linear-gradient(135deg,#ff9a9e,#fecfef)', sample: '和你的*每一天*', set: { filter: 'cream', fx: fxOf('hearts', 'sparkle'), sub: 'clean', title: 'hand', accent: '#FF5FC8', trans: 'cross' } },
-  { id: 'kstyle', cat: '可愛', pro: 1, n: '韓系質感', d: '奶油色＋漸層字＋光點', e: '🌸', bg: 'linear-gradient(135deg,#fbc2eb,#a6c1ee)', sample: '今日*穿搭*', set: { filter: 'cream', fx: fxOf('sparkle'), sub: 'clean', title: 'gradient', accent: '#FF5FC8' } },
-  { id: 'festival', cat: '可愛', pro: 1, n: '節慶祝賀', d: '漸層大字＋閃亮光點＋彩帶貼圖', e: '🎉', bg: 'linear-gradient(135deg,#f83600,#f9d423)', sample: '*新年快樂*', set: { filter: 'vivid', fx: fxOf('sparkle', 'intro'), sub: 'pop', title: 'gradient', accent: '#FFD400', sticker: '🎉' } },
-  { id: 'fitness', cat: '動感', pro: 1, n: '健身運動', d: '斜角標籤＋卡點＋晃動', e: '💪', bg: 'linear-gradient(135deg,#11998e,#38ef7d)', sample: '*10 分鐘*燃脂', set: { filter: 'vivid', fx: fxOf('pulse', 'shake', 'progress'), sub: 'pop', title: 'tag', accent: '#2EE59D', trans: 'zoom' } },
-  { id: 'glitch', cat: '動感', pro: 1, n: '故障藝術', d: '分色故障＋閃白＋霓虹', e: '📺', bg: 'linear-gradient(135deg,#0f0c29,#302b63,#24243e)', sample: 'ERROR *404*', set: { filter: 'night', fx: fxOf('rgb', 'flash', 'grain'), sub: 'pop', title: 'neon', accent: '#3AA0FF', trans: 'glitch' } },
-  { id: 'sport', cat: '動感', pro: 1, n: '運動賽事', d: '黃字大標＋晃動＋縮放轉場', e: '🏀', bg: 'linear-gradient(135deg,#f12711,#2c3e50)', sample: '*絕殺*瞬間', set: { filter: 'vivid', fx: fxOf('shake', 'flash', 'intro'), sub: 'yellow', title: 'yellow', accent: '#FFD400', trans: 'zoom' } },
-  { id: 'dv', cat: '電影', pro: 1, n: '復古 DV', d: 'REC 錄影框＋打字機＋顆粒', e: '📹', bg: 'linear-gradient(135deg,#434343,#000)', sample: '2006 年的夏天', set: { filter: 'retro', fx: fxOf('rec', 'grain'), sub: 'classic', title: 'typing', accent: '#FF8A2A' } },
-  { id: 'moody', cat: '電影', pro: 1, n: '夜晚心情', d: '電影黑邊＋低調＋顆粒', e: '🌙', bg: 'linear-gradient(135deg,#141e30,#243b55)', sample: '有些話*只想說給自己聽*', set: { filter: 'film', fx: fxOf('letterbox', 'grain', 'vignette'), sub: 'clean', title: 'cinema', titleDur: 4, accent: '#FFFFFF', trans: 'black' } },
-  { id: 'drama', cat: '電影', pro: 1, n: '劇情短片', d: '打字機字卡＋黑邊＋暗角', e: '🎭', bg: 'linear-gradient(135deg,#3a1c71,#d76d77,#ffaf7b)', sample: '第一集：*相遇*', set: { filter: 'film', fx: fxOf('letterbox', 'vignette', 'intro'), sub: 'classic', title: 'typing', titleDur: 4, accent: '#FFFFFF', trans: 'black' } },
-];
+// 模板定義在 templates.js（可版本化 JSON）；這裡轉成剪輯器內部格式，未知的代號會被忽略
+const TEMPLATES = ((window.HL_TEMPLATES && window.HL_TEMPLATES.templates) || [{ id: 'none', v: 1, name: '原片', category: '全部', desc: '不套任何效果', thumb: { emoji: '🎬', bg: '#2E323A' }, style: { filter: 'none', fx: [], subtitle: 'classic', title: 'box', accent: '#FFD400' } }]).map((t) => ({
+  id: t.id, v: t.v || 1, cat: t.category, n: t.name, d: t.desc, e: t.thumb?.emoji || '🎬', bg: t.thumb?.bg || '#2E323A', sample: t.sample || '', pro: t.pro ? 1 : 0,
+  set: { filter: t.style.filter, fx: fxOf(...(t.style.fx || [])), sub: t.style.subtitle, title: t.style.title, titleDur: t.style.titleDur || 0, accent: t.style.accent || '#FFD400', sticker: t.style.sticker || '', label: t.style.label || '', trans: t.style.transition || 'none' },
+}));
 const ASPECT_N = { '9:16': '9:16 直式', '1:1': '1:1 方形', '4:5': '4:5 IG', '16:9': '16:9 橫式', orig: '原始比例' };
 const ASPECTS = { '9:16': [9, 16], '1:1': [1, 1], '4:5': [4, 5], '16:9': [16, 9], orig: null };
 const FITS = { cover: '填滿裁切', blur: '完整＋模糊背景', black: '完整＋黑邊' };
@@ -96,7 +69,7 @@ function proUsed() {
   if (plan().pro) return [];
   const u = [];
   if (clips.length > 3 || clips.reduce((s, c) => s + c.out - c.in, 0) > 180.5) u.push('合併超過 3 段或 3 分鐘');
-  if (clips.some((c) => c.cuts.length) || S.subs.some((x) => x.del)) u.push('文字快剪／刪除停頓');
+  if (clips.some((c) => c.cuts.some((x) => !x.man)) || S.subs.some((x) => x.del)) u.push('文字快剪／刪除停頓');
   if (S.q === 1080) u.push('1080p 畫質');
   if (tplPro(S.tpl)) u.push('付費模板');
   if (!filterAllowed(S.filter)) u.push('付費濾鏡');
@@ -120,14 +93,14 @@ const DEF = () => ({
   music: { id: '', name: '', vol: .45, offset: 0, loop: true, fade: true },
   outro: { on: false, tpl: 'yt', dur: 5, name: '', sub: '', photo: '', sfx: true },
 });
-function normS(o) { // 讀回儲存的設定時補齊欄位、轉換舊版設定
+function normS(o, keepFiles) { // 讀回儲存的設定時補齊欄位、轉換舊版設定
   const d = DEF(), r = Object.assign(d, o);
   r.fx = Object.assign(fxOf(), o.fx); r.adj = Object.assign(DEF().adj, o.adj); r.beauty = Object.assign(DEF().beauty, o.beauty);
   r.music = Object.assign(DEF().music, o.music); r.outro = Object.assign(DEF().outro, o.outro); r.sub = Object.assign(DEF().sub, o.sub); r.title = Object.assign(DEF().title, o.title);
   if (!TRANS[r.trans]) r.trans = r.trans === 'fade' ? 'black' : 'none';
-  if (r.music.id === 'file') r.music.id = '';
+  if (r.music.id === 'file' && !keepFiles) r.music.id = '';
   if (!MODELS[r.model] || !r.modelPicked) r.model = 'base'; // 匯入的音樂重新整理後要重新匯入
-  r.sfx = (r.sfx || []).filter((x) => !String(x.k).startsWith('file:'));
+  if (!keepFiles) r.sfx = (r.sfx || []).filter((x) => !String(x.k).startsWith('file:'));
   return r;
 }
 let S = DEF();
@@ -150,8 +123,9 @@ const lum = (hex) => { const n = parseInt(hex.slice(1), 16); return (n >> 16) * 
 const escH = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const projKey = () => 'hl:p:' + clips.map((c) => c.key).join('|');
 let saveT = 0;
-function save() {
+function save(noHist) {
   dirty = true; lastWorkKey = '';
+  if (!noHist) histPush(); persistSoon();
   clearTimeout(saveT); saveT = setTimeout(() => {
     try {
       const st = { ...S, subs: undefined, wms: undefined };
@@ -185,7 +159,7 @@ function segIndex(T) { if (!segs.length) return -1; for (let i = 0; i < segs.len
 function toSrc(T) { const i = segIndex(T); if (i < 0) return null; const sg = segs[i]; return { i, sg, c: sg.c, st: clamp(sg.s + (T - sg.t0), sg.s, sg.e) }; }
 function toTL(clipId, st) { for (const sg of segs) if (sg.c.id === clipId && st >= sg.s - .001 && st <= sg.e + .001) return sg.t0 + (st - sg.s); return null; }
 const curClip = () => segs[curSeg]?.c || null;
-const srcTime = () => { const sg = segs[curSeg]; return sg ? clamp(active.currentTime, sg.s, sg.e) : 0; };
+const srcTime = () => { const sg = segs[curSeg]; return sg ? clamp(exportSt != null ? exportSt : active.currentTime, sg.s, sg.e) : 0; };
 
 // ---------- 播放器（兩個 video 輪流，切換片段時預先載入下一段；最後接片尾動畫）----------
 vids.forEach((v) => {
@@ -504,8 +478,8 @@ const today = (() => { const d = new Date(); return `'${String(d.getFullYear()).
 // ---------- 繪製 ----------
 let lastWorkKey = '', lastWorkT = -1, lastWorkV = null;
 function drawWork() {
-  const v = active; if (!v || v.readyState < 2 || !work.width) return;
-  const t = v.currentTime, key = JSON.stringify([S.filter, S.adj, S.beauty, S.wms, compareRaw, work.width]);
+  const v = frameOverride || active; if (!v || (!frameOverride && v.readyState < 2) || !work.width) return;
+  const t = frameOverride ? -1 : v.currentTime, key = JSON.stringify([S.filter, S.adj, S.beauty, S.wms, compareRaw, work.width]);
   if (t === lastWorkT && v === lastWorkV && key === lastWorkKey) return;
   lastWorkT = t; lastWorkV = v; lastWorkKey = key;
   const W = work.width, H = work.height;
@@ -662,7 +636,7 @@ cv.addEventListener('pointerup', endDrag); cv.addEventListener('pointercancel', 
 
 // ---------- 加入影片 ----------
 // 讀影片長度與尺寸。iPhone/iPad 的 Safari 有時要放進頁面、等到 loadeddata 才拿得到尺寸
-function probe(file) {
+function probeVideo(file) {
   return new Promise((res) => {
     const v = document.createElement('video'); v.preload = 'metadata'; v.muted = true; v.playsInline = true; v.setAttribute('playsinline', '');
     v.style.cssText = 'position:fixed;width:2px;height:2px;opacity:0;pointer-events:none;left:0;top:0';
@@ -681,6 +655,16 @@ function probe(file) {
     v.src = url;
   });
 }
+// <video> 讀不到時（某些格式只能解碼、不能直接播放），改用 mp4box 讀長度與尺寸
+async function probe(file) {
+  const r = await probeVideo(file); if (r) return r;
+  try {
+    await loadScript('vendor/mp4box.min.js'); await loadScript('vdec.js?v=1');
+    const v = await HLVD.open(file); if (!v || !v.samples.length) return null;
+    const last = v.samples.reduce((m, x) => Math.max(m, x.cts + x.dur), 0);
+    return { url: URL.createObjectURL(file), dur: last, vw: v.displayW, vh: v.displayH, vd: v };
+  } catch (e) { return null; }
+}
 let adding = false;
 async function addFiles(list) {
   const files = [...list].filter((f) => /^video\//.test(f.type) || /\.(mp4|mov|m4v|webm|3gp|mkv|hevc)$/i.test(f.name));
@@ -694,13 +678,14 @@ async function addFiles(list) {
     const used = clips.reduce((s, c) => s + c.out - c.in, 0), room = P.maxTotal - used;
     if (room < 1) { skipped++; continue; }
     const m = await probe(f); if (!m) { failed++; continue; }
-    const c = { id: uid(), file: f, url: m.url, key: f.name + ':' + f.size, name: f.name, dur: m.dur, vw: m.vw, vh: m.vh, in: 0, out: m.dur, cuts: [], thumbs: [] };
+    const c = { id: uid(), file: f, url: m.url, key: f.name + ':' + f.size, name: f.name, dur: m.dur, vw: m.vw, vh: m.vh, in: 0, out: m.dur, cuts: [], thumbs: [], vd: m.vd || null };
     if (c.out > room) { c.out = room; trimmed = true; }
-    clips.push(c); makeThumbs(c);
+    if (!pid) newProjectId(files);
+    clips.push(c); clipReg.set(c.id, c); makeThumbs(c); backupClip(c);
     if (!shown) { shown = true; showClips(true, files.length === 1); } else { rebuild(); renderClips(); }
   }
   adding = false; $('#hint').hidden = tab !== 'wm'; if (tab === 'wm') $('#hint').textContent = '在畫面上拖曳框出浮水印';
-  if (!clips.length) { $('#empty').hidden = false; toast(failed ? '這個影片格式在此瀏覽器無法播放（部分 Android 不支援 iPhone 的 HEVC），請先轉成 MP4' : '沒有加入影片', 5000); return; }
+  if (!clips.length) { $('#empty').hidden = false; toast(failed ? '讀不到這支影片：檔案可能損壞，或此瀏覽器不支援它的格式（例如部分 Android 不支援 iPhone 的 HEVC）。請換一支，或先轉成 MP4' : '沒有加入影片', 5000); return; }
   if (first && files.length > 1) restoreProject();
   if (failed) toast(`有 ${failed} 支影片無法讀取（格式不支援）`, 4000);
   if (skipped || trimmed) {
@@ -710,6 +695,7 @@ async function addFiles(list) {
   }
   if (!vids[1].src || vids[1]._url === vids[0]._url) loadInto(vids[1], clips[1] || clips[0]);
   rebuild(); renderClips(); syncUI(); if (!first) seek(pos);
+  histPush(true); persistSoon(); $('#projName').value = projName; loadWaves();
 }
 function showClips(first, restore) {
   if (first && restore) restoreProject();
@@ -799,7 +785,7 @@ $('#clipList').addEventListener('click', (e) => {
   const row = e.target.closest('.ci'); if (!row) return; const i = +row.dataset.i, a = e.target.dataset.a;
   if (a === 'up' && i > 0) [clips[i - 1], clips[i]] = [clips[i], clips[i - 1]];
   else if (a === 'down' && i < clips.length - 1) [clips[i + 1], clips[i]] = [clips[i], clips[i + 1]];
-  else if (a === 'del') { if (!confirm('刪除這段影片？')) return; const c = clips[i]; clips.splice(i, 1); S.subs = S.subs.filter((x) => x.clip !== c.id); if (!clips.some((x) => x.url === c.url)) URL.revokeObjectURL(c.url); if (!clips.length) { location.reload(); return; } }
+  else if (a === 'del') { if (!confirm('刪除這段影片？')) return; const c = clips[i]; clips.splice(i, 1); S.subs = S.subs.filter((x) => x.clip !== c.id); if (!clips.length) { clips.push(c); toast('至少要保留一段影片；要換影片請按「新專案」'); return; } }
   else { const t = toTL(clips[i].id, kept(clips[i])[0]?.[0] ?? clips[i].in); if (t != null) seek(t); renderClips(); return; }
   rebuild(); renderClips(); save(); seek(Math.min(pos, total));
 });
@@ -807,24 +793,134 @@ $('#splitBtn').addEventListener('click', () => {
   const r = toSrc(pos); if (!r) return; const c = r.c, st = r.st, P = plan();
   if (clips.length >= P.maxClips) { if (P.pro) toast('最多 20 段'); else needPro('免費會員最多 3 段影片。'); return; }
   if (st - c.in < .3 || c.out - st < .3) { toast('太靠近開頭或結尾，無法分割'); return; }
-  const n = { ...c, id: uid(), in: st, cuts: c.cuts.filter((x) => x.s >= st) }; c.cuts = c.cuts.filter((x) => x.s < st); n.out = c.out; c.out = st;
+  const n = { ...c, id: uid(), in: st, cuts: c.cuts.filter((x) => x.s >= st) }; clipReg.set(n.id, n); c.cuts = c.cuts.filter((x) => x.s < st); n.out = c.out; c.out = st;
   S.subs.forEach((x) => { if (x.clip === c.id && x.s >= st) x.clip = n.id; });
   clips.splice(clips.indexOf(c) + 1, 0, n); rebuild(); renderClips(); save(); toast('已分割成兩段');
 });
 $('#setIn').addEventListener('click', () => { const r = toSrc(pos); if (!r) return; r.c.in = clamp(r.st, 0, r.c.out - .3); rebuild(); renderClips(); save(); seek(toTL(r.c.id, kept(r.c)[0]?.[0] ?? r.c.in) ?? 0); });
 $('#setOut').addEventListener('click', () => { const r = toSrc(pos); if (!r) return; r.c.out = clamp(r.st, r.c.in + .3, r.c.dur); rebuild(); renderClips(); save(); });
 
+// ---------- 專案：自動儲存（IndexedDB＋影片複本）、復原／重做、區間刪除、鍵盤 ----------
+let pid = null, projName = '', applyingHist = false;
+const clipReg = new Map(); // 所有出現過的片段（刪除後仍保留，供復原）
+const hist = [], fut = []; let histT = 0;
+const snap = () => JSON.stringify({ S, clips: clips.map((c) => ({ id: c.id, in: c.in, out: c.out, cuts: c.cuts })) });
+function updUndo() { const u = $('#undoBtn'), r = $('#redoBtn'); if (u) u.disabled = hist.length < 2; if (r) r.disabled = !fut.length; }
+function histPush(now) {
+  if (applyingHist || !clips.length) return;
+  clearTimeout(histT);
+  const go = () => { const s = snap(); if (hist[hist.length - 1] !== s) { hist.push(s); if (hist.length > 100) hist.shift(); fut.length = 0; updUndo(); } };
+  if (now) go(); else histT = setTimeout(go, 350);
+}
+function applySnap(str) {
+  const o = JSON.parse(str); applyingHist = true;
+  const keepMusic = S.music.id; S = normS(o.S, true);
+  clips = o.clips.map((m) => { const c = clipReg.get(m.id); if (!c) return null; c.in = m.in; c.out = m.out; c.cuts = m.cuts || []; return c; }).filter(Boolean);
+  if (S.outro.photo) loadOutroImg(); if (S.music.id !== keepMusic) { if (MUSIC[S.music.id]) musicBufFor(S.music.id).then((b) => { musicBuf = b; renderAudio(); }); else if (!S.music.id) musicBuf = null; }
+  rebuild(); syncUI(); renderClips(); seek(Math.min(pos, Math.max(0, total - .01)));
+  applyingHist = false; save(true); updUndo();
+}
+function undo() { flushHist(); if (hist.length < 2) { toast('沒有可以復原的動作'); return; } fut.push(hist.pop()); applySnap(hist[hist.length - 1]); toast('已復原'); }
+function redo() { if (!fut.length) { toast('沒有可以重做的動作'); return; } const s = fut.pop(); hist.push(s); applySnap(s); toast('已重做'); }
+function flushHist() { if (histT) { clearTimeout(histT); histT = 0; const s = snap(); if (clips.length && hist[hist.length - 1] !== s) { hist.push(s); fut.length = 0; } } }
+// 專案自動儲存（設定＋影片複本）
+let persistT = 0;
+function persistSoon() {
+  if (!pid || !self.HLP) return; clearTimeout(persistT);
+  persistT = setTimeout(async () => {
+    try {
+      const th = document.createElement('canvas'), k = 160 / Math.max(cv.width, cv.height); th.width = Math.round(cv.width * k); th.height = Math.round(cv.height * k);
+      try { th.getContext('2d').drawImage(cv, 0, 0, th.width, th.height); } catch (e) {}
+      await HLP.put({ id: pid, name: projName || '未命名專案', updatedAt: Date.now(), duration: total / S.speed, clipCount: clips.length, thumb: th.toDataURL('image/jpeg', .7),
+        backed: clips.every((c) => c.stored), state: { S, clips: clips.map((c) => ({ id: c.id, key: c.key, name: c.name, type: c.file?.type || '', size: c.file?.size || 0, dur: c.dur, vw: c.vw, vh: c.vh, in: c.in, out: c.out, cuts: c.cuts, store: c.store || '', stored: !!c.stored })) } });
+      const st = $('#saveStat'); if (st) st.textContent = clips.every((c) => c.stored) ? '已自動儲存' : '已儲存設定';
+    } catch (e) { console.warn('專案儲存失敗', e); toast('專案儲存失敗：' + (/quota/i.test(e.message) ? '裝置空間不足' : e.message), 4000); }
+  }, 900);
+}
+async function backupClip(c) {
+  if (!pid || !self.HLP || c.stored || !c.file) return;
+  c.store = `${Date.now().toString(36)}_${c.name.replace(/[^\w.\-\u4e00-\u9fff]/g, '_').slice(0, 60)}`;
+  const st = $('#saveStat'); if (st) st.textContent = '備份影片到這台裝置…';
+  const r = await HLP.saveFile(pid, c.store, c.file, (p) => { if (st) st.textContent = `備份影片 ${Math.round(p * 100)}%`; });
+  c.stored = r.ok;
+  if (!r.ok && r.why === 'quota') toast('裝置空間不足：專案設定會保存，但影片沒有備份，重新開啟時要再選一次影片', 5000);
+  if (st) st.textContent = r.ok ? '已自動儲存' : '已儲存設定（影片未備份）';
+  persistSoon();
+}
+function newProjectId(files) { pid = 'p' + Date.now().toString(36) + uid().slice(0, 4); projName = (files[0]?.name || '新專案').replace(/\.[^.]+$/, '').slice(0, 30); }
+async function renderRecent() {
+  const el = $('#recent'); if (!el || !self.HLP) return;
+  let list = []; try { list = await HLP.list(); } catch (e) { el.innerHTML = ''; return; }
+  el.innerHTML = list.length ? `<span class="rc-h">最近的專案</span>${list.slice(0, 8).map((p) => `<div class="rc" data-id="${p.id}"><img src="${p.thumb || ''}" alt=""><span><b>${escH(p.name)}</b><small>${new Date(p.updatedAt).toLocaleString('zh-TW', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' })}・${fmt(p.duration || 0)}${p.backed ? '' : '・需重新選影片'}</small></span><button class="btn sm" data-a="open">開啟</button><button class="btn sm ghost" data-a="del" aria-label="刪除專案">刪除</button></div>`).join('')}<small class="rc-n">專案只存在這台裝置的瀏覽器；清除瀏覽器網站資料會一併刪除。</small>` : '';
+}
+async function openProject(id) {
+  const rec = await HLP.get(id); if (!rec) { toast('找不到這個專案'); return; }
+  $('#empty').hidden = true; $('#hint').hidden = false; $('#hint').textContent = '開啟專案中…';
+  const metas = rec.state.clips, files = []; let missing = [];
+  for (const m of metas) { const f = m.stored ? await HLP.loadFile(id, m.store, m.type) : null; files.push(f); if (!f) missing.push(m); }
+  if (missing.length) {
+    $('#hint').textContent = `請重新選擇原始影片：${missing.map((m) => m.name).join('、')}`;
+    const picked = await new Promise((res) => { const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'video/*'; inp.multiple = true; inp.onchange = () => res([...inp.files]); inp.oncancel = () => res([]); inp.click(); setTimeout(() => res(null), 120000); });
+    if (picked) metas.forEach((m, i) => { if (!files[i]) files[i] = picked.find((f) => f.name === m.name && (!m.size || f.size === m.size)) || picked.find((f) => f.name === m.name) || null; });
+    if (files.some((f) => !f)) { $('#hint').hidden = true; $('#empty').hidden = false; toast('有影片沒有找到，無法開啟這個專案', 4000); return; }
+  }
+  pid = id; projName = rec.name; clips = []; hist.length = 0; fut.length = 0;
+  metas.forEach((m, i) => { const f = files[i]; const c = { id: m.id, file: f, url: URL.createObjectURL(f), key: m.key, name: m.name, dur: m.dur, vw: m.vw, vh: m.vh, in: m.in, out: m.out, cuts: m.cuts || [], thumbs: [], vd: null, store: m.store, stored: m.stored }; clips.push(c); clipReg.set(c.id, c); makeThumbs(c); });
+  S = normS(rec.state.S, true); loadOutroImg(); if (MUSIC[S.music.id]) musicBufFor(S.music.id).then((b) => { musicBuf = b; renderAudio(); }).catch(() => {});
+  loadInto(vids[0], clips[0]); loadInto(vids[1], clips[1] || clips[0]);
+  $('#exportBtn').disabled = false; $('#hint').hidden = true;
+  rebuild(); renderClips(); syncUI(); setCanvasSize(); seek(0); histPush(true);
+  clips.forEach((c) => { if (!c.stored) backupClip(c); });
+  toast(`已開啟「${projName}」`); $('#projName').value = projName; loadWaves(); updUndo();
+}
+// 區間刪除：在時間軸標記起點／終點後刪除（以原素材時間記錄，可復原）
+let rng = null;
+function drawRange() { const el = $('#rng'); if (!el) return; if (!rng || !total) { el.hidden = true; return; } const a = Math.min(rng.a, rng.b ?? rng.a), b = Math.max(rng.a, rng.b ?? rng.a); el.hidden = false; el.style.left = a / total * 100 + '%'; el.style.width = Math.max(.3, (b - a) / total * 100) + '%'; const lab = $('#rngLab'); if (lab) lab.textContent = rng.b == null ? `起點 ${fmt(a / S.speed)}` : `${fmt(a / S.speed)}–${fmt(b / S.speed)}（${((b - a) / S.speed).toFixed(1)} 秒）`; }
+function markIn() { if (!segs.length) return; rng = { a: pos, b: rng && rng.b != null && rng.b > pos ? rng.b : null }; drawRange(); toast('已標記起點，移到結束位置按「標記終點」'); }
+function markOut() { if (!segs.length) return; if (!rng) rng = { a: 0, b: pos }; else rng.b = pos; drawRange(); }
+function deleteRange() {
+  if (!rng || rng.b == null) { toast('先標記起點和終點'); return; }
+  const a = Math.min(rng.a, rng.b), b = Math.max(rng.a, rng.b); if (b - a < .05) { toast('區間太短'); return; }
+  let removed = 0;
+  for (const sg of segs) {
+    const x = Math.max(a, sg.t0), y = Math.min(b, sg.t0 + (sg.e - sg.s)); if (y <= x) continue;
+    sg.c.cuts.push({ s: +(sg.s + (x - sg.t0)).toFixed(3), e: +(sg.s + (y - sg.t0)).toFixed(3), man: 1 }); removed += y - x;
+  }
+  rng = null; drawRange(); rebuild(); renderClips(); save(); seek(Math.min(a, Math.max(0, total - .01)));
+  toast(`已刪除 ${(removed / S.speed).toFixed(1)} 秒（可按復原）`);
+}
+// 鍵盤操作
+document.addEventListener('keydown', (e) => {
+  if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable) return;
+  const mod = e.metaKey || e.ctrlKey, k = e.key.toLowerCase();
+  if (mod && k === 'z') { e.preventDefault(); e.shiftKey ? redo() : undo(); return; }
+  if (mod && k === 'y') { e.preventDefault(); redo(); return; }
+  if (mod && k === 's') { e.preventDefault(); persistSoon(); toast(pid ? '已儲存' : '加入影片後會自動儲存'); return; }
+  if (mod || e.altKey || !segs.length) return;
+  const step = e.shiftKey ? 1 : 1 / 30;
+  if (k === ' ') { e.preventDefault(); togglePlay(); }
+  else if (k === 'arrowleft') { e.preventDefault(); if (playing) togglePlay(); seek(Math.max(0, pos - step * S.speed)); }
+  else if (k === 'arrowright') { e.preventDefault(); if (playing) togglePlay(); seek(Math.min(total - .01, pos + step * S.speed)); }
+  else if (k === 'i') markIn();
+  else if (k === 'o') markOut();
+  else if (k === 'delete' || k === 'backspace') { if (rng && rng.b != null) { e.preventDefault(); deleteRange(); } }
+  else if (k === 's') $('#splitBtn')?.click();
+  else if (k === 'escape') { rng = null; drawRange(); }
+});
+
 // ---------- 時間軸 ----------
 const tl = $('#tl'); let tlDrag = false;
 const tlT = (e) => { const r = tl.getBoundingClientRect(); return clamp((e.clientX - r.left) / r.width, 0, 1) * total; };
-tl.addEventListener('pointerdown', (e) => { if (!segs.length || exporting) return; e.preventDefault(); tl.setPointerCapture(e.pointerId); tlDrag = true; if (playing) togglePlay(); pos = tlT(e); updateTimeline(); seek(pos); });
-tl.addEventListener('pointermove', (e) => { if (!tlDrag) return; pos = tlT(e); updateTimeline(); seek(pos); });
+tl.addEventListener('pointerdown', (e) => { if (!segs.length || exporting) return; e.preventDefault(); tl.setPointerCapture(e.pointerId); tlDrag = e.shiftKey ? 'rng' : true; if (playing) togglePlay(); pos = tlT(e); if (tlDrag === 'rng') { rng = { a: pos, b: pos }; drawRange(); } updateTimeline(); seek(pos); });
+tl.addEventListener('pointermove', (e) => { if (!tlDrag) return; pos = tlT(e); if (tlDrag === 'rng' && rng) { rng.b = pos; drawRange(); } updateTimeline(); seek(pos); });
 const tlEnd = () => { tlDrag = false; }; tl.addEventListener('pointerup', tlEnd); tl.addEventListener('pointercancel', tlEnd);
 function updateTimeline() {
+  drawRange(); if (playing) keepPlayheadVisible();
   $('#ph').style.left = (total ? pos / total * 100 : 0) + '%';
   $('#time').innerHTML = `<b>${fmt(pos / S.speed)}</b> / ${fmt(total / S.speed)}${S.speed !== 1 ? ` <small>(${S.speed}x)</small>` : ''}`;
 }
 function updateMarks() {
+  renderTracks(); drawWave();
   $('#bounds').innerHTML = total ? bounds.map((t) => `<i style="left:${t / total * 100}%"></i>`).join('') : '';
   $('#marks').innerHTML = total ? S.subs.filter((x) => !x.del).map((x) => { const a = toTL(x.clip, x.s), b = toTL(x.clip, Math.min(x.e, x.s + 30)); return a == null ? '' : `<i style="left:${a / total * 100}%;width:${Math.max(.4, ((b ?? a + .5) - a) / total * 100)}%"></i>`; }).join('') + S.sfx.map((x) => { const T = x.outro ? (S.outro.on ? vtotal + x.t : null) : toTL(x.clip, x.st); return T == null ? '' : `<b style="left:${T / total * 100}%"></b>`; }).join('') : '';
 }
@@ -844,6 +940,7 @@ function loop() {
     }
     if (playing) { sfxTick(); if (stopAt != null && pos >= stopAt) stopPlay(); }
   }
+  if (fastRunning) return;
   if (exporting) exportTick();
   if (playing || dirty) {
     dirty = false; render(); updateTimeline();
@@ -890,7 +987,8 @@ const pct = (v) => Math.round(v * 100) + '%';
 function applyTemplate(id, silent) {
   const tp = TEMPLATES.find((x) => x.id === id) || TEMPLATES[0];
   if (tp.pro && !plan().pro && !silent) { needPro(`「${tp.n}」是付費模板。免費會員可用 6 套基本模板。`); return; }
-  const st = tp.set;
+  const st = { ...tp.set }; if (!FILTERS[st.filter]) st.filter = 'none'; if (!SUBSTYLES[st.sub]) st.sub = 'classic'; if (!TITLESTYLES[st.title]) st.title = 'box'; if (!TRANS[st.trans]) st.trans = 'none';
+  tplUndo = { id: tp.id, prev: hist.length ? hist[hist.length - 1] : null };
   S.tpl = tp.id; S.filter = st.filter; S.fx = { ...st.fx }; S.sub.style = st.sub; S.title.style = st.title; S.accent = st.accent;
   S.title.dur = st.titleDur || 0; S.title.sticker = st.sticker || ''; S.label = st.label || ''; S.trans = st.trans || 'none';
   if (tp.sample && (!S.title.text.trim() || TEMPLATES.some((x) => x.sample === S.title.text))) S.title.text = tp.sample;
@@ -898,14 +996,23 @@ function applyTemplate(id, silent) {
   S.adj = DEF().adj; ensureFont(S.title.text + S.label);
   if (!silent) { syncUI(); save(); toast(`已套用「${tp.n}」`); }
 }
-let tplCat = '全部';
-const TPL_CATS = ['全部', '口播', '生活', '商業', '動感', '電影', '可愛'];
+let tplCat = '全部', tplQ = '', tplUndo = null;
+const TPL_CATS = ['全部', '收藏', '房產', '知識', '企業', '生活', '動感', '電影'];
+const favs = new Set(JSON.parse(localStorage.getItem('hl:fav') || '[]'));
 function renderTpls() {
   const pro = plan().pro;
-  if ($('#tplCats')) chips($('#tplCats'), TPL_CATS.map((c) => [c, c === '全部' ? `全部 ${TEMPLATES.length}` : c]), tplCat, (v) => { tplCat = v; renderTpls(); });
-  $('#tpls').innerHTML = TEMPLATES.filter((t) => tplCat === '全部' || t.cat === tplCat).map((t) => `<button class="tpl${S.tpl === t.id ? ' on' : ''}" data-id="${t.id}">${t.pro && !pro ? lockTag : ''}<div class="th" style="background:${t.bg}">${t.e}<em>${escH((t.sample || '').replace(/\*/g, ''))}</em></div><b>${t.n}</b><span>${t.d}</span></button>`).join('');
+  if ($('#tplCats')) chips($('#tplCats'), TPL_CATS.map((c) => [c, c === '全部' ? `全部 ${TEMPLATES.length}` : c === '收藏' ? `★ 收藏 ${favs.size}` : c]), tplCat, (v) => { tplCat = v; renderTpls(); });
+  const q = tplQ.trim().toLowerCase();
+  const list = TEMPLATES.filter((t) => (tplCat === '全部' || (tplCat === '收藏' ? favs.has(t.id) : t.cat === tplCat)) && (!q || (t.n + t.d + t.cat).toLowerCase().includes(q)));
+  if ($('#tplUndo')) { $('#tplUndo').hidden = !tplUndo; if (tplUndo) $('#tplUndoName').textContent = TEMPLATES.find((t) => t.id === tplUndo.id)?.n || ''; }
+  $('#tpls').innerHTML = (list.length ? '' : `<p class="note">${tplCat === '收藏' ? '還沒有收藏的模板，點模板右上角的 ☆ 收藏。' : '找不到符合的模板。'}</p>`) + list.map((t) => `<button class="tpl${S.tpl === t.id ? ' on' : ''}" data-id="${t.id}" aria-label="套用模板：${escH(t.n)}">${t.pro && !pro ? lockTag : ''}<span class="fav${favs.has(t.id) ? ' on' : ''}" data-fav="${t.id}" role="button" aria-label="${favs.has(t.id) ? '取消收藏' : '收藏'}">${favs.has(t.id) ? '★' : '☆'}</span><div class="th" style="background:${t.bg}">${t.e}<em>${escH((t.sample || '').replace(/\*/g, ''))}</em></div><b>${t.n}</b><span>${t.d}</span></button>`).join('');
 }
-$('#tpls').addEventListener('click', (e) => { const b = e.target.closest('.tpl'); if (b) applyTemplate(b.dataset.id); });
+$('#tpls').addEventListener('click', (e) => {
+  const f = e.target.closest('[data-fav]'); if (f) { e.stopPropagation(); const id = f.dataset.fav; favs.has(id) ? favs.delete(id) : favs.add(id); localStorage.setItem('hl:fav', JSON.stringify([...favs])); renderTpls(); return; }
+  const b = e.target.closest('.tpl'); if (b) applyTemplate(b.dataset.id);
+});
+$('#tplSearch')?.addEventListener('input', (e) => { tplQ = e.target.value; renderTpls(); });
+$('#tplUndoBtn')?.addEventListener('click', () => { if (!tplUndo) return; if (tplUndo.prev) { flushHist(); while (hist.length > 1 && hist[hist.length - 1] !== tplUndo.prev) fut.push(hist.pop()); applySnap(hist[hist.length - 1]); } tplUndo = null; renderTpls(); toast('已復原模板套用'); });
 
 // ---------- 字幕 ----------
 function subsSorted() { return S.subs.map((x) => ({ x, t: toTL(x.clip, x.s) })).sort((a, b) => (a.t ?? 1e9) - (b.t ?? 1e9) || a.x.s - b.x.s); }
@@ -968,12 +1075,15 @@ $('#srtIn').addEventListener('change', async (e) => {
   S.subs = S.subs.filter((x) => x.del); items.forEach(([a, b, t]) => { if (a < total) { const x = subAtTL(a, b, t); if (x) S.subs.push(x); } });
   ensureFont(items.map((x) => x[2]).join('')); renderSubList(); save(); toast(`已匯入 ${items.length} 句（時間以剪好的影片為準）`);
 });
-$('#srtOut').addEventListener('click', () => {
+function subFile(kind) {
   const list = subsSorted().filter((o) => !o.x.del && o.t != null); if (!list.length) { toast('目前沒有字幕'); return; }
-  const ts = (t) => { t /= S.speed; const h = Math.floor(t / 3600), m = Math.floor(t / 60) % 60, s = Math.floor(t) % 60, ms = Math.round((t % 1) * 1000) % 1000; return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')},${String(ms).padStart(3, '0')}`; };
-  const body = list.map(({ x, t }, i) => `${i + 1}\n${ts(t)} --> ${ts(toTL(x.clip, x.e) ?? t + (x.e - x.s))}\n${x.text.replace(/\*/g, '')}\n`).join('\n');
-  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([body], { type: 'text/plain' })); a.download = 'subtitles.srt'; a.click();
-});
+  const vtt = kind === 'vtt';
+  const ts = (t) => { const v = Math.max(0, Math.round(t / S.speed * 1000)), p = (n, w = 2) => String(n).padStart(w, '0'); return `${p(Math.floor(v / 3600000))}:${p(Math.floor(v / 60000) % 60)}:${p(Math.floor(v / 1000) % 60)}${vtt ? '.' : ','}${p(v % 1000, 3)}`; };
+  const body = (vtt ? 'WEBVTT\n\n' : '') + list.map(({ x, t }, i) => `${i + 1}\n${ts(t)} --> ${ts(toTL(x.clip, x.e) ?? t + (x.e - x.s))}\n${x.text.replace(/\*/g, '')}\n`).join('\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([body], { type: vtt ? 'text/vtt' : 'text/plain' })); a.download = 'subtitles.' + kind; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+}
+$('#srtOut').addEventListener('click', () => subFile('srt'));
+$('#vttOut').addEventListener('click', () => subFile('vtt'));
 
 // ---------- 自動辨識字幕 ----------
 const audioCache = new Map();
@@ -990,7 +1100,7 @@ async function decode16k(c, onProgress = () => {}) {
   if (audioCache.has(c.url)) return audioCache.get(c.url);
   let out = null;
   try {
-    await loadScript('vendor/mp4box.min.js'); await loadScript('aac.js?v=2');
+    await loadScript('vendor/mp4box.min.js'); await loadScript('aac.js?v=3');
     const chunks = await HLAAC.extractAdts(c.file, { chunkSec: 60, onProgress: (p) => onProgress(p * .3) });
     if (chunks && chunks.length) {
       out = new Float32Array(Math.ceil((c.dur + 2) * 16000));
@@ -1487,6 +1597,158 @@ HL.onChange((u) => {
 $('#acctBtn').addEventListener('click', () => { if (!HL.user) HL.openAuth('login'); else location.href = HL.url('/account/'); });
 
 // ---------- 匯出 ----------
+// ---------- 精準匯出（WebCodecs）：逐格解碼原始影片 → 套用與預覽相同的畫面處理 → H.264 編碼 → MP4 ----------
+// 聲音另外離線混音（原聲＋配樂＋音效），以時間戳對齊畫面，不受手機效能或背景切換影響
+let fastLabel = '';
+const FPS = 30;
+async function fastSupport() {
+  if (typeof VideoEncoder === 'undefined' || typeof AudioEncoder === 'undefined' || typeof VideoFrame === 'undefined' || typeof VideoDecoder === 'undefined' || !OACx) return { ok: false, why: '這個瀏覽器不支援 WebCodecs' };
+  try { await loadScript('vendor/mp4box.min.js'); await loadScript('aac.js?v=3'); await loadScript('vdec.js?v=1'); await loadScript('vendor/mp4-muxer.min.js'); } catch (e) { return { ok: false, why: e.message }; }
+  const [W, H] = outSize(); let vcfg = null;
+  for (const codec of ['avc1.640028', 'avc1.4d0028', 'avc1.42E028', 'avc1.640033']) {
+    const c = { codec, width: W, height: H, bitrate: S.q >= 1080 ? 8e6 : 5e6, framerate: FPS, avc: { format: 'avc' } };
+    try { if ((await VideoEncoder.isConfigSupported(c)).supported) { vcfg = c; break; } } catch (e) {}
+  }
+  if (!vcfg) return { ok: false, why: '這台裝置沒有 H.264 編碼器' };
+  let acfg = null;
+  for (const codec of ['mp4a.40.2', 'opus']) { const c = { codec, sampleRate: 48000, numberOfChannels: 2, bitrate: 128000 }; try { if ((await AudioEncoder.isConfigSupported(c)).supported) { acfg = c; break; } } catch (e) {} }
+  if (!acfg) return { ok: false, why: '這台裝置沒有聲音編碼器' };
+  for (const c of clips) {
+    if (!c.vd) { try { c.vd = await HLVD.open(c.file); } catch (e) { c.vd = null; } }
+    if (!c.vd) return { ok: false, why: `「${c.name}」無法逐格解碼（格式或編碼不支援）` };
+  }
+  return { ok: true, vcfg, acfg };
+}
+// 原聲：依片段解碼成原始取樣率（MP4/MOV 只抽聲音軌、每段 60 秒；其他格式整檔解碼）
+const fullAudio = new Map();
+async function clipAudioChunks(c) {
+  if (fullAudio.has(c.url)) return fullAudio.get(c.url);
+  const p = (async () => {
+    let out = [];
+    try { const ch = await HLAAC.extractAdts(c.file, { chunkSec: 60 }); if (ch && ch.length) for (const x of ch) out.push({ t0: x.t0, buf: await decodeAB(await x.blob.arrayBuffer()) }); } catch (e) { out = []; }
+    if (!out.length) { try { out = [{ t0: 0, buf: await decodeAB(await c.file.arrayBuffer()) }]; } catch (e) { out = []; } } // 沒有聲音軌時就是靜音
+    return out;
+  })();
+  fullAudio.set(c.url, p); if (fullAudio.size > 3) fullAudio.delete(fullAudio.keys().next().value);
+  return p;
+}
+async function mixBlock(B0, B1) {
+  const SRm = 48000, len = Math.max(1, Math.round((B1 - B0) * SRm)), oc = new OACx(2, len, SRm), sp = S.speed;
+  const T0 = B0 * sp, T1 = B1 * sp;
+  const vg = oc.createGain(); vg.gain.value = S.mute ? 0 : S.orig; vg.connect(oc.destination);
+  for (const sg of segs) {
+    const a = Math.max(T0, sg.t0), b = Math.min(T1, sg.t0 + (sg.e - sg.s)); if (b <= a) continue;
+    const ss = sg.s + (a - sg.t0), se = sg.s + (b - sg.t0), when = (a - T0) / sp;
+    for (const ch of await clipAudioChunks(sg.c)) {
+      const x = Math.max(ss, ch.t0), y = Math.min(se, ch.t0 + ch.buf.duration); if (y <= x) continue;
+      const n = oc.createBufferSource(); n.buffer = ch.buf; n.playbackRate.value = sp; n.connect(vg);
+      n.start(when + (x - ss) / sp, x - ch.t0, y - x);
+    }
+  }
+  if (musicBuf && S.music.id) {
+    const mg = oc.createGain(); mg.connect(oc.destination); const d = musicBuf.duration, totalOut = total / sp;
+    mg.gain.setValueAtTime(S.music.vol, 0);
+    if (S.music.fade) { const fs = Math.min(2, totalOut), st = totalOut - fs - B0; if (st < B1 - B0) { mg.gain.setValueAtTime(S.music.vol * clamp((totalOut - Math.max(B0, st + B0)) / fs, 0, 1), Math.max(0, st)); mg.gain.linearRampToValueAtTime(0, Math.max(0, totalOut - B0)); } }
+    const off = S.music.offset + B0;
+    if (S.music.loop || off < d) { const n = oc.createBufferSource(); n.buffer = musicBuf; n.loop = S.music.loop; n.connect(mg); n.start(0, S.music.loop ? off % d : off); }
+  }
+  const sg2 = oc.createGain(); sg2.gain.value = S.sfxVol; sg2.connect(oc.destination);
+  for (const [T, k] of sfxEvents()) { if (T < T0 - 3 || T >= T1) continue; const buf = sfxBufs.get(k) || await loadSfx(k); if (!buf) continue; const n = oc.createBufferSource(); n.buffer = buf; n.connect(sg2); const w = (T - T0) / sp; if (w >= 0) n.start(w); else if (-w < buf.duration) n.start(0, -w); }
+  return oc.startRendering();
+}
+let frameOverride = null, exportSt = null, fastRunning = false;
+async function runFastExport(sup) {
+  fastRunning = true;
+  const { vcfg, acfg } = sup, W = vcfg.width, H = vcfg.height, outDur = total / S.speed, N = Math.max(1, Math.round(outDur * FPS));
+  let target, fileHandle = null, writable = null;
+  try {
+    if (!navigator.storage?.getDirectory || !('createWritable' in FileSystemFileHandle.prototype)) throw 0;
+    const root = await navigator.storage.getDirectory(); fileHandle = await root.getFileHandle('houlala-export.mp4', { create: true }); writable = await fileHandle.createWritable();
+    target = new Mp4Muxer.FileSystemWritableFileStreamTarget(writable);
+  } catch (e) { target = new Mp4Muxer.ArrayBufferTarget(); writable = null; }
+  const aac = acfg.codec === 'mp4a.40.2';
+  const muxer = new Mp4Muxer.Muxer({ target, video: { codec: 'avc', width: W, height: H, frameRate: FPS }, audio: { codec: aac ? 'aac' : 'opus', numberOfChannels: 2, sampleRate: 48000 }, fastStart: writable ? false : 'in-memory', firstTimestampBehavior: 'offset' });
+  let encErr = null;
+  const venc = new VideoEncoder({ output: (ch, meta) => muxer.addVideoChunk(ch, meta), error: (e) => { encErr = e; } });
+  venc.configure(vcfg);
+  const aenc = new AudioEncoder({ output: (ch, meta) => muxer.addAudioChunk(ch, meta), error: (e) => { encErr = e; } });
+  aenc.configure(acfg);
+  fastLabel = `MP4（H.264${aac ? '＋AAC' : '＋Opus'}）`;
+  const rc = document.createElement('canvas'), t0w = performance.now();
+  let gen = null, genClip = null, cur = null, nxt = null, lastSegIdx = -1, outroEntered = false, audioDone = 0;
+  const closeGen = async () => { if (cur) { cur.close(); cur = null; } if (nxt) { nxt.close(); nxt = null; } if (gen) { try { await gen.return(); } catch (e) {} gen = null; } genClip = null; };
+  const BLOCK = 10;
+  try {
+    for (let k = 0; k < N; k++) {
+      if (expCancel) throw new Error('cancel'); if (encErr) throw encErr;
+      const outT = k / FPS, T = Math.min(total - 1e-4, outT * S.speed);
+      // 聲音：每 10 秒一塊，先於畫面送進編碼器
+      while (audioDone < Math.min(outDur, outT + BLOCK) - 1e-6) {
+        const b0 = audioDone, b1 = Math.min(outDur, b0 + BLOCK), buf = await mixBlock(b0, b1);
+        const n = buf.length, data = new Float32Array(n * 2); data.set(buf.getChannelData(0), 0); data.set(buf.getChannelData(1), n);
+        const ad = new AudioData({ format: 'f32-planar', sampleRate: 48000, numberOfFrames: n, numberOfChannels: 2, timestamp: Math.round(b0 * 1e6), data }); aenc.encode(ad); ad.close();
+        audioDone = b1;
+      }
+      pos = T;
+      if (isOutroAt(T)) {
+        if (!outroEntered) { outroEntered = true; if (bounds.length && lastSegIdx >= 0) transCache.set(vtotal.toFixed(2), copyCanvas(baseC)); outroBg = copyCanvas(work); await closeGen(); }
+        frameOverride = null; exportSt = null; inOutro = true;
+      } else {
+        const r = toSrc(T);
+        if (r.i !== lastSegIdx) {
+          const b = bounds.find((x) => Math.abs(x - r.sg.t0) < .01);
+          if (lastSegIdx >= 0 && b != null) transCache.set(b.toFixed(2), copyCanvas(baseC));
+          // 同一段影片的連續區間用同一個解碼器往下讀；換影片或往回跳才重開
+          const prev = segs[lastSegIdx];
+          if (!gen || genClip !== r.c || (prev && r.sg.s < prev.e - .01) || (prev && r.sg.s - prev.e > 3)) {
+            await closeGen(); genClip = r.c;
+            let to = r.sg.e; for (let j = r.i + 1; j < segs.length && segs[j].c === r.c; j++) to = segs[j].e;
+            gen = HLVD.frames(r.c.vd, r.sg.s, to);
+          }
+          lastSegIdx = r.i; curSeg = r.i; setWork();
+        }
+        // 取到「時間 ≤ 目前來源時間」的最新一格
+        const st = r.st + .5 / FPS * S.speed;
+        if (!cur) { const x = await gen.next(); cur = x.done ? null : x.value; }
+        while (true) {
+          if (!nxt) { const x = await gen.next(); nxt = x.done ? null : x.value; }
+          if (nxt && nxt.timestamp / 1e6 <= st) { if (cur) cur.close(); cur = nxt; nxt = null; } else break;
+        }
+        if (cur) frameOverride = HLVD.oriented(r.c.vd, cur, rc);
+        exportSt = r.st; inOutro = false;
+      }
+      lastWorkKey = ''; render();
+      const vf = new VideoFrame(cv, { timestamp: Math.round(outT * 1e6), duration: Math.round(1e6 / FPS) });
+      venc.encode(vf, { keyFrame: k % (FPS * 2) === 0 }); vf.close();
+      while (venc.encodeQueueSize > 6) await new Promise((r) => setTimeout(r, 2));
+      if (k % 6 === 0) {
+        const pc = (k + 1) / N, el = (performance.now() - t0w) / 1000;
+        $('#expBar').style.width = (pc * 100).toFixed(1) + '%';
+        $('#expTxt').textContent = `精準匯出 ${Math.round(pc * 100)}%・約剩 ${Math.max(0, Math.round(el / pc - el))} 秒（不用保持畫面播放，但請不要關閉頁面）`;
+        await new Promise((r) => setTimeout(r, 0));
+      }
+    }
+    await venc.flush(); await aenc.flush(); if (encErr) throw encErr;
+    muxer.finalize();
+    let blob;
+    if (writable) { await writable.close(); blob = new Blob([await fileHandle.getFile()], { type: 'video/mp4' }); }
+    else blob = new Blob([target.buffer], { type: 'video/mp4' });
+    return blob;
+  } finally {
+    fastRunning = false; await closeGen(); frameOverride = null; exportSt = null; inOutro = false;
+    try { if (venc.state !== 'closed') venc.close(); } catch (e) {} try { if (aenc.state !== 'closed') aenc.close(); } catch (e) {}
+    if (writable && expCancel) { try { await writable.abort(); } catch (e) {} }
+  }
+}
+function showExportResult(blob, type, label) {
+  if (outUrl) URL.revokeObjectURL(outUrl); outUrl = URL.createObjectURL(blob);
+  const ext = type.includes('mp4') ? 'mp4' : 'webm', name = `houlala_${new Date().toISOString().slice(0, 16).replace(/[-:T]/g, '')}.${ext}`;
+  $('#outv').src = outUrl; $('#dlBtn').href = outUrl; $('#dlBtn').download = name;
+  const f = new File([blob], name, { type }), canShare = navigator.canShare && navigator.canShare({ files: [f] });
+  $('#shareBtn').hidden = !canShare; $('#shareBtn').onclick = () => navigator.share({ files: [f], title: 'Houlala 剪輯' }).catch(() => {});
+  $('#expInfo').textContent = `${label || ext.toUpperCase()}・${(blob.size / 1048576).toFixed(1)} MB・${cv.width}×${cv.height}・${fmt(total / S.speed)}` + (ext === 'webm' ? '。WebM 可直接上傳 YouTube；其他平台若不支援，可再轉成 MP4。' : '') + (/iPhone|iPad/.test(navigator.userAgent) ? '。iPhone 請按「分享／存到相簿」→「儲存影片」。' : '');
+  $('#expRun').hidden = true; $('#expDone').hidden = false;
+}
 let rec = null, sink = null, writeChain = Promise.resolve(), expCancel = false, outUrl = '', expMime = '';
 function pickMime() {
   if (!window.MediaRecorder) return null;
@@ -1506,6 +1768,19 @@ $('#exportBtn').addEventListener('click', async () => {
   if (!HL.user && !HL.open()) { HL.needActive('匯出影片'); return; }
   if (HL.needActive('匯出影片')) return;
   const used = proUsed(); if (used.length) { needPro(`這支影片用到付費功能：${used.join('、')}。升級後即可匯出，或先移除這些設定。`); return; }
+  // 精準匯出：真正的 MP4（H.264），逐格處理、與預覽一致
+  playing = false; vids.forEach((v) => v.pause()); setPlayIco(false); musicStop(); selWm = -1;
+  $('#exp').hidden = false; $('#expRun').hidden = false; $('#expDone').hidden = true; $('#expBar').style.width = '0%'; $('#expTxt').textContent = '檢查裝置支援的格式…';
+  exporting = true; expCancel = false; setCanvasSize();
+  const sup = await fastSupport();
+  if (sup.ok && !expCancel) {
+    try { const blob = await runFastExport(sup); finishUI(); showExportResult(blob, 'video/mp4', fastLabel); seek(0); return; }
+    catch (e) {
+      finishUI(); if (expCancel || e.message === 'cancel') { $('#exp').hidden = true; toast('已取消匯出'); seek(0); return; }
+      console.error(e); $('#exp').hidden = true; toast('精準匯出失敗（' + (e.message || e) + '），改用即時錄製', 4500);
+    }
+  } else { finishUI(); if (expCancel) { $('#exp').hidden = true; return; } console.info('精準匯出不可用：', sup.why); }
+  if (sup.why) toast(`改用即時錄製（${sup.why}），影片多長大約要等多久`, 4000);
   const mime = pickMime();
   if (mime === null || !cv.captureStream) { toast('這個瀏覽器不支援匯出，請用最新版 Chrome 或 Safari', 4000); return; }
   ensureAudio(); unlock();
@@ -1532,6 +1807,7 @@ $('#exportBtn').addEventListener('click', async () => {
   musicStart(); switching = false; preloadNext();
 });
 function exportTick() {
+  if (fastRunning) return;
   const pc = clamp(pos / Math.max(.01, total), 0, 1);
   $('#expBar').style.width = (pc * 100).toFixed(1) + '%';
   $('#expTxt').textContent = `${Math.round(pc * 100)}%・剩約 ${Math.max(0, Math.ceil((total - pos) / S.speed))} 秒`;
@@ -1550,22 +1826,154 @@ async function onRecStop() {
   let file; try { file = await sink.close(); } catch (e) { file = null; }
   const blob = file ? new Blob([file], { type }) : null;
   if (!blob || !blob.size) { $('#exp').hidden = true; toast('匯出失敗：沒有錄到畫面，請保持畫面開啟再試一次', 4000); return; }
-  if (outUrl) URL.revokeObjectURL(outUrl); outUrl = URL.createObjectURL(blob);
-  const ext = type.includes('mp4') ? 'mp4' : 'webm', name = `houlala_${new Date().toISOString().slice(0, 16).replace(/[-:T]/g, '')}.${ext}`;
-  $('#outv').src = outUrl; $('#dlBtn').href = outUrl; $('#dlBtn').download = name;
-  const f = new File([blob], name, { type }), canShare = navigator.canShare && navigator.canShare({ files: [f] });
-  $('#shareBtn').hidden = !canShare; $('#shareBtn').onclick = () => navigator.share({ files: [f], title: 'Houlala 剪輯' }).catch(() => {});
-  $('#expInfo').textContent = `${ext.toUpperCase()}・${(blob.size / 1048576).toFixed(1)} MB・${cv.width}×${cv.height}・${fmt(total / S.speed)}` + (ext === 'webm' ? '。WebM 可直接上傳 YouTube；其他平台若不支援，可再轉成 MP4。' : '') + (/iPhone|iPad/.test(navigator.userAgent) ? '。iPhone 請按「分享／存到相簿」→「儲存影片」。' : '');
-  $('#expRun').hidden = true; $('#expDone').hidden = false; seek(0);
+  showExportResult(blob, type, (type.includes('mp4') ? 'MP4' : 'WebM') + '（即時錄製）'); seek(0);
 }
-$('#expCancel').addEventListener('click', () => stopExport(true));
+$('#expCancel').addEventListener('click', () => { if (fastRunning || (exporting && !rec)) { expCancel = true; $('#expTxt').textContent = '取消中…'; return; } stopExport(true); });
 $('#expClose').addEventListener('click', () => { $('#exp').hidden = true; $('#outv').pause(); });
 document.addEventListener('visibilitychange', () => { if (document.hidden && exporting) toast('匯出中請不要離開畫面，否則影片會中斷', 4000); });
+
+// ---------- B2 工作台互動：頂部列、時間軸工具、多軌、抽屜 ----------
+$('#undoBtn').addEventListener('click', undo);
+$('#redoBtn').addEventListener('click', redo);
+$('#projName').addEventListener('input', (e) => { projName = e.target.value.trim(); persistSoon(); });
+$('#newBtn').addEventListener('click', () => {
+  if (clips.length && !confirm('開始新專案？目前的專案已自動儲存，可以從「最近的專案」再開啟。')) return;
+  if (playing) togglePlay(); musicStop();
+  pid = null; projName = ''; clips = []; hist.length = 0; fut.length = 0; rng = null; S.subs = []; S.wms = []; S.sfx = [];
+  vids.forEach((v) => { v.pause(); v.removeAttribute('src'); v._cid = null; v._url = null; v.load(); });
+  rebuild(); renderClips(); syncUI(); updUndo(); $('#projName').value = ''; $('#exportBtn').disabled = true;
+  $('#empty').hidden = false; renderRecent(); ctx.fillStyle = '#000'; ctx.fillRect(0, 0, cv.width, cv.height);
+});
+$('#tlSplit').addEventListener('click', () => $('#splitBtn').click());
+$('#tlIn').addEventListener('click', markIn);
+$('#tlOut').addEventListener('click', markOut);
+$('#tlDel').addEventListener('click', deleteRange);
+let tlZoom = 1;
+function setZoom(z) { tlZoom = clamp(z, 1, 12); $('#tlInner').style.width = tlZoom * 100 + '%'; drawStrip(); drawWave(); keepPlayheadVisible(true); }
+$('#zoomIn').addEventListener('click', () => setZoom(tlZoom * 1.6));
+$('#zoomOut').addEventListener('click', () => setZoom(tlZoom / 1.6));
+function keepPlayheadVisible(center) {
+  const sc = $('#tlScroll'); if (!sc || tlZoom <= 1 || !total) return;
+  const x = pos / total * sc.scrollWidth, v = sc.clientWidth;
+  if (center || x < sc.scrollLeft + 40 || x > sc.scrollLeft + v - 40) sc.scrollLeft = x - v / 2;
+}
+// 字幕軌、音訊軌
+function renderTracks() {
+  const st = $('#subTrk'), at = $('#audTrk'); if (!st || !total) { if (st) st.innerHTML = ''; return; }
+  st.innerHTML = S.subs.map((x) => { const a = toTL(x.clip, x.s), b = toTL(x.clip, Math.min(x.e, x.s + 60)); if (a == null) return ''; return `<i data-sid="${x.id}" class="${x.del ? 'del' : ''}" style="left:${a / total * 100}%;width:${Math.max(.3, ((b ?? a + .5) - a) / total * 100)}%" title="${escH(x.text)}">${escH(x.text)}</i>`; }).join('');
+  [...at.querySelectorAll('.mus,b')].forEach((n) => n.remove());
+  if (S.music.id && musicBuf) at.insertAdjacentHTML('beforeend', `<span class="mus" style="left:0;width:100%">♫ ${escH(S.music.name || MUSIC[S.music.id]?.n || '配樂')}</span>`);
+  for (const [T] of sfxEvents()) if (T <= total) at.insertAdjacentHTML('beforeend', `<b style="left:${T / total * 100}%"></b>`);
+}
+$('#subTrk').addEventListener('click', (e) => { const i = e.target.closest('[data-sid]'); if (!i) return; const x = subById(i.dataset.sid); const t = x && toTL(x.clip, x.s); if (t != null) { if (playing) togglePlay(); seek(t + .01); } });
+// 原聲波形（桌機；聲音解碼後才畫）
+function drawWave() {
+  const c = $('#wave'); if (!c || !total || innerWidth < 1024) return;
+  const dpr = Math.min(2, devicePixelRatio || 1); c.width = Math.round(c.clientWidth * dpr) || 300; c.height = Math.round(c.clientHeight * dpr) || 30;
+  const g = c.getContext('2d'); g.clearRect(0, 0, c.width, c.height); g.fillStyle = '#3f8f73';
+  const n = c.width, H = c.height;
+  for (let x = 0; x < n; x++) {
+    const r = toSrc((x + .5) / n * total); if (!r) continue; const a = audioCache.get(r.c.url); if (!a || a.then) continue;
+    const i0 = Math.floor(r.st * 16000), span = Math.max(1, Math.floor(total / n * 16000 / 4)); let m = 0;
+    for (let i = i0; i < i0 + span * 4 && i < a.length; i += 4) m = Math.max(m, Math.abs(a[i]));
+    const h = Math.max(1, Math.min(1, m * 1.6) * (H - 4)); g.fillRect(x, (H - h) / 2, 1, h);
+  }
+}
+let waveJob = 0;
+async function loadWaves() { if (innerWidth < 1024) return; const job = ++waveJob; for (const c of clips) { if (job !== waveJob) return; if (!audioCache.has(c.url)) { try { await decode16k(c); } catch (e) {} } drawWave(); } }
+// 手機：點目前分頁或把手可收合工具面板，預覽變大
+$('#panel').insertAdjacentHTML('afterbegin', '<button class="panel-handle" id="panelHandle" aria-label="收合或展開工具面板"></button>');
+$('#panelHandle').addEventListener('click', () => { $('.app').classList.toggle('collapsed'); setTimeout(fitCanvasCss, 220); });
+$('#tabs').addEventListener('click', (e) => { const b = e.target.closest('.tab'); if (!b || innerWidth >= 1024) return; if (b.dataset.t === tab && !$('.app').classList.contains('collapsed') && b.dataset.wasOn) { $('.app').classList.add('collapsed'); setTimeout(fitCanvasCss, 220); } else if ($('.app').classList.contains('collapsed')) { $('.app').classList.remove('collapsed'); setTimeout(fitCanvasCss, 220); } document.querySelectorAll('.tab').forEach((x) => { x.dataset.wasOn = x === b ? '1' : ''; }); }, true);
+// 最近的專案
+$('#recent').addEventListener('click', async (e) => {
+  e.stopPropagation(); const b = e.target.closest('button'); if (!b) return; const id = b.closest('.rc').dataset.id;
+  if (b.dataset.a === 'open') openProject(id);
+  else if (b.dataset.a === 'del' && confirm('刪除這個專案？影片複本與剪輯設定會從這台裝置清除，無法復原。')) { await HLP.del(id); renderRecent(); toast('已刪除專案'); }
+});
+$('#stage').addEventListener('dragenter', () => $('#stage').classList.add('drop'));
+$('#stage').addEventListener('dragleave', () => $('#stage').classList.remove('drop'));
+$('#stage').addEventListener('drop', () => $('#stage').classList.remove('drop'));
+
+// ---------- AI 一鍵成片（規則式）：匯入 → 自動字幕 → 建議刪剪 → 選模板 → 預覽 → 匯出 ----------
+// 不使用生成式 AI：依停頓長度、語助詞與重複句規則提出建議，每一項都可取消，套用後可復原
+const WIZ_TPLS = ['talk', 'house', 'finance', 'kara', 'news', 'vlog', 'ecom', 'cinema'];
+function sim(a, b) { // 兩句相似度（字元重疊）
+  a = a.replace(/[\s，。！？,.!?、*]/g, ''); b = b.replace(/[\s，。！？,.!?、*]/g, ''); if (!a || !b) return 0;
+  if (a.includes(b) || b.includes(a)) return Math.min(a.length, b.length) / Math.max(a.length, b.length) + .3;
+  const A = new Set(a), B = new Set(b); let n = 0; A.forEach((c) => B.has(c) && n++); return n / Math.max(A.size, B.size);
+}
+function wizOpen() {
+  if (exporting) return;
+  const el = document.createElement('div'); el.className = 'wiz'; el.innerHTML = '<div class="ws" role="dialog" aria-modal="true" aria-label="一鍵成片"></div>'; document.body.appendChild(el);
+  const ws = el.querySelector('.ws'); let step = segs.length ? 1 : 0, sugg = [];
+  const close = () => el.remove();
+  el.addEventListener('click', (e) => { if (e.target === el) close(); });
+  const head = (t, d) => `<h3>${t}</h3><p class="note">${d}</p><div class="wsteps">${[0, 1, 2, 3, 4].map((i) => `<i class="${i <= step ? 'on' : ''}"></i>`).join('')}</div>`;
+  async function show() {
+    if (step === 0) {
+      ws.innerHTML = head('① 匯入影片', '選擇一支或多支口播影片（MP4、MOV）。影片只在這台裝置處理。') + `<div class="wfoot"><button class="btn ghost" data-a="x">取消</button><label class="btn pri upl">選擇影片<input type="file" accept="video/*" multiple data-a="file"></label></div>`;
+      ws.querySelector('[data-a=file]').addEventListener('change', async (e) => { const fs = [...e.target.files]; if (!fs.length) return; ws.innerHTML = head('① 匯入影片', '讀取影片中…'); await addFiles(fs); if (segs.length) { step = 1; show(); } else close(); });
+    } else if (step === 1) {
+      const has = S.subs.some((x) => x.auto || x.text);
+      ws.innerHTML = head('② 自動字幕', has ? '已經有字幕了，可以直接下一步，或重新辨識。' : '用 AI 語音辨識產生繁體中文字幕（在這台裝置執行，第一次要下載約 80 MB 模型）。字幕也用來找出可以刪掉的句子。') +
+        `<textarea id="wizWords" rows="2" placeholder="常用詞（建議填）：你的名字、地名、專業術語，用逗號分隔">${escH(S.asrWords || '')}</textarea><p class="note" id="wizStat" style="margin-top:8px"></p>
+        <div class="wfoot"><button class="btn ghost" data-a="skip">${has ? '下一步' : '跳過字幕'}</button><button class="btn pri" data-a="asr">${has ? '重新辨識' : '開始辨識'}</button></div>`;
+      ws.querySelector('[data-a=skip]').onclick = () => { step = 2; show(); };
+      ws.querySelector('[data-a=asr]').onclick = async () => {
+        S.asrWords = ws.querySelector('#wizWords').value; save(); const stat = ws.querySelector('#wizStat');
+        ws.querySelectorAll('button').forEach((b) => (b.disabled = true));
+        $('#asrBtn').click(); await new Promise((r) => setTimeout(r, 300));
+        while (asrBusy) { stat.textContent = $('#asrStat').textContent; await new Promise((r) => setTimeout(r, 500)); }
+        stat.textContent = $('#asrStat').textContent; ws.querySelectorAll('button').forEach((b) => (b.disabled = false));
+        if (!/失敗/.test(stat.textContent)) { step = 2; show(); }
+      };
+    } else if (step === 2) {
+      ws.innerHTML = head('③ 建議刪剪', '分析停頓與字幕中…');
+      sugg = [];
+      for (const c of clips) { try { const a = await decode16k(c); for (const g of findSilence(a, c.in, c.out, .8)) sugg.push({ kind: '停頓', c, s: g.s, e: g.e, on: true, txt: `${(g.e - g.s).toFixed(1)} 秒沒有講話` }); } catch (e) {} }
+      const subs = S.subs.filter((x) => !x.del).sort((a, b) => (toTL(a.clip, a.s) ?? 0) - (toTL(b.clip, b.s) ?? 0));
+      subs.forEach((x, i) => {
+        const t = x.text.replace(/[\s，。！？,.!?、…~～*]/g, '');
+        if (t && FILLER.test(t)) sugg.push({ kind: '語助詞', sub: x, on: true, txt: x.text });
+        else if (i + 1 < subs.length && subs[i + 1].clip === x.clip && sim(x.text, subs[i + 1].text) > .75) sugg.push({ kind: '重複句', sub: x, on: false, txt: `${x.text}　→　保留下一句「${subs[i + 1].text}」` });
+      });
+      const sec = (g) => (g.sub ? g.sub.e - g.sub.s : g.e - g.s);
+      ws.innerHTML = head('③ 建議刪剪', sugg.length ? `找到 ${sugg.length} 個可以刪掉的地方。勾選的會被剪掉，套用後隨時可以按「復原」。重複句預設不刪，請自己判斷。` : '沒有找到明顯的停頓或語助詞，可以直接下一步。') +
+        `<div class="wsug">${sugg.map((g, i) => `<label><input type="checkbox" data-i="${i}"${g.on ? ' checked' : ''}><span><small>${g.sub ? fmt((toTL(g.sub.clip, g.sub.s) ?? 0) / S.speed) : fmt((toTL(g.c.id, g.s) ?? 0) / S.speed)}・${sec(g).toFixed(1)} 秒</small><span class="wtag">${g.kind}</span>${escH(g.txt)}</span></label>`).join('')}</div>
+        <p class="wnote">規則式建議（不是生成式 AI）：只會建議刪除 0.8 秒以上的停頓、只有語助詞的句子，以及相鄰的重複句；有內容的句子不會被選取。請在套用前確認。</p>
+        <div class="wfoot"><button class="btn ghost" data-a="back">上一步</button><button class="btn pri" data-a="apply">${sugg.length ? '套用並下一步' : '下一步'}</button></div>`;
+      ws.querySelector('.wsug')?.addEventListener('change', (e) => { const i = e.target.dataset.i; if (i != null) sugg[+i].on = e.target.checked; });
+      ws.querySelector('[data-a=back]').onclick = () => { step = 1; show(); };
+      ws.querySelector('[data-a=apply]').onclick = () => {
+        let n = 0, sec2 = 0;
+        for (const g of sugg) { if (!g.on) continue; if (g.sub) g.sub.del = true; else g.c.cuts.push({ s: g.s, e: g.e }); n++; sec2 += sec(g); }
+        if (n) { rebuild(); renderClips(); save(); toast(`已剪掉 ${n} 處、約 ${sec2.toFixed(1)} 秒（可復原）`); }
+        step = 3; show();
+      };
+    } else if (step === 3) {
+      ws.innerHTML = head('④ 選擇模板', '套用字幕樣式、標題、濾鏡與特效，之後都能再調整。') + `<div class="wgrid">${WIZ_TPLS.map((id) => TEMPLATES.find((t) => t.id === id)).filter(Boolean).map((t) => `<button class="tpl${S.tpl === t.id ? ' on' : ''}" data-id="${t.id}"><div class="th" style="background:${t.bg};height:64px">${t.e}</div><b>${t.n}</b><span>${t.d}</span></button>`).join('')}</div>
+        <div class="wfoot"><button class="btn ghost" data-a="back">上一步</button><button class="btn ghost" data-a="keep">維持目前樣式</button></div>`;
+      ws.querySelector('.wgrid').onclick = (e) => { const b = e.target.closest('.tpl'); if (!b) return; applyTemplate(b.dataset.id); if (TEMPLATES.find((t) => t.id === b.dataset.id)?.pro && !plan().pro) return; step = 4; show(); };
+      ws.querySelector('[data-a=back]').onclick = () => { step = 2; show(); };
+      ws.querySelector('[data-a=keep]').onclick = () => { step = 4; show(); };
+    } else {
+      ws.innerHTML = head('⑤ 預覽與匯出', `完成！成片長度 ${fmt(total / S.speed)}。先預覽看看，不滿意可以在工作台繼續調整或按「復原」。`) +
+        `<div class="wfoot"><button class="btn ghost" data-a="edit">回工作台調整</button><button class="btn" data-a="play">▶ 從頭預覽</button><button class="btn pri" data-a="exp">匯出影片</button></div>`;
+      ws.querySelector('[data-a=edit]').onclick = close;
+      ws.querySelector('[data-a=play]').onclick = () => { close(); if (playing) togglePlay(); seek(0).then(() => togglePlay()); };
+      ws.querySelector('[data-a=exp]').onclick = () => { close(); $('#exportBtn').click(); };
+    }
+    ws.querySelector('[data-a=x]')?.addEventListener('click', close);
+  }
+  show();
+}
+$('#wizBtn').addEventListener('click', wizOpen);
 
 // ---------- 啟動 ----------
 try { const st = JSON.parse(localStorage.getItem('hl:style') || 'null'); if (st) S = normS({ ...st, subs: [], wms: [], sfx: [] }); } catch (e) {}
 loadOutroImg(); if (MUSIC[S.music.id]) musicBufFor(S.music.id).then((b) => { musicBuf = b; renderAudio(); }).catch(() => {});
-setTab('clips'); syncUI(); setCanvasSize();
+setTab('clips'); syncUI(); setCanvasSize(); renderRecent(); updUndo();
 ctx.fillStyle = '#000'; ctx.fillRect(0, 0, cv.width, cv.height);
 window.__hl = { speechWindows, dedupe, decode16k, get S() { return S; }, get clips() { return clips; }, get segs() { return segs; }, get total() { return total; }, get pos() { return pos; }, get vtotal() { return vtotal; }, get bounds() { return bounds; }, get transCache() { return transCache; }, playRange, seek, findSilence, splitChunk, rebuild };
 })();

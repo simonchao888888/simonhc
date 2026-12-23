@@ -8,6 +8,7 @@
 <title>會員中心｜Houlala 網感剪輯</title>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../b2site.css?v=1">
 </head>
 <body>
 <nav class="nav"><div class="w"><a class="logo" href="../"><i>H</i>Houlala</a><span class="sp"></span><a class="btn ghost" href="../admin/" id="adminLink" hidden>管理後台</a><a class="btn pri" href="../app/">開始剪輯</a></div></nav>
@@ -49,11 +50,28 @@
         <p class="note" id="pwMsg"></p>
       </form>
     </div>
+    <div class="box">
+      <h2 style="margin:0 0 8px;font-size:17px">這台裝置的剪輯資料</h2>
+      <p class="note">影片與專案只存在這台裝置的瀏覽器裡，不會上傳。換手機或清除瀏覽器資料會一併清掉。</p>
+      <div id="localUse" class="note" style="margin:8px 0">計算中…</div>
+      <button class="btn ghost sm" id="clearLocal">清除這台裝置的所有專案</button>
+    </div>
+    <div class="box danger">
+      <h2 style="margin:0 0 8px;font-size:17px">刪除帳號</h2>
+      <p class="note">刪除後無法復原：帳號、登入狀態與剩餘的使用天數都會刪除，開通碼不會退回。付款紀錄依法保留，但不再對應到你的 Email。</p>
+      <form id="delForm" style="display:grid;gap:10px;max-width:360px;margin-top:10px">
+        <input class="inp" type="password" id="delPw" placeholder="目前的密碼（Google 登入可留空）" autocomplete="current-password">
+        <input class="inp" id="delConfirm" placeholder="輸入「刪除帳號」確認" autocomplete="off">
+        <button class="btn" type="submit" style="background:#5a2323;color:#ffd6d6">永久刪除帳號</button>
+        <p class="note" id="delMsg"></p>
+      </form>
+    </div>
     <p><button class="btn ghost" data-hl="logout">登出</button></p>
   </div>
 </main>
 <footer class="foot"><div class="w"><div><a href="../">首頁</a><a href="../app/">開始剪輯</a><a href="../terms/">服務條款</a><a href="../privacy/">隱私權政策</a></div></div></footer>
 <script src="../auth.js"></script>
-<script src="account.js"></script>
+<script src="../app/project.js?v=1"></script>
+<script src="account.js?v=2"></script>
 </body>
 </html>
