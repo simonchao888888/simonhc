@@ -5,8 +5,19 @@ import Base from '../layouts/Base.astro';
   <div class="wrap section">
     <link href="/pagefind/pagefind-ui.css" rel="stylesheet" />
     <div id="search"></div>
+    <div id="search-fallback" class="callout" role="alert" hidden>
+      <p><b>搜尋暫時無法使用。</b>可以先從這些熱門主題找：</p>
+      <p><a href="/financing/">融資百科</a>・<a href="/tools/">試算工具</a>・<a href="/rates/">利率與政策</a>・<a href="/bank-vip/">銀行 VIP</a>・<a href="/glossary/">名詞字典</a>・<a href="/learn/">學習中心</a></p>
+    </div>
     <noscript><p>搜尋需要啟用 JavaScript；你也可以從<a href="/learn/">學習中心</a>與<a href="/glossary/">名詞字典</a>瀏覽。</p></noscript>
   </div>
   <script is:inline src="/pagefind/pagefind-ui.js"></script>
-  <script is:inline>window.addEventListener('DOMContentLoaded',function(){if(window.PagefindUI){var u=new PagefindUI({element:'#search',showSubResults:true,translations:{placeholder:'搜尋文章、名詞或工具',zero_results:'找不到「[SEARCH_TERM]」的結果'}});var q=new URLSearchParams(location.search).get('q');if(q)u.triggerSearch(q);var n=0,iv=setInterval(function(){var i=document.querySelector('#search input');if(i){i.setAttribute('aria-label','搜尋文章、名詞或工具');clearInterval(iv)}if(++n>40)clearInterval(iv)},25)}});</script>
+  <script is:inline>
+  // 搜尋失效保護：索引檔讀不到，或送出搜尋後 5 秒仍沒有結果，就顯示熱門主題，不無限轉圈
+  (function(){var fb=function(){var e=document.getElementById('search-fallback');if(e)e.hidden=false};
+    fetch('/pagefind/pagefind-entry.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){var l=j.languages&&Object.values(j.languages)[0];if(!l)throw 0;return fetch('/pagefind/pagefind.'+l.hash+'.pf_meta',{method:'HEAD'})}).then(function(r){if(!r.ok)fb()}).catch(fb);
+    var t;document.addEventListener('input',function(ev){if(!ev.target.closest||!ev.target.closest('#search'))return;clearTimeout(t);var v=ev.target.value;if(!v)return;t=setTimeout(function(){var res=document.querySelector('#search .pagefind-ui__result,#search .pagefind-ui__message');var msg=res&&res.className.indexOf('message')>-1?res.textContent:'';if(!res||/搜尋中|正在搜尋|Searching/i.test(msg))fb()},5000)});
+    window.addEventListener('load',function(){if(!window.PagefindUI)fb()});})();
+</script>
+<script is:inline>window.addEventListener('DOMContentLoaded',function(){if(window.PagefindUI){var u=new PagefindUI({element:'#search',showSubResults:true,translations:{placeholder:'搜尋文章、名詞或工具',zero_results:'找不到「[SEARCH_TERM]」的結果'}});var q=new URLSearchParams(location.search).get('q');if(q)u.triggerSearch(q);var n=0,iv=setInterval(function(){var i=document.querySelector('#search input');if(i){i.setAttribute('aria-label','搜尋文章、名詞或工具');clearInterval(iv)}if(++n>40)clearInterval(iv)},25)}});</script>
 </Base>

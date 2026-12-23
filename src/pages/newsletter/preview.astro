@@ -10,7 +10,8 @@ const m = wrapMarketing(env, { prefs: '/newsletter/', unsubPage: '/newsletter/',
 <title>本期試閱｜SIMON HC 研究週報</title><link rel="canonical" href="https://simonhc.com/newsletter/" />
 <style>.pv-bar{position:sticky;top:0;z-index:2;background:#14233C;color:#fff;font:14px/1.5 'Noto Sans TC',sans-serif;padding:10px 16px;text-align:center}.pv-bar a{color:#E2C27E}</style></head>
 <body style="margin:0">
-<div class="pv-bar">試閱版：{issue.issue_date} 期（{issue.status}）・<a href="/newsletter/">訂閱 SIMON HC 研究週報</a></div>
+<div class="pv-bar">試閱版：{issue.issue_date} 期・<span data-nl-status>寄送狀態讀取中</span>・<a href="/newsletter/">訂閱 SIMON HC 研究週報</a></div>
 <div style="background:#fff;max-width:620px;margin:0 auto;padding:6px 0 0;font:15px/1.6 sans-serif;color:#5B6573;text-align:center">主旨：{m.subject}</div>
 <Fragment set:html={m.html.replace(/<!DOCTYPE html><html[^>]*><body([^>]*)>/, '<div$1>').replace('</body></html>', '</div>')} />
+<script is:inline src="https://finance.simonhc.com/js/nl-status.js" defer></script>
 </body></html>

@@ -27,9 +27,10 @@ const SEC: [string, string, string][] = [['🏠', '房地產', '新竹房市週�
       </div>
       <HcLead brand="hsinchu" />
     </div>
-    <p class="nl-note">目前狀態：{issue.status}。寄信服務通過授權測試信箱的寄送、確認、退訂實測後才會正式寄出；在那之前送出的訂閱申請會先保存，開通後才寄確認信。</p>
+    <p class="nl-note" data-nl-status>寄送狀態讀取中。</p>
   </div>
 </Base>
+<script is:inline src="https://finance.simonhc.com/js/nl-status.js" defer></script>
 <style>
   .nlhub{max-width:980px;margin:0 auto;padding:8px 0 40px}.nl-kick{letter-spacing:.14em;font-size:12px;color:#9A7A3E;margin:0}.nlhub h1{margin:6px 0 10px;color:#0F2340}
   .nl-lead{font-size:17px;line-height:1.7;color:#334}.nl-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:28px;align-items:start}
