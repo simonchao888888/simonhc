@@ -24,7 +24,8 @@ const COND: Record<string, [string, string, string, string]> = (() => {
   const strike: [string, string, string, string] = ['沒觸發虧損時可拿', '單次結果；跌破條件會虧本金', '不保本', '這是沒有觸發虧損時的單次結果，不是每年都能拿到，跌破條件時會虧到本金'];
   const coin: [string, string, string, string] = ['幣價不變時可拿（年）', '假設平台沒出事；幣價下跌會虧本金', '不保本', '這是假設幣價整年不變、平台沒有倒閉的結果，實際會隨幣價大幅變動，也可能虧光本金'];
   const once: [string, string, string, string] = ['單次可拿（條件式）', '只算一次；換回台幣可能匯損', '有匯率與發行機構風險', '這是單次、有條件的結果，不能乘成一年；換回台幣可能虧損'];
-  return { 'cash-secured-put': strike, 'covered-call': strike, 'fixed-coupon-note': strike, 'equity-linked-note': strike, 'autocallable-note': strike, 'dual-currency-investment': strike,
+  const past: [string, string, string, string] = ['這一次賺到（單檔回算）', '過去一檔持有 148 天的結果，不是每年都有', '不保本', '這是用過去一檔可轉債回算的單次結果，不能換算成年報酬；公司付不出賣回款時可能虧光本金'];
+  return { 'convertible-bond': past, 'cash-secured-put': strike, 'covered-call': strike, 'fixed-coupon-note': strike, 'equity-linked-note': strike, 'autocallable-note': strike, 'dual-currency-investment': strike,
     'crypto-staking': coin, 'crypto-lending': coin, 'validator-node': coin, 'principal-protected-note': once };
 })();
 const cond = COND[e.id], condOnly = !!sc && !!cond;
@@ -78,7 +79,7 @@ const summary = [
   ['這是什麼', e.summary],
   ['錢從哪裡來', `${natureLabel[e.nature]}：${e.income}`],
   ['要投入多少', e.minCapital?.v != null ? `最低約 ${fmtMoney(e.minCapital.v)}（${e.minCapital.note}）` : `沒有可引用的最低金額。${e.minCapital?.note ?? ''}`],
-  ['一年可拿回', sc ? `${fmtMoney(m.netAfter ?? m.netPre)}（以 ${fmtMoney(sc.capital)} 試算、${m.netAfter != null ? '稅後' : '稅前'}），${m.yieldEcon != null ? `扣本金回收後經濟淨收益率 ${fmtPct(m.yieldEcon)}` : condOnly ? cond[3] : '主要投入是時間、作品或保費，不計算收益率'}${sc.anchored ? '' : '。含研究假設，請換成你自己的數字'}` : '缺少可信數據，本站不估算'],
+  [condOnly ? cond[0] : '一年可拿回', sc ? `${fmtMoney(m.netAfter ?? m.netPre)}（以 ${fmtMoney(sc.capital)} 試算、${m.netAfter != null ? '稅後' : '稅前'}），${m.yieldEcon != null ? `扣本金回收後經濟淨收益率 ${fmtPct(m.yieldEcon)}` : condOnly ? cond[3] : '主要投入是時間、作品或保費，不計算收益率'}${sc.anchored ? '' : '。含研究假設，請換成你自己的數字'}` : '缺少可信數據，本站不估算'],
   ['最大風險', [e.cons[0], e.failures[0]].filter(Boolean).join('；')],
   ['適合誰', `每月可投入約 ${e.monthlyHours} 小時、能接受本金風險「${levels.principalRisk[e.principalRisk]}」、專業門檻 ${e.skill}/5 的人`],
 ];
