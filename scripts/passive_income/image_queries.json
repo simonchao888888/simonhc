@@ -1,1435 +1,1435 @@
 {
-  "_note": "被動收入研究所 V5 圖片搜尋清單：每個 key 對應一個使用位置（hero、六大領域 d-、20 分類 c-、33 研究封面 r-）。pi_images.py 在 GitHub Actions 依此到 Wikimedia Commons 與 Openverse 搜尋開放授權候選圖，產生縮圖總表供人工挑選。",
-  "keys": {
-    "hero": [
-      "Taipei skyline dusk",
-      "Taipei 101 skyline night",
-      "Xinyi District skyline"
-    ],
-    "d-finance": [
-      "Taiwan Stock Exchange",
-      "stock market display board",
-      "financial district office towers"
-    ],
-    "d-property": [
-      "Taipei residential buildings",
-      "Taiwan apartment buildings",
-      "Zhubei residential towers"
-    ],
-    "d-movable": [
-      "construction machinery yard",
-      "heavy equipment fleet",
-      "car fleet parking lot"
-    ],
-    "d-automation": [
-      "vending machines Taiwan",
-      "laundromat interior",
-      "self-service kiosk"
-    ],
-    "d-energy": [
-      "solar power plant Taiwan",
-      "solar farm",
-      "photovoltaic power station"
-    ],
-    "d-digital": [
-      "laptop workspace desk",
-      "video production studio",
-      "programmer laptop code"
-    ],
-    "d-special": [
-      "elderly couple park",
-      "retirement couple",
-      "bank counter"
-    ],
-    "c-deposits": [
-      "Bank of Taiwan building",
-      "bank branch Taiwan",
-      "bank interior"
-    ],
-    "c-equities": [
-      "stock market chart screen",
-      "stock ticker",
-      "trading screens"
-    ],
-    "c-fixed-income": [
-      "bond certificate",
-      "government bond certificate",
-      "treasury bond"
-    ],
-    "c-lending": [
-      "stock certificate",
-      "signing contract",
-      "loan agreement signing"
-    ],
-    "c-residential": [
-      "apartment living room interior",
-      "Taiwan apartment interior",
-      "residential interior design"
-    ],
-    "c-commercial": [
-      "Taipei shopping street storefronts",
-      "shop street Taiwan",
-      "office building Taipei"
-    ],
-    "c-land-space": [
-      "parking lot aerial",
-      "rooftop antennas",
-      "vacant land lot"
-    ],
-    "c-space-ops": [
-      "self storage units",
-      "storage lockers",
-      "warehouse storage units"
-    ],
-    "c-vehicles": [
-      "campervan",
-      "rental cars parked",
-      "motorhome"
-    ],
-    "c-industrial": [
-      "forklift warehouse",
-      "mobile crane construction",
-      "construction machinery"
-    ],
-    "c-pro-gear": [
-      "camera lenses",
-      "photography studio equipment",
-      "drone camera"
-    ],
-    "c-consumer-rental": [
-      "camping tent equipment",
-      "camping gear",
-      "tent campsite"
-    ],
-    "c-self-service": [
-      "self service car wash",
-      "coin operated laundry",
-      "coin operated machines"
-    ],
-    "c-energy": [
-      "rooftop solar panels",
-      "solar panels roof Taiwan",
-      "photovoltaic roof"
-    ],
-    "c-agri": [
-      "greenhouse agriculture",
-      "tractor rice paddy Taiwan",
-      "agricultural greenhouse interior"
-    ],
-    "c-knowledge": [
-      "online lecture recording",
-      "lecture presentation classroom",
-      "e-learning"
-    ],
-    "c-software": [
-      "source code on screen",
-      "programming laptop",
-      "software developer"
-    ],
-    "c-ip": [
-      "recording studio mixing console",
-      "patent drawing",
-      "graphic design tablet"
-    ],
-    "c-traffic": [
-      "vlogging camera",
-      "content creator filming",
-      "youtuber studio"
-    ],
-    "c-special": [
-      "stock options trading",
-      "cryptocurrency coins",
-      "bitcoin"
-    ],
-    "r-twd-deposit": [
-      "Bank of Taiwan headquarters",
-      "New Taiwan dollar banknotes",
-      "Taiwan dollar coins"
-    ],
-    "r-digital-savings": [
-      "mobile banking smartphone",
-      "smartphone payment app",
-      "online banking phone"
-    ],
-    "r-usd-deposit": [
-      "US dollar banknotes",
-      "one hundred dollar bills",
-      "currency exchange counter"
-    ],
-    "r-high-dividend-etf": [
-      "stock quotation board",
-      "stock exchange display screen",
-      "Taipei stock market"
-    ],
-    "r-ig-bond-etf": [
-      "United States Treasury building",
-      "Federal Reserve building",
-      "bond market"
-    ],
-    "r-stock-lending": [
-      "stock exchange trading floor",
-      "trading floor",
-      "stock market investors"
-    ],
-    "r-reits": [
-      "shopping mall exterior Taiwan",
-      "office tower Taipei",
-      "commercial real estate building"
-    ],
-    "r-p2p-lending": [
-      "smartphone money app",
-      "peer to peer lending",
-      "handing over money"
-    ],
-    "r-withdraw-4pct": [
-      "piggy bank coins",
-      "retired couple",
-      "coins savings jar"
-    ],
-    "r-whole-unit-rental": [
-      "apartment for rent interior",
-      "furnished apartment living room",
-      "apartment kitchen living room"
-    ],
-    "r-suite-subletting": [
-      "studio apartment bedroom",
-      "small bedroom interior",
-      "studio flat"
-    ],
-    "r-social-housing-lease": [
-      "social housing Taipei",
-      "public housing Taipei",
-      "Taipei public housing building"
-    ],
-    "r-public-interest-landlord": [
-      "apartment building balconies Taiwan",
-      "residential building Taiwan",
-      "house keys"
-    ],
-    "r-short-term-rental": [
-      "bed and breakfast room",
-      "guesthouse room Taiwan",
-      "hotel room interior"
-    ],
-    "r-shop-rental": [
-      "storefront Taiwan street",
-      "shophouse Taiwan",
-      "retail shops street"
-    ],
-    "r-parking-space": [
-      "underground parking garage",
-      "parking garage cars",
-      "parking space"
-    ],
-    "r-land-lease": [
-      "vacant lot",
-      "empty land plot",
-      "farmland Taiwan"
-    ],
-    "r-rooftop-solar": [
-      "solar panels on house roof",
-      "rooftop photovoltaic installation",
-      "solar panel installation"
-    ],
-    "r-telecom-tower": [
-      "cell tower rooftop",
-      "mobile phone mast rooftop",
-      "base station antenna"
-    ],
-    "r-mini-storage": [
-      "self storage facility",
-      "storage units corridor",
-      "mini storage"
-    ],
-    "r-sublease-master": [
-      "shared apartment hallway",
-      "rental rooms corridor",
-      "dormitory corridor"
-    ],
-    "r-self-laundry": [
-      "laundromat washing machines",
-      "coin laundry",
-      "laundromat Taiwan"
-    ],
-    "r-vending-machine": [
-      "vending machine",
-      "drink vending machines",
-      "vending machines street"
-    ],
-    "r-claw-machine": [
-      "claw machine Taiwan",
-      "crane game machines",
-      "claw crane arcade"
-    ],
-    "r-ev-charging": [
-      "electric vehicle charging station",
-      "EV charger",
-      "electric car charging"
-    ],
-    "r-youtube-channel": [
-      "video camera tripod filming",
-      "YouTube studio setup",
-      "filming video interview"
-    ],
-    "r-online-course": [
-      "online class laptop webcam",
-      "teacher recording video lesson",
-      "online learning laptop"
-    ],
-    "r-blog-affiliate": [
-      "writing blog laptop coffee",
-      "blogger laptop",
-      "typing on laptop"
-    ],
-    "r-digital-products": [
-      "graphic designer workspace",
-      "design templates laptop",
-      "digital tablet design"
-    ],
-    "r-stock-photo": [
-      "photographer taking photo landscape",
-      "photographer with camera",
-      "professional photographer"
-    ],
-    "r-camera-rental": [
-      "camera rental shop",
-      "camera lenses on shelf",
-      "camera bodies lenses"
-    ],
-    "r-excavator-rental": [
-      "excavator construction site",
-      "excavator digging",
-      "yellow excavator"
-    ],
-    "r-yacht-charter": [
-      "yacht marina Taiwan",
-      "yacht harbor",
-      "sailing yacht marina"
-    ],
-    "d-transport": [
-      "campervan road trip",
-      "sailing yacht marina",
-      "rental car parking lot"
-    ],
-    "d-equipment": [
-      "excavator construction site",
-      "server room data center",
-      "camera equipment rental"
-    ],
-    "d-equity": [
-      "business meeting boardroom",
-      "handshake business agreement",
-      "patent document signing"
-    ],
-    "r-gpu": [
-      "GPU graphics card",
-      "data center servers rack",
-      "computer hardware closeup"
-    ],
-    "v7:r-ig-bond-etf": [
-      "bond certificate",
-      "government bond certificate",
-      "corporate bonds document"
-    ],
-    "v7:c-fixed-income": [
-      "bond coupon certificate",
-      "treasury bonds paper",
-      "bond certificates stack"
-    ],
-    "v7:r-high-dividend-etf": [
-      "Taiwan Stock Exchange building",
-      "Taipei 101 Taiwan Stock Exchange",
-      "stock dividend investing"
-    ],
-    "v7:r-land-lease": [
-      "Taiwan farmland rice field",
-      "vacant land plot",
-      "agricultural land Taiwan"
-    ],
-    "v7:c-land-space": [
-      "empty land lot for lease",
-      "farmland aerial Taiwan",
-      "vacant lot"
-    ],
-    "v7:r-stock-photo": [
-      "photographer taking photo",
-      "photographer with camera outdoors",
-      "stock photography photographer"
-    ],
-    "v7:r-telecom-tower": [
-      "rooftop cellular antennas",
-      "mobile phone base station rooftop",
-      "cell site antennas building roof"
-    ],
-    "v7:r-digital-products": [
-      "ebook reader tablet",
-      "e-book on tablet",
-      "digital download ebook"
-    ],
-    "v7:r-online-course": [
-      "online learning video lesson",
-      "e-learning laptop video class",
-      "online class webinar"
-    ],
-    "v7:c-knowledge": [
-      "online course recording",
-      "teacher recording video lesson",
-      "e-learning"
-    ],
-    "v7:r-p2p-lending": [
-      "peer to peer lending",
-      "lending money loan agreement",
-      "online loan"
-    ],
-    "v7:r-reits": [
-      "Taipei office building",
-      "commercial office tower Taiwan",
-      "Taipei shopping mall building"
-    ],
-    "v7:r-mini-storage": [
-      "self storage units",
-      "self storage facility corridor",
-      "storage units doors"
-    ],
-    "v7:r-yacht-charter": [
-      "motor yacht",
-      "luxury yacht at sea",
-      "yacht charter"
-    ],
-    "v7:c-commercial": [
-      "shop storefronts street Taiwan",
-      "retail storefront for rent",
-      "shopping street storefronts"
-    ],
-    "v7:c-consumer-rental": [
-      "camping equipment rental",
-      "party equipment rental",
-      "camping gear set up"
-    ],
-    "v7:c-special": [
-      "retirement savings planning",
-      "retired couple bench",
-      "pension retirement"
-    ],
-    "v7:r-whole-unit-rental": [
-      "apartment living room Taiwan",
-      "apartment for rent interior",
-      "modern apartment interior"
-    ],
-    "v7:r-public-interest-landlord": [
-      "Taiwan apartment building",
-      "Taipei residential apartments",
-      "Hsinchu residential building"
-    ],
-    "v7:r-sublease-master": [
-      "house keys handover",
-      "landlord handing keys tenant",
-      "apartment keys"
-    ],
-    "p8:room-rental": [
-      "rented bedroom interior",
-      "small bedroom apartment",
-      "student room interior"
-    ],
-    "p8:student-housing": [
-      "student dormitory building",
-      "university dormitory room",
-      "student residence hall"
-    ],
-    "p8:corporate-dormitory": [
-      "worker dormitory building",
-      "factory dormitory",
-      "staff dormitory room"
-    ],
-    "p8:co-living": [
-      "co-living space shared kitchen",
-      "coliving common area",
-      "shared apartment kitchen"
-    ],
-    "p8:townhouse-split-rental": [
-      "Taiwanese townhouse street",
-      "row houses Taiwan",
-      "townhouse facade Taipei"
-    ],
-    "p8:office-rental": [
-      "office building lobby",
-      "empty office space for lease",
-      "modern office interior"
-    ],
-    "p8:factory-rental": [
-      "factory building exterior",
-      "industrial factory building Taiwan",
-      "empty factory floor"
-    ],
-    "p8:logistics-warehouse": [
-      "logistics warehouse loading dock",
-      "distribution center warehouse",
-      "warehouse racks pallets"
-    ],
-    "p8:cold-chain-storage": [
-      "cold storage warehouse interior",
-      "refrigerated warehouse",
-      "cold room storage"
-    ],
-    "p8:coworking-space": [
-      "coworking space",
-      "shared office desks",
-      "coworking interior"
-    ],
-    "p8:business-center": [
-      "business center reception",
-      "serviced office",
-      "executive suite office"
-    ],
-    "p8:photo-studio-rental": [
-      "photo studio lighting",
-      "photography studio backdrop",
-      "studio softbox"
-    ],
-    "p8:meeting-room-by-the-hour": [
-      "meeting room table",
-      "conference room",
-      "small meeting room"
-    ],
-    "p8:classroom-rental": [
-      "empty classroom",
-      "training room chairs",
-      "seminar room"
-    ],
-    "p8:cloud-kitchen": [
-      "commercial kitchen",
-      "restaurant kitchen stainless",
-      "ghost kitchen"
-    ],
-    "p8:office-factory-rental": [
-      "industrial office building",
-      "light industrial building",
-      "business park building"
-    ],
-    "p8:farmland-lease": [
-      "farmland Taiwan",
-      "vegetable farm field",
-      "agricultural field rows"
-    ],
-    "p8:building-land-lease": [
-      "vacant lot city",
-      "empty land plot",
-      "construction site vacant lot"
-    ],
-    "p8:industrial-land-lease": [
-      "industrial park land",
-      "industrial estate",
-      "industrial zone aerial"
-    ],
-    "p8:billboard-wall": [
-      "billboard on building",
-      "advertising billboard",
-      "building wall advertisement"
-    ],
-    "p8:solar-site-lease": [
-      "solar farm field",
-      "ground solar array",
-      "solar panels land"
-    ],
-    "p8:self-service-lockers": [
-      "parcel lockers",
-      "self service lockers",
-      "smart lockers"
-    ],
-    "p8:shared-studio": [
-      "music rehearsal studio",
-      "dance studio mirror",
-      "recording studio room"
-    ],
-    "p8:car-rental": [
-      "rental car fleet",
-      "car rental lot",
-      "rental cars parked"
-    ],
-    "p8:luxury-car-rental": [
-      "luxury sports car",
-      "Porsche parked",
-      "luxury car showroom"
-    ],
-    "p8:scooter-rental": [
-      "scooter rental Taiwan",
-      "rental scooters parked",
-      "motor scooters parked Taipei"
-    ],
-    "p8:campervan-rental": [
-      "campervan",
-      "motorhome RV",
-      "camper van road"
-    ],
-    "p8:e-bike-rental": [
-      "electric bicycle rental",
-      "e-bike",
-      "bike sharing station"
-    ],
-    "p8:truck-rental": [
-      "box truck",
-      "moving truck rental",
-      "delivery truck"
-    ],
-    "p8:vessel-leasing": [
-      "cargo ship",
-      "bulk carrier ship",
-      "container ship at sea"
-    ],
-    "p8:container-leasing": [
-      "shipping containers stacked",
-      "container yard",
-      "intermodal containers"
-    ],
-    "p8:aircraft-leasing": [
-      "commercial airplane parked",
-      "airliner on tarmac",
-      "aircraft apron"
-    ],
-    "p8:forklift-rental": [
-      "forklift warehouse",
-      "forklift truck",
-      "forklift pallet"
-    ],
-    "p8:crane-rental": [
-      "mobile crane",
-      "truck crane lifting",
-      "construction crane"
-    ],
-    "p8:aerial-work-platform": [
-      "scissor lift",
-      "boom lift",
-      "aerial work platform"
-    ],
-    "p8:generator-rental": [
-      "diesel generator",
-      "portable generator set",
-      "mobile generator trailer"
-    ],
-    "p8:air-compressor-rental": [
-      "portable air compressor",
-      "air compressor",
-      "towable compressor"
-    ],
-    "p8:cnc-machine-leasing": [
-      "CNC machine",
-      "CNC milling machine",
-      "machining center"
-    ],
-    "p8:semiconductor-tool-leasing": [
-      "semiconductor cleanroom",
-      "wafer fab equipment",
-      "cleanroom semiconductor tool"
-    ],
-    "p8:survey-instrument-rental": [
-      "total station surveying",
-      "surveying instrument tripod",
-      "land surveyor theodolite"
-    ],
-    "p8:scaffolding-rental": [
-      "scaffolding building",
-      "construction scaffolding",
-      "scaffold facade"
-    ],
-    "p8:lens-rental": [
-      "camera lenses",
-      "telephoto lens",
-      "lens collection"
-    ],
-    "p8:drone-rental": [
-      "drone quadcopter",
-      "DJI drone flying",
-      "camera drone"
-    ],
-    "p8:pa-system-rental": [
-      "PA speakers stage",
-      "sound system concert",
-      "loudspeaker stack"
-    ],
-    "p8:lighting-rental": [
-      "stage lighting",
-      "concert lights rig",
-      "event lighting"
-    ],
-    "p8:computer-rental": [
-      "laptops on desk",
-      "computer lab",
-      "rows of laptops"
-    ],
-    "p8:gpu-compute-rental": [
-      "GPU server",
-      "data center server rack",
-      "graphics cards server"
-    ],
-    "p8:server-rental": [
-      "server room racks",
-      "data center corridor",
-      "rack servers"
-    ],
-    "p8:medical-equipment-leasing": [
-      "hospital medical equipment",
-      "MRI scanner",
-      "ultrasound machine"
-    ],
-    "p8:rehab-aid-rental": [
-      "wheelchair",
-      "hospital bed home care",
-      "mobility aids"
-    ],
-    "p8:consignment-gear-rental": [
-      "equipment rental shop",
-      "tool rental store",
-      "rental shop shelves"
-    ],
-    "p8:camping-gear-rental": [
-      "camping tent gear",
-      "camping equipment",
-      "tent campsite"
-    ],
-    "p8:sports-gear-rental": [
-      "ski rental shop",
-      "surfboard rental",
-      "bike rental shop"
-    ],
-    "p8:golf-club-rental": [
-      "golf clubs bag",
-      "golf club set",
-      "golf bag course"
-    ],
-    "p8:baby-gear-rental": [
-      "baby stroller",
-      "baby car seat",
-      "pram stroller"
-    ],
-    "p8:appliance-rental": [
-      "washing machine refrigerator appliances",
-      "home appliances",
-      "refrigerator kitchen"
-    ],
-    "p8:furniture-rental": [
-      "furnished apartment living room",
-      "sofa furniture",
-      "furniture showroom"
-    ],
-    "p8:instrument-rental": [
-      "musical instruments shop",
-      "violin",
-      "guitar rental"
-    ],
-    "p8:game-console-rental": [
-      "video game console",
-      "game controller",
-      "PlayStation console"
-    ],
-    "p8:luxury-bag-rental": [
-      "luxury handbag",
-      "designer handbag",
-      "handbags display"
-    ],
-    "p8:wedding-dress-rental": [
-      "wedding dress shop",
-      "bridal gowns",
-      "wedding dresses display"
-    ],
-    "p8:event-equipment-rental": [
-      "event tent chairs",
-      "banquet tables chairs",
-      "event setup marquee"
-    ],
-    "p8:diy-tool-rental": [
-      "power tools",
-      "drill tools workshop",
-      "tool library"
-    ],
-    "p8:self-service-car-wash": [
-      "self service car wash bay",
-      "coin car wash",
-      "car wash wand"
-    ],
-    "p8:automated-coffee-kiosk": [
-      "coffee vending kiosk",
-      "robot coffee kiosk",
-      "self service coffee machine"
-    ],
-    "p8:water-refill-station": [
-      "water vending machine",
-      "water refill station",
-      "drinking water dispenser kiosk"
-    ],
-    "p8:ice-vending": [
-      "ice vending machine",
-      "bagged ice machine",
-      "ice house kiosk"
-    ],
-    "p8:unmanned-store": [
-      "unmanned convenience store",
-      "self checkout store",
-      "cashierless store"
-    ],
-    "p8:self-service-pet-wash": [
-      "dog wash station",
-      "pet grooming self service",
-      "dog bath tub"
-    ],
-    "p8:self-service-parking-lot": [
-      "parking lot payment machine",
-      "surface parking lot",
-      "parking meter lot"
-    ],
-    "p8:power-bank-kiosk-host": [
-      "power bank rental station",
-      "phone charging station kiosk",
-      "shared power bank"
-    ],
-    "p8:ground-mounted-solar": [
-      "ground mounted solar farm",
-      "solar power station",
-      "photovoltaic field"
-    ],
-    "p8:aquavoltaics": [
-      "floating solar",
-      "solar panels over fish pond",
-      "fishery solar"
-    ],
-    "p8:energy-storage": [
-      "battery energy storage system",
-      "grid battery containers",
-      "lithium battery storage"
-    ],
-    "p8:battery-swap-site-lease": [
-      "Gogoro battery swap station",
-      "battery swapping station",
-      "scooter battery station"
-    ],
-    "p8:small-hydro": [
-      "small hydropower plant",
-      "mini hydro",
-      "hydroelectric weir"
-    ],
-    "p8:wind-project": [
-      "wind turbines",
-      "wind farm",
-      "offshore wind turbines"
-    ],
-    "p8:farm-machinery-rental": [
-      "tractor field",
-      "combine harvester",
-      "rice transplanter"
-    ],
-    "p8:greenhouse-lease": [
-      "greenhouse interior",
-      "plastic greenhouse",
-      "glasshouse plants"
-    ],
-    "p8:smart-farm-equipment": [
-      "agricultural drone spraying",
-      "smart farm sensors",
-      "vertical farm LED"
-    ],
-    "p8:cold-storage-rental": [
-      "cold storage room",
-      "walk-in freezer",
-      "refrigerated storage boxes"
-    ],
-    "p8:aquaculture-facility": [
-      "fish farm ponds",
-      "aquaculture tanks",
-      "fish pond aerators"
-    ],
-    "p8:agri-processing-equipment": [
-      "food processing machine",
-      "rice mill machine",
-      "agricultural processing plant"
-    ],
-    "p8:irrigation-equipment": [
-      "irrigation sprinkler field",
-      "drip irrigation",
-      "center pivot irrigation"
-    ],
-    "p8:drying-equipment": [
-      "grain dryer",
-      "rice drying machine",
-      "grain drying silo"
-    ],
-    "p8:e-book": [
-      "ebook reader reading",
-      "kindle ebook",
-      "reading tablet"
-    ],
-    "p8:design-assets": [
-      "graphic designer working",
-      "design tablet",
-      "designer illustration"
-    ],
-    "p8:music-royalties": [
-      "recording studio mixing",
-      "vinyl records",
-      "music production"
-    ],
-    "p8:book-royalties": [
-      "books on shelf",
-      "bookstore",
-      "printed books"
-    ],
-    "p8:stock-footage": [
-      "video camera filming",
-      "cinema camera",
-      "filming videographer"
-    ],
-    "p8:line-stickers": [
-      "smartphone messaging app",
-      "phone chat",
-      "mobile phone hand"
-    ],
-    "p8:podcast": [
-      "podcast microphone",
-      "podcast recording",
-      "studio microphone"
-    ],
-    "a1219:r-digital-savings": [
-      "mobile banking",
-      "piggy bank",
-      "smartphone payment app"
-    ],
-    "a1219:r-p2p-lending": [
-      "signing contract",
-      "loan agreement",
-      "contract pen"
-    ],
-    "a1219:k-corporate-dormitory": [
-      "dormitory building",
-      "workers dormitory",
-      "dormitory room bunk"
-    ],
-    "a1219:k-business-center": [
-      "reception desk office",
-      "office lobby reception",
-      "serviced office"
-    ],
-    "a1219:k-cloud-kitchen": [
-      "commercial kitchen",
-      "restaurant kitchen",
-      "industrial kitchen"
-    ],
-    "a1219:k-office-factory-rental": [
-      "Neihu Technology Park",
-      "Hsinchu Science Park building",
-      "Nangang Software Park"
-    ],
-    "a1219:k-billboard-wall": [
-      "blank billboard",
-      "empty billboard",
-      "billboard building wall"
-    ],
-    "a1219:r-mini-storage": [
-      "self storage",
-      "storage units doors",
-      "self storage corridor"
-    ],
-    "a1219:k-game-console-rental": [
-      "gamepad",
-      "game controller",
-      "joystick controller"
-    ],
-    "a1219:k-lens-rental": [
-      "camera lenses",
-      "photographic lens",
-      "lenses collection camera"
-    ],
-    "a1219:k-gpu-compute-rental": [
-      "graphics card",
-      "GPU mining rig",
-      "video card computer"
-    ],
-    "a1219:k-water-refill-station": [
-      "water vending machine",
-      "drinking water vending",
-      "water refill station"
-    ],
-    "a1219:r-online-course": [
-      "online learning laptop",
-      "webinar",
-      "e-learning"
-    ],
-    "a1219:k-line-stickers": [
-      "graphics tablet drawing",
-      "digital drawing stylus",
-      "emoji stickers"
-    ],
-    "a1219:r-digital-products": [
-      "tablet stylus desk",
-      "laptop desk notebook",
-      "digital planner"
-    ],
-    "a1219:k-stock-footage": [
-      "cinema camera",
-      "professional video camera",
-      "camcorder tripod"
-    ],
-    "a1219:k-pa-system-rental": [
-      "concert loudspeakers",
-      "line array speakers",
-      "mixing console"
-    ],
-    "a1219:k-aquaculture-facility": [
-      "aquaculture pond",
-      "fish farm Taiwan",
-      "shrimp farm"
-    ],
-    "a1219:k-shared-studio": [
-      "dance studio",
-      "pottery studio",
-      "artist studio interior"
-    ],
-    "a1219:k-car-rental": [
-      "rental car parking",
-      "car fleet",
-      "parked cars row"
-    ],
-    "b1219:r-digital-savings": [
-      "intitle:\"online banking\"",
-      "intitle:\"mobile banking\"",
-      "intitle:\"internet banking\""
-    ],
-    "b1219:k-corporate-dormitory": [
-      "intitle:dormitory Taiwan",
-      "intitle:\"dormitory room\"",
-      "intitle:\"employee dormitory\""
-    ],
-    "b1219:k-business-center": [
-      "intitle:\"reception desk\" office",
-      "intitle:\"office reception\"",
-      "intitle:\"office lobby\""
-    ],
-    "b1219:k-cloud-kitchen": [
-      "intitle:\"commercial kitchen\"",
-      "intitle:\"restaurant kitchen\"",
-      "intitle:\"kitchen\" stainless steel restaurant"
-    ],
-    "b1219:k-billboard-wall": [
-      "intitle:\"blank billboard\"",
-      "intitle:\"billboard\" Taiwan building",
-      "intitle:\"empty billboard\""
-    ],
-    "b1219:r-mini-storage": [
-      "intitle:\"self storage\"",
-      "intitle:\"storage units\"",
-      "intitle:\"mini storage\""
-    ],
-    "b1219:r-online-course": [
-      "intitle:\"online learning\"",
-      "intitle:\"online course\"",
-      "intitle:\"home office\" headphones laptop"
-    ],
-    "b1219:k-pa-system-rental": [
-      "intitle:\"line array\"",
-      "intitle:\"PA speakers\"",
-      "intitle:\"mixing console\" live"
-    ],
-    "b1219:k-aquaculture-facility": [
-      "intitle:\"fish farm\" pond",
-      "intitle:aquaculture Taiwan",
-      "intitle:\"fish pond\" aerator"
-    ],
-    "b1219:k-car-rental": [
-      "intitle:\"rental cars\"",
-      "intitle:\"car rental\" parking",
-      "intitle:\"parking lot\" cars row"
-    ],
-    "c1219:r-digital-savings": [
-      "smartphone calculator finance desk",
-      "coins savings jar",
-      "person using smartphone laptop desk hands"
-    ],
-    "c1219:k-game-console-rental": [
-      "intitle:\"game controller\"",
-      "intitle:gamepad",
-      "arcade stick controller"
-    ],
-    "c1219:k-water-refill-station": [
-      "intitle:\"water vending\"",
-      "intitle:\"water dispenser\"",
-      "加水站"
-    ],
-    "c1219:r-online-course": [
-      "laptop headphones desk notebook",
-      "home studio microphone camera laptop",
-      "intitle:webcam desk"
-    ],
-    "c1219:k-aquaculture-facility": [
-      "paddlewheel aerator pond",
-      "魚塭",
-      "recirculating aquaculture tanks"
-    ],
-    "c1219:k-car-rental": [
-      "car key hand",
-      "multi-storey car park cars",
-      "hire cars airport parking"
-    ],
-    "c1219:k-self-service-lockers": [
-      "coin lockers station",
-      "intitle:\"luggage lockers\"",
-      "intitle:\"coin locker\""
-    ],
-    "c1219:k-aquavoltaics": [
-      "漁電共生",
-      "fishpond solar panels Taiwan",
-      "魚塭 太陽能"
-    ],
-    "d1219:k-car-rental": [
-      "intitle:\"rental car\" interior",
-      "car dealership lot row cars",
-      "car steering wheel dashboard"
-    ],
-    "e1219:k-agri-processing-equipment": [
-      "fruit processing line",
-      "vegetable packing machine",
-      "food dehydrator trays fruit",
-      "農產加工"
-    ],
-    "e1219:k-scooter-rental": [
-      "Gogoro scooters parked",
-      "scooter rental Taiwan",
-      "motor scooters row parked",
-      "機車出租"
-    ],
-    "e1219:k-e-bike-rental": [
-      "intitle:pedelec",
-      "electric bicycles rental station",
-      "intitle:\"electric bicycle\""
-    ],
-    "e1219:k-greenhouse-lease": [
-      "greenhouse tomatoes rows",
-      "溫室 蔬菜",
-      "greenhouse vegetables Taiwan"
-    ],
-    "e1219:k-luxury-car-rental": [
-      "luxury sedan black car",
-      "wedding car decorated",
-      "chauffeur car"
-    ],
-    "f1219:k-agri-processing-equipment": [
-      "intitle:\"packing house\" fruit",
-      "intitle:\"rice mill\" machine",
-      "tea processing machine",
-      "intitle:\"food dryer\"",
-      "coffee processing machine drying"
-    ],
-    "g1219:k-semiconductor-tool-leasing": [
-      "semiconductor fab wafer equipment",
-      "photolithography machine cleanroom",
-      "silicon wafer fabrication cleanroom",
-      "wafer stepper"
-    ],
-    "g1219:k-self-service-car-wash": [
-      "self service car wash bays",
-      "intitle:\"self-service car wash\"",
-      "coin car wash bay",
-      "自助洗車"
-    ],
-    "g1219:k-event-equipment-rental": [
-      "event tent folding chairs",
-      "party tent rental outdoor",
-      "outdoor stage setup event",
-      "folding tables chairs stacked event"
-    ],
-    "g1219:r-energy-storage": [
-      "battery energy storage system containers",
-      "grid battery storage facility",
-      "lithium battery storage power station"
-    ],
-    "g1219:k-orchard-rights": [
-      "orchard Taiwan",
-      "果園 台灣",
-      "fruit orchard rows"
-    ],
-    "g1219:k-car-rental-2": [
-      "intitle:\"rental cars\" parking",
-      "cars parked lot rows rental fleet",
-      "car keys handover"
-    ],
-    "h1219:k-semiconductor-tool-leasing": [
-      "intitle:wafer silicon",
-      "intitle:\"clean room\" semiconductor",
-      "intitle:stepper lithography",
-      "intitle:\"wafer\" fab equipment",
-      "plasma etcher cleanroom"
-    ],
-    "h1219:k-self-service-car-wash": [
-      "intitle:\"car wash\" bay",
-      "SB-Waschanlage Waschbox",
-      "intitle:Waschbox",
-      "lavage auto haute pression libre service",
-      "intitle:autowaschanlage"
-    ],
-    "h1219:k-event-equipment-rental": [
-      "intitle:marquee tent",
-      "intitle:\"party tent\"",
-      "intitle:Festzelt innen",
-      "wedding marquee interior tables",
-      "intitle:\"folding chairs\""
-    ],
-    "i1219:k-factory-rental": [
-      "intitle:廠房 台灣",
-      "intitle:\"factory building\" exterior",
-      "industrial building exterior Taiwan",
-      "工業區 廠房"
-    ],
-    "i1219:r-self-laundry": [
-      "intitle:\"coin laundry\"",
-      "自助洗衣",
-      "intitle:laundromat washing machines row",
-      "コインランドリー 店内"
-    ],
-    "i1219:k-computer-rental": [
-      "stack of laptops",
-      "laptops on desks classroom",
-      "intitle:\"computer lab\" laptops",
-      "laptop cart charging"
-    ],
-    "i1219:r-stock-lending": [
-      "stock market chart screen",
-      "intitle:\"Taiwan Stock Exchange\"",
-      "stock trading screens monitor",
-      "股市 看盤"
-    ],
-    "i1219:k-self-service-car-wash": [
-      "high pressure washer car",
-      "car wash foam spray",
-      "pressure washing car self",
-      "洗車 高壓水"
-    ],
-    "j1219:k-aerial-work-platform": [
-      "intitle:\"scissor lift\" construction",
-      "intitle:\"boom lift\"",
-      "intitle:\"cherry picker\" building work",
-      "intitle:Scherenbühne",
-      "intitle:Hubarbeitsbühne",
-      "aerial work platform building facade"
-    ],
-    "j1219:k-air-compressor-rental": [
-      "intitle:\"air compressor\" construction site",
-      "intitle:\"portable compressor\"",
-      "intitle:Baukompressor",
-      "intitle:Druckluftkompressor",
-      "intitle:\"air compressor\" trailer",
-      "screw compressor industrial room"
-    ],
-    "j1219:r-ig-bond-etf": [
-      "intitle:bond certificate company dollar",
-      "intitle:\"corporate bond\"",
-      "intitle:\"gold bond\" railroad company certificate",
-      "intitle:Obligation Aktiengesellschaft Schuldverschreibung",
-      "trading floor bond traders screens"
-    ],
-    "j1219:k-sports-gear-rental": [
-      "intitle:\"paddle boards\" beach",
-      "intitle:kayaks rental",
-      "intitle:\"bike rental\" rack bicycles",
-      "intitle:\"surfboard rental\"",
-      "stand up paddle boards stacked",
-      "kayaks stacked lake rental"
-    ],
-    "l1219:k-room-rental": [
-      "intitle:\"dorm room\" single bed desk",
-      "intitle:bedroom \"single bed\" desk",
-      "intitle:\"student room\"",
-      "intitle:WG-Zimmer",
-      "intitle:\"rented room\"",
-      "Taiwan rental room bed desk"
-    ],
-    "l1219:k-appliance-rental": [
-      "intitle:refrigerator kitchen interior",
-      "intitle:\"washing machines\" row",
-      "intitle:\"washing machine\" laundry room home",
-      "intitle:\"home appliances\" store interior",
-      "intitle:\"air conditioner\" living room wall",
-      "refrigerator washing machine kitchen modern"
-    ],
-    "l1219:k-photo-studio-rental": [
-      "intitle:\"photo studio\" softbox",
-      "intitle:\"photography studio\" backdrop lights",
-      "intitle:\"photo studio\" interior",
-      "intitle:Fotostudio",
-      "intitle:cyclorama studio",
-      "photography studio empty white backdrop lighting"
-    ],
-    "m1219:k-room-rental": [
-      "intitle:dormitory room bed desk",
-      "intitle:\"hostel room\" single",
-      "intitle:\"dorm room\"",
-      "intitle:\"single room\" bed desk",
-      "intitle:Studentenzimmer",
-      "small bedroom desk bed shared apartment"
-    ],
-    "m1219:k-appliance-rental": [
-      "intitle:\"washing machine\" bathroom",
-      "intitle:\"washing machine\" \"front loader\"",
-      "intitle:refrigerator modern",
-      "intitle:fridge kitchen",
-      "intitle:Waschmaschine",
-      "intitle:\"split air conditioner\""
-    ],
-    "n1220:r-whole-unit-rental": [
-      "intitle:\"living room\" apartment empty unfurnished",
-      "intitle:\"apartment interior\" living room bright",
-      "intitle:\"empty apartment\"",
-      "intitle:\"rental apartment\" living room",
-      "intitle:Wohnung Wohnzimmer leer",
-      "Taiwan apartment living room interior"
-    ],
-    "n1220:k-automated-coffee-kiosk": [
-      "intitle:\"coffee vending machine\"",
-      "intitle:\"coffee machine\" self-service",
-      "intitle:\"robot barista\"",
-      "intitle:Kaffeeautomat",
-      "intitle:\"vending machine\" coffee cup",
-      "automatic coffee vending machine office"
-    ],
-    "a9:r-usd-deposit": [
-      "US dollar bills stack",
-      "hundred dollar bills fan",
-      "United States one hundred dollar bill money pile"
-    ],
-    "b9:r-usd-deposit": [
-      "foreign exchange bank counter Taiwan",
-      "currency exchange rate board bank",
-      "dollar banknotes close-up"
-    ],
-    "a9:r-reits": [
-      "Taipei office building",
-      "Xinyi District Taipei office towers",
-      "Nanjing East Road Taipei office building"
-    ],
-    "b9:r-reits": [
-      "Dunhua South Road Taipei building",
-      "Neihu Technology Park building",
-      "Taipei skyscraper facade"
-    ],
-    "a9:r-shop-rental": [
-      "Taiwan shop street arcade",
-      "Taichung street shops",
-      "Tainan street shops buildings"
-    ],
-    "b9:r-shop-rental": [
-      "Taiwan shophouse storefront",
-      "Hsinchu street shops",
-      "Taipei street shops closed shutters"
-    ],
-    "c9:r-reits": [
-      "Xinyi Planning District Taipei",
-      "Taipei skyscrapers",
-      "Taichung skyscraper"
-    ],
-    "d9:r-reits": [
-      "Kaohsiung office building",
-      "New Taipei office tower",
-      "Taiwan commercial building"
-    ],
-    "c9:r-shop-rental": [
-      "Dihua Street Taipei",
-      "Taiwan old street shops",
-      "Taiwan arcade qilou"
-    ],
-    "d9:r-shop-rental": [
-      "Ximending street",
-      "Taiwan convenience store street",
-      "Taipei shops street"
-    ],
-    "a10:k-scooter-rental": [
-      "scooters parked Liuqiu Taiwan",
-      "rental scooters row Taiwan",
-      "Green Island Taiwan scooters"
-    ],
-    "b10:k-scooter-rental": [
-      "motor scooters parked row",
-      "scooter rental shop",
-      "Vespa scooters for rent row"
-    ],
-    "a10:k-e-book": [
-      "e-book reader on table",
-      "e-reader tablet reading book",
-      "ebook reader device and paper books"
-    ],
-    "v13:r-land-lease": [
-      "gravel parking lot vacant land Taiwan",
-      "vacant lot temporary parking Taipei",
-      "construction material storage yard outdoor"
-    ],
-    "v13:r-aircraft-leasing": [
-      "white unmarked passenger aircraft parked apron",
-      "stored airliners without livery aircraft storage",
-      "all-white Boeing 737 on tarmac"
-    ],
-    "v13:r-air-compressor-rental": [
-      "portable towable air compressor construction site",
-      "Atlas Copco XAS mobile compressor",
-      "rotary screw air compressor with receiver tank factory"
-    ],
-    "v13:r-self-service-car-wash": [
-      "self-service car wash bay",
-      "coin operated car wash pressure washer bay",
-      "jet wash self service car wash wand"
-    ],
-    "v13:r-vending-machine": [
-      "vending machine Taiwan street",
-      "drink vending machines Taipei",
-      "beverage vending machine row"
-    ],
-    "v13:r-self-service-parking-lot": [
-      "parking lot barrier gate ticket machine",
-      "parking payment machine Taiwan",
-      "automated parking lot entrance barrier"
-    ],
-    "v13:r-power-bank-kiosk-host": [
-      "power bank rental station",
-      "shared power bank kiosk",
-      "portable charger rental machine Taiwan"
-    ],
-    "v13:r-aquavoltaics": [
-      "aquavoltaics fish pond solar panels",
-      "fishery photovoltaic complementary solar",
-      "solar panels over fish ponds Taiwan"
-    ],
-    "v13:r-agri-processing-equipment": [
-      "vegetable processing line packing",
-      "fruit sorting packing machine",
-      "fruit and vegetable cutting machine factory"
-    ],
-    "v14:r-land-lease": [
-      "gravel parking lot",
-      "vacant lot",
-      "storage yard"
-    ],
-    "v14:r-aircraft-leasing": [
-      "Mojave aircraft storage",
-      "airplane boneyard",
-      "unmarked airliner"
-    ],
-    "v14:r-air-compressor-rental": [
-      "portable air compressor",
-      "air compressor trailer",
-      "towable compressor"
-    ],
-    "v14:r-vending-machine": [
-      "drink vending machines",
-      "vending machines Taiwan",
-      "vending machine row"
-    ],
-    "v14:r-power-bank-kiosk-host": [
-      "power bank",
-      "shared power bank",
-      "mobile phone charging station"
-    ],
-    "v14:r-aquavoltaics": [
-      "fish pond solar",
-      "aquavoltaic",
-      "fish farm Taiwan"
-    ],
-    "v14:r-agri-processing-equipment": [
-      "vegetable processing",
-      "packing carrots",
-      "vegetable packing"
-    ]
-  }
+ "_note": "被動收入研究所 V5 圖片搜尋清單：每個 key 對應一個使用位置（hero、六大領域 d-、20 分類 c-、33 研究封面 r-）。pi_images.py 在 GitHub Actions 依此到 Wikimedia Commons 與 Openverse 搜尋開放授權候選圖，產生縮圖總表供人工挑選。",
+ "keys": {
+  "hero": [
+   "Taipei skyline dusk",
+   "Taipei 101 skyline night",
+   "Xinyi District skyline"
+  ],
+  "d-finance": [
+   "Taiwan Stock Exchange",
+   "stock market display board",
+   "financial district office towers"
+  ],
+  "d-property": [
+   "Taipei residential buildings",
+   "Taiwan apartment buildings",
+   "Zhubei residential towers"
+  ],
+  "d-movable": [
+   "construction machinery yard",
+   "heavy equipment fleet",
+   "car fleet parking lot"
+  ],
+  "d-automation": [
+   "vending machines Taiwan",
+   "laundromat interior",
+   "self-service kiosk"
+  ],
+  "d-energy": [
+   "solar power plant Taiwan",
+   "solar farm",
+   "photovoltaic power station"
+  ],
+  "d-digital": [
+   "laptop workspace desk",
+   "video production studio",
+   "programmer laptop code"
+  ],
+  "d-special": [
+   "elderly couple park",
+   "retirement couple",
+   "bank counter"
+  ],
+  "c-deposits": [
+   "Bank of Taiwan building",
+   "bank branch Taiwan",
+   "bank interior"
+  ],
+  "c-equities": [
+   "stock market chart screen",
+   "stock ticker",
+   "trading screens"
+  ],
+  "c-fixed-income": [
+   "bond certificate",
+   "government bond certificate",
+   "treasury bond"
+  ],
+  "c-lending": [
+   "stock certificate",
+   "signing contract",
+   "loan agreement signing"
+  ],
+  "c-residential": [
+   "apartment living room interior",
+   "Taiwan apartment interior",
+   "residential interior design"
+  ],
+  "c-commercial": [
+   "Taipei shopping street storefronts",
+   "shop street Taiwan",
+   "office building Taipei"
+  ],
+  "c-land-space": [
+   "parking lot aerial",
+   "rooftop antennas",
+   "vacant land lot"
+  ],
+  "c-space-ops": [
+   "self storage units",
+   "storage lockers",
+   "warehouse storage units"
+  ],
+  "c-vehicles": [
+   "campervan",
+   "rental cars parked",
+   "motorhome"
+  ],
+  "c-industrial": [
+   "forklift warehouse",
+   "mobile crane construction",
+   "construction machinery"
+  ],
+  "c-pro-gear": [
+   "camera lenses",
+   "photography studio equipment",
+   "drone camera"
+  ],
+  "c-consumer-rental": [
+   "camping tent equipment",
+   "camping gear",
+   "tent campsite"
+  ],
+  "c-self-service": [
+   "self service car wash",
+   "coin operated laundry",
+   "coin operated machines"
+  ],
+  "c-energy": [
+   "rooftop solar panels",
+   "solar panels roof Taiwan",
+   "photovoltaic roof"
+  ],
+  "c-agri": [
+   "greenhouse agriculture",
+   "tractor rice paddy Taiwan",
+   "agricultural greenhouse interior"
+  ],
+  "c-knowledge": [
+   "online lecture recording",
+   "lecture presentation classroom",
+   "e-learning"
+  ],
+  "c-software": [
+   "source code on screen",
+   "programming laptop",
+   "software developer"
+  ],
+  "c-ip": [
+   "recording studio mixing console",
+   "patent drawing",
+   "graphic design tablet"
+  ],
+  "c-traffic": [
+   "vlogging camera",
+   "content creator filming",
+   "youtuber studio"
+  ],
+  "c-special": [
+   "stock options trading",
+   "cryptocurrency coins",
+   "bitcoin"
+  ],
+  "r-twd-deposit": [
+   "Bank of Taiwan headquarters",
+   "New Taiwan dollar banknotes",
+   "Taiwan dollar coins"
+  ],
+  "r-digital-savings": [
+   "mobile banking smartphone",
+   "smartphone payment app",
+   "online banking phone"
+  ],
+  "r-usd-deposit": [
+   "US dollar banknotes",
+   "one hundred dollar bills",
+   "currency exchange counter"
+  ],
+  "r-high-dividend-etf": [
+   "stock quotation board",
+   "stock exchange display screen",
+   "Taipei stock market"
+  ],
+  "r-ig-bond-etf": [
+   "United States Treasury building",
+   "Federal Reserve building",
+   "bond market"
+  ],
+  "r-stock-lending": [
+   "stock exchange trading floor",
+   "trading floor",
+   "stock market investors"
+  ],
+  "r-reits": [
+   "shopping mall exterior Taiwan",
+   "office tower Taipei",
+   "commercial real estate building"
+  ],
+  "r-p2p-lending": [
+   "smartphone money app",
+   "peer to peer lending",
+   "handing over money"
+  ],
+  "r-withdraw-4pct": [
+   "piggy bank coins",
+   "retired couple",
+   "coins savings jar"
+  ],
+  "r-whole-unit-rental": [
+   "apartment for rent interior",
+   "furnished apartment living room",
+   "apartment kitchen living room"
+  ],
+  "r-suite-subletting": [
+   "studio apartment bedroom",
+   "small bedroom interior",
+   "studio flat"
+  ],
+  "r-social-housing-lease": [
+   "social housing Taipei",
+   "public housing Taipei",
+   "Taipei public housing building"
+  ],
+  "r-public-interest-landlord": [
+   "apartment building balconies Taiwan",
+   "residential building Taiwan",
+   "house keys"
+  ],
+  "r-short-term-rental": [
+   "bed and breakfast room",
+   "guesthouse room Taiwan",
+   "hotel room interior"
+  ],
+  "r-shop-rental": [
+   "storefront Taiwan street",
+   "shophouse Taiwan",
+   "retail shops street"
+  ],
+  "r-parking-space": [
+   "underground parking garage",
+   "parking garage cars",
+   "parking space"
+  ],
+  "r-land-lease": [
+   "vacant lot",
+   "empty land plot",
+   "farmland Taiwan"
+  ],
+  "r-rooftop-solar": [
+   "solar panels on house roof",
+   "rooftop photovoltaic installation",
+   "solar panel installation"
+  ],
+  "r-telecom-tower": [
+   "cell tower rooftop",
+   "mobile phone mast rooftop",
+   "base station antenna"
+  ],
+  "r-mini-storage": [
+   "self storage facility",
+   "storage units corridor",
+   "mini storage"
+  ],
+  "r-sublease-master": [
+   "shared apartment hallway",
+   "rental rooms corridor",
+   "dormitory corridor"
+  ],
+  "r-self-laundry": [
+   "laundromat washing machines",
+   "coin laundry",
+   "laundromat Taiwan"
+  ],
+  "r-vending-machine": [
+   "vending machine",
+   "drink vending machines",
+   "vending machines street"
+  ],
+  "r-claw-machine": [
+   "claw machine Taiwan",
+   "crane game machines",
+   "claw crane arcade"
+  ],
+  "r-ev-charging": [
+   "electric vehicle charging station",
+   "EV charger",
+   "electric car charging"
+  ],
+  "r-youtube-channel": [
+   "video camera tripod filming",
+   "YouTube studio setup",
+   "filming video interview"
+  ],
+  "r-online-course": [
+   "online class laptop webcam",
+   "teacher recording video lesson",
+   "online learning laptop"
+  ],
+  "r-blog-affiliate": [
+   "writing blog laptop coffee",
+   "blogger laptop",
+   "typing on laptop"
+  ],
+  "r-digital-products": [
+   "graphic designer workspace",
+   "design templates laptop",
+   "digital tablet design"
+  ],
+  "r-stock-photo": [
+   "photographer taking photo landscape",
+   "photographer with camera",
+   "professional photographer"
+  ],
+  "r-camera-rental": [
+   "camera rental shop",
+   "camera lenses on shelf",
+   "camera bodies lenses"
+  ],
+  "r-excavator-rental": [
+   "excavator construction site",
+   "excavator digging",
+   "yellow excavator"
+  ],
+  "r-yacht-charter": [
+   "yacht marina Taiwan",
+   "yacht harbor",
+   "sailing yacht marina"
+  ],
+  "d-transport": [
+   "campervan road trip",
+   "sailing yacht marina",
+   "rental car parking lot"
+  ],
+  "d-equipment": [
+   "excavator construction site",
+   "server room data center",
+   "camera equipment rental"
+  ],
+  "d-equity": [
+   "business meeting boardroom",
+   "handshake business agreement",
+   "patent document signing"
+  ],
+  "r-gpu": [
+   "GPU graphics card",
+   "data center servers rack",
+   "computer hardware closeup"
+  ],
+  "v7:r-ig-bond-etf": [
+   "bond certificate",
+   "government bond certificate",
+   "corporate bonds document"
+  ],
+  "v7:c-fixed-income": [
+   "bond coupon certificate",
+   "treasury bonds paper",
+   "bond certificates stack"
+  ],
+  "v7:r-high-dividend-etf": [
+   "Taiwan Stock Exchange building",
+   "Taipei 101 Taiwan Stock Exchange",
+   "stock dividend investing"
+  ],
+  "v7:r-land-lease": [
+   "Taiwan farmland rice field",
+   "vacant land plot",
+   "agricultural land Taiwan"
+  ],
+  "v7:c-land-space": [
+   "empty land lot for lease",
+   "farmland aerial Taiwan",
+   "vacant lot"
+  ],
+  "v7:r-stock-photo": [
+   "photographer taking photo",
+   "photographer with camera outdoors",
+   "stock photography photographer"
+  ],
+  "v7:r-telecom-tower": [
+   "rooftop cellular antennas",
+   "mobile phone base station rooftop",
+   "cell site antennas building roof"
+  ],
+  "v7:r-digital-products": [
+   "ebook reader tablet",
+   "e-book on tablet",
+   "digital download ebook"
+  ],
+  "v7:r-online-course": [
+   "online learning video lesson",
+   "e-learning laptop video class",
+   "online class webinar"
+  ],
+  "v7:c-knowledge": [
+   "online course recording",
+   "teacher recording video lesson",
+   "e-learning"
+  ],
+  "v7:r-p2p-lending": [
+   "peer to peer lending",
+   "lending money loan agreement",
+   "online loan"
+  ],
+  "v7:r-reits": [
+   "Taipei office building",
+   "commercial office tower Taiwan",
+   "Taipei shopping mall building"
+  ],
+  "v7:r-mini-storage": [
+   "self storage units",
+   "self storage facility corridor",
+   "storage units doors"
+  ],
+  "v7:r-yacht-charter": [
+   "motor yacht",
+   "luxury yacht at sea",
+   "yacht charter"
+  ],
+  "v7:c-commercial": [
+   "shop storefronts street Taiwan",
+   "retail storefront for rent",
+   "shopping street storefronts"
+  ],
+  "v7:c-consumer-rental": [
+   "camping equipment rental",
+   "party equipment rental",
+   "camping gear set up"
+  ],
+  "v7:c-special": [
+   "retirement savings planning",
+   "retired couple bench",
+   "pension retirement"
+  ],
+  "v7:r-whole-unit-rental": [
+   "apartment living room Taiwan",
+   "apartment for rent interior",
+   "modern apartment interior"
+  ],
+  "v7:r-public-interest-landlord": [
+   "Taiwan apartment building",
+   "Taipei residential apartments",
+   "Hsinchu residential building"
+  ],
+  "v7:r-sublease-master": [
+   "house keys handover",
+   "landlord handing keys tenant",
+   "apartment keys"
+  ],
+  "p8:room-rental": [
+   "rented bedroom interior",
+   "small bedroom apartment",
+   "student room interior"
+  ],
+  "p8:student-housing": [
+   "student dormitory building",
+   "university dormitory room",
+   "student residence hall"
+  ],
+  "p8:corporate-dormitory": [
+   "worker dormitory building",
+   "factory dormitory",
+   "staff dormitory room"
+  ],
+  "p8:co-living": [
+   "co-living space shared kitchen",
+   "coliving common area",
+   "shared apartment kitchen"
+  ],
+  "p8:townhouse-split-rental": [
+   "Taiwanese townhouse street",
+   "row houses Taiwan",
+   "townhouse facade Taipei"
+  ],
+  "p8:office-rental": [
+   "office building lobby",
+   "empty office space for lease",
+   "modern office interior"
+  ],
+  "p8:factory-rental": [
+   "factory building exterior",
+   "industrial factory building Taiwan",
+   "empty factory floor"
+  ],
+  "p8:logistics-warehouse": [
+   "logistics warehouse loading dock",
+   "distribution center warehouse",
+   "warehouse racks pallets"
+  ],
+  "p8:cold-chain-storage": [
+   "cold storage warehouse interior",
+   "refrigerated warehouse",
+   "cold room storage"
+  ],
+  "p8:coworking-space": [
+   "coworking space",
+   "shared office desks",
+   "coworking interior"
+  ],
+  "p8:business-center": [
+   "business center reception",
+   "serviced office",
+   "executive suite office"
+  ],
+  "p8:photo-studio-rental": [
+   "photo studio lighting",
+   "photography studio backdrop",
+   "studio softbox"
+  ],
+  "p8:meeting-room-by-the-hour": [
+   "meeting room table",
+   "conference room",
+   "small meeting room"
+  ],
+  "p8:classroom-rental": [
+   "empty classroom",
+   "training room chairs",
+   "seminar room"
+  ],
+  "p8:cloud-kitchen": [
+   "commercial kitchen",
+   "restaurant kitchen stainless",
+   "ghost kitchen"
+  ],
+  "p8:office-factory-rental": [
+   "industrial office building",
+   "light industrial building",
+   "business park building"
+  ],
+  "p8:farmland-lease": [
+   "farmland Taiwan",
+   "vegetable farm field",
+   "agricultural field rows"
+  ],
+  "p8:building-land-lease": [
+   "vacant lot city",
+   "empty land plot",
+   "construction site vacant lot"
+  ],
+  "p8:industrial-land-lease": [
+   "industrial park land",
+   "industrial estate",
+   "industrial zone aerial"
+  ],
+  "p8:billboard-wall": [
+   "billboard on building",
+   "advertising billboard",
+   "building wall advertisement"
+  ],
+  "p8:solar-site-lease": [
+   "solar farm field",
+   "ground solar array",
+   "solar panels land"
+  ],
+  "p8:self-service-lockers": [
+   "parcel lockers",
+   "self service lockers",
+   "smart lockers"
+  ],
+  "p8:shared-studio": [
+   "music rehearsal studio",
+   "dance studio mirror",
+   "recording studio room"
+  ],
+  "p8:car-rental": [
+   "rental car fleet",
+   "car rental lot",
+   "rental cars parked"
+  ],
+  "p8:luxury-car-rental": [
+   "luxury sports car",
+   "Porsche parked",
+   "luxury car showroom"
+  ],
+  "p8:scooter-rental": [
+   "scooter rental Taiwan",
+   "rental scooters parked",
+   "motor scooters parked Taipei"
+  ],
+  "p8:campervan-rental": [
+   "campervan",
+   "motorhome RV",
+   "camper van road"
+  ],
+  "p8:e-bike-rental": [
+   "electric bicycle rental",
+   "e-bike",
+   "bike sharing station"
+  ],
+  "p8:truck-rental": [
+   "box truck",
+   "moving truck rental",
+   "delivery truck"
+  ],
+  "p8:vessel-leasing": [
+   "cargo ship",
+   "bulk carrier ship",
+   "container ship at sea"
+  ],
+  "p8:container-leasing": [
+   "shipping containers stacked",
+   "container yard",
+   "intermodal containers"
+  ],
+  "p8:aircraft-leasing": [
+   "commercial airplane parked",
+   "airliner on tarmac",
+   "aircraft apron"
+  ],
+  "p8:forklift-rental": [
+   "forklift warehouse",
+   "forklift truck",
+   "forklift pallet"
+  ],
+  "p8:crane-rental": [
+   "mobile crane",
+   "truck crane lifting",
+   "construction crane"
+  ],
+  "p8:aerial-work-platform": [
+   "scissor lift",
+   "boom lift",
+   "aerial work platform"
+  ],
+  "p8:generator-rental": [
+   "diesel generator",
+   "portable generator set",
+   "mobile generator trailer"
+  ],
+  "p8:air-compressor-rental": [
+   "portable air compressor",
+   "air compressor",
+   "towable compressor"
+  ],
+  "p8:cnc-machine-leasing": [
+   "CNC machine",
+   "CNC milling machine",
+   "machining center"
+  ],
+  "p8:semiconductor-tool-leasing": [
+   "semiconductor cleanroom",
+   "wafer fab equipment",
+   "cleanroom semiconductor tool"
+  ],
+  "p8:survey-instrument-rental": [
+   "total station surveying",
+   "surveying instrument tripod",
+   "land surveyor theodolite"
+  ],
+  "p8:scaffolding-rental": [
+   "scaffolding building",
+   "construction scaffolding",
+   "scaffold facade"
+  ],
+  "p8:lens-rental": [
+   "camera lenses",
+   "telephoto lens",
+   "lens collection"
+  ],
+  "p8:drone-rental": [
+   "drone quadcopter",
+   "DJI drone flying",
+   "camera drone"
+  ],
+  "p8:pa-system-rental": [
+   "PA speakers stage",
+   "sound system concert",
+   "loudspeaker stack"
+  ],
+  "p8:lighting-rental": [
+   "stage lighting",
+   "concert lights rig",
+   "event lighting"
+  ],
+  "p8:computer-rental": [
+   "laptops on desk",
+   "computer lab",
+   "rows of laptops"
+  ],
+  "p8:gpu-compute-rental": [
+   "GPU server",
+   "data center server rack",
+   "graphics cards server"
+  ],
+  "p8:server-rental": [
+   "server room racks",
+   "data center corridor",
+   "rack servers"
+  ],
+  "p8:medical-equipment-leasing": [
+   "hospital medical equipment",
+   "MRI scanner",
+   "ultrasound machine"
+  ],
+  "p8:rehab-aid-rental": [
+   "wheelchair",
+   "hospital bed home care",
+   "mobility aids"
+  ],
+  "p8:consignment-gear-rental": [
+   "equipment rental shop",
+   "tool rental store",
+   "rental shop shelves"
+  ],
+  "p8:camping-gear-rental": [
+   "camping tent gear",
+   "camping equipment",
+   "tent campsite"
+  ],
+  "p8:sports-gear-rental": [
+   "ski rental shop",
+   "surfboard rental",
+   "bike rental shop"
+  ],
+  "p8:golf-club-rental": [
+   "golf clubs bag",
+   "golf club set",
+   "golf bag course"
+  ],
+  "p8:baby-gear-rental": [
+   "baby stroller",
+   "baby car seat",
+   "pram stroller"
+  ],
+  "p8:appliance-rental": [
+   "washing machine refrigerator appliances",
+   "home appliances",
+   "refrigerator kitchen"
+  ],
+  "p8:furniture-rental": [
+   "furnished apartment living room",
+   "sofa furniture",
+   "furniture showroom"
+  ],
+  "p8:instrument-rental": [
+   "musical instruments shop",
+   "violin",
+   "guitar rental"
+  ],
+  "p8:game-console-rental": [
+   "video game console",
+   "game controller",
+   "PlayStation console"
+  ],
+  "p8:luxury-bag-rental": [
+   "luxury handbag",
+   "designer handbag",
+   "handbags display"
+  ],
+  "p8:wedding-dress-rental": [
+   "wedding dress shop",
+   "bridal gowns",
+   "wedding dresses display"
+  ],
+  "p8:event-equipment-rental": [
+   "event tent chairs",
+   "banquet tables chairs",
+   "event setup marquee"
+  ],
+  "p8:diy-tool-rental": [
+   "power tools",
+   "drill tools workshop",
+   "tool library"
+  ],
+  "p8:self-service-car-wash": [
+   "self service car wash bay",
+   "coin car wash",
+   "car wash wand"
+  ],
+  "p8:automated-coffee-kiosk": [
+   "coffee vending kiosk",
+   "robot coffee kiosk",
+   "self service coffee machine"
+  ],
+  "p8:water-refill-station": [
+   "water vending machine",
+   "water refill station",
+   "drinking water dispenser kiosk"
+  ],
+  "p8:ice-vending": [
+   "ice vending machine",
+   "bagged ice machine",
+   "ice house kiosk"
+  ],
+  "p8:unmanned-store": [
+   "unmanned convenience store",
+   "self checkout store",
+   "cashierless store"
+  ],
+  "p8:self-service-pet-wash": [
+   "dog wash station",
+   "pet grooming self service",
+   "dog bath tub"
+  ],
+  "p8:self-service-parking-lot": [
+   "parking lot payment machine",
+   "surface parking lot",
+   "parking meter lot"
+  ],
+  "p8:power-bank-kiosk-host": [
+   "power bank rental station",
+   "phone charging station kiosk",
+   "shared power bank"
+  ],
+  "p8:ground-mounted-solar": [
+   "ground mounted solar farm",
+   "solar power station",
+   "photovoltaic field"
+  ],
+  "p8:aquavoltaics": [
+   "floating solar",
+   "solar panels over fish pond",
+   "fishery solar"
+  ],
+  "p8:energy-storage": [
+   "battery energy storage system",
+   "grid battery containers",
+   "lithium battery storage"
+  ],
+  "p8:battery-swap-site-lease": [
+   "Gogoro battery swap station",
+   "battery swapping station",
+   "scooter battery station"
+  ],
+  "p8:small-hydro": [
+   "small hydropower plant",
+   "mini hydro",
+   "hydroelectric weir"
+  ],
+  "p8:wind-project": [
+   "wind turbines",
+   "wind farm",
+   "offshore wind turbines"
+  ],
+  "p8:farm-machinery-rental": [
+   "tractor field",
+   "combine harvester",
+   "rice transplanter"
+  ],
+  "p8:greenhouse-lease": [
+   "greenhouse interior",
+   "plastic greenhouse",
+   "glasshouse plants"
+  ],
+  "p8:smart-farm-equipment": [
+   "agricultural drone spraying",
+   "smart farm sensors",
+   "vertical farm LED"
+  ],
+  "p8:cold-storage-rental": [
+   "cold storage room",
+   "walk-in freezer",
+   "refrigerated storage boxes"
+  ],
+  "p8:aquaculture-facility": [
+   "fish farm ponds",
+   "aquaculture tanks",
+   "fish pond aerators"
+  ],
+  "p8:agri-processing-equipment": [
+   "food processing machine",
+   "rice mill machine",
+   "agricultural processing plant"
+  ],
+  "p8:irrigation-equipment": [
+   "irrigation sprinkler field",
+   "drip irrigation",
+   "center pivot irrigation"
+  ],
+  "p8:drying-equipment": [
+   "grain dryer",
+   "rice drying machine",
+   "grain drying silo"
+  ],
+  "p8:e-book": [
+   "ebook reader reading",
+   "kindle ebook",
+   "reading tablet"
+  ],
+  "p8:design-assets": [
+   "graphic designer working",
+   "design tablet",
+   "designer illustration"
+  ],
+  "p8:music-royalties": [
+   "recording studio mixing",
+   "vinyl records",
+   "music production"
+  ],
+  "p8:book-royalties": [
+   "books on shelf",
+   "bookstore",
+   "printed books"
+  ],
+  "p8:stock-footage": [
+   "video camera filming",
+   "cinema camera",
+   "filming videographer"
+  ],
+  "p8:line-stickers": [
+   "smartphone messaging app",
+   "phone chat",
+   "mobile phone hand"
+  ],
+  "p8:podcast": [
+   "podcast microphone",
+   "podcast recording",
+   "studio microphone"
+  ],
+  "a1219:r-digital-savings": [
+   "mobile banking",
+   "piggy bank",
+   "smartphone payment app"
+  ],
+  "a1219:r-p2p-lending": [
+   "signing contract",
+   "loan agreement",
+   "contract pen"
+  ],
+  "a1219:k-corporate-dormitory": [
+   "dormitory building",
+   "workers dormitory",
+   "dormitory room bunk"
+  ],
+  "a1219:k-business-center": [
+   "reception desk office",
+   "office lobby reception",
+   "serviced office"
+  ],
+  "a1219:k-cloud-kitchen": [
+   "commercial kitchen",
+   "restaurant kitchen",
+   "industrial kitchen"
+  ],
+  "a1219:k-office-factory-rental": [
+   "Neihu Technology Park",
+   "Hsinchu Science Park building",
+   "Nangang Software Park"
+  ],
+  "a1219:k-billboard-wall": [
+   "blank billboard",
+   "empty billboard",
+   "billboard building wall"
+  ],
+  "a1219:r-mini-storage": [
+   "self storage",
+   "storage units doors",
+   "self storage corridor"
+  ],
+  "a1219:k-game-console-rental": [
+   "gamepad",
+   "game controller",
+   "joystick controller"
+  ],
+  "a1219:k-lens-rental": [
+   "camera lenses",
+   "photographic lens",
+   "lenses collection camera"
+  ],
+  "a1219:k-gpu-compute-rental": [
+   "graphics card",
+   "GPU mining rig",
+   "video card computer"
+  ],
+  "a1219:k-water-refill-station": [
+   "water vending machine",
+   "drinking water vending",
+   "water refill station"
+  ],
+  "a1219:r-online-course": [
+   "online learning laptop",
+   "webinar",
+   "e-learning"
+  ],
+  "a1219:k-line-stickers": [
+   "graphics tablet drawing",
+   "digital drawing stylus",
+   "emoji stickers"
+  ],
+  "a1219:r-digital-products": [
+   "tablet stylus desk",
+   "laptop desk notebook",
+   "digital planner"
+  ],
+  "a1219:k-stock-footage": [
+   "cinema camera",
+   "professional video camera",
+   "camcorder tripod"
+  ],
+  "a1219:k-pa-system-rental": [
+   "concert loudspeakers",
+   "line array speakers",
+   "mixing console"
+  ],
+  "a1219:k-aquaculture-facility": [
+   "aquaculture pond",
+   "fish farm Taiwan",
+   "shrimp farm"
+  ],
+  "a1219:k-shared-studio": [
+   "dance studio",
+   "pottery studio",
+   "artist studio interior"
+  ],
+  "a1219:k-car-rental": [
+   "rental car parking",
+   "car fleet",
+   "parked cars row"
+  ],
+  "b1219:r-digital-savings": [
+   "intitle:\"online banking\"",
+   "intitle:\"mobile banking\"",
+   "intitle:\"internet banking\""
+  ],
+  "b1219:k-corporate-dormitory": [
+   "intitle:dormitory Taiwan",
+   "intitle:\"dormitory room\"",
+   "intitle:\"employee dormitory\""
+  ],
+  "b1219:k-business-center": [
+   "intitle:\"reception desk\" office",
+   "intitle:\"office reception\"",
+   "intitle:\"office lobby\""
+  ],
+  "b1219:k-cloud-kitchen": [
+   "intitle:\"commercial kitchen\"",
+   "intitle:\"restaurant kitchen\"",
+   "intitle:\"kitchen\" stainless steel restaurant"
+  ],
+  "b1219:k-billboard-wall": [
+   "intitle:\"blank billboard\"",
+   "intitle:\"billboard\" Taiwan building",
+   "intitle:\"empty billboard\""
+  ],
+  "b1219:r-mini-storage": [
+   "intitle:\"self storage\"",
+   "intitle:\"storage units\"",
+   "intitle:\"mini storage\""
+  ],
+  "b1219:r-online-course": [
+   "intitle:\"online learning\"",
+   "intitle:\"online course\"",
+   "intitle:\"home office\" headphones laptop"
+  ],
+  "b1219:k-pa-system-rental": [
+   "intitle:\"line array\"",
+   "intitle:\"PA speakers\"",
+   "intitle:\"mixing console\" live"
+  ],
+  "b1219:k-aquaculture-facility": [
+   "intitle:\"fish farm\" pond",
+   "intitle:aquaculture Taiwan",
+   "intitle:\"fish pond\" aerator"
+  ],
+  "b1219:k-car-rental": [
+   "intitle:\"rental cars\"",
+   "intitle:\"car rental\" parking",
+   "intitle:\"parking lot\" cars row"
+  ],
+  "c1219:r-digital-savings": [
+   "smartphone calculator finance desk",
+   "coins savings jar",
+   "person using smartphone laptop desk hands"
+  ],
+  "c1219:k-game-console-rental": [
+   "intitle:\"game controller\"",
+   "intitle:gamepad",
+   "arcade stick controller"
+  ],
+  "c1219:k-water-refill-station": [
+   "intitle:\"water vending\"",
+   "intitle:\"water dispenser\"",
+   "加水站"
+  ],
+  "c1219:r-online-course": [
+   "laptop headphones desk notebook",
+   "home studio microphone camera laptop",
+   "intitle:webcam desk"
+  ],
+  "c1219:k-aquaculture-facility": [
+   "paddlewheel aerator pond",
+   "魚塭",
+   "recirculating aquaculture tanks"
+  ],
+  "c1219:k-car-rental": [
+   "car key hand",
+   "multi-storey car park cars",
+   "hire cars airport parking"
+  ],
+  "c1219:k-self-service-lockers": [
+   "coin lockers station",
+   "intitle:\"luggage lockers\"",
+   "intitle:\"coin locker\""
+  ],
+  "c1219:k-aquavoltaics": [
+   "漁電共生",
+   "fishpond solar panels Taiwan",
+   "魚塭 太陽能"
+  ],
+  "d1219:k-car-rental": [
+   "intitle:\"rental car\" interior",
+   "car dealership lot row cars",
+   "car steering wheel dashboard"
+  ],
+  "e1219:k-agri-processing-equipment": [
+   "fruit processing line",
+   "vegetable packing machine",
+   "food dehydrator trays fruit",
+   "農產加工"
+  ],
+  "e1219:k-scooter-rental": [
+   "Gogoro scooters parked",
+   "scooter rental Taiwan",
+   "motor scooters row parked",
+   "機車出租"
+  ],
+  "e1219:k-e-bike-rental": [
+   "intitle:pedelec",
+   "electric bicycles rental station",
+   "intitle:\"electric bicycle\""
+  ],
+  "e1219:k-greenhouse-lease": [
+   "greenhouse tomatoes rows",
+   "溫室 蔬菜",
+   "greenhouse vegetables Taiwan"
+  ],
+  "e1219:k-luxury-car-rental": [
+   "luxury sedan black car",
+   "wedding car decorated",
+   "chauffeur car"
+  ],
+  "f1219:k-agri-processing-equipment": [
+   "intitle:\"packing house\" fruit",
+   "intitle:\"rice mill\" machine",
+   "tea processing machine",
+   "intitle:\"food dryer\"",
+   "coffee processing machine drying"
+  ],
+  "g1219:k-semiconductor-tool-leasing": [
+   "semiconductor fab wafer equipment",
+   "photolithography machine cleanroom",
+   "silicon wafer fabrication cleanroom",
+   "wafer stepper"
+  ],
+  "g1219:k-self-service-car-wash": [
+   "self service car wash bays",
+   "intitle:\"self-service car wash\"",
+   "coin car wash bay",
+   "自助洗車"
+  ],
+  "g1219:k-event-equipment-rental": [
+   "event tent folding chairs",
+   "party tent rental outdoor",
+   "outdoor stage setup event",
+   "folding tables chairs stacked event"
+  ],
+  "g1219:r-energy-storage": [
+   "battery energy storage system containers",
+   "grid battery storage facility",
+   "lithium battery storage power station"
+  ],
+  "g1219:k-orchard-rights": [
+   "orchard Taiwan",
+   "果園 台灣",
+   "fruit orchard rows"
+  ],
+  "g1219:k-car-rental-2": [
+   "intitle:\"rental cars\" parking",
+   "cars parked lot rows rental fleet",
+   "car keys handover"
+  ],
+  "h1219:k-semiconductor-tool-leasing": [
+   "intitle:wafer silicon",
+   "intitle:\"clean room\" semiconductor",
+   "intitle:stepper lithography",
+   "intitle:\"wafer\" fab equipment",
+   "plasma etcher cleanroom"
+  ],
+  "h1219:k-self-service-car-wash": [
+   "intitle:\"car wash\" bay",
+   "SB-Waschanlage Waschbox",
+   "intitle:Waschbox",
+   "lavage auto haute pression libre service",
+   "intitle:autowaschanlage"
+  ],
+  "h1219:k-event-equipment-rental": [
+   "intitle:marquee tent",
+   "intitle:\"party tent\"",
+   "intitle:Festzelt innen",
+   "wedding marquee interior tables",
+   "intitle:\"folding chairs\""
+  ],
+  "i1219:k-factory-rental": [
+   "intitle:廠房 台灣",
+   "intitle:\"factory building\" exterior",
+   "industrial building exterior Taiwan",
+   "工業區 廠房"
+  ],
+  "i1219:r-self-laundry": [
+   "intitle:\"coin laundry\"",
+   "自助洗衣",
+   "intitle:laundromat washing machines row",
+   "コインランドリー 店内"
+  ],
+  "i1219:k-computer-rental": [
+   "stack of laptops",
+   "laptops on desks classroom",
+   "intitle:\"computer lab\" laptops",
+   "laptop cart charging"
+  ],
+  "i1219:r-stock-lending": [
+   "stock market chart screen",
+   "intitle:\"Taiwan Stock Exchange\"",
+   "stock trading screens monitor",
+   "股市 看盤"
+  ],
+  "i1219:k-self-service-car-wash": [
+   "high pressure washer car",
+   "car wash foam spray",
+   "pressure washing car self",
+   "洗車 高壓水"
+  ],
+  "j1219:k-aerial-work-platform": [
+   "intitle:\"scissor lift\" construction",
+   "intitle:\"boom lift\"",
+   "intitle:\"cherry picker\" building work",
+   "intitle:Scherenbühne",
+   "intitle:Hubarbeitsbühne",
+   "aerial work platform building facade"
+  ],
+  "j1219:k-air-compressor-rental": [
+   "intitle:\"air compressor\" construction site",
+   "intitle:\"portable compressor\"",
+   "intitle:Baukompressor",
+   "intitle:Druckluftkompressor",
+   "intitle:\"air compressor\" trailer",
+   "screw compressor industrial room"
+  ],
+  "j1219:r-ig-bond-etf": [
+   "intitle:bond certificate company dollar",
+   "intitle:\"corporate bond\"",
+   "intitle:\"gold bond\" railroad company certificate",
+   "intitle:Obligation Aktiengesellschaft Schuldverschreibung",
+   "trading floor bond traders screens"
+  ],
+  "j1219:k-sports-gear-rental": [
+   "intitle:\"paddle boards\" beach",
+   "intitle:kayaks rental",
+   "intitle:\"bike rental\" rack bicycles",
+   "intitle:\"surfboard rental\"",
+   "stand up paddle boards stacked",
+   "kayaks stacked lake rental"
+  ],
+  "l1219:k-room-rental": [
+   "intitle:\"dorm room\" single bed desk",
+   "intitle:bedroom \"single bed\" desk",
+   "intitle:\"student room\"",
+   "intitle:WG-Zimmer",
+   "intitle:\"rented room\"",
+   "Taiwan rental room bed desk"
+  ],
+  "l1219:k-appliance-rental": [
+   "intitle:refrigerator kitchen interior",
+   "intitle:\"washing machines\" row",
+   "intitle:\"washing machine\" laundry room home",
+   "intitle:\"home appliances\" store interior",
+   "intitle:\"air conditioner\" living room wall",
+   "refrigerator washing machine kitchen modern"
+  ],
+  "l1219:k-photo-studio-rental": [
+   "intitle:\"photo studio\" softbox",
+   "intitle:\"photography studio\" backdrop lights",
+   "intitle:\"photo studio\" interior",
+   "intitle:Fotostudio",
+   "intitle:cyclorama studio",
+   "photography studio empty white backdrop lighting"
+  ],
+  "m1219:k-room-rental": [
+   "intitle:dormitory room bed desk",
+   "intitle:\"hostel room\" single",
+   "intitle:\"dorm room\"",
+   "intitle:\"single room\" bed desk",
+   "intitle:Studentenzimmer",
+   "small bedroom desk bed shared apartment"
+  ],
+  "m1219:k-appliance-rental": [
+   "intitle:\"washing machine\" bathroom",
+   "intitle:\"washing machine\" \"front loader\"",
+   "intitle:refrigerator modern",
+   "intitle:fridge kitchen",
+   "intitle:Waschmaschine",
+   "intitle:\"split air conditioner\""
+  ],
+  "n1220:r-whole-unit-rental": [
+   "intitle:\"living room\" apartment empty unfurnished",
+   "intitle:\"apartment interior\" living room bright",
+   "intitle:\"empty apartment\"",
+   "intitle:\"rental apartment\" living room",
+   "intitle:Wohnung Wohnzimmer leer",
+   "Taiwan apartment living room interior"
+  ],
+  "n1220:k-automated-coffee-kiosk": [
+   "intitle:\"coffee vending machine\"",
+   "intitle:\"coffee machine\" self-service",
+   "intitle:\"robot barista\"",
+   "intitle:Kaffeeautomat",
+   "intitle:\"vending machine\" coffee cup",
+   "automatic coffee vending machine office"
+  ],
+  "a9:r-usd-deposit": [
+   "US dollar bills stack",
+   "hundred dollar bills fan",
+   "United States one hundred dollar bill money pile"
+  ],
+  "b9:r-usd-deposit": [
+   "foreign exchange bank counter Taiwan",
+   "currency exchange rate board bank",
+   "dollar banknotes close-up"
+  ],
+  "a9:r-reits": [
+   "Taipei office building",
+   "Xinyi District Taipei office towers",
+   "Nanjing East Road Taipei office building"
+  ],
+  "b9:r-reits": [
+   "Dunhua South Road Taipei building",
+   "Neihu Technology Park building",
+   "Taipei skyscraper facade"
+  ],
+  "a9:r-shop-rental": [
+   "Taiwan shop street arcade",
+   "Taichung street shops",
+   "Tainan street shops buildings"
+  ],
+  "b9:r-shop-rental": [
+   "Taiwan shophouse storefront",
+   "Hsinchu street shops",
+   "Taipei street shops closed shutters"
+  ],
+  "c9:r-reits": [
+   "Xinyi Planning District Taipei",
+   "Taipei skyscrapers",
+   "Taichung skyscraper"
+  ],
+  "d9:r-reits": [
+   "Kaohsiung office building",
+   "New Taipei office tower",
+   "Taiwan commercial building"
+  ],
+  "c9:r-shop-rental": [
+   "Dihua Street Taipei",
+   "Taiwan old street shops",
+   "Taiwan arcade qilou"
+  ],
+  "d9:r-shop-rental": [
+   "Ximending street",
+   "Taiwan convenience store street",
+   "Taipei shops street"
+  ],
+  "a10:k-scooter-rental": [
+   "scooters parked Liuqiu Taiwan",
+   "rental scooters row Taiwan",
+   "Green Island Taiwan scooters"
+  ],
+  "b10:k-scooter-rental": [
+   "motor scooters parked row",
+   "scooter rental shop",
+   "Vespa scooters for rent row"
+  ],
+  "a10:k-e-book": [
+   "e-book reader on table",
+   "e-reader tablet reading book",
+   "ebook reader device and paper books"
+  ],
+  "v13:r-land-lease": [
+   "gravel parking lot vacant land Taiwan",
+   "vacant lot temporary parking Taipei",
+   "construction material storage yard outdoor"
+  ],
+  "v13:r-aircraft-leasing": [
+   "white unmarked passenger aircraft parked apron",
+   "stored airliners without livery aircraft storage",
+   "all-white Boeing 737 on tarmac"
+  ],
+  "v13:r-air-compressor-rental": [
+   "portable towable air compressor construction site",
+   "Atlas Copco XAS mobile compressor",
+   "rotary screw air compressor with receiver tank factory"
+  ],
+  "v13:r-self-service-car-wash": [
+   "self-service car wash bay",
+   "coin operated car wash pressure washer bay",
+   "jet wash self service car wash wand"
+  ],
+  "v13:r-vending-machine": [
+   "vending machine Taiwan street",
+   "drink vending machines Taipei",
+   "beverage vending machine row"
+  ],
+  "v13:r-self-service-parking-lot": [
+   "parking lot barrier gate ticket machine",
+   "parking payment machine Taiwan",
+   "automated parking lot entrance barrier"
+  ],
+  "v13:r-power-bank-kiosk-host": [
+   "power bank rental station",
+   "shared power bank kiosk",
+   "portable charger rental machine Taiwan"
+  ],
+  "v13:r-aquavoltaics": [
+   "aquavoltaics fish pond solar panels",
+   "fishery photovoltaic complementary solar",
+   "solar panels over fish ponds Taiwan"
+  ],
+  "v13:r-agri-processing-equipment": [
+   "vegetable processing line packing",
+   "fruit sorting packing machine",
+   "fruit and vegetable cutting machine factory"
+  ],
+  "v14:r-land-lease": [
+   "gravel parking lot",
+   "vacant lot",
+   "storage yard"
+  ],
+  "v14:r-aircraft-leasing": [
+   "Mojave aircraft storage",
+   "airplane boneyard",
+   "unmarked airliner"
+  ],
+  "v14:r-air-compressor-rental": [
+   "portable air compressor",
+   "air compressor trailer",
+   "towable compressor"
+  ],
+  "v14:r-vending-machine": [
+   "drink vending machines",
+   "vending machines Taiwan",
+   "vending machine row"
+  ],
+  "v14:r-power-bank-kiosk-host": [
+   "power bank",
+   "shared power bank",
+   "mobile phone charging station"
+  ],
+  "v14:r-aquavoltaics": [
+   "fish pond solar",
+   "aquavoltaic",
+   "fish farm Taiwan"
+  ],
+  "v14:r-agri-processing-equipment": [
+   "vegetable processing",
+   "packing carrots",
+   "vegetable packing"
+  ]
+ }
 }

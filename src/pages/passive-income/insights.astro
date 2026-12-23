@@ -81,7 +81,7 @@ const localRows = [
     <li><b>社宅包租代管租金不比市價低。</b>新竹社宅包租轉租每坪月租 {A.rentalService['社會住宅包租轉租'].rentPerPing.median} 元，和一般整戶 621 元幾乎一樣，再加上 15,000 元免稅與修繕補助，現金流穩定度（CSI {g('social-housing-lease').csi.toFixed(0)}）是不動產類最高。已有房子要出租的屋主，應優先評估。</li>
     <li><b>高股息 ETF 今年的配息不能當常態。</b>00878 全年配息從 1.77 元增加到 3.34 元，但近四季來自成分股股利的部分只有約 0.69 元，其餘來自賣股價差（資本損益平準金）。本站改用 2025 年配息 ÷ 現價計算，淨收益率 {fmtPct(g('high-dividend-etf').yieldEcon)}；壓力情境（只剩成分股股利）現金流少 61%。配息不等於總報酬：同期含息報酬 71.71%，主體是股價。</li>
     <li><b>屋頂光電要用「扣本金回收」來看。</b>115 年 1~10 瓩費率 5.6279 元/度、造價每瓩 6~8 萬元，現金回收約 {g('rooftop-solar').payback.toFixed(1)} 年；設備 20 年後殘值低，扣掉本金回收後的經濟淨收益率只有 {fmtPct(g('rooftop-solar').yieldEcon)}。若能申請自發自用每瓩 2 萬元補助，結果會大幅改善。</li>
-    <li><b>二房東在新竹很難賺。</b>包租業轉租每間中位數 {A.rentalService['一般轉租'].rent.median.toLocaleString()} 元（{A.rentalService['一般轉租'].rent.n} 筆），以 3 房中位數 21,000 元承租、分租 3 間並攤提裝修後，每年仍虧約 {fmtMoney(-g('sublease-master').netPre)}；要隔出第 4 間或壓低承租成本才可能打平。</li>
+    <li><b>二房東在新竹很難賺。</b>包租業轉租每間中位數 {A.rentalService['一般轉租'].rent.median.toLocaleString()} 元（{A.rentalService['一般轉租'].rent.n} 筆），以 3 房中位數 20,500 元承租、分租 3 間並攤提裝修後，每年仍虧約 {fmtMoney(-g('sublease-master').netPre)}；要隔出第 4 間或壓低承租成本才可能打平。</li>
     <li><b>實體小生意的「回本期」要算進設備汰換。</b>自助洗衣店損益平衡需年營收約 {fmtMoney(g('self-laundry').breakevenGross)}；夾娃娃機場主模式帳面上很高，但數據多來自 2017~2018 年泡沫期，新竹市當時店數成長 8.8 倍居全台之冠，本站不評分。</li>
   </ol>
 

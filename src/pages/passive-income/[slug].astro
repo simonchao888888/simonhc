@@ -19,7 +19,15 @@ const { e } = Astro.props as { e: any };
 const m = metricsById[e.id], sc = e.scenario, cat = catById[e.cat20], dom = domainOf(e.cat20), cover = entryImg(e);
 const ct = sc ? costTotals(sc) : null;
 // 選擇權與結構型：試算只是「沒有觸發虧損」的單次結果，不能當年收益或保本呈現
-const condOnly = !!sc && ['cash-secured-put', 'covered-call', 'fixed-coupon-note', 'equity-linked-note', 'autocallable-note'].includes(e.id);
+// 加密貨幣三頁：試算只算「幣價不變、平台沒出事」；雙元貨幣與保本型：單次、外幣計價
+const COND: Record<string, [string, string, string, string]> = (() => {
+  const strike: [string, string, string, string] = ['沒觸發虧損時可拿', '單次結果；跌破條件會虧本金', '不保本', '這是沒有觸發虧損時的單次結果，不是每年都能拿到，跌破條件時會虧到本金'];
+  const coin: [string, string, string, string] = ['幣價不變時可拿（年）', '假設平台沒出事；幣價下跌會虧本金', '不保本', '這是假設幣價整年不變、平台沒有倒閉的結果，實際會隨幣價大幅變動，也可能虧光本金'];
+  const once: [string, string, string, string] = ['單次可拿（條件式）', '只算一次；換回台幣可能匯損', '有匯率與發行機構風險', '這是單次、有條件的結果，不能乘成一年；換回台幣可能虧損'];
+  return { 'cash-secured-put': strike, 'covered-call': strike, 'fixed-coupon-note': strike, 'equity-linked-note': strike, 'autocallable-note': strike, 'dual-currency-investment': strike,
+    'crypto-staking': coin, 'crypto-lending': coin, 'validator-node': coin, 'principal-protected-note': once };
+})();
+const cond = COND[e.id], condOnly = !!sc && !!cond;
 const TAX_NAME: Record<string, string> = { interest: '利息所得', dividend: '股利所得合併計稅', separate: '分離課稅', rent: '租賃所得', business: '營利所得（簡化）', other: '其他所得', overseas: '海外所得', none: '免稅或不計稅', unknown: '未確認，不估稅' };
 const rp = replOf(e), scen = sc ? scenarios(e, m) : null, cum = sc ? cumulative(e, m) : null, util = sc ? utilCurve(e, m) : null, sens = sc ? sensitivity(e) : null;
 const isInc = ['inv', 'rent', 'op'].includes(e.nature);
@@ -70,7 +78,7 @@ const summary = [
   ['這是什麼', e.summary],
   ['錢從哪裡來', `${natureLabel[e.nature]}：${e.income}`],
   ['要投入多少', e.minCapital?.v != null ? `最低約 ${fmtMoney(e.minCapital.v)}（${e.minCapital.note}）` : `沒有可引用的最低金額。${e.minCapital?.note ?? ''}`],
-  ['一年可拿回', sc ? `${fmtMoney(m.netAfter ?? m.netPre)}（以 ${fmtMoney(sc.capital)} 試算、${m.netAfter != null ? '稅後' : '稅前'}），${m.yieldEcon != null ? `扣本金回收後經濟淨收益率 ${fmtPct(m.yieldEcon)}` : condOnly ? '這是沒有觸發虧損時的單次結果，不是每年都能拿到，跌破條件時會虧到本金' : '主要投入是時間、作品或保費，不計算收益率'}${sc.anchored ? '' : '。含研究假設，請換成你自己的數字'}` : '缺少可信數據，本站不估算'],
+  ['一年可拿回', sc ? `${fmtMoney(m.netAfter ?? m.netPre)}（以 ${fmtMoney(sc.capital)} 試算、${m.netAfter != null ? '稅後' : '稅前'}），${m.yieldEcon != null ? `扣本金回收後經濟淨收益率 ${fmtPct(m.yieldEcon)}` : condOnly ? cond[3] : '主要投入是時間、作品或保費，不計算收益率'}${sc.anchored ? '' : '。含研究假設，請換成你自己的數字'}` : '缺少可信數據，本站不估算'],
   ['最大風險', [e.cons[0], e.failures[0]].filter(Boolean).join('；')],
   ['適合誰', `每月可投入約 ${e.monthlyHours} 小時、能接受本金風險「${levels.principalRisk[e.principalRisk]}」、專業門檻 ${e.skill}/5 的人`],
 ];
@@ -109,7 +117,7 @@ const chartMeta = (unit: string) => `單位：${unit} ／ 資料期間：${perio
           <div><small>最低資金門檻</small><b>{e.minCapital?.v != null ? fmtMoney(e.minCapital.v) : '未揭露'}</b></div>
           <div><small>每月管理時間</small><b>{e.monthlyHours} 小時</b><span>建置約 {e.setupHours} 小時</span></div>
           <div><small>被動程度 PI</small><b>{Math.round(m.pi.score)}</b><span>{levels.passivity[e.passivity]}・每月 {e.monthlyHours} 小時</span></div>
-          <div><small>{condOnly ? '沒觸發虧損時可拿' : '淨收益（年）'}</small><b class={!condOnly && m.netAfter != null ? (m.netAfter >= 0 ? 'pos' : 'neg') : ''}>{m.netAfter != null ? fmtMoney(m.netAfter) : m.netPre != null ? fmtMoney(m.netPre) : '資料不足'}</b><span>{condOnly ? '單次結果；跌破條件會虧本金' : m.netAfter != null ? '稅後' : m.netPre != null ? '稅前（稅制待查證）' : '缺少可信數據'}</span></div>
+          <div><small>{condOnly ? cond[0] : '淨收益（年）'}</small><b class={!condOnly && m.netAfter != null ? (m.netAfter >= 0 ? 'pos' : 'neg') : ''}>{m.netAfter != null ? fmtMoney(m.netAfter) : m.netPre != null ? fmtMoney(m.netPre) : '資料不足'}</b><span>{condOnly ? cond[1] : m.netAfter != null ? '稅後' : m.netPre != null ? '稅前（稅制待查證）' : '缺少可信數據'}</span></div>
           <div><small>經濟淨收益率</small><b class={m.yieldEcon != null ? (m.yieldEcon >= BENCHMARK.rate ? 'pos' : 'neg') : ''}>{m.yieldEcon != null ? fmtPct(m.yieldEcon) : m.hasScenario ? '不適用' : '資料不足'}</b><span>{m.yieldEcon == null ? (condOnly ? '不是固定報酬' : sc ? '主要投入不是本金' : '缺少可信數據') : m.depr > 0 ? '已扣本金回收' : `對照定存 ${BENCHMARK.text}`}</span></div>
           <div><small>可複製性</small><b>{Math.round(rp.score)}</b><span>資本 {rp.capital}／系統 {rp.system}（滿分 5）</span></div>
           <div><small>資產流動性</small><b>{levels.liquidity[e.liquidity]}</b><span>本金風險：{levels.principalRisk[e.principalRisk]}</span></div>
@@ -262,8 +270,8 @@ const chartMeta = (unit: string) => `單位：${unit} ／ 資料期間：${perio
           <h3>研究摘要</h3>
           <dl class="kv">
             <dt>經濟淨收益率</dt><dd>{m.yieldEcon != null ? fmtPct(m.yieldEcon) : m.hasScenario ? '不適用' : '資料不足'}</dd>
-            <dt>{condOnly ? '沒觸發虧損時可拿' : '淨收益（年）'}</dt><dd>{m.netAfter != null ? fmtMoney(m.netAfter) : m.netPre != null ? fmtMoney(m.netPre) : '資料不足'}</dd>
-            <dt>回本期</dt><dd>{sc ? (sc.drawsPrincipal ? '會動用本金' : condOnly ? '不保本' : sc.principalRetained ? '本金仍在' : sc.nonCapital ? '不適用' : fmtYears(m.payback)) : '—'}</dd>
+            <dt>{condOnly ? cond[0] : '淨收益（年）'}</dt><dd>{m.netAfter != null ? fmtMoney(m.netAfter) : m.netPre != null ? fmtMoney(m.netPre) : '資料不足'}</dd>
+            <dt>回本期</dt><dd>{sc ? (sc.drawsPrincipal ? '會動用本金' : condOnly ? cond[2] : sc.principalRetained ? '本金仍在' : sc.nonCapital ? '不適用' : fmtYears(m.payback)) : '—'}</dd>
             <dt>CQI 現金流品質</dt><dd>{cqiText(m)}</dd>
             <dt>PI 被動程度</dt><dd>{Math.round(m.pi.score)}</dd>
             <dt>可複製性</dt><dd>{Math.round(rp.score)}</dd>
