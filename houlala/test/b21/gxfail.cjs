@@ -25,6 +25,18 @@ main(async () => {
     ok(r.st === 'done' && r.used === 'g' && r.path === 'g' && r.ok === '1', `一般畫布都讀不到：照樣用顯示卡做出成片（試跑每秒格數 一般 ${r.paths?.w?.toFixed(0)}、直接 ${r.paths?.d?.toFixed(0)}、顯示卡 ${r.paths?.g?.toFixed(0)}；${r.unsure} 格沒辦法比對） ${r.why || ''}`);
     const e2 = errs.filter((x) => !/匯出失敗|顯示卡|WebGL|讀不到/i.test(x)); ok(!e2.length, `一般畫布都讀不到：沒有其他程式錯誤 ${e2.join('｜').slice(0, 300)}`); await b.close();
   }
+  { // 試跑時顯示卡剛好不能用（重來中），所以記成一般畫布；正式匯出時一般畫布讀不到 → 依序改試，最後用顯示卡做完並記住
+    const { b, p, errs } = await open(); await p.setInputFiles('#file', flat(8)); await p.waitForFunction(() => HLApp.vtotal > 7);
+    const r = await p.evaluate(async () => {
+      const S = HLApp.S; HLApp.applyTemplate('house', true); S.outro.on = false; HLApp.rebuild(); await HLApp.loadMedia(); for (const k of ['gx', 'gxok']) localStorage.removeItem('hl:' + k); localStorage['hl:path'] = 'w';
+      const V = window.VideoFrame, G = HLGL.mix().canvas; let on = 0; window.VideoFrame = new Proxy(V, { construct(T, [src, o]) { if (src?.getContext && src !== G && on) throw new DOMException('Canvas has no frame', 'InvalidStateError'); return new T(src, o); } });
+      const pf = HLApp.gxProof; await pf(360); on = 1; const j = await HLApp.exportJob(360, {}); return { st: j.state, why: j.why, path: j.path, ls: localStorage['hl:path'] };
+    }); ok(r.st === 'done' && r.path === 'g' && r.ls === 'g', `一般畫布突然讀不到：自動改用顯示卡做完，之後也用它（${r.path}／${r.ls}） ${r.why || ''}`); await b.close();
+  }
+  { // 顯示卡整個重來一次之後，濾鏡和合成都要能再建立
+    const { b, p } = await open(); const r = await p.evaluate(async () => { const c = new OffscreenCanvas(64, 64); c.getContext('2d').fillRect(0, 0, 64, 64); const k = { b: 1.1, c: 1, s: 1, sep: 0 }, a = !!HLGL.draw(c, 64, 64, k), g = HLGL.mix(); HLGL.draw(c, 64, 64, k).getContext('webgl').getExtension('WEBGL_lose_context').loseContext(); g.gl.getExtension('WEBGL_lose_context').loseContext(); await new Promise((r) => setTimeout(r, 1300)); return [a, !!HLGL.draw(c, 64, 64, k), !!HLGL.mix(), HLGL.mix() !== g]; });
+    ok(r.every(Boolean), '顯示卡重來之後：濾鏡和合成都重新建立成功 ' + r.join('／')); await b.close();
+  }
   // 編碼再解碼的核對：正常要過；編碼器拿到的畫面上下顛倒、慢一格、顏色跑掉都要抓得出來
   const { b, p } = await open(); await p.setInputFiles('#file', flat(8)); await p.waitForFunction(() => HLApp.vtotal > 7); await p.evaluate(() => { HLApp.applyTemplate('house', true); });
   for (const [k, good] of [['正常', 1], ['上下顛倒', 0], ['慢一格', 0], ['顏色跑掉', 0]]) {

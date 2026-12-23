@@ -7,11 +7,11 @@ const A = window.HLApp, { $, fmt, escH, toast, secTxt } = A;
 const now = () => performance.now();
 
 // ---------- 各階段秒數（?perf=1） ----------
-const PERF = /[?&]perf=1/.test(location.search), pd = {};
+const PERF = /[?&]perf=1/.test(location.search), pd = {}, sc = (ms) => (ms / 1000).toFixed(1);
 const LAB = { import: '匯入並看到畫面', audio: '抽出聲音', asr: '辨識字幕', plan: '找停頓、重複句、重點詞與標題', style: '套模板、音樂', preview: '選好影片 → 看到成片', export: '匯出', total: '總計（選好影片 → 可下載）' };
 function perf(k, ms) {
   pd[k] = Math.round(ms); if (!PERF) return; let b = $('#perfBox'); if (!b) { b = document.createElement('div'); b.id = 'perfBox'; document.body.appendChild(b); }
-  const j = A.job; b.innerHTML = `<b>各階段秒數</b>${Object.entries(LAB).filter(([x]) => pd[x] != null).map(([x, n]) => `<div${x === 'total' ? ' class="t"' : ''}><span>${n}</span><i>${(pd[x] / 1000).toFixed(1)}</i></div>`).join('')}<small>${pd.sec ? `影片 ${pd.sec} 秒・` : ''}${pd.mode || ''}${j?.fps ? `・匯出每秒 ${Math.round(j.fps)} 格` : ''}・${navigator.hardwareConcurrency || '?'} 核心</small>`;
+  const j = A.job; b.innerHTML = `<b>各階段秒數</b>${Object.entries(LAB).filter(([x]) => pd[x] != null).map(([x, n]) => `<div${x === 'total' ? ' class="t"' : ''}><span>${n}</span><i>${(pd[x] / 1000).toFixed(1)}</i></div>`).join('')}<small>${pd.sec ? `影片 ${pd.sec} 秒・` : ''}${pd.mode || ''}${j?.fps ? `・匯出每秒 ${Math.round(j.fps)} 格` : ''}・${navigator.hardwareConcurrency || '?'} 核心${j?.state === 'done' && j.tm ? `<br>匯出 ${j.H > j.W ? j.W : j.H}p（畫法 ${j.gx ? 'g' : j.path}）：等解碼 ${sc(j.tm.dec)}、畫面 ${sc(j.tm.draw)}、等編碼 ${sc(j.tm.enc)}、等聲音 ${sc(j.tm.aud)}` : ''}</small>`;
 }
 
 // ---------- 預估時間 ----------
@@ -133,7 +133,7 @@ async function work(r) {
   const tA = now(), sil = new Map(); let tB = tA;
   const audio = Promise.all(clips.map((c) => A.decode16k(c).then((a) => { sil.set(c.id, a); }, () => {}))).then(() => { tB = now(); perf('audio', tB - tA); r.p.audio = 1; if (r.step === 'audio') step(r, 'asr'); });
   // 等辨識的同時：載入匯出程式、字型，並量一下這台裝置的匯出速度
-  const pre = Promise.all([A.loadMedia(), A.loadScript('vendor/mp4-muxer.min.js'), A.loadOpenCC(), A.textFixer(), A.ensureFont('的一是在不了有和人這中大為上個國我以要他時來用們生到作地於出就分對成會可主發年動同工也能下過子說產種面而方後多定行學法所民得經')]).catch((e) => console.warn('預先載入', e));
+  const pre = Promise.all([A.loadMedia(), A.loadScript('vendor/mp4-muxer.min.js'), A.warmAac(), A.loadOpenCC(), A.textFixer(), A.ensureFont('的一是在不了有和人這中大為上個國我以要他時來用們生到作地於出就分對成會可主發年動同工也能下過子說產種面而方後多定行學法所民得經')]).catch((e) => console.warn('預先載入', e));
   const bench = Promise.all([audio, pre]).then(async () => { if (sig.aborted) return; if (!r.known) await A.benchExport(S().q); const e = A.exportEta(S().q, srcSec() / S().speed); if (e != null) { r.est.exp = e; r.known = true; } tipCheck(r); }).catch(() => {});
   // 找臉（推近時以臉為中心）排在量速度之後，兩件事都要用到解碼器
   const faces = bench.then(async () => { for (const c of clips) { if (sig.aborted) return; await A.findFaces(c, sig); } }).catch(() => {});

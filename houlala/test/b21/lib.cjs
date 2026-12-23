@@ -27,4 +27,15 @@ const exportNow = async (p, q, name) => { const r = await p.evaluate(async (q) =
 const pcm = (f, sr = 8000, ...pre) => { const b = ff(...pre, '-i', f, '-ac', '1', '-ar', '' + sr, '-f', 'f32le', '-'); return new Float32Array(b.buffer.slice(b.byteOffset, b.byteOffset + (b.length >> 2 << 2))); };
 // 每格的平均亮度
 const luma = (f) => { const r = spawnSync('ffmpeg', ['-v', 'error', '-i', f, '-an', '-vf', 'signalstats,metadata=print:key=lavfi.signalstats.YAVG:file=-', '-f', 'null', '-'], { maxBuffer: 1 << 28 }); return [...r.stdout.toString().matchAll(/pts_time:([\d.]+)[\s\S]*?YAVG=([\d.]+)/g)].map((m) => [+m[1], +m[2]]); };
-module.exports = { open, ok, main, fixture, speechVideo, flat, save, exportNow, pcm, luma, ff, fs, path, T, BASE };
+// 假的「瀏覽器內建編碼器」：聲音資料是對的，但設定資料照 Safari 的方式給錯（外面多包一層 ES 描述）
+const SAFARI = () => {
+  window.AudioEncoder = class {
+    static async isConfigSupported(c) { return { supported: true, config: c }; }
+    constructor(o) { this.o = o; this.state = 'unconfigured'; this.n = this.id = this.pend = 0; }
+    configure() { this.state = 'configured'; window.__native = 1; const w = this.w = new Worker('/app/aac-enc.js?real', { type: 'module' }); this.up = new Promise((r) => { w.onmessage = (e) => { const m = e.data; if (m.type === 'loaded') { w.postMessage({ type: 'init', rate: 48000, bitrate: 128000 }); return r(); } let o = 0; for (const s of m.sizes) { this.o.output(new EncodedAudioChunk({ type: 'key', timestamp: Math.round(this.n * 1024 / 48000 * 1e6), duration: 21333, data: m.data.slice(o, o + s) }), this.n ? {} : { decoderConfig: { codec: 'mp4a.40.2', sampleRate: 48000, numberOfChannels: 2, description: new Uint8Array([3, 128, 128, 128, 34, 0, 0, 0, 4, 128, 128, 128, 20, 64, 20, 0, 24, 0, 0, 1, 244, 0, 0, 1, 244, 0, 5, 128, 128, 128, 2, 17, 144, 6, 128, 128, 128, 1, 2]) } }); o += s; this.n++; } this.pend--; this.done?.(); }; }); w.postMessage({ type: 'load' }); }
+    encode(a) { const n = a.numberOfFrames, l = new Float32Array(n), r = new Float32Array(n); a.copyTo(l, { planeIndex: 0 }); a.copyTo(r, { planeIndex: 1 }); this.pend++; this.up.then(() => this.w.postMessage({ type: 'pcm', id: ++this.id, l, r }, [l.buffer, r.buffer])); }
+    async flush() { this.pend++; await this.up; this.w.postMessage({ type: 'end', id: ++this.id }); await new Promise((r) => { this.done = () => { if (!this.pend) r(); }; this.done(); }); }
+    close() { this.state = 'closed'; this.w?.terminate(); }
+  };
+};
+module.exports = { SAFARI, open, ok, main, fixture, speechVideo, flat, save, exportNow, pcm, luma, ff, fs, path, T, BASE };

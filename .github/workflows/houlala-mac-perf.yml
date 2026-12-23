@@ -98,8 +98,8 @@ jobs:
         if: inputs.what == 'safari'
         run: |
           export SAFARI=1 LIMIT=300; T="$GITHUB_WORKSPACE/houlala/test/mac/ios.mjs"; V="$RUNNER_TEMP/v"
-          run() { echo "== $1"; mkdir -p "$RUNNER_TEMP/w/$1"; FIX=$2 OUT="$RUNNER_TEMP/w/$1" node "$T" "$V/$3" $4; killall Safari || true; sleep 2; }
-          run s1080-1 fin180 t180.mp4; run s1080-2 fin180 t180.mp4; run s1080-3 fin180 t180.mp4; run s720 fin180 t180.mp4 q720; run hevc house60 hevc60.mov
+          run() { echo "== $1"; mkdir -p "$RUNNER_TEMP/w/$1"; FIX=$2 OUT="$RUNNER_TEMP/w/$1" node "$T" "$V/$3" $4; killall Safari || true; node "$GITHUB_WORKSPACE/houlala/test/mac/sound.mjs" "$V/$3" "$RUNNER_TEMP/w/$1" || true; }
+          run s720 fin180 t180.mp4 q720; run hevc house60 hevc60.mov; run s1080-1 fin180 t180.mp4; run s1080-2 fin180 t180.mp4; run s1080-3 fin180 t180.mp4
       - name: iPhone 模擬器
         if: always() && inputs.what == 'ios'
         run: |

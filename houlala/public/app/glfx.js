@@ -2,11 +2,13 @@
    算法和逐點版本（app.js 的 pixelColor）一致：亮度 → 對比 → 飽和度 → 復古色 */
 'use strict';
 (() => {
-let cv = null, gl = null, prog = null, loc = null, tex = null, buf = null, dead = false;
+let cv = null, gl = null, prog = null, loc = null, tex = null, buf = null;
+// 顯示卡偶爾會整個重來（Safari 的顯示卡程序當掉、手機記憶體不足），畫布會跟著失效：隔 1 秒可以再建立，連續三次才放棄
+const lives = () => { let n = 0, at = -1e9; return { get no() { return n > 2 || performance.now() - at < 1000; }, hit() { n++; at = performance.now(); } }; }, L1 = lives(), L2 = lives();
 const VS = 'attribute vec2 p;attribute vec2 q;varying vec2 v;void main(){v=q;gl_Position=vec4(p,0.,1.);}';
 const FS = 'precision highp float;varying vec2 v;uniform sampler2D t;uniform vec4 k;void main(){vec3 x=texture2D(t,v).rgb;x=clamp((x*k.x-.5)*k.y+.5,0.,1.);float l=dot(x,vec3(.299,.587,.114));x=l+(x-l)*k.z;if(k.w>0.){vec3 y=vec3(dot(x,vec3(.393,.769,.189)),dot(x,vec3(.349,.686,.168)),dot(x,vec3(.272,.534,.131)));x+=(y-x)*k.w;}gl_FragColor=vec4(clamp(x,0.,1.),1.);}';
 function init() {
-  if (gl || dead) return !!gl;
+  if (gl) return true; if (L1.no) return false;
   try {
     cv = document.createElement('canvas'); gl = cv.getContext('webgl', { alpha: false, antialias: false, depth: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' }); if (!gl) throw new Error('沒有 WebGL');
     const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; };
@@ -15,9 +17,9 @@ function init() {
     buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.enableVertexAttribArray(loc.p); gl.enableVertexAttribArray(loc.q); gl.vertexAttribPointer(loc.p, 2, gl.FLOAT, false, 16, 0); gl.vertexAttribPointer(loc.q, 2, gl.FLOAT, false, 16, 8);
     tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
     for (const [a, b] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, a, b);
-    cv.addEventListener('webglcontextlost', () => { gl = null; dead = true; });
+    { const me = cv; me.addEventListener('webglcontextlost', () => { if (cv === me) { gl = null; L1.hit(); } }); }
     return true;
-  } catch (e) { console.warn('WebGL 濾鏡不可用', e); gl = null; dead = true; return false; }
+  } catch (e) { console.warn('WebGL 濾鏡不可用', e); gl = null; L1.hit(); return false; }
 }
 // 貼圖座標依旋轉角度轉正（iPhone 直式影片的原始資料是橫的）
 const UV = { 0: [0, 1, 1, 1, 0, 0, 1, 0], 90: [1, 1, 1, 0, 0, 1, 0, 0], 180: [1, 0, 0, 0, 1, 1, 0, 1], 270: [0, 0, 0, 1, 1, 0, 1, 1] };
@@ -60,7 +62,7 @@ function rgba(s) {
   else if ((m = /^rgba?\(([^)]+)\)$/.exec(s))) { const n = m[1].split(',').map(Number); c = [n[0] / 255, n[1] / 255, n[2] / 255, n[3] ?? 1]; } else throw new Error('不認得的顏色 ' + s);
   cols.set(s, c); return c;
 }
-let mx = null, mxDead = false; const cpu = !('filter' in CanvasRenderingContext2D.prototype); // Safari：貼圖用處理器畫的畫布，上傳時不用從顯示卡搬回來
+let mx = null; const cpu = !('filter' in CanvasRenderingContext2D.prototype); // Safari：貼圖用處理器畫的畫布，上傳時不用從顯示卡搬回來
 function mk2d(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; return c.getContext('2d', cpu ? { willReadFrequently: true } : undefined); }
 function build() {
   const cv = self.OffscreenCanvas && /Chrom(e|ium)\//.test(navigator.userAgent) ? new OffscreenCanvas(2, 2) : document.createElement('canvas');
@@ -116,6 +118,6 @@ function build() {
   return me;
 }
 // 拿到合成器；這台裝置不能用就回傳 null
-function mix() { if (mxDead) return null; if (mx && !mx.lost()) return mx; try { return (mx = build()); } catch (e) { console.warn('顯示卡合成不可用', e); mxDead = true; return (mx = null); } }
+function mix() { if (mx && !mx.lost()) return mx; mx = null; if (L2.no) return null; try { return (mx = build()); } catch (e) { console.warn('顯示卡合成不可用', e); L2.hit(); return null; } }
 window.HLGL = { ok: init, draw, mix, rgba };
 })();
