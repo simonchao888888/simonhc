@@ -4,7 +4,9 @@
 (() => {
 const G = typeof window !== 'undefined' ? window : globalThis;
 
-async function parse(file) {
+const parsed = new WeakMap(); // 同一個檔案只解析一次索引
+function parse(file) { if (!parsed.has(file)) { const p = parse0(file); parsed.set(file, p); p.catch(() => parsed.delete(file)); } return parsed.get(file); }
+async function parse0(file) {
   const MP4Box = G.MP4Box; if (!MP4Box) throw new Error('mp4box 未載入');
   const head = new Uint8Array(await file.slice(0, 12).arrayBuffer()), box = String.fromCharCode(...head.slice(4, 8));
   if (!['ftyp', 'moov', 'wide', 'mdat', 'free', 'skip'].includes(box)) return null;
@@ -110,5 +112,5 @@ function oriented(v, frame, canvas) {
   c.translate(w / 2, h / 2); c.rotate(v.rot * Math.PI / 180); c.drawImage(frame, -v.width / 2, -v.height / 2, v.width, v.height); c.setTransform(1, 0, 0, 1, 0, 0);
   return canvas;
 }
-G.HLVD = { open, frames, oriented };
+G.HLVD = { open, frames, oriented, parse, editShift };
 })();
