@@ -21,12 +21,15 @@ async function extractAdts(file, { chunkSec = 60, onProgress } = {}) {
   if (String.fromCharCode(...head.slice(4, 8)) !== 'ftyp' && String.fromCharCode(...head.slice(4, 8)) !== 'moov' && String.fromCharCode(...head.slice(4, 8)) !== 'wide' && String.fromCharCode(...head.slice(4, 8)) !== 'mdat') return null;
   const mp4 = MP4Box.createFile(); let track = null, cfg = null, ready = false, err = null, rewind = false, total = 0, nextNum = 0; const frames = [];
   mp4.onError = (e) => { err = e; };
+  let shift = 0;
   mp4.onReady = (info) => {
     ready = true; track = (info.audioTracks || [])[0] || null; cfg = track && aacCfg(track);
+    // 編輯清單：AAC 開頭的「預熱」樣本要扣掉，否則聲音會比畫面晚 20～40 毫秒
+    try { const trak = mp4.getTrackById(track.id), el = trak.edts?.elst?.entries; if (el && el.length) { const mts = trak.mdia.mdhd.timescale, mv = mp4.moov?.mvhd?.timescale || mts; let d = 0, i = 0; if (el[0].media_time === -1) { d = el[0].segment_duration / mv; i = 1; } shift = (el[i] && el[i].media_time > 0 ? el[i].media_time / mts : 0) - d; } } catch (e) {}
     if (cfg) { total = track.nb_samples || 0; mp4.setExtractionOptions(track.id, null, { nbSamples: 1000 }); mp4.start(); rewind = true; }
   };
   mp4.onSamples = (id, user, samples) => {
-    for (const s of samples) { if (s.number < nextNum) continue; nextNum = s.number + 1; frames.push({ t: s.cts / s.timescale, d: new Uint8Array(s.data) }); }
+    for (const s of samples) { if (s.number < nextNum) continue; nextNum = s.number + 1; frames.push({ t: s.cts / s.timescale - shift, d: new Uint8Array(s.data) }); }
     if (samples.length) mp4.releaseUsedSamples(id, samples[samples.length - 1].number + 1);
   };
   const CH = 4 << 20; let off = 0, guard = 0;
