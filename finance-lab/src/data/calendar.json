@@ -1,135 +1,185 @@
 {
- "_說明": "只收錄已從官方來源確認日期的事件；未公告的會議（例如央行 2026 年 12 月與 2027 年理監事會）在官方公告後才加入。",
- "updated_at": "2026-12-08",
- "items": [
-  {
-   "id": "cbc-2026-03-19",
-   "date": "2026-03-19",
-   "title": "台灣央行理監事聯席會議（2026 年第 1 季，已舉行）",
-   "institution": "中央銀行",
-   "note": "決議維持重貼現率 2%、擔保放款融通利率 2.375%、短期融通利率 4.25%（見央行新聞稿）。",
-   "url": "https://www.cbc.gov.tw/tw/lp-302-1.html",
-   "verified_at": "2026-12-08",
-   "kind": "policy"
-  },
-  {
-   "id": "cbc-2026-06-18",
-   "date": "2026-06-18",
-   "title": "台灣央行理監事聯席會議（2026 年第 2 季，已舉行）",
-   "institution": "中央銀行",
-   "note": "決議維持重貼現率 2%、擔保放款融通利率 2.375%、短期融通利率 4.25%（見央行新聞稿）。",
-   "url": "https://www.cbc.gov.tw/tw/lp-302-1.html",
-   "verified_at": "2026-12-08",
-   "kind": "policy"
-  },
-  {
-   "id": "cbc-2026-09-17",
-   "date": "2026-09-17",
-   "title": "台灣央行理監事聯席會議（2026 年第 3 季，已舉行）",
-   "institution": "中央銀行",
-   "note": "決議維持重貼現率 2%、擔保放款融通利率 2.375%、短期融通利率 4.25%（見央行新聞稿）。",
-   "url": "https://www.cbc.gov.tw/tw/lp-302-1.html",
-   "verified_at": "2026-12-08",
-   "kind": "policy"
-  },
-  {
-   "id": "fomc-2026-12-09",
-   "date": "2026-12-09",
-   "start": "2026-12-08",
-   "title": "美國聯準會 FOMC 會議（12/08–12/09），含經濟預測摘要",
-   "institution": "Federal Reserve",
-   "note": "決議於美東時間會議最後一天下午公布，約台灣時間隔天凌晨 2 點或 3 點（依美國夏令時間）。",
-   "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
-   "verified_at": "2026-12-08",
-   "kind": "policy"
-  },
-  {
-   "id": "fomc-2027-01-27",
-   "date": "2027-01-27",
-   "start": "2027-01-26",
-   "title": "美國聯準會 FOMC 會議（01/26–01/27）",
-   "institution": "Federal Reserve",
-   "note": "決議於美東時間會議最後一天下午公布，約台灣時間隔天凌晨 2 點或 3 點（依美國夏令時間）。2027 年日期為 Fed 公告之暫定日程，以前一次會議確認為準。",
-   "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
-   "verified_at": "2026-12-08",
-   "kind": "policy"
-  },
-  {
-   "id": "fomc-2027-03-17",
-   "date": "2027-03-17",
-   "start": "2027-03-16",
-   "title": "美國聯準會 FOMC 會議（03/16–03/17）",
-   "institution": "Federal Reserve",
-   "note": "決議於美東時間會議最後一天下午公布，約台灣時間隔天凌晨 2 點或 3 點（依美國夏令時間）。2027 年日期為 Fed 公告之暫定日程，以前一次會議確認為準。",
-   "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
-   "verified_at": "2026-12-08",
-   "kind": "policy"
-  },
-  {
-   "id": "fomc-2027-04-28",
-   "date": "2027-04-28",
-   "start": "2027-04-27",
-   "title": "美國聯準會 FOMC 會議（04/27–04/28）",
-   "institution": "Federal Reserve",
-   "note": "決議於美東時間會議最後一天下午公布，約台灣時間隔天凌晨 2 點或 3 點（依美國夏令時間）。2027 年日期為 Fed 公告之暫定日程，以前一次會議確認為準。",
-   "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
-   "verified_at": "2026-12-08",
-   "kind": "policy"
-  },
-  {
-   "id": "fomc-2027-06-09",
-   "date": "2027-06-09",
-   "start": "2027-06-08",
-   "title": "美國聯準會 FOMC 會議（06/08–06/09）",
-   "institution": "Federal Reserve",
-   "note": "決議於美東時間會議最後一天下午公布，約台灣時間隔天凌晨 2 點或 3 點（依美國夏令時間）。2027 年日期為 Fed 公告之暫定日程，以前一次會議確認為準。",
-   "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
-   "verified_at": "2026-12-08",
-   "kind": "policy"
-  },
-  {
-   "id": "fomc-2027-07-28",
-   "date": "2027-07-28",
-   "start": "2027-07-27",
-   "title": "美國聯準會 FOMC 會議（07/27–07/28）",
-   "institution": "Federal Reserve",
-   "note": "決議於美東時間會議最後一天下午公布，約台灣時間隔天凌晨 2 點或 3 點（依美國夏令時間）。2027 年日期為 Fed 公告之暫定日程，以前一次會議確認為準。",
-   "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
-   "verified_at": "2026-12-08",
-   "kind": "policy"
-  },
-  {
-   "id": "fomc-2027-09-15",
-   "date": "2027-09-15",
-   "start": "2027-09-14",
-   "title": "美國聯準會 FOMC 會議（09/14–09/15）",
-   "institution": "Federal Reserve",
-   "note": "決議於美東時間會議最後一天下午公布，約台灣時間隔天凌晨 2 點或 3 點（依美國夏令時間）。2027 年日期為 Fed 公告之暫定日程，以前一次會議確認為準。",
-   "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
-   "verified_at": "2026-12-08",
-   "kind": "policy"
-  },
-  {
-   "id": "fomc-2027-10-27",
-   "date": "2027-10-27",
-   "start": "2027-10-26",
-   "title": "美國聯準會 FOMC 會議（10/26–10/27）",
-   "institution": "Federal Reserve",
-   "note": "決議於美東時間會議最後一天下午公布，約台灣時間隔天凌晨 2 點或 3 點（依美國夏令時間）。2027 年日期為 Fed 公告之暫定日程，以前一次會議確認為準。",
-   "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
-   "verified_at": "2026-12-08",
-   "kind": "policy"
-  },
-  {
-   "id": "fomc-2027-11-17",
-   "date": "2027-11-17",
-   "start": "2027-11-16",
-   "title": "美國聯準會 FOMC 會議（11/16–11/17）",
-   "institution": "Federal Reserve",
-   "note": "決議於美東時間會議最後一天下午公布，約台灣時間隔天凌晨 2 點或 3 點（依美國夏令時間）。2027 年日期為 Fed 公告之暫定日程，以前一次會議確認為準。",
-   "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
-   "verified_at": "2026-12-08",
-   "kind": "policy"
-  }
- ]
+  "_說明": "只收錄已從官方來源確認日期的事件；新聞庫出現「理監事聯席會議預定日期」等公告時，管線會自動產生待核對項目（見 calendar_review.json）。",
+  "updated_at": "2026-12-23",
+  "items": [
+    {
+      "id": "cbc-2026-03-19",
+      "date": "2026-03-19",
+      "title": "台灣央行理監事聯席會議（2026 年第 1 季，已舉行）",
+      "institution": "中央銀行",
+      "note": "決議維持重貼現率 2%、擔保放款融通利率 2.375%、短期融通利率 4.25%（見央行新聞稿）。",
+      "url": "https://www.cbc.gov.tw/tw/lp-302-1.html",
+      "verified_at": "2026-12-08",
+      "kind": "policy"
+    },
+    {
+      "id": "cbc-2026-06-18",
+      "date": "2026-06-18",
+      "title": "台灣央行理監事聯席會議（2026 年第 2 季，已舉行）",
+      "institution": "中央銀行",
+      "note": "決議維持重貼現率 2%、擔保放款融通利率 2.375%、短期融通利率 4.25%（見央行新聞稿）。",
+      "url": "https://www.cbc.gov.tw/tw/lp-302-1.html",
+      "verified_at": "2026-12-08",
+      "kind": "policy"
+    },
+    {
+      "id": "cbc-2026-09-17",
+      "date": "2026-09-17",
+      "title": "台灣央行理監事聯席會議（2026 年第 3 季，已舉行）",
+      "institution": "中央銀行",
+      "note": "決議維持重貼現率 2%、擔保放款融通利率 2.375%、短期融通利率 4.25%（見央行新聞稿）。",
+      "url": "https://www.cbc.gov.tw/tw/lp-302-1.html",
+      "verified_at": "2026-12-08",
+      "kind": "policy"
+    },
+    {
+      "id": "fomc-2026-12-09",
+      "date": "2026-12-09",
+      "start": "2026-12-08",
+      "title": "美國聯準會 FOMC 會議（12/08–12/09），含經濟預測摘要",
+      "institution": "Federal Reserve",
+      "note": "決議於美東時間會議最後一天下午公布，約台灣時間隔天凌晨 2 點或 3 點（依美國夏令時間）。",
+      "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "verified_at": "2026-12-08",
+      "kind": "policy"
+    },
+    {
+      "id": "cbc-2026-12-17",
+      "date": "2026-12-17",
+      "title": "台灣央行理監事聯席會議（2026 年第 4 季，已舉行）",
+      "institution": "中央銀行",
+      "note": "決議重貼現率、擔保放款融通利率、短期融通利率各調升 0.125 個百分點，分別為 2.125%、2.5%、4.375%，自 2026-12-18 起實施（見央行新聞稿第 202 號）。",
+      "url": "https://www.cbc.gov.tw/tw/cp-302-197347-b0c83-1.html",
+      "verified_at": "2026-12-23",
+      "kind": "policy"
+    },
+    {
+      "id": "fomc-2027-01-27",
+      "date": "2027-01-27",
+      "start": "2027-01-26",
+      "title": "美國聯準會 FOMC 會議（01/26–01/27）",
+      "institution": "Federal Reserve",
+      "note": "決議於美東時間會議最後一天下午公布，約台灣時間隔天凌晨 2 點或 3 點（依美國夏令時間）。2027 年日期為 Fed 公告之暫定日程，以前一次會議確認為準。",
+      "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "verified_at": "2026-12-08",
+      "kind": "policy"
+    },
+    {
+      "id": "fomc-2027-03-17",
+      "date": "2027-03-17",
+      "start": "2027-03-16",
+      "title": "美國聯準會 FOMC 會議（03/16–03/17）",
+      "institution": "Federal Reserve",
+      "note": "決議於美東時間會議最後一天下午公布，約台灣時間隔天凌晨 2 點或 3 點（依美國夏令時間）。2027 年日期為 Fed 公告之暫定日程，以前一次會議確認為準。",
+      "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "verified_at": "2026-12-08",
+      "kind": "policy"
+    },
+    {
+      "id": "cbc-2027-03-18",
+      "date": "2027-03-18",
+      "title": "台灣央行理監事聯席會議（2027 年第 1 季）",
+      "institution": "中央銀行",
+      "note": "央行 2026-12-17 新聞稿第 203 號公布之預定日期，會後舉行記者會。",
+      "url": "https://www.cbc.gov.tw/tw/cp-302-197354-6795d-1.html",
+      "verified_at": "2026-12-23",
+      "kind": "policy"
+    },
+    {
+      "id": "fomc-2027-04-28",
+      "date": "2027-04-28",
+      "start": "2027-04-27",
+      "title": "美國聯準會 FOMC 會議（04/27–04/28）",
+      "institution": "Federal Reserve",
+      "note": "決議於美東時間會議最後一天下午公布，約台灣時間隔天凌晨 2 點或 3 點（依美國夏令時間）。2027 年日期為 Fed 公告之暫定日程，以前一次會議確認為準。",
+      "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "verified_at": "2026-12-08",
+      "kind": "policy"
+    },
+    {
+      "id": "fomc-2027-06-09",
+      "date": "2027-06-09",
+      "start": "2027-06-08",
+      "title": "美國聯準會 FOMC 會議（06/08–06/09）",
+      "institution": "Federal Reserve",
+      "note": "決議於美東時間會議最後一天下午公布，約台灣時間隔天凌晨 2 點或 3 點（依美國夏令時間）。2027 年日期為 Fed 公告之暫定日程，以前一次會議確認為準。",
+      "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "verified_at": "2026-12-08",
+      "kind": "policy"
+    },
+    {
+      "id": "cbc-2027-06-17",
+      "date": "2027-06-17",
+      "title": "台灣央行理監事聯席會議（2027 年第 2 季）",
+      "institution": "中央銀行",
+      "note": "央行 2026-12-17 新聞稿第 203 號公布之預定日期，會後舉行記者會。",
+      "url": "https://www.cbc.gov.tw/tw/cp-302-197354-6795d-1.html",
+      "verified_at": "2026-12-23",
+      "kind": "policy"
+    },
+    {
+      "id": "fomc-2027-07-28",
+      "date": "2027-07-28",
+      "start": "2027-07-27",
+      "title": "美國聯準會 FOMC 會議（07/27–07/28）",
+      "institution": "Federal Reserve",
+      "note": "決議於美東時間會議最後一天下午公布，約台灣時間隔天凌晨 2 點或 3 點（依美國夏令時間）。2027 年日期為 Fed 公告之暫定日程，以前一次會議確認為準。",
+      "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "verified_at": "2026-12-08",
+      "kind": "policy"
+    },
+    {
+      "id": "fomc-2027-09-15",
+      "date": "2027-09-15",
+      "start": "2027-09-14",
+      "title": "美國聯準會 FOMC 會議（09/14–09/15）",
+      "institution": "Federal Reserve",
+      "note": "決議於美東時間會議最後一天下午公布，約台灣時間隔天凌晨 2 點或 3 點（依美國夏令時間）。2027 年日期為 Fed 公告之暫定日程，以前一次會議確認為準。",
+      "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "verified_at": "2026-12-08",
+      "kind": "policy"
+    },
+    {
+      "id": "cbc-2027-09-23",
+      "date": "2027-09-23",
+      "title": "台灣央行理監事聯席會議（2027 年第 3 季）",
+      "institution": "中央銀行",
+      "note": "央行 2026-12-17 新聞稿第 203 號公布之預定日期，會後舉行記者會。",
+      "url": "https://www.cbc.gov.tw/tw/cp-302-197354-6795d-1.html",
+      "verified_at": "2026-12-23",
+      "kind": "policy"
+    },
+    {
+      "id": "fomc-2027-10-27",
+      "date": "2027-10-27",
+      "start": "2027-10-26",
+      "title": "美國聯準會 FOMC 會議（10/26–10/27）",
+      "institution": "Federal Reserve",
+      "note": "決議於美東時間會議最後一天下午公布，約台灣時間隔天凌晨 2 點或 3 點（依美國夏令時間）。2027 年日期為 Fed 公告之暫定日程，以前一次會議確認為準。",
+      "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "verified_at": "2026-12-08",
+      "kind": "policy"
+    },
+    {
+      "id": "fomc-2027-11-17",
+      "date": "2027-11-17",
+      "start": "2027-11-16",
+      "title": "美國聯準會 FOMC 會議（11/16–11/17）",
+      "institution": "Federal Reserve",
+      "note": "決議於美東時間會議最後一天下午公布，約台灣時間隔天凌晨 2 點或 3 點（依美國夏令時間）。2027 年日期為 Fed 公告之暫定日程，以前一次會議確認為準。",
+      "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "verified_at": "2026-12-08",
+      "kind": "policy"
+    },
+    {
+      "id": "cbc-2027-12-16",
+      "date": "2027-12-16",
+      "title": "台灣央行理監事聯席會議（2027 年第 4 季）",
+      "institution": "中央銀行",
+      "note": "央行 2026-12-17 新聞稿第 203 號公布之預定日期，會後舉行記者會。",
+      "url": "https://www.cbc.gov.tw/tw/cp-302-197354-6795d-1.html",
+      "verified_at": "2026-12-23",
+      "kind": "policy"
+    }
+  ]
 }

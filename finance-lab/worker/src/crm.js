@@ -343,9 +343,15 @@ async function privacyConfirm(req, env) {
   await audit(env, req, 'self', 'crm_privacy_delete', c.contact_id);
   return page('deleted');
 }
+// 週報寄送狀態的唯一來源：融資站 /newsletter/、存檔頁與 simonhc.com 週報頁都讀這裡（不含任何個資）
 async function status(env) {
-  const w = await env.DB.prepare("SELECT value FROM settings WHERE key='crm_welcome_enabled'").first();
-  return L.json({ ok: true, lead_capture: true, email_ready: emailReady(env), provider: M.providerName(env), welcome_enabled: w?.value === 'true', consent_version: CONSENT_VERSION, google_client_id: env.GOOGLE_CLIENT_ID || null });
+  const get = async (k) => (await env.DB.prepare('SELECT value FROM settings WHERE key=?').bind(k).first())?.value;
+  const last = await env.DB.prepare("SELECT campaign_id, MAX(at) AS at, COUNT(*) AS n FROM email_delivery_logs WHERE kind='weekly' AND status='sent' GROUP BY campaign_id ORDER BY at DESC LIMIT 1").first().catch(() => null);
+  const ready = emailReady(env), auto = (await get('crm_weekly_auto')) === 'true', paused = (await get('crm_weekly_paused')) === 'true';
+  const weekly = !ready ? 'no_email_service' : !auto ? 'awaiting_approval' : paused ? 'paused' : 'scheduled';
+  return L.json({ ok: true, lead_capture: true, email_ready: ready, provider: M.providerName(env), welcome_enabled: (await get('crm_welcome_enabled')) === 'true',
+    weekly, weekly_schedule: '每週六 08:00（台灣時間）', last_weekly: last?.campaign_id ? { issue: last.campaign_id.replace('hc-weekly-', ''), at: last.at } : null,
+    consent_version: CONSENT_VERSION, google_client_id: env.GOOGLE_CLIENT_ID || null });
 }
 
 // ---------- 歡迎信（每小時排程；開關 crm_welcome_enabled 預設關閉）----------

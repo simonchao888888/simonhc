@@ -15,14 +15,15 @@ const fid = `sub-${source}`;
     <label class="sr" for={`${fid}-e`}>Email</label>
     <input id={`${fid}-e`} type="email" name="email" required autocomplete="email" inputmode="email" placeholder="you@example.com" />
     <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
-    <label class="consent"><input type="checkbox" name="marketing" /> <span>我同意收到「SIMON HC 研究週報」與 SIMON HC 相關品牌資訊（送出後需點確認信才會開始寄送）。</span></label>
+    <label class="consent"><input type="checkbox" name="marketing" aria-describedby={`${fid}-ce`} /> <span>我同意收到「SIMON HC 研究週報」與 SIMON HC 相關品牌資訊（送出後需點確認信才會開始寄送）。</span></label>
+    <p class="consent-err" id={`${fid}-ce`} role="alert" hidden>請先勾選同意，才能寄送確認信。</p>
     {sitekey && <div class="cf-turnstile" data-sitekey={sitekey} data-size="flexible"></div>}
     <button class="btn gold" type="submit">免費訂閱</button>
     <p class="msg" role="status" aria-live="polite"></p>
   </form>
   <p class="hint">送出後會寄一封確認信，點擊信中連結才算完成訂閱。只保存 Email、來源頁面與同意紀錄，不出售名單。詳見 <a href="https://simonhc.com/passive-income/privacy/">SIMON HC 名單隱私權政策</a>。</p>
 </section>
-<style>.sub .consent{display:flex;gap:8px;align-items:flex-start;font-size:14px;line-height:1.55;flex-basis:100%;text-align:left}.sub .consent input{margin-top:4px;min-width:18px;min-height:18px}</style>
+<style>.sub .consent{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.6;flex-basis:100%;text-align:left;color:#E6ECF3;cursor:pointer;margin:0}.sub .consent input[type=checkbox]{flex:0 0 20px;width:20px;height:20px;min-width:20px;min-height:20px;margin:2px 0 0;padding:0;accent-color:var(--gold,#C9A24B);cursor:pointer}.sub .consent span{flex:1 1 auto;color:#E6ECF3}.sub .consent-err{flex-basis:100%;margin:-4px 0 0 30px;font-size:14px;color:#FFB4AB}.sub .consent-err[hidden]{display:none}</style>
 {sitekey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
 <script is:inline src="/js/subscribe.js" defer></script>
 <script is:inline src="/js/hc-google.js" defer></script>
