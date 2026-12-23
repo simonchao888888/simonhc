@@ -40,6 +40,18 @@ check(await p.evaluate(() => document.querySelector('main').innerText.includes('
 // 訂閱：沒勾同意不能送出（不會真的送出名單）
 await p.goto(BASE + 'newsletter/'); await p.fill('#lead-newsletter input[name=email]', 'test@example.com'); await p.click('#lead-newsletter button[type=submit]'); await p.waitForTimeout(300);
 check((await p.textContent('#lead-newsletter .msg')).includes('請勾選訂閱同意'), '訂閱：沒勾同意不會送出');
+if (!/localhost/.test(ORIGIN)) { // 正式站：名單服務要活著、能收名單（只讀狀態，不送資料）
+  const j = await fetch('https://finance.simonhc.com/api/crm/status').then((r) => r.json()).catch((e) => ({ err: String(e) }));
+  check(j.ok === true && j.lead_capture === true, `名單服務正常（寄信服務${j.email_ready ? '已開通' : '未開通'}，週報狀態 ${j.weekly ?? j.err}）`);
+}
+await p.goto(BASE + 'sources/'); await p.fill('#sq', '國稅局'); await p.waitForTimeout(200); check(await p.locator('#st tbody tr').count() > 0, '來源頁可以搜尋');
+await p.goto(BASE + 'global/'); await p.selectOption('[data-f=country]', { index: 1 }); await p.waitForTimeout(300); check(/符合 \d+ 筆/.test(await p.textContent('[data-count]')) && await p.locator('.gcase:visible').count() > 0, '國際案例可以篩選');
+for (const u of ['fcn/', 'simulator/', 'insights/', 'landlord/', 'fire/', 'goal/', 'scale/', 'high-dividend-etf/']) for (const w of [390, 768, 1024, 1280, 1600]) {
+  await p.setViewportSize({ width: w, height: 900 }); await p.goto(BASE + u); await p.waitForTimeout(120);
+  const bad = await p.$$eval('.kpis,.corem,.std4,.stats', (gs) => gs.filter((g) => g.offsetHeight && getComputedStyle(g).backgroundColor !== 'rgba(0, 0, 0, 0)' && getComputedStyle(g).backgroundColor !== 'rgb(255, 255, 255)').filter((g) => { const a = g.clientWidth * g.clientHeight, c = [...g.children].reduce((s, x) => s + x.offsetWidth * x.offsetHeight, 0); return 1 - c / a > 0.05; }).length);
+  if (bad) fails.push(`${u} 寬 ${w} 有 ${bad} 組指標卡留灰格`);
+}
+console.log('✓ 指標卡灰格掃描 8 頁 × 5 種寬度');
 check(!errs.length, '沒有 JS 錯誤' + (errs[0] ? '：' + errs[0] : ''));
 await br.close();
 assert.deepEqual(fails, [], '\n' + fails.join('\n')); console.log('pi_stage2_e2e：全部通過');
