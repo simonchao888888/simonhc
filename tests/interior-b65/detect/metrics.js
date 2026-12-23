@@ -3,7 +3,7 @@ const CS = 3, same = (a, b) => a === b || (['living', 'livdin'].includes(a) && [
 export function measure(plan, r) {
   const { canvas: c, T, toImg } = r, step = Math.max(c.width, c.height) / 300, nx = Math.floor(c.width / step), ny = Math.floor(c.height / step), n = nx * ny;
   const [ox, oy] = toImg(0, 0), [ax, ay] = toImg(1, 0), [bx, by] = toImg(0, 1), m0 = ax - ox, m1 = bx - ox, m2 = ay - oy, m3 = by - oy, det = m0 * m3 - m1 * m2;
-  const inv = (x, y) => [((x - ox) * m3 - (y - oy) * m1) / det, ((y - oy) * m0 - (x - ox) * m2) / det];
+  const inv = r.inv || ((x, y) => [((x - ox) * m3 - (y - oy) * m1) / det, ((y - oy) * m0 - (x - ox) * m2) / det]);
   const S = plan.srcM || [1, 0, 0, 0, 1, 0], sd = S[0] * S[4] - S[1] * S[3], toProc = (x, y) => { const a = x / c.width - S[2], b = y / c.height - S[5]; return [(a * S[4] - b * S[1]) / sd, (b * S[0] - a * S[3]) / sd]; };
   const tl = new Int16Array(n), dl = new Int16Array(n);
   for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const x = (i + .5) * step, y = (j + .5) * step, [mx, my] = inv(x, y), gx = Math.floor((mx + T.M) * T.S), gy = Math.floor((my + T.M) * T.S); tl[j * nx + i] = gx < 0 || gy < 0 || gx >= T.gw || gy >= T.gh ? 0 : T.lab[gy * T.gw + gx];
