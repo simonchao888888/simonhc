@@ -25,7 +25,7 @@
 
 ## 上線方式（需 Simon 同意）
 1. 把 `public/interior/` 複製成 `public/interior-b50/` 並加 noindex。
-2. 用 `public/interior-b60/` 取代 `public/interior/`，移除 noindex 與「測試版」字樣；資料夾 `b60/`、`thumbs60/`、`shots60/`、`models/` 需是新名稱（正式站快取忽略查詢字串，JS 1 小時、圖片 7 天）。`models/` 與 B5.0 同名，上線前要改名。
+2. 用 `public/interior-b60/` 取代 `public/interior/`，移除 noindex 與「測試版」字樣；資料夾 `b60/`、`thumbs60/`、`shots60/`、`models60/` 都是新名稱（正式站快取忽略查詢字串，JS 1 小時、圖片 7 天）。
 3. 回復：反向操作，或還原該次合併。專案存在同一個瀏覽器資料庫，B5.0 專案可直接開啟。
 
 ## 素材授權
