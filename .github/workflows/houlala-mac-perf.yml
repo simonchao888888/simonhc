@@ -1,6 +1,6 @@
 # 用 GitHub 的 macOS 主機（真的 Chrome、Safari）量一鍵成片的時間。手動執行；公開專案不收費
 # what：now＝用 Chrome 量正式站（預設）；before＝在同一種主機量改版前的 B2.0 與手機模式（模擬）
-# chrome、safari＝用執行時選的分支量（本機伺服器，只有 /api/* 轉給正式站；同一支影片的辨識結果重複使用，少花雲端額度），還沒上線的程式也能測
+# chrome、safari＝用執行時選的分支量（本機伺服器，辨識用存好的結果、固定等 5 秒，不花雲端額度），還沒上線的程式也能測
 # ios＝iPhone 模擬器的 Safari（模擬器的編碼器沒有回應，只能找匯出以外的錯誤，速度不能代表真機）
 # bench＝不做成片，只比較 Safari、Chrome 各種畫法的匯出速度
 # os：排不到 macos-15 時可改用 macos-14、macos-15-intel、macos-26
@@ -34,9 +34,9 @@ jobs:
         with: { name: videos, path: '${{ runner.temp }}/v' }
       - name: 量時間
         run: |
-          mkdir -p "$RUNNER_TEMP/w/keep" "$RUNNER_TEMP/cache" && cd "$RUNNER_TEMP/w" && cp "$GITHUB_WORKSPACE/houlala/test/mac/run.mjs" . && npm init -y >/dev/null && npm i --silent playwright-core@1.56 >/dev/null 2>&1; V="$RUNNER_TEMP/v"
+          mkdir -p "$RUNNER_TEMP/w/keep" && cd "$RUNNER_TEMP/w" && cp "$GITHUB_WORKSPACE/houlala/test/mac/run.mjs" . && npm init -y >/dev/null && npm i --silent playwright-core@1.56 >/dev/null 2>&1; V="$RUNNER_TEMP/v"
           if [ "${{ inputs.what }}" = chrome ]; then
-            PLAIN=1 NOSIM=1 LIMIT=2500 CACHE="$RUNNER_TEMP/cache" node "$GITHUB_WORKSPACE/houlala/test/mac/ios.mjs" "$V/t180.mp4" > server.log 2>&1 & sleep 2; U='http://localhost:8790/app/?perf=1'
+            FIX=fin180 PLAIN=1 NOSIM=1 LIMIT=2500 node "$GITHUB_WORKSPACE/houlala/test/mac/ios.mjs" "$V/t180.mp4" > server.log 2>&1 & sleep 2; U='http://localhost:8790/app/?perf=1'
             node run.mjs chrome "$V/t180.mp4" 3 "$U"; mv out-*.mp4 keep/; node run.mjs chrome "$V/t180.mp4" 1 "$U" q720; cat server.log | tail -20
           else
             node run.mjs chrome "$V/hevc60.mov" 1; for f in out-*.mp4; do mv "$f" "keep/hevc-$f"; done; node run.mjs chrome "$V/t180.mp4" 5; mv out-*.mp4 keep/; node run.mjs chrome "$V/t180.mp4" 3 "" q720
@@ -83,9 +83,9 @@ jobs:
       - name: 電腦版 Safari
         if: inputs.what == 'safari'
         run: |
-          mkdir -p "$RUNNER_TEMP/cache"; export CACHE="$RUNNER_TEMP/cache" SAFARI=1 LIMIT=300; T="$GITHUB_WORKSPACE/houlala/test/mac/ios.mjs"; V="$RUNNER_TEMP/v"
-          run() { echo "== $1"; mkdir -p "$RUNNER_TEMP/w/$1"; OUT="$RUNNER_TEMP/w/$1" node "$T" "$V/$2" $3; killall Safari || true; sleep 2; }
-          run s1080-1 t180.mp4; run s1080-2 t180.mp4; run s1080-3 t180.mp4; run s720 t180.mp4 q720; run hevc hevc60.mov
+          export SAFARI=1 LIMIT=300; T="$GITHUB_WORKSPACE/houlala/test/mac/ios.mjs"; V="$RUNNER_TEMP/v"
+          run() { echo "== $1"; mkdir -p "$RUNNER_TEMP/w/$1"; FIX=$2 OUT="$RUNNER_TEMP/w/$1" node "$T" "$V/$3" $4; killall Safari || true; sleep 2; }
+          run s1080-1 fin180 t180.mp4; run s1080-2 fin180 t180.mp4; run s1080-3 fin180 t180.mp4; run s720 fin180 t180.mp4 q720; run hevc house60 hevc60.mov
       - name: iPhone 模擬器
         if: always() && inputs.what == 'ios'
         run: |
