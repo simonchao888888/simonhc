@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="b2.css?v=2">
 </head>
 <body>
-<div class="app">
+<div class="app noclip">
   <header class="top">
     <a class="back brand" href="../" aria-label="回 Houlala 首頁"><b>H</b><span>火辣辣</span></a>
     <div class="ttl"><input id="projName" aria-label="專案名稱" placeholder="未命名專案" maxlength="30"><small><span id="saveStat">影片不上傳</span>・<span id="planTag"></span></small></div>
@@ -84,9 +84,9 @@
     <!-- 成片 -->
     <div data-p="auto" hidden>
       <div id="auProg" class="auprog" hidden>
-        <div class="auh"><b id="auStep" role="status">準備中</b><span id="auEta"></span></div>
+        <div class="auh"><b id="auStep" role="status">準備中</b><button class="btn sm ghost" id="auStop">停止</button></div>
         <div class="bar"><i id="auBar"></i></div>
-        <div class="auf"><span id="auPct">0%</span><button class="btn sm ghost" id="auStop">停止</button></div>
+        <div class="auf"><span id="auPct">0%</span><span id="auEta"></span></div>
         <div class="autip" id="auTip" hidden><p id="auTipTxt"></p><div class="btns" id="auTipBtns"></div></div>
         <div class="aulines" id="auLines" hidden></div>
       </div>

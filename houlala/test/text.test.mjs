@@ -64,6 +64,7 @@ test('標題只用逐字稿說過的話、最多 14 個字、不拿開場白和�
   const t = T.titles(T.sentences(subs(list)), T.LEX.finance); assert.ok(t.length >= 1 && t.length <= 3); assert.equal(t[0], '現金流比房價更重要');
   for (const x of t) { assert.ok(all.includes(x), x); assert.ok([...x].length <= 14); assert.ok(!/大家好|訂閱|主持人/.test(x)); }
   assert.deepEqual(T.titles([], []), []);
+  assert.equal(T.titles(T.sentences(subs([['竹北三房總價1580萬。', .3], '值得買嗎？', '大家好，今天帶你來看這間。'])), T.LEX.house)[0], '總價1580萬，值得買嗎？');
 });
 test('主題判斷：財經口播不會套成房產開箱，拿不準就用知識口播', () => {
   assert.equal(T.topic('最近的金融動盪對房市有什麼影響，利率上升，房貸和現金流，竹北三房兩廳的中古屋，租金報酬率'), 'finance');

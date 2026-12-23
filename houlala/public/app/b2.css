@@ -145,12 +145,12 @@ html,body{background:var(--bg)}
 .seg button{height:34px;padding:0 14px;border-radius:999px;font-size:13px;font-weight:700;color:var(--m)}
 .seg button.on{background:var(--a);color:#171116}
 .asrpick{cursor:default;display:flex;flex-direction:column;align-items:center;gap:6px;max-width:380px;padding:2px 0}
-.asrpick .asrnote{font-size:12px;line-height:1.55;color:#cfd1da}
+.asrpick .asrnote{font-size:12px;line-height:1.55;color:#cfd1da;text-wrap:balance}
 .sndbtn{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:3;height:44px;padding:0 20px;border-radius:999px;background:#000c;color:#fff;font-weight:700;border:1px solid #fff5}
 .auprog{background:#16171d;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:14px}
-.auh{display:flex;justify-content:space-between;gap:10px;align-items:baseline;font-size:14px}
+.auh{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:14px}
 .auh span,.auf span{font:600 12px ui-monospace,Menlo,monospace;color:var(--m);white-space:nowrap}
-.auprog .bar{margin:10px 0 8px}
+.auprog .bar{margin:8px 0 6px}
 .auf{display:flex;justify-content:space-between;align-items:center}
 .autip{background:#2c1f1c;border:1px solid #5a3a2f;border-radius:10px;padding:10px 12px;margin-top:10px;font-size:13px;line-height:1.6;color:var(--gold)}
 .aulines{margin-top:10px;max-height:30dvh;overflow:auto;border-top:1px solid var(--line);padding-top:8px;font-size:14px;line-height:1.75}
@@ -169,6 +169,10 @@ html,body{background:var(--bg)}
 .lex{margin-top:10px;background:#16171d;border-radius:10px;padding:8px 12px}.lex summary{cursor:pointer;font-size:13px;font-weight:700;min-height:28px}.lex summary small{font-weight:500;color:var(--m);margin-left:6px}
 .lex label{display:block;font-size:12px;color:var(--m);margin:8px 0 4px}.lex textarea{font-size:13px;line-height:1.6}
 #exportBtn.ready{background:var(--ok);color:#06281b}
-#perfBox{position:fixed;right:8px;top:calc(env(safe-area-inset-top) + 60px);z-index:80;background:#000d;border:1px solid #fff3;border-radius:10px;padding:8px 12px;font-size:12px;line-height:1.7;color:#fff;pointer-events:none;min-width:210px}
+#perfBox{position:fixed;left:8px;top:calc(env(safe-area-inset-top) + 66px);z-index:80;background:#000d;border:1px solid #fff3;border-radius:10px;padding:8px 12px;font-size:12px;line-height:1.7;color:#fff;pointer-events:none;min-width:210px}
 #perfBox div{display:flex;justify-content:space-between;gap:16px}#perfBox i{font:700 12px ui-monospace,Menlo,monospace}#perfBox .t{border-top:1px solid #fff3;color:var(--gold)}#perfBox small{color:#aaa}
 @media (max-width:1023px){.seg button{height:44px}.auh{font-size:13.5px}.aulines{max-height:22dvh}}
+@media (min-width:1024px){#perfBox{left:104px;top:88px}}
+.top .back.brand{display:flex}
+/* 手機：還沒選影片時只留匯入畫面 */
+@media (max-width:1023px){.app.noclip .tlwrap,.app.noclip .panel,.app.noclip .tabs{display:none}.app.noclip .empty .long{display:block}.auprog{padding:8px 12px 10px}}

@@ -36,7 +36,7 @@ function remain(r) {
   }
   return s;
 }
-function step(r, k) { r.step = k; r.ts = now(); paint(); }
+function step(r, k) { r.step = k; r.ts = now(); paint(); tipCheck(r); }
 function paint() {
   const r = R, j = A.job, run = !!r || (j?.state === 'run' && j.bg); $('#auProg').hidden = !run; if (!run) return;
   let p, left, title;
@@ -59,7 +59,7 @@ function tip(txt, btns = []) {
 }
 function tipCheck(r) {
   if (!r || R !== r) return; const sec = srcSec(), left = remain(r), all = (now() - r.t0) / 1000 + left, noSub = ['先不要字幕，直接完成', () => { r.skip.abort(); tip(''); }];
-  if (r.localWhy) { const l = (1 - r.p.asr) * r.est.asr; if (l > 20) tip(`${r.localWhy}，在這台裝置上大約還要 ${secTxt(l)}。可以先跳過，影片照樣完成，之後再到「字幕」補辨識。`, [['略過剩下的字幕，先完成', noSub[1]]]); return; }
+  if (r.localWhy && r.step === 'asr') { const l = (1 - r.p.asr) * r.est.asr; if (l > 20) tip(`${r.localWhy}，在這台裝置上大約還要 ${secTxt(l)}。可以先跳過，影片照樣完成，之後再到「字幕」補辨識。`, [['略過剩下的字幕，先完成', noSub[1]]]); else tip(''); return; }
   if (r.step === 'audio' || r.step === 'asr') {
     if (A.asrMode() === 'local' && r.est.asr > 60) { tip(`本機隱私模式在這台裝置上，整支大約要 ${secTxt(all)}。改用雲端快速辨識大約 ${secTxt(all - r.est.asr + cloudSec(sec))}（影片不上傳；只傳送聲音和字幕文字做辨識與分析，我們不保存）。`, [['改用雲端快速辨識', () => { r.again = 'cloud'; r.ctl.abort(); }], noSub]); return; }
   }
@@ -70,7 +70,7 @@ function tipCheck(r) {
 function to720(r) { A.S.q = 720; A.S.qPicked = true; r.est.exp *= .5; r.known = false; tip(''); A.syncUI(); A.save(); if (A.job?.state === 'run') { r.redo = true; A.job.cancel(); } toast('改用 720p 匯出'); }
 
 // ---------- 標題、主題 ----------
-const curSents = () => HLT.sentences(A.S.subs.filter((x) => !x.del && A.toTL(x.clip, x.s) != null).map((x) => ({ ...x, t: A.toTL(x.clip, x.s) })).sort((a, b) => a.t - b.t));
+const curSents = () => HLT.sentences(A.S.subs.filter((x) => !x.del).map((x) => ({ ...x, t: A.subTL(x)?.[0] })).filter((x) => x.t != null).sort((a, b) => a.t - b.t));
 const lexAll = () => [...HLT.LEX.house, ...HLT.LEX.finance, ...HLT.parseWords(A.S.asrWords)];
 function titles() { return HLT.titles(curSents(), lexAll()); }
 // 主題 → 模板；模板 → 配樂分類

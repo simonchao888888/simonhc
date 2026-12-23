@@ -30,15 +30,22 @@ const REDO = /重(講|來|錄|說)一?次|講錯|說錯|等一下|再來一次/;
 function pieces(s) { // 一句話裡可以當標題的片段：完整子句，或相鄰兩個短子句
   const cl = s.text.split(/(?<=[，。？！；：、…])/).map((x) => x.trim()).filter((x) => bare(x)), out = [];
   cl.forEach((c, i) => { for (let n = 1, t = ''; n <= 3 && i + n <= cl.length; n++) { t += cl[i + n - 1]; if (len(t) > 14 || [...t.replace(/[，。；：、…]$/, '')].length > 14) break; out.push({ t: t.replace(/[，。；：、…]+$/, ''), first: i === 0, last: i + n === cl.length, whole: i === 0 && i + n === cl.length }); } });
-  if (!out.length) for (const c of cl) { // 子句都太長：在詞與詞之間切出開頭的 14 個字
+  if (!out.length) for (const c of cl) { // 子句都太長：在詞與詞之間切出 14 個字；問句留後半段，其他留前半段
+    if (/[？?]$/.test(c)) { const q = [...c].map((x) => ({ c: x, s: 0, e: 0 })), e = T.wordEnds(q); let i = q.length - 14; while (i < q.length - 6 && !e[i - 1]) i++; out.push({ t: q.slice(i).map((x) => x.c).join(''), last: 1 }); continue; }
     const ch = [...c.replace(/[，。？！；：、…]$/, '')].map((x) => ({ c: x, s: 0, e: 0 })), e = T.wordEnds(ch); let n = 14; while (n > 6 && !e[n - 1]) n--; out.push({ t: ch.slice(0, n).map((x) => x.c).join(''), cut: 1 });
   }
   return out;
 }
+// 太短的問句（「值得買嗎？」）接上前面一句的後半段：「總價1580萬，值得買嗎？」
+function lead(prev, q) {
+  const pc = prev?.text.replace(/[，。？！；：、…]+$/, ''); if (!pc || END.test(pc)) return ''; const ch = [...pc.split(/[，。？！；：、…]/).pop()].map((c) => ({ c, s: 0, e: 0 })), e = T.wordEnds(ch), room = 13 - [...q].length;
+  for (let i = Math.max(0, ch.length - room); i < ch.length - 1; i++) if ((i === 0 || e[i - 1]) && HAN.test(ch[i].c)) return ch.slice(i).map((x) => x.c).join('') + '，' + q;
+  return '';
+}
 function titles(sents, words = [], n = 3) {
-  const all = [], N = sents.length; sents.forEach((s, i) => { if (REDO.test(s.text)) return; for (const p of pieces(s)) {
+  const all = [], N = sents.length; sents.forEach((s, i) => { if (REDO.test(s.text)) return; const ps = pieces(s); if (i && ASK.test(s.text) && len(s.text) < 7) { const t = lead(sents[i - 1], s.text); if (t) ps.push({ t, first: 1, last: 1, whole: 1 }); } for (const p of ps) {
     p.t = p.t.replace(LEADIN, ''); const L = len(p.t); if (L < 4 || HI.test(p.t)) continue; let v = 0;
-    v += i === 0 ? 3 : i < 5 ? 2 - i * .3 : i < N * .5 ? .4 : 0;
+    v += p.whole && len(p.t) < 7 ? -1 : 0; v += i === 0 ? 3 : i < 5 ? 2 - i * .3 : i < N * .5 ? .4 : 0;
     if (ASK.test(p.t)) v += /[？?]$/.test(p.t) ? 3 : 1.5; if (NUM.test(p.t)) v += 1.2; if (HOT.test(p.t)) v += 1.8;
     v += Math.min(2, words.filter((w) => w.length > 1 && p.t.includes(w)).length) * 1.3; v += L >= 7 ? 1.4 : L >= 6 ? .8 : 0;
     if (p.whole) v += .8; else if (!p.last) v -= .4; if (p.cut) v -= 2.5; if (WEAK.test(p.t)) v -= 1.6; if (STEP.test(p.t)) v -= 2.4; if (OPEN.test(p.t)) v -= 2;

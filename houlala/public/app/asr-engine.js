@@ -33,7 +33,7 @@ const HALLU = /amara|視聴|作成者|[ぁ-ゖァ-ヺ]{3}|[가-힣]{3}|字幕由
 async function run(a, { from = 0, to = a.length / SR, spans, words = [], conv = (x) => x, fix = (x) => x, local = null, cloud = true, conc = 6, url = '/api/asr', signal, onSpan = () => {}, onState = () => {} } = {}) {
   const sp = spans || HLA.cutSpans(a, { from, to }), job = 'j' + Math.random().toString(36).slice(2, 12).padEnd(10, '0') + Date.now().toString(36);
   const e = HLA.energy(a), q = HLA.quietLevel(e), loud = (x, y) => { let n = 0; for (let k = Math.max(0, Math.floor(x / .02)), m = Math.min(e.length, Math.ceil(y / .02)); k < m; k++) if (e[k] >= q.thr) n++; return n * .02; };
-  const st = { parts: new Array(sp.length).fill(null), failed: [], cloudSec: 0, localSec: 0, quota: '', off: cloud ? '' : 'local', resetAt: 0, holes: 0, total: sp.reduce((x, [s, t]) => x + t - s, 0) };
+  const st = { parts: new Array(sp.length).fill(null), failed: [], fell: [], cloudSec: 0, localSec: 0, quota: '', off: cloud ? '' : 'local', resetAt: 0, holes: 0, total: sp.reduce((x, [s, t]) => x + t - s, 0) };
   const clean = (cs) => { if (!cs.length) return cs; const t = HLT.toText(cs); if (HALLU.test(conv(t)) && cs.length < 40) return []; return HLT.unloop(HLT.retext(cs, fix(conv(t)))); };
   const toWords = (j, s) => { const w = []; for (const g of j.segs || []) { if (g.np > .85 && g.lp < -1) continue; if (g.w && g.w.length) for (const x of g.w) w.push([x[0], s + x[1], s + x[2]]); else if (g.t) w.push([g.t, s + g.s, s + g.e]); } return w; };
   const ask = async (s, t, w = words) => { // 一段送雲端，失敗重試一次
@@ -87,7 +87,7 @@ async function run(a, { from = 0, to = a.length / SR, spans, words = [], conv = 
     if (signal?.aborted) throw err('cancel', '已停止');
     if (!local || localErr) { st.failed.push({ i, s, e: t, kind, why: msg || (localErr && localErr.message) || '' }); done += t - s; onState({ done, total: st.total, how: 'fail', quota: st.quota }); continue; }
     onState({ done, total: st.total, how: 'local', quota: st.quota, kind });
-    try { const w = await local(a.slice(Math.round(s * SR), Math.round(t * SR)), s); st.localSec += t - s; finish(i, clean(HLT.toChars(w.map(([x, p, q2]) => [x, s + p, s + q2]))), 'local'); }
+    try { const w = await local(a.slice(Math.round(s * SR), Math.round(t * SR)), s); st.localSec += t - s; if (kind !== 'off' && kind !== 'quota') st.fell.push({ i, s, e: t, kind }); finish(i, clean(HLT.toChars(w.map(([x, p, q2]) => [x, s + p, s + q2]))), 'local'); }
     catch (x) { if (x.kind === 'cancel') throw x; localErr = x; st.failed.push({ i, s, e: t, kind: kind === 'off' && !msg ? 'local' : kind, why: msg || x.message, local: x.message, stage: x.stage, detail: x.detail }); done += t - s; onState({ done, total: st.total, how: 'fail', quota: st.quota }); }
   }
   st.parts = st.parts.filter(Boolean); return st;

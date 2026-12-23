@@ -143,8 +143,8 @@ function save(noHist) {
     } catch (e) {}
   }, 400);
 }
-function ensureFont(text) { if (!document.fonts || !text) return Promise.resolve(); return Promise.all([document.fonts.load('900 40px "Noto Sans TC"', text), document.fonts.load('700 40px "Noto Serif TC"', text)]).then(() => { mcache.clear(); dirty = true; }).catch(() => {}); }
-document.fonts?.addEventListener?.('loadingdone', () => { mcache.clear(); dirty = true; });
+function ensureFont(text) { if (!document.fonts || !text) return Promise.resolve(); return Promise.all([document.fonts.load('900 40px "Noto Sans TC"', text), document.fonts.load('700 40px "Noto Serif TC"', text)]).then(() => { mcache.clear(); wcache.clear(); dirty = true; }).catch(() => {}); }
+document.fonts?.addEventListener?.('loadingdone', () => { mcache.clear(); wcache.clear(); dirty = true; });
 function rr(c, x, y, w, h, r) { r = Math.min(r, w / 2, h / 2); c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
 
 // ---------- 時間軸（多段＋剪掉的部分）----------
@@ -165,11 +165,14 @@ function rebuild() {
   ({ segs, bounds, vtotal, total } = timeline(clips, S));
   for (const k of [...transCache.keys()]) if (!bounds.some((b) => b.toFixed(2) === k)) transCache.delete(k);
   outroBg = null; pos = clamp(pos, 0, Math.max(0, total - .01));
+  $('.app').classList.toggle('noclip', !clips.length);
   drawStrip(); updateMarks(); updateTimeline(); dirty = true;
 }
 function segIndex(T) { if (!segs.length) return -1; for (let i = 0; i < segs.length; i++) if (T < segs[i].t0 + (segs[i].e - segs[i].s)) return i; return segs.length - 1; }
 function toSrc(T) { const i = segIndex(T); if (i < 0) return null; const sg = segs[i]; return { i, sg, c: sg.c, st: clamp(sg.s + (T - sg.t0), sg.s, sg.e) }; }
 function toTL(clipId, st) { for (const sg of segs) if (sg.c.id === clipId && st >= sg.s - .001 && st <= sg.e + .001) return sg.t0 + (st - sg.s); return null; }
+// 字幕在時間軸上的 [起, 訖]：頭尾剛好落在剪掉的地方時取留下來的部分；整句都剪掉才是 null
+function subTL(x) { let a = null, b = null; for (const sg of segs) { if (sg.c.id !== x.clip) continue; const s = Math.max(sg.s, x.s), e = Math.min(sg.e, x.e); if (e - s <= .02) continue; a ??= sg.t0 + s - sg.s; b = sg.t0 + e - sg.s; } return a == null ? null : [a, b]; }
 const curClip = () => segs[curSeg]?.c || null;
 const srcTime = () => { const sg = segs[curSeg]; return sg ? clamp(exportSt != null ? exportSt : active.currentTime, sg.s, sg.e) : 0; };
 
@@ -424,34 +427,33 @@ function applyWm(T) {
 // ---------- 文字 ----------
 const mcache = new Map();
 function cw(c, ch) { const k = c.font + '|' + ch; let v = mcache.get(k); if (v == null) { v = c.measureText(ch).width; if (mcache.size > 4000) mcache.clear(); mcache.set(k, v); } return v; }
+/* 斷行：行數最少、每行長度平均；優先在標點後面、其次在詞與詞之間斷；行首不放標點，數字與英文不拆開，斷在逗號時逗號不顯示
+   回傳每一行的字 [{ ch, hl:是不是重點色, i:原文第幾個字 }] */
+const NOHEAD = /[，。、；：？！…）」』》〉】,.;:?!)%％]/, NOTAIL = /[（「『《〈【(]/, ALNUM = /[A-Za-z0-9]/, MUTE = /[，、；：]/, wcache = new Map();
 function wrap(c, str, maxW, ls) {
-  const out = []; let hl = false;
+  const key = `${c.font}|${maxW.toFixed(1)}|${ls}|${str}`; let r = wcache.get(key); if (r) return r;
+  const out = []; let hl = false, gi = 0;
   for (const para of String(str).split('\n')) {
-    let line = [], w = 0;
-    for (const ch of para) {
-      if (ch === '*') { hl = !hl; continue; }
-      const cwid = cw(c, ch) + ls;
-      if (w + cwid > maxW && line.length) {
-        let cut = line.length;
-        if (/[A-Za-z0-9]/.test(ch)) { let k = line.length - 1; while (k > 0 && /[A-Za-z0-9]/.test(line[k].ch)) k--; if (k > 0 && k < line.length - 1) cut = k + 1; }
-        const rest = line.slice(cut); out.push(line.slice(0, cut)); line = rest; w = rest.reduce((s, o) => s + cw(c, o.ch) + ls, 0);
-      }
-      line.push({ ch, hl }); w += cwid;
+    const g = []; for (const ch of para) { if (ch === '*') { hl = !hl; continue; } g.push({ ch, hl, i: gi++, w: cw(c, ch) + ls }); }
+    const n = g.length, pre = [0]; for (const x of g) pre.push(pre[pre.length - 1] + x.w);
+    if (n < 2 || pre[n] <= maxW) { out.push(g); continue; }
+    const ends = HLT.wordEnds(g.map((x) => ({ c: x.ch, s: 0, e: 0 }))), ideal = pre[n] / Math.ceil(pre[n] / maxW), best = new Array(n + 1).fill(Infinity), from = new Array(n + 1).fill(-1); best[0] = 0;
+    for (let j = 1; j <= n; j++) for (let i = j - 1; i >= 0; i--) {
+      const mute = j < n && MUTE.test(g[j - 1].ch) ? g[j - 1].w : 0, w = pre[j] - pre[i] - mute; if (w > maxW && i < j - 1) break; if (best[i] === Infinity) continue;
+      let v = Math.pow((w - ideal) / ideal, 2) * 6 + 3;
+      if (j < n) { if (NOHEAD.test(g[j].ch)) v += 60; if (NOTAIL.test(g[j - 1].ch)) v += 40; if (ALNUM.test(g[j - 1].ch) && ALNUM.test(g[j].ch)) v += 30; if (!ends[j - 1]) v += 6; if (/[，。？！；：、]/.test(g[j - 1].ch)) v -= 2.5; }
+      if (best[i] + v < best[j]) { best[j] = best[i] + v; from[j] = i; }
     }
-    out.push(line);
+    const cut = []; for (let j = n; j > 0; j = from[j]) cut.unshift([from[j], j]);
+    for (const [i, j] of cut) out.push(j < n && MUTE.test(g[j - 1].ch) ? g.slice(i, j - 1) : g.slice(i, j));
   }
-  return out.filter((l, i, a) => l.length || a.length === 1);
+  r = out.filter((l, i, a) => l.length || a.length === 1); if (wcache.size > 300) wcache.clear(); wcache.set(key, r); return r;
 }
 function drawText(c, str, o) {
   if (!str || !String(str).replace(/\*/g, '').trim()) return null;
   const size = o.size, ls = o.ls || 0;
   c.save(); c.font = `${o.weight || 700} ${size}px ${o.family || FONT}`; c.textBaseline = 'middle'; c.textAlign = 'left'; c.lineJoin = 'round'; c.miterLimit = 2;
-  let lines = wrap(c, str, o.maxW, ls);
-  // 避免最後一行只剩一兩個字：把每行寬度平均分配後重排
-  if (lines.length > 1 && !String(str).includes('\n') && lines[lines.length - 1].length <= 3) {
-    const tw = lines.reduce((s, l) => s + l.reduce((a, x) => a + cw(c, x.ch) + ls, 0), 0);
-    const re = wrap(c, str, Math.min(o.maxW, tw / lines.length * 1.12), ls); if (re.length === lines.length) lines = re;
-  }
+  const lines = wrap(c, str, o.maxW, ls);
   const lh = size * (o.lh || 1.3), totalH = lines.length * lh;
   const widths = lines.map((l) => l.reduce((s, x) => s + cw(c, x.ch) + ls, 0) - ls), maxw = Math.max(...widths, 0);
   c.globalAlpha = o.alpha ?? 1;
@@ -519,13 +521,14 @@ function drawBase(T, ot) {
   const W = cv.width, H = cv.height, c = bctx, sw = work.width, sh = work.height;
   if (baseC.width !== W || baseC.height !== H) { baseC.width = W; baseC.height = H; }
   c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1;
-  if (S.fit === 'blur') {
+  const cover = S.fit === 'cover', z = zoomFx(ot, T), sc = (cover ? Math.max(W / sw, H / sh) : Math.min(W / sw, H / sh)) * z;
+  const dw = sw * sc, dh = sh * sc; let dx = (W - dw) / 2, dy = (H - dh) / 2;
+  if (!S.fx.shake && dw >= W - .5 && dh >= H - .5) { /* 影片已經蓋滿整個畫面，不用畫背景 */ }
+  else if (S.fit === 'blur') {
     bgc.width = Math.max(4, Math.round(sw / 24)); bgc.height = Math.max(4, Math.round(sh / 24)); bgctx.drawImage(work, 0, 0, bgc.width, bgc.height);
     const s = Math.max(W / sw, H / sh) * 1.1; c.imageSmoothingEnabled = true; c.drawImage(bgc, (W - sw * s) / 2, (H - sh * s) / 2, sw * s, sh * s);
     c.fillStyle = 'rgba(0,0,0,.28)'; c.fillRect(0, 0, W, H);
   } else { c.fillStyle = '#000'; c.fillRect(0, 0, W, H); }
-  const cover = S.fit === 'cover', z = zoomFx(ot, T), sc = (cover ? Math.max(W / sw, H / sh) : Math.min(W / sw, H / sh)) * z;
-  const dw = sw * sc, dh = sh * sc; let dx = (W - dw) / 2, dy = (H - dh) / 2;
   if (cover) { if (dw > W) dx = (W - dw) / 2 * (1 + S.posX); if (dh > H) dy = (H - dh) / 2 * (1 + S.posY); }
   if (S.fx.shake) { const k = Math.min(W, H) * .006; dx += Math.sin(ot * 13.1) * k + Math.sin(ot * 5.3) * k * .6; dy += Math.cos(ot * 11.7) * k + Math.sin(ot * 3.1) * k * .5; }
   c.drawImage(work, dx, dy, dw, dh);
@@ -958,7 +961,7 @@ function updateTimeline() {
 function updateMarks() {
   renderTracks(); drawWave();
   $('#bounds').innerHTML = total ? bounds.map((t) => `<i style="left:${t / total * 100}%"></i>`).join('') : '';
-  $('#marks').innerHTML = total ? S.subs.filter((x) => !x.del).map((x) => { const a = toTL(x.clip, x.s), b = toTL(x.clip, Math.min(x.e, x.s + 30)); return a == null ? '' : `<i style="left:${a / total * 100}%;width:${Math.max(.4, ((b ?? a + .5) - a) / total * 100)}%"></i>`; }).join('') + S.sfx.map((x) => { const T = x.outro ? (S.outro.on ? vtotal + x.t : null) : toTL(x.clip, x.st); return T == null ? '' : `<b style="left:${T / total * 100}%"></b>`; }).join('') : '';
+  $('#marks').innerHTML = total ? S.subs.filter((x) => !x.del).map((x) => { const r = subTL(x); return r ? `<i style="left:${r[0] / total * 100}%;width:${Math.max(.4, (r[1] - r[0]) / total * 100)}%"></i>` : ''; }).join('') + S.sfx.map((x) => { const T = x.outro ? (S.outro.on ? vtotal + x.t : null) : toTL(x.clip, x.st); return T == null ? '' : `<b style="left:${T / total * 100}%"></b>`; }).join('') : '';
 }
 
 // ---------- 主迴圈 ----------
@@ -1049,7 +1052,7 @@ $('#tplSearch')?.addEventListener('input', (e) => { tplQ = e.target.value; rende
 $('#tplUndoBtn')?.addEventListener('click', () => { if (!tplUndo) return; if (tplUndo.prev) { flushHist(); while (hist.length > 1 && hist[hist.length - 1] !== tplUndo.prev) fut.push(hist.pop()); applySnap(hist[hist.length - 1]); } tplUndo = null; renderTpls(); toast('已復原模板套用'); });
 
 // ---------- 字幕 ----------
-function subsSorted() { return S.subs.map((x) => ({ x, t: toTL(x.clip, x.s) })).sort((a, b) => (a.t ?? 1e9) - (b.t ?? 1e9) || a.x.s - b.x.s); }
+function subsSorted() { return S.subs.map((x) => { const r = subTL(x); return { x, t: r?.[0] ?? null, e: r?.[1] ?? null }; }).sort((a, b) => (a.t ?? 1e9) - (b.t ?? 1e9) || a.x.s - b.x.s); }
 function renderSubList() {
   const el = $('#subList'), live = S.subs.filter((x) => !x.del).length;
   $('#subCount').textContent = S.subs.length ? `共 ${live} 句${S.subs.length > live ? `（另有 ${S.subs.length - live} 句已在快剪刪除）` : ''}` : '';
@@ -1061,7 +1064,7 @@ const subById = (id) => S.subs.find((x) => x.id === id);
 $('#subList').addEventListener('click', (e) => {
   const b = e.target.closest('button'); if (!b) return; const x = subById(b.closest('.si').dataset.sid); if (!x) return;
   const r = toSrc(pos);
-  if (b.dataset.a === 'go') { const t = toTL(x.clip, x.s); if (t != null) { if (playing) togglePlay(); seek(t + .01); } }
+  if (b.dataset.a === 'go') { const t = subTL(x)?.[0]; if (t != null) { if (playing) togglePlay(); seek(t + .01); } }
   else if (b.dataset.a === 'in' || b.dataset.a === 'out') {
     if (!r || r.c.id !== x.clip) { toast('播放位置不在這句所屬的片段'); return; }
     if (b.dataset.a === 'in') x.s = Math.min(r.st, x.e - .1); else x.e = Math.max(r.st, x.s + .1);
@@ -1113,7 +1116,7 @@ function subFile(kind) {
   const list = subsSorted().filter((o) => !o.x.del && o.t != null); if (!list.length) { toast('目前沒有字幕'); return; }
   const vtt = kind === 'vtt';
   const ts = (t) => { const v = Math.max(0, Math.round(t / S.speed * 1000)), p = (n, w = 2) => String(n).padStart(w, '0'); return `${p(Math.floor(v / 3600000))}:${p(Math.floor(v / 60000) % 60)}:${p(Math.floor(v / 1000) % 60)}${vtt ? '.' : ','}${p(v % 1000, 3)}`; };
-  const body = (vtt ? 'WEBVTT\n\n' : '') + list.map(({ x, t }, i) => `${i + 1}\n${ts(t)} --> ${ts(toTL(x.clip, x.e) ?? t + (x.e - x.s))}\n${x.text.replace(/\*/g, '')}\n`).join('\n');
+  const body = (vtt ? 'WEBVTT\n\n' : '') + list.map(({ x, t, e }, i) => `${i + 1}\n${ts(t)} --> ${ts(e)}\n${x.text.replace(/\*/g, '')}\n`).join('\n');
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([body], { type: vtt ? 'text/vtt' : 'text/plain' })); a.download = 'subtitles.' + kind; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 30000);
 }
 $('#srtOut').addEventListener('click', () => subFile('srt'));
@@ -1256,7 +1259,7 @@ const quotaMsg = (q, at) => `${q === 'ip' ? '這個網路今天的雲端辨識�
    signal：整個停止；skip：只略過本機辨識，保留已經辨識好的字幕 */
 async function transcribe({ mode = asrMode(), signal, skip, onStat = () => {} } = {}) {
   const P = plan(), words = promptWords(), pre = Promise.all([loadOpenCC(), textFixer()]), jobs = []; let all = 0, base = 0;
-  const out = { mode, cloudSec: 0, localSec: 0, quota: '', resetAt: 0, off: '', failed: [], notes: [], added: 0, limited: false, silent: 0, sec: 0 };
+  const out = { mode, cloudSec: 0, localSec: 0, quota: '', resetAt: 0, off: '', failed: [], fell: [], notes: [], added: 0, limited: false, silent: 0, sec: 0 };
   const lab = (i) => (clips.length > 1 ? `第 ${i + 1} 段影片` : '這支影片');
   for (const [i, c] of clips.entries()) {
     let a; try { a = await decode16k(c, (p) => onStat({ k: 'audio', p: (i + p) / clips.length })); }
@@ -1278,12 +1281,13 @@ async function transcribe({ mode = asrMode(), signal, skip, onStat = () => {} } 
         local: async (f, at) => { if (skip?.aborted) throw skipped(); return loc(f, at); },
         onSpan: (k, part) => { const ls = HLT.pad(HLT.lines(part.cs)); for (const l of ls) S.subs.push(mkSub(l, j.c, { live: 1 })); ensureFont(ls.map((l) => l.text).join('')); onStat({ k: 'sub', lines: ls, clip: j.c.id, s: part.s }); liveRender(); },
         onState: (x) => onStat({ k: 'asr', p: (base + x.done) / all, how: x.how, quota: x.quota, kind: x.kind }) });
-      base += j.sec; out.cloudSec += r.cloudSec; out.localSec += r.localSec; out.failed.push(...r.failed.map((x) => ({ ...x, clip: j.c.id }))); if (r.quota) { out.quota = r.quota; out.resetAt = r.resetAt; } if (r.off === 'off') out.off = 'off';
+      base += j.sec; out.cloudSec += r.cloudSec; out.localSec += r.localSec; out.failed.push(...r.failed.map((x) => ({ ...x, clip: j.c.id }))); out.fell.push(...r.fell); if (r.quota) { out.quota = r.quota; out.resetAt = r.resetAt; } if (r.off === 'off') out.off = 'off';
       // 全部到齊後整段重新斷行，句子不會被分段點切開
       S.subs = S.subs.filter((x) => !(x.live && x.clip === j.c.id)); const ls = HLT.pad(HLT.lines(r.parts.flatMap((x) => x.cs))); for (const l of ls) S.subs.push(mkSub(l, j.c)); out.added += ls.length;
     }
   } finally { asrHook = () => {}; signal?.removeEventListener('abort', stop); skip?.removeEventListener('abort', onSkip); clearTimeout(subRenderT); S.subs.forEach((x) => delete x.live); rebuild(); }
   if (out.quota) out.notes.push(quotaMsg(out.quota, out.resetAt)); if (out.off) out.notes.push('雲端辨識目前沒有開啟，改用本機辨識');
+  if (out.fell.length) out.notes.push(`${out.fell[0].kind === 'network' ? '辨識途中網路中斷' : '有幾段雲端辨識失敗'}，其中 ${Math.round(out.fell.reduce((n, x) => n + x.e - x.s, 0))} 秒改用本機辨識，這部分錯字可能比較多`);
   if (out.failed.length) {
     const n = out.failed.reduce((x, y) => x + y.e - y.s, 0), f = out.failed[0], why = f.kind === 'network' ? '網路中斷' : f.kind === 'timeout' ? '雲端太久沒有回應' : f.kind === 'quota' ? '雲端額度用完' : f.kind === 'local' ? '本機辨識失敗' : '雲端辨識失敗';
     out.notes.push(`有 ${Math.round(n)} 秒沒有辨識到（${why}${skip?.aborted ? '，已略過本機辨識' : f.local && f.kind !== 'local' ? '，改用本機也沒有成功' : ''}）`); out.detail = [f.stage, f.detail || f.local || f.why].filter(Boolean).join(' ');
@@ -1347,7 +1351,7 @@ function renderCut() {
 $('#cutText').addEventListener('click', (e) => {
   const s = e.target.closest('[data-sid]'); if (!s) return; const x = subById(s.dataset.sid); if (!x) return;
   const keepT = pos; x.del = !x.del; rebuild(); renderCut(); save();
-  if (!x.del) { const t = toTL(x.clip, x.s); if (t != null) seek(t); } else seek(Math.min(keepT, total));
+  if (!x.del) { const t = subTL(x)?.[0]; if (t != null) seek(t); } else seek(Math.min(keepT, total));
   if (!plan().pro && x.del) toast(HL.payOff() ? '已刪除（預覽）。匯出剪好的版本屬進階功能，尚未開放' : '已刪除（預覽）。匯出剪好的版本需要付費會員');
 });
 const FILLER = /^(嗯+|恩+|啊+|阿+|呃+|欸+|誒+|那個+|就是+|然後+|對+|喔+|哦+|噢+|額+|ㄜ+|唉+|好+|那+|這個+)$/;
@@ -1856,7 +1860,7 @@ function showExportResult(blob, type, label, W, H, dur, took) {
   $('#exp').hidden = false; $('#expRun').hidden = true; $('#expAsk').hidden = true; $('#expDone').hidden = false;
 }
 const showJob = (j) => { outJob = j; showExportResult(j.blob, 'video/mp4', j.label, j.W, j.H, j.dur, j.took); };
-const secTxt = (s) => (s >= 90 ? `${Math.round(s / 60)} 分鐘` : `${Math.max(1, Math.round(s))} 秒`);
+const secTxt = (s) => { s = Math.max(1, Math.round(s)); if (s < 60) return `${s} 秒`; s = Math.round(s / 5) * 5; return `${Math.floor(s / 60)} 分${s % 60 ? ` ${s % 60} 秒` : '鐘'}`; };
 const NOTE_FAST = () => (IS_MOBILE ? '請把這個頁面留在最前面，先不要切到其他 App 或鎖定螢幕。' : '可以切換到其他分頁，但請不要關閉這一頁。');
 let expWatch = false; // 使用者正開著匯出視窗等結果
 function jobUI(j) {
@@ -1986,12 +1990,12 @@ function keepPlayheadVisible(center) {
 // 字幕軌、音訊軌
 function renderTracks() {
   const st = $('#subTrk'), at = $('#audTrk'); if (!st || !total) { if (st) st.innerHTML = ''; return; }
-  st.innerHTML = S.subs.map((x) => { const a = toTL(x.clip, x.s), b = toTL(x.clip, Math.min(x.e, x.s + 60)); if (a == null) return ''; return `<i data-sid="${x.id}" class="${x.del ? 'del' : ''}" style="left:${a / total * 100}%;width:${Math.max(.3, ((b ?? a + .5) - a) / total * 100)}%" title="${escH(x.text)}">${escH(x.text)}</i>`; }).join('');
+  st.innerHTML = S.subs.map((x) => { const r = subTL(x); if (!r) return ''; return `<i data-sid="${x.id}" class="${x.del ? 'del' : ''}" style="left:${r[0] / total * 100}%;width:${Math.max(.3, (r[1] - r[0]) / total * 100)}%" title="${escH(x.text)}">${escH(x.text)}</i>`; }).join('');
   [...at.querySelectorAll('.mus,b')].forEach((n) => n.remove());
   if (S.music.id && musicBuf) at.insertAdjacentHTML('beforeend', `<span class="mus" style="left:0;width:100%">♫ ${escH(S.music.name || MUSIC[S.music.id]?.n || '配樂')}</span>`);
   for (const [T] of sfxEvents()) if (T <= total) at.insertAdjacentHTML('beforeend', `<b style="left:${T / total * 100}%"></b>`);
 }
-$('#subTrk').addEventListener('click', (e) => { const i = e.target.closest('[data-sid]'); if (!i) return; const x = subById(i.dataset.sid); const t = x && toTL(x.clip, x.s); if (t != null) { if (playing) togglePlay(); seek(t + .01); } });
+$('#subTrk').addEventListener('click', (e) => { const i = e.target.closest('[data-sid]'); if (!i) return; const x = subById(i.dataset.sid); const t = x && subTL(x)?.[0]; if (t != null) { if (playing) togglePlay(); seek(t + .01); } });
 // 原聲波形（桌機；聲音解碼後才畫）
 function drawWave() {
   const c = $('#wave'); if (!c || !total || innerWidth < 1024) return;
@@ -2058,7 +2062,7 @@ function wizOpen() {
       ws.innerHTML = head('③ 建議刪剪', '分析停頓與字幕中…');
       sugg = [];
       for (const c of clips) { try { const a = await decode16k(c); for (const g of findSilence(a, c.in, c.out, .8)) if (!c.cuts.some((x) => !x.off && Math.min(x.e, g.e) - Math.max(x.s, g.s) > (g.e - g.s) * .7)) sugg.push({ kind: '停頓', c, s: g.s, e: g.e, on: true, txt: `${(g.e - g.s).toFixed(1)} 秒沒有講話` }); } catch (e) {} }
-      const subs = S.subs.filter((x) => !x.del).sort((a, b) => (toTL(a.clip, a.s) ?? 0) - (toTL(b.clip, b.s) ?? 0));
+      const subs = S.subs.filter((x) => !x.del).sort((a, b) => (subTL(a)?.[0] ?? 0) - (subTL(b)?.[0] ?? 0));
       subs.forEach((x, i) => {
         const t = x.text.replace(/[\s，。！？,.!?、…~～*]/g, '');
         if (t && FILLER.test(t)) sugg.push({ kind: '語助詞', sub: x, on: true, txt: x.text });
@@ -2066,7 +2070,7 @@ function wizOpen() {
       });
       const sec = (g) => (g.sub ? g.sub.e - g.sub.s : g.e - g.s);
       ws.innerHTML = head('③ 建議刪剪', sugg.length ? `找到 ${sugg.length} 個可以刪掉的地方。勾選的會被剪掉，套用後隨時可以按「復原」。重複句預設不刪，請自己判斷。` : '沒有找到明顯的停頓或語助詞，可以直接下一步。') +
-        `<div class="wsug">${sugg.map((g, i) => `<label><input type="checkbox" data-i="${i}"${g.on ? ' checked' : ''}><span><small>${g.sub ? fmt((toTL(g.sub.clip, g.sub.s) ?? 0) / S.speed) : fmt((toTL(g.c.id, g.s) ?? 0) / S.speed)}・${sec(g).toFixed(1)} 秒</small><span class="wtag">${g.kind}</span>${escH(g.txt)}</span></label>`).join('')}</div>
+        `<div class="wsug">${sugg.map((g, i) => `<label><input type="checkbox" data-i="${i}"${g.on ? ' checked' : ''}><span><small>${g.sub ? fmt((subTL(g.sub)?.[0] ?? 0) / S.speed) : fmt((toTL(g.c.id, g.s) ?? 0) / S.speed)}・${sec(g).toFixed(1)} 秒</small><span class="wtag">${g.kind}</span>${escH(g.txt)}</span></label>`).join('')}</div>
         <p class="wnote">規則式建議（不是生成式 AI）：只會建議刪除 0.8 秒以上的停頓、只有語助詞的句子，以及相鄰的重複句；有內容的句子不會被選取。請在套用前確認。</p>
         <div class="wfoot"><button class="btn ghost" data-a="back">上一步</button><button class="btn pri" data-a="apply">${sugg.length ? '套用並下一步' : '下一步'}</button></div>`;
       ws.querySelector('.wsug')?.addEventListener('change', (e) => { const i = e.target.dataset.i; if (i != null) sugg[+i].on = e.target.checked; });
@@ -2099,7 +2103,7 @@ $('#wizBtn').addEventListener('click', () => { if (!clips.length) { warmUp(); $(
 // ---------- 給一鍵成片（auto.js）使用 ----------
 window.HLApp = {
   get S() { return S; }, get clips() { return clips; }, get segs() { return segs; }, get total() { return total; }, get vtotal() { return vtotal; }, get pos() { return pos; }, get playing() { return playing; }, get job() { return job; }, get asrBusy() { return asrBusy; }, set asrBusy(v) { asrBusy = v; }, get musicBuf() { return musicBuf; }, get bgWhy() { return bgWhy; }, get tab() { return tab; },
-  $, clamp, fmt, escH, toast, secTxt, chips, TEMPLATES, MUSIC, IS_MOBILE, WIZ_TPLS, FILLER, jobHooks, lsGet, lsSet, warmUp, rebuild, save, histPush, syncUI, syncTitle, renderClips, renderSubList, renderTpls, setTab, seek, toTL, toSrc, playRange, togglePlay, stopPlay, startPreview, plan, proUsed, needPro,
+  $, clamp, fmt, escH, toast, secTxt, chips, TEMPLATES, MUSIC, IS_MOBILE, WIZ_TPLS, FILLER, jobHooks, lsGet, lsSet, warmUp, rebuild, save, histPush, syncUI, syncTitle, renderClips, renderSubList, renderTpls, setTab, seek, toTL, subTL, toSrc, playRange, togglePlay, stopPlay, startPreview, plan, proUsed, needPro,
   asrMode, setAsrMode, transcribe, decode16k, findSilence, loadMedia, loadScript, loadOpenCC, textFixer, ensureFont, applyTemplate, setMusic, musicBufFor, exportSig, exportJob, benchExport, exportEta, fastSupport, bgAllowed, bgSoon, jobFresh, openExport, resultFile, wizOpen,
 };
 
@@ -2108,5 +2112,5 @@ try { const st = JSON.parse(localStorage.getItem('hl:style') || 'null'); if (st)
 loadOutroImg(); if (MUSIC[S.music.id]) musicBufFor(S.music.id).then((b) => { musicBuf = b; renderAudio(); }).catch(() => {});
 setTab('clips'); syncUI(); setCanvasSize(); renderRecent(); updUndo();
 ctx.fillStyle = '#000'; ctx.fillRect(0, 0, cv.width, cv.height);
-window.__hl = { decode16k, transcribe, exportJob, benchExport, exportSig, inside, mixBlock, voiceChunks, get job() { return job; }, get playing() { return playing; }, get S() { return S; }, get clips() { return clips; }, get segs() { return segs; }, get total() { return total; }, get pos() { return pos; }, get vtotal() { return vtotal; }, get bounds() { return bounds; }, get transCache() { return transCache; }, playRange, seek, findSilence, rebuild };
+window.__hl = { wrap, decode16k, transcribe, exportJob, benchExport, exportSig, inside, mixBlock, voiceChunks, get job() { return job; }, get playing() { return playing; }, get S() { return S; }, get clips() { return clips; }, get segs() { return segs; }, get total() { return total; }, get pos() { return pos; }, get vtotal() { return vtotal; }, get bounds() { return bounds; }, get transCache() { return transCache; }, playRange, seek, findSilence, rebuild };
 })();

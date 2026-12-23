@@ -91,6 +91,7 @@ function wordEnds(cs) { // 每個字後面是不是詞的邊界
   const n = cs.length, b = new Uint8Array(n); b[n - 1] = 1; const t = plain(cs);
   if (!segr || t.length !== n) { b.fill(1); cs.forEach((x, i) => { if (AN.test(x.c) && cs[i + 1] && AN.test(cs[i + 1].c) && !x.sp) b[i] = 0; }); return b; }
   for (const g of segr.segment(t)) b[g.index + g.segment.length - 1] = 1;
+  for (let i = 0; i + 2 < n; i++) if (t[i] === t[i + 2] && (t[i + 1] === '不' || t[i + 1] === '沒') && HAN.test(t[i])) b[i] = b[i + 1] = 0; // 「該不該」「有沒有」不拆開
   return b;
 }
 const BIND = /[的把被在是很不一這那跟和對給從向比讓而或與及最更太將於可能要會想沒有以每第]/, LEAD = /[的了嗎呢吧啊呀喔們地得著過上下裡中個元塊萬億坪年月天次成]/;
