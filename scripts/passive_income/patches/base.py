@@ -9,7 +9,9 @@ set 只能改 SETTABLE 欄位；facts 的 k 與既有相同時取代，否則新
 """
 import copy, glob, importlib, os, re
 SETTABLE = {'summary', 'how', 'income', 'tw', 'minCapital', 'typicalCapital', 'setupHours', 'monthlyHours', 'fixedCosts', 'variableCosts', 'tax', 'law',
-            'financing', 'capexReserve', 'pros', 'cons', 'failures', 'scaleCost', 'steps', 'stress', 'drawdown', 'credibility', 'scenario', 'exit', 'missing'}
+            'financing', 'capexReserve', 'pros', 'cons', 'failures', 'scaleCost', 'steps', 'stress', 'drawdown', 'credibility', 'scenario', 'exit', 'missing', 'upside'}
+# merge=dict(scenario={...})：只改既有試算的部分欄位（不必重寫整份 scenario）
+MERGEABLE = {'tax', 'gross', 'grossBasis', 'grossCalc', 'nhiNote', 'extraDist'}
 TAX_MODELS = {'interest', 'dividend', 'separate', 'rent', 'other', 'business', 'overseas', 'none', 'unknown'}
 LISTS = {'fixedCosts', 'variableCosts', 'pros', 'cons', 'failures', 'steps'}
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -40,7 +42,7 @@ def check_scenario(w, sc, ok):
     errs = []
     need = {'anchored', 'capital', 'capitalItems', 'gross', 'grossBasis', 'grossCalc', 'costs', 'tax', 'nhi', 'nhiNote', 'principalRetained', 'years', 'evidence'}
     if need - set(sc): return [f'{w} scenario 缺 {sorted(need - set(sc))}']
-    if set(sc) - need - {'depreciationIncluded', 'nonCapital', 'dataYears', 'timeLimited', 'note'}: errs.append(f'{w} scenario 未知鍵')
+    if set(sc) - need - {'depreciationIncluded', 'nonCapital', 'dataYears', 'timeLimited', 'note', 'extraDist'}: errs.append(f'{w} scenario 未知鍵')
     if not sc['capital'] > 0 or sum(x[1] for x in sc['capitalItems']) != sc['capital']: errs.append(f'{w} 資本項目合計不等於 capital')
     if not sc['gross'] > 0: errs.append(f'{w} gross 須大於 0')
     prod = 1
@@ -62,6 +64,18 @@ def check_scenario(w, sc, ok):
     return errs
 
 
+def check_scenario_rules(w, sc):
+    """跨頁共用的試算規則（舊資料與 merge 後都檢查）。"""
+    errs = []
+    t = sc.get('tax') or {}
+    # 配息型：主要數字只能用股利或利息支撐的部分；賣股價差、平準金放 extraDist 另外顯示（價格下跌讓配息率變高，不得讓項目往前排）
+    if t.get('model') == 'dividend' and t.get('taxableShare', 1) < 1: errs.append(f'{w} 配息含非股利來源（taxableShare<1）：gross 只能放股利支撐的部分，其餘放 extraDist')
+    ex = sc.get('extraDist')
+    if ex is not None and not (isinstance(ex, dict) and ex.get('v', 0) > 0 and ex.get('label')): errs.append(f'{w} extraDist 須為 dict(v>0, label)')
+    if t.get('savingsDeduction') and t.get('model') != 'interest': errs.append(f'{w} savingsDeduction 只適用存款利息')
+    return errs
+
+
 def check(n, m, ids, known_src):
     errs = []
     for k, v in m.SOURCES.items():
@@ -70,7 +84,20 @@ def check(n, m, ids, known_src):
     ok = set(known_src) | set(m.SOURCES)
     for eid, p in m.PATCH.items():
         if eid not in ids: errs.append(f'{n} 未知研究頁 {eid}')
-        if set(p) - {'set', 'facts', 'sources', 'faq', 'faqDrop', 'note'}: errs.append(f'{n}/{eid} 未知鍵 {set(p)}')
+        if set(p) - {'set', 'merge', 'facts', 'sources', 'faq', 'faqDrop', 'note'}: errs.append(f'{n}/{eid} 未知鍵 {set(p)}')
+        mg = p.get('merge', {})
+        if set(mg) - {'scenario'} or set(mg.get('scenario', {})) - MERGEABLE: errs.append(f'{n}/{eid} merge 只能改 scenario 的 {sorted(MERGEABLE)}')
+        if eid in ids and mg.get('scenario'):
+            base_sc = ids[eid].get('scenario')
+            if not base_sc: errs.append(f'{n}/{eid} merge 需要既有試算')
+            new = dict(base_sc or {}, **mg['scenario'])
+            if 'grossCalc' in mg['scenario'] or 'gross' in mg['scenario']:
+                prod = 1
+                for lab, x in new.get('grossCalc', []): prod *= x
+                if not new.get('grossCalc') or abs(prod - new['gross']) > max(1, new['gross'] * 0.001): errs.append(f'{n}/{eid} merge 後 grossCalc 相乘 {prod} 不等於 gross {new.get("gross")}')
+            errs += check_scenario_rules(f'{n}/{eid}', new)
+        up = p.get('set', {}).get('upside')
+        if up is not None and not (isinstance(up, dict) and up.get('gross', 0) > 0 and up.get('label') and up.get('src') in (set(known_src) | set(m.SOURCES))): errs.append(f'{n}/{eid} upside 須為 dict(gross>0, label, src)')
         if not p.get('note'): errs.append(f'{n}/{eid} 缺 note')
         for f, v in p.get('set', {}).items():
             if f not in SETTABLE: errs.append(f'{n}/{eid} 不可設定欄位 {f}')
@@ -104,6 +131,7 @@ def apply(entries, known_src):
         for eid, p in m.PATCH.items():
             e = E[eid]
             e.update(p.get('set', {}))
+            if p.get('merge', {}).get('scenario'): e['scenario'] = dict(e['scenario'], **p['merge']['scenario'])
             if p.get('set', {}).get('scenario') and e.get('status') == '資料不足': del e['status']  # 由 build_data 依試算重新判定
             for (k, v, src, date) in p.get('facts', []):
                 new = dict(k=k, v=v, src=src, date=date)
@@ -119,5 +147,7 @@ def apply(entries, known_src):
             e['faq'] = list(e.get('faq', [])) + [list(q) for q in p.get('faq', [])]
             e['updated'] = m.D
             e.setdefault('changes', []).append(dict(date=m.D, note=p['note']))
+    for e in entries:
+        if e.get('scenario'): errs += check_scenario_rules(e['id'], e['scenario'])
     assert not errs, '\n'.join(errs)
     return entries

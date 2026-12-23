@@ -4,6 +4,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[3]
 D = ROOT / 'src/data/passive_income'
 DOCS = ROOT / 'docs/passive-income'
 DIST = pathlib.Path('/home/claude/build/dist/passive-income')
+if not DIST.exists(): DIST = ROOT / 'dist' / 'passive-income'  # 沒有舊的建置目錄時，讀 repo 內的 dist
 def load(n): return json.load(open(D / n, encoding='utf-8'))
 def page_text(slug):
     """研究頁正文字數（去標籤、去 script/style、去導覽）。沒有建置產物時回傳 None（記為未測）。"""

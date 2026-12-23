@@ -1,0 +1,10 @@
+---
+// 內部頁移出公開網站後的佔位頁：網址保留（不 404），內容不對外。內部人員在本機用 PI_INTERNAL=1 npm run dev 或 PI_INTERNAL=1 npm run build 檢視。
+import PiShell from './PiShell.astro';
+interface Props { title: string }
+const { title } = Astro.props;
+---
+<PiShell title={`${title}（內部）`} description="這是被動收入研究所的內部頁面，不對外開放。" active="" noindex>
+  <header class="pagehead"><span class="eyebrow">Internal</span><h1>{title}</h1>
+    <p class="lead">這是內部工作頁，已移出公開網站。研究內容請看<a href="/passive-income/library/">收入大全</a>。</p></header>
+</PiShell>

@@ -65,7 +65,7 @@ const catName = Object.fromEntries([...cats.map((c) => [c.id, c.name]), ['activa
   <script>
     import { favs, toggleFav, cmps, toggleCmp, setCmp } from '../../lib/pi-store';
     import { fmtMoney } from '../../lib/pi-calc.mjs';
-    import { norm, terms as sterms, matches } from '../../lib/pi-search.mjs';
+    import { norm, terms as sterms, matches, isFinQuery } from '../../lib/pi-search.mjs';
     const D = JSON.parse(document.getElementById('pi-items')!.textContent!);
     const $ = (id: string) => document.getElementById(id)!;
     const ff = $('ff') as HTMLFormElement, qi = $('q') as HTMLInputElement, sortSel = $('sort') as HTMLSelectElement;
@@ -75,7 +75,6 @@ const catName = Object.fromEntries([...cats.map((c) => [c.id, c.name]), ['activa
     if (P.get('sort')) sortSel.value = P.get('sort')!;
     let view = P.get('view') === 'table' ? 'table' : 'card';
     const esc = (s: any) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
-    const FIN = /質押|質借|借款|貸款|增貸|以房養老|保單借|融資|售後回租|不限用途/;
     const terms = (q: string) => sterms(q, D.syn);
     const isInc = (n: string) => ['inv', 'rent', 'op'].includes(n);
     const href = (x: any) => x.entry ? `${D.base}${x.entry}/` : x.act ? `${D.base}activation/#${x.act}` : `${D.base}category/${x.cat}/#${x.id}`;
@@ -98,7 +97,7 @@ const catName = Object.fromEntries([...cats.map((c) => [c.id, c.name]), ['activa
     function render(keep = false) {
       if (!keep) limit = 24;
       const f = Object.fromEntries(new FormData(ff)) as Record<string, string>;
-      const T = terms(qi.value), fin = FIN.test(qi.value);
+      const T = terms(qi.value), fin = isFinQuery(qi.value);
       $('finbanner').hidden = !fin;
       $('numnote').hidden = !['cap', 'hours', 'risk', 'liq', 'rci', 'passive'].some((k) => f[k]);
       let L = D.items.filter((x: any) => {

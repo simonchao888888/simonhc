@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+import re
 """產生 src/data/passive_income/*.json（被動收入研究所資料庫）。
 資料本體寫在 entries_a/b/c.py 與 sources.py；本程式只做整併與基本驗證。
 用法：python3 scripts/passive_income/build_data.py
@@ -134,6 +135,12 @@ def main():
         if not f_: errs.append(f"market {r['id']}: 找不到研究 {r['entry']} 的事實「{r['fact']}」"); continue
         num_ok = r['num'] is None or (str(r['num']).rstrip('0').rstrip('.') in f_['v'].replace(',', '')) or (f"{r['num']:,}" in f_['v'])
         if not num_ok: errs.append(f"market {r['id']}: 數值 {r['num']} 不在事實「{f_['v']}」中")
+        # 同一指標全站一致：行情文字裡的每個數字都要出現在研究頁事實中，而且第一個百分比要相同（避免舊股價算的配息率和研究頁並存）
+        fv = f_['v'].replace(',', '')
+        miss = [x for x in re.findall(r'\d+(?:\.\d+)?', r['value'].replace(',', '')) if x not in fv]
+        if miss: errs.append(f"market {r['id']}: 行情文字的數字 {miss} 不在研究頁事實「{f_['v']}」中")
+        p1, p2 = re.findall(r'(\d+(?:\.\d+)?)\s*%', r['value']), re.findall(r'(\d+(?:\.\d+)?)\s*%', fv)
+        if p1 and p2 and p1[0] != p2[0]: errs.append(f"market {r['id']}: 行情 {p1[0]}% 與研究頁 {p2[0]}% 不一致")
         src_ = SOURCES[f_['src']]
         market.append(dict(r, src=f_['src'], srcTitle=src_['t'], url=src_['u'], grade=src_['g'], date=f_['date'], fetched=next((x['accessed'] for x in srcs if x['id'] == f_['src']), VERIFIED)))
     cases_out = []

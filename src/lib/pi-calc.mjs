@@ -10,6 +10,8 @@ export const TAX_BRACKETS_115 = [[610000, 0.05], [1380000, 0.12], [2770000, 0.2]
 export const NHI_RATE = 0.0211, NHI_THRESHOLD = 20000, NHI_CAP = 10000000;
 export const DIV_CREDIT_RATE = 0.085, DIV_CREDIT_CAP = 80000, DIV_SEPARATE_RATE = 0.28;
 export const RENT_EXPENSE = 0.43;
+// 儲蓄投資特別扣除額（所得稅法第 17 條）：全戶金融機構存款利息合計 27 萬元內可全數扣除；郵局存簿免稅利息、分離課稅的票券與債券利息不適用
+export const SAVINGS_DEDUCTION = 270000;
 // 比較基準：可更新（src/data/passive_income/benchmark.json 同步此值，測試會檢查兩者一致）
 export const BENCHMARK = { rate: 0.01825, text: '1.825%', label: '臺灣銀行一年期定存固定利率', date: '2026-12-21', src: 'p38-bigmedia-bot-1221' };
 export const RISK_FREE = BENCHMARK.rate;
@@ -39,10 +41,11 @@ export function recoveredCapital(sc) {
 }
 
 /** 所得稅估算（年）。回傳 null 代表稅制待查證，不估。 */
-export function taxOf(sc, netPre, m = DEFAULT_MARGINAL) {
+export function taxOf(sc, netPre, m = DEFAULT_MARGINAL, savingsLeft = SAVINGS_DEDUCTION) {
   const t = sc.tax || { model: 'unknown' };
   switch (t.model) {
-    case 'interest': return Math.max(0, netPre) * m; // 未扣儲蓄投資特別扣除額 27 萬（偏保守）
+    // 存款利息（savingsDeduction）：利息所得是毛利息，先扣全戶尚未用掉的 27 萬儲蓄投資特別扣除額；其他利息（民間借貸、P2P）不適用
+    case 'interest': return t.savingsDeduction ? Math.max(0, sc.gross - Math.max(0, savingsLeft)) * m : Math.max(0, netPre) * m;
     case 'dividend': { const g = sc.gross * (t.taxableShare ?? 1); return g * m - Math.min(g * DIV_CREDIT_RATE, DIV_CREDIT_CAP); } // 合併計稅，可能為負（退稅）
     case 'separate': return sc.gross * t.rate; // 分離課稅
     case 'rent': return Math.max(0, t.monthlyRent - (t.exempt || 0)) * t.months * (1 - t.expenseRate) * m;
@@ -72,7 +75,7 @@ export function metrics(entry, opts = {}) {
   if (!sc) { out.cqi = null; out.cqiReason = '關鍵數據不足，暫不試算'; return out; }
   const ct = costTotals(sc);
   const netPre = sc.gross - ct.total;
-  const tax = taxOf(sc, netPre, m);
+  const tax = taxOf(sc, netPre, m, opts.savingsLeft ?? SAVINGS_DEDUCTION);
   const nhiBase = sc.tax?.model === 'dividend' ? sc.gross * (sc.tax.taxableShare ?? 1) : sc.gross;
   const nhi = sc.nhi ? Math.min(nhiBase, NHI_CAP) * NHI_RATE : 0;
   const netAfter = tax == null ? null : netPre - tax - nhi;
@@ -274,11 +277,11 @@ const pmt = (rate, n, pv) => (rate === 0 ? pv / n : (pv * rate) / (1 - Math.pow(
 export const CALCS = {
   deposit: {
     title: '存款利息計算機', nature: 'inv', desc: '定存與活儲：利息要扣所得稅；單次利息達 2 萬元另扣 2.11% 補充保費。實質報酬要再扣通膨。',
-    inputs: [['principal', '存款金額', 1000000, 10000, '元', 10000, 50000000], ['rate', '年利率', 1.7, 0.05, '%', 0, 5], ['payouts', '每年領息次數', 12, 1, '次', 1, 12], ['marginal', '邊際稅率（未計 27 萬儲蓄投資特別扣除）', 12, 1, '%', 0, 40], ['cpi', '通膨率', 2, 0.1, '%', 0, 6]],
+    inputs: [['principal', '存款金額', 1000000, 10000, '元', 10000, 50000000], ['rate', '年利率', 1.7, 0.05, '%', 0, 5], ['payouts', '每年領息次數', 12, 1, '次', 1, 12], ['marginal', '邊際稅率', 12, 1, '%', 0, 40], ['used', '全戶今年其他存款利息（已用掉的 27 萬扣除額；用完填 270000）', 0, 10000, '元', 0, 1000000], ['cpi', '通膨率', 2, 0.1, '%', 0, 6]],
     driver: ['rate', 1, '利率'],
-    formula: ['年利息 = 存款 × 年利率', '所得稅 = 利息 × 邊際稅率（未扣儲蓄投資特別扣除額，偏保守）', '補充保費 = 單次利息 ≥ 2 萬時 × 2.11%', '實質收益 ≈ 稅後利息 − 存款 × 通膨率'],
+    formula: ['年利息 = 存款 × 年利率', '所得稅 = max(0, 利息 − 剩餘儲蓄投資特別扣除額) × 邊際稅率；剩餘扣除額 = 27 萬 − 全戶其他存款利息', '補充保費 = 單次利息 ≥ 2 萬時 × 2.11%', '實質收益 ≈ 稅後利息 − 存款 × 通膨率'],
     run: (p) => {
-      const inc = p.principal * p.rate / 100, tax = inc * p.marginal / 100, per = inc / p.payouts, nhi = per >= NHI_THRESHOLD ? Math.min(per, NHI_CAP) * NHI_RATE * p.payouts : 0, net = inc - tax - nhi, real = net - p.principal * p.cpi / 100;
+      const inc = p.principal * p.rate / 100, tax = Math.max(0, inc - Math.max(0, SAVINGS_DEDUCTION - (p.used || 0))) * p.marginal / 100, per = inc / p.payouts, nhi = per >= NHI_THRESHOLD ? Math.min(per, NHI_CAP) * NHI_RATE * p.payouts : 0, net = inc - tax - nhi, real = net - p.principal * p.cpi / 100;
       return [R('年利息（稅前）', inc), R('所得稅', -tax, 'money', 'tax'), R('補充保費', -nhi, 'money', 'tax'), R('稅後利息', net), R('扣通膨後實質收益', real, 'money', real >= 0 ? 'income' : 'warn'), R('稅後收益率', net / p.principal, 'pct')];
     },
     std: (p, rows) => ({ rev: rows[0].v, op: rows[3].v, econ: rows[4].v, prin: null }),
@@ -671,9 +674,11 @@ export const CALCS = {
 };
 
 /** 試算器情境：主要變數 −20%／基準／+20%（方向依變數對結果的影響） */
-export function calcScenarios(id, p) {
+export function calcScenarios(id, p, ratios = null) {
   const c = CALCS[id], [k, dir] = c.driver, f = (m) => { const q = { ...p, [k]: p[k] * m }; return c.std(q, c.run(q)); };
   if (!p[k]) return [{ k: 'base', label: '基準', ...c.std(p, c.run(p)) }];
+  // 研究頁帶入同一份悲觀／樂觀情境（scenarios() 的收入倍數），互動試算與下方文字才會一致；只用在收入型的主要變數
+  if (ratios && dir > 0) return [{ k: 'bear', label: `悲觀（${ratios.bearLabel}）`, ...f(ratios.bear) }, { k: 'base', label: '基準', ...c.std(p, c.run(p)) }, { k: 'bull', label: `樂觀（${ratios.bullLabel}）`, ...f(ratios.bull) }];
   return [{ k: 'bear', label: `悲觀（${c.driver[2]} ${dir > 0 ? '−' : '+'}20%）`, ...f(dir > 0 ? 0.8 : 1.2) }, { k: 'base', label: '基準', ...c.std(p, c.run(p)) }, { k: 'bull', label: `樂觀（${c.driver[2]} ${dir > 0 ? '+' : '−'}20%）`, ...f(dir > 0 ? 1.2 : 0.8) }];
 }
 
@@ -711,13 +716,14 @@ export function perMillion(e, m) {
   const afterTax = m.netAfter != null;
   const net = afterTax ? m.netAfter : m.netPre;
   const econ = net - (m.depr || 0);
-  return { year: (net / sc.capital) * 1e6, month: (net / sc.capital) * 1e6 / 12, econYear: (econ / sc.capital) * 1e6, afterTax, minCapital: e.minCapital?.v ?? null, capital: sc.capital, retained: !!sc.principalRetained };
+  // 主要數字＝扣掉本金回收（折舊）後的淨收益；cashYear 是未扣本金回收的帳面現金流，只當註記
+  return { year: (econ / sc.capital) * 1e6, month: (econ / sc.capital) * 1e6 / 12, econYear: (econ / sc.capital) * 1e6, cashYear: (net / sc.capital) * 1e6, afterTax, minCapital: e.minCapital?.v ?? null, capital: sc.capital, retained: !!sc.principalRetained };
 }
 /** 依使用者本金換算（線性換算只在「最低資金門檻以上」才顯示；低於門檻回傳 below=true） */
 export function scaleToCapital(pm, capital) {
   if (!pm) return null;
   const below = pm.minCapital != null && capital < pm.minCapital;
-  return { below, year: (pm.year * capital) / 1e6, month: (pm.month * capital) / 1e6, econYear: (pm.econYear * capital) / 1e6 };
+  return { below, year: (pm.year * capital) / 1e6, month: (pm.month * capital) / 1e6, econYear: (pm.econYear * capital) / 1e6, cashYear: (pm.cashYear * capital) / 1e6 };
 }
 
 /** 反向財務自由規劃：目標月收入 → 所需資產（現金收益率法 vs 可持續提領率法）、累積路徑與中斷壓力 */
