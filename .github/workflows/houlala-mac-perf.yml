@@ -4,7 +4,7 @@
 # ios＝iPhone 模擬器的 Safari（模擬器的編碼器沒有回應，只能找匯出以外的錯誤，速度不能代表真機）
 # bench＝不做成片，只比較 Safari、Chrome 各種畫法的匯出速度
 # diag＝在 Safari 逐項診斷匯出：每種畫布能不能讀、三種畫法的錯誤、成片解碼回來的截圖與聲音對齊（結果都印在記錄裡）
-# os：排不到 macos-15 時可改用 macos-14、macos-15-intel、macos-26
+# os：排不到 macos-15 時可改用 macos-26、macos-15-intel（Intel 主機沒有顯示卡與硬體編碼器，Safari 匯出不能用）
 name: Houlala Mac 量時間
 on:
   workflow_dispatch:
