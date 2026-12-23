@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-26",
+ "updated": "2026-12-23",
  "images": [
   {
    "id": "hero-hsinchu",
@@ -1217,6 +1217,91 @@
     1600
    ],
    "path": "/img/guanghua-ifg",
+   "avif": true
+  },
+  {
+   "id": "cand1",
+   "title": "cand1",
+   "place": null,
+   "dist": "北區",
+   "area": "金雅",
+   "cat": "城市景觀",
+   "author": "Tbatb",
+   "source": "https://commons.wikimedia.org/wiki/File:View_from_the_North_Bank_of_Touqian_River_in_Zhubei_toward_Hsinchu_City.jpg",
+   "origin": "Wikimedia Commons",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "date": "2020-10-27",
+   "real": true,
+   "illustration": false,
+   "limits": "依授權條款標示作者與授權；CC BY-SA 改作須同授權",
+   "alt": "cand1",
+   "w": 4032,
+   "h": 3024,
+   "ratio": 1.3333,
+   "pos": "50% 50%",
+   "widths": [
+    480,
+    960,
+    1600
+   ],
+   "path": "/img/cand1",
+   "avif": true
+  },
+  {
+   "id": "cand2",
+   "title": "cand2",
+   "place": null,
+   "dist": "北區",
+   "area": "金雅",
+   "cat": "城市景觀",
+   "author": "Tbatb",
+   "source": "https://commons.wikimedia.org/wiki/File:View_of_Touqian_River_toward_western_part_of_Hsinchu.jpg",
+   "origin": "Wikimedia Commons",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "date": "2020-10-27",
+   "real": true,
+   "illustration": false,
+   "limits": "依授權條款標示作者與授權；CC BY-SA 改作須同授權",
+   "alt": "cand2",
+   "w": 4032,
+   "h": 3024,
+   "ratio": 1.3333,
+   "pos": "50% 50%",
+   "widths": [
+    480,
+    960,
+    1600
+   ],
+   "path": "/img/cand2",
+   "avif": true
+  },
+  {
+   "id": "cand3",
+   "title": "cand3",
+   "place": null,
+   "dist": "北區",
+   "area": "金雅",
+   "cat": "城市景觀",
+   "author": "TDCKW",
+   "source": "https://commons.wikimedia.org/wiki/File:TRA_Local_Train_EMU800_running_on_Touqian_River_Bridge_%E5%8F%B0%E9%90%B5%E9%A0%AD%E5%89%8D%E6%BA%AA%E6%A9%8B.jpg",
+   "origin": "Wikimedia Commons",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "date": "2018-10-21",
+   "real": true,
+   "illustration": false,
+   "limits": "依授權條款標示作者與授權；CC BY-SA 改作須同授權",
+   "alt": "cand3",
+   "w": 640,
+   "h": 427,
+   "ratio": 1.4988,
+   "pos": "50% 50%",
+   "widths": [
+    480
+   ],
+   "path": "/img/cand3",
    "avif": true
   }
  ],
