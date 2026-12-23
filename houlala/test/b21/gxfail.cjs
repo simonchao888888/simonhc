@@ -33,6 +33,11 @@ main(async () => {
       const pf = HLApp.gxProof; await pf(360); on = 1; const j = await HLApp.exportJob(360, {}); return { st: j.state, why: j.why, path: j.path, ls: localStorage['hl:path'] };
     }); ok(r.st === 'done' && r.path === 'g' && r.ls === 'g', `一般畫布突然讀不到：自動改用顯示卡做完，之後也用它（${r.path}／${r.ls}） ${r.why || ''}`); await b.close();
   }
+  { // 一般畫布讀不到，顯示卡畫出來又不對：沒有能用的畫法了，要說清楚並改提供即時錄製，不是只叫人「再試一次」
+    const { b, p } = await open(); await p.setInputFiles('#file', flat(8, 'none')); await p.waitForFunction(() => HLApp.vtotal > 7);
+    const r = await p.evaluate(async () => { const S = HLApp.S; HLApp.applyTemplate('house', true); S.outro.on = false; HLApp.rebuild(); await HLApp.loadMedia(); localStorage['hl:path'] = 'd'; await HLApp.gxProof(360); const g = HLGL.mix(), G = g.canvas, V = window.VideoFrame; g.video = () => {}; window.VideoFrame = new Proxy(V, { construct(T, [src, o]) { if (src?.getContext && src !== G) throw new DOMException('Canvas has no frame', 'InvalidStateError'); return new T(src, o); } }); const j = await HLApp.exportJob(360, {}); return [j.state, j.why, !!j.error?.unsupported]; });
+    ok(r[0] === 'fail' && r[2] && /讀不到畫面內容/.test(r[1]), `所有畫法都不能用：${r[1]}（提供即時錄製 ${r[2]}）`); await b.close();
+  }
   { // 顯示卡整個重來一次之後，濾鏡和合成都要能再建立
     const { b, p } = await open(); const r = await p.evaluate(async () => { const c = new OffscreenCanvas(64, 64); c.getContext('2d').fillRect(0, 0, 64, 64); const k = { b: 1.1, c: 1, s: 1, sep: 0 }, a = !!HLGL.draw(c, 64, 64, k), g = HLGL.mix(); HLGL.draw(c, 64, 64, k).getContext('webgl').getExtension('WEBGL_lose_context').loseContext(); g.gl.getExtension('WEBGL_lose_context').loseContext(); await new Promise((r) => setTimeout(r, 1300)); return [a, !!HLGL.draw(c, 64, 64, k), !!HLGL.mix(), HLGL.mix() !== g]; });
     ok(r.every(Boolean), '顯示卡重來之後：濾鏡和合成都重新建立成功 ' + r.join('／')); await b.close();

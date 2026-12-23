@@ -1316,7 +1316,7 @@ const OACx = window.OfflineAudioContext || window.webkitOfflineAudioContext;
 const scripts = new Map();
 const loadScript = (src) => { if (!scripts.has(src)) scripts.set(src, new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = src; sc.onload = () => res(); sc.onerror = () => { scripts.delete(src); sc.remove(); rej(new Error('載入失敗：' + src)); }; document.head.appendChild(sc); })); return scripts.get(src); };
 // 讀影片索引、抽聲音、逐格解碼用的程式（第一次用到才載入）
-const loadMedia = () => loadScript('vendor/mp4box.min.js').then(() => Promise.all([loadScript('vdec.js?v=3'), loadScript('aac.js?v=4')]));
+const loadMedia = () => loadScript('vendor/mp4box.min.js').then(() => Promise.all([loadScript('vdec.js?v=7'), loadScript('aac.js?v=5')]));
 const lsGet = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } }, lsSet = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} };
 const decCtx = new Map();
 function decodeAB(buf, rate = 48000) { let oc = decCtx.get(rate); if (!oc) decCtx.set(rate, oc = new OACx(1, 1, rate)); return new Promise((res, rej) => { const p = oc.decodeAudioData(buf, res, rej); if (p && p.then) p.then(res, rej); }); }
@@ -1350,15 +1350,17 @@ async function findFaces(c, signal) {
   } catch (e) { console.warn('找臉', e.message || e); return (c.face = []); }
   return (c.face = out.length * 3 >= n ? out : []); // 大部分畫面都沒有臉，就不要跟著零星的誤判移動
 }
+// 這個瀏覽器解碼 AAC 時會自己丟掉開頭多少（Safari 約 44 毫秒，其他瀏覽器 0）：不補回來，字幕、剪接點、成片聲音全部會偏早
+const adtsLead = (rate) => HLAAC.lead(rate, (b) => decodeAB(b, rate));
 async function decode16k0(c, onProgress) {
   let out = null;
   if (await noAudioTrack(c)) throw Object.assign(new Error('這支影片沒有聲音'), { silent: true });
   try {
     const chunks = await aacChunks(c, (p) => onProgress(p * .4));
     if (chunks && chunks.length) {
-      out = new Float32Array(Math.ceil((c.dur + 1) * 16000)); let next = 0, n = 0;
+      out = new Float32Array(Math.ceil((c.dur + 1) * 16000)); let next = 0, n = 0; const lead = await adtsLead(OK16 ? 16000 : 44100);
       const run = async () => { while (next < chunks.length) {
-        const ch = chunks[next++], pcm = await pcm16(() => ch.blob.arrayBuffer()); let at = Math.round(ch.t0 * 16000), from = Math.round(ch.pre * 16000); if (at < 0) { from -= at; at = 0; }
+        const ch = chunks[next++], pcm = await pcm16(() => ch.blob.arrayBuffer()); let at = Math.round(ch.t0 * 16000), from = Math.round((ch.pre - lead) * 16000); if (from < 0) { at -= from; from = 0; } if (at < 0) { from -= at; at = 0; }
         if (at < out.length && from < pcm.length) out.set(pcm.subarray(from, from + out.length - at), at); onProgress(.4 + .6 * ++n / chunks.length);
       } };
       await Promise.all(Array.from({ length: Math.min(4, chunks.length) }, run));
@@ -1863,23 +1865,45 @@ function exportSig() {
   const { gapMin, model, modelPicked, asrWords, qPicked, auto, ...o } = S;
   return JSON.stringify([o, plan().pro, clips.map((c) => [c.key, c.in, c.out, c.cuts.filter((x) => !x.off).map((x) => [x.s, x.e]), ...(S.pk.on ? [c.vg || 1, c.face || 0] : [])])]);
 }
-const encCaps = new Map();
-async function encConfig(W, H, q) {
-  const k = W + 'x' + H; if (encCaps.has(k)) return encCaps.get(k);
-  for (const hw of ['prefer-hardware', 'no-preference']) for (const codec of ['avc1.640028', 'avc1.4d0028', 'avc1.42E028', 'avc1.640033']) {
-    const c = { codec, width: W, height: H, bitrate: q >= 1080 ? 8e6 : q >= 720 ? 5e6 : 3.2e6, framerate: FPS, hardwareAcceleration: hw, avc: { format: 'avc' } };
-    try { if ((await VideoEncoder.isConfigSupported(c)).supported) { encCaps.set(k, c); return c; } } catch (e) {}
-  }
-  return null;
+/* 挑 H.264 設定。不能只問瀏覽器「支不支援」：iPhone 的 Safari 說支援 High、Main，實際上一格都不吐、永遠卡住（iOS 26.2、26.5 模擬器實測），成片會退回「影片多長等多久」。
+   所以 Safari 核心（iPhone 上所有瀏覽器都是）直接從 Baseline 開始；而且不管哪一種，都先用幾格真的編一次，順利吐出資料才用。每種尺寸測一次就記在這台裝置 */
+const WK = /apple/i.test(navigator.vendor || '');
+const encCaps = new Map(), encBad = new Set(), encWhy = new Map(), encKey = (c) => `${c.codec} ${c.hardwareAcceleration} ${c.latencyMode || ''}`, encMem = () => { try { return JSON.parse(lsGet('hl:enc')) || {}; } catch (e) { return {}; } };
+async function encTry(c, lim = 2500, N = 24) {
+  let out = 0, err = null, base = null, e = null, act = performance.now(), naps = 0;
+  // 主執行緒忙的時候不算：時間到了、而且真的讓出去等過很多次都沒有動靜，才算卡住
+  const wait = async (ok) => { naps = 0; act = performance.now(); let n = out; while (!ok() && !err) { await new Promise((r) => setTimeout(r, 3)); if (out !== n) { n = out; naps = 0; act = performance.now(); } if (++naps > 80 && performance.now() - act > lim) return false; } return !err; };
+  try { base = new VideoFrame(new Uint8Array(c.width * c.height * 4).fill(128), { format: 'RGBA', codedWidth: c.width, codedHeight: c.height, timestamp: 0 }); } catch (x) { return 'skip'; } // 這個瀏覽器不能這樣測，就照它說的
+  try {
+    e = new VideoEncoder({ output: () => out++, error: (x) => { err = x; } }); e.configure(c);
+    for (let i = 0; i < N && !err; i++) { const f = new VideoFrame(base, { timestamp: Math.round(i * 1e6 / FPS) }); e.encode(f, { keyFrame: !i }); f.close(); if (e.encodeQueueSize > 8 && !await wait(() => e.encodeQueueSize <= 8)) return err ? 'err' : 'hang'; }
+    let end = 0; e.flush().then(() => { end = 1; }, (x) => { err = err || x; }); return await wait(() => end) ? (out === N ? 'ok' : 'err') : err ? 'err' : 'hang';
+  } catch (x) { return 'err'; } finally { base.close(); try { if (e && e.state !== 'closed') e.close(); } catch (x) {} }
 }
+async function pickEnc(W, H, q, k) {
+  const mem = encMem(), old = mem[k], all = [], keep = (c) => { encBad.delete(k + encKey(c)); if (!c.latencyMode) lsSet('hl:enc', JSON.stringify({ ...encMem(), [k]: encKey(c) })); return c; }; let bad = 0, hung = null; // 即時模式在 Safari 會漏格（300 格少 33 格），只當次使用，下次重新挑
+  const HW = ['prefer-hardware', 'no-preference'], add = (codec, hw, latencyMode) => { const base = /^avc1\.42/.test(codec); all.push({ codec, width: W, height: H, bitrate: Math.round((q >= 1080 ? 8e6 : q >= 720 ? 5e6 : 3.2e6) * (base ? 1.15 : 1)), framerate: FPS, hardwareAcceleration: hw, ...(latencyMode ? { latencyMode } : {}), avc: { format: 'avc' } }); };
+  if (WK) { HW.forEach((h) => add('avc1.42E028', h)); add('avc1.42E028', HW[0], 'realtime'); } // Baseline 壓縮效率差一點，位元率多給 15%
+  for (const h of HW) for (const c of ['avc1.640028', ...(WK ? [] : ['avc1.42E028']), 'avc1.4d0028', 'avc1.640033']) add(c, h);
+  for (const c of old ? [...all.filter((x) => encKey(x) === old), ...all] : all) {
+    if (encBad.has(k + encKey(c))) { bad ||= 1; continue; } let sup = false; try { sup = (await VideoEncoder.isConfigSupported(c)).supported; } catch (e) {} if (!sup) continue;
+    if (encKey(c) === old) return c; const r = await encTry(c, WK && /^avc1\.42/.test(c.codec) ? 6000 : 2500); if (r === 'skip') return c; // 編碼器剛啟動時第一格可能要好幾秒（iPhone 模擬器實測超過 2 秒）
+    if (r === 'ok') return keep(c); if (r === 'hang') hung ||= c; encBad.add(k + encKey(c)); console.warn('H.264 設定不能用，換下一種', encKey(c), k, r); if (++bad > 3) break;
+  }
+  if (hung && await encTry(hung, 9000) === 'ok') return keep(hung); // 也可能只是裝置太忙：放棄之前，第一種設定再多等一會兒
+  if (bad) encWhy.set(k, '這台裝置的影片編碼器沒有回應'); return null;
+}
+function encConfig(W, H, q) { const k = W + 'x' + H; if (!encCaps.has(k)) encCaps.set(k, pickEnc(W, H, q, k)); return encCaps.get(k); }
+// 正式匯出時還是卡住：這個設定之後不再用，重新挑一種
+function encDrop(c) { const k = c.width + 'x' + c.height, m = encMem(); encBad.add(k + encKey(c)); encCaps.delete(k); delete m[k]; lsSet('hl:enc', JSON.stringify(m)); }
 // 這組影片能不能逐格處理；不行時說明原因（只有這種情況才用即時錄製）
 let deadWhy = '', stall = 0; // 這次開啟頁面後，影片編碼器或解碼器曾經完全沒有回應（stall：試跑時就沒有回應，正式匯出時少等一點）
 async function fastSupport(q = S.q) {
   if (/[?&]realtime=1/.test(location.search)) return { ok: false, why: '測試：強制即時錄製' };
   if (typeof VideoEncoder === 'undefined' || typeof VideoFrame === 'undefined' || typeof VideoDecoder === 'undefined' || !OACx) return { ok: false, why: '這個瀏覽器版本不支援逐格匯出' };
-  try { await Promise.all([loadMedia(), loadScript('vendor/mp4-muxer.min.js')]); } catch (e) { return { ok: false, why: e.message }; } warmAac();
+  try { await Promise.all([loadMedia(), loadScript('vendor/mp4-muxer.min.js?v=2')]); } catch (e) { return { ok: false, why: e.message }; } warmAac();
   if (deadWhy) return { ok: false, why: deadWhy };
-  const [W, H] = outSize(q), vcfg = await encConfig(W, H, q); if (!vcfg) return { ok: false, why: '這台裝置沒有 H.264 編碼器' };
+  const [W, H] = outSize(q), vcfg = await encConfig(W, H, q); if (!vcfg) return { ok: false, why: encWhy.get(W + 'x' + H) || '這台裝置沒有 H.264 編碼器' };
   for (const c of clips) {
     if (!c.vd) { try { c.vd = await HLVD.open(c.file); } catch (e) { c.vd = null; } }
     if (!c.vd) return { ok: false, why: `「${c.name}」的格式無法逐格解碼` };
@@ -1890,7 +1914,8 @@ async function fastSupport(q = S.q) {
 const pcmCache = new Map();
 async function voiceChunks(c) {
   let ch = null; try { ch = await aacChunks(c); } catch (e) { console.warn('抽取聲音軌失敗，改用整檔解碼', e); }
-  if (ch && ch.length) return ch.map((x, i) => ({ key: c.url + '#' + i, t0: x.t0, pre: x.pre, dur: x.dur, get: async () => decodeAB(await x.blob.arrayBuffer(), 48000) }));
+  const lead = ch && ch.length ? await adtsLead(48000) : 0;
+  if (ch && ch.length) return ch.map((x, i) => ({ key: c.url + '#' + i, t0: x.t0, pre: x.pre - lead, dur: x.dur, get: async () => decodeAB(await x.blob.arrayBuffer(), 48000) }));
   if (await noAudioTrack(c)) return [];
   return [{ key: c.url, t0: 0, pre: 0, dur: Infinity, get: async () => { try { return await decodeAB(await c.file.arrayBuffer(), 48000); } catch (e) { return null; } } }]; // 沒有聲音軌時就是靜音
 }
@@ -1915,7 +1940,7 @@ async function mixBlock(j, B0, B1) {
     const l = lvl && sg.c.vg || 1; gainCurve(eg.gain, [[x0, jin ? 0 : l], [x0 + f, l], [x1 - f, l], [x1, jout ? 0 : l]], B0, B1); eg.connect(vg);
     for (const ch of await (j.voice[sg.c.url] ||= voiceChunks(sg.c))) {
       if (ch.t0 >= se || ch.t0 + ch.dur <= ss) continue; const buf = await pcmOf(ch); if (!buf) continue;
-      const x = Math.max(ss, ch.t0), y = Math.min(se, ch.t0 + buf.duration - ch.pre); if (y <= x) continue;
+      const x = Math.max(ss, ch.t0, ch.t0 - ch.pre), y = Math.min(se, ch.t0 + buf.duration - ch.pre); if (y <= x) continue;
       const nd = oc.createBufferSource(); nd.buffer = buf; nd.playbackRate.value = sp; nd.connect(eg); nd.start(when + (x - ss) / sp, x - ch.t0 + ch.pre, y - x);
     }
   }
@@ -1934,7 +1959,7 @@ async function mixBlock(j, B0, B1) {
 const aacCfg = () => ({ decoderConfig: { codec: 'mp4a.40.2', numberOfChannels: 2, sampleRate: 48000, description: new Uint8Array([0x11, 0x90]) } }); // AAC-LC、48 kHz、雙聲道
 let aacIdle = null, aacId = 0;
 function aacWorker() {
-  const w = new Worker('aac-enc.js?v=2', { type: 'module' }); w.up = new Promise((r, x) => { w.onmessage = (e) => (e.data.type === 'loaded' ? r() : x(new Error(e.data.message))); w.onerror = (e) => x(new Error(e.message || '無法載入')); });
+  const w = new Worker('aac-enc.js?v=3', { type: 'module' }); w.up = new Promise((r, x) => { w.onmessage = (e) => (e.data.type === 'loaded' ? r() : x(new Error(e.data.message))); w.onerror = (e) => x(new Error(e.message || '無法載入')); });
   w.up.catch(() => { w.dead = true; if (aacIdle === w) aacIdle = null; w.terminate(); }); w.postMessage({ type: 'load' }); return w;
 }
 // 影片一選好就先準備好一個，之後斷網也能匯出
@@ -1942,14 +1967,14 @@ const warmAac = () => { if (lsGet('hl:aenc') === 'native') return; aacIdle ||= a
 async function audioEnc(j, muxer) {
   const cfg = { codec: 'mp4a.40.2', sampleRate: 48000, numberOfChannels: 2, bitrate: 128000 }; let ok = false; if (typeof AudioEncoder !== 'undefined') try { ok = (await AudioEncoder.isConfigSupported(cfg)).supported; } catch (e) {} j.aenc = ok;
   if (!ok || lsGet('hl:aenc') !== 'native') try { return await ownAac(j, muxer); } catch (e) { if (!ok) throw e; console.warn('聲音編碼器載入失敗，改用瀏覽器內建的', e); }
-  const enc = new AudioEncoder({ output: (ch, meta) => { try { muxer.addAudioChunk(ch, meta?.decoderConfig ? aacCfg() : undefined); } catch (e) { j.err = j.err || e; } }, error: (e) => { lsSet('hl:aenc', null); j.err = j.err || Object.assign(e, { retry: 1 }); } }); enc.configure(cfg);
+  const enc = new AudioEncoder({ output: (ch, meta) => { try { if (meta?.decoderConfig && WK) muxer.setAudioPriming(2112, j.dur); muxer.addAudioChunk(ch, meta?.decoderConfig ? aacCfg() : undefined); } catch (e) { j.err = j.err || e; } }, error: (e) => { lsSet('hl:aenc', null); j.err = j.err || Object.assign(e, { retry: 1 }); } }); enc.configure(cfg);
   return { label: 'AAC', native: 1, push(b, t) { const n = b.length, data = new Float32Array(n * 2); data.set(b.getChannelData(0), 0); data.set(b.getChannelData(1), n); const ad = new AudioData({ format: 'f32-planar', sampleRate: 48000, numberOfFrames: n, numberOfChannels: 2, timestamp: Math.round(t * 1e6), data }); enc.encode(ad); ad.close(); }, end: () => enc.flush(), close: () => { try { if (enc.state !== 'closed') enc.close(); } catch (e) {} } };
 }
 async function ownAac(j, muxer) {
   const w = aacIdle || aacWorker(), wait = new Map(); aacIdle = null; await w.up; let n = 0;
   const fail = (m) => { const e = Object.assign(new Error('聲音編碼失敗：' + m), { retry: 1 }); w.dead = true; if (j.aenc) lsSet('hl:aenc', 'native'); wait.forEach((p) => p.rej(e)); wait.clear(); j.err = j.err || e; };
   w.onerror = (e) => fail(e.message || '中斷'); w.onmessage = (e) => {
-    const m = e.data; if (m.type === 'error') return fail(m.message); const p = wait.get(m.id); if (!p) return; wait.delete(m.id); // 對不上的是上一次取消的匯出留下的
+    const m = e.data; if (m.type === 'error') return fail(m.message); const p = wait.get(m.id); if (!p) return; wait.delete(m.id); if (!n) muxer.setAudioPriming(m.delay, j.dur); // 對不上的是上一次取消的匯出留下的
     let o = 0; try { for (const s of m.sizes) { muxer.addAudioChunkRaw(m.data.subarray(o, o + s), 'key', n * 1024 / 48000 * 1e6, 1024 / 48000 * 1e6, n ? undefined : aacCfg()); o += s; n++; } p.res(); } catch (x) { p.rej(x); }
   };
   const ask = (m, t) => new Promise((res, rej) => { m.id = ++aacId; wait.set(m.id, { res, rej }); w.postMessage(m, t || []); });
@@ -1989,7 +2014,7 @@ const crashed = (async () => {
   if (gx === 'run') { lsSet('hl:gxrun', null); lsSet('hl:gxoff', Date.now()); lsSet('hl:path', null); for (const q of [1080, 720, 540, 360]) lsSet(fpsKey(q), null); gxLost(); }
 })();
 addEventListener('pagehide', () => { for (const k of held) lsSet(k, null); });
-if (lsGet('hl:ua') !== navigator.userAgent) { for (const k of ['path', 'gx', 'gxok', 'gxlost', 'gxoff', 'aenc', 'benchn', 'benchv']) lsSet('hl:' + k, null); lsSet('hl:ua', navigator.userAgent); } // 瀏覽器更新後重新挑一次最快的畫法
+if (lsGet('hl:ua') !== navigator.userAgent) { for (const k of ['path', 'gx', 'gxok', 'gxlost', 'gxoff', 'aenc', 'enc', 'benchn', 'benchv']) lsSet('hl:' + k, null); lsSet('hl:ua', navigator.userAgent); } // 瀏覽器更新後重新挑一次最快的畫法
 // 匯出中的剩餘秒數：剛開始只做了幾格，碰到第一次載入的停頓會差十倍；所以先以這台裝置量過的速度（prior）為底，做得越多越照實際速度。沒量過就等 2.5 秒再說
 const etaSec = (done, left, el, prior) => (prior > 0 ? left * (el + 120 / prior) / (done + 120) + .5 : el > 2.5 || done > 120 ? left * el / done + .5 : null);
 // 預估匯出要幾秒：用這台裝置上次的實際速度；沒有紀錄回傳 null
@@ -2004,14 +2029,14 @@ function startJob(q = S.q, opt = {}) {
   const st = JSON.parse(JSON.stringify({ ...S, q })), map = new Map(), cl = clips.map((c) => { const x = { ...c, cuts: c.cuts.map((y) => ({ ...y })), thumbs: [] }; map.set(c, x); return x; }), t = timeline(cl, st), [W, H] = outSize(q);
   if (opt.bench) { if (st.filter === 'none') st.filter = 'bright'; st.fx.kenburns = true; } // 試跑時加上常見的濾鏡和推近，估的時間才準
   const cv2 = mkCanvas(), ba2 = mkCanvas(), wk2 = mkCanvas(), rd = needRead(st); const path = opt.path || pathFor(); cv2._direct = path !== 'w'; cv2._gx = path === 'g' ? window.HLGL?.mix()?.start(W, H) : null; cv2.width = W; cv2.height = H; wk2._read = rd;
-  const j = { id: uid(), sig: exportSig(), q, W, H, path, st, sg: t.segs, len: t.total, dur: t.total / st.speed, music: musicBuf, voice: {}, state: 'run', p: 0, eta: null, fps: 0, bg: !!opt.bg, bench: opt.bench || 0, from: opt.from || 0, gx: cv2._gx, nochk: opt.nochk, t0: performance.now(), mem: !!opt.mem, reaud: opt.reaud, blob: null, err: null, stop: false };
+  const j = { id: uid(), sig: exportSig(), q, W, H, path, st, sg: t.segs, len: t.total, dur: t.total / st.speed, music: musicBuf, voice: {}, state: 'run', p: 0, eta: null, fps: 0, bg: !!opt.bg, bench: opt.bench || 0, from: opt.from || 0, gx: cv2._gx, nochk: opt.nochk, t0: performance.now(), mem: !!opt.mem, reaud: opt.reaud, reenc: opt.reenc, again: opt.again, blob: null, err: null, stop: false };
   j.v = [st, cl, t.segs, t.bounds, t.vtotal, t.total, 0, 0, false, null, new Map(), true, false, 'clips', null, null, '', -1, null, -1, false, cv2, cv2.getContext('2d', cv2._gx && !FILTER_OK ? { willReadFrequently: true } : undefined), wk2, wk2.getContext('2d', rd ? { willReadFrequently: true } : undefined), ba2, ba2.getContext('2d'), outroImg, musicBuf];
   j.ev = inside(j, () => sfxEvents()); j.duck = st.pk.on && st.pk.duck ? inside(j, () => pkPlan().duck) : null; j.cancel = () => { if (j.state === 'run') { j.stop = true; j.wake?.(); setTimeout(() => j.kill?.(new Error('cancel')), 2500); } };
   const rel = cv2._gx ? guard('hl:gxrun') : null; j.done = runJob(j).then((r) => { j.state = 'done'; j.p = 1; j.eta = 0; Object.assign(j, r); }, (e) => { j.state = e?.message === 'cancel' ? 'cancel' : 'fail'; j.why = e?.message || String(e); j.error = e; if (j.state === 'fail' && !e?.unsupported) console.error('匯出失敗', e); }).then(() => { rel?.(); j.took = (performance.now() - j.t0) / 1000; if (!j.bench) jobEvt(j); return j; });
   return j;
 }
 async function runJob(j) {
-  const { W, H, st, dur } = j, prior = +lsGet(fpsKey(j.q)) || 0, sup = await fastSupport(j.q); if (!sup.ok) throw Object.assign(new Error(sup.why), { unsupported: 1 });
+  const { W, H, st, dur } = j, prior = +lsGet(fpsKey(j.q)) || 0, sup = await Promise.race([fastSupport(j.q), new Promise((_, x) => { j.kill = x; })]); if (j.stop) throw new Error('cancel'); if (!sup.ok) throw Object.assign(new Error(sup.why), { unsupported: 1 });
   inside(j, () => clips.forEach((c) => { c.vd = c.vd || HLVD_OF(c); }));
   const N = j.bench ? Math.min(j.bench, Math.round((dur - j.from) * FPS)) : Math.max(1, Math.round(dur * FPS)), sp = st.speed, stopped = () => { if (j.stop) throw new Error('cancel'); if (j.err) throw j.err; if (file?.err) throw Object.assign(file.err, { retry: 'mem' }); if (j.gx?.lost()) throw Object.assign(new Error('顯示卡中途停止'), { retry: 'gl' }); };
   let file = null, muxer = null, aud = null, vt = 0, idle = 0, got = 0;
@@ -2020,7 +2045,7 @@ async function runJob(j) {
   let hang = null, at0 = 'enc'; const alive = () => { idle = 0; }, tm = j.tm = { dec: 0, draw: 0, enc: 0, aud: 0 }, live = (p, w) => new Promise((res, rej) => { const t = performance.now(), end = (f) => (x) => { tm[w] += performance.now() - t; f(x); }; at0 = w; hang = rej; p.then(end(res), end(rej)); }); j.kill = (e) => { j.err = j.err || e; hang?.(e); j.wake(); }; j.wake = () => {};
   const watch = setInterval(() => {
     if (document.hidden || ++idle < (j.bench ? 8 : stall ? 10 : 20)) return; const w = { dec: '影片解碼器', enc: '影片編碼器', aud: '聲音編碼器' }[at0], e = new Error(got ? `匯出到一半，${w}沒有回應` : `這台裝置的${w}沒有回應`);
-    if (at0 === 'aud' && !j.reaud) { j.hungAud = 1; lsSet('hl:aenc', j.aenc && !aud?.native ? 'native' : null); e.retry = 'aud'; } else { e.unsupported = 1; if (j.bench) stall = 1; else if (!got) deadWhy = e.message; }
+    if (at0 === 'aud' && !j.reaud) { j.hungAud = 1; lsSet('hl:aenc', j.aenc && !aud?.native ? 'native' : null); e.retry = 'aud'; } else if (at0 === 'enc' && !got && !j.bench && !j.reenc) { encDrop(sup.vcfg); e.retry = 'enc'; } else if (got && at0 !== 'aud' && !j.bench && !j.again) e.retry = 'again'; else { e.unsupported = 1; if (at0 === 'enc' && (j.bench || !got)) encDrop(sup.vcfg); if (j.bench) stall = 1; else if (!got) deadWhy = e.message; }
     j.kill(e);
   }, 1000);
   if (!j.bench) {
@@ -2102,17 +2127,17 @@ function sameGX(g) {
   if (d > 6) throw Object.assign(new Error(`顯示卡合成的畫面和原本不一致（差 ${d.toFixed(1)}）`), { retry: 'gl', bad: 1 });
 }
 const HLVD_OF = (c) => clipReg.get(c.id)?.vd || clips.find((x) => x.url === c.url && x.vd)?.vd || null;
-// 執行到成功為止：內建聲音編碼器失敗 → 換備援編碼器；檔案空間不足 → 改放記憶體；顯示卡合成出問題 → 改用一般畫布（畫面不對：這支影片都改用；中斷過兩次：這台裝置之後都改用）。各重試一次
+// 執行到成功為止：內建聲音編碼器失敗 → 換備援編碼器；做到一半突然沒有回應（手機記憶體不足時系統會重開圖形程序）→ 從頭再做；檔案空間不足 → 改放記憶體；顯示卡合成出問題 → 改用一般畫布（畫面不對：這支影片都改用；中斷過兩次：這台裝置之後都改用）。各重試一次
 async function exportJob(q, opt = {}) {
   if (benching) await benching; // 量速度的試跑還沒結束（最多幾秒），等它做完
   if (job && job.state === 'run') { if (job.sig === exportSig() && job.q === q) { job.bg = job.bg && !!opt.bg; return job.done; } job.cancel(); await job.done; }
   const rel = guard('hl:bgexp'), tried = new Set(); let j;
   try {
     for (let k = 0; k < 5; k++) {
-      j = job = startJob(q, opt); jobEvt(j); await j.done; if (j.state !== 'fail' || !j.error?.retry) break; tried.add(j.path); if (j.error.retry === 'mem') opt = { ...opt, mem: true }; if (j.error.retry === 'aud') opt = { ...opt, reaud: 1 };
+      j = job = startJob(q, opt); jobEvt(j); await j.done; if (j.state !== 'fail' || !j.error?.retry) break; tried.add(j.path); if (j.error.retry === 'mem') opt = { ...opt, mem: true }; if (j.error.retry === 'aud') opt = { ...opt, reaud: 1 }; if (j.error.retry === 'enc') opt = { ...opt, reenc: 1 }; if (j.error.retry === 'again') opt = { ...opt, again: 1 };
       if (j.error.retry === 'gl') {
         if (j.error.bad) ownPath = { key: clipKey(), path: 'd' }; else if (j.path === 'g') gxLost();
-        const next = !tried.has('d') ? 'd' : !tried.has('g') && j.error.cant && lsGet('hl:gx') !== 'no' && await gxProof(q) ? 'g' : ''; if (!next) break; opt = { ...opt, path: next };
+        const next = !tried.has('d') ? 'd' : !tried.has('g') && j.error.cant && lsGet('hl:gx') !== 'no' && await gxProof(q) ? 'g' : ''; if (!next) { if (tried.size > 1) { j.error.unsupported = 1; j.why = '瀏覽器讀不到畫面內容，可能是記憶體不足'; jobEvt(j); } break; } opt = { ...opt, path: next }; // 每一種畫法都不行：說明原因，改提供即時錄製
       }
     }
   } finally { rel(); }
@@ -2127,13 +2152,16 @@ async function sweepExports(keep) {
 let benching = null;
 function benchExport(q = S.q) { return benching || (benching = benchRun(q).finally(() => { benching = null; })); }
 async function benchRun(q) {
-  if (job?.state === 'run') return job.fps || null; await crashed; const off = in24h('hl:gxoff'), n = +lsGet('hl:benchn') || 0, top = { w: 0, d: 0, g: 0 }; let bad = false;
+  if (job?.state === 'run') return job.fps || null; await crashed; const off = in24h('hl:gxoff'), n = +lsGet('hl:benchn') || 0, top = { w: 0, d: 0, g: 0 }, now = {}; let bad = false; // top：這台裝置量過最快的；now：這支影片這次真的跑得完的
   try { const o = JSON.parse(lsGet('hl:benchv') || '{}'); if (o.q === q) for (const x in top) top[x] = +o[x] || 0; } catch (e) {}
-  const run = async (path) => { if (stall) return; const j = startJob(q, { bench: 45, path }); await j.done; if (j.error?.bad) bad = true; if (j.state === 'done') top[path] = Math.max(top[path], j.fps); }, canG = () => lsGet('hl:gx') !== 'no' && !off && !bad && !!window.HLGL?.mix();
-  await run('w'); await run('d'); if (canG()) await run('g');
-  // 這台裝置第一次使用：剛才編碼器、顯示卡和程式都還在暖機，量到的會偏低、選錯畫法（實測過 135 秒和 64 秒的差別）。沒有明顯分出快慢（差兩倍）就趁暖機後再量，取快的
-  const unsure = () => canG() && top.g < Math.max(top.w, top.d) * 2; if (!n && unsure()) { await run('g'); if (unsure()) await run(top.d > top.w ? 'd' : 'w'); }
-  const old = Math.max(top.w, top.d), gx = off || lsGet('hl:gx') === 'no' ? 0 : top.g, g = gx > old * 1.05 && await gxProof(q); HLApp.paths = { ...top }; if (gx > old * 1.05 && !g) lsSet('hl:gx', 'no');
+  const run = async (path) => { if (stall) return; const j = startJob(q, { bench: 45, path }); await j.done; if (j.error?.bad) bad = true; if (j.state === 'done') { now[path] = 1; top[path] = Math.max(top[path], j.fps); } }, canG = () => lsGet('hl:gx') !== 'no' && !off && !bad && !!window.HLGL?.mix();
+  // 這台裝置第一次使用：編碼器、顯示卡和程式都還在暖機，第一次量到的會偏低、選錯畫法（實測過 135 秒和 64 秒的差別）。沒有明顯分出快慢（差兩倍）就趁暖機後再量，取快的
+  // 後面找臉和匯出都在等，所以顯示卡合成沒有輸的話，先不量「直接畫」，留到第二支影片再量
+  const unsure = () => canG() && top.g < top.w * 2;
+  if (!n && canG()) { await run('g'); await run('w'); if (unsure()) { await run('g'); if (unsure()) await run('w'); } if (!canG() || top.g <= top.w * .9) await run('d'); } else { await run('w'); await run('d'); if (canG()) await run('g'); }
+  for (const x in top) if (!now[x]) top[x] = 0;
+  // 差不多快就選顯示卡合成：試跑很短、誤差大，而且正式匯出時還要同時播預覽，一般畫法吃處理器會變慢（實測試跑都是 67～68 格，正式匯出 52 格和 84 格）
+  const old = Math.max(top.w, top.d), gx = off || bad || lsGet('hl:gx') === 'no' ? 0 : top.g, g = gx > old * .9 && await gxProof(q); HLApp.paths = { ...top }; if (g === false && gx > old * .9) lsSet('hl:gx', 'no'); // 真的畫得不一樣才記住；逾時或出錯可能只是一時忙不過來
   const best = g ? gx : old, pick = g ? 'g' : top.d > top.w * 1.05 ? 'd' : 'w'; if (!best) return null; if (bad || off) ownPath = { key: clipKey(), path: pick }; // 只有這支影片不適合時不記下來，下一支重新挑
   const was = lsGet('hl:path'); if (lsGet('hl:gx') !== 'no' || !off) lsSet('hl:path', bad || off ? null : pick); if (!bad && !off) { lsSet('hl:benchn', n + 1); lsSet('hl:benchv', JSON.stringify({ q, ...top })); }
   if (was !== pick || !lsGet('hl:real_' + q)) lsSet(fpsKey(q), best.toFixed(1)); return +lsGet(fpsKey(q)); // 已經有實際匯出的速度就不用試跑的數字蓋掉
@@ -2141,7 +2169,7 @@ async function benchRun(q) {
 /* 用顯示卡合成之前的最後一關：同一組色塊分別用一般畫布和顯示卡畫布編碼，再解碼回來，逐格比對方向、順序和顏色
    （畫布上看起來對，不代表編碼器拿到的是對的，例如上下顛倒或慢了一格）。每種瀏覽器版本測一次就好 */
 async function gxProof(q) {
-  if (lsGet('hl:gxok')) return true; const [W, H] = outSize(q), N = 6, col = ['#c83c3c', '#3caa50', '#4664c8', '#e6e6e6', '#303030', '#808080'], sup = await fastSupport(q), g = window.HLGL?.mix()?.start(W, H); if (!sup.ok || !g) return false;
+  if (lsGet('hl:gxok')) return true; const [W, H] = outSize(q), N = 6, col = ['#c83c3c', '#3caa50', '#4664c8', '#e6e6e6', '#303030', '#808080'], sup = await fastSupport(q), g = window.HLGL?.mix()?.start(W, H); if (!sup.ok || !g) return null;
   const lay = (i, box) => col.forEach((_, k) => box(k % 2 * W / 2, (k >> 1) * H / 3, W / 2, H / 3, col[(k + i) % N])), lim = (p) => Promise.race([p, new Promise((_, x) => setTimeout(x, 5000, new Error('逾時')))]);
   const pass = async (cnv, draw) => {
     const out = [], part = [], s = Object.assign(document.createElement('canvas'), { width: 20, height: 30 }).getContext('2d', { willReadFrequently: true }); let dc = null, bad = null;
@@ -2156,7 +2184,7 @@ async function gxProof(q) {
     const c2 = mkCanvas(); c2.width = W; c2.height = H; const x = c2.getContext('2d', { willReadFrequently: true });
     const a = await pass(c2, (i) => lay(i, (l, t, w, h, c) => { x.fillStyle = c; x.fillRect(l, t, w, h); })), b = await pass(g.canvas, (i) => lay(i, (l, t, w, h, c) => g.box(l, t, w, h, c)));
     const d = a.length === N && b.length === N ? Math.max(...a.flatMap((r, i) => r.map((v, k) => Math.abs(v - b[i][k])))) : 999; HLApp.gxDiff = d; if (d > 12) { console.warn('顯示卡合成編碼後和原本不一致', d); return false; } lsSet('hl:gxok', 1); return true;
-  } catch (e) { console.warn('顯示卡合成核對失敗', e); HLApp.gxDiff = String(e.message || e); return false; } finally { rel(); g.rest(); }
+  } catch (e) { console.warn('顯示卡合成核對失敗', e); HLApp.gxDiff = String(e.message || e); return null; } finally { rel(); g.rest(); }
 }
 // ---- 背景先匯出：停下操作 2 秒後開始；設定改了就取消重做 ----
 let bgWhy = '';
@@ -2429,7 +2457,7 @@ $('#wizBtn').addEventListener('click', () => { if (!clips.length) { warmUp(); $(
 window.HLApp = {
   get S() { return S; }, get clips() { return clips; }, get segs() { return segs; }, get total() { return total; }, get vtotal() { return vtotal; }, get pos() { return pos; }, get playing() { return playing; }, get job() { return job; }, get asrBusy() { return asrBusy; }, set asrBusy(v) { asrBusy = v; }, get musicBuf() { return musicBuf; }, get bgWhy() { return bgWhy; }, get tab() { return tab; },
   $, clamp, fmt, escH, toast, secTxt, chips, rr, cv, titleBottom, touch: () => { dirty = true; }, get pid() { return pid; }, TEMPLATES, MUSIC, IS_MOBILE, WIZ_TPLS, FILLER, jobHooks, lsGet, lsSet, warmUp, rebuild, save, histPush, syncUI, syncTitle, renderClips, renderSubList, renderTpls, setTab, syncPack, moodMusic, facesSoon, seek, toTL, subTL, toSrc, playRange, togglePlay, stopPlay, startPreview, plan, proUsed, needPro,
-  subText, mkSub, takeCuts, asCut, KN, cutName, asrMode, setAsrMode, transcribe, decode16k, findFaces, liveSubs, findSilence, loadMedia, warmAac, loadScript, loadOpenCC, textFixer, ensureFont, applyTemplate, setMusic, musicBufFor, exportSig, exportJob, startJob, gxProof, benchExport, exportEta, benchDone: () => !!lsGet('hl:path') && +lsGet('hl:benchn') > 1, etaSec, FASTER, fastSupport, bgAllowed, bgSoon, jobFresh, openExport, resultFile, wizOpen,
+  subText, mkSub, takeCuts, asCut, KN, cutName, asrMode, setAsrMode, transcribe, decode16k, decodeAB, encConfig, findFaces, liveSubs, findSilence, loadMedia, warmAac, loadScript, loadOpenCC, textFixer, ensureFont, applyTemplate, setMusic, musicBufFor, exportSig, exportJob, startJob, gxProof, benchExport, exportEta, benchDone: () => !!lsGet('hl:path') && +lsGet('hl:benchn') > 1, etaSec, FASTER, fastSupport, bgAllowed, bgSoon, jobFresh, openExport, resultFile, wizOpen,
 };
 
 // ---------- 啟動 ----------

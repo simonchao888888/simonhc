@@ -11,6 +11,7 @@
 - 發布前：`python3 scripts/passive_income/v10/release_check.py` 必須 PASS。
 - `npm run build` 會先跑 `tests/pi_consistency.test.mjs`（存款 27 萬扣除額、配息只算股利／利息支撐、情境與行情一致），失敗就不部署；瀏覽器實測 `tests/pi_stage1_e2e.mjs`（先 `python3 -m http.server 8790 -d dist`）。
 - 配息型試算的 gross 只放股利或利息支撐的部分，賣股價差與平準金放 `scenario.extraDist`；存款利息用 `tax.savingsDeduction`。研究頁試算器必須和本頁結論相同（`calcMatches`，不符就用 `OWN_CALC`）；限額優惠用 `maxCapital`。只改試算部分欄位時用 patches 的 `merge=dict(scenario=…)`。
+- 首頁固定 6 個區塊、導覽 5 項、手機 8 個螢幕以內（`tests/pi_stage2_e2e.mjs`）；首頁五項比較在 `pi.ts` 的 `home5()`。債券跌價放 `scenario.priceLoss`（不扣現金流，但扣經濟淨收益率與排名）。每次 Deploy 後由 `pi-postdeploy.yml` 實測正式站。
 - 內部頁（內容工作台、商業驗證儀表板、研究進度、圖片審核）在 `src/internal/`，正式站只輸出佔位頁；本機用 `PI_INTERNAL=1 npm run dev` 看。
 
 ## V12 名單與行銷（/passive-income/）
@@ -47,7 +48,7 @@
 - 測試：`cd houlala && npm test`；`npm run dev` 後 `node test/api_e2e.mjs`。
 - B2.0：盤點 `docs/B2-AUDIT.md`、交付與驗收 `docs/B2-REPORT.md`、測試 `houlala/test/b2/`。模板定義在 `public/app/templates.js`；預備環境 `npx wrangler deploy --env staging`。新開通碼只存雜湊，產生時只顯示一次。
 - B2.1（一鍵成片）：選好影片就自動做完，流程在 `public/app/auto.js`；交付與實測 `docs/B21-REPORT.md`、錯字比對 `docs/B21-CER.md`、還原方式 `docs/B21-BACKUP.md`、測試 `houlala/test/b21/`。改 `public/app/` 的 js／css 後，`index.html` 裡對應的 `?v=` 要加一；會影響成片的設定不可放在 `S.auto`（`exportSig()` 不看它，會拿到舊成片）。
-- 匯出有三種畫法（`hl:path`：`w` 中間畫布、`d` 直接畫、`g` 整格用顯示卡合成，見 `glfx.js` 的 `mix`），每台裝置試跑後挑最快的；在 `render()` 新增效果時要同時支援 `GX`，做不到就在 `canGX()` 排除，再跑 `test/b21/gx.cjs`、`gxfail.cjs`、`stall.cjs`、`crash.cjs`。成片聲音一律先用自己的編碼器（`aac-enc.js`）：Safari 內建的 AAC 編碼器會給錯誤的聲音設定，成片沒有聲音；改聲音後要跑 `sound.cjs`。Mac 的真實 Chrome／Safari 用 `houlala-mac-perf.yml` 測（可選分支，不花雲端額度）。
+- 匯出有三種畫法（`hl:path`：`w` 中間畫布、`d` 直接畫、`g` 整格用顯示卡合成，見 `glfx.js` 的 `mix`），每台裝置試跑後挑最快的；在 `render()` 新增效果時要同時支援 `GX`，做不到就在 `canGX()` 排除，再跑 `test/b21/gx.cjs`、`gxfail.cjs`、`stall.cjs`、`crash.cjs`。成片聲音一律先用自己的編碼器（`aac-enc.js`）：Safari 內建的 AAC 編碼器會給錯誤的聲音設定，成片沒有聲音；改聲音後要跑 `sound.cjs`。`vendor/mp4-muxer.min.js` 有自己改過的部分（寫入聲音前導長度，檔頭有註明），不可直接換成原版。H.264 規格由 `pickEnc()` 真的試編後決定：iPhone／Safari 用 Baseline，因為 High 會卡住完全沒回應；改編碼或解碼後要跑 `encpick.cjs`、`order.cjs`、`bench.cjs`。Mac 的真實 Chrome／Safari 與 iPhone 模擬器用 `houlala-mac-perf.yml` 測（可選分支，用存好的辨識結果，不花雲端額度；`enc` 只查編碼器與聲音位置）。
 - 雲端辨識 `/api/asr` 與內容分析 `/api/analyze` 用 Cloudflare Workers AI 的**免費額度**（Simon 已同意，不可升級付費）；上限在 `wrangler.toml`。伺服器不可把聲音或逐字稿寫進資料庫、檔案或記錄；頁面文字不可再寫「聲音不上傳」，本機隱私模式不可呼叫這兩個 API。
 - 全開放模式（2026-12-23 20:47 依 Simon 要求重新開啟，供其他 AI agent 檢視；等通知再關）：`OPEN_ACCESS`／後台開關 `settings.open_access`，開啟時不用登入、不用開通碼即可用全部功能。
 - 學員專屬：註冊需開通碼（`codes` 表），到期日在 `users.pro_until`；後台 `/admin/` 管理開通碼與會員，管理員名單 `ADMIN_EMAILS`。測試 `test/codes_e2e.mjs`。

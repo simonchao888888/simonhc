@@ -9,7 +9,10 @@ const BASE = (process.argv[2] || 'http://localhost:8790').replace(/\/$/, '') + '
 const browser = await chromium.launch();
 const fails = [];
 const check = (ok, msg) => { if (!ok) fails.push(msg); else console.log('✓', msg); };
-const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+// 只放行受測網站：正式站實測時不可把測試點擊送進訪客與轉換統計，也不會送出名單
+await ctx.route((u) => u.origin !== new URL(BASE).origin && u.protocol.startsWith('http'), (r) => r.abort());
+const page = await ctx.newPage();
 
 // A. 搜尋提示
 await page.goto(BASE + 'library/');
@@ -79,7 +82,7 @@ t = await page.innerHTML('body');
 check(t.includes('1,521 元') && !t.includes('1,338 元'), '首頁定存每 100 萬每月 1,521 元（已扣 27 萬扣除額）');
 check(!t.includes('5,202 元') && t.includes('1,984 元'), '首頁高股息 ETF 改用成分股股利（每月 1,984 元）');
 
-check(/42\.02%/.test(t) && /-17\.95%/.test(t) && t.includes('近一年含息總報酬'), '首頁直接列出近一年含息總報酬與跌價風險');
+check(/42\.02%/.test(t) && /[-−]17\.95%/.test(t) && t.includes('近一年連價格漲跌算進去'), '首頁直接列出近一年含息總報酬與跌價風險');
 await page.goto(BASE + 'million/');
 check(await page.locator('#mtable tbody tr').count() >= 20 && (await page.textContent('#mtable')).includes('-17.95%'), '百萬本金比較表可用，並列出含息總報酬');
 // 全部研究頁：試算器一打開顯示的經濟淨收益，必須等於本頁收益試算（條件式商品除外）

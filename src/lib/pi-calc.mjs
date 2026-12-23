@@ -83,7 +83,9 @@ export function metrics(entry, opts = {}) {
   const yieldPre = sc.capital > 0 && !sc.nonCapital ? netPre / sc.capital : null;
   // 本金會隨時間耗盡的資產（設備、裝修），若成本中未提列折舊，收益率需扣掉「本金回收」才不會高估
   const depr = !sc.principalRetained && !sc.depreciationIncluded && sc.years && sc.capital > 0 ? sc.capital / sc.years : 0;
-  const yieldEcon = sc.capital > 0 && !sc.nonCapital ? (netPre - depr) / sc.capital : null;
+  // 債券型：近一年跌價不是現金支出，不扣在現金流裡，但經濟淨收益率、排名與壓力存續都要扣（跌價讓配息率變高，不得往前排）
+  const priceLoss = sc.priceLoss?.v || 0;
+  const yieldEcon = sc.capital > 0 && !sc.nonCapital ? (netPre - depr - priceLoss) / sc.capital : null;
   const cse = sc.capital > 0 && !sc.nonCapital ? (netPre / sc.capital) * 1e6 : null;
   const basisNet = netAfter ?? netPre;
   const recovered = recoveredCapital(sc);
@@ -99,8 +101,8 @@ export function metrics(entry, opts = {}) {
   const drop = entry.stress?.drop ?? 0.3;
   const stressedNet = sc.gross * (1 - drop) - ct.fixed - ct.variable * (1 - drop);
   // 基準淨現金流 ≤ 0 時，「壓力後保留比率」沒有意義：CSI 標示為不適用（null），CQI 穩定性以 0 分計
-  const csi = netPre > 0 ? clamp(stressedNet / netPre, 0, 1) * 100 : null;
-  Object.assign(out, { ...ct, depr, yieldEcon, netPre, tax, nhi, netAfter, yieldPre, cse, payback, breakevenGross, troiMature, troiLife, stressedNet, csi, drop, years: N });
+  const csi = netPre - priceLoss > 0 ? clamp((stressedNet - priceLoss) / (netPre - priceLoss), 0, 1) * 100 : null;
+  Object.assign(out, { ...ct, depr, priceLoss, yieldEcon, netPre, tax, nhi, netAfter, yieldPre, cse, payback, breakevenGross, troiMature, troiLife, stressedNet, csi, drop, years: N });
   out.stressSuite = stressSuite(entry, sc, ct, netPre);
   if (sc.nonCapital) { out.cqi = null; out.cqiReason = '非資本驅動型，收益率不具比較意義'; return out; }
   if (!sc.anchored) { out.cqi = null; out.cqiReason = '收益情境含關鍵假設、尚無市場數據錨定，不計分'; return out; }
@@ -182,7 +184,7 @@ export function replOf(e) {
 /** 悲觀／基準／樂觀情境：悲觀＝各研究的壓力情境；樂觀＝有資料依據者用資料，否則收入 +10%（標示為假設） */
 export function scenarios(e, mt) {
   const sc = e.scenario; if (!sc) return null;
-  const ct = costTotals(sc), vr = sc.gross > 0 ? ct.variable / sc.gross : 0, depr = mt.depr || 0;
+  const ct = costTotals(sc), vr = sc.gross > 0 ? ct.variable / sc.gross : 0, depr = (mt.depr || 0) + (mt.priceLoss || 0);
   const netAt = (g) => g - ct.fixed - vr * g;
   const mk = (k, label, g, basis, assumed) => { const net = netAt(g); return { k, label, gross: g, net, econ: sc.capital > 0 && !sc.nonCapital ? (net - depr) / sc.capital : null, basis, assumed }; };
   const drop = e.stress?.drop ?? 0.3, up = e.upside;
@@ -716,7 +718,7 @@ export function perMillion(e, m) {
   if (!sc || sc.nonCapital || !(sc.capital > 0) || m.netPre == null) return null;
   const afterTax = m.netAfter != null, net = afterTax ? m.netAfter : m.netPre;
   // 主要數字＝扣掉本金回收（折舊）後的淨收益；cashYear 是未扣本金回收的帳面現金流，只當註記
-  const pm = { baseYear: ((net - (m.depr || 0)) / sc.capital) * 1e6, baseCash: (net / sc.capital) * 1e6, grossYear: (sc.gross / sc.capital) * 1e6, savings: !!sc.tax?.savingsDeduction, maxCapital: sc.maxCapital ?? null, scaleNote: sc.scaleNote ?? null, payouts: sc.payouts ?? null,
+  const pm = { baseYear: ((net - (m.depr || 0)) / sc.capital) * 1e6, baseCash: (net / sc.capital) * 1e6, grossYear: (sc.gross / sc.capital) * 1e6, savings: !!sc.tax?.savingsDeduction, maxCapital: sc.maxCapital ?? null, scaleNote: sc.scaleNote ?? null, payouts: sc.payouts ?? null, priceDrop: sc.priceLoss ? (sc.priceLoss.v / sc.capital) * 1e6 : 0, // 近一年跌價，另外列、不併入現金流
     afterTax, minCapital: cashMinCapital(e), capital: sc.capital, retained: !!sc.principalRetained, priceLoss: ((sc.costs || []).filter((c) => /價格下跌|淨值下跌|淨值減少/.test(c.k)).reduce((a, c) => a + c.v, 0) / sc.capital) * 1e6 };
   const one = scaleToCapital(pm, 1e6);
   return { ...pm, year: one.year, month: one.month, econYear: one.year, cashYear: one.cashYear };
