@@ -1,11 +1,12 @@
 # 用 GitHub 的 macOS 主機（真的 Chrome、Safari）量一鍵成片的時間。手動執行；公開專案不收費
 # what：now＝量正式站（預設，Chrome 與 Safari）；safari＝只跑 Safari；before＝在同一種主機量改版前的 B2.0 與手機模式（模擬）
+# ios＝在 iPhone 模擬器的 Safari 跑一次，找 iOS 專屬的錯誤（速度不能代表真機）
 # os：排不到 macos-15 時可改用 macos-14、macos-15-intel、macos-26
 name: Houlala Mac 量時間
 on:
   workflow_dispatch:
     inputs:
-      what: { description: 'now、safari 或 before', default: 'now', required: false }
+      what: { description: 'now、safari、ios 或 before', default: 'now', required: false }
       os: { description: '主機', default: 'macos-15', required: false }
 permissions:
   contents: read
@@ -20,7 +21,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with: { name: videos, path: '${{ runner.temp }}/v', retention-days: 1, compression-level: 0 }
   mac:
-    if: inputs.what != 'before'
+    if: inputs.what == 'now' || inputs.what == 'safari'
     needs: videos
     runs-on: ${{ inputs.os || 'macos-15' }}
     timeout-minutes: 45
@@ -65,3 +66,22 @@ jobs:
           echo '== 改版前，電腦模式'; node old.mjs "$RUNNER_TEMP/v/t180.mp4" 2
           echo '== 改版前，手機模式（模擬）'; node old.mjs "$RUNNER_TEMP/v/t180.mp4" 1 phone
           echo '== 現在，手機模式（模擬）'; node run.mjs chrome "$RUNNER_TEMP/v/t180.mp4" 2 "" phone
+  ios:
+    if: inputs.what == 'ios'
+    needs: videos
+    runs-on: ${{ inputs.os || 'macos-15' }}
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "houlala/public\nhoulala/test/mac", fetch-depth: 1 }
+      - uses: actions/download-artifact@v4
+        with: { name: videos, path: '${{ runner.temp }}/v' }
+      - name: iPhone 模擬器
+        run: |
+          mkdir -p "$RUNNER_TEMP/w/a" "$RUNNER_TEMP/w/b"; xcodebuild -version | head -1
+          OUT="$RUNNER_TEMP/w/a" node houlala/test/mac/ios.mjs "$RUNNER_TEMP/v/hevc60.mov"
+          xcrun simctl shutdown all || true
+          OUT="$RUNNER_TEMP/w/b" node houlala/test/mac/ios.mjs "$RUNNER_TEMP/v/t180.mp4" q720
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: perf-ios, path: '${{ runner.temp }}/w', retention-days: 3, compression-level: 0 }
