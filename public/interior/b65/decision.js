@@ -1,5 +1,6 @@
 import {PURPOSE,purposeBudget} from './purpose.js';
-import {totals} from './budget.js';
+import {totals,ITEMS} from './budget.js';
+import {cleanSite} from './site65.js';
 const keys=['reno','furn'];
 const round=x=>Math.round((x+1e-9)*10)/10;
 export function split(t){
@@ -92,4 +93,17 @@ export function restore65(now,then){
   if(Object.keys(a).length)over[k]=a;else delete over[k];
  }
  return {...then,over,limit:now.limit,reserve:now.reserve,site:now.site,ask65:now.ask65,v65:now.v65};
+}
+
+/** 匯入檔不可信：預算只留數字、布林與已知工項 */
+export function cleanBudget(b){
+ const num=(v,lo,hi,d)=>Number.isFinite(+v)&&v!==null&&v!==''?Math.min(hi,Math.max(lo,+v)):d,over={};
+ for(const [k,o] of Object.entries(b.over||{})){
+  if(!o||typeof o!=='object'||!(ITEMS.some(r=>r[0]===k)||/^x_[a-z]{2,8}$/.test(k)))continue;const q={};
+  for(const f of ['qty','price']){const v=num(o[f],0,1e7);if(v!==undefined)q[f]=v}
+  for(const f of ['on','manual65','defer65'])if(typeof o[f]==='boolean')q[f]=o[f];
+  if(/^\d{4}-\d\d-\d\d$/.test(o.date))q.date=o.date;
+  over[k]=q;
+ }
+ return {v:6,level:Math.round(num(b.level,0,3,1)),reserve:num(b.reserve,0,50,10),limit:num(b.limit,0,1e6,120),over,...(b.v65?{v65:1}:{}),...(b.phase65?{phase65:true}:{}),...(Array.isArray(b.ask65)?{ask65:b.ask65.filter(k=>over[k])}:{}),site:cleanSite(b.site)};
 }

@@ -1,4 +1,4 @@
-// 用法：export NODE_PATH=$(npm root -g); node tests/interior-b60/detect/eval.cjs <b50|b60> [dev|hold|neg|all] [--shots 目錄] [--only d01,d02] [--out 檔名] [--md]
+// 用法：export NODE_PATH=$(npm root -g); node tests/interior-b65/detect/eval.cjs <b50|b60> [dev|hold|neg|all] [--shots 目錄] [--only d01,d02] [--out 檔名] [--md]
 // 在瀏覽器內呼叫實際的 buildPlan。圖片於測試時即時合成；這些是合成圖，不是真實建案圖。
 const http = require('http'), fs = require('fs'), path = require('path'), { chromium } = require('playwright');
 const root = path.resolve(__dirname, '../../..'), av = process.argv.slice(2), flag = (k) => { const i = av.indexOf('--' + k); return i < 0 ? null : av[i + 1] ?? true; };
@@ -15,7 +15,7 @@ function summary(rs) {
 }
 if (require.main === module) (async () => {
   const srv = await serve(), base = `http://127.0.0.1:${srv.address().port}`, br = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader'] }), mod = ver === 'b50' ? '/public/interior-b50/b50/plan.js' : '/public/interior/b65/plan.js';
-  const open = async () => { const p = await br.newPage(); p.on('pageerror', (e) => console.log('頁面錯誤', e.message)); await p.goto(base + '/blank'); await p.evaluate(async ([m]) => { window.G = await import('/tests/interior-b60/detect/gen.js'); window.C = (await import('/tests/interior-b60/detect/cases.js')).CASES; window.M = await import('/tests/interior-b60/detect/metrics.js'); window.P = await import(m); }, [mod]); return p; };
+  const open = async () => { const p = await br.newPage(); p.on('pageerror', (e) => console.log('頁面錯誤', e.message)); await p.goto(base + '/blank'); await p.evaluate(async ([m]) => { window.G = await import('/tests/interior-b65/detect/gen.js'); window.C = (await import('/tests/interior-b65/detect/cases.js')).CASES; window.M = await import('/tests/interior-b65/detect/metrics.js'); window.P = await import(m); }, [mod]); return p; };
   const pages = await Promise.all([open(), open()]), ids = await pages[0].evaluate(() => C.map((c) => [c.id, c.set])), todo = ids.filter(([i, s]) => (only ? only.includes(i) : set === 'all' || s === set)).map((q) => q[0]), out = [];
   await Promise.all(pages.map(async (p) => { while (todo.length) { const id = todo.shift(); const r = await p.evaluate(async ([id, v, shot]) => {
     const cs = C.find((c) => c.id === id), g = await G.render(cs), T = g.T, b = { id, kind: cs.kind, set: cs.set, nRooms: T?.rooms.length, nOps: T && T.ops.reduce((s, o) => ({ ...s, [o.type]: (s[o.type] || 0) + 1 }), {}) }, opt = { scaleMode: 'area', ping: T?.ping || 30, ...(v === 'b50' ? {} : { alg: 6 }) }; const t = performance.now(); let plan;

@@ -14,7 +14,7 @@ export function stats(plan, items) { const D = clearance(plan, items); let n = 0
 export function health(plan, items, name) {
   const out = [], cm = (v) => Math.round(v * 100) + ' cm', add = (level, title, text, p) => out.push({ level, title, text, x: p.x, y: p.y, id: p.id }), nm = (i) => MODELS[i.model].name, room = (id) => name(id);
   for (const it of items) { if (it.model === '#panel') continue; const c = clash(plan, it, items); if (c) add('bad', `${nm(it)}需要移動`, c + '。', it); }
-  for (const a of aisles(plan, items)) { if (!a.w) add('bad', `${room(a.room)}走不進去`, '從大門到這裡的動線被家具或牆擋住。', a); else if (a.w < .6) add('bad', `往${room(a.room)}的通道太窄`, `最窄處約 ${cm(a.w)}，建議至少 75 cm。`, a); else if (a.w < .68) add('warn', `往${room(a.room)}的通道偏窄`, `最窄處約 ${cm(a.w)}，建議至少 75 cm。`, a); }
+  for (const a of aisles(plan, items)) { if (!a.w) add('bad', `${room(a.room)}走不進去`, '從大門到這裡的動線被家具或牆擋住。', a); else if (a.w < (plan.rooms.find((r) => r.id === a.room)?.type === 'bath' ? .5 : .6)) add('bad', `往${room(a.room)}的通道太窄`, `最窄處約 ${cm(a.w)}，建議至少 75 cm。`, a); else if (a.w < .68) add('warn', `往${room(a.room)}的通道偏窄`, `最窄處約 ${cm(a.w)}，建議至少 75 cm。`, a); }
   for (const it of items) {
     const k = MODELS[it.model]?.kind; if (!k) continue;
     if (k === 'bed') { const n = (m) => m.kind === 'nightstand', L = gap(plan, items, it, -1, n), R = gap(plan, items, it, 1, n), b = L.w > R.w ? L : R, F = gap(plan, items, it, 0); if (b.w < .5) add('warn', `${nm(it)}兩側都不好下床`, `較寬的一側只有 ${cm(b.w)}，建議 60 cm 以上。`, b); if (F.w < .5 && Math.max(L.w, R.w) < .7) add('warn', '床尾通道偏窄', `床尾淨距 ${cm(F.w)}。`, F); }

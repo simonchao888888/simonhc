@@ -148,7 +148,19 @@ export function autoLayout(plan, styleId, only) {
   // 衣櫃前方不足 60 cm 時，優先拿掉擋在前面的床頭櫃與檯燈
   const wr = out.filter((i) => MODELS[i.model]?.kind === 'wardrobe'), hide = out.filter((n) => MODELS[n.model]?.kind === 'nightstand' && wr.some((w) => { const a = dimOf(w), b = dimOf(n), fx = Math.sin(w.r), fz = Math.cos(w.r), u = (n.x - w.x) * fx + (n.y - w.y) * fz, v = Math.abs((n.x - w.x) * fz - (n.y - w.y) * fx), t = Math.abs(Math.sin(n.r - w.r)) > .7, hd = t ? b[0] : b[1], hw = t ? b[1] : b[0]; return u > 0 && u - a[1] / 2 - hd / 2 < .6 && v < a[0] / 2 + hw / 2; }));
   const kept = out.filter((i) => !hide.some((h) => h === i || (MODELS[i.model]?.kind === 'tlamp' && Math.hypot(h.x - i.x, h.y - i.y) < .3)));
-  return styleId === 'modern' ? kept : restyle(plan, kept, 'modern', styleId);
+  const done = styleId === 'modern' ? kept : restyle(plan, kept, 'modern', styleId); return plan.house ? done : relax(plan, done);
+}
+/** 上傳圖的收尾：地毯縮到放得下；家具把通道擺窄時，先收掉次要家具。圖面本身就窄的地方不動 */
+const SPARE = ['plant', 'lamp', 'bench', 'armchair', 'shoe', 'sideboard', 'cabinet', 'chair', 'coffee', 'nightstand', 'media', 'desk', 'table', 'wardrobe', 'sofa'];
+export function relax(plan, items) {
+  let L = items.flatMap((it) => { if (MODELS[it.model]?.kind !== 'rug' || !clash(plan, it, [])) return [it]; for (const k of [.92, .84, .76, .68, .6, .5]) for (const [a, b] of [[0, 0], [.12, 0], [-.12, 0], [0, .12], [0, -.12], [.25, 0], [-.25, 0], [0, .25], [0, -.25]]) { const t = { ...it, s: it.s * k, x: it.x + a, y: it.y + b }; if (!clash(plan, t, [])) return [t]; } return []; });
+  const LIM = .6, w0 = new Map(aisles(plan, []).map((a) => [a.room, a.w])), bad = (I) => aisles(plan, I).filter((a) => a.w < LIM && a.w < (w0.get(a.room) ?? 0) - .02), cost = (B) => B.reduce((s, a) => s + LIM - a.w + .2, 0);
+  for (let n = 0, B = bad(L); B.length && n < 8; n++) {
+    const rank = (i) => SPARE.indexOf(MODELS[i.model]?.kind), c0 = cost(B), C = L.filter((i) => !i.lock && rank(i) >= 0).sort((a, b) => rank(a) - rank(b)); let hit = null;
+    for (const i of C) { const I = L.filter((q) => q !== i), b = bad(I); if (cost(b) < c0 - .03) { hit = [I, b]; break; } }
+    if (!hit) break; [L, B] = hit;
+  }
+  return L;
 }
 /** 換風格：同類家具依序試該風格的模型，放不下就試較小的；位置、朝向保留，已鎖定者不動 */
 export function restyle(plan, items, from, to) {
