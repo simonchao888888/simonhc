@@ -22,6 +22,8 @@ main(async () => {
   ok(+s.bgoff > 0 && +s.gxoff > 0 && !s.bgexp && !s.gxrun && !w[0] && /系統關閉/.test(w[1]), `當掉後重開：「${w[1]}」`);
   const r = await p.evaluate(async () => { localStorage.setItem('hl:path', 'g'); const j = await HLApp.exportJob(360); return [j.path, j.state, j.why || '', j.blob?.size]; }); ok(r[0] === 'd' && r[1] === 'done' && r[3] > 1e4, `按「匯出」用原本的畫法做完（${r.join('／')}）`);
   await p.evaluate(() => localStorage.removeItem('hl:path')); await p.evaluate(() => HLApp.benchExport(360)); s = await ls(); const pt = await p.evaluate(() => HLApp.paths); ok(pt.g === 0 && !s.path, `一天內試跑不碰顯示卡合成，也不記成固定的選擇（中間畫布 ${pt.w.toFixed(0)}、直接畫 ${pt.d.toFixed(0)}）`);
+  // 按「匯出」途中當掉（不是背景）：重開一樣有說明
+  await p.evaluate(() => { localStorage.removeItem('hl:bgoff'); HLApp.S.speed = .5; HLApp.rebuild(); HLApp.exportJob(360); }); p = await fresh(true); await load(p); w = await p.evaluate(async () => [await HLApp.bgAllowed(), HLApp.bgWhy]); ok(!w[0] && /720p/.test(w[1]), `按「匯出」途中當掉後重開：「${w[1]}」`);
   // 過了一天：恢復
   await p.evaluate(() => { for (const k of ['bgoff', 'gxoff']) localStorage.setItem('hl:' + k, Date.now() - 25 * 36e5); }); await p.reload(); await ready(p); await load(p); w = await p.evaluate(async () => [await HLApp.bgAllowed(), HLApp.bgWhy]); await p.evaluate(() => { HLApp.S.speed = .5; HLApp.rebuild(); }); const p3 = await start(p, true); ok(w[0] && p3 === 'g', '過了一天：背景匯出和顯示卡合成都恢復');
   // 又當一次：這台裝置之後都用原本的畫法

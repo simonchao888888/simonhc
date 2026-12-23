@@ -1973,7 +1973,7 @@ const LOCK = 'hl:exp:' + uid(), held = new Set(), in24h = (k) => Date.now() - (+
 const others = async () => { try { return (await navigator.locks.query()).held.some((x) => x.name.startsWith('hl:exp:') && x.name !== LOCK); } catch (e) { return false; } };
 function guard(k) {
   let free; const p = new Promise((r) => { free = r; }); try { navigator.locks.request(LOCK, { mode: 'shared' }, () => p).catch(() => {}); } catch (e) {}
-  if (k) { held.add(k); lsSet(k, 'run'); } return () => { free(); if (k) { held.delete(k); lsSet(k, null); } };
+  held.add(k); lsSet(k, 'run'); return () => { free(); held.delete(k); lsSet(k, null); };
 }
 const gxLost = () => { const n = (+lsGet('hl:gxlost') || 0) + 1; lsSet('hl:gxlost', n); if (n > 1) { lsSet('hl:gx', 'no'); lsSet('hl:path', 'd'); } };
 const crashed = (async () => {
@@ -2097,7 +2097,7 @@ const HLVD_OF = (c) => clipReg.get(c.id)?.vd || clips.find((x) => x.url === c.ur
 async function exportJob(q, opt = {}) {
   if (benching) await benching; // 量速度的試跑還沒結束（最多幾秒），等它做完
   if (job && job.state === 'run') { if (job.sig === exportSig() && job.q === q) { job.bg = job.bg && !!opt.bg; return job.done; } job.cancel(); await job.done; }
-  const rel = guard(opt.bg ? 'hl:bgexp' : ''); let j;
+  const rel = guard('hl:bgexp'); let j;
   try {
     for (let k = 0; k < 4; k++) { j = job = startJob(q, opt); jobEvt(j); await j.done; if (j.state !== 'fail' || !j.error?.retry) break; if (j.error.retry === 'mem') opt = { ...opt, mem: true }; if (j.error.retry === 'gl') { if (j.error.bad) ownPath = { key: clipKey(), path: 'd' }; else if (j.path === 'g') gxLost(); opt = { ...opt, path: 'd' }; } }
   } finally { rel(); }
@@ -2141,7 +2141,7 @@ async function gxProof(q) {
 let bgWhy = '';
 async function bgAllowed() {
   if (!clips.length || proUsed().length) { bgWhy = ''; return false; }
-  await crashed; if (in24h('hl:bgoff')) { bgWhy = '上次在背景匯出時頁面被系統關閉，一天內先改成按「匯出」才開始'; return false; }
+  await crashed; if (in24h('hl:bgoff')) { bgWhy = '上次匯出途中頁面被系統關閉，一天內先改成按「匯出」才開始；如果又發生，請改選 720p'; return false; }
   if (await others()) { bgWhy = '另一個分頁正在匯出，這裡按「匯出」才開始'; return false; }
   if (navigator.deviceMemory && navigator.deviceMemory < 4) { bgWhy = '這台裝置記憶體較小，按「匯出」才開始'; return false; }
   try { const b = await navigator.getBattery?.(); if (b && !b.charging && b.level < .2) { bgWhy = '電量低於 20%，先不在背景匯出；按「匯出」才開始'; return false; } } catch (e) {}
