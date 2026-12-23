@@ -1973,10 +1973,12 @@ const FASTER = { 1080: [720, .6, '在手機上看差別不大'], 720: [540, .67,
 const exportEta = (q = S.q, sec = total / S.speed) => { const f = +lsGet(fpsKey(q)); return f > 0 ? sec * FPS / f + 1 : null; };
 /* 建立並執行一個匯出工作。opt.bg：背景先做；opt.bench：只試跑幾格量速度。
    j：{ state:'run'|'done'|'fail'|'cancel', p, eta, fps, blob, W, H, dur, took, label, why } */
+const clipKey = () => clips.map((c) => c.key || c.url).join('|'); let ownPath = { key: '', path: '' }; // 這組影片專用的畫法（例如 HDR 影片在顯示卡合成後顏色不同），不影響之後的影片
+const pathFor = () => (ownPath.key === clipKey() ? ownPath.path : lsGet('hl:path')) || 'w';
 function startJob(q = S.q, opt = {}) {
   const st = JSON.parse(JSON.stringify({ ...S, q })), map = new Map(), cl = clips.map((c) => { const x = { ...c, cuts: c.cuts.map((y) => ({ ...y })), thumbs: [] }; map.set(c, x); return x; }), t = timeline(cl, st), [W, H] = outSize(q);
   if (opt.bench) { if (st.filter === 'none') st.filter = 'bright'; st.fx.kenburns = true; } // 試跑時加上常見的濾鏡和推近，估的時間才準
-  const cv2 = mkCanvas(), ba2 = mkCanvas(), wk2 = mkCanvas(), rd = needRead(st); const path = opt.path || lsGet('hl:path') || 'w'; cv2._direct = path !== 'w'; cv2._gx = path === 'g' ? window.HLGL?.mix()?.start(W, H) : null; cv2.width = W; cv2.height = H; wk2._read = rd;
+  const cv2 = mkCanvas(), ba2 = mkCanvas(), wk2 = mkCanvas(), rd = needRead(st); const path = opt.path || pathFor(); cv2._direct = path !== 'w'; cv2._gx = path === 'g' ? window.HLGL?.mix()?.start(W, H) : null; cv2.width = W; cv2.height = H; wk2._read = rd;
   const j = { id: uid(), sig: exportSig(), q, W, H, path, st, sg: t.segs, len: t.total, dur: t.total / st.speed, music: musicBuf, voice: {}, state: 'run', p: 0, eta: null, fps: 0, bg: !!opt.bg, bench: opt.bench || 0, from: opt.from || 0, gx: cv2._gx, t0: performance.now(), mem: !!opt.mem, blob: null, err: null, stop: false };
   j.v = [st, cl, t.segs, t.bounds, t.vtotal, t.total, 0, 0, false, null, new Map(), true, false, 'clips', null, null, '', -1, null, -1, false, cv2, cv2.getContext('2d', cv2._gx && !FILTER_OK ? { willReadFrequently: true } : undefined), wk2, wk2.getContext('2d', rd ? { willReadFrequently: true } : undefined), ba2, ba2.getContext('2d'), outroImg, musicBuf];
   j.ev = inside(j, () => sfxEvents()); j.duck = st.pk.on && st.pk.duck ? inside(j, () => pkPlan().duck) : null; j.cancel = () => { if (j.state === 'run') { j.stop = true; j.wake?.(); setTimeout(() => j.kill?.(new Error('cancel')), 2500); } };
@@ -2064,15 +2066,15 @@ function sameGX(g) {
   const small = (src, o) => { const c = (o ||= Object.assign(document.createElement('canvas'), { width: 36, height: 64 })).getContext('2d', { willReadFrequently: true }); c.drawImage(src, 0, 0, 36, 64); return [o, c.getImageData(0, 0, 36, 64).data]; };
   let a, b, d = 0; try { [chkA, a] = small(g.canvas, chkA); cv._gx = null; GX = null; try { lastWorkKey = ''; render(); [chkB, b] = small(cv, chkB); } finally { cv._gx = g; } } catch (e) { throw Object.assign(new Error('顯示卡合成的畫面無法核對'), { cause: e, retry: 'gl', bad: 1 }); }
   for (let i = 0; i < a.length; i += 4) d += Math.abs(a[i] - b[i]) + Math.abs(a[i + 1] - b[i + 1]) + Math.abs(a[i + 2] - b[i + 2]); d /= a.length * .75; g.diff = Math.max(g.diff || 0, d);
-  if (d > 9 || g.lost()) throw Object.assign(new Error(`顯示卡合成的畫面和原本不一致（差 ${d.toFixed(1)}）`), { retry: 'gl', bad: !g.lost() });
+  if (d > 6 || g.lost()) throw Object.assign(new Error(`顯示卡合成的畫面和原本不一致（差 ${d.toFixed(1)}）`), { retry: 'gl', bad: !g.lost() });
 }
 const HLVD_OF = (c) => clipReg.get(c.id)?.vd || clips.find((x) => x.url === c.url && x.vd)?.vd || null;
-// 執行到成功為止：內建聲音編碼器失敗 → 換備援編碼器；檔案空間不足 → 改放記憶體；顯示卡合成出問題 → 改用一般畫布（畫面不對，或中斷過兩次，這台裝置之後就不再用）。各重試一次
+// 執行到成功為止：內建聲音編碼器失敗 → 換備援編碼器；檔案空間不足 → 改放記憶體；顯示卡合成出問題 → 改用一般畫布（畫面不對：這支影片都改用；中斷過兩次：這台裝置之後都改用）。各重試一次
 async function exportJob(q, opt = {}) {
   if (benching) await benching; // 量速度的試跑還沒結束（最多幾秒），等它做完
   if (job && job.state === 'run') { if (job.sig === exportSig() && job.q === q) { job.bg = job.bg && !!opt.bg; return job.done; } job.cancel(); await job.done; }
   if (opt.bg) lsSet('hl:bgexp', 'run'); let j;
-  for (let k = 0; k < 4; k++) { j = job = startJob(q, opt); jobEvt(j); await j.done; if (j.state !== 'fail' || !j.error?.retry) break; if (j.error.retry === 'mem') opt = { ...opt, mem: true }; if (j.error.retry === 'gl') { if (j.path === 'g') { const n = (+lsGet('hl:gxlost') || 0) + 1; lsSet('hl:gxlost', n); if (j.error.bad || n > 1) { lsSet('hl:gx', 'no'); lsSet('hl:path', 'd'); } } opt = { ...opt, path: 'd' }; } }
+  for (let k = 0; k < 4; k++) { j = job = startJob(q, opt); jobEvt(j); await j.done; if (j.state !== 'fail' || !j.error?.retry) break; if (j.error.retry === 'mem') opt = { ...opt, mem: true }; if (j.error.retry === 'gl') { if (j.error.bad) ownPath = { key: clipKey(), path: 'd' }; else if (j.path === 'g') { const n = (+lsGet('hl:gxlost') || 0) + 1; lsSet('hl:gxlost', n); if (n > 1) { lsSet('hl:gx', 'no'); lsSet('hl:path', 'd'); } } opt = { ...opt, path: 'd' }; } }
   if (lsGet('hl:bgexp') === 'run') lsSet('hl:bgexp', null);
   if (j.state === 'done') sweepExports(j.file); return j;
 }
@@ -2085,10 +2087,10 @@ async function sweepExports(keep) {
 let benching = null;
 function benchExport(q = S.q) { return benching || (benching = benchRun(q).finally(() => { benching = null; })); }
 async function benchRun(q) {
-  if (job?.state === 'run') return job.fps || null; const run = async (path) => { if (stall) return 0; const j = startJob(q, { bench: 45, path }); await j.done; return j.state === 'done' ? j.fps : 0; };
+  if (job?.state === 'run') return job.fps || null; const run = async (path) => { if (stall) return 0; const j = startJob(q, { bench: 45, path }); await j.done; if (j.error?.bad) bad = true; return j.state === 'done' ? j.fps : 0; }; let bad = false;
   const w = await run('w'), d = await run('d'), old = Math.max(w, d), gx = lsGet('hl:gx') !== 'no' && window.HLGL?.mix() ? await run('g') : 0; HLApp.paths = { w, d, g: gx };
   const g = gx > old * 1.05 && await gxProof(q); if (gx > old * 1.05 && !g) lsSet('hl:gx', 'no');
-  const best = g ? gx : old; if (!best) return null; lsSet('hl:path', g ? 'g' : d > w * 1.05 ? 'd' : 'w'); lsSet(fpsKey(q), best.toFixed(1)); return best;
+  const best = g ? gx : old, pick = g ? 'g' : d > w * 1.05 ? 'd' : 'w'; if (!best) return null; if (bad) ownPath = { key: clipKey(), path: pick }; lsSet('hl:path', bad ? null : pick); lsSet(fpsKey(q), best.toFixed(1)); return best; // 只有這支影片不適合時不記下來，下一支重新挑
 }
 /* 用顯示卡合成之前的最後一關：同一組色塊分別用一般畫布和顯示卡畫布編碼，再解碼回來，逐格比對方向、順序和顏色
    （畫布上看起來對，不代表編碼器拿到的是對的，例如上下顛倒或慢了一格）。每種瀏覽器版本測一次就好 */

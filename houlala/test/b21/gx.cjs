@@ -21,7 +21,7 @@ main(async () => {
   }, [LINES, ONLY, Q]);
   if (process.env.SHOTS) for (const [k, [a, d]] of Object.entries(r.shots)) { fs.writeFileSync(`${process.env.SHOTS}/${k}_g.png`, Buffer.from(a.split(',')[1], 'base64')); fs.writeFileSync(`${process.env.SHOTS}/${k}_d.png`, Buffer.from(d.split(',')[1], 'base64')); }
   console.log('差最多的畫面：', [...r.out].sort((x, y) => y[6] - x[6]).slice(0, 8).map((x) => x.join(' ')).join('｜'));
-  const R = r.out, no = R.filter((x) => x[3] === 'X'), used = R.filter((x) => x[3] === 1), LIM = Q * Q * 16 / 9 * 3 * .0015, bad = used.filter((x) => x[4] > 2.2 || x[6] > LIM); // 影片轉 RGB 時的捨入約 1.3；表情符號每格位置差不到一個點
+  const R = r.out, no = R.filter((x) => x[3] === 'X'), used = R.filter((x) => x[3] === 1), LIM = Q * Q * 16 / 9 * 3 * .003, bad = used.filter((x) => x[4] > 2.2 || x[6] > LIM); // 影片轉 RGB 時的捨入約 1.3；縮圖的取樣方式不同，表情符號、亮片和高對比的邊緣會有一圈細線
   ok(!no.length, `每個畫面都有畫出來（${R.length} 個） ${no.slice(0, 5).map((x) => x.join(' ')).join('｜')}`); ok(!bad.length, `顯示卡合成 ${used.length} 個畫面，和原本的畫法一樣：平均差最多 ${Math.max(...used.map((x) => x[4]))}／255，差超過 24 的點最多 ${Math.max(...used.map((x) => x[6]))} 個 ${bad.slice(0, 14).map((x) => x.join(' ')).join('｜')}`);
   const names = [...new Set(R.filter((x) => x[3] === 0).map((x) => x[0]))]; console.log('照原本流程畫的模板：', names.join('、') || '無'); ok(names.length <= 3, `33 套裡大部分都能走顯示卡合成（只有 ${names.length} 套不行）`); ok(!errs.length, '沒有程式錯誤 ' + errs.join('｜')); await b.close();
 });
