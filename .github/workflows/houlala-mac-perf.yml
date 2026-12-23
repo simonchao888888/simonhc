@@ -20,7 +20,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: houlala/test/mac, fetch-depth: 1 }
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null && bash houlala/test/mac/make.sh "$RUNNER_TEMP/v"
+      - id: c
+        uses: actions/cache@v4
+        with: { path: '${{ runner.temp }}/v', key: "houlala-videos-${{ hashFiles('houlala/test/mac/**') }}" }
+      - if: steps.c.outputs.cache-hit != 'true' # 安裝偶爾會卡住不動，限時重試
+        run: |
+          for i in 1 2 3; do sudo timeout 150 sh -c 'apt-get update -qq && apt-get install -y -qq --no-install-recommends ffmpeg >/dev/null' && break; sudo pkill -9 apt-get || true; sleep 3; done
+          bash houlala/test/mac/make.sh "$RUNNER_TEMP/v"
       - uses: actions/upload-artifact@v4
         with: { name: videos, path: '${{ runner.temp }}/v', retention-days: 1, compression-level: 0 }
   mac:
