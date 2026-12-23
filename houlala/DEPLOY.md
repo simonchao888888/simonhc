@@ -46,7 +46,7 @@ npm test                      # 單元測試（付款驗證、字幕斷句、重
 npm run dev                   # http://localhost:8799（本機 D1，付款為測試模式）
 node test/api_e2e.mjs         # 會員、付款通知 e2e（需先 npm run dev）
 node test/asr_e2e.mjs         # 雲端辨識上限與不留內容（啟動方式寫在檔案開頭）
-node test/b21/pack.cjs        # 一鍵成片的瀏覽器測試（同資料夾還有 broll、beats、samples、restore；網址用 BASE 指定）
+node test/b21/pack.cjs        # 一鍵成片的瀏覽器測試（同資料夾還有 broll、beats、samples、restore、layer、slow；網址用 BASE 指定）
 ```
 
 ## 自動字幕與內容分析（Workers AI，只用免費額度）
@@ -61,7 +61,7 @@ node test/b21/pack.cjs        # 一鍵成片的瀏覽器測試（同資料夾還
 
 ## 量各階段秒數
 - 網址加 `?perf=1` 會顯示匯入、抽聲音、辨識、分析、套用、匯出各花幾秒（只有秒數，不含內容）。
-- `.github/workflows/houlala-mac-perf.yml`（手動執行，公開專案免費）：在 GitHub 的 macOS 主機用真的 Chrome／Safari 連跑正式站。
+- `.github/workflows/houlala-mac-perf.yml`（手動執行，公開專案免費）：在 GitHub 的 macOS 主機跑，參數 `what`：`now` 用真的 Chrome／Safari 連跑正式站、`safari` 只跑 Safari、`before` 同一台主機比較改版前的 B2.0、`ios` 在 iPhone 模擬器找 iOS 專屬錯誤（速度不能代表真機）。
 
 ## 學員開通碼（2026-12）
 - 網站是火辣辣學員專屬：註冊必須輸入開通碼（`codes` 資料表），一組碼開通一個帳號，預設 365 天（`users.pro_until`）。管理員（`ADMIN_EMAILS`）不需開通碼。

@@ -1776,7 +1776,7 @@ function syncEdit() {
   range('posY', () => S.posY, (v) => (S.posY = v), (v) => (v === 0 ? '置中' : v < 0 ? '偏上' : '偏下'));
   chips($('#speeds'), [[.5, '0.5x'], [.75, '0.75x'], [1, '1x'], [1.25, '1.25x'], [1.5, '1.5x'], [2, '2x']], S.speed, (v) => { S.speed = +v; active.playbackRate = S.speed; rebuild(); syncEdit(); save(); });
   $('#fxs').innerHTML = Object.entries(FX).map(([k, n]) => `<label><input type="checkbox" data-k="${k}"${S.fx[k] ? ' checked' : ''}>${n}</label>`).join('');
-  chips($('#quals'), [[720, '720p'], [1080, '1080p', !pro]], S.q, (v) => { if (+v === 1080 && !pro) { needPro('1080p 匯出是付費功能。'); return; } S.q = +v; S.qPicked = true; syncEdit(); setCanvasSize(); save(); });
+  chips($('#quals'), [[540, '540p 最快'], [720, '720p'], [1080, '1080p', !pro]], S.q, (v) => { if (+v === 1080 && !pro) { needPro('1080p 匯出是付費功能。'); return; } S.q = +v; S.qPicked = true; syncEdit(); setCanvasSize(); save(); });
 }
 $('#fxs').addEventListener('change', (e) => { const k = e.target.dataset.k; if (k) { S.fx[k] = e.target.checked; save(); } });
 function syncTitle() {
@@ -1843,7 +1843,7 @@ const encCaps = new Map();
 async function encConfig(W, H, q) {
   const k = W + 'x' + H; if (encCaps.has(k)) return encCaps.get(k);
   for (const hw of ['prefer-hardware', 'no-preference']) for (const codec of ['avc1.640028', 'avc1.4d0028', 'avc1.42E028', 'avc1.640033']) {
-    const c = { codec, width: W, height: H, bitrate: q >= 1080 ? 8e6 : 5e6, framerate: FPS, hardwareAcceleration: hw, avc: { format: 'avc' } };
+    const c = { codec, width: W, height: H, bitrate: q >= 1080 ? 8e6 : q >= 720 ? 5e6 : 3.2e6, framerate: FPS, hardwareAcceleration: hw, avc: { format: 'avc' } };
     try { if ((await VideoEncoder.isConfigSupported(c)).supported) { encCaps.set(k, c); return c; } } catch (e) {}
   }
   return null;
@@ -1942,6 +1942,8 @@ let job = null, bgT = 0; const jobHooks = [];
 const jobEvt = (j) => jobHooks.forEach((f) => { try { f(j); } catch (e) { console.error(e); } });
 const fpsKey = (q) => 'hl:fps' + q;
 // 預估匯出要幾秒：用這台裝置上次的實際速度；沒有紀錄回傳 null
+// 比目前快一級的畫質，和大約剩下幾成時間（實測：1080p → 720p 約 0.6，720p → 540p 約 0.67）
+const FASTER = { 1080: [720, .6, '在手機上看差別不大'], 720: [540, .67, '畫質會差一點，適合先看效果或傳訊息'] };
 const exportEta = (q = S.q, sec = total / S.speed) => { const f = +lsGet(fpsKey(q)); return f > 0 ? sec * FPS / f + 1 : null; };
 /* 建立並執行一個匯出工作。opt.bg：背景先做；opt.bench：只試跑幾格量速度。
    j：{ state:'run'|'done'|'fail'|'cancel', p, eta, fps, blob, W, H, dur, took, label, why } */
@@ -2070,12 +2072,12 @@ function showExportResult(blob, type, label, W, H, dur, took) {
 const showJob = (j) => { outJob = j; showExportResult(j.blob, 'video/mp4', j.label, j.W, j.H, j.dur, j.took); };
 const secTxt = (s) => { s = Math.max(1, Math.round(s)); if (s < 60) return `${s} 秒`; s = Math.round(s / 5) * 5; return `${Math.floor(s / 60)} 分${s % 60 ? ` ${s % 60} 秒` : '鐘'}`; };
 const NOTE_FAST = () => (IS_MOBILE ? '請把這個頁面留在最前面，先不要切到其他 App 或鎖定螢幕。' : '可以切換到其他分頁，但請不要關閉這一頁。');
-let expWatch = false; // 使用者正開著匯出視窗等結果
+let expWatch = false, expNo = 0; // expWatch：使用者正開著匯出視窗等結果；expNo：第幾次開視窗，前一次的收尾不可以動到後一次
 function jobUI(j) {
   const b = $('#exportBtn'), run = j?.state === 'run' || job?.state === 'run', fr = jobFresh();
   b.textContent = run && !expWatch ? '匯出中…' : fr ? '下載成片' : '匯出'; b.classList.toggle('ready', !!fr);
   if (!expWatch || !j) return;
-  if (j.state === 'run') { $('#expBar').style.width = (j.p * 100).toFixed(1) + '%'; $('#expTxt').textContent = j.eta == null ? '準備中…' : `${Math.round(j.p * 100)}%・約剩 ${secTxt(j.eta)}`; const slow = j.q >= 1080 && j.eta != null && j.p < .5 && (j.eta / (1 - j.p) > (IS_MOBILE ? 60 : 180)); $('#expSlow').hidden = !slow; if (slow) $('#expSlowTxt').textContent = `這台裝置匯出 1080p 大約要 ${secTxt(j.eta / (1 - j.p))}。改用 720p 大約 ${secTxt(j.eta / (1 - j.p) * .5)}，手機上看差別不大。`; }
+  if (j.state === 'run') { $('#expBar').style.width = (j.p * 100).toFixed(1) + '%'; $('#expTxt').textContent = j.eta == null ? '準備中…' : `${Math.round(j.p * 100)}%・約剩 ${secTxt(j.eta)}`; const dn = FASTER[j.q], sec = j.eta == null ? 0 : j.eta / (1 - j.p), slow = dn && j.p < .5 && sec > (j.q >= 1080 && IS_MOBILE ? 60 : 120); $('#expSlow').hidden = !slow; if (slow) { $('#expSlowTxt').textContent = `這台裝置匯出 ${j.q}p 大約要 ${secTxt(sec)}。改用 ${dn[0]}p 大約 ${secTxt(sec * dn[1])}，${dn[2]}。`; $('#exp720').textContent = `改用 ${dn[0]}p`; } }
 }
 jobHooks.push(jobUI);
 let wasBusy = false; // 匯出開始或結束時，換一次預覽的解析度
@@ -2088,9 +2090,9 @@ async function openExport() {
   if (playing) stopPlay(); clearTimeout(bgT);
   const fr = jobFresh(); if (fr) { showJob(fr); return; }
   $('#exp').hidden = false; $('#expRun').hidden = false; $('#expDone').hidden = true; $('#expAsk').hidden = true; $('#expSlow').hidden = true; $('#expBar').style.width = '0%'; $('#expTxt').textContent = '檢查裝置支援的格式…'; $('#expNote').textContent = NOTE_FAST(); $('#expHide').hidden = false;
-  expWatch = true; const sup = await fastSupport(); if (!expWatch) return;
+  const no = ++expNo; expWatch = true; const sup = await fastSupport(); if (no !== expNo || !expWatch) return;
   if (!sup.ok) { expWatch = false; askRealtime(sup.why); return; }
-  const j = await exportJob(S.q); expOnce = true; if (job !== j) return; // 期間改了設定或換成 720p，由新的工作接手
+  const j = await exportJob(S.q); expOnce = true; if (no !== expNo || job !== j) return; // 期間改了設定或換了畫質，由新的一次接手
   if (!expWatch) { if (j.state === 'done') toast('成片已經匯出好了，按右上角「下載成片」'); return; } expWatch = false; jobUI(j);
   if (j.state === 'done') showJob(j); else if (j.state === 'cancel') { $('#exp').hidden = true; toast('已取消匯出'); } else askRealtime(j.why);
 }
@@ -2104,7 +2106,7 @@ $('#exportBtn').addEventListener('click', openExport);
 $('#expGo').addEventListener('click', realtimeExport);
 $('#expAskNo').addEventListener('click', () => { $('#exp').hidden = true; });
 $('#expHide').addEventListener('click', () => { expWatch = false; if (job) job.bg = true; expOnce = true; $('#exp').hidden = true; jobUI(job); toast('匯出會繼續在背景進行，完成後按右上角「下載成片」'); });
-$('#exp720').addEventListener('click', async () => { S.q = 720; S.qPicked = true; syncEdit(); setCanvasSize(); save(); expWatch = false; job?.cancel(); await job?.done; openExport(); });
+$('#exp720').addEventListener('click', async () => { S.q = FASTER[S.q]?.[0] || 720; S.qPicked = true; syncEdit(); setCanvasSize(); save(); expWatch = false; job?.cancel(); await job?.done; openExport(); });
 let rec = null, sink = null, writeChain = Promise.resolve(), expCancel = false, expMime = '';
 function pickMime() {
   if (!window.MediaRecorder) return null;
@@ -2311,7 +2313,7 @@ $('#wizBtn').addEventListener('click', () => { if (!clips.length) { warmUp(); $(
 window.HLApp = {
   get S() { return S; }, get clips() { return clips; }, get segs() { return segs; }, get total() { return total; }, get vtotal() { return vtotal; }, get pos() { return pos; }, get playing() { return playing; }, get job() { return job; }, get asrBusy() { return asrBusy; }, set asrBusy(v) { asrBusy = v; }, get musicBuf() { return musicBuf; }, get bgWhy() { return bgWhy; }, get tab() { return tab; },
   $, clamp, fmt, escH, toast, secTxt, chips, rr, cv, titleBottom, touch: () => { dirty = true; }, get pid() { return pid; }, TEMPLATES, MUSIC, IS_MOBILE, WIZ_TPLS, FILLER, jobHooks, lsGet, lsSet, warmUp, rebuild, save, histPush, syncUI, syncTitle, renderClips, renderSubList, renderTpls, setTab, syncPack, moodMusic, facesSoon, seek, toTL, subTL, toSrc, playRange, togglePlay, stopPlay, startPreview, plan, proUsed, needPro,
-  subText, mkSub, takeCuts, asCut, KN, cutName, asrMode, setAsrMode, transcribe, decode16k, findFaces, liveSubs, findSilence, loadMedia, loadScript, loadOpenCC, textFixer, ensureFont, applyTemplate, setMusic, musicBufFor, exportSig, exportJob, benchExport, exportEta, fastSupport, bgAllowed, bgSoon, jobFresh, openExport, resultFile, wizOpen,
+  subText, mkSub, takeCuts, asCut, KN, cutName, asrMode, setAsrMode, transcribe, decode16k, findFaces, liveSubs, findSilence, loadMedia, loadScript, loadOpenCC, textFixer, ensureFont, applyTemplate, setMusic, musicBufFor, exportSig, exportJob, benchExport, exportEta, FASTER, fastSupport, bgAllowed, bgSoon, jobFresh, openExport, resultFile, wizOpen,
 };
 
 // ---------- 啟動 ----------

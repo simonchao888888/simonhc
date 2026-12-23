@@ -1,17 +1,28 @@
 # 用 GitHub 的 macOS 主機（真的 Chrome、Safari）量一鍵成片的時間。手動執行；公開專案不收費
 # what：now＝量正式站（預設，Chrome 與 Safari）；safari＝只跑 Safari；before＝在同一種主機量改版前的 B2.0 與手機模式（模擬）
+# ios＝在電腦版 Safari 與 iPhone 模擬器的 Safari 各跑一次，找 Safari 專屬的錯誤（速度不能代表真機）
 # os：排不到 macos-15 時可改用 macos-14、macos-15-intel、macos-26
 name: Houlala Mac 量時間
 on:
   workflow_dispatch:
     inputs:
-      what: { description: 'now、safari 或 before', default: 'now', required: false }
+      what: { description: 'now、safari、ios 或 before', default: 'now', required: false }
       os: { description: '主機', default: 'macos-15', required: false }
 permissions:
   contents: read
 jobs:
+  videos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: houlala/test/mac, fetch-depth: 1 }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null && bash houlala/test/mac/make.sh "$RUNNER_TEMP/v"
+      - uses: actions/upload-artifact@v4
+        with: { name: videos, path: '${{ runner.temp }}/v', retention-days: 1, compression-level: 0 }
   mac:
-    if: inputs.what != 'before'
+    if: inputs.what == 'now' || inputs.what == 'safari'
+    needs: videos
     runs-on: ${{ inputs.os || 'macos-15' }}
     timeout-minutes: 45
     continue-on-error: true
@@ -22,33 +33,62 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: houlala/test/mac, fetch-depth: 1 }
-      - run: brew install --quiet ffmpeg >/dev/null 2>&1; ffmpeg -version | head -1
-      - run: bash houlala/test/mac/make.sh "$RUNNER_TEMP/v"
+      - uses: actions/download-artifact@v4
+        with: { name: videos, path: '${{ runner.temp }}/v' }
       - name: 量時間
         run: |
           mkdir -p "$RUNNER_TEMP/w" && cd "$RUNNER_TEMP/w" && cp "$GITHUB_WORKSPACE/houlala/test/mac/run.mjs" . && npm init -y >/dev/null && npm i --silent playwright-core@1.56 >/dev/null 2>&1
           [ "${{ matrix.browser }}" = safari ] && sudo safaridriver --enable
           node run.mjs ${{ matrix.browser }} "$RUNNER_TEMP/v/hevc60.mov" 1
+          mkdir -p keep && mv out-*.mp4 keep/ 2>/dev/null || true
           node run.mjs ${{ matrix.browser }} "$RUNNER_TEMP/v/t180.mp4" ${{ inputs.what == 'safari' && 2 || 5 }}
           node run.mjs ${{ matrix.browser }} "$RUNNER_TEMP/v/t180.mp4" ${{ inputs.what == 'safari' && 1 || 3 }} "" q720
-          for f in out-*.mp4; do echo "$f"; ffprobe -v error -show_entries stream=codec_name,width,height,nb_frames,duration -of compact "$f"; done
+          cp *.png keep/ 2>/dev/null || true; ls -la . keep
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: 'perf-${{ matrix.browser }}', path: '${{ runner.temp }}/w/*.png', retention-days: 3 }
+        with: { name: 'perf-${{ matrix.browser }}', path: '${{ runner.temp }}/w/keep', retention-days: 3, compression-level: 0 }
   before:
     if: inputs.what == 'before'
-    runs-on: macos-15
-    timeout-minutes: 60
+    needs: videos
+    runs-on: ${{ inputs.os || 'macos-15' }}
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: houlala/test/mac, fetch-depth: 1, path: now }
       - uses: actions/checkout@v4
         with: { ref: 44a34b73f34db406af01fde78fb3e99b0b739df0, sparse-checkout: houlala/public, fetch-depth: 1, path: old }
-      - run: brew install --quiet ffmpeg >/dev/null 2>&1; bash now/houlala/test/mac/make.sh "$RUNNER_TEMP/v"
+      - uses: actions/download-artifact@v4
+        with: { name: videos, path: '${{ runner.temp }}/v' }
       - name: 量時間
         run: |
           python3 -m http.server 8790 -d old/houlala/public >/dev/null 2>&1 &
           mkdir -p "$RUNNER_TEMP/w" && cp now/houlala/test/mac/*.mjs "$RUNNER_TEMP/w" && cd "$RUNNER_TEMP/w" && npm init -y >/dev/null && npm i --silent playwright-core@1.56 >/dev/null 2>&1
-          echo '== 改版前，電腦模式'; node old.mjs "$RUNNER_TEMP/v/t180.mp4" 2
-          echo '== 改版前，手機模式（模擬）'; node old.mjs "$RUNNER_TEMP/v/t180.mp4" 1 phone
-          echo '== 現在，手機模式（模擬）'; node run.mjs chrome "$RUNNER_TEMP/v/t180.mp4" 2 "" phone
+          V="$RUNNER_TEMP/v/t180.mp4"; export LIMIT=1200
+          echo '== 改版前，電腦模式'; node old.mjs "$V" 1
+          echo '== 現在，電腦模式'; node run.mjs chrome "$V" 1
+          echo '== 改版前，手機模式（模擬）'; node old.mjs "$V" 1 phone
+          echo '== 現在，手機模式（模擬）'; node run.mjs chrome "$V" 1 "" phone
+  ios:
+    if: inputs.what == 'ios'
+    needs: videos
+    runs-on: ${{ inputs.os || 'macos-15' }}
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "houlala/public\nhoulala/test/mac", fetch-depth: 1 }
+      - uses: actions/download-artifact@v4
+        with: { name: videos, path: '${{ runner.temp }}/v' }
+      - name: 電腦版 Safari
+        run: |
+          mkdir -p "$RUNNER_TEMP/w/s1" "$RUNNER_TEMP/w/s2" "$RUNNER_TEMP/w/i1" "$RUNNER_TEMP/w/i2"
+          SAFARI=1 LIMIT=420 OUT="$RUNNER_TEMP/w/s1" node houlala/test/mac/ios.mjs "$RUNNER_TEMP/v/t180.mp4"; killall Safari || true
+          SAFARI=1 LIMIT=300 OUT="$RUNNER_TEMP/w/s2" node houlala/test/mac/ios.mjs "$RUNNER_TEMP/v/hevc60.mov"; killall Safari || true
+      - name: iPhone 模擬器
+        if: always()
+        run: |
+          xcodebuild -version | head -1
+          LIMIT=900 OUT="$RUNNER_TEMP/w/i1" node houlala/test/mac/ios.mjs "$RUNNER_TEMP/v/hevc60.mov"; xcrun simctl shutdown all || true
+          LIMIT=900 OUT="$RUNNER_TEMP/w/i2" node houlala/test/mac/ios.mjs "$RUNNER_TEMP/v/t180.mp4" q720
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: perf-ios, path: '${{ runner.temp }}/w', retention-days: 3, compression-level: 0 }
