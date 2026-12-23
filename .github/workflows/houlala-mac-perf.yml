@@ -38,7 +38,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/w/keep" && cd "$RUNNER_TEMP/w" && cp "$GITHUB_WORKSPACE/houlala/test/mac/run.mjs" . && npm init -y >/dev/null && npm i --silent playwright-core@1.56 >/dev/null 2>&1; V="$RUNNER_TEMP/v"
           if [ "${{ inputs.what }}" = chrome ]; then
             FIX=fin180 PLAIN=1 NOSIM=1 LIMIT=2500 node "$GITHUB_WORKSPACE/houlala/test/mac/ios.mjs" "$V/t180.mp4" > server.log 2>&1 & sleep 2; U='http://localhost:8790/app/?perf=1'
-            node run.mjs chrome "$V/t180.mp4" 3 "$U"; mv out-*.mp4 keep/; node run.mjs chrome "$V/t180.mp4" 1 "$U" q720; cat server.log | tail -20
+            node run.mjs chrome "$V/t180.mp4" 5 "$U"; mv out-*.mp4 keep/; node run.mjs chrome "$V/t180.mp4" 3 "$U" q720; cat server.log | tail -20
           else
             node run.mjs chrome "$V/hevc60.mov" 1; for f in out-*.mp4; do mv "$f" "keep/hevc-$f"; done; node run.mjs chrome "$V/t180.mp4" 5; mv out-*.mp4 keep/; node run.mjs chrome "$V/t180.mp4" 3 "" q720
           fi
