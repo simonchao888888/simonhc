@@ -9,7 +9,6 @@ import { social, parent, brandById, fbShare, href as bhref } from '../../lib/bra
 import PiLayout from '../../layouts/PiLayout.astro';
 import PiImg from '../../components/PiImg.astro';
 import PiCalc from '../../components/PiCalc.astro';
-import PiNewsletter from '../../components/PiNewsletter.astro';
 import { entries, metricsById, srcById, BASE, levels, catById, natureLabel, taxonomy, entryImg, domainOf, cqiText, dciText, globalOf, searchLogOf, casesOf, caseAnalysis, caseTypeCls, caseFields } from '../../lib/pi';
 import { fmtMoney, fmtPct, fmtYears, DEFAULT_MARGINAL, CQI_WEIGHTS, CQI_LABELS, replOf, scenarios, cumulative, utilCurve, sensitivity, costTotals, hurdleOf, DCI_LABELS, BENCHMARK, ownPreset, calcMatches } from '../../lib/pi-calc.mjs';
 import { flow, capitalBar, waterfall, riskMatrix } from '../../lib/pi-svg.mjs';
@@ -87,7 +86,7 @@ const summary = [
   ['這是什麼', e.summary],
   ['錢從哪裡來', `${natureLabel[e.nature]}：${e.income}`],
   ['要投入多少', e.minCapital?.v != null ? `最低約 ${fmtMoney(e.minCapital.v)}（${e.minCapital.note}）` : `沒有可引用的最低金額。${e.minCapital?.note ?? ''}`],
-  [condOnly ? cond[0] : '一年可拿回', sc ? `${fmtMoney(m.netAfter ?? m.netPre)}（以 ${fmtMoney(sc.capital)} 試算、${m.netAfter != null ? '稅後' : '稅前'}），${m.yieldEcon != null ? `扣本金回收後（所得稅前）經濟淨收益率 ${fmtPct(m.yieldEcon)}` : condOnly ? cond[3] : '主要投入是時間、作品或保費，不計算收益率'}${sc.anchored ? '' : '。含研究假設，請換成你自己的數字'}` : '缺少可信數據，本站不估算'],
+  [condOnly ? cond[0] : '一年可拿回', sc ? `${fmtMoney(m.netAfter ?? m.netPre)}（以 ${fmtMoney(sc.capital)} 試算、${m.netAfter != null ? '稅後' : '稅前'}），${m.yieldEcon != null ? `${sc.priceLoss ? '扣掉近一年跌價後' : '扣本金回收後'}（所得稅前）經濟淨收益率 ${fmtPct(m.yieldEcon)}` : condOnly ? cond[3] : '主要投入是時間、作品或保費，不計算收益率'}${sc.anchored ? '' : '。含研究假設，請換成你自己的數字'}` : '缺少可信數據，本站不估算'],
   ['最大風險', [e.cons[0], e.failures[0]].filter(Boolean).join('；')],
   ['適合誰', `每月可投入約 ${e.monthlyHours} 小時、能接受本金風險「${levels.principalRisk[e.principalRisk]}」、專業門檻 ${e.skill}/5 的人`],
 ];
@@ -120,7 +119,8 @@ const chartMeta = (unit: string) => `單位：${unit} ／ 資料期間：${perio
     <div class="rlayout">
       <article class="rmain">
         <section class="summary1" id="summary"><h2>一分鐘研究摘要</h2><ul>{summary.map(([k, v]) => <li><b>{k}：</b>{v}</li>)}</ul>
-          {extra && <p class="xdist"><b>另外領到、但不算進上面數字：</b>約 {fmtMoney(extra.v)}／年。{extra.label}</p>}</section>
+          {extra && <p class="xdist"><b>另外領到、但不算進上面數字：</b>約 {fmtMoney(extra.v)}／年。{extra.label}</p>}
+          {sc?.priceLoss && <p class="xdist"><b>但價格也跌了：</b>近一年約 −{fmtMoney(sc.priceLoss.v)}。{sc.priceLoss.label}</p>}</section>
 
         <h2 id="metrics" style="margin-top:var(--s5)">核心指標</h2>
         <div class="corem">
@@ -128,7 +128,7 @@ const chartMeta = (unit: string) => `單位：${unit} ／ 資料期間：${perio
           <div><small>每月管理時間</small><b>{e.monthlyHours} 小時</b><span>建置約 {e.setupHours} 小時</span></div>
           <div><small>被動程度 PI</small><b>{Math.round(m.pi.score)}</b><span>{levels.passivity[e.passivity]}・每月 {e.monthlyHours} 小時</span></div>
           <div><small>{condOnly ? cond[0] : '淨收益（年）'}</small><b class={!condOnly && m.netAfter != null ? (m.netAfter >= 0 ? 'pos' : 'neg') : ''}>{m.netAfter != null ? fmtMoney(m.netAfter) : m.netPre != null ? fmtMoney(m.netPre) : '資料不足'}</b><span>{condOnly ? cond[1] : m.netAfter != null ? '稅後' : m.netPre != null ? '稅前（稅制待查證）' : '缺少可信數據'}</span></div>
-          <div><small>經濟淨收益率</small><b class={m.yieldEcon != null ? (m.yieldEcon >= BENCHMARK.rate ? 'pos' : 'neg') : ''}>{m.yieldEcon != null ? fmtPct(m.yieldEcon) : m.hasScenario ? '不適用' : '資料不足'}</b><span>{m.yieldEcon == null ? (condOnly ? '不是固定報酬' : sc ? '主要投入不是本金' : '缺少可信數據') : m.depr > 0 ? '稅前，已扣本金回收' : `稅前，對照定存 ${BENCHMARK.text}`}</span></div>
+          <div><small>經濟淨收益率</small><b class={m.yieldEcon != null ? (m.yieldEcon >= BENCHMARK.rate ? 'pos' : 'neg') : ''}>{m.yieldEcon != null ? fmtPct(m.yieldEcon) : m.hasScenario ? '不適用' : '資料不足'}</b><span>{m.yieldEcon == null ? (condOnly ? '不是固定報酬' : sc ? '主要投入不是本金' : '缺少可信數據') : m.priceLoss > 0 ? '稅前，已扣近一年跌價' : m.depr > 0 ? '稅前，已扣本金回收' : `稅前，對照定存 ${BENCHMARK.text}`}</span></div>
           <div><small>可複製性</small><b>{Math.round(rp.score)}</b><span>資本 {rp.capital}／系統 {rp.system}（滿分 5）</span></div>
           <div><small>資產流動性</small><b>{levels.liquidity[e.liquidity]}</b><span>本金風險：{levels.principalRisk[e.principalRisk]}</span></div>
           <div><small>現金流品質 CQI</small><b>{cqiText(m)}</b><span>{m.cqi != null ? (m.ranked ? '已達正式排名門檻' : '未排名：' + m.cqiReason) : m.cqiReason}</span></div>
@@ -149,6 +149,7 @@ const chartMeta = (unit: string) => `單位：${unit} ／ 資料期間：${perio
             <tr><td>所得稅（估）</td><td class="n">{m.tax == null ? '待查證' : (m.tax >= 0 ? '−' : '+') + fmtMoney(Math.abs(m.tax))}</td><td>{TAX_NAME[sc.tax.model] ?? sc.tax.model}{sc.tax.taxableShare != null ? `（股利所得占 ${Math.round(sc.tax.taxableShare * 100)}%）` : ''}{sc.tax.rate != null ? `（分離課稅 ${sc.tax.rate * 100}%）` : ''}</td></tr>
             {m.nhi > 0 && <tr><td>補充保費（估）</td><td class="n">−{fmtMoney(m.nhi)}</td><td>2.11%</td></tr>}
             <tr><td><b>稅後淨現金流</b></td><td class="n"><b>{m.netAfter != null ? fmtMoney(m.netAfter) : '待查證'}</b></td><td>{sc.nhiNote}</td></tr>
+            {m.priceLoss > 0 && <tr><td>近一年跌價（不是現金支出）</td><td class="n">−{fmtMoney(m.priceLoss)}</td><td>沒賣出就還沒實現，但經濟淨收益率與排名已扣掉</td></tr>}
             {m.depr > 0 && <tr><td>本金回收（設備耗損）</td><td class="n">−{fmtMoney(m.depr)}</td><td>本金 ÷ {sc.years} 年；是拿回自己的錢，不是獲利</td></tr>}
           </tbody></table></div>
 
@@ -300,7 +301,6 @@ const chartMeta = (unit: string) => `單位：${unit} ／ 資料期間：${perio
         <nav class="panel rtoc" aria-label="本頁章節"><h3>本頁章節</h3>{toc.map(([id, t]) => <a href={`#${id}`}>{t}</a>)}</nav>
       </aside>
     </div>
-    <div style="margin-top:var(--s8)"><PiNewsletter /></div>
   </div>
   <script>
     import { isFav, toggleFav, cmps, toggleCmp } from '../../lib/pi-store';

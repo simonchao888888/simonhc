@@ -1,0 +1,31 @@
+name: 被動收入研究所 部署後實測
+# 每次 Deploy 成功後，等正式站更新，再用瀏覽器測搜尋、健檢、試算器、四個入口與訂閱表單（不送出名單、不計入訪客統計）
+on:
+  workflow_run: { workflows: [Deploy], types: [completed] }
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency: { group: pi-postdeploy, cancel-in-progress: true }
+jobs:
+  test:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: 等正式站換成剛發布的版本（最多 15 分鐘）
+        run: |
+          git fetch -q --depth 1 origin gh-pages
+          want=$(git show FETCH_HEAD:passive-income/index.html | sha256sum | cut -c1-16)
+          for i in $(seq 1 30); do
+            got=$(curl -fsS "https://simonhc.com/passive-income/" | sha256sum | cut -c1-16) || got=none
+            [ "$got" = "$want" ] && { echo "正式站已更新"; exit 0; }
+            sleep 30
+          done
+          echo "::warning::15 分鐘後正式站首頁仍和 gh-pages 不同，照目前版本測試"
+      - run: npm i --no-save --no-audit --no-fund playwright && npx playwright install --with-deps chromium
+      - run: node tests/pi_stage2_e2e.mjs https://simonhc.com
+      - if: always()
+        run: node tests/pi_stage1_e2e.mjs https://simonhc.com

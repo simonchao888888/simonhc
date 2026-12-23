@@ -36,7 +36,7 @@ ok('全球研究頁統計由資料庫產生', () => {
   assert.ok(new RegExp(`<b[^>]*>${intl}</b><span[^>]*>國際實證資料`).test(h));
   assert.ok(new RegExp(`<b[^>]*>${G.items.filter((g) => g.evidence_type === 'C').length}</b><span[^>]*>企業財報`).test(h));
   assert.ok(!/台灣第一|最權威/.test(h));
-  const home = fs.readFileSync(new URL('index.html', dist), 'utf8'); assert.ok(home.includes('全球被動收入實證研究') && home.includes(`<b>${intl}</b><span>國際實證資料</span>`));
+  const me = fs.readFileSync(new URL('methodology/index.html', dist), 'utf8'); assert.ok(me.includes(`<b>${intl}</b><span>筆國際實證資料</span>`), '研究方法頁的國際資料筆數'); // 2026-12-24 起統計由首頁移到研究方法頁
 });
 ok('研究頁顯示全球案例並附來源', () => {
   for (const g of G.items.filter((x) => x.research_entry)) { const h = fs.readFileSync(new URL(`${g.research_entry}/index.html`, dist), 'utf8'); assert.ok(h.includes('全球市場研究') && h.includes(g.source_url.replace(/&/g, '&amp;')), g.case_id); }

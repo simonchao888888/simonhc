@@ -11,7 +11,7 @@ import copy, glob, importlib, os, re
 SETTABLE = {'summary', 'how', 'income', 'tw', 'minCapital', 'typicalCapital', 'setupHours', 'monthlyHours', 'fixedCosts', 'variableCosts', 'tax', 'law',
             'financing', 'capexReserve', 'pros', 'cons', 'failures', 'scaleCost', 'steps', 'stress', 'drawdown', 'credibility', 'scenario', 'exit', 'missing', 'upside'}
 # merge=dict(scenario={...})：只改既有試算的部分欄位（不必重寫整份 scenario）
-MERGEABLE = {'tax', 'gross', 'grossBasis', 'grossCalc', 'nhiNote', 'extraDist', 'anchored', 'maxCapital', 'scaleNote', 'payouts'}
+MERGEABLE = {'tax', 'gross', 'grossBasis', 'grossCalc', 'nhiNote', 'extraDist', 'anchored', 'maxCapital', 'scaleNote', 'payouts', 'costs', 'priceLoss'}
 TAX_MODELS = {'interest', 'dividend', 'separate', 'rent', 'other', 'business', 'overseas', 'none', 'unknown'}
 LISTS = {'fixedCosts', 'variableCosts', 'pros', 'cons', 'failures', 'steps'}
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -72,6 +72,8 @@ def check_scenario_rules(w, sc):
     if t.get('model') == 'dividend' and t.get('taxableShare', 1) < 1: errs.append(f'{w} 配息含非股利來源（taxableShare<1）：gross 只能放股利支撐的部分，其餘放 extraDist')
     ex = sc.get('extraDist')
     if ex is not None and not (isinstance(ex, dict) and ex.get('v', 0) > 0 and ex.get('label')): errs.append(f'{w} extraDist 須為 dict(v>0, label)')
+    pl = sc.get('priceLoss')
+    if pl is not None and not (isinstance(pl, dict) and pl.get('v', 0) > 0 and pl.get('label')): errs.append(f'{w} priceLoss 須為 dict(v>0, label)')
     if t.get('savingsDeduction') and t.get('model') != 'interest': errs.append(f'{w} savingsDeduction 只適用存款利息')
     return errs
 
