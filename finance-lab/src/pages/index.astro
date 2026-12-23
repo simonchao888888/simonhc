@@ -174,7 +174,7 @@ const PRIV = [
 
   <!-- 第六區：60 項資金工具百科 -->
   <section class="v9-section" aria-labelledby="inst-h">
-    <div class="v9-section-head"><div><div class="eyebrow">{INSTRUMENTS.length} INSTRUMENTS</div><h2 id="inst-h">{INSTRUMENTS.length} 項資金工具百科</h2><p>契約類型、主管機關、法律依據、利息計算、提前清償、違約後果與申訴管道；查不到可靠資料的欄位寫「尚未查證」。</p></div><a href="/instruments/">比較中心 →</a></div>
+    <div class="v9-section-head"><div><div class="eyebrow">{INSTRUMENTS.length} INSTRUMENTS</div><h2 id="inst-h">{INSTRUMENTS.length} 項資金工具百科</h2><p>契約類型、主管機關、法律依據、利息計算、提前清償、違約後果與申訴管道；查不到可靠資料的欄位寫「尚未查證」。</p></div><a href="/financing/">看融資百科與比較 →</a></div>
     <div class="instw">{FIN_CATS.filter((c) => c.id !== 'high-risk').slice(0, 8).map((c) => (
       <div class="instg"><h3><a href={`/financing/${c.id}/`}>{c.name}</a></h3><p>{INSTRUMENTS.filter((i) => i.category === c.id).map((i, k) => <>{k > 0 && '・'}<a href={`/instruments/${i.instrument_id}/`}>{i.name_zh_tw}</a></>)}</p></div>))}</div>
   </section>

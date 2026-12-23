@@ -60,3 +60,9 @@ jobs:
           git init -q -b "$B" && git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A && git commit -q -m "發布 $(date -u -d '+8 hours' '+%Y-%m-%d %H:%M') tree ${{ steps.same.outputs.tree }}"
           git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "$B"
+      - name: 部署後搜尋測試（線上索引檔 200＋實際搜尋「房貸」「質押」「當舖」「玉山」；失敗則本次部署標示失敗）
+        if: steps.same.outputs.skip != 'true' && steps.same.outputs.branch == 'gh-pages-finance'
+        run: |
+          npm i --no-save --no-audit --no-fund playwright >/dev/null && npx playwright install --with-deps chromium >/dev/null
+          sleep 45
+          node tests/e2e/search_live.mjs "${{ vars.FIN_SITE_URL || 'https://finance.simonhc.com' }}" 6

@@ -13,13 +13,17 @@ const site = (env) => (env.SITE_URL || 'https://finance.simonhc.com').replace(/\
 
 // ---------------- 靜態網站（讀 gh-pages-finance 分支）----------------
 const TYPES = { html: 'text/html; charset=utf-8', css: 'text/css; charset=utf-8', js: 'text/javascript; charset=utf-8', json: 'application/json; charset=utf-8', xml: 'application/xml; charset=utf-8', txt: 'text/plain; charset=utf-8', svg: 'image/svg+xml', png: 'image/png', jpg: 'image/jpeg', webp: 'image/webp', avif: 'image/avif', ico: 'image/x-icon', woff2: 'font/woff2' };
+const REDIRECTS = { '/instruments/': '/financing/', '/instruments/index.html': '/financing/', '/policy/': '/policy/fed/', '/policy/index.html': '/policy/fed/' };
 async function serveStatic(req, env, ctx) {
   const url = new URL(req.url);
   let path;
   try { path = decodeURIComponent(url.pathname); } catch { return new Response('Bad request', { status: 400 }); }
   if (path.includes('..')) return new Response('Bad request', { status: 400 });
+  // 已合併的頁面一律 301 轉址（V11：既有網址不可失效）
+  const moved = REDIRECTS[path] || REDIRECTS[path + '/'];
+  if (moved) return Response.redirect(`${url.origin}${moved}${url.search}`, 301);
   if (path.endsWith('/')) path += 'index.html';
-  else if (!/\.[a-z0-9]+$/i.test(path)) return Response.redirect(`${url.origin}${url.pathname}/${url.search}`, 301);
+  else if (!/\.[a-z0-9_]+$/i.test(path)) return Response.redirect(`${url.origin}${url.pathname}/${url.search}`, 301);
   const cache = caches.default;
   const key = new Request(`${url.origin}${path}`);
   let res = await cache.match(key);

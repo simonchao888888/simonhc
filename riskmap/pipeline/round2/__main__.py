@@ -47,7 +47,9 @@ def init():
     add = [dict(i, status='pending') for i in new if i['key'] not in have]
     q['items'] += add; dump(Q, q); print('新加入', len(add)); status(q)
 def claim(a):
-    q = load(Q); got = [i for i in q['items'] if i['pool'] == a.pool and free(i)][:a.n]
+    q = load(Q); want = set(a.keys or [])   # --keys：指定優先領取的項目（例如近期的單一來源事件）
+    cand = [i for i in q['items'] if i['pool'] == a.pool and free(i)]
+    got = [i for i in cand if i['key'] in want] + [i for i in cand if i['key'] not in want]; got = got[:max(a.n, len(want))] if want else got[:a.n]
     for i in got: i.update(status='claimed', claimed_by=a.by, claimed_at=now_iso())
     if a.pool == 'leads':
         L = {l.get('key'): l for l in load(DATA / 'crawl_plan.json')['leads']}
@@ -133,12 +135,12 @@ def apply(a):
                 if len({group(s[0]) for s in e['src'] + src} - {None}) < 2: errs.append('仍不足兩家不同媒體集團')
                 if any(s[2] in urls for s in src): errs.append('來源網址已在資料庫')
                 if not r.get('reason'): errs.append('缺 reason')
-                if r.get('addr') and not r['addr'].startswith(e['city'] + (r.get('dist') or e.get('dist') or '')): errs.append('addr 開頭不符')
+                if r.get('addr') and not r['addr'].startswith((e.get('city') or it['city']) + (r.get('dist') or e.get('dist') or '')): errs.append('addr 開頭不符')
             if not errs:
                 e['src'] += src; urls.update(s[2] for s in src); e['ver'] = 'B'; e['st'] = '兩家以上獨立媒體'; e['checked'] = today
                 ch = [f for f in ('warn', 'summary', 'addr', 'lvl', 'dist', 'kind', 'type') if r.get(f) is not None and r[f] != e.get(f)]
                 for f_ in ch: e[f_] = r[f_]
-                cnt['C 升 B'] += 1; log(k, f"{e['city']}{e.get('dist') or ''}{e['kind']}（{e['date']}）", f"補來源：{'、'.join(s[0] for s in src)}、C 升 B" + ('、補路段' if 'addr' in ch else ''), r['reason'])
+                cnt['C 升 B'] += 1; log(k, f"{e.get('city') or it['city']}{e.get('dist') or ''}{e['kind']}（{e['date']}）", f"補來源：{'、'.join(s[0] for s in src)}、C 升 B" + ('、補路段' if 'addr' in ch else ''), r['reason'])
         elif it['pool'] == 'second_source':
             e = N.get(k)
             if e and r.get('searches'): e['warn'] = ((e.get('warn') or '') + f"（{today} 另搜 {r['searches']} 次沒有找到第二家）").strip()
@@ -178,7 +180,7 @@ def apply(a):
     dump(Q, q)
 ap = argparse.ArgumentParser(); sp = ap.add_subparsers(dest='cmd', required=True)
 sp.add_parser('init'); sp.add_parser('status')
-c = sp.add_parser('claim'); c.add_argument('--pool', choices=POOLS, required=True); c.add_argument('--n', type=int, required=True); c.add_argument('--by', required=True); c.add_argument('--out', required=True)
+c = sp.add_parser('claim'); c.add_argument('--pool', choices=POOLS, required=True); c.add_argument('--n', type=int, required=True); c.add_argument('--by', required=True); c.add_argument('--out', required=True); c.add_argument('--keys', nargs='*', help='優先領取的 key')
 r = sp.add_parser('release'); r.add_argument('--by', required=True)
 p = sp.add_parser('apply'); p.add_argument('files', nargs='+'); p.add_argument('--run', required=True); p.add_argument('--dry', action='store_true')
 a = ap.parse_args(); dict(init=lambda: init(), status=lambda: status(), claim=lambda: claim(a), release=lambda: release(a), apply=lambda: apply(a))[a.cmd]()
