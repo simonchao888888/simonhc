@@ -688,5 +688,21 @@
   },
   "action": "merged",
   "basis": "auto：兩邊路名相符、日期相差 ≤1 天、類型相容、候選唯一"
+ },
+ {
+  "news_id": "tw-2018-02-anle-leli2-community-co",
+  "official_id": "nfan-3532",
+  "features": {
+   "date_diff": 0,
+   "road": true,
+   "district": true,
+   "deaths": true,
+   "news_deaths": 1,
+   "official_deaths": 1,
+   "n_candidates": 1,
+   "verdict": "auto_merge"
+  },
+  "action": "merged",
+  "basis": "auto：兩邊路名相符、日期相差 ≤1 天、類型相容、候選唯一"
  }
 ]

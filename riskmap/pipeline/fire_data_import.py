@@ -5,7 +5,7 @@ import datetime, re
 from . import location_normalizer as LN, event_classifier as EC
 DS13764 = 'https://data.gov.tw/dataset/13764'
 NOTICE = 'https://www.nfa.gov.tw/cht/index.php?code=list&flag=detail&ids=22&article_id={}'
-NOTICE_DATE_IS_PUBLISH = {3410, 3532}   # 公告標題沒有日期，以公告日期代替
+NOTICE_DATE_IS_PUBLISH = {3410}   # 公告標題沒有日期，以公告日期代替（3532 已由中時 2018-02-09 報導證實事件日就是 2018-02-08）
 def case_date(no):
     """開放資料的案件編號含發生日：縣市代碼後面依序是 2 碼西元年、A–L（1–12 月）、2 碼日，例如 I15A20C1 → 2015-01-20。解析不了回傳 None。"""
     m = re.match(r'[A-Z](\d\d)([A-L])(\d\d)', str(no or ''))
