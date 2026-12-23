@@ -73,9 +73,23 @@ function plan(S, ranges) {
   }
   return out;
 }
+/* 這個關鍵格能不能直接從它開始解碼。H.264 要真的是 IDR 才行：有些相機、剪輯軟體輸出的關鍵格只是 I 格（開放式 GOP），後面會用到更前面的畫面，從它開始會解碼失敗 */
+async function canStart(v, i) {
+  if (!i || !/^avc/.test(v.codec) || !v.config.description) return true; const m = v.idr ||= new Map(); if (m.has(i)) return m.get(i);
+  const s = v.samples[i], nl = (new Uint8Array(v.config.description)[4] & 3) + 1; let r = true;
+  for (const n of [Math.min(s.size, 4096), s.size]) {
+    const b = new Uint8Array(await v.file.slice(s.off, s.off + n).arrayBuffer()); let p = 0, t = 0;
+    while (p + nl < b.length) { let len = 0; for (let k = 0; k < nl; k++) len = len * 256 + b[p + k]; t = b[p + nl] & 31; if (t === 5 || t === 1) break; t = 0; p += nl + len; }
+    if (t) { r = t === 5; break; }
+  }
+  m.set(i, r); return r;
+}
 async function* frames(v, ranges, to0) {
   const S = v.samples; if (!S.length) return; if (typeof ranges === 'number') ranges = [[ranges, to0]];
-  const runs = plan(S, ranges), end = ranges[ranges.length - 1][1], AHEAD = v.ahead || 6;
+  const runs = []; for (const [a, b] of plan(S, ranges)) { // 不能從這個關鍵格開始就往前找；找回上一段裡面，就接著解下去、不跳
+    let i = a; const l = runs[runs.length - 1]; while (i > 0 && (!l || i > l[1] + 1) && !(S[i].key && await canStart(v, i))) i--; if (l && i <= l[1] + 1) l[1] = Math.max(l[1], b); else runs.push([i, b]);
+  }
+  const end = ranges[ranges.length - 1][1], AHEAD = v.ahead || 6, hevc = /^(hvc1|hev1)/.test(v.codec);
   const queue = []; let done = false, error = null, ended = false, wake = null, gate = null;
   const notify = () => { if (wake) { const w = wake; wake = null; w(); } }, open = () => { if (gate) { const g = gate; gate = null; g(); } };
   // Safari 的解碼器有時照「解碼順序」吐畫面，有 B 格的影片（iPhone、很多手機拍的）會前後顛倒。所以先留在 held 排好：收到比手上都晚的一格，就代表前面的都到齊了
@@ -98,7 +112,8 @@ async function* frames(v, ranges, to0) {
           for (let k = i; k <= j; k++) {
             while (full()) await room();
             if (error || done) return;
-            const s = S[k];
+            // HEVC 從中間的關鍵格開始時，緊接著、時間卻更早的幾格（開放式 GOP，iPhone 常見）要靠前一段才解得開，Safari 會直接報錯。它們在要用的範圍之前，HEVC 規格也保證後面的不會用到，跳過
+            const s = S[k]; if (hevc && s.cts < S[first].cts - 1e-6) continue;
             dec.decode(new EncodedVideoChunk({ type: s.key ? 'key' : 'delta', timestamp: Math.round(s.cts * 1e6), duration: Math.round(s.dur * 1e6), data: buf.subarray(s.off - lo, s.off - lo + s.size) }));
           }
           i = j + 1;
@@ -123,7 +138,7 @@ async function* frames(v, ranges, to0) {
 }
 /* 抽幾張畫面來看（找臉用）：每個時間取最接近的關鍵格，只解碼那幾格，很快。產生 { t, frame }，呼叫端負責 frame.close() */
 async function* stills(v, times) {
-  const keys = v.samples.filter((s) => s.key); if (!keys.length) return; const pick = [...new Set(times.map((t) => keys.reduce((b, k) => (Math.abs(k.cts - t) < Math.abs(b.cts - t) ? k : b), keys[0])))];
+  const keys = []; for (let i = 0; i < v.samples.length; i++) if (v.samples[i].key && await canStart(v, i)) keys.push(v.samples[i]); if (!keys.length) return; const pick = [...new Set(times.map((t) => keys.reduce((b, k) => (Math.abs(k.cts - t) < Math.abs(b.cts - t) ? k : b), keys[0])))];
   const got = []; let err = null; const dec = new VideoDecoder({ output: (f) => got.push(f), error: (e) => { err = e; } }); dec.configure(v.config);
   try {
     for (const s of pick) {
