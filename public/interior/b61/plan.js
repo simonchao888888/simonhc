@@ -124,12 +124,18 @@ export const mk = (model, x, y, r = 0, o = {}) => ({ id: newId(), model, x, y, r
 const pickKit = (st, kind) => STYLES[st].kit[kind]?.[0];
 const LIV = { tv: 'media', floorLamp: 'lamp_floor', bookshelf: 'cabinet', shelf: 'shoe_cabinet', rug: 'rug', sofa: 'sofa_modern', coffee: 'coffee_stone', armchair: 'armchair', diningTable: 'table_dining', chair: 'chair_modern', pendant: 'pendant_disc', chandelier: 'pendant_disc' }, MINS = { media: .6, cabinet: .65, shoe_cabinet: .6, sofa_modern: .8, table_dining: .8 };
 /** 自動配置（以現代風模型為底，再換成指定風格）。放不下的家具略過，不硬塞。 */
+/** 斜角、多柱的臥室：最大矩形放不下床時，沿著牆逐點找得到的位置 */
+function oddBedroom(plan, R) {
+  const { m, gw, gh, solid, lab } = plan, B = [R.b.x0 * m, R.b.y0 * m, (R.b.x1 + 1) * m, (R.b.y1 + 1) * m], wall = (x, y) => { const i = Math.floor(x / m), j = Math.floor(y / m); return i < 0 || j < 0 || i >= gw || j >= gh || solid[j * gw + i] || lab[j * gw + i] < 1; }, out = [];
+  const seek = (model, need) => { let best = null, bv = -1; for (let q = 0; q < 4; q++) { const r = q * Math.PI / 2, fx = Math.round(Math.sin(r)), fz = Math.round(Math.cos(r)), D = MODELS[model].d; for (let y = B[1]; y < B[3]; y += .08) for (let x = B[0]; x < B[2]; x += .08) { let n = 0; for (const u of [-.4, 0, .4]) if (wall(x - fx * (D[1] / 2 + .1) + fz * u * D[0], y - fz * (D[1] / 2 + .1) - fx * u * D[0])) n++; if (n < need) continue; let s = n; for (const e of [-1, 1]) if (wall(x + fz * e * (D[0] / 2 + .12), y - fx * e * (D[0] / 2 + .12))) s += .6; if (s <= bv) continue; const it = mk(model, x, y, r, { room: R.id }); if (!clash(plan, it, out)) { best = it; bv = s; } } } if (best) out.push(best); return best; };
+  if (!seek('bed_double', 3)) seek('bed_single', 2); if (out.length) seek('wardrobe', 3) || seek('wardrobe_two', 3) || seek('nightstand', 3); return out;
+}
 export function autoLayout(plan, styleId, only) {
   let out = []; const doors = plan.openings.filter((o) => o.type !== 'window').map((o) => ({ ...o }));
   if (plan.house && !only) out = houseItems(plan.house, plan).filter((i, k, A) => { const bad = i.model !== '#panel' && clash(plan, i, A.slice(0, k)); if (bad && globalThis.DBG) console.log(plan.house.name, i.model, bad); return !bad; });
   else for (const R of plan.rooms) {
     if (only && R.id !== only) continue; let mine = [];
-    if (R.type === 'bath') mine = fitBath(plan, R); else if (R.type === 'master' || R.type === 'bedroom') mine = fitBedroom(plan, R, { slat: R.type === 'master' }); else if (R.type === 'study') mine = fitBedroom(plan, R, { study: true }); else if (R.type === 'kitchen') mine = fitKitchen(plan, R);
+    if (R.type === 'bath') mine = fitBath(plan, R); else if (R.type === 'master' || R.type === 'bedroom') { mine = fitBedroom(plan, R, { slat: R.type === 'master' }); if (!mine.some((i) => MODELS[i.model]?.kind === 'bed')) mine = oddBedroom(plan, R); } else if (R.type === 'study') mine = fitBedroom(plan, R, { study: true }); else if (R.type === 'kitchen') mine = fitKitchen(plan, R);
     else if (R.type === 'studio') { mine = fitBedroom(plan, R); mine.push(...fitKitchen(plan, R).filter((i) => !clash(plan, i, mine))); }
     else for (const k of layoutRoom(R, {}, doors)) {
       const model = k.kind === 'plant' ? (R.area > 18 ? 'plant_olive' : 'plant_leafy') : LIV[k.kind]; if (!model) continue;
