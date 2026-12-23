@@ -1,12 +1,13 @@
 # 用 GitHub 的 macOS 主機（真的 Chrome、Safari）量一鍵成片的時間。手動執行；公開專案不收費
 # what：now＝量正式站（預設，Chrome 與 Safari）；safari＝只跑 Safari；before＝在同一種主機量改版前的 B2.0 與手機模式（模擬）
 # ios＝在電腦版 Safari 與 iPhone 模擬器的 Safari 各跑一次，找 Safari 專屬的錯誤（速度不能代表真機）
+# bench＝不做成片，只比較 Safari、Chrome 各種畫法的匯出速度
 # os：排不到 macos-15 時可改用 macos-14、macos-15-intel、macos-26
 name: Houlala Mac 量時間
 on:
   workflow_dispatch:
     inputs:
-      what: { description: 'now、safari、ios 或 before', default: 'now', required: false }
+      what: { description: 'now、safari、ios、bench 或 before', default: 'now', required: false }
       os: { description: '主機', default: 'macos-15', required: false }
 permissions:
   contents: read
@@ -69,7 +70,7 @@ jobs:
           echo '== 改版前，手機模式（模擬）'; node old.mjs "$V" 1 phone
           echo '== 現在，手機模式（模擬）'; node run.mjs chrome "$V" 1 "" phone
   ios:
-    if: inputs.what == 'ios'
+    if: inputs.what == 'ios' || inputs.what == 'bench'
     needs: videos
     runs-on: ${{ inputs.os || 'macos-15' }}
     timeout-minutes: 75
@@ -78,13 +79,18 @@ jobs:
         with: { sparse-checkout: "houlala/public\nhoulala/test/mac", fetch-depth: 1 }
       - uses: actions/download-artifact@v4
         with: { name: videos, path: '${{ runner.temp }}/v' }
+      - name: 比較各種畫法
+        if: inputs.what == 'bench'
+        run: |
+          mkdir -p "$RUNNER_TEMP/w"; for b in SAFARI CHROME; do echo "== $b"; env $b=1 LIMIT=600 OUT="$RUNNER_TEMP/w" node houlala/test/mac/ios.mjs "$RUNNER_TEMP/v/t180.mp4" bench; killall Safari "Google Chrome" 2>/dev/null || true; done
       - name: 電腦版 Safari
+        if: inputs.what == 'ios'
         run: |
           mkdir -p "$RUNNER_TEMP/w/s1" "$RUNNER_TEMP/w/s2" "$RUNNER_TEMP/w/i1" "$RUNNER_TEMP/w/i2"
           SAFARI=1 LIMIT=420 OUT="$RUNNER_TEMP/w/s1" node houlala/test/mac/ios.mjs "$RUNNER_TEMP/v/t180.mp4"; killall Safari || true
           SAFARI=1 LIMIT=300 OUT="$RUNNER_TEMP/w/s2" node houlala/test/mac/ios.mjs "$RUNNER_TEMP/v/hevc60.mov"; killall Safari || true
       - name: iPhone 模擬器
-        if: always()
+        if: always() && inputs.what == 'ios'
         run: |
           xcodebuild -version | head -1
           LIMIT=900 OUT="$RUNNER_TEMP/w/i1" node houlala/test/mac/ios.mjs "$RUNNER_TEMP/v/hevc60.mov"; xcrun simctl shutdown all || true

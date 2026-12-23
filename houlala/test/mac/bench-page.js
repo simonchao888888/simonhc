@@ -1,0 +1,34 @@
+/* 逐項拆解匯出速度（給 ios.mjs 的 bench 模式用）：同一支影片取 120 格，換不同畫法，量每秒幾格。只看哪一種快，不產生成片 */
+async function hlBench(file, log) {
+  const w = (ms) => new Promise((r) => setTimeout(r, ms)), A = window.HLApp; await A.loadMedia(); const v = await HLVD.open(file); if (!v) return log({ 檢查: '無法逐格解碼' });
+  const N = 120, SEC = N / 30, K = { b: 1.07, c: 1.04, s: 1.1, sep: 0 };
+  const text = (g, W, H) => { g.save(); g.font = `900 ${W * .08}px sans-serif`; g.textAlign = 'center'; g.lineWidth = W * .012; g.strokeStyle = '#000'; g.shadowColor = 'rgba(0,0,0,.5)'; g.shadowBlur = W * .01; for (const [t, y] of [['竹北三房總價', .2], ['今天帶你來看這間', .62]]) { g.strokeText(t, W / 2, H * y); g.fillStyle = '#ffd400'; g.fillText(t, W / 2, H * y); } g.restore(); };
+  // 自己的 WebGL 畫布：濾鏡、推近、文字圖層一次合成，直接交給編碼器
+  const glOne = (W, H, off, opt = {}) => {
+    const c = off ? new OffscreenCanvas(W, H) : Object.assign(document.createElement('canvas'), { width: W, height: H }), gl = c.getContext(opt.v2 ? 'webgl2' : 'webgl', { alpha: false, antialias: false, depth: false, preserveDrawingBuffer: !!opt.keep, powerPreference: 'high-performance' }); if (!gl) return null;
+    const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; }, p = gl.createProgram();
+    gl.attachShader(p, sh(gl.VERTEX_SHADER, 'attribute vec2 p;varying vec2 v;varying vec2 u;uniform float z;void main(){u=vec2(p.x*.5+.5,.5-p.y*.5);v=(u-.5)/z+.5;gl_Position=vec4(p,0.,1.);}')); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, 'precision mediump float;varying vec2 v;varying vec2 u;uniform sampler2D t;uniform sampler2D o;uniform vec4 k;void main(){vec3 x=texture2D(t,v).rgb;x=clamp((x*k.x-.5)*k.y+.5,0.,1.);float l=dot(x,vec3(.299,.587,.114));x=l+(x-l)*k.z;vec4 q=texture2D(o,u);gl_FragColor=vec4(x*(1.-q.a)+q.rgb,1.);}'));
+    gl.linkProgram(p); gl.useProgram(p); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW); const lp = gl.getAttribLocation(p, 'p'); gl.enableVertexAttribArray(lp); gl.vertexAttribPointer(lp, 2, gl.FLOAT, false, 0, 0);
+    const mk = (i) => { const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t); for (const [a, b] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, a, b); return t; }; mk(0); mk(1);
+    const ov = new OffscreenCanvas(W, H); text(ov.getContext('2d'), W, H); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); gl.activeTexture(gl.TEXTURE1); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, ov); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.activeTexture(gl.TEXTURE0);
+    gl.uniform1i(gl.getUniformLocation(p, 't'), 0); gl.uniform1i(gl.getUniformLocation(p, 'o'), 1); gl.uniform4f(gl.getUniformLocation(p, 'k'), K.b, K.c, K.s, 0); const z = gl.getUniformLocation(p, 'z'); gl.viewport(0, 0, W, H);
+    return (g, f, k) => { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, f); gl.uniform1f(z, 1 + k * .0008); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); return c; };
+  };
+  let HW = 'prefer-hardware'; try { if (!(await VideoEncoder.isConfigSupported({ codec: 'avc1.640028', width: 1080, height: 1920, bitrate: 8e6, framerate: 30, hardwareAcceleration: HW, avc: { format: 'avc' } })).supported) HW = 'no-preference'; } catch (e) { HW = 'no-preference'; } log({ 編碼器: HW });
+  const zoom = (g, s, W, H, k) => { const z = 1 + k * .0008; g.drawImage(s, W * (1 - z) / 2, H * (1 - z) / 2, W * z, H * z); };
+  const run = async (name, q, draw, { off = true, enc = true, hw = HW, ctx } = {}) => {
+    const W = q, H = Math.round(q * 16 / 9) & ~1; let er = '', out = 0; const c = off ? new OffscreenCanvas(W, H) : Object.assign(document.createElement('canvas'), { width: W, height: H }), g = c.getContext('2d', ctx), d = draw && (typeof draw === 'function' ? draw : draw.make(W, H)); if (draw && !d) return log({ 畫法: name, 結果: '不支援' });
+    const e = enc ? new VideoEncoder({ output: () => out++, error: (x) => { er = String(x.message || x); } }) : null; e?.configure({ codec: 'avc1.640028', width: W, height: H, bitrate: 8e6, framerate: 30, hardwareAcceleration: hw, avc: { format: 'avc' } });
+    let k = 0, a = 0, b = 0, qw = 0; const t0 = performance.now(); let t1 = t0;
+    try { for await (const f of HLVD.frames(v, [[0, SEC]])) { if (er || performance.now() - t0 > 45000) { f.close(); break; } if (k === 10) t1 = performance.now(); let x = performance.now(); const s = d ? d(g, f, k, W, H) || c : f; let y = performance.now(); a += y - x; if (e) { const vf = d ? new VideoFrame(s, { timestamp: k * 33333, duration: 33333 }) : new VideoFrame(f, { timestamp: k * 33333 }); x = performance.now(); b += x - y; e.encode(vf, { keyFrame: k % 60 === 0 }); vf.close(); y = performance.now(); while (e.encodeQueueSize > 8 && !er) await w(1); qw += performance.now() - y; } else if (d) { const vf = new VideoFrame(s, { timestamp: k * 33333 }); try { await vf.copyTo(new Uint8Array(vf.allocationSize())); } catch (z) {} vf.close(); } f.close(); k++; } if (e) await e.flush(); } catch (x) { er = er || String(x.message || x); }
+    try { e?.close(); } catch (x) {} log({ 畫法: name, 尺寸: q, 每秒格數: k > 12 ? +((k - 10) / ((performance.now() - t1) / 1000)).toFixed(1) : 0, 畫: +(a / k).toFixed(1), 轉成影格: +(b / k).toFixed(1), 等編碼: +(qw / k).toFixed(1), 格: k, 錯誤: er || undefined }); await w(200);
+  };
+  const gl2d = (g, f, k, W, H) => { const s = HLGL.draw(f, W, H, K, 0); if (s) zoom(g, s, W, H, k); };
+  const plain = (g, f, k, W, H) => zoom(g, f, W, H, k), ctxF = (g, f, k, W, H) => { g.filter = `brightness(${K.b}) contrast(${K.c}) saturate(${K.s})`; zoom(g, f, W, H, k); g.filter = 'none'; }, txt = (fn) => (g, f, k, W, H) => { fn(g, f, k, W, H); text(g, W, H); };
+  await run('（暖機）', 1080, plain); await run('只解碼', 1080, null, { enc: false }); await run('解碼＋直接編碼，不畫', 1080, null);
+  for (const q of [1080, 720]) {
+    await run('2D 畫影片', q, plain); await run('2D 畫影片（一般畫布）', q, plain, { off: false }); await run('2D 畫影片（讀取用畫布）', q, plain, { ctx: { willReadFrequently: true } }); await run('2D 畫影片（不透明畫布）', q, plain, { ctx: { alpha: false } }); if ('filter' in CanvasRenderingContext2D.prototype) await run('2D 濾鏡', q, ctxF);
+    await run('WebGL 濾鏡 → 2D（現在的做法）', q, gl2d); await run('WebGL 濾鏡 → 2D ＋每格重畫文字', q, txt(gl2d)); await run('全部在 WebGL 合成', q, { make: (W, H) => glOne(W, H, false) }); await run('全部在 WebGL 合成（Offscreen）', q, { make: (W, H) => glOne(W, H, true) }); await run('全部在 WebGL 合成（保留緩衝）', q, { make: (W, H) => glOne(W, H, false, { keep: true }) }); await run('全部在 WebGL2 合成', q, { make: (W, H) => glOne(W, H, false, { v2: true }) });
+  }
+  if (HW !== 'no-preference') await run('全部在 WebGL 合成，不指定硬體', 1080, { make: (W, H) => glOne(W, H, false) }, { hw: 'no-preference' });
+}
