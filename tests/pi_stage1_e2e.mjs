@@ -96,7 +96,7 @@ check(await page.locator('#mtable tbody tr').count() >= 20 && (await page.textCo
     await page.goto(BASE + e.id + '/', { waitUntil: 'domcontentloaded' });
     if (!await page.locator('.calc5').count()) continue; // 明確寫「不提供試算」的頁
     const v = await page.locator('[data-std] div', { hasText: '經濟淨收益（年）' }).locator('b').first().textContent({ timeout: 5000 }).catch(() => null);
-    const want = (m.netAfter ?? m.netPre) - (m.depr || 0); n++;
+    const want = (m.netAfter ?? m.netPre) - (m.depr || 0) - (m.priceLoss || 0); n++;
     const num = (x) => { const k = parseFloat(x.replace('−', '-').replace(/,/g, '')); return /億/.test(x) ? k * 1e8 : /萬/.test(x) ? k * 1e4 : k; };
     if (v == null || Math.abs(num(v) - num(fmtMoney(want))) > Math.max(25, Math.abs(want) * 0.02)) bad.push(`${e.id} 試算器 ${v}／研究頁 ${fmtMoney(want)}`);
   }

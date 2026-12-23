@@ -55,7 +55,7 @@ for (const e of entries) { const m = metrics(e), pm = perMillion(e, m); if (pm &
 for (const e of entries) {
   const sc = e.scenario; if (!sc) continue;
   const m = metrics(e); if (m.netPre == null) continue;
-  const st = OWN_CALC.std(ownPreset(sc, m), OWN_CALC.run(ownPreset(sc, m))), want = (m.netAfter ?? m.netPre) - (m.depr || 0);
+  const st = OWN_CALC.std(ownPreset(sc, m), OWN_CALC.run(ownPreset(sc, m))), want = (m.netAfter ?? m.netPre) - (m.depr || 0) - (m.priceLoss || 0);
   check(Math.abs(st.econ - want) <= 5 + Math.abs(sc.gross) * 1e-5, `${e.id}：試算器 ${Math.round(st.econ)} ≠ 研究頁 ${Math.round(want)}`);
 }
 // B3. 放大本金：27 萬以上利息要課稅、限額優惠不得等比例放大

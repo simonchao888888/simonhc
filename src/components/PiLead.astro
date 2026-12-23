@@ -26,7 +26,7 @@ const D = lead ?? (isGuide ? '留下 Email 即可下載完整版 PDF。要不要
     <input type="text" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true" />
     <button class="btn gold" type="submit">{isGuide ? '取得完整版手冊' : '免費訂閱'}</button>
     <p class="msg" role="status" aria-live="polite"></p>
-    <p class="caption" data-mail-state hidden></p>
+    <p class="caption" data-mail-state>送出後要到信箱點確認連結才算訂閱。寄信服務如果還沒開通，會先登記，開通後才寄。</p>
     <p class="caption">只保存 Email、選填稱呼、你勾選的興趣、來源頁面與同意紀錄；不保存任何試算金額，不收身分證或帳號，不出售名單。詳見<a href={BASE + 'privacy/'}>隱私權政策</a>。</p>
   </form>
 </section>
@@ -59,8 +59,9 @@ const D = lead ?? (isGuide ? '留下 Email 即可下載完整版 PDF。要不要
   for (const box of document.querySelectorAll<HTMLElement>('.pi-lead')) {
     const f = box.querySelector('form')!, msg = box.querySelector('.msg') as HTMLElement, form = box.dataset.lead!;
     const t = Date.now();
-    // 寄信服務狀態以名單服務為準（單一來源），使用者開始填表時才查，不寫死
-    f.addEventListener('focusin', () => { (window as any).piCrm?.status?.().then((j: any) => { const m = box.querySelector('[data-mail-state]') as HTMLElement; if (j?.ok && !j.email_ready) { m.textContent = '目前寄信服務還在開通：現在送出會先登記，開通後才寄確認信。'; m.hidden = false; } }).catch(() => {}); }, { once: true });
+    // 寄信服務狀態以名單服務為準（單一來源），表單捲到畫面上才查，不寫死
+    const askMail = () => { (window as any).piCrm?.status?.().then((j: any) => { const m = box.querySelector('[data-mail-state]') as HTMLElement; if (j?.ok && !j.email_ready) { m.textContent = '目前寄信服務還在開通：現在送出會先登記，開通後才寄確認信。'; } else if (j?.ok) m.textContent = '送出後要到信箱點確認連結才算訂閱；每封信都能一鍵退訂。'; }).catch(() => {}); };
+    if ('IntersectionObserver' in window) { const io = new IntersectionObserver((es) => { if (es.some((x) => x.isIntersecting)) { io.disconnect(); askMail(); } }); io.observe(box); }
     f.addEventListener('submit', async (ev) => {
       ev.preventDefault();
       const fd = new FormData(f), email = String(fd.get('email') || '').trim();

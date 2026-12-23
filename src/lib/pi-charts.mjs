@@ -112,7 +112,7 @@ export function hbars(items, { label = '水平長條圖', fmt = (v) => fmtPct(v)
   const vals = items.map((i) => i.value).concat(refs.map((r) => r.value), [0]);
   const tk = ticks(Math.min(...vals), Math.max(...vals)); const lo = tk[0], hi = tk[tk.length - 1] || 1;
   const sx = (v) => LW + ((W - LW - 70) * (v - lo)) / (hi - lo || 1);
-  let body = '';
+  let body = items.some((i) => i.eaten > 0) ? '<defs><pattern id="eaten" width="8" height="8" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#F3D2A2"/><rect width="4" height="8" fill="#C77700"/></pattern></defs>' : '';
   for (const v of tk) body += `<line x1="${sx(v)}" x2="${sx(v)}" y1="4" y2="${H - 24}" stroke="${v === 0 ? '#9AA6AD' : GRID}"/>` + t(sx(v), H - 8, fmt(v), 'text-anchor="middle" font-size="11.5"');
   for (const r of refs) body += `<line x1="${sx(r.value)}" x2="${sx(r.value)}" y1="4" y2="${H - 24}" stroke="${SUB}" stroke-dasharray="4 4"/>`;
   items.forEach((it, i) => {
@@ -120,6 +120,7 @@ export function hbars(items, { label = '水平長條圖', fmt = (v) => fmtPct(v)
     const tip = `${it.label}：${fmt(it.value)}${it.note ? '（' + it.note + '）' : ''}`;
     body += t(LW - 10, y + BH / 2 + 5, it.label.length > 11 ? it.label.slice(0, 11) + '…' : it.label, `text-anchor="end" font-size="13" fill="${INK}"`);
     body += `<rect x="${x0.toFixed(1)}" y="${y}" width="${Math.max(2, w).toFixed(1)}" height="${BH}" rx="3" fill="${it.color || (it.value < 0 ? NEG : NAVY)}" data-tip="${esc(tip)}"><title>${esc(tip)}</title></rect>`;
+    if (it.eaten > 0 && it.value > 0) { const ew = Math.min(w, w * it.eaten / it.value); body += `<rect x="${(x0 + w - ew).toFixed(1)}" y="${y}" width="${ew.toFixed(1)}" height="${BH}" fill="url(#eaten)" pointer-events="none"/>`; } // 被近一年跌價吃掉的部分
     body += t((it.value >= 0 ? sx(it.value) + 6 : sx(0) + 6).toFixed(1), y + BH / 2 + 5, fmt(it.value), `font-size="12.5" fill="${INK}" font-weight="600"`);
   });
   refs.forEach((r, i) => { body += t(sx(r.value) + 4, 16 + i * 14, r.label, 'font-size="11.5"'); });
