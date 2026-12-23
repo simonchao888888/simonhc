@@ -393,6 +393,8 @@ function blit(tc, src, w, h, rot) {
   if (!rot) { tc.drawImage(src, 0, 0, w, h); return; }
   tc.save(); tc.translate(w / 2, h / 2); tc.rotate(rot * Math.PI / 180); if (rot % 180) tc.drawImage(src, -h / 2, -w / 2, h, w); else tc.drawImage(src, -w / 2, -h / 2, w, h); tc.restore();
 }
+const tempTint = (t) => (t > 0 ? `rgba(255,140,40,${t * .45})` : `rgba(50,130,255,${-t * .45})`);
+function star(c, x, y, r) { c.fillStyle = '#fff'; c.beginPath(); c.moveTo(x, y - r * 3); c.quadraticCurveTo(x, y, x + r * 3, y); c.quadraticCurveTo(x, y, x, y + r * 3); c.quadraticCurveTo(x, y, x - r * 3, y); c.quadraticCurveTo(x, y, x, y - r * 3); c.fill(); }
 function colorDraw(tc, source, w, h, f, a, raw, rot = 0, gw = w, gh = h) {
   const plain = f === FILTERS.none && a.b === 1 && a.c === 1 && a.s === 1; let g;
   if (raw || plain) blit(tc, source, w, h, rot);
@@ -402,7 +404,7 @@ function colorDraw(tc, source, w, h, f, a, raw, rot = 0, gw = w, gh = h) {
   if (raw) return;
   tc.globalCompositeOperation = 'soft-light';
   if (f.tint) { tc.fillStyle = f.tint; tc.fillRect(0, 0, w, h); }
-  if (a.t) { tc.fillStyle = a.t > 0 ? `rgba(255,140,40,${a.t * .45})` : `rgba(50,130,255,${-a.t * .45})`; tc.fillRect(0, 0, w, h); }
+  if (a.t) { tc.fillStyle = tempTint(a.t); tc.fillRect(0, 0, w, h); }
   tc.globalCompositeOperation = 'source-over';
 }
 function beauty(W, H) {
@@ -608,22 +610,27 @@ function faceFor(plan, ot) {
 // 匯出時的捷徑：不需要中間畫布的影片（沒有美顏、去浮水印、轉場、分色），濾鏡和推近一次畫到成片上，少搬兩次整張畫面
 // 哪一種快要看裝置（有沒有顯示卡），由 benchExport 試跑後決定；靠近轉場或片尾時照原本的流程，因為轉場要用到前一段的最後一格
 const canDirect = (T) => cv._direct && !!frameOverride && !compareRaw && !S.fx.rgb && !S.wms.length && !(S.beauty.smooth > 0) && !(S.beauty.white > 0) && (S.trans === 'none' || !bounds.some((b) => T > b - .25 * S.speed && T < b + TRANS_D * S.speed));
-function drawBase(T, ot, direct) {
-  const W = cv.width, H = cv.height, c = direct ? ctx : bctx, sw = work.width, sh = work.height;
-  if (!direct && (baseC.width !== W || baseC.height !== H)) { baseC.width = W; baseC.height = H; }
-  c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1;
+function drawBase(T, ot, direct, gx) {
+  const W = cv.width, H = cv.height, sw = work.width, sh = work.height;
   const cover = S.fit === 'cover', own = pkZoom() && pkPlan().zoom, z = zoomFx(ot, T), z1 = own ? 1 : z, sc = (cover ? Math.max(W / sw, H / sh) : Math.min(W / sw, H / sh)) * z1;
-  let dw = sw * sc, dh = sh * sc, dx = (W - dw) / 2, dy = (H - dh) / 2; const full = !S.fx.shake && dw >= W - .5 && dh >= H - .5; // 影片已經蓋滿整個畫面，不用畫背景
+  let dw = sw * sc, dh = sh * sc, dx = (W - dw) / 2, dy = (H - dh) / 2; const cov = dw >= W - .5 && dh >= H - .5;
+  if (cover) { if (dw > W) dx = (W - dw) / 2 * (1 + S.posX); if (dh > H) dy = (H - dh) / 2 * (1 + S.posY); }
+  if (own) { const r = HLK.zoomRect({ x: dx, y: dy, w: dw, h: dh }, z * HLK.zoomAt(own, ot), faceFor(own, ot), W, H); dx = r.x; dy = r.y; dw = r.w; dh = r.h; }
+  if (S.fx.shake) {
+    const k = Math.min(W, H) * .006; if (cov) { dx = W / 2 - (W / 2 - dx) * 1.02; dy = H / 2 - (H / 2 - dy) * 1.02; dw *= 1.02; dh *= 1.02; } // 放大一點，晃動時才不會露出黑邊
+    dx += Math.sin(ot * 13.1) * k + Math.sin(ot * 5.3) * k * .6; dy += Math.cos(ot * 11.7) * k + Math.sin(ot * 3.1) * k * .5;
+  }
+  const full = dx <= .5 && dy <= .5 && dx + dw >= W - .5 && dy + dh >= H - .5; // 影片已經蓋滿整個畫面，不用畫背景
+  if (gx) { if (!full) return false; work._skip = true; gxVideo(gx, ot, dx, dy, dw, dh); return true; }
   if (direct && !full) { drawWork(); direct = false; }
+  const c = direct ? ctx : bctx; if (!direct && (baseC.width !== W || baseC.height !== H)) { baseC.width = W; baseC.height = H; }
+  c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1;
   if (full) { /* 不用背景 */ }
   else if (S.fit === 'blur') {
     bgc.width = Math.max(4, Math.round(sw / 24)); bgc.height = Math.max(4, Math.round(sh / 24)); bgctx.drawImage(work, 0, 0, bgc.width, bgc.height);
     const s = Math.max(W / sw, H / sh) * 1.1; c.imageSmoothingEnabled = true; c.drawImage(bgc, (W - sw * s) / 2, (H - sh * s) / 2, sw * s, sh * s);
     c.fillStyle = 'rgba(0,0,0,.28)'; c.fillRect(0, 0, W, H);
   } else { c.fillStyle = '#000'; c.fillRect(0, 0, W, H); }
-  if (cover) { if (dw > W) dx = (W - dw) / 2 * (1 + S.posX); if (dh > H) dy = (H - dh) / 2 * (1 + S.posY); }
-  if (own) { const r = HLK.zoomRect({ x: dx, y: dy, w: dw, h: dh }, z * HLK.zoomAt(own, ot), faceFor(own, ot), W, H); dx = r.x; dy = r.y; dw = r.w; dh = r.h; }
-  if (S.fx.shake) { const k = Math.min(W, H) * .006; dx += Math.sin(ot * 13.1) * k + Math.sin(ot * 5.3) * k * .6; dy += Math.cos(ot * 11.7) * k + Math.sin(ot * 3.1) * k * .5; }
   if (direct) { work._skip = true; c.save(); c.translate(dx, dy); colorDraw(c, frameOverride.img, dw, dh, FILTERS[S.filter] || FILTERS.none, S.adj, false, frameOverride.rot, sw, sh); c.restore(); } else c.drawImage(work, dx, dy, dw, dh);
   if (S.br.length) window.HLBr?.draw(c, W, H, T, brFrames);
 }
@@ -642,27 +649,41 @@ function transAt(T) {
   }
   return null;
 }
+/* 顯示卡合成（匯出用，見 glfx.js 的 mix）：GX 有值時，下面每一層各自一張貼圖交給它，內容沒變就不重畫；沒有值時照常畫在 ctx
+   影片素材、轉場、片尾、美顏、去浮水印、分色照原本的流程，整張貼上去 */
+let GX = null;
+const onCtx = (c, fn) => { const o = ctx; ctx = c; try { return fn(); } finally { ctx = o; } };
+const paint = (name, key, y0, y1, fn) => (GX ? GX.layer(name, key, y0, y1, (c) => onCtx(c, fn)) : fn());
+const boxes = (col, list) => { if (GX) for (const r of list) GX.box(...r, col); else { ctx.fillStyle = col; for (const r of list) ctx.fillRect(...r); } };
+const canGX = (T) => !!cv._gx && !S.fx.rgb && !((S.fx.sparkle || S.fx.hearts) && (S.fx.grain || S.fx.vignette)) && !(S.br.length && window.HLBr?.busy(T));
+function gxVideo(gx, ot, x, y, w, h) {
+  const f = FILTERS[S.filter] || FILTERS.none, a = S.adj, c = { k: [(f.b || 1) * a.b, (f.c || 1) * a.c, (f.s ?? 1) * a.s, f.sep || 0], css: FILTER_OK, u: Math.min(cv.width, cv.height), vig: S.fx.vignette, flash: S.fx.flash ? flashA(ot) : 0 };
+  if (f.tint) c.a = HLGL.rgba(f.tint); if (a.t) c.b = HLGL.rgba(tempTint(a.t)); if (S.fx.grain) { c.grain = grain(); c.gx = Math.random() * 256; c.gy = Math.random() * 256; }
+  gx.video(frameOverride.img, frameOverride.rot, x, y, w, h, c);
+}
+const flashA = (ot) => { const ph = beatPhase(ot); return ph < .12 ? (.12 - ph) / .12 * .35 : 0; };
 function render() {
   if (!segs.length) return;
-  const W = cv.width, H = cv.height, T = pos, ot = T / S.speed, u = Math.min(W, H), outro = isOutroAt(T); let direct = false;
+  const W = cv.width, H = cv.height, T = pos, ot = T / S.speed, u = Math.min(W, H), outro = isOutroAt(T); let direct = false; GX = null; if (cv._gx) cv._gx.hit = false;
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
   if (tab === 'wm' && !exporting && !outro) { drawWork(); ctx.drawImage(work, 0, 0, W, H); drawWmBoxes(); return; }
   if (outro) drawOutroBase(Math.max(0, (T - vtotal) / S.speed)); else if (canDirect(T)) direct = true; else { drawWork(); drawBase(T, ot); }
   const tr = direct ? null : transAt(T);
-  if (direct) drawBase(T, ot, true); else if (tr) HLM.composeTrans(ctx, tr.type, tr.prev, baseC, tr.p, W, H, tr.seed); else ctx.drawImage(baseC, 0, 0);
+  if (direct && canGX(T) && drawBase(T, ot, true, cv._gx)) { GX = cv._gx; GX.hit = true; } else if (direct) drawBase(T, ot, true); else if (tr) HLM.composeTrans(ctx, tr.type, tr.prev, baseC, tr.p, W, H, tr.seed); else ctx.drawImage(baseC, 0, 0);
   if (outro) { drawMark(W, H, u); return; }
-  if (S.fx.flash) { const ph = beatPhase(ot); if (ph < .12) { ctx.fillStyle = `rgba(255,255,255,${(.12 - ph) / .12 * .35})`; ctx.fillRect(0, 0, W, H); } }
+  if (S.fx.flash && !GX) { const a = flashA(ot); if (a) { ctx.fillStyle = `rgba(255,255,255,${a})`; ctx.fillRect(0, 0, W, H); } }
   if (S.fx.rgb) { const ph = beatPhase(ot); if (ph < .16) { const k = u * .014 * (1 - ph / .16); ctx.save(); ctx.globalAlpha = .45; ctx.globalCompositeOperation = 'screen'; ctx.drawImage(baseC, k, 0); ctx.drawImage(baseC, -k, k * .4); ctx.restore(); } }
-  if (S.fx.sparkle) { ctx.save(); for (let i = 0; i < 16; i++) { const x = ((i * 137.5) % 100) / 100 * W, y = ((i * 71.3 + 13) % 100) / 100 * H, a = Math.max(0, Math.sin(ot * 2.2 + i * 1.7)); if (a < .2) continue; const r = u * (.008 + (i % 3) * .004) * a; ctx.globalAlpha = a * .9; ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.moveTo(x, y - r * 3); ctx.quadraticCurveTo(x, y, x + r * 3, y); ctx.quadraticCurveTo(x, y, x, y + r * 3); ctx.quadraticCurveTo(x, y, x - r * 3, y); ctx.quadraticCurveTo(x, y, x, y - r * 3); ctx.fill(); } ctx.restore(); }
-  if (S.fx.hearts) { ctx.save(); ctx.font = `${u * .06}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`; ctx.textAlign = 'center'; for (let i = 0; i < 7; i++) { const p = ((ot * .25 + i / 7) % 1), x = W * (.78 + Math.sin(ot * 1.5 + i) * .06 + (i % 3) * .05), y = H * (.95 - p * .75); ctx.globalAlpha = Math.sin(p * Math.PI) * .9; ctx.fillText(['❤️', '💕', '💖'][i % 3], x, y); } ctx.restore(); }
-  if (S.fx.vignette) { const g = ctx.createRadialGradient(W / 2, H / 2, u * .35, W / 2, H / 2, Math.hypot(W, H) / 2); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.6)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
-  if (S.fx.grain) { ctx.save(); ctx.globalAlpha = .13; ctx.globalCompositeOperation = 'overlay'; const p = ctx.createPattern(grain(), 'repeat'); ctx.translate(Math.random() * 256, Math.random() * 256); ctx.fillStyle = p; ctx.fillRect(-256, -256, W + 512, H + 512); ctx.restore(); }
-  if (S.fx.frame) { const b = u * .035; ctx.fillStyle = '#F7F3EA'; ctx.fillRect(0, 0, W, b); ctx.fillRect(0, H - b, W, b); ctx.fillRect(0, 0, b, H); ctx.fillRect(W - b, 0, b, H); }
-  if (S.fx.letterbox) { const bh = W < H ? H * .085 : Math.max(0, (H - W / 2.39) / 2); ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, bh); ctx.fillRect(0, H - bh, W, bh); }
-  if (S.fx.rec) { ctx.save(); const m = u * .05, L = u * .07, lw = Math.max(2, u * .005); ctx.strokeStyle = 'rgba(255,255,255,.85)'; ctx.lineWidth = lw; [[m, m, 1, 1], [W - m, m, -1, 1], [m, H - m, 1, -1], [W - m, H - m, -1, -1]].forEach(([x, y, sx, sy]) => { ctx.beginPath(); ctx.moveTo(x, y + L * sy); ctx.lineTo(x, y); ctx.lineTo(x + L * sx, y); ctx.stroke(); });
+  if (S.fx.sparkle) { ctx.save(); for (let i = 0; i < 16; i++) { const x = ((i * 137.5) % 100) / 100 * W, y = ((i * 71.3 + 13) % 100) / 100 * H, a = Math.max(0, Math.sin(ot * 2.2 + i * 1.7)); if (a < .2) continue; const r = u * (.008 + (i % 3) * .004) * a; if (GX) { const R = u * .016, q = Math.ceil(R * 6) + 4; GX.sprite('star', q, q, q, (c) => star(c, 0, 0, R), x, y, a * .9, r / R); continue; } ctx.globalAlpha = a * .9; star(ctx, x, y, r); } ctx.restore(); }
+  if (S.fx.hearts) { ctx.save(); ctx.font = `${u * .06}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`; ctx.textAlign = 'center'; for (let i = 0; i < 7; i++) { const p = ((ot * .25 + i / 7) % 1), x = W * (.78 + Math.sin(ot * 1.5 + i) * .06 + (i % 3) * .05), y = H * (.95 - p * .75); ctx.globalAlpha = Math.sin(p * Math.PI) * .9; const e = ['❤️', '💕', '💖'][i % 3], a = ctx.globalAlpha; if (GX) { const q = Math.ceil(u * .12), f = ctx.font; GX.sprite('heart' + i % 3, q, q, q, (c) => { c.font = f; c.textAlign = 'center'; c.fillText(e, 0, 0); }, x, y, a); } else ctx.fillText(e, x, y); } ctx.restore(); }
+  if (S.fx.vignette && !GX) { const g = ctx.createRadialGradient(W / 2, H / 2, u * .35, W / 2, H / 2, Math.hypot(W, H) / 2); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.6)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
+  if (S.fx.grain && !GX) { ctx.save(); ctx.globalAlpha = .13; ctx.globalCompositeOperation = 'overlay'; const p = ctx.createPattern(grain(), 'repeat'); ctx.translate(Math.random() * 256, Math.random() * 256); ctx.fillStyle = p; ctx.fillRect(-256, -256, W + 512, H + 512); ctx.restore(); }
+  if (S.fx.frame) { const b = u * .035; boxes('#F7F3EA', [[0, 0, W, b], [0, H - b, W, b], [0, 0, b, H], [W - b, 0, b, H]]); }
+  if (S.fx.letterbox) { const bh = W < H ? H * .085 : Math.max(0, (H - W / 2.39) / 2); boxes('#000', [[0, 0, W, bh], [0, H - bh, W, bh]]); }
+  if (S.fx.rec) { const tc = (x) => String(Math.floor(x)).padStart(2, '0'), rec = () => { ctx.save(); const m = u * .05, L = u * .07, lw = Math.max(2, u * .005); ctx.strokeStyle = 'rgba(255,255,255,.85)'; ctx.lineWidth = lw; [[m, m, 1, 1], [W - m, m, -1, 1], [m, H - m, 1, -1], [W - m, H - m, -1, -1]].forEach(([x, y, sx, sy]) => { ctx.beginPath(); ctx.moveTo(x, y + L * sy); ctx.lineTo(x, y); ctx.lineTo(x + L * sx, y); ctx.stroke(); });
     const fs = u * .04; ctx.font = `700 ${fs}px "Courier New",ui-monospace,monospace`; ctx.textBaseline = 'middle'; if (Math.floor(ot * 2) % 2 === 0) { ctx.fillStyle = '#ff2a2a'; ctx.beginPath(); ctx.arc(m * 1.6, m * 1.9, fs * .3, 0, Math.PI * 2); ctx.fill(); } ctx.fillStyle = '#fff'; ctx.fillText('REC', m * 1.6 + fs * .55, m * 1.9);
-    const tc = (x) => String(Math.floor(x)).padStart(2, '0'); ctx.textAlign = 'right'; ctx.fillText(`${tc(ot / 3600)}:${tc(ot / 60 % 60)}:${tc(ot % 60)}`, W - m * 1.6, H - m * 1.9); ctx.restore(); }
-  if (S.fx.bars) { const bh = u * .022; ctx.fillStyle = S.accent; ctx.fillRect(0, 0, W, bh); ctx.fillRect(0, H - bh, W, bh); }
+    ctx.textAlign = 'right'; ctx.fillText(`${tc(ot / 3600)}:${tc(ot / 60 % 60)}:${tc(ot % 60)}`, W - m * 1.6, H - m * 1.9); ctx.restore(); };
+    if (GX) { const q = u * .16, k = W + 'x' + H; paint('rec1', k + Math.floor(ot * 2) % 2, 0, q, rec); paint('rec2', k + Math.floor(ot), H - q, H, rec); } else rec(); }
+  if (S.fx.bars) { const bh = u * .022; boxes(S.accent, [[0, 0, W, bh], [0, H - bh, W, bh]]); }
   drawTitle(ot, u, W, H);
   // 字幕（原始時間＝目前片段＋影片時間）
   const c = curClip(), st = srcTime();
@@ -682,26 +703,26 @@ function render() {
     const kst = o.key ? view.g.map((q, i) => (q.hl && !view.g[i - 1]?.hl ? clamp(o.key.at(i), -.001, .5).toFixed(3) : '')).filter(Boolean).join() : '';
     layer('sub', JSON.stringify([W, H, view.t, S.sub, S.accent, on && [P.key, P.ks, P.anim, P.lv, P.safe], fontRev, o.scale.toFixed(4), (o.dy || 0).toFixed(2), (o.alpha ?? 1).toFixed(3), (o.kara ?? -1).toFixed(4), o.vis ? view.g.filter((_, i) => o.vis(i)).length : -1, kst]), H, W, size * 1.1, () => drawText(ctx, view.t, o));
   }
-  if (S.label) {
+  if (S.label) paint('label', JSON.stringify([W, H, S.label, S.accent, S.fx.frame, S.fx.letterbox, fontRev]), 0, H * .085 + u * .2, () => {
     ctx.save(); const fs = u * .044; ctx.font = `900 ${fs}px ${FONT}`; ctx.textBaseline = 'middle';
     const tw = ctx.measureText(S.label).width, x = u * .05 + (S.fx.frame ? u * .035 : 0), y = (S.fx.letterbox && W < H ? H * .085 : 0) + u * .05 + (S.fx.frame ? u * .035 : 0);
     ctx.fillStyle = S.accent; rr(ctx, x, y, tw + fs * 1.1, fs * 1.7, fs * .35); ctx.fill();
     ctx.fillStyle = lum(S.accent) > 150 ? '#111' : '#fff'; ctx.fillText(S.label, x + fs * .55, y + fs * .87); ctx.restore();
-  }
-  if (S.fx.date) { ctx.save(); const fs = u * .045; ctx.font = `700 ${fs}px "Courier New",ui-monospace,monospace`; ctx.textAlign = 'right'; ctx.fillStyle = '#FF9A3C'; ctx.shadowColor = 'rgba(255,90,20,.9)'; ctx.shadowBlur = fs * .4; const off = S.fx.frame ? u * .035 : 0; ctx.fillText(today, W - u * .06 - off, H - u * .07 - off - (S.fx.progress ? u * .02 : 0)); ctx.restore(); }
-  if (S.fx.progress) { const bh = Math.max(5, u * .009), p = clamp(T / Math.max(.01, vtotal), 0, 1); ctx.fillStyle = 'rgba(255,255,255,.25)'; ctx.fillRect(0, H - bh, W, bh); ctx.fillStyle = S.accent; ctx.fillRect(0, H - bh, W * p, bh); }
+  });
+  if (S.fx.date) paint('date', JSON.stringify([W, H, S.fx.frame, S.fx.progress]), H - u * .24, H, () => { ctx.save(); const fs = u * .045; ctx.font = `700 ${fs}px "Courier New",ui-monospace,monospace`; ctx.textAlign = 'right'; ctx.fillStyle = '#FF9A3C'; ctx.shadowColor = 'rgba(255,90,20,.9)'; ctx.shadowBlur = fs * .4; const off = S.fx.frame ? u * .035 : 0; ctx.fillText(today, W - u * .06 - off, H - u * .07 - off - (S.fx.progress ? u * .02 : 0)); ctx.restore(); });
+  if (S.fx.progress) { const bh = Math.max(5, u * .009), p = clamp(T / Math.max(.01, vtotal), 0, 1); boxes('rgba(255,255,255,.25)', [[0, H - bh, W, bh]]); boxes(S.accent, [[0, H - bh, W * p, bh]]); }
   drawMark(W, H, u);
 }
 /* 圖層：標題、字幕停下來不動的時候，只畫一次存成一張圖，之後直接貼上（描邊、陰影每格重畫很花時間）
    key 是影響長相的所有設定；第一次照常畫，第二次還一樣才存。fn 要回傳 { top, h }（畫到哪裡） */
 function layer(name, key, H, W, pad, fn) {
-  const L = (cv._ly ||= {}), o = (L[name] ||= { k: null }); if (o.k !== key) { o.k = key; o.y = null; return (o.r = fn()); } if (!o.r) return o.r;
+  if (GX) return GX.text(name, key, pad, (c) => onCtx(c, fn)); const L = (cv._ly ||= {}), o = (L[name] ||= { k: null }); if (o.k !== key) { o.k = key; o.y = null; return (o.r = fn()); } if (!o.r) return o.r;
   if (o.y == null) {
     const y0 = Math.max(0, Math.floor(o.r.top - pad)), y1 = Math.min(H, Math.ceil((o.r.bot ?? o.r.top + o.r.h) + pad)); if (y1 - y0 < 2) return (o.r = fn()); o.c ||= document.createElement('canvas'); o.c.width = W; o.c.height = y1 - y0; const x = o.c.getContext('2d'), keep = ctx; x.translate(0, -y0); ctx = x; try { fn(); } finally { ctx = keep; } o.y = y0;
   }
   ctx.drawImage(o.c, 0, o.y); return o.r;
 }
-function drawMark(W, H, u) { if (!plan().pro) { ctx.save(); const fs = u * .03; ctx.font = `900 ${fs}px ${FONT}`; ctx.textAlign = 'right'; ctx.textBaseline = 'bottom'; ctx.fillStyle = 'rgba(255,255,255,.7)'; ctx.shadowColor = 'rgba(0,0,0,.6)'; ctx.shadowBlur = fs * .3; ctx.fillText('houlala.win', W - u * .035, H - u * .035 - (S.fx.progress ? u * .015 : 0)); ctx.restore(); } }
+function drawMark(W, H, u) { if (!plan().pro) paint('mark', W + 'x' + H + S.fx.progress, H - u * .12, H, () => { ctx.save(); const fs = u * .03; ctx.font = `900 ${fs}px ${FONT}`; ctx.textAlign = 'right'; ctx.textBaseline = 'bottom'; ctx.fillStyle = 'rgba(255,255,255,.7)'; ctx.shadowColor = 'rgba(0,0,0,.6)'; ctx.shadowBlur = fs * .3; ctx.fillText('houlala.win', W - u * .035, H - u * .035 - (S.fx.progress ? u * .015 : 0)); ctx.restore(); }); }
 function drawTitle(ot, u, W, H) {
   const Tt = S.title; if (!Tt.text.trim()) return;
   let alpha = 1;
@@ -740,8 +761,8 @@ function drawTitle(ot, u, W, H) {
   return r; });
   if (Tt.sticker && r) {
     const bob = Math.sin(ot * 6) * u * .01, s = size * 1.05;
-    ctx.save(); ctx.globalAlpha = alpha; ctx.font = `${s}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.translate(Math.min(W - s * .6, W / 2 + r.w / 2 + s * .45), r.top + s * .1 + bob); ctx.rotate(.18); ctx.fillText(Tt.sticker, 0, 0); ctx.restore();
+    const x = Math.min(W - s * .6, W / 2 + r.w / 2 + s * .45), y = r.top + s * .1 + bob, emo = (c) => { c.font = `${s}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.rotate(.18); c.fillText(Tt.sticker, 0, 0); };
+    if (GX) { const q = Math.ceil(s * 2); GX.sprite('sticker', Tt.sticker + q, q, q, emo, x, y, alpha); } else { ctx.save(); ctx.globalAlpha = alpha; ctx.translate(x, y); emo(ctx); ctx.restore(); }
   }
   return r;
 }
@@ -1940,7 +1961,7 @@ async function makeFile(size, mem) {
 const FCH = 8 << 20;
 let job = null, bgT = 0; const jobHooks = [];
 const jobEvt = (j) => jobHooks.forEach((f) => { try { f(j); } catch (e) { console.error(e); } });
-const fpsKey = (q) => 'hl:fps' + q;
+const fpsKey = (q) => 'hl:fps2_' + q; // 畫法改版時換名稱，讓每台裝置重新量一次
 // 預估匯出要幾秒：用這台裝置上次的實際速度；沒有紀錄回傳 null
 // 比目前快一級的畫質，和大約剩下幾成時間（實測：1080p → 720p 約 0.6，720p → 540p 約 0.67）
 const FASTER = { 1080: [720, .6, '在手機上看差別不大'], 720: [540, .67, '畫質會差一點，適合先看效果或傳訊息'] };
@@ -1950,8 +1971,8 @@ const exportEta = (q = S.q, sec = total / S.speed) => { const f = +lsGet(fpsKey(
 function startJob(q = S.q, opt = {}) {
   const st = JSON.parse(JSON.stringify({ ...S, q })), map = new Map(), cl = clips.map((c) => { const x = { ...c, cuts: c.cuts.map((y) => ({ ...y })), thumbs: [] }; map.set(c, x); return x; }), t = timeline(cl, st), [W, H] = outSize(q);
   if (opt.bench) { if (st.filter === 'none') st.filter = 'bright'; st.fx.kenburns = true; } // 試跑時加上常見的濾鏡和推近，估的時間才準
-  const cv2 = mkCanvas(), ba2 = mkCanvas(), wk2 = mkCanvas(), rd = needRead(st); cv2._direct = (opt.path || lsGet('hl:path')) === 'd'; cv2.width = W; cv2.height = H; wk2._read = rd;
-  const j = { id: uid(), sig: exportSig(), q, W, H, st, sg: t.segs, len: t.total, dur: t.total / st.speed, music: musicBuf, voice: {}, state: 'run', p: 0, eta: null, fps: 0, bg: !!opt.bg, bench: opt.bench || 0, t0: performance.now(), mem: !!opt.mem, blob: null, err: null, stop: false };
+  const cv2 = mkCanvas(), ba2 = mkCanvas(), wk2 = mkCanvas(), rd = needRead(st); const path = opt.path || lsGet('hl:path') || 'w'; cv2._direct = path !== 'w'; cv2._gx = path === 'g' ? window.HLGL?.mix()?.start(W, H) : null; cv2.width = W; cv2.height = H; wk2._read = rd;
+  const j = { id: uid(), sig: exportSig(), q, W, H, st, sg: t.segs, len: t.total, dur: t.total / st.speed, music: musicBuf, voice: {}, state: 'run', p: 0, eta: null, fps: 0, bg: !!opt.bg, bench: opt.bench || 0, from: opt.from || 0, gx: cv2._gx, t0: performance.now(), mem: !!opt.mem, blob: null, err: null, stop: false };
   j.v = [st, cl, t.segs, t.bounds, t.vtotal, t.total, 0, 0, false, null, new Map(), true, false, 'clips', null, null, '', -1, null, -1, false, cv2, cv2.getContext('2d'), wk2, wk2.getContext('2d', rd ? { willReadFrequently: true } : undefined), ba2, ba2.getContext('2d'), outroImg, musicBuf];
   j.ev = inside(j, () => sfxEvents()); j.duck = st.pk.on && st.pk.duck ? inside(j, () => pkPlan().duck) : null; j.cancel = () => { if (j.state === 'run') { j.stop = true; j.wake?.(); } };
   j.done = runJob(j).then((r) => { j.state = 'done'; j.p = 1; j.eta = 0; Object.assign(j, r); }, (e) => { j.state = e?.message === 'cancel' ? 'cancel' : 'fail'; j.why = e?.message || String(e); j.error = e; if (j.state === 'fail' && !e?.unsupported) console.error('匯出失敗', e); }).then(() => { j.took = (performance.now() - j.t0) / 1000; if (!j.bench) jobEvt(j); return j; });
@@ -1960,7 +1981,7 @@ function startJob(q = S.q, opt = {}) {
 async function runJob(j) {
   const { W, H, st, dur } = j, sup = await fastSupport(j.q); if (!sup.ok) throw Object.assign(new Error(sup.why), { unsupported: 1 });
   inside(j, () => clips.forEach((c) => { c.vd = c.vd || HLVD_OF(c); }));
-  const N = j.bench ? Math.min(j.bench, Math.round(dur * FPS)) : Math.max(1, Math.round(dur * FPS)), sp = st.speed, stopped = () => { if (j.stop) throw new Error('cancel'); if (j.err) throw j.err; if (file?.err) throw Object.assign(file.err, { retry: 'mem' }); };
+  const N = j.bench ? Math.min(j.bench, Math.round((dur - j.from) * FPS)) : Math.max(1, Math.round(dur * FPS)), sp = st.speed, stopped = () => { if (j.stop) throw new Error('cancel'); if (j.err) throw j.err; if (file?.err) throw Object.assign(file.err, { retry: 'mem' }); if (j.gx?.lost()) throw Object.assign(new Error('顯示卡中途停止'), { retry: 'gl' }); };
   let file = null, muxer = null, aud = null, vt = 0;
   if (!j.bench) {
     file = await makeFile(dur * (sup.vcfg.bitrate + 128000) / 8, j.mem);
@@ -1980,7 +2001,7 @@ async function runJob(j) {
   try {
     for (let k = 0; k < N; k++) {
       stopped(); if (k === 10) t0 = performance.now(); // 前幾格要暖機，不列入速度計算
-      const outT = k / FPS, T = Math.min(j.len - 1e-4, outT * sp); vt = outT;
+      const outT = j.from + k / FPS, T = Math.min(j.len - 1e-4, outT * sp); vt = outT;
       const at = inside(j, () => { pos = T; return isOutroAt(T) ? null : toSrc(T); });
       if (!at) {
         if (!outro) { outro = true; inside(j, () => { if (work._skip && cur) { frameOverride = { img: cur, rot: genClip.vd.rot }; lastWorkKey = ''; drawWork(); } if (bounds.length && last >= 0) transCache.set(vtotal.toFixed(2), copyCanvas(baseC)); outroBg = copyCanvas(work); frameOverride = null; exportSt = null; inOutro = true; }); await closeGen(); }
@@ -2002,7 +2023,8 @@ async function runJob(j) {
       const bf = br?.list.length && at ? await HLBr.jobStep(br, T, .5 / FPS) : null;
       const vf = inside(j, () => {
         brFrames = bf || new Map(); if (at && cur) { frameOverride = { img: cur, rot: at.c.vd.rot }; exportSt = at.st; }
-        lastWorkKey = ''; try { render(); } finally { brFrames = null; } return new VideoFrame(cv, { timestamp: Math.round(outT * 1e6), duration: Math.round(1e6 / FPS) });
+        const g = cv._gx; lastWorkKey = ''; try { render(); if (g) { if (!g.hit) g.full(cv); else if (j.bench ? k === 3 : k === 0 || k === 45 || k % 900 === 150) sameGX(g); } } finally { brFrames = null; GX = null; }
+        return new VideoFrame(g ? g.canvas : cv, { timestamp: Math.round(outT * 1e6), duration: Math.round(1e6 / FPS) });
       });
       venc.encode(vf, { keyFrame: k % (FPS * 2) === 0 }); vf.close();
       while (venc.encodeQueueSize > 8 && !j.err && !j.stop) await vroom();
@@ -2019,15 +2041,27 @@ async function runJob(j) {
     return { blob, label: `MP4（H.264＋${aud.label}）`, file: file.name };
   } catch (e) { file?.abort(); throw e; }
   finally {
-    vt = Infinity; j.wake(); await closeGen(); if (br) await HLBr.jobEnd(br); try { if (venc.state !== 'closed') venc.close(); } catch (e) {} if (j.stop || j.err) await audio?.catch(() => {}); aud?.close(); j.v = null; j.voice = null; j.music = null;
+    vt = Infinity; j.wake(); cv2Rest(j); await closeGen(); if (br) await HLBr.jobEnd(br); try { if (venc.state !== 'closed') venc.close(); } catch (e) {} if (j.stop || j.err) await audio?.catch(() => {}); aud?.close(); j.v = null; j.voice = null; j.music = null;
   }
+}
+// 顯示卡合成做完一次就把大張貼圖放掉
+function cv2Rest(j) { try { inside(j, () => cv._gx?.rest()); } catch (e) {} }
+/* 核對顯示卡合成：同一格再用原本的畫法畫一次，縮小後逐點比。差太多（顯示卡或驅動程式有問題、HDR 影片顏色不同）就改用原本的畫法重做
+   原本的畫法只多畫這幾格，不影響速度 */
+let chkA = null, chkB = null;
+function sameGX(g) {
+  const small = (src, o) => { const c = (o ||= Object.assign(document.createElement('canvas'), { width: 36, height: 64 })).getContext('2d', { willReadFrequently: true }); c.drawImage(src, 0, 0, 36, 64); return [o, c.getImageData(0, 0, 36, 64).data]; };
+  let a, b, d = 0; [chkA, a] = small(g.canvas, chkA); cv._gx = null; GX = null; try { lastWorkKey = ''; render(); [chkB, b] = small(cv, chkB); } finally { cv._gx = g; }
+  for (let i = 0; i < a.length; i += 4) d += Math.abs(a[i] - b[i]) + Math.abs(a[i + 1] - b[i + 1]) + Math.abs(a[i + 2] - b[i + 2]); d /= a.length * .75; g.diff = Math.max(g.diff || 0, d);
+  if (d > 9 || g.lost()) throw Object.assign(new Error(`顯示卡合成的畫面和原本不一致（差 ${d.toFixed(1)}）`), { retry: 'gl' });
 }
 const HLVD_OF = (c) => clipReg.get(c.id)?.vd || clips.find((x) => x.url === c.url && x.vd)?.vd || null;
 // 執行到成功為止：內建聲音編碼器失敗 → 換備援編碼器；檔案空間不足 → 改放記憶體。各重試一次
 async function exportJob(q, opt = {}) {
+  if (benching) await benching; // 量速度的試跑還沒結束（最多幾秒），等它做完
   if (job && job.state === 'run') { if (job.sig === exportSig() && job.q === q) { job.bg = job.bg && !!opt.bg; return job.done; } job.cancel(); await job.done; }
   if (opt.bg) lsSet('hl:bgexp', 'run'); let j;
-  for (let k = 0; k < 3; k++) { j = job = startJob(q, opt); jobEvt(j); await j.done; if (j.state !== 'fail' || !j.error?.retry) break; if (j.error.retry === 'mem') opt = { ...opt, mem: true }; }
+  for (let k = 0; k < 4; k++) { j = job = startJob(q, opt); jobEvt(j); await j.done; if (j.state !== 'fail' || !j.error?.retry) break; if (j.error.retry === 'mem') opt = { ...opt, mem: true }; if (j.error.retry === 'gl') { lsSet('hl:gx', 'no'); lsSet('hl:path', 'd'); opt = { ...opt, path: 'd' }; } }
   if (lsGet('hl:bgexp') === 'run') lsSet('hl:bgexp', null);
   if (j.state === 'done') sweepExports(j.file); return j;
 }
@@ -2036,10 +2070,13 @@ async function sweepExports(keep) {
   try { const d = await (await navigator.storage.getDirectory()).getDirectoryHandle('exports'), names = []; for await (const [n] of d.entries()) names.push(n); names.sort(); for (const n of names.slice(0, -2)) if (n !== keep) await d.removeEntry(n).catch(() => {}); } catch (e) {}
 }
 // 量一下這台裝置的匯出速度（試跑 45 格，不存檔），用來在開始前告訴使用者大約要多久
-// 兩種畫法各試跑一次（中間畫布、直接畫到成片），之後用比較快的那一種
-async function benchExport(q = S.q) {
+// 幾種畫法各試跑一次（中間畫布、直接畫到成片、全部在顯示卡合成），之後用比較快的那一種
+let benching = null;
+function benchExport(q = S.q) { return benching || (benching = benchRun(q).finally(() => { benching = null; })); }
+async function benchRun(q) {
   if (job?.state === 'run') return job.fps || null; const run = async (path) => { const j = startJob(q, { bench: 45, path }); await j.done; return j.state === 'done' ? j.fps : 0; };
-  const w = await run('w'), d = w ? await run('d') : 0; if (!w) return null; lsSet('hl:path', d > w * 1.05 ? 'd' : 'w'); lsSet(fpsKey(q), Math.max(w, d).toFixed(1)); return Math.max(w, d);
+  const w = await run('w'), d = w ? await run('d') : 0; if (!w) return null; const gx = lsGet('hl:gx') !== 'no' && window.HLGL?.mix() ? await run('g') : 0, best = Math.max(w, d, gx); HLApp.paths = { w, d, g: gx };
+  lsSet('hl:path', gx && gx >= best && gx > Math.max(w, d) * 1.05 ? 'g' : d > w * 1.05 ? 'd' : 'w'); lsSet(fpsKey(q), best.toFixed(1)); return best;
 }
 // ---- 背景先匯出：停下操作 2 秒後開始；設定改了就取消重做 ----
 let bgWhy = '';
@@ -2313,7 +2350,7 @@ $('#wizBtn').addEventListener('click', () => { if (!clips.length) { warmUp(); $(
 window.HLApp = {
   get S() { return S; }, get clips() { return clips; }, get segs() { return segs; }, get total() { return total; }, get vtotal() { return vtotal; }, get pos() { return pos; }, get playing() { return playing; }, get job() { return job; }, get asrBusy() { return asrBusy; }, set asrBusy(v) { asrBusy = v; }, get musicBuf() { return musicBuf; }, get bgWhy() { return bgWhy; }, get tab() { return tab; },
   $, clamp, fmt, escH, toast, secTxt, chips, rr, cv, titleBottom, touch: () => { dirty = true; }, get pid() { return pid; }, TEMPLATES, MUSIC, IS_MOBILE, WIZ_TPLS, FILLER, jobHooks, lsGet, lsSet, warmUp, rebuild, save, histPush, syncUI, syncTitle, renderClips, renderSubList, renderTpls, setTab, syncPack, moodMusic, facesSoon, seek, toTL, subTL, toSrc, playRange, togglePlay, stopPlay, startPreview, plan, proUsed, needPro,
-  subText, mkSub, takeCuts, asCut, KN, cutName, asrMode, setAsrMode, transcribe, decode16k, findFaces, liveSubs, findSilence, loadMedia, loadScript, loadOpenCC, textFixer, ensureFont, applyTemplate, setMusic, musicBufFor, exportSig, exportJob, benchExport, exportEta, FASTER, fastSupport, bgAllowed, bgSoon, jobFresh, openExport, resultFile, wizOpen,
+  subText, mkSub, takeCuts, asCut, KN, cutName, asrMode, setAsrMode, transcribe, decode16k, findFaces, liveSubs, findSilence, loadMedia, loadScript, loadOpenCC, textFixer, ensureFont, applyTemplate, setMusic, musicBufFor, exportSig, exportJob, startJob, benchExport, exportEta, FASTER, fastSupport, bgAllowed, bgSoon, jobFresh, openExport, resultFile, wizOpen,
 };
 
 // ---------- 啟動 ----------

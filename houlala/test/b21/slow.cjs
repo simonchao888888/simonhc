@@ -3,7 +3,7 @@ const { open, ok, main, speechVideo, flat, save, fixture } = require('./lib.cjs'
 const size = (f) => execFileSync('ffprobe', ['-v', 'error', '-select_streams', 'v', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', f]).toString().trim();
 main(async () => {
   const name = 'fin180', sec = Buffer.from(fixture(name).env, 'base64').length / 50, { b, p, errs } = await open({ auto: true, fix: name });
-  await p.evaluate((sec) => { localStorage.setItem('hl:fps1080', String(sec * 30 / 240)); localStorage.setItem('hl:path', 'w'); const o = HLE.run; HLE.run = async (...a) => { await new Promise((r) => setTimeout(r, 6000)); return o(...a); }; }, sec); // 假裝量過：1080p 要 240 秒
+  await p.evaluate((sec) => { localStorage.setItem('hl:fps2_1080', String(sec * 30 / 240)); localStorage.setItem('hl:path', 'w'); const o = HLE.run; HLE.run = async (...a) => { await new Promise((r) => setTimeout(r, 6000)); return o(...a); }; }, sec); // 假裝量過：1080p 要 240 秒
   const tip = async (re) => { await p.waitForFunction((s) => !document.querySelector('#auTip').hidden && new RegExp(s).test(document.querySelector('#auTipBtns').textContent), re, { timeout: 8000 }); return p.evaluate(() => [document.querySelector('#auTipTxt').textContent, HLApp.job?.state || '']); };
   await p.setInputFiles('#file', speechVideo(name)); const [t1, s1] = await tip('改用 720p'); ok(/匯出 1080p 大約要 4 分.*全部完成大約 4 分.*改用 720p 匯出大約 2 分/.test(t1) && s1 !== 'run', '匯出還沒開始就先說：' + t1);
   await p.click('#auTipBtns button >> text=改用 720p'); const [t2, s2] = await tip('改用 540p'); ok(/匯出 720p 大約要 2 分.*改用 540p 匯出大約 1 分/.test(t2) && s2 !== 'run', '720p 還是太久，再說一次：' + t2);

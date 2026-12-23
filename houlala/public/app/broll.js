@@ -126,5 +126,6 @@ $('#brList').addEventListener('change', async (e) => { if (e.target.dataset.a !=
 $('#brIn').addEventListener('change', (e) => { const fs = [...e.target.files]; e.target.value = ''; if (fs.length) add(fs); });
 $('#brAt').addEventListener('change', (e) => { const l = lines().find((y) => y.id === e.target.value); if (l) A.seek(l.s * A.S.speed + .05); });
 $('#auBr').addEventListener('click', () => A.setTab('br'));
-window.HLBr = { draw, sync, ready, restore, clear, ui, jobStart, jobStep, jobEnd, add, missing, files, go, get list() { return A.S.br; } };
+const busy = (T) => A.S.br.some((x) => { const r = A.subTL(x); return r && T >= r[0] - 1e-6 && T < r[1] - 1e-6; }); // 這個時間有沒有素材
+window.HLBr = { draw, busy, sync, ready, restore, clear, ui, jobStart, jobStep, jobEnd, add, missing, files, go, get list() { return A.S.br; } };
 })();

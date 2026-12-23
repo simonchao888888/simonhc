@@ -86,13 +86,13 @@ jobs:
       - name: 電腦版 Safari
         if: inputs.what == 'ios'
         run: |
-          mkdir -p "$RUNNER_TEMP/w/s1" "$RUNNER_TEMP/w/s2" "$RUNNER_TEMP/w/i1" "$RUNNER_TEMP/w/i2"
+          mkdir -p "$RUNNER_TEMP/w/s1" "$RUNNER_TEMP/w/s2" "$RUNNER_TEMP/w/i1" "$RUNNER_TEMP/w/i2" "$RUNNER_TEMP/cache"; export CACHE="$RUNNER_TEMP/cache" # 同一支影片的辨識結果重複使用，不多花雲端額度
           SAFARI=1 LIMIT=420 OUT="$RUNNER_TEMP/w/s1" node houlala/test/mac/ios.mjs "$RUNNER_TEMP/v/t180.mp4"; killall Safari || true
           SAFARI=1 LIMIT=300 OUT="$RUNNER_TEMP/w/s2" node houlala/test/mac/ios.mjs "$RUNNER_TEMP/v/hevc60.mov"; killall Safari || true
       - name: iPhone 模擬器
         if: always() && inputs.what == 'ios'
         run: |
-          xcodebuild -version | head -1
+          xcodebuild -version | head -1; export CACHE="$RUNNER_TEMP/cache"
           LIMIT=900 OUT="$RUNNER_TEMP/w/i1" node houlala/test/mac/ios.mjs "$RUNNER_TEMP/v/hevc60.mov"; xcrun simctl shutdown all || true
           LIMIT=900 OUT="$RUNNER_TEMP/w/i2" node houlala/test/mac/ios.mjs "$RUNNER_TEMP/v/t180.mp4" q720
       - uses: actions/upload-artifact@v4
