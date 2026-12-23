@@ -12,15 +12,22 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=8">
+<link rel="stylesheet" href="app.css?v=9">
+<link rel="stylesheet" href="b2.css?v=1">
 </head>
 <body>
 <div class="app">
   <header class="top">
-    <a class="back" href="../" aria-label="回首頁">‹</a>
-    <h1>Houlala 剪輯<small id="planTag">影片只在你的手機裡處理，不會上傳</small></h1>
-    <button class="btn ghost sm" id="acctBtn">登入</button>
-    <button class="btn pri" id="exportBtn" disabled>匯出</button>
+    <a class="back brand" href="../" aria-label="回 Houlala 首頁"><b>H</b><span>火辣辣</span></a>
+    <div class="ttl"><input id="projName" aria-label="專案名稱" placeholder="未命名專案" maxlength="30"><small><span id="saveStat">影片只在這台裝置處理</span>・<span id="planTag"></span></small></div>
+    <div class="hbtns">
+      <button class="icobtn hb" id="undoBtn" aria-label="復原（Ctrl+Z）" title="復原（Ctrl+Z）" disabled>↶</button>
+      <button class="icobtn hb" id="redoBtn" aria-label="重做（Ctrl+Shift+Z）" title="重做（Ctrl+Shift+Z）" disabled>↷</button>
+      <button class="btn ghost sm hide-s" id="newBtn">新專案</button>
+      <button class="btn sm" id="wizBtn" title="規則式自動剪輯流程">✦ 一鍵成片</button>
+      <button class="btn ghost sm" id="acctBtn">登入</button>
+      <button class="btn pri" id="exportBtn" disabled>匯出</button>
+    </div>
   </header>
 
   <div class="stage" id="stage">
@@ -29,26 +36,45 @@
     <div class="empty" id="empty" role="button" tabindex="0">
       <input type="file" accept="video/*" multiple id="file" class="vh">
       <span class="big">＋</span>
-      <span class="h2">點這裡選擇影片</span>
+      <span class="h2">匯入影片，開始剪輯</span>
       <span class="p long">可一次選多支影片合併<span data-pay="on" hidden>（付費會員最多 20 段、總長 20 分鐘）</span>。套模板、自動上字幕、文字快剪、去浮水印，完成後匯出存回手機。</span>
       <span class="btn pri" style="height:44px;padding:0 26px;font-size:16px">選擇影片</span>
-      <span class="p small">匯出時是即時錄製，影片多長大約就要等多久。</span>
+      <span class="p small">支援 MP4、MOV；影片只在這台裝置處理，不會上傳。可直接把檔案拖進來。</span>
+      <div id="recent" class="recent"></div>
     </div>
   </div>
 
-  <div class="ctl">
-    <button class="play" id="playBtn" aria-label="播放"><svg width="16" height="16" viewBox="0 0 16 16" id="playIco"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg></button>
-    <div class="time" id="time"><b>00:00.0</b> / 00:00.0</div>
-    <button class="icobtn" id="cmpBtn" hidden>按住看原片</button>
-    <button class="icobtn" id="muteBtn">原聲 開</button>
-  </div>
-
-  <div class="tl" id="tl">
-    <canvas id="strip"></canvas>
-    <div id="bounds"></div>
-    <div id="marks"></div>
-    <div class="ph" id="ph"></div>
-  </div>
+  <section class="tlwrap" id="tlwrap" aria-label="時間軸">
+    <div class="ctl">
+      <button class="play" id="playBtn" aria-label="播放（空白鍵）"><svg width="16" height="16" viewBox="0 0 16 16" id="playIco"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg></button>
+      <div class="time" id="time"><b>00:00.0</b> / 00:00.0</div>
+      <div class="tltools" role="toolbar" aria-label="剪輯工具">
+        <button class="icobtn" id="tlSplit" title="在播放位置分割（S）" aria-label="分割">✂<span class="hide-s"> 分割</span></button>
+        <button class="icobtn" id="tlIn" title="標記區間起點（I）" aria-label="標記起點">[<span class="hide-s"> 起點</span></button>
+        <button class="icobtn" id="tlOut" title="標記區間終點（O）" aria-label="標記終點">]<span class="hide-s"> 終點</span></button>
+        <button class="icobtn warnb" id="tlDel" title="刪除標記的區間（Delete）" aria-label="刪除區間">⌫<span class="hide-s"> 刪除區間</span></button>
+        <button class="icobtn hide-s" id="zoomOut" title="縮小時間軸" aria-label="縮小時間軸">－</button>
+        <button class="icobtn hide-s" id="zoomIn" title="放大時間軸" aria-label="放大時間軸">＋</button>
+      </div>
+      <button class="icobtn" id="cmpBtn" hidden>按住看原片</button>
+      <button class="icobtn" id="muteBtn">原聲 開</button>
+    </div>
+    <div class="tlscroll" id="tlScroll">
+      <div class="tlin" id="tlInner">
+        <div class="trk trk-v"><span class="tlab">影片</span>
+          <div class="tl" id="tl">
+            <canvas id="strip"></canvas>
+            <div id="bounds"></div>
+            <div id="marks"></div>
+            <div class="rng" id="rng" hidden><span id="rngLab"></span></div>
+            <div class="ph" id="ph"></div>
+          </div>
+        </div>
+        <div class="trk trk-s"><span class="tlab">字幕</span><div class="subtrk" id="subTrk"></div></div>
+        <div class="trk trk-a"><span class="tlab">音訊</span><div class="audtrk" id="audTrk"><canvas id="wave"></canvas></div></div>
+      </div>
+    </div>
+  </section>
 
   <section class="panel" id="panel">
     <!-- 片段 -->
@@ -282,6 +308,7 @@
 </div>
 <script src="../auth.js"></script>
 <script src="media.js?v=8"></script>
-<script src="app.js?v=15"></script>
+<script src="project.js?v=1"></script>
+<script src="app.js?v=16"></script>
 </body>
 </html>
