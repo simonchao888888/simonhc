@@ -1316,7 +1316,7 @@ const OACx = window.OfflineAudioContext || window.webkitOfflineAudioContext;
 const scripts = new Map();
 const loadScript = (src) => { if (!scripts.has(src)) scripts.set(src, new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = src; sc.onload = () => res(); sc.onerror = () => { scripts.delete(src); sc.remove(); rej(new Error('載入失敗：' + src)); }; document.head.appendChild(sc); })); return scripts.get(src); };
 // 讀影片索引、抽聲音、逐格解碼用的程式（第一次用到才載入）
-const loadMedia = () => loadScript('vendor/mp4box.min.js').then(() => Promise.all([loadScript('vdec.js?v=6'), loadScript('aac.js?v=5')]));
+const loadMedia = () => loadScript('vendor/mp4box.min.js').then(() => Promise.all([loadScript('vdec.js?v=7'), loadScript('aac.js?v=5')]));
 const lsGet = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } }, lsSet = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} };
 const decCtx = new Map();
 function decodeAB(buf, rate = 48000) { let oc = decCtx.get(rate); if (!oc) decCtx.set(rate, oc = new OACx(1, 1, rate)); return new Promise((res, rej) => { const p = oc.decodeAudioData(buf, res, rej); if (p && p.then) p.then(res, rej); }); }
@@ -2160,7 +2160,7 @@ async function benchRun(q) {
   const unsure = () => canG() && top.g < Math.max(top.w, top.d) * 2; if (!n && unsure()) { await run('g'); if (unsure()) await run(top.d > top.w ? 'd' : 'w'); }
   for (const x in top) if (!now[x]) top[x] = 0;
   // 差不多快就選顯示卡合成：試跑很短、誤差大，而且正式匯出時還要同時播預覽，一般畫法吃處理器會變慢（實測試跑都是 67～68 格，正式匯出 52 格和 84 格）
-  const old = Math.max(top.w, top.d), gx = off || bad || lsGet('hl:gx') === 'no' ? 0 : top.g, g = gx > old * .9 && await gxProof(q); HLApp.paths = { ...top }; if (gx > old * .9 && !g) lsSet('hl:gx', 'no');
+  const old = Math.max(top.w, top.d), gx = off || bad || lsGet('hl:gx') === 'no' ? 0 : top.g, g = gx > old * .9 && await gxProof(q); HLApp.paths = { ...top }; if (g === false && gx > old * .9) lsSet('hl:gx', 'no'); // 真的畫得不一樣才記住；逾時或出錯可能只是一時忙不過來
   const best = g ? gx : old, pick = g ? 'g' : top.d > top.w * 1.05 ? 'd' : 'w'; if (!best) return null; if (bad || off) ownPath = { key: clipKey(), path: pick }; // 只有這支影片不適合時不記下來，下一支重新挑
   const was = lsGet('hl:path'); if (lsGet('hl:gx') !== 'no' || !off) lsSet('hl:path', bad || off ? null : pick); if (!bad && !off) { lsSet('hl:benchn', n + 1); lsSet('hl:benchv', JSON.stringify({ q, ...top })); }
   if (was !== pick || !lsGet('hl:real_' + q)) lsSet(fpsKey(q), best.toFixed(1)); return +lsGet(fpsKey(q)); // 已經有實際匯出的速度就不用試跑的數字蓋掉
@@ -2168,7 +2168,7 @@ async function benchRun(q) {
 /* 用顯示卡合成之前的最後一關：同一組色塊分別用一般畫布和顯示卡畫布編碼，再解碼回來，逐格比對方向、順序和顏色
    （畫布上看起來對，不代表編碼器拿到的是對的，例如上下顛倒或慢了一格）。每種瀏覽器版本測一次就好 */
 async function gxProof(q) {
-  if (lsGet('hl:gxok')) return true; const [W, H] = outSize(q), N = 6, col = ['#c83c3c', '#3caa50', '#4664c8', '#e6e6e6', '#303030', '#808080'], sup = await fastSupport(q), g = window.HLGL?.mix()?.start(W, H); if (!sup.ok || !g) return false;
+  if (lsGet('hl:gxok')) return true; const [W, H] = outSize(q), N = 6, col = ['#c83c3c', '#3caa50', '#4664c8', '#e6e6e6', '#303030', '#808080'], sup = await fastSupport(q), g = window.HLGL?.mix()?.start(W, H); if (!sup.ok || !g) return null;
   const lay = (i, box) => col.forEach((_, k) => box(k % 2 * W / 2, (k >> 1) * H / 3, W / 2, H / 3, col[(k + i) % N])), lim = (p) => Promise.race([p, new Promise((_, x) => setTimeout(x, 5000, new Error('逾時')))]);
   const pass = async (cnv, draw) => {
     const out = [], part = [], s = Object.assign(document.createElement('canvas'), { width: 20, height: 30 }).getContext('2d', { willReadFrequently: true }); let dc = null, bad = null;
@@ -2183,7 +2183,7 @@ async function gxProof(q) {
     const c2 = mkCanvas(); c2.width = W; c2.height = H; const x = c2.getContext('2d', { willReadFrequently: true });
     const a = await pass(c2, (i) => lay(i, (l, t, w, h, c) => { x.fillStyle = c; x.fillRect(l, t, w, h); })), b = await pass(g.canvas, (i) => lay(i, (l, t, w, h, c) => g.box(l, t, w, h, c)));
     const d = a.length === N && b.length === N ? Math.max(...a.flatMap((r, i) => r.map((v, k) => Math.abs(v - b[i][k])))) : 999; HLApp.gxDiff = d; if (d > 12) { console.warn('顯示卡合成編碼後和原本不一致', d); return false; } lsSet('hl:gxok', 1); return true;
-  } catch (e) { console.warn('顯示卡合成核對失敗', e); HLApp.gxDiff = String(e.message || e); return false; } finally { rel(); g.rest(); }
+  } catch (e) { console.warn('顯示卡合成核對失敗', e); HLApp.gxDiff = String(e.message || e); return null; } finally { rel(); g.rest(); }
 }
 // ---- 背景先匯出：停下操作 2 秒後開始；設定改了就取消重做 ----
 let bgWhy = '';

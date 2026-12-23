@@ -138,7 +138,10 @@ async function* frames(v, ranges, to0) {
 }
 /* 抽幾張畫面來看（找臉用）：每個時間取最接近的關鍵格，只解碼那幾格，很快。產生 { t, frame }，呼叫端負責 frame.close() */
 async function* stills(v, times) {
-  const keys = []; for (let i = 0; i < v.samples.length; i++) if (v.samples[i].key && await canStart(v, i)) keys.push(v.samples[i]); if (!keys.length) return; const pick = [...new Set(times.map((t) => keys.reduce((b, k) => (Math.abs(k.cts - t) < Math.abs(b.cts - t) ? k : b), keys[0])))];
+  // 每個時間找最近、又能獨立解碼的關鍵格；只檢查用得到的（長片的關鍵格有上千個）
+  const S = v.samples, ks = []; S.forEach((s, i) => { if (s.key) ks.push(i); }); const pick = [];
+  for (const t of times) for (const i of [...ks].sort((a, b) => Math.abs(S[a].cts - t) - Math.abs(S[b].cts - t))) if (await canStart(v, i)) { if (!pick.includes(S[i])) pick.push(S[i]); break; }
+  if (!pick.length) return;
   const got = []; let err = null; const dec = new VideoDecoder({ output: (f) => got.push(f), error: (e) => { err = e; } }); dec.configure(v.config);
   try {
     for (const s of pick) {
