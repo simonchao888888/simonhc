@@ -53,7 +53,7 @@ CASES = [
    business_model='收取用戶的幣並承諾付息，再出借或投資', asset_type='用戶加密資產債權', asset_count='2024 年初分配給逾 25.1 萬名債權人', reporting_period='2022/7 聲請破產至 2025/8 第三次分配', original_currency='USD', accessed_at=D,
    source_type='破產分配報導', evidence_type='B', source='a16-celsius-third', outcome='2022 年破產',
    calculation_method='採報導的累計清償率 64.9%，反推未清償 35.1%；三次分配金額相加約 28.8 億美元（25.3＋1.27＋2.206）。沒有放進報酬率欄位，因為這是清償比例，不是投資報酬。',
-   case_limitations='清償率是對破產債權的比例，報導頁沒有說明計價日；債權人類別不同，個別拿回比例會不同；2025 年 8 月以後的分配未查到。',
+   case_limitations='清償率是對破產債權的比例，報導頁沒有說明計價日；債權人類別不同，個別拿回比例會不同；本筆算到 2025 年 8 月；2026 年第四次分配後，第三方整理的累計清償率約 72.1%。',
    taiwan_applicability='存在重大法規限制', taiwan_notes='台灣草案要求借貸商資本額 2 億元且不得單獨申請，預計 2027 年第一季施行；施行前仍應假設平台倒閉時難以全數取回。'),
  C(case_id='a16-global-uniswap-v3-il', entry_id='defi-yield', case_name='Uniswap v3 的 17 個池：手續費抵不過無常損失', country='GLOBAL', operator_name='Uniswap v3 流動性提供者（論文統計）', operator_type='鏈上數據研究',
    business_model='提供兩種幣組成資金池，賺取換幣手續費', asset_type='流動性部位', asset_count='17 個資金池、占總鎖倉 43%', reporting_period='自協議開始至論文截止日（2021/11/17 提交）', original_currency='USD', accessed_at=D,

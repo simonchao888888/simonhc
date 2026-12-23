@@ -9,11 +9,16 @@
  },
  "hard_failures": {},
  "warnings": {
-  "min_capital_known": 54,
-  "scenario": 25
+  "min_capital_known": 12,
+  "scenario": 9
  },
  "reviewed_by_simon": 0,
- "page_chars": "未測（尚未建置）",
- "global_cases": 665,
+ "page_chars": {
+  "min": 8630,
+  "median": 11441,
+  "max": 17636,
+  "measured": 209
+ },
+ "global_cases": 781,
  "modes_intl_pending": 0
 }

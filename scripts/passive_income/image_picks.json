@@ -148,7 +148,7 @@
   },
   "r-twd-deposit": {
    "i": 0,
-   "alt": "銀行大樓外觀（情境示意）",
+   "alt": "台北的中央銀行大樓外觀（情境示意）",
    "pos": "50% 50%"
   },
   "r-digital-savings": {
@@ -169,7 +169,7 @@
   },
   "r-ig-bond-etf": {
    "i": 3,
-   "alt": "1770 年的 4% 債券利息票（歷史文件，情境示意）",
+   "alt": "1764 年簽發、1770 年 1 月付息的 4% 債券利息票（歷史文件，情境示意）",
    "pos": "50% 50%",
    "from": "v7:c-fixed-income"
   },
@@ -208,7 +208,7 @@
   },
   "r-social-housing-lease": {
    "i": 5,
-   "alt": "公寓社區大樓（情境示意）",
+   "alt": "台北市明倫社會住宅大樓外觀（情境示意）",
    "pos": "50% 50%"
   },
   "r-public-interest-landlord": {
@@ -234,10 +234,10 @@
    "pos": "50% 50%"
   },
   "r-land-lease": {
-   "i": 0,
-   "alt": "山腳下的稻田與農地（情境示意）",
+   "i": 3,
+   "alt": "樹蔭下的碎石地停車場（情境示意）",
    "pos": "50% 50%",
-   "from": "v7:r-land-lease"
+   "from": "v14:r-land-lease"
   },
   "r-rooftop-solar": {
    "i": 6,
@@ -268,10 +268,10 @@
    "pos": "50% 50%"
   },
   "r-vending-machine": {
-   "i": 4,
-   "alt": "自動販賣機（情境示意）",
+   "i": 0,
+   "alt": "擺滿瓶罐飲料的自動販賣機（日本，情境示意）",
    "pos": "50% 50%",
-   "from": "d-automation"
+   "from": "v14:r-vending-machine"
   },
   "r-claw-machine": {
    "i": 0,
@@ -285,7 +285,7 @@
   },
   "r-youtube-channel": {
    "i": 4,
-   "alt": "架在腳架上的攝影機（情境示意）",
+   "alt": "架在腳架上、裝有麥克風的單眼相機（情境示意）",
    "pos": "50% 50%"
   },
   "r-online-course": {
@@ -374,7 +374,7 @@
   },
   "k-office-rental": {
    "i": 6,
-   "alt": "辦公大樓大廳（情境示意）",
+   "alt": "設有接待台與玻璃會議室的辦公室（情境示意）",
    "pos": "50% 50%",
    "from": "p8:office-rental"
   },
@@ -452,7 +452,7 @@
   },
   "k-industrial-land-lease": {
    "i": 2,
-   "alt": "工業區空拍（情境示意）",
+   "alt": "由高處遠眺工業區的廠房與倉庫（情境示意）",
    "pos": "50% 50%",
    "from": "p8:industrial-land-lease"
   },
@@ -523,10 +523,10 @@
    "from": "p8:container-leasing"
   },
   "k-aircraft-leasing": {
-   "i": 7,
-   "alt": "停機坪上的客機（情境示意）",
+   "i": 3,
+   "alt": "停放在沙漠機場的一排客機（情境示意）",
    "pos": "50% 50%",
-   "from": "p8:aircraft-leasing"
+   "from": "v14:r-aircraft-leasing"
   },
   "k-forklift-rental": {
    "i": 1,
@@ -553,10 +553,10 @@
    "from": "p8:generator-rental"
   },
   "k-air-compressor-rental": {
-   "i": 1,
-   "alt": "高壓空氣壓縮機，屬潛水充氣用機型（情境示意）",
+   "i": 6,
+   "alt": "工地旁的拖曳式空氣壓縮機（情境示意）",
    "pos": "50% 50%",
-   "from": "p8:air-compressor-rental"
+   "from": "v14:r-air-compressor-rental"
   },
   "k-cnc-machine-leasing": {
    "i": 5,
@@ -674,7 +674,7 @@
   },
   "k-luxury-bag-rental": {
    "i": 6,
-   "alt": "名牌手提包（情境示意）",
+   "alt": "黑色壓紋皮革手提包（情境示意）",
    "pos": "50% 50%",
    "from": "p8:luxury-bag-rental"
   },
@@ -697,10 +697,10 @@
    "from": "p8:diy-tool-rental"
   },
   "k-self-service-car-wash": {
-   "i": 4,
-   "alt": "車輛停在自動洗車機裡（情境示意）",
+   "i": 0,
+   "alt": "有多個洗車工位的自助洗車場（美國，情境示意）",
    "pos": "50% 50%",
-   "from": "g1219:k-self-service-car-wash"
+   "from": "v13:r-self-service-car-wash"
   },
   "k-automated-coffee-kiosk": {
    "i": 2,
@@ -727,16 +727,16 @@
    "from": "p8:self-service-pet-wash"
   },
   "k-self-service-parking-lot": {
-   "i": 4,
-   "alt": "平面停車場（情境示意）",
+   "i": 0,
+   "alt": "停車場入口的柵欄與取票機（美國，情境示意）",
    "pos": "50% 50%",
-   "from": "p8:self-service-parking-lot"
+   "from": "v13:r-self-service-parking-lot"
   },
   "k-power-bank-kiosk-host": {
-   "i": 1,
-   "alt": "行動電源租借機（情境示意）",
+   "i": 2,
+   "alt": "店家門口的共享行動電源租借機（中國廈門，情境示意）",
    "pos": "50% 50%",
-   "from": "p8:power-bank-kiosk-host"
+   "from": "v14:r-power-bank-kiosk-host"
   },
   "k-ground-mounted-solar": {
    "i": 5,
@@ -746,7 +746,7 @@
   },
   "k-aquavoltaics": {
    "i": 1,
-   "alt": "水面型太陽能（情境示意）",
+   "alt": "湖面上的浮動式太陽能板，和魚塭型漁電共生不同（情境示意）",
    "pos": "50% 50%",
    "from": "p8:aquavoltaics"
   },
@@ -793,10 +793,10 @@
    "from": "c1219:k-aquaculture-facility"
   },
   "k-agri-processing-equipment": {
-   "i": 4,
-   "alt": "魚類加工機械（情境示意）",
+   "i": 0,
+   "alt": "農村碾米廠的碾米機（寮國，情境示意）",
    "pos": "50% 50%",
-   "from": "p8:agri-processing-equipment"
+   "from": "v15:r-agri-processing-equipment"
   },
   "k-irrigation-equipment": {
    "i": 5,
@@ -830,7 +830,7 @@
   },
   "k-book-royalties": {
    "i": 6,
-   "alt": "書架上的書（情境示意）",
+   "alt": "排成一列的新舊書籍（情境示意）",
    "pos": "50% 50%",
    "from": "p8:book-royalties"
   },

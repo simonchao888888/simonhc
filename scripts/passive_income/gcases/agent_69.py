@@ -56,7 +56,7 @@ CASES = [
    business_model='出租實木家具，退租後回收、維護再利用', asset_type='實木家具', reporting_period='2026 年 5 月報導', source_date='2026-05-12', source_type='媒體報導業者說法', evidence_type='H', source='a69-wantrich-furniture', metrics=[],
    calculation_method='報導沒有任何價格與數量，只記錄營運模式，不做換算。',
    case_limitations='內容偏業者宣傳；「空屋三個月沒人看、擺家具後隔天出租」是單一說法，不能當成效果保證。',
-   taiwan_applicability='台灣已有市場但規模有限', taiwan_notes='主要客群是房東與包租代管業者，比單件租給個人更能攤掉搬運費；價格要自行詢價。', **TW),
+   taiwan_applicability='台灣已有市場但規模有限', taiwan_notes='主要客群是房東與包租代管業者，比單件租給個人更能攤掉搬運費；這家沒有公開價格；其他業者的月租見本頁內文。', **TW),
  C(case_id='a69-tw-ndhu-instrument', entry_id='instrument-rental', case_name='東華大學音樂系：直立鋼琴 4 小時 3,000 元、保證金 1 萬元', city='花蓮', operator_name='國立東華大學音樂系', operator_type='國立大學',
    business_model='校外單位辦活動時短時段租借系上樂器，運費自付', asset_type='鋼琴、打擊樂器', reporting_period='108 年 3 月修正版', source_date='2019-03-06', source_type='學校收費辦法', evidence_type='J', source='a69-ndhu-instrument', metrics=[],
    calculation_method='直接採用收費表：每 4 小時一時段，平台鋼琴 5,000 元、直立鋼琴 3,000 元、小鼓 300 元。',

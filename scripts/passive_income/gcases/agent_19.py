@@ -40,7 +40,7 @@ CASES = [
    source_type='平台價格頁', evidence_type='G', source='a19-pro360-scaffold', outcome='報價參考',
    calculation_method='採頁面級距，不採頁面平均 7,750 元，因為它恰為 500 與 15,000 元的中點。',
    case_limitations=_PLAT, taiwan_applicability='台灣已有成熟市場', taiwan_notes='搭設每人每日另計 1,500~2,500 元，短租案的人力與運費可能超過架料月租。'),
- C(case_id='a19-tw-pro360-sound', entry_id='pa-system-rental', case_name='台灣平台參考價：80 人以下活動音響一次 6,500~12,000 元，含技術人員', country='TW', operator_name='PRO360 平台整理', operator_type='媒合平台',
+ C(case_id='a19-tw-pro360-sound', entry_id='pa-system-rental', case_name='台灣平台參考價：80 人以下活動音響一次 6,500~12,000 元（是否含技術人員未寫清楚）', country='TW', operator_name='PRO360 平台整理', operator_type='媒合平台',
    business_model='活動音響器材出租加現場技術人員', asset_type='喇叭、混音器、麥克風', reporting_period='2025-02-05 更新', original_currency='TWD', accessed_at=D,
    source_type='平台價格頁', evidence_type='G', source='a19-pro360-sound', outcome='報價參考',
    calculation_method='採頁面依人數區分的級距，未換算報酬率。',

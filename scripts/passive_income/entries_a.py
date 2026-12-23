@@ -225,7 +225,7 @@ dict(
          dict(k="im.B 事件", v="違法吸金近 25 億元", src="m101-p2p", date="2025-09-22")],
   scenario=None, stress=dict(drop=1.0, label="平台倒閉，本金與利息可能全損"),
   drawdown="可能全損。",
-  cases=[dict(title="im.B 不動產借貸媒合平台事件（2023）", summary="以合法高獲利話術媒合借貸；吸金規模報導有近 25 億元與檢方估逾 90 億元兩種說法。", src="m101-p2p", type="公開報導・失敗案例")],
+  cases=[dict(title="im.B 不動產借貸媒合平台事件（2023）", summary="以合法高獲利話術媒合借貸；二審認定吸金約 83.4 億元，主嫌 2025/12/30 判刑 13 年定讞。", src="m101-p2p", type="公開報導・失敗案例")],
   sources=["fsc-p2p", "udn-p2p-assoc", "m101-p2p"], credibility="B",
   faq=[["P2P 年報酬 10% 安全嗎？", "沒有任何公開的違約率統計可以驗證，平台也不受金管會監理，本站不提供收益評分。"]],
 ),

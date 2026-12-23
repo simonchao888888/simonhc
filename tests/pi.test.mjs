@@ -28,7 +28,7 @@ ok('租金 43% 與免稅額', () => {
   near(taxOf({ tax: { model: 'rent', monthlyRent: 21000, months: 11, exempt: 15000, expenseRate: 0.43 } }, 0, 0.12), 6000 * 11 * 0.57 * 0.12);
 });
 ok('成本分類', () => { const c = costTotals({ costs: [{ v: 10, kind: 'fixed' }, { v: 5, kind: 'variable' }] }); assert.deepEqual(c, { fixed: 10, variable: 5, total: 15 }); });
-ok('損益平衡', () => { const m = metrics({ ...byId['self-laundry'] }); const fixed = 360000 + 60000 + 216667 + 66667; near(m.breakevenGross, fixed / (1 - 252000 / 840000), 1); });
+ok('損益平衡', () => { const m = metrics({ ...byId['self-laundry'] }); const fixed = 360000 + 60000 + 216667 + 66667; near(m.breakevenGross, fixed / (1 - 168000 / 840000), 1); });
 ok('CSI 範圍；基準淨現金流 ≤ 0 時為不適用（null）', () => E.forEach((e) => { const m = metrics(e); if (!m.hasScenario) return; if (m.netPre > 0) assert.ok(m.csi >= 0 && m.csi <= 100, e.id); else assert.equal(m.csi, null, e.id); }));
 ok('成本已列折舊者，回本期加回折舊，不重複扣本金', () => { const m = metrics({ monthlyHours: 0, principalRisk: 3, stress: { drop: 0.3 } }, { scenario: { capital: 1000, gross: 400, costs: [{ k: '設備折舊', v: 200, kind: 'fixed' }], tax: { model: 'none' }, principalRetained: false, depreciationIncluded: true, years: 5 } }); near(m.payback, 2.5, 1e-9); });
 ok('非資本型不給收益率；每頁都有退出機制', () => E.forEach((e) => { if (e.scenario?.nonCapital) assert.equal(metrics(e).yieldEcon, null, e.id); assert.ok(e.exit?.length >= 40, e.id); }));
@@ -39,7 +39,7 @@ ok('CQI 0~100、權重合計 1', () => { near(Object.values(CQI_WEIGHTS).reduce(
 ok('收益效率：達門檻 50 分、單年資料收斂', () => { near(efficiencyScore(hurdleOf(1), 1), 50, 1e-9); near(efficiencyScore(hurdleOf(2) + 0.03, 2), 100, 1e-9); near(efficiencyScore(hurdleOf(2) + 0.03, 2, 1), 75, 1e-9); });
 ok('正式排名資料資格（V1.0）', () => E.forEach((e) => { const m = MS(e); if (m.ranked) { assert.ok(e.scenario.anchored && m.dci.score >= DCI_RANK_MIN && m.dci.recentAB && m.netPre > 0 && ['inv', 'rent', 'op'].includes(e.nature) && !e.scenario.timeLimited, e.id); } }));
 ok('提領與限時優惠不排名', () => { assert.equal(MS(byId['withdraw-4pct']).ranked, false); assert.equal(MS(byId['digital-savings']).ranked, false); assert.equal(byId['withdraw-4pct'].nature, 'sale'); });
-ok('高股息 ETF 用可持續配息', () => { const sc = byId['high-dividend-etf'].scenario; near(sc.gross / sc.capital, 1.77 / 34.8, 1e-4); });
+ok('高股息 ETF 用可持續配息', () => { const sc = byId['high-dividend-etf'].scenario; near(sc.gross / sc.capital, 1.77 / 27.97, 1e-4); });
 ok('壓力測試套組', () => E.forEach((e) => { const m = metrics(e); if (m.hasScenario) { assert.ok(m.stressSuite.length >= 3); m.stressSuite.forEach((r) => { if (r.applicable && r.net != null) assert.ok(Number.isFinite(r.net), e.id + r.k); }); } }));
 ok('耗損資產扣本金回收（v0.2）', () => {
   const sc = byId['rooftop-solar'].scenario; const m = metrics(byId['rooftop-solar']);
