@@ -29,7 +29,7 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
-        with: { sparse-checkout: "houlala/public\nhoulala/test/mac", fetch-depth: 1 }
+        with: { sparse-checkout: "houlala/public\nhoulala/test/mac\nhoulala/test/fixtures", fetch-depth: 1 }
       - uses: actions/download-artifact@v4
         with: { name: videos, path: '${{ runner.temp }}/v' }
       - name: 量時間
@@ -52,7 +52,7 @@ jobs:
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
-        with: { sparse-checkout: houlala/test/mac, fetch-depth: 1, path: now }
+        with: { sparse-checkout: "houlala/public\nhoulala/test/mac\nhoulala/test/fixtures", fetch-depth: 1, path: now }
       - uses: actions/checkout@v4
         with: { ref: 44a34b73f34db406af01fde78fb3e99b0b739df0, sparse-checkout: houlala/public, fetch-depth: 1, path: old }
       - uses: actions/download-artifact@v4
@@ -60,12 +60,15 @@ jobs:
       - name: 量時間
         run: |
           python3 -m http.server 8790 -d old/houlala/public >/dev/null 2>&1 &
+          V="$RUNNER_TEMP/v/t180.mp4"; export LIMIT=900; N='http://localhost:8791/app/?perf=1' # 改版前在瀏覽器裡辨識（真的跑）；現在的版本用存好的辨識結果、固定等 5 秒
+          FIX=fin180 PLAIN=1 NOSIM=1 PORT=8791 LIMIT=5300 node now/houlala/test/mac/ios.mjs "$V" > server.log 2>&1 &
           mkdir -p "$RUNNER_TEMP/w" && cp now/houlala/test/mac/*.mjs "$RUNNER_TEMP/w" && cd "$RUNNER_TEMP/w" && npm init -y >/dev/null && npm i --silent playwright-core@1.56 >/dev/null 2>&1
-          V="$RUNNER_TEMP/v/t180.mp4"; export LIMIT=1200
-          echo '== 改版前，電腦模式'; node old.mjs "$V" 1
-          echo '== 現在，電腦模式'; node run.mjs chrome "$V" 1
+          for i in 1 2; do
+            echo '== 改版前，電腦模式'; node old.mjs "$V" 1
+            echo '== 現在，電腦模式'; node run.mjs chrome "$V" 1 "$N"
+          done
           echo '== 改版前，手機模式（模擬）'; node old.mjs "$V" 1 phone
-          echo '== 現在，手機模式（模擬）'; node run.mjs chrome "$V" 1 "" phone
+          echo '== 現在，手機模式（模擬）'; node run.mjs chrome "$V" 1 "$N" phone
   ios:
     if: inputs.what == 'ios' || inputs.what == 'safari' || inputs.what == 'bench'
     needs: videos
@@ -73,7 +76,7 @@ jobs:
     timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
-        with: { sparse-checkout: "houlala/public\nhoulala/test/mac", fetch-depth: 1 }
+        with: { sparse-checkout: "houlala/public\nhoulala/test/mac\nhoulala/test/fixtures", fetch-depth: 1 }
       - uses: actions/download-artifact@v4
         with: { name: videos, path: '${{ runner.temp }}/v' }
       - name: 比較各種畫法

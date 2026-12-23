@@ -11,7 +11,7 @@ try {
   for (let k = 1; k <= +N; k++) {
     const p = await ctx.newPage(), T = {}; let t = Date.now(); const t0 = t, lap = (n) => { T[n] = ((Date.now() - t) / 1000).toFixed(1); t = Date.now(); };
     const step = (s) => p.waitForFunction((s) => document.querySelector('.wiz h3')?.textContent.includes(s), s, { timeout: 900000 });
-    await p.goto(BASE + '/app/'); await p.evaluate(() => HL.ready.catch(() => {})); await p.evaluate(() => { HL.cfg.openAccess = true; HL.isPro = () => true; }); await p.click('#wizBtn'); await step('①');
+    await p.goto(BASE + '/app/', { waitUntil: 'domcontentloaded', timeout: 120000 }); await p.evaluate(() => HL.ready.catch(() => {})); await p.evaluate(() => { HL.cfg.openAccess = true; HL.isPro = () => true; }); await p.click('#wizBtn'); await step('①');
     t = Date.now(); const s0 = t; await p.setInputFiles('.wiz input[type=file]', FILE); await step('②'); lap('匯入'); const src = await p.evaluate(() => __hl.total);
     await p.click('.wiz [data-a=asr]'); await p.waitForFunction(() => /③/.test(document.querySelector('.wiz h3').textContent) || /失敗/.test(document.querySelector('#wizStat')?.textContent || ''), null, { timeout: 900000 }); lap('抽聲音＋辨識'); if (!(await p.evaluate(() => /③/.test(document.querySelector('.wiz h3').textContent)))) { console.log(`#${k} 辨識失敗`, await p.textContent('#wizStat')); await p.close(); continue; }
     await p.waitForSelector('.wiz [data-a=apply]', { timeout: 60000 }); lap('分析'); await p.click('.wiz [data-a=apply]'); await step('④'); await p.click('.wiz .tpl[data-id="talk"]'); await step('⑤'); await p.evaluate(() => { __hl.S.q = 1080; }); lap('套用'); const out = await p.evaluate(() => __hl.total), subs = await p.evaluate(() => __hl.S.subs.length);
