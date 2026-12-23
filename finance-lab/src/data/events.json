@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-23T07:59:11+08:00",
+ "updated_at": "2026-12-23T10:49:38+08:00",
  "items": [
   {
    "id": "37fe69299412",
@@ -64,6 +64,46 @@
    "score": 65.2,
    "method": "rule",
    "content_hash": "cb4e389c9a24125d",
+   "verification": {
+    "rules": [
+     "✓ 來源連結有效且可讀取",
+     "✓ 發布日期 2026-12-22"
+    ],
+    "facts": [
+     "— 未做 AI 萃取：只發布官方標題與原文連結，沒有需要查證的摘要"
+    ]
+   },
+   "tier": "green",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-12-22",
+    "— 未做 AI 萃取：只發布官方標題與原文連結，沒有需要查證的摘要"
+   ],
+   "newsletter_candidate": false
+  },
+  {
+   "id": "897eef023af2",
+   "url": "https://www.cbc.gov.tw/tw/cp-302-197400-03e56-1.html",
+   "url_key": "https://www.cbc.gov.tw/tw/cp-302-197400-03e56-1.html",
+   "title": "發售「丁未羊年生肖紀念套幣」",
+   "institution": "中央銀行",
+   "country": "TW",
+   "topic": "cbc",
+   "source_id": "cbc_press",
+   "published": "2026-12-22T00:00:00+08:00",
+   "collected_at": "2026-12-23T10:49:30+08:00",
+   "extract": null,
+   "official_summary": null,
+   "scores": {
+    "financing": 30,
+    "taiwan": 95,
+    "credibility": 100,
+    "education": 40,
+    "timeliness": 70
+   },
+   "score": 63.8,
+   "method": "rule",
+   "content_hash": "dec411be5d2708ad",
    "verification": {
     "rules": [
      "✓ 來源連結有效且可讀取",

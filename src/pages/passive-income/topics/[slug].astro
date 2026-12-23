@@ -1,6 +1,7 @@
 ---
 import PiShell from '../../../components/PiShell.astro';
-import { entries, metricsById, candidates, cats, candByCat, entriesByCat, activation, srcById, BASE, ART, natureLabel, taxonomy, entryById, rankings } from '../../../lib/pi';
+import PiImg from '../../../components/PiImg.astro';
+import { entries, metricsById, candidates, cats, candByCat, entriesByCat, activation, srcById, BASE, catImg, natureLabel, taxonomy, entryById, rankings } from '../../../lib/pi';
 import { fmtMoney, fmtPct, fmtYears, BENCHMARK } from '../../../lib/pi-calc.mjs';
 import { TOPICS } from '../../../lib/pi-topics';
 export function getStaticPaths() { return TOPICS.map((t) => ({ params: { slug: t.id } })); }
@@ -23,7 +24,7 @@ const jsonld = { '@context': 'https://schema.org', '@type': 'Article', headline:
 
   {t.id === 'taiwan-passive-income' && <>
     <p>本站目前整理 {candidates.length} 項候選模式、{entries.length} 份研究初稿。研究狀態「待研究」代表還沒找到可信資料，不代表不可行。</p>
-    <div class="catgrid">{cats.map((c) => <a class="catcard" href={`${BASE}category/${c.id}/`}><img src={ART(c.id)} alt={`${c.name}示意插圖`} loading="lazy" /><div class="b"><span class="no">{String(c.n).padStart(2, '0')}</span><h3>{c.name}</h3><div class="meta"><span>候選 <b>{candByCat(c.id).length}</b></span><span>研究 <b>{entriesByCat(c.id).length}</b></span></div></div></a>)}</div>
+    <div class="catgrid">{cats.map((c) => <a class="catcard" href={`${BASE}category/${c.id}/`}><PiImg im={catImg(c.id)} sizes="(max-width: 860px) 100vw, 33vw" /><div class="b"><span class="no">{String(c.n).padStart(2, '0')}</span><h3>{c.name}</h3><div class="meta"><span>候選 <b>{candByCat(c.id).length}</b></span><span>研究 <b>{entriesByCat(c.id).length}</b></span></div></div></a>)}</div>
     <h2>現金流品質排名（依收入本質分開）</h2>
     <div class="three">{Object.entries(ranks).map(([n, l]) => <div class="card"><h3>{natureLabel[n]}</h3><ol class="dots">{(l as any[]).map((e) => <li><a href={`${BASE}${e.id}/`}>{e.name}</a>（CQI {metricsById[e.id].cqi.toFixed(0)}）</li>)}</ol></div>)}</div>
   </>}

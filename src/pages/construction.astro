@@ -4,7 +4,7 @@ import PageBanner from '../components/PageBanner.astro';
 import Photo from '../components/Photo.astro';
 import D from '../data/construction.json';
 const STATUS = ['規劃中', '審議中', '已核定', '招標中', '施工中', '已完工', '延期', '尚待確認'];
-const IMG: Record<string, [string, string]> = { 'hsinchu-station': ['station-works', '資料照：新竹車站周邊施工（2021），非本計畫進度照'], 'future-heart': ['thsr-hsinchu', '資料照：高鐵新竹站現況'], 'ai-park': ['liujia', '資料照：竹北六家地區，非園區照片'] };
+const IMG: Record<string, [string, string]> = { 'hsinchu-station': ['station-works', '資料照：新竹車站周邊施工（2021），非本計畫進度照'], 'future-heart': ['thsr-hsinchu', '資料照：高鐵新竹站現況'], 'ai-park': ['liujia', '資料照：竹北六家地區，非園區照片'], 'light-rail': ['nycu-gate', '資料照：紅線規劃行經的陽明交大，輕軌尚未動工'] };
 ---
 <Base title="新竹重大建設與都市發展追蹤" description="新竹縣市重大建設進度追蹤：竹北 AI 智慧園區、新竹大車站、高鐵未來之心、大新竹輕軌，每項附主管機關、目前狀態與資料來源。" crumbs={[['重大建設']]}>
   <PageBanner img="county-stadium" tone="con" kicker="城市發展追蹤中心" title="新竹重大建設追蹤" lead="「已經完工」和「還在可行性研究」對房價的意義完全不同。這裡只收有官方或可查證來源的項目，標示主管機關、狀態與最近更新。" />

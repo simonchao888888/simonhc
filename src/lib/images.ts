@@ -22,11 +22,13 @@ const DIST: Record<string, string> = {
 export const distImg = (id: string) => img(DIST[id]);
 
 // 生活圈（V4 規格的 14 個）：照片、所屬行政區 id、代表交通、生活機能
-export interface Zone { id: string; name: string; img: string; imgNote?: string; dist: string; transit: string; life: string; feature: string; href: string }
+export interface Zone { id: string; name: string; img: string; imgNote?: string; dist: string; transit: string; life: string; feature: string; href: string; facts?: string[]; src?: [string, string][] }
 export const ZONES: Zone[] = [
   { id: 'guanpu', name: '關埔', img: 'guanxin-park', imgNote: '鄰近關埔的關新公園', dist: 'east', transit: '台 68 快速道路、園區二期聯外', life: '關埔國小、關新公園、園區生活廣場', feature: '緊鄰竹科的重劃區，新案集中、單價全市最高一區', href: '/areas/#tech' },
   { id: 'bigcity', name: '巨城', img: 'big-city', dist: 'east', transit: '中央路、公道五路、北新竹站', life: '巨城購物中心、新竹公園商圈', feature: '大型百貨帶動的成熟商圈，大樓與華廈並存', href: '/areas/#old-city' },
-  { id: 'jinya', name: '金雅', img: '', dist: 'north', transit: '台 68 快速道路、公道五路、鐵道路', life: '載熙國小、舊社國小、湳雅商圈', feature: '北區的低密度重劃區，新案總價較關埔親民', href: '/areas/#old-city' },
+  { id: 'jinya', name: '金雅', img: 'guanghua-ifg', imgNote: '鄰近金雅的湳雅商圈', dist: 'north', transit: '台 68 快速道路、公道五路、鐵道路', life: '載熙國小、舊社國小、金雅兒童公園、湳雅商圈', feature: '2014 年完工的北區自辦重劃區，新案總價較關埔親民', href: '/areas/#old-city',
+    facts: ['金雅重劃區 9.97 公頃，其中公共設施 3.09 公頃（約 31%）；與相鄰的舊社重劃區合計 19.57 公頃，2013 年 3 月動工、2014 年 10 月竣工', '土地屬鄉村區乙種建築用地，不是都市計畫住宅區；看新案時請一併確認使用分區與建蔽、容積', '公車站牌在區外的武陵路與東大路二段，沒有開車的家庭要先實走一趟'],
+    src: [['新竹市政府地政處：金雅、舊社重劃區竣工', 'https://land.hccg.gov.tw/news/?mode=data&id=220&parent_id=10004&type_id=10653'], ['HouseFeel：金雅重劃區交通與用地', 'https://www.housefeel.com.tw/article/%E9%87%91%E9%9B%85%E9%87%8D%E5%8A%83%E5%8D%80-%E6%96%B0%E7%AB%B9%E9%87%8D%E5%8A%83%E5%8D%80-%E4%B9%99%E7%A8%AE%E5%BB%BA%E7%AF%89%E7%94%A8%E5%9C%B0/']] },
   { id: 'nanliao', name: '南寮', img: 'fishing-port', dist: 'north', transit: '東大路、西濱公路', life: '新竹漁港、南寮旅遊服務中心、海岸自行車道', feature: '靠海的北區住宅區，透天與新大樓並存', href: '/areas/#old-city' },
   { id: 'oldcity', name: '新竹舊城', img: 'city-god', dist: 'north', transit: '臺鐵新竹站、公車總站', life: '城隍廟商圈、東門市場、護城河', feature: '機能最成熟的老城區，中古公寓與華廈多', href: '/areas/#old-city' },
   { id: 'guanghua', name: '光華', img: 'guanghua-ifg', dist: 'north', transit: '光華街、經國路、北新竹站', life: '光華國中、IFG 遠雄廣場、大全聯、經國路商圈', feature: '北區東側的成熟住宅區，以中古屋為主', href: '/areas/#old-city' },

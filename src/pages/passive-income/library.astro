@@ -5,10 +5,11 @@ import { replOf } from '../../lib/pi-calc.mjs';
 const items = [
   ...candidates.map((c) => {
     const e = c.entry ? entryById[c.entry] : null; const m = e ? metricsById[e.id] : null;
-    const pic = e ? img('r-' + e.id, c.cat20) : img('c-' + c.cat20, c.cat20);
+    const own = e ? img('r-' + e.id, c.cat20) : null;
+    const pic = own?.photo ? own : img('c-' + c.cat20, c.cat20);
     return { key: e ? e.id : 'c:' + c.id, id: c.id, name: c.name, en: c.en, cat: c.cat20, dom: domainIdOfCand(c), nature: e?.nature || c.nature, tw: c.tw, lic: c.lic, status: c.status, level: (c as any).level,
       entry: c.entry, sum: e?.summary ?? (c as any).how ?? '', cap: e?.minCapital?.v ?? null, hours: e?.monthlyHours ?? null, risk: e?.principalRisk ?? null, liq: e?.liquidity ?? null, passive: e?.passivity ?? null,
-      rci: e ? Math.round(replOf(e).score) : null, cred: m?.dci ? m.dci.level : null, dci: m?.dci ? Math.round(m.dci.score) : null, cqi: m?.cqi ?? null, ranked: m?.ranked ?? false, img: pic.small, own: !!e && pic.photo };
+      rci: e ? Math.round(replOf(e).score) : null, cred: m?.dci ? m.dci.level : null, dci: m?.dci ? Math.round(m.dci.score) : null, cqi: m?.cqi ?? null, ranked: m?.ranked ?? false, img: pic.small, own: !!own?.photo };
   }),
   ...activation.map((a) => ({ key: 'a:' + a.id, id: a.id, name: a.name, en: '', cat: 'activation', dom: 'financing', nature: a.nature, tw: '?', lic: '?', status: a.status, level: '—', entry: null, act: a.id, sum: a.what,
     cap: null, hours: null, risk: null, liq: null, passive: null, rci: null, cred: null, cqi: null, ranked: false, img: img('c-lending', 'lending').small, own: false })),

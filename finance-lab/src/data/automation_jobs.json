@@ -1,115 +1,5 @@
 [
  {
-  "at": "2026-12-09T05:27:49+08:00",
-  "stage": "events",
-  "day": "2026-12-09",
-  "ok": true,
-  "results": {
-   "events": {
-    "green": 0,
-    "yellow": 0,
-    "red": 0,
-    "ai": 0
-   }
-  }
- },
- {
-  "at": "2026-12-09T05:46:40+08:00",
-  "stage": "indicators",
-  "day": "2026-12-09",
-  "ok": true,
-  "results": {
-   "indicators": {
-    "ok": 10,
-    "bad": 1
-   }
-  }
- },
- {
-  "at": "2026-12-09T05:46:44+08:00",
-  "stage": "events",
-  "day": "2026-12-09",
-  "ok": true,
-  "results": {
-   "events": {
-    "green": 0,
-    "yellow": 0,
-    "red": 0,
-    "ai": 0
-   }
-  }
- },
- {
-  "at": "2026-12-09T10:03:00+08:00",
-  "stage": "all",
-  "day": "2026-12-09",
-  "ok": true,
-  "results": {
-   "indicators": {
-    "ok": 10,
-    "bad": 1
-   },
-   "events": {
-    "green": 0,
-    "yellow": 0,
-    "red": 0,
-    "ai": 0
-   },
-   "media": {
-    "events": 60,
-    "themes": {
-     "policy": 42,
-     "banking": 9,
-     "tech": 1,
-     "stocks": 4,
-     "bonds": 2,
-     "realestate": 2
-    },
-    "changed": false
-   },
-   "newsletter": {
-    "number": 2,
-    "mode": "daily",
-    "subject": "Simon 金融早報 第 2 期：科技業薪資及分紅怎麼被銀行認定？底薪、員工酬勞、績效獎金與所得證明"
-   },
-   "precheck": {
-    "at": "2026-12-09T10:02:45+08:00",
-    "ok": true,
-    "errors": [],
-    "links": 5
-   },
-   "probe": {
-    "9158": "ok",
-    "6019": "ok",
-    "6549": "ok"
-   }
-  }
- },
- {
-  "at": "2026-12-09T10:10:09+08:00",
-  "stage": "indicators",
-  "day": "2026-12-09",
-  "ok": true,
-  "results": {
-   "indicators": {
-    "ok": 19,
-    "bad": 0
-   }
-  }
- },
- {
-  "at": "2026-12-09T10:27:12+08:00",
-  "stage": "indicators",
-  "day": "2026-12-09",
-  "ok": true,
-  "results": {
-   "indicators": {
-    "ok": 19,
-    "bad": 0
-   }
-  }
- },
- {
   "at": "2026-12-09T14:00:55+08:00",
   "stage": "indicators",
   "day": "2026-12-09",
@@ -4321,6 +4211,126 @@
      "realestate": 2
     },
     "changed": false
+   }
+  }
+ },
+ {
+  "at": "2026-12-23T09:35:53+08:00",
+  "stage": "indicators",
+  "day": "2026-12-23",
+  "ok": true,
+  "results": {
+   "indicators": {
+    "ok": 23,
+    "bad": 0
+   }
+  }
+ },
+ {
+  "at": "2026-12-23T09:36:06+08:00",
+  "stage": "events",
+  "day": "2026-12-23",
+  "ok": true,
+  "results": {
+   "events": {
+    "green": 0,
+    "yellow": 0,
+    "red": 0,
+    "ai": 0,
+    "backfill": 0
+   },
+   "media": {
+    "events": 99,
+    "themes": {
+     "policy": 64,
+     "banking": 21,
+     "insurance": 2,
+     "bonds": 3,
+     "stocks": 6,
+     "tech": 1,
+     "realestate": 2
+    },
+    "changed": false
+   }
+  }
+ },
+ {
+  "at": "2026-12-23T09:53:11+08:00",
+  "stage": "indicators",
+  "day": "2026-12-23",
+  "ok": true,
+  "results": {
+   "indicators": {
+    "ok": 23,
+    "bad": 0
+   }
+  }
+ },
+ {
+  "at": "2026-12-23T09:53:23+08:00",
+  "stage": "events",
+  "day": "2026-12-23",
+  "ok": true,
+  "results": {
+   "events": {
+    "green": 0,
+    "yellow": 0,
+    "red": 0,
+    "ai": 0,
+    "backfill": 0
+   },
+   "media": {
+    "events": 99,
+    "themes": {
+     "policy": 64,
+     "banking": 21,
+     "insurance": 2,
+     "bonds": 3,
+     "stocks": 6,
+     "tech": 1,
+     "realestate": 2
+    },
+    "changed": false
+   }
+  }
+ },
+ {
+  "at": "2026-12-23T10:49:24+08:00",
+  "stage": "indicators",
+  "day": "2026-12-23",
+  "ok": true,
+  "results": {
+   "indicators": {
+    "ok": 23,
+    "bad": 0
+   }
+  }
+ },
+ {
+  "at": "2026-12-23T10:49:38+08:00",
+  "stage": "events",
+  "day": "2026-12-23",
+  "ok": true,
+  "results": {
+   "events": {
+    "green": 1,
+    "yellow": 0,
+    "red": 0,
+    "ai": 0,
+    "backfill": 0
+   },
+   "media": {
+    "events": 100,
+    "themes": {
+     "policy": 65,
+     "banking": 21,
+     "insurance": 2,
+     "bonds": 3,
+     "stocks": 6,
+     "tech": 1,
+     "realestate": 2
+    },
+    "changed": true
    }
   }
  }
