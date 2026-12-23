@@ -203,7 +203,7 @@ const chartMeta = (unit: string) => `單位：${unit} ／ 資料期間：${perio
           {e.facts.map((f: any) => <tr><td>{f.k}</td><td><b>{f.v}</b></td><td><a href={srcById[f.src].url} target="_blank" rel="noopener">{srcById[f.src].title}</a> <span class={gradeCls(srcById[f.src].grade)}>{srcById[f.src].grade}</span></td><td style="white-space:nowrap">{f.date}</td></tr>)}
         </tbody></table></div></>}
 
-        {calc && <><h2 id="calc">互動收益試算</h2><PiCalc id={calc.id} preset={calc.preset} presetNote={calc.note} single={!!scen} hide={ONCE.has(e.id) ? ['recov', ...(sc.nonCapital ? ['capital'] : [])] : calc.id === 'own' && sc.nonCapital ? ['capital'] : []} /></>}
+        {calc && <><h2 id="calc">互動收益試算</h2><PiCalc id={calc.id} preset={calc.preset} presetNote={calc.note} single={!!scen} hide={ONCE.has(e.id) ? ['recov', 'drop', ...(sc.nonCapital ? ['capital'] : [])] : calc.id === 'own' ? [...(sc.nonCapital ? ['capital'] : []), ...(sc.priceLoss ? [] : ['drop'])] : []} /></>}
         {calcNA && <><h2 id="calc">互動收益試算</h2><p class="note" role="note"><b>不提供試算：</b>{calcNA}</p></>}
         {e.id === 'fixed-coupon-note' && <p class="note"><a href={BASE + 'fcn/'}>前往 FCN 研究中心：路徑模擬、Payoff 圖與歷史回測 →</a></p>}
 

@@ -1,0 +1,23 @@
+---
+// 完整來源清單（由研究方法頁移出）。清單很長：先顯示前 60 筆，搜尋或按「顯示更多」才產生其餘列，手機才跑得動。
+import PiShell from '../../components/PiShell.astro';
+import { sources, BASE } from '../../lib/pi';
+const row = (s: any) => ({ g: s.grade, t: s.title, u: s.url, n: s.note });
+const list = [...sources].sort((a, b) => a.grade.localeCompare(b.grade)).map(row);
+---
+<PiShell title="全部資料來源" description={`被動收入研究所引用的 ${list.length} 筆資料來源，依 A 官方、B 媒體與比價、C 二手整理分級，附重點與連結。`} active="" crumbs={[['研究方法與評分', BASE + 'methodology/'], ['全部資料來源']]}>
+  <header class="pagehead"><h1>全部資料來源</h1><p class="lead">共 {list.length} 筆。A 是官方或交易所，B 是主流媒體與比價，C 是二手整理或業者說法。</p></header>
+  <p><label>搜尋來源 <input id="sq" type="search" placeholder="例如：國稅局、00878、實價登錄" style="padding:10px;border:1px solid var(--line);border-radius:8px;font-size:16px;max-width:100%" /></label> <span class="caption" id="sc" aria-live="polite"></span></p>
+  <div class="pi-tw"><table class="t" id="st"><thead><tr><th>等級</th><th>來源</th><th>重點</th></tr></thead><tbody>
+    {list.slice(0, 60).map((s) => <tr><td>{s.g}</td><td><a href={s.u} target="_blank" rel="noopener">{s.t}</a></td><td>{s.n}</td></tr>)}
+  </tbody></table></div>
+  <p><button class="btn ghost" type="button" id="sm">顯示更多</button></p>
+  <script type="application/json" id="sd" set:html={JSON.stringify(list).replace(/</g, '\\u003c')} />
+  <script>
+    const D = JSON.parse(document.getElementById('sd')!.textContent!), q = document.getElementById('sq') as HTMLInputElement, tb = (document.getElementById('st') as HTMLTableElement).tBodies[0], more = document.getElementById('sm')!, c = document.getElementById('sc')!;
+    const esc = (s: string) => String(s ?? '').replace(/[&<>"]/g, (x) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[x]!));
+    let n = 60;
+    const draw = () => { const k = q.value.trim().toLowerCase(), L = k ? D.filter((s: any) => (s.t + s.n + s.u).toLowerCase().includes(k)) : D; tb.innerHTML = L.slice(0, n).map((s: any) => `<tr><td>${esc(s.g)}</td><td><a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.t)}</a></td><td>${esc(s.n)}</td></tr>`).join(''); c.textContent = `符合 ${L.length} 筆，顯示 ${Math.min(n, L.length)} 筆`; more.hidden = L.length <= n; };
+    q.addEventListener('input', () => { n = 60; draw(); }); more.addEventListener('click', () => { n += 200; draw(); });
+  </script>
+</PiShell>
