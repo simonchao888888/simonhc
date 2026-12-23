@@ -10,11 +10,11 @@ function speechVideo(n, { w = 360, h = 640, color = '0x46607a' } = {}) {
   const raw = path.join(T, n + '.pcm'), out = path.join(T, n + '.mp4'); fs.writeFileSync(raw, a); ff('-f', 'lavfi', '-i', `color=c=${color}:s=${w}x${h}:r=30`, '-f', 's16le', '-ar', '16000', '-ac', '1', '-i', raw, '-c:v', 'libx264', '-preset', 'ultrafast', '-pix_fmt', 'yuv420p', '-g', '60', '-c:a', 'aac', '-b:a', '128k', '-ar', '48000', '-shortest', out); return out;
 }
 const flat = (sec, name = 'flat', color = 'gray') => { const out = path.join(T, name + '.mp4'); ff('-f', 'lavfi', '-i', `color=c=${color}:s=360x640:r=30:d=${sec}`, '-f', 'lavfi', '-i', `anullsrc=r=48000:cl=stereo:d=${sec}`, '-c:v', 'libx264', '-preset', 'ultrafast', '-pix_fmt', 'yuv420p', '-g', '60', '-c:a', 'aac', '-shortest', out); return out; };
-/* auto：是否讓一鍵成片自動開始；fix：用哪一份存好的辨識結果 */
-async function open({ w = 1280, h = 860, auto = false, fix = null, url = '', phone = false } = {}) {
+/* auto：是否讓一鍵成片自動開始；fix：用哪一份存好的辨識結果；init：頁面程式執行之前先跑的東西（例如假裝成別的瀏覽器） */
+async function open({ w = 1280, h = 860, auto = false, fix = null, url = '', phone = false, init = null } = {}) {
   const b = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] }), ctx = await b.newContext({ acceptDownloads: true, viewport: phone ? { width: 390, height: 844 } : { width: w, height: h }, ...(phone ? { isMobile: true, hasTouch: true } : {}) }), p = await ctx.newPage(), errs = [];
   p.on('pageerror', (e) => errs.push(e.message)); p.on('console', (m) => { if (m.type() === 'error' && !/404|Failed to load|ERR_/.test(m.text())) errs.push(m.text().slice(0, 300)); }); p.on('dialog', (d) => d.accept());
-  await ctx.route(/fonts\.(googleapis|gstatic)\.com|accounts\.google\.com|cdn\.jsdelivr\.net|huggingface\.co/, (r) => r.abort());
+  await ctx.route(/fonts\.(googleapis|gstatic)\.com|accounts\.google\.com|cdn\.jsdelivr\.net|huggingface\.co/, (r) => r.abort()); if (init) await ctx.addInitScript(init);
   await p.goto(BASE + '/app/' + url); await p.evaluate(() => HL.ready);
   await p.evaluate(([auto, lines]) => {
     HL.cfg.openAccess = true; HL.isPro = () => true; if (!auto) HLAuto.imported = ({ later }) => later();

@@ -14,11 +14,11 @@ function adts(len, c) {
   h[0] = 0xFF; h[1] = 0xF1; h[2] = (c.prof << 6) | (c.fi << 2) | (c.ch >> 2); h[3] = ((c.ch & 3) << 6) | (L >> 11);
   h[4] = (L >> 3) & 0xFF; h[5] = ((L & 7) << 5) | 0x1F; h[6] = 0xFC; return h;
 }
-/* 分成每塊約 chunkSec 秒。t0：這塊聲音的起點；pre：解碼後開頭要丟掉的秒數（前兩格是暖身用，避免塊與塊之間有缺口） */
+/* 分成每塊約 chunkSec 秒。t0：這塊聲音的起點；pre：解碼後開頭要丟掉的秒數（前六格是暖身用，避免塊與塊之間有缺口；Safari 會自己丟掉前面兩格多，留多一點才夠） */
 const pack = (frames, cfg, chunkSec) => {
   const out = [], FD = 1024 / cfg.rate; let i = 0;
   while (i < frames.length) {
-    const t0 = frames[i].t, parts = [], n = Math.min(i, 2); let k = i;
+    const t0 = frames[i].t, parts = [], n = Math.min(i, 6); let k = i;
     for (let j = i - n; j < i; j++) parts.push(adts(frames[j].d.length, cfg), frames[j].d);
     while (k < frames.length && frames[k].t - t0 < chunkSec) { parts.push(adts(frames[k].d.length, cfg), frames[k].d); k++; }
     out.push({ t0, pre: n * FD, dur: (k - i) * FD, blob: new Blob(parts, { type: 'audio/aac' }) }); i = k;
@@ -87,5 +87,15 @@ async function extractFull(file, { chunkSec = 60, onProgress } = {}) {
   frames.sort((a, b) => a.t - b.t);
   return pack(frames, cfg, chunkSec);
 }
-(typeof window !== 'undefined' ? window : globalThis).HLAAC = { extractAdts, extractFull, aacCfg };
+/* 這個瀏覽器解碼 ADTS 時會不會自己丟掉開頭（蘋果的解碼器會假設有 2112 個前導取樣，直接丟掉，聲音就早了 44 毫秒）。
+   用一小段 0.45 秒的聲音量：只有一聲「嗒」，解碼後應該在 0.2714 秒，提早多少就是丟掉多少 */
+const CLICK = '//FMQAOf/N4CAExhdmM2MC4zMS4xMDIAAjBADv/xTEABf/wBGCAH//FMQAF//AEYIAf/8UxAAX/8ARggB//xTEABf/wBGCAH//FMQAF//AEYIAf/8UxAAX/8ARggB//xTEABf/wBGCAH//FMQAF//AEYIAf/8UxAAX/8ARggB//xTEABf/wBGCAH//FMQAF//AEYQAf/8UxAKN/8ARiYbD2/b9D0B90T9AfcT8AnSWQVWIWYZM2KJ8D50T6t0QnwesQfPIRi1ucmoFQBswPgf4vMnYFek4a5SMQaeoRE1F+eIGH4yTILpIgQfcJMYuNiAAbNzuDW3/DVP9PQ3/DYP+vTX6Tdv1f8chXTWFS6kEoUYAtdBPHYklHlTPFACeP8GEPDfXSN3MWbiAAnbvkz2SVjAkpggAnGNQ8GS8qjABrMMQCPvzHo/iYJsYAALdbb84nEXU8olBhEmjy/k0oAAeL4A0gx+VEkUGIjBqD7EAAHGs6nJiDRafF/ZCQA2cC9uZf1v2UAAAAgEd0Cq31H6/QYrxw71rvKyo5AAAA8P1J/wtwOEcy+s+u45hXG3dQAAABNs8ngmk6jrtIQnzSEK8QWwiyESeSfwkWQiMWIReXxAkd5KFCAAAAAOP/xTEABf/wBGOAH//FMQAF//AEYIAf/8UxAAX/8ARggB//xTEABf/wBGCAH//FMQAF//AEYIAf/8UxAAX/8ARggB//xTEABf/wBGCAH//FMQAF//AEYIAf/8UxAAX/8ARggB//xTEABf/wBGCAH', leads = new Map();
+function lead(rate, decode) {
+  if (!leads.has(rate)) leads.set(rate, (async () => {
+    const b = await decode(Uint8Array.from(atob(CLICK), (c) => c.charCodeAt(0)).buffer), x = b.getChannelData(0); let m = 0, i = 0; for (const v of x) m = Math.max(m, Math.abs(v)); if (m < .1) return 0; while (Math.abs(x[i]) < m / 2) i++;
+    const d = .271375 - i / b.sampleRate; return Math.abs(d) < .002 || d < 0 || d > .13 ? 0 : d; // 差不到 2 毫秒當成沒有；超出合理範圍就不補
+  })().catch(() => 0));
+  return leads.get(rate);
+}
+(typeof window !== 'undefined' ? window : globalThis).HLAAC = { extractAdts, extractFull, aacCfg, lead };
 })();

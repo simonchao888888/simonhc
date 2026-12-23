@@ -1,7 +1,7 @@
 # 用 GitHub 的 macOS 主機（真的 Chrome、Safari）量一鍵成片的時間。手動執行；公開專案不收費
 # what：now＝用 Chrome 量正式站（預設）；before＝在同一種主機量改版前的 B2.0 與手機模式（模擬）
 # chrome、safari＝用執行時選的分支量（本機伺服器，辨識用存好的結果、固定等 5 秒，不花雲端額度），還沒上線的程式也能測
-# ios＝iPhone 模擬器的 Safari（模擬器的編碼器沒有回應，只能找匯出以外的錯誤，速度不能代表真機）
+# ios＝iPhone 模擬器的 Safari 跑完整流程，並用蘋果的解碼器核對成片聲音（辨識用存好的結果；速度不能代表真機）
 # bench＝不做成片，只比較 Safari、Chrome 各種畫法的匯出速度
 # diag＝在 Safari 逐項診斷匯出：每種畫布能不能讀、三種畫法的錯誤、成片解碼回來的截圖與聲音對齊（結果都印在記錄裡）
 # enc＝只比較各種 H.264 規格在 Safari、iPhone 模擬器會不會卡住（ver 可指定 iOS 版本，空白分隔）
@@ -87,6 +87,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: "houlala/public\nhoulala/test/mac\nhoulala/test/fixtures", fetch-depth: 1 }
+      - name: 蘋果播放器怎麼讀聲音
+        run: node houlala/test/mac/aac-check.mjs
       - name: 電腦版 Safari
         run: SAFARI=1 LIMIT=420 OUT="$RUNNER_TEMP" node houlala/test/mac/ios.mjs houlala/test/mac/make.sh enc; killall Safari || true
       - name: iPhone 模擬器
@@ -121,9 +123,9 @@ jobs:
       - name: iPhone 模擬器
         if: always() && inputs.what == 'ios'
         run: |
-          mkdir -p "$RUNNER_TEMP/cache" "$RUNNER_TEMP/w/i1" "$RUNNER_TEMP/w/i2"; xcodebuild -version | head -1; export CACHE="$RUNNER_TEMP/cache"
-          LIMIT=900 OUT="$RUNNER_TEMP/w/i1" node houlala/test/mac/ios.mjs "$RUNNER_TEMP/v/hevc60.mov"; xcrun simctl shutdown all || true
-          LIMIT=900 OUT="$RUNNER_TEMP/w/i2" node houlala/test/mac/ios.mjs "$RUNNER_TEMP/v/t180.mp4" q720
+          xcodebuild -version | head -1; V="$RUNNER_TEMP/v"; export LIMIT=1100 IOS="${{ inputs.ver }}"
+          run() { echo "== $1"; mkdir -p "$RUNNER_TEMP/w/$1"; FIX=$2 OUT="$RUNNER_TEMP/w/$1" node houlala/test/mac/ios.mjs "$V/$3" $4; xcrun simctl shutdown all || true; node houlala/test/mac/sound.mjs "$V/$3" "$RUNNER_TEMP/w/$1" || true; }
+          run i-hevc house60 hevc60.mov q720; run i-720 fin180 t180.mp4 q720; run i-1080 fin180 t180.mp4
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: perf-ios, path: '${{ runner.temp }}/w', retention-days: 3, compression-level: 0 }

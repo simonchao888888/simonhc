@@ -133,7 +133,7 @@ async function work(r) {
   const tA = now(), sil = new Map(); let tB = tA;
   const audio = Promise.all(clips.map((c) => A.decode16k(c).then((a) => { sil.set(c.id, a); }, () => {}))).then(() => { tB = now(); perf('audio', tB - tA); r.p.audio = 1; if (r.step === 'audio') step(r, 'asr'); });
   // 等辨識的同時：載入匯出程式、字型，並量一下這台裝置的匯出速度
-  const pre = Promise.all([A.loadMedia(), A.loadScript('vendor/mp4-muxer.min.js'), A.warmAac(), A.loadOpenCC(), A.textFixer(), A.ensureFont('的一是在不了有和人這中大為上個國我以要他時來用們生到作地於出就分對成會可主發年動同工也能下過子說產種面而方後多定行學法所民得經')]).catch((e) => console.warn('預先載入', e));
+  const pre = Promise.all([A.loadMedia(), A.loadScript('vendor/mp4-muxer.min.js?v=2'), A.warmAac(), A.loadOpenCC(), A.textFixer(), A.ensureFont('的一是在不了有和人這中大為上個國我以要他時來用們生到作地於出就分對成會可主發年動同工也能下過子說產種面而方後多定行學法所民得經')]).catch((e) => console.warn('預先載入', e));
   const bench = Promise.all([audio, pre]).then(async () => { if (sig.aborted) return; if (!r.known || !A.benchDone()) await A.benchExport(S().q); const e = A.exportEta(S().q, srcSec() / S().speed); if (e != null) { r.est.exp = e; r.known = true; } tipCheck(r); }).catch(() => {});
   // 找臉（推近時以臉為中心）排在量速度之後，兩件事都要用到解碼器
   const faces = bench.then(async () => { for (const c of clips) { if (sig.aborted) return; await A.findFaces(c, sig); } }).catch(() => {});

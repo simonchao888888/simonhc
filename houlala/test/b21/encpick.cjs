@@ -24,5 +24,8 @@ main(async () => {
     ok(r2.st === 'done' && !r2.high && r2.try === 1, `下次開啟直接用記住的設定，不用再試（建立編碼器 ${r2.try} 次、High ${r2.high} 次）`); await b.close();
   };
   await Promise.all([run('hang', 'High 規格送幾格就卡住').then(() => run('err', 'High 規格一編就出錯')), run('late', '先測正常、正式匯出才沒有回應')]);
+  // iPhone、Mac 的 Safari：完全不碰 High（在 iPhone 上一碰就卡住，還會拖累後面的編碼器），直接用 Baseline
+  { const { b, p } = await open({ init: () => Object.defineProperty(Navigator.prototype, 'vendor', { get: () => 'Apple Computer, Inc.' }) }); await p.evaluate(PATCH, 'hang'); await p.setInputFiles('#file', flat(8, 'wk')); await p.waitForFunction(() => HLApp.vtotal > 7);
+    const r = await p.evaluate(async () => { const t = performance.now(), j = await HLApp.exportJob(360, {}); return { st: j.state, ms: Math.round(performance.now() - t), high: window.__n.high, try: window.__n.try, enc: localStorage['hl:enc'] }; }); const f = profile(await save(p, 'wk')); ok(r.st === 'done' && !r.high && r.try === 2 && /Baseline/.test(f), `Safari 核心：直接用 Baseline，High 試了 ${r.high} 次，${(r.ms / 1000).toFixed(1)} 秒做完（${f}）`); await b.close(); }
   const { b, p } = await open(); await p.setInputFiles('#file', flat(8, 'ok')); await p.waitForFunction(() => HLApp.vtotal > 7); const r = await p.evaluate(async () => { const t = performance.now(); await HLApp.fastSupport(360); const a = performance.now() - t; await HLApp.exportJob(360, {}); return { a: Math.round(a), enc: localStorage['hl:enc'] }; }); ok(/640028/.test(r.enc) && /High/.test(profile(await save(p, 'ok'))), `一般裝置照樣用 High（畫質較好），多花 ${(r.a / 1000).toFixed(1)} 秒檢查`); await b.close();
 });

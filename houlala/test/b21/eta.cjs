@@ -1,7 +1,7 @@
 /* 匯出剩餘時間：剛開始的停頓不能讓預估跳到十倍（真的 Mac 上遇過：說要 11 分 50 秒，實際 82 秒）；真的變慢時要跟得上 */
 const { open, ok, main, flat } = require('./lib.cjs');
 main(async () => {
-  const { b, p, errs } = await open(); await p.setInputFiles('#file', flat(60)); await p.waitForFunction(() => HLApp.vtotal > 59); await p.evaluate(() => { HLApp.S.outro.on = false; HLApp.rebuild(); });
+  const { b, p, errs } = await open(); await p.setInputFiles('#file', flat(60)); await p.waitForFunction(() => HLApp.vtotal > 59); await p.evaluate(async () => { HLApp.S.outro.on = false; HLApp.rebuild(); await HLApp.fastSupport(360); }); // 先做完編碼器檢查，下面才算得準是第幾格
   // 停頓：第 stop 格卡 ms 毫秒；每格至少 per 毫秒
   const run = (o) => p.evaluate(async ({ prior, stop, ms, per, sec }) => {
     if (prior) localStorage.setItem('hl:fps2_360', prior); else localStorage.removeItem('hl:fps2_360'); localStorage.setItem('hl:path', 'w'); const V = window.VideoFrame, log = [], t0 = performance.now(); let n = 0; const spin = (t) => { const e = performance.now() + t; while (performance.now() < e); };
