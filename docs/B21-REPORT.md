@@ -54,7 +54,10 @@
 | 讀原片聲音 | Safari 27.2／iPhone 17 Pro 模擬器（iOS 26.5） | Safari 會丟掉開頭 44.0 毫秒，程式量到並補回；iPhone 模擬器不會丟，量到 0 |
 | H.264 編碼 1080p | Safari 27.2 | High 與 Baseline 都正常（每秒 151～178 格） |
 | H.264 編碼 1080p | iPhone 17 Pro 模擬器（iOS 26.2、26.5） | High 送 13 格就完全沒有回應；Baseline 正常（每秒 20～29 格） |
-<!--IOS-->
+| 180 秒影片，720p，完整流程兩次 | iPhone 17 Pro 模擬器（iOS 26.2），修正後 | 都做完、逐格匯出，沒有退回即時錄製。看到成片 15.4／12.1 秒，匯出 120.0／191.2 秒，合計 135.4／203.6 秒；**聲音偏移 0 毫秒** |
+| 60 秒 HEVC MOV，720p，完整流程 | iPhone 17 Pro 模擬器（iOS 26.2），修正後 | 看到成片 15.2 秒、匯出 107.5 秒；**聲音偏移 0 毫秒** |
+<!--IOS2-->
+- 模擬器沒有手機的影片編碼晶片，全部用虛擬機的處理器硬算，所以匯出特別慢；真的 iPhone 要多久，只能用真機量。
 - 虛擬機的圖形程序常常整個當掉（連最基本的「畫布轉影格」都失敗，每次卡 15 秒），Safari 完整流程因此多數沒有做完：這幾次網頁都說明了原因，並提供即時錄製。真的 Mac 與 iPhone 不是這種虛擬顯示卡，要用真機確認。
 
 ### 測試容器（4 核心、沒有顯示卡與硬體編碼器，只用來檢查正確性）
@@ -140,6 +143,6 @@
 
 ## 六、測試清單
 - 單元測試 109 項；API：會員與付款 21、開通碼 22、付款關閉 5、雲端辨識上限 19、安全 16 項，全部通過。
-- 瀏覽器：`houlala/test/b21/`（`pack` 43、`broll` 24、`restore` 22、`gxfail` 21、`crash` 12、`stall` 13、`sound` 9、`slow` 9、`beats` 8、`samples` 6、`bench` 5、`eta` 4、`layer` 3、`gx`）、`houlala/test/b2/`（專案、模板、無障礙、會員中心、匯出驗證、進階模式），全部通過。
+- 瀏覽器：`houlala/test/b21/`（`pack` 43、`broll` 24、`restore` 22、`gxfail` 22、`stall` 15、`sound` 14、`crash` 12、`encpick` 11、`slow` 9、`beats` 8、`bench` 7、`samples` 6、`order` 6、`eta` 4、`gx` 4、`layer` 3）、`houlala/test/b2/`（專案、模板、無障礙、會員中心、匯出驗證、進階模式），全部通過。
 - 失敗情況：辨識一開始就失敗、途中斷網、額度用完、分析失敗、沒有聲音，都能做完成片並寫出原因。編碼器沒有回應、做到一半停住、畫布讀不出來、顯示卡中斷，會說明原因並改用其他方式。
-- Mac：`.github/workflows/houlala-mac-perf.yml`（真的 Chrome 與 Safari；`what=chrome`、`safari`、`diag`、`before` 用存好的辨識結果，不花雲端額度）。
+- Mac：`.github/workflows/houlala-mac-perf.yml`（真的 Chrome、Safari 與 iPhone 模擬器；`what=chrome`、`safari`、`ios`、`diag`、`before` 用存好的辨識結果，不花雲端額度；`enc` 只查編碼器、解碼順序，並用蘋果播放器核對聲音位置）。
