@@ -1,0 +1,8 @@
+// 每戶 × 8 風格：無碰撞、無擋路、各空間鏡頭看得到主要設備。node houses.mjs [id,id]
+globalThis.document = { createElement: () => ({ getContext: () => ({}) }) };
+const B = new URL('../../public/interior/b60/', import.meta.url).href, { buildHouse, autoLayout, areaRows, clash } = await import(B + 'plan.js'), { HOUSES } = await import(B + 'houses.js'), { STYLES } = await import(B + 'catalog.js'), { scenes, shots } = await import(B + 'cam.js'), { health } = await import(B + 'health.js'); let bad = 0;
+const ok = (c, n, x) => { if (!c) bad++; console.log(`${c ? 'PASS' : 'FAIL'} ${n} — ${x}`); }, want = process.argv[2]?.split(',');
+for (const h of HOUSES) { if (want && !want.includes(h.id)) continue; const p = buildHouse(h.id), a = areaRows(p); ok(Math.abs(Object.values(a.room).reduce((x, y) => x + y, 0) - a.total) < 1e-6 && a.total === h.ping, h.name + ' 面積', a.total + ' 坪'); let n = 0; const low = [], hit = [];
+  for (const s of Object.keys(STYLES)) { const I = autoLayout(p, s); for (const q of health(p, I, (i) => '#' + i)) if (q.level === 'bad') hit.push(s + ':' + q.title); for (const i of I) if (i.model !== '#panel' && clash(p, i, I)) hit.push(s + ':' + i.model); for (const sc of scenes(p, I)) for (const as of [1.6, .75]) { const L = shots(p, I, sc, as), q = L[0]; n += L.length; if (!q || q.cut || (q.door && q.seen < (sc.key === 'bath' ? .75 : .65)) || q.seen < (sc.key === 'bath' ? .6 : .3)) low.push(`${s}/${sc.name}/${as} ${q ? q.seen?.toFixed(2) + (q.cut ? ' cut' : '') + (q.door ? ' 門縫' : '') : '無'}`); } }
+  ok(!hit.length, h.name + ' 八風格無碰撞、無擋路', hit.slice(0, 8).join('、') || 0); ok(!low.length, h.name + ' 各空間鏡頭', `${n} 個鏡位 ${low.slice(0, 8).join('、')}`); }
+console.log(bad ? `RESULT FAIL ${bad}` : 'RESULT PASS'); process.exit(bad ? 1 : 0);

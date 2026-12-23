@@ -1,0 +1,2274 @@
+{
+ "ver": "b50",
+ "set": "hard",
+ "note": "合成測試圖，非真實建案圖",
+ "summary": {
+  "張數": 12,
+  "牆precision": 0.6122565349179196,
+  "牆recall": 0.6621243885394829,
+  "房間正確率": 0.34545454545454546,
+  "多出的房間": 56,
+  "房型正確率_占全部": 0.2,
+  "房型正確率_占配對成功": 0.5789473684210527,
+  "門precision": 1,
+  "門recall": 0.037037037037037035,
+  "窗precision": 0.8235294117647058,
+  "窗recall": 0.17073170731707318,
+  "開口位置recall_不計類型": 0.22340425531914893,
+  "面積誤差平均": 0.21209875025306832,
+  "面積誤差中位": 0.16587131494894078,
+  "失敗率": 0.6666666666666666,
+  "失敗案": "x01 x02 x04 x05 x08 x09 x11 x12",
+  "毫秒中位": 288.9000000001397,
+  "毫秒最大": 846.1000000000931,
+  "非平面圖拒絕": null
+ },
+ "cases": [
+  {
+   "id": "x01",
+   "kind": "超低解析度 20px/m",
+   "set": "hard",
+   "nRooms": 10,
+   "nOps": {
+    "window": 6,
+    "open": 2,
+    "door": 7
+   },
+   "ms": 846.1000000000931,
+   "ping": 33.27424499778418,
+   "wall": {
+    "tp": 3014,
+    "dp": 3124,
+    "hit": 2349,
+    "tt": 2951
+   },
+   "rooms": [
+    {
+     "name": "客廳",
+     "type": "living",
+     "ok": false,
+     "tok": false,
+     "err": null
+    },
+    {
+     "name": "前陽台",
+     "type": "balcony",
+     "ok": false,
+     "tok": false,
+     "err": null
+    },
+    {
+     "name": "餐廳",
+     "type": "dining",
+     "ok": false,
+     "tok": false,
+     "err": null
+    },
+    {
+     "name": "廚房",
+     "type": "kitchen",
+     "ok": false,
+     "tok": false,
+     "err": null
+    },
+    {
+     "name": "後陽台",
+     "type": "balcony",
+     "ok": false,
+     "tok": false,
+     "err": null
+    },
+    {
+     "name": "浴室",
+     "type": "bath",
+     "ok": false,
+     "tok": false,
+     "err": null
+    },
+    {
+     "name": "走道",
+     "type": "corridor",
+     "ok": false,
+     "tok": false,
+     "err": null
+    },
+    {
+     "name": "主臥室",
+     "type": "master",
+     "ok": false,
+     "tok": false,
+     "err": null
+    },
+    {
+     "name": "臥室",
+     "type": "bedroom",
+     "ok": true,
+     "det": "master",
+     "tok": false,
+     "err": 0.7483934017521493
+    },
+    {
+     "name": "臥室",
+     "type": "bedroom",
+     "ok": true,
+     "det": "bedroom",
+     "tok": true,
+     "err": 0.7707022883644007
+    }
+   ],
+   "extra": [
+    {
+     "area": 55.346253974808974
+    }
+   ],
+   "ops": [
+    {
+     "type": "window",
+     "x": 2.2,
+     "y": 1.4,
+     "det": null,
+     "ok": false
+    },
+    {
+     "type": "open",
+     "x": 2.2,
+     "y": 6,
+     "det": null,
+     "ok": false
+    },
+    {
+     "type": "door",
+     "x": 0.93,
+     "y": 9,
+     "det": null,
+     "ok": false
+    },
+    {
+     "type": "door",
+     "x": 1.4,
+     "y": 11.4,
+     "det": null,
+     "ok": false
+    },
+    {
+     "type": "door",
+     "x": 3.67,
+     "y": 9,
+     "det": null,
+     "ok": false
+    },
+    {
+     "type": "open",
+     "x": 4.4,
+     "y": 7.15,
+     "det": null,
+     "ok": false
+    },
+    {
+     "type": "door",
+     "x": 4.92,
+     "y": 4.6,
+     "det": null,
+     "ok": false
+    },
+    {
+     "type": "door",
+     "x": 5.5,
+     "y": 5.42,
+     "det": null,
+     "ok": false
+    },
+    {
+     "type": "door",
+     "x": 5.5,
+     "y": 8.83,
+     "det": "open",
+     "ok": false
+    },
+    {
+     "type": "door",
+     "x": 0,
+     "y": 6.9,
+     "det": null,
+     "ok": false
+    },
+    {
+     "type": "window",
+     "x": 6.6,
+     "y": 0,
+     "det": null,
+     "ok": false
+    },
+    {
+     "type": "window",
+     "x": 9,
+     "y": 6.3,
+     "det": "open",
+     "ok": false
+    },
+    {
+     "type": "window",
+     "x": 9,
+     "y": 9.7,
+     "det": "open",
+     "ok": false
+    },
+    {
+     "type": "window",
+     "x": 9,
+     "y": 2.2,
+     "det": null,
+     "ok": false
+    },
+    {
+     "type": "window",
+     "x": 7,
+     "y": 11.4,
+     "det": "open",
+     "ok": false
+    }
+   ],
+   "det": [
+    {
+     "type": "window",
+     "ok": false,
+     "x": 6.7,
+     "y": 4.58
+    },
+    {
+     "type": "window",
+     "ok": false,
+     "x": 4.96,
+     "y": 11.29
+    },
+    {
+     "type": "open",
+     "ok": false,
+     "x": 7.01,
+     "y": 11.42
+    },
+    {
+     "type": "open",
+     "ok": false,
+     "x": 5.51,
+     "y": 6.43
+    },
+    {
+     "type": "open",
+     "ok": false,
+     "x": 8.98,
+     "y": 6.3
+    },
+    {
+     "type": "open",
+     "ok": false,
+     "x": 5.51,
+     "y": 8.81
+    },
+    {
+     "type": "open",
+     "ok": false,
+     "x": 8.98,
+     "y": 9.72
+    },
+    {
+     "type": "open",
+     "ok": false,
+     "x": 5.56,
+     "y": 10.33
+    },
+    {
+     "type": "window",
+     "ok": false,
+     "x": 2.93,
+     "y": 10.4
+    }
+   ]
+  },
+  {
+   "id": "x02",
+   "kind": "極淺灰牆＋雜訊",
+   "set": "hard",
+   "nRooms": 9,
+   "nOps": {
+    "open": 5,
+    "door": 5,
+    "window": 7
+   },
+   "ms": 387.10000000009313,
+   "err": "Cannot read properties of null (reading 'x1')",
+   "stack": "TypeError: Cannot read properties of null (reading 'x1')\n    at analyze (http://127.0.0.1:46473/public/interior/b50/detect.js:189:97)\n    at build (http://127.0.0.1:46473/public/interior/b50/plan.js:16:13)\n    at Module.buildPlan (http://127.0.0.1:46473/public/interior/b50/plan.js:11:11)\n    at eval"
+  },
+  {
+   "id": "x03",
+   "kind": "牆很薄（8/6 cm）",
+   "set": "hard",
+   "nRooms": 10,
+   "nOps": {
+    "door": 9,
+    "open": 1,
+    "window": 6
+   },
+   "ms": 377.5999999998603,
+   "ping": 32.827301231023796,
+   "wall": {
+    "tp": 964,
+    "dp": 964,
+    "hit": 1186,
+    "tt": 1817
+   },
+   "rooms": [
+    {
+     "name": "客餐廳",
+     "type": "livdin",
+     "ok": true,
+     "det": "livdin",
+     "tok": true,
+     "err": 0.14100770958316614
+    },
+    {
+     "name": "廚房",
+     "type": "kitchen",
+     "ok": false,
+     "tok": false,
+     "err": null
+    },
+    {
+     "name": "浴廁",
+     "type": "bath",
+     "ok": true,
+     "det": "bath",
+     "tok": true,
+     "err": 0.053919757983187086
+    },
+    {
+     "name": "主浴",
+     "type": "bath",
+     "ok": true,
+     "det": "bath",
+     "tok": true,
+     "err": 0.06160185745241168
+    },
+    {
+     "name": "主臥室",
+     "type": "master",
+     "ok": true,
+     "det": "master",
+     "tok": true,
+     "err": 0.2220036079168908
+    },
+    {
+     "name": "走道",
+     "type": "corridor",
+     "ok": false,
+     "tok": false,
+     "err": null
+    },
+    {
+     "name": "臥室",
+     "type": "bedroom",
+     "ok": false,
+     "tok": false,
+     "err": null
+    },
+    {
+     "name": "次臥室",
+     "type": "bedroom",
+     "ok": false,
+     "tok": false,
+     "err": null
+    },
+    {
+     "name": "工作陽台",
+     "type": "balcony",
+     "ok": true,
+     "det": "bath",
+     "tok": false,
+     "err": 0.11622036135329515
+    },
+    {
+     "name": "儲藏",
+     "type": "storage",
+     "ok": true,
+     "det": "corridor",
+     "tok": false,
+     "err": 0.15110938156115822
+    }
+   ],
+   "extra": [
+    {
+     "area": 1.5654795727342803
+    },
+    {
+     "area": 5.222248651029622
+    },
+    {
+     "area": 1.7160524171346765
+    },
+    {
+     "area": 1.173512168263407
+    },
+    {
+     "area": 10.39430635392578
+    },
+    {
+     "area": 2.401995374958705
+    },
+    {
+     "area": 1.1687320779649817
+    },
+    {
+     "area": 6.928740887567448
+    },
+    {
+     "area": 1.0563999559519874
+    },
+    {
+     "area": 2.5119374518224866
+    },
+    {
+     "area": 1.8737953969827112
+    }
+   ],
+   "ops": [
+    {
+     "type": "door",
+     "x": 5.6,
+     "y": 1.3,
+     "det": null,
+     "ok": false
+    },
+    {
+     "type": "door",
+     "x": 4.6,
+     "y": 2.92,
+     "det": null,
+     "ok": false
+    },
+    {
+     "type": "door",
+     "x": 7.78,
+     "y": 4.3,
+     "det": null,
+     "ok": false
+    },
+    {
+     "type": "door",
+     "x": 9.88,
+     "y": 3.6,
+     "det": null,
+     "ok": false
+    },
+    {
+     "type": "door",
+     "x": 11,
+     "y": 2.45,
+     "det": null,
+     "ok": false
+    },
+    {
+     "type": "open",
+     "x": 4.6,
+     "y": 4.9,
+     "det": null,
+     "ok": false
+    },
+    {
+     "type": "door",
+     "x": 5.83,
+     "y": 5.5,
+     "det": null,
+     "ok": false
+    },
+    {
+     "type": "door",
+     "x": 8.2,
+     "y": 5.5,
+     "det": null,
+     "ok": false
+    },
+    {
+     "type": "door",
+     "x": 7.6,
+     "y": 8.7,
+     "det": null,
+     "ok": false
+    },
+    {
+     "type": "door",
+     "x": 0,
+     "y": 2.4,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 2.3,
+     "y": 9.9,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 0,
+     "y": 7.2,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 6.1,
+     "y": 9.9,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 9.5,
+     "y": 9.9,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 12,
+     "y": 5.6,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 9.7,
+     "y": 1.3,
+     "det": null,
+     "ok": false
+    }
+   ],
+   "det": [
+    {
+     "type": "window",
+     "ok": true,
+     "x": 2.3,
+     "y": 9.89
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "x": 6.1,
+     "y": 9.89
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "x": 9.48,
+     "y": 9.89
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "x": 0.01,
+     "y": 2.4
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "x": 11.99,
+     "y": 5.58
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "x": 0.01,
+     "y": 7.19
+    }
+   ]
+  },
+  {
+   "id": "x04",
+   "kind": "小圖塞 55 坪＋JPEG",
+   "set": "hard",
+   "nRooms": 15,
+   "nOps": {
+    "open": 4,
+    "door": 10,
+    "window": 11
+   },
+   "ms": 418.70000000018626,
+   "ping": 58.725839702218984,
+   "wall": {
+    "tp": 3800,
+    "dp": 3832,
+    "hit": 3281,
+    "tt": 3592
+   },
+   "rooms": [
+    {
+     "name": "客廳",
+     "type": "living",
+     "ok": false,
+     "tok": false,
+     "err": null
+    },
+    {
+     "name": "餐廳",
+     "type": "dining",
+     "ok": false,
+     "tok": false,
+     "err": null
+    },
+    {
+     "name": "廚房",
+     "type": "kitchen",
+     "ok": true,
+     "det": "bedroom",
+     "tok": false,
+     "err": 0.31466134327938694
+    },
+    {
+     "name": "玄關",
+     "type": "entry",
+     "ok": false,
+     "tok": false,
+     "err": null
+    },
+    {
+     "name": "客浴",
+     "type": "bath",
+     "ok": false,
+     "tok": false,
+     "err": null
+    },
+    {
+     "name": "主臥室",
+     "type": "master",
+     "ok": false,
+     "tok": false,
+     "err": null
+    },
+    {
+     "name": "主浴",
+     "type": "bath",
+     "ok": true,
+     "det": "kitchen",
+     "tok": false,
+     "err": 0.28008528609790867
+    },
+    {
+     "name": "更衣室",
+     "type": "storage",
+     "ok": false,
+     "tok": false,
+     "err": null
+    },
+    {
+     "name": "孝親房",
+     "type": "bedroom",
+     "ok": false,
+     "tok": false,
+     "err": null
+    },
+    {
+     "name": "走道",
+     "type": "corridor",
+     "ok": false,
+     "tok": false,
+     "err": null
+    },
+    {
+     "name": "臥室",
+     "type": "bedroom",
+     "ok": true,
+     "det": "bedroom",
+     "tok": true,
+     "err": 0.4944186591558254
+    },
+    {
+     "name": "浴室",
+     "type": "bath",
+     "ok": true,
+     "det": "bedroom",
+     "tok": false,
+     "err": 0.7000923008071145
+    },
+    {
+     "name": "臥室",
+     "type": "bedroom",
+     "ok": true,
+     "det": "master",
+     "tok": false,
+     "err": 0.4240390711795777
+    },
+    {
+     "name": "書房",
+     "type": "study",
+     "ok": true,
+     "det": "bedroom",
+     "tok": false,
+     "err": 0.28651937929512766
+    },
+    {
+     "name": "陽台",
+     "type": "balcony",
+     "ok": false,
+     "tok": false,
+     "err": null
+    }
+   ],
+   "extra": [
+    {
+     "area": 14.015609656614068
+    },
+    {
+     "area": 70.18197759196471
+    }
+   ],
+   "ops": [
+    {
+     "type": "open",
+     "x": 6.6,
+     "y": 5.6,
+     "det": null,
+     "ok": false
+    },
+    {
+     "type": "door",
+     "x": 4.6,
+     "y": 1.43,
+     "det": "open",
+     "ok": false
+    },
+    {
+     "type": "door",
+     "x": 7.05,
+     "y": 2.4,
+     "det": "open",
+     "ok": false
+    },
+    {
+     "type": "door",
+     "x": 9.28,
+     "y": 3.4,
+     "det": null,
+     "ok": false
+    },
+    {
+     "type": "door",
+     "x": 4.6,
+     "y": 7.25,
+     "det": "open",
+     "ok": false
+    },
+    {
+     "type": "door",
+     "x": 1.2,
+     "y": 6.4,
+     "det": "open",
+     "ok": false
+    },
+    {
+     "type": "door",
+     "x": 3.6,
+     "y": 6.4,
+     "det": null,
+     "ok": false
+    },
+    {
+     "type": "open",
+     "x": 10.6,
+     "y": 4.05,
+     "det": null,
+     "ok": false
+    },
+    {
+     "type": "open",
+     "x": 9.6,
+     "y": 5.6,
+     "det": "open",
+     "ok": true
+    },
+    {
+     "type": "open",
+     "x": 8.6,
+     "y": 4.55,
+     "det": "open",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 11.63,
+     "y": 3.4,
+     "det": null,
+     "ok": false
+    },
+    {
+     "type": "door",
+     "x": 14.57,
+     "y": 3.4,
+     "det": null,
+     "ok": false
+    },
+    {
+     "type": "door",
+     "x": 13.43,
+     "y": 4.7,
+     "det": null,
+     "ok": false
+    },
+    {
+     "type": "door",
+     "x": 10.6,
+     "y": 9.03,
+     "det": "open",
+     "ok": false
+    },
+    {
+     "type": "window",
+     "x": 7.5,
+     "y": 11.2,
+     "det": null,
+     "ok": false
+    },
+    {
+     "type": "window",
+     "x": 2.1,
+     "y": 0,
+     "det": null,
+     "ok": false
+    },
+    {
+     "type": "window",
+     "x": 0,
+     "y": 1.9,
+     "det": null,
+     "ok": false
+    },
+    {
+     "type": "window",
+     "x": 0,
+     "y": 8.9,
+     "det": null,
+     "ok": false
+    },
+    {
+     "type": "window",
+     "x": 2.4,
+     "y": 11.2,
+     "det": null,
+     "ok": false
+    },
+    {
+     "type": "window",
+     "x": 6.4,
+     "y": 0,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 12,
+     "y": 0,
+     "det": "open",
+     "ok": false
+    },
+    {
+     "type": "window",
+     "x": 14.8,
+     "y": 0,
+     "det": "open",
+     "ok": false
+    },
+    {
+     "type": "window",
+     "x": 16,
+     "y": 6.2,
+     "det": "open",
+     "ok": false
+    },
+    {
+     "type": "window",
+     "x": 16,
+     "y": 9.6,
+     "det": "open",
+     "ok": false
+    },
+    {
+     "type": "window",
+     "x": 0,
+     "y": 4.95,
+     "det": "open",
+     "ok": false
+    }
+   ],
+   "det": [
+    {
+     "type": "window",
+     "ok": true,
+     "x": 6.38,
+     "y": 0
+    },
+    {
+     "type": "open",
+     "ok": false,
+     "x": 12.02,
+     "y": 0
+    },
+    {
+     "type": "open",
+     "ok": false,
+     "x": 14.81,
+     "y": 0
+    },
+    {
+     "type": "open",
+     "ok": false,
+     "x": 7.03,
+     "y": 2.41
+    },
+    {
+     "type": "open",
+     "ok": true,
+     "x": 9.42,
+     "y": 5.6
+    },
+    {
+     "type": "open",
+     "ok": false,
+     "x": 1.21,
+     "y": 6.38
+    },
+    {
+     "type": "open",
+     "ok": false,
+     "x": 4.58,
+     "y": 1.42
+    },
+    {
+     "type": "open",
+     "ok": true,
+     "x": 8.61,
+     "y": 4.55
+    },
+    {
+     "type": "open",
+     "ok": false,
+     "x": 0,
+     "y": 4.95
+    },
+    {
+     "type": "open",
+     "ok": false,
+     "x": 16.01,
+     "y": 6.19
+    },
+    {
+     "type": "open",
+     "ok": false,
+     "x": 4.58,
+     "y": 7.24
+    },
+    {
+     "type": "open",
+     "ok": false,
+     "x": 10.59,
+     "y": 9.04
+    },
+    {
+     "type": "open",
+     "ok": false,
+     "x": 16.01,
+     "y": 9.6
+    }
+   ]
+  },
+  {
+   "id": "x05",
+   "kind": "粗線家具＋黑色家具線",
+   "set": "hard",
+   "nRooms": 6,
+   "nOps": {
+    "door": 5,
+    "open": 1,
+    "window": 6
+   },
+   "ms": 187.89999999990687,
+   "ping": 18.295200686070025,
+   "wall": {
+    "tp": 5196,
+    "dp": 10203,
+    "hit": 4449,
+    "tt": 4449
+   },
+   "rooms": [
+    {
+     "name": "客餐廳",
+     "type": "livdin",
+     "ok": true,
+     "det": "livdin",
+     "tok": true,
+     "err": 0.0013757050675349918
+    },
+    {
+     "name": "主臥室",
+     "type": "master",
+     "ok": false,
+     "tok": false,
+     "err": null
+    },
+    {
+     "name": "臥室",
+     "type": "bedroom",
+     "ok": false,
+     "tok": false,
+     "err": null
+    },
+    {
+     "name": "浴室",
+     "type": "bath",
+     "ok": false,
+     "tok": false,
+     "err": null
+    },
+    {
+     "name": "廚房",
+     "type": "kitchen",
+     "ok": false,
+     "tok": false,
+     "err": null
+    },
+    {
+     "name": "玄關",
+     "type": "entry",
+     "ok": true,
+     "det": "bath",
+     "tok": false,
+     "err": 0.15677438822897255
+    }
+   ],
+   "extra": [
+    {
+     "area": 3.665217728388682
+    },
+    {
+     "area": 2.827453676185554
+    },
+    {
+     "area": 2.8602765215144084
+    },
+    {
+     "area": 1.49109497351079
+    },
+    {
+     "area": 3.7824421759917315
+    },
+    {
+     "area": 1.4754650471637167
+    },
+    {
+     "area": 1.2113192918981783
+    }
+   ],
+   "ops": [
+    {
+     "type": "door",
+     "x": 2.63,
+     "y": 3,
+     "det": null,
+     "ok": false
+    },
+    {
+     "type": "door",
+     "x": 4.13,
+     "y": 3,
+     "det": "open",
+     "ok": false
+    },
+    {
+     "type": "door",
+     "x": 6.2,
+     "y": 1.55,
+     "det": null,
+     "ok": false
+    },
+    {
+     "type": "door",
+     "x": 6.2,
+     "y": 3.8,
+     "det": "open",
+     "ok": false
+    },
+    {
+     "type": "open",
+     "x": 6.2,
+     "y": 5.95,
+     "det": "open",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 8.2,
+     "y": 6,
+     "det": "open",
+     "ok": false
+    },
+    {
+     "type": "window",
+     "x": 1.6,
+     "y": 0,
+     "det": null,
+     "ok": false
+    },
+    {
+     "type": "window",
+     "x": 4.85,
+     "y": 0,
+     "det": null,
+     "ok": false
+    },
+    {
+     "type": "window",
+     "x": 0,
+     "y": 4.9,
+     "det": null,
+     "ok": false
+    },
+    {
+     "type": "window",
+     "x": 2.8,
+     "y": 7,
+     "det": null,
+     "ok": false
+    },
+    {
+     "type": "window",
+     "x": 8.2,
+     "y": 1.1,
+     "det": null,
+     "ok": false
+    },
+    {
+     "type": "window",
+     "x": 8.2,
+     "y": 3.65,
+     "det": null,
+     "ok": false
+    }
+   ],
+   "det": [
+    {
+     "type": "open",
+     "ok": false,
+     "x": 4.12,
+     "y": 3
+    },
+    {
+     "type": "open",
+     "ok": false,
+     "x": 6.21,
+     "y": 3.81
+    },
+    {
+     "type": "open",
+     "ok": true,
+     "x": 6.21,
+     "y": 5.95
+    },
+    {
+     "type": "open",
+     "ok": false,
+     "x": 8.2,
+     "y": 6.01
+    }
+   ]
+  },
+  {
+   "id": "x06",
+   "kind": "旋轉 4.6 度＋重陰影＋雜訊",
+   "set": "hard",
+   "nRooms": 9,
+   "nOps": {
+    "open": 2,
+    "door": 7,
+    "window": 9
+   },
+   "ms": 480.80000000004657,
+   "ping": 42.95500161081256,
+   "wall": {
+    "tp": 4355,
+    "dp": 11820,
+    "hit": 2812,
+    "tt": 2812
+   },
+   "rooms": [
+    {
+     "name": "客餐廳",
+     "type": "livdin",
+     "ok": true,
+     "det": "livdin",
+     "tok": true,
+     "err": 0.18682781426212325
+    },
+    {
+     "name": "中島廚房",
+     "type": "kitchen",
+     "ok": false,
+     "tok": false,
+     "err": null
+    },
+    {
+     "name": "浴室",
+     "type": "bath",
+     "ok": true,
+     "det": "bath",
+     "tok": true,
+     "err": 0.06946828958187859
+    },
+    {
+     "name": "走道",
+     "type": "corridor",
+     "ok": false,
+     "tok": false,
+     "err": null
+    },
+    {
+     "name": "臥室",
+     "type": "bedroom",
+     "ok": true,
+     "det": "bedroom",
+     "tok": true,
+     "err": 0.21611287023242484
+    },
+    {
+     "name": "主臥室",
+     "type": "master",
+     "ok": true,
+     "det": "master",
+     "tok": true,
+     "err": 0.2507700248225496
+    },
+    {
+     "name": "主浴",
+     "type": "bath",
+     "ok": true,
+     "det": "study",
+     "tok": false,
+     "err": 0.20745612802532612
+    },
+    {
+     "name": "臥室",
+     "type": "bedroom",
+     "ok": false,
+     "tok": false,
+     "err": null
+    },
+    {
+     "name": "書房",
+     "type": "study",
+     "ok": false,
+     "tok": false,
+     "err": null
+    }
+   ],
+   "extra": [
+    {
+     "area": 1.6686983423373507
+    },
+    {
+     "area": 1.6391928706653742
+    },
+    {
+     "area": 2.2325806898462397
+    },
+    {
+     "area": 1.1375998522417696
+    },
+    {
+     "area": 7.923858336796418
+    },
+    {
+     "area": 2.54074894953133
+    },
+    {
+     "area": 1.1769404811377386
+    }
+   ],
+   "ops": [
+    {
+     "type": "open",
+     "x": 7.4,
+     "y": 1.7,
+     "det": null,
+     "ok": false
+    },
+    {
+     "type": "open",
+     "x": 7.4,
+     "y": 5.5,
+     "det": null,
+     "ok": false
+    },
+    {
+     "type": "door",
+     "x": 8.38,
+     "y": 5,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 11.83,
+     "y": 5,
+     "det": null,
+     "ok": false
+    },
+    {
+     "type": "door",
+     "x": 2.45,
+     "y": 6,
+     "det": null,
+     "ok": false
+    },
+    {
+     "type": "door",
+     "x": 4.6,
+     "y": 7.38,
+     "det": null,
+     "ok": false
+    },
+    {
+     "type": "door",
+     "x": 8.22,
+     "y": 6,
+     "det": null,
+     "ok": false
+    },
+    {
+     "type": "door",
+     "x": 11.83,
+     "y": 6,
+     "det": null,
+     "ok": false
+    },
+    {
+     "type": "door",
+     "x": 0,
+     "y": 5.1,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 3.4,
+     "y": 0,
+     "det": null,
+     "ok": false
+    },
+    {
+     "type": "window",
+     "x": 0,
+     "y": 2.4,
+     "det": null,
+     "ok": false
+    },
+    {
+     "type": "window",
+     "x": 9,
+     "y": 0,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 12.3,
+     "y": 0,
+     "det": null,
+     "ok": false
+    },
+    {
+     "type": "window",
+     "x": 2.3,
+     "y": 9.8,
+     "det": null,
+     "ok": false
+    },
+    {
+     "type": "window",
+     "x": 5.6,
+     "y": 9.8,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 8.45,
+     "y": 9.8,
+     "det": null,
+     "ok": false
+    },
+    {
+     "type": "window",
+     "x": 12,
+     "y": 9.8,
+     "det": null,
+     "ok": false
+    },
+    {
+     "type": "window",
+     "x": 14,
+     "y": 7.8,
+     "det": null,
+     "ok": false
+    }
+   ],
+   "det": [
+    {
+     "type": "window",
+     "ok": true,
+     "x": 8.98,
+     "y": 0.01
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "x": 8.36,
+     "y": 4.99
+    },
+    {
+     "type": "open",
+     "ok": false,
+     "x": 8.84,
+     "y": 5.89
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "x": 5.6,
+     "y": 9.78
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "x": 0,
+     "y": 5.07
+    },
+    {
+     "type": "open",
+     "ok": false,
+     "x": 4.69,
+     "y": 8.33
+    }
+   ]
+  },
+  {
+   "id": "x07",
+   "kind": "空心牆低解析度",
+   "set": "hard",
+   "nRooms": 13,
+   "nOps": {
+    "open": 3,
+    "door": 9,
+    "window": 9
+   },
+   "ms": 180.89999999990687,
+   "ping": 47.020601763272566,
+   "wall": {
+    "tp": 19,
+    "dp": 288,
+    "hit": 26,
+    "tt": 4067
+   },
+   "rooms": [
+    {
+     "name": "客廳",
+     "type": "living",
+     "ok": false,
+     "tok": false,
+     "err": null
+    },
+    {
+     "name": "餐廳",
+     "type": "dining",
+     "ok": false,
+     "tok": false,
+     "err": null
+    },
+    {
+     "name": "廚房",
+     "type": "kitchen",
+     "ok": true,
+     "det": "bedroom",
+     "tok": false,
+     "err": 0.16587131494894078
+    },
+    {
+     "name": "玄關",
+     "type": "entry",
+     "ok": false,
+     "tok": false,
+     "err": null
+    },
+    {
+     "name": "走道",
+     "type": "corridor",
+     "ok": false,
+     "tok": false,
+     "err": null
+    },
+    {
+     "name": "內走道",
+     "type": "corridor",
+     "ok": false,
+     "tok": false,
+     "err": null
+    },
+    {
+     "name": "主臥室",
+     "type": "master",
+     "ok": true,
+     "det": "bedroom",
+     "tok": false,
+     "err": 0.14430060949384213
+    },
+    {
+     "name": "主臥浴室",
+     "type": "bath",
+     "ok": true,
+     "det": "bath",
+     "tok": true,
+     "err": 0.09454301276597941
+    },
+    {
+     "name": "更衣室",
+     "type": "storage",
+     "ok": true,
+     "det": "bath",
+     "tok": false,
+     "err": 0.03911072131638135
+    },
+    {
+     "name": "臥室",
+     "type": "bedroom",
+     "ok": true,
+     "det": "bedroom",
+     "tok": true,
+     "err": 0.20090840172499752
+    },
+    {
+     "name": "臥室",
+     "type": "bedroom",
+     "ok": true,
+     "det": "bedroom",
+     "tok": true,
+     "err": 0.18806385851748653
+    },
+    {
+     "name": "公用浴室",
+     "type": "bath",
+     "ok": true,
+     "det": "bath",
+     "tok": true,
+     "err": 0.13991973655563267
+    },
+    {
+     "name": "儲藏室",
+     "type": "storage",
+     "ok": true,
+     "det": "bath",
+     "tok": false,
+     "err": 0.12033198728464284
+    }
+   ],
+   "extra": [
+    {
+     "area": 46.42725727004049
+    },
+    {
+     "area": 2.2345882438793008
+    },
+    {
+     "area": 1.763850111285438
+    },
+    {
+     "area": 3.9899310395154517
+    },
+    {
+     "area": 1.2108745940818038
+    },
+    {
+     "area": 2.211902068814536
+    },
+    {
+     "area": 20.72949246542854
+    },
+    {
+     "area": 1.3526631882365816
+    },
+    {
+     "area": 1.3810209070675374
+    },
+    {
+     "area": 1.0265494216805924
+    },
+    {
+     "area": 1.0634144561608347
+    },
+    {
+     "area": 2.5380158353705253
+    },
+    {
+     "area": 1.9254891086218844
+    },
+    {
+     "area": 2.03041266829642
+    }
+   ],
+   "ops": [
+    {
+     "type": "open",
+     "x": 6,
+     "y": 2,
+     "det": null,
+     "ok": false
+    },
+    {
+     "type": "door",
+     "x": 10,
+     "y": 1.85,
+     "det": null,
+     "ok": false
+    },
+    {
+     "type": "door",
+     "x": 7.4,
+     "y": 4,
+     "det": null,
+     "ok": false
+    },
+    {
+     "type": "open",
+     "x": 7.15,
+     "y": 5.4,
+     "det": null,
+     "ok": false
+    },
+    {
+     "type": "open",
+     "x": 6,
+     "y": 6,
+     "det": null,
+     "ok": false
+    },
+    {
+     "type": "door",
+     "x": 2.65,
+     "y": 6.6,
+     "det": null,
+     "ok": false
+    },
+    {
+     "type": "door",
+     "x": 4.6,
+     "y": 7.6,
+     "det": null,
+     "ok": false
+    },
+    {
+     "type": "door",
+     "x": 4.6,
+     "y": 10.4,
+     "det": null,
+     "ok": false
+    },
+    {
+     "type": "door",
+     "x": 7.65,
+     "y": 6.6,
+     "det": null,
+     "ok": false
+    },
+    {
+     "type": "door",
+     "x": 10.65,
+     "y": 6.6,
+     "det": null,
+     "ok": false
+    },
+    {
+     "type": "door",
+     "x": 9.38,
+     "y": 5.4,
+     "det": null,
+     "ok": false
+    },
+    {
+     "type": "door",
+     "x": 11.8,
+     "y": 5.4,
+     "det": null,
+     "ok": false
+    },
+    {
+     "type": "window",
+     "x": 0,
+     "y": 2.6,
+     "det": null,
+     "ok": false
+    },
+    {
+     "type": "window",
+     "x": 3,
+     "y": 0,
+     "det": null,
+     "ok": false
+    },
+    {
+     "type": "window",
+     "x": 8,
+     "y": 0,
+     "det": null,
+     "ok": false
+    },
+    {
+     "type": "window",
+     "x": 11.7,
+     "y": 0,
+     "det": null,
+     "ok": false
+    },
+    {
+     "type": "window",
+     "x": 13.2,
+     "y": 1.8,
+     "det": null,
+     "ok": false
+    },
+    {
+     "type": "window",
+     "x": 2.4,
+     "y": 11.4,
+     "det": null,
+     "ok": false
+    },
+    {
+     "type": "window",
+     "x": 8.3,
+     "y": 11.4,
+     "det": null,
+     "ok": false
+    },
+    {
+     "type": "window",
+     "x": 11.5,
+     "y": 11.4,
+     "det": null,
+     "ok": false
+    },
+    {
+     "type": "window",
+     "x": 0,
+     "y": 8.8,
+     "det": null,
+     "ok": false
+    }
+   ],
+   "det": []
+  },
+  {
+   "id": "x08",
+   "kind": "斜線牆＋雜訊＋JPEG",
+   "set": "hard",
+   "nRooms": 9,
+   "nOps": {
+    "open": 2,
+    "door": 7,
+    "window": 7
+   },
+   "ms": 85.69999999995343,
+   "err": "Cannot read properties of null (reading 'x1')",
+   "stack": "TypeError: Cannot read properties of null (reading 'x1')\n    at analyze (http://127.0.0.1:46473/public/interior/b50/detect.js:189:97)\n    at build (http://127.0.0.1:46473/public/interior/b50/plan.js:16:13)\n    at Module.buildPlan (http://127.0.0.1:46473/public/interior/b50/plan.js:11:11)\n    at eval"
+  },
+  {
+   "id": "x09",
+   "kind": "強填色＋淺牆",
+   "set": "hard",
+   "nRooms": 7,
+   "nOps": {
+    "window": 4,
+    "door": 5,
+    "open": 2
+   },
+   "ms": 176.19999999995343,
+   "err": "沒有辨識到封閉的房間",
+   "stack": "Error: 沒有辨識到封閉的房間\n    at build (http://127.0.0.1:46473/public/interior/b50/plan.js:17:30)\n    at Module.buildPlan (http://127.0.0.1:46473/public/interior/b50/plan.js:11:11)\n    at eval (eval at evaluate (:311:30), <anonymous>:3:20)\n    at async <anonymous>:337:30"
+  },
+  {
+   "id": "x10",
+   "kind": "無門弧＋無家具＋淺牆",
+   "set": "hard",
+   "nRooms": 9,
+   "nOps": {
+    "open": 1,
+    "door": 7,
+    "window": 7
+   },
+   "ms": 288.9000000001397,
+   "ping": 33.80721220527046,
+   "wall": {
+    "tp": 3053,
+    "dp": 3053,
+    "hit": 2952,
+    "tt": 2952
+   },
+   "rooms": [
+    {
+     "name": "客餐廳",
+     "type": "livdin",
+     "ok": true,
+     "det": "livdin",
+     "tok": true,
+     "err": 0.32100284263878953
+    },
+    {
+     "name": "廚房",
+     "type": "kitchen",
+     "ok": true,
+     "det": "kitchen",
+     "tok": true,
+     "err": 0.023729446687047413
+    },
+    {
+     "name": "浴室",
+     "type": "bath",
+     "ok": true,
+     "det": "bath",
+     "tok": true,
+     "err": 0.019951847252777984
+    },
+    {
+     "name": "走道",
+     "type": "corridor",
+     "ok": false,
+     "tok": false,
+     "err": null
+    },
+    {
+     "name": "臥室",
+     "type": "bedroom",
+     "ok": true,
+     "det": "bedroom",
+     "tok": true,
+     "err": 0.1289247201417154
+    },
+    {
+     "name": "主臥室",
+     "type": "master",
+     "ok": true,
+     "det": "master",
+     "tok": true,
+     "err": 0.029463113307290782
+    },
+    {
+     "name": "主浴",
+     "type": "bath",
+     "ok": true,
+     "det": "bath",
+     "tok": true,
+     "err": 0.012503828989498839
+    },
+    {
+     "name": "陽台",
+     "type": "balcony",
+     "ok": false,
+     "tok": false,
+     "err": null
+    },
+    {
+     "name": "書房",
+     "type": "study",
+     "ok": true,
+     "det": "bedroom",
+     "tok": false,
+     "err": 0.3290272033047752
+    }
+   ],
+   "extra": [],
+   "ops": [
+    {
+     "type": "open",
+     "x": 6,
+     "y": 3.15,
+     "det": null,
+     "ok": false
+    },
+    {
+     "type": "door",
+     "x": 6,
+     "y": 1.32,
+     "det": "open",
+     "ok": false
+    },
+    {
+     "type": "door",
+     "x": 9.78,
+     "y": 2.6,
+     "det": "open",
+     "ok": false
+    },
+    {
+     "type": "door",
+     "x": 11.2,
+     "y": 3.15,
+     "det": null,
+     "ok": false
+    },
+    {
+     "type": "door",
+     "x": 7.4,
+     "y": 3.7,
+     "det": null,
+     "ok": false
+    },
+    {
+     "type": "door",
+     "x": 9.83,
+     "y": 3.7,
+     "det": "open",
+     "ok": false
+    },
+    {
+     "type": "door",
+     "x": 8.8,
+     "y": 7.97,
+     "det": "open",
+     "ok": false
+    },
+    {
+     "type": "window",
+     "x": 3,
+     "y": 6,
+     "det": null,
+     "ok": false
+    },
+    {
+     "type": "window",
+     "x": 4.2,
+     "y": 0,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 12.8,
+     "y": 5.9,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 10.7,
+     "y": 8.7,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 12.7,
+     "y": 0,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 9.95,
+     "y": 0,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 7.4,
+     "y": 0,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 0,
+     "y": 4.7,
+     "det": "open",
+     "ok": false
+    }
+   ],
+   "det": [
+    {
+     "type": "window",
+     "ok": true,
+     "x": 4.19,
+     "y": -0.01
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "x": 7.41,
+     "y": -0.01
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "x": 9.96,
+     "y": -0.01
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "x": 12.7,
+     "y": -0.01
+    },
+    {
+     "type": "open",
+     "ok": false,
+     "x": 9.76,
+     "y": 2.62
+    },
+    {
+     "type": "open",
+     "ok": false,
+     "x": 9.82,
+     "y": 3.68
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "x": 10.68,
+     "y": 8.69
+    },
+    {
+     "type": "open",
+     "ok": false,
+     "x": 5.98,
+     "y": 1.3
+    },
+    {
+     "type": "open",
+     "ok": false,
+     "x": -0.01,
+     "y": 4.69
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "x": 12.81,
+     "y": 5.92
+    },
+    {
+     "type": "open",
+     "ok": false,
+     "x": 8.78,
+     "y": 7.96
+    }
+   ]
+  },
+  {
+   "id": "x11",
+   "kind": "空心牆＋旋轉",
+   "set": "hard",
+   "nRooms": 6,
+   "nOps": {
+    "door": 5,
+    "open": 1,
+    "window": 5
+   },
+   "ms": 153,
+   "ping": 22.1528320807312,
+   "wall": {
+    "tp": 0,
+    "dp": 37,
+    "hit": 0,
+    "tt": 3118
+   },
+   "rooms": [
+    {
+     "name": "客餐廳",
+     "type": "livdin",
+     "ok": true,
+     "det": "livdin",
+     "tok": true,
+     "err": 0.17814991941714722
+    },
+    {
+     "name": "浴室",
+     "type": "bath",
+     "ok": false,
+     "tok": false,
+     "err": null
+    },
+    {
+     "name": "廚房",
+     "type": "kitchen",
+     "ok": false,
+     "tok": false,
+     "err": null
+    },
+    {
+     "name": "陽台",
+     "type": "balcony",
+     "ok": true,
+     "det": "bath",
+     "tok": false,
+     "err": 0.07039031926723893
+    },
+    {
+     "name": "主臥室",
+     "type": "master",
+     "ok": false,
+     "tok": false,
+     "err": null
+    },
+    {
+     "name": "臥室",
+     "type": "bedroom",
+     "ok": false,
+     "tok": false,
+     "err": null
+    }
+   ],
+   "extra": [
+    {
+     "area": 2.0771308446023378
+    },
+    {
+     "area": 3.1576585061884024
+    },
+    {
+     "area": 2.9646322054778818
+    },
+    {
+     "area": 1.5966632047902818
+    },
+    {
+     "area": 1.3679690006876002
+    },
+    {
+     "area": 1.458187815150126
+    },
+    {
+     "area": 1.5630934133623655
+    },
+    {
+     "area": 1.76241404996562
+    },
+    {
+     "area": 2.719153105661242
+    },
+    {
+     "area": 1.8547309763923905
+    },
+    {
+     "area": 6.844041227366491
+    },
+    {
+     "area": 1.2357879469401787
+    },
+    {
+     "area": 1.4057350160440063
+    },
+    {
+     "area": 2.3331005042402015
+    }
+   ],
+   "ops": [
+    {
+     "type": "door",
+     "x": 2.4,
+     "y": 1.18,
+     "det": null,
+     "ok": false
+    },
+    {
+     "type": "open",
+     "x": 2.4,
+     "y": 3.35,
+     "det": null,
+     "ok": false
+    },
+    {
+     "type": "door",
+     "x": 1.2,
+     "y": 4.8,
+     "det": null,
+     "ok": false
+    },
+    {
+     "type": "door",
+     "x": 7.4,
+     "y": 1.23,
+     "det": null,
+     "ok": false
+    },
+    {
+     "type": "door",
+     "x": 7.4,
+     "y": 4.63,
+     "det": null,
+     "ok": false
+    },
+    {
+     "type": "door",
+     "x": 3.5,
+     "y": 0,
+     "det": null,
+     "ok": false
+    },
+    {
+     "type": "window",
+     "x": 4.8,
+     "y": 6.6,
+     "det": null,
+     "ok": false
+    },
+    {
+     "type": "window",
+     "x": 10.6,
+     "y": 1.8,
+     "det": null,
+     "ok": false
+    },
+    {
+     "type": "window",
+     "x": 10.6,
+     "y": 5,
+     "det": null,
+     "ok": false
+    },
+    {
+     "type": "window",
+     "x": 0,
+     "y": 1.1,
+     "det": null,
+     "ok": false
+    },
+    {
+     "type": "window",
+     "x": 0,
+     "y": 3.5,
+     "det": null,
+     "ok": false
+    }
+   ],
+   "det": []
+  },
+  {
+   "id": "x12",
+   "kind": "深色家具與牆同色",
+   "set": "hard",
+   "nRooms": 7,
+   "nOps": {
+    "window": 5,
+    "door": 5,
+    "open": 1
+   },
+   "ms": 163.5999999998603,
+   "err": "沒有辨識到封閉的房間",
+   "stack": "Error: 沒有辨識到封閉的房間\n    at build (http://127.0.0.1:46473/public/interior/b50/plan.js:17:30)\n    at Module.buildPlan (http://127.0.0.1:46473/public/interior/b50/plan.js:11:11)\n    at eval (eval at evaluate (:311:30), <anonymous>:3:20)\n    at async <anonymous>:337:30"
+  }
+ ]
+}
