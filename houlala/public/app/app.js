@@ -2136,7 +2136,7 @@ async function exportJob(q, opt = {}) {
       j = job = startJob(q, opt); jobEvt(j); await j.done; if (j.state !== 'fail' || !j.error?.retry) break; tried.add(j.path); if (j.error.retry === 'mem') opt = { ...opt, mem: true }; if (j.error.retry === 'aud') opt = { ...opt, reaud: 1 }; if (j.error.retry === 'enc') opt = { ...opt, reenc: 1 };
       if (j.error.retry === 'gl') {
         if (j.error.bad) ownPath = { key: clipKey(), path: 'd' }; else if (j.path === 'g') gxLost();
-        const next = !tried.has('d') ? 'd' : !tried.has('g') && j.error.cant && lsGet('hl:gx') !== 'no' && await gxProof(q) ? 'g' : ''; if (!next) break; opt = { ...opt, path: next };
+        const next = !tried.has('d') ? 'd' : !tried.has('g') && j.error.cant && lsGet('hl:gx') !== 'no' && await gxProof(q) ? 'g' : ''; if (!next) { if (tried.size > 1) { j.error.unsupported = 1; j.why = '瀏覽器讀不到畫面內容，可能是記憶體不足'; jobEvt(j); } break; } opt = { ...opt, path: next }; // 每一種畫法都不行：說明原因，改提供即時錄製
       }
     }
   } finally { rel(); }
