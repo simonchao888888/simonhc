@@ -1,9 +1,9 @@
 /* 顯示卡合成（glfx.js 的 mix）：33 套模板、三種強度，匯出的每一層都要和原本的畫法一樣。
-   用匯出工作本身畫：同一個時間點各跑一次 g（顯示卡）和 d（一般畫布），攔截交給編碼器的影格，逐點比 */
+   NOFILTER=1 模擬 Safari（畫布沒有濾鏡功能）。用匯出工作本身畫：同一個時間點各跑一次 g（顯示卡）和 d（一般畫布），攔截交給編碼器的影格，逐點比 */
 const { open, ok, main, flat } = require('./lib.cjs'), fs = require('fs');
 const LINES = ['大家好我是*主持人*', '現金流比*房價*更重要', '貸款*一千萬*每個月要付兩萬多塊', '記得按讚訂閱'], FILE = process.argv[2] || flat(8), ONLY = process.argv[3], Q = +(process.argv[4] || 360);
 main(async () => {
-  const { b, p, errs } = await open(); await p.setInputFiles('#file', FILE); await p.waitForFunction(() => HLApp.vtotal > 7);
+  const { b, p, errs } = await open({ url: process.env.NOFILTER ? '?nofilter=1' : '' }); await p.setInputFiles('#file', FILE); await p.waitForFunction(() => HLApp.vtotal > 7);
   const r = await p.evaluate(async ([L, ONLY, Q]) => {
     const S = HLApp.S, c = HLApp.clips[0], out = [], VF = window.VideoFrame; let got = null, shots = {}; await HLApp.loadMedia?.();
     window.VideoFrame = new Proxy(VF, { construct(T, a) { const f = new T(...a); if (a[1] && a[0]?.getContext) got = createImageBitmap(f.clone ? a[0] : a[0]); return f; } }); Math.random = () => .37;
