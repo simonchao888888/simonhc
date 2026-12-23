@@ -1,6 +1,7 @@
 ---
 import PiShell from '../../components/PiShell.astro';
 import { entries, sources, candidates, cats, candByCat, metricsById, BASE, modelVersion } from '../../lib/pi';
+import { STATS } from '../../lib/pi-stats';
 import { CQI_WEIGHTS, RISK_FREE, RISK_PREMIUM_STEP, DEFAULT_MARGINAL, TAX_BRACKETS_115, DCI_RANK_MIN, BENCHMARK, REPL_WEIGHTS, REPL_LABELS } from '../../lib/pi-calc.mjs';
 const used = new Set(entries.flatMap((e) => [...e.sources, ...e.facts.map((f: any) => f.src)]));
 const grades = ['A', 'B', 'C'].map((g) => [g, sources.filter((s) => s.grade === g && used.has(s.id)).length]);
@@ -8,6 +9,17 @@ const grades = ['A', 'B', 'C'].map((g) => [g, sources.filter((s) => s.grade === 
 <PiShell title="研究方法、評分模型與資料來源" description="Simon 被動收入研究所的研究流程、CQI 現金流品質指數、CSE／TROI／CSI／RCI 公式、正式排名門檻、壓力測試、稅務模型與資料來源分級。" active="methodology" crumbs={[['研究方法與評分']]}>
   <h1>研究方法與評分模型</h1>
   <p class="lead2">我們只用查得到的資料。查不到的標「待查證」；用到假設的地方明寫「假設」，並且不拿假設去算分數。</p>
+
+  <h2 id="stats">研究資料庫現況</h2>
+  <div class="stats s6">
+    <div><b>{STATS.researchedModes}</b><span>種收入模式已有研究頁</span><small>收錄 {STATS.candidates} 種候選模式</small></div>
+    <div><b>{STATS.articles}</b><span>篇研究頁</span><small>含 {STATS.methodology} 篇方法論</small></div>
+    <div><b>{STATS.reviewed}</b><span>篇經 Simon 人工審核</span><small>其餘都是研究初稿</small></div>
+    <div><b>{STATS.intlCases}</b><span>筆國際實證資料</span><small>{STATS.modes2Markets} 種模式已比較 2 個以上市場</small></div>
+    <div><b>{STATS.sources}</b><span>資料來源</span><small>A 官方／B 媒體比價／C 二手</small></div>
+    <div><b>{STATS.tools}</b><span>互動試算工具</span><small>共用同一套計算引擎</small></div>
+  </div>
+  <p class="caption">數字在每次建置時由資料庫自動計算，不手填。</p>
 
   <h2 id="v1">評分模型 V1.0：四個獨立核心維度</h2>
   <p>四個維度分開呈現、<b>不互相加總</b>，也都不代表「是否適合你」或投資推薦。</p>

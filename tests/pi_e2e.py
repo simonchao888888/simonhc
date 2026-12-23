@@ -91,7 +91,8 @@ async def main():
         # 電子報誠實狀態
         await pg.goto(BASE + 'newsletter/', wait_until='networkidle')
         h = await pg.content()
-        check('週報顯示尚未開放訂閱且不收 Email', '尚未開放訂閱' in h and await pg.locator('#subscribe input[type=email]').count() == 0)
+        # 舊版「尚未開放訂閱」與可用的訂閱表單互相矛盾（2026-12-24 移除）；改檢查：須確認信箱、不預先勾選、不宣稱已寄送
+        check('週報訂閱說明一致且誠實', '尚未開放訂閱' not in h and '到信箱點確認連結才會開始寄送' in h and not await pg.locator('#lead-newsletter input[name=marketing]').is_checked())
 
         # V6：百萬本金比較
         await pg.goto(BASE + 'million/', wait_until='networkidle')

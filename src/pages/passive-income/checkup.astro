@@ -151,6 +151,6 @@ const ld = { '@context': 'https://schema.org', '@type': 'WebApplication', name: 
     out.hidden = false; out.scrollIntoView({ behavior: 'smooth', block: 'start' });
     (window as any).piTrack?.('asset_checkup_complete');
     // 勾選的興趣帶到訂閱表單（使用者仍可修改）；不帶任何金額
-    for (const i of fd.getAll('int')) { const c = out.querySelector<HTMLInputElement>(`.pi-lead input[name=interests][value="${i}"]`); if (c) c.checked = true; }
+    for (const i of fd.getAll('int')) { const c = out.querySelector<HTMLInputElement>(`.pi-lead input[name=interests][value="${i}"]`); if (c) { c.checked = true; c.closest('label')!.hidden = false; } }
   });
 </script>

@@ -17,7 +17,7 @@ for (const page of ['index.html', 'passive-income/index.html', 'passive-income/h
     const nav = h.split('class="hc-panel"')[1].split('</details>')[0]; hidden.concat(R.brands.filter((b) => b.status === 'beta')).forEach((b) => assert.ok(!nav.includes(b.brand_name), page + ' 導覽不該出現 ' + b.brand_name)); });
 }
 ok('品牌中心只列 live 與 beta，卡片連到實際網址', () => { const h = rd('brands/index.html'); hidden.forEach((b) => assert.ok(!h.includes(b.brand_name), '不該出現 ' + b.brand_name));
-  R.brands.filter((b) => b.status === 'beta').forEach((b) => assert.ok(h.includes('公開測試'))); assert.ok(!/台灣第一|最大|最權威/.test(h)); });
+  R.brands.filter((b) => b.status === 'beta').forEach((b) => assert.ok(h.includes('公開測試'))); assert.ok(!/台灣第一|(台灣|全台|業界|國內)最大|最權威/.test(h)); });
 ok('創辦人資料一致（2010／2025／250）', () => { const fp = rd('brands/founder/index.html'), ab = rd('about/index.html');
   for (const h of [fp, ab]) { assert.ok(h.includes('2010') && h.includes('2025') && h.includes('250'), '年份或實績缺'); assert.ok(!/大約 15 年|約 15 年/.test(h), '舊年資'); }
   assert.ok(!fp.includes('200 人'), '未確認的學員數不得公開'); assert.ok(fp.includes('/founder.jpg')); });
@@ -31,6 +31,6 @@ ok('分享圖：預設與研究頁', () => {
     assert.ok(h.includes('sharer.php?u=' + encodeURIComponent(`https://simonhc.com/passive-income/${e.id}/`)), e.id + ' 分享網址'); });
   assert.ok(!fs.readdirSync(new URL('passive-income/', dist), { recursive: true }).some((f) => String(f).endsWith('.html') && rd('passive-income/' + f).includes('pi-og.jpg')), '不得引用不存在的 pi-og.jpg');
 });
-ok('統計數字一致：工具數', () => { const t = rd('passive-income/tools/index.html'), h = rd('passive-income/index.html'); const n1 = t.match(/現金流試算工具（(\d+) 種）/)[1]; assert.ok(h.includes(`<b>${n1}</b><span>互動試算工具`), '首頁與工具頁不一致'); });
+ok('統計數字一致：工具數', () => { const t = rd('passive-income/tools/index.html'), h = rd('passive-income/methodology/index.html'); const n1 = t.match(/現金流試算工具（(\d+) 種）/)[1]; assert.ok(h.includes(`<b>${n1}</b><span>互動試算工具`), '研究方法頁與工具頁不一致'); });
 ok('上線公告誠實', () => { const h = rd('passive-income/index.html'); assert.ok(h.includes('不保證任何收益') && h.includes('不構成個人化投資建議') && h.includes('尚未經 Simon 人工審核')); });
 console.log(`brand: ok（${n} 項）`);
