@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
 <title>剪輯器｜Houlala 網感剪輯</title>
-<meta name="description" content="手機開網頁就能剪片：網感模板、自動辨識字幕、文字快剪、影片合併、去浮水印、濾鏡美顏。影片不上傳。">
+<meta name="description" content="選一支口播影片，自動上字幕、剪停頓、放標題與音樂，直接拿到成片。網感模板、文字快剪、影片合併、去浮水印。影片不上傳。">
 <link rel="canonical" href="https://edit.houlala.win/app/">
 <meta name="theme-color" content="#0E0F12">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -12,19 +12,19 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=9">
-<link rel="stylesheet" href="b2.css?v=1">
+<link rel="stylesheet" href="app.css?v=10">
+<link rel="stylesheet" href="b2.css?v=2">
 </head>
 <body>
 <div class="app">
   <header class="top">
     <a class="back brand" href="../" aria-label="回 Houlala 首頁"><b>H</b><span>火辣辣</span></a>
-    <div class="ttl"><input id="projName" aria-label="專案名稱" placeholder="未命名專案" maxlength="30"><small><span id="saveStat">影片只在這台裝置處理</span>・<span id="planTag"></span></small></div>
+    <div class="ttl"><input id="projName" aria-label="專案名稱" placeholder="未命名專案" maxlength="30"><small><span id="saveStat">影片不上傳</span>・<span id="planTag"></span></small></div>
     <div class="hbtns">
       <button class="icobtn hb" id="undoBtn" aria-label="復原（Ctrl+Z）" title="復原（Ctrl+Z）" disabled>↶</button>
       <button class="icobtn hb" id="redoBtn" aria-label="重做（Ctrl+Shift+Z）" title="重做（Ctrl+Shift+Z）" disabled>↷</button>
       <button class="btn ghost sm hide-s" id="newBtn">新專案</button>
-      <button class="btn sm" id="wizBtn" title="規則式自動剪輯流程">✦ 一鍵成片</button>
+      <button class="btn sm" id="wizBtn" title="自動上字幕、剪停頓、放標題與音樂，做成一支成片">✦ 一鍵成片</button>
       <button class="btn ghost sm" id="acctBtn">登入</button>
       <button class="btn pri" id="exportBtn" disabled>匯出</button>
     </div>
@@ -33,13 +33,17 @@
   <div class="stage" id="stage">
     <canvas id="cv" width="720" height="1280"></canvas>
     <div class="hint" id="hint" hidden></div>
+    <button class="sndbtn" id="sndBtn" hidden>🔊 點一下開聲音</button>
     <div class="empty" id="empty" role="button" tabindex="0">
       <input type="file" accept="video/*" multiple id="file" class="vh">
       <span class="big">＋</span>
-      <span class="h2">匯入影片，開始剪輯</span>
-      <span class="p long">可一次選多支影片合併<span data-pay="on" hidden>（付費會員最多 20 段、總長 20 分鐘）</span>。套模板、自動上字幕、文字快剪、去浮水印，完成後匯出存回手機。</span>
+      <span class="h2">選一支影片，自動剪成成片</span>
+      <span class="p long">選好就自動開始：上字幕、剪掉停頓、放標題、模板和音樂，完成直接播放。一次選多支影片會合併，改用手動剪輯<span data-pay="on" hidden>（付費會員最多 20 段、總長 20 分鐘）</span>。</span>
       <span class="btn pri" style="height:44px;padding:0 26px;font-size:16px">選擇影片</span>
-      <span class="p small">支援 MP4、MOV；影片只在這台裝置處理，不會上傳。可直接把檔案拖進來。</span>
+      <div class="asrpick" role="group" aria-label="字幕辨識方式">
+        <div class="seg"><button data-asrmode="cloud" aria-pressed="true">雲端快速辨識</button><button data-asrmode="local" aria-pressed="false">本機隱私模式</button></div>
+        <p class="asrnote"></p>
+      </div>
       <div id="recent" class="recent"></div>
     </div>
   </div>
@@ -77,6 +81,32 @@
   </section>
 
   <section class="panel" id="panel">
+    <!-- 成片 -->
+    <div data-p="auto" hidden>
+      <div id="auProg" class="auprog" hidden>
+        <div class="auh"><b id="auStep" role="status">準備中</b><span id="auEta"></span></div>
+        <div class="bar"><i id="auBar"></i></div>
+        <div class="auf"><span id="auPct">0%</span><button class="btn sm ghost" id="auStop">停止</button></div>
+        <div class="autip" id="auTip" hidden><p id="auTipTxt"></p><div class="btns" id="auTipBtns"></div></div>
+        <div class="aulines" id="auLines" hidden></div>
+      </div>
+      <div id="auIdle" class="sec">
+        <h3>一鍵成片</h3>
+        <p class="note">選一支口播影片就自動開始：上字幕、剪掉停頓、放標題、模板和音樂，完成後直接播放。剪掉的地方都能一項一項還原。</p>
+        <p class="warn" id="auIdleNote" hidden></p>
+        <div class="btns"><button class="btn pri" id="auPick">選擇影片</button><button class="btn pri" id="auGo" hidden>開始一鍵成片</button><button class="btn ghost" id="auAdv">進階模式（一步一步確認）</button></div>
+      </div>
+      <div id="auDone" hidden>
+        <div class="auget"><button class="btn pri" id="auGet">下載成片</button><div><b id="auLen"></b><small id="auGetInfo"></small></div></div>
+        <ul class="aunotes" id="auNotes" hidden></ul>
+        <div class="sec"><h3>標題 <small>取自影片裡說的話，可以改</small></h3><input class="inp" id="auTitle" maxlength="40" aria-label="標題"><div class="chips wrap" id="auTitles" style="margin-top:8px"></div></div>
+        <div class="sec"><h3>模板 <button class="btn sm ghost" id="auMoreTpl">看全部</button></h3><div class="tpls aut" id="auTpls"></div></div>
+        <div class="sec"><h3>音樂</h3><div class="chips wrap" id="auMusic"></div></div>
+        <div class="sec"><h3>剪掉了什麼 <small id="auCutH"></small></h3><div class="cutl" id="auCuts"></div><div class="btns" id="auCutBtns"><button class="btn sm ghost" id="auCutNone">全部還原</button><button class="btn sm ghost" id="auCutAll">全部剪掉</button></div></div>
+        <div class="btns sec"><button class="btn sm" id="auPlay">從頭播放</button><button class="btn sm" id="auAgain">重新一鍵成片</button><button class="btn sm ghost" id="auAdv2">進階模式</button></div>
+      </div>
+    </div>
+
     <!-- 片段 -->
     <div data-p="clips">
       <div class="sec">
@@ -107,19 +137,26 @@
       <div class="chips" id="tplCats" style="margin-bottom:10px"></div>
       <div class="tplundo" id="tplUndo" hidden><span>已套用「<span id="tplUndoName"></span>」</span><button class="btn sm ghost" id="tplUndoBtn">↶ 復原套用</button></div>
       <div class="tpls" id="tpls"></div>
-      <p class="note" style="margin-top:12px">套用後可到「字幕」「文字」「濾鏡」「片段」分頁個別微調。標題範例文字請改成你自己的內容。</p>
+      <p class="note" style="margin-top:12px">套用後可到「字幕」「文字」「濾鏡」「片段」分頁個別微調。縮圖上的標題只是示意，不會出現在你的影片裡。</p>
     </div>
 
     <!-- 字幕 -->
     <div data-p="sub" hidden>
       <div class="sec">
-        <h3>自動辨識字幕 <small>AI 在你手機上執行，聲音不上傳</small></h3>
+        <h3>自動辨識字幕</h3>
+        <div class="seg" role="group" aria-label="字幕辨識方式"><button data-asrmode="cloud" aria-pressed="true">雲端快速辨識</button><button data-asrmode="local" aria-pressed="false">本機隱私模式</button></div>
+        <p class="note asrnote" id="asrModeNote" style="margin:6px 0"></p>
         <div class="chips" id="asrModels"></div>
         <textarea id="asrWords" rows="2" style="margin-top:8px" placeholder="常用詞（建議填）：你的名字、地名、專業術語，用逗號分隔。例：Simon、竹北、預售屋、高鐵特區&#10;會幫助辨識，並自動把同音錯字改成這些詞。"></textarea>
         <div class="btns"><button class="btn sm pri" id="asrBtn">開始辨識</button></div>
         <div id="asrStat" class="note" style="margin-top:6px"></div>
         <div class="bar" id="asrBarW" hidden><i id="asrBar"></i></div>
         <p class="note" id="asrNote" style="margin-top:4px"></p>
+        <details class="lex"><summary>房產、財經詞庫 <small>辨識時參考，也用來改正同音錯字</small></summary>
+          <label for="lex_house">房產</label><textarea id="lex_house" rows="3"></textarea>
+          <label for="lex_finance">財經</label><textarea id="lex_finance" rows="3"></textarea>
+          <div class="btns"><button class="btn sm ghost" id="lexReset">還原內建詞庫</button></div>
+        </details>
       </div>
       <div class="sec">
         <h3>字幕樣式</h3>
@@ -220,8 +257,8 @@
     <!-- 文字 -->
     <div data-p="title" hidden>
       <div class="sec">
-        <h3>大標題 <small>開頭吸睛用，可換行；*星號* 變重點色</small></h3>
-        <textarea id="titleText" rows="2" placeholder="例：新竹三房*開箱*"></textarea>
+        <h3>大標題 <small>可換行；*星號* 包住的字變重點色</small></h3>
+        <textarea id="titleText" rows="2" placeholder="輸入標題；一鍵成片會依影片裡說的話自動填"></textarea>
       </div>
       <div class="sec"><h3>標題樣式</h3><div class="chips" id="titleStyles"></div></div>
       <div class="sec">
@@ -266,10 +303,11 @@
         <div class="row"><label>色溫</label><input type="range" id="adjT" min="-1" max="1" step="0.01"><output id="adjTO"></output></div>
       </div>
     </div>
-    <p class="foot"><a href="../">Houlala</a>・<a href="../terms/">服務條款</a>・<a href="../privacy/">隱私權</a>・影片不會上傳到任何伺服器</p>
+    <p class="foot"><a href="../">Houlala</a>・<a href="../terms/">服務條款</a>・<a href="../privacy/">隱私權</a>・影片不上傳</p>
   </section>
 
   <nav class="tabs" id="tabs">
+    <button class="tab" data-t="auto"><svg viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>成片</button>
     <button class="tab on" data-t="clips"><svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="8" height="12" rx="1.5"/><rect x="13.5" y="6" width="8" height="12" rx="1.5"/><path d="M10.5 12h3"/></svg>片段</button>
     <button class="tab" data-t="tpl"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>模板</button>
     <button class="tab" data-t="trans"><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="9" height="14" rx="1.5"/><path d="M14 5l3 3.5-2 3 3 3-2 4.5h4.5V5z"/></svg>轉場</button>
@@ -287,10 +325,16 @@
   <div class="sheet">
     <div id="expRun">
       <h3>正在匯出…</h3>
-      <p class="note">匯出是即時錄製，請保持這個畫面開著、不要切到其他 App 或鎖定螢幕。</p>
+      <p class="note" id="expNote"></p>
       <div class="bar"><i id="expBar"></i></div>
       <p class="note" id="expTxt">準備中</p>
-      <div class="btns"><button class="btn ghost" id="expCancel">取消</button></div>
+      <div class="autip" id="expSlow" hidden><p id="expSlowTxt"></p><div class="btns"><button class="btn sm" id="exp720">改用 720p</button></div></div>
+      <div class="btns"><button class="btn" id="expHide">在背景繼續</button><button class="btn ghost" id="expCancel">取消</button></div>
+    </div>
+    <div id="expAsk" hidden>
+      <h3>這支影片要用即時錄製</h3>
+      <p class="note" id="expAskTxt"></p>
+      <div class="btns"><button class="btn pri" id="expGo">開始錄製</button><button class="btn ghost" id="expAskNo">先不要</button></div>
     </div>
     <div id="expDone" hidden>
       <h3>匯出完成 🎉</h3>
@@ -313,6 +357,12 @@
 <script src="media.js?v=8"></script>
 <script src="templates.js?v=1"></script>
 <script src="project.js?v=1"></script>
-<script src="app.js?v=16"></script>
+<script src="glfx.js?v=1"></script>
+<script src="asr-audio.js?v=1"></script>
+<script src="text.js?v=1"></script>
+<script src="talk.js?v=1"></script>
+<script src="asr-engine.js?v=1"></script>
+<script src="app.js?v=17"></script>
+<script src="auto.js?v=1"></script>
 </body>
 </html>

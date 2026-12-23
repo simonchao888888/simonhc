@@ -1,5 +1,5 @@
 /* 影片逐格解碼：MP4／MOV 用 mp4box 讀取樣本、WebCodecs VideoDecoder 解碼（不依賴 <video>，可精準取得每一格、比即時快）
-   用法：const v = await HLVD.open(file); for await (const f of HLVD.frames(v, from, to)) { ...; f.close(); } */
+   用法：const v = await HLVD.open(file); for await (const f of HLVD.frames(v, [[起, 訖], …])) { ...; f.close(); } */
 'use strict';
 (() => {
 const G = typeof window !== 'undefined' ? window : globalThis;
@@ -60,46 +60,60 @@ async function open(file) {
   const rot = rotationOf(track);
   return { file, config, samples, rot, shift, codec: track.codec, width: config.codedWidth, height: config.codedHeight, displayW: rot % 180 ? config.codedHeight : config.codedWidth, displayH: rot % 180 ? config.codedWidth : config.codedHeight };
 }
-/* 依序產生來源時間 from～to 之間的畫面（VideoFrame，timestamp 為微秒）。呼叫端負責 close()。 */
-async function* frames(v, from, to) {
-  const S = v.samples; if (!S.length) return;
-  // 從 from 之前最近的關鍵格開始解碼（依解碼順序）
-  let first = 0; for (let i = 0; i < S.length; i++) { if (S[i].key && S[i].cts <= from + 1e-4) first = i; if (S[i].cts > from) break; }
-  let last = S.length - 1; for (let i = first; i < S.length; i++) { if (S[i].cts > to + .5) { last = i; break; } }
-  const queue = [], waiters = []; let done = false, error = null;
-  const push = (f) => { if (waiters.length) waiters.shift()(f); else queue.push(f); };
-  const dec = new VideoDecoder({ output: (f) => push(f), error: (e) => { error = e; push(null); } });
+/* 依序產生保留區間 ranges=[[起,訖],…]（來源秒數、由小到大）裡的畫面（VideoFrame，timestamp 為微秒）。呼叫端負責 close()。
+   剪掉的部分若包含完整的關鍵格區段就直接跳過不解碼；短的空隙一路解碼過去比重新定位快 */
+function plan(S, ranges) {
+  const keys = []; for (let i = 0; i < S.length; i++) if (S[i].key) keys.push(i); if (!keys.length) return [];
+  const out = [];
+  for (const [from, to] of ranges) {
+    let k = 0; while (k + 1 < keys.length && S[keys[k + 1]].cts <= from + 1e-4) k++;
+    const first = keys[k]; let last = S.length - 1; for (let i = first; i < S.length; i++) if (S[i].cts > to + .5) { last = i; break; }
+    const l = out[out.length - 1];
+    if (l && first <= l[1] + 40) l[1] = Math.max(l[1], last); else out.push([first, last]);
+  }
+  return out;
+}
+async function* frames(v, ranges, to0) {
+  const S = v.samples; if (!S.length) return; if (typeof ranges === 'number') ranges = [[ranges, to0]];
+  const runs = plan(S, ranges), end = ranges[ranges.length - 1][1], AHEAD = v.ahead || 6;
+  const queue = []; let done = false, error = null, ended = false, wake = null, gate = null;
+  const notify = () => { if (wake) { const w = wake; wake = null; w(); } }, open = () => { if (gate) { const g = gate; gate = null; g(); } };
+  const dec = new VideoDecoder({ output: (f) => { if (done) { f.close(); return; } queue.push(f); notify(); }, error: (e) => { error = e; notify(); open(); } });
+  const evt = 'ondequeue' in dec; if (evt) dec.addEventListener('dequeue', open);
   dec.configure(v.config);
+  const full = () => !done && !error && (dec.decodeQueueSize > 12 || queue.length > AHEAD);
+  const room = () => new Promise((r) => { gate = r; if (!evt) setTimeout(open, 4); });
   const feeder = (async () => {
     try {
-      for (let i = first; i <= last; ) {
-        // 一次讀一批連續樣本，減少讀檔次數
-        let j = i, lo = S[i].off, hi = S[i].off + S[i].size;
-        while (j + 1 <= last && j - i < 60 && S[j + 1].off >= lo && S[j + 1].off + S[j + 1].size - lo < 16 << 20) { j++; hi = Math.max(hi, S[j].off + S[j].size); lo = Math.min(lo, S[j].off); }
-        const buf = new Uint8Array(await v.file.slice(lo, hi).arrayBuffer());
-        for (let k = i; k <= j; k++) {
-          while (dec.decodeQueueSize > 12 || queue.length > 6) await new Promise((r) => setTimeout(r, 4));
-          if (error || done) return;
-          const s = S[k];
-          dec.decode(new EncodedVideoChunk({ type: s.key ? 'key' : 'delta', timestamp: Math.round(s.cts * 1e6), duration: Math.round(s.dur * 1e6), data: buf.subarray(s.off - lo, s.off - lo + s.size) }));
+      for (const [n, [first, last]] of runs.entries()) {
+        if (n) await dec.flush(); // 跳過一大段：先把前面的畫面收完，再從關鍵格開始
+        for (let i = first; i <= last && !done && !error;) {
+          // 一次讀一批連續樣本，減少讀檔次數
+          let j = i, lo = S[i].off, hi = S[i].off + S[i].size;
+          while (j + 1 <= last && j - i < 90 && S[j + 1].off >= lo && S[j + 1].off + S[j + 1].size - lo < 12 << 20) { j++; hi = Math.max(hi, S[j].off + S[j].size); }
+          const buf = new Uint8Array(await v.file.slice(lo, hi).arrayBuffer());
+          for (let k = i; k <= j; k++) {
+            while (full()) await room();
+            if (error || done) return;
+            const s = S[k];
+            dec.decode(new EncodedVideoChunk({ type: s.key ? 'key' : 'delta', timestamp: Math.round(s.cts * 1e6), duration: Math.round(s.dur * 1e6), data: buf.subarray(s.off - lo, s.off - lo + s.size) }));
+          }
+          i = j + 1;
         }
-        i = j + 1;
       }
-      await dec.flush();
+      if (!done && !error) await dec.flush();
     } catch (e) { error = error || e; }
-    push(null);
+    ended = true; notify();
   })();
   try {
     while (true) {
-      const f = queue.length ? queue.shift() : await new Promise((r) => waiters.push(r));
-      if (!f) { if (error) throw error; break; }
-      const t = f.timestamp / 1e6;
-      if (t > to + .25) { f.close(); break; }
+      if (!queue.length) { if (error) throw error; if (ended) break; await new Promise((r) => { wake = r; }); continue; }
+      const f = queue.shift(); if (queue.length <= AHEAD >> 1) open();
+      if (f.timestamp / 1e6 > end + .25) { f.close(); break; }
       yield f;
     }
   } finally {
-    done = true;
-    while (queue.length) { const f = queue.shift(); if (f) f.close(); }
+    done = true; open(); while (queue.length) queue.shift().close();
     try { if (dec.state !== 'closed') dec.close(); } catch (e) {}
     await feeder.catch(() => {});
   }
@@ -112,5 +126,5 @@ function oriented(v, frame, canvas) {
   c.translate(w / 2, h / 2); c.rotate(v.rot * Math.PI / 180); c.drawImage(frame, -v.width / 2, -v.height / 2, v.width, v.height); c.setTransform(1, 0, 0, 1, 0, 0);
   return canvas;
 }
-G.HLVD = { open, frames, oriented, parse, editShift };
+G.HLVD = { open, frames, plan, oriented, parse, editShift };
 })();

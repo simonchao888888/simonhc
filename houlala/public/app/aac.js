@@ -7,19 +7,21 @@ function aacCfg(track) {
   let obj = +m[1], rate = track.audio?.sample_rate || track.timescale, ch = track.audio?.channel_count || 2;
   if (obj === 5 || obj === 29) { obj = 2; rate = rate / 2; } // HE-AAC：以 LC 核心取樣率包裝，解碼器會自動還原
   const fi = FREQ.indexOf(rate); if (fi < 0 || obj < 1 || obj > 4) return null;
-  return { prof: obj - 1, fi, ch: Math.min(7, Math.max(1, ch)) };
+  return { prof: obj - 1, fi, rate, ch: Math.min(7, Math.max(1, ch)) };
 }
 function adts(len, c) {
   const L = len + 7, h = new Uint8Array(7);
   h[0] = 0xFF; h[1] = 0xF1; h[2] = (c.prof << 6) | (c.fi << 2) | (c.ch >> 2); h[3] = ((c.ch & 3) << 6) | (L >> 11);
   h[4] = (L >> 3) & 0xFF; h[5] = ((L & 7) << 5) | 0x1F; h[6] = 0xFC; return h;
 }
+/* 分成每塊約 chunkSec 秒。t0：這塊聲音的起點；pre：解碼後開頭要丟掉的秒數（前兩格是暖身用，避免塊與塊之間有缺口） */
 const pack = (frames, cfg, chunkSec) => {
-  const out = []; let i = 0;
+  const out = [], FD = 1024 / cfg.rate; let i = 0;
   while (i < frames.length) {
-    const t0 = frames[i].t, parts = [];
-    while (i < frames.length && frames[i].t - t0 < chunkSec) { parts.push(adts(frames[i].d.length, cfg), frames[i].d); i++; }
-    out.push({ t0, blob: new Blob(parts, { type: 'audio/aac' }) });
+    const t0 = frames[i].t, parts = [], n = Math.min(i, 2); let k = i;
+    for (let j = i - n; j < i; j++) parts.push(adts(frames[j].d.length, cfg), frames[j].d);
+    while (k < frames.length && frames[k].t - t0 < chunkSec) { parts.push(adts(frames[k].d.length, cfg), frames[k].d); k++; }
+    out.push({ t0, pre: n * FD, dur: (k - i) * FD, blob: new Blob(parts, { type: 'audio/aac' }) }); i = k;
   }
   return out;
 };

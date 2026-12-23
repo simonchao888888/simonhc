@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
 const load = (f) => vm.runInThisContext(fs.readFileSync(new URL('../public/app/' + f, import.meta.url), 'utf8'));
-load('text.js'); globalThis.window = globalThis; globalThis.self = globalThis; load('vendor/pinyin-pro.min.js');
+load('text.js'); load('talk.js'); globalThis.window = globalThis; globalThis.self = globalThis; load('vendor/pinyin-pro.min.js');
 const T = globalThis.HLT, P = globalThis.pinyinPro;
 const even = (t, s = 0, d = .2) => [...t].map((c, i) => [c, s + i * d, s + (i + 1) * d]);
 
@@ -16,6 +16,7 @@ test('半形標點改全形，數字與英文中間的保留', () => {
 test('跨詞的小數點不會被當成句號', () => {
   const cs = T.toChars([['大概是', 0, .6], ['2', .6, .8], ['.5', .8, 1.1], ['%.', 1.1, 1.3], ['如果', 1.5, 1.9]]);
   assert.deepEqual(T.lines(cs).map((x) => x.text), ['大概是2.5%', '如果']);
+  assert.deepEqual(T.lines(T.toChars([['大概是', 0, .6], ['2.', .6, .9], [' 5%。', .9, 1.3]])).map((x) => x.text), ['大概是2.5%']);
 });
 test('分行：每行最多 14 個字、不把詞切開、句號與逗號不顯示', () => {
   const cs = T.toChars([...even('第一個案例在竹北是一間三房兩廳的中古屋，總價一千兩百八十萬。')]);
@@ -51,4 +52,21 @@ test('同音校正：錯字換回詞庫，常用詞不誤傷', () => {
 test('坪數：數字後面的平改成坪', () => {
   assert.equal(T.fixPing('一平八十元，三十五平的房子，35平'), '一坪八十元，三十五坪的房子，35坪');
   assert.equal(T.fixPing('十平方公尺，一平均就知道，三平米'), '十平方公尺，一平均就知道，三平米');
+});
+
+const subs = (arr) => { let t = 0; return arr.map((x, i) => { const [text, gap = .2] = [].concat(x), p = /[，。]$/.test(text) ? text.slice(-1) : '', tx = text.replace(/[，。]$/, ''), s = t, e = t + tx.length * .2; t = e + gap; return { id: 's' + i, clip: 'a', s, e, text: tx, p }; }); };
+test('字幕行合併成完整句：同一句被拆成兩行也接得回來', () => {
+  const s = T.sentences(subs(['如果你手上有一筆錢，', '現在到底該不該買房？', ['大家好，', .3], '我是主持人。']));
+  assert.deepEqual(s.map((x) => x.text), ['如果你手上有一筆錢，現在到底該不該買房？', '大家好，我是主持人。']); assert.equal(s[0].subs.length, 2);
+});
+test('標題只用逐字稿說過的話、最多 14 個字、不拿開場白和請訂閱當標題', () => {
+  const list = ['大家好，我是火辣辣的主持人。', '利率上升的時候，現金流比房價更重要。', '現在的房貸利率，大概是2.5%。', '第三個重點是貸款的成數。', '記得按讚、訂閱、開啟小鈴鐺。'], all = list.join('');
+  const t = T.titles(T.sentences(subs(list)), T.LEX.finance); assert.ok(t.length >= 1 && t.length <= 3); assert.equal(t[0], '現金流比房價更重要');
+  for (const x of t) { assert.ok(all.includes(x), x); assert.ok([...x].length <= 14); assert.ok(!/大家好|訂閱|主持人/.test(x)); }
+  assert.deepEqual(T.titles([], []), []);
+});
+test('主題判斷：財經口播不會套成房產開箱，拿不準就用知識口播', () => {
+  assert.equal(T.topic('最近的金融動盪對房市有什麼影響，利率上升，房貸和現金流，竹北三房兩廳的中古屋，租金報酬率'), 'finance');
+  assert.equal(T.topic('一進門就是客廳，旁邊是廚房和中島，主臥採光好，公設比三成，管理費一坪八十元'), 'house');
+  assert.equal(T.topic('今天想跟你聊聊怎麼跟小孩溝通'), 'talk'); assert.equal(T.topic(''), 'talk');
 });

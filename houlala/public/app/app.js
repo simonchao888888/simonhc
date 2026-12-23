@@ -1,4 +1,4 @@
-/* Houlala 剪輯器：全部在瀏覽器內處理（Canvas 繪製＋MediaRecorder 錄製＋Whisper 語音辨識），影片不上傳 */
+/* Houlala 剪輯器：畫面全部在瀏覽器內處理（Canvas 繪製＋WebCodecs 匯出），影片不上傳；字幕辨識預設只把聲音送雲端，也可選本機模式 */
 'use strict';
 (() => {
 const $ = (s) => document.querySelector(s);
@@ -7,8 +7,9 @@ const FONT = '"Noto Sans TC","PingFang TC","Heiti TC","Microsoft JhengHei",sans-
 const SERIF = '"Noto Serif TC","Songti TC","PMingLiU",serif';
 const uid = () => Math.random().toString(36).slice(2, 9);
 
-const cv = $('#cv'), ctx = cv.getContext('2d');
-const work = document.createElement('canvas'), wctx = work.getContext('2d', { willReadFrequently: true });
+// 畫布與下面的播放狀態用 let：匯出工作有自己的一份，畫每一格時才暫時對調（見 swap），所以可以一邊預覽一邊匯出
+let cv = $('#cv'), ctx = cv.getContext('2d');
+let work = null, wctx = null;
 const tiny = document.createElement('canvas'), tctx = tiny.getContext('2d');
 const bgc = document.createElement('canvas'), bgctx = bgc.getContext('2d');
 const soft = document.createElement('canvas'), sctx = soft.getContext('2d');
@@ -18,9 +19,15 @@ const FILTER_OK = (() => {
   try {
     const c = document.createElement('canvas'); c.width = c.height = 2;
     const x = c.getContext('2d'); x.filter = 'grayscale(1)'; x.fillStyle = '#f00'; x.fillRect(0, 0, 2, 2);
-    const d = x.getImageData(0, 0, 1, 1).data; return Math.abs(d[0] - d[1]) < 12;
+    const d = x.getImageData(0, 0, 1, 1).data; return Math.abs(d[0] - d[1]) < 12 && !/[?&]nofilter=1/.test(location.search);
   } catch (e) { return false; }
 })();
+
+// 影片畫面的工作畫布：需要逐點讀回像素（智慧填補浮水印、沒有顯示卡濾鏡）時用 CPU 畫布，其他時候用 GPU 畫布，快很多
+const useGL = () => !FILTER_OK && !!window.HLGL && HLGL.ok();
+const needRead = (o) => o.wms.some((b) => b.mode === 'fill') || (!FILTER_OK && !useGL());
+function newWork(read) { work = document.createElement('canvas'); work._read = read; wctx = work.getContext('2d', read ? { willReadFrequently: true } : undefined); }
+newWork(false);
 
 // ---------- 預設資料 ----------
 const FILTERS = {
@@ -85,21 +92,23 @@ function needProOld(why) { HL.upgrade(HL.payOff() ? String(why).replace(/升級�
 
 // ---------- 狀態 ----------
 const DEF = () => ({
-  aspect: '9:16', fit: 'blur', posX: 0, posY: 0, q: 720, speed: 1, mute: false, trans: 'none',
-  tpl: 'none', filter: 'none', adj: { b: 1, c: 1, s: 1, t: 0 }, beauty: { smooth: 0, white: 0 }, fx: fxOf(), accent: '#FFD400', label: '',
+  aspect: '9:16', fit: 'blur', posX: 0, posY: 0, q: 1080, speed: 1, mute: false, trans: 'none',
+  tpl: 'none', qPicked: false, filter: 'none', adj: { b: 1, c: 1, s: 1, t: 0 }, beauty: { smooth: 0, white: 0 }, fx: fxOf(), accent: '#FFD400', label: '',
   title: { text: '', style: 'box', dur: 0, y: .14, size: 1, sticker: '' },
   sub: { style: 'classic', y: .76, size: 1 }, subs: [], wms: [], gapMin: .6, model: 'base', modelPicked: false, asrWords: '',
   transSfx: true, orig: 1, sfxVol: .9, sfx: [],
   music: { id: '', name: '', vol: .45, offset: 0, loop: true, fade: true },
-  outro: { on: false, tpl: 'yt', dur: 5, name: '', sub: '', photo: '', sfx: true },
+  outro: { on: false, tpl: 'yt', dur: 5, name: '', sub: '', photo: '', sfx: true }, auto: null,
 });
 function normS(o, keepFiles) { // 讀回儲存的設定時補齊欄位、轉換舊版設定
   const d = DEF(), r = Object.assign(d, o);
   r.fx = Object.assign(fxOf(), o.fx); r.adj = Object.assign(DEF().adj, o.adj); r.beauty = Object.assign(DEF().beauty, o.beauty);
   r.music = Object.assign(DEF().music, o.music); r.outro = Object.assign(DEF().outro, o.outro); r.sub = Object.assign(DEF().sub, o.sub); r.title = Object.assign(DEF().title, o.title);
   if (!TRANS[r.trans]) r.trans = r.trans === 'fade' ? 'black' : 'none';
+  if (TEMPLATES.some((t) => t.sample && t.sample === r.title.text)) r.title.text = ''; // 舊專案裡的模板範例標題不能出現在成片
   if (r.music.id === 'file' && !keepFiles) r.music.id = '';
   if (!MODELS[r.model] || !r.modelPicked) r.model = 'base'; // 匯入的音樂重新整理後要重新匯入
+  if (!r.qPicked) r.q = 1080; // 沒有自己選過畫質就用 1080p（這台裝置太慢時會建議 720p）
   if (!keepFiles) r.sfx = (r.sfx || []).filter((x) => !String(x.k).startsWith('file:'));
   return r;
 }
@@ -111,8 +120,8 @@ let active = vids[0], pos = 0, playing = false, curSeg = 0, switching = false, s
 let actx = null, spk = null, adest = null, vidGain = null, musicGain = null, sfxGain = null;
 let vtotal = 0, inOutro = false, outroClock = 0, outroPos0 = 0, outroBg = null, outroImg = null, stopAt = null, sfxLast = 0;
 let musicBuf = null, musicSrc = null, musicT0 = 0, musicOff0 = 0;
-const transCache = new Map(), sfxBufs = new Map();
-const baseC = document.createElement('canvas'), bctx = baseC.getContext('2d');
+let transCache = new Map(); const sfxBufs = new Map();
+let baseC = document.createElement('canvas'), bctx = baseC.getContext('2d');
 function copyCanvas(src) { const c = document.createElement('canvas'); c.width = src.width; c.height = src.height; c.getContext('2d').drawImage(src, 0, 0); return c; }
 
 // ---------- 小工具 ----------
@@ -125,32 +134,35 @@ const projKey = () => 'hl:p:' + clips.map((c) => c.key).join('|');
 let saveT = 0;
 function save(noHist) {
   dirty = true; lastWorkKey = '';
-  if (!noHist) histPush(); persistSoon();
+  if (!noHist) histPush(); persistSoon(); bgSoon(); jobUI(null);
   clearTimeout(saveT); saveT = setTimeout(() => {
     try {
-      const st = { ...S, subs: undefined, wms: undefined };
+      const st = { ...S, subs: undefined, wms: undefined, title: { ...S.title, text: '' }, label: '', auto: undefined, asrWords: S.asrWords };
       localStorage.setItem('hl:style', JSON.stringify(st));
       if (clips.length) localStorage.setItem(projKey(), JSON.stringify({ S, clips: clips.map((c) => ({ id: c.id, key: c.key, in: c.in, out: c.out, cuts: c.cuts })) }));
     } catch (e) {}
   }, 400);
 }
-function ensureFont(text) { if (!document.fonts || !text) return; Promise.all([document.fonts.load('900 40px "Noto Sans TC"', text), document.fonts.load('700 40px "Noto Serif TC"', text)]).then(() => (dirty = true)).catch(() => {}); }
+function ensureFont(text) { if (!document.fonts || !text) return Promise.resolve(); return Promise.all([document.fonts.load('900 40px "Noto Sans TC"', text), document.fonts.load('700 40px "Noto Serif TC"', text)]).then(() => { mcache.clear(); dirty = true; }).catch(() => {}); }
+document.fonts?.addEventListener?.('loadingdone', () => { mcache.clear(); dirty = true; });
 function rr(c, x, y, w, h, r) { r = Math.min(r, w / 2, h / 2); c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
 
 // ---------- 時間軸（多段＋剪掉的部分）----------
-function kept(c) {
-  const cuts = [...c.cuts, ...S.subs.filter((x) => x.clip === c.id && x.del)].map((x) => [Math.max(c.in, x.s), Math.min(c.out, x.e)]).filter(([a, b]) => b - a > .02).sort((a, b) => a[0] - b[0]);
+function kept(c, o = S) {
+  const cuts = [...c.cuts.filter((x) => !x.off), ...o.subs.filter((x) => x.clip === c.id && x.del)].map((x) => [Math.max(c.in, x.s), Math.min(c.out, x.e)]).filter(([a, b]) => b - a > .02).sort((a, b) => a[0] - b[0]);
   const out = []; let cur = c.in;
   for (const [a, b] of cuts) { if (a > cur + .05) out.push([cur, a]); cur = Math.max(cur, b); }
   if (c.out > cur + .05) out.push([cur, c.out]);
   return out;
 }
-const outroLen = () => (S.outro.on ? S.outro.dur * S.speed : 0);
+function timeline(cl, o) {
+  const segs = [], bounds = []; let t = 0, prev = null;
+  for (const c of cl) for (const [s, e] of kept(c, o)) { if (prev && prev !== c) bounds.push(t); segs.push({ c, s, e, t0: t }); t += e - s; prev = c; }
+  if (o.outro.on && t > 0) bounds.push(t);
+  return { segs, bounds, vtotal: t, total: t + (t > 0 && o.outro.on ? o.outro.dur * o.speed : 0) };
+}
 function rebuild() {
-  segs = []; bounds = []; let t = 0, prev = null;
-  for (const c of clips) for (const [s, e] of kept(c)) { if (prev && prev !== c) bounds.push(t); segs.push({ c, s, e, t0: t }); t += e - s; prev = c; }
-  vtotal = t; if (S.outro.on && t > 0) bounds.push(t);
-  total = t + (t > 0 ? outroLen() : 0);
+  ({ segs, bounds, vtotal, total } = timeline(clips, S));
   for (const k of [...transCache.keys()]) if (!bounds.some((b) => b.toFixed(2) === k)) transCache.delete(k);
   outroBg = null; pos = clamp(pos, 0, Math.max(0, total - .01));
   drawStrip(); updateMarks(); updateTimeline(); dirty = true;
@@ -182,9 +194,11 @@ function waitSeek(v, t) {
 }
 function setWork() {
   const c = curClip(); if (!c) return;
-  const cap = FILTER_OK ? 1280 : 960, sc = Math.min(1, cap / Math.max(c.vw, c.vh));
-  const w = Math.round(c.vw * sc) & ~1, h = Math.round(c.vh * sc) & ~1;
-  if (work.width !== w || work.height !== h) { work.width = w; work.height = h; if (tab === 'wm') setCanvasSize(); }
+  // 預覽最多 1280；匯出時先把來源縮到輸出尺寸再加效果（4K 不會整張處理）
+  const cap = exporting ? Math.max(cv.width, cv.height) : FILTER_OK || useGL() ? 1280 : 960, sc = Math.min(1, cap / Math.max(c.vw, c.vh));
+  const w = Math.round(c.vw * sc) & ~1, h = Math.round(c.vh * sc) & ~1, rd = needRead(S);
+  if (work._read !== rd) { newWork(rd); lastWorkKey = ''; }
+  if (work.width !== w || work.height !== h) { work.width = w; work.height = h; if (tab === 'wm' && !exporting) setCanvasSize(); }
 }
 const isOutroAt = (T) => S.outro.on && vtotal > 0 && T >= vtotal - .001;
 async function seek(T) {
@@ -264,6 +278,13 @@ function togglePlay() {
   if (!playing) { unlock(); playing = true; setPlayIco(true); if (pos >= total - .05) pos = 0; seek(pos); }
   else stopPlay();
 }
+async function startPreview() {
+  if (!segs.length || exporting) return; ensureAudio(); playing = true; setPlayIco(true); pos = 0; await seek(0); await new Promise((r) => setTimeout(r, 350));
+  const mute = (on) => { vids.forEach((v) => (v.muted = on)); $('#sndBtn').hidden = !on; };
+  if (playing && active.paused && !inOutro) { mute(true); try { await active.play(); } catch (e) { stopPlay(); mute(false); return; } }
+  else if (actx && actx.state === 'suspended') $('#sndBtn').hidden = false;
+}
+$('#sndBtn').addEventListener('click', (e) => { e.stopPropagation(); $('#sndBtn').hidden = true; vids.forEach((v) => (v.muted = false)); ensureAudio(); if (playing) { active.play().catch(() => {}); musicStart(); } else togglePlay(); });
 function playRange(from, to) { if (!segs.length || exporting) return; ensureAudio(); unlock(); playing = true; setPlayIco(true); stopAt = to; seek(Math.max(0, from)); }
 function setPlayIco(on) { $('#playIco').innerHTML = on ? '<rect x="3.5" y="2.5" width="3" height="11" rx="1" fill="currentColor"/><rect x="9.5" y="2.5" width="3" height="11" rx="1" fill="currentColor"/>' : '<path d="M4 2.5v11l9-5.5z" fill="currentColor"/>'; }
 
@@ -333,11 +354,17 @@ function pixelColor(img, f, a) {
   }
   return true;
 }
-function colorDraw(tc, source, w, h, f, a, raw) {
-  const plain = f === FILTERS.none && a.b === 1 && a.c === 1 && a.s === 1;
-  if (raw || plain) tc.drawImage(source, 0, 0, w, h);
-  else if (FILTER_OK) { tc.filter = cssFilter(f, a); tc.drawImage(source, 0, 0, w, h); tc.filter = 'none'; }
-  else { tc.drawImage(source, 0, 0, w, h); const img = tc.getImageData(0, 0, w, h); if (pixelColor(img, f, a)) tc.putImageData(img, 0, 0); }
+// rot：匯出時直接拿解碼後的畫面，iPhone 直式影片的原始資料是橫的，要轉正
+function blit(tc, src, w, h, rot) {
+  if (!rot) { tc.drawImage(src, 0, 0, w, h); return; }
+  tc.save(); tc.translate(w / 2, h / 2); tc.rotate(rot * Math.PI / 180); if (rot % 180) tc.drawImage(src, -h / 2, -w / 2, h, w); else tc.drawImage(src, -w / 2, -h / 2, w, h); tc.restore();
+}
+function colorDraw(tc, source, w, h, f, a, raw, rot = 0) {
+  const plain = f === FILTERS.none && a.b === 1 && a.c === 1 && a.s === 1; let g;
+  if (raw || plain) blit(tc, source, w, h, rot);
+  else if (FILTER_OK) { tc.filter = cssFilter(f, a); blit(tc, source, w, h, rot); tc.filter = 'none'; }
+  else if (useGL() && (g = HLGL.draw(source, w, h, { b: (f.b || 1) * a.b, c: (f.c || 1) * a.c, s: (f.s ?? 1) * a.s, sep: f.sep || 0 }, rot))) tc.drawImage(g, 0, 0, w, h);
+  else { blit(tc, source, w, h, rot); const img = tc.getImageData(0, 0, w, h); if (pixelColor(img, f, a)) tc.putImageData(img, 0, 0); }
   if (raw) return;
   tc.globalCompositeOperation = 'soft-light';
   if (f.tint) { tc.fillStyle = f.tint; tc.fillRect(0, 0, w, h); }
@@ -446,14 +473,14 @@ function drawText(c, str, o) {
 }
 
 // ---------- 版面 ----------
-function outSize() {
-  const c0 = clips[0], q = S.q, a = ASPECTS[S.aspect] || [c0?.vw || 9, c0?.vh || 16];
+function outSize(q = S.q) {
+  const c0 = clips[0], a = ASPECTS[S.aspect] || [c0?.vw || 9, c0?.vh || 16];
   let w, h; if (a[0] <= a[1]) { w = q; h = Math.round(q * a[1] / a[0]); } else { h = q; w = Math.round(q * a[0] / a[1]); }
   return [w & ~1, h & ~1];
 }
 function setCanvasSize() {
   let w, h;
-  if (tab === 'wm' && !exporting && segs.length) { w = work.width || 720; h = work.height || 1280; } else [w, h] = outSize();
+  if (tab === 'wm' && !exporting && segs.length) { w = work.width || 720; h = work.height || 1280; } else [w, h] = outSize(exporting ? S.q : Math.min(S.q, IS_MOBILE ? 720 : 1080));
   if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
   fitCanvasCss(); dirty = true;
 }
@@ -478,14 +505,14 @@ const today = (() => { const d = new Date(); return `'${String(d.getFullYear()).
 // ---------- 繪製 ----------
 let lastWorkKey = '', lastWorkT = -1, lastWorkV = null;
 function drawWork() {
-  const v = frameOverride || active; if (!v || (!frameOverride && v.readyState < 2) || !work.width) return;
+  const v = frameOverride ? frameOverride.img : active; if (!v || (!frameOverride && v.readyState < 2) || !work.width) return;
   const t = frameOverride ? -1 : v.currentTime, key = JSON.stringify([S.filter, S.adj, S.beauty, S.wms, compareRaw, work.width]);
   if (t === lastWorkT && v === lastWorkV && key === lastWorkKey) return;
   lastWorkT = t; lastWorkV = v; lastWorkKey = key;
   const W = work.width, H = work.height;
-  colorDraw(wctx, v, W, H, FILTERS[S.filter] || FILTERS.none, S.adj, compareRaw);
+  colorDraw(wctx, v, W, H, FILTERS[S.filter] || FILTERS.none, S.adj, compareRaw, frameOverride ? frameOverride.rot : 0);
   if (!compareRaw) { beauty(W, H); applyWm(pos); }
-  thumbFromWork(curClip());
+  if (!frameOverride) thumbFromWork(curClip());
 }
 // 背景＋影片畫面（含縮放特效）畫在 baseC，轉場時兩張 baseC 疊在一起
 function drawBase(T, ot) {
@@ -561,7 +588,7 @@ function drawMark(W, H, u) { if (!plan().pro) { ctx.save(); const fs = u * .03; 
 function drawTitle(ot, u, W, H) {
   const Tt = S.title; if (!Tt.text.trim()) return;
   let alpha = 1;
-  if (Tt.dur) { if (ot > Tt.dur) return; alpha = clamp(Math.min(ot / .4, (Tt.dur - ot) / .5), 0, 1); } else alpha = clamp(ot / .3, 0, 1);
+  if (Tt.dur) { if (ot > Tt.dur) return; alpha = clamp((Tt.dur - ot) / .5, 0, 1); } // 第一格就完整顯示，可以直接當封面
   if (!exporting && !playing) alpha = 1;
   const size = u * .095 * Tt.size, cy = H * Tt.y, maxW = W * .84, acc = S.accent, darkTxt = lum(acc) > 150;
   let r;
@@ -629,44 +656,43 @@ cv.addEventListener('pointermove', (e) => {
 });
 const endDrag = () => {
   if (!drag) return;
-  if (drag.kind === 'new') { const r = normRect(drag.x0, drag.y0, drag.x1, drag.y1); if (r.w > .015 && r.h > .01) { S.wms.push({ ...r, mode: plan().pro ? 'fill' : 'blur', s: 0, e: null }); selWm = S.wms.length - 1; } }
+  if (drag.kind === 'new') { const r = normRect(drag.x0, drag.y0, drag.x1, drag.y1); if (r.w > .015 && r.h > .01) { S.wms.push({ ...r, mode: plan().pro ? 'fill' : 'blur', s: 0, e: null }); selWm = S.wms.length - 1; setWork(); } }
   drag = null; renderWmList(); save();
 };
 cv.addEventListener('pointerup', endDrag); cv.addEventListener('pointercancel', endDrag);
 
 // ---------- 加入影片 ----------
 // 讀影片長度與尺寸。iPhone/iPad 的 Safari 有時要放進頁面、等到 loadeddata 才拿得到尺寸
-function probeVideo(file) {
+function probeVideo(file, el) {
   return new Promise((res) => {
-    const v = document.createElement('video'); v.preload = 'metadata'; v.muted = true; v.playsInline = true; v.setAttribute('playsinline', '');
-    v.style.cssText = 'position:fixed;width:2px;height:2px;opacity:0;pointer-events:none;left:0;top:0';
-    document.body.appendChild(v);
-    const url = URL.createObjectURL(file); let done = false, t2 = 0;
+    const v = el || document.createElement('video');
+    if (!el) { v.preload = 'metadata'; v.muted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.style.cssText = 'position:fixed;width:2px;height:2px;opacity:0;pointer-events:none;left:0;top:0'; document.body.appendChild(v); }
+    const url = URL.createObjectURL(file); let done = false, t2 = 0; const evs = ['loadedmetadata', 'loadeddata', 'durationchange', 'resize'];
     const ok = () => isFinite(v.duration) && v.duration > 0;
     const fin = () => {
-      if (done) return; done = true; clearTimeout(t1); clearTimeout(t2);
+      if (done) return; done = true; clearTimeout(t1); clearTimeout(t2); evs.forEach((ev) => v.removeEventListener(ev, check)); v.removeEventListener('error', fin);
       const r = ok() ? { url, dur: v.duration, vw: v.videoWidth || 1080, vh: v.videoHeight || 1920 } : null;
-      if (!r) URL.revokeObjectURL(url); v.removeAttribute('src'); v.load(); v.remove(); res(r);
+      if (!r) URL.revokeObjectURL(url); if (el && r) v._url = url; else { v.removeAttribute('src'); v._url = null; v.load(); if (!el) v.remove(); } res(r);
     };
     const check = () => { if (!ok()) return; if (v.videoWidth) fin(); else if (!t2) t2 = setTimeout(fin, 1200); };
-    ['loadedmetadata', 'loadeddata', 'durationchange', 'resize'].forEach((ev) => v.addEventListener(ev, check));
-    v.onerror = () => fin();
+    evs.forEach((ev) => v.addEventListener(ev, check)); v.addEventListener('error', fin);
     const t1 = setTimeout(fin, 8000);
-    v.src = url;
+    v.src = url; if (el) v.load();
   });
 }
 // <video> 讀不到時（某些格式只能解碼、不能直接播放），改用 mp4box 讀長度與尺寸
-async function probe(file) {
-  const r = await probeVideo(file); if (r) return r;
+async function probe(file, el) {
+  const r = await probeVideo(file, el); if (r) return r;
   try {
-    await loadScript('vendor/mp4box.min.js'); await loadScript('vdec.js?v=1');
+    await loadMedia();
     const v = await HLVD.open(file); if (!v || !v.samples.length) return null;
     const last = v.samples.reduce((m, x) => Math.max(m, x.cts + x.dur), 0);
     return { url: URL.createObjectURL(file), dur: last, vw: v.displayW, vh: v.displayH, vd: v };
   } catch (e) { return null; }
 }
 let adding = false;
-async function addFiles(list) {
+async function addFiles(list, { manual } = {}) {
+  const t0 = performance.now(); let restored = false;
   const files = [...list].filter((f) => /^video\//.test(f.type) || /\.(mp4|mov|m4v|webm|3gp|mkv|hevc)$/i.test(f.name));
   if (!files.length) { toast('請選擇影片檔'); return; }
   const P = plan(); const first = !clips.length; let shown = !first;
@@ -677,12 +703,13 @@ async function addFiles(list) {
     if (clips.length >= P.maxClips) { skipped++; continue; }
     const used = clips.reduce((s, c) => s + c.out - c.in, 0), room = P.maxTotal - used;
     if (room < 1) { skipped++; continue; }
-    const m = await probe(f); if (!m) { failed++; continue; }
+    const m = await probe(f, !clips.length && !vids[0].src ? vids[0] : null); if (!m) { failed++; continue; }
     const c = { id: uid(), file: f, url: m.url, key: f.name + ':' + f.size, name: f.name, dur: m.dur, vw: m.vw, vh: m.vh, in: 0, out: m.dur, cuts: [], thumbs: [], vd: m.vd || null };
     if (c.out > room) { c.out = room; trimmed = true; }
     if (!pid) newProjectId(files);
-    clips.push(c); clipReg.set(c.id, c); makeThumbs(c); backupClip(c);
-    if (!shown) { shown = true; showClips(true, files.length === 1); } else { rebuild(); renderClips(); }
+    if (vids[0]._url === c.url) vids[0]._cid = c.id;
+    clips.push(c); clipReg.set(c.id, c); const single = first && files.length === 1; if (!single) { makeThumbs(c); backupClip(c); }
+    if (!shown) { shown = true; restored = showClips(true, files.length === 1); if (single) { await frameUp(); perfMark('import', performance.now() - t0); } } else { rebuild(); renderClips(); }
   }
   adding = false; $('#hint').hidden = tab !== 'wm'; if (tab === 'wm') $('#hint').textContent = '在畫面上拖曳框出浮水印';
   if (!clips.length) { $('#empty').hidden = false; toast(failed ? '讀不到這支影片：檔案可能損壞，或此瀏覽器不支援它的格式（例如部分 Android 不支援 iPhone 的 HEVC）。請換一支，或先轉成 MP4' : '沒有加入影片', 5000); return; }
@@ -695,34 +722,43 @@ async function addFiles(list) {
   }
   if (!vids[1].src || vids[1]._url === vids[0]._url) loadInto(vids[1], clips[1] || clips[0]);
   rebuild(); renderClips(); syncUI(); if (!first) seek(pos);
-  histPush(true); persistSoon(); $('#projName').value = projName; loadWaves();
+  histPush(true); persistSoon(); $('#projName').value = projName;
+  const later = () => { if (first && files.length === 1) clips.forEach((c) => { makeThumbs(c); backupClip(c); }); loadWaves(); };
+  // 選好一支影片就直接開始一鍵成片；縮圖、備份影片這些不急的工作等成片完成後再做
+  if (first && files.length === 1 && !manual && window.HLAuto && (HL.user || HL.open())) HLAuto.imported({ t0, restored, later }); else later();
 }
+// 等第一個畫面出來（最多 3 秒）
+const frameUp = () => new Promise((r) => { const t = performance.now(), f = () => (active.readyState >= 2 || performance.now() - t > 3000 ? r() : setTimeout(f, 20)); f(); });
+const perfMark = (k, ms) => window.HLAuto?.perf(k, ms);
 function showClips(first, restore) {
-  if (first && restore) restoreProject();
+  const restored = first && restore ? restoreProject() : false;
   if (!vids[0].src) loadInto(vids[0], clips[0]);
   if (first && S.fit === 'blur' && clips[0].vw < clips[0].vh) S.fit = 'cover';
   $('#exportBtn').disabled = false;
-  rebuild(); renderClips(); syncUI(); setCanvasSize(); seek(0);
+  rebuild(); renderClips(); syncUI(); setCanvasSize(); seek(0); return restored;
 }
 function restoreProject() {
   let saved = null; try { saved = JSON.parse(localStorage.getItem(projKey()) || 'null'); } catch (e) {}
   if (saved && saved.clips?.length === clips.length) {
     S = normS(saved.S); loadOutroImg(); if (MUSIC[S.music.id]) musicBufFor(S.music.id).then((b) => { musicBuf = b; renderAudio(); }).catch(() => {});
-    saved.clips.forEach((m, i) => { const c = clips[i]; c.id = m.id; c.in = clamp(m.in, 0, c.dur); c.out = clamp(m.out, c.in + .3, c.dur); c.cuts = m.cuts || []; });
+    saved.clips.forEach((m, i) => { const c = clips[i]; vids.forEach((v) => { if (v._cid === c.id) v._cid = m.id; }); c.id = m.id; clipReg.set(c.id, c); c.in = clamp(m.in, 0, c.dur); c.out = clamp(m.out, c.in + .3, c.dur); c.cuts = m.cuts || []; });
     if (!plan().pro) { const room = 180; let used = 0; clips.forEach((c) => { if (used + c.out - c.in > room) c.out = Math.max(c.in + .3, c.in + room - used); used += c.out - c.in; }); }
-    toast('已還原這組影片上次的編輯');
+    toast('已還原這組影片上次的編輯'); return true;
   }
+  return false;
 }
 ['#file', '#file2'].forEach((s) => $(s).addEventListener('change', (e) => { const fs = [...e.target.files]; e.target.value = ''; if (fs.length) { toast(`已選 ${fs.length} 支影片，讀取中…`); addFiles(fs); } }));
 // 整塊上傳區都能點（用程式開啟選檔，iPhone/iPad 也有反應）
-$('#empty').addEventListener('click', (e) => { if (e.target.id !== 'file') $('#file').click(); });
+$('#empty').addEventListener('click', (e) => { if (e.target.closest('.asrpick')) return; warmUp(); if (e.target.id !== 'file') $('#file').click(); });
+let warmed = false;
+function warmUp() { if (warmed) return; warmed = true; ensureAudio(); vids.forEach((v) => { if (!v.src) try { v.load(); } catch (e) {} }); }
 document.addEventListener('dragover', (e) => e.preventDefault());
 document.addEventListener('drop', (e) => { e.preventDefault(); if (e.dataTransfer.files.length) addFiles(e.dataTransfer.files); });
 
 // 縮圖（每段影片各自產生，時間軸依剪接後的時間取最近的縮圖）
 const thumbQ = []; let thumbBusy = false;
 function makeThumbs(c) { thumbQ.push(c); if (!thumbBusy) thumbWork(); }
-const idle = () => new Promise((res) => { const f = () => (playing || exporting || adding || switching || (active && active.readyState < 2) ? setTimeout(f, 400) : res()); f(); });
+const idle = () => new Promise((res) => { const f = () => (playing || exporting || adding || switching || job?.state === 'run' || window.HLAuto?.running || (active && active.readyState < 2) ? setTimeout(f, 400) : res()); f(); });
 async function thumbWork() {
   thumbBusy = true;
   await new Promise((r) => setTimeout(r, 800));
@@ -778,7 +814,7 @@ function renderClips() {
   const el = $('#clipList'), P = plan(), used = clips.reduce((s, c) => s + c.out - c.in, 0);
   $('#clipInfo').textContent = clips.length ? `${clips.length}/${P.maxClips} 段・${fmt(used)}／上限 ${P.maxTotal / 60} 分鐘` : '';
   const cc = curClip();
-  el.innerHTML = clips.length ? clips.map((c, i) => `<div class="ci${c === cc ? ' cur' : ''}" data-i="${i}"><canvas width="64" height="40"></canvas><div class="nm"><b>${i + 1}. ${escH(c.name)}</b><span>${fmt(c.in)} → ${fmt(c.out)}（${(c.out - c.in).toFixed(1)} 秒）${c.cuts.length ? `・已刪 ${c.cuts.length} 處停頓` : ''}</span></div><button data-a="up" aria-label="上移">↑</button><button data-a="down" aria-label="下移">↓</button><button class="x" data-a="del" aria-label="刪除">✕</button></div>`).join('') : '<p class="note">還沒有影片。</p>';
+  el.innerHTML = clips.length ? clips.map((c, i) => `<div class="ci${c === cc ? ' cur' : ''}" data-i="${i}"><canvas width="64" height="40"></canvas><div class="nm"><b>${i + 1}. ${escH(c.name)}</b><span>${fmt(c.in)} → ${fmt(c.out)}（${(c.out - c.in).toFixed(1)} 秒）${c.cuts.some((x) => !x.off) ? `・已剪掉 ${c.cuts.filter((x) => !x.off).length} 處` : ''}</span></div><button data-a="up" aria-label="上移">↑</button><button data-a="down" aria-label="下移">↓</button><button class="x" data-a="del" aria-label="刪除">✕</button></div>`).join('') : '<p class="note">還沒有影片。</p>';
   el.querySelectorAll('.ci').forEach((row) => { const c = clips[+row.dataset.i], t = c.thumbs[0]; if (t) { const k = row.querySelector('canvas').getContext('2d'), s = Math.max(64 / t.c.width, 40 / t.c.height); k.drawImage(t.c, (64 - t.c.width * s) / 2, (40 - t.c.height * s) / 2, t.c.width * s, t.c.height * s); } });
 }
 $('#clipList').addEventListener('click', (e) => {
@@ -940,7 +976,6 @@ function loop() {
     }
     if (playing) { sfxTick(); if (stopAt != null && pos >= stopAt) stopPlay(); }
   }
-  if (fastRunning) return;
   if (exporting) exportTick();
   if (playing || dirty) {
     dirty = false; render(); updateTimeline();
@@ -991,8 +1026,7 @@ function applyTemplate(id, silent) {
   tplUndo = { id: tp.id, prev: hist.length ? hist[hist.length - 1] : null };
   S.tpl = tp.id; S.filter = st.filter; S.fx = { ...st.fx }; S.sub.style = st.sub; S.title.style = st.title; S.accent = st.accent;
   S.title.dur = st.titleDur || 0; S.title.sticker = st.sticker || ''; S.label = st.label || ''; S.trans = st.trans || 'none';
-  if (tp.sample && (!S.title.text.trim() || TEMPLATES.some((x) => x.sample === S.title.text))) S.title.text = tp.sample;
-  if (tp.id === 'none' && TEMPLATES.some((x) => x.sample === S.title.text)) S.title.text = '';
+  if (!S.title.text.trim() && tp.id !== 'none' && window.HLAuto) S.title.text = HLAuto.titles()[0] || '';
   S.adj = DEF().adj; ensureFont(S.title.text + S.label);
   if (!silent) { syncUI(); save(); toast(`已套用「${tp.n}」`); }
 }
@@ -1086,112 +1120,81 @@ $('#srtOut').addEventListener('click', () => subFile('srt'));
 $('#vttOut').addEventListener('click', () => subFile('vtt'));
 
 // ---------- 自動辨識字幕 ----------
-const audioCache = new Map();
+// 預設雲端快速辨識：只把聲音（16 kHz 單聲道、壓縮後）切段送出，影片不上傳；也可以選「本機隱私模式」，全部在這台裝置執行
+const audioCache = new Map(), aacCache = new Map();
 const OACx = window.OfflineAudioContext || window.webkitOfflineAudioContext;
-const loadScript = (src) => new Promise((res, rej) => { if (document.querySelector(`script[data-src="${src}"]`)) return res(); const sc = document.createElement('script'); sc.src = src; sc.dataset.src = src; sc.onload = res; sc.onerror = () => rej(new Error('載入失敗：' + src)); document.head.appendChild(sc); });
-function decodeAB(buf) { const oc = new OACx(1, 1, 44100); return new Promise((res, rej) => { const p = oc.decodeAudioData(buf, res, rej); if (p && p.then) p.then(res, rej); }); }
+const scripts = new Map();
+const loadScript = (src) => { if (!scripts.has(src)) scripts.set(src, new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = src; sc.onload = () => res(); sc.onerror = () => { scripts.delete(src); sc.remove(); rej(new Error('載入失敗：' + src)); }; document.head.appendChild(sc); })); return scripts.get(src); };
+// 讀影片索引、抽聲音、逐格解碼用的程式（第一次用到才載入）
+const loadMedia = () => loadScript('vendor/mp4box.min.js').then(() => Promise.all([loadScript('vdec.js?v=2'), loadScript('aac.js?v=4')]));
+const lsGet = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } }, lsSet = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} };
+const decCtx = new Map();
+function decodeAB(buf, rate = 48000) { let oc = decCtx.get(rate); if (!oc) decCtx.set(rate, oc = new OACx(1, 1, rate)); return new Promise((res, rej) => { const p = oc.decodeAudioData(buf, res, rej); if (p && p.then) p.then(res, rej); }); }
 async function to16k(ab) {
   const sr = 16000, len = Math.max(1, Math.ceil(ab.duration * sr));
   try { const oc = new OACx(1, len, sr), src = oc.createBufferSource(); src.buffer = ab; src.connect(oc.destination); src.start(); return (await oc.startRendering()).getChannelData(0); }
   catch (e) { const d0 = ab.getChannelData(0), d1 = ab.numberOfChannels > 1 ? ab.getChannelData(1) : null, ratio = ab.sampleRate / sr, n = ab.length, out = new Float32Array(len); for (let i = 0; i < len; i++) { const j = Math.min(n - 1, Math.floor(i * ratio)); out[i] = d1 ? (d0[j] + d1[j]) / 2 : d0[j]; } return out; }
 }
-// 取得 16kHz 單聲道聲音。MP4／MOV 只抽聲音軌、每次處理 1 分鐘（不會把整支影片讀進記憶體）；其他格式才整檔解碼
-async function decode16k(c, onProgress = () => {}) {
-  if (audioCache.has(c.url)) return audioCache.get(c.url);
+const mono = (b) => { const x = b.getChannelData(0); if (b.numberOfChannels < 2) return x; const y = b.getChannelData(1), o = new Float32Array(x.length); for (let i = 0; i < o.length; i++) o[i] = (x[i] + y[i]) / 2; return o; };
+const OK16 = (() => { try { new OACx(1, 1, 16000); return true; } catch (e) { return false; } })();
+const pcm16 = async (get) => (OK16 ? mono(await decodeAB(await get(), 16000)) : to16k(await decodeAB(await get(), 44100)));
+// MP4／MOV 的聲音軌切成 20 秒一塊（AAC 原始資料，還沒解碼）；null＝沒有可以直接抽的聲音軌
+function aacChunks(c, onProgress) {
+  if (!aacCache.has(c.url)) { const p = loadMedia().then(() => HLAAC.extractAdts(c.file, { chunkSec: 20, onProgress })); aacCache.set(c.url, p); p.catch(() => aacCache.delete(c.url)); if (aacCache.size > 24) aacCache.delete(aacCache.keys().next().value); }
+  return aacCache.get(c.url);
+}
+async function noAudioTrack(c) { try { await loadMedia(); const p = await HLVD.parse(c.file); return !!p && !(p.info.audioTracks || []).length; } catch (e) { return false; } }
+// 取得 16 kHz 單聲道聲音。MP4／MOV 只讀聲音所在的位置，分塊同時解碼（不會把整支影片讀進記憶體）；其他格式才整檔解碼
+function decode16k(c, onProgress = () => {}) {
+  if (audioCache.has(c.url)) return Promise.resolve(audioCache.get(c.url));
+  const p = decode16k0(c, onProgress); audioCache.set(c.url, p);
+  return p.then((a) => { audioCache.set(c.url, a); return a; }, (e) => { audioCache.delete(c.url); throw e; });
+}
+async function decode16k0(c, onProgress) {
   let out = null;
+  if (await noAudioTrack(c)) throw Object.assign(new Error('這支影片沒有聲音'), { silent: true });
   try {
-    await loadScript('vendor/mp4box.min.js'); await loadScript('aac.js?v=3');
-    const chunks = await HLAAC.extractAdts(c.file, { chunkSec: 60, onProgress: (p) => onProgress(p * .3) });
+    const chunks = await aacChunks(c, (p) => onProgress(p * .4));
     if (chunks && chunks.length) {
-      out = new Float32Array(Math.ceil((c.dur + 2) * 16000));
-      for (const [i, ch] of chunks.entries()) {
-        const pcm = await to16k(await decodeAB(await ch.blob.arrayBuffer())), at = Math.round(ch.t0 * 16000);
-        if (at < out.length) out.set(pcm.subarray(0, out.length - at), at);
-        onProgress(.3 + .7 * (i + 1) / chunks.length);
-      }
-    } else if (chunks === null && /\.(mov|mp4|m4v)$/i.test(c.name)) {
-      // 是 MP4 但找不到 AAC 聲音軌：可能沒有聲音
+      out = new Float32Array(Math.ceil((c.dur + 1) * 16000)); let next = 0, n = 0;
+      const run = async () => { while (next < chunks.length) {
+        const ch = chunks[next++], pcm = await pcm16(() => ch.blob.arrayBuffer()); let at = Math.round(ch.t0 * 16000), from = Math.round(ch.pre * 16000); if (at < 0) { from -= at; at = 0; }
+        if (at < out.length && from < pcm.length) out.set(pcm.subarray(from, from + out.length - at), at); onProgress(.4 + .6 * ++n / chunks.length);
+      } };
+      await Promise.all(Array.from({ length: Math.min(4, chunks.length) }, run));
     }
   } catch (e) { console.warn('抽取聲音軌失敗，改用整檔解碼', e); out = null; }
   if (!out) {
-    if (c.file.size > 600 * 1048576) throw new Error('影片太大，無法在手機上讀取聲音（建議先分割或壓縮）');
-    onProgress(.1);
-    out = await to16k(await decodeAB(await c.file.arrayBuffer()));
-    onProgress(1);
+    if (c.file.size > 600 * 1048576) throw new Error('影片太大，無法讀取聲音（建議先分割或壓縮）');
+    onProgress(.1); out = await pcm16(() => c.file.arrayBuffer()); onProgress(1);
   }
-  audioCache.set(c.url, out); return out;
+  return out;
 }
-let asrW = null, asrBusy = false, cc2t = null;
+let asrW = null, asrBusy = false, asrCtl = null, cc2t = null;
 function loadOpenCC() {
-  if (cc2t) return Promise.resolve(cc2t);
-  return new Promise((res) => {
-    const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/opencc-js@1.4.2/dist/umd/cn2t.js';
-    s.onload = () => { try { cc2t = window.OpenCC.Converter({ from: 'cn', to: 'twp' }); } catch (e) { cc2t = (x) => x; } res(cc2t); };
-    s.onerror = () => { cc2t = (x) => x; res(cc2t); }; document.head.appendChild(s);
-  });
-}
-const HALLU = /amara|字幕由|字幕提供|字幕志願|請不吝點贊|點贊.{0,4}訂閱.{0,4}轉發|訂閱.{0,4}轉發.{0,4}打賞|打賞支持|明鏡與點點|點點欄目|字幕組|^\s*(謝謝|感謝|多謝)(大家)?(觀看|收看|收聽)[。！!]*\s*$|^\s*[(（\[【].*[)）\]】]\s*$|^\s*(www\.|https?:)/i;
-// 把重複三次以上的字詞縮成一次（Whisper 在雜音處常會一直重複）
-function dedupe(t) { return t.replace(/(.{1,8}?)\1{2,}/gu, '$1').trim(); }
-function splitChunk(text, s, e) {
-  text = text.trim(); const chars = [...text]; if (chars.length <= 16) return [[text, s, e]];
-  const parts = text.split(/(?<=[，。！？,.!?；;、\s])/).map((x) => x.trim()).filter(Boolean); const out = []; let buf = '';
-  for (const p of parts) { if ([...buf + p].length > 16 && buf) { out.push(buf); buf = ''; } buf += p; while ([...buf].length > 18) { out.push([...buf].slice(0, 15).join('')); buf = [...buf].slice(15).join(''); } }
-  if (buf) out.push(buf);
-  const tot = out.reduce((a, x) => a + [...x].length, 0); let t = s;
-  return out.map((x) => { const d = (e - s) * [...x].length / tot; const r = [x.replace(/[，,、。]$/, ''), t, t + d]; t += d; return r; });
-}
-// 找出有講話的段落（依音量），合併成 2～12 秒的小段，太長的在最安靜處切開
-function speechWindows(a, from, to) {
-  const sr = 16000, fr = 320, fs = fr / sr, i0 = Math.floor(from / fs), i1 = Math.floor(to / fs), n = Math.max(0, i1 - i0), rms = new Float32Array(n);
-  for (let k = 0; k < n; k++) { let s = 0; const o = (i0 + k) * fr; for (let j = 0; j < fr; j++) { const v = a[o + j] || 0; s += v * v; } rms[k] = Math.sqrt(s / fr); }
-  if (!n) return [];
-  const sorted = Float32Array.from(rms).sort(), q = (p) => sorted[Math.min(n - 1, Math.floor(n * p))];
-  const noise = q(.1), speech = q(.9), thr = Math.max(.004, noise + (speech - noise) * .1);
-  if (speech < .0004) return []; // 幾乎沒有聲音（小聲的錄音也要抓得到）
-  let spans = [], st = -1, quiet = 0;
-  for (let k = 0; k <= n; k++) {
-    const loud = k < n && rms[k] >= thr;
-    if (loud) { if (st < 0) st = k; quiet = 0; }
-    else if (st >= 0) { quiet++; if (quiet > .35 / fs || k === n) { spans.push([st, k - quiet + 1]); st = -1; quiet = 0; } }
-  }
-  spans = spans.filter(([x, y]) => (y - x) * fs >= .2).map(([x, y]) => [Math.max(0, x - .15 / fs), Math.min(n, y + .2 / fs)]);
-  const win = [];
-  for (const [x, y] of spans) {
-    const last = win[win.length - 1];
-    if (last && (x - last[1]) * fs < .6 && (y - last[0]) * fs <= 12) last[1] = y; else win.push([x, y]);
-  }
-  const out = [];
-  for (let [x, y] of win) {
-    while ((y - x) * fs > 25) { let cut = x + Math.floor(15 / fs), m = Infinity; for (let k = cut; k < x + 25 / fs; k++) if (rms[k] < m) { m = rms[k]; cut = k; } out.push([x, cut]); x = cut; }
-    out.push([x, y]);
-  }
-  return out.map(([x, y]) => [from + x * fs, from + y * fs]);
+  return cc2t ||= loadScript('vendor/opencc-cn2t.min.js').then(() => window.OpenCC.Converter({ from: 'cn', to: 'twp' })).catch(() => { cc2t = null; return (x) => x; });
 }
 // 音量正規化：小聲的錄音放大到接近滿格（最多放大 30 倍）
 function normalizeAudio(a) { let m = 0; for (let i = 0; i < a.length; i++) { const v = Math.abs(a[i]); if (v > m) m = v; } const g = m > 0 ? Math.min(30, .9 / m) : 1; if (Math.abs(g - 1) < .05) return a; const o = new Float32Array(a.length); for (let i = 0; i < a.length; i++) o[i] = a[i] * g; return o; }
-const asrWordList = () => [...new Set(String(S.asrWords || '').split(/[\s,，、;；\n]+/).map((w) => w.trim()).filter((w) => w.length >= 2 && w.length <= 12))].slice(0, 40);
-// 同音字校正：辨識結果裡和「常用詞」唸法相同（不分聲調、zh/z、ing/in 等台灣口音常混）的字，換成常用詞
-async function wordFixer(words) {
-  const han = words.filter((w) => /\p{Script=Han}/u.test(w)); if (!han.length) return (t) => t;
-  try { await loadScript('vendor/pinyin-pro.min.js'); } catch (e) { return (t) => t; }
-  const P = window.pinyinPro; if (!P) return (t) => t;
-  const fz = (y) => y.replace(/^zh/, 'z').replace(/^ch/, 'c').replace(/^sh/, 's').replace(/ing$/, 'in').replace(/eng$/, 'en').replace(/^n(?=[aeiou])/, 'l');
-  const py = (s) => P.pinyin(s, { toneType: 'none', type: 'array' }).map(fz);
-  const list = han.map((w) => ({ w, chars: [...w], p: py(w) })).filter((x) => x.p.length === x.chars.length).sort((a, b) => b.chars.length - a.chars.length);
-  return (text) => {
-    const ch = [...text], tp = py(text); if (tp.length !== ch.length) return text;
-    for (const k of list) {
-      const n = k.chars.length;
-      for (let i = 0; i + n <= ch.length; i++) {
-        let ok = true; for (let j = 0; j < n; j++) if (tp[i + j] !== k.p[j] || !/\p{Script=Han}/u.test(ch[i + j])) { ok = false; break; }
-        if (ok) { for (let j = 0; j < n; j++) { ch[i + j] = k.chars[j]; tp[i + j] = k.p[j]; } i += n - 1; }
-      }
-    }
-    return ch.join('');
-  };
+// ---- 詞庫：這支影片的常用詞＋房產／財經詞庫（可編輯，存在這台裝置） ----
+const asrWordList = () => HLT.parseWords(S.asrWords).slice(0, 40);
+const lexGet = () => { try { return JSON.parse(lsGet('hl:lex') || '{}') || {}; } catch (e) { return {}; } };
+const lexWords = (k) => { const t = lexGet()[k]; return t == null ? HLT.LEX[k] : HLT.parseWords(t); };
+// 辨識提示最多 40 個詞：常用詞 → 自己加進詞庫的詞 → 內建詞庫前面幾個
+function promptWords() {
+  const H = lexWords('house'), F = lexWords('finance'), own = [...H, ...F].filter((w) => !HLT.LEX.house.includes(w) && !HLT.LEX.finance.includes(w));
+  return [...new Set([...asrWordList(), ...own, ...F.slice(0, 12), ...H.slice(0, 14)])].slice(0, 40);
 }
-let asrCancel = false; const asrWait = new Map(); let asrHello = null;
+let fixC = null;
+async function textFixer() { // 同音錯字換回詞庫的寫法、數字後面的「平」改成「坪」
+  const u = asrWordList(), l = [...lexWords('house'), ...lexWords('finance')], key = JSON.stringify([u, l]); if (fixC?.key === key) return fixC.f;
+  try { await loadScript('vendor/pinyin-pro.min.js'); } catch (e) { return HLT.fixPing; }
+  const g = HLT.fixer(window.pinyinPro, u, l); fixC = { key, f: (t) => HLT.fixPing(g(t)) }; return fixC.f;
+}
+const asrMode = () => (lsGet('hl:asr') === 'local' ? 'local' : 'cloud');
+function setAsrMode(m) { lsSet('hl:asr', m === 'local' ? 'local' : 'cloud'); document.querySelectorAll('[data-asrmode]').forEach((b) => { const on = b.dataset.asrmode === asrMode(); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); syncAsrUI(); }
+// ---- 本機辨識（背景執行緒） ----
+const asrWait = new Map(); let asrHello = null, asrHook = () => {};
 const STAGE_MSG = {
   import: '語音辨識程式下載失敗（需要能連到 cdn.jsdelivr.net）。請換個網路（例如 Wi-Fi）再試。',
   model: '語音模型下載或載入失敗（需要能連到 huggingface.co）。可能是網路中斷，或手機記憶體不足：請關掉其他 App、改用「輕量」模式再試。',
@@ -1200,19 +1203,23 @@ const STAGE_MSG = {
   timeout: '辨識太久沒有回應（手機效能或記憶體不足）。請改用「輕量」模式，或把影片分割成較短的片段。',
 };
 function asrFail(stage, detail) { const e = new Error(STAGE_MSG[stage] || '辨識失敗'); e.stage = stage; e.detail = detail || ''; return e; }
-function asrReset(err) { if (asrW) { try { asrW.terminate(); } catch (e) {} } asrW = null; asrHello = null; asrWait.forEach((w) => w.rej(err)); asrWait.clear(); }
+function asrReset(err) { if (asrW) { try { asrW.terminate(); } catch (e) {} } asrW = null; asrHello = null; asrWait.forEach((w) => { clearTimeout(w.to); w.rej(err); }); asrWait.clear(); }
+// 用顯示卡辨識：電腦預設開；手機要支援 WebGPU 而且記憶體夠。上次失敗或整頁被系統關掉過，就不再用
+const wantGpu = () => !!navigator.gpu && !/bad|try/.test(lsGet('hl:gpu') || '') && (!IS_MOBILE || (navigator.deviceMemory ?? 6) >= 4);
+addEventListener('pagehide', () => { if (lsGet('hl:gpu') === 'try') lsSet('hl:gpu', null); });
 function asrWorker() {
   if (asrW) return asrHello;
-  asrW = new Worker('asr-worker.js?v=2', { type: 'module' });
+  asrW = new Worker('asr-worker.js?v=3', { type: 'module' });
   asrHello = new Promise((res, rej) => {
     const to = setTimeout(() => { rej(asrFail('import', '逾時')); asrReset(asrFail('import', '逾時')); }, 60000);
     asrW.onmessage = (e) => {
       const m = e.data;
       if (m.type === 'hello') { clearTimeout(to); res(); }
       else if (m.type === 'fatal') { clearTimeout(to); const err = asrFail(m.stage, m.message); rej(err); asrReset(err); }
-      else if (m.type === 'load') { const p = m.total ? m.loaded / m.total : 0; $('#asrBarW').hidden = false; $('#asrBar').style.width = (p * 100).toFixed(1) + '%'; $('#asrStat').textContent = `下載語音模型 ${Math.round(p * 100)}%（只有第一次需要，之後會快取）`; asrPing(); }
-      else if (m.type === 'ready') { $('#asrStat').textContent = `模型就緒（${m.device === 'webgpu' ? 'GPU 加速' : '一般模式'}），開始辨識…`; asrPing(); }
-      else if (asrWait.has(m.id)) { const w = asrWait.get(m.id); asrWait.delete(m.id); clearTimeout(w.to); if (m.type === 'done') w.res(m.chunks || [{ s: 0, e: null, text: m.text || '' }]); else w.rej(asrFail(m.stage || 'run', m.message)); }
+      else if (m.type === 'load') { asrHook({ k: 'model', p: m.total ? m.loaded / m.total : 0 }); asrPing(); }
+      else if (m.type === 'gpu') { lsSet('hl:gpu', m.on ? 'try' : 'bad'); asrPing(); }
+      else if (m.type === 'ready') { asrHook({ k: 'ready', device: m.device }); asrPing(); }
+      else if (asrWait.has(m.id)) { const w = asrWait.get(m.id); asrWait.delete(m.id); clearTimeout(w.to); if (m.type === 'done') { if (m.device === 'webgpu') lsSet('hl:gpu', 'ok'); w.res(m.segs || []); } else w.rej(asrFail(m.stage || 'run', m.message)); }
     };
     asrW.onerror = (e) => { clearTimeout(to); e.preventDefault?.(); const err = asrFail(asrHello && asrW ? 'killed' : 'import', e.message); rej(err); asrReset(err); };
   });
@@ -1221,89 +1228,93 @@ function asrWorker() {
 }
 // 下載模型時有進度就重設逾時計時
 let asrPing = () => {};
-async function asrRun(audio, model, prompt) {
+async function asrRun(audio, model, prompt, speech) {
   await asrWorker();
   return new Promise((res, rej) => {
-    const id = uid(), lim = () => 90000 + audio.length / 16000 * 8000;
-    const w = { res, rej, to: 0 };
-    const arm = () => { clearTimeout(w.to); w.to = setTimeout(() => { asrWait.delete(id); const err = asrFail('timeout'); rej(err); asrReset(err); }, lim()); };
+    const id = uid(), lim = 90000 + audio.length / 16000 * 5000, w = { res, rej, to: 0 };
+    const arm = () => { clearTimeout(w.to); w.to = setTimeout(() => { asrWait.delete(id); const err = asrFail('timeout'); rej(err); asrReset(err); }, lim); };
     asrPing = arm; arm(); asrWait.set(id, w);
-    asrW.postMessage({ id, audio, model: MODELS[model].id, lite: IS_MOBILE || model === 'tiny', prompt: prompt || '', words: asrWordList() }, [audio.buffer]);
+    asrW.postMessage({ id, audio, model: MODELS[model].id, lite: IS_MOBILE || model === 'tiny', gpu: wantGpu(), prompt: prompt || '', words: asrWordList(), speech }, [audio.buffer]);
   });
 }
+// 給辨識流程用的本機版本：一次一段（接近 30 秒），標準模型撐不住時自動改用輕量模型
+function localAsr(notes) {
+  const w = asrWordList(), prompt = w.length ? `以下是繁體中文的影片字幕，內容有標點符號。關鍵字：${w.join('、')}。` : ''; let model = S.model;
+  return async (f) => {
+    const q = HLA.quietLevel(HLA.energy(f)), sp = HLA.energy(f).reduce((n, x) => n + (x >= q.thr ? .02 : 0), 0), go = () => asrRun(normalizeAudio(f).slice(), model, prompt, sp); let r;
+    try { r = await go(); }
+    catch (e) { if (e.kind || model === 'tiny' || !['killed', 'timeout', 'run', 'model'].includes(e.stage)) throw e; model = 'tiny'; notes.push('記憶體不足，已自動改用「輕量」模型'); r = await go(); }
+    return r.map((x) => [x.t, x.s, x.e]);
+  };
+}
 let subRenderT = 0;
-const liveRender = () => { clearTimeout(subRenderT); subRenderT = setTimeout(() => { rebuild(); renderSubList(); }, 250); };
-$('#asrBtn').addEventListener('click', async () => {
-  if (asrBusy) { asrCancel = true; $('#asrBtn').textContent = '停止中…'; return; }
-  if (!segs.length) { toast('請先加入影片'); return; }
-  if (!HL.user && !HL.open()) { HL.needActive('自動辨識字幕'); return; }
-  if (HL.needActive('自動辨識字幕')) return;
-  const P = plan();
-  if (MODELS[S.model].pro && !P.pro) { needPro('高精準模式是付費功能。'); return; }
-  asrBusy = true; asrCancel = false; $('#asrBtn').textContent = '停止辨識'; $('#asrNote').textContent = '';
-  if (playing) togglePlay();
-  let added = 0, limited = false, done = 0, totalSpeech = 0; const t0 = performance.now(), notes = [];
-  try {
-    const conv = await loadOpenCC();
-    // 1) 先讀聲音、找出有講話的段落
-    const jobs = [];
-    for (const [i, c] of clips.entries()) {
-      const lab = clips.length > 1 ? `第 ${i + 1}/${clips.length} 段` : '影片';
-      $('#asrStat').textContent = `讀取${lab}的聲音…`;
-      let a; try { a = await decode16k(c, (p) => { $('#asrStat').textContent = `讀取${lab}的聲音 ${Math.round(p * 100)}%…`; }); }
-      catch (e) { console.warn(e); notes.push(`第 ${i + 1} 段讀不到聲音（${e.message || '可能沒有聲音軌'}），已略過`); $('#asrNote').textContent = notes.join('；'); continue; }
-      let s0 = c.in, s1 = c.out; if (s1 - s0 > P.asrLimit) { s1 = s0 + P.asrLimit; limited = true; }
-      let wins = speechWindows(a, s0, s1);
-      if (!wins.length) { // 偵測不到講話段落但有聲音：改成每 20 秒一段整段辨識，不漏掉
-        let m = 0; for (let x = Math.floor(s0 * 16000), y = Math.min(a.length, Math.floor(s1 * 16000)); x < y; x += 4) m = Math.max(m, Math.abs(a[x]));
-        if (m > .002) for (let t = s0; t < s1 - .3; t += 20) wins.push([t, Math.min(s1, t + 20)]);
-      }
-      if (!wins.length) { notes.push(`第 ${i + 1} 段沒有偵測到說話聲`); $('#asrNote').textContent = notes.join('；'); }
-      for (const [ws, we] of wins) { jobs.push({ c, a, ws, we, i }); totalSpeech += we - ws; }
-      S.subs = S.subs.filter((x) => !(x.clip === c.id && x.auto && x.s >= s0 - .01 && x.s < s1));
-    }
-    rebuild(); renderSubList();
-    if (!jobs.length) { $('#asrStat').textContent = '沒有偵測到說話的聲音。'; throw null; }
-    $('#asrBarW').hidden = false; $('#asrBar').style.width = '0%';
-    // 2) 一小段一小段辨識，辨識好就先出字幕
-    const words = asrWordList(), prompt = words.length ? `以下是繁體中文的影片字幕，內容有標點符號。關鍵字：${words.join('、')}。` : '';
-    const fix = await wordFixer(words);
-    let model = S.model;
-    for (const [k, j] of jobs.entries()) {
-      if (asrCancel) break;
-      const audio = normalizeAudio(j.a.slice(Math.floor(j.ws * 16000), Math.floor(j.we * 16000)));
-      let chunks;
-      try { chunks = await asrRun(audio.slice(), model, prompt); }
-      catch (err) {
-        // 標準模型在手機上撐不住：自動改用輕量模型，從這一小段重來
-        if (model !== 'tiny' && ['killed', 'timeout', 'run', 'model'].includes(err.stage)) { model = 'tiny'; notes.push('手機記憶體不足，已自動改用「輕量」模式'); $('#asrNote').textContent = notes.join('；'); chunks = await asrRun(audio.slice(), model, prompt); }
-        else throw err;
-      }
-      // 常用詞被模型「照念」（同一詞在一小段出現兩次以上）：這段改用不加提示重新辨識
-      if (prompt && chunks.length === 1 && words.some((w) => conv(chunks[0].text || '').split(w).length > 2)) { try { const c2 = await asrRun(audio.slice(), model, ''); if (c2[0] && c2[0].text && c2[0].text.trim().length >= 2) chunks = c2; } catch (e) {} }
-      const len = j.we - j.ws, list = chunks.filter((x) => x.text && x.text.trim());
-      for (const [ci, ch] of list.entries()) {
-        const text = fix(dedupe(conv(ch.text))); if (!text || HALLU.test(text) || !/[\p{L}\p{N}]/u.test(text)) continue;
-        // 只有一句時直接用講話段落的起訖時間（比模型給的時間準）
-        let s = j.ws + (list.length === 1 ? 0 : clamp(ch.s ?? 0, 0, len)), e = j.ws + (list.length === 1 ? len : clamp(ch.e ?? len, 0, len));
-        if (ci === list.length - 1) e = j.we; if (e - s < .4) e = Math.min(j.we, s + .4);
-        for (const [t, a2, b2] of splitChunk(text, s, e)) { S.subs.push({ id: uid(), clip: j.c.id, s: +a2.toFixed(2), e: +Math.min(b2, j.c.out).toFixed(2), text: t, del: false, auto: true }); added++; }
-      }
-      done += len;
-      const pc = done / totalSpeech, el = (performance.now() - t0) / 1000, eta = pc > .05 ? Math.max(0, Math.round(el / pc - el)) : null;
-      $('#asrBar').style.width = (pc * 100).toFixed(1) + '%';
-      $('#asrStat').textContent = `辨識中 ${Math.round(pc * 100)}%（${clips.length > 1 ? `影片 ${j.i + 1}，` : ''}第 ${k + 1}/${jobs.length} 小段${eta != null ? `，約剩 ${eta >= 60 ? Math.ceil(eta / 60) + ' 分鐘' : eta + ' 秒'}` : ''}）字幕會一句句出現在下方`;
-      ensureFont(S.subs.slice(-6).map((x) => x.text).join('')); liveRender();
-    }
-    $('#asrBarW').hidden = true;
-    $('#asrStat').textContent = (asrCancel ? '已停止。' : '完成！') + (added ? `產生 ${added} 句字幕，可在下方逐句修改，或到「快剪」刪掉不要的句子。` : '沒有辨識到說話內容。');
-    if (limited) $('#asrNote').innerHTML = HL.payOff() ? '免費會員每段影片只辨識前 1 分鐘。' : `免費會員每段影片只辨識前 1 分鐘。<a href="#" id="asrUp">升級付費會員</a>可辨識完整長度。`;
-  } catch (e) {
-    if (e) { console.error(e); $('#asrBarW').hidden = true; $('#asrStat').textContent = '辨識失敗：' + (e.stage ? e.message : e.message + '。手機記憶體不足時，可以改用「輕量」模式、分割成較短的片段，或改用貼上講稿。');
-      $('#asrNote').textContent = [notes.join('；'), e.detail ? `（技術資訊：${e.stage || ''} ${String(e.detail).slice(0, 160)}）` : ''].filter(Boolean).join(' '); }
+const liveRender = () => { clearTimeout(subRenderT); subRenderT = setTimeout(() => { rebuild(); if (tab === 'sub') renderSubList(); }, 250); };
+const r2 = (x) => Math.round(x * 100) / 100;
+const mkSub = (l, c, x = {}) => ({ id: uid(), clip: c.id, s: r2(l.s), e: Math.min(r2(l.e), c.out), text: l.text, p: l.p || '', w: HLT.pack(l.cs), del: false, auto: true, ...x });
+const quotaMsg = (q, at) => `${q === 'ip' ? '這個網路今天的雲端辨識額度用完了' : q === 'job' ? '超過單支影片 20 分鐘的雲端辨識上限' : '今天全站的雲端辨識額度用完了'}，其餘段落改用本機辨識${at && q !== 'job' ? `（額度 ${new Date(at).toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit' })} 恢復）` : ''}`;
+/* 辨識時間軸上每一段影片。onStat({k:'audio'|'model'|'ready'|'asr', p, how, quota})；字幕好一段就先顯示一段
+   signal：整個停止；skip：只略過本機辨識，保留已經辨識好的字幕 */
+async function transcribe({ mode = asrMode(), signal, skip, onStat = () => {} } = {}) {
+  const P = plan(), words = promptWords(), pre = Promise.all([loadOpenCC(), textFixer()]), jobs = []; let all = 0, base = 0;
+  const out = { mode, cloudSec: 0, localSec: 0, quota: '', resetAt: 0, off: '', failed: [], notes: [], added: 0, limited: false, silent: 0, sec: 0 };
+  const lab = (i) => (clips.length > 1 ? `第 ${i + 1} 段影片` : '這支影片');
+  for (const [i, c] of clips.entries()) {
+    let a; try { a = await decode16k(c, (p) => onStat({ k: 'audio', p: (i + p) / clips.length })); }
+    catch (e) { console.warn(e); out.silent++; out.notes.push(`${lab(i)}${e.silent ? '沒有聲音' : `讀不到聲音（${e.message || '格式不支援'}）`}，沒有字幕`); continue; }
+    if (signal?.aborted) throw Object.assign(new Error('已停止'), { kind: 'cancel' });
+    const s0 = c.in; let s1 = Math.min(c.out, a.length / 16000); if (s1 - s0 > P.asrLimit) { s1 = s0 + P.asrLimit; out.limited = true; }
+    const spans = HLA.cutSpans(a, { from: s0, to: s1 }); if (!spans.length) { out.silent++; out.notes.push(`${lab(i)}沒有偵測到說話聲`); continue; }
+    const sec = spans.reduce((n, [x, y]) => n + y - x, 0); jobs.push({ c, a, s0, s1, spans, sec }); all += sec;
   }
-  clearTimeout(subRenderT); rebuild(); renderSubList(); save();
-  asrBusy = false; asrCancel = false; $('#asrBtn').textContent = '開始辨識';
+  out.sec = all; const [conv, fix] = await pre;
+  for (const j of jobs) S.subs = S.subs.filter((x) => !(x.clip === j.c.id && x.auto && x.s >= j.s0 - .1 && x.s < j.s1));
+  if (jobs.length) { rebuild(); if (tab === 'sub') renderSubList(); }
+  const loc = localAsr(out.notes), stop = () => asrReset(Object.assign(new Error('已停止'), { kind: 'cancel' }));
+  signal?.addEventListener('abort', stop); const skipped = () => Object.assign(new Error('已略過本機辨識'), { kind: 'skip' }), onSkip = () => asrReset(skipped()); skip?.addEventListener('abort', onSkip);
+  asrHook = onStat;
+  try {
+    for (const j of jobs) {
+      const r = await HLE.run(j.a, { spans: j.spans, words, conv, fix, signal, cloud: mode === 'cloud' && !out.quota && !out.off,
+        local: async (f, at) => { if (skip?.aborted) throw skipped(); return loc(f, at); },
+        onSpan: (k, part) => { const ls = HLT.pad(HLT.lines(part.cs)); for (const l of ls) S.subs.push(mkSub(l, j.c, { live: 1 })); ensureFont(ls.map((l) => l.text).join('')); onStat({ k: 'sub', lines: ls, clip: j.c.id, s: part.s }); liveRender(); },
+        onState: (x) => onStat({ k: 'asr', p: (base + x.done) / all, how: x.how, quota: x.quota, kind: x.kind }) });
+      base += j.sec; out.cloudSec += r.cloudSec; out.localSec += r.localSec; out.failed.push(...r.failed.map((x) => ({ ...x, clip: j.c.id }))); if (r.quota) { out.quota = r.quota; out.resetAt = r.resetAt; } if (r.off === 'off') out.off = 'off';
+      // 全部到齊後整段重新斷行，句子不會被分段點切開
+      S.subs = S.subs.filter((x) => !(x.live && x.clip === j.c.id)); const ls = HLT.pad(HLT.lines(r.parts.flatMap((x) => x.cs))); for (const l of ls) S.subs.push(mkSub(l, j.c)); out.added += ls.length;
+    }
+  } finally { asrHook = () => {}; signal?.removeEventListener('abort', stop); skip?.removeEventListener('abort', onSkip); clearTimeout(subRenderT); S.subs.forEach((x) => delete x.live); rebuild(); }
+  if (out.quota) out.notes.push(quotaMsg(out.quota, out.resetAt)); if (out.off) out.notes.push('雲端辨識目前沒有開啟，改用本機辨識');
+  if (out.failed.length) {
+    const n = out.failed.reduce((x, y) => x + y.e - y.s, 0), f = out.failed[0], why = f.kind === 'network' ? '網路中斷' : f.kind === 'timeout' ? '雲端太久沒有回應' : f.kind === 'quota' ? '雲端額度用完' : f.kind === 'local' ? '本機辨識失敗' : '雲端辨識失敗';
+    out.notes.push(`有 ${Math.round(n)} 秒沒有辨識到（${why}${skip?.aborted ? '，已略過本機辨識' : f.local && f.kind !== 'local' ? '，改用本機也沒有成功' : ''}）`); out.detail = [f.stage, f.detail || f.local || f.why].filter(Boolean).join(' ');
+  }
+  return out;
+}
+const asrOk = () => { // 網站沒有開放時，沿用原本的會員檢查
+  if (!HL.user && !HL.open()) { HL.needActive('自動辨識字幕'); return false; }
+  return !HL.needActive('自動辨識字幕');
+};
+$('#asrBtn').addEventListener('click', async () => {
+  if (asrBusy) { asrCtl?.abort(); $('#asrBtn').textContent = '停止中…'; return; }
+  if (!segs.length) { toast('請先加入影片'); return; }
+  if (!asrOk()) return;
+  if (asrMode() === 'local' && MODELS[S.model].pro && !plan().pro) { needPro('高精準模式是付費功能。'); return; }
+  asrBusy = true; asrCtl = new AbortController(); $('#asrBtn').textContent = '停止辨識'; $('#asrNote').textContent = ''; if (playing) togglePlay();
+  const t0 = performance.now(), st = $('#asrStat'), bar = (p) => { $('#asrBarW').hidden = p == null; if (p != null) $('#asrBar').style.width = (p * 100).toFixed(1) + '%'; }; let pc = 0; bar(0);
+  try {
+    const r = await transcribe({ signal: asrCtl.signal, onStat: (x) => {
+      if (x.k === 'audio') { st.textContent = `讀取影片的聲音 ${Math.round(x.p * 100)}%…`; bar(x.p * .05); }
+      else if (x.k === 'model') st.textContent = `下載語音模型 ${Math.round(x.p * 100)}%（只有第一次需要，之後會快取）`;
+      else if (x.k === 'ready') st.textContent = `模型就緒（${x.device === 'webgpu' ? 'GPU 加速' : '一般模式'}），本機辨識中…`;
+      else if (x.k === 'asr') { pc = x.p; const el = (performance.now() - t0) / 1000, eta = pc > .05 ? Math.max(0, Math.round(el / pc - el)) : null; bar(.05 + pc * .95); st.textContent = `${x.how === 'local' ? '本機' : '雲端'}辨識中 ${Math.round(pc * 100)}%${eta != null && pc < 1 ? `，約剩 ${eta >= 60 ? Math.ceil(eta / 60) + ' 分鐘' : eta + ' 秒'}` : ''}，字幕會一段段出現在下方`; }
+    } });
+    st.textContent = (r.added ? `完成！產生 ${r.added} 句字幕（${r.localSec ? (r.cloudSec ? '雲端＋本機' : '本機') : '雲端'}辨識，花了 ${Math.round((performance.now() - t0) / 1000)} 秒）。可在下方逐句修改，或到「快剪」刪掉不要的句子。` : '沒有辨識到說話內容。');
+    $('#asrNote').textContent = [...r.notes, r.limited ? '免費會員每段影片只辨識前 1 分鐘。' : '', r.detail ? `（技術資訊：${String(r.detail).slice(0, 160)}）` : ''].filter(Boolean).join('；');
+  } catch (e) {
+    if (e.kind === 'cancel') st.textContent = '已停止，已經辨識好的字幕會保留。';
+    else { console.error(e); st.textContent = '辨識失敗：' + e.message; $('#asrNote').textContent = e.detail ? `（技術資訊：${e.stage || ''} ${String(e.detail).slice(0, 160)}）` : ''; }
+  }
+  bar(null); renderSubList(); save(); asrBusy = false; asrCtl = null; $('#asrBtn').textContent = '開始辨識';
 });
 $('#asrWords').addEventListener('input', (e) => { S.asrWords = e.target.value; save(); });
 $('#repBtn').addEventListener('click', () => {
@@ -1312,7 +1323,15 @@ $('#repBtn').addEventListener('click', () => {
   if (b && b.length >= 2 && !asrWordList().includes(b)) { S.asrWords = (S.asrWords ? S.asrWords + '、' : '') + b; $('#asrWords').value = S.asrWords; }
   renderSubList(); save(); toast(n ? `已取代 ${n} 句；「${b}」也加進常用詞，下次辨識會更準` : '沒有找到');
 });
-$('#asrNote').addEventListener('click', (e) => { if (e.target.id === 'asrUp') { e.preventDefault(); needPro('自動字幕不限長度。'); } });
+// 房產／財經詞庫：可以增刪，存在這台裝置
+for (const k of ['house', 'finance']) $(`#lex_${k}`)?.addEventListener('change', (e) => { const o = lexGet(), t = e.target.value.trim(); if (t === HLT.LEX[k].join('、')) delete o[k]; else o[k] = t; lsSet('hl:lex', JSON.stringify(o)); syncAsrUI(); toast('詞庫已儲存，下次辨識會使用'); });
+$('#lexReset')?.addEventListener('click', () => { lsSet('hl:lex', null); syncAsrUI(); toast('已還原內建詞庫'); });
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-asrmode]'); if (!b) return; e.stopPropagation(); setAsrMode(b.dataset.asrmode); });
+function syncAsrUI() {
+  const loc = asrMode() === 'local'; $('#asrModels').hidden = !loc;
+  document.querySelectorAll('.asrnote').forEach((el) => (el.textContent = loc ? '聲音和字幕都不離開這台裝置。第一次要下載約 80 MB 的語音模型；在手機上會慢很多，錯字也比較多。' : '影片不上傳；只傳送聲音和字幕文字做辨識與分析，我們不保存。'));
+  for (const k of ['house', 'finance']) { const el = $(`#lex_${k}`); if (el && document.activeElement !== el) el.value = lexWords(k).join('、'); }
+}
 
 // ---------- 快剪 ----------
 function renderCut() {
@@ -1321,7 +1340,7 @@ function renderCut() {
   const groups = clips.map((c, i) => ({ c, i, items: S.subs.filter((x) => x.clip === c.id).sort((a, b) => a.s - b.s) })).filter((g) => g.items.length);
   $('#cutHelp').hidden = !!groups.length;
   el.innerHTML = groups.map((g) => `${clips.length > 1 ? `<h4>第 ${g.i + 1} 段</h4>` : ''}${g.items.map((x) => `<span class="s${x.del ? ' del' : ''}" data-sid="${x.id}">${escH(x.text.replace(/\*/g, ''))}</span>`).join('')}`).join('');
-  const sum = clips.reduce((s, c) => s + c.out - c.in, 0); $('#silStat').textContent = clips.some((c) => c.cuts.length) ? `已刪除 ${clips.reduce((s, c) => s + c.cuts.length, 0)} 處停頓；剪後長度 ${fmt(total)}（原本 ${fmt(sum)}）` : '';
+  const sum = clips.reduce((s, c) => s + c.out - c.in, 0); $('#silStat').textContent = clips.some((c) => c.cuts.some((x) => !x.off)) ? `已剪掉 ${clips.reduce((s, c) => s + c.cuts.filter((x) => !x.off).length, 0)} 處（停頓與手動刪除的區間）；剪後長度 ${fmt(total)}（原本 ${fmt(sum)}）` : '';
   range('gapMin', () => S.gapMin, (v) => (S.gapMin = v), (v) => v.toFixed(2) + ' 秒');
   lastCur = null;
 }
@@ -1358,7 +1377,7 @@ $('#silBtn').addEventListener('click', async () => {
     for (const [i, c] of clips.entries()) {
       $('#silStat').textContent = `分析第 ${i + 1}/${clips.length} 段的聲音…`;
       let a; try { a = await decode16k(c); } catch (e) { continue; }
-      c.cuts = findSilence(a, c.in, c.out, S.gapMin); n += c.cuts.length; sec += c.cuts.reduce((s, x) => s + x.e - x.s, 0);
+      const sil = findSilence(a, c.in, c.out, S.gapMin).map((x) => ({ ...x, k: 'sil' })); c.cuts = [...c.cuts.filter((x) => x.k !== 'sil' && (x.man || x.k)), ...sil]; n += sil.length; sec += sil.reduce((s, x) => s + x.e - x.s, 0);
     }
     rebuild(); renderCut(); renderClips(); save(); seek(0);
     toast(n ? `刪除 ${n} 處停頓，共 ${sec.toFixed(1)} 秒` : '沒有找到超過設定長度的停頓');
@@ -1366,7 +1385,7 @@ $('#silBtn').addEventListener('click', async () => {
   } catch (e) { $('#silStat').textContent = '分析失敗：' + e.message; }
   btn.disabled = false;
 });
-$('#silReset').addEventListener('click', () => { clips.forEach((c) => (c.cuts = [])); rebuild(); renderCut(); renderClips(); save(); });
+$('#silReset').addEventListener('click', () => { clips.forEach((c) => (c.cuts = c.cuts.filter((x) => x.man || (x.k && x.k !== 'sil')))); rebuild(); renderCut(); renderClips(); save(); });
 
 // ---------- 去浮水印列表 ----------
 function renderWmList() {
@@ -1375,7 +1394,7 @@ function renderWmList() {
   chips($('#wmModes'), Object.entries(WMMODES).map(([k, n]) => [k, n, k === 'fill' && !pro]), selWm >= 0 ? S.wms[selWm]?.mode : '', (v) => {
     if (selWm < 0) { toast('先在畫面上框選一個浮水印'); return; }
     if (v === 'fill' && !pro) { needPro('智慧填補是付費功能，免費會員可用模糊或馬賽克。'); return; }
-    S.wms[selWm].mode = v; renderWmList(); save();
+    S.wms[selWm].mode = v; setWork(); renderWmList(); save();
   });
   $('#wmList').innerHTML = S.wms.length ? S.wms.map((b, i) => `<div class="wmi${i === selWm ? ' on' : ''}" data-i="${i}"><b>框 ${i + 1}</b><span class="note">${WMMODES[b.mode]}</span><span class="rng">出現時間：${b.s <= 0 && b.e == null ? '全片' : `${fmt(b.s)} → ${b.e == null ? '結尾' : fmt(b.e)}`}</span><button class="btn sm" data-a="s">從這裡開始</button><button class="btn sm" data-a="e">到這裡結束</button><button class="btn sm ghost" data-a="all">全片</button><button class="btn sm ghost" data-a="del" style="color:var(--a2)">刪除</button></div>`).join('') : '<p class="note">尚未框選。</p>';
 }
@@ -1553,7 +1572,7 @@ function syncEdit() {
   range('posY', () => S.posY, (v) => (S.posY = v), (v) => (v === 0 ? '置中' : v < 0 ? '偏上' : '偏下'));
   chips($('#speeds'), [[.5, '0.5x'], [.75, '0.75x'], [1, '1x'], [1.25, '1.25x'], [1.5, '1.5x'], [2, '2x']], S.speed, (v) => { S.speed = +v; active.playbackRate = S.speed; rebuild(); syncEdit(); save(); });
   $('#fxs').innerHTML = Object.entries(FX).map(([k, n]) => `<label><input type="checkbox" data-k="${k}"${S.fx[k] ? ' checked' : ''}>${n}</label>`).join('');
-  chips($('#quals'), [[720, '720p'], [1080, '1080p', !pro]], S.q, (v) => { if (+v === 1080 && !pro) { needPro('1080p 匯出是付費功能。'); return; } S.q = +v; syncEdit(); setCanvasSize(); save(); });
+  chips($('#quals'), [[720, '720p'], [1080, '1080p', !pro]], S.q, (v) => { if (+v === 1080 && !pro) { needPro('1080p 匯出是付費功能。'); return; } S.q = +v; S.qPicked = true; syncEdit(); setCanvasSize(); save(); });
 }
 $('#fxs').addEventListener('change', (e) => { const k = e.target.dataset.k; if (k) { S.fx[k] = e.target.checked; save(); } });
 function syncTitle() {
@@ -1574,7 +1593,8 @@ function syncSub() {
   chips($('#subStyles'), Object.entries(SUBSTYLES).map(([k, v]) => [k, v.n]), S.sub.style, (v) => { S.sub.style = v; syncSub(); save(); });
   range('subSize', () => S.sub.size, (v) => (S.sub.size = v), pct); range('subY', () => S.sub.y, (v) => (S.sub.y = v), pct);
   chips($('#asrModels'), Object.entries(MODELS).map(([k, m]) => [k, m.n, m.pro && !pro]), S.model, (v) => { if (MODELS[v].pro && !pro) { needPro('高精準辨識模式是付費功能。'); return; } S.model = v; S.modelPicked = true; syncSub(); save(); });
-  if (!$('#asrStat').textContent) $('#asrStat').textContent = pro ? '辨識完整長度。第一次使用要下載模型，請在 Wi-Fi 下使用。' : '免費會員每段影片辨識前 1 分鐘。第一次使用要下載模型，請在 Wi-Fi 下使用。';
+  if (!$('#asrStat').textContent && !pro) $('#asrStat').textContent = '免費會員每段影片辨識前 1 分鐘。';
+  document.querySelectorAll('[data-asrmode]').forEach((b) => { const on = b.dataset.asrmode === asrMode(); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); syncAsrUI();
   renderSubList();
 }
 function syncUI() { renderTrans(); renderAudio(); renderOutro(); renderTpls(); syncSub(); syncTitle(); syncFilter(); syncEdit(); renderWmList(); renderClips(); if (tab === 'cut') renderCut(); applyMute(); updateTimeline(); dirty = true; lastWorkKey = ''; }
@@ -1597,159 +1617,281 @@ HL.onChange((u) => {
 $('#acctBtn').addEventListener('click', () => { if (!HL.user) HL.openAuth('login'); else location.href = HL.url('/account/'); });
 
 // ---------- 匯出 ----------
-// ---------- 精準匯出（WebCodecs）：逐格解碼原始影片 → 套用與預覽相同的畫面處理 → H.264 編碼 → MP4 ----------
-// 聲音另外離線混音（原聲＋配樂＋音效），以時間戳對齊畫面，不受手機效能或背景切換影響
-let fastLabel = '';
-const FPS = 30;
-async function fastSupport() {
-  if (typeof VideoEncoder === 'undefined' || typeof AudioEncoder === 'undefined' || typeof VideoFrame === 'undefined' || typeof VideoDecoder === 'undefined' || !OACx) return { ok: false, why: '這個瀏覽器不支援 WebCodecs' };
-  try { await loadScript('vendor/mp4box.min.js'); await loadScript('aac.js?v=3'); await loadScript('vdec.js?v=1'); await loadScript('vendor/mp4-muxer.min.js'); } catch (e) { return { ok: false, why: e.message }; }
-  const [W, H] = outSize(); let vcfg = null;
-  for (const codec of ['avc1.640028', 'avc1.4d0028', 'avc1.42E028', 'avc1.640033']) {
-    const c = { codec, width: W, height: H, bitrate: S.q >= 1080 ? 8e6 : 5e6, framerate: FPS, avc: { format: 'avc' } };
-    try { if ((await VideoEncoder.isConfigSupported(c)).supported) { vcfg = c; break; } } catch (e) {}
+/* 精準匯出（WebCodecs）：逐格解碼原始影片 → 套用與預覽相同的畫面處理 → H.264 編碼 → MP4；聲音離線混音，以時間戳對齊畫面。
+   匯出工作有自己的一份設定、時間軸與畫布，畫每一格之前換進來、畫完換回去（中間不會讓出），所以可以一邊預覽、一邊在背景匯出 */
+const FPS = 30, ablob = (o) => new Blob([o], { type: 'video/mp4' });
+const chan = new MessageChannel(), chanQ = []; chan.port1.onmessage = () => chanQ.shift()?.();
+const tick = () => new Promise((r) => { chanQ.push(r); chan.port2.postMessage(0); }); // 讓出一下主執行緒（分頁在背景時也不會被拖慢）
+const nextFrame = () => (document.hidden ? tick() : new Promise((r) => { let d = 0; const f = () => { if (!d) { d = 1; r(); } }; requestAnimationFrame(f); setTimeout(f, 60); }));
+let frameOverride = null, exportSt = null;
+const grabCtx = () => [S, clips, segs, bounds, vtotal, total, pos, curSeg, inOutro, outroBg, transCache, exporting, playing, tab, frameOverride, exportSt, lastWorkKey, lastWorkT, lastWorkV, selWm, compareRaw, cv, ctx, work, wctx, baseC, bctx, outroImg, musicBuf];
+const putCtx = (a) => { [S, clips, segs, bounds, vtotal, total, pos, curSeg, inOutro, outroBg, transCache, exporting, playing, tab, frameOverride, exportSt, lastWorkKey, lastWorkT, lastWorkV, selWm, compareRaw, cv, ctx, work, wctx, baseC, bctx, outroImg, musicBuf] = a; };
+function inside(j, fn) { const o = grabCtx(); putCtx(j.v); try { return fn(); } finally { j.v = grabCtx(); putCtx(o); } }
+// 匯出用的畫布：Chrome 用 OffscreenCanvas（分頁切到背景時仍用顯示卡），其他瀏覽器用一般畫布
+const mkCanvas = () => (self.OffscreenCanvas && /Chrom(e|ium)\//.test(navigator.userAgent) ? new OffscreenCanvas(2, 2) : document.createElement('canvas'));
+// 和成片內容有關的設定；沒有變就不用重新匯出
+function exportSig() {
+  const { gapMin, model, modelPicked, asrWords, qPicked, auto, ...o } = S;
+  return JSON.stringify([o, plan().pro, clips.map((c) => [c.key, c.in, c.out, c.cuts.filter((x) => !x.off).map((x) => [x.s, x.e])])]);
+}
+const encCaps = new Map();
+async function encConfig(W, H, q) {
+  const k = W + 'x' + H; if (encCaps.has(k)) return encCaps.get(k);
+  for (const hw of ['prefer-hardware', 'no-preference']) for (const codec of ['avc1.640028', 'avc1.4d0028', 'avc1.42E028', 'avc1.640033']) {
+    const c = { codec, width: W, height: H, bitrate: q >= 1080 ? 8e6 : 5e6, framerate: FPS, hardwareAcceleration: hw, avc: { format: 'avc' } };
+    try { if ((await VideoEncoder.isConfigSupported(c)).supported) { encCaps.set(k, c); return c; } } catch (e) {}
   }
-  if (!vcfg) return { ok: false, why: '這台裝置沒有 H.264 編碼器' };
-  let acfg = null;
-  for (const codec of ['mp4a.40.2', 'opus']) { const c = { codec, sampleRate: 48000, numberOfChannels: 2, bitrate: 128000 }; try { if ((await AudioEncoder.isConfigSupported(c)).supported) { acfg = c; break; } } catch (e) {} }
-  if (!acfg) return { ok: false, why: '這台裝置沒有聲音編碼器' };
+  return null;
+}
+// 這組影片能不能逐格處理；不行時說明原因（只有這種情況才用即時錄製）
+async function fastSupport(q = S.q) {
+  if (/[?&]realtime=1/.test(location.search)) return { ok: false, why: '測試：強制即時錄製' };
+  if (typeof VideoEncoder === 'undefined' || typeof VideoFrame === 'undefined' || typeof VideoDecoder === 'undefined' || !OACx) return { ok: false, why: '這個瀏覽器版本不支援逐格匯出' };
+  try { await Promise.all([loadMedia(), loadScript('vendor/mp4-muxer.min.js')]); } catch (e) { return { ok: false, why: e.message }; }
+  const [W, H] = outSize(q), vcfg = await encConfig(W, H, q); if (!vcfg) return { ok: false, why: '這台裝置沒有 H.264 編碼器' };
   for (const c of clips) {
     if (!c.vd) { try { c.vd = await HLVD.open(c.file); } catch (e) { c.vd = null; } }
-    if (!c.vd) return { ok: false, why: `「${c.name}」無法逐格解碼（格式或編碼不支援）` };
+    if (!c.vd) return { ok: false, why: `「${c.name}」的格式無法逐格解碼` };
   }
-  return { ok: true, vcfg, acfg };
+  return { ok: true, vcfg };
 }
-// 原聲：依片段解碼成原始取樣率（MP4/MOV 只抽聲音軌、每段 60 秒；其他格式整檔解碼）
-const fullAudio = new Map();
-async function clipAudioChunks(c) {
-  if (fullAudio.has(c.url)) return fullAudio.get(c.url);
-  const p = (async () => {
-    let out = [];
-    try { const ch = await HLAAC.extractAdts(c.file, { chunkSec: 60 }); if (ch && ch.length) for (const x of ch) out.push({ t0: x.t0, buf: await decodeAB(await x.blob.arrayBuffer()) }); } catch (e) { out = []; }
-    if (!out.length) { try { out = [{ t0: 0, buf: await decodeAB(await c.file.arrayBuffer()) }]; } catch (e) { out = []; } } // 沒有聲音軌時就是靜音
-    return out;
-  })();
-  fullAudio.set(c.url, p); if (fullAudio.size > 3) fullAudio.delete(fullAudio.keys().next().value);
-  return p;
+// 原聲：20 秒一塊，用到才解碼（48 kHz），只留最近幾塊
+const pcmCache = new Map();
+async function voiceChunks(c) {
+  let ch = null; try { ch = await aacChunks(c); } catch (e) { console.warn('抽取聲音軌失敗，改用整檔解碼', e); }
+  if (ch && ch.length) return ch.map((x, i) => ({ key: c.url + '#' + i, t0: x.t0, pre: x.pre, dur: x.dur, get: async () => decodeAB(await x.blob.arrayBuffer(), 48000) }));
+  if (await noAudioTrack(c)) return [];
+  return [{ key: c.url, t0: 0, pre: 0, dur: Infinity, get: async () => { try { return await decodeAB(await c.file.arrayBuffer(), 48000); } catch (e) { return null; } } }]; // 沒有聲音軌時就是靜音
 }
-async function mixBlock(B0, B1) {
-  const SRm = 48000, len = Math.max(1, Math.round((B1 - B0) * SRm)), oc = new OACx(2, len, SRm), sp = S.speed;
-  const T0 = B0 * sp, T1 = B1 * sp;
-  const vg = oc.createGain(); vg.gain.value = S.mute ? 0 : S.orig; vg.connect(oc.destination);
-  for (const sg of segs) {
+function pcmOf(ch) {
+  let p = pcmCache.get(ch.key); if (p) { pcmCache.delete(ch.key); pcmCache.set(ch.key, p); return p; }
+  p = ch.get(); p.catch(() => pcmCache.delete(ch.key)); pcmCache.set(ch.key, p); while (pcmCache.size > 6) pcmCache.delete(pcmCache.keys().next().value); return p;
+}
+// 音量曲線：pts=[[秒, 音量], …] 之間直線變化，截取從 b0 開始的這一塊
+function gainCurve(g, pts, b0, b1) {
+  const at = (t) => { let i = 0; while (i < pts.length && pts[i][0] <= t) i++; if (!i) return pts[0][1]; if (i >= pts.length) return pts[pts.length - 1][1]; const [t0, v0] = pts[i - 1], [t1, v1] = pts[i]; return t1 > t0 ? v0 + (v1 - v0) * (t - t0) / (t1 - t0) : v1; };
+  g.setValueAtTime(at(b0), 0); for (const [t, v] of pts) if (t > b0 && t < b1) g.linearRampToValueAtTime(v, t - b0); g.linearRampToValueAtTime(at(b1), b1 - b0);
+}
+const CUT_FADE = .01; // 剪接處聲音淡入淡出 10 毫秒，避免爆音
+async function mixBlock(j, B0, B1) {
+  const { st, sg: sgs, len: totalTL } = j, SRm = 48000, oc = new OACx(2, Math.max(1, Math.round((B1 - B0) * SRm)), SRm), sp = st.speed, T0 = B0 * sp, T1 = B1 * sp;
+  const vg = oc.createGain(); vg.gain.value = st.mute ? 0 : st.orig; vg.connect(oc.destination);
+  if (!st.mute && st.orig > 0) for (const [i, sg] of sgs.entries()) {
     const a = Math.max(T0, sg.t0), b = Math.min(T1, sg.t0 + (sg.e - sg.s)); if (b <= a) continue;
-    const ss = sg.s + (a - sg.t0), se = sg.s + (b - sg.t0), when = (a - T0) / sp;
-    for (const ch of await clipAudioChunks(sg.c)) {
-      const x = Math.max(ss, ch.t0), y = Math.min(se, ch.t0 + ch.buf.duration); if (y <= x) continue;
-      const n = oc.createBufferSource(); n.buffer = ch.buf; n.playbackRate.value = sp; n.connect(vg);
-      n.start(when + (x - ss) / sp, x - ch.t0, y - x);
+    const ss = sg.s + (a - sg.t0), se = sg.s + (b - sg.t0), when = (a - T0) / sp, p = sgs[i - 1], n = sgs[i + 1];
+    const eg = oc.createGain(), x0 = sg.t0 / sp, x1 = (sg.t0 + sg.e - sg.s) / sp, f = Math.min(CUT_FADE, (x1 - x0) / 3);
+    const jin = !(p && p.c.url === sg.c.url && Math.abs(p.e - sg.s) < .02), jout = !(n && n.c.url === sg.c.url && Math.abs(n.s - sg.e) < .02);
+    gainCurve(eg.gain, [[x0, jin ? 0 : 1], [x0 + f, 1], [x1 - f, 1], [x1, jout ? 0 : 1]], B0, B1); eg.connect(vg);
+    for (const ch of await (j.voice[sg.c.url] ||= voiceChunks(sg.c))) {
+      if (ch.t0 >= se || ch.t0 + ch.dur <= ss) continue; const buf = await pcmOf(ch); if (!buf) continue;
+      const x = Math.max(ss, ch.t0), y = Math.min(se, ch.t0 + buf.duration - ch.pre); if (y <= x) continue;
+      const nd = oc.createBufferSource(); nd.buffer = buf; nd.playbackRate.value = sp; nd.connect(eg); nd.start(when + (x - ss) / sp, x - ch.t0 + ch.pre, y - x);
     }
   }
-  if (musicBuf && S.music.id) {
-    const mg = oc.createGain(); mg.connect(oc.destination); const d = musicBuf.duration, totalOut = total / sp;
-    mg.gain.setValueAtTime(S.music.vol, 0);
-    if (S.music.fade) { const fs = Math.min(2, totalOut), st = totalOut - fs - B0; if (st < B1 - B0) { mg.gain.setValueAtTime(S.music.vol * clamp((totalOut - Math.max(B0, st + B0)) / fs, 0, 1), Math.max(0, st)); mg.gain.linearRampToValueAtTime(0, Math.max(0, totalOut - B0)); } }
-    const off = S.music.offset + B0;
-    if (S.music.loop || off < d) { const n = oc.createBufferSource(); n.buffer = musicBuf; n.loop = S.music.loop; n.connect(mg); n.start(0, S.music.loop ? off % d : off); }
+  const mb = j.music, end = totalTL / sp;
+  if (mb && st.music.id) {
+    const mg = oc.createGain(), d = mb.duration, v = st.music.vol, fs = Math.min(2, end); mg.connect(oc.destination);
+    gainCurve(mg.gain, st.music.fade ? [[0, v], [end - fs, v], [end, 0]] : [[0, v]], B0, B1);
+    const off = st.music.offset + B0; if (st.music.loop || off < d) { const n = oc.createBufferSource(); n.buffer = mb; n.loop = st.music.loop; n.connect(mg); n.start(0, st.music.loop ? off % d : off); }
   }
-  const sg2 = oc.createGain(); sg2.gain.value = S.sfxVol; sg2.connect(oc.destination);
-  for (const [T, k] of sfxEvents()) { if (T < T0 - 3 || T >= T1) continue; const buf = sfxBufs.get(k) || await loadSfx(k); if (!buf) continue; const n = oc.createBufferSource(); n.buffer = buf; n.connect(sg2); const w = (T - T0) / sp; if (w >= 0) n.start(w); else if (-w < buf.duration) n.start(0, -w); }
+  const sg2 = oc.createGain(); sg2.gain.value = st.sfxVol; sg2.connect(oc.destination);
+  for (const [T, k] of j.ev) { if (T < T0 - 3 || T >= T1) continue; const buf = sfxBufs.get(k) || await loadSfx(k); if (!buf) continue; const n = oc.createBufferSource(); n.buffer = buf; n.connect(sg2); const w = (T - T0) / sp; if (w >= 0) n.start(w); else if (-w < buf.duration) n.start(0, -w); }
   return oc.startRendering();
 }
-let frameOverride = null, exportSt = null, fastRunning = false;
-async function runFastExport(sup) {
-  fastRunning = true;
-  const { vcfg, acfg } = sup, W = vcfg.width, H = vcfg.height, outDur = total / S.speed, N = Math.max(1, Math.round(outDur * FPS));
-  let target, fileHandle = null, writable = null;
-  try {
-    if (!navigator.storage?.getDirectory || !('createWritable' in FileSystemFileHandle.prototype)) throw 0;
-    const root = await navigator.storage.getDirectory(); fileHandle = await root.getFileHandle('houlala-export.mp4', { create: true }); writable = await fileHandle.createWritable();
-    target = new Mp4Muxer.FileSystemWritableFileStreamTarget(writable);
-  } catch (e) { target = new Mp4Muxer.ArrayBufferTarget(); writable = null; }
-  const aac = acfg.codec === 'mp4a.40.2';
-  const muxer = new Mp4Muxer.Muxer({ target, video: { codec: 'avc', width: W, height: H, frameRate: FPS }, audio: { codec: aac ? 'aac' : 'opus', numberOfChannels: 2, sampleRate: 48000 }, fastStart: writable ? false : 'in-memory', firstTimestampBehavior: 'offset' });
-  let encErr = null;
-  const venc = new VideoEncoder({ output: (ch, meta) => muxer.addVideoChunk(ch, meta), error: (e) => { encErr = e; } });
-  venc.configure(vcfg);
-  const aenc = new AudioEncoder({ output: (ch, meta) => muxer.addAudioChunk(ch, meta), error: (e) => { encErr = e; } });
-  aenc.configure(acfg);
-  fastLabel = `MP4（H.264${aac ? '＋AAC' : '＋Opus'}）`;
-  const rc = document.createElement('canvas'), t0w = performance.now();
-  let gen = null, genClip = null, cur = null, nxt = null, lastSegIdx = -1, outroEntered = false, audioDone = 0;
-  const closeGen = async () => { if (cur) { cur.close(); cur = null; } if (nxt) { nxt.close(); nxt = null; } if (gen) { try { await gen.return(); } catch (e) {} gen = null; } genClip = null; };
-  const BLOCK = 10;
+// 聲音編碼：優先用瀏覽器內建的 AAC；沒有（例如 iOS 16～18 的 Safari、部分 Linux）就用背景執行緒的備援編碼器，成片一律是 AAC，手機和社群平台都能播
+async function audioEnc(j, muxer) {
+  const cfg = { codec: 'mp4a.40.2', sampleRate: 48000, numberOfChannels: 2, bitrate: 128000 };
+  if (typeof AudioEncoder !== 'undefined' && lsGet('hl:aenc') !== 'wasm') {
+    let ok = false; try { ok = (await AudioEncoder.isConfigSupported(cfg)).supported; } catch (e) {}
+    if (ok) {
+      const enc = new AudioEncoder({ output: (ch, meta) => { try { muxer.addAudioChunk(ch, meta); } catch (e) { j.err = e; } }, error: (e) => { lsSet('hl:aenc', 'wasm'); j.err = Object.assign(e, { retry: 1 }); } }); enc.configure(cfg);
+      return { label: 'AAC', push(b, t) { const n = b.length, data = new Float32Array(n * 2); data.set(b.getChannelData(0), 0); data.set(b.getChannelData(1), n); const ad = new AudioData({ format: 'f32-planar', sampleRate: 48000, numberOfFrames: n, numberOfChannels: 2, timestamp: Math.round(t * 1e6), data }); enc.encode(ad); ad.close(); }, end: () => enc.flush(), close: () => { try { if (enc.state !== 'closed') enc.close(); } catch (e) {} } };
+    }
+  }
+  const w = new Worker('aac-enc.js?v=1', { type: 'module' }), wait = new Map(); let id = 0, n = 0, ready, bad; const up = new Promise((r, x) => { ready = r; bad = x; }); up.catch(() => {});
+  const fail = (m) => { const e = new Error('聲音編碼失敗：' + m); bad(e); wait.forEach((p) => p.rej(e)); wait.clear(); j.err = j.err || e; };
+  w.onerror = (e) => fail(e.message || '無法載入'); w.onmessage = (e) => {
+    const m = e.data; if (m.type === 'ready') { ready(); return; } if (m.type === 'error') { fail(m.message); return; }
+    let o = 0; try { for (const s of m.sizes) { muxer.addAudioChunkRaw(m.data.subarray(o, o + s), 'key', n * 1024 / 48000 * 1e6, 1024 / 48000 * 1e6, n ? undefined : { decoderConfig: { codec: 'mp4a.40.2', numberOfChannels: 2, sampleRate: 48000, description: new Uint8Array([0x11, 0x90]) } }); o += s; n++; } wait.get(m.id)?.res(); } catch (x) { wait.get(m.id)?.rej(x); } wait.delete(m.id);
+  };
+  const ask = (m, t) => new Promise((res, rej) => { m.id = ++id; wait.set(m.id, { res, rej }); w.postMessage(m, t || []); });
+  w.postMessage({ type: 'init', rate: 48000, bitrate: 128000 }); await up;
+  return { label: 'AAC', push(b) { const l = b.getChannelData(0).slice(), r = b.getChannelData(1).slice(); return ask({ type: 'pcm', l, r }, [l.buffer, r.buffer]); }, end: () => ask({ type: 'end' }), close: () => w.terminate() };
+}
+// 匯出檔放哪裡：優先寫進瀏覽器的私有檔案空間（背景執行緒寫入，長影片不佔記憶體）；不支援或空間不足就放記憶體
+async function makeFile(size, mem) {
+  if (!mem) try {
+    const e = await navigator.storage.estimate(); if (e.quota && e.quota - e.usage < size * 1.3) throw new Error('空間不足');
+    const name = Date.now().toString(36) + uid() + '.mp4', w = new Worker('opfs.js?v=1'); let up, down, bad; const ready = new Promise((r, x) => { up = r; bad = x; }), closed = new Promise((r) => { down = r; }); const f = { err: null };
+    w.onmessage = (e) => { const m = e.data; if (m.type === 'ready') up(); else if (m.type === 'closed') down(); else { f.err = new Error(m.message); bad(f.err); down(); } }; w.onerror = (e) => { f.err = new Error(e.message || '無法寫入'); bad(f.err); down(); };
+    w.postMessage({ type: 'open', name }); await Promise.race([ready, new Promise((_, x) => setTimeout(() => x(new Error('逾時')), 4000))]).catch((e) => { w.terminate(); throw e; });
+    f.write = (data, at) => { if (f.err) throw f.err; w.postMessage({ type: 'write', data, at }, [data.buffer]); };
+    f.close = async () => { w.postMessage({ type: 'close' }); await closed; w.terminate(); if (f.err) throw f.err; const d = await (await navigator.storage.getDirectory()).getDirectoryHandle('exports'); return ablob(await (await d.getFileHandle(name)).getFile()); };
+    f.abort = () => { w.postMessage({ type: 'abort' }); setTimeout(() => w.terminate(), 1500); }; f.name = name; return f;
+  } catch (e) { console.info('匯出檔改放記憶體：', e.message || e); }
+  const head = new Uint8Array(FCH), parts = []; let hn = 0;
+  return { err: null, name: '', write(data, at) { if (at < FCH) { head.set(data, at); hn = Math.max(hn, at + data.length); } else parts.push([at, new Blob([data])]); }, close: async () => new Blob([head.slice(0, hn), ...parts.sort((a, b) => a[0] - b[0]).map((x) => x[1])], { type: 'video/mp4' }), abort() { parts.length = 0; } };
+}
+const FCH = 8 << 20;
+let job = null, bgT = 0; const jobHooks = [];
+const jobEvt = (j) => jobHooks.forEach((f) => { try { f(j); } catch (e) { console.error(e); } });
+const fpsKey = (q) => 'hl:fps' + q;
+// 預估匯出要幾秒：用這台裝置上次的實際速度；沒有紀錄回傳 null
+const exportEta = (q = S.q, sec = total / S.speed) => { const f = +lsGet(fpsKey(q)); return f > 0 ? sec * FPS / f + 1 : null; };
+/* 建立並執行一個匯出工作。opt.bg：背景先做；opt.bench：只試跑幾格量速度。
+   j：{ state:'run'|'done'|'fail'|'cancel', p, eta, fps, blob, W, H, dur, took, label, why } */
+function startJob(q = S.q, opt = {}) {
+  const st = JSON.parse(JSON.stringify({ ...S, q })), map = new Map(), cl = clips.map((c) => { const x = { ...c, cuts: c.cuts.map((y) => ({ ...y })), thumbs: [] }; map.set(c, x); return x; }), t = timeline(cl, st), [W, H] = outSize(q);
+  const cv2 = mkCanvas(), ba2 = mkCanvas(), wk2 = mkCanvas(), rd = needRead(st); cv2.width = W; cv2.height = H; wk2._read = rd;
+  const j = { id: uid(), sig: exportSig(), q, W, H, st, sg: t.segs, len: t.total, dur: t.total / st.speed, music: musicBuf, voice: {}, state: 'run', p: 0, eta: null, fps: 0, bg: !!opt.bg, bench: opt.bench || 0, t0: performance.now(), mem: !!opt.mem, blob: null, err: null, stop: false };
+  j.v = [st, cl, t.segs, t.bounds, t.vtotal, t.total, 0, 0, false, null, new Map(), true, false, 'clips', null, null, '', -1, null, -1, false, cv2, cv2.getContext('2d'), wk2, wk2.getContext('2d', rd ? { willReadFrequently: true } : undefined), ba2, ba2.getContext('2d'), outroImg, musicBuf];
+  j.ev = inside(j, () => sfxEvents()); j.cancel = () => { if (j.state === 'run') { j.stop = true; j.wake?.(); } };
+  j.done = runJob(j).then((r) => { j.state = 'done'; j.p = 1; j.eta = 0; Object.assign(j, r); }, (e) => { j.state = e?.message === 'cancel' ? 'cancel' : 'fail'; j.why = e?.message || String(e); j.error = e; if (j.state === 'fail') console.error('匯出失敗', e); }).then(() => { j.took = (performance.now() - j.t0) / 1000; if (!j.bench) jobEvt(j); return j; });
+  return j;
+}
+async function runJob(j) {
+  const { W, H, st, dur } = j, sup = await fastSupport(j.q); if (!sup.ok) throw Object.assign(new Error(sup.why), { unsupported: 1 });
+  inside(j, () => clips.forEach((c) => { c.vd = c.vd || HLVD_OF(c); }));
+  const N = j.bench ? Math.min(j.bench, Math.round(dur * FPS)) : Math.max(1, Math.round(dur * FPS)), sp = st.speed, stopped = () => { if (j.stop) throw new Error('cancel'); if (j.err) throw j.err; if (file?.err) throw Object.assign(file.err, { retry: 'mem' }); };
+  let file = null, muxer = null, aud = null, vt = 0;
+  if (!j.bench) {
+    file = await makeFile(dur * (sup.vcfg.bitrate + 128000) / 8, j.mem);
+    muxer = new Mp4Muxer.Muxer({ target: new Mp4Muxer.StreamTarget({ onData: (d, at) => file.write(d.slice(), at), chunked: true, chunkSize: FCH }), video: { codec: 'avc', width: W, height: H, frameRate: FPS }, audio: { codec: 'aac', numberOfChannels: 2, sampleRate: 48000 }, fastStart: { expectedVideoChunks: N, expectedAudioChunks: Math.ceil(dur * 48000 / 1024) + 12 }, firstTimestampBehavior: 'offset' });
+  }
+  const venc = new VideoEncoder({ output: (ch, meta) => { try { muxer?.addVideoChunk(ch, meta); } catch (e) { j.err = j.err || e; } }, error: (e) => { j.err = j.err || e; } }); venc.configure(sup.vcfg);
+  const vq = 'ondequeue' in venc, vroom = () => new Promise((r) => { if (vq) venc.addEventListener('dequeue', r, { once: true }); else setTimeout(r, 3); });
+  let gen = null, genClip = null, cur = null, nxt = null, last = -1, outro = false; const wakes = [];
+  j.wake = () => { while (wakes.length) wakes.shift()(); };
+  const closeGen = async () => { if (cur) { cur.close(); cur = null; } if (nxt) { nxt.close(); nxt = null; } if (gen) { const g = gen; gen = null; try { await g.return(); } catch (e) {} } genClip = null; };
+  // 聲音：10 秒一塊，和畫面同時進行，最多超前 20 秒
+  const audio = j.bench ? null : (async () => {
+    aud = await audioEnc(j, muxer); for (let b0 = 0; b0 < dur - 1e-6; b0 += 10) { while (!j.stop && !j.err && b0 > vt + 20) await new Promise((r) => wakes.push(r)); if (j.stop || j.err) return; const b1 = Math.min(dur, b0 + 10); await aud.push(await mixBlock(j, b0, b1), b0); }
+    await aud.end();
+  })(); audio?.catch((e) => { j.err = j.err || e; });
+  let t0 = 0, slice = performance.now(), hook = 0;
   try {
     for (let k = 0; k < N; k++) {
-      if (expCancel) throw new Error('cancel'); if (encErr) throw encErr;
-      const outT = k / FPS, T = Math.min(total - 1e-4, outT * S.speed);
-      // 聲音：每 10 秒一塊，先於畫面送進編碼器
-      while (audioDone < Math.min(outDur, outT + BLOCK) - 1e-6) {
-        const b0 = audioDone, b1 = Math.min(outDur, b0 + BLOCK), buf = await mixBlock(b0, b1);
-        const n = buf.length, data = new Float32Array(n * 2); data.set(buf.getChannelData(0), 0); data.set(buf.getChannelData(1), n);
-        const ad = new AudioData({ format: 'f32-planar', sampleRate: 48000, numberOfFrames: n, numberOfChannels: 2, timestamp: Math.round(b0 * 1e6), data }); aenc.encode(ad); ad.close();
-        audioDone = b1;
-      }
-      pos = T;
-      if (isOutroAt(T)) {
-        if (!outroEntered) { outroEntered = true; if (bounds.length && lastSegIdx >= 0) transCache.set(vtotal.toFixed(2), copyCanvas(baseC)); outroBg = copyCanvas(work); await closeGen(); }
-        frameOverride = null; exportSt = null; inOutro = true;
+      stopped(); if (k === 10) t0 = performance.now(); // 前幾格要暖機，不列入速度計算
+      const outT = k / FPS, T = Math.min(j.len - 1e-4, outT * sp); vt = outT;
+      const at = inside(j, () => { pos = T; return isOutroAt(T) ? null : toSrc(T); });
+      if (!at) {
+        if (!outro) { outro = true; inside(j, () => { if (bounds.length && last >= 0) transCache.set(vtotal.toFixed(2), copyCanvas(baseC)); outroBg = copyCanvas(work); frameOverride = null; exportSt = null; inOutro = true; }); await closeGen(); }
       } else {
-        const r = toSrc(T);
-        if (r.i !== lastSegIdx) {
-          const b = bounds.find((x) => Math.abs(x - r.sg.t0) < .01);
-          if (lastSegIdx >= 0 && b != null) transCache.set(b.toFixed(2), copyCanvas(baseC));
-          // 同一段影片的連續區間用同一個解碼器往下讀；換影片或往回跳才重開
-          const prev = segs[lastSegIdx];
-          if (!gen || genClip !== r.c || (prev && r.sg.s < prev.e - .01) || (prev && r.sg.s - prev.e > 3)) {
-            await closeGen(); genClip = r.c;
-            let to = r.sg.e; for (let j = r.i + 1; j < segs.length && segs[j].c === r.c; j++) to = segs[j].e;
-            gen = HLVD.frames(r.c.vd, r.sg.s, to);
+        if (at.i !== last) {
+          const prev = j.sg[last]; inside(j, () => { const b = bounds.find((x) => Math.abs(x - at.sg.t0) < .01); if (last >= 0 && b != null) transCache.set(b.toFixed(2), copyCanvas(baseC)); curSeg = at.i; setWork(); });
+          // 同一支影片往後的區間用同一個解碼器往下讀；換影片或往回跳才重開
+          if (!gen || genClip.url !== at.c.url || (prev && at.sg.s < prev.e - .01)) {
+            await closeGen(); genClip = at.c; const rs = [[at.sg.s, at.sg.e]]; for (let i = at.i + 1; i < j.sg.length && j.sg[i].c.url === at.c.url && j.sg[i].s >= rs[rs.length - 1][1] - .01; i++) rs.push([j.sg[i].s, j.sg[i].e]);
+            gen = HLVD.frames(at.c.vd, rs);
           }
-          lastSegIdx = r.i; curSeg = r.i; setWork();
+          last = at.i;
         }
-        // 取到「時間 ≤ 目前來源時間」的最新一格
-        const st = r.st + .5 / FPS * S.speed;
+        const s0 = at.st + .5 / FPS * sp; // 取「時間不晚於目前來源時間」的最新一格
         if (!cur) { const x = await gen.next(); cur = x.done ? null : x.value; }
-        while (true) {
-          if (!nxt) { const x = await gen.next(); nxt = x.done ? null : x.value; }
-          if (nxt && nxt.timestamp / 1e6 <= st) { if (cur) cur.close(); cur = nxt; nxt = null; } else break;
-        }
-        if (cur) frameOverride = HLVD.oriented(r.c.vd, cur, rc);
-        exportSt = r.st; inOutro = false;
+        while (true) { if (!nxt) { const x = await gen.next(); nxt = x.done ? null : x.value; } if (nxt && nxt.timestamp / 1e6 <= s0) { if (cur) cur.close(); cur = nxt; nxt = null; } else break; }
+        stopped();
       }
-      lastWorkKey = ''; render();
-      const vf = new VideoFrame(cv, { timestamp: Math.round(outT * 1e6), duration: Math.round(1e6 / FPS) });
+      const vf = inside(j, () => {
+        if (at && cur) { frameOverride = { img: cur, rot: at.c.vd.rot }; exportSt = at.st; }
+        lastWorkKey = ''; render(); return new VideoFrame(cv, { timestamp: Math.round(outT * 1e6), duration: Math.round(1e6 / FPS) });
+      });
       venc.encode(vf, { keyFrame: k % (FPS * 2) === 0 }); vf.close();
-      while (venc.encodeQueueSize > 6) await new Promise((r) => setTimeout(r, 2));
-      if (k % 6 === 0) {
-        const pc = (k + 1) / N, el = (performance.now() - t0w) / 1000;
-        $('#expBar').style.width = (pc * 100).toFixed(1) + '%';
-        $('#expTxt').textContent = `精準匯出 ${Math.round(pc * 100)}%・約剩 ${Math.max(0, Math.round(el / pc - el))} 秒（不用保持畫面播放，但請不要關閉頁面）`;
-        await new Promise((r) => setTimeout(r, 0));
-      }
+      while (venc.encodeQueueSize > 8 && !j.err && !j.stop) await vroom();
+      if (k % 30 === 0) j.wake();
+      const n = performance.now();
+      if (n - slice > (playing ? 9 : 24)) { await (playing ? nextFrame() : tick()); slice = performance.now(); }
+      if (n - hook > 200 && k > 12) { hook = n; j.p = (k + 1) / N; j.fps = (k - 10) / Math.max(.001, (n - t0) / 1000); j.eta = (N - k) / j.fps + .5; if (!j.bench) jobEvt(j); }
     }
-    await venc.flush(); await aenc.flush(); if (encErr) throw encErr;
-    muxer.finalize();
-    let blob;
-    if (writable) { await writable.close(); blob = new Blob([await fileHandle.getFile()], { type: 'video/mp4' }); }
-    else blob = new Blob([target.buffer], { type: 'video/mp4' });
-    return blob;
-  } finally {
-    fastRunning = false; await closeGen(); frameOverride = null; exportSt = null; inOutro = false;
-    try { if (venc.state !== 'closed') venc.close(); } catch (e) {} try { if (aenc.state !== 'closed') aenc.close(); } catch (e) {}
-    if (writable && expCancel) { try { await writable.abort(); } catch (e) {} }
+    vt = Infinity; j.wake(); await venc.flush(); stopped(); j.fps = Math.max(1, N - 10) / Math.max(.001, (performance.now() - (t0 || j.t0)) / 1000);
+    if (j.bench) return {};
+    await audio; stopped(); muxer.finalize(); const blob = await file.close(); if (!blob.size) throw new Error('匯出的檔案是空的');
+    if (N > 60) lsSet(fpsKey(j.q), j.fps.toFixed(1));
+    return { blob, label: `MP4（H.264＋${aud.label}）`, file: file.name };
+  } catch (e) { file?.abort(); throw e; }
+  finally {
+    vt = Infinity; j.wake(); await closeGen(); try { if (venc.state !== 'closed') venc.close(); } catch (e) {} if (j.stop || j.err) await audio?.catch(() => {}); aud?.close(); j.v = null; j.voice = null; j.music = null;
   }
 }
-function showExportResult(blob, type, label) {
-  if (outUrl) URL.revokeObjectURL(outUrl); outUrl = URL.createObjectURL(blob);
-  const ext = type.includes('mp4') ? 'mp4' : 'webm', name = `houlala_${new Date().toISOString().slice(0, 16).replace(/[-:T]/g, '')}.${ext}`;
-  $('#outv').src = outUrl; $('#dlBtn').href = outUrl; $('#dlBtn').download = name;
-  const f = new File([blob], name, { type }), canShare = navigator.canShare && navigator.canShare({ files: [f] });
-  $('#shareBtn').hidden = !canShare; $('#shareBtn').onclick = () => navigator.share({ files: [f], title: 'Houlala 剪輯' }).catch(() => {});
-  $('#expInfo').textContent = `${label || ext.toUpperCase()}・${(blob.size / 1048576).toFixed(1)} MB・${cv.width}×${cv.height}・${fmt(total / S.speed)}` + (ext === 'webm' ? '。WebM 可直接上傳 YouTube；其他平台若不支援，可再轉成 MP4。' : '') + (/iPhone|iPad/.test(navigator.userAgent) ? '。iPhone 請按「分享／存到相簿」→「儲存影片」。' : '');
-  $('#expRun').hidden = true; $('#expDone').hidden = false;
+const HLVD_OF = (c) => clipReg.get(c.id)?.vd || clips.find((x) => x.url === c.url && x.vd)?.vd || null;
+// 執行到成功為止：內建聲音編碼器失敗 → 換備援編碼器；檔案空間不足 → 改放記憶體。各重試一次
+async function exportJob(q, opt = {}) {
+  if (job && job.state === 'run') { if (job.sig === exportSig() && job.q === q) { job.bg = job.bg && !!opt.bg; return job.done; } job.cancel(); await job.done; }
+  if (opt.bg) lsSet('hl:bgexp', 'run'); let j;
+  for (let k = 0; k < 3; k++) { j = job = startJob(q, opt); jobEvt(j); await j.done; if (j.state !== 'fail' || !j.error?.retry) break; if (j.error.retry === 'mem') opt = { ...opt, mem: true }; }
+  if (lsGet('hl:bgexp') === 'run') lsSet('hl:bgexp', null);
+  if (j.state === 'done') sweepExports(j.file); return j;
 }
-let rec = null, sink = null, writeChain = Promise.resolve(), expCancel = false, outUrl = '', expMime = '';
+// 只留最近兩個匯出檔，其他的清掉
+async function sweepExports(keep) {
+  try { const d = await (await navigator.storage.getDirectory()).getDirectoryHandle('exports'), names = []; for await (const [n] of d.entries()) names.push(n); names.sort(); for (const n of names.slice(0, -2)) if (n !== keep) await d.removeEntry(n).catch(() => {}); } catch (e) {}
+}
+// 量一下這台裝置的匯出速度（試跑 45 格，不存檔），用來在開始前告訴使用者大約要多久
+async function benchExport(q = S.q) { if (job?.state === 'run') return job.fps || null; const j = startJob(q, { bench: 45 }); await j.done; if (j.state !== 'done') return null; lsSet(fpsKey(q), j.fps.toFixed(1)); return j.fps; }
+// ---- 背景先匯出：停下操作 2 秒後開始；設定改了就取消重做 ----
+let bgWhy = '';
+async function bgAllowed() {
+  if (!clips.length || proUsed().length) { bgWhy = ''; return false; }
+  if (/run|bad/.test(lsGet('hl:bgexp') || '')) { bgWhy = '上次在背景匯出時頁面被系統關閉，這次改成按「匯出」才開始'; return false; }
+  if (navigator.deviceMemory && navigator.deviceMemory < 4) { bgWhy = '這台裝置記憶體較小，按「匯出」才開始'; return false; }
+  try { const b = await navigator.getBattery?.(); if (b && !b.charging && b.level < .2) { bgWhy = '電量低於 20%，先不在背景匯出；按「匯出」才開始'; return false; } } catch (e) {}
+  bgWhy = ''; return true;
+}
+if (lsGet('hl:bgexp') === 'run') lsSet('hl:bgexp', 'bad'); // 上次開著背景匯出時整頁被關掉（多半是記憶體不足）
+addEventListener('pagehide', () => { if (lsGet('hl:bgexp') === 'run') lsSet('hl:bgexp', null); });
+const bgOn = () => !!(S.auto?.done || expOnce); let expOnce = false;
+function bgSoon(ms = 2000) {
+  clearTimeout(bgT); if (job?.state === 'run' && job.bg && job.sig !== exportSig()) job.cancel();
+  if (!bgOn()) return; bgT = setTimeout(async () => { if (exporting || adding || asrBusy || !segs.length || !bgOn()) return; if (job && job.state !== 'fail' && job.state !== 'cancel' && job.sig === exportSig()) return; if (await bgAllowed()) exportJob(S.q, { bg: true }); else jobEvt(null); }, ms);
+}
+const jobFresh = () => (job && job.state === 'done' && job.sig === exportSig() ? job : null);
+let outUrl = '', outJob = null;
+function resultFile(blob, type) { const name = `houlala_${new Date().toISOString().slice(0, 16).replace(/[-:T]/g, '')}.${type.includes('mp4') ? 'mp4' : 'webm'}`; return { name, f: new File([blob], name, { type }) }; }
+function showExportResult(blob, type, label, W, H, dur, took) {
+  if (outUrl) URL.revokeObjectURL(outUrl); outUrl = URL.createObjectURL(blob);
+  const { name, f } = resultFile(blob, type), ext = name.split('.').pop();
+  $('#outv').src = outUrl; $('#dlBtn').href = outUrl; $('#dlBtn').download = name;
+  const canShare = navigator.canShare && navigator.canShare({ files: [f] });
+  $('#shareBtn').hidden = !canShare; $('#shareBtn').onclick = () => navigator.share({ files: [f], title: 'Houlala 剪輯' }).catch(() => {});
+  $('#expInfo').textContent = `${label || ext.toUpperCase()}・${(blob.size / 1048576).toFixed(1)} MB・${W}×${H}・${fmt(dur)}${took ? `・匯出花了 ${Math.round(took)} 秒` : ''}` + (ext === 'webm' ? '。WebM 可直接上傳 YouTube；其他平台若不支援，可再轉成 MP4。' : '') + (/iPhone|iPad/.test(navigator.userAgent) ? '。iPhone 請按「分享／存到相簿」→「儲存影片」。' : '');
+  $('#exp').hidden = false; $('#expRun').hidden = true; $('#expAsk').hidden = true; $('#expDone').hidden = false;
+}
+const showJob = (j) => { outJob = j; showExportResult(j.blob, 'video/mp4', j.label, j.W, j.H, j.dur, j.took); };
+const secTxt = (s) => (s >= 90 ? `${Math.round(s / 60)} 分鐘` : `${Math.max(1, Math.round(s))} 秒`);
+const NOTE_FAST = () => (IS_MOBILE ? '請把這個頁面留在最前面，先不要切到其他 App 或鎖定螢幕。' : '可以切換到其他分頁，但請不要關閉這一頁。');
+let expWatch = false; // 使用者正開著匯出視窗等結果
+function jobUI(j) {
+  const b = $('#exportBtn'), run = j?.state === 'run' || job?.state === 'run', fr = jobFresh();
+  b.textContent = run && !expWatch ? '匯出中…' : fr ? '下載成片' : '匯出'; b.classList.toggle('ready', !!fr);
+  if (!expWatch || !j) return;
+  if (j.state === 'run') { $('#expBar').style.width = (j.p * 100).toFixed(1) + '%'; $('#expTxt').textContent = j.eta == null ? '準備中…' : `${Math.round(j.p * 100)}%・約剩 ${secTxt(j.eta)}`; const slow = j.q >= 1080 && j.eta != null && j.p < .5 && (j.eta / (1 - j.p) > (IS_MOBILE ? 60 : 180)); $('#expSlow').hidden = !slow; if (slow) $('#expSlowTxt').textContent = `這台裝置匯出 1080p 大約要 ${secTxt(j.eta / (1 - j.p))}。改用 720p 大約 ${secTxt(j.eta / (1 - j.p) * .5)}，手機上看差別不大。`; }
+}
+jobHooks.push(jobUI);
+async function openExport() {
+  if (!segs.length || exporting) return;
+  if (!HL.user && !HL.open()) { HL.needActive('匯出影片'); return; }
+  if (HL.needActive('匯出影片')) return;
+  const used = proUsed(); if (used.length) { needPro(`這支影片用到付費功能：${used.join('、')}。升級後即可匯出，或先移除這些設定。`); return; }
+  if (playing) stopPlay(); clearTimeout(bgT);
+  const fr = jobFresh(); if (fr) { showJob(fr); return; }
+  $('#exp').hidden = false; $('#expRun').hidden = false; $('#expDone').hidden = true; $('#expAsk').hidden = true; $('#expSlow').hidden = true; $('#expBar').style.width = '0%'; $('#expTxt').textContent = '檢查裝置支援的格式…'; $('#expNote').textContent = NOTE_FAST(); $('#expHide').hidden = false;
+  expWatch = true; const sup = await fastSupport(); if (!expWatch) return;
+  if (!sup.ok) { expWatch = false; askRealtime(sup.why); return; }
+  const j = await exportJob(S.q); expOnce = true; if (job !== j) return; // 期間改了設定或換成 720p，由新的工作接手
+  if (!expWatch) { if (j.state === 'done') toast('成片已經匯出好了，按右上角「下載成片」'); return; } expWatch = false; jobUI(j);
+  if (j.state === 'done') showJob(j); else if (j.state === 'cancel') { $('#exp').hidden = true; toast('已取消匯出'); } else askRealtime(j.why);
+}
+// 真的無法逐格處理時才用即時錄製，開始前先說要多久
+function askRealtime(why) {
+  const mime = pickMime(); $('#exp').hidden = false; $('#expRun').hidden = true; $('#expDone').hidden = true; $('#expAsk').hidden = false;
+  if (mime === null || !cv.captureStream) { $('#expAskTxt').textContent = `無法匯出：${why || ''}。請用最新版的 Chrome、Edge 或 Safari 再試一次。`; $('#expGo').hidden = true; return; }
+  $('#expGo').hidden = false; $('#expAskTxt').textContent = `${why || '這支影片無法逐格處理'}，只能用「即時錄製」：影片多長就要錄多久，這支大約需要 ${secTxt(total / S.speed + 5)}。錄製時請保持這個畫面開著，不要切到其他 App 或鎖定螢幕。`;
+}
+$('#exportBtn').addEventListener('click', openExport);
+$('#expGo').addEventListener('click', realtimeExport);
+$('#expAskNo').addEventListener('click', () => { $('#exp').hidden = true; });
+$('#expHide').addEventListener('click', () => { expWatch = false; if (job) job.bg = true; expOnce = true; $('#exp').hidden = true; jobUI(job); toast('匯出會繼續在背景進行，完成後按右上角「下載成片」'); });
+$('#exp720').addEventListener('click', async () => { S.q = 720; S.qPicked = true; syncEdit(); setCanvasSize(); save(); expWatch = false; job?.cancel(); await job?.done; openExport(); });
+let rec = null, sink = null, writeChain = Promise.resolve(), expCancel = false, expMime = '';
 function pickMime() {
   if (!window.MediaRecorder) return null;
   const list = ['video/mp4;codecs=avc1.42E01F,mp4a.40.2', 'video/mp4;codecs=avc1,mp4a.40.2', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'];
@@ -1763,30 +1905,13 @@ async function makeSink() {
     return { write: (d) => w.write(d), close: async () => { await w.close(); return fh.getFile(); }, abort: () => w.abort?.() };
   } catch (e) { const parts = []; return { write: (d) => { parts.push(d); }, close: async () => new Blob(parts), abort: () => (parts.length = 0) }; }
 }
-$('#exportBtn').addEventListener('click', async () => {
-  if (!segs.length || exporting) return;
-  if (!HL.user && !HL.open()) { HL.needActive('匯出影片'); return; }
-  if (HL.needActive('匯出影片')) return;
-  const used = proUsed(); if (used.length) { needPro(`這支影片用到付費功能：${used.join('、')}。升級後即可匯出，或先移除這些設定。`); return; }
-  // 精準匯出：真正的 MP4（H.264），逐格處理、與預覽一致
-  playing = false; vids.forEach((v) => v.pause()); setPlayIco(false); musicStop(); selWm = -1;
-  $('#exp').hidden = false; $('#expRun').hidden = false; $('#expDone').hidden = true; $('#expBar').style.width = '0%'; $('#expTxt').textContent = '檢查裝置支援的格式…';
-  exporting = true; expCancel = false; setCanvasSize();
-  const sup = await fastSupport();
-  if (sup.ok && !expCancel) {
-    try { const blob = await runFastExport(sup); finishUI(); showExportResult(blob, 'video/mp4', fastLabel); seek(0); return; }
-    catch (e) {
-      finishUI(); if (expCancel || e.message === 'cancel') { $('#exp').hidden = true; toast('已取消匯出'); seek(0); return; }
-      console.error(e); $('#exp').hidden = true; toast('精準匯出失敗（' + (e.message || e) + '），改用即時錄製', 4500);
-    }
-  } else { finishUI(); if (expCancel) { $('#exp').hidden = true; return; } console.info('精準匯出不可用：', sup.why); }
-  if (sup.why) toast(`改用即時錄製（${sup.why}），影片多長大約要等多久`, 4000);
-  const mime = pickMime();
-  if (mime === null || !cv.captureStream) { toast('這個瀏覽器不支援匯出，請用最新版 Chrome 或 Safari', 4000); return; }
+async function realtimeExport() {
+  const mime = pickMime(); if (mime === null || !segs.length || exporting) return;
+  if (job?.state === 'run') { job.cancel(); await job.done; }
   ensureAudio(); unlock();
   playing = false; vids.forEach((v) => v.pause()); setPlayIco(false); selWm = -1;
-  exporting = true; expCancel = false; setCanvasSize(); applyMute();
-  $('#exp').hidden = false; $('#expRun').hidden = false; $('#expDone').hidden = true; $('#expBar').style.width = '0%'; $('#expTxt').textContent = '準備中';
+  exporting = true; expCancel = false; rec = null; setCanvasSize(); applyMute();
+  $('#exp').hidden = false; $('#expRun').hidden = false; $('#expDone').hidden = true; $('#expAsk').hidden = true; $('#expSlow').hidden = true; $('#expHide').hidden = true; $('#expBar').style.width = '0%'; $('#expTxt').textContent = '準備中'; $('#expNote').textContent = '即時錄製中：請保持這個畫面開著，不要切到其他 App 或鎖定螢幕。';
   const stream = cv.captureStream(30);
   if (adest) adest.stream.getAudioTracks().forEach((tr) => stream.addTrack(tr));
   expMime = mime;
@@ -1805,9 +1930,8 @@ $('#exportBtn').addEventListener('click', async () => {
   catch (e) { stopExport(true); toast('無法播放影片：' + e.message, 4000); return; }
   try { rec.start(1000); } catch (e) { rec.start(); }
   musicStart(); switching = false; preloadNext();
-});
+}
 function exportTick() {
-  if (fastRunning) return;
   const pc = clamp(pos / Math.max(.01, total), 0, 1);
   $('#expBar').style.width = (pc * 100).toFixed(1) + '%';
   $('#expTxt').textContent = `${Math.round(pc * 100)}%・剩約 ${Math.max(0, Math.ceil((total - pos) / S.speed))} 秒`;
@@ -1819,18 +1943,18 @@ function stopExport(cancel) {
 }
 function finishUI() { exporting = false; switching = false; applyMute(); setCanvasSize(); }
 async function onRecStop() {
-  finishUI();
+  const W = cv.width, H = cv.height; finishUI();
   await writeChain.catch(() => {});
   if (expCancel) { try { sink.abort(); } catch (e) {} $('#exp').hidden = true; toast('已取消匯出'); seek(0); return; }
   const type = (expMime || rec.mimeType || 'video/webm').split(';')[0];
   let file; try { file = await sink.close(); } catch (e) { file = null; }
   const blob = file ? new Blob([file], { type }) : null;
   if (!blob || !blob.size) { $('#exp').hidden = true; toast('匯出失敗：沒有錄到畫面，請保持畫面開啟再試一次', 4000); return; }
-  showExportResult(blob, type, (type.includes('mp4') ? 'MP4' : 'WebM') + '（即時錄製）'); seek(0);
+  showExportResult(blob, type, (type.includes('mp4') ? 'MP4' : 'WebM') + '（即時錄製）', W, H, total / S.speed); seek(0);
 }
-$('#expCancel').addEventListener('click', () => { if (fastRunning || (exporting && !rec)) { expCancel = true; $('#expTxt').textContent = '取消中…'; return; } stopExport(true); });
+$('#expCancel').addEventListener('click', () => { if (exporting) { stopExport(true); return; } $('#expTxt').textContent = '取消中…'; expWatch = false; job?.cancel(); $('#exp').hidden = true; toast('已取消匯出'); });
 $('#expClose').addEventListener('click', () => { $('#exp').hidden = true; $('#outv').pause(); });
-document.addEventListener('visibilitychange', () => { if (document.hidden && exporting) toast('匯出中請不要離開畫面，否則影片會中斷', 4000); });
+document.addEventListener('visibilitychange', () => { if (document.hidden && exporting) toast('錄製中請不要離開畫面，否則影片會中斷', 4000); });
 
 // ---------- B2 工作台互動：頂部列、時間軸工具、多軌、抽屜 ----------
 $('#undoBtn').addEventListener('click', undo);
@@ -1838,8 +1962,10 @@ $('#redoBtn').addEventListener('click', redo);
 $('#projName').addEventListener('input', (e) => { projName = e.target.value.trim(); persistSoon(); });
 $('#newBtn').addEventListener('click', () => {
   if (clips.length && !confirm('開始新專案？目前的專案已自動儲存，可以從「最近的專案」再開啟。')) return;
+  asrCtl?.abort();
   if (playing) togglePlay(); musicStop();
-  pid = null; projName = ''; clips = []; hist.length = 0; fut.length = 0; rng = null; S.subs = []; S.wms = []; S.sfx = [];
+  window.HLAuto?.reset(); if (job?.state === 'run') job.cancel(); clearTimeout(bgT); expOnce = false; job = null; jobUI(null);
+  pid = null; projName = ''; clips = []; hist.length = 0; fut.length = 0; rng = null; S.subs = []; S.wms = []; S.sfx = []; S.title.text = ''; S.label = ''; S.auto = null;
   vids.forEach((v) => { v.pause(); v.removeAttribute('src'); v._cid = null; v._url = null; v.load(); });
   rebuild(); renderClips(); syncUI(); updUndo(); $('#projName').value = ''; $('#exportBtn').disabled = true;
   $('#empty').hidden = false; renderRecent(); ctx.fillStyle = '#000'; ctx.fillRect(0, 0, cv.width, cv.height);
@@ -1895,7 +2021,7 @@ $('#stage').addEventListener('dragenter', () => $('#stage').classList.add('drop'
 $('#stage').addEventListener('dragleave', () => $('#stage').classList.remove('drop'));
 $('#stage').addEventListener('drop', () => $('#stage').classList.remove('drop'));
 
-// ---------- AI 一鍵成片（規則式）：匯入 → 自動字幕 → 建議刪剪 → 選模板 → 預覽 → 匯出 ----------
+// ---------- 進階模式（一步一步確認）：匯入 → 自動字幕 → 建議刪剪 → 選模板 → 預覽 → 匯出 ----------
 // 不使用生成式 AI：依停頓長度、語助詞與重複句規則提出建議，每一項都可取消，套用後可復原
 const WIZ_TPLS = ['talk', 'house', 'finance', 'kara', 'news', 'vlog', 'ecom', 'cinema'];
 function sim(a, b) { // 兩句相似度（字元重疊）
@@ -1905,18 +2031,18 @@ function sim(a, b) { // 兩句相似度（字元重疊）
 }
 function wizOpen() {
   if (exporting) return;
-  const el = document.createElement('div'); el.className = 'wiz'; el.innerHTML = '<div class="ws" role="dialog" aria-modal="true" aria-label="一鍵成片"></div>'; document.body.appendChild(el);
+  const el = document.createElement('div'); el.className = 'wiz'; el.innerHTML = '<div class="ws" role="dialog" aria-modal="true" aria-label="進階模式"></div>'; document.body.appendChild(el);
   const ws = el.querySelector('.ws'); let step = segs.length ? 1 : 0, sugg = [];
   const close = () => el.remove();
   el.addEventListener('click', (e) => { if (e.target === el) close(); });
   const head = (t, d) => `<h3>${t}</h3><p class="note">${d}</p><div class="wsteps">${[0, 1, 2, 3, 4].map((i) => `<i class="${i <= step ? 'on' : ''}"></i>`).join('')}</div>`;
   async function show() {
     if (step === 0) {
-      ws.innerHTML = head('① 匯入影片', '選擇一支或多支口播影片（MP4、MOV）。影片只在這台裝置處理。') + `<div class="wfoot"><button class="btn ghost" data-a="x">取消</button><label class="btn pri upl">選擇影片<input type="file" accept="video/*" multiple data-a="file"></label></div>`;
-      ws.querySelector('[data-a=file]').addEventListener('change', async (e) => { const fs = [...e.target.files]; if (!fs.length) return; ws.innerHTML = head('① 匯入影片', '讀取影片中…'); await addFiles(fs); if (segs.length) { step = 1; show(); } else close(); });
+      ws.innerHTML = head('① 匯入影片', '選擇一支或多支口播影片（MP4、MOV）。影片不上傳。') + `<div class="wfoot"><button class="btn ghost" data-a="x">取消</button><label class="btn pri upl">選擇影片<input type="file" accept="video/*" multiple data-a="file"></label></div>`;
+      ws.querySelector('[data-a=file]').addEventListener('change', async (e) => { const fs = [...e.target.files]; if (!fs.length) return; ws.innerHTML = head('① 匯入影片', '讀取影片中…'); await addFiles(fs, { manual: true }); if (segs.length) { step = 1; show(); } else close(); });
     } else if (step === 1) {
       const has = S.subs.some((x) => x.auto || x.text);
-      ws.innerHTML = head('② 自動字幕', has ? '已經有字幕了，可以直接下一步，或重新辨識。' : '用 AI 語音辨識產生繁體中文字幕（在這台裝置執行，第一次要下載約 80 MB 模型）。字幕也用來找出可以刪掉的句子。') +
+      ws.innerHTML = head('② 自動字幕', has ? '已經有字幕了，可以直接下一步，或重新辨識。' : `產生繁體中文字幕，也用來找出可以刪掉的句子。${asrMode() === 'local' ? '目前是本機隱私模式：聲音不離開這台裝置，第一次要下載約 80 MB 模型。' : '影片不上傳；只傳送聲音和字幕文字做辨識與分析，我們不保存。'}`) +
         `<textarea id="wizWords" rows="2" placeholder="常用詞（建議填）：你的名字、地名、專業術語，用逗號分隔">${escH(S.asrWords || '')}</textarea><p class="note" id="wizStat" style="margin-top:8px"></p>
         <div class="wfoot"><button class="btn ghost" data-a="skip">${has ? '下一步' : '跳過字幕'}</button><button class="btn pri" data-a="asr">${has ? '重新辨識' : '開始辨識'}</button></div>`;
       ws.querySelector('[data-a=skip]').onclick = () => { step = 2; show(); };
@@ -1931,7 +2057,7 @@ function wizOpen() {
     } else if (step === 2) {
       ws.innerHTML = head('③ 建議刪剪', '分析停頓與字幕中…');
       sugg = [];
-      for (const c of clips) { try { const a = await decode16k(c); for (const g of findSilence(a, c.in, c.out, .8)) sugg.push({ kind: '停頓', c, s: g.s, e: g.e, on: true, txt: `${(g.e - g.s).toFixed(1)} 秒沒有講話` }); } catch (e) {} }
+      for (const c of clips) { try { const a = await decode16k(c); for (const g of findSilence(a, c.in, c.out, .8)) if (!c.cuts.some((x) => !x.off && Math.min(x.e, g.e) - Math.max(x.s, g.s) > (g.e - g.s) * .7)) sugg.push({ kind: '停頓', c, s: g.s, e: g.e, on: true, txt: `${(g.e - g.s).toFixed(1)} 秒沒有講話` }); } catch (e) {} }
       const subs = S.subs.filter((x) => !x.del).sort((a, b) => (toTL(a.clip, a.s) ?? 0) - (toTL(b.clip, b.s) ?? 0));
       subs.forEach((x, i) => {
         const t = x.text.replace(/[\s，。！？,.!?、…~～*]/g, '');
@@ -1947,7 +2073,7 @@ function wizOpen() {
       ws.querySelector('[data-a=back]').onclick = () => { step = 1; show(); };
       ws.querySelector('[data-a=apply]').onclick = () => {
         let n = 0, sec2 = 0;
-        for (const g of sugg) { if (!g.on) continue; if (g.sub) g.sub.del = true; else g.c.cuts.push({ s: g.s, e: g.e }); n++; sec2 += sec(g); }
+        for (const g of sugg) { if (!g.on) continue; if (g.sub) g.sub.del = true; else g.c.cuts.push({ s: g.s, e: g.e, k: 'sil', txt: g.txt }); n++; sec2 += sec(g); }
         if (n) { rebuild(); renderClips(); save(); toast(`已剪掉 ${n} 處、約 ${sec2.toFixed(1)} 秒（可復原）`); }
         step = 3; show();
       };
@@ -1968,12 +2094,19 @@ function wizOpen() {
   }
   show();
 }
-$('#wizBtn').addEventListener('click', wizOpen);
+$('#wizBtn').addEventListener('click', () => { if (!clips.length) { warmUp(); $('#file').click(); } else HLAuto.start(); });
+
+// ---------- 給一鍵成片（auto.js）使用 ----------
+window.HLApp = {
+  get S() { return S; }, get clips() { return clips; }, get segs() { return segs; }, get total() { return total; }, get vtotal() { return vtotal; }, get pos() { return pos; }, get playing() { return playing; }, get job() { return job; }, get asrBusy() { return asrBusy; }, set asrBusy(v) { asrBusy = v; }, get musicBuf() { return musicBuf; }, get bgWhy() { return bgWhy; }, get tab() { return tab; },
+  $, clamp, fmt, escH, toast, secTxt, chips, TEMPLATES, MUSIC, IS_MOBILE, WIZ_TPLS, FILLER, jobHooks, lsGet, lsSet, warmUp, rebuild, save, histPush, syncUI, syncTitle, renderClips, renderSubList, renderTpls, setTab, seek, toTL, toSrc, playRange, togglePlay, stopPlay, startPreview, plan, proUsed, needPro,
+  asrMode, setAsrMode, transcribe, decode16k, findSilence, loadMedia, loadScript, loadOpenCC, textFixer, ensureFont, applyTemplate, setMusic, musicBufFor, exportSig, exportJob, benchExport, exportEta, fastSupport, bgAllowed, bgSoon, jobFresh, openExport, resultFile, wizOpen,
+};
 
 // ---------- 啟動 ----------
 try { const st = JSON.parse(localStorage.getItem('hl:style') || 'null'); if (st) S = normS({ ...st, subs: [], wms: [], sfx: [] }); } catch (e) {}
 loadOutroImg(); if (MUSIC[S.music.id]) musicBufFor(S.music.id).then((b) => { musicBuf = b; renderAudio(); }).catch(() => {});
 setTab('clips'); syncUI(); setCanvasSize(); renderRecent(); updUndo();
 ctx.fillStyle = '#000'; ctx.fillRect(0, 0, cv.width, cv.height);
-window.__hl = { speechWindows, dedupe, decode16k, get S() { return S; }, get clips() { return clips; }, get segs() { return segs; }, get total() { return total; }, get pos() { return pos; }, get vtotal() { return vtotal; }, get bounds() { return bounds; }, get transCache() { return transCache; }, playRange, seek, findSilence, splitChunk, rebuild };
+window.__hl = { decode16k, transcribe, exportJob, benchExport, exportSig, inside, mixBlock, voiceChunks, get job() { return job; }, get playing() { return playing; }, get S() { return S; }, get clips() { return clips; }, get segs() { return segs; }, get total() { return total; }, get pos() { return pos; }, get vtotal() { return vtotal; }, get bounds() { return bounds; }, get transCache() { return transCache; }, playRange, seek, findSilence, rebuild };
 })();

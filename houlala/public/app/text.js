@@ -22,7 +22,8 @@ const isMark = (x, p, n) => PUNC.test(x) && !((x === '.' || x === ',' || x === '
 function toChars(words) {
   // 先攤平成一個字一格，標點判斷才看得到前後詞（例如「2」「.5」「%」是分開的三個詞）
   const f = []; words.forEach(([t, s, e], w) => { for (const x of t) f.push({ x, w, s, e }); });
-  const mark = f.map((o, i) => isMark(o.x, f[i - 1]?.x || '', f[i + 1]?.x || '')), cnt = {};
+  // 「2. 5%」中間多一個空白也是小數點
+  const mark = f.map((o, i) => isMark(o.x, f[i - 1]?.x || '', (o.x === '.' && SP.test(f[i + 1]?.x || '') && /[0-9]/.test(f[i - 1]?.x || '') && /[0-9]/.test(f[i + 2]?.x || '') ? f[i + 2].x : f[i + 1]?.x) || '')), cnt = {};
   f.forEach((o, i) => { if (!mark[i] && !SP.test(o.x)) cnt[o.w] = (cnt[o.w] || 0) + 1; });
   const out = [], k = {};
   f.forEach((o, i) => {

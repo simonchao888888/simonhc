@@ -1,0 +1,203 @@
+/* 一鍵成片：影片選好就自動跑完，中途不用按任何按鈕
+   抽聲音 → 辨識字幕（同時找停頓、載入字型與匯出程式、量匯出速度）→ 剪掉停頓 → 標題／模板／音樂 → 直接播放成片 → 背景匯出
+   網址加 ?perf=1 會顯示各階段秒數（只記秒數，不記錄影片、聲音或字幕內容） */
+'use strict';
+(() => {
+const A = window.HLApp, { $, fmt, escH, toast, secTxt } = A;
+const now = () => performance.now();
+
+// ---------- 各階段秒數（?perf=1） ----------
+const PERF = /[?&]perf=1/.test(location.search), pd = {};
+const LAB = { import: '匯入並看到畫面', audio: '抽出聲音', asr: '辨識字幕', plan: '找停頓、重複句、標題', style: '套模板、音樂', preview: '選好影片 → 看到成片', export: '匯出', total: '總計（選好影片 → 可下載）' };
+function perf(k, ms) {
+  pd[k] = Math.round(ms); if (!PERF) return; let b = $('#perfBox'); if (!b) { b = document.createElement('div'); b.id = 'perfBox'; document.body.appendChild(b); }
+  const j = A.job; b.innerHTML = `<b>各階段秒數</b>${Object.entries(LAB).filter(([x]) => pd[x] != null).map(([x, n]) => `<div${x === 'total' ? ' class="t"' : ''}><span>${n}</span><i>${(pd[x] / 1000).toFixed(1)}</i></div>`).join('')}<small>${pd.sec ? `影片 ${pd.sec} 秒・` : ''}${pd.mode || ''}${j?.fps ? `・匯出每秒 ${Math.round(j.fps)} 格` : ''}・${navigator.hardwareConcurrency || '?'} 核心</small>`;
+}
+
+// ---------- 預估時間 ----------
+const srcSec = () => A.clips.reduce((s, c) => s + c.out - c.in, 0);
+const localSpeed = () => +A.lsGet('hl:lspeed') || (A.IS_MOBILE ? .95 : 9); // 本機辨識是影片長度的幾倍速（用過之後改用這台裝置的實際值）
+const cloudSec = (sec) => 3 + Math.ceil(sec / 25 / 6) * 4;
+const expSec = (q, sec) => A.exportEta(q, sec) ?? (A.exportEta(q === 720 ? 1080 : 720, sec) ?? sec * (A.IS_MOBILE ? .35 : .12)) * (q === 720 ? .5 : 1);
+function estimate(sec = srcSec()) {
+  return { audio: (A.IS_MOBILE ? 1.5 : .6) + sec * .006, asr: A.asrMode() === 'cloud' ? cloudSec(sec) : sec / localSpeed() + (A.lsGet('hl:lspeed') ? 0 : 15), plan: 1, style: .5, exp: expSec(A.S.q, sec / A.S.speed) };
+}
+const STEPS = { audio: '抽出影片的聲音', asr: '辨識字幕', plan: '找停頓、重點與標題', style: '套用模板與音樂', exp: '匯出成片' };
+
+// ---------- 進度（只有一條） ----------
+let R = null, idleNote = '';
+function remain(r) {
+  let s = 0; const t = now();
+  for (const k of Object.keys(STEPS)) {
+    const p = r.p[k] || 0; if (p >= 1) continue; let left = r.est[k] * (1 - p);
+    if (k === r.step && p > .15) { const el = (t - r.ts) / 1000; left = Math.min(left * 3 + 5, el * (1 - p) / p); }
+    if (k === 'exp' && A.job?.state === 'run' && A.job.eta != null) left = A.job.eta;
+    s += left;
+  }
+  return s;
+}
+function step(r, k) { r.step = k; r.ts = now(); paint(); }
+function paint() {
+  const r = R, j = A.job, run = !!r || (j?.state === 'run' && j.bg); $('#auProg').hidden = !run; if (!run) return;
+  let p, left, title;
+  if (r) { left = remain(r); const el = (now() - r.t0) / 1000; r.best = Math.max(r.best, Math.min(.995, el / (el + left))); p = r.best; title = STEPS[r.step]; if (r.sub) title = r.sub; }
+  else { p = j.p; left = j.eta; title = '更新成片（設定有變，重新匯出）'; }
+  $('#auStep').textContent = title; $('#auEta').textContent = left == null ? '' : `約剩 ${secTxt(left)}`; $('#auBar').style.width = (p * 100).toFixed(1) + '%'; $('#auPct').textContent = Math.floor(p * 100) + '%';
+  $('#auLines').hidden = !r || r.step === 'exp' || !r.n;
+}
+function addLines(r, ls, clip) {
+  const box = $('#auLines'); r.n = (r.n || 0) + ls.length; box.hidden = false;
+  ls.forEach((l, i) => {
+    const T = A.clips.findIndex((c) => c.id === clip) * 1e5 + l.s, el = document.createElement('p'); el.dataset.t = T; el.innerHTML = `<i>${fmt(l.s).slice(0, 5)}</i>${escH(l.text)}`; el.style.animationDelay = Math.min(1.2, i * .07) + 's';
+    const nx = [...box.children].find((x) => +x.dataset.t > T); box.insertBefore(el, nx || null); if (i === ls.length - 1) box.scrollTop = el.offsetTop - box.clientHeight + 30;
+  });
+}
+// 提醒：這台裝置比較慢時，先說要多久、給更快的選項
+function tip(txt, btns = []) {
+  $('#auTip').hidden = !txt; $('#auTipTxt').textContent = txt || ''; const b = $('#auTipBtns'); b.innerHTML = '';
+  for (const [t, f] of btns) { const x = document.createElement('button'); x.className = 'btn sm'; x.textContent = t; x.onclick = f; b.appendChild(x); }
+}
+function tipCheck(r) {
+  if (!r || R !== r) return; const sec = srcSec(), left = remain(r), all = (now() - r.t0) / 1000 + left, noSub = ['先不要字幕，直接完成', () => { r.skip.abort(); tip(''); }];
+  if (r.localWhy) { const l = (1 - r.p.asr) * r.est.asr; if (l > 20) tip(`${r.localWhy}，在這台裝置上大約還要 ${secTxt(l)}。可以先跳過，影片照樣完成，之後再到「字幕」補辨識。`, [['略過剩下的字幕，先完成', noSub[1]]]); return; }
+  if (r.step === 'audio' || r.step === 'asr') {
+    if (A.asrMode() === 'local' && r.est.asr > 60) { tip(`本機隱私模式在這台裝置上，整支大約要 ${secTxt(all)}。改用雲端快速辨識大約 ${secTxt(all - r.est.asr + cloudSec(sec))}（影片不上傳；只傳送聲音和字幕文字做辨識與分析，我們不保存）。`, [['改用雲端快速辨識', () => { r.again = 'cloud'; r.ctl.abort(); }], noSub]); return; }
+  }
+  const e = A.job?.state === 'run' && A.job.eta != null ? A.job.eta / Math.max(.02, 1 - A.job.p) : r.est.exp;
+  if (A.S.q >= 1080 && (r.known || (A.job?.state === 'run' && A.job.eta != null)) && r.p.exp < .5 && (all > 120 || (A.IS_MOBILE && e > 60))) { tip(`這台裝置匯出 1080p 大約要 ${secTxt(e)}，全部完成大約 ${secTxt(all)}。改用 720p 大約 ${secTxt(e * .5)}，在手機上看差別不大。`, [['改用 720p', () => to720(r)]]); return; }
+  tip('');
+}
+function to720(r) { A.S.q = 720; A.S.qPicked = true; r.est.exp *= .5; r.known = false; tip(''); A.syncUI(); A.save(); if (A.job?.state === 'run') { r.redo = true; A.job.cancel(); } toast('改用 720p 匯出'); }
+
+// ---------- 標題、主題 ----------
+const curSents = () => HLT.sentences(A.S.subs.filter((x) => !x.del && A.toTL(x.clip, x.s) != null).map((x) => ({ ...x, t: A.toTL(x.clip, x.s) })).sort((a, b) => a.t - b.t));
+const lexAll = () => [...HLT.LEX.house, ...HLT.LEX.finance, ...HLT.parseWords(A.S.asrWords)];
+function titles() { return HLT.titles(curSents(), lexAll()); }
+// 主題 → 模板；模板 → 配樂分類
+const MOOD = { talk: 'Lo-fi', house: '時尚', finance: '科技', kara: '動感', news: '科技', vlog: '溫馨', ecom: '輕快', cinema: '電影感' };
+const TALKVOL = .16;
+function pickMusic(tpl) { const cat = MOOD[tpl] || 'Lo-fi', ks = Object.keys(A.MUSIC).filter((k) => A.MUSIC[k].cat === cat); return ks[0] || Object.keys(A.MUSIC)[0]; }
+
+// ---------- 主流程 ----------
+async function start(o = {}) {
+  if (R) { A.setTab('auto'); return; }
+  if (!A.segs.length) { toast('請先選擇影片'); return; }
+  if (A.asrBusy) { toast('字幕辨識中，請先等它完成或按停止'); return; }
+  if (HL.needActive('一鍵成片')) return;
+  const sec = srcSec(), r = R = { t0: o.t0 || now(), ts: now(), ctl: new AbortController(), skip: new AbortController(), est: estimate(sec), p: { audio: 0, asr: 0, plan: 0, style: 0, exp: 0 }, step: 'audio', best: 0, n: 0, known: A.exportEta(A.S.q) != null };
+  Object.assign(pd, { audio: null, asr: null, plan: null, style: null, preview: null, export: null, total: null, sec: Math.round(sec), mode: A.asrMode() === 'cloud' ? '雲端辨識' : '本機辨識' });
+  A.asrBusy = true; idleNote = ''; A.stopPlay(); if (A.job?.state === 'run') A.job.cancel(); A.histPush(true); $('#auLines').innerHTML = ''; tip(''); A.setTab('auto'); r.timer = setInterval(paint, 250); step(r, 'audio'); tipCheck(r);
+  try { await work(r); }
+  catch (e) {
+    if (r.again) A.setAsrMode(r.again); else if (e.kind === 'cancel' || r.ctl.signal.aborted) idleNote = '已停止。已經辨識好的字幕會保留，可以按「開始一鍵成片」再做一次，或自己剪輯。';
+    else { console.error(e); idleNote = '一鍵成片沒有完成：' + (e.message || e) + '。影片和已完成的部分都還在，可以再試一次。'; }
+  }
+  clearInterval(r.timer); A.asrBusy = false; if (R === r) R = null; tip(''); refresh();
+  if (r.again) return start({ t0: r.t0, later: o.later });
+  o.later?.();
+}
+async function work(r) {
+  const S = () => A.S, sig = r.ctl.signal, clips = A.clips.slice(), stop = () => { if (sig.aborted) throw Object.assign(new Error('已停止'), { kind: 'cancel' }); };
+  // 重做時清掉上次自動剪的地方；手動剪的保留
+  clips.forEach((c) => { c.cuts = c.cuts.filter((x) => x.man); }); S().subs = S().subs.filter((x) => !x.auto); A.rebuild();
+  const tA = now(), sil = new Map(); let tB = tA;
+  const audio = Promise.all(clips.map((c) => A.decode16k(c).then((a) => { sil.set(c.id, a); }, () => {}))).then(() => { tB = now(); perf('audio', tB - tA); r.p.audio = 1; if (r.step === 'audio') step(r, 'asr'); });
+  // 等辨識的同時：載入匯出程式、字型，並量一下這台裝置的匯出速度
+  const pre = Promise.all([A.loadMedia(), A.loadScript('vendor/mp4-muxer.min.js'), A.loadOpenCC(), A.textFixer(), A.ensureFont('的一是在不了有和人這中大為上個國我以要他時來用們生到作地於出就分對成會可主發年動同工也能下過子說產種面而方後多定行學法所民得經')]).catch((e) => console.warn('預先載入', e));
+  const bench = Promise.all([audio, pre]).then(async () => { if (sig.aborted) return; if (!r.known) await A.benchExport(S().q); const e = A.exportEta(S().q, srcSec() / S().speed); if (e != null) { r.est.exp = e; r.known = true; } tipCheck(r); }).catch(() => {});
+  const T = await A.transcribe({ signal: sig, skip: r.skip.signal, onStat: (x) => {
+    if (x.k === 'audio') r.p.audio = Math.max(r.p.audio, x.p * .98);
+    else if (x.k === 'sub') addLines(r, x.lines, x.clip);
+    else if (x.k === 'model') { r.sub = `下載語音模型 ${Math.round(x.p * 100)}%（只有第一次需要）`; }
+    else if (x.k === 'ready') r.sub = '';
+    else if (x.k === 'asr') {
+      if (r.step === 'audio') step(r, 'asr'); r.p.asr = Math.min(1, x.p);
+      if (x.how === 'local' && !r.localT) { r.localT = now(); r.localP = x.p; if (A.asrMode() === 'cloud') { r.localWhy = x.quota ? '雲端辨識額度用完，改用本機辨識' : x.kind === 'network' ? '網路中斷，改用本機辨識' : '有一段雲端辨識失敗，改用本機辨識'; r.est.asr = Math.max(r.est.asr, srcSec() / localSpeed()); } tipCheck(r); }
+    }
+  } });
+  r.sub = ''; stop(); r.p.asr = 1; await audio; perf('asr', now() - tB); r.T = T;
+  if (T.localSec > 20) A.lsSet('hl:lspeed', (T.localSec / Math.max(1, (now() - (r.localT || tB)) / 1000)).toFixed(2));
+  // 找停頓、語助詞；標題依逐字稿產生
+  step(r, 'plan'); const t1 = now(); let cutN = 0;
+  for (const c of clips) {
+    const a = sil.get(c.id); if (!a) continue; const lines = S().subs.filter((x) => x.clip === c.id && x.auto);
+    const cuts = A.findSilence(a, c.in, c.out, .6).map((x) => ({ ...x, k: 'sil', txt: `${(x.e - x.s).toFixed(1)} 秒沒有講話` }));
+    for (const x of lines) { const t = x.text.replace(/[\s，。！？,.!?、…~～*]/g, ''); if (t && A.FILLER.test(t)) cuts.push({ s: x.s, e: x.e, k: 'fil', txt: x.text }); }
+    c.cuts = [...c.cuts, ...cuts]; cutN += cuts.length;
+  }
+  A.rebuild(); const ts = titles(); r.p.plan = 1; perf('plan', now() - t1);
+  // 模板、標題、音樂
+  step(r, 'style'); const t2 = now(), topic = HLT.topic(S().subs.map((x) => x.text).join('，'));
+  S().title.text = ts[0] || ''; A.applyTemplate(topic, true); const mk = pickMusic(topic);
+  const buf = await Promise.race([A.musicBufFor(mk).catch(() => null), new Promise((x) => setTimeout(() => x(null), 4000))]); stop();
+  S().music.vol = TALKVOL; if (buf) A.setMusic(mk, buf, A.MUSIC[mk].n);
+  S().auto = { done: 1, titles: ts, notes: T.notes.concat(buf ? [] : ['配樂載入失敗，這支影片先不放音樂']), cut: cutN, src: +srcSec().toFixed(1) };
+  await Promise.race([A.ensureFont(S().subs.map((x) => x.text).join('') + S().title.text + S().label), new Promise((x) => setTimeout(x, 2500))]);
+  A.rebuild(); A.syncUI(); A.save(); A.histPush(true); r.p.style = 1; perf('style', now() - t2);
+  // 直接播放成片，同時在背景匯出
+  await bench; stop(); if (A.tab === 'auto') refresh(); A.startPreview(); perf('preview', now() - r.t0);
+  step(r, 'exp'); A.asrBusy = false;
+  if (!(await A.bgAllowed())) { if (A.proUsed().length) idleNote = ''; else idleNote = A.bgWhy; return; }
+  tipCheck(r); let j = await A.exportJob(S().q, { bg: true }); while (r.redo && !sig.aborted) { r.redo = false; j = await A.exportJob(S().q, { bg: true }); }
+  if (j.state === 'done' && A.jobFresh()) { r.p.exp = 1; perf('export', j.took * 1000); perf('total', now() - r.t0); }
+  else if (j.state === 'fail') idleNote = j.error?.unsupported ? `${j.why}，要用「即時錄製」匯出：影片多長就要錄多久，按「匯出」開始。` : `背景匯出沒有成功（${j.why}），按「匯出」再試一次。`;
+}
+function stopRun() { const r = R; if (!r) { A.job?.cancel(); return; } r.ctl.abort(); if (r.step === 'exp') { A.job?.cancel(); } }
+
+// ---------- 成片分頁 ----------
+const KN = { sil: '停頓', fil: '語助詞', rep: '重講', man: '手動' };
+const allCuts = () => A.clips.flatMap((c) => c.cuts.map((x) => ({ c, x }))).sort((a, b) => A.clips.indexOf(a.c) - A.clips.indexOf(b.c) || a.x.s - b.x.s);
+function getBtn() {
+  const g = $('#auGet'), j = A.job, fr = A.jobFresh(), run = j?.state === 'run';
+  g.textContent = fr ? (navigator.canShare && A.IS_MOBILE ? '存到手機／分享' : '下載成片') : run ? '匯出中…' : '匯出成片'; g.disabled = false; g.classList.toggle('wait', run && !fr);
+  $('#auGetInfo').textContent = fr ? `${fr.W}×${fr.H}・${fmt(fr.dur)}・${(fr.blob.size / 1048576).toFixed(1)} MB・MP4` : run ? '完成後就能下載，可以先看預覽、改標題或模板' : idleNote;
+}
+let refT = 0; const refresh = () => { clearTimeout(refT); refT = setTimeout(draw, 60); };
+function draw() {
+  paint(); if (A.tab !== 'auto') return; const S = A.S, has = A.segs.length > 0, done = has && !!S.auto?.done && !(R && R.step !== 'exp');
+  $('#auIdle').hidden = !!(R && R.step !== 'exp') || done; $('#auDone').hidden = !done; $('#auPick').hidden = has; $('#auGo').hidden = !has; $('#auIdleNote').textContent = idleNote; $('#auIdleNote').hidden = !idleNote;
+  if (!done) return;
+  getBtn();
+  const src = srcSec() / S.speed, out = A.total / S.speed; $('#auLen').textContent = `原片 ${fmt(src)} → 成片 ${fmt(out)}`;
+  $('#auNotes').innerHTML = (S.auto.notes || []).map((n) => `<li>${escH(n)}</li>`).join(''); $('#auNotes').hidden = !(S.auto.notes || []).length;
+  const ti = $('#auTitle'); if (document.activeElement !== ti) ti.value = S.title.text.replace(/\n/g, ' ');
+  A.chips($('#auTitles'), [...(S.auto.titles || []).map((t) => [t, escH(t)]), ['', '不要標題']], S.title.text, (v) => { S.title.text = v; A.syncTitle(); A.save(); refresh(); });
+  $('#auTpls').innerHTML = A.WIZ_TPLS.map((id) => A.TEMPLATES.find((t) => t.id === id)).filter(Boolean).map((t) => `<button class="tpl${S.tpl === t.id ? ' on' : ''}" data-id="${t.id}"><div class="th" style="background:${t.bg}">${t.e}</div><b>${escH(t.n)}</b></button>`).join('');
+  const m = S.music.id, sug = [...new Set([m && m !== 'file' ? m : '', ...Object.keys(A.MUSIC).filter((k) => A.MUSIC[k].cat === (MOOD[S.tpl] || 'Lo-fi'))])].filter(Boolean).slice(0, 5);
+  A.chips($('#auMusic'), [...(m === 'file' ? [['file', escH(S.music.name || '我的音樂')]] : []), ...sug.map((k) => [k, escH(A.MUSIC[k].n)]), ['', '不要音樂'], ['more', '更多…']], m, async (k) => {
+    if (k === 'more') { A.setTab('audio'); return; } if (k === 'file' || k === m) return; if (!k) { A.setMusic('', null, ''); refresh(); return; }
+    try { const b = await A.musicBufFor(k); A.S.music.vol = Math.min(A.S.music.vol, .3); A.setMusic(k, b, A.MUSIC[k].n); refresh(); } catch (e) { toast('配樂載入失敗'); }
+  });
+  const cs = allCuts(), on = cs.filter((o) => !o.x.off); $('#auCutH').textContent = cs.length ? `剪掉 ${on.length} 處，共 ${on.reduce((s, o) => s + o.x.e - o.x.s, 0).toFixed(1)} 秒` : '沒有找到需要剪掉的地方';
+  $('#auCuts').innerHTML = cs.map((o, i) => `<div class="cutr${o.x.off ? ' off' : ''}"><label><input type="checkbox" data-i="${i}"${o.x.off ? '' : ' checked'}><span class="wtag">${KN[o.x.k] || '手動'}</span><small>${fmt(o.x.s)}</small> ${escH(o.x.txt || `${(o.x.e - o.x.s).toFixed(1)} 秒`)}</label><button data-i="${i}" aria-label="播放這裡前後">▶</button></div>`).join('');
+  $('#auCutBtns').hidden = !cs.length;
+}
+$('#auCuts').addEventListener('change', (e) => { const o = allCuts()[+e.target.dataset.i]; if (!o) return; o.x.off = e.target.checked ? undefined : 1; A.rebuild(); A.renderClips(); A.save(); draw(); });
+$('#auCuts').addEventListener('click', (e) => { const b = e.target.closest('button[data-i]'); if (!b) return; const o = allCuts()[+b.dataset.i]; if (!o) return; const t = A.toTL(o.c.id, o.x.off ? o.x.s : o.x.s - .05) ?? A.toTL(o.c.id, o.x.e + .05); if (t != null) A.playRange(Math.max(0, t - 1.5), Math.min(A.total - .01, t + (o.x.off ? o.x.e - o.x.s : 0) + 1.5)); });
+$('#auCutNone').addEventListener('click', () => { allCuts().forEach((o) => { if (o.x.k !== 'man' && !o.x.man) o.x.off = 1; }); A.rebuild(); A.renderClips(); A.save(); draw(); toast('已全部還原'); });
+$('#auCutAll').addEventListener('click', () => { allCuts().forEach((o) => { delete o.x.off; }); A.rebuild(); A.renderClips(); A.save(); draw(); });
+$('#auTitle').addEventListener('input', (e) => { A.S.title.text = e.target.value; A.ensureFont(e.target.value); A.syncTitle(); A.save(); });
+$('#auTpls').addEventListener('click', (e) => { const b = e.target.closest('.tpl'); if (b) { A.applyTemplate(b.dataset.id); refresh(); } });
+$('#auMoreTpl').addEventListener('click', () => A.setTab('tpl'));
+$('#auPlay').addEventListener('click', () => { if (A.playing) A.stopPlay(); A.startPreview(); });
+$('#auStop').addEventListener('click', stopRun);
+$('#auPick').addEventListener('click', () => { A.warmUp(); $('#file').click(); });
+for (const id of ['#auGo', '#auAgain']) $(id).addEventListener('click', () => { if (id === '#auAgain' && !confirm('重新辨識字幕並重新自動剪輯？字幕、標題和自動剪掉的地方會重做；做完可以按「復原」回到現在的樣子。')) return; start(); });
+for (const id of ['#auAdv', '#auAdv2']) $(id).addEventListener('click', () => A.wizOpen());
+$('#auGet').addEventListener('click', async () => {
+  const j = A.jobFresh(); if (!j) { A.openExport(); return; }
+  const { name, f } = A.resultFile(j.blob, 'video/mp4');
+  if (A.IS_MOBILE && navigator.canShare?.({ files: [f] })) { try { await navigator.share({ files: [f] }); return; } catch (e) { if (e.name === 'AbortError') return; } }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(j.blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+});
+A.jobHooks.push((j) => { if (R) { if (j?.state === 'run') { R.p.exp = Math.max(R.p.exp, j.p * .99); if (!R.tipT || now() - R.tipT > 2000) { R.tipT = now(); tipCheck(R); } } } paint(); if (A.tab === 'auto' && !$('#auDone').hidden) getBtn(); });
+
+// 匯入單一影片後由剪輯器呼叫；同一支影片剪過就還原上次的結果，不自動重做
+function imported({ t0, restored, later }) {
+  const S = A.S, edited = restored && (S.auto?.done || S.subs.length || A.clips.some((c) => c.cuts.length));
+  if (edited) { idleNote = '已還原這支影片上次的編輯。要重新來過，按「開始一鍵成片」。'; A.setTab(S.auto?.done ? 'auto' : A.tab); refresh(); later(); return; }
+  start({ t0, later });
+}
+window.HLAuto = { start, imported, titles, perf, refresh, draw, reset() { R?.ctl.abort(); idleNote = ''; for (const k of Object.keys(pd)) delete pd[k]; refresh(); }, get running() { return !!R && R.step !== 'exp'; }, get data() { return pd; }, get run() { return R; } };
+draw();
+})();
