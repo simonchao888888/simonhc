@@ -1,6 +1,6 @@
 // Houlala Worker：/api/* 會員、登入、付款；其他路徑交給靜態檔（public/）
 import { creds, verify, checkoutParams, ENDPOINT } from './ecpay.js';
-import { mailVerify } from './mail.js';
+import { mailVerify, setSetting } from './mail.js';
 
 const DAY = 86400e3;
 const SESSION_DAYS = 30;
@@ -120,6 +120,8 @@ async function bindCode(env, code, userId, days) {
   await env.DB.prepare('UPDATE codes SET used_by = ?1 WHERE code = ?2').bind(userId, code).run();
   return grantPro(env, userId, days);
 }
+// 全開放模式：不用登入、不用開通碼就能使用全部功能（後台可切換；後台設定優先於 OPEN_ACCESS）
+const openAccess = async (env) => (await getSetting(env, 'open_access', env.OPEN_ACCESS === '1' ? 'on' : 'off')) === 'on';
 const approvalOn = async () => false; // 舊的逐一審核已改為開通碼
 async function startVerify(env, ctx, userId, email) {
   const token = randomToken();
@@ -153,7 +155,7 @@ async function api(request, env, ctx) {
 
   if (path === '/api/config' && method === 'GET') {
     const c = creds(env);
-    return json({ ok: true, price: +env.PRO_PRICE || 888, days: +env.PRO_DAYS || 365, payMode: c ? c.mode : 'unavailable', googleClientId: env.GOOGLE_CLIENT_ID || '', contact: env.CONTACT_EMAIL || '', operator: env.OPERATOR_NAME || '' });
+    return json({ ok: true, price: +env.PRO_PRICE || 888, days: +env.PRO_DAYS || 365, payMode: c ? c.mode : 'unavailable', googleClientId: env.GOOGLE_CLIENT_ID || '', contact: env.CONTACT_EMAIL || '', operator: env.OPERATOR_NAME || '', openAccess: await openAccess(env) });
   }
   if (path === '/api/me' && method === 'GET') {
     const u = await currentUser(env, request);
@@ -405,8 +407,9 @@ async function admin(request, env, ctx, path, url, me) {
     for (const c of list) changed += (await env.DB.prepare('UPDATE codes SET revoked = 1 WHERE code = ?1 AND used_by IS NULL').bind(c).run()).meta.changes;
     return json({ ok: true, changed });
   }
-  if (path === '/api/admin/settings' && m === 'GET') {
-    return json({ ok: true, mail_ready: !!env.RESEND_API_KEY, mail_last_error: await getSetting(env, 'mail_last_error', null), admins: adminList(env), google_login: !!env.GOOGLE_CLIENT_ID });
+  if (path === '/api/admin/settings') {
+    if (m === 'POST') { const b = await body(request); if (typeof b.open_access === 'boolean') await setSetting(env, 'open_access', b.open_access ? 'on' : 'off'); }
+    return json({ ok: true, open_access: await openAccess(env), mail_ready: !!env.RESEND_API_KEY, mail_last_error: await getSetting(env, 'mail_last_error', null), admins: adminList(env), google_login: !!env.GOOGLE_CLIENT_ID });
   }
   if (path === '/api/admin/dev-mail' && m === 'GET' && env.DEV_MAIL_LOG === '1') return json({ ok: true, mail: JSON.parse(await getSetting(env, 'dev_last_mail', 'null')) });
   return err('找不到這個 API', 404);
