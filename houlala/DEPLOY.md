@@ -3,8 +3,8 @@
 > **不可使用 `houlala` 這個 Worker 名稱，也不可綁 houlala.win／www.houlala.win。** 這兩者屬於「火辣辣 AI 影像工作室」官網（分支 `houlala-site`），用同名部署會蓋掉官網。剪輯工具的專屬網址是 `edit.houlala.win`。
 
 ## 架構
-- `public/`：網頁（首頁、剪輯器 `/app/`、會員中心 `/account/`、條款、隱私權）。剪輯、字幕辨識、匯出都在使用者瀏覽器執行，影片不上傳。
-- `src/`：Cloudflare Worker，只處理 `/api/*`：註冊登入（Email＋密碼，PBKDF2；可選 Google 登入）、會員方案、綠界付款。
+- `public/`：網頁（首頁、剪輯器 `/app/`、會員中心 `/account/`、條款、隱私權）。剪輯與匯出都在使用者瀏覽器執行，影片、照片、音樂不上傳；雲端辨識模式只送出聲音片段與字幕文字，本機隱私模式什麼都不送。
+- `src/`：Cloudflare Worker，只處理 `/api/*`：註冊登入（Email＋密碼，PBKDF2；可選 Google 登入）、會員方案、綠界付款、字幕辨識（`asr.js`）、內容分析（`analyze.js`）。
 - 資料庫：Cloudflare D1 `houlala`（資料表在第一次請求時自動建立）。
 
 ## 第一次上線（Simon 要做的事）
@@ -42,13 +42,26 @@ Google Cloud Console → OAuth 用戶端 → 已授權的 JavaScript 來源加�
 ## 本機開發與測試
 ```bash
 cd houlala && npm install
-npm test                      # 綠界 CheckMacValue 單元測試
+npm test                      # 單元測試（付款驗證、字幕斷句、重複句、節拍、自動包裝、API 格式）
 npm run dev                   # http://localhost:8799（本機 D1，付款為測試模式）
 node test/api_e2e.mjs         # 會員、付款通知 e2e（需先 npm run dev）
+node test/asr_e2e.mjs         # 雲端辨識上限與不留內容（啟動方式寫在檔案開頭）
+node test/b21/pack.cjs        # 一鍵成片的瀏覽器測試（同資料夾還有 broll、beats、samples、restore；網址用 BASE 指定）
 ```
 
-## 自動字幕
-`public/app/asr-worker.js` 用 transformers.js（從 cdn.jsdelivr.net 載入）在瀏覽器跑 Whisper，模型從 huggingface.co 下載後快取。標準模式 `Xenova/whisper-base`、高精準 `Xenova/whisper-small`。不使用任何付費 API。
+## 自動字幕與內容分析（Workers AI，只用免費額度）
+- **雲端辨識（預設）**：`POST /api/asr`，`@cf/openai/whisper-large-v3-turbo`。瀏覽器把聲音轉成 16 kHz 單聲道、壓縮後，在安靜處切成 25～30 秒的段落，同時送出多段；失敗自動重試一次，再失敗只有那一段改用本機辨識。
+- **內容分析**：`POST /api/analyze`，`@cf/zai-org/glm-4.7-flash`，備用 `@cf/google/gemma-4-26b-a4b-it`。只收字幕文字，回傳標題、重點詞、鉤子／轉折／數字／結論的位置、建議模板與配樂情緒。超過 6 秒沒回應就改用瀏覽器裡的規則（`public/app/pack.js`）。
+- **本機隱私模式**：`public/app/asr-worker.js` 用 transformers.js 在瀏覽器跑 Whisper（`Xenova/whisper-base`／`small`），聲音與文字都不送出，也不呼叫內容分析。
+- **不留內容**：伺服器不把聲音或逐字稿寫進資料庫、檔案或記錄，D1 `ai_usage` 只有日期、代碼（IP 雜湊）、秒數與額度。
+- **額度**（`wrangler.toml` 的 `[vars]`）：`AI_SITE_NEURONS` 全站每日上限（9,000；Cloudflare 免費額度是每天 10,000 neurons，台灣時間早上 8 點重置）、`ASR_IP_SECONDS` 每個 IP 每日秒數（3,600）、`ASR_JOB_SECONDS` 單支影片最長秒數（1,200）。達到上限時網站自動改用本機模式並說明原因。
+- 查詢剩餘額度：`curl https://edit.houlala.win/api/asr/quota -H 'origin: https://edit.houlala.win'`
+- 本機開發（`[env.dev]`）用 `ASR_MOCK=1` 假資料，不會用到額度。**升級 Workers 付費方案後，超過免費額度會照用量計費**，要先調整上限再升級。
+- 沒有開啟跨來源隔離（COOP／COEP）：開了會擋住 Google 登入視窗，Safari 也不支援較寬鬆的 `credentialless`。
+
+## 量各階段秒數
+- 網址加 `?perf=1` 會顯示匯入、抽聲音、辨識、分析、套用、匯出各花幾秒（只有秒數，不含內容）。
+- `.github/workflows/houlala-mac-perf.yml`（手動執行，公開專案免費）：在 GitHub 的 macOS 主機用真的 Chrome／Safari 連跑正式站。
 
 ## 學員開通碼（2026-12）
 - 網站是火辣辣學員專屬：註冊必須輸入開通碼（`codes` 資料表），一組碼開通一個帳號，預設 365 天（`users.pro_until`）。管理員（`ADMIN_EMAILS`）不需開通碼。

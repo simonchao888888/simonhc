@@ -1,11 +1,15 @@
 # 用 GitHub 的 macOS 主機（真的 Chrome、Safari）量一鍵成片的時間。手動執行；公開專案不收費
+# what：now＝量正式站（預設）；before＝在同一種主機量改版前的 B2.0 與手機模式（模擬）
 name: Houlala Mac 量時間
 on:
   workflow_dispatch:
+    inputs:
+      what: { description: 'now 或 before', default: 'now', required: false }
 permissions:
   contents: read
 jobs:
   mac:
+    if: inputs.what != 'before'
     runs-on: macos-15
     timeout-minutes: 45
     continue-on-error: true
@@ -29,3 +33,20 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: 'perf-${{ matrix.browser }}', path: '${{ runner.temp }}/w/*.png', retention-days: 3 }
+  before:
+    if: inputs.what == 'before'
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: houlala/test/mac, fetch-depth: 1, path: now }
+      - uses: actions/checkout@v4
+        with: { ref: 44a34b73f34db406af01fde78fb3e99b0b739df0, sparse-checkout: houlala/public, fetch-depth: 1, path: old }
+      - run: brew install --quiet ffmpeg >/dev/null 2>&1; bash now/houlala/test/mac/make.sh "$RUNNER_TEMP/v"
+      - name: 量時間
+        run: |
+          python3 -m http.server 8790 -d old/houlala/public >/dev/null 2>&1 &
+          mkdir -p "$RUNNER_TEMP/w" && cp now/houlala/test/mac/*.mjs "$RUNNER_TEMP/w" && cd "$RUNNER_TEMP/w" && npm init -y >/dev/null && npm i --silent playwright-core@1.56 >/dev/null 2>&1
+          echo '== 改版前，電腦模式'; node old.mjs "$RUNNER_TEMP/v/t180.mp4" 2
+          echo '== 改版前，手機模式（模擬）'; node old.mjs "$RUNNER_TEMP/v/t180.mp4" 1 phone
+          echo '== 現在，手機模式（模擬）'; node run.mjs chrome "$RUNNER_TEMP/v/t180.mp4" 2 "" phone
