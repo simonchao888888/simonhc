@@ -118,6 +118,17 @@ async function* frames(v, ranges, to0) {
     await feeder.catch(() => {});
   }
 }
+/* 抽幾張畫面來看（找臉用）：每個時間取最接近的關鍵格，只解碼那幾格，很快。產生 { t, frame }，呼叫端負責 frame.close() */
+async function* stills(v, times) {
+  const keys = v.samples.filter((s) => s.key); if (!keys.length) return; const pick = [...new Set(times.map((t) => keys.reduce((b, k) => (Math.abs(k.cts - t) < Math.abs(b.cts - t) ? k : b), keys[0])))];
+  const got = []; let err = null; const dec = new VideoDecoder({ output: (f) => got.push(f), error: (e) => { err = e; } }); dec.configure(v.config);
+  try {
+    for (const s of pick) {
+      dec.decode(new EncodedVideoChunk({ type: 'key', timestamp: Math.round(s.cts * 1e6), data: new Uint8Array(await v.file.slice(s.off, s.off + s.size).arrayBuffer()) })); await dec.flush(); if (err) throw err;
+      while (got.length) yield { t: s.cts, frame: got.shift() };
+    }
+  } finally { got.forEach((f) => f.close()); try { if (dec.state !== 'closed') dec.close(); } catch (e) {} }
+}
 // 把（可能需旋轉的）畫面畫到 canvas，回傳可直接 drawImage 的來源
 function oriented(v, frame, canvas) {
   if (!v.rot) return frame;
@@ -126,5 +137,5 @@ function oriented(v, frame, canvas) {
   c.translate(w / 2, h / 2); c.rotate(v.rot * Math.PI / 180); c.drawImage(frame, -v.width / 2, -v.height / 2, v.width, v.height); c.setTransform(1, 0, 0, 1, 0, 0);
   return canvas;
 }
-G.HLVD = { open, frames, plan, oriented, parse, editShift };
+G.HLVD = { open, frames, stills, plan, oriented, parse, editShift };
 })();

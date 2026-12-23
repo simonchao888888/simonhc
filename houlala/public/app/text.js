@@ -57,8 +57,8 @@ function retext(cs, text) {
   }
   return nt;
 }
-// 長度：中文算 1 個字、英數算半個字
-const wlen = (cs) => cs.reduce((s, x) => s + (HAN.test(x.c) ? 1 : .55), 0);
+// 長度：中文和數字算 1 個字，英文字母算半個字
+const cw1 = (c) => (HAN.test(c) || /[0-9０-９%％]/.test(c) ? 1 : .55), wlen = (cs) => cs.reduce((s, x) => s + cw1(x.c), 0);
 
 /* 辨識模型在同一個字、同一個詞上打轉（重複三次以上）時只留一次 */
 function unloop(cs) {
@@ -98,15 +98,16 @@ function wordEnds(cs) { // 每個字後面是不是詞的邊界
 const BIND = /[的把被在是很不一這那跟和對給從向比讓而或與及最更太將於可能要會想沒有以每第]/, LEAD = /[的了嗎呢吧啊呀喔們地得著過上下裡中個元塊萬億坪年月天次成]/;
 // 行尾停在這些詞會讀不順（「這個｜國家」「任何｜修改」）
 const TAIL = /((這|那|一|每|某|幾|兩|三|各|哪)(個|間|種|位|條|張|件|次|天|年|棟|戶|筆|支|隻|塊|場|些)|任何|什麼|成為|需要|可以|能夠|已經|應該|進行|通過|沒有|因為|如果|但是|所以|而且|還有|就是|對於|關於|分為)$/;
+const CNUM = /[〇零一二兩三四五六七八九十百千萬億點]/; // 中文數字盡量不拆成兩行
 const CONJ = ['但是', '所以', '因為', '如果', '然後', '而且', '可是', '不過', '其實', '那麼', '就是', '甚至', '或者', '還有', '另外', '首先', '接著', '最後', '只要', '雖然', '當你', '這樣'];
 function splitLong(cs, max) {
-  const n = cs.length, tot = wlen(cs), k = Math.ceil(tot / max), ideal = tot / k, ends = wordEnds(cs), pre = [0]; for (const x of cs) pre.push(pre[pre.length - 1] + (HAN.test(x.c) ? 1 : .55));
+  const n = cs.length, tot = wlen(cs), k = Math.ceil(tot / max), ideal = tot / k, ends = wordEnds(cs), pre = [0]; for (const x of cs) pre.push(pre[pre.length - 1] + cw1(x.c));
   const t = plain(cs), best = new Array(n + 1).fill(Infinity), from = new Array(n + 1).fill(-1); best[0] = 0;
   for (let j = 1; j <= n; j++) for (let i = j - 1; i >= 0; i--) {
     const w = pre[j] - pre[i]; if (w > max + .01) break; if (best[i] === Infinity) continue;
     let c = Math.pow((w - ideal) / ideal, 2) * 6 + 1;
     if (j < n) {
-      const gap = cs[j].s - cs[j - 1].e; if (!ends[j - 1]) c += 20; if (BIND.test(cs[j - 1].c)) c += 3; if (LEAD.test(cs[j].c)) c += 4; if (TAIL.test(t.slice(Math.max(0, j - 3), j))) c += 3; c -= Math.min(3, gap * 8);
+      const gap = cs[j].s - cs[j - 1].e; if (!ends[j - 1]) c += 20; if (glued(cs[j - 1], cs[j])) c += 60; if (CNUM.test(cs[j - 1].c) && CNUM.test(cs[j].c)) c += 14; if (BIND.test(cs[j - 1].c)) c += 3; if (LEAD.test(cs[j].c)) c += 4; if (TAIL.test(t.slice(Math.max(0, j - 3), j))) c += 3; c -= Math.min(3, gap * 8);
       if (CONJ.some((x) => t.startsWith(x, j))) c -= 2;
     }
     if (best[i] + c < best[j]) { best[j] = best[i] + c; from[j] = i; }
@@ -115,10 +116,12 @@ function splitLong(cs, max) {
   return cut.map(([a, b]) => cs.slice(a, b));
 }
 const STRONG = /[。？！…]/;
+// 「2.5%」念的時候中間會停一下，數字、小數點、百分號不拆成兩行
+const glued = (a, b) => /[0-9.]/.test(a.c) && /[0-9.%]/.test(b.c) && (a.c === '.' || b.c === '.' || b.c === '%') && b.s - a.e < 2;
 function lines(cs, { max = 14, gap = .5 } = {}) {
   // 1) 先依標點與停頓切成子句
   const cl = []; let cur = [];
-  cs.forEach((x, i) => { cur.push(x); const nx = cs[i + 1]; if (!nx || (x.p && /[，。？！；：、…]/.test(fullPunct(x.p))) || nx.s - x.e >= gap) { cl.push({ cs: cur, hard: !nx || STRONG.test(fullPunct(x.p || '')) || nx.s - x.e >= gap }); cur = []; } });
+  cs.forEach((x, i) => { cur.push(x); const nx = cs[i + 1]; if (!nx || (!glued(x, nx) && ((x.p && /[，。？！；：、…]/.test(fullPunct(x.p))) || nx.s - x.e >= gap))) { cl.push({ cs: cur, hard: !nx || STRONG.test(fullPunct(x.p || '')) || nx.s - x.e >= gap }); cur = []; } });
   // 2) 太短的子句和下一句（或上一句）併在一起
   const mg = [];
   for (const x of cl) {

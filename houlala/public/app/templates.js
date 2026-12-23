@@ -1,9 +1,9 @@
 /* Houlala 網感模板（可版本化 JSON）；剪輯器啟動時讀取。修改請同步遞增 v 與 version。 */
 window.HL_TEMPLATES = {
  "schema": "houlala.templates",
- "version": "2.0",
+ "version": "3.0",
  "updated": "2026-12-23",
- "note": "網感模板定義。style 對應剪輯器的濾鏡、特效、字幕、標題、轉場代號；每套模板有自己的版本號 v，修改模板時請遞增。",
+ "note": "網感模板定義。style 對應剪輯器的濾鏡、特效、字幕、標題、轉場代號；style.pack 是跟著說話內容變化的部分：subAnim 字幕動畫、keyStyle 重點字樣式、zoom 推近節奏、sfx 音效組合、mood 配樂情緒、outro 片尾。效果強度（低、中、高）由使用者選，預設中。每套模板有自己的版本號 v，修改模板時請遞增。",
  "templates": [
   {
    "id": "none",
@@ -31,7 +31,7 @@ window.HL_TEMPLATES = {
   },
   {
    "id": "talk",
-   "v": 1,
+   "v": 2,
    "name": "知識口播",
    "category": "知識",
    "desc": "大標題＋黃字幕＋進度條",
@@ -53,12 +53,20 @@ window.HL_TEMPLATES = {
     "accent": "#FFD400",
     "sticker": "",
     "label": "",
-    "transition": "none"
+    "transition": "none",
+    "pack": {
+     "subAnim": "pop",
+     "keyStyle": "box",
+     "zoom": "talk",
+     "sfx": "clean",
+     "mood": "Lo-fi",
+     "outro": "yt"
+    }
    }
   },
   {
    "id": "vlog",
-   "v": 1,
+   "v": 2,
    "name": "Vlog 日常",
    "category": "生活",
    "desc": "奶油色調＋日期戳記",
@@ -79,12 +87,20 @@ window.HL_TEMPLATES = {
     "accent": "#FFFFFF",
     "sticker": "",
     "label": "",
-    "transition": "none"
+    "transition": "none",
+    "pack": {
+     "subAnim": "fade",
+     "keyStyle": "line",
+     "zoom": "slow",
+     "sfx": "soft",
+     "mood": "溫馨",
+     "outro": "thanks"
+    }
    }
   },
   {
    "id": "jp",
-   "v": 1,
+   "v": 2,
    "name": "清新日系",
    "category": "生活",
    "desc": "低對比淡藍調",
@@ -103,12 +119,20 @@ window.HL_TEMPLATES = {
     "accent": "#FFFFFF",
     "sticker": "",
     "label": "",
-    "transition": "none"
+    "transition": "none",
+    "pack": {
+     "subAnim": "fade",
+     "keyStyle": "line",
+     "zoom": "slow",
+     "sfx": "soft",
+     "mood": "溫馨",
+     "outro": "thanks"
+    }
    }
   },
   {
    "id": "retro",
-   "v": 1,
+   "v": 2,
    "name": "復古底片",
    "category": "電影",
    "desc": "顆粒＋暗角＋相框",
@@ -132,12 +156,20 @@ window.HL_TEMPLATES = {
     "accent": "#FF8A2A",
     "sticker": "",
     "label": "",
-    "transition": "none"
+    "transition": "none",
+    "pack": {
+     "subAnim": "fade",
+     "keyStyle": "color",
+     "zoom": "slow",
+     "sfx": "film",
+     "mood": "Lo-fi",
+     "outro": "thanks"
+    }
    }
   },
   {
    "id": "bw",
-   "v": 1,
+   "v": 2,
    "name": "黑白質感",
    "category": "電影",
    "desc": "高反差黑白＋顆粒",
@@ -159,12 +191,20 @@ window.HL_TEMPLATES = {
     "accent": "#FFFFFF",
     "sticker": "",
     "label": "",
-    "transition": "none"
+    "transition": "none",
+    "pack": {
+     "subAnim": "fade",
+     "keyStyle": "line",
+     "zoom": "slow",
+     "sfx": "film",
+     "mood": "電影感",
+     "outro": "minimal"
+    }
    }
   },
   {
    "id": "house",
-   "v": 1,
+   "v": 2,
    "name": "房產開箱",
    "category": "房產",
    "desc": "金色標題＋黑底字幕",
@@ -186,12 +226,20 @@ window.HL_TEMPLATES = {
     "accent": "#D4A04B",
     "sticker": "",
     "label": "開箱",
-    "transition": "none"
+    "transition": "none",
+    "pack": {
+     "subAnim": "rise",
+     "keyStyle": "box",
+     "zoom": "talk",
+     "sfx": "shop",
+     "mood": "時尚",
+     "outro": "card"
+    }
    }
   },
   {
    "id": "kara",
-   "v": 1,
+   "v": 2,
    "name": "逐字字幕",
    "category": "知識",
    "desc": "字幕跟著講話亮起",
@@ -212,12 +260,20 @@ window.HL_TEMPLATES = {
     "accent": "#FFE100",
     "sticker": "",
     "label": "",
-    "transition": "none"
+    "transition": "none",
+    "pack": {
+     "subAnim": "kara",
+     "keyStyle": "box",
+     "zoom": "talk",
+     "sfx": "clean",
+     "mood": "動感",
+     "outro": "yt"
+    }
    }
   },
   {
    "id": "beat",
-   "v": 1,
+   "v": 2,
    "name": "快節奏卡點",
    "category": "動感",
    "desc": "跟拍縮放＋閃白＋跳字",
@@ -240,12 +296,20 @@ window.HL_TEMPLATES = {
     "accent": "#FFE100",
     "sticker": "",
     "label": "",
-    "transition": "white"
+    "transition": "white",
+    "pack": {
+     "subAnim": "pop",
+     "keyStyle": "box",
+     "zoom": "fast",
+     "sfx": "punch",
+     "mood": "動感",
+     "outro": "yt"
+    }
    }
   },
   {
    "id": "cinema",
-   "v": 1,
+   "v": 2,
    "name": "電影感",
    "category": "電影",
    "desc": "黑邊＋青橙調＋字卡",
@@ -268,12 +332,20 @@ window.HL_TEMPLATES = {
     "accent": "#FFFFFF",
     "sticker": "",
     "label": "",
-    "transition": "black"
+    "transition": "black",
+    "pack": {
+     "subAnim": "fade",
+     "keyStyle": "color",
+     "zoom": "slow",
+     "sfx": "film",
+     "mood": "電影感",
+     "outro": "thanks"
+    }
    }
   },
   {
    "id": "food",
-   "v": 1,
+   "v": 2,
    "name": "美食探店",
    "category": "生活",
    "desc": "暖色＋黃底字幕＋貼圖",
@@ -295,12 +367,20 @@ window.HL_TEMPLATES = {
     "accent": "#FF4D4F",
     "sticker": "🔥",
     "label": "",
-    "transition": "zoom"
+    "transition": "zoom",
+    "pack": {
+     "subAnim": "pop",
+     "keyStyle": "color",
+     "zoom": "fast",
+     "sfx": "shop",
+     "mood": "輕快",
+     "outro": "card"
+    }
    }
   },
   {
    "id": "neon",
-   "v": 1,
+   "v": 2,
    "name": "霓虹夜景",
    "category": "動感",
    "desc": "紫調＋發光字",
@@ -322,12 +402,20 @@ window.HL_TEMPLATES = {
     "accent": "#FF5FC8",
     "sticker": "",
     "label": "",
-    "transition": "none"
+    "transition": "none",
+    "pack": {
+     "subAnim": "pop",
+     "keyStyle": "glow",
+     "zoom": "fast",
+     "sfx": "punch",
+     "mood": "動感",
+     "outro": "neon"
+    }
    }
   },
   {
    "id": "news",
-   "v": 1,
+   "v": 2,
    "name": "新聞快報",
    "category": "知識",
    "desc": "新聞下標＋色條＋進度條",
@@ -349,12 +437,20 @@ window.HL_TEMPLATES = {
     "accent": "#E8322C",
     "sticker": "",
     "label": "",
-    "transition": "none"
+    "transition": "none",
+    "pack": {
+     "subAnim": "fade",
+     "keyStyle": "box",
+     "zoom": "cut",
+     "sfx": "news",
+     "mood": "科技",
+     "outro": "minimal"
+    }
    }
   },
   {
    "id": "finance",
-   "v": 1,
+   "v": 2,
    "name": "財經觀點",
    "category": "房產",
    "desc": "金色下標＋黑底字幕",
@@ -376,12 +472,20 @@ window.HL_TEMPLATES = {
     "accent": "#D4A04B",
     "sticker": "",
     "label": "",
-    "transition": "none"
+    "transition": "none",
+    "pack": {
+     "subAnim": "rise",
+     "keyStyle": "box",
+     "zoom": "cut",
+     "sfx": "news",
+     "mood": "科技",
+     "outro": "minimal"
+    }
    }
   },
   {
    "id": "interview",
-   "v": 1,
+   "v": 2,
    "name": "街頭訪問",
    "category": "知識",
    "desc": "黃色下標＋手持晃動",
@@ -403,12 +507,20 @@ window.HL_TEMPLATES = {
     "accent": "#FFD400",
     "sticker": "",
     "label": "",
-    "transition": "none"
+    "transition": "none",
+    "pack": {
+     "subAnim": "pop",
+     "keyStyle": "color",
+     "zoom": "cut",
+     "sfx": "clean",
+     "mood": "輕快",
+     "outro": "yt"
+    }
    }
   },
   {
    "id": "study",
-   "v": 1,
+   "v": 2,
    "name": "讀書筆記",
    "category": "知識",
    "desc": "打字機標題＋清新色調",
@@ -429,12 +541,20 @@ window.HL_TEMPLATES = {
     "accent": "#3AA0FF",
     "sticker": "",
     "label": "",
-    "transition": "none"
+    "transition": "none",
+    "pack": {
+     "subAnim": "type",
+     "keyStyle": "line",
+     "zoom": "cut",
+     "sfx": "soft",
+     "mood": "Lo-fi",
+     "outro": "minimal"
+    }
    }
   },
   {
    "id": "tech",
-   "v": 1,
+   "v": 2,
    "name": "科技評測",
    "category": "企業",
    "desc": "冷色調＋藍框大字＋分色",
@@ -457,12 +577,20 @@ window.HL_TEMPLATES = {
     "accent": "#3AA0FF",
     "sticker": "",
     "label": "",
-    "transition": "none"
+    "transition": "none",
+    "pack": {
+     "subAnim": "rise",
+     "keyStyle": "glow",
+     "zoom": "talk",
+     "sfx": "clean",
+     "mood": "科技",
+     "outro": "minimal"
+    }
    }
   },
   {
    "id": "ecom",
-   "v": 1,
+   "v": 2,
    "name": "好物開箱",
    "category": "企業",
    "desc": "斜角標籤＋泡泡字幕＋錢貼圖",
@@ -485,12 +613,20 @@ window.HL_TEMPLATES = {
     "accent": "#FF4D4F",
     "sticker": "💰",
     "label": "",
-    "transition": "none"
+    "transition": "none",
+    "pack": {
+     "subAnim": "pop",
+     "keyStyle": "color",
+     "zoom": "fast",
+     "sfx": "shop",
+     "mood": "輕快",
+     "outro": "card"
+    }
    }
   },
   {
    "id": "recipe",
-   "v": 1,
+   "v": 2,
    "name": "料理教學",
    "category": "生活",
    "desc": "對話泡泡＋暖色緩慢推近",
@@ -512,12 +648,20 @@ window.HL_TEMPLATES = {
     "accent": "#FF8A2A",
     "sticker": "",
     "label": "",
-    "transition": "none"
+    "transition": "none",
+    "pack": {
+     "subAnim": "pop",
+     "keyStyle": "color",
+     "zoom": "slow",
+     "sfx": "soft",
+     "mood": "輕快",
+     "outro": "card"
+    }
    }
   },
   {
    "id": "travel",
-   "v": 1,
+   "v": 2,
    "name": "旅行紀錄",
    "category": "生活",
    "desc": "暖陽＋緩慢推近＋日期",
@@ -539,12 +683,20 @@ window.HL_TEMPLATES = {
     "accent": "#FFFFFF",
     "sticker": "",
     "label": "",
-    "transition": "cross"
+    "transition": "cross",
+    "pack": {
+     "subAnim": "fade",
+     "keyStyle": "line",
+     "zoom": "slow",
+     "sfx": "soft",
+     "mood": "輕快",
+     "outro": "thanks"
+    }
    }
   },
   {
    "id": "pet",
-   "v": 1,
+   "v": 2,
    "name": "萌寵萌娃",
    "category": "生活",
    "desc": "飄愛心＋對話泡泡",
@@ -565,12 +717,20 @@ window.HL_TEMPLATES = {
     "accent": "#FF5FC8",
     "sticker": "❤️",
     "label": "",
-    "transition": "none"
+    "transition": "none",
+    "pack": {
+     "subAnim": "pop",
+     "keyStyle": "color",
+     "zoom": "slow",
+     "sfx": "soft",
+     "mood": "可愛搞笑",
+     "outro": "thanks"
+    }
    }
   },
   {
    "id": "love",
-   "v": 1,
+   "v": 2,
    "name": "甜蜜戀愛",
    "category": "生活",
    "desc": "粉色重點＋愛心＋光點",
@@ -592,12 +752,20 @@ window.HL_TEMPLATES = {
     "accent": "#FF5FC8",
     "sticker": "",
     "label": "",
-    "transition": "cross"
+    "transition": "cross",
+    "pack": {
+     "subAnim": "fade",
+     "keyStyle": "color",
+     "zoom": "slow",
+     "sfx": "soft",
+     "mood": "浪漫",
+     "outro": "thanks"
+    }
    }
   },
   {
    "id": "kstyle",
-   "v": 1,
+   "v": 2,
    "name": "韓系質感",
    "category": "生活",
    "desc": "奶油色＋漸層字＋光點",
@@ -618,12 +786,20 @@ window.HL_TEMPLATES = {
     "accent": "#FF5FC8",
     "sticker": "",
     "label": "",
-    "transition": "none"
+    "transition": "none",
+    "pack": {
+     "subAnim": "rise",
+     "keyStyle": "line",
+     "zoom": "slow",
+     "sfx": "soft",
+     "mood": "時尚",
+     "outro": "minimal"
+    }
    }
   },
   {
    "id": "festival",
-   "v": 1,
+   "v": 2,
    "name": "節慶祝賀",
    "category": "生活",
    "desc": "漸層大字＋閃亮光點＋彩帶貼圖",
@@ -645,12 +821,20 @@ window.HL_TEMPLATES = {
     "accent": "#FFD400",
     "sticker": "🎉",
     "label": "",
-    "transition": "none"
+    "transition": "none",
+    "pack": {
+     "subAnim": "pop",
+     "keyStyle": "box",
+     "zoom": "fast",
+     "sfx": "shop",
+     "mood": "輕快",
+     "outro": "thanks"
+    }
    }
   },
   {
    "id": "fitness",
-   "v": 1,
+   "v": 2,
    "name": "健身運動",
    "category": "動感",
    "desc": "斜角標籤＋卡點＋晃動",
@@ -673,12 +857,20 @@ window.HL_TEMPLATES = {
     "accent": "#2EE59D",
     "sticker": "",
     "label": "",
-    "transition": "zoom"
+    "transition": "zoom",
+    "pack": {
+     "subAnim": "pop",
+     "keyStyle": "box",
+     "zoom": "fast",
+     "sfx": "punch",
+     "mood": "運動",
+     "outro": "yt"
+    }
    }
   },
   {
    "id": "glitch",
-   "v": 1,
+   "v": 2,
    "name": "故障藝術",
    "category": "動感",
    "desc": "分色故障＋閃白＋霓虹",
@@ -701,12 +893,20 @@ window.HL_TEMPLATES = {
     "accent": "#3AA0FF",
     "sticker": "",
     "label": "",
-    "transition": "glitch"
+    "transition": "glitch",
+    "pack": {
+     "subAnim": "pop",
+     "keyStyle": "glow",
+     "zoom": "fast",
+     "sfx": "punch",
+     "mood": "科技",
+     "outro": "neon"
+    }
    }
   },
   {
    "id": "sport",
-   "v": 1,
+   "v": 2,
    "name": "運動賽事",
    "category": "動感",
    "desc": "黃字大標＋晃動＋縮放轉場",
@@ -729,12 +929,20 @@ window.HL_TEMPLATES = {
     "accent": "#FFD400",
     "sticker": "",
     "label": "",
-    "transition": "zoom"
+    "transition": "zoom",
+    "pack": {
+     "subAnim": "pop",
+     "keyStyle": "box",
+     "zoom": "fast",
+     "sfx": "punch",
+     "mood": "運動",
+     "outro": "yt"
+    }
    }
   },
   {
    "id": "dv",
-   "v": 1,
+   "v": 2,
    "name": "復古 DV",
    "category": "電影",
    "desc": "REC 錄影框＋打字機＋顆粒",
@@ -756,12 +964,20 @@ window.HL_TEMPLATES = {
     "accent": "#FF8A2A",
     "sticker": "",
     "label": "",
-    "transition": "none"
+    "transition": "none",
+    "pack": {
+     "subAnim": "type",
+     "keyStyle": "color",
+     "zoom": "none",
+     "sfx": "film",
+     "mood": "Lo-fi",
+     "outro": "thanks"
+    }
    }
   },
   {
    "id": "moody",
-   "v": 1,
+   "v": 2,
    "name": "夜晚心情",
    "category": "電影",
    "desc": "電影黑邊＋低調＋顆粒",
@@ -784,12 +1000,20 @@ window.HL_TEMPLATES = {
     "accent": "#FFFFFF",
     "sticker": "",
     "label": "",
-    "transition": "black"
+    "transition": "black",
+    "pack": {
+     "subAnim": "fade",
+     "keyStyle": "color",
+     "zoom": "slow",
+     "sfx": "film",
+     "mood": "電影感",
+     "outro": "thanks"
+    }
    }
   },
   {
    "id": "drama",
-   "v": 1,
+   "v": 2,
    "name": "劇情短片",
    "category": "電影",
    "desc": "打字機字卡＋黑邊＋暗角",
@@ -812,12 +1036,20 @@ window.HL_TEMPLATES = {
     "accent": "#FFFFFF",
     "sticker": "",
     "label": "",
-    "transition": "black"
+    "transition": "black",
+    "pack": {
+     "subAnim": "type",
+     "keyStyle": "color",
+     "zoom": "slow",
+     "sfx": "film",
+     "mood": "懸疑",
+     "outro": "minimal"
+    }
    }
   },
   {
    "id": "deal",
-   "v": 1,
+   "v": 2,
    "name": "成交故事",
    "category": "房產",
    "desc": "暖色電影感＋手記標題＋鑰匙貼圖",
@@ -840,12 +1072,20 @@ window.HL_TEMPLATES = {
     "accent": "#FFD38B",
     "sticker": "🔑",
     "label": "",
-    "transition": "cross"
+    "transition": "cross",
+    "pack": {
+     "subAnim": "fade",
+     "keyStyle": "color",
+     "zoom": "slow",
+     "sfx": "soft",
+     "mood": "溫馨",
+     "outro": "card"
+    }
    }
   },
   {
    "id": "market",
-   "v": 1,
+   "v": 2,
    "name": "區域行情",
    "category": "房產",
    "desc": "新聞下標＋金色色條＋黑底字幕",
@@ -867,12 +1107,20 @@ window.HL_TEMPLATES = {
     "accent": "#D4A04B",
     "sticker": "",
     "label": "行情",
-    "transition": "push"
+    "transition": "push",
+    "pack": {
+     "subAnim": "rise",
+     "keyStyle": "box",
+     "zoom": "cut",
+     "sfx": "news",
+     "mood": "科技",
+     "outro": "minimal"
+    }
    }
   },
   {
    "id": "presale",
-   "v": 1,
+   "v": 2,
    "name": "預售建案",
    "category": "房產",
    "desc": "漸層金字＋緩慢推近＋電影黑邊",
@@ -895,7 +1143,15 @@ window.HL_TEMPLATES = {
     "accent": "#FFD38B",
     "sticker": "",
     "label": "建案",
-    "transition": "black"
+    "transition": "black",
+    "pack": {
+     "subAnim": "rise",
+     "keyStyle": "line",
+     "zoom": "slow",
+     "sfx": "shop",
+     "mood": "時尚",
+     "outro": "card"
+    }
    }
   }
  ]

@@ -8,7 +8,7 @@ const now = () => performance.now();
 
 // ---------- 各階段秒數（?perf=1） ----------
 const PERF = /[?&]perf=1/.test(location.search), pd = {};
-const LAB = { import: '匯入並看到畫面', audio: '抽出聲音', asr: '辨識字幕', plan: '找停頓、重複句、標題', style: '套模板、音樂', preview: '選好影片 → 看到成片', export: '匯出', total: '總計（選好影片 → 可下載）' };
+const LAB = { import: '匯入並看到畫面', audio: '抽出聲音', asr: '辨識字幕', plan: '找停頓、重複句、重點詞與標題', style: '套模板、音樂', preview: '選好影片 → 看到成片', export: '匯出', total: '總計（選好影片 → 可下載）' };
 function perf(k, ms) {
   pd[k] = Math.round(ms); if (!PERF) return; let b = $('#perfBox'); if (!b) { b = document.createElement('div'); b.id = 'perfBox'; document.body.appendChild(b); }
   const j = A.job; b.innerHTML = `<b>各階段秒數</b>${Object.entries(LAB).filter(([x]) => pd[x] != null).map(([x, n]) => `<div${x === 'total' ? ' class="t"' : ''}><span>${n}</span><i>${(pd[x] / 1000).toFixed(1)}</i></div>`).join('')}<small>${pd.sec ? `影片 ${pd.sec} 秒・` : ''}${pd.mode || ''}${j?.fps ? `・匯出每秒 ${Math.round(j.fps)} 格` : ''}・${navigator.hardwareConcurrency || '?'} 核心</small>`;
@@ -20,9 +20,9 @@ const localSpeed = () => +A.lsGet('hl:lspeed') || (A.IS_MOBILE ? .95 : 9); // �
 const cloudSec = (sec) => 3 + Math.ceil(sec / 25 / 6) * 4;
 const expSec = (q, sec) => A.exportEta(q, sec) ?? (A.exportEta(q === 720 ? 1080 : 720, sec) ?? sec * (A.IS_MOBILE ? .35 : .12)) * (q === 720 ? .5 : 1);
 function estimate(sec = srcSec()) {
-  return { audio: (A.IS_MOBILE ? 1.5 : .6) + sec * .006, asr: A.asrMode() === 'cloud' ? cloudSec(sec) : sec / localSpeed() + (A.lsGet('hl:lspeed') ? 0 : 15), plan: 1, style: .5, exp: expSec(A.S.q, sec / A.S.speed) };
+  return { audio: (A.IS_MOBILE ? 1.5 : .6) + sec * .006, asr: A.asrMode() === 'cloud' ? cloudSec(sec) : sec / localSpeed() + (A.lsGet('hl:lspeed') ? 0 : 15), plan: A.asrMode() === 'cloud' ? 4 : 1, style: .5, exp: expSec(A.S.q, sec / A.S.speed) };
 }
-const STEPS = { audio: '抽出影片的聲音', asr: '辨識字幕', plan: '找停頓、重點與標題', style: '套用模板與音樂', exp: '匯出成片' };
+const STEPS = { audio: '抽出影片的聲音', asr: '辨識字幕', plan: '找停頓、重點詞與標題', style: '套用模板與音樂', exp: '匯出成片' };
 
 // ---------- 進度（只有一條） ----------
 let R = null, idleNote = '';
@@ -63,8 +63,9 @@ function tipCheck(r) {
   if (r.step === 'audio' || r.step === 'asr') {
     if (A.asrMode() === 'local' && r.est.asr > 60) { tip(`本機隱私模式在這台裝置上，整支大約要 ${secTxt(all)}。改用雲端快速辨識大約 ${secTxt(all - r.est.asr + cloudSec(sec))}（影片不上傳；只傳送聲音和字幕文字做辨識與分析，我們不保存）。`, [['改用雲端快速辨識', () => { r.again = 'cloud'; r.ctl.abort(); }], noSub]); return; }
   }
+  const up = r.tipA && !$('#auTip').hidden; // 已經顯示時，差很多才改數字，不要一直跳
   const e = A.job?.state === 'run' && A.job.eta != null ? A.job.eta / Math.max(.02, 1 - A.job.p) : r.est.exp;
-  if (A.S.q >= 1080 && (r.known || (A.job?.state === 'run' && A.job.eta != null)) && r.p.exp < .5 && (all > 120 || (A.IS_MOBILE && e > 60))) { tip(`這台裝置匯出 1080p 大約要 ${secTxt(e)}，全部完成大約 ${secTxt(all)}。改用 720p 大約 ${secTxt(e * .5)}，在手機上看差別不大。`, [['改用 720p', () => to720(r)]]); return; }
+  if (A.S.q >= 1080 && (r.known || (A.job?.state === 'run' && A.job.eta != null)) && r.p.exp < .5 && (all > (up ? 105 : 120) || (A.IS_MOBILE && e > (up ? 52 : 60)))) { if (up && Math.abs(all - r.tipA) < Math.max(20, r.tipA * .2)) return; r.tipA = all; tip(`這台裝置匯出 1080p 大約要 ${secTxt(e)}，全部完成大約 ${secTxt(all)}。改用 720p 大約 ${secTxt(e * .5)}，在手機上看差別不大。`, [['改用 720p', () => to720(r)]]); return; }
   tip('');
 }
 function to720(r) { A.S.q = 720; A.S.qPicked = true; r.est.exp *= .5; r.known = false; tip(''); A.syncUI(); A.save(); if (A.job?.state === 'run') { r.redo = true; A.job.cancel(); } toast('改用 720p 匯出'); }
@@ -73,14 +74,38 @@ function to720(r) { A.S.q = 720; A.S.qPicked = true; r.est.exp *= .5; r.known = 
 const curSents = () => HLT.sentences(A.S.subs.filter((x) => !x.del).map((x) => ({ ...x, text: A.subText(x), t: A.subTL(x)?.[0] })).filter((x) => x.t != null && x.text).sort((a, b) => a.t - b.t));
 const lexAll = () => [...HLT.LEX.house, ...HLT.LEX.finance, ...HLT.parseWords(A.S.asrWords)];
 function titles() { return HLT.titles(curSents(), lexAll()); }
-// 主題 → 模板；模板 → 配樂分類
-const MOOD = { talk: 'Lo-fi', house: '時尚', finance: '科技', kara: '動感', news: '科技', vlog: '溫馨', ecom: '輕快', cinema: '電影感' };
-const TALKVOL = .16;
-function pickMusic(tpl) { const cat = MOOD[tpl] || 'Lo-fi', ks = Object.keys(A.MUSIC).filter((k) => A.MUSIC[k].cat === cat); return ks[0] || Object.keys(A.MUSIC)[0]; }
+const TALKVOL = .5; // 沒有人說話時的配樂音量；說話時會再降 12 dB
+const moodOf = (tpl) => A.TEMPLATES.find((t) => t.id === tpl)?.mood || 'Lo-fi';
+
+// ---------- 內容分析：標題、重點詞、開場／轉折／結論、模板與配樂情緒 ----------
+/* 雲端：把字幕文字交給 /api/analyze，最多等 6 秒；本機模式不呼叫。沒有結果就用規則 */
+async function askCloud(lines, sig) {
+  if (A.asrMode() !== 'cloud' || !lines.length) return { d: null, why: '' };
+  const send = []; let n = 0; for (const t of lines) { const x = [...t].slice(0, 60).join(''); if (send.length >= 500 || (n += x.length) > 9000) break; send.push(x); }
+  const ac = new AbortController(), to = setTimeout(() => ac.abort(), 6000), st = () => ac.abort(); sig?.addEventListener('abort', st);
+  try {
+    const r = await fetch(HL.url('/api/analyze'), { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ job: Array.from(crypto.getRandomValues(new Uint8Array(12)), (x) => x.toString(16).padStart(2, '0')).join(''), lines: send }), signal: ac.signal });
+    const d = await r.json().catch(() => null); return r.ok && d?.ok ? { d } : { d: null, why: d?.quota ? '今天的雲端額度用完了' : '雲端分析沒有成功' };
+  } catch (e) { return { d: null, why: ac.signal.aborted ? '雲端分析超過 6 秒沒有回應' : '網路連不上' }; } finally { clearTimeout(to); sig?.removeEventListener('abort', st); }
+}
+/* 分析目前的字幕並標出重點詞。cloud 為 false 時只用規則。回傳 { titles, template, mood, src, why } */
+async function analyze({ cloud = true, sig, mark = true } = {}) {
+  const live = A.liveSubs(), lines = live.map((l) => l.text), sents = HLT.sentences(live), sent = []; sents.forEach((q, i) => q.subs.forEach(() => sent.push(i)));
+  const own = HLT.parseWords(A.S.asrWords), lex = [...HLT.LEX.house, ...HLT.LEX.finance], topic = HLT.topic(sents.map((x) => x.text).join('')), back = HLT.titles(curSents(), [...lex, ...own]);
+  let { d, why } = cloud ? await askCloud(lines, sig) : { d: null, why: '' };
+  if (d) { const [conv, fix] = await Promise.all([A.loadOpenCC(), A.textFixer()]), tw = (t) => fix(conv ? conv(t) : t); d = { ...d, titles: (d.titles || []).map(tw), keys: (d.keys || []).map(([i, w]) => [i, tw(w)]) }; }
+  const r = HLK.analyze(d, { lines, sent, titles: back, own, lex, topic }), id = (i) => live[i]?.id || '';
+  if (mark) for (const k of r.keys) { const l = live[k.i], x = l.x; if (/\*/.test(x.text)) continue; if (x.text === l.text) x.text = HLK.mark(x.text, k); else { const i = x.text.indexOf(k.w); if (i >= 0) x.text = HLK.mark(x.text, { a: i, b: i + k.w.length }); } }
+  A.S.pk.m = { hook: id(r.hook), turn: r.turn.map(id).filter(Boolean), end: id(r.end) };
+  return { ...r, why };
+}
+// 標題裡的數字或重點詞用重點色；成片分頁的輸入框不顯示星號
+const plain = (t) => String(t).replace(/\*/g, ''), starTitle = (t) => { t = plain(t); const n = HLK.numSpans(t)[0]; let a = n?.[0], b = n?.[1]; if (!n) for (const w of new Set([...(A.S.auto?.keys || []), ...HLT.parseWords(A.S.asrWords), ...HLT.LEX.house, ...HLT.LEX.finance])) { const i = w.length > 1 ? t.indexOf(w) : -1; if (i >= 0 && w.length < [...t].length * .7) { a = i; b = i + w.length; break; } } return a == null || (a === 0 && b >= t.length) ? t : t.slice(0, a) + '*' + t.slice(a, b) + '*' + t.slice(b); };
 
 // ---------- 主流程 ----------
 async function start(o = {}) {
-  if (R) { A.setTab('auto'); return; }
+  if (R && R.step !== 'exp') { A.setTab('auto'); return; }
+  if (R) { clearInterval(R.timer); R.ctl.abort(); R = null; } // 成片已經好了、只剩背景匯出：停掉匯出，重新來過
   if (!A.segs.length) { toast('請先選擇影片'); return; }
   if (A.asrBusy) { toast('字幕辨識中，請先等它完成或按停止'); return; }
   if (HL.needActive('一鍵成片')) return;
@@ -92,7 +117,7 @@ async function start(o = {}) {
     if (r.again) A.setAsrMode(r.again); else if (e.kind === 'cancel' || r.ctl.signal.aborted) idleNote = '已停止。已經辨識好的字幕會保留，可以按「開始一鍵成片」再做一次，或自己剪輯。';
     else { console.error(e); idleNote = '一鍵成片沒有完成：' + (e.message || e) + '。影片和已完成的部分都還在，可以再試一次。'; }
   }
-  clearInterval(r.timer); A.asrBusy = false; if (R === r) R = null; tip(''); refresh();
+  clearInterval(r.timer); if (R && R !== r) return; A.asrBusy = false; R = null; tip(''); refresh();
   if (r.again) return start({ t0: r.t0, later: o.later });
   o.later?.();
 }
@@ -105,6 +130,8 @@ async function work(r) {
   // 等辨識的同時：載入匯出程式、字型，並量一下這台裝置的匯出速度
   const pre = Promise.all([A.loadMedia(), A.loadScript('vendor/mp4-muxer.min.js'), A.loadOpenCC(), A.textFixer(), A.ensureFont('的一是在不了有和人這中大為上個國我以要他時來用們生到作地於出就分對成會可主發年動同工也能下過子說產種面而方後多定行學法所民得經')]).catch((e) => console.warn('預先載入', e));
   const bench = Promise.all([audio, pre]).then(async () => { if (sig.aborted) return; if (!r.known) await A.benchExport(S().q); const e = A.exportEta(S().q, srcSec() / S().speed); if (e != null) { r.est.exp = e; r.known = true; } tipCheck(r); }).catch(() => {});
+  // 找臉（推近時以臉為中心）排在量速度之後，兩件事都要用到解碼器
+  const faces = bench.then(async () => { for (const c of clips) { if (sig.aborted) return; await A.findFaces(c, sig); } }).catch(() => {});
   const T = await A.transcribe({ signal: sig, skip: r.skip.signal, onStat: (x) => {
     if (x.k === 'audio') r.p.audio = Math.max(r.p.audio, x.p * .98);
     else if (x.k === 'sub') addLines(r, x.lines, x.clip);
@@ -125,14 +152,16 @@ async function work(r) {
     const quiet = A.findSilence(a, c.in, c.out, .6).filter((x) => !tk.some((y) => !y.off && y.s <= x.s + .03 && y.e >= x.e - .03)).map((x) => ({ ...x, k: 'sil', txt: `${(x.e - x.s).toFixed(1)} 秒沒有講話` }));
     c.cuts = [...c.cuts, ...quiet, ...tk].sort((x, y) => x.s - y.s); cutN += c.cuts.filter((x) => !x.off).length;
   }
-  A.rebuild(); const ts = titles(); r.p.plan = 1; perf('plan', now() - t1);
+  A.rebuild();
+  // 內容分析的同時載入字型
+  const fonts = A.ensureFont(S().subs.map((x) => x.text).join('')).catch(() => {}), an = await analyze({ cloud: !T.quota && !T.off && !T.fell.some((x) => x.kind === 'network'), sig }); stop(); r.p.plan = 1; perf('plan', now() - t1);
   // 模板、標題、音樂
-  step(r, 'style'); const t2 = now(), topic = HLT.topic(curSents().map((x) => x.text).join(''));
-  S().title.text = ts[0] || ''; A.applyTemplate(topic, true); const mk = pickMusic(topic);
+  step(r, 'style'); const t2 = now(), notes = T.notes.concat(an.why ? [`${an.why}，標題和重點詞改用規則挑選`] : []);
+  S().auto = { done: 0, titles: an.titles, keys: [...new Set(an.keys.map((k) => k.w))].slice(0, 30) }; S().title.text = starTitle(an.titles[0] || ''); A.applyTemplate(an.template, true); const mk = A.moodMusic(an.mood || moodOf(an.template));
   const buf = await Promise.race([A.musicBufFor(mk).catch(() => null), new Promise((x) => setTimeout(() => x(null), 4000))]); stop();
-  S().music.vol = TALKVOL; if (buf) A.setMusic(mk, buf, A.MUSIC[mk].n);
-  S().auto = { done: 1, titles: ts, notes: T.notes.concat(buf ? [] : ['配樂載入失敗，這支影片先不放音樂']), cut: cutN, src: +srcSec().toFixed(1) };
-  await Promise.race([A.ensureFont(S().subs.map((x) => x.text).join('') + S().title.text + S().label), new Promise((x) => setTimeout(x, 2500))]);
+  S().music.vol = TALKVOL; if (buf) A.setMusic(mk, buf, A.MUSIC[mk].n, 1);
+  Object.assign(S().auto, { done: 1, src: an.src, notes: notes.concat(buf ? [] : ['配樂載入失敗，這支影片先不放音樂']), cut: cutN, sec: +srcSec().toFixed(1) });
+  await Promise.race([Promise.all([fonts, faces, A.ensureFont(S().title.text + S().label)]), new Promise((x) => setTimeout(x, 2500))]); clips.forEach((c) => { c.face ||= []; }); // 還沒找完就不等了，推近改以畫面中間偏上為準
   A.rebuild(); A.syncUI(); A.save(); A.histPush(true); r.p.style = 1; perf('style', now() - t2);
   // 直接播放成片，同時在背景匯出
   await bench; stop(); if (A.tab === 'auto') refresh(); A.startPreview(); perf('preview', now() - r.t0);
@@ -146,6 +175,8 @@ function stopRun() { const r = R, exp = !r || r.step === 'exp'; if (exp) idleNot
 
 // ---------- 成片分頁 ----------
 const KN = A.KN;
+// 有標重點詞的字幕：[{ id, w }]
+const keyLines = () => A.liveSubs().map((l) => ({ id: l.id, w: l.v.g.filter((q) => q.hl).map((q) => q.ch).join('') })).filter((k) => k.w);
 const allCuts = () => A.clips.flatMap((c) => c.cuts.map((x) => ({ c, x }))).sort((a, b) => A.clips.indexOf(a.c) - A.clips.indexOf(b.c) || a.x.s - b.x.s);
 function getBtn() {
   const g = $('#auGet'), j = A.job, fr = A.jobFresh(), run = j?.state === 'run';
@@ -160,13 +191,14 @@ function draw() {
   getBtn();
   const src = srcSec() / S.speed, out = A.total / S.speed; $('#auLen').textContent = `原片 ${fmt(src)} → 成片 ${fmt(out)}`;
   $('#auNotes').innerHTML = (S.auto.notes || []).map((n) => `<li>${escH(n)}</li>`).join(''); $('#auNotes').hidden = !(S.auto.notes || []).length;
-  const ti = $('#auTitle'); if (document.activeElement !== ti) ti.value = S.title.text.replace(/\n/g, ' ');
-  A.chips($('#auTitles'), [...(S.auto.titles || []).map((t) => [t, escH(t)]), ['', '不要標題']], S.title.text, (v) => { S.title.text = v; A.syncTitle(); A.save(); refresh(); });
+  const ti = $('#auTitle'); if (document.activeElement !== ti) ti.value = plain(S.title.text).replace(/\n/g, ' ');
+  A.chips($('#auTitles'), [...(S.auto.titles || []).map((t) => [t, escH(t)]), ['', '不要標題']], plain(S.title.text), (v) => { S.title.text = starTitle(v); A.ensureFont(v); A.syncTitle(); A.save(); refresh(); });
+  A.syncPack(); const ks = keyLines(); $('#auKeyN').textContent = ks.length ? `${ks.length} 個` : '沒有'; $('#auKeys').innerHTML = ks.map((k) => `<button class="chip" data-id="${k.id}" aria-label="拿掉重點詞 ${escH(k.w)}">${escH(k.w)}</button>`).join('');
   $('#auTpls').innerHTML = A.WIZ_TPLS.map((id) => A.TEMPLATES.find((t) => t.id === id)).filter(Boolean).map((t) => `<button class="tpl${S.tpl === t.id ? ' on' : ''}" data-id="${t.id}"><div class="th" style="background:${t.bg}">${t.e}</div><b>${escH(t.n)}</b></button>`).join('');
-  const m = S.music.id, sug = [...new Set([m && m !== 'file' ? m : '', ...Object.keys(A.MUSIC).filter((k) => A.MUSIC[k].cat === (MOOD[S.tpl] || 'Lo-fi'))])].filter(Boolean).slice(0, 5);
+  const m = S.music.id, sug = [...new Set([m && m !== 'file' ? m : '', ...Object.keys(A.MUSIC).filter((k) => A.MUSIC[k].cat === (A.MUSIC[m]?.cat || moodOf(S.tpl)))])].filter(Boolean).slice(0, 5);
   A.chips($('#auMusic'), [...(m === 'file' ? [['file', escH(S.music.name || '我的音樂')]] : []), ...sug.map((k) => [k, escH(A.MUSIC[k].n)]), ['', '不要音樂'], ['more', '更多…']], m, async (k) => {
     if (k === 'more') { A.setTab('audio'); return; } if (k === 'file' || k === m) return; if (!k) { A.setMusic('', null, ''); refresh(); return; }
-    try { const b = await A.musicBufFor(k); A.S.music.vol = Math.min(A.S.music.vol, .3); A.setMusic(k, b, A.MUSIC[k].n); refresh(); } catch (e) { toast('配樂載入失敗'); }
+    try { const b = await A.musicBufFor(k); A.S.music.vol = A.S.pk.on && A.S.pk.duck ? TALKVOL : Math.min(A.S.music.vol, .3); A.setMusic(k, b, A.MUSIC[k].n); refresh(); } catch (e) { toast('配樂載入失敗'); }
   });
   const cs = allCuts(), on = cs.filter((o) => !o.x.off); $('#auCutH').textContent = on.length ? `剪掉 ${on.length} 處，共 ${Math.max(0, srcSec() - A.vtotal).toFixed(1)} 秒` : cs.length ? '目前沒有剪掉任何地方' : '沒有找到需要剪掉的地方'; const mb = cs.filter((o) => o.x.maybe && o.x.off).length; $('#auCutMaybe').hidden = !mb; $('#auCutMaybe').textContent = `有 ${mb} 處像重講或語助詞、但不確定，先幫你留著；勾選就會剪掉。`;
   $('#auCuts').innerHTML = cs.map((o, i) => `<div class="cutr${o.x.off ? ' off' : ''}"><label><input type="checkbox" data-i="${i}"${o.x.off ? '' : ' checked'}><span class="wtag">${A.cutName(o.x)}</span><small>${fmt(o.x.s)}</small> ${escH(o.x.txt || `${(o.x.e - o.x.s).toFixed(1)} 秒`)}</label><button data-i="${i}" aria-label="播放這裡前後">▶</button></div>`).join('');
@@ -176,7 +208,13 @@ $('#auCuts').addEventListener('change', (e) => { const o = allCuts()[+e.target.d
 $('#auCuts').addEventListener('click', (e) => { const b = e.target.closest('button[data-i]'); if (!b) return; const o = allCuts()[+b.dataset.i]; if (!o) return; const t = A.toTL(o.c.id, o.x.off ? o.x.s : o.x.s - .05) ?? A.toTL(o.c.id, o.x.e + .05); if (t != null) A.playRange(Math.max(0, t - 1.5), Math.min(A.total - .01, t + (o.x.off ? o.x.e - o.x.s : 0) + 1.5)); });
 $('#auCutNone').addEventListener('click', () => { allCuts().forEach((o) => { if (o.x.k !== 'man' && !o.x.man) o.x.off = 1; }); A.rebuild(); A.renderClips(); A.save(); draw(); toast('已全部還原'); });
 $('#auCutAll').addEventListener('click', () => { allCuts().forEach((o) => { if (!o.x.maybe) delete o.x.off; }); A.rebuild(); A.renderClips(); A.save(); draw(); });
-$('#auTitle').addEventListener('input', (e) => { A.S.title.text = e.target.value; A.ensureFont(e.target.value); A.syncTitle(); A.save(); });
+$('#auKeys').addEventListener('click', (e) => { const b = e.target.closest('.chip'), x = b && A.S.subs.find((y) => y.id === b.dataset.id); if (!x) return; x.text = plain(x.text); A.rebuild(); if (A.tab === 'sub') A.renderSubList(); A.save(); draw(); });
+$('#keyBtn').addEventListener('click', async (e) => {
+  if (!A.liveSubs().length) { toast('先辨識字幕或加入字幕，才能標重點詞'); return; } const b = e.currentTarget; b.disabled = true; b.textContent = '分析中…';
+  try { A.S.subs.forEach((x) => { x.text = plain(x.text); }); A.rebuild(); const r = await analyze(); A.S.pk.on = 1; A.S.pk.key = true; A.rebuild(); A.syncUI(); A.save(); A.histPush(true); toast(`標出 ${r.keys.length} 個重點詞${r.why ? `（${r.why}，改用規則挑選）` : ''}`); } catch (x) { toast('沒有標成功：' + (x.message || x)); }
+  b.disabled = false; b.textContent = '自動標出重點詞';
+});
+$('#auTitle').addEventListener('input', (e) => { A.S.title.text = starTitle(e.target.value); A.ensureFont(e.target.value); A.syncTitle(); A.save(); });
 $('#auTpls').addEventListener('click', (e) => { const b = e.target.closest('.tpl'); if (b) { A.applyTemplate(b.dataset.id); refresh(); } });
 $('#auMoreTpl').addEventListener('click', () => A.setTab('tpl'));
 $('#auPlay').addEventListener('click', () => { if (A.playing) A.stopPlay(); A.startPreview(); });
@@ -198,6 +236,6 @@ function imported({ t0, restored, later }) {
   if (edited) { idleNote = '已還原這支影片上次的編輯。要重新來過，按「開始一鍵成片」。'; A.setTab(S.auto?.done ? 'auto' : A.tab); refresh(); later(); return; }
   start({ t0, later });
 }
-window.HLAuto = { start, imported, titles, perf, refresh, draw, reset() { R?.ctl.abort(); idleNote = ''; for (const k of Object.keys(pd)) delete pd[k]; refresh(); }, get running() { return !!R && R.step !== 'exp'; }, get data() { return pd; }, get run() { return R; } };
+window.HLAuto = { start, imported, titles, analyze, starTitle, perf, refresh, draw, reset() { R?.ctl.abort(); idleNote = ''; for (const k of Object.keys(pd)) delete pd[k]; refresh(); }, get running() { return !!R && R.step !== 'exp'; }, get data() { return pd; }, get run() { return R; } };
 draw();
 })();
