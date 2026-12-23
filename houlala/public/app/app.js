@@ -2155,9 +2155,10 @@ async function benchRun(q) {
   if (job?.state === 'run') return job.fps || null; await crashed; const off = in24h('hl:gxoff'), n = +lsGet('hl:benchn') || 0, top = { w: 0, d: 0, g: 0 }, now = {}; let bad = false; // top：這台裝置量過最快的；now：這支影片這次真的跑得完的
   try { const o = JSON.parse(lsGet('hl:benchv') || '{}'); if (o.q === q) for (const x in top) top[x] = +o[x] || 0; } catch (e) {}
   const run = async (path) => { if (stall) return; const j = startJob(q, { bench: 45, path }); await j.done; if (j.error?.bad) bad = true; if (j.state === 'done') { now[path] = 1; top[path] = Math.max(top[path], j.fps); } }, canG = () => lsGet('hl:gx') !== 'no' && !off && !bad && !!window.HLGL?.mix();
-  await run('w'); await run('d'); if (canG()) await run('g');
-  // 這台裝置第一次使用：剛才編碼器、顯示卡和程式都還在暖機，量到的會偏低、選錯畫法（實測過 135 秒和 64 秒的差別）。沒有明顯分出快慢（差兩倍）就趁暖機後再量，取快的
-  const unsure = () => canG() && top.g < Math.max(top.w, top.d) * 2; if (!n && unsure()) { await run('g'); if (unsure()) await run(top.d > top.w ? 'd' : 'w'); }
+  // 這台裝置第一次使用：編碼器、顯示卡和程式都還在暖機，第一次量到的會偏低、選錯畫法（實測過 135 秒和 64 秒的差別）。沒有明顯分出快慢（差兩倍）就趁暖機後再量，取快的
+  // 後面找臉和匯出都在等，所以顯示卡合成沒有輸的話，先不量「直接畫」，留到第二支影片再量
+  const unsure = () => canG() && top.g < top.w * 2;
+  if (!n && canG()) { await run('g'); await run('w'); if (unsure()) { await run('g'); if (unsure()) await run('w'); } if (!canG() || top.g <= top.w * .9) await run('d'); } else { await run('w'); await run('d'); if (canG()) await run('g'); }
   for (const x in top) if (!now[x]) top[x] = 0;
   // 差不多快就選顯示卡合成：試跑很短、誤差大，而且正式匯出時還要同時播預覽，一般畫法吃處理器會變慢（實測試跑都是 67～68 格，正式匯出 52 格和 84 格）
   const old = Math.max(top.w, top.d), gx = off || bad || lsGet('hl:gx') === 'no' ? 0 : top.g, g = gx > old * .9 && await gxProof(q); HLApp.paths = { ...top }; if (g === false && gx > old * .9) lsSet('hl:gx', 'no'); // 真的畫得不一樣才記住；逾時或出錯可能只是一時忙不過來
