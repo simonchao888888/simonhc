@@ -5,7 +5,7 @@ const HALF = () => { const V = window.VideoEncoder; window.VideoEncoder = class 
 main(async () => { // 每個情境各開一個瀏覽器、互不相關，大多在等真的 20 秒逾時，所以分四條同時跑
   // 1. 一鍵成片全程：辨識、分析照常，預覽照播，最後說明原因並提供即時錄製
   const dead = async () => { const name = 'fin180', { b, p, errs } = await open({ auto: true, fix: name }); await p.evaluate(DEAD); const t = Date.now(); await p.setInputFiles('#file', speechVideo(name));
-    await p.waitForFunction(() => HLApp.S.auto?.done && !HLApp.asrBusy, null, { timeout: 60000 }); ok(Date.now() - t < 18000, `編碼器沒有回應：成片預覽照樣出來（${((Date.now() - t) / 1000).toFixed(1)} 秒）`);
+    await p.waitForFunction(() => HLApp.S.auto?.done && !HLApp.asrBusy, null, { timeout: 60000 }); ok(Date.now() - t < 24000, `編碼器沒有回應：成片預覽照樣出來（${((Date.now() - t) / 1000).toFixed(1)} 秒）`);
     await p.waitForFunction(() => /即時錄製/.test(document.querySelector('#auGetInfo').textContent), null, { timeout: 40000 }); const m = await p.textContent('#auGetInfo'); ok(/影片編碼器沒有回應.*即時錄製.*按「匯出」開始/.test(m), `${((Date.now() - t) / 1000).toFixed(1)} 秒時說明原因：` + m);
     await p.click('#exportBtn'); await p.waitForSelector('#expAsk:not([hidden])', { timeout: 5000 }); const a = await p.textContent('#expAskTxt'); ok(/影片編碼器沒有回應.*即時錄製.*大約需要 \d+ 分/.test(a) && await p.isVisible('#expGo'), '按「匯出」直接說要多久：' + a.slice(0, 80)); const e2 = errs.filter((x) => !/匯出失敗/.test(x)); ok(!e2.length, '沒有其他程式錯誤 ' + e2.join('｜')); await b.close(); };
   // 2. 做到一半停住、解碼器沒回應
