@@ -17,21 +17,22 @@ DEP = dict(model='interest', savingsDeduction=True)
 
 PATCH = {
  'twd-deposit': dict(
-   merge=dict(scenario=dict(tax=DEP, scaleNote={'from': 5000000, 'text': '單一銀行 500 萬元以上適用大額利率 0.895%，要分散到多家銀行才有這個數字'})),
+   merge=dict(scenario=dict(payouts=12, tax=DEP, scaleNote={'from': 5000000, 'text': '單一銀行 500 萬元以上適用大額利率 0.895%，要分散到多家銀行才有這個數字'})),
    sources=['p97-etax-savings-ded'],
    facts=[('儲蓄投資特別扣除額', '全戶存款利息合計 27 萬元內全數扣除，超過以 27 萬元為限', 'p97-etax-savings-ded', '2026-12-23')],
    note='更正：試算原本對 1.825 萬元利息扣 12% 所得稅 2,190 元，但同一頁寫明全戶 27 萬元內可全數扣除。改為先扣儲蓄投資特別扣除額，每 100 萬每月由 1,338 元改為 1,521 元；互動試算可填「其他存款利息」看扣除額用完的情況'),
  'digital-savings': dict(
-   merge=dict(scenario=dict(tax=DEP, maxCapital=300000)),
+   merge=dict(scenario=dict(payouts=12, tax=DEP, maxCapital=300000)),
    set=dict(tax='活存利息屬利息所得，併入綜合所得稅，可使用每戶 27 萬元的儲蓄投資特別扣除額：全戶存款利息合計 27 萬元內全數扣除，超過的部分才按你的稅率課稅。單次利息滿 2 萬元要扣 2.11% 健保補充保費。小額活存每次入帳通常達不到，但大額或一次結清時仍要看金額。'),
    sources=['p97-etax-savings-ded'],
    note='試算改為先扣全戶 27 萬元儲蓄投資特別扣除額（活儲利息同屬金融機構存款利息）；稅務說明補上 27 萬元'),
  'post-office-time-savings': dict(
-   merge=dict(scenario=dict(tax=DEP, scaleNote={'from': 5000000, 'text': '郵局 500 萬元以上一年期利率只有 0.96%'})),
+   merge=dict(scenario=dict(payouts=12, tax=DEP, scaleNote={'from': 5000000, 'rate': 0.0096, 'text': '郵局 500 萬元以上改用大額利率 0.96%'})),
    sources=['p97-etax-savings-ded'],
    note='試算改為先扣全戶 27 萬元儲蓄投資特別扣除額（定期儲金利息不在存簿免稅範圍，但可用 27 萬扣除額），與本頁稅務說明一致'),
  'high-dividend-etf': dict(
    merge=dict(scenario=dict(
+     payouts=4,
      gross=24669,
      grossBasis='100 萬 × 2.47%：00878 近四季配息 3.34 元中，只有約 0.69 元來自成分股股利，除以 2026/12/22 收盤 27.97 元。主要數字只算這一塊，因為股利才是成分股公司真的賺錢發出來的；其餘 2.65 元來自已實現價差與收益平準金，股市下跌時可能消失，另外列出、不併入。股價跌會讓配息率看起來變高（同一筆配息除以較低的股價），所以本站不用全年配息率排名',
      grossCalc=[['買進金額（元）', 1000000], ['近四季來自成分股股利的配息（元／股）', 0.69], ['每股價格的倒數（1 ÷ 27.97 元）', 0.0357526]],

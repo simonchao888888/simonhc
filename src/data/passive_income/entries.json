@@ -188,6 +188,7 @@
    "nhiNote": "按月領息每次約 1,521 元，未達 2 萬元門檻",
    "principalRetained": true,
    "years": 10,
+   "payouts": 12,
    "scaleNote": {
     "from": 5000000,
     "text": "單一銀行 500 萬元以上適用大額利率 0.895%，要分散到多家銀行才有這個數字"
@@ -490,6 +491,7 @@
    "years": 1,
    "timeLimited": true,
    "promoEnd": "2027-04-01",
+   "payouts": 12,
    "maxCapital": 300000
   },
   "stress": {
@@ -1080,6 +1082,7 @@
     "capital": "p78-cm-etf-1222",
     "gross": "bt-00878"
    },
+   "payouts": 4,
    "extraDist": {
     "v": 94745,
     "label": "近四季另配 2.65 元／股（已實現價差與收益平準金，換算 100 萬約 9.5 萬元）；不是成分股股利，空頭年可能大減，不列入主要數字"
@@ -10029,9 +10032,11 @@
    "nhiNote": "按月領息每次約 1,542 元，未達 2 萬元門檻",
    "principalRetained": true,
    "years": 10,
+   "payouts": 12,
    "scaleNote": {
     "from": 5000000,
-    "text": "郵局 500 萬元以上一年期利率只有 0.96%"
+    "rate": 0.0096,
+    "text": "郵局 500 萬元以上改用大額利率 0.96%"
    }
   },
   "stress": {
