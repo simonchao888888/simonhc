@@ -1881,7 +1881,7 @@ async function encTry(c, lim = 2500, N = 24) {
   } catch (x) { return 'err'; } finally { base.close(); try { if (e && e.state !== 'closed') e.close(); } catch (x) {} }
 }
 async function pickEnc(W, H, q, k) {
-  const mem = encMem(), old = mem[k], all = [], keep = (c) => { encBad.delete(k + encKey(c)); lsSet('hl:enc', JSON.stringify({ ...encMem(), [k]: encKey(c) })); return c; }; let bad = 0, hung = null;
+  const mem = encMem(), old = mem[k], all = [], keep = (c) => { encBad.delete(k + encKey(c)); if (!c.latencyMode) lsSet('hl:enc', JSON.stringify({ ...encMem(), [k]: encKey(c) })); return c; }; let bad = 0, hung = null; // 即時模式在 Safari 會漏格（300 格少 33 格），只當次使用，下次重新挑
   const HW = ['prefer-hardware', 'no-preference'], add = (codec, hw, latencyMode) => { const base = /^avc1\.42/.test(codec); all.push({ codec, width: W, height: H, bitrate: Math.round((q >= 1080 ? 8e6 : q >= 720 ? 5e6 : 3.2e6) * (base ? 1.15 : 1)), framerate: FPS, hardwareAcceleration: hw, ...(latencyMode ? { latencyMode } : {}), avc: { format: 'avc' } }); };
   if (WK) { HW.forEach((h) => add('avc1.42E028', h)); add('avc1.42E028', HW[0], 'realtime'); } // Baseline 壓縮效率差一點，位元率多給 15%
   for (const h of HW) for (const c of ['avc1.640028', ...(WK ? [] : ['avc1.42E028']), 'avc1.4d0028', 'avc1.640033']) add(c, h);
