@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-23T08:53:26+08:00",
+ "generated_at": "2026-12-23T11:12:42+08:00",
  "data_as_of": "2026-12-23",
- "version": "dfdfe500dd75",
+ "version": "664eebe2b56e",
  "inputs": {
   "official_rows": 1463,
-  "news_items": 952,
+  "news_items": 1133,
   "registry_events": 306
  },
  "merged_pairs": [
@@ -135,6 +135,26 @@
   [
    "nfa-M15L19X1",
    "tw-2015-12-yuanlin-wannian-fire"
+  ],
+  [
+   "nfa-S20H11V1",
+   "tw-2020-08-wanluan-yongan-fire"
+  ],
+  [
+   "nfa-G14H27E1",
+   "tw-2014-08-annan-haidian-fire"
+  ],
+  [
+   "nfan-19370",
+   "tw-2025-08-caotun-yuping-factory-home-fire"
+  ],
+  [
+   "nfan-21911",
+   "tw-2026-09-hualien-minde4-fire"
+  ],
+  [
+   "nfan-18035",
+   "tw-2025-02-minxiong-xiulin-rental-fire"
   ]
  ],
  "merge_pending": 0,
@@ -149,7 +169,7 @@
    "獨立新聞來源不足 2 家，B 降為 C"
   ]
  },
- "published": 2685,
+ "published": 2861,
  "review_queue": 4,
  "review_reasons": [
   "nfa-H22L09Q1: 未核准事件不得進入公開資料",
@@ -182,10 +202,12 @@
   "高雄市"
  ],
  "years": [
+  1990,
   1991,
   1993,
   1995,
   1996,
+  1997,
   1998,
   1999,
   2001,
@@ -274,13 +296,13 @@
   "司法資料：待授權確認"
  ],
  "totals": {
-  "events": 2685,
-  "verified": 2397,
+  "events": 2861,
+  "verified": 2525,
   "A": 1767,
-  "B": 630,
-  "C": 288,
+  "B": 758,
+  "C": 336,
   "official": 1461,
-  "news": 969,
+  "news": 1187,
   "registry": 306,
   "judicial": 0,
   "deaths_official": 1955,
@@ -288,14 +310,14 @@
   "counties": 22,
   "districts_with_events": 317,
   "districts": 368,
-  "located_road": 2013,
+  "located_road": 2116,
   "located_address": 306,
-  "new_this_month": 2685,
+  "new_this_month": 2861,
   "month": "2026-12",
-  "merged": 32,
-  "view_residential": 1165,
-  "view_unknown_use": 1387,
-  "view_non_residential": 133,
+  "merged": 37,
+  "view_residential": 1348,
+  "view_unknown_use": 1365,
+  "view_non_residential": 148,
   "judicial_cases": 0
  }
 }

@@ -570,5 +570,91 @@
   },
   "action": "merged",
   "basis": "auto：兩邊路名相符、日期相差 ≤1 天、類型相容、候選唯一"
+ },
+ {
+  "news_id": "tw-2020-08-wanluan-yongan-fire",
+  "official_id": "nfa-S20H11V1",
+  "features": {
+   "date_diff": 0,
+   "road": true,
+   "district": true,
+   "deaths": null,
+   "news_deaths": null,
+   "official_deaths": 1,
+   "n_candidates": 1,
+   "verdict": "auto_merge"
+  },
+  "action": "merged",
+  "basis": "auto：兩邊路名相符、日期相差 ≤1 天、類型相容、候選唯一"
+ },
+ {
+  "news_id": "tw-2014-08-annan-haidian-fire",
+  "official_id": "nfa-G14H27E1",
+  "features": {
+   "date_diff": 0,
+   "road": null,
+   "district": true,
+   "deaths": true,
+   "news_deaths": 2,
+   "official_deaths": 2,
+   "n_candidates": 1,
+   "verdict": "needs_review"
+  },
+  "action": "merged",
+  "basis": "人工核准：同一天（2014-08-27）凌晨、同在台南市安南區、都是 2 人死亡；中央社與中時都寫海佃路一棟透天住家起火，初步懷疑電線走火，與消防署起火原因（電氣）相符。",
+  "reviewed_by": "Claude（依來源文字複核，待業主確認）",
+  "reviewed_at": "2026-12-23"
+ },
+ {
+  "news_id": "tw-2025-08-caotun-yuping-factory-home-fire",
+  "official_id": "nfan-19370",
+  "features": {
+   "date_diff": 0,
+   "road": null,
+   "district": true,
+   "deaths": null,
+   "news_deaths": null,
+   "official_deaths": 1,
+   "n_candidates": 1,
+   "verdict": "needs_review"
+  },
+  "action": "merged",
+  "basis": "人工核准：同一天（2025-08-26）清晨、同在南投縣草屯鎮、都是 1 人死亡；自由時報與 ETtoday 都寫五金加工廠兼住家起火，當天草屯只有這一筆致死火災。",
+  "reviewed_by": "Claude（依來源文字複核，待業主確認）",
+  "reviewed_at": "2026-12-23"
+ },
+ {
+  "news_id": "tw-2026-09-hualien-minde4-fire",
+  "official_id": "nfan-21911",
+  "features": {
+   "date_diff": 0,
+   "road": true,
+   "district": true,
+   "deaths": null,
+   "news_deaths": null,
+   "official_deaths": 1,
+   "n_candidates": 1,
+   "verdict": "auto_merge"
+  },
+  "action": "merged",
+  "basis": "auto：兩邊路名相符、日期相差 ≤1 天、類型相容、候選唯一"
+ },
+ {
+  "news_id": "tw-2025-02-minxiong-xiulin-rental-fire",
+  "official_id": "nfan-18035",
+  "features": {
+   "date_diff": 0,
+   "road": null,
+   "district": true,
+   "deaths": null,
+   "news_deaths": null,
+   "official_deaths": 1,
+   "n_candidates": 1,
+   "verdict": "needs_review"
+  },
+  "action": "merged",
+  "basis": "人工核准：同一天（2025-02-24）清晨、同在嘉義縣民雄鄉、都是 1 人死亡；CTWANT 與壹蘋都寫秀林村一處民宅的頂樓加蓋出租套房起火，當天民雄只有這一筆致死火災。",
+  "reviewed_by": "Claude（依來源文字複核，待業主確認）",
+  "reviewed_at": "2026-12-23"
  }
 ]
