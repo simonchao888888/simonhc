@@ -1,0 +1,60 @@
+{
+ "ver": "b60",
+ "set": "neg",
+ "note": "合成測試圖，非真實建案圖",
+ "summary": {
+  "張數": 0,
+  "牆precision": null,
+  "牆recall": null,
+  "房間正確率": null,
+  "多出的房間": 0,
+  "房型正確率_占全部": null,
+  "房型正確率_占配對成功": null,
+  "門precision": null,
+  "門recall": null,
+  "窗precision": null,
+  "窗recall": null,
+  "開口位置recall_不計類型": null,
+  "面積誤差平均": null,
+  "面積誤差中位": null,
+  "失敗率": null,
+  "失敗案": "",
+  "毫秒中位": null,
+  "毫秒最大": 0,
+  "非平面圖拒絕": "4/4"
+ },
+ "cases": [
+  {
+   "id": "n01",
+   "kind": "純文字頁",
+   "set": "neg",
+   "ms": 878,
+   "err": "沒有辨識到封閉的房間",
+   "stack": "Error: 沒有辨識到封閉的房間\n    at build (http://127.0.0.1:35639/public/interior-b60/b60/plan.js:20:30)\n    at Module.buildPlan (http://127.0.0.1:35639/public/interior-b60/b60/plan.js:12:11)\n    at eval (eval at evaluate (:311:30), <anonymous>:3:20)\n    at async <anonymous>:337:30"
+  },
+  {
+   "id": "n02",
+   "kind": "雜訊照片",
+   "set": "neg",
+   "ms": 1420,
+   "err": "沒有辨識到封閉的房間",
+   "stack": "Error: 沒有辨識到封閉的房間\n    at build (http://127.0.0.1:35639/public/interior-b60/b60/plan.js:20:30)\n    at Module.buildPlan (http://127.0.0.1:35639/public/interior-b60/b60/plan.js:12:11)\n    at eval (eval at evaluate (:311:30), <anonymous>:3:20)\n    at async <anonymous>:337:30"
+  },
+  {
+   "id": "n03",
+   "kind": "空白",
+   "set": "neg",
+   "ms": 215,
+   "err": "沒有辨識到封閉的房間",
+   "stack": "Error: 沒有辨識到封閉的房間\n    at build (http://127.0.0.1:35639/public/interior-b60/b60/plan.js:20:30)\n    at Module.buildPlan (http://127.0.0.1:35639/public/interior-b60/b60/plan.js:12:11)\n    at eval (eval at evaluate (:311:30), <anonymous>:3:20)\n    at async <anonymous>:337:30"
+  },
+  {
+   "id": "n04",
+   "kind": "表格",
+   "set": "neg",
+   "ms": 307.19999999995343,
+   "err": "沒有辨識到封閉的房間",
+   "stack": "Error: 沒有辨識到封閉的房間\n    at build (http://127.0.0.1:35639/public/interior-b60/b60/plan.js:20:30)\n    at Module.buildPlan (http://127.0.0.1:35639/public/interior-b60/b60/plan.js:12:11)\n    at eval (eval at evaluate (:311:30), <anonymous>:3:20)\n    at async <anonymous>:337:30"
+  }
+ ]
+}

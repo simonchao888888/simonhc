@@ -1,0 +1,7393 @@
+{
+ "ver": "b60",
+ "set": "dev",
+ "note": "合成測試圖，非真實建案圖",
+ "summary": {
+  "張數": 20,
+  "牆precision": 0.9840452261306533,
+  "牆recall": 0.9990356362540496,
+  "房間正確率": 0.978021978021978,
+  "多出的房間": 3,
+  "房型正確率_占全部": 0.8736263736263736,
+  "房型正確率_占配對成功": 0.8932584269662921,
+  "門precision": 0.9776119402985075,
+  "門recall": 0.9924242424242424,
+  "窗precision": 1,
+  "窗recall": 1,
+  "開口位置recall_不計類型": 0.9904458598726115,
+  "面積誤差平均": 0.018064493024110857,
+  "面積誤差中位": 0.0121401664145704,
+  "失敗率": 0,
+  "失敗案": "",
+  "毫秒中位": 1014.6999999999534,
+  "毫秒最大": 2158.9000000001397,
+  "非平面圖拒絕": null
+ },
+ "cases": [
+  {
+   "id": "d01",
+   "kind": "預售屋彩色家具圖",
+   "set": "dev",
+   "nRooms": 3,
+   "nOps": {
+    "door": 3,
+    "window": 4
+   },
+   "ms": 2158.9000000001397,
+   "ping": 12.898600483697518,
+   "wall": {
+    "tp": 3660,
+    "dp": 4110,
+    "hit": 3465,
+    "tt": 3465
+   },
+   "rooms": [
+    {
+     "name": "客餐廳",
+     "type": "livdin",
+     "ok": true,
+     "det": "livdin",
+     "tok": true,
+     "err": 0.025573679068667938,
+     "conf": 0.99
+    },
+    {
+     "name": "浴室",
+     "type": "bath",
+     "ok": true,
+     "det": "bath",
+     "tok": true,
+     "err": 0.021932539762110823,
+     "conf": 0.99
+    },
+    {
+     "name": "主臥室",
+     "type": "master",
+     "ok": true,
+     "det": "master",
+     "tok": true,
+     "err": 0.010778527385912482,
+     "conf": 0.99
+    }
+   ],
+   "extra": [],
+   "ops": [
+    {
+     "type": "door",
+     "x": 4.5,
+     "y": 0.97,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 4.5,
+     "y": 2.52,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 0,
+     "y": 4.17,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 1.9,
+     "y": 0,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 8,
+     "y": 3.4,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 8,
+     "y": 0.9,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 2.2,
+     "y": 5,
+     "det": "window",
+     "ok": true
+    }
+   ],
+   "det": [
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.92,
+     "x": 4.51,
+     "y": 0.97
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.92,
+     "x": 0.01,
+     "y": 4.19
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.92,
+     "x": 4.51,
+     "y": 2.52
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 7.99,
+     "y": 0.9
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 7.99,
+     "y": 3.41
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 1.9,
+     "y": 0
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 2.2,
+     "y": 5
+    }
+   ],
+   "conf": {
+    "overall": 0.87,
+    "walls": 0.87,
+    "rooms": 0.99,
+    "openings": 0.95,
+    "scale": 0.94
+   },
+   "dbg": [
+    [
+     "solid",
+     152,
+     2,
+     0.775,
+     3,
+     "1/1/1/1/0.78/1/1/1"
+    ],
+    [
+     "solid",
+     104,
+     2,
+     0.775,
+     3,
+     "1/1/1/1/0.78/1/1/1"
+    ],
+    [
+     "solid",
+     65,
+     2,
+     0.775,
+     3,
+     "1/1/1/1/0.78/1/1/1"
+    ],
+    [
+     "solid",
+     127,
+     1,
+     0.775,
+     3,
+     "1/1/1/1/0.78/1/1/1"
+    ],
+    [
+     "hatch",
+     93,
+     2,
+     0.69,
+     3,
+     "1/1/1/0.87/0.78/1/1/0.95"
+    ],
+    [
+     "hollow",
+     98,
+     1,
+     0,
+     0,
+     null
+    ],
+    [
+     "hollow",
+     58,
+     1,
+     0,
+     0,
+     null
+    ]
+   ]
+  },
+  {
+   "id": "d02",
+   "kind": "仲介灰階粗牆",
+   "set": "dev",
+   "nRooms": 7,
+   "nOps": {
+    "window": 5,
+    "door": 5,
+    "open": 1
+   },
+   "ms": 1939,
+   "ping": 18.91986320949487,
+   "wall": {
+    "tp": 4120,
+    "dp": 4120,
+    "hit": 4067,
+    "tt": 4067
+   },
+   "rooms": [
+    {
+     "name": "客餐廳",
+     "type": "livdin",
+     "ok": true,
+     "det": "livdin",
+     "tok": true,
+     "err": 0.0024495753116513647,
+     "conf": 0.99
+    },
+    {
+     "name": "陽台",
+     "type": "balcony",
+     "ok": true,
+     "det": "balcony",
+     "tok": true,
+     "err": 0.08224602691263297,
+     "conf": 0.58
+    },
+    {
+     "name": "廚房",
+     "type": "kitchen",
+     "ok": true,
+     "det": "kitchen",
+     "tok": true,
+     "err": 0.0025181446640097074,
+     "conf": 0.99
+    },
+    {
+     "name": "衛浴",
+     "type": "bath",
+     "ok": true,
+     "det": "bath",
+     "tok": true,
+     "err": 0.01079207514657996,
+     "conf": 0.99
+    },
+    {
+     "name": "走道",
+     "type": "corridor",
+     "ok": true,
+     "det": "corridor",
+     "tok": true,
+     "err": 0.012539037747951981,
+     "conf": 0.99
+    },
+    {
+     "name": "次臥",
+     "type": "bedroom",
+     "ok": true,
+     "det": "bedroom",
+     "tok": true,
+     "err": 0.003761494331461728,
+     "conf": 0.99
+    },
+    {
+     "name": "主臥",
+     "type": "master",
+     "ok": true,
+     "det": "master",
+     "tok": true,
+     "err": 0.007015425352499927,
+     "conf": 0.99
+    }
+   ],
+   "extra": [],
+   "ops": [
+    {
+     "type": "window",
+     "x": 6.7,
+     "y": 1.2,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 4.6,
+     "y": 6.2,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 1.03,
+     "y": 5.2,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "open",
+     "x": 4.6,
+     "y": 4.65,
+     "det": "open",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 3.8,
+     "y": 4.1,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 1.6,
+     "y": 4.1,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 6.9,
+     "y": 7.4,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 3.55,
+     "y": 1.2,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 1.25,
+     "y": 1.2,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 0,
+     "y": 6.3,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 3.35,
+     "y": 7.4,
+     "det": "window",
+     "ok": true
+    }
+   ],
+   "det": [
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 1,
+     "x": 1.61,
+     "y": 4.1
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 1,
+     "x": 3.81,
+     "y": 4.1
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.92,
+     "x": 1.02,
+     "y": 5.18
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.92,
+     "x": 4.61,
+     "y": 6.21
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.92,
+     "x": 6.91,
+     "y": 7.39
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.66,
+     "x": 0.01,
+     "y": 6.3
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.66,
+     "x": 3.35,
+     "y": 7.39
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.66,
+     "x": 3.56,
+     "y": 1.19
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.66,
+     "x": 1.25,
+     "y": 1.19
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.66,
+     "x": 6.7,
+     "y": 1.19
+    },
+    {
+     "type": "open",
+     "ok": true,
+     "conf": 0.55,
+     "x": 4.61,
+     "y": 4.65
+    }
+   ],
+   "conf": {
+    "overall": 0.89,
+    "walls": 0.95,
+    "rooms": 0.95,
+    "openings": 0.74,
+    "scale": 0.87
+   },
+   "dbg": [
+    [
+     "solid",
+     112,
+     2,
+     1,
+     7,
+     "1/1/1/1/1/1/1/1"
+    ],
+    [
+     "solid",
+     77,
+     2,
+     1,
+     7,
+     "1/1/1/1/1/1/1/1"
+    ],
+    [
+     "solid",
+     94,
+     1,
+     1,
+     7,
+     "1/1/1/1/1/1/1/1"
+    ],
+    [
+     "solid",
+     48,
+     2,
+     0.952,
+     6,
+     "1/1/1/1/1/1/1/0.95"
+    ]
+   ]
+  },
+  {
+   "id": "d03",
+   "kind": "老公寓狹長型",
+   "set": "dev",
+   "nRooms": 7,
+   "nOps": {
+    "window": 4,
+    "door": 5,
+    "open": 2
+   },
+   "ms": 328,
+   "ping": 28.51213856920519,
+   "wall": {
+    "tp": 1740,
+    "dp": 1740,
+    "hit": 1678,
+    "tt": 1678
+   },
+   "rooms": [
+    {
+     "name": "陽台",
+     "type": "balcony",
+     "ok": true,
+     "det": "balcony",
+     "tok": true,
+     "err": 0.003012477132560139,
+     "conf": 0.66
+    },
+    {
+     "name": "客廳",
+     "type": "living",
+     "ok": true,
+     "det": "livdin",
+     "tok": true,
+     "err": 0.013131544122527717,
+     "conf": 0.64
+    },
+    {
+     "name": "走道",
+     "type": "corridor",
+     "ok": true,
+     "det": "corridor",
+     "tok": true,
+     "err": 0.02057703414915895,
+     "conf": 0.55
+    },
+    {
+     "name": "臥室",
+     "type": "bedroom",
+     "ok": true,
+     "det": "bedroom",
+     "tok": true,
+     "err": 0.024042214257268022,
+     "conf": 0.99
+    },
+    {
+     "name": "浴室",
+     "type": "bath",
+     "ok": true,
+     "det": "bath",
+     "tok": true,
+     "err": 0.0002837791495197345,
+     "conf": 0.99
+    },
+    {
+     "name": "臥室",
+     "type": "bedroom",
+     "ok": true,
+     "det": "master",
+     "tok": false,
+     "err": 0.002947794660757498,
+     "conf": 0.99
+    },
+    {
+     "name": "廚房",
+     "type": "kitchen",
+     "ok": true,
+     "det": "bedroom",
+     "tok": false,
+     "err": 0.011603342893470014,
+     "conf": 0.55
+    }
+   ],
+   "extra": [],
+   "ops": [
+    {
+     "type": "window",
+     "x": 2.5,
+     "y": 1.3,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 0,
+     "y": 2.5,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "open",
+     "x": 4.42,
+     "y": 6.1,
+     "det": "open",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 3.9,
+     "y": 7.02,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 3.9,
+     "y": 10.18,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 3.9,
+     "y": 12.43,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "open",
+     "x": 4.42,
+     "y": 15.2,
+     "det": "door",
+     "ok": false
+    },
+    {
+     "type": "window",
+     "x": 2.2,
+     "y": 18,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 0,
+     "y": 7.7,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 0,
+     "y": 13.1,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 4.4,
+     "y": 18,
+     "det": "door",
+     "ok": true
+    }
+   ],
+   "det": [
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.92,
+     "x": 4.43,
+     "y": 18
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.92,
+     "x": 3.89,
+     "y": 7.02
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.92,
+     "x": 3.89,
+     "y": 10.19
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.92,
+     "x": 3.89,
+     "y": 12.42
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.92,
+     "x": 0,
+     "y": 2.52
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 0,
+     "y": 7.7
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 0,
+     "y": 13.1
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 2.2,
+     "y": 18
+    },
+    {
+     "type": "door",
+     "ok": false,
+     "conf": 0.35,
+     "x": 4.43,
+     "y": 15.19
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.6,
+     "x": 2.49,
+     "y": 1.3
+    },
+    {
+     "type": "open",
+     "ok": true,
+     "conf": 0.55,
+     "x": 4.43,
+     "y": 6.12
+    }
+   ],
+   "conf": {
+    "overall": 0.75,
+    "walls": 1,
+    "rooms": 0.76,
+    "openings": 0.77,
+    "scale": 0.85
+   },
+   "dbg": [
+    [
+     "solid",
+     65,
+     2,
+     1,
+     7,
+     "1/1/1/1/1/1/1/1"
+    ],
+    [
+     "solid",
+     154,
+     2,
+     0.925,
+     5,
+     "1/1/1/1/0.93/1/1/1"
+    ],
+    [
+     "solid",
+     105,
+     2,
+     0.925,
+     5,
+     "1/1/1/1/0.93/1/1/1"
+    ],
+    [
+     "solid",
+     128,
+     1,
+     0.925,
+     5,
+     "1/1/1/1/0.93/1/1/1"
+    ]
+   ]
+  },
+  {
+   "id": "d04",
+   "kind": "施工圖雙線空心牆",
+   "set": "dev",
+   "nRooms": 13,
+   "nOps": {
+    "open": 3,
+    "door": 9,
+    "window": 9
+   },
+   "ms": 1471.5,
+   "ping": 47.020601763272566,
+   "wall": {
+    "tp": 4229,
+    "dp": 4261,
+    "hit": 3570,
+    "tt": 3578
+   },
+   "rooms": [
+    {
+     "name": "客廳",
+     "type": "living",
+     "ok": true,
+     "det": "living",
+     "tok": true,
+     "err": 0.019012755670070325,
+     "conf": 0.99
+    },
+    {
+     "name": "餐廳",
+     "type": "dining",
+     "ok": true,
+     "det": "dining",
+     "tok": true,
+     "err": 0.012484642945564853,
+     "conf": 0.92
+    },
+    {
+     "name": "廚房",
+     "type": "kitchen",
+     "ok": true,
+     "det": "kitchen",
+     "tok": true,
+     "err": 0.02589820048869302,
+     "conf": 0.99
+    },
+    {
+     "name": "玄關",
+     "type": "entry",
+     "ok": true,
+     "det": "entry",
+     "tok": true,
+     "err": 0.06028190159583379,
+     "conf": 0.98
+    },
+    {
+     "name": "走道",
+     "type": "corridor",
+     "ok": false,
+     "tok": false,
+     "err": null
+    },
+    {
+     "name": "內走道",
+     "type": "corridor",
+     "ok": false,
+     "tok": false,
+     "err": null
+    },
+    {
+     "name": "主臥室",
+     "type": "master",
+     "ok": true,
+     "det": "master",
+     "tok": true,
+     "err": 0.012915205789130737,
+     "conf": 0.99
+    },
+    {
+     "name": "主臥浴室",
+     "type": "bath",
+     "ok": true,
+     "det": "bath",
+     "tok": true,
+     "err": 0.009626895115767652,
+     "conf": 0.99
+    },
+    {
+     "name": "更衣室",
+     "type": "storage",
+     "ok": true,
+     "det": "storage",
+     "tok": true,
+     "err": 0.0065579808265178886,
+     "conf": 0.99
+    },
+    {
+     "name": "臥室",
+     "type": "bedroom",
+     "ok": true,
+     "det": "bedroom",
+     "tok": true,
+     "err": 0.013519790187381463,
+     "conf": 0.99
+    },
+    {
+     "name": "臥室",
+     "type": "bedroom",
+     "ok": true,
+     "det": "bedroom",
+     "tok": true,
+     "err": 0.007931204012657296,
+     "conf": 0.99
+    },
+    {
+     "name": "公用浴室",
+     "type": "bath",
+     "ok": true,
+     "det": "bath",
+     "tok": true,
+     "err": 0.0711961652242214,
+     "conf": 0.99
+    },
+    {
+     "name": "儲藏室",
+     "type": "storage",
+     "ok": true,
+     "det": "bath",
+     "tok": false,
+     "err": 0.07478228041640587,
+     "conf": 0.99
+    }
+   ],
+   "extra": [
+    {
+     "conf": 0.99,
+     "area": 13.731052505010021
+    }
+   ],
+   "ops": [
+    {
+     "type": "open",
+     "x": 6,
+     "y": 2,
+     "det": "open",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 10,
+     "y": 1.85,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 7.4,
+     "y": 4,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "open",
+     "x": 7.15,
+     "y": 5.4,
+     "det": "open",
+     "ok": true
+    },
+    {
+     "type": "open",
+     "x": 6,
+     "y": 6,
+     "det": null,
+     "ok": false
+    },
+    {
+     "type": "door",
+     "x": 2.65,
+     "y": 6.6,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 4.6,
+     "y": 7.6,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 4.6,
+     "y": 10.4,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 7.65,
+     "y": 6.6,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 10.65,
+     "y": 6.6,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 9.38,
+     "y": 5.4,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 11.8,
+     "y": 5.4,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 0,
+     "y": 2.6,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 3,
+     "y": 0,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 8,
+     "y": 0,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 11.7,
+     "y": 0,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 13.2,
+     "y": 1.8,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 2.4,
+     "y": 11.4,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 8.3,
+     "y": 11.4,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 11.5,
+     "y": 11.4,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 0,
+     "y": 8.8,
+     "det": "window",
+     "ok": true
+    }
+   ],
+   "det": [
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.92,
+     "x": 4.58,
+     "y": 7.58
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.92,
+     "x": 4.58,
+     "y": 10.37
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.85,
+     "x": 11.78,
+     "y": 5.39
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.84,
+     "x": 2.65,
+     "y": 6.6
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.84,
+     "x": 7.64,
+     "y": 6.6
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.84,
+     "x": 10.66,
+     "y": 6.6
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.76,
+     "x": 10.02,
+     "y": 1.87
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.76,
+     "x": 7.41,
+     "y": 3.99
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.73,
+     "x": 9.37,
+     "y": 5.39
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 13.21,
+     "y": 1.78
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 11.7,
+     "y": -0.01
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": -0.01,
+     "y": 8.81
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 8.31,
+     "y": 11.41
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 11.5,
+     "y": 11.41
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 8,
+     "y": -0.01
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 2.4,
+     "y": 11.41
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 2.99,
+     "y": -0.01
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": -0.01,
+     "y": 2.59
+    },
+    {
+     "type": "open",
+     "ok": true,
+     "conf": 0.55,
+     "x": 7.13,
+     "y": 5.39
+    },
+    {
+     "type": "open",
+     "ok": true,
+     "conf": 0.35,
+     "x": 5.98,
+     "y": 2.01
+    }
+   ],
+   "conf": {
+    "overall": 0.96,
+    "walls": 1,
+    "rooms": 0.98,
+    "openings": 0.86,
+    "scale": 0.81
+   },
+   "dbg": [
+    [
+     "hollow",
+     93,
+     1,
+     1,
+     12,
+     "1/1/1/1/1/1/1/1"
+    ],
+    [
+     "solid",
+     36,
+     2,
+     0.253,
+     1,
+     "1/0.29/1/1/0.63/1/0.75/1"
+    ],
+    [
+     "solid",
+     24,
+     2,
+     0.253,
+     1,
+     "1/0.29/1/1/0.63/1/0.75/1"
+    ],
+    [
+     "solid",
+     16,
+     2,
+     0.253,
+     1,
+     "1/0.29/1/1/0.63/1/0.75/1"
+    ],
+    [
+     "solid",
+     30,
+     1,
+     0.246,
+     1,
+     "1/0.33/1/1/0.63/1/0.75/0.91"
+    ],
+    [
+     "hatch",
+     89,
+     2,
+     0,
+     6,
+     "0/1/1/1/1/1/1/1"
+    ]
+   ]
+  },
+  {
+   "id": "d05",
+   "kind": "低解析度 JPEG",
+   "set": "dev",
+   "nRooms": 9,
+   "nOps": {
+    "open": 5,
+    "door": 5,
+    "window": 7
+   },
+   "ms": 855.4000000001397,
+   "ping": 28.24140105905254,
+   "wall": {
+    "tp": 4288,
+    "dp": 4288,
+    "hit": 4249,
+    "tt": 4249
+   },
+   "rooms": [
+    {
+     "name": "客廳",
+     "type": "living",
+     "ok": true,
+     "det": "living",
+     "tok": true,
+     "err": 0.005586677039649488,
+     "conf": 0.91
+    },
+    {
+     "name": "餐廳",
+     "type": "dining",
+     "ok": true,
+     "det": "dining",
+     "tok": true,
+     "err": 0.0079372685467469,
+     "conf": 0.75
+    },
+    {
+     "name": "廚房",
+     "type": "kitchen",
+     "ok": true,
+     "det": "kitchen",
+     "tok": true,
+     "err": 0.017994347215460952,
+     "conf": 0.99
+    },
+    {
+     "name": "走道",
+     "type": "corridor",
+     "ok": true,
+     "det": "corridor",
+     "tok": true,
+     "err": 0.006737889521707379,
+     "conf": 0.91
+    },
+    {
+     "name": "浴室",
+     "type": "bath",
+     "ok": true,
+     "det": "bath",
+     "tok": true,
+     "err": 0.026397436303346785,
+     "conf": 0.99
+    },
+    {
+     "name": "主臥室",
+     "type": "master",
+     "ok": true,
+     "det": "master",
+     "tok": true,
+     "err": 0.00814990840852096,
+     "conf": 0.99
+    },
+    {
+     "name": "臥室",
+     "type": "bedroom",
+     "ok": true,
+     "det": "bedroom",
+     "tok": true,
+     "err": 0.0121401664145704,
+     "conf": 0.99
+    },
+    {
+     "name": "書房",
+     "type": "study",
+     "ok": true,
+     "det": "bedroom",
+     "tok": false,
+     "err": 0.007331420434173753,
+     "conf": 0.99
+    },
+    {
+     "name": "玄關",
+     "type": "entry",
+     "ok": true,
+     "det": "entry",
+     "tok": true,
+     "err": 0.007781705852068122,
+     "conf": 0.91
+    }
+   ],
+   "extra": [],
+   "ops": [
+    {
+     "type": "open",
+     "x": 5,
+     "y": 6.65,
+     "det": "open",
+     "ok": true
+    },
+    {
+     "type": "open",
+     "x": 8.4,
+     "y": 6.25,
+     "det": "door",
+     "ok": false
+    },
+    {
+     "type": "open",
+     "x": 6.7,
+     "y": 5.4,
+     "det": "open",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 0.78,
+     "y": 3.6,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 3.82,
+     "y": 3.6,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 6.8,
+     "y": 4.3,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 9.2,
+     "y": 4.3,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "open",
+     "x": 5,
+     "y": 4.83,
+     "det": "open",
+     "ok": true
+    },
+    {
+     "type": "open",
+     "x": 1.1,
+     "y": 8,
+     "det": "open",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 0,
+     "y": 8.67,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 0.9,
+     "y": 0,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 3.7,
+     "y": 0,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 6.8,
+     "y": 0,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 9.5,
+     "y": 0,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 3.7,
+     "y": 8,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 6.8,
+     "y": 8,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 10.8,
+     "y": 6.7,
+     "det": "window",
+     "ok": true
+    }
+   ],
+   "det": [
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 1,
+     "x": 3.82,
+     "y": 3.61
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.92,
+     "x": 0.78,
+     "y": 3.61
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.92,
+     "x": 6.79,
+     "y": 4.31
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.92,
+     "x": 9.2,
+     "y": 4.31
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.92,
+     "x": 0,
+     "y": 8.68
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 0.89,
+     "y": 0
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 10.81,
+     "y": 6.7
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 6.79,
+     "y": 0
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 9.51,
+     "y": 0
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 6.79,
+     "y": 7.99
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 3.71,
+     "y": 0
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 3.71,
+     "y": 7.99
+    },
+    {
+     "type": "open",
+     "ok": true,
+     "conf": 0.55,
+     "x": 5,
+     "y": 4.84
+    },
+    {
+     "type": "door",
+     "ok": false,
+     "conf": 0.4,
+     "x": 8.4,
+     "y": 6.25
+    },
+    {
+     "type": "open",
+     "ok": true,
+     "conf": 0.35,
+     "x": 1.09,
+     "y": 7.99
+    },
+    {
+     "type": "open",
+     "ok": true,
+     "conf": 0.35,
+     "x": 5,
+     "y": 6.67
+    },
+    {
+     "type": "open",
+     "ok": true,
+     "conf": 0.35,
+     "x": 6.7,
+     "y": 5.4
+    }
+   ],
+   "conf": {
+    "overall": 0.89,
+    "walls": 0.96,
+    "rooms": 0.94,
+    "openings": 0.8,
+    "scale": 0.88
+   },
+   "dbg": [
+    [
+     "solid",
+     153,
+     2,
+     0.952,
+     9,
+     "1/1/1/1/1/1/1/0.95"
+    ],
+    [
+     "solid",
+     104,
+     2,
+     0.952,
+     9,
+     "1/1/1/1/1/1/1/0.95"
+    ],
+    [
+     "solid",
+     128,
+     1,
+     0.952,
+     9,
+     "1/1/1/1/1/1/1/0.95"
+    ],
+    [
+     "solid",
+     65,
+     2,
+     0.87,
+     9,
+     "1/1/1/1/1/1/1/0.87"
+    ]
+   ]
+  },
+  {
+   "id": "d06",
+   "kind": "彩色填色房間",
+   "set": "dev",
+   "nRooms": 10,
+   "nOps": {
+    "door": 9,
+    "open": 1,
+    "window": 6
+   },
+   "ms": 836.6000000000931,
+   "ping": 33.42171375331426,
+   "wall": {
+    "tp": 3769,
+    "dp": 3769,
+    "hit": 3620,
+    "tt": 3620
+   },
+   "rooms": [
+    {
+     "name": "客餐廳",
+     "type": "livdin",
+     "ok": true,
+     "det": "livdin",
+     "tok": true,
+     "err": 0.0015025435728193701,
+     "conf": 0.99
+    },
+    {
+     "name": "廚房",
+     "type": "kitchen",
+     "ok": true,
+     "det": "kitchen",
+     "tok": true,
+     "err": 0.0025805946003437026,
+     "conf": 0.99
+    },
+    {
+     "name": "浴廁",
+     "type": "bath",
+     "ok": true,
+     "det": "bath",
+     "tok": true,
+     "err": 0.018396921448292664,
+     "conf": 0.99
+    },
+    {
+     "name": "主浴",
+     "type": "bath",
+     "ok": true,
+     "det": "bath",
+     "tok": true,
+     "err": 0.016144905448713116,
+     "conf": 0.99
+    },
+    {
+     "name": "主臥室",
+     "type": "master",
+     "ok": true,
+     "det": "bedroom",
+     "tok": false,
+     "err": 0.007129413943603066,
+     "conf": 0.99
+    },
+    {
+     "name": "走道",
+     "type": "corridor",
+     "ok": true,
+     "det": "corridor",
+     "tok": true,
+     "err": 0.014013481761647047,
+     "conf": 0.99
+    },
+    {
+     "name": "臥室",
+     "type": "bedroom",
+     "ok": true,
+     "det": "master",
+     "tok": false,
+     "err": 0.004112421330061727,
+     "conf": 0.99
+    },
+    {
+     "name": "次臥室",
+     "type": "bedroom",
+     "ok": true,
+     "det": "bath",
+     "tok": false,
+     "err": 0.006784922777396379,
+     "conf": 0.99
+    },
+    {
+     "name": "工作陽台",
+     "type": "balcony",
+     "ok": true,
+     "det": "balcony",
+     "tok": true,
+     "err": 0.03258441815416549,
+     "conf": 0.74
+    },
+    {
+     "name": "儲藏",
+     "type": "storage",
+     "ok": true,
+     "det": "bath",
+     "tok": false,
+     "err": 0.007563304499357592,
+     "conf": 0.8
+    }
+   ],
+   "extra": [],
+   "ops": [
+    {
+     "type": "door",
+     "x": 5.6,
+     "y": 1.3,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 4.6,
+     "y": 2.92,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 7.78,
+     "y": 4.3,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 9.88,
+     "y": 3.6,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 11,
+     "y": 2.45,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "open",
+     "x": 4.6,
+     "y": 4.9,
+     "det": "open",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 5.83,
+     "y": 5.5,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 8.2,
+     "y": 5.5,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 7.6,
+     "y": 8.7,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 0,
+     "y": 2.4,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 2.3,
+     "y": 9.9,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 0,
+     "y": 7.2,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 6.1,
+     "y": 9.9,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 9.5,
+     "y": 9.9,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 12,
+     "y": 5.6,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 9.7,
+     "y": 1.3,
+     "det": "window",
+     "ok": true
+    }
+   ],
+   "det": [
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.92,
+     "x": 11.01,
+     "y": 2.45
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.92,
+     "x": 9.87,
+     "y": 3.61
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.92,
+     "x": 7.78,
+     "y": 4.29
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.92,
+     "x": 5.61,
+     "y": 1.28
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.92,
+     "x": 8.19,
+     "y": 5.51
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.92,
+     "x": 5.83,
+     "y": 5.51
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.92,
+     "x": 7.61,
+     "y": 8.7
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.92,
+     "x": 4.59,
+     "y": 2.93
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.92,
+     "x": 0.01,
+     "y": 2.4
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 9.7,
+     "y": 1.28
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 0.01,
+     "y": 7.19
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 11.99,
+     "y": 5.58
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 6.1,
+     "y": 9.89
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 9.5,
+     "y": 9.89
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 2.3,
+     "y": 9.89
+    },
+    {
+     "type": "open",
+     "ok": true,
+     "conf": 0.55,
+     "x": 4.59,
+     "y": 4.9
+    }
+   ],
+   "conf": {
+    "overall": 0.95,
+    "walls": 0.98,
+    "rooms": 0.98,
+    "openings": 0.87,
+    "scale": 0.81
+   },
+   "dbg": [
+    [
+     "solid",
+     125,
+     2,
+     1,
+     10,
+     "1/1/1/1/1/1/1/1"
+    ],
+    [
+     "solid",
+     86,
+     2,
+     1,
+     10,
+     "1/1/1/1/1/1/1/1"
+    ],
+    [
+     "solid",
+     53,
+     2,
+     1,
+     10,
+     "1/1/1/1/1/1/1/1"
+    ],
+    [
+     "solid",
+     105,
+     1,
+     1,
+     10,
+     "1/1/1/1/1/1/1/1"
+    ]
+   ]
+  },
+  {
+   "id": "d07",
+   "kind": "淺灰牆",
+   "set": "dev",
+   "nRooms": 6,
+   "nOps": {
+    "door": 5,
+    "open": 1,
+    "window": 6
+   },
+   "ms": 831.8000000000466,
+   "ping": 18.295200686070025,
+   "wall": {
+    "tp": 4659,
+    "dp": 4659,
+    "hit": 4449,
+    "tt": 4449
+   },
+   "rooms": [
+    {
+     "name": "客餐廳",
+     "type": "livdin",
+     "ok": true,
+     "det": "livdin",
+     "tok": true,
+     "err": 0.0027162919724901136,
+     "conf": 0.98
+    },
+    {
+     "name": "主臥室",
+     "type": "master",
+     "ok": true,
+     "det": "master",
+     "tok": true,
+     "err": 0.010381812519464,
+     "conf": 0.97
+    },
+    {
+     "name": "臥室",
+     "type": "bedroom",
+     "ok": true,
+     "det": "bedroom",
+     "tok": true,
+     "err": 0.007971210076473036,
+     "conf": 0.88
+    },
+    {
+     "name": "浴室",
+     "type": "bath",
+     "ok": true,
+     "det": "bath",
+     "tok": true,
+     "err": 0.018311850311849998,
+     "conf": 0.99
+    },
+    {
+     "name": "廚房",
+     "type": "kitchen",
+     "ok": true,
+     "det": "kitchen",
+     "tok": true,
+     "err": 0.03572889812889783,
+     "conf": 0.99
+    },
+    {
+     "name": "玄關",
+     "type": "entry",
+     "ok": true,
+     "det": "entry",
+     "tok": true,
+     "err": 0.017883913019047955,
+     "conf": 0.99
+    }
+   ],
+   "extra": [],
+   "ops": [
+    {
+     "type": "door",
+     "x": 2.63,
+     "y": 3,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 4.13,
+     "y": 3,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 6.2,
+     "y": 1.55,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 6.2,
+     "y": 3.8,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "open",
+     "x": 6.2,
+     "y": 5.95,
+     "det": "open",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 8.2,
+     "y": 6,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 1.6,
+     "y": 0,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 4.85,
+     "y": 0,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 0,
+     "y": 4.9,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 2.8,
+     "y": 7,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 8.2,
+     "y": 1.1,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 8.2,
+     "y": 3.65,
+     "det": "window",
+     "ok": true
+    }
+   ],
+   "det": [
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.92,
+     "x": 6.21,
+     "y": 1.54
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.92,
+     "x": 6.21,
+     "y": 3.79
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.92,
+     "x": 2.62,
+     "y": 3
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.92,
+     "x": 4.14,
+     "y": 3
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.92,
+     "x": 8.2,
+     "y": 6.01
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 8.2,
+     "y": 1.09
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 8.2,
+     "y": 3.65
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 4.86,
+     "y": 0
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 1.6,
+     "y": 0
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 0,
+     "y": 4.89
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 2.8,
+     "y": 7
+    },
+    {
+     "type": "open",
+     "ok": true,
+     "conf": 0.55,
+     "x": 6.21,
+     "y": 5.95
+    }
+   ],
+   "conf": {
+    "overall": 0.94,
+    "walls": 0.98,
+    "rooms": 0.97,
+    "openings": 0.92,
+    "scale": 0.95
+   },
+   "dbg": [
+    [
+     "solid",
+     46,
+     2,
+     1,
+     6,
+     "1/1/1/1/1/1/1/1"
+    ],
+    [
+     "solid",
+     32,
+     2,
+     1,
+     6,
+     "1/1/1/1/1/1/1/1"
+    ],
+    [
+     "solid",
+     20,
+     2,
+     0.952,
+     7,
+     "1/1/1/1/1/1/1/0.95"
+    ],
+    [
+     "solid",
+     39,
+     1,
+     0.833,
+     10,
+     "1/1/1/1/1/1/1/0.83"
+    ]
+   ]
+  },
+  {
+   "id": "d08",
+   "kind": "旋轉 2.4 度",
+   "set": "dev",
+   "nRooms": 10,
+   "nOps": {
+    "window": 6,
+    "open": 2,
+    "door": 7
+   },
+   "ms": 928.6000000000931,
+   "ping": 33.27424499778418,
+   "wall": {
+    "tp": 3164,
+    "dp": 3164,
+    "hit": 2931,
+    "tt": 2931
+   },
+   "rooms": [
+    {
+     "name": "客廳",
+     "type": "living",
+     "ok": true,
+     "det": "living",
+     "tok": true,
+     "err": 0.008007423198850568,
+     "conf": 0.62
+    },
+    {
+     "name": "前陽台",
+     "type": "balcony",
+     "ok": true,
+     "det": "balcony",
+     "tok": true,
+     "err": 0.0030793725035890168,
+     "conf": 0.71
+    },
+    {
+     "name": "餐廳",
+     "type": "dining",
+     "ok": true,
+     "det": "dining",
+     "tok": true,
+     "err": 0.00030661749151493267,
+     "conf": 0.47
+    },
+    {
+     "name": "廚房",
+     "type": "kitchen",
+     "ok": true,
+     "det": "kitchen",
+     "tok": true,
+     "err": 0.004439595400449704,
+     "conf": 0.99
+    },
+    {
+     "name": "後陽台",
+     "type": "balcony",
+     "ok": true,
+     "det": "balcony",
+     "tok": true,
+     "err": 0.046217084862541745,
+     "conf": 0.74
+    },
+    {
+     "name": "浴室",
+     "type": "bath",
+     "ok": true,
+     "det": "bath",
+     "tok": true,
+     "err": 0.003933050645880889,
+     "conf": 0.99
+    },
+    {
+     "name": "走道",
+     "type": "corridor",
+     "ok": true,
+     "det": "corridor",
+     "tok": true,
+     "err": 0.03578831362654035,
+     "conf": 0.99
+    },
+    {
+     "name": "主臥室",
+     "type": "master",
+     "ok": true,
+     "det": "master",
+     "tok": true,
+     "err": 0.013125305442801915,
+     "conf": 0.99
+    },
+    {
+     "name": "臥室",
+     "type": "bedroom",
+     "ok": true,
+     "det": "bedroom",
+     "tok": true,
+     "err": 0.025457883551502424,
+     "conf": 0.99
+    },
+    {
+     "name": "臥室",
+     "type": "bedroom",
+     "ok": true,
+     "det": "bedroom",
+     "tok": true,
+     "err": 0.01046492791383319,
+     "conf": 0.99
+    }
+   ],
+   "extra": [],
+   "ops": [
+    {
+     "type": "window",
+     "x": 2.2,
+     "y": 1.4,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "open",
+     "x": 2.2,
+     "y": 6,
+     "det": "open",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 0.93,
+     "y": 9,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 1.4,
+     "y": 11.4,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 3.67,
+     "y": 9,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "open",
+     "x": 4.4,
+     "y": 7.15,
+     "det": "open",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 4.92,
+     "y": 4.6,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 5.5,
+     "y": 5.42,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 5.5,
+     "y": 8.83,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 0,
+     "y": 6.9,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 6.6,
+     "y": 0,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 9,
+     "y": 6.3,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 9,
+     "y": 9.7,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 9,
+     "y": 2.2,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 7,
+     "y": 11.4,
+     "det": "window",
+     "ok": true
+    }
+   ],
+   "det": [
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.92,
+     "x": 3.66,
+     "y": 9
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.92,
+     "x": 0.92,
+     "y": 9
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.92,
+     "x": 5.5,
+     "y": 5.44
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.92,
+     "x": 5.5,
+     "y": 8.83
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.92,
+     "x": 0,
+     "y": 6.89
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.73,
+     "x": 1.4,
+     "y": 11.39
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 7.01,
+     "y": 11.39
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 9,
+     "y": 2.2
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 9,
+     "y": 6.3
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 9,
+     "y": 9.7
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 6.6,
+     "y": -0.01
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.6,
+     "x": 2.21,
+     "y": 1.39
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.92,
+     "x": 4.9,
+     "y": 4.6
+    },
+    {
+     "type": "open",
+     "ok": true,
+     "conf": 0.55,
+     "x": 4.42,
+     "y": 7.14
+    },
+    {
+     "type": "open",
+     "ok": true,
+     "conf": 0.35,
+     "x": 2.21,
+     "y": 5.98
+    }
+   ],
+   "conf": {
+    "overall": 0.8,
+    "walls": 0.98,
+    "rooms": 0.83,
+    "openings": 0.78,
+    "scale": 0.95
+   },
+   "dbg": [
+    [
+     "solid",
+     154,
+     2,
+     1,
+     10,
+     "1/1/1/1/1/1/1/1"
+    ],
+    [
+     "solid",
+     105,
+     2,
+     1,
+     9,
+     "1/1/1/1/1/1/1/1"
+    ],
+    [
+     "solid",
+     65,
+     2,
+     1,
+     9,
+     "1/1/1/1/1/1/1/1"
+    ],
+    [
+     "solid",
+     128,
+     1,
+     1,
+     9,
+     "1/1/1/1/1/1/1/1"
+    ]
+   ]
+  },
+  {
+   "id": "d09",
+   "kind": "背景漸層＋雜訊",
+   "set": "dev",
+   "nRooms": 6,
+   "nOps": {
+    "door": 5,
+    "open": 1,
+    "window": 5
+   },
+   "ms": 595.1999999999534,
+   "ping": 22.1528320807312,
+   "wall": {
+    "tp": 3617,
+    "dp": 3617,
+    "hit": 3431,
+    "tt": 3431
+   },
+   "rooms": [
+    {
+     "name": "客餐廳",
+     "type": "livdin",
+     "ok": true,
+     "det": "livdin",
+     "tok": true,
+     "err": 0.011501949650081238,
+     "conf": 0.99
+    },
+    {
+     "name": "浴室",
+     "type": "bath",
+     "ok": true,
+     "det": "bath",
+     "tok": true,
+     "err": 0.02070831209166567,
+     "conf": 0.99
+    },
+    {
+     "name": "廚房",
+     "type": "kitchen",
+     "ok": true,
+     "det": "kitchen",
+     "tok": true,
+     "err": 0.020273843729683414,
+     "conf": 0.99
+    },
+    {
+     "name": "陽台",
+     "type": "balcony",
+     "ok": true,
+     "det": "balcony",
+     "tok": true,
+     "err": 0.02480424949729531,
+     "conf": 0.83
+    },
+    {
+     "name": "主臥室",
+     "type": "master",
+     "ok": true,
+     "det": "master",
+     "tok": true,
+     "err": 0.021616341622031035,
+     "conf": 0.99
+    },
+    {
+     "name": "臥室",
+     "type": "bedroom",
+     "ok": true,
+     "det": "bedroom",
+     "tok": true,
+     "err": 0.014585513625602958,
+     "conf": 0.99
+    }
+   ],
+   "extra": [],
+   "ops": [
+    {
+     "type": "door",
+     "x": 2.4,
+     "y": 1.18,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "open",
+     "x": 2.4,
+     "y": 3.35,
+     "det": "open",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 1.2,
+     "y": 4.8,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 7.4,
+     "y": 1.23,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 7.4,
+     "y": 4.63,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 3.5,
+     "y": 0,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 4.8,
+     "y": 6.6,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 10.6,
+     "y": 1.8,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 10.6,
+     "y": 5,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 0,
+     "y": 1.1,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 0,
+     "y": 3.5,
+     "det": "window",
+     "ok": true
+    }
+   ],
+   "det": [
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.92,
+     "x": 2.4,
+     "y": 1.19
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.92,
+     "x": 1.21,
+     "y": 4.8
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.92,
+     "x": 7.39,
+     "y": 1.23
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.92,
+     "x": 7.39,
+     "y": 4.62
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.92,
+     "x": 3.52,
+     "y": 0
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 0,
+     "y": 1.1
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 0,
+     "y": 3.5
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 10.6,
+     "y": 4.99
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 10.6,
+     "y": 1.8
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 4.79,
+     "y": 6.6
+    },
+    {
+     "type": "open",
+     "ok": true,
+     "conf": 0.55,
+     "x": 2.4,
+     "y": 3.34
+    }
+   ],
+   "conf": {
+    "overall": 0.95,
+    "walls": 0.99,
+    "rooms": 0.98,
+    "openings": 0.87,
+    "scale": 0.93
+   },
+   "dbg": [
+    [
+     "solid",
+     147,
+     2,
+     1,
+     6,
+     "1/1/1/1/1/1/1/1"
+    ],
+    [
+     "solid",
+     100,
+     2,
+     1,
+     6,
+     "1/1/1/1/1/1/1/1"
+    ],
+    [
+     "solid",
+     62,
+     2,
+     1,
+     6,
+     "1/1/1/1/1/1/1/1"
+    ],
+    [
+     "solid",
+     123,
+     1,
+     1,
+     6,
+     "1/1/1/1/1/1/1/1"
+    ]
+   ]
+  },
+  {
+   "id": "d10",
+   "kind": "斜切牆",
+   "set": "dev",
+   "nRooms": 9,
+   "nOps": {
+    "open": 1,
+    "door": 7,
+    "window": 7
+   },
+   "ms": 701.9000000001397,
+   "ping": 33.80721220527046,
+   "wall": {
+    "tp": 2618,
+    "dp": 2618,
+    "hit": 2392,
+    "tt": 2392
+   },
+   "rooms": [
+    {
+     "name": "客餐廳",
+     "type": "livdin",
+     "ok": true,
+     "det": "livdin",
+     "tok": true,
+     "err": 0.0029730199974498414,
+     "conf": 0.99
+    },
+    {
+     "name": "廚房",
+     "type": "kitchen",
+     "ok": true,
+     "det": "kitchen",
+     "tok": true,
+     "err": 0.005036293052001036,
+     "conf": 0.99
+    },
+    {
+     "name": "浴室",
+     "type": "bath",
+     "ok": true,
+     "det": "bath",
+     "tok": true,
+     "err": 0.02536178008378727,
+     "conf": 0.99
+    },
+    {
+     "name": "走道",
+     "type": "corridor",
+     "ok": true,
+     "det": "corridor",
+     "tok": true,
+     "err": 0.009833897838090766,
+     "conf": 0.99
+    },
+    {
+     "name": "臥室",
+     "type": "bedroom",
+     "ok": true,
+     "det": "bedroom",
+     "tok": true,
+     "err": 0.006250305080184983,
+     "conf": 0.99
+    },
+    {
+     "name": "主臥室",
+     "type": "master",
+     "ok": true,
+     "det": "master",
+     "tok": true,
+     "err": 0.02133866664017954,
+     "conf": 0.99
+    },
+    {
+     "name": "主浴",
+     "type": "bath",
+     "ok": true,
+     "det": "bath",
+     "tok": true,
+     "err": 0.013994160951466468,
+     "conf": 0.99
+    },
+    {
+     "name": "陽台",
+     "type": "balcony",
+     "ok": true,
+     "det": "balcony",
+     "tok": true,
+     "err": 0.016350022429697443,
+     "conf": 0.73
+    },
+    {
+     "name": "書房",
+     "type": "study",
+     "ok": true,
+     "det": "bedroom",
+     "tok": false,
+     "err": 0.0020054721149487414,
+     "conf": 0.99
+    }
+   ],
+   "extra": [],
+   "ops": [
+    {
+     "type": "open",
+     "x": 6,
+     "y": 3.15,
+     "det": "open",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 6,
+     "y": 1.32,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 9.78,
+     "y": 2.6,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 11.2,
+     "y": 3.15,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 7.4,
+     "y": 3.7,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 9.83,
+     "y": 3.7,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 8.8,
+     "y": 7.97,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 3,
+     "y": 6,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 4.2,
+     "y": 0,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 12.8,
+     "y": 5.9,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 10.7,
+     "y": 8.7,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 12.7,
+     "y": 0,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 9.95,
+     "y": 0,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 7.4,
+     "y": 0,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 0,
+     "y": 4.7,
+     "det": "door",
+     "ok": true
+    }
+   ],
+   "det": [
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.92,
+     "x": 9.77,
+     "y": 2.59
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.92,
+     "x": 8.82,
+     "y": 7.96
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.92,
+     "x": 11.19,
+     "y": 3.16
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.92,
+     "x": 9.83,
+     "y": 3.72
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.92,
+     "x": 5.97,
+     "y": 1.32
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.92,
+     "x": 0.01,
+     "y": 4.7
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.76,
+     "x": 7.4,
+     "y": 3.72
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 9.95,
+     "y": 0.01
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 7.4,
+     "y": 0.01
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 12.71,
+     "y": 0.01
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 4.22,
+     "y": 0.01
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 12.8,
+     "y": 5.91
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 10.69,
+     "y": 8.7
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.6,
+     "x": 3.01,
+     "y": 6
+    },
+    {
+     "type": "open",
+     "ok": true,
+     "conf": 0.55,
+     "x": 5.97,
+     "y": 3.16
+    }
+   ],
+   "conf": {
+    "overall": 0.94,
+    "walls": 0.99,
+    "rooms": 0.97,
+    "openings": 0.85,
+    "scale": 0.93
+   },
+   "dbg": [
+    [
+     "solid",
+     154,
+     2,
+     0.99,
+     9,
+     "0.98/1/1/1/1/1/1/1"
+    ],
+    [
+     "solid",
+     105,
+     2,
+     0.99,
+     9,
+     "0.98/1/1/1/1/1/1/1"
+    ],
+    [
+     "solid",
+     65,
+     2,
+     0.99,
+     9,
+     "0.98/1/1/1/1/1/1/1"
+    ],
+    [
+     "solid",
+     128,
+     1,
+     0.99,
+     9,
+     "0.98/1/1/1/1/1/1/1"
+    ]
+   ]
+  },
+  {
+   "id": "d11",
+   "kind": "弧牆＋彩色家具",
+   "set": "dev",
+   "nRooms": 9,
+   "nOps": {
+    "open": 2,
+    "door": 7,
+    "window": 7
+   },
+   "ms": 927.8000000000466,
+   "ping": 38.846484269243156,
+   "wall": {
+    "tp": 3963,
+    "dp": 4161,
+    "hit": 3686,
+    "tt": 3686
+   },
+   "rooms": [
+    {
+     "name": "客廳",
+     "type": "living",
+     "ok": true,
+     "det": "living",
+     "tok": true,
+     "err": 0.02409851239426374,
+     "conf": 0.99
+    },
+    {
+     "name": "餐廳",
+     "type": "dining",
+     "ok": true,
+     "det": "dining",
+     "tok": true,
+     "err": 0.010426005487272872,
+     "conf": 0.96
+    },
+    {
+     "name": "廚房",
+     "type": "kitchen",
+     "ok": true,
+     "det": "kitchen",
+     "tok": true,
+     "err": 0.0026524470072041718,
+     "conf": 0.99
+    },
+    {
+     "name": "走道",
+     "type": "corridor",
+     "ok": true,
+     "det": "corridor",
+     "tok": true,
+     "err": 0.04332109061178471,
+     "conf": 0.99
+    },
+    {
+     "name": "主臥室",
+     "type": "master",
+     "ok": true,
+     "det": "master",
+     "tok": true,
+     "err": 0.008808997730913726,
+     "conf": 0.99
+    },
+    {
+     "name": "主浴",
+     "type": "bath",
+     "ok": true,
+     "det": "bath",
+     "tok": true,
+     "err": 0.019412239090231997,
+     "conf": 0.99
+    },
+    {
+     "name": "客浴",
+     "type": "bath",
+     "ok": true,
+     "det": "bath",
+     "tok": true,
+     "err": 0.010367114892726908,
+     "conf": 0.99
+    },
+    {
+     "name": "臥室",
+     "type": "bedroom",
+     "ok": true,
+     "det": "bedroom",
+     "tok": true,
+     "err": 0.010395176763888918,
+     "conf": 0.99
+    },
+    {
+     "name": "小孩房",
+     "type": "bedroom",
+     "ok": true,
+     "det": "bedroom",
+     "tok": true,
+     "err": 0.00786769573445672,
+     "conf": 0.99
+    }
+   ],
+   "extra": [],
+   "ops": [
+    {
+     "type": "open",
+     "x": 6.4,
+     "y": 1.9,
+     "det": "open",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 10,
+     "y": 2.02,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "open",
+     "x": 6.4,
+     "y": 4.5,
+     "det": "open",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 3.25,
+     "y": 5.2,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 4.4,
+     "y": 6.38,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 6.4,
+     "y": 8.65,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 7.63,
+     "y": 5.2,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 10.63,
+     "y": 5.2,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 13,
+     "y": 4.5,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 4.2,
+     "y": 0,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 8.2,
+     "y": 0,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 11.5,
+     "y": 0,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 2.3,
+     "y": 9.6,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 8,
+     "y": 9.6,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 11.3,
+     "y": 9.6,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 0,
+     "y": 7.4,
+     "det": "window",
+     "ok": true
+    }
+   ],
+   "det": [
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.92,
+     "x": 6.4,
+     "y": 8.64
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.92,
+     "x": 4.39,
+     "y": 6.38
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.92,
+     "x": 9.98,
+     "y": 2.01
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.92,
+     "x": 3.25,
+     "y": 5.18
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.92,
+     "x": 7.62,
+     "y": 5.18
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.92,
+     "x": 10.63,
+     "y": 5.18
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.92,
+     "x": 13,
+     "y": 4.51
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 11.52,
+     "y": -0.01
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 8.19,
+     "y": -0.01
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 7.98,
+     "y": 9.6
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 0,
+     "y": 7.39
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 11.31,
+     "y": 9.6
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 2.29,
+     "y": 9.6
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 4.21,
+     "y": -0.01
+    },
+    {
+     "type": "open",
+     "ok": true,
+     "conf": 0.55,
+     "x": 6.4,
+     "y": 4.51
+    },
+    {
+     "type": "open",
+     "ok": true,
+     "conf": 0.35,
+     "x": 6.4,
+     "y": 1.91
+    }
+   ],
+   "conf": {
+    "overall": 0.95,
+    "walls": 0.98,
+    "rooms": 0.99,
+    "openings": 0.89,
+    "scale": 0.94
+   },
+   "dbg": [
+    [
+     "solid",
+     152,
+     2,
+     1,
+     9,
+     "1/1/1/1/1/1/1/1"
+    ],
+    [
+     "solid",
+     104,
+     2,
+     1,
+     9,
+     "1/1/1/1/1/1/1/1"
+    ],
+    [
+     "solid",
+     127,
+     1,
+     1,
+     9,
+     "1/1/1/1/1/1/1/1"
+    ],
+    [
+     "solid",
+     64,
+     2,
+     0.966,
+     9,
+     "1/1/1/0.93/1/1/1/1"
+    ]
+   ]
+  },
+  {
+   "id": "d12",
+   "kind": "大坪數多衛浴",
+   "set": "dev",
+   "nRooms": 15,
+   "nOps": {
+    "open": 4,
+    "door": 10,
+    "window": 11
+   },
+   "ms": 1014.6999999999534,
+   "ping": 58.725839702218984,
+   "wall": {
+    "tp": 3046,
+    "dp": 3046,
+    "hit": 2985,
+    "tt": 2985
+   },
+   "rooms": [
+    {
+     "name": "客廳",
+     "type": "living",
+     "ok": true,
+     "det": "living",
+     "tok": true,
+     "err": 0.0088361776118204,
+     "conf": 0.86
+    },
+    {
+     "name": "餐廳",
+     "type": "dining",
+     "ok": true,
+     "det": "dining",
+     "tok": true,
+     "err": 0.021418676949238484,
+     "conf": 0.88
+    },
+    {
+     "name": "廚房",
+     "type": "kitchen",
+     "ok": true,
+     "det": "kitchen",
+     "tok": true,
+     "err": 0.02465748038250361,
+     "conf": 0.99
+    },
+    {
+     "name": "玄關",
+     "type": "entry",
+     "ok": true,
+     "det": "entry",
+     "tok": true,
+     "err": 0.009826167546244628,
+     "conf": 0.86
+    },
+    {
+     "name": "客浴",
+     "type": "bath",
+     "ok": true,
+     "det": "bath",
+     "tok": true,
+     "err": 0.0018539025823841543,
+     "conf": 0.99
+    },
+    {
+     "name": "主臥室",
+     "type": "master",
+     "ok": true,
+     "det": "master",
+     "tok": true,
+     "err": 0.0045312032162793964,
+     "conf": 0.99
+    },
+    {
+     "name": "主浴",
+     "type": "bath",
+     "ok": true,
+     "det": "bath",
+     "tok": true,
+     "err": 0.02157151863915157,
+     "conf": 0.99
+    },
+    {
+     "name": "更衣室",
+     "type": "storage",
+     "ok": true,
+     "det": "storage",
+     "tok": true,
+     "err": 0.011964771935993622,
+     "conf": 0.99
+    },
+    {
+     "name": "孝親房",
+     "type": "bedroom",
+     "ok": true,
+     "det": "bedroom",
+     "tok": true,
+     "err": 0.0015647477744355658,
+     "conf": 0.99
+    },
+    {
+     "name": "走道",
+     "type": "corridor",
+     "ok": true,
+     "det": "corridor",
+     "tok": true,
+     "err": 0.02802713015231139,
+     "conf": 0.99
+    },
+    {
+     "name": "臥室",
+     "type": "bedroom",
+     "ok": true,
+     "det": "bedroom",
+     "tok": true,
+     "err": 0.00455510335803585,
+     "conf": 0.99
+    },
+    {
+     "name": "浴室",
+     "type": "bath",
+     "ok": true,
+     "det": "bath",
+     "tok": true,
+     "err": 0.008126251236444223,
+     "conf": 0.99
+    },
+    {
+     "name": "臥室",
+     "type": "bedroom",
+     "ok": true,
+     "det": "bedroom",
+     "tok": true,
+     "err": 0.0066617824263360366,
+     "conf": 0.99
+    },
+    {
+     "name": "書房",
+     "type": "study",
+     "ok": true,
+     "det": "bedroom",
+     "tok": false,
+     "err": 0.009316976024875818,
+     "conf": 0.99
+    },
+    {
+     "name": "陽台",
+     "type": "balcony",
+     "ok": true,
+     "det": "balcony",
+     "tok": true,
+     "err": 0.032342211353205634,
+     "conf": 0.64
+    }
+   ],
+   "extra": [],
+   "ops": [
+    {
+     "type": "open",
+     "x": 6.6,
+     "y": 5.6,
+     "det": "open",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 4.6,
+     "y": 1.43,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 7.05,
+     "y": 2.4,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 9.28,
+     "y": 3.4,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 4.6,
+     "y": 7.25,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 1.2,
+     "y": 6.4,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 3.6,
+     "y": 6.4,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "open",
+     "x": 10.6,
+     "y": 4.05,
+     "det": "open",
+     "ok": true
+    },
+    {
+     "type": "open",
+     "x": 9.6,
+     "y": 5.6,
+     "det": "open",
+     "ok": true
+    },
+    {
+     "type": "open",
+     "x": 8.6,
+     "y": 4.55,
+     "det": "open",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 11.63,
+     "y": 3.4,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 14.57,
+     "y": 3.4,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 13.43,
+     "y": 4.7,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 10.6,
+     "y": 9.03,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 7.5,
+     "y": 11.2,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 2.1,
+     "y": 0,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 0,
+     "y": 1.9,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 0,
+     "y": 8.9,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 2.4,
+     "y": 11.2,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 6.4,
+     "y": 0,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 12,
+     "y": 0,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 14.8,
+     "y": 0,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 16,
+     "y": 6.2,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 16,
+     "y": 9.6,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 0,
+     "y": 4.95,
+     "det": "window",
+     "ok": true
+    }
+   ],
+   "det": [
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 1,
+     "x": 1.21,
+     "y": 6.4
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 1,
+     "x": 11.63,
+     "y": 3.39
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.92,
+     "x": 9.27,
+     "y": 3.39
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.92,
+     "x": 14.57,
+     "y": 3.39
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.92,
+     "x": 7.05,
+     "y": 2.38
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.92,
+     "x": 3.59,
+     "y": 6.4
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.92,
+     "x": 4.6,
+     "y": 1.43
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.92,
+     "x": 4.6,
+     "y": 7.25
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.92,
+     "x": 10.61,
+     "y": 9.01
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.75,
+     "x": 13.42,
+     "y": 4.7
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 0,
+     "y": 4.96
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 14.79,
+     "y": 0
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 0,
+     "y": 1.89
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 6.4,
+     "y": 0
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 12.02,
+     "y": 0
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 16,
+     "y": 6.2
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 16,
+     "y": 9.6
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 2.12,
+     "y": 0
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 0,
+     "y": 8.92
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 2.41,
+     "y": 11.17
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.6,
+     "x": 7.48,
+     "y": 11.17
+    },
+    {
+     "type": "open",
+     "ok": true,
+     "conf": 0.55,
+     "x": 10.61,
+     "y": 4.05
+    },
+    {
+     "type": "open",
+     "ok": true,
+     "conf": 0.55,
+     "x": 8.59,
+     "y": 4.57
+    },
+    {
+     "type": "open",
+     "ok": true,
+     "conf": 0.55,
+     "x": 9.6,
+     "y": 5.58
+    },
+    {
+     "type": "open",
+     "ok": true,
+     "conf": 0.35,
+     "x": 6.6,
+     "y": 5.58
+    }
+   ],
+   "conf": {
+    "overall": 0.91,
+    "walls": 0.98,
+    "rooms": 0.94,
+    "openings": 0.84,
+    "scale": 0.95
+   },
+   "dbg": [
+    [
+     "solid",
+     154,
+     2,
+     1,
+     15,
+     "1/1/1/1/1/1/1/1"
+    ],
+    [
+     "solid",
+     105,
+     2,
+     1,
+     15,
+     "1/1/1/1/1/1/1/1"
+    ],
+    [
+     "solid",
+     65,
+     2,
+     1,
+     15,
+     "1/1/1/1/1/1/1/1"
+    ],
+    [
+     "solid",
+     128,
+     1,
+     1,
+     15,
+     "1/1/1/1/1/1/1/1"
+    ]
+   ]
+  },
+  {
+   "id": "d13",
+   "kind": "深底反白圖",
+   "set": "dev",
+   "nRooms": 9,
+   "nOps": {
+    "open": 2,
+    "door": 7,
+    "window": 9
+   },
+   "ms": 1092.0999999998603,
+   "ping": 42.95500161081256,
+   "wall": {
+    "tp": 2959,
+    "dp": 2959,
+    "hit": 2953,
+    "tt": 2953
+   },
+   "rooms": [
+    {
+     "name": "客餐廳",
+     "type": "livdin",
+     "ok": true,
+     "det": "living",
+     "tok": true,
+     "err": 0.14668475947211576,
+     "conf": 0.85
+    },
+    {
+     "name": "中島廚房",
+     "type": "kitchen",
+     "ok": true,
+     "det": "dining",
+     "tok": false,
+     "err": 0.01628059440559434,
+     "conf": 0.98
+    },
+    {
+     "name": "浴室",
+     "type": "bath",
+     "ok": true,
+     "det": "kitchen",
+     "tok": false,
+     "err": 0.007277637485970779,
+     "conf": 0.99
+    },
+    {
+     "name": "走道",
+     "type": "corridor",
+     "ok": false,
+     "tok": false,
+     "err": null
+    },
+    {
+     "name": "臥室",
+     "type": "bedroom",
+     "ok": true,
+     "det": "bedroom",
+     "tok": true,
+     "err": 0.007859885828028485,
+     "conf": 0.99
+    },
+    {
+     "name": "主臥室",
+     "type": "master",
+     "ok": true,
+     "det": "master",
+     "tok": true,
+     "err": 0.01388675115010345,
+     "conf": 0.99
+    },
+    {
+     "name": "主浴",
+     "type": "bath",
+     "ok": true,
+     "det": "bath",
+     "tok": true,
+     "err": 0.01823086540552304,
+     "conf": 0.99
+    },
+    {
+     "name": "臥室",
+     "type": "bedroom",
+     "ok": true,
+     "det": "bedroom",
+     "tok": true,
+     "err": 0.012616173146995143,
+     "conf": 0.99
+    },
+    {
+     "name": "書房",
+     "type": "study",
+     "ok": true,
+     "det": "bedroom",
+     "tok": false,
+     "err": 0.007345160651362641,
+     "conf": 0.99
+    }
+   ],
+   "extra": [],
+   "ops": [
+    {
+     "type": "open",
+     "x": 7.4,
+     "y": 1.7,
+     "det": "open",
+     "ok": true
+    },
+    {
+     "type": "open",
+     "x": 7.4,
+     "y": 5.5,
+     "det": null,
+     "ok": false
+    },
+    {
+     "type": "door",
+     "x": 8.38,
+     "y": 5,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 11.83,
+     "y": 5,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 2.45,
+     "y": 6,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 4.6,
+     "y": 7.38,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 8.22,
+     "y": 6,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 11.83,
+     "y": 6,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 0,
+     "y": 5.1,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 3.4,
+     "y": 0,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 0,
+     "y": 2.4,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 9,
+     "y": 0,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 12.3,
+     "y": 0,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 2.3,
+     "y": 9.8,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 5.6,
+     "y": 9.8,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 8.45,
+     "y": 9.8,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 12,
+     "y": 9.8,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 14,
+     "y": 7.8,
+     "det": "window",
+     "ok": true
+    }
+   ],
+   "det": [
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.92,
+     "x": 8.38,
+     "y": 5.01
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.92,
+     "x": 11.81,
+     "y": 5.01
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.92,
+     "x": 2.46,
+     "y": 6.01
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.92,
+     "x": 0,
+     "y": 5.12
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.84,
+     "x": 4.62,
+     "y": 7.39
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.84,
+     "x": 8.22,
+     "y": 6.01
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.84,
+     "x": 11.81,
+     "y": 6.01
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 5.59,
+     "y": 9.8
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 9.02,
+     "y": 0
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 14,
+     "y": 7.81
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 8.47,
+     "y": 9.8
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 12.28,
+     "y": 0
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 11.98,
+     "y": 9.8
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 0,
+     "y": 2.41
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 2.3,
+     "y": 9.8
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 3.4,
+     "y": 0
+    },
+    {
+     "type": "open",
+     "ok": true,
+     "conf": 0.35,
+     "x": 7.39,
+     "y": 1.69
+    }
+   ],
+   "conf": {
+    "overall": 0.92,
+    "walls": 0.99,
+    "rooms": 0.94,
+    "openings": 0.9,
+    "scale": 0.93
+   },
+   "dbg": [
+    [
+     "solid",
+     149,
+     2,
+     1,
+     8,
+     "1/1/1/1/1/1/1/1"
+    ],
+    [
+     "solid",
+     102,
+     2,
+     1,
+     8,
+     "1/1/1/1/1/1/1/1"
+    ],
+    [
+     "solid",
+     63,
+     2,
+     1,
+     8,
+     "1/1/1/1/1/1/1/1"
+    ],
+    [
+     "solid",
+     124,
+     1,
+     1,
+     8,
+     "1/1/1/1/1/1/1/1"
+    ]
+   ]
+  },
+  {
+   "id": "d14",
+   "kind": "斜線填充牆施工圖",
+   "set": "dev",
+   "nRooms": 7,
+   "nOps": {
+    "window": 5,
+    "door": 5,
+    "open": 1
+   },
+   "ms": 1186.3999999999069,
+   "ping": 18.91986320949487,
+   "wall": {
+    "tp": 4339,
+    "dp": 4400,
+    "hit": 3541,
+    "tt": 3571
+   },
+   "rooms": [
+    {
+     "name": "客餐廳",
+     "type": "livdin",
+     "ok": true,
+     "det": "livdin",
+     "tok": true,
+     "err": 0.02324249524941999,
+     "conf": 0.99
+    },
+    {
+     "name": "陽台",
+     "type": "balcony",
+     "ok": true,
+     "det": "balcony",
+     "tok": true,
+     "err": 0.0032453994794905865,
+     "conf": 0.97
+    },
+    {
+     "name": "廚房",
+     "type": "kitchen",
+     "ok": true,
+     "det": "kitchen",
+     "tok": true,
+     "err": 0.04719673875492304,
+     "conf": 0.99
+    },
+    {
+     "name": "衛浴",
+     "type": "bath",
+     "ok": true,
+     "det": "bath",
+     "tok": true,
+     "err": 0.04917761871593139,
+     "conf": 0.99
+    },
+    {
+     "name": "走道",
+     "type": "corridor",
+     "ok": true,
+     "det": "corridor",
+     "tok": true,
+     "err": 0.06766800140051571,
+     "conf": 0.99
+    },
+    {
+     "name": "次臥",
+     "type": "bedroom",
+     "ok": true,
+     "det": "bedroom",
+     "tok": true,
+     "err": 0.028524886256331195,
+     "conf": 0.99
+    },
+    {
+     "name": "主臥",
+     "type": "master",
+     "ok": true,
+     "det": "master",
+     "tok": true,
+     "err": 0.04334982230234357,
+     "conf": 0.99
+    }
+   ],
+   "extra": [],
+   "ops": [
+    {
+     "type": "window",
+     "x": 1.2,
+     "y": 2.1,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 6.2,
+     "y": 4.2,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 5.2,
+     "y": 7.78,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "open",
+     "x": 4.65,
+     "y": 4.2,
+     "det": "open",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 4.1,
+     "y": 5,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 4.1,
+     "y": 7.2,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 7.4,
+     "y": 1.9,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 1.2,
+     "y": 5.25,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 1.2,
+     "y": 7.55,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 6.3,
+     "y": 8.8,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 7.4,
+     "y": 5.45,
+     "det": "window",
+     "ok": true
+    }
+   ],
+   "det": [
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.92,
+     "x": 5.21,
+     "y": 7.79
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.92,
+     "x": 4.1,
+     "y": 7.2
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.92,
+     "x": 6.21,
+     "y": 4.19
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.92,
+     "x": 4.1,
+     "y": 5
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.92,
+     "x": 7.39,
+     "y": 1.89
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 6.3,
+     "y": 8.79
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 7.39,
+     "y": 5.45
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 1.22,
+     "y": 5.25
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 1.22,
+     "y": 7.56
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.6,
+     "x": 1.22,
+     "y": 2.1
+    },
+    {
+     "type": "open",
+     "ok": true,
+     "conf": 0.55,
+     "x": 4.65,
+     "y": 4.21
+    }
+   ],
+   "conf": {
+    "overall": 0.97,
+    "walls": 1,
+    "rooms": 0.99,
+    "openings": 0.88,
+    "scale": 0.84
+   },
+   "dbg": [
+    [
+     "hatch",
+     83,
+     2,
+     0.952,
+     7,
+     "1/1/1/1/1/1/1/0.95"
+    ]
+   ]
+  },
+  {
+   "id": "d15",
+   "kind": "木地板材質＋浮水印",
+   "set": "dev",
+   "nRooms": 10,
+   "nOps": {
+    "window": 6,
+    "open": 2,
+    "door": 7
+   },
+   "ms": 924,
+   "ping": 33.27424499778418,
+   "wall": {
+    "tp": 3445,
+    "dp": 3445,
+    "hit": 3156,
+    "tt": 3156
+   },
+   "rooms": [
+    {
+     "name": "客廳",
+     "type": "living",
+     "ok": true,
+     "det": "living",
+     "tok": true,
+     "err": 0.009189717106746619,
+     "conf": 0.82
+    },
+    {
+     "name": "前陽台",
+     "type": "balcony",
+     "ok": true,
+     "det": "balcony",
+     "tok": true,
+     "err": 0.02621574344023309,
+     "conf": 0.78
+    },
+    {
+     "name": "餐廳",
+     "type": "dining",
+     "ok": true,
+     "det": "dining",
+     "tok": true,
+     "err": 0.015207569530275146,
+     "conf": 0.72
+    },
+    {
+     "name": "廚房",
+     "type": "kitchen",
+     "ok": true,
+     "det": "kitchen",
+     "tok": true,
+     "err": 0.007411790246591419,
+     "conf": 0.99
+    },
+    {
+     "name": "後陽台",
+     "type": "balcony",
+     "ok": true,
+     "det": "balcony",
+     "tok": true,
+     "err": 0.02621574344023315,
+     "conf": 0.74
+    },
+    {
+     "name": "浴室",
+     "type": "bath",
+     "ok": true,
+     "det": "bath",
+     "tok": true,
+     "err": 0.01325409284592969,
+     "conf": 0.99
+    },
+    {
+     "name": "走道",
+     "type": "corridor",
+     "ok": true,
+     "det": "corridor",
+     "tok": true,
+     "err": 0.03975526863806769,
+     "conf": 0.99
+    },
+    {
+     "name": "主臥室",
+     "type": "master",
+     "ok": true,
+     "det": "master",
+     "tok": true,
+     "err": 0.01590941820611622,
+     "conf": 0.99
+    },
+    {
+     "name": "臥室",
+     "type": "bedroom",
+     "ok": true,
+     "det": "bedroom",
+     "tok": true,
+     "err": 0.01973421522126982,
+     "conf": 0.99
+    },
+    {
+     "name": "臥室",
+     "type": "bedroom",
+     "ok": true,
+     "det": "bedroom",
+     "tok": true,
+     "err": 0.0048888439613996295,
+     "conf": 0.99
+    }
+   ],
+   "extra": [],
+   "ops": [
+    {
+     "type": "window",
+     "x": 6.8,
+     "y": 1.4,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "open",
+     "x": 6.8,
+     "y": 6,
+     "det": "open",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 8.08,
+     "y": 9,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 7.6,
+     "y": 11.4,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 5.33,
+     "y": 9,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "open",
+     "x": 4.6,
+     "y": 7.15,
+     "det": "open",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 4.08,
+     "y": 4.6,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 3.5,
+     "y": 5.42,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 3.5,
+     "y": 8.83,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 9,
+     "y": 6.9,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 2.4,
+     "y": 0,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 0,
+     "y": 6.3,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 0,
+     "y": 9.7,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 0,
+     "y": 2.2,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 2,
+     "y": 11.4,
+     "det": "window",
+     "ok": true
+    }
+   ],
+   "det": [
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.92,
+     "x": 5.31,
+     "y": 8.99
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.92,
+     "x": 8.07,
+     "y": 8.99
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.92,
+     "x": 3.51,
+     "y": 5.41
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.92,
+     "x": 3.51,
+     "y": 8.81
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.92,
+     "x": 8.98,
+     "y": 6.91
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.73,
+     "x": 7.62,
+     "y": 11.42
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 0.02,
+     "y": 2.2
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 0.02,
+     "y": 6.3
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 0.02,
+     "y": 9.69
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 2.4,
+     "y": 0.02
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.82,
+     "x": 1.99,
+     "y": 11.42
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.82,
+     "x": 6.78,
+     "y": 1.39
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.92,
+     "x": 4.09,
+     "y": 4.6
+    },
+    {
+     "type": "open",
+     "ok": true,
+     "conf": 0.55,
+     "x": 4.6,
+     "y": 7.16
+    },
+    {
+     "type": "open",
+     "ok": true,
+     "conf": 0.35,
+     "x": 6.8,
+     "y": 6
+    }
+   ],
+   "conf": {
+    "overall": 0.86,
+    "walls": 0.98,
+    "rooms": 0.9,
+    "openings": 0.79,
+    "scale": 0.95
+   },
+   "dbg": [
+    [
+     "solid",
+     151,
+     2,
+     1,
+     10,
+     "1/1/1/1/1/1/1/1"
+    ],
+    [
+     "solid",
+     126,
+     1,
+     1,
+     10,
+     "1/1/1/1/1/1/1/1"
+    ],
+    [
+     "solid",
+     103,
+     2,
+     0.908,
+     10,
+     "1/1/1/0.82/1/1/1/1"
+    ],
+    [
+     "solid",
+     64,
+     2,
+     0.902,
+     9,
+     "1/1/1/0.81/1/1/1/1"
+    ]
+   ]
+  },
+  {
+   "id": "d16",
+   "kind": "小圖置於大圖框",
+   "set": "dev",
+   "nRooms": 6,
+   "nOps": {
+    "door": 5,
+    "open": 1,
+    "window": 6
+   },
+   "ms": 1625.6999999999534,
+   "ping": 18.295200686070025,
+   "wall": {
+    "tp": 923,
+    "dp": 923,
+    "hit": 1086,
+    "tt": 1086
+   },
+   "rooms": [
+    {
+     "name": "客餐廳",
+     "type": "livdin",
+     "ok": true,
+     "det": "livdin",
+     "tok": true,
+     "err": 0.006429104796032237,
+     "conf": 0.99
+    },
+    {
+     "name": "主臥室",
+     "type": "master",
+     "ok": true,
+     "det": "master",
+     "tok": true,
+     "err": 0.005120955496987457,
+     "conf": 0.99
+    },
+    {
+     "name": "臥室",
+     "type": "bedroom",
+     "ok": true,
+     "det": "bedroom",
+     "tok": true,
+     "err": 0.012233614958919824,
+     "conf": 0.99
+    },
+    {
+     "name": "浴室",
+     "type": "bath",
+     "ok": true,
+     "det": "bath",
+     "tok": true,
+     "err": 0.0017639968777838956,
+     "conf": 0.99
+    },
+    {
+     "name": "廚房",
+     "type": "kitchen",
+     "ok": true,
+     "det": "kitchen",
+     "tok": true,
+     "err": 0.02848464956435166,
+     "conf": 0.99
+    },
+    {
+     "name": "玄關",
+     "type": "entry",
+     "ok": true,
+     "det": "entry",
+     "tok": true,
+     "err": 0.024733625045295176,
+     "conf": 0.99
+    }
+   ],
+   "extra": [],
+   "ops": [
+    {
+     "type": "door",
+     "x": 3,
+     "y": 2.63,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 3,
+     "y": 4.13,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 1.55,
+     "y": 6.2,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 3.8,
+     "y": 6.2,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "open",
+     "x": 5.95,
+     "y": 6.2,
+     "det": "open",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 6,
+     "y": 8.2,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 0,
+     "y": 1.6,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 0,
+     "y": 4.85,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 4.9,
+     "y": 0,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 7,
+     "y": 2.8,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 1.1,
+     "y": 8.2,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 3.65,
+     "y": 8.2,
+     "det": "window",
+     "ok": true
+    }
+   ],
+   "det": [
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 1,
+     "x": 3.01,
+     "y": 4.12
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 1,
+     "x": 3.01,
+     "y": 2.62
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.92,
+     "x": 1.55,
+     "y": 6.21
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.92,
+     "x": 3.78,
+     "y": 6.21
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.92,
+     "x": 6,
+     "y": 8.19
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 1.1,
+     "y": 8.19
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 3.66,
+     "y": 8.19
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": -0.01,
+     "y": 4.84
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": -0.01,
+     "y": 1.59
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 4.91,
+     "y": 0.01
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 7,
+     "y": 2.8
+    },
+    {
+     "type": "open",
+     "ok": true,
+     "conf": 0.55,
+     "x": 5.94,
+     "y": 6.21
+    }
+   ],
+   "conf": {
+    "overall": 0.96,
+    "walls": 0.98,
+    "rooms": 0.99,
+    "openings": 0.93,
+    "scale": 0.94
+   },
+   "dbg": [
+    [
+     "solid",
+     154,
+     2,
+     1,
+     6,
+     "1/1/1/1/1/1/1/1"
+    ],
+    [
+     "solid",
+     105,
+     2,
+     1,
+     6,
+     "1/1/1/1/1/1/1/1"
+    ],
+    [
+     "solid",
+     65,
+     2,
+     1,
+     6,
+     "1/1/1/1/1/1/1/1"
+    ],
+    [
+     "solid",
+     128,
+     1,
+     1,
+     6,
+     "1/1/1/1/1/1/1/1"
+    ]
+   ]
+  },
+  {
+   "id": "d17",
+   "kind": "空心牆＋家具＋低反差",
+   "set": "dev",
+   "nRooms": 15,
+   "nOps": {
+    "open": 4,
+    "door": 10,
+    "window": 11
+   },
+   "ms": 1019.6000000000931,
+   "ping": 58.725839702218984,
+   "wall": {
+    "tp": 3930,
+    "dp": 4332,
+    "hit": 3613,
+    "tt": 3639
+   },
+   "rooms": [
+    {
+     "name": "客廳",
+     "type": "living",
+     "ok": true,
+     "det": "living",
+     "tok": true,
+     "err": 0.0037493066874664206,
+     "conf": 0.8
+    },
+    {
+     "name": "餐廳",
+     "type": "dining",
+     "ok": true,
+     "det": "dining",
+     "tok": true,
+     "err": 0.02112091833612101,
+     "conf": 0.88
+    },
+    {
+     "name": "廚房",
+     "type": "kitchen",
+     "ok": true,
+     "det": "kitchen",
+     "tok": true,
+     "err": 0.02835778128734156,
+     "conf": 0.99
+    },
+    {
+     "name": "玄關",
+     "type": "entry",
+     "ok": true,
+     "det": "corridor",
+     "tok": false,
+     "err": 0.04877990113418189,
+     "conf": 0.72
+    },
+    {
+     "name": "客浴",
+     "type": "bath",
+     "ok": false,
+     "tok": false,
+     "err": null
+    },
+    {
+     "name": "主臥室",
+     "type": "master",
+     "ok": true,
+     "det": "master",
+     "tok": true,
+     "err": 0.013435764650134517,
+     "conf": 0.99
+    },
+    {
+     "name": "主浴",
+     "type": "bath",
+     "ok": true,
+     "det": "bath",
+     "tok": true,
+     "err": 0.04548563239352116,
+     "conf": 0.99
+    },
+    {
+     "name": "更衣室",
+     "type": "storage",
+     "ok": true,
+     "det": "storage",
+     "tok": true,
+     "err": 0.03596885603161198,
+     "conf": 0.99
+    },
+    {
+     "name": "孝親房",
+     "type": "bedroom",
+     "ok": true,
+     "det": "bedroom",
+     "tok": true,
+     "err": 0.048846553616029714,
+     "conf": 0.99
+    },
+    {
+     "name": "走道",
+     "type": "corridor",
+     "ok": true,
+     "det": "corridor",
+     "tok": true,
+     "err": 0.010150906337639917,
+     "conf": 0.96
+    },
+    {
+     "name": "臥室",
+     "type": "bedroom",
+     "ok": true,
+     "det": "bedroom",
+     "tok": true,
+     "err": 0.09170675687787008,
+     "conf": 0.99
+    },
+    {
+     "name": "浴室",
+     "type": "bath",
+     "ok": true,
+     "det": "bath",
+     "tok": true,
+     "err": 0.04216348907120843,
+     "conf": 0.99
+    },
+    {
+     "name": "臥室",
+     "type": "bedroom",
+     "ok": true,
+     "det": "bedroom",
+     "tok": true,
+     "err": 0.05376381093860091,
+     "conf": 0.99
+    },
+    {
+     "name": "書房",
+     "type": "study",
+     "ok": true,
+     "det": "bedroom",
+     "tok": false,
+     "err": 0.006887783648778235,
+     "conf": 0.99
+    },
+    {
+     "name": "陽台",
+     "type": "balcony",
+     "ok": true,
+     "det": "balcony",
+     "tok": true,
+     "err": 0.02084792933106258,
+     "conf": 0.95
+    }
+   ],
+   "extra": [
+    {
+     "conf": 0.74,
+     "area": 1.955189675941468
+    },
+    {
+     "conf": 0.94,
+     "area": 3.415831375027153
+    }
+   ],
+   "ops": [
+    {
+     "type": "open",
+     "x": 9.4,
+     "y": 5.6,
+     "det": "open",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 11.4,
+     "y": 1.43,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 8.95,
+     "y": 2.4,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 6.72,
+     "y": 3.4,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 11.4,
+     "y": 7.25,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 14.8,
+     "y": 6.4,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 12.4,
+     "y": 6.4,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "open",
+     "x": 5.4,
+     "y": 4.05,
+     "det": "open",
+     "ok": true
+    },
+    {
+     "type": "open",
+     "x": 6.4,
+     "y": 5.6,
+     "det": "open",
+     "ok": true
+    },
+    {
+     "type": "open",
+     "x": 7.4,
+     "y": 4.55,
+     "det": "open",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 4.38,
+     "y": 3.4,
+     "det": null,
+     "ok": false
+    },
+    {
+     "type": "door",
+     "x": 1.43,
+     "y": 3.4,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 2.57,
+     "y": 4.7,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 5.4,
+     "y": 9.03,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 8.5,
+     "y": 11.2,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 13.9,
+     "y": 0,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 16,
+     "y": 1.9,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 16,
+     "y": 8.9,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 13.6,
+     "y": 11.2,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 9.6,
+     "y": 0,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 4,
+     "y": 0,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 1.2,
+     "y": 0,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 0,
+     "y": 6.2,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 0,
+     "y": 9.6,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 16,
+     "y": 4.95,
+     "det": "window",
+     "ok": true
+    }
+   ],
+   "det": [
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.92,
+     "x": 1.43,
+     "y": 3.41
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.92,
+     "x": 14.79,
+     "y": 6.39
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.92,
+     "x": 11.41,
+     "y": 1.43
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.92,
+     "x": 8.96,
+     "y": 2.42
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.92,
+     "x": 11.41,
+     "y": 7.23
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.76,
+     "x": 12.4,
+     "y": 6.39
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 1.21,
+     "y": 0
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 16,
+     "y": 1.89
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 9.61,
+     "y": 0
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 0,
+     "y": 6.2
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 0,
+     "y": 9.61
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 4,
+     "y": 0
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 16,
+     "y": 8.9
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 13.89,
+     "y": 0
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 13.61,
+     "y": 11.2
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.6,
+     "x": 8.5,
+     "y": 11.2
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.59,
+     "x": 6.82,
+     "y": 3.41
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 16,
+     "y": 4.96
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.34,
+     "x": 5.4,
+     "y": 8.68
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.4,
+     "x": 2.58,
+     "y": 4.72
+    },
+    {
+     "type": "open",
+     "ok": true,
+     "conf": 0.55,
+     "x": 7.38,
+     "y": 4.53
+    },
+    {
+     "type": "open",
+     "ok": true,
+     "conf": 0.55,
+     "x": 6.39,
+     "y": 5.58
+    },
+    {
+     "type": "open",
+     "ok": true,
+     "conf": 0.35,
+     "x": 9.39,
+     "y": 5.58
+    },
+    {
+     "type": "open",
+     "ok": false,
+     "conf": 0.35,
+     "x": 6.08,
+     "y": 1.3
+    },
+    {
+     "type": "open",
+     "ok": true,
+     "conf": 0.35,
+     "x": 5.43,
+     "y": 4.13
+    }
+   ],
+   "conf": {
+    "overall": 0.9,
+    "walls": 1,
+    "rooms": 0.93,
+    "openings": 0.77,
+    "scale": 0.95
+   },
+   "dbg": [
+    [
+     "hollow",
+     68,
+     1,
+     0.952,
+     16,
+     "1/1/1/1/1/1/1/0.95"
+    ],
+    [
+     "hatch",
+     65,
+     2,
+     0.422,
+     11,
+     "0.32/1/0.97/1/1/1/1/0.77"
+    ]
+   ]
+  },
+  {
+   "id": "d18",
+   "kind": "開放式＋旋轉 -1.6 度＋陰影",
+   "set": "dev",
+   "nRooms": 9,
+   "nOps": {
+    "open": 2,
+    "door": 7,
+    "window": 9
+   },
+   "ms": 1041,
+   "ping": 42.95500161081256,
+   "wall": {
+    "tp": 2937,
+    "dp": 2937,
+    "hit": 3019,
+    "tt": 3019
+   },
+   "rooms": [
+    {
+     "name": "客餐廳",
+     "type": "livdin",
+     "ok": true,
+     "det": "living",
+     "tok": true,
+     "err": 0.010919070005979518,
+     "conf": 0.98
+    },
+    {
+     "name": "中島廚房",
+     "type": "kitchen",
+     "ok": true,
+     "det": "dining",
+     "tok": false,
+     "err": 0.010164546044991733,
+     "conf": 0.98
+    },
+    {
+     "name": "浴室",
+     "type": "bath",
+     "ok": true,
+     "det": "bath",
+     "tok": true,
+     "err": 0.039457026204523515,
+     "conf": 0.99
+    },
+    {
+     "name": "走道",
+     "type": "corridor",
+     "ok": true,
+     "det": "corridor",
+     "tok": true,
+     "err": 0.024265653330011235,
+     "conf": 0.55
+    },
+    {
+     "name": "臥室",
+     "type": "bedroom",
+     "ok": true,
+     "det": "bedroom",
+     "tok": true,
+     "err": 0.007584571201017355,
+     "conf": 0.99
+    },
+    {
+     "name": "主臥室",
+     "type": "master",
+     "ok": true,
+     "det": "master",
+     "tok": true,
+     "err": 0.0034811151763890938,
+     "conf": 0.99
+    },
+    {
+     "name": "主浴",
+     "type": "bath",
+     "ok": true,
+     "det": "bath",
+     "tok": true,
+     "err": 0.0014072962918919892,
+     "conf": 0.99
+    },
+    {
+     "name": "臥室",
+     "type": "bedroom",
+     "ok": true,
+     "det": "bedroom",
+     "tok": true,
+     "err": 0.010232142647083732,
+     "conf": 0.99
+    },
+    {
+     "name": "書房",
+     "type": "study",
+     "ok": true,
+     "det": "bedroom",
+     "tok": false,
+     "err": 0.009815258486975287,
+     "conf": 0.99
+    }
+   ],
+   "extra": [],
+   "ops": [
+    {
+     "type": "open",
+     "x": 7.4,
+     "y": 1.7,
+     "det": "open",
+     "ok": true
+    },
+    {
+     "type": "open",
+     "x": 7.4,
+     "y": 5.5,
+     "det": "open",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 8.38,
+     "y": 5,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 11.83,
+     "y": 5,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 2.45,
+     "y": 6,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 4.6,
+     "y": 7.38,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 8.22,
+     "y": 6,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 11.83,
+     "y": 6,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 0,
+     "y": 5.1,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 3.4,
+     "y": 0,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 0,
+     "y": 2.4,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 9,
+     "y": 0,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 12.3,
+     "y": 0,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 2.3,
+     "y": 9.8,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 5.6,
+     "y": 9.8,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 8.45,
+     "y": 9.8,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 12,
+     "y": 9.8,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 14,
+     "y": 7.8,
+     "det": "window",
+     "ok": true
+    }
+   ],
+   "det": [
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 1,
+     "x": 11.82,
+     "y": 5
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.92,
+     "x": 8.36,
+     "y": 4.98
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.92,
+     "x": 4.58,
+     "y": 7.37
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.92,
+     "x": 8.24,
+     "y": 6.01
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.92,
+     "x": 11.82,
+     "y": 6.01
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.92,
+     "x": 2.44,
+     "y": 6.02
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.92,
+     "x": -0.01,
+     "y": 5.1
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 5.62,
+     "y": 9.8
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 9.02,
+     "y": -0.01
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 14.01,
+     "y": 7.8
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 8.45,
+     "y": 9.79
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 12.31,
+     "y": -0.02
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 12,
+     "y": 9.79
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": -0.01,
+     "y": 2.42
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 2.3,
+     "y": 9.8
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 3.39,
+     "y": -0.01
+    },
+    {
+     "type": "open",
+     "ok": true,
+     "conf": 0.55,
+     "x": 7.4,
+     "y": 5.5
+    },
+    {
+     "type": "open",
+     "ok": true,
+     "conf": 0.35,
+     "x": 7.4,
+     "y": 1.72
+    }
+   ],
+   "conf": {
+    "overall": 0.94,
+    "walls": 0.97,
+    "rooms": 0.97,
+    "openings": 0.9,
+    "scale": 0.95
+   },
+   "dbg": [
+    [
+     "solid",
+     151,
+     2,
+     1,
+     8,
+     "1/1/1/1/1/1/1/1"
+    ],
+    [
+     "solid",
+     103,
+     2,
+     1,
+     8,
+     "1/1/1/1/1/1/1/1"
+    ],
+    [
+     "solid",
+     64,
+     2,
+     1,
+     8,
+     "1/1/1/1/1/1/1/1"
+    ],
+    [
+     "solid",
+     126,
+     1,
+     1,
+     8,
+     "1/1/1/1/1/1/1/1"
+    ]
+   ]
+  },
+  {
+   "id": "d19",
+   "kind": "無門弧、只有缺口",
+   "set": "dev",
+   "nRooms": 9,
+   "nOps": {
+    "open": 5,
+    "door": 5,
+    "window": 7
+   },
+   "ms": 1257.6999999999534,
+   "ping": 28.24140105905254,
+   "wall": {
+    "tp": 4648,
+    "dp": 4648,
+    "hit": 4156,
+    "tt": 4156
+   },
+   "rooms": [
+    {
+     "name": "客廳",
+     "type": "living",
+     "ok": true,
+     "det": "living",
+     "tok": true,
+     "err": 0.0008954959633905975,
+     "conf": 0.84
+    },
+    {
+     "name": "餐廳",
+     "type": "dining",
+     "ok": true,
+     "det": "dining",
+     "tok": true,
+     "err": 0.002891957572580901,
+     "conf": 0.72
+    },
+    {
+     "name": "廚房",
+     "type": "kitchen",
+     "ok": true,
+     "det": "kitchen",
+     "tok": true,
+     "err": 0.006016063420607431,
+     "conf": 0.99
+    },
+    {
+     "name": "走道",
+     "type": "corridor",
+     "ok": true,
+     "det": "corridor",
+     "tok": true,
+     "err": 0.021756628984251094,
+     "conf": 0.83
+    },
+    {
+     "name": "浴室",
+     "type": "bath",
+     "ok": true,
+     "det": "bath",
+     "tok": true,
+     "err": 0.014402939248177203,
+     "conf": 0.99
+    },
+    {
+     "name": "主臥室",
+     "type": "master",
+     "ok": true,
+     "det": "master",
+     "tok": true,
+     "err": 0.008401426761187672,
+     "conf": 0.99
+    },
+    {
+     "name": "臥室",
+     "type": "bedroom",
+     "ok": true,
+     "det": "bedroom",
+     "tok": true,
+     "err": 0.017036170598850923,
+     "conf": 0.99
+    },
+    {
+     "name": "書房",
+     "type": "study",
+     "ok": true,
+     "det": "bedroom",
+     "tok": false,
+     "err": 0.0025355258429815846,
+     "conf": 0.99
+    },
+    {
+     "name": "玄關",
+     "type": "entry",
+     "ok": true,
+     "det": "entry",
+     "tok": true,
+     "err": 0.031299558060590725,
+     "conf": 0.83
+    }
+   ],
+   "extra": [],
+   "ops": [
+    {
+     "type": "open",
+     "x": 5,
+     "y": 6.65,
+     "det": "open",
+     "ok": true
+    },
+    {
+     "type": "open",
+     "x": 8.4,
+     "y": 6.25,
+     "det": "door",
+     "ok": false
+    },
+    {
+     "type": "open",
+     "x": 6.7,
+     "y": 5.4,
+     "det": "open",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 0.78,
+     "y": 3.6,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 3.82,
+     "y": 3.6,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 6.8,
+     "y": 4.3,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 9.2,
+     "y": 4.3,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "open",
+     "x": 5,
+     "y": 4.83,
+     "det": "open",
+     "ok": true
+    },
+    {
+     "type": "open",
+     "x": 1.1,
+     "y": 8,
+     "det": "open",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 0,
+     "y": 8.67,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 0.9,
+     "y": 0,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 3.7,
+     "y": 0,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 6.8,
+     "y": 0,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 9.5,
+     "y": 0,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 3.7,
+     "y": 8,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 6.8,
+     "y": 8,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 10.8,
+     "y": 6.7,
+     "det": "window",
+     "ok": true
+    }
+   ],
+   "det": [
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.82,
+     "x": 0.91,
+     "y": 0
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.82,
+     "x": 10.8,
+     "y": 6.7
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.82,
+     "x": 6.78,
+     "y": 0
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.82,
+     "x": 9.51,
+     "y": 0
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.82,
+     "x": 6.78,
+     "y": 8.01
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.82,
+     "x": 3.7,
+     "y": 0
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.82,
+     "x": 3.7,
+     "y": 8.01
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.4,
+     "x": 0.78,
+     "y": 3.59
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.4,
+     "x": 6.78,
+     "y": 4.31
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.4,
+     "x": 9.2,
+     "y": 4.31
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.4,
+     "x": 3.81,
+     "y": 3.59
+    },
+    {
+     "type": "door",
+     "ok": false,
+     "conf": 0.4,
+     "x": 8.41,
+     "y": 6.25
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.4,
+     "x": 0,
+     "y": 8.68
+    },
+    {
+     "type": "open",
+     "ok": true,
+     "conf": 0.35,
+     "x": 1.09,
+     "y": 8.01
+    },
+    {
+     "type": "open",
+     "ok": true,
+     "conf": 0.35,
+     "x": 5,
+     "y": 6.65
+    },
+    {
+     "type": "open",
+     "ok": true,
+     "conf": 0.35,
+     "x": 6.72,
+     "y": 5.4
+    },
+    {
+     "type": "open",
+     "ok": true,
+     "conf": 0.35,
+     "x": 5.02,
+     "y": 4.86
+    }
+   ],
+   "conf": {
+    "overall": 0.83,
+    "walls": 0.99,
+    "rooms": 0.91,
+    "openings": 0.56,
+    "scale": 0.5
+   },
+   "dbg": [
+    [
+     "solid",
+     65,
+     2,
+     0.946,
+     9,
+     "1/1/0.99/1/1/1/1/0.95"
+    ],
+    [
+     "solid",
+     128,
+     1,
+     0.946,
+     9,
+     "1/1/0.99/1/1/1/1/0.95"
+    ],
+    [
+     "solid",
+     154,
+     2,
+     0.946,
+     9,
+     "1/1/0.99/1/1/1/1/0.95"
+    ],
+    [
+     "solid",
+     105,
+     2,
+     0.946,
+     9,
+     "1/1/0.99/1/1/1/1/0.95"
+    ]
+   ]
+  },
+  {
+   "id": "d20",
+   "kind": "彩色牆＋填色",
+   "set": "dev",
+   "nRooms": 13,
+   "nOps": {
+    "open": 3,
+    "door": 9,
+    "window": 9
+   },
+   "ms": 913.6000000000931,
+   "ping": 47.020601763272566,
+   "wall": {
+    "tp": 4443,
+    "dp": 4443,
+    "hit": 4254,
+    "tt": 4254
+   },
+   "rooms": [
+    {
+     "name": "客廳",
+     "type": "living",
+     "ok": true,
+     "det": "living",
+     "tok": true,
+     "err": 0.01150342221208371,
+     "conf": 0.7
+    },
+    {
+     "name": "餐廳",
+     "type": "dining",
+     "ok": true,
+     "det": "dining",
+     "tok": true,
+     "err": 0.02627479893048972,
+     "conf": 0.95
+    },
+    {
+     "name": "廚房",
+     "type": "kitchen",
+     "ok": true,
+     "det": "kitchen",
+     "tok": true,
+     "err": 0.027805469581171645,
+     "conf": 0.99
+    },
+    {
+     "name": "玄關",
+     "type": "entry",
+     "ok": true,
+     "det": "entry",
+     "tok": true,
+     "err": 0.0399034720842322,
+     "conf": 0.99
+    },
+    {
+     "name": "走道",
+     "type": "corridor",
+     "ok": true,
+     "det": "corridor",
+     "tok": true,
+     "err": 0.0018334397140044934,
+     "conf": 0.99
+    },
+    {
+     "name": "內走道",
+     "type": "corridor",
+     "ok": true,
+     "det": "corridor",
+     "tok": true,
+     "err": 0.006763188295042223,
+     "conf": 0.99
+    },
+    {
+     "name": "主臥室",
+     "type": "master",
+     "ok": true,
+     "det": "master",
+     "tok": true,
+     "err": 0.006299783386083922,
+     "conf": 0.99
+    },
+    {
+     "name": "主臥浴室",
+     "type": "bath",
+     "ok": true,
+     "det": "bath",
+     "tok": true,
+     "err": 0.004453151490035045,
+     "conf": 0.99
+    },
+    {
+     "name": "更衣室",
+     "type": "storage",
+     "ok": true,
+     "det": "storage",
+     "tok": true,
+     "err": 0.0028704061028967235,
+     "conf": 0.99
+    },
+    {
+     "name": "臥室",
+     "type": "bedroom",
+     "ok": true,
+     "det": "bedroom",
+     "tok": true,
+     "err": 0.0019047306911815882,
+     "conf": 0.99
+    },
+    {
+     "name": "臥室",
+     "type": "bedroom",
+     "ok": true,
+     "det": "bedroom",
+     "tok": true,
+     "err": 0.011941671062829487,
+     "conf": 0.99
+    },
+    {
+     "name": "公用浴室",
+     "type": "bath",
+     "ok": true,
+     "det": "bath",
+     "tok": true,
+     "err": 0.021828565135651755,
+     "conf": 0.99
+    },
+    {
+     "name": "儲藏室",
+     "type": "storage",
+     "ok": true,
+     "det": "bath",
+     "tok": false,
+     "err": 0.035802442776571075,
+     "conf": 0.99
+    }
+   ],
+   "extra": [],
+   "ops": [
+    {
+     "type": "open",
+     "x": 7.2,
+     "y": 2,
+     "det": "open",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 3.2,
+     "y": 1.85,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 5.8,
+     "y": 4,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "open",
+     "x": 6.05,
+     "y": 5.4,
+     "det": "open",
+     "ok": true
+    },
+    {
+     "type": "open",
+     "x": 7.2,
+     "y": 6,
+     "det": "open",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 10.55,
+     "y": 6.6,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 8.6,
+     "y": 7.6,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 8.6,
+     "y": 10.4,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 5.55,
+     "y": 6.6,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 2.55,
+     "y": 6.6,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 3.83,
+     "y": 5.4,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "door",
+     "x": 1.4,
+     "y": 5.4,
+     "det": "door",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 13.2,
+     "y": 2.6,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 10.2,
+     "y": 0,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 5.2,
+     "y": 0,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 1.5,
+     "y": 0,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 0,
+     "y": 1.8,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 10.8,
+     "y": 11.4,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 4.9,
+     "y": 11.4,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 1.7,
+     "y": 11.4,
+     "det": "window",
+     "ok": true
+    },
+    {
+     "type": "window",
+     "x": 13.2,
+     "y": 8.8,
+     "det": "window",
+     "ok": true
+    }
+   ],
+   "det": [
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.92,
+     "x": 8.6,
+     "y": 7.61
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.92,
+     "x": 8.6,
+     "y": 10.4
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.92,
+     "x": 2.57,
+     "y": 6.6
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.92,
+     "x": 3.2,
+     "y": 1.84
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.92,
+     "x": 5.55,
+     "y": 6.6
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.92,
+     "x": 5.78,
+     "y": 4
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.85,
+     "x": 3.81,
+     "y": 5.39
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.84,
+     "x": 10.55,
+     "y": 6.6
+    },
+    {
+     "type": "door",
+     "ok": true,
+     "conf": 0.77,
+     "x": 1.41,
+     "y": 5.39
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 0.02,
+     "y": 1.78
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 1.52,
+     "y": 0.02
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 13.18,
+     "y": 8.79
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 1.7,
+     "y": 11.4
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 4.91,
+     "y": 11.4
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 5.18,
+     "y": 0.02
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 10.81,
+     "y": 11.4
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 10.21,
+     "y": 0.02
+    },
+    {
+     "type": "window",
+     "ok": true,
+     "conf": 0.98,
+     "x": 13.18,
+     "y": 2.6
+    },
+    {
+     "type": "open",
+     "ok": true,
+     "conf": 0.55,
+     "x": 6.05,
+     "y": 5.39
+    },
+    {
+     "type": "open",
+     "ok": true,
+     "conf": 0.55,
+     "x": 7.18,
+     "y": 6
+    },
+    {
+     "type": "open",
+     "ok": true,
+     "conf": 0.35,
+     "x": 7.21,
+     "y": 2.02
+    }
+   ],
+   "conf": {
+    "overall": 0.89,
+    "walls": 0.97,
+    "rooms": 0.92,
+    "openings": 0.87,
+    "scale": 0.92
+   },
+   "dbg": [
+    [
+     "solid",
+     95,
+     2,
+     1,
+     13,
+     "1/1/1/1/1/1/1/1"
+    ],
+    [
+     "solid",
+     65,
+     2,
+     0.908,
+     12,
+     "0.89/1/1/0.93/1/1/1/1"
+    ],
+    [
+     "solid",
+     79,
+     1,
+     0.879,
+     13,
+     "1/1/1/0.94/1/1/1/0.91"
+    ],
+    [
+     "solid",
+     40,
+     2,
+     0.798,
+     12,
+     "0.89/1/1/0.72/1/1/1/1"
+    ]
+   ]
+  }
+ ]
+}
