@@ -1,4 +1,4 @@
-# Simon HC Interior Studio B6.0（正式版 /interior/，2026-12-23 上線）
+# Simon HC Interior Studio B6.0（2026-12-23 上線，已由 B6.5 取代；備份 /interior-b60/）
 
 程式在 `public/interior/`。B5.0 備份在 `public/interior-b50/`；開發前的回復節點：commit 9349a484。
 

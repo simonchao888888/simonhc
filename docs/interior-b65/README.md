@@ -1,6 +1,6 @@
-# Simon HC Interior Studio B6.5（測試版，尚未上線）
+# Simon HC Interior Studio B6.5（正式版 /interior/，2026-12-23 上線）
 
-正式站仍是 B6.0（`b61/`），說明見 `docs/interior-b60/README.md`；沒寫到的部分沿用該文件。
+前一版 B6.0（`b61/`）的說明見 `docs/interior-b60/README.md`；沒寫到的部分沿用該文件。
 
 ## 結構差異
 - 程式 `public/interior/b65/`；圖片 `thumbs65/`、`shots65/`；模型沿用 `models60/`，新增 `fridge65.bin`、`outdoor_set65.bin`。
@@ -21,6 +21,6 @@
 - `detect/real.cjs <資料夾>`：真實圖評測。在網站修正好格局 → 我的設計 → 匯出，把 .json 放進資料夾即可計分。**客戶圖不得放進程式庫。**
 
 ## 上線與回復
-上線＝合併到 main。回復：`public/interior/index.html` 換回載入 `b61/`（B6.0 的程式、圖片、模型都還在原處），或還原該次合併。`/interior-b60/` 是 B6.0 備份入口（noindex）。
+2026-12-23 依 Simon 指示上線。回復：`public/interior/index.html` 換回載入 `b61/`（B6.0 的程式、圖片、模型都還在原處），或還原該次合併。`/interior-b60/` 是 B6.0 備份入口（noindex）。
 
 素材授權同 B6.0；新增的冰箱與陽台桌椅為自製。
