@@ -37,10 +37,11 @@ function draw(src, w, h, k, rot = 0) {
    影片、濾鏡、推近、暗角、顆粒一次算完，標題、字幕、圖案各自一張貼圖疊上去，成品就是這張 WebGL 畫布，直接交給編碼器。
    為什麼：Safari 把一般畫布轉成影格時，會把整張畫面搬回處理器再轉一次；WebGL 畫布只在顯示卡裡複製。貼圖內容沒變就不重傳 */
 const V2 = 'attribute vec2 p;uniform vec4 r;uniform vec2 z;varying vec2 v;varying vec2 o;void main(){o=r.xy+p*r.zw;v=p;gl_Position=vec4(o.x/z.x*2.-1.,1.-o.y/z.y*2.,0.,1.);}';
-const F_VID = 'precision highp float;varying vec2 v;varying vec2 o;uniform sampler2D t;uniform sampler2D n;uniform vec3 m0;uniform vec3 m1;uniform vec4 k;uniform vec4 w;uniform vec4 a;uniform vec4 b;uniform vec4 f;uniform vec4 g;uniform vec2 h;'
+const F_VID = 'precision highp float;varying vec2 v;varying vec2 o;uniform sampler2D t;uniform sampler2D n;uniform vec3 m0;uniform vec3 m1;uniform vec4 k;uniform vec4 w;uniform vec4 a;uniform vec4 b;uniform vec4 f;uniform vec4 g;uniform vec2 h;uniform vec2 d;'
+  + 'vec3 tx(vec2 c){vec3 q=vec3(c,1.);return texture2D(t,vec2(dot(q,m0),dot(q,m1))).rgb;}' // 顯示位置 → 原始畫面的位置
   + 'float D(float x){return x<=.25?((16.*x-12.)*x+4.)*x:sqrt(x);}'
   + 'vec3 soft(vec3 c,vec4 s){vec3 d=vec3(D(c.r),D(c.g),D(c.b));return mix(c,mix(c-(1.-2.*s.rgb)*c*(1.-c),c+(2.*s.rgb-1.)*(d-c),step(.5,s.rgb)),s.a);}'
-  + 'void main(){vec3 q=vec3(v,1.);vec3 x=texture2D(t,vec2(dot(q,m0),dot(q,m1))).rgb;'
+  + 'void main(){vec3 x=d.x>0.?(tx(v+d)+tx(v-d)+tx(v+vec2(d.x,-d.y))+tx(v+vec2(-d.x,d.y)))*.25:tx(v);' // 縮小時取四點平均，斜線和文字才不會有鋸齒
   + 'x=clamp((min(x*k.x,vec3(w.w))-.5)*k.y+.5,0.,1.);float l=dot(x,w.rgb);x=clamp(l+(x-l)*k.z,0.,1.);' // 亮度、對比、飽和度
   + 'if(k.w>0.){vec3 y=vec3(dot(x,vec3(.393,.769,.189)),dot(x,vec3(.349,.686,.168)),dot(x,vec3(.272,.534,.131)));x=clamp(x+(y-x)*k.w,0.,1.);}' // 復古
   + 'if(a.a>0.)x=soft(x,a);if(b.a>0.)x=soft(x,b);x=mix(x,vec3(1.),f.x);' // 色調、色溫、閃白
@@ -68,7 +69,7 @@ function build() {
   const pg = (fs, names) => { const p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, V2)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, fs)); gl.bindAttribLocation(p, 0, 'p'); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error('link'); const u = { r: 0, z: 0 }; for (const n of ['r', 'z', ...names]) u[n] = gl.getUniformLocation(p, n); return { p, u }; };
   const tx = (wrap = gl.CLAMP_TO_EDGE) => { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); for (const [a, b] of [[gl.TEXTURE_WRAP_S, wrap], [gl.TEXTURE_WRAP_T, wrap], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, a, b); return t; };
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-  const V = pg(F_VID, ['t', 'n', 'm0', 'm1', 'k', 'w', 'a', 'b', 'f', 'g', 'h']), L = pg(F_LAY, ['t', 'a']), B = pg(F_BOX, ['c', 'e']); gl.useProgram(V.p); gl.uniform1i(V.u.t, 0); gl.uniform1i(V.u.n, 1); gl.useProgram(L.p); gl.uniform1i(L.u.t, 0);
+  const V = pg(F_VID, ['t', 'n', 'm0', 'm1', 'k', 'w', 'a', 'b', 'f', 'g', 'h', 'd']), L = pg(F_LAY, ['t', 'a']), B = pg(F_BOX, ['c', 'e']); gl.useProgram(V.p); gl.uniform1i(V.u.t, 0); gl.uniform1i(V.u.n, 1); gl.useProgram(L.p); gl.uniform1i(L.u.t, 0);
   gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
   const vt = tx(), ft = tx(), lay = new Map(); let nt = null, cur = null, W = 0, H = 0, sc = null, up = 0;
   const use = (P) => { if (cur !== P) { gl.useProgram(P.p); cur = P; } return P.u; }, put = (P, x, y, w, h) => { gl.uniform4f(P.u.r, x, y, w, h); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); };
@@ -81,12 +82,12 @@ function build() {
     lost: () => gl.isContextLost(),
     // 開始一次匯出：設定尺寸、忘掉上一次的貼圖
     start(w, h) { W = w; H = h; cv.width = w; cv.height = h; gl.viewport(0, 0, w, h); for (const P of [V, L, B]) { gl.useProgram(P.p); gl.uniform2f(P.u.z, w, h); } cur = null; lay.forEach((l) => { l.key = null; }); sc = null; up = 0; me.hit = false; return me; },
-    /* 影片。c：{ k: [亮度, 對比, 飽和度, 復古], css, a, b 色調與色溫 [r,g,b,a], flash, vig, u 短邊, grain 顆粒圖, gx, gy } */
+    /* 影片。c：{ k: [亮度, 對比, 飽和度, 復古], css, a, b 色調與色溫 [r,g,b,a], flash, vig, u 短邊, grain 顆粒圖, gx, gy, sw, sh 原始畫面的寬高 } */
     video(src, rot, x, y, w, h, c) {
       const u = use(V), m = ROT[rot] || ROT[0], Z = [0, 0, 0, 0]; gl.disable(gl.BLEND); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); send(vt, src); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
       if (c.grain) { gl.activeTexture(gl.TEXTURE1); if (!nt) { nt = tx(gl.REPEAT); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c.grain); } else gl.bindTexture(gl.TEXTURE_2D, nt); gl.activeTexture(gl.TEXTURE0); }
       gl.uniform3fv(u.m0, m[0]); gl.uniform3fv(u.m1, m[1]); gl.uniform4fv(u.k, c.k); gl.uniform4fv(u.w, c.css ? [.213, .715, .072, 1] : [.299, .587, .114, 99]); gl.uniform4fv(u.a, c.a || Z); gl.uniform4fv(u.b, c.b || Z);
-      gl.uniform4f(u.f, c.flash || 0, c.vig ? .6 : 0, c.grain ? .13 : 0, 0); gl.uniform4f(u.g, W / 2, H / 2, c.u * .35, Math.hypot(W, H) / 2); gl.uniform2f(u.h, c.gx || 0, c.gy || 0); put(V, x, y, w, h); gl.enable(gl.BLEND);
+      gl.uniform4f(u.f, c.flash || 0, c.vig ? .6 : 0, c.grain ? .13 : 0, 0); gl.uniform4f(u.g, W / 2, H / 2, c.u * .35, Math.hypot(W, H) / 2); gl.uniform2f(u.h, c.gx || 0, c.gy || 0); const sw = rot % 180 ? c.sh : c.sw, dn = sw > w * 1.2; gl.uniform2f(u.d, dn ? .25 / w : 0, dn ? .25 / h : 0); put(V, x, y, w, h); gl.enable(gl.BLEND);
     },
     // 固定範圍的圖層（y0～y1）：key 沒變就沿用上次的貼圖
     layer(name, key, y0, y1, draw, a = 1) {

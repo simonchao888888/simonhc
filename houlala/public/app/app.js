@@ -659,7 +659,7 @@ const canGX = (T) => !!cv._gx && !S.fx.rgb && !((S.fx.sparkle || S.fx.hearts) &&
 function gxVideo(gx, ot, x, y, w, h) {
   const f = FILTERS[S.filter] || FILTERS.none, a = S.adj, c = { k: [(f.b || 1) * a.b, (f.c || 1) * a.c, (f.s ?? 1) * a.s, f.sep || 0], css: FILTER_OK, u: Math.min(cv.width, cv.height), vig: S.fx.vignette, flash: S.fx.flash ? flashA(ot) : 0 };
   if (f.tint) c.a = HLGL.rgba(f.tint); if (a.t) c.b = HLGL.rgba(tempTint(a.t)); if (S.fx.grain) { c.grain = grain(); c.gx = Math.random() * 256; c.gy = Math.random() * 256; }
-  gx.video(frameOverride.img, frameOverride.rot, x, y, w, h, c);
+  const im = frameOverride.img; c.sw = im.displayWidth || im.width; c.sh = im.displayHeight || im.height; gx.video(im, frameOverride.rot, x, y, w, h, c);
 }
 const flashA = (ot) => { const ph = beatPhase(ot); return ph < .12 ? (.12 - ph) / .12 * .35 : 0; };
 function render() {
@@ -2053,15 +2053,15 @@ function sameGX(g) {
   const small = (src, o) => { const c = (o ||= Object.assign(document.createElement('canvas'), { width: 36, height: 64 })).getContext('2d', { willReadFrequently: true }); c.drawImage(src, 0, 0, 36, 64); return [o, c.getImageData(0, 0, 36, 64).data]; };
   let a, b, d = 0; [chkA, a] = small(g.canvas, chkA); cv._gx = null; GX = null; try { lastWorkKey = ''; render(); [chkB, b] = small(cv, chkB); } finally { cv._gx = g; }
   for (let i = 0; i < a.length; i += 4) d += Math.abs(a[i] - b[i]) + Math.abs(a[i + 1] - b[i + 1]) + Math.abs(a[i + 2] - b[i + 2]); d /= a.length * .75; g.diff = Math.max(g.diff || 0, d);
-  if (d > 9 || g.lost()) throw Object.assign(new Error(`顯示卡合成的畫面和原本不一致（差 ${d.toFixed(1)}）`), { retry: 'gl' });
+  if (d > 9 || g.lost()) throw Object.assign(new Error(`顯示卡合成的畫面和原本不一致（差 ${d.toFixed(1)}）`), { retry: 'gl', bad: !g.lost() });
 }
 const HLVD_OF = (c) => clipReg.get(c.id)?.vd || clips.find((x) => x.url === c.url && x.vd)?.vd || null;
-// 執行到成功為止：內建聲音編碼器失敗 → 換備援編碼器；檔案空間不足 → 改放記憶體。各重試一次
+// 執行到成功為止：內建聲音編碼器失敗 → 換備援編碼器；檔案空間不足 → 改放記憶體；顯示卡合成出問題 → 改用一般畫布（畫面不對，或中斷過兩次，這台裝置之後就不再用）。各重試一次
 async function exportJob(q, opt = {}) {
   if (benching) await benching; // 量速度的試跑還沒結束（最多幾秒），等它做完
   if (job && job.state === 'run') { if (job.sig === exportSig() && job.q === q) { job.bg = job.bg && !!opt.bg; return job.done; } job.cancel(); await job.done; }
   if (opt.bg) lsSet('hl:bgexp', 'run'); let j;
-  for (let k = 0; k < 4; k++) { j = job = startJob(q, opt); jobEvt(j); await j.done; if (j.state !== 'fail' || !j.error?.retry) break; if (j.error.retry === 'mem') opt = { ...opt, mem: true }; if (j.error.retry === 'gl') { lsSet('hl:gx', 'no'); lsSet('hl:path', 'd'); opt = { ...opt, path: 'd' }; } }
+  for (let k = 0; k < 4; k++) { j = job = startJob(q, opt); jobEvt(j); await j.done; if (j.state !== 'fail' || !j.error?.retry) break; if (j.error.retry === 'mem') opt = { ...opt, mem: true }; if (j.error.retry === 'gl') { const n = (+lsGet('hl:gxlost') || 0) + 1; lsSet('hl:gxlost', n); if (j.error.bad || n > 1) { lsSet('hl:gx', 'no'); lsSet('hl:path', 'd'); } opt = { ...opt, path: 'd' }; } }
   if (lsGet('hl:bgexp') === 'run') lsSet('hl:bgexp', null);
   if (j.state === 'done') sweepExports(j.file); return j;
 }
