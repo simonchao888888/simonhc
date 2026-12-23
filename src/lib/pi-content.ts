@@ -2,7 +2,7 @@
 // 所有輸出皆標示為草稿；必須經 Simon 審核後才可發布，系統不會自動發文。
 import { fmtMoney, fmtPct, perMillion } from './pi-calc.mjs';
 
-const pct = (v: number | null | undefined) => (v == null ? '待查證' : fmtPct(v));
+const pct = (v: number | null | undefined) => (v == null ? '不適用（主要投入不是本金）' : fmtPct(v));
 
 export function drafts(e: any, m: any, src: Record<string, any>) {
   const pm = perMillion(e, m);

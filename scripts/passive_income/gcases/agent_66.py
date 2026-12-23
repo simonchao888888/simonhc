@@ -1,0 +1,80 @@
+"""研究代理人 66：數位內容、授權與股權七頁補台灣案例（委託經營、網域爭議、私募股權、電子書、設計素材、簡報模板）。2026-12-23 查證。"""
+from global_cases import C, M
+D = '2026-12-23'
+
+_BREAKFAST = 'https://www.money101.com.tw/blog/%E5%89%B5%E6%A5%AD%E5%8A%A0%E7%9B%9F%E6%97%A9%E9%A4%90%E5%BA%97-qburger%E3%80%81%E9%BA%A5%E5%91%B3%E7%99%BB%E3%80%81%E6%8B%89%E4%BA%9E%E3%80%81%E7%BE%8E%E8%80%8C%E7%BE%8E%E3%80%81%E5%BC%98%E7%88%BA'
+
+SOURCES = {
+ 'a66-bjes-pool-2026': dict(t='臺北市中山區濱江國小：室內溫水游泳池委託經營契約稿（115 年 5 月）', u='https://www.bjes.tp.edu.tw/uploads/news/2026/05/2305_1mhtszfd.pdf', g='A',
+     note='委託期間 5 年；固定權利金每年 41 萬元；變動權利金：營業收入 800 萬元以下部分 0.5%、超過部分 1%；履約保證金 60 萬元；權利金或地租逾期超過 4 個月可不經催告終止；期滿 60 日內完成歸還，逾期每日罰 2 萬元；樓地板約 1,169.82 平方公尺；簽約日期空白，是契約稿'),
+ 'a66-chc-changnan-ot': dict(t='彰化縣彰南國民運動中心 OT 案投資契約草案（公告版，114/09/18）', u='https://newboe.chc.edu.tw/download/1140918_%E5%BD%B0%E5%8D%97_%E6%8A%95%E8%B3%87%E5%A5%91%E7%B4%84%E8%8D%89%E6%A1%88_%E5%85%AC%E5%91%8A%E7%89%88.pdf/71483', g='A',
+     note='營運 10 年；固定權利金由廠商報價、每年不得低於 150 萬元；變動權利金：年營收 3,000 萬元以下 2%、3,000~4,000 萬元 3%、4,000~5,000 萬元 5%、超過 5,000 萬元 7%；履約保證金 1,500 萬元；連續兩年績效低於 70 分可終止；屬草案，未載明得標金額'),
+ 'a66-twnic-drp-2008': dict(t='TWNIC：網域名稱爭議處理研究報告（含 2001~2008 年決定統計）', u='https://www.twnic.tw/file/report9811a.pdf', g='A',
+     note='2001~2008 年兩家處理機構作成 110 件決定：移轉給申訴人 72 件、駁回 18 件、程序終止 11 件、取消註冊 9 件；2008 年受理 25 件。只讀到全文前三分之二，沒有讀到各案開價'),
+ 'a66-yahoo-cathay-pe': dict(t='Yahoo 股市：國泰世華銀攜手第一金投信、維梧資本推生技私募股權基金（2025/02/06）', u='https://tw.stock.yahoo.com/news/%E5%9C%8B%E6%B3%B0%E4%B8%96%E8%8F%AF%E9%8A%80%E6%94%9C%E6%89%8B%E7%AC%AC-%E9%87%91%E6%8A%95%E4%BF%A1-%E7%B6%AD%E6%A2%A7%E8%B3%87%E6%9C%AC-%E6%8E%A8%E8%87%BA%E7%81%A3%E9%A6%96%E6%AA%94%E7%94%9F%E6%8A%80%E7%A7%81%E5%8B%9F%E8%82%A1%E6%AC%8A%E5%9F%BA%E9%87%91-035914046.html', g='B',
+     note='報導稱是 2023 年放寬後首檔依規定申報成立的生技私募股權基金；有限合夥架構；專業投資人可透過國泰世華信託平台投資；沒有寫募集金額、最低申購額、年期與費用'),
+ 'a66-wantrich-kgi-pe': dict(t='旺得富：凱基證券與中華開發資本推境外私募股權基金（2025/07/25）', u='https://wantrich.chinatimes.com/news/20250725900322-420101', g='B',
+     note='有限合夥架構、設計年期 6 年，提供給台灣高資產客戶；策略含成長型投資、併購與槓桿收購；沒有寫最低申購額、費用、贖回條件與基金規模'),
+ 'a66-wantrich-pchome-ebook': dict(t='旺得富：PChome 24h 購物 2025 年電子書銷售榜（2025/12/22）', u='https://wantrich.chinatimes.com/news/20251222900410-420501', g='B',
+     note='平台公布 2025 年電子書銷售年增 30%，電子書占書籍類上架商品超過八成；熱銷以文學小說、心理勵志與哲學類為主；沒有寫銷售金額與作者收入'),
+ 'a66-gumroad-xiaobai': dict(t='Gumroad：It’s小白 簡報模板商品頁', u='https://itsxiaobai.gumroad.com/l/itsxiaobai-first-presentation-template', g='C',
+     note='繁體中文簡報模板，以新台幣標價、最低 50 元起；含 odp、ppt、pptx 三種檔案；頁面沒有銷售份數、評分，也沒有寫明作者所在地'),
+ 'a66-money101-breakfast': dict(t='Money101：早餐店加盟金與資金比較（2026/03/03 更新）', u=_BREAKFAST, g='C',
+     note='第三方整理：巨林美而美免加盟金、權利金 4,500（頁面沒有寫是每月還是其他期間）、準備資金 40 萬元起；晨間廚房與拉亞免加盟金、免權利金，準備資金 119 萬、168 萬元起；麥味登 138 萬元起；Q Burger 加盟金一年約 10 萬元、一次簽約 3 年、準備資金 250 萬元起、暫不開放'),
+}
+
+CASES = [
+ C(case_id='a66-tw-binjiang-pool-om', entry_id='operating-rights-licensing', case_name='濱江國小泳池委外：每年固定 41 萬元，再抽營收 0.5%~1%', country='TW', city='台北', operator_name='臺北市中山區濱江國民小學（委託機關）', operator_type='公立學校',
+   business_model='學校保有場館，把泳池交給廠商經營 5 年，收固定加變動權利金', asset_type='室內溫水游泳池', asset_count='1 座（樓地板約 1,169.82 平方公尺）', reporting_period='115 年 5 月契約稿', original_currency='TWD', accessed_at=D,
+   source_date='2026-05', source_type='委託經營契約稿', evidence_type='J', source='a66-bjes-pool-2026', metrics=[],
+   calculation_method='假設廠商年營收 800 萬元：變動權利金 8,000,000 × 0.5%＝40,000 元，加固定 410,000 元，共 450,000 元，占營收約 5.6%。800 萬元是假設，不是實際營收。',
+   case_limitations='文件的簽約日是空白，只能當契約條件，不能證明已收到這筆錢；公有場館另有政策目的與回饋義務，不等於民間店面的行情。',
+   taiwan_applicability='台灣已有成熟市場', taiwan_notes='可以參考契約怎麼寫：保證金 60 萬元、逾期 4 個月可終止、期滿 60 日內歸還。金額要依自己的場地重算。'),
+ C(case_id='a66-tw-changnan-sports-ot', entry_id='operating-rights-licensing', case_name='彰南運動中心 OT：固定權利金每年至少 150 萬元，營收越高抽越多', country='TW', city='彰化', operator_name='彰化縣政府（主辦機關）', operator_type='政府機關',
+   business_model='縣府提供場館，民間整修與營運 10 年，按固定金額加級距比例繳權利金，期滿歸還', asset_type='國民運動中心', asset_count='1 座', reporting_period='114 年 9 月公告版草案', original_currency='TWD', accessed_at=D,
+   source_date='2025-09-18', source_type='投資契約草案', evidence_type='J', source='a66-chc-changnan-ot', metrics=[],
+   calculation_method='假設年營收 4,500 萬元：3,000 萬 × 2%＋1,000 萬 × 3%＋500 萬 × 5%＝60 萬＋30 萬＋25 萬＝115 萬元；加固定下限 150 萬元，共 265 萬元，占營收約 5.9%。營收是假設。',
+   case_limitations='這是草案的下限與級距，不是得標結果；沒有實際營收與利潤。履約保證金 1,500 萬元由廠商提供，不是縣府收入。',
+   taiwan_applicability='台灣已有成熟市場', taiwan_notes='級距式抽成可以借用到自己的場地，但比例要看經營者負擔得起多少，不能直接照抄公有案件。'),
+ C(case_id='a66-tw-twnic-drp-2001-2008', entry_id='domain-leasing', case_name='.tw 網域爭議 110 件決定：約 74% 被移轉或取消', country='TW', operator_name='TWNIC（委託處理機構統計）', operator_type='網域註冊管理機構',
+   business_model='商標權人對 .tw 註冊人提出申訴，專家小組決定移轉、取消或駁回', asset_type='.tw 網域名稱', asset_count='110 件決定', reporting_period='2001~2008 年', original_currency='TWD', accessed_at=D,
+   source_date='2008', source_type='TWNIC 研究報告', evidence_type='D', source='a66-twnic-drp-2008', src2='p15-twnic-drp-qa', metrics=[],
+   calculation_method='72＋18＋11＋9＝110 件；移轉 72 件加取消 9 件＝81 件，81÷110 約 74%；駁回 18 件約 16%。',
+   case_limitations='這是被申訴的案件，不是全部 .tw 網域的失敗率；資料只到 2008 年，也只讀到報告前三分之二。沒有查到台灣網域出租的成交金額。',
+   taiwan_applicability='台灣已有市場但規模有限', taiwan_notes='囤積近似他人商標的名稱來出租，可能連網域都保不住；申訴處理費 1~5 個網域一位專家 6 萬元。'),
+ C(case_id='a66-tw-cathay-bio-pe-2025', entry_id='private-equity', case_name='國泰世華代銷生技私募股權基金：限專業投資人，沒有公布最低金額', country='TW', operator_name='國泰世華銀行、第一金投信、維梧資本', operator_type='銀行與資產管理公司',
+   business_model='投信與創投合作推出有限合夥型私募股權基金，銀行以信託平台賣給專業投資人', asset_type='生技公司股權', asset_count='1 檔', reporting_period='2025 年 2 月', original_currency='TWD', accessed_at=D,
+   source_date='2025-02-06', source_type='產品新聞報導', evidence_type='F', source='a66-yahoo-cathay-pe', src2='a66-wantrich-kgi-pe', metrics=[],
+   calculation_method='只記錄產品架構與投資人資格。對照 2025 年 7 月凱基證券的另一檔境外基金，設計年期 6 年。兩篇都沒有報酬數字，本站不推算。',
+   case_limitations='內容多半來自推出產品的業者；沒有募集金額、費用、最低申購額，也還沒有出場成績。凱基那檔是另一個產品，不能混用條件。',
+   taiwan_applicability='存在重大法規限制', taiwan_notes='一般投資人不能買。符合專業投資人資格的人，也要先看基金契約的年期、分次繳款與費用。'),
+ C(case_id='a66-tw-pchome-ebook-2025', entry_id='e-book', case_name='PChome 24h：2025 年電子書銷售年增 30%', country='TW', operator_name='PChome 24h 購物', operator_type='電商平台',
+   business_model='平台銷售電子書檔案與閱讀器，讀者付款後下載閱讀', asset_type='電子書', reporting_period='2025 年', original_currency='TWD', accessed_at=D,
+   source_date='2025-12-22', source_type='平台銷售榜（媒體報導）', evidence_type='E', source='a66-wantrich-pchome-ebook', metrics=[],
+   calculation_method='直接採用平台公布的年增率 30%。沒有公布銷售金額，本站不推算市場規模或作者收入。',
+   case_limitations='這是平台整體電子書成長，熱銷集中在文學小說與心理勵志；不代表自出版作者也同樣多賣，更不能套到試算表或模板。',
+   taiwan_applicability='台灣已有成熟市場', taiwan_notes='平台上買電子書的人變多，但新作者仍要自己找讀者；平台成長不等於個人收入。'),
+ C(case_id='a66-tw-taicca-image-2024', entry_id='design-assets', case_name='台灣原創圖像產業 2024 年營業額 11.31 億元，年減 5.2%', country='TW', operator_name='文化內容策進院（調查機關）', operator_type='行政法人',
+   business_model='圖像與角色創作者靠授權商品、銷售分潤與接案取得收入', asset_type='原創圖像與角色', asset_count='有效業者 195 家', reporting_period='2024 年', original_currency='TWD', accessed_at=D,
+   source_date='2024', source_type='政府委託產業調查', evidence_type='D', source='a31-moc-image-2024', metrics=[],
+   calculation_method='圖像／角色授權商品與銷售分潤占營收 36.87%：11.31 億 × 36.87%＝約 4.17 億元（本站換算）。業者含境外 11 家，因此不計算每家平均。',
+   case_limitations='統計對象是有登記的圖像與角色業者，不是素材平台的個人投稿者；2024 年有 8 家歇業。不能推算一張圖能賺多少。',
+   taiwan_applicability='台灣已有市場但規模有限', taiwan_notes='國內授權占授權收入 86.35%，先做台灣客戶看得懂的角色與圖示，再考慮國際素材平台。'),
+ C(case_id='a66-tw-gumroad-xiaobai-slide', entry_id='slide-templates', case_name='中文簡報模板在 Gumroad 標價 50 元起', country='TW', operator_name='It’s小白', operator_type='個人創作者',
+   business_model='把簡報做成 odp、ppt、pptx 檔，讓買家自行付款下載', asset_type='簡報模板', asset_count='1 項商品', reporting_period='2026 年 12 月查閱', original_currency='TWD', accessed_at=D,
+   source_date='2026-11-26', source_type='公開商品頁', evidence_type='F', source='a66-gumroad-xiaobai', src2='a04-gumroad-fees', metrics=[],
+   calculation_method='賣 50 元時，平台與刷卡比例費 12.9% 約 6.45 元，加每筆固定費 0.80 美元 × 33.008＝約 26.41 元，共約 32.86 元，賣家約剩 17.14 元。',
+   case_limitations='這是標價，不是成交；頁面沒有份數與收入，也沒有寫作者所在地。因為使用繁體中文並以新台幣標價，才列為台灣市場商品。',
+   taiwan_applicability='台灣已有市場但規模有限', taiwan_notes='低單價商品會被每筆固定費吃掉一大半；定價太低時，改用按比例收費的平台或包成整組賣。'),
+]
+
+_N = '本輪只補台灣，國際比較沿用站內既有案例。'
+SEARCH_LOG = {
+ 'operating-rights-licensing': dict(markets=['TW'], queries=['委託經營 權利金 決標 每年固定權利金 營業額 變動權利金 OT案 簽約 2026 元 契約期間 年'], date=D, found=True, note='讀到濱江國小泳池與彰南運動中心契約文件；台中西屯區與台中巨蛋契約無法讀取。' + _N),
+ 'domain-leasing': dict(markets=['TW'], queries=['TWNIC 網域名稱 .tw 註冊費 年費 800元 .idv.tw 400元 受理註冊機構 價格 .com', '.tw 網域名稱 爭議 專家小組決定書 出售 網域 價格 元 註冊人 惡意 移轉 台灣 案例 高價 賣網域'], date=D, found=True, note='查到 .tw 牌價與爭議統計；台灣網域出租或租購成交價沒有查到。' + _N),
+ 'private-equity': dict(markets=['TW'], queries=['私募股權基金 台灣 募集 總額 檔數 投信 券商 PE 基金 2026 億元 投信投顧公會 國家發展委員會 輔導 私募股權基金 投資案', '私募股權基金 個人投資人 最低申購金額 台灣 券商 私募股權基金 募集 億元 凱基 OR 國泰 OR 富邦 OR 中信 有限合夥 專業投資人 門檻'], date=D, found=True, note='查到兩檔產品的資格與架構；最低申購額、費用與報酬都沒有公布。' + _N),
+ 'spreadsheet-templates': dict(markets=['TW'], queries=['Portaly 數位商品 創作者 台灣 銷售額 模板 電子書 平均 收入 統計 2025', 'Etsy 支援國家 Etsy Payments eligible countries sellers Taiwan not available open a shop'], date=D, found=False, note='查到 Etsy 收款國家名單沒有台灣；台灣個人模板賣家的銷量與收入沒有查到。PChome 電子書成長率改列在電子書頁。' + _N),
+ 'design-assets': dict(markets=['TW'], queries=['台灣 圖庫 設計素材 創作者 分潤 收入 授權 平台 Shutterstock 台灣 攝影師 月入 圖庫 投稿'], date=D, found=True, note='三篇中文文章都沒有台灣投稿者的實際張數與收入，改用文策院產業統計。' + _N),
+ 'slide-templates': dict(markets=['TW'], queries=['台灣 簡報模板 販售 銷售 收入 創作者 套 元 累計 簡報 賣模板 心得'], date=D, found=True, note='只查到一項新台幣標價，沒有銷售份數與收入。' + _N),
+ 'ai-prompt-packs': dict(markets=['TW'], queries=['台灣 賣 AI 提示詞 prompt 包 售價 元 創作者 銷售 份 ChatGPT 指令包 數位商品'], date=D, found=False, note='查到一份鎖定台灣業務人員的提示詞商品，標價 19 美元，但賣家所在地與銷量都沒有寫，因此不列為台灣案例。' + _N),
+}

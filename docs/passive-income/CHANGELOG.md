@@ -1,5 +1,29 @@
 # CHANGELOG
 
+## 2026-12-23 11:45 全站缺口補實（業主要求：把不足的地方全部補足並驗證）
+- 先重新盤點：檢查程式顯示全過，但頁面其實缺很多。210 頁的「退出機制」都是「待查證」、173 頁沒有收益試算、158 個模式沒有最低資金、約 70 個模式沒有台灣案例，172 頁因「資料不足」不給搜尋引擎收錄。
+- 結果（前 → 後）：
+  - 退出機制 0 → 210 頁；收益試算 37 → 185 頁；最低資金 51 → 155 頁；常見投入資金 53 → 137 頁。
+  - 查證事實 1625 → 1894 筆；來源 1390 → 1529 個；國際案例 593 → 665 筆（其中台灣 169 → 241 筆，有台灣案例的模式 140 → 202 個）。
+  - 「資料不足／待法規確認」173 → 26 頁，其餘開放收錄。頁面字數中位數 8,088 → 約 9,990。
+- 做法：10 位研究代理人分頁補資料（patches/p_63～p_72、gcases/agent_63～72），再由 4 位沒參與撰寫的查核代理人重開這批新來源並重算試算。新做的試算大多含假設，一律 anchored=False、不計分、不進排名；虧損照實呈現。
+- 查核後更正（擇要）：智慧農業誤把補助上限當售價；自助洗衣漏算裝潢攤提（年虧 48,667 → 115,334 元，改列含假設）；社宅包租與公益出租人補保險；高收益債扣違約損失；娃娃機、課程、ETF 出借補漏列成本或高估；露營裝備、音響、工具出租補工時後轉為虧損；P2P 平台費內文與試算不一致。
+- 排名變動：ig-bond-etf、business-development-company、multi-asset-fund、option-income-etf、self-laundry 改列「含假設」，退出正式排名（只算配息沒算價格，或成本靠假設）。
+- 網站計算與顯示：
+  - 內容、軟體、授權、年金等「非資本型」不再顯示沒意義的收益率（原本會出現上百 %）。
+  - 回本期原本把已列折舊的本金扣兩次，已修正。
+  - 選擇權與結構型商品改標「沒觸發虧損時可拿」「不保本」，不再用綠字當年收益。
+  - 稅制英文代號改中文；模擬器支援虧到本金的壓力情境。
+- 修錯：相機、挖土機、遊艇三頁共用同一份更新紀錄，內容互相混入，已修（patches/base.py 套用前先複製）。
+- 檢查程式補強：gen_tasks 把退出機制、「有試算或寫明缺什麼」列為硬門檻，沒有試算列為警示；patches 可用 scenario、exit、missing、faqDrop，並自動驗算。
+- 仍沒有試算的 25 頁（查不到可信單價，頁面有寫缺什麼）：convertible-bond、settlement-lending、short-cover-lending、private-credit、crypto-staking、crypto-lending、defi-yield、validator-node、corporate-dormitory、aircraft-leasing、semiconductor-tool-leasing、server-rental、medical-equipment-leasing、furniture-rental、luxury-bag-rental、self-service-pet-wash、power-bank-kiosk-host、energy-storage、wind-project、energy-performance-contract、orchard-rights、private-company-equity、private-equity、principal-protected-note、dual-currency-investment。
+- 仍沒有台灣案例：digital-products、validator-node、golf-club-rental、luxury-bag-rental、ai-prompt-packs、browser-extension、workflow-licensing（7 天內不重查）。
+- 待人工複核：
+  - 富果 API 價格、Momo 洗衣機價格、01002T 的 Goodinfo 數字沒能重開原文；部分沿用的舊來源只對過站內筆記。
+  - 廠房、商辦、土地的買價與租金多來自不同物件，只能當粗估。
+  - 放款類的稅以扣違約後的淨額估算，可能偏低。
+- 示意圖：全站 209 張已稽核完，本次沒有更換。證交稅修正案總統公布日期、116 年度躉購費率正式公告仍未查到。
+
 ## 2026-12-22 23:41 維護模式（第 10 次）
 - 進度：QA_FAILED 0 → 0、BLOCKED 0 → 0、HUMAN_REVIEW_REQUIRED 209 → 209；資金門檻未知 158 → 158。沒有派子代理重做已補強的頁。
 - 更新 1 頁（post-office-time-savings）：中華郵政 12/22 公告、12/23 起調升儲金利率。一年期定期儲金固定 1.725% → 1.85%、機動 1.685% → 1.81%；存簿 0.83% → 0.91%；500 萬元以上一年期 0.835% → 0.96%。試算毛收入 17,250 → 18,500 元，壓力情境、購買力算例、補充保費門檻（一次領約 108 萬元、按月領約 1,297 萬元）同步重算，加一則問答。

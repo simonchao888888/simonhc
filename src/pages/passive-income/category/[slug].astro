@@ -32,7 +32,7 @@ const jsonld = { '@context': 'https://schema.org', '@type': 'CollectionPage', na
         <a class="icard" href={`${BASE}${e.id}/`}>
           <div class="im"><PiImg im={entryImg(e)} sizes="(max-width: 860px) 100vw, 33vw" /></div>
           <div class="bd"><div class="chiprow"><span class={`pill ${['inv', 'rent', 'op'].includes(e.nature) ? 'gold' : 'fin'}`}>{natureLabel[e.nature]}</span><span class={`st st-${e.status}`}>{e.status}</span></div><h3>{e.name}</h3><p>{e.summary}</p>
-            <div class="metrics"><div><small>經濟淨收益率</small><b>{m.yieldEcon != null ? fmtPct(m.yieldEcon) : '待查證'}</b></div><div><small>最低資金</small><b>{e.minCapital?.v != null ? fmtMoney(e.minCapital.v) : '待查證'}</b></div><div><small>被動程度</small><b>{levels.passivity[e.passivity]}</b></div></div></div>
+            <div class="metrics"><div><small>經濟淨收益率</small><b>{m.yieldEcon != null ? fmtPct(m.yieldEcon) : m.hasScenario ? '不適用' : '資料不足'}</b></div><div><small>最低資金</small><b>{e.minCapital?.v != null ? fmtMoney(e.minCapital.v) : '未揭露'}</b></div><div><small>被動程度</small><b>{levels.passivity[e.passivity]}</b></div></div></div>
         </a>); })}</div>
     </> : <div class="missing" style="margin-top:var(--s4)">這個分類還沒有完成深度研究。下方先提供每個模式的基礎百科（收入原理、成本、風險與資格提示），不以假數字填補。</div>}
 

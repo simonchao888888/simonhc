@@ -1,0 +1,56 @@
+"""研究代理人 65：台灣（TW）補缺案例——遊艇泊位費、豪華車長租判決、電動三輪車管理新制、貨櫃逾期未還判決、航空公司購租機、地面型光電。2026-12-23 查證。
+這裡的來源也供 patches/p_65.py 引用。"""
+from global_cases import C, M
+D = '2026-12-23'
+
+SOURCES = {
+ 'a65-tpev-114-8631': dict(t='臺北地方法院臺北簡易庭 114 年度北簡字第 8631 號判決：跑車長租欠租（2025/11/14）', u='https://judgment.judicial.gov.tw/FILES/TPEV/114%2c%e5%8c%97%e7%b0%a1%2c8631%2c20251114%2c1.pdf', g='A',
+     note='McLaren 570GT 長租 60 期，每月租金 110,600 元、履約保證金 230 萬元；承租人自第 10 期起未繳，2025/7/17 終止；判賠 3,340,807 元並返還車輛，不能返還時賠 400 萬元。沒有寫購車價與實際收回金額'),
+ 'a65-tpev-115-1267': dict(t='臺北地方法院臺北簡易庭 115 年度北簡字第 1267 號判決：租賃小客車欠租（2026/03/31）', u='https://judgment.judicial.gov.tw/FILES/TPEV/115%2c%e5%8c%97%e7%b0%a1%2c1267%2c20260331%2c1.pdf', g='A',
+     note='36 期、每月租金 108,800 元、保證金 138 萬元；原告稱購價 495 萬元、請求時市價 380 萬元；扣保證金後判賠 4,377,003 元。沒有寫車型'),
+ 'a65-ksdv-115-3': dict(t='高雄地方法院 115 年度海商字第 3 號判決：貨櫃逾期未還（2026/03/31）', u='https://judgment.judicial.gov.tw/FILES/KSDV/115%2c%e6%b5%b7%e5%95%86%2c3%2c20260331%2c1.pdf', g='A',
+     note='3 只 40 呎貨櫃逾期 297 日；延滯費 545,626 元、目的港費用 21,502 元、買櫃費 691,653 元（每只 219,572 元另加稅 10,979 元）；判賠 1,257,756 元'),
+ 'a65-technews-tiger': dict(t='科技新報：台灣虎航引進 15 架 A321neo（2025/12/03）', u='https://cdn.technews.tw/2025/12/03/a321neo-new/', g='B',
+     note='11 架租賃，使用權資產約 212.5 億元，2031 年前交機；4 架購買，約 183.7 億元，2035 年前交機。沒有寫出租人、租期與月租'),
+ 'a65-bnext-taya': dict(t='數位時代：大亞攻 76MW 地面型太陽能（2020/04/23）', u='https://www.bnext.com.tw/article/57409/taya-solar-power-low-oil-price-period', g='B',
+     note='台南學甲 76MW 地面型案場，聯貸 32 億元；公司預估 20 年發電營收 90 億元、獲利上看 24 億元。皆為完工前預估'),
+}
+
+CASES = [
+ C(case_id='a65-tw-luxury-car-lease-judgment', entry_id='luxury-car-rental', case_name='McLaren 570GT 長租：月租 11 萬元，第 10 期起收不到錢', country='TW', city='台北', operator_name='車輛租賃業者（判決未在本站列名）', operator_type='租賃公司',
+   business_model='把高價跑車以 60 期長租契約租給公司，收月租並以保證金擔保', asset_type='二手價約 400 萬元的跑車', asset_count='1 輛', reporting_period='2024/07～2025/11', original_currency='TWD', accessed_at=D,
+   source_date='2025-11-14', source_type='法院判決', evidence_type='B', source='a65-tpev-114-8631', src2='a65-tpev-115-1267', outcome='承租人違約・出租人勝訴', metrics=[],
+   calculation_method='月租 110,600 元、保證金 230 萬元，皆取自判決。未到期租金 110,600 × 51 期＝5,640,600 元，扣保證金 230 萬元為 3,340,600 元，再加代墊通行費 207 元。購車價未揭露，不算報酬率。',
+   case_limitations='判決只寫應賠多少，沒有寫實際收回多少，也沒有折舊、保險與維修成本。另一件 115 年度判決的租賃車月租 108,800 元，同樣是承租人欠租，但不能據此推估整體違約率。',
+   taiwan_applicability='台灣已有市場但規模有限', taiwan_notes='一年以上長租仍須取得小客車租賃業許可。高保證金有幫助，但承租人停繳後，出租人還要面對追車、訴訟與車價下跌。'),
+ C(case_id='a65-tw-khh-yacht-berth', entry_id='yacht-charter', case_name='高雄港第三船渠：12 公尺遊艇一年泊位費約 13.1 萬元', country='TW', city='高雄', operator_name='高雄市政府（公告機關）', operator_type='政府機關',
+   business_model='政府提供公有遊艇泊位，依船長與停泊天數收費，是船主出租前就要負擔的固定成本', asset_type='遊艇泊位', asset_count='6 席', reporting_period='114 年公告', original_currency='TWD', accessed_at=D,
+   source_date='2025', source_type='政府公告', evidence_type='J', source='p42-khh-berth', metrics=[],
+   calculation_method='停泊 180 日以上按每公尺每日 30 元：12 × 30 × 365＝131,400 元，為本站換算；水電另計。',
+   case_limitations='只有成本，沒有包船收入、船價或出航次數。公告限 42 呎以下、停泊期限最長一年，也沒有寫能不能停營業用遊艇。',
+   taiwan_applicability='台灣已有市場但規模有限', taiwan_notes='要做包船出租，先拿到泊位並確認可停非自用遊艇，再談買船。'),
+ C(case_id='a65-tw-taitung-etrike', entry_id='e-bike-rental', case_name='台東池上、關山：約 800 輛電動三輪車出租，每年 50 起以上事故', country='TW', city='台東', operator_name='台東縣政府（管理機關）與當地車行', operator_type='政府機關',
+   business_model='車行在觀光自行車道附近按時出租電動三輪車', asset_type='電動三輪車', asset_count='約 800 輛', reporting_period='2025 年', original_currency='TWD', accessed_at=D,
+   source_date='2025-06-25', source_type='媒體報導', evidence_type='J', source='tvbs-taitung-trike', outcome='改採掛牌管理', metrics=[],
+   calculation_method='引用報導的約 800 輛與每年 50 起以上事故；相除約每 100 輛 6 起，為本站粗算，不是官方肇事率。',
+   case_limitations='沒有租金、出車率、車價與獲利，車行家數也未揭露。',
+   taiwan_applicability='台灣已有市場但規模有限', taiwan_notes='台東要求出廠證明、驗車掛牌與強制險，違者罰 1,200～3,600 元；其他縣市規定不同，開店前要問清楚。'),
+ C(case_id='a65-tw-container-overdue-judgment', entry_id='container-leasing', case_name='高雄地院判決：3 只 40 呎貨櫃沒還，判賠 125.8 萬元', country='TW', city='高雄', operator_name='承攬運送業者（判決未在本站列名）', operator_type='物流業者',
+   business_model='船公司提供貨櫃給貨主使用，逾免費期間按日收延滯費，未還則求償買櫃費；不是投資人買櫃收租', asset_type='40 呎貨櫃', asset_count='3 只', reporting_period='2024/10～2025/07', original_currency='TWD', accessed_at=D,
+   acquisition_cost=691_653, source_date='2026-03-31', source_type='法院判決', evidence_type='B', source='a65-ksdv-115-3', outcome='貨櫃未歸還・判賠', metrics=[],
+   calculation_method='買櫃費（219,572＋10,979）× 3＝691,653 元；加延滯費 545,626 元與目的港費用 21,502 元，三項相加為 1,258,781 元；原告後來把請求減為 1,257,756 元，法院照這個金額判賠。',
+   case_limitations='延滯費是逾期罰費性質，不是正常租金，也由船公司收取；不能換算成貨櫃出租收益。貨櫃新舊未揭露。',
+   taiwan_applicability='台灣已有市場但規模有限', taiwan_notes='可用來了解單只貨櫃的求償價格。台灣沒有查到合法、公開的個人貨櫃認購收租方案。'),
+ C(case_id='a65-tw-tigerair-a321neo', entry_id='aircraft-leasing', case_name='台灣虎航：租 11 架、買 4 架 A321neo，合計近 400 億元', country='TW', operator_name='台灣虎航（6757）', operator_type='上市公司',
+   business_model='航空公司向租賃公司租飛機，並自購部分機隊；付租金的一方是航空公司', asset_type='A321neo 客機', asset_count='租 11 架、買 4 架', reporting_period='2025/12 董事會決議', original_currency='TWD', accessed_at=D,
+   acquisition_cost=18_370_000_000, source_date='2025-12-03', source_type='媒體報導（公司董事會決議）', evidence_type='C', source='a65-technews-tiger', outcome='已決議・尚未交機', metrics=[],
+   calculation_method='購買 183.7 億 ÷ 4 架＝每架約 45.9 億元；租賃使用權資產 212.5 億 ÷ 11 架＝每架約 19.3 億元，皆為本站相除。使用權資產是租金折現值，不是飛機價格，兩者不能直接比較。',
+   case_limitations='報導沒有寫出租人、租期、月租與殘值條件，算不出出租人報酬；飛機要到 2035 年前才全部交機。',
+   taiwan_applicability='目前不具充分可行性', taiwan_notes='這是航空公司與大型租賃公司的交易，一般人不能直接參與；可用來看單架飛機的資金規模。'),
+ C(case_id='a65-tw-taya-xuejia-pv', entry_id='ground-mounted-solar', case_name='台南學甲 76MW 地面光電：聯貸 32 億元，預估 20 年營收 90 億元', country='TW', city='台南', operator_name='大亞集團', operator_type='上市公司',
+   business_model='整合私人魚塭並變更為特定用地，蓋地面型電廠，依躉購合約賣電給台電 20 年', asset_type='地面型太陽光電', asset_count='76MW', reporting_period='2020 年 4 月融資時的預估', original_currency='TWD', accessed_at=D,
+   source_date='2020-04-23', source_type='媒體報導', evidence_type='B', source='a65-bnext-taya', outcome='融資完成（報導當時）', metrics=[],
+   calculation_method='20 年預估營收 90 億 ÷ 20 年 ÷ 76,000 瓩＝每瓩每年約 5,921 元；聯貸 32 億 ÷ 76,000 瓩＝每瓩約 4.2 萬元，只是借款額，總造價未揭露。',
+   case_limitations='營收與「獲利上看 24 億元」都是公司完工前預估，不是實績；適用較早年度的費率，新案 115 年度地面型上限費率為每度 3.5037 元。',
+   taiwan_applicability='台灣已有成熟市場', taiwan_notes='大型案場靠土地整合與聯貸，小地主較常見的是出租土地，不是自建電廠。'),
+]

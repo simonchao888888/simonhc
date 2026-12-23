@@ -19,7 +19,7 @@ const MS = (e) => metrics(e, { sources: SRC });
 // ---- 公式 ----
 ok('定存利息稅', () => { const m = metrics(byId['twd-deposit']); near(m.netPre, 18250); near(m.tax, 2190); near(m.netAfter, 16060); assert.equal(m.payback, null); });
 ok('股利合併計稅抵減', () => { near(taxOf({ gross: 100000, tax: { model: 'dividend' } }, 100000, 0.12), 3500); near(taxOf({ gross: 2000000, tax: { model: 'dividend' } }, 0, 0.12), 2000000 * 0.12 - 80000); });
-ok('股利補充保費只計股利所得部分', () => { const e = byId['high-dividend-etf']; const m = metrics(e); near(m.nhi, e.scenario.gross * e.scenario.tax.taxableShare * 0.0211, 0.01); });
+ok('股利補充保費只計股利所得部分', () => { const e = structuredClone(byId['high-dividend-etf']); e.scenario.nhi = true; const m = metrics(e); near(m.nhi, e.scenario.gross * e.scenario.tax.taxableShare * 0.0211, 0.01); });
 ok('股利所得比例計稅', () => { near(taxOf({ gross: 100000, tax: { model: 'dividend', taxableShare: 0.5 } }, 0, 0.12), 50000 * 0.12 - 50000 * 0.085); });
 ok('分離課稅', () => { near(taxOf({ gross: 29200, tax: { model: 'separate', rate: 0.1 } }, 0, 0.3), 2920); });
 ok('租金 43% 與免稅額', () => {
@@ -28,8 +28,10 @@ ok('租金 43% 與免稅額', () => {
   near(taxOf({ tax: { model: 'rent', monthlyRent: 21000, months: 11, exempt: 15000, expenseRate: 0.43 } }, 0, 0.12), 6000 * 11 * 0.57 * 0.12);
 });
 ok('成本分類', () => { const c = costTotals({ costs: [{ v: 10, kind: 'fixed' }, { v: 5, kind: 'variable' }] }); assert.deepEqual(c, { fixed: 10, variable: 5, total: 15 }); });
-ok('損益平衡', () => { const m = metrics({ ...byId['self-laundry'] }); const fixed = 360000 + 60000 + 216667; near(m.breakevenGross, fixed / (1 - 252000 / 840000), 1); });
+ok('損益平衡', () => { const m = metrics({ ...byId['self-laundry'] }); const fixed = 360000 + 60000 + 216667 + 66667; near(m.breakevenGross, fixed / (1 - 252000 / 840000), 1); });
 ok('CSI 範圍；基準淨現金流 ≤ 0 時為不適用（null）', () => E.forEach((e) => { const m = metrics(e); if (!m.hasScenario) return; if (m.netPre > 0) assert.ok(m.csi >= 0 && m.csi <= 100, e.id); else assert.equal(m.csi, null, e.id); }));
+ok('成本已列折舊者，回本期加回折舊，不重複扣本金', () => { const m = metrics({ monthlyHours: 0, principalRisk: 3, stress: { drop: 0.3 } }, { scenario: { capital: 1000, gross: 400, costs: [{ k: '設備折舊', v: 200, kind: 'fixed' }], tax: { model: 'none' }, principalRetained: false, depreciationIncluded: true, years: 5 } }); near(m.payback, 2.5, 1e-9); });
+ok('非資本型不給收益率；每頁都有退出機制', () => E.forEach((e) => { if (e.scenario?.nonCapital) assert.equal(metrics(e).yieldEcon, null, e.id); assert.ok(e.exit?.length >= 40, e.id); }));
 ok('虧損模式回收期為無限', () => { assert.equal(metrics(byId['sublease-master']).payback, Infinity); });
 ok('假設情境不給 CQI', () => E.forEach((e) => { const m = metrics(e); if (!e.scenario || !e.scenario.anchored || e.scenario.nonCapital) assert.equal(m.cqi, null, e.id); }));
 ok('高本金風險等級上限 B', () => E.forEach((e) => { const m = metrics(e); if (e.principalRisk >= 4 && m.cqi != null) assert.notEqual(m.grade, 'A', e.id); }));
