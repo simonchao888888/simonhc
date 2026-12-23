@@ -28,7 +28,7 @@ try {
       if (s.prog || s.done) seen = 1; if (s.fresh || (seen && !s.prog && s.note) || Date.now() - t0 > 400e3) break; }
     const x = s.d || {}, v = (n) => (x[n] == null ? '-' : (x[n] / 1000).toFixed(1));
     console.log(`#${k} ${s.fresh ? '完成' : '沒有完成'} 總計 ${v('total')} 秒｜匯入 ${v('import')}・聲音 ${v('audio')}・辨識 ${v('asr')}・分析 ${v('plan')}・套用 ${v('style')}・看到成片 ${v('preview')}・匯出 ${v('export')}（每秒 ${s.job?.fps} 格）｜原片 ${s.src.toFixed(1)} → ${s.out.toFixed(1)} 秒・字幕 ${s.subs} 句｜${s.job ? `${s.job.W}×${s.job.H} ${(s.job.size / 1048576 || 0).toFixed(1)} MB ${s.job.label || s.job.why || ''}` : ''} ${s.note} ${s.errs.length ? '錯誤 ' + JSON.stringify(s.errs) : ''}`);
-    if (k === 1 && s.fresh) { const o = `out-${kind}-${s.job.W}.mp4`; await d.save(o); console.log('存檔', o, fs.statSync(o).size); }
+    if (k === 1 && s.fresh) { const o = `out-${kind}-${s.job.W}.mp4`; await d.save(o); console.log('存檔', o, fs.statSync(o).size); console.log('切點', await d.js(`return JSON.stringify({perf:1,dur:HLApp.clips.map((c)=>c.dur),total:HLApp.total/HLApp.S.speed,cuts:HLApp.clips.map((c)=>c.cuts.filter((x)=>!x.off).map((x)=>[x.k,x.s,x.e]))})`)); /* 只有時間，拿來核對影音同步 */ }
   });
 } catch (e) { console.log('驅動程式錯誤', e.message); } finally { await drv.close(); }
 process.exit(0);
