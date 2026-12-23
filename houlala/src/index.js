@@ -1,6 +1,7 @@
 // Houlala Worker：/api/* 會員、登入、付款；其他路徑交給靜態檔（public/）
 import { creds, verify, checkoutParams, ENDPOINT } from './ecpay.js';
 import { mailVerify, setSetting } from './mail.js';
+import { handleAsr, handleQuota } from './asr.js';
 
 const DAY = 86400e3;
 const SESSION_DAYS = 30;
@@ -186,6 +187,9 @@ async function api(request, env, ctx) {
     return back('ok');
   }
 
+  // 雲端字幕辨識（不需登入；額度限制在 asr.js）
+  if (path === '/api/asr/quota' && method === 'GET') return handleQuota(env, clientIp(request), json);
+
   // 綠界背景通知（伺服器對伺服器）
   if (path === '/api/pay/notify' && method === 'POST') return payNotify(request, env, false);
   if (path === '/api/pay/return' && method === 'POST') return payNotify(request, env, true);
@@ -193,6 +197,8 @@ async function api(request, env, ctx) {
   const bearer = path.startsWith('/api/admin/') && (request.headers.get('authorization') || '').startsWith('Bearer ');
   if (method !== 'POST' && path !== '/api/orders' && !path.startsWith('/api/admin/')) return err('不支援的方法', 405);
   if (method === 'POST' && !bearer && !sameOrigin(request, env)) return err('來源不符', 403);
+
+  if (path === '/api/asr') return handleAsr(request, env, clientIp(request), json, err);
 
   if (path === '/api/register') {
     if (await limited(ctx, request, 'reg', 10, 3600)) return err('嘗試太多次，請稍後再試', 429);
