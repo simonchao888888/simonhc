@@ -91,6 +91,7 @@ function wordEnds(cs) { // 每個字後面是不是詞的邊界
   const n = cs.length, b = new Uint8Array(n); b[n - 1] = 1; const t = plain(cs);
   if (!segr || t.length !== n) { b.fill(1); cs.forEach((x, i) => { if (AN.test(x.c) && cs[i + 1] && AN.test(cs[i + 1].c) && !x.sp) b[i] = 0; }); return b; }
   for (const g of segr.segment(t)) b[g.index + g.segment.length - 1] = 1;
+  for (const w of LEXW) for (let k = t.indexOf(w); k >= 0; k = t.indexOf(w, k + 1)) { for (let i = k; i < k + w.length - 1; i++) b[i] = 0; b[k + w.length - 1] = 1; } // 詞庫裡的詞（總價、公設比…）不拆開
   for (let i = 0; i + 2 < n; i++) if (t[i] === t[i + 2] && (t[i + 1] === '不' || t[i + 1] === '沒') && HAN.test(t[i])) b[i] = b[i + 1] = 0; // 「該不該」「有沒有」不拆開
   return b;
 }
@@ -179,6 +180,7 @@ function fixer(P, user = [], lex = []) {
 // 數字後面的「平」是「坪」（平方、平均、平安…除外）
 const fixPing = (t) => t.replace(/([0-9０-９零一二三四五六七八九十百千萬兩半幾多])平(?![方米均安等台板面分常時日行衡整價盤原坦靜])/g, '$1坪');
 
+const LEXW = [...LEX.house, ...LEX.finance].filter((w) => w.length > 1 && w.length < 7).sort((a, b) => a.length - b.length);
 const HLT = { LEX, parseWords, fixer, fixPing, isWord, fullPunct, toChars, toText, plain, retext, wlen, unloop, holes, lines, pad, pack, wordEnds, HAN };
 if (typeof window !== 'undefined') window.HLT = HLT;
 if (typeof globalThis !== 'undefined') globalThis.HLT = HLT;

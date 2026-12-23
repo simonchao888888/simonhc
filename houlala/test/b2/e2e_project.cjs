@@ -5,7 +5,7 @@ const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) process
 (async () => {
   const b = await chromium.launch(); const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } }); const p = await ctx.newPage();
   const errs = []; p.on('pageerror', (e) => errs.push(e.message));
-  const boot = async () => { await p.evaluate(() => HL.ready); await p.evaluate(() => { HL.cfg.openAccess = true; HL.isPro = () => true; }); };
+  const boot = async () => { await p.evaluate(() => HL.ready); await p.evaluate(() => { HL.cfg.openAccess = true; HL.isPro = () => true; HLAuto.imported = ({ later }) => later(); }); }; // 這裡測手動剪輯：不讓一鍵成片自動開始
   await p.goto(BASE + '/app/'); await boot();
   await p.setInputFiles('#file', FIX); await p.waitForFunction(() => window.__hl.total > 29, null, { timeout: 30000 });
   // 用時間軸工具刪除 5–10 秒與 20–23 秒（先刪後面那段，前段的時間才不會位移）

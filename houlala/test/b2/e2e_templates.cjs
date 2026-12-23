@@ -7,7 +7,7 @@ const gray = (f) => execFileSync('ffmpeg', ['-loglevel', 'error', '-ss', '1.5', 
 const diff = (a, b) => { let s = 0; for (let i = 0; i < a.length; i++) s += Math.abs(a[i] - b[i]); return s / a.length; };
 (async () => {
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1440, height: 900 } }); const errs = []; p.on('pageerror', (e) => errs.push(e.message)); p.on('dialog', (d) => d.accept());
-  await p.goto(BASE + '/app/'); await p.evaluate(() => HL.ready); await p.evaluate(() => { HL.cfg.openAccess = true; HL.isPro = () => true; });
+  await p.goto(BASE + '/app/'); await p.evaluate(() => HL.ready); await p.evaluate(() => { HL.cfg.openAccess = true; HL.isPro = () => true; HLAuto.imported = ({ later }) => later(); }); // 這裡測手動剪輯：不讓一鍵成片自動開始
   // A02 壞檔
   const badF = path.join(T, 'bad.mp4'); fs.writeFileSync(badF, 'not a video'); await p.setInputFiles('#file', badF); await p.waitForTimeout(2500);
   const msg = await p.evaluate(() => document.querySelector('#hl-toast')?.textContent || ''); ok(/讀|開|支援|無法/.test(msg) && (await p.evaluate(() => window.__hl.clips.length)) === 0, `A02 壞檔有錯誤訊息：「${msg}」`);

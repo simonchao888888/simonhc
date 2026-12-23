@@ -1,4 +1,4 @@
-// B2：完整新手流程（一鍵成片）＋A03 真實 Whisper 轉錄（CER）＋A11 網路檢查（不得上傳影片／聲音）
+// B2：進階模式五步驟（本機隱私模式）＋A03 真實 Whisper 轉錄（CER）＋A11 網路檢查（不得上傳影片／聲音）
 // 語音模型與 CDN 檔案由本機鏡像提供（ASSETS 目錄），其他行為與正式站相同
 // 用法：ASSETS=<模型鏡像目錄> node test/b2/e2e_wizard.cjs <影片.mp4> <對照稿.json> <輸出.mp4> [寬x高]
 const { chromium } = require('playwright'); const fs = require('fs'); const path = require('path');
@@ -16,9 +16,9 @@ const cer = (a, b) => { const n = (s) => [...s.replace(/[^\p{Script=Han}A-Za-z0-
   await ctx.route(/opencc-js@1\.4\.2\/dist\/umd\/cn2t\.js/, (r) => r.fulfill(file(A + 'pk/package/dist/umd/cn2t.js')));
   const net = []; ctx.on('request', (r) => { if (!/^(blob|data):/.test(r.url())) net.push({ m: r.method(), u: r.url(), n: (r.postDataBuffer() || '').length }); });
   const p = await ctx.newPage(); const errs = []; p.on('pageerror', (e) => errs.push(e.message));
-  await p.goto(BASE + '/app/'); await p.evaluate(() => HL.ready); await p.evaluate(() => { HL.cfg.openAccess = true; HL.isPro = () => true; });
+  await p.goto(BASE + '/app/'); await p.evaluate(() => HL.ready); await p.evaluate(() => { HL.cfg.openAccess = true; HL.isPro = () => true; HLApp.setAsrMode('local'); }); // 本機隱私模式：聲音不離開裝置
   const step = (t) => p.waitForFunction((t) => document.querySelector('.wiz h3')?.textContent.includes(t), t, { timeout: 900000 });
-  await p.click('#wizBtn'); await step('①'); await p.setInputFiles('.wiz input[type=file]', VID);
+  await p.click('#emptyAdv'); await step('①'); await p.setInputFiles('.wiz input[type=file]', VID);
   await step('②'); const dur0 = await p.evaluate(() => window.__hl.total); ok(dur0 > 10, `匯入完成，原長 ${dur0.toFixed(1)} 秒`);
   if (process.env.WORDS) await p.fill('#wizWords', process.env.WORDS);
   let t0 = Date.now(); await p.click('.wiz [data-a=asr]'); await p.waitForFunction(() => /③/.test(document.querySelector('.wiz h3').textContent) || /失敗/.test(document.querySelector('#wizStat')?.textContent || ''), null, { timeout: 900000 });

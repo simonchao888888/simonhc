@@ -6,7 +6,7 @@ const FIX = path.join(__dirname, 'fixtures', 't30.mp4');
 (async () => {
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1440, height: 900 } });
   const errs = []; p.on('pageerror', (e) => errs.push(e.message)); p.on('console', (m) => { if (m.type() === 'error' && !/404|Failed to load/.test(m.text())) errs.push(m.text()); });
-  await p.goto(BASE + '/app/'); await p.evaluate(() => HL.ready); await p.evaluate(() => { HL.cfg.openAccess = true; HL.isPro = () => true; });
+  await p.goto(BASE + '/app/'); await p.evaluate(() => HL.ready); await p.evaluate(() => { HL.cfg.openAccess = true; HL.isPro = () => true; HLAuto.imported = ({ later }) => later(); }); // 這裡測手動剪輯：不讓一鍵成片自動開始
   await p.setInputFiles('#file', FIX); await p.waitForFunction(() => window.__hl.clips.length === 1 && window.__hl.total > 29, null, { timeout: 30000 });
   await p.evaluate(() => { const h = window.__hl; h.S.q = 1080; h.S.aspect = '9:16'; h.S.fit = 'cover'; h.S.title.text = ''; h.S.fx = Object.fromEntries(Object.keys(h.S.fx).map((k) => [k, false])); h.S.filter = 'none'; h.S.trans = 'none'; h.clips[0].cuts = [{ s: 5, e: 10 }, { s: 20, e: 23 }]; h.rebuild(); });
   const total = await p.evaluate(() => window.__hl.total); console.log('timeline after cuts', total.toFixed(2));

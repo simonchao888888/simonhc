@@ -86,7 +86,7 @@ async function start(o = {}) {
   if (HL.needActive('一鍵成片')) return;
   const sec = srcSec(), r = R = { t0: o.t0 || now(), ts: now(), ctl: new AbortController(), skip: new AbortController(), est: estimate(sec), p: { audio: 0, asr: 0, plan: 0, style: 0, exp: 0 }, step: 'audio', best: 0, n: 0, known: A.exportEta(A.S.q) != null };
   Object.assign(pd, { audio: null, asr: null, plan: null, style: null, preview: null, export: null, total: null, sec: Math.round(sec), mode: A.asrMode() === 'cloud' ? '雲端辨識' : '本機辨識' });
-  A.asrBusy = true; idleNote = ''; A.stopPlay(); if (A.job?.state === 'run') A.job.cancel(); A.histPush(true); $('#auLines').innerHTML = ''; tip(''); A.setTab('auto'); r.timer = setInterval(paint, 250); step(r, 'audio'); tipCheck(r);
+  A.asrBusy = true; idleNote = ''; A.stopPlay(); if (A.job?.state === 'run') A.job.cancel(); A.histPush(true); $('#auLines').innerHTML = ''; tip(''); A.setTab('auto'); r.timer = setInterval(paint, 250); step(r, 'audio'); draw();
   try { await work(r); }
   catch (e) {
     if (r.again) A.setAsrMode(r.again); else if (e.kind === 'cancel' || r.ctl.signal.aborted) idleNote = '已停止。已經辨識好的字幕會保留，可以按「開始一鍵成片」再做一次，或自己剪輯。';
@@ -142,7 +142,7 @@ async function work(r) {
   if (j.state === 'done' && A.jobFresh()) { r.p.exp = 1; perf('export', j.took * 1000); perf('total', now() - r.t0); }
   else if (j.state === 'fail') idleNote = j.error?.unsupported ? `${j.why}，要用「即時錄製」匯出：影片多長就要錄多久，按「匯出」開始。` : `背景匯出沒有成功（${j.why}），按「匯出」再試一次。`;
 }
-function stopRun() { const r = R; if (!r) { A.job?.cancel(); return; } r.ctl.abort(); if (r.step === 'exp') { A.job?.cancel(); } }
+function stopRun() { const r = R, exp = !r || r.step === 'exp'; if (exp) idleNote = '已停止匯出，要做成片時按「匯出成片」。'; r?.ctl.abort(); if (exp) A.job?.cancel(); clearTimeout(refT); setTimeout(draw, 60); }
 
 // ---------- 成片分頁 ----------
 const KN = { sil: '停頓', fil: '語助詞', rep: '重講', man: '手動' };

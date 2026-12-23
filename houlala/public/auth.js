@@ -251,7 +251,7 @@ document.addEventListener('click', (e) => {
 HL.onChange((u) => {
   document.querySelectorAll('[data-hl-show]').forEach((el) => {
     const s = el.dataset.hlShow, st = !u ? 'guest' : u.plan;
-    el.hidden = !(s === st || (s === 'user' && u));
+    el.hidden = !(s === st || (s === 'user' && u)) || (el.dataset.hl === 'login' && HL.open()); // 免登入開放時不顯示登入
   });
   document.querySelectorAll('[data-hl-email]').forEach((el) => (el.textContent = u?.email || ''));
 });

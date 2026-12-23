@@ -134,7 +134,7 @@ const projKey = () => 'hl:p:' + clips.map((c) => c.key).join('|');
 let saveT = 0;
 function save(noHist) {
   dirty = true; lastWorkKey = '';
-  if (!noHist) histPush(); persistSoon(); bgSoon(); jobUI(null);
+  if (!noHist) histPush(); persistSoon(); bgSoon(); jobEvt(null);
   clearTimeout(saveT); saveT = setTimeout(() => {
     try {
       const st = { ...S, subs: undefined, wms: undefined, title: { ...S.title, text: '' }, label: '', auto: undefined, asrWords: S.asrWords };
@@ -1613,7 +1613,7 @@ cmp.addEventListener('contextmenu', (e) => e.preventDefault());
 // ---------- 會員狀態 ----------
 HL.onChange((u) => {
   const P = plan();
-  $('#acctBtn').textContent = u ? '會員' : '登入';
+  $('#acctBtn').textContent = u ? '會員' : '登入'; $('#acctBtn').hidden = !u && HL.open(); // 免登入開放時不顯示登入
   $('#planTag').textContent = HL.open() ? '開放體驗中・免登入・影片不上傳' : !u ? '學員專屬・登入後使用' : u.active ? (u.is_admin && !(u.expires > Date.now()) ? '管理員' : `學員・使用到 ${HL.fmtDate(u.expires)}`) : u.expires ? '使用期限已到・輸入開通碼續用' : '尚未開通・輸入開通碼即可使用';
   if (!P.pro) { if (S.q === 1080) S.q = 720; }
   syncUI();
@@ -1750,7 +1750,7 @@ function startJob(q = S.q, opt = {}) {
   const j = { id: uid(), sig: exportSig(), q, W, H, st, sg: t.segs, len: t.total, dur: t.total / st.speed, music: musicBuf, voice: {}, state: 'run', p: 0, eta: null, fps: 0, bg: !!opt.bg, bench: opt.bench || 0, t0: performance.now(), mem: !!opt.mem, blob: null, err: null, stop: false };
   j.v = [st, cl, t.segs, t.bounds, t.vtotal, t.total, 0, 0, false, null, new Map(), true, false, 'clips', null, null, '', -1, null, -1, false, cv2, cv2.getContext('2d'), wk2, wk2.getContext('2d', rd ? { willReadFrequently: true } : undefined), ba2, ba2.getContext('2d'), outroImg, musicBuf];
   j.ev = inside(j, () => sfxEvents()); j.cancel = () => { if (j.state === 'run') { j.stop = true; j.wake?.(); } };
-  j.done = runJob(j).then((r) => { j.state = 'done'; j.p = 1; j.eta = 0; Object.assign(j, r); }, (e) => { j.state = e?.message === 'cancel' ? 'cancel' : 'fail'; j.why = e?.message || String(e); j.error = e; if (j.state === 'fail') console.error('匯出失敗', e); }).then(() => { j.took = (performance.now() - j.t0) / 1000; if (!j.bench) jobEvt(j); return j; });
+  j.done = runJob(j).then((r) => { j.state = 'done'; j.p = 1; j.eta = 0; Object.assign(j, r); }, (e) => { j.state = e?.message === 'cancel' ? 'cancel' : 'fail'; j.why = e?.message || String(e); j.error = e; if (j.state === 'fail' && !e?.unsupported) console.error('匯出失敗', e); }).then(() => { j.took = (performance.now() - j.t0) / 1000; if (!j.bench) jobEvt(j); return j; });
   return j;
 }
 async function runJob(j) {
@@ -1803,7 +1803,7 @@ async function runJob(j) {
       while (venc.encodeQueueSize > 8 && !j.err && !j.stop) await vroom();
       if (k % 30 === 0) j.wake();
       const n = performance.now();
-      if (n - slice > (playing ? 9 : 24)) { await (playing ? nextFrame() : tick()); slice = performance.now(); }
+      if (n - slice > 25) { await (playing ? nextFrame() : tick()); slice = performance.now(); } // 邊播預覽邊匯出：預覽約每秒 30 格，其餘時間都給匯出
       if (n - hook > 200 && k > 12) { hook = n; j.p = (k + 1) / N; j.fps = (k - 10) / Math.max(.001, (n - t0) / 1000); j.eta = (N - k) / j.fps + .5; if (!j.bench) jobEvt(j); }
     }
     vt = Infinity; j.wake(); await venc.flush(); stopped(); j.fps = Math.max(1, N - 10) / Math.max(.001, (performance.now() - (t0 || j.t0)) / 1000);
@@ -2098,6 +2098,7 @@ function wizOpen() {
   }
   show();
 }
+$('#emptyAdv').addEventListener('click', () => { warmUp(); wizOpen(); });
 $('#wizBtn').addEventListener('click', () => { if (!clips.length) { warmUp(); $('#file').click(); } else HLAuto.start(); });
 
 // ---------- 給一鍵成片（auto.js）使用 ----------
