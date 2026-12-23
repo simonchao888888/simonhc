@@ -87,7 +87,7 @@ async function run(a, { from = 0, to = a.length / SR, spans, words = [], conv = 
     if (signal?.aborted) throw err('cancel', '已停止');
     if (!local || localErr) { st.failed.push({ i, s, e: t, kind, why: msg || (localErr && localErr.message) || '' }); done += t - s; onState({ done, total: st.total, how: 'fail', quota: st.quota }); continue; }
     onState({ done, total: st.total, how: 'local', quota: st.quota, kind });
-    try { const w = await local(a.slice(Math.round(s * SR), Math.round(t * SR)), s); st.localSec += t - s; if (kind !== 'off' && kind !== 'quota') st.fell.push({ i, s, e: t, kind }); finish(i, clean(HLT.toChars(w.map(([x, p, q2]) => [x, s + p, s + q2]))), 'local'); }
+    try { const w = await local(a.slice(Math.round(s * SR), Math.round(t * SR)), s); st.localSec += t - s; if (kind !== 'off' && kind !== 'quota') st.fell.push({ i, s, e: t, kind }); finish(i, clean(HLT.toChars(w.map(([x, p, q2]) => [x, s + p, s + q2]))).map((c) => ({ ...c, q: 1 })), 'local'); }
     catch (x) { if (x.kind === 'cancel') throw x; localErr = x; st.failed.push({ i, s, e: t, kind: kind === 'off' && !msg ? 'local' : kind, why: msg || x.message, local: x.message, stage: x.stage, detail: x.detail }); done += t - s; onState({ done, total: st.total, how: 'fail', quota: st.quota }); }
   }
   st.parts = st.parts.filter(Boolean); return st;

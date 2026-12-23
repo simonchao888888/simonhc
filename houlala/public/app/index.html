@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="app.css?v=10">
-<link rel="stylesheet" href="b2.css?v=2">
+<link rel="stylesheet" href="b2.css?v=3">
 </head>
 <body>
 <div class="app noclip">
@@ -103,7 +103,7 @@
         <div class="sec"><h3>標題 <small>取自影片裡說的話，可以改</small></h3><input class="inp" id="auTitle" maxlength="40" aria-label="標題"><div class="chips wrap" id="auTitles" style="margin-top:8px"></div></div>
         <div class="sec"><h3>模板 <button class="btn sm ghost" id="auMoreTpl">看全部</button></h3><div class="tpls aut" id="auTpls"></div></div>
         <div class="sec"><h3>音樂</h3><div class="chips wrap" id="auMusic"></div></div>
-        <div class="sec"><h3>剪掉了什麼 <small id="auCutH"></small></h3><div class="cutl" id="auCuts"></div><div class="btns" id="auCutBtns"><button class="btn sm ghost" id="auCutNone">全部還原</button><button class="btn sm ghost" id="auCutAll">全部剪掉</button></div></div>
+        <div class="sec"><h3>剪掉了什麼 <small id="auCutH"></small></h3><p class="note" id="auCutMaybe" hidden></p><div class="cutl" id="auCuts"></div><div class="btns" id="auCutBtns"><button class="btn sm ghost" id="auCutNone">全部還原</button><button class="btn sm ghost" id="auCutAll">全部剪掉</button></div></div>
         <div class="btns sec"><button class="btn sm" id="auPlay">從頭播放</button><button class="btn sm" id="auAgain">重新一鍵成片</button><button class="btn sm ghost" id="auAdv2">進階模式</button></div>
       </div>
     </div>
@@ -190,7 +190,7 @@
       <div class="sec">
         <h3>文字快剪 <small>點掉句子，影片就跟著剪掉</small></h3>
         <p class="note" id="cutHelp">先到「字幕」分頁按「自動辨識字幕」，辨識出的句子會出現在這裡。點一下句子＝刪除（變紅色刪除線），再點一下還原。</p>
-        <div class="btns"><button class="btn sm" id="fillerBtn">刪除語助詞句（嗯、啊、那個…）</button><button class="btn sm ghost" id="cutReset">全部還原</button></div>
+        <div class="btns"><button class="btn sm" id="takeBtn">刪除重講的句子</button><button class="btn sm" id="fillerBtn">刪除語助詞與口吃</button><button class="btn sm ghost" id="cutReset">全部還原</button></div>
         <div id="cutText" class="cuttext"></div>
       </div>
       <div class="sec">
@@ -224,6 +224,7 @@
           <div class="row"><label>音樂音量</label><input type="range" id="musVol" min="0" max="1" step="0.01"><output id="musVolO"></output></div>
           <div class="row"><label>從第幾秒</label><input type="range" id="musOff" min="0" max="60" step="0.5"><output id="musOffO"></output></div>
           <div class="tog"><label><input type="checkbox" id="musLoop">循環播放</label><label><input type="checkbox" id="musFade">結尾淡出</label></div>
+          <p class="note"><span id="musBeatT"></span> <button class="btn sm" id="musHalf" hidden>拍點差半拍，移一下</button></p>
         </div>
       </div>
       <div class="sec"><h3>原聲</h3><div class="row"><label>原聲音量</label><input type="range" id="origVol" min="0" max="1.5" step="0.01"><output id="origVolO"></output></div></div>
@@ -355,15 +356,17 @@
   <video playsinline webkit-playsinline preload="auto"></video>
 </div>
 <script src="../auth.js"></script>
-<script src="media.js?v=8"></script>
+<script src="media.js?v=9"></script>
+<script src="beat.js?v=1"></script>
 <script src="templates.js?v=1"></script>
 <script src="project.js?v=1"></script>
 <script src="glfx.js?v=1"></script>
 <script src="asr-audio.js?v=1"></script>
-<script src="text.js?v=1"></script>
+<script src="text.js?v=2"></script>
 <script src="talk.js?v=1"></script>
-<script src="asr-engine.js?v=1"></script>
-<script src="app.js?v=17"></script>
-<script src="auto.js?v=1"></script>
+<script src="takes.js?v=1"></script>
+<script src="asr-engine.js?v=2"></script>
+<script src="app.js?v=18"></script>
+<script src="auto.js?v=2"></script>
 </body>
 </html>

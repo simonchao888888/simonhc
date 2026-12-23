@@ -70,7 +70,7 @@ function tipCheck(r) {
 function to720(r) { A.S.q = 720; A.S.qPicked = true; r.est.exp *= .5; r.known = false; tip(''); A.syncUI(); A.save(); if (A.job?.state === 'run') { r.redo = true; A.job.cancel(); } toast('改用 720p 匯出'); }
 
 // ---------- 標題、主題 ----------
-const curSents = () => HLT.sentences(A.S.subs.filter((x) => !x.del).map((x) => ({ ...x, t: A.subTL(x)?.[0] })).filter((x) => x.t != null).sort((a, b) => a.t - b.t));
+const curSents = () => HLT.sentences(A.S.subs.filter((x) => !x.del).map((x) => ({ ...x, text: A.subText(x), t: A.subTL(x)?.[0] })).filter((x) => x.t != null && x.text).sort((a, b) => a.t - b.t));
 const lexAll = () => [...HLT.LEX.house, ...HLT.LEX.finance, ...HLT.parseWords(A.S.asrWords)];
 function titles() { return HLT.titles(curSents(), lexAll()); }
 // 主題 → 模板；模板 → 配樂分類
@@ -120,14 +120,14 @@ async function work(r) {
   // 找停頓、語助詞；標題依逐字稿產生
   step(r, 'plan'); const t1 = now(); let cutN = 0;
   for (const c of clips) {
-    const a = sil.get(c.id); if (!a) continue; const lines = S().subs.filter((x) => x.clip === c.id && x.auto);
-    const cuts = A.findSilence(a, c.in, c.out, .6).map((x) => ({ ...x, k: 'sil', txt: `${(x.e - x.s).toFixed(1)} 秒沒有講話` }));
-    for (const x of lines) { const t = x.text.replace(/[\s，。！？,.!?、…~～*]/g, ''); if (t && A.FILLER.test(t)) cuts.push({ s: x.s, e: x.e, k: 'fil', txt: x.text }); }
-    c.cuts = [...c.cuts, ...cuts]; cutN += cuts.length;
+    const a = sil.get(c.id); if (!a) continue; const cs = T.chars.get(c.id); let tk = [];
+    if (cs?.length) { const { cuts } = await A.takeCuts(c, cs); tk = cuts.map(A.asCut); S().subs = S().subs.filter((x) => !(x.clip === c.id && x.auto)).concat(HLT.relines(cs, cuts).map((l) => A.mkSub(l, c))); }
+    const quiet = A.findSilence(a, c.in, c.out, .6).filter((x) => !tk.some((y) => !y.off && y.s <= x.s + .03 && y.e >= x.e - .03)).map((x) => ({ ...x, k: 'sil', txt: `${(x.e - x.s).toFixed(1)} 秒沒有講話` }));
+    c.cuts = [...c.cuts, ...quiet, ...tk].sort((x, y) => x.s - y.s); cutN += c.cuts.filter((x) => !x.off).length;
   }
   A.rebuild(); const ts = titles(); r.p.plan = 1; perf('plan', now() - t1);
   // 模板、標題、音樂
-  step(r, 'style'); const t2 = now(), topic = HLT.topic(S().subs.map((x) => x.text).join('，'));
+  step(r, 'style'); const t2 = now(), topic = HLT.topic(curSents().map((x) => x.text).join(''));
   S().title.text = ts[0] || ''; A.applyTemplate(topic, true); const mk = pickMusic(topic);
   const buf = await Promise.race([A.musicBufFor(mk).catch(() => null), new Promise((x) => setTimeout(() => x(null), 4000))]); stop();
   S().music.vol = TALKVOL; if (buf) A.setMusic(mk, buf, A.MUSIC[mk].n);
@@ -145,7 +145,7 @@ async function work(r) {
 function stopRun() { const r = R, exp = !r || r.step === 'exp'; if (exp) idleNote = '已停止匯出，要做成片時按「匯出成片」。'; r?.ctl.abort(); if (exp) A.job?.cancel(); clearTimeout(refT); setTimeout(draw, 60); }
 
 // ---------- 成片分頁 ----------
-const KN = { sil: '停頓', fil: '語助詞', rep: '重講', man: '手動' };
+const KN = A.KN;
 const allCuts = () => A.clips.flatMap((c) => c.cuts.map((x) => ({ c, x }))).sort((a, b) => A.clips.indexOf(a.c) - A.clips.indexOf(b.c) || a.x.s - b.x.s);
 function getBtn() {
   const g = $('#auGet'), j = A.job, fr = A.jobFresh(), run = j?.state === 'run';
@@ -168,14 +168,14 @@ function draw() {
     if (k === 'more') { A.setTab('audio'); return; } if (k === 'file' || k === m) return; if (!k) { A.setMusic('', null, ''); refresh(); return; }
     try { const b = await A.musicBufFor(k); A.S.music.vol = Math.min(A.S.music.vol, .3); A.setMusic(k, b, A.MUSIC[k].n); refresh(); } catch (e) { toast('配樂載入失敗'); }
   });
-  const cs = allCuts(), on = cs.filter((o) => !o.x.off); $('#auCutH').textContent = cs.length ? `剪掉 ${on.length} 處，共 ${on.reduce((s, o) => s + o.x.e - o.x.s, 0).toFixed(1)} 秒` : '沒有找到需要剪掉的地方';
-  $('#auCuts').innerHTML = cs.map((o, i) => `<div class="cutr${o.x.off ? ' off' : ''}"><label><input type="checkbox" data-i="${i}"${o.x.off ? '' : ' checked'}><span class="wtag">${KN[o.x.k] || '手動'}</span><small>${fmt(o.x.s)}</small> ${escH(o.x.txt || `${(o.x.e - o.x.s).toFixed(1)} 秒`)}</label><button data-i="${i}" aria-label="播放這裡前後">▶</button></div>`).join('');
+  const cs = allCuts(), on = cs.filter((o) => !o.x.off); $('#auCutH').textContent = on.length ? `剪掉 ${on.length} 處，共 ${Math.max(0, srcSec() - A.vtotal).toFixed(1)} 秒` : cs.length ? '目前沒有剪掉任何地方' : '沒有找到需要剪掉的地方'; const mb = cs.filter((o) => o.x.maybe && o.x.off).length; $('#auCutMaybe').hidden = !mb; $('#auCutMaybe').textContent = `有 ${mb} 處像重講或語助詞、但不確定，先幫你留著；勾選就會剪掉。`;
+  $('#auCuts').innerHTML = cs.map((o, i) => `<div class="cutr${o.x.off ? ' off' : ''}"><label><input type="checkbox" data-i="${i}"${o.x.off ? '' : ' checked'}><span class="wtag">${A.cutName(o.x)}</span><small>${fmt(o.x.s)}</small> ${escH(o.x.txt || `${(o.x.e - o.x.s).toFixed(1)} 秒`)}</label><button data-i="${i}" aria-label="播放這裡前後">▶</button></div>`).join('');
   $('#auCutBtns').hidden = !cs.length;
 }
 $('#auCuts').addEventListener('change', (e) => { const o = allCuts()[+e.target.dataset.i]; if (!o) return; o.x.off = e.target.checked ? undefined : 1; A.rebuild(); A.renderClips(); A.save(); draw(); });
 $('#auCuts').addEventListener('click', (e) => { const b = e.target.closest('button[data-i]'); if (!b) return; const o = allCuts()[+b.dataset.i]; if (!o) return; const t = A.toTL(o.c.id, o.x.off ? o.x.s : o.x.s - .05) ?? A.toTL(o.c.id, o.x.e + .05); if (t != null) A.playRange(Math.max(0, t - 1.5), Math.min(A.total - .01, t + (o.x.off ? o.x.e - o.x.s : 0) + 1.5)); });
 $('#auCutNone').addEventListener('click', () => { allCuts().forEach((o) => { if (o.x.k !== 'man' && !o.x.man) o.x.off = 1; }); A.rebuild(); A.renderClips(); A.save(); draw(); toast('已全部還原'); });
-$('#auCutAll').addEventListener('click', () => { allCuts().forEach((o) => { delete o.x.off; }); A.rebuild(); A.renderClips(); A.save(); draw(); });
+$('#auCutAll').addEventListener('click', () => { allCuts().forEach((o) => { if (!o.x.maybe) delete o.x.off; }); A.rebuild(); A.renderClips(); A.save(); draw(); });
 $('#auTitle').addEventListener('input', (e) => { A.S.title.text = e.target.value; A.ensureFont(e.target.value); A.syncTitle(); A.save(); });
 $('#auTpls').addEventListener('click', (e) => { const b = e.target.closest('.tpl'); if (b) { A.applyTemplate(b.dataset.id); refresh(); } });
 $('#auMoreTpl').addEventListener('click', () => A.setTab('tpl'));

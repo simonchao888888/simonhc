@@ -2,9 +2,6 @@
 name: Houlala Mac 量時間
 on:
   workflow_dispatch:
-  push:
-    branches: ['claude/lucid-darwin-7myzve']
-    paths: ['houlala/test/mac/**', '.github/workflows/houlala-mac-perf.yml']
 permissions:
   contents: read
 jobs:
