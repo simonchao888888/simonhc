@@ -1,6 +1,6 @@
 # 用 GitHub 的 macOS 主機（真的 Chrome、Safari）量一鍵成片的時間。手動執行；公開專案不收費
 # what：now＝量正式站（預設，Chrome 與 Safari）；safari＝只跑 Safari；before＝在同一種主機量改版前的 B2.0 與手機模式（模擬）
-# ios＝在 iPhone 模擬器的 Safari 跑一次，找 iOS 專屬的錯誤（速度不能代表真機）
+# ios＝在電腦版 Safari 與 iPhone 模擬器的 Safari 各跑一次，找 Safari 專屬的錯誤（速度不能代表真機）
 # os：排不到 macos-15 時可改用 macos-14、macos-15-intel、macos-26
 name: Houlala Mac 量時間
 on:
@@ -76,12 +76,17 @@ jobs:
         with: { sparse-checkout: "houlala/public\nhoulala/test/mac", fetch-depth: 1 }
       - uses: actions/download-artifact@v4
         with: { name: videos, path: '${{ runner.temp }}/v' }
-      - name: iPhone 模擬器
+      - name: 電腦版 Safari
         run: |
-          mkdir -p "$RUNNER_TEMP/w/a" "$RUNNER_TEMP/w/b"; xcodebuild -version | head -1
-          OUT="$RUNNER_TEMP/w/a" node houlala/test/mac/ios.mjs "$RUNNER_TEMP/v/hevc60.mov"
-          xcrun simctl shutdown all || true
-          OUT="$RUNNER_TEMP/w/b" node houlala/test/mac/ios.mjs "$RUNNER_TEMP/v/t180.mp4" q720
+          mkdir -p "$RUNNER_TEMP/w/s1" "$RUNNER_TEMP/w/s2" "$RUNNER_TEMP/w/i1" "$RUNNER_TEMP/w/i2"
+          SAFARI=1 LIMIT=420 OUT="$RUNNER_TEMP/w/s1" node houlala/test/mac/ios.mjs "$RUNNER_TEMP/v/t180.mp4"; killall Safari || true
+          SAFARI=1 LIMIT=300 OUT="$RUNNER_TEMP/w/s2" node houlala/test/mac/ios.mjs "$RUNNER_TEMP/v/hevc60.mov"; killall Safari || true
+      - name: iPhone 模擬器
+        if: always()
+        run: |
+          xcodebuild -version | head -1
+          LIMIT=900 OUT="$RUNNER_TEMP/w/i1" node houlala/test/mac/ios.mjs "$RUNNER_TEMP/v/hevc60.mov"; xcrun simctl shutdown all || true
+          LIMIT=900 OUT="$RUNNER_TEMP/w/i2" node houlala/test/mac/ios.mjs "$RUNNER_TEMP/v/t180.mp4" q720
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: perf-ios, path: '${{ runner.temp }}/w', retention-days: 3, compression-level: 0 }
