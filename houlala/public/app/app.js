@@ -2159,7 +2159,8 @@ async function benchRun(q) {
   // 這台裝置第一次使用：剛才編碼器、顯示卡和程式都還在暖機，量到的會偏低、選錯畫法（實測過 135 秒和 64 秒的差別）。沒有明顯分出快慢（差兩倍）就趁暖機後再量，取快的
   const unsure = () => canG() && top.g < Math.max(top.w, top.d) * 2; if (!n && unsure()) { await run('g'); if (unsure()) await run(top.d > top.w ? 'd' : 'w'); }
   for (const x in top) if (!now[x]) top[x] = 0;
-  const old = Math.max(top.w, top.d), gx = off || bad || lsGet('hl:gx') === 'no' ? 0 : top.g, g = gx > old * 1.05 && await gxProof(q); HLApp.paths = { ...top }; if (gx > old * 1.05 && !g) lsSet('hl:gx', 'no');
+  // 差不多快就選顯示卡合成：試跑很短、誤差大，而且正式匯出時還要同時播預覽，一般畫法吃處理器會變慢（實測試跑都是 67～68 格，正式匯出 52 格和 84 格）
+  const old = Math.max(top.w, top.d), gx = off || bad || lsGet('hl:gx') === 'no' ? 0 : top.g, g = gx > old * .9 && await gxProof(q); HLApp.paths = { ...top }; if (gx > old * .9 && !g) lsSet('hl:gx', 'no');
   const best = g ? gx : old, pick = g ? 'g' : top.d > top.w * 1.05 ? 'd' : 'w'; if (!best) return null; if (bad || off) ownPath = { key: clipKey(), path: pick }; // 只有這支影片不適合時不記下來，下一支重新挑
   const was = lsGet('hl:path'); if (lsGet('hl:gx') !== 'no' || !off) lsSet('hl:path', bad || off ? null : pick); if (!bad && !off) { lsSet('hl:benchn', n + 1); lsSet('hl:benchv', JSON.stringify({ q, ...top })); }
   if (was !== pick || !lsGet('hl:real_' + q)) lsSet(fpsKey(q), best.toFixed(1)); return +lsGet(fpsKey(q)); // 已經有實際匯出的速度就不用試跑的數字蓋掉
