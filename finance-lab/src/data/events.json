@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-24T15:00:59+08:00",
+ "updated_at": "2026-12-24T17:01:08+08:00",
  "items": [
   {
    "id": "44e665a4bced",
@@ -42,6 +42,86 @@
    "newsletter_candidate": false
   },
   {
+   "id": "fbd5d43a109d",
+   "url": "https://www.cbc.gov.tw/tw/cp-302-197419-ca895-1.html",
+   "url_key": "https://www.cbc.gov.tw/tw/cp-302-197419-ca895-1.html",
+   "title": "115年11月消費者貸款及建築貸款餘額統計表",
+   "institution": "中央銀行",
+   "country": "TW",
+   "topic": "cbc",
+   "source_id": "cbc_press",
+   "published": "2026-12-24T00:00:00+08:00",
+   "collected_at": "2026-12-24T17:00:57+08:00",
+   "extract": null,
+   "official_summary": null,
+   "scores": {
+    "financing": 70,
+    "taiwan": 95,
+    "credibility": 100,
+    "education": 70,
+    "timeliness": 100
+   },
+   "score": 83.8,
+   "method": "rule",
+   "content_hash": "6947b21258aa907e",
+   "verification": {
+    "rules": [
+     "✓ 來源連結有效且可讀取",
+     "✓ 發布日期 2026-12-24"
+    ],
+    "facts": [
+     "— 未做 AI 萃取：只發布官方標題與原文連結，沒有需要查證的摘要"
+    ]
+   },
+   "tier": "green",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-12-24",
+    "— 未做 AI 萃取：只發布官方標題與原文連結，沒有需要查證的摘要"
+   ],
+   "newsletter_candidate": true
+  },
+  {
+   "id": "203674f49f27",
+   "url": "https://www.cbc.gov.tw/tw/cp-302-197418-f7705-1.html",
+   "url_key": "https://www.cbc.gov.tw/tw/cp-302-197418-f7705-1.html",
+   "title": "中央銀行重要人事異動",
+   "institution": "中央銀行",
+   "country": "TW",
+   "topic": "cbc",
+   "source_id": "cbc_press",
+   "published": "2026-12-24T00:00:00+08:00",
+   "collected_at": "2026-12-24T17:00:58+08:00",
+   "extract": null,
+   "official_summary": null,
+   "scores": {
+    "financing": 30,
+    "taiwan": 95,
+    "credibility": 100,
+    "education": 40,
+    "timeliness": 100
+   },
+   "score": 65.2,
+   "method": "rule",
+   "content_hash": "77776c71243c0982",
+   "verification": {
+    "rules": [
+     "✓ 來源連結有效且可讀取",
+     "✓ 發布日期 2026-12-24"
+    ],
+    "facts": [
+     "— 未做 AI 萃取：只發布官方標題與原文連結，沒有需要查證的摘要"
+    ]
+   },
+   "tier": "green",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-12-24",
+    "— 未做 AI 萃取：只發布官方標題與原文連結，沒有需要查證的摘要"
+   ],
+   "newsletter_candidate": false
+  },
+  {
    "id": "1820ef45d4bc",
    "url": "https://www.cbc.gov.tw/tw/cp-302-197408-29f19-1.html",
    "url_key": "https://www.cbc.gov.tw/tw/cp-302-197408-29f19-1.html",
@@ -64,6 +144,46 @@
    "score": 65.2,
    "method": "rule",
    "content_hash": "5083d06d7786f442",
+   "verification": {
+    "rules": [
+     "✓ 來源連結有效且可讀取",
+     "✓ 發布日期 2026-12-23"
+    ],
+    "facts": [
+     "— 未做 AI 萃取：只發布官方標題與原文連結，沒有需要查證的摘要"
+    ]
+   },
+   "tier": "green",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-12-23",
+    "— 未做 AI 萃取：只發布官方標題與原文連結，沒有需要查證的摘要"
+   ],
+   "newsletter_candidate": false
+  },
+  {
+   "id": "1c7e627c57d0",
+   "url": "https://www.cbc.gov.tw/tw/cp-302-197416-9bab2-1.html",
+   "url_key": "https://www.cbc.gov.tw/tw/cp-302-197416-9bab2-1.html",
+   "title": "116年第1季中央銀行定期存單標售發行資訊",
+   "institution": "中央銀行",
+   "country": "TW",
+   "topic": "cbc",
+   "source_id": "cbc_press",
+   "published": "2026-12-23T00:00:00+08:00",
+   "collected_at": "2026-12-24T17:00:59+08:00",
+   "extract": null,
+   "official_summary": null,
+   "scores": {
+    "financing": 30,
+    "taiwan": 95,
+    "credibility": 100,
+    "education": 40,
+    "timeliness": 70
+   },
+   "score": 63.8,
+   "method": "rule",
+   "content_hash": "59b4bc49f440da61",
    "verification": {
     "rules": [
      "✓ 來源連結有效且可讀取",

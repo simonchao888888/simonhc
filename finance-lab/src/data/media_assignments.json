@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-24T15:01:00+08:00",
+ "updated_at": "2026-12-24T17:01:08+08:00",
  "events": {
   "44e665a4bced": {
    "theme": "policy",
@@ -17,6 +17,43 @@
    "top_score": 88.0,
    "fallback": null
   },
+  "fbd5d43a109d": {
+   "theme": "realestate",
+   "institution": "cbc",
+   "country": "TW",
+   "confidence": 0.36,
+   "method": "rules",
+   "candidates": [
+    "po-cbc-buildings",
+    "po-cbc-tower",
+    "po-cbc-pair",
+    "po-cbc-trees",
+    "po-cbc-front",
+    "re-taipei-curved",
+    "re-xinbeitou",
+    "re-construction-cranes",
+    "re-hsinchu-tofu-night",
+    "re-daan-old-apartment"
+   ],
+   "top_score": 91.5,
+   "fallback": null
+  },
+  "203674f49f27": {
+   "theme": "policy",
+   "institution": "cbc",
+   "country": "TW",
+   "confidence": 0.64,
+   "method": "rules",
+   "candidates": [
+    "po-cbc-front",
+    "po-cbc-tower",
+    "po-cbc-pair",
+    "po-cbc-trees",
+    "po-cbc-buildings"
+   ],
+   "top_score": 88.0,
+   "fallback": null
+  },
   "1820ef45d4bc": {
    "theme": "policy",
    "institution": "cbc",
@@ -29,6 +66,22 @@
     "po-cbc-tower",
     "po-cbc-buildings",
     "po-cbc-front"
+   ],
+   "top_score": 88.0,
+   "fallback": null
+  },
+  "1c7e627c57d0": {
+   "theme": "policy",
+   "institution": "cbc",
+   "country": "TW",
+   "confidence": 0.64,
+   "method": "rules",
+   "candidates": [
+    "po-cbc-tower",
+    "po-cbc-pair",
+    "po-cbc-front",
+    "po-cbc-trees",
+    "po-cbc-buildings"
    ],
    "top_score": 88.0,
    "fallback": null

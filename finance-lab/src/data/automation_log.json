@@ -1,26 +1,5 @@
 [
  {
-  "at": "2026-12-15T10:24:30+08:00",
-  "env": "production",
-  "job": "newsletter",
-  "status": "warn",
-  "msg": "排程未產生今日電子報，由 events 工作自動補產生第 4 期"
- },
- {
-  "at": "2026-12-15T15:23:27+08:00",
-  "env": "production",
-  "job": "indicators",
-  "status": "error",
-  "msg": "tw_mortgage_rate: 新聞列表第一頁沒有『五大銀行新承做放款』新聞稿（將沿用上次資料）"
- },
- {
-  "at": "2026-12-15T15:23:38+08:00",
-  "env": "production",
-  "job": "indicators",
-  "status": "partial",
-  "msg": "成功 18、失敗 1"
- },
- {
   "at": "2026-12-15T15:23:51+08:00",
   "env": "production",
   "job": "events",
@@ -3498,5 +3477,26 @@
   "job": "media",
   "status": "ok",
   "msg": "新聞圖片配對 102 則：banking 21、bonds 3、insurance 2、policy 67、realestate 2、stocks 6、tech 1"
+ },
+ {
+  "at": "2026-12-24T17:00:55+08:00",
+  "env": "production",
+  "job": "collect",
+  "status": "error",
+  "msg": "fsc_news: ['https://www.fsc.gov.tw/RSS/Messages?serno=201202290009&language=chinese → HTTP 403', 'https://www.fsc.gov.tw/ch/home.jsp?id=96&parentpath=0,2 → HTTP 403']"
+ },
+ {
+  "at": "2026-12-24T17:01:08+08:00",
+  "env": "production",
+  "job": "events",
+  "status": "ok",
+  "msg": "新增 3 則：綠 3、黃 0、紅 0；AI 萃取 0 則（AI 未設定金鑰，改用規則萃取）"
+ },
+ {
+  "at": "2026-12-24T17:01:08+08:00",
+  "env": "production",
+  "job": "media",
+  "status": "ok",
+  "msg": "新聞圖片配對 105 則：banking 21、bonds 3、insurance 2、policy 69、realestate 3、stocks 6、tech 1"
  }
 ]
