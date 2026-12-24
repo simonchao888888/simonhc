@@ -1,4 +1,4 @@
-# Simon HC Interior Studio B7.0（95 分優化，分四階段上線；B7.0 為獨立審查後的修正）
+# Simon HC Interior Studio B7.1（95 分優化，分四階段上線；B7.0、B7.1 為獨立審查後的修正）
 
 沒寫到的部分沿用 `docs/interior-b65/README.md`。
 
@@ -41,7 +41,8 @@
 - 「不含」清單全部列出，不再只取前 5 項；中古屋行情標明參考的是「老屋翻新」。
 - PDF 疊一層看不見的文字（`rec()`），可以搜尋、複製，Email、網址、QR code 可以點。
 - 材質只能加在 `tex.js` 的 `MATS`，否則背景計算程式會停掉（`mats.mjs` 檢查）。
-- 測試：`ui70.cjs cmp|cmpm|note|pdf|dimm`、`mats.mjs`。
+- B7.1：「轉售」「老屋活化」兩種用途在新成屋專案會改用中古屋／老屋單價（`PURPOSE.cond`，原屋況存在 `budget.cond0`，換用途或復原會還原）；方案卡列出屋況與不含項目；健檢面積與平面圖共用 `areaRows()`。
+- 測試：`ui70.cjs cmp|cmpm|note|flip|pdf|dimm`、`mats.mjs`。
 
 ## 測試（本機 `public/` 開 8766）
 - `ui66.cjs nav|navm|reload|health|scale|gap`，其餘 `ui.cjs`、`ui6.cjs`、`ui65.cjs` 同前；一次最多 4 組，否則軟體 3D 會逾時。

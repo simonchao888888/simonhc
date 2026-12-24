@@ -1,5 +1,6 @@
 import {PURPOSE,purposeBudget} from './purpose.js';
-import {totals,ITEMS,rg,rgN} from './budget.js';
+import {totals,ITEMS,rg,rgN,scope} from './budget.js';
+import {COND} from './prices.js';
 import {cleanSite} from './site65.js';
 const keys=['reno','furn'];
 const round=x=>Math.round((x+1e-9)*10)/10;
@@ -44,10 +45,12 @@ export function compare(p,offers){
   const q=PURPOSE[k],t=offers[k].t,d=phase(t,cap,rs);
   const status=d.missing.length?'必要工項待核對':d.gap>1e-8?'尚缺 '+Math.max(.1,d.gap).toFixed(1)+' 萬':'餘裕 '+Math.max(0,-d.gap).toFixed(1)+' 萬';
   return `<article class="choice65 ${p.purpose===k?'chosen':''}"><img alt="竹科小家庭風格示意" src="shots65/st_${q.style}.webp"><div><b>${q.name}</b><strong>${rgN(t)} <small>萬</small></strong>
+  <p>屋況：${COND[t.cond]?.name||'舊版單價'}${offers[k].budget.cond0?'（這個用途改用此屋況計算）':''}</p>
   <p>中間值 ${t.total.toFixed(1)} 萬</p>
   <p>必要項 ${t.need.toFixed(1)} ＋ 選配 ${(t.sub-t.need).toFixed(1)} ＋ 預備金 ${t.res.toFixed(1)}</p>
   <meter class="${t.total>cap?'over65':''}" aria-label="預算使用比例" min="0" max="${Math.max(.001,cap)}" value="${Math.min(cap,t.total)}"></meter>
   <p>${d.missing.length?'待核對 '+d.missing.join('、'):d.later.length?'建議延後 '+d.later.join('、'):'按完整方案估算'}</p>
+  <details class="sc65"><summary>看包含哪些工項 ▾</summary><p><b>含</b> ${scope(t).on.join('、')}</p></details><p class="no65"><b>不含</b> ${scope(t).off.join('、')}</p>
   <div class="gap65"><b>首期 ${d.total.toFixed(1)} 萬</b>　<span class="${d.gap>0||d.missing.length?'bad65':''}">${status}</span></div>
   <button class="edge" data-a="purpose:${k}">套用完整方案</button>${d.later.length&&!d.off.length?`<button class="edge" data-a="purpose:${k}:part">套用首期預算 · ${d.total.toFixed(1)} 萬</button>`:''}</div></article>`
  }).join('');
@@ -93,7 +96,8 @@ export function restore65(now,then){
   if(now.over[k]?.manual65){a.on=now.over[k].on;a.manual65=true;delete a.defer65}
   if(Object.keys(a).length)over[k]=a;else delete over[k];
  }
- return {...then,cond:now.cond,limAuto:now.limAuto,over,limit:now.limit,reserve:now.reserve,site:now.site,ask65:now.ask65,v65:now.v65};
+ const cd=!!now.cond0===!!then.cond0?{cond:now.cond,cond0:now.cond0}:then.cond0?(now.cond===then.cond0?{cond:then.cond,cond0:then.cond0}:{cond:now.cond,cond0:undefined}):{cond:now.cond0,cond0:undefined}; // 復原或重做用途時，屋況跟著回來
+ return {...then,...cd,limAuto:now.limAuto,over,limit:now.limit,reserve:now.reserve,site:now.site,ask65:now.ask65,v65:now.v65};
 }
 
 /** 匯入檔不可信：預算只留數字、布林與已知工項 */
@@ -106,5 +110,5 @@ export function cleanBudget(b){
   if(/^\d{4}-\d\d-\d\d$/.test(o.date))q.date=o.date;
   over[k]=q;
  }
- return {v:6,cond:['new','used','old'].includes(b.cond)?b.cond:null,limAuto:b.limAuto===true,level:Math.round(num(b.level,0,3,1)),reserve:num(b.reserve,0,50,10),limit:num(b.limit,0,1e6,120),over,...(b.v65?{v65:1}:{}),...(b.phase65?{phase65:true}:{}),...(Array.isArray(b.ask65)?{ask65:b.ask65.filter(k=>over[k])}:{}),site:cleanSite(b.site)};
+ return {v:6,cond:['new','used','old'].includes(b.cond)?b.cond:null,limAuto:b.limAuto===true,level:Math.round(num(b.level,0,3,1)),reserve:num(b.reserve,0,50,10),limit:num(b.limit,0,1e6,120),over,...(b.cond0==='new'?{cond0:'new'}:{}),...(b.v65?{v65:1}:{}),...(b.phase65?{phase65:true}:{}),...(Array.isArray(b.ask65)?{ask65:b.ask65.filter(k=>over[k])}:{}),site:cleanSite(b.site)};
 }
