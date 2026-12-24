@@ -6365,9 +6365,10 @@
    "status": "done",
    "claimed_by": "1223-2219-c",
    "claimed_at": "2026-12-23T22:22:00+08:00",
-   "result": "not_found",
-   "done_at": "2026-12-23T23:30:45+08:00",
-   "run": "第 59 次"
+   "result": "confirmed",
+   "done_at": "2026-12-24T13:01:04+08:00",
+   "run": "第 66 次",
+   "note": "原判 not_found，第 66 次補查切片時由華視報導確認"
   },
   {
    "key": "nfa-M21L11P1",
@@ -36759,9 +36760,12 @@
    "city": "基隆市",
    "year": 1994,
    "queries": 2,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1224-1219-S1",
-   "claimed_at": "2026-12-24T12:22:05+08:00"
+   "claimed_at": "2026-12-24T12:22:05+08:00",
+   "result": "done",
+   "done_at": "2026-12-24T12:59:38+08:00",
+   "run": "第 66 次"
   },
   {
    "key": "slice-1994-苗栗縣",
@@ -36769,9 +36773,12 @@
    "city": "苗栗縣",
    "year": 1994,
    "queries": 2,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1224-1219-S2",
-   "claimed_at": "2026-12-24T12:22:05+08:00"
+   "claimed_at": "2026-12-24T12:22:05+08:00",
+   "result": "done",
+   "done_at": "2026-12-24T12:59:38+08:00",
+   "run": "第 66 次"
   },
   {
    "key": "slice-1994-南投縣",
@@ -36779,9 +36786,12 @@
    "city": "南投縣",
    "year": 1994,
    "queries": 2,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1224-1219-S3",
-   "claimed_at": "2026-12-24T12:22:05+08:00"
+   "claimed_at": "2026-12-24T12:22:05+08:00",
+   "result": "done",
+   "done_at": "2026-12-24T12:59:38+08:00",
+   "run": "第 66 次"
   },
   {
    "key": "slice-1994-雲林縣",
@@ -36789,9 +36799,12 @@
    "city": "雲林縣",
    "year": 1994,
    "queries": 2,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1224-1219-S4",
-   "claimed_at": "2026-12-24T12:22:06+08:00"
+   "claimed_at": "2026-12-24T12:22:06+08:00",
+   "result": "done",
+   "done_at": "2026-12-24T12:59:38+08:00",
+   "run": "第 66 次"
   },
   {
    "key": "slice-1994-嘉義市",
@@ -36799,9 +36812,12 @@
    "city": "嘉義市",
    "year": 1994,
    "queries": 2,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1224-1219-S4",
-   "claimed_at": "2026-12-24T12:22:06+08:00"
+   "claimed_at": "2026-12-24T12:22:06+08:00",
+   "result": "done",
+   "done_at": "2026-12-24T12:59:38+08:00",
+   "run": "第 66 次"
   },
   {
    "key": "slice-1994-嘉義縣",
@@ -36809,9 +36825,12 @@
    "city": "嘉義縣",
    "year": 1994,
    "queries": 2,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1224-1219-S4",
-   "claimed_at": "2026-12-24T12:22:06+08:00"
+   "claimed_at": "2026-12-24T12:22:06+08:00",
+   "result": "done",
+   "done_at": "2026-12-24T12:59:38+08:00",
+   "run": "第 66 次"
   },
   {
    "key": "slice-1994-屏東縣",
@@ -36859,9 +36878,12 @@
    "city": "金門縣",
    "year": 1994,
    "queries": 2,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1224-1219-N",
-   "claimed_at": "2026-12-24T12:22:05+08:00"
+   "claimed_at": "2026-12-24T12:22:05+08:00",
+   "result": "done",
+   "done_at": "2026-12-24T12:59:38+08:00",
+   "run": "第 66 次"
   },
   {
    "key": "slice-1994-連江縣",
@@ -36869,9 +36891,12 @@
    "city": "連江縣",
    "year": 1994,
    "queries": 2,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1224-1219-N",
-   "claimed_at": "2026-12-24T12:22:05+08:00"
+   "claimed_at": "2026-12-24T12:22:05+08:00",
+   "result": "done",
+   "done_at": "2026-12-24T12:59:38+08:00",
+   "run": "第 66 次"
   },
   {
    "key": "slice-1994-彰化縣",
@@ -36879,9 +36904,12 @@
    "city": "彰化縣",
    "year": 1994,
    "queries": 3,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1224-1219-S3",
-   "claimed_at": "2026-12-24T12:22:05+08:00"
+   "claimed_at": "2026-12-24T12:22:05+08:00",
+   "result": "done",
+   "done_at": "2026-12-24T12:59:38+08:00",
+   "run": "第 66 次"
   },
   {
    "key": "slice-1994-新北市",
@@ -36889,9 +36917,12 @@
    "city": "新北市",
    "year": 1994,
    "queries": 4,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1224-1219-S1",
-   "claimed_at": "2026-12-24T12:22:05+08:00"
+   "claimed_at": "2026-12-24T12:22:05+08:00",
+   "result": "done",
+   "done_at": "2026-12-24T12:59:38+08:00",
+   "run": "第 66 次"
   },
   {
    "key": "slice-1994-桃園市",
@@ -36899,9 +36930,12 @@
    "city": "桃園市",
    "year": 1994,
    "queries": 4,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1224-1219-S2",
-   "claimed_at": "2026-12-24T12:22:05+08:00"
+   "claimed_at": "2026-12-24T12:22:05+08:00",
+   "result": "done",
+   "done_at": "2026-12-24T12:59:38+08:00",
+   "run": "第 66 次"
   },
   {
    "key": "slice-1994-台中市",
@@ -36909,9 +36943,12 @@
    "city": "台中市",
    "year": 1994,
    "queries": 4,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1224-1219-S3",
-   "claimed_at": "2026-12-24T12:22:05+08:00"
+   "claimed_at": "2026-12-24T12:22:05+08:00",
+   "result": "done",
+   "done_at": "2026-12-24T12:59:38+08:00",
+   "run": "第 66 次"
   },
   {
    "key": "slice-1994-台南市",
@@ -36919,9 +36956,12 @@
    "city": "台南市",
    "year": 1994,
    "queries": 4,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1224-1219-S4",
-   "claimed_at": "2026-12-24T12:22:06+08:00"
+   "claimed_at": "2026-12-24T12:22:06+08:00",
+   "result": "done",
+   "done_at": "2026-12-24T12:59:38+08:00",
+   "run": "第 66 次"
   },
   {
    "key": "slice-1994-高雄市",
@@ -36937,9 +36977,12 @@
    "city": "新竹市／新竹縣",
    "year": 1994,
    "queries": 4,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1224-1219-S2",
-   "claimed_at": "2026-12-24T12:22:05+08:00"
+   "claimed_at": "2026-12-24T12:22:05+08:00",
+   "result": "done",
+   "done_at": "2026-12-24T12:59:38+08:00",
+   "run": "第 66 次"
   },
   {
    "key": "slice-1994-台北市",
@@ -36947,9 +36990,12 @@
    "city": "台北市",
    "year": 1994,
    "queries": 5,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1224-1219-S1",
-   "claimed_at": "2026-12-24T12:22:05+08:00"
+   "claimed_at": "2026-12-24T12:22:05+08:00",
+   "result": "done",
+   "done_at": "2026-12-24T12:59:38+08:00",
+   "run": "第 66 次"
   },
   {
    "key": "slice-1993-基隆市",
@@ -36957,9 +37003,12 @@
    "city": "基隆市",
    "year": 1993,
    "queries": 2,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1224-1219-S1",
-   "claimed_at": "2026-12-24T12:22:05+08:00"
+   "claimed_at": "2026-12-24T12:22:05+08:00",
+   "result": "done",
+   "done_at": "2026-12-24T12:59:38+08:00",
+   "run": "第 66 次"
   },
   {
    "key": "slice-1993-苗栗縣",
@@ -36967,9 +37016,12 @@
    "city": "苗栗縣",
    "year": 1993,
    "queries": 2,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1224-1219-S2",
-   "claimed_at": "2026-12-24T12:22:05+08:00"
+   "claimed_at": "2026-12-24T12:22:05+08:00",
+   "result": "done",
+   "done_at": "2026-12-24T12:59:38+08:00",
+   "run": "第 66 次"
   },
   {
    "key": "slice-1993-南投縣",
@@ -36977,9 +37029,12 @@
    "city": "南投縣",
    "year": 1993,
    "queries": 2,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1224-1219-S3",
-   "claimed_at": "2026-12-24T12:22:05+08:00"
+   "claimed_at": "2026-12-24T12:22:05+08:00",
+   "result": "done",
+   "done_at": "2026-12-24T12:59:38+08:00",
+   "run": "第 66 次"
   },
   {
    "key": "slice-1993-雲林縣",
@@ -36987,9 +37042,12 @@
    "city": "雲林縣",
    "year": 1993,
    "queries": 2,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1224-1219-S4",
-   "claimed_at": "2026-12-24T12:22:06+08:00"
+   "claimed_at": "2026-12-24T12:22:06+08:00",
+   "result": "done",
+   "done_at": "2026-12-24T12:59:38+08:00",
+   "run": "第 66 次"
   },
   {
    "key": "slice-1993-嘉義市",
@@ -36997,9 +37055,12 @@
    "city": "嘉義市",
    "year": 1993,
    "queries": 2,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1224-1219-S4",
-   "claimed_at": "2026-12-24T12:22:06+08:00"
+   "claimed_at": "2026-12-24T12:22:06+08:00",
+   "result": "done",
+   "done_at": "2026-12-24T12:59:38+08:00",
+   "run": "第 66 次"
   },
   {
    "key": "slice-1993-嘉義縣",
@@ -37007,9 +37068,12 @@
    "city": "嘉義縣",
    "year": 1993,
    "queries": 2,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1224-1219-S4",
-   "claimed_at": "2026-12-24T12:22:06+08:00"
+   "claimed_at": "2026-12-24T12:22:06+08:00",
+   "result": "done",
+   "done_at": "2026-12-24T12:59:38+08:00",
+   "run": "第 66 次"
   },
   {
    "key": "slice-1993-屏東縣",
@@ -37057,9 +37121,12 @@
    "city": "金門縣",
    "year": 1993,
    "queries": 2,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1224-1219-N",
-   "claimed_at": "2026-12-24T12:22:05+08:00"
+   "claimed_at": "2026-12-24T12:22:05+08:00",
+   "result": "done",
+   "done_at": "2026-12-24T12:59:38+08:00",
+   "run": "第 66 次"
   },
   {
    "key": "slice-1993-連江縣",
@@ -37067,9 +37134,12 @@
    "city": "連江縣",
    "year": 1993,
    "queries": 2,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1224-1219-N",
-   "claimed_at": "2026-12-24T12:22:05+08:00"
+   "claimed_at": "2026-12-24T12:22:05+08:00",
+   "result": "done",
+   "done_at": "2026-12-24T12:59:38+08:00",
+   "run": "第 66 次"
   },
   {
    "key": "slice-1993-彰化縣",
@@ -37077,9 +37147,12 @@
    "city": "彰化縣",
    "year": 1993,
    "queries": 3,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1224-1219-S3",
-   "claimed_at": "2026-12-24T12:22:05+08:00"
+   "claimed_at": "2026-12-24T12:22:05+08:00",
+   "result": "done",
+   "done_at": "2026-12-24T12:59:38+08:00",
+   "run": "第 66 次"
   },
   {
    "key": "slice-1993-新北市",
@@ -37087,9 +37160,12 @@
    "city": "新北市",
    "year": 1993,
    "queries": 4,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1224-1219-S1",
-   "claimed_at": "2026-12-24T12:22:05+08:00"
+   "claimed_at": "2026-12-24T12:22:05+08:00",
+   "result": "done",
+   "done_at": "2026-12-24T12:59:38+08:00",
+   "run": "第 66 次"
   },
   {
    "key": "slice-1993-桃園市",
@@ -37097,9 +37173,12 @@
    "city": "桃園市",
    "year": 1993,
    "queries": 4,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1224-1219-S2",
-   "claimed_at": "2026-12-24T12:22:05+08:00"
+   "claimed_at": "2026-12-24T12:22:05+08:00",
+   "result": "done",
+   "done_at": "2026-12-24T12:59:38+08:00",
+   "run": "第 66 次"
   },
   {
    "key": "slice-1993-台中市",
@@ -37107,9 +37186,12 @@
    "city": "台中市",
    "year": 1993,
    "queries": 4,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1224-1219-S3",
-   "claimed_at": "2026-12-24T12:22:05+08:00"
+   "claimed_at": "2026-12-24T12:22:05+08:00",
+   "result": "done",
+   "done_at": "2026-12-24T12:59:38+08:00",
+   "run": "第 66 次"
   },
   {
    "key": "slice-1993-台南市",
@@ -37117,9 +37199,12 @@
    "city": "台南市",
    "year": 1993,
    "queries": 4,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1224-1219-S4",
-   "claimed_at": "2026-12-24T12:22:06+08:00"
+   "claimed_at": "2026-12-24T12:22:06+08:00",
+   "result": "done",
+   "done_at": "2026-12-24T12:59:38+08:00",
+   "run": "第 66 次"
   },
   {
    "key": "slice-1993-高雄市",
@@ -37135,9 +37220,12 @@
    "city": "新竹市／新竹縣",
    "year": 1993,
    "queries": 4,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1224-1219-S2",
-   "claimed_at": "2026-12-24T12:22:05+08:00"
+   "claimed_at": "2026-12-24T12:22:05+08:00",
+   "result": "done",
+   "done_at": "2026-12-24T12:59:38+08:00",
+   "run": "第 66 次"
   },
   {
    "key": "slice-1993-台北市",
@@ -37145,9 +37233,12 @@
    "city": "台北市",
    "year": 1993,
    "queries": 5,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1224-1219-S1",
-   "claimed_at": "2026-12-24T12:22:05+08:00"
+   "claimed_at": "2026-12-24T12:22:05+08:00",
+   "result": "done",
+   "done_at": "2026-12-24T12:59:38+08:00",
+   "run": "第 66 次"
   },
   {
    "key": "slice-1992-基隆市",
@@ -37155,9 +37246,12 @@
    "city": "基隆市",
    "year": 1992,
    "queries": 2,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1224-1219-S1",
-   "claimed_at": "2026-12-24T12:22:05+08:00"
+   "claimed_at": "2026-12-24T12:22:05+08:00",
+   "result": "done",
+   "done_at": "2026-12-24T12:59:38+08:00",
+   "run": "第 66 次"
   },
   {
    "key": "slice-1992-苗栗縣",
@@ -37165,9 +37259,12 @@
    "city": "苗栗縣",
    "year": 1992,
    "queries": 2,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1224-1219-S2",
-   "claimed_at": "2026-12-24T12:22:05+08:00"
+   "claimed_at": "2026-12-24T12:22:05+08:00",
+   "result": "done",
+   "done_at": "2026-12-24T12:59:38+08:00",
+   "run": "第 66 次"
   },
   {
    "key": "slice-1992-南投縣",
@@ -37175,9 +37272,12 @@
    "city": "南投縣",
    "year": 1992,
    "queries": 2,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1224-1219-S3",
-   "claimed_at": "2026-12-24T12:22:05+08:00"
+   "claimed_at": "2026-12-24T12:22:05+08:00",
+   "result": "done",
+   "done_at": "2026-12-24T12:59:38+08:00",
+   "run": "第 66 次"
   },
   {
    "key": "slice-1992-雲林縣",
@@ -37185,9 +37285,12 @@
    "city": "雲林縣",
    "year": 1992,
    "queries": 2,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1224-1219-S4",
-   "claimed_at": "2026-12-24T12:22:06+08:00"
+   "claimed_at": "2026-12-24T12:22:06+08:00",
+   "result": "done",
+   "done_at": "2026-12-24T12:59:38+08:00",
+   "run": "第 66 次"
   },
   {
    "key": "slice-1992-嘉義市",
@@ -37195,9 +37298,12 @@
    "city": "嘉義市",
    "year": 1992,
    "queries": 2,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1224-1219-S4",
-   "claimed_at": "2026-12-24T12:22:06+08:00"
+   "claimed_at": "2026-12-24T12:22:06+08:00",
+   "result": "done",
+   "done_at": "2026-12-24T12:59:38+08:00",
+   "run": "第 66 次"
   },
   {
    "key": "slice-1992-嘉義縣",
@@ -37205,9 +37311,12 @@
    "city": "嘉義縣",
    "year": 1992,
    "queries": 2,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1224-1219-S4",
-   "claimed_at": "2026-12-24T12:22:06+08:00"
+   "claimed_at": "2026-12-24T12:22:06+08:00",
+   "result": "done",
+   "done_at": "2026-12-24T12:59:38+08:00",
+   "run": "第 66 次"
   },
   {
    "key": "slice-1992-屏東縣",
@@ -37255,9 +37364,12 @@
    "city": "金門縣",
    "year": 1992,
    "queries": 2,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1224-1219-N",
-   "claimed_at": "2026-12-24T12:22:05+08:00"
+   "claimed_at": "2026-12-24T12:22:05+08:00",
+   "result": "done",
+   "done_at": "2026-12-24T12:59:38+08:00",
+   "run": "第 66 次"
   },
   {
    "key": "slice-1992-連江縣",
@@ -37265,9 +37377,12 @@
    "city": "連江縣",
    "year": 1992,
    "queries": 2,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1224-1219-N",
-   "claimed_at": "2026-12-24T12:22:05+08:00"
+   "claimed_at": "2026-12-24T12:22:05+08:00",
+   "result": "done",
+   "done_at": "2026-12-24T12:59:38+08:00",
+   "run": "第 66 次"
   },
   {
    "key": "slice-1992-彰化縣",
@@ -37275,9 +37390,12 @@
    "city": "彰化縣",
    "year": 1992,
    "queries": 3,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1224-1219-S3",
-   "claimed_at": "2026-12-24T12:22:05+08:00"
+   "claimed_at": "2026-12-24T12:22:05+08:00",
+   "result": "done",
+   "done_at": "2026-12-24T12:59:38+08:00",
+   "run": "第 66 次"
   },
   {
    "key": "slice-1992-新北市",
@@ -37285,9 +37403,12 @@
    "city": "新北市",
    "year": 1992,
    "queries": 4,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1224-1219-S1",
-   "claimed_at": "2026-12-24T12:22:05+08:00"
+   "claimed_at": "2026-12-24T12:22:05+08:00",
+   "result": "done",
+   "done_at": "2026-12-24T12:59:38+08:00",
+   "run": "第 66 次"
   },
   {
    "key": "slice-1992-桃園市",
@@ -37295,9 +37416,12 @@
    "city": "桃園市",
    "year": 1992,
    "queries": 4,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1224-1219-S2",
-   "claimed_at": "2026-12-24T12:22:05+08:00"
+   "claimed_at": "2026-12-24T12:22:05+08:00",
+   "result": "done",
+   "done_at": "2026-12-24T12:59:38+08:00",
+   "run": "第 66 次"
   },
   {
    "key": "slice-1992-台中市",
@@ -37305,9 +37429,12 @@
    "city": "台中市",
    "year": 1992,
    "queries": 4,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1224-1219-S3",
-   "claimed_at": "2026-12-24T12:22:05+08:00"
+   "claimed_at": "2026-12-24T12:22:05+08:00",
+   "result": "done",
+   "done_at": "2026-12-24T12:59:38+08:00",
+   "run": "第 66 次"
   },
   {
    "key": "slice-1992-台南市",
@@ -37315,9 +37442,12 @@
    "city": "台南市",
    "year": 1992,
    "queries": 4,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1224-1219-S4",
-   "claimed_at": "2026-12-24T12:22:06+08:00"
+   "claimed_at": "2026-12-24T12:22:06+08:00",
+   "result": "done",
+   "done_at": "2026-12-24T12:59:38+08:00",
+   "run": "第 66 次"
   },
   {
    "key": "slice-1992-高雄市",
@@ -37333,9 +37463,12 @@
    "city": "新竹市／新竹縣",
    "year": 1992,
    "queries": 4,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1224-1219-S2",
-   "claimed_at": "2026-12-24T12:22:05+08:00"
+   "claimed_at": "2026-12-24T12:22:05+08:00",
+   "result": "done",
+   "done_at": "2026-12-24T12:59:38+08:00",
+   "run": "第 66 次"
   },
   {
    "key": "slice-1992-台北市",
@@ -37343,9 +37476,12 @@
    "city": "台北市",
    "year": 1992,
    "queries": 5,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1224-1219-S1",
-   "claimed_at": "2026-12-24T12:22:05+08:00"
+   "claimed_at": "2026-12-24T12:22:05+08:00",
+   "result": "done",
+   "done_at": "2026-12-24T12:59:38+08:00",
+   "run": "第 66 次"
   },
   {
    "key": "slice-1991-基隆市",
@@ -37353,9 +37489,12 @@
    "city": "基隆市",
    "year": 1991,
    "queries": 2,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1224-1219-S1",
-   "claimed_at": "2026-12-24T12:22:05+08:00"
+   "claimed_at": "2026-12-24T12:22:05+08:00",
+   "result": "done",
+   "done_at": "2026-12-24T12:59:38+08:00",
+   "run": "第 66 次"
   },
   {
    "key": "slice-1991-苗栗縣",
@@ -37363,9 +37502,12 @@
    "city": "苗栗縣",
    "year": 1991,
    "queries": 2,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1224-1219-S2",
-   "claimed_at": "2026-12-24T12:22:05+08:00"
+   "claimed_at": "2026-12-24T12:22:05+08:00",
+   "result": "done",
+   "done_at": "2026-12-24T12:59:38+08:00",
+   "run": "第 66 次"
   },
   {
    "key": "slice-1991-南投縣",
@@ -37373,9 +37515,12 @@
    "city": "南投縣",
    "year": 1991,
    "queries": 2,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1224-1219-S3",
-   "claimed_at": "2026-12-24T12:22:05+08:00"
+   "claimed_at": "2026-12-24T12:22:05+08:00",
+   "result": "done",
+   "done_at": "2026-12-24T12:59:38+08:00",
+   "run": "第 66 次"
   },
   {
    "key": "slice-1991-雲林縣",
@@ -37383,9 +37528,12 @@
    "city": "雲林縣",
    "year": 1991,
    "queries": 2,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1224-1219-S4",
-   "claimed_at": "2026-12-24T12:22:06+08:00"
+   "claimed_at": "2026-12-24T12:22:06+08:00",
+   "result": "done",
+   "done_at": "2026-12-24T12:59:38+08:00",
+   "run": "第 66 次"
   },
   {
    "key": "slice-1991-嘉義市",
@@ -37393,9 +37541,12 @@
    "city": "嘉義市",
    "year": 1991,
    "queries": 2,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1224-1219-S4",
-   "claimed_at": "2026-12-24T12:22:06+08:00"
+   "claimed_at": "2026-12-24T12:22:06+08:00",
+   "result": "done",
+   "done_at": "2026-12-24T12:59:38+08:00",
+   "run": "第 66 次"
   },
   {
    "key": "slice-1991-嘉義縣",
@@ -37403,9 +37554,12 @@
    "city": "嘉義縣",
    "year": 1991,
    "queries": 2,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1224-1219-S4",
-   "claimed_at": "2026-12-24T12:22:06+08:00"
+   "claimed_at": "2026-12-24T12:22:06+08:00",
+   "result": "done",
+   "done_at": "2026-12-24T12:59:38+08:00",
+   "run": "第 66 次"
   },
   {
    "key": "slice-1991-屏東縣",
@@ -37453,9 +37607,12 @@
    "city": "金門縣",
    "year": 1991,
    "queries": 2,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1224-1219-N",
-   "claimed_at": "2026-12-24T12:22:05+08:00"
+   "claimed_at": "2026-12-24T12:22:05+08:00",
+   "result": "done",
+   "done_at": "2026-12-24T12:59:38+08:00",
+   "run": "第 66 次"
   },
   {
    "key": "slice-1991-連江縣",
@@ -37463,9 +37620,12 @@
    "city": "連江縣",
    "year": 1991,
    "queries": 2,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1224-1219-N",
-   "claimed_at": "2026-12-24T12:22:05+08:00"
+   "claimed_at": "2026-12-24T12:22:05+08:00",
+   "result": "done",
+   "done_at": "2026-12-24T12:59:38+08:00",
+   "run": "第 66 次"
   },
   {
    "key": "slice-1991-彰化縣",
@@ -37473,9 +37633,12 @@
    "city": "彰化縣",
    "year": 1991,
    "queries": 3,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1224-1219-S3",
-   "claimed_at": "2026-12-24T12:22:05+08:00"
+   "claimed_at": "2026-12-24T12:22:05+08:00",
+   "result": "done",
+   "done_at": "2026-12-24T12:59:38+08:00",
+   "run": "第 66 次"
   },
   {
    "key": "slice-1991-新北市",
@@ -37483,9 +37646,12 @@
    "city": "新北市",
    "year": 1991,
    "queries": 4,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1224-1219-S1",
-   "claimed_at": "2026-12-24T12:22:05+08:00"
+   "claimed_at": "2026-12-24T12:22:05+08:00",
+   "result": "done",
+   "done_at": "2026-12-24T12:59:38+08:00",
+   "run": "第 66 次"
   },
   {
    "key": "slice-1991-桃園市",
@@ -37493,9 +37659,12 @@
    "city": "桃園市",
    "year": 1991,
    "queries": 4,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1224-1219-S2",
-   "claimed_at": "2026-12-24T12:22:05+08:00"
+   "claimed_at": "2026-12-24T12:22:05+08:00",
+   "result": "done",
+   "done_at": "2026-12-24T12:59:38+08:00",
+   "run": "第 66 次"
   },
   {
    "key": "slice-1991-台中市",
@@ -37503,9 +37672,12 @@
    "city": "台中市",
    "year": 1991,
    "queries": 4,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1224-1219-S3",
-   "claimed_at": "2026-12-24T12:22:05+08:00"
+   "claimed_at": "2026-12-24T12:22:05+08:00",
+   "result": "done",
+   "done_at": "2026-12-24T12:59:38+08:00",
+   "run": "第 66 次"
   },
   {
    "key": "slice-1991-台南市",
@@ -37513,9 +37685,12 @@
    "city": "台南市",
    "year": 1991,
    "queries": 4,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1224-1219-S4",
-   "claimed_at": "2026-12-24T12:22:06+08:00"
+   "claimed_at": "2026-12-24T12:22:06+08:00",
+   "result": "done",
+   "done_at": "2026-12-24T12:59:38+08:00",
+   "run": "第 66 次"
   },
   {
    "key": "slice-1991-高雄市",
@@ -37531,9 +37706,12 @@
    "city": "新竹市／新竹縣",
    "year": 1991,
    "queries": 4,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1224-1219-S2",
-   "claimed_at": "2026-12-24T12:22:05+08:00"
+   "claimed_at": "2026-12-24T12:22:05+08:00",
+   "result": "done",
+   "done_at": "2026-12-24T12:59:38+08:00",
+   "run": "第 66 次"
   },
   {
    "key": "slice-1991-台北市",
@@ -37541,9 +37719,12 @@
    "city": "台北市",
    "year": 1991,
    "queries": 5,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1224-1219-S1",
-   "claimed_at": "2026-12-24T12:22:05+08:00"
+   "claimed_at": "2026-12-24T12:22:05+08:00",
+   "result": "done",
+   "done_at": "2026-12-24T12:59:38+08:00",
+   "run": "第 66 次"
   },
   {
    "key": "slice-1990-基隆市",
@@ -37551,9 +37732,12 @@
    "city": "基隆市",
    "year": 1990,
    "queries": 2,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1224-1219-S1",
-   "claimed_at": "2026-12-24T12:22:05+08:00"
+   "claimed_at": "2026-12-24T12:22:05+08:00",
+   "result": "done",
+   "done_at": "2026-12-24T12:59:38+08:00",
+   "run": "第 66 次"
   },
   {
    "key": "slice-1990-苗栗縣",
@@ -37561,9 +37745,12 @@
    "city": "苗栗縣",
    "year": 1990,
    "queries": 2,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1224-1219-S2",
-   "claimed_at": "2026-12-24T12:22:05+08:00"
+   "claimed_at": "2026-12-24T12:22:05+08:00",
+   "result": "done",
+   "done_at": "2026-12-24T12:59:38+08:00",
+   "run": "第 66 次"
   },
   {
    "key": "slice-1990-彰化縣",
@@ -37571,9 +37758,12 @@
    "city": "彰化縣",
    "year": 1990,
    "queries": 2,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1224-1219-S3",
-   "claimed_at": "2026-12-24T12:22:05+08:00"
+   "claimed_at": "2026-12-24T12:22:05+08:00",
+   "result": "done",
+   "done_at": "2026-12-24T12:59:38+08:00",
+   "run": "第 66 次"
   },
   {
    "key": "slice-1990-南投縣",
@@ -37581,9 +37771,12 @@
    "city": "南投縣",
    "year": 1990,
    "queries": 2,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1224-1219-S3",
-   "claimed_at": "2026-12-24T12:22:05+08:00"
+   "claimed_at": "2026-12-24T12:22:05+08:00",
+   "result": "done",
+   "done_at": "2026-12-24T12:59:38+08:00",
+   "run": "第 66 次"
   },
   {
    "key": "slice-1990-雲林縣",
@@ -37591,9 +37784,12 @@
    "city": "雲林縣",
    "year": 1990,
    "queries": 2,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1224-1219-S4",
-   "claimed_at": "2026-12-24T12:22:06+08:00"
+   "claimed_at": "2026-12-24T12:22:06+08:00",
+   "result": "done",
+   "done_at": "2026-12-24T12:59:38+08:00",
+   "run": "第 66 次"
   },
   {
    "key": "slice-1990-嘉義市",
@@ -37601,9 +37797,12 @@
    "city": "嘉義市",
    "year": 1990,
    "queries": 2,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1224-1219-S4",
-   "claimed_at": "2026-12-24T12:22:06+08:00"
+   "claimed_at": "2026-12-24T12:22:06+08:00",
+   "result": "done",
+   "done_at": "2026-12-24T12:59:38+08:00",
+   "run": "第 66 次"
   },
   {
    "key": "slice-1990-嘉義縣",
@@ -37611,9 +37810,12 @@
    "city": "嘉義縣",
    "year": 1990,
    "queries": 2,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1224-1219-S4",
-   "claimed_at": "2026-12-24T12:22:06+08:00"
+   "claimed_at": "2026-12-24T12:22:06+08:00",
+   "result": "done",
+   "done_at": "2026-12-24T12:59:38+08:00",
+   "run": "第 66 次"
   },
   {
    "key": "slice-1990-屏東縣",
@@ -37661,9 +37863,12 @@
    "city": "金門縣",
    "year": 1990,
    "queries": 2,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1224-1219-N",
-   "claimed_at": "2026-12-24T12:22:05+08:00"
+   "claimed_at": "2026-12-24T12:22:05+08:00",
+   "result": "done",
+   "done_at": "2026-12-24T12:59:38+08:00",
+   "run": "第 66 次"
   },
   {
    "key": "slice-1990-連江縣",
@@ -37671,9 +37876,12 @@
    "city": "連江縣",
    "year": 1990,
    "queries": 2,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1224-1219-N",
-   "claimed_at": "2026-12-24T12:22:05+08:00"
+   "claimed_at": "2026-12-24T12:22:05+08:00",
+   "result": "done",
+   "done_at": "2026-12-24T12:59:38+08:00",
+   "run": "第 66 次"
   },
   {
    "key": "slice-1990-新北市",
@@ -37681,9 +37889,12 @@
    "city": "新北市",
    "year": 1990,
    "queries": 4,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1224-1219-S1",
-   "claimed_at": "2026-12-24T12:22:05+08:00"
+   "claimed_at": "2026-12-24T12:22:05+08:00",
+   "result": "done",
+   "done_at": "2026-12-24T12:59:38+08:00",
+   "run": "第 66 次"
   },
   {
    "key": "slice-1990-桃園市",
@@ -37691,9 +37902,12 @@
    "city": "桃園市",
    "year": 1990,
    "queries": 4,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1224-1219-S2",
-   "claimed_at": "2026-12-24T12:22:05+08:00"
+   "claimed_at": "2026-12-24T12:22:05+08:00",
+   "result": "done",
+   "done_at": "2026-12-24T12:59:38+08:00",
+   "run": "第 66 次"
   },
   {
    "key": "slice-1990-台中市",
@@ -37701,9 +37915,12 @@
    "city": "台中市",
    "year": 1990,
    "queries": 4,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1224-1219-S3",
-   "claimed_at": "2026-12-24T12:22:05+08:00"
+   "claimed_at": "2026-12-24T12:22:05+08:00",
+   "result": "done",
+   "done_at": "2026-12-24T12:59:38+08:00",
+   "run": "第 66 次"
   },
   {
    "key": "slice-1990-台南市",
@@ -37711,9 +37928,12 @@
    "city": "台南市",
    "year": 1990,
    "queries": 4,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1224-1219-S4",
-   "claimed_at": "2026-12-24T12:22:06+08:00"
+   "claimed_at": "2026-12-24T12:22:06+08:00",
+   "result": "done",
+   "done_at": "2026-12-24T12:59:38+08:00",
+   "run": "第 66 次"
   },
   {
    "key": "slice-1990-高雄市",
@@ -37729,9 +37949,12 @@
    "city": "新竹市／新竹縣",
    "year": 1990,
    "queries": 4,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1224-1219-S2",
-   "claimed_at": "2026-12-24T12:22:05+08:00"
+   "claimed_at": "2026-12-24T12:22:05+08:00",
+   "result": "done",
+   "done_at": "2026-12-24T12:59:38+08:00",
+   "run": "第 66 次"
   },
   {
    "key": "tw-2026-10-hualien-zhongzheng-suite-assault",
@@ -41459,145 +41682,199 @@
    "key": "lead-4900d063d9",
    "pool": "leads",
    "slice": "1985-雲林縣",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1224-1219-L",
-   "claimed_at": "2026-12-24T12:21:59+08:00"
+   "claimed_at": "2026-12-24T12:21:59+08:00",
+   "result": "close",
+   "done_at": "2026-12-24T12:59:38+08:00",
+   "run": "第 66 次"
   },
   {
    "key": "lead-998f7b0ecf",
    "pool": "leads",
    "slice": "2004-台中市",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1224-1219-L",
-   "claimed_at": "2026-12-24T12:21:59+08:00"
+   "claimed_at": "2026-12-24T12:21:59+08:00",
+   "result": "close",
+   "done_at": "2026-12-24T12:59:38+08:00",
+   "run": "第 66 次"
   },
   {
    "key": "lead-da7f04d2e7",
    "pool": "leads",
    "slice": "2025-高雄市",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1224-1219-L",
-   "claimed_at": "2026-12-24T12:21:59+08:00"
+   "claimed_at": "2026-12-24T12:21:59+08:00",
+   "result": "new_event",
+   "done_at": "2026-12-24T12:59:38+08:00",
+   "run": "第 66 次"
   },
   {
    "key": "lead-516c4f1787",
    "pool": "leads",
    "slice": "2024-台中市",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1224-1219-L",
-   "claimed_at": "2026-12-24T12:21:59+08:00"
+   "claimed_at": "2026-12-24T12:21:59+08:00",
+   "result": "close",
+   "done_at": "2026-12-24T12:59:38+08:00",
+   "run": "第 66 次"
   },
   {
    "key": "lead-04217fed86",
    "pool": "leads",
    "slice": "2020-苗栗縣",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1224-1219-L",
-   "claimed_at": "2026-12-24T12:21:59+08:00"
+   "claimed_at": "2026-12-24T12:21:59+08:00",
+   "result": "keep",
+   "done_at": "2026-12-24T12:59:38+08:00",
+   "run": "第 66 次"
   },
   {
    "key": "lead-0ab705b4eb",
    "pool": "leads",
    "slice": "2021-台東縣",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1224-1219-L",
-   "claimed_at": "2026-12-24T12:21:59+08:00"
+   "claimed_at": "2026-12-24T12:21:59+08:00",
+   "result": "close",
+   "done_at": "2026-12-24T12:59:38+08:00",
+   "run": "第 66 次"
   },
   {
    "key": "lead-054658d593",
    "pool": "leads",
    "slice": "2026-宜蘭縣",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1224-1219-L",
-   "claimed_at": "2026-12-24T12:21:59+08:00"
+   "claimed_at": "2026-12-24T12:21:59+08:00",
+   "result": "keep",
+   "done_at": "2026-12-24T12:59:38+08:00",
+   "run": "第 66 次"
   },
   {
    "key": "lead-4c40fd75ae",
    "pool": "leads",
    "slice": "2026-台東縣",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1224-1219-L",
-   "claimed_at": "2026-12-24T12:21:59+08:00"
+   "claimed_at": "2026-12-24T12:21:59+08:00",
+   "result": "keep",
+   "done_at": "2026-12-24T12:59:38+08:00",
+   "run": "第 66 次"
   },
   {
    "key": "lead-e62fcf9575",
    "pool": "leads",
    "slice": "2016-台北市",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1224-1219-L",
-   "claimed_at": "2026-12-24T12:21:59+08:00"
+   "claimed_at": "2026-12-24T12:21:59+08:00",
+   "result": "close",
+   "done_at": "2026-12-24T12:59:38+08:00",
+   "run": "第 66 次"
   },
   {
    "key": "lead-fef128f50b",
    "pool": "leads",
    "slice": "2014-基隆市",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1224-1219-L",
-   "claimed_at": "2026-12-24T12:21:59+08:00"
+   "claimed_at": "2026-12-24T12:21:59+08:00",
+   "result": "new_event",
+   "done_at": "2026-12-24T12:59:38+08:00",
+   "run": "第 66 次"
   },
   {
    "key": "lead-6a78f9eccf",
    "pool": "leads",
    "slice": "2014-台中市",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1224-1219-L",
-   "claimed_at": "2026-12-24T12:21:59+08:00"
+   "claimed_at": "2026-12-24T12:21:59+08:00",
+   "result": "close",
+   "done_at": "2026-12-24T12:59:38+08:00",
+   "run": "第 66 次"
   },
   {
    "key": "lead-0c87406f9e",
    "pool": "leads",
    "slice": "2013-嘉義市",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1224-1219-L",
-   "claimed_at": "2026-12-24T12:21:59+08:00"
+   "claimed_at": "2026-12-24T12:21:59+08:00",
+   "result": "new_event",
+   "done_at": "2026-12-24T12:59:38+08:00",
+   "run": "第 66 次"
   },
   {
    "key": "lead-02bb7bcec9",
    "pool": "leads",
    "slice": "2014-桃園市",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1224-1219-L",
-   "claimed_at": "2026-12-24T12:21:59+08:00"
+   "claimed_at": "2026-12-24T12:21:59+08:00",
+   "result": "close",
+   "done_at": "2026-12-24T12:59:38+08:00",
+   "run": "第 66 次"
   },
   {
    "key": "lead-b41b461ece",
    "pool": "leads",
    "slice": "2026-高雄市",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1224-1219-L",
-   "claimed_at": "2026-12-24T12:21:59+08:00"
+   "claimed_at": "2026-12-24T12:21:59+08:00",
+   "result": "keep",
+   "done_at": "2026-12-24T12:59:38+08:00",
+   "run": "第 66 次"
   },
   {
    "key": "lead-af474221a6",
    "pool": "leads",
    "slice": "2026-新竹縣",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1224-1219-L",
-   "claimed_at": "2026-12-24T12:21:59+08:00"
+   "claimed_at": "2026-12-24T12:21:59+08:00",
+   "result": "keep",
+   "done_at": "2026-12-24T12:59:38+08:00",
+   "run": "第 66 次"
   },
   {
    "key": "lead-e83ccdc1a7",
    "pool": "leads",
    "slice": "2025-台中市",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1224-1219-L",
-   "claimed_at": "2026-12-24T12:21:59+08:00"
+   "claimed_at": "2026-12-24T12:21:59+08:00",
+   "result": "close",
+   "done_at": "2026-12-24T12:59:38+08:00",
+   "run": "第 66 次"
   },
   {
    "key": "lead-b8aedb6382",
    "pool": "leads",
    "slice": "2021-台中市",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1224-1219-L",
-   "claimed_at": "2026-12-24T12:21:59+08:00"
+   "claimed_at": "2026-12-24T12:21:59+08:00",
+   "result": "new_event",
+   "done_at": "2026-12-24T12:59:38+08:00",
+   "run": "第 66 次"
   },
   {
    "key": "lead-9c89cb4c04",
    "pool": "leads",
    "slice": "2014-台中市",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1224-1219-L",
-   "claimed_at": "2026-12-24T12:21:59+08:00"
+   "claimed_at": "2026-12-24T12:21:59+08:00",
+   "result": "close",
+   "done_at": "2026-12-24T12:59:38+08:00",
+   "run": "第 66 次"
   },
   {
    "key": "tw-2020-05-wanhua-building-stairwell",
@@ -42197,6 +42474,155 @@
    "key": "lead-3db0edd189",
    "pool": "leads",
    "slice": "2024-新北市",
+   "status": "pending"
+  },
+  {
+   "key": "tw-2015-01-zuoying-dazhong-rental-fall",
+   "pool": "second_source",
+   "city": "高雄市",
+   "dist": "左營區",
+   "road": "大中路",
+   "date": "2015-01",
+   "summary": "左營區大中路一處大樓的出租套房，2015 年 1 月一群人在屋內聚眾使用毒品，其中一名受邀到場的男子自高處墜落死亡；召集聚會的男子被依違反藥事法與過失致死罪起訴。",
+   "src": [
+    [
+     "中國時報",
+     "https://www.chinatimes.com/realtimenews/20151205000497-260503"
+    ]
+   ],
+   "tried": 0,
+   "status": "pending"
+  },
+  {
+   "key": "tw-2014-05-yangmei-home-child-fall",
+   "pool": "second_source",
+   "city": "桃園市",
+   "dist": "楊梅區",
+   "road": "",
+   "date": "2014-05-04",
+   "summary": "楊梅區（當時桃園縣楊梅市）一處大樓住家，2014 年 5 月 4 日上午一名國小學童在家中意外墜落死亡。",
+   "src": [
+    [
+     "中時新聞網",
+     "https://www.chinatimes.com/realtimenews/20140507004701-260503"
+    ],
+    [
+     "中國時報",
+     "https://www.chinatimes.com/realtimenews/20140508002052-260503"
+    ]
+   ],
+   "tried": 1,
+   "status": "pending"
+  },
+  {
+   "key": "tw-2014-01-taipei-wuxing-home-fall",
+   "pool": "second_source",
+   "city": "台北市",
+   "dist": "",
+   "road": "吳興街",
+   "date": "2014-01-28",
+   "summary": "信義區吳興街一處住家，2014 年 1 月 28 日一名六十歲男子在住家大掃除時墜落，送醫後不治死亡；鄰居說他疑似重心不穩。",
+   "src": [
+    [
+     "中時新聞網",
+     "https://www.chinatimes.com/realtimenews/20140128004042-260503"
+    ]
+   ],
+   "tried": 0,
+   "status": "pending"
+  },
+  {
+   "key": "tw-2014-01-tamsui-ziqiang-home-fall",
+   "pool": "second_source",
+   "city": "新北市",
+   "dist": "淡水區",
+   "road": "自強路",
+   "date": "2014-01-10",
+   "summary": "淡水區自強路一處社區大樓，2014 年 1 月 10 日清晨一名男子自住家高處墜落，送醫後不治死亡；警方研判他可能是晾曬衣物時不慎墜落。",
+   "src": [
+    [
+     "中央社（中時新聞網刊載）",
+     "https://www.chinatimes.com/realtimenews/20140110003360-260402"
+    ]
+   ],
+   "tried": 0,
+   "status": "pending"
+  },
+  {
+   "key": "tw-2010-06-newtaipei-home-suspect-fall",
+   "pool": "second_source",
+   "city": "新北市",
+   "dist": "",
+   "road": "",
+   "date": "2010-06-02",
+   "summary": "新北市（當時台北縣）一處住宅，2010 年 6 月 2 日晚間警方帶一名毒品案嫌犯回到他的住處搜索時，他自住處高處墜落，當場死亡。",
+   "src": [
+    [
+     "TVBS",
+     "https://news.tvbs.com.tw/local/94625"
+    ]
+   ],
+   "tried": 0,
+   "status": "pending"
+  },
+  {
+   "key": "lead-adfc804af9",
+   "pool": "leads",
+   "slice": "2007-桃園市",
+   "status": "pending"
+  },
+  {
+   "key": "lead-524a4cb592",
+   "pool": "leads",
+   "slice": "2013-桃園市",
+   "status": "pending"
+  },
+  {
+   "key": "lead-fb505f5612",
+   "pool": "leads",
+   "slice": "1996-台中市",
+   "status": "pending"
+  },
+  {
+   "key": "lead-191c4ed024",
+   "pool": "leads",
+   "slice": "2021-雲林縣",
+   "status": "pending"
+  },
+  {
+   "key": "lead-72930f408d",
+   "pool": "leads",
+   "slice": "2016-嘉義市",
+   "status": "pending"
+  },
+  {
+   "key": "lead-a4a87739a5",
+   "pool": "leads",
+   "slice": "2026-台中市",
+   "status": "pending"
+  },
+  {
+   "key": "lead-e45d43f207",
+   "pool": "leads",
+   "slice": "2026-台中市",
+   "status": "pending"
+  },
+  {
+   "key": "lead-bc6fa9edeb",
+   "pool": "leads",
+   "slice": "2026-台中市",
+   "status": "pending"
+  },
+  {
+   "key": "lead-e7f0b31ebe",
+   "pool": "leads",
+   "slice": "2014-基隆市",
+   "status": "pending"
+  },
+  {
+   "key": "lead-14a6192fdf",
+   "pool": "leads",
+   "slice": "2021-基隆市",
    "status": "pending"
   }
  ]
