@@ -3,6 +3,7 @@
   python3 -m pipeline.round2 claim --pool official_use --n 60 --by 名稱 --out 檔案.json
   python3 -m pipeline.round2 apply 結果1.json 結果2.json ... --run "第 57 次" [--dry]
   python3 -m pipeline.round2 release --by 名稱                                # 沒做完的放回去
+  python3 -m pipeline.round2 add 項目.json                                    # 加入業主另外指示的項目（key 可加 #r3 等後綴，代表同一筆資料的再一輪）
   python3 -m pipeline.round2 status
 """
 import argparse, collections, datetime, hashlib, json, re, sys
@@ -24,6 +25,8 @@ def group(p):
 def dump(p, d):
     with open(p, 'w', encoding='utf-8') as f: json.dump(d, f, ensure_ascii=False, indent=1); f.write('\n')
 def hours(ts): return (datetime.datetime.now(TZ) - datetime.datetime.fromisoformat(ts)).total_seconds() / 3600
+def base(k): return (k or '').split('#')[0]   # 「nfa-XXX#r3」這類再一輪的項目，對應的資料用 # 前面的 key
+def rnd(k): return '第三輪' if '#r3' in (k or '') else '第二輪'
 def free(i): return i['status'] == 'pending' or (i['status'] == 'claimed' and hours(i['claimed_at']) > EXPIRE_H)
 def road(e): return (e.get('public_location_label') or '').removeprefix(e['city_name'] + (e.get('district_name') or '')) if e['location_precision'] in ('road', 'landmark') else ''
 def init():
@@ -53,9 +56,14 @@ def claim(a):
     for i in got: i.update(status='claimed', claimed_by=a.by, claimed_at=now_iso())
     if a.pool == 'leads':
         L = {l.get('key'): l for l in load(DATA / 'crawl_plan.json')['leads']}
-        out = [dict(i, desc=L[i['key']]['desc'], url=L[i['key']]['url'], why=L[i['key']]['why']) for i in got if i['key'] in L]
+        out = [dict(i, desc=L[base(i['key'])]['desc'], url=L[base(i['key'])]['url'], why=L[base(i['key'])]['why']) for i in got if base(i['key']) in L]
     else: out = got
     dump(Q, q); dump(a.out, out); print(f'領取 {len(got)} 筆 → {a.out}；請立刻提交並推送 round2_queue.json')
+def add(a):
+    q = load(Q); have = {i['key'] for i in q['items']}; n = 0
+    for i in load(a.file):
+        if i.get('key') and i.get('pool') in POOLS and i['key'] not in have: q['items'].append(dict(i, status='pending')); have.add(i['key']); n += 1
+    dump(Q, q); print('新加入', n); status(q)
 def release(a):
     q = load(Q); n = 0
     for i in q['items']:
@@ -111,7 +119,7 @@ def apply(a):
     def log(eid, label, action, reason): cl['corrections'].append(dict(date=today, event_id=eid, label=label, action=action, reason=reason))
     rows = [(f, r) for f in a.files for r in load(f)]
     for f, r in rows:
-        k = r.get('key'); it = I.get(k); read = set(r.get('read') or []); errs = []; oc_ = r.get('outcome')
+        k = r.get('key'); it = I.get(k); read = set(r.get('read') or []); errs = []; oc_ = r.get('outcome'); k0 = base(k)
         if not it: bad.append((f, k, ['清單沒有這個 key'])); continue
         if it['status'] == 'done': bad.append((f, k, ['已經做完，略過'])); continue
         cnt['搜尋'] += r.get('searches') or 0; cnt['開啟'] += r.get('fetches') or 0
@@ -120,14 +128,14 @@ def apply(a):
             if not m: errs.append('building_use')
             if not r.get('src') or not r.get('caveat') or not r.get('reason'): errs.append('缺 src／caveat／reason')
             else: errs += text_errs(r['caveat']) + src_errs(r['src'], read, it['date'])
-            if k in oc: errs.append('official_corrections 已有這一筆')
+            if k0 in oc: errs.append('official_corrections 已有這一筆')
             if any(s[2] in urls | urls_oc for s in r.get('src') or []) and not r.get('shared_ok'): errs.append('來源網址已用在別筆，請確認是不是同一事件')
             if not errs:
-                oc[k] = dict(building_use=m[0], space_type=m[1], residential_relevance=m[2], caveat=r['caveat'], src=r['src'], reason=r['reason'], checked=today, by=f'新聞搜尋排程{a.run}（第二輪）')
+                oc[k0] = dict(building_use=m[0], space_type=m[1], residential_relevance=m[2], caveat=r['caveat'], src=r['src'], reason=r['reason'], checked=today, by=f'新聞搜尋排程{a.run}（{rnd(k)}）')
                 urls_oc.update(s[2] for s in r['src']); cnt['建物用途:' + use] += 1
-                log(k, f"消防署火警紀錄（{it['city']}{it['dist']}{it['road']} {it['date']}）", '補建物用途與新聞來源', r['reason'])
+                log(k0, f"消防署火警紀錄（{it['city']}{it['dist']}{it['road']} {it['date']}）", '補建物用途與新聞來源', r['reason'])
         elif it['pool'] == 'second_source' and oc_ == 'found':
-            e = N.get(k); src = r.get('src_add') or []
+            e = N.get(k0); src = r.get('src_add') or []
             if not e: errs.append('找不到事件')
             elif e['ver'] != 'C': errs.append('已不是 C 級')
             else:
@@ -140,12 +148,12 @@ def apply(a):
                 e['src'] += src; urls.update(s[2] for s in src); e['ver'] = 'B'; e['st'] = '兩家以上獨立媒體'; e['checked'] = today
                 ch = [f for f in ('warn', 'summary', 'addr', 'lvl', 'dist', 'kind', 'type') if r.get(f) is not None and r[f] != e.get(f)]
                 for f_ in ch: e[f_] = r[f_]
-                cnt['C 升 B'] += 1; log(k, f"{e.get('city') or it['city']}{e.get('dist') or ''}{e['kind']}（{e['date']}）", f"補來源：{'、'.join(s[0] for s in src)}、C 升 B" + ('、補路段' if 'addr' in ch else ''), r['reason'])
+                cnt['C 升 B'] += 1; log(k0, f"{e.get('city') or it['city']}{e.get('dist') or ''}{e['kind']}（{e['date']}）", f"補來源：{'、'.join(s[0] for s in src)}、C 升 B" + ('、補路段' if 'addr' in ch else ''), r['reason'])
         elif it['pool'] == 'second_source':
-            e = N.get(k)
+            e = N.get(k0)
             if e and r.get('searches'): e['warn'] = ((e.get('warn') or '') + f"（{today} 另搜 {r['searches']} 次沒有找到第二家）").strip()
         elif it['pool'] == 'leads':
-            L = cp['leads']; l = next((x for x in L if x.get('key') == k), None)
+            L = cp['leads']; l = next((x for x in L if x.get('key') == k0), None)
             if not l: errs.append('線索已不在清單')
             elif oc_ == 'new_event':
                 errs += add_event(r['event'], read, a.run) if r.get('event') else ['缺 event']
@@ -156,17 +164,17 @@ def apply(a):
             elif oc_ == 'keep': l['why'] += f" {today}（{a.run}）{r.get('note') or '沒有新資訊'}"; l['desc'] = r.get('desc') or l['desc']
             else: errs.append('outcome')
         elif it['pool'] == 'slices':
-            s = next(s for s in cp['slices'] if 'slice-' + s['id'] == k)
+            s = next(s for s in cp['slices'] if 'slice-' + s['id'] == k0)
             if not r.get('searches') or not r.get('note'): errs.append('缺 searches／note')
             else:
-                s['queries'] += r['searches']; s['note'] = (s.get('note') or '') + f" {today}（{a.run}，第二輪）{r['note']}"
+                s['queries'] += r['searches']; s['note'] = (s.get('note') or '') + f" {today}（{a.run}，{rnd(k)}）{r['note']}"
         elif oc_ not in ('not_found', 'unclear'): errs.append('outcome')
         for e in r.get('extra_events') or []:
             x = add_event(e, read, a.run)
             if x: bad.append((f, k + ' 的 extra_events ' + str(e.get('id')), x))
             else:
                 n = next((s for s in cp['slices'] if s['year'] == int(e['date'][:4]) and s['city'].split('／')[0].rstrip('縣市') == e['city'].rstrip('縣市')), None)
-                if n: n['added'] = (n.get('added') or 0) + 1; n['note'] = (n.get('note') or '') + f" {today}（{a.run}，第二輪）新增 {e['id']}（{e['ver']}）。"
+                if n: n['added'] = (n.get('added') or 0) + 1; n['note'] = (n.get('note') or '') + f" {today}（{a.run}，{rnd(k)}）新增 {e['id']}（{e['ver']}）。"
         for m in r.get('merge') or []:   # 新聞事件與消防署紀錄確認是同一件
             if m['news'] in N and m.get('reason'): md[f"{m['news']}|{m['official']}"] = dict(decision='approve', reason=m['reason'], reviewed_by='Claude（依來源文字複核，待業主確認）', reviewed_at=today); cnt['核准合併'] += 1
         for l in r.get('new_leads') or []:
@@ -182,5 +190,6 @@ ap = argparse.ArgumentParser(); sp = ap.add_subparsers(dest='cmd', required=True
 sp.add_parser('init'); sp.add_parser('status')
 c = sp.add_parser('claim'); c.add_argument('--pool', choices=POOLS, required=True); c.add_argument('--n', type=int, required=True); c.add_argument('--by', required=True); c.add_argument('--out', required=True); c.add_argument('--keys', nargs='*', help='優先領取的 key')
 r = sp.add_parser('release'); r.add_argument('--by', required=True)
+ad = sp.add_parser('add'); ad.add_argument('file')
 p = sp.add_parser('apply'); p.add_argument('files', nargs='+'); p.add_argument('--run', required=True); p.add_argument('--dry', action='store_true')
-a = ap.parse_args(); dict(init=lambda: init(), status=lambda: status(), claim=lambda: claim(a), release=lambda: release(a), apply=lambda: apply(a))[a.cmd]()
+a = ap.parse_args(); dict(init=lambda: init(), status=lambda: status(), claim=lambda: claim(a), release=lambda: release(a), add=lambda: add(a), apply=lambda: apply(a))[a.cmd]()
