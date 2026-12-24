@@ -102,7 +102,13 @@ for (const e of entries) {
   check(has('digital-savings', mk('richart-new').num / 100), '數位帳戶試算與行情頁利率不同');
   check(has('shop-rental', Number(E['shop-rental'].facts.find((f) => f.k === mk('hc-shop').fact).v.match(/每坪 ([\d,]+) 元/)[1].replace(',', ''))), '店面試算與研究頁每坪月租不同');
   check(has('parking-space', mk('hc-park-rent').num), '車位試算與行情頁月租不同');
-  check(has('whole-unit-rental', Number(mk('hc-rent-unit').value.match(/每坪 (\d+) 元/)[1])), '整層出租試算與行情頁每坪月租不同');
+  { // 整層出租：月租用 Simon 提供的 25,000 元；不得低於實價登錄 3 房中位數，也不得高過查到的開價上緣；兩頁用同一個租金
+    const w = E['whole-unit-rental'].scenario, p = E['public-interest-landlord'].scenario, rj = rd('../src/data/rent.json').regions.city.rooms['3'].rent;
+    check(w.gross === p.gross && w.tax.monthlyRent === p.tax.monthlyRent && w.gross === w.tax.monthlyRent * 12, '整層出租與公益出租人的租金不同');
+    check(w.tax.monthlyRent >= rj && w.tax.monthlyRent <= 43600, `整層月租 ${w.tax.monthlyRent} 不在實價登錄 3 房中位數 ${rj} 與查到的開價之間`);
+    check(Math.abs(metrics(E['public-interest-landlord']).tax - (25000 - 15000) * 11 * 0.57 * 0.12) < 1 && Math.abs(metrics(E['whole-unit-rental']).tax - 25000 * 11 * 0.57 * 0.12) < 1, '租金所得稅算錯（公益出租人每月先扣 15,000 元）');
+    const q = { ...Object.fromEntries(CALCS.rental.inputs.map(([k, , d]) => [k, d])), rent: 15000, exempt: 15000 }; check(CALCS.rental.run(q).find((r) => /所得稅/.test(r.k)).v === 0 || Math.abs(CALCS.rental.run(q).find((r) => /所得稅/.test(r.k)).v) < 1e-9, '月租 15,000 元的公益出租人不該課稅');
+  }
 }
 // E3. 任何研究頁提到「臺銀一年期定存」都要和比較基準相同（寫明舊利率、機動、數位帳戶或大額的除外）
 for (const e of entries) for (const [f, v] of Object.entries(e)) {
