@@ -1,0 +1,3 @@
+// 背景材質計算只認得 tex.js 的材質表；其他檔案不可以再臨時加材質，否則背景程式會停掉。node mats.mjs
+import fs from 'node:fs'; const D = new URL('../../public/interior/', import.meta.url), v = fs.readFileSync(new URL('index.html', D), 'utf8').match(/src="(b\d+)\//)[1], bad = fs.readdirSync(new URL(v, D)).filter((f) => f.endsWith('.js') && /MATS\[[^\]]+\]\s*=[^=]/.test(fs.readFileSync(new URL(`${v}/${f}`, D), 'utf8'))), { MATS, compute } = await import(new URL(`${v}/tex.js`, D)); let n = 0; for (const id in MATS) { const r = compute(id, 16); if (r.C.length === 1024) n++; else bad.push(id); }
+console.log(bad.length ? 'FAIL ' + bad.join() : `PASS ${n} 款材質都能在背景計算`); process.exit(bad.length ? 1 : 0);
