@@ -3,6 +3,7 @@
 
 // kind 決定紋理；size = 貼圖涵蓋的實際公尺數
 export const MATS = {
+  'white-paint': { cat: '_', name: '白色塗裝', kind: 'plaster', c: ['#f0ece4', '#f5f1ea'], r: .6 }, // 天花與門窗框專用，不出現在材質選單
   // 地板
   'oak-plank':   { cat: 'floor', name: '淺橡木地板', kind: 'plank', c: ['#a8906f', '#c6b08e'], r: .5 },
   'walnut-plank':{ cat: 'floor', name: '胡桃木地板', kind: 'plank', c: ['#5b3f2c', '#86624a'], r: .45 },
