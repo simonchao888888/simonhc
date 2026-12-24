@@ -177,7 +177,7 @@ const HOME5: [string, string, string, [string, string][]][] = [
   ['ig-bond-etf', '投資等級債 ETF（00937B）', '美國同類的 LQD 在 2022 年虧 17.93%（含息）；00937B 還沒遇過這種年份。', [['drawdown', '虧 17.93%'], ['drawdown', '00937B 當時還沒成立']]],
   ['high-dividend-etf', '高股息 ETF（00878）', '0056 在 2008 年跌 48.1%（含息）。', [['drawdown', '2008 年下跌 48.1%']]],
   ['reits', '台灣 REITs（01002T）', '01002T 持有三年，連配息算進去虧 25.99%。', [['drawdown', '3 年 -25.99%']]],
-  ['whole-unit-rental', '新竹整層出租', '房價跌 10%，就賠掉六年以上的淨租金。', [['drawdown', '跌 10%'], ['drawdown', '六年的稅前淨租金']]],
+  ['whole-unit-rental', '新竹整層出租', '房價跌 10%，就賠掉四年以上的淨租金。', [['drawdown', '跌 10%'], ['drawdown', '四年的稅前淨租金']]],
 ];
 export const home5 = () => HOME5.map(([id, name, worst, need]) => {
   const e = entryById[id], m = metricsById[id], pm = perMillion(e, m)!, p = perfOf(e);
@@ -185,5 +185,5 @@ export const home5 = () => HOME5.map(([id, name, worst, need]) => {
   const h = e.monthlyHours;
   return { id, name, month: pm.month, afterTax: pm.afterTax, worst, hours: h < 0.5 ? '幾乎不用管' : `每月約 ${h} 小時`, tr: id === 'twd-deposit' ? null : p.tr, trDate: p.date,
     extra: e.scenario.extraDist ? { text: '另外領到賣股價差與平準金，不保證每年有', v: (e.scenario.extraDist.v / e.scenario.capital) * 1e6 / 12, sign: 1 } : pm.priceDrop ? { text: '近一年價格另外跌掉', v: pm.priceDrop / 12, sign: -1 } : null,
-    note: id === 'whole-unit-rental' ? `不貸款買一間約要 ${fmtMoney(cashMinCapital(e))}，這裡換算成每 100 萬` : null };
+    note: id === 'whole-unit-rental' ? `不貸款買一間約要 ${fmtMoney(cashMinCapital(e))}，這裡換算成每 100 萬；以一般出租計稅，符合公益出租人會再多一些` : null };
 });
