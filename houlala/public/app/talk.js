@@ -27,11 +27,12 @@ const WEAK = /^(但是|所以|然後|而且|因為|可是|不過|那麼|那|就|
 const NUM = /[0-9０-９]|[一二三四五六七八九十百千萬兩]{2,}|[一二三四五六七八九十兩幾][個成%％萬千百間坪年步招種件分倍]/;
 const LEADIN = /^(然後|但是|所以|而且|不過|可是|那麼|其實|因為|另外|再來|接下來|首先|最後)[，、]?/, STEP = /^(第[一二三四五六七八九十0-9]+(個|步|點|件|種|招)|我們先來|這樣算|這兩|這三|這個)/;
 const REDO = /重(講|來|錄|說)一?次|講錯|說錯|等一下|再來一次/;
+const TAIL = (q, e, i) => e[i] && /[的了著過得地們呢吧啊嗎，、]/.test(q[i].c); // 從句子中間切開時，不可以用「的」這類虛字開頭（「的確」「了解」是一個詞，不算）
 function pieces(s) { // 一句話裡可以當標題的片段：完整子句，或相鄰兩個短子句
   const cl = s.text.replace(/([，。？！；：、…])/g, '$1\n').split('\n').map((x) => x.trim()).filter((x) => bare(x)), out = [];
   cl.forEach((c, i) => { for (let n = 1, t = ''; n <= 3 && i + n <= cl.length; n++) { t += cl[i + n - 1]; if (len(t) > 14 || [...t.replace(/[，。；：、…]$/, '')].length > 14) break; out.push({ t: t.replace(/[，。；：、…]+$/, ''), first: i === 0, last: i + n === cl.length, whole: i === 0 && i + n === cl.length }); } });
   if (!out.length) for (const c of cl) { // 子句都太長：在詞與詞之間切出 14 個字；問句留後半段，其他留前半段
-    if (/[？?]$/.test(c)) { const q = [...c].map((x) => ({ c: x, s: 0, e: 0 })), e = T.wordEnds(q); let i = q.length - 14; while (i < q.length - 6 && !e[i - 1]) i++; out.push({ t: q.slice(i).map((x) => x.c).join(''), last: 1 }); continue; }
+    if (/[？?]$/.test(c)) { const q = [...c].map((x) => ({ c: x, s: 0, e: 0 })), e = T.wordEnds(q); let i = q.length - 14; while (i < q.length - 6 && (!e[i - 1] || TAIL(q, e, i))) i++; out.push({ t: q.slice(i).map((x) => x.c).join(''), last: 1 }); continue; }
     const ch = [...c.replace(/[，。？！；：、…]$/, '')].map((x) => ({ c: x, s: 0, e: 0 })), e = T.wordEnds(ch); let n = 14; while (n > 6 && !e[n - 1]) n--; out.push({ t: ch.slice(0, n).map((x) => x.c).join(''), cut: 1 });
   }
   return out;
@@ -39,7 +40,7 @@ function pieces(s) { // 一句話裡可以當標題的片段：完整子句，�
 // 太短的問句（「值得買嗎？」）接上前面一句的後半段：「總價1580萬，值得買嗎？」
 function lead(prev, q) {
   const pc = prev?.text.replace(/[，。？！；：、…]+$/, ''); if (!pc || END.test(pc)) return ''; const ch = [...pc.split(/[，。？！；：、…]/).pop()].map((c) => ({ c, s: 0, e: 0 })), e = T.wordEnds(ch), room = 13 - [...q].length;
-  for (let i = Math.max(0, ch.length - room); i < ch.length - 1; i++) if ((i === 0 || e[i - 1]) && HAN.test(ch[i].c)) return ch.slice(i).map((x) => x.c).join('') + '，' + q;
+  for (let i = Math.max(0, ch.length - room); i < ch.length - 1; i++) if ((i === 0 || e[i - 1]) && HAN.test(ch[i].c) && !TAIL(ch, e, i)) return ch.slice(i).map((x) => x.c).join('') + '，' + q;
   return '';
 }
 function titles(sents, words = [], n = 3) {
