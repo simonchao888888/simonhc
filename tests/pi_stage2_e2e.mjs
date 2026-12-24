@@ -1,12 +1,13 @@
 // 被動收入研究所：首頁、導覽與四個入口的瀏覽器實測。用法同 pi_stage1_e2e.mjs（可加網址測正式站）。
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
+import { limitNet, net } from './e2e-net.mjs';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const ORIGIN = (process.argv[2] || 'http://localhost:8790').replace(/\/$/, ''), BASE = ORIGIN + '/passive-income/';
 const br = await chromium.launch(), fails = [], errs = [];
 const check = (ok, msg) => { if (ok) console.log('✓', msg); else fails.push(msg); };
 const b = { newPage: async (o) => { const ctx = await br.newContext(o);
-  await ctx.route((u) => u.origin !== ORIGIN && u.protocol.startsWith('http'), (r) => r.abort()); // 不把測試點擊送進正式統計或名單
+  await limitNet(ctx, ORIGIN); // 不把測試點擊送進正式統計或名單
   return ctx.newPage(); } };
 const m = await b.newPage({ viewport: { width: 390, height: 844 } }); m.on('pageerror', (e) => errs.push(e.message));
 await m.goto(BASE); await m.waitForTimeout(500);
@@ -68,4 +69,5 @@ console.log('✓ 指標卡灰格掃描 8 頁 × 5 種寬度');
 }
 check(!errs.length, '沒有 JS 錯誤' + (errs[0] ? '：' + errs[0] : ''));
 await br.close();
+console.log(`向受測網站發出 ${net.sent} 次請求（省下 ${net.saved} 次重複下載）`);
 assert.deepEqual(fails, [], '\n' + fails.join('\n')); console.log('pi_stage2_e2e：全部通過');

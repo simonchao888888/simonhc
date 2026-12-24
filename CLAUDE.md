@@ -11,7 +11,8 @@
 - 發布前：`python3 scripts/passive_income/v10/release_check.py` 必須 PASS。
 - `npm run build` 會先跑 `tests/pi_consistency.test.mjs`（存款 27 萬扣除額、配息只算股利／利息支撐、情境與行情一致），失敗就不部署；瀏覽器實測 `tests/pi_stage1_e2e.mjs`（先 `python3 -m http.server 8790 -d dist`）。
 - 配息型試算的 gross 只放股利或利息支撐的部分，賣股價差與平準金放 `scenario.extraDist`；存款利息用 `tax.savingsDeduction`。研究頁試算器必須和本頁結論相同（`calcMatches`，不符就用 `OWN_CALC`）；限額優惠用 `maxCapital`。只改試算部分欄位時用 patches 的 `merge=dict(scenario=…)`。
-- 首頁固定 6 個區塊、導覽 5 項、手機 8 個螢幕以內（`tests/pi_stage2_e2e.mjs`）；首頁五項比較在 `pi.ts` 的 `home5()`。債券跌價放 `scenario.priceLoss`（不扣現金流，但扣經濟淨收益率與排名）。每次 Deploy 後由 `pi-postdeploy.yml` 實測正式站。
+- 首頁固定 6 個區塊、導覽 5 項、手機 8 個螢幕以內（`tests/pi_stage2_e2e.mjs`）；首頁五項比較在 `pi.ts` 的 `home5()`。債券跌價放 `scenario.priceLoss`（不扣現金流，但扣經濟淨收益率與排名）。被動收入研究所的檔案有改時，Deploy 後由 `pi-postdeploy.yml` 實測正式站（內容沒變就略過；要重測在 Actions 手動執行）。
+- 正式站在 Cloudflare 免費方案，每天只有 10 萬次請求、0.5 GB 日誌。瀏覽器測試先對本機 `dist` 跑；要打正式站的 Playwright 測試一律用 `tests/e2e-net.mjs` 的 `limitNet`（開攔截會停用瀏覽器快取，不用它一輪約 4,140 次請求，用了約 565 次）。
 - 內部頁（內容工作台、商業驗證儀表板、研究進度、圖片審核）在 `src/internal/`，正式站只輸出佔位頁；本機用 `PI_INTERNAL=1 npm run dev` 看。
 
 ## V12 名單與行銷（/passive-income/）
@@ -25,16 +26,16 @@
 - 本站非政府申請平台；不得顯示虛構案件數或把未受理的補助標成可申請。
 
 ## 室內設計（/interior/）
-- 正式版是 B7.1：說明、測試、回復方式在 `docs/interior-b68/README.md`（沒寫到的沿用 `docs/interior-b65/`、`docs/interior-b60/README.md`，含素材授權）。舊版備份：`public/interior-b65/`、`interior-b60/`、`interior-b50/`、`interior-v31/`、`interior-v1/`（noindex）。
+- 正式版是 B7.5（`b75/`，說明、測試與回復方式在 `docs/interior-b75/README.md`、`TEST.md`）。之前版本的說明、回復方式在 `docs/interior-b68/README.md`（沒寫到的沿用 `docs/interior-b65/`、`docs/interior-b60/README.md`，含素材授權）。舊版備份：`public/interior-b65/`、`interior-b60/`、`interior-b50/`、`interior-v31/`、`interior-v1/`（noindex）。
 - 上傳平面圖後先「確認格局」（`P.draft`，可點圖修改、刪除、「加空間」），確認後才配置家具；B5.0 專案沿用 `detect5.js`，不可改動其結果。
-- 正式站快取忽略查詢字串（JS 1 小時、圖片 7 天）：改 JS 要換 `b71/` 資料夾名，改圖或模型要換 `thumbs65/`、`shots65/`、`models60/` 資料夾名（或用新檔名）。
-- `public/interior/` 裡的 `b65/`（B6.5）與 `b61/`、`thumbs60/`、`shots60/`（B6.0）是備份要用的，不可刪。預算的屋況工項沒有單價就標待填，不可用係數推估。單價與來源在 `b71/prices.js`，對外金額一律用區間並列含／不含；Simon 填單價表前不可寫「Simon 實際行情」。
-- 服務聯絡方式在 `b71/site.js`，沒確認的管道留空。
+- 正式站快取忽略查詢字串（JS 1 小時、圖片 7 天）：改 JS 要換 `b75/` 資料夾名，改圖或模型要換 `thumbs65/`、`shots65/`、`models60/` 資料夾名（或用新檔名）。
+- `public/interior/` 裡的 `b65/`（B6.5）與 `b61/`、`thumbs60/`、`shots60/`（B6.0）是備份要用的，不可刪。預算的屋況工項沒有單價就標待填，不可用係數推估。單價與來源在 `b75/prices.js`，對外金額一律用區間並列含／不含；Simon 填單價表前不可寫「Simon 實際行情」。
+- 服務聯絡方式在 `b75/site.js`，沒確認的管道留空。
 - 測試：`python3 -m http.server 8766 -d public` 後跑 `tests/interior-b65/ui.cjs`、`ui6.cjs`、`ui66.cjs`、`ui67.cjs`、`ui68.cjs`（每次最多 4 組並行）與 `houses.mjs`。
-- 網址狀態在 `b71/route.js`；健檢資料不足 90% 不給總分；圖上尺寸只提出建議，使用者確認才套用。Simon 確認承接方式前，不可寫設計施工承諾。
+- 網址狀態在 `b75/route.js`；健檢資料不足 90% 不給總分；圖上尺寸只提出建議，使用者確認才套用。Simon 確認承接方式前，不可寫設計施工承諾。
 - 改首頁、頁尾或單價後要重跑 `scripts/interior/guide_numbers.mjs` 與 `scripts/interior/prerender.cjs`（首頁文字與金額預寫在 `index.html`，6 個說明頁在 `src/data/interior_guides.mjs`）；數字不一致時 `npm run build` 會失敗。
-- 諮詢表單 `b71/lead.js` → 中央服務 `finance-lab/worker/src/interior.js`（/api/interior/*，名單存 `renewal_leads`、`lead_type='interior'`，後台與老屋共用）。不收平面圖檔與任何試算金額；設計摘要要使用者勾選才送。要收圖檔前必須先問 Simon 保存方式。
-- 真實案例在 `b71/real.js`，資料沒補齊（含屋主同意）前不會出現在首頁，不可用 3D 圖冒充完工照。室內設計有更新時 `interior-postdeploy.yml` 會實測正式站（`tests/interior-b65/live.cjs`）。
+- 諮詢表單 `b75/lead.js` → 中央服務 `finance-lab/worker/src/interior.js`（/api/interior/*，名單存 `renewal_leads`、`lead_type='interior'`，後台與老屋共用）。不收平面圖檔與任何試算金額；設計摘要要使用者勾選才送。要收圖檔前必須先問 Simon 保存方式。
+- 真實案例在 `b75/real.js`，資料沒補齊（含屋主同意）前不會出現在首頁，不可用 3D 圖冒充完工照。室內設計有更新時 `interior-postdeploy.yml` 會實測正式站（`tests/interior-b65/live.cjs`）。
 
 ## 不可違反
 - 不捏造案例、收益、報酬率；未知寫 null／未揭露，不填 0。企業財報不能冒充個人案例；海外報酬不能冒充台灣報酬。
