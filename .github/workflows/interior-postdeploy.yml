@@ -5,10 +5,13 @@ on:
     branches: [main]
     paths: ['public/interior/**', 'src/pages/interior/**', 'src/data/interior_*', 'tests/interior-b65/browsers.cjs', 'finance-lab/worker/src/interior.js', 'tests/interior-b65/live.cjs', '.github/workflows/interior-postdeploy.yml']
   workflow_dispatch:
+    inputs:
+      only: { description: '只跑三種瀏覽器（填 browsers）', default: '' }
 permissions: { contents: read }
 concurrency: { group: interior-postdeploy, cancel-in-progress: true }
 jobs:
   test:
+    if: inputs.only != 'browsers'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -34,6 +37,7 @@ jobs:
         run: cd tests/interior-b65 && SITE=https://simonhc.com node guides.cjs
   browsers:
     needs: test
+    if: ${{ !cancelled() && (needs.test.result == 'success' || inputs.only == 'browsers') }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     strategy: { fail-fast: false, matrix: { browser: [chromium, firefox, webkit] } }
@@ -42,4 +46,4 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: npm i --no-save --no-audit --no-fund playwright && npx playwright install --with-deps ${{ matrix.browser }}
-      - run: node tests/interior-b65/browsers.cjs ${{ matrix.browser }}
+      - run: HEADED=1 xvfb-run -a node tests/interior-b65/browsers.cjs ${{ matrix.browser }}
