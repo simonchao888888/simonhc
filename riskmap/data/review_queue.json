@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-24T16:57:02+08:00",
- "count": 5,
+ "generated_at": "2026-12-24T18:45:07+08:00",
+ "count": 6,
  "items": [
   {
    "event": {
@@ -388,6 +388,91 @@
    },
    "reasons": [
     "tw-2026-04-banqiao-home: 未核准事件不得進入公開資料"
+   ]
+  },
+  {
+   "event": {
+    "event_id": "tw-2022-10-zhongli-community-confinement-three",
+    "event_type": "homicide",
+    "event_date": "2022-10",
+    "date_precision": "month",
+    "year": 2022,
+    "city_name": "桃園市",
+    "city_code": "68000",
+    "district_name": "中壢區",
+    "district_code": "68000020",
+    "public_location_label": "桃園市中壢區",
+    "location_precision": "district",
+    "road": null,
+    "building_use": "residential",
+    "space_type": "unknown",
+    "residential_relevance": "confirmed",
+    "cause": null,
+    "deaths": null,
+    "verification_level": "B",
+    "source_type": "news",
+    "source_label": "新聞查證",
+    "public_summary": "中壢區一處被詐騙集團租用的社區大樓住處，2022 年 10 月多名求職者被誘騙到此並遭非法拘禁，期間一名男子企圖逃離時墜落死亡，另有一男一女在拘禁處內死亡，遺體被棄置在山區；士林地檢署 2022 年 12 月依私行拘禁致死等罪起訴 29 人。",
+    "caveat": "死亡地點在中壢拘禁處依 ETtoday；中央社起訴報導寫兩名死者分別在 10 月 27、28 日死亡，另一名男子是在企圖逃離時墜樓，沒有寫墜落日期，所以日期只標到月份。兩家都沒有寫路名。判決結果未查。本站不寫身分與經過細節。",
+    "legal_status": "not_determined",
+    "publication_status": "withdrawn",
+    "sources": [
+     {
+      "publisher": "ETtoday新聞雲",
+      "title": "（ETtoday：中壢拘禁求職者三人死亡報導）",
+      "url": "https://www.ettoday.net/news/20221104/2373199.htm",
+      "date": "2022-11-04",
+      "kind": "news"
+     },
+     {
+      "publisher": "中央社",
+      "title": "（中央社：求職詐騙拘禁三死案起訴報導）",
+      "url": "https://www.cna.com.tw/news/asoc/202212275003.aspx",
+      "date": "2022-12-27",
+      "kind": "news"
+     }
+    ],
+    "community": null,
+    "related_ids": [],
+    "tags": [],
+    "created_at": "2026-12-24",
+    "updated_at": "2026-12-24",
+    "last_verified_at": "2026-12-24",
+    "withdraw_reason": "與 tw-2022-10-zhongli-qingfeng-confinement 是同一起事件：同為 2022 年 10 月中壢區詐騙集團租用社區大樓拘禁求職者、三人死亡的案件，第 68 次排程重複收錄。保留有路名與墜落日期的那筆，ETtoday 與中央社起訴報導兩個來源已併入，避免重複計算。",
+    "view": "residential",
+    "evidence": {
+     "fact": {
+      "value": "confirmed",
+      "note": "2 家獨立媒體"
+     },
+     "independence": {
+      "value": "confirmed",
+      "note": "2 家獨立媒體（同集團、轉載平台不重複計算）"
+     },
+     "date": {
+      "value": "partial",
+      "note": "只知道月份"
+     },
+     "location": {
+      "value": "partial",
+      "note": "只到鄉鎮市區"
+     },
+     "residential": {
+      "value": "confirmed",
+      "note": "來源明確記載為住宅"
+     },
+     "cause": {
+      "value": "partial",
+      "note": "依報導時的偵查或起訴階段，未追蹤判決"
+     },
+     "judicial": {
+      "value": "unknown",
+      "note": "尚未查得相關裁判；收錄紀錄不等於法律上的凶宅認定"
+     }
+    }
+   },
+   "reasons": [
+    "tw-2022-10-zhongli-community-confinement-three: 未核准事件不得進入公開資料"
    ]
   }
  ]
