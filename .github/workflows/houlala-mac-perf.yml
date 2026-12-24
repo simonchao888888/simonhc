@@ -5,13 +5,14 @@
 # bench＝不做成片，只比較 Safari、Chrome 各種畫法的匯出速度
 # diag＝在 Safari 逐項診斷匯出：每種畫布能不能讀、三種畫法的錯誤、成片解碼回來的截圖與聲音對齊（結果都印在記錄裡）
 # enc＝只比較各種 H.264 規格在 Safari、iPhone 模擬器會不會卡住（ver 可指定 iOS 版本，空白分隔）
+# paths＝成片做好後，強制用三種畫法各真的匯出兩次，看試跑挑的是不是真的最快（iPhone 模擬器；ver 留空時再加測 Safari）
 # os：排不到 macos-15 時可改用 macos-26、macos-15-intel（Intel 主機沒有顯示卡與硬體編碼器，Safari 匯出不能用）
 name: Houlala Mac 量時間
 run-name: Mac ${{ inputs.what }} ${{ inputs.os }} ${{ inputs.ver }}
 on:
   workflow_dispatch:
     inputs:
-      what: { description: 'now、chrome、safari、diag、ios、enc、bench 或 before', default: 'now', required: false }
+      what: { description: 'now、chrome、safari、diag、ios、enc、bench、paths 或 before', default: 'now', required: false }
       ver: { description: '模擬器的 iOS 版本（enc、ios 用）', default: '', required: false }
       os: { description: '主機', default: 'macos-15', required: false }
 permissions:
@@ -97,7 +98,7 @@ jobs:
           xcrun simctl list runtimes | grep iOS || true
           for v in ${{ inputs.ver || '""' }}; do echo "== iOS $v"; IOS=$v LIMIT=1200 OUT="$RUNNER_TEMP" node houlala/test/mac/ios.mjs houlala/test/mac/make.sh enc; xcrun simctl shutdown all || true; done
   ios:
-    if: inputs.what == 'ios' || inputs.what == 'safari' || inputs.what == 'bench' || inputs.what == 'diag'
+    if: inputs.what == 'ios' || inputs.what == 'safari' || inputs.what == 'bench' || inputs.what == 'diag' || inputs.what == 'paths'
     needs: videos
     runs-on: ${{ inputs.os || 'macos-15' }}
     timeout-minutes: 75
@@ -120,12 +121,18 @@ jobs:
           export SAFARI=1 LIMIT=300; T="$GITHUB_WORKSPACE/houlala/test/mac/ios.mjs"; V="$RUNNER_TEMP/v"
           run() { echo "== $1"; mkdir -p "$RUNNER_TEMP/w/$1"; FIX=$2 OUT="$RUNNER_TEMP/w/$1" node "$T" "$V/$3" $4; killall Safari || true; node "$GITHUB_WORKSPACE/houlala/test/mac/sound.mjs" "$V/$3" "$RUNNER_TEMP/w/$1" || true; }
           run s720 fin180 t180.mp4 q720; run hevc house60 hevc60.mov; run s1080-1 fin180 t180.mp4; run s1080-2 fin180 t180.mp4; run s1080-3 fin180 t180.mp4
+      - name: 三種畫法真的匯出比較
+        if: inputs.what == 'paths'
+        run: |
+          mkdir -p "$RUNNER_TEMP/w"; V="$RUNNER_TEMP/v"; export FIX=fin180 LIMIT=1200 OUT="$RUNNER_TEMP/w" IOS="${{ inputs.ver }}"
+          for m in paths720 paths1080; do echo "== iPhone $m"; node houlala/test/mac/ios.mjs "$V/t180.mp4" $m; xcrun simctl shutdown all || true; done
+          if [ -z "$IOS" ]; then echo "== Safari paths1080"; SAFARI=1 LIMIT=600 node houlala/test/mac/ios.mjs "$V/t180.mp4" paths1080; killall Safari || true; fi
       - name: iPhone 模擬器
         if: always() && inputs.what == 'ios'
         run: |
           xcodebuild -version | head -1; V="$RUNNER_TEMP/v"; export LIMIT=1100 IOS="${{ inputs.ver }}"
           run() { echo "== $1"; mkdir -p "$RUNNER_TEMP/w/$1"; FIX=$2 OUT="$RUNNER_TEMP/w/$1" node houlala/test/mac/ios.mjs "$V/$3" $4; xcrun simctl shutdown all || true; node houlala/test/mac/sound.mjs "$V/$3" "$RUNNER_TEMP/w/$1" || true; }
-          run i-hevc house60 hevc60.mov q720; run i-720 fin180 t180.mp4 q720; run i-1080 fin180 t180.mp4
+          run i-1080 fin180 t180.mp4 q1080; run i-hevc house60 hevc60.mov q1080; run i-720 fin180 t180.mp4 q720 # 頁面會記住上次選的畫質，所以每次都指定
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: perf-ios, path: '${{ runner.temp }}/w', retention-days: 3, compression-level: 0 }

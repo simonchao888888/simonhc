@@ -83,26 +83,27 @@ const TALKVOL = .5; // 沒有人說話時的配樂音量；說話時會再降 12
 const moodOf = (tpl) => A.TEMPLATES.find((t) => t.id === tpl)?.mood || 'Lo-fi';
 
 // ---------- 內容分析：標題、重點詞、開場／轉折／結論、模板與配樂情緒 ----------
-/* 雲端：把字幕文字交給 /api/analyze，最多等 6 秒；本機模式不呼叫。沒有結果就用規則 */
+/* 雲端：把字幕文字交給 /api/analyze，最多等 6 秒；本機模式不呼叫。沒有結果就用規則。late：超過 6 秒才回來的結果（最多再等 24 秒），只拿來多給幾個標題選項 */
 async function askCloud(lines, sig) {
   if (A.asrMode() !== 'cloud' || !lines.length) return { d: null, why: '' };
   const send = []; let n = 0; for (const t of lines) { const x = [...t].slice(0, 60).join(''); if (send.length >= 500 || (n += x.length) > 9000) break; send.push(x); }
-  const ac = new AbortController(), to = setTimeout(() => ac.abort(), 6000), st = () => ac.abort(); sig?.addEventListener('abort', st);
-  try {
+  const ac = new AbortController(), to = setTimeout(() => ac.abort(), 30000), st = () => ac.abort(); sig?.addEventListener('abort', st);
+  const req = (async () => { try {
     const r = await fetch(HL.url('/api/analyze'), { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ job: Array.from(crypto.getRandomValues(new Uint8Array(12)), (x) => x.toString(16).padStart(2, '0')).join(''), lines: send }), signal: ac.signal });
     const d = await r.json().catch(() => null); return r.ok && d?.ok ? { d } : { d: null, why: d?.quota ? '今天的雲端額度用完了' : '雲端分析沒有成功' };
-  } catch (e) { return { d: null, why: ac.signal.aborted ? '雲端分析超過 6 秒沒有回應' : '網路連不上' }; } finally { clearTimeout(to); sig?.removeEventListener('abort', st); }
+  } catch (e) { return { d: null, why: '網路連不上' }; } finally { clearTimeout(to); sig?.removeEventListener('abort', st); } })();
+  return Promise.race([req, new Promise((x) => setTimeout(() => x({ d: null, why: '雲端分析超過 6 秒沒有回應', late: req }), 6000))]);
 }
 /* 分析目前的字幕並標出重點詞。cloud 為 false 時只用規則。回傳 { titles, template, mood, src, why } */
 async function analyze({ cloud = true, sig, mark = true } = {}) {
   const live = A.liveSubs(), lines = live.map((l) => l.text), sents = HLT.sentences(live), sent = []; sents.forEach((q, i) => q.subs.forEach(() => sent.push(i)));
   const own = HLT.parseWords(A.S.asrWords), lex = [...HLT.LEX.house, ...HLT.LEX.finance], topic = HLT.topic(sents.map((x) => x.text).join('')), back = HLT.titles(curSents(), [...lex, ...own]);
-  let { d, why } = cloud ? await askCloud(lines, sig) : { d: null, why: '' };
-  if (d) { const [conv, fix] = await Promise.all([A.loadOpenCC(), A.textFixer()]), tw = (t) => fix(conv ? conv(t) : t); d = { ...d, titles: (d.titles || []).map(tw), keys: (d.keys || []).map(([i, w]) => [i, tw(w)]) }; }
+  const tw = async (d) => { const [conv, fix] = await Promise.all([A.loadOpenCC(), A.textFixer()]), f = (t) => fix(conv ? conv(t) : t); return { ...d, titles: (d.titles || []).map(f), keys: (d.keys || []).map(([i, w]) => [i, f(w)]) }; };
+  let { d, why, late } = cloud ? await askCloud(lines, sig) : { d: null, why: '' }; if (d) d = await tw(d);
   const r = HLK.analyze(d, { lines, sent, titles: back, own, lex, topic }), id = (i) => live[i]?.id || '';
   if (mark) for (const k of r.keys) { const l = live[k.i], x = l.x; if (/\*/.test(x.text)) continue; if (x.text === l.text) x.text = HLK.mark(x.text, k); else { const i = x.text.indexOf(k.w); if (i >= 0) x.text = HLK.mark(x.text, { a: i, b: i + k.w.length }); } }
   A.S.pk.m = { hook: id(r.hook), turn: r.turn.map(id).filter(Boolean), end: id(r.end) };
-  return { ...r, why };
+  return { ...r, why, late: late?.then(async (x) => (x.d ? HLK.pickTitles((await tw(x.d)).titles, lines, []) : [])).catch(() => []) };
 }
 // 標題裡的數字或重點詞用重點色；成片分頁的輸入框不顯示星號
 const plain = (t) => String(t).replace(/\*/g, ''), starTitle = (t) => { t = plain(t); const n = HLK.numSpans(t)[0]; let a = n?.[0], b = n?.[1]; if (!n) for (const w of new Set([...(A.S.auto?.keys || []), ...HLT.parseWords(A.S.asrWords), ...HLT.LEX.house, ...HLT.LEX.finance])) { const i = w.length > 1 ? t.indexOf(w) : -1; if (i >= 0 && w.length < [...t].length * .7) { a = i; b = i + w.length; break; } } return a == null || (a === 0 && b >= t.length) ? t : t.slice(0, a) + '*' + t.slice(a, b) + '*' + t.slice(b); };
@@ -165,7 +166,7 @@ async function work(r) {
   S().auto = { done: 0, titles: an.titles, keys: [...new Set(an.keys.map((k) => k.w))].slice(0, 30) }; S().title.text = starTitle(an.titles[0] || ''); A.applyTemplate(an.template, true); const mk = A.moodMusic(an.mood || moodOf(an.template));
   const buf = await Promise.race([A.musicBufFor(mk).catch(() => null), new Promise((x) => setTimeout(() => x(null), 4000))]); stop();
   S().music.vol = TALKVOL; if (buf) A.setMusic(mk, buf, A.MUSIC[mk].n, 1);
-  Object.assign(S().auto, { done: 1, src: an.src, notes: notes.concat(buf ? [] : ['配樂載入失敗，這支影片先不放音樂']), cut: cutN, sec: +srcSec().toFixed(1) });
+  Object.assign(S().auto, { done: 1, src: an.src, notes: notes.concat(buf ? [] : ['配樂載入失敗，這支影片先不放音樂']), cut: cutN, sec: +srcSec().toFixed(1) }); const pid = A.pid; an.late?.then((ts) => { if (A.pid === pid) lateTitles(ts, r); });
   await Promise.race([Promise.all([fonts, faces, A.ensureFont(S().title.text + S().label)]), new Promise((x) => setTimeout(x, 2500))]); clips.forEach((c) => { c.face ||= []; }); // 還沒找完就不等了，推近改以畫面中間偏上為準
   A.rebuild(); A.syncUI(); A.save(); A.histPush(true); r.p.style = 1; perf('style', now() - t2);
   // 直接播放成片，同時在背景匯出
@@ -175,6 +176,11 @@ async function work(r) {
   tipCheck(r); let j = await A.exportJob(S().q, { bg: true }); while (r.redo && !sig.aborted) { r.redo = false; j = await A.exportJob(S().q, { bg: true }); }
   if (j.state === 'done' && A.jobFresh()) { r.p.exp = 1; perf('export', j.took * 1000); perf('total', now() - r.t0); }
   else if (j.state === 'fail') idleNote = j.error?.unsupported ? `${j.why}，要用「即時錄製」匯出：影片多長就要錄多久，按「匯出」開始。` : `背景匯出沒有成功（${j.why}），按「匯出」再試一次。`;
+}
+// 雲端分析晚到：成片已經照規則做好，不自動改動，只把標題放進選項
+function lateTitles(ts, r) {
+  const a = A.S.auto; if (!ts.length || r.ctl.signal.aborted || !a?.done || a.src !== 'rule') return; const have = new Set((a.titles || []).map(plain)), add = ts.filter((t) => !have.has(plain(t))); if (!add.length) return;
+  a.titles = [...a.titles, ...add]; a.notes = (a.notes || []).map((n) => (/超過 6 秒/.test(n) ? `雲端分析晚了幾秒才回來：重點詞用規則挑選，標題多了 ${add.length} 個選項可以點` : n)); A.save(); refresh();
 }
 function stopRun() { const r = R, exp = !r || r.step === 'exp'; if (exp) idleNote = '已停止匯出，要做成片時按「匯出成片」。'; r?.ctl.abort(); if (exp) A.job?.cancel(); clearTimeout(refT); setTimeout(draw, 60); }
 

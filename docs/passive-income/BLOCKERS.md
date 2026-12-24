@@ -31,6 +31,7 @@ Lighthouse 未執行（記為未測）。響應式檢查已用 Playwright 在 39
 # V12（2026-12-14）新增阻礙
 
 ## C1 寄信服務（正式發布阻擋條件）
+**2026-12-24 更新：正式名單服務的狀態端點回報 `email_ready=true`、`weekly=awaiting_approval`，代表金鑰已設定，週報等 Simon 核准才會寄。仍缺：用授權測試信箱跑一次訂閱、確認、收信、退訂。以下為開通前的舊紀錄。**
 正式 Worker 尚未設定 `RESEND_API_KEY`，simonhc.com 寄件網域未驗證 SPF／DKIM／DMARC。需要 Simon：建立 Resend 帳號（免費方案即可起步）、在 Cloudflare DNS 加入 Resend 提供的紀錄（不得由 AI 擅自修改 DNS）、把金鑰設為 Worker secret。完成前：前台顯示「寄信服務開通中」，訂閱申請先保存、不寄任何信，開通後排程自動補寄確認信。步驟見 finance-lab/EMAIL_SETUP.md。
 
 ## C2 後台密碼
