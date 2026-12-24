@@ -2,6 +2,7 @@ import {PURPOSE,purposeBudget} from './purpose.js';
 import {totals,ITEMS,rg,rgN,scope} from './budget.js';
 import {COND} from './prices.js';
 import {cleanSite} from './site65.js';
+import {risk,riskHTML,riskName,capFrom} from './risk.js';
 const keys=['reno','furn'];
 const round=x=>Math.round((x+1e-9)*10)/10;
 export function split(t){
@@ -25,7 +26,7 @@ export function preview(p,plan,k,items){
  const budget=purposeBudget(p.budget,k);
  const t=totals(budget,plan,items);
  for(const r of t.rows)r.pinned=!!budget.over[r.k]?.manual65;
- return {budget,items,t};
+ return {budget,items,t,plan};
 }
 // Keep unit prices fixed. Only postpone discretionary finishes.
 export function phase(t,cap,reserve){
@@ -39,31 +40,33 @@ export function phase(t,cap,reserve){
  }
  return {later,total:total(),gap:total()-cap,missing,off};
 }
-export function compare(p,offers){
+/** 首期方案：用同一套總額計算，才有低標、中間值與高標 */
+export const stage=(offer,cap)=>totals(stage65(offer,cap),offer.plan,offer.items);
+export function compare(p,offers,pic=()=>'',look=()=>''){
  const cap=p.budget.limit,rs=p.budget.reserve;
  return ['rent','flip','live'].map(k=>{
   const q=PURPOSE[k],t=offers[k].t,d=phase(t,cap,rs);
-  const status=d.missing.length?'必要工項待核對':d.gap>1e-8?'尚缺 '+Math.max(.1,d.gap).toFixed(1)+' 萬':'餘裕 '+Math.max(0,-d.gap).toFixed(1)+' 萬';
-  return `<article class="choice65 ${p.purpose===k?'chosen':''}"><img alt="竹科小家庭風格示意" src="shots65/st_${q.style}.webp"><div><b>${q.name}</b><strong>${rgN(t)} <small>萬</small></strong>
+  const s=d.later.length?stage(offers[k],cap):t;
+  return `<article class="choice65 ${p.purpose===k?'chosen':''}"><div class="ph65" data-shot="${k}">${pic(k)}</div><div><b>${q.name}</b><strong>${rgN(t)} <small>萬</small></strong>
+  <p>${look(k)}</p>
   <p>屋況：${COND[t.cond]?.name||'舊版單價'}${offers[k].budget.cond0?'（這個用途改用此屋況計算）':''}</p>
-  <p>中間值 ${t.total.toFixed(1)} 萬</p>
   <p>必要項 ${t.need.toFixed(1)} ＋ 選配 ${(t.sub-t.need).toFixed(1)} ＋ 預備金 ${t.res.toFixed(1)}</p>
-  <meter class="${t.total>cap?'over65':''}" aria-label="預算使用比例" min="0" max="${Math.max(.001,cap)}" value="${Math.min(cap,t.total)}"></meter>
+  ${riskHTML(risk(t,cap),{small:1})}
   <p>${d.missing.length?'待核對 '+d.missing.join('、'):d.later.length?'建議延後 '+d.later.join('、'):'按完整方案估算'}</p>
   <details class="sc65"><summary>看包含哪些工項 ▾</summary><p><b>含</b> ${scope(t).on.join('、')}</p></details><p class="no65"><b>不含</b> ${scope(t).off.join('、')}</p>
-  <div class="gap65"><b>首期 ${d.total.toFixed(1)} 萬</b>　<span class="${d.gap>0||d.missing.length?'bad65':''}">${status}</span></div>
-  <button class="edge" data-a="purpose:${k}">套用完整方案</button>${d.later.length&&!d.off.length?`<button class="edge" data-a="purpose:${k}:part">套用首期預算 · ${d.total.toFixed(1)} 萬</button>`:''}</div></article>`
+  ${d.later.length?`<div class="gap65"><b>延後後的首期 ${rgN(s)} 萬</b>${riskHTML(risk(s,cap),{small:1})}</div>`:''}
+  <button class="edge" data-a="purpose:${k}">套用完整方案</button>${d.later.length&&!d.off.length?`<button class="edge" data-a="purpose:${k}:part">套用首期預算 · ${rg(s)}</button>`:''}</div></article>`
  }).join('');
 }
-export function panel(p,offers){
- return `<section class="panel65"><div class="head65"><div><small>SIMON HC　/　概念試算，非報價</small><h2>這筆預算，可以改到哪裡？</h2></div><label>預算上限　<input type="number" min="0" step="0.1" data-c="cap65" value="${Number(p.budget.limit)}"> 萬</label></div>
- <div id="list65" aria-live="polite">${compare(p,offers)}</div>
- <p class="note">圖片為竹科小家庭風格示意。依目前格局與單價中間值估算，含 ${Number(p.budget.reserve)}% 預備金。超支依序延後木作造型、窗簾、天花板、系統櫃，仍須現場確認。首期僅調整預算，3D 保留完整配置。金額分項四捨五入。套用會更新配置及工項，保留鎖定家具、自填數量與單價。</p></section>`
+export function panel(p,offers,pic,look){
+ return `<section class="panel65"><div class="head65"><div><small>SIMON HC　/　概念試算，非報價</small><h2>這筆預算，可以改到哪裡？</h2></div><label>預算上限　<input type="number" min="0" step="0.1" data-c="cap65" value="${Number(p.budget.limit)}"> 萬<small id="cap65n">${capFrom(p.budget)}</small></label></div>
+ <div id="list65" aria-live="polite">${compare(p,offers,pic,look)}</div>
+ <p class="note">三張圖是你這一戶套用各方案後，由 3D 引擎算出的實際畫面，同一個鏡頭、光線與曝光。金額含 ${Number(p.budget.reserve)}% 預備金，低標、中間值與高標用同一份工項。超支依序延後木作造型、窗簾、天花板、系統櫃，仍須現場確認。首期僅調整預算，3D 保留完整配置。金額分項四捨五入。套用會更新配置及工項，保留鎖定家具、自填數量與單價。</p></section>`
 }
 export function origin(p,t){
  const m=keys.filter(k=>p.manual65?.[k]).map(k=>k==='reno'?'裝修工程':'家具家電');
  const prev=p.delta65;
- return `${t.blank.length?'<span class="warn65">'+t.blank.join('、')+' 還沒有單價，沒有計入總額。</span><br>':''}${t.later.length?'延後項目：'+t.later.join('、')+'<br>':''}<b>${PURPOSE[p.purpose]?.name||'目前設計'} · ${p.budget.phase65?'首期':'目前'}預算${rg(t)}</b>，帶入中間值 ${t.total.toFixed(1)} 萬　${Number.isFinite(prev)?'上次切換 '+(prev>0?'+':'')+prev.toFixed(1)+' 萬':''}<br>${p.link65?'未自填欄位自動同步':'可按下方按鈕帶入預算'}${m.length?'　保留自填或舊版欄位「'+m.join('、')+'」，試算可能不同。重新帶入可恢復同步。':''}`
+ return `${t.blank.length?'<span class="warn65">'+t.blank.join('、')+' 還沒有單價，沒有計入總額。</span><br>':''}${t.later.length?'延後項目：'+t.later.join('、')+'<br>':''}<b>${PURPOSE[p.purpose]?.name||'目前設計'} · ${p.budget.phase65?'首期':'目前'}預算${rg(t)}</b>，帶入中間值 ${t.total.toFixed(1)} 萬，風險：${riskName(risk(t,p.budget.limit))}　${Number.isFinite(prev)?'上次切換 '+(prev>0?'+':'')+prev.toFixed(1)+' 萬':''}<br>${p.link65?'未自填欄位自動同步':'可按下方按鈕帶入預算'}${m.length?'　保留自填或舊版欄位「'+m.join('、')+'」，試算可能不同。重新帶入可恢復同步。':''}`
 }
 
 export function stage65(offer,cap){
