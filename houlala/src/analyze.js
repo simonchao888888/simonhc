@@ -6,9 +6,9 @@ import { NEU_PER_SEC, reserve, ipKey, isQuotaError, closeToday, nextReset, utcDa
 
 export const TEMPLATES = ['talk', 'house', 'finance', 'kara', 'news', 'vlog', 'ecom', 'cinema'];
 export const MOODS = ['輕快', '溫馨', '動感', 'Lo-fi', '電影感', '可愛搞笑', '時尚', '科技', '浪漫', '懸疑', '運動'];
-// 每百萬字元單位（token）的 neurons：[模型, 輸入, 輸出]。只用免費方案能用的模型；第一個失敗（例如下架）才換第二個
+// 每百萬字元單位（token）的 neurons：[模型, 輸入, 輸出]。只用免費方案能用的模型；第一個失敗（例如下架），或尖峰時間排隊太久，才問第二個
 const MODELS = [['@cf/zai-org/glm-4.7-flash', 5500, 36400], ['@cf/google/gemma-4-26b-a4b-it', 9091, 27273]];
-const MAX_LINES = 500, MAX_CHARS = 9000, OUT_A = 300, OUT_B = 420;
+const MAX_LINES = 500, MAX_CHARS = 9000, OUT_A = 300, OUT_B = 420, SLOW = 2600; // SLOW：平常約 2 秒會回答；前端只等 6 秒，過了這個時間就同時問第二個模型
 
 /* 標題與段落、重點詞分成兩個請求同時送，等待時間約少一半 */
 const HEAD = '下面是一支口播影片的逐字稿，每行開頭的數字是行號。只輸出 JSON，用台灣繁體中文，不要解釋。\n';
@@ -51,23 +51,27 @@ export async function handleAnalyze(request, env, ip, json, err) {
   let b; try { const t = await request.text(); if (t.length > 40000) return err('逐字稿太長', 413); b = JSON.parse(t); } catch (e) { return err('請求格式不正確'); }
   const job = String(b?.job || ''); if (!/^[a-z0-9]{8,40}$/i.test(job) || !Array.isArray(b.lines)) return err('請求格式不正確');
   const lines = b.lines.map((x) => String(x ?? '').replace(/\s+/g, ' ').trim().slice(0, 60)), chars = lines.reduce((n, x) => n + x.length + 3, 0); if (!lines.length || lines.length > MAX_LINES || chars > MAX_CHARS) return err('逐字稿長度不正確', 413);
-  const day = utcDay(), ipk = await ipKey(env, ip, day), top = (M) => ((chars * 1.2 + 500) * 2 * M[1] + (OUT_A + OUT_B) * M[2]) / 1e6, neu = Math.max(...MODELS.map(top)), rs = await reserve(env, { ipk, job: 'a' + job, sec: neu / NEU_PER_SEC, neu, day }); // 先用上限扣，拿到實際用量再還差額
+  const day = utcDay(), ipk = await ipKey(env, ip, day), top = (M) => ((chars * 1.2 + 500) * 2 * M[1] + (OUT_A + OUT_B) * M[2]) / 1e6, neu = MODELS.reduce((n, M) => n + top(M), 0), rs = await reserve(env, { ipk, job: 'a' + job, sec: neu / NEU_PER_SEC, neu, day }); // 先用上限扣，拿到實際用量再還差額
   if (!rs.ok) return json({ ok: false, quota: rs.why, error: rs.why === 'site' ? '今天全站的雲端額度用完了' : '你今天的雲端額度用完了', resetAt: nextReset() }, 429);
-  const text = lines.map((x, i) => `${i + 1} ${x}`).join('\n'), t0 = Date.now(); let used = 0, quota = false, why = '';
-  const ask = async (sys, schema, max) => {
-    for (const [model, IN, OUT] of MODELS) {
+  const text = lines.map((x, i) => `${i + 1} ${x}`).join('\n'), t0 = Date.now(); let used = 0, quota = false; const by = [];
+  // 第一個模型先答；失敗就換下一個，太久沒回應就兩個一起等，誰先有結果就用誰的。還沒回答的也照上限記帳，不會少算額度
+  const ask = (sys, schema, max) => new Promise((res) => {
+    let k = 0, open = 0, end = false, timer; const fin = (d) => { if (end) return; end = true; clearTimeout(timer); res(d); };
+    const next = async () => {
+      clearTimeout(timer); if (end) return; if (k >= MODELS.length) { if (!open) fin(null); return; }
+      const at = k, [model, IN, OUT] = MODELS[k++], cost = (i, o) => (i * IN + o * OUT) / 1e6, guess = cost(chars * 1.2 + 500, max); open++; used += guess; if (k < MODELS.length) timer = setTimeout(next, SLOW);
       try {
         const r = env.AI ? await env.AI.run(model, { messages: [{ role: 'system', content: sys }, { role: 'user', content: text }], max_tokens: max, temperature: .3, response_format: { type: 'json_schema', json_schema: schema }, chat_template_kwargs: { enable_thinking: false } }) : mock(lines), u = r?.usage;
-        used += ((u?.prompt_tokens ?? chars * 1.2 + 500) * IN + (u?.completion_tokens ?? max) * OUT) / 1e6; const d = parseJson(outText(r)); if (d) return d;
-      } catch (e) { if (isQuotaError(e)) { quota = true; return null; } why = String(e && e.name || 'Error'); console.error('analyze', why); } // 不記錄內容
-      if (Date.now() - t0 > 2500) return null; // 前端只等 6 秒，來不及再試一次
-    }
-    return null;
-  };
+        if (!end) used += cost(u?.prompt_tokens ?? chars * 1.2 + 500, u?.completion_tokens ?? max) - guess; const d = parseJson(outText(r)); open--; if (d) { if (!end) by.push(at + 1); return fin(d); }
+      } catch (e) { open--; if (!end) used -= guess; if (isQuotaError(e)) { quota = true; return fin(null); } if (!end) console.error('analyze', String(e && e.name || 'Error')); } // 不記錄內容
+      next();
+    };
+    next();
+  });
   const [A, B] = await Promise.all([ask(SYS_A, SCHEMA_A, OUT_A), ask(SYS_B, SCHEMA_B, OUT_B)]);
   if (quota) { await closeToday(env, day); if (!A && !B) return json({ ok: false, quota: 'site', error: '今天全站的雲端額度用完了', resetAt: nextReset() }, 429); }
   if (used < neu) await env.DB.prepare('UPDATE ai_usage SET sec = MAX(0, sec - ?1), neu = MAX(0, neu - ?2) WHERE day = ?3 AND k IN (?4, ?5, ?6)').bind((neu - used) / NEU_PER_SEC, neu - used, day, 'all', ipk, 'j:a' + job).run();
   const d = clean({ ...(A || {}), keys: B?.keys }, lines);
   if (!d || (!d.titles.length && !d.keys.length)) return json({ ok: false, error: '內容分析沒有結果' }, 502);
-  return json({ ok: true, ms: Date.now() - t0, neu: Math.round(used * 10) / 10, ...d });
+  return json({ ok: true, ms: Date.now() - t0, neu: Math.round(used * 10) / 10, by, ...d }); // by：兩個問題各由第幾個模型回答
 }
