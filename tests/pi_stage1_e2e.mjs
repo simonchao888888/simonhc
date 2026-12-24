@@ -5,13 +5,14 @@ import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)('playwright'); // 全域安裝的 playwright（CommonJS 解析會讀 NODE_PATH）
 import { scaleToCapital } from '../src/lib/pi-calc.mjs';
+import { limitNet, net } from './e2e-net.mjs';
 const BASE = (process.argv[2] || 'http://localhost:8790').replace(/\/$/, '') + '/passive-income/';
 const browser = await chromium.launch();
 const fails = [];
 const check = (ok, msg) => { if (!ok) fails.push(msg); else console.log('✓', msg); };
 const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
 // 只放行受測網站：正式站實測時不可把測試點擊送進訪客與轉換統計，也不會送出名單
-await ctx.route((u) => u.origin !== new URL(BASE).origin && u.protocol.startsWith('http'), (r) => r.abort());
+await limitNet(ctx, new URL(BASE).origin);
 const page = await ctx.newPage();
 
 // A. 搜尋提示
@@ -104,5 +105,6 @@ check(await page.locator('#mtable tbody tr').count() >= 20 && (await page.textCo
   check(errs.length === 0, `沒有 JS 錯誤${errs[0] ? '：' + errs[0] : ''}`);
 }
 await browser.close();
+console.log(`向受測網站發出 ${net.sent} 次請求（省下 ${net.saved} 次重複下載）`);
 assert.deepEqual(fails, [], '\n' + fails.join('\n'));
 console.log('pi_stage1_e2e：全部通過');
