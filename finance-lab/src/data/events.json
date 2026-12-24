@@ -1,6 +1,46 @@
 {
- "updated_at": "2026-12-24T12:01:57+08:00",
+ "updated_at": "2026-12-24T15:00:59+08:00",
  "items": [
+  {
+   "id": "44e665a4bced",
+   "url": "https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261224~e2c981aef6.en.html",
+   "url_key": "https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261224~e2c981aef6.en.html",
+   "title": "Isabel Schnabel: Interview with Frankfurter Allgemeine Zeitung",
+   "institution": "European Central Bank",
+   "country": "EU",
+   "topic": "global",
+   "source_id": "ecb_press",
+   "published": "2026-12-24T15:00:00+08:00",
+   "collected_at": "2026-12-24T15:00:51+08:00",
+   "extract": null,
+   "official_summary": null,
+   "scores": {
+    "financing": 30,
+    "taiwan": 40,
+    "credibility": 100,
+    "education": 40,
+    "timeliness": 100
+   },
+   "score": 51.5,
+   "method": "rule",
+   "content_hash": "b77f477699d932dc",
+   "verification": {
+    "rules": [
+     "✓ 來源連結有效且可讀取",
+     "✓ 發布日期 2026-12-24"
+    ],
+    "facts": [
+     "— 未做 AI 萃取：只發布官方標題與原文連結，沒有需要查證的摘要"
+    ]
+   },
+   "tier": "green",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-12-24",
+    "— 未做 AI 萃取：只發布官方標題與原文連結，沒有需要查證的摘要"
+   ],
+   "newsletter_candidate": false
+  },
   {
    "id": "1820ef45d4bc",
    "url": "https://www.cbc.gov.tw/tw/cp-302-197408-29f19-1.html",
