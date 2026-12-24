@@ -1,6 +1,6 @@
 // 設計提案：在瀏覽器裡以 Canvas 排版（1240×1754，A4 直式），再包成 PDF。頁數依實際資料增減。
 import { qr, QRU } from './share.js';
-import { RISK, riskRows } from './risk.js';
+import { RISK, riskRows, risk } from './risk.js';
 const RC = { ok: ['#3f6b58', '#f0f6f2'], mid: ['#9a6c14', '#fdf7e8'], over: ['#a44221', '#fcf0ec'], none: ['#626c74', '#f3f4f4'] };
 /** 內文字級一律放大一階，手機上放大看時才讀得清楚 */
 const up = (f) => (f < 24 ? Math.round(f * 1.14) : f);
@@ -10,7 +10,7 @@ function cover(x, im, a, b, w, h, contain, rd = 12) { x.save(); x.beginPath(); x
 function wrap(x, s, a, y, w, lh) { let l = ''; for (const c of s) { if (x.measureText(l + c).width > w && !'，。、；：」）'.includes(c)) { x.fillText(l, a, y); y += lh; l = c; } else l += c; } if (l) { x.fillText(l, a, y); y += lh; } return y; }
 /** 記下畫上去的每一段字與連結，輸出 PDF 時疊一層看不見的文字，才能搜尋、複製與點連結 */
 const rec = (c) => { const x = c.getContext('2d'), f = x.fillText.bind(x); c.txt = []; c.lnk = []; x.fillText = (s, a, b) => { f(s, a, b); s = String(s); if (!s.trim()) return; const w = x.measureText(s).width; c.txt.push([s, x.textAlign === 'right' ? a - w : x.textAlign === 'center' ? a - w / 2 : a, b, +x.font.match(/([\d.]+)px/)[1], w]); }; return x; };
-export async function layoutProposal(d) {
+export async function layoutProposal(d) { d = { risk: risk(d.t, d.limit), capFrom: '', ...d };
   const pages = [], titles = []; let x, y;
   const T = (s, a, b, f = 20, c = M, w = 400, al = 'left', fam = SAN) => { f = up(f); x.font = `${w} ${f}px ${fam}`; x.fillStyle = c; x.textAlign = al; x.fillText(s, a, b); x.textAlign = 'left'; }, R = (b, c = L) => { x.strokeStyle = c; x.lineWidth = 1; x.beginPath(); x.moveTo(P, b); x.lineTo(W - P, b); x.stroke(); };
   const page = (t, cont) => { const c = document.createElement('canvas'); c.width = W; c.height = H; x = rec(c); x.fillStyle = '#fff'; x.fillRect(0, 0, W, H); pages.push(c); titles.push(t); T('Simon HC', P, 92, 28, N, 700, 'left', 'Georgia,serif'); T('智慧空間設計', P + 138, 91, 17, G); T(d.name, W - P, 91, 17, M, 400, 'right'); R(116); y = 186; T(t + (cont ? '（續）' : ''), P, y, 42, N, 600, 'left', SER); y += 48; };

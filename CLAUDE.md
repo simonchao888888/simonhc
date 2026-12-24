@@ -25,7 +25,7 @@
 - 本站非政府申請平台；不得顯示虛構案件數或把未受理的補助標成可申請。
 
 ## 室內設計（/interior/）
-- 正式版是 B7.1：說明、測試、回復方式在 `docs/interior-b68/README.md`（沒寫到的沿用 `docs/interior-b65/`、`docs/interior-b60/README.md`，含素材授權）。舊版備份：`public/interior-b65/`、`interior-b60/`、`interior-b50/`、`interior-v31/`、`interior-v1/`（noindex）。
+- 正式版是 B7.1；B7.5 測試版在分支 `claude/trusting-brown-vxac3i`（`b75/`，說明與測試在 `docs/interior-b75/README.md`、`TEST.md`），Simon 確認後才合併上線。B7.1 的說明、回復方式在 `docs/interior-b68/README.md`（沒寫到的沿用 `docs/interior-b65/`、`docs/interior-b60/README.md`，含素材授權）。舊版備份：`public/interior-b65/`、`interior-b60/`、`interior-b50/`、`interior-v31/`、`interior-v1/`（noindex）。
 - 上傳平面圖後先「確認格局」（`P.draft`，可點圖修改、刪除、「加空間」），確認後才配置家具；B5.0 專案沿用 `detect5.js`，不可改動其結果。
 - 正式站快取忽略查詢字串（JS 1 小時、圖片 7 天）：改 JS 要換 `b75/` 資料夾名，改圖或模型要換 `thumbs65/`、`shots65/`、`models60/` 資料夾名（或用新檔名）。
 - `public/interior/` 裡的 `b65/`（B6.5）與 `b61/`、`thumbs60/`、`shots60/`（B6.0）是備份要用的，不可刪。預算的屋況工項沒有單價就標待填，不可用係數推估。單價與來源在 `b75/prices.js`，對外金額一律用區間並列含／不含；Simon 填單價表前不可寫「Simon 實際行情」。
