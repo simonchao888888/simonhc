@@ -202,7 +202,7 @@ html,body{background:var(--bg)}
   .stage{min-height:120px;padding:2px 12px}
   .ctl{padding-top:4px;padding-bottom:2px}
   .tl{height:40px;margin:4px 24px 6px}
-  .panel{flex:0 1 auto;height:clamp(184px,28dvh,300px);min-height:0;padding-bottom:12px}
+  .panel{border-radius:0;border-top:1px solid var(--line);flex:0 1 auto;height:clamp(184px,28dvh,300px);min-height:0;padding-bottom:12px}
   .app.tall .panel{height:54dvh}.app.tall .tlscroll{display:none}
   .app.big .panel,.app.big .tabs,.app.big .tlscroll{display:none}.app.big .ctl{padding-bottom:calc(env(safe-area-inset-bottom) + 6px)}
   .tabs{padding-top:0;padding-bottom:calc(env(safe-area-inset-bottom) + 2px)}

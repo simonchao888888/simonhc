@@ -159,7 +159,7 @@ function save(noHist) {
     try {
       const st = { ...S, subs: undefined, wms: undefined, title: { ...S.title, text: '' }, label: '', auto: undefined, br: undefined, pk: { ...S.pk, m: undefined }, asrWords: S.asrWords };
       localStorage.setItem('hl:style', JSON.stringify(st));
-      if (clips.length) localStorage.setItem(projKey(), JSON.stringify({ S, clips: clips.map((c) => ({ id: c.id, key: c.key, in: c.in, out: c.out, cuts: c.cuts, vg: c.vg, face: c.face })) }));
+      if (clips.length) localStorage.setItem(projKey(), JSON.stringify({ S, clips: clips.map((c) => ({ id: c.id, key: c.key, in: c.in, out: c.out, sp: c.sp, cuts: c.cuts, vg: c.vg, face: c.face })) }));
     } catch (e) {}
   }, 400);
 }
@@ -169,6 +169,8 @@ document.fonts?.addEventListener?.('loadingdone', () => { mcache.clear(); wcache
 function rr(c, x, y, w, h, r) { r = Math.min(r, w / 2, h / 2); c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
 
 // ---------- 時間軸（多段＋剪掉的部分）----------
+// 每段影片可以有自己的速度（c.sp，預設 1）：時間軸上的長度＝來源長度 ÷ sg.r；整支影片的速度 S.speed 最後才除
+const segLen = (sg) => (sg.e - sg.s) / sg.r, rateOf = (sg) => S.speed * (sg?.r || 1);
 function kept(c, o = S) {
   const cuts = [...c.cuts.filter((x) => !x.off), ...o.subs.filter((x) => x.clip === c.id && x.del)].map((x) => [Math.max(c.in, x.s), Math.min(c.out, x.e)]).filter(([a, b]) => b - a > .02).sort((a, b) => a[0] - b[0]);
   const out = []; let cur = c.in;
@@ -178,7 +180,7 @@ function kept(c, o = S) {
 }
 function timeline(cl, o) {
   const segs = [], bounds = []; let t = 0, prev = null;
-  for (const c of cl) for (const [s, e] of kept(c, o)) { if (prev && prev !== c) bounds.push(t); segs.push({ c, s, e, t0: t }); t += e - s; prev = c; }
+  for (const c of cl) for (const [s, e] of kept(c, o)) { const r = c.sp || 1; if (prev && prev !== c && !(prev.url === c.url && Math.abs(prev.out - s) < .01 && (prev.sp || 1) !== r)) bounds.push(t); /* 只是為了調速度而切開的地方不放轉場 */ segs.push({ c, s, e, t0: t, r }); t += (e - s) / r; prev = c; }
   if (o.outro.on && t > 0) bounds.push(t);
   return { segs, bounds, vtotal: t, total: t + (t > 0 && o.outro.on ? o.outro.dur * o.speed : 0) };
 }
@@ -189,11 +191,11 @@ function rebuild() {
   $('.app').classList.toggle('noclip', !clips.length);
   drawStrip(); updateMarks(); updateTimeline(); dirty = true;
 }
-function segIndex(T) { if (!segs.length) return -1; for (let i = 0; i < segs.length; i++) if (T < segs[i].t0 + (segs[i].e - segs[i].s)) return i; return segs.length - 1; }
-function toSrc(T) { const i = segIndex(T); if (i < 0) return null; const sg = segs[i]; return { i, sg, c: sg.c, st: clamp(sg.s + (T - sg.t0), sg.s, sg.e) }; }
-function toTL(clipId, st) { for (const sg of segs) if (sg.c.id === clipId && st >= sg.s - .001 && st <= sg.e + .001) return sg.t0 + (st - sg.s); return null; }
+function segIndex(T) { if (!segs.length) return -1; for (let i = 0; i < segs.length; i++) if (T < segs[i].t0 + segLen(segs[i])) return i; return segs.length - 1; }
+function toSrc(T) { const i = segIndex(T); if (i < 0) return null; const sg = segs[i]; return { i, sg, c: sg.c, st: clamp(sg.s + (T - sg.t0) * sg.r, sg.s, sg.e) }; }
+function toTL(clipId, st) { for (const sg of segs) if (sg.c.id === clipId && st >= sg.s - .001 && st <= sg.e + .001) return sg.t0 + (st - sg.s) / sg.r; return null; }
 // 字幕在時間軸上的 [起, 訖]：頭尾剛好落在剪掉的地方時取留下來的部分；整句都剪掉才是 null
-function subTL(x) { let a = null, b = null; for (const sg of segs) { if (sg.c.id !== x.clip) continue; const s = Math.max(sg.s, x.s), e = Math.min(sg.e, x.e); if (e - s <= .02) continue; a ??= sg.t0 + s - sg.s; b = sg.t0 + e - sg.s; } return a == null ? null : [a, b]; }
+function subTL(x) { let a = null, b = null; for (const sg of segs) { if (sg.c.id !== x.clip) continue; const s = Math.max(sg.s, x.s), e = Math.min(sg.e, x.e); if (e - s <= .02) continue; a ??= sg.t0 + (s - sg.s) / sg.r; b = sg.t0 + (e - sg.s) / sg.r; } return a == null ? null : [a, b]; }
 /* 字幕實際顯示的字：剪掉的地方（重講、語助詞、手動剪）不顯示，把剪輯還原就會回來。g 是每個字的時間
    停頓不算：那裡沒有人說話，字落在裡面只是辨識的時間不準（最常見的是整段的第一個字從 0 秒開始算） */
 let cutRev = 0; const subVC = new WeakMap();
@@ -258,7 +260,7 @@ async function seek(T) {
   if (tok !== seekTok) return;
   switching = false; dirty = true; lastWorkKey = '';
   if (!playing && v.readyState < 2) primeFrame(v);
-  if (playing) { v.playbackRate = S.speed; try { await v.play(); } catch (e) {} if (tok !== seekTok) return; vidFade(1); musicStart(); preloadNext(); }
+  if (playing) { v.playbackRate = rateOf(r.sg); try { await v.play(); } catch (e) {} if (tok !== seekTok) return; vidFade(1); musicStart(); preloadNext(); }
 }
 function primeFrame(v) {
   const m = v.muted, t = v.currentTime; v.muted = true;
@@ -288,7 +290,7 @@ async function advance() {
     stopPlay(); seek(0); return;
   }
   const a = segs[curSeg], b = segs[nx];
-  if (b.c === a.c && Math.abs(b.s - a.e) < .06) { curSeg = nx; return; }
+  if (b.c.url === a.c.url && Math.abs(b.s - a.e) < .06 && !bounds.some((x) => Math.abs(x - b.t0) < .01)) { curSeg = nx; active._cid = b.c.id; if (b.r !== a.r) active.playbackRate = rateOf(b); return; }
   // 轉場要用到「上一段的最後畫面」
   const bk = bounds.find((x) => Math.abs(x - b.t0) < .01); if (bk != null) transCache.set(bk.toFixed(2), copyCanvas(baseC));
   switching = true; vidFade(0); if (vidGain) await new Promise((r) => setTimeout(r, 10));
@@ -298,7 +300,7 @@ async function advance() {
   await waitSeek(v, b.s);
   if (!playing) { switching = false; vidFade(1); return; }
   active = v; curSeg = nx; pos = b.t0; setWork(); lastWorkKey = '';
-  v.playbackRate = S.speed;
+  v.playbackRate = rateOf(b);
   try { await v.play(); } catch (e) {}
   render();
   if (exporting) { musicStart(); if (rec && rec.state === 'paused') rec.resume(); } else musicSync();
@@ -594,7 +596,7 @@ const beatPhase = (ot) => { const p = beatPos(ot) + 1e-6; return p - Math.floor(
 // 偵測匯入音樂的拍點（在背景執行緒算，不卡畫面）
 async function findBeat(buf) {
   const m = HLB.mono(buf);
-  const r = await new Promise((res) => { let w; try { w = new Worker('beat.js?v=1'); } catch (e) { return res(HLB.detect(m.x, m.sr)); } const end = (v) => { clearTimeout(t); w.terminate(); res(v); }, t = setTimeout(() => end(null), 20000); w.onmessage = (e) => end(e.data); w.onerror = () => end(null); w.postMessage({ x: m.x, sr: m.sr }, [m.x.buffer]); });
+  const r = await new Promise((res) => { let w; try { w = new Worker('beat.js?v=2'); } catch (e) { return res(HLB.detect(m.x, m.sr)); } const end = (v) => { clearTimeout(t); w.terminate(); res(v); }, t = setTimeout(() => end(null), 20000); w.onmessage = (e) => end(e.data); w.onerror = () => end(null); w.postMessage({ x: m.x, sr: m.sr }, [m.x.buffer]); });
   if (r) beatOf.set(buf, r); return r;
 }
 /* 自動包裝的時間表（成片秒數）：推近、自動音效、音樂降低。剪接、字幕、設定沒變就沿用上次算好的 */
@@ -724,7 +726,7 @@ function render() {
   const cur = c && S.subs.find((x) => x.clip === c.id && !x.del && st >= x.s && st < x.e);
   const view = cur && subView(cur);
   if (cur && view.t.trim()) {
-    const sty = SUBSTYLES[S.sub.style] || SUBSTYLES.classic, P = S.pk, on = P.on, L = HLK.LV[P.lv], age = (st - cur.s) / S.speed, size = u * .064 * S.sub.size * (sty.pop ? 1.12 : 1), safe = safeOn(W, H), acc = S.accent === '#FFFFFF' ? (on && S.sub.style === 'clean' ? '#FFD38B' : '#FFE100') : S.accent;
+    const sty = SUBSTYLES[S.sub.style] || SUBSTYLES.classic, P = S.pk, on = P.on, L = HLK.LV[P.lv], age = (st - cur.s) / rateOf(segs[curSeg]), size = u * .064 * S.sub.size * (sty.pop ? 1.12 : 1), safe = safeOn(W, H), acc = S.accent === '#FFFFFF' ? (on && S.sub.style === 'clean' ? '#FFD38B' : '#FFE100') : S.accent;
     const back = (p, a) => a + (1 - a) * (1 + 2.2 * Math.pow(p - 1, 3) + 1.2 * Math.pow(p - 1, 2)), o = { cx: W / 2, cy: H * S.sub.y, size, weight: sty.w, fill: sty.fill, hl: sty.hl || S.accent, stroke: sty.stroke, sw: sty.sw, box: sty.box, glow: sty.glow, shadow: sty.shadow, maxW: W * (safe ? HLK.AVOID.sub : .86), scale: 1, kara: null, karaFill: acc };
     if (safe) o.fit = (h) => HLK.fitY(H * S.sub.y, h, H);
     if (sty.pop && (!on || P.anim === 'pop')) o.scale = back(clamp(age / .18, 0, 1), .6);
@@ -929,7 +931,7 @@ function restoreProject() {
   let saved = null; try { saved = JSON.parse(localStorage.getItem(projKey()) || 'null'); } catch (e) {}
   if (saved && saved.clips?.length === clips.length) {
     S = normS(saved.S); loadOutroImg(); if (MUSIC[S.music.id]) musicBufFor(S.music.id).then((b) => { musicBuf = b; renderAudio(); }).catch(() => {});
-    saved.clips.forEach((m, i) => { const c = clips[i]; vids.forEach((v) => { if (v._cid === c.id) v._cid = m.id; }); c.id = m.id; clipReg.set(c.id, c); c.in = clamp(m.in, 0, c.dur); c.out = clamp(m.out, c.in + .3, c.dur); c.cuts = m.cuts || []; c.vg = m.vg; c.face = m.face; });
+    saved.clips.forEach((m, i) => { const c = clips[i]; vids.forEach((v) => { if (v._cid === c.id) v._cid = m.id; }); c.id = m.id; clipReg.set(c.id, c); c.in = clamp(m.in, 0, c.dur); c.out = clamp(m.out, c.in + .3, c.dur); c.sp = m.sp; c.cuts = m.cuts || []; c.vg = m.vg; c.face = m.face; });
     if (!plan().pro) { const room = 180; let used = 0; clips.forEach((c) => { if (used + c.out - c.in > room) c.out = Math.max(c.in + .3, c.in + room - used); used += c.out - c.in; }); }
     toast('已還原這組影片上次的編輯'); return true;
   }
@@ -1002,7 +1004,7 @@ function renderClips() {
   const el = $('#clipList'), P = plan(), used = clips.reduce((s, c) => s + c.out - c.in, 0);
   $('#clipInfo').textContent = clips.length ? `${clips.length}/${P.maxClips} 段・${fmt(used)}／上限 ${P.maxTotal / 60} 分鐘` : '';
   const cc = curClip();
-  el.innerHTML = clips.length ? clips.map((c, i) => `<div class="ci${c === cc ? ' cur' : ''}" data-i="${i}"><canvas width="64" height="40"></canvas><div class="nm"><b>${i + 1}. ${escH(c.name)}</b><span>${fmt(c.in)} → ${fmt(c.out)}（${(c.out - c.in).toFixed(1)} 秒）${c.cuts.some((x) => !x.off) ? `・已剪掉 ${c.cuts.filter((x) => !x.off).length} 處` : ''}</span></div><button data-a="up" aria-label="上移">↑</button><button data-a="down" aria-label="下移">↓</button><button class="x" data-a="del" aria-label="刪除">✕</button></div>`).join('') : '<p class="note">還沒有影片。</p>';
+  el.innerHTML = clips.length ? clips.map((c, i) => `<div class="ci${c === cc ? ' cur' : ''}" data-i="${i}"><canvas width="64" height="40"></canvas><div class="nm"><b>${i + 1}. ${escH(c.name)}</b><span>${fmt(c.in)} → ${fmt(c.out)}（${(c.out - c.in).toFixed(1)} 秒）${c.cuts.some((x) => !x.off) ? `・已剪掉 ${c.cuts.filter((x) => !x.off).length} 處` : ''}${(c.sp || 1) !== 1 ? `・速度 ${+c.sp.toFixed(2)}x` : ''}</span></div><button data-a="up" aria-label="上移">↑</button><button data-a="down" aria-label="下移">↓</button><button class="x" data-a="del" aria-label="刪除">✕</button></div>`).join('') : '<p class="note">還沒有影片。</p>';
   el.querySelectorAll('.ci').forEach((row) => { const c = clips[+row.dataset.i], t = c.thumbs[0]; if (t) { const k = row.querySelector('canvas').getContext('2d'), s = Math.max(64 / t.c.width, 40 / t.c.height); k.drawImage(t.c, (64 - t.c.width * s) / 2, (40 - t.c.height * s) / 2, t.c.width * s, t.c.height * s); } });
 }
 $('#clipList').addEventListener('click', (e) => {
@@ -1013,14 +1015,46 @@ $('#clipList').addEventListener('click', (e) => {
   else { const t = toTL(clips[i].id, kept(clips[i])[0]?.[0] ?? clips[i].in); if (t != null) seek(t); renderClips(); return; }
   rebuild(); renderClips(); save(); seek(Math.min(pos, total));
 });
-$('#splitBtn').addEventListener('click', () => {
-  const r = toSrc(pos); if (!r) return; const c = r.c, st = r.st, P = plan();
-  if (clips.length >= P.maxClips) { if (P.pro) toast('最多 20 段'); else needPro('免費會員最多 3 段影片。'); return; }
-  if (st - c.in < .3 || c.out - st < .3) { toast('太靠近開頭或結尾，無法分割'); return; }
-  const n = { ...c, id: uid(), in: st, cuts: c.cuts.filter((x) => x.s >= st) }; clipReg.set(n.id, n); c.cuts = c.cuts.filter((x) => x.s < st); n.out = c.out; c.out = st;
-  S.subs.forEach((x) => { if (x.clip === c.id && x.s >= st) x.clip = n.id; });
-  clips.splice(clips.indexOf(c) + 1, 0, n); rebuild(); renderClips(); save(); toast('已分割成兩段');
-});
+// 在時間軸的 T 切成兩段；跨在切點上的字幕照逐字時間分成兩句，音效與素材跟著換到後面那一段
+function splitAt(T, quiet) {
+  const r = toSrc(T); if (!r) return false; const c = r.c, st = r.st, P = plan();
+  if (clips.length >= P.maxClips) { if (P.pro) toast(`最多 ${P.maxClips} 段`); else needPro('免費會員最多 3 段影片。'); return false; }
+  if (st - c.in < .3 || c.out - st < .3) { if (!quiet) toast('太靠近開頭或結尾，無法分割'); return false; }
+  const n = { ...c, id: uid(), in: st, cuts: c.cuts.filter((x) => x.e > st).map((x) => ({ ...x, s: Math.max(x.s, st) })) }, add = []; clipReg.set(n.id, n);
+  for (const x of S.subs) {
+    if (x.clip !== c.id || x.e <= st) continue; if (x.s >= st - .05) { x.clip = n.id; continue; }
+    if (x.e - st < .1) continue; const g = subView(x).all, a = g.filter((q) => (q.s + q.e) / 2 < st), b = g.filter((q) => (q.s + q.e) / 2 >= st); if (!b.length) continue; if (!a.length) { x.clip = n.id; continue; }
+    add.push({ ...x, id: uid(), clip: n.id, s: st, text: HLT.join(b), w: x.w?.filter((q) => (q[1] + q[2]) / 2 >= st) }); Object.assign(x, { e: st, text: HLT.join(a), w: x.w?.filter((q) => (q[1] + q[2]) / 2 < st) });
+  }
+  S.subs.push(...add);
+  S.sfx.forEach((x) => { if (x.clip === c.id && x.st >= st) x.clip = n.id; });
+  S.br.forEach((x) => { if (x.clip === c.id && x.s >= st - .05) x.clip = n.id; }); S.br.push(...S.br.filter((x) => x.clip === c.id && x.k === 'img' && x.e > st + .1).map((x) => ({ ...x, id: uid(), clip: n.id, s: st })));
+  c.cuts = c.cuts.filter((x) => x.s < st).map((x) => ({ ...x, e: Math.min(x.e, st) })); n.out = c.out; c.out = st; clips.splice(clips.indexOf(c) + 1, 0, n); S.subs.sort((a, b) => clips.findIndex((q) => q.id === a.clip) - clips.findIndex((q) => q.id === b.clip) || a.s - b.s); rebuild(); return true;
+}
+$('#splitBtn').addEventListener('click', () => { if (!splitAt(pos)) return; renderClips(); syncUI(); save(); toast('已分割成兩段'); });
+// ---------- 速度：整支影片／目前這一段／時間軸上標記的區間 ----------
+let spScope = 'all'; const spTxt = (v) => `${+(+v).toFixed(2)}x`, spOf = () => (spScope === 'clip' ? curClip()?.sp || 1 : spScope === 'all' ? S.speed : 1);
+function setSpeed(v) {
+  v = clamp(+v || 1, spScope === 'all' ? .5 : .25, spScope === 'all' ? 3 : 4); if (!segs.length && spScope !== 'all') return; const at = toSrc(pos), id = at?.c.id;
+  if (spScope === 'all') S.speed = v;
+  else if (spScope === 'clip') { const c = at?.c; if (!c) return; c.sp = v; }
+  else {
+    if (!rng || rng.b == null || Math.abs(rng.b - rng.a) < .3) { toast('先在時間軸用 [ 和 ] 標出要調的範圍（至少 0.3 秒）'); return; }
+    const a = Math.min(rng.a, rng.b), b = Math.max(rng.a, rng.b); if (clips.length + 2 > plan().maxClips) { toast(`片段最多 ${plan().maxClips} 段，沒辦法再切出這一段`); return; }
+    splitAt(b, 1); splitAt(a, 1); const m = [...new Set(segs.filter((sg) => { const x = sg.t0 + segLen(sg) / 2; return x > a && x < b; }).map((sg) => sg.c))]; if (!m.length) return; m.forEach((c) => (c.sp = v)); rng = null; drawRange(); spScope = 'clip'; rebuild(); seek(toTL(m[0].id, kept(m[0])[0]?.[0] ?? m[0].in) ?? 0); renderClips(); syncUI(); save(); toast(`這一段改成 ${spTxt(v)}`); return;
+  }
+  rebuild(); if (at) { const t = toTL(id, at.st); if (t != null && !inOutro) pos = t; } if (!inOutro) active.playbackRate = rateOf(segs[curSeg]); if (playing) musicSync(); updateTimeline(); renderClips(); syncSpeed(); if (tab === 'sub') renderSubList(); save();
+}
+function syncSpeed() {
+  if (spScope === 'clip' && clips.length < 2) spScope = 'all'; const all = spScope === 'all', v = spOf();
+  chips($('#spScope'), [['all', '整支影片'], ...(clips.length > 1 ? [['clip', '目前這一段']] : []), ['rng', '標記的區間']], spScope, (x) => { spScope = x; syncSpeed(); });
+  chips($('#speeds'), (all ? [.5, .75, 1, 1.25, 1.5, 2, 3] : [.25, .5, .75, 1, 1.5, 2, 3, 4]).map((x) => [x, x === 1 ? '正常' : spTxt(x)]), spScope === 'rng' ? null : v, setSpeed);
+  const R = $('#spR'); $('#spRow').hidden = spScope === 'rng'; R.min = all ? .5 : .25; R.max = all ? 3 : 4; R.value = v; $('#spRO').textContent = spTxt(v);
+  $('#spNote').textContent = spScope === 'rng' ? '在時間軸移到開始的地方按 [，移到結束的地方按 ]，再選速度，只有這一段會變。' : `${spScope === 'clip' ? '播放位置所在的那一段。' : ''}聲音會跟著變快或變慢，音調不變；背景音樂不受影響。`;
+  if ($('#auSpeed')) chips($('#auSpeed'), [.75, 1, 1.1, 1.25, 1.5, 2].concat([.75, 1, 1.1, 1.25, 1.5, 2].includes(S.speed) ? [] : [S.speed]).map((x) => [x, x === 1 ? '正常' : spTxt(x)]), S.speed, (x) => { spScope = 'all'; setSpeed(x); });
+}
+$('#spR').addEventListener('input', (e) => { $('#spRO').textContent = spTxt(e.target.value); }); $('#spR').addEventListener('change', (e) => setSpeed(e.target.value));
+$('#auSpOne').addEventListener('click', () => { spScope = clips.length > 1 ? 'clip' : 'rng'; setTab('clips'); syncSpeed(); const P = $('#panel'); P.scrollTop += $('#spSec').getBoundingClientRect().top - P.getBoundingClientRect().top - 12; });
 $('#setIn').addEventListener('click', () => { const r = toSrc(pos); if (!r) return; r.c.in = clamp(r.st, 0, r.c.out - .3); rebuild(); renderClips(); save(); seek(toTL(r.c.id, kept(r.c)[0]?.[0] ?? r.c.in) ?? 0); });
 $('#setOut').addEventListener('click', () => { const r = toSrc(pos); if (!r) return; r.c.out = clamp(r.st, r.c.in + .3, r.c.dur); rebuild(); renderClips(); save(); });
 
@@ -1028,7 +1062,7 @@ $('#setOut').addEventListener('click', () => { const r = toSrc(pos); if (!r) ret
 let pid = null, projName = '', applyingHist = false;
 const clipReg = new Map(); // 所有出現過的片段（刪除後仍保留，供復原）
 const hist = [], fut = []; let histT = 0;
-const snap = () => JSON.stringify({ S, clips: clips.map((c) => ({ id: c.id, in: c.in, out: c.out, cuts: c.cuts })) });
+const snap = () => JSON.stringify({ S, clips: clips.map((c) => ({ id: c.id, in: c.in, out: c.out, sp: c.sp, cuts: c.cuts })) });
 function updUndo() { const u = $('#undoBtn'), r = $('#redoBtn'); if (u) u.disabled = hist.length < 2; if (r) r.disabled = !fut.length; }
 function histPush(now) {
   if (applyingHist || !clips.length) return;
@@ -1039,7 +1073,7 @@ function histPush(now) {
 function applySnap(str) {
   const o = JSON.parse(str); applyingHist = true;
   const keepMusic = S.music.id; S = normS(o.S, true);
-  clips = o.clips.map((m) => { const c = clipReg.get(m.id); if (!c) return null; c.in = m.in; c.out = m.out; c.cuts = m.cuts || []; return c; }).filter(Boolean);
+  clips = o.clips.map((m) => { const c = clipReg.get(m.id); if (!c) return null; c.in = m.in; c.out = m.out; c.sp = m.sp; c.cuts = m.cuts || []; return c; }).filter(Boolean);
   if (S.outro.photo) loadOutroImg(); if (S.music.id !== keepMusic) { if (MUSIC[S.music.id]) musicBufFor(S.music.id).then((b) => { musicBuf = b; renderAudio(); }); else if (!S.music.id) musicBuf = null; }
   rebuild(); syncUI(); renderClips(); seek(Math.min(pos, Math.max(0, total - .01)));
   applyingHist = false; save(true); updUndo();
@@ -1056,7 +1090,7 @@ function persistSoon() {
       const th = document.createElement('canvas'), k = 160 / Math.max(cv.width, cv.height); th.width = Math.round(cv.width * k); th.height = Math.round(cv.height * k);
       try { th.getContext('2d').drawImage(cv, 0, 0, th.width, th.height); } catch (e) {}
       await HLP.put({ id: pid, name: projName || '未命名專案', updatedAt: Date.now(), duration: total / S.speed, clipCount: clips.length, thumb: th.toDataURL('image/jpeg', .7),
-        backed: clips.every((c) => c.stored), state: { S, clips: clips.map((c) => ({ id: c.id, key: c.key, name: c.name, type: c.file?.type || '', size: c.file?.size || 0, dur: c.dur, vw: c.vw, vh: c.vh, in: c.in, out: c.out, cuts: c.cuts, store: c.store || '', stored: !!c.stored, vg: c.vg, face: c.face })) } });
+        backed: clips.every((c) => c.stored), state: { S, clips: clips.map((c) => ({ id: c.id, key: c.key, name: c.name, type: c.file?.type || '', size: c.file?.size || 0, dur: c.dur, vw: c.vw, vh: c.vh, in: c.in, out: c.out, sp: c.sp, cuts: c.cuts, store: c.store || '', stored: !!c.stored, vg: c.vg, face: c.face })) } });
       const st = $('#saveStat'); if (st) st.textContent = clips.every((c) => c.stored) ? '已自動儲存' : '已儲存設定';
     } catch (e) { console.warn('專案儲存失敗', e); toast('專案儲存失敗：' + (/quota/i.test(e.message) ? '裝置空間不足' : e.message), 4000); }
   }, 900);
@@ -1089,7 +1123,7 @@ async function openProject(id) {
     if (files.some((f) => !f)) { $('#hint').hidden = true; $('#empty').hidden = false; toast('有影片沒有找到，無法開啟這個專案', 4000); return; }
   }
   pid = id; projName = rec.name; clips = []; hist.length = 0; fut.length = 0;
-  metas.forEach((m, i) => { const f = files[i]; const c = { id: m.id, file: f, url: URL.createObjectURL(f), key: m.key, name: m.name, dur: m.dur, vw: m.vw, vh: m.vh, in: m.in, out: m.out, cuts: m.cuts || [], thumbs: [], vd: null, store: m.store, stored: m.stored, vg: m.vg, face: m.face }; clips.push(c); clipReg.set(c.id, c); makeThumbs(c); });
+  metas.forEach((m, i) => { const f = files[i]; const c = { id: m.id, file: f, url: URL.createObjectURL(f), key: m.key, name: m.name, dur: m.dur, vw: m.vw, vh: m.vh, in: m.in, out: m.out, sp: m.sp, cuts: m.cuts || [], thumbs: [], vd: null, store: m.store, stored: m.stored, vg: m.vg, face: m.face }; clips.push(c); clipReg.set(c.id, c); makeThumbs(c); });
   S = normS(rec.state.S, true); loadOutroImg(); if (MUSIC[S.music.id]) musicBufFor(S.music.id).then((b) => { musicBuf = b; renderAudio(); }).catch(() => {});
   loadInto(vids[0], clips[0]); loadInto(vids[1], clips[1] || clips[0]);
   $('#exportBtn').disabled = false; $('#hint').hidden = true;
@@ -1107,8 +1141,8 @@ function deleteRange() {
   const a = Math.min(rng.a, rng.b), b = Math.max(rng.a, rng.b); if (b - a < .05) { toast('區間太短'); return; }
   let removed = 0;
   for (const sg of segs) {
-    const x = Math.max(a, sg.t0), y = Math.min(b, sg.t0 + (sg.e - sg.s)); if (y <= x) continue;
-    sg.c.cuts.push({ s: +(sg.s + (x - sg.t0)).toFixed(3), e: +(sg.s + (y - sg.t0)).toFixed(3), man: 1 }); removed += y - x;
+    const x = Math.max(a, sg.t0), y = Math.min(b, sg.t0 + segLen(sg)); if (y <= x) continue;
+    sg.c.cuts.push({ s: +(sg.s + (x - sg.t0) * sg.r).toFixed(3), e: +(sg.s + (y - sg.t0) * sg.r).toFixed(3), man: 1 }); removed += y - x;
   }
   rng = null; drawRange(); rebuild(); renderClips(); save(); seek(Math.min(a, Math.max(0, total - .01)));
   toast(`已刪除 ${(removed / S.speed).toFixed(1)} 秒（可按復原）`);
@@ -1161,7 +1195,7 @@ function loop() {
       if (pos >= total - .001) { sfxTick(); if (exporting) stopExport(false); else { stopPlay(); seek(0); } }
     } else {
       const sg = segs[curSeg];
-      if (sg) { const st = active.currentTime; pos = sg.t0 + clamp(st - sg.s, 0, sg.e - sg.s); if (st >= sg.e - .04 || active.ended) advance(); }
+      if (sg) { const st = active.currentTime; pos = sg.t0 + clamp(st - sg.s, 0, sg.e - sg.s) / sg.r; if (st >= sg.e - .04 || active.ended) advance(); }
     }
     if (playing) { sfxTick(); if (stopAt != null && pos >= stopAt) stopPlay(); }
   }
@@ -1294,7 +1328,7 @@ $('#subList').addEventListener('input', (e) => { if (e.target.dataset.a !== 'txt
 // 依時間軸位置建立字幕（可能跨片段：截在片段結尾）
 function subAtTL(T0, T1, text, extra = {}) {
   const r = toSrc(T0); if (!r) return null;
-  return { id: uid(), clip: r.c.id, s: +r.st.toFixed(2), e: +Math.min(r.sg.e, r.st + (T1 - T0)).toFixed(2), text, del: false, ...extra };
+  return { id: uid(), clip: r.c.id, s: +r.st.toFixed(2), e: +Math.min(r.sg.e, r.st + (T1 - T0) * r.sg.r).toFixed(2), text, del: false, ...extra };
 }
 function splitScript(txt) {
   const out = [];
@@ -1731,7 +1765,7 @@ let musicCat = '全部', previewId = '', previewSrc = null;
 const musicCache = new Map();
 async function musicBufFor(k) { if (musicCache.has(k)) return musicCache.get(k);
   // 先讀預先做好的音檔（秒開）；讀不到才在手機上即時作曲
-  const p = fetch(`music/${k}.m4a?v=1`).then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(r.status)))).then(decodeAB).catch(() => HLM.genMusic(k)); musicCache.set(k, p); if (musicCache.size > 6) musicCache.delete(musicCache.keys().next().value); return p; }
+  const p = fetch(`music/${k}.m4a?v=2`).then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(r.status)))).then(decodeAB).catch(() => HLM.genMusic(k)); musicCache.set(k, p); if (musicCache.size > 6) musicCache.delete(musicCache.keys().next().value); return p; }
 function stopPreview() { if (previewSrc) { try { previewSrc.stop(); } catch (e) {} previewSrc = null; } previewId = ''; }
 $('#musicList').addEventListener('click', async (e) => {
   const b = e.target.closest('button'); if (!b) return; const k = b.closest('.mrow').dataset.k; ensureAudio();
@@ -1832,7 +1866,7 @@ function syncEdit() {
   $('#posRow').hidden = $('#posRowY').hidden = S.fit !== 'cover';
   range('posX', () => S.posX, (v) => (S.posX = v), (v) => (v === 0 ? '置中' : v < 0 ? '偏左' : '偏右'));
   range('posY', () => S.posY, (v) => (S.posY = v), (v) => (v === 0 ? '置中' : v < 0 ? '偏上' : '偏下'));
-  chips($('#speeds'), [[.5, '0.5x'], [.75, '0.75x'], [1, '1x'], [1.25, '1.25x'], [1.5, '1.5x'], [2, '2x']], S.speed, (v) => { S.speed = +v; active.playbackRate = S.speed; rebuild(); syncEdit(); save(); });
+  syncSpeed();
   $('#fxs').innerHTML = Object.entries(FX).map(([k, n]) => `<label><input type="checkbox" data-k="${k}"${S.fx[k] ? ' checked' : ''}>${n}</label>`).join('');
   chips($('#quals'), [[540, '540p 最快'], [720, '720p'], [1080, '1080p', !pro]], S.q, (v) => { if (+v === 1080 && !pro) { needPro('1080p 匯出是付費功能。'); return; } S.q = +v; S.qPicked = true; syncEdit(); setCanvasSize(); save(); });
 }
@@ -1895,7 +1929,7 @@ const mkCanvas = () => (self.OffscreenCanvas && /Chrom(e|ium)\//.test(navigator.
 // 和成片內容有關的設定；沒有變就不用重新匯出
 function exportSig() {
   const { gapMin, model, modelPicked, asrWords, qPicked, auto, ...o } = S;
-  return JSON.stringify([o, plan().pro, clips.map((c) => [c.key, c.in, c.out, c.cuts.filter((x) => !x.off).map((x) => [x.s, x.e]), ...(S.pk.on ? [c.vg || 1, c.face || 0] : [])])]);
+  return JSON.stringify([o, plan().pro, clips.map((c) => [c.key, c.in, c.out, c.sp || 1, c.cuts.filter((x) => !x.off).map((x) => [x.s, x.e]), ...(S.pk.on ? [c.vg || 1, c.face || 0] : [])])]);
 }
 /* 挑 H.264 設定。不能只問瀏覽器「支不支援」：iPhone 的 Safari 說支援 High、Main，實際上一格都不吐、永遠卡住（iOS 26.2、26.5 模擬器實測），成片會退回「影片多長等多久」。
    所以 Safari 核心（iPhone 上所有瀏覽器都是）直接從 Baseline 開始；而且不管哪一種，都先用幾格真的編一次，順利吐出資料才用。每種尺寸測一次就記在這台裝置 */
@@ -1961,19 +1995,32 @@ function gainCurve(g, pts, b0, b1) {
   g.setValueAtTime(at(b0), 0); for (const [t, v] of pts) if (t > b0 && t < b1) g.linearRampToValueAtTime(v, t - b0); g.linearRampToValueAtTime(at(b1), b1 - b0);
 }
 const CUT_FADE = .01; // 剪接處聲音淡入淡出 10 毫秒，避免爆音
+// 加快或放慢的那一段：聲音變長變短，但音調不變（和預覽時瀏覽器的做法一樣）。x0～x1：這一段在成片的秒數；rt：總共幾倍速
+async function stretched(j, sg, i, x0, x1, B0, B1, rt, oc) {
+  const R = 48000, g0 = Math.round(x0 * R), b0 = Math.round(B0 * R), lo = Math.max(g0, b0), n = Math.min(Math.round(x1 * R), Math.round(B1 * R)) - lo; if (n <= 0) return null;
+  const chs = await (j.voice[sg.c.url] ||= voiceChunks(sg.c)); if (!chs.length) return null; const base = Math.round(sg.s * R);
+  const read = async (from, len) => {
+    const L = new Float32Array(len), Q = new Float32Array(len), f = base + from, z = f + len;
+    for (const ch of chs) { const o = Math.round((ch.t0 - ch.pre) * R), st = Math.round(ch.t0 * R); if (st >= z || (ch.t0 + ch.dur) * R <= f) continue; const buf = await pcmOf(ch); if (!buf) continue; const x = Math.max(f, st, o), y = Math.min(z, o + buf.length); if (y <= x) continue; L.set(buf.getChannelData(0).subarray(x - o, y - o), x - f); Q.set(buf.getChannelData(buf.numberOfChannels > 1 ? 1 : 0).subarray(x - o, y - o), x - f); }
+    return [L, Q];
+  };
+  const m = j.ws ||= new Map(); let w = m.get(i); if (!w || w.pos !== lo - g0) { w = new HLStretch(read, (sg.e - sg.s) * R, rt); while (w.pos < lo - g0) await w.gen(Math.min(480000, lo - g0 - w.pos)); m.set(i, w); }
+  w.read = read; const d = await w.gen(n), ab = oc.createBuffer(2, n, R); ab.copyToChannel(d[0], 0); ab.copyToChannel(d[1], 1); const nd = oc.createBufferSource(); nd.buffer = ab; nd.start((lo - b0) / R); return nd;
+}
 async function mixBlock(j, B0, B1) {
   const { st, sg: sgs, len: totalTL } = j, SRm = 48000, oc = new OACx(2, Math.max(1, Math.round((B1 - B0) * SRm)), SRm), sp = st.speed, T0 = B0 * sp, T1 = B1 * sp;
   const vg = oc.createGain(), lvl = st.pk?.on && st.pk.duck; vg.gain.value = st.mute ? 0 : st.orig; vg.connect(oc.destination);
   if (!st.mute && st.orig > 0) for (const [i, sg] of sgs.entries()) {
-    const a = Math.max(T0, sg.t0), b = Math.min(T1, sg.t0 + (sg.e - sg.s)); if (b <= a) continue;
-    const ss = sg.s + (a - sg.t0), se = sg.s + (b - sg.t0), when = (a - T0) / sp, p = sgs[i - 1], n = sgs[i + 1];
-    const eg = oc.createGain(), x0 = sg.t0 / sp, x1 = (sg.t0 + sg.e - sg.s) / sp, f = Math.min(CUT_FADE, (x1 - x0) / 3);
-    const jin = !(p && p.c.url === sg.c.url && Math.abs(p.e - sg.s) < .02), jout = !(n && n.c.url === sg.c.url && Math.abs(n.s - sg.e) < .02);
+    const a = Math.max(T0, sg.t0), b = Math.min(T1, sg.t0 + segLen(sg)), rt = sp * sg.r, flat = Math.abs(rt - 1) < .001; if (b <= a) continue;
+    const ss = sg.s + (a - sg.t0) * sg.r, se = sg.s + (b - sg.t0) * sg.r, when = (a - T0) / sp, p = sgs[i - 1], n = sgs[i + 1];
+    const eg = oc.createGain(), x0 = sg.t0 / sp, x1 = (sg.t0 + segLen(sg)) / sp, f = Math.min(CUT_FADE, (x1 - x0) / 3);
+    const jin = !flat || !(p && p.r === sg.r && p.c.url === sg.c.url && Math.abs(p.e - sg.s) < .02), jout = !flat || !(n && n.r === sg.r && n.c.url === sg.c.url && Math.abs(n.s - sg.e) < .02);
     const l = lvl && sg.c.vg || 1; gainCurve(eg.gain, [[x0, jin ? 0 : l], [x0 + f, l], [x1 - f, l], [x1, jout ? 0 : l]], B0, B1); eg.connect(vg);
+    if (!flat) { const nd = await stretched(j, sg, i, x0, x1, B0, B1, rt, oc); if (nd) nd.connect(eg); continue; }
     for (const ch of await (j.voice[sg.c.url] ||= voiceChunks(sg.c))) {
       if (ch.t0 >= se || ch.t0 + ch.dur <= ss) continue; const buf = await pcmOf(ch); if (!buf) continue;
       const x = Math.max(ss, ch.t0, ch.t0 - ch.pre), y = Math.min(se, ch.t0 + buf.duration - ch.pre); if (y <= x) continue;
-      const nd = oc.createBufferSource(); nd.buffer = buf; nd.playbackRate.value = sp; nd.connect(eg); nd.start(when + (x - ss) / sp, x - ch.t0 + ch.pre, y - x);
+      const nd = oc.createBufferSource(); nd.buffer = buf; nd.connect(eg); nd.start(when + (x - ss), x - ch.t0 + ch.pre, y - x);
     }
   }
   const mb = j.music, end = totalTL / sp;
@@ -2112,7 +2159,7 @@ async function runJob(j) {
           }
           last = at.i;
         }
-        const s0 = at.st + .5 / FPS * sp; // 取「時間不晚於目前來源時間」的最新一格
+        const s0 = at.st + .5 / FPS * sp * at.sg.r; // 取「時間不晚於目前來源時間」的最新一格
         if (!cur) { const x = await live(gen.next(), 'dec'); cur = x.done ? null : x.value; }
         while (true) { if (!nxt) { const x = await live(gen.next(), 'dec'); nxt = x.done ? null : x.value; } if (nxt && nxt.timestamp / 1e6 <= s0) { if (cur) cur.close(); cur = nxt; nxt = null; } else break; }
         stopped();
@@ -2326,7 +2373,7 @@ async function realtimeExport() {
   pos = 0; curSeg = 0; playing = true; switching = true; inOutro = false; sfxLast = -1; musicStop();
   const sg = segs[0], v = vidFor(sg.c, null); vids.forEach((x) => x !== v && x.pause()); active = v; setWork();
   await waitSeek(v, sg.s); if (expCancel) return;
-  v.playbackRate = S.speed; lastWorkKey = ''; render();
+  v.playbackRate = rateOf(segs[curSeg]); lastWorkKey = ''; render();
   // 播放一直沒開始（例如瀏覽器擋住）時不要卡在「準備中」
   try { await Promise.race([v.play(), new Promise((_, rej) => setTimeout(() => rej(new Error('影片沒有開始播放，請再按一次匯出')), 8000))]); }
   catch (e) { stopExport(true); toast('無法播放影片：' + e.message, 4000); return; }

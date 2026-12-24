@@ -253,7 +253,7 @@ async function genSfx(k) {
   sfxCache.set(k, p); return p;
 }
 const hz = (m) => 440 * Math.pow(2, (m - 69) / 12);
-// ---- 程式作曲的配樂庫（50 首，全部原創合成，沒有版權問題）----
+// ---- 程式作曲的配樂庫（80 首，全部原創合成，沒有版權問題）----
 const CHORD = { M: [0, 4, 7], m: [0, 3, 7], M7: [0, 4, 7, 11], m7: [0, 3, 7, 10], D7: [0, 4, 7, 10], sus: [0, 5, 7], add9: [0, 4, 7, 14] };
 const PROGS = {
   pop: [[0, 'M'], [7, 'M'], [9, 'm'], [5, 'M']], sad: [[9, 'm'], [5, 'M'], [0, 'M'], [7, 'M']], fifties: [[0, 'M'], [9, 'm'], [5, 'M'], [7, 'M']],
@@ -287,8 +287,39 @@ const INST = {
   guitar: { w: 'triangle', f: 2400, a: .003, d: .6, v: .16, h: .3 }, organ: { w: 'square', f: 1400, a: .02, d: .6, v: .05 },
   whistle: { w: 'sine', f: 6000, a: .04, d: .4, v: .12 }, glass: { w: 'triangle', f: 7000, a: .002, d: 1.6, v: .1, bell: 1 },
 };
-// 50 首：p＝和弦進行、k＝調、d＝鼓、b＝貝斯、t＝上層［樂句, 音色］
+// 80 首的名單。正式的音檔是 tools/music/（真實樂器取樣＋電音合成）算好的 music/<id>.m4a；下面的 p、k… 只有音檔載不到時，現場合成簡單版才會用到。
+// id 與 bpm 要和 tools/music/songs.py 一致。p＝和弦進行、k＝調、d＝鼓、b＝貝斯、t＝上層［樂句, 音色］
 const MUSIC_LIST = [
+  ['vlove', '深情告白', '小提琴', 76, 'pop', 2, 'half', 'rootq', [['pad', 'string'], ['lead', 'string']]],
+  ['vsky', '電音小提琴', '小提琴', 128, 'minor', 9, 'half', 'rootq', [['pad', 'string'], ['lead', 'string']]],
+  ['vmoon', '月光', '小提琴', 72, 'dark', 0, 'half', 'rootq', [['pad', 'string'], ['lead', 'string']]],
+  ['vfolk', '鄉村小提琴', '小提琴', 116, 'happy', 7, 'half', 'rootq', [['pad', 'string'], ['lead', 'string']]],
+  ['vstorm', '暴風弦樂', '小提琴', 140, 'epic', 5, 'half', 'rootq', [['pad', 'string'], ['lead', 'string']]],
+  ['vtango', '探戈之夜', '小提琴', 120, 'tense', 10, 'half', 'rootq', [['pad', 'string'], ['lead', 'string']]],
+  ['vspring', '春日圓舞', '小提琴', 104, 'warm', 7, 'half', 'rootq', [['pad', 'string'], ['lead', 'string']]],
+  ['vhero', '弦樂英雄', '小提琴', 100, 'epic', 3, 'half', 'rootq', [['pad', 'string'], ['lead', 'string']]],
+  ['vnight', '夜色溫柔', '小提琴', 96, 'royal', 5, 'half', 'rootq', [['pad', 'string'], ['lead', 'string']]],
+  ['vfarewell', '離別', '小提琴', 68, 'sad', 9, 'half', 'rootq', [['pad', 'string'], ['lead', 'string']]],
+  ['neon', '霓虹大舞台', '電音', 128, 'epic', 2, 'four', 'off', [['stab', 'synth'], ['arp16', 'pluck']]],
+  ['fbass', '未來低音', '電音', 150, 'royal', 5, 'four', 'off', [['stab', 'synth'], ['arp16', 'pluck']]],
+  ['trap', '陷阱節拍', '電音', 140, 'dark', 0, 'four', 'off', [['stab', 'synth'], ['arp16', 'pluck']]],
+  ['dnb', '極速鼓打貝斯', '電音', 174, 'minor', 5, 'four', 'off', [['stab', 'synth'], ['arp16', 'pluck']]],
+  ['synthwave', '復古合成器', '電音', 100, 'minor', 0, 'four', 'off', [['stab', 'synth'], ['arp16', 'pluck']]],
+  ['tropical', '熱帶海岸', '電音', 104, 'lift', 9, 'four', 'off', [['stab', 'synth'], ['arp16', 'pluck']]],
+  ['techno', '地下鐵客', '電音', 132, 'cyber', 7, 'four', 'off', [['stab', 'synth'], ['arp16', 'pluck']]],
+  ['dubstep', '重低音轟炸', '電音', 140, 'dark', 3, 'four', 'off', [['stab', 'synth'], ['arp16', 'pluck']]],
+  ['hardstyle', '全場沸騰', '電音', 150, 'epic', 10, 'four', 'off', [['stab', 'synth'], ['arp16', 'pluck']]],
+  ['deephouse', '深夜浩室', '電音', 120, 'jazz', 5, 'four', 'off', [['stab', 'synth'], ['arp16', 'pluck']]],
+  ['rockon', '搖滾開場', '搖滾', 132, 'minor', 0, 'rock', 'root8', [['stab', 'organ'], ['lead', 'synth']]],
+  ['punk', '龐克衝刺', '搖滾', 172, 'pop', 2, 'rock', 'root8', [['stab', 'organ'], ['lead', 'synth']]],
+  ['hardrock', '硬式搖滾', '搖滾', 112, 'minor', 7, 'rock', 'root8', [['stab', 'organ'], ['lead', 'synth']]],
+  ['metal', '金屬風暴', '搖滾', 160, 'epic', 4, 'rock', 'root8', [['stab', 'organ'], ['lead', 'synth']]],
+  ['rockballad', '搖滾抒情', '搖滾', 76, 'pop', 7, 'rock', 'root8', [['stab', 'organ'], ['lead', 'synth']]],
+  ['blues', '藍調吉他', '搖滾', 104, 'fifties', 9, 'rock', 'root8', [['stab', 'organ'], ['lead', 'synth']]],
+  ['indie', '獨立樂團', '搖滾', 124, 'lift', 5, 'rock', 'root8', [['stab', 'organ'], ['lead', 'synth']]],
+  ['rocknroll', '老派搖滾', '搖滾', 168, 'fifties', 9, 'rock', 'root8', [['stab', 'organ'], ['lead', 'synth']]],
+  ['stadium', '萬人體育場', '搖滾', 92, 'epic', 10, 'rock', 'root8', [['stab', 'organ'], ['lead', 'synth']]],
+  ['garage', '車庫樂團', '搖滾', 144, 'minor', 2, 'rock', 'root8', [['stab', 'organ'], ['lead', 'synth']]],
   ['upbeat', '輕快陽光', '輕快', 118, 'pop', 0, 'pop', 'root8', [['stab', 'piano'], ['lead', 'whistle']]],
   ['sunny', '早安晴天', '輕快', 112, 'happy', 7, 'pop', 'rootq', [['pluck', 'guitar'], ['bell', 'marimba']]],
   ['soda', '夏日汽水', '輕快', 124, 'lift', 2, 'four', 'off', [['arp16', 'pluck'], ['lead', 'chip']]],

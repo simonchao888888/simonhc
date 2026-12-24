@@ -31,7 +31,7 @@ function onset(x, sr) {
   };
   return { all: peaks(o), low: peaks(low) };
 }
-function detect(x, sr, { max = 420, LW = 1, LP = 1, C2 = .6, C4 = .9, HALF = 2 } = {}) {
+function detect(x, sr, { max = 420, LW = 1, LP = 1, C2 = .6, C4 = .9, HALF = 2, RG = .03, KEEP = .65 } = {}) {
   const on = onset(x.length > sr * max ? x.subarray(0, sr * max) : x, sr); if (!on || on.all.length < FPS * 4) return null; const { all: o, low } = on, T = o.length;
   // 速度：自相關＋兩倍、四倍間隔，偏好每分鐘 80～150 拍
   const L0 = Math.floor(FPS * 60 / 200), L1 = Math.ceil(FPS * 60 / 50), ac = new Float32Array(L1 * 4 + 2), M = Math.min(T, FPS * 120); for (let l = 1; l < ac.length; l++) { let s = 0; for (let t = l; t < M; t++) s += o[t] * o[t - l] + LW * low[t] * low[t - l]; ac[l] = s / Math.max(1, M - l); }
@@ -43,12 +43,20 @@ function detect(x, sr, { max = 420, LW = 1, LP = 1, C2 = .6, C4 = .9, HALF = 2 }
   const sm = new Float32Array(T); const mixd = (t) => (o[t] || 0) + LP * (low[t] || 0); for (let t = 0; t < T; t++) sm[t] = (mixd(t) * 2 + mixd(t - 1) + mixd(t + 1)) / 4;
   for (let t = 0; t < T; t++) { let b = 0, k = -1; for (let d = lo; d <= hi && d <= t; d++) { const v = C[t - d] + pen[d]; if (v > b) { b = v; k = t - d; } } C[t] = sm[t] + b; from[t] = k; }
   let e = T - 1; for (let t = Math.max(0, T - Math.round(per * 1.2)); t < T; t++) if (C[t] > mx) { mx = C[t]; e = t; } const bt = []; for (let t = e; t >= 0; t = from[t]) { bt.push(t); if (from[t] < 0) break; } bt.reverse(); if (bt.length < 6) return null;
+  // 大部分的歌速度固定：找一組等距的拍點，整首都對得上就用它（單拍不會被切分音、旋律帶走）
+  let fixed = 0; if (bt.length >= 12) {
+    const p0 = (bt[bt.length - 1] - bt[0]) / (bt.length - 1), hit = (p, h) => { let s = 0, n = 0; for (let t = h; t < T - 1; t += p) { const i = t | 0, f = t - i; s += sm[i] * (1 - f) + sm[i + 1] * f; n++; } return s / n; }; let top = 0, P = p0, H = 0;
+    const scan = (a, b, dp, h0, h1, dh) => { for (let p = a; p <= b; p += dp) for (let h = h0; h < Math.min(h1, p); h += dh) { const v = hit(p, h); if (v > top) { top = v; P = p; H = h; } } };
+    for (const c of new Set([p0, per])) scan(c * (1 - RG), c * (1 + RG), Math.max(.004, c / T), 0, c, 1); top = 0; scan(P - 1.2 * P / T, P + 1.2 * P / T, .1 * P / T, Math.max(0, H - 1.5), H + 1.6, .25);
+    let dp = 0; for (const t of bt) dp += sm[t]; dp /= bt.length;
+    if (top > dp * KEEP) { fixed = 1; per = P; const lowAt = (h) => { let s = 0, n = 0; for (let t = h; t < T - 1; t += P) { const i = Math.round(t); s += Math.max(low[i] || 0, low[i - 1] || 0, low[i + 1] || 0); n++; } return s / n; }, h2 = H >= P / 2 ? H - P / 2 : H + P / 2; if (lowAt(h2) > lowAt(H) * 1.15 && hit(P, h2) > top * .5) H = h2; bt.length = 0; for (let t = H; t < T - 1; t += P) bt.push(t); }
+  }
   // 抓到反拍（拍子中間）時移半拍：大鼓、貝斯落在正拍上的比例比較高
-  { const at3 = (a, t) => Math.max(a[t] || 0, a[t - 1] || 0, a[t + 1] || 0, a[t + 2] || 0, a[t - 2] || 0); let a = 0, b = 0; for (let i = 0; i + 1 < bt.length; i++) { a += at3(low, bt[i]); b += at3(low, Math.round((bt[i] + bt[i + 1]) / 2)); } if (b > a * 1.15) { for (let i = 0; i + 1 < bt.length; i++) bt[i] = Math.round((bt[i] + bt[i + 1]) / 2); bt.pop(); } }
+  if (!fixed) { const at3 = (a, t) => Math.max(a[t] || 0, a[t - 1] || 0, a[t + 1] || 0, a[t + 2] || 0, a[t - 2] || 0); let a = 0, b = 0; for (let i = 0; i + 1 < bt.length; i++) { a += at3(low, bt[i]); b += at3(low, Math.round((bt[i] + bt[i + 1]) / 2)); } if (b > a * 1.15) { for (let i = 0; i + 1 < bt.length; i++) bt[i] = Math.round((bt[i] + bt[i + 1]) / 2); bt.pop(); } }
   // 只有每隔一拍比較重（慢歌的八分音符被當成一拍）→ 改用一半的速度
-  if (per * 2 <= FPS) { let a = 0, b = 0; bt.forEach((t, i) => { const v = Math.max(sm[t], sm[t - 1] || 0, sm[t + 1] || 0); if (i % 2) b += v; else a += v; }); if (Math.max(a, b) > Math.min(a, b) * HALF && bt.length >= 14) { const k = b > a ? 1 : 0, y = bt.filter((_, i) => i % 2 === k); bt.length = 0; bt.push(...y); } }
+  if (per * 2 <= FPS) { let a = 0, b = 0; bt.forEach((t, i) => { t = Math.round(t); const v = Math.max(sm[t] || 0, sm[t - 1] || 0, sm[t + 1] || 0); if (i % 2) b += v; else a += v; }); if (Math.max(a, b) > Math.min(a, b) * HALF && bt.length >= 14) { const k = b > a ? 1 : 0, y = bt.filter((_, i) => i % 2 === k); bt.length = 0; bt.push(...y); } }
   // 用附近 9 拍的直線修正單拍的抖動
-  const sec = bt.map((t, i) => { const a = sm[t - 1] || 0, b = sm[t], c = sm[t + 1] || 0, d = a - 2 * b + c; return (t + (d < 0 ? Math.max(-.5, Math.min(.5, .5 * (a - c) / d)) : 0)) / FPS + LATE; });
+  const sec = fixed ? bt.map((t) => t / FPS + LATE) : bt.map((t, i) => { const a = sm[t - 1] || 0, b = sm[t], c = sm[t + 1] || 0, d = a - 2 * b + c; return (t + (d < 0 ? Math.max(-.5, Math.min(.5, .5 * (a - c) / d)) : 0)) / FPS + LATE; });
   const beats = sec.map((_, i) => { const a = Math.max(0, Math.min(i - 4, sec.length - 9)), b = Math.min(sec.length, a + 9), m = b - a; let sx = 0, sy = 0, sxy = 0, sxx = 0; for (let k = a; k < b; k++) { sx += k; sy += sec[k]; sxy += k * sec[k]; sxx += k * k; } const w = (m * sxy - sx * sy) / (m * sxx - sx * sx); return +((sy - w * sx) / m + w * i).toFixed(3); });
   const bpm = 60 * (beats.length - 1) / (beats[beats.length - 1] - beats[0]); if (!(bpm > 40 && bpm < 240) || conf < .06) return null;
   return { bpm: +bpm.toFixed(1), beats, conf: +conf.toFixed(2) };

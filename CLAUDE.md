@@ -54,6 +54,8 @@
 - B2.1（一鍵成片）：選好影片就自動做完，流程在 `public/app/auto.js`；交付與實測 `docs/B21-REPORT.md`、錯字比對 `docs/B21-CER.md`、還原方式 `docs/B21-BACKUP.md`、測試 `houlala/test/b21/`。改 `public/app/` 的 js／css 後，`index.html` 裡對應的 `?v=` 要加一；會影響成片的設定不可放在 `S.auto`（`exportSig()` 不看它，會拿到舊成片）。
 - 匯出有三種畫法（`hl:path`：`w` 中間畫布、`d` 直接畫、`g` 整格用顯示卡合成，見 `glfx.js` 的 `mix`），每台裝置試跑後挑最快的；在 `render()` 新增效果時要同時支援 `GX`，做不到就在 `canGX()` 排除，再跑 `test/b21/gx.cjs`、`gxfail.cjs`、`stall.cjs`、`crash.cjs`；改停止、重做或保持螢幕亮著的部分，跑 `halt.cjs`、`stall.cjs`、`awake.cjs`。成片聲音一律先用自己的編碼器（`aac-enc.js`）：Safari 內建的 AAC 編碼器會給錯誤的聲音設定，成片沒有聲音；改聲音後要跑 `sound.cjs`。`vendor/mp4-muxer.min.js` 有自己改過的部分（寫入聲音前導長度，檔頭有註明），不可直接換成原版。H.264 規格由 `pickEnc()` 真的試編後決定：iPhone／Safari 用 Baseline，因為 High 會卡住完全沒回應；改編碼或解碼後要跑 `encpick.cjs`、`order.cjs`、`bench.cjs`。Mac 的真實 Chrome／Safari 與 iPhone 模擬器用 `houlala-mac-perf.yml` 測（可選分支，用存好的辨識結果，不花雲端額度；`enc` 只查編碼器與聲音位置）。
 - 手機版面（`b2.css` 最後一段）預覽優先：面板有收合、一般、拉高三種高度，另有「放大」；改完跑 `test/b21/phone.cjs`。
+- 影片速度：整支是 `S.speed`，單段是片段的 `sp`（`segs` 裡的 `r`）；時間換算一律用 `toSrc`／`toTL`／`segLen`／`rateOf`，不可假設時間軸 1 秒＝來源 1 秒。匯出的變速聲音由 `stretch.js` 處理（音調不變）；改完跑 `test/b21/speed.cjs`。
+- 配樂 80 首由 `houlala/tools/music/`（真實樂器取樣，MIT 授權）產生，做法見裡面的 `README.md`；id 不可刪，舊專案和模板會用到。
 - 雲端辨識 `/api/asr` 與內容分析 `/api/analyze`（尖峰時兩個模型一起問，改完跑 `test/analyze.test.mjs`、`test/b21/late.cjs`）用 Cloudflare Workers AI 的**免費額度**（Simon 已同意，不可升級付費）；上限在 `wrangler.toml`。伺服器不可把聲音或逐字稿寫進資料庫、檔案或記錄；頁面文字不可再寫「聲音不上傳」，本機隱私模式不可呼叫這兩個 API。
 - 全開放模式（2026-12-23 20:47 依 Simon 要求重新開啟，供其他 AI agent 檢視；等通知再關）：`OPEN_ACCESS`／後台開關 `settings.open_access`，開啟時不用登入、不用開通碼即可用全部功能。
 - 學員專屬：註冊需開通碼（`codes` 表），到期日在 `users.pro_until`；後台 `/admin/` 管理開通碼與會員，管理員名單 `ADMIN_EMAILS`。測試 `test/codes_e2e.mjs`。
