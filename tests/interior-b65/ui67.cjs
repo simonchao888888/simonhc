@@ -4,7 +4,7 @@ const BASE = process.env.BASE || 'http://localhost:8766/interior/index.html', M 
 let bad = 0; const ok = (c, n, x = '') => { if (!c) bad++; console.log(`${c ? 'PASS' : 'FAIL'} [${M}] ${n}${x !== '' ? ' — ' + x : ''}`); };
 (async () => {
   const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }), errs = [], MOB = M.endsWith('m'), c = await b.newContext({ viewport: MOB ? { width: 390, height: 844 } : { width: 1280, height: 800 }, isMobile: MOB, hasTouch: MOB, deviceScaleFactor }), p = await c.newPage();
-  p.setDefaultTimeout(45000); p.on('pageerror', (e) => errs.push((e.stack || e.message).slice(0, 500)));
+  if (M === 'fivem') await p.addInitScript(() => localStorage.setItem('shc-tier', 'pro')); p.setDefaultTimeout(45000); p.on('pageerror', (e) => errs.push((e.stack || e.message).slice(0, 500)));
   await p.addInitScript(() => { window.__txt = []; const f = CanvasRenderingContext2D.prototype.fillText; CanvasRenderingContext2D.prototype.fillText = function (t, ...a) { if (window.__rec) window.__txt.push(String(t)); return f.call(this, t, ...a); }; });
   const st = (f, a) => p.evaluate(f, a), wait = (t) => p.waitForTimeout(t), until = (f, a, t = 30000) => p.waitForFunction(f, a, { timeout: t }).then(() => true, () => false), click = async (a) => { await p.locator(`[data-a="${a}"]:visible`).first().waitFor(); await st((q) => [...document.querySelectorAll(`[data-a="${q}"]`)].find((e) => e.getClientRects().length).click(), a); }, shot = (n) => SHOT && p.screenshot({ path: `${SHOT}/${n}.png` });
   const RG = /約? ?([\d,]+–[\d,]+)/, rng = (s) => (RG.exec(s) || [])[1], over = () => st(() => document.documentElement.scrollWidth - innerWidth);

@@ -179,6 +179,7 @@ export class Viewer {
     this.top.intensity = eye && on ? (day ? 8 : 30) : 0; if (R) { this.top.position.set(cx, 2.44, cz); this.top.target.position.set(cx, 0, cz); }
     this.r.toneMappingExposure = this.expo * (eye ? (day ? .56 : .8) : day ? .84 : 1.05); this.shadowsDirty = true; this.acc = null;
     this.rig.removeFromParent(); for (const w of [W, ...this.pairs().filter((q) => q !== W)]) { w.scene.add(this.rig); w.scene.add(this.sky); w.scene.environment = this.studio; w.scene.environmentIntensity = eye ? .5 : day ? .62 : .16; if (eye) { this.capture(w, cx, cz, day); this.mirrors(w); } }
+    if (eye && this.sec) { this.sky.visible = false; this.r.setClearColor(day ? '#e4dccd' : '#1b2029'); } // 剖視時牆外不是戶外，只留素色底
     W.scene.add(this.rig); W.scene.add(this.sky); this.dirty();
   }
   mirrors(w) { // 鏡面：在鏡前擷取實景作反射
