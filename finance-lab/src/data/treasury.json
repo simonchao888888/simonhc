@@ -1,6 +1,6 @@
 {
- "updated_at": "2026-12-25T03:46:40+08:00",
- "last_success_at": "2026-12-25T03:46:40+08:00",
+ "updated_at": "2026-12-25T05:00:54+08:00",
+ "last_success_at": "2026-12-25T05:00:54+08:00",
  "source": "U.S. Treasury Daily Treasury Par Yield Curve Rates",
  "source_url": "https://home.treasury.gov/policy-issues/financing-the-government/interest-rate-statistics",
  "definition": "名目固定期限殖利率（Par Yield Curve，CMT）；不含國庫券折價率與 TIPS 實質殖利率。每日收盤後公布，非盤中即時行情。",
@@ -30,7 +30,7 @@
   20,
   30
  ],
- "last_date": "2026-12-23",
+ "last_date": "2026-12-24",
  "expected_date": "2026-12-23",
  "status": "ok",
  "errors": [],
@@ -38450,6 +38450,20 @@
    5.03,
    5.45,
    5.42
+  ],
+  [
+   "2026-12-24",
+   4.35,
+   4.46,
+   4.66,
+   4.77,
+   4.85,
+   4.85,
+   4.86,
+   4.93,
+   5.04,
+   5.46,
+   5.43
   ]
  ],
  "revisions": []
