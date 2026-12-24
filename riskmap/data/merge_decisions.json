@@ -202,5 +202,41 @@
   "reason": "同一天（2018-02-08）、同路段（基隆市安樂區樂利二街）、同樣 1 人因一氧化碳中毒死亡，中時報導和消防署災情公告相符。",
   "reviewed_by": "Claude（依來源文字複核，待業主確認）",
   "reviewed_at": "2026-12-24"
+ },
+ "tw-2025-08-zhongli-home-fire-five|nfan-19400": {
+  "decision": "approve",
+  "reason": "同一天（2025-08-31）清晨、同在桃園市中壢區龍安街、都是 5 人死亡；公告類型為住宅火災，公視與 ETtoday 都寫龍安街一處民宅。死者含未成年人，新聞紀錄只標到行政區。",
+  "reviewed_by": "Claude（依來源文字複核，待業主確認）",
+  "reviewed_at": "2026-12-24"
+ },
+ "tw-2026-11-luzhu-dazhu-house-fire|nfan-22246": {
+  "decision": "approve",
+  "reason": "同一天（2026-11-03）、同在桃園市蘆竹區大竹路、都是 1 人死亡；公告類型為住宅火災，三立與台視都寫大竹路一棟四層樓透天厝。",
+  "reviewed_by": "Claude（依來源文字複核，待業主確認）",
+  "reviewed_at": "2026-12-24"
+ },
+ "tw-2026-02-fengshan-baotai-house-fire|nfan-20456": {
+  "decision": "approve",
+  "reason": "同一天（2026-02-08）凌晨、同在高雄市鳳山區保泰路、都是 1 人死亡；公告類型為住宅火災，自由時報與民視都寫保泰路一棟三層樓透天厝。",
+  "reviewed_by": "Claude（依來源文字複核，待業主確認）",
+  "reviewed_at": "2026-12-24"
+ },
+ "tw-2026-10-xinwu-xinwen-tin-house-fire|nfan-22188": {
+  "decision": "approve",
+  "reason": "同一天（2026-10-24）下午、同在桃園市新屋區新文路、都是 1 人死亡；公告類型為住宅火災，ETtoday 與 TVBS 都寫新文路一棟鐵皮屋，消防局下午 3 時 13 分接獲報案。",
+  "reviewed_by": "Claude（依來源文字複核，待業主確認）",
+  "reviewed_at": "2026-12-24"
+ },
+ "tw-2025-07-taiping-shop-home-fire|nfan-19188": {
+  "decision": "approve",
+  "reason": "日期同為 2025-07-31、地點同為台中市太平區中興路（ETtoday、壹蘋、中時寫中興路）、死亡人數同為 2 人；公告類型寫店面火災，TVBS 寫是牛肉麵店兼民宅。",
+  "reviewed_by": "Claude（依來源文字複核，待業主確認）",
+  "reviewed_at": "2026-12-24"
+ },
+ "tw-2018-01-taichung-huamei-rental-co|nfan-3410": {
+  "decision": "approve",
+  "reason": "中國時報 2018-01-23 報導寫 22 日台中市北區華美街二段租屋處兩名男子一氧化碳中毒死亡；日期、行政區與路名、死亡人數與類型都和消防署公告相同，也確認事件就發生在公告日。",
+  "reviewed_by": "Claude（依來源文字複核，待業主確認）",
+  "reviewed_at": "2026-12-24"
  }
 }
