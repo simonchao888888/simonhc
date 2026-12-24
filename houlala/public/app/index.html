@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="app.css?v=10">
-<link rel="stylesheet" href="b2.css?v=5">
+<link rel="stylesheet" href="b2.css?v=6">
 </head>
 <body>
 <div class="app noclip">
@@ -35,6 +35,7 @@
     <div class="hint" id="hint" hidden></div>
     <div class="safebox" id="safeBox" aria-hidden="true" hidden></div>
     <button class="safebtn" id="safeBtn" aria-pressed="false" title="顯示 IG Reels、TikTok、YouTube Shorts 的介面會蓋住哪裡（不會匯出）" hidden>安全區</button>
+    <button class="safebtn sizebtn" id="sizeBtn" aria-pressed="false" title="只看影片，先收起工具">放大</button>
     <button class="sndbtn" id="sndBtn" hidden>🔊 點一下開聲音</button>
     <div class="empty" id="empty" role="button" tabindex="0">
       <input type="file" accept="video/*" multiple id="file" class="vh">
@@ -139,7 +140,7 @@
 
     <!-- 模板 -->
     <div data-p="tpl" hidden>
-      <h3>網感模板 <small>一鍵套用濾鏡、字幕動畫、標題、推近與音效</small></h3>
+      <h3>網感模板 <small>一鍵套用濾鏡、字幕動畫、標題、推近與音效</small><button class="lnk" id="tplAll">展開全部</button></h3>
       <div class="sec" data-pkbox><h3>效果強度 <small>每套模板都能調，預設中</small></h3><div class="chips wrap pklv"></div>
         <details class="lex"><summary>細部設定 <small>重點字、推近、音效、字幕動畫</small></summary><div class="chips wrap pktog" style="margin-top:8px"></div>
           <label>字幕動畫</label><div class="chips wrap pkanim"></div><label>重點字樣式</label><div class="chips wrap pkks"></div><label>推近節奏</label><div class="chips wrap pkrh"></div><label>音效組合</label><div class="chips wrap pkss"></div></details></div>
@@ -390,7 +391,7 @@
 <script src="takes.js?v=1"></script>
 <script src="pack.js?v=1"></script>
 <script src="asr-engine.js?v=2"></script>
-<script src="app.js?v=34"></script>
+<script src="app.js?v=35"></script>
 <script src="broll.js?v=3"></script>
 <script src="auto.js?v=11"></script>
 </body>
