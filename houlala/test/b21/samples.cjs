@@ -6,6 +6,7 @@ main(async () => {
   const { b, p, errs } = await open(); await p.setInputFiles('#file', flat(8)); await p.waitForFunction(() => HLApp.vtotal > 7);
   await p.evaluate(() => { window.__draw = []; /* 只記錄匯出用的畫布，不記預覽 */ for (const P of [CanvasRenderingContext2D.prototype, window.OffscreenCanvasRenderingContext2D?.prototype].filter(Boolean)) { const o = P.fillText; P.fillText = function (t, x, y, ...a) { if (window.__on && this.canvas.id !== 'cv') { const m = this.getTransform(), al = this.textAlign, w = this.measureText(t).width, L = al === 'center' ? x - w / 2 : al === 'right' ? x - w : x, X = (k) => (m.a * (L + k) + m.c * y + m.e) / this.canvas.width; __draw.push([String(t), this.globalAlpha, __frame, +Math.min(X(0), X(w)).toFixed(3), +Math.max(X(0), X(w)).toFixed(3)]); } return o.call(this, t, x, y, ...a); }; }
     window.__frame = 0; const VF = window.VideoFrame; window.VideoFrame = new Proxy(VF, { construct(t, a) { __frame++; return new t(...a); } }); });
+  await p.evaluate(async () => { const c = HLApp.clips[0]; c.out = .5; HLApp.rebuild(); await HLApp.exportJob(240); c.out = 8; HLApp.rebuild(); }); // 頁面第一次匯出會先試跑幾格，先做掉，格數才準
   const ids = await p.evaluate(() => HLApp.TEMPLATES.map((t) => [t.id, t.n, (t.sample || '').replace(/\*/g, '')])); ok(ids.length === 33, `模板 ${ids.length} 套`); const all = ids.map((x) => x[2]).filter(Boolean); let n = 0, bad = [], first = [], none = [], src = [];
   for (const [i, [id, name]] of ids.entries()) {
     if (i % part[1] !== part[0] - 1) continue; n++;

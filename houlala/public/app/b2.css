@@ -133,7 +133,7 @@ html,body{background:var(--bg)}
   .play{width:44px;height:44px;flex:none}
   .ctl{gap:6px}
   .tltools{gap:4px}
-  .panel-handle{height:44px;width:100%;margin:-18px 0 -8px;background:none;position:relative}
+  .panel-handle{height:44px;width:100%;touch-action:none;margin:-18px 0 -8px;background:none;position:relative}
   .panel-handle::before{content:"";position:absolute;left:50%;top:50%;width:44px;height:5px;margin:-2px 0 0 -22px;border-radius:3px;background:var(--line)}
   .tpl .fav{width:44px;height:44px;left:0;top:0;background:none;text-shadow:0 0 4px #000,0 0 2px #000}
 }
@@ -195,3 +195,31 @@ html,body{background:var(--bg)}
 .brl{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--m)}.brl span{min-width:64px}
 @media (min-width:1024px){.brtrk{margin:0}.trk-b .tlab{line-height:24px}}
 .row output{white-space:nowrap}.bri .row output{min-width:52px;text-align:right}
+/* 手機版面：預覽優先 */
+.sizebtn,#tplAll{display:none}
+@media (max-width:1023px){
+  .top{padding-top:calc(env(safe-area-inset-top) + 4px);padding-bottom:4px}
+  .stage{min-height:120px;padding:2px 12px}
+  .ctl{padding-top:4px;padding-bottom:2px}
+  .tl{height:40px;margin:4px 24px 6px}
+  .panel{flex:0 1 auto;height:clamp(184px,28dvh,300px);min-height:0;padding-bottom:12px}
+  .app.tall .panel{height:54dvh}.app.tall .tlscroll{display:none}
+  .app.big .panel,.app.big .tabs,.app.big .tlscroll{display:none}.app.big .ctl{padding-bottom:calc(env(safe-area-inset-bottom) + 6px)}
+  .tabs{padding-top:0;padding-bottom:calc(env(safe-area-inset-bottom) + 2px)}
+  .sizebtn{display:block;top:58px}.app.noclip .sizebtn{display:none}
+  /* 模板排最前面，一般高度時左右滑；拉高後排成格子 */
+  [data-p="tpl"]:not([hidden]){display:flex;flex-direction:column}[data-p="tpl"]>*{flex:none}
+  [data-p="tpl"]>.sec,[data-p="tpl"]>#tplSearch,[data-p="tpl"]>.note{order:2}
+  [data-p="tpl"]>h3{margin:0}[data-p="tpl"]>h3 small{display:none}#tplAll{display:block;position:relative;z-index:1;background:none;border:0;color:var(--gold);font-size:13px;font-weight:700}
+  #tplCats{margin-bottom:6px!important}
+  .app:not(.tall) #tpls{display:flex;overflow-x:auto;gap:8px;padding-bottom:4px;scrollbar-width:none;margin-bottom:14px}
+  .app:not(.tall) #tpls .tpl{flex:0 0 96px}.app:not(.tall) #tpls .tpl .th{height:60px}.app:not(.tall) #tpls .tpl>span:not(.fav):not(.lock){display:none}.app:not(.tall) #tpls .tpl b{padding-bottom:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .app.tall [data-p="tpl"]>#tplSearch{order:0}
+  [data-p="tpl"]:not([hidden]){margin-top:-18px}[data-p="tpl"]>h3{margin:-6px 0 -4px}#tplCats,#tpls{position:relative;z-index:1}.app:not(.tall) #tplUndo{order:1}#tplCats{margin-bottom:4px!important}.app:not(.tall) #tpls .tpl .th{height:44px}
+  /* 提示放在時間軸上，不擋到模板 */
+  body:has(.app:not(.noclip):not(.collapsed):not(.big)) .toast{bottom:calc(env(safe-area-inset-bottom) + clamp(184px,28dvh,300px) + 62px)}
+  /* 播放列固定一行 */
+  .ctl{flex-wrap:nowrap;gap:4px;padding-left:6px;padding-right:6px}.tltools{flex-wrap:nowrap;gap:2px}.tltools .icobtn{padding:0}#muteBtn,#cmpBtn{padding:0 4px;white-space:nowrap;flex:none}#cmpBtn{font-size:11px}#cmpBtn:not([hidden])+#muteBtn{display:none}
+}
+@media (max-width:374px){.tltools .icobtn{min-width:40px!important;width:40px}}
+@media (max-width:1023px) and (max-height:600px){.panel{height:154px}.app:not(.tall) [data-p="tpl"]>h3{display:none}}

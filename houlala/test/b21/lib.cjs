@@ -2,7 +2,7 @@
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), os = require('os'), { execFileSync, spawnSync } = require('child_process');
 const BASE = process.env.BASE || 'http://localhost:8791', T = fs.mkdtempSync(path.join(os.tmpdir(), 'hlb21-')), ff = (...a) => execFileSync('ffmpeg', ['-loglevel', 'error', '-y', ...a], { maxBuffer: 1 << 28 });
 const t0 = Date.now(), ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m + `  @${((Date.now() - t0) / 1000).toFixed(0)}s`); if (!c) process.exitCode = 1; return c; };
-const main = (f) => f().catch((e) => { console.log('FAIL', String(e.message).slice(0, 700)); process.exitCode = 1; }).finally(() => { fs.rmSync(T, { recursive: true, force: true }); process.exit(); });
+const main = (f) => f().catch((e) => { console.log('FAIL', String(e.message).slice(0, 1800)); process.exitCode = 1; }).finally(() => { fs.rmSync(T, { recursive: true, force: true }); process.exit(); });
 const fixture = (n) => JSON.parse(fs.readFileSync(path.join(__dirname, '../fixtures', n + '.json'), 'utf8'));
 // 依照音量曲線做出「像在說話」的聲音（只有大小聲、沒有內容），配上純色畫面
 function speechVideo(n, { w = 360, h = 640, color = '0x46607a' } = {}) {
