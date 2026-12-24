@@ -194,7 +194,7 @@ const allCuts = () => A.clips.flatMap((c) => c.cuts.map((x) => ({ c, x }))).sort
 function getBtn() {
   const g = $('#auGet'), fr = A.jobFresh(), run = going();
   g.textContent = fr ? (navigator.canShare && A.IS_MOBILE ? '存到手機／分享' : '下載成片') : run ? '匯出中…' : '匯出成片'; g.disabled = false; g.classList.toggle('wait', run && !fr);
-  $('#auGetInfo').textContent = fr ? `${fr.W}×${fr.H}・${fmt(fr.dur)}・${(fr.blob.size / 1048576).toFixed(1)} MB・MP4` : run ? '完成後就能下載，可以先看預覽、改標題或模板' : idleNote;
+  $('#auGetInfo').textContent = fr ? `${fr.W}×${fr.H}・${fmt(fr.dur)}・${(fr.blob.size / 1048576).toFixed(1)} MB・MP4` : run ? (A.IS_MOBILE ? (A.wakeNo ? '這支手機可能會自動鎖定（例如低耗電模式）。完成前請留在這一頁，偶爾點一下螢幕' : '完成前請留在這一頁，不要切到其他 App；可以先看預覽、改標題或模板') : '完成後就能下載，可以先看預覽、改標題或模板') : idleNote;
 }
 let refT = 0; const refresh = () => { clearTimeout(refT); refT = setTimeout(draw, 60); };
 function draw() {

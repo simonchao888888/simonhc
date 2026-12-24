@@ -60,7 +60,7 @@ async function extractFull(file, { chunkSec = 60, onProgress } = {}) {
   mp4.onError = (e) => { err = e; };
   let shift = 0;
   mp4.onReady = (info) => {
-    ready = true; track = (info.audioTracks || [])[0] || null; cfg = track && aacCfg(track);
+    ready = true; track = (info.audioTracks || []).find((t) => aacCfg(t)) || null; cfg = track && aacCfg(track); // iPhone 的空間音訊有兩條聲音軌，只有 AAC 那條讀得了
     // 編輯清單：AAC 開頭的「預熱」樣本要扣掉，否則聲音會比畫面晚 20～40 毫秒
     try { const trak = mp4.getTrackById(track.id), el = trak.edts?.elst?.entries; if (el && el.length) { const mts = trak.mdia.mdhd.timescale, mv = mp4.moov?.mvhd?.timescale || mts; let d = 0, i = 0; if (el[0].media_time === -1) { d = el[0].segment_duration / mv; i = 1; } shift = (el[i] && el[i].media_time > 0 ? el[i].media_time / mts : 0) - d; } } catch (e) {}
     if (cfg) { total = track.nb_samples || 0; mp4.setExtractionOptions(track.id, null, { nbSamples: 1000 }); mp4.start(); rewind = true; }

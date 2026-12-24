@@ -1316,7 +1316,7 @@ const OACx = window.OfflineAudioContext || window.webkitOfflineAudioContext;
 const scripts = new Map();
 const loadScript = (src) => { if (!scripts.has(src)) scripts.set(src, new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = src; sc.onload = () => res(); sc.onerror = () => { scripts.delete(src); sc.remove(); rej(new Error('載入失敗：' + src)); }; document.head.appendChild(sc); })); return scripts.get(src); };
 // 讀影片索引、抽聲音、逐格解碼用的程式（第一次用到才載入）
-const loadMedia = () => loadScript('vendor/mp4box.min.js').then(() => Promise.all([loadScript('vdec.js?v=7'), loadScript('aac.js?v=5')]));
+const loadMedia = () => loadScript('vendor/mp4box.min.js').then(() => Promise.all([loadScript('vdec.js?v=7'), loadScript('aac.js?v=6')]));
 const lsGet = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } }, lsSet = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} };
 const decCtx = new Map();
 function decodeAB(buf, rate = 48000) { let oc = decCtx.get(rate); if (!oc) decCtx.set(rate, oc = new OACx(1, 1, rate)); return new Promise((res, rej) => { const p = oc.decodeAudioData(buf, res, rej); if (p && p.then) p.then(res, rej); }); }
@@ -2032,7 +2032,7 @@ function startJob(q = S.q, opt = {}) {
   const j = { id: uid(), sig: exportSig(), q, W, H, path, st, sg: t.segs, len: t.total, dur: t.total / st.speed, music: musicBuf, voice: {}, state: 'run', p: 0, eta: null, fps: 0, bg: !!opt.bg, bench: opt.bench || 0, from: opt.from || 0, gx: cv2._gx, nochk: opt.nochk, t0: performance.now(), mem: !!opt.mem, reaud: opt.reaud, reenc: opt.reenc, again: opt.again, blob: null, err: null, stop: false };
   j.v = [st, cl, t.segs, t.bounds, t.vtotal, t.total, 0, 0, false, null, new Map(), true, false, 'clips', null, null, '', -1, null, -1, false, cv2, cv2.getContext('2d', cv2._gx && !FILTER_OK ? { willReadFrequently: true } : undefined), wk2, wk2.getContext('2d', rd ? { willReadFrequently: true } : undefined), ba2, ba2.getContext('2d'), outroImg, musicBuf];
   j.ev = inside(j, () => sfxEvents()); j.duck = st.pk.on && st.pk.duck ? inside(j, () => pkPlan().duck) : null; j.cancel = () => { if (j.state === 'run') { j.stop = true; j.wake?.(); setTimeout(() => j.kill?.(new Error('cancel')), 2500); } };
-  const rel = cv2._gx ? guard('hl:gxrun') : null; j.done = runJob(j).then((r) => { j.state = 'done'; j.p = 1; j.eta = 0; Object.assign(j, r); }, (e) => { j.state = e?.message === 'cancel' ? 'cancel' : 'fail'; j.why = e?.message || String(e); j.error = e; if (j.state === 'fail' && !e?.unsupported) console.error('匯出失敗', e); }).then(() => { rel?.(); j.took = (performance.now() - j.t0) / 1000; if (!j.bench) jobEvt(j); return j; });
+  const rel = cv2._gx ? guard('hl:gxrun') : null; j.done = runJob(j).then((r) => { j.state = 'done'; j.p = 1; j.eta = 0; Object.assign(j, r); }, (e) => { j.state = e?.message === 'cancel' ? 'cancel' : 'fail'; j.why = e?.message || String(e); j.error = e; if (j.state === 'fail' && !e?.unsupported) console.error('匯出失敗', e, e?.cause || ''); }).then(() => { rel?.(); j.took = (performance.now() - j.t0) / 1000; if (!j.bench) jobEvt(j); return j; });
   return j;
 }
 async function runJob(j) {
@@ -2052,7 +2052,7 @@ async function runJob(j) {
     file = await makeFile(dur * (sup.vcfg.bitrate + 128000) / 8, j.mem);
     muxer = new Mp4Muxer.Muxer({ target: new Mp4Muxer.StreamTarget({ onData: (d, at) => file.write(d.slice(), at), chunked: true, chunkSize: FCH }), video: { codec: 'avc', width: W, height: H, frameRate: FPS }, audio: { codec: 'aac', numberOfChannels: 2, sampleRate: 48000 }, fastStart: { expectedVideoChunks: N, expectedAudioChunks: Math.ceil(dur * 48000 / 1024) + 12 }, firstTimestampBehavior: 'offset' });
   }
-  const venc = new VideoEncoder({ output: (ch, meta) => { got++; alive(); try { muxer?.addVideoChunk(ch, meta); } catch (e) { j.err = j.err || e; } }, error: (e) => { j.err = j.err || e; } }); venc.configure(sup.vcfg);
+  const venc = new VideoEncoder({ output: (ch, meta) => { got++; alive(); try { muxer?.addVideoChunk(ch, meta); } catch (e) { j.err = j.err || e; } }, error: (e) => { j.err = j.err || Object.assign(new Error('影片編碼器中途出錯'), { cause: e }); } }); venc.configure(sup.vcfg);
   const vq = 'ondequeue' in venc, vroom = () => new Promise((r) => { if (vq) venc.addEventListener('dequeue', r, { once: true }); else setTimeout(r, 3); });
   let gen = null, genClip = null, cur = null, nxt = null, last = -1, outro = false; const wakes = []; j.wake = () => { while (wakes.length) wakes.shift()(); }; await HLBr.ready(st.br); const br = st.br.length ? inside(j, () => HLBr.jobStart()) : null;
   const closeGen = async () => { if (cur) { cur.close(); cur = null; } if (nxt) { nxt.close(); nxt = null; } if (gen) { const g = gen; gen = null; try { await Promise.race([g.return(), new Promise((r) => setTimeout(r, 1500))]); } catch (e) {} } genClip = null; };
@@ -2104,7 +2104,13 @@ async function runJob(j) {
     await live(audio, 'aud'); stopped(); muxer.finalize(); const blob = await file.close(); if (!blob.size) throw new Error('匯出的檔案是空的');
     if (N > 60) { lsSet(fpsKey(j.q), j.fps.toFixed(1)); lsSet('hl:real_' + j.q, 1); }
     return { blob, label: `MP4（H.264＋${aud.label}）`, file: file.name };
-  } catch (e) { file?.abort(); throw j.stop ? new Error('cancel') : e; }
+  } catch (x) {
+    file?.abort(); if (j.stop) throw new Error('cancel'); let e = j.err && !x.retry && !x.unsupported ? j.err : x; // 編碼器出錯後會自己關掉，接著的「已經關閉」不是真正的原因
+    if (e instanceof DOMException) e = Object.assign(new Error(venc.state !== 'closed' && at0 === 'dec' ? '影片解碼器中途出錯' : '影片編碼器中途出錯'), { cause: e });
+    // 編碼器或解碼器回報錯誤（例如匯出途中切到別的 App，系統把它收走）：從頭再做一次；還是不行、而且一格都沒有編出來，就換編碼設定
+    if (!j.bench && !e.retry && !e.unsupported) { if (!j.again) e.retry = 'again'; else if (!got && !j.reenc) { encDrop(sup.vcfg); e.retry = 'enc'; } }
+    throw e;
+  }
   finally {
     clearInterval(watch); j.kill = null; vt = Infinity; j.wake(); cv2Rest(j); await closeGen(); if (br) await HLBr.jobEnd(br); try { if (venc.state !== 'closed') venc.close(); } catch (e) {} if (j.stop || j.err) await Promise.race([audio?.catch(() => {}), new Promise((r) => setTimeout(r, 3000))]); aud?.close(); j.v = null; j.voice = null; j.music = null;
   }
@@ -2137,7 +2143,7 @@ async function exportJob(q, opt = {}) {
   const rel = guard('hl:bgexp'), tried = new Set(); let j;
   try {
     for (let k = 0; k < 5; k++) {
-      j = job = startJob(q, opt); jobEvt(j); await j.done; if (j.state !== 'fail' || !j.error?.retry) break; tried.add(j.path); if (j.error.retry === 'mem') opt = { ...opt, mem: true }; if (j.error.retry === 'aud') opt = { ...opt, reaud: 1 }; if (j.error.retry === 'enc') opt = { ...opt, reenc: 1 }; if (j.error.retry === 'again') opt = { ...opt, again: 1 };
+      j = job = startJob(q, opt); jobEvt(j); await j.done; if (j.state !== 'fail' || !j.error?.retry) break; tried.add(j.path); if (j.error.retry === 'mem') opt = { ...opt, mem: true }; if (j.error.retry === 'aud') opt = { ...opt, reaud: 1 }; if (j.error.retry === 'enc') opt = { ...opt, reenc: 1 }; if (j.error.retry === 'again') { opt = { ...opt, again: 1 }; while (IS_MOBILE && document.hidden && !halted()) await new Promise((r) => { document.addEventListener('visibilitychange', r, { once: true }); setTimeout(r, 1000); }); } // 手機在背景重做也會失敗，等頁面回到前景
       if (j.error.retry === 'gl') {
         if (j.error.bad) ownPath = { key: clipKey(), path: 'd' }; else if (j.path === 'g') gxLost();
         const next = !tried.has('d') ? 'd' : !tried.has('g') && j.error.cant && lsGet('hl:gx') !== 'no' && await gxProof(q) ? 'g' : ''; if (!next) { if (tried.size > 1) { j.error.unsupported = 1; j.why = '瀏覽器讀不到畫面內容，可能是記憶體不足'; jobEvt(j); } break; } opt = { ...opt, path: next }; // 每一種畫法都不行：說明原因，改提供即時錄製
@@ -2319,6 +2325,16 @@ async function onRecStop() {
 $('#expCancel').addEventListener('click', () => { if (exporting) { stopExport(true); return; } $('#expTxt').textContent = '取消中…'; expWatch = false; stopJob(); $('#exp').hidden = true; toast('已取消匯出'); });
 $('#expClose').addEventListener('click', () => { $('#exp').hidden = true; $('#outv').pause(); });
 document.addEventListener('visibilitychange', () => { if (document.hidden && exporting) toast('錄製中請不要離開畫面，否則影片會中斷', 4000); });
+/* 做成片要一兩分鐘，這段時間通常沒有人碰手機：螢幕自動鎖定後網頁會被暫停、匯出會中斷，所以工作中保持螢幕亮著，做完就放掉
+   Safari 要在「點一下」的當下先取得同意，之後才能自己要求；切到別的 App 時系統會收回，回來再要一次。低耗電模式會拒絕，畫面上另外有提醒 */
+let wake = null, wakeOk = false, wakeBusy = false, wakeNo = 0;
+const working = () => asrBusy || exporting || !!benching || (job?.state === 'run' && !job.stop) || !!window.HLAuto?.running;
+async function keepAwake(tap) {
+  const W = navigator.wakeLock, on = working(); if (!on && wake) { const w = wake; wake = null; w.release().catch(() => {}); }
+  if (!W && on) wakeNo = 1; if (!W || wakeBusy || document.hidden || (on ? !!wake || (tap !== 1 && Date.now() - wakeNo < 8000) : tap !== 1 || wakeOk)) return;
+  wakeBusy = true; try { const w = await W.request('screen'); wakeOk = true; wakeNo = 0; if (working()) { wake = w; w.addEventListener('release', () => { if (wake === w) wake = null; }); } else await w.release(); } catch (e) { wakeNo = Date.now(); } wakeBusy = false;
+}
+addEventListener('click', () => keepAwake(1), true); setInterval(keepAwake, 2000); document.addEventListener('visibilitychange', () => { wakeNo = 0; keepAwake(); });
 
 // ---------- B2 工作台互動：頂部列、時間軸工具、多軌、抽屜 ----------
 $('#undoBtn').addEventListener('click', undo);
@@ -2460,7 +2476,7 @@ $('#wizBtn').addEventListener('click', () => { if (!clips.length) { warmUp(); $(
 // ---------- 給一鍵成片（auto.js）使用 ----------
 window.HLApp = {
   get S() { return S; }, get clips() { return clips; }, get segs() { return segs; }, get total() { return total; }, get vtotal() { return vtotal; }, get pos() { return pos; }, get playing() { return playing; }, get job() { return job; }, get asrBusy() { return asrBusy; }, set asrBusy(v) { asrBusy = v; }, get musicBuf() { return musicBuf; }, get bgWhy() { return bgWhy; }, get tab() { return tab; },
-  $, clamp, fmt, escH, toast, secTxt, chips, rr, cv, titleBottom, touch: () => { dirty = true; }, get pid() { return pid; }, TEMPLATES, MUSIC, IS_MOBILE, WIZ_TPLS, FILLER, jobHooks, lsGet, lsSet, warmUp, rebuild, save, histPush, syncUI, syncTitle, renderClips, renderSubList, renderTpls, setTab, syncPack, moodMusic, facesSoon, seek, toTL, subTL, toSrc, playRange, togglePlay, stopPlay, startPreview, plan, proUsed, needPro,
+  $, clamp, fmt, escH, toast, secTxt, chips, rr, cv, titleBottom, get wakeNo() { return wakeNo; }, touch: () => { dirty = true; }, get pid() { return pid; }, TEMPLATES, MUSIC, IS_MOBILE, WIZ_TPLS, FILLER, jobHooks, lsGet, lsSet, warmUp, rebuild, save, histPush, syncUI, syncTitle, renderClips, renderSubList, renderTpls, setTab, syncPack, moodMusic, facesSoon, seek, toTL, subTL, toSrc, playRange, togglePlay, stopPlay, startPreview, plan, proUsed, needPro,
   subText, mkSub, takeCuts, asCut, KN, cutName, asrMode, setAsrMode, transcribe, decode16k, decodeAB, encConfig, findFaces, liveSubs, findSilence, loadMedia, warmAac, loadScript, loadOpenCC, textFixer, ensureFont, applyTemplate, setMusic, musicBufFor, exportSig, exportJob, stopJob, startJob, gxProof, benchExport, exportEta, benchDone: () => !!lsGet('hl:path') && +lsGet('hl:benchn') > 1, etaSec, FASTER, fastSupport, bgAllowed, bgSoon, jobFresh, openExport, resultFile, wizOpen,
 };
 
