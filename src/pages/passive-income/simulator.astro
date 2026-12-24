@@ -48,7 +48,7 @@ const data = slim();
         ['稅前淨現金流／年', fmtMoney(mt.netPre), '毛收入 − 成本'],
         ['稅後淨現金流／年', mt.netAfter != null ? fmtMoney(mt.netAfter) : '稅制待查證', '扣所得稅與補充保費'],
         ['每月稅後淨現金流', mt.netAfter != null ? fmtMoney(mt.netAfter / 12) : '—', ''],
-        ['稅前淨收益率', mt.yieldEcon == null ? '不適用' : fmtPct(mt.yieldEcon), mt.yieldEcon == null ? '主要投入是時間或作品，不是本金' : mt.depr > 0 ? `已扣本金回收；現金收益率 ${fmtPct(mt.yieldPre)}` : '淨現金流 ÷ 本金'],
+        ['稅前淨收益率', mt.yieldEcon == null ? '不適用' : fmtPct(mt.yieldEcon), mt.yieldEcon == null ? '主要投入是時間或作品，不是本金' : mt.priceLoss > 0 ? `已扣近一年跌價 ${fmtMoney(mt.priceLoss)}；現金收益率 ${fmtPct(mt.yieldPre)}` : mt.depr > 0 ? `已扣本金回收；現金收益率 ${fmtPct(mt.yieldPre)}` : '淨現金流 ÷ 本金'],
         ['本金回收期', sc.drawsPrincipal ? '會動用本金' : (cur.stress?.drop ?? 0) > 1 ? '不保本' : sc.principalRetained ? '本金仍在' : sc.nonCapital ? '不適用' : fmtYears(mt.payback), ''],
         ['損益平衡年收入', fmtMoney(mt.breakevenGross), '固定成本 ÷（1 − 變動成本率）'],
         ['壓力情境淨現金流', fmtMoney(mt.stressedNet), g('drop') > 100 ? esc(cur.stress?.label || '虧到本金') : `收入減少 ${g('drop')}%`],

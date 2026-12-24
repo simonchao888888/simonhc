@@ -34,4 +34,4 @@ export function budgetOf(b, k) {
   if (k === 'A') return set([], b.level); if (k === 'B') return set(['haul', 'other'], b.level); if (k === 'C') return set(['haul', 'paint', 'floor', 'light', 'furn', 'curtain', 'other'], Math.min(b.level, 1));
   return { ...b, level: 2, over: { ...b.over, design: { ...b.over.design, on: true }, pm: { ...b.over.pm, on: true } } };
 }
-const ALL = ['demo', 'haul', 'mason', 'elec', 'proof', 'wood', 'ceil', 'cab', 'paint', 'floor', 'kitchen', 'bath', 'ac', 'door', 'light', 'furn', 'app', 'curtain', 'design', 'pm', 'other'];
+const ALL = ['demo', 'haul', 'mason', 'elec', 'proof', 'wood', 'ceil', 'cab', 'paint', 'floor', 'kitchen', 'bath', 'ac', 'door', 'light', 'furn', 'app', 'curtain', 'design', 'pm', 'other', 'level', 'sash'];
