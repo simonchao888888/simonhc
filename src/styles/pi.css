@@ -666,3 +666,6 @@ table.mt small,table.mkt small{color:var(--ink-2);font-weight:400}
   .me img{width:92px;height:110px}.picks{grid-template-columns:1fr;gap:10px}.pick{flex-direction:row}.pick .im{flex:0 0 30%;aspect-ratio:auto}
   .pf{margin-top:0}.pf .wrap{padding-top:var(--s4)}.pf-top{gap:0}.pfg{border-top:1px solid #23394A}.pfg summary{margin:0!important;padding:14px 0;cursor:pointer;display:flex;justify-content:space-between}.pfg summary::after{content:"＋";color:#93A6B5}.pfg[open] summary::after{content:"－"}.pfg[open]{padding-bottom:10px}.pfg a{padding:8px 0}
 }
+
+/* 手機表格：第一欄至少 6 個字寬，不會被擠成一字一行（放不下就在表格內左右滑） */
+@media(max-width:700px){.pi .pi-tw table.t th:first-child,.pi .pi-tw table.t td:first-child{min-width:6em;overflow-wrap:normal}.pi .pi-tw table.t td,.pi .pi-tw table.t th{overflow-wrap:break-word}.pi .pi-tw table.t#st th:first-child,.pi .pi-tw table.t#st td:first-child{min-width:3em}.pi .pi-tw table.t#st td:nth-child(n+2){min-width:11em}}

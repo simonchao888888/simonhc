@@ -108,7 +108,7 @@ export function heatmap(rows, cols, values, { label = '熱力圖', fmt = fmtMone
 
 /** 水平長條：items [{label, value, color, note}]；refs [{value, label}] 參考線；支援負值 */
 export function hbars(items, { label = '水平長條圖', fmt = (v) => fmtPct(v), refs = [], compact = false } = {}) {
-  const LW = compact ? 100 : 168, W = compact ? 310 : 680, CH = compact ? 7 : 11, // compact：手機寬度用，字不會被縮小
+  const LW = compact ? 118 : 168, W = compact ? 320 : 680, CH = compact ? 7 : 11, // compact：手機寬度用，字不會被縮小
     BH = 20, GAP = 12, H = items.length * (BH + GAP) + 34;
   const vals = items.map((i) => i.value).concat(refs.map((r) => r.value), [0]);
   const tk = ticks(Math.min(...vals), Math.max(...vals)); const lo = tk[0], hi = tk[tk.length - 1] || 1;
@@ -119,7 +119,7 @@ export function hbars(items, { label = '水平長條圖', fmt = (v) => fmtPct(v)
   items.forEach((it, i) => {
     const y = 8 + i * (BH + GAP), x0 = sx(Math.min(0, it.value)), w = Math.abs(sx(it.value) - sx(0));
     const tip = `${it.label}：${fmt(it.value)}${it.note ? '（' + it.note + '）' : ''}`;
-    body += t(LW - 10, y + BH / 2 + 5, it.label.length > CH ? it.label.slice(0, CH) + '…' : it.label, `text-anchor="end" font-size="13" fill="${INK}"`);
+    body += t(LW - 10, y + BH / 2 + 5, it.label.length > CH ? it.label.slice(0, CH) + '…' : it.label, `text-anchor="end" font-size="${compact ? 12.5 : 13}" fill="${INK}"`);
     body += `<rect x="${x0.toFixed(1)}" y="${y}" width="${Math.max(2, w).toFixed(1)}" height="${BH}" rx="3" fill="${it.color || (it.value < 0 ? NEG : NAVY)}" data-tip="${esc(tip)}"><title>${esc(tip)}</title></rect>`;
     if (it.eaten > 0 && it.value > 0) { const ew = Math.min(w, w * it.eaten / it.value); body += `<rect x="${(x0 + w - ew).toFixed(1)}" y="${y}" width="${ew.toFixed(1)}" height="${BH}" fill="url(#eaten)" pointer-events="none"/>`; } // 被近一年跌價吃掉的部分
     body += t((it.value >= 0 ? sx(it.value) + 6 : sx(0) + 6).toFixed(1), y + BH / 2 + 5, fmt(it.value), `font-size="12.5" fill="${INK}" font-weight="600"`);
