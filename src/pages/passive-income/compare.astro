@@ -1,10 +1,7 @@
 ---
 import PiShell from '../../components/PiShell.astro';
-import { slim, cats, entries } from '../../lib/pi';
-import { replOf, CQI_WEIGHTS, CQI_LABELS, BENCHMARK } from '../../lib/pi-calc.mjs';
-import { metricsById } from '../../lib/pi';
-const byId = Object.fromEntries(entries.map((e) => [e.id, e]));
-const data = slim().map((d: any) => { const r = replOf(byId[d.id]); const m = metricsById[d.id]; return { ...d, repl: Math.round(r.score), cqiParts: m.cqi != null ? Object.keys(CQI_WEIGHTS).map((k) => Math.round(m.cqiParts[k])) : null }; });
+import { cats, entries } from '../../lib/pi';
+import { CQI_WEIGHTS, CQI_LABELS, BENCHMARK } from '../../lib/pi-calc.mjs';
 const axes = Object.keys(CQI_WEIGHTS).map((k) => CQI_LABELS[k]);
 ---
 <PiShell title="收入模式比較：最多 4 項並排" description="選 2～4 種被動收入模式並排比較：經濟淨收益率、稅後現金流、本金風險、流動性、時間、可複製性與現金流品質指數 CQI。只看差異、圖表比較。" active="compare" crumbs={[['收入比較']]}>
@@ -12,7 +9,7 @@ const axes = Object.keys(CQI_WEIGHTS).map((k) => CQI_LABELS[k]);
   <form class="cmppick" id="pick">
     {[0, 1, 2, 3].map((i) => (
       <label>項目 {i + 1}<select name={`s${i}`}><option value="">（不選）</option>
-        {cats.filter((c) => data.some((d) => d.cat20 === c.id)).map((c) => <optgroup label={c.name}>{data.filter((d) => d.cat20 === c.id).map((d) => <option value={d.id}>{d.name}</option>)}</optgroup>)}
+        {cats.filter((c) => entries.some((d) => d.cat20 === c.id)).map((c) => <optgroup label={c.name}>{entries.filter((d) => d.cat20 === c.id).map((d) => <option value={d.id}>{d.name}</option>)}</optgroup>)}
       </select></label>
     ))}
   </form>
@@ -24,12 +21,12 @@ const axes = Object.keys(CQI_WEIGHTS).map((k) => CQI_LABELS[k]);
     <figure class="chart"><h3 class="ct">現金流品質 CQI 八項分數</h3><p class="meta">0～100 分 ／ 只畫已計分的項目</p><div id="ch-radar"></div><ul class="legend" id="lg-radar"></ul></figure>
   </div>
   <p class="caption">「—」代表資料不足、本站不估算。CQI 只在收益情境錨定於市場數據時計算；投資、租賃、營運三種本質應分開看。</p>
-  <script type="application/json" id="pi-data" set:html={JSON.stringify({ data, axes })} />
+  <script type="application/json" id="pi-axes" set:html={JSON.stringify(axes)} />
   <script>
     import { fmtMoney, fmtPct, fmtYears, NATURE_LABEL as NAT, BENCHMARK } from '../../lib/pi-calc.mjs';
     import { hbars, radar, SERIES } from '../../lib/pi-charts.mjs';
     import { cmps, setCmp } from '../../lib/pi-store';
-    const { data, axes } = JSON.parse(document.getElementById('pi-data')!.textContent!);
+    const axes = JSON.parse(document.getElementById('pi-axes')!.textContent!), data: any[] = await fetch('/passive-income/data/compare.json').then((r) => r.json()); // 資料較大，另外載入
     const by = Object.fromEntries(data.map((d: any) => [d.id, d]));
     const form = document.getElementById('pick') as HTMLFormElement, box = document.getElementById('cmp')!, diff = document.getElementById('onlydiff') as HTMLInputElement, note = document.getElementById('cmpnote')!;
     const sel = [...form.querySelectorAll('select')];
