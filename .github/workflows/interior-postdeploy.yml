@@ -1,0 +1,32 @@
+name: 智慧空間設計 部署後實測
+# 室內設計或諮詢服務有更新時，等正式站換版後，用瀏覽器測示範屋、上傳、預算、PDF、諮詢表單（測試資料會自己刪除）
+on:
+  push:
+    branches: [main]
+    paths: ['public/interior/**', 'finance-lab/worker/src/interior.js', 'tests/interior-b65/live.cjs', '.github/workflows/interior-postdeploy.yml']
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency: { group: interior-postdeploy, cancel-in-progress: true }
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: 等正式站換成這個版本（最多 25 分鐘）
+        run: |
+          want=$(grep -o 'b[0-9]*/app.js' public/interior/index.html)
+          js=$(sha256sum < "public/interior/$want" | cut -c1-16)
+          for i in $(seq 1 50); do
+            got=$(curl -fsS https://simonhc.com/interior/ | grep -o 'b[0-9]*/app.js' | head -1) || got=none
+            live=$(curl -fsS "https://simonhc.com/interior/$want" | sha256sum | cut -c1-16) || live=none
+            [ "$got" = "$want" ] && [ "$live" = "$js" ] && { echo "正式站已更新：$got"; exit 0; }
+            sleep 30
+          done
+          echo "::error::25 分鐘後正式站還不是 $want"; exit 1
+      - name: 諮詢服務狀態
+        run: curl -fsS https://finance.simonhc.com/api/interior/status
+      - run: npm i --no-save --no-audit --no-fund playwright && npx playwright install --with-deps chromium
+      - run: node tests/interior-b65/live.cjs
