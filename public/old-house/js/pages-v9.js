@@ -144,7 +144,7 @@
   <section class="sec tight"><div class="wrap layout"><div class="prose">
     ${pic('renovation', { r: 'r169' })}
     <h2>三種改善方案</h2>${D.plans.map(p => `<h3 style="margin-top:22px">${p.t}</h3><p>${p.d}</p><ul class="ticks">${p.pts.map(x => `<li>${x}</li>`).join('')}</ul>`).join('')}
-    <h2>預算通常花在哪裡</h2><p>市場報導常見老屋翻修行情約每坪 3–8 萬元，屋況差者更高；差距主要來自管線是否全面更新、防水與泥作、格局是否變動。</p>${src('tvbs')}
+    <h2>預算通常花在哪裡</h2><p>市場報導常見老屋翻修行情約每坪 3–8 萬元，屋況差者更高；差距主要來自管線是否全面更新、防水與泥作、格局是否變動。</p><p>也有較新的公開報導把老屋全室翻新估得更高。想逐項試算，可以看<a href="/interior/old-apartment-renovation-budget/">老公寓翻新預算</a>。</p>${src('tvbs')}
     <ol class="steps four"><li><h3>屋況檢查</h3><p>結構、漏水、電力</p></li><li><h3>看不見的先做</h3><p>水電、防水、窗戶</p></li><li><h3>廚衛與收納</h3><p>每天會用到的地方</p></li><li><h3>表面裝修最後</h3><p>保留 10% 以上預備金</p></li></ol>
     <h2>公寓共用部分可評估補助</h2><p>外牆、屋頂防水、公共管線、樓梯間與電梯，可評估老宅延壽補助；室內安全優化每戶也有補助。<a class="link" href="#subsidies">看補助版本</a></p>
     <h2>真實案例</h2><div class="alert">本站目前沒有取得屋主與施工團隊書面授權的案例，因此不展示施工前後照片，也不以情境照片冒充實績。<a class="link" href="#cases">案例刊登原則</a></div>

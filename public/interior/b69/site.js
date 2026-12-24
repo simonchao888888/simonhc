@@ -14,3 +14,6 @@ export const SERVICES = [
   ['live', '我要翻修自住', '房子已經有了，準備自己住', '屋況與工項順序、格局與風格、預算怎麼分配'],
   ['earn', '我要整修出租或轉售', '準備出租、轉售或活化老屋', '花多少整修才划算、哪些項目先做、耐用好維修的配置'],
 ];
+/** 頁尾連結：說明頁與 Simon HC 其他網站（每處只放一個） */
+export const GUIDE_LINKS = [['plan-to-3d', '平面圖轉 3D'], ['25-ping-3-bedroom-budget', '25 坪三房裝修預算'], ['old-apartment-renovation-budget', '老公寓翻新預算'], ['small-2-bedroom-layout', '小坪數兩房配置'], ['rental-renovation', '出租裝修'], ['before-buying-layout-check', '買中古屋前的格局檢查']];
+export const SITE_LINKS = [['/', '新竹房產情報站'], ['/old-house/', '台灣老屋再生研究所'], ['/passive-income/', 'Simon 被動收入研究所'], ['/brands/', 'SIMON HC 品牌中心']];

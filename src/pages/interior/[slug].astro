@@ -1,0 +1,52 @@
+---
+// 智慧空間設計的獨立說明頁。內容在 src/data/interior_guides.mjs，數字由 scripts/interior/guide_numbers.mjs 產生。
+import BrandBar from '../../components/BrandBar.astro';
+import BrandFooter from '../../components/BrandFooter.astro';
+import { GUIDES } from '../../data/interior_guides.mjs';
+export function getStaticPaths() { return GUIDES.map((g) => ({ params: { slug: g.slug }, props: { g } })); }
+const { g } = Astro.props as any, site = Astro.site!, url = new URL(`/interior/${g.slug}/`, site).href, og = new URL(`/interior/og/${g.slug}.jpg`, site).href, D = '2026-12-24', name = 'Simon HC 智慧空間設計';
+const ld = [
+  { '@context': 'https://schema.org', '@type': 'Article', headline: g.title, description: g.desc, image: og, datePublished: D, dateModified: D, inLanguage: 'zh-Hant-TW', mainEntityOfPage: url, author: { '@type': 'Organization', name, url: new URL('/interior/', site).href }, publisher: { '@type': 'Organization', name: 'SIMON HC', url: new URL('/brands/', site).href } },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [[name, '/interior/'], [g.short, `/interior/${g.slug}/`]].map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: new URL(u, site).href })) },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: g.faq.map(([q, a]: [string, string]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+];
+---
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{`${g.title}｜${name}`}</title><meta name="description" content={g.desc} /><meta name="robots" content="index, follow, max-image-preview:large" /><link rel="canonical" href={url} />
+  <meta property="og:type" content="article" /><meta property="og:site_name" content={name} /><meta property="og:locale" content="zh_TW" /><meta property="og:title" content={g.title} /><meta property="og:description" content={g.desc} /><meta property="og:url" content={url} /><meta property="og:image" content={og} /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta name="twitter:card" content="summary_large_image" /><meta name="twitter:image" content={og} />
+  <meta name="theme-color" content="#192c3d" /><link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  {ld.map((o) => <script is:inline type="application/ld+json" set:html={JSON.stringify(o)} />)}
+</head>
+<body>
+  <a class="skip" href="#main">跳到主要內容</a>
+  <BrandBar />
+  <header class="ih"><a href="/interior/"><b>Simon HC</b> 智慧空間設計</a><a class="go" href="/interior/#/studio/house-hsinchu/room">體驗示範屋</a></header>
+  <main id="main">
+    <nav class="bc" aria-label="所在位置"><a href="/interior/">智慧空間設計</a> › {g.short}</nav>
+    <h1>{g.title}</h1><p class="lead">{g.lead}</p><p><a class="cta" href={`/interior/${g.cta[0]}`}>{g.cta[1]}</a></p>
+    <p class="note">更新日期 {D}。頁面上的格局都是示範格局，非真實建案。</p>
+    <Fragment set:html={g.body()} />
+    <h2>常見問題</h2>{g.faq.map(([q, a]: [string, string]) => <details><summary>{q}</summary><p>{a}</p></details>)}
+    <section class="end"><h2>用自己的房子試一次</h2><p>平面圖只在你的瀏覽器裡處理，不會上傳，也不用註冊。</p><p><a class="cta" href={`/interior/${g.cta[0]}`}>{g.cta[1]}</a> <a class="cta alt" href="/interior/#/consult">填寫需求，和 Simon HC 聯絡</a></p>{g.extra && <p><a href={g.extra[0]}>{g.extra[1]}</a></p>}</section>
+    <nav class="more" aria-label="其他主題"><h2>接著看</h2><ul>{GUIDES.filter((q: any) => q.slug !== g.slug).map((q: any) => <li><a href={`/interior/${q.slug}/`}>{q.short}</a></li>)}</ul></nav>
+  </main>
+  <BrandFooter />
+  <script is:inline src="/visits.js" defer></script>
+</body>
+</html>
+<style is:global>
+  :root{--n:#192c3d;--g:#7d6138;--b:#e7e4de;--m:#5c666e}*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:#f8f6f2;color:#202a32;font:17px/1.85 system-ui,-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+  .skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#fff;padding:8px;z-index:99}
+  .ih{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px max(16px,calc((100vw - 860px)/2));background:#fff;border-bottom:1px solid var(--b)}.ih a{color:var(--n);text-decoration:none;min-height:44px;display:inline-flex;align-items:center;gap:8px}.ih .go{border:1px solid #cfc8ba;border-radius:10px;padding:0 14px;font-size:15px}
+  main{max-width:860px;margin:0 auto;padding:20px 16px 56px}main a{color:var(--n)}.bc,.note,figcaption{font-size:14px;color:var(--m)}
+  main h1{font:600 clamp(28px,5vw,42px)/1.35 "Noto Serif TC","Songti TC","PMingLiU",serif;color:var(--n);margin:16px 0 12px;text-wrap:balance}main h2{font:600 26px/1.4 "Noto Serif TC","Songti TC","PMingLiU",serif;color:var(--n);margin:44px 0 12px}.lead{font-size:19px;margin:0 0 20px}
+  main .cta{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:10px;background:var(--n);color:#fff;text-decoration:none;margin:0 8px 8px 0}main .cta.alt{background:#fff;color:var(--n);border:1px solid #b9b2a4}
+  .tw{overflow-x:auto;margin:14px 0;background:#fff;border:1px solid var(--b);border-radius:12px}main table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.6}th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--b);vertical-align:top}thead th{background:#f1ede4;white-space:nowrap}tbody th{font-weight:600}tr:last-child>*{border-bottom:0}
+  main figure{margin:22px 0}main figure img{width:100%;height:auto;aspect-ratio:1.6;object-fit:contain;background:#f1ede4;border-radius:12px;display:block}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}.two figure{margin:0}
+  main details{background:#fff;border:1px solid var(--b);border-radius:12px;padding:0 18px;margin-bottom:10px}main summary{padding:12px 0;font-weight:600;cursor:pointer;min-height:48px}main details p{margin:0 0 14px}
+  .end{background:#fff;border:1px solid var(--b);border-radius:14px;padding:8px 24px 16px;margin-top:44px}.end h2{margin-top:20px}.more ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}.more a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;background:#fff;border:1px solid var(--b);border-radius:10px;text-decoration:none}
+</style>

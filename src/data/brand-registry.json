@@ -110,6 +110,25 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "brand_id": "interior",
+      "brand_name": "Simon HC 智慧空間設計",
+      "english_name": "SIMON HC INTERIOR STUDIO",
+      "category": "asset",
+      "description": "上傳平面圖，看見 2D 配置、可走動的 3D 與裝修預算區間。圖檔只在你的瀏覽器裡處理。",
+      "canonical_url": "https://simonhc.com/interior/",
+      "logo": "/favicon.svg",
+      "cover_image": "/interior/shots65/og.jpg",
+      "status": "live",
+      "founder": "Simon 哥（Simon Chao）",
+      "social_links": [],
+      "display_order": 4,
+      "related_brands": [
+        "hsinchu",
+        "passive-income"
+      ],
+      "last_verified_at": "2026-12-24"
+    },
+    {
       "brand_id": "risk-map",
       "brand_name": "凶宅研究所",
       "english_name": "Property Incident Institute",
@@ -121,7 +140,7 @@
       "status": "live",
       "founder": "Simon 哥（Simon Chao）",
       "social_links": [],
-      "display_order": 4,
+      "display_order": 5,
       "related_brands": [
         "hsinchu"
       ],
@@ -140,7 +159,7 @@
       "status": "live",
       "founder": "Simon 哥（Simon Chao）",
       "social_links": [],
-      "display_order": 5,
+      "display_order": 6,
       "related_brands": [
         "passive-income",
         "hsinchu"
@@ -160,7 +179,7 @@
       "status": "live",
       "founder": "Simon 哥（Simon Chao）",
       "social_links": [],
-      "display_order": 6,
+      "display_order": 7,
       "related_brands": [],
       "independent": true,
       "age_notice": "18+",
@@ -179,7 +198,7 @@
       "status": "beta",
       "founder": "Simon 哥（Simon Chao）",
       "social_links": [],
-      "display_order": 7,
+      "display_order": 8,
       "related_brands": [],
       "last_verified_at": "2026-12-11",
       "notes": "營運者與客服資訊未填、品牌名稱商標檢索中、外部專家審查未完成，維持公開測試。"
@@ -196,7 +215,7 @@
       "status": "coming_soon",
       "founder": "Simon 哥（Simon Chao）",
       "social_links": [],
-      "display_order": 8,
+      "display_order": 9,
       "related_brands": [],
       "last_verified_at": "2026-12-11",
       "notes": "目前網址只有一頁 2027/1/9 實體課程報名頁（授課 T娜、火辣辣共享空間），不是品牌平台，暫不列入前台。"
