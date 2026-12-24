@@ -1,5 +1,7 @@
 name: 被動收入研究所 部署後實測
-# 每次 Deploy 成功後，等正式站更新，再用瀏覽器測搜尋、健檢、試算器、四個入口與訂閱表單（不送出名單、不計入訪客統計）
+# Deploy 成功後，等正式站更新，再用瀏覽器測搜尋、健檢、試算器、四個入口與訂閱表單（不送出名單、不計入訪客統計）
+# 只有被動收入研究所用到的檔案改過才測：其他網站（風險地圖、新聞、火辣辣…）一天會發布數十次，每次都測會用完 Cloudflare 免費額度（2026-12-24 發生過）
+# 要強制重測：在 Actions 手動執行
 on:
   workflow_run: { workflows: [Deploy], types: [completed] }
   workflow_dispatch:
@@ -13,9 +15,25 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { ref: main }
-      - uses: actions/setup-node@v4
+      - name: 算出被動收入研究所目前的內容指紋
+        id: fp
+        run: |
+          v=$(git ls-tree -r HEAD -- src/pages/passive-income src/internal src/components src/layouts src/lib src/styles src/data/passive_income src/data/rent.json src/data/brand-registry.json docs/passive-income/MASTER_TASKS.json public/pi-crm.js public/pi-track.js public/pi-img public/pi-art public/pi-guide public/hc-google.js public/visits.js public/site.js cloudflare/worker.js astro.config.mjs package.json package-lock.json scripts/passive_income tests/e2e-net.mjs tests/pi_stage1_e2e.mjs tests/pi_stage2_e2e.mjs .github/workflows/pi-postdeploy.yml | sha256sum | cut -c1-24)
+          echo "v=$v" >> "$GITHUB_OUTPUT"; date > .pi-tested
+      - name: 這個內容測過且通過了嗎
+        id: done
+        uses: actions/cache@v4   # 整個工作成功才會存檔，所以測試失敗的版本下次會再測
+        with: { path: .pi-tested, key: "pi-tested-${{ steps.fp.outputs.v }}", lookup-only: true }
+      - name: 決定要不要測
+        run: |
+          if [ "${{ steps.done.outputs.cache-hit }}" = true ] && [ "${{ github.event_name }}" != workflow_dispatch ]; then
+            echo "::notice::被動收入研究所的內容和上次通過的版本相同，這次不重測"; echo "RUN=no" >> "$GITHUB_ENV"
+          else echo "RUN=yes" >> "$GITHUB_ENV"; fi
+      - if: env.RUN == 'yes'
+        uses: actions/setup-node@v4
         with: { node-version: 22 }
       - name: 等正式站換成剛發布的版本（最多 15 分鐘）
+        if: env.RUN == 'yes'
         run: |
           git fetch -q --depth 1 origin gh-pages
           want=$(git show FETCH_HEAD:passive-income/index.html | sha256sum | cut -c1-16)
@@ -25,7 +43,9 @@ jobs:
             sleep 30
           done
           echo "::warning::15 分鐘後正式站首頁仍和 gh-pages 不同，照目前版本測試"
-      - run: npm i --no-save --no-audit --no-fund playwright && npx playwright install --with-deps chromium
-      - run: node tests/pi_stage2_e2e.mjs https://simonhc.com
-      - if: always()
+      - if: env.RUN == 'yes'
+        run: npm i --no-save --no-audit --no-fund playwright && npx playwright install --with-deps chromium
+      - if: env.RUN == 'yes'
+        run: node tests/pi_stage2_e2e.mjs https://simonhc.com
+      - if: always() && env.RUN == 'yes'
         run: node tests/pi_stage1_e2e.mjs https://simonhc.com
