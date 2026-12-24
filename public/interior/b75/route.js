@@ -1,6 +1,6 @@
 // 網址狀態：#/頁面/專案，工作室為 #/studio/專案/檢視/面板。只放畫面位置，不放圖檔、坪數或金額。
 const VIEW = ['room', 'bird', 'plan', 'compare', 'dual'], TAB = ['style', 'furniture', 'material', 'layout', 'light', 'health', 'budget', 'renovate'], PAGE = ['cases', 'gallery', 'saved', 'consult', 'real'], OWN = ['budget', 'purpose', 'report'];
-export const TITLES = { cases: '住宅案例', gallery: '設計風格', budget: '裝修預算', purpose: '投資活化', saved: '我的設計', report: '設計提案', consult: '填寫需求', real: '真實案例', studio: '設計工作室' };
+export const TITLES = { cases: '住宅案例', gallery: '設計風格', budget: '裝修預算', purpose: '投資活化', saved: '我的設計', report: '裝修決策報告', consult: '填寫需求', real: '真實案例', studio: '設計工作室' };
 export const route = {
   build: ({ page, pid, mode, tab, cid }) => (page === 'studio' ? ['studio', pid, VIEW[mode], ...(tab >= 0 ? [TAB[tab]] : [])].join('/') : page === 'case' ? 'case/' + cid : OWN.includes(page) ? `${page}/${pid}` : page === 'home' ? '' : page),
   parse(hash) {
