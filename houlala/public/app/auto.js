@@ -240,6 +240,7 @@ $('#auGet').addEventListener('click', async () => {
   const { name, f } = A.resultFile(j.blob, 'video/mp4');
   if (A.IS_MOBILE && navigator.canShare?.({ files: [f] })) { try { await navigator.share({ files: [f] }); return; } catch (e) { if (e.name === 'AbortError') return; } }
   const a = document.createElement('a'); a.href = URL.createObjectURL(j.blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+  if (A.IN_APP) A.toast(`如果沒有開始下載，是因為 ${A.IN_APP} 裡面的瀏覽器不支援。請改用手機的瀏覽器打開這個網頁`, 7000);
 });
 A.jobHooks.push((j) => { if (R) { if (j?.state === 'run') { R.p.exp = Math.max(R.p.exp, j.p * .99); if (!R.tipT || now() - R.tipT > 2000) { R.tipT = now(); tipCheck(R); } } } paint(); if (A.tab === 'auto' && !$('#auDone').hidden) getBtn(); });
 

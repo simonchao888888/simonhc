@@ -6,20 +6,21 @@
 # diag＝在 Safari 逐項診斷匯出：每種畫布能不能讀、三種畫法的錯誤、成片解碼回來的截圖與聲音對齊（結果都印在記錄裡）
 # enc＝只比較各種 H.264 規格在 Safari、iPhone 模擬器會不會卡住（ver 可指定 iOS 版本，空白分隔）
 # paths＝成片做好後，強制用三種畫法各真的匯出兩次，看試跑挑的是不是真的最快（iPhone 模擬器；ver 留空時再加測 Safari）
+# hdr＝HDR 影片（iPhone 預設）在 Chrome、Safari、iPhone 模擬器轉成一般畫面後的顏色
 # os：排不到 macos-15 時可改用 macos-26、macos-15-intel（Intel 主機沒有顯示卡與硬體編碼器，Safari 匯出不能用）
 name: Houlala Mac 量時間
 run-name: Mac ${{ inputs.what }} ${{ inputs.os }} ${{ inputs.ver }}
 on:
   workflow_dispatch:
     inputs:
-      what: { description: 'now、chrome、safari、diag、ios、enc、bench、paths 或 before', default: 'now', required: false }
+      what: { description: 'now、chrome、safari、diag、ios、enc、bench、paths、hdr 或 before', default: 'now', required: false }
       ver: { description: '模擬器的 iOS 版本（enc、ios 用）', default: '', required: false }
       os: { description: '主機', default: 'macos-15', required: false }
 permissions:
   contents: read
 jobs:
   videos:
-    if: inputs.what != 'enc'
+    if: inputs.what != 'enc' && inputs.what != 'hdr'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -97,6 +98,18 @@ jobs:
         run: |
           xcrun simctl list runtimes | grep iOS || true
           for v in ${{ inputs.ver || '""' }}; do echo "== iOS $v"; IOS=$v LIMIT=1200 OUT="$RUNNER_TEMP" node houlala/test/mac/ios.mjs houlala/test/mac/make.sh enc; xcrun simctl shutdown all || true; done
+  hdr:
+    if: inputs.what == 'hdr'
+    runs-on: ${{ inputs.os || 'macos-15' }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "houlala/public\nhoulala/test/mac\nhoulala/test/fixtures", fetch-depth: 1 }
+      - name: 量顏色
+        run: |
+          export LIMIT=300 OUT="$RUNNER_TEMP"; T=houlala/test/mac
+          for b in CHROME SAFARI; do echo "== $b"; env $b=1 node $T/ios.mjs $T/hdr-hlg.mov hdr; killall Safari "Google Chrome" 2>/dev/null || true; sleep 2; done
+          echo '== iPhone 模擬器'; LIMIT=700 node $T/ios.mjs $T/hdr-hlg.mov hdr
   ios:
     if: inputs.what == 'ios' || inputs.what == 'safari' || inputs.what == 'bench' || inputs.what == 'diag' || inputs.what == 'paths'
     needs: videos

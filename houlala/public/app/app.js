@@ -70,6 +70,17 @@ const { TRANS, OUTROS, SFX, MUSIC, RANDOM: TRANS_RANDOM } = window.HLM;
 const MODELS = { base: { n: '標準（約 80 MB，建議）', id: 'Xenova/whisper-base' }, tiny: { n: '輕量（約 40 MB，錯字較多）', id: 'Xenova/whisper-tiny' }, small: { n: '高精準（約 250 MB）', id: 'Xenova/whisper-small', pro: 1 } };
 const IS_MOBILE = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 
+// 在 LINE、Instagram、Facebook 這類 App 裡面打開時，成片可能存不到手機（那個小瀏覽器不一定支援下載），一開始就先提醒
+const IN_APP = ((u) => (/\bLine\/\d/.test(u) ? 'LINE' : /Instagram/.test(u) ? 'Instagram' : /FBA[NV]\/|FB_IAB/.test(u) ? 'Facebook' : /Barcelona/.test(u) ? 'Threads' : /musical_ly|BytedanceWebview|TikTok/i.test(u) ? 'TikTok' : /MicroMessenger/.test(u) ? '微信' : /Android.*; wv\)/.test(u) ? '其他 App' : ''))(navigator.userAgent);
+if (IN_APP) {
+  const line = IN_APP === 'LINE', bt = $('#inAppBtn'), br = /iPhone|iPad|iPod/.test(navigator.userAgent) ? 'Safari' : 'Chrome'; $('#inApp').hidden = false;
+  $('#inApp p').textContent = `你正在 ${IN_APP} 裡面開啟這個網頁，做好的影片可能存不到手機。${line ? '請先改用手機的瀏覽器。' : `請複製網址，貼到 ${br} 開啟。`}`; bt.textContent = line ? '用手機瀏覽器開啟' : '複製網址';
+  bt.addEventListener('click', async () => {
+    const u = new URL(location.href); if (line) { u.searchParams.set('openExternalBrowser', '1'); location.href = u.href; return; } // LINE 看到這個參數會改用手機預設的瀏覽器開啟
+    try { await navigator.clipboard.writeText(u.href); toast(`已複製網址，請打開 ${br} 貼上`, 4000); } catch (e) { prompt(`請長按複製這個網址，貼到 ${br} 開啟：`, u.href); }
+  });
+}
+
 // ---------- 方案 ----------
 function plan() {
   const pro = window.HL ? HL.isPro() : false;
@@ -906,7 +917,7 @@ function restoreProject() {
 }
 ['#file', '#file2'].forEach((s) => $(s).addEventListener('change', (e) => { const fs = [...e.target.files]; e.target.value = ''; if (fs.length) { toast(`已選 ${fs.length} 支影片，讀取中…`); addFiles(fs); } }));
 // 整塊上傳區都能點（用程式開啟選檔，iPhone/iPad 也有反應）
-$('#empty').addEventListener('click', (e) => { if (e.target.closest('.asrpick')) return; warmUp(); if (e.target.id !== 'file') $('#file').click(); });
+$('#empty').addEventListener('click', (e) => { if (e.target.closest('.asrpick,.inapp')) return; warmUp(); if (e.target.id !== 'file') $('#file').click(); });
 let warmed = false;
 function warmUp() { if (warmed) return; warmed = true; ensureAudio(); vids.forEach((v) => { if (!v.src) try { v.load(); } catch (e) {} }); }
 document.addEventListener('dragover', (e) => e.preventDefault());
@@ -2476,7 +2487,7 @@ $('#wizBtn').addEventListener('click', () => { if (!clips.length) { warmUp(); $(
 // ---------- 給一鍵成片（auto.js）使用 ----------
 window.HLApp = {
   get S() { return S; }, get clips() { return clips; }, get segs() { return segs; }, get total() { return total; }, get vtotal() { return vtotal; }, get pos() { return pos; }, get playing() { return playing; }, get job() { return job; }, get asrBusy() { return asrBusy; }, set asrBusy(v) { asrBusy = v; }, get musicBuf() { return musicBuf; }, get bgWhy() { return bgWhy; }, get tab() { return tab; },
-  $, clamp, fmt, escH, toast, secTxt, chips, rr, cv, titleBottom, get wakeNo() { return wakeNo; }, touch: () => { dirty = true; }, get pid() { return pid; }, TEMPLATES, MUSIC, IS_MOBILE, WIZ_TPLS, FILLER, jobHooks, lsGet, lsSet, warmUp, rebuild, save, histPush, syncUI, syncTitle, renderClips, renderSubList, renderTpls, setTab, syncPack, moodMusic, facesSoon, seek, toTL, subTL, toSrc, playRange, togglePlay, stopPlay, startPreview, plan, proUsed, needPro,
+  $, clamp, fmt, escH, toast, secTxt, chips, rr, cv, titleBottom, get wakeNo() { return wakeNo; }, IN_APP, touch: () => { dirty = true; }, get pid() { return pid; }, TEMPLATES, MUSIC, IS_MOBILE, WIZ_TPLS, FILLER, jobHooks, lsGet, lsSet, warmUp, rebuild, save, histPush, syncUI, syncTitle, renderClips, renderSubList, renderTpls, setTab, syncPack, moodMusic, facesSoon, seek, toTL, subTL, toSrc, playRange, togglePlay, stopPlay, startPreview, plan, proUsed, needPro,
   subText, mkSub, takeCuts, asCut, KN, cutName, asrMode, setAsrMode, transcribe, decode16k, decodeAB, encConfig, findFaces, liveSubs, findSilence, loadMedia, warmAac, loadScript, loadOpenCC, textFixer, ensureFont, applyTemplate, setMusic, musicBufFor, exportSig, exportJob, stopJob, startJob, gxProof, benchExport, exportEta, benchDone: () => !!lsGet('hl:path') && +lsGet('hl:benchn') > 1, etaSec, FASTER, fastSupport, bgAllowed, bgSoon, jobFresh, openExport, resultFile, wizOpen,
 };
 

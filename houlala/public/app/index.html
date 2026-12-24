@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="app.css?v=10">
-<link rel="stylesheet" href="b2.css?v=4">
+<link rel="stylesheet" href="b2.css?v=5">
 </head>
 <body>
 <div class="app noclip">
@@ -38,6 +38,7 @@
     <button class="sndbtn" id="sndBtn" hidden>🔊 點一下開聲音</button>
     <div class="empty" id="empty" role="button" tabindex="0">
       <input type="file" accept="video/*" multiple id="file" class="vh">
+      <div class="inapp" id="inApp" role="note" hidden><p></p><button class="btn pri sm" id="inAppBtn"></button></div>
       <span class="big">＋</span>
       <span class="h2">選一支影片，自動剪成成片</span>
       <span class="p long">選好就自動開始：上字幕、剪掉停頓、放標題、模板和音樂，完成直接播放。一次選多支影片會合併，改用手動剪輯<span data-pay="on" hidden>（付費會員最多 20 段、總長 20 分鐘）</span>。</span>
@@ -389,8 +390,8 @@
 <script src="takes.js?v=1"></script>
 <script src="pack.js?v=1"></script>
 <script src="asr-engine.js?v=2"></script>
-<script src="app.js?v=32"></script>
+<script src="app.js?v=33"></script>
 <script src="broll.js?v=2"></script>
-<script src="auto.js?v=10"></script>
+<script src="auto.js?v=11"></script>
 </body>
 </html>
