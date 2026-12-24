@@ -36,6 +36,9 @@ jobs:
           ls dist/_astro | wc -l
           # 帶雜湊檔名的 site.*.js、visits.*.js 也保留上一版（邊緣快取的舊 HTML 5 分鐘內仍會引用）
           for f in $(git ls-tree --name-only FETCH_HEAD | grep -E '^(site|visits|news-live)\.[0-9a-f]{10}\.js$'); do [ -e "dist/$f" ] || git show "FETCH_HEAD:$f" > "dist/$f"; done
+          # 室內設計每次改版會換資料夾（interior/bNN）。邊緣或瀏覽器暫存的舊首頁還指向舊資料夾，刪掉就會整頁空白，所以多留最近兩版
+          git ls-tree --name-only FETCH_HEAD interior/ | grep -E '^interior/b[0-9]+$' | sort -V > /tmp/oldv || true
+          for v in $(while read -r d; do [ -e "dist/$d" ] || echo "$d"; done < /tmp/oldv | tail -2); do git archive FETCH_HEAD "$v" | tar -x -C dist; echo "保留 $v"; done
       - name: 推到 gh-pages
         run: |
           cd dist

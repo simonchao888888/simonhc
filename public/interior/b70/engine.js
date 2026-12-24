@@ -23,7 +23,7 @@ const CLIP = new T.Plane(new V3(0, -1, 0), 99); // 鳥瞰剖切面（隨相機�
 const clipped = new Map();
 function arch(id) { if (clipped.has(id)) return clipped.get(id); const m = (MATS[id] ? pbr(id) : fixed(id)).clone(); m.name = id; m.clippingPlanes = [CLIP]; m.clipShadows = true; clipped.set(id, m); return m; }
 const capMat = new T.MeshBasicMaterial({ color: '#4a4540', side: T.BackSide, clippingPlanes: [CLIP], clipShadows: true });
-const white = () => arch('white-paint'); MATS['white-paint'] = { cat: '_', name: '白色塗裝', kind: 'plaster', c: ['#f0ece4', '#f5f1ea'], r: .6 };
+const white = () => arch('white-paint');
 
 /** [大窗布簾, 小窗款式, 小窗材質] */
 const DRAPE = { modern: ['linen-sand', 'curtain_roman', 'linen-white'], japanese: [null, 'curtain_wood', 'oak'], french: ['linen-white', 'curtain_linen', 'linen-white'], country: ['sage-cotton', 'curtain_roman', 'sage-cotton'], nordic: ['linen-white', 'curtain_roman', 'grey-weave'], cream: ['linen-white', 'curtain', null], luxe: ['velvet-navy', 'curtain_linen', 'velvet-navy'], industrial: ['grey-weave', 'curtain_wood', 'rustic-w'] };
