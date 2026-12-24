@@ -739,14 +739,14 @@ export function scaleToCapital(pm, capital) {
 /** 研究頁專用試算器：收入、成本、稅與本金回收全部由該頁收益試算帶入，結果必定和研究頁相同（不列入工具頁） */
 export const OWN_CALC = {
   title: '換成你的數字', nature: 'inv', desc: '欄位已帶入本頁的收益試算，改成你自己的數字就會重算。',
-  inputs: [['capital', '投入本金', 1000000, 1000, '元', 0, 100000000], ['gross', '一年收入', 50000, 100, '元', 0, 50000000], ['fixed', '一年固定成本', 0, 100, '元', 0, 50000000], ['varPct', '隨收入變動的成本（占收入）', 0, 0.1, '%', 0, 100], ['taxPct', '依收入計算的稅與補充保費（占收入）', 0, 0.1, '%', -10, 40], ['profitTax', '依獲利計算的所得稅率（虧損不課）', 0, 1, '%', 0, 40], ['recov', '每年要攤回的本金（設備、裝修折舊）', 0, 100, '元', 0, 50000000]],
+  inputs: [['capital', '投入本金', 1000000, 1000, '元', 0, 100000000], ['gross', '一年收入', 50000, 100, '元', 0, 50000000], ['fixed', '一年固定成本', 0, 100, '元', 0, 50000000], ['varPct', '隨收入變動的成本（占收入）', 0, 0.1, '%', 0, 100], ['taxPct', '依收入計算的稅與補充保費（占收入）', 0, 0.1, '%', -10, 40], ['profitTax', '依獲利計算的所得稅率（虧損不課）', 0, 1, '%', 0, 40], ['recov', '每年要攤回的本金（設備、裝修折舊）', 0, 100, '元', 0, 50000000], ['drop', '近一年跌價（不是現金支出）', 0, 100, '元', 0, 50000000]],
   driver: ['gross', 1, '年收入'],
   formula: ['淨現金流 = 收入 − 固定成本 − 收入 × 變動成本比例', '稅與補充保費 = 收入 × 比例 ＋ max(0, 淨現金流) × 獲利稅率（你的稅率不同請自行調整）', '經濟淨收益 = 淨現金流 − 稅與補充保費 − 每年攤回的本金'],
   run: (p) => {
-    const v = p.gross * p.varPct / 100, net = p.gross - p.fixed - v, tax = p.gross * p.taxPct / 100 + Math.max(0, net) * p.profitTax / 100, econ = net - tax - p.recov;
-    return [R('一年收入', p.gross), R('成本合計', -(p.fixed + v), 'money', 'cost'), R('所得稅與補充保費', -tax, 'money', 'tax'), R('每年攤回的本金', -p.recov, 'money', 'principal'), R('一年真正賺到', econ, 'money', econ >= 0 ? 'income' : 'warn'), R('平均每月', econ / 12, 'money', econ >= 0 ? 'income' : 'warn'), ...(p.capital > 0 ? [R('占投入本金', econ / p.capital, 'pct', econ >= 0 ? 'income' : 'warn')] : [])]; // 非資本型（capital=0）不算收益率
+    const v = p.gross * p.varPct / 100, net = p.gross - p.fixed - v, tax = p.gross * p.taxPct / 100 + Math.max(0, net) * p.profitTax / 100, drop = p.drop || 0, econ = net - tax - p.recov - drop;
+    return [R('一年收入', p.gross), R('成本合計', -(p.fixed + v), 'money', 'cost'), R('所得稅與補充保費', -tax, 'money', 'tax'), R('每年攤回的本金', -p.recov, 'money', 'principal'), ...(drop ? [R('一年領到的現金', net - tax, 'money', 'income'), R('近一年跌價', -drop, 'money', 'warn', '沒賣出就還沒實現；明年漲跌不一定相同')] : []), R('一年真正賺到', econ, 'money', econ >= 0 ? 'income' : 'warn'), R('平均每月', econ / 12, 'money', econ >= 0 ? 'income' : 'warn'), ...(p.capital > 0 ? [R('占投入本金', econ / p.capital, 'pct', econ >= 0 ? 'income' : 'warn')] : [])]; // 非資本型（capital=0）不算收益率
   },
-  std: (p, rows) => ({ rev: rows[0].v, op: p.gross - p.fixed - p.gross * p.varPct / 100, econ: rows[4].v, prin: p.recov || null }),
+  std: (p, rows) => ({ rev: rows[0].v, op: p.gross - p.fixed - p.gross * p.varPct / 100, econ: rows.find((r) => /真正賺到/.test(r.k)).v, prin: p.recov || null }),
 };
 /** 單次商品（雙元貨幣、保本型、可轉債賣回）：同一套公式，但不寫「一年」「每月」 */
 export const OWN_ONCE = { ...OWN_CALC, once: true, inputs: OWN_CALC.inputs.map(([k, l, ...x]) => [k, l.replace('一年', '這一次的').replace('每年', '這一次'), ...x]),
@@ -754,12 +754,12 @@ export const OWN_ONCE = { ...OWN_CALC, once: true, inputs: OWN_CALC.inputs.map((
 export function ownPreset(sc, m) {
   const ct = costTotals(sc), r = (x) => +x.toFixed(3);
   const onProfit = ['business', 'other'].includes(sc.tax?.model) || (sc.tax?.model === 'interest' && !sc.tax.savingsDeduction);
-  return { capital: sc.nonCapital ? 0 : Math.round(sc.capital), gross: Math.round(sc.gross), fixed: Math.round(ct.fixed), varPct: r(ct.variable / sc.gross * 100), taxPct: r(((onProfit ? 0 : m.tax ?? 0) + (m.tax == null ? 0 : m.nhi ?? 0)) / sc.gross * 100), profitTax: onProfit ? DEFAULT_MARGINAL * 100 : 0, recov: Math.round(m.depr || 0) };
+  return { capital: sc.nonCapital ? 0 : Math.round(sc.capital), gross: Math.round(sc.gross), fixed: Math.round(ct.fixed), varPct: r(ct.variable / sc.gross * 100), taxPct: r(((onProfit ? 0 : m.tax ?? 0) + (m.tax == null ? 0 : m.nhi ?? 0)) / sc.gross * 100), profitTax: onProfit ? DEFAULT_MARGINAL * 100 : 0, recov: Math.round(m.depr || 0), drop: Math.round(m.priceLoss || 0) };
 }
 /** 專用試算器帶入本頁數字後，收入與經濟淨收益是否和研究頁相同（誤差 1% 或 20 元內） */
 export function calcMatches(id, preset, sc, m) {
   const c = CALCS[id]; if (!c) return false;
-  const p = { ...Object.fromEntries(c.inputs.map(([k, , d]) => [k, d])), ...preset }, st = c.std(p, c.run(p)), want = (m.netAfter ?? m.netPre) - (m.depr || 0);
+  const p = { ...Object.fromEntries(c.inputs.map(([k, , d]) => [k, d])), ...preset }, st = c.std(p, c.run(p)), want = (m.netAfter ?? m.netPre) - (m.depr || 0) - (m.priceLoss || 0);
   const near = (a, b) => a != null && Math.abs(a - b) <= Math.max(20, Math.abs(b) * 0.01);
   return near(st.rev, sc.gross) && near(st.econ, want);
 }

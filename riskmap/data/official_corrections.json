@@ -14360,5 +14360,107 @@
   "reason": "報導為同日上午 11 時許、林口區，死亡 1 人；日期、行政區、人數都與消防署紀錄相符，案件編號推測的 11 時也吻合。消防署紀錄沒有路名。",
   "checked": "2026-12-24",
   "by": "新聞搜尋排程第 61 次（第二輪）"
+ },
+ "nfa-A23I09Q1": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "自由時報報導寫是萬華區一棟老舊出租公寓的住處下午起火，行動不便的一名住戶死亡；死亡人數與原因分類依消防署。",
+  "src": [
+   [
+    "自由時報",
+    "（自由時報：萬華老舊公寓火警一人死亡報導）",
+    "https://news.ltn.com.tw/news/society/breakingnews/4423299",
+    "2023-09-09"
+   ]
+  ],
+  "reason": "報導為同日下午 4 時 30 分、萬華區桂林路，死亡 1 人；日期、路名、人數相符，案件編號推測的 16 時也吻合。",
+  "checked": "2026-12-24",
+  "by": "新聞搜尋排程第 63 次（第二輪）"
+ },
+ "nfa-A23G09X1": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "TVBS 報導寫起火點是大同區環河北路二段一間無人居住的老舊平房，火勢延燒周邊民宅，一名獨居長者在倒塌平房的臥室內死亡；死亡人數與原因分類依消防署。",
+  "src": [
+   [
+    "TVBS新聞網",
+    "（TVBS：環河北路平房火警獨居長者死亡報導）",
+    "https://news.tvbs.com.tw/local/2174681",
+    "2023-07-10"
+   ]
+  ],
+  "reason": "報導為 7 月 9 日深夜約 11 時、大同區環河北路二段，死亡 1 人；日期、路名、人數相符，案件編號推測的 23 時也吻合。",
+  "checked": "2026-12-24",
+  "by": "新聞搜尋排程第 63 次（第二輪）"
+ },
+ "nfa-C24A02P1": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "自由時報報導寫是七堵區明德二路一處民宅下午起火，一名年長者送醫後不治，另有兩名住戶嗆傷；報導時起火原因待查，原因分類依消防署。",
+  "src": [
+   [
+    "自由時報",
+    "（自由時報：七堵民宅火警一死兩傷報導）",
+    "https://news.ltn.com.tw/news/society/breakingnews/4539646",
+    "2024-01-02"
+   ]
+  ],
+  "reason": "報導為同日下午 3 時 29 分、七堵區明德二路，死亡 1 人；日期、路名、人數相符，案件編號推測的 15 時也吻合。",
+  "checked": "2026-12-24",
+  "by": "新聞搜尋排程第 63 次（第二輪）"
+ },
+ "nfa-E18E12Q1": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "中時報導寫是西屯區一棟老舊出租公寓大樓的公用曬衣空間，傍晚冒出濃煙，一名男子死亡；同棟房客指認是與她同住的人。報導時警方仍在調查，原因分類依消防署。",
+  "src": [
+   [
+    "中時新聞網",
+    "（中時：西屯出租公寓大樓火警一人死亡報導）",
+    "https://www.chinatimes.com/realtimenews/20180512002584-263201",
+    "2018-05-12"
+   ]
+  ],
+  "reason": "報導為同日傍晚、西屯區，死亡 1 人；日期、行政區、人數與原因分類都相符。消防署紀錄沒有路名。",
+  "checked": "2026-12-24",
+  "by": "新聞搜尋排程第 63 次（第二輪）"
+ },
+ "nfa-E21H14M1": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "中時報導寫是北區育強街一棟集合住宅的住家中午起火，一名女住戶死亡，丈夫涉案且受傷送醫；原因分類依消防署，偵查與判決結果未查。",
+  "src": [
+   [
+    "中時新聞網",
+    "（中時：台中北區集合住宅火警一人死亡、丈夫涉案報導）",
+    "https://www.chinatimes.com/realtimenews/20210814002265-260402",
+    "2021-08-14"
+   ]
+  ],
+  "reason": "報導為同日中午 12 時 56 分、北區育強街，死亡 1 人、警方查出人為點火；日期、路名、人數與原因分類都相符，案件編號推測的 12 時也吻合。",
+  "checked": "2026-12-24",
+  "by": "新聞搜尋排程第 63 次（第二輪）"
+ },
+ "nfa-O21C24U1": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "ETtoday 報導寫是斗六市雲林路二段一座宮廟後方的鐵皮臨時屋，死者平時就住在屋內；宮廟本身沒有被波及。報導時起火原因待查，原因分類依消防署。",
+  "src": [
+   [
+    "ETtoday新聞雲",
+    "（ETtoday：斗六宮廟後方鐵皮臨時屋火警一人死亡報導）",
+    "https://www.ettoday.net/news/20210324/1945764.htm",
+    "2021-03-24"
+   ]
+  ],
+  "reason": "報導為同日晚間 8 時 42 分、斗六市雲林路二段，死亡 1 人；日期、路名、人數相符，案件編號推測的 20 時也吻合。",
+  "checked": "2026-12-24",
+  "by": "新聞搜尋排程第 63 次（第二輪）"
  }
 }

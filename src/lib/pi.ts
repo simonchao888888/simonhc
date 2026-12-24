@@ -174,7 +174,7 @@ export const perfOf = (e: any): { tr: string | null; date: string | null; dd: st
 /** 首頁「100 萬元的真實比較」五項。短句裡的數字都要能在研究頁找到（第三欄），找不到就停止建置 */
 const HOME5: [string, string, string, [string, string][]][] = [
   ['twd-deposit', '台幣定存', '帳面本金不會少，但利息可能追不上物價。', [['drawdown', '購買力受通膨侵蝕']]],
-  ['ig-bond-etf', '投資等級債 ETF（00937B）', '00720B 近五年連利息算進去，平均每年虧 0.73%。', [['drawdown', '-0.73%']]],
+  ['ig-bond-etf', '投資等級債 ETF（00937B）', '美國同類的 LQD 在 2022 年虧 17.93%（含息）；00937B 還沒遇過這種年份。', [['drawdown', '虧 17.93%'], ['drawdown', '00937B 當時還沒成立']]],
   ['high-dividend-etf', '高股息 ETF（00878）', '0056 在 2008 年跌 48.1%（含息）。', [['drawdown', '2008 年下跌 48.1%']]],
   ['reits', '台灣 REITs（01002T）', '01002T 持有三年，連配息算進去虧 25.99%。', [['drawdown', '3 年 -25.99%']]],
   ['whole-unit-rental', '新竹整層出租', '房價跌 10%，就賠掉六年以上的淨租金。', [['drawdown', '跌 10%'], ['drawdown', '六年的稅前淨租金']]],

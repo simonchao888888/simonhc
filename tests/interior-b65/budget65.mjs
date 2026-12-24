@@ -1,11 +1,11 @@
 globalThis.document = { createElement: () => ({ getContext: () => ({}) }) };
-import {stage65} from "../../public/interior/b65/decision.js";import {totals} from "../../public/interior/b65/budget.js";
+import {stage65} from "../../public/interior/b66/decision.js";import {totals} from "../../public/interior/b66/budget.js";
 import assert from 'node:assert/strict';
-import {HOUSES} from '../../public/interior/b65/houses.js';
-import {buildHouse,scheme} from '../../public/interior/b65/plan.js';
-import {freshBudget} from '../../public/interior/b65/budget.js';
-import {PURPOSE,invest} from '../../public/interior/b65/purpose.js';
-import {sync,split,input,phase,preview} from '../../public/interior/b65/decision.js';
+import {HOUSES} from '../../public/interior/b66/houses.js';
+import {buildHouse,scheme} from '../../public/interior/b66/plan.js';
+import {freshBudget} from '../../public/interior/b66/budget.js';
+import {PURPOSE,invest} from '../../public/interior/b66/purpose.js';
+import {sync,split,input,phase,preview} from '../../public/interior/b66/decision.js';
 for(const h of HOUSES){
  const plan=buildHouse(h.id),p={budget:freshBudget()},offers={};
  for(const [k,q] of Object.entries(PURPOSE)){

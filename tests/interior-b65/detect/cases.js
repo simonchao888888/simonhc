@@ -44,5 +44,13 @@ export const CASES = [
   c('x10', 'i30', '無門弧＋無家具＋淺牆', { wall: '#cfcfcf', noarc: 1, text: 1, furn: 'none' }, 'hard'),
   c('x11', 'h20', '空心牆＋旋轉', { mode: 'hollow', rot: 1.5, text: 1, furn: 'line' }, 'hard'),
   c('x12', 'b16', '深色家具與牆同色', { wall: '#7a6a58', furn: 'color', fill: 'wood', text: 1 }, 'hard'),
+  // 情境組：手機翻拍、手繪、PDF（同樣是自製圖，不是真實建案圖）
+  c('t01', 'e28', '手機翻拍', { photo: 1, text: 1, dims: 1, furn: 'line' }, 'scene'),
+  c('t02', 'c22', '手機翻拍（彩色圖、角度較斜）', { photo: 1.8, text: 1, furn: 'color', fill: 'pastel' }, 'scene'),
+  c('t03', 'g43', '手機翻拍施工圖', { photo: 1.2, mode: 'hatch', text: 1, dims: 1, furn: 'line' }, 'scene'),
+  c('w01', 'b16', '手繪線稿', { hand: 1, text: 1, furn: 'none', lw: 2 }, 'scene'),
+  c('w02', 'm38', '手繪加家具與尺寸', { hand: 1.4, text: 1, furn: 'line', dims: 1, lw: 2 }, 'scene'),
+  c('f01', 'h20', 'PDF（單頁）', { pdf: 1, text: 1, dims: 1, furn: 'line' }, 'scene'),
+  c('f02', 'p34', 'PDF（第 2 頁才是平面圖）', { pdf: 2, text: 1, dims: 1, furn: 'color', fill: 'pastel' }, 'scene'),
   c('n01', null, '純文字頁', { neg: 'text' }, 'neg'), c('n02', null, '雜訊照片', { neg: 'photo' }, 'neg'), c('n03', null, '空白', { neg: 'blank' }, 'neg'), c('n04', null, '表格', { neg: 'table' }, 'neg'),
 ];
