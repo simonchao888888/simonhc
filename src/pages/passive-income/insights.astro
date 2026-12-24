@@ -1,7 +1,7 @@
 ---
 // 2026 年 12 月數據更新與分析：所有數字由資料庫與 local_stats.json 產生
 import PiShell from '../../components/PiShell.astro';
-import { entries, metricsById, BASE, srcById, levels } from '../../lib/pi';
+import { entries, metricsById, BASE, srcById, levels, entryById, perfOf } from '../../lib/pi';
 import { fmtMoney, fmtPct, CAT_COLORS, BENCHMARK } from '../../lib/pi-calc.mjs';
 import local from '../../data/passive_income/local_stats.json';
 import rent from '../../data/rent.json';
@@ -33,6 +33,7 @@ byYield.forEach((e, i) => {
   svg += `<text x="${W - 4}" y="${y + 16}" font-size="12" font-weight="700" text-anchor="end" fill="#233444">${fmtPct(v)}</text>`;
 });
 svg += '</svg>';
+const rentRows = [['whole-unit-rental', '整層住宅'], ['public-interest-landlord', '公益出租人'], ['social-housing-lease', '社宅包租代管'], ['parking-space', '車位'], ['shop-rental', '店面']].map(([id, n]) => ({ n, y: metricsById[id].yieldEcon as number }));
 const hc = rent.regions;
 const localRows = [
   ['住宅整戶出租（新竹市）', `${hc.city.apt.toLocaleString()} 元`, `${hc.city.aptN}`, '2.1%（毛）', '本站 /rent/'],
@@ -77,9 +78,9 @@ const localRows = [
   <h2>七個關鍵發現</h2>
   <ol class="steps">
     <li><b>定存已是負實質利率。</b>央行 2026 年 12 月 17 日升息半碼，重貼現率升到 2.125%，並預測全年 CPI 2.07%。臺銀一年期定存 12 月 21 日起由 1.70% 調到 1.825%，放 500 萬以上推算只有約 0.895%，仍低於物價漲幅。定存只適合當緊急預備金。</li>
-    <li><b>新竹收租普遍贏不了定存。</b>以實價登錄計算，扣除空租、稅費與修繕後：整層住宅 {fmtPct(g('whole-unit-rental').yieldEcon)}、車位 {fmtPct(g('parking-space').yieldEcon)}、店面 {fmtPct(g('shop-rental').yieldEcon)}、社宅包租代管 {fmtPct(g('social-housing-lease').yieldEcon)}、公益出租人 {fmtPct(g('public-interest-landlord').yieldEcon)}。在新竹，不動產的回報主要來自增值與價差，不是租金現金流——這正是「看懂價差，先算風險」的意義。</li>
+    <li><b>新竹收租和定存差不多，差別在租金談到多少。</b>扣除空租、稅費與修繕後（所得稅前），和臺銀一年期定存 {BENCHMARK.text} 相比：高一點的有 {rentRows.filter((r) => r.y > BENCHMARK.rate).map((r) => `${r.n} ${fmtPct(r.y)}`).join('、') || '沒有'}；不如定存的有 {rentRows.filter((r) => r.y <= BENCHMARK.rate).map((r) => `${r.n} ${fmtPct(r.y)}`).join('、') || '沒有'}。整層與公益出租人用月租 25,000 元（Simon 的出租經驗）；若照實價登錄每坪中位數估，只剩約 1.6%。收租還要承擔空租與房價下跌，不動產的回報主要來自增值與價差，不是租金現金流——這正是「看懂價差，先算風險」的意義。</li>
     <li><b>社宅包租代管租金不比市價低。</b>新竹社宅包租轉租每坪月租 {A.rentalService['社會住宅包租轉租'].rentPerPing.median} 元，和一般整戶 621 元幾乎一樣，再加上 15,000 元免稅與修繕補助，現金流穩定度（CSI {g('social-housing-lease').csi.toFixed(0)}）是不動產類最高。已有房子要出租的屋主，應優先評估。</li>
-    <li><b>高股息 ETF 今年的配息不能當常態。</b>00878 全年配息從 1.77 元增加到 3.34 元，但近四季來自成分股股利的部分只有約 0.69 元，其餘來自賣股價差（資本損益平準金）。本站改用 2025 年配息 ÷ 現價計算，淨收益率 {fmtPct(g('high-dividend-etf').yieldEcon)}；壓力情境（只剩成分股股利）現金流少 61%。配息不等於總報酬：同期含息報酬 71.71%，主體是股價。</li>
+    <li><b>高股息 ETF 今年的配息不能當常態。</b>00878 全年配息從 1.77 元增加到 3.34 元，但近四季來自成分股股利的部分只有約 0.69 元，其餘來自賣股價差（資本損益平準金）。本站只算成分股股利，稅前約 {fmtPct(g('high-dividend-etf').yieldEcon)}，價差與平準金另外列。配息不等於總報酬：近一年含息報酬 {perfOf(entryById['high-dividend-etf']).tr}（至 {perfOf(entryById['high-dividend-etf']).date}），主體是股價。</li>
     <li><b>屋頂光電要用「扣本金回收」來看。</b>115 年 1~10 瓩費率 5.6279 元/度、造價每瓩 6~8 萬元，現金回收約 {g('rooftop-solar').payback.toFixed(1)} 年；設備 20 年後殘值低，扣掉本金回收後的經濟淨收益率只有 {fmtPct(g('rooftop-solar').yieldEcon)}。若能申請自發自用每瓩 2 萬元補助，結果會大幅改善。</li>
     <li><b>二房東在新竹很難賺。</b>包租業轉租每間中位數 {A.rentalService['一般轉租'].rent.median.toLocaleString()} 元（{A.rentalService['一般轉租'].rent.n} 筆），以 3 房中位數 20,500 元承租、分租 3 間並攤提裝修後，每年仍虧約 {fmtMoney(-g('sublease-master').netPre)}；要隔出第 4 間或壓低承租成本才可能打平。</li>
     <li><b>實體小生意的「回本期」要算進設備汰換。</b>自助洗衣店損益平衡需年營收約 {fmtMoney(g('self-laundry').breakevenGross)}；夾娃娃機場主模式帳面上很高，但數據多來自 2017~2018 年泡沫期，新竹市當時店數成長 8.8 倍居全台之冠，本站不評分。</li>

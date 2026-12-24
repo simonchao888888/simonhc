@@ -10,7 +10,10 @@ import { fmtPct, fmtMoney } from '../../lib/pi-calc.mjs';
 const hero = img('hero', 'residential');
 const rows = home5(), top = Math.max(...rows.map((r) => r.month));
 const signed = (v: number, s: number) => `${s < 0 ? '−' : '＋'}${fmtMoney(v)}`;
-const wu = entryById['whole-unit-rental'], wm = metricsById['whole-unit-rental'], ws = wu.scenario, wCost = ws.costs.reduce((a: number, c: any) => a + c.v, 0);
+const ws = entryById['whole-unit-rental'].scenario, wm = metricsById['whole-unit-rental']; // 一般出租
+const ps = entryById['public-interest-landlord'].scenario, pmx = metricsById['public-interest-landlord'], pCost = ps.costs.reduce((a: number, c: any) => a + c.v, 0); // 公益出租人：同一間房子、同一個租金
+if (ps.gross !== ws.gross) throw new Error('首頁示範：公益出租人與整層出租的租金必須相同');
+const rentM = ps.gross / 12, freeM = ps.tax.exempt;
 const DOORS: [string, string, string, string][] = [
   ['我有一筆錢', '算出想要的現金流，需要多少收益率', '60 秒健檢', 'checkup/'],
   ['我有房子、車位或店面', '空著的代價、整修多久回本', '屋主健檢', 'landlord/'],
@@ -74,12 +77,13 @@ const jsonld = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Si
         <h3>用新竹一間 30 坪中古屋示範</h3>
         <dl>
           <div><dt>不貸款買下（含交易成本）</dt><dd>{fmtMoney(ws.capital)}</dd></div>
-          <div><dt>一年租金</dt><dd>{fmtMoney(ws.gross)}</dd></div>
-          <div><dt>空租、稅、修繕、設備、保險</dt><dd>−{fmtMoney(wCost)}</dd></div>
-          <div><dt>租金所得稅</dt><dd>−{fmtMoney(wm.tax ?? 0)}</dd></div>
-          <div class="sum"><dt>一年真正剩下</dt><dd>{fmtMoney(wm.netAfter)}（{fmtPct(wm.netAfter / ws.capital)}）</dd></div>
+          <div><dt>一年租金（每月 {rentM.toLocaleString('zh-TW')} 元）</dt><dd>{fmtMoney(ps.gross)}</dd></div>
+          <div><dt>空租、稅、修繕、設備、保險</dt><dd>−{fmtMoney(pCost)}</dd></div>
+          <div><dt>租金所得稅（公益出租人）</dt><dd>−{Math.round(pmx.tax).toLocaleString('zh-TW')} 元</dd></div>
+          <div class="sum"><dt>一年真正剩下</dt><dd>{fmtMoney(pmx.netAfter)}（{fmtPct(pmx.netAfter / ws.capital)}）</dd></div>
         </dl>
-        <p class="caption">這是用新竹市公開行情做的示範，不是 Simon 的個人案例；本人的真實案例整理中。</p>
+        <p class="caption"><b>稅怎麼算：</b>房客符合租金補貼資格、屋主經認定為公益出租人時，每月先扣 {freeM.toLocaleString('zh-TW')} 元免稅額，剩下的扣 43% 費用，再乘 12% 稅率。月租 {freeM.toLocaleString('zh-TW')} 元以內不用繳。不符合資格的一般出租，稅約 {Math.round(wm.tax).toLocaleString('zh-TW')} 元，一年剩 {fmtMoney(wm.netAfter)}。</p>
+        <p class="caption">月租是 Simon 依新竹出租經驗提供，房價用實價登錄中位數；這是示範，不是他的個人案例。<a href={BASE + 'whole-unit-rental/'}>看完整算法</a></p>
       </div>
     </div>
   </section>
