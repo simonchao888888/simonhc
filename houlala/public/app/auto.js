@@ -38,8 +38,10 @@ function remain(r) {
   return s;
 }
 function step(r, k) { r.step = k; r.ts = now(); paint(); tipCheck(r); }
+const going = () => A.job?.state === 'run' && !A.job.stop, halting = (r) => !!r?.ctl.signal.aborted; // 按了停止就當作停了，最後一格讓它自己收尾
 function paint() {
-  const r = R, j = A.job, run = !!r || (j?.state === 'run' && j.bg); $('#auProg').hidden = !run; if (!run) return;
+  const r = R, j = A.job, off = halting(r), run = r ? !(off && r.step === 'exp') : going() && j.bg; $('#auProg').hidden = !run; $('#auStop').disabled = off; if (!run) return;
+  if (off) { $('#auStep').textContent = '正在停止…'; $('#auEta').textContent = ''; return; }
   let p, left, title;
   if (r) { left = remain(r); const el = (now() - r.t0) / 1000; r.best = Math.max(r.best, Math.min(.995, el / (el + left))); p = r.best; title = STEPS[r.step]; if (r.sub) title = r.sub; }
   else { p = j.p; left = j.eta; title = '更新成片（設定有變，重新匯出）'; }
@@ -117,7 +119,7 @@ async function start(o = {}) {
   if (HL.needActive('一鍵成片')) return;
   const sec = srcSec(), r = R = { t0: o.t0 || now(), ts: now(), ctl: new AbortController(), skip: new AbortController(), est: estimate(sec), p: { audio: 0, asr: 0, plan: 0, style: 0, exp: 0 }, step: 'audio', best: 0, n: 0, known: A.exportEta(A.S.q) != null && !!A.lsGet('hl:path') };
   Object.assign(pd, { audio: null, asr: null, plan: null, style: null, preview: null, export: null, total: null, sec: Math.round(sec), mode: A.asrMode() === 'cloud' ? '雲端辨識' : '本機辨識' });
-  A.asrBusy = true; idleNote = ''; A.stopPlay(); if (A.job?.state === 'run') A.job.cancel(); A.histPush(true); $('#auLines').innerHTML = ''; tip(''); A.setTab('auto'); r.timer = setInterval(paint, 250); step(r, 'audio'); draw();
+  A.asrBusy = true; idleNote = ''; A.stopPlay(); A.stopJob(); A.histPush(true); $('#auLines').innerHTML = ''; tip(''); A.setTab('auto'); r.timer = setInterval(paint, 250); step(r, 'audio'); draw();
   try { await work(r); }
   catch (e) {
     if (r.again) A.setAsrMode(r.again); else if (e.kind === 'cancel' || r.ctl.signal.aborted) idleNote = '已停止。已經辨識好的字幕會保留，可以按「開始一鍵成片」再做一次，或自己剪輯。';
@@ -172,7 +174,7 @@ async function work(r) {
   // 直接播放成片，同時在背景匯出
   await Promise.race([bench, new Promise((x) => setTimeout(x, 6000))]); stop(); if (A.tab === 'auto') refresh(); A.startPreview(); /* 編碼器很慢或沒有回應時不要讓人一直等，先播預覽，試跑在背景繼續 */ perf('preview', now() - r.t0);
   step(r, 'exp'); A.asrBusy = false;
-  if (!(await A.bgAllowed())) { if (A.proUsed().length) idleNote = ''; else idleNote = A.bgWhy; return; }
+  const bg = await A.bgAllowed(); if (sig.aborted) return; if (!bg) { idleNote = A.proUsed().length ? '' : A.bgWhy; return; }
   tipCheck(r); let j = await A.exportJob(S().q, { bg: true }); while (r.redo && !sig.aborted) { r.redo = false; j = await A.exportJob(S().q, { bg: true }); }
   if (j.state === 'done' && A.jobFresh()) { r.p.exp = 1; perf('export', j.took * 1000); perf('total', now() - r.t0); }
   else if (j.state === 'fail') idleNote = j.error?.unsupported ? `${j.why}，要用「即時錄製」匯出：影片多長就要錄多久，按「匯出」開始。` : `背景匯出沒有成功（${j.why}），按「匯出」再試一次。`;
@@ -182,7 +184,7 @@ function lateTitles(ts, r) {
   const a = A.S.auto; if (!ts.length || r.ctl.signal.aborted || !a?.done || a.src !== 'rule') return; const have = new Set((a.titles || []).map(plain)), add = ts.filter((t) => !have.has(plain(t))); if (!add.length) return;
   a.titles = [...a.titles, ...add]; a.notes = (a.notes || []).map((n) => (/超過 6 秒/.test(n) ? `雲端分析晚了幾秒才回來：重點詞用規則挑選，標題多了 ${add.length} 個選項可以點` : n)); A.save(); refresh();
 }
-function stopRun() { const r = R, exp = !r || r.step === 'exp'; if (exp) idleNote = '已停止匯出，要做成片時按「匯出成片」。'; r?.ctl.abort(); if (exp) A.job?.cancel(); clearTimeout(refT); setTimeout(draw, 60); }
+function stopRun() { const r = R, exp = !r || r.step === 'exp'; if (exp) idleNote = '已停止匯出，要做成片時按「匯出成片」。'; r?.ctl.abort(); if (exp) A.stopJob(); clearTimeout(refT); draw(); }
 
 // ---------- 成片分頁 ----------
 const KN = A.KN;
@@ -190,7 +192,7 @@ const KN = A.KN;
 const keyLines = () => A.liveSubs().map((l) => ({ id: l.id, w: l.v.g.filter((q) => q.hl).map((q) => q.ch).join('') })).filter((k) => k.w);
 const allCuts = () => A.clips.flatMap((c) => c.cuts.map((x) => ({ c, x }))).sort((a, b) => A.clips.indexOf(a.c) - A.clips.indexOf(b.c) || a.x.s - b.x.s);
 function getBtn() {
-  const g = $('#auGet'), j = A.job, fr = A.jobFresh(), run = j?.state === 'run';
+  const g = $('#auGet'), fr = A.jobFresh(), run = going();
   g.textContent = fr ? (navigator.canShare && A.IS_MOBILE ? '存到手機／分享' : '下載成片') : run ? '匯出中…' : '匯出成片'; g.disabled = false; g.classList.toggle('wait', run && !fr);
   $('#auGetInfo').textContent = fr ? `${fr.W}×${fr.H}・${fmt(fr.dur)}・${(fr.blob.size / 1048576).toFixed(1)} MB・MP4` : run ? '完成後就能下載，可以先看預覽、改標題或模板' : idleNote;
 }

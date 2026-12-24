@@ -2128,9 +2128,12 @@ function sameGX(g) {
 }
 const HLVD_OF = (c) => clipReg.get(c.id)?.vd || clips.find((x) => x.url === c.url && x.vd)?.vd || null;
 // 執行到成功為止：內建聲音編碼器失敗 → 換備援編碼器；做到一半突然沒有回應（手機記憶體不足時系統會重開圖形程序）→ 從頭再做；檔案空間不足 → 改放記憶體；顯示卡合成出問題 → 改用一般畫布（畫面不對：這支影片都改用；中斷過兩次：這台裝置之後都改用）。各重試一次
+let expSeq = 0, expHalt = 0; // 按停止時，「還在等試跑、還沒建立」的匯出也要一起停，不然停了之後又自己開始
+function stopJob() { expHalt = expSeq; if (job?.state === 'run') job.cancel(); }
 async function exportJob(q, opt = {}) {
-  if (benching) await benching; // 量速度的試跑還沒結束（最多幾秒），等它做完
-  if (job && job.state === 'run') { if (job.sig === exportSig() && job.q === q) { job.bg = job.bg && !!opt.bg; return job.done; } job.cancel(); await job.done; }
+  const my = ++expSeq, halted = () => my <= expHalt, none = { state: 'cancel', why: 'cancel' };
+  if (benching) await benching; if (halted()) return none; if (opt.bg) q = S.q; // 量速度的試跑還沒結束（最多幾秒），等它做完；期間可能換了畫質
+  if (job && job.state === 'run') { if (!job.stop && job.sig === exportSig() && job.q === q) { job.bg = job.bg && !!opt.bg; return job.done; } job.cancel(); await job.done; if (halted()) return none; }
   const rel = guard('hl:bgexp'), tried = new Set(); let j;
   try {
     for (let k = 0; k < 5; k++) {
@@ -2139,6 +2142,7 @@ async function exportJob(q, opt = {}) {
         if (j.error.bad) ownPath = { key: clipKey(), path: 'd' }; else if (j.path === 'g') gxLost();
         const next = !tried.has('d') ? 'd' : !tried.has('g') && j.error.cant && lsGet('hl:gx') !== 'no' && await gxProof(q) ? 'g' : ''; if (!next) { if (tried.size > 1) { j.error.unsupported = 1; j.why = '瀏覽器讀不到畫面內容，可能是記憶體不足'; jobEvt(j); } break; } opt = { ...opt, path: next }; // 每一種畫法都不行：說明原因，改提供即時錄製
       }
+      if (halted()) { j.state = 'cancel'; jobEvt(j); break; } // 重試之前剛好按了停止
     }
   } finally { rel(); }
   if (j.state === 'done') { sweepExports(j.file); if (j.path === 'g' && tried.has('d')) lsSet('hl:path', 'g'); } return j;
@@ -2218,7 +2222,7 @@ const secTxt = (s) => { s = Math.max(1, Math.round(s)); if (s < 60) return `${s}
 const NOTE_FAST = () => (IS_MOBILE ? '請把這個頁面留在最前面，先不要切到其他 App 或鎖定螢幕。' : '可以切換到其他分頁，但請不要關閉這一頁。');
 let expWatch = false, expNo = 0; // expWatch：使用者正開著匯出視窗等結果；expNo：第幾次開視窗，前一次的收尾不可以動到後一次
 function jobUI(j) {
-  const b = $('#exportBtn'), run = j?.state === 'run' || job?.state === 'run', fr = jobFresh();
+  const b = $('#exportBtn'), run = job?.state === 'run' && !job.stop, fr = jobFresh();
   b.textContent = run && !expWatch ? '匯出中…' : fr ? '下載成片' : '匯出'; b.classList.toggle('ready', !!fr);
   if (!expWatch || !j) return;
   if (j.state === 'run') { $('#expBar').style.width = (j.p * 100).toFixed(1) + '%'; $('#expTxt').textContent = j.eta == null ? '準備中…' : `${Math.round(j.p * 100)}%・約剩 ${secTxt(j.eta)}`; const dn = FASTER[j.q], sec = j.eta == null ? 0 : j.eta / (1 - j.p), slow = dn && j.p < .5 && sec > (j.q >= 1080 && IS_MOBILE ? 60 : 120); $('#expSlow').hidden = !slow; if (slow) { $('#expSlowTxt').textContent = `這台裝置匯出 ${j.q}p 大約要 ${secTxt(sec)}。改用 ${dn[0]}p 大約 ${secTxt(sec * dn[1])}，${dn[2]}。`; $('#exp720').textContent = `改用 ${dn[0]}p`; } }
@@ -2250,7 +2254,7 @@ $('#exportBtn').addEventListener('click', openExport);
 $('#expGo').addEventListener('click', realtimeExport);
 $('#expAskNo').addEventListener('click', () => { $('#exp').hidden = true; });
 $('#expHide').addEventListener('click', () => { expWatch = false; if (job) job.bg = true; expOnce = true; $('#exp').hidden = true; jobUI(job); toast('匯出會繼續在背景進行，完成後按右上角「下載成片」'); });
-$('#exp720').addEventListener('click', async () => { S.q = FASTER[S.q]?.[0] || 720; S.qPicked = true; syncEdit(); setCanvasSize(); save(); expWatch = false; job?.cancel(); await job?.done; openExport(); });
+$('#exp720').addEventListener('click', async () => { S.q = FASTER[S.q]?.[0] || 720; S.qPicked = true; syncEdit(); setCanvasSize(); save(); expWatch = false; stopJob(); await job?.done; openExport(); });
 let rec = null, sink = null, writeChain = Promise.resolve(), expCancel = false, expMime = '';
 function pickMime() {
   if (!window.MediaRecorder) return null;
@@ -2267,7 +2271,7 @@ async function makeSink() {
 }
 async function realtimeExport() {
   const mime = pickMime(); if (mime === null || !segs.length || exporting) return;
-  if (job?.state === 'run') { job.cancel(); await job.done; }
+  stopJob(); if (job?.state === 'run') await job.done;
   ensureAudio(); unlock();
   playing = false; vids.forEach((v) => v.pause()); setPlayIco(false); selWm = -1;
   exporting = true; expCancel = false; rec = null; setCanvasSize(); applyMute();
@@ -2312,7 +2316,7 @@ async function onRecStop() {
   if (!blob || !blob.size) { $('#exp').hidden = true; toast('匯出失敗：沒有錄到畫面，請保持畫面開啟再試一次', 4000); return; }
   showExportResult(blob, type, (type.includes('mp4') ? 'MP4' : 'WebM') + '（即時錄製）', W, H, total / S.speed); seek(0);
 }
-$('#expCancel').addEventListener('click', () => { if (exporting) { stopExport(true); return; } $('#expTxt').textContent = '取消中…'; expWatch = false; job?.cancel(); $('#exp').hidden = true; toast('已取消匯出'); });
+$('#expCancel').addEventListener('click', () => { if (exporting) { stopExport(true); return; } $('#expTxt').textContent = '取消中…'; expWatch = false; stopJob(); $('#exp').hidden = true; toast('已取消匯出'); });
 $('#expClose').addEventListener('click', () => { $('#exp').hidden = true; $('#outv').pause(); });
 document.addEventListener('visibilitychange', () => { if (document.hidden && exporting) toast('錄製中請不要離開畫面，否則影片會中斷', 4000); });
 
@@ -2324,7 +2328,7 @@ $('#newBtn').addEventListener('click', () => {
   if (clips.length && !confirm('開始新專案？目前的專案已自動儲存，可以從「最近的專案」再開啟。')) return;
   asrCtl?.abort();
   if (playing) togglePlay(); musicStop();
-  window.HLAuto?.reset(); if (job?.state === 'run') job.cancel(); clearTimeout(bgT); expOnce = false; job = null; jobUI(null);
+  window.HLAuto?.reset(); stopJob(); clearTimeout(bgT); expOnce = false; job = null; jobUI(null);
   pid = null; projName = ''; clips = []; hist.length = 0; fut.length = 0; rng = null; S.subs = []; S.wms = []; S.sfx = []; S.title.text = ''; S.label = ''; S.auto = null; S.br = []; S.pk.m = PK().m; HLBr.clear();
   vids.forEach((v) => { v.pause(); v.removeAttribute('src'); v._cid = null; v._url = null; v.load(); });
   rebuild(); renderClips(); syncUI(); updUndo(); $('#projName').value = ''; $('#exportBtn').disabled = true;
@@ -2457,7 +2461,7 @@ $('#wizBtn').addEventListener('click', () => { if (!clips.length) { warmUp(); $(
 window.HLApp = {
   get S() { return S; }, get clips() { return clips; }, get segs() { return segs; }, get total() { return total; }, get vtotal() { return vtotal; }, get pos() { return pos; }, get playing() { return playing; }, get job() { return job; }, get asrBusy() { return asrBusy; }, set asrBusy(v) { asrBusy = v; }, get musicBuf() { return musicBuf; }, get bgWhy() { return bgWhy; }, get tab() { return tab; },
   $, clamp, fmt, escH, toast, secTxt, chips, rr, cv, titleBottom, touch: () => { dirty = true; }, get pid() { return pid; }, TEMPLATES, MUSIC, IS_MOBILE, WIZ_TPLS, FILLER, jobHooks, lsGet, lsSet, warmUp, rebuild, save, histPush, syncUI, syncTitle, renderClips, renderSubList, renderTpls, setTab, syncPack, moodMusic, facesSoon, seek, toTL, subTL, toSrc, playRange, togglePlay, stopPlay, startPreview, plan, proUsed, needPro,
-  subText, mkSub, takeCuts, asCut, KN, cutName, asrMode, setAsrMode, transcribe, decode16k, decodeAB, encConfig, findFaces, liveSubs, findSilence, loadMedia, warmAac, loadScript, loadOpenCC, textFixer, ensureFont, applyTemplate, setMusic, musicBufFor, exportSig, exportJob, startJob, gxProof, benchExport, exportEta, benchDone: () => !!lsGet('hl:path') && +lsGet('hl:benchn') > 1, etaSec, FASTER, fastSupport, bgAllowed, bgSoon, jobFresh, openExport, resultFile, wizOpen,
+  subText, mkSub, takeCuts, asCut, KN, cutName, asrMode, setAsrMode, transcribe, decode16k, decodeAB, encConfig, findFaces, liveSubs, findSilence, loadMedia, warmAac, loadScript, loadOpenCC, textFixer, ensureFont, applyTemplate, setMusic, musicBufFor, exportSig, exportJob, stopJob, startJob, gxProof, benchExport, exportEta, benchDone: () => !!lsGet('hl:path') && +lsGet('hl:benchn') > 1, etaSec, FASTER, fastSupport, bgAllowed, bgSoon, jobFresh, openExport, resultFile, wizOpen,
 };
 
 // ---------- 啟動 ----------
