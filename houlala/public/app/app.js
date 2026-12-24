@@ -386,11 +386,11 @@ function sfxTick() { const p = pos; if (p > sfxLast) for (const [T, k, lv] of sf
    做法：自己做一格「中間灰」的 HDR 畫面，看這個瀏覽器畫出來是多少，就知道要補多少。每種曲線只量一次，回傳 [一般畫布, 顯示卡貼圖] 各要乘的亮度 */
 const hdrK = {}, NO_HDR = [1, 1];
 function hdrFix(tr) {
-  if (!tr) return NO_HDR; if (hdrK[tr]) return hdrK[tr]; const k = hdrK[tr] = [1, 1]; let f = null;
+  if (!tr) return NO_HDR; if (hdrK[tr]) return hdrK[tr]; const k = hdrK[tr] = [1, 1], el = tr.endsWith('*'); let f = null; // 星號：Safari 的影片元素。它的解碼器已經用蘋果的方式轉好顏色（成片不用補），只有預覽偏暗，補到和成片接近就好
   try {
-    const n = 32, d = new Uint8Array(n * n * 1.5).fill(128), c = document.createElement('canvas'), x = c.getContext('2d', { willReadFrequently: true }); d.fill(tr === 'pq' ? 110 : 119, 0, n * n); c.width = c.height = 8; // 43.8 尼特，等於一般畫面的 128
-    f = new VideoFrame(d, { format: 'I420', codedWidth: n, codedHeight: n, timestamp: 0, colorSpace: { primaries: 'bt2020', transfer: tr, matrix: 'bt2020-ncl', fullRange: false } });
-    const rd = (s) => { x.drawImage(s, 0, 0, 8, 8); const v = x.getImageData(4, 4, 1, 1).data[1], q = v > 20 ? clamp(128 / v, .5, 2) : 1; return Math.abs(q - 1) < .05 ? 1 : q; };
+    const n = 32, d = new Uint8Array(n * n * 1.5).fill(128), c = document.createElement('canvas'), x = c.getContext('2d', { willReadFrequently: true }); d.fill(tr.startsWith('pq') ? 110 : 119, 0, n * n); c.width = c.height = 8; // 43.8 尼特，等於一般畫面的 128
+    f = new VideoFrame(d, { format: 'I420', codedWidth: n, codedHeight: n, timestamp: 0, colorSpace: { primaries: 'bt2020', transfer: tr.replace('*', ''), matrix: 'bt2020-ncl', fullRange: false } });
+    const rd = (s) => { x.drawImage(s, 0, 0, 8, 8); const v = x.getImageData(4, 4, 1, 1).data[1], q = v > 20 ? clamp(128 / v, .5, 2) : 1; return el ? (q > 1.2 ? 1.2 : 1) : Math.abs(q - 1) < .05 ? 1 : q; };
     k[0] = rd(f); const g = window.HLGL?.ok() && HLGL.draw(f, 8, 8, { b: 1, c: 1, s: 1, sep: 0 }, 0); k[1] = g ? rd(g) : k[0];
   } catch (e) { console.warn('量不到 HDR 的亮度，照瀏覽器給的顏色', e); } finally { f?.close(); }
   return k;
@@ -399,7 +399,7 @@ const hdrT = new Map(); // 影片網址 → 曲線（hlg、pq，一般影片是�
 function hdrOf(v) {
   if (v.colorSpace) { const t = v.colorSpace.transfer; return t === 'hlg' || t === 'pq' ? t : ''; }
   const u = v.currentSrc; if (!u || typeof VideoFrame === 'undefined') return ''; if (hdrT.has(u)) return hdrT.get(u);
-  let t = ''; try { const f = new VideoFrame(v); t = hdrOf(f); f.close(); } catch (e) { return ''; } hdrT.set(u, t); return t; // 還沒有畫面時先不記
+  let t = ''; try { const f = new VideoFrame(v); t = hdrOf(f); f.close(); if (t && WK) t += '*'; } catch (e) { return ''; } hdrT.set(u, t); return t; // 還沒有畫面時先不記
 }
 function cssFilter(f, a, k = 1) {
   const b = (f.b || 1) * a.b * k, c = (f.c || 1) * a.c, s = (f.s ?? 1) * a.s; let out = '';

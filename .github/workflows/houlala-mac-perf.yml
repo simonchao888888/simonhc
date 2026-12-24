@@ -108,7 +108,10 @@ jobs:
       - name: 量顏色
         run: |
           export LIMIT=300 OUT="$RUNNER_TEMP"; T=houlala/test/mac
-          for b in SAFARI CHROME; do echo "== $b"; env $b=1 node $T/ios.mjs $T/hdr-hlg.mov hdr; killall Safari "Google Chrome" 2>/dev/null || true; sleep 2; done
+          echo '== CHROME'; mkdir -p "$RUNNER_TEMP/c" && (cd "$RUNNER_TEMP/c" && npm init -y >/dev/null && npm i --silent playwright-core@1.56 >/dev/null 2>&1)
+          echo "import { chromium } from 'playwright-core'; const b = await chromium.launch({ channel: 'chrome', headless: false }), p = await b.newPage(); await p.goto('http://localhost:8790/app/?perf=1'); await new Promise((r) => setTimeout(r, 280000));" > "$RUNNER_TEMP/c/o.mjs"
+          (sleep 2; node "$RUNNER_TEMP/c/o.mjs" || true) & O=$!; NOSIM=1 node $T/ios.mjs $T/hdr-hlg.mov hdr; kill $O 2>/dev/null || true; killall "Google Chrome" 2>/dev/null || true; sleep 2
+          echo '== SAFARI'; SAFARI=1 node $T/ios.mjs $T/hdr-hlg.mov hdr; killall Safari || true
           echo '== iPhone 模擬器'; LIMIT=700 node $T/ios.mjs $T/hdr-hlg.mov hdr
   ios:
     if: inputs.what == 'ios' || inputs.what == 'safari' || inputs.what == 'bench' || inputs.what == 'diag' || inputs.what == 'paths'
