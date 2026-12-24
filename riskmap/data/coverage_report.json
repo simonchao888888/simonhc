@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-24T14:40:19+08:00",
+ "generated_at": "2026-12-24T16:45:01+08:00",
  "data_as_of": "2026-12-24",
- "version": "43f882ae07ad",
+ "version": "d68fc5889b94",
  "inputs": {
   "official_rows": 1463,
-  "news_items": 1571,
+  "news_items": 1584,
   "registry_events": 306
  },
  "merged_pairs": [
@@ -206,7 +206,7 @@
    "獨立新聞來源不足 2 家，B 降為 C"
   ]
  },
- "published": 3289,
+ "published": 3302,
  "review_queue": 5,
  "review_reasons": [
   "nfa-H22L09Q1: 未核准事件不得進入公開資料",
@@ -337,13 +337,13 @@
   "司法資料：待授權確認"
  ],
  "totals": {
-  "events": 3289,
-  "verified": 2938,
+  "events": 3302,
+  "verified": 2949,
   "A": 1767,
-  "B": 1171,
-  "C": 351,
+  "B": 1182,
+  "C": 353,
   "official": 1461,
-  "news": 2395,
+  "news": 2408,
   "registry": 306,
   "judicial": 0,
   "deaths_official": 1955,
@@ -351,12 +351,12 @@
   "counties": 22,
   "districts_with_events": 317,
   "districts": 368,
-  "located_road": 2356,
+  "located_road": 2362,
   "located_address": 306,
-  "new_this_month": 3289,
+  "new_this_month": 3302,
   "month": "2026-12",
   "merged": 46,
-  "view_residential": 2362,
+  "view_residential": 2375,
   "view_unknown_use": 610,
   "view_non_residential": 317,
   "judicial_cases": 0
