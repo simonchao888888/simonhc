@@ -10,13 +10,14 @@ main(async () => {
     let r = await g(); const mid = r.cv.h; await shot('tpl');
     ok(mid >= h * (h < 600 ? .3 : .36) && fits(r), n + `預覽高 ${mid.toFixed(0)}（佔 ${(mid / h * 100).toFixed(0)}%）`); ok(r.tb.b <= h + .5 && r.tb.h >= 44, n + `底部選單完整（到 ${r.tb.b.toFixed(0)}）`);
     ok(r.tp.b - 6 <= r.tb.y, n + '一打開模板分頁就看得到模板和名稱');
-    await p.click('#tpls .tpl >> nth=1'); ok(await p.evaluate(() => !!document.querySelectorAll('#tpls .tpl')[1].classList.contains('on')), n + '點模板會套用');
+    await p.click('#tpls .tpl >> nth=1'); ok(await p.evaluate(() => !!document.querySelectorAll('#tpls .tpl')[1].classList.contains('on')), n + '點模板會套用'); await p.evaluate(() => { document.querySelector('#panel').scrollTop = 0; }); r = await g(); ok(r.tp.b - 6 <= r.tb.y, n + '套用後模板還在畫面上');
     await p.evaluate(() => document.querySelector('#tplAll').click()); await p.waitForTimeout(400); r = await g(); await shot('tall'); ok(r.pa.h > h * .4 && r.tb.b <= h + .5 && fits(r), n + `展開後面板高 ${r.pa.h.toFixed(0)}，預覽高 ${r.cv.h.toFixed(0)}`); await p.click('#tplAll'); await p.waitForTimeout(300);
     const drag = async (dy) => { const q = await p.locator('#panelHandle').boundingBox(), x = q.x + q.width / 2, y = q.y + q.height / 2; await p.mouse.move(x, y); await p.mouse.down(); await p.mouse.move(x, y + dy, { steps: 5 }); await p.mouse.up(); await p.waitForTimeout(400); return (await g()).pa.h; };
     const a = await drag(-60), c = await drag(60), d = await drag(60); ok(a > c && c > 100 && d < 30, n + `拖把手換高度 ${a.toFixed(0)}→${c.toFixed(0)}→${d.toFixed(0)}`);
     await p.click('.tab[data-t="tpl"]'); await p.waitForTimeout(400); ok((await g()).pa.h > 100, n + '收合後點分頁會打開');
     await p.click('#sizeBtn'); await p.waitForTimeout(300); r = await g(); await shot('big'); ok(r.cv.h > mid * 1.5 && fits(r) && await p.isVisible('#playBtn'), n + `放大後預覽高 ${r.cv.h.toFixed(0)}`); await p.click('#sizeBtn'); await p.waitForTimeout(300); ok(Math.abs((await g()).cv.h - mid) < 3, n + '可以縮回');
     for (const t of ['clips', 'wm']) { await p.evaluate((t) => HLApp.setTab(t), t); ok(await p.evaluate(() => { const c = document.querySelector('.ctl'); return c.offsetHeight < 60 && c.scrollWidth <= innerWidth; }), n + `播放列一行（${t}）`); }
+    ok(await p.evaluate(() => ['auto', 'sub', 'clips'].every((t) => { HLApp.setTab(t); const h = document.querySelector('#panelHandle').getBoundingClientRect(), q = [...document.querySelectorAll(`[data-p="${t}"] button`)].find((x) => x.offsetParent); return !q || q.getBoundingClientRect().top >= h.bottom - 10; })), n + '把手不會蓋到按鈕');
     for (const t of ['auto', 'sub', 'wm']) { await p.evaluate((t) => HLApp.setTab(t), t); await p.waitForTimeout(200); await shot(t); }
     ok(!errs.length, n + '沒有程式錯誤 ' + errs.join('|')); await b.close();
   }

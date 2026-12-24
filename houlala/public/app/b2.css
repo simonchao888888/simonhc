@@ -215,7 +215,7 @@ html,body{background:var(--bg)}
   .app:not(.tall) #tpls{display:flex;overflow-x:auto;gap:8px;padding-bottom:4px;scrollbar-width:none;margin-bottom:14px}
   .app:not(.tall) #tpls .tpl{flex:0 0 96px}.app:not(.tall) #tpls .tpl .th{height:60px}.app:not(.tall) #tpls .tpl>span:not(.fav):not(.lock){display:none}.app:not(.tall) #tpls .tpl b{padding-bottom:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .app.tall [data-p="tpl"]>#tplSearch{order:0}
-  .panel-handle{margin-bottom:-18px}[data-p="tpl"]>h3{margin:-6px 0 -4px}#tplCats{margin-bottom:4px!important}.app:not(.tall) #tpls .tpl .th{height:44px}
+  [data-p="tpl"]:not([hidden]){margin-top:-18px}[data-p="tpl"]>h3{margin:-6px 0 -4px}#tplCats,#tpls{position:relative;z-index:1}.app:not(.tall) #tplUndo{order:1}#tplCats{margin-bottom:4px!important}.app:not(.tall) #tpls .tpl .th{height:44px}
   /* 提示放在時間軸上，不擋到模板 */
   body:has(.app:not(.noclip):not(.collapsed):not(.big)) .toast{bottom:calc(env(safe-area-inset-bottom) + clamp(184px,28dvh,300px) + 62px)}
   /* 播放列固定一行 */
