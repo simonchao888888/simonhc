@@ -1,6 +1,6 @@
 # Simon HC Interior Studio B7.5 Premium（測試版，尚未上線）
 
-正式站仍是 B7.1（main）。B7.5 在分支 `claude/trusting-brown-vxac3i` 的 `public/interior/b75/`，Simon 確認後才合併。沒寫到的沿用 `docs/interior-b68/README.md`。
+2026-12-24 依 Simon 指示上線，程式在 `public/interior/b75/`。回復到 B7.1：還原這次合併（合併前的 main 是 `3594d2d759`）再部署。沒寫到的沿用 `docs/interior-b68/README.md`。
 
 ## 改了什麼
 1. **鏡頭**：`goScene` 在 3D 還沒好時記住最後一次選擇；`load3D` 載入家具時若又換房間就再載一次；`World` 準備完成只重新打光、不重設鏡頭；切換房間、換角度、拖曳都會停掉舊的平滑移動（`engine.halt()`）。剖視時牆外改素色底，不露出戶外街景。
@@ -14,5 +14,5 @@
 `tests/interior-b65/ui75.cjs`：`cam:<戶>`、`risk`、`trio`、`trio:m`、`modes:<寬>`、`home`、`pdf:<戶>`。結果見 `TEST.md`。
 
 ## 換版與回復
-- 上線：合併分支。改 JS 要換資料夾名（目前 `b75/`），再跑 `font_split.py b75`、`guide_numbers.mjs`、`prerender.cjs`。
+- 改 JS 要換資料夾名（目前 `b75/`），再跑 `font_split.py b75`、`guide_numbers.mjs`、`prerender.cjs`。
 - 回復：在 main 還原該次合併；B6.5 以前的備份頁不受影響。
