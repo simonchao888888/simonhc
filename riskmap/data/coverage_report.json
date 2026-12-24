@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-24T16:57:02+08:00",
+ "generated_at": "2026-12-24T18:45:07+08:00",
  "data_as_of": "2026-12-24",
- "version": "d68fc5889b94",
+ "version": "7be7c0f4d81a",
  "inputs": {
   "official_rows": 1463,
-  "news_items": 1584,
+  "news_items": 1593,
   "registry_events": 306
  },
  "merged_pairs": [
@@ -199,6 +199,7 @@
   "new-2010-04-jinshan11-fire",
   "nfa-H22L09Q1",
   "nfa-H24A11L1",
+  "tw-2022-10-zhongli-community-confinement-three",
   "tw-2026-04-banqiao-home"
  ],
  "verification_changes": {
@@ -206,14 +207,15 @@
    "獨立新聞來源不足 2 家，B 降為 C"
   ]
  },
- "published": 3302,
- "review_queue": 5,
+ "published": 3310,
+ "review_queue": 6,
  "review_reasons": [
   "nfa-H22L09Q1: 未核准事件不得進入公開資料",
   "nfa-H24A11L1: 未核准事件不得進入公開資料",
   "new-2010-04-jinshan11-fire: 未核准事件不得進入公開資料",
   "n-2014-09-xida-fire: 未核准事件不得進入公開資料",
-  "tw-2026-04-banqiao-home: 未核准事件不得進入公開資料"
+  "tw-2026-04-banqiao-home: 未核准事件不得進入公開資料",
+  "tw-2022-10-zhongli-community-confinement-three: 未核准事件不得進入公開資料"
  ],
  "counties_processed": [
   "南投縣",
@@ -337,13 +339,13 @@
   "司法資料：待授權確認"
  ],
  "totals": {
-  "events": 3302,
-  "verified": 2949,
+  "events": 3310,
+  "verified": 2956,
   "A": 1767,
-  "B": 1182,
-  "C": 353,
+  "B": 1189,
+  "C": 354,
   "official": 1461,
-  "news": 2408,
+  "news": 2416,
   "registry": 306,
   "judicial": 0,
   "deaths_official": 1955,
@@ -351,14 +353,14 @@
   "counties": 22,
   "districts_with_events": 317,
   "districts": 368,
-  "located_road": 2362,
+  "located_road": 2368,
   "located_address": 306,
-  "new_this_month": 3302,
+  "new_this_month": 3310,
   "month": "2026-12",
   "merged": 46,
-  "view_residential": 2375,
-  "view_unknown_use": 610,
-  "view_non_residential": 317,
+  "view_residential": 2380,
+  "view_unknown_use": 611,
+  "view_non_residential": 319,
   "judicial_cases": 0
  }
 }
