@@ -1,5 +1,5 @@
 import {PURPOSE,purposeBudget} from './purpose.js';
-import {totals,ITEMS} from './budget.js';
+import {totals,ITEMS,rg,rgN} from './budget.js';
 import {cleanSite} from './site65.js';
 const keys=['reno','furn'];
 const round=x=>Math.round((x+1e-9)*10)/10;
@@ -43,7 +43,8 @@ export function compare(p,offers){
  return ['rent','flip','live'].map(k=>{
   const q=PURPOSE[k],t=offers[k].t,d=phase(t,cap,rs);
   const status=d.missing.length?'必要工項待核對':d.gap>1e-8?'尚缺 '+Math.max(.1,d.gap).toFixed(1)+' 萬':'餘裕 '+Math.max(0,-d.gap).toFixed(1)+' 萬';
-  return `<article class="choice65 ${p.purpose===k?'chosen':''}"><img alt="竹科小家庭風格示意" src="shots65/st_${q.style}.webp"><div><b>${q.name}</b><strong>${t.total.toFixed(1)} <small>萬</small></strong>
+  return `<article class="choice65 ${p.purpose===k?'chosen':''}"><img alt="竹科小家庭風格示意" src="shots65/st_${q.style}.webp"><div><b>${q.name}</b><strong>${rgN(t)} <small>萬</small></strong>
+  <p>中間值 ${t.total.toFixed(1)} 萬</p>
   <p>必要項 ${t.need.toFixed(1)} ＋ 選配 ${(t.sub-t.need).toFixed(1)} ＋ 預備金 ${t.res.toFixed(1)}</p>
   <meter class="${t.total>cap?'over65':''}" aria-label="預算使用比例" min="0" max="${Math.max(.001,cap)}" value="${Math.min(cap,t.total)}"></meter>
   <p>${d.missing.length?'待核對 '+d.missing.join('、'):d.later.length?'建議延後 '+d.later.join('、'):'按完整方案估算'}</p>
@@ -52,14 +53,14 @@ export function compare(p,offers){
  }).join('');
 }
 export function panel(p,offers){
- return `<section class="panel65"><div class="head65"><div><small>SIMON HC　/　B6.5</small><h2>這筆預算，可以改到哪裡？</h2></div><label>預算上限　<input type="number" min="0" step="0.1" data-c="cap65" value="${Number(p.budget.limit)}"> 萬</label></div>
+ return `<section class="panel65"><div class="head65"><div><small>SIMON HC　/　概念試算，非報價</small><h2>這筆預算，可以改到哪裡？</h2></div><label>預算上限　<input type="number" min="0" step="0.1" data-c="cap65" value="${Number(p.budget.limit)}"> 萬</label></div>
  <div id="list65" aria-live="polite">${compare(p,offers)}</div>
- <p class="note">圖片為竹科小家庭風格示意。依目前格局、示範或自訂單價估算，含 ${Number(p.budget.reserve)}% 預備金。超支依序延後木作造型、窗簾、天花板、系統櫃，仍須現場確認。首期僅調整預算，3D 保留完整配置。金額分項四捨五入。套用會更新配置及工項，保留鎖定家具、自填數量與單價。</p></section>`
+ <p class="note">圖片為竹科小家庭風格示意。依目前格局與單價中間值估算，含 ${Number(p.budget.reserve)}% 預備金。超支依序延後木作造型、窗簾、天花板、系統櫃，仍須現場確認。首期僅調整預算，3D 保留完整配置。金額分項四捨五入。套用會更新配置及工項，保留鎖定家具、自填數量與單價。</p></section>`
 }
 export function origin(p,t){
  const m=keys.filter(k=>p.manual65?.[k]).map(k=>k==='reno'?'裝修工程':'家具家電');
  const prev=p.delta65;
- return `${t.blank.length?'<span class="warn65">'+t.blank.join('、')+' 還沒有單價，沒有計入總額。</span><br>':''}${t.later.length?'延後項目：'+t.later.join('、')+'<br>':''}<b>${PURPOSE[p.purpose]?.name||'目前設計'} · ${p.budget.phase65?'首期':'目前'}預算 ${t.total.toFixed(1)} 萬</b>　${Number.isFinite(prev)?'上次切換 '+(prev>0?'+':'')+prev.toFixed(1)+' 萬':''}<br>${p.link65?'未自填欄位自動同步':'可按下方按鈕帶入預算'}${m.length?'　保留自填或舊版欄位「'+m.join('、')+'」，試算可能不同。重新帶入可恢復同步。':''}`
+ return `${t.blank.length?'<span class="warn65">'+t.blank.join('、')+' 還沒有單價，沒有計入總額。</span><br>':''}${t.later.length?'延後項目：'+t.later.join('、')+'<br>':''}<b>${PURPOSE[p.purpose]?.name||'目前設計'} · ${p.budget.phase65?'首期':'目前'}預算${rg(t)}</b>，帶入中間值 ${t.total.toFixed(1)} 萬　${Number.isFinite(prev)?'上次切換 '+(prev>0?'+':'')+prev.toFixed(1)+' 萬':''}<br>${p.link65?'未自填欄位自動同步':'可按下方按鈕帶入預算'}${m.length?'　保留自填或舊版欄位「'+m.join('、')+'」，試算可能不同。重新帶入可恢復同步。':''}`
 }
 
 export function stage65(offer,cap){
@@ -92,7 +93,7 @@ export function restore65(now,then){
   if(now.over[k]?.manual65){a.on=now.over[k].on;a.manual65=true;delete a.defer65}
   if(Object.keys(a).length)over[k]=a;else delete over[k];
  }
- return {...then,over,limit:now.limit,reserve:now.reserve,site:now.site,ask65:now.ask65,v65:now.v65};
+ return {...then,cond:now.cond,limAuto:now.limAuto,over,limit:now.limit,reserve:now.reserve,site:now.site,ask65:now.ask65,v65:now.v65};
 }
 
 /** 匯入檔不可信：預算只留數字、布林與已知工項 */
@@ -105,5 +106,5 @@ export function cleanBudget(b){
   if(/^\d{4}-\d\d-\d\d$/.test(o.date))q.date=o.date;
   over[k]=q;
  }
- return {v:6,level:Math.round(num(b.level,0,3,1)),reserve:num(b.reserve,0,50,10),limit:num(b.limit,0,1e6,120),over,...(b.v65?{v65:1}:{}),...(b.phase65?{phase65:true}:{}),...(Array.isArray(b.ask65)?{ask65:b.ask65.filter(k=>over[k])}:{}),site:cleanSite(b.site)};
+ return {v:6,cond:['new','used','old'].includes(b.cond)?b.cond:null,limAuto:b.limAuto===true,level:Math.round(num(b.level,0,3,1)),reserve:num(b.reserve,0,50,10),limit:num(b.limit,0,1e6,120),over,...(b.v65?{v65:1}:{}),...(b.phase65?{phase65:true}:{}),...(Array.isArray(b.ask65)?{ask65:b.ask65.filter(k=>over[k])}:{}),site:cleanSite(b.site)};
 }

@@ -71,3 +71,9 @@ body.st{overflow:hidden;position:fixed;inset:0}.studio{height:100dvh;display:gri
 
 .fm label{display:grid;gap:6px;align-content:start}.fm label>span{display:flex;align-items:center;gap:8px;white-space:nowrap}.fm label>span input,.fm label>span select{flex:1 1 0;min-width:0;max-width:150px}.fm label>small{line-height:1.5}
 @media(max-width:600px){.site65 .fm{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cond{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 16px}.cond button{white-space:normal;text-align:left;padding:12px;align-content:start;height:auto;min-height:44px}.cond b{display:block}.cond small{display:block;font-size:13px;line-height:1.5;margin-top:4px}.panel .cond,.bx .cond{grid-template-columns:minmax(0,1fr)}
+.scp{background:var(--bg,#f8f6f2);border-radius:8px;padding:12px;margin:0 0 12px;font-size:14px;line-height:1.65}.scp p{margin:0;color:var(--ink)}.scp p+p{margin-top:6px}.scp b{display:inline-block;margin-right:8px;color:var(--n)}.num.rng{white-space:nowrap}.scl{display:block;font-style:normal;font-size:13px;line-height:1.5;margin-top:4px}.bq .bx .note,.bq .bx p{color:var(--gt)}.bq .bx .big{color:var(--n)}.bq .bx .scp p{color:var(--ink)}
+@media(max-width:600px){.cond{grid-template-columns:minmax(0,1fr)}}
+.num.rng+small{margin-left:8px}.sc .num.rng{display:block;font-size:44px}.sc .num.rng+small{margin-left:0}.card:has(.planpic){align-content:start}.scp a,.warn a,.note a{color:var(--n);text-decoration:underline}
+progress{accent-color:var(--n)}
+.bill a,.box a{color:var(--n);text-decoration:underline}
