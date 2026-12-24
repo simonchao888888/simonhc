@@ -3,7 +3,7 @@ name: 智慧空間設計 部署後實測
 on:
   push:
     branches: [main]
-    paths: ['public/interior/**', 'finance-lab/worker/src/interior.js', 'tests/interior-b65/live.cjs', '.github/workflows/interior-postdeploy.yml']
+    paths: ['public/interior/**', 'src/pages/interior/**', 'src/data/interior_*', 'tests/interior-b65/browsers.cjs', 'finance-lab/worker/src/interior.js', 'tests/interior-b65/live.cjs', '.github/workflows/interior-postdeploy.yml']
   workflow_dispatch:
 permissions: { contents: read }
 concurrency: { group: interior-postdeploy, cancel-in-progress: true }
@@ -30,3 +30,16 @@ jobs:
         run: curl -fsS https://finance.simonhc.com/api/interior/status
       - run: npm i --no-save --no-audit --no-fund playwright && npx playwright install --with-deps chromium
       - run: node tests/interior-b65/live.cjs
+      - name: 說明頁、網站地圖與首頁預寫文字
+        run: cd tests/interior-b65 && SITE=https://simonhc.com node guides.cjs
+  browsers:
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy: { fail-fast: false, matrix: { browser: [chromium, firefox, webkit] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm i --no-save --no-audit --no-fund playwright && npx playwright install --with-deps ${{ matrix.browser }}
+      - run: node tests/interior-b65/browsers.cjs ${{ matrix.browser }}

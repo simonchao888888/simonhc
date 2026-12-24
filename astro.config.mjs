@@ -17,5 +17,5 @@ export default defineConfig({
   trailingSlash: 'always',
   build: { format: 'directory' },
   // 示範頁（模擬資料）與表單送出後的感謝頁不送搜尋引擎
-  integrations: [sitemap({ customPages: ohPages, filter: (p) => !/\/presale\/sample\/|\/community\/thanks\/|\/admin\/|\/passive-income\/(dashboard|studio|my|saved|global\/parts|privacy|newsletter|guide\/full|contact)\//.test(p) && !piThin.some((id) => p.includes('/passive-income/' + id + '/')) && (piCfg.publish || !p.includes('/passive-income/')) })],
+  integrations: [sitemap({ customPages: [...ohPages, `${process.env.SITE_URL || 'https://simonhc.com'}/interior/`], filter: (p) => !/\/presale\/sample\/|\/community\/thanks\/|\/admin\/|\/passive-income\/(dashboard|studio|my|saved|global\/parts|privacy|newsletter|guide\/full|contact)\//.test(p) && !piThin.some((id) => p.includes('/passive-income/' + id + '/')) && (piCfg.publish || !p.includes('/passive-income/')) })],
 });

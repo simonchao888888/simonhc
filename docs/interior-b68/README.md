@@ -1,4 +1,4 @@
-# Simon HC Interior Studio B6.8（95 分優化，分四階段上線）
+# Simon HC Interior Studio B6.9（95 分優化，分四階段上線）
 
 沒寫到的部分沿用 `docs/interior-b65/README.md`。
 
@@ -28,10 +28,17 @@
 - 投資頁 `purpose.js` 的 `flow()`：租金、空置、持有成本、裝修費同一張圖，並列出還缺的欄位。
 - 真實案例版型：`#/real`，全部［待補］。
 
+## 階段四：讓人找得到
+- 首頁文字預寫在 `index.html` 的 `<!--pre-->…<!--/pre-->`，由 `scripts/interior/prerender.cjs` 產生（`--check` 比對）。**改首頁、頁尾、案例或單價後要重跑**；預算文字會直接沿用，使用者調整時才重算。
+- 6 個獨立頁面：內容 `src/data/interior_guides.mjs`、版型 `src/pages/interior/[slug].astro`、分享圖 `scripts/interior/guide_og.cjs`。金額由 `scripts/interior/guide_numbers.mjs` 用同一套公式寫進 `src/data/interior_numbers.json`；`npm run build` 會先 `--check`，不一致就不部署。
+- 工具首頁由 `astro.config.mjs` 的 `customPages` 加進網站地圖。頁尾連結在 `site.js` 的 `GUIDE_LINKS`、`SITE_LINKS`；品牌中心資料在 `src/data/brand-registry.json`。
+- 首頁速度：`maps.js`（材質紋理）從 `materials.js` 拆出，首頁不再載入 3D 引擎；使用者開始操作或停留 6 秒才在背景準備。標題字型拆成兩檔，首頁標題換字後重跑 `scripts/interior/font_split.py`。
+
 ## 測試（本機 `public/` 開 8766）
 - `ui66.cjs nav|navm|reload|health|scale|gap`，其餘 `ui.cjs`、`ui6.cjs`、`ui65.cjs` 同前；一次最多 4 組，否則軟體 3D 會逾時。
 - `ui67.cjs race|five|fivem|cond|legacy`：階段二。
 - `ui68.cjs form|formm|find|invest|investm|share|pages`：階段三，要先在 `finance-lab/worker` 跑 `npx wrangler dev --env dev --local --port 8787`（`.dev.vars` 用測試值），網站另開 8811。服務端測試 `test/interior.e2e.mjs`。
+- `guides.cjs`（`SITE` 指向建置後的網站）：6 個獨立頁面、網站地圖、首頁預寫文字。`browsers.cjs chromium|firefox|webkit`：三種瀏覽器核心。
 - `live.cjs`：正式站的完整流程，由 `interior-postdeploy.yml` 執行。
 - `detect/twenty.cjs`：20 張測試圖，結果見 `plan-test-report.md`；`detect/dims.cjs`：尺寸文字。
 
