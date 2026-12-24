@@ -10,14 +10,13 @@ const data = slim();
     <label>收入模式<select name="id">{Object.entries(CATS).map(([k, v]) => <optgroup label={v}>{data.filter((d) => d.cat === k).map((d) => <option value={d.id}>{d.name}{d.scenario ? '' : '（無預設情境）'}</option>)}</optgroup>)}</select></label>
     <label>綜所稅邊際稅率<select name="m"><option value="0.05">5%</option><option value="0.12" selected>12%</option><option value="0.2">20%</option><option value="0.3">30%</option><option value="0.4">40%</option></select></label>
   </form>
-  <p id="note" class="muted"></p>
-  <form class="form" id="sc" style="margin-top:12px"></form>
-  <div class="kpis" id="out"></div>
+  <p id="note" class="muted" style="min-height:7em"></p>
+  <form class="form" id="sc" style="margin-top:12px;min-height:min(100vh,760px);align-content:start"></form>
+  <div class="kpis" id="out" style="min-height:260px"></div>
   <p class="muted">稅務為簡化估算：利息與事業所得 × 邊際稅率；股利採合併計稅（8.5% 可抵減、上限 8 萬）；房屋租金扣免稅額與必要費用率後 × 邊際稅率。補充保費以毛收入 × 2.11% 估。實際稅負以國稅局核定為準。</p>
-  <script type="application/json" id="pi-data" set:html={JSON.stringify(data)} />
   <script>
     import { metrics, fmtMoney, fmtPct, fmtYears } from '../../lib/pi-calc.mjs';
-    const data = JSON.parse(document.getElementById('pi-data')!.textContent!);
+    const data: any[] = await fetch('/passive-income/data/simulator.json').then((r) => r.json()); // 資料較大，另外載入
     const by = Object.fromEntries(data.map((d: any) => [d.id, d]));
     const top = document.getElementById('top') as HTMLFormElement, form = document.getElementById('sc') as HTMLFormElement;
     const out = document.getElementById('out')!, note = document.getElementById('note')!;
