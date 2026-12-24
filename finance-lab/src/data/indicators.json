@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-24T15:00:31+08:00",
+ "updated_at": "2026-12-24T18:01:22+08:00",
  "items": [
   {
    "id": "fed_target",
@@ -130,7 +130,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-24T15:00:02+08:00",
+   "fetched_at": "2026-12-24T18:01:01+08:00",
    "revisions": [],
    "stale": false
   },
@@ -218,7 +218,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-24T15:00:04+08:00",
+   "fetched_at": "2026-12-24T18:01:02+08:00",
    "revisions": [],
    "stale": false
   },
@@ -382,7 +382,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-24T15:00:04+08:00",
+   "fetched_at": "2026-12-24T18:01:02+08:00",
    "revisions": [],
    "stale": false
   },
@@ -546,7 +546,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-24T15:00:04+08:00",
+   "fetched_at": "2026-12-24T18:01:02+08:00",
    "revisions": [],
    "stale": false
   },
@@ -710,7 +710,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-24T15:00:04+08:00",
+   "fetched_at": "2026-12-24T18:01:02+08:00",
    "revisions": [],
    "stale": false
   },
@@ -874,7 +874,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-24T15:00:04+08:00",
+   "fetched_at": "2026-12-24T18:01:02+08:00",
    "revisions": [],
    "stale": false
   },
@@ -1040,7 +1040,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-24T15:00:04+08:00",
+   "fetched_at": "2026-12-24T18:01:02+08:00",
    "revisions": [],
    "stale": false
   },
@@ -1204,7 +1204,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-24T15:00:17+08:00",
+   "fetched_at": "2026-12-24T18:01:10+08:00",
    "revisions": [],
    "stale": false
   },
@@ -1383,7 +1383,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-24T15:00:20+08:00",
+   "fetched_at": "2026-12-24T18:01:13+08:00",
    "revisions": [],
    "stale": false
   },
@@ -1547,7 +1547,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-24T15:00:22+08:00",
+   "fetched_at": "2026-12-24T18:01:15+08:00",
    "revisions": [],
    "stale": false
   },
@@ -1563,8 +1563,8 @@
    "release": "每個台北外匯市場營業日收盤後更新",
    "series_code": "央行 OpenData FTDOpenData_Day（備援 FRED DEXTAUS）",
    "source_url": "https://data.gov.tw/dataset/7232",
-   "value": 33.096,
-   "period": "2026-12-23",
+   "value": 33.043,
+   "period": "2026-12-24",
    "history": [
     {
      "date": "2024-01-31",
@@ -1707,12 +1707,12 @@
      "v": 32.946
     },
     {
-     "date": "2026-12-23",
-     "v": 33.096
+     "date": "2026-12-24",
+     "v": 33.043
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-24T15:00:25+08:00",
+   "fetched_at": "2026-12-24T18:01:17+08:00",
    "revisions": [],
    "stale": false
   },
@@ -1879,7 +1879,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-24T15:00:25+08:00",
+   "fetched_at": "2026-12-24T18:01:17+08:00",
    "revisions": [],
    "stale": false
   },
@@ -2046,7 +2046,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-24T15:00:25+08:00",
+   "fetched_at": "2026-12-24T18:01:17+08:00",
    "revisions": [],
    "stale": false
   },
@@ -2213,7 +2213,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-24T15:00:25+08:00",
+   "fetched_at": "2026-12-24T18:01:17+08:00",
    "revisions": [],
    "stale": false
   },
@@ -2379,7 +2379,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-24T15:00:25+08:00",
+   "fetched_at": "2026-12-24T18:01:17+08:00",
    "revisions": [],
    "stale": false
   },
@@ -2545,7 +2545,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-24T15:00:25+08:00",
+   "fetched_at": "2026-12-24T18:01:17+08:00",
    "revisions": [],
    "stale": false
   },
@@ -2711,7 +2711,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-24T15:00:25+08:00",
+   "fetched_at": "2026-12-24T18:01:17+08:00",
    "revisions": [],
    "stale": false
   },
@@ -2783,7 +2783,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-24T15:00:25+08:00",
+   "fetched_at": "2026-12-24T18:01:17+08:00",
    "revisions": [],
    "stale": false
   },
@@ -2950,7 +2950,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-24T15:00:25+08:00",
+   "fetched_at": "2026-12-24T18:01:17+08:00",
    "revisions": [],
    "stale": false
   },
@@ -3116,7 +3116,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-24T15:00:27+08:00",
+   "fetched_at": "2026-12-24T18:01:18+08:00",
    "revisions": [],
    "stale": false
   },
@@ -3282,7 +3282,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-24T15:00:28+08:00",
+   "fetched_at": "2026-12-24T18:01:20+08:00",
    "revisions": [],
    "stale": false
   },
@@ -3448,7 +3448,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-24T15:00:29+08:00",
+   "fetched_at": "2026-12-24T18:01:21+08:00",
    "revisions": [],
    "stale": false
   },
@@ -3614,7 +3614,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-24T15:00:31+08:00",
+   "fetched_at": "2026-12-24T18:01:22+08:00",
    "revisions": [],
    "stale": false
   }

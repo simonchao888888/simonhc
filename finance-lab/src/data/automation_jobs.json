@@ -1,32 +1,5 @@
 [
  {
-  "at": "2026-12-11T19:03:35+08:00",
-  "stage": "events",
-  "day": "2026-12-11",
-  "ok": true,
-  "results": {
-   "events": {
-    "green": 0,
-    "yellow": 0,
-    "red": 0,
-    "ai": 0
-   },
-   "media": {
-    "events": 69,
-    "themes": {
-     "policy": 45,
-     "banking": 14,
-     "insurance": 1,
-     "tech": 1,
-     "stocks": 4,
-     "bonds": 2,
-     "realestate": 2
-    },
-    "changed": false
-   }
-  }
- },
- {
   "at": "2026-12-11T19:44:41+08:00",
   "stage": "indicators",
   "day": "2026-12-11",
@@ -4466,6 +4439,53 @@
      "tech": 1
     },
     "changed": true
+   }
+  }
+ },
+ {
+  "at": "2026-12-24T18:01:49+08:00",
+  "stage": "daily",
+  "day": "2026-12-24",
+  "ok": true,
+  "results": {
+   "indicators": {
+    "ok": 23,
+    "bad": 0
+   },
+   "events": {
+    "green": 0,
+    "yellow": 0,
+    "red": 0,
+    "ai": 0,
+    "backfill": 0
+   },
+   "calendar": {
+    "pending": 0,
+    "added": 0
+   },
+   "media": {
+    "events": 105,
+    "themes": {
+     "policy": 69,
+     "realestate": 3,
+     "banking": 21,
+     "insurance": 2,
+     "bonds": 3,
+     "stocks": 6,
+     "tech": 1
+    },
+    "changed": false
+   },
+   "newsletter": {
+    "number": 13,
+    "mode": "daily",
+    "subject": "Simon 金融早報 第 13 期：115年11月消費者貸款及建築貸款餘額統計表"
+   },
+   "precheck": {
+    "at": "2026-12-24T18:01:49+08:00",
+    "ok": true,
+    "errors": [],
+    "links": 11
    }
   }
  }
