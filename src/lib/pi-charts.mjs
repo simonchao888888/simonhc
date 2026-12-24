@@ -107,18 +107,19 @@ export function heatmap(rows, cols, values, { label = '熱力圖', fmt = fmtMone
 }
 
 /** 水平長條：items [{label, value, color, note}]；refs [{value, label}] 參考線；支援負值 */
-export function hbars(items, { label = '水平長條圖', fmt = (v) => fmtPct(v), refs = [] } = {}) {
-  const LW = 168, W = 680, BH = 20, GAP = 12, H = items.length * (BH + GAP) + 34;
+export function hbars(items, { label = '水平長條圖', fmt = (v) => fmtPct(v), refs = [], compact = false } = {}) {
+  const LW = compact ? 100 : 168, W = compact ? 310 : 680, CH = compact ? 7 : 11, // compact：手機寬度用，字不會被縮小
+    BH = 20, GAP = 12, H = items.length * (BH + GAP) + 34;
   const vals = items.map((i) => i.value).concat(refs.map((r) => r.value), [0]);
   const tk = ticks(Math.min(...vals), Math.max(...vals)); const lo = tk[0], hi = tk[tk.length - 1] || 1;
   const sx = (v) => LW + ((W - LW - 70) * (v - lo)) / (hi - lo || 1);
   let body = items.some((i) => i.eaten > 0) ? '<defs><pattern id="eaten" width="8" height="8" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#F3D2A2"/><rect width="4" height="8" fill="#C77700"/></pattern></defs>' : '';
-  for (const v of tk) body += `<line x1="${sx(v)}" x2="${sx(v)}" y1="4" y2="${H - 24}" stroke="${v === 0 ? '#9AA6AD' : GRID}"/>` + t(sx(v), H - 8, fmt(v), 'text-anchor="middle" font-size="11.5"');
+  for (const [ti, v] of tk.entries()) body += `<line x1="${sx(v)}" x2="${sx(v)}" y1="4" y2="${H - 24}" stroke="${v === 0 ? '#9AA6AD' : GRID}"/>` + (compact && ti % 2 ? '' : t(sx(v), H - 8, fmt(v), 'text-anchor="middle" font-size="11.5"'));
   for (const r of refs) body += `<line x1="${sx(r.value)}" x2="${sx(r.value)}" y1="4" y2="${H - 24}" stroke="${SUB}" stroke-dasharray="4 4"/>`;
   items.forEach((it, i) => {
     const y = 8 + i * (BH + GAP), x0 = sx(Math.min(0, it.value)), w = Math.abs(sx(it.value) - sx(0));
     const tip = `${it.label}：${fmt(it.value)}${it.note ? '（' + it.note + '）' : ''}`;
-    body += t(LW - 10, y + BH / 2 + 5, it.label.length > 11 ? it.label.slice(0, 11) + '…' : it.label, `text-anchor="end" font-size="13" fill="${INK}"`);
+    body += t(LW - 10, y + BH / 2 + 5, it.label.length > CH ? it.label.slice(0, CH) + '…' : it.label, `text-anchor="end" font-size="13" fill="${INK}"`);
     body += `<rect x="${x0.toFixed(1)}" y="${y}" width="${Math.max(2, w).toFixed(1)}" height="${BH}" rx="3" fill="${it.color || (it.value < 0 ? NEG : NAVY)}" data-tip="${esc(tip)}"><title>${esc(tip)}</title></rect>`;
     if (it.eaten > 0 && it.value > 0) { const ew = Math.min(w, w * it.eaten / it.value); body += `<rect x="${(x0 + w - ew).toFixed(1)}" y="${y}" width="${ew.toFixed(1)}" height="${BH}" fill="url(#eaten)" pointer-events="none"/>`; } // 被近一年跌價吃掉的部分
     body += t((it.value >= 0 ? sx(it.value) + 6 : sx(0) + 6).toFixed(1), y + BH / 2 + 5, fmt(it.value), `font-size="12.5" fill="${INK}" font-weight="600"`);

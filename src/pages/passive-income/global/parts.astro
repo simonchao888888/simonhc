@@ -1,0 +1,17 @@
+---
+// 國際案例頁按需要載入的片段（不是獨立頁面、不收錄、不進網站地圖）
+import PiGlobalCase from '../../../components/PiGlobalCase.astro';
+import { globalCases, globalDb, candidates } from '../../../lib/pi';
+const mtypes = [...new Set(globalCases.flatMap((g) => g.metrics.map((m: any) => m.metric_type)))];
+const byType = mtypes.map((t) => [t, globalCases.flatMap((g) => g.metrics.filter((m: any) => m.metric_type === t).map((m: any) => ({ g, m })))]).filter(([, l]: any) => l.length) as [string, any[]][];
+const candName = Object.fromEntries(candidates.map((c) => [c.id, c.name]));
+const log = Object.entries(globalDb.search_log as Record<string, any>);
+---
+<html lang="zh-Hant-TW"><head><meta charset="utf-8" /><title>國際案例資料片段</title><meta name="robots" content="noindex" /></head><body>
+<div id="rest">{globalCases.slice(20).map((g) => <PiGlobalCase g={g} showEntry />)}</div>
+{byType.map(([t, list]) => <div id={`t-${t}`}><div class="tscroll"><table class="tbl"><caption>{globalDb.metric_types[t]}（{t}）</caption>
+        <thead><tr><th scope="col">國家</th><th scope="col">收入模式</th><th scope="col">案例</th><th scope="col">數值</th><th scope="col">計算基礎</th><th scope="col">期間</th><th scope="col">證據</th></tr></thead>
+        <tbody>{list.map(({ g, m }: any) => <tr><td>{g.flag} {g.country_name}</td><td>{candName[g.entry_id]}</td><td>{g.operator_name}</td><td class="num">{m.value}%</td><td class="caption">{m.numerator} ÷ {m.denominator}{m.note ? `（${m.note}）` : ''}</td><td>{m.period}</td><td>{g.evidence_type}</td></tr>)}</tbody></table></div></div>)}
+<div id="log"><div class="tscroll"><table class="tbl"><thead><tr><th scope="col">收入模式</th><th scope="col">已搜尋市場</th><th scope="col">搜尋關鍵字</th><th scope="col">日期</th></tr></thead>
+        <tbody>{log.map(([k, l]) => <tr><td>{candName[k]}</td><td>{l.markets.map((m: string) => globalDb.countries[m]?.name ?? m).join('、')}</td><td class="caption">{l.queries.join('／')}</td><td>{l.date}</td></tr>)}</tbody></table></div></div>
+</body></html>

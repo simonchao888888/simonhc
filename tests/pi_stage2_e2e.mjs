@@ -46,6 +46,12 @@ if (!/localhost/.test(ORIGIN)) { // 正式站：名單服務要活著、能收�
 }
 await p.goto(BASE + 'sources/'); await p.fill('#sq', '國稅局'); await p.waitForTimeout(200); check(await p.locator('#st tbody tr').count() > 0, '來源頁可以搜尋');
 await p.goto(BASE + 'global/'); await p.selectOption('[data-f=country]', { index: 1 }); await p.waitForTimeout(300); check(/符合 \d+ 筆/.test(await p.textContent('[data-count]')) && await p.locator('.gcase:visible').count() > 0, '國際案例可以篩選');
+await p.selectOption('[data-f=country]', ''); await p.waitForTimeout(200); check(await p.locator('.gcase:visible').count() === 20, '取消篩選後回到 20 筆');
+await p.locator('.gfold summary').first().click(); await p.waitForTimeout(400); check(await p.locator('.gfold table').first().isVisible(), '國際比較表可以展開');
+await p.goto(BASE + 'sources/'); await p.click('#sm'); await p.waitForTimeout(500); check(await p.locator('#st tbody tr').count() === 140, '來源頁可以顯示更多');
+await p.goto(BASE + 'simulator/?id=twd-deposit'); await p.waitForTimeout(600); check((await p.textContent('#out')).includes('1.8 萬'), '模擬器載入研究情境');
+await m.goto(BASE + 'guide/full/'); check(await m.evaluate(() => document.documentElement.scrollWidth <= innerWidth), '手冊完整版手機沒有橫向溢出');
+await m.goto(BASE + 'million/'); await m.waitForTimeout(300); check(await m.$eval('#mchart svg', (x) => 12.5 * x.getBoundingClientRect().width / x.viewBox.baseVal.width >= 11), '百萬本金圖在手機上字夠大');
 for (const u of ['fcn/', 'simulator/', 'insights/', 'landlord/', 'fire/', 'goal/', 'scale/', 'high-dividend-etf/']) for (const w of [390, 768, 1024, 1280, 1600]) {
   await p.setViewportSize({ width: w, height: 900 }); await p.goto(BASE + u); await p.waitForTimeout(120);
   const bad = await p.$$eval('.kpis,.corem,.std4,.stats', (gs) => gs.filter((g) => g.offsetHeight && getComputedStyle(g).backgroundColor !== 'rgba(0, 0, 0, 0)' && getComputedStyle(g).backgroundColor !== 'rgb(255, 255, 255)').filter((g) => { const a = g.clientWidth * g.clientHeight, c = [...g.children].reduce((s, x) => s + x.offsetWidth * x.offsetHeight, 0); return 1 - c / a > 0.05; }).length);

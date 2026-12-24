@@ -2,7 +2,7 @@
 // 建置前執行（package.json 的 build 會先跑這支）：任何一項不一致就停止建置，部署也就不會發生。
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { metrics, perMillion, scaleToCapital, cashMinCapital, ownPreset, OWN_CALC, CALCS, SAVINGS_DEDUCTION, DEFAULT_MARGINAL, sensitivity, costTotals } from '../src/lib/pi-calc.mjs';
+import { BENCHMARK, metrics, perMillion, scaleToCapital, cashMinCapital, ownPreset, OWN_CALC, CALCS, SAVINGS_DEDUCTION, DEFAULT_MARGINAL, sensitivity, costTotals } from '../src/lib/pi-calc.mjs';
 import { isFinQuery } from '../src/lib/pi-search.mjs';
 const rd = (p) => JSON.parse(fs.readFileSync(new URL(p, import.meta.url)));
 const entries = rd('../src/data/passive_income/entries.json');
@@ -85,6 +85,29 @@ for (const x of market.items) {
   const p1 = x.value.match(/(\d+(?:\.\d+)?)\s*%/), p2 = f.v.replace(/,/g, '').match(/(\d+(?:\.\d+)?)\s*%/);
   for (const n of x.value.replace(/,/g, '').match(/\d+(?:\.\d+)?/g) || []) check(f.v.replace(/,/g, '').includes(n), `行情 ${x.id} 的 ${n} 不在研究頁事實中`);
   if (p1 && p2) check(p1[1] === p2[1], `行情 ${x.id} ${p1[1]}% 與研究頁 ${p2[1]}% 不一致`);
+}
+
+// E2. 情境收入都要能由算式重算；和行情頁共用的數字要相同
+for (const e of entries) {
+  const sc = e.scenario; if (!sc) continue;
+  if (sc.anchored) check(sc.grossCalc?.length > 0, `${e.id}：有市場數據錨定的試算沒有收入算式`);
+  if (sc.grossCalc?.length) { const g = sc.grossCalc.reduce((a, [, x]) => a * x, 1); check(Math.abs(g - sc.gross) <= Math.max(1, sc.gross * 0.001), `${e.id}：收入 ${sc.gross} 與算式 ${Math.round(g)} 不符`); }
+}
+{
+  const has = (id, x) => E[id].scenario.grossCalc.some(([, v]) => Math.abs(v - x) < 1e-9), mk = (id) => market.items.find((m) => m.id === id);
+  check(has('twd-deposit', BENCHMARK.rate) && has('twd-deposit', mk('bot-1y').num / 100), '定存試算、比較基準與行情頁的臺銀利率不同');
+  check(has('parking-space', mk('hc-park-rent').num), '車位試算與行情頁月租不同');
+  check(has('whole-unit-rental', Number(mk('hc-rent-unit').value.match(/每坪 (\d+) 元/)[1])), '整層出租試算與行情頁每坪月租不同');
+}
+// E3. 任何研究頁提到「臺銀一年期定存」都要和比較基準相同（寫明舊利率、機動、數位帳戶或大額的除外）
+for (const e of entries) for (const [f, v] of Object.entries(e)) {
+  if (f === 'changes') continue;
+  const s = JSON.stringify(v);
+  for (const m of s.matchAll(/(?:臺銀|台銀|臺灣銀行|台灣銀行)[^。；"]{0,30}?(\d\.\d{2,3})%/g)) {
+    if (!/一年/.test(m[0])) continue;
+    const near = s.slice(Math.max(0, m.index - 40), m.index + m[0].length + 24);
+    if (Number(m[1]) !== BENCHMARK.rate * 100 && !/升息前|原本|由 1|舊|機動|大額|500 萬|美元|數位帳戶/.test(near)) check(false, `${e.id}.${f}：臺銀一年期定存寫 ${m[1]}%，比較基準是 ${BENCHMARK.text}`);
+  }
 }
 
 // O. 沒有成本的模式，成本敏感度沒有意義（研究頁不顯示）：確認至少這些頁的成本合計為 0
