@@ -2423,8 +2423,17 @@ let waveJob = 0;
 async function loadWaves() { if (innerWidth < 1024) return; const job = ++waveJob; for (const c of clips) { if (job !== waveJob) return; if (!audioCache.has(c.url)) { try { await decode16k(c); } catch (e) {} } drawWave(); } }
 // 手機：點目前分頁或把手可收合工具面板，預覽變大
 $('#panel').insertAdjacentHTML('afterbegin', '<button class="panel-handle" id="panelHandle" aria-label="收合或展開工具面板"></button>');
-$('#panelHandle').addEventListener('click', () => { $('.app').classList.toggle('collapsed'); setTimeout(fitCanvasCss, 220); });
-$('#tabs').addEventListener('click', (e) => { const b = e.target.closest('.tab'); if (!b || innerWidth >= 1024) return; if (b.dataset.t === tab && !$('.app').classList.contains('collapsed') && b.dataset.wasOn) { $('.app').classList.add('collapsed'); setTimeout(fitCanvasCss, 220); } else if ($('.app').classList.contains('collapsed')) { $('.app').classList.remove('collapsed'); setTimeout(fitCanvasCss, 220); } document.querySelectorAll('.tab').forEach((x) => { x.dataset.wasOn = x === b ? '1' : ''; }); }, true);
+/* 面板三種高度：收合、一般、拉高（tall）；點把手切換收合，上下拖把手換高度。「放大」只留預覽和播放列 */
+const setPanel = (m) => { const c = $('.app').classList; c.toggle('collapsed', m === 'min'); c.toggle('tall', m === 'max'); $('#tplAll').textContent = m === 'max' ? '收起' : '展開全部'; setTimeout(fitCanvasCss, 220); };
+const panelNow = () => { const c = $('.app').classList; return c.contains('collapsed') ? 'min' : c.contains('tall') ? 'max' : 'mid'; };
+{ const h = $('#panelHandle'); let y0 = null, moved = false;
+  h.addEventListener('pointerdown', (e) => { y0 = e.clientY; moved = false; try { h.setPointerCapture(e.pointerId); } catch (x) {} });
+  h.addEventListener('pointermove', (e) => { if (y0 === null || moved) return; const d = e.clientY - y0; if (Math.abs(d) < 24) return; moved = true; const o = ['min', 'mid', 'max']; setPanel(o[clamp(o.indexOf(panelNow()) + (d < 0 ? 1 : -1), 0, 2)]); });
+  for (const n of ['pointerup', 'pointercancel']) h.addEventListener(n, () => { y0 = null; });
+  h.addEventListener('click', () => { if (moved) { moved = false; return; } setPanel(panelNow() === 'min' ? 'mid' : 'min'); });
+  $('#sizeBtn').addEventListener('click', () => { const on = $('.app').classList.toggle('big'); $('#sizeBtn').textContent = on ? '縮小' : '放大'; $('#sizeBtn').setAttribute('aria-pressed', on); fitCanvasCss(); });
+  $('#tplAll').addEventListener('click', () => { setPanel(panelNow() === 'max' ? 'mid' : 'max'); $('#panel').scrollTop = 0; }); }
+$('#tabs').addEventListener('click', (e) => { const b = e.target.closest('.tab'); if (!b || innerWidth >= 1024) return; if (b.dataset.t === tab && !$('.app').classList.contains('collapsed') && b.dataset.wasOn) { $('.app').classList.add('collapsed'); $('.app').classList.remove('tall'); $('#tplAll').textContent = '展開全部'; setTimeout(fitCanvasCss, 220); } else if ($('.app').classList.contains('collapsed')) { $('.app').classList.remove('collapsed'); setTimeout(fitCanvasCss, 220); } document.querySelectorAll('.tab').forEach((x) => { x.dataset.wasOn = x === b ? '1' : ''; }); }, true);
 // 最近的專案
 $('#recent').addEventListener('click', async (e) => {
   e.stopPropagation(); const b = e.target.closest('button'); if (!b) return; const id = b.closest('.rc').dataset.id;
