@@ -19,7 +19,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 
 def modules(only=None):
     out = []
-    for f in sorted(glob.glob(os.path.join(HERE, 'p_*.py'))):
+    for f in sorted(glob.glob(os.path.join(HERE, 'p_*.py')), key=lambda f: int(os.path.basename(f)[2:-3])):  # 依編號排序，p_100 要排在 p_99 之後
         n = os.path.basename(f)[:-3]
         if only is None or n == only:
             out.append((n, importlib.import_module('patches.' + n)))
