@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-24T07:47:46+08:00",
+ "generated_at": "2026-12-24T10:20:53+08:00",
  "data_as_of": "2026-12-24",
- "version": "b9d15513e54b",
+ "version": "3ed38914ab5e",
  "inputs": {
   "official_rows": 1463,
-  "news_items": 1394,
+  "news_items": 1479,
   "registry_events": 306
  },
  "merged_pairs": [
@@ -167,6 +167,30 @@
   [
    "nfan-3532",
    "tw-2018-02-anle-leli2-community-co"
+  ],
+  [
+   "nfan-19400",
+   "tw-2025-08-zhongli-home-fire-five"
+  ],
+  [
+   "nfan-22246",
+   "tw-2026-11-luzhu-dazhu-house-fire"
+  ],
+  [
+   "nfan-20456",
+   "tw-2026-02-fengshan-baotai-house-fire"
+  ],
+  [
+   "nfan-22188",
+   "tw-2026-10-xinwu-xinwen-tin-house-fire"
+  ],
+  [
+   "nfan-19188",
+   "tw-2025-07-taiping-shop-home-fire"
+  ],
+  [
+   "nfan-3410",
+   "tw-2018-01-taichung-huamei-rental-co"
   ]
  ],
  "merge_pending": 0,
@@ -182,7 +206,7 @@
    "獨立新聞來源不足 2 家，B 降為 C"
   ]
  },
- "published": 3118,
+ "published": 3197,
  "review_queue": 5,
  "review_reasons": [
   "nfa-H22L09Q1: 未核准事件不得進入公開資料",
@@ -216,6 +240,7 @@
   "高雄市"
  ],
  "years": [
+  1983,
   1990,
   1991,
   1993,
@@ -224,6 +249,7 @@
   1997,
   1998,
   1999,
+  2000,
   2001,
   2002,
   2003,
@@ -310,13 +336,13 @@
   "司法資料：待授權確認"
  ],
  "totals": {
-  "events": 3118,
-  "verified": 2786,
+  "events": 3197,
+  "verified": 2870,
   "A": 1767,
-  "B": 1019,
-  "C": 332,
+  "B": 1103,
+  "C": 327,
   "official": 1461,
-  "news": 2210,
+  "news": 2301,
   "registry": 306,
   "judicial": 0,
   "deaths_official": 1955,
@@ -324,14 +350,14 @@
   "counties": 22,
   "districts_with_events": 317,
   "districts": 368,
-  "located_road": 2267,
+  "located_road": 2308,
   "located_address": 306,
-  "new_this_month": 3118,
+  "new_this_month": 3197,
   "month": "2026-12",
-  "merged": 40,
-  "view_residential": 2200,
-  "view_unknown_use": 608,
-  "view_non_residential": 310,
+  "merged": 46,
+  "view_residential": 2275,
+  "view_unknown_use": 607,
+  "view_non_residential": 315,
   "judicial_cases": 0
  }
 }

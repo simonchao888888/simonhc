@@ -704,5 +704,105 @@
   },
   "action": "merged",
   "basis": "auto：兩邊路名相符、日期相差 ≤1 天、類型相容、候選唯一"
+ },
+ {
+  "news_id": "tw-2025-08-zhongli-home-fire-five",
+  "official_id": "nfan-19400",
+  "features": {
+   "date_diff": 0,
+   "road": null,
+   "district": true,
+   "deaths": false,
+   "news_deaths": 1,
+   "official_deaths": 5,
+   "n_candidates": 1,
+   "verdict": "needs_review"
+  },
+  "action": "merged",
+  "basis": "人工核准：同一天（2025-08-31）清晨、同在桃園市中壢區龍安街、都是 5 人死亡；公告類型為住宅火災，公視與 ETtoday 都寫龍安街一處民宅。死者含未成年人，新聞紀錄只標到行政區。",
+  "reviewed_by": "Claude（依來源文字複核，待業主確認）",
+  "reviewed_at": "2026-12-24"
+ },
+ {
+  "news_id": "tw-2026-11-luzhu-dazhu-house-fire",
+  "official_id": "nfan-22246",
+  "features": {
+   "date_diff": 0,
+   "road": true,
+   "district": true,
+   "deaths": true,
+   "news_deaths": 1,
+   "official_deaths": 1,
+   "n_candidates": 1,
+   "verdict": "auto_merge"
+  },
+  "action": "merged",
+  "basis": "auto：兩邊路名相符、日期相差 ≤1 天、類型相容、候選唯一"
+ },
+ {
+  "news_id": "tw-2026-02-fengshan-baotai-house-fire",
+  "official_id": "nfan-20456",
+  "features": {
+   "date_diff": 0,
+   "road": true,
+   "district": true,
+   "deaths": true,
+   "news_deaths": 1,
+   "official_deaths": 1,
+   "n_candidates": 1,
+   "verdict": "auto_merge"
+  },
+  "action": "merged",
+  "basis": "auto：兩邊路名相符、日期相差 ≤1 天、類型相容、候選唯一"
+ },
+ {
+  "news_id": "tw-2026-10-xinwu-xinwen-tin-house-fire",
+  "official_id": "nfan-22188",
+  "features": {
+   "date_diff": 0,
+   "road": true,
+   "district": true,
+   "deaths": null,
+   "news_deaths": null,
+   "official_deaths": 1,
+   "n_candidates": 1,
+   "verdict": "auto_merge"
+  },
+  "action": "merged",
+  "basis": "auto：兩邊路名相符、日期相差 ≤1 天、類型相容、候選唯一"
+ },
+ {
+  "news_id": "tw-2025-07-taiping-shop-home-fire",
+  "official_id": "nfan-19188",
+  "features": {
+   "date_diff": 0,
+   "road": null,
+   "district": true,
+   "deaths": true,
+   "news_deaths": 2,
+   "official_deaths": 2,
+   "n_candidates": 1,
+   "verdict": "needs_review"
+  },
+  "action": "merged",
+  "basis": "人工核准：日期同為 2025-07-31、地點同為台中市太平區中興路（ETtoday、壹蘋、中時寫中興路）、死亡人數同為 2 人；公告類型寫店面火災，TVBS 寫是牛肉麵店兼民宅。",
+  "reviewed_by": "Claude（依來源文字複核，待業主確認）",
+  "reviewed_at": "2026-12-24"
+ },
+ {
+  "news_id": "tw-2018-01-taichung-huamei-rental-co",
+  "official_id": "nfan-3410",
+  "features": {
+   "date_diff": 0,
+   "road": true,
+   "district": true,
+   "deaths": true,
+   "news_deaths": 2,
+   "official_deaths": 2,
+   "n_candidates": 1,
+   "verdict": "auto_merge"
+  },
+  "action": "merged",
+  "basis": "auto：兩邊路名相符、日期相差 ≤1 天、類型相容、候選唯一"
  }
 ]

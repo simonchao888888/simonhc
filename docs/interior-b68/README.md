@@ -1,4 +1,4 @@
-# Simon HC Interior Studio B6.9（95 分優化，分四階段上線）
+# Simon HC Interior Studio B7.1（95 分優化，分四階段上線；B7.0、B7.1 為獨立審查後的修正）
 
 沒寫到的部分沿用 `docs/interior-b65/README.md`。
 
@@ -33,6 +33,16 @@
 - 6 個獨立頁面：內容 `src/data/interior_guides.mjs`、版型 `src/pages/interior/[slug].astro`、分享圖 `scripts/interior/guide_og.cjs`。金額由 `scripts/interior/guide_numbers.mjs` 用同一套公式寫進 `src/data/interior_numbers.json`；`npm run build` 會先 `--check`，不一致就不部署。
 - 工具首頁由 `astro.config.mjs` 的 `customPages` 加進網站地圖。頁尾連結在 `site.js` 的 `GUIDE_LINKS`、`SITE_LINKS`；品牌中心資料在 `src/data/brand-registry.json`。
 - 首頁速度：`maps.js`（材質紋理）從 `materials.js` 拆出，首頁不再載入 3D 引擎；使用者開始操作或停留 6 秒才在背景準備。標題字型拆成兩檔，首頁標題換字後重跑 `scripts/interior/font_split.py`。
+
+## B7.0：獨立審查後的修正
+- 換版：`deploy.yml` 會多留最近兩版的 `interior/bNN`，暫存的舊首頁才不會讀不到檔案而整頁空白。
+- 前後比較的起點是模擬老屋：專案設成「新成屋」時，比較面板與 PDF 的前後比較改用老屋單價（`renoB()`），並寫明和預算頁的差別。
+- 比較畫面重新整理會還原左右狀態（`P.left`、`P.right`），左右不會相同。
+- 「不含」清單全部列出，不再只取前 5 項；中古屋行情標明參考的是「老屋翻新」。
+- PDF 疊一層看不見的文字（`rec()`），可以搜尋、複製，Email、網址、QR code 可以點。
+- 材質只能加在 `tex.js` 的 `MATS`，否則背景計算程式會停掉（`mats.mjs` 檢查）。
+- B7.1：「轉售」「老屋活化」兩種用途在新成屋專案會改用中古屋／老屋單價（`PURPOSE.cond`，原屋況存在 `budget.cond0`，換用途或復原會還原）；方案卡列出屋況與不含項目；健檢面積與平面圖共用 `areaRows()`。
+- 測試：`ui70.cjs cmp|cmpm|note|flip|pdf|dimm`、`mats.mjs`。
 
 ## 測試（本機 `public/` 開 8766）
 - `ui66.cjs nav|navm|reload|health|scale|gap`，其餘 `ui.cjs`、`ui6.cjs`、`ui65.cjs` 同前；一次最多 4 組，否則軟體 3D 會逾時。
