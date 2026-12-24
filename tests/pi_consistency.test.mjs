@@ -96,6 +96,11 @@ for (const e of entries) {
 {
   const has = (id, x) => E[id].scenario.grossCalc.some(([, v]) => Math.abs(v - x) < 1e-9), mk = (id) => market.items.find((m) => m.id === id);
   check(has('twd-deposit', BENCHMARK.rate) && has('twd-deposit', mk('bot-1y').num / 100), '定存試算、比較基準與行情頁的臺銀利率不同');
+  check(has('suite-subletting', mk('hc-rent-suite').num), '套房分租試算與行情頁月租不同');
+  check(has('rooftop-solar', mk('fit-115').num), '屋頂光電試算與行情頁躉購費率不同');
+  check(has('usd-deposit', mk('bot-usd-1y').num / 100), '美元定存試算與行情頁利率不同');
+  check(has('digital-savings', mk('richart-new').num / 100), '數位帳戶試算與行情頁利率不同');
+  check(has('shop-rental', Number(E['shop-rental'].facts.find((f) => f.k === mk('hc-shop').fact).v.match(/每坪 ([\d,]+) 元/)[1].replace(',', ''))), '店面試算與研究頁每坪月租不同');
   check(has('parking-space', mk('hc-park-rent').num), '車位試算與行情頁月租不同');
   check(has('whole-unit-rental', Number(mk('hc-rent-unit').value.match(/每坪 (\d+) 元/)[1])), '整層出租試算與行情頁每坪月租不同');
 }

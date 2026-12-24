@@ -27,6 +27,8 @@ for (const w of [390, 768, 1024, 1280, 1920]) {
   await p.close();
 }
 const p = await b.newPage({ viewport: { width: 1280, height: 900 } }); p.on('pageerror', (e) => errs.push(e.message));
+// 資料另外載入的頁面，網路慢時也要等得到（最多 20 秒）；等不到就讓後面的檢查失敗
+const until = (fn) => p.waitForFunction(fn, null, { timeout: 20000 }).catch(() => {});
 await p.goto(BASE);
 const rows = await p.$$eval('.c5r', (r) => r.map((x) => x.textContent.replace(/\s+/g, ' ')));
 check(rows.length === 5 && rows.every((r) => /[\d,]+ 元/.test(r) && r.includes('最壞') && r.includes('時間')), '比較區 5 項都有現金流、最壞情況與時間');
@@ -44,12 +46,12 @@ if (!/localhost/.test(ORIGIN)) { // 正式站：名單服務要活著、能收�
   const j = await fetch('https://finance.simonhc.com/api/crm/status').then((r) => r.json()).catch((e) => ({ err: String(e) }));
   check(j.ok === true && j.lead_capture === true, `名單服務正常（寄信服務${j.email_ready ? '已開通' : '未開通'}，週報狀態 ${j.weekly ?? j.err}）`);
 }
-await p.goto(BASE + 'sources/'); await p.fill('#sq', '國稅局'); await p.waitForTimeout(200); check(await p.locator('#st tbody tr').count() > 0, '來源頁可以搜尋');
-await p.goto(BASE + 'global/'); await p.selectOption('[data-f=country]', { index: 1 }); await p.waitForTimeout(300); check(/符合 \d+ 筆/.test(await p.textContent('[data-count]')) && await p.locator('.gcase:visible').count() > 0, '國際案例可以篩選');
-await p.selectOption('[data-f=country]', ''); await p.waitForTimeout(200); check(await p.locator('.gcase:visible').count() === 20, '取消篩選後回到 20 筆');
-await p.locator('.gfold summary').first().click(); await p.waitForTimeout(400); check(await p.locator('.gfold table').first().isVisible(), '國際比較表可以展開');
-await p.goto(BASE + 'sources/'); await p.click('#sm'); await p.waitForTimeout(500); check(await p.locator('#st tbody tr').count() === 140, '來源頁可以顯示更多');
-await p.goto(BASE + 'simulator/?id=twd-deposit'); await p.waitForTimeout(600); check((await p.textContent('#out')).includes('1.8 萬'), '模擬器載入研究情境');
+await p.goto(BASE + 'sources/'); await p.fill('#sq', '國稅局'); await until(() => /符合 \d+ 筆/.test(document.querySelector('#sc').textContent)); check(await p.locator('#st tbody tr').count() > 0, '來源頁可以搜尋');
+await p.goto(BASE + 'global/'); await p.selectOption('[data-f=country]', { index: 1 }); await until(() => /符合 \d+ 筆/.test(document.querySelector('[data-count]').textContent)); check(/符合 \d+ 筆/.test(await p.textContent('[data-count]')) && await p.locator('.gcase:visible').count() > 0, '國際案例可以篩選');
+await p.selectOption('[data-f=country]', ''); await until(() => /顯示 20／/.test(document.querySelector('[data-count]').textContent)); check(await p.locator('.gcase:visible').count() === 20, '取消篩選後回到 20 筆');
+await p.locator('.gfold summary').first().click(); await until(() => document.querySelector('.gfold table')); check(await p.locator('.gfold table').first().isVisible(), '國際比較表可以展開');
+await p.goto(BASE + 'sources/'); await p.click('#sm'); await until(() => document.querySelectorAll('#st tbody tr').length > 40); check(await p.locator('#st tbody tr').count() === 140, '來源頁可以顯示更多');
+await p.goto(BASE + 'simulator/?id=twd-deposit'); await until(() => document.querySelector('#out').textContent.trim()); check((await p.textContent('#out')).includes('1.8 萬'), '模擬器載入研究情境');
 await m.goto(BASE + 'guide/full/'); check(await m.evaluate(() => document.documentElement.scrollWidth <= innerWidth), '手冊完整版手機沒有橫向溢出');
 await m.goto(BASE + 'million/'); await m.waitForTimeout(300); check(await m.$eval('#mchart svg', (x) => 12.5 * x.getBoundingClientRect().width / x.viewBox.baseVal.width >= 11), '百萬本金圖在手機上字夠大');
 for (const u of ['fcn/', 'simulator/', 'insights/', 'landlord/', 'fire/', 'goal/', 'scale/', 'high-dividend-etf/']) for (const w of [390, 768, 1024, 1280, 1600]) {
@@ -58,6 +60,12 @@ for (const u of ['fcn/', 'simulator/', 'insights/', 'landlord/', 'fire/', 'goal/
   if (bad) fails.push(`${u} 寬 ${w} 有 ${bad} 組指標卡留灰格`);
 }
 console.log('✓ 指標卡灰格掃描 8 頁 × 5 種寬度');
+{ // 手機圖標籤不能被切到（切掉「非」字會把高收益債看成投資等級債）；表格第一欄不能一字一行
+  await m.goto(BASE + 'million/'); await m.waitForSelector('#mchart svg');
+  check(await m.$eval('#mchart svg', (x) => { const l = x.getBoundingClientRect().left; return [...x.querySelectorAll('text')].every((t) => t.getBoundingClientRect().left >= l - 0.5); }), '百萬本金圖在手機上標籤沒有被切字');
+  for (const u of ['guide/', 'guide/full/', 'market/', 'high-dividend-etf/']) { await m.goto(BASE + u); check(await m.$$eval('.pi-tw table.t tr > :first-child', (c) => c.filter((x) => x.offsetWidth && x.colSpan === 1).every((x) => x.offsetWidth >= 60)), `${u} 手機表格第一欄夠寬`); }
+  await p.goto(BASE + 'compare/?ids=twd-deposit,reits'); await until(() => document.querySelector('main').textContent.includes('稅後淨現金流')); check((await p.textContent('main')).includes('稅後淨現金流'), '比較頁載入資料');
+}
 check(!errs.length, '沒有 JS 錯誤' + (errs[0] ? '：' + errs[0] : ''));
 await br.close();
 assert.deepEqual(fails, [], '\n' + fails.join('\n')); console.log('pi_stage2_e2e：全部通過');
