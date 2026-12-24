@@ -46,4 +46,13 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: npm i --no-save --no-audit --no-fund playwright && npx playwright install --with-deps ${{ matrix.browser }}
+      - if: inputs.only == 'browsers'
+        run: |
+          cd public && cat > interior/b69/texw.js <<'X'
+          import { compute, MATS } from './tex.js';
+          onmessage = (e) => { const { id, N } = e.data; if (!MATS[id]) { postMessage({ dbg: 'DBG got ' + typeof e.data + ' ' + JSON.stringify(e.data) + ' MATS ' + Object.keys(MATS).length + ' ' + e.constructor.name }); return; } const r = compute(id, N); postMessage({ id, N, C: r.C, D: r.D, O: r.O }, [r.C.buffer, r.D.buffer, r.O.buffer]); };
+          postMessage({ hello: 1 });
+          X
+          sed -i 's/w.onmessage = (e) => { if (e.data.hello)/w.onmessage = (e) => { if (e.data.dbg) { console.log(e.data.dbg, [...w.jobs].join()); return; } if (e.data.hello)/; s/w.onerror = () => dead(w)/w.onerror = (e) => { console.log("DBG onerror", e.message, e.filename, e.lineno, [...w.jobs].join()); dead(w); }/' interior/b69/maps.js
+          (python3 -m http.server 8811 >/dev/null 2>&1 &) ; sleep 1; echo BASE=http://localhost:8811/interior/index.html >> $GITHUB_ENV
       - run: DBG=${{ inputs.only == 'browsers' && '1' || '' }} HEADED=1 xvfb-run -a node tests/interior-b65/browsers.cjs ${{ matrix.browser }}
