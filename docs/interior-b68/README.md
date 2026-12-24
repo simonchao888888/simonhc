@@ -1,4 +1,4 @@
-# Simon HC Interior Studio B6.7（95 分優化，分四階段上線）
+# Simon HC Interior Studio B6.8（95 分優化，分四階段上線）
 
 沒寫到的部分沿用 `docs/interior-b65/README.md`。
 
@@ -18,10 +18,22 @@
 - 首頁案例、案例頁、工作室、預算頁、投資頁、PDF 用同一個函式；`ui67.cjs five` 會比對六處。
 - `ensure3D()`：同一戶載入中再進來會等同一次載入（`ui67.cjs race`）。
 
+## 階段三：把看完的人留下來
+- 站內表單 `lead.js`：必填稱呼、一種聯絡方式、縣市、想做什麼。同意與附上摘要都不預先勾選；摘要只有坪數、格局、風格、用途、屋況，沒有金額。平面圖不會送出（沒有做上傳圖檔，保存方式要先由 Simon 決定）。
+- 服務端 `finance-lab/worker/src/interior.js`：`POST /api/interior/lead`（編號 `SD-…` 與查詢碼）、`/mine`（查看或刪除自己的資料）、`/event`（匿名次數，白名單 6 種）、`GET /status`。聯絡資料加密；有設定 `ADMIN_ALERT_EMAIL` 才會寄通知信給 Simon，否則只在後台顯示。
+- 後台：與老屋再生研究所共用 `https://simonhc.com/old-house/#admin`，類型顯示「室內設計」。事件統計 `GET /api/admin/renewal/events?brand=interior`。
+- 服務入口三個（`site.js` 的 `SERVICES`）；`area`、`reply` 由 Simon 確認後才填，空白時表單會寫「尚未公布」。
+- `share.js`：在瀏覽器合成分享圖（畫面、坪數、風格、區間、含／不含、QR code），不產生公開網址。
+- PDF 最後一頁是下一步、聯絡方式與 QR code（內容固定，連到 `#/consult`；改網址要重新產生 `share.js` 的矩陣並實際掃描）。
+- 投資頁 `purpose.js` 的 `flow()`：租金、空置、持有成本、裝修費同一張圖，並列出還缺的欄位。
+- 真實案例版型：`#/real`，全部［待補］。
+
 ## 測試（本機 `public/` 開 8766）
 - `ui66.cjs nav|navm|reload|health|scale|gap`，其餘 `ui.cjs`、`ui6.cjs`、`ui65.cjs` 同前；一次最多 4 組，否則軟體 3D 會逾時。
 - `ui67.cjs race|five|fivem|cond|legacy`：階段二。
+- `ui68.cjs form|formm|find|invest|investm|share|pages`：階段三，要先在 `finance-lab/worker` 跑 `npx wrangler dev --env dev --local --port 8787`（`.dev.vars` 用測試值），網站另開 8811。服務端測試 `test/interior.e2e.mjs`。
+- `live.cjs`：正式站的完整流程，由 `interior-postdeploy.yml` 執行。
 - `detect/twenty.cjs`：20 張測試圖，結果見 `plan-test-report.md`；`detect/dims.cjs`：尺寸文字。
 
 ## 回復
-`public/interior/index.html` 改回載入 `b65/`（B6.5 檔案都在原處），或還原該次合併；B6.6 要從 git 歷史還原 `b66/`。`/interior-b65/` 是 B6.5 備份入口（noindex）。
+`public/interior/index.html` 改回載入 `b65/`（B6.5 檔案都在原處），或還原該次合併；B6.6、B6.7 要從 git 歷史還原 `b66/`、`b67/`。`/interior-b65/` 是 B6.5 備份入口（noindex）。

@@ -18,7 +18,7 @@ const arr = (v, n, m = 40) => (Array.isArray(v) ? v.slice(0, n).map((x) => s(x, 
 export const phoneOk = (p) => /^09\d{8}$/.test(p);
 const fromAddr = (env) => env.CRM_EMAIL_FROM || env.EMAIL_FROM;
 
-function newId(prefix) {
+export function newId(prefix) {
   const ymd = new Date(Date.now() + 8 * 3600e3).toISOString().slice(2, 10).replace(/-/g, '');
   const r = crypto.getRandomValues(new Uint8Array(4));
   return `${prefix}-${ymd}-${[...r].map((x) => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[x % 32]).join('')}`;
@@ -244,7 +244,7 @@ export async function renewalAdmin(req, env, path, user, audit) {
   }
   if (path === 'me') return L.json({ ok: true, role: user.role, can_export: can('owner'), can_edit: can('editor') });
   if (path === 'notify') return L.json({ ok: true, items: (await env.DB.prepare('SELECT * FROM renewal_notify ORDER BY id DESC LIMIT 500').all()).results });
-  if (path === 'events') return L.json({ ok: true, items: (await env.DB.prepare("SELECT event, source, SUM(n) n FROM lead_events WHERE brand_id=? AND day >= ? GROUP BY event, source").bind(BRAND, L.taipeiDate(new Date(Date.now() - 90 * 864e5))).all()).results });
+  if (path === 'events') return L.json({ ok: true, items: (await env.DB.prepare("SELECT event, source, SUM(n) n FROM lead_events WHERE brand_id=? AND day >= ? GROUP BY event, source").bind(new URL(req.url).searchParams.get('brand') === 'interior' ? 'interior' : BRAND, L.taipeiDate(new Date(Date.now() - 90 * 864e5))).all()).results });
   if (path === 'spend') {
     const month = L.taipeiDate().slice(0, 7);
     if (req.method === 'POST') {

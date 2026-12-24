@@ -4,6 +4,7 @@ import * as M from './email.js';
 import { STATEMENTS, SCHEMA_VERSION } from './schema.js';
 import { pipelinePlan, dispatchPipeline } from './scheduler.js';
 import { renewalApi, renewalAdmin } from './renewal.js';
+import { interiorApi } from './interior.js';
 import { crmApi, crmAdmin, cors, welcomeTick, weeklyTick, handleCrmEvent, crmMaintenance } from './crm.js';
 
 const CONSENT_VERSION = '2026-12-08';
@@ -552,6 +553,11 @@ function notReady(env, p) {
 
 async function api(req, env, p) {
   if (p.startsWith('/api/crm/')) return cors(req, env, await crmRoute(req, env, p));
+  if (p.startsWith('/api/interior/')) { // 智慧空間設計（前端在 simonhc.com/interior/）
+    if (req.method === 'OPTIONS') return cors(req, env, new Response(null, { status: 204 }));
+    await ensureSchema(env);
+    return cors(req, env, hasKeys(env) ? await interiorApi(req, env, p) : L.json({ ok: false, code: 'not_ready', error: '名單服務尚未完成設定，暫時無法送出。' }, 503));
+  }
   if (p.startsWith('/api/renewal/')) { // 老屋再生研究所（前端在 simonhc.com/old-house/）
     if (req.method === 'OPTIONS') return cors(req, env, new Response(null, { status: 204 }));
     await ensureSchema(env);
