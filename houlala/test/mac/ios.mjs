@@ -2,7 +2,7 @@
 // 注意：模擬器用的是電腦的處理器與記憶體，速度和記憶體都不能代表真的 iPhone，不可當成真機測試結果。
 // 用法：node ios.mjs <影片> [q720|q1080|bench|diag|enc|hdr|paths720|paths1080]（hdr：HDR 影片轉成一般畫面後顏色變成什麼；paths：成片做好後，強制用三種畫法各真的匯出兩次；enc：只比較各種 H.264 規格會不會卡住、多快；bench：不做成片，只比較各種畫法的速度；diag：照正常流程做到成片，再逐項診斷匯出，見 diag-page.js）；SAFARI=1 改開這台電腦的 Safari（CHROME=1 則是 Chrome）；CACHE=<資料夾> 同一支影片的辨識結果重複使用，不多花雲端額度；NOSIM=1 只開伺服器（可用一般瀏覽器開 http://localhost:8790/app/?perf=1 試）；PLAIN=1 頁面不放測試程式（給 run.mjs 用）；FIX=fin180 用 ../fixtures 存好的辨識結果（等 5 秒代替雲端），內容分析改用規則，完全不花雲端額度
 // 做法：本機伺服器提供 houlala/public，在剪輯頁多放一支測試程式自動選檔並回報；/api/* 轉給正式站（雲端辨識是真的）
-import fs from 'node:fs'; import http from 'node:http'; import path from 'node:path'; import { execFileSync, spawnSync } from 'node:child_process'; import { fileURLToPath } from 'node:url';
+import fs from 'node:fs'; import http from 'node:http'; import path from 'node:path'; import { execFileSync, spawn, spawnSync } from 'node:child_process'; import { fileURLToPath } from 'node:url';
 const [, , FILE, MODE = ''] = process.argv, ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../public'), PORT = +process.env.PORT || 8790, API = 'https://edit.houlala.win', OUT = process.env.OUT || '.';
 const TYPES = { html: 'text/html; charset=utf-8', js: 'text/javascript', mjs: 'text/javascript', css: 'text/css', json: 'application/json', svg: 'image/svg+xml', png: 'image/png', jpg: 'image/jpeg', webp: 'image/webp', mp4: 'video/mp4', mov: 'video/quicktime', m4a: 'audio/mp4', mp3: 'audio/mpeg', wasm: 'application/wasm' };
 const t0 = Date.now(), at = () => ((Date.now() - t0) / 1000).toFixed(1) + 's'; let finish; const done = new Promise((r) => { finish = r; });
@@ -45,7 +45,7 @@ http.createServer(async (q, r) => {
   } catch (e) { console.log(at(), '伺服器錯誤', u.pathname, e.message); r.writeHead(502); r.end(); }
 }).listen(PORT);
 const LINK = `http://localhost:${PORT}/app/?perf=1`;
-if (process.env.SAFARI || process.env.CHROME) { const n = process.env.CHROME ? 'Google Chrome' : 'Safari'; console.log('開啟這台電腦的', n); spawnSync('open', ['-a', n, LINK, ...(process.env.CHROME ? ['--args', '--no-first-run', '--no-default-browser-check'] : [])]); } else if (!process.env.NOSIM) {
+if (process.env.SAFARI || process.env.CHROME) { const n = process.env.CHROME ? 'Google Chrome' : 'Safari'; console.log('開啟這台電腦的', n); spawn('open', ['-a', n, LINK, ...(process.env.CHROME ? ['--args', '--no-first-run', '--no-default-browser-check'] : [])]); } else if (!process.env.NOSIM) {
   const sc = (...a) => execFileSync('xcrun', ['simctl', ...a], { encoding: 'utf8' }), all = JSON.parse(sc('list', 'devices', 'available', '-j')).devices, list = Object.entries(all).filter(([k]) => /iOS/.test(k)).flatMap(([k, v]) => v.filter((d) => /^iPhone/.test(d.name)).map((d) => ({ ...d, os: k.replace(/^.*iOS-/, '').replace(/-/g, '.') }))).sort((a, b) => parseFloat(b.os) - parseFloat(a.os));
   console.log('可用的 iOS：', [...new Set(list.map((d) => d.os))].join('、')); const want = process.env.IOS, d = list.find((x) => (!want || x.os.startsWith(want)) && !/e$|SE|mini/.test(x.name)) || list[0]; console.log('使用', d.name, 'iOS', d.os);
   sc('boot', d.udid); spawnSync('xcrun', ['simctl', 'bootstatus', d.udid], { stdio: 'ignore', timeout: 600e3 }); console.log(at(), '模擬器開好'); for (let i = 0; i < 6; i++) { const r = spawnSync('xcrun', ['simctl', 'openurl', d.udid, LINK], { encoding: 'utf8' }); if (!r.status) break; console.log(at(), '開網址失敗，重試', (r.stderr || '').slice(0, 200)); await new Promise((x) => setTimeout(x, 15e3)); }
