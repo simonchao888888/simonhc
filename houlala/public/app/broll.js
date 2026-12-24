@@ -68,16 +68,17 @@ function draw(c, W, H, T, frames) {
   on.sort((a, b) => (a.x.mode === 'pip') - (b.x.mode === 'pip'));
   const u = Math.min(W, H), safe = S.pk.on && S.pk.safe && H / W > 1.6, ot = T / sp, tb = !S.title.dur || ot < S.title.dur ? A.titleBottom(W, H) : 0, top = Math.max(tb ? tb + H * .014 : 0, (safe ? .165 : .05) * H), bot = (safe ? .535 : S.sub.y > .6 ? S.sub.y - .09 : .93) * H;
   for (const { x, r, f, src } of on) {
+    const kd = x.k === 'vid' && f.el ? A.hdrFix(A.hdrOf(f.el))[0] : 1, put = (g, ...q) => { if (kd !== 1) g.filter = `brightness(${kd.toFixed(3)})`; g.drawImage(src, ...q); if (kd !== 1) g.filter = 'none'; }; // HDR 影片素材補回亮度
     const t = (T - r[0]) / sp, D = Math.max(.1, (r[1] - r[0]) / sp), a = Math.min(clamp(t / .18, 0, 1), clamp((D - t) / .14, 0, 1)), g = 1 + (x.k === 'img' ? .07 * t / D : 0); c.save(); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high';
     if (x.mode === 'pip') {
       let w = W * x.sz, h = w * f.h / f.w; const mh = Math.max(H * .12, bot - top); if (h > mh) { w *= mh / h; h = mh; }
       const m = u * .055, px = x.pos[1] === 'l' ? m : W - m - w, py = x.pos[0] === 't' ? top : bot - h, p = clamp(t / .2, 0, 1), z = 1 - .35 * Math.pow(1 - p, 3), R = u * .028, b = Math.max(2, u * .008); c.globalAlpha = a; c.translate(px + w / 2, py + h / 2); c.scale(z, z); c.translate(-w / 2, -h / 2);
-      c.shadowColor = 'rgba(0,0,0,.45)'; c.shadowBlur = u * .03; c.shadowOffsetY = u * .008; c.fillStyle = '#fff'; A.rr(c, -b, -b, w + b * 2, h + b * 2, R + b); c.fill(); c.shadowColor = 'transparent'; A.rr(c, 0, 0, w, h, R); c.clip(); c.drawImage(src, (w - w * g) / 2, (h - h * g) / 2, w * g, h * g);
+      c.shadowColor = 'rgba(0,0,0,.45)'; c.shadowBlur = u * .03; c.shadowOffsetY = u * .008; c.fillStyle = '#fff'; A.rr(c, -b, -b, w + b * 2, h + b * 2, R + b); c.fill(); c.shadowColor = 'transparent'; A.rr(c, 0, 0, w, h, R); c.clip(); put(c, (w - w * g) / 2, (h - h * g) / 2, w * g, h * g);
     } else {
       c.globalAlpha = a; if (x.mode === 'fit') {
-        bgC.width = 18; bgC.height = Math.max(4, Math.round(18 * H / W)); const k = Math.max(bgC.width / f.w, bgC.height / f.h); bgX.drawImage(src, (bgC.width - f.w * k) / 2, (bgC.height - f.h * k) / 2, f.w * k, f.h * k); c.drawImage(bgC, 0, 0, W, H); c.fillStyle = 'rgba(0,0,0,.42)'; c.fillRect(0, 0, W, H);
-        const wide = f.w / f.h > W / H, bt = wide ? top : 0, bb = wide ? Math.max(bot, top + H * .2) : H, q = Math.min(W * (wide ? .94 : 1) / f.w, (bb - bt) / f.h) * (1 + (g - 1) * .5), w = f.w * q, h = f.h * q; c.drawImage(src, (W - w) / 2, (bt + bb - h) / 2, w, h);
-      } else { const q = Math.max(W / f.w, H / f.h) * g, w = f.w * q, h = f.h * q; c.drawImage(src, (W - w) / 2, (H - h) / 2, w, h); }
+        bgC.width = 18; bgC.height = Math.max(4, Math.round(18 * H / W)); const k = Math.max(bgC.width / f.w, bgC.height / f.h); put(bgX, (bgC.width - f.w * k) / 2, (bgC.height - f.h * k) / 2, f.w * k, f.h * k); c.drawImage(bgC, 0, 0, W, H); c.fillStyle = 'rgba(0,0,0,.42)'; c.fillRect(0, 0, W, H);
+        const wide = f.w / f.h > W / H, bt = wide ? top : 0, bb = wide ? Math.max(bot, top + H * .2) : H, q = Math.min(W * (wide ? .94 : 1) / f.w, (bb - bt) / f.h) * (1 + (g - 1) * .5), w = f.w * q, h = f.h * q; put(c, (W - w) / 2, (bt + bb - h) / 2, w, h);
+      } else { const q = Math.max(W / f.w, H / f.h) * g, w = f.w * q, h = f.h * q; put(c, (W - w) / 2, (H - h) / 2, w, h); }
     }
     c.restore();
   }

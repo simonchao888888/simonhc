@@ -108,7 +108,7 @@ jobs:
       - name: 量顏色
         run: |
           export LIMIT=300 OUT="$RUNNER_TEMP"; T=houlala/test/mac
-          for b in CHROME SAFARI; do echo "== $b"; env $b=1 node $T/ios.mjs $T/hdr-hlg.mov hdr; killall Safari "Google Chrome" 2>/dev/null || true; sleep 2; done
+          for b in SAFARI CHROME; do echo "== $b"; env $b=1 node $T/ios.mjs $T/hdr-hlg.mov hdr; killall Safari "Google Chrome" 2>/dev/null || true; sleep 2; done
           echo '== iPhone 模擬器'; LIMIT=700 node $T/ios.mjs $T/hdr-hlg.mov hdr
   ios:
     if: inputs.what == 'ios' || inputs.what == 'safari' || inputs.what == 'bench' || inputs.what == 'diag' || inputs.what == 'paths'

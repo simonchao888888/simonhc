@@ -382,13 +382,32 @@ function sfxEvents() {
 function sfxTick() { const p = pos; if (p > sfxLast) for (const [T, k, lv] of sfxEvents()) if (T > sfxLast && T <= p && p - T < .3) playSfx(k, lv); sfxLast = p; }
 
 // ---------- 顏色 ----------
-function cssFilter(f, a) {
-  const b = (f.b || 1) * a.b, c = (f.c || 1) * a.c, s = (f.s ?? 1) * a.s; let out = '';
+/* HDR 影片（iPhone 預設就是這種，HLG）：有的瀏覽器畫到畫布時會整個變暗，Chrome 剛好只剩一半亮度，成片就會比原片暗。
+   做法：自己做一格「中間灰」的 HDR 畫面，看這個瀏覽器畫出來是多少，就知道要補多少。每種曲線只量一次，回傳 [一般畫布, 顯示卡貼圖] 各要乘的亮度 */
+const hdrK = {}, NO_HDR = [1, 1];
+function hdrFix(tr) {
+  if (!tr) return NO_HDR; if (hdrK[tr]) return hdrK[tr]; const k = hdrK[tr] = [1, 1]; let f = null;
+  try {
+    const n = 32, d = new Uint8Array(n * n * 1.5).fill(128), c = document.createElement('canvas'), x = c.getContext('2d', { willReadFrequently: true }); d.fill(tr === 'pq' ? 110 : 119, 0, n * n); c.width = c.height = 8; // 43.8 尼特，等於一般畫面的 128
+    f = new VideoFrame(d, { format: 'I420', codedWidth: n, codedHeight: n, timestamp: 0, colorSpace: { primaries: 'bt2020', transfer: tr, matrix: 'bt2020-ncl', fullRange: false } });
+    const rd = (s) => { x.drawImage(s, 0, 0, 8, 8); const v = x.getImageData(4, 4, 1, 1).data[1], q = v > 20 ? clamp(128 / v, .5, 2) : 1; return Math.abs(q - 1) < .05 ? 1 : q; };
+    k[0] = rd(f); const g = window.HLGL?.ok() && HLGL.draw(f, 8, 8, { b: 1, c: 1, s: 1, sep: 0 }, 0); k[1] = g ? rd(g) : k[0];
+  } catch (e) { console.warn('量不到 HDR 的亮度，照瀏覽器給的顏色', e); } finally { f?.close(); }
+  return k;
+}
+const hdrT = new Map(); // 影片網址 → 曲線（hlg、pq，一般影片是空的）
+function hdrOf(v) {
+  if (v.colorSpace) { const t = v.colorSpace.transfer; return t === 'hlg' || t === 'pq' ? t : ''; }
+  const u = v.currentSrc; if (!u || typeof VideoFrame === 'undefined') return ''; if (hdrT.has(u)) return hdrT.get(u);
+  let t = ''; try { const f = new VideoFrame(v); t = hdrOf(f); f.close(); } catch (e) { return ''; } hdrT.set(u, t); return t; // 還沒有畫面時先不記
+}
+function cssFilter(f, a, k = 1) {
+  const b = (f.b || 1) * a.b * k, c = (f.c || 1) * a.c, s = (f.s ?? 1) * a.s; let out = '';
   if (b !== 1) out += `brightness(${b.toFixed(3)}) `; if (c !== 1) out += `contrast(${c.toFixed(3)}) `; if (s !== 1) out += `saturate(${s.toFixed(3)}) `; if (f.sep) out += `sepia(${f.sep}) `;
   return out.trim() || 'none';
 }
-function pixelColor(img, f, a) {
-  const b = (f.b || 1) * a.b, c = (f.c || 1) * a.c, s = (f.s ?? 1) * a.s, sep = f.sep || 0;
+function pixelColor(img, f, a, k = 1) {
+  const b = (f.b || 1) * a.b * k, c = (f.c || 1) * a.c, s = (f.s ?? 1) * a.s, sep = f.sep || 0;
   if (b === 1 && c === 1 && s === 1 && !sep) return false;
   const d = img.data, lut = new Uint8ClampedArray(256);
   for (let i = 0; i < 256; i++) lut[i] = (i * b - 127.5) * c + 127.5;
@@ -410,11 +429,12 @@ function blit(tc, src, w, h, rot) {
 const tempTint = (t) => (t > 0 ? `rgba(255,140,40,${t * .45})` : `rgba(50,130,255,${-t * .45})`);
 function star(c, x, y, r) { c.fillStyle = '#fff'; c.beginPath(); c.moveTo(x, y - r * 3); c.quadraticCurveTo(x, y, x + r * 3, y); c.quadraticCurveTo(x, y, x, y + r * 3); c.quadraticCurveTo(x, y, x - r * 3, y); c.quadraticCurveTo(x, y, x, y - r * 3); c.fill(); }
 function colorDraw(tc, source, w, h, f, a, raw, rot = 0, gw = w, gh = h) {
-  const plain = f === FILTERS.none && a.b === 1 && a.c === 1 && a.s === 1; let g;
-  if (raw || plain) blit(tc, source, w, h, rot);
-  else if (FILTER_OK) { tc.filter = cssFilter(f, a); blit(tc, source, w, h, rot); tc.filter = 'none'; }
-  else if (useGL() && (g = HLGL.draw(source, gw, gh, { b: (f.b || 1) * a.b, c: (f.c || 1) * a.c, s: (f.s ?? 1) * a.s, sep: f.sep || 0 }, rot))) tc.drawImage(g, 0, 0, w, h);
-  else { blit(tc, source, w, h, rot); const img = readPx(tc, 0, 0, w, h); if (img && pixelColor(img, f, a)) tc.putImageData(img, 0, 0); }
+  const [kd, kg] = hdrFix(hdrOf(source)); if (raw) { f = FILTERS.none; a = { b: 1, c: 1, s: 1 }; } // 看原片時也要是正常的亮度
+  const plain = f === FILTERS.none && a.b === 1 && a.c === 1 && a.s === 1 && kd === 1; let g;
+  if (plain) blit(tc, source, w, h, rot);
+  else if (FILTER_OK) { tc.filter = cssFilter(f, a, kd); blit(tc, source, w, h, rot); tc.filter = 'none'; }
+  else if (useGL() && (g = HLGL.draw(source, gw, gh, { b: (f.b || 1) * a.b * kg, c: (f.c || 1) * a.c, s: (f.s ?? 1) * a.s, sep: f.sep || 0 }, rot))) tc.drawImage(g, 0, 0, w, h);
+  else { blit(tc, source, w, h, rot); const img = readPx(tc, 0, 0, w, h); if (img && pixelColor(img, f, a, kd)) tc.putImageData(img, 0, 0); }
   if (raw) return;
   tc.globalCompositeOperation = 'soft-light';
   if (f.tint) { tc.fillStyle = f.tint; tc.fillRect(0, 0, w, h); }
@@ -671,7 +691,7 @@ const paint = (name, key, y0, y1, fn) => (GX ? GX.layer(name, key, y0, y1, (c) =
 const boxes = (col, list) => { if (GX) for (const r of list) GX.box(...r, col); else { ctx.fillStyle = col; for (const r of list) ctx.fillRect(...r); } };
 const canGX = (T) => !!cv._gx && !S.fx.rgb && !((S.fx.sparkle || S.fx.hearts) && (S.fx.grain || S.fx.vignette)) && !(S.br.length && window.HLBr?.busy(T));
 function gxVideo(gx, ot, x, y, w, h) {
-  const f = FILTERS[S.filter] || FILTERS.none, a = S.adj, c = { k: [(f.b || 1) * a.b, (f.c || 1) * a.c, (f.s ?? 1) * a.s, f.sep || 0], css: FILTER_OK, u: Math.min(cv.width, cv.height), vig: S.fx.vignette, flash: S.fx.flash ? flashA(ot) : 0 };
+  const f = FILTERS[S.filter] || FILTERS.none, a = S.adj, c = { k: [(f.b || 1) * a.b * hdrFix(hdrOf(frameOverride.img))[1], (f.c || 1) * a.c, (f.s ?? 1) * a.s, f.sep || 0], css: FILTER_OK, u: Math.min(cv.width, cv.height), vig: S.fx.vignette, flash: S.fx.flash ? flashA(ot) : 0 };
   if (f.tint) c.a = HLGL.rgba(f.tint); if (a.t) c.b = HLGL.rgba(tempTint(a.t)); if (S.fx.grain) { c.grain = grain(); c.gx = Math.random() * 256; c.gy = Math.random() * 256; }
   const im = frameOverride.img; c.sw = im.displayWidth || im.width; c.sh = im.displayHeight || im.height; gx.video(im, frameOverride.rot, x, y, w, h, c);
 }
@@ -942,7 +962,7 @@ async function thumbWork() {
       await idle();
       const t = Math.min(c.dur - .05, (i + .5) * c.dur / n); tv.currentTime = t;
       if (!(await once('seeked', 1500)) && i === 0) { c.thumbFail = true; break; } // 這台裝置背景截圖太慢，改用播放時的畫面
-      const cc = document.createElement('canvas'); cc.width = tw; cc.height = th; try { cc.getContext('2d').drawImage(tv, 0, 0, tw, th); } catch (e) {}
+      const cc = document.createElement('canvas'); cc.width = tw; cc.height = th; try { const x = cc.getContext('2d'), kd = hdrFix(hdrOf(tv))[0]; if (kd !== 1) x.filter = `brightness(${kd.toFixed(3)})`; x.drawImage(tv, 0, 0, tw, th); } catch (e) {}
       got.push({ t, c: cc }); c.thumbs = got.slice();
       if (i === 0 || i === n - 1) { drawStrip(); renderClips(); }
     }
@@ -1646,6 +1666,7 @@ function buildFilterThumbs() {
   el.innerHTML = Object.entries(FILTERS).map(([k, f]) => `<button class="fi${S.filter === k ? ' on' : ''}" data-k="${k}">${!filterAllowed(k) ? lockTag : ''}<canvas width="96" height="96"></canvas>${f.n}</button>`).join('');
   const v = active; if (!segs.length || v.readyState < 2) return;
   const src = document.createElement('canvas'); src.width = src.height = 96; const sx = src.getContext('2d'), vw = v.videoWidth, vh = v.videoHeight, m = Math.min(vw, vh);
+  const kd = hdrFix(hdrOf(v))[0]; if (FILTER_OK && kd !== 1) sx.filter = `brightness(${kd.toFixed(3)})`;
   try { sx.drawImage(v, (vw - m) / 2, (vh - m) / 2, m, m, 0, 0, 96, 96); } catch (e) { return; }
   el.querySelectorAll('.fi').forEach((b) => { const c = b.querySelector('canvas').getContext('2d', { willReadFrequently: true }); colorDraw(c, src, 96, 96, FILTERS[b.dataset.k], DEF().adj); });
 }
@@ -2487,7 +2508,7 @@ $('#wizBtn').addEventListener('click', () => { if (!clips.length) { warmUp(); $(
 // ---------- 給一鍵成片（auto.js）使用 ----------
 window.HLApp = {
   get S() { return S; }, get clips() { return clips; }, get segs() { return segs; }, get total() { return total; }, get vtotal() { return vtotal; }, get pos() { return pos; }, get playing() { return playing; }, get job() { return job; }, get asrBusy() { return asrBusy; }, set asrBusy(v) { asrBusy = v; }, get musicBuf() { return musicBuf; }, get bgWhy() { return bgWhy; }, get tab() { return tab; },
-  $, clamp, fmt, escH, toast, secTxt, chips, rr, cv, titleBottom, get wakeNo() { return wakeNo; }, IN_APP, touch: () => { dirty = true; }, get pid() { return pid; }, TEMPLATES, MUSIC, IS_MOBILE, WIZ_TPLS, FILLER, jobHooks, lsGet, lsSet, warmUp, rebuild, save, histPush, syncUI, syncTitle, renderClips, renderSubList, renderTpls, setTab, syncPack, moodMusic, facesSoon, seek, toTL, subTL, toSrc, playRange, togglePlay, stopPlay, startPreview, plan, proUsed, needPro,
+  $, clamp, fmt, escH, toast, secTxt, chips, rr, cv, titleBottom, get wakeNo() { return wakeNo; }, IN_APP, hdrFix, hdrOf, touch: () => { dirty = true; }, get pid() { return pid; }, TEMPLATES, MUSIC, IS_MOBILE, WIZ_TPLS, FILLER, jobHooks, lsGet, lsSet, warmUp, rebuild, save, histPush, syncUI, syncTitle, renderClips, renderSubList, renderTpls, setTab, syncPack, moodMusic, facesSoon, seek, toTL, subTL, toSrc, playRange, togglePlay, stopPlay, startPreview, plan, proUsed, needPro,
   subText, mkSub, takeCuts, asCut, KN, cutName, asrMode, setAsrMode, transcribe, decode16k, decodeAB, encConfig, findFaces, liveSubs, findSilence, loadMedia, warmAac, loadScript, loadOpenCC, textFixer, ensureFont, applyTemplate, setMusic, musicBufFor, exportSig, exportJob, stopJob, startJob, gxProof, benchExport, exportEta, benchDone: () => !!lsGet('hl:path') && +lsGet('hl:benchn') > 1, etaSec, FASTER, fastSupport, bgAllowed, bgSoon, jobFresh, openExport, resultFile, wizOpen,
 };
 
