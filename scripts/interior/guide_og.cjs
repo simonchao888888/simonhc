@@ -1,0 +1,7 @@
+// 6 個獨立頁面的分享圖（1200×630）：node scripts/interior/guide_og.cjs（畫面取自 3D 引擎算出的 shots65）
+const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), root = path.join(__dirname, '../..');
+(async () => {
+  const { GUIDES } = await import(path.join(root, 'src/data/interior_guides.mjs')), b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1200, height: 630 } }), out = path.join(root, 'public/interior/og'); fs.mkdirSync(out, { recursive: true });
+  for (const g of GUIDES) { const im = fs.readFileSync(path.join(root, `public/interior/shots65/${g.img}.webp`)).toString('base64'); await p.setContent(`<body style="margin:0;width:1200px;height:630px;background:#192c3d;display:grid;grid-template-columns:560px 640px;font-family:'Noto Sans TC','Noto Sans CJK TC',sans-serif;color:#fff"><div style="padding:64px 40px 48px 64px;display:flex;flex-direction:column"><div style="font-size:24px;color:#d9c7a6">Simon HC 智慧空間設計</div><div style="font-size:54px;line-height:1.35;font-weight:700;margin:auto 0;font-family:'Noto Serif TC','Noto Serif CJK TC',serif;text-wrap:balance">${g.short}</div><div style="font-size:22px;color:#c9d2d8">示範格局．概念試算，非報價</div></div><div style="background:#f1ede4 url(data:image/webp;base64,${im}) center/cover"></div></body>`); await p.waitForTimeout(150); await p.screenshot({ path: path.join(out, g.slug + '.jpg'), type: 'jpeg', quality: 84 }); }
+  await b.close(); console.log('ok', GUIDES.length);
+})();

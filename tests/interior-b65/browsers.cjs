@@ -1,0 +1,15 @@
+// 三種瀏覽器核心引擎實測：node browsers.cjs chromium|firefox|webkit（WebKit 是 Safari 的核心，不等於實體 iPhone）
+// 首頁 → 示範屋 3D → 上一頁 → 上傳與確認格局 → 預算區間；桌機與手機尺寸各一次
+const pw = require('playwright'), fs = require('fs'), os = require('os'), path = require('path'), K = process.argv[2] || 'chromium', BASE = process.env.BASE || 'https://simonhc.com/interior/'; let bad = 0; const ok = (c, n, x = '') => { if (!c) bad++; console.log(`${c ? 'PASS' : 'FAIL'} [${K}] ${n}${x !== '' ? ' — ' + x : ''}`); };
+(async () => {
+  const b = await pw[K].launch(K === 'chromium' ? { args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] } : K === 'firefox' ? { firefoxUserPrefs: { 'webgl.force-enabled': true, 'webgl.disabled': false } } : {}); console.log(K, b.version());
+  for (const [n, viewport] of [['桌機', { width: 1280, height: 800 }], ['手機尺寸', { width: 390, height: 844 }]]) { const p = await (await b.newContext({ viewport })).newPage(), errs = [], until = (f, a, t = 60000) => p.waitForFunction(f, a, { timeout: t }).then(() => true, () => false); p.on('pageerror', (e) => errs.push(e.message.slice(0, 200))); p.setDefaultTimeout(30000);
+    try {
+      await p.goto(BASE + '?hctest=1'); ok(await until(() => window.__app?.page === 'home' && /\d–\d/.test(document.querySelector('#qv')?.textContent)), n + '首頁與預算區間'); ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), n + '沒有橫向溢出'); const gl = await p.evaluate(() => !!document.createElement('canvas').getContext('webgl2'));
+      await p.locator('[data-a="house:hsinchu:0"]:visible').first().click(); if (gl) ok(await until(() => __app.V?.w && document.getElementById('load').hidden, null, 120000), n + '示範屋 3D'); else console.log(`SKIP [${K}] ${n}3D：這台測試機的 ${K} 沒有 WebGL2`);
+      await p.evaluate(() => history.back()); ok(await until(() => __app.page === 'home'), n + '上一頁回到首頁');
+      const u = await p.evaluate(async () => { const v = document.querySelector('script[type=module]').getAttribute('src').split('/')[0]; return (await import(`${location.pathname.replace(/[^/]*$/, '')}${v}/source.js`)).samplePlan().toDataURL('image/png'); }), f = path.join(os.tmpdir(), `plan-${K}.png`); fs.writeFileSync(f, Buffer.from(u.split(',')[1], 'base64')); await p.setInputFiles('#file', f); ok(await until(() => __app.page === 'studio' && __app.P.draft && __app.plan.rooms.length > 3), n + '上傳後停在確認格局', await p.evaluate(() => __app.plan?.rooms.length));
+      await p.evaluate(() => __app.openHouse('narrow', 2)); await until(() => __app.P.house === 'narrow'); await p.evaluate(() => __app.act.go('budget')); ok(await until(() => /\d–\d/.test(document.querySelector('.bill .rng')?.textContent)), n + '預算頁', await p.evaluate(() => document.querySelector('.bill .rng')?.textContent));
+    } catch (e) { ok(false, n, e.message.split('\n')[0].slice(0, 200)); } ok(!errs.length, n + '沒有程式錯誤', [...new Set(errs)].slice(0, 3).join(' | ')); await p.close(); }
+  console.log(bad ? 'RESULT FAIL ' + bad : 'RESULT PASS'); await b.close(); process.exit(bad ? 1 : 0);
+})().catch((e) => { console.log('CRASH', e.message.slice(0, 400)); process.exit(1); });

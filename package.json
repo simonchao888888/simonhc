@@ -4,7 +4,7 @@
   "description": "",
   "scripts": {
     "dev": "astro dev",
-    "build": "node tests/pi_consistency.test.mjs && astro build && node scripts/hash_assets.mjs",
+    "build": "node tests/pi_consistency.test.mjs && node scripts/interior/guide_numbers.mjs --check && astro build && node scripts/hash_assets.mjs",
     "preview": "astro preview",
     "data": "python3 scripts/build_data.py --out src/data/build.json"
   },
