@@ -48782,7 +48782,9 @@
    "cause": "自殺",
    "deaths": 1,
    "prev": "not_found",
-   "status": "pending"
+   "status": "claimed",
+   "claimed_by": "1225-1349",
+   "claimed_at": "2026-12-25T13:55:32+08:00"
   },
   {
    "key": "nfa-H24I16W1#r3",
@@ -48818,7 +48820,9 @@
    "cause": "自殺",
    "deaths": 1,
    "prev": "not_found",
-   "status": "pending"
+   "status": "claimed",
+   "claimed_by": "1225-1349",
+   "claimed_at": "2026-12-25T13:55:32+08:00"
   },
   {
    "key": "nfa-I24G10K1#r3",
@@ -48830,7 +48834,9 @@
    "cause": "自殺",
    "deaths": 1,
    "prev": "not_found",
-   "status": "pending"
+   "status": "claimed",
+   "claimed_by": "1225-1349",
+   "claimed_at": "2026-12-25T13:55:32+08:00"
   },
   {
    "key": "nfa-I24G24B1#r3",
@@ -48842,7 +48848,9 @@
    "cause": "自殺",
    "deaths": 1,
    "prev": "not_found",
-   "status": "pending"
+   "status": "claimed",
+   "claimed_by": "1225-1349",
+   "claimed_at": "2026-12-25T13:55:32+08:00"
   },
   {
    "key": "nfa-J24H26N1#r3",
@@ -48854,7 +48862,9 @@
    "cause": "自殺",
    "deaths": 1,
    "prev": "not_found",
-   "status": "pending"
+   "status": "claimed",
+   "claimed_by": "1225-1349",
+   "claimed_at": "2026-12-25T13:55:32+08:00"
   },
   {
    "key": "nfa-N24L30D1#r3",
@@ -48866,7 +48876,9 @@
    "cause": "自殺",
    "deaths": 1,
    "prev": "not_found",
-   "status": "pending"
+   "status": "claimed",
+   "claimed_by": "1225-1349",
+   "claimed_at": "2026-12-25T13:55:32+08:00"
   },
   {
    "key": "nfa-T24H07G1#r3",
@@ -57625,7 +57637,9 @@
     "四湖鄉",
     "口湖鄉"
    ],
-   "status": "pending"
+   "status": "claimed",
+   "claimed_by": "1225-1349",
+   "claimed_at": "2026-12-25T13:55:32+08:00"
   },
   {
    "key": "slice-2026-嘉義市#r3",
@@ -57711,7 +57725,9 @@
     "水里鄉",
     "信義鄉"
    ],
-   "status": "pending"
+   "status": "claimed",
+   "claimed_by": "1225-1349",
+   "claimed_at": "2026-12-25T13:55:32+08:00"
   },
   {
    "key": "slice-2026-嘉義縣#r3",
@@ -57731,7 +57747,9 @@
     "大埔鄉",
     "阿里山鄉"
    ],
-   "status": "pending"
+   "status": "claimed",
+   "claimed_by": "1225-1349",
+   "claimed_at": "2026-12-25T13:55:32+08:00"
   },
   {
    "key": "slice-2026-屏東縣#r3",
@@ -57783,7 +57801,9 @@
     "南澳鄉",
     "礁溪鄉"
    ],
-   "status": "pending"
+   "status": "claimed",
+   "claimed_by": "1225-1349",
+   "claimed_at": "2026-12-25T13:55:32+08:00"
   },
   {
    "key": "slice-2026-基隆市#r3",
@@ -57819,7 +57839,9 @@
     "福興鄉",
     "田尾鄉"
    ],
-   "status": "pending"
+   "status": "claimed",
+   "claimed_by": "1225-1349",
+   "claimed_at": "2026-12-25T13:55:32+08:00"
   },
   {
    "key": "slice-2025-澎湖縣#r3",
@@ -65283,7 +65305,9 @@
    "key": "lead-0459dd8cea#r3",
    "pool": "leads",
    "slice": "1994-嘉義縣",
-   "status": "pending"
+   "status": "claimed",
+   "claimed_by": "1225-1349",
+   "claimed_at": "2026-12-25T13:55:33+08:00"
   },
   {
    "key": "tw-2015-11-nanzi-home-father-in-law#r3",
@@ -69501,7 +69525,9 @@
     ]
    ],
    "tried": 2,
-   "status": "pending"
+   "status": "claimed",
+   "claimed_by": "1225-1349",
+   "claimed_at": "2026-12-25T13:55:33+08:00"
   },
   {
    "key": "tw-2009-02-hsinchu-city-rental-co-five#r3",
@@ -69954,7 +69980,9 @@
     ]
    ],
    "tried": 2,
-   "status": "pending"
+   "status": "claimed",
+   "claimed_by": "1225-1349",
+   "claimed_at": "2026-12-25T13:55:33+08:00"
   },
   {
    "key": "tw-2005-05-taoyuan-friend-room#r3",
@@ -70005,7 +70033,9 @@
     ]
    ],
    "tried": 2,
-   "status": "pending"
+   "status": "claimed",
+   "claimed_by": "1225-1349",
+   "claimed_at": "2026-12-25T13:55:33+08:00"
   },
   {
    "key": "tw-2005-08-qigu-sangu-grocery-woman#r3",
