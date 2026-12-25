@@ -1,272 +1,5 @@
 [
  {
-  "at": "2026-12-14T18:10:44+08:00",
-  "stage": "weekly",
-  "day": "2026-12-14",
-  "ok": true,
-  "results": {
-   "weekly": {
-    "kind": "weekly",
-    "date": "2026-12-14",
-    "period": [
-     "2026-12-07",
-     "2026-12-13"
-    ],
-    "built_at": "2026-12-14T18:10:44+08:00",
-    "title": "金融政策週報｜2026-12-07 至 2026-12-13",
-    "events": [
-     {
-      "id": "0a82cc59f42b",
-      "title": "Federal Reserve Board issues enforcement actions with former employee of BancFirst, former employee of Bank of Hawaii, and former employee of Frost Bank",
-      "institution": "Federal Reserve Board",
-      "date": "2026-12-12",
-      "url": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261211a.htm",
-      "summary": null
-     },
-     {
-      "id": "0c138dd2cd58",
-      "title": "115年11月份許可之外匯業務",
-      "institution": "中央銀行",
-      "date": "2026-12-11",
-      "url": "https://www.cbc.gov.tw/tw/cp-302-197321-df2ce-1.html",
-      "summary": null
-     },
-     {
-      "id": "2b86f50090df",
-      "title": "Frank Elderson: Interview with Milano Finanza",
-      "institution": "European Central Bank",
-      "date": "2026-12-10",
-      "url": "https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261209~58445ec832.en.html",
-      "summary": null
-     },
-     {
-      "id": "94000af7f011",
-      "title": "Frank Elderson: Bank resilience in the age of AI and emerging risks to cryptography",
-      "institution": "European Central Bank",
-      "date": "2026-12-10",
-      "url": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261209~e64049f200.en.html",
-      "summary": null
-     },
-     {
-      "id": "7b609cbc0727",
-      "title": "金管會對15家銀行行員因涉嫌收受地政士回扣所涉缺失之行政處分",
-      "institution": "金融監督管理委員會",
-      "date": "2026-12-10",
-      "url": "https://www.fsc.gov.tw/ch/home.jsp?id=96&parentpath=0,2&mcustomize=news_view.jsp&dataserno=202612100004&dtable=News",
-      "summary": null
-     },
-     {
-      "id": "e9fddf7b95f7",
-      "title": "金管會對臺灣新光商業銀行辦理不動產授信業務相關徵授信及貸後管理作業所涉缺......",
-      "institution": "金融監督管理委員會",
-      "date": "2026-12-10",
-      "url": "https://www.fsc.gov.tw/ch/home.jsp?id=96&parentpath=0,2&mcustomize=news_view.jsp&dataserno=202612100003&dtable=News",
-      "summary": null
-     },
-     {
-      "id": "bb330752790e",
-      "title": "115年10月份信用卡、現金卡及電子支付機構業務資訊",
-      "institution": "金融監督管理委員會",
-      "date": "2026-12-10",
-      "url": "https://www.fsc.gov.tw/ch/home.jsp?id=96&parentpath=0,2&mcustomize=news_view.jsp&dataserno=202612100006&dtable=News",
-      "summary": null
-     },
-     {
-      "id": "94b2dad1b023",
-      "title": "115年11月準備貨幣",
-      "institution": "中央銀行",
-      "date": "2026-12-10",
-      "url": "https://www.cbc.gov.tw/tw/cp-302-197316-64749-1.html",
-      "summary": null
-     },
-     {
-      "id": "dc1c965fdf38",
-      "title": "金管會召開115年壽險業負責人業務聯繫會議暨表揚典禮",
-      "institution": "金融監督管理委員會",
-      "date": "2026-12-10",
-      "url": "https://www.fsc.gov.tw/ch/home.jsp?id=96&parentpath=0,2&mcustomize=news_view.jsp&dataserno=202612110001&dtable=News",
-      "summary": null
-     },
-     {
-      "id": "e9e0ceba2687",
-      "title": "115年10月底本國銀行逾期放款情形",
-      "institution": "金融監督管理委員會",
-      "date": "2026-12-09",
-      "url": "https://www.fsc.gov.tw/ch/home.jsp?id=96&parentpath=0,2&mcustomize=news_view.jsp&dataserno=202612100005&dtable=News",
-      "summary": null
-     },
-     {
-      "id": "7547f1ebafbf",
-      "title": "Philip R. Lane: Interview with Le Monde",
-      "institution": "European Central Bank",
-      "date": "2026-12-08",
-      "url": "https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261208~e1478da05e.en.html",
-      "summary": null
-     },
-     {
-      "id": "5e76729b8b2c",
-      "title": "金管會公布 116年度金融檢查重點",
-      "institution": "金融監督管理委員會",
-      "date": "2026-12-08",
-      "url": "https://www.fsc.gov.tw/ch/home.jsp?id=96&parentpath=0,2&mcustomize=news_view.jsp&dataserno=202612080002&dtable=News",
-      "summary": null
-     },
-     {
-      "id": "7441bd175b32",
-      "title": "115年11月金融業拆款市場及商業本票市場統計",
-      "institution": "中央銀行",
-      "date": "2026-12-07",
-      "url": "https://www.cbc.gov.tw/tw/cp-302-195293-c62f3-1.html",
-      "summary": null
-     },
-     {
-      "id": "55ad9ec93e2c",
-      "title": "因應近期金融資安事件，金管會督促業者加速檢視防護並加快應變步調",
-      "institution": "金融監督管理委員會",
-      "date": "2026-12-07",
-      "url": "https://www.fsc.gov.tw/ch/home.jsp?id=96&parentpath=0,2&mcustomize=news_view.jsp&dataserno=202612070004&dtable=News",
-      "summary": null
-     },
-     {
-      "id": "71f93db73c4d",
-      "title": "金管會與美國證券管理委員會(SEC)合作舉辦「SEC區域交流訓練計畫」",
-      "institution": "金融監督管理委員會",
-      "date": "2026-12-07",
-      "url": "https://www.fsc.gov.tw/ch/home.jsp?id=96&parentpath=0,2&mcustomize=news_view.jsp&dataserno=202612070001&dtable=News",
-      "summary": null
-     },
-     {
-      "id": "03b633438189",
-      "title": "楊金龍總裁115年12月10日出席財金公司115年度金融資訊系統年會專題演講—代幣化金融與央行貨幣的角色",
-      "institution": "中央銀行",
-      "date": "2026-12-07",
-      "url": "https://www.cbc.gov.tw/tw/cp-302-195309-35210-1.html",
-      "summary": null
-     }
-    ],
-    "indicators": [
-     {
-      "name": "美國聯邦基金目標利率區間",
-      "value": [
-       4.0,
-       4.25
-      ],
-      "unit": "%",
-      "period": "2026-12-13"
-     },
-     {
-      "name": "台灣央行重貼現率",
-      "value": 2.0,
-      "unit": "%",
-      "period": "2024-03-22"
-     },
-     {
-      "name": "美國 CPI 年增率",
-      "value": 3.73,
-      "unit": "%",
-      "period": "2026-11-01"
-     },
-     {
-      "name": "美國 PCE 物價年增率",
-      "value": 3.84,
-      "unit": "%",
-      "period": "2026-10-01"
-     },
-     {
-      "name": "美國失業率",
-      "value": 4.0,
-      "unit": "%",
-      "period": "2026-11-01"
-     },
-     {
-      "name": "美國非農就業月增",
-      "value": -6.0,
-      "unit": "千人",
-      "period": "2026-11-01"
-     },
-     {
-      "name": "美國 10 年期公債殖利率",
-      "value": 4.93,
-      "unit": "%",
-      "period": "2026-12-10"
-     },
-     {
-      "name": "台灣 CPI 年增率",
-      "value": 2.53,
-      "unit": "%",
-      "period": "2026-11"
-     },
-     {
-      "name": "五大銀行新承做購屋貸款利率",
-      "value": 2.312,
-      "unit": "%",
-      "period": "2026-10"
-     },
-     {
-      "name": "台灣購置住宅貸款餘額",
-      "value": 120947.0,
-      "unit": "億元",
-      "period": "2026-10"
-     },
-     {
-      "name": "美元兌新台幣匯率",
-      "value": 33.04,
-      "unit": "新台幣／美元",
-      "period": "2026-12-14"
-     },
-     {
-      "name": "美國 3 個月期公債殖利率",
-      "value": 4.36,
-      "unit": "%",
-      "period": "2026-12-10"
-     },
-     {
-      "name": "美國 2 年期公債殖利率",
-      "value": 4.78,
-      "unit": "%",
-      "period": "2026-12-10"
-     },
-     {
-      "name": "美國 30 年期公債殖利率",
-      "value": 5.3,
-      "unit": "%",
-      "period": "2026-12-10"
-     },
-     {
-      "name": "美債 10 年減 2 年利差",
-      "value": 0.14,
-      "unit": "百分點",
-      "period": "2026-12-11"
-     },
-     {
-      "name": "台灣金融業隔夜拆款利率（月均）",
-      "value": 0.811,
-      "unit": "%",
-      "period": "2026-10"
-     },
-     {
-      "name": "台灣 M2 貨幣總計數年增率",
-      "value": 7.11,
-      "unit": "%",
-      "period": "2026-10"
-     },
-     {
-      "name": "本國銀行逾放比率",
-      "value": 0.15,
-      "unit": "%",
-      "period": "2026-09"
-     },
-     {
-      "name": "台灣 10 年期政府公債殖利率（月）",
-      "value": 2.001,
-      "unit": "%",
-      "period": "2026-10"
-     }
-    ]
-   }
-  }
- },
- {
   "at": "2026-12-14T18:46:14+08:00",
   "stage": "precheck",
   "day": "2026-12-14",
@@ -4823,6 +4556,38 @@
     "ok": true,
     "errors": [],
     "links": 11
+   }
+  }
+ },
+ {
+  "at": "2026-12-26T07:01:05+08:00",
+  "stage": "events",
+  "day": "2026-12-26",
+  "ok": true,
+  "results": {
+   "events": {
+    "green": 0,
+    "yellow": 0,
+    "red": 0,
+    "ai": 0,
+    "backfill": 0
+   },
+   "calendar": {
+    "pending": 0,
+    "added": 0
+   },
+   "media": {
+    "events": 105,
+    "themes": {
+     "policy": 69,
+     "realestate": 3,
+     "banking": 21,
+     "insurance": 2,
+     "bonds": 3,
+     "stocks": 6,
+     "tech": 1
+    },
+    "changed": false
    }
   }
  }
