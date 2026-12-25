@@ -14,7 +14,7 @@
   "last_error": null
  },
  "fed_press_all": {
-  "last_success_at": "2026-12-25T12:01:36+08:00",
+  "last_success_at": "2026-12-25T13:00:56+08:00",
   "last_error_at": "2026-12-24T05:01:31+08:00",
   "retry_count": 0,
   "health_status": "healthy",
@@ -22,7 +22,7 @@
   "last_items": 20
  },
  "fed_monetary": {
-  "last_success_at": "2026-12-25T12:01:36+08:00",
+  "last_success_at": "2026-12-25T13:00:56+08:00",
   "last_error_at": null,
   "retry_count": 0,
   "health_status": "healthy",
@@ -30,7 +30,7 @@
   "last_items": 15
  },
  "cbc_press": {
-  "last_success_at": "2026-12-25T12:01:38+08:00",
+  "last_success_at": "2026-12-25T13:00:58+08:00",
   "last_error_at": "2026-12-19T20:31:10+08:00",
   "retry_count": 0,
   "health_status": "healthy",
@@ -39,14 +39,14 @@
  },
  "fsc_news": {
   "last_success_at": "2026-12-18T16:30:13+08:00",
-  "last_error_at": "2026-12-25T12:01:39+08:00",
-  "retry_count": 53,
+  "last_error_at": "2026-12-25T13:01:00+08:00",
+  "retry_count": 54,
   "health_status": "down",
   "last_error": "https://www.fsc.gov.tw/RSS/Messages?serno=201202290009&language=chinese → HTTP 403 ｜ https://www.fsc.gov.tw/ch/home.jsp?id=96&parentpath=0,2 → HTTP 403",
   "last_items": 15
  },
  "ecb_press": {
-  "last_success_at": "2026-12-25T12:01:40+08:00",
+  "last_success_at": "2026-12-25T13:01:00+08:00",
   "last_error_at": null,
   "retry_count": 0,
   "health_status": "healthy",
