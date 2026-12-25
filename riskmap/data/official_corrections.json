@@ -15304,5 +15304,159 @@
   "reason": "ETtoday 寫 2014-12-17 零時 44 分報案、深坑區、1 人死亡，與消防署日期、行政區、死亡人數及案件編號時段（A=0 時）相符；自由時報寫起火點附近有光明燈與燭台，與祭祀燈燭相合。自由時報文中的「前天凌晨」會推成 12-16，差一天，日期以 ETtoday 與消防署為準。",
   "checked": "2026-12-25",
   "by": "新聞搜尋排程第 73 次（第三輪）"
+ },
+ "nfa-B23B14K1": {
+  "building_use": "outdoor",
+  "space_type": "outdoor",
+  "residential_relevance": "not_residential",
+  "caveat": "ETtoday 報導寫是鹽埕區河西路與五福四路一帶，一名長者騎乘的電動輔助車在路上起火，長者當場死亡，屬道路上的車輛起火，不是建物火警；報導時起火原因尚未確定。死亡人數與原因分類依消防署。",
+  "src": [
+   [
+    "ETtoday新聞雲",
+    "（ETtoday：鹽埕區五福四路電動輔助車起火一人死亡報導）",
+    "https://www.ettoday.net/news/20230214/2440165.htm",
+    "2023-02-14"
+   ]
+  ],
+  "reason": "日期同為 2023-02-14，鹽埕區五福四路與死亡 1 人都相符；報導的事發時間約上午 10 時，與案件編號推測的時段一致。",
+  "checked": "2026-12-25",
+  "by": "新聞搜尋排程第 73 次（第三輪）"
+ },
+ "nfa-H22E23M1": {
+  "building_use": "outdoor",
+  "space_type": "outdoor",
+  "residential_relevance": "not_residential",
+  "caveat": "中時新聞網報導寫是板橋環河西路5段湳仔溝橫移門一帶的堤外，現場有一輛機車，一名四十多歲男子死亡，屬戶外、不是建物火警；報導時死因仍在調查。死亡人數與原因分類依消防署。",
+  "src": [
+   [
+    "中時新聞網",
+    "（中時：板橋環河西路堤外一名男子死亡報導）",
+    "https://www.chinatimes.com/realtimenews/20220523002781-260402",
+    "2022-05-23"
+   ]
+  ],
+  "reason": "日期同為 2022-05-23，板橋區環河西路5段與死亡 1 人都相符；民眾中午 12 時許發現，與案件編號推測的時段一致。",
+  "checked": "2026-12-25",
+  "by": "新聞搜尋排程第 73 次（第三輪）"
+ },
+ "nfa-H23B04U1": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "NOWnews 報導寫是萬里瑞泉的一處民宅，當時推測起火與吸菸有關、詳細原因待釐清；死亡人數與原因分類依消防署。",
+  "src": [
+   [
+    "NOWnews今日新聞",
+    "（NOWnews：萬里瑞泉民宅火警一人不治報導）",
+    "https://www.nownews.com/news/6045259",
+    "2023-02-05"
+   ]
+  ],
+  "reason": "日期同為 2023-02-04，同在新北市萬里區瑞泉，死亡人數同為 1 人；報導的報案時間為晚上 8 時多，與案件編號推測的 20 時相符。起因報導為初步推測，與消防署分類不同。",
+  "checked": "2026-12-25",
+  "by": "新聞搜尋排程第 73 次（第三輪）"
+ },
+ "nfa-N23F06N1": {
+  "building_use": "outdoor",
+  "space_type": "outdoor",
+  "residential_relevance": "not_residential",
+  "caveat": "自由時報與 NOWnews 報導寫是草屯鎮史館路一家工廠外的車輛起火，死者在車內，不是住宅；死亡人數與原因分類依消防署。",
+  "src": [
+   [
+    "自由時報",
+    "（自由時報：草屯史館路工廠外車輛起火一人死亡報導）",
+    "https://news.ltn.com.tw/news/society/breakingnews/4325255",
+    "2023-06-06"
+   ],
+   [
+    "NOWnews今日新聞",
+    "（NOWnews：草屯車輛起火撞擊工廠一人死亡報導）",
+    "https://www.nownews.com/news/6162351",
+    "2023-06-06"
+   ]
+  ],
+  "reason": "日期同為 2023-06-06，同在南投縣草屯鎮，報導路名史館路與消防署缺字的路名相符，死亡人數同為 1 人；報案時間下午 1 時半與案件編號推測的 13 時相符。",
+  "checked": "2026-12-25",
+  "by": "新聞搜尋排程第 73 次（第三輪）"
+ },
+ "nfa-G22H05A1": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "中央社報導寫是新化區新和庄的民宅，中時新聞網寫是鐵皮屋；報導時起火原因仍在調查，死亡人數與原因分類依消防署。",
+  "src": [
+   [
+    "中央社（Yahoo奇摩新聞轉載）",
+    "（中央社：新化新和庄民宅火警一人不治報導）",
+    "https://tw.news.yahoo.com/%E5%8F%B0%E5%8D%97%E6%96%B0%E5%8C%96%E6%B0%91%E5%AE%85%E7%81%AB%E8%AD%A6-%E5%B1%8B%E5%85%A7%E7%94%B7%E5%AD%90%E7%87%92%E7%87%99%E5%82%B7%E9%80%81%E9%86%AB%E4%B8%8D%E6%B2%BB-051032720.html",
+    "2022-08-05"
+   ],
+   [
+    "中時新聞網",
+    "（中時：新化鐵皮屋火警一人不治報導）",
+    "https://www.chinatimes.com/realtimenews/20220805001548-263201",
+    "2022-08-05"
+   ]
+  ],
+  "reason": "日期同為 2022-08-05，同在台南市新化區新和庄，死亡人數同為 1 人；報案時間為凌晨 0 時 49 分，與案件編號推測的 0 時相符。",
+  "checked": "2026-12-25",
+  "by": "新聞搜尋排程第 73 次（第三輪）"
+ },
+ "nfa-J22H11E1": {
+  "building_use": "non_residential",
+  "space_type": "non_residential",
+  "residential_relevance": "not_residential",
+  "caveat": "ETtoday 與中國時報報導寫是寶山鄉一處高爾夫球場的會館，不是住宅；報導時傷者仍在急救、還沒有人死亡，死亡人數與原因分類依消防署。",
+  "src": [
+   [
+    "ETtoday新聞雲",
+    "（ETtoday：寶山高爾夫球場火警一人重傷報導）",
+    "https://www.ettoday.net/news/20220811/2313969.htm",
+    "2022-08-11"
+   ],
+   [
+    "中國時報",
+    "（中國時報：寶山高爾夫球場會館火警一人命危報導）",
+    "https://www.chinatimes.com/newspapers/20220812000484-260107",
+    "2022-08-12"
+   ]
+  ],
+  "reason": "日期同為 2022-08-11，同在新竹縣寶山鄉，起火為人為點火、唯一傷者即點火者，與消防署起因分類相符；報導時間凌晨 4 時許與案件編號推測的 4 時相符。報導沒有寫路名，也沒有後續死亡報導。",
+  "checked": "2026-12-25",
+  "by": "新聞搜尋排程第 73 次（第三輪）"
+ },
+ "nfa-H21C05I1": {
+  "building_use": "outdoor",
+  "space_type": "outdoor",
+  "residential_relevance": "not_residential",
+  "caveat": "自由時報報導寫是石碇區八分寮產業道路上的一輛計程車起火，不是住宅；死亡人數與原因分類依消防署。",
+  "src": [
+   [
+    "自由時報",
+    "（自由時報：石碇八分寮車輛起火一人死亡報導）",
+    "https://news.ltn.com.tw/news/society/breakingnews/3457102",
+    "2021-03-05"
+   ]
+  ],
+  "reason": "日期同為 2021-03-05，同在新北市石碇區八分寮，死亡人數同為 1 人；報導時間早上 8 時左右與案件編號推測的 8 時相符。",
+  "checked": "2026-12-25",
+  "by": "新聞搜尋排程第 73 次（第三輪）"
+ },
+ "nfa-E20F16K1": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "中時新聞網報導寫是西屯區一處民宅的車庫起火，沒有寫路名；報導時起火原因仍待鑑識，死亡人數與原因分類依消防署。",
+  "src": [
+   [
+    "中時新聞網",
+    "（中時：西屯民宅車庫火警一人死亡報導）",
+    "https://chinatimes.com/realtimenews/20200616003260-263201?chdtv=",
+    "2020-06-16"
+   ]
+  ],
+  "reason": "日期同為 2020-06-16，同在台中市西屯區，死亡人數同為 1 人，警方初步研判的起因與消防署分類相符；下午 2 時多刊出，與案件編號推測的上午 10 時不衝突。報導沒有寫路名。",
+  "checked": "2026-12-25",
+  "by": "新聞搜尋排程第 73 次（第三輪）"
  }
 }
