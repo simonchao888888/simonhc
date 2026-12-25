@@ -14980,5 +14980,232 @@
   "reason": "報導寫 2016-06-18 下午一點多起火，日期與消防署相同，起火時間也與案件編號第 7 碼 N（13 時）相符；員林市惠來街路名相符，死亡人數 1 人相符，疑似廚房熱油起火也與消防署的爐火相符。",
   "checked": "2026-12-25",
   "by": "新聞搜尋排程第 74 次（第三輪）"
+ },
+ "nfa-M23C19W1": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "自由時報與 ETtoday 都寫彰南路一段一棟移工宿舍深夜起火、三人送醫；報導時還沒有人死亡，其中一名女子傷勢危急。死亡人數與原因分類依消防署。",
+  "src": [
+   [
+    "自由時報",
+    "（自由時報：彰化市移工宿舍深夜火警一人命危報導）",
+    "https://news.ltn.com.tw/news/society/breakingnews/4244796",
+    "2023-03-20"
+   ],
+   [
+    "ETtoday",
+    "（ETtoday：彰化宿舍深夜火警三人送醫報導）",
+    "https://www.ettoday.net/news/20230320/2462483.htm",
+    "2023-03-20"
+   ]
+  ],
+  "reason": "同為 2023-03-19 深夜、彰化市彰南路一段；報導約 23 時獲報，與案件編號第 7 碼 W（22 時）相符，並有一人命危。",
+  "checked": "2026-12-25",
+  "by": "新聞搜尋排程第 73 次（第三輪）"
+ },
+ "nfa-N23G09A1": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "自由時報寫草屯鎮石川路一棟透天厝在午夜過後起火，一名長者死亡、一名家人受傷；報導時起火原因待查，原因分類依消防署。",
+  "src": [
+   [
+    "自由時報",
+    "（自由時報：草屯透天厝火警一死一傷報導）",
+    "https://news.ltn.com.tw/news/society/breakingnews/4359066",
+    "2023-07-10"
+   ]
+  ],
+  "reason": "同在草屯鎮石川路、同為 1 人死亡；報導寫 8 日深夜剛過 12 時，與消防署 7 月 9 日、案件編號 A（0 時）相差一天內。",
+  "checked": "2026-12-25",
+  "by": "新聞搜尋排程第 73 次（第三輪）"
+ },
+ "nfa-B22E20L1": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "中央社寫大寮區開封街一棟透天民宅中午前起火，一名女子救出時命危送醫；報導時還沒有人死亡，起火原因待查。死亡人數與原因分類依消防署。",
+  "src": [
+   [
+    "中央社",
+    "（中央社：大寮透天民宅火警一人命危報導）",
+    "https://www.cna.com.tw/news/asoc/202205200139.aspx",
+    "2022-05-20"
+   ]
+  ],
+  "reason": "日期與大寮區開封街相符；報導寫上午 11 時許，與案件編號 L（11 時）相符，並有一人命危。",
+  "checked": "2026-12-25",
+  "by": "新聞搜尋排程第 73 次（第三輪）"
+ },
+ "nfa-J22L11S1": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "自由時報寫竹北市中華路一棟透天厝晚間起火，疑似從神明廳燒起，一名男子嚴重燒燙傷送醫；報導時還沒有人死亡。死亡人數與原因分類依消防署。",
+  "src": [
+   [
+    "自由時報",
+    "（自由時報：竹北民宅晚間火警一人重傷報導）",
+    "https://news.ltn.com.tw/news/society/breakingnews/4151896/",
+    "2022-12-11"
+   ]
+  ],
+  "reason": "日期與竹北市中華路相符；報導寫起火處在神明廳，與消防署原因「祭祀燈燭」相符，約 19 時獲報也接近案件編號 S（18 時）。",
+  "checked": "2026-12-25",
+  "by": "新聞搜尋排程第 73 次（第三輪）"
+ },
+ "nfa-S22L19P1": {
+  "building_use": "non_residential",
+  "space_type": "non_residential",
+  "residential_relevance": "not_residential",
+  "caveat": "NOWnews 寫枋寮鄉屏南工業區一間冷凍公司廠房下午起火，一名男子死亡；報導沒有寫路名，起火原因當時待查。路名與原因分類依消防署。",
+  "src": [
+   [
+    "NOWnews",
+    "（NOWnews：枋寮工業區冷凍廠房火警一人死亡報導）",
+    "https://www.nownews.com/news/6005147",
+    "2022-12-19"
+   ]
+  ],
+  "reason": "日期、枋寮鄉、1 人死亡相符；報導寫下午 3 時許，與案件編號 P（15 時）相符。報導沒有路名，搜尋結果中消防署另一則工廠火災公告標題寫枋寮鄉永翔路工廠，可旁證該路有工廠（只看標題，沒有開啟）。",
+  "checked": "2026-12-25",
+  "by": "新聞搜尋排程第 73 次（第三輪）"
+ },
+ "nfa-N21J31W1": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "央視網寫竹山鎮大義街一處民宅晚間起火，一人死亡、兩人受傷，初步懷疑與菸蒂有關；原因分類依消防署。",
+  "src": [
+   [
+    "央視網（新浪新聞轉載）",
+    "（央視網：竹山民宅晚間火警一死兩傷報導）",
+    "https://news.sina.com.cn/c/2021-11-01/doc-iktzscyy3002902.shtml",
+    "2021-11-01"
+   ]
+  ],
+  "reason": "日期、竹山鎮大義街、1 人死亡、菸蒂起因四項都相符。",
+  "checked": "2026-12-25",
+  "by": "新聞搜尋排程第 73 次（第三輪）"
+ },
+ "nfa-M23J22F1": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "自由時報報導寫是和美鎮東萊路一處透天厝，一名男子送醫後不治。死亡人數與原因分類依消防署開放資料。",
+  "src": [
+   [
+    "自由時報",
+    "（自由時報：和美東萊路透天厝火警一人死亡後續報導）",
+    "https://news.ltn.com.tw/news/Changhua/breakingnews/4468588",
+    "2023-10-24"
+   ]
+  ],
+  "reason": "同為 2023-10-22 和美鎮東萊路，報導寫清晨 5 時 40 分許起火、疑電線走火、1 人死亡，與消防署紀錄的日期、路名、人數、原因相符；消防署災情訊息也列同路段住宅火災。",
+  "checked": "2026-12-25",
+  "by": "新聞搜尋排程第 73 次（第三輪）"
+ },
+ "nfa-V23A31L1": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "自由時報報導寫是台東市博愛路一處住家，一名男子送醫不治；報導當時起火原因還在調查，現場另有放鞭炮與電線走火兩種說法。死亡人數與原因分類依消防署開放資料。",
+  "src": [
+   [
+    "自由時報",
+    "（自由時報：台東市博愛路住家火警一人死亡報導）",
+    "https://news.ltn.com.tw/news/society/breakingnews/4196922",
+    "2023-01-31"
+   ]
+  ],
+  "reason": "同為 2023-01-31 台東市博愛路、1 人死亡；報導寫中午 11 點多通報，與案件編號的 11 時段相符。",
+  "checked": "2026-12-25",
+  "by": "新聞搜尋排程第 73 次（第三輪）"
+ },
+ "nfa-B22E28I1": {
+  "building_use": "mixed",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "自由時報報導寫起火處在三民區義華路一棟住宅大樓的低樓層，一樓是店面、樓上為住家，一名男子送醫不治。死亡人數與原因分類依消防署開放資料。",
+  "src": [
+   [
+    "自由時報",
+    "（自由時報：三民區義華路店面兼住家火警一人死亡報導）",
+    "https://news.ltn.com.tw/news/society/breakingnews/3941904",
+    "2022-05-28"
+   ]
+  ],
+  "reason": "同為 2022-05-28 三民區義華路、1 人死亡；報導寫上午 8 點多起火，與案件編號的 8 時段相符。",
+  "checked": "2026-12-25",
+  "by": "新聞搜尋排程第 73 次（第三輪）"
+ },
+ "nfa-N22I27R1": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "中時報導寫是國姓鄉長北路一處平房民宅，一名長者送醫不治。死亡人數與原因分類依消防署開放資料。",
+  "src": [
+   [
+    "中時新聞網",
+    "（中時新聞網：國姓鄉長北路民宅火警一人死亡報導）",
+    "https://www.chinatimes.com/realtimenews/20220928003142-260402",
+    "2022-09-28"
+   ]
+  ],
+  "reason": "同為 2022-09-27 國姓鄉長北路、1 人死亡；報導寫傍晚起火，與案件編號的 17 時段相符。",
+  "checked": "2026-12-25",
+  "by": "新聞搜尋排程第 73 次（第三輪）"
+ },
+ "nfa-E20J05O1": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "中時報導寫是南屯區永春東三路一處透天厝；報導時一名男子命危送醫，還沒有寫死亡結果。死亡人數與原因分類依消防署開放資料。",
+  "src": [
+   [
+    "中時新聞網",
+    "（中時新聞網：南屯區永春東三路透天厝火警一人命危報導）",
+    "https://www.chinatimes.com/realtimenews/20201005003772-260402",
+    "2020-10-05"
+   ]
+  ],
+  "reason": "同為 2020-10-05 南屯區永春東三路；報導寫 14:51 報案，與案件編號的 14 時段相符，1 人心肺功能停止送醫與紀錄死亡 1 人相合。",
+  "checked": "2026-12-25",
+  "by": "新聞搜尋排程第 73 次（第三輪）"
+ },
+ "nfa-M20H28E1": {
+  "building_use": "non_residential",
+  "space_type": "non_residential",
+  "residential_relevance": "not_residential",
+  "caveat": "自由時報報導寫是員林市莒光路一家早餐店，一名員工死亡、另有兩人受傷；報導沒有寫樓上是否住人。死亡人數與原因分類依消防署開放資料。",
+  "src": [
+   [
+    "自由時報",
+    "（自由時報：員林市莒光路早餐店火警一死二傷報導）",
+    "https://news.ltn.com.tw/news/society/breakingnews/3274001",
+    "2020-08-28"
+   ]
+  ],
+  "reason": "同為 2020-08-28 員林市莒光路、1 人死亡；報導寫清晨 4 時 3 分通報、疑更換瓦斯時外洩，與案件編號的 4 時段及原因分類相符。",
+  "checked": "2026-12-25",
+  "by": "新聞搜尋排程第 73 次（第三輪）"
+ },
+ "nfa-B19F11V1": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "三立報導寫是林園區鳳林路三段一處透天厝民宅，一名男子送醫不治。死亡人數與原因分類依消防署開放資料。",
+  "src": [
+   [
+    "三立新聞網",
+    "（三立新聞網：林園區鳳林路三段透天厝火警一人死亡報導）",
+    "https://www.setn.com/News.aspx?NewsID=554260",
+    "2019-06-12"
+   ]
+  ],
+  "reason": "同為 2019-06-11 林園區鳳林路三段、1 人死亡；報導寫晚間 9 時許起火、疑電線走火，與案件編號的 21 時段及原因分類相符；消防署災情訊息也列同路段住宅火災。",
+  "checked": "2026-12-25",
+  "by": "新聞搜尋排程第 73 次（第三輪）"
  }
 }
