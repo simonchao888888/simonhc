@@ -48473,9 +48473,7 @@
    "cause": "菸蒂",
    "deaths": 1,
    "prev": "not_found",
-   "status": "claimed",
-   "claimed_by": "1225-1051-A5",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "status": "pending"
   },
   {
    "key": "nfa-I13F16B1#r3",
@@ -48487,9 +48485,7 @@
    "cause": "縱火",
    "deaths": 1,
    "prev": "not_found",
-   "status": "claimed",
-   "claimed_by": "1225-1051-A5",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "status": "pending"
   },
   {
    "key": "nfa-I13L01H1#r3",
@@ -48501,9 +48497,7 @@
    "cause": "電氣",
    "deaths": 1,
    "prev": "not_found",
-   "status": "claimed",
-   "claimed_by": "1225-1051-A5",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "status": "pending"
   },
   {
    "key": "nfa-M13J28H1#r3",
@@ -48515,9 +48509,7 @@
    "cause": "菸蒂",
    "deaths": 1,
    "prev": "not_found",
-   "status": "claimed",
-   "claimed_by": "1225-1051-A5",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "status": "pending"
   },
   {
    "key": "nfa-N13K17K1#r3",
@@ -48529,9 +48521,7 @@
    "cause": "其他",
    "deaths": 1,
    "prev": "not_found",
-   "status": "claimed",
-   "claimed_by": "1225-1051-A5",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "status": "pending"
   },
   {
    "key": "nfa-O13B28V1#r3",
@@ -48543,9 +48533,7 @@
    "cause": "電氣",
    "deaths": 1,
    "prev": "not_found",
-   "status": "claimed",
-   "claimed_by": "1225-1051-A5",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "status": "pending"
   },
   {
    "key": "nfa-O13D18G1#r3",
@@ -48557,9 +48545,7 @@
    "cause": "其他",
    "deaths": 1,
    "prev": "not_found",
-   "status": "claimed",
-   "claimed_by": "1225-1051-A5",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "status": "pending"
   },
   {
    "key": "nfa-P13B26E1#r3",
@@ -48571,9 +48557,7 @@
    "cause": "電氣",
    "deaths": 1,
    "prev": "not_found",
-   "status": "claimed",
-   "claimed_by": "1225-1051-A5",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "status": "pending"
   },
   {
    "key": "nfa-T13B02W1#r3",
@@ -48585,9 +48569,7 @@
    "cause": "菸蒂",
    "deaths": 1,
    "prev": "not_found",
-   "status": "claimed",
-   "claimed_by": "1225-1051-A5",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "status": "pending"
   },
   {
    "key": "nfa-T13C19O1#r3",
@@ -48599,9 +48581,7 @@
    "cause": "縱火",
    "deaths": 1,
    "prev": "not_found",
-   "status": "claimed",
-   "claimed_by": "1225-1051-A5",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "status": "pending"
   },
   {
    "key": "nfa-T13E10N1#r3",
@@ -48613,9 +48593,7 @@
    "cause": "其他",
    "deaths": 1,
    "prev": "unclear",
-   "status": "claimed",
-   "claimed_by": "1225-1051-A5",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "status": "pending"
   },
   {
    "key": "nfa-U13A06H1#r3",
@@ -48627,9 +48605,7 @@
    "cause": "縱火",
    "deaths": 1,
    "prev": "not_found",
-   "status": "claimed",
-   "claimed_by": "1225-1051-A5",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "status": "pending"
   },
   {
    "key": "nfa-V13C18U2#r3",
@@ -48641,9 +48617,7 @@
    "cause": "菸蒂",
    "deaths": 1,
    "prev": "not_found",
-   "status": "claimed",
-   "claimed_by": "1225-1051-A5",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "status": "pending"
   },
   {
    "key": "nfa-B24E28Q1#r3",
@@ -48655,9 +48629,12 @@
    "cause": "自殺",
    "deaths": 1,
    "prev": "not_found",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1225-1051-A5",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "claimed_at": "2026-12-25T11:17:38+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-25T11:28:10+08:00",
+   "run": "第 74 次"
   },
   {
    "key": "nfa-B24I05C1#r3",
@@ -48669,9 +48646,12 @@
    "cause": "自殺",
    "deaths": 1,
    "prev": "not_found",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1225-1051-A5",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "claimed_at": "2026-12-25T11:17:38+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-25T11:28:10+08:00",
+   "run": "第 74 次"
   },
   {
    "key": "nfa-E24F24H2#r3",
@@ -48683,9 +48663,12 @@
    "cause": "自殺",
    "deaths": 1,
    "prev": "not_found",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1225-1051-A5",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "claimed_at": "2026-12-25T11:17:38+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-25T11:28:10+08:00",
+   "run": "第 74 次"
   },
   {
    "key": "nfa-E24J21A1#r3",
@@ -48697,9 +48680,12 @@
    "cause": "自殺",
    "deaths": 1,
    "prev": "not_found",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1225-1051-A5",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "claimed_at": "2026-12-25T11:17:38+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-25T11:28:10+08:00",
+   "run": "第 74 次"
   },
   {
    "key": "nfa-F24H02Q1#r3",
@@ -48711,9 +48697,12 @@
    "cause": "自殺",
    "deaths": 1,
    "prev": "not_found",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1225-1051-A5",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "claimed_at": "2026-12-25T11:17:38+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-25T11:28:10+08:00",
+   "run": "第 74 次"
   },
   {
    "key": "nfa-G24C24X1#r3",
@@ -48725,9 +48714,12 @@
    "cause": "自殺",
    "deaths": 1,
    "prev": "not_found",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1225-1051-A5",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "claimed_at": "2026-12-25T11:17:38+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-25T11:28:10+08:00",
+   "run": "第 74 次"
   },
   {
    "key": "nfa-H24A15R1#r3",
@@ -48739,9 +48731,12 @@
    "cause": "自殺",
    "deaths": 1,
    "prev": "not_found",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1225-1051-A5",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "claimed_at": "2026-12-25T11:17:38+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-25T11:28:10+08:00",
+   "run": "第 74 次"
   },
   {
    "key": "nfa-H24B09A1#r3",
@@ -48753,9 +48748,12 @@
    "cause": "自殺",
    "deaths": 1,
    "prev": "not_found",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1225-1051-A5",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "claimed_at": "2026-12-25T11:17:38+08:00",
+   "result": "unclear",
+   "done_at": "2026-12-25T11:28:10+08:00",
+   "run": "第 74 次"
   },
   {
    "key": "nfa-H24C16J1#r3",
@@ -48767,9 +48765,12 @@
    "cause": "自殺",
    "deaths": 1,
    "prev": "not_found",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1225-1051-A5",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "claimed_at": "2026-12-25T11:17:38+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-25T11:28:10+08:00",
+   "run": "第 74 次"
   },
   {
    "key": "nfa-H24F03Q1#r3",
@@ -48781,9 +48782,7 @@
    "cause": "自殺",
    "deaths": 1,
    "prev": "not_found",
-   "status": "claimed",
-   "claimed_by": "1225-1051-A5",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "status": "pending"
   },
   {
    "key": "nfa-H24I16W1#r3",
@@ -48795,9 +48794,7 @@
    "cause": "自殺",
    "deaths": 1,
    "prev": "unclear",
-   "status": "claimed",
-   "claimed_by": "1225-1051-A5",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "status": "pending"
   },
   {
    "key": "nfa-I24C15O1#r3",
@@ -48809,9 +48806,7 @@
    "cause": "自殺",
    "deaths": 1,
    "prev": "unclear",
-   "status": "claimed",
-   "claimed_by": "1225-1051-A5",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "status": "pending"
   },
   {
    "key": "nfa-I24F21N1#r3",
@@ -48823,9 +48818,7 @@
    "cause": "自殺",
    "deaths": 1,
    "prev": "not_found",
-   "status": "claimed",
-   "claimed_by": "1225-1051-A5",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "status": "pending"
   },
   {
    "key": "nfa-I24G10K1#r3",
@@ -48837,9 +48830,7 @@
    "cause": "自殺",
    "deaths": 1,
    "prev": "not_found",
-   "status": "claimed",
-   "claimed_by": "1225-1051-A5",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "status": "pending"
   },
   {
    "key": "nfa-I24G24B1#r3",
@@ -48851,9 +48842,7 @@
    "cause": "自殺",
    "deaths": 1,
    "prev": "not_found",
-   "status": "claimed",
-   "claimed_by": "1225-1051-A5",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "status": "pending"
   },
   {
    "key": "nfa-J24H26N1#r3",
@@ -48865,9 +48854,7 @@
    "cause": "自殺",
    "deaths": 1,
    "prev": "not_found",
-   "status": "claimed",
-   "claimed_by": "1225-1051-A5",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "status": "pending"
   },
   {
    "key": "nfa-N24L30D1#r3",
@@ -48879,9 +48866,7 @@
    "cause": "自殺",
    "deaths": 1,
    "prev": "not_found",
-   "status": "claimed",
-   "claimed_by": "1225-1051-A5",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "status": "pending"
   },
   {
    "key": "nfa-T24H07G1#r3",
@@ -54834,9 +54819,12 @@
     "尖石鄉",
     "五峰鄉"
    ],
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1225-1051-S5",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "claimed_at": "2026-12-25T11:17:38+08:00",
+   "result": "done",
+   "done_at": "2026-12-25T11:28:10+08:00",
+   "run": "第 74 次"
   },
   {
    "key": "slice-2007-桃園市#r3",
@@ -54851,9 +54839,12 @@
     "新屋區",
     "觀音區"
    ],
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1225-1051-S5",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "claimed_at": "2026-12-25T11:17:38+08:00",
+   "result": "done",
+   "done_at": "2026-12-25T11:28:10+08:00",
+   "run": "第 74 次"
   },
   {
    "key": "slice-2007-台中市#r3",
@@ -54874,9 +54865,12 @@
     "烏日區",
     "中區"
    ],
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1225-1051-S5",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "claimed_at": "2026-12-25T11:17:38+08:00",
+   "result": "done",
+   "done_at": "2026-12-25T11:28:10+08:00",
+   "run": "第 74 次"
   },
   {
    "key": "slice-2007-高雄市#r3",
@@ -54908,9 +54902,12 @@
     "彌陀區",
     "梓官區"
    ],
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1225-1051-S5",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "claimed_at": "2026-12-25T11:17:38+08:00",
+   "result": "done",
+   "done_at": "2026-12-25T11:28:10+08:00",
+   "run": "第 74 次"
   },
   {
    "key": "slice-2006-新北市#r3",
@@ -54929,9 +54926,12 @@
     "金山區",
     "石門區"
    ],
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1225-1051-S5",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "claimed_at": "2026-12-25T11:17:38+08:00",
+   "result": "done",
+   "done_at": "2026-12-25T11:28:10+08:00",
+   "run": "第 74 次"
   },
   {
    "key": "slice-2006-台中市#r3",
@@ -54952,9 +54952,12 @@
     "烏日區",
     "東區"
    ],
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1225-1051-S5",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "claimed_at": "2026-12-25T11:17:38+08:00",
+   "result": "done",
+   "done_at": "2026-12-25T11:28:10+08:00",
+   "run": "第 74 次"
   },
   {
    "key": "slice-2006-台南市#r3",
@@ -54988,9 +54991,7 @@
     "七股區",
     "將軍區"
    ],
-   "status": "claimed",
-   "claimed_by": "1225-1051-S5",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "status": "pending"
   },
   {
    "key": "slice-2006-新竹市#r3",
@@ -55003,9 +55004,7 @@
     "尖石鄉",
     "五峰鄉"
    ],
-   "status": "claimed",
-   "claimed_by": "1225-1051-S5",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "status": "pending"
   },
   {
    "key": "slice-2006-高雄市#r3",
@@ -55040,9 +55039,7 @@
     "梓官區",
     "旗津區"
    ],
-   "status": "claimed",
-   "claimed_by": "1225-1051-S5",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "status": "pending"
   },
   {
    "key": "slice-2005-新北市#r3",
@@ -55064,9 +55061,7 @@
     "金山區",
     "石門區"
    ],
-   "status": "claimed",
-   "claimed_by": "1225-1051-S5",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "status": "pending"
   },
   {
    "key": "slice-2005-桃園市#r3",
@@ -55077,9 +55072,7 @@
    "dists": [
     "復興區"
    ],
-   "status": "claimed",
-   "claimed_by": "1225-1051-S5",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "status": "pending"
   },
   {
    "key": "slice-2005-台中市#r3",
@@ -55100,9 +55093,7 @@
     "霧峰區",
     "中區"
    ],
-   "status": "claimed",
-   "claimed_by": "1225-1051-S5",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "status": "pending"
   },
   {
    "key": "slice-2005-新竹市#r3",
@@ -55118,9 +55109,7 @@
     "五峰鄉",
     "寶山鄉"
    ],
-   "status": "claimed",
-   "claimed_by": "1225-1051-S5",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "status": "pending"
   },
   {
    "key": "slice-2005-高雄市#r3",
@@ -55155,9 +55144,7 @@
     "旗津區",
     "左營區"
    ],
-   "status": "claimed",
-   "claimed_by": "1225-1051-S5",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "status": "pending"
   },
   {
    "key": "slice-2005-台南市#r3",
@@ -55187,9 +55174,7 @@
     "東山區",
     "將軍區"
    ],
-   "status": "claimed",
-   "claimed_by": "1225-1051-S5",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "status": "pending"
   },
   {
    "key": "slice-2004-台南市#r3",
@@ -55219,9 +55204,12 @@
     "東山區",
     "七股區"
    ],
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1225-1051-S6",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "claimed_at": "2026-12-25T11:17:38+08:00",
+   "result": "done",
+   "done_at": "2026-12-25T11:28:10+08:00",
+   "run": "第 74 次"
   },
   {
    "key": "slice-2004-桃園市#r3",
@@ -55233,9 +55221,12 @@
     "復興區",
     "桃園區"
    ],
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1225-1051-S6",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "claimed_at": "2026-12-25T11:17:38+08:00",
+   "result": "done",
+   "done_at": "2026-12-25T11:28:10+08:00",
+   "run": "第 74 次"
   },
   {
    "key": "slice-2004-台中市#r3",
@@ -55258,9 +55249,12 @@
     "中區",
     "潭子區"
    ],
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1225-1051-S6",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "claimed_at": "2026-12-25T11:17:38+08:00",
+   "result": "done",
+   "done_at": "2026-12-25T11:28:10+08:00",
+   "run": "第 74 次"
   },
   {
    "key": "slice-2004-新北市#r3",
@@ -55286,9 +55280,12 @@
     "金山區",
     "石門區"
    ],
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1225-1051-S6",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "claimed_at": "2026-12-25T11:17:38+08:00",
+   "result": "done",
+   "done_at": "2026-12-25T11:28:10+08:00",
+   "run": "第 74 次"
   },
   {
    "key": "slice-2004-高雄市#r3",
@@ -55320,9 +55317,12 @@
     "彌陀區",
     "梓官區"
    ],
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1225-1051-S6",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "claimed_at": "2026-12-25T11:17:38+08:00",
+   "result": "done",
+   "done_at": "2026-12-25T11:28:10+08:00",
+   "run": "第 74 次"
   },
   {
    "key": "slice-2004-台北市#r3",
@@ -55333,9 +55333,12 @@
    "dists": [
     "南港區"
    ],
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1225-1051-S6",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "claimed_at": "2026-12-25T11:17:38+08:00",
+   "result": "done",
+   "done_at": "2026-12-25T11:28:10+08:00",
+   "run": "第 74 次"
   },
   {
    "key": "slice-2004-新竹市#r3",
@@ -55348,9 +55351,12 @@
     "尖石鄉",
     "五峰鄉"
    ],
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1225-1051-S6",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "claimed_at": "2026-12-25T11:17:38+08:00",
+   "result": "done",
+   "done_at": "2026-12-25T11:28:10+08:00",
+   "run": "第 74 次"
   },
   {
    "key": "slice-2003-台南市#r3",
@@ -55380,9 +55386,7 @@
     "七股區",
     "將軍區"
    ],
-   "status": "claimed",
-   "claimed_by": "1225-1051-S6",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "status": "pending"
   },
   {
    "key": "slice-2003-新竹市#r3",
@@ -55398,9 +55402,7 @@
     "五峰鄉",
     "寶山鄉"
    ],
-   "status": "claimed",
-   "claimed_by": "1225-1051-S6",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "status": "pending"
   },
   {
    "key": "slice-2003-台北市#r3",
@@ -55413,9 +55415,7 @@
     "大同區",
     "北投區"
    ],
-   "status": "claimed",
-   "claimed_by": "1225-1051-S6",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "status": "pending"
   },
   {
    "key": "slice-2003-桃園市#r3",
@@ -55427,9 +55427,7 @@
     "桃園區",
     "龍潭區"
    ],
-   "status": "claimed",
-   "claimed_by": "1225-1051-S6",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "status": "pending"
   },
   {
    "key": "slice-2003-台中市#r3",
@@ -55453,9 +55451,7 @@
     "烏日區",
     "太平區"
    ],
-   "status": "claimed",
-   "claimed_by": "1225-1051-S6",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "status": "pending"
   },
   {
    "key": "slice-2003-高雄市#r3",
@@ -55491,9 +55487,7 @@
     "旗津區",
     "左營區"
    ],
-   "status": "claimed",
-   "claimed_by": "1225-1051-S6",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "status": "pending"
   },
   {
    "key": "slice-2003-新北市#r3",
@@ -55515,9 +55509,7 @@
     "金山區",
     "石門區"
    ],
-   "status": "claimed",
-   "claimed_by": "1225-1051-S6",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "status": "pending"
   },
   {
    "key": "slice-2002-桃園市#r3",
@@ -55530,9 +55522,7 @@
     "大溪區",
     "桃園區"
    ],
-   "status": "claimed",
-   "claimed_by": "1225-1051-S6",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "status": "pending"
   },
   {
    "key": "slice-2002-新竹市#r3",
@@ -55547,9 +55537,12 @@
     "尖石鄉",
     "五峰鄉"
    ],
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1225-1051-S7",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "claimed_at": "2026-12-25T11:17:38+08:00",
+   "result": "done",
+   "done_at": "2026-12-25T11:28:10+08:00",
+   "run": "第 74 次"
   },
   {
    "key": "slice-2002-台中市#r3",
@@ -55566,9 +55559,12 @@
     "和平區",
     "南區"
    ],
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1225-1051-S7",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "claimed_at": "2026-12-25T11:17:38+08:00",
+   "result": "done",
+   "done_at": "2026-12-25T11:28:10+08:00",
+   "run": "第 74 次"
   },
   {
    "key": "slice-2002-高雄市#r3",
@@ -55600,9 +55596,12 @@
     "梓官區",
     "鼓山區"
    ],
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1225-1051-S7",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "claimed_at": "2026-12-25T11:17:38+08:00",
+   "result": "done",
+   "done_at": "2026-12-25T11:28:10+08:00",
+   "run": "第 74 次"
   },
   {
    "key": "slice-2002-台南市#r3",
@@ -55630,9 +55629,7 @@
     "東山區",
     "將軍區"
    ],
-   "status": "claimed",
-   "claimed_by": "1225-1051-S7",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "status": "pending"
   },
   {
    "key": "slice-2002-新北市#r3",
@@ -55653,9 +55650,7 @@
     "萬里區",
     "石門區"
    ],
-   "status": "claimed",
-   "claimed_by": "1225-1051-S7",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "status": "pending"
   },
   {
    "key": "slice-2002-台北市#r3",
@@ -55666,9 +55661,7 @@
    "dists": [
     "南港區"
    ],
-   "status": "claimed",
-   "claimed_by": "1225-1051-S7",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "status": "pending"
   },
   {
    "key": "slice-2001-台北市#r3",
@@ -55679,9 +55672,7 @@
    "dists": [
     "南港區"
    ],
-   "status": "claimed",
-   "claimed_by": "1225-1051-S7",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "status": "pending"
   },
   {
    "key": "slice-2001-新北市#r3",
@@ -55709,9 +55700,7 @@
     "萬里區",
     "金山區"
    ],
-   "status": "claimed",
-   "claimed_by": "1225-1051-S7",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "status": "pending"
   },
   {
    "key": "slice-2001-桃園市#r3",
@@ -55723,9 +55712,7 @@
     "復興區",
     "桃園區"
    ],
-   "status": "claimed",
-   "claimed_by": "1225-1051-S7",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "status": "pending"
   },
   {
    "key": "slice-2001-台中市#r3",
@@ -55749,9 +55736,7 @@
     "北區",
     "北屯區"
    ],
-   "status": "claimed",
-   "claimed_by": "1225-1051-S7",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "status": "pending"
   },
   {
    "key": "slice-2001-台南市#r3",
@@ -55780,9 +55765,7 @@
     "七股區",
     "將軍區"
    ],
-   "status": "claimed",
-   "claimed_by": "1225-1051-S7",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "status": "pending"
   },
   {
    "key": "slice-2001-高雄市#r3",
@@ -55814,9 +55797,7 @@
     "旗津區",
     "左營區"
    ],
-   "status": "claimed",
-   "claimed_by": "1225-1051-S7",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "status": "pending"
   },
   {
    "key": "slice-2001-新竹市#r3",
@@ -55831,9 +55812,7 @@
     "尖石鄉",
     "五峰鄉"
    ],
-   "status": "claimed",
-   "claimed_by": "1225-1051-S7",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "status": "pending"
   },
   {
    "key": "slice-2000-新竹市#r3",
@@ -55848,9 +55827,7 @@
     "五峰鄉",
     "寶山鄉"
    ],
-   "status": "claimed",
-   "claimed_by": "1225-1051-S7",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "status": "pending"
   },
   {
    "key": "slice-2000-新北市#r3",
@@ -55873,9 +55850,7 @@
     "金山區",
     "石門區"
    ],
-   "status": "claimed",
-   "claimed_by": "1225-1051-S7",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "status": "pending"
   },
   {
    "key": "slice-2000-台南市#r3",
@@ -65062,49 +65037,62 @@
    "key": "lead-6843b75d26#r3",
    "pool": "leads",
    "slice": "1999-基隆市",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1225-1051-L3",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "claimed_at": "2026-12-25T11:17:38+08:00",
+   "result": "close",
+   "done_at": "2026-12-25T11:28:10+08:00",
+   "run": "第 74 次"
   },
   {
    "key": "lead-a5242e9979#r3",
    "pool": "leads",
    "slice": "1998-澎湖縣",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1225-1051-L3",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "claimed_at": "2026-12-25T11:17:38+08:00",
+   "result": "keep",
+   "done_at": "2026-12-25T11:28:10+08:00",
+   "run": "第 74 次"
   },
   {
    "key": "lead-419f187f23#r3",
    "pool": "leads",
    "slice": "1997-苗栗縣",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1225-1051-L3",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "claimed_at": "2026-12-25T11:17:38+08:00",
+   "result": "close",
+   "done_at": "2026-12-25T11:28:10+08:00",
+   "run": "第 74 次"
   },
   {
    "key": "lead-fb505f5612#r3",
    "pool": "leads",
    "slice": "1996-台中市",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1225-1051-L3",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "claimed_at": "2026-12-25T11:17:38+08:00",
+   "result": "keep",
+   "done_at": "2026-12-25T11:28:10+08:00",
+   "run": "第 74 次"
   },
   {
    "key": "lead-9d52cfbb47#r3",
    "pool": "leads",
    "slice": "1994-台北市",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1225-1051-L3",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "claimed_at": "2026-12-25T11:17:38+08:00",
+   "result": "keep",
+   "done_at": "2026-12-25T11:28:10+08:00",
+   "run": "第 74 次"
   },
   {
    "key": "lead-0459dd8cea#r3",
    "pool": "leads",
    "slice": "1994-嘉義縣",
-   "status": "claimed",
-   "claimed_by": "1225-1051-L3",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "status": "pending"
   },
   {
    "key": "tw-2015-11-nanzi-home-father-in-law#r3",
@@ -68473,9 +68461,12 @@
     ]
    ],
    "tried": 2,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1225-1051-C4",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "claimed_at": "2026-12-25T11:17:38+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-25T11:28:10+08:00",
+   "run": "第 74 次"
   },
   {
    "key": "tw-2012-10-kaohsiung-zuoying-nanzi-rental#r3",
@@ -68492,9 +68483,12 @@
     ]
    ],
    "tried": 2,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1225-1051-C4",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "claimed_at": "2026-12-25T11:17:38+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-25T11:28:10+08:00",
+   "run": "第 74 次"
   },
   {
    "key": "tw-2012-11-yilan-city-apartment-death#r3",
@@ -68511,9 +68505,12 @@
     ]
    ],
    "tried": 2,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1225-1051-C4",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "claimed_at": "2026-12-25T11:17:38+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-25T11:28:10+08:00",
+   "run": "第 74 次"
   },
   {
    "key": "tw-2012-12-taipei-xining-s-suite-two#r3",
@@ -68530,9 +68527,12 @@
     ]
    ],
    "tried": 2,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1225-1051-C4",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "claimed_at": "2026-12-25T11:17:38+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-25T11:28:10+08:00",
+   "run": "第 74 次"
   },
   {
    "key": "tw-2011-01-xitun-home-death#r3",
@@ -68549,9 +68549,7 @@
     ]
    ],
    "tried": 2,
-   "status": "claimed",
-   "claimed_by": "1225-1051-C4",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "status": "pending"
   },
   {
    "key": "tw-2011-01-guishan-xinxing1-apartment-fire#r3",
@@ -68568,9 +68566,12 @@
     ]
    ],
    "tried": 2,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1225-1051-C4",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "claimed_at": "2026-12-25T11:17:38+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-25T11:28:10+08:00",
+   "run": "第 74 次"
   },
   {
    "key": "tw-2011-02-xizhou-rental-woman#r3",
@@ -68587,9 +68588,12 @@
     ]
    ],
    "tried": 2,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1225-1051-C4",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "claimed_at": "2026-12-25T11:17:38+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-25T11:28:10+08:00",
+   "run": "第 74 次"
   },
   {
    "key": "tw-2011-02-gongguan-zhongyi-house-fire#r3",
@@ -68606,9 +68610,12 @@
     ]
    ],
    "tried": 2,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1225-1051-C4",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "claimed_at": "2026-12-25T11:17:38+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-25T11:28:10+08:00",
+   "run": "第 74 次"
   },
   {
    "key": "tw-2011-02-changhua-nanguo-apartment-fire#r3",
@@ -68625,9 +68632,12 @@
     ]
    ],
    "tried": 2,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1225-1051-C4",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "claimed_at": "2026-12-25T11:17:38+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-25T11:28:10+08:00",
+   "run": "第 74 次"
   },
   {
    "key": "hc-2011-02-co#r3",
@@ -68644,9 +68654,12 @@
     ]
    ],
    "tried": 2,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1225-1051-C4",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "claimed_at": "2026-12-25T11:17:38+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-25T11:28:10+08:00",
+   "run": "第 74 次"
   },
   {
    "key": "tw-2011-03-tainan-science-park-dorm#r3",
@@ -68663,9 +68676,12 @@
     ]
    ],
    "tried": 2,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1225-1051-C4",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "claimed_at": "2026-12-25T11:17:38+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-25T11:28:10+08:00",
+   "run": "第 74 次"
   },
   {
    "key": "tw-2011-04-tainan-gongyuan-home-fall#r3",
@@ -68682,9 +68698,12 @@
     ]
    ],
    "tried": 2,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1225-1051-C4",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "claimed_at": "2026-12-25T11:17:38+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-25T11:28:10+08:00",
+   "run": "第 74 次"
   },
   {
    "key": "tw-2011-05-liujiao-home-woman#r3",
@@ -68701,9 +68720,7 @@
     ]
    ],
    "tried": 2,
-   "status": "claimed",
-   "claimed_by": "1225-1051-C4",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "status": "pending"
   },
   {
    "key": "tw-2011-06-kaohsiung-rental-fall#r3",
@@ -68720,9 +68737,7 @@
     ]
    ],
    "tried": 2,
-   "status": "claimed",
-   "claimed_by": "1225-1051-C4",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "status": "pending"
   },
   {
    "key": "tw-2011-07-bade-jieshou2-home-owner#r3",
@@ -68739,9 +68754,12 @@
     ]
    ],
    "tried": 2,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1225-1051-C4",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "claimed_at": "2026-12-25T11:17:38+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-25T11:28:10+08:00",
+   "run": "第 74 次"
   },
   {
    "key": "tw-2011-07-fengyuan-zhongzheng-rental#r3",
@@ -68758,9 +68776,12 @@
     ]
    ],
    "tried": 2,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1225-1051-C4",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "claimed_at": "2026-12-25T11:17:38+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-25T11:28:10+08:00",
+   "run": "第 74 次"
   },
   {
    "key": "tw-2011-08-liujiao-home-man#r3",
@@ -68777,9 +68798,12 @@
     ]
    ],
    "tried": 2,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1225-1051-C4",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "claimed_at": "2026-12-25T11:17:38+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-25T11:28:10+08:00",
+   "run": "第 74 次"
   },
   {
    "key": "tw-2011-11-taoyuan-tower-resident-fall#r3",
@@ -68796,9 +68820,7 @@
     ]
    ],
    "tried": 2,
-   "status": "claimed",
-   "claimed_by": "1225-1051-C4",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "status": "pending"
   },
   {
    "key": "tw-2011-12-puzi-rental#r3",
@@ -68815,9 +68837,12 @@
     ]
    ],
    "tried": 2,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1225-1051-C4",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "claimed_at": "2026-12-25T11:17:38+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-25T11:28:10+08:00",
+   "run": "第 74 次"
   },
   {
    "key": "tw-2011-12-dongshan-nanxi-rowhouse-fire#r3",
@@ -68834,9 +68859,12 @@
     ]
    ],
    "tried": 2,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1225-1051-C4",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "claimed_at": "2026-12-25T11:17:38+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-25T11:28:10+08:00",
+   "run": "第 74 次"
   },
   {
    "key": "tw-2011-12-neihu-home-fall#r3",
@@ -68853,9 +68881,7 @@
     ]
    ],
    "tried": 2,
-   "status": "claimed",
-   "claimed_by": "1225-1051-C4",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "status": "pending"
   },
   {
    "key": "tw-2011-12-taipei-kangding-home-fall#r3",
@@ -68872,9 +68898,7 @@
     ]
    ],
    "tried": 2,
-   "status": "claimed",
-   "claimed_by": "1225-1051-C4",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "status": "pending"
   },
   {
    "key": "tw-2010-01-xinpu-home-co-three#r3",
@@ -68891,9 +68915,12 @@
     ]
    ],
    "tried": 2,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1225-1051-C4",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "claimed_at": "2026-12-25T11:17:38+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-25T11:28:10+08:00",
+   "run": "第 74 次"
   },
   {
    "key": "tw-2010-02-beidou-douyuan-fire#r3",
@@ -68910,9 +68937,12 @@
     ]
    ],
    "tried": 2,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1225-1051-C4",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "claimed_at": "2026-12-25T11:17:38+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-25T11:28:10+08:00",
+   "run": "第 74 次"
   },
   {
    "key": "new-2010-02-co-cases#r3",
@@ -68929,9 +68959,7 @@
     ]
    ],
    "tried": 2,
-   "status": "claimed",
-   "claimed_by": "1225-1051-C4",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "status": "pending"
   },
   {
    "key": "tw-2010-03-wanluan-shack-arson#r3",
@@ -68948,9 +68976,12 @@
     ]
    ],
    "tried": 2,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1225-1051-C5",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "claimed_at": "2026-12-25T11:17:38+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-25T11:28:10+08:00",
+   "run": "第 74 次"
   },
   {
    "key": "tw-2010-03-taipei-keelung-rd2-co-two#r3",
@@ -68967,9 +68998,12 @@
     ]
    ],
    "tried": 2,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1225-1051-C5",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "claimed_at": "2026-12-25T11:17:38+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-25T11:28:10+08:00",
+   "run": "第 74 次"
   },
   {
    "key": "tw-2010-04-huatan-hushan-gas#r3",
@@ -68986,9 +69020,12 @@
     ]
    ],
    "tried": 2,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1225-1051-C5",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "claimed_at": "2026-12-25T11:17:38+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-25T11:28:10+08:00",
+   "run": "第 74 次"
   },
   {
    "key": "tw-2010-05-pingzhen-house-couple#r3",
@@ -69005,9 +69042,12 @@
     ]
    ],
    "tried": 2,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1225-1051-C5",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "claimed_at": "2026-12-25T11:17:38+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-25T11:28:10+08:00",
+   "run": "第 74 次"
   },
   {
    "key": "tw-2010-05-daliao-home-suspect#r3",
@@ -69024,9 +69064,12 @@
     ]
    ],
    "tried": 2,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1225-1051-C5",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "claimed_at": "2026-12-25T11:17:38+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-25T11:28:10+08:00",
+   "run": "第 74 次"
   },
   {
    "key": "tw-2010-06-tainan-east-tower-fall#r3",
@@ -69043,9 +69086,12 @@
     ]
    ],
    "tried": 2,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1225-1051-C5",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "claimed_at": "2026-12-25T11:17:38+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-25T11:28:10+08:00",
+   "run": "第 74 次"
   },
   {
    "key": "tw-2010-06-zhonghe-jingan-home-two#r3",
@@ -69062,9 +69108,12 @@
     ]
    ],
    "tried": 2,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1225-1051-C5",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "claimed_at": "2026-12-25T11:17:38+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-25T11:28:10+08:00",
+   "run": "第 74 次"
   },
   {
    "key": "tw-2010-07-zhongli-rongmin-home#r3",
@@ -69081,9 +69130,12 @@
     ]
    ],
    "tried": 2,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1225-1051-C5",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "claimed_at": "2026-12-25T11:17:38+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-25T11:28:10+08:00",
+   "run": "第 74 次"
   },
   {
    "key": "tw-2010-07-douliu-townhouse-fire-four#r3",
@@ -69100,9 +69152,12 @@
     ]
    ],
    "tried": 2,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1225-1051-C5",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "claimed_at": "2026-12-25T11:17:38+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-25T11:28:10+08:00",
+   "run": "第 74 次"
   },
   {
    "key": "tw-2010-08-gangshan-home-mother-child#r3",
@@ -69123,9 +69178,12 @@
     ]
    ],
    "tried": 2,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1225-1051-C5",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "claimed_at": "2026-12-25T11:17:38+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-25T11:28:10+08:00",
+   "run": "第 74 次"
   },
   {
    "key": "tw-2010-08-taoyuan-home-fall#r3",
@@ -69142,9 +69200,12 @@
     ]
    ],
    "tried": 2,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1225-1051-C5",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "claimed_at": "2026-12-25T11:17:38+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-25T11:28:10+08:00",
+   "run": "第 74 次"
   },
   {
    "key": "tw-2010-11-wenshan-tower-guardroom#r3",
@@ -69161,9 +69222,12 @@
     ]
    ],
    "tried": 2,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1225-1051-C5",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "claimed_at": "2026-12-25T11:17:38+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-25T11:28:10+08:00",
+   "run": "第 74 次"
   },
   {
    "key": "tw-2010-12-xindian-jixiang-fire#r3",
@@ -69180,9 +69244,12 @@
     ]
    ],
    "tried": 2,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1225-1051-C5",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "claimed_at": "2026-12-25T11:17:38+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-25T11:28:10+08:00",
+   "run": "第 74 次"
   },
   {
    "key": "tw-2010-12-anle-home-bathroom#r3",
@@ -69199,9 +69266,12 @@
     ]
    ],
    "tried": 2,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1225-1051-C5",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "claimed_at": "2026-12-25T11:17:38+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-25T11:28:10+08:00",
+   "run": "第 74 次"
   },
   {
    "key": "tw-2009-01-sanchong-renzheng-sale-house#r3",
@@ -69218,9 +69288,12 @@
     ]
    ],
    "tried": 2,
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1225-1051-C5",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "claimed_at": "2026-12-25T11:17:38+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-25T11:28:10+08:00",
+   "run": "第 74 次"
   },
   {
    "key": "tw-2009-01-yingge-yude-community-gas-four#r3",
@@ -69237,9 +69310,7 @@
     ]
    ],
    "tried": 2,
-   "status": "claimed",
-   "claimed_by": "1225-1051-C5",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "status": "pending"
   },
   {
    "key": "tw-2009-02-hsinchu-city-rental-co-five#r3",
@@ -69256,9 +69327,7 @@
     ]
    ],
    "tried": 2,
-   "status": "claimed",
-   "claimed_by": "1225-1051-C5",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "status": "pending"
   },
   {
    "key": "tw-2009-03-banqiao-home-woman#r3",
@@ -69275,9 +69344,7 @@
     ]
    ],
    "tried": 2,
-   "status": "claimed",
-   "claimed_by": "1225-1051-C5",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "status": "pending"
   },
   {
    "key": "tw-2009-04-banqiao-siwei-rental#r3",
@@ -69294,9 +69361,7 @@
     ]
    ],
    "tried": 2,
-   "status": "claimed",
-   "claimed_by": "1225-1051-C5",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "status": "pending"
   },
   {
    "key": "tw-2009-08-taichung-liming-apartment#r3",
@@ -69313,9 +69378,7 @@
     ]
    ],
    "tried": 2,
-   "status": "claimed",
-   "claimed_by": "1225-1051-C5",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "status": "pending"
   },
   {
    "key": "tw-2009-09-taichung-home-three#r3",
@@ -69332,9 +69395,7 @@
     ]
    ],
    "tried": 2,
-   "status": "claimed",
-   "claimed_by": "1225-1051-C5",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "status": "pending"
   },
   {
    "key": "tw-2008-01-chiayi-boai-suite-co#r3",
@@ -69351,9 +69412,7 @@
     ]
    ],
    "tried": 2,
-   "status": "claimed",
-   "claimed_by": "1225-1051-C5",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "status": "pending"
   },
   {
    "key": "tw-2008-02-sanchong-chongyang1-co-two#r3",
@@ -69370,9 +69429,7 @@
     ]
    ],
    "tried": 2,
-   "status": "claimed",
-   "claimed_by": "1225-1051-C5",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "status": "pending"
   },
   {
    "key": "tw-2008-03-longjing-apartment-brothers#r3",
@@ -69389,9 +69446,7 @@
     ]
    ],
    "tried": 2,
-   "status": "claimed",
-   "claimed_by": "1225-1051-C5",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "status": "pending"
   },
   {
    "key": "tw-2008-04-chiayi-county-home-man#r3",
@@ -69408,9 +69463,7 @@
     ]
    ],
    "tried": 2,
-   "status": "claimed",
-   "claimed_by": "1225-1051-C5",
-   "claimed_at": "2026-12-25T11:17:38+08:00"
+   "status": "pending"
   },
   {
    "key": "tw-2008-05-xinzhuang-zhongzheng-suzuki-fire#r3",
