@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-17T15:24:49+08:00",
-  "env": "production",
-  "job": "media",
-  "status": "ok",
-  "msg": "新聞圖片配對 85 則：banking 19、bonds 3、insurance 1、policy 53、realestate 2、stocks 6、tech 1"
- },
- {
   "at": "2026-12-17T18:44:58+08:00",
   "env": "production",
   "job": "indicators",
@@ -3498,5 +3491,12 @@
   "job": "media",
   "status": "ok",
   "msg": "新聞圖片配對 105 則：banking 21、bonds 3、insurance 2、policy 69、realestate 3、stocks 6、tech 1"
+ },
+ {
+  "at": "2026-12-25T11:10:32+08:00",
+  "env": "production",
+  "job": "precheck",
+  "status": "ok",
+  "msg": "通過，11 個連結"
  }
 ]
