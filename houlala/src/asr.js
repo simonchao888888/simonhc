@@ -14,7 +14,7 @@ export const nextReset = (t = Date.now()) => Date.parse(utcDay(t) + 'T00:00:00Z'
 
 export const limits = (env) => ({
   site: +env.AI_SITE_NEURONS || 9000, // 全站每日 neurons 上限（免費額度 10,000，留 1,000 緩衝）
-  ip: +env.ASR_IP_SECONDS || 3600, // 每個 IP 每日秒數
+  ip: +env.ASR_IP_SECONDS || 10800, // 每個 IP 每日秒數
   job: +env.ASR_JOB_SECONDS || 1200, // 單支影片最長秒數
 });
 

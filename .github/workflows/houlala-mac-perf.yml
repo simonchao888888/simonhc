@@ -18,6 +18,8 @@ on:
       os: { description: '主機', default: 'macos-15', required: false }
 permissions:
   contents: read
+# 同一種測試只留最新一次，避免排隊佔滿 macOS 主機
+concurrency: { group: 'houlala-mac-${{ inputs.what }}-${{ inputs.os }}-${{ inputs.ver }}', cancel-in-progress: true }
 jobs:
   videos:
     if: inputs.what != 'enc' && inputs.what != 'hdr'

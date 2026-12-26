@@ -54,7 +54,7 @@ node test/b21/pack.cjs        # 一鍵成片的瀏覽器測試（同資料夾還
 - **內容分析**：`POST /api/analyze`，`@cf/zai-org/glm-4.7-flash`，備用 `@cf/google/gemma-4-26b-a4b-it`。只收字幕文字，回傳標題、重點詞、鉤子／轉折／數字／結論的位置、建議模板與配樂情緒。超過 6 秒沒回應就改用瀏覽器裡的規則（`public/app/pack.js`）。
 - **本機隱私模式**：`public/app/asr-worker.js` 用 transformers.js 在瀏覽器跑 Whisper（`Xenova/whisper-base`／`small`），聲音與文字都不送出，也不呼叫內容分析。
 - **不留內容**：伺服器不把聲音或逐字稿寫進資料庫、檔案或記錄，D1 `ai_usage` 只有日期、代碼（IP 雜湊）、秒數與額度。
-- **額度**（`wrangler.toml` 的 `[vars]`）：`AI_SITE_NEURONS` 全站每日上限（9,000；Cloudflare 免費額度是每天 10,000 neurons，台灣時間早上 8 點重置）、`ASR_IP_SECONDS` 每個 IP 每日秒數（3,600）、`ASR_JOB_SECONDS` 單支影片最長秒數（1,200）。達到上限時網站自動改用本機模式並說明原因。
+- **額度**（`wrangler.toml` 的 `[vars]`）：`AI_SITE_NEURONS` 全站每日上限（9,000；Cloudflare 免費額度是每天 10,000 neurons，台灣時間早上 8 點重置）、`ASR_IP_SECONDS` 每個 IP 每日秒數（10,800＝180 分鐘；全站上限約 193 分鐘，一個網路可能用掉大部分）、`ASR_JOB_SECONDS` 單支影片最長秒數（1,200）。達到上限時網站自動改用本機模式並說明原因。
 - 查詢剩餘額度：`curl https://edit.houlala.win/api/asr/quota -H 'origin: https://edit.houlala.win'`
 - 本機開發（`[env.dev]`）用 `ASR_MOCK=1` 假資料，不會用到額度。**升級 Workers 付費方案後，超過免費額度會照用量計費**，要先調整上限再升級。
 - 沒有開啟跨來源隔離（COOP／COEP）：開了會擋住 Google 登入視窗，Safari 也不支援較寬鬆的 `credentialless`。
