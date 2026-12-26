@@ -1,18 +1,5 @@
 [
  {
-  "at": "2026-12-16T00:11:30+08:00",
-  "stage": "newsletter",
-  "day": "2026-12-16",
-  "ok": true,
-  "results": {
-   "newsletter": {
-    "number": 5,
-    "mode": "knowledge_feature",
-    "subject": "Simon 金融早報 第 5 期｜今日知識專題：個人／家庭資產負債表怎麼做？資產、負債、淨值與房價變動試算"
-   }
-  }
- },
- {
   "at": "2026-12-16T00:50:49+08:00",
   "stage": "precheck",
   "day": "2026-12-16",
@@ -4603,6 +4590,38 @@
     "ok": true,
     "errors": [],
     "links": 11
+   }
+  }
+ },
+ {
+  "at": "2026-12-26T13:01:43+08:00",
+  "stage": "events",
+  "day": "2026-12-26",
+  "ok": true,
+  "results": {
+   "events": {
+    "green": 0,
+    "yellow": 0,
+    "red": 0,
+    "ai": 0,
+    "backfill": 0
+   },
+   "calendar": {
+    "pending": 0,
+    "added": 0
+   },
+   "media": {
+    "events": 105,
+    "themes": {
+     "policy": 69,
+     "realestate": 3,
+     "banking": 21,
+     "insurance": 2,
+     "bonds": 3,
+     "stocks": 6,
+     "tech": 1
+    },
+    "changed": false
    }
   }
  }
