@@ -1,47 +1,5 @@
 [
  {
-  "at": "2026-12-20T06:35:56+08:00",
-  "env": "production",
-  "job": "indicators",
-  "status": "error",
-  "msg": "us_3m: https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS3MO&cosd=2020-01-01 → HTTP 403"
- },
- {
-  "at": "2026-12-20T06:35:56+08:00",
-  "env": "production",
-  "job": "indicators",
-  "status": "error",
-  "msg": "us_2y: https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS2&cosd=2020-01-01 → HTTP 403"
- },
- {
-  "at": "2026-12-20T06:35:56+08:00",
-  "env": "production",
-  "job": "indicators",
-  "status": "error",
-  "msg": "us_30y: https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS30&cosd=2020-01-01 → HTTP 403"
- },
- {
-  "at": "2026-12-20T06:35:56+08:00",
-  "env": "production",
-  "job": "indicators",
-  "status": "error",
-  "msg": "us_10y2y: https://fred.stlouisfed.org/graph/fredgraph.csv?id=T10Y2Y&cosd=2020-01-01 → HTTP 403"
- },
- {
-  "at": "2026-12-20T06:36:01+08:00",
-  "env": "production",
-  "job": "indicators",
-  "status": "partial",
-  "msg": "成功 9、失敗 10"
- },
- {
-  "at": "2026-12-20T06:36:04+08:00",
-  "env": "production",
-  "job": "collect",
-  "status": "error",
-  "msg": "fsc_news: https://www.fsc.gov.tw/ch/home.jsp?id=96&parentpath=0,2 → HTTP 403"
- },
- {
   "at": "2026-12-20T06:36:11+08:00",
   "env": "production",
   "job": "events",
@@ -3498,5 +3456,47 @@
   "job": "media",
   "status": "ok",
   "msg": "新聞圖片配對 105 則：banking 21、bonds 3、insurance 2、policy 69、realestate 3、stocks 6、tech 1"
+ },
+ {
+  "at": "2026-12-27T00:02:28+08:00",
+  "env": "production",
+  "job": "rates",
+  "status": "ok",
+  "msg": "美國公債 2745 個交易日，最新 2026-12-24（ok）"
+ },
+ {
+  "at": "2026-12-27T00:03:15+08:00",
+  "env": "production",
+  "job": "indicators",
+  "status": "ok",
+  "msg": "成功 23、失敗 0"
+ },
+ {
+  "at": "2026-12-27T00:03:19+08:00",
+  "env": "production",
+  "job": "collect",
+  "status": "error",
+  "msg": "fsc_news: ['https://www.fsc.gov.tw/RSS/Messages?serno=201202290009&language=chinese → HTTP 403', 'https://www.fsc.gov.tw/ch/home.jsp?id=96&parentpath=0,2 → HTTP 403']"
+ },
+ {
+  "at": "2026-12-27T00:03:28+08:00",
+  "env": "production",
+  "job": "events",
+  "status": "ok",
+  "msg": "新增 0 則：綠 0、黃 0、紅 0；AI 萃取 0 則（AI 未設定金鑰，改用規則萃取）"
+ },
+ {
+  "at": "2026-12-27T00:03:28+08:00",
+  "env": "production",
+  "job": "media",
+  "status": "ok",
+  "msg": "新聞圖片配對 105 則：banking 21、bonds 3、insurance 2、policy 69、realestate 3、stocks 6、tech 1"
+ },
+ {
+  "at": "2026-12-27T00:09:09+08:00",
+  "env": "production",
+  "job": "banks",
+  "status": "ok",
+  "msg": "銀行官方來源監測：{'unchanged': 57, 'changed': 4, 'error': 8, 'new': 0}"
  }
 ]

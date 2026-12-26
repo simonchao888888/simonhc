@@ -1,73 +1,5 @@
 [
  {
-  "at": "2026-12-16T17:35:49+08:00",
-  "stage": "events",
-  "day": "2026-12-16",
-  "ok": true,
-  "results": {
-   "events": {
-    "green": 0,
-    "yellow": 0,
-    "red": 0,
-    "ai": 0,
-    "backfill": 0
-   },
-   "media": {
-    "events": 83,
-    "themes": {
-     "policy": 53,
-     "banking": 18,
-     "bonds": 3,
-     "stocks": 5,
-     "insurance": 1,
-     "tech": 1,
-     "realestate": 2
-    },
-    "changed": false
-   }
-  }
- },
- {
-  "at": "2026-12-16T17:48:49+08:00",
-  "stage": "events",
-  "day": "2026-12-16",
-  "ok": true,
-  "results": {
-   "events": {
-    "green": 1,
-    "yellow": 0,
-    "red": 0,
-    "ai": 0,
-    "backfill": 0
-   },
-   "media": {
-    "events": 84,
-    "themes": {
-     "policy": 53,
-     "banking": 18,
-     "bonds": 3,
-     "stocks": 6,
-     "insurance": 1,
-     "tech": 1,
-     "realestate": 2
-    },
-    "changed": true
-   }
-  }
- },
- {
-  "at": "2026-12-16T17:56:57+08:00",
-  "stage": "indicators",
-  "day": "2026-12-16",
-  "ok": true,
-  "results": {
-   "indicators": {
-    "ok": 18,
-    "bad": 1
-   }
-  }
- },
- {
   "at": "2026-12-16T17:57:03+08:00",
   "stage": "events",
   "day": "2026-12-16",
@@ -4732,6 +4664,64 @@
      "tech": 1
     },
     "changed": false
+   }
+  }
+ },
+ {
+  "at": "2026-12-27T00:03:15+08:00",
+  "stage": "indicators",
+  "day": "2026-12-27",
+  "ok": true,
+  "results": {
+   "indicators": {
+    "ok": 23,
+    "bad": 0
+   }
+  }
+ },
+ {
+  "at": "2026-12-27T00:03:28+08:00",
+  "stage": "events",
+  "day": "2026-12-27",
+  "ok": true,
+  "results": {
+   "events": {
+    "green": 0,
+    "yellow": 0,
+    "red": 0,
+    "ai": 0,
+    "backfill": 0
+   },
+   "calendar": {
+    "pending": 0,
+    "added": 0
+   },
+   "media": {
+    "events": 105,
+    "themes": {
+     "policy": 69,
+     "realestate": 3,
+     "banking": 21,
+     "insurance": 2,
+     "bonds": 3,
+     "stocks": 6,
+     "tech": 1
+    },
+    "changed": false
+   }
+  }
+ },
+ {
+  "at": "2026-12-27T00:09:09+08:00",
+  "stage": "banks",
+  "day": "2026-12-27",
+  "ok": true,
+  "results": {
+   "banks": {
+    "unchanged": 57,
+    "changed": 4,
+    "error": 8,
+    "new": 0
    }
   }
  }
