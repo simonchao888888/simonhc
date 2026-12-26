@@ -2,7 +2,7 @@
 // 注意：模擬器用的是電腦的處理器與記憶體，速度和記憶體都不能代表真的 iPhone，不可當成真機測試結果。
 // 用法：node ios.mjs <影片> [q720|q1080|bench|diag|enc|hdr|paths720|paths1080]（hdr：HDR 影片轉成一般畫面後顏色變成什麼；paths：成片做好後，強制用三種畫法各真的匯出兩次；enc：只比較各種 H.264 規格會不會卡住、多快；bench：不做成片，只比較各種畫法的速度；diag：照正常流程做到成片，再逐項診斷匯出，見 diag-page.js）；SAFARI=1 改開這台電腦的 Safari（CHROME=1 則是 Chrome）；CACHE=<資料夾> 同一支影片的辨識結果重複使用，不多花雲端額度；NOSIM=1 只開伺服器（可用一般瀏覽器開 http://localhost:8790/app/?perf=1 試）；PLAIN=1 頁面不放測試程式（給 run.mjs 用）；FIX=fin180 用 ../fixtures 存好的辨識結果（等 5 秒代替雲端），內容分析改用規則，完全不花雲端額度
 // 做法：本機伺服器提供 houlala/public，在剪輯頁多放一支測試程式自動選檔並回報；/api/* 轉給正式站（雲端辨識是真的）
-import fs from 'node:fs'; import http from 'node:http'; import path from 'node:path'; import { execFileSync, spawn, spawnSync } from 'node:child_process'; import { fileURLToPath } from 'node:url';
+import fs from 'node:fs'; import http from 'node:http'; import path from 'node:path'; import { spawn } from 'node:child_process'; import { fileURLToPath } from 'node:url';
 const [, , FILE, MODE = ''] = process.argv, ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../public'), PORT = +process.env.PORT || 8790, API = 'https://edit.houlala.win', OUT = process.env.OUT || '.';
 const TYPES = { html: 'text/html; charset=utf-8', js: 'text/javascript', mjs: 'text/javascript', css: 'text/css', json: 'application/json', svg: 'image/svg+xml', png: 'image/png', jpg: 'image/jpeg', webp: 'image/webp', mp4: 'video/mp4', mov: 'video/quicktime', m4a: 'audio/mp4', mp3: 'audio/mpeg', wasm: 'application/wasm' };
 const t0 = Date.now(), at = () => ((Date.now() - t0) / 1000).toFixed(1) + 's'; let finish; const done = new Promise((r) => { finish = r; });
@@ -25,13 +25,21 @@ const j=A.job;log({秒數:HLAuto.data,可下載:!!A.jobFresh(),尺寸:j&&j.W+'x'
 if(j&&j.blob){await fetch('/__s',{method:'POST',body:JSON.stringify({segs:j.sg.filter((x)=>!x.outro).map((x)=>[x.s,x.e]),dur:j.dur})});await fetch('/__f',{method:'POST',body:j.blob})}await fetch('/__shot?end',{method:'POST'});while(q.length)await w(100);await w(300);log({結束:'ok'})})()`;
 // 用存好的辨識結果代替雲端：同一段配音，只差在等待時間固定 5 秒
 const FIX = process.env.FIX && `(()=>{const L=${JSON.stringify(JSON.parse(fs.readFileSync(new URL(`../fixtures/${process.env.FIX}.json`, import.meta.url), 'utf8')).lines)};const set=()=>{if(!window.HLE||!window.HLT)return setTimeout(set,50);HLE.run=async(a,o)=>{const cs=HLT.charsOf(L.map((x,i)=>({...x,id:'r'+i}))),part={s:0,e:a.length/16000,cs};await new Promise((r)=>setTimeout(r,5000));o.onSpan&&o.onSpan(0,part);o.onState&&o.onState({done:part.e,how:'cloud'});return{parts:[part],failed:[],fell:[],cloudSec:part.e,localSec:0,holes:0}}};set()})();`;
-const shot = (n) => { if (process.env.SAFARI || process.env.CHROME) spawnSync('screencapture', ['-x', path.join(OUT, `safari-${n}.png`)], { stdio: 'ignore' }); else if (!process.env.NOSIM) spawnSync('xcrun', ['simctl', 'io', 'booted', 'screenshot', path.join(OUT, `ios-${n}.png`)], { stdio: 'ignore' }); };
+// 外部指令一律非同步並各自限時：同步執行（spawnSync）卡住時，整支程式的計時器也會停住，LIMIT 就永遠不會到
+const cmd = (ms, bin, ...a) => new Promise((ok) => {
+  let out = '', err = '', end = false; const c = spawn(bin, a, { stdio: ['ignore', 'pipe', 'pipe'] });
+  const fin = (status, why = '') => { if (end) return; end = true; clearTimeout(k); ok({ status, stdout: out, stderr: err + why }); };
+  const k = setTimeout(() => { c.kill('SIGKILL'); c.stdout.destroy(); c.stderr.destroy(); fin(-1, `超過 ${ms / 1000} 秒沒有回應`); }, ms);
+  c.stdout.on('data', (d) => { out += d; }); c.stderr.on('data', (d) => { err += d; }); c.on('error', (e) => fin(-1, e.message)); c.on('close', (s) => fin(s ?? -1));
+});
+const sim = (ms, ...a) => cmd(ms, 'xcrun', 'simctl', ...a);
+const shot = async (n) => { if (process.env.SAFARI || process.env.CHROME) await cmd(20e3, 'screencapture', '-x', path.join(OUT, `safari-${n}.png`)); else if (!process.env.NOSIM) await sim(30e3, 'io', 'booted', 'screenshot', path.join(OUT, `ios-${n}.png`)); };
 http.createServer(async (q, r) => {
   const u = new URL(q.url, 'http://x'); try {
     if (u.pathname === '/__t.js') { r.writeHead(200, { 'content-type': 'text/javascript' }); return r.end((FIX || '') + (process.env.PLAIN ? '' : (/bench|diag|^enc|^paths|^hdr/.test(MODE) ? fs.readFileSync(new URL(`./${/diag/.test(MODE) ? 'diag' : /^enc/.test(MODE) ? 'enc' : /^paths/.test(MODE) ? 'paths' : /^hdr/.test(MODE) ? 'hdr' : 'bench'}-page.js`, import.meta.url), 'utf8') : '') + PAGE)); }
     if (u.pathname === '/__v') { r.writeHead(200, { 'content-type': 'application/octet-stream', 'content-length': fs.statSync(FILE).size }); return fs.createReadStream(FILE).pipe(r); }
     if (u.pathname.startsWith('/__m/')) { r.writeHead(200, { 'content-type': 'video/mp4' }); return r.end(fs.readFileSync(new URL('./' + (u.pathname.includes('/aac/') ? 'aac/' : '') + path.basename(u.pathname), import.meta.url))); }
-    if (u.pathname === '/__shot') { shot(u.search.slice(1)); r.writeHead(204); return r.end(); }
+    if (u.pathname === '/__shot') { await shot(u.search.slice(1)); r.writeHead(204); return r.end(); }
     if (u.pathname === '/__f') { const w = fs.createWriteStream(path.join(OUT, 'out-ios.mp4')); q.pipe(w); w.on('finish', () => { console.log(at(), '存檔', fs.statSync(path.join(OUT, 'out-ios.mp4')).size); r.writeHead(204); r.end(); }); return; }
     const body = async () => { const a = []; for await (const c of q) a.push(c); return Buffer.concat(a); };
     if (u.pathname === '/__s') { fs.writeFileSync(path.join(OUT, 'segs.json'), await body()); r.writeHead(204); return r.end(); }
@@ -44,10 +52,20 @@ http.createServer(async (q, r) => {
     r.writeHead(200, { ...h, 'content-length': d.length }); r.end(d);
   } catch (e) { console.log(at(), '伺服器錯誤', u.pathname, e.message); r.writeHead(502); r.end(); }
 }).listen(PORT);
+// 總時限從這裡開始算，包含開模擬器的時間
+const lim = setTimeout(() => { console.log(at(), '逾時'); shot('timeout').then(finish); }, (+process.env.LIMIT || 1700) * 1e3);
 const LINK = `http://localhost:${PORT}/app/?perf=1`;
 if (process.env.SAFARI || process.env.CHROME) { const n = process.env.CHROME ? 'Google Chrome' : 'Safari'; console.log('開啟這台電腦的', n); spawn('open', ['-a', n, LINK, ...(process.env.CHROME ? ['--args', '--no-first-run', '--no-default-browser-check'] : [])]); } else if (!process.env.NOSIM) {
-  const sc = (...a) => execFileSync('xcrun', ['simctl', ...a], { encoding: 'utf8' }), all = JSON.parse(sc('list', 'devices', 'available', '-j')).devices, list = Object.entries(all).filter(([k]) => /iOS/.test(k)).flatMap(([k, v]) => v.filter((d) => /^iPhone/.test(d.name)).map((d) => ({ ...d, os: k.replace(/^.*iOS-/, '').replace(/-/g, '.') }))).sort((a, b) => parseFloat(b.os) - parseFloat(a.os));
-  console.log('可用的 iOS：', [...new Set(list.map((d) => d.os))].join('、')); const want = process.env.IOS, d = list.find((x) => (!want || x.os.startsWith(want)) && !/e$|SE|mini/.test(x.name)) || list[0]; console.log('使用', d.name, 'iOS', d.os);
-  sc('boot', d.udid); spawnSync('xcrun', ['simctl', 'bootstatus', d.udid], { stdio: 'ignore', timeout: 600e3 }); console.log(at(), '模擬器開好'); for (let i = 0; i < 6; i++) { const r = spawnSync('xcrun', ['simctl', 'openurl', d.udid, LINK], { encoding: 'utf8' }); if (!r.status) break; console.log(at(), '開網址失敗，重試', (r.stderr || '').slice(0, 200)); await new Promise((x) => setTimeout(x, 15e3)); }
+  const ready = (async () => {
+    const ls = await sim(120e3, 'list', 'devices', 'available', '-j'); if (ls.status) throw new Error('讀不到模擬器清單：' + ls.stderr.slice(0, 200));
+    const list = Object.entries(JSON.parse(ls.stdout).devices).filter(([k]) => /iOS/.test(k)).flatMap(([k, v]) => v.filter((d) => /^iPhone/.test(d.name)).map((d) => ({ ...d, os: k.replace(/^.*iOS-/, '').replace(/-/g, '.') }))).sort((a, b) => parseFloat(b.os) - parseFloat(a.os));
+    console.log('可用的 iOS：', [...new Set(list.map((d) => d.os))].join('、')); const want = process.env.IOS, d = list.find((x) => (!want || x.os.startsWith(want)) && !/e$|SE|mini/.test(x.name)) || list[0]; if (!d) throw new Error('沒有可用的 iPhone 模擬器'); console.log('使用', d.name, 'iOS', d.os);
+    const b = await sim(180e3, 'boot', d.udid); if (b.status && !/Booted/.test(b.stderr)) console.log(at(), '開機指令', b.stderr.slice(0, 200));
+    const st = await sim(600e3, 'bootstatus', d.udid); console.log(at(), st.status ? '模擬器沒有回報開好，仍繼續試' : '模擬器開好');
+    for (let i = 0; i < 6; i++) { const r = await sim(60e3, 'openurl', d.udid, LINK); if (!r.status) return; console.log(at(), '開網址失敗，重試', r.stderr.slice(0, 200)); await new Promise((x) => setTimeout(x, 15e3)); }
+    throw new Error('開網址試了 6 次都失敗');
+  })();
+  // 頁面可能已經在跑、只是指令沒回來，所以跟 done 比誰先到；準備失敗就直接結束並標成失敗
+  ready.catch((e) => { console.log(at(), '模擬器準備失敗：', e.message); process.exitCode = 1; finish(); });
 }
-const lim = setTimeout(() => { shot('timeout'); console.log(at(), '逾時'); finish(); }, (+process.env.LIMIT || 1700) * 1e3); await done; clearTimeout(lim); shot('last'); process.exit(0);
+await done; clearTimeout(lim); await shot('last'); process.exit();

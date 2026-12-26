@@ -4,7 +4,7 @@ name: Deploy
 on:
   push:
     branches: [main]
-    paths-ignore: ['finance-lab/**', '.github/workflows/finance-*.yml', '.github/workflows/houlala-*.yml']   # 金融知識研究所有自己的發布流程（finance-deploy.yml）
+    paths-ignore: ['finance-lab/**', 'houlala/**', 'riskmap/**', '.github/workflows/finance-*.yml', '.github/workflows/houlala-*.yml']   # 金融知識研究所與剪輯工具各有自己的發布流程；riskmap 是工作檔，不會進到網站（地圖成品在 public/risk-map）。docs 不可略過：被動收入研究所的頁面會讀 docs/passive-income
   workflow_run:            # 每週更新是機器人 push，不會觸發 push 事件，所以在它跑完後發布
     workflows: [Weekly update, Update data, Update news, Fetch images]
     types: [completed]
@@ -17,6 +17,7 @@ jobs:
     # 每小時快訊若沒有新內容就不重新發布
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with: { ref: main }
