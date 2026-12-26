@@ -1,26 +1,5 @@
 [
  {
-  "at": "2026-12-19T08:49:32+08:00",
-  "env": "production",
-  "job": "indicators",
-  "status": "error",
-  "msg": "us_10y2y: https://fred.stlouisfed.org/graph/fredgraph.csv?id=T10Y2Y&cosd=2020-01-01 → HTTP 403"
- },
- {
-  "at": "2026-12-19T08:49:38+08:00",
-  "env": "production",
-  "job": "indicators",
-  "status": "partial",
-  "msg": "成功 10、失敗 9"
- },
- {
-  "at": "2026-12-19T08:49:40+08:00",
-  "env": "production",
-  "job": "collect",
-  "status": "error",
-  "msg": "fsc_news: https://www.fsc.gov.tw/ch/home.jsp?id=96&parentpath=0,2 → HTTP 403"
- },
- {
   "at": "2026-12-19T08:49:49+08:00",
   "env": "production",
   "job": "events",
@@ -3494,6 +3473,27 @@
  },
  {
   "at": "2026-12-26T07:36:02+08:00",
+  "env": "production",
+  "job": "media",
+  "status": "ok",
+  "msg": "新聞圖片配對 105 則：banking 21、bonds 3、insurance 2、policy 69、realestate 3、stocks 6、tech 1"
+ },
+ {
+  "at": "2026-12-26T09:00:55+08:00",
+  "env": "production",
+  "job": "collect",
+  "status": "error",
+  "msg": "fsc_news: ['https://www.fsc.gov.tw/RSS/Messages?serno=201202290009&language=chinese → HTTP 403', 'https://www.fsc.gov.tw/ch/home.jsp?id=96&parentpath=0,2 → HTTP 403']"
+ },
+ {
+  "at": "2026-12-26T09:01:03+08:00",
+  "env": "production",
+  "job": "events",
+  "status": "ok",
+  "msg": "新增 0 則：綠 0、黃 0、紅 0；AI 萃取 0 則（AI 未設定金鑰，改用規則萃取）"
+ },
+ {
+  "at": "2026-12-26T09:01:03+08:00",
   "env": "production",
   "job": "media",
   "status": "ok",
