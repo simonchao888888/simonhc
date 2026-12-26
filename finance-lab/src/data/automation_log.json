@@ -2,13 +2,6 @@
  {
   "at": "2026-12-19T09:33:24+08:00",
   "env": "production",
-  "job": "events",
-  "status": "ok",
-  "msg": "新增 0 則：綠 0、黃 0、紅 0；AI 萃取 0 則（AI 未設定金鑰，改用規則萃取）"
- },
- {
-  "at": "2026-12-19T09:33:24+08:00",
-  "env": "production",
   "job": "media",
   "status": "ok",
   "msg": "新聞圖片配對 95 則：banking 20、bonds 3、insurance 2、policy 61、realestate 2、stocks 6、tech 1"
@@ -3498,5 +3491,12 @@
   "job": "media",
   "status": "ok",
   "msg": "新聞圖片配對 105 則：banking 21、bonds 3、insurance 2、policy 69、realestate 3、stocks 6、tech 1"
+ },
+ {
+  "at": "2026-12-26T11:04:25+08:00",
+  "env": "production",
+  "job": "precheck",
+  "status": "ok",
+  "msg": "通過，11 個連結"
  }
 ]
