@@ -2,27 +2,6 @@
  {
   "at": "2026-12-20T06:36:11+08:00",
   "env": "production",
-  "job": "events",
-  "status": "ok",
-  "msg": "新增 0 則：綠 0、黃 0、紅 0；AI 萃取 0 則（AI 未設定金鑰，改用規則萃取）"
- },
- {
-  "at": "2026-12-20T06:36:11+08:00",
-  "env": "production",
-  "job": "media",
-  "status": "ok",
-  "msg": "新聞圖片配對 95 則：banking 20、bonds 3、insurance 2、policy 61、realestate 2、stocks 6、tech 1"
- },
- {
-  "at": "2026-12-20T06:36:11+08:00",
-  "env": "production",
-  "job": "newsletter",
-  "status": "ok",
-  "msg": "第 9 期（weekly_review）已產生，事件 1 則"
- },
- {
-  "at": "2026-12-20T06:36:11+08:00",
-  "env": "production",
   "job": "precheck",
   "status": "ok",
   "msg": "通過，10 個連結"
@@ -3498,5 +3477,26 @@
   "job": "banks",
   "status": "ok",
   "msg": "銀行官方來源監測：{'unchanged': 57, 'changed': 4, 'error': 8, 'new': 0}"
+ },
+ {
+  "at": "2026-12-27T02:20:49+08:00",
+  "env": "production",
+  "job": "collect",
+  "status": "error",
+  "msg": "fsc_news: ['https://www.fsc.gov.tw/RSS/Messages?serno=201202290009&language=chinese → HTTP 403', 'https://www.fsc.gov.tw/ch/home.jsp?id=96&parentpath=0,2 → HTTP 403']"
+ },
+ {
+  "at": "2026-12-27T02:20:58+08:00",
+  "env": "production",
+  "job": "events",
+  "status": "ok",
+  "msg": "新增 0 則：綠 0、黃 0、紅 0；AI 萃取 0 則（AI 未設定金鑰，改用規則萃取）"
+ },
+ {
+  "at": "2026-12-27T02:20:58+08:00",
+  "env": "production",
+  "job": "media",
+  "status": "ok",
+  "msg": "新聞圖片配對 105 則：banking 21、bonds 3、insurance 2、policy 69、realestate 3、stocks 6、tech 1"
  }
 ]
