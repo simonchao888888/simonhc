@@ -1,17 +1,5 @@
 [
  {
-  "at": "2026-12-15T23:36:25+08:00",
-  "stage": "indicators",
-  "day": "2026-12-15",
-  "ok": true,
-  "results": {
-   "indicators": {
-    "ok": 18,
-    "bad": 1
-   }
-  }
- },
- {
   "at": "2026-12-15T23:36:38+08:00",
   "stage": "events",
   "day": "2026-12-15",
@@ -4585,6 +4573,17 @@
     "ok": true,
     "errors": [],
     "links": 11
+   }
+  }
+ },
+ {
+  "at": "2026-12-26T11:31:40+08:00",
+  "stage": "health",
+  "day": "2026-12-26",
+  "ok": true,
+  "results": {
+   "health": {
+    "sources": 31
    }
   }
  }
