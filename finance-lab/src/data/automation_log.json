@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-20T17:53:18+08:00",
-  "env": "production",
-  "job": "collect",
-  "status": "error",
-  "msg": "fsc_news: https://www.fsc.gov.tw/ch/home.jsp?id=96&parentpath=0,2 → HTTP 403"
- },
- {
   "at": "2026-12-20T17:53:25+08:00",
   "env": "production",
   "job": "events",
@@ -3498,5 +3491,12 @@
   "job": "media",
   "status": "ok",
   "msg": "新聞圖片配對 105 則：banking 21、bonds 3、insurance 2、policy 69、realestate 3、stocks 6、tech 1"
+ },
+ {
+  "at": "2026-12-27T10:36:32+08:00",
+  "env": "production",
+  "job": "precheck",
+  "status": "ok",
+  "msg": "通過，11 個連結"
  }
 ]
