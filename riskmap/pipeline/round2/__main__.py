@@ -165,7 +165,8 @@ def apply(a):
                 b = e['ver'].startswith('C') and r.get('second_confirms_death') and len({group(s[0]) for s in n['src']} - {None}) >= 2
                 if not errs:
                     x = event_errs(dict(n, id='tw-2000-check', ver='C', src=src or [['x', 'x', 'x', 'x']]), {}, set())
-                    errs += [i for i in x if not (e in hc and i.startswith('type'))] + src_errs(src, read, n['date'])
+                    old = event_errs(dict(e, city=n['city'], id='tw-2000-check', ver='C', src=[['x', 'x', 'x', 'x']]), {}, set())   # 原本就有的格式問題不擋
+                    errs += [i for i in x if i not in old] + src_errs(src, read, n['date'])
             if not errs:
                 e.update(ch); e['src'] += src; e['checked'] = today; urls.update(s[2] for s in src)
                 if b: e['ver'] = 'B'; e['st'] = '兩家以上獨立媒體'; cnt['C 升 B'] += 1
