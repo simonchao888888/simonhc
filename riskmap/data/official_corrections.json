@@ -15810,5 +15810,267 @@
   "reason": "同為 2019-03-07 新北市三重區、1 人死亡；報導寫晚間 9 時多起火，與案件編號的 21 時段相符。",
   "checked": "2026-12-28",
   "by": "新聞搜尋排程第 79 次（第四輪）"
+ },
+ "nfa-H24I16W1": {
+  "building_use": "outdoor",
+  "space_type": "outdoor",
+  "residential_relevance": "not_residential",
+  "caveat": "中時新聞網報導寫地點是興南路二段烘爐地的一座涼亭，不是住宅。死亡人數與原因分類依消防署。",
+  "src": [
+   [
+    "中時新聞網",
+    "（中時：中和烘爐地涼亭一人死亡報導）",
+    "https://www.chinatimes.com/realtimenews/20240917002058-260402",
+    "2024-09-17"
+   ]
+  ],
+  "reason": "同為 2024-09-16 新北市中和區興南路二段、1 人死亡；報導寫晚間 10 時許發現，與案件編號的 22 時段相符。",
+  "checked": "2026-12-28",
+  "by": "新聞搜尋排程第 79 次（第四輪）"
+ },
+ "nfa-I24C15O1": {
+  "building_use": "outdoor",
+  "space_type": "outdoor",
+  "residential_relevance": "not_residential",
+  "caveat": "消防署災情訊息寫地點是天祥七街的一處空地，不是住宅。死亡人數與原因分類依消防署。",
+  "src": [
+   [
+    "內政部消防署 災情訊息",
+    "（消防署災情訊息：桃園天祥七街空地一人死亡公告）",
+    "https://www.nfa.gov.tw/pro/index.php?code=list&flag=detail&ids=114&article_id=15842",
+    "2024-03-16"
+   ]
+  ],
+  "reason": "同為 15 日桃園市桃園區天祥七街、1 人死亡、原因分類相同；公告寫 14 時 05 分受理，與案件編號的 14 時段相符，頁面最後更新日期是 113-03-16。沒有找到新聞報導。",
+  "checked": "2026-12-28",
+  "by": "新聞搜尋排程第 79 次（第四輪）"
+ },
+ "nfa-B23I13C1": {
+  "building_use": "outdoor",
+  "space_type": "outdoor",
+  "residential_relevance": "not_residential",
+  "caveat": "三立新聞網報導寫地點是籬仔內路人行道旁的樹叢，不是住宅。死亡人數與原因分類依消防署。",
+  "src": [
+   [
+    "三立新聞網（Yahoo奇摩新聞轉載）",
+    "（三立：前鎮籬仔內路人行道旁樹叢一人死亡報導）",
+    "https://tw.news.yahoo.com/%E9%AB%98%E9%9B%84%E8%B7%AF%E6%97%81%E8%8D%89%E5%8F%A2%E7%AA%81%E7%AB%84%E7%81%AB-7%E6%97%AC%E7%94%B7%E7%96%91%E5%BC%95%E7%81%AB%E8%87%AA%E7%84%9A-%E8%AD%A6%E6%B6%88%E6%BB%85%E7%81%AB%E9%A9%9A%E8%A6%8B%E7%84%A6%E5%B1%8D-033508505.html",
+    "2023-09-13"
+   ]
+  ],
+  "reason": "同為 2023-09-13 凌晨、高雄市前鎮區籬仔內路、1 人死亡，與消防署紀錄的日期、路名相符。",
+  "checked": "2026-12-28",
+  "by": "新聞搜尋排程第 79 次（第四輪）"
+ },
+ "nfa-A22D28K1": {
+  "building_use": "outdoor",
+  "space_type": "outdoor",
+  "residential_relevance": "not_residential",
+  "caveat": "三立新聞網報導寫是大佳河濱公園大直橋下的一輛計程車，不是住宅；報導沒有寫路名，公園在消防署所列的濱江街旁。死亡人數與原因分類依消防署。",
+  "src": [
+   [
+    "三立新聞網",
+    "（三立：大佳河濱公園車輛起火一人死亡報導）",
+    "https://www.setn.com/News.aspx?NewsID=1107361",
+    "2022-04-28"
+   ]
+  ],
+  "reason": "同為 2022-04-28 台北市、1 人死亡；報導寫 10 時 47 分起火，與案件編號的 10 時段相符。報導只寫大佳河濱公園大直橋下，沒有寫行政區與路名；該公園位在中山區濱江街旁，與消防署的行政區、路名相符。",
+  "checked": "2026-12-28",
+  "by": "新聞搜尋排程第 79 次（第四輪）"
+ },
+ "nfa-B22D14P2": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "自由時報報導寫是二和街一棟四層樓透天厝，起火處在車庫；報導沒有寫當時是否有人居住。傷者送醫後於隔天不治。死亡人數與原因分類依消防署。",
+  "src": [
+   [
+    "自由時報",
+    "（自由時報：鳳山二和街透天厝車庫火警一人送醫不治報導）",
+    "https://news.ltn.com.tw/news/society/breakingnews/3894005",
+    "2022-04-15"
+   ]
+  ],
+  "reason": "同為 2022-04-14 高雄市鳳山區二和街、1 人死亡；報導寫 15 時 57 分獲報，與案件編號的 15 時段相符。",
+  "checked": "2026-12-28",
+  "by": "新聞搜尋排程第 79 次（第四輪）"
+ },
+ "nfa-H21K25D1": {
+  "building_use": "outdoor",
+  "space_type": "outdoor",
+  "residential_relevance": "not_residential",
+  "caveat": "中時新聞網報導寫地點在新店區秀朗橋下，不是住宅；報導沒有寫路名，復興路、死亡人數與原因分類依消防署。",
+  "src": [
+   [
+    "中時新聞網",
+    "（中時：新店秀朗橋下一人死亡報導）",
+    "https://www.chinatimes.com/realtimenews/20211125001843-260402",
+    "2021-11-25"
+   ]
+  ],
+  "reason": "同為 2021-11-25 新北市新店區、1 人死亡；報導寫凌晨 3 時許，與案件編號的 3 時段相符。報導只寫秀朗橋下，沒有寫復興路。",
+  "checked": "2026-12-28",
+  "by": "新聞搜尋排程第 79 次（第四輪）"
+ },
+ "nfa-B20H10G1": {
+  "building_use": "non_residential",
+  "space_type": "non_residential",
+  "residential_relevance": "not_residential",
+  "caveat": "中時新聞網報導寫地點在前鎮區的國際花卉市場內，不是住宅；報導沒有寫路名，翠亨南路、死亡人數與原因分類依消防署。",
+  "src": [
+   [
+    "中時新聞網",
+    "（中時：前鎮國際花市一人死亡報導）",
+    "https://www.chinatimes.com/realtimenews/20200810001456-260402",
+    "2020-08-10"
+   ]
+  ],
+  "reason": "同為 2020-08-10 高雄市前鎮區、1 人死亡；報導寫早上 6 時 30 分左右發現，與案件編號的 6 時段相符。報導只寫花市，沒有寫翠亨南路。",
+  "checked": "2026-12-28",
+  "by": "新聞搜尋排程第 79 次（第四輪）"
+ },
+ "nfa-E20A20R1": {
+  "building_use": "outdoor",
+  "space_type": "outdoor",
+  "residential_relevance": "not_residential",
+  "caveat": "ETtoday 與中時新聞網報導都寫是停在潭興路一段的一輛轎車起火，中時寫停放處是空地，不是住宅。兩家寫的起火時間不同；報導時死因待相驗，原因分類依消防署。",
+  "src": [
+   [
+    "ETtoday新聞雲",
+    "（ETtoday：潭子潭興路一段轎車起火一人死亡報導）",
+    "https://www.ettoday.net/news/20200121/1630185.htm",
+    "2020-01-21"
+   ],
+   [
+    "中時新聞網",
+    "（中時：潭子潭興路一段空地車輛起火一人死亡報導）",
+    "https://www.chinatimes.com/realtimenews/20200121001461-260402",
+    "2020-01-21"
+   ]
+  ],
+  "reason": "同為 2020-01-20 台中市潭子區潭興路一段、1 人死亡；ETtoday 寫下午 5 時 11 分左右，與案件編號的 17 時段相符（中時寫接近深夜 12 時，時間不一致）。",
+  "checked": "2026-12-28",
+  "by": "新聞搜尋排程第 79 次（第四輪）"
+ },
+ "nfa-E20C02E1": {
+  "building_use": "outdoor",
+  "space_type": "outdoor",
+  "residential_relevance": "not_residential",
+  "caveat": "聯合影音報導寫是太平區東汴國小附近道路上的一輛轎車起火，不是住宅；報導沒有寫路名，山田路、死亡人數與原因分類依消防署。",
+  "src": [
+   [
+    "聯合影音網",
+    "（聯合影音：太平山區轎車起火一人死亡報導）",
+    "https://video.udn.com/news/1170561",
+    "2020-03-02"
+   ]
+  ],
+  "reason": "同為 2020-03-02 台中市太平區、1 人死亡；報導寫消防局凌晨 4 時 14 分接獲通報，與案件編號的 4 時段相符。報導只寫東汴國小附近，沒有寫山田路。",
+  "checked": "2026-12-28",
+  "by": "新聞搜尋排程第 79 次（第四輪）"
+ },
+ "nfa-E20H23A1": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "ETtoday 報導寫是福潭路一處三層樓民宅的廚房凌晨發生爆炸，一名住戶重傷送醫；報導時還沒有人死亡，死亡人數與原因分類依消防署。",
+  "src": [
+   [
+    "ETtoday新聞雲",
+    "（ETtoday：潭子福潭路民宅氣爆一人重傷報導）",
+    "https://www.ettoday.net/news/20200823/1791306.htm",
+    "2020-08-23"
+   ]
+  ],
+  "reason": "同為 2020-08-23 台中市潭子區福潭路；報導寫凌晨 12 時 49 分接獲報案，與案件編號的 0 時段相符。",
+  "checked": "2026-12-28",
+  "by": "新聞搜尋排程第 79 次（第四輪）"
+ },
+ "nfa-B18D02R3": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "中時新聞網報導寫是大社區一處民宅的客廳起火，一名訪客死亡，警方初步研判沒有他人涉入、待相驗；報導沒有寫路名，大社路與起火原因分類依消防署。",
+  "src": [
+   [
+    "中時新聞網",
+    "（中時：大社民宅客廳起火一人死亡報導）",
+    "https://www.chinatimes.com/realtimenews/20180403002648-260503",
+    "2018-04-03"
+   ]
+  ],
+  "reason": "同為 2018-04-02 高雄市大社區、1 人死亡；報導寫下午 5 時 30 分左右接獲火警通報，與案件編號的 17 時段相符。報導沒有寫大社路。",
+  "checked": "2026-12-28",
+  "by": "新聞搜尋排程第 79 次（第四輪）"
+ },
+ "nfa-E23G24S1": {
+  "building_use": "outdoor",
+  "space_type": "outdoor",
+  "residential_relevance": "not_residential",
+  "caveat": "自由時報報導寫地點是向心南路與永春東路口附近的街頭，中央社寫是警察局第四分局外的路旁，不是住宅。自由時報刊出時傷者仍命危，中央社 2025 年 6 月報導寫傷者送醫後不治，行為人依殺人罪判處無期徒刑定讞。死亡人數依消防署。",
+  "src": [
+   [
+    "自由時報",
+    "（自由時報：南屯向心南路街頭一人重傷報導）",
+    "https://news.ltn.com.tw/news/society/breakingnews/4375312",
+    "2023-07-25"
+   ],
+   [
+    "中央社",
+    "（中央社：台中第四分局外路旁縱火致死案定讞報導）",
+    "https://www.cna.com.tw/news/asoc/202506300059.aspx",
+    "2025-06-30"
+   ]
+  ],
+  "reason": "同為 2023-07-24 台中市南屯區向心南路、1 人死亡、人為縱火；自由時報寫傍晚 6 時許、中央社寫 6 時 31 分許，與案件編號的 18 時段相符。",
+  "checked": "2026-12-28",
+  "by": "新聞搜尋排程第 79 次（第四輪）"
+ },
+ "nfa-E21A23H1": {
+  "building_use": "outdoor",
+  "space_type": "outdoor",
+  "residential_relevance": "not_residential",
+  "caveat": "TVBS、中時與自由時報報導都寫地點是太平區一江橋下，屬戶外，不是住宅。報導寫傷者送醫後於 1 月 25 日不治；自由時報 2022 年 2 月報導寫台中地院一審依傷害致死罪判處 9 年 10 月。TVBS 與自由時報寫起火在 1 月 22 日深夜，中時寫 23 日清晨，日期依消防署。",
+  "src": [
+   [
+    "TVBS新聞網",
+    "（TVBS：太平一江橋下街友遭縱火死亡報導）",
+    "https://news.tvbs.com.tw/local/1455121",
+    "2021-01-26"
+   ],
+   [
+    "中時新聞網",
+    "（中時：太平一江橋下縱火致死案報導）",
+    "https://www.chinatimes.com/realtimenews/20210126005016-260402",
+    "2021-01-26"
+   ],
+   [
+    "自由時報",
+    "（自由時報：太平一江橋下縱火致死案一審判決報導）",
+    "https://news.ltn.com.tw/news/society/paper/1499963",
+    "2022-02-11"
+   ]
+  ],
+  "reason": "同為 2021 年 1 月台中市太平區、1 人死亡、人為縱火；中時寫 23 日清晨有人報案、TVBS 寫警方 23 日獲報，與消防署的 1 月 23 日和案件編號的 7 時段相符。消防署紀錄沒有寫路名。",
+  "checked": "2026-12-28",
+  "by": "新聞搜尋排程第 79 次（第四輪）"
+ },
+ "nfa-E16J17P1": {
+  "building_use": "non_residential",
+  "space_type": "non_residential",
+  "residential_relevance": "not_residential",
+  "caveat": "中國時報報導寫地點是南屯路二段與黎明路口的一家擇日館，死者在一樓被發現；報導沒有寫館內是否有人居住。死亡人數與原因分類依消防署。",
+  "src": [
+   [
+    "中國時報",
+    "（中國時報：南屯擇日館一死一重傷報導）",
+    "https://www.chinatimes.com/realtimenews/20161018000634-260503",
+    "2016-10-18"
+   ]
+  ],
+  "reason": "同為 2016-10-17 台中市南屯區南屯路二段、1 人死亡；報導寫下午發生，與案件編號的 15 時段相符。從太平中平九街那一筆的搜尋結果帶出，開啟次數計在該筆。",
+  "checked": "2026-12-28",
+  "by": "新聞搜尋排程第 79 次（第四輪）"
  }
 }
