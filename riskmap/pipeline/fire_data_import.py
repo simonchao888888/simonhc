@@ -76,7 +76,8 @@ def apply_corrections(events, corrections):
             assert c['event_date'] in dates, f'{eid}：更正日期不是官方資料寫過的日期（{sorted(dates)}）'
             e['public_summary'] = c['event_date'] + e['public_summary'].removeprefix(e['event_date'])
             e['event_date'], e['date_precision'] = c['event_date'], 'day'
-        e['sources'] = e['sources'] + [dict(publisher=p, title=t, url=u, date=d, kind='news') for p, t, u, d in c['src']]
-        e['source_type'] = 'official+news'; e['source_label'] += '＋新聞查證'
+        e['sources'] = e['sources'] + [dict(publisher=p, title=t, url=u, date=d, kind='official_notice' if '消防署' in p else 'news') for p, t, u, d in c['src']]
+        only_nfa = all('消防署' in x[0] for x in c['src'])
+        e['source_type'] = 'official+news'; e['source_label'] += '＋災情訊息' if only_nfa else '＋新聞查證'
         e['updated_at'] = e['last_verified_at'] = c['checked']
     return events
