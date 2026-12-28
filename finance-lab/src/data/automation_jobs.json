@@ -1,17 +1,5 @@
 [
  {
-  "at": "2026-12-19T17:50:21+08:00",
-  "stage": "indicators",
-  "day": "2026-12-19",
-  "ok": true,
-  "results": {
-   "indicators": {
-    "ok": 10,
-    "bad": 9
-   }
-  }
- },
- {
   "at": "2026-12-19T17:50:31+08:00",
   "stage": "events",
   "day": "2026-12-19",
@@ -4979,6 +4967,53 @@
   "results": {
    "health": {
     "sources": 31
+   }
+  }
+ },
+ {
+  "at": "2026-12-28T12:01:45+08:00",
+  "stage": "daily",
+  "day": "2026-12-28",
+  "ok": true,
+  "results": {
+   "indicators": {
+    "ok": 23,
+    "bad": 0
+   },
+   "events": {
+    "green": 0,
+    "yellow": 0,
+    "red": 0,
+    "ai": 0,
+    "backfill": 0
+   },
+   "calendar": {
+    "pending": 0,
+    "added": 0
+   },
+   "media": {
+    "events": 105,
+    "themes": {
+     "policy": 69,
+     "realestate": 3,
+     "banking": 21,
+     "insurance": 2,
+     "bonds": 3,
+     "stocks": 6,
+     "tech": 1
+    },
+    "changed": false
+   },
+   "newsletter": {
+    "number": 17,
+    "mode": "knowledge_feature",
+    "subject": "Simon 金融早報 第 17 期｜今日知識專題：高利貸與非法借貸：民法 16% 上限、刑法重利罪與求助管道"
+   },
+   "precheck": {
+    "at": "2026-12-28T12:01:45+08:00",
+    "ok": true,
+    "errors": [],
+    "links": 9
    }
   }
  }
