@@ -1,76 +1,5 @@
 [
  {
-  "at": "2026-12-19T03:52:05+08:00",
-  "stage": "events",
-  "day": "2026-12-19",
-  "ok": true,
-  "results": {
-   "events": {
-    "green": 0,
-    "yellow": 0,
-    "red": 0,
-    "ai": 0,
-    "backfill": 0
-   },
-   "media": {
-    "events": 95,
-    "themes": {
-     "policy": 61,
-     "insurance": 2,
-     "banking": 20,
-     "bonds": 3,
-     "stocks": 6,
-     "tech": 1,
-     "realestate": 2
-    },
-    "changed": false
-   }
-  }
- },
- {
-  "at": "2026-12-19T07:09:01+08:00",
-  "stage": "daily",
-  "day": "2026-12-19",
-  "ok": true,
-  "results": {
-   "indicators": {
-    "ok": 8,
-    "bad": 11
-   },
-   "events": {
-    "green": 0,
-    "yellow": 0,
-    "red": 0,
-    "ai": 0,
-    "backfill": 0
-   },
-   "media": {
-    "events": 95,
-    "themes": {
-     "policy": 61,
-     "insurance": 2,
-     "banking": 20,
-     "bonds": 3,
-     "stocks": 6,
-     "tech": 1,
-     "realestate": 2
-    },
-    "changed": false
-   },
-   "newsletter": {
-    "number": 8,
-    "mode": "weekly_review",
-    "subject": "Simon 金融早報 第 8 期｜週末一週回顧：本國銀行115年10月底辦理中小企業放款情形"
-   },
-   "precheck": {
-    "at": "2026-12-19T07:09:01+08:00",
-    "ok": true,
-    "errors": [],
-    "links": 11
-   }
-  }
- },
- {
   "at": "2026-12-19T08:49:38+08:00",
   "stage": "indicators",
   "day": "2026-12-19",
@@ -4971,6 +4900,50 @@
  },
  {
   "at": "2026-12-28T09:01:06+08:00",
+  "stage": "events",
+  "day": "2026-12-28",
+  "ok": true,
+  "results": {
+   "events": {
+    "green": 0,
+    "yellow": 0,
+    "red": 0,
+    "ai": 0,
+    "backfill": 0
+   },
+   "calendar": {
+    "pending": 0,
+    "added": 0
+   },
+   "media": {
+    "events": 105,
+    "themes": {
+     "policy": 69,
+     "realestate": 3,
+     "banking": 21,
+     "insurance": 2,
+     "bonds": 3,
+     "stocks": 6,
+     "tech": 1
+    },
+    "changed": false
+   }
+  }
+ },
+ {
+  "at": "2026-12-28T09:30:33+08:00",
+  "stage": "indicators",
+  "day": "2026-12-28",
+  "ok": true,
+  "results": {
+   "indicators": {
+    "ok": 23,
+    "bad": 0
+   }
+  }
+ },
+ {
+  "at": "2026-12-28T09:30:46+08:00",
   "stage": "events",
   "day": "2026-12-28",
   "ok": true,
