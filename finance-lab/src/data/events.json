@@ -1,6 +1,126 @@
 {
- "updated_at": "2026-12-28T15:42:32+08:00",
+ "updated_at": "2026-12-28T17:01:08+08:00",
  "items": [
+  {
+   "id": "6ac3cae1d9c6",
+   "url": "https://www.cbc.gov.tw/tw/cp-302-198435-3ec6a-1.html",
+   "url_key": "https://www.cbc.gov.tw/tw/cp-302-198435-3ec6a-1.html",
+   "title": "115年11月存款不足退票概況",
+   "institution": "中央銀行",
+   "country": "TW",
+   "topic": "cbc",
+   "source_id": "cbc_press",
+   "published": "2026-12-28T00:00:00+08:00",
+   "collected_at": "2026-12-28T17:00:55+08:00",
+   "extract": null,
+   "official_summary": null,
+   "scores": {
+    "financing": 70,
+    "taiwan": 95,
+    "credibility": 100,
+    "education": 70,
+    "timeliness": 100
+   },
+   "score": 83.8,
+   "method": "rule",
+   "content_hash": "8cd105de979aed5b",
+   "verification": {
+    "rules": [
+     "✓ 來源連結有效且可讀取",
+     "✓ 發布日期 2026-12-28"
+    ],
+    "facts": [
+     "— 未做 AI 萃取：只發布官方標題與原文連結，沒有需要查證的摘要"
+    ]
+   },
+   "tier": "green",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-12-28",
+    "— 未做 AI 萃取：只發布官方標題與原文連結，沒有需要查證的摘要"
+   ],
+   "newsletter_candidate": true
+  },
+  {
+   "id": "74dc37412b79",
+   "url": "https://www.cbc.gov.tw/tw/cp-302-198436-a3874-1.html",
+   "url_key": "https://www.cbc.gov.tw/tw/cp-302-198436-a3874-1.html",
+   "title": "115年11月全體金融機構流動準備計提情形",
+   "institution": "中央銀行",
+   "country": "TW",
+   "topic": "cbc",
+   "source_id": "cbc_press",
+   "published": "2026-12-28T00:00:00+08:00",
+   "collected_at": "2026-12-28T17:00:56+08:00",
+   "extract": null,
+   "official_summary": null,
+   "scores": {
+    "financing": 30,
+    "taiwan": 95,
+    "credibility": 100,
+    "education": 40,
+    "timeliness": 100
+   },
+   "score": 65.2,
+   "method": "rule",
+   "content_hash": "4ee22ec1ebe24b47",
+   "verification": {
+    "rules": [
+     "✓ 來源連結有效且可讀取",
+     "✓ 發布日期 2026-12-28"
+    ],
+    "facts": [
+     "— 未做 AI 萃取：只發布官方標題與原文連結，沒有需要查證的摘要"
+    ]
+   },
+   "tier": "green",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-12-28",
+    "— 未做 AI 萃取：只發布官方標題與原文連結，沒有需要查證的摘要"
+   ],
+   "newsletter_candidate": false
+  },
+  {
+   "id": "4c66a6627a91",
+   "url": "https://www.cbc.gov.tw/tw/cp-302-198434-064f6-1.html",
+   "url_key": "https://www.cbc.gov.tw/tw/cp-302-198434-064f6-1.html",
+   "title": "115年9月底本國銀行國家風險統計",
+   "institution": "中央銀行",
+   "country": "TW",
+   "topic": "cbc",
+   "source_id": "cbc_press",
+   "published": "2026-12-28T00:00:00+08:00",
+   "collected_at": "2026-12-28T17:00:57+08:00",
+   "extract": null,
+   "official_summary": null,
+   "scores": {
+    "financing": 30,
+    "taiwan": 95,
+    "credibility": 100,
+    "education": 40,
+    "timeliness": 100
+   },
+   "score": 65.2,
+   "method": "rule",
+   "content_hash": "75616e3a85c44cab",
+   "verification": {
+    "rules": [
+     "✓ 來源連結有效且可讀取",
+     "✓ 發布日期 2026-12-28"
+    ],
+    "facts": [
+     "— 未做 AI 萃取：只發布官方標題與原文連結，沒有需要查證的摘要"
+    ]
+   },
+   "tier": "green",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-12-28",
+    "— 未做 AI 萃取：只發布官方標題與原文連結，沒有需要查證的摘要"
+   ],
+   "newsletter_candidate": false
+  },
   {
    "id": "44e665a4bced",
    "url": "https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261224~e2c981aef6.en.html",

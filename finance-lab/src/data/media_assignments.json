@@ -1,6 +1,60 @@
 {
- "updated_at": "2026-12-24T17:01:08+08:00",
+ "updated_at": "2026-12-28T17:01:08+08:00",
  "events": {
+  "6ac3cae1d9c6": {
+   "theme": "banking",
+   "institution": "cbc",
+   "country": "TW",
+   "confidence": 0.57,
+   "method": "rules",
+   "candidates": [
+    "po-cbc-front",
+    "po-cbc-tower",
+    "po-cbc-trees",
+    "po-cbc-pair",
+    "po-cbc-buildings",
+    "v9-bank-branch-street",
+    "v9-bank-counter"
+   ],
+   "top_score": 91.5,
+   "fallback": null
+  },
+  "74dc37412b79": {
+   "theme": "banking",
+   "institution": "cbc",
+   "country": "TW",
+   "confidence": 0.57,
+   "method": "rules",
+   "candidates": [
+    "po-cbc-front",
+    "po-cbc-tower",
+    "po-cbc-trees",
+    "po-cbc-pair",
+    "po-cbc-buildings",
+    "v9-bank-branch-street",
+    "v9-bank-counter"
+   ],
+   "top_score": 91.5,
+   "fallback": null
+  },
+  "4c66a6627a91": {
+   "theme": "banking",
+   "institution": "cbc",
+   "country": "TW",
+   "confidence": 0.57,
+   "method": "rules",
+   "candidates": [
+    "po-cbc-tower",
+    "po-cbc-pair",
+    "po-cbc-trees",
+    "po-cbc-buildings",
+    "po-cbc-front",
+    "v9-bank-branch-street",
+    "v9-bank-counter"
+   ],
+   "top_score": 91.5,
+   "fallback": null
+  },
   "44e665a4bced": {
    "theme": "policy",
    "institution": "ecb",
