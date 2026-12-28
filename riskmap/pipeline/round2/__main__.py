@@ -11,7 +11,7 @@ from ..common import DATA, ROOT, TZ, load, now_iso
 from .. import privacy_filter as PF
 Q = DATA / 'round2_queue.json'
 PUB = ROOT.parent / 'public/risk-map/data/events'
-POOLS = ('official_use', 'second_source', 'leads', 'slices')
+POOLS = ('official_use', 'second_source', 'leads', 'slices', 'enrich', 'sweep')   # enrich：補既有事件的判決、相驗、行政區與路段；sweep：指定縣市與月份找漏收的事件
 EXPIRE_H = 4
 # 同一媒體集團只算一家（B 級要兩家不同集團）
 GROUPS = [('中時集團', r'中時|中國時報|工商時報|旺報|旺得富|中天|CTWANT|周刊王|中視'), ('聯合報系', r'聯合|經濟日報|世界日報'), ('自由時報', r'自由|Taipei Times'),
@@ -26,7 +26,7 @@ def dump(p, d):
     with open(p, 'w', encoding='utf-8') as f: json.dump(d, f, ensure_ascii=False, indent=1); f.write('\n')
 def hours(ts): return (datetime.datetime.now(TZ) - datetime.datetime.fromisoformat(ts)).total_seconds() / 3600
 def base(k): return (k or '').split('#')[0]   # 「nfa-XXX#r3」這類再一輪的項目，對應的資料用 # 前面的 key
-def rnd(k): return '第三輪' if '#r3' in (k or '') else '第二輪'
+def rnd(k): return next((n for t, n in (('#r4', '第四輪'), ('#r3', '第三輪')) if t in (k or '')), '第二輪')
 def free(i): return i['status'] == 'pending' or (i['status'] == 'claimed' and hours(i['claimed_at']) > EXPIRE_H)
 def road(e): return (e.get('public_location_label') or '').removeprefix(e['city_name'] + (e.get('district_name') or '')) if e['location_precision'] in ('road', 'landmark') else ''
 def init():
@@ -152,6 +152,27 @@ def apply(a):
         elif it['pool'] == 'second_source':
             e = N.get(k0)
             if e and r.get('searches'): e['warn'] = ((e.get('warn') or '') + f"（{today} 另搜 {r['searches']} 次沒有找到第二家）").strip()
+        elif it['pool'] == 'enrich' and oc_ == 'updated':
+            e = N.get(k0); src = r.get('src_add') or []; ch = {f_: v for f_, v in (r.get('changes') or {}).items() if v is not None}
+            if not e: errs.append('找不到事件')
+            else:
+                if set(ch) - {'summary', 'warn', 'addr', 'lvl', 'dist', 'kind', 'type', 'date', 'community'}: errs.append('changes 有不允許的欄位')
+                if not r.get('reason'): errs.append('缺 reason')
+                if not ch and not src: errs.append('沒有任何更動')
+                if not src and not set(s[2] for s in e['src']) & read: errs.append('要有新來源，或重新開啟過既有來源')
+                if any(s[2] in urls for s in src): errs.append('來源網址已在資料庫')
+                n = dict(e, **ch, src=e['src'] + src); n['city'] = e.get('city') or '新竹市'
+                b = e['ver'].startswith('C') and r.get('second_confirms_death') and len({group(s[0]) for s in n['src']} - {None}) >= 2
+                if not errs:
+                    x = event_errs(dict(n, id='tw-2000-check', ver='C', src=src or [['x', 'x', 'x', 'x']]), {}, set())
+                    errs += [i for i in x if not (e in hc and i.startswith('type'))] + src_errs(src, read, n['date'])
+            if not errs:
+                e.update(ch); e['src'] += src; e['checked'] = today; urls.update(s[2] for s in src)
+                if b: e['ver'] = 'B'; e['st'] = '兩家以上獨立媒體'; cnt['C 升 B'] += 1
+                act = '、'.join(dict(summary='更新摘要', warn='更新註記', addr='補地點', dist='補行政區', type='更正類型', kind='更正型態', date='更正日期', community='補社區名稱').get(f_, '') for f_ in ch if f_ != 'lvl')
+                log(k0, f"{e.get('city') or '新竹市'}{e.get('dist') or ''}{e['kind']}（{e['date']}）", '、'.join(x for x in (act, '補來源：' + '、'.join(s[0] for s in src) if src else '', 'C 升 B' if b else '') if x), r['reason'])
+                for f_ in ch: cnt['補:' + f_] += 1
+        elif it['pool'] in ('enrich', 'sweep') and oc_ in ('no_change', 'done'): pass
         elif it['pool'] == 'leads':
             L = cp['leads']; l = next((x for x in L if x.get('key') == k0), None)
             if not l: errs.append('線索已不在清單')
