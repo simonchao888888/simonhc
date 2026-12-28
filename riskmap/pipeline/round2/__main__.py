@@ -102,7 +102,7 @@ def event_errs(e, ids, urls):
     if e['type'] != '火災／氣爆' and '火' in e['kind']: r.append('非火災事件的 kind 不能有「火」字')
     if not re.search(r'死|亡|罹難|不治|遇害|喪命', e['summary']): r.append('摘要沒有寫死亡')
     d = [s[2] for s in e['src'] if s[2] in urls and s[0] not in GOV_LISTS]
-    if d: r.append('來源網址已在資料庫：' + '、'.join(d))
+    if d and not e.pop('shared_url', None): r.append('來源網址已在資料庫：' + '、'.join(d))   # 同一篇報導寫兩件不同事件時，事件加 shared_url: true
     return r + text_errs(e['addr'], e['kind'], e['summary'], e.get('warn'))
 def apply(a):
     today = datetime.datetime.now(TZ).date().isoformat()

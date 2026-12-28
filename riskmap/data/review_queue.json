@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-28T18:52:13+08:00",
- "count": 9,
+ "generated_at": "2026-12-28T21:09:43+08:00",
+ "count": 10,
  "items": [
   {
    "event": {
@@ -749,6 +749,91 @@
    },
    "reasons": [
     "tw-2022-10-zhongli-community-confinement-three: 未核准事件不得進入公開資料"
+   ]
+  },
+  {
+   "event": {
+    "event_id": "tw-2010-01-wuqi-home-newborn",
+    "event_type": "other",
+    "event_date": "2010-01-26",
+    "date_precision": "day",
+    "year": 2010,
+    "city_name": "台中市",
+    "city_code": "66000",
+    "district_name": "梧棲區",
+    "district_code": "66000140",
+    "public_location_label": "台中市梧棲區",
+    "location_precision": "district",
+    "road": null,
+    "building_use": "residential",
+    "space_type": "unknown",
+    "residential_relevance": "confirmed",
+    "cause": null,
+    "deaths": 1,
+    "verification_level": "C",
+    "source_type": "news",
+    "source_label": "新聞查證",
+    "public_summary": "一名女子 2013 年 1 月自首，稱 2010 年 1 月 26 日凌晨在當時台中縣梧棲鎮的住家，造成自己剛出生的嬰兒死亡，並埋在附近農田。警方依她的指認挖出嬰兒遺骨，但同年 3 月 DNA 比對顯示死者是與她沒有血緣關係的女嬰，警方重啟調查。",
+    "caveat": "自首內容依中國時報 2013-01-11，比對結果依華視 2013-03-15（華視只寫台中，沒有寫行政區）。挖出的遺骨不是她的孩子，所以住家內是否真的有嬰兒死亡沒有得到證實；後續調查、起訴與判決未查到，類型列其他。死者未成年，本站只標到行政區，不寫過程。 只有單一新聞來源；不顯示路段。",
+    "legal_status": "not_determined",
+    "publication_status": "withdrawn",
+    "sources": [
+     {
+      "publisher": "中國時報（中時新聞網）",
+      "title": "（中國時報：梧棲新生兒命案自首報導）",
+      "url": "https://www.chinatimes.com/newspapers/20130111000773-260102",
+      "date": "2013-01-11",
+      "kind": "news"
+     },
+     {
+      "publisher": "華視新聞網",
+      "title": "（華視：自首案遺骨 DNA 比對不符、警方重啟調查報導）",
+      "url": "https://news.cts.com.tw/cts/society/201303/201303151209686.html",
+      "date": "2013-03-15",
+      "kind": "news"
+     }
+    ],
+    "community": null,
+    "related_ids": [],
+    "tags": [],
+    "created_at": "2026-12-28",
+    "updated_at": "2026-12-28",
+    "last_verified_at": "2026-12-28",
+    "withdraw_reason": "華視 2013-03-15 報導，警方依自首內容挖出的遺骨經 DNA 比對與自首者沒有血緣，住處內是否真的有嬰兒死亡沒有得到證實，因此撤下。",
+    "view": "residential",
+    "evidence": {
+     "fact": {
+      "value": "confirmed",
+      "note": "2 家獨立媒體"
+     },
+     "independence": {
+      "value": "confirmed",
+      "note": "2 家獨立媒體（同集團、轉載平台不重複計算）"
+     },
+     "date": {
+      "value": "confirmed",
+      "note": "精確到日"
+     },
+     "location": {
+      "value": "partial",
+      "note": "只到鄉鎮市區"
+     },
+     "residential": {
+      "value": "confirmed",
+      "note": "來源明確記載為住宅"
+     },
+     "cause": {
+      "value": "partial",
+      "note": "依媒體報導的初步調查"
+     },
+     "judicial": {
+      "value": "unknown",
+      "note": "尚未查得相關裁判；收錄紀錄不等於法律上的凶宅認定"
+     }
+    }
+   },
+   "reasons": [
+    "tw-2010-01-wuqi-home-newborn: 未核准事件不得進入公開資料"
    ]
   }
  ]

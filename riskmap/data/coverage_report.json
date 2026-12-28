@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-28T18:52:13+08:00",
+ "generated_at": "2026-12-28T21:09:44+08:00",
  "data_as_of": "2026-12-28",
- "version": "6871350aab62",
+ "version": "145acde84b01",
  "inputs": {
   "official_rows": 1465,
-  "news_items": 2175,
+  "news_items": 2369,
   "registry_events": 306
  },
  "merged_pairs": [
@@ -200,6 +200,7 @@
   "new-2017-12-rental-co",
   "nfa-H22L09Q1",
   "nfa-H24A11L1",
+  "tw-2010-01-wuqi-home-newborn",
   "tw-2021-10-fuxing-residence-man",
   "tw-2022-10-zhongli-community-confinement-three",
   "tw-2025-03-qianzhen-house-debt",
@@ -210,8 +211,8 @@
    "獨立新聞來源不足 2 家，B 降為 C"
   ]
  },
- "published": 3891,
- "review_queue": 9,
+ "published": 4084,
+ "review_queue": 10,
  "review_reasons": [
   "nfa-H22L09Q1: 未核准事件不得進入公開資料",
   "nfa-H24A11L1: 未核准事件不得進入公開資料",
@@ -221,7 +222,8 @@
   "tw-2026-04-banqiao-home: 未核准事件不得進入公開資料",
   "tw-2025-03-qianzhen-house-debt: 未核准事件不得進入公開資料",
   "tw-2021-10-fuxing-residence-man: 未核准事件不得進入公開資料",
-  "tw-2022-10-zhongli-community-confinement-three: 未核准事件不得進入公開資料"
+  "tw-2022-10-zhongli-community-confinement-three: 未核准事件不得進入公開資料",
+  "tw-2010-01-wuqi-home-newborn: 未核准事件不得進入公開資料"
  ],
  "counties_processed": [
   "南投縣",
@@ -348,28 +350,28 @@
   "司法資料：待授權確認"
  ],
  "totals": {
-  "events": 3891,
-  "verified": 3343,
+  "events": 4084,
+  "verified": 3427,
   "A": 1769,
-  "B": 1574,
-  "C": 548,
+  "B": 1658,
+  "C": 657,
   "official": 1463,
-  "news": 3200,
+  "news": 3394,
   "registry": 306,
   "judicial": 0,
   "deaths_official": 1957,
   "counties_with_events": 22,
   "counties": 22,
-  "districts_with_events": 321,
+  "districts_with_events": 322,
   "districts": 368,
-  "located_road": 2662,
+  "located_road": 2749,
   "located_address": 306,
-  "new_this_month": 3891,
+  "new_this_month": 4084,
   "month": "2026-12",
   "merged": 46,
-  "view_residential": 3050,
-  "view_unknown_use": 430,
-  "view_non_residential": 411,
+  "view_residential": 3229,
+  "view_unknown_use": 441,
+  "view_non_residential": 414,
   "judicial_cases": 0
  }
 }
