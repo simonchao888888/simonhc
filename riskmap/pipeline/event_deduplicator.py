@@ -28,7 +28,7 @@ def deaths_in_text(t):
     return int(v) if v.isdigit() else (int(CN[v]) if v in CN else None)
 def features(n, o):
     rm = road_match(n.get('road'), o.get('road'))
-    dn = deaths_in_text(n.get('public_summary'))
+    dn = n.get('deaths') or deaths_in_text(n.get('public_summary'))   # 有人工判讀的人數就用它
     return dict(date_diff=abs((_d(n['event_date']) - _d(o['event_date'])).days), road=rm,
                 district=(None if not n['district_code'] or not o['district_code'] else n['district_code'] == o['district_code']),
                 deaths=(None if dn is None or o.get('deaths') is None else dn == o['deaths']), news_deaths=dn, official_deaths=o.get('deaths'))

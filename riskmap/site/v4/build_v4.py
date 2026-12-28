@@ -512,6 +512,7 @@ def build_event_pages():
 <div><dt>紀錄識別碼</dt><dd><code>{E(eid)}</code><small>網址固定，可引用</small></dd></div>
 <div><dt>資料類型</dt><dd>{KIND_L.get(e["source_type"], e["source_type"])}<small>{B.TYPE_L[e["event_type"]]}</small></dd></div>
 <div><dt>{"交易日期" if reg else "事件日期"}</dt><dd>{E(e["event_date"] or "不明")}{dn}</dd></div>
+<div><dt>死亡人數</dt><dd>{(str(e["deaths"]) + " 人") if e.get("deaths") else "未確認"}<small>{"消防署紀錄" if "official" in e["source_type"] else "登錄備註沒有記載人數" if reg else "依報導內容判讀" if e.get("deaths") else "報導寫得不明確，不推測"}</small></dd></div>
 <div><dt>公開位置</dt><dd>{E(e["public_location_label"])}<small>精度：{B.PREC_L[e["location_precision"]]}{"（依政府登錄資料原文）" if reg else "（不含門牌、樓層）"}</small></dd></div>{community}
 <div><dt>住宅關聯性</dt><dd><span class="tag v-{e["view"]}">{B.VIEW_L[e["view"]]}</span><small>{B.REL_L[e["residential_relevance"]]}；{B.VIEW_D[e["view"]]}</small></dd></div>
 <div><dt>來源獨立性</dt><dd>{B.VAL_L[indep["value"]]}<small>{E(indep["note"])}</small></dd></div>

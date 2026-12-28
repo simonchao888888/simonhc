@@ -19,7 +19,7 @@ def build(events, counties, towns, today):
         b['total'] += 1; b[e['verification_level']] += 1
         if 'official' in e['source_type']: b['official'] += 1
         if 'news' in e['source_type']: b['news'] += 1
-        b['deaths'] += e['deaths'] or 0
+        b['deaths'] += (e['deaths'] or 0) if 'official' in e['source_type'] else 0   # 統計欄位只算官方登記的死亡人數
         b[{'address':'road','road':'road','landmark':'road','district':'district','city':'city_only'}[e['location_precision']]] += 1
         if e['source_type'] == 'registry': b['registry'] += 1
         if e['year']:

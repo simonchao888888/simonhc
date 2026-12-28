@@ -44,7 +44,8 @@ def to_events(items, towns, default_city='新竹市', collected='2026-12-04'):
         out.append(dict(event_id=e['id'], event_type=et, event_date=date, date_precision=dp, year=y,
             city_name=city, city_code=None, district_name=rec['name'] if rec else None, district_code=rec['code'] if rec else None,
             public_location_label=lab, location_precision=prec, road=rd if prec in ('road','landmark') else None,
-            building_use=b, space_type=s, residential_relevance=rel, cause=None, deaths=None,
+            building_use=b, space_type=s, residential_relevance=rel, cause=None, deaths=e.get('deaths'),   # 依摘要逐筆判讀的死亡人數，寫得不明確就留空
+           
             verification_level=lvl, source_type='news', source_label='新聞查證',
             public_summary=e['summary'], caveat=' '.join(cav), legal_status='not_determined', publication_status='published',
             sources=[dict(publisher=s_[0], title=s_[1], url=s_[2], date=(s_[3] if s_[3] not in ('—','') else None), kind=('official_notice' if re.search(r'消防署|消防局|地檢署|檢察署|政府|警察局', s_[0]) else 'news')) for s_ in e['src']],
