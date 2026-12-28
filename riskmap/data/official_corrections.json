@@ -18042,5 +18042,226 @@
   "reason": "公告日 2019-06-19、標題寫的日期、縣市、行政區與路名都與消防署開放資料相符（2019-06-19、1 人死亡），前後一天同區只有這一則。依公告列表頁的標題與發布日期比對。",
   "checked": "2026-12-28",
   "by": "新聞搜尋排程第 81 次（公告列表比對）"
+ },
+ "nfa-C18G16X1": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "消防署災情訊息把這一件列為住宅火災。只對到消防署公告，沒有找到媒體報導；公告是初步通報，死亡人數與原因分類依消防署開放資料。",
+  "src": [
+   [
+    "消防署災情訊息",
+    "（消防署災情訊息：基隆市中山區住宅火災公告，編號 4685）",
+    "https://www.nfa.gov.tw/pro/index.php?code=list&flag=detail&ids=114&article_id=4685",
+    "2018-07-17"
+   ]
+  ],
+  "reason": "公告日 2018-07-17、標題寫的日期、縣市、行政區與路名都與消防署開放資料相符（2018-07-16、1 人死亡），前後一天同區只有這一則。依公告列表頁的標題與發布日期比對。",
+  "checked": "2026-12-28",
+  "by": "新聞搜尋排程第 81 次（公告列表比對）"
+ },
+ "nfa-V18E24K2": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "消防署災情訊息把這一件列為住宅火災。只對到消防署公告，沒有找到媒體報導；公告是初步通報，死亡人數與原因分類依消防署開放資料。",
+  "src": [
+   [
+    "消防署災情訊息",
+    "（消防署災情訊息：台東縣卑南鄉住宅火災公告，編號 4220）",
+    "https://www.nfa.gov.tw/pro/index.php?code=list&flag=detail&ids=114&article_id=4220",
+    "2018-05-24"
+   ]
+  ],
+  "reason": "公告日 2018-05-24、標題寫的日期、縣市、行政區與路名都與消防署開放資料相符（2018-05-24、1 人死亡），前後一天同區只有這一則。依公告列表頁的標題與發布日期比對。",
+  "checked": "2026-12-28",
+  "by": "新聞搜尋排程第 81 次（公告列表比對）"
+ },
+ "nfa-V18A27G1": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "消防署災情訊息把這一件列為住宅火災。只對到消防署公告，沒有找到媒體報導；公告是初步通報，死亡人數與原因分類依消防署開放資料。",
+  "src": [
+   [
+    "消防署災情訊息",
+    "（消防署災情訊息：台東縣蘭嶼鄉住宅火災公告，編號 3431）",
+    "https://www.nfa.gov.tw/pro/index.php?code=list&flag=detail&ids=114&article_id=3431",
+    "2018-01-27"
+   ]
+  ],
+  "reason": "公告日 2018-01-27、標題寫的日期、縣市、行政區與路名都與消防署開放資料相符（2018-01-27、1 人死亡），前後一天同區只有這一則。依公告列表頁的標題與發布日期比對。",
+  "checked": "2026-12-28",
+  "by": "新聞搜尋排程第 81 次（公告列表比對）"
+ },
+ "nfa-O18H15O1": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "消防署災情訊息把這一件列為住宅火災。只對到消防署公告，沒有找到媒體報導；公告是初步通報，死亡人數與原因分類依消防署開放資料。",
+  "src": [
+   [
+    "消防署災情訊息",
+    "（消防署災情訊息：雲林縣麥寮鄉住宅火災公告，編號 4813）",
+    "https://www.nfa.gov.tw/pro/index.php?code=list&flag=detail&ids=114&article_id=4813",
+    "2018-08-15"
+   ]
+  ],
+  "reason": "公告日 2018-08-15、標題寫的日期、縣市、行政區都與消防署開放資料相符（2018-08-15、1 人死亡），前後一天同區只有這一則。依公告列表頁的標題與發布日期比對。",
+  "checked": "2026-12-28",
+  "by": "新聞搜尋排程第 81 次（公告列表比對）"
+ },
+ "nfa-S18E15J1": {
+  "building_use": "outdoor",
+  "space_type": "outdoor",
+  "residential_relevance": "not_residential",
+  "caveat": "消防署災情訊息把這一件列為車輛或戶外火災，不是住宅。只對到消防署公告，沒有找到媒體報導；公告是初步通報，死亡人數與原因分類依消防署開放資料。",
+  "src": [
+   [
+    "消防署災情訊息",
+    "（消防署災情訊息：屏東縣車城鄉車輛或戶外火災公告，編號 4166）",
+    "https://www.nfa.gov.tw/pro/index.php?code=list&flag=detail&ids=114&article_id=4166",
+    "2018-05-16"
+   ]
+  ],
+  "reason": "公告日 2018-05-16、標題寫的日期、縣市、行政區都與消防署開放資料相符（2018-05-15、1 人死亡），前後一天同區只有這一則。依公告列表頁的標題與發布日期比對。",
+  "checked": "2026-12-28",
+  "by": "新聞搜尋排程第 81 次（公告列表比對）"
+ },
+ "nfa-G18B22F1": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "消防署災情訊息把這一件列為住宅火災。只對到消防署公告，沒有找到媒體報導；公告是初步通報，死亡人數與原因分類依消防署開放資料。",
+  "src": [
+   [
+    "消防署災情訊息",
+    "（消防署災情訊息：台南市東區住宅火災公告，編號 3617）",
+    "https://www.nfa.gov.tw/pro/index.php?code=list&flag=detail&ids=114&article_id=3617",
+    "2018-02-22"
+   ]
+  ],
+  "reason": "公告日 2018-02-22、標題寫的日期、縣市、行政區都與消防署開放資料相符（2018-02-22、1 人死亡），前後一天同區只有這一則。依公告列表頁的標題與發布日期比對。",
+  "checked": "2026-12-28",
+  "by": "新聞搜尋排程第 81 次（公告列表比對）"
+ },
+ "nfa-H18G03U1": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "消防署災情訊息把這一件列為住宅火災。只對到消防署公告，沒有找到媒體報導；公告是初步通報，死亡人數與原因分類依消防署開放資料。",
+  "src": [
+   [
+    "消防署災情訊息",
+    "（消防署災情訊息：新北市三峽區住宅火災公告，編號 4615）",
+    "https://www.nfa.gov.tw/pro/index.php?code=list&flag=detail&ids=114&article_id=4615",
+    "2018-07-03"
+   ]
+  ],
+  "reason": "公告日 2018-07-03、標題寫的日期、縣市、行政區都與消防署開放資料相符（2018-07-03、1 人死亡），前後一天同區只有這一則。依公告列表頁的標題與發布日期比對。",
+  "checked": "2026-12-28",
+  "by": "新聞搜尋排程第 81 次（公告列表比對）"
+ },
+ "nfa-H18E04X1": {
+  "building_use": "non_residential",
+  "space_type": "non_residential",
+  "residential_relevance": "not_residential",
+  "caveat": "消防署災情訊息把這一件列為非住宅火災，不是住宅。只對到消防署公告，沒有找到媒體報導；公告是初步通報，死亡人數與原因分類依消防署開放資料。",
+  "src": [
+   [
+    "消防署災情訊息",
+    "（消防署災情訊息：新北市三芝區非住宅火災公告，編號 4102）",
+    "https://www.nfa.gov.tw/pro/index.php?code=list&flag=detail&ids=114&article_id=4102",
+    "2018-05-05"
+   ]
+  ],
+  "reason": "公告日 2018-05-05、標題寫的日期、縣市、行政區都與消防署開放資料相符（2018-05-04、1 人死亡），前後一天同區只有這一則。依公告列表頁的標題與發布日期比對。",
+  "checked": "2026-12-28",
+  "by": "新聞搜尋排程第 81 次（公告列表比對）"
+ },
+ "nfa-H18A24U1": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "消防署災情訊息把這一件列為住宅火災。只對到消防署公告，沒有找到媒體報導；公告是初步通報，死亡人數與原因分類依消防署開放資料。",
+  "src": [
+   [
+    "消防署災情訊息",
+    "（消防署災情訊息：新北市林口區住宅火災公告，編號 3417）",
+    "https://www.nfa.gov.tw/pro/index.php?code=list&flag=detail&ids=114&article_id=3417",
+    "2018-01-24"
+   ]
+  ],
+  "reason": "公告日 2018-01-24、標題寫的日期、縣市、行政區都與消防署開放資料相符（2018-01-24、1 人死亡），前後一天同區只有這一則。依公告列表頁的標題與發布日期比對。",
+  "checked": "2026-12-28",
+  "by": "新聞搜尋排程第 81 次（公告列表比對）"
+ },
+ "nfa-J24H26N1": {
+  "building_use": "outdoor",
+  "space_type": "outdoor",
+  "residential_relevance": "not_residential",
+  "caveat": "消防署災情訊息把這一件列為車輛或戶外火災，不是住宅。只對到消防署公告，沒有找到媒體報導；公告是初步通報，死亡人數與原因分類依消防署開放資料。",
+  "src": [
+   [
+    "消防署災情訊息",
+    "（消防署災情訊息：新竹縣關西鎮車輛或戶外火災公告，編號 16798）",
+    "https://www.nfa.gov.tw/pro/index.php?code=list&flag=detail&ids=114&article_id=16798",
+    "2024-08-26"
+   ]
+  ],
+  "reason": "公告日 2024-08-26、標題寫的日期、縣市、行政區都與消防署開放資料相符（2024-08-26、1 人死亡），前後一天同區只有這一則。依公告列表頁的標題與發布日期比對。",
+  "checked": "2026-12-28",
+  "by": "新聞搜尋排程第 81 次（公告列表比對）"
+ },
+ "nfa-E18B10A1": {
+  "building_use": "residential",
+  "space_type": "unknown",
+  "residential_relevance": "confirmed",
+  "caveat": "消防署災情訊息把這一件列為住宅火災。只對到消防署公告，沒有找到媒體報導；死亡人數與原因分類依消防署開放資料。",
+  "src": [
+   [
+    "消防署災情訊息",
+    "（消防署災情訊息：西屯區西墩北巷住宅火災公告，編號 3546）",
+    "https://www.nfa.gov.tw/pro/index.php?code=list&flag=detail&ids=114&article_id=3546",
+    "2018-02-10"
+   ]
+  ],
+  "reason": "公告日 2018-02-10、西屯區、1 人死亡都相符；同日另一則是無人死亡的一氧化碳事件。",
+  "checked": "2026-12-28",
+  "by": "新聞搜尋排程第 81 次（公告列表比對）"
+ },
+ "nfa-S18B20X1": {
+  "building_use": "outdoor",
+  "space_type": "outdoor",
+  "residential_relevance": "not_residential",
+  "caveat": "消防署災情訊息寫地點在公墓旁，屬戶外，不是住宅。只對到消防署公告，沒有找到媒體報導；死亡人數與原因分類依消防署開放資料。",
+  "src": [
+   [
+    "消防署災情訊息",
+    "（消防署災情訊息：內埔鄉里義路公墓旁公告，編號 3611）",
+    "https://www.nfa.gov.tw/pro/index.php?code=list&flag=detail&ids=114&article_id=3611",
+    "2018-02-21"
+   ]
+  ],
+  "reason": "公告日、日期、行政區、人數都相符。",
+  "checked": "2026-12-28",
+  "by": "新聞搜尋排程第 81 次（公告列表比對）"
+ },
+ "nfa-I24G24B1": {
+  "building_use": "non_residential",
+  "space_type": "non_residential",
+  "residential_relevance": "not_residential",
+  "caveat": "消防署災情訊息寫地點是賓館，不是住宅。只對到消防署公告，沒有找到媒體報導；死亡人數與原因分類依消防署開放資料。",
+  "src": [
+   [
+    "消防署災情訊息",
+    "（消防署災情訊息：桃園區民族路賓館火災公告，編號 16580）",
+    "https://www.nfa.gov.tw/pro/index.php?code=list&flag=detail&ids=114&article_id=16580",
+    "2024-07-24"
+   ]
+  ],
+  "reason": "公告日、日期、行政區、人數都相符。",
+  "checked": "2026-12-28",
+  "by": "新聞搜尋排程第 81 次（公告列表比對）"
  }
 }

@@ -27,7 +27,7 @@ NOTICE_LIST = os.environ.get('RISKMAP_NOTICE_LIST', 'https://www.nfa.gov.tw/cht/
 ROW = re.compile(r'<tr>\s*<td><a href="[^"]*article_id=(\d+)"[^>]*>([^<]+)</a></td>[\s\S]*?(\d{3})-(\d\d)-(\d\d)')
 def parse_notice_list(html):
     return [dict(id=int(m[1]), title=m[2].replace('\u200b', '').strip(), published=f'{int(m[3]) + 1911}-{m[4]}-{m[5]}') for m in ROW.finditer(html)]
-DEATH = re.compile(r'死亡|身亡|罹難|不治|殉職'); NO_DEATH = re.compile(r'無死亡|無人死亡|無傷亡')
+DEATH = re.compile(r'死亡|焦屍|身亡|罹難|不治|殉職'); NO_DEATH = re.compile(r'無死亡|無人死亡|無傷亡')
 BUILDING = re.compile(r'^【[^】]*(住宅|店面|診所|宮廟|工廠|餐飲|公寓|大樓|一氧化碳|CO中毒|氣爆|旅館|宿舍)')
 # 業主 2026-12-11 起自殺相關事件納入（類型標「自殺相關」）；標題裡的方式用語在 row 內改寫成「自殺」
 SUICIDE = re.compile(r'自殺|自焚|燒炭')
@@ -48,7 +48,7 @@ def notice_to_row(n):
     road = (m[5] if m else '')
     road = re.sub(r'\d+號.*', '', road); road = re.sub(r'(\d+|[一二三四五六七八九十]+)(巷|弄).*$', '', road)
     clean = re.sub(r'[(（]\d+歲[)）]', '', body); dead = 0
-    for mm in re.finditer(r'(?<!\d)(\d+)(?![\d歲])\s*(?:人|男|女|名)?[^，、；(（\d]{0,12}?(?:死亡|身亡|殉職)', clean): dead += int(mm[1])
+    for mm in re.finditer(r'(?<!\d)(\d+)(?![\d歲])\s*(?:人|男|女|名)?[^，、；(（\d]{0,12}?(?:死亡|身亡|殉職|焦屍)', clean): dead += int(mm[1])
     review = (not m) or dead == 0 or bool(re.search(r'區|生機', road))
     if SUICIDE.search(t): cat = '自殺'
     row = [y, (m[3] if m else '').replace('臺', '台'), m[4] if m else '', road, f'{mo:02d}{day:02d}', cat, dead or None, '', n['id']]

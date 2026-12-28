@@ -76,11 +76,14 @@ def text_errs(*vals):
     t = ' '.join(str(v or '') for v in vals); e = [f'疑似門牌／樓層：{m[0]}' for m in (p.search(t) for p in PF.PATTERNS) if m]
     if PF.METHOD.search(t): e.append('含自殺方式用語')
     return e
+# 政府研究報告與大事紀：一頁列多筆事件、頁面沒有刊出日，所以網址可重複、日期可填「—」
+GOV_LISTS = ('內政部建築研究所研究報告', '台北消防大事紀')
 def src_errs(src, read, first=None):
     e = []
     for s in src:
         if len(s) != 4 or not all(s): e.append(f'來源欄位不完整：{s}'); continue
-        if not re.match(r'https?://', s[2]) or not re.match(r'\d{4}-\d\d-\d\d$', s[3]): e.append(f'網址或日期格式錯誤：{s[2]} {s[3]}')
+        if s[0] in GOV_LISTS and s[3] == '—' and s[2].startswith('https://'): pass
+        elif not re.match(r'https?://', s[2]) or not re.match(r'\d{4}-\d\d-\d\d$', s[3]): e.append(f'網址或日期格式錯誤：{s[2]} {s[3]}')
         elif first and s[3] < str(first)[:len(s[3])]: e.append(f'報導日期 {s[3]} 早於事件日期 {first}')
         if s[2] not in read: e.append(f'沒有開啟紀錄：{s[2]}')
         e += text_errs(s[1])
@@ -98,7 +101,7 @@ def event_errs(e, ids, urls):
     if e['ver'] not in ('B', 'C'): r.append('ver')
     if e['type'] != '火災／氣爆' and '火' in e['kind']: r.append('非火災事件的 kind 不能有「火」字')
     if not re.search(r'死|亡|罹難|不治|遇害|喪命', e['summary']): r.append('摘要沒有寫死亡')
-    d = [s[2] for s in e['src'] if s[2] in urls]
+    d = [s[2] for s in e['src'] if s[2] in urls and s[0] not in GOV_LISTS]
     if d: r.append('來源網址已在資料庫：' + '、'.join(d))
     return r + text_errs(e['addr'], e['kind'], e['summary'], e.get('warn'))
 def apply(a):

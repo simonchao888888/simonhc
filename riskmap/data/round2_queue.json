@@ -94858,9 +94858,12 @@
    "city": "台北市",
    "date": "2009-07-15",
    "kind": "大樓住家火災",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1228-live",
-   "claimed_at": "2026-12-28T15:51:33+08:00"
+   "claimed_at": "2026-12-28T15:51:33+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-28T16:08:49+08:00",
+   "run": "第 81 次"
   },
   {
    "key": "tw-2006-12-taichung-house-fire-five#r4",
@@ -94868,9 +94871,12 @@
    "city": "台中市",
    "date": "2006-12-18",
    "kind": "透天民宅火災",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1228-live",
-   "claimed_at": "2026-12-28T15:51:33+08:00"
+   "claimed_at": "2026-12-28T15:51:33+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-28T16:08:49+08:00",
+   "run": "第 81 次"
   },
   {
    "key": "tw-2004-06-wuqi-townhouse-fire-two#r4",
@@ -94878,9 +94884,12 @@
    "city": "台中市",
    "date": "2004-06-27",
    "kind": "透天民宅火災",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1228-live",
-   "claimed_at": "2026-12-28T15:51:33+08:00"
+   "claimed_at": "2026-12-28T15:51:33+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-28T16:08:49+08:00",
+   "run": "第 81 次"
   },
   {
    "key": "tw-2010-09-fengyuan-rental-man#r4",
@@ -94888,9 +94897,12 @@
    "city": "台中市",
    "date": "2010-09-27",
    "kind": "租屋處死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1228-live",
-   "claimed_at": "2026-12-28T15:51:33+08:00"
+   "claimed_at": "2026-12-28T15:51:33+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-28T16:08:49+08:00",
+   "run": "第 81 次"
   },
   {
    "key": "tw-2008-12-taitung-shack-fire-child#r4",
@@ -94898,9 +94910,12 @@
    "city": "台東縣",
    "date": "2008-12-30",
    "kind": "鐵皮屋民宅火災",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1228-live",
-   "claimed_at": "2026-12-28T15:51:33+08:00"
+   "claimed_at": "2026-12-28T15:51:33+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-28T16:08:49+08:00",
+   "run": "第 81 次"
   },
   {
    "key": "tw-2005-05-zhongzheng-apartment-fire-four#r4",
@@ -94908,9 +94923,12 @@
    "city": "台北市",
    "date": "2005-05-18",
    "kind": "公寓住宅火災",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1228-live",
-   "claimed_at": "2026-12-28T15:51:33+08:00"
+   "claimed_at": "2026-12-28T15:51:33+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-28T16:08:49+08:00",
+   "run": "第 81 次"
   },
   {
    "key": "tw-2005-04-xindian-qiaoxin-home-woman#r4",
@@ -94918,9 +94936,12 @@
    "city": "新北市",
    "date": "2005-04-01",
    "kind": "住處死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1228-live",
-   "claimed_at": "2026-12-28T15:51:33+08:00"
+   "claimed_at": "2026-12-28T15:51:33+08:00",
+   "result": "found",
+   "done_at": "2026-12-28T16:08:49+08:00",
+   "run": "第 81 次"
   },
   {
    "key": "tw-1997-06-taipei-nongan-rental-fire-two#r4",
@@ -94928,9 +94949,12 @@
    "city": "台北市",
    "date": "1997-06-24",
    "kind": "住宅大樓火災",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1228-live",
-   "claimed_at": "2026-12-28T15:51:33+08:00"
+   "claimed_at": "2026-12-28T15:51:33+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-28T16:08:49+08:00",
+   "run": "第 81 次"
   },
   {
    "key": "tw-2005-01-yongkang-datong-home-couple#r4",
@@ -94938,9 +94962,12 @@
    "city": "台南市",
    "date": "2005-01-21",
    "kind": "住宅內夫妻死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1228-live",
-   "claimed_at": "2026-12-28T15:51:33+08:00"
+   "claimed_at": "2026-12-28T15:51:33+08:00",
+   "result": "found",
+   "done_at": "2026-12-28T16:08:49+08:00",
+   "run": "第 81 次"
   },
   {
    "key": "tw-2006-03-zhongli-brick-house-fire-four#r4",
@@ -94948,9 +94975,12 @@
    "city": "桃園市",
    "date": "2006-03-06",
    "kind": "民宅火災",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1228-live",
-   "claimed_at": "2026-12-28T15:51:33+08:00"
+   "claimed_at": "2026-12-28T15:51:33+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-28T16:08:49+08:00",
+   "run": "第 81 次"
   },
   {
    "key": "tw-2012-02-puli-zhongzheng-home-mother#r4",
@@ -94958,9 +94988,12 @@
    "city": "南投縣",
    "date": "2012-02-14",
    "kind": "住家命案",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1228-live",
-   "claimed_at": "2026-12-28T15:51:33+08:00"
+   "claimed_at": "2026-12-28T15:51:33+08:00",
+   "result": "found",
+   "done_at": "2026-12-28T16:08:49+08:00",
+   "run": "第 81 次"
   },
   {
    "key": "tw-2015-08-yuchi-rental-couple#r4",
@@ -94968,9 +95001,12 @@
    "city": "南投縣",
    "date": "2015-08-21",
    "kind": "租屋處死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1228-live",
-   "claimed_at": "2026-12-28T15:51:33+08:00"
+   "claimed_at": "2026-12-28T15:51:33+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-28T16:08:49+08:00",
+   "run": "第 81 次"
   },
   {
    "key": "tw-2015-10-puzi-home-mother#r4",
@@ -94978,9 +95014,12 @@
    "city": "嘉義縣",
    "date": "2015-10-10",
    "kind": "住家命案",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1228-live",
-   "claimed_at": "2026-12-28T15:51:33+08:00"
+   "claimed_at": "2026-12-28T15:51:33+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-28T16:08:49+08:00",
+   "run": "第 81 次"
   },
   {
    "key": "tw-2011-09-shanhua-dacheng-home-two#r4",
@@ -94988,9 +95027,12 @@
    "city": "台南市",
    "date": "2011-09-01",
    "kind": "住家內死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1228-live",
-   "claimed_at": "2026-12-28T15:51:33+08:00"
+   "claimed_at": "2026-12-28T15:51:33+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-28T16:08:49+08:00",
+   "run": "第 81 次"
   },
   {
    "key": "tw-2010-01-xinzhuang-rental-minor#r4",
@@ -94998,9 +95040,12 @@
    "city": "新北市",
    "date": "2010-01-31",
    "kind": "租屋處死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1228-live",
-   "claimed_at": "2026-12-28T15:51:33+08:00"
+   "claimed_at": "2026-12-28T15:51:33+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-28T16:08:49+08:00",
+   "run": "第 81 次"
   },
   {
    "key": "tw-2011-01-yilan-home-man#r4",
@@ -95008,9 +95053,12 @@
    "city": "宜蘭縣",
    "date": "2011-01-18",
    "kind": "住處內死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1228-live",
-   "claimed_at": "2026-12-28T15:51:33+08:00"
+   "claimed_at": "2026-12-28T15:51:33+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-28T16:08:49+08:00",
+   "run": "第 81 次"
   },
   {
    "key": "tw-2012-04-changhua-city-home-death#r4",
@@ -95018,9 +95066,12 @@
    "city": "彰化縣",
    "date": "2012-04-02",
    "kind": "住處死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1228-live",
-   "claimed_at": "2026-12-28T15:51:33+08:00"
+   "claimed_at": "2026-12-28T15:51:33+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-28T16:08:49+08:00",
+   "run": "第 81 次"
   },
   {
    "key": "tw-2012-09-sanxing-home-brothers#r4",
@@ -95028,9 +95079,12 @@
    "city": "宜蘭縣",
    "date": "2012-09-02",
    "kind": "住家槍擊死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1228-live",
-   "claimed_at": "2026-12-28T15:51:33+08:00"
+   "claimed_at": "2026-12-28T15:51:33+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-28T16:08:49+08:00",
+   "run": "第 81 次"
   },
   {
    "key": "tw-2011-11-hemei-old-house-couple#r4",
@@ -95038,9 +95092,12 @@
    "city": "彰化縣",
    "date": "2011-11-02",
    "kind": "住處死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1228-live",
-   "claimed_at": "2026-12-28T15:51:33+08:00"
+   "claimed_at": "2026-12-28T15:51:33+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-28T16:08:49+08:00",
+   "run": "第 81 次"
   },
   {
    "key": "tw-2011-04-taipei-fuxing-s2-apartment-two#r4",
@@ -95048,9 +95105,12 @@
    "city": "台北市",
    "date": "2011-04-29",
    "kind": "公寓住處死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1228-live",
-   "claimed_at": "2026-12-28T15:51:33+08:00"
+   "claimed_at": "2026-12-28T15:51:33+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-28T16:08:49+08:00",
+   "run": "第 81 次"
   },
   {
    "key": "tw-2011-01-pingtung-gongqin-home-two#r4",
@@ -95058,9 +95118,12 @@
    "city": "屏東縣",
    "date": "2011-01-02",
    "kind": "住家命案",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1228-live",
-   "claimed_at": "2026-12-28T15:51:33+08:00"
+   "claimed_at": "2026-12-28T15:51:33+08:00",
+   "result": "found",
+   "done_at": "2026-12-28T16:08:49+08:00",
+   "run": "第 81 次"
   },
   {
    "key": "tw-2009-11-taichung-county-home-father#r4",
@@ -95068,9 +95131,12 @@
    "city": "台中市",
    "date": "2009-11-13",
    "kind": "住家命案",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1228-live",
-   "claimed_at": "2026-12-28T15:51:33+08:00"
+   "claimed_at": "2026-12-28T15:51:33+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-28T16:08:49+08:00",
+   "run": "第 81 次"
   },
   {
    "key": "tw-2019-07-taichung-dehua-home-father#r4",
@@ -95078,9 +95144,12 @@
    "city": "台中市",
    "date": "2019-07-26",
    "kind": "住家命案",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1228-live",
-   "claimed_at": "2026-12-28T15:51:33+08:00"
+   "claimed_at": "2026-12-28T15:51:33+08:00",
+   "result": "found",
+   "done_at": "2026-12-28T16:08:49+08:00",
+   "run": "第 81 次"
   },
   {
    "key": "tw-2023-01-xindian-ankang-home-father#r4",
@@ -95088,9 +95157,12 @@
    "city": "新北市",
    "date": "2023-01-18",
    "kind": "住家命案",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1228-live",
-   "claimed_at": "2026-12-28T15:51:33+08:00"
+   "claimed_at": "2026-12-28T15:51:33+08:00",
+   "result": "found",
+   "done_at": "2026-12-28T16:08:49+08:00",
+   "run": "第 81 次"
   },
   {
    "key": "tw-2008-09-fuxing-changhua-neighbor-home#r4",
@@ -95098,9 +95170,12 @@
    "city": "彰化縣",
    "date": "2008-09-18",
    "kind": "住家命案",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1228-live",
-   "claimed_at": "2026-12-28T15:51:33+08:00"
+   "claimed_at": "2026-12-28T15:51:33+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-28T16:08:49+08:00",
+   "run": "第 81 次"
   },
   {
    "key": "tw-2012-11-nanzi-nanzixin-home-fire#r4",
@@ -95108,9 +95183,12 @@
    "city": "高雄市",
    "date": "2012-11-29",
    "kind": "民宅火災",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1228-live",
-   "claimed_at": "2026-12-28T15:51:33+08:00"
+   "claimed_at": "2026-12-28T15:51:33+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-28T16:08:49+08:00",
+   "run": "第 81 次"
   },
   {
    "key": "tw-2010-04-xizhi-home-adoptive-mother#r4",
@@ -95118,9 +95196,12 @@
    "city": "新北市",
    "date": "2010-04-02",
    "kind": "住家命案",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1228-live",
-   "claimed_at": "2026-12-28T15:51:33+08:00"
+   "claimed_at": "2026-12-28T15:51:33+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-28T16:08:49+08:00",
+   "run": "第 81 次"
   },
   {
    "key": "tw-2010-05-xiaogang-home-admirer#r4",
@@ -95128,9 +95209,12 @@
    "city": "高雄市",
    "date": "2010-05-10",
    "kind": "住家命案",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1228-live",
-   "claimed_at": "2026-12-28T15:51:33+08:00"
+   "claimed_at": "2026-12-28T15:51:33+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-28T16:08:49+08:00",
+   "run": "第 81 次"
   },
   {
    "key": "tw-2010-05-taitung-city-shack-home-fire#r4",
@@ -95138,9 +95222,12 @@
    "city": "台東縣",
    "date": "2010-05-08",
    "kind": "鐵皮屋住家火災",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1228-live",
-   "claimed_at": "2026-12-28T15:51:33+08:00"
+   "claimed_at": "2026-12-28T15:51:33+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-28T16:08:49+08:00",
+   "run": "第 81 次"
   },
   {
    "key": "tw-2009-01-luodong-xinxing-townhouse-fire-three#r4",
@@ -95148,9 +95235,12 @@
    "city": "宜蘭縣",
    "date": "2009-01-26",
    "kind": "透天住宅火災",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1228-live",
-   "claimed_at": "2026-12-28T15:51:33+08:00"
+   "claimed_at": "2026-12-28T15:51:33+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-28T16:08:49+08:00",
+   "run": "第 81 次"
   },
   {
    "key": "tw-2008-08-zhongpu-community-home-beating#r4",
@@ -95158,9 +95248,12 @@
    "city": "嘉義縣",
    "date": "2008-08-24",
    "kind": "社區住宅命案（一人死亡）",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1228-live",
-   "claimed_at": "2026-12-28T15:51:33+08:00"
+   "claimed_at": "2026-12-28T15:51:33+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-28T16:08:49+08:00",
+   "run": "第 81 次"
   },
   {
    "key": "tw-2010-12-dali-guangzheng-home-exwife#r4",
@@ -95168,9 +95261,12 @@
    "city": "台中市",
    "date": "2010-12-22",
    "kind": "透天住宅命案（一人死亡）",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1228-live",
-   "claimed_at": "2026-12-28T15:51:33+08:00"
+   "claimed_at": "2026-12-28T15:51:33+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-28T16:08:49+08:00",
+   "run": "第 81 次"
   },
   {
    "key": "tw-2008-08-xiulin-home-fire-three#r4",
@@ -95178,9 +95274,12 @@
    "city": "花蓮縣",
    "date": "2008-08-31",
    "kind": "鐵皮屋住家火災",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1228-live",
-   "claimed_at": "2026-12-28T15:51:33+08:00"
+   "claimed_at": "2026-12-28T15:51:33+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-28T16:08:49+08:00",
+   "run": "第 81 次"
   },
   {
    "key": "tw-2012-01-xikou-home-man#r4",
@@ -95188,9 +95287,12 @@
    "city": "嘉義縣",
    "date": "2012-01-07",
    "kind": "住家死亡（死因待查）",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1228-live",
-   "claimed_at": "2026-12-28T15:51:33+08:00"
+   "claimed_at": "2026-12-28T15:51:33+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-28T16:08:49+08:00",
+   "run": "第 81 次"
   },
   {
    "key": "tw-2010-11-zhuqi-wujiancuo-townhouse-fire#r4",
@@ -95198,9 +95300,12 @@
    "city": "嘉義縣",
    "date": "2010-11-02",
    "kind": "透天住宅火災",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1228-live",
-   "claimed_at": "2026-12-28T15:51:33+08:00"
+   "claimed_at": "2026-12-28T15:51:33+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-28T16:08:49+08:00",
+   "run": "第 81 次"
   },
   {
    "key": "tw-2010-01-lucao-xijing-rowhouse-fire#r4",
@@ -95208,9 +95313,12 @@
    "city": "嘉義縣",
    "date": "2010-01-02",
    "kind": "連棟透天住宅火災",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1228-live",
-   "claimed_at": "2026-12-28T15:51:33+08:00"
+   "claimed_at": "2026-12-28T15:51:33+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-28T16:08:49+08:00",
+   "run": "第 81 次"
   },
   {
    "key": "tw-2003-12-chiayi-city-rental-woman#r4",
@@ -95218,9 +95326,12 @@
    "city": "嘉義市",
    "date": "2003-12-09",
    "kind": "租屋處命案",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1228-live",
-   "claimed_at": "2026-12-28T15:51:33+08:00"
+   "claimed_at": "2026-12-28T15:51:33+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-28T16:08:49+08:00",
+   "run": "第 81 次"
   },
   {
    "key": "tw-2011-04-checheng-home-man#r4",
@@ -95228,9 +95339,12 @@
    "city": "屏東縣",
    "date": "2011-04-13",
    "kind": "住家死亡事件",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1228-live",
-   "claimed_at": "2026-12-28T15:51:33+08:00"
+   "claimed_at": "2026-12-28T15:51:33+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-28T16:08:49+08:00",
+   "run": "第 81 次"
   },
   {
    "key": "tw-2011-10-taichung-futai-e-home-wife#r4",
@@ -95238,9 +95352,12 @@
    "city": "台中市",
    "date": "2011-10-06",
    "kind": "大樓住家命案",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1228-live",
-   "claimed_at": "2026-12-28T15:51:33+08:00"
+   "claimed_at": "2026-12-28T15:51:33+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-28T16:08:49+08:00",
+   "run": "第 81 次"
   },
   {
    "key": "tw-2010-11-wandan-xinzhong-friend-home#r4",
@@ -95248,9 +95365,12 @@
    "city": "屏東縣",
    "date": "2010-11-10",
    "kind": "友人住家命案",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1228-live",
-   "claimed_at": "2026-12-28T15:51:33+08:00"
+   "claimed_at": "2026-12-28T15:51:33+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-28T16:08:49+08:00",
+   "run": "第 81 次"
   },
   {
    "key": "tw-2010-07-lingya-minquan2-rental-two#r4",
@@ -95258,9 +95378,12 @@
    "city": "高雄市",
    "date": "2010-07-22",
    "kind": "大樓租屋處命案",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1228-live",
-   "claimed_at": "2026-12-28T15:51:33+08:00"
+   "claimed_at": "2026-12-28T15:51:33+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-28T16:08:49+08:00",
+   "run": "第 81 次"
   },
   {
    "key": "tw-2001-02-pingtung-city-student-rental#r4",
@@ -95268,9 +95391,12 @@
    "city": "屏東縣",
    "date": "2001-02-21",
    "kind": "學生租屋套房命案",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1228-live",
-   "claimed_at": "2026-12-28T15:51:33+08:00"
+   "claimed_at": "2026-12-28T15:51:33+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-28T16:08:49+08:00",
+   "run": "第 81 次"
   },
   {
    "key": "tw-2010-03-tongluo-zhangshu-home-wife#r4",
@@ -95278,9 +95404,12 @@
    "city": "苗栗縣",
    "date": "2010-03-05",
    "kind": "住家命案",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1228-live",
-   "claimed_at": "2026-12-28T15:51:33+08:00"
+   "claimed_at": "2026-12-28T15:51:33+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-28T16:08:49+08:00",
+   "run": "第 81 次"
   },
   {
    "key": "sweep-nfa-notice-2025-2026#r4",
@@ -95288,9 +95417,12 @@
    "city": "全台",
    "year": 2025,
    "topic": "notice",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1228-live",
-   "claimed_at": "2026-12-28T15:51:33+08:00"
+   "claimed_at": "2026-12-28T15:51:33+08:00",
+   "result": "done",
+   "done_at": "2026-12-28T16:08:49+08:00",
+   "run": "第 81 次"
   },
   {
    "key": "sweep-gov-fires-1#r4",
@@ -95298,9 +95430,12 @@
    "city": "全台",
    "year": 1996,
    "topic": "gov_fires",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1228-live",
-   "claimed_at": "2026-12-28T15:51:33+08:00"
+   "claimed_at": "2026-12-28T15:51:33+08:00",
+   "result": "done",
+   "done_at": "2026-12-28T16:08:49+08:00",
+   "run": "第 81 次"
   },
   {
    "key": "sweep-gov-fires-2#r4",
@@ -95308,9 +95443,32 @@
    "city": "全台",
    "year": 2000,
    "topic": "gov_fires",
+   "status": "done",
+   "claimed_by": "1228-live",
+   "claimed_at": "2026-12-28T15:51:33+08:00",
+   "result": "done",
+   "done_at": "2026-12-28T16:08:49+08:00",
+   "run": "第 81 次"
+  },
+  {
+   "key": "sweep-nfa-notice-2025a#r4",
+   "pool": "sweep",
+   "city": "全台",
+   "year": 2025,
+   "topic": "notice",
    "status": "claimed",
    "claimed_by": "1228-live",
-   "claimed_at": "2026-12-28T15:51:33+08:00"
+   "claimed_at": "2026-12-28T16:08:57+08:00"
+  },
+  {
+   "key": "sweep-epoch-fires-2001-2012#r4",
+   "pool": "sweep",
+   "city": "全台",
+   "year": 2006,
+   "topic": "epoch",
+   "status": "claimed",
+   "claimed_by": "1228-live",
+   "claimed_at": "2026-12-28T16:08:57+08:00"
   }
  ]
 }
