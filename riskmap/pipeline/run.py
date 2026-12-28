@@ -1,5 +1,6 @@
 """資料管線入口。
   python3 -m pipeline.run build                 # 離線：raw → 標準事件 → 查證 → 去重 → 隱私檢查 → 統計 → 公開資料
+  python3 -m pipeline.run save-notices          # Mac mini：手動執行一次，歷年公告標題存到桌面 nfa_notices.json
   python3 -m pipeline.run fetch-notices [頁數]   # Mac mini：抓消防署災情訊息新公告 → 審核佇列（不自動公開）
 """
 import sys, pathlib, datetime, collections
@@ -83,6 +84,21 @@ def fetch_notices(pages=5):
     print(f'新候選 {len(added)} 筆，全部進審核佇列（不自動公開）；佇列共 {len(old)} 筆；讀到 {parsed} 則公告；任務結果：', st)
     if errs: print('抓取錯誤：', errs[0])
     return len(added)
+def save_notices(pages=900, out=None):
+    """手動執行一次：把消防署災情訊息的歷年公告標題存成一個檔案，用來比對「缺建物用途」的火警。只讀公開列表頁，每頁間隔 0.5 秒以上。"""
+    from . import source_connector as SC
+    out = pathlib.Path(out) if out else pathlib.Path.home() / 'Desktop/nfa_notices.json'
+    rows, err = {}, None
+    for p in range(1, pages + 1):
+        try: items = SC.parse_notice_list(SC.http_get(SC.NOTICE_LIST.format(p)).decode('utf-8', 'replace'))
+        except Exception as e: err = f'第 {p} 頁讀取失敗：{e}'; break
+        fresh = [n for n in items if n['id'] not in rows]
+        if not fresh: break                      # 沒有新內容＝已經到最後一頁
+        rows.update({n['id']: n for n in fresh})
+        if p % 50 == 0: print(f'已讀 {p} 頁、{len(rows)} 則（到 {fresh[-1]["published"]}）', flush=True)
+    dump(out, sorted(rows.values(), key=lambda n: n['id']))
+    print(f'完成：{len(rows)} 則公告存到 {out}' + (f'；中途停止：{err}' if err else ''))
+    return len(rows)
 def write_review_txt(queue):
     """給人看的待審清單（每次重寫）。審核後請在 JSON 加上 "status": "published" 或 "rejected"，不要刪除，避免下次又出現。"""
     from .fire_data_import import NOTICE as url
@@ -112,6 +128,7 @@ if __name__ == '__main__':
     cmd = sys.argv[1] if len(sys.argv) > 1 else 'build'
     if cmd == 'build':
         r = build(); print({k: r[k] for k in ('published', 'review_queue', 'merged_pairs', 'verification_changes')}); print(r['totals'])
+    elif cmd == 'save-notices': save_notices(int(sys.argv[2]) if len(sys.argv) > 2 else 900)
     elif cmd == 'fetch-notices': fetch_notices(int(sys.argv[2]) if len(sys.argv) > 2 else 5)
     elif cmd == 'check-opendata': check_opendata()
-    else: sys.exit(f'未知指令：{cmd}（可用：build、fetch-notices、check-opendata）')
+    else: sys.exit(f'未知指令：{cmd}（可用：build、fetch-notices、save-notices、check-opendata）')

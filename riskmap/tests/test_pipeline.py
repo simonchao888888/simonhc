@@ -24,6 +24,16 @@ class Notices(unittest.TestCase):
         html = '<tr>\n<td><a href="https://www.nfa.gov.tw/cht/index.php?code=list&flag=detail&ids=22&article_id=22431" title="x">【住宅火災】【3日12:35雲林縣虎尾鎮中興路住宅火災，已撲滅，救出3男送醫皆宣告死亡】更新結報</a></td>\n<td>救災救護指揮中心</td>\n<td class="center" nowrap>115-12-04</td>\n</tr>'
         n = SC.parse_notice_list(html); self.assertEqual(n[0]['id'], 22431); self.assertEqual(n[0]['published'], '2026-12-04')
         self.assertEqual(SC.notice_to_row(n[0])[0][6], 3)
+    def test_save_notices(self):
+        import tempfile, pathlib as P
+        from pipeline import run as RUN
+        row = '<tr>\n<td><a href="x?article_id={}">【住宅火災】【3日12:35雲林縣虎尾鎮中興路住宅火災】</a></td>\n<td>x</td>\n<td>115-12-04</td>\n</tr>'
+        pages = {1: [3, 2], 2: [2, 1], 3: [1]}; old = SC.http_get
+        SC.http_get = lambda u: ''.join(row.format(i) for i in pages.get(int(u.split('page=')[1]), [])).encode()
+        try:
+            out = P.Path(tempfile.mkdtemp()) / 'n.json'; self.assertEqual(RUN.save_notices(9, out), 3)
+            self.assertEqual([n['id'] for n in RUN.load(out)], [1, 2, 3])
+        finally: SC.http_get = old
 class Normalize(unittest.TestCase):
     def test_road(self):
         self.assertEqual(LN.road('美港村美港路1巷'), '美港村美港路'); self.assertEqual(LN.road('民生路50號2樓'), '民生路')
