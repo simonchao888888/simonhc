@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-27T14:12:53+08:00",
- "count": 6,
+ "generated_at": "2026-12-28T10:46:25+08:00",
+ "count": 8,
  "items": [
   {
    "event": {
@@ -388,6 +388,204 @@
    },
    "reasons": [
     "tw-2026-04-banqiao-home: 未核准事件不得進入公開資料"
+   ]
+  },
+  {
+   "event": {
+    "event_id": "tw-2025-03-qianzhen-house-debt",
+    "event_type": "homicide",
+    "event_date": "2025-03-13",
+    "date_precision": "day",
+    "year": 2025,
+    "city_name": "高雄市",
+    "city_code": "64000",
+    "district_name": "前鎮區",
+    "district_code": "64000090",
+    "public_location_label": "高雄市前鎮區民權二路",
+    "location_precision": "road",
+    "road": "民權二路",
+    "building_use": "non_residential",
+    "space_type": "non_residential",
+    "residential_relevance": "not_residential",
+    "cause": null,
+    "deaths": null,
+    "verification_level": "B",
+    "source_type": "news",
+    "source_label": "新聞查證",
+    "public_summary": "2025 年 3 月 13 日下午一名六旬女子前往前鎮區民權二路一處涉案人借用的倉庫討債時遇害，遺體在屏東山區尋獲；高雄地院一審（2026 年 8 月 1 日報導）依強盜殺人罪判處涉案男子無期徒刑，妻子依遺棄屍體與洗錢罪判處有期徒刑 3 年 4 月，可上訴。",
+    "caveat": "地點說法改變：案發初期報導寫她進入涉案人在前鎮區的民宅後沒有離開，起訴與判決報導（中央社、中時、ETtoday、聯合報）都寫倉庫，路名只有聯合報寫。聯合報與中時的判決報導寫她離開倉庫後在車上才被殺害，所以死亡地點不在屋內，也不是住宅。定讞結果未查。和前鎮區另一起 2025 年 2 月偵破的連續殺人案不是同一件。",
+    "legal_status": "not_determined",
+    "publication_status": "withdrawn",
+    "sources": [
+     {
+      "publisher": "中央社",
+      "title": "（中央社：高雄前鎮民宅債務命案報導）",
+      "url": "https://www.cna.com.tw/news/asoc/202503150004.aspx",
+      "date": "2025-03-15",
+      "kind": "news"
+     },
+     {
+      "publisher": "中時新聞網",
+      "title": "（中時新聞網：高雄前鎮債務命案、屏東山區尋獲遺體報導）",
+      "url": "https://www.chinatimes.com/realtimenews/20250315000895-260402",
+      "date": "2025-03-15",
+      "kind": "news"
+     },
+     {
+      "publisher": "中央社",
+      "title": "（中央社：高雄夫妻強盜殺人案起訴報導）",
+      "url": "https://www.cna.com.tw/news/asoc/202507150184.aspx",
+      "date": "2025-07-15",
+      "kind": "news"
+     },
+     {
+      "publisher": "中時新聞網",
+      "title": "（中時：高雄倉庫債務命案一審判決報導）",
+      "url": "https://www.chinatimes.com/realtimenews/20260801001570-260402",
+      "date": "2026-08-01",
+      "kind": "news"
+     },
+     {
+      "publisher": "聯合新聞網",
+      "title": "（聯合報：高雄前鎮倉庫強盜殺人案一審判決報導）",
+      "url": "https://udn.com/news/story/7321/9664683",
+      "date": "2026-08-01",
+      "kind": "news"
+     }
+    ],
+    "community": null,
+    "related_ids": [],
+    "tags": [],
+    "created_at": "2026-12-28",
+    "updated_at": "2026-12-28",
+    "last_verified_at": "2026-12-28",
+    "withdraw_reason": "一審判決報導（中時、聯合 2026-08-01，中央社 2025-07-15 起訴報導）寫明行凶地點是涉案人借用的倉庫，不是住宅，不符合收錄條件；原先依案發初期報導列為涉案人住處。",
+    "view": "non_residential",
+    "evidence": {
+     "fact": {
+      "value": "confirmed",
+      "note": "3 家獨立媒體"
+     },
+     "independence": {
+      "value": "confirmed",
+      "note": "3 家獨立媒體（同集團、轉載平台不重複計算）"
+     },
+     "date": {
+      "value": "confirmed",
+      "note": "精確到日"
+     },
+     "location": {
+      "value": "confirmed",
+      "note": "路段（不含門牌）"
+     },
+     "residential": {
+      "value": "na",
+      "note": "來源記載為非住宅或戶外"
+     },
+     "cause": {
+      "value": "partial",
+      "note": "依報導時的偵查或起訴階段，未追蹤判決"
+     },
+     "judicial": {
+      "value": "unknown",
+      "note": "尚未查得相關裁判；收錄紀錄不等於法律上的凶宅認定"
+     }
+    }
+   },
+   "reasons": [
+    "tw-2025-03-qianzhen-house-debt: 未核准事件不得進入公開資料"
+   ]
+  },
+  {
+   "event": {
+    "event_id": "tw-2021-10-fuxing-residence-man",
+    "event_type": "homicide",
+    "event_date": "2021-10",
+    "date_precision": "month",
+    "year": 2021,
+    "city_name": "彰化縣",
+    "city_code": "10007",
+    "district_name": "福興鄉",
+    "district_code": "10007060",
+    "public_location_label": "彰化縣福興鄉",
+    "location_precision": "district",
+    "road": null,
+    "building_use": "outdoor",
+    "space_type": "outdoor",
+    "residential_relevance": "not_residential",
+    "cause": null,
+    "deaths": null,
+    "verification_level": "B",
+    "source_type": "news",
+    "source_label": "新聞查證",
+    "public_summary": "2021 年 10 月一名男子在交往女子位於福興鄉的住處被下藥，隨後被載到芳苑鄉漢寶濕地遇害，遺體被棄置溪中；涉案的是該女子與她的三名家人。法院判處女子無期徒刑，家人 15 年 6 個月到 16 年 6 個月徒刑，最高法院 2024 年 3 月駁回上訴定讞。",
+    "caveat": "死亡地點是芳苑鄉的濕地，不在住宅內；福興鄉住處是下藥的地點，依自由時報 2024-03-21 定讞報導，聯合新聞網的判決報導（頁面沒有日期）也寫在漢寶濕地遇害。NOWnews 一審報導原本寫在女子福興鄉的住處行凶，本站改依較晚的定讞報導。自由時報寫案發在 10 月 16 日，本站只標到月份。遺體尋獲的埔鹽鄉東螺溪也不是行凶處。本站不寫身分與經過。",
+    "legal_status": "not_determined",
+    "publication_status": "withdrawn",
+    "sources": [
+     {
+      "publisher": "NOWnews今日新聞",
+      "title": "（NOWnews：彰化男子遭交往女子一家殺害案一審判決報導）",
+      "url": "https://www.nownews.com/news/6001784",
+      "date": "2022-12-15",
+      "kind": "news"
+     },
+     {
+      "publisher": "TVBS新聞網",
+      "title": "（TVBS：彰化男子遇害案一審判決報導）",
+      "url": "https://news.tvbs.com.tw/amp/local/1991074",
+      "date": "2022-12-15",
+      "kind": "news"
+     },
+     {
+      "publisher": "自由時報",
+      "title": "（自由時報：彰化男子遭交往女子一家殺害案定讞報導）",
+      "url": "https://news.ltn.com.tw/news/society/breakingnews/4615248",
+      "date": "2024-03-21",
+      "kind": "news"
+     }
+    ],
+    "community": null,
+    "related_ids": [],
+    "tags": [],
+    "created_at": "2026-12-28",
+    "updated_at": "2026-12-28",
+    "last_verified_at": "2026-12-28",
+    "withdraw_reason": "定讞報導（自由時報 2024-03-21）寫明死者在住處只是被下藥，實際遇害地點是芳苑鄉漢寶濕地（戶外），死亡不發生在住宅，不符合收錄條件。",
+    "view": "non_residential",
+    "evidence": {
+     "fact": {
+      "value": "confirmed",
+      "note": "3 家獨立媒體"
+     },
+     "independence": {
+      "value": "confirmed",
+      "note": "3 家獨立媒體（同集團、轉載平台不重複計算）"
+     },
+     "date": {
+      "value": "partial",
+      "note": "只知道月份"
+     },
+     "location": {
+      "value": "partial",
+      "note": "只到鄉鎮市區"
+     },
+     "residential": {
+      "value": "na",
+      "note": "來源記載為非住宅或戶外"
+     },
+     "cause": {
+      "value": "partial",
+      "note": "依報導時的偵查或起訴階段，未追蹤判決"
+     },
+     "judicial": {
+      "value": "unknown",
+      "note": "尚未查得相關裁判；收錄紀錄不等於法律上的凶宅認定"
+     }
+    }
+   },
+   "reasons": [
+    "tw-2021-10-fuxing-residence-man: 未核准事件不得進入公開資料"
    ]
   },
   {
