@@ -1,45 +1,5 @@
 [
  {
-  "at": "2026-12-20T07:57:54+08:00",
-  "stage": "indicators",
-  "day": "2026-12-20",
-  "ok": true,
-  "results": {
-   "indicators": {
-    "ok": 8,
-    "bad": 11
-   }
-  }
- },
- {
-  "at": "2026-12-20T07:58:03+08:00",
-  "stage": "events",
-  "day": "2026-12-20",
-  "ok": true,
-  "results": {
-   "events": {
-    "green": 0,
-    "yellow": 0,
-    "red": 0,
-    "ai": 0,
-    "backfill": 0
-   },
-   "media": {
-    "events": 95,
-    "themes": {
-     "policy": 61,
-     "insurance": 2,
-     "banking": 20,
-     "bonds": 3,
-     "stocks": 6,
-     "tech": 1,
-     "realestate": 2
-    },
-    "changed": false
-   }
-  }
- },
- {
   "at": "2026-12-20T09:20:34+08:00",
   "stage": "indicators",
   "day": "2026-12-20",
@@ -4991,6 +4951,50 @@
  },
  {
   "at": "2026-12-28T20:01:14+08:00",
+  "stage": "events",
+  "day": "2026-12-28",
+  "ok": true,
+  "results": {
+   "events": {
+    "green": 0,
+    "yellow": 0,
+    "red": 0,
+    "ai": 0,
+    "backfill": 0
+   },
+   "calendar": {
+    "pending": 0,
+    "added": 0
+   },
+   "media": {
+    "events": 108,
+    "themes": {
+     "banking": 24,
+     "policy": 69,
+     "realestate": 3,
+     "insurance": 2,
+     "bonds": 3,
+     "stocks": 6,
+     "tech": 1
+    },
+    "changed": false
+   }
+  }
+ },
+ {
+  "at": "2026-12-28T20:46:31+08:00",
+  "stage": "indicators",
+  "day": "2026-12-28",
+  "ok": true,
+  "results": {
+   "indicators": {
+    "ok": 23,
+    "bad": 0
+   }
+  }
+ },
+ {
+  "at": "2026-12-28T20:46:44+08:00",
   "stage": "events",
   "day": "2026-12-28",
   "ok": true,
