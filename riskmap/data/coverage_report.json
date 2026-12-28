@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-28T11:58:53+08:00",
+ "generated_at": "2026-12-28T12:20:22+08:00",
  "data_as_of": "2026-12-28",
- "version": "9924b0f6f5e7",
+ "version": "36a7d24042d6",
  "inputs": {
   "official_rows": 1463,
-  "news_items": 1883,
+  "news_items": 1899,
   "registry_events": 306
  },
  "merged_pairs": [
@@ -197,6 +197,7 @@
  "withdrawn": [
   "n-2014-09-xida-fire",
   "new-2010-04-jinshan11-fire",
+  "new-2017-12-rental-co",
   "nfa-H22L09Q1",
   "nfa-H24A11L1",
   "tw-2021-10-fuxing-residence-man",
@@ -209,12 +210,13 @@
    "獨立新聞來源不足 2 家，B 降為 C"
   ]
  },
- "published": 3598,
- "review_queue": 8,
+ "published": 3613,
+ "review_queue": 9,
  "review_reasons": [
   "nfa-H22L09Q1: 未核准事件不得進入公開資料",
   "nfa-H24A11L1: 未核准事件不得進入公開資料",
   "new-2010-04-jinshan11-fire: 未核准事件不得進入公開資料",
+  "new-2017-12-rental-co: 未核准事件不得進入公開資料",
   "n-2014-09-xida-fire: 未核准事件不得進入公開資料",
   "tw-2026-04-banqiao-home: 未核准事件不得進入公開資料",
   "tw-2025-03-qianzhen-house-debt: 未核准事件不得進入公開資料",
@@ -346,13 +348,13 @@
   "司法資料：待授權確認"
  ],
  "totals": {
-  "events": 3598,
-  "verified": 3196,
+  "events": 3613,
+  "verified": 3209,
   "A": 1767,
-  "B": 1429,
-  "C": 402,
+  "B": 1442,
+  "C": 404,
   "official": 1461,
-  "news": 2750,
+  "news": 2785,
   "registry": 306,
   "judicial": 0,
   "deaths_official": 1955,
@@ -360,14 +362,14 @@
   "counties": 22,
   "districts_with_events": 319,
   "districts": 368,
-  "located_road": 2513,
+  "located_road": 2553,
   "located_address": 306,
-  "new_this_month": 3598,
+  "new_this_month": 3613,
   "month": "2026-12",
   "merged": 46,
-  "view_residential": 2686,
-  "view_unknown_use": 574,
-  "view_non_residential": 338,
+  "view_residential": 2701,
+  "view_unknown_use": 554,
+  "view_non_residential": 358,
   "judicial_cases": 0
  }
 }
