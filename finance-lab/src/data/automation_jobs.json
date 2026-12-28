@@ -1,33 +1,5 @@
 [
  {
-  "at": "2026-12-20T17:53:25+08:00",
-  "stage": "events",
-  "day": "2026-12-20",
-  "ok": true,
-  "results": {
-   "events": {
-    "green": 0,
-    "yellow": 0,
-    "red": 0,
-    "ai": 0,
-    "backfill": 0
-   },
-   "media": {
-    "events": 95,
-    "themes": {
-     "policy": 61,
-     "insurance": 2,
-     "banking": 20,
-     "bonds": 3,
-     "stocks": 6,
-     "tech": 1,
-     "realestate": 2
-    },
-    "changed": false
-   }
-  }
- },
- {
   "at": "2026-12-20T23:34:40+08:00",
   "stage": "indicators",
   "day": "2026-12-20",
@@ -5087,6 +5059,53 @@
     "9158": "ok",
     "6019": "ok",
     "6549": "ok"
+   }
+  }
+ },
+ {
+  "at": "2026-12-29T06:01:51+08:00",
+  "stage": "daily",
+  "day": "2026-12-29",
+  "ok": true,
+  "results": {
+   "indicators": {
+    "ok": 23,
+    "bad": 0
+   },
+   "events": {
+    "green": 0,
+    "yellow": 0,
+    "red": 0,
+    "ai": 0,
+    "backfill": 0
+   },
+   "calendar": {
+    "pending": 0,
+    "added": 0
+   },
+   "media": {
+    "events": 108,
+    "themes": {
+     "banking": 24,
+     "policy": 69,
+     "realestate": 3,
+     "insurance": 2,
+     "bonds": 3,
+     "stocks": 6,
+     "tech": 1
+    },
+    "changed": false
+   },
+   "newsletter": {
+    "number": 18,
+    "mode": "daily",
+    "subject": "Simon 金融早報 第 18 期：115年11月存款不足退票概況"
+   },
+   "precheck": {
+    "at": "2026-12-29T06:01:51+08:00",
+    "ok": true,
+    "errors": [],
+    "links": 11
    }
   }
  }
