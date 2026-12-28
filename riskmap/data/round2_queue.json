@@ -106519,9 +106519,12 @@
    "city": "台中市",
    "date": "2019-02-15",
    "kind": "住家大樓墜落死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2019-03-zhongshan-dehui-rental-man#r11",
@@ -106581,9 +106584,12 @@
    "city": "新北市",
    "date": "2021-05-10",
    "kind": "公寓墜落死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "sweep-verdict-a#r11",
@@ -106630,9 +106636,12 @@
    "city": "雲林縣",
    "date": "2026-08-25",
    "kind": "鐵皮平房住宅火災",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2022-08-xinxing-rental-fall#r12",
@@ -106640,9 +106649,12 @@
    "city": "高雄市",
    "date": "2022-08-23",
    "kind": "大樓租屋住戶高處墜落死亡（落點在大樓後方窄巷，公共空間）",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2022-02-kaohsiung-apartment-friend#r12",
@@ -106650,9 +106662,12 @@
    "city": "高雄市",
    "date": "2022-02-03",
    "kind": "公寓租屋處死亡事件",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2021-10-keelung-home-window-fall#r12",
@@ -106660,9 +106675,12 @@
    "city": "基隆市",
    "date": "2021-10-18",
    "kind": "住家墜落",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2021-09-taoyuan-jingguo-fall#r12",
@@ -106670,9 +106688,12 @@
    "city": "桃園市",
    "date": "2021-09-06",
    "kind": "社區大樓高處墜落死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2021-03-dayuan-guolin-rental#r12",
@@ -106680,9 +106701,12 @@
    "city": "桃園市",
    "date": "2021-03-31",
    "kind": "租屋處死亡事件（一死一昏迷，原因待查）",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2021-01-fengshan-guangfu2-community-fall#r12",
@@ -106690,9 +106714,12 @@
    "city": "高雄市",
    "date": "2021-01-30",
    "kind": "社區大樓住戶墜落死亡（落點在外圍走道）",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2020-06-yonghe-rental-woman#r12",
@@ -106700,9 +106727,12 @@
    "city": "新北市",
    "date": "2020-06",
    "kind": "租屋處自殺相關死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2020-05-neihu-kangle-rooftop#r12",
@@ -106710,9 +106740,12 @@
    "city": "台北市",
    "date": "2020-05-06",
    "kind": "租屋處大樓樓頂自殺相關死亡（公共空間）",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2019-12-beitou-home-man#r12",
@@ -106720,9 +106753,12 @@
    "city": "台北市",
    "date": "2019-12-12",
    "kind": "民宅住處死亡事件（原因待查）",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2019-09-wanhua-huaxi-rental#r12",
@@ -106730,9 +106766,12 @@
    "city": "台北市",
    "date": "2019-09-15",
    "kind": "出租雅房死亡事件（原因待查）",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2019-07-xindian-sanmin-home-fall#r12",
@@ -106740,9 +106779,12 @@
    "city": "新北市",
    "date": "2019-07-29",
    "kind": "民宅樓梯間窗戶墜落死亡（落點在住家前）",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2019-03-pingzhen-home-newborn#r12",
@@ -106750,9 +106792,12 @@
    "city": "桃園市",
    "date": "2019-03-26",
    "kind": "住處命案（嬰兒受虐致死）",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2019-01-zhuqi-home-couple#r12",
@@ -106760,9 +106805,12 @@
    "city": "嘉義縣",
    "date": "2019-01-11",
    "kind": "住家夫妻死亡（原因待查）",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2018-12-tainan-north-suite-neighbor#r12",
@@ -106770,9 +106818,12 @@
    "city": "台南市",
    "date": "2018-12-02",
    "kind": "公寓大樓套房命案（鄰居）",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2018-11-nantou-datong-st-rival#r12",
@@ -106780,9 +106831,12 @@
    "city": "南投縣",
    "date": "2018-11-20",
    "kind": "住宅命案（前女友住處）",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2018-11-taichung-xitun-fulin-home-fall#r12",
@@ -106790,9 +106844,12 @@
    "city": "台中市",
    "date": "2018-11-16",
    "kind": "住宅墜落",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2018-11-shulin-taiyuan-community-fall#r12",
@@ -106800,9 +106857,12 @@
    "city": "新北市",
    "date": "2018-11-10",
    "kind": "社區大樓高處墜落死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2018-11-xindian-anhe3-home-woman#r12",
@@ -106810,9 +106870,12 @@
    "city": "新北市",
    "date": "2018-11-08",
    "kind": "住家內死亡事件",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2018-11-xindian-yongping-home-man#r12",
@@ -106820,9 +106883,12 @@
    "city": "新北市",
    "date": "2018-11-08",
    "kind": "住家內死亡事件",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2018-11-taiping-rental-fall#r12",
@@ -106830,9 +106896,12 @@
    "city": "台中市",
    "date": "2018-11-03",
    "kind": "出租大樓高處墜落死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2018-10-taichung-south-zhongming-s-fall#r12",
@@ -106840,9 +106909,12 @@
    "city": "台中市",
    "date": "2018-10-30",
    "kind": "集合住宅高處墜落死亡（落點在大樓天井，公共空間）",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2018-10-taibao-rental-child#r12",
@@ -106850,9 +106922,12 @@
    "city": "嘉義縣",
    "date": "2018-10-21",
    "kind": "出租套房家庭命案（死者未成年）",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2018-09-shilin-hulu-home-mother-son#r12",
@@ -106860,9 +106935,12 @@
    "city": "台北市",
    "date": "2018-09-16",
    "kind": "民宅母子兩人死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2018-08-zhongli-linsen-apartment-two#r12",
@@ -106870,9 +106948,12 @@
    "city": "桃園市",
    "date": "2018-08-16",
    "kind": "公寓住處兩人死亡（原因待查）",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2018-08-taichung-central-tower-fall#r12",
@@ -106880,9 +106961,12 @@
    "city": "台中市",
    "date": "2018-08-15",
    "kind": "住宅大樓高處墜落死亡（落點在住戶陽台）",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2018-08-xindian-zhongsheng-rental-two#r12",
@@ -106890,9 +106974,12 @@
    "city": "新北市",
    "date": "2018-08-09",
    "kind": "出租公寓兩人死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2018-08-zhonghe-yuanshan-fall#r12",
@@ -106900,9 +106987,12 @@
    "city": "新北市",
    "date": "2018-08-06",
    "kind": "住宅大樓高處墜落死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2018-07-tainan-north-apartment-fall#r12",
@@ -106910,9 +107000,12 @@
    "city": "台南市",
    "date": "2018-07-14",
    "kind": "公寓大樓墜落死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2018-05-zhongshan-fuxing-apartment-couple#r12",
@@ -106920,9 +107013,12 @@
    "city": "基隆市",
    "date": "2018-05-22",
    "kind": "公寓住處命案（夫妻兩人死亡）",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2018-05-wanhua-ximending-home-fall#r12",
@@ -106930,9 +107026,12 @@
    "city": "台北市",
    "date": "2018-05-10",
    "kind": "住家墜落死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2018-02-anle-leli2-community-co#r12",
@@ -106940,9 +107039,12 @@
    "city": "基隆市",
    "date": "2018-02-08",
    "kind": "社區大樓住處一氧化碳中毒",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2018-01-taichung-huamei-rental-co#r12",
@@ -106950,9 +107052,12 @@
    "city": "台中市",
    "date": "2018-01-22",
    "kind": "大樓租屋處一氧化碳中毒",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2017-12-xindian-anxiang-home-fall#r12",
@@ -106960,9 +107065,12 @@
    "city": "新北市",
    "date": "2017-12-28",
    "kind": "住處高處墜落死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2017-11-guishan-apartment-rental#r12",
@@ -106970,9 +107078,12 @@
    "city": "桃園市",
    "date": "2017-11-28",
    "kind": "公寓租屋處死亡事件（原因待查）",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2017-11-taichung-south-sisters-home#r12",
@@ -106980,9 +107091,12 @@
    "city": "台中市",
    "date": "2017-11-28",
    "kind": "大樓住處死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2017-11-ligang-container-home-couple#r12",
@@ -106990,9 +107104,12 @@
    "city": "屏東縣",
    "date": "2017-11-11",
    "kind": "貨櫃屋住處死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2017-09-sanchong-home-co-two#r12",
@@ -107000,9 +107117,12 @@
    "city": "新北市",
    "date": "2017-09-21",
    "kind": "住處一氧化碳中毒（兩人死亡，疑似）",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2017-09-nangang-dongxin-home-fall#r12",
@@ -107010,9 +107130,12 @@
    "city": "台北市",
    "date": "2017-09-19",
    "kind": "公寓住處墜落死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2017-09-xinying-home-fall#r12",
@@ -107020,9 +107143,12 @@
    "city": "台南市",
    "date": "2017-09-12",
    "kind": "住家墜落死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2017-08-zhuoxi-home-teen#r12",
@@ -107030,9 +107156,12 @@
    "city": "花蓮縣",
    "date": "2017-08-06",
    "kind": "住處一帶槍擊命案",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2017-05-keelung-home-death#r12",
@@ -107040,9 +107169,12 @@
    "city": "基隆市",
    "date": "2017-05-10",
    "kind": "住家女子死亡（原因待查）",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2017-05-taipei-xizang-tower-fall#r12",
@@ -107050,9 +107182,12 @@
    "city": "台北市",
    "date": "2017-05-09",
    "kind": "住家大樓墜落死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2017-04-taoyuan-community-daughter#r12",
@@ -107060,9 +107195,12 @@
    "city": "桃園市",
    "date": "2017-04",
    "kind": "社區住處高處墜落",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2017-03-banqiao-huadong-community-fall#r12",
@@ -107070,9 +107208,12 @@
    "city": "新北市",
    "date": "2017-03-19",
    "kind": "社區大樓高處墜落死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2017-03-xiluo-home-mother-son#r12",
@@ -107080,9 +107221,12 @@
    "city": "雲林縣",
    "date": "2017-03-17",
    "kind": "住家自殺相關死亡（母子兩人，母親死因待查）",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2017-03-guishan-home-child#r12",
@@ -107090,9 +107234,12 @@
    "city": "桃園市",
    "date": "2017-03",
    "kind": "住處家庭命案（死者未成年）",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2017-01-sanchong-longmen-rental-fall#r12",
@@ -107100,9 +107247,12 @@
    "city": "新北市",
    "date": "2017-01-24",
    "kind": "租屋處墜落死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2017-01-tamsui-xinxing-home-fall#r12",
@@ -107110,9 +107260,12 @@
    "city": "新北市",
    "date": "2017-01-17",
    "kind": "住家墜落死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2017-01-xinzhuang-tower-resident-fall#r12",
@@ -107120,9 +107273,12 @@
    "city": "新北市",
    "date": "2017-01-17",
    "kind": "住家大樓墜落死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2016-12-tainan-north-kaiyuan-fall#r12",
@@ -107130,9 +107286,12 @@
    "city": "台南市",
    "date": "2016-12-21",
    "kind": "住商大樓住戶高處墜落死亡（原因待查）",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2016-12-sanchong-community-fall#r12",
@@ -107140,9 +107299,12 @@
    "city": "新北市",
    "date": "2016-12-13",
    "kind": "社區大樓墜落",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2016-11-sanchong-zhongzheng-n-community-fall#r12",
@@ -107150,9 +107312,12 @@
    "city": "新北市",
    "date": "2016-11-24",
    "kind": "社區大樓墜落",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2016-10-luzhu-changshou-community-fall#r12",
@@ -107160,9 +107325,12 @@
    "city": "桃園市",
    "date": "2016-10-10",
    "kind": "社區大樓住戶墜落死亡（落點在低樓層露台）",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2016-10-taoyuan-home-balcony-fall#r12",
@@ -107170,9 +107338,12 @@
    "city": "桃園市",
    "date": "2016-10",
    "kind": "住處陽台高處墜落死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2016-09-kaohsiung-linsen-suite-two#r12",
@@ -107180,9 +107351,12 @@
    "city": "高雄市",
    "date": "2016-09-24",
    "kind": "出租套房兩人死亡（死因待查）",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2016-07-taichung-home-elder-fall#r12",
@@ -107190,9 +107364,12 @@
    "city": "台中市",
    "date": "2016-07-19",
    "kind": "住家高處墜落死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2016-06-mingjian-factory-dorm#r12",
@@ -107200,9 +107377,12 @@
    "city": "南投縣",
    "date": "2016-06-27",
    "kind": "工廠員工宿舍內死亡事件（原因待查）",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2016-05-xinzhuang-yumin-apartment-fall#r12",
@@ -107210,9 +107390,12 @@
    "city": "新北市",
    "date": "2016-05-14",
    "kind": "公寓墜落",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2016-04-nanjing-e5-rental-fall#r12",
@@ -107220,9 +107403,12 @@
    "city": "台北市",
    "date": "2016-04-30",
    "kind": "租屋處墜落",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2016-04-xitun-zhishan-tower-fall#r12",
@@ -107230,9 +107416,12 @@
    "city": "台中市",
    "date": "2016-04-20",
    "kind": "住宅大樓墜落",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2016-04-xizhi-jiancheng-community-fall#r12",
@@ -107240,9 +107429,12 @@
    "city": "新北市",
    "date": "2016-04-06",
    "kind": "社區住處墜落",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2016-04-zhongshan-n-rd-building-fall#r12",
@@ -107250,9 +107442,12 @@
    "city": "台北市",
    "date": "2016-04-05",
    "kind": "住宅大樓墜落",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2016-03-zhuqi-home-solitary#r12",
@@ -107260,9 +107455,12 @@
    "city": "嘉義縣",
    "date": "2016-03-10",
    "kind": "住處死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2016-03-xizhi-datong-building-fall#r12",
@@ -107270,9 +107468,12 @@
    "city": "新北市",
    "date": "2016-03-03",
    "kind": "住宅大樓高處墜落死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2016-02-sanchong-zhengyi-s-friend-shop#r12",
@@ -107280,9 +107481,12 @@
    "city": "新北市",
    "date": "2016-02-27",
    "kind": "公寓店面樓上死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2016-02-shulin-home-minor-fall#r12",
@@ -107290,9 +107494,12 @@
    "city": "新北市",
    "date": "2016-02-23",
    "kind": "住家公寓墜落",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2016-02-tamsui-minzu-home-fall#r12",
@@ -107300,9 +107507,12 @@
    "city": "新北市",
    "date": "2016-02-17",
    "kind": "住處墜落",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2016-02-zhonghe-liansheng-fall#r12",
@@ -107310,9 +107520,12 @@
    "city": "新北市",
    "date": "2016-02-15",
    "kind": "住處墜落",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2016-02-taichung-nanny-rental-infant#r12",
@@ -107320,9 +107533,12 @@
    "city": "台中市",
    "date": "2016-02-02",
    "kind": "保母租屋處嬰幼兒受傷致死案",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2016-01-luzhou-minzu-home#r12",
@@ -107330,9 +107546,12 @@
    "city": "新北市",
    "date": "2016-01-31",
    "kind": "民宅非自然死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2016-01-wugu-home-elder#r12",
@@ -107340,9 +107559,12 @@
    "city": "新北市",
    "date": "2016-01-25",
    "kind": "住處死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2016-01-puzi-home-drinking#r12",
@@ -107350,9 +107572,12 @@
    "city": "嘉義縣",
    "date": "2016-01-23",
    "kind": "住處命案（獨居者）",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2016-01-xindian-baoqing-home#r12",
@@ -107360,9 +107585,12 @@
    "city": "新北市",
    "date": "2016-01-15",
    "kind": "住處死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2016-01-wanhua-xining-housing-fall#r12",
@@ -107370,9 +107598,12 @@
    "city": "台北市",
    "date": "2016-01-02",
    "kind": "國宅高處墜落死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2015-12-zhonghe-nangong-rental-wife#r12",
@@ -107380,9 +107611,12 @@
    "city": "新北市",
    "date": "2015-12-25",
    "kind": "租屋處刑案",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2015-12-tainan-training-dorm-fall#r12",
@@ -107390,9 +107624,12 @@
    "city": "台南市",
    "date": "2015-12-25",
    "kind": "職業訓練宿舍墜落死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2015-11-taichung-home-officer-fall#r12",
@@ -107400,9 +107637,12 @@
    "city": "台中市",
    "date": "2015-11-11",
    "kind": "住家墜落",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2015-11-xinzhuang-longan-community#r12",
@@ -107410,9 +107650,12 @@
    "city": "新北市",
    "date": "2015-11-06",
    "kind": "社區住處男子死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2015-11-beitou-sanhe2-apartment#r12",
@@ -107420,9 +107663,12 @@
    "city": "台北市",
    "date": "2015-11-02",
    "kind": "公寓住宅命案（夫妻）",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2015-10-tamsui-ziqiang-community-fall#r12",
@@ -107430,9 +107676,12 @@
    "city": "新北市",
    "date": "2015-10-26",
    "kind": "社區大樓墜落死亡（自殺相關）",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2015-10-sanchong-chongyang-home-elder#r12",
@@ -107440,9 +107689,12 @@
    "city": "新北市",
    "date": "2015-10-25",
    "kind": "住處死亡事件",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2015-10-zhonghe-nanshan-home-elder#r12",
@@ -107450,9 +107702,12 @@
    "city": "新北市",
    "date": "2015-10-11",
    "kind": "住處死亡事件（原因待查）",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2015-10-puzi-home-mother#r12",
@@ -107460,9 +107715,12 @@
    "city": "嘉義縣",
    "date": "2015-10-10",
    "kind": "住家命案",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2015-10-yonghe-home#r12",
@@ -107470,9 +107728,12 @@
    "city": "新北市",
    "date": "2015-10",
    "kind": "住處死亡事件（原因待查）",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2015-09-taichung-home-tower-fall#r12",
@@ -107480,9 +107741,12 @@
    "city": "台中市",
    "date": "2015-09-26",
    "kind": "住處墜落死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2015-09-zhonghe-zhongzheng-home-fall#r12",
@@ -107490,9 +107754,12 @@
    "city": "新北市",
    "date": "2015-09-17",
    "kind": "住家高處墜落死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2015-09-xinzhuang-rental-two#r12",
@@ -107500,9 +107767,12 @@
    "city": "新北市",
    "date": "2015-09-10",
    "kind": "租屋處自殺相關死亡（兩人）",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2015-09-yingge-home-front#r12",
@@ -107510,9 +107780,12 @@
    "city": "新北市",
    "date": "2015-09-10",
    "kind": "民宅門口男子死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2015-09-xiaogang-home-student-fall#r12",
@@ -107520,9 +107793,12 @@
    "city": "高雄市",
    "date": "2015-09-09",
    "kind": "住家高處墜落死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2015-08-yuchi-rental-couple#r12",
@@ -107530,9 +107806,12 @@
    "city": "南投縣",
    "date": "2015-08-21",
    "kind": "租屋處死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2015-08-taichung-campus-dorm#r12",
@@ -107540,9 +107819,12 @@
    "city": "台中市",
    "date": "2015-08-17",
    "kind": "學生宿舍自殺相關死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2015-08-sanchong-rental-woman#r12",
@@ -107550,9 +107832,12 @@
    "city": "新北市",
    "date": "2015-08-10",
    "kind": "租屋處女子死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2015-08-beitou-rental-homicide#r12",
@@ -107560,9 +107845,12 @@
    "city": "台北市",
    "date": "2015-08-04",
    "kind": "民宅租屋處命案",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2015-07-wanhua-huaxi-home#r12",
@@ -107570,9 +107858,12 @@
    "city": "台北市",
    "date": "2015-07-27",
    "kind": "租屋處命案",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2015-07-zhongpu-tongren-townhouse-homicide#r12",
@@ -107580,9 +107871,12 @@
    "city": "嘉義縣",
    "date": "2015-07-21",
    "kind": "透天住宅命案",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2015-07-sanmin-building-fall#r12",
@@ -107590,9 +107884,12 @@
    "city": "高雄市",
    "date": "2015-07-09",
    "kind": "住宅大樓高處墜落死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2015-06-dayuan-rental-two#r12",
@@ -107600,9 +107897,12 @@
    "city": "桃園市",
    "date": "2015-06-21",
    "kind": "租屋處死亡事件（兩人，死因待查）",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2015-06-kaohsiung-home-classmate#r12",
@@ -107610,9 +107910,12 @@
    "city": "高雄市",
    "date": "2015-06-11",
    "kind": "住處命案（友人涉案）",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2015-05-jiali-home-child-fall#r12",
@@ -107620,9 +107923,12 @@
    "city": "台南市",
    "date": "2015-05-31",
    "kind": "住宅大樓墜落",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2015-05-kaohsiung-home-student-fall#r12",
@@ -107630,9 +107936,12 @@
    "city": "高雄市",
    "date": "2015-05-24",
    "kind": "住家大樓高處墜落死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2015-04-taibao-suite#r12",
@@ -107640,9 +107949,12 @@
    "city": "嘉義縣",
    "date": "2015-04-28",
    "kind": "出租套房死亡事件（原因待查）",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2015-04-hunei-home-partner#r12",
@@ -107650,9 +107962,12 @@
    "city": "高雄市",
    "date": "2015-04-24",
    "kind": "住處刑案",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2015-04-zhonghe-daren-apartment-fall#r12",
@@ -107660,9 +107975,12 @@
    "city": "新北市",
    "date": "2015-04-18",
    "kind": "公寓屋頂墜落死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2015-04-jinzhou-rental-suite-fall#r12",
@@ -107670,9 +107988,12 @@
    "city": "台北市",
    "date": "2015-04-17",
    "kind": "出租套房墜落死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2015-04-taoyuan-suite-student#r12",
@@ -107680,9 +108001,12 @@
    "city": "桃園市",
    "date": "2015-04-14",
    "kind": "出租套房自殺相關死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2015-04-gushan-jiuru4-home-mother#r12",
@@ -107690,9 +108014,12 @@
    "city": "高雄市",
    "date": "2015-04-13",
    "kind": "國宅住處刑案",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2015-04-luzhu-nankan-rental-fall#r12",
@@ -107700,9 +108027,12 @@
    "city": "桃園市",
    "date": "2015-04-13",
    "kind": "出租套房高處墜落死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2015-04-toufen-suite-two#r12",
@@ -107710,9 +108040,12 @@
    "city": "苗栗縣",
    "date": "2015-04-08",
    "kind": "出租套房自殺相關死亡（兩人）",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2015-03-xinzhuang-zhonggang-suite#r12",
@@ -107720,9 +108053,12 @@
    "city": "新北市",
    "date": "2015-03-20",
    "kind": "大樓租屋套房死亡事件（原因待查）",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2015-03-tamsui-rental-co#r12",
@@ -107730,9 +108066,12 @@
    "city": "新北市",
    "date": "2015-03-18",
    "kind": "出租房屋一氧化碳中毒（一人死亡）",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2015-03-tamsui-tower-rooftop-fall#r12",
@@ -107740,9 +108079,12 @@
    "city": "新北市",
    "date": "2015-03-15",
    "kind": "住處大樓墜落死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2015-03-keelung-ren1-rental#r12",
@@ -107750,9 +108092,12 @@
    "city": "基隆市",
    "date": "2015-03-14",
    "kind": "民宅租屋處自殺相關死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2015-02-nangang-yuanqu-home-fall#r12",
@@ -107760,9 +108105,12 @@
    "city": "台北市",
    "date": "2015-02-24",
    "kind": "住家高處墜落死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2015-02-chiayi-zhongxiao-rental-two#r12",
@@ -107770,9 +108118,12 @@
    "city": "嘉義市",
    "date": "2015-02-21",
    "kind": "租屋處自殺相關死亡（兩人）",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2015-02-zhonghe-apartment-minor-fall#r12",
@@ -107780,9 +108131,12 @@
    "city": "新北市",
    "date": "2015-02-01",
    "kind": "公寓住家墜落死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2015-01-taichung-home-father-son#r12",
@@ -107790,9 +108144,12 @@
    "city": "台中市",
    "date": "2015-01-29",
    "kind": "住處命案（家庭）",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2015-01-zuoying-dazhong-rental-fall#r12",
@@ -107800,9 +108157,12 @@
    "city": "高雄市",
    "date": "2015-01",
    "kind": "租屋處聚會男子墜落死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2014-12-sanmin-rental-fall#r12",
@@ -107810,9 +108170,12 @@
    "city": "高雄市",
    "date": "2014-12-24",
    "kind": "租屋處墜落死亡事件",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2014-12-banqiao-chongqing-rooftop-woman#r12",
@@ -107820,9 +108183,12 @@
    "city": "新北市",
    "date": "2014-12-16",
    "kind": "自宅大樓頂樓死亡事件",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2014-12-zhonghe-deguang-home#r12",
@@ -107830,9 +108196,12 @@
    "city": "新北市",
    "date": "2014-12-13",
    "kind": "住處男子死亡事件（原因待查）",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2014-12-taichung-jianxing-suite-exwife#r12",
@@ -107840,9 +108209,12 @@
    "city": "台中市",
    "date": "2014-12-04",
    "kind": "大樓套房住處命案（前配偶涉案）",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2014-11-shulin-baoan2-home-fall#r12",
@@ -107850,9 +108222,12 @@
    "city": "新北市",
    "date": "2014-11-28",
    "kind": "住家墜落死亡事件",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2014-11-sanchong-jimei-home-fall#r12",
@@ -107860,9 +108235,12 @@
    "city": "新北市",
    "date": "2014-11-21",
    "kind": "住家頂樓墜落死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2014-10-bade-zhonghua-community-fall#r12",
@@ -107870,9 +108248,12 @@
    "city": "桃園市",
    "date": "2014-10-29",
    "kind": "社區大樓樓頂墜落死亡（公共空間）",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2014-10-lingya-henan-home-fall#r12",
@@ -107880,9 +108261,12 @@
    "city": "高雄市",
    "date": "2014-10-27",
    "kind": "住家墜落死亡事件",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2014-10-sanchong-yongan-n1-rental#r12",
@@ -107890,9 +108274,12 @@
    "city": "新北市",
    "date": "2014-10-22",
    "kind": "租屋處死亡事件",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2014-10-taichung-zhongmei-home-man#r12",
@@ -107900,9 +108287,12 @@
    "city": "台中市",
    "date": "2014-10-20",
    "kind": "住家內死亡事件",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2014-10-sanchong-home-man-sixties#r12",
@@ -107910,9 +108300,12 @@
    "city": "新北市",
    "date": "2014-10-15",
    "kind": "住家內死亡事件",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2014-10-beitun-rental-mother-partner#r12",
@@ -107920,9 +108313,12 @@
    "city": "台中市",
    "date": "2014-10-02",
    "kind": "租屋處傷害致死",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2014-10-keelung-home-student#r12",
@@ -107930,9 +108326,12 @@
    "city": "基隆市",
    "date": "2014-10",
    "kind": "住處女子死亡（原因待查）",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2014-09-bade-rental-fall#r12",
@@ -107940,9 +108339,12 @@
    "city": "桃園市",
    "date": "2014-09-27",
    "kind": "大樓租屋處高處墜落死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2014-09-daan-dunhua-s2-rooftop-fall#r12",
@@ -107950,9 +108352,12 @@
    "city": "台北市",
    "date": "2014-09-21",
    "kind": "住處墜落",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2014-09-yangmei-yucheng-s-fall#r12",
@@ -107960,9 +108365,12 @@
    "city": "桃園市",
    "date": "2014-09-10",
    "kind": "住處大樓高處墜落死亡（原因待查）",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2014-09-miaoli-home-rooftop-fall#r12",
@@ -107970,9 +108378,12 @@
    "city": "苗栗縣",
    "date": "2014-09-09",
    "kind": "住家高處墜落死亡（原因待查）",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2014-08-bade-jinhe-fall#r12",
@@ -107980,9 +108391,12 @@
    "city": "桃園市",
    "date": "2014-08-31",
    "kind": "住家高處墜落死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2014-08-toufen-home-suicide#r12",
@@ -107990,9 +108404,12 @@
    "city": "苗栗縣",
    "date": "2014-08-25",
    "kind": "住處自殺相關死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2014-08-sanchong-fufu-rental#r12",
@@ -108000,9 +108417,12 @@
    "city": "新北市",
    "date": "2014-08-24",
    "kind": "租屋處死亡事件（原因待查）",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2014-08-yilan-rental-arson#r12",
@@ -108010,9 +108430,12 @@
    "city": "宜蘭縣",
    "date": "2014-08-17",
    "kind": "租屋處命案（傷重後死亡）",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2014-07-sanchong-wenhua-n-fall#r12",
@@ -108020,9 +108443,12 @@
    "city": "新北市",
    "date": "2014-07-23",
    "kind": "住處高處墜落死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2014-07-xinzhuang-changsheng-fall#r12",
@@ -108030,9 +108456,12 @@
    "city": "新北市",
    "date": "2014-07-22",
    "kind": "住處高處墜落死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2014-07-zhonghe-yuantong-home-two#r12",
@@ -108040,9 +108469,12 @@
    "city": "新北市",
    "date": "2014-07-09",
    "kind": "公寓住處死亡事件（兩人，原因待查）",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2014-06-xindian-juguang-home-man#r12",
@@ -108050,9 +108482,12 @@
    "city": "新北市",
    "date": "2014-06-29",
    "kind": "住家內死亡事件",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2014-06-anping-home-husband-debt#r12",
@@ -108060,9 +108495,12 @@
    "city": "台南市",
    "date": "2014-06-28",
    "kind": "住家內死亡事件",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2014-06-sanchong-zhengyi-s-suite#r12",
@@ -108070,9 +108508,12 @@
    "city": "新北市",
    "date": "2014-06-27",
    "kind": "出租套房死亡事件",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2014-06-xinbei7-house-man#r12",
@@ -108080,9 +108521,12 @@
    "city": "新北市",
    "date": "2014-06-27",
    "kind": "民宅內死亡事件",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2014-06-tucheng-home-wife-care#r12",
@@ -108090,9 +108534,12 @@
    "city": "新北市",
    "date": "2014-06-23",
    "kind": "住家內夫妻命案",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2014-06-sanchong-renxian-home-man#r12",
@@ -108100,9 +108547,12 @@
    "city": "新北市",
    "date": "2014-06-12",
    "kind": "住家內死亡事件",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2014-06-xinzhuang-shuangfeng-home-fall#r12",
@@ -108110,9 +108560,12 @@
    "city": "新北市",
    "date": "2014-06-11",
    "kind": "住家高處墜落死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2014-06-yonghe-home-fall#r12",
@@ -108120,9 +108573,12 @@
    "city": "新北市",
    "date": "2014-06-10",
    "kind": "住家高處墜落死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2014-06-miaoli-nanshi-home#r12",
@@ -108130,9 +108586,12 @@
    "city": "苗栗縣",
    "date": "2014-06-05",
    "kind": "獨居住處自殺相關死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2014-06-xindian-anmin-home-man#r12",
@@ -108140,9 +108599,12 @@
    "city": "新北市",
    "date": "2014-06-05",
    "kind": "住家死亡事件",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2014-06-xinzhuang-mingzhong-home-fall#r12",
@@ -108150,9 +108612,12 @@
    "city": "新北市",
    "date": "2014-06-02",
    "kind": "住家高處墜落死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2014-05-anding-home-shed-man#r12",
@@ -108160,9 +108625,12 @@
    "city": "台南市",
    "date": "2014-05-22",
    "kind": "住家附屬倉庫內死亡事件",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2014-05-wufeng-community-home-woman#r12",
@@ -108170,9 +108638,12 @@
    "city": "台中市",
    "date": "2014-05-21",
    "kind": "住家內死亡事件",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2014-05-sanchong-datong-s-home-man#r12",
@@ -108180,9 +108651,12 @@
    "city": "新北市",
    "date": "2014-05-20",
    "kind": "住家內死亡事件",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2014-05-jiaoxi-home-fall-student#r12",
@@ -108190,9 +108664,12 @@
    "city": "宜蘭縣",
    "date": "2014-05-19",
    "kind": "大樓住處高處墜落死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2014-05-anping-home-wife-debt#r12",
@@ -108200,9 +108677,12 @@
    "city": "台南市",
    "date": "2014-05-13",
    "kind": "住家內夫妻事件",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2014-05-banqiao-home-tower-fall-woman#r12",
@@ -108210,9 +108690,12 @@
    "city": "新北市",
    "date": "2014-05-12",
    "kind": "大樓住處高處墜落死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2014-05-yangmei-home-child-fall#r12",
@@ -108220,9 +108703,12 @@
    "city": "桃園市",
    "date": "2014-05-04",
    "kind": "住家學童墜落意外",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2014-04-sanchong-anhe-home-fall#r12",
@@ -108230,9 +108716,12 @@
    "city": "新北市",
    "date": "2014-04-24",
    "kind": "住處墜落死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2014-04-taipei-linsen-n-suite#r12",
@@ -108240,9 +108729,12 @@
    "city": "台北市",
    "date": "2014-04-23",
    "kind": "出租套房自殺相關死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2014-04-yunlin-home-mother#r12",
@@ -108250,9 +108742,12 @@
    "city": "雲林縣",
    "date": "2014-04-20",
    "kind": "住家命案（家庭）",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2014-04-xindian-beixin-home-elder#r12",
@@ -108260,9 +108755,12 @@
    "city": "新北市",
    "date": "2014-04-18",
    "kind": "住家死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2014-04-tucheng-jincheng3-community-fall#r12",
@@ -108270,9 +108768,12 @@
    "city": "新北市",
    "date": "2014-04-18",
    "kind": "社區大樓高處墜落死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2014-04-shilin-fulin-home-fall#r12",
@@ -108280,9 +108781,12 @@
    "city": "台北市",
    "date": "2014-04-07",
    "kind": "住家墜落死亡事件",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2014-04-tamsui-home-foreign-man#r12",
@@ -108290,9 +108794,12 @@
    "city": "新北市",
    "date": "2014-04-06",
    "kind": "住家內死亡事件",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2014-03-tamsui-xuefu-community-fall#r12",
@@ -108300,9 +108807,12 @@
    "city": "新北市",
    "date": "2014-03-25",
    "kind": "社區大樓高處墜落死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2014-03-shulin-bade-home-woman#r12",
@@ -108310,9 +108820,12 @@
    "city": "新北市",
    "date": "2014-03-20",
    "kind": "住家內死亡事件",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2014-03-anping-rental-landlord#r12",
@@ -108320,9 +108833,12 @@
    "city": "台南市",
    "date": "2014-03-13",
    "kind": "租屋處高處墜落死亡（租屋糾紛）",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2014-03-xindian-xintan-home-man#r12",
@@ -108330,9 +108846,12 @@
    "city": "新北市",
    "date": "2014-03-13",
    "kind": "住家死亡事件",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2014-03-zhonghe-zhongshan2-home#r12",
@@ -108340,9 +108859,12 @@
    "city": "新北市",
    "date": "2014-03-03",
    "kind": "住處死亡事件（原因待查）",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2014-02-xindian-jianguo-home-fall#r12",
@@ -108350,9 +108872,12 @@
    "city": "新北市",
    "date": "2014-02-26",
    "kind": "民宅高處墜落死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2014-02-hsinchu-city-tiedao-community-worker-fall#r12",
@@ -108360,9 +108885,12 @@
    "city": "新竹市",
    "date": "2014-02-24",
    "kind": "社區大樓高處墜落死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2014-02-xinzhuang-jianguo1-rental-man#r12",
@@ -108370,9 +108898,12 @@
    "city": "新北市",
    "date": "2014-02-21",
    "kind": "租屋處死亡事件",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2014-02-renwu-bagua-home-man#r12",
@@ -108380,9 +108911,12 @@
    "city": "高雄市",
    "date": "2014-02-03",
    "kind": "住家內死亡事件",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2014-01-taipei-wuxing-home-fall#r12",
@@ -108390,9 +108924,12 @@
    "city": "台北市",
    "date": "2014-01-28",
    "kind": "住家打掃墜落意外",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2014-01-banqiao-huaide-home-elder#r12",
@@ -108400,9 +108937,12 @@
    "city": "新北市",
    "date": "2014-01-16",
    "kind": "住家內死亡事件",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2014-01-sanchong-rental-mother-child#r12",
@@ -108410,9 +108950,12 @@
    "city": "新北市",
    "date": "2014-01-14",
    "kind": "租屋處兩人死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2014-01-zhongli-zhongmei1-tower-fall#r12",
@@ -108420,9 +108963,12 @@
    "city": "桃園市",
    "date": "2014-01-02",
    "kind": "住宅大樓住戶高處墜落死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2014-01-xinzhuang-home-elder-alone#r12",
@@ -108430,9 +108976,12 @@
    "city": "新北市",
    "date": "2014-01-02",
    "kind": "住家內死亡事件",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2013-12-wanhua-kunming-home-shooting#r12",
@@ -108440,9 +108989,12 @@
    "city": "台北市",
    "date": "2013-12-30",
    "kind": "民宅槍擊命案",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2013-12-taipei-yanping-n-building-fall#r12",
@@ -108450,9 +109002,12 @@
    "city": "台北市",
    "date": "2013-12-27",
    "kind": "住宅大樓高處墜落死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2013-12-taichung-rental-suite-man#r12",
@@ -108460,9 +109015,12 @@
    "city": "台中市",
    "date": "2013-12-17",
    "kind": "租屋套房死亡事件",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2013-12-wuri-wuguang-home-elder-fall#r12",
@@ -108470,9 +109028,12 @@
    "city": "台中市",
    "date": "2013-12-17",
    "kind": "住家高處墜落死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2013-12-hsinchu-city-tianmei3-rental-co#r12",
@@ -108480,9 +109041,12 @@
    "city": "新竹市",
    "date": "2013-12-13",
    "kind": "公寓租屋處一氧化碳中毒",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2013-12-sanchong-renai-suite-two#r12",
@@ -108490,9 +109054,12 @@
    "city": "新北市",
    "date": "2013-12-08",
    "kind": "出租套房死亡事件（兩人，死因待複驗）",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2013-11-taipei-roosevelt2-rental-student#r12",
@@ -108500,9 +109067,12 @@
    "city": "台北市",
    "date": "2013-11-25",
    "kind": "租屋處高處墜落死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2013-11-fengshan-zhonglun-community-fall#r12",
@@ -108510,9 +109080,12 @@
    "city": "高雄市",
    "date": "2013-11-11",
    "kind": "社區大樓高處墜落死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2013-11-xindian-pingguang-home-man#r12",
@@ -108520,9 +109093,12 @@
    "city": "新北市",
    "date": "2013-11-08",
    "kind": "住家內死亡事件",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2013-11-newtaipei-zhongxing-s-apartment-rooftop#r12",
@@ -108530,9 +109106,12 @@
    "city": "新北市",
    "date": "2013-11-07",
    "kind": "公寓頂樓死亡事件",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2013-11-taichung-building-rooftop-man#r12",
@@ -108540,9 +109119,12 @@
    "city": "台中市",
    "date": "2013-11-02",
    "kind": "自家大樓頂樓死亡事件",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2013-11-zhongpu-shilong-home#r12",
@@ -108550,9 +109132,12 @@
    "city": "嘉義縣",
    "date": "2013-11",
    "kind": "住家死亡事件",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2013-11-yonghe-minzu-home-man#r12",
@@ -108560,9 +109145,12 @@
    "city": "新北市",
    "date": "2013-11",
    "kind": "住家內死亡事件",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2013-11-changhua-home-friend#r12",
@@ -108570,9 +109158,12 @@
    "city": "彰化縣",
    "date": "2013-11",
    "kind": "住處命案（友人）",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2013-10-taichung-home-minor#r12",
@@ -108580,9 +109171,12 @@
    "city": "台中市",
    "date": "2013-10-29",
    "kind": "住家內死亡事件",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2013-10-banqiao-suite-two#r12",
@@ -108590,9 +109184,12 @@
    "city": "新北市",
    "date": "2013-10-25",
    "kind": "公寓套房租屋處自殺相關死亡（兩人）",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2013-10-xinzhuang-home-couple#r12",
@@ -108600,9 +109197,12 @@
    "city": "新北市",
    "date": "2013-10-15",
    "kind": "住處夫妻一死一獲救",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2013-10-xindian-ershizhang-home#r12",
@@ -108610,9 +109210,12 @@
    "city": "新北市",
    "date": "2013-10-12",
    "kind": "民宅死亡事件（原因待查）",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2013-09-taichung-home-bedroom-woman#r12",
@@ -108620,9 +109223,12 @@
    "city": "台中市",
    "date": "2013-09-21",
    "kind": "住家內死亡事件",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2013-09-hsinchu-city-home-elder-68#r12",
@@ -108630,9 +109236,12 @@
    "city": "新竹市",
    "date": "2013-09-19",
    "kind": "住家內死亡事件",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2013-09-bade-home-young-man#r12",
@@ -108640,9 +109249,12 @@
    "city": "桃園市",
    "date": "2013-09-18",
    "kind": "住家內死亡事件",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2013-09-sanchong-renzheng-apartment-man#r12",
@@ -108650,9 +109262,12 @@
    "city": "新北市",
    "date": "2013-09-13",
    "kind": "公寓住家內死亡事件",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2013-08-taichung-rental-woman#r12",
@@ -108660,9 +109275,12 @@
    "city": "台中市",
    "date": "2013-08-30",
    "kind": "租屋處死亡事件",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2013-08-yonghe-zhulin-apartment-woman#r12",
@@ -108670,9 +109288,12 @@
    "city": "新北市",
    "date": "2013-08-20",
    "kind": "公寓住處死亡事件",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2013-08-beigang-gongguan-home-man#r12",
@@ -108680,9 +109301,12 @@
    "city": "雲林縣",
    "date": "2013-08-16",
    "kind": "住家內死亡事件",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2013-08-taishan-fuxing-home-fall#r12",
@@ -108690,9 +109314,12 @@
    "city": "新北市",
    "date": "2013-08-15",
    "kind": "住家高處墜落死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2013-08-xinzhuang-zhongzheng-home-man#r12",
@@ -108700,9 +109327,12 @@
    "city": "新北市",
    "date": "2013-08-15",
    "kind": "住家內死亡事件",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2013-08-tucheng-zhongyang-apartment-fire#r12",
@@ -108710,9 +109340,12 @@
    "city": "新北市",
    "date": "2013-08-13",
    "kind": "公寓火警（一人死亡）",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2013-08-zhonghe-home-elder-95#r12",
@@ -108720,9 +109353,12 @@
    "city": "新北市",
    "date": "2013-08-12",
    "kind": "住家內死亡事件",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2013-08-taipei-minzu-e-rental#r12",
@@ -108730,9 +109366,12 @@
    "city": "台北市",
    "date": "2013-08-05",
    "kind": "租屋處死亡事件（死因待查）",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2013-08-taoyuan-home-mother#r12",
@@ -108740,9 +109379,12 @@
    "city": "桃園市",
    "date": "2013-08",
    "kind": "住家家庭命案",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2013-07-toufen-home-elder#r12",
@@ -108750,9 +109392,12 @@
    "city": "苗栗縣",
    "date": "2013-07-29",
    "kind": "住家死亡事件（原因待查）",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2013-07-taoyuan-company-dorm#r12",
@@ -108760,9 +109405,12 @@
    "city": "桃園市",
    "date": "2013-07-20",
    "kind": "員工宿舍命案",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2013-07-zhonghe-home-rooftop-fall-elder#r12",
@@ -108770,9 +109418,12 @@
    "city": "新北市",
    "date": "2013-07-14",
    "kind": "住家高處墜落死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2013-07-taishan-quanxing-factory-home-two#r12",
@@ -108780,9 +109431,12 @@
    "city": "新北市",
    "date": "2013-07-13",
    "kind": "工廠內居住空間兩人死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2013-07-sanchong-zhengyi-n-suite-two#r12",
@@ -108790,9 +109444,12 @@
    "city": "新北市",
    "date": "2013-07-04",
    "kind": "出租套房兩人死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2013-06-banqiao-suite-fall-man#r12",
@@ -108800,9 +109457,12 @@
    "city": "新北市",
    "date": "2013-06-28",
    "kind": "大樓租屋處高處墜落死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2013-06-toucheng-gengxin-home-brothers#r12",
@@ -108810,9 +109470,12 @@
    "city": "宜蘭縣",
    "date": "2013-06-24",
    "kind": "民宅槍擊死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2013-06-taipei-hejiang-apartment#r12",
@@ -108820,9 +109483,12 @@
    "city": "台北市",
    "date": "2013-06-20",
    "kind": "公寓民宅死亡事件（死因待查）",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2013-06-zhonghe-separated-wife-rental#r12",
@@ -108830,9 +109496,12 @@
    "city": "新北市",
    "date": "2013-06-05",
    "kind": "租屋處死亡事件（死因待查）",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2013-06-taichung-building-resident-fall#r12",
@@ -108840,9 +109509,12 @@
    "city": "台中市",
    "date": "2013-06-03",
    "kind": "住宅大樓高處墜落死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2013-05-taipei-guandu-home-co-two#r12",
@@ -108850,9 +109522,12 @@
    "city": "台北市",
    "date": "2013-05-20",
    "kind": "住處一氧化碳中毒（兩人死亡）",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2013-05-yonghe-fuhe-home#r12",
@@ -108860,9 +109535,12 @@
    "city": "新北市",
    "date": "2013-05-18",
    "kind": "民宅自殺相關死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2013-05-shulin-guangxing-home-man#r12",
@@ -108870,9 +109548,12 @@
    "city": "新北市",
    "date": "2013-05-15",
    "kind": "住家內死亡事件",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2013-04-kaohsiung-yuying-suite#r12",
@@ -108880,9 +109561,12 @@
    "city": "高雄市",
    "date": "2013-04-29",
    "kind": "租屋套房死亡事件",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2013-04-neihu-ankang-home-two#r12",
@@ -108890,9 +109574,12 @@
    "city": "台北市",
    "date": "2013-04-11",
    "kind": "住處母子兩人死亡（原因待查）",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2013-04-yuanshan-home-two#r12",
@@ -108900,9 +109587,12 @@
    "city": "宜蘭縣",
    "date": "2013-04-09",
    "kind": "住處死亡（母女）",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2013-03-xinzhuang-fuxing1-rooftop-two#r12",
@@ -108910,9 +109600,12 @@
    "city": "新北市",
    "date": "2013-03-17",
    "kind": "公寓頂樓加蓋租屋處死亡事件（兩人，死因待查）",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2013-02-hsinchu-city-nanzhong-home-couple#r12",
@@ -108920,9 +109613,12 @@
    "city": "新竹市",
    "date": "2013-02-20",
    "kind": "住家內兩人死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2013-02-yongkang-daren-rental-couple#r12",
@@ -108930,9 +109626,12 @@
    "city": "台南市",
    "date": "2013-02-07",
    "kind": "租屋處兩人死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2013-01-taipei-yanping-n5-apartment-fire#r12",
@@ -108940,9 +109639,12 @@
    "city": "台北市",
    "date": "2013-01-23",
    "kind": "公寓火災",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2013-01-taichung-home-elder-87#r12",
@@ -108950,9 +109652,12 @@
    "city": "台中市",
    "date": "2013-01-20",
    "kind": "住家長者事件",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2013-01-keelung-home-bedroom#r12",
@@ -108960,9 +109665,12 @@
    "city": "基隆市",
    "date": "2013-01-07",
    "kind": "住家死亡事件",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2012-12-taipei-xining-s-suite-two#r12",
@@ -108970,9 +109678,12 @@
    "city": "台北市",
    "date": "2012-12-24",
    "kind": "出租套房自殺相關死亡（兩人）",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2012-12-nantun-baoshan3-community-fall#r12",
@@ -108980,9 +109691,12 @@
    "city": "台中市",
    "date": "2012-12-14",
    "kind": "住宅大樓墜落",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2012-11-nanzi-nanzixin-home-fire#r12",
@@ -108990,9 +109704,12 @@
    "city": "高雄市",
    "date": "2012-11-29",
    "kind": "民宅火災",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2012-11-yilan-city-apartment-death#r12",
@@ -109000,9 +109717,12 @@
    "city": "宜蘭縣",
    "date": "2012-11",
    "kind": "公寓住家死亡（檢警排除他殺）",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2012-11-qianjin-home-father#r12",
@@ -109010,9 +109730,12 @@
    "city": "高雄市",
    "date": "2012-11",
    "kind": "住處傷害致死",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2012-10-dacheng-home-elder#r12",
@@ -109020,9 +109743,12 @@
    "city": "彰化縣",
    "date": "2012-10-31",
    "kind": "住家內死亡事件",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2012-10-tanzi-yingjun-community-fall#r12",
@@ -109030,9 +109756,12 @@
    "city": "台中市",
    "date": "2012-10-29",
    "kind": "社區大樓墜落",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2012-10-tainan-south-tower-home-woman#r12",
@@ -109040,9 +109769,12 @@
    "city": "台南市",
    "date": "2012-10-17",
    "kind": "住處大樓疑似受虐死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2012-10-kaohsiung-rental-fall#r12",
@@ -109050,9 +109782,12 @@
    "city": "高雄市",
    "date": "2012-10-15",
    "kind": "租屋處墜落",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2012-10-yanchao-qionglin-rental-woman#r12",
@@ -109060,9 +109795,12 @@
    "city": "高雄市",
    "date": "2012-10-14",
    "kind": "租屋公寓命案",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2012-10-guanxi-house-homicide#r12",
@@ -109070,9 +109808,12 @@
    "city": "新竹縣",
    "date": "2012-10-10",
    "kind": "透天厝住處命案（債務糾紛）",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2012-10-toufen-home-mother-son#r12",
@@ -109080,9 +109821,12 @@
    "city": "苗栗縣",
    "date": "2012-10-03",
    "kind": "透天住宅內兩人死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2012-10-taoyuan-ronghua-tower-fire#r12",
@@ -109090,9 +109834,12 @@
    "city": "桃園市",
    "date": "2012-10-01",
    "kind": "社區大樓火警（一人死亡）",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2012-09-keelung-fuxing-st-fire#r12",
@@ -109100,9 +109847,12 @@
    "city": "基隆市",
    "date": "2012-09-22",
    "kind": "民宅火警（一人死亡）",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2012-09-dali-brick-house-fire#r12",
@@ -109110,9 +109860,12 @@
    "city": "台中市",
    "date": "2012-09-17",
    "kind": "磚造平房住宅火災（一人死亡）",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2012-09-wandan-xingan-home-wife#r12",
@@ -109120,9 +109873,12 @@
    "city": "屏東縣",
    "date": "2012-09-12",
    "kind": "住處命案",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2012-09-zhonghe-jingan-home-mother#r12",
@@ -109130,9 +109886,12 @@
    "city": "新北市",
    "date": "2012-09-12",
    "kind": "住家內死亡事件",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2012-09-bade-apartment-rooftop-fall#r12",
@@ -109140,9 +109899,12 @@
    "city": "桃園市",
    "date": "2012-09-09",
    "kind": "公寓頂樓墜落死亡（原因待查）",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2012-09-sanxing-home-brothers#r12",
@@ -109150,9 +109912,12 @@
    "city": "宜蘭縣",
    "date": "2012-09-02",
    "kind": "住家槍擊死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2012-08-kaohsiung-liuhe-rental-two#r12",
@@ -109160,9 +109925,12 @@
    "city": "高雄市",
    "date": "2012-08-30",
    "kind": "租屋處死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2012-08-lucao-home-man#r12",
@@ -109170,9 +109938,12 @@
    "city": "嘉義縣",
    "date": "2012-08-27",
    "kind": "住家內死亡事件",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2012-08-banqiao-nanya-w1-rental#r12",
@@ -109180,9 +109951,12 @@
    "city": "新北市",
    "date": "2012-08-21",
    "kind": "租屋處命案",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2012-08-suao-house-gas-explosion#r12",
@@ -109190,9 +109964,12 @@
    "city": "宜蘭縣",
    "date": "2012-08-12",
    "kind": "透天民宅瓦斯氣爆（一人死亡）",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2012-07-xindian-home-student-fall#r12",
@@ -109200,9 +109977,12 @@
    "city": "新北市",
    "date": "2012-07-21",
    "kind": "住家大樓墜落",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2012-07-luzhou-rental-roommate#r12",
@@ -109210,9 +109990,12 @@
    "city": "新北市",
    "date": "2012-07-04",
    "kind": "租屋處死亡事件",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2012-07-xinzhuang-home-rooftop-fall#r12",
@@ -109220,9 +110003,12 @@
    "city": "新北市",
    "date": "2012-07-03",
    "kind": "住處樓頂墜落死亡（原因待查）",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2012-05-wuqi-home-couple#r12",
@@ -109230,9 +110016,12 @@
    "city": "台中市",
    "date": "2012-05-30",
    "kind": "住家內兩人死亡事件",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2012-05-qishan-home-mother-son#r12",
@@ -109240,9 +110029,12 @@
    "city": "高雄市",
    "date": "2012-05-16",
    "kind": "住處母子兩人死亡（原因待查）",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2012-05-puzi-home-brothers#r12",
@@ -109250,9 +110042,12 @@
    "city": "嘉義縣",
    "date": "2012-05-15",
    "kind": "住家內死亡事件",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2012-05-xitun-changan-suite#r12",
@@ -109260,9 +110055,12 @@
    "city": "台中市",
    "date": "2012-05-13",
    "kind": "出租套房死亡事件",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2012-05-keelung-downtown-building#r12",
@@ -109270,9 +110068,12 @@
    "city": "基隆市",
    "date": "2012-05-07",
    "kind": "大樓借住處死亡事件（原因待查）",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2012-05-changhua-anxi-w-house-fire#r12",
@@ -109280,9 +110081,12 @@
    "city": "彰化縣",
    "date": "2012-05-06",
    "kind": "三層樓住家火警（一人死亡、一人重傷）",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2012-04-sanchong-home-balcony-fall#r12",
@@ -109290,9 +110094,12 @@
    "city": "新北市",
    "date": "2012-04-30",
    "kind": "住家高處墜落死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2012-04-changhua-cohabit-home-child#r12",
@@ -109300,9 +110107,12 @@
    "city": "彰化縣",
    "date": "2012-04-28",
    "kind": "住處命案（幼童受虐致死）",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2012-04-sanchong-xiwei-apartment-fire#r12",
@@ -109310,9 +110120,12 @@
    "city": "新北市",
    "date": "2012-04-25",
    "kind": "公寓火災",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2012-04-xinzhuang-huacheng-home-fire#r12",
@@ -109320,9 +110133,12 @@
    "city": "新北市",
    "date": "2012-04-21",
    "kind": "民宅火災",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2012-04-bade-home-fire#r12",
@@ -109330,9 +110146,12 @@
    "city": "桃園市",
    "date": "2012-04-18",
    "kind": "民宅火災（房客死亡）",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2012-04-penghu-home-son#r12",
@@ -109340,9 +110159,12 @@
    "city": "澎湖縣",
    "date": "2012-04-17",
    "kind": "住家命案",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2012-04-keelung-home-student#r12",
@@ -109350,9 +110172,12 @@
    "city": "基隆市",
    "date": "2012-04-16",
    "kind": "住家房內死亡事件（原因待查）",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2012-04-sanmin-haodong-rental-two#r12",
@@ -109360,9 +110185,12 @@
    "city": "高雄市",
    "date": "2012-04-15",
    "kind": "租屋處母子兩人死亡（原因待查）",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2012-04-wulai-home-woman#r12",
@@ -109370,9 +110198,12 @@
    "city": "新北市",
    "date": "2012-04-04",
    "kind": "住家內死亡事件",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2012-04-changhua-city-home-death#r12",
@@ -109380,9 +110211,12 @@
    "city": "彰化縣",
    "date": "2012-04-02",
    "kind": "住處死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2012-04-taipei-wende-home-fire#r12",
@@ -109390,9 +110224,12 @@
    "city": "台北市",
    "date": "2012-04-01",
    "kind": "民宅火災",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2012-03-tainan-girlfriend-home-fall#r12",
@@ -109400,9 +110237,12 @@
    "city": "台南市",
    "date": "2012-03-28",
    "kind": "大樓住處高處墜落死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2012-03-beigang-zhongshan-shack-fire#r12",
@@ -109410,9 +110250,12 @@
    "city": "雲林縣",
    "date": "2012-03-11",
    "kind": "鐵皮屋住家火警（一人死亡）",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2012-03-tucheng-zhongyang3-couple#r12",
@@ -109420,9 +110263,12 @@
    "city": "新北市",
    "date": "2012-03-09",
    "kind": "公寓住處兩人死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2012-03-xizhi-fude1-home-fall#r12",
@@ -109430,9 +110276,12 @@
    "city": "新北市",
    "date": "2012-03-01",
    "kind": "住家墜落",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2012-02-zhongli-rental-woman#r12",
@@ -109440,9 +110289,12 @@
    "city": "桃園市",
    "date": "2012-02-06",
    "kind": "租屋處命案",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2012-02-zhonghe-parents-home-man#r12",
@@ -109450,9 +110302,12 @@
    "city": "新北市",
    "date": "2012-02-05",
    "kind": "住家內死亡事件",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2012-02-sanchong-zhongxiao1-home#r12",
@@ -109460,9 +110315,12 @@
    "city": "新北市",
    "date": "2012-02-04",
    "kind": "民宅住處死亡事件（原因待查）",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2012-01-taipei-tingzhou-co#r12",
@@ -109470,9 +110328,12 @@
    "city": "台北市",
    "date": "2012-01-28",
    "kind": "大樓住處一氧化碳中毒",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2012-01-guiren-home-death#r12",
@@ -109480,9 +110341,12 @@
    "city": "台南市",
    "date": "2012-01-27",
    "kind": "住家死亡事件（原因待查）",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2012-01-hsinchu-dongmen-suite-man#r12",
@@ -109490,9 +110354,12 @@
    "city": "新竹市",
    "date": "2012-01-26",
    "kind": "套房死亡（傷害致死案）",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2012-01-chiayi-city-home-fall#r12",
@@ -109500,9 +110367,12 @@
    "city": "嘉義市",
    "date": "2012-01-26",
    "kind": "住處大樓墜落",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2012-01-daya-home-man#r12",
@@ -109510,9 +110380,12 @@
    "city": "台中市",
    "date": "2012-01-23",
    "kind": "住家內死亡事件",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2012-01-daxi-dahan-apartment-fire#r12",
@@ -109520,9 +110393,12 @@
    "city": "桃園市",
    "date": "2012-01-22",
    "kind": "老舊公寓火警（一人死亡）",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2012-01-zhongpu-shack-shop-home-fire-two#r12",
@@ -109530,9 +110406,12 @@
    "city": "嘉義縣",
    "date": "2012-01-19",
    "kind": "鐵皮屋店面兼住家火災",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2012-01-xikou-home-man#r12",
@@ -109540,9 +110419,12 @@
    "city": "嘉義縣",
    "date": "2012-01-07",
    "kind": "住家死亡（死因待查）",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2012-01-zhongli-tower-elder-fall#r12",
@@ -109550,9 +110432,12 @@
    "city": "桃園市",
    "date": "2012-01-01",
    "kind": "大樓住處老翁高處墜落死亡",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "tw-2012-01-anping-qingping-rental#r12",
@@ -109560,9 +110445,12 @@
    "city": "台南市",
    "date": "2012-01",
    "kind": "租屋處死亡事件（原因待查）",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "not_found",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "sweep-tvbs-2003#r12",
@@ -109570,9 +110458,12 @@
    "city": "全台",
    "year": 2003,
    "topic": "TVBS 舊稿：住處命案、輕生、墜樓、一氧化碳、火警",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "done",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "sweep-tvbs-2004#r12",
@@ -109580,9 +110471,12 @@
    "city": "全台",
    "year": 2004,
    "topic": "TVBS 舊稿：住處命案、輕生、墜樓、一氧化碳、火警",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "done",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "sweep-tvbs-2005#r12",
@@ -109590,9 +110484,12 @@
    "city": "全台",
    "year": 2005,
    "topic": "TVBS 舊稿：住處命案、輕生、墜樓、一氧化碳、火警",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "done",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "sweep-tvbs-2006#r12",
@@ -109600,9 +110497,12 @@
    "city": "全台",
    "year": 2006,
    "topic": "TVBS 舊稿：住處命案、輕生、墜樓、一氧化碳、火警",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "done",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "sweep-tvbs-2007#r12",
@@ -109610,9 +110510,12 @@
    "city": "全台",
    "year": 2007,
    "topic": "TVBS 舊稿：住處命案、輕生、墜樓、一氧化碳、火警",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "done",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "sweep-tvbs-2008#r12",
@@ -109620,9 +110523,12 @@
    "city": "全台",
    "year": 2008,
    "topic": "TVBS 舊稿：住處命案、輕生、墜樓、一氧化碳、火警",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "done",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "sweep-tvbs-2009#r12",
@@ -109630,9 +110536,12 @@
    "city": "全台",
    "year": 2009,
    "topic": "TVBS 舊稿：住處命案、輕生、墜樓、一氧化碳、火警",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "done",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "sweep-verdict-north#r12",
@@ -109640,9 +110549,12 @@
    "city": "雙北基桃竹苗",
    "year": 2018,
    "topic": "凶宅與房東求償判決報導（第十一輪沒查過的寫法與法院）",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "done",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "sweep-verdict-mid#r12",
@@ -109650,9 +110562,12 @@
    "city": "中彰投雲嘉",
    "year": 2018,
    "topic": "凶宅與房東求償判決報導（第十一輪沒查過的寫法與法院）",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "done",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "sweep-verdict-south#r12",
@@ -109660,9 +110575,666 @@
    "city": "南高屏宜花東",
    "year": 2018,
    "topic": "凶宅與房東求償判決報導（第十一輪沒查過的寫法與法院）",
+   "status": "done",
+   "claimed_by": "1229-live",
+   "claimed_at": "2026-12-29T03:17:50+08:00",
+   "result": "done",
+   "done_at": "2026-12-29T03:42:36+08:00",
+   "run": "第 85 次"
+  },
+  {
+   "key": "sweep-sale-tpe#r13",
+   "pool": "sweep",
+   "city": "台北市、基隆市",
+   "year": 2020,
+   "topic": "凶宅法拍、求售、出租的房產報導回推",
    "status": "claimed",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:17:50+08:00"
+   "claimed_at": "2026-12-29T03:42:57+08:00"
+  },
+  {
+   "key": "sweep-sale-ntp#r13",
+   "pool": "sweep",
+   "city": "新北市",
+   "year": 2020,
+   "topic": "凶宅法拍、求售、出租的房產報導回推",
+   "status": "claimed",
+   "claimed_by": "1229-live",
+   "claimed_at": "2026-12-29T03:42:57+08:00"
+  },
+  {
+   "key": "sweep-sale-thm#r13",
+   "pool": "sweep",
+   "city": "桃園市、新竹市、新竹縣、苗栗縣",
+   "year": 2020,
+   "topic": "凶宅法拍、求售、出租的房產報導回推",
+   "status": "claimed",
+   "claimed_by": "1229-live",
+   "claimed_at": "2026-12-29T03:42:57+08:00"
+  },
+  {
+   "key": "sweep-sale-tch#r13",
+   "pool": "sweep",
+   "city": "台中市、彰化縣、南投縣",
+   "year": 2020,
+   "topic": "凶宅法拍、求售、出租的房產報導回推",
+   "status": "claimed",
+   "claimed_by": "1229-live",
+   "claimed_at": "2026-12-29T03:42:57+08:00"
+  },
+  {
+   "key": "sweep-sale-tnn#r13",
+   "pool": "sweep",
+   "city": "雲林縣、嘉義市、嘉義縣、台南市",
+   "year": 2020,
+   "topic": "凶宅法拍、求售、出租的房產報導回推",
+   "status": "claimed",
+   "claimed_by": "1229-live",
+   "claimed_at": "2026-12-29T03:42:57+08:00"
+  },
+  {
+   "key": "sweep-sale-khh#r13",
+   "pool": "sweep",
+   "city": "高雄市、屏東縣、宜蘭縣、花蓮縣、台東縣、澎湖縣、金門縣、連江縣",
+   "year": 2020,
+   "topic": "凶宅法拍、求售、出租的房產報導回推",
+   "status": "claimed",
+   "claimed_by": "1229-live",
+   "claimed_at": "2026-12-29T03:42:57+08:00"
+  },
+  {
+   "slice": "1997-新北市",
+   "desc": "1997 年初一名少年遇害後被移到五股一帶大排水溝，2003 年 9 月警方逮捕四人；報導只寫被拉進房間，沒有寫是不是住處。",
+   "url": "https://news.tvbs.com.tw/life/400453",
+   "why": "2026-12-29（第 85 次）遇害地點是否為住宅、行政區都沒有寫；死者未成年，只能標到行政區",
+   "key": "lead-1ce18899fd#r13",
+   "pool": "leads",
+   "status": "claimed",
+   "claimed_by": "1229-live",
+   "claimed_at": "2026-12-29T03:42:57+08:00"
+  },
+  {
+   "slice": "2004-台北市",
+   "desc": "2004-04-17 晚間林森北路八條通一處住家客廳，一名約五十歲獨居女子被發現死亡，警方說不排除他殺，但沒有外傷、死因待查。",
+   "url": "https://news.tvbs.com.tw/life/496270",
+   "why": "2026-12-29（第 85 次）住處與日期明確，缺死因結果；另搜 1 次沒有後續，若確認是命案可收",
+   "key": "lead-437a316895#r13",
+   "pool": "leads",
+   "status": "claimed",
+   "claimed_by": "1229-live",
+   "claimed_at": "2026-12-29T03:42:57+08:00"
+  },
+  {
+   "slice": "2004-台南市",
+   "desc": "2004-09-03 中午永康市一棟大樓有人自高處墜落後獲救，樓下車內一名女駕駛遭壓，隔天清晨傷重不治。",
+   "url": "https://news.tvbs.com.tw/entry/477812",
+   "why": "2026-12-29（第 85 次）大樓是不是住宅、墜落者是不是住戶都沒有寫；死者在大樓騎樓邊車內",
+   "key": "lead-7544bedb46#r13",
+   "pool": "leads",
+   "status": "claimed",
+   "claimed_by": "1229-live",
+   "claimed_at": "2026-12-29T03:42:57+08:00"
+  },
+  {
+   "slice": "2004-新北市",
+   "desc": "2004-10-19 傍晚板橋市一間茶行內，一名五十多歲負責人被家人發現死亡，檢警研判自殺，與生意糾紛有關。",
+   "url": "https://news.tvbs.com.tw/life/471946",
+   "why": "2026-12-29（第 85 次）報導只寫店內，沒有寫是否兼住家",
+   "key": "lead-81fe5b19d9#r13",
+   "pool": "leads",
+   "status": "claimed",
+   "claimed_by": "1229-live",
+   "claimed_at": "2026-12-29T03:42:57+08:00"
+  },
+  {
+   "slice": "2006-台北市",
+   "desc": "2006 年農曆年初三，台北市一所國小的一名三十二歲女教師在家中死亡並留有遺書，家屬與同事 2 月到校抗議職場相處問題。",
+   "url": "https://news.tvbs.com.tw/local/374555",
+   "why": "2026-12-29（第 85 次）寫明在家中，但兩則 TVBS 都沒有寫住處在哪個縣市；另搜 1 次沒有找到其他報導",
+   "key": "lead-8454b29727#r13",
+   "pool": "leads",
+   "status": "claimed",
+   "claimed_by": "1229-live",
+   "claimed_at": "2026-12-29T03:42:57+08:00"
+  },
+  {
+   "slice": "2002-新北市",
+   "desc": "新店北新路一棟舊大樓，2002 年一名女子遭男友殺害，男友之後離開（TVBS 2011-11-07 購屋糾紛報導，已讀）。只寫一棟舊大樓，沒有寫是住家或套房。還缺：當年報導確認用途與日期。",
+   "url": "https://news.tvbs.com.tw/life/71968",
+   "why": "2026-12-29（第 85 次）用途未寫，不推定是住宅；另搜 1 次沒有找到當年報導",
+   "key": "lead-cd82c8c6e3#r13",
+   "pool": "leads",
+   "status": "claimed",
+   "claimed_by": "1229-live",
+   "claimed_at": "2026-12-29T03:42:57+08:00"
+  },
+  {
+   "slice": "2000-嘉義縣",
+   "desc": "太保市一處二層透天厝，2020 年報導寫 20 多年前（約 2000 年以前）屋主的父親在屋內自殺死亡；2023 年報導寫嘉義市、20 年前。嘉義地院與台南高分院判賣方返還 34 萬餘元確定。還缺：確切年份（可查判決全文）。",
+   "url": "https://www.chinatimes.com/realtimenews/20200904004453-260402",
+   "why": "2026-12-29（第 85 次）年份只有約略說法，TVBS 與中時寫的縣市也不同",
+   "key": "lead-6edf828358#r13",
+   "pool": "leads",
+   "status": "claimed",
+   "claimed_by": "1229-live",
+   "claimed_at": "2026-12-29T03:42:57+08:00"
+  },
+  {
+   "slice": "2009-桃園市",
+   "desc": "中壢一棟透天住宅起火，兩名女子送醫數天後不治；買方後來告屋主與房仲詐欺，桃園地檢署 2014 年 4 月不起訴。中時只寫 5 年前，約 2009 年。",
+   "url": "https://www.chinatimes.com/realtimenews/20140422003054-260503",
+   "why": "2026-12-29（第 85 次）年份只能換算；資料庫的新中北路 2009-04-16 是七層套房大樓，建物不同。另搜 1 次沒有找到當年報導",
+   "key": "lead-366886499d#r13",
+   "pool": "leads",
+   "status": "claimed",
+   "claimed_by": "1229-live",
+   "claimed_at": "2026-12-29T03:42:57+08:00"
+  },
+  {
+   "slice": "2010-新北市",
+   "desc": "林口一棟公寓，2010 年 1 月初一名女子自住處高處墜落後送醫不治；新北地院 2016 年 3 月判賣方退還 816 萬餘元（聯合報，好房網轉載已讀）。",
+   "url": "https://news.housefun.com.tw/news/article/420697122708.html",
+   "why": "2026-12-29（第 85 次）報導用語是意外墜落，依規則不收純意外；與 tw-2010-01-linkou-community-son-fall 的死者性別、轉手經過不同。另搜 1 次沒有找到檢警研判",
+   "key": "lead-04b0f32135#r13",
+   "pool": "leads",
+   "status": "claimed",
+   "claimed_by": "1229-live",
+   "claimed_at": "2026-12-29T03:42:57+08:00"
+  },
+  {
+   "slice": "2017-新北市",
+   "desc": "新北一處出租房屋，2017-11-19 與承租人同住的人在屋內死亡（自殺相關），高等法院 108 年度上字第 782 號判承租人賠償約 210 萬元。日期依政理法律事務所，縣市依方格子整理文。",
+   "url": "https://www.legalpro.com.tw/casesin.php?id=300",
+   "why": "2026-12-29（第 85 次）只有法律網站，頁面沒有刊出日期，另搜 1 次沒有找到新聞；若接受判決整理當來源就可收",
+   "key": "lead-21a8c5994c#r13",
+   "pool": "leads",
+   "status": "claimed",
+   "claimed_by": "1229-live",
+   "claimed_at": "2026-12-29T03:42:57+08:00"
+  },
+  {
+   "slice": "2022-新北市",
+   "desc": "新店碧潭旁一處中古社區大樓，2022-06-10 有一人死亡，法醫相驗認為沒有外力介入；同一戶 2017 年 10 月曾有三人死亡（已收錄 tw-2017-10-xindian-bitan-community-three）。",
+   "url": "https://house.ettoday.net/news/2446810",
+   "why": "2026-12-29（第 85 次）沒有寫死因，可能是病故；日期與地點都有，缺死因",
+   "key": "lead-d86ca8b39b#r13",
+   "pool": "leads",
+   "status": "claimed",
+   "claimed_by": "1229-live",
+   "claimed_at": "2026-12-29T03:42:57+08:00"
+  },
+  {
+   "slice": "2023-台北市",
+   "desc": "天母西路巷內一間套房，2023 年 1 月前後一名租客在屋內死亡（自殺相關），房屋同年 9 月求售。",
+   "url": "https://house.ettoday.net/news/2577551",
+   "why": "2026-12-29（第 85 次）月份只依房仲傳聞，沒有寫行政區；另搜 1 次沒有第二家",
+   "key": "lead-519e70b88e#r13",
+   "pool": "leads",
+   "status": "claimed",
+   "claimed_by": "1229-live",
+   "claimed_at": "2026-12-29T03:42:57+08:00"
+  },
+  {
+   "slice": "2007-新北市",
+   "desc": "中和區員山路巷內一棟公寓的法拍屋，得標人聽鄰居說約 6 至 7 年前一名女子在屋內死亡（自殺相關），中國時報 2014-10-01 已讀。",
+   "url": "https://www.chinatimes.com/realtimenews/20141001000482-260503",
+   "why": "2026-12-29（第 85 次）年份在 2007 到 2008 年之間未定，只有鄰居說法",
+   "key": "lead-176043b8e9#r13",
+   "pool": "leads",
+   "status": "claimed",
+   "claimed_by": "1229-live",
+   "claimed_at": "2026-12-29T03:42:57+08:00"
+  },
+  {
+   "slice": "2012-台北市",
+   "desc": "萬華區寶興街一棟公寓，法院筆錄寫曾發生非自然死亡（自殺相關），另提到 2012 年 1 月火災；2025 年 10 月法拍。",
+   "url": "https://fuhouse.setn.com/news/1724010",
+   "why": "2026-12-29（第 85 次）缺死亡年份",
+   "key": "lead-a681626921#r13",
+   "pool": "leads",
+   "status": "claimed",
+   "claimed_by": "1229-live",
+   "claimed_at": "2026-12-29T03:42:57+08:00"
+  },
+  {
+   "slice": "2016-台北市",
+   "desc": "士林區延平北路五段巷內一棟公寓的法拍屋，筆錄寫現場第三人稱曾發生非自然死亡，2020 年 5 月拍定。",
+   "url": "https://fuhouse.setn.com/news/738165",
+   "why": "2026-12-29（第 85 次）缺年份與死因",
+   "key": "lead-48256505a1#r13",
+   "pool": "leads",
+   "status": "claimed",
+   "claimed_by": "1229-live",
+   "claimed_at": "2026-12-29T03:42:57+08:00"
+  },
+  {
+   "slice": "2022-台北市",
+   "desc": "信義區吳興街巷內一棟公寓，債務人稱曾有家人在房內死亡（自殺相關），2022 年 12 月法拍。",
+   "url": "https://house.ettoday.net/news/2390691",
+   "why": "2026-12-29（第 85 次）缺年份，只有債務人說法",
+   "key": "lead-846a97e928#r13",
+   "pool": "leads",
+   "status": "claimed",
+   "claimed_by": "1229-live",
+   "claimed_at": "2026-12-29T03:42:57+08:00"
+  },
+  {
+   "slice": "2025-台北市",
+   "desc": "天母忠誠路二段巷內一棟公寓的一戶曾發生非自然死亡，由遺產管理人法拍，2026 年 9 月樓下戶拍定。",
+   "url": "https://house.ettoday.net/news/3241961",
+   "why": "2026-12-29（第 85 次）缺年份與死因",
+   "key": "lead-f830ea9877#r13",
+   "pool": "leads",
+   "status": "claimed",
+   "claimed_by": "1229-live",
+   "claimed_at": "2026-12-29T03:42:57+08:00"
+  },
+  {
+   "slice": "2025-新北市",
+   "desc": "三重區仁政街一棟公寓，法院筆錄寫債務人的兒子在屋內死亡（自殺相關），2025 年法拍三次流標。",
+   "url": "https://fuhouse.setn.com/news/1721354",
+   "why": "2026-12-29（第 85 次）有路名與死亡，缺年份",
+   "key": "lead-5ff78d094e#r13",
+   "pool": "leads",
+   "status": "claimed",
+   "claimed_by": "1229-live",
+   "claimed_at": "2026-12-29T03:42:57+08:00"
+  },
+  {
+   "slice": "2020-新北市",
+   "desc": "五股區御成路九揚傑士堡社區一間套房曾有住戶在屋內死亡（自殺相關），2020 年 12 月再度求售。",
+   "url": "https://house.ettoday.net/news/1883682",
+   "why": "2026-12-29（第 85 次）有路名與社區，缺年份",
+   "key": "lead-961a8406ae#r13",
+   "pool": "leads",
+   "status": "claimed",
+   "claimed_by": "1229-live",
+   "claimed_at": "2026-12-29T03:42:57+08:00"
+  },
+  {
+   "slice": "2016-新北市",
+   "desc": "三峽北大特區一棟社區大樓的一戶，約 10 年前住戶自高處墜落死亡，之後又有一起死亡事件（自殺相關），2026 年 5 月法拍。",
+   "url": "https://house.ettoday.net/news/3170224",
+   "why": "2026-12-29（第 85 次）只有代標業者說法，年份與路名不明",
+   "key": "lead-274ffedecc#r13",
+   "pool": "leads",
+   "status": "claimed",
+   "claimed_by": "1229-live",
+   "claimed_at": "2026-12-29T03:42:57+08:00"
+  },
+  {
+   "slice": "2023-桃園市",
+   "desc": "楊梅區台北比佛利社區一戶，楊梅分局 2023-12-12 函文寫有非自然死亡事件，2024 年法拍。",
+   "url": "https://fuhouse.setn.com/news/1713766",
+   "why": "2026-12-29（第 85 次）缺死亡年月與死因",
+   "key": "lead-34a8342616#r13",
+   "pool": "leads",
+   "status": "claimed",
+   "claimed_by": "1229-live",
+   "claimed_at": "2026-12-29T03:42:57+08:00"
+  },
+  {
+   "slice": "2022-桃園市",
+   "desc": "中壢區榮民路巷內一棟兩層透天住宅，共有人的哥哥在大門口死亡（自殺相關），2022 年 7 月法拍流標。",
+   "url": "https://house.ettoday.net/news/2289315",
+   "why": "2026-12-29（第 85 次）有路名與死亡，缺年份（同題另一則 2297916 也沒有寫）",
+   "key": "lead-fef42c9fd8#r13",
+   "pool": "leads",
+   "status": "claimed",
+   "claimed_by": "1229-live",
+   "claimed_at": "2026-12-29T03:42:57+08:00"
+  },
+  {
+   "slice": "2017-桃園市",
+   "desc": "平鎮區環南路一棟大樓的套房，2014 年 10 月到 2021 年 4 月之間發生非自然死亡事件。",
+   "url": "https://www.setn.com/news.aspx?newsid=1150471",
+   "why": "2026-12-29（第 85 次）缺年份與死因",
+   "key": "lead-506932694e#r13",
+   "pool": "leads",
+   "status": "claimed",
+   "claimed_by": "1229-live",
+   "claimed_at": "2026-12-29T03:42:57+08:00"
+  },
+  {
+   "slice": "2019-桃園市",
+   "desc": "桃園區興二街一棟透天住宅，拍賣公告寫鄰居稱前屋主的配偶非自然死亡，2020 年 7 月拍定；警察局查復 5 年內沒有紀錄。",
+   "url": "https://house.ettoday.net/news/1755961",
+   "why": "2026-12-29（第 85 次）應在 2015 年以前，缺年份；沒有官方佐證",
+   "key": "lead-22d8651be6#r13",
+   "pool": "leads",
+   "status": "claimed",
+   "claimed_by": "1229-live",
+   "claimed_at": "2026-12-29T03:42:57+08:00"
+  },
+  {
+   "slice": "2020-苗栗縣",
+   "desc": "苗栗市金陽街伯爵庭園社區一戶，屋主在屋內死亡（自殺相關），2021 年 5 月第四拍拍定。",
+   "url": "https://house.ettoday.net/news/1970130",
+   "why": "2026-12-29（第 85 次）有路名、社區與死亡，缺年份",
+   "key": "lead-caae05a2bc#r13",
+   "pool": "leads",
+   "status": "claimed",
+   "claimed_by": "1229-live",
+   "claimed_at": "2026-12-29T03:42:57+08:00"
+  },
+  {
+   "slice": "2022-苗栗縣",
+   "desc": "苗栗一棟新的雙車位別墅，還沒入住就有鄰居從隔壁進入後死亡（自殺相關），2022 年 8 月求售。",
+   "url": "https://house.ettoday.net/news/2626094",
+   "why": "2026-12-29（第 85 次）缺鄉鎮；年份只知道在 2022 年 8 月以前",
+   "key": "lead-21d2fa553f#r13",
+   "pool": "leads",
+   "status": "claimed",
+   "claimed_by": "1229-live",
+   "claimed_at": "2026-12-29T03:42:57+08:00"
+  },
+  {
+   "slice": "2021-新竹縣",
+   "desc": "竹北水瀧重劃區一處社區，一名母親與孩子在屋內死亡，ETtoday 2023-06-03 寫 2 年多前。",
+   "url": "https://house.ettoday.net/news/2508736",
+   "why": "2026-12-29（第 85 次）可能就是已收錄的 tw-2021-10-zhubei-rental-two（時間、縣市、人數相近），要比對；死者可能有未成年人",
+   "key": "lead-1306cbdb0e#r13",
+   "pool": "leads",
+   "status": "claimed",
+   "claimed_by": "1229-live",
+   "claimed_at": "2026-12-29T03:42:57+08:00"
+  },
+  {
+   "slice": "2002-新北市",
+   "desc": "新北市一棟大樓約 20 年前一氧化碳中毒，三人死亡、一人受傷，房屋 2022 年 10 月求售（中時已讀）。",
+   "url": "https://house.chinatimes.com/20221015000013-264401",
+   "why": "2026-12-29（第 85 次）沒有寫行政區與確切年份，可能是已收錄的永和恆豐大樓 2003 年事件，要比對",
+   "key": "lead-f49b0445db#r13",
+   "pool": "leads",
+   "status": "claimed",
+   "claimed_by": "1229-live",
+   "claimed_at": "2026-12-29T03:42:57+08:00"
+  },
+  {
+   "slice": "2023-台中市",
+   "desc": "大甲區義和二街一處社區大樓的一戶，債務人在屋內死亡（自殺相關），2023 年已舉行第一輪法拍，2024 年 9 月再度拍賣。",
+   "url": "https://www.nownews.com/news/6513619",
+   "why": "2026-12-29（第 85 次）有死亡與地點（社區名「彩富」），缺死亡年份（2023 年以前）",
+   "key": "lead-d3d8cf01c3#r13",
+   "pool": "leads",
+   "status": "claimed",
+   "claimed_by": "1229-live",
+   "claimed_at": "2026-12-29T03:42:57+08:00"
+  },
+  {
+   "slice": "2019-台中市",
+   "desc": "豐原區鎌村路一棟住家，屋主的父親曾在屋內死亡（自殺相關），台中分署 2019 年 8 月以 425 萬餘元拍定。",
+   "url": "https://www.chinatimes.com/realtimenews/20190807003349-260402",
+   "why": "2026-12-29（第 85 次）缺死亡年份",
+   "key": "lead-7f2183edc7#r13",
+   "pool": "leads",
+   "status": "claimed",
+   "claimed_by": "1229-live",
+   "claimed_at": "2026-12-29T03:42:57+08:00"
+  },
+  {
+   "slice": "2020-南投縣",
+   "desc": "南投縣一棟房屋，前前屋主的兒子在家中死亡（自殺相關），買方以 589 萬元購入，南投地院 2020 年 6 月判前屋主賠 125 萬 7 千元。",
+   "url": "https://www.chinatimes.com/realtimenews/20200618001581-260503",
+   "why": "2026-12-29（第 85 次）缺死亡年份與鄉鎮；另搜 1 次沒有找到第二家",
+   "key": "lead-d843e37b30#r13",
+   "pool": "leads",
+   "status": "claimed",
+   "claimed_by": "1229-live",
+   "claimed_at": "2026-12-29T03:42:57+08:00"
+  },
+  {
+   "slice": "2016-彰化縣",
+   "desc": "彰化縣一棟房屋曾有女房客在屋內死亡（自殺相關），買方 2016 年提告，彰化地院判買方敗訴；報導寫事發逾 20 年。",
+   "url": "https://www.chinatimes.com/realtimenews/20240208000701-263201?chdtv=",
+   "why": "2026-12-29（第 85 次）年份只能推估在 1996–2004 年之間，沒有鄉鎮",
+   "key": "lead-2c9105e55e#r13",
+   "pool": "leads",
+   "status": "claimed",
+   "claimed_by": "1229-live",
+   "claimed_at": "2026-12-29T03:42:57+08:00"
+  },
+  {
+   "slice": "2009-彰化縣",
+   "desc": "彰化一棟透天厝，賣家自售時說母親 2009 年在家中出事（自殺相關），開價 250 萬元。",
+   "url": "https://www.ctwant.com/article/283105/",
+   "why": "2026-12-29（第 85 次）有年份，但 CTWANT 沒有明寫死亡，也沒有鄉鎮",
+   "key": "lead-8625ab038f#r13",
+   "pool": "leads",
+   "status": "claimed",
+   "claimed_by": "1229-live",
+   "claimed_at": "2026-12-29T03:42:57+08:00"
+  },
+  {
+   "slice": "2016-彰化縣",
+   "desc": "大村鄉中山路一段巷內一棟兩層樓透天厝，2024 年 11 月報導寫 8 年前（約 2016 年）租客因火警死亡。",
+   "url": "https://www.nownews.com/news/6590731",
+   "why": "2026-12-29（第 85 次）消防署 2016 年大村鄉只有 2016-08-12 美港路兩人死亡一筆，路名與人數都不同；要找 2015–2017 年大村鄉的火警紀錄比對",
+   "key": "lead-86781c7077#r13",
+   "pool": "leads",
+   "status": "claimed",
+   "claimed_by": "1229-live",
+   "claimed_at": "2026-12-29T03:42:57+08:00"
+  },
+  {
+   "slice": "2022-南投縣",
+   "desc": "埔里鎮育德街一棟透天厝曾有非自然死亡，之後降價出售（實價登錄備註）。",
+   "url": "https://fuhouse.setn.com/news/1154944",
+   "why": "2026-12-29（第 85 次）缺死亡年份與死因",
+   "key": "lead-4d2b58e19f#r13",
+   "pool": "leads",
+   "status": "claimed",
+   "claimed_by": "1229-live",
+   "claimed_at": "2026-12-29T03:42:57+08:00"
+  },
+  {
+   "slice": "2022-嘉義市",
+   "desc": "嘉義市東區仁義新村一戶公寓曾有非自然死亡，之後以約 100 萬元售出（實價登錄備註）。",
+   "url": "https://fuhouse.setn.com/news/1156867",
+   "why": "2026-12-29（第 85 次）缺死亡年份與死因",
+   "key": "lead-fe62901bfb#r13",
+   "pool": "leads",
+   "status": "claimed",
+   "claimed_by": "1229-live",
+   "claimed_at": "2026-12-29T03:42:57+08:00"
+  },
+  {
+   "slice": "2016-台中市",
+   "desc": "（補充既有線索）西屯區某社區大樓一戶曾發生命案，屋主 2016-12-20 購入後轉賣，2020 年 11 月遭台中地檢署起訴。",
+   "url": "https://udn.com/news/story/7321/5042269",
+   "why": "2026-12-29（第 85 次）聯合報也沒有寫命案年份與死者，頁面沒有刊出日期",
+   "key": "lead-12649953a4#r13",
+   "pool": "leads",
+   "status": "claimed",
+   "claimed_by": "1229-live",
+   "claimed_at": "2026-12-29T03:42:57+08:00"
+  },
+  {
+   "slice": "2022-台中市",
+   "desc": "烏日區中華路一棟透天厝法拍，附近店家說曾有人在屋內死亡（自殺相關），但警方與消防都沒有紀錄。",
+   "url": "https://www.chinatimes.com/realtimenews/20220808001321-260410",
+   "why": "2026-12-29（第 85 次）只有傳聞，建議不收",
+   "key": "lead-ee3630b3ea#r13",
+   "pool": "leads",
+   "status": "claimed",
+   "claimed_by": "1229-live",
+   "claimed_at": "2026-12-29T03:42:57+08:00"
+  },
+  {
+   "slice": "1999-台南市",
+   "desc": "北區北園街一棟大樓的住處，一名女子遇害後被棄置海邊；2025 年 2 月報導寫「26 年前」，約 1999 年。",
+   "url": "https://house.ettoday.net/news/2896720",
+   "why": "2026-12-29（第 85 次）有路名與死亡，年份只能換算，另搜 1 次沒有找到當年報導",
+   "key": "lead-5bf5d8d6f6#r13",
+   "pool": "leads",
+   "status": "claimed",
+   "claimed_by": "1229-live",
+   "claimed_at": "2026-12-29T03:42:57+08:00"
+  },
+  {
+   "slice": "2019-高雄市",
+   "desc": "苓雅區一棟公寓分租房，新屋主 2014 年買下後不久一名租客在屋內死亡（自殺相關）。",
+   "url": "https://house.ettoday.net/news/2290538",
+   "why": "2026-12-29（第 85 次）年份只能推估在 2014–2019 年之間",
+   "key": "lead-91258619ca#r13",
+   "pool": "leads",
+   "status": "claimed",
+   "claimed_by": "1229-live",
+   "claimed_at": "2026-12-29T03:42:57+08:00"
+  },
+  {
+   "slice": "2023-高雄市",
+   "desc": "楠梓區右昌一處住宅，男屋主在屋內死亡（自殺相關），2023 年 8 月售出。",
+   "url": "https://house.ettoday.net/news/2617798",
+   "why": "2026-12-29（第 85 次）缺死亡年份",
+   "key": "lead-6d1e96fa6b#r13",
+   "pool": "leads",
+   "status": "claimed",
+   "claimed_by": "1229-live",
+   "claimed_at": "2026-12-29T03:42:57+08:00"
+  },
+  {
+   "slice": "2024-台南市",
+   "desc": "南區一處重劃區大樓的一戶曾有非自然死亡，2024 年 10 月法拍，底價約 700 萬元。",
+   "url": "https://house.ettoday.net/news/2831210",
+   "why": "2026-12-29（第 85 次）缺死亡年份與死因",
+   "key": "lead-4bd3314acc#r13",
+   "pool": "leads",
+   "status": "claimed",
+   "claimed_by": "1229-live",
+   "claimed_at": "2026-12-29T03:42:57+08:00"
+  },
+  {
+   "slice": "2025-台南市",
+   "desc": "台南一處老屋連土地以約 1100 萬元賣出，買方 2025 年得知曾有非自然死亡；台南地院 2026 年 9 月判賣家與仲介無罪，民事買方敗訴。",
+   "url": "https://news.tvbs.com.tw/local/4029763",
+   "why": "2026-12-29（第 85 次）缺死亡年份與行政區（三立 2026-10-26 也沒有寫）",
+   "key": "lead-6f74c9a535#r13",
+   "pool": "leads",
+   "status": "claimed",
+   "claimed_by": "1229-live",
+   "claimed_at": "2026-12-29T03:42:57+08:00"
+  },
+  {
+   "slice": "2013-高雄市",
+   "desc": "楠梓區一棟大樓的一戶，2013 年一名男子失蹤，同住女子留下遺書後自高處墜落死亡；2024 年 10 月出售。",
+   "url": "https://house.ettoday.net/news/2840622",
+   "why": "2026-12-29（第 85 次）報導沒有寫兩人的死亡地點是不是這一戶；可用 2013 年楠梓的命案報導比對",
+   "key": "lead-65b1c072cf#r13",
+   "pool": "leads",
+   "status": "claimed",
+   "claimed_by": "1229-live",
+   "claimed_at": "2026-12-29T03:42:57+08:00"
+  },
+  {
+   "slice": "2001-全台",
+   "desc": "一處公寓，民國 90 年間屋內有人非自然死亡，前屋主轉賣後被判賠 135 萬 6 千元。",
+   "url": "https://www.chinatimes.com/realtimenews/20261211000022-260402",
+   "why": "2026-12-29（第 85 次）沒有寫縣市與法院",
+   "key": "lead-9fff3a9bab#r13",
+   "pool": "leads",
+   "status": "claimed",
+   "claimed_by": "1229-live",
+   "claimed_at": "2026-12-29T03:42:57+08:00"
+  },
+  {
+   "slice": "2012-台北市",
+   "desc": "內湖區民權東路六段一處套房，2012 年 5 月一名三十多歲男子在屋內死亡，警方當時懷疑是意外造成；房屋 2019 年 4 月法拍拍定。",
+   "url": "https://house.ettoday.net/news/1425017",
+   "why": "2026-12-29（第 85 次）有路名、年月與死亡，但屬於意外（目前規則不收），要整合者決定",
+   "key": "lead-2b059b250e#r13",
+   "pool": "leads",
+   "status": "claimed",
+   "claimed_by": "1229-live",
+   "claimed_at": "2026-12-29T03:42:57+08:00"
+  },
+  {
+   "slice": "2007-高雄市",
+   "desc": "三民區科工館附近一處住宅，2007 年一名租客在屋內死亡（自殺相關），屋主後來以 368 萬元求售。",
+   "url": "https://house.ettoday.net/news/2857035",
+   "why": "2026-12-29（第 85 次）年份與地點都有，但頁面沒有刊出日期（約 2024 年 11 月），不能當來源；要有日期的轉載",
+   "key": "lead-92af930366#r13",
+   "pool": "leads",
+   "status": "claimed",
+   "claimed_by": "1229-live",
+   "claimed_at": "2026-12-29T03:42:57+08:00"
+  },
+  {
+   "slice": "2025-高雄市",
+   "desc": "仁武區霞海重劃區一棟新大樓，租客在屋內死亡（自殺相關），2025 年 5 月與 8 月求售。",
+   "url": "https://house.ettoday.net/news/3014991",
+   "why": "2026-12-29（第 85 次）缺死亡年份（房屋 2025 年 5 月時屋齡 1.9 年，約 2023–2025 年）；另搜 1 次沒有找到",
+   "key": "lead-434046fa82#r13",
+   "pool": "leads",
+   "status": "claimed",
+   "claimed_by": "1229-live",
+   "claimed_at": "2026-12-29T03:42:57+08:00"
+  },
+  {
+   "slice": "2025-高雄市",
+   "desc": "三民區明誠一路一戶，債務人在屋內死亡（自殺相關），2025 年 11 月法拍流標。",
+   "url": "https://house.ettoday.net/news/3073873",
+   "why": "2026-12-29（第 85 次）有路名，缺死亡年份",
+   "key": "lead-d73e8f35ef#r13",
+   "pool": "leads",
+   "status": "claimed",
+   "claimed_by": "1229-live",
+   "claimed_at": "2026-12-29T03:42:57+08:00"
+  },
+  {
+   "slice": "2018-高雄市",
+   "desc": "楠梓區土庫二路豐花園社區一戶，售屋資料說 2018 年前屋主自高處墜落。",
+   "url": "https://house.ettoday.net/news/2728692",
+   "why": "2026-12-29（第 85 次）沒有明寫死亡，地點與年份的寫法也不清楚",
+   "key": "lead-b0d5026427#r13",
+   "pool": "leads",
+   "status": "claimed",
+   "claimed_by": "1229-live",
+   "claimed_at": "2026-12-29T03:42:57+08:00"
+  },
+  {
+   "slice": "2025-高雄市",
+   "desc": "三民區力行路一棟建物，拍賣資料記載曾有非自然死亡。",
+   "url": "https://house.ettoday.net/news/2997306",
+   "why": "2026-12-29（第 85 次）缺死亡年份，頁面沒有刊出日期",
+   "key": "lead-4d077033f5#r13",
+   "pool": "leads",
+   "status": "claimed",
+   "claimed_by": "1229-live",
+   "claimed_at": "2026-12-29T03:42:57+08:00"
+  },
+  {
+   "slice": "2022-高雄市",
+   "desc": "左營區文萊路一棟大樓的一戶，實價登錄備註疑似發生非自然事故。",
+   "url": "https://fuhouse.setn.com/news/1157437",
+   "why": "2026-12-29（第 85 次）缺死亡年份，也沒有確認有人死亡",
+   "key": "lead-8824bb1975#r13",
+   "pool": "leads",
+   "status": "claimed",
+   "claimed_by": "1229-live",
+   "claimed_at": "2026-12-29T03:42:57+08:00"
+  },
+  {
+   "slice": "2012-台南市",
+   "desc": "南區大林里一處閒置多年的建物，2012 年前後有外人進入後死亡（自殺相關），2017 年 10 月拍定。",
+   "url": "https://www.cna.com.tw/news/asoc/201710230323.aspx",
+   "why": "2026-12-29（第 85 次）ETtoday 寫登記是育樂事業公司的停業建物，不是住宅，建議不收",
+   "key": "lead-28e8552d4f#r13",
+   "pool": "leads",
+   "status": "claimed",
+   "claimed_by": "1229-live",
+   "claimed_at": "2026-12-29T03:42:57+08:00"
+  },
+  {
+   "slice": "2024-桃園市",
+   "desc": "元智大學附近一處公寓，二十多年前租客的家人在屋內死亡（自殺相關）。",
+   "url": "https://house.ettoday.net/news/2837882",
+   "why": "2026-12-29（第 85 次）年份只能粗估，沒有行政區",
+   "key": "lead-da88c1c631#r13",
+   "pool": "leads",
+   "status": "claimed",
+   "claimed_by": "1229-live",
+   "claimed_at": "2026-12-29T03:42:57+08:00"
   }
  ]
 }
