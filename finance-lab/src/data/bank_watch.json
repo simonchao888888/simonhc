@@ -1,15 +1,15 @@
 {
- "updated_at": "2026-12-28T00:54:00+08:00",
+ "updated_at": "2026-12-29T04:43:39+08:00",
  "counts": {
-  "unchanged": 59,
-  "changed": 3,
+  "unchanged": 49,
+  "changed": 13,
   "error": 7,
   "new": 0
  },
  "banks": {
   "004": {
    "url": "https://www.bot.com.tw/Images/File/GetFileId/b6f82c1e-ec0e-4667-be93-a8c331ed0fd7",
-   "checked_at": "2026-12-28T00:49:21+08:00",
+   "checked_at": "2026-12-29T04:39:05+08:00",
    "hash": "2cd5b5bd504c761edacc",
    "changed_at": "2026-12-23T01:25:49+08:00",
    "history": [
@@ -30,7 +30,7 @@
   },
   "005": {
    "url": "https://www.landbank.com.tw/Category/Items/貴賓專區",
-   "checked_at": "2026-12-28T00:49:22+08:00",
+   "checked_at": "2026-12-29T04:39:07+08:00",
    "hash": "e9d60466ac87fcfc6c2b",
    "changed_at": "2026-12-26T01:06:25+08:00",
    "history": [
@@ -46,7 +46,7 @@
   },
   "006": {
    "url": "https://www.tcb-bank.com.tw/-/media/files/personal-banking/wealth/annoucement/manual1.pdf",
-   "checked_at": "2026-12-28T00:49:26+08:00",
+   "checked_at": "2026-12-29T04:39:12+08:00",
    "hash": "5babcea9bd90c09a2438",
    "changed_at": null,
    "history": [],
@@ -56,7 +56,7 @@
   },
   "007": {
    "url": "https://wealth.firstbank.com.tw/-/media/fcb/files/promotion/announcement/management-vip/2026vip.pdf",
-   "checked_at": "2026-12-28T00:49:32+08:00",
+   "checked_at": "2026-12-29T04:39:19+08:00",
    "hash": "eaf6734aec1c2dcf5edd",
    "changed_at": null,
    "history": [],
@@ -66,9 +66,9 @@
   },
   "008": {
    "url": "https://www.hncb.com.tw",
-   "checked_at": "2026-12-28T00:49:35+08:00",
-   "hash": "7e427f0351f8abfb20e0",
-   "changed_at": "2026-12-25T01:04:44+08:00",
+   "checked_at": "2026-12-29T04:39:21+08:00",
+   "hash": "7d9b18b108ea6e53ca95",
+   "changed_at": "2026-12-29T04:39:50+08:00",
    "history": [
     {
      "at": "2026-12-24T01:03:39+08:00",
@@ -79,17 +79,22 @@
      "at": "2026-12-25T01:04:44+08:00",
      "old": "72ad3b590ff2cc2bdfbc",
      "new": "7e427f0351f8abfb20e0"
+    },
+    {
+     "at": "2026-12-29T04:39:50+08:00",
+     "old": "7e427f0351f8abfb20e0",
+     "new": "7d9b18b108ea6e53ca95"
     }
    ],
-   "status": "unchanged",
+   "status": "changed",
    "error": null,
    "expired": []
   },
   "009": {
    "url": "https://www.bankchb.com/frontend/mashup.jsp?funcId=776d384d15",
-   "checked_at": "2026-12-28T00:50:03+08:00",
-   "hash": "0925f3328e992cdb0055",
-   "changed_at": "2026-12-27T00:05:30+08:00",
+   "checked_at": "2026-12-29T04:39:51+08:00",
+   "hash": "695d9c19a0761af9331f",
+   "changed_at": "2026-12-29T04:39:51+08:00",
    "history": [
     {
      "at": "2026-12-22T03:43:37+08:00",
@@ -105,15 +110,20 @@
      "at": "2026-12-27T00:05:30+08:00",
      "old": "5aa58475655ca9c2968a",
      "new": "0925f3328e992cdb0055"
+    },
+    {
+     "at": "2026-12-29T04:39:51+08:00",
+     "old": "0925f3328e992cdb0055",
+     "new": "695d9c19a0761af9331f"
     }
    ],
-   "status": "unchanged",
+   "status": "changed",
    "error": null,
    "expired": []
   },
   "011": {
    "url": "https://fund.scsb.com.tw/CustomerFile/html/vip-client-rights.html",
-   "checked_at": "2026-12-28T00:50:06+08:00",
+   "checked_at": "2026-12-29T04:39:52+08:00",
    "hash": "b89eff378e26e52dd0eb",
    "changed_at": null,
    "history": [],
@@ -124,17 +134,23 @@
   },
   "012": {
    "url": "https://www.fubon.com/banking/news/wm/news20260707_1.htm",
-   "checked_at": "2026-12-28T00:50:19+08:00",
-   "hash": "2956a240b76cd914e20a",
-   "changed_at": null,
-   "history": [],
-   "status": "unchanged",
+   "checked_at": "2026-12-29T04:40:22+08:00",
+   "hash": "36774474afc8d6db6354",
+   "changed_at": "2026-12-29T04:40:25+08:00",
+   "history": [
+    {
+     "at": "2026-12-29T04:40:25+08:00",
+     "old": "2956a240b76cd914e20a",
+     "new": "36774474afc8d6db6354"
+    }
+   ],
+   "status": "changed",
    "error": null,
    "expired": []
   },
   "013": {
    "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/wealth/vip",
-   "checked_at": "2026-12-28T00:50:24+08:00",
+   "checked_at": "2026-12-29T04:40:26+08:00",
    "hash": "688c73d4982c7eff96e4",
    "changed_at": null,
    "history": [],
@@ -145,7 +161,7 @@
   },
   "016": {
    "url": "https://www.bok.com.tw/zh/asset-management",
-   "checked_at": "2026-12-28T00:50:25+08:00",
+   "checked_at": "2026-12-29T04:40:27+08:00",
    "hash": "9485c67e0340b8694378",
    "changed_at": null,
    "history": [],
@@ -155,7 +171,7 @@
   },
   "017": {
    "url": "https://www.megabank.com.tw/personal/wealth/financial-service/vip",
-   "checked_at": "2026-12-28T00:50:28+08:00",
+   "checked_at": "2026-12-29T04:40:31+08:00",
    "hash": "dd0de09293711b7914dc",
    "changed_at": null,
    "history": [],
@@ -165,7 +181,7 @@
   },
   "018": {
    "url": "https://www.agribank.com.tw",
-   "checked_at": "2026-12-28T00:50:29+08:00",
+   "checked_at": "2026-12-29T04:40:37+08:00",
    "hash": null,
    "changed_at": null,
    "history": [],
@@ -176,7 +192,7 @@
   },
   "021": {
    "url": "https://www.citibank.com.tw",
-   "checked_at": "2026-12-28T00:50:36+08:00",
+   "checked_at": "2026-12-29T04:40:42+08:00",
    "hash": "7e0fbba4a8415e14c14e",
    "changed_at": null,
    "history": [],
@@ -186,7 +202,7 @@
   },
   "048": {
    "url": "https://www.o-bank.com/zh-TW/retail/debit/VIP-Card",
-   "checked_at": "2026-12-28T00:50:39+08:00",
+   "checked_at": "2026-12-29T04:40:44+08:00",
    "hash": "35346dfd207cb5be56af",
    "changed_at": "2026-12-24T01:04:15+08:00",
    "history": [
@@ -202,7 +218,7 @@
   },
   "050": {
    "url": "https://www.tbb.com.tw/zh-tw/about/information/announcement/news/press-announcements/1150618",
-   "checked_at": "2026-12-28T00:50:42+08:00",
+   "checked_at": "2026-12-29T04:40:47+08:00",
    "hash": "aca668c8e19fb72f296a",
    "changed_at": "2026-12-28T00:50:44+08:00",
    "history": [
@@ -232,13 +248,13 @@
      "new": "aca668c8e19fb72f296a"
     }
    ],
-   "status": "changed",
+   "status": "unchanged",
    "error": null,
    "expired": []
   },
   "052": {
    "url": "https://www.sc.com/tw/priority/comparison/",
-   "checked_at": "2026-12-28T00:50:45+08:00",
+   "checked_at": "2026-12-29T04:40:51+08:00",
    "hash": "a5ae38458daafbb0bb0d",
    "changed_at": null,
    "history": [],
@@ -248,7 +264,7 @@
   },
   "053": {
    "url": "https://www.tcbbank.com.tw/Wealth/I_17.html",
-   "checked_at": "2026-12-28T00:50:50+08:00",
+   "checked_at": "2026-12-29T04:40:52+08:00",
    "hash": null,
    "changed_at": null,
    "history": [],
@@ -259,17 +275,23 @@
   },
   "054": {
    "url": "https://bank.sinopac.com/sinopacBT/merge/merge/FAQ/QA03.html",
-   "checked_at": "2026-12-28T00:50:56+08:00",
-   "hash": "5251990f938400bde8c2",
-   "changed_at": null,
-   "history": [],
-   "status": "unchanged",
+   "checked_at": "2026-12-29T04:40:58+08:00",
+   "hash": "633884e562e69d112814",
+   "changed_at": "2026-12-29T04:41:00+08:00",
+   "history": [
+    {
+     "at": "2026-12-29T04:41:00+08:00",
+     "old": "5251990f938400bde8c2",
+     "new": "633884e562e69d112814"
+    }
+   ],
+   "status": "changed",
    "error": null,
    "expired": []
   },
   "081": {
    "url": "https://www.hsbc.com.tw/premier/premier-elite/",
-   "checked_at": "2026-12-28T00:50:58+08:00",
+   "checked_at": "2026-12-29T04:41:01+08:00",
    "hash": "98c455aa3627310e4ab0",
    "changed_at": null,
    "history": [],
@@ -279,7 +301,7 @@
   },
   "101": {
    "url": "https://www.taipeistarbank.com.tw/Wealth/VIPCustomerBenefits",
-   "checked_at": "2026-12-28T00:51:00+08:00",
+   "checked_at": "2026-12-29T04:41:03+08:00",
    "hash": "684a222a0bb917d836e0",
    "changed_at": "2026-12-23T01:27:40+08:00",
    "history": [
@@ -300,9 +322,9 @@
   },
   "102": {
    "url": "https://www.hwataibank.com.tw",
-   "checked_at": "2026-12-28T00:51:02+08:00",
-   "hash": "dab50ae899b0d001fb87",
-   "changed_at": "2026-12-28T00:51:07+08:00",
+   "checked_at": "2026-12-29T04:41:05+08:00",
+   "hash": "31ef9c3778eb92781e5d",
+   "changed_at": "2026-12-29T04:41:14+08:00",
    "history": [
     {
      "at": "2026-12-22T03:44:56+08:00",
@@ -338,6 +360,11 @@
      "at": "2026-12-28T00:51:07+08:00",
      "old": "cf1f018c7e52653660db",
      "new": "dab50ae899b0d001fb87"
+    },
+    {
+     "at": "2026-12-29T04:41:14+08:00",
+     "old": "dab50ae899b0d001fb87",
+     "new": "31ef9c3778eb92781e5d"
     }
    ],
    "status": "changed",
@@ -346,7 +373,7 @@
   },
   "103": {
    "url": "https://www.skbank.com.tw/WM-mbship_w1/",
-   "checked_at": "2026-12-28T00:51:08+08:00",
+   "checked_at": "2026-12-29T04:41:15+08:00",
    "hash": "02b49c5fb97ef8ba5ef2",
    "changed_at": "2026-12-25T01:06:27+08:00",
    "history": [
@@ -362,7 +389,7 @@
   },
   "108": {
    "url": "https://www.sunnybank.com.tw/net/Prg/ActNewsView/1969",
-   "checked_at": "2026-12-28T00:51:11+08:00",
+   "checked_at": "2026-12-29T04:41:18+08:00",
    "hash": "10e98800b57d6c740911",
    "changed_at": "2026-12-23T01:27:52+08:00",
    "history": [
@@ -378,7 +405,7 @@
   },
   "118": {
    "url": "https://www.bop.com.tw/api/ArticleFile/69a10ca5-a444-4e50-a413-5130657bed7d",
-   "checked_at": "2026-12-28T00:51:12+08:00",
+   "checked_at": "2026-12-29T04:41:20+08:00",
    "hash": "7fc3fcf6102f952e83d6",
    "changed_at": "2026-12-23T01:27:56+08:00",
    "history": [
@@ -399,7 +426,7 @@
   },
   "147": {
    "url": "https://www.cotabank.com.tw",
-   "checked_at": "2026-12-28T00:51:16+08:00",
+   "checked_at": "2026-12-29T04:41:22+08:00",
    "hash": "c5ae3e950352f0d510fa",
    "changed_at": null,
    "history": [],
@@ -409,7 +436,7 @@
   },
   "803": {
    "url": "https://www.ubot.com.tw/file/客戶權益手冊.pdf",
-   "checked_at": "2026-12-28T00:51:19+08:00",
+   "checked_at": "2026-12-29T04:41:25+08:00",
    "hash": null,
    "changed_at": null,
    "history": [],
@@ -420,9 +447,9 @@
   },
   "805": {
    "url": "https://www.feib.com.tw/L2?focusid=type1&id=p32",
-   "checked_at": "2026-12-28T00:51:20+08:00",
-   "hash": "09f5fa0b74b7ced7e497",
-   "changed_at": "2026-12-27T00:06:55+08:00",
+   "checked_at": "2026-12-29T04:41:26+08:00",
+   "hash": "b0971f3cb0a1a71c52ab",
+   "changed_at": "2026-12-29T04:41:28+08:00",
    "history": [
     {
      "at": "2026-12-23T01:28:07+08:00",
@@ -438,15 +465,20 @@
      "at": "2026-12-27T00:06:55+08:00",
      "old": "5d5dab3ef1f768ddeaa5",
      "new": "09f5fa0b74b7ced7e497"
+    },
+    {
+     "at": "2026-12-29T04:41:28+08:00",
+     "old": "09f5fa0b74b7ced7e497",
+     "new": "b0971f3cb0a1a71c52ab"
     }
    ],
-   "status": "unchanged",
+   "status": "changed",
    "error": null,
    "expired": []
   },
   "806": {
    "url": "https://www.yuantabank.com.tw/bankwebIMG/dwn/DWN_68b1edab9f000000f74d696e523751e3.pdf",
-   "checked_at": "2026-12-28T00:51:28+08:00",
+   "checked_at": "2026-12-29T04:41:29+08:00",
    "hash": "139116b9104c1d72c7fd",
    "changed_at": null,
    "history": [],
@@ -456,7 +488,7 @@
   },
   "807": {
    "url": "https://bank.sinopac.com/sinopacBT/webevents/wealth_vip/index.html",
-   "checked_at": "2026-12-28T00:51:29+08:00",
+   "checked_at": "2026-12-29T04:41:31+08:00",
    "hash": "1f57b3c01f0a7cf3a744",
    "changed_at": null,
    "history": [],
@@ -466,7 +498,7 @@
   },
   "808": {
    "url": "https://wealth.esunbank.com/zh-tw/vvip/financial",
-   "checked_at": "2026-12-28T00:51:32+08:00",
+   "checked_at": "2026-12-29T04:41:34+08:00",
    "hash": "60c3bb7cf7d4390ac4ca",
    "changed_at": "2026-12-24T01:06:00+08:00",
    "history": [
@@ -487,7 +519,7 @@
   },
   "809": {
    "url": "https://www.kgibank.com.tw/webpages/wealth-management/index.html",
-   "checked_at": "2026-12-28T00:51:35+08:00",
+   "checked_at": "2026-12-29T04:41:38+08:00",
    "hash": "afb2a0c60464adf5ff1d",
    "changed_at": null,
    "history": [],
@@ -497,7 +529,7 @@
   },
   "810": {
    "url": "https://www.dbs.com.tw/treasures-zh/privileges.page",
-   "checked_at": "2026-12-28T00:51:37+08:00",
+   "checked_at": "2026-12-29T04:41:40+08:00",
    "hash": "5eb4d6ce594d996a2d37",
    "changed_at": null,
    "history": [],
@@ -507,7 +539,7 @@
   },
   "812": {
    "url": "https://www.taishinbank.com.tw/TSB/personal/wealth/personal/affluent-member/",
-   "checked_at": "2026-12-28T00:51:38+08:00",
+   "checked_at": "2026-12-29T04:41:41+08:00",
    "hash": "8d6eaa9a94a47b7d08a9",
    "changed_at": null,
    "history": [],
@@ -517,7 +549,7 @@
   },
   "816": {
    "url": "https://www.entiebank.com.tw/EntieWebMigrateFiles/wealth/VIP/index-page1.html",
-   "checked_at": "2026-12-28T00:51:41+08:00",
+   "checked_at": "2026-12-29T04:41:46+08:00",
    "hash": "e220d6b66b52b450d763",
    "changed_at": null,
    "history": [],
@@ -527,7 +559,7 @@
   },
   "822": {
    "url": "https://service.ctbcbank.com/FAQ/Page01?KM=&kmid=8389",
-   "checked_at": "2026-12-28T00:51:45+08:00",
+   "checked_at": "2026-12-29T04:41:50+08:00",
    "hash": "26129139473e9ba78e65",
    "changed_at": null,
    "history": [],
@@ -537,19 +569,25 @@
   },
   "823": {
    "url": "https://www.nextbank.com.tw",
-   "checked_at": "2026-12-28T00:51:47+08:00",
-   "hash": "2dbd15071f4fe082da8a",
-   "changed_at": null,
-   "history": [],
-   "status": "unchanged",
+   "checked_at": "2026-12-29T04:41:53+08:00",
+   "hash": "345eef487a8a7f8e5a59",
+   "changed_at": "2026-12-29T04:41:54+08:00",
+   "history": [
+    {
+     "at": "2026-12-29T04:41:54+08:00",
+     "old": "2dbd15071f4fe082da8a",
+     "new": "345eef487a8a7f8e5a59"
+    }
+   ],
+   "status": "changed",
    "error": null,
    "expired": []
   },
   "824": {
    "url": "https://www.linebank.com.tw",
-   "checked_at": "2026-12-28T00:51:50+08:00",
-   "hash": "8d7233dab7c748cd92e6",
-   "changed_at": "2026-12-25T01:07:13+08:00",
+   "checked_at": "2026-12-29T04:41:55+08:00",
+   "hash": "b6f01e01b437ebfb48ff",
+   "changed_at": "2026-12-29T04:41:57+08:00",
    "history": [
     {
      "at": "2026-12-24T01:07:13+08:00",
@@ -560,15 +598,20 @@
      "at": "2026-12-25T01:07:13+08:00",
      "old": "b381876ccac475017100",
      "new": "8d7233dab7c748cd92e6"
+    },
+    {
+     "at": "2026-12-29T04:41:57+08:00",
+     "old": "8d7233dab7c748cd92e6",
+     "new": "b6f01e01b437ebfb48ff"
     }
    ],
-   "status": "unchanged",
+   "status": "changed",
    "error": null,
    "expired": []
   },
   "826": {
    "url": "https://www.rakuten-bank.com.tw/portal/product/happy-program",
-   "checked_at": "2026-12-28T00:51:51+08:00",
+   "checked_at": "2026-12-29T04:41:58+08:00",
    "hash": "dc9dbf66363dbafb70e2",
    "changed_at": null,
    "history": [],
@@ -578,7 +621,7 @@
   },
   "eximbank": {
    "url": "https://www.eximbank.com.tw",
-   "checked_at": "2026-12-28T00:51:53+08:00",
+   "checked_at": "2026-12-29T04:42:03+08:00",
    "hash": "b6504dff5955d101661d",
    "changed_at": "2026-12-25T01:07:19+08:00",
    "history": [
@@ -599,7 +642,7 @@
   },
   "020": {
    "url": "https://www.mizuhobank.co.jp",
-   "checked_at": "2026-12-28T00:51:57+08:00",
+   "checked_at": "2026-12-29T04:42:07+08:00",
    "hash": null,
    "changed_at": null,
    "history": [],
@@ -610,7 +653,7 @@
   },
   "022": {
    "url": "https://www.bankofamerica.com",
-   "checked_at": "2026-12-28T00:51:59+08:00",
+   "checked_at": "2026-12-29T04:42:09+08:00",
    "hash": "2a63ede977cc6447ca2f",
    "changed_at": null,
    "history": [],
@@ -620,7 +663,7 @@
   },
   "023": {
    "url": "https://www.bbl.com.tw",
-   "checked_at": "2026-12-28T00:52:01+08:00",
+   "checked_at": "2026-12-29T04:42:10+08:00",
    "hash": "d57dc7b522692a0bac64",
    "changed_at": null,
    "history": [],
@@ -630,7 +673,7 @@
   },
   "025": {
    "url": "https://www.metrobank.com.tw",
-   "checked_at": "2026-12-28T00:52:02+08:00",
+   "checked_at": "2026-12-29T04:42:13+08:00",
    "hash": "8f7c8d99adc93a3a544d",
    "changed_at": null,
    "history": [],
@@ -640,7 +683,7 @@
   },
   "028": {
    "url": "https://www.bnymellon.com",
-   "checked_at": "2026-12-28T00:52:04+08:00",
+   "checked_at": "2026-12-29T04:42:15+08:00",
    "hash": "19abde286f228f009910",
    "changed_at": "2026-12-25T01:07:28+08:00",
    "history": [
@@ -661,7 +704,7 @@
   },
   "029": {
    "url": "https://www.uobgroup.com",
-   "checked_at": "2026-12-28T00:52:06+08:00",
+   "checked_at": "2026-12-29T04:42:17+08:00",
    "hash": "4f94d78896af90646ec6",
    "changed_at": null,
    "history": [],
@@ -671,7 +714,7 @@
   },
   "030": {
    "url": "https://www.statestreet.com",
-   "checked_at": "2026-12-28T00:52:09+08:00",
+   "checked_at": "2026-12-29T04:42:20+08:00",
    "hash": "e3b0c44298fc1c149afb",
    "changed_at": null,
    "history": [],
@@ -681,9 +724,9 @@
   },
   "037": {
    "url": "https://www.societegenerale.com",
-   "checked_at": "2026-12-28T00:52:10+08:00",
-   "hash": "13531b722d16b3601cf6",
-   "changed_at": "2026-12-26T01:11:11+08:00",
+   "checked_at": "2026-12-29T04:42:21+08:00",
+   "hash": "67af0ec7cee5580e70fd",
+   "changed_at": "2026-12-29T04:42:23+08:00",
    "history": [
     {
      "at": "2026-12-22T03:46:14+08:00",
@@ -699,15 +742,20 @@
      "at": "2026-12-26T01:11:11+08:00",
      "old": "67a208caf33367666cc2",
      "new": "13531b722d16b3601cf6"
+    },
+    {
+     "at": "2026-12-29T04:42:23+08:00",
+     "old": "13531b722d16b3601cf6",
+     "new": "67af0ec7cee5580e70fd"
     }
    ],
-   "status": "unchanged",
+   "status": "changed",
    "error": null,
    "expired": []
   },
   "039": {
    "url": "https://institutional.anz.com",
-   "checked_at": "2026-12-28T00:52:13+08:00",
+   "checked_at": "2026-12-29T04:42:24+08:00",
    "hash": "5d5f9fef29236c61c055",
    "changed_at": null,
    "history": [],
@@ -717,7 +765,7 @@
   },
   "075": {
    "url": "https://www.hkbea.com",
-   "checked_at": "2026-12-28T00:52:15+08:00",
+   "checked_at": "2026-12-29T04:42:26+08:00",
    "hash": "bff7b1ec433158f6dba8",
    "changed_at": null,
    "history": [],
@@ -727,7 +775,7 @@
   },
   "076": {
    "url": "https://www.jpmorgan.com",
-   "checked_at": "2026-12-28T00:52:17+08:00",
+   "checked_at": "2026-12-29T04:42:28+08:00",
    "hash": "9c64af99458ac56f0f63",
    "changed_at": null,
    "history": [],
@@ -737,7 +785,7 @@
   },
   "078": {
    "url": "https://www.dbs.com.tw",
-   "checked_at": "2026-12-28T00:52:18+08:00",
+   "checked_at": "2026-12-29T04:42:29+08:00",
    "hash": "2e7c656f164099f3f7c8",
    "changed_at": null,
    "history": [],
@@ -747,9 +795,9 @@
   },
   "082": {
    "url": "https://www.bnpparibas.com.tw",
-   "checked_at": "2026-12-28T00:52:19+08:00",
-   "hash": "8212d262e4e4e858ee70",
-   "changed_at": "2026-12-25T01:07:43+08:00",
+   "checked_at": "2026-12-29T04:42:31+08:00",
+   "hash": "f3a6b156bc5909ea5893",
+   "changed_at": "2026-12-29T04:42:32+08:00",
    "history": [
     {
      "at": "2026-12-22T03:46:23+08:00",
@@ -770,15 +818,20 @@
      "at": "2026-12-25T01:07:43+08:00",
      "old": "2df5d6d889af7c5d91b0",
      "new": "8212d262e4e4e858ee70"
+    },
+    {
+     "at": "2026-12-29T04:42:32+08:00",
+     "old": "8212d262e4e4e858ee70",
+     "new": "f3a6b156bc5909ea5893"
     }
    ],
-   "status": "unchanged",
+   "status": "changed",
    "error": null,
    "expired": []
   },
   "083": {
    "url": "https://www.sc.com",
-   "checked_at": "2026-12-28T00:52:22+08:00",
+   "checked_at": "2026-12-29T04:42:33+08:00",
    "hash": "dc1a59d3cec2990eefa4",
    "changed_at": null,
    "history": [],
@@ -788,9 +841,9 @@
   },
   "085": {
    "url": "https://www.ocbc.com",
-   "checked_at": "2026-12-28T00:52:23+08:00",
-   "hash": "0d7622097cd536415418",
-   "changed_at": "2026-12-28T00:52:24+08:00",
+   "checked_at": "2026-12-29T04:42:35+08:00",
+   "hash": "4535d1fcd1108fc3b9d3",
+   "changed_at": "2026-12-29T04:42:36+08:00",
    "history": [
     {
      "at": "2026-12-22T03:46:26+08:00",
@@ -826,6 +879,11 @@
      "at": "2026-12-28T00:52:24+08:00",
      "old": "30e01dcbfaeb9ec41fdf",
      "new": "0d7622097cd536415418"
+    },
+    {
+     "at": "2026-12-29T04:42:36+08:00",
+     "old": "0d7622097cd536415418",
+     "new": "4535d1fcd1108fc3b9d3"
     }
    ],
    "status": "changed",
@@ -834,7 +892,7 @@
   },
   "086": {
    "url": "https://www.ca-cib.com",
-   "checked_at": "2026-12-28T00:52:25+08:00",
+   "checked_at": "2026-12-29T04:42:37+08:00",
    "hash": "c7a179b0637f7fb2c0a7",
    "changed_at": "2026-12-25T01:07:49+08:00",
    "history": [
@@ -850,7 +908,7 @@
   },
   "092": {
    "url": "https://www.ubs.com",
-   "checked_at": "2026-12-28T00:52:28+08:00",
+   "checked_at": "2026-12-29T04:42:40+08:00",
    "hash": "2ffb401d9138ed5033bf",
    "changed_at": null,
    "history": [],
@@ -860,7 +918,7 @@
   },
   "093": {
    "url": "https://www.ing.com",
-   "checked_at": "2026-12-28T00:52:31+08:00",
+   "checked_at": "2026-12-29T04:42:41+08:00",
    "hash": "198d94ea352607875b70",
    "changed_at": "2026-12-23T01:29:26+08:00",
    "history": [
@@ -876,7 +934,7 @@
   },
   "097": {
    "url": "https://www.wellsfargo.com",
-   "checked_at": "2026-12-28T00:52:33+08:00",
+   "checked_at": "2026-12-29T04:42:42+08:00",
    "hash": "beaa039ac9aebbd14460",
    "changed_at": null,
    "history": [],
@@ -886,7 +944,7 @@
   },
   "098": {
    "url": "https://www.tw.bk.mufg.jp",
-   "checked_at": "2026-12-28T00:52:35+08:00",
+   "checked_at": "2026-12-29T04:42:44+08:00",
    "hash": "575f156350a93be3324d",
    "changed_at": null,
    "history": [],
@@ -896,9 +954,9 @@
   },
   "321": {
    "url": "https://www.bk.mufg.jp",
-   "checked_at": "2026-12-28T00:52:37+08:00",
-   "hash": "5c3763bb89cae88b0f29",
-   "changed_at": "2026-12-26T01:11:34+08:00",
+   "checked_at": "2026-12-29T04:42:46+08:00",
+   "hash": "b1bcc7432683590b0a25",
+   "changed_at": "2026-12-29T04:42:47+08:00",
    "history": [
     {
      "at": "2026-12-25T01:07:56+08:00",
@@ -909,15 +967,20 @@
      "at": "2026-12-26T01:11:34+08:00",
      "old": "e86027d24b86c53333d4",
      "new": "5c3763bb89cae88b0f29"
+    },
+    {
+     "at": "2026-12-29T04:42:47+08:00",
+     "old": "5c3763bb89cae88b0f29",
+     "new": "b1bcc7432683590b0a25"
     }
    ],
-   "status": "unchanged",
+   "status": "changed",
    "error": null,
    "expired": []
   },
   "324": {
    "url": "https://www.citibank.com.tw",
-   "checked_at": "2026-12-28T00:52:38+08:00",
+   "checked_at": "2026-12-29T04:42:48+08:00",
    "hash": "7e0fbba4a8415e14c14e",
    "changed_at": null,
    "history": [],
@@ -927,7 +990,7 @@
   },
   "325": {
    "url": "https://www.hsbc.com.tw",
-   "checked_at": "2026-12-28T00:52:40+08:00",
+   "checked_at": "2026-12-29T04:42:49+08:00",
    "hash": "4c2a0874a57c7b9fac42",
    "changed_at": null,
    "history": [],
@@ -937,7 +1000,7 @@
   },
   "326": {
    "url": "https://www.bbva.com.tw",
-   "checked_at": "2026-12-28T00:52:42+08:00",
+   "checked_at": "2026-12-29T04:42:52+08:00",
    "hash": "2a2a9e5e616dc2bd5a2d",
    "changed_at": null,
    "history": [],
@@ -947,7 +1010,7 @@
   },
   "328": {
    "url": "https://apac.cib.natixis.com",
-   "checked_at": "2026-12-28T00:52:43+08:00",
+   "checked_at": "2026-12-29T04:42:53+08:00",
    "hash": "f0b049525321483bfaab",
    "changed_at": null,
    "history": [],
@@ -957,7 +1020,7 @@
   },
   "329": {
    "url": "https://www.britaipei.com",
-   "checked_at": "2026-12-28T00:52:45+08:00",
+   "checked_at": "2026-12-29T04:42:55+08:00",
    "hash": "85a4bfe42ab07d640e0e",
    "changed_at": "2026-12-23T01:29:39+08:00",
    "history": [
@@ -973,7 +1036,7 @@
   },
   "330": {
    "url": "https://global.1qbank.com",
-   "checked_at": "2026-12-28T00:52:47+08:00",
+   "checked_at": "2026-12-29T04:42:57+08:00",
    "hash": "02caaa007a4144800876",
    "changed_at": null,
    "history": [],
@@ -983,9 +1046,9 @@
   },
   "380": {
    "url": "https://www.boc.cn",
-   "checked_at": "2026-12-28T00:52:50+08:00",
-   "hash": "29e4f5beb47d1bfe4c90",
-   "changed_at": "2026-12-26T01:12:40+08:00",
+   "checked_at": "2026-12-29T04:43:01+08:00",
+   "hash": "ee5ef0f2158db9a4e0b7",
+   "changed_at": "2026-12-29T04:43:03+08:00",
    "history": [
     {
      "at": "2026-12-22T03:46:58+08:00",
@@ -1011,15 +1074,20 @@
      "at": "2026-12-26T01:12:40+08:00",
      "old": "6ebfef348d8ddccf457d",
      "new": "29e4f5beb47d1bfe4c90"
+    },
+    {
+     "at": "2026-12-29T04:43:03+08:00",
+     "old": "29e4f5beb47d1bfe4c90",
+     "new": "ee5ef0f2158db9a4e0b7"
     }
    ],
-   "status": "unchanged",
+   "status": "changed",
    "error": null,
    "expired": []
   },
   "381": {
    "url": "https://www.bankcomm.com.cn",
-   "checked_at": "2026-12-28T00:52:53+08:00",
+   "checked_at": "2026-12-29T04:43:04+08:00",
    "hash": null,
    "changed_at": null,
    "history": [],
@@ -1030,7 +1098,7 @@
   },
   "382": {
    "url": "https://www.asia.ccb.com",
-   "checked_at": "2026-12-28T00:53:57+08:00",
+   "checked_at": "2026-12-29T04:43:36+08:00",
    "hash": "328e05c49d54d52d0c5f",
    "changed_at": null,
    "history": [],
