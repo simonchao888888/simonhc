@@ -110588,9 +110588,12 @@
    "city": "台北市、基隆市",
    "year": 2020,
    "topic": "凶宅法拍、求售、出租的房產報導回推",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:42:57+08:00"
+   "claimed_at": "2026-12-29T03:42:57+08:00",
+   "result": "done",
+   "done_at": "2026-12-29T04:07:05+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "sweep-sale-ntp#r13",
@@ -110598,9 +110601,12 @@
    "city": "新北市",
    "year": 2020,
    "topic": "凶宅法拍、求售、出租的房產報導回推",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:42:57+08:00"
+   "claimed_at": "2026-12-29T03:42:57+08:00",
+   "result": "done",
+   "done_at": "2026-12-29T04:07:05+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "sweep-sale-thm#r13",
@@ -110608,9 +110614,12 @@
    "city": "桃園市、新竹市、新竹縣、苗栗縣",
    "year": 2020,
    "topic": "凶宅法拍、求售、出租的房產報導回推",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:42:57+08:00"
+   "claimed_at": "2026-12-29T03:42:57+08:00",
+   "result": "done",
+   "done_at": "2026-12-29T04:07:05+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "sweep-sale-tch#r13",
@@ -110618,9 +110627,12 @@
    "city": "台中市、彰化縣、南投縣",
    "year": 2020,
    "topic": "凶宅法拍、求售、出租的房產報導回推",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:42:57+08:00"
+   "claimed_at": "2026-12-29T03:42:57+08:00",
+   "result": "done",
+   "done_at": "2026-12-29T04:07:05+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "sweep-sale-tnn#r13",
@@ -110628,9 +110640,12 @@
    "city": "雲林縣、嘉義市、嘉義縣、台南市",
    "year": 2020,
    "topic": "凶宅法拍、求售、出租的房產報導回推",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:42:57+08:00"
+   "claimed_at": "2026-12-29T03:42:57+08:00",
+   "result": "done",
+   "done_at": "2026-12-29T04:07:05+08:00",
+   "run": "第 85 次"
   },
   {
    "key": "sweep-sale-khh#r13",
@@ -110638,9 +110653,12 @@
    "city": "高雄市、屏東縣、宜蘭縣、花蓮縣、台東縣、澎湖縣、金門縣、連江縣",
    "year": 2020,
    "topic": "凶宅法拍、求售、出租的房產報導回推",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:42:57+08:00"
+   "claimed_at": "2026-12-29T03:42:57+08:00",
+   "result": "done",
+   "done_at": "2026-12-29T04:07:05+08:00",
+   "run": "第 85 次"
   },
   {
    "slice": "1997-新北市",
@@ -110649,9 +110667,12 @@
    "why": "2026-12-29（第 85 次）遇害地點是否為住宅、行政區都沒有寫；死者未成年，只能標到行政區",
    "key": "lead-1ce18899fd#r13",
    "pool": "leads",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:42:57+08:00"
+   "claimed_at": "2026-12-29T03:42:57+08:00",
+   "result": "close",
+   "done_at": "2026-12-29T04:07:05+08:00",
+   "run": "第 85 次"
   },
   {
    "slice": "2004-台北市",
@@ -110660,9 +110681,12 @@
    "why": "2026-12-29（第 85 次）住處與日期明確，缺死因結果；另搜 1 次沒有後續，若確認是命案可收",
    "key": "lead-437a316895#r13",
    "pool": "leads",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:42:57+08:00"
+   "claimed_at": "2026-12-29T03:42:57+08:00",
+   "result": "close",
+   "done_at": "2026-12-29T04:07:05+08:00",
+   "run": "第 85 次"
   },
   {
    "slice": "2004-台南市",
@@ -110671,9 +110695,12 @@
    "why": "2026-12-29（第 85 次）大樓是不是住宅、墜落者是不是住戶都沒有寫；死者在大樓騎樓邊車內",
    "key": "lead-7544bedb46#r13",
    "pool": "leads",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:42:57+08:00"
+   "claimed_at": "2026-12-29T03:42:57+08:00",
+   "result": "close",
+   "done_at": "2026-12-29T04:07:05+08:00",
+   "run": "第 85 次"
   },
   {
    "slice": "2004-新北市",
@@ -110682,9 +110709,12 @@
    "why": "2026-12-29（第 85 次）報導只寫店內，沒有寫是否兼住家",
    "key": "lead-81fe5b19d9#r13",
    "pool": "leads",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:42:57+08:00"
+   "claimed_at": "2026-12-29T03:42:57+08:00",
+   "result": "close",
+   "done_at": "2026-12-29T04:07:05+08:00",
+   "run": "第 85 次"
   },
   {
    "slice": "2006-台北市",
@@ -110693,9 +110723,12 @@
    "why": "2026-12-29（第 85 次）寫明在家中，但兩則 TVBS 都沒有寫住處在哪個縣市；另搜 1 次沒有找到其他報導",
    "key": "lead-8454b29727#r13",
    "pool": "leads",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:42:57+08:00"
+   "claimed_at": "2026-12-29T03:42:57+08:00",
+   "result": "close",
+   "done_at": "2026-12-29T04:07:05+08:00",
+   "run": "第 85 次"
   },
   {
    "slice": "2002-新北市",
@@ -110704,9 +110737,12 @@
    "why": "2026-12-29（第 85 次）用途未寫，不推定是住宅；另搜 1 次沒有找到當年報導",
    "key": "lead-cd82c8c6e3#r13",
    "pool": "leads",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:42:57+08:00"
+   "claimed_at": "2026-12-29T03:42:57+08:00",
+   "result": "close",
+   "done_at": "2026-12-29T04:07:05+08:00",
+   "run": "第 85 次"
   },
   {
    "slice": "2000-嘉義縣",
@@ -110715,9 +110751,12 @@
    "why": "2026-12-29（第 85 次）年份只有約略說法，TVBS 與中時寫的縣市也不同",
    "key": "lead-6edf828358#r13",
    "pool": "leads",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:42:57+08:00"
+   "claimed_at": "2026-12-29T03:42:57+08:00",
+   "result": "new_event",
+   "done_at": "2026-12-29T04:07:05+08:00",
+   "run": "第 85 次"
   },
   {
    "slice": "2009-桃園市",
@@ -110726,9 +110765,12 @@
    "why": "2026-12-29（第 85 次）年份只能換算；資料庫的新中北路 2009-04-16 是七層套房大樓，建物不同。另搜 1 次沒有找到當年報導",
    "key": "lead-366886499d#r13",
    "pool": "leads",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:42:57+08:00"
+   "claimed_at": "2026-12-29T03:42:57+08:00",
+   "result": "close",
+   "done_at": "2026-12-29T04:07:05+08:00",
+   "run": "第 85 次"
   },
   {
    "slice": "2010-新北市",
@@ -110737,9 +110779,12 @@
    "why": "2026-12-29（第 85 次）報導用語是意外墜落，依規則不收純意外；與 tw-2010-01-linkou-community-son-fall 的死者性別、轉手經過不同。另搜 1 次沒有找到檢警研判",
    "key": "lead-04b0f32135#r13",
    "pool": "leads",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:42:57+08:00"
+   "claimed_at": "2026-12-29T03:42:57+08:00",
+   "result": "close",
+   "done_at": "2026-12-29T04:07:05+08:00",
+   "run": "第 85 次"
   },
   {
    "slice": "2017-新北市",
@@ -110748,9 +110793,12 @@
    "why": "2026-12-29（第 85 次）只有法律網站，頁面沒有刊出日期，另搜 1 次沒有找到新聞；若接受判決整理當來源就可收",
    "key": "lead-21a8c5994c#r13",
    "pool": "leads",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:42:57+08:00"
+   "claimed_at": "2026-12-29T03:42:57+08:00",
+   "result": "close",
+   "done_at": "2026-12-29T04:07:05+08:00",
+   "run": "第 85 次"
   },
   {
    "slice": "2022-新北市",
@@ -110759,9 +110807,12 @@
    "why": "2026-12-29（第 85 次）沒有寫死因，可能是病故；日期與地點都有，缺死因",
    "key": "lead-d86ca8b39b#r13",
    "pool": "leads",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:42:57+08:00"
+   "claimed_at": "2026-12-29T03:42:57+08:00",
+   "result": "close",
+   "done_at": "2026-12-29T04:07:05+08:00",
+   "run": "第 85 次"
   },
   {
    "slice": "2023-台北市",
@@ -110770,9 +110821,12 @@
    "why": "2026-12-29（第 85 次）月份只依房仲傳聞，沒有寫行政區；另搜 1 次沒有第二家",
    "key": "lead-519e70b88e#r13",
    "pool": "leads",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:42:57+08:00"
+   "claimed_at": "2026-12-29T03:42:57+08:00",
+   "result": "new_event",
+   "done_at": "2026-12-29T04:07:05+08:00",
+   "run": "第 85 次"
   },
   {
    "slice": "2007-新北市",
@@ -110781,9 +110835,12 @@
    "why": "2026-12-29（第 85 次）年份在 2007 到 2008 年之間未定，只有鄰居說法",
    "key": "lead-176043b8e9#r13",
    "pool": "leads",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:42:57+08:00"
+   "claimed_at": "2026-12-29T03:42:57+08:00",
+   "result": "new_event",
+   "done_at": "2026-12-29T04:07:05+08:00",
+   "run": "第 85 次"
   },
   {
    "slice": "2012-台北市",
@@ -110792,9 +110849,12 @@
    "why": "2026-12-29（第 85 次）缺死亡年份",
    "key": "lead-a681626921#r13",
    "pool": "leads",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:42:57+08:00"
+   "claimed_at": "2026-12-29T03:42:57+08:00",
+   "result": "close",
+   "done_at": "2026-12-29T04:07:05+08:00",
+   "run": "第 85 次"
   },
   {
    "slice": "2016-台北市",
@@ -110803,9 +110863,12 @@
    "why": "2026-12-29（第 85 次）缺年份與死因",
    "key": "lead-48256505a1#r13",
    "pool": "leads",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:42:57+08:00"
+   "claimed_at": "2026-12-29T03:42:57+08:00",
+   "result": "close",
+   "done_at": "2026-12-29T04:07:05+08:00",
+   "run": "第 85 次"
   },
   {
    "slice": "2022-台北市",
@@ -110814,9 +110877,12 @@
    "why": "2026-12-29（第 85 次）缺年份，只有債務人說法",
    "key": "lead-846a97e928#r13",
    "pool": "leads",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:42:57+08:00"
+   "claimed_at": "2026-12-29T03:42:57+08:00",
+   "result": "close",
+   "done_at": "2026-12-29T04:07:05+08:00",
+   "run": "第 85 次"
   },
   {
    "slice": "2025-台北市",
@@ -110825,9 +110891,12 @@
    "why": "2026-12-29（第 85 次）缺年份與死因",
    "key": "lead-f830ea9877#r13",
    "pool": "leads",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:42:57+08:00"
+   "claimed_at": "2026-12-29T03:42:57+08:00",
+   "result": "new_event",
+   "done_at": "2026-12-29T04:07:05+08:00",
+   "run": "第 85 次"
   },
   {
    "slice": "2025-新北市",
@@ -110836,9 +110905,12 @@
    "why": "2026-12-29（第 85 次）有路名與死亡，缺年份",
    "key": "lead-5ff78d094e#r13",
    "pool": "leads",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:42:57+08:00"
+   "claimed_at": "2026-12-29T03:42:57+08:00",
+   "result": "close",
+   "done_at": "2026-12-29T04:07:05+08:00",
+   "run": "第 85 次"
   },
   {
    "slice": "2020-新北市",
@@ -110847,9 +110919,12 @@
    "why": "2026-12-29（第 85 次）有路名與社區，缺年份",
    "key": "lead-961a8406ae#r13",
    "pool": "leads",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:42:57+08:00"
+   "claimed_at": "2026-12-29T03:42:57+08:00",
+   "result": "close",
+   "done_at": "2026-12-29T04:07:05+08:00",
+   "run": "第 85 次"
   },
   {
    "slice": "2016-新北市",
@@ -110858,9 +110933,12 @@
    "why": "2026-12-29（第 85 次）只有代標業者說法，年份與路名不明",
    "key": "lead-274ffedecc#r13",
    "pool": "leads",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:42:57+08:00"
+   "claimed_at": "2026-12-29T03:42:57+08:00",
+   "result": "close",
+   "done_at": "2026-12-29T04:07:05+08:00",
+   "run": "第 85 次"
   },
   {
    "slice": "2023-桃園市",
@@ -110869,9 +110947,12 @@
    "why": "2026-12-29（第 85 次）缺死亡年月與死因",
    "key": "lead-34a8342616#r13",
    "pool": "leads",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:42:57+08:00"
+   "claimed_at": "2026-12-29T03:42:57+08:00",
+   "result": "close",
+   "done_at": "2026-12-29T04:07:05+08:00",
+   "run": "第 85 次"
   },
   {
    "slice": "2022-桃園市",
@@ -110880,9 +110961,12 @@
    "why": "2026-12-29（第 85 次）有路名與死亡，缺年份（同題另一則 2297916 也沒有寫）",
    "key": "lead-fef42c9fd8#r13",
    "pool": "leads",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:42:57+08:00"
+   "claimed_at": "2026-12-29T03:42:57+08:00",
+   "result": "close",
+   "done_at": "2026-12-29T04:07:05+08:00",
+   "run": "第 85 次"
   },
   {
    "slice": "2017-桃園市",
@@ -110891,9 +110975,12 @@
    "why": "2026-12-29（第 85 次）缺年份與死因",
    "key": "lead-506932694e#r13",
    "pool": "leads",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:42:57+08:00"
+   "claimed_at": "2026-12-29T03:42:57+08:00",
+   "result": "close",
+   "done_at": "2026-12-29T04:07:05+08:00",
+   "run": "第 85 次"
   },
   {
    "slice": "2019-桃園市",
@@ -110902,9 +110989,12 @@
    "why": "2026-12-29（第 85 次）應在 2015 年以前，缺年份；沒有官方佐證",
    "key": "lead-22d8651be6#r13",
    "pool": "leads",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:42:57+08:00"
+   "claimed_at": "2026-12-29T03:42:57+08:00",
+   "result": "close",
+   "done_at": "2026-12-29T04:07:05+08:00",
+   "run": "第 85 次"
   },
   {
    "slice": "2020-苗栗縣",
@@ -110913,9 +111003,12 @@
    "why": "2026-12-29（第 85 次）有路名、社區與死亡，缺年份",
    "key": "lead-caae05a2bc#r13",
    "pool": "leads",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:42:57+08:00"
+   "claimed_at": "2026-12-29T03:42:57+08:00",
+   "result": "close",
+   "done_at": "2026-12-29T04:07:05+08:00",
+   "run": "第 85 次"
   },
   {
    "slice": "2022-苗栗縣",
@@ -110924,9 +111017,12 @@
    "why": "2026-12-29（第 85 次）缺鄉鎮；年份只知道在 2022 年 8 月以前",
    "key": "lead-21d2fa553f#r13",
    "pool": "leads",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:42:57+08:00"
+   "claimed_at": "2026-12-29T03:42:57+08:00",
+   "result": "close",
+   "done_at": "2026-12-29T04:07:05+08:00",
+   "run": "第 85 次"
   },
   {
    "slice": "2021-新竹縣",
@@ -110935,9 +111031,12 @@
    "why": "2026-12-29（第 85 次）可能就是已收錄的 tw-2021-10-zhubei-rental-two（時間、縣市、人數相近），要比對；死者可能有未成年人",
    "key": "lead-1306cbdb0e#r13",
    "pool": "leads",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:42:57+08:00"
+   "claimed_at": "2026-12-29T03:42:57+08:00",
+   "result": "close",
+   "done_at": "2026-12-29T04:07:05+08:00",
+   "run": "第 85 次"
   },
   {
    "slice": "2002-新北市",
@@ -110946,9 +111045,12 @@
    "why": "2026-12-29（第 85 次）沒有寫行政區與確切年份，可能是已收錄的永和恆豐大樓 2003 年事件，要比對",
    "key": "lead-f49b0445db#r13",
    "pool": "leads",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:42:57+08:00"
+   "claimed_at": "2026-12-29T03:42:57+08:00",
+   "result": "close",
+   "done_at": "2026-12-29T04:07:05+08:00",
+   "run": "第 85 次"
   },
   {
    "slice": "2023-台中市",
@@ -110957,9 +111059,12 @@
    "why": "2026-12-29（第 85 次）有死亡與地點（社區名「彩富」），缺死亡年份（2023 年以前）",
    "key": "lead-d3d8cf01c3#r13",
    "pool": "leads",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:42:57+08:00"
+   "claimed_at": "2026-12-29T03:42:57+08:00",
+   "result": "close",
+   "done_at": "2026-12-29T04:07:05+08:00",
+   "run": "第 85 次"
   },
   {
    "slice": "2019-台中市",
@@ -110968,9 +111073,12 @@
    "why": "2026-12-29（第 85 次）缺死亡年份",
    "key": "lead-7f2183edc7#r13",
    "pool": "leads",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:42:57+08:00"
+   "claimed_at": "2026-12-29T03:42:57+08:00",
+   "result": "close",
+   "done_at": "2026-12-29T04:07:05+08:00",
+   "run": "第 85 次"
   },
   {
    "slice": "2020-南投縣",
@@ -110979,9 +111087,12 @@
    "why": "2026-12-29（第 85 次）缺死亡年份與鄉鎮；另搜 1 次沒有找到第二家",
    "key": "lead-d843e37b30#r13",
    "pool": "leads",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:42:57+08:00"
+   "claimed_at": "2026-12-29T03:42:57+08:00",
+   "result": "close",
+   "done_at": "2026-12-29T04:07:05+08:00",
+   "run": "第 85 次"
   },
   {
    "slice": "2016-彰化縣",
@@ -110990,9 +111101,12 @@
    "why": "2026-12-29（第 85 次）年份只能推估在 1996–2004 年之間，沒有鄉鎮",
    "key": "lead-2c9105e55e#r13",
    "pool": "leads",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:42:57+08:00"
+   "claimed_at": "2026-12-29T03:42:57+08:00",
+   "result": "close",
+   "done_at": "2026-12-29T04:07:05+08:00",
+   "run": "第 85 次"
   },
   {
    "slice": "2009-彰化縣",
@@ -111001,9 +111115,12 @@
    "why": "2026-12-29（第 85 次）有年份，但 CTWANT 沒有明寫死亡，也沒有鄉鎮",
    "key": "lead-8625ab038f#r13",
    "pool": "leads",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:42:57+08:00"
+   "claimed_at": "2026-12-29T03:42:57+08:00",
+   "result": "new_event",
+   "done_at": "2026-12-29T04:07:05+08:00",
+   "run": "第 85 次"
   },
   {
    "slice": "2016-彰化縣",
@@ -111012,9 +111129,12 @@
    "why": "2026-12-29（第 85 次）消防署 2016 年大村鄉只有 2016-08-12 美港路兩人死亡一筆，路名與人數都不同；要找 2015–2017 年大村鄉的火警紀錄比對",
    "key": "lead-86781c7077#r13",
    "pool": "leads",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:42:57+08:00"
+   "claimed_at": "2026-12-29T03:42:57+08:00",
+   "result": "close",
+   "done_at": "2026-12-29T04:07:05+08:00",
+   "run": "第 85 次"
   },
   {
    "slice": "2022-南投縣",
@@ -111023,9 +111143,12 @@
    "why": "2026-12-29（第 85 次）缺死亡年份與死因",
    "key": "lead-4d2b58e19f#r13",
    "pool": "leads",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:42:57+08:00"
+   "claimed_at": "2026-12-29T03:42:57+08:00",
+   "result": "close",
+   "done_at": "2026-12-29T04:07:05+08:00",
+   "run": "第 85 次"
   },
   {
    "slice": "2022-嘉義市",
@@ -111034,9 +111157,12 @@
    "why": "2026-12-29（第 85 次）缺死亡年份與死因",
    "key": "lead-fe62901bfb#r13",
    "pool": "leads",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:42:57+08:00"
+   "claimed_at": "2026-12-29T03:42:57+08:00",
+   "result": "close",
+   "done_at": "2026-12-29T04:07:05+08:00",
+   "run": "第 85 次"
   },
   {
    "slice": "2016-台中市",
@@ -111045,9 +111171,12 @@
    "why": "2026-12-29（第 85 次）聯合報也沒有寫命案年份與死者，頁面沒有刊出日期",
    "key": "lead-12649953a4#r13",
    "pool": "leads",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:42:57+08:00"
+   "claimed_at": "2026-12-29T03:42:57+08:00",
+   "result": "close",
+   "done_at": "2026-12-29T04:07:05+08:00",
+   "run": "第 85 次"
   },
   {
    "slice": "2022-台中市",
@@ -111056,9 +111185,12 @@
    "why": "2026-12-29（第 85 次）只有傳聞，建議不收",
    "key": "lead-ee3630b3ea#r13",
    "pool": "leads",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:42:57+08:00"
+   "claimed_at": "2026-12-29T03:42:57+08:00",
+   "result": "close",
+   "done_at": "2026-12-29T04:07:05+08:00",
+   "run": "第 85 次"
   },
   {
    "slice": "1999-台南市",
@@ -111067,9 +111199,12 @@
    "why": "2026-12-29（第 85 次）有路名與死亡，年份只能換算，另搜 1 次沒有找到當年報導",
    "key": "lead-5bf5d8d6f6#r13",
    "pool": "leads",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:42:57+08:00"
+   "claimed_at": "2026-12-29T03:42:57+08:00",
+   "result": "new_event",
+   "done_at": "2026-12-29T04:07:05+08:00",
+   "run": "第 85 次"
   },
   {
    "slice": "2019-高雄市",
@@ -111078,9 +111213,12 @@
    "why": "2026-12-29（第 85 次）年份只能推估在 2014–2019 年之間",
    "key": "lead-91258619ca#r13",
    "pool": "leads",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:42:57+08:00"
+   "claimed_at": "2026-12-29T03:42:57+08:00",
+   "result": "close",
+   "done_at": "2026-12-29T04:07:05+08:00",
+   "run": "第 85 次"
   },
   {
    "slice": "2023-高雄市",
@@ -111089,9 +111227,12 @@
    "why": "2026-12-29（第 85 次）缺死亡年份",
    "key": "lead-6d1e96fa6b#r13",
    "pool": "leads",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:42:57+08:00"
+   "claimed_at": "2026-12-29T03:42:57+08:00",
+   "result": "close",
+   "done_at": "2026-12-29T04:07:05+08:00",
+   "run": "第 85 次"
   },
   {
    "slice": "2024-台南市",
@@ -111100,9 +111241,12 @@
    "why": "2026-12-29（第 85 次）缺死亡年份與死因",
    "key": "lead-4bd3314acc#r13",
    "pool": "leads",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:42:57+08:00"
+   "claimed_at": "2026-12-29T03:42:57+08:00",
+   "result": "close",
+   "done_at": "2026-12-29T04:07:05+08:00",
+   "run": "第 85 次"
   },
   {
    "slice": "2025-台南市",
@@ -111111,9 +111255,12 @@
    "why": "2026-12-29（第 85 次）缺死亡年份與行政區（三立 2026-10-26 也沒有寫）",
    "key": "lead-6f74c9a535#r13",
    "pool": "leads",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:42:57+08:00"
+   "claimed_at": "2026-12-29T03:42:57+08:00",
+   "result": "close",
+   "done_at": "2026-12-29T04:07:05+08:00",
+   "run": "第 85 次"
   },
   {
    "slice": "2013-高雄市",
@@ -111122,9 +111269,12 @@
    "why": "2026-12-29（第 85 次）報導沒有寫兩人的死亡地點是不是這一戶；可用 2013 年楠梓的命案報導比對",
    "key": "lead-65b1c072cf#r13",
    "pool": "leads",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:42:57+08:00"
+   "claimed_at": "2026-12-29T03:42:57+08:00",
+   "result": "close",
+   "done_at": "2026-12-29T04:07:05+08:00",
+   "run": "第 85 次"
   },
   {
    "slice": "2001-全台",
@@ -111133,9 +111283,12 @@
    "why": "2026-12-29（第 85 次）沒有寫縣市與法院",
    "key": "lead-9fff3a9bab#r13",
    "pool": "leads",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:42:57+08:00"
+   "claimed_at": "2026-12-29T03:42:57+08:00",
+   "result": "close",
+   "done_at": "2026-12-29T04:07:05+08:00",
+   "run": "第 85 次"
   },
   {
    "slice": "2012-台北市",
@@ -111144,9 +111297,12 @@
    "why": "2026-12-29（第 85 次）有路名、年月與死亡，但屬於意外（目前規則不收），要整合者決定",
    "key": "lead-2b059b250e#r13",
    "pool": "leads",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:42:57+08:00"
+   "claimed_at": "2026-12-29T03:42:57+08:00",
+   "result": "close",
+   "done_at": "2026-12-29T04:07:05+08:00",
+   "run": "第 85 次"
   },
   {
    "slice": "2007-高雄市",
@@ -111155,9 +111311,12 @@
    "why": "2026-12-29（第 85 次）年份與地點都有，但頁面沒有刊出日期（約 2024 年 11 月），不能當來源；要有日期的轉載",
    "key": "lead-92af930366#r13",
    "pool": "leads",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:42:57+08:00"
+   "claimed_at": "2026-12-29T03:42:57+08:00",
+   "result": "new_event",
+   "done_at": "2026-12-29T04:07:05+08:00",
+   "run": "第 85 次"
   },
   {
    "slice": "2025-高雄市",
@@ -111166,9 +111325,12 @@
    "why": "2026-12-29（第 85 次）缺死亡年份（房屋 2025 年 5 月時屋齡 1.9 年，約 2023–2025 年）；另搜 1 次沒有找到",
    "key": "lead-434046fa82#r13",
    "pool": "leads",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:42:57+08:00"
+   "claimed_at": "2026-12-29T03:42:57+08:00",
+   "result": "close",
+   "done_at": "2026-12-29T04:07:05+08:00",
+   "run": "第 85 次"
   },
   {
    "slice": "2025-高雄市",
@@ -111177,9 +111339,12 @@
    "why": "2026-12-29（第 85 次）有路名，缺死亡年份",
    "key": "lead-d73e8f35ef#r13",
    "pool": "leads",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:42:57+08:00"
+   "claimed_at": "2026-12-29T03:42:57+08:00",
+   "result": "close",
+   "done_at": "2026-12-29T04:07:05+08:00",
+   "run": "第 85 次"
   },
   {
    "slice": "2018-高雄市",
@@ -111188,9 +111353,12 @@
    "why": "2026-12-29（第 85 次）沒有明寫死亡，地點與年份的寫法也不清楚",
    "key": "lead-b0d5026427#r13",
    "pool": "leads",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:42:57+08:00"
+   "claimed_at": "2026-12-29T03:42:57+08:00",
+   "result": "close",
+   "done_at": "2026-12-29T04:07:05+08:00",
+   "run": "第 85 次"
   },
   {
    "slice": "2025-高雄市",
@@ -111199,9 +111367,12 @@
    "why": "2026-12-29（第 85 次）缺死亡年份，頁面沒有刊出日期",
    "key": "lead-4d077033f5#r13",
    "pool": "leads",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:42:57+08:00"
+   "claimed_at": "2026-12-29T03:42:57+08:00",
+   "result": "close",
+   "done_at": "2026-12-29T04:07:05+08:00",
+   "run": "第 85 次"
   },
   {
    "slice": "2022-高雄市",
@@ -111210,9 +111381,12 @@
    "why": "2026-12-29（第 85 次）缺死亡年份，也沒有確認有人死亡",
    "key": "lead-8824bb1975#r13",
    "pool": "leads",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:42:57+08:00"
+   "claimed_at": "2026-12-29T03:42:57+08:00",
+   "result": "close",
+   "done_at": "2026-12-29T04:07:05+08:00",
+   "run": "第 85 次"
   },
   {
    "slice": "2012-台南市",
@@ -111221,9 +111395,12 @@
    "why": "2026-12-29（第 85 次）ETtoday 寫登記是育樂事業公司的停業建物，不是住宅，建議不收",
    "key": "lead-28e8552d4f#r13",
    "pool": "leads",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:42:57+08:00"
+   "claimed_at": "2026-12-29T03:42:57+08:00",
+   "result": "close",
+   "done_at": "2026-12-29T04:07:05+08:00",
+   "run": "第 85 次"
   },
   {
    "slice": "2024-桃園市",
@@ -111232,9 +111409,12 @@
    "why": "2026-12-29（第 85 次）年份只能粗估，沒有行政區",
    "key": "lead-da88c1c631#r13",
    "pool": "leads",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1229-live",
-   "claimed_at": "2026-12-29T03:42:57+08:00"
+   "claimed_at": "2026-12-29T03:42:57+08:00",
+   "result": "close",
+   "done_at": "2026-12-29T04:07:05+08:00",
+   "run": "第 85 次"
   }
  ]
 }
