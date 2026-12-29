@@ -44,7 +44,12 @@ const inPage = async (PAGES, LINE) => {
 const cmd = (ms, ...a) => new Promise((done) => { let out = '', err = ''; const c = spawn('xcrun', ['simctl', ...a], { stdio: ['ignore', 'pipe', 'pipe'] }), k = setTimeout(() => { c.kill('SIGKILL'); done({ code: -1, out, err: err + `超過 ${ms / 1000} 秒沒有回應` }); }, ms); c.stdout.on('data', (d) => { out += d; }); c.stderr.on('data', (d) => { err += d; }); c.on('error', (e) => { clearTimeout(k); done({ code: -1, out, err: e.message }); }); c.on('close', (code) => { clearTimeout(k); done({ code, out, err }); }); });
 const TYPE = { html: 'text/html; charset=utf-8', js: 'text/javascript', css: 'text/css', woff2: 'font/woff2', webp: 'image/webp', jpg: 'image/jpeg', svg: 'image/svg+xml', json: 'application/json' }, B = 'http://localhost:8821/renovation/', L = 'http://localhost:8822/renovation/', shots = [];
 let last = Date.now(), udid = '', os = '', finish; const done = new Promise((r) => { finish = r; });
-const snap = async (n) => { if (!OUT || !udid) return; mkdirSync(OUT, { recursive: true }); const f = path.join(OUT, `iphone-${n}.png`), r = await cmd(40e3, 'io', udid, 'screenshot', f); if (r.code) console.log('截圖失敗', n, r.err.slice(0, 160)); else shots.push(f); };
+// 主機很慢，畫面會晚好幾秒才更新：和上一張幾乎一樣就等一下再拍
+let prev = null; const small = async (f) => { const { default: sharp } = await import('sharp'); return sharp(f).extract({ left: 0, top: 200, width: 1100, height: 1500 }).resize(44, 60, { fit: 'fill' }).greyscale().raw().toBuffer(); };
+const snap = async (n) => {
+  if (!OUT || !udid) return; mkdirSync(OUT, { recursive: true }); const f = path.join(OUT, `iphone-${n}.png`); await wait(1500);
+  for (let i = 0; i < 8; i++) { const r = await cmd(60e3, 'io', udid, 'screenshot', f); last = Date.now(); if (r.code) { console.log('截圖失敗', n, r.err.slice(0, 160)); continue; } const s = await small(f), d = prev ? s.reduce((a, v, k) => a + Math.abs(v - prev[k]), 0) / s.length : 99; if (d > 3 || i === 7) { prev = s; shots.push(f); if (d <= 3) console.log('畫面沒有更新', n); return; } await wait(3e3); }
+};
 const serve = (root, port) => http.createServer(async (q, r) => {
   const u = new URL(q.url, 'http://x'); last = Date.now();
   if (q.method === 'POST') { let b = ''; for await (const c of q) b += c; const o = JSON.parse(b || '{}'); if (u.pathname === '/__shot') await snap(o.n); else if (o.ua) console.log(o.ua); else if (o.n) ok(o.n, o.c, o.info); r.writeHead(204); r.end(); last = Date.now(); if (o.end) finish('ok'); return; }
