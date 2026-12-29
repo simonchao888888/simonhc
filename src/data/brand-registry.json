@@ -229,7 +229,7 @@
       "canonical_url": "https://simonhc.com/renovation/",
       "logo": "/favicon.svg",
       "cover_image": "/renovation/og.jpg",
-      "status": "coming_soon",
+      "status": "beta",
       "founder": "Simon 哥（Simon Chao）",
       "social_links": [],
       "display_order": 10,
@@ -238,7 +238,7 @@
         "market"
       ],
       "last_verified_at": "2026-12-29",
-      "notes": "B5 建置完成、未公開。發布閘門見 src/data/renovation/site.json；正式發布時 status 改 live。"
+      "notes": "2026-12-29 依 Simon 指示先上線。先標公開測試，只出現在品牌中心；Simon 看過、補上案例後再改 live，進全站上方選單。"
     }
   ],
   "content_routes": [
