@@ -1,0 +1,12 @@
+---
+import L from '../../layouts/RenoLayout.astro'; import { CHECKLIST, url } from '../../lib/renovation'; let n = 0; const total = CHECKLIST.reduce((a, c) => a + c[1].length, 0);
+---
+<L title="老屋動工前檢查表" nav="guide" description="老屋翻新動工前要確認的 20 件事：屋況、產權、許可、預算、合約。可以線上打勾、列印或複製，不用留資料。" crumbs={[['屋主指南', url('guide/')], ['動工前檢查表', url('guide/checklist/')]]}>
+  <section class="ph w"><h1>動工前檢查表</h1><p class="lead">簽約前，這 {total} 件事都確認過了嗎？</p><p class="fine noprint">打勾的記錄只存在這台裝置，不會傳出去。</p></section>
+  <form class="w ckl" id="ckl"><div class="prog noprint" role="status"><b id="ck-n">0</b> ／ {total} 項完成<i><i id="ck-b"></i></i></div>
+    <div class="cols">{CHECKLIST.map(([t, items]) => <fieldset><legend>{t}</legend>{items.map(([a, b]) => { const id = `ck-${++n}`; return <label class="ckb" for={id}><input type="checkbox" id={id} /><span>{a}<small>{b}</small></span></label>; })}</fieldset>)}</div>
+    <p class="acts noprint"><button class="btn" type="button" id="print">列印或存成 PDF</button><button class="btn line" type="button" id="ck-copy">複製還沒完成的</button><button class="btn line" type="button" id="ck-reset">全部取消</button></p><textarea id="ctext" hidden readonly rows="8" aria-label="還沒完成的項目"></textarea>
+    <p class="fine">這份清單幫你整理該問的問題，不能代替技師、建築師、地政士或律師的判斷。</p></form>
+  <section class="sec sand noprint"><div class="w"><h2>不確定怎麼做的項目</h2><div class="acts"><a class="btn line" href={url('guide/repair-order/')}>屋況怎麼看</a><a class="btn line" href={url('guide/inherited-house/')}>產權怎麼處理</a><a class="btn line" href={url('guide/renovation-permit/')}>要不要申請許可</a><a class="btn line" href={url('assessment/#calc')}>預算怎麼算</a><a class="btn line" href={url('guide/contract/')}>合約怎麼簽</a></div></div></section>
+</L>
+<script>import '../../scripts/reno/checklist.js';</script>

@@ -1,0 +1,5 @@
+---
+import { soft } from '../../lib/renovation';
+const { items } = Astro.props as any;
+---
+<div class="faq">{items.map(([q, a]: string[]) => <details><summary set:html={soft(q)} /><p>{a}</p></details>)}</div>

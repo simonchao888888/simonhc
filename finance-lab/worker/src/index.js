@@ -5,6 +5,7 @@ import { STATEMENTS, SCHEMA_VERSION } from './schema.js';
 import { pipelinePlan, dispatchPipeline } from './scheduler.js';
 import { renewalApi, renewalAdmin } from './renewal.js';
 import { interiorApi } from './interior.js';
+import { renovationApi, renovationAdmin, renovationPurge } from './renovation.js';
 import { crmApi, crmAdmin, cors, welcomeTick, weeklyTick, handleCrmEvent, crmMaintenance } from './crm.js';
 
 const CONSENT_VERSION = '2026-12-08';
@@ -346,6 +347,7 @@ async function admin(req, env, path) {
   const day = new Date(Date.now() - 24 * 3600e3).toISOString();
   if (path.startsWith('crm/')) return crmAdmin(req, env, path.slice(4), user);
   if (path.startsWith('renewal/')) return renewalAdmin(req, env, path.slice(8), user, audit);
+  if (path.startsWith('renovation/')) return renovationAdmin(req, env, path.slice(11), user, audit);
   if (path === 'stats') {
     const one = async (sql, ...a) => Object.values((await q(sql, ...a).first()) || { n: 0 })[0] || 0;
     const [active, pending, today, unsub, req30, conf30] = await Promise.all([
@@ -523,6 +525,7 @@ async function scheduled(event, env) {
     await env.DB.prepare('DELETE FROM crm_tokens WHERE expires_at < ?').bind(new Date(Date.now() - 7 * 864e5).toISOString()).run();
     // 清理過期 token 與舊寄件匣
     await env.DB.prepare('DELETE FROM confirmation_tokens WHERE expires_at < ?').bind(new Date(Date.now() - 7 * 864e5).toISOString()).run();
+    await renovationPurge(env).catch((e) => console.error('renovation purge', e && e.message));
   }
 }
 
@@ -563,7 +566,12 @@ async function api(req, env, p) {
     await ensureSchema(env);
     return cors(req, env, hasKeys(env) ? await renewalApi(req, env, p) : L.json({ ok: false, code: 'not_ready', error: '名單服務尚未完成設定，暫時無法送出。' }, 503));
   }
-  if (p.startsWith('/api/admin/crm/') || p.startsWith('/api/admin/renewal/')) { // 行銷儀表板在 simonhc.com：只開放 CORS，權限仍由 Bearer token 控制
+  if (p.startsWith('/api/renovation/')) { // 老屋價值再造（前端在 simonhc.com/renovation/）
+    if (req.method === 'OPTIONS') return cors(req, env, new Response(null, { status: 204 }));
+    await ensureSchema(env);
+    return cors(req, env, hasKeys(env) ? await renovationApi(req, env, p, audit) : L.json({ ok: false, code: 'not_ready', error: '名單服務尚未完成設定，暫時無法送出。' }, 503));
+  }
+  if (p.startsWith('/api/admin/crm/') || p.startsWith('/api/admin/renewal/') || p.startsWith('/api/admin/renovation/')) { // 行銷儀表板在 simonhc.com：只開放 CORS，權限仍由 Bearer token 控制
     if (req.method === 'OPTIONS') return cors(req, env, new Response(null, { status: 204 }));
     await ensureSchema(env);
     return cors(req, env, hasKeys(env) ? await admin(req, env, p.slice('/api/admin/'.length)) : notReady(env, p));

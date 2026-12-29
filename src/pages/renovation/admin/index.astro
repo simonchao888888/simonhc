@@ -1,0 +1,8 @@
+---
+import L from '../../../layouts/RenoLayout.astro';
+---
+<L title="管理後台" description="老屋價值再造管理後台" admin>
+  <div class="w adm" id="adm"><form id="login"><h1>管理後台</h1><p>使用 Simon HC 後台密碼登入。密碼只留在這個分頁，關閉就登出。</p><label for="tok"><span>後台密碼</span><input id="tok" type="password" autocomplete="current-password" /></label><p class="er" id="lerr" role="alert"></p><button class="btn">登入</button></form>
+  <div id="app" hidden><div class="abar"><h1>管理後台</h1><div class="tabs" role="group" aria-label="管理項目"><button type="button" data-t="leads" aria-pressed="true">名單</button><button type="button" data-t="cases" aria-pressed="false">案例</button><button type="button" data-t="funnel" aria-pressed="false">漏斗</button><button type="button" data-t="audit" aria-pressed="false">稽核</button></div><button type="button" class="btn line" id="logout">登出</button></div><p class="msg" id="amsg" role="status" hidden></p><div id="view"></div></div></div>
+</L>
+<script>import '../../../scripts/reno/admin.js';</script>

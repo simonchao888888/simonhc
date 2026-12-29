@@ -1,0 +1,31 @@
+---
+import L from '../../layouts/RenoLayout.astro';
+import Pic from './Pic.astro'; import Strategy from './Strategy.astro'; import Sample from './SampleCompare.astro'; import Compare from './Compare.astro'; import CaseCard from './CaseCard.astro'; import Faq from './Faq.astro'; import Vacancy from './Vacancy.astro'; import CheckCard from './CheckCard.astro';
+import { url, site, cases, staging, STEPS, GUIDES, FAQ, WORRIES, NOT_YET, NOTES, talk, caseNums, soft, caseNav } from '../../lib/renovation';
+import { founder } from '../../lib/founder';
+const h = site.hero, hc = cases.find((c) => c.slug === h.case), rest = cases.filter((c) => c !== hc), top = rest[0], showCase = !!top || (staging && !hc), NOW = [['empty', '空著'], ['rented', '出租中'], ['living', '自己住'], ['inherited', '剛繼承或剛買']];
+const ld = [{ '@context': 'https://schema.org', '@type': 'WebPage', name: 'Simon 老屋價值再造', url: 'https://simonhc.com/renovation/', inLanguage: 'zh-Hant-TW', about: '新竹老屋資產活化與翻新評估', isPartOf: { '@type': 'WebSite', name: 'Simon HC', url: 'https://simonhc.com/' } }];
+---
+<L title="新竹老屋該留、該租、該改還是該賣" description="新竹縣市老屋資產活化：回答 6 題，知道該先處理什麼，再比較維持現況、出租、翻新與出售。不用註冊，也不用留電話。" jsonld={ld}>
+  <section class="hero"><div class="hero-t"><h1>讓老房子，<br />重新值得。</h1><p class="lead">新竹老屋該留、該租、該改，還是該賣？<br />回答 6 題，先知道第一步該做什麼。</p><div class="acts"><a class="btn" href={url('assessment/')}>免費資產初步健檢</a>{caseNav ? <a class="btn line" href={url('projects/')}>看真實改造</a> : <a class="btn line" href={url('services/')}>看五種做法</a>}</div>
+    <div class="now"><span id="now-l">房子現在的狀況是</span><div role="group" aria-labelledby="now-l">{NOW.map(([k, t]) => <a href={url(`assessment/#${k}`)}>{t}</a>)}</div></div><p class="fine">不用註冊，也不用留電話。</p></div>
+    {h.src && h.before ? <div class="hero-p hero-c"><Compare before={h.before} after={h} sizes="(max-width: 900px) 100vw, 58vw" eager />{hc && <a class="hero-l" href={url(`projects/${hc.slug}/`)}>看這間怎麼改的{hc.draft && <span class="dft">草稿</span>}</a>}</div> : h.src ? <figure class="pic hero-p"><img src={`${h.src}-1280.webp`} srcset={[640, 1280, 1920].map((s) => `${h.src}-${s}.webp ${s}w`).join(', ')} sizes="(max-width: 900px) 100vw, 58vw" width={h.w} height={h.h} alt={h.alt} fetchpriority="high" />{h.credit && <figcaption>{h.credit}</figcaption>}</figure> : <Pic k="apartment" cls="hero-p" eager sizes="(max-width: 900px) 100vw, 58vw" note={staging ? '新竹市的老公寓，示意照片。正式版換成你的完工照' : '新竹市的老公寓。情境照片，不是本站案例'} />}
+  </section>
+  <section class="facts" aria-label="Simon 的實戰經驗"><dl class="w"><div><dt>2010 年</dt><dd>開始投資房地產，2025 年起全職</dd></div><div><dt>250 間以上</dt><dd>房屋買賣的實際經手數，不是翻新件數</dd></div><div><dt>17 年</dt><dd>科技產業專案業務經驗</dd></div></dl></section>
+  <section class="sec w"><h2>動工前，屋主最怕的四件事</h2><div class="worry">{WORRIES.map(([t, d, u, a]) => <div><h3 set:html={`「${soft(t)}」`} /><p>{d}</p><p><a class="more" href={url(u)}>{a}</a></p></div>)}</div></section>
+  <Vacancy />
+  {showCase && <section class="sec sand"><div class="w duo wide-l">
+    {top ? <Compare before={top.before_images[0]} after={top.after_images[0]} /> : <Sample />}
+    <div><h2>同一間房子，前後一起看</h2>{top ? <><h3 set:html={soft(top.title)} /><p>{top.goal}</p>{caseNums(top).length > 0 && <dl class="kv">{caseNums(top).map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}<p class="acts"><a class="btn" href={url(`projects/${top.slug}/`)}>看工項與結果</a></p></> : <><p>拖曳圖片，看改造前後的差別。每個案例都會寫清楚原本的屋況、做了哪些工項、投入多少，以及租金或售價的變化。</p>{staging && <p class="tbd">待確認：這張是版型示範的線稿，不是案例。需要至少 3 件真實案例</p>}</>}<p><a class="more" href={url('projects/')}>看所有案例</a></p></div>
+  </div>{rest.length > 1 && <div class="w cards">{rest.slice(1, 4).map((c) => <CaseCard c={c} />)}</div>}</section>}
+  <section id="notes" class={`sec${showCase ? '' : ' sand'}`}><div class="w"><div class="hd"><h2>Simon 的現場筆記</h2><p>都是他自己處理過的房子，摘自公開貼文，可以點回原文。</p></div><div class="notes">{NOTES.map((x) => <article><p class="nt"><span>{x.tag}</span><time datetime={x.date}>{x.date.replace(/^(\d+)-0?(\d+)-.*/, '$1 年 $2 月')}</time></p><h3 set:html={soft(x.title)} /><p>{x.text}</p><p class="take">{x.take}</p><p><a class="more" href={x.href} aria-label={`看原文：${x.title}`}>看原文</a></p></article>)}</div></div></section>
+  <section class={`sec w${showCase ? ' sec-t' : ''}`}><div class="hd"><h2>一間房子，五種做法</h2><p>翻新不是唯一的答案，先不動也可以是最好的決定。</p></div><Strategy /></section>
+  <Pic k="rooftops" cls="band" note="新竹市東區。前面是還在住人的老屋，後面是新大樓" />
+  <section class="sec w duo top notyet"><div><h2>這五種情況，先不要急著翻新</h2><p class="lead">不是每一間老屋都值得花大錢。</p><p>不確定自己是哪一種，可以先回答 6 題。</p><p class="acts"><a class="btn" href={url('assessment/')}>開始快速健檢</a></p></div><dl>{NOT_YET.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}</dl></section>
+  <section class="sec sand"><div class="w"><div class="hd"><h2>不做最貴的，做最適合的</h2><p>簽約之前，任何一步覺得不適合都可以停。</p></div><ol class="flow">{STEPS.map(([t, d, g]) => <li><h3>{t}</h3><p>{d}</p><p class="get"><b>你會拿到</b>{g}</p></li>)}</ol>
+    <div class="links"><h3>也可以搭配這些免費工具</h3><p><a href="/interior/">智慧空間設計</a>：上傳平面圖，試排格局和裝修預算。</p><p><a href="https://market.simonhc.com/">台灣房價資料庫</a>：查同區成交，再回來填售價。</p><p><a href="/old-house/">老屋再生研究所</a>：都更、危老和補助的研究資料。</p></div></div></section>
+  <section class="sec w duo who"><img src="/founder.jpg" width="800" height="960" alt="Simon 哥形象照" loading="lazy" /><div><h2>我是 Simon 哥</h2><blockquote>{founder.tagline}</blockquote><p>土生土長的新竹人，從科技業走到全職房地產投資。看屋、議價、翻修、出租到出售，每一個環節都親手做過。</p><p>老屋的價值不只看市場價格，也看你怎麼使用它。</p><p><a class="more" href={url('founder/')}>看完整經歷</a></p></div></section>
+  <section class="sec sand"><div class="w duo top"><CheckCard /><div><h2>屋主指南</h2><ul class="glist">{GUIDES.map((g) => <li><a href={url(`guide/${g.slug}/`)}><h3 set:html={soft(g.title)} /><p>{g.lead}</p></a></li>)}</ul></div></div></section>
+  <section class="sec w duo top"><h2>常見的問題</h2><div><Faq items={FAQ.slice(0, 6)} /><p class="acts"><a class="more" href={url('guide/#faq')}>看全部問題</a></p></div></section>
+  <section class="sec green end"><div class="w"><h2>你的老房子，下一步是什麼？</h2><p>先回答 6 題，還是有疑問，再跟我們說。</p><div class="acts"><a class="btn pale" href={url('assessment/')}>免費初步健檢</a><a class="btn ghost" href={talk.href} data-ev="consult_click">{talk.label}</a></div></div></section>
+</L>

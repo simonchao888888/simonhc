@@ -1,0 +1,12 @@
+---
+import L from '../../layouts/RenoLayout.astro'; import { url, BOOK } from '../../lib/renovation'; import { founder as f } from '../../lib/founder'; import { social } from '../../lib/brands';
+const F = f as any, intro = F.intro.filter((_: string, i: number) => i < 2);
+const LINE = [['2010', '開始投資房地產'], ['2021', '共同出版《22K輕鬆買房致富實戰寶典》'], ['2025', '全職投資房地產'], ['現在', '經手房屋買賣 250 間以上']];
+const ld = [{ '@context': 'https://schema.org', '@type': 'ProfilePage', mainEntity: { '@type': 'Person', name: 'Simon Chao', alternateName: 'Simon 哥', image: 'https://simonhc.com/founder.jpg', url: 'https://simonhc.com/brands/founder/', sameAs: [social.facebook, social.youtube, social.instagram] } }];
+---
+<L title="創辦人 Simon 哥" nav="founder" description="Simon 哥，2010 年開始投資房地產，2025 年起全職，經手房屋買賣 250 間以上，曾在科技業擔任專案業務 17 年。" crumbs={[['關於 Simon', url('founder/')]]} jsonld={ld}>
+  <section class="w duo who ph"><img src="/founder.jpg" width="800" height="960" alt="Simon 哥形象照" fetchpriority="high" /><div><h1>Simon 哥</h1><blockquote>{F.tagline}</blockquote>{intro.map((p: string) => <p>{p}</p>)}</div></section>
+  <ol class="w tl">{LINE.map(([y, t]) => <li><b>{y}</b><span>{t}</span></li>)}</ol>
+  <section class="sec sand"><div class="w duo top"><div><h2>為什麼做老屋</h2><p>很多屋主第一個問的是「裝潢要多少錢」。我會先問：這間房子，你打算怎麼用？</p><p>同樣花 80 萬，拿來出租和拿來出售，該做的項目不一樣。有時候算完，最好的決定是先不要動。</p><h2>我怎麼看一間老屋</h2><ol class="steps"><li><h3>先算風險</h3><p>漏水、結構、增建、貸款和空租，先看最壞會怎樣。</p></li><li><h3>再看價差</h3><p>不只看開價，也看樓層、車位、屋況和翻修成本。</p></li><li><h3>最後想退場</h3><p>買之前就先想好，之後要租、要賣還是要留。</p></li></ol></div>
+    <div><h2>經歷</h2><ul class="ck">{F.credentials.map((c: string) => <li>{c}</li>)}</ul><p class="fine">250 間是房屋買賣的經手數，不是翻新件數。翻新案例會另外公開，並標明是自有投資或客戶委託。</p><h2>書裡寫過的案例</h2><p>2021 年和傅曉霖合著的<a href={BOOK.href}>《{BOOK.title}》</a>，{BOOK.text}</p><p class="acts"><a class="btn line" href={social.facebook} rel="me noopener">Facebook</a><a class="btn line" href={social.youtube} rel="me noopener">YouTube</a></p></div></div></section>
+</L>

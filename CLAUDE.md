@@ -37,6 +37,10 @@
 - 諮詢表單 `b75/lead.js` → 中央服務 `finance-lab/worker/src/interior.js`（/api/interior/*，名單存 `renewal_leads`、`lead_type='interior'`，後台與老屋共用）。不收平面圖檔與任何試算金額；設計摘要要使用者勾選才送。要收圖檔前必須先問 Simon 保存方式。
 - 真實案例在 `b75/real.js`，資料沒補齊（含屋主同意）前不會出現在首頁，不可用 3D 圖冒充完工照。室內設計有更新時 `interior-postdeploy.yml` 會實測正式站（`tests/interior-b65/live.cjs`）。
 
+## 老屋價值再造（/renovation/）
+- 說明 `docs/renovation/README.md`。2026-12-29 依 Simon 指示先上線：首圖、案例、指南核對還沒完成，在 `site.json` 用 `waived` 記錄，前台照實標示。**不可自行把沒完成的閘門改成 `ok`**；要公開案例、人物或翻新照片、合作業者，或改服務條件，先經 Simon 同意。
+- 公式只改 `src/lib/reno-calc.mjs`，健檢規則只改 `src/lib/reno-check.mjs`；老屋主題只留這一站（原「老屋再造」已併入）；repo 是公開的，案例草稿、佐證、原始照片不可放進來（放 repo 外，用 `RENO_DRAFT` 預覽）。
+
 ## 不可違反
 - 不捏造案例、收益、報酬率；未知寫 null／未揭露，不填 0。企業財報不能冒充個人案例；海外報酬不能冒充台灣報酬。
 - 年化票息不是預期報酬；FCN 等非保本結構型商品不得稱保本。

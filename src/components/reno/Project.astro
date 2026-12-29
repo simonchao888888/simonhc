@@ -1,0 +1,25 @@
+---
+import L from '../../layouts/RenoLayout.astro'; import Compare from './Compare.astro'; import Sample from './SampleCompare.astro';
+import { url, caseNums, soft } from '../../lib/renovation';
+const { d } = Astro.props as any, S = !!d.sample, T = !!d.draft, wait = '待補', has = (v: any) => v !== undefined && v !== null && v !== '';
+const n = (v: number) => v.toLocaleString('en-US'), ym = (t: string) => t.replace(/^(\d{4})-0?(\d+)$/, '$1 年 $2 月');
+const facts = S ? [['分類', '自住、出租、出售或重建'], ['案件角色', '自有投資或客戶委託'], ['地點', '只寫到行政區'], ['屋齡與坪數', '改造當時的屋齡、權狀坪數'], ['施工時間', '開工到完工的年月']]
+  : [['分類', d.category], ['案件角色', d.project_role], ['地點', d.district], ['類型', d.building_type], ['改造時屋齡', has(d.age_at_renovation) && `${d.age_at_renovation} 年`], ['坪數', has(d.area_ping) && `${d.area_ping} 坪`], ['施工時間', d.renovated_from && d.renovated_to && `${ym(d.renovated_from)}到 ${ym(d.renovated_to)}`]].map(([k, v]) => [k, v || (T && wait)]).filter((x) => x[1]);
+const res = S ? [] : [['改造前月租', has(d.rent_before) && `${n(d.rent_before)} 元`], ['改造後月租', has(d.rent_after) && `${n(d.rent_after)} 元`], ['成交價', has(d.sale_price) && `${n(d.sale_price)} 萬元`]].filter((x) => x[1]);
+const nums = S ? [['投入', '待提供'], ['改造前月租', '待提供'], ['改造後月租', '待提供'], ['施工時間', '待提供']] : T ? ['投入', '月租', '成交價'].map((k) => caseNums(d).find((x) => x[0] === k) || [k, wait]) : caseNums(d);
+const cost = d.itemized_cost || [], sum = cost.reduce((a: number, q: any) => a + q.amount, 0), gal = S ? [] : [...d.before_images.slice(1).map((x: any) => ['改造前', x]), ...d.after_images.slice(1).map((x: any) => ['改造後', x])];
+---
+<L title={d.title} nav="projects" description={S ? '案例內頁版型示範，不是真實案例。' : `${d.district}${d.building_type}：${d.goal}`.slice(0, 110)} crumbs={[['改造案例', url('projects/')], [d.title, url(`projects/${S ? 'sample' : d.slug}/`)]]} og={S ? undefined : `${d.after_images[0].src}-1280.jpg`}>
+  <article data-view={S ? undefined : 'view_project'}>
+    <header class="ph w"><h1 set:html={soft(d.title)} />{S ? <p class="tbd">待確認：這是版型示範，不是案例。以下說明每一格會放什麼</p> : <><p class="lead">{d.goal}</p>{T && <p class="tbd">草稿：{d.draft}</p>}</>}</header>
+    <div class="w">{S ? <Sample /> : <Compare before={d.before_images[0]} after={d.after_images[0]} sizes="(max-width: 1320px) 100vw, 1240px" />}</div>
+    {nums.length > 0 && <dl class="w nums">{nums.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}
+    <div class="w duo top sec0"><div><h2>做了什麼</h2><p class="pre">{S ? '寫原本的屋況、為什麼選這個做法、做了哪些工項，以及哪些決定沒有做。' : d.work_scope}</p>
+      {(cost.length > 0 || S) && <><h2>花了多少</h2>{S ? <p>列出每個工項的實際金額和總額。沒有核對過的金額不會顯示。</p> : <table class="tb"><thead><tr><th scope="col">工項</th><th scope="col">金額（元）</th></tr></thead><tbody>{cost.map((q: any) => <tr><td>{q.item}</td><td>{n(q.amount)}</td></tr>)}<tr class="sum"><td>列出項目合計</td><td>{n(sum)}</td></tr></tbody></table>}</>}
+      {(res.length > 0 || S) && <><h2>結果</h2>{S ? <p>改造前後的月租或成交價，並附上日期和計算口徑。</p> : <><dl class="kv">{res.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl><p class="fine">資料日期：{ym(d.result_date)}。口徑：{d.result_basis}。單一案例的結果，不代表其他房子也會一樣。</p></>}</>}
+      {d.notes && <p class="pre">{d.notes}</p>}</div>
+      <aside class="box"><h2>基本資料</h2><dl class="kv">{facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl></aside></div>
+    {gal.length > 0 && <div class="w cards mix">{gal.map(([t, x]: any) => <figure class="pic"><img src={`${x.src}-1280.webp`} srcset={`${x.src}-640.webp 640w, ${x.src}-1280.webp 1280w`} sizes="(max-width: 700px) 100vw, 600px" width={x.w} height={x.h} alt={x.alt} loading="lazy" /><figcaption>{t}：{x.alt}</figcaption></figure>)}</div>}
+    <section class="sec w cta"><h2>你的房子適合怎麼做？</h2><div class="acts"><a class="btn" href={url('assessment/')}>先做初步健檢</a><a class="btn line" href={url('contact/')} data-ev="consult_click">聯絡諮詢</a></div></section>
+  </article>
+</L>

@@ -1,0 +1,26 @@
+---
+import L from '../../layouts/RenoLayout.astro'; import Tbd from './Tbd.astro'; import { url, options as O, site, api, staging, line } from '../../lib/renovation'; import { social } from '../../lib/brands';
+---
+<L title="聯絡諮詢" nav="contact" description="新竹老屋諮詢：留下稱呼、一種聯絡方式、地區和目前的想法就好。不需要門牌、權狀或平面圖。" crumbs={[['聯絡諮詢', url('contact/')]]}>
+  <section class="ph w"><h1>說說你的房子</h1><p class="lead">必填只有四項。不用給門牌、權狀或平面圖。</p></section>
+  <div class="w duo top contact"><div>
+    <div class="msg warn" id="closed" hidden={!staging}><b>{api ? '正在確認表單是否開放收件' : '預覽版的表單沒有連線'}</b><p>{api ? '' : '可以試填看看流程，但送出後不會有人收到。'}</p></div>
+    {line && <div class="box"><h2>最快的方式：加 LINE</h2><p>加入後，說房子在哪一區、現在的狀況就好。請不要傳身分證、權狀或門牌。</p><p><a class="btn" href={line} data-ev="consult_click">加 LINE 問 Simon</a></p>{site.line_id && <p class="fine">用電腦看的話，也可以在 LINE 搜尋 ID：{site.line_id}</p>}<p class="fine">不想用 LINE，可以填下面的表單。</p></div>}
+    <div class="msg ok" id="pre" hidden><b>已帶入你的健檢回答</b><p>送出前都可以改。</p><button type="button" class="more" id="pre-x">清除帶入的內容</button></div>
+    <form id="lead" novalidate>
+      <fieldset><legend>目前的想法 <i>必填</i></legend><div class="rad">{Object.entries(O.intents).map(([k, v]) => <label><input type="radio" name="intent" value={k} /><span>{v}</span></label>)}</div><p class="er" data-e="intent"></p></fieldset>
+      <div class="fg"><label for="l-name"><span>怎麼稱呼你 <i>必填</i></span><input id="l-name" name="name" autocomplete="name" maxlength="40" /><small class="er" data-e="name"></small></label>
+      <label for="l-district"><span>房子在哪一區 <i>必填</i></span><select id="l-district" name="district"><option value="">請選擇</option>{O.districts.map((d: string) => <option>{d}</option>)}</select><small class="er" data-e="district"></small></label>
+      <label for="l-kind"><span>怎麼聯絡你 <i>必填</i></span><select id="l-kind" name="kind"><option value="phone">手機</option><option value="line">LINE ID</option><option value="email">Email</option></select></label>
+      <label for="l-value"><span id="l-vl">手機號碼 <i>必填</i></span><input id="l-value" name="value" type="tel" inputmode="tel" autocomplete="tel" maxlength="254" /><small class="er" data-e="contact"></small></label></div>
+      <details><summary>多說一點（選填）</summary><div class="fg"><label for="l-type"><span>房屋類型</span><select id="l-type" name="building_type"><option value="">不填</option>{O.types.map((d: string) => <option>{d}</option>)}</select></label><label for="l-cond"><span>屋況</span><select id="l-cond" name="condition"><option value="">不填</option>{O.conditions.map((d: string) => <option>{d}</option>)}</select></label><label for="l-budget"><span>預算區間</span><select id="l-budget" name="budget"><option value="">還不確定</option>{O.budgets.map((d: string) => <option>{d}</option>)}</select></label></div><label for="l-msg"><span>想補充的事</span><textarea id="l-msg" name="message" rows="4" maxlength="800"></textarea><small class="er" data-e="message"></small></label></details>
+      <label class="ckb"><input type="checkbox" name="consent" /><span>我已看過<a href={url('privacy/')}>個資告知</a>，同意 Simon HC 用這些資料聯絡我、處理這次諮詢。</span></label><p class="er" data-e="consent"></p>
+      <input class="sr" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <div class="msg" id="msg" role="alert" hidden></div><button class="btn" type="submit">送出諮詢</button>
+    </form>
+    <section id="done" class="msg ok" tabindex="-1" hidden></section>
+    <details class="mine"><summary>查詢或刪除我送出的資料</summary><form id="mine" novalidate class="fg"><label for="m-id"><span>編號</span><input id="m-id" name="id" placeholder="SR-" maxlength="20" autocomplete="off" /></label><label for="m-key"><span>查詢碼</span><input id="m-key" name="key" maxlength="40" autocomplete="off" /></label><p class="acts"><button class="btn line" type="submit" value="look">查詢</button><button class="btn line" type="submit" value="delete">刪除資料</button></p><p role="status" id="mout"></p></form></details>
+  </div><aside><div class="box"><h2>其他聯絡方式</h2><p>Email：<a href={`mailto:${social.email}`}>{social.email}</a></p><p>Facebook：<a href={social.facebook}>Simon Chao 粉絲專頁</a></p></div>
+    <div class="box"><h2>送出之後</h2><ol><li>你會拿到編號和查詢碼，可以隨時查詢或刪除。</li><li>我們看過內容後聯絡你。回覆時間：<Tbd v={site.service.reply} gate="service" need="多久回覆" />。</li><li>需要場勘或付費評估時，會先說明費用，你同意才安排。</li></ol></div></aside></div>
+</L>
+<script>import '../../scripts/reno/contact.js';</script>
