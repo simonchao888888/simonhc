@@ -1,19 +1,5 @@
 [
  {
-  "at": "2026-12-22T11:56:50+08:00",
-  "stage": "precheck",
-  "day": "2026-12-22",
-  "ok": true,
-  "results": {
-   "precheck": {
-    "at": "2026-12-22T11:56:50+08:00",
-    "ok": true,
-    "errors": [],
-    "links": 9
-   }
-  }
- },
- {
   "at": "2026-12-22T12:31:38+08:00",
   "stage": "health",
   "day": "2026-12-22",
@@ -5158,6 +5144,58 @@
      "tech": 1
     },
     "changed": false
+   }
+  }
+ },
+ {
+  "at": "2026-12-30T05:02:01+08:00",
+  "stage": "all",
+  "day": "2026-12-30",
+  "ok": true,
+  "results": {
+   "indicators": {
+    "ok": 23,
+    "bad": 0
+   },
+   "events": {
+    "green": 0,
+    "yellow": 0,
+    "red": 0,
+    "ai": 0,
+    "backfill": 0
+   },
+   "calendar": {
+    "pending": 0,
+    "added": 0
+   },
+   "media": {
+    "events": 108,
+    "themes": {
+     "banking": 24,
+     "policy": 69,
+     "realestate": 3,
+     "insurance": 2,
+     "bonds": 3,
+     "stocks": 6,
+     "tech": 1
+    },
+    "changed": false
+   },
+   "newsletter": {
+    "number": 19,
+    "mode": "knowledge_feature",
+    "subject": "Simon 金融早報 第 19 期｜今日知識專題：房屋貸款基礎：成數、年限、寬限期、攤還方式與利率組成一次看懂"
+   },
+   "precheck": {
+    "at": "2026-12-30T05:01:39+08:00",
+    "ok": true,
+    "errors": [],
+    "links": 9
+   },
+   "probe": {
+    "9158": "ok",
+    "6019": "ok",
+    "6549": "ok"
    }
   }
  }
