@@ -1,0 +1,4 @@
+---
+import Shot from './Shot.astro'; import Slip from './Slip.astro'; import { WORRIES, url, soft } from '../../../lib/renovation'; const { tone } = Astro.props as any;
+---
+<section class={`sec ${tone}`} id="worries"><div class="w"><div class="hd2"><h2>動工前，屋主最怕的四件事</h2></div><div class="wr swipe" tabindex="0" role="group" aria-label="屋主的四個擔心，可以左右滑動">{WORRIES.map((x, i) => <article><div class={`wr-p${/^iso/.test(x.k) ? ' iso' : ''}`}><Shot slot={`worry-${i + 1}`} k={x.k} sizes="(max-width: 900px) 82vw, 640px" /><Slip v={x.slip} /></div><h3 set:html={`「${soft(x.t)}」`} /><p>{x.d}</p><p><a class="more" href={url(x.u)}>{x.a}</a></p></article>)}</div></div></section>

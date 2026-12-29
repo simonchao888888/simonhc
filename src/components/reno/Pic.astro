@@ -1,6 +1,0 @@
----
-import { PHOTO } from '../../lib/renovation';
-const { k, sizes = '100vw', eager = false, note = '情境照片，非本品牌案例', cls = '' } = Astro.props as any;
-const p = PHOTO[k];
----
-<figure class={`pic ${cls}`}><img src={`${p.base}-960.webp`} srcset={p.sizes.map((s: number) => `${p.base}-${s}.webp ${s}w`).join(', ')} sizes={sizes} width={p.w} height={p.h} alt={p.alt} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} decoding="async" />{note && <figcaption>{note}</figcaption>}</figure>

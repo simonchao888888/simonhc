@@ -1,0 +1,11 @@
+---
+// 合作流程：每一步放屋主會拿到的東西的樣子（示意表單，不是真實文件）
+import { STEPS } from '../../../lib/renovation'; const { tone } = Astro.props as any;
+const V = [
+  '<b>房子現在是</b><span class="o on">空著</span><span class="o">出租中</span><span class="o">自己住</span>',
+  '<b>放在一起比</b><span class="b" style="--w:46%">先不動</span><span class="b" style="--w:68%">出租</span><span class="b on" style="--w:88%">翻新</span><span class="b" style="--w:58%">出售</span>',
+  '<b>合約寫清楚</b><span class="c">範圍和單價</span><span class="c">付款進度</span><span class="c">追加要簽名</span><span class="c">保固</span><em>簽名</em>',
+  '<b>完工後對照</b><span class="t"><i>當初估算</i><i>實際花費</i></span><span class="l"></span><span class="l"></span><span class="l"></span>',
+];
+---
+<section class={`sec ${tone}`} id="flow"><div class="w"><div class="hd2"><div><h2>不做最貴的，做最適合的</h2><p>簽約之前，任何一步覺得不適合都可以停。</p></div></div><ol class="flow">{STEPS.map(([t, d, g], i) => <li><div class="fl-p" aria-hidden="true"><div class="fm" set:html={V[i]} /></div><h3>{t}</h3><p>{d}</p><p class="get"><b>你會拿到</b>{g}</p></li>)}</ol></div></section>

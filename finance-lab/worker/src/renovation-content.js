@@ -22,6 +22,10 @@ export { link as socialLink };
 const META = 'id, owner, kind, room, alt, sort, w, h, bytes';
 const pub = (r) => ({ id: r.id, kind: r.kind, room: r.room, alt: r.alt, w: r.w, h: r.h });
 export async function photosOf(env, owner, thumbs = false) { return (await env.DB.prepare(`SELECT ${META}${thumbs ? ', sm' : ''} FROM renovation_photos WHERE owner=? ORDER BY sort, created_at`).bind(owner).all()).results; }
+/** 一次讀出所有照片的資料（不含圖），依歸屬分組；避免每個案例各查一次，超過免費方案一次請求 50 次查詢的上限 */
+export async function photoMap(env) { const m = new Map(); for (const r of (await env.DB.prepare(`SELECT ${META} FROM renovation_photos ORDER BY sort, created_at`).all()).results) m.set(r.owner, [...(m.get(r.owner) || []), r]); return m; }
+/** 只替指定的照片補上縮圖 */
+export async function addThumbs(env, list) { for (let i = 0; i < list.length; i += 90) { const part = list.slice(i, i + 90), got = new Map((await env.DB.prepare(`SELECT id, sm FROM renovation_photos WHERE id IN (${part.map(() => '?').join(',')})`).bind(...part.map((p) => p.id)).all()).results.map((r) => [r.id, r.sm])); for (const p of part) p.sm = got.get(p.id); } }
 /** 同一個空間同時有改造前和完工後，才能左右拉著比 */
 export const hasPair = (photos) => photos.some((a) => a.kind === 'before' && photos.some((b) => b.kind === 'after' && b.room === a.room));
 /** 內容是「大圖\n縮圖」兩段 base64 JPEG；不解碼，只檢查格式，避免用掉太多運算時間 */
@@ -39,7 +43,7 @@ async function list(env, type) { return (await env.DB.prepare('SELECT key, data_
 
 const CLEAN = {
   note: (b) => ({ date: day(b.date), tag: pick(b.tag, NOTE_TAGS), title: s(b.title, 40), text: s(b.text, 300), take: s(b.take, 80), href: link(b.href), on: b.on === true }),
-  quote: (b) => ({ text: s(b.text, 300), by: s(b.by, 30), date: /^\d{4}-\d{2}$/.test(b.date || '') ? b.date : '', case_slug: /^[a-z0-9-]{0,60}$/.test(b.case_slug || '') ? b.case_slug || '' : '', consent: b.consent === true, on: b.on === true }),
+  quote: (b) => ({ text: s(b.text, 500), by: s(b.by, 30), date: /^\d{4}-\d{2}$/.test(b.date || '') ? b.date : '', case_slug: /^[a-z0-9-]{0,60}$/.test(b.case_slug || '') ? b.case_slug || '' : '', consent: b.consent === true, on: b.on === true }),
 };
 /** 公開前一定要有的內容 */
 const NEED = {
@@ -85,9 +89,8 @@ export async function contentTick(env) {
 const slotsOf = async (env, f, thumbs) => Object.fromEntries((await env.DB.prepare(`SELECT ${META}${thumbs ? ', sm' : ''} FROM renovation_photos WHERE owner LIKE 'slot:%'`).all()).results.filter((r) => SLOTS.includes(r.owner.slice(5))).map((r) => [r.owner.slice(5), f(r)]));
 /** 網站建置時讀的完整公開內容 */
 export async function publicContent(env, publicCase) {
-  const rows = (await env.DB.prepare("SELECT * FROM renovation_cases WHERE status='published' ORDER BY published_at DESC").all()).results, cases = [];
-  for (const r of rows) cases.push({ ...publicCase(r), photos: (await photosOf(env, r.id)).map(pub) });
-  const shown = async (type) => { const out = []; for (const x of (await list(env, type)).filter((q) => q.on)) { const p = (await photosOf(env, `${type}:${x.id}`)).map(pub); if (!NEED[type](x, p).length) out.push({ ...x, on: undefined, consent: undefined, photo: p[0] }); } return out.sort((a, b) => (b.date || '').localeCompare(a.date || '')); };
+  const rows = (await env.DB.prepare("SELECT * FROM renovation_cases WHERE status='published' ORDER BY published_at DESC").all()).results, all = await photoMap(env), of = (k) => (all.get(k) || []).map(pub), cases = rows.map((r) => ({ ...publicCase(r), photos: of(r.id) }));
+  const shown = async (type) => { const out = []; for (const x of (await list(env, type)).filter((q) => q.on)) { const p = of(`${type}:${x.id}`); if (!NEED[type](x, p).length) out.push({ ...x, on: undefined, consent: undefined, photo: p[0] }); } return out.sort((a, b) => (b.date || '').localeCompare(a.date || '')); };
   return { ok: true, cases, notes: await shown('note'), quotes: await shown('quote'), slots: await slotsOf(env, pub), settings: publicSettings(await getKey(env, 'settings')) };
 }
 export async function publicPhoto(env, id) {
@@ -152,9 +155,10 @@ export async function contentAdmin(req, env, path, ctx) {
   }
 
   if (path === 'content' && req.method === 'GET') {
-    const w = async (type) => Promise.all((await list(env, type)).map(async (x) => { const p = await photosOf(env, `${type}:${x.id}`, true); return { ...x, photo: p[0] || null, missing: NEED[type](x, p) }; }));
+    const all = await photoMap(env), w = async (type) => (await list(env, type)).map((x) => { const p = all.get(`${type}:${x.id}`) || []; return { ...x, photo: p[0] || null, missing: NEED[type](x, p) }; });
     const u = await env.DB.prepare('SELECT COUNT(*) n, SUM(bytes) b FROM renovation_photos').first();
-    return L.json({ ok: true, notes: (await w('note')).sort((a, b) => (b.date || '').localeCompare(a.date || '')), quotes: await w('quote'), slots: await slotsOf(env, (r) => r, true), settings: (await getKey(env, 'settings')) || {}, photos: { n: u.n, bytes: u.b || 0, max: LIMIT.total }, site: await getKey(env, 'site_state') });
+    const N = await w('note'), Q = await w('quote'); await addThumbs(env, [...N, ...Q].map((x) => x.photo).filter(Boolean));
+    return L.json({ ok: true, notes: N.sort((a, b) => (b.date || '').localeCompare(a.date || '')), quotes: Q, slots: await slotsOf(env, (r) => r, true), settings: (await getKey(env, 'settings')) || {}, photos: { n: u.n, bytes: u.b || 0, max: LIMIT.total }, site: await getKey(env, 'site_state') });
   }
   if (path === 'settings' && req.method === 'POST') {
     if (!can('owner')) return no(); // 只送有改的欄位也可以，其他維持原樣

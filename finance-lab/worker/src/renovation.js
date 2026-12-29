@@ -6,7 +6,7 @@
 import * as L from './lib.js';
 import * as M from './email.js';
 import { phoneOk, newId } from './renewal.js';
-import { KINDS, ROOMS, WORKS, NOTE_TAGS, PARTNER_KINDS, SLOTS, photosOf, hasPair, socialLink, touchSite, publicContent, publicPhoto, contentAdmin } from './renovation-content.js';
+import { KINDS, ROOMS, WORKS, NOTE_TAGS, PARTNER_KINDS, SLOTS, photosOf, photoMap, addThumbs, hasPair, socialLink, touchSite, publicContent, publicPhoto, contentAdmin } from './renovation-content.js';
 
 export const BRAND = 'renovation';
 export const CONSENT_VERSION = 'renovation-2026-12-29';
@@ -79,7 +79,7 @@ async function lead(req, env) {
   } catch (e) { await env.DB.prepare('DELETE FROM renovation_dedupe WHERE hash=?').bind(h).run(); throw e; }
   if (!test) await bump(env, 'lead_submit_success', origin);
   // 通知信不含姓名與聯絡方式，要看請進後台
-  const admin = await mail(env, env.ADMIN_ALERT_EMAIL, `${test ? '[測試] ' : ''}[老屋價值再造] 新名單 ${id}｜${v.district}｜${INTENTS[v.intent]}`, `編號：${id}\n地區：${v.district}\n想法：${INTENTS[v.intent]}\n\n聯絡方式請登入後台查看：https://simonhc.com/renovation/admin/`);
+  const admin = await mail(env, env.ADMIN_ALERT_EMAIL, `${test ? '[測試] ' : ''}[老屋價值再造] 新名單 ${id}｜${v.district}｜${INTENTS[v.intent]}`, `編號：${id}\n地區：${v.district}\n想法：${INTENTS[v.intent]}\n\n聯絡方式請登入後台查看：https://simonhc.com/renovation/admin/#leads`);
   const customer = v.kind === 'email' ? await mail(env, v.value, `已收到你的老屋諮詢（編號 ${id}）`, `你好，\n\n已收到你的諮詢，編號：${id}\n想法：${INTENTS[v.intent]}\n\n要更正或刪除資料，請回信並附上編號。\n這封信只代表收到資料，不是估價，也不是委託契約。`) : 'not_applicable';
   await env.DB.prepare('UPDATE renovation_leads SET notify_status=? WHERE lead_id=?').bind(`admin:${admin}|customer:${customer}`, id).run();
   return L.json({ ok: true, id, key: await key(env, id), notified: admin === 'ok', mailed: customer === 'ok' });
@@ -188,10 +188,14 @@ export async function renovationAdmin(req, env, path, user, audit) {
     return L.json({ ok: true, since, items });
   }
   if (path === 'audit') { if (!can('owner')) return no(); return L.json({ ok: true, items: (await env.DB.prepare("SELECT actor, action, target, detail, at FROM audit_logs WHERE action LIKE 'renovation.%' ORDER BY id DESC LIMIT 200").all()).results }); }
-  const privOf = async (r) => JSON.parse((await dec(env, r.private_enc)) || '{}'), out = async (r) => { const data = JSON.parse(r.data_json), priv = await privOf(r), photos = await photosOf(env, r.id, true); return { id: r.id, slug: r.slug, status: r.status, ...data, evidence_ref_private: priv.evidence || '', notes_private: priv.notes || '', photos, history: JSON.parse(r.history_json || '[]'), missing: missing(data, priv.evidence, photos), updated_at: r.updated_at || r.created_at }; };
+  const privOf = async (r) => JSON.parse((await dec(env, r.private_enc)) || '{}'), out = async (r, given) => { const data = JSON.parse(r.data_json), priv = await privOf(r), photos = given || (await photosOf(env, r.id, true)); return { id: r.id, slug: r.slug, status: r.status, ...data, evidence_ref_private: priv.evidence || '', notes_private: priv.notes || '', photos, history: JSON.parse(r.history_json || '[]'), missing: missing(data, priv.evidence, photos), updated_at: r.updated_at || r.created_at }; };
   const more = await contentAdmin(req, env, path, { can, no, log, user, caseRow: async (id) => { const r = await env.DB.prepare('SELECT * FROM renovation_cases WHERE id=?').bind(id).first(); return r && { ...r, priv: await privOf(r) }; }, caseMissing: (r, photos) => missing(JSON.parse(r.data_json), r.priv.evidence, photos) });
   if (more) return more;
-  if (path === 'cases' && req.method === 'GET') return L.json({ ok: true, items: await Promise.all((await env.DB.prepare('SELECT * FROM renovation_cases ORDER BY created_at DESC').all()).results.map(out)) });
+  if (path === 'cases' && req.method === 'GET') { // 列表：每件只帶一張縮圖（封面、完工後，或第一張），打開案例時才讀全部
+    const rows = (await env.DB.prepare('SELECT * FROM renovation_cases ORDER BY created_at DESC').all()).results, all = await photoMap(env), pick1 = [];
+    for (const r of rows) { const L2 = all.get(r.id) || [], cv = JSON.parse(r.data_json).cover, p = L2.find((q) => q.id === cv) || L2.find((q) => q.kind === 'after') || L2[0]; if (p) pick1.push(p); }
+    await addThumbs(env, pick1); return L.json({ ok: true, items: await Promise.all(rows.map((r) => out(r, all.get(r.id) || []))) });
+  }
   const c = path.match(/^cases(?:\/([a-f0-9-]{36}))?$/);
   if (c && req.method === 'POST') {
     if (!can('editor')) return no();

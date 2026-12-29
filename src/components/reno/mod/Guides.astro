@@ -1,0 +1,4 @@
+---
+import Shot from './Shot.astro'; import CheckCard from '../CheckCard.astro'; import { GUIDES, GUIDEPIC, url, soft } from '../../../lib/renovation'; const { tone } = Astro.props as any;
+---
+<section class={`sec ${tone}`} id="guides"><div class="w gd"><CheckCard /><div><h2>屋主指南</h2><ul class="gl">{GUIDES.map((g) => <li><a href={url(`guide/${g.slug}/`)}><span class="gl-p"><Shot k={GUIDEPIC[g.slug]} alt="" tag={false} sizes="120px" /></span><span><b set:html={soft(g.title)} /><i>{g.lead}</i></span></a></li>)}</ul><p class="fine">小圖都是 3D 示意。</p></div></div></section>

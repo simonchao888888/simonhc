@@ -1,1 +1,221 @@
-{ "site": { "line_id": "@simonhc-test" } }
+{
+ "site": {
+  "line_id": "@simonhc-test"
+ },
+ "cases": [
+  {
+   "slug": "qa-1",
+   "title": "測試用案例：老公寓廚房重新整理",
+   "goal": "這是自動測試用的線稿，不是真實案例。",
+   "category": "出租活化",
+   "project_role": "自有投資",
+   "district": "新竹市東區",
+   "building_type": "公寓（無電梯）",
+   "age_at_renovation": 38,
+   "area_ping": 25.5,
+   "days": 45,
+   "cost_total": 80,
+   "cost_note": "含廚具和家具，不含冷氣",
+   "rent_before": 18000,
+   "rent_after": 25000,
+   "result_date": "2026-04",
+   "result_basis": "租約金額，未扣管理費",
+   "problem": "天花板有水漬，磁磚掉落，水管外露。",
+   "decision": "先處理漏水，再換管線。原本的格局不動，省下隔間的錢。",
+   "works": [
+    "防水抓漏",
+    "水電管線",
+    "廚房",
+    "油漆"
+   ],
+   "work_scope": "・頂樓重做防水\n・冷熱水管全部換新",
+   "outcome": "整理後兩週內租出。",
+   "notes": "拆開牆面才發現管線比預期舊，所以預備金要先留。",
+   "renovated_from": "2026-01",
+   "renovated_to": "2026-03",
+   "video_url": "https://www.youtube.com/@simonhouse168",
+   "split_rooms": [
+    "浴室"
+   ],
+   "featured": true,
+   "published_at": "2026-12-01",
+   "updated_at": "2026-12-01",
+   "photos": [
+    {
+     "id": "aaaaaaaaaaaaaaa1",
+     "kind": "before",
+     "room": "廚房",
+     "alt": "",
+     "w": 1280,
+     "h": 853
+    },
+    {
+     "id": "aaaaaaaaaaaaaaa2",
+     "kind": "during",
+     "room": "廚房",
+     "alt": "拆掉舊櫃體，重拉管線",
+     "w": 1280,
+     "h": 853
+    },
+    {
+     "id": "aaaaaaaaaaaaaaa3",
+     "kind": "after",
+     "room": "廚房",
+     "alt": "",
+     "w": 1280,
+     "h": 853
+    },
+    {
+     "id": "aaaaaaaaaaaaaaa1",
+     "kind": "before",
+     "room": "浴室",
+     "alt": "",
+     "w": 1280,
+     "h": 853
+    },
+    {
+     "id": "aaaaaaaaaaaaaaa3",
+     "kind": "after",
+     "room": "浴室",
+     "alt": "",
+     "w": 1280,
+     "h": 853
+    },
+    {
+     "id": "aaaaaaaaaaaaaaa2",
+     "kind": "during",
+     "room": "水電管線",
+     "alt": "配電盤換新",
+     "w": 1280,
+     "h": 853
+    },
+    {
+     "id": "aaaaaaaaaaaaaaa2",
+     "kind": "during",
+     "room": "水電管線",
+     "alt": "",
+     "w": 1280,
+     "h": 853
+    }
+   ]
+  },
+  {
+   "slug": "qa-2",
+   "title": "第二件測試案例",
+   "goal": "這是自動測試用的線稿，不是真實案例。",
+   "category": "自住翻新",
+   "project_role": "自有投資",
+   "district": "竹北市",
+   "building_type": "公寓（無電梯）",
+   "age_at_renovation": 38,
+   "area_ping": 25.5,
+   "cost_total": 80,
+   "cost_note": "含廚具和家具，不含冷氣",
+   "problem": "天花板有水漬，磁磚掉落，水管外露。",
+   "decision": "先處理漏水，再換管線。原本的格局不動，省下隔間的錢。",
+   "works": [
+    "防水抓漏",
+    "水電管線",
+    "廚房",
+    "油漆"
+   ],
+   "work_scope": "・頂樓重做防水\n・冷熱水管全部換新",
+   "outcome": "整理後兩週內租出。",
+   "notes": "拆開牆面才發現管線比預期舊，所以預備金要先留。",
+   "renovated_from": "2026-01",
+   "renovated_to": "2026-03",
+   "split_rooms": [
+    "浴室"
+   ],
+   "featured": false,
+   "published_at": "2026-12-01",
+   "updated_at": "2026-12-01",
+   "photos": [
+    {
+     "id": "aaaaaaaaaaaaaaa1",
+     "kind": "before",
+     "room": "廚房",
+     "alt": "",
+     "w": 1280,
+     "h": 853
+    },
+    {
+     "id": "aaaaaaaaaaaaaaa2",
+     "kind": "during",
+     "room": "廚房",
+     "alt": "拆掉舊櫃體，重拉管線",
+     "w": 1280,
+     "h": 853
+    },
+    {
+     "id": "aaaaaaaaaaaaaaa3",
+     "kind": "after",
+     "room": "廚房",
+     "alt": "",
+     "w": 1280,
+     "h": 853
+    }
+   ]
+  }
+ ],
+ "quotes": [
+  {
+   "id": "q1",
+   "text": "每一筆追加都先給我看過才做，這點很安心。",
+   "by": "測試屋主",
+   "date": "2026-04",
+   "case_slug": "qa-1"
+  },
+  {
+   "id": "q2",
+   "text": "",
+   "by": "測試房客",
+   "photo": {
+    "id": "aaaaaaaaaaaaaaa3",
+    "kind": "quote",
+    "room": "",
+    "alt": "",
+    "w": 1280,
+    "h": 853
+   }
+  }
+ ],
+ "notes": [
+  {
+   "id": "n1",
+   "date": "2026-12-01",
+   "tag": "施工",
+   "title": "測試筆記，有照片",
+   "text": "自動測試用的內容。",
+   "take": "照片會放在標題上面。",
+   "href": "",
+   "photo": {
+    "id": "aaaaaaaaaaaaaaa2",
+    "kind": "note",
+    "room": "",
+    "alt": "",
+    "w": 1280,
+    "h": 853
+   }
+  }
+ ],
+ "plans": [
+  {
+   "name": "線上健檢",
+   "price": "免費",
+   "text": "6 題，馬上看結果"
+  },
+  {
+   "name": "現場評估",
+   "price": "3,000 元起",
+   "text": "看屋一次，附書面重點"
+  }
+ ],
+ "partners": [
+  {
+   "name": "測試營造",
+   "kind": "營造業",
+   "license": "測試字第 0001 號"
+  }
+ ]
+}
