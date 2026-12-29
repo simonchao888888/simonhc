@@ -10,6 +10,6 @@
 - 發布：照片用 `photos.mjs` 處理（清 GPS、多尺寸）→ 後台建案例、送審、核准 → `sync_cases.mjs` → 閘門全過 → `release` 與 `brand-registry.json` 的 status 改 `live`。
 - 下架：`release` 改回 `staging` 後重新建置；停止收件：`RENOVATION_LEADS = "off"`；移除資料：先備份再跑 `scripts/renovation/rollback.sql`（最後一行清版本紀錄是必要的）。
 - 測試：`node --test tests/renovation_calc.test.mjs tests/renovation_check.test.mjs`、`cd finance-lab/worker && bash test/run-e2e.sh`、`tests/renovation_e2e.py`（用法見檔頭）。改標題文字要重跑 `scripts/renovation/font.py`。
-- 跨瀏覽器：`tests/renovation_browsers.mjs`（Chromium、Firefox、WebKit）、`tests/renovation_safari.mjs`（macOS 真 Safari、iPhone 模擬器），由 `.github/workflows/renovation-browsers.yml` 在 GitHub 主機執行。
+- 跨瀏覽器：`tests/renovation_browsers.mjs`（Chromium、Firefox、WebKit）、`tests/renovation_safari.mjs`（macOS 真 Safari）、`tests/renovation_iphone.mjs`（iPhone 模擬器），由 `.github/workflows/renovation-browsers.yml` 在 GitHub 主機執行。
 - repo 是公開的：案例草稿、佐證、原始照片、內部規格不可放進來。
 - 2026-12-14 的「Simon 老屋再造」示範站（原定 renew.simonhc.com）已併入本站，不再另外上線。只併功能與主題，示範案例、示範數字和插圖都沒有帶過來。

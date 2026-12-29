@@ -5,7 +5,7 @@ name: 老屋價值再造 跨瀏覽器實測
 on:
   push:
     branches: ['feat/renovation-b5']
-    paths: ['src/**/reno/**', 'src/lib/reno*', 'src/styles/reno.css', 'src/layouts/RenoLayout.astro', 'src/data/renovation/**', 'src/assets/reno/**', 'tests/renovation_browsers.mjs', 'tests/renovation_safari.mjs', 'tests/fixtures/renovation-line/**', '.github/workflows/renovation-browsers.yml']
+    paths: ['src/**/reno/**', 'src/lib/reno*', 'src/styles/reno.css', 'src/layouts/RenoLayout.astro', 'src/data/renovation/**', 'src/assets/reno/**', 'tests/renovation_browsers.mjs', 'tests/renovation_safari.mjs', 'tests/renovation_iphone.mjs', 'tests/fixtures/renovation-line/**', '.github/workflows/renovation-browsers.yml']
   workflow_dispatch:
 permissions: { contents: read }
 concurrency: { group: renovation-browsers, cancel-in-progress: true }
@@ -34,9 +34,12 @@ jobs:
       - if: runner.os == 'macOS'
         run: | # Mac 的 Safari 和 iPhone 模擬器用同一台主機，只排一次隊
           sudo safaridriver --enable; export SHOT="$GITHUB_WORKSPACE/shots"; R=0
-          node tests/renovation_safari.mjs .preview/rn .preview/line mac || R=1
-          node tests/renovation_safari.mjs .preview/rn .preview/line iphone || R=1
+          node tests/renovation_safari.mjs .preview/rn .preview/line || R=1
+          node tests/renovation_iphone.mjs .preview/rn .preview/line || R=1
           exit $R
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: 'shots-${{ matrix.b }}', path: shots, retention-days: 3, if-no-files-found: ignore }
+      - if: always() && runner.os == 'macOS'
+        uses: actions/upload-artifact@v7 # 不壓縮，登入 GitHub 可以直接看這張圖
+        with: { path: shots/iphone.jpg, archive: false, retention-days: 3, if-no-files-found: ignore }
