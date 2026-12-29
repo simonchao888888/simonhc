@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-29T13:41:02+08:00",
+ "generated_at": "2026-12-29T16:55:33+08:00",
  "data_as_of": "2026-12-29",
- "version": "6d8c08dda8ec",
+ "version": "13c316f3cc49",
  "inputs": {
   "official_rows": 1465,
-  "news_items": 3211,
+  "news_items": 3312,
   "registry_events": 306
  },
  "merged_pairs": [
@@ -201,18 +201,15 @@
   "nfa-H22L09Q1",
   "nfa-H24A11L1",
   "tw-2010-01-wuqi-home-newborn",
+  "tw-2014-09-daan-dunhua-s2-rooftop-fall",
   "tw-2021-10-fuxing-residence-man",
   "tw-2022-10-zhongli-community-confinement-three",
   "tw-2025-03-qianzhen-house-debt",
   "tw-2026-04-banqiao-home"
  ],
- "verification_changes": {
-  "n-2019-10-nanya-fire": [
-   "獨立新聞來源不足 2 家，B 降為 C"
-  ]
- },
- "published": 4926,
- "review_queue": 10,
+ "verification_changes": {},
+ "published": 5026,
+ "review_queue": 11,
  "review_reasons": [
   "nfa-H22L09Q1: 未核准事件不得進入公開資料",
   "nfa-H24A11L1: 未核准事件不得進入公開資料",
@@ -223,6 +220,7 @@
   "tw-2025-03-qianzhen-house-debt: 未核准事件不得進入公開資料",
   "tw-2021-10-fuxing-residence-man: 未核准事件不得進入公開資料",
   "tw-2022-10-zhongli-community-confinement-three: 未核准事件不得進入公開資料",
+  "tw-2014-09-daan-dunhua-s2-rooftop-fall: 未核准事件不得進入公開資料",
   "tw-2010-01-wuqi-home-newborn: 未核准事件不得進入公開資料"
  ],
  "counties_processed": [
@@ -350,13 +348,13 @@
   "司法資料：待授權確認"
  ],
  "totals": {
-  "events": 4926,
-  "verified": 3911,
+  "events": 5026,
+  "verified": 3958,
   "A": 1769,
-  "B": 2142,
-  "C": 1015,
+  "B": 2189,
+  "C": 1068,
   "official": 1463,
-  "news": 4238,
+  "news": 4338,
   "registry": 306,
   "judicial": 0,
   "deaths_official": 1957,
@@ -364,14 +362,14 @@
   "counties": 22,
   "districts_with_events": 326,
   "districts": 368,
-  "located_road": 3178,
+  "located_road": 3231,
   "located_address": 306,
-  "new_this_month": 4926,
+  "new_this_month": 5026,
   "month": "2026-12",
   "merged": 46,
-  "view_residential": 3996,
-  "view_unknown_use": 500,
-  "view_non_residential": 430,
+  "view_residential": 4089,
+  "view_unknown_use": 506,
+  "view_non_residential": 431,
   "judicial_cases": 0
  }
 }

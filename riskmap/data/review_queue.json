@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-29T13:41:02+08:00",
- "count": 10,
+ "generated_at": "2026-12-29T16:55:33+08:00",
+ "count": 11,
  "items": [
   {
    "event": {
@@ -749,6 +749,84 @@
    },
    "reasons": [
     "tw-2022-10-zhongli-community-confinement-three: 未核准事件不得進入公開資料"
+   ]
+  },
+  {
+   "event": {
+    "event_id": "tw-2014-09-daan-dunhua-s2-rooftop-fall",
+    "event_type": "other",
+    "event_date": "2014-09-21",
+    "date_precision": "day",
+    "year": 2014,
+    "city_name": "台北市",
+    "city_code": "63000",
+    "district_name": "大安區",
+    "district_code": "63000030",
+    "public_location_label": "台北市大安區敦化南路二段",
+    "location_precision": "road",
+    "road": "敦化南路二段",
+    "building_use": "residential",
+    "space_type": "unknown",
+    "residential_relevance": "confirmed",
+    "cause": null,
+    "deaths": 1,
+    "verification_level": "C",
+    "source_type": "news",
+    "source_label": "新聞查證",
+    "public_summary": "大安區敦化南路二段一處住宅，2014 年 9 月 21 日清晨一名二十多歲男子與友人在住處所在建物的屋頂花園時自高處墜落，送醫後不治死亡；家屬提告後，同場友人一度被依殺人罪嫌送辦，待解剖釐清。",
+    "caveat": "只有中國時報一家（另搜 1 次只找到同集團中時 2015-05-19 報導，標題寫同場男子不起訴，未開啟核對）。路名是報導寫的發現處巷內，墜落處是死者住處所在建物；本站不寫身分與經過，偵查結果以後續報導為準。（2026-12-29 另搜 2 次沒有找到第二家） 只有單一新聞來源；路段為該報導所寫，尚無第二來源佐證。",
+    "legal_status": "not_determined",
+    "publication_status": "withdrawn",
+    "sources": [
+     {
+      "publisher": "中國時報",
+      "title": "（中時：大安區住處男子墜落不治報導）",
+      "url": "https://www.chinatimes.com/newspapers/20140922000388-260106",
+      "date": "2014-09-22",
+      "kind": "news"
+     }
+    ],
+    "community": null,
+    "related_ids": [],
+    "tags": [],
+    "created_at": "2026-12-25",
+    "updated_at": "2026-12-25",
+    "last_verified_at": "2026-12-25",
+    "withdraw_reason": "自由時報寫台北地檢署 2015 年 5 月處分不起訴，認定死者是自己失足，屬單純意外，不符合收錄條件。",
+    "view": "residential",
+    "evidence": {
+     "fact": {
+      "value": "partial",
+      "note": "單一媒體報導，尚無第二個獨立來源"
+     },
+     "independence": {
+      "value": "partial",
+      "note": "只有單一媒體來源"
+     },
+     "date": {
+      "value": "confirmed",
+      "note": "精確到日"
+     },
+     "location": {
+      "value": "confirmed",
+      "note": "路段（不含門牌）"
+     },
+     "residential": {
+      "value": "confirmed",
+      "note": "來源明確記載為住宅"
+     },
+     "cause": {
+      "value": "partial",
+      "note": "依媒體報導的初步調查"
+     },
+     "judicial": {
+      "value": "unknown",
+      "note": "尚未查得相關裁判；收錄紀錄不等於法律上的凶宅認定"
+     }
+    }
+   },
+   "reasons": [
+    "tw-2014-09-daan-dunhua-s2-rooftop-fall: 未核准事件不得進入公開資料"
    ]
   },
   {
