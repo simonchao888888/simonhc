@@ -3,6 +3,7 @@ import PageBanner from '../../components/PageBanner.astro';
 import Base from '../../layouts/Base.astro';
 import { getCollection, render } from 'astro:content';
 import { DISCLAIMER } from '../../components/Parts';
+import { live as RENO } from '../../lib/renovation';
 export async function getStaticPaths() {
   const posts = await getCollection('guide');
   return posts.map((p) => ({ params: { slug: p.id }, props: { p, posts } }));
@@ -39,6 +40,7 @@ const byline = p.data.reviewed ? 'Simon 哥撰寫／審閱' : '新竹房產情�
     )}
     <article class="card art"><Content /></article>
   </div>
+  {RENO && ['old-house-renovation', 'house-inspection-checklist', 'landlord'].includes(p.id) && <p class="card" style="margin-top:16px"><b>手上有老屋？</b>先做<a href="/renovation/assessment/">老屋初步健檢</a>：回答 6 題，知道該先處理什麼。也可以看<a href="/renovation/#ways">一間房子的五種做法</a>。</p>}
   <p style="margin-top:12px">{p.data.tags.map((t) => <a class="tag g" href={`/tag/${encodeURIComponent(t)}/`}>#{t}</a>)}</p>
   {related.length > 0 && <>
     <h2>接著讀</h2>

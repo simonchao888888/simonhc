@@ -10,6 +10,7 @@ import { featured, f1 } from '../lib/presale';
 import { founder as F } from '../lib/founder';
 import { ZONES, newsImg, CAT_TONE } from '../lib/images';
 import { TOOLS } from '../lib/tools';
+import { live as RENO } from '../lib/renovation'; // 老屋價值再造有上線時，才在工具區放入口
 import OFF from '../data/transfers_official.json';
 import CON from '../data/construction.json';
 import PD from '../data/presale_deals.json';
@@ -218,6 +219,7 @@ const ld = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': new UR
       <a href={`/tools/${t.slug}/`}><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={TI[t.slug] ?? TI['mortgage-payment']} /></svg></span><span><b>{t.t}</b><span>{t.d}</span></span></a>
     ))}
       <a href="/interior/"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zM3 12h8M11 4v12M15 12h6M15 12v8" /></svg></span><span><b>平面圖轉 2D／3D 室內設計</b><span>上傳平面圖，自動產生家具配置圖與 3D 模型，八種裝潢風格一鍵切換，並可試算裝修預算。</span></span></a>
+      {RENO && <a href="/renovation/assessment/"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M5 9.5V20h14V9.5M9 14l2.2 2.2L15.5 12" /></svg></span><span><b>老屋初步健檢</b><span>回答 6 題，知道老屋該先處理什麼；也可以填數字，比較留著、出租、翻新和出售。</span></span></a>}
     </div>
   </section>
 

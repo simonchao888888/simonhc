@@ -22,16 +22,16 @@ export async function mask(p, after) {
   const paint = (r) => { g.drawImage(im, 0, 0); L.forEach(area); if (r) { g.fillStyle = 'rgba(156,78,27,.35)'; g.strokeStyle = '#9C4E1B'; g.lineWidth = Math.max(2, cv.width / 300); g.fillRect(r.x, r.y, r.w, r.h); g.strokeRect(r.x, r.y, r.w, r.h); } }; paint();
   const at = (e) => { const b = cv.getBoundingClientRect(); return [Math.max(0, Math.min(cv.width, ((e.clientX - b.left) / b.width) * cv.width)), Math.max(0, Math.min(cv.height, ((e.clientY - b.top) / b.height) * cv.height))]; }, rect = ([x, y]) => ({ x: Math.min(a[0], x), y: Math.min(a[1], y), w: Math.abs(x - a[0]), h: Math.abs(y - a[1]) });
   cv.addEventListener('pointerdown', (e) => { a = at(e); cv.setPointerCapture(e.pointerId); }); cv.addEventListener('pointermove', (e) => { if (a) paint(rect(at(e))); }); cv.addEventListener('pointerup', (e) => { if (!a) return; const r = rect(at(e)); a = null; if (r.w > 8 && r.h > 8) L.push(r); paint(); }); cv.addEventListener('pointercancel', () => { a = null; paint(); });
-  const d = dialog('遮住門牌、人臉和文件', [h('p', {}, '在照片上拖出方塊，那一塊就會變成馬賽克。儲存後會蓋掉原本的照片，不能還原。'), cv, h('p', { className: 'acts' }, btn('儲存', async () => { if (!L.length) return d.close(); const x = await pack(cv), r = await call(`photos/${p.id}/image?w=${x.w}&h=${x.h}`, x.body, true); d.close(); site(r, '已遮蔽'); after(r.photo); }), btn('復原上一個', () => { L.pop(); paint(); }, 'line'))], 'wide');
+  const d = dialog('遮住門牌、人臉和文件', [h('p', {}, '在照片上拖出方塊，那一塊就會變成馬賽克。儲存後會蓋掉原本的照片，不能還原。'), cv, h('p', { className: 'acts' }, btn('儲存', async () => { if (!L.length) return d.close(); const x = await pack(cv), r = await call(`photos/${p.id}/image?w=${x.w}&h=${x.h}`, x.body, true); d.close(); after(r.photo); site(r, '已遮蔽'); }), btn('復原上一個', () => { L.pop(); paint(); }, 'line'))], 'wide');
 }
 /** 單張照片的設定。change(新照片或 null) 會在有變動時呼叫 */
 export function photoDialog(p, change, { kinds, rooms, cover, setCover } = {}) {
   const alt = h('input', { value: p.alt || '', maxLength: 60, placeholder: '例如：漏水處理好後重新油漆' }), k = kinds && sel('kind', Object.entries(kinds), p.kind), r = rooms && sel('room', rooms.includes(p.room) ? rooms : [p.room, ...rooms], p.room);
-  const save = async (b, t) => { const x = await call(`photos/${p.id}`, b); site(x, t); d.close(); change({ ...p, ...x.photo, sm: p.sm }); };
+  const save = async (b, t) => { const x = await call(`photos/${p.id}`, b); d.close(); change({ ...p, ...x.photo, sm: p.sm }); site(x, t); };
   const d = dialog('這張照片', [thumb(p, { className: 'pv' }), lab('照片說明（會顯示在照片下面，也讓看不到圖的人知道內容）', alt), k && h('div', { className: 'fg' }, lab('階段', k), lab('空間', r)),
     h('p', { className: 'acts' }, btn('儲存', () => save({ alt: alt.value, ...(k ? { kind: k.value, room: r.value } : {}) }, '已儲存')), btn('遮住門牌或人臉', async () => { await mask(p, (n) => { d.close(); change(n); }); }, 'line')),
     kinds && h('p', { className: 'acts' }, btn('往前移', () => save({ move: -1 }, '已往前移'), 'line sm'), btn('往後移', () => save({ move: 1 }, '已往後移'), 'line sm'), setCover && p.kind === 'after' && btn(cover === p.id ? '已是封面' : '設為封面', async () => { await setCover(p.id); d.close(); }, 'line sm')),
-    h('p', { className: 'acts' }, confirm2('刪除這張', '再按一次就刪除，不能復原', async () => { const x = await call(`photos/${p.id}`, { delete: true }); site(x, '已刪除'); d.close(); change(null); }))]);
+    h('p', { className: 'acts' }, confirm2('刪除這張', '再按一次就刪除，不能復原', async () => { const x = await call(`photos/${p.id}`, { delete: true }); d.close(); change(null); site(x, '已刪除'); }))]);
   return d;
 }
 /** 只放一張的位置：筆記、屋主的話、首頁圖片 */
