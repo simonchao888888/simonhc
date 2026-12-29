@@ -7,7 +7,7 @@ const need = ['改造前後是同一間房子', '照片有使用權，並遮住�
 <L title="老屋改造案例" nav="projects" description="新竹老屋改造案例：同一物件的前後照片、工項、花費與結果。只公開經過核對並取得同意的案例。" crumbs={[['改造案例', url('projects/')]]}>
   <section class="ph w"><h1>改造案例</h1><p class="lead">只放核對過、也取得同意的案例。</p></section>
   <section class="w sec0">
-    {cases.length ? <>{cats.length > 1 && <div class="chips" role="group" aria-label="篩選分類"><button type="button" aria-pressed="true" data-f="">全部</button>{cats.map((c) => <button type="button" aria-pressed="false" data-f={c}>{c}</button>)}</div>}<div class="cards mix">{cases.map((c) => <CaseCard c={c} />)}</div></>
+    {cases.length ? <>{cats.length > 1 && <div class="chips" role="group" aria-label="篩選分類"><button type="button" aria-pressed="true" data-f="">全部</button>{cats.map((c) => <button type="button" aria-pressed="false" data-f={c}>{c}</button>)}</div>}<div class="cards mix">{cases.map((c) => <CaseCard c={c} h="h2" />)}</div></>
     : <div class="duo wide-l"><Sample /><div><h2>案例整理中</h2><p>還沒有可以公開的案例，所以先不放。案例要符合下面每一項，才會出現在這裡。</p><ul class="ck">{need.map((n) => <li>{n}</li>)}</ul>{staging && <><p class="tbd">待確認：左邊是版型示範的線稿，不是案例</p><p><a class="more" href={url('projects/sample/')}>看案例內頁的版型</a></p></>}</div></div>}
     <p class="bk">更早的案例寫在 Simon 2021 年的書裡。<a href={BOOK.href}>《{BOOK.title}》</a>{BOOK.text}</p>
   </section>

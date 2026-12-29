@@ -24,15 +24,15 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - name: 建置預覽版（一般版與 LINE 版）
         run: |
-          RENO_STAGING=1 npx astro build --outDir "$RUNNER_TEMP/rn" > "$RUNNER_TEMP/b1.log" 2>&1 || { tail -40 "$RUNNER_TEMP/b1.log"; exit 1; }
-          RENO_STAGING=1 RENO_DRAFT=tests/fixtures/renovation-line npx astro build --outDir "$RUNNER_TEMP/line" > "$RUNNER_TEMP/b2.log" 2>&1 || { tail -40 "$RUNNER_TEMP/b2.log"; exit 1; }
+          RENO_STAGING=1 npx astro build --outDir .preview/rn > "$RUNNER_TEMP/b1.log" 2>&1 || { tail -40 "$RUNNER_TEMP/b1.log"; exit 1; }
+          RENO_STAGING=1 RENO_DRAFT=tests/fixtures/renovation-line npx astro build --outDir .preview/line > "$RUNNER_TEMP/b2.log" 2>&1 || { tail -40 "$RUNNER_TEMP/b2.log"; exit 1; }
       - if: runner.os == 'Linux'
         run: |
           npm i --no-save --no-audit --no-fund playwright@1.66.1
           [ -n "${{ matrix.image }}" ] || npx playwright install --with-deps ${{ matrix.b }}
-          SHOT="$GITHUB_WORKSPACE/shots" node tests/renovation_browsers.mjs "$RUNNER_TEMP/rn" "$RUNNER_TEMP/line" ${{ matrix.b }}
+          SHOT="$GITHUB_WORKSPACE/shots" node tests/renovation_browsers.mjs .preview/rn .preview/line ${{ matrix.b }}
       - if: runner.os == 'macOS'
-        run: sudo safaridriver --enable && SHOT="$GITHUB_WORKSPACE/shots" node tests/renovation_safari.mjs "$RUNNER_TEMP/rn" "$RUNNER_TEMP/line" ${{ matrix.b }}
+        run: sudo safaridriver --enable && SHOT="$GITHUB_WORKSPACE/shots" node tests/renovation_safari.mjs .preview/rn .preview/line ${{ matrix.b }}
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: 'shots-${{ matrix.b }}', path: shots, retention-days: 3, if-no-files-found: ignore }
