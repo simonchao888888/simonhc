@@ -1,0 +1,15 @@
+---
+import L from '../../layouts/RenoLayout.astro'; import Tbd from './Tbd.astro'; import { url, site, line } from '../../lib/renovation'; import { social } from '../../lib/brands'; const m = site.privacy.retention_months;
+---
+<L title="個資告知" description="Simon 老屋價值再造的個人資料蒐集告知：蒐集主體、目的、類別、利用方式、保存期間、你的權利與聯絡窗口。" crumbs={[['個資告知', url('privacy/')]]}>
+  <article class="w art"><h1>個資告知</h1><p class="lead">只收聯絡和評估需要的資料，你隨時可以查詢或刪除。</p><p class="fine">版本：renovation-2026-12-29</p>
+    <section><h2>誰在蒐集</h2><p>Simon Chao（個人經營，品牌名稱 Simon HC）。聯絡窗口：<a href={`mailto:${social.email}`}>{social.email}</a></p></section>
+    <section><h2>為什麼蒐集</h2><p>回覆你的老屋諮詢、判斷能不能協助，以及安排後續聯絡。不會用來寄電子報或廣告。</p></section>
+    <section><h2>蒐集哪些資料</h2><ul><li>必填：稱呼、一種聯絡方式、房子所在行政區、目前的想法。</li><li>選填：房屋類型、屋況、預算區間、補充說明。</li><li>系統紀錄：送出時間、同意版本、來源分類，以及經過雜湊處理的 IP（用來防止濫發，無法直接還原）。</li><li>不會請你提供：門牌、身分證字號、權狀、平面圖、健檢裡的金額。</li></ul></section>
+    <section><h2>怎麼使用、給誰看</h2><p>資料加密後存放在 Cloudflare 的雲端資料庫，伺服器可能在台灣以外。只有 Simon HC 的授權人員能查看，每次查看、修改和匯出都會留下紀錄。</p><p>通知信由寄信服務 Resend 代寄。給管理者的通知信不含你的姓名和聯絡方式。</p><p>要轉介給建築師、施工、仲介或租賃業者之前，會先問過你。</p></section>
+    <section><h2>保存多久</h2><p><Tbd v={m && `諮詢結束後保存 ${m} 個月，之後自動刪除。`} gate="privacy" need="諮詢結束後保存多久" />你也可以隨時要求提早刪除。</p></section>
+    <section><h2>你的權利</h2><p>你可以查詢、閱覽、索取複本、補充、更正，也可以要求停止使用或刪除。做法有兩種：在<a href={url('contact/')}>聯絡諮詢</a>頁用編號和查詢碼直接刪除，或寄信到上面的信箱。</p><p>不提供必填資料時，我們就沒辦法回覆諮詢，但不影響使用其他內容和健檢。</p></section>
+    <section><h2>留在你裝置上的資料</h2><p>健檢回答和試算數字只在瀏覽器裡計算。你按「帶著回答去諮詢」時，選項會暫存在這個分頁並填進表單，按下「送出諮詢」才會傳給我們。動工前檢查表的打勾記錄存在這台裝置，隨時可以清除。</p></section>
+    {line && <section><h2>用 LINE 聯絡時</h2><p>對話內容由 LINE 保存和處理，適用 LINE 的隱私權政策。我們只用來回覆這次諮詢。請不要在對話裡傳身分證、權狀或門牌。</p><p>健檢結果只會先填進輸入欄，你按下傳送之後才會送出。</p></section>}
+    <section><h2>造訪統計</h2><p>本站使用 Simon HC 自建的計數服務，不使用 Cookie，也不做裝置指紋，只記錄造訪次數和來源分類。詳見<a href="/privacy/">全站隱私權政策</a>。</p></section></article>
+</L>

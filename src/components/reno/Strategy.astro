@@ -1,0 +1,9 @@
+---
+// 五種做法：點一個字，下面換成那種做法的說明。沒有 JavaScript 時五段全部顯示。
+import { STRATEGY, url } from '../../lib/renovation';
+---
+<div class="stx"><div class="strat" role="group" aria-label="選一種做法">{STRATEGY.map((s) => <button type="button" aria-expanded="true" aria-controls={`st-${s.id}`}><b aria-hidden="true">{s.ch}</b><strong>{s.name}</strong><span>{s.line}</span></button>)}</div>
+  {STRATEGY.map((s) => <div class="stp" id={`st-${s.id}`}><div><h3>{s.name}適合誰</h3><p>{s.fit}</p></div><div><h3>會先看什麼</h3><ul>{s.look.map((q) => <li>{q}</li>)}</ul></div><div><h3>什麼情況先不要</h3><p>{s.stop}</p><p><a class="more" href={url(`services/#${s.id}`)}>看誰來做、怎麼合作</a></p></div></div>)}</div>
+<script>
+  document.querySelectorAll('.stx').forEach((x) => { const b = [...x.querySelectorAll<HTMLButtonElement>('.strat button')], p = [...x.querySelectorAll<HTMLElement>('.stp')], set = (n: number) => { b.forEach((e, i) => e.setAttribute('aria-expanded', String(i === n))); p.forEach((e, i) => { e.hidden = i !== n; }); }; b.forEach((e, i) => e.addEventListener('click', () => set(i))); set(2); });
+</script>

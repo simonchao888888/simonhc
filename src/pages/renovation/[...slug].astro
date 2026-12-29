@@ -1,0 +1,19 @@
+---
+// 老屋價值再造前台的唯一入口：閘門沒過（show=false）時回傳空清單，正式站不會有任何前台頁面。
+import Home from '../../components/reno/Home.astro';
+import Projects from '../../components/reno/Projects.astro';
+import Project from '../../components/reno/Project.astro';
+import Services from '../../components/reno/Services.astro';
+import Assessment from '../../components/reno/Assessment.astro';
+import Founder from '../../components/reno/Founder.astro';
+import Guide from '../../components/reno/Guide.astro';
+import Article from '../../components/reno/Article.astro';
+import Contact from '../../components/reno/Contact.astro';
+import Privacy from '../../components/reno/Privacy.astro';
+import Checklist from '../../components/reno/Checklist.astro';
+import { pages, show } from '../../lib/renovation';
+export function getStaticPaths() { return show ? pages().map((p) => ({ params: { slug: p.slug }, props: { page: p.page, data: (p as any).data } })) : []; }
+const { page, data } = Astro.props as any;
+const V = ({ home: Home, projects: Projects, project: Project, services: Services, assessment: Assessment, founder: Founder, guide: Guide, article: Article, contact: Contact, privacy: Privacy, checklist: Checklist } as any)[page];
+---
+<V d={data} />

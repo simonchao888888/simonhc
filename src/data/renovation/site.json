@@ -1,0 +1,28 @@
+{
+ "_說明": "老屋價值再造（/renovation/）的發布設定。release 改成 live 而且 gates 全部 ok，前台頁面才會出現在正式站；缺一項就完全不輸出。查看狀態：node scripts/renovation/release_check.mjs",
+ "release": "staging",
+ "gates": {
+  "hero": { "ok": false, "need": "首圖：1 張有使用權的實際翻新完工照（填 hero 欄位）" },
+  "cases": { "ok": false, "need": "精選案例：至少 3 件已發布；不足時由 Simon 核准縮小範圍（填 cases_waiver）" },
+  "founder": { "ok": false, "need": "創辦人照片與資歷：確認沿用 founder.json 與 founder.jpg" },
+  "service": { "ok": false, "need": "服務區域、收費、回覆時間、合作方資格：service 欄位已填草稿，等 Simon 確認" },
+  "contact": { "ok": false, "need": "收件測試：Worker 開關 RENOVATION_LEADS=on，正式環境測試名單送達、通知信收到、刪除成功" },
+  "privacy": { "ok": false, "need": "個資告知：保存期草稿 24 個月（和老屋再生研究所相同），等 Simon 確認；確認後設定同值的 RENOVATION_RETENTION_MONTHS" },
+  "guide": { "ok": false, "need": "屋主指南：由建築或室內裝修專業人員核對（填 guide_reviewer）" },
+  "approval": { "ok": false, "need": "Simon 看過預覽並同意正式發布" }
+ },
+ "hero": { "src": null, "alt": "", "w": 0, "h": 0, "credit": "" },
+ "cases_min": 3,
+ "cases_waiver": null,
+ "service": {
+  "area": "新竹市和新竹縣。其他縣市可以先線上討論，再決定要不要到現場。",
+  "fee": "線上健檢和第一次線上討論不收費。要到現場看屋或寫書面評估時，先報價，你同意才開始。",
+  "reply": "2 個工作天內",
+  "partners": "由有登記證的建築師、營造業或室內裝修業承辦，直接跟你簽約。介紹之前，會先給你看公司名稱和登記證字號。"
+ },
+ "line_id": null,
+ "line_url": null,
+ "privacy": { "retention_months": 24 },
+ "guide_reviewer": null,
+ "events": false
+}

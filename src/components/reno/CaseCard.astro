@@ -1,0 +1,5 @@
+---
+import { url, caseNums } from '../../lib/renovation';
+const { c } = Astro.props as any; const im = c.after_images[0], n = caseNums(c).slice(0, 3);
+---
+<a class="card" href={url(`projects/${c.slug}/`)} data-cat={c.category}><img src={`${im.src}-640.webp`} width={im.w} height={im.h} alt={im.alt} loading="lazy" /><h3>{c.title}{c.draft && <span class="dft">草稿</span>}</h3><p>{[c.district, c.building_type, c.project_role].filter(Boolean).join('・') || c.goal}</p>{n.length > 0 && <dl>{n.map(([k, v]: string[]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}</a>

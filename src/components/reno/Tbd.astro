@@ -1,0 +1,6 @@
+---
+// 需要 Simon 決定的內容。有值就顯示，閘門還沒核准時，預覽版會加「草稿」；沒有值就標待確認（正式版閘門會擋，不會出現空白）
+import { site, staging } from '../../lib/renovation';
+const { v, need, gate } = Astro.props as any, draft = staging && gate && !site.gates[gate].ok;
+---
+{v ? <>{v}{draft && <span class="dft">草稿</span>}</> : <span class="tbd">待確認：{need}</span>}

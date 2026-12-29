@@ -1,0 +1,5 @@
+---
+// 檢查表入口：直接露出前幾項真的內容，不遮、不用留資料
+import { CHECKLIST, url } from '../../lib/renovation'; const show = [CHECKLIST[0][1][0], CHECKLIST[1][1][0], CHECKLIST[2][1][0], CHECKLIST[4][1][3]];
+---
+<div class="sheet"><h2>動工前檢查表</h2><p>20 件事，簽約前逐項打勾。直接看，不用留電話。</p><ul>{show.map(([t]) => <li>{t}</li>)}</ul><p>還有 16 項</p><a class="btn" href={url('guide/checklist/')}>打開檢查表</a></div>
