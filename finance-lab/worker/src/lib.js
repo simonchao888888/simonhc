@@ -76,6 +76,11 @@ export async function limited(req, key, max, ttl) {
   await cache.put(k, new Response(String(n), { headers: { 'cache-control': `max-age=${ttl}` } }));
   return n > max;
 }
+// 只看目前累計次數有沒有到上限，不增加次數
+export async function reached(key, max) {
+  const r = await globalThis.caches?.default?.match(new Request(`https://rl.invalid/${key}`));
+  return !!r && Number(await r.text()) >= max;
+}
 
 // CSRF：瀏覽器送來的變更請求必須來自本站（Origin 檢查）；伺服器對伺服器的呼叫用 Bearer token，不受影響
 export function sameOrigin(req, env) {

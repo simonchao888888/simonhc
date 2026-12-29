@@ -339,9 +339,12 @@ async function adminAuth(req, env) {
   return u || null;
 }
 async function admin(req, env, path) {
-  if (await L.limited(req, `adm:${await L.ipHash(env, req)}`, 120, 60)) return L.json({ ok: false }, 429);
+  const ip = await L.ipHash(env, req);
+  if (await L.limited(req, `adm:${ip}`, 120, 60)) return L.json({ ok: false }, 429);
+  // 同一來源密碼錯 10 次，15 分鐘內不再比對密碼（輸入正確的也一樣）
+  if (await L.reached(`admfail:${ip}`, 10)) return L.json({ ok: false, error: '密碼錯誤次數過多，請 15 分鐘後再試。' }, 429);
   const user = await adminAuth(req, env);
-  if (!user) { await L.limited(req, `admfail:${await L.ipHash(env, req)}`, 10, 900); return L.json({ ok: false, error: 'unauthorized' }, 401); }
+  if (!user) { if (req.headers.get('authorization')) await L.limited(req, `admfail:${ip}`, 10, 900); return L.json({ ok: false, error: 'unauthorized' }, 401); }
   const can = (r) => ({ owner: 3, editor: 2, viewer: 1 })[user.role] >= ({ owner: 3, editor: 2, viewer: 1 })[r];
   const q = (sql, ...a) => env.DB.prepare(sql).bind(...a);
   const day = new Date(Date.now() - 24 * 3600e3).toISOString();
