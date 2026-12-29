@@ -4,8 +4,8 @@
 建置時有設定 RENO_DRAFT（repo 外的私人草稿資料夾），這裡也要設定，才會帶到草稿照片。"""
 import os, re, sys, shutil, pathlib, posixpath
 D, O = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2]); shutil.rmtree(O, ignore_errors=True); O.mkdir(parents=True); need = set()
-if os.environ.get('RENO_DRAFT'): shutil.copytree(pathlib.Path(os.environ['RENO_DRAFT']) / 'cases', D / 'renovation/cases', dirs_exist_ok=True)
-file = lambda q: 'files/' + ('-'.join(q.split('/')[-2:]) if '/renovation/cases/' in q else posixpath.basename(q))
+if os.environ.get('RENO_DRAFT'): shutil.copytree(pathlib.Path(os.environ['RENO_DRAFT']) / 'photos', D / 'renovation/photos', dirs_exist_ok=True)
+file = lambda q: 'files/' + posixpath.basename(q)
 def ref(u, here):
     q, h, a = u.partition('#')
     if q.startswith('/renovation/admin'): return u
@@ -21,7 +21,7 @@ for f in sorted((D / 'renovation').rglob('index.html')):
     t = re.sub(r'srcset="([^"]+)"', lambda m: 'srcset="' + ', '.join(' '.join([ref(x.split()[0], here)] + x.split()[1:]) for x in m[1].split(', ')) + '"', t)
     t = t.replace('</head>', '<meta name="rn-static" content="1"><style>#print{display:none!important}</style></head>')  # 預覽環境不支援列印
     t = t.replace(' data-base="/renovation/"', ' data-base="../" data-old="https://simonhc.com/old-house/"')
-    if not here: t = t.replace('</title>', '</title><meta name="claude:search" content="Simon 老屋價值再造網站預覽：新竹老屋留、住、租、賣、建五種做法的比較，含前後對照、初步健檢試算、屋主指南與諮詢表單。紙白與墨綠的建築雜誌風格，類似老屋翻新顧問或室內設計公司的多頁網站。">', 1)
+    if not here: t = t.replace('</title>', '</title><meta name="claude:search" content="Simon 老屋價值再造網站預覽：新竹老屋留、住、租、賣、建五種做法的比較，含前中後對照、案例頁、初步健檢試算、屋主指南與諮詢表單。紙白與墨綠的建築雜誌風格，類似老屋翻新顧問或室內設計公司的多頁網站。">', 1)
     p = O / here / 'index.html'; p.parent.mkdir(parents=True, exist_ok=True); p.write_text(t)
 done = set()
 while need - done:

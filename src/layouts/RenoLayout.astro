@@ -5,8 +5,8 @@ import BrandFooter from '../components/BrandFooter.astro';
 import '../styles/reno.css';
 import '../styles/reno-mod.css';
 import { NAME, url, staging, api, site, talk, caseNav, extraFont } from '../lib/renovation';
-interface Props { title: string; description: string; nav?: string; jsonld?: object[]; crumbs?: [string, string][]; admin?: boolean; og?: string }
-const { title, description, nav = '', jsonld = [], crumbs = [], admin = false, og = '/renovation/og.jpg' } = Astro.props;
+interface Props { title: string; description: string; nav?: string; jsonld?: object[]; crumbs?: [string, string][]; admin?: boolean; og?: string; hero?: boolean }
+const { title, description, nav = '', jsonld = [], crumbs = [], admin = false, og = '/renovation/og-1230.jpg', hero = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href, abs = (p: string) => new URL(p, Astro.site).href;
 const NAV = [['projects', '改造案例'], ['services', '五種做法'], ['assessment', '初步健檢'], ['guide', '屋主指南'], ['founder', '關於 Simon']].filter(([k]) => k !== 'projects' || caseNav);
 const ld = [...jsonld, ...(crumbs.length ? [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['老屋價值再造', url()], ...crumbs].map(([name, u], i) => ({ '@type': 'ListItem', position: i + 1, name, item: abs(u) })) }] : [])];
@@ -41,7 +41,7 @@ const full = `${title}｜${NAME}`;
     {crumbs.length > 0 && <nav class="w crumbs" aria-label="所在位置"><a href={url()}>首頁</a>{crumbs.map(([n, u], i) => i < crumbs.length - 1 ? <a href={u}>{n}</a> : <span aria-current="page">{n}</span>)}</nav>}
     <slot />
   </main>
-  {!admin && nav !== 'assessment' && nav !== 'contact' && <div class="dock" role="region" aria-label="快速入口"><a class="btn" href={url('assessment/')}>免費初步健檢</a><a class="btn line" href={talk.href} data-ev="consult_click">{talk.label}</a></div>}
+  {!admin && nav !== 'assessment' && nav !== 'contact' && <div class={hero ? 'dock off' : 'dock'} role="region" aria-label="快速入口"><a class="btn" href={url('assessment/')}>免費初步健檢</a><a class="btn line" href={talk.href} data-ev="consult_click">{talk.label}</a></div>}
   {!admin && <footer class="ft"><div class="w">
     <p><b>{NAME}</b>　先評估，再投入。</p>
     <p>本站提供資產活化與翻新策略的評估和協調，不是不動產估價，也不是營造、室內裝修、仲介或租賃服務的契約。這些服務要由具備資格的業者簽約承辦。</p>

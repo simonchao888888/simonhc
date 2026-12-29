@@ -4,4 +4,4 @@ import { slots, img, D3, d3 } from '../../../lib/renovation';
 const { slot = '', k, alt, sizes = '(max-width: 900px) 82vw, 320px', eager = false, tag = true, cls = '' } = Astro.props as any;
 const p = slot && slots[slot], m = D3[k], W = p ? [640, 1280, 1600].filter((x, i) => !i || x <= p.w * 1.25) : m.sizes, src = (w: number) => (p ? img(p, w) : d3(k, w)), d = p || m;
 ---
-<img class={cls} src={src(W.find((x: number) => x > 1000) || W[W.length - 1])} srcset={W.map((x: number) => `${src(x)} ${x}w`).join(', ')} sizes={sizes} width={d.w} height={d.h} alt={alt ?? (d.alt || '')} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} decoding="async" />{!p && tag && <small class="sim">3D 示意</small>}
+<img class={cls} src={src(W.find((x: number) => x > 1000) || W[W.length - 1])} srcset={W.map((x: number) => `${src(x)} ${x}w`).join(', ')} sizes={sizes} width={d.w} height={d.h} alt={alt ?? (d.alt || '')} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} decoding={eager ? 'sync' : 'async'} />{!p && tag && <small class="sim">3D 示意</small>}
