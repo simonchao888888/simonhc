@@ -30,8 +30,10 @@ FIN_DAILY_RETIRED = "true"
 GOOGLE_CLIENT_ID = "76694104043-jl8ii7k6bc3nj1eaosm5k45f3dq0sd82.apps.googleusercontent.com"
 TEST_RECIPIENTS = "simon.chao888@gmail.com"
 ADMIN_ALERT_EMAIL = "simon.chao888@gmail.com"
-# 老屋價值再造（simonhc.com/renovation/）諮詢表單收件開關：Simon 核准發布後才改成 "on"
-RENOVATION_LEADS = "off"
+# 老屋價值再造（simonhc.com/renovation/）諮詢表單收件開關：Simon 2026-12-29 指示上線後開啟；要停止收件改成 "off"
+RENOVATION_LEADS = "on"
+# 結案後幾個月自動刪除：要和 src/data/renovation/site.json 的 retention_months、個資告知相同
+RENOVATION_RETENTION_MONTHS = "24"
 
 [[d1_databases]]
 binding = "DB"

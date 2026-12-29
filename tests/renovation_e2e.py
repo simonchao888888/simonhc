@@ -1,12 +1,13 @@
 """老屋價值再造瀏覽器實測。
 準備：1) RENO_STAGING=1 RENO_API=http://localhost:8787 npx astro build --outDir <DIR>，在 <DIR> 開 python3 -m http.server 8811
       2) finance-lab/worker 執行 npx wrangler dev --env dev --local --port 8787（.dev.vars 用測試值）
-執行：python3 tests/renovation_e2e.py <DIR> <axe.min.js 路徑>    （CHROME 可指定瀏覽器路徑）"""
+執行：python3 tests/renovation_e2e.py <DIR> <axe.min.js 路徑>    （CHROME 可指定瀏覽器路徑）
+測正式版：release 改 live 後同樣加 RENO_API 建置，執行時加 LIVE=1（檢查可被索引、沒有草稿字樣；還沒有案例時略過前後對照）"""
 import sys, os, re, json, time, random, pathlib
 from playwright.sync_api import sync_playwright
 DIR = pathlib.Path(sys.argv[1]); AXE = pathlib.Path(sys.argv[2]).read_text(); B = 'http://localhost:8811/renovation/'
 TOK = dict(l.split('=', 1) for l in (pathlib.Path(__file__).parent.parent / 'finance-lab/worker/.dev.vars').read_text().split())['ADMIN_TOKEN']
-R = []
+LIVE = os.environ.get('LIVE') == '1'; R = []
 def ok(name, cond, info=''):
     R.append(bool(cond)); print('PASS' if cond else 'FAIL', name, '' if cond else info)
 BAD = re.compile(r'\bnull\b|undefined|\bNaN\b|\[object|Infinity|Invalid Date')  # 程式的空值跑到畫面上
@@ -15,7 +16,7 @@ with sync_playwright() as p:
     b = p.chromium.launch(executable_path=os.environ.get('CHROME', '/usr/bin/google-chrome'), args=['--no-sandbox'])
     ctx = b.new_context(viewport={'width': 1440, 'height': 900}); ctx.route('**/*', lambda r: r.continue_() if 'localhost' in r.request.url else r.abort())
     pg = ctx.new_page(); errs = []; missing = []
-    pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('response', lambda r: r.status == 404 and missing.append(r.url))
+    pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('response', lambda r: r.status == 404 and '/api/stats' not in r.url and missing.append(r.url))  # 造訪統計只有正式站的 Worker 才有
     over, small, axe, seo, junk = [], [], [], [], []
     for path in PAGES:
         u = B + (path + '/' if path else ''); pg.goto(u)
@@ -30,7 +31,8 @@ with sync_playwright() as p:
         small += [(path, x) for x in pg.evaluate("[...document.querySelectorAll('main .btn,main button,.menu,.dock a,main input:not([type=checkbox]):not([type=radio]):not(.sr),main select')].filter(e=>e.offsetParent&&e.getBoundingClientRect().height<44).map(e=>e.outerHTML.slice(0,80))")]
         s = pg.evaluate("({t:document.title,d:document.querySelector('meta[name=description]').content,h:document.querySelectorAll('h1').length,r:document.querySelector('meta[name=robots]').content,ld:[...document.querySelectorAll('script[type*=ld]')].map(x=>x.textContent)})"); [json.loads(x) for x in s['ld']]
         seo.append(s); junk += [(path, x) for x in BAD.findall(pg.inner_text('body'))]
-        if (s['h'] != 1 and path != 'admin') or 'noindex' not in s['r']: ok('單一 H1 與預覽 noindex：' + path, False, s)
+        if (s['h'] != 1 and path != 'admin') or ('noindex' in s['r']) != (not LIVE or path == 'admin'): ok('單一 H1、索引設定正確：' + path, False, s)
+        if LIVE and path != 'admin' and (w := re.findall('待確認|待補|草稿|預覽版|版型示範|正式版', pg.inner_text('body'))): ok('正式版沒有草稿字樣：' + path, False, w)
     ok(f'{len(PAGES)} 頁 × 7 種寬度沒有橫向溢出', not over, over); ok('axe 無障礙檢查 0 違規（A／AA／最佳實務）', not axe, '\n   '.join(map(str, axe[:12]))); ok('手機按鈕與欄位高度 44px 以上', not small, small[:6])
     ok('每頁標題與描述不重複', len({s['t'] for s in seo}) == len({s['d'] for s in seo}) == len(PAGES)); ok('沒有 JS 錯誤、沒有 404 資源', not errs and not missing, (errs, missing[:5])); ok('各頁文字沒有 null、undefined、NaN', not junk, junk[:5])
     bad = set()
@@ -48,7 +50,9 @@ with sync_playwright() as p:
     ok('頂部品牌列在手機上維持一行', not two, two); pg.set_viewport_size({'width': 390, 'height': 844})
     # 導覽與對照
     pg.goto(B); pg.click('.menu'); ok('手機選單可開', pg.is_visible('#nav')); pg.keyboard.press('Escape'); ok('Esc 關閉並回到按鈕', not pg.is_visible('#nav') and pg.evaluate("document.activeElement.className") == 'menu')
-    c = pg.locator('.cmp input'); c.focus(); [pg.keyboard.press('ArrowRight') for _ in range(10)]; ok('前後對照可用鍵盤', c.input_value() == '60' and pg.locator('.cmp').evaluate("e=>e.style.getPropertyValue('--p')") == '60%')
+    if pg.locator('.cmp').count():
+        c = pg.locator('.cmp input'); c.focus(); [pg.keyboard.press('ArrowRight') for _ in range(10)]; ok('前後對照可用鍵盤', c.input_value() == '60' and pg.locator('.cmp').evaluate("e=>e.style.getPropertyValue('--p')") == '60%')
+    else: ok('正式版還沒有案例：不放示範圖、案例入口', LIVE and not pg.locator('a[href*="/renovation/projects/"]').count())
     # 健檢
     pg.goto(B + 'assessment/#calc'); pg.wait_for_selector('#calc:visible'); ok('#calc 直接開數字試算', not pg.is_visible('#quick')); g = lambda i: pg.inner_text('#o-' + i); F = lambda k, v: pg.fill('#f-' + k, v)
     ok('示範數字', [g('base'), g('after'), g('gain'), g('payback'), g('saleGap'), g('spayback')] == ['178,200 元', '277,200 元', '99,000 元', '8.4 年', '120 萬元', '14.0 年'])

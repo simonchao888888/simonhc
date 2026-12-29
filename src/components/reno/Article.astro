@@ -1,10 +1,10 @@
 ---
-import L from '../../layouts/RenoLayout.astro'; import Tbd from './Tbd.astro'; import { GUIDES, url, site, soft } from '../../lib/renovation';
+import L from '../../layouts/RenoLayout.astro'; import Tbd from './Tbd.astro'; import { GUIDES, url, site, soft, staging } from '../../lib/renovation';
 const { d } = Astro.props as any, rest = [...GUIDES.slice(GUIDES.indexOf(d) + 1), ...GUIDES].filter((g, i, L) => g.slug !== d.slug && L.indexOf(g) === i).slice(0, 2);
 const ld = [{ '@context': 'https://schema.org', '@type': 'Article', headline: d.title, description: d.desc, inLanguage: 'zh-Hant-TW', dateModified: '2026-12-29', author: { '@type': 'Organization', name: 'Simon HC' }, publisher: { '@type': 'Organization', name: 'Simon HC' }, mainEntityOfPage: `https://simonhc.com/renovation/guide/${d.slug}/` }];
 ---
 <L title={d.title} nav="guide" description={d.desc} crumbs={[['屋主指南', url('guide/')], [d.title, url(`guide/${d.slug}/`)]]} jsonld={ld}>
-  <article class="w art"><h1 set:html={soft(d.title)} /><p class="lead">{d.lead}</p><p class="fine">整理：Simon HC，2026 年 12 月 29 日。專業核對：<Tbd v={site.guide_reviewer} need="建築或室內裝修專業人員" /></p>
+  <article class="w art"><h1 set:html={soft(d.title)} /><p class="lead">{d.lead}</p><p class="fine">整理：Simon HC，2026 年 12 月 29 日。{(site.guide_reviewer || staging) && <>專業核對：<Tbd v={site.guide_reviewer} need="建築或室內裝修專業人員" /></>}</p>{!site.guide_reviewer && <p class="rv">這篇是我們自己整理的，還沒有經過專業人員核對。動工、簽約或辦登記之前，請先向建築師、室內裝修業者、地政士或主管機關確認。</p>}
     {d.body.map(([h, ps]: any) => <section><h2 set:html={soft(h)} />{ps.length > 3 ? <ul>{ps.map((p: string) => <li>{p}</li>)}</ul> : ps.map((p: string) => <p>{p}</p>)}</section>)}
     {d.src.length > 0 && <section><h2>資料來源</h2><ul>{d.src.map(([n, u]: string[]) => <li><a href={u}>{n}</a></li>)}</ul><p class="fine">法規可能修正，實際適用以主管機關說明為準。</p></section>}
     <div class="acts"><a class="btn" href={url('assessment/')}>檢查我的房子</a><a class="btn line" href={url('guide/checklist/')}>打開動工前檢查表</a></div></article>

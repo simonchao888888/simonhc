@@ -9,9 +9,12 @@ const P: any = staging && process.env.RENO_DRAFT ? JSON.parse(readFileSync(`${pr
 export const site = { ...S, ...P.site } as any;
 export const options = O as any;
 export const cases = [...(C as any[]).filter((c) => c.status === 'published'), ...(P.cases || [])] as any[];
-const enough = cases.length >= site.cases_min || !!site.cases_waiver;
-const filled = !!(site.hero.src && enough && site.service.area && site.service.fee && site.service.reply && site.service.partners && site.privacy.retention_months && site.guide_reviewer);
-export const live = !staging && site.release === 'live' && filled && Object.values(site.gates).every((g: any) => g.ok === true);
+const G = site.gates, V = site.service, ok = (k: string) => G[k].ok === true;
+/** 首圖、案例、指南核對可以由 Simon 指示先上線（waived，前台照實標示）；其他閘門一定要真的完成 */
+export const live = !staging && site.release === 'live' && ['founder', 'service', 'contact', 'privacy', 'approval'].every(ok) && !!(V.area && V.fee && V.reply && V.partners && site.privacy.retention_months)
+  && [['hero', site.hero.src], ['cases', cases.length >= site.cases_min], ['guide', site.guide_reviewer]].every(([k, done]) => (ok(k) && !!done) || !!G[k].waived);
+/** 還沒有案例時，正式版不放案例頁、選單和示範圖；預覽版保留版型 */
+export const caseNav = staging || cases.length > 0;
 export const show = staging || live;
 /** 預覽版不連線（空字串）；正式版連中央名單服務；本機測試用 RENO_API 指定 */
 export const api = process.env.RENO_API ?? (live ? 'https://finance.simonhc.com' : '');
@@ -145,7 +148,7 @@ export const url = (p = '') => `/renovation/${p}`;
 export const caseNums = (c: any): [string, string][] => { const f = (n: number) => n.toLocaleString('en-US'), sum = (c.itemized_cost || []).reduce((a: number, q: any) => a + q.amount, 0), ok = (v: any) => v !== undefined && v !== null; const rent = ok(c.rent_before) && ok(c.rent_after) ? `${f(c.rent_before)} → ${f(c.rent_after)} 元` : ok(c.rent_after) ? `${f(c.rent_after)} 元` : ''; return ([['投入', sum ? `${f(Math.round(sum / 1000) / 10)} 萬元` : ''], ['月租', rent], ['成交價', ok(c.sale_price) ? `${f(c.sale_price)} 萬元` : '']] as [string, string][]).filter((x) => x[1]); };
 export const intentOf = (id: string) => ({ hold: 'hold', live: 'live', rent: 'rent', sell: 'sell', rebuild: 'rebuild' } as any)[id];
 export const pages = () => [
-  { slug: undefined, page: 'home' }, { slug: 'projects', page: 'projects' }, { slug: 'services', page: 'services' }, { slug: 'assessment', page: 'assessment' }, { slug: 'founder', page: 'founder' }, { slug: 'guide', page: 'guide' }, { slug: 'contact', page: 'contact' }, { slug: 'privacy', page: 'privacy' }, { slug: 'guide/checklist', page: 'checklist' },
+  { slug: undefined, page: 'home' }, ...(caseNav ? [{ slug: 'projects', page: 'projects' }] : []), { slug: 'services', page: 'services' }, { slug: 'assessment', page: 'assessment' }, { slug: 'founder', page: 'founder' }, { slug: 'guide', page: 'guide' }, { slug: 'contact', page: 'contact' }, { slug: 'privacy', page: 'privacy' }, { slug: 'guide/checklist', page: 'checklist' },
   ...GUIDES.map((g) => ({ slug: `guide/${g.slug}`, page: 'article', data: g })),
   ...cases.map((c) => ({ slug: `projects/${c.slug}`, page: 'project', data: c })),
   ...(staging && !cases.length ? [{ slug: 'projects/sample', page: 'project', data: { sample: true, title: '案例版型示範' } }] : []),
