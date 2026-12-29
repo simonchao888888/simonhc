@@ -8,6 +8,8 @@ export const KINDS = { before: '改造前', during: '施工中', after: '完工�
 export const ROOMS = ['客廳', '廚房', '浴室', '臥室', '餐廳', '陽台', '玄關走道', '外觀', '頂樓', '水電管線', '其他'];
 export const WORKS = ['拆除清運', '防水抓漏', '水電管線', '泥作', '隔間', '木作', '廚房', '浴室', '地板', '油漆', '門窗', '燈光', '冷氣', '系統櫃', '家具佈置', '外牆頂樓'];
 export const NOTE_TAGS = ['出租', '出售', '買屋', '施工', '安全', '整棟樓', '其他'];
+/** 首頁可以換成自己照片的位置；沒放就用網站的 3D 示意圖 */
+export const SLOTS = ['worry-1', 'worry-2', 'worry-3', 'worry-4', 'vacancy', 'final'];
 export const PARTNER_KINDS = ['建築師', '營造業', '室內裝修業', '水電', '不動產仲介', '租賃住宅服務業', '地政士', '其他'];
 const LIMIT = { perCase: 60, total: 600, b64: 960_000, sm: 80_000 };
 const s = (v, n = 80) => (typeof v === 'string' ? v.trim().slice(0, n) : '');
@@ -51,13 +53,15 @@ export function cleanSettings(b) {
   if (plans.some((p) => !p.name || !p.price)) e.push('每個服務方案都要有名稱和價格');
   const partners = (Array.isArray(b.partners) ? b.partners : []).slice(0, 12).map((p) => ({ name: s(p?.name, 40), kind: pick(p?.kind, PARTNER_KINDS), license: s(p?.license, 60), consent: p?.consent === true })).filter((p) => p.name || p.license);
   if (partners.some((p) => !p.name || !p.kind || !p.license)) e.push('每家合作業者都要有名稱、類別和登記證字號');
+  // 首頁模組：依順序存 [{ id, on }]；名稱與預設順序由前台決定
+  const seen = new Set(), home = (Array.isArray(b.home) ? b.home : []).slice(0, 20).filter((x) => /^[a-z]{2,12}$/.test(x?.id || '') && !seen.has(x.id) && seen.add(x.id)).map((x) => ({ id: x.id, on: x.on !== false }));
   const r = b.reviewer || {}, reviewer = { name: s(r.name, 30), title: s(r.title, 30), license: s(r.license, 60), date: /^\d{4}-\d{2}-\d{2}$/.test(r.date || '') ? r.date : '', consent: r.consent === true };
-  return { errors: e, v: { line_id: lid, service: { area: s(v.area, 120), fee: s(v.fee, 200), reply: s(v.reply, 40), partners: s(v.partners, 200) }, plans, partners, reviewer } };
+  return { errors: e, v: { line_id: lid, service: { area: s(v.area, 120), fee: s(v.fee, 200), reply: s(v.reply, 40), partners: s(v.partners, 200) }, plans, partners, reviewer, home } };
 }
 /** 對外只給可以公開的：沒取得同意的業者、核對者不輸出 */
 function publicSettings(x) {
   if (!x) return {};
-  const r = x.reviewer || {}, o = { line_id: x.line_id || '', service: Object.fromEntries(Object.entries(x.service || {}).filter(([, v]) => v)), plans: x.plans || [], partners: (x.partners || []).filter((p) => p.consent).map(({ consent, ...p }) => p) };
+  const r = x.reviewer || {}, o = { line_id: x.line_id || '', service: Object.fromEntries(Object.entries(x.service || {}).filter(([, v]) => v)), plans: x.plans || [], partners: (x.partners || []).filter((p) => p.consent).map(({ consent, ...p }) => p), home: x.home || [] };
   if (r.name && r.consent) o.reviewer = { name: r.name, title: r.title, license: r.license, date: r.date };
   return o;
 }
@@ -78,17 +82,19 @@ export async function contentTick(env) {
   return r;
 }
 
+const slotsOf = async (env, f, thumbs) => Object.fromEntries((await env.DB.prepare(`SELECT ${META}${thumbs ? ', sm' : ''} FROM renovation_photos WHERE owner LIKE 'slot:%'`).all()).results.filter((r) => SLOTS.includes(r.owner.slice(5))).map((r) => [r.owner.slice(5), f(r)]));
 /** 網站建置時讀的完整公開內容 */
 export async function publicContent(env, publicCase) {
   const rows = (await env.DB.prepare("SELECT * FROM renovation_cases WHERE status='published' ORDER BY published_at DESC").all()).results, cases = [];
   for (const r of rows) cases.push({ ...publicCase(r), photos: (await photosOf(env, r.id)).map(pub) });
   const shown = async (type) => { const out = []; for (const x of (await list(env, type)).filter((q) => q.on)) { const p = (await photosOf(env, `${type}:${x.id}`)).map(pub); if (!NEED[type](x, p).length) out.push({ ...x, on: undefined, consent: undefined, photo: p[0] }); } return out.sort((a, b) => (b.date || '').localeCompare(a.date || '')); };
-  return { ok: true, cases, notes: await shown('note'), quotes: await shown('quote'), settings: publicSettings(await getKey(env, 'settings')) };
+  return { ok: true, cases, notes: await shown('note'), quotes: await shown('quote'), slots: await slotsOf(env, pub), settings: publicSettings(await getKey(env, 'settings')) };
 }
 export async function publicPhoto(env, id) {
   const r = await env.DB.prepare('SELECT owner, lg FROM renovation_photos WHERE id=?').bind(id).first(); if (!r) return null;
   const [type, key] = r.owner.includes(':') ? r.owner.split(':') : ['case', r.owner];
   if (type === 'case') return (await env.DB.prepare("SELECT 1 FROM renovation_cases WHERE id=? AND status='published'").bind(key).first()) ? r.lg : null;
+  if (type === 'slot') return SLOTS.includes(key) ? r.lg : null;
   const x = await getKey(env, r.owner); return x?.on && !NEED[type](x, [1]).length ? r.lg : null;
 }
 
@@ -99,6 +105,7 @@ export async function contentAdmin(req, env, path, ctx) {
   const guard = async (owner) => {
     const [type, key] = owner.includes(':') ? owner.split(':') : ['case', owner];
     if (type === 'case') { const r = await caseRow(key); return r ? { type, row: r, live: r.status === 'published' } : null; }
+    if (type === 'slot') return SLOTS.includes(key) ? { type, row: {}, live: true } : null; // 首頁圖片一放就公開
     const x = NEED[type] && (await getKey(env, owner)); return x ? { type, row: x, live: x.on === true } : null;
   };
   const done = async (g, body) => L.json({ ok: true, ...body, ...(g.live ? { site: await touchSite(env) } : {}) });
@@ -110,9 +117,10 @@ export async function contentAdmin(req, env, path, ctx) {
     const kind = g.type === 'case' ? (KINDS[q.get('kind')] ? q.get('kind') : '') : g.type, room = g.type === 'case' ? s(q.get('room'), 12) : '', wh = size(q); if (!kind || (g.type === 'case' && !room)) return bad('請選空間，以及改造前、施工中或完工後');
     const im = wh && (await image(req)); if (!im) return bad('照片格式不正確，請重新選一次');
     const n = await env.DB.prepare('SELECT COUNT(*) total, SUM(owner=?) mine, MAX(sort) top FROM renovation_photos').bind(owner).first();
-    if (n.total >= LIMIT.total) return bad(`照片總數已達 ${LIMIT.total} 張，請先刪掉用不到的`, 409); if ((n.mine || 0) >= (g.type === 'case' ? LIMIT.perCase : 1)) return bad(g.type === 'case' ? `每個案例最多 ${LIMIT.perCase} 張` : '這裡只能放一張，請先刪除舊的', 409);
+    if (n.total >= LIMIT.total) return bad(`照片總數已達 ${LIMIT.total} 張，請先刪掉用不到的`, 409); if (g.type === 'case' && (n.mine || 0) >= LIMIT.perCase) return bad(`每個案例最多 ${LIMIT.perCase} 張`, 409);
     const id = L.uid().replace(/-/g, '').slice(0, 16);
-    await env.DB.prepare('INSERT INTO renovation_photos (id, owner, kind, room, alt, sort, w, h, bytes, lg, sm, created_at, created_by) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)').bind(id, owner, kind, room, s(q.get('alt'), 60), (n.top || 0) + 1, wh.w, wh.h, im.bytes, im.lg, im.sm, L.nowIso(), user.id).run();
+    const add = env.DB.prepare('INSERT INTO renovation_photos (id, owner, kind, room, alt, sort, w, h, bytes, lg, sm, created_at, created_by) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)').bind(id, owner, kind, room, s(q.get('alt'), 60), (n.top || 0) + 1, wh.w, wh.h, im.bytes, im.lg, im.sm, L.nowIso(), user.id);
+    await env.DB.batch(g.type === 'case' ? [add] : [env.DB.prepare('DELETE FROM renovation_photos WHERE owner=?').bind(owner), add]); // 筆記、見證和首頁圖片只放一張，新的會換掉舊的
     await log('photos.add', owner, `${kind} ${room}`);
     return done(g, { photo: { id, owner, kind, room, alt: s(q.get('alt'), 60), sort: (n.top || 0) + 1, ...wh, bytes: im.bytes, sm: im.sm } });
   }
@@ -130,7 +138,7 @@ export async function contentAdmin(req, env, path, ctx) {
     }
     const b = await L.readJson(req, 2000).catch(() => ({})), rest = async () => (await photosOf(env, r.owner)).filter((x) => x.id !== r.id);
     if (b.delete === true) {
-      if (g.live && (g.type === 'case' ? caseMissing(g.row, await rest()).length : NEED[g.type](g.row, []).length)) return bad('公開中的內容不能刪掉這張，會少掉必要的照片。請先補上新的，或先下架', 409);
+      if (g.live && (g.type === 'case' ? caseMissing(g.row, await rest()).length : NEED[g.type]?.(g.row, []).length)) return bad('公開中的內容不能刪掉這張，會少掉必要的照片。請先補上新的，或先下架', 409);
       await env.DB.prepare('DELETE FROM renovation_photos WHERE id=?').bind(r.id).run(); await log('photos.delete', r.owner, r.id); return done(g, { deleted: true });
     }
     const next = { ...r, alt: 'alt' in b ? s(b.alt, 60) : r.alt, kind: g.type === 'case' && KINDS[b.kind] ? b.kind : r.kind, room: g.type === 'case' && s(b.room, 12) ? s(b.room, 12) : r.room };
@@ -146,11 +154,11 @@ export async function contentAdmin(req, env, path, ctx) {
   if (path === 'content' && req.method === 'GET') {
     const w = async (type) => Promise.all((await list(env, type)).map(async (x) => { const p = await photosOf(env, `${type}:${x.id}`, true); return { ...x, photo: p[0] || null, missing: NEED[type](x, p) }; }));
     const u = await env.DB.prepare('SELECT COUNT(*) n, SUM(bytes) b FROM renovation_photos').first();
-    return L.json({ ok: true, notes: (await w('note')).sort((a, b) => (b.date || '').localeCompare(a.date || '')), quotes: await w('quote'), settings: (await getKey(env, 'settings')) || {}, photos: { n: u.n, bytes: u.b || 0, max: LIMIT.total }, site: await getKey(env, 'site_state') });
+    return L.json({ ok: true, notes: (await w('note')).sort((a, b) => (b.date || '').localeCompare(a.date || '')), quotes: await w('quote'), slots: await slotsOf(env, (r) => r, true), settings: (await getKey(env, 'settings')) || {}, photos: { n: u.n, bytes: u.b || 0, max: LIMIT.total }, site: await getKey(env, 'site_state') });
   }
   if (path === 'settings' && req.method === 'POST') {
-    if (!can('owner')) return no();
-    const { errors, v } = cleanSettings(await L.readJson(req, 20000).catch(() => ({}))); if (errors.length) return bad(errors.join('；'));
+    if (!can('owner')) return no(); // 只送有改的欄位也可以，其他維持原樣
+    const { errors, v } = cleanSettings({ ...((await getKey(env, 'settings')) || {}), ...(await L.readJson(req, 20000).catch(() => ({}))) }); if (errors.length) return bad(errors.join('；'));
     await putKey(env, 'settings', v, user.id); await log('settings.update'); return L.json({ ok: true, settings: v, site: await touchSite(env) });
   }
   const c = path.match(/^(note|quote)s(?:\/([a-f0-9]{12}))?$/);

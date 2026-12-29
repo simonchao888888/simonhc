@@ -6,7 +6,7 @@
 import * as L from './lib.js';
 import * as M from './email.js';
 import { phoneOk, newId } from './renewal.js';
-import { KINDS, ROOMS, WORKS, NOTE_TAGS, PARTNER_KINDS, photosOf, hasPair, socialLink, touchSite, publicContent, publicPhoto, contentAdmin } from './renovation-content.js';
+import { KINDS, ROOMS, WORKS, NOTE_TAGS, PARTNER_KINDS, SLOTS, photosOf, hasPair, socialLink, touchSite, publicContent, publicPhoto, contentAdmin } from './renovation-content.js';
 
 export const BRAND = 'renovation';
 export const CONSENT_VERSION = 'renovation-2026-12-29';
@@ -156,7 +156,7 @@ async function row(env, r) {
 const cell = (v) => { const t = String(v ?? '').replace(/"/g, '""'); return /^[=+\-@\t\r]/.test(t) ? `"'${t}"` : `"${t}"`; }; // 防 CSV 公式注入
 export async function renovationAdmin(req, env, path, user, audit) {
   const rank = { owner: 3, editor: 2, viewer: 1 }, can = (r) => rank[user.role] >= rank[r], no = () => L.json({ ok: false, error: '這個帳號沒有權限' }, 403), log = (a, t = '', d = '') => audit(env, req, user.id, `renovation.${a}`, t, d);
-  if (path === 'me') return L.json({ ok: true, role: user.role, statuses: STATUSES, categories: CATEGORIES, roles: ROLES, districts: DISTRICTS, types: TYPES, kinds: KINDS, rooms: ROOMS, works: WORKS, note_tags: NOTE_TAGS, partner_kinds: PARTNER_KINDS, lead_capture: on(env) });
+  if (path === 'me') return L.json({ ok: true, role: user.role, statuses: STATUSES, categories: CATEGORIES, roles: ROLES, districts: DISTRICTS, types: TYPES, kinds: KINDS, rooms: ROOMS, works: WORKS, note_tags: NOTE_TAGS, partner_kinds: PARTNER_KINDS, slots: SLOTS, lead_capture: on(env) });
   if (path === 'leads' && req.method === 'GET') {
     const rows = (await env.DB.prepare('SELECT * FROM renovation_leads ORDER BY created_at DESC LIMIT 1000').all()).results; await log('leads.list', '', String(rows.length));
     return L.json({ ok: true, items: await Promise.all(rows.map((r) => row(env, r))) });
