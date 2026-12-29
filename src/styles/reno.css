@@ -7,7 +7,7 @@ body.rn{margin:0;background:var(--paper);color:var(--ink);font:17px/1.8 'Noto Sa
 .rn [hidden]{display:none!important}
 .rn main img,.rn main svg{display:block;max-width:100%;height:auto}
 .rn main{outline:0}
-.rn h1,.rn h2,.rn blockquote,.strat b,.svc>b{font-family:var(--sf);font-weight:600;line-height:1.35;text-wrap:balance}.rn h1,.rn h2,.rn h3,.rn h4,.rn summary{word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
+.rn h1,.rn h2,.rn blockquote,.strat b,.svc>b{font-family:var(--sf);font-weight:600;line-height:1.35;text-wrap:balance}.rn main :is(h1,h2,h3,h4),.rn .faq summary{word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
 .rn h1{font-size:clamp(34px,4.6vw,60px);margin:0 0 18px;line-height:1.25}.rn h2{font-size:clamp(26px,2.8vw,38px);margin:0 0 18px}.rn h3{font-size:19px;line-height:1.5;margin:0 0 8px}
 .rn p{margin:0 0 16px}.rn main a{color:var(--green);text-underline-offset:4px;text-decoration-thickness:1px}
 .rn :focus-visible{outline:3px solid var(--gold);outline-offset:3px}.rn [tabindex="-1"]:focus-visible{outline:0}
