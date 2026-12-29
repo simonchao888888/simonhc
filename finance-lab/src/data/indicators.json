@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-29T15:52:56+08:00",
+ "updated_at": "2026-12-29T18:01:34+08:00",
  "items": [
   {
    "id": "fed_target",
@@ -130,7 +130,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-29T15:52:32+08:00",
+   "fetched_at": "2026-12-29T18:01:12+08:00",
    "revisions": [],
    "stale": false
   },
@@ -218,7 +218,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-29T15:52:34+08:00",
+   "fetched_at": "2026-12-29T18:01:13+08:00",
    "revisions": [],
    "stale": false
   },
@@ -382,7 +382,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-29T15:52:34+08:00",
+   "fetched_at": "2026-12-29T18:01:14+08:00",
    "revisions": [],
    "stale": false
   },
@@ -546,7 +546,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-29T15:52:34+08:00",
+   "fetched_at": "2026-12-29T18:01:14+08:00",
    "revisions": [],
    "stale": false
   },
@@ -710,7 +710,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-29T15:52:34+08:00",
+   "fetched_at": "2026-12-29T18:01:14+08:00",
    "revisions": [],
    "stale": false
   },
@@ -874,7 +874,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-29T15:52:34+08:00",
+   "fetched_at": "2026-12-29T18:01:14+08:00",
    "revisions": [],
    "stale": false
   },
@@ -1040,7 +1040,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-29T15:52:34+08:00",
+   "fetched_at": "2026-12-29T18:01:14+08:00",
    "revisions": [],
    "stale": false
   },
@@ -1204,7 +1204,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-29T15:52:46+08:00",
+   "fetched_at": "2026-12-29T18:01:27+08:00",
    "revisions": [],
    "stale": false
   },
@@ -1383,7 +1383,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-29T15:52:48+08:00",
+   "fetched_at": "2026-12-29T18:01:29+08:00",
    "revisions": [],
    "stale": false
   },
@@ -1398,13 +1398,9 @@
    "explain": "全體金融機構購置住宅貸款的期底餘額（原始單位百萬元，本站換算為億元）。",
    "release": "央行每月下旬公布上月底資料",
    "series_code": "央行 EF99M01.csv：消費者貸款-購置住宅貸款-原始值",
-   "value": 120947.0,
-   "period": "2026-10",
+   "value": 121394.0,
+   "period": "2026-11",
    "history": [
-    {
-     "date": "2023-11",
-     "v": 99321.0
-    },
     {
      "date": "2023-12",
      "v": 100377.0
@@ -1544,10 +1540,14 @@
     {
      "date": "2026-10",
      "v": 120947.0
+    },
+    {
+     "date": "2026-11",
+     "v": 121394.0
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-29T15:52:49+08:00",
+   "fetched_at": "2026-12-29T18:01:31+08:00",
    "revisions": [],
    "stale": false
   },
@@ -1563,8 +1563,8 @@
    "release": "每個台北外匯市場營業日收盤後更新",
    "series_code": "央行 OpenData FTDOpenData_Day（備援 FRED DEXTAUS）",
    "source_url": "https://data.gov.tw/dataset/7232",
-   "value": 33.031,
-   "period": "2026-12-28",
+   "value": 33.025,
+   "period": "2026-12-29",
    "history": [
     {
      "date": "2024-01-31",
@@ -1707,12 +1707,12 @@
      "v": 32.946
     },
     {
-     "date": "2026-12-28",
-     "v": 33.031
+     "date": "2026-12-29",
+     "v": 33.025
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-29T15:52:51+08:00",
+   "fetched_at": "2026-12-29T18:01:31+08:00",
    "revisions": [],
    "stale": false
   },
@@ -1879,7 +1879,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-29T15:52:51+08:00",
+   "fetched_at": "2026-12-29T18:01:31+08:00",
    "revisions": [],
    "stale": false
   },
@@ -2046,7 +2046,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-29T15:52:51+08:00",
+   "fetched_at": "2026-12-29T18:01:31+08:00",
    "revisions": [],
    "stale": false
   },
@@ -2213,7 +2213,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-29T15:52:51+08:00",
+   "fetched_at": "2026-12-29T18:01:31+08:00",
    "revisions": [],
    "stale": false
   },
@@ -2379,7 +2379,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-29T15:52:51+08:00",
+   "fetched_at": "2026-12-29T18:01:31+08:00",
    "revisions": [],
    "stale": false
   },
@@ -2545,7 +2545,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-29T15:52:51+08:00",
+   "fetched_at": "2026-12-29T18:01:31+08:00",
    "revisions": [],
    "stale": false
   },
@@ -2711,7 +2711,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-29T15:52:51+08:00",
+   "fetched_at": "2026-12-29T18:01:31+08:00",
    "revisions": [],
    "stale": false
   },
@@ -2783,7 +2783,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-29T15:52:51+08:00",
+   "fetched_at": "2026-12-29T18:01:31+08:00",
    "revisions": [],
    "stale": false
   },
@@ -2950,7 +2950,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-29T15:52:51+08:00",
+   "fetched_at": "2026-12-29T18:01:31+08:00",
    "revisions": [],
    "stale": false
   },
@@ -2966,14 +2966,10 @@
    "group": "tw",
    "release": "央行每月下旬公布上月月均",
    "series_code": "央行 EG37M01.csv：隔夜-加權平均-原始值(%)",
-   "value": 0.811,
-   "period": "2026-10",
+   "value": 0.812,
+   "period": "2026-11",
    "source_url": "https://www.cbc.gov.tw/public/data/OpenData/經研處/EG37M01.csv",
    "history": [
-    {
-     "date": "2023-11",
-     "v": 0.688
-    },
     {
      "date": "2023-12",
      "v": 0.686
@@ -3113,10 +3109,14 @@
     {
      "date": "2026-10",
      "v": 0.811
+    },
+    {
+     "date": "2026-11",
+     "v": 0.812
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-29T15:52:52+08:00",
+   "fetched_at": "2026-12-29T18:01:32+08:00",
    "revisions": [],
    "stale": false
   },
@@ -3132,14 +3132,10 @@
    "group": "tw",
    "release": "央行每月 23 日前後公布上月資料",
    "series_code": "央行 EF01M01.csv：貨幣總計數-M2-日平均-年增率",
-   "value": 7.11,
-   "period": "2026-10",
+   "value": 6.1,
+   "period": "2026-11",
    "source_url": "https://www.cbc.gov.tw/public/data/OpenData/經研處/EF01M01.csv",
    "history": [
-    {
-     "date": "2023-11",
-     "v": 5.33
-    },
     {
      "date": "2023-12",
      "v": 5.3
@@ -3279,10 +3275,14 @@
     {
      "date": "2026-10",
      "v": 7.11
+    },
+    {
+     "date": "2026-11",
+     "v": 6.1
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-29T15:52:53+08:00",
+   "fetched_at": "2026-12-29T18:01:33+08:00",
    "revisions": [],
    "stale": false
   },
@@ -3299,13 +3299,9 @@
    "release": "金管會／央行每月公布，約落後 1–2 個月",
    "series_code": "央行 EF07M01.csv：本國銀行逾放比率",
    "value": 0.15,
-   "period": "2026-09",
+   "period": "2026-10",
    "source_url": "https://www.cbc.gov.tw/public/data/OpenData/經研處/EF07M01.csv",
    "history": [
-    {
-     "date": "2023-10",
-     "v": 0.16
-    },
     {
      "date": "2023-11",
      "v": 0.15
@@ -3445,10 +3441,14 @@
     {
      "date": "2026-09",
      "v": 0.15
+    },
+    {
+     "date": "2026-10",
+     "v": 0.15
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-29T15:52:54+08:00",
+   "fetched_at": "2026-12-29T18:01:33+08:00",
    "revisions": [],
    "stale": false
   },
@@ -3614,7 +3614,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-29T15:52:56+08:00",
+   "fetched_at": "2026-12-29T18:01:34+08:00",
    "revisions": [],
    "stale": false
   }
