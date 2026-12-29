@@ -11,15 +11,16 @@ export function pipelinePlan(d) {
   return [];                                                   // 深夜 00–04 不跑，官方來源也很少發布
 }
 
-export async function dispatchPipeline(env, stage) {
+/** 觸發 GitHub Actions 工作流程（需要 GH_DISPATCH_TOKEN）。不回傳金鑰 */
+export async function dispatchWorkflow(env, file, inputs, label) {
   if (!env.GH_DISPATCH_TOKEN) return { ok: false, skipped: true, message: '未設定 GH_DISPATCH_TOKEN，改靠 GitHub 內建排程（可能延遲）' };
   const repo = env.GH_REPO || 'simonchao888888/simonhc';
-  const r = await fetch(`https://api.github.com/repos/${repo}/actions/workflows/finance-pipeline.yml/dispatches`, {
+  const r = await fetch(`https://api.github.com/repos/${repo}/actions/workflows/${file}/dispatches`, {
     method: 'POST',
     headers: { authorization: `Bearer ${env.GH_DISPATCH_TOKEN}`, accept: 'application/vnd.github+json', 'user-agent': 'simon-finance-worker', 'x-github-api-version': '2022-11-28', 'content-type': 'application/json' },
-    body: JSON.stringify({ ref: 'main', inputs: { stage } }),
+    body: JSON.stringify({ ref: 'main', ...(inputs ? { inputs } : {}) }),
   }).catch((e) => ({ ok: false, status: 0, text: async () => String(e) }));
-  if (r.status === 204) return { ok: true, message: `已觸發 ${stage}` };
-  return { ok: false, message: `觸發 ${stage} 失敗：HTTP ${r.status} ${(await r.text()).slice(0, 160)}` };  // 不回傳金鑰
+  if (r.status === 204) return { ok: true, message: `已觸發 ${label}` };
+  return { ok: false, message: `觸發 ${label} 失敗：HTTP ${r.status} ${(await r.text()).slice(0, 160)}` };
 }
-
+export const dispatchPipeline = (env, stage) => dispatchWorkflow(env, 'finance-pipeline.yml', { stage }, stage);
