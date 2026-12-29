@@ -1,5 +1,5 @@
 // 快速健檢：一次一題。單選按下就到下一題，複選要按「下一題」。結果用 textContent 顯示。
-import { QUESTIONS as Q, evaluate, valid, toLead, toText } from '../../lib/reno-check.mjs';
+import { QUESTIONS as Q, evaluate, valid, toLead, toLine, toText } from '../../lib/reno-check.mjs';
 import { STRATEGY_NAMES as N } from './names.js';
 import { track } from './common.js';
 const $ = (i) => document.getElementById(i), box = $('quick'), calc = $('calc'), how = $('how'), base = box.dataset.base;
@@ -20,7 +20,7 @@ function result() {
   const copy = h('button', { type: 'button', className: 'btn line', onclick: async () => { const t = toText(a); try { await navigator.clipboard.writeText(t); copy.textContent = '已複製'; setTimeout(() => { copy.textContent = '複製結果'; }, 1800); } catch { area.hidden = false; area.value = t; area.focus(); area.select(); } } }, '複製結果'), area = h('textarea', { hidden: true, readOnly: true, rows: 8, 'aria-label': '健檢結果' });
   const ask = h('a', { className: 'btn', href: page('contact/'), onclick: () => { track('consult_click'); try { sessionStorage.setItem('rn-check', JSON.stringify(toLead(a))); } catch { /* 帶不過去就空白表單 */ } } }, '帶著回答去諮詢');
   // 手機而且有 LINE 官方帳號：打開對話框並先填好健檢結果，由屋主自己按傳送。結果只有選項文字，沒有金額
-  const viaLine = box.dataset.line && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ? h('a', { className: 'btn', href: box.dataset.line + encodeURIComponent(toText(a).slice(0, 900)), onclick: () => track('consult_click') }, '把結果傳到 LINE 問 Simon') : null; if (viaLine) ask.classList.add('line');
+  const viaLine = box.dataset.line && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ? h('a', { className: 'btn', href: box.dataset.line + encodeURIComponent(toLine(a)), onclick: () => track('consult_click') }, '把結果傳到 LINE 問 Simon') : null; if (viaLine) ask.classList.add('line');
   out.replaceChildren(h('h2', { id: 'qr-t', tabIndex: -1 }, r.title), sec('馬上處理', r.urgent, 'urg'), sec('動工前先做', r.first),
     h('section', {}, h('h3', {}, '先比較這兩種做法'), h('div', { className: 'pair' }, r.compare.map(([k, w]) => h('a', { href: page('services/') + '#' + k }, h('b', { 'aria-hidden': 'true' }, N[k][0]), h('strong', {}, N[k][1]), h('span', {}, w))))),
     h('section', {}, h('h3', {}, '先不要做'), h('ul', {}, r.avoid.map((x) => h('li', {}, x)))),

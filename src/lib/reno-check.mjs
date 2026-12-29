@@ -59,6 +59,11 @@ export function toLead(a) {
   const parts = [a.use === 'inherited' && '剛繼承或剛買', pick('issues').length && `屋況：${pick('issues').join('／')}`, pick('plan').length && `想做：${pick('plan').join('／')}`, a.owner !== 'self' && `產權：${label('owner', a.owner)}`].filter(Boolean);
   return { intent: a.goal, building_type: label('type', a.type), condition: { empty: '空著沒用', rented: '出租中', living: '自己住', inherited: '' }[a.use], message: parts.length ? `健檢回答：${parts.join('；')}` : '' };
 }
+/** 帶到 LINE 對話框的內容：六個回答加一句結果，短到一眼看完 */
+export function toLine(a) {
+  const T = { use: '現在', type: '房子', issues: '屋況', plan: '想做', owner: '登記', goal: '想法' };
+  return ['我做了老屋快速健檢，想問 Simon：', ...QUESTIONS.map((q) => `・${T[q.id]}：${q.multi ? a[q.id].map((k) => label(q.id, k)).join('／') : label(q.id, a[q.id])}`), `結果：${evaluate(a).title}`].join('\n');
+}
 export function toText(a) {
   const r = evaluate(a), sec = (t, L) => (L.length ? ['', t, ...L.map((x) => (Array.isArray(x) ? `・${x[0]}：${x[1]}` : `・${x}`))] : []);
   return ['Simon 老屋價值再造｜快速健檢', '', ...QUESTIONS.map((q) => `${q.t} ${q.multi ? a[q.id].map((k) => label(q.id, k)).join('／') : label(q.id, a[q.id])}`), '', `結果：${r.title}`, ...sec('馬上處理', r.urgent), ...sec('動工前先做', r.first), ...sec('先不要做', r.avoid), '', '依固定規則整理，不是結構鑑定、估價或法律意見。'].join('\n');

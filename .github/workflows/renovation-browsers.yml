@@ -1,5 +1,6 @@
 # 老屋價值再造（/renovation/）跨瀏覽器實測：Chromium、Firefox、WebKit、macOS 真 Safari、iPhone 模擬器。
 # 只建置預覽版在主機上測，不部署、不連正式站、不使用任何密鑰。
+# WebKit 用官方映像（系統套件已裝好，不受套件站速度影響）；macos-15 常排不到，用 macos-26。
 name: 老屋價值再造 跨瀏覽器實測
 on:
   push:
@@ -10,11 +11,11 @@ permissions: { contents: read }
 concurrency: { group: renovation-browsers, cancel-in-progress: true }
 jobs:
   test:
-    strategy: { fail-fast: false, matrix: { include: [{ b: chromium, os: ubuntu-latest }, { b: firefox, os: ubuntu-latest }, { b: webkit, os: ubuntu-latest }, { b: mac, os: macos-15 }, { b: iphone, os: macos-15 }] } }
+    strategy: { fail-fast: false, matrix: { include: [{ b: chromium, os: ubuntu-latest }, { b: firefox, os: ubuntu-latest }, { b: webkit, os: ubuntu-latest, image: 'mcr.microsoft.com/playwright:v1.66.1-noble' }, { b: mac, os: macos-26 }, { b: iphone, os: macos-26 }] } }
     name: ${{ matrix.b }}
     runs-on: ${{ matrix.os }}
+    container: ${{ matrix.image }}
     timeout-minutes: 30
-    env: { SHOT: '${{ github.workspace }}/shots' }
     steps:
       - uses: actions/checkout@v4
         with: { persist-credentials: false }
@@ -26,9 +27,12 @@ jobs:
           RENO_STAGING=1 npx astro build --outDir "$RUNNER_TEMP/rn" > "$RUNNER_TEMP/b1.log" 2>&1 || { tail -40 "$RUNNER_TEMP/b1.log"; exit 1; }
           RENO_STAGING=1 RENO_DRAFT=tests/fixtures/renovation-line npx astro build --outDir "$RUNNER_TEMP/line" > "$RUNNER_TEMP/b2.log" 2>&1 || { tail -40 "$RUNNER_TEMP/b2.log"; exit 1; }
       - if: runner.os == 'Linux'
-        run: npm i --no-save --no-audit --no-fund playwright && npx playwright install --with-deps ${{ matrix.b }} && node tests/renovation_browsers.mjs "$RUNNER_TEMP/rn" "$RUNNER_TEMP/line" ${{ matrix.b }}
+        run: |
+          npm i --no-save --no-audit --no-fund playwright@1.66.1
+          [ -n "${{ matrix.image }}" ] || npx playwright install --with-deps ${{ matrix.b }}
+          SHOT="$GITHUB_WORKSPACE/shots" node tests/renovation_browsers.mjs "$RUNNER_TEMP/rn" "$RUNNER_TEMP/line" ${{ matrix.b }}
       - if: runner.os == 'macOS'
-        run: sudo safaridriver --enable && node tests/renovation_safari.mjs "$RUNNER_TEMP/rn" "$RUNNER_TEMP/line" ${{ matrix.b }}
+        run: sudo safaridriver --enable && SHOT="$GITHUB_WORKSPACE/shots" node tests/renovation_safari.mjs "$RUNNER_TEMP/rn" "$RUNNER_TEMP/line" ${{ matrix.b }}
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: 'shots-${{ matrix.b }}', path: shots, retention-days: 3, if-no-files-found: ignore }

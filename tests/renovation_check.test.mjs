@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { QUESTIONS, evaluate, valid, toLead, toText } from '../src/lib/reno-check.mjs';
+import { QUESTIONS, evaluate, valid, toLead, toLine, toText } from '../src/lib/reno-check.mjs';
 import { vacancy } from '../src/lib/reno-calc.mjs';
 const base = { use: 'empty', type: 'apt', issues: ['none'], plan: ['noplan'], owner: 'self', goal: 'hold' }, run = (x) => evaluate({ ...base, ...x }), O = JSON.parse(readFileSync(new URL('../src/data/renovation/options.json', import.meta.url), 'utf8'));
 const sub = (L) => { const alone = L.alone, m = L.opts.map((o) => o[0]).filter((k) => !alone.includes(k)), out = alone.map((k) => [k]); for (let i = 1; i < 1 << m.length; i++) out.push(m.filter((_, j) => i >> j & 1)); return out; };
@@ -22,6 +22,7 @@ test('還沒繼承登記：先登記、不要簽約、給繼承指南', () => { 
 test('自住和重建不導向回收試算', () => { for (const goal of ['live', 'rebuild']) assert.ok(!run({ goal }).links.some((x) => x[0] === 'calc')); assert.equal(run({ goal: 'rebuild' }).links[0][0], 'old-house'); });
 test('不完整、不存在或互斥的回答不通過', () => { assert.ok(!valid({})); assert.ok(!valid({ ...base, use: 'x' })); assert.ok(!valid({ ...base, issues: [] })); assert.ok(!valid({ ...base, issues: ['none', 'leak'] })); });
 test('帶去諮詢的內容沒有金額，沒有問題時留空', () => { assert.equal(toLead(base).message, ''); const m = toLead({ ...base, issues: ['leak'], plan: ['bath'], owner: 'shared' }).message; assert.equal(m, '健檢回答：屋況：漏水、壁癌；想做：增加浴室或廁所；產權：跟別人共有'); assert.match(toText(base), /不是結構鑑定/); });
+test('帶到 LINE 的內容：六個回答加結果，沒有金額，最多題也很短', () => { const t = toLine({ ...base, issues: ['crack', 'elec', 'leak', 'pipe'], plan: ['bath', 'rooms', 'wall'], owner: 'notyet' }); assert.equal(t.split('\n').length, 8); assert.ok(t.length < 220, String(t.length)); assert.match(t, /結果：先處理安全問題$/); assert.ok(!/\d+ ?(元|萬)/.test(t)); });
 test('空屋成本：機會成本與實付分開，支出只算空著的月份', () => { assert.deepEqual(vacancy({ rent: 18000, months: 12, cost: 24000 }), { lost: 216000, paid: 24000, total: 240000, monthly: 20000 }); const r = vacancy({ rent: 20000, months: 3, cost: 24000 }); assert.equal(r.lost, 60000); assert.equal(r.paid, 6000); assert.equal(vacancy({ rent: 1, months: 0, cost: 1 }).monthly, 0); });
 test('空屋成本：空白、負數、超過 12 個月不計算', () => { for (const x of [{ rent: '' }, { rent: -1 }, { months: 13 }, { cost: 'a' }]) assert.equal(vacancy({ rent: 1, months: 1, cost: 1, ...x }), null); });
 test('五種做法名稱、指南網址和健檢結果對得上', async () => { const { STRATEGY_NAMES: N } = await import('../src/scripts/reno/names.js'), lib = readFileSync(new URL('../src/lib/renovation.ts', import.meta.url), 'utf8'); for (const [k, [ch, name]] of Object.entries(N)) assert.ok(lib.includes(`id: '${k}', ch: '${ch}', name: '${name}'`)); for (const s of ['inherited-house', 'renovation-permit', 'repair-order', 'rental-ready']) assert.ok(lib.includes(`slug: '${s}'`)); });
