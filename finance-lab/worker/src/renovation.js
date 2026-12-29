@@ -1,11 +1,12 @@
 // Simon 老屋價值再造（simonhc.com/renovation/）：屋主諮詢、最小 CRM、案例管理
-// 公開：GET /api/renovation/status、/cases；POST /api/renovation/lead、/mine、/event
+// 公開：GET /api/renovation/status、/content、/photo/<id>；POST /api/renovation/lead、/mine、/event
 // 後台：/api/admin/renovation/*（沿用既有 Bearer 登入、角色與稽核紀錄）
 // 開關：RENOVATION_LEADS="on" 才收件。沒開時一律回 503，前端據實顯示「沒有送出」。
 // 不收：門牌、權狀、身分證字號、平面圖、任何試算金額。
 import * as L from './lib.js';
 import * as M from './email.js';
 import { phoneOk, newId } from './renewal.js';
+import { KINDS, ROOMS, WORKS, NOTE_TAGS, PARTNER_KINDS, SLOTS, photosOf, photoMap, addThumbs, hasPair, socialLink, touchSite, publicContent, publicPhoto, contentAdmin } from './renovation-content.js';
 
 export const BRAND = 'renovation';
 export const CONSENT_VERSION = 'renovation-2026-12-29';
@@ -78,7 +79,7 @@ async function lead(req, env) {
   } catch (e) { await env.DB.prepare('DELETE FROM renovation_dedupe WHERE hash=?').bind(h).run(); throw e; }
   if (!test) await bump(env, 'lead_submit_success', origin);
   // 通知信不含姓名與聯絡方式，要看請進後台
-  const admin = await mail(env, env.ADMIN_ALERT_EMAIL, `${test ? '[測試] ' : ''}[老屋價值再造] 新名單 ${id}｜${v.district}｜${INTENTS[v.intent]}`, `編號：${id}\n地區：${v.district}\n想法：${INTENTS[v.intent]}\n\n聯絡方式請登入後台查看：https://simonhc.com/renovation/admin/`);
+  const admin = await mail(env, env.ADMIN_ALERT_EMAIL, `${test ? '[測試] ' : ''}[老屋價值再造] 新名單 ${id}｜${v.district}｜${INTENTS[v.intent]}`, `編號：${id}\n地區：${v.district}\n想法：${INTENTS[v.intent]}\n\n聯絡方式請登入後台查看：https://simonhc.com/renovation/admin/#leads`);
   const customer = v.kind === 'email' ? await mail(env, v.value, `已收到你的老屋諮詢（編號 ${id}）`, `你好，\n\n已收到你的諮詢，編號：${id}\n想法：${INTENTS[v.intent]}\n\n要更正或刪除資料，請回信並附上編號。\n這封信只代表收到資料，不是估價，也不是委託契約。`) : 'not_applicable';
   await env.DB.prepare('UPDATE renovation_leads SET notify_status=? WHERE lead_id=?').bind(`admin:${admin}|customer:${customer}`, id).run();
   return L.json({ ok: true, id, key: await key(env, id), notified: admin === 'ok', mailed: customer === 'ok' });
@@ -106,35 +107,43 @@ async function event(req, env) {
 export const CATEGORIES = ['自住翻新', '出租活化', '出售策略', '重建評估'];
 export const ROLES = ['自有投資', '客戶委託', '其他已核實'];
 const num = (v) => (v === null || v === undefined || v === '' || !Number.isFinite(Number(v)) ? null : Number(v));
-const IMG = /^\/renovation\/cases\/[a-z0-9-]+\/[a-z0-9-]+$/; // 圖片由 scripts/renovation/photos.mjs 產生，只存不含尺寸的路徑
-const imgs = (v) => (Array.isArray(v) ? v.slice(0, 20).map((x) => ({ src: s(x?.src, 160), alt: s(x?.alt, 120), w: num(x?.w), h: num(x?.h) })).filter((x) => IMG.test(x.src)) : []);
+const SLUG = { 新竹市東區: 'east', 新竹市北區: 'north', 新竹市香山區: 'xiangshan', 竹北市: 'zhubei', 竹東鎮: 'zhudong', 新埔鎮: 'xinpu', 關西鎮: 'guanxi', 湖口鄉: 'hukou', 新豐鄉: 'xinfeng', 芎林鄉: 'qionglin', 橫山鄉: 'hengshan', 北埔鄉: 'beipu', 寶山鄉: 'baoshan', 峨眉鄉: 'emei', 尖石鄉: 'jianshi', 五峰鄉: 'wufeng' };
+const NUMS = ['age_at_renovation', 'area_ping', 'days', 'cost_total', 'rent_before', 'rent_after', 'sale_price'], TEXTS = ['problem', 'decision', 'work_scope', 'outcome', 'notes'], FLAGS = ['photo_rights', 'same_property_confirmed', 'disclosure_consent', 'privacy_masked', 'numbers_verified'];
 export function cleanCase(b, old = {}) {
   const x = { ...old }, set = (k, f) => { if (k in b) x[k] = f(b[k]); };
-  set('title', (v) => s(v, 60)); set('category', (v) => pick(v, CATEGORIES)); set('project_role', (v) => pick(v, ROLES)); set('district', (v) => pick(v, DISTRICTS)); set('building_type', (v) => pick(v, TYPES));
-  for (const k of ['age_at_renovation', 'area_ping', 'rent_before', 'rent_after', 'sale_price']) set(k, num);
-  for (const k of ['goal', 'work_scope', 'notes']) set(k, (v) => s(v, 1500));
-  for (const k of ['renovated_from', 'renovated_to', 'result_date']) set(k, (v) => (/^\d{4}-\d{2}$/.test(v || '') ? v : ''));
+  set('title', (v) => s(v, 40)); set('goal', (v) => s(v, 120)); set('category', (v) => pick(v, CATEGORIES)); set('project_role', (v) => pick(v, ROLES)); set('district', (v) => pick(v, DISTRICTS)); set('building_type', (v) => pick(v, TYPES));
+  for (const k of NUMS) set(k, (v) => { const n = num(v); return n === null || n < 0 ? null : n; });
+  for (const k of TEXTS) set(k, (v) => s(v, 1500));
+  for (const k of ['renovated_from', 'renovated_to', 'result_date']) set(k, (v) => (/^\d{4}-(0[1-9]|1[0-2])$/.test(v || '') ? v : ''));
+  set('works', (v) => WORKS.filter((w) => Array.isArray(v) && v.includes(w)));
+  set('cost_note', (v) => s(v, 200)); // 總額包含什麼、不包含什麼
   set('result_basis', (v) => s(v, 300)); // 數字的口徑與來源說明
   set('itemized_cost', (v) => (Array.isArray(v) ? v.slice(0, 30).map((q) => ({ item: s(q?.item, 40), amount: num(q?.amount) })).filter((q) => q.item && q.amount !== null && q.amount >= 0) : []));
-  set('before_images', imgs); set('after_images', imgs);
-  for (const k of ['photo_rights', 'same_property_confirmed', 'disclosure_consent', 'privacy_masked', 'numbers_verified']) set(k, (v) => v === true);
+  set('video_url', (v) => socialLink(v)); set('cover', (v) => (/^[a-f0-9]{16}$/.test(v || '') ? v : ''));
+  set('split_rooms', (v) => (Array.isArray(v) ? v.slice(0, 20).map((q) => s(q, 12)).filter(Boolean) : [])); // 前後角度不同的空間：並排，不做拖曳對照
+  for (const k of [...FLAGS, 'featured']) set(k, (v) => v === true);
   return x;
 }
-/** 發布前必須補齊的項目；任何結果數字都要有日期、口徑與核對 */
-export function missing(x, priv = '') {
-  const m = [], need = (ok, t) => { if (!ok) m.push(t); };
-  need(x.title, '標題'); need(x.category, '分類'); need(x.project_role, '案件角色'); need(x.district, '行政區'); need(x.building_type, '物件類型'); need(x.goal, '改造目標'); need(x.work_scope, '工項');
-  need(x.before_images?.length, '改造前照片'); need(x.after_images?.length, '改造後照片'); need([...(x.before_images || []), ...(x.after_images || [])].every((q) => q.alt && q.w && q.h), '每張照片的說明與尺寸');
-  need(x.photo_rights, '照片使用權'); need(x.same_property_confirmed, '同一物件確認'); need(x.disclosure_consent, '公開同意'); need(x.privacy_masked, '住戶與門牌遮蔽');
-  if (x.itemized_cost?.length || [x.rent_before, x.rent_after, x.sale_price].some((v) => v !== null && v !== undefined)) { need(x.numbers_verified, '數字核對'); need(x.result_date, '數字日期'); need(x.result_basis, '數字口徑'); need(priv, '佐證位置'); }
+/** 發布前必須補齊的項目；任何數字都要核對過，並留下佐證位置 */
+export function missing(x, priv = '', photos = []) {
+  const m = [], need = (ok, t) => { if (!ok) m.push(t); }, has = (...k) => k.some((q) => x[q] !== null && x[q] !== undefined && x[q] !== '');
+  need(x.title, '標題'); need(x.goal, '一句話重點'); need(x.category, '分類'); need(x.project_role, '自有投資或客戶委託'); need(x.district, '行政區'); need(x.building_type, '房屋類型'); need(x.works?.length || x.work_scope, '做了哪些工項');
+  need(hasPair(photos), '同一個空間的改造前和完工後照片，至少各一張');
+  need(x.photo_rights, '確認照片可以使用'); need(x.same_property_confirmed, '確認前後是同一間房子'); need(x.disclosure_consent, '確認屋主同意公開'); need(x.privacy_masked, '確認門牌、人臉和個資都遮住了');
+  const cost = has('cost_total') || x.itemized_cost?.length, result = has('rent_before', 'rent_after', 'sale_price');
+  if (has('cost_total')) need(x.cost_note, '投入金額包含什麼');
+  if (result) { need(x.result_date, '租金或售價是什麼時候的'); need(x.result_basis, '租金或售價怎麼算的'); }
+  if (cost || result) { need(x.numbers_verified, '確認數字核對過'); need(priv, '數字的佐證放在哪裡'); }
   return m;
 }
-const PUBLIC = ['title', 'category', 'project_role', 'district', 'building_type', 'age_at_renovation', 'area_ping', 'goal', 'work_scope', 'before_images', 'after_images', 'renovated_from', 'renovated_to', 'itemized_cost', 'rent_before', 'rent_after', 'sale_price', 'result_date', 'result_basis', 'notes'];
-const publicCase = (r) => { const x = JSON.parse(r.data_json); return { id: r.id, slug: r.slug, status: 'published', updated_at: r.updated_at || r.created_at, ...Object.fromEntries(PUBLIC.map((k) => [k, x[k]]).filter(([, v]) => v !== null && v !== undefined && v !== '' && !(Array.isArray(v) && !v.length))) }; };
+const PUBLIC = ['title', 'goal', 'category', 'project_role', 'district', 'building_type', ...NUMS, ...TEXTS, 'works', 'cost_note', 'itemized_cost', 'renovated_from', 'renovated_to', 'result_date', 'result_basis', 'video_url', 'cover', 'split_rooms', 'featured'];
+const publicCase = (r) => { const x = JSON.parse(r.data_json); return { slug: r.slug, published_at: (r.published_at || r.created_at).slice(0, 10), updated_at: (r.updated_at || r.created_at).slice(0, 10), ...Object.fromEntries(PUBLIC.map((k) => [k, x[k]]).filter(([, v]) => v !== null && v !== undefined && v !== '' && v !== false && !(Array.isArray(v) && !v.length))) }; };
 
 export async function renovationApi(req, env, p, audit) {
   if (p === '/api/renovation/status') return L.json({ ok: true, lead_capture: on(env), email_ready: M.configured(env), alert_ready: !!env.ADMIN_ALERT_EMAIL && M.configured(env) });
-  if (p === '/api/renovation/cases' && req.method === 'GET') return L.json({ ok: true, items: (await env.DB.prepare("SELECT * FROM renovation_cases WHERE status='published' ORDER BY published_at DESC").all()).results.map(publicCase) });
+  if (req.method === 'GET' && p === '/api/renovation/content') return L.json(await publicContent(env, publicCase));
+  const ph = req.method === 'GET' && p.match(/^\/api\/renovation\/photo\/([a-f0-9]{16})$/);
+  if (ph) { const b = await publicPhoto(env, ph[1]); return b ? new Response(b, { headers: { 'content-type': 'text/plain', 'cache-control': 'no-store', ...L.SEC_HEADERS } }) : L.json({ ok: false, error: 'not found' }, 404); }
   if (req.method === 'POST') { if (p === '/api/renovation/lead') return lead(req, env); if (p === '/api/renovation/mine') return mine(req, env, audit); if (p === '/api/renovation/event') return event(req, env); }
   return L.json({ ok: false, error: 'not found' }, 404);
 }
@@ -147,7 +156,7 @@ async function row(env, r) {
 const cell = (v) => { const t = String(v ?? '').replace(/"/g, '""'); return /^[=+\-@\t\r]/.test(t) ? `"'${t}"` : `"${t}"`; }; // 防 CSV 公式注入
 export async function renovationAdmin(req, env, path, user, audit) {
   const rank = { owner: 3, editor: 2, viewer: 1 }, can = (r) => rank[user.role] >= rank[r], no = () => L.json({ ok: false, error: '這個帳號沒有權限' }, 403), log = (a, t = '', d = '') => audit(env, req, user.id, `renovation.${a}`, t, d);
-  if (path === 'me') return L.json({ ok: true, role: user.role, statuses: STATUSES, categories: CATEGORIES, roles: ROLES, districts: DISTRICTS, types: TYPES, lead_capture: on(env) });
+  if (path === 'me') return L.json({ ok: true, role: user.role, statuses: STATUSES, categories: CATEGORIES, roles: ROLES, districts: DISTRICTS, types: TYPES, kinds: KINDS, rooms: ROOMS, works: WORKS, note_tags: NOTE_TAGS, partner_kinds: PARTNER_KINDS, slots: SLOTS, lead_capture: on(env) });
   if (path === 'leads' && req.method === 'GET') {
     const rows = (await env.DB.prepare('SELECT * FROM renovation_leads ORDER BY created_at DESC LIMIT 1000').all()).results; await log('leads.list', '', String(rows.length));
     return L.json({ ok: true, items: await Promise.all(rows.map((r) => row(env, r))) });
@@ -179,27 +188,35 @@ export async function renovationAdmin(req, env, path, user, audit) {
     return L.json({ ok: true, since, items });
   }
   if (path === 'audit') { if (!can('owner')) return no(); return L.json({ ok: true, items: (await env.DB.prepare("SELECT actor, action, target, detail, at FROM audit_logs WHERE action LIKE 'renovation.%' ORDER BY id DESC LIMIT 200").all()).results }); }
-  const out = async (r) => { const data = JSON.parse(r.data_json), priv = JSON.parse((await dec(env, r.private_enc)) || '{}'); return { id: r.id, slug: r.slug, status: r.status, ...data, evidence_ref_private: priv.evidence || '', notes_private: priv.notes || '', history: JSON.parse(r.history_json || '[]'), missing: missing(data, priv.evidence), updated_at: r.updated_at || r.created_at }; };
-  if (path === 'cases' && req.method === 'GET') return L.json({ ok: true, items: await Promise.all((await env.DB.prepare('SELECT * FROM renovation_cases ORDER BY created_at DESC').all()).results.map(out)) });
+  const privOf = async (r) => JSON.parse((await dec(env, r.private_enc)) || '{}'), out = async (r, given) => { const data = JSON.parse(r.data_json), priv = await privOf(r), photos = given || (await photosOf(env, r.id, true)); return { id: r.id, slug: r.slug, status: r.status, ...data, evidence_ref_private: priv.evidence || '', notes_private: priv.notes || '', photos, history: JSON.parse(r.history_json || '[]'), missing: missing(data, priv.evidence, photos), updated_at: r.updated_at || r.created_at }; };
+  const more = await contentAdmin(req, env, path, { can, no, log, user, caseRow: async (id) => { const r = await env.DB.prepare('SELECT * FROM renovation_cases WHERE id=?').bind(id).first(); return r && { ...r, priv: await privOf(r) }; }, caseMissing: (r, photos) => missing(JSON.parse(r.data_json), r.priv.evidence, photos) });
+  if (more) return more;
+  if (path === 'cases' && req.method === 'GET') { // 列表：每件只帶一張縮圖（封面、完工後，或第一張），打開案例時才讀全部
+    const rows = (await env.DB.prepare('SELECT * FROM renovation_cases ORDER BY created_at DESC').all()).results, all = await photoMap(env), pick1 = [];
+    for (const r of rows) { const L2 = all.get(r.id) || [], cv = JSON.parse(r.data_json).cover, p = L2.find((q) => q.id === cv) || L2.find((q) => q.kind === 'after') || L2[0]; if (p) pick1.push(p); }
+    await addThumbs(env, pick1); return L.json({ ok: true, items: await Promise.all(rows.map((r) => out(r, all.get(r.id) || []))) });
+  }
   const c = path.match(/^cases(?:\/([a-f0-9-]{36}))?$/);
   if (c && req.method === 'POST') {
     if (!can('editor')) return no();
     const b = await L.readJson(req, 40000).catch(() => ({})), old = c[1] ? await env.DB.prepare('SELECT * FROM renovation_cases WHERE id=?').bind(c[1]).first() : null; if (c[1] && !old) return L.json({ ok: false, error: '找不到案例' }, 404);
-    if (b.delete === true) { if (!old) return L.json({ ok: false, error: '找不到案例' }, 404); if (!can('owner')) return no(); if (old.status === 'published') return L.json({ ok: false, error: '請先撤回，再刪除' }, 409); await env.DB.prepare('DELETE FROM renovation_cases WHERE id=?').bind(c[1]).run(); await log('cases.delete', c[1]); return L.json({ ok: true, deleted: true }); }
-    const slug = s(b.slug ?? old?.slug, 60).toLowerCase(); if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) return L.json({ ok: false, error: '網址代稱只能用小寫英文、數字和 -' }, 422);
-    const same = await env.DB.prepare('SELECT id FROM renovation_cases WHERE slug=?').bind(slug).first(); if (same && same.id !== c[1]) return L.json({ ok: false, error: '這個網址代稱已經用過' }, 409);
-    const data = cleanCase(b, old ? JSON.parse(old.data_json) : {}), p0 = old ? JSON.parse((await dec(env, old.private_enc)) || '{}') : {}, priv = { evidence: 'evidence_ref_private' in b ? s(b.evidence_ref_private, 500) : p0.evidence || '', notes: 'notes_private' in b ? s(b.notes_private, 2000) : p0.notes || '' };
-    const was = old?.status || 'draft', st = pick(b.status, ['draft', 'review', 'published']) || was, miss = missing(data, priv.evidence);
+    if (b.delete === true) { if (!old) return L.json({ ok: false, error: '找不到案例' }, 404); if (!can('owner')) return no(); if (old.status === 'published') return L.json({ ok: false, error: '請先下架，再刪除' }, 409); await env.DB.batch([env.DB.prepare('DELETE FROM renovation_cases WHERE id=?').bind(c[1]), env.DB.prepare('DELETE FROM renovation_photos WHERE owner=?').bind(c[1])]); await log('cases.delete', c[1]); return L.json({ ok: true, deleted: true }); }
+    const data = cleanCase(b, old ? JSON.parse(old.data_json) : {}), taken = async (v) => (await env.DB.prepare('SELECT 1 FROM renovation_cases WHERE slug=? AND id<>?').bind(v, c[1] || '').first());
+    let slug = old?.status === 'published' ? old.slug : s(b.slug, 60).toLowerCase() || (old && !/^case-[0-9]+$/.test(old.slug) ? old.slug : ''); // 沒填就用行政區自動編號；公開中的網址不改
+    if (slug && !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) return L.json({ ok: false, error: '網址代稱只能用小寫英文、數字和 -' }, 422); if (slug && (await taken(slug))) return L.json({ ok: false, error: '這個網址代稱已經用過' }, 409);
+    if (!slug) for (let n = 1; ; n++) { slug = `${SLUG[data.district] || 'case'}-${n}`; if (!(await taken(slug))) break; }
+    const p0 = old ? await privOf(old) : {}, photos = old ? await photosOf(env, old.id) : [], priv = { evidence: 'evidence_ref_private' in b ? s(b.evidence_ref_private, 500) : p0.evidence || '', notes: 'notes_private' in b ? s(b.notes_private, 2000) : p0.notes || '' };
+    const was = old?.status || 'draft', st = pick(b.status, ['draft', 'review', 'published']) || was, miss = missing(data, priv.evidence, photos);
     if (st === 'published' && !can('owner')) return no(); // 發布與修改已發布案例，都只有擁有者可以做
     if (was === 'published' && !can('owner')) return no();
-    if (st === 'published' && was === 'draft') return L.json({ ok: false, error: '要先送審，再發布' }, 409);
     if (st === 'published' && miss.length) return L.json({ ok: false, error: `還缺：${miss.join('、')}`, missing: miss }, 422);
     const id = c[1] || L.uid(), now = L.nowIso(), hist = JSON.parse(old?.history_json || '[]'); hist.push({ at: now, by: user.id, action: old ? (st !== was ? `${was} → ${st}` : '修改') : '建立' });
     await env.DB.prepare(`INSERT INTO renovation_cases (id, slug, status, data_json, private_enc, history_json, created_at, updated_at, updated_by, published_at) VALUES (?,?,?,?,?,?,?,?,?,?)
       ON CONFLICT(id) DO UPDATE SET slug=excluded.slug, status=excluded.status, data_json=excluded.data_json, private_enc=excluded.private_enc, history_json=excluded.history_json, updated_at=excluded.updated_at, updated_by=excluded.updated_by, published_at=excluded.published_at`)
       .bind(id, slug, st, JSON.stringify(data), await enc(env, JSON.stringify(priv)), JSON.stringify(hist.slice(-100)), old?.created_at || now, now, user.id, st === 'published' ? old?.published_at || now : null).run();
     await log(old ? 'cases.update' : 'cases.create', id, st);
-    return L.json({ ok: true, item: await out(await env.DB.prepare('SELECT * FROM renovation_cases WHERE id=?').bind(id).first()) });
+    const site = st === 'published' || was === 'published' ? await touchSite(env) : undefined; // 公開內容有變才更新網站
+    return L.json({ ok: true, site, item: await out(await env.DB.prepare('SELECT * FROM renovation_cases WHERE id=?').bind(id).first()) });
   }
   return L.json({ ok: false, error: 'not found' }, 404);
 }

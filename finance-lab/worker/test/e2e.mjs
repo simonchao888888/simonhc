@@ -139,6 +139,14 @@ await step('合法名單匯出：只含 active、需 owner 權限', async () => 
   const r = await api('/api/admin/export', { headers: ADMIN });
   assert.equal(r.status, 200); const t = await r.text(); assert.ok(t.includes('consent_version')); assert.ok(!t.includes(B));
 });
+await step('後台密碼錯 10 次後，同一來源 15 分鐘內正確密碼也不能登入，其他來源不受影響', async () => {
+  const me = (ip, tok) => api('/api/admin/stats', { headers: { 'cf-connecting-ip': ip, ...(tok ? { authorization: tok } : {}) } }).then((r) => r.status);
+  for (let i = 0; i < 12; i++) assert.equal(await me('10.9.9.7'), 401); // 沒帶密碼不算錯誤
+  assert.equal(await me('10.9.9.7', ADMIN.authorization), 200);
+  for (let i = 0; i < 10; i++) assert.equal(await me('10.9.9.8', 'Bearer wrong' + i), 401);
+  assert.equal(await me('10.9.9.8', 'Bearer wrong'), 429); assert.equal(await me('10.9.9.8', ADMIN.authorization), 429);
+  assert.equal(await me('10.9.9.6', ADMIN.authorization), 200);
+});
 await step('限流：同一 IP 10 分鐘內第 6 次訂閱被擋', async () => {
   const h = { ...J, 'cf-connecting-ip': '10.9.9.9' }; let last;
   for (let i = 0; i < 6; i++) last = await api('/api/subscribe', { method: 'POST', headers: h, body: JSON.stringify({ email: `rl${i}-${run}@example.com` }) });
