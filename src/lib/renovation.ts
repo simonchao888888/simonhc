@@ -1,39 +1,53 @@
 // 老屋價值再造：發布閘門、案例與內容。沒通過閘門時，前台頁面完全不會輸出到正式站。
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import S from '../data/renovation/site.json';
-import C from '../data/renovation/cases.json';
 import O from '../data/renovation/options.json';
+import M from '../data/renovation/modules.json';
+import { mainPair } from './reno-case.mjs';
+import { mergeHome } from './reno-home.mjs';
+export { soft, caseNums } from './reno-case.mjs';
 export const staging = process.env.RENO_STAGING === '1';
-/** 私人草稿：只有預覽版，而且指定 RENO_DRAFT=資料夾 時才讀（draft.json＋cases/）。草稿與照片不進公開 repo，正式版一律忽略 */
+/** 後台已發布的內容：建置前由 scripts/renovation/sync_content.mjs 產生；沒有檔案就是還沒有內容 */
+const F = `${process.cwd()}/src/data/renovation/content.json`, X: any = existsSync(F) ? JSON.parse(readFileSync(F, 'utf8')) : { cases: [], notes: [], quotes: [], settings: {} }, T = X.settings || {};
+/** 後台打的標題用到、但標題字型沒有的字，建置時另外做的小字型檔 */
+export const extraFont = (X.font || '') as string;
+/** 私人草稿：只有預覽版，而且指定 RENO_DRAFT=資料夾 時才讀（draft.json＋photos/）。草稿與照片不進公開 repo，正式版一律忽略 */
 const P: any = staging && process.env.RENO_DRAFT ? JSON.parse(readFileSync(`${process.env.RENO_DRAFT}/draft.json`, 'utf8')) : {};
-export const site = { ...S, ...P.site } as any;
+export const site = { ...S, ...P.site, line_id: P.site?.line_id || T.line_id || S.line_id, service: { ...S.service, ...T.service }, reviewer: T.reviewer || null, guide_reviewer: S.guide_reviewer || (T.reviewer ? [T.reviewer.name, T.reviewer.title].filter(Boolean).join(' ') : null) } as any;
+export const plans = (P.plans || T.plans || []) as any[], partners = (P.partners || T.partners || []) as any[];
 export const options = O as any;
-export const cases = [...(C as any[]).filter((c) => c.status === 'published'), ...(P.cases || [])] as any[];
+export const cases = [...X.cases, ...(P.cases || [])] as any[];
+/** 首頁最上面放哪一件：後台勾「放在首頁最上面」的，沒有就用最新的 */
+export const top = (cases.find((c) => c.featured) || cases[0]) as any, topPair = top && (mainPair(top) as any);
+export const quotes = [...X.quotes, ...(P.quotes || [])] as any[];
+/** 照片網址：檔案由 sync_content.mjs 產生 */
+export const img = (p: any, w: number) => `/renovation/photos/${p.id}-${w}.webp`;
+/** 首頁可以換成自己照片的位置（後台「首頁版面」）；沒放就用 3D 示意圖 */
+export const slots = { ...X.slots, ...P.slots } as Record<string, any>;
+/** 3D 示意圖：scripts/renovation/render_shots.cjs 用「智慧空間設計」的 3D 引擎算出來，不是照片。前台一定要標「3D 示意」 */
+const R3 = (w: number, h: number, alt: string, sizes = [640, 1280]) => ({ w, h, alt, sizes });
+export const D3: Record<string, any> = {
+  'living-a': R3(1600, 1067, '改造前的客廳：磨石子地、泛黃的牆、日光燈和舊桌椅', [640, 960, 1280, 1600]), 'living-w': R3(1600, 1067, '施工中的客廳：天花板角材、牆上的管線、合梯和油漆桶', [640, 960, 1280, 1600]), 'living-d': R3(1600, 1067, '完工後的客廳：木地板、白牆、餐桌和靠窗的沙發', [640, 960, 1280, 1600]),
+  'living-night': R3(1600, 900, '晚上開著燈的客廳和餐桌', [640, 960, 1280, 1600]),
+  'kitchen-a': R3(1440, 960, '改造前的廚房：水槽和瓦斯爐分開，牆面泛黃'), 'kitchen-w': R3(1440, 960, '施工中的廚房：水泥牆上重新拉了電線管和冷熱水管'), 'kitchen-d': R3(1440, 960, '完工後的廚房：檯面連在一起，上下都有櫃子'),
+  'bath-a': R3(1440, 960, '改造前的浴室：綠色小磁磚、老式洗臉盆和馬桶'), 'bath-w': R3(1440, 960, '施工中的浴室：牆和地面塗了防水層，冷熱水管已經換新'), 'bath-d': R3(1440, 960, '完工後的浴室：淋浴間用玻璃隔開，牆面換成大片磁磚'),
+  'hall-a': R3(1440, 960, '老客廳裡的木沙發和餐桌椅'), 'hall-b': R3(1440, 960, '搬空的老客廳，只剩磨石子地和泛黃的牆'), 'hall-w': R3(1440, 960, '施工中的客廳：角材、合梯、板材和油漆桶'), 'hall-d': R3(1440, 960, '完工後的客廳：靠窗的沙發、圓桌和植栽'),
+  suite: R3(1440, 960, '整理好、準備出租的套房'),
+  'iso-a': R3(1400, 1090, '三房老公寓的立體剖視圖，維持現況', [700, 1400]), 'iso-w': R3(1400, 1090, '同一間公寓清空後，只剩隔間牆', [700, 1400]), 'iso-c': R3(1400, 1090, '同一間公寓輕裝修後，放好出租用的家具', [700, 1400]), 'iso-d': R3(1400, 1090, '同一間公寓完整翻新後的樣子', [700, 1400]), 'iso-s': R3(1400, 1090, '同一間公寓清空、粉刷、換好地板，準備出售', [700, 1400]), 'iso-n': R3(1400, 1090, '重建後的大樓素模，還沒有設計', [700, 1400]),
+};
+export const d3 = (k: string, w: number) => `/renovation/3d/${k}-${w}.webp`;
+/** 首頁要放哪些模組、照什麼順序；後台「首頁版面」可以改 */
+export const layout: string[] = mergeHome(P.home || T.home, M).filter((x: any) => x.on).map((x: any) => x.id);
 const G = site.gates, V = site.service, ok = (k: string) => G[k].ok === true;
 /** 首圖、案例、指南核對可以由 Simon 指示先上線（waived，前台照實標示）；其他閘門一定要真的完成 */
 export const live = !staging && site.release === 'live' && ['founder', 'service', 'contact', 'privacy', 'approval'].every(ok) && !!(V.area && V.fee && V.reply && V.partners && site.privacy.retention_months)
-  && [['hero', site.hero.src], ['cases', cases.length >= site.cases_min], ['guide', site.guide_reviewer]].every(([k, done]) => (ok(k) && !!done) || !!G[k].waived);
-/** 還沒有案例時，正式版不放案例頁、選單和示範圖；預覽版保留版型 */
-export const caseNav = staging || cases.length > 0;
+  && [['hero', topPair], ['cases', cases.length >= site.cases_min], ['guide', site.guide_reviewer]].every(([k, done]) => (ok(k) && !!done) || !!G[k].waived);
+/** 有案例才出現案例頁、選單和首頁按鈕 */
+export const caseNav = cases.length > 0;
 export const show = staging || live;
 /** 預覽版不連線（空字串）；正式版連中央名單服務；本機測試用 RENO_API 指定 */
 export const api = process.env.RENO_API ?? (live ? 'https://finance.simonhc.com' : '');
 export const NAME = 'Simon 老屋價值再造';
-/** 標題只在標點後換行（reno.css 的 keep-all）。連續 9 個字以上沒有標點，就在靠近中間的詞和詞之間補一個換行點；數字和後面的量詞不分開。輸出 HTML，用 set:html */
-const words = new Intl.Segmenter('zh-TW', { granularity: 'word' }), esc = (t: string) => t.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`).replace(/(\d) (?=\p{Script=Han})/gu, '$1\u00a0');
-export const soft = (t: string) => t.split(/(?<=[，。？！：；、])/).map((p) => {
-  if (p.replace(/[，。？！：；、「」]/g, '').length < 9) return esc(p);
-  const w = [...words.segment(p)].map((x) => x.segment); let n = 0, at = 0;
-  w.slice(0, -1).forEach((x, i) => { n += x.length; if (x.length > 1 && w[i + 1].length > 1 && (!at || Math.abs(n - p.length / 2) < Math.abs(at - p.length / 2))) at = n; });
-  return at ? `${esc(p.slice(0, at))}<wbr>${esc(p.slice(at))}` : esc(p);
-}).join('');
-/** 情境照片：只用授權圖庫，不當案例。cc 為授權頁，crop 表示有縮圖裁切（CC BY-SA 需註明） */
-const CC = { by2: ['CC BY 2.0', 'https://creativecommons.org/licenses/by/2.0'], sa4: ['CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0'] };
-export const PHOTO: Record<string, any> = {
-  apartment: { base: '/img/apartment', sizes: [480, 960, 1600], w: 1600, h: 1200, alt: '新竹市的老公寓，外牆貼小磁磚，每一戶都裝了鐵窗', by: 'Tbatb', cc: CC.sa4, page: 'https://commons.wikimedia.org/wiki/File:An_Apartment_Building_in_Hsinchu_City.jpg' },
-  rooftops: { base: '/img/east-cityscape', sizes: [480, 960, 1600], w: 1600, h: 1065, alt: '新竹市東區的老屋屋頂，後方是一整排新大樓', by: 'Tbatb', cc: CC.sa4, page: 'https://commons.wikimedia.org/wiki/File:Cityscape_in_east_Hsinchu_City.jpg' },
-  interior: { base: '/old-house/img/renovation', sizes: [640, 960, 1600], w: 1600, h: 1068, alt: '採光明亮的公寓廚房與餐桌', by: 'Shixart1985', cc: CC.by2, page: 'https://commons.wikimedia.org/wiki/File:Modern_kitchen_and_dining_area_in_a_bright_apartment_on_a_sunny_day_with_simple_decor_and_furniture.jpg' },
-};
 /** 主要聯絡方式：site.json 填了 line_id（@ 開頭）或 line_url，全站按鈕就改成加 LINE；都沒填就用表單。
  *  lineMsg 需要 line_id：手機按一下，會打開官方帳號對話框並先填好文字，由屋主自己按傳送（LINE 官方 URL scheme） */
 if (site.line_id && !/^@[a-z0-9._-]{3,30}$/.test(site.line_id)) throw new Error(`line_id 格式不對：${site.line_id}`);
@@ -42,11 +56,13 @@ export const line: string = site.line_url || (lid && `https://line.me/R/ti/p/${l
 export const lineMsg = lid ? `https://line.me/R/oaMessage/${lid}/?` : '';
 export const talk = line ? { href: line, label: '加 LINE 問 Simon' } : { href: '/renovation/contact/', label: '聯絡諮詢' };
 /** 現場筆記：摘自 Simon 自己公開的臉書貼文，不加貼文沒寫的內容，每則連回原文 */
-export const NOTES = [
-  { date: '2026-04-19', tag: '出租', title: '公寓五樓，不到一週就租出去', text: '新竹老城區的公寓五樓，要爬樓梯。上架不到一週，超過 10 組約看，一半以上當場說想租。', take: '沒電梯不等於租不掉。屋況整理好、地點不要太偏，還是有人選。', href: 'https://www.facebook.com/photo/?fbid=10238359348136946' },
-  { date: '2025-12-01', tag: '整棟樓', title: '電梯維修，從 2 成同意談到 8 成', text: '老房子的電梯要修，一開始只有 2 成住戶願意。一戶一戶說明，最後超過 8 成同意。', take: '很多事不是做不到，是沒有人先開口。', href: 'https://www.facebook.com/photo/?fbid=10236325355568403' },
-  { date: '2026-05-22', tag: '安全', title: '先檢查瓦斯管線，再談裝潢', text: '請安檢人員到老屋，先用電子儀器測，再用肥皂水檢查接縫。兩種都沒問題才算過關。', take: '看不到的水、電、瓦斯，要先確認。油漆和家具晚一點再說。', href: 'https://www.facebook.com/photo/?fbid=10238772290180239' },
+const OWN = [
+  { date: '2026-04-19', tag: '出租', big: '不到一週', title: '公寓五樓，不到一週就租出去', text: '新竹老城區的公寓五樓，要爬樓梯。上架不到一週，超過 10 組約看，一半以上當場說想租。', take: '沒電梯不等於租不掉。屋況整理好、地點不要太偏，還是有人選。', href: 'https://www.facebook.com/photo/?fbid=10238359348136946' },
+  { date: '2025-12-01', tag: '整棟樓', big: '2 成到 8 成', title: '電梯維修，從 2 成同意談到 8 成', text: '老房子的電梯要修，一開始只有 2 成住戶願意。一戶一戶說明，最後超過 8 成同意。', take: '很多事不是做不到，是沒有人先開口。', href: 'https://www.facebook.com/photo/?fbid=10236325355568403' },
+  { date: '2026-05-22', tag: '安全', big: '檢查兩次', title: '先檢查瓦斯管線，再談裝潢', text: '請安檢人員到老屋，先用電子儀器測，再用肥皂水檢查接縫。兩種都沒問題才算過關。', take: '看不到的水、電、瓦斯，要先確認。油漆和家具晚一點再說。', href: 'https://www.facebook.com/photo/?fbid=10238772290180239' },
 ];
+/** 後台新增的筆記排在一起，新的在前 */
+export const NOTES = [...X.notes, ...(P.notes || []), ...OWN].sort((a: any, b: any) => b.date.localeCompare(a.date)) as any[];
 /** 2021 年出版的書：12 個投資案例章節（依誠品書籍頁目錄） */
 export const BOOK = { title: '22K輕鬆買房致富實戰寶典', href: 'https://www.eslite.com/product/1001144562681995826004', text: '有 12 個投資案例章節，包含老公寓出租、處理漏水，和大套房改成兩房。' };
 export const STRATEGY = [
@@ -56,13 +72,23 @@ export const STRATEGY = [
   { id: 'sell', ch: '賣', name: '出售策略', line: '比較現在賣，和整理後再賣。', fit: '準備出售，但不確定要不要先花錢整理。', look: ['現況能賣多少，整理後能多賣多少', '工程、時間、稅費和交易成本', '買方在意的是屋況，還是地點與坪數'], who: '出售委託由合法仲介承辦；稅務請向地政士或會計師確認。', stop: '估計售價的增加，扣掉所有成本後沒有明顯差距時，現況出售比較單純。' },
   { id: 'rebuild', ch: '建', name: '重建評估', line: '時間很長，先弄清楚條件。', fit: '屋齡高、基地條件可能適合都更或危老重建。', look: ['基地大小、使用分區與鄰居意願', '重建前這幾年房子怎麼用', '合建、權利變換等不同做法的差別'], who: '由建築師、都更或危老重建的專業團隊評估，我們協助轉介。', stop: '是否符合資格要由主管機關認定，網站工具不能判定。' },
 ];
-/** 屋主動工前的擔心：[擔心, 回答, 網址, 連結文字] */
+/** 屋主動工前的擔心。k＝3D 示意圖，slip＝圖上的紙條：[標題, 內容…] */
 export const WORRIES = [
-  ['錢花了，租金卻沒多多少。', '先用壞情況算一次：租金少 10%、預算多 20%。這樣還划算，再動工。', 'assessment/#calc', '用數字試算'],
-  ['隔間、加浴室，會不會被檢舉？', '有些工程要先拿到許可才能開工，老公寓也一樣。先確認自己的房子屬於哪一類。', 'guide/renovation-permit/', '看要不要申請'],
-  ['報價一直往上加。', '追加要先簽名、再施工。簽約前就把單價、付款進度和保固寫清楚。', 'guide/contract/', '看合約怎麼簽'],
-  ['房子是跟家人一起繼承的。', '先辦好登記、談好怎麼分，再決定要租還是賣。順序反了，合約可能簽不成。', 'guide/inherited-house/', '看該先做什麼'],
-];
+  { t: '錢花了，租金卻沒多多少。', d: '先用壞情況算一次：租金少 10%、預算多 20%。這樣還划算，再動工。', u: 'assessment/#calc', a: '用數字試算', k: 'suite', slip: ['壞情況也算一次', '租金少 10%', '預算多 20%', '還划算，再動工'] },
+  { t: '隔間、加浴室，會不會被檢舉？', d: '有些工程要先拿到許可才能開工，老公寓也一樣。先確認自己的房子屬於哪一類。', u: 'guide/renovation-permit/', a: '看要不要申請', k: 'iso-w', slip: ['動工前先問', '要不要申請許可', '由誰申請', '費用包不包含'] },
+  { t: '報價一直往上加。', d: '追加要先簽名、再施工。簽約前就把單價、付款進度和保固寫清楚。', u: 'guide/contract/', a: '看合約怎麼簽', k: 'hall-w', slip: ['追加單', '項目和數量', '照原本的單價', '屋主簽名後才做'] },
+  { t: '房子是跟家人一起繼承的。', d: '先辦好登記、談好怎麼分，再決定要租還是賣。順序反了，合約可能簽不成。', u: 'guide/inherited-house/', a: '看該先做什麼', k: 'hall-a', slip: ['先談好四件事', '留還是賣', '誰出修繕的錢', '租金怎麼分', '多久內決定'] },
+] as any[];
+/** 一個空間的前、中、後。行情沿用「智慧空間設計」整理的公開報導，查閱日 2026-12-24，要改先查來源 */
+export const ROOM3 = [
+  { id: 'bath', name: '浴室', k: 'bath', s: [['小磁磚和老設備', '沒有乾濕分離，地面常常是濕的'], ['冷熱水管和排水管一起換', '防水做完先試水，不漏才貼磚'], ['淋浴間隔開，地面保持乾燥', '大片磁磚，縫少、好清潔']], cost: ['老屋浴室整間翻新', '18–25 萬元', '標準翻新到全面拆除重做', 'PRO360，2026 年版', 'https://www.pro360.com.tw/price/bathroom_decorating'] },
+  { id: 'kitchen', name: '廚房', k: 'kitchen', s: [['水槽和瓦斯爐分開，檯面不夠用', '管線舊了，看不出用電夠不夠'], ['水管和電線重拉，先確認容量', '瓦斯管線檢查過，再裝廚具'], ['檯面連在一起，收納往上做', '洗、切、煮照順序排']], cost: ['水電重拉，含電箱升級', '每坪 6,000–8,000 元', '用全室坪數計算', '工商時報，2025 年 11 月 19 日', 'https://www.ctee.com.tw/news/20251119700015-431001'] },
+  { id: 'living', name: '客廳', k: 'hall', s: [['磨石子地、泛黃的牆和日光燈', '插座不夠，延長線拉得到處都是'], ['插座、冷氣和網路的位置先定好', '拆開才看到的問題，用預備金處理'], ['留住原本的採光', '燈、油漆和家具最後換，要省從這裡省']], cost: ['老屋全室翻新', '每坪 7–20 萬元', '通常不含設計費和監工費', 'PRO360，2026 年版', 'https://www.pro360.com.tw/guide/old_house_cost'] },
+] as any[];
+/** 屋主指南的小圖 */
+export const GUIDEPIC: Record<string, string> = { 'repair-order': 'kitchen-w', 'renovation-permit': 'iso-w', contract: 'hall-w', 'inherited-house': 'hall-a', 'rental-ready': 'suite', 'compare-options': 'iso-a' };
+/** 五種做法的圖：同一間房子，換五種處理方式 */
+export const WAYPIC: Record<string, [string, string]> = { hold: ['iso-a', '維持現況，先處理安全和漏水'], live: ['iso-d', '完整翻新，照自己的生活安排'], rent: ['iso-c', '輕裝修，選耐用好整理的'], sell: ['iso-s', '清空、粉刷、換地板'], rebuild: ['iso-n', '重建後的量體，還沒有設計'] };
 /** 不建議翻新的情況（舊站「不值得翻新的房子」併入） */
 export const NOT_YET = [
   ['修好的錢，快要比換一間還貴', '拆除、補強、換管線加起來，接近同區屋況好的房子價差時，換屋可能更划算。'],
@@ -144,12 +170,9 @@ export const CHECKLIST: [string, [string, string][]][] = [
   ['合約', [['查過業者和技術人員的登記', '內政部全國建築管理資訊系統入口網'], ['報價單每項都有數量、單價和規格', '不要接受「一式」'], ['付款跟著完工進度，訂金不要太高', '內政部範本的簽約金上限是總價 5%'], ['寫明追加要先書面簽認才能施工', '相同項目照原本單價'], ['寫明工期、驗收、保固，以及誰申請合格證明', '範本的保固期是驗收後一年']]],
 ];
 export const url = (p = '') => `/renovation/${p}`;
-/** 案例重點數字：只列已核對的欄位，沒有就不出現 */
-export const caseNums = (c: any): [string, string][] => { const f = (n: number) => n.toLocaleString('en-US'), sum = (c.itemized_cost || []).reduce((a: number, q: any) => a + q.amount, 0), ok = (v: any) => v !== undefined && v !== null; const rent = ok(c.rent_before) && ok(c.rent_after) ? `${f(c.rent_before)} → ${f(c.rent_after)} 元` : ok(c.rent_after) ? `${f(c.rent_after)} 元` : ''; return ([['投入', sum ? `${f(Math.round(sum / 1000) / 10)} 萬元` : ''], ['月租', rent], ['成交價', ok(c.sale_price) ? `${f(c.sale_price)} 萬元` : '']] as [string, string][]).filter((x) => x[1]); };
 export const intentOf = (id: string) => ({ hold: 'hold', live: 'live', rent: 'rent', sell: 'sell', rebuild: 'rebuild' } as any)[id];
 export const pages = () => [
   { slug: undefined, page: 'home' }, ...(caseNav ? [{ slug: 'projects', page: 'projects' }] : []), { slug: 'services', page: 'services' }, { slug: 'assessment', page: 'assessment' }, { slug: 'founder', page: 'founder' }, { slug: 'guide', page: 'guide' }, { slug: 'contact', page: 'contact' }, { slug: 'privacy', page: 'privacy' }, { slug: 'guide/checklist', page: 'checklist' },
   ...GUIDES.map((g) => ({ slug: `guide/${g.slug}`, page: 'article', data: g })),
   ...cases.map((c) => ({ slug: `projects/${c.slug}`, page: 'project', data: c })),
-  ...(staging && !cases.length ? [{ slug: 'projects/sample', page: 'project', data: { sample: true, title: '案例版型示範' } }] : []),
 ];

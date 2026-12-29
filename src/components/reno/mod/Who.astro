@@ -1,0 +1,5 @@
+---
+import { url } from '../../../lib/renovation'; import { founder } from '../../../lib/founder'; const { tone } = Astro.props as any;
+const LINE = [['17 年', '科技業專案業務'], ['2010', '開始投資房地產'], ['2021', '和傅曉霖合著一本書'], ['2025', '全職投資']];
+---
+<section class={`sec ${tone}`} id="who"><div class="w who2"><img src="/founder.jpg" width="800" height="960" alt="Simon 哥形象照" loading="lazy" /><div><h2>我是 Simon 哥</h2><blockquote>{founder.tagline}</blockquote><p>土生土長的新竹人。看屋、議價、翻修、出租到出售，每一個環節都親手做過。</p><ol class="ln4">{LINE.map(([y, t]) => <li><b>{y}</b><span>{t}</span></li>)}</ol><p><a class="more" href={url('founder/')}>看完整經歷</a></p></div></div></section>

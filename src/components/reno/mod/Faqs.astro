@@ -1,0 +1,4 @@
+---
+import Faq from '../Faq.astro'; import { FAQ, url } from '../../../lib/renovation'; const { tone } = Astro.props as any;
+---
+<section class={`sec ${tone}`} id="faq"><div class="w fq"><div><h2>常見的問題</h2><p class="big-only"><a class="more" href={url('guide/#faq')}>看全部問題</a></p></div><div><Faq items={FAQ.slice(0, 5)} /><p class="acts small-only"><a class="more" href={url('guide/#faq')}>看全部問題</a></p></div></div></section>

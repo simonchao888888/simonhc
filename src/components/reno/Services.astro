@@ -1,13 +1,16 @@
 ---
-import L from '../../layouts/RenoLayout.astro'; import Tbd from './Tbd.astro';
-import { STRATEGY, STEPS, url, site } from '../../lib/renovation'; const s = site.service;
+import L from '../../layouts/RenoLayout.astro'; import Tbd from './Tbd.astro'; import Shot from './mod/Shot.astro';
+import { STRATEGY, STEPS, NOT_YET, WAYPIC, url, site, plans, partners } from '../../lib/renovation'; const s = site.service;
 const ORDER = [['自己住', ['漏水和壁癌', '全室水電', '廚房和浴室', '收納與動線', '地板和照明', '家具和佈置']], ['要出租', ['用電安全和漏水', '廚房和浴室', '耐刮地板、好擦的油漆', '門鎖和住宅用火災警報器', '基本家具家電', '網路和照明']], ['要出售', ['漏水和壁癌', '廚房和浴室', '全室油漆和燈光', '門窗檢修', '地板', '清潔和簡單佈置']]] as [string, string[]][];
 ---
 <L title="老屋的五種做法" nav="services" description="老屋維持現況、自住翻新、出租活化、出售策略與重建評估：各自適合誰、會先看什麼、由誰承辦，以及什麼情況不建議做。" crumbs={[['五種做法', url('services/')]]}>
-  <section class="ph w"><h1>五種做法，先選對再動工</h1><p class="lead">每一種都寫清楚適合誰、誰來做，還有什麼時候不要做。</p></section>
-  <div class="w svcs">{STRATEGY.map((x) => <section id={x.id} class="svc"><b aria-hidden="true">{x.ch}</b><div><h2>{x.name}</h2><p class="lead">{x.fit}</p><div class="two"><div><h3>會先看什麼</h3><ul>{x.look.map((q) => <li>{q}</li>)}</ul></div><div><h3>誰來做</h3><p>{x.who}</p><h3>什麼情況先不要</h3><p>{x.stop}</p></div></div></div></section>)}</div>
+  <section class="ph w"><h1>五種做法，先選對再動工</h1><p class="lead">每一種都寫清楚適合誰、誰來做，還有什麼時候不要做。</p><p class="fine">圖是 3D 示意：同一間三房公寓，換五種處理方式。</p></section>
+  <div class="w svcs">{STRATEGY.map((x) => <section id={x.id} class="svc"><div class="svc-p"><Shot k={WAYPIC[x.id][0]} alt="" tag={false} sizes="(max-width: 900px) 60vw, 380px" /><b aria-hidden="true">{x.ch}</b></div><div><h2>{x.name}</h2><p class="lead">{x.fit}</p><div class="two"><div><h3>會先看什麼</h3><ul>{x.look.map((q) => <li>{q}</li>)}</ul></div><div><h3>誰來做</h3><p>{x.who}</p><h3>什麼情況先不要</h3><p>{x.stop}</p></div></div></div></section>)}</div>
   <section class="sec green"><div class="w"><div class="hd"><h2>用途不同，花錢的順序就不同</h2><p>結構和用電有問題時，一律先處理，再照下面的順序。</p></div><div class="order">{ORDER.map(([t, L]) => <div><h3>{t}</h3><ol>{L.map((x) => <li>{x}</li>)}</ol></div>)}</div></div></section>
+  <section class="sec w" id="not-yet"><div class="hd2"><div><h2>這五種情況，先不要急著翻新</h2><p>不是每一間老屋都值得花大錢。</p></div></div><ol class="nyt">{NOT_YET.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ol></section>
+  {plans.length > 0 && <section class="sec w"><h2>服務和費用</h2><div class="plans">{plans.map((p) => <div><h3>{p.name}</h3><p class="pr">{p.price}</p><p>{p.text}</p></div>)}</div><p class="fine">實際費用以動工前的書面報價為準，你同意才開始。</p></section>}
   <section class="sec sand"><div class="w duo top"><div><h2>怎麼合作</h2><ol class="steps">{STEPS.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ol><p>簽約之前，任何一步覺得不適合都可以停。</p></div>
     <div><h2>服務條件</h2><dl class="kv terms"><div><dt>服務區域</dt><dd><Tbd v={s.area} gate="service" need="服務區域" /></dd></div><div><dt>費用</dt><dd><Tbd v={s.fee} gate="service" need="初談、場勘與書面評估的收費" /></dd></div><div><dt>回覆時間</dt><dd><Tbd v={s.reply} gate="service" need="收到諮詢後多久回覆" /></dd></div><div><dt>合作方</dt><dd><Tbd v={s.partners} gate="service" need="承辦業者與登記資格" /></dd></div></dl></div></div></section>
+  {partners.length > 0 && <section class="sec w"><h2>合作業者</h2><p>工程和仲介、租賃由這些有登記的業者承辦，直接跟你簽約。簽約前可以用登記證字號查詢。</p><div class="scroll" tabindex="0" role="region" aria-label="合作業者表格"><table class="tb ptn"><thead><tr><th scope="col">名稱</th><th scope="col">類別</th><th scope="col">登記證字號</th></tr></thead><tbody>{partners.map((p) => <tr><td>{p.name}</td><td>{p.kind}</td><td>{p.license}</td></tr>)}</tbody></table></div></section>}
   <section class="sec w narrow"><h2>先說清楚的事</h2><h3>顧問和買方，身分會分開</h3><p>Simon 本身也投資房地產。如果他想買你的房子，會先書面告知他是買方、價格怎麼算、有沒有服務費、由哪個主體簽約。你可以隨時拒絕，不影響諮詢。</p><h3>這不是正式估價</h3><p>我們提供的是策略建議。需要具法律效力的估價，請找不動產估價師。</p><h3>不保證結果</h3><p>不保證租金、售價、出租率、工期或補助資格。結構安全和工程是否合法，要由專業人員和主管機關判斷。</p><div class="acts"><a class="btn" href={url('contact/')} data-ev="consult_click">聯絡諮詢</a><a class="btn line" href={url('guide/renovation-permit/')}>先看裝修許可怎麼申請</a></div></section>
 </L>

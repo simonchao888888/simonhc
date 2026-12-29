@@ -1,19 +1,39 @@
 # Simon 老屋價值再造（simonhc.com/renovation/）
-2026-12-29 Simon 指示先上線。發布條件在 `src/data/renovation/site.json`，檢查：`node scripts/renovation/release_check.mjs`。條件不符時，正式建置只輸出 `/renovation/admin/`（noindex 登入頁）與 `og.jpg`，前台、sitemap、跨站連結都不輸出。
+2026-12-29 Simon 指示先上線；2026-12-30 首頁改成視覺模組，案例和照片改由後台管理。發布條件在 `src/data/renovation/site.json`，檢查：`node scripts/renovation/release_check.mjs`。條件不符時，正式建置只輸出 `/renovation/admin/`（noindex）與靜態檔，前台、sitemap、跨站連結都不輸出。
 
-- 閘門有兩種過法：`ok` 是真的完成；`waived` 是還沒完成，但 Simon 指示先上線（寫明日期和前台怎麼照實標示）。只有首圖、案例、指南核對可以 `waived`，不可以把它改寫成 `ok`。
-- 先上線的三項，完成後把 `waived` 拿掉、`ok` 改 `true`：首圖換成真實翻新照（填 `hero`）；案例至少 3 件（發布第 1 件後，案例頁、選單和首頁按鈕會自動出現）；指南由專業人員核對（填 `guide_reviewer`，頁面上的提醒會自動消失）。
+## 發布閘門
+- `ok` 是真的完成；`waived` 是還沒完成，但 Simon 指示先上線（寫明日期和前台怎麼照實標示）。只有首圖、案例、指南核對可以 `waived`，不可以把它改寫成 `ok`。
+- 三項完成的方式：首圖——後台有一件案例勾「放在首頁最上面」；案例——後台發布 3 件；指南——後台「網站設定」填核對者並勾同意（頁面上的提醒會自動換成名字）。完成後把 `waived` 拿掉、`ok` 改 `true`。
 
-- 內容與閘門：`src/data/renovation/`、`src/lib/renovation.ts`；試算公式：`src/lib/reno-calc.mjs`；快速健檢題目與規則：`src/lib/reno-check.mjs`；頁面：`src/components/reno/`；樣式：`src/styles/reno.css`。
-- `site.json` 的選填欄位：`hero.before`（填了，首圖就變成前後對照）、`hero.case`（首圖對應的案例代稱，首頁就不會重複放同一件）、`line_id`（`@` 開頭的 LINE 官方帳號 ID；填了並實測過，全站主要按鈕就改成加 LINE，手機的健檢結果可以直接帶進對話框）、`line_url`（要用自訂的加好友網址才填）。
-- `service` 是網站上公開的服務條件，要改就改這裡。`privacy.retention_months` 要和 `wrangler.toml` 的 `RENOVATION_RETENTION_MONTHS`、個資告知一致。
-- 現場筆記 `NOTES` 摘自 Simon 自己公開的貼文，只寫貼文有的事實，每則連回原文；貼文刪除或改成不公開時要一起拿掉。
-- 還不能公開的案例草稿與照片：放在 repo 外的資料夾（`draft.json`＋`cases/`），建置預覽版時設定 `RENO_DRAFT=<資料夾>` 才會出現；正式建置一律忽略。`photos.mjs` 設同一個變數就會輸出到那裡。
-- 收件、CRM、案例：`finance-lab/worker/src/renovation.js`（`/api/renovation/*`、`/api/admin/renovation/*`），收件開關 `RENOVATION_LEADS`，保存期 `RENOVATION_RETENTION_MONTHS`。
-- 發布：照片用 `photos.mjs` 處理（清 GPS、多尺寸）→ 後台建案例、送審、核准 → `sync_cases.mjs` → 閘門都是 `ok` 或 `waived` → `release` 改 `live`。`brand-registry.json` 的 status：`beta` 只在品牌中心標「公開測試」，`live` 才會進全站上方選單。
-- 下架：`release` 改回 `staging` 後重新建置；停止收件：`RENOVATION_LEADS = "off"`；移除資料：先備份再跑 `scripts/renovation/rollback.sql`（最後一行清版本紀錄是必要的）。
-- 測試：`node --test tests/renovation_calc.test.mjs tests/renovation_check.test.mjs`、`cd finance-lab/worker && bash test/run-e2e.sh`、`tests/renovation_e2e.py`（用法見檔頭；測正式版加 `LIVE=1`）。改標題文字要重跑 `scripts/renovation/font.py`。
-- 跨瀏覽器：`tests/renovation_browsers.mjs`（Chromium、Firefox、WebKit）、`tests/renovation_safari.mjs`（macOS 真 Safari）、`tests/renovation_iphone.mjs`（iPhone 模擬器），由 `.github/workflows/renovation-browsers.yml` 在 GitHub 主機執行（推到 `feat/renovation-b5` 會自動跑，也可以在 Actions 手動執行）。
-- 正式站收件測試：開 `/renovation/contact/?test=1` 送出，名單與通知信會標「測試」，不計入統計；測完在同一頁用編號和查詢碼刪除。
-- repo 是公開的：案例草稿、佐證、原始照片、內部規格不可放進來。
-- 2026-12-14 的「Simon 老屋再造」示範站（原定 renew.simonhc.com）已併入本站，不再另外上線。只併功能與主題，示範案例、示範數字和插圖都沒有帶過來。
+## 內容怎麼到網站上
+1. Simon 在 `/renovation/admin/`（用 Simon HC 後台密碼）建案例、放前中後照片、寫筆記、換首頁圖、改設定。照片先在他的裝置上縮小並重新存成 JPEG（拍照地點會去掉），以 base64 存在 D1 的 `renovation_photos`；草稿只有登入才看得到。
+2. 公開的內容一有變動，Worker 就觸發 `deploy.yml`（`touchSite`）；150 秒內的多次修改合併成下一次，由每 5 分鐘的排程補送（`contentTick`）。
+3. 建置時 `scripts/renovation/sync_content.mjs` 讀 `/api/renovation/content`，照片轉成 640／1280／1600 的 WebP 與分享圖，產生 `src/data/renovation/content.json`、`public/renovation/photos/`（都不進 repo）。上一版網站已經有的照片直接沿用。後台連不上就用上一版網站的 `content.json`；兩邊都連不上才停止部署，舊網站留在線上。
+4. 後台打的標題，如果用到標題字型沒有的字，同步時會從 `serif-common.woff2` 另外做一個小字型。
+
+## 首頁模組
+- 清單與預設順序：`src/data/renovation/modules.json`；元件：`src/components/reno/mod/`；排序與開關規則：`src/lib/reno-home.mjs`（前台和後台共用）。首屏固定第一，結尾固定最後，底色自動交錯。
+- 新增模組：加一個元件、在 `modules.json` 加一筆、在 `Home.astro` 的 `MOD` 對上名字。後台會自動出現，已經存過順序的也會接在預設位置。
+- 版面參考 likehouse.pro 的分塊方式（前後照片放首屏、案例卡加兩三個大數字、擔心配圖、圖解、對話泡泡），沒有使用對方的文字、照片、程式或商標。
+- 三個階段固定用色：改造前 `--s1` 棕灰、施工中 `--s2` 赭橘、完工後 `--s3` 墨綠。圖下面的「圖框欄」`.tbk` 寫圖是什麼、數字多少、從哪裡來。
+- 3D 示意圖 `public/renovation/3d/`：`render_shots.cjs` 用智慧空間設計的引擎（`public/interior/b75`）算出，`pack_shots.mjs` 轉檔。每一張前台都要看得到「3D 示意」，不可當成完工照或案例。可以換成 Simon 照片的位置在 `reno-home.mjs` 的 `SLOT` 和 Worker 的 `SLOTS`。
+- 正式站的圖片會快取 7 天：重做 3D 圖或分享圖要換檔名。分享圖現在是 `og-1230.jpg`，換名時一起改 `RenoLayout.astro`、`brand-registry.json`、`make_og.cjs`、`renovation_safari.mjs`。
+- 分享圖：`make_og.cjs`。公開行情 `ROOM3` 沿用智慧空間設計整理的報導，改數字前先查來源。
+
+## 檔案
+- 案例頁版型：`src/lib/reno-case.mjs`，正式頁和後台預覽共用。試算公式：`src/lib/reno-calc.mjs`；健檢題目與規則：`src/lib/reno-check.mjs`。樣式：`reno.css`（共用與工具頁）、`reno-mod.css`（模組與案例）、`reno-admin.css`（後台）。
+- 後台程式：`src/scripts/reno/admin.js`、`adm-kit.js`、`adm-photo.js`、`adm-cases.js`、`adm-site.js`。
+- 服務端：`finance-lab/worker/src/renovation.js`（諮詢、名單、案例）、`renovation-content.js`（照片、筆記、屋主的話、設定、公開內容）。收件開關 `RENOVATION_LEADS`，保存期 `RENOVATION_RETENTION_MONTHS`（要和 `privacy.retention_months`、個資告知一致）。
+- `site.json` 的 `service` 是服務條件的預設寫法，後台「網站設定」有填就用後台的；`line_id` 同樣以後台為主。`events` 是匿名事件開關：只送事件名稱和來源分類，不送任何回答或金額。
+- 現場筆記：`renovation.ts` 的 `OWN` 3 則摘自 Simon 公開貼文，每則連回原文；貼文刪除或改成不公開時要一起拿掉。後台新增的會排在一起。
+
+## 測試
+- `node --test tests/renovation_calc.test.mjs tests/renovation_check.test.mjs tests/renovation_sync.test.mjs tests/renovation_case.test.mjs`、`cd finance-lab/worker && bash test/run-e2e.sh`、`tests/renovation_e2e.py`（用法見檔頭；空白版、`LIVE=1` 正式版、`tests/fixtures/renovation-full` 有內容的版本都要跑）。
+- 跨瀏覽器：`tests/renovation_browsers.mjs`、`renovation_safari.mjs`、`renovation_iphone.mjs`，由 `.github/workflows/renovation-browsers.yml` 在 GitHub 主機執行。
+- 改標題文字要重跑 `scripts/renovation/font.py`。正式站收件測試：開 `/renovation/contact/?test=1`，測完用編號和查詢碼刪除。
+
+## 下架與回復
+- 下架：`release` 改回 `staging` 後重新建置；停止收件：`RENOVATION_LEADS = "off"`；移除資料：先備份再跑 `scripts/renovation/rollback.sql`。
+- 回到 12 月 29 日的版本：還原 2026-12-30 的合併提交後推送 main（後端新增的資料表留著不影響）。
+- repo 是公開的：案例草稿、佐證、原始照片、內部規格不可放進來。沒公開的案例留在後台草稿即可。
+- `brand-registry.json` 的 status：`beta` 只在品牌中心標「公開測試」，`live` 才會進全站上方選單。2026-12-14 的「Simon 老屋再造」示範站已併入本站。

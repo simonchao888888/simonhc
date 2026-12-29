@@ -1,0 +1,10 @@
+---
+// 同一個空間的前、中、後拼成一張，兩條分界可以拖。沒有 JavaScript 時就是一張拼好的圖
+import Shot from './Shot.astro';
+const { k, alt, eager = false, sizes = '100vw', a = 31, b = 58 } = Astro.props as any;
+---
+<div class="tri" style={`--a:${a}%;--b:${b}%`}>
+  <Shot k={`${k}-d`} eager={eager} sizes={sizes} tag={false} /><Shot k={`${k}-w`} eager={eager} sizes={sizes} tag={false} cls="t2" /><Shot k={`${k}-a`} eager={eager} sizes={sizes} tag={false} cls="t1" />
+  <b class="k k-before">改造前</b><b class="k k-during">施工中</b><b class="k k-after">完工後</b><i class="ln l1" aria-hidden="true"></i><i class="ln l2" aria-hidden="true"></i>
+  <input type="range" min="0" max="100" value={a} aria-label={`${alt}：改造前和施工中的分界`} /><input type="range" min="0" max="100" value={b} aria-label={`${alt}：施工中和完工後的分界`} />
+</div>

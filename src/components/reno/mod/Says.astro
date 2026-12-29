@@ -1,0 +1,4 @@
+---
+import { quotes, img } from '../../../lib/renovation'; import { quoteHtml } from '../../../lib/reno-case.mjs'; const { tone } = Astro.props as any, L = quotes.slice(0, 6);
+---
+{L.length > 0 && <section class={`sec ${tone}`} id="says"><div class="w"><div class="hd2"><h2>屋主和房客怎麼說</h2></div><div class="says swipe" tabindex="0" role="group" aria-label="屋主的話，可以左右滑動" set:html={L.map((q: any) => quoteHtml(q, img)).join('')} /></div></section>}

@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-29T22:01:37+08:00",
+ "updated_at": "2026-12-30T06:01:38+08:00",
  "items": [
   {
    "id": "a6ea598a526f",
@@ -756,6 +756,48 @@
    "checks": [
     "✓ 來源連結有效且可讀取",
     "✓ 發布日期 2026-12-24",
+    "— 未做 AI 萃取：只發布官方標題與原文連結，沒有需要查證的摘要",
+    "△ 涉及政策變更或法規，需人工審核"
+   ],
+   "newsletter_candidate": false,
+   "review_status": "pending"
+  },
+  {
+   "id": "3bbc8e24ac68",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261229a.htm",
+   "url_key": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261229a.htm",
+   "title": "Agencies release annual asset-size thresholds under Community Reinvestment Act regulations",
+   "institution": "Federal Reserve Board",
+   "country": "US",
+   "topic": "fed",
+   "source_id": "fed_press_all",
+   "published": "2026-12-30T03:00:00+08:00",
+   "collected_at": "2026-12-30T04:15:15+08:00",
+   "extract": null,
+   "official_summary": "Agencies release annual asset-size thresholds under Community Reinvestment Act regulations",
+   "scores": {
+    "financing": 30,
+    "taiwan": 70,
+    "credibility": 100,
+    "education": 40,
+    "timeliness": 100
+   },
+   "score": 59.0,
+   "method": "rule",
+   "content_hash": "42db8a76497c3ce5",
+   "verification": {
+    "rules": [
+     "✓ 來源連結有效且可讀取",
+     "✓ 發布日期 2026-12-30"
+    ],
+    "facts": [
+     "— 未做 AI 萃取：只發布官方標題與原文連結，沒有需要查證的摘要"
+    ]
+   },
+   "tier": "yellow",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-12-30",
     "— 未做 AI 萃取：只發布官方標題與原文連結，沒有需要查證的摘要",
     "△ 涉及政策變更或法規，需人工審核"
    ],

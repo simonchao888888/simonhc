@@ -4,7 +4,7 @@
   "description": "",
   "scripts": {
     "dev": "astro dev",
-    "build": "node tests/pi_consistency.test.mjs && node scripts/interior/guide_numbers.mjs --check && astro build && node scripts/renovation/link_sites.mjs && node scripts/hash_assets.mjs",
+    "build": "node tests/pi_consistency.test.mjs && node scripts/interior/guide_numbers.mjs --check && node scripts/renovation/sync_content.mjs && astro build && node scripts/renovation/link_sites.mjs && node scripts/hash_assets.mjs",
     "preview": "astro preview",
     "data": "python3 scripts/build_data.py --out src/data/build.json"
   },
@@ -12,7 +12,9 @@
   "license": "ISC",
   "dependencies": {
     "@astrojs/sitemap": "^3.7.6",
-    "astro": "^7.4.13"
+    "astro": "^7.4.13",
+    "sharp": "0.35.5",
+    "subset-font": "2.10.0"
   },
   "type": "module",
   "private": true

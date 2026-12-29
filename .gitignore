@@ -6,3 +6,8 @@ __pycache__/
 *.pyc
 commentary_pr.md
 __pycache__/
+
+# 老屋價值再造：建置時從後台同步，不進 repo
+src/data/renovation/content.json
+public/renovation/content.json
+public/renovation/photos/
