@@ -7,5 +7,5 @@ const cells = real ? [['案例', top.title], ...caseNums(top).slice(0, 2)] : [['
 <section class="hero"><div class="hero-t"><h1>讓老房子，<br />重新值得。</h1><p class="lead">新竹老屋該留、該租、該改，還是該賣？<br />回答 6 題，先知道第一步該做什麼。</p>
   <div class="acts" id="hero-cta"><a class="btn" href={url('assessment/')}>免費資產初步健檢</a>{caseNav ? <a class="btn line" href={url('projects/')}>看真實改造</a> : <a class="btn line" href="#ways">看五種做法</a>}</div>
   <div class="now"><span id="now-l">房子現在的狀況是</span><div role="group" aria-labelledby="now-l">{NOW.map(([k, t]) => <a href={url(`assessment/#${k}`)}>{t}</a>)}</div><p class="fine">不用註冊，也不用留電話。</p></div></div>
-  <div class="hero-p">{real ? <Fragment set:html={compare({ ...topPair, split: false }, img, { sizes: SZ, eager: true })} /> : <Tri k="living" alt="客廳" eager sizes={SZ} />}<dl class="tbk">{cells.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}{real && <div class="go"><a href={url(`projects/${top.slug}/`)}>看這間怎麼改的</a></div>}</dl></div>
+  <div class="hero-p">{real ? <Fragment set:html={compare({ ...topPair, split: false }, img, { sizes: SZ, eager: true })} /> : <Tri k="living" alt="客廳" eager sizes={SZ} />}<dl class="tbk">{cells.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}{real && <div class="go"><dt class="sr">完整案例</dt><dd><a href={url(`projects/${top.slug}/`)}>看這間怎麼改的</a></dd></div>}</dl></div>
 </section>
