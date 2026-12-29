@@ -16,6 +16,6 @@ for (const [n, f] of Object.entries(NAME)) {
   if (iso[n]) { // 同一間房子的五張要對齊：都放到一樣大的透明畫布，底邊置中
     const W = 1400, H = 1090, { data, info } = iso[n], k = Math.min(W * 0.98 / info.width, H * 0.98 / info.height), b = await sharp(data).resize(Math.round(info.width * k), Math.round(info.height * k)).toBuffer(), c = await sharp({ create: { width: W, height: H, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } }).composite([{ input: b, gravity: 'center' }]).png().toBuffer();
     for (const w of [700, 1400]) sum += (await sharp(c).resize(w).webp({ quality: 78, alphaQuality: 80 }).toFile(`${O}${n}-${w}.webp`)).size; continue; }
-  for (const w of /^living/.test(n) ? [640, 1280, 1600] : [640, 1280]) sum += (await sharp(`${S}/${f}.jpg`).resize(w).webp({ quality: w > 1300 ? 70 : 74 }).toFile(`${O}${n}-${w}.webp`)).size;
+  for (const w of /^living/.test(n) ? [640, 960, 1280, 1600] : [640, 1280]) sum += (await sharp(`${S}/${f}.jpg`).resize(w).webp({ quality: w > 1300 ? 70 : 74 }).toFile(`${O}${n}-${w}.webp`)).size;
 }
 console.log('ok', Object.keys(NAME).length, Math.round(sum / 1024) + ' KB');
