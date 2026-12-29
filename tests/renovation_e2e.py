@@ -40,6 +40,7 @@ with sync_playwright() as p:
             q, _, a = h.partition('#'); f2 = DIR / q.lstrip('/'); f2 = f2 / 'index.html' if q.endswith('/') else f2
             if not f2.exists() or (a and a not in ('empty', 'rented', 'living', 'inherited') and f'id="{a}"' not in f2.read_text()): bad.add(h)  # 四個現況入口由下方互動測試驗證
     ok('站內連結與錨點都存在', not bad, bad)
+    emo = {(f.name, c) for f in [*(DIR / 'renovation').rglob('*.html'), *(DIR / '_astro').glob('RenoLayout*.css')] for c in re.findall('[↔↕↖-↙↩↪▪▫▶◀◻◼☀-☄☎☑☔☕✂✈✉✏✒✔✖✳✴❄❇❗❤➡⤴⤵⬅-⬇⭐〰™ℹ]', f.read_text())}; ok('沒有會在 iPhone 變成彩色表情符號的字元', not emo, emo)
     # 導覽與對照
     pg.goto(B); pg.click('.menu'); ok('手機選單可開', pg.is_visible('#nav')); pg.keyboard.press('Escape'); ok('Esc 關閉並回到按鈕', not pg.is_visible('#nav') and pg.evaluate("document.activeElement.className") == 'menu')
     c = pg.locator('.cmp input'); c.focus(); [pg.keyboard.press('ArrowRight') for _ in range(10)]; ok('前後對照可用鍵盤', c.input_value() == '60' and pg.locator('.cmp').evaluate("e=>e.style.getPropertyValue('--p')") == '60%')

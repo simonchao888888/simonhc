@@ -1,6 +1,6 @@
 ---
 import L from '../../layouts/RenoLayout.astro'; import Compare from './Compare.astro'; import Sample from './SampleCompare.astro';
-import { url, caseNums } from '../../lib/renovation';
+import { url, caseNums, soft } from '../../lib/renovation';
 const { d } = Astro.props as any, S = !!d.sample, T = !!d.draft, wait = '待補', has = (v: any) => v !== undefined && v !== null && v !== '';
 const n = (v: number) => v.toLocaleString('en-US'), ym = (t: string) => t.replace(/^(\d{4})-0?(\d+)$/, '$1 年 $2 月');
 const facts = S ? [['分類', '自住、出租、出售或重建'], ['案件角色', '自有投資或客戶委託'], ['地點', '只寫到行政區'], ['屋齡與坪數', '改造當時的屋齡、權狀坪數'], ['施工時間', '開工到完工的年月']]
@@ -11,7 +11,7 @@ const cost = d.itemized_cost || [], sum = cost.reduce((a: number, q: any) => a +
 ---
 <L title={d.title} nav="projects" description={S ? '案例內頁版型示範，不是真實案例。' : `${d.district}${d.building_type}：${d.goal}`.slice(0, 110)} crumbs={[['改造案例', url('projects/')], [d.title, url(`projects/${S ? 'sample' : d.slug}/`)]]} og={S ? undefined : `${d.after_images[0].src}-1280.jpg`}>
   <article data-view={S ? undefined : 'view_project'}>
-    <header class="ph w"><h1>{d.title}</h1>{S ? <p class="tbd">待確認：這是版型示範，不是案例。以下說明每一格會放什麼</p> : <><p class="lead">{d.goal}</p>{T && <p class="tbd">草稿：{d.draft}</p>}</>}</header>
+    <header class="ph w"><h1 set:html={soft(d.title)} />{S ? <p class="tbd">待確認：這是版型示範，不是案例。以下說明每一格會放什麼</p> : <><p class="lead">{d.goal}</p>{T && <p class="tbd">草稿：{d.draft}</p>}</>}</header>
     <div class="w">{S ? <Sample /> : <Compare before={d.before_images[0]} after={d.after_images[0]} sizes="(max-width: 1320px) 100vw, 1240px" />}</div>
     {nums.length > 0 && <dl class="w nums">{nums.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}
     <div class="w duo top sec0"><div><h2>做了什麼</h2><p class="pre">{S ? '寫原本的屋況、為什麼選這個做法、做了哪些工項，以及哪些決定沒有做。' : d.work_scope}</p>

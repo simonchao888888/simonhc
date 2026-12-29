@@ -1,6 +1,6 @@
 ---
-import { url, caseNums } from '../../lib/renovation';
+import { url, caseNums, soft } from '../../lib/renovation';
 const { c, h: H = 'h3' } = Astro.props as any; // 案例頁用 h2，首頁在 h2 底下用 h3
 const im = c.after_images[0], n = caseNums(c).slice(0, 3);
 ---
-<a class="card" href={url(`projects/${c.slug}/`)} data-cat={c.category}><img src={`${im.src}-640.webp`} width={im.w} height={im.h} alt={im.alt} loading="lazy" /><H>{c.title}{c.draft && <span class="dft">草稿</span>}</H><p>{[c.district, c.building_type, c.project_role].filter(Boolean).join('・') || c.goal}</p>{n.length > 0 && <dl>{n.map(([k, v]: string[]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}</a>
+<a class="card" href={url(`projects/${c.slug}/`)} data-cat={c.category}><img src={`${im.src}-640.webp`} width={im.w} height={im.h} alt={im.alt} loading="lazy" /><H><Fragment set:html={soft(c.title)} />{c.draft && <span class="dft">草稿</span>}</H><p>{[c.district, c.building_type, c.project_role].filter(Boolean).join('・') || c.goal}</p>{n.length > 0 && <dl>{n.map(([k, v]: string[]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}</a>

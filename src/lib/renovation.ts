@@ -16,6 +16,14 @@ export const show = staging || live;
 /** 預覽版不連線（空字串）；正式版連中央名單服務；本機測試用 RENO_API 指定 */
 export const api = process.env.RENO_API ?? (live ? 'https://finance.simonhc.com' : '');
 export const NAME = 'Simon 老屋價值再造';
+/** 標題只在標點後換行（reno.css 的 keep-all）。連續 9 個字以上沒有標點，就在靠近中間的詞和詞之間補一個換行點；數字和後面的量詞不分開。輸出 HTML，用 set:html */
+const words = new Intl.Segmenter('zh-TW', { granularity: 'word' }), esc = (t: string) => t.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`).replace(/(\d) (?=\p{Script=Han})/gu, '$1\u00a0');
+export const soft = (t: string) => t.split(/(?<=[，。？！：；、])/).map((p) => {
+  if (p.replace(/[，。？！：；、「」]/g, '').length < 9) return esc(p);
+  const w = [...words.segment(p)].map((x) => x.segment); let n = 0, at = 0;
+  w.slice(0, -1).forEach((x, i) => { n += x.length; if (x.length > 1 && w[i + 1].length > 1 && (!at || Math.abs(n - p.length / 2) < Math.abs(at - p.length / 2))) at = n; });
+  return at ? `${esc(p.slice(0, at))}<wbr>${esc(p.slice(at))}` : esc(p);
+}).join('');
 /** 情境照片：只用授權圖庫，不當案例。cc 為授權頁，crop 表示有縮圖裁切（CC BY-SA 需註明） */
 const CC = { by2: ['CC BY 2.0', 'https://creativecommons.org/licenses/by/2.0'], sa4: ['CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0'] };
 export const PHOTO: Record<string, any> = {

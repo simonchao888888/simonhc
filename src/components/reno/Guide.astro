@@ -1,9 +1,9 @@
 ---
-import L from '../../layouts/RenoLayout.astro'; import Faq from './Faq.astro'; import CheckCard from './CheckCard.astro'; import { GUIDES, FAQ, url } from '../../lib/renovation';
+import L from '../../layouts/RenoLayout.astro'; import Faq from './Faq.astro'; import CheckCard from './CheckCard.astro'; import { GUIDES, FAQ, url, soft } from '../../lib/renovation';
 const ld = [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }];
 ---
 <L title="屋主指南" nav="guide" description="給新竹老屋屋主的指南：先修什麼、要不要申請許可、合約怎麼簽、繼承的房子怎麼處理、出租前先花哪裡，附動工前檢查表。" crumbs={[['屋主指南', url('guide/')]]} jsonld={ld}>
   <section class="ph w"><h1>屋主指南</h1><p class="lead">動工之前，先看這幾篇。</p></section>
-  <section class="w duo top sec0"><CheckCard /><ul class="glist">{GUIDES.map((g) => <li><a href={url(`guide/${g.slug}/`)}><h2>{g.title}</h2><p>{g.lead}</p></a></li>)}</ul></section>
+  <section class="w duo top sec0"><CheckCard /><ul class="glist">{GUIDES.map((g) => <li><a href={url(`guide/${g.slug}/`)}><h2 set:html={soft(g.title)} /><p>{g.lead}</p></a></li>)}</ul></section>
   <section class="sec sand"><div class="w narrow" id="faq"><h2>常見問題</h2><Faq items={FAQ} /></div></section>
 </L>
