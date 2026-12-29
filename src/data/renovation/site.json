@@ -2,16 +2,15 @@
  "_說明": "老屋價值再造（/renovation/）的發布設定。release 是 live，而且每個閘門都是 ok 或 waived，前台才會出現在正式站。ok＝真的完成；waived＝Simon 指示先上線的項目，寫明日期和前台怎麼照實標示，不可以改寫成 ok。查看狀態：node scripts/renovation/release_check.mjs",
  "release": "live",
  "gates": {
-  "hero": { "ok": false, "need": "首圖：1 張有使用權的實際翻新完工照（填 hero 欄位）", "waived": "Simon 2026-12-29 指示先上線。首圖先用授權圖庫的新竹老公寓照片，圖說寫明是情境照片、不是本站案例" },
-  "cases": { "ok": false, "need": "精選案例：至少 3 件已發布", "waived": "Simon 2026-12-29 指示先上線。還沒有案例，前台不放案例頁、選單和示範圖，改放現場筆記" },
+  "hero": { "ok": false, "need": "首圖：第一件案例發布後，自動換成那一件的前後對照", "waived": "Simon 2026-12-29 指示先上線。首圖用自家 3D 引擎算的客廳前中後，圖下寫明「3D 示意，不是完工照」（2026-12-30 改版）" },
+  "cases": { "ok": false, "need": "精選案例：至少 3 件已發布（在後台上傳照片並發布）", "waived": "Simon 2026-12-29 指示先上線。還沒有案例，前台不放案例頁、選單和示範圖，改放現場筆記" },
   "founder": { "ok": true, "need": "創辦人照片與資歷：沿用母站已公開的 founder.json 與 founder.jpg" },
   "service": { "ok": true, "need": "服務區域、收費、回覆時間、工程由誰做", "note": "內容已列給 Simon，2026-12-29 指示先上線；要改就改 service 欄位" },
   "contact": { "ok": true, "need": "收件測試：Worker 開關 RENOVATION_LEADS=on，正式環境測試名單送達、通知信寄出、刪除成功", "note": "2026-12-29 22:40 正式環境實測通過，測試名單已刪除；信箱有沒有收到通知信由 Simon 確認" },
   "privacy": { "ok": true, "need": "個資告知：保存期與 Worker 的 RENOVATION_RETENTION_MONTHS 相同", "note": "24 個月，和老屋再生研究所相同；已列給 Simon，2026-12-29 指示先上線" },
-  "guide": { "ok": false, "need": "屋主指南：由建築或室內裝修專業人員核對（填 guide_reviewer）", "waived": "Simon 2026-12-29 指示先上線。每篇指南都標明還沒有經過專業人員核對" },
+  "guide": { "ok": false, "need": "屋主指南：由建築或室內裝修專業人員核對（在後台「網站設定」填核對者）", "waived": "Simon 2026-12-29 指示先上線。每篇指南都標明還沒有經過專業人員核對" },
   "approval": { "ok": true, "need": "Simon 同意正式發布", "note": "Simon 2026-12-29 22:17 指示先上線" }
  },
- "hero": {"src": null, "alt": "", "w": 0, "h": 0, "credit": ""},
  "cases_min": 3,
  "service": {
   "area": "新竹市和新竹縣。其他縣市可以先線上討論，再決定要不要到現場。",
@@ -23,5 +22,5 @@
  "line_url": null,
  "privacy": {"retention_months": 24},
  "guide_reviewer": null,
- "events": false
+ "events": true
 }

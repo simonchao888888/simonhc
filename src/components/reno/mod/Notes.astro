@@ -1,0 +1,4 @@
+---
+import { NOTES, img, soft } from '../../../lib/renovation'; const { tone } = Astro.props as any, L = NOTES.slice(0, 6);
+---
+<section class={`sec ${tone}`} id="notes"><div class="w"><div class="hd2"><div><h2>Simon 的現場筆記</h2><p>都是他自己處理過的房子。摘自公開貼文的，可以點回原文。</p></div></div><div class="notes swipe" tabindex="0" role="group" aria-label="現場筆記，可以左右滑動">{L.map((x: any) => <article>{x.photo ? <img src={img(x.photo, 640)} width={x.photo.w} height={x.photo.h} alt={x.photo.alt || x.title} loading="lazy" /> : <p class="nb" aria-hidden="true"><span set:html={soft(x.big || x.title)} /></p>}<p class="nt"><span>{x.tag}</span><time datetime={x.date}>{x.date.replace(/^(\d+)-0?(\d+)-.*/, '$1 年 $2 月')}</time></p><h3 set:html={soft(x.title)} /><p>{x.text}</p><p class="take">{x.take}</p>{x.href && <p><a class="more" href={x.href} aria-label={`看原文：${x.title}`}>看原文</a></p>}</article>)}</div></div></section>

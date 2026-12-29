@@ -1,0 +1,11 @@
+---
+// 一個空間的前、中、後：三張圖各配兩個重點，下面放公開行情和出處
+import Shot from './Shot.astro'; import { ROOM3 } from '../../../lib/renovation'; const { tone } = Astro.props as any, S = [['before', '改造前', 'a'], ['during', '施工中', 'w'], ['after', '完工後', 'd']];
+---
+<section class={`sec ${tone}`} id="rooms"><div class="w rm"><div class="hd2"><div><h2>看不到的先做好，看得到的最後換</h2><p>錢要先花在防水、水管和電線。這些做完，才輪到漂亮。</p></div><div class="seg" role="group" aria-label="選一個空間">{ROOM3.map((r, i) => <button type="button" aria-pressed={String(!i)} aria-controls={`rm-${r.id}`}>{r.name}</button>)}</div></div>
+  {ROOM3.map((r, i) => <div class="rm-p" id={`rm-${r.id}`} hidden={i > 0}><ol class="r3" tabindex="0" aria-label={`${r.name}的改造前、施工中、完工後，可以左右滑動`}>{S.map(([k, n, f], j) => <li><figure><div class="fr"><Shot k={`${r.k}-${f}`} sizes="(max-width: 900px) 78vw, 420px" /><b class={`k k-${k}`}>{n}</b></div><figcaption><span class="sr">{r.name}{n}：</span><ul>{r.s[j].map((x: string) => <li>{x}</li>)}</ul></figcaption></figure></li>)}</ol>
+    <dl class="tbk price"><div><dt>{r.cost[0]}</dt><dd>{r.cost[1]}</dd></div><div><dt>包含範圍</dt><dd>{r.cost[2]}</dd></div><div><dt>公開行情出處</dt><dd><a href={r.cost[4]} rel="noopener">{r.cost[3]}</a></dd></div></dl></div>)}
+  <p class="after">行情只當參考，實際要看現場報價。<a class="more" href="/interior/">用自己的平面圖排格局、估預算</a></p></div></section>
+<script>
+  document.querySelectorAll('.rm').forEach((x) => { const b = [...x.querySelectorAll<HTMLButtonElement>('.seg button')], p = [...x.querySelectorAll<HTMLElement>('.rm-p')]; b.forEach((e, i) => e.addEventListener('click', () => { b.forEach((q, j) => q.setAttribute('aria-pressed', String(i === j))); p.forEach((q, j) => { q.hidden = i !== j; }); p[i].querySelector('.r3')!.scrollLeft = 0; })); });
+</script>

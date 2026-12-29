@@ -1,5 +1,5 @@
 ---
-import L from '../../layouts/RenoLayout.astro'; import Pic from './Pic.astro'; import { url, talk, lineMsg } from '../../lib/renovation'; import { FIELDS, DEFAULTS, compute, yuan, wan, years } from '../../lib/reno-calc.mjs'; import { QUESTIONS } from '../../lib/reno-check.mjs';
+import L from '../../layouts/RenoLayout.astro'; import Shot from './mod/Shot.astro'; import { url, talk, lineMsg } from '../../lib/renovation'; import { FIELDS, DEFAULTS, compute, yuan, wan, years } from '../../lib/reno-calc.mjs'; import { QUESTIONS } from '../../lib/reno-check.mjs';
 const F = FIELDS as any, r = compute(DEFAULTS as any), m = Math.max(r.base, r.after);
 const G: [string, string, string[]][] = [['現在的狀況', '', ['value', 'rentOld', 'vacOld', 'feeOld']], ['翻新之後', '', ['cost', 'downtime', 'rentNew', 'vacNew', 'feeNew', 'sale']], ['還有哪些成本（選填）', '沒填的會列為「未計」，不會當成沒有這筆錢。', ['extraSell', 'tax', 'finance']], ['壞情況', '', ['rentDrop', 'costUp']]];
 ---
@@ -11,7 +11,7 @@ const G: [string, string, string[]][] = [['現在的狀況', '', ['value', 'rent
     <div class="qz" id="qz"><div class="qbar"><span id="q-n" role="status">第 1 題，共 {QUESTIONS.length} 題</span><i><i id="q-b"></i></i></div><h2 id="q-t" tabindex="-1">{QUESTIONS[0].t}</h2><p id="q-h" class="fine" hidden></p><div id="q-o" class="qo" role="group" aria-labelledby="q-t"></div><p class="acts"><button type="button" class="btn line" id="q-back">上一題</button><button type="button" class="btn" id="q-next" hidden>下一題</button></p></div>
     <div id="qr" class="qr" hidden></div>
     <p class="fine">回答只留在你的瀏覽器裡。結果依固定規則整理，不是結構鑑定、估價或法律意見。</p></div>
-    <Pic k="interior" sizes="420px" note="情境照片，非本品牌案例" />
+    <figure class="pic"><Shot k="hall-a" alt="" sizes="640px" /></figure>
   </section>
   <form class="w calc" id="calc" novalidate><div class="calc-f"><p class="fine">畫面上是示範數字，請換成你自己的。計算只在你的瀏覽器裡進行，不會傳出去，也不是估價。自己住或等重建，不適合用回收年數決定，請改用「回答 6 題」。</p>{G.map(([t, n, ks]) => <fieldset><legend>{t}</legend>{n && <p class="fine">{n}</p>}<div class="fg">{ks.map((k) => { const f = F[k]; return <label for={`f-${k}`}><span>{f.label.replace('壓力情境：', '')}</span><span class="in"><input id={`f-${k}`} name={k} type="number" inputmode="decimal" min={f.min} max={f.max} step={f.step || 'any'} value={f.def ?? ''} placeholder={f.req ? '' : '未計'} aria-describedby={`e-${k}`} /><em>{f.unit}</em></span><small class="er" id={`e-${k}`}></small></label>; })}</div></fieldset>)}<p class="acts noprint"><button type="button" class="btn line" id="reset">還原示範數字</button><button type="button" class="btn line" id="clear">全部清空</button></p></div>
     <div class="calc-r"><div class="ledger" id="out"><h2>比較結果</h2>

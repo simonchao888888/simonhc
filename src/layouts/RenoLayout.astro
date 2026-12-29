@@ -3,7 +3,8 @@
 import BrandBar from '../components/BrandBar.astro';
 import BrandFooter from '../components/BrandFooter.astro';
 import '../styles/reno.css';
-import { NAME, url, staging, api, site, PHOTO, talk, caseNav } from '../lib/renovation';
+import '../styles/reno-mod.css';
+import { NAME, url, staging, api, site, talk, caseNav, extraFont } from '../lib/renovation';
 interface Props { title: string; description: string; nav?: string; jsonld?: object[]; crumbs?: [string, string][]; admin?: boolean; og?: string }
 const { title, description, nav = '', jsonld = [], crumbs = [], admin = false, og = '/renovation/og.jpg' } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href, abs = (p: string) => new URL(p, Astro.site).href;
@@ -24,6 +25,7 @@ const full = `${title}｜${NAME}`;
   <meta property="og:image" content={abs(og)} /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" /><meta name="theme-color" content="#263D32" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  {extraFont && <style is:inline set:html={`@font-face{font-family:'RN Serif X';src:url(/renovation/photos/${extraFont}) format('woff2');font-weight:600;font-display:swap}`} />}
   {ld.map((o) => <script type="application/ld+json" set:html={JSON.stringify(o).replace(/</g, '\\u003c')} />)}
 </head>
 <body class="rn" data-api={api} data-events={site.events ? '1' : '0'}>
@@ -44,9 +46,9 @@ const full = `${title}｜${NAME}`;
     <p><b>{NAME}</b>　先評估，再投入。</p>
     <p>本站提供資產活化與翻新策略的評估和協調，不是不動產估價，也不是營造、室內裝修、仲介或租賃服務的契約。這些服務要由具備資格的業者簽約承辦。</p>
     <p class="ft-l"><a href={url('privacy/')}>個資告知</a><a href={url('contact/')}>聯絡我們</a><a href={url('guide/checklist/')}>動工前檢查表</a><a href="/interior/">智慧空間設計</a><a href="https://market.simonhc.com/">台灣房價資料庫</a><a href="/old-house/">老屋再生研究所</a></p>
-    <p class="cr">情境照片：{Object.values(PHOTO).map((p: any, i) => <>{i > 0 && '、'}<a href={p.page}>{p.by}</a>（<a href={p.cc[1]}>{p.cc[0]}</a>）</>)}，已縮圖裁切。皆非本品牌案例。</p>
+    <p class="cr">除了案例照片和 Simon 的照片，本站的室內圖和格局圖都是 3D 示意，用 Simon HC 的<a href="/interior/">智慧空間設計</a>算出來的，不是完工照，也不是案例。</p>
   </div></footer>}
-  <BrandFooter privacy={url('privacy/')} />
+  {!admin && <BrandFooter privacy={url('privacy/')} />}
   <script>import '../scripts/reno/common.js';</script>
   {!staging && !admin && <script is:inline src="/visits.js" defer></script>}
 </body>

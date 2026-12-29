@@ -1,0 +1,12 @@
+---
+// 一間房子，五種做法：點一個字，同一間房子換成那種處理方式。沒有 JavaScript 時五段全部顯示
+import Shot from './Shot.astro'; import { STRATEGY, WAYPIC, url } from '../../../lib/renovation'; const { tone } = Astro.props as any;
+---
+<section class={`sec ${tone}`} id="ways"><div class="w"><div class="hd2"><div><h2>一間房子，五種做法</h2><p>翻新不是唯一的答案，先不動也可以是最好的決定。</p></div></div>
+  <div class="wy stx"><div class="wy-s"><div class="wy-p" aria-hidden="true">{STRATEGY.map((s, i) => <Shot k={WAYPIC[s.id][0]} alt="" tag={false} cls={i === 2 ? 'on' : ''} sizes="(max-width: 900px) 100vw, 700px" />)}<small class="sim">3D 示意</small></div><dl class="tbk"><div><dt>這一種</dt><dd id="wy-n">{STRATEGY[2].name}</dd></div><div><dt>畫面</dt><dd id="wy-d">{WAYPIC.rent[1]}</dd></div></dl></div>
+    <div><div class="strat" role="group" aria-label="選一種做法">{STRATEGY.map((s) => <button type="button" aria-expanded="true" aria-controls={`st-${s.id}`} data-d={WAYPIC[s.id][1]}><b aria-hidden="true">{s.ch}</b><strong>{s.name}</strong></button>)}</div>
+      {STRATEGY.map((s) => <div class="stp" id={`st-${s.id}`}><h3>{s.line}</h3><dl><div><dt>適合誰</dt><dd>{s.fit}</dd></div><div><dt>會先看什麼</dt><dd><ul>{s.look.map((q) => <li>{q}</li>)}</ul></dd></div><div><dt>先不要做，如果</dt><dd>{s.stop}</dd></div></dl><p><a class="more" href={url(`services/#${s.id}`)}>看誰來做、怎麼合作</a></p></div>)}</div></div>
+  <p class="after"><a class="more" href={url('services/#not-yet')}>這五種情況，先不要急著翻新</a><a class="more" href="https://market.simonhc.com/">查同區的成交價</a></p></div></section>
+<script>
+  document.querySelectorAll('.stx').forEach((x) => { const b = [...x.querySelectorAll<HTMLButtonElement>('.strat button')], p = [...x.querySelectorAll<HTMLElement>('.stp')], g = [...x.querySelectorAll('.wy-p img')], N = document.getElementById('wy-n')!, D = document.getElementById('wy-d')!, set = (n: number) => { b.forEach((e, i) => e.setAttribute('aria-expanded', String(i === n))); p.forEach((e, i) => { e.hidden = i !== n; }); g.forEach((e, i) => { e.classList.toggle('on', i === n); }); N.textContent = b[n].querySelector('strong')!.textContent; D.textContent = b[n].dataset.d!; }; b.forEach((e, i) => e.addEventListener('click', () => { g.forEach((q) => { (q as HTMLImageElement).loading = 'eager'; }); set(i); })); set(2); });
+</script>

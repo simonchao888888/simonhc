@@ -1,0 +1,4 @@
+---
+import Shot from './Shot.astro'; import { url, talk } from '../../../lib/renovation';
+---
+<section class="fin"><Shot slot="final" k="living-night" alt="" sizes="100vw" /><div class="w"><h2>你的老房子，下一步是什麼？</h2><p>先回答 6 題，還是有疑問，再跟我們說。</p><div class="acts"><a class="btn pale" href={url('assessment/')}>免費初步健檢</a><a class="btn ghost" href={talk.href} data-ev="consult_click">{talk.label}</a></div></div></section>

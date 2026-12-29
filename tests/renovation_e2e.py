@@ -2,7 +2,9 @@
 準備：1) RENO_STAGING=1 RENO_API=http://localhost:8787 npx astro build --outDir <DIR>，在 <DIR> 開 python3 -m http.server 8811
       2) finance-lab/worker 執行 npx wrangler dev --env dev --local --port 8787（.dev.vars 用測試值）
 執行：python3 tests/renovation_e2e.py <DIR> <axe.min.js 路徑>    （CHROME 可指定瀏覽器路徑）
-測正式版：release 改 live 後同樣加 RENO_API 建置，執行時加 LIVE=1（檢查可被索引、沒有草稿字樣；還沒有案例時略過前後對照）"""
+測正式版：不加 RENO_STAGING、加 RENO_API 建置，執行時加 LIVE=1（檢查可被索引、沒有草稿字樣）
+測有內容的版本：加 RENO_DRAFT=tests/fixtures/renovation-full 建置，再把 fixtures 的 photos 複製到 <DIR>/renovation/photos（會多測案例頁）
+後台測試會在本機後端建立並刪除一件案例，照片用 public/renovation/3d 的示意圖"""
 import sys, os, re, json, time, random, pathlib
 from playwright.sync_api import sync_playwright
 DIR = pathlib.Path(sys.argv[1]); AXE = pathlib.Path(sys.argv[2]).read_text(); B = 'http://localhost:8811/renovation/'
@@ -16,7 +18,7 @@ with sync_playwright() as p:
     b = p.chromium.launch(executable_path=os.environ.get('CHROME', '/usr/bin/google-chrome'), args=['--no-sandbox'])
     ctx = b.new_context(viewport={'width': 1440, 'height': 900}); ctx.route('**/*', lambda r: r.continue_() if 'localhost' in r.request.url else r.abort())
     pg = ctx.new_page(); errs = []; missing = []
-    pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('response', lambda r: r.status == 404 and '/api/stats' not in r.url and missing.append(r.url))  # 造訪統計只有正式站的 Worker 才有
+    pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('response', lambda r: r.status == 404 and '/api/stats' not in r.url and missing.append(r.url)); CASES = any(x.startswith('projects/') for x in PAGES)  # 造訪統計只有正式站的 Worker 才有
     over, small, axe, seo, junk = [], [], [], [], []
     for path in PAGES:
         u = B + (path + '/' if path else ''); pg.goto(u)
@@ -50,20 +52,32 @@ with sync_playwright() as p:
     ok('頂部品牌列在手機上維持一行', not two, two); pg.set_viewport_size({'width': 390, 'height': 844})
     # 導覽與對照
     pg.goto(B); pg.click('.menu'); ok('手機選單可開', pg.is_visible('#nav')); pg.keyboard.press('Escape'); ok('Esc 關閉並回到按鈕', not pg.is_visible('#nav') and pg.evaluate("document.activeElement.className") == 'menu')
-    if pg.locator('.cmp').count():
-        c = pg.locator('.cmp input'); c.focus(); [pg.keyboard.press('ArrowRight') for _ in range(10)]; ok('前後對照可用鍵盤', c.input_value() == '60' and pg.locator('.cmp').evaluate("e=>e.style.getPropertyValue('--p')") == '60%')
-    else: ok('正式版還沒有案例：不放示範圖、案例入口', LIVE and not pg.locator('a[href*="/renovation/projects/"]').count())
+    # 首屏：前中後拼圖（還沒有主打案例時），或真實案例的前後對照
+    pg.goto(B); css = lambda q, v: pg.locator(q).first.evaluate(f"e=>e.style.getPropertyValue('{v}')")
+    if pg.locator('.tri').count():
+        c = pg.locator('.tri input'); c.first.focus(); [pg.keyboard.press('ArrowLeft') for _ in range(6)]; ok('前中後拼圖可用鍵盤', c.first.input_value() == '25' and css('.tri', '--a') == '25%', css('.tri', '--a')); [pg.keyboard.press('ArrowRight') for _ in range(60)]; ok('兩條分界不會交叉', int(c.first.input_value()) == int(c.last.input_value()) - 8, c.first.input_value())
+        ok('首圖標明 3D 示意、不是完工照', '3D 示意，不是完工照' in pg.inner_text('.hero'))
+    if not CASES: ok('還沒有案例：不放案例區和案例入口', not pg.locator('a[href*="/renovation/projects/"], #cases, #says').count())
+    else:
+        pg.goto(B + 'projects/qa-1/'); c = pg.locator('.cmp input').first; c.focus(); [pg.keyboard.press('ArrowRight') for _ in range(10)]; ok('案例頁：前後對照可用鍵盤', c.input_value() == '60' and css('.cmp', '--p') == '60%'); ok('案例頁：前中後照片和重點數字', pg.locator('.k-during').count() >= 2 and '18,000 → 25,000 元' in pg.inner_text('.nums'))
+        pg.goto(B); cv = pg.locator('.cv').first; cv.scroll_into_view_if_needed(); a = cv.locator('.cv-p>img').get_attribute('src'); cv.locator('button[data-k=during]').click(); ok('案例卡可以切換施工中的照片', cv.locator('.cv-p>img').get_attribute('src') != a and cv.locator('.cv-p .k').inner_text() == '施工中'); ok('屋主的話有出現', pg.locator('#says .say').count() == 2)
+    # 首頁模組：圖都載得到、3D 圖都有標示、長度、底部按鈕列
+    pg.goto(B); pg.evaluate("async()=>{document.querySelectorAll('img').forEach(i=>i.loading='eager');for(let k=0;k<80&&[...document.images].some(i=>!i.naturalWidth);k++)await new Promise(r=>setTimeout(r,100))}"); ok('首頁沒有破圖', not pg.evaluate("[...document.images].filter(i=>!i.naturalWidth).map(i=>i.src)"))
+    bad3 = pg.evaluate("[...document.querySelectorAll('img[src*=\"/renovation/3d/\"]')].filter(i=>!i.parentElement.querySelector('.sim')&&!/3D 示意/.test(i.closest('section').innerText)).map(i=>i.src)"); ok('每張 3D 圖旁邊都有標示', not bad3, bad3)
+    n = pg.evaluate('document.documentElement.scrollHeight/innerHeight'); ok('手機首頁在 13 個螢幕以內', n <= 13, n); ok('首屏按鈕還在時，底部按鈕列先收起', pg.locator('.dock.off').count() == 1); pg.mouse.wheel(0, 2500); pg.wait_for_selector('.dock:not(.off)'); ok('往下滑後，底部按鈕列出現', True)
+    pg.click('.seg button:has-text("廚房")'); ok('一個空間的前中後：切換空間', pg.is_visible('#rm-kitchen') and not pg.is_visible('#rm-bath') and pg.locator('#rm-kitchen .fr img').count() == 3); ok('公開行情都附出處', pg.locator('.price a[href^="https://"]').count() == 3)
     # 健檢
     pg.goto(B + 'assessment/#calc'); pg.wait_for_selector('#calc:visible'); ok('#calc 直接開數字試算', not pg.is_visible('#quick')); g = lambda i: pg.inner_text('#o-' + i); F = lambda k, v: pg.fill('#f-' + k, v)
     ok('示範數字', [g('base'), g('after'), g('gain'), g('payback'), g('saleGap'), g('spayback')] == ['178,200 元', '277,200 元', '99,000 元', '8.4 年', '120 萬元', '14.0 年'])
     F('rentNew', '0'); ok('零租金沒有回收期', g('payback') == '沒有正向增額'); F('rentNew', '-1'); ok('負值擋下、列印停用', g('gain') == '—' and pg.is_disabled('#print') and pg.inner_text('#e-rentNew')); F('rentNew', ''); ok('空白不當 0', g('after') == '—')
     pg.click('#reset'); F('vacNew', '3'); F('feeNew', '20'); ok('前後空置與費用分開', g('after') == '201,600 元' and g('base') == '178,200 元'); pg.click('#reset'); F('tax', '5'); ok('選填成本計入，未計清單更新', g('saleGap') == '115 萬元' and '稅費' not in g('skip'))
     F('rentDrop', '0'); ok('壓力參數可改，標題同步', '租金少 0%' in g('sh')); pg.click('#reset'); pg.set_viewport_size({'width': 390, 'height': 844}); ok('手機即時結果列同步', '99,000 元' in pg.inner_text('.mini') and '8.4 年' in pg.inner_text('.mini'))
-    reqs = []; pg.on('request', lambda r: reqs.append(r.url)); F('value', '777'); pg.wait_for_timeout(1200); ok('試算不發出任何網路請求', not reqs, reqs)
+    reqs = []; EV = {'e', 'ch'}  # 成效事件只能有事件名稱和來源分類，不可帶任何回答或數字
+    pg.on('request', lambda r: reqs.append(r.url) if '/api/renovation/event' not in r.url or set(json.loads(r.post_data or '{}')) - EV else None); F('value', '777'); pg.wait_for_timeout(1200); ok('試算不發出任何網路請求', not reqs, reqs)
     pdf = pg.pdf(format='A4'); (pathlib.Path('/tmp') / 'renovation-report.pdf').write_bytes(pdf); ok('試算可輸出 PDF', len(pdf) > 10000)
     # 首頁互動：空屋成本、五種做法、現況入口
     pg.goto(B); pg.set_viewport_size({'width': 1280, 'height': 860}); v = lambda k, x: pg.fill('#v-' + k, x); ok('空屋成本示範數字', pg.inner_text('#v-total') == '240,000 元'); v('rent', '20000'); v('months', '3'); ok('空屋成本重算', (pg.inner_text('#v-total'), pg.inner_text('#v-paid')) == ('66,000 元', '6,000 元')); v('months', '13'); ok('空屋成本超過 12 個月不計算', pg.inner_text('#v-total') == '—')
-    pg.click('.strat button:has-text("賣")'); ok('五種做法一次只開一段', pg.locator('.stp:visible').count() == 1 and pg.is_visible('#st-sell') and pg.locator('.strat [aria-expanded=true]').count() == 1)
+    pg.click('.strat button:has-text("賣")'); ok('五種做法一次只開一段', pg.locator('.stp:visible').count() == 1 and pg.is_visible('#st-sell') and pg.locator('.strat [aria-expanded=true]').count() == 1); ok('換做法，圖和說明一起換', 'iso-s' in pg.get_attribute('.wy-p img.on', 'src') and pg.inner_text('#wy-n') == '出售策略')
     pg.click('.now a:has-text("剛繼承")'); pg.wait_for_selector('#q-t:has-text("哪一種房子")'); ok('首頁選現況，直接從第 2 題開始', '第 2 題' in pg.inner_text('#q-n'))
     # 快速健檢：先隨機作答 60 次，每一種結果都要能正常顯示
     random.seed(7); pg.goto(B + 'assessment/#empty'); pg.wait_for_selector('#q-o button'); junk = []; seen = set()
@@ -86,13 +100,35 @@ with sync_playwright() as p:
         pg.check('[name=intent][value=rent]'); pg.fill('#l-name', n); pg.select_option('#l-district', '竹北市'); pg.select_option('#l-kind', 'line'); pg.fill('#l-value', 'qa_' + str(int(time.time()))); pg.check('[name=consent]')
     fill('<img src=x onerror=alert(1)>測試'); pg.wait_for_timeout(2600); pg.click('#lead [type=submit]'); pg.wait_for_selector('#done:not([hidden])'); no = pg.input_value('#m-id'); ok('送出成功並拿到編號', re.match(r'SR-\d{6}-', no), no)
     ad = ctx.new_page(); ad.on('pageerror', lambda e: errs.append(str(e))); ad.goto(B + 'admin/'); ad.fill('#tok', 'wrong'); ad.click('#login button'); ad.wait_for_selector('#lerr:not(:empty)'); ok('後台密碼錯誤進不去', not ad.is_visible('#app'))
-    ad.fill('#tok', TOK); ad.click('#login button'); row = ad.locator('details.arow', has_text=no); row.wait_for(); ok('後台看得到名單，惡意名稱只當文字', '<img' in row.inner_text() and ad.locator('.arow img').count() == 0)
+    ad.fill('#tok', TOK); ad.click('#login button'); ad.wait_for_selector('.newc'); ad.click('[data-t=leads]'); row = ad.locator('details.arow', has_text=no); row.wait_for(); ok('後台看得到名單，惡意名稱只當文字', '<img' in row.inner_text() and ad.locator('.arow img').count() == 0)
+    ad.set_default_timeout(15000)
     row.locator('summary').click(); row.locator('[name=status]').select_option('場勘'); row.locator('[name=next_action]').fill('約時間'); row.locator('button:has-text("儲存")').click(); ad.wait_for_selector('#amsg:has-text("已儲存")')
     pg.locator('details.mine summary').click(); pg.click('#mine [value=look]'); pg.wait_for_selector('#mout:has-text("場勘")'); ok('屋主查得到最新狀態', True)
     pg.click('#mine [value=delete]'); ok('刪除要再確認一次', '再按一次' in pg.inner_text('#mout')); pg.click('#mine [value=delete]'); pg.wait_for_selector('#mout:has-text("已刪除")'); ad.reload(); ad.wait_for_selector('.fil'); ok('刪除後後台也沒有', ad.locator('details.arow', has_text=no).count() == 0)
-    ad.click('[data-t=cases]'); ad.click('button:has-text("新增案例")'); f = ad.locator('details.arow').first; sl = 'qa-' + str(int(time.time())); f.locator('[name=title]').fill('後台測試'); f.locator('[name=slug]').fill(sl); f.locator('button:has-text("儲存")').click(); ad.wait_for_selector('#amsg:has-text("草稿")'); f = ad.locator('details.arow').first; f.locator('button:has-text("送審")').click(); ad.wait_for_selector('#amsg:has-text("待審")'); f = ad.locator('details.arow').first; f.locator('button:has-text("核准發布")').click(); ad.wait_for_selector('#amsg.warn'); ok('缺項案例無法發布，並列出缺什麼', '還缺' in ad.inner_text('#amsg'), ad.inner_text('#amsg'))
-    f.locator('button:has-text("刪除案例")').click(); f.locator('button:has-text("確定刪除")').click(); ad.wait_for_selector('#amsg:has-text("已刪除")'); [(ad.click(f'[data-t={t}]'), ad.wait_for_selector('#view table')) for t in ('funnel', 'audit')]; ok('漏斗與稽核可看', True)
-    ad.set_viewport_size({'width': 390, 'height': 844}); ok('後台手機不溢出', ad.evaluate('document.documentElement.scrollWidth<=innerWidth')); ad.click('#logout'); ok('登出清掉資料', ad.evaluate("sessionStorage.length") == 0 and ad.locator('#view *').count() == 0)
+    # 後台案例：手機上從建立、上傳、遮蔽、填資料、預覽、公開，到下架、刪除
+    P3 = pathlib.Path(__file__).parent.parent / 'public/renovation/3d'; pic = lambda k: str(P3 / f'kitchen-{k}-1280.webp'); vio2 = []; ad.set_viewport_size({'width': 390, 'height': 844}); toast = lambda s: ad.wait_for_selector(f'#amsg:has-text("{s}")')
+    def check(name):
+        ad.evaluate(AXE); vio2.extend((name, x) for x in ad.evaluate("axe.run(document.querySelector('dialog[open]')||document.querySelector('#adm'),{runOnly:['wcag2a','wcag2aa','wcag21aa']}).then(r=>r.violations.map(x=>x.id+': '+x.nodes.slice(0,2).map(n=>n.target).join(' / ')))"))
+        if not ad.evaluate('document.documentElement.scrollWidth<=innerWidth'): vio2.append((name, '橫向溢出'))
+        if re.search(r'\bfalse\b|\bnull\b|undefined|NaN', ad.inner_text('#adm')): vio2.append((name, '畫面出現程式的空值'))
+        sm = ad.evaluate("[...document.querySelectorAll('#adm button,#adm .btn,#adm select')].filter(e=>e.offsetParent&&e.getBoundingClientRect().height<40).map(e=>e.textContent.slice(0,20))"); vio2.extend((name, '太小', x) for x in sm)
+    ad.click('[data-t=cases]'); TT = f'自動測試案例 {int(time.time())}'; ad.fill('.newc input', TT); ad.click('.newc button'); ad.wait_for_selector('.pcs'); ad.click('.chipset button:has-text("廚房")')
+    for k, f in (('before', 'a'), ('during', 'w'), ('after', 'd')): ad.set_input_files(f'.pc-{k} input[type=file]', pic(f)); ad.wait_for_selector(f'.pc-{k} .pbtn img')
+    ok('手機可以上傳前、中、後照片', ad.locator('.pbtn img').count() == 3); check('案例編輯')
+    ad.click('.pc-after .pbtn'); ad.fill('dialog input', '檯面連在一起'); check('照片視窗'); ad.click('dialog button:has-text("儲存")'); toast('已儲存'); ad.click('.pc-before .pbtn'); s0 = ad.locator('.pc-before .pbtn img').get_attribute('src'); ad.click('dialog button:has-text("遮住")'); cv = ad.locator('canvas.mk'); cv.wait_for(); bx = cv.bounding_box(); ad.mouse.move(bx['x'] + 40, bx['y'] + 40); ad.mouse.down(); ad.mouse.move(bx['x'] + 200, bx['y'] + 150, steps=6); ad.mouse.up(); ad.click('dialog.wide button:has-text("儲存")'); toast('已遮蔽'); ad.wait_for_function('s=>document.querySelector(".pc-before .pbtn img")?.src!==s', arg=s0); ok('遮蔽後換成新照片', True)
+    ad.fill('[name=goal]', '自動測試'); [ad.select_option(f'[name={n}]', v) for n, v in (('category', '出租活化'), ('project_role', '自有投資'), ('district', '竹北市'), ('building_type', '公寓（無電梯）'))]; ad.click('.ck label:has-text("油漆")'); ad.fill('[name=rent_after]', '20000'); ad.wait_for_selector('.miss:has-text("租金或售價怎麼算的")', timeout=8000); ok('草稿會自動儲存，並列出還缺什麼', '確認照片可以使用' in ad.inner_text('.miss'))
+    ad.click('.ebar button:has-text("公開到網站")'); toast('還缺'); ok('缺項案例不能公開', ad.locator('.t-draft').count() > 0); ad.fill('[name=result_date]', '2026-11'); ad.fill('[name=result_basis]', '租約'); [ad.check(f'[name={k}]') for k in ('same_property_confirmed', 'photo_rights', 'disclosure_consent', 'privacy_masked', 'numbers_verified')]; ad.fill('[name=evidence_ref_private]', '抽屜 9'); ad.click('.ebar button:has-text("儲存")'); toast('已儲存')
+    ad.click('.ebar button:has-text("預覽")'); ad.wait_for_selector('dialog iframe'); fr = ad.frames[-1]; fr.wait_for_selector('h1'); ok('預覽和正式頁同一個版型', fr.inner_text('h1').replace('\xa0', ' ') == TT and fr.locator('.cmp').count() == 1 and '抽屜' not in fr.inner_text('body')); ad.click('dialog button:has-text("關閉")')
+    ad.click('.ebar button:has-text("公開到網站")'); toast('已公開'); pub = ad.evaluate("fetch('http://localhost:8787/api/renovation/content').then(r=>r.json())"); mine = [x for x in pub['cases'] if x['title'] == TT]; ok('公開後網站讀得到，網址照行政區編號，不含佐證', len(mine) == 1 and mine[0]['slug'].startswith('zhubei-') and '抽屜' not in json.dumps(pub, ensure_ascii=False), [x['slug'] for x in mine])
+    ad.fill('[name=goal]', '改一下'); ad.click('.ebar button:has-text("更新網站")'); toast('已儲存'); ad.click('button:has-text("下架")'); ad.click('button:has-text("再按一次就從網站移除")'); toast('已下架'); ad.click('button:has-text("刪除這個案例")'); ad.click('button:has-text("再按一次就連照片一起刪除")'); ad.wait_for_selector('.newc'); ok('可以下架、刪除', not ad.locator('.ccard', has_text=TT).count()); check('案例列表')
+    # 首頁版面、筆記、屋主的話、設定
+    ad.click('[data-t=home]'); ad.wait_for_selector('.mods'); check('首頁版面'); ad.click('[aria-label="「合作流程」往上移"]'); ad.click('.mod:has-text("空著一年少多少") .sw input'); ad.click('button:has-text("儲存順序")'); toast('已儲存'); H = ad.evaluate("fetch('http://localhost:8787/api/renovation/content').then(r=>r.json())")['settings']['home']; ids = [x['id'] for x in H]; ok('首頁模組可以排序和關閉', ids.index('flow') == ids.index('says') - 1 and not next(x for x in H if x['id'] == 'vacancy')['on'], H); ad.click('button:has-text("恢復預設順序")'); ad.click('button:has-text("儲存順序")'); toast('已儲存')
+    ad.set_input_files('.slot:has-text("空著的房子") input[type=file]', pic('a')); ad.wait_for_selector('.slot:has-text("空著的房子") .pbtn:not(.demo)'); S1 = ad.evaluate("fetch('http://localhost:8787/api/renovation/content').then(r=>r.json())")['slots']; ok('首頁的圖可以換成自己的照片', 'vacancy' in S1); ad.click('.slot:has-text("空著的房子") .pbtn'); ad.click('dialog button:has-text("刪除這張")'); ad.click('dialog button:has-text("再按一次就刪除")'); toast('已刪除')
+    ad.click('[data-t=notes]'); ad.click('button:has-text("新增筆記")'); e = ad.locator('details.arow').first; e.locator('[name=date]').fill('2026-12-01'); e.locator('[name=tag]').select_option('施工'); e.locator('[name=title]').fill('自動測試筆記'); e.locator('[name=text]').fill('內容'); check('現場筆記'); e.locator('button[value=on]').click(); toast('已公開'); e = ad.locator('details.arow', has_text='自動測試筆記'); e.locator('button:has-text("刪除")').click(); e.locator('button:has-text("再按一次就刪除")').click(); toast('已刪除'); ok('現場筆記可以新增、公開、刪除', not ad.locator('details.arow', has_text='自動測試筆記').count())
+    ad.click('[data-t=quotes]'); ad.click('button:has-text("新增見證")'); e = ad.locator('details.arow').first; e.locator('[name=text]').fill('屋主：謝謝\nSimon：不客氣'); e.locator('[name=by]').fill('自動測試'); e.locator('button[value=on]').click(); toast('還缺'); ok('屋主的話：沒有本人同意就不能公開', True); check('屋主的話'); e = ad.locator('details.arow').first; e.locator('button:has-text("刪除")').click(); e.locator('button:has-text("再按一次就刪除")').click(); toast('已刪除')
+    ad.click('[data-t=settings]'); ad.wait_for_selector('[name=line_id]'); check('網站設定'); ad.fill('[name=line_id]', 'simon'); ad.click('button:has-text("儲存設定")'); toast('LINE ID 要以 @ 開頭'); ad.fill('[name=line_id]', ''); ad.click('button:has-text("儲存設定")'); toast('已儲存'); ok('網站設定會檢查 LINE ID 格式', True)
+    [(ad.click(f'[data-t={t}]'), ad.wait_for_selector('#view table'), check(t)) for t in ('funnel', 'audit')]; ok('成效與紀錄可看', True); ok('後台各頁：無障礙 0 違規、不溢出、沒有程式空值、按鈕夠大', not vio2, '\n   '.join(map(str, vio2[:12])))
+    ad.click('#logout'); ok('登出清掉資料', ad.evaluate("sessionStorage.length") == 0 and ad.locator('#view *').count() == 0)
     # 失敗情境
     pg.goto(B + 'contact/'); fill('斷線'); pg.route('**/api/renovation/lead', lambda r: r.abort()); pg.click('#lead [type=submit]'); pg.wait_for_selector('#msg:not([hidden])'); ok('斷線時說沒有送出，內容保留', '沒有送出' in pg.inner_text('#msg') and pg.input_value('#l-name') == '斷線' and not pg.is_visible('#done'))
     pg.unroute('**/api/renovation/lead'); pg.route('**/api/renovation/lead', lambda r: r.fulfill(status=503, json={'ok': False, 'code': 'closed', 'error': '諮詢表單尚未開放收件'}, headers={'access-control-allow-origin': '*'})); pg.click('#lead [type=submit]'); pg.wait_for_selector('#msg:has-text("尚未開放")'); ok('伺服器關閉收件時不顯示成功', not pg.is_visible('#done'))

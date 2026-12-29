@@ -4,8 +4,8 @@
 name: 老屋價值再造 跨瀏覽器實測
 on:
   push:
-    branches: ['feat/renovation-b5']
-    paths: ['src/**/reno/**', 'src/lib/reno*', 'src/styles/reno.css', 'src/layouts/RenoLayout.astro', 'src/data/renovation/**', 'src/assets/reno/**', 'tests/renovation_browsers.mjs', 'tests/renovation_safari.mjs', 'tests/renovation_iphone.mjs', 'tests/fixtures/renovation-line/**', '.github/workflows/renovation-browsers.yml']
+    branches: ['feat/renovation-b5', 'feat/renovation-content']
+    paths: ['src/**/reno/**', 'src/lib/reno*', 'src/styles/reno*.css', 'src/layouts/RenoLayout.astro', 'src/data/renovation/**', 'src/assets/reno/**', 'tests/renovation_browsers.mjs', 'tests/renovation_safari.mjs', 'tests/renovation_iphone.mjs', 'tests/fixtures/renovation-full/**', '.github/workflows/renovation-browsers.yml']
   workflow_dispatch:
 permissions: { contents: read }
 concurrency: { group: renovation-browsers, cancel-in-progress: true }
@@ -22,10 +22,11 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: npm ci --no-audit --no-fund
-      - name: 建置預覽版（一般版與 LINE 版）
+      - name: 建置預覽版（空白版，和有案例、有 LINE 的版本）
         run: |
           RENO_STAGING=1 npx astro build --outDir .preview/rn > "$RUNNER_TEMP/b1.log" 2>&1 || { tail -40 "$RUNNER_TEMP/b1.log"; exit 1; }
-          RENO_STAGING=1 RENO_DRAFT=tests/fixtures/renovation-line npx astro build --outDir .preview/line > "$RUNNER_TEMP/b2.log" 2>&1 || { tail -40 "$RUNNER_TEMP/b2.log"; exit 1; }
+          RENO_STAGING=1 RENO_DRAFT=tests/fixtures/renovation-full npx astro build --outDir .preview/line > "$RUNNER_TEMP/b2.log" 2>&1 || { tail -40 "$RUNNER_TEMP/b2.log"; exit 1; }
+          mkdir -p .preview/line/renovation/photos && cp tests/fixtures/renovation-full/photos/* .preview/line/renovation/photos/
       - if: runner.os == 'Linux'
         run: |
           npm i --no-save --no-audit --no-fund playwright@1.66.1
