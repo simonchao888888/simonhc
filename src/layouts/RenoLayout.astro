@@ -6,7 +6,7 @@ import '../styles/reno.css';
 import '../styles/reno-mod.css';
 import { NAME, url, staging, api, site, talk, caseNav, extraFont } from '../lib/renovation';
 interface Props { title: string; description: string; nav?: string; jsonld?: object[]; crumbs?: [string, string][]; admin?: boolean; og?: string; hero?: boolean }
-const { title, description, nav = '', jsonld = [], crumbs = [], admin = false, og = '/renovation/og.jpg', hero = false } = Astro.props;
+const { title, description, nav = '', jsonld = [], crumbs = [], admin = false, og = '/renovation/og-1230.jpg', hero = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href, abs = (p: string) => new URL(p, Astro.site).href;
 const NAV = [['projects', '改造案例'], ['services', '五種做法'], ['assessment', '初步健檢'], ['guide', '屋主指南'], ['founder', '關於 Simon']].filter(([k]) => k !== 'projects' || caseNav);
 const ld = [...jsonld, ...(crumbs.length ? [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['老屋價值再造', url()], ...crumbs].map(([name, u], i) => ({ '@type': 'ListItem', position: i + 1, name, item: abs(u) })) }] : [])];

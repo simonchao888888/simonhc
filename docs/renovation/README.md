@@ -17,6 +17,7 @@
 - 版面參考 likehouse.pro 的分塊方式（前後照片放首屏、案例卡加兩三個大數字、擔心配圖、圖解、對話泡泡），沒有使用對方的文字、照片、程式或商標。
 - 三個階段固定用色：改造前 `--s1` 棕灰、施工中 `--s2` 赭橘、完工後 `--s3` 墨綠。圖下面的「圖框欄」`.tbk` 寫圖是什麼、數字多少、從哪裡來。
 - 3D 示意圖 `public/renovation/3d/`：`render_shots.cjs` 用智慧空間設計的引擎（`public/interior/b75`）算出，`pack_shots.mjs` 轉檔。每一張前台都要看得到「3D 示意」，不可當成完工照或案例。可以換成 Simon 照片的位置在 `reno-home.mjs` 的 `SLOT` 和 Worker 的 `SLOTS`。
+- 正式站的圖片會快取 7 天：重做 3D 圖或分享圖要換檔名。分享圖現在是 `og-1230.jpg`，換名時一起改 `RenoLayout.astro`、`brand-registry.json`、`make_og.cjs`、`renovation_safari.mjs`。
 - 分享圖：`make_og.cjs`。公開行情 `ROOM3` 沿用智慧空間設計整理的報導，改數字前先查來源。
 
 ## 檔案
