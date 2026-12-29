@@ -3,32 +3,33 @@
 // 模擬器用的是電腦的處理器，也沒有真的手指（拖曳用模擬事件），不可當成真機測試結果。
 // 執行：node tests/renovation_iphone.mjs <DIR> <LINE_DIR>（建置方式見 renovation_browsers.mjs；SHOT=資料夾 會存截圖並拼成 iphone.jpg；NOSIM=1 不開模擬器，自己用瀏覽器開印出來的網址）
 import http from 'node:http'; import path from 'node:path'; import { spawn } from 'node:child_process'; import { readFileSync, existsSync, statSync, readdirSync, mkdirSync } from 'node:fs';
-const [, , DIR, LINE] = process.argv, OUT = process.env.SHOT, R = [], wait = (ms) => new Promise((r) => setTimeout(r, ms));
-const ok = (n, c, info = '') => { R.push(!!c); console.log(c ? 'PASS' : 'FAIL', n, c ? '' : JSON.stringify(info)); if (!c && process.env.GITHUB_ACTIONS) console.log(`::warning title=iphone::${n} ${JSON.stringify(info).slice(0, 300)}`); };
+const [, , DIR, LINE] = process.argv, OUT = process.env.SHOT, R = new Map(), wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const ok = (n, c, info = '') => { R.set(n, !!c && R.get(n) !== false); /* 開網址重試時，前幾項會再跑一次，同一項只算一次 */ console.log(c ? 'PASS' : 'FAIL', n, c ? '' : JSON.stringify(info)); if (!c && process.env.GITHUB_ACTIONS) console.log(`::warning title=iphone::${n} ${JSON.stringify(info).slice(0, 300)}`); };
 const walk = (d, p = '') => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name), p + e.name + '/') : e.name === 'index.html' ? [p] : [])), PAGES = walk(path.join(DIR, 'renovation')).filter((p) => !p.startsWith('admin'));
 
 // ---- 在頁面裡執行。進度放在 sessionStorage 的 __s；換到另一個埠（LINE 版）時用網址帶過去
 const inPage = async (PAGES, LINE) => {
-  const s = new URLSearchParams(location.search).get('__s') || sessionStorage.getItem('__s'), B = '/renovation/'; if (!s) return;
+  const s = new URLSearchParams(location.search).get('__s') || sessionStorage.getItem('__s'), B = '/renovation/', BAD = /\bnull\b|undefined|\bNaN\b|\[object/; if (!s) return;
   const post = (u, o) => fetch(u, { method: 'POST', body: JSON.stringify(o) }).catch(() => {}), ok = (n, c, info) => post('/__r', { n, c: !!c, info }), shot = (n) => post('/__shot', { n }), wait = (ms) => new Promise((r) => setTimeout(r, ms));
   addEventListener('error', (e) => ok('頁面程式錯誤', false, `${location.pathname} ${e.message}`)); addEventListener('unhandledrejection', (e) => ok('頁面程式錯誤', false, `${location.pathname} ${e.reason}`));
   const $ = (q) => document.querySelector(q), next = (n, url) => { sessionStorage.setItem('__s', n); if (url) location.href = url; }, until = async (f, n = 60) => { for (let i = 0; i < n; i++) { try { if (f()) return true; } catch { /* 還沒出現 */ } await wait(150); } return false; };
   const quiz = async () => { const k = async (t) => { const f = () => [...document.querySelectorAll('#q-o button')].find((b) => b.textContent.includes(t)); await until(f); f().click(); await wait(120); }, n = async () => { $('#q-next').click(); await wait(120); }; await k('公寓'); await k('漏水'); await n(); await k('增加浴室'); await n(); await k('自己一個人'); await k('想出租'); return until(() => $('#qr-t')); };
   const [name, i = '0'] = s.split(':'), run = {
     async page() {
-      const d = +i ? JSON.parse(sessionStorage.getItem('__d')) : { over: [], font: [], zoom: [], img: [] }, p = PAGES[+i], w = document.documentElement.scrollWidth; if (w > innerWidth + 1 || Math.abs(visualViewport.scale - 1) > 0.01) d.over.push([p, w, innerWidth, visualViewport.scale]);
+      const d = +i ? JSON.parse(sessionStorage.getItem('__d')) : { over: [], font: [], zoom: [], img: [], junk: [] }, p = PAGES[+i], w = document.documentElement.scrollWidth; if (w > innerWidth + 1 || Math.abs(visualViewport.scale - 1) > 0.01) d.over.push([p, w, innerWidth, visualViewport.scale]);
       if (![...document.fonts].some((f) => /RN Serif/.test(f.family) && f.status === 'loaded')) d.font.push(p);
       for (const e of document.querySelectorAll('input:not([type=range],[type=checkbox],[type=radio]),select,textarea')) if (e.offsetParent && parseFloat(getComputedStyle(e).fontSize) < 16) d.zoom.push([p, e.id || e.name]);
       for (const e of document.images) if (e.complete && !e.naturalWidth) d.img.push([p, e.getAttribute('src')]);
+      if (BAD.test(document.body.innerText)) d.junk.push(p);
       sessionStorage.setItem('__d', JSON.stringify(d)); if (+i + 1 < PAGES.length) return next(`page:${+i + 1}`, B + PAGES[+i + 1]);
-      await ok(`${PAGES.length} 頁都沒有橫向溢出`, !d.over.length, d.over); await ok('標題字型有載入', !d.font.length, d.font); await ok('輸入框字級夠大，點下去畫面不會自動放大', !d.zoom.length, d.zoom); await ok('沒有破圖', !d.img.length, d.img); next('home', B);
+      await ok(`${PAGES.length} 頁都沒有橫向溢出`, !d.over.length, d.over); await ok('標題字型有載入', !d.font.length, d.font); await ok('輸入框字級夠大，點下去畫面不會自動放大', !d.zoom.length, d.zoom); await ok('沒有破圖', !d.img.length, d.img); await ok('各頁文字沒有 null、undefined、NaN', !d.junk.length, d.junk); next('home', B);
     },
     async home() {
       await post('/__r', { ua: `${navigator.userAgent} ${innerWidth}x${innerHeight}` }); await ok('支援用到的 CSS（subgrid、:has、clip-path、touch-action）', CSS.supports('grid-template-rows', 'subgrid') && CSS.supports('selector(:has(a))') && CSS.supports('clip-path', 'inset(0 50% 0 0)') && /pan-y/.test(getComputedStyle($('.cmp')).touchAction), getComputedStyle($('.cmp')).touchAction); await wait(600); await shot('home');
       document.documentElement.style.scrollBehavior = 'auto'; const c = $('.cmp'); c.scrollIntoView({ block: 'center' }); await wait(500); const b = c.getBoundingClientRect(), ev = (t, x) => c.querySelector('.cmp-b > *').dispatchEvent(new PointerEvent(t, { bubbles: true, cancelable: true, pointerId: 9, pointerType: 'touch', isPrimary: true, clientX: b.x + b.width * x, clientY: b.y + b.height * 0.25 })), pct = () => parseInt(c.style.getPropertyValue('--p'), 10);
       ev('pointerdown', 0.7); ev('pointermove', 0.5); ev('pointermove', 0.3); ev('pointerup', 0.3); await ok('前後對照：觸控事件拖得動', Math.abs(pct() - 30) <= 2, pct()); await wait(300); await shot('compare'); next('quiz', B + 'assessment/#empty');
     },
-    async quiz() { const f = await quiz(); await ok('快速健檢可以做完', f && $('#qr').innerText.includes('先確認裝修許可')); await wait(400); await shot('result'); next('lead'); [...document.querySelectorAll('#qr a')].find((a) => a.textContent === '帶著回答去諮詢').click(); },
+    async quiz() { const f = await quiz(); await ok('快速健檢可以做完', f && $('#qr').innerText.includes('先確認裝修許可')); await ok('健檢結果沒有 null，標題也沒有多出外框', !BAD.test($('#qr').innerText) && getComputedStyle($('#qr-t')).outlineStyle === 'none', getComputedStyle($('#qr-t')).outlineStyle); await wait(400); await shot('result'); next('lead'); [...document.querySelectorAll('#qr a')].find((a) => a.textContent === '帶著回答去諮詢').click(); },
     async lead() { const f = await until(() => $('[name=intent][value=rent]').checked); await ok('回答帶進諮詢表單', f && $('#l-type').value === '公寓（無電梯）'); next('calc', B + 'assessment/#calc'); },
     async calc() { const f = await until(() => !$('#calc').hidden), e = $('#f-rentNew'); e.value = '30000'; e.dispatchEvent(new Event('input', { bubbles: true })); await wait(200); const v = $('#o-after').innerText; await ok('數字試算會跟著改', f && /\d/.test(v) && v !== '277,200 元', v); next('tick', B + 'guide/checklist/'); },
     async tick() { const c = $('#ck-3'); if (!c.checked) c.click(); await wait(200); next('kept'); location.reload(); },
@@ -65,4 +66,4 @@ if (process.env.NOSIM) console.log('請用瀏覽器開啟', START); else {
 }
 const dog = setInterval(() => { if (Date.now() - last > 180e3) finish('停住了'); }, 5e3), why = await done; clearInterval(dog); if (why !== 'ok') { ok('測試跑到最後', false, why); await snap('stuck'); }
 if (shots.length) { const { default: sharp } = await import('sharp'), W = 380, im = await Promise.all(shots.map((f) => sharp(f).resize({ width: W }).toBuffer({ resolveWithObject: true }))), H = Math.max(...im.map((x) => x.info.height)); await sharp({ create: { width: (W + 16) * im.length, height: H, channels: 3, background: '#888' } }).composite(im.map((x, k) => ({ input: x.data, left: k * (W + 16) + 8, top: 0 }))).jpeg({ quality: 72 }).toFile(path.join(OUT, 'iphone.jpg')); }
-const line = `iPhone 模擬器 ${R.filter(Boolean).length}/${R.length}`; console.log(line); if (process.env.GITHUB_ACTIONS) console.log(`::notice title=${os}::${line}`); if (udid) await cmd(60e3, 'shutdown', udid); process.exit(R.every(Boolean) ? 0 : 1);
+const V = [...R.values()], line = `iPhone 模擬器 ${V.filter(Boolean).length}/${V.length}`; console.log(line); if (process.env.GITHUB_ACTIONS) console.log(`::notice title=${os}::${line}`); if (udid) await cmd(60e3, 'shutdown', udid); process.exit(V.every(Boolean) ? 0 : 1);

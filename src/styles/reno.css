@@ -10,7 +10,7 @@ body.rn{margin:0;background:var(--paper);color:var(--ink);font:17px/1.8 'Noto Sa
 .rn h1,.rn h2,.rn blockquote,.strat b,.svc>b{font-family:var(--sf);font-weight:600;line-height:1.35;text-wrap:balance}
 .rn h1{font-size:clamp(34px,4.6vw,60px);margin:0 0 18px;line-height:1.25}.rn h2{font-size:clamp(26px,2.8vw,38px);margin:0 0 18px}.rn h3{font-size:19px;line-height:1.5;margin:0 0 8px}
 .rn p{margin:0 0 16px}.rn main a{color:var(--green);text-underline-offset:4px;text-decoration-thickness:1px}
-.rn :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.rn :focus-visible{outline:3px solid var(--gold);outline-offset:3px}.rn [tabindex="-1"]:focus-visible{outline:0}
 .w{width:min(1320px,100% - 2*clamp(20px,5vw,72px));margin-inline:auto}.narrow{max-width:820px}
 .sec{padding-block:clamp(56px,7.5vw,108px)}.cmp+*,.w:has(>.cmp)+.sec0{padding-top:clamp(28px,4vw,56px)}.sec0{padding-block:0 clamp(56px,7vw,100px)}
 .lead{font-size:clamp(18px,1.6vw,21px);color:var(--mute)}.fine{font-size:15px;color:var(--mute);line-height:1.7}

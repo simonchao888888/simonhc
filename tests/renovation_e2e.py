@@ -2,20 +2,21 @@
 準備：1) RENO_STAGING=1 RENO_API=http://localhost:8787 npx astro build --outDir <DIR>，在 <DIR> 開 python3 -m http.server 8811
       2) finance-lab/worker 執行 npx wrangler dev --env dev --local --port 8787（.dev.vars 用測試值）
 執行：python3 tests/renovation_e2e.py <DIR> <axe.min.js 路徑>    （CHROME 可指定瀏覽器路徑）"""
-import sys, os, re, json, time, pathlib
+import sys, os, re, json, time, random, pathlib
 from playwright.sync_api import sync_playwright
 DIR = pathlib.Path(sys.argv[1]); AXE = pathlib.Path(sys.argv[2]).read_text(); B = 'http://localhost:8811/renovation/'
 TOK = dict(l.split('=', 1) for l in (pathlib.Path(__file__).parent.parent / 'finance-lab/worker/.dev.vars').read_text().split())['ADMIN_TOKEN']
 R = []
 def ok(name, cond, info=''):
     R.append(bool(cond)); print('PASS' if cond else 'FAIL', name, '' if cond else info)
+BAD = re.compile(r'\bnull\b|undefined|\bNaN\b|\[object|Infinity|Invalid Date')  # 程式的空值跑到畫面上
 PAGES = sorted(str(p.parent.relative_to(DIR / 'renovation')).replace('.', '') for p in (DIR / 'renovation').rglob('index.html'))
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path=os.environ.get('CHROME', '/usr/bin/google-chrome'), args=['--no-sandbox'])
     ctx = b.new_context(viewport={'width': 1440, 'height': 900}); ctx.route('**/*', lambda r: r.continue_() if 'localhost' in r.request.url else r.abort())
     pg = ctx.new_page(); errs = []; missing = []
     pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('response', lambda r: r.status == 404 and missing.append(r.url))
-    over, small, axe, seo = [], [], [], []
+    over, small, axe, seo, junk = [], [], [], [], []
     for path in PAGES:
         u = B + (path + '/' if path else ''); pg.goto(u)
         for w in (320, 390, 430, 768, 1024, 1440, 1920):
@@ -28,10 +29,10 @@ with sync_playwright() as p:
         pg.set_viewport_size({'width': 390, 'height': 844})
         small += [(path, x) for x in pg.evaluate("[...document.querySelectorAll('main .btn,main button,.menu,.dock a,main input:not([type=checkbox]):not([type=radio]):not(.sr),main select')].filter(e=>e.offsetParent&&e.getBoundingClientRect().height<44).map(e=>e.outerHTML.slice(0,80))")]
         s = pg.evaluate("({t:document.title,d:document.querySelector('meta[name=description]').content,h:document.querySelectorAll('h1').length,r:document.querySelector('meta[name=robots]').content,ld:[...document.querySelectorAll('script[type*=ld]')].map(x=>x.textContent)})"); [json.loads(x) for x in s['ld']]
-        seo.append(s)
+        seo.append(s); junk += [(path, x) for x in BAD.findall(pg.inner_text('body'))]
         if (s['h'] != 1 and path != 'admin') or 'noindex' not in s['r']: ok('單一 H1 與預覽 noindex：' + path, False, s)
     ok(f'{len(PAGES)} 頁 × 7 種寬度沒有橫向溢出', not over, over); ok('axe 無障礙檢查 0 違規（A／AA／最佳實務）', not axe, '\n   '.join(map(str, axe[:12]))); ok('手機按鈕與欄位高度 44px 以上', not small, small[:6])
-    ok('每頁標題與描述不重複', len({s['t'] for s in seo}) == len({s['d'] for s in seo}) == len(PAGES)); ok('沒有 JS 錯誤、沒有 404 資源', not errs and not missing, (errs, missing[:5]))
+    ok('每頁標題與描述不重複', len({s['t'] for s in seo}) == len({s['d'] for s in seo}) == len(PAGES)); ok('沒有 JS 錯誤、沒有 404 資源', not errs and not missing, (errs, missing[:5])); ok('各頁文字沒有 null、undefined、NaN', not junk, junk[:5])
     bad = set()
     for f in (DIR / 'renovation').rglob('index.html'):
         t = f.read_text()
@@ -54,7 +55,15 @@ with sync_playwright() as p:
     pg.goto(B); pg.set_viewport_size({'width': 1280, 'height': 860}); v = lambda k, x: pg.fill('#v-' + k, x); ok('空屋成本示範數字', pg.inner_text('#v-total') == '240,000 元'); v('rent', '20000'); v('months', '3'); ok('空屋成本重算', (pg.inner_text('#v-total'), pg.inner_text('#v-paid')) == ('66,000 元', '6,000 元')); v('months', '13'); ok('空屋成本超過 12 個月不計算', pg.inner_text('#v-total') == '—')
     pg.click('.strat button:has-text("賣")'); ok('五種做法一次只開一段', pg.locator('.stp:visible').count() == 1 and pg.is_visible('#st-sell') and pg.locator('.strat [aria-expanded=true]').count() == 1)
     pg.click('.now a:has-text("剛繼承")'); pg.wait_for_selector('#q-t:has-text("哪一種房子")'); ok('首頁選現況，直接從第 2 題開始', '第 2 題' in pg.inner_text('#q-n'))
-    # 快速健檢
+    # 快速健檢：先隨機作答 60 次，每一種結果都要能正常顯示
+    random.seed(7); pg.goto(B + 'assessment/#empty'); pg.wait_for_selector('#q-o button'); junk = []; seen = set()
+    for _ in range(60):
+        while pg.is_visible('#qz'):
+            o = pg.locator('#q-o button'); n = o.count(); mu = pg.is_visible('#q-next')
+            for i in random.sample(range(n), random.randint(1, min(3, n)) if mu else 1): o.nth(i).click()
+            if mu: pg.click('#q-next')
+        t = pg.inner_text('#qr'); seen.add(t); junk += BAD.findall(t); pg.click('#qr button:has-text("重新回答")')
+    ok('健檢隨機作答 60 次，結果都沒有 null、undefined、NaN', not junk and len(seen) > 40, (junk[:5], len(seen))); pg.goto(B); pg.click('.now a:has-text("剛繼承")'); pg.wait_for_selector('#q-t:has-text("哪一種房子")')
     k = lambda t: pg.click(f'#q-o button:has-text("{t}")'); pg.click('#q-back'); ok('可以回上一題，答案還在', pg.get_attribute('#q-o button:has-text("剛繼承")', 'aria-pressed') == 'true'); k('空著'); k('公寓'); ok('複選沒選不能下一題', pg.is_disabled('#q-next')); k('漏水'); k('沒有明顯問題'); ok('互斥選項會取代其他選項', pg.locator('#q-o [aria-pressed=true]').count() == 1); k('漏水'); k('裂縫')
     pg.hover('#q-o button:has-text("裂縫")'); pg.wait_for_timeout(300); c1 = pg.evaluate("getComputedStyle(document.querySelector('#q-o [aria-pressed=true]')).backgroundColor"); ok('已選選項在滑鼠停留時仍看得清楚', c1 == 'rgb(38, 61, 50)', c1)
     pg.click('#q-next'); k('增加浴室'); pg.click('#q-next'); k('還沒辦好'); reqs.clear(); k('想出租'); t = pg.inner_text('#qr'); ok('結果：安全優先、許可、繼承、先不要做', all(x in t for x in ('先處理安全問題', '先找技師看結構', '先確認裝修許可', '先辦好繼承登記', '先不要做天花板', '出租活化'))); ok('健檢不發出網路請求', not reqs, reqs); pg.evaluate(AXE); vio = pg.evaluate("axe.run({runOnly:['wcag2a','wcag2aa','wcag21aa','best-practice']}).then(r=>r.violations.map(x=>x.id+x.nodes[0].target))"); ok('結果頁無障礙 0 違規', not vio, vio)

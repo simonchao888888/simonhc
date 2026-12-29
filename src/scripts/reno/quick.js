@@ -21,11 +21,11 @@ function result() {
   const ask = h('a', { className: 'btn', href: page('contact/'), onclick: () => { track('consult_click'); try { sessionStorage.setItem('rn-check', JSON.stringify(toLead(a))); } catch { /* 帶不過去就空白表單 */ } } }, '帶著回答去諮詢');
   // 手機而且有 LINE 官方帳號：打開對話框並先填好健檢結果，由屋主自己按傳送。結果只有選項文字，沒有金額
   const viaLine = box.dataset.line && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ? h('a', { className: 'btn', href: box.dataset.line + encodeURIComponent(toLine(a)), onclick: () => track('consult_click') }, '把結果傳到 LINE 問 Simon') : null; if (viaLine) ask.classList.add('line');
-  out.replaceChildren(h('h2', { id: 'qr-t', tabIndex: -1 }, r.title), sec('馬上處理', r.urgent, 'urg'), sec('動工前先做', r.first),
+  out.replaceChildren(...[h('h2', { id: 'qr-t', tabIndex: -1 }, r.title), sec('馬上處理', r.urgent, 'urg'), sec('動工前先做', r.first),
     h('section', {}, h('h3', {}, '先比較這兩種做法'), h('div', { className: 'pair' }, r.compare.map(([k, w]) => h('a', { href: page('services/') + '#' + k }, h('b', { 'aria-hidden': 'true' }, N[k][0]), h('strong', {}, N[k][1]), h('span', {}, w))))),
     h('section', {}, h('h3', {}, '先不要做'), h('ul', {}, r.avoid.map((x) => h('li', {}, x)))),
     h('section', {}, h('h3', {}, '接著看'), h('ul', { className: 'nx' }, r.links.map(([k, t]) => h('li', {}, k === 'calc' ? h('button', { type: 'button', className: 'more', onclick: () => { mode('calc', true); } }, t) : h('a', { className: 'more', href: k === 'old-house' ? box.dataset.old || '/old-house/' : page(LINK[k] || `guide/${k}/`) }, t))))),
-    h('p', { className: 'acts' }, viaLine, ask, copy, h('button', { type: 'button', className: 'btn line', onclick: () => { a = {}; n = 0; draw(true); } }, '重新回答')), area);
+    h('p', { className: 'acts' }, viaLine, ask, copy, h('button', { type: 'button', className: 'btn line', onclick: () => { a = {}; n = 0; draw(true); } }, '重新回答')), area].filter(Boolean)); // 沒有內容的段落要先拿掉，不然畫面會出現「null」
   $('qz').hidden = true; out.hidden = false; $('qr-t').focus({ preventScroll: true }); out.scrollIntoView({ block: 'start' });
 }
 $('q-back').addEventListener('click', () => go(-1)); $('q-next').addEventListener('click', () => go(1));
