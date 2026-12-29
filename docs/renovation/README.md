@@ -27,7 +27,7 @@
 - 現場筆記：`renovation.ts` 的 `OWN` 3 則摘自 Simon 公開貼文，每則連回原文；貼文刪除或改成不公開時要一起拿掉。後台新增的會排在一起。
 
 ## 測試
-- `node --test tests/renovation_calc.test.mjs tests/renovation_check.test.mjs tests/renovation_sync.test.mjs`、`cd finance-lab/worker && bash test/run-e2e.sh`、`tests/renovation_e2e.py`（用法見檔頭；空白版、`LIVE=1` 正式版、`tests/fixtures/renovation-full` 有內容的版本都要跑）。
+- `node --test tests/renovation_calc.test.mjs tests/renovation_check.test.mjs tests/renovation_sync.test.mjs tests/renovation_case.test.mjs`、`cd finance-lab/worker && bash test/run-e2e.sh`、`tests/renovation_e2e.py`（用法見檔頭；空白版、`LIVE=1` 正式版、`tests/fixtures/renovation-full` 有內容的版本都要跑）。
 - 跨瀏覽器：`tests/renovation_browsers.mjs`、`renovation_safari.mjs`、`renovation_iphone.mjs`，由 `.github/workflows/renovation-browsers.yml` 在 GitHub 主機執行。
 - 改標題文字要重跑 `scripts/renovation/font.py`。正式站收件測試：開 `/renovation/contact/?test=1`，測完用編號和查詢碼刪除。
 

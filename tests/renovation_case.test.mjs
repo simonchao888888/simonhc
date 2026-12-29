@@ -1,0 +1,22 @@
+// 案例頁版型：多行文字轉清單、沒有資料就不出現空框、內容一律跳脫。node --test tests/renovation_case.test.mjs
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { text, caseHtml } from '../src/lib/reno-case.mjs';
+const img = (p, w) => `/x/${p.id}-${w}.webp`, ph = (id, kind, room = '客廳') => ({ id, kind, room, alt: '', w: 1200, h: 800 });
+const base = { slug: 'a', title: '測試', goal: '一句話', photos: [ph('1', 'before'), ph('2', 'after')] };
+test('工項一行一項；冒號結尾的行當小標', () => {
+  assert.equal(text('防水\n水管', true), '<ul class="bl"><li>防水</li><li>水管</li></ul>');
+  assert.equal(text('看得出來的：\n・牆面\n地板', true), '<p class="pre">看得出來的：</p><ul class="bl"><li>牆面</li><li>地板</li></ul>');
+  assert.equal(text('只有一行', true), '<p class="pre">只有一行</p>');
+});
+test('一般文字照原本換行，只有「・」「- 」開頭才排成清單', () => {
+  assert.equal(text('第一行\n第二行'), '<p class="pre">第一行\n第二行</p>');
+  assert.equal(text('說明\n- 門窗\n-5% 不算'), '<p class="pre">說明</p><ul class="bl"><li>門窗</li></ul><p class="pre">-5% 不算</p>');
+  assert.equal(text(null), ''); assert.equal(text('\n\n'), '');
+});
+test('多行文字也會跳脫', () => { assert.ok(!text('・<img src=x onerror=1>\n<script>').includes('<img') && !text('<script>').includes('<script')); });
+test('沒有基本資料就不出現空框；有才出現', () => {
+  assert.ok(!caseHtml(base, { img }).includes('基本資料')); assert.ok(caseHtml({ ...base, district: '竹北市' }, { img }).includes('基本資料'));
+});
+test('沒有的數字不顯示、不補 0', () => { const t = caseHtml(base, { img }); for (const k of ['投入', '月租', '花了多少', '結果', '萬元']) assert.ok(!t.includes(k), k); });
+test('首圖立刻解碼，其他圖延後', () => { const t = caseHtml({ ...base, photos: [...base.photos, ph('3', 'during')] }, { img }); assert.equal((t.match(/decoding="sync"/g) || []).length, 2); assert.equal((t.match(/decoding="async"/g) || []).length, 1); });

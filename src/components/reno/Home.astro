@@ -7,7 +7,7 @@ const MOD: Record<string, any> = { facts: Facts, cases: Cases, rooms: Rooms, wor
 let n = 0; const show = layout.filter((id) => (id !== 'cases' || cases.length > 1 || (cases.length && !top.featured)) && (id !== 'says' || quotes.length)).map((id) => ({ M: MOD[id], tone: DARK.includes(id) ? '' : n++ % 2 ? 'sand' : '' }));
 const ld = [{ '@context': 'https://schema.org', '@type': 'WebPage', name: 'Simon 老屋價值再造', url: 'https://simonhc.com/renovation/', inLanguage: 'zh-Hant-TW', about: '新竹老屋資產活化與翻新評估', isPartOf: { '@type': 'WebSite', name: 'Simon HC', url: 'https://simonhc.com/' } }];
 ---
-<L title="新竹老屋該留、該租、該改還是該賣" description="新竹縣市老屋資產活化：回答 6 題，知道該先處理什麼，再比較維持現況、出租、翻新與出售。不用註冊，也不用留電話。" jsonld={ld}>
+<L hero title="新竹老屋該留、該租、該改還是該賣" description="新竹縣市老屋資產活化：回答 6 題，知道該先處理什麼，再比較維持現況、出租、翻新與出售。不用註冊，也不用留電話。" jsonld={ld}>
   <Hero />{show.map(({ M, tone }) => <M tone={tone} />)}<Final />
 </L>
 <script>import '../../scripts/reno/compare.js'; import '../../scripts/reno/cases.js';</script>
