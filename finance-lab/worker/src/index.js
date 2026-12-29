@@ -6,6 +6,7 @@ import { pipelinePlan, dispatchPipeline } from './scheduler.js';
 import { renewalApi, renewalAdmin } from './renewal.js';
 import { interiorApi } from './interior.js';
 import { renovationApi, renovationAdmin, renovationPurge } from './renovation.js';
+import { contentTick } from './renovation-content.js';
 import { crmApi, crmAdmin, cors, welcomeTick, weeklyTick, handleCrmEvent, crmMaintenance } from './crm.js';
 
 const CONSENT_VERSION = '2026-12-08';
@@ -479,6 +480,7 @@ async function admin(req, env, path) {
 // ---------------- 排程（Cloudflare Cron Triggers，UTC）----------------
 async function scheduled(event, env) {
   const cron = event.cron;
+  if (cron === '*/5 * * * *') await contentTick(env).catch((e) => console.error('renovation content', e && e.message)); // 老屋價值再造：補送還沒觸發的網站更新
   if (cron === '30 23 * * *' || cron === '*/5 * * * *') {
     // 07:30 台北時間寄送；之後每 5 分鐘接續尚未寄完的批次
     const date = L.taipeiDate();
