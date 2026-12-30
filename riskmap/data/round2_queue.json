@@ -132882,9 +132882,12 @@
    "city": "全台",
    "year": 2026,
    "topic": "瓦斯與氣爆致死住宅事件逐年查漏（1990–2026）",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1230-live",
-   "claimed_at": "2026-12-30T09:11:21+08:00"
+   "claimed_at": "2026-12-30T09:11:21+08:00",
+   "result": "done",
+   "done_at": "2026-12-30T09:33:59+08:00",
+   "run": "第 101 次"
   },
   {
    "key": "sweep-gap-reference-lists#r26",
@@ -132892,9 +132895,12 @@
    "city": "全台",
    "year": 2026,
    "topic": "獨立清單比對：維基百科火災與刑案列表、年度回顧清單",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1230-live",
-   "claimed_at": "2026-12-30T09:11:21+08:00"
+   "claimed_at": "2026-12-30T09:11:21+08:00",
+   "result": "done",
+   "done_at": "2026-12-30T09:33:59+08:00",
+   "run": "第 101 次"
   },
   {
    "key": "sweep-gap-yearend-2025-2026#r26",
@@ -132902,9 +132908,12 @@
    "city": "全台",
    "year": 2026,
    "topic": "2025–2026 年終回顧（十大命案、重大火警）比對",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1230-live",
-   "claimed_at": "2026-12-30T09:11:21+08:00"
+   "claimed_at": "2026-12-30T09:11:21+08:00",
+   "result": "done",
+   "done_at": "2026-12-30T09:33:59+08:00",
+   "run": "第 101 次"
   },
   {
    "key": "sweep-gap-remote-local-press#r26",
@@ -132912,9 +132921,12 @@
    "city": "全台",
    "year": 2026,
    "topic": "金門、連江、澎湖、花蓮、台東地方報的住宅死亡事件",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1230-live",
-   "claimed_at": "2026-12-30T09:11:21+08:00"
+   "claimed_at": "2026-12-30T09:11:21+08:00",
+   "result": "done",
+   "done_at": "2026-12-30T09:33:59+08:00",
+   "run": "第 101 次"
   },
   {
    "key": "sweep-gap-fire-co-1990-2002#r26",
@@ -132922,9 +132934,12 @@
    "city": "全台",
    "year": 2026,
    "topic": "1990–2002 年致死住宅火警與一氧化碳",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1230-live",
-   "claimed_at": "2026-12-30T09:11:21+08:00"
+   "claimed_at": "2026-12-30T09:11:21+08:00",
+   "result": "done",
+   "done_at": "2026-12-30T09:33:59+08:00",
+   "run": "第 101 次"
   },
   {
    "key": "sweep-gap-arson-verdicts#r26",
@@ -132932,9 +132947,34 @@
    "city": "全台",
    "year": 2026,
    "topic": "縱火致死住宅的判決報導逐年查漏",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "1230-live",
-   "claimed_at": "2026-12-30T09:11:21+08:00"
+   "claimed_at": "2026-12-30T09:11:21+08:00",
+   "result": "done",
+   "done_at": "2026-12-30T09:33:59+08:00",
+   "run": "第 101 次"
+  },
+  {
+   "key": "tw-2010-04-sanmin-old-apartment-fire#r26",
+   "pool": "second_source",
+   "city": "高雄市",
+   "dist": "三民區",
+   "road": "",
+   "date": "2010-04-07",
+   "summary": "三民區一棟舊公寓大樓的租屋住家，2010 年 4 月 7 日凌晨起火，一名未成年人逃生不及死亡，同住家人逃出。",
+   "src": [
+    [
+     "中國時報",
+     "https://www.chinatimes.com/newspapers/20100408000643-260107"
+    ]
+   ],
+   "tried": 1,
+   "status": "done",
+   "claimed_by": "1230-live",
+   "claimed_at": "2026-12-30T09:33:48+08:00",
+   "result": "found",
+   "done_at": "2026-12-30T09:33:59+08:00",
+   "run": "第 101 次"
   }
  ]
 }
