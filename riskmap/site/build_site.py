@@ -850,6 +850,9 @@ if __name__ == '__main__':
     if _dir and not STAGING and '--out' not in sys.argv:
         import subprocess
         print(f'site/PRODUCTION_EDITION = {_ed.read_text(encoding="utf-8").strip()}：正式站由 site/{_dir}/switch_to_production.sh 建置')
+        if _dir == 'v4':      # 從 V8 退回時，清掉只有 V8 用的資料檔
+            for q in ('data/h', 'geo/c8'): shutil.rmtree(OUT / q, ignore_errors=True)
+            (OUT / 'data/corrections.csv').unlink(missing_ok=True)
         subprocess.run(['bash', str(HERE / _dir / 'switch_to_production.sh')], check=True)
         sys.exit(0)
     write_all()
