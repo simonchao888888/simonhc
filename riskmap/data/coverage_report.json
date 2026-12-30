@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-30T09:09:10+08:00",
+ "generated_at": "2026-12-30T09:29:49+08:00",
  "data_as_of": "2026-12-30",
- "version": "9ced663a2269",
+ "version": "b653f96780f3",
  "inputs": {
   "official_rows": 1465,
   "news_items": 3544,
@@ -200,6 +200,7 @@
   "new-2017-12-rental-co",
   "nfa-H22L09Q1",
   "nfa-H24A11L1",
+  "tw-2009-11-zhutang-vacant-house-two",
   "tw-2010-01-wuqi-home-newborn",
   "tw-2013-08-zhudong-home-dispute",
   "tw-2013-09-dali-home-exgirlfriend",
@@ -211,8 +212,8 @@
   "tw-2026-04-banqiao-home"
  ],
  "verification_changes": {},
- "published": 5255,
- "review_queue": 14,
+ "published": 5254,
+ "review_queue": 15,
  "review_reasons": [
   "nfa-H22L09Q1: 未核准事件不得進入公開資料",
   "nfa-H24A11L1: 未核准事件不得進入公開資料",
@@ -225,6 +226,7 @@
   "tw-2022-10-zhongli-community-confinement-three: 未核准事件不得進入公開資料",
   "tw-2014-09-daan-dunhua-s2-rooftop-fall: 未核准事件不得進入公開資料",
   "tw-2010-01-wuqi-home-newborn: 未核准事件不得進入公開資料",
+  "tw-2009-11-zhutang-vacant-house-two: 未核准事件不得進入公開資料",
   "tw-2013-08-zhudong-home-dispute: 未核准事件不得進入公開資料",
   "tw-2013-09-dali-home-exgirlfriend: 未核准事件不得進入公開資料",
   "tw-2014-04-luzhu-nankan-shop-home-owner: 未核准事件不得進入公開資料"
@@ -354,13 +356,13 @@
   "司法資料：待授權確認"
  ],
  "totals": {
-  "events": 5255,
-  "verified": 4102,
+  "events": 5254,
+  "verified": 4101,
   "A": 1769,
-  "B": 2333,
+  "B": 2332,
   "C": 1153,
   "official": 1463,
-  "news": 4578,
+  "news": 4577,
   "registry": 306,
   "judicial": 0,
   "deaths_official": 1957,
@@ -370,11 +372,11 @@
   "districts": 368,
   "located_road": 3302,
   "located_address": 306,
-  "new_this_month": 5255,
+  "new_this_month": 5254,
   "month": "2026-12",
   "merged": 46,
   "view_residential": 4305,
-  "view_unknown_use": 508,
+  "view_unknown_use": 507,
   "view_non_residential": 442,
   "judicial_cases": 0
  }
