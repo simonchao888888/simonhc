@@ -1,0 +1,145 @@
+{
+ "date": "2026-12-31",
+ "number": 20,
+ "mode": "knowledge_feature",
+ "subject": "Simon 金融早報 第 20 期｜今日知識專題：理財型房貸是什麼？額度、計息方式與風險一次看懂",
+ "sections": [
+  {
+   "no": "01",
+   "title": "每日融資知識",
+   "article": {
+    "slug": "revolving-mortgage",
+    "title": "理財型房貸是什麼？額度、計息方式與風險一次看懂",
+    "description": "理財型房貸是以房屋為擔保的循環額度，動用才計息、還款後額度恢復。本文說明運作方式、計息公式、費用、與一般房貸的差異及常見風險，並以假設數字試算利息。",
+    "category": "mortgage",
+    "order": 2,
+    "summary": [
+     "理財型房貸是以房屋設定抵押的「循環動用額度」，有動用才計息，還款後額度可再使用。",
+     "利息＝實際動用金額 × 年利率 × 動用天數 ÷ 365，沒動用通常不計利息，但可能有帳管費等費用。",
+     "廣告依規定可用授信利率代替總費用年百分率，比較時仍要問清楚所有費用。"
+    ],
+    "theme": "realestate",
+    "cover": "re-facade-grid",
+    "case": {
+     "title": "動用 100 萬 vs 300 萬的每月利息",
+     "pairs": [
+      "未動用：0 元",
+      "動用 100 萬：2,500 元",
+      "動用 200 萬：5,000 元"
+     ],
+     "note": "試算範例：以「動用金額 × 年利率 ÷ 12」估算單月利息，利率為假設值；實際多以日計息，條件以銀行核定為準。"
+    },
+    "sources": [
+     {
+      "name": "金管會銀行局金融法規全文檢索－銀行業暨保險業廣告宣傳信用交易商品總費用年百分率之計算範例",
+      "url": "https://law.banking.gov.tw/Chi/GetLawFile.ashx?FileID=0000242502"
+     },
+     {
+      "name": "全國法規資料庫－銀行業暨保險業辦理消費者信用交易廣告應揭示總費用範圍及年百分率計算方式標準",
+      "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0380176"
+     }
+    ],
+    "url": "https://finance.simonhc.com/articles/revolving-mortgage/",
+    "category_name": "房屋融資"
+   }
+  },
+  {
+   "no": "02",
+   "title": "每日一種融資工具",
+   "note": {
+    "title": "先買後付（Buy Now Pay Later）",
+    "body": "消費時先取得商品、之後分期或延後付款；常由融資租賃公司以分期付款買賣辦理，部分業者已依公告適用金保法。 契約類型：依平台與契約而異（借貸、分期付款買賣、債權讓與等）。主要風險：費用不透明、衝動消費、多頭借貸。",
+    "url": "https://finance.simonhc.com/instruments/bnpl/"
+   }
+  },
+  {
+   "no": "03",
+   "title": "全球金融政策",
+   "items": [],
+   "empty": "今天沒有新的已查證重大官方公告，本期以已查證的金融教育專題為主。"
+  },
+  {
+   "no": "04",
+   "title": "台灣金融政策",
+   "items": [],
+   "empty": "過去 24 小時沒有新的已查證台灣金融政策公告。"
+  },
+  {
+   "no": "05",
+   "title": "資金成本觀測站",
+   "lines": [
+    "美國聯邦基金目標利率區間：4.00%–4.25%（自 2026-12-10 起適用）",
+    "美國 10 年期公債殖利率：5.06%（資料期間 2026-12-30）",
+    "美債 10 年減 2 年利差：+0.23 個百分點（資料期間 2026-12-30）",
+    "台灣央行重貼現率：2.125%（自 2026-12-18 起適用）",
+    "五大銀行新承做購屋貸款利率：2.357%（資料期間 2026-11）",
+    "台灣金融業隔夜拆款利率（月均）：0.812%（資料期間 2026-11）",
+    "台灣 M2 貨幣總計數年增率：6.10%（資料期間 2026-11）",
+    "美元兌新台幣匯率：33.050（資料期間 2026-12-30）"
+   ],
+   "url": "https://finance.simonhc.com/data/",
+   "empty": "數據擷取中，請至網站核心數據頁查看最新狀態。"
+  },
+  {
+   "no": "06",
+   "title": "金融事件行事曆",
+   "calendar": [],
+   "url": "https://finance.simonhc.com/calendar/",
+   "empty": "未來 7 天沒有已排定的重點事件。"
+  },
+  {
+   "no": "07",
+   "title": "Simon 金融知識筆記",
+   "note": {
+    "title": "流動性和價值是兩回事",
+    "body": "房子可能很值錢，但急需用錢時不一定能馬上變現；變現的時間與折價，就是流動性風險。",
+    "article": "liquidity-risk",
+    "author": "編輯部"
+   }
+  },
+  {
+   "no": "08",
+   "title": "金融槓桿風險提醒",
+   "note": {
+    "title": "短期債務比例越高，再融資風險越大",
+    "body": "1 年內到期的借款越多，越依賴「借新還舊」。利率上升或銀行緊縮時，最先出問題的就是短債。",
+    "url": "https://finance.simonhc.com/tools/debt-maturity/"
+   }
+  },
+  {
+   "no": "09",
+   "title": "今日小測驗",
+   "quiz": {
+    "id": "q-pledge",
+    "article": "stock-pledge",
+    "q": "股票質押的「維持率」是怎麼算的？",
+    "options": [
+     "借款餘額 ÷ 擔保品市值",
+     "擔保品市值 ÷ 借款餘額",
+     "股價 ÷ 買進成本"
+    ],
+    "answer": 1,
+    "explain": "維持率＝擔保品市值 ÷ 借款餘額。股價下跌時分子變小，維持率跟著下降，跌破約定門檻就會被追繳。"
+   }
+  }
+ ],
+ "built_at": "2026-12-31T05:01:45+08:00",
+ "web_url": "https://finance.simonhc.com/newsletter/2026-12-31/",
+ "event_ids": [],
+ "cover": {
+  "asset_id": "re-facade-grid",
+  "url": "https://finance.simonhc.com/media/realestate/re-facade-grid-77996e08-960.jpg",
+  "alt": "台北住宅大樓整齊排列的窗戶與冷氣機外牆",
+  "credit": "Johan Jönsson ( Julle )／Wikimedia Commons／CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Byggnader_i_Taipei_augusti_2023_03.jpg"
+ },
+ "og_image": "https://finance.simonhc.com/social/og/newsletter-2026-12-31.jpg",
+ "html": "<!DOCTYPE html><html lang=\"zh-Hant-TW\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Simon 金融早報 第 20 期｜今日知識專題：理財型房貸是什麼？額度、計息方式與風險一次看懂</title></head>\n<body style=\"margin:0;background:#F4F6F9;font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',Arial,sans-serif;color:#1B2533;line-height:1.7;font-size:15px\">\n<div style=\"display:none;max-height:0;overflow:hidden\">Simon 金融早報 第 20 期｜今日知識專題：理財型房貸是什麼？額度、計息方式與風險一次看懂</div>\n<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\"><tr><td align=\"center\" style=\"padding:16px 8px\">\n<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"max-width:640px;background:#FFFFFF;border-radius:10px;overflow:hidden\">\n<tr><td style=\"background:#10243A;padding:20px 24px;border-bottom:3px solid #B89B62\"><div style=\"color:#B89B62;font-weight:700;font-size:13px;letter-spacing:3px\">SIMON FINANCE DAILY</div><div style=\"color:#FFFFFF;font-size:22px;font-weight:700\">Simon 金融早報</div><div style=\"color:#C9D3E0;font-size:13px\">2026 年 12 月 31 日（四）・第 20 期・<a href=\"https://finance.simonhc.com/newsletter/2026-12-31/\" style=\"color:#FFFFFF\">網頁版</a></div></td></tr>\n<tr><td style=\"padding:0\"><a href=\"https://finance.simonhc.com/newsletter/2026-12-31/\"><img src=\"https://finance.simonhc.com/media/realestate/re-facade-grid-77996e08-960.jpg\" width=\"640\" alt=\"台北住宅大樓整齊排列的窗戶與冷氣機外牆\" style=\"display:block;width:100%;max-width:640px;height:auto;border:0\"></a><div style=\"padding:4px 24px 0;color:#8A94A3;font-size:11px\">封面圖片：Johan Jönsson ( Julle )／Wikimedia Commons／CC BY-SA 4.0</div></td></tr><tr><td style=\"padding:18px 24px;border-top:1px solid #DCE2EA\"><div style=\"color:#7A6331;font-weight:700;font-size:12px;letter-spacing:2px\">01</div><h2 style=\"margin:2px 0 10px;font-size:18px;color:#10243A\">每日融資知識</h2><p style=\"margin:0 0 6px\"><b>理財型房貸是什麼？額度、計息方式與風險一次看懂</b>（房屋融資）</p><ul style=\"margin:0 0 8px;padding-left:20px\"><li>理財型房貸是以房屋設定抵押的「循環動用額度」，有動用才計息，還款後額度可再使用。</li><li>利息＝實際動用金額 × 年利率 × 動用天數 ÷ 365，沒動用通常不計利息，但可能有帳管費等費用。</li><li>廣告依規定可用授信利率代替總費用年百分率，比較時仍要問清楚所有費用。</li></ul><div style=\"background:#F4F6F9;border-radius:6px;padding:10px 12px;margin:0 0 8px\"><b style=\"font-size:13px;color:#7A6331\">數字案例</b><br><span style=\"font-size:14px\">動用 100 萬 vs 300 萬的每月利息</span><br>・未動用：0 元<br>・動用 100 萬：2,500 元<br>・動用 200 萬：5,000 元<br><span style=\"color:#5A6675;font-size:12px\">試算範例：以「動用金額 × 年利率 ÷ 12」估算單月利息，利率為假設值；實際多以日計息，條件以銀行核定為準。</span></div><p style=\"margin:0 0 6px;font-size:13px;color:#5A6675\">官方依據：<a href=\"https://law.banking.gov.tw/Chi/GetLawFile.ashx?FileID=0000242502\" style=\"color:#2457A6\">金管會銀行局金融法規全文檢索－銀行業暨保險業廣告宣傳信用交易商品總費用年百分率之計算範例</a>、<a href=\"https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0380176\" style=\"color:#2457A6\">全國法規資料庫－銀行業暨保險業辦理消費者信用交易廣告應揭示總費用範圍及年百分率計算方式標準</a></p><a href=\"https://finance.simonhc.com/articles/revolving-mortgage/\" style=\"color:#2457A6\">閱讀 3 分鐘完整圖文 →</a></td></tr><tr><td style=\"padding:18px 24px;border-top:1px solid #DCE2EA\"><div style=\"color:#7A6331;font-weight:700;font-size:12px;letter-spacing:2px\">02</div><h2 style=\"margin:2px 0 10px;font-size:18px;color:#10243A\">每日一種融資工具</h2><p style=\"margin:0 0 6px\"><b>先買後付（Buy Now Pay Later）</b></p><p style=\"margin:0\">消費時先取得商品、之後分期或延後付款；常由融資租賃公司以分期付款買賣辦理，部分業者已依公告適用金保法。 契約類型：依平台與契約而異（借貸、分期付款買賣、債權讓與等）。主要風險：費用不透明、衝動消費、多頭借貸。</p><p style=\"margin:6px 0 0\"><a href=\"https://finance.simonhc.com/instruments/bnpl/\" style=\"color:#2457A6;font-size:13px\">看完整說明與試算 →</a></p></td></tr><tr><td style=\"padding:18px 24px;border-top:1px solid #DCE2EA\"><div style=\"color:#7A6331;font-weight:700;font-size:12px;letter-spacing:2px\">03</div><h2 style=\"margin:2px 0 10px;font-size:18px;color:#10243A\">全球金融政策</h2><p style=\"color:#5A6675\">今天沒有新的已查證重大官方公告，本期以已查證的金融教育專題為主。</p></td></tr><tr><td style=\"padding:18px 24px;border-top:1px solid #DCE2EA\"><div style=\"color:#7A6331;font-weight:700;font-size:12px;letter-spacing:2px\">04</div><h2 style=\"margin:2px 0 10px;font-size:18px;color:#10243A\">台灣金融政策</h2><p style=\"color:#5A6675\">過去 24 小時沒有新的已查證台灣金融政策公告。</p></td></tr><tr><td style=\"padding:18px 24px;border-top:1px solid #DCE2EA\"><div style=\"color:#7A6331;font-weight:700;font-size:12px;letter-spacing:2px\">05</div><h2 style=\"margin:2px 0 10px;font-size:18px;color:#10243A\">資金成本觀測站</h2><ul style=\"margin:0;padding-left:20px\"><li>美國聯邦基金目標利率區間：4.00%–4.25%（自 2026-12-10 起適用）</li><li>美國 10 年期公債殖利率：5.06%（資料期間 2026-12-30）</li><li>美債 10 年減 2 年利差：+0.23 個百分點（資料期間 2026-12-30）</li><li>台灣央行重貼現率：2.125%（自 2026-12-18 起適用）</li><li>五大銀行新承做購屋貸款利率：2.357%（資料期間 2026-11）</li><li>台灣金融業隔夜拆款利率（月均）：0.812%（資料期間 2026-11）</li><li>台灣 M2 貨幣總計數年增率：6.10%（資料期間 2026-11）</li><li>美元兌新台幣匯率：33.050（資料期間 2026-12-30）</li></ul><p style=\"margin:8px 0 0\"><a href=\"https://finance.simonhc.com/data/\" style=\"color:#2457A6;font-size:13px\">看歷史圖表與資料來源 →</a></p></td></tr><tr><td style=\"padding:18px 24px;border-top:1px solid #DCE2EA\"><div style=\"color:#7A6331;font-weight:700;font-size:12px;letter-spacing:2px\">06</div><h2 style=\"margin:2px 0 10px;font-size:18px;color:#10243A\">金融事件行事曆</h2><p style=\"color:#5A6675\">未來 7 天沒有已排定的重點事件。</p></td></tr><tr><td style=\"padding:18px 24px;border-top:1px solid #DCE2EA\"><div style=\"color:#7A6331;font-weight:700;font-size:12px;letter-spacing:2px\">07</div><h2 style=\"margin:2px 0 10px;font-size:18px;color:#10243A\">Simon 金融知識筆記</h2><p style=\"margin:0 0 6px\"><b>流動性和價值是兩回事</b></p><p style=\"margin:0\">房子可能很值錢，但急需用錢時不一定能馬上變現；變現的時間與折價，就是流動性風險。</p><p style=\"margin:6px 0 0\"><a href=\"https://finance.simonhc.com/articles/liquidity-risk/\" style=\"color:#2457A6;font-size:13px\">延伸閱讀 →</a></p></td></tr><tr><td style=\"padding:18px 24px;border-top:1px solid #DCE2EA\"><div style=\"color:#7A6331;font-weight:700;font-size:12px;letter-spacing:2px\">08</div><h2 style=\"margin:2px 0 10px;font-size:18px;color:#10243A\">金融槓桿風險提醒</h2><p style=\"margin:0 0 6px\"><b>短期債務比例越高，再融資風險越大</b></p><p style=\"margin:0\">1 年內到期的借款越多，越依賴「借新還舊」。利率上升或銀行緊縮時，最先出問題的就是短債。</p><p style=\"margin:6px 0 0\"><a href=\"https://finance.simonhc.com/tools/debt-maturity/\" style=\"color:#2457A6;font-size:13px\">看完整說明與試算 →</a></p></td></tr><tr><td style=\"padding:18px 24px;border-top:1px solid #DCE2EA\"><div style=\"color:#7A6331;font-weight:700;font-size:12px;letter-spacing:2px\">09</div><h2 style=\"margin:2px 0 10px;font-size:18px;color:#10243A\">今日小測驗</h2><p style=\"margin:0 0 6px\"><b>股票質押的「維持率」是怎麼算的？</b></p><ol type=\"A\" style=\"margin:0 0 10px;padding-left:22px\"><li>借款餘額 ÷ 擔保品市值</li><li>擔保品市值 ÷ 借款餘額</li><li>股價 ÷ 買進成本</li></ol><p style=\"margin:0;color:#5A6675;font-size:13px\">答案：B。維持率＝擔保品市值 ÷ 借款餘額。股價下跌時分子變小，維持率跟著下降，跌破約定門檻就會被追繳。</p></td></tr>\n<tr><td style=\"padding:18px 24px;background:#F4F6F9;color:#5A6675;font-size:12px;line-height:1.6\">本電子報僅供金融教育參考，不構成投資、貸款、保險或稅務建議；不推薦個股、不銷售金融商品。內容經自動查證規則篩選，涉及政策變更者須經人工審核後才收錄。<br>\n你收到這封信是因為你在 finance.simonhc.com 訂閱並完成 Email 確認。<a href=\"{{PREFS_URL}}\" style=\"color:#2457A6\">訂閱偏好設定</a>｜<a href=\"{{UNSUB_URL}}\" style=\"color:#2457A6\">一鍵取消訂閱</a>｜<a href=\"https://finance.simonhc.com/privacy/\" style=\"color:#2457A6\">隱私權政策</a><br>\n營運主體：{{OPERATOR}}｜聯絡：{{CONTACT}}</td></tr>\n</table></td></tr></table></body></html>",
+ "text": "Simon 金融早報｜第 20 期｜2026-12-31\n網頁版：https://finance.simonhc.com/newsletter/2026-12-31/\n\n【01 每日融資知識】\n理財型房貸是什麼？額度、計息方式與風險一次看懂\n・理財型房貸是以房屋設定抵押的「循環動用額度」，有動用才計息，還款後額度可再使用。\n・利息＝實際動用金額 × 年利率 × 動用天數 ÷ 365，沒動用通常不計利息，但可能有帳管費等費用。\n・廣告依規定可用授信利率代替總費用年百分率，比較時仍要問清楚所有費用。\n數字案例：動用 100 萬 vs 300 萬的每月利息\n  ・未動用：0 元\n  ・動用 100 萬：2,500 元\n  ・動用 200 萬：5,000 元\n官方依據：金管會銀行局金融法規全文檢索－銀行業暨保險業廣告宣傳信用交易商品總費用年百分率之計算範例 https://law.banking.gov.tw/Chi/GetLawFile.ashx?FileID=0000242502\n官方依據：全國法規資料庫－銀行業暨保險業辦理消費者信用交易廣告應揭示總費用範圍及年百分率計算方式標準 https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0380176\nhttps://finance.simonhc.com/articles/revolving-mortgage/\n\n【02 每日一種融資工具】\n先買後付（Buy Now Pay Later）\n消費時先取得商品、之後分期或延後付款；常由融資租賃公司以分期付款買賣辦理，部分業者已依公告適用金保法。 契約類型：依平台與契約而異（借貸、分期付款買賣、債權讓與等）。主要風險：費用不透明、衝動消費、多頭借貸。\nhttps://finance.simonhc.com/instruments/bnpl/\n\n【03 全球金融政策】\n今天沒有新的已查證重大官方公告，本期以已查證的金融教育專題為主。\n\n【04 台灣金融政策】\n過去 24 小時沒有新的已查證台灣金融政策公告。\n\n【05 資金成本觀測站】\n・美國聯邦基金目標利率區間：4.00%–4.25%（自 2026-12-10 起適用）\n・美國 10 年期公債殖利率：5.06%（資料期間 2026-12-30）\n・美債 10 年減 2 年利差：+0.23 個百分點（資料期間 2026-12-30）\n・台灣央行重貼現率：2.125%（自 2026-12-18 起適用）\n・五大銀行新承做購屋貸款利率：2.357%（資料期間 2026-11）\n・台灣金融業隔夜拆款利率（月均）：0.812%（資料期間 2026-11）\n・台灣 M2 貨幣總計數年增率：6.10%（資料期間 2026-11）\n・美元兌新台幣匯率：33.050（資料期間 2026-12-30）\n\n【06 金融事件行事曆】\n未來 7 天沒有已排定的重點事件。\n\n【07 Simon 金融知識筆記】\n流動性和價值是兩回事\n房子可能很值錢，但急需用錢時不一定能馬上變現；變現的時間與折價，就是流動性風險。\n\n【08 金融槓桿風險提醒】\n短期債務比例越高，再融資風險越大\n1 年內到期的借款越多，越依賴「借新還舊」。利率上升或銀行緊縮時，最先出問題的就是短債。\nhttps://finance.simonhc.com/tools/debt-maturity/\n\n【09 今日小測驗】\n股票質押的「維持率」是怎麼算的？\n  A. 借款餘額 ÷ 擔保品市值\n  B. 擔保品市值 ÷ 借款餘額\n  C. 股價 ÷ 買進成本\n答案：B。維持率＝擔保品市值 ÷ 借款餘額。股價下跌時分子變小，維持率跟著下降，跌破約定門檻就會被追繳。\n\n——\n僅供金融教育參考，不構成投資、貸款、保險或稅務建議。\n訂閱偏好：{{PREFS_URL}}\n取消訂閱：{{UNSUB_URL}}\n營運主體：{{OPERATOR}}｜聯絡：{{CONTACT}}",
+ "precheck": {
+  "at": "2026-12-31T05:01:45+08:00",
+  "ok": true,
+  "errors": [],
+  "links": 9
+ }
+}
