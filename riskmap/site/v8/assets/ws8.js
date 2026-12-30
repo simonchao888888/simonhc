@@ -62,7 +62,7 @@
   let seq = 0;
   function sum() {
     const code = S.town || S.city, n = code ? (S.town ? C.t[code] : C.c[code]) || 0 : C.tot, p = X.parts(code), my = ++seq, hide = `<button type="button" id="wsHide" aria-label="收合區域摘要">${ic('panel-right-close', 'ic sm')}</button>`;
-    if (!code && S.mode === 'all' && !X.filtered) rs.innerHTML = home0;
+    if (!code && S.mode === 'all' && !X.filtered) { if (rs.innerHTML !== home0) rs.innerHTML = home0; }   // 內容一樣就不重畫，首屏的文字不會閃一下
     else {
       const u = X.unit(), cn = S.city && A.c[S.city], wh = S.mode === 'all' ? '已收錄紀錄（事故與交易揭露合計）' : S.mode === 'res' ? '來源記載發生在住宅內；含交易揭露' : `實價登錄備註揭露過非自然死亡${code ? '' : `；共 ${fmt(A.tx)} 筆交易`}`;
       const share = S.town ? `占${cn.n}收錄數` : S.city ? `${cn.t.filter(t => C.t[t[0]]).length}<small>／${cn.t.length} 區</small>` : `${Object.values(C.t).filter(Boolean).length}<small>／${A.ny[1]} 區</small>`;

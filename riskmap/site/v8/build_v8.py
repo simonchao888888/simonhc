@@ -5,7 +5,7 @@
   bash site/v8/switch_to_production.sh          業主核准後才用：正式站 public/risk-map/ 換成 V8
 做法：以模組匯入 V7 產生器 site/v4/build_v4.py（它又匯入 V3 的 build_site.py），沿用資料讀取、內容頁與文字口徑，覆寫版型、首頁、地圖、事件、統計、司法頁。
 所有數字由 data/*.json 計算；這裡沒有寫死的件數，也沒有業主原型包裡的 snapshot.json。"""
-import sys, pathlib, re, json, hashlib, collections, shutil, math
+import sys, pathlib, re, json, hashlib, collections, shutil, math, html
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE.parent / 'v4'), str(HERE)]
 import build_v4 as V      # noqa: E402  讀 sys.argv 的 --production、--out
@@ -114,6 +114,28 @@ def layout8(path, title, desc, body, crumbs=None, scripts=(), noindex=False, jso
 <div class="tip" id="tip" role="tooltip"></div>{sc}{extra_js}{'<script src="/visits.js" defer></script>' if PRODUCTION else ''}
 </body></html>'''
 B.layout = layout8
+
+_CELL = re.compile(r'<(t[dh])((?:\s[^>]*)?)>([\s\S]*?)</\1>')
+def _wid(inner): return max(sum(1 if ord(c) > 0x2E7F else .56 for c in html.unescape(re.sub(r'<[^>]+>', '', x)).strip()) for x in re.split(r'<br\s*/?>|<small class="bl"', inner))
+def fit_tables(h):
+    """窄畫面不要把短詞擠成直排：短的儲存格不換行，長文字留最小寬度，放不下就讓表格左右捲；有兩欄以上長文字的，手機改成一筆一塊。"""
+    def cell(m):
+        w = _wid(m[3]); c = 'nw' if w <= 9 else 'mm' if w <= 16 else 'mw'; a = m[2]
+        a = re.sub(r'class="([^"]*)"', lambda k: f'class="{k[1]} {c}"', a, count=1) if 'class="' in a else f'{a} class="{c}"'
+        return f'<{m[1]}{a}>{m[3]}</{m[1]}>'
+    def table(t):
+        rows = [[_wid(c[2]) for c in _CELL.findall(r)] for r in re.findall(r'<tr[^>]*>([\s\S]*?)</tr>', t[0])]; cols = [max(r[i] for r in rows if i < len(r)) for i in range(max(map(len, rows), default=0))]
+        long = sum(w > 16 for w in cols); need = sum((w if w <= 9 else 7 if w <= 16 else 13) * 14 + 22 for w in cols)   # 在手機上至少要多寬
+        return _CELL.sub(cell, stack_table(t[0]) if '<thead>' in t[0] and 'colspan' not in t[0] and (long > 1 or long and len(cols) <= 4 and need > 340) else t[0])
+    return re.sub(r'<table[\s\S]*?</table>', table, h)
+def stack_table(t):
+    """欄多、文字又長的表：手機改成一筆一塊，每格前面標欄名。加上 role，改了 display 後讀屏軟體仍讀得出是表格。"""
+    heads = [re.sub(r'<[^>]+>', '', x[2]) for x in _CELL.findall(re.search(r'<thead>([\s\S]*?)</thead>', t)[1])]
+    def row(m):
+        i = iter(heads); return '<tr role="row">' + _CELL.sub(lambda c: f'<{c[1]}{c[2]} role="{"rowheader" if c[1] == "th" else "cell"}" data-l="{E(next(i))}">{c[3]}</{c[1]}>', m[1]) + '</tr>'
+    a, b = t.split('</thead>', 1); a = a.replace('<tr>', '<tr role="row">').replace('<th', '<th role="columnheader"').replace('<th role="columnheader"ead', '<thead role="rowgroup"')
+    if 'class="' not in a.split('>', 1)[0]: a = a.replace('<table', '<table class=""', 1)
+    return re.sub(r'<table([^>]*)class="([^"]*)"', r'<table\1role="table" class="\2 stk"', a, count=1) + '</thead>' + re.sub(r'<tr>([\s\S]*?)</tr>', row, b).replace('<tbody>', '<tbody role="rowgroup">')
 
 _JS_IC = None
 def page8(path, html_):
@@ -419,7 +441,7 @@ def build_stats():
     tabs = re.sub(r'<div class="sgroup" id="g-([abcd])"><h2>.*?</h2><p>.*?</p>', lambda m: f'<div class="sgroup" id="g-{m[1]}"><h2 class="vh">{dict(a="全台分布", b="歷史趨勢", c="住宅與交易研究", d="資料品質")[m[1]]}</h2>', tabs, flags=re.S).replace('全部已公開事件</span>', '事故紀錄</span>')
     for a, b in (('>住宅關聯性</h3>', '>建物本身是不是住宅</h3>'), ('下載「住宅關聯性」的 CSV', '下載「建物本身是不是住宅」的 CSV'), ('定義：消防署開放資料沒有建物用途，多數標為「不明」；不能把全部火災視為住宅事故。', '定義：只看建物。住宅大樓的樓梯間、中庭或戶外，建物仍算住宅，所以比上一張圖的「已確認住宅」多。消防署火災資料多半沒有記載用途。'),
                  ('三類資料視圖', '住宅關聯性'), ('定義：已確認住宅相關、建物用途不明、非住宅／公共空間／戶外。', '定義：看事故發生在哪裡——已確認在住宅內、建物用途不明、非住宅或公共空間與戶外。和首頁、地圖的分類相同。'), ('全台已收錄事件數', '收錄數量'), ('22 縣市事件數分布', '22 縣市'), ('368 鄉鎮市區統計', '件數最多的 20 個行政區'), ('定義：只計入能對應到鄉鎮市區的事件（C 級與無法對應者不計）。顯示件數前 20 名，完整表格見下方。', '定義：只計入來源寫到行政區的紀錄。件數多半反映人口與建物多寡，不是危險排行；368 區的完整表格在下方。'),
-                 ('年份與縣市交叉熱力圖', '年份 × 縣市'), ('歷年事件收錄趨勢', '歷年事故'), ('每月事件數（事件發生月份）', '近 60 個月事故'), ('紀錄類型與資料作業（V4）', '紀錄類型與資料作業'), ('V4 拆開的同門牌不同樓層', '拆開的同門牌不同樓層')): assert a in tabs, a; tabs = tabs.replace(a, b)
+                 ('年份與縣市交叉熱力圖', '年份 × 縣市'), ('歷年事件收錄趨勢', '歷年事故'), ('每月事件數（事件發生月份）', '近 60 個月事故'), ('紀錄類型與資料作業（V4）', '紀錄類型與資料作業'), ('V4 拆開的同門牌不同樓層', '拆開的同門牌不同樓層'), ('（待人工確認是否同一事故）', '（是否同一起事故還沒有確認）')): assert a in tabs, a; tabs = tabs.replace(a, b)
     if ROAD_ONLY: tabs = tabs.replace('實價登錄備註依政府公開的門牌或地號；其他來源最細到路段或地標。不提供座標。', '最細到路段或社區名稱，不提供門牌與座標。')
     body = f'''<div class="w8 pg8 st8"><div class="hd8"><div><h1>統計研究</h1><p>和首頁、地圖、縣市頁用同一批資料。這些是本站已收錄的數量，不是全台實際發生數，也不是事故發生率；不提供危險排行、社區安全分數或凶宅折價率。</p></div><p class="rv8">事故的單位是件、交易揭露是戶、裁判是件數。三種分母不同，圖表預設只看事故。</p></div>
 <div class="sf8">{sel('kind', '紀錄類型', opt([('incident', '事故紀錄（件）'), ('registry', '交易揭露（戶）'), ('all', '兩者合計（筆）')]))}{sel('city', '縣市', '<option value="">全台灣</option>' + ''.join(f'<option>{n}</option>' for n in B.ORDER))}{sel('view', '住宅關聯性', '<option value="">全部</option>' + opt(B.VIEW_L.items()))}{sel('type', '事件類型', '<option value="">全部類型</option>' + opt(B.TYPE_L.items()))}<button class="b8" type="button" id="sf-reset">{ic('rotate-ccw', 'ic sm')}還原</button><p id="sf-status" role="status">目前圖表：<b>事故紀錄</b>，<b class="num">{fmt(K["incidents"])}</b> 件。</p></div>
@@ -448,9 +470,9 @@ def county_svg(path, n, ts):
 def ycols(years, unit='件'):
     """年份直條圖：早期件數很少，2010 年以前合成一欄；不完整年度用淺色。"""
     early = sum(v for y, v in years if y < 2010); ys = [y for y, _ in years if y < 2010]
-    cols = ([(f'{min(ys)}–2009 年（僅新聞）', '≤09', early, 0)] if early else []) + [(f'{y} 年' + ('' if 2013 <= y <= 2024 else '（不完整年度）'), str(y)[2:], dict(years).get(y, 0), 2013 <= y <= 2024) for y in range(2010, WS['yr'][1] + 1)]
+    cols = ([(f'{min(ys)}–2009 年（僅新聞）', '–09', early, 0)] if early else []) + [(f'{y} 年' + ('' if 2013 <= y <= 2024 else '（不完整年度）'), str(y)[2:], dict(years).get(y, 0), 2013 <= y <= 2024) for y in range(2010, WS['yr'][1] + 1)]
     mx = max([c[2] for c in cols] + [1])
-    return f'<div class="yc8" role="img" aria-label="{"、".join(f"{t} {v} {unit}" for t, _, v, _ in cols if v)}">' + ''.join(f'<span title="{t} {v} {unit}"><b>{v or ""}</b><i{"" if ok else " class=pt"} style="--h:{v / mx:.3f}"></i><em>{lb}</em></span>' for t, lb, v, ok in cols) + '</div>'
+    return f'<div class="yc8" role="img" aria-label="{"、".join(f"{t} {v} {unit}" for t, _, v, _ in cols if v)}">' + ''.join(f'<span{" class=e" if lb == "–09" else ""} title="{t} {v} {unit}"><b>{v or ""}</b><i{"" if ok else " class=pt"} style="--h:{v / mx:.3f}"></i><em>{lb}</em></span>' for t, lb, v, ok in cols) + '</div>'
 def span(a, b): return '—' if not a else str(a) if a == b else f'{a}–{b}'
 def build_cities():
     path = 'city/'; tt = lambda a, b: f'{a}<small>／{b}</small>'
@@ -512,8 +534,8 @@ def build_home():
 
 # ---------- 更新與更正紀錄 ----------
 UP_DATE = '2026-12-30'
-UP_V8 = (UP_DATE, 'V8.0 預覽版：以地圖為入口的新版面', '依業主 2026-12-30 提供的 V8 規格改版，先放在預覽站，正式站仍為 V7。首頁改為標題、搜尋與三欄地圖工作台（縣市與行政區列表、地圖、區域摘要），手機改為地圖加可拉起的底部面板；完整地圖可疊街道底圖、年份時間軸與 2.5D，沒有 WebGL 或圖磚載入不了時，行政區地圖、搜尋與紀錄照常使用。歷史事件改用精簡索引，先列位置、類型與查證等級，展開才讀摘要與來源；統計圖表預設只算事故（件），交易揭露（戶）分開看；司法研究可依爭點、法院與年份查詢，當事人主張與法院認定分區。實價登錄備註的紀錄改成只顯示到路段，不顯示門牌、樓層與金額；更正紀錄只寫改了哪些欄位，不再列出查證過程裡涉及當事人的內容。收錄的資料筆數沒有變動。')
-UP_OLD = [('2026-12-22', 'V7.0 改版上線', '業主同意後由預覽版切換為正式站，原有網址全部保留。首頁改為搜尋與台灣地圖，統計中心分成四個頁籤。資料與統計口徑沒有變動。'), ('2026-12-21', 'V6.0 預覽版', '品牌名稱統一為凶宅研究所，網址不變；地圖新增街道、深色、年份時間軸與 2.5D，底圖載入不了時自動退回。資料與統計口徑沒有變動。'),
+UP_V8 = (UP_DATE, 'V8.0 預覽版：以地圖為入口的新版面', '改成以地圖為入口，目前放在預覽站，正式站仍為 V7。首頁改為標題、搜尋與三欄地圖工作台（縣市與行政區列表、地圖、區域摘要），手機改為地圖加可拉起的底部面板；完整地圖可疊街道底圖、年份時間軸與 2.5D，沒有 WebGL 或圖磚載入不了時，行政區地圖、搜尋與紀錄照常使用。歷史事件改用精簡索引，先列位置、類型與查證等級，展開才讀摘要與來源；統計圖表預設只算事故（件），交易揭露（戶）分開看；司法研究可依爭點、法院與年份查詢，當事人主張與法院認定分區。實價登錄備註的紀錄改成只顯示到路段，不顯示門牌、樓層與金額；更正紀錄只寫改了哪些欄位，不再列出查證過程裡涉及當事人的內容。收錄的資料筆數沒有變動。')
+UP_OLD = [('2026-12-22', 'V7.0 改版上線', '由預覽版切換為正式站，原有網址全部保留。首頁改為搜尋與台灣地圖，統計中心分成四個頁籤。資料與統計口徑沒有變動。'), ('2026-12-21', 'V6.0 預覽版', '品牌名稱統一為凶宅研究所，網址不變；地圖新增街道、深色、年份時間軸與 2.5D，底圖載入不了時自動退回。資料與統計口徑沒有變動。'),
           ('2026-12-14', 'V4.0 預覽版', '事故紀錄、實價登錄揭露與司法研究分開統計；實價登錄改為同戶別分組；司法研究第一批上線。')]
 def build_updates8():
     """每天新增多少、改了什麼、撤下什麼。每日更新只列標題與數字；查證過程的工作筆記不公開。"""
@@ -553,6 +575,21 @@ def patch8():
     sub('methodology/', '<td>不得繞過驗證機制</td><td>尚未啟用</td>', f'<td>不得繞過驗證機制</td><td>人工檢索 {jn} 件（研究初稿）</td>')
     h = B.PAGES['methodology/']; h, a = re.subn(r'<th class="n">司法</th>', '', h); h, b = re.subn(r'<td class="n">0</td><td>(\d{4}|—)／', r'<td>\1／', h); assert a == 22 and b == 368, (a, b); B.PAGES['methodology/'] = h   # 裁判不和行政區比對，拿掉永遠是 0 的欄位
     sub('disclosures/', '<h3 style="margin-top:0">申報人填寫的備註</h3>', '<h2 style="margin-top:0;font-size:18px">申報人填寫的備註</h2>'); sub('disclosures/', '<h3 style="margin-top:0">官方已確認的事實</h3>', '<h2 style="margin-top:0;font-size:18px">官方已確認的事實</h2>'); sub('disclosures/', '<h3 style="margin-top:0">法律上的凶宅認定</h3>', '<h2 style="margin-top:0;font-size:18px">法律上的凶宅認定</h2>')
+    # 內部作業用語（版本代號、檔案路徑、審核筆記）改成讀者看得懂的說法
+    sub('methodology/', '（決定記錄在 data/merge_decisions.json，可撤銷），每次合併寫入 merge log。只憑', '，決定都留有紀錄、可以撤銷。只憑'); sub('methodology/', '<b>實價登錄分組（V4）</b>', '<b>實價登錄分組</b>'); sub('methodology/', '<b>統計口徑（V4）</b>', '<b>統計口徑</b>')
+    sub('methodology/', f'（V3 的 306 筆改為 {K["registry_units"]} 筆）。是否為同一事故一律標示「未經確認」；人工決定可撤銷。', f'，目前共 {K["registry_units"]} 戶。是否為同一事故一律標示「未經確認」。')
+    sub('methodology/', '2026-12-11 起，業主將自殺相關案件明確納入本站的凶宅範疇，獨立歸類為「自殺相關」。', '2026-12-11 起納入收錄範圍，獨立歸類為「自殺相關」。')
+    sub('research/', '官方紀錄觀察 2013–2024</h2>', '官方紀錄觀察 <span style="white-space:nowrap">2013–2024</span></h2>'); sub('research/', 'V4 研究專區（初版）', '專題研究（初版）'); sub('research/', '等新聞回溯擴大到 22 縣市後發表（進度見統計中心的蒐集矩陣）。', '準備中，進度見統計研究的「資料品質」。')
+    sub('research/', '<ul style="padding-left:20px"><li><b>各縣市資料涵蓋研究</b>：等新聞回溯完成後發表。</li><li><b>不動產交易告知義務司法研究</b>：等司法資料介接後發表。</li></ul>', '')   # 舊清單，和上面重複、也已經有初版
+    sub('disclosures/', '判讀狀態：Claude 逐筆判讀，待業主抽查；', '判讀狀態：由 AI 逐筆讀備註原文判讀，人工抽查還沒完成；'); sub('disclosures/', '<li>分組（V4）：', '<li>分組：')
+    h = B.PAGES['disclosures/']; i = h.index('<h2 style="margin-top:32px">分組與人工審核紀錄</h2>'); j = h.index('<h2 style="margin-top:32px">全部揭露紀錄')
+    ST = {'pending_review': '合成一筆紀錄；是否同一起事故還沒有確認', 'confirmed': '已確認是同一起事故', 'split_v4': '樓層不同，分開計算並互相標示'}; log = V.V4['registry_merge_log']
+    grp = ''.join(f'<tr><td>{E(g["key"])}</td><td class="n">{len(g["serials"])}</td><td>{E("、".join(sorted({d[:7] for d in g["trade_dates"]})))}</td><td>{ST.get(g["status"], E(g["status"]))}</td></tr>' for g in log)
+    h = h[:i] + f'''<details class="fd8" style="margin-top:32px"><summary>同一戶別的多筆交易怎麼計算<small>{len(log)} 組</small>{ic('chevron-down')}</summary><div><p>同縣市、同門牌、同移轉層次的交易合成一筆紀錄，樓層不同就分開。合成一筆不代表確認是同一起事故。</p><div class="tb8"><table><thead><tr><th>位置（路段）</th><th class="n">交易</th><th>交易年月</th><th>處理</th></tr></thead><tbody>{grp}</tbody></table></div></div></details>''' + h[j:]
+    # 每一筆都一樣的欄位（事故日期未載明、沒有其他來源）改寫在說明，表格只留有差別的欄位；位置放第一欄，手機不用捲就看得到
+    h, n = re.subn(r'<tr>(<td class="num[^"]*"[^>]*>[^<]*</td><td[^>]*>[^<]*</td>)<td[^>]*>[^<]*</td>(<td[^>]*><a [^>]*>[^<]*</a></td>)(<td[^>]*>[^<]*</td>)<td[^>]*>未載明</td><td[^>]*>無</td>(<td[^>]*>[^<]*</td>)</tr>', r'<tr>\2\1\3\4</tr>', h); assert n == K['registry_units'], n
+    h, n = re.subn(r'<table class="tbl" style="min-width:900px"><thead>[\s\S]*?</thead>', f'<table class="tbl"><thead><tr><th>{"位置（路段）" if ROAD_ONLY else "位置（實價登錄門牌）"}</th><th>{"交易年月" if ROAD_ONLY else "交易日期"}</th><th>類型</th><th>揭露類型</th><th>相關交易</th></tr></thead>', h); assert n == 1, n
+    B.PAGES['disclosures/'] = h
     if not ROAD_ONLY: return
     # 實價登錄備註只公開到路段：政策、方法、關於、交易揭露與知識文章的說法一起改
     sub('methodology/', '門牌或地號（只有實價登錄備註，照政府公開的原始資料）、路段、地標、鄉鎮市區、縣市。消防署資料與新聞查證事件不提供門牌、樓層、戶別；', '路段、社區或地標、鄉鎮市區、縣市。所有紀錄都不提供門牌、樓層、戶別，實價登錄備註的紀錄也一樣；')
@@ -560,7 +597,6 @@ def patch8():
     sub('policy/', '實價登錄備註的紀錄：照內政部公開的門牌或地號顯示（2026-12-09 起）。這些門牌是政府依法公開的交易資料；如果原始登錄已更正或你認為備註有誤，可以要求複查。', '實價登錄備註的紀錄：只顯示到路段，不顯示門牌、樓層、戶別、總價與登錄編號（V8 起）。如果原始登錄已更正或你認為備註有誤，可以要求複查。')
     sub('about/', '門牌只有政府在實價登錄公開的才顯示，其他來源最細到路段。', '所有紀錄最細只到路段，不顯示門牌、樓層與戶別。')
     sub('disclosures/', '位置依政府公開的實價登錄門牌顯示（業主 2026-12-09 決定，2026-12-14 確認維持）。同一門牌可能有多戶，<b>不要推論同棟其他住戶</b>。', '位置只顯示到路段，交易日期只到月份。同一條路可能有上百戶，<b>不能推論是哪一戶</b>。')
-    sub('disclosures/', '<th>位置（實價登錄門牌）</th>', '<th>位置（路段）</th>'); sub('disclosures/', '<th>門牌｜移轉層次</th>', '<th>位置（路段）</th>'); sub('disclosures/', '<th>交易日期</th>', '<th>交易年月</th>', 0)
     sub('guide/registry-remarks/', '依縣市、門牌查詢；', '依縣市與路段查詢；')
 
 # ---------- 輸出 ----------
@@ -598,7 +634,7 @@ def write_all(only=None):
     ASSETS['favicon.svg'] = src('favicon.svg')                         # 結構化資料裡的品牌標誌用固定檔名
     pdf = 'simonhc-house-history-checklist.pdf'; ASSETS[pdf] = src(pdf)   # 建置腳本最後會依新版頁面重印
     for path, h in B.PAGES.items():
-        f = OUT / path / 'index.html'; f.parent.mkdir(parents=True, exist_ok=True); f.write_text(h, encoding='utf-8')
+        f = OUT / path / 'index.html'; f.parent.mkdir(parents=True, exist_ok=True); f.write_text(fit_tables(h), encoding='utf-8')
     for f, b in {**old, **ASSETS}.items(): (a / f).parent.mkdir(parents=True, exist_ok=True); (a / f).write_bytes(b)
     (a / 'gen.json').write_text(json.dumps(dict(cur=sorted(ASSETS), prev=sorted(old))), encoding='utf-8')
     (OUT / 'data' / 'search.json').write_text(B.J(B.build_search_index()), encoding='utf-8')   # 舊格式照常輸出

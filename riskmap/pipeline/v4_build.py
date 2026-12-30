@@ -49,7 +49,7 @@ def build_v4(out=PREVIEW_OUT, registry_precision='address'):
         e['record_kind'] = 'disclosure' if e['source_type'] == 'registry' else 'incident'
     ids = collections.Counter(e['event_id'] for e in events); assert all(v == 1 for v in ids.values()), 'event_id 重複'
     published = [e for e in events if not privacy_filter.check_event(e)]
-    if road: published = [log_public.news_titles(e) for e in published]
+    if road: published = [dict(log_public.news_titles(e), caveat=log_public.caveat(e['caveat'])) for e in published]
     stats = statistics_builder.build(published, counties, towns, today)
     cov = statistics_builder.coverage(stats, today)
     public_data_publisher.PUBLIC_FIELDS = public_data_publisher.PUBLIC_FIELDS + ['record_kind']

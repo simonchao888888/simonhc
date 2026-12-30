@@ -205,6 +205,7 @@ class TestV8Site:
                 t = re.sub(r'一樓|騎樓|頂樓|[\d一二三四五六七八九十]+層樓', '', t); m = re.search(FLOOR, t)
                 assert not m, (e['event_id'], t[max(0, m.start() - 20):m.end() + 10])
             for x in e['sources']: assert x['kind'] != 'news' or x['title'].startswith('（'), (e['event_id'], x['title'])      # 新聞標題一律中性寫法，不照抄原標題
+            assert not re.search(r'另搜|\.py|本站不寫', e['caveat'] or ''), (e['event_id'], e['caveat'])      # 資料限制只留讀者需要的，不放搜尋次數與程式檔名
             if e['source_type'] == 'registry':
                 assert e['location_precision'] in ('road', 'district', 'city') and re.fullmatch(r'\d{4}-\d\d', e['event_date']), e['event_id']
                 for r in e['registry']: assert not (r['floor'] or r['total_floors'] or r['price'] or r['serial'] or r['target']), e['event_id']
