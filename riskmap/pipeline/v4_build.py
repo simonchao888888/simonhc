@@ -6,12 +6,13 @@
      並把這兩個檔案納入 manifest 的資料版本（所有頁面讀同一個版本）。
   3. 不寫入正式站使用的 data/merge_log.json、review_queue.json、coverage_report.json（正式站仍由 pipeline.run build 產生）。
   4. --registry road（V8）：實價登錄揭露只公開到路段，不輸出門牌、樓層、總價與登錄編號（規則見 registry_public.py）；
+     更正與作業紀錄也只公開改了哪些欄位與數字（log_public.py），查證筆記裡涉及當事人的內容不輸出。
      預設 address 維持原本的門牌顯示，正式站 V7 不受影響。
 預設輸出：public/risk-map-preview/data（預覽網址 https://simonhc.com/risk-map-preview/）。"""
 import sys, pathlib, datetime, collections, hashlib, json
 from .common import DATA, ROOT, load, dump, now_iso, TZ
 from . import administrative_areas as AA, fire_data_import, news_ingestion, source_verifier, event_deduplicator as DD
-from . import registry_import, registry_public, evidence, privacy_filter, statistics_builder, public_data_publisher, source_registry
+from . import registry_import, registry_public, log_public, evidence, privacy_filter, statistics_builder, public_data_publisher, source_registry
 PREVIEW_OUT = ROOT.parent / 'public' / 'risk-map-preview' / 'data'
 V4_DIR = DATA / 'v4'
 KPI_NOTES = {
@@ -57,6 +58,7 @@ def build_v4(out=PREVIEW_OUT, registry_precision='address'):
     jud = load(DATA / 'raw/judicial_cases.json')
     corr = load(DATA / 'corrections_log.json')['corrections']
     runs = load(DATA / 'ops_runs.json')['runs']
+    if road: corr = log_public.corrections(corr, published, withdrawn); runs = log_public.runs(runs)
     rlog = registry_import.merge_log(lvr, decisions)
     pub_log = registry_public.minimise_log(rlog, by_serial) if road else rlog
     V4_DIR.mkdir(exist_ok=True); dump(V4_DIR / 'registry_merge_log.json', dict(generated_at=now_iso(), groups=rlog))

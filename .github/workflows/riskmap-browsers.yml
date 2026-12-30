@@ -9,6 +9,7 @@ on:
 permissions: { contents: read }
 concurrency: { group: riskmap-browsers, cancel-in-progress: true }
 env: { BASE: 'http://127.0.0.1:8765/risk-map-preview/', PW: '1.66.1' }
+defaults: { run: { shell: bash } }
 jobs:
   build:
     runs-on: ubuntu-latest

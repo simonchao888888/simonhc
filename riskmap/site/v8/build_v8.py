@@ -328,7 +328,7 @@ def build_event_pages():
             WL = {'D': '記載曾發生', 'DC': '位置在公設或屋外', 'S': '用語疑似或不明確'}; full = not ROAD_ONLY
             regh = f'''<h2>實價登錄備註（{len(reg)} 筆交易）</h2><p class="mu8">備註是申報人填寫的內容，不是政府查證過的事實，也不是法律上的凶宅認定。{"門牌、樓層、金額與方式用語不顯示，以 ○ 代替。" if ROAD_ONLY else "自殺方式的用語不顯示。"}</p>
 <div class="tb8"><table><thead><tr><th>{"交易年月" if ROAD_ONLY else "交易日期"}</th><th>類別</th><th>建物型態</th>{"<th>移轉層次</th><th>總價</th>" if full else ""}<th>備註</th></tr></thead><tbody>{''.join(f'''<tr><td class="num">{E(x["trade_date"])}</td><td>{ {"sale": "買賣", "rent": "租賃"}[x["kind"]]}</td><td>{E(x["building_type"] or "—")}</td>{f"<td>{E(x['floor'] or '—')}／{E(x['total_floors'] or '—')}</td><td class='num'>{fmt(x['price']) if x.get('price') else '—'}</td>" if full else ""}<td>{E(x["note"])}<small>{WL[x["wording"]]}・{E(x["season"])} 季檔</small></td></tr>''' for x in reg)}</tbody></table></div>'''
-        corr = CORR.get(eid, []); corrh = ('<h2>更正紀錄</h2><ul class="cr8">' + ''.join(f'<li><time>{E(x["date"])}</time>{E(x["action"])}<small>{E(x["reason"])}</small></li>' for x in corr) + '</ul>') if corr else ''
+        corr = CORR.get(eid, []); corrh = ('<h2>更正紀錄</h2><ul class="cr8">' + ''.join(f'<li><time>{E(x["date"])}</time>{E(x["action"])}{f"<small>{E(x['reason'])}</small>" if x["reason"] else ""}</li>' for x in corr) + '</ul>') if corr else ''
         relh = ''
         if e.get('related_ids') and any(r in EVENTS for r in e['related_ids']):
             relh = '<h2>相關紀錄</h2><p class="mu8">只表示位置相同或相近，不代表是同一起事故。</p><ul class="cr8">' + ''.join(f'<li><time>{E(EVENTS[r]["event_date"] or "")}</time><a href="{rel(path, "event/" + r + "/")}">{E(EVENTS[r]["public_location_label"])}</a></li>' for r in e['related_ids'] if r in EVENTS) + '</ul>'
@@ -504,9 +504,36 @@ def build_home():
           {'@context': 'https://schema.org', '@type': 'Organization', 'name': B.BRAND, 'alternateName': B.BRAND_EN, 'url': B.BASE_URL, 'slogan': B.SLOGAN, 'description': B.MISSION, 'logo': B.BASE_URL + 'assets/favicon.svg', 'parentOrganization': {'@type': 'Organization', 'name': B.PARENT_BRAND, 'alternateName': PARENT['brand_name'], 'url': B.MAIN}}]
     B.page(path, B.layout(path, V.SEO_TITLE_V7, B.SEO_DESC, body, scripts=['assets/search8.js', 'assets/map8.js', 'assets/ws8.js'], jsonld=ld, main_cls='home8'))
 
-# ---------- 沿用頁面的文字修正 ----------
+# ---------- 更新與更正紀錄 ----------
 UP_DATE = '2026-12-30'
-UP_V8 = (UP_DATE, 'V8.0 預覽版：以地圖為入口的新版面', '依業主 2026-12-30 提供的 V8 規格改版，先放在預覽站，正式站仍為 V7。首頁改為標題、搜尋與三欄地圖工作台（縣市與行政區列表、地圖、區域摘要），手機改為地圖加可拉起的底部面板；完整地圖可疊街道底圖、年份時間軸與 2.5D，沒有 WebGL 或圖磚載入不了時，行政區地圖、搜尋與紀錄照常使用。歷史事件改用精簡索引，先列位置、類型與查證等級，展開才讀摘要與來源；統計圖表預設只算事故（件），交易揭露（戶）分開看；司法研究可依爭點、法院與年份查詢，當事人主張與法院認定分區。實價登錄備註的紀錄改成只顯示到路段，不顯示門牌、樓層與金額。收錄的資料筆數沒有變動。')
+UP_V8 = (UP_DATE, 'V8.0 預覽版：以地圖為入口的新版面', '依業主 2026-12-30 提供的 V8 規格改版，先放在預覽站，正式站仍為 V7。首頁改為標題、搜尋與三欄地圖工作台（縣市與行政區列表、地圖、區域摘要），手機改為地圖加可拉起的底部面板；完整地圖可疊街道底圖、年份時間軸與 2.5D，沒有 WebGL 或圖磚載入不了時，行政區地圖、搜尋與紀錄照常使用。歷史事件改用精簡索引，先列位置、類型與查證等級，展開才讀摘要與來源；統計圖表預設只算事故（件），交易揭露（戶）分開看；司法研究可依爭點、法院與年份查詢，當事人主張與法院認定分區。實價登錄備註的紀錄改成只顯示到路段，不顯示門牌、樓層與金額；更正紀錄只寫改了哪些欄位，不再列出查證過程裡涉及當事人的內容。收錄的資料筆數沒有變動。')
+UP_OLD = [('2026-12-22', 'V7.0 改版上線', '業主同意後由預覽版切換為正式站，原有網址全部保留。首頁改為搜尋與台灣地圖，統計中心分成四個頁籤。資料與統計口徑沒有變動。'), ('2026-12-21', 'V6.0 預覽版', '品牌名稱統一為凶宅研究所，網址不變；地圖新增街道、深色、年份時間軸與 2.5D，底圖載入不了時自動退回。資料與統計口徑沒有變動。'),
+          ('2026-12-14', 'V4.0 預覽版', '事故紀錄、實價登錄揭露與司法研究分開統計；實價登錄改為同戶別分組；司法研究第一批上線。')]
+def build_updates8():
+    """每天新增多少、改了什麼、撤下什麼。每日更新只列標題與數字；查證過程的工作筆記不公開。"""
+    path = 'updates/'; C_ = V.V4['corrections']; up = V.load_up(); ver = re.compile(r'^V\d|^正式上線'); daily = [(d, t, x if len(x) < 200 and not re.search('搜尋|查證|補齊', t) else '') for d, t, x in up if not ver.match(t)]; rel_ = [UP_V8] + UP_OLD + [(d, t, x) for d, t, x in up if ver.match(t)]
+    day = {}
+    for r in V.V4['runs']: k = day.setdefault(r['date'], dict(n=0, add=0, rev=None, ver='', bad=0)); k['n'] += 1; k['add'] += r['added'] or 0; k['bad'] += r['status'] != 'success'; k['ver'] = r.get('version') or k['ver']; k['rev'] = k['rev'] if r['reviewed'] is None else (k['rev'] or 0) + r['reviewed']
+    month = AS_OF[:7]; wd = sum(1 for c in C_ if c['action'] == '撤下'); safe = ROAD_ONLY
+    if safe:
+        for c in C_: assert set(c) == {'date', 'event_id', 'label', 'action', 'reason'} and len(c['reason']) < 30, c      # 只接受公開版的更正紀錄（pipeline/log_public.py）
+    kp = [('資料整理日期', AS_OF, '', '每天下午更新一次'), ('本月新增', fmt(V.V4['added_by_month'].get(month, 0)), '筆', '依作業紀錄'), ('更正與補充', fmt(len(C_) - wd), '次', '改日期、位置、類型或補來源'), ('撤下', fmt(wd), '筆', '不符合收錄條件或重複')]
+    link = lambda c: f'<a href="{rel(path, "event/" + c["event_id"] + "/")}">{E(c["label"])}</a>' if c['event_id'] in EVENTS else E(c['label'])
+    rows = ''.join(f'<tr><td class="num">{E(c["date"])}</td><td>{link(c)}</td><td>{E(c["action"])}{f"<small class=bl>{E(c['reason'])}</small>" if c["reason"] else ""}</td></tr>' for c in list(reversed(C_))[:100])
+    csv = '\ufeff' + '\n'.join(','.join('"' + str(x).replace('"', '""') + '"' for x in r) for r in [('日期', '紀錄編號', '紀錄', '處理', '原因')] + [(c['date'], c['event_id'], c['label'], c['action'], c['reason']) for c in reversed(C_)])
+    if safe: (OUT / 'data' / 'corrections.csv').write_text(csv, encoding='utf-8')
+    dl = f'<a class="lk" href="{rel(path, "data/corrections.csv")}" download>{ic("download", "ic sm")}全部 {fmt(len(C_))} 筆 CSV</a>' if safe else ''
+    li = lambda xs: ''.join(f'<li><time>{d}</time><div><b>{E(t)}</b>{f"<p>{x}</p>" if x else ""}</div></li>' for d, t, x in xs)
+    body = f'''<div class="w8 pg8"><div class="hd8"><div><h1>更新與更正紀錄</h1><p>每天新增了多少、改了哪些、撤下了哪些，都記在這裡。每天都會搜尋，不代表每天都有新事件；搜尋過也不代表資料完整。</p></div><p class="rv8">更正紀錄只寫改了哪些欄位。查證過程裡涉及當事人的內容、還沒收錄的線索，都不公開。</p></div>
+<div class="kp8 f">{''.join(f'<div class="c"><span>{t}</span><b>{v}{f"<small>{u}</small>" if u else ""}</b><em>{d}</em></div>' for t, v, u, d in kp)}</div>
+<div class="s8 g8"><section class="p8" aria-labelledby="h-d"><div class="ph"><h2 id="h-d">每日資料更新</h2></div><ol class="ud8 sc" tabindex="0" aria-label="每日資料更新，可以捲動">{li(daily)}</ol></section>
+<section class="p8" aria-labelledby="h-n"><div class="ph"><div><h2 id="h-n">作業數字</h2><p>「—」是當天沒有記錄，不推估</p></div></div><div class="tb8 sc"><table><thead><tr><th>日期</th><th class="n">作業次數</th><th class="n">開啟核對</th><th class="n">新增（筆）</th><th>當天最後的版本</th></tr></thead><tbody>{''.join(f'<tr><td class="num">{d}</td><td class="n">{k["n"]}</td><td class="n">{fmt(k["rev"])}</td><td class="n">{fmt(k["add"])}</td><td><code>{E(k["ver"] or "—")}</code>{"（有失敗）" if k["bad"] else ""}</td></tr>' for d, k in sorted(day.items(), reverse=True))}</tbody></table></div></section></div>
+<section class="s8"><div class="ph8"><h2>更正與撤下</h2>{dl}</div><div class="tb8 sc"><table><thead><tr><th>日期</th><th>紀錄</th><th>處理</th></tr></thead><tbody>{rows}</tbody></table></div><p class="mu8 af">這裡列最近 100 筆。發現錯誤、有隱私疑慮或希望下架，請到<a href="{rel(path, "report/")}">資料更正及通報</a>；可能涉及隱私的會先下架再查證。</p></section>
+<div class="s8 g8"><section class="p8" aria-labelledby="h-r"><div class="ph"><h2 id="h-r">網站版本</h2></div><ol class="ud8">{li(rel_)}</ol></section>
+<section class="p8" aria-labelledby="h-f"><div class="ph"><h2 id="h-f">多久更新一次</h2></div><div class="tb8"><table><thead><tr><th>工作</th><th>頻率</th></tr></thead><tbody><tr><td>新聞搜尋與逐案查證</td><td>每天一次</td></tr><tr><td>消防署災情公告</td><td>每天檢查，審核後才公開</td></tr><tr><td>消防署火災開放資料</td><td>每週檢查有沒有新年度</td></tr><tr><td>實價登錄季檔</td><td>每季人工判讀（目前到 115S3）</td></tr></tbody></table></div><p class="ft">自動程式只負責找資料；每一筆都要有來源、通過隱私檢查才會公開。</p></section></div></div>'''
+    B.page(path, B.layout(path, '更新與更正紀錄', f'{B.BRAND}每天新增、更正與撤下的紀錄，資料整理到 {AS_OF}。', body, crumbs=[(path, '更新與更正紀錄')]))
+
+# ---------- 沿用頁面的文字修正 ----------
 def sub(path, old, new, n=1):
     h = B.PAGES[path]; assert old in h, f'{path}: 找不到要替換的文字：{old[:44]}'; B.PAGES[path] = h.replace(old, new) if n == 0 else h.replace(old, new, n)
 def patch8():
@@ -517,13 +544,6 @@ def patch8():
     sub('methodology/', '<td>新竹市較完整，其他縣市逐步補充</td>', '<td>22 縣市從 1990 年起逐年搜尋過，仍會有缺漏</td>'); sub('methodology/', '<td>2010 起（逐案）</td>', f'<td>{y0} 起（逐案）</td>')
     sub('methodology/', '<td>不得繞過驗證機制</td><td>尚未啟用</td>', f'<td>不得繞過驗證機制</td><td>人工檢索 {jn} 件（研究初稿）</td>')
     h = B.PAGES['methodology/']; h, a = re.subn(r'<th class="n">司法</th>', '', h); h, b = re.subn(r'<td class="n">0</td><td>(\d{4}|—)／', r'<td>\1／', h); assert a == 22 and b == 368, (a, b); B.PAGES['methodology/'] = h   # 裁判不和行政區比對，拿掉永遠是 0 的欄位
-    # 更正紀錄超過兩千筆：頁面只列最近 100 筆，完整清單另存 CSV
-    h = B.PAGES['updates/']; i = h.index('公開更正紀錄（'); a = h.index('<tbody>', i) + 7; b = h.index('</tbody>', a); rows = re.findall(r'<tr>.*?</tr>', h[a:b], re.S); n = len(V.V4['corrections']); assert len(rows) == n
-    csv = '\ufeff' + '\n'.join(','.join('"' + str(x).replace('"', '""') + '"' for x in r) for r in [('日期', '紀錄', '處理', '原因')] + [(c['date'], c['label'], c['action'], c['reason']) for c in reversed(V.V4['corrections'])])
-    (OUT / 'data' / 'corrections.csv').write_text(csv, encoding='utf-8')
-    B.PAGES['updates/'] = h[:a] + ''.join(rows[:100]) + h[b:]
-    sub('updates/', f'公開更正紀錄（{n}）</h2>', f'公開更正紀錄（{fmt(n)}）</h2><p class="mu8">這裡列最近 100 筆；<a href="{rel("updates/", "data/corrections.csv")}" download>下載全部 {fmt(n)} 筆 CSV</a>。</p>')
-    sub('updates/', '<ol style="list-style:none;padding:0;display:grid;gap:12px">', f'<ol style="list-style:none;padding:0;display:grid;gap:12px"><li class="card"><p class="eyebrow" style="margin:0">{UP_V8[0]}</p><h3 style="font-size:19px;margin:4px 0">{UP_V8[1]}</h3><p style="margin:0">{UP_V8[2]}</p></li>')
     sub('disclosures/', '<h3 style="margin-top:0">申報人填寫的備註</h3>', '<h2 style="margin-top:0;font-size:18px">申報人填寫的備註</h2>'); sub('disclosures/', '<h3 style="margin-top:0">官方已確認的事實</h3>', '<h2 style="margin-top:0;font-size:18px">官方已確認的事實</h2>'); sub('disclosures/', '<h3 style="margin-top:0">法律上的凶宅認定</h3>', '<h2 style="margin-top:0;font-size:18px">法律上的凶宅認定</h2>')
     if not ROAD_ONLY: return
     # 實價登錄備註只公開到路段：政策、方法、關於、交易揭露與知識文章的說法一起改
@@ -556,7 +576,7 @@ def write_all(only=None):
         # 沿用 V7 的內容頁（文字、表格、計算都不變），套 V8 版型；events、statistics 先照 V7 產生，讓 V7 的口徑修正照跑，再由 V8 覆寫
         B.build_cities(); B.build_events(); B.build_stats(); B.build_guide(); B.build_methodology(); B.build_misc(); B.build_policy(); B.build_404()
         rm0 = B.RM; B.RM = V.RM / 'audit' / 'v8'; B.build_research(); B.RM = rm0   # 資料品質報告讀 V8 的稽核結果（建置腳本會先產生）
-        V.build_disclosures(); V.build_checklist(); V.build_articles(); V.build_about(); V.build_updates(); V.patch_pages(); patch8(); build_stats(); build_cities()
+        V.build_disclosures(); V.build_checklist(); V.build_articles(); V.build_about(); build_updates8(); V.patch_pages(); patch8(); build_stats(); build_cities()
     build_home(); build_map(); build_events(); build_event_pages(); build_tombstones(); build_legal()
     a = OUT / 'assets'; old = prev_gen(a, list(ASSETS)); keep = {'data', 'geo', 'og.jpg'}
     for p in OUT.iterdir():
