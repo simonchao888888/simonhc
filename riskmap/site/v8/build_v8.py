@@ -583,6 +583,9 @@ def write_all(only=None):
         rm0 = B.RM; B.RM = V.RM / 'audit' / 'v8'; B.build_research(); B.RM = rm0   # 資料品質報告讀 V8 的稽核結果（建置腳本會先產生）
         V.build_disclosures(); V.build_checklist(); V.build_articles(); V.build_about(); build_updates8(); V.patch_pages(); patch8(); build_stats(); build_cities()
     build_home(); build_map(); build_events(); build_event_pages(); build_tombstones(); build_legal()
+    # 沿用 V7 產生器時會順便登記它的舊程式；沒有任何一頁用到的就不輸出
+    used = {x for h in B.PAGES.values() for x in re.findall(r'assets/((?:vendor/)?[\w.-]+?\.[0-9a-f]{10}\.\w+)', h)}
+    for f in [f for f in ASSETS if re.search(r'\.[0-9a-f]{10}\.\w+$', f) and f not in used]: del ASSETS[f]
     a = OUT / 'assets'; old = prev_gen(a, list(ASSETS)); keep = {'data', 'geo', 'og.jpg'}
     for p in OUT.iterdir():
         if p.name in keep: continue

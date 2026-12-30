@@ -80,7 +80,7 @@
       const g = await engine(); if (my !== token) return; g.show(true); if (L.ext) { g.theme(dark); swap(g); g.extrude(true); }
       if (L.base !== 'none') { await g.base(L.bm, dark); if (my !== token) return; msg(''); $('bmMsg').textContent = '街道底圖已載入，出處在地圖右下角。'; } else { await g.base(null, dark); if (my !== token) return; msg(''); }
       swap(g); if (!L.ext) g.extrude(false); X.render(undefined, true);
-    } catch (e) { if (my !== token) return; const w = X.glError = String(e && e.message); console.warn('street map', w); if (!L.ext || !gl) off(); msg(w === 'webgl' ? '這個瀏覽器不支援街道底圖，已改用行政區分色。' : '街道底圖載入不了，已改用行政區分色。', true); X.render(undefined, true); }
+    } catch (e) { if (my !== token) return; const w = X.glError = String(e && e.message); console.warn('street map', w); const nm = L.base === 'none' ? '2.5D 立體圖' : '街道底圖'; if (!L.ext || !gl) { off(); X.lgMore = null; } msg(w === 'webgl' ? `這個瀏覽器不支援${nm}，已改用行政區分色。` : nm + '載入不了，已改用行政區分色。', true); X.render(undefined, true); }
   }
   const swap = g => { host.classList.add('gl'); if (!live) { live = true; map.attach(g); } g.resize(); };
   host.addEventListener('click', e => { if (e.target.closest('#glRe2')) layers(); else if (e.target.closest('#glX')) $('glN').hidden = true; }); $('lp').addEventListener('click', e => { if (e.target.closest('#glRe')) layers(); });

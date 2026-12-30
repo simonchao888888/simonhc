@@ -16,7 +16,7 @@
   RM.Map8 = function (host, A, opt) {
     const svg = host.querySelector('.m8'), gg = svg.querySelector('.gg'), gr = svg.querySelector('.gr'), ct = svg.querySelector('.ct'), tg = svg.querySelector('.tg'), ov = svg.querySelector('.ov'), hint = host.querySelector('.hn8'), sc = host.querySelector('.sc8');
     const on = {}, M = {}, cp = {}, small = () => W < 460;
-    let W = 1, H = 1, V = { x: 800, y: 990, k: .46 }, st = { city: null, town: null, val: { c: {}, t: {} } }, raf = 0, an = 0, T = {}, geo = null, mv = false, engaged = false, hov = null, tip = null, base = null, pad = { t: 14, r: 14, b: 14, l: 14 };
+    let W = 1, H = 1, V = { x: 800, y: 990, k: .46 }, st = { city: null, town: null, val: { c: {}, t: {} } }, raf = 0, an = 0, T = {}, geo = null, mv = false, engaged = false, hov = null, tip = null, base = null, own = false, pad = { t: 14, r: 14, b: 14, l: 14 };
     const emit = (t, ...a) => on[t] && on[t](...a), sx = x => (x - V.x) * V.k + W / 2, sy = y => (y - V.y) * V.k + H / 2, at = (x, y, n) => base && base.tilt() ? base.project(x, y, n) : [sx(x), sy(y)];
     ct.querySelectorAll('path').forEach(p => cp[p.dataset.c] = p);
     ov.querySelectorAll('.mk').forEach(g => { M[g.dataset.c] = { g, l: g.querySelector('.ln') || el('path', { class: 'ln' }, g), c: g.querySelector('.mb'), t: g.querySelector('.ml') }; });
@@ -35,10 +35,10 @@
         V = { k, x: a.x + (v.x - a.x) * s, y: a.y + (v.y - a.y) * s }; if (p === 1) { V = v; mv = false; svg.classList.remove('mv'); } paint(); if (p < 1) an = requestAnimationFrame(step); else emit('move', true); };
       an = requestAnimationFrame(step);
     }
-    const zoom = (f, px = W / 2, py = H / 2, ms = 0) => { const v = { k: V.k * f }; lim(Object.assign(v, { x: 0, y: 0 })); const k = v.k, ux = (px - W / 2) / V.k + V.x, uy = (py - H / 2) / V.k + V.y; go({ k, x: ux - (px - W / 2) / k, y: uy - (py - H / 2) / k }, ms); };
-    const pan = (dx, dy) => go({ k: V.k, x: V.x - dx / V.k, y: V.y - dy / V.k });
+    const zoom = (f, px = W / 2, py = H / 2, ms = 0) => { own = true; const v = { k: V.k * f }; lim(Object.assign(v, { x: 0, y: 0 })); const k = v.k, ux = (px - W / 2) / V.k + V.x, uy = (py - H / 2) / V.k + V.y; go({ k, x: ux - (px - W / 2) / k, y: uy - (py - H / 2) / k }, ms); };
+    const pan = (dx, dy) => { own = true; go({ k: V.k, x: V.x - dx / V.k, y: V.y - dy / V.k }); };
     const NB = () => W < 600 ? [600, 433, 1204, 1549] : [394, 433, 1204, 1549], boxOf = () => st.town && geo && geo.c === st.city && geo.tb[st.town] ? geo.tb[st.town] : st.city ? A.c[st.city].b : NB();
-    const fit = ms => go(view(boxOf(), st.town ? .62 : 1, st.town ? 46 : 60), ms);
+    const fit = ms => { own = false; go(view(boxOf(), st.town ? .62 : 1, st.town ? 46 : 60), ms); };
     // ---- 畫面 ----
     const req = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; paint(); }); };
     function paint() {
@@ -80,7 +80,7 @@
       L.sort((a, b) => b.s - a.s).forEach(o => {
         const w = o.nm.length * 12 + 6, wn = String(RM.fmt(o.n)).length * 7 + 4; if (o.r < (nat ? 0 : 7) && o.c !== st.town) return;
         const two = o.r > 15 && !st.nocount; let b = [o.x - Math.max(w, wn) / 2, o.y - (two ? 14 : 7), o.x + Math.max(w, wn) / 2, o.y + (two ? 15 : 8)], t2 = two; if (hit(b)) { if (!two) return; b = [o.x - w / 2, o.y - 7, o.x + w / 2, o.y + 8]; t2 = false; if (hit(b)) return; }
-        if ((b[0] < 2 || b[2] > W - 2) && o.c !== st.town) return;   // 會被地圖邊緣切到的標籤不畫
+        if ((b[0] < 2 || b[2] > W - 2 || b[1] < 2 || b[3] > H - 2) && o.c !== st.town) return;   // 會被地圖邊緣切到的標籤不畫
         box.push(b); const t = el('text', { class: 'tl z' + (cls ? cls(o.n) : 0) + (o.r * 2 < w - 4 ? ' sm' : ''), x: o.x.toFixed(1), y: (o.y + (t2 ? -1.5 : 4)).toFixed(1) }, tl); t.textContent = o.nm; if (t2) { const s = el('tspan', { x: o.x.toFixed(1), dy: 13 }, t); s.textContent = RM.fmt(o.n); }
       });
     }
@@ -117,17 +117,17 @@
     // ---- 操作 ----
     const say = t => { if (!hint) return; hint.textContent = t; hint.classList.add('on'); clearTimeout(say.t); say.t = setTimeout(() => hint.classList.remove('on'), 1100); };
     const rel = e => { const r = host.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }, ui = e => e.target.closest('button,a,input,select,label,.lg-8,.ws-s,.pp8,.tm8,.gn8,.gl8');
-    const Q = new Map(); let moved = 0, pin = null;
-    host.addEventListener('pointerdown', e => { if (ui(e) || base || e.button) return; Q.set(e.pointerId, rel(e)); moved = Q.size > 1 ? 99 : 0; pin = null; cancelAnimationFrame(an); if (mv) { mv = false; svg.classList.remove('mv'); } if (e.pointerType === 'mouse') { try { host.setPointerCapture(e.pointerId); } catch (x) { } } });
+    const Q = new Map(), onUI = new Set(); let moved = 0;   // onUI：手指按在縮放鈕、圖例上。單指時不動地圖，但第二指放下來就當成雙指操作
+    host.addEventListener('pointerdown', e => { const u = ui(e); if (base || e.button || (u && (e.pointerType !== 'touch' || e.target.closest('.ws-s,.pp8,.tm8')))) return; Q.set(e.pointerId, rel(e)); u ? onUI.add(e.pointerId) : onUI.delete(e.pointerId); moved = Q.size > 1 ? 99 : 0; cancelAnimationFrame(an); if (mv) { mv = false; svg.classList.remove('mv'); } if (e.pointerType === 'mouse') { try { host.setPointerCapture(e.pointerId); } catch (x) { } } });
     host.addEventListener('pointermove', e => {
       const q = Q.get(e.pointerId), p = rel(e);
       if (q) { const dx = p[0] - q[0], dy = p[1] - q[1];
-        if (Q.size === 1) { moved += Math.abs(dx) + Math.abs(dy); if (e.pointerType === 'mouse' || opt.free) { if (moved > 4) { host.classList.add('drag'); pan(dx, dy); } } else if (moved > 44) { moved = -1e6; say('用兩指移動或縮放地圖'); } }
+        if (Q.size === 1) { if (onUI.has(e.pointerId)) { Q.set(e.pointerId, p); return; } moved += Math.abs(dx) + Math.abs(dy); if (e.pointerType === 'mouse' || opt.free) { if (moved > 4) { host.classList.add('drag'); pan(dx, dy); } } else if (moved > 44) { moved = -1e6; say('用兩指移動或縮放地圖'); } }
         else if (Q.size === 2) { const o = [...Q].find(a => a[0] !== e.pointerId)[1], d0 = Math.hypot(q[0] - o[0], q[1] - o[1]), d1 = Math.hypot(p[0] - o[0], p[1] - o[1]), cx = (p[0] + o[0]) / 2, cy = (p[1] + o[1]) / 2; pan(dx / 2, dy / 2); if (d0 > 8) zoom(d1 / d0, cx, cy); }
         Q.set(e.pointerId, p); return; }
       if (e.pointerType === 'mouse' && !ui(e)) { const t = e.target.closest('[data-c],[data-t]'); over(t ? t.dataset.t || t.dataset.c : null, p); } else over(null);
     });
-    const up = e => { Q.delete(e.pointerId); if (!Q.size) { host.classList.remove('drag'); if (Math.abs(moved) > 4) emit('move', true); } }; host.addEventListener('pointerup', up); host.addEventListener('pointercancel', e => { moved = 99; up(e); });
+    const up = e => { Q.delete(e.pointerId); onUI.delete(e.pointerId); if (!Q.size) { host.classList.remove('drag'); if (Math.abs(moved) > 4) emit('move', true); } }; host.addEventListener('pointerup', up); host.addEventListener('pointercancel', e => { moved = 99; up(e); });
     host.addEventListener('pointerleave', () => { engaged = false; over(null); });
     // 兩指留給地圖：擋下瀏覽器自己的兩指捲動與整頁縮放（iOS 只靠 touch-action 擋不完整）；單指照常捲動頁面
     const two = e => { if (!base && e.touches.length > 1 && !e.target.closest('.ws-s,.pp8')) e.preventDefault(); }; host.addEventListener('touchstart', two, { passive: false }); host.addEventListener('touchmove', two, { passive: false });
@@ -142,9 +142,9 @@
       if (!tip) { tip = D.createElement('div'); tip.className = 'tp8'; host.appendChild(tip); } if (tip.h !== h) tip.innerHTML = tip.h = h; tip.hidden = false; const w = tip.offsetWidth, hh_ = tip.offsetHeight; let x = p[0] + 16, y = p[1] + 14; if (x + w > W - 8) x = p[0] - w - 14; if (y + hh_ > H - 8) y = p[1] - hh_ - 12; tip.style.left = Math.max(6, x) + 'px'; tip.style.top = Math.max(6, y) + 'px';
     }
     function mark(code) { for (const c in cp) cp[c].classList.toggle('hv', c === code && !st.fill); for (const c in M) M[c].g.classList.toggle('hv', c === code); hh.setAttribute('d', geo && code && geo.e[code] && code !== st.town ? geo.e[code].getAttribute('d') : 'M0 0'); }
-    const size = () => { const w = host.clientWidth, h = host.clientHeight; if (!w || !h || (w === W && h === H)) return; const first = W === 1; W = w; H = h; if (first) { V = lim(view(boxOf())); paint(); } else if (!base) { fit(0); } };
+    const size = () => { const w = host.clientWidth, h = host.clientHeight; if (!w || !h || (w === W && h === H)) return; const first = W === 1; W = w; H = h; if (first) { V = lim(view(boxOf())); paint(); } else if (!base) own ? paint() : fit(0); };   // 尺寸變了：使用者自己移動過就保留他的位置與比例
     new ResizeObserver(size).observe(host); size();
-    const api = { on: (t, f) => (on[t] = f, api), show, fit, zoom: f => { if (base) return base.zoom(f); zoom(f, W / 2, H / 2, 220); }, view: () => Object.assign({}, V), setView: (v, ms) => go(v, ms), hover: c => mark(c), pick: c => emit('pick', c), refresh: () => { shade(); req(); }, size: () => [W, H], bbox: boxOf, viewOf: view, geo: () => geo,
+    const api = { on: (t, f) => (on[t] = f, api), show, fit, zoom: f => { if (base) return base.zoom(f); zoom(f, W / 2, H / 2, 220); }, view: () => Object.assign({}, V), setView: (v, ms) => { own = true; go(v, ms); }, hover: c => mark(c), pick: c => emit('pick', c), refresh: () => { shade(); req(); }, size: () => [W, H], bbox: boxOf, viewOf: view, geo: () => geo,
       // 街道引擎（WebGL）接手時：向量圖只留標籤層，視角由街道引擎回報
       attach: b => { base = b; svg.classList.toggle('gl', !!b); gg.style.display = b ? 'none' : ''; over(null); if (b) { b.draw(st); b.go(V, 0); } req(); }, sync: v => { V = v; req(); }, moving: f => { mv = f; req(); }, over, state: () => st, unit: (x, y) => [sx(x), sy(y)] };
     return api;

@@ -109,11 +109,12 @@
   X.sheet = s => { sh = s; const m = mobile(), o = s !== 'peek'; if (m && pk.offsetHeight) { PEEK = pk.offsetHeight + 1; box.style.setProperty('--sh0', PEEK + 'px'); } sheet.classList.toggle('up', o); sheet.style.setProperty('--sh', hOf(s) + 'px'); pk.setAttribute('aria-expanded', o); inside.forEach(x => x.inert = m && !o); };
   const T3 = $('wsT3'), tab = X.setTab = t => { sheet.dataset.tab = t === 'rec' ? 'list' : t; $('wsT1').setAttribute('aria-selected', t === 'list'); $('wsT2').setAttribute('aria-selected', t === 'sum'); T3 && T3.setAttribute('aria-selected', t === 'rec'); if (T3 && t !== 'sum' && X.tab !== t) { X.tab = t; root.dataset.lt = t; t === 'rec' ? X.rec() : list(); } };
   $('wsT1').addEventListener('click', () => tab('list')); $('wsT2').addEventListener('click', () => tab('sum')); T3 && T3.addEventListener('click', () => tab('rec'));
-  let dg = null; pk.addEventListener('pointerdown', e => { dg = { y: e.clientY, h: sheet.offsetHeight, t: e.timeStamp, m: 0 }; pk.setPointerCapture(e.pointerId); });
+  let dg = null; pk.addEventListener('pointerdown', e => { pk._skip = false; dg = { y: e.clientY, h: sheet.offsetHeight, t: e.timeStamp, m: 0 }; pk.setPointerCapture(e.pointerId); });
   pk.addEventListener('pointermove', e => { if (!dg) return; const dy = dg.y - e.clientY; dg.m = Math.max(dg.m, Math.abs(dy)); if (dg.m > 5) { sheet.classList.add('drag'); sheet.style.setProperty('--sh', Math.max(PEEK, Math.min(hOf('full'), dg.h + dy)) + 'px'); } });
-  const end = e => { if (!dg) return; const d = dg; dg = null; sheet.classList.remove('drag'); if (d.m <= 5) return; pk._skip = true; setTimeout(() => pk._skip = false, 60); const h = d.h + d.y - e.clientY, v = (d.y - e.clientY) / Math.max(1, e.timeStamp - d.t), st = FULL ? ['peek', 'half', 'full'] : ['peek', 'full']; let i = st.reduce((b, s, j) => Math.abs(hOf(s) - h) < Math.abs(hOf(st[b]) - h) ? j : b, 0); if (Math.abs(v) > .5) i = Math.max(0, Math.min(st.length - 1, st.indexOf(sh) + Math.sign(v))); X.sheet(st[i]); };
+  const end = e => { if (!dg) return; const d = dg; dg = null; sheet.classList.remove('drag'); if (d.m <= 5) return; pk._skip = true; const h = d.h + d.y - e.clientY, v = (d.y - e.clientY) / Math.max(1, e.timeStamp - d.t), st = FULL ? ['peek', 'half', 'full'] : ['peek', 'full']; let i = st.reduce((b, s, j) => Math.abs(hOf(s) - h) < Math.abs(hOf(st[b]) - h) ? j : b, 0); if (Math.abs(v) > .5) i = Math.max(0, Math.min(st.length - 1, st.indexOf(sh) + Math.sign(v))); X.sheet(st[i]); };
   pk.addEventListener('pointerup', end); pk.addEventListener('pointercancel', end);
-  pk.addEventListener('click', () => { if (pk._skip) return; if (sh === 'peek') { tab(S.town ? 'sum' : X.tab || 'list'); X.sheet(FULL ? 'half' : 'full'); } else X.sheet('peek'); });
+  pk.addEventListener('click', () => { if (pk._skip) { pk._skip = false; return; }   // 拖曳放開後跟著來的那一下點擊不算（慢的手機會晚很多才送來，所以不用計時判斷）
+    if (sh === 'peek') { tab(S.town ? 'sum' : X.tab || 'list'); X.sheet(FULL ? 'half' : 'full'); } else X.sheet('peek'); });
   let lastM = mobile(); addEventListener('resize', () => { if (mobile() !== lastM) { lastM = mobile(); } X.sheet(sh); });
   X.sheet('peek');
 

@@ -40,7 +40,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with: { name: site, path: public/risk-map-preview }
       - run: |
-          mkdir -p shots; sudo safaridriver --enable; (node riskmap/tests/v8_serve.cjs public 8765 > serve.log 2>&1 &); sleep 2
+          set +e +o pipefail; mkdir -p shots; sudo safaridriver --enable; (node riskmap/tests/v8_serve.cjs public 8765 > serve.log 2>&1 &); sleep 2
           node riskmap/tests/v8_safari.mjs "$BASE" shots 2>&1 | tee shots/safari-log.txt; exit ${PIPESTATUS[0]}
       - if: always()
         uses: actions/upload-artifact@v4
@@ -61,6 +61,7 @@ jobs:
       - name: iPhone 模擬器：用系統觸控測手勢
         timeout-minutes: 28
         run: |
+          set +e +o pipefail   # 測試沒過也要把截圖和紀錄帶出來
           lim() { perl -e 'alarm shift; exec @ARGV' "$@"; }   # 超過秒數就結束（macOS 沒有 timeout 指令）
           mkdir -p shots /tmp/v8ios; (PROBE=1 node riskmap/tests/v8_serve.cjs public 8765 > serve2.log 2>&1 &); xcodebuild -version; uname -m
           curl -sL --retry 3 --max-time 120 -o /tmp/xg.zip https://github.com/yonaskolb/XcodeGen/releases/latest/download/xcodegen.zip && unzip -q /tmp/xg.zip -d /tmp/xg; XG=$(find /tmp/xg -type f -name xcodegen | head -1); chmod +x "$XG"; cd riskmap/tests/ios && lim 60 "$XG" generate || exit 1   # 不用 brew：Intel 主機沒有現成的套件，會從原始碼編譯二十幾分鐘
