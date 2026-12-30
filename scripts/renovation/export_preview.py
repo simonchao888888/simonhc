@@ -32,3 +32,9 @@ while need - done:
         d.write_text(x)
     else: shutil.copy(s, d)
 print(len(list(O.rglob('*.html'))), '頁', len(done), '個檔案')
+# 預覽頁只能讀自己帶的檔案：圖片若還連到外站，高解析螢幕上會是空白，所以直接擋下來
+bad = {(str(p.relative_to(O)), u) for p in O.rglob('*.html') for tag in re.findall(r'<(?:img|source)\b[^>]*>', p.read_text()) for u in re.findall(r'https?://[^\s"\',]+', tag)}
+assert not bad, f'圖片連到外站：{sorted(bad)[:5]}'
+# 程式裡也不可以寫死正式站的圖片路徑，不然按了才載入的照片會是空白
+hard = [p.name for p in O.rglob('*.js') if '/renovation/photos/' in p.read_text()]
+assert not hard, f'程式寫死圖片路徑：{hard}'

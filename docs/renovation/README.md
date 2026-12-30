@@ -22,6 +22,7 @@
 
 ## 檔案
 - 案例頁版型：`src/lib/reno-case.mjs`，正式頁和後台預覽共用。試算公式：`src/lib/reno-calc.mjs`；健檢題目與規則：`src/lib/reno-check.mjs`。樣式：`reno.css`（共用與工具頁）、`reno-mod.css`（模組與案例）、`reno-admin.css`（後台）。
+- 匯入案例檔：後台「案例」可以選一個 `.json`（`{type:"reno-case", case:{…}, photos:[{kind,room,alt,data(base64 JPEG)}]}`），只會建立草稿；公開前確認、佐證、公開狀態一律不匯入，要 Simon 本人勾。案例檔含原始照片，不可放進 repo。
 - 後台程式：`src/scripts/reno/admin.js`、`adm-kit.js`、`adm-photo.js`、`adm-cases.js`、`adm-site.js`。
 - 服務端：`finance-lab/worker/src/renovation.js`（諮詢、名單、案例）、`renovation-content.js`（照片、筆記、屋主的話、設定、公開內容）。收件開關 `RENOVATION_LEADS`，保存期 `RENOVATION_RETENTION_MONTHS`（要和 `privacy.retention_months`、個資告知一致）。
 - `site.json` 的 `service` 是服務條件的預設寫法，後台「網站設定」有填就用後台的；`line_id` 同樣以後台為主。`events` 是匿名事件開關：只送事件名稱和來源分類，不送任何回答或金額。

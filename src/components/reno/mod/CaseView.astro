@@ -1,11 +1,11 @@
 ---
-// 案例卡：大圖加一張改造前小圖；下面三個鈕切換前、中、後，再按一次看下一張。沒有 JavaScript 時點圖進案例頁
-import { url, caseNums, soft, img } from '../../../lib/renovation'; import { mainPair, altOf, KIND } from '../../../lib/reno-case.mjs';
-const { c, h: H = 'h3' } = Astro.props as any, m = mainPair(c) as any, n = caseNums(c).slice(0, 3), href = url(`projects/${c.slug}/`), K = KIND as any;
-const of = (k: string) => { const L = c.photos.filter((p: any) => p.kind === k && !p.empty), f = m[k]; return f ? [f, ...L.filter((p: any) => p !== f)] : L; };
+// 案例卡：大圖加一張改造前小圖；三個鈕跳到前、中、後，左右箭頭或滑動一張一張看。沒有 JavaScript 時點圖進案例頁
+import { url, caseNums, soft, img } from '../../../lib/renovation'; import { heroPair, altOf, KIND } from '../../../lib/reno-case.mjs';
+const { c, h: H = 'h3' } = Astro.props as any, m = heroPair(c) as any, n = caseNums(c).slice(0, 3), href = url(`projects/${c.slug}/`), K = KIND as any;
+const of = (k: string) => { const L = c.photos.filter((p: any) => p.kind === k && !p.empty), f = [m.before, m.after].find((p: any) => p.kind === k); return f ? [f, ...L.filter((p: any) => p !== f)] : L; };
 const G = ['before', 'during', 'after'].map((k) => [k, of(k)] as [string, any[]]).filter(([, L]) => L.length);
 ---
-<article class="cv" data-cat={c.category}><a class="cv-p" href={href} tabindex="-1" aria-hidden="true"><img src={img(m.after, 1280)} srcset={`${img(m.after, 640)} 640w, ${img(m.after, 1280)} 1280w`} sizes="(max-width: 900px) 88vw, 620px" width={m.after.w} height={m.after.h} alt="" loading="lazy" /><b class="k k-after">完工後</b><span class="in"><img src={img(m.before, 640)} width={m.before.w} height={m.before.h} alt="" loading="lazy" /><i>改造前</i></span></a>
+<article class="cv" data-cat={c.category}><div class="cv-p"><a class="cv-a" href={href} tabindex="-1" aria-hidden="true"><img src={img(m.after, 1280)} srcset={`${img(m.after, 640)} 640w, ${img(m.after, 1280)} 1280w`} sizes="(max-width: 900px) 88vw, 620px" width={m.after.w} height={m.after.h} alt="" loading="lazy" /><b class="k k-after">完工後</b><span class="in"><img src={img(m.before, 640)} width={m.before.w} height={m.before.h} alt="" loading="lazy" /><i>{K[m.before.kind]}</i></span></a><button type="button" class="cv-n" data-d="-1" hidden aria-label="上一張照片">‹</button><button type="button" class="cv-n nx" data-d="1" hidden aria-label="下一張照片">›</button></div>
   <div class="cv-s" role="group" aria-label={`${c.title}的照片`}>{G.map(([k, L]) => <button type="button" data-k={k} aria-pressed={String(k === 'after')} data-l={JSON.stringify(L.map((p) => [p.id, altOf(p)]))}>{K[k]}<small>{L.length}</small></button>)}</div>
   <div class="cv-t"><H><a href={href}><Fragment set:html={soft(c.title)} /></a>{c.draft && <span class="dft">草稿</span>}</H><p>{[c.district, c.building_type, c.project_role].filter(Boolean).join('，') || c.goal}</p></div>
   {n.length > 0 && <dl class="tbk">{n.map(([k, v]: string[]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}<p class="sr" aria-live="polite"></p></article>

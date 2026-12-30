@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import S from '../data/renovation/site.json';
 import O from '../data/renovation/options.json';
 import M from '../data/renovation/modules.json';
-import { mainPair } from './reno-case.mjs';
+import { heroPair } from './reno-case.mjs';
 import { mergeHome } from './reno-home.mjs';
 export { soft, caseNums } from './reno-case.mjs';
 export const staging = process.env.RENO_STAGING === '1';
@@ -18,7 +18,7 @@ export const plans = (P.plans || T.plans || []) as any[], partners = (P.partners
 export const options = O as any;
 export const cases = [...X.cases, ...(P.cases || [])] as any[];
 /** 首頁最上面放哪一件：後台勾「放在首頁最上面」的，沒有就用最新的 */
-export const top = (cases.find((c) => c.featured) || cases[0]) as any, topPair = top && (mainPair(top) as any);
+export const top = (cases.find((c) => c.featured) || cases[0]) as any, topPair = top && (heroPair(top) as any);
 export const quotes = [...X.quotes, ...(P.quotes || [])] as any[];
 /** 照片網址：檔案由 sync_content.mjs 產生 */
 export const img = (p: any, w: number) => `/renovation/photos/${p.id}-${w}.webp`;
