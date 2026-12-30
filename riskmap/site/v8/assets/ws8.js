@@ -83,7 +83,9 @@
   X.list = list; X.render = (ms, keep) => { C = X.C = X.count(); draw(ms); if (!keep) X.tab === 'rec' ? X.rec() : list(); sum(); path(); X.url(); X.after && X.after(); };
 
   // ---- 狀態改變 ----
-  X.pick = (city, town, o = {}) => { S.city = city || null; S.town = town || null; if (llQ.value && !o.keepQ) llQ.value = ''; if (city && innerWidth >= 900 && narrow()) root.dataset.sum = '1'; if (mobile() && !o.stay) X.sheet('peek'); X.render(o.ms ?? 620); if (!o.keepQ) { ll.scrollTop = 0; const cur = ll.querySelector('[aria-current]'); if (cur) cur.scrollIntoView({ block: 'nearest' }); } };
+  X.pick = (city, town, o = {}) => { S.city = city || null; S.town = town || null; if (llQ.value && !o.keepQ) llQ.value = ''; if (city && innerWidth >= 900 && narrow()) root.dataset.sum = '1'; if (mobile() && !o.stay) X.sheet('peek'); X.render(o.ms ?? 620); if (!o.keepQ) { ll.scrollTop = 0; cur(); } };
+  // 列表捲到目前選的那一項。只捲列表自己：scrollIntoView 會連外層的底部面板一起捲，手機上收合的面板就看不到摘要
+  const cur = () => { const c = ll.querySelector('[aria-current]'); if (!c || ll.clientHeight < 60) return; const a = c.getBoundingClientRect(), b = ll.getBoundingClientRect(); if (a.bottom > b.bottom) ll.scrollTop += a.bottom - b.bottom + 8; else if (a.top < b.top) ll.scrollTop -= b.top - a.top + 8; };
   X.go = (slug, town, scroll) => { X.pick(bySlug[slug], town); if (scroll) { const r = root.getBoundingClientRect(); if (r.top < 0 || r.top > innerHeight * .45) root.scrollIntoView({ behavior: RM.reduced() ? 'auto' : 'smooth', block: 'start' }); $('wsM').focus({ preventScroll: true }); } };
   X.up = () => S.town ? X.pick(S.city) : S.city ? X.pick(null) : map.fit(400);
   X.mode = m => { S.mode = m; X.onmode && X.onmode(m); root.querySelectorAll('#wsMode [data-m]').forEach(b => { const o = b.dataset.m === m; b.setAttribute('aria-checked', o); b.tabIndex = o ? 0 : -1; }); if ($('wsModeS')) $('wsModeS').value = m === 'x' ? '' : m; X.render(); };
@@ -106,7 +108,7 @@
   // ---- 手機底部面板：收合、展開（完整地圖另有半開） ----
   const inside = [sheet.querySelector('.ws-tb'), $('wsL'), $('wsR')], box = $('wsB');
   function hOf(s) { return s === 'peek' ? PEEK : s === 'half' ? Math.round(box.clientHeight * .56) : box.clientHeight - (FULL ? 8 : 10); }
-  X.sheet = s => { sh = s; const m = mobile(), o = s !== 'peek'; if (m && pk.offsetHeight) { PEEK = pk.offsetHeight + 1; box.style.setProperty('--sh0', PEEK + 'px'); } sheet.classList.toggle('up', o); sheet.style.setProperty('--sh', hOf(s) + 'px'); pk.setAttribute('aria-expanded', o); inside.forEach(x => x.inert = m && !o); };
+  X.sheet = s => { sh = s; const m = mobile(), o = s !== 'peek'; if (m && pk.offsetHeight) { PEEK = pk.offsetHeight + 1; box.style.setProperty('--sh0', PEEK + 'px'); } sheet.classList.toggle('up', o); sheet.style.setProperty('--sh', hOf(s) + 'px'); pk.setAttribute('aria-expanded', o); inside.forEach(x => x.inert = m && !o); sheet.scrollTop = 0; if (m && o) setTimeout(cur, RM.reduced() ? 0 : 320); };
   const T3 = $('wsT3'), tab = X.setTab = t => { sheet.dataset.tab = t === 'rec' ? 'list' : t; $('wsT1').setAttribute('aria-selected', t === 'list'); $('wsT2').setAttribute('aria-selected', t === 'sum'); T3 && T3.setAttribute('aria-selected', t === 'rec'); if (T3 && t !== 'sum' && X.tab !== t) { X.tab = t; root.dataset.lt = t; t === 'rec' ? X.rec() : list(); } };
   $('wsT1').addEventListener('click', () => tab('list')); $('wsT2').addEventListener('click', () => tab('sum')); T3 && T3.addEventListener('click', () => tab('rec'));
   let dg = null; pk.addEventListener('pointerdown', e => { pk._skip = false; dg = { y: e.clientY, h: sheet.offsetHeight, t: e.timeStamp, m: 0 }; pk.setPointerCapture(e.pointerId); });

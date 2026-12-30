@@ -98,7 +98,7 @@
       if (st.fill) for (const c in cp) cp[c].setAttribute('class', st.city || st.all ? '' : 'z' + st.ccls(st.val.c[c] || 0));
       if (base) base.draw(st);
     }
-    let loading = null;
+    let loading = null, pend;   // pend：行政區界還沒讀到就要移過去的動畫時間，讀到後再移（之後的重畫不會把它蓋掉）
     function show(s, ms) {   // s：{ city, town, val:{c,t}, cls, ccls, dis, fill }；ms 有值就把畫面移過去
       const ch = s.city !== st.city; st = Object.assign({}, st, s); svg.classList.toggle('dis', !!st.dis); host.classList.toggle('dis', !!st.dis); svg.classList.toggle('in', !!st.city || !!st.all); svg.classList.toggle('al', !!st.all && !st.city); svg.classList.toggle('fl', !!st.fill && !st.city && !st.all); if (ch) over(null);
       if (!st.city && st.all) {
@@ -107,9 +107,9 @@
       }
       if (!st.city) { loading = null; geo = null; tg.textContent = ''; shade(); req(); if (ms !== undefined) fit(ms); return Promise.resolve(); }
       const c = st.city; if (ch || !geo || geo.c !== c) { geo = null; tg.textContent = ''; }
-      if (ms !== undefined && (ch || !st.town)) fit(ms);
+      if (ms !== undefined && (ch || !st.town || !geo)) fit(ms); if (ms !== undefined || ch) pend = !geo && st.town ? ms : undefined;
       if (geo) { shade(); req(); if (ms !== undefined && st.town) fit(ms); return Promise.resolve(); }
-      const my = loading = RM.geo(A.c[c].f).then(g => { if (loading !== my || st.city !== c) return; geo = build(c, g); shade(); req(); if (ms !== undefined && st.town) fit(ms); emit('geo', true); });
+      const my = loading = RM.geo(A.c[c].f).then(g => { if (loading !== my || st.city !== c) return; geo = build(c, g); shade(); req(); if (pend !== undefined && st.town) fit(pend); pend = undefined; emit('geo', true); });
       my.catch(() => { if (loading === my) emit('geo', false); }); return my.catch(() => { });
     }
     // 較細的全台輪廓：首屏畫完才讀，讀不到就維持原本的

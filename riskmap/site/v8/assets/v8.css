@@ -138,7 +138,7 @@ a{color:var(--brand)}[data-theme=dark] a{color:var(--brand)}
 .li8.z{color:var(--muted-2)}.li8.z b{font-weight:500;color:var(--muted-2)}
 .ll .em{padding:14px 8px;font-size:13.5px;color:var(--muted-2);line-height:1.6;margin:0}
 /* 地圖 */
-.ws-m{position:relative;overflow:hidden;background:var(--water);touch-action:pan-y;min-width:0;min-height:0}
+.ws-m{position:relative;overflow:hidden;overflow:clip;background:var(--water);touch-action:pan-y;min-width:0;min-height:0}
 .ws-m:focus-visible{outline-offset:-3px;border-radius:0}
 .m8{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-select:none;max-width:none}
 /* .co（海岸線）與 .cb（368 區上的縣市界）是 <use> 重畫同一組縣市路徑。各瀏覽器對 <use> 裡的選擇器比對方式不同，所以線色、線寬、填色都經過 --cs／--cw／--cf 往下傳 */
@@ -183,7 +183,7 @@ a{color:var(--brand)}[data-theme=dark] a{color:var(--brand)}
 .lg-8 b{display:block;color:var(--ink);font-weight:700;font-size:12.5px}
 .lg-8 .cl{display:flex;margin:4px 0 2px}.lg-8 .cl span{flex:1 0 auto;min-width:36px;padding:0;font:500 11px/1.2 var(--num);text-align:center;color:var(--muted-2)}.lg-8 .cl span{white-space:nowrap;letter-spacing:-.03em}.lg-8 .cl span+span{padding-left:0}.lg-8 .cl i{display:block;height:9px;min-width:46px;margin-right:0;margin-bottom:3px;border-right:1px solid var(--surface)}
 .lg-8 .cm{display:flex;align-items:center;gap:5px;font:500 11px/1.2 var(--num);margin-top:3px}.lg-8 .cm i{display:flex;border-radius:2px;overflow:hidden}.lg-8 .cm s{width:13px;height:8px}
-.sc8{position:absolute;right:12px;bottom:12px;z-index:4;font:500 11px/1 var(--num);color:var(--sea-ink);text-align:center;pointer-events:none}.sc8 i{display:block;height:5px;border:1.4px solid var(--sea-ink);border-top:0;margin-top:3px}
+.sc8{position:absolute;right:8px;bottom:8px;z-index:4;font:500 11px/1 var(--num);color:var(--sea-ink);text-align:center;pointer-events:none;padding:4px 6px 5px;border-radius:6px;background:color-mix(in srgb,var(--surface) 78%,transparent)}.sc8 i{display:block;height:5px;border:1.4px solid var(--sea-ink);border-top:0;margin-top:3px}
 .tp8{position:absolute;z-index:9;pointer-events:none;background:var(--surface);border:1px solid var(--border-2);border-radius:9px;box-shadow:var(--shadow-2);padding:8px 11px;font-size:13px;line-height:1.45;max-width:230px;color:var(--ink)}.tp8 b{display:block;font-size:14px}.tp8 em{font:700 14px/1.4 var(--num);font-style:normal}.tp8 small{display:block;color:var(--muted-2);font-size:12px}
 .hn8{position:absolute;inset:0;z-index:8;display:grid;place-items:center;background:rgba(16,37,34,.42);color:#fff;font-size:15px;font-weight:600;pointer-events:none;opacity:0;transition:opacity .2s;text-align:center;padding:0 24px}.hn8.on{opacity:1}
 .rt8{position:absolute;right:12px;top:146px;z-index:6;display:none;box-shadow:var(--shadow);border-radius:9px}.ws[data-sum="0"] .rt8{display:grid}
@@ -242,7 +242,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--brand);width:17px;heig
 .gn8{position:absolute;z-index:8;right:64px;top:12px;max-width:min(400px,calc(100% - 400px));display:flex;align-items:center;gap:10px;padding:8px 8px 8px 14px;border-radius:10px;background:var(--surface);border:1px solid var(--border-2);box-shadow:var(--shadow-2);font-size:13.5px;line-height:1.5}.gn8[hidden]{display:none}.gn8 .sp8{margin-right:8px;vertical-align:-3px;animation:sp8 1s linear infinite}@keyframes sp8{to{transform:rotate(360deg)}}.gn8 .b8{min-height:36px}.gn8 .ib8{border-color:transparent;width:36px;height:36px}
 .lx{display:block;margin-top:2px;font-size:11.5px}
 .ws-m .gl8{position:absolute;inset:0}.ws-m:not(.gl) .gl8{visibility:hidden}.gl8 .maplibregl-canvas{outline:none}.ws-m.gl .m8{pointer-events:none}.ws-m.gl .tl{fill:#183431;stroke:rgba(255,255,255,.88);stroke-width:3.2px}.ws-m.gd8.gl .tl{fill:#E9F3EE;stroke:rgba(12,29,27,.88)}
-.gd8 .lg-8{--z0:var(--ramp-d0);--z1:var(--ramp-d1);--z2:var(--ramp-d2);--z3:var(--ramp-d3);--z4:var(--ramp-d4);--z5:var(--ramp-d5)}.gd8 .sc8{color:#C6D6D0}.gd8 .sc8 i{border-color:#C6D6D0}.gd8 .maplibregl-ctrl-attrib.maplibregl-ctrl{background:rgba(16,37,34,.88)}.ws-m.gd8 .maplibregl-ctrl-attrib,.ws-m.gd8 .maplibregl-ctrl-attrib a{color:#C6D6D0}
+.gd8 .lg-8{--z0:var(--ramp-d0);--z1:var(--ramp-d1);--z2:var(--ramp-d2);--z3:var(--ramp-d3);--z4:var(--ramp-d4);--z5:var(--ramp-d5)}.gd8 .sc8{color:#C6D6D0;background:rgba(16,37,34,.78)}.gd8 .sc8 i{border-color:#C6D6D0}.gd8 .maplibregl-ctrl-attrib.maplibregl-ctrl{background:rgba(16,37,34,.88)}.ws-m.gd8 .maplibregl-ctrl-attrib,.ws-m.gd8 .maplibregl-ctrl-attrib a{color:#C6D6D0}
 .ws-m.gl .lg-8,.ws-m.gl .sc8,.ton .ws-m.gl .tm8{bottom:30px}.ws-m .maplibregl-ctrl-attrib{font-size:11px;background:color-mix(in srgb,var(--surface) 86%,transparent);color:var(--muted-2)}.ws-m .maplibregl-ctrl-attrib a{color:var(--muted-2)}.aw8{display:inline-block}.ws-m.near .in8{display:none}:is([data-theme=dark] .ws-m,.gd8) .maplibregl-ctrl-attrib-button{filter:invert(1)}
 @media (max-width:1240px){.ws.full .ws-h>.b8 span{display:none}.ws.full .ws-h>.b8{min-width:42px;padding:0 11px}}
 @media (max-width:1180px){.ton .ws-m.gl .lg-8{bottom:92px}.ws.full .ws-b,.ws.full[data-sum="0"] .ws-b{grid-template-columns:262px minmax(0,1fr)}.ws.full .ws-t{display:none}.ws.full .se8{flex:1;width:auto}.tm8{width:min(420px,calc(100% - 24px))}.ton .lg-8{bottom:74px}.gn8{max-width:calc(100% - 76px);top:70px;right:64px}}
@@ -390,7 +390,7 @@ section.blk{padding:20px 0 0;content-visibility:visible}section.blk+section.blk{
   .ws-ms{display:block;position:relative}.ws-ms select{min-height:44px;height:44px;width:auto;border:1px solid var(--border);border-radius:var(--r-s);background:var(--surface);color:var(--ink);font:600 16px/1.2 var(--font);padding:0 6px}
   .ws-b,.ws[data-sum="0"] .ws-b{display:block;height:clamp(360px,calc(100vh - 326px),440px);height:clamp(360px,calc(min(100svh,100dvh,var(--ih,100svh)) - 326px),440px)}   /* --ih：載入當下真正看得到的高度（ws8.js）；iOS 18 的 svh 偶爾會多一截 */
   .ws-m{position:absolute;inset:0}
-  .ws-s{display:flex;flex-direction:column;position:absolute;left:0;right:0;bottom:0;z-index:7;height:var(--sh,70px);background:var(--surface);border-top:1px solid var(--border);border-radius:14px 14px 0 0;box-shadow:0 -6px 20px rgba(22,59,43,.12);transition:height .26s ease;overflow:hidden}
+  .ws-s{display:flex;flex-direction:column;position:absolute;left:0;right:0;bottom:0;z-index:7;height:var(--sh,70px);background:var(--surface);border-top:1px solid var(--border);border-radius:14px 14px 0 0;box-shadow:0 -6px 20px rgba(22,59,43,.12);transition:height .26s ease;overflow:hidden;overflow:clip}
   .ws-s.drag{transition:none}
   .ws-pk{display:block;flex:none;width:100%;border:0;background:none;color:var(--ink);font:inherit;text-align:left;padding:7px 14px 8px;cursor:pointer;touch-action:none;position:relative}
   .ws-pk::before{content:"";display:block;width:38px;height:4px;border-radius:2px;background:var(--border-2);margin:0 auto 5px}
@@ -402,7 +402,7 @@ section.blk{padding:20px 0 0;content-visibility:visible}section.blk+section.blk{
   .ll-h{padding:10px 14px}.ll-h .r{margin-bottom:6px}.fi8 input{height:44px;min-height:44px;font-size:16px}.li8{min-height:44px;font-size:15px}.li8 b{font-size:14.5px}.rs-k button{display:none}
   .ws[data-sum="0"] .rt8{display:none}
   .zc8{right:8px;top:8px}.zc8 button{width:44px;height:44px}.in8{left:auto;right:8px;top:auto;bottom:calc(var(--sh0,70px) + 40px)}.in8 button{padding:4px 8px 4px 5px;font-size:12.5px;min-height:44px}.in8 b{margin-left:2px;font-size:12.5px}
-  .lg-8{left:8px;bottom:calc(var(--sh0,70px) + 8px);max-width:150px;padding:6px 9px;font-size:11.5px;gap:8px}.lg-8 svg{display:none}.lg-8 .cl{display:none}.lg-8 b{font-size:12px}.sc8{bottom:calc(var(--sh0,70px) + 10px);right:10px}
+  .lg-8{left:8px;bottom:calc(var(--sh0,70px) + 8px);max-width:150px;padding:6px 9px;font-size:11.5px;gap:8px}.lg-8 svg{display:none}.lg-8 .cl{display:none}.lg-8 b{font-size:12px}.sc8{bottom:calc(var(--sh0,70px) + 7px);right:6px}
   .m8 .ml{font-size:11.5px}.m8 .st{font-size:11px}
   .ws-f{padding:8px 14px;font-size:12px}
   .ws.full .ws-h{flex-wrap:wrap;gap:8px;padding:8px 10px}.ws.full .se8{flex:1 0 100%;width:100%}.ws.full .se8 form{height:46px}.ws.full .se8 input{font-size:16px}.ws.full .se8 .b8{min-height:38px}.ws.full .sg8{top:50px;width:100%;right:0}
