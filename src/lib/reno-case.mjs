@@ -70,7 +70,7 @@ export function caseHtml(c, { img, quotes = [], cta = '', more = '' }) {
   const work = c.works?.length || c.work_scope ? `<h2>做了什麼</h2>${c.works?.length ? `<ul class="wk">${c.works.map((w) => `<li>${esc(w)}</li>`).join('')}</ul>` : ''}${c.work_scope ? text(c.work_scope, true) : ''}` : '';
   const why = para('原本的狀況', c.problem) + para('為什麼這樣做', c.decision), left = why || work, right = [why && work, money, result].filter(Boolean).map(blk).join('');
   return `<header class="ph w"><p class="cs-tag">${[c.category, c.district, c.building_type, c.project_role].filter(Boolean).map((t) => `<span>${esc(t)}</span>`).join('')}</p><h1>${soft(c.title)}</h1><p class="lead">${esc(c.goal)}</p></header>`
-    + (m ? `<div class="w">${compare(m, img, { eager: true })}</div>` : '')
+    + (m ? `<div class="w${(c.split_rooms || []).includes(m.room) ? ' cs-m' : ''}">${compare(m, img, { eager: true })}</div>` : '')
     + (nums.length ? `<dl class="w nums">${nums.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>` : '')
     + `<div class="w duo top sec0"><div>${left}</div>${facts.length ? `<aside class="box"><h2>基本資料</h2>${kv(facts)}</aside>` : ''}</div>`
     + (R.length ? `<section class="sec sand cs-r"><div class="w"><h2>一個空間一個空間看</h2>${R.map((r) => `<section class="cs-rm"><h3>${esc(r.room)}</h3><div>${r.pair ? compare(r.pair, img) : ''}${r.rest.length ? `<div class="strip" tabindex="0" role="group" aria-label="${esc(r.room)}的照片">${r.rest.map((p) => figure(p, img)).join('')}</div>` : ''}</div></section>`).join('')}</div></section>` : '')
