@@ -6,7 +6,7 @@ const uniq = (f: (c: any) => string) => [...new Set(cases.map(f).filter(Boolean)
 // 有分類就用分類；沒有就用地區（新竹市各區合在一起）
 const by = uniq((c) => c.category).length > 1 ? (c: any) => c.category : city, cats = uniq(by), n = (k: string) => cases.filter((x) => by(x) === k).length;
 ---
-<L title="老屋改造案例" nav="projects" description="新竹、竹北和竹東的老屋改造案例：同一間房子改造前、施工中和完工後的照片，還有做了哪些工項。" crumbs={[['改造案例', url('projects/')]]}>
+<L title="老屋改造案例" nav="projects" description="新竹市、竹北、竹東和寶山的老屋改造案例：同一間房子改造前、施工中和完工後的照片，還有做了哪些工項。" crumbs={[['改造案例', url('projects/')]]}>
   <section class="ph w"><h1>改造案例</h1><p class="lead">同一間房子，從改造前、施工中到完工。照片都是現場拍的，地點只寫到行政區。</p></section>
   <section class="w sec0">
     {cases.length > 3 && cats.length > 1 && <div class="chips" role="group" aria-label="篩選案例"><button type="button" aria-pressed="true" data-f="">全部 {cases.length}</button>{cats.map((c) => <button type="button" aria-pressed="false" data-f={c}>{c} {n(c)}</button>)}</div>}
