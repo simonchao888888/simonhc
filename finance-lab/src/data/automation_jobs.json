@@ -1,33 +1,5 @@
 [
  {
-  "at": "2026-12-23T07:59:12+08:00",
-  "stage": "events",
-  "day": "2026-12-23",
-  "ok": true,
-  "results": {
-   "events": {
-    "green": 0,
-    "yellow": 0,
-    "red": 0,
-    "ai": 0,
-    "backfill": 0
-   },
-   "media": {
-    "events": 99,
-    "themes": {
-     "policy": 64,
-     "banking": 21,
-     "insurance": 2,
-     "bonds": 3,
-     "stocks": 6,
-     "tech": 1,
-     "realestate": 2
-    },
-    "changed": false
-   }
-  }
- },
- {
   "at": "2026-12-23T09:35:53+08:00",
   "stage": "indicators",
   "day": "2026-12-23",
@@ -5240,6 +5212,17 @@
     "ok": true,
     "errors": [],
     "links": 9
+   }
+  }
+ },
+ {
+  "at": "2026-12-30T11:52:24+08:00",
+  "stage": "health",
+  "day": "2026-12-30",
+  "ok": true,
+  "results": {
+   "health": {
+    "sources": 31
    }
   }
  }
