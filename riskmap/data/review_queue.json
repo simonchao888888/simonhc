@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-30T08:22:43+08:00",
- "count": 13,
+ "generated_at": "2026-12-30T09:09:10+08:00",
+ "count": 14,
  "items": [
   {
    "event": {
@@ -912,6 +912,98 @@
    },
    "reasons": [
     "tw-2010-01-wuqi-home-newborn: 未核准事件不得進入公開資料"
+   ]
+  },
+  {
+   "event": {
+    "event_id": "tw-2013-08-zhudong-home-dispute",
+    "event_type": "homicide",
+    "event_date": "2013-08-15",
+    "date_precision": "day",
+    "year": 2013,
+    "city_name": "新竹縣",
+    "city_code": "10004",
+    "district_name": "竹東鎮",
+    "district_code": "10004020",
+    "public_location_label": "新竹縣竹東鎮",
+    "location_precision": "district",
+    "road": null,
+    "building_use": "residential",
+    "space_type": "unknown",
+    "residential_relevance": "confirmed",
+    "cause": null,
+    "deaths": 1,
+    "verification_level": "B",
+    "source_type": "news",
+    "source_label": "新聞查證",
+    "public_summary": "竹東鎮一處住家，2013 年 8 月 15 日深夜三名男子因懷疑感情糾紛上門理論，屋主家的一名男子遭圍毆，送醫後不治。主嫌與另兩人依傷害致死等罪判刑，主嫌 8 年，最高法院 2014 年 12 月駁回上訴定讞。",
+    "caveat": "中國時報 2013-10-15 報導寫死者想逃回屋內時被拖出門外，致命傷可能是在門外造成；中央社寫案發在死者家中。鄉鎮依中國時報，沒有報導寫路名。檢方原以殺人罪嫌起訴，法院改依傷害致死罪。",
+    "legal_status": "not_determined",
+    "publication_status": "withdrawn",
+    "sources": [
+     {
+      "publisher": "中國時報",
+      "title": "（中國時報：竹東住家遭上門圍毆致死案起訴報導）",
+      "url": "https://www.chinatimes.com/realtimenews/20131015000461-260503",
+      "date": "2013-10-15",
+      "kind": "news"
+     },
+     {
+      "publisher": "中時新聞網",
+      "title": "（中時：上門圍毆致死案二審判決報導）",
+      "url": "https://www.chinatimes.com/realtimenews/20140826004077-260402",
+      "date": "2014-08-26",
+      "kind": "news"
+     },
+     {
+      "publisher": "中央社（中時新聞網刊載）",
+      "title": "（中央社：上門圍毆致死案定讞報導）",
+      "url": "https://www.chinatimes.com/realtimenews/20141201002807-260503",
+      "date": "2014-12-01",
+      "kind": "news"
+     }
+    ],
+    "community": null,
+    "related_ids": [],
+    "tags": [],
+    "created_at": "2026-12-28",
+    "updated_at": "2026-12-28",
+    "last_verified_at": "2026-12-28",
+    "withdraw_reason": "重開三則報導核對，竹東鎮寫的是涉案人，都沒有寫案發的鄉鎮，縣市只能推定，因此撤下。",
+    "view": "residential",
+    "evidence": {
+     "fact": {
+      "value": "confirmed",
+      "note": "2 家獨立媒體"
+     },
+     "independence": {
+      "value": "confirmed",
+      "note": "2 家獨立媒體（同集團、轉載平台不重複計算）"
+     },
+     "date": {
+      "value": "confirmed",
+      "note": "精確到日"
+     },
+     "location": {
+      "value": "partial",
+      "note": "只到鄉鎮市區"
+     },
+     "residential": {
+      "value": "confirmed",
+      "note": "來源明確記載為住宅"
+     },
+     "cause": {
+      "value": "partial",
+      "note": "依報導時的偵查或起訴階段，未追蹤判決"
+     },
+     "judicial": {
+      "value": "unknown",
+      "note": "尚未查得相關裁判；收錄紀錄不等於法律上的凶宅認定"
+     }
+    }
+   },
+   "reasons": [
+    "tw-2013-08-zhudong-home-dispute: 未核准事件不得進入公開資料"
    ]
   },
   {
