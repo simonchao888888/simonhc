@@ -26,3 +26,7 @@ test('首屏用看得出差別的那一組：同角度前後照 → 同角度施
   const p = heroPair({ ...base, split_rooms: ['廚房'], photos: [...k, ...l] }), t = compare(p, img); assert.equal(p.room, '客廳'); assert.ok(t.includes('施工中') && !t.includes('改造前'));
   const s = heroPair({ ...base, split_rooms: ['廚房'], photos: k }); assert.ok(s.split && compare(s, img).includes('class="ab"'));
 });
+test('案例頁：同角度的施工中和完工後可以拖曳；角度不同就照順序排', () => {
+  const L = [ph('1', 'before', '廚房'), ph('2', 'after', '廚房'), ph('3', 'during'), ph('4', 'after'), ph('5', 'during', '臥室'), ph('6', 'after', '臥室')], n = (c) => (caseHtml(c, { img }).match(/class="cmp"/g) || []).length;
+  assert.equal(n({ ...base, split_rooms: ['廚房'], photos: L }), 2); assert.equal(n({ ...base, split_rooms: ['廚房', '臥室'], photos: L }), 1);
+});

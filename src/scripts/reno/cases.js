@@ -10,7 +10,7 @@ for (const v of document.querySelectorAll('.cv')) {
   const mark = (p) => { B.forEach((b) => { const on = b === p.b, n = b.querySelector('small'), len = A.filter((q) => q.b === b).length; b.setAttribute('aria-pressed', String(on)); n.textContent = on && len > 1 ? `${p.i + 1}/${len}` : String(len); }); };
   const go = async (n) => {
     want = (n + A.length) % A.length; const me = want, p = A[me], name = p.b.firstChild.textContent; mark(p); box.classList.add('wait');
-    try { await load(p); } catch { if (me === want) { want = cur; mark(A[cur]); box.classList.remove('wait'); say.textContent = '這張照片暫時載不到，請再試一次。'; } return; }
+    try { await load(p); } catch { if (me === want) { mark(A[cur]); box.classList.remove('wait'); say.textContent = '這張照片暫時載不到，按箭頭可以看下一張。'; } return; }
     if (me !== want) return; // 連按時只換最後一張
     cur = me; set(im, p); tag.className = `k k-${p.k}`; tag.textContent = name; sm.hidden = p.k !== 'after' || p.i > 0; box.classList.remove('wait'); say.textContent = `${name}，第 ${p.i + 1} 張，共 ${p.n} 張：${p.alt}`;
     for (const d of [1, -1]) load(A[(cur + d + A.length) % A.length]).catch(() => {}); // 先抓前後各一張，下一次按就馬上換

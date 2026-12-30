@@ -1,7 +1,7 @@
 // 後台「案例」：建草稿 → 放前中後照片 → 填資料 → 預覽 → 公開
 import { h, call, run, say, site, sel, lab, inp, txt, box, btn, confirm2, dialog, when, can, S } from './adm-kit.js';
 import { upload, fromFile, picker, thumb, photoDialog } from './adm-photo.js';
-import { caseHtml, mainPair, KIND } from '../../lib/reno-case.mjs';
+import { caseHtml, heroPair, KIND } from '../../lib/reno-case.mjs';
 import compareJs from './compare.js?raw';
 const ST = { draft: '草稿', review: '待審', published: '公開中' };
 const FLAG = { same_property_confirmed: '前後照片是同一間房子', photo_rights: '這些照片可以用在網站上', disclosure_consent: '屋主（或共有人）同意公開', privacy_masked: '門牌、人臉、文件和車牌都遮住了', numbers_verified: '花費、租金、售價都核對過' };
@@ -19,7 +19,7 @@ function photos(x, sync) { // 先選空間，再放前、中、後
     const col = (k) => { const L = x.photos.filter((p) => p.room === room && p.kind === k), st = h('p', { className: 'st', role: 'status' }), pick = picker(run(async (files) => { lb.classList.add('busy'); try { const got = await upload(files, x.id, { kind: k, room }, (i, t) => { st.textContent = i < t ? `正在處理第 ${i + 1} 張，共 ${t} 張` : ''; }); x.photos.push(...got); draw(); sync(); } finally { lb.classList.remove('busy'); } }));
       const lb = h('label', { className: 'padd' }, pick, h('b', {}, '＋'), h('span', {}, '加照片'));
       return h('section', { className: `pc pc-${k}` }, h('h4', {}, KIND[k], h('small', {}, `${L.length} 張`)), h('div', { className: 'pg' }, L.map((p) => h('button', { type: 'button', className: 'pbtn', 'aria-label': `${p.alt || KIND[k]}，點開修改`, onclick: () => photoDialog(p, (q) => { const i = x.photos.indexOf(p); if (q) x.photos[i] = q; else x.photos.splice(i, 1); run(reload)(); }, { kinds: S.me.kinds, rooms: S.me.rooms, cover: x.cover, setCover: async (id) => { const r = await call('cases/' + x.id, { cover: id }); Object.assign(x, r.item); site(r, '已設為封面'); draw(); sync(); } }) }, thumb(p), x.cover === p.id && h('i', {}, '封面'), !p.alt && h('em', {}, '沒有說明'))), can('editor') && lb), st, h('p', { className: 'fine' }, TIP[k])); };
-    const both = ['before', 'after'].every((k) => x.photos.some((p) => p.room === room && p.kind === k)), split = (x.split_rooms || []).includes(room);
+    const hasK = (k) => x.photos.some((p) => p.room === room && p.kind === k), both = hasK('after') && (hasK('before') || hasK('during')), split = (x.split_rooms || []).includes(room);
     root.replaceChildren(chips, h('div', { className: 'pcs' }, ['before', 'during', 'after'].map(col)), both ? h('label', { className: 'ckb' }, h('input', { type: 'checkbox', checked: split, onchange: run(async (e) => { const L = new Set(x.split_rooms || []); if (e.target.checked) L.add(room); else L.delete(room); const r = await call('cases/' + x.id, { split_rooms: [...L] }); Object.assign(x, r.item); site(r); sync(); }) }), h('span', {}, `「${room}」前後兩張的角度不一樣（勾了就左右並排，不做拖曳對照）`)) : '');
   };
   const reload = async () => { x.photos = (await call('photos?owner=' + x.id)).items; draw(); sync(); };
@@ -27,7 +27,7 @@ function photos(x, sync) { // 先選空間，再放前、中、後
 }
 
 async function preview(x) {
-  const m = mainPair(x), big = {}, want = [m?.before, m?.after, ...x.photos].filter(Boolean).slice(0, 10); say('正在準備預覽');
+  const m = heroPair(x), big = {}, want = [m?.before, m?.after, ...x.photos].filter(Boolean).slice(0, 10); say('正在準備預覽');
   await Promise.all(want.map(async (p) => { big[p.id] ||= `data:image/jpeg;base64,${await call('photos/' + p.id)}`; })); say('');
   let css = [...document.styleSheets].map((q) => { try { return [...q.cssRules].map((r) => r.cssText).join('\n'); } catch { return ''; } }).join('\n');
   for (const u of new Set([...css.matchAll(/url\("?([^")]+\.woff2)"?\)/g)].map((q) => q[1]))) { try { const b = await (await fetch(new URL(u, location.href))).blob(), d = await new Promise((ok) => { const r = new FileReader(); r.onload = () => ok(r.result); r.readAsDataURL(b); }); css = css.split(u).join(d); } catch { /* 沒有字型就用系統字 */ } }
