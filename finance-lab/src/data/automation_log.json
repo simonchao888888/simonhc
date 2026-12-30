@@ -2,13 +2,6 @@
  {
   "at": "2026-12-24T18:01:49+08:00",
   "env": "production",
-  "job": "newsletter",
-  "status": "ok",
-  "msg": "第 13 期（daily）已產生，事件 1 則"
- },
- {
-  "at": "2026-12-24T18:01:49+08:00",
-  "env": "production",
   "job": "precheck",
   "status": "ok",
   "msg": "通過，11 個連結"
@@ -3498,5 +3491,12 @@
   "job": "media",
   "status": "ok",
   "msg": "新聞圖片配對 108 則：banking 24、bonds 3、insurance 2、policy 69、realestate 3、stocks 6、tech 1"
+ },
+ {
+  "at": "2026-12-30T11:32:55+08:00",
+  "env": "production",
+  "job": "precheck",
+  "status": "ok",
+  "msg": "通過，9 個連結"
  }
 ]
