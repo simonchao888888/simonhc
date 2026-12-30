@@ -60,7 +60,11 @@ with sync_playwright() as p:
     if not CASES: ok('還沒有案例：不放案例區和案例入口', not pg.locator('a[href*="/renovation/projects/"], #cases, #says').count())
     else:
         pg.goto(B + 'projects/qa-1/'); c = pg.locator('.cmp input').first; c.focus(); [pg.keyboard.press('ArrowRight') for _ in range(10)]; ok('案例頁：前後對照可用鍵盤', c.input_value() == '60' and css('.cmp', '--p') == '60%'); ok('案例頁：前中後照片和重點數字', pg.locator('.k-during').count() >= 2 and '18,000 → 25,000 元' in pg.inner_text('.nums'))
-        pg.goto(B); cv = pg.locator('.cv').first; cv.scroll_into_view_if_needed(); a = cv.locator('.cv-p>img').get_attribute('src'); cv.locator('button[data-k=during]').click(); ok('案例卡可以切換施工中的照片', cv.locator('.cv-p>img').get_attribute('src') != a and cv.locator('.cv-p .k').inner_text() == '施工中'); ok('屋主的話有出現', pg.locator('#says .say').count() == 2)
+        pg.goto(B); cv = pg.locator('.cv').first; cv.scroll_into_view_if_needed(); look = lambda: (pg.wait_for_timeout(500), cv.evaluate("e => { const i = e.querySelector('.cv-a>img'); return [i.currentSrc, i.naturalWidth > 0, e.querySelector('.cv-p .k').textContent, e.querySelector('[aria-pressed=true]').firstChild.textContent] }"))[1]
+        a = look(); cv.locator('button[data-k=during]').click(); d = look(); ok('案例卡切換到施工中，照片真的載入', d[0] != a[0] and d[1] and d[2] == d[3] == '施工中', d); seen = set()
+        for _ in range(cv.evaluate("e => [...e.querySelectorAll('.cv-s button')].reduce((n, b) => n + JSON.parse(b.dataset.l).length, 0)")): cv.locator('.cv-n.nx').click(); d = look(); seen.add(d[0]) if d[1] and d[2] == d[3] else seen.add(None)
+        ok('案例卡用箭頭可以看完每一張', None not in seen and len(seen) == cv.evaluate("e => [...e.querySelectorAll('.cv-s button')].reduce((n, b) => n + JSON.parse(b.dataset.l).length, 0)"), seen)
+        ok('屋主的話有出現', pg.locator('#says .say').count() == 2)
     # 首頁模組：圖都載得到、3D 圖都有標示、長度、底部按鈕列
     pg.goto(B); pg.evaluate("async()=>{document.querySelectorAll('img').forEach(i=>i.loading='eager');for(let k=0;k<80&&[...document.images].some(i=>!i.naturalWidth);k++)await new Promise(r=>setTimeout(r,100))}"); ok('首頁沒有破圖', not pg.evaluate("[...document.images].filter(i=>!i.naturalWidth).map(i=>i.src)"))
     bad3 = pg.evaluate("[...document.querySelectorAll('img[src*=\"/renovation/3d/\"]')].filter(i=>!i.parentElement.querySelector('.sim')&&!/3D 示意/.test(i.closest('section').innerText)).map(i=>i.src)"); ok('每張 3D 圖旁邊都有標示', not bad3, bad3)
