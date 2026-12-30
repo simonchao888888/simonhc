@@ -539,9 +539,11 @@ def build_updates8():
 # ---------- 沿用頁面的文字修正 ----------
 def sub(path, old, new, n=1):
     h = B.PAGES[path]; assert old in h, f'{path}: 找不到要替換的文字：{old[:44]}'; B.PAGES[path] = h.replace(old, new) if n == 0 else h.replace(old, new, n)
+CHECK_VER = '2026-12-31'      # 查證清單的內容版本：改了清單文字才更新（用資料日期的話，PDF 每天都要重印一份）
 def patch8():
     """V7 內容頁裡和 V8 口徑不同的句子。找不到原文就讓建置失敗，不會留下互相矛盾的說明。"""
     sub('methodology/', '<b class="num">0</b><span>司法資料（尚未收錄）</span>', f'<b class="num">{K["judicial_cases"]}</b><span>件司法裁判研究（初稿）</span>')
+    sub('checklist/', f'版本 {AS_OF}', f'版本 {CHECK_VER}')
     jn = K['judicial_cases']; y0 = min(y['year'] for y in V.V4['incident_by_year'])
     sub('methodology/', '司法資料尚未蒐集、非火災命案僅逐案新聞查證。最近一次蒐集：' + B.COV['last_collected'], f'司法資料只有人工檢索的 {jn} 件裁判、火災以外的案件由新聞逐案查證。資料整理至：{AS_OF}')
     sub('methodology/', '<td>新竹市較完整，其他縣市逐步補充</td>', '<td>22 縣市從 1990 年起逐年搜尋過，仍會有缺漏</td>'); sub('methodology/', '<td>2010 起（逐案）</td>', f'<td>{y0} 起（逐案）</td>')

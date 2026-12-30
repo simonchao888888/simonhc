@@ -63,7 +63,7 @@ jobs:
         run: |
           lim() { perl -e 'alarm shift; exec @ARGV' "$@"; }   # 超過秒數就結束（macOS 沒有 timeout 指令）
           mkdir -p shots /tmp/v8ios; (PROBE=1 node riskmap/tests/v8_serve.cjs public 8765 > serve2.log 2>&1 &); xcodebuild -version; uname -m
-          lim 240 brew install -q xcodegen > /dev/null 2>&1; cd riskmap/tests/ios && xcodegen generate -q || exit 1
+          curl -sL --retry 3 --max-time 120 -o /tmp/xg.zip https://github.com/yonaskolb/XcodeGen/releases/latest/download/xcodegen.zip && unzip -q /tmp/xg.zip -d /tmp/xg; XG=$(find /tmp/xg -type f -name xcodegen | head -1); chmod +x "$XG"; cd riskmap/tests/ios && lim 60 "$XG" generate || exit 1   # 不用 brew：Intel 主機沒有現成的套件，會從原始碼編譯二十幾分鐘
           xcrun simctl list devices available -j > /tmp/dev.json; UDID=$(python3 - <<'PY'
           import json, re, platform, sys
           d = json.load(open('/tmp/dev.json'))['devices']; v = lambda k: tuple(map(int, re.findall(r'\d+', k.split('.')[-1])))

@@ -56,6 +56,8 @@
 2. 每片做完把 `status` 改成 `done`，填 `done_at`、`queries`（搜尋次數）、`added`（新增件數）、`note`，以及 V4 欄位：`candidates`（實際打開或判讀過的候選則數）、`duplicates`（已在資料庫的則數）、`pending_review`（留到 leads 的待查數）、`unavailable`（打不開、無日期或權限逾時的則數）、`sources`（收錄所用的媒體或官方來源）。沒有記錄的數字填 null，不推估。
 3. 在 `riskmap/` 執行：`python3 -m pipeline.run build`、`python3 -m pipeline.data_audit`（刪掉 `docs/_audit_tables.md`）、`python3 site/build_site.py`、`python3 -m pytest -q tests/test_pipeline.py tests/test_dedupe.py tests/test_ops_scripts.py tests/test_v4.py`、`bash tests/ops_e2e.sh`。
    2026-12-22 業主同意後，正式站已改由 V7 產生器建置：`site/PRODUCTION_EDITION` 內容為 v7，`python3 site/build_site.py` 會自動執行 `site/v4/switch_to_production.sh`，指令不用改。預覽版（simonhc.com/risk-map-preview/，noindex）保留作為下一次改版的測試站，仍要同步更新：`bash site/v4/build.sh`。預覽版建置失敗不影響正式站更新，但要在回報中說明。
+   2026-12-31 起預覽站是 V8（`site/PREVIEW_EDITION`），指令照舊：`bash site/v4/build.sh` 會自動改跑 `site/v8/build.sh`，最後的 `PASS ../public/risk-map-preview` 代表頁面與資料檔是同一批。`ops_runs.json` 的 `version` 照舊填 `riskmap/data/coverage_report.json` 的版本。
+   `tests/test_v4.py` 多了發布檢查與隱私檢查：頁面和資料檔不同批、或新聞摘要與來源標題寫到樓層、門牌、方式，就會失敗。照規則改掉那一筆的文字（標題含樓層就改用括號寫的簡短說明），不要改測試。
 4. 任何一項失敗：先修資料（多半是格式或地址太細）；修不好就移除當天新增的那筆，不硬推。
 5. 全部通過才提交並推送到 main（GitHub Actions 會自動部署）。推送前先 `git fetch origin +main:refs/remotes/origin/main` 並以 origin/main 為基礎合併。
 6. 回報：今天處理了哪些切片、搜尋幾次、候選幾則、新增幾筆（各級數）、重複幾則、待查幾則、略過與無法取得的原因。另在 `riskmap/data/ops_runs.json` 加一筆當天的執行紀錄（null 表示沒記錄，不推估）；有更正就在 `riskmap/data/corrections_log.json` 加一筆。

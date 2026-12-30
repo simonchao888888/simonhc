@@ -40,7 +40,7 @@
     const v0 = cb.view(), M = new maplibregl.Map({ container: box, style: { version: 8, glyphs: OFM.glyphs, sources: {}, layers: [{ id: 'bg', type: 'background', paint: { 'background-color': css('--water') } }] }, center: [G.lon(v0.x), G.lat(v0.y)], zoom: G.zoom(v0.k),
       attributionControl: false, dragRotate: false, pitchWithRotate: false, maxPitch: 60, minZoom: 4.6, maxZoom: 17, maxBounds: [[114, 19], [127, 29]], keyboard: false, localIdeographFontFamily: '"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif', fadeDuration: RM.reduced() ? 0 : 200 });
     M.touchZoomRotate.disableRotation(); M.addControl(new maplibregl.AttributionControl({ compact: innerWidth < 900, customAttribution: '統計：凶宅研究所整理' }), 'bottom-right');
-    await new Promise((ok, no) => { M.once('load', ok); M.once('error', e => no(e.error || new Error('gl'))); setTimeout(() => no(new Error('gl timeout')), 12000); });
+    await new Promise((ok, no) => { M.once('load', ok); M.once('error', e => no(e.error || new Error('gl'))); setTimeout(() => no(new Error('gl timeout')), 20000); });
     const P = () => [0, 1, 2, 3, 4, 5].map(i => css(`--ramp-${dark ? 'd' : 'l'}${i}`)); let dark = RM.isDark(), bm = null, on = false, st = null, ext = false, tilting = 0, hov = '';
     const fillL = { 'fill-color': fillC(P()), 'fill-opacity': .9 }, none = ['==', ['get', 'code'], ''];
     M.addSource('c', { type: 'geojson', data: counties, promoteId: 'code', attribution: ADMIN }); M.addSource('t', { type: 'geojson', data: towns, promoteId: 'code' });
@@ -71,11 +71,11 @@
       base(kind, d) {
         if (bm) { const b = bm; bm = null; b.dead = true; clearTimeout(b.tm); b.off(); b.ids.forEach(i => M.getLayer(i) && M.removeLayer(i)); M.getSource('bm') && M.removeSource('bm'); } on = false; dark = d; paint(); if (!kind) return Promise.resolve();
         return new Promise((ok, no) => {
-          const b = bm = { ids: [], dead: false, tm: setTimeout(() => bad('逾時'), 10000), off() { M.off('sourcedata', got); M.off('error', err); } }; let n = 0;
+          const b = bm = { ids: [], dead: false, tm: setTimeout(() => bad('逾時'), 20000), off() { M.off('sourcedata', got); M.off('error', err); } }; let n = 0;
           const bad = w => { if (b.dead) return; api.base(null, d); no(new Error(w)); }, got = e => { if (b.dead || b.ok || e.sourceId !== 'bm' || !e.tile) return; b.ok = true; clearTimeout(b.tm); on = true; paint(); ok(); }, err = e => { if (b.dead || b.ok || e.sourceId !== 'bm') return; if (!e.tile || ++n > 3) bad('圖磚錯誤'); };
           M.on('sourcedata', got); M.on('error', err); const add = (l, before) => { M.addLayer(l, before); b.ids.push(l.id); };
           if (kind === 'nlsc') { M.addSource('bm', { type: 'raster', tiles: NLSC.tiles, tileSize: 256, maxzoom: 18, attribution: NLSC.attr }); add({ id: 'bm-r', type: 'raster', source: 'bm', paint: d ? { 'raster-brightness-max': .42, 'raster-saturation': -.55 } : { 'raster-saturation': -.3 } }, 'c-fill'); return; }
-          const ct = new AbortController(), to = setTimeout(() => ct.abort(), 7000);
+          const ct = new AbortController(), to = setTimeout(() => ct.abort(), 12000);
           fetch(OFM.style, { signal: ct.signal }).then(r => { if (!r.ok) throw new Error('style ' + r.status); return r.json(); }).then(s => { clearTimeout(to); if (b.dead) return; const v = Object.values(s.sources || {}).find(x => x.type === 'vector'); if (s.glyphs && s.glyphs !== OFM.glyphs) M.setGlyphs(s.glyphs);
             M.addSource('bm', Object.assign({}, v || OFM.src, { attribution: OFM.attr })); const L = street('bm', d); L.base.forEach(l => add(l, 'c-fill')); L.label.forEach(l => add(l, 'c-ext')); }).catch(() => { clearTimeout(to); bad('樣式'); });
         });

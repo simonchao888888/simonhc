@@ -62,7 +62,7 @@
   tp.addEventListener('click', () => { if (play) return stop(); tp.innerHTML = ic('pause'); tp.setAttribute('aria-label', '暫停'); let y = +tr.value >= A.yr[1] ? Math.max(A.yr[0], 2013) : +tr.value; play = setInterval(() => { y++; if (y > A.yr[1]) return stop(); time(y); }, 1100); });
 
   // ---- 圖層與街道引擎 ----
-  let gl = null, opening = null, token = 0; const msg = (t, re) => { $('bmMsg').innerHTML = t ? esc(t) + (re ? ` <button type="button" class="lk" id="glRe">${ic('rotate-ccw', 'ic sm')}重試</button>` : '') : ''; const n = $('glN') || Object.assign(D.createElement('div'), { id: 'glN', className: 'gn8' }); if (!n.parentNode) { n.setAttribute('role', 'status'); host.appendChild(n); } n.innerHTML = re ? `<span>${esc(t)}</span><button type="button" class="b8" id="glRe2">重試</button><button type="button" class="ib8" id="glX" aria-label="關閉訊息">${ic('x', 'ic sm')}</button>` : ''; n.hidden = !re; };
+  let gl = null, opening = null, token = 0; let slow = 0; const msg = (t, re, busy) => { clearTimeout(slow); $('bmMsg').innerHTML = t ? esc(t) + (re ? ` <button type="button" class="lk" id="glRe">${ic('rotate-ccw', 'ic sm')}重試</button>` : '') : ''; const n = $('glN') || Object.assign(D.createElement('div'), { id: 'glN', className: 'gn8' }); if (!n.parentNode) { n.setAttribute('role', 'status'); host.appendChild(n); } n.innerHTML = re ? `<span>${esc(t)}</span><button type="button" class="b8" id="glRe2">重試</button><button type="button" class="ib8" id="glX" aria-label="關閉訊息">${ic('x', 'ic sm')}</button>` : busy ? `<span>${ic('loader-circle', 'ic sm sp8')}${esc(t)}</span>` : ''; n.hidden = !re && !busy; };
   const load = (tag, a) => new Promise((ok, no) => { const e = Object.assign(D.createElement(tag), a); e.onload = ok; e.onerror = () => no(new Error('下載失敗')); D.head.appendChild(e); });
   const can = () => { try { const c = D.createElement('canvas'); return !!c.getContext('webgl2'); } catch (e) { return false; } };
   const engine = () => gl ? Promise.resolve(gl) : opening || (opening = (async () => {
@@ -74,12 +74,13 @@
   async function layers() {
     const my = ++token, want = L.base !== 'none' || L.ext, dark = L.base === 'dark' || RM.isDark(); D.querySelectorAll('[name=base]').forEach(r => r.checked = r.value === L.base); $('xOn').checked = L.ext; $('bmRow').hidden = L.base === 'none'; $('bmSel').value = L.bm;
     D.querySelectorAll('[data-lvl]').forEach(b => b.setAttribute('aria-pressed', (b.dataset.lvl === 'district') === !!X.all)); X.url(); if (!want) { off(); msg(''); X.lgMore = null; X.render(undefined, true); return; }
-    msg(gl ? '' : '地圖元件載入中…'); X.lgMore = L.ext ? () => { const C = X.C, v = S.city ? A.c[S.city].t.map(t => C.t[t[0]] || 0) : Object.values(X.all ? C.t : C.c); return `<span class="lx">高度也是收錄筆數（最高 ${fmt(Math.max(0, ...v))}），不代表危險程度</span>`; } : null;
+    msg(gl ? '' : '地圖元件載入中…'); if (L.base !== 'none') slow = setTimeout(() => msg('街道底圖載入中…', false, true), 900);   // 先看得到行政區地圖，街道慢才顯示載入中
+    X.lgMore = L.ext ? () => { const C = X.C, v = S.city ? A.c[S.city].t.map(t => C.t[t[0]] || 0) : Object.values(X.all ? C.t : C.c); return `<span class="lx">高度也是收錄筆數（最高 ${fmt(Math.max(0, ...v))}），不代表危險程度</span>`; } : null;
     try {
       const g = await engine(); if (my !== token) return; g.show(true); if (L.ext) { g.theme(dark); swap(g); g.extrude(true); }
-      if (L.base !== 'none') { $('bmMsg').textContent = '街道底圖載入中…'; await g.base(L.bm, dark); if (my !== token) return; msg(''); $('bmMsg').textContent = '街道底圖已載入，出處在地圖右下角。'; } else { await g.base(null, dark); if (my !== token) return; msg(''); }
+      if (L.base !== 'none') { await g.base(L.bm, dark); if (my !== token) return; msg(''); $('bmMsg').textContent = '街道底圖已載入，出處在地圖右下角。'; } else { await g.base(null, dark); if (my !== token) return; msg(''); }
       swap(g); if (!L.ext) g.extrude(false); X.render(undefined, true);
-    } catch (e) { if (my !== token) return; const w = String(e && e.message); console.warn('street map', w); if (!L.ext || !gl) off(); msg(w === 'webgl' ? '這個瀏覽器不支援街道底圖，已改用行政區分色。' : '街道底圖載入不了，已改用行政區分色。', true); X.render(undefined, true); }
+    } catch (e) { if (my !== token) return; const w = X.glError = String(e && e.message); console.warn('street map', w); if (!L.ext || !gl) off(); msg(w === 'webgl' ? '這個瀏覽器不支援街道底圖，已改用行政區分色。' : '街道底圖載入不了，已改用行政區分色。', true); X.render(undefined, true); }
   }
   const swap = g => { host.classList.add('gl'); if (!live) { live = true; map.attach(g); } g.resize(); };
   host.addEventListener('click', e => { if (e.target.closest('#glRe2')) layers(); else if (e.target.closest('#glX')) $('glN').hidden = true; }); $('lp').addEventListener('click', e => { if (e.target.closest('#glRe')) layers(); });
