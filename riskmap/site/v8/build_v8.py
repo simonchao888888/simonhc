@@ -76,6 +76,8 @@ def footer(path):
 <p class="fn">資料版本 <code>{VERSION}</code>，整理至 {AS_OF}{"" if PRODUCTION else "（V8 預覽版，正式站仍為 V7）"}。資料來自政府公開資料、新聞查證與司法院公開裁判，每筆都附來源，不公開當事人身分。{loc}{LIMIT}收錄紀錄不等於法律上認定的凶宅；本站資訊僅供參考，不構成法律意見。消防署資料依「政府資料開放授權條款第 1 版」使用；行政區界 © 內政部國土測繪中心。</p>
 </div></footer>'''
 
+# <script>RM.css=1</script>：行內程式會等前面的樣式表載完才執行，解析也跟著等，所以後面的 defer 程式一定在樣式套用後才跑。
+# WebKit（Safari、iPhone）的 defer 程式不等樣式表，第一次造訪時會用沒有樣式的尺寸去算面板高度與地圖範圍（2026-12-31 在 WebKit 實測發現）。
 def layout8(path, title, desc, body, crumbs=None, scripts=(), noindex=False, jsonld=None, active=None, head_extra='', main_cls='', full=False, extra_js='', data=None, nofoot=False):
     canon = B.BASE_URL + path; active = active if active is not None else path
     top = active if active in [p for p, _ in NAV] else NAV_OF.get(active, NAV_OF.get(active.split('/')[0] + '/'))
@@ -99,7 +101,7 @@ def layout8(path, title, desc, body, crumbs=None, scripts=(), noindex=False, jso
 <meta property="og:image" content="{B.BASE_URL}og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="zh_TW"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#19312D" media="(prefers-color-scheme: dark)"><link rel="icon" href="{rel(path, FAV)}" type="image/svg+xml">
 <script>try{{var t=localStorage.getItem('rm-theme');if(t)document.documentElement.dataset.theme=t}}catch(e){{}}window.RM={{base:'{rel(path, '') if path else './'}',idx:'',v:'{VERSION}'{f}}};if(matchMedia('(min-width:820px)').matches){{var l=document.createElement('link');l.rel='stylesheet';l.href='{FONT}';l.media='print';l.onload=function(){{l.media='all'}};document.head.appendChild(l)}}</script>
-<link rel="stylesheet" href="{rel(path, CSS)}">{head_extra}{''.join(f'<script type="application/ld+json">{B.J(x)}</script>' for x in ld)}
+<link rel="stylesheet" href="{rel(path, CSS)}"><script>RM.css=1</script>{head_extra}{''.join(f'<script type="application/ld+json">{B.J(x)}</script>' for x in ld)}
 </head><body{' class="full"' if full else ''}>{B.ICONS}
 <a class="skip" href="#main">跳到主要內容</a>
 <header class="h8"><div class="w8"><a class="lg8" href="{rel(path, '')}">{LOGO}<span><b>{B.BRAND}</b><small>PROPERTY INCIDENT INSTITUTE</small></span><span class="vh">首頁</span></a>
@@ -412,7 +414,8 @@ def build_stats():
 <p class="mu8">件數多半反映人口與建物多寡，不是危險排行。只寫到縣市的紀錄不計入行政區；各縣市的完整表格也在<a href="{rel(path, 'city/')}">縣市資料頁</a>。</p></section>'''
     tabs = re.sub(r'(<h3 id="h-[a-z]+" style="font-size:18px;margin:0">)\d+\. ', r'\1', tabs); tabs = tabs.replace('style="font-size:18px;margin:0"', '').replace('class="btn sm dl"', 'class="b8 dl"')
     tabs = re.sub(r'<div class="sgroup" id="g-([abcd])"><h2>.*?</h2><p>.*?</p>', lambda m: f'<div class="sgroup" id="g-{m[1]}"><h2 class="vh">{dict(a="全台分布", b="歷史趨勢", c="住宅與交易研究", d="資料品質")[m[1]]}</h2>', tabs, flags=re.S).replace('全部已公開事件</span>', '事故紀錄</span>')
-    for a, b in (('全台已收錄事件數', '收錄數量'), ('22 縣市事件數分布', '22 縣市'), ('368 鄉鎮市區統計', '件數最多的 20 個行政區'), ('定義：只計入能對應到鄉鎮市區的事件（C 級與無法對應者不計）。顯示件數前 20 名，完整表格見下方。', '定義：只計入來源寫到行政區的紀錄。件數多半反映人口與建物多寡，不是危險排行；368 區的完整表格在下方。'),
+    for a, b in (('>住宅關聯性</h3>', '>建物本身是不是住宅</h3>'), ('下載「住宅關聯性」的 CSV', '下載「建物本身是不是住宅」的 CSV'), ('定義：消防署開放資料沒有建物用途，多數標為「不明」；不能把全部火災視為住宅事故。', '定義：只看建物。住宅大樓的樓梯間、中庭或戶外，建物仍算住宅，所以比上一張圖的「已確認住宅」多。消防署火災資料多半沒有記載用途。'),
+                 ('三類資料視圖', '住宅關聯性'), ('定義：已確認住宅相關、建物用途不明、非住宅／公共空間／戶外。', '定義：看事故發生在哪裡——已確認在住宅內、建物用途不明、非住宅或公共空間與戶外。和首頁、地圖的分類相同。'), ('全台已收錄事件數', '收錄數量'), ('22 縣市事件數分布', '22 縣市'), ('368 鄉鎮市區統計', '件數最多的 20 個行政區'), ('定義：只計入能對應到鄉鎮市區的事件（C 級與無法對應者不計）。顯示件數前 20 名，完整表格見下方。', '定義：只計入來源寫到行政區的紀錄。件數多半反映人口與建物多寡，不是危險排行；368 區的完整表格在下方。'),
                  ('年份與縣市交叉熱力圖', '年份 × 縣市'), ('歷年事件收錄趨勢', '歷年事故'), ('每月事件數（事件發生月份）', '近 60 個月事故'), ('紀錄類型與資料作業（V4）', '紀錄類型與資料作業'), ('V4 拆開的同門牌不同樓層', '拆開的同門牌不同樓層')): assert a in tabs, a; tabs = tabs.replace(a, b)
     if ROAD_ONLY: tabs = tabs.replace('實價登錄備註依政府公開的門牌或地號；其他來源最細到路段或地標。不提供座標。', '最細到路段或社區名稱，不提供門牌與座標。')
     body = f'''<div class="w8 pg8 st8"><div class="hd8"><div><h1>統計研究</h1><p>和首頁、地圖、縣市頁用同一批資料。這些是本站已收錄的數量，不是全台實際發生數，也不是事故發生率；不提供危險排行、社區安全分數或凶宅折價率。</p></div><p class="rv8">事故的單位是件、交易揭露是戶、裁判是件數。三種分母不同，圖表預設只看事故。</p></div>

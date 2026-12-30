@@ -48,7 +48,7 @@
     M.addLayer({ id: 'c-line', type: 'line', source: 'c', paint: { 'line-width': ['interpolate', ['linear'], ['zoom'], 6, .8, 12, 2.2] } });
     ['c', 't'].forEach(s => M.addLayer({ id: s + '-ext', type: 'fill-extrusion', source: s, layout: { visibility: 'none' }, paint: { 'fill-extrusion-color': fillC(P()), 'fill-extrusion-height': 0, 'fill-extrusion-opacity': .92 } }));
     M.addLayer({ id: 'hov', type: 'line', source: 't', filter: none, paint: { 'line-width': 1.8 } }); M.addLayer({ id: 'hov-c', type: 'line', source: 'c', filter: none, paint: { 'line-width': 1.8 } }); M.addLayer({ id: 'sel', type: 'line', source: 't', filter: none, paint: { 'line-width': 3 } });
-    const op = () => on ? ['interpolate', ['linear'], ['zoom'], 6, .68, 9, .5, 12, .32, 15, .18] : .95;
+    const op = () => !on ? .95 : dark ? ['interpolate', ['linear'], ['zoom'], 6, .78, 9, .64, 11.5, .4, 13.5, .1, 15, .04] : ['interpolate', ['linear'], ['zoom'], 6, .68, 9, .52, 11.5, .3, 13.5, .08, 15, .03];
     const paint = () => {
       const p = P(), ln = dark ? '#0F2320' : '#FFFFFF'; const inner = st && (st.city || st.all); M.setPaintProperty('t-fill', 'fill-color', fillC(p)); M.setPaintProperty('c-fill', 'fill-color', inner ? (dark ? '#29463E' : '#DAE5D8') : fillC(p)); ['c-ext', 't-ext'].forEach(l => M.setPaintProperty(l, 'fill-extrusion-color', fillC(p)));
       M.setPaintProperty('t-fill', 'fill-opacity', op()); M.setPaintProperty('c-fill', 'fill-opacity', inner ? (on ? 0 : 1) : op()); M.setPaintProperty('t-line', 'line-color', ln); M.setPaintProperty('c-line', 'line-color', dark ? '#7FA195' : '#6C8579'); M.setPaintProperty('c-line', 'line-opacity', .7);

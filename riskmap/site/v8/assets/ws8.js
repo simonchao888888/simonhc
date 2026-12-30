@@ -35,7 +35,7 @@
     const mx = Math.max(1, ...Object.values(C.c)), nice = [1000, 500, 200, 100, 50, 20, 10, 5].filter(n => n <= mx), big = nice[0] || 1, sm = nice.find(n => n <= big / 4) || 1, R = n => Math.max(2.6, 19 * Math.sqrt(n / mx)), r1 = R(big), r2 = R(sm), wd = Math.ceil(r1 * 2 + 36);
     return `<svg width="${wd}" height="${Math.ceil(r1 * 2 + 4)}" aria-hidden="true"><circle cx="${r1 + 2}" cy="${r1 + 2}" r="${r1}"/><circle cx="${r1 + 2}" cy="${r1 * 2 + 2 - r2}" r="${r2}"/><text x="${r1 * 2 + 8}" y="${Math.max(9, r1 * .5 + 3)}">${fmt(big)}</text><text x="${r1 * 2 + 8}" y="${r1 * 2 - r2 + 6}">${fmt(sm)}</text></svg><span><b>圓圈大小＝縣市${w}</b>統計標記，不是事故位置</span>`;
   };
-  const legend = () => { $('wsLg').innerHTML = X.legendHTML(); };
+  const legend = X.relegend = () => { $('wsLg').innerHTML = X.legendHTML(); };
 
   // ---- 左欄 ----
   const row = (code, n, v, mx, href, cur, sub) => `<a class="li8${v ? '' : ' z'}" href="${href}" data-${TN[code] ? 't' : 'c'}="${code}"${cur ? ' aria-current="true"' : ''} style="--w:${(v / mx * 100).toFixed(1)}%"><span>${sub ? esc(sub) : ''}${esc(n)}</span><b>${fmt(v)}</b><i></i></a>`;
