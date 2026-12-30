@@ -1,7 +1,7 @@
 // 案例頁版型：多行文字轉清單、沒有資料就不出現空框、內容一律跳脫。node --test tests/renovation_case.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { text, caseHtml, heroPair, compare } from '../src/lib/reno-case.mjs';
+import { text, caseHtml, heroPair, compare, bySeen } from '../src/lib/reno-case.mjs';
 const img = (p, w) => `/x/${p.id}-${w}.webp`, ph = (id, kind, room = '客廳') => ({ id, kind, room, alt: '', w: 1200, h: 800 });
 const base = { slug: 'a', title: '測試', goal: '一句話', photos: [ph('1', 'before'), ph('2', 'after')] };
 test('工項一行一項；冒號結尾的行當小標', () => {
@@ -35,4 +35,9 @@ test('整件都沒有改造前的照片：用施工中和完工後，標籤照�
   assert.deepEqual([m.room, m.before.id, m.after.id], ['餐廳', '1', '2']); assert.ok(t.includes('施工中') && !t.includes('改造前</span>'));
   const k = heroPair({ ...base, photos: L, cover: '5' }); assert.deepEqual([k.room, k.before.id, k.after.id], ['客廳', '3', '5']);
   assert.equal(heroPair({ ...base, photos: [...L, ph('6', 'before', '廚房'), ph('7', 'after', '廚房')] }).room, '廚房'); assert.equal(heroPair({ ...base, photos: [ph('8', 'after')] }), null);
+});
+test('案例順序：看得到改造前後的最前面，再來是有改造前照片的，最後是只有施工中的；同一級照原本順序，不改到原陣列', () => {
+  const mid = [ph('1', 'during'), ph('2', 'after')], c = (slug, photos, o = {}) => ({ ...base, slug, photos, ...o });
+  const L = [c('中1', mid), c('有前', [ph('3', 'before', '陽台'), ...mid]), c('中2', mid), c('前後1', [ph('4', 'before'), ph('5', 'after')]), c('沒照片', undefined), c('前後2', [ph('6', 'before'), ...mid])];
+  assert.deepEqual(bySeen(L).map((x) => x.slug), ['前後1', '前後2', '有前', '中1', '中2', '沒照片']); assert.equal(L[0].slug, '中1');
 });

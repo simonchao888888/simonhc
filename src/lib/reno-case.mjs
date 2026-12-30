@@ -29,6 +29,8 @@ export function heroPair(c) {
   const r = rooms(c).find((q) => !q.split && q.during.length && q.after.length);
   return r ? { room: r.room, before: r.during[0], after: r.after[0], split: false } : m;
 }
+/** 案例的排列順序：卡片上看得到改造前後的最前面，再來是有改造前照片的，最後是只有施工中的；同一級照傳進來的順序（新的在前） */
+export const bySeen = (L) => { const k = (c) => (heroPair(c)?.before.kind === 'before' ? 0 : (c.photos || []).some((p) => p.kind === 'before') ? 1 : 2); return [...L].sort((a, b) => k(a) - k(b)); };
 export const costOf = (c) => (has(c.cost_total) ? Number(c.cost_total) : Math.round((c.itemized_cost || []).reduce((a, q) => a + q.amount, 0) / 1000) / 10);
 /** 卡片與案例頁上方的重點數字；沒有就不顯示，不補 0 */
 export function caseNums(c) {
