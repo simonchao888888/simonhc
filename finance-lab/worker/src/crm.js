@@ -118,18 +118,18 @@ async function sendGuide(env, cid, email) {
 }
 
 // Google 帳號一鍵帶入 Email：只用來證明「這個信箱是本人的」（等同完成雙重確認），只取 email，不存姓名、頭像或 Google ID。
-async function verifyGoogle(env, cred) {
+export async function verifyGoogle(env, cred) {
   const cid = env.GOOGLE_CLIENT_ID;
   if (!cid || typeof cred !== 'string' || cred.length > 4000) return null;
   if (env.ENVIRONMENT === 'development' && cred.startsWith('test.')) { // 本機測試用（未簽章的假憑證），正式環境不接受
-    try { return { email: L.normEmail(JSON.parse(atob(cred.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).email) }; } catch { return null; }
+    try { const j = JSON.parse(atob(cred.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))); return { email: L.normEmail(j.email), iat: Number(j.iat) || 0 }; } catch { return null; }
   }
   try {
     const r = await fetch('https://oauth2.googleapis.com/tokeninfo?id_token=' + encodeURIComponent(cred));
     if (!r.ok) return null;
     const j = await r.json();
     if (j.aud !== cid || !['accounts.google.com', 'https://accounts.google.com'].includes(j.iss) || String(j.email_verified) !== 'true' || Number(j.exp) * 1000 < Date.now()) return null;
-    return { email: L.normEmail(j.email) };
+    return { email: L.normEmail(j.email), iat: Number(j.iat) || 0 };
   } catch { return null; }
 }
 

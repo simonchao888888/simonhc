@@ -7,7 +7,7 @@ import { renewalApi, renewalAdmin } from './renewal.js';
 import { interiorApi } from './interior.js';
 import { renovationApi, renovationAdmin, renovationPurge } from './renovation.js';
 import { contentTick } from './renovation-content.js';
-import { crmApi, crmAdmin, cors, welcomeTick, weeklyTick, handleCrmEvent, crmMaintenance } from './crm.js';
+import { verifyGoogle, crmApi, crmAdmin, cors, welcomeTick, weeklyTick, handleCrmEvent, crmMaintenance } from './crm.js';
 
 const CONSENT_VERSION = '2026-12-08';
 const TOPICS = ['mortgage', 'credit', 'asset', 'business', 'basics', 'tech', 'risk', 'fed', 'cbc', 'fsc', 'data'];
@@ -331,10 +331,23 @@ export async function sendNewsletter(env, issue, { test = false } = {}) {
 }
 
 // ---------------- 管理 API ----------------
+// 用 Google 帳號登入「老屋價值再造」後台：只認 ADMIN_GOOGLE_EMAILS 名單上的信箱，換一張 12 小時的登入證；只能用在 /api/admin/renovation/*，其他後台仍要密碼
+const gAllowed = (env, email) => String(env.ADMIN_GOOGLE_EMAILS || '').split(',').map(L.normEmail).filter(Boolean).includes(email);
+const gSign = (env, exp, email) => L.hmac(env.HASH_KEY, `reno-admin-google:${exp}:${email}`);
+async function googleLogin(req, env, ip) {
+  if (req.method !== 'POST' || !L.sameOrigin(req, env)) return L.json({ ok: false, error: '來源不允許' }, 403);
+  let b; try { b = await req.json(); } catch { b = {}; }
+  const g = await verifyGoogle(env, b?.credential), now = Date.now();
+  if (!g || !g.email || Math.abs(now / 1000 - g.iat) > 600) { await L.limited(req, `admfail:${ip}`, 10, 900); return L.json({ ok: false, error: 'Google 登入沒有通過，請再按一次。' }, 403); }
+  if (!gAllowed(env, g.email)) { await L.limited(req, `admfail:${ip}`, 10, 900); return L.json({ ok: false, error: `${L.hintEmail(g.email)} 沒有後台權限，請換成管理者的 Google 帳號。` }, 403); }
+  const exp = now + 12 * 3600e3; await audit(env, req, 'google', 'renovation.login');
+  return L.json({ ok: true, token: `g~${exp}~${g.email}~${await gSign(env, exp, g.email)}` });
+}
 async function adminAuth(req, env) {
   const tok = (req.headers.get('authorization') || '').replace(/^Bearer\s+/i, '');
   if (!tok) return null;
   if (env.ADMIN_TOKEN && L.safeEqual(tok, env.ADMIN_TOKEN)) return { id: 'owner', role: 'owner' };
+  if (tok.startsWith('g~')) { const [, exp, email, sig] = tok.split('~'); return Number(exp) > Date.now() && gAllowed(env, email) && L.safeEqual(sig, await gSign(env, exp, email)) ? { id: 'google', role: 'owner', only: 'renovation/' } : null; }
   const u = await env.DB.prepare('SELECT id, role FROM admin_users WHERE token_hash=?').bind(await L.sha256(tok)).first();
   if (u) await env.DB.prepare('UPDATE admin_users SET last_login_at=? WHERE id=?').bind(L.nowIso(), u.id).run();
   return u || null;
@@ -344,8 +357,10 @@ async function admin(req, env, path) {
   if (await L.limited(req, `adm:${ip}`, 120, 60)) return L.json({ ok: false }, 429);
   // 同一來源密碼錯 10 次，15 分鐘內不再比對密碼（輸入正確的也一樣）
   if (await L.reached(`admfail:${ip}`, 10)) return L.json({ ok: false, error: '密碼錯誤次數過多，請 15 分鐘後再試。' }, 429);
+  if (path === 'renovation/google') return googleLogin(req, env, ip);
   const user = await adminAuth(req, env);
   if (!user) { if (req.headers.get('authorization')) await L.limited(req, `admfail:${ip}`, 10, 900); return L.json({ ok: false, error: 'unauthorized' }, 401); }
+  if (user.only && !path.startsWith(user.only)) return L.json({ ok: false, error: '這個登入只能用在老屋價值再造的後台' }, 403);
   const can = (r) => ({ owner: 3, editor: 2, viewer: 1 })[user.role] >= ({ owner: 3, editor: 2, viewer: 1 })[r];
   const q = (sql, ...a) => env.DB.prepare(sql).bind(...a);
   const day = new Date(Date.now() - 24 * 3600e3).toISOString();

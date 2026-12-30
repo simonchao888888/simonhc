@@ -3,7 +3,7 @@ import L from '../../../layouts/RenoLayout.astro';
 import '../../../styles/reno-admin.css';
 ---
 <L title="管理後台" description="老屋價值再造管理後台" admin>
-  <div class="w adm" id="adm"><form id="login"><h1>管理後台</h1><p>使用 Simon HC 後台密碼登入。密碼只留在這個分頁，關閉就登出。</p><input class="sr" type="text" name="username" autocomplete="username" value="simonhc" tabindex="-1" aria-hidden="true" readonly /><label for="tok"><span>後台密碼</span><input id="tok" name="password" type="password" autocomplete="current-password" /></label><p class="er" id="lerr" role="alert"></p><button class="btn">登入</button></form>
+  <div class="w adm" id="adm"><form id="login"><h1>管理後台</h1><p>用管理者的 Google 帳號登入，不需要密碼。關閉分頁或 12 小時後會登出。</p><div id="gbtn"></div><p class="fine" id="gmsg" role="status">正在載入 Google 登入</p><p class="or">或用後台密碼登入</p><input class="sr" type="text" name="username" autocomplete="username" value="simonhc" tabindex="-1" aria-hidden="true" readonly /><label for="tok"><span>後台密碼</span><input id="tok" name="password" type="password" autocomplete="current-password" /></label><p class="er" id="lerr" role="alert"></p><button class="btn">登入</button></form>
   <div id="app" hidden><div class="abar"><h1>管理後台</h1><button type="button" class="btn line sm" id="logout">登出</button></div><div class="tabs" id="tabs" role="group" aria-label="管理項目"></div><div id="view"></div></div><p class="toast" id="amsg" role="status" hidden></p></div>
 </L>
 <script>import '../../../scripts/reno/admin.js';</script>

@@ -6,7 +6,7 @@
 - 三項完成的方式：首圖——後台有一件案例勾「放在首頁最上面」；案例——後台發布 3 件；指南——後台「網站設定」填核對者並勾同意（頁面上的提醒會自動換成名字）。完成後把 `waived` 拿掉、`ok` 改 `true`。
 
 ## 內容怎麼到網站上
-1. Simon 在 `/renovation/admin/`（用 Simon HC 後台密碼）建案例、放前中後照片、寫筆記、換首頁圖、改設定。照片先在他的裝置上縮小並重新存成 JPEG（拍照地點會去掉），以 base64 存在 D1 的 `renovation_photos`；草稿只有登入才看得到。
+1. Simon 在 `/renovation/admin/`（用 Google 帳號登入，信箱名單在 `finance-lab/worker/wrangler.toml` 的 `ADMIN_GOOGLE_EMAILS`，只能進老屋後台；或用 Simon HC 後台密碼）建案例、放前中後照片、寫筆記、換首頁圖、改設定。照片先在他的裝置上縮小並重新存成 JPEG（拍照地點會去掉），以 base64 存在 D1 的 `renovation_photos`；草稿只有登入才看得到。
 2. 公開的內容一有變動，Worker 就觸發 `deploy.yml`（`touchSite`）；150 秒內的多次修改合併成下一次，由每 5 分鐘的排程補送（`contentTick`）。
 3. 建置時 `scripts/renovation/sync_content.mjs` 讀 `/api/renovation/content`，照片轉成 640／1280／1600 的 WebP 與分享圖，產生 `src/data/renovation/content.json`、`public/renovation/photos/`（都不進 repo）。上一版網站已經有的照片直接沿用。後台連不上就用上一版網站的 `content.json`；兩邊都連不上才停止部署，舊網站留在線上。
 4. 後台打的標題，如果用到標題字型沒有的字，同步時會從 `serif-common.woff2` 另外做一個小字型。
