@@ -1,73 +1,5 @@
 [
  {
-  "at": "2026-12-23T04:13:55+08:00",
-  "stage": "events",
-  "day": "2026-12-23",
-  "ok": true,
-  "results": {
-   "events": {
-    "green": 0,
-    "yellow": 0,
-    "red": 0,
-    "ai": 0,
-    "backfill": 0
-   },
-   "media": {
-    "events": 99,
-    "themes": {
-     "policy": 64,
-     "banking": 21,
-     "insurance": 2,
-     "bonds": 3,
-     "stocks": 6,
-     "tech": 1,
-     "realestate": 2
-    },
-    "changed": false
-   }
-  }
- },
- {
-  "at": "2026-12-23T05:08:20+08:00",
-  "stage": "events",
-  "day": "2026-12-23",
-  "ok": true,
-  "results": {
-   "events": {
-    "green": 0,
-    "yellow": 0,
-    "red": 0,
-    "ai": 0,
-    "backfill": 0
-   },
-   "media": {
-    "events": 99,
-    "themes": {
-     "policy": 64,
-     "banking": 21,
-     "insurance": 2,
-     "bonds": 3,
-     "stocks": 6,
-     "tech": 1,
-     "realestate": 2
-    },
-    "changed": false
-   },
-   "newsletter_selfheal": {
-    "number": 12,
-    "mode": "knowledge_feature",
-    "subject": "Simon 金融早報 第 12 期｜今日知識專題：家庭財務壓力測試：收入中斷、利率上升、資產下跌三種情境怎麼算",
-    "late": null
-   },
-   "precheck": {
-    "at": "2026-12-23T05:08:20+08:00",
-    "ok": true,
-    "errors": [],
-    "links": 9
-   }
-  }
- },
- {
   "at": "2026-12-23T07:58:59+08:00",
   "stage": "indicators",
   "day": "2026-12-23",
@@ -5235,6 +5167,50 @@
  },
  {
   "at": "2026-12-30T10:20:48+08:00",
+  "stage": "events",
+  "day": "2026-12-30",
+  "ok": true,
+  "results": {
+   "events": {
+    "green": 0,
+    "yellow": 0,
+    "red": 0,
+    "ai": 0,
+    "backfill": 0
+   },
+   "calendar": {
+    "pending": 0,
+    "added": 0
+   },
+   "media": {
+    "events": 108,
+    "themes": {
+     "banking": 24,
+     "policy": 69,
+     "realestate": 3,
+     "insurance": 2,
+     "bonds": 3,
+     "stocks": 6,
+     "tech": 1
+    },
+    "changed": false
+   }
+  }
+ },
+ {
+  "at": "2026-12-30T10:56:42+08:00",
+  "stage": "indicators",
+  "day": "2026-12-30",
+  "ok": true,
+  "results": {
+   "indicators": {
+    "ok": 23,
+    "bad": 0
+   }
+  }
+ },
+ {
+  "at": "2026-12-30T10:56:56+08:00",
   "stage": "events",
   "day": "2026-12-30",
   "ok": true,
