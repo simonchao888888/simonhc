@@ -1,7 +1,15 @@
-"""更正紀錄與作業紀錄的公開版（最小揭露）。python3 -m pipeline.v4_build <輸出> --registry road（V8）時使用；原始紀錄（data/corrections_log.json、data/ops_runs.json）不變。
+"""更正紀錄、作業紀錄與來源標題的公開版（最小揭露）。python3 -m pipeline.v4_build <輸出> --registry road（V8）時使用；原始紀錄（data/corrections_log.json、data/ops_runs.json）不變。
 為什麼：原始紀錄是查證過程的工作筆記，寫了哪家報導怎麼描述當事人、債務、親屬關係、年齡、樓層，也寫了還沒有收錄的線索。
 這些不需要公開；公開的部分只留「哪一天、哪一筆、改了哪些欄位」，撤下的才寫原因類別。"""
 import re
+# 新聞來源的標題一律用中性寫法（媒體：地點＋類型）。每日排程收的新聞本來就這樣寫，這裡處理早期照抄原標題的三百多則：
+# 原標題常有血腥字眼、年齡、樓層或對當事人的指控。媒體、日期與連結不變，要看原標題可以點原文。
+_KIND = {'fire': '致死火災', 'homicide': '命案', 'suicide': '死亡事件', 'co': '一氧化碳中毒', 'gas': '氣爆', 'other': '死亡事件'}
+def news_titles(e):
+    raw = lambda s: s['kind'] == 'news' and not s['title'].startswith('（')
+    if not any(raw(s) for s in e['sources']): return e
+    return dict(e, sources=[dict(s, title=f"（{s['publisher']}：{e['public_location_label']}{_KIND.get(e['event_type'], '死亡事件')}報導）") if raw(s) else s for s in e['sources']])
+
 ASPECT = [('位置', r'地點|路段|行政區|縣市|路名|位置|定位|社區名稱|地標|\baddr\b|\bdist\b|嘉義市|三重區|中壢區|朴子市'), ('日期', r'日期|案發日|發現日|某一天|\bdate\b'), ('類型', r'類型|型態|\btype\b|\bkind\b|改為刑案|事件類別'),
           ('建物用途', r'建物用途|由「住宅命案」|由「住處附近」|改標為非建物'), ('查證等級', r'\blvl\b|級數|多方查證改為單一|B 級改為 C'), ('死亡人數', r'死亡人數|\bdeaths\b'), ('摘要', r'摘要|summary|改寫說明|判決|起訴|後續結果|羈押|偵結|偵辦'), ('註記', r'註記|\bwarn\b|注意事項|加註|類別說明'),
           ('來源標題', r'來源標題'), ('來源', r'來源(?!標題)|報導|獨立|新聞網')]

@@ -137,7 +137,7 @@ class TestV7Site:
             assert not METHOD.search(txt), (f, METHOD.search(txt)[0])
 
 # ---------- V8 ----------
-FLOOR = r'(?<![○\d至、])(?:地下)?(?:\d{1,2}|[一二三四五六七八九十]{1,3})樓(?!層|梯|板|高|鐵皮|加蓋|是|為|以上|社區|大樓|公寓|透天)'
+FLOOR = r'(?<![○\d至、])(?:地下)?(?:\d{1,2}|[一二三四五六七八九十]{1,3})樓(?!層|梯|板|高(?!處)|鐵皮|加蓋|是|為|以上|社區|大樓|公寓|透天)'
 PRIVATE = {'門牌': re.compile(r'(?:路|街|大道|段|巷|弄)\s*\d[\d之\-]*\s*號(?!線|道|公路|出口|公車|高速|碼頭|橋|隧道)'), '巷弄': re.compile(r'\d+\s*[巷弄](?!口)'), '室號': re.compile(r'\d{3,4}\s*室(?!內)'),
            '方式': re.compile(METHOD.pattern + r'|服毒|吞藥'), '手機': re.compile(r'(?<!\d)(?<!字第)09\d{2}[-\s]?\d{3}[-\s]?\d{3}(?!\d)')}
 def plain(h): return re.sub(r'<[^>]+>', ' ', re.sub(r'<script[^>]*src=[^>]*></script>|<style[\s\S]*?</style>', '', h))
@@ -204,6 +204,7 @@ class TestV8Site:
             for t in [e['public_summary'], e['public_location_label']] + [s['title'] for s in e['sources'] if '案件編號' not in s['title']]:
                 t = re.sub(r'一樓|騎樓|頂樓|[\d一二三四五六七八九十]+層樓', '', t); m = re.search(FLOOR, t)
                 assert not m, (e['event_id'], t[max(0, m.start() - 20):m.end() + 10])
+            for x in e['sources']: assert x['kind'] != 'news' or x['title'].startswith('（'), (e['event_id'], x['title'])      # 新聞標題一律中性寫法，不照抄原標題
             if e['source_type'] == 'registry':
                 assert e['location_precision'] in ('road', 'district', 'city') and re.fullmatch(r'\d{4}-\d\d', e['event_date']), e['event_id']
                 for r in e['registry']: assert not (r['floor'] or r['total_floors'] or r['price'] or r['serial'] or r['target']), e['event_id']

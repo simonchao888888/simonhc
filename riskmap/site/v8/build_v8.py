@@ -329,7 +329,7 @@ def build_event_pages():
         if reg:
             WL = {'D': '記載曾發生', 'DC': '位置在公設或屋外', 'S': '用語疑似或不明確'}; full = not ROAD_ONLY
             regh = f'''<h2>實價登錄備註（{len(reg)} 筆交易）</h2><p class="mu8">備註是申報人填寫的內容，不是政府查證過的事實，也不是法律上的凶宅認定。{"門牌、樓層、金額與方式用語不顯示，以 ○ 代替。" if ROAD_ONLY else "自殺方式的用語不顯示。"}</p>
-<div class="tb8"><table><thead><tr><th>{"交易年月" if ROAD_ONLY else "交易日期"}</th><th>類別</th><th>建物型態</th>{"<th>移轉層次</th><th>總價</th>" if full else ""}<th>備註</th></tr></thead><tbody>{''.join(f'''<tr><td class="num">{E(x["trade_date"])}</td><td>{ {"sale": "買賣", "rent": "租賃"}[x["kind"]]}</td><td>{E(x["building_type"] or "—")}</td>{f"<td>{E(x['floor'] or '—')}／{E(x['total_floors'] or '—')}</td><td class='num'>{fmt(x['price']) if x.get('price') else '—'}</td>" if full else ""}<td>{E(x["note"])}<small>{WL[x["wording"]]}・{E(x["season"])} 季檔</small></td></tr>''' for x in reg)}</tbody></table></div>'''
+<div class="tb8"><table><thead><tr><th>{"交易年月" if ROAD_ONLY else "交易日期"}</th><th>類別</th><th>建物型態</th>{"<th>移轉層次</th><th>總價</th>" if full else ""}<th>備註</th></tr></thead><tbody>{''.join(f'''<tr><td class="num">{E(x["trade_date"])}</td><td class="nw">{ {"sale": "買賣", "rent": "租賃"}[x["kind"]]}</td><td>{E(x["building_type"] or "—")}</td>{f"<td>{E(x['floor'] or '—')}／{E(x['total_floors'] or '—')}</td><td class='num'>{fmt(x['price']) if x.get('price') else '—'}</td>" if full else ""}<td>{E(x["note"])}<small class="bl">{WL[x["wording"]]}・{E(x["season"])} 季檔</small></td></tr>''' for x in reg)}</tbody></table></div>'''
         corr = CORR.get(eid, []); corrh = ('<h2>更正紀錄</h2><ul class="cr8">' + ''.join(f'<li><time>{E(x["date"])}</time>{E(x["action"])}{f"<small>{E(x['reason'])}</small>" if x["reason"] else ""}</li>' for x in corr) + '</ul>') if corr else ''
         relh = ''
         if e.get('related_ids') and any(r in EVENTS for r in e['related_ids']):
@@ -371,6 +371,9 @@ HOLD = {'jud-tpsv-115-taishang-65': '求死行為與死亡結果緊密相連，�
 SPLIT = [('死亡結果一定要發生在屋內嗎？', [('不一定', '屋內求死、醫院死亡，仍算瑕疵', 'jud-tpsv-115-taishang-65'), ('要', '無法證明死在建物內，買方敗訴', 'jud-tcdv-114-zhongsu-307')]),
          ('房東能向自殺房客的遺產求償嗎？', [('可以', '認定有間接故意，遺產要負責', 'jud-pcdv-112-jianshang-378'), ('不行', '純粹經濟損失，難認有故意', 'jud-tphv-109-shang-81')]),
          ('不在屋內、年代久遠也算嗎？', [('算', '緊鄰大門的梯間，影響可比屋內', 'jud-scdv-113-su-1340'), ('不算', '23 年前的事件，無法確認死在屋內', 'jud-tphv-113-shangyi-628')])]
+def linkify(t):
+    """純文字裡的網址改成連結文字，長網址不會撐破手機版面。"""
+    return re.sub(r'https?://[\w./%~?&=;#+-]+', lambda m: f'<a href="{m[0]}" target="_blank" rel="noopener">裁判書原文</a>', E(t))
 def court_short(c): return c['court'].replace('臺灣', '')
 def build_legal():
     path = 'legal/'; cases = sorted(V.JUD['cases'], key=lambda c: c['date'], reverse=True); ids = {c['id']: c for c in cases}
@@ -395,7 +398,7 @@ def build_legal():
 <div class="eg8"><div class="mn8"><h2 class="f">爭點</h2><p class="ld8">{E(c["issue"])}</p>
 <div class="vs8"><section><h2>當事人怎麼主張</h2><p class="mu8">兩造的說法，不是法院認定的事實</p><p>{E(c["claims"])}</p></section><section class="ct"><h2>法院認定的事實</h2><p class="mu8">法院採信、寫進判決的部分</p><p>{E(c["facts"])}</p></section></div>
 <h2>法院的法律判斷</h2><p class="bd8">{E(c["reasoning"])}</p><h2>裁判結果</h2><p class="bd8 st">{E(c["result"])}</p>
-<h2>適用法規</h2><ul class="tg8">{''.join(f'<li>{E(x)}</li>' for x in c['laws'])}</ul><section class="lm8"><h2>研究限制</h2><p>{E(c["limits"])}</p></section>{f"<h2>相關新聞</h2><ol class='so8'>{news}</ol>" if news else ""}</div>
+<h2>適用法規</h2><ul class="tg8">{''.join(f'<li>{E(x)}</li>' for x in c['laws'])}</ul><section class="lm8"><h2>研究限制</h2><p>{linkify(c["limits"])}</p></section>{f"<h2>相關新聞</h2><ol class='so8'>{news}</ol>" if news else ""}</div>
 <aside class="sd8"><nav class="ln8"><a class="b8 p w" href="{E(c["source_url"])}" target="_blank" rel="noopener">{ic("external-link", "ic sm")}司法院裁判書原文</a><a class="b8 w" href="{rel(p, path)}">全部裁判研究</a></nav>
 <dl class="id8 w"><div><dt>法院</dt><dd>{E(c["court"])}</dd></div><div><dt>字號</dt><dd>{E(c["case_no"])}</dd></div><div><dt>裁判日期</dt><dd>{E(c["date"])}</dd></div><div><dt>審級</dt><dd>{E(c["case_type"])}・{E(c["level"])}</dd></div><div><dt>是否確定</dt><dd>{E(c["finality"])}</dd></div><div><dt>主題</dt><dd>{"、".join(E(t) for t in c["topics"])}</dd></div><div><dt>原文核對</dt><dd>{E(c["checked"])}</dd></div><div><dt>審核狀態</dt><dd>{V.REVIEW}</dd></div></dl>
 <div class="bx8"><h2>怎麼使用這份整理</h2><p>摘要由本站改寫，不是法律意見。有實際爭議請諮詢律師。</p></div><a class="lk" href="{rel(p, "legal/" + nx["id"] + "/")}">下一件：{E(court_short(nx))} {E(nx["case_no"])}{ic("arrow-right", "ic sm")}</a></aside></div></article>'''
@@ -459,7 +462,7 @@ def build_cities():
         c = B.CNAME[n]; s = B.CBY[n]; slug = c['slug']; p = f'city/{slug}/'; k = CNT[CC[n]]; inc = k[0] - k[2]; ts = c['towns']; we = sum(1 for t in ts if B.TBY[t]['total'])
         rs = [r for r in ROWS if R_(r, 'slug') == slug]; ri = [r for r in rs if R_(r, 'source_type') != 'registry']; yrs = collections.Counter(R_(r, 'year') for r in ri if R_(r, 'year')); ty = collections.Counter(R_(r, 'type') for r in ri); tx = sum(len(EVENTS[R_(r, 'id')].get('registry') or []) for r in rs)
         rng = span(min(yrs), max(yrs)) if yrs else '—'; lv = collections.Counter(R_(r, 'level') for r in ri); unk = k[0] - sum(CNT.get(t, [0])[0] for t in ts)
-        intro = (f'{n}目前收錄 {inc} 件事故（{rng} 年）與 {k[2]} 戶交易揭露，分布在 {we} 個行政區（全縣市 {len(ts)} 個）。' if k[0] else f'{n}目前沒有符合收錄條件的紀錄。') + f'事故中 {lv["A"]} 件有消防署官方紀錄、{lv["B"]} 件經兩家以上獨立媒體查證、{lv["C"]} 件只有單一新聞來源。'
+        intro = (f'{n}目前收錄 {fmt(inc)} 件事故（{rng} 年）與 {fmt(k[2])} 戶交易揭露，分布在 {we} 個行政區（全縣市 {len(ts)} 個）。' if k[0] else f'{n}目前沒有符合收錄條件的紀錄。') + f'事故中 {fmt(lv["A"])} 件有消防署官方紀錄、{fmt(lv["B"])} 件經兩家以上獨立媒體查證、{fmt(lv["C"])} 件只有單一新聞來源。'
         kp = [(f'events/?city={slug}&amp;src=incident', '事故紀錄', inc, '件', f'{rng} 年'), (f'events/?city={slug}&amp;src=registry', '交易揭露', k[2], '戶', f'{tx} 筆交易的實價登錄備註'), (f'events/?city={slug}&amp;view=residential', '住宅相關', k[1], '筆', '含交易揭露，與前兩項重疊'), (f'map/?city={slug}', '有紀錄的行政區', we, f'／{len(ts)} 區', '沒有紀錄不代表沒有發生')]
         mxt = max(ty.values()) if ty else 1
         types = ''.join(f'<a href="{rel(p, "events/")}?city={slug}&amp;type={t}"><span class="l"><span>{B.TYPE_L[t]}</span><b>{fmt(v)}<small>件</small></b></span><span class="t"><i style="--w:{v / mxt * 100:.1f}%"></i></span></a>' for t, v in ty.most_common())
