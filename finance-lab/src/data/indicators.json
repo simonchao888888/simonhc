@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-30T19:30:53+08:00",
+ "updated_at": "2026-12-31T01:28:27+08:00",
  "items": [
   {
    "id": "fed_target",
@@ -16,7 +16,7 @@
     4.0,
     4.25
    ],
-   "period": "2026-12-29",
+   "period": "2026-12-30",
    "history": [
     {
      "date": "2020-01-01",
@@ -130,7 +130,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-30T19:30:38+08:00",
+   "fetched_at": "2026-12-31T01:28:01+08:00",
    "revisions": [],
    "stale": false
   },
@@ -218,7 +218,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-30T19:30:40+08:00",
+   "fetched_at": "2026-12-31T01:28:04+08:00",
    "revisions": [],
    "stale": false
   },
@@ -382,7 +382,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-30T19:30:40+08:00",
+   "fetched_at": "2026-12-31T01:28:04+08:00",
    "revisions": [],
    "stale": false
   },
@@ -546,7 +546,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-30T19:30:40+08:00",
+   "fetched_at": "2026-12-31T01:28:04+08:00",
    "revisions": [],
    "stale": false
   },
@@ -710,7 +710,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-30T19:30:40+08:00",
+   "fetched_at": "2026-12-31T01:28:04+08:00",
    "revisions": [],
    "stale": false
   },
@@ -874,7 +874,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-30T19:30:40+08:00",
+   "fetched_at": "2026-12-31T01:28:04+08:00",
    "revisions": [],
    "stale": false
   },
@@ -1040,7 +1040,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-30T19:30:40+08:00",
+   "fetched_at": "2026-12-31T01:28:04+08:00",
    "revisions": [],
    "stale": false
   },
@@ -1204,7 +1204,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-30T19:30:46+08:00",
+   "fetched_at": "2026-12-31T01:28:13+08:00",
    "revisions": [],
    "stale": false
   },
@@ -1383,7 +1383,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-30T19:30:49+08:00",
+   "fetched_at": "2026-12-31T01:28:17+08:00",
    "revisions": [],
    "stale": false
   },
@@ -1547,7 +1547,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-30T19:30:50+08:00",
+   "fetched_at": "2026-12-31T01:28:19+08:00",
    "revisions": [],
    "stale": false
   },
@@ -1712,7 +1712,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-30T19:30:51+08:00",
+   "fetched_at": "2026-12-31T01:28:21+08:00",
    "revisions": [],
    "stale": false
   },
@@ -1879,7 +1879,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-30T19:30:51+08:00",
+   "fetched_at": "2026-12-31T01:28:21+08:00",
    "revisions": [],
    "stale": false
   },
@@ -2046,7 +2046,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-30T19:30:51+08:00",
+   "fetched_at": "2026-12-31T01:28:21+08:00",
    "revisions": [],
    "stale": false
   },
@@ -2213,7 +2213,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-30T19:30:51+08:00",
+   "fetched_at": "2026-12-31T01:28:21+08:00",
    "revisions": [],
    "stale": false
   },
@@ -2379,7 +2379,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-30T19:30:51+08:00",
+   "fetched_at": "2026-12-31T01:28:21+08:00",
    "revisions": [],
    "stale": false
   },
@@ -2545,7 +2545,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-30T19:30:51+08:00",
+   "fetched_at": "2026-12-31T01:28:21+08:00",
    "revisions": [],
    "stale": false
   },
@@ -2711,7 +2711,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-30T19:30:51+08:00",
+   "fetched_at": "2026-12-31T01:28:21+08:00",
    "revisions": [],
    "stale": false
   },
@@ -2727,7 +2727,7 @@
    "release": "紐約聯準銀行每營業日 09:00（美東）公布前一營業日數值",
    "series_code": "NY Fed EFFR（備援 FRED EFFR）",
    "value": 4.14,
-   "period": "2026-12-28",
+   "period": "2026-12-29",
    "history": [
     {
      "date": "2025-12-31",
@@ -2778,12 +2778,12 @@
      "v": 3.89
     },
     {
-     "date": "2026-12-28",
+     "date": "2026-12-29",
      "v": 4.14
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-30T19:30:51+08:00",
+   "fetched_at": "2026-12-31T01:28:21+08:00",
    "revisions": [],
    "stale": false
   },
@@ -2950,7 +2950,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-30T19:30:51+08:00",
+   "fetched_at": "2026-12-31T01:28:21+08:00",
    "revisions": [],
    "stale": false
   },
@@ -3116,7 +3116,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-30T19:30:52+08:00",
+   "fetched_at": "2026-12-31T01:28:23+08:00",
    "revisions": [],
    "stale": false
   },
@@ -3282,7 +3282,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-30T19:30:52+08:00",
+   "fetched_at": "2026-12-31T01:28:24+08:00",
    "revisions": [],
    "stale": false
   },
@@ -3448,7 +3448,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-30T19:30:53+08:00",
+   "fetched_at": "2026-12-31T01:28:26+08:00",
    "revisions": [],
    "stale": false
   },
@@ -3614,7 +3614,7 @@
     }
    ],
    "status": "ok",
-   "fetched_at": "2026-12-30T19:30:53+08:00",
+   "fetched_at": "2026-12-31T01:28:27+08:00",
    "revisions": [],
    "stale": false
   }
