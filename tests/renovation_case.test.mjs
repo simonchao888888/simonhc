@@ -1,7 +1,7 @@
 // 案例頁版型：多行文字轉清單、沒有資料就不出現空框、內容一律跳脫。node --test tests/renovation_case.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { text, caseHtml } from '../src/lib/reno-case.mjs';
+import { text, caseHtml, heroPair, compare } from '../src/lib/reno-case.mjs';
 const img = (p, w) => `/x/${p.id}-${w}.webp`, ph = (id, kind, room = '客廳') => ({ id, kind, room, alt: '', w: 1200, h: 800 });
 const base = { slug: 'a', title: '測試', goal: '一句話', photos: [ph('1', 'before'), ph('2', 'after')] };
 test('工項一行一項；冒號結尾的行當小標', () => {
@@ -20,3 +20,9 @@ test('沒有基本資料就不出現空框；有才出現', () => {
 });
 test('沒有的數字不顯示、不補 0', () => { const t = caseHtml(base, { img }); for (const k of ['投入', '月租', '花了多少', '結果', '萬元']) assert.ok(!t.includes(k), k); });
 test('首圖立刻解碼，其他圖延後', () => { const t = caseHtml({ ...base, photos: [...base.photos, ph('3', 'during')] }, { img }); assert.equal((t.match(/decoding="sync"/g) || []).length, 2); assert.equal((t.match(/decoding="async"/g) || []).length, 1); });
+test('首屏用看得出差別的那一組：同角度前後照 → 同角度施工中和完工後 → 並排', () => {
+  const k = [ph('1', 'before', '廚房'), ph('2', 'after', '廚房')], l = [ph('3', 'during'), ph('4', 'after')];
+  assert.equal(heroPair({ ...base, photos: [...k, ...l] }).room, '廚房');
+  const p = heroPair({ ...base, split_rooms: ['廚房'], photos: [...k, ...l] }), t = compare(p, img); assert.equal(p.room, '客廳'); assert.ok(t.includes('施工中') && !t.includes('改造前'));
+  const s = heroPair({ ...base, split_rooms: ['廚房'], photos: k }); assert.ok(s.split && compare(s, img).includes('class="ab"'));
+});
