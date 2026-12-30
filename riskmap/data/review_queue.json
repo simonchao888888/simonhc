@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-30T09:37:51+08:00",
- "count": 14,
+ "generated_at": "2026-12-30T09:39:49+08:00",
+ "count": 15,
  "items": [
   {
    "event": {
@@ -912,6 +912,91 @@
    },
    "reasons": [
     "tw-2010-01-wuqi-home-newborn: 未核准事件不得進入公開資料"
+   ]
+  },
+  {
+   "event": {
+    "event_id": "tw-2009-11-zhutang-vacant-house-two",
+    "event_type": "other",
+    "event_date": "2009-11-18",
+    "date_precision": "day",
+    "year": 2009,
+    "city_name": "彰化縣",
+    "city_code": "10007",
+    "district_name": "竹塘鄉",
+    "district_code": "10007250",
+    "public_location_label": "彰化縣竹塘鄉",
+    "location_precision": "district",
+    "road": null,
+    "building_use": "unknown",
+    "space_type": "unknown",
+    "residential_relevance": "unknown",
+    "cause": null,
+    "deaths": 2,
+    "verification_level": "B",
+    "source_type": "news",
+    "source_label": "新聞查證",
+    "public_summary": "竹塘鄉濁水溪堤防旁一間廢棄空屋，2009 年 11 月 18 日除草工人在屋內床上發現一男一女已死亡多時。",
+    "caveat": "日期是發現日，實際死亡時間更早：華視寫兩個多月以上，中國時報引述檢方研判至少半年。屋子當時是沒有人登記居住的空屋，死因與身分報導時都待查，後續沒有查到。兩家都沒有寫路名。",
+    "legal_status": "not_determined",
+    "publication_status": "withdrawn",
+    "sources": [
+     {
+      "publisher": "華視新聞網",
+      "title": "（華視：竹塘空屋發現兩人死亡報導）",
+      "url": "https://news.cts.com.tw/cts/society/200911/200911180346511.html",
+      "date": "2009-11-19",
+      "kind": "news"
+     },
+     {
+      "publisher": "中國時報",
+      "title": "（中國時報：竹塘空屋兩人死亡短訊）",
+      "url": "https://www.chinatimes.com/newspapers/20091119000491-260107?chdtv=",
+      "date": "2009-11-19",
+      "kind": "news"
+     }
+    ],
+    "community": null,
+    "related_ids": [],
+    "tags": [],
+    "created_at": "2026-12-28",
+    "updated_at": "2026-12-28",
+    "last_verified_at": "2026-12-28",
+    "withdraw_reason": "發現地點是沒有人居住的廢棄空屋，死因與身分報導時都待查，不符合住宅與死因的收錄條件，因此撤下。",
+    "view": "unknown_use",
+    "evidence": {
+     "fact": {
+      "value": "confirmed",
+      "note": "2 家獨立媒體"
+     },
+     "independence": {
+      "value": "confirmed",
+      "note": "2 家獨立媒體（同集團、轉載平台不重複計算）"
+     },
+     "date": {
+      "value": "confirmed",
+      "note": "精確到日"
+     },
+     "location": {
+      "value": "partial",
+      "note": "只到鄉鎮市區"
+     },
+     "residential": {
+      "value": "unknown",
+      "note": "來源沒有建物用途"
+     },
+     "cause": {
+      "value": "partial",
+      "note": "依媒體報導的初步調查"
+     },
+     "judicial": {
+      "value": "unknown",
+      "note": "尚未查得相關裁判；收錄紀錄不等於法律上的凶宅認定"
+     }
+    }
+   },
+   "reasons": [
+    "tw-2009-11-zhutang-vacant-house-two: 未核准事件不得進入公開資料"
    ]
   },
   {
