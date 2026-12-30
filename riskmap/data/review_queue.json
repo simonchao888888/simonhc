@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-30T10:06:52+08:00",
- "count": 15,
+ "generated_at": "2026-12-30T10:09:24+08:00",
+ "count": 16,
  "items": [
   {
    "event": {
@@ -827,6 +827,91 @@
    },
    "reasons": [
     "tw-2014-09-daan-dunhua-s2-rooftop-fall: 未核准事件不得進入公開資料"
+   ]
+  },
+  {
+   "event": {
+    "event_id": "tw-2013-02-jianshi-home-toddler",
+    "event_type": "other",
+    "event_date": "2013-02-16",
+    "date_precision": "day",
+    "year": 2013,
+    "city_name": "新竹縣",
+    "city_code": "10004",
+    "district_name": "尖石鄉",
+    "district_code": "10004120",
+    "public_location_label": "新竹縣尖石鄉",
+    "location_precision": "district",
+    "road": null,
+    "building_use": "residential",
+    "space_type": "unknown",
+    "residential_relevance": "confirmed",
+    "cause": null,
+    "deaths": 1,
+    "verification_level": "B",
+    "source_type": "news",
+    "source_label": "新聞查證",
+    "public_summary": "尖石鄉一處住家，一名幼童 2013 年 2 月 16 日病況加重，由救護車送醫途中失去生命跡象，到院後不治死亡。檢警相驗後排除受虐，認為可能是長期營養不良，安排解剖釐清。",
+    "caveat": "檢警沒有認定刑責，解剖結果未查到，類型列其他。住家依中國時報。死者未成年，本站只標到行政區，不寫過程。",
+    "legal_status": "not_determined",
+    "publication_status": "withdrawn",
+    "sources": [
+     {
+      "publisher": "中國時報（中時新聞網）",
+      "title": "（中國時報：尖石幼童營養不良死亡報導）",
+      "url": "https://www.chinatimes.com/newspapers/20130218000295-260106",
+      "date": "2013-02-18",
+      "kind": "news"
+     },
+     {
+      "publisher": "公視新聞網",
+      "title": "（公視：尖石幼童死亡報導）",
+      "url": "https://news.pts.org.tw/article/233525",
+      "date": "2013-02-18",
+      "kind": "news"
+     }
+    ],
+    "community": null,
+    "related_ids": [],
+    "tags": [],
+    "created_at": "2026-12-28",
+    "updated_at": "2026-12-28",
+    "last_verified_at": "2026-12-28",
+    "withdraw_reason": "檢警相驗後排除受虐，認為可能是長期營養不良，沒有認定刑責，不符合收錄條件，因此撤下。",
+    "view": "residential",
+    "evidence": {
+     "fact": {
+      "value": "confirmed",
+      "note": "2 家獨立媒體"
+     },
+     "independence": {
+      "value": "confirmed",
+      "note": "2 家獨立媒體（同集團、轉載平台不重複計算）"
+     },
+     "date": {
+      "value": "confirmed",
+      "note": "精確到日"
+     },
+     "location": {
+      "value": "partial",
+      "note": "只到鄉鎮市區"
+     },
+     "residential": {
+      "value": "confirmed",
+      "note": "來源明確記載為住宅"
+     },
+     "cause": {
+      "value": "partial",
+      "note": "依媒體報導的初步調查"
+     },
+     "judicial": {
+      "value": "unknown",
+      "note": "尚未查得相關裁判；收錄紀錄不等於法律上的凶宅認定"
+     }
+    }
+   },
+   "reasons": [
+    "tw-2013-02-jianshi-home-toddler: 未核准事件不得進入公開資料"
    ]
   },
   {
