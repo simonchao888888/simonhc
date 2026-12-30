@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-30T07:51:31+08:00",
+ "generated_at": "2026-12-30T08:04:51+08:00",
  "data_as_of": "2026-12-30",
- "version": "69102b94168b",
+ "version": "8f70f67732c3",
  "inputs": {
   "official_rows": 1465,
   "news_items": 3544,
@@ -201,6 +201,7 @@
   "nfa-H22L09Q1",
   "nfa-H24A11L1",
   "tw-2010-01-wuqi-home-newborn",
+  "tw-2014-04-luzhu-nankan-shop-home-owner",
   "tw-2014-09-daan-dunhua-s2-rooftop-fall",
   "tw-2021-10-fuxing-residence-man",
   "tw-2022-10-zhongli-community-confinement-three",
@@ -208,8 +209,8 @@
   "tw-2026-04-banqiao-home"
  ],
  "verification_changes": {},
- "published": 5258,
- "review_queue": 11,
+ "published": 5257,
+ "review_queue": 12,
  "review_reasons": [
   "nfa-H22L09Q1: 未核准事件不得進入公開資料",
   "nfa-H24A11L1: 未核准事件不得進入公開資料",
@@ -221,7 +222,8 @@
   "tw-2021-10-fuxing-residence-man: 未核准事件不得進入公開資料",
   "tw-2022-10-zhongli-community-confinement-three: 未核准事件不得進入公開資料",
   "tw-2014-09-daan-dunhua-s2-rooftop-fall: 未核准事件不得進入公開資料",
-  "tw-2010-01-wuqi-home-newborn: 未核准事件不得進入公開資料"
+  "tw-2010-01-wuqi-home-newborn: 未核准事件不得進入公開資料",
+  "tw-2014-04-luzhu-nankan-shop-home-owner: 未核准事件不得進入公開資料"
  ],
  "counties_processed": [
   "南投縣",
@@ -348,13 +350,13 @@
   "司法資料：待授權確認"
  ],
  "totals": {
-  "events": 5258,
+  "events": 5257,
   "verified": 4104,
   "A": 1769,
   "B": 2335,
-  "C": 1154,
+  "C": 1153,
   "official": 1463,
-  "news": 4581,
+  "news": 4580,
   "registry": 306,
   "judicial": 0,
   "deaths_official": 1957,
@@ -364,11 +366,11 @@
   "districts": 368,
   "located_road": 3302,
   "located_address": 306,
-  "new_this_month": 5258,
+  "new_this_month": 5257,
   "month": "2026-12",
   "merged": 46,
   "view_residential": 4307,
-  "view_unknown_use": 509,
+  "view_unknown_use": 508,
   "view_non_residential": 442,
   "judicial_cases": 0
  }

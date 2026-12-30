@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-30T07:51:31+08:00",
- "count": 11,
+ "generated_at": "2026-12-30T08:04:50+08:00",
+ "count": 12,
  "items": [
   {
    "event": {
@@ -912,6 +912,98 @@
    },
    "reasons": [
     "tw-2010-01-wuqi-home-newborn: 未核准事件不得進入公開資料"
+   ]
+  },
+  {
+   "event": {
+    "event_id": "tw-2014-04-luzhu-nankan-shop-home-owner",
+    "event_type": "homicide",
+    "event_date": "2014-04-11",
+    "date_precision": "day",
+    "year": 2014,
+    "city_name": "桃園市",
+    "city_code": "68000",
+    "district_name": "蘆竹區",
+    "district_code": "68000050",
+    "public_location_label": "桃園市蘆竹區",
+    "location_precision": "district",
+    "road": null,
+    "building_use": "mixed",
+    "space_type": "unknown",
+    "residential_relevance": "likely",
+    "cause": null,
+    "deaths": 1,
+    "verification_level": "B",
+    "source_type": "news",
+    "source_label": "新聞查證",
+    "public_summary": "當時的桃園縣蘆竹鄉南崁地區一棟店面，樓上是老闆家人起居的地方，2014 年 4 月 11 日深夜一名男子到店內行凶，老闆遇害死亡，在樓上的妻子與兩名孩子被控制，隔天凌晨脫困後報警。警方當天查獲一名外籍男子，依強盜殺人罪嫌移送桃園地檢署。",
+    "caveat": "住家性質是依中國時報與華視所寫（妻子在店面樓上照顧孩子、房內有雙層床）判斷，報導沒有直接寫出「住家」；各家都沒有寫路名。店名與身分不寫。另搜 1 次沒有找到起訴與判決結果。",
+    "legal_status": "not_determined",
+    "publication_status": "withdrawn",
+    "sources": [
+     {
+      "publisher": "中國時報",
+      "title": "（中國時報：南崁店家老闆遇害、嫌犯移送報導）",
+      "url": "https://www.chinatimes.com/realtimenews/20140413000291-260503",
+      "date": "2014-04-13",
+      "kind": "news"
+     },
+     {
+      "publisher": "華視新聞網",
+      "title": "（華視：桃園商店老闆遇害報導）",
+      "url": "https://news.cts.com.tw/cts/society/201404/201404121405276.html",
+      "date": "2014-04-12",
+      "kind": "news"
+     },
+     {
+      "publisher": "中央社（中時新聞網刊載）",
+      "title": "（中央社：蘆竹商店業者遇害、警方查獲涉案男子報導）",
+      "url": "https://www.chinatimes.com/realtimenews/20140412003077-260402",
+      "date": "2014-04-12",
+      "kind": "news"
+     }
+    ],
+    "community": null,
+    "related_ids": [],
+    "tags": [],
+    "created_at": "2026-12-30",
+    "updated_at": "2026-12-30",
+    "last_verified_at": "2026-12-30",
+    "withdraw_reason": "獨立查核發現三家報導都沒有寫明店面樓上是住家，老闆是在店內遇害，住宅性質只是推論，因此撤下。",
+    "view": "unknown_use",
+    "evidence": {
+     "fact": {
+      "value": "confirmed",
+      "note": "3 家獨立媒體"
+     },
+     "independence": {
+      "value": "confirmed",
+      "note": "3 家獨立媒體（同集團、轉載平台不重複計算）"
+     },
+     "date": {
+      "value": "confirmed",
+      "note": "精確到日"
+     },
+     "location": {
+      "value": "partial",
+      "note": "只到鄉鎮市區"
+     },
+     "residential": {
+      "value": "partial",
+      "note": "住商混合，可能涉及住宅"
+     },
+     "cause": {
+      "value": "partial",
+      "note": "依報導時的偵查或起訴階段，未追蹤判決"
+     },
+     "judicial": {
+      "value": "unknown",
+      "note": "尚未查得相關裁判；收錄紀錄不等於法律上的凶宅認定"
+     }
+    }
+   },
+   "reasons": [
+    "tw-2014-04-luzhu-nankan-shop-home-owner: 未核准事件不得進入公開資料"
    ]
   }
  ]
