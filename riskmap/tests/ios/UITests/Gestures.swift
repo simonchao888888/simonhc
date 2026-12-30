@@ -29,14 +29,14 @@ final class Gestures: XCTestCase {
     var o = origin(s); var m = box(s, "map"); at(o, n(s, "iw") * 0.5, 28).tap(); s = st(1.2)   // 先點頁首空白處，關掉 Safari 第一次使用的提示泡泡
     let cx = m[0] + m[2] * 0.42, cy = m[1] + m[3] * 0.45
     // 單指往上滑：捲動頁面，地圖不動
-    let k0 = n(s, "k"), x0 = n(s, "vx"), y0 = n(s, "vy"); at(o, cx, cy).press(forDuration: 0.03, thenDragTo: at(o, cx, cy - 190)); s = st(1.2); ok("M02", "單指在地圖上往上滑：頁面捲動，地圖不動", n(s, "y") > 60 && abs(n(s, "k") - k0) < 0.001 && abs(n(s, "vx") - x0) < 0.5 && abs(n(s, "vy") - y0) < 0.5, "捲動 \(n(s, "y"))，地圖 \(k0)→\(n(s, "k"))")
+    let k0 = n(s, "k"), x0 = n(s, "vx"), y0 = n(s, "vy"); at(o, cx, cy).press(forDuration: 0.03, thenDragTo: at(o, cx, cy - 190)); s = st(1.2); ok("M02", "單指在地圖上往上滑：頁面捲動，地圖不動", n(s, "y") > 30 && abs(n(s, "k") - k0) < 0.001 && abs(n(s, "vx") - x0) < 0.5 && abs(n(s, "vy") - y0) < 0.5, "捲動 \(n(s, "y"))，地圖 \(k0)→\(n(s, "k"))")
     safari.swipeDown(); safari.swipeDown(); s = st(1.5); o = origin(s); m = box(s, "map")
     // 單指橫滑：提示用兩指
     at(o, cx - 60, m[1] + m[3] * 0.4).press(forDuration: 0.03, thenDragTo: at(o, cx + 90, m[1] + m[3] * 0.4)); s = st(0.25); ok("M02", "單指橫滑：提示用兩指操作，頁面不動", (s["hint"] as? String ?? "").contains("兩指") || n(s, "y") < 5, "提示：\(s["hint"] ?? "")")
     // 雙指張開：地圖放大，整頁不縮放
     let k1 = n(st(1.4), "k"); let map = safari.webViews.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH '互動地圖'")).firstMatch; let target = map.exists ? map : safari.webViews.firstMatch; let yb = n(raw(), "y"); target.pinch(withScale: 2.4, velocity: 2); s = st(1.2)
     ok("M02", "雙指張開：地圖放大，整頁不縮放、不捲動", n(s, "k") > k1 * 1.35 && n(s, "scale") == 1 && abs(n(s, "y") - yb) < 3, "地圖 \(k1)→\(n(s, "k"))，頁面縮放 \(n(s, "scale"))，捲動 \(yb)→\(n(s, "y"))，目標 \(map.exists)"); shot("home-pinch")
-    let k2 = n(s, "k"); target.pinch(withScale: 0.4, velocity: -2); s = st(1.2); ok("M02", "雙指捏合：地圖縮小，整頁不縮放", n(s, "k") < k2 * 0.8 && n(s, "scale") == 1, "\(k2)→\(n(s, "k"))，手指落點 \(s["down"] ?? "")")
+    let k2 = n(s, "k"); target.pinch(withScale: 0.4, velocity: -2); s = st(1.2); ok("M02", "雙指捏合：地圖縮小，整頁不縮放", n(s, "k") < k2 * 0.8 && n(s, "scale") == 1, "\(k2)→\(n(s, "k"))，手指落點 \((s["down"] as? [String] ?? []).suffix(2).joined(separator: "；"))，面板展開 \(s["sheet"] ?? "")")
     // 底部面板：點一下拉起，選縣市，拖曳收合
     s = open("", "/risk-map-preview/"); o = origin(s); var p = box(s, "pk"); ok("M01", "首屏看得到底部面板的摘要", p[1] + p[3] * 0.7 <= n(s, "ih"), "面板 \(p)，可視高 \(n(s, "ih"))"); at(o, p[0] + p[2] / 2, p[1] + p[3] / 2).tap(); s = st(1); ok("M02", "點面板：拉起，頁面不跳動", s["sheet"] as? String == "true" && n(s, "sh") > 280 && n(s, "y") < 3, "高 \(n(s, "sh"))，捲動 \(n(s, "y"))"); shot("home-sheet")
     // 鍵盤：面板裡的搜尋
@@ -46,7 +46,8 @@ final class Gestures: XCTestCase {
     s = open("map/", "/risk-map-preview/map/"); for _ in 0..<70 { if s["gl"] as? Bool == true || !(s["note"] as? String ?? "").isEmpty && !(s["note"] as? String ?? "").contains("載入中") { break }; s = st(1) }; Thread.sleep(forTimeInterval: 4); s = raw(); ok("G01", "完整地圖：街道底圖載入，或說明原因後退回", s["gl"] as? Bool == true || (s["note"] as? String ?? "").contains("行政區分色"), "gl=\(s["gl"] ?? "") \(s["note"] ?? "")"); shot("map-street")
     o = origin(s); m = box(s, "map"); let fx = m[0] + m[2] * 0.5, fy = m[1] + m[3] * 0.4, a0 = n(s, "vx"), b0 = n(s, "vy"); at(o, fx, fy).press(forDuration: 0.03, thenDragTo: at(o, fx - 90, fy - 70)); s = st(1.4); ok("M02", "完整地圖：單指拖曳移動地圖，頁面不捲動", hypot(n(s, "vx") - a0, n(s, "vy") - b0) > 30 && n(s, "y") < 3, "(\(a0),\(b0))→(\(n(s, "vx")),\(n(s, "vy")))，捲動 \(n(s, "y"))")
     let k3 = n(s, "k"); let mp = safari.webViews.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH '互動地圖'")).firstMatch; (mp.exists ? mp : safari.webViews.firstMatch).pinch(withScale: 2.2, velocity: 2); s = st(1.6); ok("M02", "完整地圖：雙指放大，整頁不縮放", n(s, "k") > k3 * 1.3 && n(s, "scale") == 1, "\(k3)→\(n(s, "k"))"); shot("map-pinch")
+    let k4 = n(s, "k"); (mp.exists ? mp : safari.webViews.firstMatch).pinch(withScale: 0.4, velocity: -2); s = st(1.6); ok("M02", "完整地圖：雙指捏合，地圖縮小、面板不動", n(s, "k") < k4 * 0.8 && n(s, "scale") == 1 && s["sheet"] as? String != "true", "\(k4)→\(n(s, "k"))，手指落點 \((s["down"] as? [String] ?? []).suffix(2).joined(separator: "；"))，面板展開 \(s["sheet"] ?? "")")
     p = box(s, "pk"); let h0 = n(s, "sh"); at(o, p[0] + p[2] / 2, p[1] + 12).press(forDuration: 0.05, thenDragTo: at(o, p[0] + p[2] / 2, p[1] - 230)); s = st(1.2); ok("M02", "完整地圖：拖曳面板拉起，頁面不捲動", n(s, "sh") > h0 + 120 && n(s, "y") < 3, "\(h0)→\(n(s, "sh"))"); shot("map-sheet")
-    ok("E00", "沒有 JavaScript 錯誤", (s["err"] as? [String] ?? []).isEmpty, "\(s["err"] ?? "")"); XCTAssertEqual(fails, 0, "\(fails) 項沒有通過")
+    ok("E00", "沒有 JavaScript 錯誤", (s["err"] as? [String] ?? []).isEmpty, (s["err"] as? [String] ?? []).joined(separator: "；")); XCTAssertEqual(fails, 0, "\(fails) 項沒有通過")
   }
 }

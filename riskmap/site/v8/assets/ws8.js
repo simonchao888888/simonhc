@@ -13,7 +13,7 @@
     count() { const i = IDX[S.mode], c = {}, t = {}; for (const k in A.c) c[k] = A.c[k].k[i]; for (const k in TN) t[k] = TN[k].k[i]; return { c, t, tot: A.tot[i] }; },
     parts: code => { const k = code ? (TN[code] || A.c[code]).k || TN[code].k : A.tot; return { inc: k[0] - k[2], dis: k[2], res: k[1] }; },
     rows: null, unit: () => UNIT[S.mode], query: extra => new URLSearchParams(Object.assign({}, S.city ? { city: A.c[S.city].s } : {}, S.town ? { district: S.town } : {}, S.mode === 'res' ? { view: 'residential' } : S.mode === 'dis' ? { src: 'registry' } : {}, extra)).toString() };
-  const map = X.map = new RM.Map8(host, A, { free: FULL, legendW: FULL ? 380 : 350, tip: code => tipOf(code),
+  const map = X.map = new RM.Map8(host, A, { free: FULL, legendW: FULL ? 380 : 350, tip: code => tipOf(code), box: $('wsB'), grip: '.ws-pk',
     pad: () => mobile() ? { t: S.city ? 14 : 12, l: 10, r: 56, b: (sh === 'half' ? hOf('half') : PEEK) + (S.city ? 22 : 12) } : { t: X.padT || 16, l: S.city ? 24 : host.clientWidth < 600 ? 66 : 14, r: 24 + (narrow() && root.dataset.sum === '1' ? 272 : S.city ? 40 : host.clientWidth < 600 ? 108 : 0), b: X.padB || (S.city ? 30 : 16) } });
   const name = () => S.town ? A.c[S.city].n + TN[S.town].n : S.city ? A.c[S.city].n : '全台灣';
   let C = X.count();
@@ -113,10 +113,12 @@
   pk.addEventListener('pointermove', e => { if (!dg) return; const dy = dg.y - e.clientY; dg.m = Math.max(dg.m, Math.abs(dy)); if (dg.m > 5) { sheet.classList.add('drag'); sheet.style.setProperty('--sh', Math.max(PEEK, Math.min(hOf('full'), dg.h + dy)) + 'px'); } });
   const end = e => { if (!dg) return; const d = dg; dg = null; sheet.classList.remove('drag'); if (d.m <= 5) return; pk._skip = true; const h = d.h + d.y - e.clientY, v = (d.y - e.clientY) / Math.max(1, e.timeStamp - d.t), st = FULL ? ['peek', 'half', 'full'] : ['peek', 'full']; let i = st.reduce((b, s, j) => Math.abs(hOf(s) - h) < Math.abs(hOf(st[b]) - h) ? j : b, 0); if (Math.abs(v) > .5) i = Math.max(0, Math.min(st.length - 1, st.indexOf(sh) + Math.sign(v))); X.sheet(st[i]); };
   pk.addEventListener('pointerup', end); pk.addEventListener('pointercancel', end);
-  pk.addEventListener('click', () => { if (pk._skip) { pk._skip = false; return; }   // 拖曳放開後跟著來的那一下點擊不算（慢的手機會晚很多才送來，所以不用計時判斷）
+  map.on('grab', () => { dg = null; pk._skip = true; sheet.classList.remove('drag'); X.sheet(sh); });   // 這一指其實是在地圖上做雙指縮放
+  pk.addEventListener('click', e => { if (pk._skip) { pk._skip = false; if (e.detail) return; }   // 拖曳放開後跟著來的那一下點擊不算（慢的手機會晚很多才送來，所以不用計時判斷）
     if (sh === 'peek') { tab(S.town ? 'sum' : X.tab || 'list'); X.sheet(FULL ? 'half' : 'full'); } else X.sheet('peek'); });
-  let lastM = mobile(); addEventListener('resize', () => { if (mobile() !== lastM) { lastM = mobile(); } X.sheet(sh); });
-  X.sheet('peek');
+  const ih = () => { if (!FULL && matchMedia('(pointer:coarse)').matches) box.style.setProperty('--ih', innerHeight + 'px'); };   // iOS 18 的 Safari 從別的 App 開頁面時，svh 會比看得到的高度多一截，面板會掉到畫面外
+  let lastW = innerWidth; addEventListener('resize', () => { if (innerWidth !== lastW) { lastW = innerWidth; ih(); } X.sheet(sh); });
+  ih(); X.sheet('peek');
 
   // ---- 網址帶條件進來（?city=…&district=…&view=residential｜src=registry） ----
   const q = new URLSearchParams(location.search), dt = q.get('district'), ct = q.get('city'); S.mode = q.get('view') === 'residential' ? 'res' : q.get('src') === 'registry' ? 'dis' : 'all';

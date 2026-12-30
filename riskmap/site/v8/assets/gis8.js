@@ -67,10 +67,10 @@
   const can = () => { try { const c = D.createElement('canvas'); return !!c.getContext('webgl2'); } catch (e) { return false; } };
   const engine = () => gl ? Promise.resolve(gl) : opening || (opening = (async () => {
     if (!can()) throw new Error('webgl'); const u = RM.gl; await Promise.all([window.maplibregl ? 0 : load('script', { src: u.lib }), load('link', { rel: 'stylesheet', href: u.css }), RM.GL8 ? 0 : load('script', { src: u.js })]);
-    return gl = await RM.GL8.open(host, A, { view: map.view, sync: v => { map.sync(v); const n = G.zoom(v.k) > 13; if (n !== near) { near = n; X.relegend(); } }, moving: f => map.moving(f), moved: () => { X.moved = true; if (inView && X.tab === 'rec') X.rec(); X.url(); }, over: map.over, pick: c => map.pick(c), lost: () => { off(); msg('瀏覽器停止了 3D 繪圖，已改用行政區分色。', true); } });
+    return gl = await RM.GL8.open(host, A, { view: map.view, sync: v => { map.sync(v); const n = G.zoom(v.k) > 13; if (n !== near) { near = n; host.classList.toggle('near', n); X.relegend(); } }, moving: f => map.moving(f), moved: () => { X.moved = true; if (inView && X.tab === 'rec') X.rec(); X.url(); }, over: map.over, pick: c => map.pick(c), lost: () => { off(); msg('瀏覽器停止了 3D 繪圖，已改用行政區分色。', true); } });
   })().catch(e => { opening = null; throw e; }));
   let live = false, near = false; const lg0 = X.legendHTML; X.legendHTML = () => live && near && L.base !== 'none' && !L.ext ? '<span><b>街道層級只供對照位置</b>地圖上沒有事故點位；公開資料最細到路段</span>' : lg0();
-  const off = () => { live = false; near = false; map.attach(null); gl && gl.show(false); host.classList.remove('gl', 'gd8'); };
+  const off = () => { live = false; near = false; map.attach(null); gl && gl.show(false); host.classList.remove('gl', 'gd8', 'near'); };
   async function layers() {
     const my = ++token, want = L.base !== 'none' || L.ext, dark = L.base === 'dark' || RM.isDark(); D.querySelectorAll('[name=base]').forEach(r => r.checked = r.value === L.base); $('xOn').checked = L.ext; $('bmRow').hidden = L.base === 'none'; $('bmSel').value = L.bm;
     D.querySelectorAll('[data-lvl]').forEach(b => b.setAttribute('aria-pressed', (b.dataset.lvl === 'district') === !!X.all)); X.url(); if (!want) { off(); msg(''); X.lgMore = null; X.render(undefined, true); return; }

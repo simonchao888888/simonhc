@@ -5,10 +5,11 @@
 (function () {
   const RM = window.RM, G = RM.G8, css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
   const short = innerWidth < 1180;   // 窄畫面用短的出處文字，排成一行放在圖例下面，不收合也不蓋住圖例
+  const w = h => `<span class="aw8">${h}</span>`;   // 每一項出處自成一塊：換行不會斷在中間，也不會被當成頁面最大的內容
   const OFM = { style: 'https://tiles.openfreemap.org/styles/positron', src: { type: 'vector', url: 'https://tiles.openfreemap.org/planet' }, glyphs: 'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',
-    attr: '<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">© OpenMapTiles</a> ' + (short ? '© ' : '資料：') + '<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>' };
-  const NLSC = { tiles: ['https://wmts.nlsc.gov.tw/wmts/EMAP5_OPENDATA/default/GoogleMapsCompatible/{z}/{y}/{x}'], attr: short ? '底圖 <a href="https://maps.nlsc.gov.tw/" target="_blank" rel="noopener">臺灣通用電子地圖</a>' : '底圖 © <a href="https://maps.nlsc.gov.tw/" target="_blank" rel="noopener">內政部國土測繪中心</a>（臺灣通用電子地圖）' };
-  const ADMIN = short ? '界線 © <a href="https://www.nlsc.gov.tw/" target="_blank" rel="noopener">國土測繪中心</a>' : '行政區界 © <a href="https://www.nlsc.gov.tw/" target="_blank" rel="noopener">內政部國土測繪中心</a>', ZH = ['coalesce', ['get', 'name:zh-Hant'], ['get', 'name:zh'], ['get', 'name']];
+    attr: w('<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">© OpenMapTiles</a> ' + (short ? '© ' : '資料：') + '<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>') };
+  const NLSC = { tiles: ['https://wmts.nlsc.gov.tw/wmts/EMAP5_OPENDATA/default/GoogleMapsCompatible/{z}/{y}/{x}'], attr: w(short ? '底圖 <a href="https://maps.nlsc.gov.tw/" target="_blank" rel="noopener">臺灣通用電子地圖</a>' : '底圖 © <a href="https://maps.nlsc.gov.tw/" target="_blank" rel="noopener">內政部國土測繪中心</a>（臺灣通用電子地圖）') };
+  const ADMIN = w(short ? '界線 © <a href="https://www.nlsc.gov.tw/" target="_blank" rel="noopener">國土測繪中心</a>' : '行政區界 © <a href="https://www.nlsc.gov.tw/" target="_blank" rel="noopener">內政部國土測繪中心</a>'), ZH = ['coalesce', ['get', 'name:zh-Hant'], ['get', 'name:zh'], ['get', 'name']];
   const PAL = {
     light: { land: '#F3F4EE', water: '#D7E5E1', waterLine: '#B4CDC6', park: '#E1ECDC', wood: '#DEE8D8', residential: '#ECEDE5', building: '#E1E2DA', buildingLine: '#D0D3C8', minor: '#FFFFFF', major: '#FFFFFF', majorCase: '#C9D0C4', motorway: '#F4E7CC', motorwayCase: '#D3BE93', rail: '#BAC4BA', labelMinor: '#5A6965', halo: 'rgba(255,255,255,.92)', waterLabel: '#4A6F69' },
     dark: { land: '#152B27', water: '#0E2224', waterLine: '#1E4343', park: '#19352D', wood: '#18332C', residential: '#1A322D', building: '#20403A', buildingLine: '#2A4C45', minor: '#264740', major: '#33594F', majorCase: '#122521', motorway: '#4D6B52', motorwayCase: '#122521', rail: '#2E4F47', labelMinor: '#A8BBB5', halo: 'rgba(16,37,34,.92)', waterLabel: '#7FA39B' }
@@ -41,7 +42,7 @@
     const [counties, towns] = decode(await RM.geo(A.topo)), box = document.createElement('div'); box.className = 'gl8'; host.insertBefore(box, host.firstChild);
     const v0 = cb.view(), M = new maplibregl.Map({ container: box, style: { version: 8, glyphs: OFM.glyphs, sources: {}, layers: [{ id: 'bg', type: 'background', paint: { 'background-color': css('--water') } }] }, center: [G.lon(v0.x), G.lat(v0.y)], zoom: G.zoom(v0.k),
       attributionControl: false, dragRotate: false, pitchWithRotate: false, maxPitch: 60, minZoom: 4.6, maxZoom: 17, maxBounds: [[114, 19], [127, 29]], keyboard: false, localIdeographFontFamily: '"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif', fadeDuration: RM.reduced() ? 0 : 200 });
-    M.touchZoomRotate.disableRotation(); M.addControl(new maplibregl.AttributionControl({ compact: false, customAttribution: short ? undefined : '統計：凶宅研究所整理' }), 'bottom-right');
+    M.touchZoomRotate.disableRotation(); M.touchPitch.disable(); M.addControl(new maplibregl.AttributionControl({ compact: false, customAttribution: short ? undefined : w('統計：凶宅研究所整理') }), 'bottom-right');
     await new Promise((ok, no) => { M.once('load', ok); M.once('error', e => no(e.error || new Error('gl'))); setTimeout(() => no(new Error('gl timeout')), 45000); });
     const P = () => [0, 1, 2, 3, 4, 5].map(i => css(`--ramp-${dark ? 'd' : 'l'}${i}`)); let dark = RM.isDark(), bm = null, on = false, st = null, ext = false, tilting = 0, hov = '';
     const fillL = { 'fill-color': fillC(P()), 'fill-opacity': .9 }, none = ['==', ['get', 'code'], ''];
@@ -67,7 +68,8 @@
         ['t-fill', 't-line', 't-ext'].forEach(l => M.setFilter(l, tf)); M.setFilter('sel', ['==', ['get', 'code'], s.town || '']); vis('c-ext', ext && lv === 'c'); vis('t-ext', ext && lv === 't'); vis('t-fill', !ext); vis('c-fill', !(ext && lv === 'c'));
         api.mx = mx; api.h = lv === 'c' ? 48000 : s.city ? Math.max(1200, 5200 * Math.min(3.4, (A.c[s.city].b[2] - A.c[s.city].b[0]) / 60)) : 26000; M.setPaintProperty(lv + '-ext', 'fill-extrusion-height', ['*', ['coalesce', ['feature-state', 'n'], 0], api.h / mx]); paint();
       },
-      extrude(o) { ext = o; if (o) { M.dragRotate.enable(); M.touchZoomRotate.enableRotation(); } else { M.dragRotate.disable(); M.touchZoomRotate.disableRotation(); } if (st) api.draw(st); M.easeTo({ pitch: o ? 50 : 0, bearing: 0, duration: RM.reduced() ? 0 : 700 }); },
+      hold(o) { ['dragPan', 'touchZoomRotate'].forEach(h => M[h][o ? 'disable' : 'enable']()); },   // 一指在地圖、一指在底部面板時，由向量圖引擎的手勢接手
+      extrude(o) { ext = o; if (o) { M.dragRotate.enable(); M.touchZoomRotate.enableRotation(); M.touchPitch.enable(); } else { M.dragRotate.disable(); M.touchZoomRotate.disableRotation(); M.touchPitch.disable(); } if (st) api.draw(st); M.easeTo({ pitch: o ? 50 : 0, bearing: 0, duration: RM.reduced() ? 0 : 700 }); },
       theme(d) { dark = d; if (st) paint(); },
       // 換底圖：kind 是 ofm、nlsc 或 null；第一張圖磚到了才算成功
       base(kind, d) {

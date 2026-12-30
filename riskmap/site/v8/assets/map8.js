@@ -118,16 +118,27 @@
     const say = t => { if (!hint) return; hint.textContent = t; hint.classList.add('on'); clearTimeout(say.t); say.t = setTimeout(() => hint.classList.remove('on'), 1100); };
     const rel = e => { const r = host.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }, ui = e => e.target.closest('button,a,input,select,label,.lg-8,.ws-s,.pp8,.tm8,.gn8,.gl8');
     const Q = new Map(), onUI = new Set(); let moved = 0;   // onUI：手指按在縮放鈕、圖例上。單指時不動地圖，但第二指放下來就當成雙指操作
-    host.addEventListener('pointerdown', e => { const u = ui(e); if (base || e.button || (u && (e.pointerType !== 'touch' || e.target.closest('.ws-s,.pp8,.tm8')))) return; Q.set(e.pointerId, rel(e)); u ? onUI.add(e.pointerId) : onUI.delete(e.pointerId); moved = Q.size > 1 ? 99 : 0; cancelAnimationFrame(an); if (mv) { mv = false; svg.classList.remove('mv'); } if (e.pointerType === 'mouse') { try { host.setPointerCapture(e.pointerId); } catch (x) { } } });
-    host.addEventListener('pointermove', e => {
-      const q = Q.get(e.pointerId), p = rel(e);
+    // 兩指張得開時，常有一指落在底部面板的把手（opt.grip）上：也當成地圖的雙指操作，面板不動。mf：街道引擎接手時，按在地圖上的手指
+    const box = opt.box, mf = new Map(), onG = e => opt.grip && e.target.closest && e.target.closest(opt.grip); let gp = null, mix = false;
+    const join = () => { if (mix || !gp || (base ? mf : Q).size !== 1) return; if (base) { base.hold(true); Q.clear(); mf.forEach((p, id) => Q.set(id, p)); } Q.set(gp.id, gp.p); onUI.add(gp.id); mix = true; moved = 99; cancelAnimationFrame(an); emit('grab'); };
+    const part = () => { mix = false; Q.clear(); onUI.clear(); base && base.hold(false); emit('move', true); };
+    if (box) {
+      box.addEventListener('pointerdown', e => { if (e.pointerType === 'touch' && !gp && onG(e)) { gp = { id: e.pointerId, p: rel(e) }; join(); } });
+      box.addEventListener('pointermove', e => { if (!gp || e.pointerId !== gp.id) return; mix ? move(e) : gp.p = rel(e); });
+      const gu = e => { if (!gp || e.pointerId !== gp.id) return; gp = null; if (mix) part(); }; box.addEventListener('pointerup', gu); box.addEventListener('pointercancel', gu);
+      const tg2 = e => { if (e.touches.length > 1 && e.cancelable && onG(e)) e.preventDefault(); }; box.addEventListener('touchstart', tg2, { passive: false }); box.addEventListener('touchmove', tg2, { passive: false });
+      ['gesturestart', 'gesturechange'].forEach(n => box.addEventListener(n, e => { if (mix || e.target === box || onG(e)) e.preventDefault(); }));
+    }
+    host.addEventListener('pointerdown', e => { if (base) { if (e.pointerType === 'touch' && !e.target.closest('button,a,input,select,label,.lg-8,.pp8,.tm8,.gn8')) { mf.set(e.pointerId, rel(e)); join(); } return; } const u = ui(e); if (e.button || (u && (e.pointerType !== 'touch' || e.target.closest('.ws-s,.pp8,.tm8')))) return; Q.set(e.pointerId, rel(e)); u ? onUI.add(e.pointerId) : onUI.delete(e.pointerId); moved = Q.size > 1 ? 99 : 0; cancelAnimationFrame(an); if (mv) { mv = false; svg.classList.remove('mv'); } if (e.pointerType === 'mouse') { try { host.setPointerCapture(e.pointerId); } catch (x) { } } join(); });
+    const move = e => {
+      const q = Q.get(e.pointerId), p = rel(e); if (mf.has(e.pointerId)) mf.set(e.pointerId, p);
       if (q) { const dx = p[0] - q[0], dy = p[1] - q[1];
         if (Q.size === 1) { if (onUI.has(e.pointerId)) { Q.set(e.pointerId, p); return; } moved += Math.abs(dx) + Math.abs(dy); if (e.pointerType === 'mouse' || opt.free) { if (moved > 4) { host.classList.add('drag'); pan(dx, dy); } } else if (moved > 44) { moved = -1e6; say('用兩指移動或縮放地圖'); } }
         else if (Q.size === 2) { const o = [...Q].find(a => a[0] !== e.pointerId)[1], d0 = Math.hypot(q[0] - o[0], q[1] - o[1]), d1 = Math.hypot(p[0] - o[0], p[1] - o[1]), cx = (p[0] + o[0]) / 2, cy = (p[1] + o[1]) / 2; pan(dx / 2, dy / 2); if (d0 > 8) zoom(d1 / d0, cx, cy); }
         Q.set(e.pointerId, p); return; }
       if (e.pointerType === 'mouse' && !ui(e)) { const t = e.target.closest('[data-c],[data-t]'); over(t ? t.dataset.t || t.dataset.c : null, p); } else over(null);
-    });
-    const up = e => { Q.delete(e.pointerId); onUI.delete(e.pointerId); if (!Q.size) { host.classList.remove('drag'); if (Math.abs(moved) > 4) emit('move', true); } }; host.addEventListener('pointerup', up); host.addEventListener('pointercancel', e => { moved = 99; up(e); });
+    }; host.addEventListener('pointermove', move);
+    const up = e => { mf.delete(e.pointerId); if (mix) return part(); Q.delete(e.pointerId); onUI.delete(e.pointerId); if (!Q.size) { host.classList.remove('drag'); if (Math.abs(moved) > 4) emit('move', true); } }; host.addEventListener('pointerup', up); host.addEventListener('pointercancel', e => { moved = 99; up(e); });
     host.addEventListener('pointerleave', () => { engaged = false; over(null); });
     // 兩指留給地圖：擋下瀏覽器自己的兩指捲動與整頁縮放（iOS 只靠 touch-action 擋不完整）；單指照常捲動頁面
     const two = e => { if (!base && e.touches.length > 1 && !e.target.closest('.ws-s,.pp8')) e.preventDefault(); }; host.addEventListener('touchstart', two, { passive: false }); host.addEventListener('touchmove', two, { passive: false });
