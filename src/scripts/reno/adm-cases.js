@@ -1,6 +1,6 @@
 // 後台「案例」：建草稿 → 放前中後照片 → 填資料 → 預覽 → 公開
 import { h, call, run, say, site, sel, lab, inp, txt, box, btn, confirm2, dialog, when, can, S } from './adm-kit.js';
-import { upload, picker, thumb, photoDialog } from './adm-photo.js';
+import { upload, fromFile, picker, thumb, photoDialog } from './adm-photo.js';
 import { caseHtml, mainPair, KIND } from '../../lib/reno-case.mjs';
 import compareJs from './compare.js?raw';
 const ST = { draft: '草稿', review: '待審', published: '公開中' };
@@ -62,9 +62,21 @@ function editor(x, back) {
   return [head, f, foot];
 }
 
+/** 匯入整理好的案例檔：只建立草稿、填文字、放照片。公開前確認的勾選、佐證和公開狀態一律不匯入，要本人在後台勾 */
+const INTO = ['title', 'goal', 'category', 'project_role', 'district', 'building_type', 'problem', 'decision', 'work_scope', 'works', 'split_rooms', 'outcome', 'notes', 'featured'];
+async function importCase(file, tick) {
+  if (file.size > 40e6) throw new Error('檔案太大，請確認選的是案例檔'); let j; try { j = JSON.parse(await file.text()); } catch { /* 下面一起回報 */ }
+  if (j?.type !== 'reno-case' || !Array.isArray(j.photos)) throw new Error('這不是案例檔，請選副檔名是 .json 的那一個');
+  const { item } = await call('cases', { title: j.case?.title || '新案例', featured: false }), bad = [];
+  await call('cases/' + item.id, Object.fromEntries(INTO.filter((k) => j.case?.[k] !== undefined).map((k) => [k, j.case[k]])));
+  for (const [i, p] of j.photos.entries()) { tick(`正在放第 ${i + 1} 張照片，共 ${j.photos.length} 張，請不要關掉畫面`); try { const x = await fromFile(new Blob([Uint8Array.from(atob(p.data), (c) => c.charCodeAt(0))], { type: 'image/jpeg' })), r = await call(`photos?${new URLSearchParams({ owner: item.id, kind: p.kind, room: p.room, w: x.w, h: x.h })}`, x.body, true); await call(`photos/${r.photo.id}`, { alt: p.alt || '', kind: p.kind, room: p.room }); } catch (e) { bad.push(`第 ${i + 1} 張：${e.message}`); } }
+  tick(''); const now = (await call('cases')).items.find((x) => x.id === item.id); say(bad.length ? `草稿建好了，但有照片沒放進去。${bad.join('；')}` : `草稿建好了，放了 ${j.photos.length} 張照片。`, bad.length > 0); return now;
+}
+
 export async function casesView(show) {
   const { items } = await call('cases'), back = () => show(), open = run(async (x) => { x.photos = (await call('photos?owner=' + x.id)).items; show(editor(x, back)); scrollTo(0, 0); }); // 縮圖在打開時才載入
   const t = inp('t', '', { placeholder: '例如：竹北老公寓', maxLength: 40, 'aria-label': '新案例的標題' }), make = run(async () => { const r = await call('cases', { title: t.value.trim() || '新案例', featured: !items.some((x) => x.featured) }); open(r.item); });
+  const st = h('p', { className: 'st', role: 'status' }), imp = h('input', { type: 'file', accept: '.json,application/json', className: 'sr', onchange: run(async (e) => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; imp.disabled = true; try { await open(await importCase(f, (m) => { st.textContent = m; })); } finally { imp.disabled = false; st.textContent = ''; } }) });
   const card = (x) => { const a = x.photos.find((q) => q.sm), n = (k) => x.photos.filter((q) => q.kind === k).length; return h('button', { type: 'button', className: 'ccard', onclick: () => open(x) }, h('span', { className: 'cp' }, a ? thumb(a) : h('i', {}, '還沒有照片')), h('span', { className: 'ct' }, h('b', {}, x.title || '沒有標題'), h('span', {}, h('span', { className: `tag t-${x.status}` }, ST[x.status]), x.featured && x.status === 'published' && h('span', { className: 'tag' }, '首頁最上面')), h('small', {}, `改造前 ${n('before')}、施工中 ${n('during')}、完工後 ${n('after')} 張`), h('small', {}, x.status === 'published' ? `更新於 ${when(x.updated_at)}` : x.missing.length ? `還差 ${x.missing.length} 項` : '資料齊了，可以公開'))); };
-  return [can('editor') && h('form', { className: 'newc', onsubmit: (e) => { e.preventDefault(); make(); } }, h('h2', {}, '新增案例'), h('p', { className: 'fine' }, '先建一個草稿，照片可以分好幾次慢慢放。公開前別人都看不到。'), h('div', { className: 'rw2' }, t, h('button', { className: 'btn' }, '建立草稿'))), h('h2', {}, `所有案例${items.length ? `（${items.length}）` : ''}`), items.length ? h('div', { className: 'ccards' }, items.map(card)) : h('p', {}, '還沒有案例。上面先建第一件，放三張照片就有雛形了。')];
+  return [can('editor') && h('form', { className: 'newc', onsubmit: (e) => { e.preventDefault(); make(); } }, h('h2', {}, '新增案例'), h('p', { className: 'fine' }, '先建一個草稿，照片可以分好幾次慢慢放。公開前別人都看不到。'), h('div', { className: 'rw2' }, t, h('button', { className: 'btn' }, '建立草稿')), h('p', { className: 'acts' }, h('label', { className: 'btn line sm' }, imp, '匯入案例檔')), st), h('h2', {}, `所有案例${items.length ? `（${items.length}）` : ''}`), items.length ? h('div', { className: 'ccards' }, items.map(card)) : h('p', {}, '還沒有案例。上面先建第一件，放三張照片就有雛形了。')];
 }
