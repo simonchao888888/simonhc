@@ -39,9 +39,9 @@ def run(pub=None, outdir=None):
         elif eid.startswith('nfa-'): put('source_alive', 'pass', '資料集頁面 2026-12-09 由每日排程讀取成功（12 個檔案）；單列紀錄無獨立網址')
         else: put('source_alive', 'unknown', '新聞連結本次未逐一檢查（雲端環境無法連線媒體網站），已列入來源健康監控待辦')
         if e['source_type'] == 'registry':
-            reg = e.get('registry') or []; lab = e['public_location_label']
+            reg = e.get('registry') or []; lab = e['public_location_label']; full = e['location_precision'] == 'address'   # V8 只公開到路段、交易日期只到月份
             put('source_alive', 'pass', '2026-12-09 自內政部 OpenData 季檔取得；單筆交易沒有獨立網址，以季別與編號識別')
-            try: okd = all(datetime.date.fromisoformat(x['trade_date']) for x in reg) and e['year'] is None and e['date_precision'] == 'transaction_date'
+            try: okd = all(datetime.date.fromisoformat(x['trade_date'] if full else x['trade_date'] + '-01') for x in reg) and e['year'] is None and e['date_precision'] == 'transaction_date'
             except Exception: okd = False
             put('date', 'unknown' if okd else 'fail', '事件發生日期沒有記載；顯示的是交易日期' if okd else '交易日期格式錯誤')
             c = counties.get(e['city_code']); t_ = towns.get(e['district_code']) if e['district_code'] else None
@@ -49,7 +49,7 @@ def run(pub=None, outdir=None):
             elif e['district_code'] and (not t_ or t_['city_code'] != e['city_code']): put('area', 'fail', '鄉鎮市區不屬於該縣市')
             elif not e['district_code']: put('area', 'warn', '原始資料的鄉鎮市區欄只有縣市名稱（新竹市、嘉義市），無法對應到區')
             else: put('area', 'pass', '依原始資料的鄉鎮市區欄')
-            put('road', 'pass' if lab else 'fail', '門牌或地號依政府登錄資料原文（全形數字轉半形）')
+            put('road', 'pass' if lab else 'fail', '門牌或地號依政府登錄資料原文（全形數字轉半形）' if full else '依政府登錄資料的門牌取到路段；沒有路名的只到行政區')
             put('type', 'pass' if e['event_type'] == 'disclosed' and reg and all(x['wording'] in ('D', 'DC', 'S') for x in reg) else 'fail', '備註原文經逐筆人工判讀')
             put('residential', 'unknown' if e['residential_relevance'] == 'unknown' else 'pass', '依原始資料的建物型態與主要用途欄' if e['residential_relevance'] != 'unknown' else '原始資料沒有建物型態（例如土地交易）')
             put('space', 'pass' if e['space_type'] != 'unknown' else 'unknown', '備註記載發生在公設、電梯、社區或屋外' if e['space_type'] != 'unknown' else '備註沒有記載發生在哪個空間')
@@ -58,9 +58,9 @@ def run(pub=None, outdir=None):
             put('cause', 'unknown', e['evidence']['cause']['note'])
             put('duplicate', 'pass', f'同一門牌 {len(reg)} 筆交易合併為一筆' if len(reg) > 1 else '未發現重複')
             perr = privacy_filter.check_event(e); names = any(re.search(r'[\u4e00-\u9fff]{2,3}(先生|小姐|女士)', x['note']) for x in reg)
-            put('privacy', 'fail' if perr or names else 'pass', '；'.join(perr) if perr else '門牌為政府依法公開的交易資料；無姓名、座標；自殺方式用語已遮蔽')
+            put('privacy', 'fail' if perr or names else 'pass', '；'.join(perr) if perr else ('門牌為政府依法公開的交易資料；無姓名、座標；自殺方式用語已遮蔽' if full else '只到路段；無門牌、樓層、總價、姓名、座標；自殺方式用語已遮蔽'))
             put('legal', 'pass' if e['legal_status'] == 'not_determined' else 'fail', '標示為未經法律認定')
-            put('precision', 'pass', '門牌或地號（政府登錄資料）')
+            put('precision', 'pass', '門牌或地號（政府登錄資料）' if full else {'road': '路段', 'district': '鄉鎮市區', 'city': '縣市'}[e['location_precision']])
             worst = 'fail' if any(v['status'] == 'fail' for v in r.values()) else 'warn' if any(v['status'] == 'warn' for v in r.values()) else 'ok'
             out.append(dict(event_id=eid, city=e['city_name'], date=e['event_date'], type=e['event_type'], view=e.get('view'), source_type=e['source_type'], sources=[s['url'] for s in e['sources']], overall=worst, checks=r))
             continue

@@ -37,6 +37,13 @@
 - 諮詢表單 `b75/lead.js` → 中央服務 `finance-lab/worker/src/interior.js`（/api/interior/*，名單存 `renewal_leads`、`lead_type='interior'`，後台與老屋共用）。不收平面圖檔與任何試算金額；設計摘要要使用者勾選才送。要收圖檔前必須先問 Simon 保存方式。
 - 真實案例在 `b75/real.js`，資料沒補齊（含屋主同意）前不會出現在首頁，不可用 3D 圖冒充完工照。室內設計有更新時 `interior-postdeploy.yml` 會實測正式站（`tests/interior-b65/live.cjs`）。
 
+## 凶宅研究所（/risk-map/，程式在 `riskmap/`）
+- 正式站是 V7，預覽站 `/risk-map-preview/` 是 V8（地圖優先的新版面），由 `riskmap/site/PRODUCTION_EDITION`、`PREVIEW_EDITION` 決定；每日排程的指令不變。V8 說明、驗收與回復方式在 `riskmap/docs/V8_REPORT.md`。
+- **換正式站要 Simon 明確同意**，才執行 `bash site/v8/switch_to_production.sh`。
+- V8 只公開到路段：實價登錄不顯示門牌、樓層與金額（紀錄編號仍含登錄編號，改編號要先問 Simon），更正與作業紀錄不公開查證筆記（`pipeline/registry_public.py`、`log_public.py`）。頁面、JSON、CSV 的口徑要一致，`tests/test_v4.py` 會檢查。
+- 頁面、資料檔、manifest 必須同一批，用 `python3 site/release_check.py` 檢查；測試不可以寫進 `public/`。
+- 改 `riskmap/site/v8/` 後跑 `node tests/v8_e2e.cjs <本機網址>`；推到 `risk-map-v8*` 分支會在 Actions 用 Chromium、Firefox、WebKit、Safari、iPhone 模擬器實測。
+
 ## 老屋價值再造（/renovation/）
 - 說明 `docs/renovation/README.md`。2026-12-29 依 Simon 指示先上線：首圖、案例、指南核對還沒完成，在 `site.json` 用 `waived` 記錄，前台照實標示。**不可自行把沒完成的閘門改成 `ok`**；要公開案例、人物或翻新照片、合作業者，或改服務條件，先經 Simon 同意。
 - 公式只改 `src/lib/reno-calc.mjs`，健檢規則只改 `src/lib/reno-check.mjs`；老屋主題只留這一站（原「老屋再造」已併入）；repo 是公開的，案例草稿、佐證、原始照片不可放進來（留在後台草稿）。

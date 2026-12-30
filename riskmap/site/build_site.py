@@ -846,9 +846,13 @@ if __name__ == '__main__':
     # 業主核准把 V7（site/v4/）切換為正式站後，site/PRODUCTION_EDITION 會寫入 v7：
     # 每日排程照舊執行本檔時，改由 V7 產生器建置 public/risk-map/，不會用 V3 覆蓋（檔案不存在時行為完全不變）。
     _ed = HERE / 'PRODUCTION_EDITION'
-    if _ed.exists() and _ed.read_text(encoding='utf-8').strip() == 'v7' and not STAGING and '--out' not in sys.argv:
+    _dir = {'v7': 'v4', 'v8': 'v8'}.get(_ed.read_text(encoding='utf-8').strip()) if _ed.exists() else None
+    if _dir and not STAGING and '--out' not in sys.argv:
         import subprocess
-        print('site/PRODUCTION_EDITION = v7：正式站改由 V7 產生器建置（site/v4/switch_to_production.sh）')
-        subprocess.run(['bash', str(HERE / 'v4' / 'switch_to_production.sh')], check=True)
+        print(f'site/PRODUCTION_EDITION = {_ed.read_text(encoding="utf-8").strip()}：正式站由 site/{_dir}/switch_to_production.sh 建置')
+        if _dir == 'v4':      # 從 V8 退回時，清掉只有 V8 用的資料檔
+            for q in ('data/h', 'geo/c8'): shutil.rmtree(OUT / q, ignore_errors=True)
+            (OUT / 'data/corrections.csv').unlink(missing_ok=True)
+        subprocess.run(['bash', str(HERE / _dir / 'switch_to_production.sh')], check=True)
         sys.exit(0)
     write_all()
