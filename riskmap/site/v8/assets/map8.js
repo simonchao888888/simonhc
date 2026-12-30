@@ -81,7 +81,7 @@
         const w = o.nm.length * 12 + 6, wn = String(RM.fmt(o.n)).length * 7 + 4; if (o.r < (nat ? 0 : 7) && o.c !== st.town) return;
         const two = o.r > 15 && !st.nocount; let b = [o.x - Math.max(w, wn) / 2, o.y - (two ? 14 : 7), o.x + Math.max(w, wn) / 2, o.y + (two ? 15 : 8)], t2 = two; if (hit(b)) { if (!two) return; b = [o.x - w / 2, o.y - 7, o.x + w / 2, o.y + 8]; t2 = false; if (hit(b)) return; }
         if ((b[0] < 2 || b[2] > W - 2) && o.c !== st.town) return;   // 會被地圖邊緣切到的標籤不畫
-        box.push(b); const t = el('text', { class: 'tl z' + (cls ? cls(o.n) : 0), x: o.x.toFixed(1), y: (o.y + (t2 ? -1.5 : 4)).toFixed(1) }, tl); t.textContent = o.nm; if (t2) { const s = el('tspan', { x: o.x.toFixed(1), dy: 13 }, t); s.textContent = RM.fmt(o.n); }
+        box.push(b); const t = el('text', { class: 'tl z' + (cls ? cls(o.n) : 0) + (o.r * 2 < w - 4 ? ' sm' : ''), x: o.x.toFixed(1), y: (o.y + (t2 ? -1.5 : 4)).toFixed(1) }, tl); t.textContent = o.nm; if (t2) { const s = el('tspan', { x: o.x.toFixed(1), dy: 13 }, t); s.textContent = RM.fmt(o.n); }
       });
     }
     let np = null; const natP = () => np || (np = Object.fromEntries(Object.entries(A.c).map(([c, d]) => { const l = d.l || [d.x, d.y, 20]; return [c, { x: l[0], y: l[1], r: l[2], n: d.h }]; })));

@@ -57,6 +57,24 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: 'shots-${{ matrix.b }}', path: shots, retention-days: 3, if-no-files-found: ignore }
+  compare: # 改版前（目前的正式站檔案）與改版後，同一台主機、同樣尺寸
+    needs: build
+    name: 改版前後截圖
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false, sparse-checkout: "riskmap/tests\npublic/risk-map" }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/download-artifact@v4
+        with: { name: site, path: public/risk-map-preview }
+      - run: |
+          mkdir -p "$HOME/t" && (cd "$HOME/t" && npm init -y > /dev/null && npm i --no-audit --no-fund "playwright@$PW" && npx playwright install --with-deps chromium > /dev/null); sudo apt-get install -y fonts-noto-cjk > /dev/null
+          (node riskmap/tests/v8_serve.cjs public 8765 > serve.log 2>&1 &); sleep 2; export NODE_PATH="$HOME/t/node_modules"
+          node riskmap/tests/v8_shots.cjs http://127.0.0.1:8765/risk-map/ shots/before & node riskmap/tests/v8_shots.cjs "$BASE" shots/after & wait
+      - uses: actions/upload-artifact@v4
+        with: { name: shots-compare, path: shots, retention-days: 3 }
   mac:
     needs: build
     strategy: { fail-fast: false, matrix: { os: [macos-26, macos-15-intel] } }   # arm64 的主機常排不到，另外用一台 Intel 的
@@ -76,19 +94,29 @@ jobs:
           node riskmap/tests/v8_safari.mjs "$BASE" shots 2>&1 | tee shots/safari-log.txt; exit ${PIPESTATUS[0]}
       - name: iPhone 模擬器：用系統觸控測手勢
         if: always()
+        timeout-minutes: 28
         run: |
-          mkdir -p shots /tmp/v8ios; kill "$(cat serve.pid)" 2>/dev/null; (PROBE=1 node riskmap/tests/v8_serve.cjs public 8765 > serve2.log 2>&1 &); brew install -q xcodegen > /dev/null 2>&1; cd riskmap/tests/ios && xcodegen generate -q
-          UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys,re; d=json.load(sys.stdin)['devices']; v=lambda k: tuple(map(int,re.findall(r'\d+',k.split('.')[-1]))); L=[(v(k),x['name'],x['udid']) for k,xs in d.items() if 'iOS' in k for x in xs if re.match(r'iPhone 1\d( Pro)?\$',x['name'])]; L.sort(); print(L[-1][2]); print(L[-1],file=sys.stderr)")
-          defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool false
-          xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" -b > /dev/null; xcrun simctl status_bar "$UDID" override --time 9:41 || true
-          (xcrun simctl io "$UDID" recordVideo --codec h264 --force /tmp/v8ios/iphone.mp4 > /dev/null 2>&1 & echo $! > /tmp/rec.pid); sleep 3
-          xcodebuild test -project RiskMapV8.xcodeproj -scheme UITests -destination "id=$UDID" -derivedDataPath /tmp/dd CODE_SIGNING_ALLOWED=NO > /tmp/v8ios/xcodebuild.txt 2>&1; X=$?; kill -INT "$(cat /tmp/rec.pid)"; sleep 4
-          grep -E "PASS |FAIL |error:|Test Case|TEST (FAILED|SUCCEEDED)" /tmp/v8ios/xcodebuild.txt | tail -60; tail -5 /tmp/v8ios/xcodebuild.txt; cp /tmp/v8ios/* "$GITHUB_WORKSPACE/shots/" ; exit $X
+          lim() { perl -e 'alarm shift; exec @ARGV' "$@"; }   # 超過秒數就結束（macOS 沒有 timeout 指令）
+          mkdir -p shots /tmp/v8ios; kill "$(cat serve.pid)" 2>/dev/null; (PROBE=1 node riskmap/tests/v8_serve.cjs public 8765 > serve2.log 2>&1 &); xcodebuild -version; uname -m
+          lim 240 brew install -q xcodegen > /dev/null 2>&1; cd riskmap/tests/ios && xcodegen generate -q || exit 1
+          xcrun simctl list devices available -j > /tmp/dev.json; UDID=$(python3 - <<'PY'
+          import json, re, platform, sys
+          d = json.load(open('/tmp/dev.json'))['devices']; v = lambda k: tuple(map(int, re.findall(r'\d+', k.split('.')[-1])))
+          L = sorted((v(k), x['name'], x['udid']) for k, xs in d.items() if 'iOS' in k for x in xs if re.match(r'iPhone 1\d( Pro)?$', x['name']))
+          old = [x for x in L if x[0][0] < 26] if platform.machine() == 'x86_64' else []      # Intel 主機先用舊一版的 iOS，新的模擬器常開不起來
+          p = (old or L)[-1]; print(p, file=sys.stderr); print(p[2])
+          PY
+          )
+          defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool false; lim 120 xcrun simctl boot "$UDID"; lim 360 xcrun simctl bootstatus "$UDID" -b | tail -2; lim 30 xcrun simctl status_bar "$UDID" override --time 9:41 || true
+          lim 420 xcodebuild build-for-testing -project RiskMapV8.xcodeproj -scheme UITests -destination "id=$UDID" -derivedDataPath /tmp/dd CODE_SIGNING_ALLOWED=NO > /tmp/v8ios/build.txt 2>&1; echo "建置結束碼 $?"; tail -3 /tmp/v8ios/build.txt
+          (xcrun simctl io "$UDID" recordVideo --codec h264 --force /tmp/v8ios/iphone.mp4 > /dev/null 2>&1 & echo $! > /tmp/rec.pid); sleep 2
+          lim 720 xcodebuild test-without-building -project RiskMapV8.xcodeproj -scheme UITests -destination "id=$UDID" -derivedDataPath /tmp/dd 2>&1 | tee /tmp/v8ios/xcodebuild.txt | grep --line-buffered -E "PASS |FAIL |error:|Test Case|TEST "; X=${PIPESTATUS[0]}; kill -INT "$(cat /tmp/rec.pid)"; sleep 4
+          tail -5 /tmp/v8ios/xcodebuild.txt; cp /tmp/v8ios/* "$GITHUB_WORKSPACE/shots/"; exit $X
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: 'shots-${{ matrix.os }}', path: shots, retention-days: 3, if-no-files-found: ignore }
   collect:
-    needs: [web, mac]
+    needs: [web, mac, compare]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -103,7 +131,7 @@ jobs:
           from PIL import Image
           for p in pathlib.Path('shots').rglob('*.png'):
               im = Image.open(p).convert('RGB'); im.save(p.with_suffix('.jpg'), quality=80, optimize=True); p.unlink()
-          for p in pathlib.Path('shots').rglob('xcodebuild.txt'): p.write_text('\n'.join(p.read_text(errors='ignore').splitlines()[-400:]))
+          for p in pathlib.Path('shots').rglob('*.txt'): p.write_text('\n'.join(p.read_text(errors='ignore').splitlines()[-400:]))
           PY
           cd shots && ls -R | head -80; git init -q -b risk-map-v8-shots && git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           echo "${{ github.sha }} run ${{ github.run_id }}" > RUN.txt; git add -A && git commit -q -m "V8 實測結果 ${{ github.sha }}" && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" risk-map-v8-shots
