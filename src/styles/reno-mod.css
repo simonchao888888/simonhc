@@ -80,4 +80,4 @@
 @media print{.fin,.vac,.sim{display:none!important}}
 @media(max-width:900px){.hero-p>.ab{flex:none;min-height:0;grid-template-columns:1fr}.hero-p .ab figure>div{aspect-ratio:3/2}}
 /* 直的和橫的照片排在一起時，各自貼齊上緣，下方不留白塊 */
-.cs-rm .strip,.cs-rm .ab,.cs-m .ab{align-items:start}.cs-rm .strip>*,.cs-rm .ab>*,.cs-m .ab>*{height:auto}
+.chips+.cvs{margin-top:26px}.cs-rm .strip,.cs-rm .ab,.cs-m .ab{align-items:start}.cs-rm .strip>*,.cs-rm .ab>*,.cs-m .ab>*{height:auto}

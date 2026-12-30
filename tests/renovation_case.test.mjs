@@ -30,3 +30,9 @@ test('案例頁：同角度的施工中和完工後可以拖曳；角度不同�
   const L = [ph('1', 'before', '廚房'), ph('2', 'after', '廚房'), ph('3', 'during'), ph('4', 'after'), ph('5', 'during', '臥室'), ph('6', 'after', '臥室')], n = (c) => (caseHtml(c, { img }).match(/class="cmp"/g) || []).length;
   assert.equal(n({ ...base, split_rooms: ['廚房'], photos: L }), 2); assert.equal(n({ ...base, split_rooms: ['廚房', '臥室'], photos: L }), 1);
 });
+test('整件都沒有改造前的照片：用施工中和完工後，標籤照實寫施工中；指定封面也找得到', () => {
+  const L = [ph('1', 'during', '餐廳'), ph('2', 'after', '餐廳'), ph('3', 'during'), ph('4', 'after'), ph('5', 'after')], m = heroPair({ ...base, photos: L }), t = caseHtml({ ...base, photos: L }, { img });
+  assert.deepEqual([m.room, m.before.id, m.after.id], ['餐廳', '1', '2']); assert.ok(t.includes('施工中') && !t.includes('改造前</span>'));
+  const k = heroPair({ ...base, photos: L, cover: '5' }); assert.deepEqual([k.room, k.before.id, k.after.id], ['客廳', '3', '5']);
+  assert.equal(heroPair({ ...base, photos: [...L, ph('6', 'before', '廚房'), ph('7', 'after', '廚房')] }).room, '廚房'); assert.equal(heroPair({ ...base, photos: [ph('8', 'after')] }), null);
+});

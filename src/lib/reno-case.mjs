@@ -18,10 +18,10 @@ export function rooms(c) {
   const L = c.photos || [], split = new Set(c.split_rooms || []);
   return [...new Set(L.map((p) => p.room))].map((room) => { const of = (k) => L.filter((p) => p.room === room && p.kind === k); return { room, before: of('before'), during: of('during'), after: of('after'), split: split.has(room) }; });
 }
-/** 首圖和卡片用的那一組前後照：先看指定的封面，再找同角度的空間 */
+/** 首圖和卡片用的那一組前後照：先看指定的封面，再找同角度的空間。整件都沒有改造前的照片時，用施工中和完工後那一組（標籤照實寫施工中） */
 export function mainPair(c) {
-  const R = rooms(c).filter((r) => r.before.length && r.after.length), own = c.cover && R.find((r) => r.after.some((p) => p.id === c.cover)), r = own || R.find((q) => !q.split) || R[0];
-  return r ? { room: r.room, before: r.before[0], after: own ? r.after.find((p) => p.id === c.cover) : r.after[0], split: r.split } : null;
+  const A = rooms(c).filter((r) => r.after.length), R = A.filter((r) => r.before.length), D = A.filter((r) => !r.before.length && r.during.length), own = c.cover && [...R, ...D].find((r) => r.after.some((p) => p.id === c.cover)), r = own || R.find((q) => !q.split) || R[0] || D.find((q) => !q.split) || D[0];
+  return r ? { room: r.room, before: r.before[0] || r.during[0], after: own ? r.after.find((p) => p.id === c.cover) : r.after[0], split: r.split } : null;
 }
 /** 首屏和卡片要一眼看得出差別：先用同角度的前後照；沒有就用同角度的施工中和完工後（標籤照實寫施工中）；都沒有才把不同角度的兩張並排 */
 export function heroPair(c) {

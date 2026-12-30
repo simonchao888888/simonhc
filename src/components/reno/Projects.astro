@@ -2,13 +2,15 @@
 // 案例列表：有案例才會產生這一頁。超過 3 件才出現篩選
 import L from '../../layouts/RenoLayout.astro'; import CaseView from './mod/CaseView.astro';
 import { cases, url, BOOK } from '../../lib/renovation';
-const cats = [...new Set(cases.map((c) => c.category).filter(Boolean))] as string[];
+const uniq = (f: (c: any) => string) => [...new Set(cases.map(f).filter(Boolean))] as string[], city = (c: any) => String(c.district || '').replace(/(市).+區$/, '$1');
+// 有分類就用分類；沒有就用地區（新竹市各區合在一起）
+const by = uniq((c) => c.category).length > 1 ? (c: any) => c.category : city, cats = uniq(by), n = (k: string) => cases.filter((x) => by(x) === k).length;
 ---
-<L title="老屋改造案例" nav="projects" description="新竹老屋改造案例：同一間房子的前、中、後照片，做了哪些工項、花了多少、結果怎樣。只公開核對過並取得同意的案例。" crumbs={[['改造案例', url('projects/')]]}>
-  <section class="ph w"><h1>改造案例</h1><p class="lead">同一間房子，從改造前、施工中到完工。只放核對過、也取得同意的案例。</p></section>
+<L title="老屋改造案例" nav="projects" description="新竹、竹北和竹東的老屋改造案例：同一間房子改造前、施工中和完工後的照片，還有做了哪些工項。" crumbs={[['改造案例', url('projects/')]]}>
+  <section class="ph w"><h1>改造案例</h1><p class="lead">同一間房子，從改造前、施工中到完工。照片都是現場拍的，地點只寫到行政區。</p></section>
   <section class="w sec0">
-    {cases.length > 3 && cats.length > 1 && <div class="chips" role="group" aria-label="篩選分類"><button type="button" aria-pressed="true" data-f="">全部 {cases.length}</button>{cats.map((c) => <button type="button" aria-pressed="false" data-f={c}>{c} {cases.filter((x) => x.category === c).length}</button>)}</div>}
-    <div class="cvs">{cases.map((c) => <CaseView c={c} h="h2" />)}</div>
+    {cases.length > 3 && cats.length > 1 && <div class="chips" role="group" aria-label="篩選案例"><button type="button" aria-pressed="true" data-f="">全部 {cases.length}</button>{cats.map((c) => <button type="button" aria-pressed="false" data-f={c}>{c} {n(c)}</button>)}</div>}
+    <div class="cvs">{cases.map((c) => <CaseView c={c} h="h2" cat={by(c)} />)}</div>
     <p class="bk">更早的案例寫在 Simon 2021 年的書裡。<a href={BOOK.href}>《{BOOK.title}》</a>{BOOK.text}</p>
   </section>
   <section class="sec green end"><div class="w"><h2>你的房子適合怎麼做？</h2><div class="acts"><a class="btn pale" href={url('assessment/')}>免費初步健檢</a><a class="btn ghost" href={url('contact/')} data-ev="consult_click">聯絡諮詢</a></div></div></section>
