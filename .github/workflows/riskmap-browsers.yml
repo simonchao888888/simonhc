@@ -1,5 +1,6 @@
 # 凶宅研究所（/risk-map/）V8 跨瀏覽器實測：Chromium、Firefox、WebKit，另有無障礙、效能與改版前後截圖。macOS 真 Safari 與 iPhone 模擬器在 riskmap-mac.yml。
 # 從原始碼建置預覽版，在主機上測；不部署、不連正式站、不使用任何密鑰。截圖與結果放在 risk-map-v8-shots 分支（每次整個覆蓋，不留歷史）。
+# 一次推送超過 300 個檔案（例如連同預覽站的建置結果）時，GitHub 比對不到路徑、不會自動執行，要在 Actions 手動執行。
 name: 凶宅研究所 V8 跨瀏覽器實測
 on:
   push:
