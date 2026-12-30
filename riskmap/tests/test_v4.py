@@ -52,6 +52,15 @@ def test_judicial_cases_fields_and_privacy():
         assert not METHOD.search(text), (c['id'], METHOD.search(text)[0])
         assert not re.search(r'[○ＯＸ]{1,3}[先小]|[路街]\d+號|\d+樓', text), c['id']   # 不寫姓名、門牌、樓層
 
+@pytest.mark.parametrize('root', ['risk-map', 'risk-map-preview'])
+def test_release_is_one_batch(root):
+    """頁面、資料檔與 manifest 必須是同一批（2026-12-22 到 12-30 曾經不一致）。測試本身不可以寫進 public/。"""
+    sys.path.insert(0, str(RM / 'site'))
+    import release_check
+    if not (REPO / 'public' / root / 'data/v4.json').exists(): pytest.skip(f'{root} 尚未建置')
+    bad = release_check.check(REPO / 'public' / root)
+    assert not bad, '\n'.join(bad)
+
 @pytest.mark.skipif(not (PREV / 'data/v4.json').exists(), reason='預覽版尚未建置（bash site/v4/build.sh）')
 class TestPreview:
     def test_v4_numbers_consistent(self):

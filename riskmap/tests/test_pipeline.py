@@ -1,7 +1,9 @@
-import unittest, json, sqlite3, pathlib, sys
+import unittest, json, sqlite3, pathlib, sys, tempfile
 ROOT = pathlib.Path(__file__).resolve().parent.parent; sys.path.insert(0, str(ROOT))
 from pipeline import source_connector as SC, location_normalizer as LN, privacy_filter as PF, source_verifier as SV, run
-PUB = ROOT.parent / 'public' / 'risk-map' / 'data'
+# 建置測試寫到暫存資料夾。2026-12-22 到 12-30 這裡直接寫進 public/risk-map/data，把正式站剛建好的資料檔（V4 分組）換成舊分組，
+# 頁面寫 5,268 筆、地圖與列表讀到 5,264 筆。測試不可以寫進 public/。
+PUB = pathlib.Path(tempfile.mkdtemp(prefix='riskmap-test-')) / 'data'
 class Notices(unittest.TestCase):
     def row(self, t, pd): return SC.notice_to_row(dict(id=1, title=t, published=pd))
     def test_month_day_and_count(self):
@@ -84,7 +86,7 @@ class Governance(unittest.TestCase):
         s.append(dict(publisher='中央社（經中時轉載）', kind='news')); self.assertEqual(SV.independent_count(s), 2)
 class PublishedData(unittest.TestCase):
     @classmethod
-    def setUpClass(cls): cls.report = run.build()
+    def setUpClass(cls): cls.report = run.build(PUB)
     def test_counts_reconcile(self):
         idx = json.loads((PUB / 'index.json').read_text())['rows']; agg = json.loads((PUB / 'aggregates.json').read_text())
         shards = sum(len(json.loads(p.read_text())) for p in (PUB / 'events').glob('*.json'))
