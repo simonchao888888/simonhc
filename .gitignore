@@ -11,3 +11,6 @@ __pycache__/
 src/data/renovation/content.json
 public/renovation/content.json
 public/renovation/photos/
+
+# 凶宅研究所 V8 預覽版的稽核輸出（約 9 MB，每次建置重算，不進 repo）
+riskmap/audit/v8/
