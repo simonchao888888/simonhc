@@ -28,7 +28,9 @@ final class Gestures: XCTestCase {
 
   func testAll() throws {
     continueAfterFailure = true; try? FileManager.default.createDirectory(atPath: out, withIntermediateDirectories: true)
-    var s = open("", "/risk-map-preview/"); ok("M01", "首頁打開，沒有橫向溢出", n(s, "sw") <= n(s, "iw") && box(s, "map").count == 4, "\(s["ua"] ?? "") \(n(s, "iw"))x\(n(s, "ih"))"); shot("home")
+    var s = open("", "/risk-map-preview/"); for _ in 0..<4 where !(n(s, "iw") > 0) { Thread.sleep(forTimeInterval: 10); s = open("", "/risk-map-preview/") }   // 剛開機的模擬器有時還開不了網頁
+    guard box(s, "map").count == 4 else { ok("M01", "首頁打開", false, "模擬器沒有打開網頁"); XCTFail("模擬器沒有打開網頁"); return }
+    ok("M01", "首頁打開，沒有橫向溢出", n(s, "sw") <= n(s, "iw") && box(s, "map").count == 4, "\(s["ua"] ?? "") \(n(s, "iw"))x\(n(s, "ih"))"); shot("home")
     var o = origin(s); var m = box(s, "map"); at(o, n(s, "iw") * 0.5, 28).tap(); s = st(1.2)   // 先點頁首空白處，關掉 Safari 第一次使用的提示泡泡
     let cx = m[0] + m[2] * 0.42, cy = m[1] + m[3] * 0.45
     // 單指往上滑：捲動頁面，地圖不動
