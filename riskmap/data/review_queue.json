@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-30T08:04:50+08:00",
- "count": 12,
+ "generated_at": "2026-12-30T08:22:43+08:00",
+ "count": 13,
  "items": [
   {
    "event": {
@@ -912,6 +912,91 @@
    },
    "reasons": [
     "tw-2010-01-wuqi-home-newborn: 未核准事件不得進入公開資料"
+   ]
+  },
+  {
+   "event": {
+    "event_id": "tw-2013-09-dali-home-exgirlfriend",
+    "event_type": "homicide",
+    "event_date": "2013-09",
+    "date_precision": "month",
+    "year": 2013,
+    "city_name": "台中市",
+    "city_code": "66000",
+    "district_name": "大里區",
+    "district_code": "66000280",
+    "public_location_label": "台中市大里區",
+    "location_precision": "district",
+    "road": null,
+    "building_use": "residential",
+    "space_type": "unknown",
+    "residential_relevance": "confirmed",
+    "cause": null,
+    "deaths": 1,
+    "verification_level": "B",
+    "source_type": "news",
+    "source_label": "新聞查證",
+    "public_summary": "大里區一處住處，2013 年 9 月一名女子遭分手後的前同居男友持刀攻擊死亡，對方隨後向警方自首；台中地檢署 11 月依殺人罪起訴，一審判無期徒刑，2014 年 5 月台中高分院改判 18 年。",
+    "caveat": "行政區與住處是中央社寫的，中國時報的二審報導沒有寫地點；兩家的當事人關係、案發月份與自首情節相符，認定是同一件。兩家都沒有寫確切日期與路名。二審後是否上訴沒有查到。",
+    "legal_status": "not_determined",
+    "publication_status": "withdrawn",
+    "sources": [
+     {
+      "publisher": "中央社（中時電子報刊載）",
+      "title": "（中央社：大里住處命案起訴報導）",
+      "url": "https://www.chinatimes.com/realtimenews/20131115004041-260402",
+      "date": "2013-11-15",
+      "kind": "news"
+     },
+     {
+      "publisher": "中國時報",
+      "title": "（中國時報：台中命案二審改判報導）",
+      "url": "https://chinatimes.com/newspapers/20140522000539-260107?chdtv=",
+      "date": "2014-05-22",
+      "kind": "news"
+     }
+    ],
+    "community": null,
+    "related_ids": [],
+    "tags": [],
+    "created_at": "2026-12-29",
+    "updated_at": "2026-12-29",
+    "last_verified_at": "2026-12-29",
+    "withdraw_reason": "重開兩則報導核對，都沒有寫案發地點是住處；大里區住處是兩人先前同居的地方，因此撤下。",
+    "view": "residential",
+    "evidence": {
+     "fact": {
+      "value": "confirmed",
+      "note": "2 家獨立媒體"
+     },
+     "independence": {
+      "value": "confirmed",
+      "note": "2 家獨立媒體（同集團、轉載平台不重複計算）"
+     },
+     "date": {
+      "value": "partial",
+      "note": "只知道月份"
+     },
+     "location": {
+      "value": "partial",
+      "note": "只到鄉鎮市區"
+     },
+     "residential": {
+      "value": "confirmed",
+      "note": "來源明確記載為住宅"
+     },
+     "cause": {
+      "value": "partial",
+      "note": "依報導時的偵查或起訴階段，未追蹤判決"
+     },
+     "judicial": {
+      "value": "unknown",
+      "note": "尚未查得相關裁判；收錄紀錄不等於法律上的凶宅認定"
+     }
+    }
+   },
+   "reasons": [
+    "tw-2013-09-dali-home-exgirlfriend: 未核准事件不得進入公開資料"
    ]
   },
   {
