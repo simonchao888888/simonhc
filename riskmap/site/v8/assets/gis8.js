@@ -13,7 +13,7 @@
   X.match = r => (!F.type || r.type === F.type) && (!F.y0 || (r.year && r.year >= +F.y0)) && (!F.y1 || (r.year && r.year <= +F.y1)) && (!F.src || (F.src === 'incident' ? r.src !== 'registry' : F.src === 'both' ? r.src === 'official+news' : F.src === 'registry' ? r.src === 'registry' : r.src.includes(F.src))) && (!F.lvl || F.lvl.includes(r.level)) && (!F.view || r.view === F.view) && (!F.rel || r.rel === F.rel) && (!F.q || (r.key || (r.key = RM.nz(r.label))).includes(RM.nz(F.q))) && (!L.t || r.year === L.t);
   const count0 = X.count, unit0 = X.unit;
   X.count = () => { if (!isX()) return count0(); const c = {}, t = {}; let tot = 0; (X.rows || []).forEach(r => { if (!X.match(r)) return; tot++; c[r.cc] = (c[r.cc] || 0) + 1; if (r.district) t[r.district] = (t[r.district] || 0) + 1; }); return { c, t, tot }; };
-  X.unit = () => X.filtered ? (F.src === 'registry' ? '戶' : F.src ? '件' : '筆') : unit0();
+  X.unit = () => X.filtered ? (F.src === 'registry' ? '戶' : F.src || L.t || F.y0 || F.y1 ? '件' : '筆') : unit0();   // 有事故年份的只有事故紀錄，單位是件
   const SRC = { incident: '事故紀錄', official: '消防署官方紀錄', news: '新聞查證', both: '官方與新聞都有', registry: '交易揭露' };
   const cond = () => [F.q && `「${F.q}」`, F.type && RM.TYPE[F.type], L.t ? L.t + ' 年' : (F.y0 || F.y1) && `${F.y0 || '最早'}–${F.y1 || '最新'} 年`, F.src && SRC[F.src], F.lvl && (F.lvl === 'AB' ? 'A 與 B 級' : F.lvl + ' 級'), F.view && RM.VIEW[F.view], F.rel && RM.REL[F.rel]].filter(Boolean);
   X.note = () => X.filtered ? '條件：' + esc(cond().join('、')) : S.mode === 'all' ? '事故與交易揭露合計，不是凶宅總數' : S.mode === 'res' ? '來源記載發生在住宅內；含交易揭露' : '實價登錄備註揭露過非自然死亡';
