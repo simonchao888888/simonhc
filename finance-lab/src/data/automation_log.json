@@ -1,40 +1,5 @@
 [
  {
-  "at": "2026-12-25T08:43:59+08:00",
-  "env": "production",
-  "job": "collect",
-  "status": "error",
-  "msg": "fsc_news: ['https://www.fsc.gov.tw/RSS/Messages?serno=201202290009&language=chinese → HTTP 403', 'https://www.fsc.gov.tw/ch/home.jsp?id=96&parentpath=0,2 → HTTP 403']"
- },
- {
-  "at": "2026-12-25T08:44:08+08:00",
-  "env": "production",
-  "job": "events",
-  "status": "ok",
-  "msg": "新增 0 則：綠 0、黃 0、紅 0；AI 萃取 0 則（AI 未設定金鑰，改用規則萃取）"
- },
- {
-  "at": "2026-12-25T08:44:08+08:00",
-  "env": "production",
-  "job": "media",
-  "status": "ok",
-  "msg": "新聞圖片配對 105 則：banking 21、bonds 3、insurance 2、policy 69、realestate 3、stocks 6、tech 1"
- },
- {
-  "at": "2026-12-25T09:35:05+08:00",
-  "env": "production",
-  "job": "rates",
-  "status": "ok",
-  "msg": "美國公債 2745 個交易日，最新 2026-12-24（ok）"
- },
- {
-  "at": "2026-12-25T09:35:32+08:00",
-  "env": "production",
-  "job": "indicators",
-  "status": "ok",
-  "msg": "成功 23、失敗 0"
- },
- {
   "at": "2026-12-25T09:35:35+08:00",
   "env": "production",
   "job": "collect",
@@ -3498,5 +3463,40 @@
   "job": "banks",
   "status": "ok",
   "msg": "銀行官方來源監測：{'unchanged': 44, 'changed': 15, 'error': 10, 'new': 0}"
+ },
+ {
+  "at": "2026-12-31T04:33:26+08:00",
+  "env": "production",
+  "job": "rates",
+  "status": "ok",
+  "msg": "美國公債 2747 個交易日，最新 2026-12-29（ok）"
+ },
+ {
+  "at": "2026-12-31T04:33:55+08:00",
+  "env": "production",
+  "job": "indicators",
+  "status": "ok",
+  "msg": "成功 23、失敗 0"
+ },
+ {
+  "at": "2026-12-31T04:33:58+08:00",
+  "env": "production",
+  "job": "collect",
+  "status": "error",
+  "msg": "fsc_news: ['https://www.fsc.gov.tw/RSS/Messages?serno=201202290009&language=chinese → HTTP 403', 'https://www.fsc.gov.tw/ch/home.jsp?id=96&parentpath=0,2 → HTTP 403']"
+ },
+ {
+  "at": "2026-12-31T04:34:09+08:00",
+  "env": "production",
+  "job": "events",
+  "status": "ok",
+  "msg": "新增 1 則：綠 1、黃 0、紅 0；AI 萃取 0 則（AI 未設定金鑰，改用規則萃取）"
+ },
+ {
+  "at": "2026-12-31T04:34:09+08:00",
+  "env": "production",
+  "job": "media",
+  "status": "ok",
+  "msg": "新聞圖片配對 109 則：banking 24、bonds 3、insurance 2、policy 70、realestate 3、stocks 6、tech 1"
  }
 ]

@@ -1,6 +1,22 @@
 {
- "updated_at": "2026-12-28T17:01:08+08:00",
+ "updated_at": "2026-12-31T04:34:09+08:00",
  "events": {
+  "8fae97a2f64f": {
+   "theme": "policy",
+   "institution": "fed",
+   "country": "US",
+   "confidence": 1.0,
+   "method": "rules",
+   "candidates": [
+    "po-fed-atrium",
+    "po-fed-boardroom",
+    "po-fed-autumn",
+    "po-fed-front",
+    "po-fed-1937"
+   ],
+   "top_score": 93.2,
+   "fallback": null
+  },
   "6ac3cae1d9c6": {
    "theme": "banking",
    "institution": "cbc",

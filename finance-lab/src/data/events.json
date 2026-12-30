@@ -1,6 +1,46 @@
 {
- "updated_at": "2026-12-31T01:28:45+08:00",
+ "updated_at": "2026-12-31T04:34:09+08:00",
  "items": [
+  {
+   "id": "8fae97a2f64f",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261230a.htm",
+   "url_key": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261230a.htm",
+   "title": "Minutes of the Federal Open Market Committee, December 8-9, 2026",
+   "institution": "Federal Reserve Board",
+   "country": "US",
+   "topic": "fed",
+   "source_id": "fed_press_all",
+   "published": "2026-12-31T03:00:00+08:00",
+   "collected_at": "2026-12-31T04:33:59+08:00",
+   "extract": null,
+   "official_summary": "Minutes of the Federal Open Market Committee, December 8-9, 2026",
+   "scores": {
+    "financing": 30,
+    "taiwan": 70,
+    "credibility": 100,
+    "education": 40,
+    "timeliness": 100
+   },
+   "score": 59.0,
+   "method": "rule",
+   "content_hash": "d8de151c2fb8f6ff",
+   "verification": {
+    "rules": [
+     "✓ 來源連結有效且可讀取",
+     "✓ 發布日期 2026-12-31"
+    ],
+    "facts": [
+     "— 未做 AI 萃取：只發布官方標題與原文連結，沒有需要查證的摘要"
+    ]
+   },
+   "tier": "green",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-12-31",
+    "— 未做 AI 萃取：只發布官方標題與原文連結，沒有需要查證的摘要"
+   ],
+   "newsletter_candidate": false
+  },
   {
    "id": "6ac3cae1d9c6",
    "url": "https://www.cbc.gov.tw/tw/cp-302-198435-3ec6a-1.html",
