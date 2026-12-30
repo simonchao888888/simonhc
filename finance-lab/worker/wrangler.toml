@@ -28,6 +28,8 @@ CRM_HUB = "https://simonhc.com/newsletter/"
 FIN_DAILY_RETIRED = "true"
 # Google 帳號一鍵帶入 Email（公開的 OAuth 用戶端 ID，不是密鑰）；空白＝不顯示 Google 按鈕
 GOOGLE_CLIENT_ID = "76694104043-jl8ii7k6bc3nj1eaosm5k45f3dq0sd82.apps.googleusercontent.com"
+# 可以用 Google 登入老屋價值再造後台的信箱（Simon 2026-12-30 要求不用密碼登入）；逗號分隔，刪掉就立刻失效
+ADMIN_GOOGLE_EMAILS = "simon.chao888@gmail.com"
 TEST_RECIPIENTS = "simon.chao888@gmail.com"
 ADMIN_ALERT_EMAIL = "simon.chao888@gmail.com"
 # 老屋價值再造（simonhc.com/renovation/）諮詢表單收件開關：Simon 2026-12-29 指示上線後開啟；要停止收件改成 "off"
@@ -62,6 +64,7 @@ CRM_SITE = "http://localhost:8811/passive-income/"
 CRM_HUB = "http://localhost:8811/newsletter/"
 CRM_ISSUE_URL = "http://localhost:8811/data/hc-weekly-latest.json"
 GOOGLE_CLIENT_ID = "test-client.apps.googleusercontent.com"
+ADMIN_GOOGLE_EMAILS = "boss@example.com"
 RENOVATION_LEADS = "on"
 ADMIN_ALERT_EMAIL = "alert@example.com"
 [[env.dev.d1_databases]]

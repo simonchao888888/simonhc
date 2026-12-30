@@ -104,6 +104,15 @@ with sync_playwright() as p:
         pg.check('[name=intent][value=rent]'); pg.fill('#l-name', n); pg.select_option('#l-district', '竹北市'); pg.select_option('#l-kind', 'line'); pg.fill('#l-value', 'qa_' + str(int(time.time()))); pg.check('[name=consent]')
     fill('<img src=x onerror=alert(1)>測試'); pg.wait_for_timeout(2600); pg.click('#lead [type=submit]'); pg.wait_for_selector('#done:not([hidden])'); no = pg.input_value('#m-id'); ok('送出成功並拿到編號', re.match(r'SR-\d{6}-', no), no)
     ad = ctx.new_page(); ad.on('pageerror', lambda e: errs.append(str(e))); ad.goto(B + 'admin/'); ad.fill('#tok', 'wrong'); ad.click('#login button'); ad.wait_for_selector('#lerr:not(:empty)'); ok('後台密碼錯誤進不去', not ad.is_visible('#app'))
+    # Google 登入：用假的 Google 程式，憑證由本機服務端核對（正式環境不接受這種測試憑證）
+    import base64
+    def goog(mail):
+        gp = b.new_context(viewport={'width': 390, 'height': 844}).new_page(); c = 'test.' + base64.urlsafe_b64encode(json.dumps({'email': mail, 'iat': int(time.time())}).encode()).decode().rstrip('=') + '.x'
+        gp.route('**/*', lambda r: r.continue_() if 'localhost' in r.request.url else r.abort()); gp.route('https://accounts.google.com/**', lambda r: r.fulfill(content_type='text/javascript', body="let f;window.google={accounts:{id:{initialize:o=>{f=o.callback},renderButton:e=>{const b=document.createElement('button');b.type='button';b.id='gfake';b.textContent='Google';b.onclick=()=>f({credential:'%s'});e.append(b)}}}}" % c))
+        gp.goto(B + 'admin/'); gp.click('#gfake'); return gp
+    gp = goog('boss@example.com'); gp.wait_for_selector('.newc'); gp.reload(); gp.wait_for_selector('.newc'); ok('用管理者的 Google 帳號可以登入，不用密碼', gp.is_visible('#app') and not gp.is_visible('#login')); gp.close()
+    gp = goog('other@example.com'); gp.wait_for_selector('#gmsg:has-text("沒有後台權限")'); ok('別的 Google 帳號進不去', not gp.is_visible('#app')); gp.close()
+    ok('載不到 Google 時有說明，仍可用密碼', '改用 Safari 或 Chrome' in ad.inner_text('#gmsg'))
     ad.fill('#tok', TOK); ad.click('#login button'); ad.wait_for_selector('.newc'); ad.click('[data-t=leads]'); row = ad.locator('details.arow', has_text=no); row.wait_for(); ok('後台看得到名單，惡意名稱只當文字', '<img' in row.inner_text() and ad.locator('.arow img').count() == 0)
     ad.set_default_timeout(15000)
     row.locator('summary').click(); row.locator('[name=status]').select_option('場勘'); row.locator('[name=next_action]').fill('約時間'); row.locator('button:has-text("儲存")').click(); ad.wait_for_selector('#amsg:has-text("已儲存")')

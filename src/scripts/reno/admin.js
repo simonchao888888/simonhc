@@ -1,5 +1,5 @@
 // 管理後台：登入、分頁、名單、成效、紀錄。案例在 adm-cases.js，首頁版面、筆記、屋主的話、設定在 adm-site.js
-import { h, $, S, call, run, say, sel, lab, confirm2, when, can } from './adm-kit.js';
+import { h, $, S, API, call, run, say, sel, lab, confirm2, when, can } from './adm-kit.js';
 import { casesView } from './adm-cases.js';
 import { homeView, notesView, quotesView, settingsView } from './adm-site.js';
 const K = 'rn-admin', TABS = [['cases', '案例'], ['home', '首頁版面'], ['notes', '現場筆記'], ['quotes', '屋主的話'], ['settings', '網站設定'], ['leads', '名單'], ['funnel', '成效'], ['audit', '紀錄']]; let tab = '', seq = 0;
@@ -25,5 +25,15 @@ const go = run(async (t) => { const n = ++seq; tab = t; document.querySelectorAl
 $('tabs').append(...TABS.map(([k, t]) => h('button', { type: 'button', 'data-t': k, 'aria-pressed': 'false', onclick: () => go(k) }, t)));
 async function enter() { S.me = await call('me'); try { sessionStorage.setItem(K, S.tok); } catch { /* 無痕模式 */ } $('login').hidden = true; $('app').hidden = false; const w = location.hash.slice(1); go(V[w] ? w : 'cases'); }
 $('login').addEventListener('submit', async (e) => { e.preventDefault(); S.tok = $('tok').value.trim(); $('lerr').textContent = ''; if (!S.tok) { $('lerr').textContent = '請輸入密碼'; return; } try { await enter(); $('tok').value = ''; } catch (x) { $('lerr').textContent = x.message === 'Failed to fetch' ? '連不到服務，請稍後再試' : x.message; } });
+// Google 登入：按鈕由 Google 提供；拿到的憑證交給服務端核對信箱，換一張 12 小時的登入證
+async function google() {
+  const m = $('gmsg'), fail = (t) => { m.textContent = t; }; try {
+    const id = (await (await fetch(`${API}/api/crm/status`)).json()).google_client_id; if (!id) throw 0;
+    await new Promise((ok, no) => document.head.append(h('script', { src: 'https://accounts.google.com/gsi/client', async: true, onload: ok, onerror: no })));
+    const g = window.google.accounts.id; g.initialize({ client_id: id, auto_select: false, callback: async (x) => { fail('正在登入'); try { const r = await fetch(`${API}/api/admin/renovation/google`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ credential: x.credential }) }), j = await r.json(); if (!j.ok) return fail(j.error || '沒有登入成功，請再按一次。'); S.tok = j.token; await enter(); fail(''); } catch (e) { fail(e.message === 'Failed to fetch' ? '連不到服務，請稍後再試' : e.message); } } });
+    g.renderButton($('gbtn'), { type: 'standard', theme: 'outline', size: 'large', text: 'signin_with', shape: 'rectangular', locale: 'zh-TW', width: 300 }); fail('');
+  } catch { fail('這個瀏覽器載不到 Google 登入。請改用 Safari 或 Chrome 打開這一頁。'); }
+}
+google();
 addEventListener('hashchange', () => { const w = location.hash.slice(1); if (!$('app').hidden && V[w] && w !== tab) go(w); });
 $('logout').addEventListener('click', S.out); if (S.tok) enter().catch(S.out);
