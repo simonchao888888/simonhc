@@ -61,6 +61,7 @@ LOGO = f'<span class="mk8" aria-hidden="true">{ic("map-pin-house")}</span>'
 bh = V.bh; PARENT, SOCIAL = V.PARENT, V.SOCIAL
 FONT = "https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=Noto+Sans+TC:wght@400..800&display=swap"
 LIMIT = '查到紀錄不代表特定住宅；查無紀錄也不代表沒有事故。'
+nb = lambda t: ''.join(f'<span class="nb">{x}</span>' for x in re.findall(r'[^；，]+[；，]?', t))   # 手機換行時整句一起換，不把「事故。」單獨留在下一行
 
 def footer(path):
     a = lambda p, t: f'<li><a href="{rel(path, p)}">{t}</a></li>'
@@ -474,8 +475,8 @@ def build_cities():
 def build_home():
     path = ''; vi = [V.VIEW_INC.get(k, 0) for k in ('residential', 'unknown_use', 'non_residential')]
     assert sum(vi) == K['incidents'] and K['incidents'] + K['registry_units'] == K['records']
-    top = f'''<div class="top8"><div class="w8"><div><p class="eb8">PROPERTY INTELLIGENCE / TAIWAN</p><h1>買房之前，先查歷史。</h1><p class="sb">從歷史事件、交易揭露到司法研究，讓購屋決策有證據可循。</p></div>
-<div>{search_box(path)}<div class="qk8"><span class="q">快速探索</span>{''.join(f'<a href="{rel(path, "city/" + SLUG[n] + "/")}" data-go="{SLUG[n]}">{n}</a>' for n in ('新竹市', '新北市', '台中市', '高雄市'))}<p class="lim8">{LIMIT}</p></div></div></div></div>'''
+    top = f'''<div class="top8"><div class="w8"><div><p class="eb8">PROPERTY INTELLIGENCE / TAIWAN</p><h1>買房之前，先查歷史。</h1><p class="sb">{nb("從歷史事件、交易揭露到司法研究，讓購屋決策有證據可循。")}</p></div>
+<div>{search_box(path)}<div class="qk8"><span class="q">快速探索</span>{''.join(f'<a href="{rel(path, "city/" + SLUG[n] + "/")}" data-go="{SLUG[n]}">{n}</a>' for n in ('新竹市', '新北市', '台中市', '高雄市'))}<p class="lim8">{nb(LIMIT)}</p></div></div></div></div>'''
     kp = [('events/?src=incident', '事故紀錄', K['incidents'], '件', '消防署與新聞查證；不等於凶宅認定'), ('disclosures/', '交易揭露', K['registry_units'], '戶', f'{fmt(K["registry_transactions"])} 筆交易的實價登錄備註'),
           ('events/?view=residential', '住宅相關', K['residential'], '筆', f'含交易揭露 {K["residential"] - vi[0]} 戶，與前兩項重疊'), ('legal/', '司法研究', K['judicial_cases'], '件裁判', '研究初稿，不與事故相加')]
     kpis = '<div class="kp8" role="group" aria-label="核心數據">' + ''.join(f'<a href="{rel(path, p)}"><span>{t}</span><b>{fmt(n)}<small>{u}</small></b><em>{d}</em></a>' for p, t, n, u, d in kp) + '</div>'
@@ -509,6 +510,11 @@ def sub(path, old, new, n=1):
 def patch8():
     """V7 內容頁裡和 V8 口徑不同的句子。找不到原文就讓建置失敗，不會留下互相矛盾的說明。"""
     sub('methodology/', '<b class="num">0</b><span>司法資料（尚未收錄）</span>', f'<b class="num">{K["judicial_cases"]}</b><span>件司法裁判研究（初稿）</span>')
+    jn = K['judicial_cases']; y0 = min(y['year'] for y in V.V4['incident_by_year'])
+    sub('methodology/', '司法資料尚未蒐集、非火災命案僅逐案新聞查證。最近一次蒐集：' + B.COV['last_collected'], f'司法資料只有人工檢索的 {jn} 件裁判、火災以外的案件由新聞逐案查證。資料整理至：{AS_OF}')
+    sub('methodology/', '<td>新竹市較完整，其他縣市逐步補充</td>', '<td>22 縣市從 1990 年起逐年搜尋過，仍會有缺漏</td>'); sub('methodology/', '<td>2010 起（逐案）</td>', f'<td>{y0} 起（逐案）</td>')
+    sub('methodology/', '<td>不得繞過驗證機制</td><td>尚未啟用</td>', f'<td>不得繞過驗證機制</td><td>人工檢索 {jn} 件（研究初稿）</td>')
+    h = B.PAGES['methodology/']; h, a = re.subn(r'<th class="n">司法</th>', '', h); h, b = re.subn(r'<td class="n">0</td><td>(\d{4}|—)／', r'<td>\1／', h); assert a == 22 and b == 368, (a, b); B.PAGES['methodology/'] = h   # 裁判不和行政區比對，拿掉永遠是 0 的欄位
     # 更正紀錄超過兩千筆：頁面只列最近 100 筆，完整清單另存 CSV
     h = B.PAGES['updates/']; i = h.index('公開更正紀錄（'); a = h.index('<tbody>', i) + 7; b = h.index('</tbody>', a); rows = re.findall(r'<tr>.*?</tr>', h[a:b], re.S); n = len(V.V4['corrections']); assert len(rows) == n
     csv = '\ufeff' + '\n'.join(','.join('"' + str(x).replace('"', '""') + '"' for x in r) for r in [('日期', '紀錄', '處理', '原因')] + [(c['date'], c['label'], c['action'], c['reason']) for c in reversed(V.V4['corrections'])])
@@ -523,7 +529,7 @@ def patch8():
     sub('policy/', '實價登錄備註的紀錄：照內政部公開的門牌或地號顯示（2026-12-09 起）。這些門牌是政府依法公開的交易資料；如果原始登錄已更正或你認為備註有誤，可以要求複查。', '實價登錄備註的紀錄：只顯示到路段，不顯示門牌、樓層、戶別、總價與登錄編號（V8 起）。如果原始登錄已更正或你認為備註有誤，可以要求複查。')
     sub('about/', '門牌只有政府在實價登錄公開的才顯示，其他來源最細到路段。', '所有紀錄最細只到路段，不顯示門牌、樓層與戶別。')
     sub('disclosures/', '位置依政府公開的實價登錄門牌顯示（業主 2026-12-09 決定，2026-12-14 確認維持）。同一門牌可能有多戶，<b>不要推論同棟其他住戶</b>。', '位置只顯示到路段，交易日期只到月份。同一條路可能有上百戶，<b>不能推論是哪一戶</b>。')
-    sub('disclosures/', '<th>位置（實價登錄門牌）</th>', '<th>位置（路段）</th>'); sub('disclosures/', '<th>門牌｜移轉層次</th>', '<th>位置（路段）</th>')
+    sub('disclosures/', '<th>位置（實價登錄門牌）</th>', '<th>位置（路段）</th>'); sub('disclosures/', '<th>門牌｜移轉層次</th>', '<th>位置（路段）</th>'); sub('disclosures/', '<th>交易日期</th>', '<th>交易年月</th>', 0)
     sub('guide/registry-remarks/', '依縣市、門牌查詢；', '依縣市與路段查詢；')
 
 # ---------- 輸出 ----------

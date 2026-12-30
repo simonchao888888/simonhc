@@ -2,7 +2,7 @@
 (function () {
   const RM = window.RM, D = document, $ = id => D.getElementById(id), esc = RM.esc, fmt = RM.fmt, ic = RM.ic, PER = 20, L = $('evL'), A = JSON.parse($('arData').textContent);
   const KEYS = ['q', 'city', 'district', 'type', 'y0', 'y1', 'src', 'lvl', 'rel', 'view', 'id', 'sort', 'page'], S = {}, TN = {}, CN = {}; Object.values(A.c).forEach(c => { CN[c.s] = c; c.t.forEach(t => TN[t[0]] = { n: t[1], s: c.s, c: c.n }); });
-  let R = null, cut = false; const read = () => { const p = new URLSearchParams(location.search); KEYS.forEach(k => S[k] = p.get(k) || ''); const c = RM.cleanQ(S.q); cut = c.cut; S.q = c.q; if (S.district && TN[S.district]) S.city = TN[S.district].s; else S.district = ''; if (S.city && !CN[S.city]) S.city = ''; };
+  let R = null, cut = false; const read = () => { const p = new URLSearchParams(location.search); KEYS.forEach(k => S[k] = p.get(k) || ''); const c = RM.cleanQ(S.q); cut = c.cut || p.get('cut') === '1'; S.q = c.q; if (S.district && TN[S.district]) S.city = TN[S.district].s; else S.district = ''; if (S.city && !CN[S.city]) S.city = ''; };
   const qs = o => { const p = new URLSearchParams(), v = Object.assign({}, S, o); KEYS.forEach(k => v[k] && !(k === 'page' && +v[k] < 2) && !(k === 'city' && v.district) && p.set(k, v[k])); return p.toString(); };
   const write = push => { const u = location.pathname + (qs() ? '?' + qs() : ''); try { push ? history.pushState(null, '', u) : history.replaceState(null, '', u); } catch (e) { } };
   const SRC = { incident: '事故紀錄', official: '消防署官方紀錄', news: '新聞查證', both: '官方與新聞都有', registry: '交易揭露' }, SN = { official: '消防署官方紀錄', 'official+news': '官方＋新聞', registry: '政府登錄資料' };

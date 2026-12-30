@@ -46,7 +46,7 @@
   D.addEventListener('pointerdown', e => { if (!box.contains(e.target)) close(); });
   form.addEventListener('submit', e => {
     e.preventDefault(); const c = RM.cleanQ(inp.value), q = nz(c.q); if (!q) { inp.focus(); return; }
-    const go = () => { close(); if (RM.ws && RM.ws.find) { inp.blur(); return RM.ws.find(c.q, c.cut); } location.href = RM.link('events/', 'q=' + encodeURIComponent(c.q)); };
+    const go = () => { close(); if (RM.ws && RM.ws.find) { inp.blur(); return RM.ws.find(c.q, c.cut); } location.href = RM.link('events/', 'q=' + encodeURIComponent(c.q) + (c.cut ? '&cut=1' : '')); };
     load().then(() => { const a = [...S.c, ...S.t].filter(o => score(o, q) === 3); if (a.length === 1) return open(a[0]); go(); }).catch(() => go());
   });
 })();
