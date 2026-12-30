@@ -1,0 +1,107 @@
+# 凶宅研究所（/risk-map/）V8 跨瀏覽器實測：Chromium、Firefox、WebKit、macOS 真 Safari、iPhone 模擬器（系統送出的真實觸控）。
+# 從原始碼建置預覽版，在主機上測；不部署、不連正式站、不使用任何密鑰。截圖與結果放在 risk-map-v8-shots 分支（每次整個覆蓋，不留歷史）。
+name: 凶宅研究所 V8 跨瀏覽器實測
+on:
+  push:
+    branches: ['risk-map-v8*', '!risk-map-v8-shots']
+    paths: ['riskmap/site/**', 'riskmap/pipeline/**', 'riskmap/tests/v8*', 'riskmap/tests/ios/**', '.github/workflows/riskmap-browsers.yml']
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency: { group: riskmap-browsers, cancel-in-progress: true }
+env: { BASE: 'http://127.0.0.1:8765/risk-map-preview/', PW: '1.66.1' }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: 建置 V8 預覽版（產生器用到 Python 3.12 的語法）
+        run: |
+          python3 -c 'import sys; assert sys.version_info >= (3, 12), sys.version'
+          npm i -g --no-audit --no-fund "playwright@$PW" && npx playwright install --with-deps chromium > /dev/null
+          cd riskmap && npm ci --no-audit --no-fund && bash site/v8/build.sh
+      - uses: actions/upload-artifact@v4
+        with: { name: site, path: public/risk-map-preview, retention-days: 3, compression-level: 3 }
+  web:
+    needs: build
+    strategy: { fail-fast: false, matrix: { include: [{ b: chromium }, { b: firefox }, { b: webkit, image: 'mcr.microsoft.com/playwright:v1.66.1-noble' }] } }
+    name: ${{ matrix.b }}
+    runs-on: ubuntu-latest
+    container: ${{ matrix.image }}
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false, sparse-checkout: riskmap/tests }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/download-artifact@v4
+        with: { name: site, path: public/risk-map-preview }
+      - name: 端到端測試（真的等街道圖磚）
+        run: |
+          mkdir -p "$HOME/t" shots && (cd "$HOME/t" && npm init -y > /dev/null && npm i --no-audit --no-fund "playwright@$PW" axe-core@4.14.1 lighthouse@13.9.1)
+          if [ -z "${{ matrix.image }}" ]; then (cd "$HOME/t" && npx playwright install --with-deps ${{ matrix.b }} > /dev/null); sudo apt-get install -y fonts-noto-cjk > /dev/null; else apt-get update -qq && apt-get install -y -qq fonts-noto-cjk > /dev/null; fi
+          (node riskmap/tests/v8_serve.cjs public 8765 > serve.log 2>&1 &) ; sleep 2; curl -sI "$BASE" | head -1
+          export NODE_PATH="$HOME/t/node_modules"; TILES=1 node riskmap/tests/v8_e2e.cjs "$BASE" ${{ matrix.b }} shots 2>&1 | tee shots/${{ matrix.b }}-log.txt; exit ${PIPESTATUS[0]}
+      - name: 無障礙（axe）與效能（Lighthouse、互動延遲）
+        if: always() && matrix.b == 'chromium'
+        run: |
+          export NODE_PATH="$HOME/t/node_modules"; R=0
+          node riskmap/tests/v8_axe.cjs "$BASE" shots/axe.json 2>&1 | tee shots/axe.txt; [ ${PIPESTATUS[0]} = 0 ] || R=1
+          node riskmap/tests/v8_perf.cjs "$BASE" shots/perf.json 2>&1 | tee shots/perf.txt
+          LH="$HOME/t/node_modules/.bin/lighthouse" CHROME_PATH=$(node -e "console.log(require('playwright').chromium.executablePath())") bash riskmap/tests/v8_lh.sh "$BASE" lh 2>&1 | tee shots/lighthouse.txt; cp lh/lh-summary.json shots/ || true
+          exit $R
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: 'shots-${{ matrix.b }}', path: shots, retention-days: 3, if-no-files-found: ignore }
+  mac:
+    needs: build
+    name: Safari 與 iPhone
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false, sparse-checkout: riskmap/tests }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/download-artifact@v4
+        with: { name: site, path: public/risk-map-preview }
+      - name: macOS Safari
+        run: |
+          mkdir -p shots; sudo safaridriver --enable; (node riskmap/tests/v8_serve.cjs public 8765 > serve.log 2>&1 & echo $! > serve.pid); sleep 2
+          node riskmap/tests/v8_safari.mjs "$BASE" shots 2>&1 | tee shots/safari-log.txt; exit ${PIPESTATUS[0]}
+      - name: iPhone 模擬器：用系統觸控測手勢
+        if: always()
+        run: |
+          mkdir -p shots /tmp/v8ios; kill "$(cat serve.pid)" 2>/dev/null; (PROBE=1 node riskmap/tests/v8_serve.cjs public 8765 > serve2.log 2>&1 &); brew install -q xcodegen > /dev/null 2>&1; cd riskmap/tests/ios && xcodegen generate -q
+          UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys,re; d=json.load(sys.stdin)['devices']; v=lambda k: tuple(map(int,re.findall(r'\d+',k.split('.')[-1]))); L=[(v(k),x['name'],x['udid']) for k,xs in d.items() if 'iOS' in k for x in xs if re.match(r'iPhone 1\d( Pro)?\$',x['name'])]; L.sort(); print(L[-1][2]); print(L[-1],file=sys.stderr)")
+          defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool false
+          xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" -b > /dev/null; xcrun simctl status_bar "$UDID" override --time 9:41 || true
+          (xcrun simctl io "$UDID" recordVideo --codec h264 --force /tmp/v8ios/iphone.mp4 > /dev/null 2>&1 & echo $! > /tmp/rec.pid); sleep 3
+          xcodebuild test -project RiskMapV8.xcodeproj -scheme UITests -destination "id=$UDID" -derivedDataPath /tmp/dd CODE_SIGNING_ALLOWED=NO > /tmp/v8ios/xcodebuild.txt 2>&1; X=$?; kill -INT "$(cat /tmp/rec.pid)"; sleep 4
+          grep -E "PASS |FAIL |error:|Test Case|TEST (FAILED|SUCCEEDED)" /tmp/v8ios/xcodebuild.txt | tail -60; tail -5 /tmp/v8ios/xcodebuild.txt; cp /tmp/v8ios/* "$GITHUB_WORKSPACE/shots/" ; exit $X
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: shots-mac, path: shots, retention-days: 3, if-no-files-found: ignore }
+  collect:
+    needs: [web, mac]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: { contents: write }
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'shots-*', path: shots }
+      - name: 截圖轉成 JPG，放到 risk-map-v8-shots 分支
+        run: |
+          pip install -q --break-system-packages pillow; python3 - <<'PY'
+          import pathlib
+          from PIL import Image
+          for p in pathlib.Path('shots').rglob('*.png'):
+              im = Image.open(p).convert('RGB'); im.save(p.with_suffix('.jpg'), quality=80, optimize=True); p.unlink()
+          for p in pathlib.Path('shots').rglob('xcodebuild.txt'): p.write_text('\n'.join(p.read_text(errors='ignore').splitlines()[-400:]))
+          PY
+          cd shots && ls -R | head -80; git init -q -b risk-map-v8-shots && git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          echo "${{ github.sha }} run ${{ github.run_id }}" > RUN.txt; git add -A && git commit -q -m "V8 實測結果 ${{ github.sha }}" && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" risk-map-v8-shots

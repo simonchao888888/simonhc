@@ -58,17 +58,19 @@
       sc.innerHTML = `${km < 1 ? km * 1000 + ' 公尺' : km + ' 公里'}<i style="width:${(km * ppk).toFixed(0)}px"></i>`;
     }
     function marks() {
-      tl.textContent = ''; const val = st.val.c, mx = Math.max(1, ...Object.values(val)), big = small() ? 13 : 19, f = Math.max(1, Math.min(1.5, Math.sqrt(V.k / .42))), S = { W: [], E: [] };
+      tl.textContent = ''; const val = st.val.c, mx = Math.max(1, ...Object.values(val)), big = small() ? 13 : 19, f = Math.max(1, Math.min(1.5, Math.sqrt(V.k / .42))), S = { W: [], E: [] }, isl = [];
       for (const c in M) {
         const m = M[c], d = A.c[c], n = val[c] || 0, x = sx(d.x), y = sy(d.y), r = n ? Math.max(2.6, big * f * Math.sqrt(n / mx)) : 3.2; m.g.style.display = x < -40 || y < -40 || x > W + 40 || y > H + 40 || (st.hide && st.hide(c)) ? 'none' : '';
         m.g.classList.toggle('z', !n); m.c.setAttribute('cx', x.toFixed(1)); m.c.setAttribute('cy', y.toFixed(1)); m.c.setAttribute('r', r.toFixed(1));
         const t = small() ? d.h : `${d.h} <tspan>${RM.fmt(n)}</tspan>`; if (m.h !== t) m.t.innerHTML = m.h = t; const w = wide(d.h) * 12.5 + (small() ? 0 : 6 + String(RM.fmt(n)).length * 6.8);
         const o = { m, x, y, r, w, ly: y }; let s = d.d; if ((s === 'W' || s === 'E')) { o.lx = sx(d.q) + (s === 'W' ? -13 : 13); if (s === 'W' ? o.lx - w < 4 : o.lx + w > W - 4) s = 'in'; }
-        if (s === 'W' || s === 'E') S[s].push(o); else if (s === 'N') { const ty = sy(433) - 9; ty > 14 ? put(o, x, ty, 'middle', `M${x.toFixed(1)} ${(ty + 5).toFixed(1)}V${(y - r).toFixed(1)}`) : put(o, x, y - r - 6, 'middle', '', 1); } else if (s === 'L') { m.t.style.display = x - r - 7 - w < 0 ? 'none' : ''; put(o, x - r - 5, y + 4.5, 'end', ''); }
+        if (s === 'W' || s === 'E') S[s].push(o); else if (s === 'N') { const ty = sy(433) - 9; ty > 14 ? put(o, x, ty, 'middle', `M${x.toFixed(1)} ${(ty + 5).toFixed(1)}V${(y - r).toFixed(1)}`) : put(o, x, y - r - 6, 'middle', '', 1); } else if (s === 'L') isl.push(Object.assign(o, { q: sx(d.q) }));
         else x + r + 5 + w > W - 4 ? put(o, x - r - 5, y + 4.5, 'end', '', 1) : put(o, x + r + 5, y + 4.5, 'start', '', 1);
       }
       for (const s in S) { const L = S[s].sort((a, b) => a.y - b.y), gap = 15; for (let i = 1; i < L.length; i++) L[i].ly = Math.max(L[i].ly, L[i - 1].ly + gap); const over = L.length ? L[L.length - 1].ly - (H - 8) : 0; if (over > 0) for (let i = L.length - 1, y = H - 8; i >= 0 && L[i].ly > y; i--, y -= gap) L[i].ly = y;
         L.forEach(o => { const a = s === 'W' ? 1 : -1, x1 = o.lx + 3 * a, x2 = o.x - a * o.r; put(o, o.lx, o.ly + 4.5, s === 'W' ? 'end' : 'start', a * (x2 - x1) < 4 ? '' : Math.abs(o.ly - o.y) < 1 ? `M${x1.toFixed(1)} ${o.ly.toFixed(1)}H${x2.toFixed(1)}` : `M${x1.toFixed(1)} ${o.ly.toFixed(1)}h${7 * a}L${x2.toFixed(1)} ${o.y.toFixed(1)}`); }); }
+      // 離島（澎湖）：先放島群左邊，放不下就放上方或下方，都會碰到別的標籤才不標
+      isl.forEach(o => { const C = [[o.q - 5, 4.5], [o.x + o.w / 2, -16], [o.x + o.w / 2, 26], [o.w + 5, -16], [o.w + 5, 26]].find(([r, dy]) => r - o.w >= 3 && !S.W.some(l => l.lx - l.w - 4 < r && Math.abs(l.ly + 4.5 - o.y - dy) < 14)); o.m.t.style.display = C ? '' : 'none'; if (C) put(o, C[0], o.y + C[1], 'end', ''); });
     }
     const put = (o, x, y, a, ln, land) => { const t = o.m.t; t.setAttribute('x', x.toFixed(1)); t.setAttribute('y', y.toFixed(1)); t.setAttribute('text-anchor', a); t.classList.toggle('ld', !!land); o.m.l.setAttribute('d', ln || 'M0 0'); o.m.l.style.display = ln ? '' : 'none'; };
     function towns() {
@@ -78,6 +80,7 @@
       L.sort((a, b) => b.s - a.s).forEach(o => {
         const w = o.nm.length * 12 + 6, wn = String(RM.fmt(o.n)).length * 7 + 4; if (o.r < (nat ? 0 : 7) && o.c !== st.town) return;
         const two = o.r > 15 && !st.nocount; let b = [o.x - Math.max(w, wn) / 2, o.y - (two ? 14 : 7), o.x + Math.max(w, wn) / 2, o.y + (two ? 15 : 8)], t2 = two; if (hit(b)) { if (!two) return; b = [o.x - w / 2, o.y - 7, o.x + w / 2, o.y + 8]; t2 = false; if (hit(b)) return; }
+        if ((b[0] < 2 || b[2] > W - 2) && o.c !== st.town) return;   // 會被地圖邊緣切到的標籤不畫
         box.push(b); const t = el('text', { class: 'tl z' + (cls ? cls(o.n) : 0), x: o.x.toFixed(1), y: (o.y + (t2 ? -1.5 : 4)).toFixed(1) }, tl); t.textContent = o.nm; if (t2) { const s = el('tspan', { x: o.x.toFixed(1), dy: 13 }, t); s.textContent = RM.fmt(o.n); }
       });
     }
@@ -126,6 +129,9 @@
     });
     const up = e => { Q.delete(e.pointerId); if (!Q.size) { host.classList.remove('drag'); if (Math.abs(moved) > 4) emit('move', true); } }; host.addEventListener('pointerup', up); host.addEventListener('pointercancel', e => { moved = 99; up(e); });
     host.addEventListener('pointerleave', () => { engaged = false; over(null); });
+    // 兩指留給地圖：擋下瀏覽器自己的兩指捲動與整頁縮放（iOS 只靠 touch-action 擋不完整）；單指照常捲動頁面
+    const two = e => { if (!base && e.touches.length > 1 && !e.target.closest('.ws-s,.pp8')) e.preventDefault(); }; host.addEventListener('touchstart', two, { passive: false }); host.addEventListener('touchmove', two, { passive: false });
+    ['gesturestart', 'gesturechange'].forEach(n => host.addEventListener(n, e => { if (!base) e.preventDefault(); }));
     host.addEventListener('click', e => { if (ui(e) || base) return; if (Math.abs(moved) > 6 && e.detail) { moved = 0; return; } engaged = true; const p = rel(e), t = D.elementsFromPoint(e.clientX, e.clientY).find(x => x.dataset && (x.dataset.t || x.dataset.c || (x.parentNode && x.parentNode.dataset && x.parentNode.dataset.c && x.closest('.mk')))); if (!t) return; const m = t.closest('.mk'); m ? emit('pick', m.dataset.c) : emit('pick', t.dataset.t || t.dataset.c); });
     host.addEventListener('dblclick', e => { if (ui(e) || base) return; e.preventDefault(); const p = rel(e); zoom(2, p[0], p[1], 260); });
     host.addEventListener('wheel', e => { if (base || e.target.closest('.ws-s,.lg-8,.pp8')) return; if (!opt.free && !engaged && !e.ctrlKey && !e.metaKey) { say(/Mac|iPhone|iPad/.test(navigator.platform) ? '按住 ⌘ 再捲動，或先點一下地圖，就能縮放' : '按住 Ctrl 再捲動，或先點一下地圖，就能縮放'); return; } e.preventDefault(); const p = rel(e); zoom(Math.pow(2, -Math.max(-120, Math.min(120, e.deltaY * (e.deltaMode ? 30 : 1))) / (e.ctrlKey ? 110 : 320)), p[0], p[1]); clearTimeout(host._w); host._w = setTimeout(() => emit('move', true), 220); }, { passive: false });

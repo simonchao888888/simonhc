@@ -2,7 +2,7 @@
    縣市與行政區的件數寫在頁面裡（#wsData），點了馬上有反應；「最近的紀錄」才另外讀 core 檔。 */
 (function () {
   const RM = window.RM, D = document, $ = id => D.getElementById(id), root = $('ws'); if (!root) return;
-  const A = JSON.parse($('wsData').textContent), G = RM.G8, host = $('wsM'), FULL = root.dataset.ws === 'full', IDX = { all: 0, res: 1, dis: 2 }, UNIT = { all: '筆', res: '筆', dis: '戶', x: '筆' }, esc = RM.esc, fmt = RM.fmt, ic = RM.ic;
+  const A = JSON.parse($('wsData').textContent), G = RM.G8, host = $('wsM'), FULL = root.dataset.ws === 'full', IDX = { all: 0, res: 1, dis: 2 }, UNIT = { all: '筆', res: '筆', dis: '戶', x: '筆' }, HG = FULL ? 'h3' : 'h4', esc = RM.esc, fmt = RM.fmt, ic = RM.ic;
   const MODE = { all: '全部紀錄', res: '住宅相關', dis: '交易揭露', x: '符合條件' };
   const bySlug = {}, TN = {}; for (const c in A.c) { bySlug[A.c[c].s] = c; A.c[c].t.forEach(t => TN[t[0]] = { n: t[1], c, k: t.slice(2) }); }
   let PEEK = 70, sh = 'peek'; const mobile = () => innerWidth < 720, narrow = () => innerWidth <= 1180, S = { mode: 'all', city: null, town: null };
@@ -14,7 +14,7 @@
     parts: code => { const k = code ? (TN[code] || A.c[code]).k || TN[code].k : A.tot; return { inc: k[0] - k[2], dis: k[2], res: k[1] }; },
     rows: null, unit: () => UNIT[S.mode], query: extra => new URLSearchParams(Object.assign({}, S.city ? { city: A.c[S.city].s } : {}, S.town ? { district: S.town } : {}, S.mode === 'res' ? { view: 'residential' } : S.mode === 'dis' ? { src: 'registry' } : {}, extra)).toString() };
   const map = X.map = new RM.Map8(host, A, { free: FULL, legendW: FULL ? 380 : 350, tip: code => tipOf(code),
-    pad: () => mobile() ? { t: S.city ? 14 : 12, l: 10, r: 56, b: (sh === 'half' ? hOf('half') : PEEK) + (S.city ? 22 : 12) } : { t: X.padT || 16, l: S.city ? 24 : host.clientWidth < 600 ? 66 : 14, r: 24 + (narrow() && root.dataset.sum === '1' ? 272 : S.city ? 40 : host.clientWidth < 600 ? 72 : 0), b: X.padB || (S.city ? 30 : 16) } });
+    pad: () => mobile() ? { t: S.city ? 14 : 12, l: 10, r: 56, b: (sh === 'half' ? hOf('half') : PEEK) + (S.city ? 22 : 12) } : { t: X.padT || 16, l: S.city ? 24 : host.clientWidth < 600 ? 66 : 14, r: 24 + (narrow() && root.dataset.sum === '1' ? 272 : S.city ? 40 : host.clientWidth < 600 ? 108 : 0), b: X.padB || (S.city ? 30 : 16) } });
   const name = () => S.town ? A.c[S.city].n + TN[S.town].n : S.city ? A.c[S.city].n : '全台灣';
   let C = X.count();
   const tipOf = code => { const t = TN[code], n = (t ? C.t : C.c)[code] || 0; return `<b>${esc(t ? A.c[t.c].n + t.n : A.c[code].n)}</b><em>${fmt(n)}</em> ${X.unit()}${S.mode === 'all' ? '已收錄' : MODE[S.mode]}<small>${t ? '點一下看這一區' : '點一下看行政區分布'}</small>`; };
@@ -44,21 +44,21 @@
     const q = RM.nz(llQ.value); let h = '', n = 0; const mxC = Math.max(1, ...Object.values(C.c));
     if (q) {
       const cs = A.o.filter(c => RM.nz(A.c[c].n).includes(q)), ts = Object.keys(TN).filter(t => RM.nz(TN[t].n).includes(q) || RM.nz(A.c[TN[t].c].n + TN[t].n).includes(q)).filter(t => !cs.includes(TN[t].c) || RM.nz(TN[t].n).includes(q)).sort((a, b) => (C.t[b] || 0) - (C.t[a] || 0)).slice(0, 60); n = cs.length + ts.length;
-      h = (cs.length ? '<h4>縣市</h4>' + cs.map(c => row(c, A.c[c].n, C.c[c] || 0, mxC, cHref(c), c === S.city)).join('') : '') + (ts.length ? '<h4>行政區</h4>' + ts.map(t => row(t, TN[t].n, C.t[t] || 0, Math.max(1, ...ts.map(x => C.t[x] || 0)), tHref(t), t === S.town, A.c[TN[t].c].h)).join('') : '') || `<p class="em">找不到「${esc(llQ.value)}」。這裡只能找縣市與行政區；路名請用上方的搜尋。</p>`;
+      h = (cs.length ? `<${HG}>縣市</${HG}>` + cs.map(c => row(c, A.c[c].n, C.c[c] || 0, mxC, cHref(c), c === S.city)).join('') : '') + (ts.length ? `<${HG}>行政區</${HG}>` + ts.map(t => row(t, TN[t].n, C.t[t] || 0, Math.max(1, ...ts.map(x => C.t[x] || 0)), tHref(t), t === S.town, A.c[TN[t].c].h)).join('') : '') || `<p class="em">找不到「${esc(llQ.value)}」。這裡只能找縣市與行政區；路名請用上方的搜尋。</p>`;
       $('llT').textContent = '搜尋結果'; $('llN').textContent = n ? n + ' 個' : '';
     } else if (S.city) {
       const c = A.c[S.city], ts = c.t.map(t => t[0]).sort((a, b) => (C.t[b] || 0) - (C.t[a] || 0) || a.localeCompare(b)), mx = Math.max(1, ...ts.map(t => C.t[t] || 0)), sum = ts.reduce((a, t) => a + (C.t[t] || 0), 0), rest = (C.c[S.city] || 0) - sum;
       h = ts.map(t => row(t, TN[t].n, C.t[t] || 0, mx, tHref(t), t === S.town)).join('') + (rest > 0 ? `<p class="em">另有 ${fmt(rest)} ${X.unit()}的來源只寫到${esc(c.n)}，沒有寫行政區。</p>` : '');
       $('llT').innerHTML = `<button class="bk" type="button" data-up>${ic('arrow-right', 'ic sm')}全台灣</button>`; $('llN').textContent = `${c.n} ${ts.length} 區`;
     } else {
-      h = A.r.map(([g, cs]) => `<h4>${g}</h4>` + cs.map(c => row(c, A.c[c].n, C.c[c] || 0, mxC, cHref(c), false)).join('')).join(''); $('llT').textContent = '縣市索引'; $('llN').textContent = '22 縣市';
+      h = A.r.map(([g, cs]) => `<${HG}>${g}</${HG}>` + cs.map(c => row(c, A.c[c].n, C.c[c] || 0, mxC, cHref(c), false)).join('')).join(''); $('llT').textContent = '縣市索引'; $('llN').textContent = '22 縣市';
     }
     ll.innerHTML = h; if ($('wsT1')) $('wsT1').textContent = S.city ? '行政區列表' : '縣市列表';
   }
 
   // ---- 右欄 ----
   const seen = r => `<li><a href="${RM.link('event/' + encodeURIComponent(r.id) + '/')}">${esc(r.label)}<small>${esc(r.date || '日期不明')}${r.src === 'registry' ? ' 交易・實價登錄備註' : '・' + RM.TYPE[r.type]}</small></a></li>`;
-  const home0 = rs.innerHTML;
+  const home0 = rs.innerHTML, fits = () => { const l = rs.querySelector('.rs-l'), a = rs.querySelector('.rs-a'), b = l && l.children[2]; if (b && a && !mobile() && b.getBoundingClientRect().bottom > a.getBoundingClientRect().top) b.remove(); };   // 右欄放不下第三筆就只列兩筆，不讓連結壓在固定的按鈕下面
   let seq = 0;
   function sum() {
     const code = S.town || S.city, n = code ? (S.town ? C.t[code] : C.c[code]) || 0 : C.tot, p = X.parts(code), my = ++seq, hide = `<button type="button" id="wsHide" aria-label="收合區域摘要">${ic('panel-right-close', 'ic sm')}</button>`;
@@ -69,7 +69,7 @@
       rs.innerHTML = `<p class="rs-k">區域摘要${hide}</p><p class="rs-n">${esc(name())}</p><p class="rs-v">${fmt(n)}<small>${u}</small></p><p class="rs-u">${X.note ? X.note() : wh}</p><dl class="rs-d">${X.filtered || !code ? (code ? '' : `<div><dt>有紀錄的縣市</dt><dd>${Object.values(C.c).filter(Boolean).length}<small>／22</small></dd></div>`) : `<div><dt>事故紀錄</dt><dd>${fmt(p.inc)}<small>件</small></dd></div><div><dt>交易揭露</dt><dd>${fmt(p.dis)}<small>戶</small></dd></div><div><dt>其中住宅相關</dt><dd>${fmt(p.res)}<small>筆</small></dd></div>`}<div><dt>${S.town ? share : '有紀錄的行政區'}</dt><dd>${S.town ? (C.c[S.city] ? (n / C.c[S.city] * 100).toFixed(n / C.c[S.city] < .1 ? 1 : 0) + '%' : '—') : share}</dd></div></dl>
 <p class="rs-h">${S.mode === 'dis' ? '最近的交易' : '最近的事故紀錄'}</p><ul class="rs-l" id="rsL"><li><div class="sk"></div></li><li><div class="sk"></div></li></ul><p class="rs-w">${n ? '查到紀錄不代表特定住宅；查無紀錄也不代表沒有事故。件數多半反映人口與建物多寡。' : `本站目前沒有收錄到${esc(name())}符合條件的紀錄，不代表沒有發生過事故。`}</p>
 <div class="rs-a"><a class="b8 p w" href="${RM.link('events/', X.eq ? X.eq() : X.query())}">查看${n ? ' ' + fmt(n) + ' ' + u : ''}紀錄</a>${S.city ? `<a class="b8 w" href="${RM.link('city/' + cn.s + '/')}">${esc(cn.n)}資料頁</a>` : ''}</div>`;
-      RM.core().then(R => { if (my !== seq) return; const m = X.match || (r => S.mode === 'dis' ? r.src === 'registry' : S.mode === 'res' ? r.view === 'residential' && r.src !== 'registry' : r.src !== 'registry'); const L = []; for (const r of R) { if ((S.town ? r.district === S.town : !S.city || r.cc === S.city) && m(r)) { L.push(r); if (L.length === 3) break; } } $('rsL').innerHTML = L.length ? L.map(seen).join('') : '<li><p class="rs-u">沒有符合條件的紀錄。</p></li>'; }).catch(() => { if (my === seq && $('rsL')) $('rsL').innerHTML = '<li><p class="rs-u">紀錄清單載入失敗，請用下方按鈕查看。</p></li>'; });
+      RM.core().then(R => { if (my !== seq) return; const m = X.match || (r => S.mode === 'dis' ? r.src === 'registry' : S.mode === 'res' ? r.view === 'residential' && r.src !== 'registry' : r.src !== 'registry'); const L = []; for (const r of R) { if ((S.town ? r.district === S.town : !S.city || r.cc === S.city) && m(r)) { L.push(r); if (L.length === 3) break; } } $('rsL').innerHTML = L.length ? L.map(seen).join('') : '<li><p class="rs-u">沒有符合條件的紀錄。</p></li>'; fits(); }).catch(() => { if (my === seq && $('rsL')) $('rsL').innerHTML = '<li><p class="rs-u">紀錄清單載入失敗，請用下方按鈕查看。</p></li>'; });
     }
     const pn = pk.querySelector('.a'); pn.querySelector('b').textContent = name(); pn.querySelector('em').textContent = fmt(n); pn.querySelector('small').textContent = X.unit() + (S.mode === 'all' ? '' : '・' + MODE[S.mode]);
     pk.querySelector('.d').textContent = code ? `事故 ${fmt(p.inc)} 件・交易揭露 ${fmt(p.dis)} 戶・住宅相關 ${fmt(p.res)} 筆` : `22 縣市・${Object.values(C.t).filter(Boolean).length} 個行政區有紀錄`;

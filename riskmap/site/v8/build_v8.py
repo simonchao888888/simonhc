@@ -102,7 +102,7 @@ def layout8(path, title, desc, body, crumbs=None, scripts=(), noindex=False, jso
 <link rel="stylesheet" href="{rel(path, CSS)}">{head_extra}{''.join(f'<script type="application/ld+json">{B.J(x)}</script>' for x in ld)}
 </head><body{' class="full"' if full else ''}>{B.ICONS}
 <a class="skip" href="#main">跳到主要內容</a>
-<header class="h8"><div class="w8"><a class="lg8" href="{rel(path, '')}" aria-label="{B.BRAND}首頁">{LOGO}<span><b>{B.BRAND}</b><small>PROPERTY INCIDENT INSTITUTE</small></span></a>
+<header class="h8"><div class="w8"><a class="lg8" href="{rel(path, '')}">{LOGO}<span><b>{B.BRAND}</b><small>PROPERTY INCIDENT INSTITUTE</small></span><span class="vh">首頁</span></a>
 <nav class="nv8" aria-label="主要導覽">{nav}<details{" data-on" if in_more else ""}><summary>更多{ic('chevron-down', 'ic sm')}</summary><div class="mo8">{more}</div></details></nav>
 <a class="by8" href="{bh(PARENT["hub_url"])}" title="SIMON HC 品牌中心"><span><i>by</i> <b>SIMON HC ASSET</b></span>{ic('arrow-up-right', 'ic sm')}</a>
 <a class="ib8 find8" href="{rel(path, 'events/')}" aria-label="搜尋歷史事件">{ic('search')}</a><button class="ib8" id="themeBtn" type="button" aria-label="切換深色或淺色">{ic('moon')}</button><button class="ib8 menu8" id="menuBtn" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="drawer">{ic('menu')}</button></div>
@@ -180,6 +180,7 @@ def ws_data():
         assert _inside(x, y, TOPO.polys(g, 0)), f'{n} 的統計標記不在界線內'
         sd = SIDE[n]; e = dict(s=SLUG[n], n=n, h=SHORT(n), x=x, y=y, d=sd, k=CNT.get(code, [0, 0, 0]), b=GEO[n]['b'], f=GEO[n]['f'], t=[[t, B.TOWNS[t]['name']] + CNT.get(t, [0, 0, 0]) for t in sorted(B.CNAME[n]['towns'])])
         if sd in 'WE': e['q'] = coast(y, sd)
+        elif sd == 'L': e['q'] = round(min(q[0] for p in TOPO.polys(g, 0) for r in p for q in r if abs(q[1] - y) < 16), 1)      # 離島：標籤放在島群左邊，不壓在島上
         e['l'] = [round(v, 1) for v in geo8.label_point(TOPO.polys(g, 0))]
         c[code] = e
     yrs = [y['year'] for y in V.V4['incident_by_year']]
@@ -199,7 +200,7 @@ def nat_svg(fill=False):
         if d['d'] == 'W': tx, an = d['q'] - 12 * u, 'end'; ln = f'M{tx + 3 * u:.0f} {y:.0f}H{x - r:.0f}'
         elif d['d'] == 'E': tx = d['q'] + 12 * u; ln = f'M{tx - 3 * u:.0f} {y:.0f}H{x + r:.0f}'
         elif d['d'] == 'N': ty, an = 418, 'middle'; ln = f'M{x:.0f} {ty + 5 * u:.0f}V{y - r:.0f}'
-        elif d['d'] == 'L': tx, an = x - r - 5 * u, 'end'
+        elif d['d'] == 'L': tx, an = d['q'] - 5 * u, 'end'
         else: tx, cl = x + r + 5 * u, ' ld'
         if n in ('金門縣', '連江縣'): continue      # 不在這個範圍內，另外放小圖
         if fill: mk += f'<text class="tl z{B.cls_of(c, br)}" x="{d["l"][0]}" y="{d["l"][1]}" font-size="26">{d["h"]}</text>'; continue
@@ -211,10 +212,10 @@ def inset(n):
     code = CC[n]; ps = TOPO.polys(TOPO.counties[code][0], 0); b = GEO[n]['b']; ps = [p for p in ps if geo8.bbox([p])[0] >= b[0] - 1 and geo8.bbox([p])[2] <= b[2] + 1 and geo8.bbox([p])[1] >= b[1] - 1 and geo8.bbox([p])[3] <= b[3] + 1]
     w, h = b[2] - b[0], b[3] - b[1]; s = min(42 / w, 32 / h)
     d = geo8.path([[[((x - b[0]) * s + (44 - w * s) / 2, (y - b[1]) * s + (34 - h * s) / 2) for x, y in r] for r in p] for p in ps], 1, 1, .5)
-    return f'<button type="button" data-c="{code}"><svg viewBox="0 0 44 34" aria-hidden="true"><path d="{d}"/></svg><span>{n[:2]}<b class="num" data-n="{code}">{CNT.get(code, [0])[0]}</b></span><small>另圖・比例不同</small></button>'
-def county_list(path):
+    return f'<button type="button" data-c="{code}"><svg viewBox="0 0 44 34" aria-hidden="true"><path d="{d}"/></svg><span>{n[:2]}<b class="num" data-n="{code}">{CNT.get(code, [0])[0]}</b></span><small><i>另圖・</i>比例不同</small></button>'
+def county_list(path, hg='h4'):
     mx = max(CNT[CC[n]][0] for n in B.ORDER)
-    return ''.join(f'<h4>{g}</h4>' + ''.join(f'<a class="li8" href="{rel(path, "city/" + SLUG[n] + "/")}" data-c="{CC[n]}" style="--w:{CNT[CC[n]][0] / mx * 100:.1f}%"><span>{n}</span><b>{CNT[CC[n]][0]:,}</b><i></i></a>' for n in ns) for g, ns in V.REGIONS)
+    return ''.join(f'<{hg}>{g}</{hg}>' + ''.join(f'<a class="li8" href="{rel(path, "city/" + SLUG[n] + "/")}" data-c="{CC[n]}" style="--w:{CNT[CC[n]][0] / mx * 100:.1f}%"><span>{n}</span><b>{CNT[CC[n]][0]:,}</b><i></i></a>' for n in ns) for g, ns in V.REGIONS)
 def recent(n):
     pool = [e for e in EVENTS.values() if e['source_type'] != 'registry' and e['location_precision'] in ('road', 'landmark') and e['verification_level'] in ('A', 'B')]
     pool.sort(key=lambda e: (e['last_verified_at'] or '', e['event_date'] or '', e['event_id']), reverse=True); return pool[:n]
@@ -226,8 +227,8 @@ def workspace(path, full=False):
 <label class="ws-ms"><span class="vh">紀錄類型</span><select id="wsModeS">{''.join(f'<option value="{k}">{t}</option>' for k, t in modes)}</select></label>'''
     if full:
         bases = ''.join(f'<label class="rd8"><input type="radio" name="base" value="{k}"{" checked" if k == "none" else ""}><span>{t}<small>{d}</small></span></label>' for k, t, d in BASES)
-        headbar = f'''<div class="ws-h">{search_box(path, '找縣市、行政區或路名')}<div class="ws-t"><h1 class="vh">全台房產歷史地圖</h1><p class="ws-p" id="wsPath"><span>全台灣</span></p></div>{seg}
-<button class="b8" id="fBtn" type="button" aria-expanded="false" aria-controls="fp">{ic('sliders-horizontal', 'ic sm')}<span>篩選</span><b class="nb8" id="fN" hidden></b></button><button class="b8" id="lBtn" type="button" aria-expanded="false" aria-controls="lp">{ic('layers', 'ic sm')}<span>圖層</span></button><button class="b8" id="shBtn" type="button" aria-label="複製這個畫面的連結">{ic('share-2', 'ic sm')}<span>分享</span></button></div>'''
+        headbar = f'''<h1 class="vh">全台房產歷史地圖</h1><div class="ws-h">{search_box(path, '找縣市、行政區或路名')}<div class="ws-t"><p class="ws-p" id="wsPath"><span>全台灣</span></p></div>{seg}
+<button class="b8" id="fBtn" type="button" aria-expanded="false" aria-controls="fp">{ic('sliders-horizontal', 'ic sm')}<span>篩選</span><b class="nb8" id="fN" hidden></b></button><button class="b8" id="lBtn" type="button" aria-expanded="false" aria-controls="lp">{ic('layers', 'ic sm')}<span>圖層</span></button><button class="b8" id="shBtn" type="button" aria-label="分享：複製這個畫面的連結">{ic('share-2', 'ic sm')}<span>分享</span></button></div>'''
         tabs = f'''<div class="ws-tb" role="tablist" aria-label="面板內容"><button type="button" role="tab" id="wsT1" aria-controls="wsL" aria-selected="true">行政區</button><button type="button" role="tab" id="wsT3" aria-controls="wsL" aria-selected="false">紀錄</button><button type="button" role="tab" id="wsT2" aria-controls="wsR" aria-selected="false">摘要</button></div>'''
         extra = f'''<div class="pp8 fp8" id="fp" role="dialog" aria-label="篩選條件" hidden><div class="pp-h"><b>篩選</b><button class="ib8" type="button" data-x aria-label="關閉篩選">{ic('x')}</button></div><div class="pp-b">{filter_fields(yr)}</div><div class="pp-f"><button class="b8" type="button" id="fReset">清除</button><button class="b8 p" type="button" data-x id="fDone">看結果</button></div></div>
 <div class="pp8 lp8" id="lp" role="dialog" aria-label="圖層" hidden><div class="pp-h"><b>圖層</b><button class="ib8" type="button" data-x aria-label="關閉圖層">{ic('x')}</button></div><div class="pp-b">
@@ -240,9 +241,10 @@ def workspace(path, full=False):
     else:
         headbar = f'''<div class="ws-h"><div class="ws-t"><h2>全台房產歷史地圖</h2><p class="ws-p" id="wsPath"><span>全台灣</span><span class="nt">・縣市收錄統計，不是事故位置</span></p></div>
 {seg}
-<a class="b8" id="wsFull" href="{rel(path, "map/")}">{ic('expand', 'ic sm')}<span>完整地圖</span></a></div>'''
+<a class="b8" id="wsFull" href="{rel(path, "map/")}" aria-label="完整地圖">{ic('expand', 'ic sm')}<span>完整地圖</span></a></div>'''
         tabs = '''<div class="ws-tb" role="tablist" aria-label="面板內容"><button type="button" role="tab" id="wsT1" aria-controls="wsL" aria-selected="true">縣市列表</button><button type="button" role="tab" id="wsT2" aria-controls="wsR" aria-selected="false">區域摘要</button></div>'''
         extra = ''; foot = f'''<div class="ws-f"><span>行政區界 © <a href="https://www.nlsc.gov.tw/" target="_blank" rel="noopener">內政部國土測繪中心</a>・統計：{B.BRAND}整理自消防署、實價登錄與新聞查證</span><span>資料版本 <code>{VERSION}</code></span></div>'''
+    hl = 'h2' if full else 'h3'
     lsum = f'''<p class="rs-k">區域摘要<button type="button" id="wsHide" aria-label="收合區域摘要">{ic('panel-right-close', 'ic sm')}</button></p><p class="rs-n">全台灣</p><p class="rs-v">{fmt(K["records"])}<small>筆</small></p><p class="rs-u">事故與交易揭露合計，不是凶宅總數</p>
 <dl class="rs-d"><div><dt>有紀錄的行政區</dt><dd>{T["districts_with_events"]}<small>／{T["districts"]} 區</small></dd></div><div><dt>事故年份</dt><dd>{yr[0]}–{yr[1]}</dd></div><div><dt>資料整理至</dt><dd>{AS_OF}</dd></div></dl>
 <p class="rs-h">最近完成查證</p><ul class="rs-l">{rec}</ul>{f'<p class="rs-w">{LIMIT}</p>' if full else ''}<div class="rs-a"><a class="b8 w" href="{rel(path, "events/")}">瀏覽全部紀錄</a></div>'''
@@ -251,7 +253,7 @@ def workspace(path, full=False):
 <div class="ws-b" id="wsB">
 <div class="ws-s" id="wsS" data-tab="list"><button class="ws-pk" id="wsPk" type="button" aria-expanded="false" aria-controls="wsL wsR"><span class="a"><b>全台灣</b><em>{fmt(K["records"])}</em><small>筆</small>{ic('chevron-down')}</span><span class="d">22 縣市・{T["districts_with_events"]} 個行政區有紀錄</span></button>
 {tabs}
-<aside class="ws-l" id="wsL" aria-label="{"行政區與紀錄列表" if full else "縣市與行政區"}"><div class="ll-h"><div class="r"><h3 id="llT">縣市索引</h3><small id="llN">22 縣市</small></div><label class="fi8">{ic('search')}<span class="vh">在列表中找縣市或行政區</span><input id="llQ" type="search" placeholder="找縣市或行政區" autocomplete="off"></label></div><div class="ll" id="ll" tabindex="-1">{county_list(path)}</div></aside>
+<aside class="ws-l" id="wsL" aria-label="{"行政區與紀錄列表" if full else "縣市與行政區"}"><div class="ll-h"><div class="r"><{hl} id="llT">縣市索引</{hl}><small id="llN">22 縣市</small></div><label class="fi8">{ic('search')}<span class="vh">在列表中找縣市或行政區</span><input id="llQ" type="search" placeholder="找縣市或行政區" autocomplete="off"></label></div><div class="ll" id="ll" tabindex="-1">{county_list(path, "h3" if full else "h4")}</div></aside>
 <aside class="ws-r" id="wsR" aria-label="區域摘要"><div class="in" id="rs" aria-live="polite">{lsum}</div></aside></div>
 <div class="ws-m" id="wsM" tabindex="0" role="group" aria-label="互動地圖。方向鍵平移，加號與減號縮放，Esc 回上一層；也可以用縣市列表選擇。">{nat_svg(full)}
 <div class="in8" id="wsIn" role="group" aria-label="離島">{inset('金門縣')}{inset('連江縣')}</div>
@@ -296,7 +298,7 @@ def build_events():
     body = f'''<div class="w8 pg8"><div class="hd8"><div><h1>歷史事件</h1><p>{fmt(T["events"])} 筆有來源的紀錄：事故 {fmt(K["incidents"])} 件、交易揭露 {fmt(K["registry_units"])} 戶。收錄不等於凶宅認定，{LIMIT}</p></div>{search_box(path, '找縣市、行政區或路名')}</div>
 <div class="ev8"><aside class="ef8" id="ef" aria-label="篩選條件"><button class="b8 w ef-t" type="button" id="efT" aria-expanded="false" aria-controls="efB">{ic('sliders-horizontal', 'ic sm')}篩選<b class="nb8" id="efN" hidden></b></button>
 <div class="ef-b" id="efB"><div class="fr8"><label class="ff8"><span>縣市</span><select data-f="city"><option value="">全台灣</option>{city}</select></label><label class="ff8"><span>行政區</span><select data-f="district" disabled><option value="">全部</option></select></label></div>{ff}<div class="fr8"><button class="b8" type="button" id="efR">清除</button><button class="b8" type="button" id="efS">{ic('share-2', 'ic sm')}複製連結</button></div></div></aside>
-<div class="el8"><div class="vt8" id="vt" role="tablist" aria-label="住宅關聯性">{''.join(f'<button type="button" role="tab" data-v="{k}" aria-selected="{"true" if not k else "false"}">{t}<b class="num">{fmt(n)}</b></button>' for k, t, n in tabs)}</div>
+<div class="el8"><h2 class="vh">查詢結果</h2><div class="vt8" id="vt" role="tablist" aria-label="住宅關聯性">{''.join(f'<button type="button" role="tab" data-v="{k}" aria-selected="{"true" if not k else "false"}">{t}<b class="num">{fmt(n)}</b></button>' for k, t, n in tabs)}</div>
 <div class="es8"><p id="evN" role="status"><b class="num">{fmt(T["events"])}</b> 筆</p><label><span class="vh">排序</span><select id="evO"><option value="">住宅相關優先</option><option value="new">日期新到舊</option><option value="old">日期舊到新</option><option value="ver">最近查證</option></select></label></div><p class="cd8" id="evC" hidden></p>
 <div id="evL">{''.join(ev_row(r, path) for r in first)}</div><nav class="pn8" id="evP" aria-label="分頁"></nav>
 <noscript><p class="note">篩選與分頁需要 JavaScript。各縣市的紀錄也可以在<a href="{rel(path, 'city/')}">縣市資料頁</a>瀏覽。</p></noscript></div></div>{ar_data()}</div>'''
@@ -409,7 +411,7 @@ def build_stats():
 <div class="tb8"><table id="townTbl"><thead><tr><th>縣市</th><th>鄉鎮市區</th><th class="n">收錄</th><th class="n">A 官方</th><th class="n">B 多方</th><th class="n">C 單一</th><th class="n">可定位到路段</th></tr></thead><tbody>{''.join(f'<tr><td>{E(t["city"])}</td><td><a href="{rel(path, "events/")}?district={t["code"]}">{E(t["name"])}</a></td><td class="n"><b>{fmt(t["total"])}</b></td><td class="n">{t["A"]}</td><td class="n">{t["B"]}</td><td class="n">{t["C"]}</td><td class="n">{t["road"]}</td></tr>' for t in top)}</tbody></table></div><nav class="pn8" id="townP" aria-label="分頁"></nav>
 <p class="mu8">件數多半反映人口與建物多寡，不是危險排行。只寫到縣市的紀錄不計入行政區；各縣市的完整表格也在<a href="{rel(path, 'city/')}">縣市資料頁</a>。</p></section>'''
     tabs = re.sub(r'(<h3 id="h-[a-z]+" style="font-size:18px;margin:0">)\d+\. ', r'\1', tabs); tabs = tabs.replace('style="font-size:18px;margin:0"', '').replace('class="btn sm dl"', 'class="b8 dl"')
-    tabs = re.sub(r'<div class="sgroup" id="g-([abcd])"><h2>.*?</h2><p>.*?</p>', r'<div class="sgroup" id="g-\1">', tabs, flags=re.S).replace('全部已公開事件</span>', '事故紀錄</span>')
+    tabs = re.sub(r'<div class="sgroup" id="g-([abcd])"><h2>.*?</h2><p>.*?</p>', lambda m: f'<div class="sgroup" id="g-{m[1]}"><h2 class="vh">{dict(a="全台分布", b="歷史趨勢", c="住宅與交易研究", d="資料品質")[m[1]]}</h2>', tabs, flags=re.S).replace('全部已公開事件</span>', '事故紀錄</span>')
     for a, b in (('全台已收錄事件數', '收錄數量'), ('22 縣市事件數分布', '22 縣市'), ('368 鄉鎮市區統計', '件數最多的 20 個行政區'), ('定義：只計入能對應到鄉鎮市區的事件（C 級與無法對應者不計）。顯示件數前 20 名，完整表格見下方。', '定義：只計入來源寫到行政區的紀錄。件數多半反映人口與建物多寡，不是危險排行；368 區的完整表格在下方。'),
                  ('年份與縣市交叉熱力圖', '年份 × 縣市'), ('歷年事件收錄趨勢', '歷年事故'), ('每月事件數（事件發生月份）', '近 60 個月事故'), ('紀錄類型與資料作業（V4）', '紀錄類型與資料作業'), ('V4 拆開的同門牌不同樓層', '拆開的同門牌不同樓層')): assert a in tabs, a; tabs = tabs.replace(a, b)
     if ROAD_ONLY: tabs = tabs.replace('實價登錄備註依政府公開的門牌或地號；其他來源最細到路段或地標。不提供座標。', '最細到路段或社區名稱，不提供門牌與座標。')
@@ -522,6 +524,7 @@ def patch8():
     B.PAGES['updates/'] = h[:a] + ''.join(rows[:100]) + h[b:]
     sub('updates/', f'公開更正紀錄（{n}）</h2>', f'公開更正紀錄（{fmt(n)}）</h2><p class="mu8">這裡列最近 100 筆；<a href="{rel("updates/", "data/corrections.csv")}" download>下載全部 {fmt(n)} 筆 CSV</a>。</p>')
     sub('updates/', '<ol style="list-style:none;padding:0;display:grid;gap:12px">', f'<ol style="list-style:none;padding:0;display:grid;gap:12px"><li class="card"><p class="eyebrow" style="margin:0">{UP_V8[0]}</p><h3 style="font-size:19px;margin:4px 0">{UP_V8[1]}</h3><p style="margin:0">{UP_V8[2]}</p></li>')
+    sub('disclosures/', '<h3 style="margin-top:0">申報人填寫的備註</h3>', '<h2 style="margin-top:0;font-size:18px">申報人填寫的備註</h2>'); sub('disclosures/', '<h3 style="margin-top:0">官方已確認的事實</h3>', '<h2 style="margin-top:0;font-size:18px">官方已確認的事實</h2>'); sub('disclosures/', '<h3 style="margin-top:0">法律上的凶宅認定</h3>', '<h2 style="margin-top:0;font-size:18px">法律上的凶宅認定</h2>')
     if not ROAD_ONLY: return
     # 實價登錄備註只公開到路段：政策、方法、關於、交易揭露與知識文章的說法一起改
     sub('methodology/', '門牌或地號（只有實價登錄備註，照政府公開的原始資料）、路段、地標、鄉鎮市區、縣市。消防署資料與新聞查證事件不提供門牌、樓層、戶別；', '路段、社區或地標、鄉鎮市區、縣市。所有紀錄都不提供門牌、樓層、戶別，實價登錄備註的紀錄也一樣；')

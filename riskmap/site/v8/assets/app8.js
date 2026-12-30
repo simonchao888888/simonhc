@@ -69,6 +69,10 @@
     const pick = () => { const h = decodeURIComponent(location.hash.slice(1)); if (!h) return show(0); const el = $(h), i = panels.findIndex(p => p && (p.id === h || (el && p.contains(el)))); show(i < 0 ? 0 : i); if (el && i >= 0 && el !== panels[i]) setTimeout(() => el.scrollIntoView(), 50); };
     pick(); addEventListener('hashchange', pick);
   });
+  // 要捲動才看得完的表格：讓鍵盤也能停在上面捲動；放得下的不多一個停駐點
+  const head = e => { for (let p = e; p && p !== D.body; p = p.parentElement) for (let q = p.previousElementSibling; q; q = q.previousElementSibling) { const h = /^H[1-4]$/.test(q.tagName) ? q : [...q.querySelectorAll('h1,h2,h3,h4')].pop(); if (h) return h.textContent.trim() + '：'; } return ''; };
+  const wide = () => D.querySelectorAll('.tbl-wrap,.tb8').forEach(e => { const o = e.clientWidth && (e.scrollWidth > e.clientWidth + 1 || e.scrollHeight > e.clientHeight + 1); if (o && !e.hasAttribute('tabindex')) { e.tabIndex = 0; e.setAttribute('role', 'region'); e.setAttribute('aria-label', `${head(e)}表格，可以捲動`); } else if (!o && e.tabIndex === 0) ['tabindex', 'role', 'aria-label'].forEach(k => e.removeAttribute(k)); });
+  let wt; const later = () => { clearTimeout(wt); wt = setTimeout(wide, 150); }; later(); addEventListener('load', later); addEventListener('resize', later); D.addEventListener('toggle', later, true); D.addEventListener('click', later);
   // 等首屏畫出來再做比較重的事（瀏覽器回報 LCP；不支援時等下一個畫面；最多 2.5 秒；使用者一操作就開始）
   RM.painted = new Promise(res => {
     let done = false; const go = () => { if (!done) { done = true; setTimeout(res, 0); } }; setTimeout(go, 2500);
