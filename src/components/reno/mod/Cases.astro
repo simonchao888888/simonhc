@@ -1,6 +1,6 @@
 ---
 import CaseView from './CaseView.astro'; import { cases, top, url } from '../../../lib/renovation';
-// 只有一件而且已經放在首屏，就不重複
-const L = cases.length === 1 && top?.featured ? [] : cases.slice(0, 6), { tone } = Astro.props as any;
+// 首屏那一件不重複：只有一件就不出現；夠多時跳過它，放後面 6 件
+const rest = top?.featured ? cases.filter((c) => c !== top) : cases, L = cases.length === 1 ? rest : (rest.length >= 6 ? rest : cases).slice(0, 6), { tone } = Astro.props as any;
 ---
-{L.length > 0 && <section class={`sec ${tone}`} id="cases"><div class="w"><div class="hd2"><div><h2>同一間房子，改造前後差多少</h2><p>都是真實案例，花費和結果核對過才公開。</p></div><p class="acts"><a class="btn line" href={url('projects/')}>看所有案例</a></p></div><div class={`cvs swipe${L.length === 1 ? ' one' : ''}`} tabindex="0" role="group" aria-label="改造案例，可以左右滑動">{L.map((c) => <CaseView c={c} />)}</div></div></section>}
+{L.length > 0 && <section class={`sec ${tone}`} id="cases"><div class="w"><div class="hd2"><div><h2>同一間房子，改造前後差多少</h2><p>照片都是現場拍的。花費和結果，核對過才會寫。</p></div><p class="acts"><a class="btn line" href={url('projects/')}>看所有案例{cases.length > L.length && `（${cases.length} 件）`}</a></p></div><div class={`cvs swipe${L.length === 1 ? ' one' : ''}`} tabindex="0" role="group" aria-label="改造案例，可以左右滑動">{L.map((c) => <CaseView c={c} />)}</div></div></section>}

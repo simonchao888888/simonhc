@@ -1,15 +1,20 @@
 // 建置前執行（npm run build 會自動跑）：從後台讀「已發布」的案例、筆記、屋主的話和設定，照片轉成網站用的尺寸。
 // 產生 src/data/renovation/content.json 與 public/renovation/photos/（兩者都不進 repo）。下架的內容下次建置就會消失。
 // 照片編號不會重複使用，所以先向上一版網站（gh-pages）拿已經轉好的檔案，沒有才向後台要原圖，避免用掉免費額度。
-// Simon 直接指示公開的案例放在獨立分支 reno-cases（published.json＋photos/，只有網頁尺寸的照片；每次整個覆蓋，不留歷史）。後台有同名案例時以後台為準；要下架就從分支拿掉再部署。
+// Simon 直接指示公開的案例放在獨立分支 reno-cases（published.json＋photos/，只有網頁尺寸的照片）。後台有同名案例時以後台為準；要下架就從分支拿掉再部署。
+// 照片有好幾百個檔，一個一個下載會被限流而漏圖，所以用 git 一次抓回來；測試時（有設 RENO_CONTENT_CASES）或 git 抓不到才用網址。
 // 後台暫時連不上時，沿用上一版網站的內容；兩邊都連不上而且確定以前有內容，就停止建置，讓舊網站留在線上。
 import { mkdirSync, writeFileSync, readFileSync, rmSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
+import { execFileSync } from 'node:child_process';
 import sharp from 'sharp';
 const API = process.env.RENO_CONTENT_API || 'https://finance.simonhc.com', PREV = process.env.RENO_CONTENT_PREV || 'https://raw.githubusercontent.com/simonchao888888/simonhc/gh-pages/renovation', CASES = process.env.RENO_CONTENT_CASES || 'https://raw.githubusercontent.com/simonchao888888/simonhc/reno-cases', root = new URL('../../', import.meta.url);
 const base = process.env.RENO_CONTENT_OUT ? new URL(`file://${process.env.RENO_CONTENT_OUT}/`) : root; // 測試時寫到別的資料夾
 const OUT = new URL('src/data/renovation/content.json', base), DIR = new URL('public/renovation/photos/', base), COPY = new URL('public/renovation/content.json', base);
 const get = async (u, tries = 3) => { let e; for (let i = 0; i < tries; i++) { try { const r = await fetch(u, { signal: AbortSignal.timeout(20e3) }); if (r.ok || r.status === 404) return r; e = new Error(`${r.status}`); } catch (x) { e = x; } await new Promise((r) => setTimeout(r, 1500 * (i + 1))); } throw e; };
+let ref = ''; // reno-cases 分支的版本；空的就是改用網址
+const git = (...a) => execFileSync('git', a, { cwd: root.pathname, timeout: 180e3, maxBuffer: 2 ** 27, stdio: ['ignore', 'pipe', 'ignore'] });
+const file = async (p) => { if (ref) { try { return git('show', `${ref}:${p}`); } catch { return null; } } const r = await get(`${CASES}/${p}`, 2).catch(() => null); return r?.ok ? Buffer.from(await r.arrayBuffer()) : null; };
 const EMPTY = { cases: [], notes: [], quotes: [], slots: {}, settings: {} };
 /** 只留下預期的欄位形狀；出現不該公開的欄位就中止 */
 export function check(j) {
@@ -25,7 +30,8 @@ async function load() {
 }
 /** 併入分支上的案例；分支暫時讀不到就沿用上一版網站的那幾件 */
 async function direct(c) {
-  let L; try { const r = await get(`${CASES}/published.json`); L = r.status === 404 ? [] : (await r.json()).cases; } catch (e) { console.warn(`老屋價值再造：讀不到指示公開的案例（${e.message}），沿用上一版`); const r = await get(`${PREV}/content.json`); L = r.status === 404 ? [] : (await r.json()).cases.filter((x) => x.direct); }
+  if (!process.env.RENO_CONTENT_CASES) try { git('fetch', '-q', '--no-tags', 'origin', 'reno-cases'); ref = String(git('rev-parse', 'FETCH_HEAD')).trim(); } catch { console.warn('老屋價值再造：git 抓不到 reno-cases 分支，改用網址'); }
+  let L; try { if (ref) L = JSON.parse(await file('published.json') || '{"cases":[]}').cases; else { const r = await get(`${CASES}/published.json`); L = r.status === 404 ? [] : (await r.json()).cases; } } catch (e) { console.warn(`老屋價值再造：讀不到指示公開的案例（${e.message}），沿用上一版`); const r = await get(`${PREV}/content.json`); L = r.status === 404 ? [] : (await r.json()).cases.filter((x) => x.direct); }
   if (!Array.isArray(L)) throw new Error('指示公開的案例格式不對'); check({ ...EMPTY, cases: L });
   const own = c.cases.filter((x) => !x.direct), has = (x) => own.some((y) => y.slug === x.slug || y.title === x.title);
   c.cases = [...own, ...L.filter((x) => !has(x)).map((x) => ({ ...x, direct: true }))].sort((a, b) => (b.published_at || '').localeCompare(a.published_at || '')); return c;
@@ -47,10 +53,10 @@ async function main() {
     if (!/^[a-f0-9]{16}$/.test(p.id)) throw new Error('照片編號不對');
     // 640 和 1280 每張都要有：案例卡切換照片固定用這兩個檔名（原圖比較小就不放大）
     const names = [640, 1280, 1600].filter((w, i) => i < 2 || w <= p.w * 1.25).map((w) => [`${p.id}-${w}.webp`, w]).concat([[`${p.id}-og.jpg`, 0]]);
-    const prev = await Promise.all(names.map(async ([n]) => { const r = await get(`${PREV}/photos/${n}`, 2).catch(() => null); return r?.ok ? Buffer.from(await r.arrayBuffer()) : null; }));
+    const own = mine.has(p.id), prev = own && ref ? [null] : await Promise.all(names.map(async ([n]) => { const r = await get(`${PREV}/photos/${n}`, 2).catch(() => null); return r?.ok ? Buffer.from(await r.arrayBuffer()) : null; }));
     if (prev.every(Boolean)) { names.forEach(([n], i) => writeFileSync(new URL(n, DIR), prev[i])); reused++; return; }
-    if (mine.has(p.id)) { // 分支上的照片已經是網頁尺寸，直接拿來用
-      const got = await Promise.all(names.map(async ([n]) => { const r = await get(`${CASES}/photos/${n}`, 2).catch(() => null); return r?.ok ? Buffer.from(await r.arrayBuffer()) : null; }));
+    if (own) { // 分支上的照片已經是網頁尺寸，直接拿來用
+      const got = await Promise.all(names.map(([n]) => file(`photos/${n}`)));
       if (!got.every(Boolean)) { lost.add(p.id); return; } names.forEach(([n], i) => writeFileSync(new URL(n, DIR), got[i])); made++; return;
     }
     const r = await get(`${API}/api/renovation/photo/${p.id}`).catch(() => null); if (!r?.ok) { lost.add(p.id); return; }
@@ -61,7 +67,7 @@ async function main() {
   const Q = [...all]; await Promise.all(Array.from({ length: 6 }, async () => { while (Q.length) await one(Q.shift()); }));
   if (lost.size) { // 拿不到的照片不顯示；少了必要照片的案例，這次先不放
     const ok = (p) => p && !lost.has(p.id); console.warn(`老屋價值再造：${lost.size} 張照片拿不到，先不顯示`);
-    c.cases = c.cases.map((x) => ({ ...x, photos: x.photos.filter(ok) })).filter((x) => x.photos.some((a) => a.kind === 'before' && x.photos.some((b) => b.kind === 'after' && b.room === a.room)));
+    c.cases = c.cases.map((x) => ({ ...x, photos: x.photos.filter(ok) })).filter((x) => x.photos.some((a) => (a.kind === 'before' || (x.direct && a.kind === 'during')) && x.photos.some((b) => b.kind === 'after' && b.room === a.room)));
     for (const L of [c.notes, c.quotes]) for (const x of L) if (!ok(x.photo)) delete x.photo; c.quotes = c.quotes.filter((x) => x.text || x.photo); for (const k of Object.keys(c.slots)) if (!ok(c.slots[k])) delete c.slots[k];
   }
   const { from, ...data } = c; const f = await extraFont(data); writeFileSync(COPY, JSON.stringify(data)); if (f) data.font = f; // 公開內容的備份不含字型檔名，每次重做

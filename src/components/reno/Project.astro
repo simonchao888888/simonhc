@@ -3,7 +3,7 @@
 import L from '../../layouts/RenoLayout.astro'; import CaseView from './mod/CaseView.astro';
 import { url, cases, quotes, img } from '../../lib/renovation'; import { caseHtml, mainPair, altOf } from '../../lib/reno-case.mjs';
 const { d } = Astro.props as any, m = mainPair(d) as any, desc = `${[d.district, d.building_type].filter(Boolean).join('')}${d.district ? '：' : ''}${d.goal}`.slice(0, 110), og = `/renovation/photos/${m.after.id}-og.jpg`, abs = (p: string) => new URL(p, Astro.site).href;
-const others = [...cases.filter((c) => c !== d && c.category === d.category), ...cases.filter((c) => c !== d && c.category !== d.category)].slice(0, 3);
+const at = cases.indexOf(d), next = [...cases.slice(at + 1), ...cases.slice(0, Math.max(at, 0))].filter((c) => c !== d), others = [...next.filter((c) => c.category === d.category), ...next.filter((c) => c.category !== d.category)].slice(0, 3);
 const ld = [{ '@context': 'https://schema.org', '@type': 'Article', headline: d.title, description: desc, inLanguage: 'zh-Hant-TW', datePublished: d.published_at, dateModified: d.updated_at, author: { '@type': 'Person', name: 'Simon Chao', url: 'https://simonhc.com/brands/founder/' }, publisher: { '@type': 'Organization', name: 'Simon HC' }, image: d.photos.filter((p: any) => p.kind !== 'during' && !p.empty).slice(0, 6).map((p: any) => ({ '@type': 'ImageObject', contentUrl: abs(img(p, 1280)), caption: altOf(p) })), mainEntityOfPage: abs(url(`projects/${d.slug}/`)) }];
 ---
 <L title={d.title} nav="projects" description={desc} crumbs={[['改造案例', url('projects/')], [d.title, url(`projects/${d.slug}/`)]]} og={og} jsonld={ld}>

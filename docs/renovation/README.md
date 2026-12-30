@@ -9,7 +9,9 @@
 1. Simon 在 `/renovation/admin/`（用 Google 帳號登入，信箱名單在 `finance-lab/worker/wrangler.toml` 的 `ADMIN_GOOGLE_EMAILS`，只能進老屋後台；或用 Simon HC 後台密碼）建案例、放前中後照片、寫筆記、換首頁圖、改設定。照片先在他的裝置上縮小並重新存成 JPEG（拍照地點會去掉），以 base64 存在 D1 的 `renovation_photos`；草稿只有登入才看得到。
 2. 公開的內容一有變動，Worker 就觸發 `deploy.yml`（`touchSite`）；150 秒內的多次修改合併成下一次，由每 5 分鐘的排程補送（`contentTick`）。
 3. 建置時 `scripts/renovation/sync_content.mjs` 讀 `/api/renovation/content`，照片轉成 640／1280／1600 的 WebP 與分享圖，產生 `src/data/renovation/content.json`、`public/renovation/photos/`（都不進 repo）。上一版網站已經有的照片直接沿用。後台連不上就用上一版網站的 `content.json`；兩邊都連不上才停止部署，舊網站留在線上。
-4. 後台打的標題，如果用到標題字型沒有的字，同步時會從 `serif-common.woff2` 另外做一個小字型。
+4. Simon 直接指示公開的案例在分支 `reno-cases`（格式同後台的公開內容，照片檔名 `編號-640.webp`、`-1280.webp`、`-1600.webp`、`-og.jpg`，編號是 16 位十六進位、不可重複使用）。同步時用 `git fetch` 一次抓回來；本機測試用 `RENO_CONTENT_CASES=http://127.0.0.1:埠號` 指到自己的資料夾。改完要重跑 Deploy 才會上線。
+5. 首屏放勾了 `featured` 的那一件，首頁案例區就不再重複它；案例列表沒有填分類時，自動改成依地區篩選。
+6. 後台打的標題，如果用到標題字型沒有的字，同步時會從 `serif-common.woff2` 另外做一個小字型。
 
 ## 首頁模組
 - 清單與預設順序：`src/data/renovation/modules.json`；元件：`src/components/reno/mod/`；排序與開關規則：`src/lib/reno-home.mjs`（前台和後台共用）。首屏固定第一，結尾固定最後，底色自動交錯。

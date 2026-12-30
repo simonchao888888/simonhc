@@ -29,3 +29,7 @@ test('指示公開的案例：從分支拿掉就下架；分支暫時讀不到�
   r = await run({ pub: pub({ evidence_ref_private: 'x' }) }); assert.equal(r.code, 1);
 });
 test('比較窄的照片也一定有 1280 的檔案，案例卡切換才不會空白', async () => { const j = full(); j.cases[0].photos.forEach((p) => { p.w = 900; p.h = 1200; }); const r = await run({ api: (u) => (u.endsWith('/content') ? [200, JSON.stringify(j)] : [200, jpg]) }); assert.ok(r.pics.includes(`${A}-1280.webp`) && !r.pics.includes(`${A}-1600.webp`)); });
+test('指示公開的案例：只有施工中和完工後也算完整；完工照拿不到就整件先不放', async () => {
+  const F = 'f'.repeat(16), o = { photos: [P(D, 'during'), P(E, 'after'), P(F, 'during')] }; let r = await run({ pub: (u) => (u.includes(F) ? null : pub(o)(u)) }); assert.equal(r.j.cases.find((x) => x.slug === 'd-1').photos.length, 2, r.t);
+  r = await run({ pub: (u) => (u.includes(E) ? null : pub(o)(u)) }); assert.ok(!r.j.cases.some((x) => x.slug === 'd-1'), r.t);
+});
