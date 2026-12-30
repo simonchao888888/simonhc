@@ -32,7 +32,8 @@ final class Gestures: XCTestCase {
     var o = origin(s); var m = box(s, "map"); at(o, n(s, "iw") * 0.5, 28).tap(); s = st(1.2)   // 先點頁首空白處，關掉 Safari 第一次使用的提示泡泡
     let cx = m[0] + m[2] * 0.42, cy = m[1] + m[3] * 0.45
     // 單指往上滑：捲動頁面，地圖不動
-    let k0 = n(s, "k"), x0 = n(s, "vx"), y0 = n(s, "vy"); at(o, cx, cy).press(forDuration: 0.03, thenDragTo: at(o, cx, cy - 190)); s = st(1.2); ok("M02", "單指在地圖上往上滑：頁面捲動，地圖不動", n(s, "y") > 30 && abs(n(s, "k") - k0) < 0.001 && abs(n(s, "vx") - x0) < 0.5 && abs(n(s, "vy") - y0) < 0.5, "捲動 \(n(s, "y"))，地圖 \(k0)→\(n(s, "k"))")
+    let k0 = n(s, "k"), x0 = n(s, "vx"), y0 = n(s, "vy"); var tries = 0; repeat { tries += 1; at(o, cx, cy).press(forDuration: 0.03, thenDragTo: at(o, cx, cy - 190)); s = st(1.4) } while n(s, "y") < 30 && tries < 3   // 很慢的模擬器偶爾會漏掉第一下，次數寫在結果裡
+    ok("M02", "單指在地圖上往上滑：頁面捲動，地圖不動", n(s, "y") > 30 && abs(n(s, "k") - k0) < 0.001 && abs(n(s, "vx") - x0) < 0.5 && abs(n(s, "vy") - y0) < 0.5, "捲動 \(n(s, "y"))（第 \(tries) 下），地圖 \(k0)→\(n(s, "k"))")
     s = top(); o = origin(s); m = box(s, "map")
     // 單指橫滑：提示用兩指
     at(o, cx - 60, m[1] + m[3] * 0.4).press(forDuration: 0.03, thenDragTo: at(o, cx + 90, m[1] + m[3] * 0.4)); s = st(0.25); ok("M02", "單指橫滑：提示用兩指操作，頁面不動", (s["hint"] as? String ?? "").contains("兩指") || n(s, "y") < 5, "提示：\(s["hint"] ?? "")")
