@@ -41,6 +41,7 @@
 - 說明 `docs/renovation/README.md`。2026-12-29 依 Simon 指示先上線：首圖、案例、指南核對還沒完成，在 `site.json` 用 `waived` 記錄，前台照實標示。**不可自行把沒完成的閘門改成 `ok`**；要公開案例、人物或翻新照片、合作業者，或改服務條件，先經 Simon 同意。
 - 公式只改 `src/lib/reno-calc.mjs`，健檢規則只改 `src/lib/reno-check.mjs`；老屋主題只留這一站（原「老屋再造」已併入）；repo 是公開的，案例草稿、佐證、原始照片不可放進來（留在後台草稿）。
 - 案例、照片、筆記、屋主的話、首頁順序與設定都由 Simon 在 `/renovation/admin/` 管理，建置時由 `scripts/renovation/sync_content.mjs` 同步；**不可代他公開案例或勾「本人同意」**。首頁由 `src/components/reno/mod/` 的模組組成（清單 `src/data/renovation/modules.json`）。
+- Simon 在對話中明確指示公開的案例（2026-12-30：新竹東區、新竹北區各一件），放在獨立分支 `reno-cases`（`published.json`＋`photos/`，只放網頁尺寸、沒有拍攝資訊的照片，每次整個覆蓋不留歷史），建置時併入；後台有同名案例時以後台為準。要下架：從分支拿掉該案例再重跑 Deploy。沒有他明確指示，不可新增。
 - `public/renovation/3d/` 是自家 3D 引擎算的示意圖，前台每一張都要看得到「3D 示意」，不可當成完工照或案例。
 
 ## 不可違反
