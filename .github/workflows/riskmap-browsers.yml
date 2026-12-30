@@ -59,8 +59,9 @@ jobs:
         with: { name: 'shots-${{ matrix.b }}', path: shots, retention-days: 3, if-no-files-found: ignore }
   mac:
     needs: build
-    name: Safari 與 iPhone
-    runs-on: macos-26
+    strategy: { fail-fast: false, matrix: { os: [macos-26, macos-15-intel] } }   # arm64 的主機常排不到，另外用一台 Intel 的
+    name: Safari 與 iPhone（${{ matrix.os }}）
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
@@ -85,7 +86,7 @@ jobs:
           grep -E "PASS |FAIL |error:|Test Case|TEST (FAILED|SUCCEEDED)" /tmp/v8ios/xcodebuild.txt | tail -60; tail -5 /tmp/v8ios/xcodebuild.txt; cp /tmp/v8ios/* "$GITHUB_WORKSPACE/shots/" ; exit $X
       - if: always()
         uses: actions/upload-artifact@v4
-        with: { name: shots-mac, path: shots, retention-days: 3, if-no-files-found: ignore }
+        with: { name: 'shots-${{ matrix.os }}', path: shots, retention-days: 3, if-no-files-found: ignore }
   collect:
     needs: [web, mac]
     if: always()

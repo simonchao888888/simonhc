@@ -358,7 +358,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--brand);width:17px;heig
 @media (max-width:719px){.ro8 .er8{grid-template-columns:minmax(0,1fr) auto}.yc8{height:180px;gap:2px}.yc8 b,.yc8 em{font-size:10px}}
 /* ---- 更新與更正紀錄 ---- */
 .ud8{list-style:none;margin:0;padding:0}.ud8.sc{max-height:520px;overflow:hidden auto;scrollbar-width:thin;padding-right:8px}.ud8 li{display:grid;grid-template-columns:92px minmax(0,1fr);gap:0 12px;padding:11px 0;border-top:1px solid var(--border)}.ud8 time{font:500 13px/1.75 var(--num);color:var(--muted-2);font-variant-numeric:tabular-nums}.ud8 b{font-size:14.5px;line-height:1.55}.ud8 p{margin:3px 0 0;font-size:13.5px;line-height:1.7;color:var(--muted)}
-.tb8 td small.bl{display:block!important;margin:0}.mu8.af{margin:12px 2px 0}.tb8 code{font-family:var(--num);font-size:12.5px}
+.tb8 td small.bl{display:block!important;margin:0}.mu8.af{margin:12px 2px 0}.g8.st{align-items:start}.tb8 code{font-family:var(--num);font-size:12.5px}
 /* 沿用 V7 內容頁：和新版同一條左緣 */
 .wrap{max-width:var(--wide);padding:0 var(--gut)}.wrap[style*="max-width"]{margin-left:max(0px,calc((100% - var(--wide)) / 2))}
 section.blk{padding:20px 0 0;content-visibility:visible}section.blk+section.blk{padding-top:28px}.blk .eyebrow{font-size:13px;letter-spacing:.02em;text-transform:none;color:var(--muted-2);margin:0 0 2px}.blk h1{font-size:34px;font-weight:800;letter-spacing:-.025em;line-height:1.28;margin:0 0 10px}.blk h2{font-size:21px;letter-spacing:-.01em}.blk .lede{font-size:16px;color:var(--muted);max-width:48em;line-height:1.75}
