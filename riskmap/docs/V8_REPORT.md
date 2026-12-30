@@ -21,7 +21,7 @@
 - **統計**：圖表預設只算事故（件），交易揭露（戶）與裁判（件）分開。368 區表格可搜尋、分頁。兩張名稱相近、數字不同的圖改了名稱與定義。
 - **事件與司法**：事件先列位置、類型與查證等級，展開才讀摘要與來源。司法可依爭點、法院、年份查，當事人主張與法院認定分區，維持「研究初稿」標示，6 件內容沒有改寫。
 - **隱私（最小揭露）**：
-  - 實價登錄備註只公開到路段與月份，頁面、JSON、CSV 都沒有門牌、樓層、總價、登錄編號；備註裡的地址與金額以 ○ 代替。
+  - 實價登錄備註只公開到路段與月份，頁面、JSON、CSV 都沒有門牌、樓層與總價，備註裡的地址與金額以 ○ 代替。紀錄編號仍含原始登錄編號（見「需要業主決定」第 3 項）。
   - 更正與作業紀錄只公開改了哪些欄位；「資料限制」拿掉搜尋次數等工作筆記；新聞來源標題一律改成中性寫法（媒體：地點＋類型）。
   - 搜尋輸入門牌或樓層，在瀏覽器裡就拿掉，不會進到網址。
   - 14 筆新聞事件的摘要或來源標題寫到樓層，已拿掉。撤下或併入別筆的紀錄留說明頁，避免快取繼續送出舊內容。
@@ -39,7 +39,7 @@
 | iPhone 16 Pro 模擬器（iOS 18.6） | 15 PASS／0 FAIL |
 | axe 無障礙 | 24 種畫面 × 4 種模式，0 項違規 |
 | 隨機操作 | 958 步，網址、列表、摘要、地圖都一致 |
-| pytest／排程測試 | 55 項／23 項通過 |
+| pytest／排程測試 | 55 項／23 項通過（正式站重建前，有 2 項對正式站檔案的一致性檢查會失敗，屬預期） |
 
 | ID | 結果 | 證據 |
 |---|---|---|
@@ -59,7 +59,7 @@
 | D03 | PASS | 掃過全部公開頁面、JSON、CSV，沒有門牌、巷弄、樓層、電話與自傷方式，實價登錄沒有總價；政策頁文字一致 |
 | L01 | PASS | 6 件都有官方原文連結、審級、確定狀態（未知就寫未知）與研究初稿標示；主張與認定分區 |
 | A01 | PASS | 從頁首一路按 Tab 81 站都看得到焦點；方向鍵、加減號、Esc 可操作地圖；列表是地圖的替代 |
-| P01 | PASS（實驗室） | 手機（CPU 慢 4 倍、4G）LCP 最慢 0.79 秒、CLS 最高 0.009、單次互動最慢 104 毫秒。Lighthouse 無障礙 100、SEO 用正式站模式測 100（預覽站因 noindex 是 63）。真實使用者的 INP NOT TESTED |
+| P01 | PASS（實驗室） | 手機（CPU 慢 4 倍、4G）LCP 最慢 0.81 秒、CLS 最高 0.009、單次互動最慢 112 毫秒。Lighthouse 無障礙 100、SEO 用正式站模式測 100（預覽站因 noindex 是 63）。真實使用者的 INP NOT TESTED |
 | P02 | PASS | risk-map 以外只動 2 支測試流程、`CLAUDE.md`、`.gitignore`；V7 網址與舊連結參數照樣能用；sitemap 網址和 V7 相同；每日排程的指令不變 |
 | R01 | PASS | 預覽站與正式站退回 V7 都在另一份工作副本實際跑過；正式站沒有動 |
 
@@ -96,5 +96,5 @@
 
 ## 檔案
 - 產生器 `site/v8/`（`build_v8.py`、`geo8.py`、`data8.py`、`assets/`）；資料管線 `pipeline/registry_public.py`、`pipeline/log_public.py`、`pipeline/v4_build.py --registry road`。
-- 檢查 `site/release_check.py`、`tests/test_v4.py`（V8 的 7 項）、`tests/v8_e2e.cjs`、`v8_axe.cjs`、`v8_perf.cjs`、`v8_lh.sh`、`v8_safari.mjs`、`tests/ios/`；跨瀏覽器流程 `.github/workflows/riskmap-browsers.yml`、`riskmap-mac.yml`（截圖放在 `risk-map-v8-shots`、`risk-map-v8-shots-mac` 分支）。
+- 檢查 `site/release_check.py`、`tests/test_v4.py`（V8 的 7 項）、`tests/v8_e2e.cjs`、`v8_axe.cjs`、`v8_perf.cjs`、`v8_lh.sh`、`v8_safari.mjs`、`tests/ios/`；跨瀏覽器流程 `.github/workflows/riskmap-browsers.yml`、`riskmap-mac.yml`（截圖會放到 `risk-map-v8-shots*` 分支，看完可以刪）。
 - risk-map 以外只動了 `CLAUDE.md`、`.gitignore` 與上面兩支流程；樣式只在 risk-map 的頁面載入，沒有動母站的 CSS。

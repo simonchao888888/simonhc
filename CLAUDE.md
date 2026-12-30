@@ -40,7 +40,7 @@
 ## 凶宅研究所（/risk-map/，程式在 `riskmap/`）
 - 正式站是 V7，預覽站 `/risk-map-preview/` 是 V8（地圖優先的新版面），由 `riskmap/site/PRODUCTION_EDITION`、`PREVIEW_EDITION` 決定；每日排程的指令不變。V8 說明、驗收與回復方式在 `riskmap/docs/V8_REPORT.md`。
 - **換正式站要 Simon 明確同意**，才執行 `bash site/v8/switch_to_production.sh`。
-- V8 只公開到路段：實價登錄不顯示門牌、樓層、金額與登錄編號，更正與作業紀錄不公開查證筆記（`pipeline/registry_public.py`、`log_public.py`）。頁面、JSON、CSV 的口徑要一致，`tests/test_v4.py` 會檢查。
+- V8 只公開到路段：實價登錄不顯示門牌、樓層與金額（紀錄編號仍含登錄編號，改編號要先問 Simon），更正與作業紀錄不公開查證筆記（`pipeline/registry_public.py`、`log_public.py`）。頁面、JSON、CSV 的口徑要一致，`tests/test_v4.py` 會檢查。
 - 頁面、資料檔、manifest 必須同一批，用 `python3 site/release_check.py` 檢查；測試不可以寫進 `public/`。
 - 改 `riskmap/site/v8/` 後跑 `node tests/v8_e2e.cjs <本機網址>`；推到 `risk-map-v8*` 分支會在 Actions 用 Chromium、Firefox、WebKit、Safari、iPhone 模擬器實測。
 
