@@ -1,0 +1,32 @@
+# 老屋價值再造 B6.0 驗收：同尺寸畫面與 Lighthouse。只讀公開網頁和建置預覽版，不部署、不使用任何密鑰、不送出表單。
+name: 老屋 B6 驗收
+on:
+  push: { branches: ['reno-b6'], paths: ['scripts/renovation/audit/**', '.github/workflows/reno-b6-audit.yml'] }
+  workflow_dispatch: { inputs: { what: { description: 'live 或 build', default: 'build' } } }
+permissions: { contents: read }
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci --no-audit --no-fund
+      - run: npm i --no-save --no-audit --no-fund playwright@1.66.1 && npx playwright install --with-deps chromium && echo "CHROME_PATH=$(node -e "console.log(require('playwright').chromium.executablePath())")" >> "$GITHUB_ENV"
+      - if: "github.event_name == 'push' || inputs.what == 'live'"
+        run: |
+          S="simon=https://simonhc.com/renovation/ likehouse=https://likehouse.pro/"
+          node scripts/renovation/audit/capture.mjs out/shots $S
+          bash scripts/renovation/audit/lh.sh out/lh $S
+      - if: "github.event_name == 'workflow_dispatch' && inputs.what == 'build'"
+        run: |
+          git fetch -q --depth=1 origin reno-cases || true
+          node scripts/renovation/sync_content.mjs && npx astro build > "$RUNNER_TEMP/b.log" 2>&1 || { tail -40 "$RUNNER_TEMP/b.log"; exit 1; }
+          node scripts/renovation/audit/serve.mjs dist 8850 & sleep 2; U=http://localhost:8850/renovation
+          node scripts/renovation/audit/capture.mjs out/shots b6=$U/ b6-projects=$U/projects/ b6-check=$U/assessment/
+          bash scripts/renovation/audit/lh.sh out/lh home=$U/ projects=$U/projects/ case=$U/projects/hsinchu-north-3/ check=$U/assessment/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: audit, path: out, retention-days: 1 }
