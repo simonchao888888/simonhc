@@ -1,0 +1,5 @@
+---
+// 全站統一的兩個行動按鈕：主要是健檢，次要是案例（沒有案例時改成五種做法）
+import { CTA, url, caseNav } from '../../../lib/renovation'; const { dark = false, id, second = true } = Astro.props as any;
+---
+<div class="acts" id={id}><a class={`btn${dark ? ' pale' : ''}`} href={url('assessment/')} data-ev="cta_check">{CTA.check}</a>{second && (caseNav ? <a class={`btn ${dark ? 'ghost' : 'line'}`} href={url('projects/')} data-ev="cta_cases">{CTA.cases}</a> : <a class={`btn ${dark ? 'ghost' : 'line'}`} href={url('services/')}>看五種做法</a>)}</div>

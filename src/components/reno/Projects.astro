@@ -1,6 +1,6 @@
 ---
 // 案例列表：有案例才會產生這一頁。超過 3 件才出現篩選
-import L from '../../layouts/RenoLayout.astro'; import CaseView from './mod/CaseView.astro';
+import L from '../../layouts/RenoLayout.astro'; import CaseView from './mod/CaseView.astro'; import Cta from './mod/Cta.astro';
 import { cases, url, BOOK } from '../../lib/renovation';
 const uniq = (f: (c: any) => string) => [...new Set(cases.map(f).filter(Boolean))] as string[], city = (c: any) => String(c.district || '').replace(/(市).+區$/, '$1');
 // 有分類就用分類；沒有就用地區（新竹市各區合在一起）
@@ -13,7 +13,7 @@ const by = uniq((c) => c.category).length > 1 ? (c: any) => c.category : city, c
     <div class="cvs">{cases.map((c) => <CaseView c={c} h="h2" cat={by(c)} />)}</div>
     <p class="bk">更早的案例寫在 Simon 2021 年的書裡。<a href={BOOK.href}>《{BOOK.title}》</a>{BOOK.text}</p>
   </section>
-  <section class="sec green end"><div class="w"><h2>你的房子適合怎麼做？</h2><div class="acts"><a class="btn pale" href={url('assessment/')}>免費初步健檢</a><a class="btn ghost" href={url('contact/')} data-ev="consult_click">聯絡諮詢</a></div></div></section>
+  <section class="sec green end"><div class="w"><h2>你的房子適合怎麼做？</h2><Cta dark second={false} /></div></section>
 </L>
 <script>
   import '../../scripts/reno/cases.js';

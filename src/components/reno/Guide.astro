@@ -1,9 +1,11 @@
 ---
-import L from '../../layouts/RenoLayout.astro'; import Faq from './Faq.astro'; import CheckCard from './CheckCard.astro'; import Shot from './mod/Shot.astro'; import { GUIDES, GUIDEPIC, FAQ, url, soft } from '../../lib/renovation';
+import L from '../../layouts/RenoLayout.astro'; import Faq from './Faq.astro'; import CheckCard from './CheckCard.astro'; import Shot from './mod/Shot.astro'; import Rooms from './mod/Rooms.astro'; import KeyArt from './KeyArt.astro'; import { GUIDES, GUIDEPIC, FAQ, KEYS, url, soft } from '../../lib/renovation';
 const ld = [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }];
 ---
 <L title="屋主指南" nav="guide" description="給新竹老屋屋主的指南：先修什麼、要不要申請許可、合約怎麼簽、繼承的房子怎麼處理、出租前先花哪裡，附動工前檢查表。" crumbs={[['屋主指南', url('guide/')]]} jsonld={ld}>
   <section class="ph w"><h1>屋主指南</h1><p class="lead">動工之前，先看這幾篇。</p></section>
+  <section class="w"><a class="k7-x" href={url('guide/seven-keys/')}><span><strong>老屋翻新前必懂的 7 個關鍵</strong><i>原創圖解，可以免費下載 PDF</i></span><span class="k7-r" aria-hidden="true">{KEYS.map((_: any, i: number) => <KeyArt n={i} />)}</span></a></section>
   <section class="w gd all sec0"><CheckCard /><ul class="gl">{GUIDES.map((g) => <li><a href={url(`guide/${g.slug}/`)}><span class="gl-p"><Shot k={GUIDEPIC[g.slug]} alt="" tag={false} sizes="180px" /></span><span><h2 set:html={soft(g.title)} /><i>{g.lead}</i></span></a></li>)}</ul></section>
+  <Rooms tone="" />
   <section class="sec sand"><div class="w narrow" id="faq"><h2>常見問題</h2><Faq items={FAQ} /></div></section>
 </L>

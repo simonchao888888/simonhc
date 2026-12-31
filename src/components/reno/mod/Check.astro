@@ -1,0 +1,6 @@
+---
+// 六題健檢：第一題直接放在首頁，按下去從第二題接著答
+import { url, CTA } from '../../../lib/renovation'; import { QUESTIONS } from '../../../lib/reno-check.mjs';
+---
+<section class="ck6" id="check"><div class="w"><div><h2>六題，先知道第一步</h2><p>回答房子的現況、屋況和打算，馬上看到該先處理什麼、哪兩種做法值得比較、什麼先不要做。</p><p class="fine">不用註冊，也不用留聯絡資料。回答只留在你的瀏覽器裡。</p><p><a class="btn pale" href={url('assessment/')} data-ev="cta_check">{CTA.check}</a></p></div>
+  <div class="now"><p id="now-l"><b>第 1 題，共 {QUESTIONS.length} 題</b>{QUESTIONS[0].t}</p><div role="group" aria-labelledby="now-l">{QUESTIONS[0].opts.map(([k, t]) => <a href={url(`assessment/#${k}`)}>{t}</a>)}</div></div></div></section>

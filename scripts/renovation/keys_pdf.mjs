@@ -1,0 +1,6 @@
+// 把「7 個關鍵」頁印成 A4 PDF：node scripts/renovation/keys_pdf.mjs <已建置的資料夾> [瀏覽器路徑]。內容改了就重跑
+import http from 'node:http'; import path from 'node:path'; import { readFileSync, existsSync, writeFileSync } from 'node:fs'; import { chromium } from 'playwright';
+const D = path.resolve(process.argv[2] || 'dist'), T = { html: 'text/html; charset=utf-8', css: 'text/css', js: 'text/javascript', woff2: 'font/woff2', svg: 'image/svg+xml' };
+const s = http.createServer((q, r) => { let f = path.join(D, decodeURIComponent(new URL(q.url, 'http://x').pathname)); if (f.endsWith('/')) f += 'index.html'; if (!f.startsWith(D) || !existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': T[f.split('.').pop()] || 'application/octet-stream' }); r.end(readFileSync(f)); }).listen(0);
+const b = await chromium.launch(process.argv[3] ? { executablePath: process.argv[3] } : {}), p = await b.newPage(); await p.goto(`http://localhost:${s.address().port}/renovation/guide/seven-keys/`); await p.evaluate(() => document.fonts.ready);
+const pdf = await p.pdf({ format: 'A4', printBackground: true, tagged: true, margin: { top: '9mm', bottom: '8mm', left: '15mm', right: '15mm' } }); writeFileSync('public/renovation/seven-keys.pdf', pdf); await b.close(); s.close(); console.log(Math.round(pdf.length / 1024), 'KB');

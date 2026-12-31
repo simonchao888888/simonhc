@@ -1,0 +1,10 @@
+---
+// 工具：左邊直接試算空置損失，右邊連到既有的工具（不重複開發）
+import { url } from '../../../lib/renovation'; import { VACANT, vacancy, yuan } from '../../../lib/reno-calc.mjs';
+const V = VACANT as any, r = vacancy(Object.fromEntries(Object.entries(V).map(([k, f]: any) => [k, f.def]))) as any, { tone } = Astro.props as any;
+const T = [['assessment/#calc', '老屋收益試算', '比較不動、翻新出租和翻新出售。停租、稅費、貸款和壞情況都算進去。'], ['/interior/', '智慧空間設計', '上傳平面圖，看 2D、3D 格局，先抓一個預算。'], ['https://market.simonhc.com/', '台灣房價資料庫', '查同區的實價登錄，再把數字填進試算。'], ['/old-house/', '老屋再生研究所', '都更、危老和補助的條件，先看自己的房子適不適合。']];
+---
+<section class={`sec ${tone}`} id="tools"><div class="w"><div class="hd2"><h2>不靠感覺，用數字比</h2><p>都是情境試算，不是估價。你填的數字只留在瀏覽器裡。</p></div><div class="tl2">
+  <div class="vc" id="vacancy"><h3>房子空著，一年少收多少？</h3><p class="big" id="v-total" aria-live="polite">{yuan(r.total)}</p><form id="vac" novalidate><div class="fg">{Object.entries(V).map(([k, f]: any) => <label for={`v-${k}`}><span>{f.label}</span><span class="in"><input id={`v-${k}`} name={k} type="number" inputmode="decimal" min={f.min} max={f.max} step={f.step || 'any'} value={f.def} /><em>{f.unit}</em></span></label>)}</div></form><p class="fine">空著的這段時間，還要自己付 <b id="v-paid">{yuan(r.paid)}</b> 的稅、管理費和保險。這筆錢租出去也要付，所以不算進少收的金額。</p></div>
+  <ul class="tls">{T.map(([u, t, d]) => <li><a href={/^(\/|http)/.test(u) ? u : url(u)}><h3>{t}</h3><p>{d}</p></a></li>)}</ul></div></div></section>
+<script>import '../../../scripts/reno/vacancy.js';</script>

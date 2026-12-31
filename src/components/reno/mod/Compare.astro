@@ -1,0 +1,11 @@
+---
+// 大型前後比較：三間房子各一組同角度照片。沒有 JavaScript 時三組都顯示
+import { flagCompare, url, img } from '../../../lib/renovation'; import { heroPair, compare, KIND } from '../../../lib/reno-case.mjs';
+const L = flagCompare.map((c) => [c, heroPair(c)] as any[]).filter(([, m]) => m && !m.split), K = KIND as any;
+---
+{L.length > 0 && <section class="bx" id="compare"><div class="w"><div class="hd2"><h2>站在同一個位置，再看一次</h2><p>按住照片左右拖，比較動工時和完工後。</p></div>
+  {L.map(([c, m], i) => <div class="bx-p" id={`bx-${i}`}><Fragment set:html={compare(m, img, { sizes: '(max-width: 900px) 100vw, 1240px' })} /><div class="bx-c"><p><b>{c.title}</b><span>{c.district}，{K[m.before.kind]}和完工後</span></p><a class="more" href={url(`projects/${c.slug}/`)}>看這間怎麼改的</a></div></div>)}
+  {L.length > 1 && <div class="bx-s" role="group" aria-label="換一間房子" hidden>{L.map(([c, m], i) => <button type="button" aria-pressed={String(!i)} aria-controls={`bx-${i}`}><img src={img(m.after, 640)} width={m.after.w} height={m.after.h} alt="" loading="lazy" /><span>{c.district}{m.room}</span></button>)}</div>}</div></section>}
+<script>
+  document.querySelectorAll('#compare').forEach((x) => { const g = x.querySelector<HTMLElement>('.bx-s'), p = [...x.querySelectorAll<HTMLElement>('.bx-p')]; if (!g) return; const b = [...g.querySelectorAll('button')], set = (n: number) => { b.forEach((e, i) => e.setAttribute('aria-pressed', String(i === n))); p.forEach((e, i) => { e.hidden = i !== n; }); }; g.hidden = false; b.forEach((e, i) => e.addEventListener('click', () => set(i))); set(0); });
+</script>

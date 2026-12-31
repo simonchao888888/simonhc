@@ -1,5 +1,8 @@
 ---
-import { url } from '../../../lib/renovation'; import { founder } from '../../../lib/founder'; const { tone } = Astro.props as any;
-const LINE = [['17 年', '科技業專案業務'], ['2010', '開始投資房地產'], ['2021', '和傅曉霖合著一本書'], ['2025', '全職投資']];
+// 創辦人故事：本人形象照、經歷和一張自有投資案的施工紀錄
+import { url, cases, img, BOOK } from '../../../lib/renovation'; import { founder } from '../../../lib/founder'; import { altOf } from '../../../lib/reno-case.mjs'; const { tone } = Astro.props as any;
+const LINE = [['17 年', '科技產業專案業務'], ['2010', '開始投資新竹的中古屋'], ['2021', '和傅曉霖合著《22K輕鬆買房致富實戰寶典》'], ['2025', '全職投資房地產']];
+const own = cases.find((c) => c.project_role === '自有投資'), p = own?.photos.find((x: any) => x.kind === 'during' && x.w > x.h);
 ---
-<section class={`sec ${tone}`} id="who"><div class="w who2"><img src="/founder.jpg" width="800" height="960" alt="Simon 哥形象照" loading="lazy" /><div><h2>我是 Simon 哥</h2><blockquote>{founder.tagline}</blockquote><p>土生土長的新竹人。看屋、議價、翻修、出租到出售，每一個環節都親手做過。</p><ol class="ln4">{LINE.map(([y, t]) => <li><b>{y}</b><span>{t}</span></li>)}</ol><p><a class="more" href={url('founder/')}>看完整經歷</a></p></div></div></section>
+<section class={`sec ${tone}`} id="who"><div class="w wh"><div class="wh-p"><img src="/founder.jpg" width="800" height="960" alt="Simon 哥形象照" loading="lazy" />{p && <figure><img src={img(p, 640)} width={p.w} height={p.h} alt={altOf(p)} loading="lazy" /><figcaption>自有投資案的施工紀錄</figcaption></figure>}</div>
+  <div class="wh-t"><h2>先當屋主，<br />才當顧問</h2><blockquote>{founder.tagline}</blockquote><p>我是 Simon，土生土長的新竹人。買過、修過、租過，也賣過老房子，經手的房屋買賣超過 250 間。</p><p>屋主最常問我裝潢要多少錢。我會先問：這間房子，你打算怎麼用？有時候算完，最好的決定是先不要動。</p><ol>{LINE.map(([y, t]) => <li><b>{y}</b><span>{t}</span></li>)}</ol><p class="fine">250 間是房屋買賣的經手數，不是翻新件數，也不是客戶委託件數。</p><p><a class="more" href={url('founder/')}>看完整經歷</a></p></div></div></section>

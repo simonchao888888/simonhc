@@ -1,0 +1,11 @@
+---
+// 老屋翻新前必懂的 7 個關鍵：圖解頁，同一頁印成 PDF（scripts/renovation/keys_pdf.mjs）
+import L from '../../layouts/RenoLayout.astro'; import KeyArt from './KeyArt.astro'; import Cta from './mod/Cta.astro'; import { KEYS, url, site, soft } from '../../lib/renovation';
+const rv = site.guide_reviewer;
+---
+<L title="老屋翻新前必懂的 7 個關鍵" nav="guide" description="原創圖解：安全、漏水、水電順序、裝修許可、壞情況試算、付款方式和退場計畫。老屋動工前先看這 7 件事，可以免費下載 PDF。" crumbs={[['屋主指南', url('guide/')], ['7 個關鍵', url('guide/seven-keys/')]]}>
+  <article class="w k7"><header><h1>老屋翻新前<wbr />必懂的 7 個關鍵</h1><p class="lead">找人報價以前，先花三分鐘看完。</p><p class="acts noprint"><a class="btn" href="/renovation/seven-keys.pdf" download data-ev="guide_pdf">下載 PDF</a></p></header>
+    <ol>{KEYS.map((k, i) => <li><div class="k7-a"><KeyArt n={i} /></div><div><h2 set:html={soft(k.t)} /><p>{k.d}</p><ul>{k.do.map((x: string) => <li>{x}</li>)}</ul><p class="noprint"><a class="more" href={url(k.u)} aria-label={`看詳細說明：${k.t}`}>看詳細說明</a></p></div></li>)}</ol>
+    <p class="fine">{rv ? `由${rv}核對。` : '內容依公開法規和契約範本整理，還沒有經過專業人員核對。'}不是結構鑑定、估價或法律意見。法規出處寫在本站的屋主指南，動工前請再向主管機關確認。</p><p class="k7-f">Simon 老屋價值再造　simonhc.com/renovation</p></article>
+  <section class="ck6 noprint"><div class="w"><div><h2>換成你的房子，先做哪一件？</h2><p>回答 6 題就知道。不用留聯絡資料。</p></div><Cta dark /></div></section>
+</L>

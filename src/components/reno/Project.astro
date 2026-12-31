@@ -1,6 +1,6 @@
 ---
 // 案例頁：版型在 lib/reno-case.mjs，和後台預覽共用
-import L from '../../layouts/RenoLayout.astro'; import CaseView from './mod/CaseView.astro';
+import L from '../../layouts/RenoLayout.astro'; import CaseView from './mod/CaseView.astro'; import Cta from './mod/Cta.astro';
 import { url, cases, quotes, img } from '../../lib/renovation'; import { caseHtml, mainPair, altOf } from '../../lib/reno-case.mjs';
 const { d } = Astro.props as any, m = mainPair(d) as any, desc = `${[d.district, d.building_type].filter(Boolean).join('')}${d.district ? '：' : ''}${d.goal}`.slice(0, 110), og = `/renovation/photos/${m.after.id}-og.jpg`, abs = (p: string) => new URL(p, Astro.site).href;
 const at = cases.indexOf(d), next = [...cases.slice(at + 1), ...cases.slice(0, Math.max(at, 0))].filter((c) => c !== d), others = [...next.filter((c) => c.category === d.category), ...next.filter((c) => c.category !== d.category)].slice(0, 3);
@@ -8,7 +8,7 @@ const ld = [{ '@context': 'https://schema.org', '@type': 'Article', headline: d.
 ---
 <L title={d.title} nav="projects" description={desc} crumbs={[['改造案例', url('projects/')], [d.title, url(`projects/${d.slug}/`)]]} og={og} jsonld={ld}>
   <article data-view="view_project">{d.draft && <p class="w tbd dn">草稿：{d.draft}</p>}<Fragment set:html={caseHtml(d, { img, quotes: quotes.filter((q: any) => q.case_slug === d.slug) })} /></article>
-  <section class="sec green end"><div class="w"><h2>你的房子適合怎麼做？</h2><p>先回答 6 題，知道第一步該做什麼。</p><div class="acts"><a class="btn pale" href={url('assessment/')}>免費初步健檢</a><a class="btn ghost" href={url('contact/')} data-ev="consult_click">聯絡諮詢</a></div></div></section>
-  {others.length > 0 && <section class="sec w"><h2>其他案例</h2><div class="cvs">{others.map((c) => <CaseView c={c} />)}</div><p class="acts"><a class="more" href={url('projects/')}>看所有案例</a></p></section>}
+  <section class="sec green end"><div class="w"><h2>你的房子適合怎麼做？</h2><p>先回答 6 題，知道第一步該做什麼。</p><Cta dark /></div></section>
+  {others.length > 0 && <section class="sec w"><h2>其他案例</h2><div class="cvs c3">{others.map((c) => <CaseView c={c} />)}</div><p class="acts"><a class="more" href={url('projects/')}>看所有案例</a></p></section>}
 </L>
 <script>import '../../scripts/reno/compare.js'; import '../../scripts/reno/cases.js';</script>
