@@ -6,7 +6,7 @@ import BrandFooter from '../components/BrandFooter.astro';
 import c0 from '../styles/reno-font.css?inline'; import c1 from '../styles/reno.css?inline'; import c2 from '../styles/reno-mod.css?inline'; import c3 from '../styles/reno-b6.css?inline';
 import { NAME, url, staging, api, site, talk, caseNav, extraFont, CTA, line } from '../lib/renovation';
 // 首屏標題要用的小字型直接載；其餘兩份等頁面載好再補，不跟主照片搶頻寬（補上前先用系統明體）
-const FF = c0.match(/@font-face\s*\{[^}]*\}/g) || [], later = FF.slice(1).join('');
+const FF = c0.match(/@font-face\s*\{[^}]*\}/g) || [], later = FF.slice(1).join('') + (extraFont ? `@font-face{font-family:'RN Serif X';src:url(/renovation/photos/${extraFont}) format('woff2');font-weight:600;font-display:swap}` : '');
 interface Props { title: string; description: string; nav?: string; jsonld?: object[]; crumbs?: [string, string][]; admin?: boolean; og?: string; hero?: boolean }
 const { title, description, nav = '', jsonld = [], crumbs = [], admin = false, og = '/renovation/og-1230.jpg', hero = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href, abs = (p: string) => new URL(p, Astro.site).href;
@@ -29,7 +29,6 @@ const full = `${title}｜${NAME}`;
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <style is:inline set:html={(FF[0] || '') + c1 + c2 + c3} />
   <script is:inline define:vars={{ later }}>addEventListener('load', () => { const s = document.createElement('style'); s.textContent = later; document.head.append(s); });</script><noscript><style is:inline set:html={later} /></noscript>
-  {extraFont && <style is:inline set:html={`@font-face{font-family:'RN Serif X';src:url(/renovation/photos/${extraFont}) format('woff2');font-weight:600;font-display:swap}`} />}
   {ld.map((o) => <script type="application/ld+json" set:html={JSON.stringify(o).replace(/</g, '\\u003c')} />)}
 </head>
 <body class="rn" data-api={api} data-events={site.events ? '1' : '0'}>
