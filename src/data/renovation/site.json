@@ -19,7 +19,7 @@
   "partners": "工程由有登記證的建築師、營造業或室內裝修業承辦，直接跟你簽約。要介紹業者給你時，會先給你看公司名稱和登記證字號。"
  },
  "flagship": { "_說明": "B6.0 首頁用的案例。hero＝主視覺；home＝首頁三大旗艦；all＝案例頁標「旗艦案例」；compare＝大型前後比較。找不到代號時自動用排在前面的案例補上。後台有案例勾「放在首頁最上面」時，主視覺改用那一件", "hero": "zhubei-3", "home": ["hsinchu-north-3", "zhudong-1", "hsinchu-north-1"], "all": ["zhubei-3", "hsinchu-north-3", "zhudong-1", "hsinchu-north-1", "hsinchu-east-2"], "compare": ["zhubei-2", "hsinchu-east-2", "hsinchu-north-5"] },
- "b6": { "_說明": "B6.0 上線阻擋項：全部完成才可以合併到 main。node scripts/renovation/release_check.mjs 會列出來", "line": { "need": "官方 LINE：Simon 申請好以後，把 @ 開頭的 ID 填進後台「網站設定」", "done": false }, "approval": { "need": "Simon 看過 B6.0 預覽並同意正式上線", "done": false } },
+ "b6": { "_說明": "B6.0 上線阻擋項：全部完成才可以合併到 main。node scripts/renovation/release_check.mjs 會列出來", "line": { "need": "官方 LINE：Simon 申請好以後，把 @ 開頭的 ID 填進後台「網站設定」", "done": false, "waived": "Simon 2026-12-31 12:32 同意先上線，LINE 之後再補。補上以前全站不顯示任何 LINE 連結" }, "approval": { "need": "Simon 看過 B6.0 預覽並同意正式上線", "done": true, "note": "2026-12-31 12:32「可以直接先上線了」" } },
  "line_id": null,
  "line_url": null,
  "privacy": {"retention_months": 24},
