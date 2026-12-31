@@ -14,7 +14,7 @@ if (!window.__rn) { window.__rn = 1;
   document.addEventListener('error', (e) => { if (e.target instanceof HTMLImageElement) dead(e.target); }, true);
   document.addEventListener('load', (e) => { const i = e.target; if (i instanceof HTMLImageElement && i.dataset.dead) { delete i.dataset.dead; i.classList.remove('gone'); if (i.nextElementSibling?.className === 'noimg') i.nextElementSibling.remove(); } }, true);
   for (const i of document.images) if (i.complete && i.currentSrc && !i.naturalWidth) dead(i);
-  const v = document.querySelector('[data-view]'); if (v) track(v.dataset.view);
+  const v = document.querySelector('[data-view]'); if (v) { const go = () => setTimeout(() => track(v.dataset.view), 1200); if (document.readyState === 'complete') go(); else window.addEventListener('load', go); } // 等畫面出來再送，不搶頻寬
   // 首屏自己的按鈕還看得到時，手機下方的按鈕列先收起來，不重複、也不擋圖
   const cta = document.getElementById('hero-cta'), dock = document.querySelector('.dock'); if (cta && dock && 'IntersectionObserver' in window) new IntersectionObserver(([e]) => dock.classList.toggle('off', e.isIntersecting)).observe(cta);
 }
