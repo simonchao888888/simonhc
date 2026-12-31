@@ -1,5 +1,16 @@
 [
  {
+  "at": "2026-12-31 15:10",
+  "status": "ok",
+  "run": "52921259922",
+  "fetched": 524,
+  "dropped": 262,
+  "merged": 99,
+  "hsinchu": 28,
+  "national": 30,
+  "errors": 0
+ },
+ {
   "at": "2026-12-31 03:51",
   "status": "ok",
   "run": "52827419352",
@@ -773,17 +784,6 @@
   "dropped": 149,
   "merged": 35,
   "hsinchu": 20,
-  "national": 30,
-  "errors": 0
- },
- {
-  "at": "2026-11-27 20:23",
-  "status": "ok",
-  "run": "45998186993",
-  "fetched": 285,
-  "dropped": 171,
-  "merged": 34,
-  "hsinchu": 23,
   "national": 30,
   "errors": 0
  }
