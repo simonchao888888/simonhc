@@ -1,5 +1,0 @@
----
-// 圖上的紙條：標題加幾行重點。線條和勾選框是裝飾，內容用文字
-const { v, cls = '' } = Astro.props as any; const [t, ...rows] = v as string[];
----
-<div class={`slip ${cls}`}><b>{t}</b><ul>{rows.map((r) => <li>{r}</li>)}</ul></div>
