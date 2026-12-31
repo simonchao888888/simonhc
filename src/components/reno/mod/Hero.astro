@@ -4,7 +4,7 @@ import Cta from './Cta.astro'; import Tri from './Tri.astro'; import { url, hero
 const m = c && (heroPair(c) as any), K = KIND as any, W = (p: any) => [640, 1280, 1600].filter((x, i) => !i || x <= p.w * 1.25);
 ---
 <section class="hx"><div class="hx-t"><h1>讓老房子，<br />重新值得。</h1><p class="lead">新竹的老房子，留、租、改，還是賣？<br />先算清楚，再決定要不要動工。</p><Cta id="hero-cta" /><p class="fine">健檢只有 6 題，不用註冊，也不用留電話。</p></div>
-  {m ? <figure class="hx-p"><div class="hx-a"><img src={img(m.after, 1280)} srcset={W(m.after).map((x) => `${img(m.after, x)} ${x}w`).join(', ')} sizes="(max-width: 900px) 82vw, 64vw" width={m.after.w} height={m.after.h} alt={`完工後：${altOf(m.after)}`} fetchpriority="high" decoding="sync" /></div>
+  {m ? <figure class="hx-p"><div class="hx-a"><img src={img(m.after, 1280)} srcset={W(m.after).map((x) => `${img(m.after, x)} ${x}w`).join(', ')} sizes="(max-width: 900px) 82vw, 64vw" width={m.after.w} height={m.after.h} alt={`完工後：${altOf(m.after)}`} fetchpriority="high" decoding="async" /></div>
     <a class="hx-b" href={url(`projects/${c.slug}/`)}><img src={img(m.before, 640)} width={m.before.w} height={m.before.h} alt={`${K[m.before.kind]}：${altOf(m.before)}`} fetchpriority="low" decoding="async" /><span>{K[m.before.kind]}</span></a>
     <figcaption><span>真實案例，{c.district}</span><a href={url(`projects/${c.slug}/`)}>{c.title}</a></figcaption></figure>
   : <div class="hx-p"><div class="hx-a tr"><Tri k="living" alt="客廳" eager sizes="(max-width: 900px) 100vw, 64vw" /></div><p class="cap">3D 示意，不是完工照</p></div>}

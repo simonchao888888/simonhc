@@ -39,14 +39,14 @@ export function caseNums(c) {
 }
 
 const BIG = '(max-width: 1320px) 100vw, 1240px';
-export function pic(p, img, { sizes = BIG, eager = false } = {}) {
+export function pic(p, img, { sizes = BIG, eager = false, high = eager } = {}) {
   const w = [640, 1280, 1600].filter((x, i) => !i || x <= p.w * 1.25), one = img.single;
-  return `<img src="${esc(img(p, w[Math.min(1, w.length - 1)]))}"${one ? '' : ` srcset="${w.map((x) => `${esc(img(p, x))} ${x}w`).join(', ')}" sizes="${sizes}"`} width="${p.w}" height="${p.h}" alt="${esc(altOf(p))}" loading="${eager ? 'eager' : 'lazy'}"${eager ? ' fetchpriority="high"' : ''} decoding="${eager ? 'sync' : 'async'}">`;
+  return `<img src="${esc(img(p, w[Math.min(1, w.length - 1)]))}"${one ? '' : ` srcset="${w.map((x) => `${esc(img(p, x))} ${x}w`).join(', ')}" sizes="${sizes}"`} width="${p.w}" height="${p.h}" alt="${esc(altOf(p))}" loading="${eager ? 'eager' : 'lazy'}"${high ? ' fetchpriority="high"' : ''} decoding="async">`;
 }
 /** 前後對照：同角度可以拖曳，不同角度就並排。拖曳行為在 scripts/reno/compare.js */
 export function compare(pair, img, o = {}) {
   if (pair.split) return `<div class="ab">${['before', 'after'].map((k) => figure(pair[k], img, { ...o, sizes: '(max-width: 700px) 100vw, 610px' })).join('')}</div>`;
-  return `<div class="cmp" style="--p:50%"><div class="cmp-a">${pic(pair.after, img, o)}</div><div class="cmp-b">${pic(pair.before, img, o)}</div><span class="cmp-l${pair.before.kind === 'during' ? ' mid' : ''}" aria-hidden="true">${KIND[pair.before.kind]}</span><span class="cmp-r" aria-hidden="true">完工後</span><i aria-hidden="true"></i><input type="range" min="0" max="100" value="50" aria-label="${esc(pair.room)}：拖曳比較${pair.before.kind === 'during' ? '施工中和完工後' : '改造前後'}" data-l="${KIND[pair.before.kind]}" aria-valuetext="顯示${KIND[pair.before.kind]} 50%"></div>`;
+  return `<div class="cmp" style="--p:50%"><div class="cmp-a">${pic(pair.after, img, o)}</div><div class="cmp-b">${pic(pair.before, img, { ...o, high: false })}</div><span class="cmp-l${pair.before.kind === 'during' ? ' mid' : ''}" aria-hidden="true">${KIND[pair.before.kind]}</span><span class="cmp-r" aria-hidden="true">完工後</span><i aria-hidden="true"></i><input type="range" min="0" max="100" value="50" aria-label="${esc(pair.room)}：拖曳比較${pair.before.kind === 'during' ? '施工中和完工後' : '改造前後'}" data-l="${KIND[pair.before.kind]}" aria-valuetext="顯示${KIND[pair.before.kind]} 50%"></div>`;
 }
 export function figure(p, img, o = {}) {
   const tag = `<b class="k k-${p.kind}">${KIND[p.kind]}</b>`;
