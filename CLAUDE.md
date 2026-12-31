@@ -49,6 +49,7 @@
 - 公式只改 `src/lib/reno-calc.mjs`，健檢規則只改 `src/lib/reno-check.mjs`；老屋主題只留這一站（原「老屋再造」已併入）；repo 是公開的，案例草稿、佐證、原始照片不可放進來（留在後台草稿）。
 - 案例、照片、筆記、屋主的話、首頁順序與設定都由 Simon 在 `/renovation/admin/` 管理，建置時由 `scripts/renovation/sync_content.mjs` 同步；**不可代他公開案例或勾「本人同意」**。首頁由 `src/components/reno/mod/` 的模組組成（清單 `src/data/renovation/modules.json`）。
 - Simon 在對話中明確指示公開的案例（2026-12-30：布魯、小傅兩個聊天室的相簿，共 16 件，清單看分支上的 `published.json`），放在獨立分支 `reno-cases`（`published.json`＋`photos/`，只放網頁尺寸、沒有拍攝資訊的照片），建置時用 git 併入；後台有同名案例時以後台為準。加案例直接推新提交；要下架：從分支拿掉該案例再重跑 Deploy，照片要連歷史一起清掉時先問 Simon。只寫照片看得到的事和行政區；是不是他自有、屋主有沒有同意，沒確認就不寫。案例可以只有施工中和完工後（標籤照實寫「施工中」，不可寫成改造前）。沒有他明確指示，不可新增。
+- B6.0（分支 `reno-b6`）：說明在 `docs/renovation/README.md` 最後一段；要 Simon 看過預覽、同意後才能合併到 main。官方 LINE 還沒有 ID 時不可放任何 LINE 連結。
 - `public/renovation/3d/` 是自家 3D 引擎算的示意圖，前台每一張都要看得到「3D 示意」，不可當成完工照或案例。
 
 ## 不可違反

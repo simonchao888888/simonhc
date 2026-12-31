@@ -2,12 +2,11 @@
 // 老屋價值再造版型：母品牌導覽＋本站導覽＋頁尾。預覽版一律 noindex。
 import BrandBar from '../components/BrandBar.astro'; // 只有後台用；前台的品牌入口在頁尾，不搶首頁焦點
 import BrandFooter from '../components/BrandFooter.astro';
-import '../styles/reno-font.css';
-import '../styles/reno.css';
-import '../styles/reno-mod.css';
-import '../styles/reno-b6.css';
+// 樣式直接寫進頁面：手機第一次開不用多等一個檔案
+import c0 from '../styles/reno-font.css?inline'; import c1 from '../styles/reno.css?inline'; import c2 from '../styles/reno-mod.css?inline'; import c3 from '../styles/reno-b6.css?inline';
 import { NAME, url, staging, api, site, talk, caseNav, extraFont, CTA, line } from '../lib/renovation';
-import serif from '../assets/reno/serif-a.woff2?url';
+// 首屏標題要用的小字型直接載；其餘兩份等頁面載好再補，不跟主照片搶頻寬（補上前先用系統明體）
+const FF = c0.match(/@font-face\s*\{[^}]*\}/g) || [], later = FF.slice(1).join('');
 interface Props { title: string; description: string; nav?: string; jsonld?: object[]; crumbs?: [string, string][]; admin?: boolean; og?: string; hero?: boolean }
 const { title, description, nav = '', jsonld = [], crumbs = [], admin = false, og = '/renovation/og-1230.jpg', hero = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href, abs = (p: string) => new URL(p, Astro.site).href;
@@ -27,7 +26,9 @@ const full = `${title}｜${NAME}`;
   <meta property="og:title" content={full} /><meta property="og:description" content={description} /><meta property="og:url" content={canonical} />
   <meta property="og:image" content={abs(og)} /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" /><meta name="theme-color" content="#263D32" />
-  <link rel="preload" href={serif} as="font" type="font/woff2" crossorigin /><link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <style is:inline set:html={(FF[0] || '') + c1 + c2 + c3} />
+  <script is:inline define:vars={{ later }}>addEventListener('load', () => { const s = document.createElement('style'); s.textContent = later; document.head.append(s); });</script><noscript><style is:inline set:html={later} /></noscript>
   {extraFont && <style is:inline set:html={`@font-face{font-family:'RN Serif X';src:url(/renovation/photos/${extraFont}) format('woff2');font-weight:600;font-display:swap}`} />}
   {ld.map((o) => <script type="application/ld+json" set:html={JSON.stringify(o).replace(/</g, '\\u003c')} />)}
 </head>
@@ -44,7 +45,7 @@ const full = `${title}｜${NAME}`;
     {crumbs.length > 0 && <nav class="w crumbs" aria-label="所在位置"><a href={url()}>首頁</a>{crumbs.map(([n, u], i) => i < crumbs.length - 1 ? <a href={u}>{n}</a> : <span aria-current="page">{n}</span>)}</nav>}
     <slot />
   </main>
-  {!admin && nav !== 'assessment' && nav !== 'contact' && <div class={hero ? 'dock off' : 'dock'} role="region" aria-label="快速入口"><a class="btn" href={url('assessment/')} data-ev="cta_check">{CTA.check}</a>{caseNav && nav !== 'projects' ? <a class="btn line" href={url('projects/')} data-ev="cta_cases">看改造案例</a> : <a class="btn line" href={talk.href} data-ev={line ? 'line_click' : 'consult_click'}>{line ? 'LINE 諮詢' : talk.label}</a>}</div>}
+  {!admin && nav !== 'assessment' && nav !== 'contact' && <div class={hero ? 'dock off' : 'dock'} role="region" aria-label="快速入口"><a class="btn" href={url('assessment/')} data-ev="cta_check">{CTA.check}</a>{!line && caseNav && nav !== 'projects' ? <a class="btn line" href={url('projects/')} data-ev="cta_cases">看改造案例</a> : <a class="btn line" href={talk.href} data-ev={line ? 'line_click' : 'consult_click'}>{talk.label}</a>}</div>}
   {!admin && <footer class="ft"><div class="w">
     <p><b>{NAME}</b>　先評估，再投入。</p>
     <p>本站提供資產活化與翻新策略的評估和協調，不是不動產估價，也不是營造、室內裝修、仲介或租賃服務的契約。這些服務要由具備資格的業者簽約承辦。</p>

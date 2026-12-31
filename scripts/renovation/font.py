@@ -10,7 +10,7 @@ t = re.sub(r'<(script|style)[\s\S]*?</\1>', '', t)
 parts = re.findall(r'<(h1|h2|h3|legend|blockquote|dt|dd|b|strong|summary)\b[^>]*>([\s\S]*?)</\1>', t)
 chars = set(html.unescape(re.sub(r'<[^>]+>', '', ''.join(x[1] for x in parts)))) | set('0123456789,.-—−%元萬年月沒有正向增額已收到你的諮詢 ')
 # 拆成三份，靠 unicode-range 只載用得到的：a＝首屏（預先載入）、b＝首頁其他標題、c＝其他頁
-home = lambda h: set(html.unescape(re.sub(r'<[^>]+>', '', ''.join(x[1] for x in re.findall(r'<(h1|h2|h3|legend|blockquote|dt|b|strong|p class="big")\b[^>]*>([\s\S]*?)</', h)))))
+home = lambda h: set(html.unescape(re.sub(r'<[^>]+>', '', ''.join(x[1] for x in re.findall(r'<(h1|h2|h3|legend|blockquote|dt|b|strong|p)\b[^>]*>([\s\S]*?)</\1>', '\n'.join(x for x in re.findall(r'<(?:h1|h2|h3|legend|blockquote|dt|b|strong|p[^>]*(?:big|now-l)[^>]*)\b[^>]*>[\s\S]*?</(?:h1|h2|h3|legend|blockquote|dt|b|strong|p)>(?:[^<]*</dt>)?', h)))))))
 idx = re.sub(r'<(script|style)[\s\S]*?</\1>', '', (pathlib.Path(dists[0]) / 'renovation/index.html').read_text('utf8')); cut = idx.index('id="cases"') if 'id="cases"' in idx else len(idx)
 a = (home(idx[:cut]) | set('老屋價值再造0123456789,.元')) & chars; b = (home(idx[cut:]) & chars) - a; c = chars - a - b; css = []
 for n, S in (('a', a), ('b', b), ('c', c)):

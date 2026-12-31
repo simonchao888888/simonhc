@@ -10,7 +10,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { persist-credentials: false }
-      - run: echo "WHAT=$(cat scripts/renovation/audit/run.txt)" >> "$GITHUB_ENV"
+      - run: echo "WHAT=$(head -1 scripts/renovation/audit/run.txt)" >> "$GITHUB_ENV"
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: npm ci --no-audit --no-fund

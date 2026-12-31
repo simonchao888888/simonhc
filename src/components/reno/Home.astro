@@ -11,4 +11,8 @@ const ld = [{ '@context': 'https://schema.org', '@type': 'WebPage', name: 'Simon
 <L hero title="新竹老屋該留、該租、該改還是該賣" description="新竹縣市老屋資產活化：看真實改造案例，回答 6 題知道該先處理什麼，再比較維持現況、出租、翻新與出售。不用註冊，也不用留電話。" jsonld={ld}>
   <Hero />{layout.filter((id) => MOD[id]).map((id) => { const M = MOD[id]; return <M tone={SAND.includes(id) ? 'sand' : ''} />; })}<Final />
 </L>
-<script>import '../../scripts/reno/compare.js'; import '../../scripts/reno/cases.js';</script>
+<script>
+  // 拖曳比較、案例輪播和空置試算都在首屏以下：主視覺載好再抓，不跟它搶頻寬
+  const go = () => { import('../../scripts/reno/compare.js'); import('../../scripts/reno/cases.js'); if (document.getElementById('vac')) import('../../scripts/reno/vacancy.js'); };
+  if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
+</script>

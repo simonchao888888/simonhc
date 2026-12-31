@@ -7,4 +7,3 @@ const T = [['assessment/#calc', '老屋收益試算', '比較不動、翻新出�
 <section class={`sec ${tone}`} id="tools"><div class="w"><div class="hd2"><h2>不靠感覺，用數字比</h2><p>都是情境試算，不是估價。你填的數字只留在瀏覽器裡。</p></div><div class="tl2">
   <div class="vc" id="vacancy"><h3>房子空著，一年少收多少？</h3><p class="big" id="v-total" aria-live="polite">{yuan(r.total)}</p><form id="vac" novalidate><div class="fg">{Object.entries(V).map(([k, f]: any) => <label for={`v-${k}`}><span>{f.label}</span><span class="in"><input id={`v-${k}`} name={k} type="number" inputmode="decimal" min={f.min} max={f.max} step={f.step || 'any'} value={f.def} /><em>{f.unit}</em></span></label>)}</div></form><p class="fine">空著的這段時間，還要自己付 <b id="v-paid">{yuan(r.paid)}</b> 的稅、管理費和保險。這筆錢租出去也要付，所以不算進少收的金額。</p></div>
   <ul class="tls">{T.map(([u, t, d]) => <li><a href={/^(\/|http)/.test(u) ? u : url(u)}><h3>{t}</h3><p>{d}</p></a></li>)}</ul></div></div></section>
-<script>import '../../../scripts/reno/vacancy.js';</script>

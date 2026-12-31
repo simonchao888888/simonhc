@@ -11,4 +11,7 @@ const ld = [{ '@context': 'https://schema.org', '@type': 'Article', headline: d.
   <section class="sec green end"><div class="w"><h2>你的房子適合怎麼做？</h2><p>先回答 6 題，知道第一步該做什麼。</p><Cta dark /></div></section>
   {others.length > 0 && <section class="sec w"><h2>其他案例</h2><div class="cvs c3">{others.map((c) => <CaseView c={c} />)}</div><p class="acts"><a class="more" href={url('projects/')}>看所有案例</a></p></section>}
 </L>
-<script>import '../../scripts/reno/compare.js'; import '../../scripts/reno/cases.js';</script>
+<script>
+  const go = () => { import('../../scripts/reno/compare.js'); import('../../scripts/reno/cases.js'); };
+  if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
+</script>
