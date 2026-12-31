@@ -1,0 +1,10 @@
+---
+// 三大旗艦案例：左右交錯的跨頁編排，大圖配一張施工或改造前的小圖
+import { flagHome, cases, url, img, soft, caseNums } from '../../../lib/renovation'; import { heroPair, altOf, KIND } from '../../../lib/reno-case.mjs';
+const { tone } = Astro.props as any, K = KIND as any, n = (c: any, k: string) => c.photos.filter((p: any) => p.kind === k).length;
+---
+{flagHome.length > 0 && <section class={`sec ${tone}`} id="cases"><div class="w"><div class="hd2"><h2>三間房子，三種難題</h2><p>照片都是現場拍的。費用、坪數和租金還沒核對過的，頁面上不寫。</p></div>
+  {flagHome.map((c) => { const m = heroPair(c) as any; return <article class="fl2"><a class="fl-a" href={url(`projects/${c.slug}/`)} tabindex="-1" aria-hidden="true"><img src={img(m.after, 1280)} srcset={`${img(m.after, 640)} 640w, ${img(m.after, 1280)} 1280w`} sizes="(max-width: 900px) 92vw, 800px" width={m.after.w} height={m.after.h} alt="" loading="lazy" /><span class="tg">完工後</span></a>
+    <figure class="fl-b"><img src={img(m.before, 640)} width={m.before.w} height={m.before.h} alt={altOf(m.before)} loading="lazy" /><span class={`tg ${m.before.kind}`}>{K[m.before.kind]}</span></figure>
+    <div class="fl-t"><p class="loc">{[c.district, c.building_type, c.project_role].filter(Boolean).join('，')}</p><h3><a href={url(`projects/${c.slug}/`)} set:html={soft(c.title)} /></h3><p>{c.goal}</p>{c.works?.length > 0 && <p class="wks"><b>做了什麼</b>{c.works.join('、')}</p>}{caseNums(c).length > 0 && <dl class="kv">{caseNums(c).slice(0, 3).map(([k, v]: string[]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}<p class="cnt">{['before', 'during', 'after'].filter((k) => n(c, k)).map((k) => `${K[k]} ${n(c, k)} 張`).join('，')}</p><p><a class="more" href={url(`projects/${c.slug}/`)} aria-label={`看完整案例：${c.title}`}>看完整案例</a></p></div></article>; })}
+  {cases.length > 3 && <p class="mid"><a class="btn line" href={url('projects/')} data-ev="cta_cases">查看全部 {cases.length} 件案例</a></p>}</div></section>}

@@ -40,3 +40,11 @@
 - 回到 12 月 29 日的版本：還原 2026-12-30 的合併提交後推送 main（後端新增的資料表留著不影響）。
 - repo 是公開的：案例草稿、佐證、原始照片、內部規格不可放進來。沒公開的案例留在後台草稿即可。
 - `brand-registry.json` 的 status：`beta` 只在品牌中心標「公開測試」，`live` 才會進全站上方選單。2026-12-14 的「Simon 老屋再造」示範站已併入本站。
+
+## B6.0（2026-12-31 Simon 同意上線，LINE 之後再補）
+- 首頁 12 個區塊照規格排（`modules.json`；`off:true` 是平常不放首頁、後台可以打開的）。首頁用哪幾件案例在 `site.json` 的 `flagship`。樣式在 `reno-b6.css`，寫在 `reno.css`、`reno-mod.css` 後面。
+- 樣式直接寫進頁面；標題字型分三份（`font.py` 產生 `serif-a/b/c.woff2` 和 `reno-font.css`），只有首屏那份直接載，其餘頁面載好才補。首頁第 4 個區塊以下用 `content-visibility`，測試要先捲到再讀文字。
+- 試算：空置損失只算少收的租金（固定支出出租時也要付，不重複計）；出售要扣等待期間的資金機會成本、貸款利息和持有支出；貸款的部分不再算機會成本。公式只在 `reno-calc.mjs`。
+- 七個關鍵：內容在 `renovation.ts` 的 `KEYS`，圖在 `KeyArt.astro`；改了要重跑 `node scripts/renovation/keys_pdf.mjs dist`。
+- 驗收：`node tests/renovation_b6.mjs <網址>`（正式版＋公開案例）。Lighthouse 與同尺寸截圖：把 `build`、`live` 或 `shots` 寫進 `scripts/renovation/audit/run.txt` 推上 `reno-b6`，看完要刪掉那次執行紀錄（裡面有競品畫面）。
+- 上線阻擋項在 `site.json` 的 `b6`：官方 LINE、Simon 核准。上線＝合併到 main；回滾＝還原那次合併提交，或把 main 內容換回備份分支 `backup/reno-pre-b6-20261231`（資料庫沒有改動，不用還原）。

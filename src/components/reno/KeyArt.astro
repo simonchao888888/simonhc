@@ -1,0 +1,14 @@
+---
+// 七個關鍵的原創圖解（線稿）。墨綠是房子，金色是要注意的地方
+const { n } = Astro.props as any;
+const A = [
+  '<path d="M20 78V34l40-22 40 22v44z"/><path d="M36 78V46h48v32"/><path class="g" d="m66 12-7 13 8 9-10 12 8 10-7 22"/>',
+  '<path d="M14 78V40l46-26 46 26v38z"/><path d="M14 58h92M60 40v18"/><path class="g" d="M84 27v14c0 5-4 6-4 11m4-11c0 6 5 6 5 13"/><path class="g f" d="M80 64c-5 6-5 11 0 11s5-5 0-11zM91 66c-4 5-4 9 0 9s4-4 0-9z"/>',
+  '<path d="M16 76h88M16 64h88M16 52h88"/><path d="M16 76V40h88v36"/><path class="g" d="M28 40V22h22v30h28V22h16v18"/><path d="M22 58h12m8 0h12m8 0h12m8 0h12M22 70h20m10 0h20m10 0h16"/>',
+  '<path d="M34 10h40l14 14v56H34z"/><path d="M74 10v14h14M44 34h32M44 44h32M44 54h18"/><circle class="g" cx="76" cy="66" r="13"/><path class="g" d="m70 66 5 5 8-9"/>',
+  '<path d="M18 12v66h88"/><path d="M34 78V38h14v40M62 78V26h14v52"/><path class="g" d="M90 78V52h12v26"/><path class="g" d="m30 26 26-8 38 24m0 0-2-9m2 9-9 0"/>',
+  '<path d="M12 66h20V52h20V38h20V24h20"/><path class="g" d="M22 58v-8m20-6v-8m20-6v-8"/><circle class="g" cx="22" cy="42" r="7"/><circle class="g" cx="42" cy="28" r="7"/><circle class="g" cx="62" cy="14" r="7"/><path d="M92 24v54H12V66"/>',
+  '<path d="M18 78V36l28-18 28 18v42z"/><path d="M38 78V54h16v24"/><path class="g" d="M74 56h30m0 0-8-8m8 8-8 8M74 40l22-16m0 0-10 0m10 0-2 10M74 70l20 10"/>',
+];
+---
+<svg class="ka" viewBox="0 0 120 88" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={A[n]} />

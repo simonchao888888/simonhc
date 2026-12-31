@@ -1,13 +1,18 @@
 ---
-// 首頁：由模組組成。順序與開關在後台「首頁版面」，預設值在 src/data/renovation/modules.json；首屏固定第一，結尾固定最後
-import L from '../../layouts/RenoLayout.astro'; import { layout, cases, top, quotes } from '../../lib/renovation';
-import Hero from './mod/Hero.astro'; import Facts from './mod/Facts.astro'; import Cases from './mod/Cases.astro'; import Rooms from './mod/Rooms.astro'; import Worries from './mod/Worries.astro'; import Vacancy from './mod/Vacancy.astro'; import Ways from './mod/Ways.astro'; import Notes from './mod/Notes.astro'; import Says from './mod/Says.astro'; import Flow from './mod/Flow.astro'; import Who from './mod/Who.astro'; import Guides from './mod/Guides.astro'; import Faqs from './mod/Faqs.astro'; import Final from './mod/Final.astro';
-const MOD: Record<string, any> = { facts: Facts, cases: Cases, rooms: Rooms, worries: Worries, vacancy: Vacancy, ways: Ways, notes: Notes, says: Says, flow: Flow, who: Who, guides: Guides, faq: Faqs }, DARK = ['facts', 'vacancy'];
-// 底色自動交錯：米白、暖砂輪流，不管怎麼排都不會兩塊黏在一起
-let n = 0; const show = layout.filter((id) => (id !== 'cases' || cases.length > 1 || (cases.length && !top.featured)) && (id !== 'says' || quotes.length)).map((id) => ({ M: MOD[id], tone: DARK.includes(id) ? '' : n++ % 2 ? 'sand' : '' }));
+// 首頁：由模組組成。順序與開關在後台「首頁版面」，預設值在 src/data/renovation/modules.json；主視覺固定第一，結尾固定最後
+import L from '../../layouts/RenoLayout.astro'; import { layout } from '../../lib/renovation';
+import Hero from './mod/Hero.astro'; import Facts from './mod/Facts.astro'; import Flagship from './mod/Flagship.astro'; import Compare from './mod/Compare.astro'; import Worries from './mod/Worries.astro'; import Ways from './mod/Ways.astro'; import Check from './mod/Check.astro'; import Tools from './mod/Tools.astro'; import Flow from './mod/Flow.astro'; import Who from './mod/Who.astro'; import Says from './mod/Says.astro'; import Guides from './mod/Guides.astro'; import Final from './mod/Final.astro';
+import Cases from './mod/Cases.astro'; import Rooms from './mod/Rooms.astro'; import Notes from './mod/Notes.astro'; import Faqs from './mod/Faqs.astro';
+const MOD: Record<string, any> = { facts: Facts, flagship: Flagship, compare: Compare, worries: Worries, ways: Ways, check: Check, tools: Tools, flow: Flow, who: Who, says: Says, guides: Guides, cases: Cases, rooms: Rooms, notes: Notes, faq: Faqs };
+// 底色固定：大部分用象牙白，做法、服務流程用暖砂岩，前後比較和健檢用深墨綠，讓版面有輕重
+const SAND = ['ways', 'flow', 'guides', 'notes'];
 const ld = [{ '@context': 'https://schema.org', '@type': 'WebPage', name: 'Simon 老屋價值再造', url: 'https://simonhc.com/renovation/', inLanguage: 'zh-Hant-TW', about: '新竹老屋資產活化與翻新評估', isPartOf: { '@type': 'WebSite', name: 'Simon HC', url: 'https://simonhc.com/' } }];
 ---
-<L hero title="新竹老屋該留、該租、該改還是該賣" description="新竹縣市老屋資產活化：回答 6 題，知道該先處理什麼，再比較維持現況、出租、翻新與出售。不用註冊，也不用留電話。" jsonld={ld}>
-  <Hero />{show.map(({ M, tone }) => <M tone={tone} />)}<Final />
+<L hero title="新竹老屋該留、該租、該改還是該賣" description="新竹縣市老屋資產活化：看真實改造案例，回答 6 題知道該先處理什麼，再比較維持現況、出租、翻新與出售。不用註冊，也不用留電話。" jsonld={ld}>
+  <Hero />{layout.filter((id) => MOD[id]).map((id) => { const M = MOD[id]; return <M tone={SAND.includes(id) ? 'sand' : ''} />; })}<Final />
 </L>
-<script>import '../../scripts/reno/compare.js'; import '../../scripts/reno/cases.js';</script>
+<script>
+  // 拖曳比較、案例輪播和空置試算都在首屏以下：主視覺載好再抓，不跟它搶頻寬
+  const go = () => { import('../../scripts/reno/compare.js'); import('../../scripts/reno/cases.js'); if (document.getElementById('vac')) import('../../scripts/reno/vacancy.js'); };
+  if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
+</script>

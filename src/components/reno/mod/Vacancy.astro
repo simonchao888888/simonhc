@@ -1,9 +1,0 @@
----
-// 空屋成本：數字疊在搬空的客廳上，填自己的數字就會重算。只在瀏覽器裡計算
-import Shot from './Shot.astro'; import { url } from '../../../lib/renovation'; import { VACANT, vacancy, yuan } from '../../../lib/reno-calc.mjs';
-const V = VACANT as any, r = vacancy(Object.fromEntries(Object.entries(V).map(([k, f]: any) => [k, f.def]))) as any;
----
-<section class="green vac" id="vacancy"><div class="vac-p"><Shot slot="vacancy" k="hall-b" alt="" sizes="(max-width: 900px) 100vw, 55vw" /><div class="vac-n" aria-live="polite"><h2>房子空著，一年少</h2><p class="big" id="v-total">{yuan(r.total)}</p></div></div>
-  <div class="vac-f"><form id="vac" novalidate><p>少收的租金不會出現在帳單上，但稅、管理費和保險照樣要付。換成你的數字看看。</p><div class="fg">{Object.entries(V).map(([k, f]: any) => <label for={`v-${k}`}><span>{f.label}</span><span class="in"><input id={`v-${k}`} name={k} type="number" inputmode="decimal" min={f.min} max={f.max} step={f.step || 'any'} value={f.def} /><em>{f.unit}</em></span></label>)}</div></form>
-    <div class="split" aria-hidden="true"><i id="v-b1" style={`flex-grow:${r.lost}`}></i><i id="v-b2" style={`flex-grow:${r.paid}`}></i></div><dl><div><dt>少收的租金</dt><dd id="v-lost">{yuan(r.lost)}</dd></div><div><dt>還是要付的固定支出</dt><dd id="v-paid">{yuan(r.paid)}</dd></div></dl><p><a class="btn pale" href={url('assessment/')}>看我的房子該怎麼處理</a></p></div></section>
-<script>import '../../../scripts/reno/vacancy.js';</script>

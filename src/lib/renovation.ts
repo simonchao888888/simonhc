@@ -21,6 +21,10 @@ const all = [...X.cases, ...(P.cases || [])] as any[];
 export const cases = bySeen(all) as any[];
 /** 首頁最上面放哪一件：後台勾「放在首頁最上面」的，沒有就用最新的 */
 export const top = (all.find((c) => c.featured) || all[0]) as any, topPair = top && (heroPair(top) as any);
+/** B6.0 首頁用的案例（site.json 的 flagship）；代號找不到時用排在前面的補上 */
+const FL = S.flagship as any, bySlug = (L: string[], n: number, not: any[] = []) => [...new Set([...L.map((s) => cases.find((c) => c.slug === s)).filter(Boolean), ...cases])].filter((c) => !not.includes(c)).slice(0, n) as any[];
+export const heroCase = (all.find((c) => c.featured && !c.direct) || cases.find((c) => c.slug === FL.hero) || top) as any;
+export const flagHome = bySlug(FL.home, 3, [heroCase]), flagCompare = bySlug(FL.compare, 3, [heroCase, ...flagHome].slice(0, Math.max(0, cases.length - 3))), isFlag = (c: any) => FL.all.includes(c.slug);
 export const quotes = [...X.quotes, ...(P.quotes || [])] as any[];
 /** 照片網址：檔案由 sync_content.mjs 產生 */
 export const img = (p: any, w: number) => `/renovation/photos/${p.id}-${w}.webp`;
@@ -57,6 +61,8 @@ const lid = site.line_id ? encodeURIComponent(site.line_id) : '';
 export const line: string = site.line_url || (lid && `https://line.me/R/ti/p/${lid}`) || '';
 export const lineMsg = lid ? `https://line.me/R/oaMessage/${lid}/?` : '';
 export const talk = line ? { href: line, label: '加 LINE 問 Simon' } : { href: '/renovation/contact/', label: '聯絡諮詢' };
+/** 全站統一的兩個行動按鈕 */
+export const CTA = { check: '免費老屋資產健檢', cases: '查看真實改造案例' };
 /** 現場筆記：摘自 Simon 自己公開的臉書貼文，不加貼文沒寫的內容，每則連回原文 */
 const OWN = [
   { date: '2026-04-19', tag: '出租', big: '不到一週', title: '公寓五樓，不到一週就租出去', text: '新竹老城區的公寓五樓，要爬樓梯。上架不到一週，超過 10 組約看，一半以上當場說想租。', take: '沒電梯不等於租不掉。屋況整理好、地點不要太偏，還是有人選。', href: 'https://www.facebook.com/photo/?fbid=10238359348136946' },
@@ -163,6 +169,16 @@ export const GUIDES = [
     ['再算一次壞情況', ['租金少 10%、預算多 20%，結果還能接受嗎？如果稍微變動就不划算，代表空間很小，先不要急著動工。']],
     ['最常漏算的', ['施工停租的租金、融資利息、管理費、屋況拆開後的追加、稅費，還有你自己花的時間。']]], src: [] },
 ];
+/** 老屋翻新前必懂的 7 個關鍵：內容整理自本站指南，數字的出處在各篇指南最下面。PDF 由 scripts/renovation/keys_pdf.mjs 產生 */
+export const KEYS = [
+  { t: '先看會不會出事', d: '裂縫變寬、看得到鋼筋、插座發燙、聞到瓦斯味，先找技師或電匠，不要先談裝潢。', do: ['裂縫拍照，寫上日期，一個月後再比', '會燙的插座先停用'], u: 'guide/repair-order/' },
+  { t: '找到水從哪裡來', d: '只刷油漆，壁癌通常會再回來。先找到來源，再修表面。', do: ['下過雨去看窗邊、頂樓和浴室外牆', '防水做完先試水，不漏才貼磚'], u: 'guide/repair-order/' },
+  { t: '看不到的先做', d: '水管和電線要趁鋪地板、貼磁磚以前換。順序反了，會付兩次錢。', do: ['順序：拆除、水電、防水、泥作、木作、油漆、家具', '另外留一筆預備金'], u: 'guide/repair-order/' },
+  { t: '先問要不要申請', d: '加浴室、隔套房、改隔間，老公寓也可能要先拿到裝修許可。', do: ['動工前問縣市政府的建築管理單位', '合約寫明由誰申請、費用包不包含'], u: 'guide/renovation-permit/' },
+  { t: '用壞情況算一次', d: '租金少一成、預算多兩成，還划算嗎？稍微變動就不划算，先不要動工。', do: ['查同區、同類型的實際租金', '把施工停租的月份算進去'], u: 'assessment/#calc' },
+  { t: '付款跟著進度走', d: '先完成，再付款。內政部的契約範本，簽約金上限是工程總價的 5%。', do: ['每一項寫清楚數量、單位和單價', '追加先簽名，再施工'], u: 'guide/contract/' },
+  { t: '先想好怎麼退場', d: '自住、出租、出售，該花錢的地方不一樣。共有的房子，先跟家人談好。', do: ['先決定用途，再決定工項', '繼承的房子先辦好登記'], u: 'services/' },
+] as any[];
 /** 動工前檢查表：[分類, [[項目, 怎麼做], ...]]，共 20 項 */
 export const CHECKLIST: [string, [string, string][]][] = [
   ['屋況', [['下過雨後，看過窗邊、頂樓和浴室外牆', '有水痕就先找來源'], ['裂縫拍照並寫上日期', '過一個月再比，變寬就找技師'], ['打開所有水龍頭，看水壓、水色和排水', '同時沖馬桶，看會不會變小'], ['請電匠看過配電盤和線路', '確認有漏電斷路器，冷氣和廚房夠用'], ['問到上次換水電、做防水是哪一年', '最好有收據或照片']]],
@@ -174,7 +190,7 @@ export const CHECKLIST: [string, [string, string][]][] = [
 export const url = (p = '') => `/renovation/${p}`;
 export const intentOf = (id: string) => ({ hold: 'hold', live: 'live', rent: 'rent', sell: 'sell', rebuild: 'rebuild' } as any)[id];
 export const pages = () => [
-  { slug: undefined, page: 'home' }, ...(caseNav ? [{ slug: 'projects', page: 'projects' }] : []), { slug: 'services', page: 'services' }, { slug: 'assessment', page: 'assessment' }, { slug: 'founder', page: 'founder' }, { slug: 'guide', page: 'guide' }, { slug: 'contact', page: 'contact' }, { slug: 'privacy', page: 'privacy' }, { slug: 'guide/checklist', page: 'checklist' },
+  { slug: undefined, page: 'home' }, ...(caseNav ? [{ slug: 'projects', page: 'projects' }] : []), { slug: 'services', page: 'services' }, { slug: 'assessment', page: 'assessment' }, { slug: 'founder', page: 'founder' }, { slug: 'guide', page: 'guide' }, { slug: 'contact', page: 'contact' }, { slug: 'privacy', page: 'privacy' }, { slug: 'guide/checklist', page: 'checklist' }, { slug: 'guide/seven-keys', page: 'keys' },
   ...GUIDES.map((g) => ({ slug: `guide/${g.slug}`, page: 'article', data: g })),
   ...cases.map((c) => ({ slug: `projects/${c.slug}`, page: 'project', data: c })),
 ];

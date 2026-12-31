@@ -19,6 +19,7 @@ for f in sorted((D / 'renovation').rglob('index.html')):
     t = f.read_text(); assert 'data-api="http' not in t, '預覽版不可連線'
     t = re.sub(r'(href|src)="(/[^"/][^"]*|/)"', lambda m: f'{m[1]}="{ref(m[2], here)}"', t)
     t = re.sub(r'srcset="([^"]+)"', lambda m: 'srcset="' + ', '.join(' '.join([ref(x.split()[0], here)] + x.split()[1:]) for x in m[1].split(', ')) + '"', t)
+    t = re.sub(r'url\((/_astro/[^)]+)\)', lambda m: f'url({ref(m[1], here)})', t)  # 樣式寫在頁面裡，字型網址也要改成相對路徑
     t = t.replace('</head>', '<meta name="rn-static" content="1"><style>#print{display:none!important}</style></head>')  # 預覽環境不支援列印
     t = t.replace(' data-base="/renovation/"', ' data-base="../" data-old="https://simonhc.com/old-house/"')
     if not here: t = t.replace('</title>', '</title><meta name="claude:search" content="Simon 老屋價值再造網站預覽：新竹老屋留、住、租、賣、建五種做法的比較，含前中後對照、案例頁、初步健檢試算、屋主指南與諮詢表單。紙白與墨綠的建築雜誌風格，類似老屋翻新顧問或室內設計公司的多頁網站。">', 1)
@@ -28,7 +29,7 @@ while need - done:
     q, t = (need - done).pop(); done.add((q, t)); s, d = D / q.lstrip('/'), O / t; d.parent.mkdir(exist_ok=True)
     if s.suffix in ('.css', '.js'):
         x = s.read_text(); x = re.sub(r'url\((/_astro/[^)]+)\)', lambda m: (need.add((m[1], 'files/' + posixpath.basename(m[1]))), f'url({posixpath.basename(m[1])})')[1], x)
-        for m in re.findall(r'(?:from|import)\s*"\./([^"]+)"', x): need.add(('/_astro/' + m, 'files/' + m))
+        for m in re.findall(r'(?:from|import)\s*\(?\s*["\'`]\./([^"\'`]+)["\'`]', x): need.add(('/_astro/' + m, 'files/' + m))
         d.write_text(x)
     else: shutil.copy(s, d)
 print(len(list(O.rglob('*.html'))), '頁', len(done), '個檔案')

@@ -1,14 +1,16 @@
 ---
 // 老屋價值再造版型：母品牌導覽＋本站導覽＋頁尾。預覽版一律 noindex。
-import BrandBar from '../components/BrandBar.astro';
+import BrandBar from '../components/BrandBar.astro'; // 只有後台用；前台的品牌入口在頁尾，不搶首頁焦點
 import BrandFooter from '../components/BrandFooter.astro';
-import '../styles/reno.css';
-import '../styles/reno-mod.css';
-import { NAME, url, staging, api, site, talk, caseNav, extraFont } from '../lib/renovation';
+// 樣式直接寫進頁面：手機第一次開不用多等一個檔案
+import c0 from '../styles/reno-font.css?inline'; import c1 from '../styles/reno.css?inline'; import c2 from '../styles/reno-mod.css?inline'; import c3 from '../styles/reno-b6.css?inline';
+import { NAME, url, staging, api, site, talk, caseNav, extraFont, CTA, line } from '../lib/renovation';
+// 首屏標題要用的小字型直接載；其餘兩份等頁面載好再補，不跟主照片搶頻寬（補上前先用系統明體）
+const FF = c0.match(/@font-face\s*\{[^}]*\}/g) || [], later = FF.slice(1).join('') + (extraFont ? `@font-face{font-family:'RN Serif X';src:url(/renovation/photos/${extraFont}) format('woff2');font-weight:600;font-display:swap}` : '');
 interface Props { title: string; description: string; nav?: string; jsonld?: object[]; crumbs?: [string, string][]; admin?: boolean; og?: string; hero?: boolean }
 const { title, description, nav = '', jsonld = [], crumbs = [], admin = false, og = '/renovation/og-1230.jpg', hero = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href, abs = (p: string) => new URL(p, Astro.site).href;
-const NAV = [['projects', '改造案例'], ['services', '五種做法'], ['assessment', '初步健檢'], ['guide', '屋主指南'], ['founder', '關於 Simon']].filter(([k]) => k !== 'projects' || caseNav);
+const NAV = [['projects', '改造案例'], ['services', '五種做法'], ['guide', '屋主指南'], ['founder', '關於 Simon']].filter(([k]) => k !== 'projects' || caseNav);
 const ld = [...jsonld, ...(crumbs.length ? [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['老屋價值再造', url()], ...crumbs].map(([name, u], i) => ({ '@type': 'ListItem', position: i + 1, name, item: abs(u) })) }] : [])];
 const full = `${title}｜${NAME}`;
 ---
@@ -25,23 +27,24 @@ const full = `${title}｜${NAME}`;
   <meta property="og:image" content={abs(og)} /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" /><meta name="theme-color" content="#263D32" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  {extraFont && <style is:inline set:html={`@font-face{font-family:'RN Serif X';src:url(/renovation/photos/${extraFont}) format('woff2');font-weight:600;font-display:swap}`} />}
+  <style is:inline set:html={(FF[0] || '') + c1 + c2 + c3} />
+  <script is:inline define:vars={{ later }}>addEventListener('load', () => { const s = document.createElement('style'); s.textContent = later; document.head.append(s); });</script><noscript><style is:inline set:html={later} /></noscript>
   {ld.map((o) => <script type="application/ld+json" set:html={JSON.stringify(o).replace(/</g, '\\u003c')} />)}
 </head>
 <body class="rn" data-api={api} data-events={site.events ? '1' : '0'}>
   <a class="skip" href="#main">跳到主要內容</a>
-  <div role="region" aria-label="Simon HC 品牌列"><BrandBar />
-  {staging && !admin && <p class="notice">預覽版・尚未公開。標「草稿」的等 Simon 確認，標「待補」「待確認」的等他提供</p>}</div>
+  {(admin || staging) && <div role="region" aria-label="網站狀態">{admin && <BrandBar />}
+  {staging && !admin && <p class="notice">預覽版・尚未公開。標「草稿」的等 Simon 確認，標「待補」「待確認」的等他提供</p>}</div>}
   <header class="hdr"><div class="w hdr-in">
     <a class="brand" href={url()}><b>老屋價值再造</b><span>Simon HC</span></a>
     {!admin && <><button type="button" class="menu" aria-expanded="false" aria-controls="nav">選單</button>
-    <nav id="nav" aria-label="主選單">{NAV.map(([k, n]) => <a href={url(k + '/')} aria-current={nav === k ? 'page' : undefined}>{n}</a>)}<a class="btn sm" href={talk.href} aria-current={nav === 'contact' ? 'page' : undefined} data-ev="consult_click">{talk.label}</a></nav></>}
+    <nav id="nav" aria-label="主選單">{NAV.map(([k, n]) => <a href={url(k + '/')} aria-current={nav === k ? 'page' : undefined}>{n}</a>)}<a href={url('contact/')} aria-current={nav === 'contact' ? 'page' : undefined} data-ev="consult_click">聯絡諮詢</a><a class="btn sm" href={url('assessment/')} aria-current={nav === 'assessment' ? 'page' : undefined} data-ev="cta_check">{CTA.check}</a></nav></>}
   </div></header>
   <main id="main" tabindex="-1">
     {crumbs.length > 0 && <nav class="w crumbs" aria-label="所在位置"><a href={url()}>首頁</a>{crumbs.map(([n, u], i) => i < crumbs.length - 1 ? <a href={u}>{n}</a> : <span aria-current="page">{n}</span>)}</nav>}
     <slot />
   </main>
-  {!admin && nav !== 'assessment' && nav !== 'contact' && <div class={hero ? 'dock off' : 'dock'} role="region" aria-label="快速入口"><a class="btn" href={url('assessment/')}>免費初步健檢</a><a class="btn line" href={talk.href} data-ev="consult_click">{talk.label}</a></div>}
+  {!admin && nav !== 'assessment' && nav !== 'contact' && <div class={hero ? 'dock off' : 'dock'} role="region" aria-label="快速入口"><a class="btn" href={url('assessment/')} data-ev="cta_check">{CTA.check}</a>{!line && caseNav && nav !== 'projects' ? <a class="btn line" href={url('projects/')} data-ev="cta_cases">看改造案例</a> : <a class="btn line" href={talk.href} data-ev={line ? 'line_click' : 'consult_click'}>{talk.label}</a>}</div>}
   {!admin && <footer class="ft"><div class="w">
     <p><b>{NAME}</b>　先評估，再投入。</p>
     <p>本站提供資產活化與翻新策略的評估和協調，不是不動產估價，也不是營造、室內裝修、仲介或租賃服務的契約。這些服務要由具備資格的業者簽約承辦。</p>

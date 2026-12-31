@@ -1,3 +1,5 @@
 ---
+import { cases } from '../../../lib/renovation';
+const F = [['2010', '年', '開始投資房地產，2025 年起全職'], ['250', '間以上', '房屋買賣經手數，不是翻新件數'], ['17', '年', '科技產業專案業務經驗'], ...(cases.length ? [[String(cases.length), '件', '公開的老屋改造案例，附現場照片']] : [])];
 ---
-<section class="facts" aria-label="Simon 的實戰經驗"><dl class="w"><div><dt>2010 年</dt><dd>開始投資房地產，2025 年起全職</dd></div><div><dt>250 間以上</dt><dd>房屋買賣經手數，不是翻新件數</dd></div><div><dt>17 年</dt><dd>科技產業專案業務經驗</dd></div></dl></section>
+<section class="fx" aria-label="Simon 的實戰數據"><dl class="w">{F.map(([n, u, t]) => <div><dt><b>{n}</b>{u}</dt><dd>{t}</dd></div>)}</dl></section>

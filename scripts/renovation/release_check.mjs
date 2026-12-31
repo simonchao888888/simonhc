@@ -13,6 +13,7 @@ const facts = {
   guide: [!!(s.guide_reviewer || X.settings?.reviewer), '核對者已填'], approval: [s.release === 'live', 'release 為 live'],
 };
 const missing = c.flatMap((x) => x.photos).filter((i) => !file(`/renovation/photos/${i.id}-640.webp`));
+for (const [k, g] of Object.entries(s.b6 || {})) if (g.need) console.log(`B6.0 上線阻擋 ${k}：${(k === 'line' ? s.line_id || X?.settings?.line_id : g.done) ? '完成' : g.waived ? `先上線（${g.waived}）` : '還沒完成'}　${g.need}`);
 let bad = missing.length, wait = 0; for (const [k, g] of Object.entries(s.gates)) { const [ok, t] = facts[k], pass = ok && g.ok === true, soft = !pass && !!g.waived && ['hero', 'cases', 'guide'].includes(k); if (soft) wait++; else if (!pass) bad++; console.log(`${pass ? '通過' : soft ? '先上線' : '未過'}  ${k.padEnd(9)}${g.need}\n        檢查：${t} → ${ok ? '是' : '否'}${g.waived && !pass ? `\n        ${g.waived}` : ''}`); }
 if (missing.length) console.log('案例缺圖檔：', missing.map((i) => i.id).join('、'));
 console.log(bad ? `\n尚有 ${bad} 項未過：正式建置不會輸出 /renovation/ 前台頁面。` : `\n可以正式發布${wait ? `；${wait} 項先上線，之後要補` : ''}。`); process.exit(bad ? 1 : 0);

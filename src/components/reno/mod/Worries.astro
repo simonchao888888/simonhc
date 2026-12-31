@@ -1,4 +1,7 @@
 ---
-import Shot from './Shot.astro'; import Slip from './Slip.astro'; import { WORRIES, url, soft } from '../../../lib/renovation'; const { tone } = Astro.props as any;
+// 屋主痛點：左邊一張真實的現場照，右邊四個擔心和對應的做法
+import Shot from './Shot.astro'; import { WORRIES, url, soft, cases, slots, img } from '../../../lib/renovation'; import { altOf } from '../../../lib/reno-case.mjs';
+const { tone } = Astro.props as any, p = !slots['worry-1'] && cases.find((c) => c.slug === 'hsinchu-north-1')?.photos.find((x: any) => x.kind === 'before' && x.room === '浴室');
 ---
-<section class={`sec ${tone}`} id="worries"><div class="w"><div class="hd2"><h2>動工前，屋主最怕的四件事</h2></div><div class="wr swipe" tabindex="0" role="group" aria-label="屋主的四個擔心，可以左右滑動">{WORRIES.map((x, i) => <article><div class={`wr-p${/^iso/.test(x.k) ? ' iso' : ''}`}><Shot slot={`worry-${i + 1}`} k={x.k} sizes="(max-width: 900px) 82vw, 640px" /><Slip v={x.slip} /></div><h3 set:html={`「${soft(x.t)}」`} /><p>{x.d}</p><p><a class="more" href={url(x.u)}>{x.a}</a></p></article>)}</div></div></section>
+<section class={`sec ${tone}`} id="worries"><div class="w pn"><figure>{p ? <img src={img(p, 1280)} srcset={`${img(p, 640)} 640w, ${img(p, 1280)} 1280w`} sizes="(max-width: 900px) 92vw, 520px" width={p.w} height={p.h} alt={altOf(p)} loading="lazy" /> : <Shot slot="worry-1" k="hall-w" sizes="(max-width: 900px) 92vw, 520px" />}{p && <figcaption>拆開天花板才看到的樣子。<a href={url('projects/hsinchu-north-1/')}>看後來怎麼處理</a></figcaption>}</figure>
+  <div><h2>動工前，屋主最怕的四件事</h2>{WORRIES.map((x) => <article><h3 set:html={soft(x.t)} /><p>{x.d}</p><p><a class="more" href={url(x.u)}>{x.a}</a></p></article>)}</div></div></section>

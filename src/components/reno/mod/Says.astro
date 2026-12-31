@@ -1,4 +1,5 @@
 ---
-import { quotes, img } from '../../../lib/renovation'; import { quoteHtml } from '../../../lib/reno-case.mjs'; const { tone } = Astro.props as any, L = quotes.slice(0, 6);
+// 真實客戶見證：只放屋主同意公開的內容。正式版沒有就整段不出現；預覽版留一塊標明「待補」的位置
+import { quotes, img, staging } from '../../../lib/renovation'; import { quoteHtml } from '../../../lib/reno-case.mjs'; const { tone } = Astro.props as any, L = quotes.slice(0, 6);
 ---
-{L.length > 0 && <section class={`sec ${tone}`} id="says"><div class="w"><div class="hd2"><h2>屋主和房客怎麼說</h2></div><div class="says swipe" tabindex="0" role="group" aria-label="屋主的話，可以左右滑動" set:html={L.map((q: any) => quoteHtml(q, img)).join('')} /></div></section>}
+{(L.length > 0 || staging) && <section class={`sec ${tone}`} id="says"><div class="w"><div class="hd2"><h2>屋主和房客怎麼說</h2></div>{L.length ? <div class="says swipe" tabindex="0" role="group" aria-label="屋主的話，可以左右滑動" set:html={L.map((q: any) => quoteHtml(q, img)).join('')} /> : <p class="tbd">待補：真實客戶見證。要有屋主本人同意公開的文字或對話截圖。正式版沒有見證時，這一段不會出現。</p>}</div></section>}

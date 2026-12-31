@@ -10,10 +10,11 @@ import Guide from '../../components/reno/Guide.astro';
 import Article from '../../components/reno/Article.astro';
 import Contact from '../../components/reno/Contact.astro';
 import Privacy from '../../components/reno/Privacy.astro';
+import Keys from '../../components/reno/Keys.astro';
 import Checklist from '../../components/reno/Checklist.astro';
 import { pages, show } from '../../lib/renovation';
 export function getStaticPaths() { return show ? pages().map((p) => ({ params: { slug: p.slug }, props: { page: p.page, data: (p as any).data } })) : []; }
 const { page, data } = Astro.props as any;
-const V = ({ home: Home, projects: Projects, project: Project, services: Services, assessment: Assessment, founder: Founder, guide: Guide, article: Article, contact: Contact, privacy: Privacy, checklist: Checklist } as any)[page];
+const V = ({ home: Home, projects: Projects, project: Project, services: Services, assessment: Assessment, founder: Founder, guide: Guide, article: Article, contact: Contact, privacy: Privacy, checklist: Checklist, keys: Keys } as any)[page];
 ---
 <V d={data} />

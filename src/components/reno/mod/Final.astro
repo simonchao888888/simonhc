@@ -1,4 +1,5 @@
 ---
-import Shot from './Shot.astro'; import { url, talk } from '../../../lib/renovation';
+import Cta from './Cta.astro'; import Shot from './Shot.astro'; import { talk, line, url, slots, cases, img } from '../../../lib/renovation';
+const c = !slots.final && cases.find((x) => x.slug === 'zhubei-3'), p = c?.photos.find((x: any) => x.kind === 'after' && x.room === '客廳' && /沙發區/.test(x.alt));
 ---
-<section class="fin"><Shot slot="final" k="living-night" alt="" sizes="100vw" /><div class="w"><h2>你的老房子，下一步是什麼？</h2><p>先回答 6 題，還是有疑問，再跟我們說。</p><div class="acts"><a class="btn pale" href={url('assessment/')}>免費初步健檢</a><a class="btn ghost" href={talk.href} data-ev="consult_click">{talk.label}</a></div></div></section>
+<section class="fin">{p ? <img src={img(p, 1280)} srcset={`${img(p, 640)} 640w, ${img(p, 1280)} 1280w`} sizes="100vw" width={p.w} height={p.h} alt="" loading="lazy" /> : <Shot slot="final" k="living-night" alt="" sizes="100vw" />}<div class="w"><h2>你的老房子，下一步是什麼？</h2><p>先做健檢。還有疑問，再跟我們說。</p><Cta dark second={false} /><p class="tk"><a href={talk.href} data-ev={line ? 'line_click' : 'consult_click'}>{line ? talk.label : '直接說說你的房子'}</a>{line && <a href={url('contact/')} data-ev="consult_click">不用 LINE，填諮詢表單</a>}</p></div></section>

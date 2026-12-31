@@ -39,14 +39,14 @@ export function caseNums(c) {
 }
 
 const BIG = '(max-width: 1320px) 100vw, 1240px';
-export function pic(p, img, { sizes = BIG, eager = false } = {}) {
+export function pic(p, img, { sizes = BIG, eager = false, high = eager } = {}) {
   const w = [640, 1280, 1600].filter((x, i) => !i || x <= p.w * 1.25), one = img.single;
-  return `<img src="${esc(img(p, w[Math.min(1, w.length - 1)]))}"${one ? '' : ` srcset="${w.map((x) => `${esc(img(p, x))} ${x}w`).join(', ')}" sizes="${sizes}"`} width="${p.w}" height="${p.h}" alt="${esc(altOf(p))}" loading="${eager ? 'eager' : 'lazy'}"${eager ? ' fetchpriority="high"' : ''} decoding="${eager ? 'sync' : 'async'}">`;
+  return `<img src="${esc(img(p, w[Math.min(1, w.length - 1)]))}"${one ? '' : ` srcset="${w.map((x) => `${esc(img(p, x))} ${x}w`).join(', ')}" sizes="${sizes}"`} width="${p.w}" height="${p.h}" alt="${esc(altOf(p))}" loading="${eager ? 'eager' : 'lazy'}"${high ? ' fetchpriority="high"' : ''} decoding="${eager ? 'sync' : 'async'}">`;
 }
 /** 前後對照：同角度可以拖曳，不同角度就並排。拖曳行為在 scripts/reno/compare.js */
 export function compare(pair, img, o = {}) {
   if (pair.split) return `<div class="ab">${['before', 'after'].map((k) => figure(pair[k], img, { ...o, sizes: '(max-width: 700px) 100vw, 610px' })).join('')}</div>`;
-  return `<div class="cmp" style="--p:50%"><div class="cmp-a">${pic(pair.after, img, o)}</div><div class="cmp-b">${pic(pair.before, img, o)}</div><span class="cmp-l${pair.before.kind === 'during' ? ' mid' : ''}" aria-hidden="true">${KIND[pair.before.kind]}</span><span class="cmp-r" aria-hidden="true">完工後</span><i aria-hidden="true"></i><input type="range" min="0" max="100" value="50" aria-label="${esc(pair.room)}：拖曳比較${pair.before.kind === 'during' ? '施工中和完工後' : '改造前後'}" data-l="${KIND[pair.before.kind]}" aria-valuetext="顯示${KIND[pair.before.kind]} 50%"></div>`;
+  return `<div class="cmp" style="--p:50%"><div class="cmp-a">${pic(pair.after, img, o)}</div><div class="cmp-b">${pic(pair.before, img, { ...o, high: false })}</div><span class="cmp-l${pair.before.kind === 'during' ? ' mid' : ''}" aria-hidden="true">${KIND[pair.before.kind]}</span><span class="cmp-r" aria-hidden="true">完工後</span><i aria-hidden="true"></i><input type="range" min="0" max="100" value="50" aria-label="${esc(pair.room)}：拖曳比較${pair.before.kind === 'during' ? '施工中和完工後' : '改造前後'}" data-l="${KIND[pair.before.kind]}" aria-valuetext="顯示${KIND[pair.before.kind]} 50%"></div>`;
 }
 export function figure(p, img, o = {}) {
   const tag = `<b class="k k-${p.kind}">${KIND[p.kind]}</b>`;
@@ -72,18 +72,20 @@ export function caseHtml(c, { img, quotes = [], cta = '', more = '' }) {
   const res = [['改造前月租', has(c.rent_before) && `${num(c.rent_before)} 元`], ['改造後月租', has(c.rent_after) && `${num(c.rent_after)} 元`], ['成交價', has(c.sale_price) && `${num(c.sale_price)} 萬元`]].filter((x) => x[1]);
   // 每個空間：有另一組前後照就先放對照，其他照片依前、中、後排成一列
   const R = rooms(c).map((r) => { const same = m && r.room === m.room, pair = !same && r.before.length && r.after.length ? { room: r.room, before: r.before[0], after: r.after[0], split: r.split } : !same && !r.split && !r.before.length && r.during.length && r.after.length ? { room: r.room, before: r.during[0], after: r.after[0], split: false } : null, used = same ? m : pair; return { room: r.room, pair, rest: [...r.before, ...r.during, ...r.after].filter((p) => !used || (p !== used.before && p !== used.after)) }; }).filter((r) => r.pair || r.rest.length);
+  // 一致的資料結構：每件案例都是同樣的欄位；沒有核對過的集中寫成一句，不填 0、不猜
+  const gap = [[c.building_type, '房屋類型'], [has(c.age_at_renovation), '屋齡'], [has(c.area_ping), '坪數'], [c.renovated_to || has(c.days), '工期'], [cost.length || costOf(c), '工程費用'], [has(c.rent_before) || has(c.rent_after) || has(c.sale_price), '租金或成交結果'], [c.project_role, '自有投資或客戶委託']].filter((x) => !x[0]).map((x) => x[1]);
   const kv = (L) => `<dl class="kv">${L.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`;
   const money = (cost.length || costOf(c)) ? `<h2>花了多少</h2>${cost.length ? `<table class="tb"><thead><tr><th scope="col">工項</th><th scope="col">金額（元）</th></tr></thead><tbody>${cost.map((q) => `<tr><td>${esc(q.item)}</td><td>${num(q.amount)}</td></tr>`).join('')}<tr class="sum"><td>列出項目合計</td><td>${num(sum)}</td></tr></tbody></table>` : `<p class="cs-sum">${num(costOf(c))} 萬元</p>`}${c.cost_note ? `<p class="fine">${esc(c.cost_note)}</p>` : ''}` : '';
   const result = res.length || c.outcome ? `<h2>結果</h2>${res.length ? kv(res) : ''}${c.outcome ? text(c.outcome) : ''}${res.length ? `<p class="fine">${c.result_date ? `資料日期：${ym(c.result_date)}。` : ''}${c.result_basis ? `算法：${esc(c.result_basis)}。` : ''}單一案例的結果，不代表其他房子也會一樣。</p>` : ''}` : '';
   const work = c.works?.length || c.work_scope ? `<h2>做了什麼</h2>${c.works?.length ? `<ul class="wk">${c.works.map((w) => `<li>${esc(w)}</li>`).join('')}</ul>` : ''}${c.work_scope ? text(c.work_scope, true) : ''}` : '';
-  const why = para('原本的狀況', c.problem) + para('為什麼這樣做', c.decision), left = why || work, right = [why && work, money, result].filter(Boolean).map(blk).join('');
+  const why = para('原本的狀況', c.problem) + para('改造策略', c.decision), left = why || work, right = [why && work, money, result].filter(Boolean).map(blk).join('');
   return `<header class="ph w"><p class="cs-tag">${[c.category, c.district, c.building_type, c.project_role].filter(Boolean).map((t) => `<span>${esc(t)}</span>`).join('')}</p><h1>${soft(c.title)}</h1><p class="lead">${esc(c.goal)}</p></header>`
-    + (m ? `<div class="w${m.split ? ' cs-m' : ''}">${compare(m, img, { eager: true })}</div>` : '')
+    + (m ? `<div class="w${m.split ? ' cs-m' : ''}">${compare(m, img, { eager: true, sizes: '(max-width: 900px) 82vw, 1240px' })}</div>` : '')
     + (nums.length ? `<dl class="w nums">${nums.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>` : '')
-    + `<div class="w duo top sec0"><div>${left}</div>${facts.length ? `<aside class="box"><h2>基本資料</h2>${kv(facts)}</aside>` : ''}</div>`
+    + `<div class="w duo top sec0"><div>${left}</div>${facts.length ? `<aside class="box"><h2>基本資料</h2>${kv(facts)}${gap.length ? `<p class="fine gap">${gap.join('、')}還沒有核對，所以先不寫。</p>` : ''}</aside>` : ''}</div>`
     + (R.length ? `<section class="sec sand cs-r"><div class="w"><h2>一個空間一個空間看</h2>${R.map((r) => `<section class="cs-rm"><h3>${esc(r.room)}</h3><div>${r.pair ? compare(r.pair, img) : ''}${r.rest.length ? `<div class="strip" tabindex="0" role="group" aria-label="${esc(r.room)}的照片">${r.rest.map((p) => figure(p, img)).join('')}</div>` : ''}</div></section>`).join('')}</div></section>` : '')
     + (right ? `<section class="sec w cs-d">${right}</section>` : '')
-    + (c.notes ? `<section class="w cs-n"><h2>Simon 的提醒</h2>${text(c.notes)}</section>` : '')
+    + (c.notes ? `<section class="w cs-n"><h2>Simon 的投資觀點</h2>${text(c.notes)}</section>` : '')
     + (quotes.length ? `<section class="sec w"><h2>屋主的話</h2><div class="says">${quotes.map((q) => quoteHtml(q, img)).join('')}</div></section>` : '')
     + (c.video_url ? `<p class="w cs-v"><a class="btn line" href="${esc(c.video_url)}" rel="noopener">看這間房子的影片</a></p>` : '') + cta + more;
 }

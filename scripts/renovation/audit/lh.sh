@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# B6.0 驗收：Lighthouse。lh.sh <輸出資料夾> 名稱=網址 …（手機與桌機各跑 3 次，summary.json 取中位數）
+set -u; O=$1; shift; mkdir -p "$O"
+for x in "$@"; do n=${x%%=*}; u=${x#*=}; for f in mobile desktop; do for i in 1 2 3; do P=(); [ $f = desktop ] && P=(--preset=desktop)
+  npx --yes lighthouse@12 "$u" "${P[@]}" --quiet --chrome-flags="--headless=new --no-sandbox" --output=json --output=html --output-path="$O/$n-$f-$i" || echo "失敗 $n $f $i"; done; done; done
+node -e '
+const fs=require("fs"),O=process.argv[1],G={};for(const f of fs.readdirSync(O).filter(f=>f.endsWith(".report.json"))){const r=JSON.parse(fs.readFileSync(O+"/"+f)),k=f.replace(/-\d\.report\.json$/,"");(G[k]??=[]).push({...Object.fromEntries(Object.entries(r.categories).map(([a,c])=>[a,Math.round(c.score*100)])),LCP:Math.round(r.audits["largest-contentful-paint"].numericValue),CLS:r.audits["cumulative-layout-shift"].numericValue,TBT:Math.round(r.audits["total-blocking-time"].numericValue),FCP:Math.round(r.audits["first-contentful-paint"].numericValue),KB:Math.round(r.audits["total-byte-weight"].numericValue/1024),扣分:Object.values(r.audits).filter(a=>a.score!==null&&a.score<0.9&&["binary","numeric","metricSavings"].includes(a.scoreDisplayMode)).map(a=>a.id),ver:r.lighthouseVersion,ua:r.environment.hostUserAgent})}
+const S={};for(const[k,L]of Object.entries(G)){L.sort((a,b)=>a.performance-b.performance);S[k]={中位數:L[Math.floor(L.length/2)],各次效能:L.map(x=>x.performance)}}fs.writeFileSync(O+"/summary.json",JSON.stringify(S,null,1));for(const[k,v]of Object.entries(S)){const{扣分,ua,ver,...m}=v.中位數;console.log(k,JSON.stringify(m),v.各次效能.join("/"),扣分.join(","))}' "$O"

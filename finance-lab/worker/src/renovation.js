@@ -14,7 +14,7 @@ export const STATUSES = ['新名單', '已聯絡', '已篩選', '場勘', '方�
 const CLOSED = ['不適合', '結案'];
 /** 狀態第一次進入某階段時，記一次漏斗事件（只記日期與來源分類） */
 const STAGE_EVENT = { 已篩選: 'lead_qualified', 場勘: 'site_visit', 方案: 'proposal', 合作: 'contract' };
-export const EVENTS = ['view_project', 'assessment_start', 'assessment_complete', 'consult_click'];
+export const EVENTS = ['view_project', 'assessment_start', 'assessment_complete', 'consult_click', 'cta_check', 'cta_cases', 'line_click', 'report_save', 'guide_pdf'];
 export const DISTRICTS = ['新竹市東區', '新竹市北區', '新竹市香山區', '竹北市', '竹東鎮', '新埔鎮', '關西鎮', '湖口鄉', '新豐鄉', '芎林鄉', '橫山鄉', '北埔鄉', '寶山鄉', '峨眉鄉', '尖石鄉', '五峰鄉', '其他縣市（個案評估）'];
 export const TYPES = ['公寓（無電梯）', '透天厝', '電梯大樓／華廈', '店面', '其他'];
 export const CONDITIONS = ['空著沒用', '自己住', '出租中', '有漏水或壁癌', '還不清楚'];

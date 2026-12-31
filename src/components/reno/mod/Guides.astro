@@ -1,4 +1,6 @@
 ---
-import Shot from './Shot.astro'; import CheckCard from '../CheckCard.astro'; import { GUIDES, GUIDEPIC, url, soft } from '../../../lib/renovation'; const { tone } = Astro.props as any;
+// 免費指南：七個關鍵（圖解和 PDF）放大，其他指南排成清單
+import { GUIDES, KEYS, url, soft } from '../../../lib/renovation'; import KeyArt from '../KeyArt.astro'; const { tone } = Astro.props as any;
 ---
-<section class={`sec ${tone}`} id="guides"><div class="w gd"><CheckCard /><div><h2>屋主指南</h2><ul class="gl">{GUIDES.map((g) => <li><a href={url(`guide/${g.slug}/`)}><span class="gl-p"><Shot k={GUIDEPIC[g.slug]} alt="" tag={false} sizes="120px" /></span><span><b set:html={soft(g.title)} /><i>{g.lead}</i></span></a></li>)}</ul><p class="fine">小圖都是 3D 示意。</p></div></div></section>
+<section class={`sec ${tone}`} id="guides"><div class="w gx"><div class="gx-k"><h2>老屋翻新前必懂的 7 個關鍵</h2><p>原創圖解，看完再找人報價。不用留資料。</p><ol>{KEYS.map((k, i) => <li><KeyArt n={i} /><span>{k.t}</span></li>)}</ol><div class="acts"><a class="btn" href={url('guide/seven-keys/')}>看完整圖解</a><a class="btn line" href="/renovation/seven-keys.pdf" download data-ev="guide_pdf">下載 PDF</a></div></div>
+  <div class="gx-l"><h3>再往下看</h3><ul>{GUIDES.map((g) => <li><a href={url(`guide/${g.slug}/`)}><b set:html={soft(g.title)} /></a></li>)}<li><a href={url('guide/checklist/')}><b>動工前檢查表，20 件事</b></a></li></ul></div></div></section>
