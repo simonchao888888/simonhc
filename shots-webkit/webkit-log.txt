@@ -1,0 +1,90 @@
+PASS  B01  1440×900 首屏：標題、搜尋、可操作的地圖都在畫面內  — {"h1":46,"地圖":[286,842],"高":556}
+PASS  B01  頁首 64–72px、主要導覽 4–6 項、地圖至少占工作台一半寬  — {"頁首":69,"導覽":5,"地圖占比":0.63,"左欄":244,"右欄":256}
+PASS  G03  第一次造訪：圓圈大小照收錄筆數（面積比例）  — {"新北市":40,"台中市":31,"台東縣":8}
+PASS  B02  品牌一致：首頁  — rgb(23, 95, 81)
+PASS  B02  品牌一致：map/  — rgb(23, 95, 81)
+PASS  B02  品牌一致：statistics/  — rgb(23, 95, 81)
+PASS  B02  品牌一致：legal/  — rgb(23, 95, 81)
+PASS  B02  品牌一致：events/  — rgb(23, 95, 81)
+PASS  B02  品牌一致：city/hsinchu-city/  — rgb(23, 95, 81)
+PASS  D02  首頁四項數據等於資料檔  — [4958,310,4318,6]
+PASS  D01  頁面版本等於 manifest  — 5e1fed3859dd
+PASS  D01  地圖工作台：22 縣市加總等於全台、368 行政區都在  — [[5268,4318,310],[5268,4318,310],22,368]
+PASS  D01  精簡索引還原後和 index.json 相同  — 5268
+PASS  G02  點地圖上的縣市：網址、列表、行政區界、摘要一起更新  — {"q":"?city=new-taipei","n":"新北市","v":"1,182筆","li":29,"tn":29,"lab":24,"path":"全台灣›新北市"}
+PASS  G02  點列表的行政區：地圖框選、摘要與最近紀錄更新  — {"q":"?city=new-taipei&district=65000010","n":"新北市板橋區","v":"116筆","hl":865,"rec":2,"href":"./events/?city=new-taipei&district=65000010"}
+PASS  G02  縣市 → 行政區 → 事件 → 來源走得通  — {"u":"/risk-map-preview/event/tw-2026-11-banqiao-xiangshe1-fall/","src":2}
+PASS  S02  上一頁回來保留縣市與行政區  — ["?city=new-taipei&district=65000010","新北市板橋區"]
+PASS  A01  鍵盤 Esc 逐層回到全台灣  — ["?city=new-taipei","",22]
+PASS  G04  紀錄類型切換：res  — ["4,318筆","508"]
+PASS  G04  紀錄類型切換：dis  — ["310戶","77"]
+PASS  G04  紀錄類型切換：all  — ["5,268筆","592"]
+PASS  G03  22 縣市都在列表；本島與澎湖在主圖，金門、連江用標明比例不同的小圖  — ["金門12 另圖・比例不同","連江1 另圖・比例不同"]
+PASS  G03  點離島小圖會移到金門並載入鄉鎮界  — ["金門縣",6]
+PASS  A01  鍵盤：從略過連結一路按 Tab 到頁尾，每一站都看得到焦點框  — {"站數":81,"有問題":[]}
+PASS  A01  鍵盤：方向鍵平移、加號放大地圖  — [809.65,958.73,0.47,0.7]
+PASS  A01  鍵盤：列表是地圖的替代操作，Enter 選縣市  — ["新竹縣",13]
+PASS  S01  臺北市＝台北市  — 縣市 台北市 580 筆
+PASS  S01  行政區：東區列出同名的四個市  — ["行政區 台南市東區 29 筆","行政區 台中市東區 24 筆","行政區 嘉義市東區 14 筆","行政區 新竹市東區 12 筆","路段 嘉義市東區吳鳳南路 2 筆"]
+PASS  S01  路段：有建議與筆數  — 路段 台北市中山區林森北路 13 筆
+PASS  S01  查無資料：說明沒有收錄，不說沒有發生  — 資料庫沒有收錄「不存在的路名甲乙丙」。 可能是寫法不同，或這條路目前沒有紀錄；不代表沒有發生過事故。可以改查所在的行政區。
+PASS  S01  有涵蓋但 0 筆，和沒有收錄分開  — 行政區 台東縣綠島鄉 目前 0 筆
+PASS  S01  空白送出不會跳頁
+PASS  S01  鍵盤選建議：直接在地圖打開  — ["sg8-0","?city=hsinchu-city&district=10018010","新竹市東區"]
+PASS  S02  門牌與樓層不會進到網址  — ["?q=民權路","12 筆符合條件","「民權路」\n移除條件\n已略過門牌與樓層，本站只查到路段。"]
+PASS  S02  篩選條件重新整理後還在，筆數和資料檔相同  — [24,"24 筆符合條件第 1／2 頁","?city=kaohsiung&type=fire&y0=2018&y1=2020&src=incident","kaohsiung"]
+PASS  G02  事件列展開：摘要、來源、最後查證  — 最後查證 2026-12-23・公開位置到路段
+PASS  P02  舊的單筆連結 ?id= 仍可用  — [1,true]
+PASS  P02  V1 的 #f- 舊連結會轉到歷史事件  — risk-map-preview/events/?id=nfa-H22A01A1
+PASS  G01  街道底圖真的載入：圖磚 200、出處標示、圖例  — {"圖磚":8,"失敗":0,"attr":"統計：凶宅研究所整理 | 行政區界 © 內政部國土測繪中心 | OpenFreeMap © OpenMapTiles 資料：OpenStreetMap"}
+PASS  G01  街道底圖：map-county  — {"gl":true,"dark":false,"attr":"統計：凶宅研究所整理 | 行政區界 © 內政部國土測繪中心 | OpenFreeMap © OpenMapTiles 資料：OpenStreetMap","note":""}
+PASS  G01  街道底圖：map-street  — {"gl":true,"dark":false,"attr":"統計：凶宅研究所整理 | 行政區界 © 內政部國土測繪中心 | OpenFreeMap © OpenMapTiles 資料：OpenStreetMap","note":"","lg":"街道層級只供對照位置 地圖上沒有事故點位；公開資料最細到路段"}
+PASS  G01  街道底圖：map-street16  — {"gl":true,"dark":false,"attr":"統計：凶宅研究所整理 | 行政區界 © 內政部國土測繪中心 | OpenFreeMap © OpenMapTiles 資料：OpenStreetMap","note":"","lg":"街道層級只供對照位置 地圖上沒有事故點位；公開資料最細到路段"}
+PASS  G01  街道底圖：map-dark  — {"gl":true,"dark":true,"attr":"統計：凶宅研究所整理 | 行政區界 © 內政部國土測繪中心 | OpenFreeMap © OpenMapTiles 資料：OpenStreetMap","note":"","legend":"rgb(184, 230, 217)"}
+PASS  G01  街道底圖：map-nlsc  — {"gl":true,"dark":false,"attr":"統計：凶宅研究所整理 | 行政區界 © 內政部國土測繪中心 | 底圖 © 內政部國土測繪中心（臺灣通用電子地圖）","note":""}
+PASS  G04  分色單位切到 368 鄉鎮市區  — [368,6,"?base=none&layer=district&v=120.6885%2C23.6092%2C7.13"]
+PASS  G04  年份時間軸：只算那一年的事故  — ["2024 年","332件","?t=2024&base=none&v=120.6885%2C23.6092%2C7.13"]
+PASS  G04  拖到 2016 年：地圖與摘要跟著變  — ["2016 年","273件"]
+PASS  G04  2.5D：高度是收錄筆數並註明不代表危險  — {"gl":true,"q":"?base=none&h=1&v=120.6885%2C23.6092%2C7.13","lg":"顏色深淺＝縣市收錄筆數 0 1–69 70–103 104–141 142–456 457+ 高度也是收錄筆數（最高 1,182），不代表危險程度"}
+PASS  G04  關掉 2.5D 回到行政區分色
+PASS  G04  篩選：地圖、摘要、網址一致  — [410,"410件","2","?type=homicide&y0=2020&base=none&v=120.6885%2C23.6092%2C7.13"]
+PASS  G02  紀錄清單 → 事件摘要與來源  — 新竹縣竹東鎮
+PASS  P02  V7 的地圖分享連結參數照樣有效  — ["547件",368]
+PASS  G05  沒有 WebGL：說明原因，搜尋、行政區地圖與紀錄照常  — ["這個瀏覽器不支援街道底圖，已改用行政區分色。 重試","花蓮縣",13,3]
+PASS  G05  紀錄索引讀不到：件數與行政區地圖仍可看，並說明  — ["5,268筆","紀錄清單載入失敗，縣市與行政區的件數仍可查看。\n重試","714筆",29]
+PASS  G05  沒有 JavaScript：地圖、縣市列表（連到縣市頁）與數字都在  — [22,22,"5,268筆","city/taipei/"]
+PASS  M01  360px：沒有橫向捲動、地圖 360–440px 且首屏看得到、面板先收合、沒有固定列占畫面、觸控目標夠大  — {"sheet":68,"sw":360,"iw":360,"top":319.046875,"h":414,"vis":414,"fixed":0,"small":[]}
+PASS  M01  360px：底部面板拉起、選縣市、收合  — [{"e":"true","h":404,"n":22},["?city=taichung","台中市","false"]]
+PASS  M01  360px：完整地圖滿版、沒有多餘捲動  — {"sw":true,"h":568,"sb":0}
+PASS  M01  360px：表格裡的短詞沒有被擠成直排  — []
+PASS  M01  390px：沒有橫向捲動、地圖 360–440px 且首屏看得到、面板先收合、沒有固定列占畫面、觸控目標夠大  — {"sheet":68,"sw":390,"iw":390,"top":324.53125,"h":440,"vis":440,"fixed":0,"small":[]}
+PASS  M01  390px：底部面板拉起、選縣市、收合  — [{"e":"true","h":430,"n":22},["?city=taichung","台中市","false"]]
+PASS  M01  390px：完整地圖滿版、沒有多餘捲動  — {"sw":true,"h":672,"sb":0}
+PASS  M01  390px：表格裡的短詞沒有被擠成直排  — []
+PASS  M01  430px：沒有橫向捲動、地圖 360–440px 且首屏看得到、面板先收合、沒有固定列占畫面、觸控目標夠大  — {"sheet":68,"sw":430,"iw":430,"top":326.046875,"h":440,"vis":440,"fixed":0,"small":[]}
+PASS  M01  430px：底部面板拉起、選縣市、收合  — [{"e":"true","h":430,"n":22},["?city=taichung","台中市","false"]]
+PASS  M01  430px：完整地圖滿版、沒有多餘捲動  — {"sw":true,"h":672,"sb":0}
+PASS  M01  430px：表格裡的短詞沒有被擠成直排  — []
+PASS  G02  手機打開分享連結：?city=new-taipei&district=65000010  — {"n":"新北市板橋區","see":true,"sc":0,"k":9.29,"in":true}
+PASS  G02  手機打開分享連結：map/?base=none&city=new-taipei&district=65000010  — {"n":"新北市板橋區","see":true,"sc":0,"k":10.43,"in":true}
+PASS  G02  手機打開分享連結：map/?city=new-taipei&district=65000010  — {"n":"新北市板橋區","see":true,"sc":0,"k":10.43,"in":true}
+PASS  G02  手機打開分享連結：map/?base=none&city=new-taipei  — {"n":"新北市","see":true,"sc":0,"k":1.49,"in":true}
+PASS  M02  手機長表不用框裡再捲：先列幾筆，按「顯示更多」往下展開  — [["city/new-taipei/",0,[12,29,false],0],["disclosures/",0,[12,42,true],0],["updates/",0,[5,15,true],0],["statistics/",0,null,0]]
+SKIP  M02  真實觸控手勢  — webkit 的自動化介面送不出多點觸控，見報告的模擬器測試
+PASS  D02  統計預設只算事故（件），第一屏的表格只有 20 列  — {"s":"目前圖表：事故紀錄，4,958 件。交易揭露只有交易日期、單位是戶，沒有混在一起。","f":"4,958","tabs":4,"tr":20}
+PASS  D02  切到交易揭露：單位變成戶  — ["310","戶"]
+PASS  D01  統計頁重算結果和 aggregates.json 完全相同  — [true,true,true,true,true,true,true]
+PASS  D02  368 區表格可以搜尋  — ["新竹縣 竹北市 25 3 19 3 11"]
+PASS  G04  統計頁籤 t-trend：真的切換並畫出圖  — {"svg":true,"h":"#t-trend","p":1}
+PASS  G04  統計頁籤 t-res：真的切換並畫出圖  — {"svg":true,"h":"#t-res","p":1}
+PASS  G04  統計頁籤 t-quality：真的切換並畫出圖  — {"svg":true,"h":"#t-quality","p":1}
+PASS  L01  6 件都有官方原文、審級、確定狀態與研究初稿標示  — {"n":6,"d":true,"o":true,"f":6}
+PASS  L01  依爭點篩選，條件寫進網址  — [3,"?topic=%E6%90%8D%E5%AE%B3%E8%B3%A0%E5%84%9F"]
+PASS  L01  關鍵字搜尋爭點  — 1
+PASS  L01  主張與法院認定分區  — ["當事人怎麼主張","法院認定的事實"]
+PASS  G04  深色：頁面、面板、地圖海面一起換  — ["rgb(16, 37, 34)","rgb(25, 49, 45)","rgb(24, 59, 58)"]
+PASS  G04  主題切換會記住  — ["light","rgb(245, 246, 242)"]
+PASS  B02  「更多」選單可開、Esc 可關  — 10
+PASS  E00  所有頁面沒有 JavaScript 錯誤  — []
+
+webkit：87 PASS、0 FAIL、1 SKIP
