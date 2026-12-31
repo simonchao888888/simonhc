@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-31T13:01:07+08:00",
+ "updated_at": "2026-12-31T17:01:11+08:00",
  "events": {
   "8fae97a2f64f": {
    "theme": "policy",
@@ -15,6 +15,24 @@
     "po-fed-1937"
    ],
    "top_score": 93.2,
+   "fallback": null
+  },
+  "67f8470f5b86": {
+   "theme": "banking",
+   "institution": "cbc",
+   "country": "TW",
+   "confidence": 0.57,
+   "method": "rules",
+   "candidates": [
+    "po-cbc-trees",
+    "po-cbc-buildings",
+    "po-cbc-tower",
+    "po-cbc-front",
+    "po-cbc-pair",
+    "v9-bank-counter",
+    "v9-bank-branch-street"
+   ],
+   "top_score": 91.5,
    "fallback": null
   },
   "6ac3cae1d9c6": {

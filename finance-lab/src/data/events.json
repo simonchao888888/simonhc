@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-31T15:40:12+08:00",
+ "updated_at": "2026-12-31T17:01:11+08:00",
  "items": [
   {
    "id": "8fae97a2f64f",
@@ -24,6 +24,46 @@
    "score": 59.0,
    "method": "rule",
    "content_hash": "d8de151c2fb8f6ff",
+   "verification": {
+    "rules": [
+     "✓ 來源連結有效且可讀取",
+     "✓ 發布日期 2026-12-31"
+    ],
+    "facts": [
+     "— 未做 AI 萃取：只發布官方標題與原文連結，沒有需要查證的摘要"
+    ]
+   },
+   "tier": "green",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-12-31",
+    "— 未做 AI 萃取：只發布官方標題與原文連結，沒有需要查證的摘要"
+   ],
+   "newsletter_candidate": false
+  },
+  {
+   "id": "67f8470f5b86",
+   "url": "https://www.cbc.gov.tw/tw/cp-302-198501-7f358-1.html",
+   "url_key": "https://www.cbc.gov.tw/tw/cp-302-198501-7f358-1.html",
+   "title": "115年11月銀行衍生性金融商品交易量統計",
+   "institution": "中央銀行",
+   "country": "TW",
+   "topic": "cbc",
+   "source_id": "cbc_press",
+   "published": "2026-12-31T00:00:00+08:00",
+   "collected_at": "2026-12-31T17:01:02+08:00",
+   "extract": null,
+   "official_summary": null,
+   "scores": {
+    "financing": 30,
+    "taiwan": 95,
+    "credibility": 100,
+    "education": 40,
+    "timeliness": 100
+   },
+   "score": 65.2,
+   "method": "rule",
+   "content_hash": "533fa80cf801f201",
    "verification": {
     "rules": [
      "✓ 來源連結有效且可讀取",
