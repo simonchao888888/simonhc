@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# 業主核准後才執行：把正式站（public/risk-map/）換成 V8。執行前請先讀 docs/V8_REPORT.md。
-# 寫入 site/PRODUCTION_EDITION（v8）之後，每日排程照舊執行 python3 site/build_site.py 也會建置 V8。
-# 實價登錄備註預設只公開到路段；業主若決定維持門牌，改成 REGISTRY=address bash site/v8/switch_to_production.sh（選擇會記在 site/REGISTRY_PRECISION）。
+# 建置正式站 V8（public/risk-map/）。業主 2026-12-31 核准換版；說明與退回方式在 docs/V8_REPORT.md。
+# site/PRODUCTION_EDITION 是 v8，每日排程照舊執行 python3 site/build_site.py，就會呼叫這支腳本。
+# 實價登錄備註只公開到路段；業主若要改回門牌，用 REGISTRY=address bash site/v8/switch_to_production.sh（選擇會記在 site/REGISTRY_PRECISION）。
 # 這支腳本只在本機建置，不會自動推送。回復成 V7：echo v7 > site/PRODUCTION_EDITION && python3 site/build_site.py（或 git revert 切換的 commit）。
 set -euo pipefail
 cd "$(dirname "$0")/../.."

@@ -1,16 +1,16 @@
 # 凶宅研究所 V8.0：交付報告（2026-12-31）
 
-依業主 2026-12-30 的「V8.0｜Map-first 精品級 UI 落地工程」規格改版。**只上預覽站，正式站仍是 V7。**
+依業主 2026-12-30 的「V8.0｜Map-first 精品級 UI 落地工程」規格改版。先上預覽站，**業主 2026-12-31 在對話中同意後，正式站已換成 V8**，實價登錄只顯示到路段。
 
-- 預覽站：https://simonhc.com/risk-map-preview/ （noindex）
-- 正式站：https://simonhc.com/risk-map/ （這次沒有動）
-- 換正式站：業主明確同意後才執行 `bash site/v8/switch_to_production.sh`
+- 正式站：https://simonhc.com/risk-map/
+- 預覽站：https://simonhc.com/risk-map-preview/ （noindex，之後的修正可以先放這裡看）
+- 退回 V7：見最後的「回復方式」
 
 ## 現況稽核（改版前）
 | 項目 | 結果 |
 |---|---|
 | 已完成（沿用） | 五種地圖模式、368 行政區、統計四頁籤與 CSV、6 件裁判、國土測繪中心界線、OpenFreeMap 街道底圖 |
-| 要修（已修） | 正式站的頁面與資料檔不是同一批：頁面寫 5,268 筆（04ed3f38ad07），地圖與列表讀到 5,264 筆（e8aaaf86b59e）。原因是建置測試會覆寫正式站的資料檔。測試已改寫到暫存資料夾，並新增 `site/release_check.py`，不同批就算測試失敗。正式站的檔案會在下一次每日更新時一併修正 |
+| 要修（已修） | 正式站的頁面與資料檔不是同一批：頁面寫 5,268 筆（04ed3f38ad07），地圖與列表讀到 5,264 筆（e8aaaf86b59e）。原因是建置測試會覆寫正式站的資料檔。測試已改寫到暫存資料夾，並新增 `site/release_check.py`，不同批就算測試失敗。2026-12-31 換版後，正式站的頁面與資料檔都是 5e1fed3859dd |
 | 要修（已修） | 首頁 4,788px 高、地圖不在首屏主位；手機首頁 10,223px、底部固定列占畫面 |
 | 已查明 | 規格提到統計頁另有版本 3c22a7772886：那是 12 月 30 日 10:09 那一批頁面的版本，14:10 每日更新後全站都變成 04ed3f38ad07。抓到舊版是擷取時間或快取的差別，不是統計算錯 |
 
@@ -21,7 +21,7 @@
 - **統計**：圖表預設只算事故（件），交易揭露（戶）與裁判（件）分開。368 區表格可搜尋、分頁。兩張名稱相近、數字不同的圖改了名稱與定義。
 - **事件與司法**：事件先列位置、類型與查證等級，展開才讀摘要與來源。司法可依爭點、法院、年份查，當事人主張與法院認定分區，維持「研究初稿」標示，6 件內容沒有改寫。
 - **隱私（最小揭露）**：
-  - 實價登錄備註只公開到路段與月份，頁面、JSON、CSV 都沒有門牌、樓層與總價，備註裡的地址與金額以 ○ 代替。紀錄編號仍含原始登錄編號（見「需要業主決定」第 3 項）。
+  - 實價登錄備註只公開到路段與月份，頁面、JSON、CSV 都沒有門牌、樓層與總價，備註裡的地址與金額以 ○ 代替。紀錄編號仍含原始登錄編號（見「需要業主決定」第 1 項）。
   - 更正與作業紀錄只公開改了哪些欄位；「資料限制」拿掉搜尋次數等工作筆記；新聞來源標題一律改成中性寫法（媒體：地點＋類型）。
   - 搜尋輸入門牌或樓層，在瀏覽器裡就拿掉，不會進到網址。
   - 14 筆新聞事件的摘要或來源標題寫到樓層，已拿掉。撤下或併入別筆的紀錄留說明頁，避免快取繼續送出舊內容。
@@ -40,7 +40,8 @@
 | axe 無障礙 | 24 種畫面 × 4 種模式，0 項違規 |
 | 隨機操作 | 958 步，網址、列表、摘要、地圖都一致 |
 | 手機捲頁 | 17 頁、588 次滑動（每頁由上到下各處），沒有一次卡住 |
-| pytest／排程測試 | 55 項／23 項通過（正式站重建前，有 2 項對正式站檔案的一致性檢查會失敗，屬預期） |
+| pytest／排程測試 | 57 項／23 項通過（正式站與預覽站都是 V8；另有 5 項只檢查 V7，略過） |
+| 換版後的正式站檔案（本機） | Chromium 98 PASS／0 FAIL（這裡連不到圖磚，改測「載不到就退回」）；axe 24 種畫面 × 4 種模式 0 項違規 |
 
 | ID | 結果 | 證據 |
 |---|---|---|
@@ -61,10 +62,10 @@
 | L01 | PASS | 6 件都有官方原文連結、審級、確定狀態（未知就寫未知）與研究初稿標示；主張與認定分區 |
 | A01 | PASS | 從頁首一路按 Tab 81 站都看得到焦點；方向鍵、加減號、Esc 可操作地圖；列表是地圖的替代 |
 | P01 | PASS（實驗室） | 手機（CPU 慢 4 倍、4G）LCP 最慢 0.78 秒、CLS 最高 0.009、單次互動最慢 136 毫秒。Lighthouse 無障礙 100、SEO 用正式站模式測 100（預覽站因 noindex 是 63）。真實使用者的 INP NOT TESTED |
-| P02 | PASS | risk-map 以外只動 2 支測試流程、`CLAUDE.md`、`.gitignore`；V7 網址與舊連結參數照樣能用；sitemap 網址和 V7 相同；每日排程的指令不變 |
-| R01 | PASS | 預覽站與正式站退回 V7 都在另一份工作副本實際跑過；正式站沒有動 |
+| P02 | PASS | risk-map 以外只動 3 支測試流程、`CLAUDE.md`、`.gitignore`；V7 的 5,318 個網址都在，舊連結參數照樣能用；sitemap 的 3,385 個網址和 V7 相同；每日排程的指令不變 |
+| R01 | PASS | 預覽站與正式站退回 V7 都在另一份工作副本實際跑過 |
 
-**評分 91／100**（只算實際通過的；沒到 95 的部分是這裡驗證不了，或要業主決定的項目）
+**評分 92／100**（只算實際通過的；沒到 95 的部分是這裡驗證不了，或要業主決定的項目）
 
 | 項目 | 分數 | 扣分原因 |
 |---|---|---|
@@ -73,7 +74,7 @@
 | 手機 | 13／15 | 只有模擬器，沒有實體 iPhone 與 Android |
 | 資訊架構及統計 | 15／15 | |
 | 證據與司法 | 9／10 | 司法研究還沒有律師審查 |
-| 資料一致性及隱私 | 8／10 | 正式站要等下一次每日更新才一致；公開的 GitHub repo 還有實價登錄原始地址 |
+| 資料一致性及隱私 | 9／10 | 公開的 GitHub repo 還有實價登錄原始地址（換版後正式站的數字已一致，由 8 分改為 9 分） |
 | 效能與無障礙 | 4／5 | 沒有真實使用者數據；街道底圖頁在測試主機用軟體算圖，主執行緒阻塞 2.8–9.6 秒，不代表真機 |
 
 ## 資料版本、費用
@@ -82,20 +83,20 @@
 
 ## 還沒做到、需要業主決定
 需要業主決定：
-1. **要不要把正式站換成 V8。**
-2. **實價登錄只顯示到路段**，會改掉 12 月 9 日、14 日「照政府公開門牌顯示」的決定。換正式站時可以選擇保留門牌（見回復方式）。
-3. **公開的 GitHub repo** 裡還有實價登錄原始地址（`data/raw/lvr_disclosures.json`）與查證筆記（`corrections_log.json`、`ops_runs.json`）；實價登錄紀錄的編號也含原始登錄編號，熟悉的人查得回政府資料。要收起來會動到每日排程與 Mac mini。
-4. **撤下的頁面**：Cloudflare 對已刪除的網址最多會再送 30 天舊副本。V8 用說明頁蓋掉了，要根治得改母站的 Worker。
-5. **司法頁**維持 noindex，等律師審查後再開放搜尋引擎收錄。
+1. **公開的 GitHub repo** 裡還有實價登錄原始地址（`data/raw/lvr_disclosures.json`）與查證筆記（`corrections_log.json`、`ops_runs.json`）；實價登錄紀錄的編號也含原始登錄編號，熟悉的人查得回政府資料。要收起來會動到每日排程與 Mac mini。
+2. **撤下的頁面**：Cloudflare 對已刪除的網址最多會再送 30 天舊副本。V8 用說明頁蓋掉了，要根治得改母站的 Worker。
+3. **司法頁**維持 noindex，等律師審查後再開放搜尋引擎收錄。
+
+已決定（2026-12-31）：正式站換成 V8；實價登錄只顯示到路段，取代 12 月 9 日、14 日「照政府公開門牌顯示」的決定。
 
 還沒測到：實體手機、Windows 與 Intel Mac 的真顯示卡、Firefox 的街道底圖與 2.5D、真實使用者的 LCP 與 INP。
 
 ## 回復方式
 - 預覽站回到 V7：`echo v7 > site/PREVIEW_EDITION && bash site/v4/build.sh`。
-- 正式站換成 V8 後要退回：`echo v7 > site/PRODUCTION_EDITION && python3 site/build_site.py`，或 `git revert` 切換的那個 commit。
-- 實價登錄要顯示門牌：`REGISTRY=address bash site/v8/switch_to_production.sh`。
+- 正式站退回 V7：`echo v7 > site/PRODUCTION_EDITION && python3 site/build_site.py`，或 `git revert` 切換的那個 commit。
+- 實價登錄要改回顯示門牌：`REGISTRY=address bash site/v8/switch_to_production.sh`。
 
 ## 檔案
 - 產生器 `site/v8/`（`build_v8.py`、`geo8.py`、`data8.py`、`assets/`）；資料管線 `pipeline/registry_public.py`、`pipeline/log_public.py`、`pipeline/v4_build.py --registry road`。
-- 檢查 `site/release_check.py`、`tests/test_v4.py`（V8 的 7 項）、`tests/v8_e2e.cjs`、`v8_axe.cjs`、`v8_perf.cjs`、`v8_lh.sh`、`v8_safari.mjs`、`tests/ios/`；跨瀏覽器流程 `.github/workflows/riskmap-browsers.yml`、`riskmap-mac.yml`（截圖會放到 `risk-map-v8-shots*` 分支，看完可以刪）。
-- risk-map 以外只動了 `CLAUDE.md`、`.gitignore` 與上面兩支流程；樣式只在 risk-map 的頁面載入，沒有動母站的 CSS。
+- 檢查 `site/release_check.py`、`tests/test_v4.py`（V8 的 7 項）、`tests/v8_e2e.cjs`、`v8_axe.cjs`、`v8_perf.cjs`、`v8_lh.sh`、`v8_safari.mjs`、`tests/ios/`；跨瀏覽器流程 `.github/workflows/riskmap-browsers.yml`、`riskmap-mac.yml`（截圖會放到 `risk-map-v8-shots*` 分支，看完可以刪）；部署後實測正式站 `riskmap-postdeploy.yml`（`tests/v8_live.mjs`，一輪大約 40 次請求）。
+- risk-map 以外只動了 `CLAUDE.md`、`.gitignore` 與上面三支流程；樣式只在 risk-map 的頁面載入，沒有動母站的 CSS。
