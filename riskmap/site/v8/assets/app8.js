@@ -73,6 +73,13 @@
   const head = e => { for (let p = e; p && p !== D.body; p = p.parentElement) for (let q = p.previousElementSibling; q; q = q.previousElementSibling) { const h = /^H[1-4]$/.test(q.tagName) ? q : [...q.querySelectorAll('h1,h2,h3,h4')].pop(); if (h) return h.textContent.trim() + '：'; } return ''; };
   const wide = () => D.querySelectorAll('.tbl-wrap,.tb8').forEach(e => { const o = e.clientWidth && (e.scrollWidth > e.clientWidth + 1 || e.scrollHeight > e.clientHeight + 1); if (o && !e.hasAttribute('tabindex')) { e.tabIndex = 0; e.setAttribute('role', 'region'); e.setAttribute('aria-label', `${head(e)}表格，可以捲動`); } else if (!o && e.tabIndex === 0) ['tabindex', 'role', 'aria-label'].forEach(k => e.removeAttribute(k)); });
   let wt; const later = () => { clearTimeout(wt); wt = setTimeout(wide, 150); }; later(); addEventListener('load', later); addEventListener('resize', later); D.addEventListener('toggle', later, true); D.addEventListener('click', later);
+  // 手機不用「框裡再捲」：手指滑進框裡，頁面就捲不動。長表先列幾筆，按一下再多看（沒有 JavaScript 時維持可捲動的框）
+  const short = () => { if (innerWidth >= 720) return; D.querySelectorAll('.tb8.sc,.ud8.sc,.tbl-wrap').forEach(w => {
+    if (w.dataset.n || getComputedStyle(w).maxHeight === 'none') return; w.dataset.n = '1'; w.style.maxHeight = 'none';
+    const ul = w.matches('ul,ol'), L = [...(ul ? w.children : w.querySelectorAll('tbody>tr'))], tall = ul || w.querySelector('.stk'), step = tall ? 10 : 30; let n = tall ? 5 : 12; if (L.length <= n + 3 || w.querySelector('.matrix')) return;
+    const b = Object.assign(D.createElement('button'), { type: 'button', className: 'b8 w nx8' }), show = () => { L.forEach((r, i) => r.hidden = i >= n); if (n >= L.length) b.remove(); else b.textContent = `顯示更多（已列 ${n}／${L.length}）`; later(); };
+    b.addEventListener('click', () => { const r = L[n]; n = Math.min(L.length, n + step); show(); r.tabIndex = -1; r.focus({ preventScroll: true }); }); w.after(b); show(); }); };
+  short(); addEventListener('resize', short);
   // 等首屏畫出來再做比較重的事（瀏覽器回報 LCP；不支援時等下一個畫面；最多 2.5 秒；使用者一操作就開始）
   RM.painted = new Promise(res => {
     let done = false; const go = () => { if (!done) { done = true; setTimeout(res, 0); } }; setTimeout(go, 2500);
