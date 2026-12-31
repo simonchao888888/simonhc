@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-31T04:34:09+08:00",
+ "updated_at": "2026-12-31T13:01:07+08:00",
  "events": {
   "8fae97a2f64f": {
    "theme": "policy",
@@ -69,6 +69,22 @@
     "v9-bank-counter"
    ],
    "top_score": 91.5,
+   "fallback": null
+  },
+  "99982e604248": {
+   "theme": "policy",
+   "institution": "cbc",
+   "country": "TW",
+   "confidence": 1.0,
+   "method": "rules",
+   "candidates": [
+    "po-cbc-front",
+    "po-cbc-trees",
+    "po-cbc-pair",
+    "po-cbc-buildings",
+    "po-cbc-tower"
+   ],
+   "top_score": 88.0,
    "fallback": null
   },
   "44e665a4bced": {

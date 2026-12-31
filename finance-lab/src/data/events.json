@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-31T12:01:38+08:00",
+ "updated_at": "2026-12-31T13:01:07+08:00",
  "items": [
   {
    "id": "8fae97a2f64f",
@@ -144,6 +144,46 @@
    "score": 65.2,
    "method": "rule",
    "content_hash": "75616e3a85c44cab",
+   "verification": {
+    "rules": [
+     "✓ 來源連結有效且可讀取",
+     "✓ 發布日期 2026-12-28"
+    ],
+    "facts": [
+     "— 未做 AI 萃取：只發布官方標題與原文連結，沒有需要查證的摘要"
+    ]
+   },
+   "tier": "green",
+   "checks": [
+    "✓ 來源連結有效且可讀取",
+    "✓ 發布日期 2026-12-28",
+    "— 未做 AI 萃取：只發布官方標題與原文連結，沒有需要查證的摘要"
+   ],
+   "newsletter_candidate": false
+  },
+  {
+   "id": "99982e604248",
+   "url": "https://www.cbc.gov.tw/tw/cp-302-198497-3e0ce-1.html",
+   "url_key": "https://www.cbc.gov.tw/tw/cp-302-198497-3e0ce-1.html",
+   "title": "116年1月364天期定期存單開標結果",
+   "institution": "中央銀行",
+   "country": "TW",
+   "topic": "cbc",
+   "source_id": "cbc_press",
+   "published": "2026-12-28T00:00:00+08:00",
+   "collected_at": "2026-12-31T13:00:57+08:00",
+   "extract": null,
+   "official_summary": null,
+   "scores": {
+    "financing": 30,
+    "taiwan": 95,
+    "credibility": 100,
+    "education": 40,
+    "timeliness": 70
+   },
+   "score": 63.8,
+   "method": "rule",
+   "content_hash": "3766892d9e2c6214",
    "verification": {
     "rules": [
      "✓ 來源連結有效且可讀取",
