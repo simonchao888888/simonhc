@@ -843,8 +843,8 @@ def write_all():
     print(f'pages={len(PAGES)} indexable={len(idx_pages)} out={OUT} staging={STAGING}')
 
 if __name__ == '__main__':
-    # 業主核准把 V7（site/v4/）切換為正式站後，site/PRODUCTION_EDITION 會寫入 v7：
-    # 每日排程照舊執行本檔時，改由 V7 產生器建置 public/risk-map/，不會用 V3 覆蓋（檔案不存在時行為完全不變）。
+    # site/PRODUCTION_EDITION 記正式站是哪一版（v7：2026-12-22 起；v8：2026-12-31 起）。每日排程照舊執行本檔，
+    # 由該版的產生器建置 public/risk-map/，不會用 V3 覆蓋（檔案不存在時才由本檔產生 V3）。
     _ed = HERE / 'PRODUCTION_EDITION'
     _dir = {'v7': 'v4', 'v8': 'v8'}.get(_ed.read_text(encoding='utf-8').strip()) if _ed.exists() else None
     if _dir and not STAGING and '--out' not in sys.argv:

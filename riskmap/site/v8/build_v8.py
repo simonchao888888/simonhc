@@ -2,7 +2,7 @@
 """凶宅研究所 V8 產生器：Map-first 版面（2026-12-30 業主規格）。
 用法（在 riskmap/ 執行）：
   bash site/v8/build.sh                         預覽版 → public/risk-map-preview/（noindex、不寫 sitemap）
-  bash site/v8/switch_to_production.sh          業主核准後才用：正式站 public/risk-map/ 換成 V8
+  bash site/v8/switch_to_production.sh          正式站 public/risk-map/（2026-12-31 業主核准後換成 V8；每日排程由 site/build_site.py 呼叫）
 做法：以模組匯入 V7 產生器 site/v4/build_v4.py（它又匯入 V3 的 build_site.py），沿用資料讀取、內容頁與文字口徑，覆寫版型、首頁、地圖、事件、統計、司法頁。
 所有數字由 data/*.json 計算；這裡沒有寫死的件數，也沒有業主原型包裡的 snapshot.json。"""
 import sys, pathlib, re, json, hashlib, collections, shutil, math, html
@@ -13,6 +13,8 @@ import geo8, data8        # noqa: E402
 B = V.B; E, ic, fmt, rel = B.E, B.ic, B.fmt, B.rel
 K, T, ROWS, COLS, EVENTS, CORR = V.K, V.T, V.ROWS, V.COLS, V.EVENTS, V.CORR
 OUT, PRODUCTION, VERSION, AS_OF = V.OUTDIR, V.PRODUCTION, V.VERSION, V.DATA_AS_OF
+LIVE8 = PRODUCTION or (V.RM / 'site/PRODUCTION_EDITION').read_text(encoding='utf-8').strip() == 'v8'      # 正式站已經是 V8：預覽站的說明與更新紀錄跟著改
+STAGE = '' if PRODUCTION else '（預覽站，正式站是 simonhc.com/risk-map/）' if LIVE8 else '（V8 預覽版，正式站仍為 V7）'
 ROAD_ONLY = B.MAN.get('registry_precision') == 'road'
 R_ = lambda r, k: r[COLS[k]]
 SLUG = {c['name']: c['slug'] for c in B.COUNTIES}; NAME = {c['slug']: c['name'] for c in B.COUNTIES}
@@ -73,7 +75,7 @@ def footer(path):
 <div><h2>方法與政策</h2><ul>{''.join(a(p, t) for p, t, _ in MORE[1][1])}</ul></div>
 <div><h2>SIMON HC 相關品牌</h2><ul>{''.join(f'<li><a href="{bh(b["canonical_url"])}">{E(b["brand_name"])}</a></li>' for b in V.LIVE if b['brand_id'] != 'risk-map')}<li><a href="{bh(PARENT["hub_url"])}">品牌中心</a></li></ul></div>
 <div><h2>創辦人與聯絡</h2><ul><li><a href="{bh(PARENT["founder_url"])}">創辦人 Simon</a></li>{''.join(f'<li><a href="{E(u)}" target="_blank" rel="me noopener">{n}</a></li>' for n, u in social if u)}<li><a href="mailto:{E(SOCIAL["email"])}">Email</a></li></ul></div>
-<p class="fn">資料版本 <code>{VERSION}</code>，整理至 {AS_OF}{"" if PRODUCTION else "（V8 預覽版，正式站仍為 V7）"}。資料來自政府公開資料、新聞查證與司法院公開裁判，每筆都附來源，不公開當事人身分。{loc}{LIMIT}收錄紀錄不等於法律上認定的凶宅；本站資訊僅供參考，不構成法律意見。消防署資料依「政府資料開放授權條款第 1 版」使用；行政區界 © 內政部國土測繪中心。</p>
+<p class="fn">資料版本 <code>{VERSION}</code>，整理至 {AS_OF}{STAGE}。資料來自政府公開資料、新聞查證與司法院公開裁判，每筆都附來源，不公開當事人身分。{loc}{LIMIT}收錄紀錄不等於法律上認定的凶宅；本站資訊僅供參考，不構成法律意見。消防署資料依「政府資料開放授權條款第 1 版」使用；行政區界 © 內政部國土測繪中心。</p>
 </div></footer>'''
 
 # <script>RM.css=1</script>：行內程式會等前面的樣式表載完才執行，解析也跟著等，所以後面的 defer 程式一定在樣式套用後才跑。
@@ -533,8 +535,8 @@ def build_home():
     B.page(path, B.layout(path, V.SEO_TITLE_V7, B.SEO_DESC, body, scripts=['assets/search8.js', 'assets/map8.js', 'assets/ws8.js'], jsonld=ld, main_cls='home8'))
 
 # ---------- 更新與更正紀錄 ----------
-UP_DATE = '2026-12-30'
-UP_V8 = (UP_DATE, 'V8.0 預覽版：以地圖為入口的新版面', '改成以地圖為入口，目前放在預覽站，正式站仍為 V7。首頁改為標題、搜尋與三欄地圖工作台（縣市與行政區列表、地圖、區域摘要），手機改為地圖加可拉起的底部面板；完整地圖可疊街道底圖、年份時間軸與 2.5D，沒有 WebGL 或圖磚載入不了時，行政區地圖、搜尋與紀錄照常使用。歷史事件改用精簡索引，先列位置、類型與查證等級，展開才讀摘要與來源；統計圖表預設只算事故（件），交易揭露（戶）分開看；司法研究可依爭點、法院與年份查詢，當事人主張與法院認定分區。實價登錄備註的紀錄改成只顯示到路段，不顯示門牌、樓層與金額；更正紀錄只寫改了哪些欄位，不再列出查證過程裡涉及當事人的內容；新聞來源的標題改用中性寫法（媒體：地點＋類型），原標題可以點原文看。收錄的資料筆數沒有變動。')
+UP_V8 = ('2026-12-31', 'V8.0 改版上線', '改成以地圖為入口，由預覽版切換為正式站，原有網址全部保留。') if LIVE8 else ('2026-12-30', 'V8.0 預覽版：以地圖為入口的新版面', '改成以地圖為入口，目前放在預覽站，正式站仍為 V7。')
+UP_V8 = (*UP_V8[:2], UP_V8[2] + '首頁改為標題、搜尋與三欄地圖工作台（縣市與行政區列表、地圖、區域摘要），手機改為地圖加可拉起的底部面板；完整地圖可疊街道底圖、年份時間軸與 2.5D，沒有 WebGL 或圖磚載入不了時，行政區地圖、搜尋與紀錄照常使用。歷史事件改用精簡索引，先列位置、類型與查證等級，展開才讀摘要與來源；統計圖表預設只算事故（件），交易揭露（戶）分開看；司法研究可依爭點、法院與年份查詢，當事人主張與法院認定分區。實價登錄備註的紀錄改成只顯示到路段，不顯示門牌、樓層與金額；更正紀錄只寫改了哪些欄位，不再列出查證過程裡涉及當事人的內容；新聞來源的標題改用中性寫法（媒體：地點＋類型），原標題可以點原文看。收錄的資料筆數沒有變動。')
 UP_OLD = [('2026-12-22', 'V7.0 改版上線', '由預覽版切換為正式站，原有網址全部保留。首頁改為搜尋與台灣地圖，統計中心分成四個頁籤。資料與統計口徑沒有變動。'), ('2026-12-21', 'V6.0 預覽版', '品牌名稱統一為凶宅研究所，網址不變；地圖新增街道、深色、年份時間軸與 2.5D，底圖載入不了時自動退回。資料與統計口徑沒有變動。'),
           ('2026-12-14', 'V4.0 預覽版', '事故紀錄、實價登錄揭露與司法研究分開統計；實價登錄改為同戶別分組；司法研究第一批上線。')]
 def build_updates8():
@@ -594,7 +596,7 @@ def patch8():
     # 實價登錄備註只公開到路段：政策、方法、關於、交易揭露與知識文章的說法一起改
     sub('methodology/', '門牌或地號（只有實價登錄備註，照政府公開的原始資料）、路段、地標、鄉鎮市區、縣市。消防署資料與新聞查證事件不提供門牌、樓層、戶別；', '路段、社區或地標、鄉鎮市區、縣市。所有紀錄都不提供門牌、樓層、戶別，實價登錄備註的紀錄也一樣；')
     sub('policy/', '本站照政府公開的登錄原文呈現，但不顯示方式，也不另外標示死因。', '本站節錄備註內容，遮去門牌、樓層、金額與方式用語，也不另外標示死因。')
-    sub('policy/', '實價登錄備註的紀錄：照內政部公開的門牌或地號顯示（2026-12-09 起）。這些門牌是政府依法公開的交易資料；如果原始登錄已更正或你認為備註有誤，可以要求複查。', '實價登錄備註的紀錄：只顯示到路段，不顯示門牌、樓層、戶別與總價（V8 起）。如果原始登錄已更正或你認為備註有誤，可以要求複查。')
+    sub('policy/', '實價登錄備註的紀錄：照內政部公開的門牌或地號顯示（2026-12-09 起）。這些門牌是政府依法公開的交易資料；如果原始登錄已更正或你認為備註有誤，可以要求複查。', '實價登錄備註的紀錄：只顯示到路段，不顯示門牌、樓層、戶別與總價（2026-12-31 起）。如果原始登錄已更正或你認為備註有誤，可以要求複查。')
     sub('about/', '門牌只有政府在實價登錄公開的才顯示，其他來源最細到路段。', '所有紀錄最細只到路段，不顯示門牌、樓層與戶別。')
     sub('disclosures/', '位置依政府公開的實價登錄門牌顯示（業主 2026-12-09 決定，2026-12-14 確認維持）。同一門牌可能有多戶，<b>不要推論同棟其他住戶</b>。', '位置只顯示到路段，交易日期只到月份。同一條路可能有上百戶，<b>不能推論是哪一戶</b>。')
     sub('guide/registry-remarks/', '依縣市、門牌查詢；', '依縣市與路段查詢；')
@@ -602,7 +604,8 @@ def patch8():
 # ---------- 輸出 ----------
 def prev_gen(folder, cur, name='gen.json'):
     """保留上一版的雜湊檔：剛部署的幾分鐘內，邊緣還會送出舊 HTML，舊 HTML 要用的檔案不能不見。回傳要多寫的舊檔內容。"""
-    p = folder / name; old = json.loads(p.read_text(encoding='utf-8')) if p.exists() else dict(cur=[], prev=[])
+    p = folder / name      # 沒有 gen.json 代表上一版是 V7：它的程式檔也留一版，剛換版時還開著舊頁面的人不會看到沒有樣式的畫面
+    old = json.loads(p.read_text(encoding='utf-8')) if p.exists() else dict(cur=[f.relative_to(folder).as_posix() for f in folder.rglob('*') if f.is_file()], prev=[])
     keep = old['prev'] if sorted(old['cur']) == sorted(cur) else old['cur']
     return {f: (folder / f).read_bytes() for f in keep if f not in cur and (folder / f).exists()}
 def build_data():

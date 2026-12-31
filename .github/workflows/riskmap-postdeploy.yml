@@ -1,0 +1,61 @@
+name: 凶宅研究所 部署後實測
+# Deploy 成功後，等正式站 /risk-map/ 換成這次發布的版本，再用瀏覽器走一遍：首頁、地圖、搜尋、事件、街道底圖、統計、司法、更新紀錄與手機版（不計入訪客統計）
+# 只有凶宅研究所的檔案改過才測：其他網站一天會發布數十次，每次都測會用掉 Cloudflare 免費額度。一輪大約 40 次請求，加上等候時每 30 秒 1 次
+# 要強制重測：在 Actions 手動執行
+on:
+  workflow_run: { workflows: [Deploy], types: [completed] }
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency: { group: riskmap-postdeploy, cancel-in-progress: true }
+jobs:
+  test:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:      # 只拿測試與資料檔；上萬個事件頁不用下載
+          ref: main
+          filter: 'blob:none'
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /riskmap/tests/v8_live.mjs
+            /riskmap/data/withdrawn.json
+            /tests/e2e-net.mjs
+            /public/risk-map/index.html
+            /public/risk-map/sitemap.xml
+            /public/risk-map/data/manifest.json
+            /public/risk-map/data/v4.json
+            /public/risk-map/data/index.json
+      - name: 算出目前內容的指紋
+        id: fp
+        run: |
+          v=$(git ls-tree -r HEAD -- public/risk-map riskmap/tests/v8_live.mjs tests/e2e-net.mjs cloudflare/worker.js .github/workflows/riskmap-postdeploy.yml | sha256sum | cut -c1-24)
+          echo "v=$v" >> "$GITHUB_OUTPUT"; date > .rm-tested
+      - name: 這個內容測過且通過了嗎
+        id: done
+        uses: actions/cache@v4   # 整個工作成功才會存檔，所以測試失敗的版本下次會再測
+        with: { path: .rm-tested, key: "rm-tested-${{ steps.fp.outputs.v }}", lookup-only: true }
+      - name: 決定要不要測
+        run: |
+          if [ "${{ steps.done.outputs.cache-hit }}" = true ] && [ "${{ github.event_name }}" != workflow_dispatch ]; then
+            echo "::notice::凶宅研究所的內容和上次通過的版本相同，這次不重測"; echo "RUN=no" >> "$GITHUB_ENV"
+          else echo "RUN=yes" >> "$GITHUB_ENV"; fi
+      - name: 等正式站換成這個版本（最多 15 分鐘）
+        if: env.RUN == 'yes'
+        run: |
+          mark() { grep -oE "v:'[0-9a-f]{12}'|assets/v8\.[0-9a-f]{10}\.css" | sort -u | tr '\n' ' '; }
+          want=$(mark < public/risk-map/index.html); echo "要等的版本：$want"
+          for i in $(seq 1 30); do
+            got=$(curl -fsS https://simonhc.com/risk-map/ | mark) || got=none
+            [ "$got" = "$want" ] && { echo "正式站已更新：$got"; exit 0; }
+            sleep 30
+          done
+          echo "::error::15 分鐘後正式站還是 $got"; exit 1
+      - if: env.RUN == 'yes'
+        uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - if: env.RUN == 'yes'
+        run: npm i --no-save --no-package-lock --no-audit --no-fund playwright && npx playwright install --with-deps chromium
+      - if: env.RUN == 'yes'
+        run: node riskmap/tests/v8_live.mjs https://simonhc.com/risk-map/
