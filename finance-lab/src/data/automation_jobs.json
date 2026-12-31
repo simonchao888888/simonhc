@@ -1,19 +1,5 @@
 [
  {
-  "at": "2026-12-24T11:19:31+08:00",
-  "stage": "precheck",
-  "day": "2026-12-24",
-  "ok": true,
-  "results": {
-   "precheck": {
-    "at": "2026-12-24T11:19:31+08:00",
-    "ok": true,
-    "errors": [],
-    "links": 9
-   }
-  }
- },
- {
   "at": "2026-12-24T11:49:41+08:00",
   "stage": "health",
   "day": "2026-12-24",
@@ -5372,6 +5358,20 @@
      "tech": 1
     },
     "changed": false
+   }
+  }
+ },
+ {
+  "at": "2026-12-31T11:43:48+08:00",
+  "stage": "precheck",
+  "day": "2026-12-31",
+  "ok": true,
+  "results": {
+   "precheck": {
+    "at": "2026-12-31T11:43:48+08:00",
+    "ok": true,
+    "errors": [],
+    "links": 9
    }
   }
  }
