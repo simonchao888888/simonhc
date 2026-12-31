@@ -628,14 +628,14 @@ def write_all(only=None):
     # 沿用 V7 產生器時會順便登記它的舊程式；沒有任何一頁用到的就不輸出
     used = {x for h in B.PAGES.values() for x in re.findall(r'assets/((?:vendor/)?[\w.-]+?\.[0-9a-f]{10}\.\w+)', h)}
     for f in [f for f in ASSETS if re.search(r'\.[0-9a-f]{10}\.\w+$', f) and f not in used]: del ASSETS[f]
-    a = OUT / 'assets'; old = prev_gen(a, list(ASSETS)); keep = {'data', 'geo', 'og.jpg'}
-    for p in OUT.iterdir():
-        if p.name in keep: continue
-        shutil.rmtree(p) if p.is_dir() else p.unlink()
     for f in ('MAPLIBRE-LICENSE.txt', 'ECHARTS-LICENSE.txt', 'LUCIDE-LICENSE.txt'):
         ASSETS['vendor/' + f] = {'M': _NM / 'maplibre-gl/LICENSE.txt', 'E': _NM / 'echarts/LICENSE', 'L': _NM / 'lucide-static/LICENSE'}[f[0]].read_bytes()
     ASSETS['favicon.svg'] = src('favicon.svg')                         # 結構化資料裡的品牌標誌用固定檔名
     pdf = 'simonhc-house-history-checklist.pdf'; ASSETS[pdf] = src(pdf)   # 建置腳本最後會依新版頁面重印
+    a = OUT / 'assets'; old = prev_gen(a, list(ASSETS)); keep = {'data', 'geo', 'og.jpg'}      # 所有檔名都登記完才比對，內容沒變時才會留住真正的上一版
+    for p in OUT.iterdir():
+        if p.name in keep: continue
+        shutil.rmtree(p) if p.is_dir() else p.unlink()
     for path, h in B.PAGES.items():
         f = OUT / path / 'index.html'; f.parent.mkdir(parents=True, exist_ok=True); f.write_text(fit_tables(h), encoding='utf-8')
     for f, b in {**old, **ASSETS}.items(): (a / f).parent.mkdir(parents=True, exist_ok=True); (a / f).write_bytes(b)
