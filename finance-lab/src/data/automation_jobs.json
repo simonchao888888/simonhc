@@ -1,19 +1,5 @@
 [
  {
-  "at": "2026-12-25T01:08:54+08:00",
-  "stage": "banks",
-  "day": "2026-12-25",
-  "ok": true,
-  "results": {
-   "banks": {
-    "unchanged": 51,
-    "changed": 12,
-    "error": 6,
-    "new": 0
-   }
-  }
- },
- {
   "at": "2026-12-25T03:47:13+08:00",
   "stage": "indicators",
   "day": "2026-12-25",
@@ -5365,6 +5351,38 @@
  },
  {
   "at": "2026-12-31T19:53:54+08:00",
+  "stage": "events",
+  "day": "2026-12-31",
+  "ok": true,
+  "results": {
+   "events": {
+    "green": 0,
+    "yellow": 0,
+    "red": 0,
+    "ai": 0,
+    "backfill": 0
+   },
+   "calendar": {
+    "pending": 0,
+    "added": 0
+   },
+   "media": {
+    "events": 111,
+    "themes": {
+     "policy": 71,
+     "banking": 25,
+     "realestate": 3,
+     "insurance": 2,
+     "bonds": 3,
+     "stocks": 6,
+     "tech": 1
+    },
+    "changed": false
+   }
+  }
+ },
+ {
+  "at": "2026-12-31T21:01:08+08:00",
   "stage": "events",
   "day": "2026-12-31",
   "ok": true,
