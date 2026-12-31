@@ -1,0 +1,237 @@
+Command line invocation:
+    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project RiskMapV8.xcodeproj -scheme UITests -destination id=FDBCA79A-8A44-4802-AC6C-4E574CCB166E -derivedDataPath /tmp/dd
+
+2026-12-30 23:56:03.391401+0000 UITests-Runner[11002:35063] [Default] Running tests...
+2026-12-30 23:56:03.456079+0000 UITests-Runner[11002:36698] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2026-12-30 23:56:03.498051+0000 UITests-Runner[11002:36704] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'All tests' started at 2026-12-30 23:56:16.342.
+Test Suite 'UITests.xctest' started at 2026-12-30 23:56:16.343.
+Test Suite 'Gestures' started at 2026-12-30 23:56:16.344.
+Test Case '-[UITests.Gestures testAll]' started.
+    t =     0.00s Start Test at 2026-12-30 23:56:16.346
+    t =     0.52s Set Up
+    t =     0.52s Opening default application for URL http://127.0.0.1:8765/risk-map-preview/
+    t =     5.57s     Wait for com.apple.mobilesafari to idle
+    t =    15.44s Wait for com.apple.mobilesafari to become Running Foreground
+PASS M01 首頁打開，沒有橫向溢出 Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.6 Mobile/15E148 Safari/604.1 402.0x678.0
+    t =    36.05s Waiting 20.0s for "放大" Button to exist
+    t =    37.09s     Checking `Expect predicate `existsNoRetry == 1` for object "放大" Button`
+    t =    37.10s         Checking existence of `"放大" Button`
+    t =    38.21s Find the "放大" Button
+    t =    38.98s Find the Application 'com.apple.mobilesafari'
+    t =    39.25s Find the Application 'com.apple.mobilesafari'
+    t =    39.51s Tap Application 'com.apple.mobilesafari'[0.00, 0.00] -> (201.0, 90.0)
+    t =    39.51s     Wait for com.apple.mobilesafari to idle
+    t =    39.52s     Find the Application 'com.apple.mobilesafari'
+    t =    39.76s     Check for interrupting elements affecting "Safari" Application
+    t =    40.06s     Synthesize event
+    t =    40.10s         Find the Application 'com.apple.mobilesafari'
+    t =    40.35s         Find the Application 'com.apple.mobilesafari'
+    t =    40.56s         Find the Application 'com.apple.mobilesafari'
+    t =    41.21s     Wait for com.apple.mobilesafari to idle
+    t =    42.43s Find the Application 'com.apple.mobilesafari'
+    t =    42.73s Find the Application 'com.apple.mobilesafari'
+    t =    42.99s Find the Application 'com.apple.mobilesafari'
+    t =    43.42s Find the Application 'com.apple.mobilesafari'
+    t =    43.76s Press Application 'com.apple.mobilesafari'[0.00, 0.00] -> (170.6, 549.0) for 0.0 seconds, then drag to Application 'com.apple.mobilesafari'[0.00, 0.00] -> (170.6, 359.0) with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =    43.76s     Wait for com.apple.mobilesafari to idle
+    t =    43.77s     Find the Application 'com.apple.mobilesafari'
+    t =    44.06s     Check for interrupting elements affecting "Safari" Application
+    t =    44.34s     Synthesize event
+    t =    44.37s         Find the Application 'com.apple.mobilesafari'
+    t =    44.69s         Find the Application 'com.apple.mobilesafari'
+    t =    44.97s         Find the Application 'com.apple.mobilesafari'
+    t =    45.21s         Find the Application 'com.apple.mobilesafari'
+    t =    45.45s         Find the Application 'com.apple.mobilesafari'
+    t =    46.39s     Wait for com.apple.mobilesafari to idle
+PASS M02 單指在地圖上往上滑：頁面捲動，地圖不動 捲動 439.0（第 1 下），地圖 0.2384→0.2384
+    t =    49.63s Swipe down Application 'com.apple.mobilesafari'
+    t =    49.63s     Wait for com.apple.mobilesafari to idle
+    t =    49.64s     Find the Application 'com.apple.mobilesafari'
+    t =    49.91s     Check for interrupting elements affecting "Safari" Application
+    t =    50.26s     Synthesize event
+    t =    50.87s     Wait for com.apple.mobilesafari to idle
+    t =    53.57s Waiting 20.0s for "放大" Button to exist
+    t =    54.61s     Checking `Expect predicate `existsNoRetry == 1` for object "放大" Button`
+    t =    54.61s         Checking existence of `"放大" Button`
+    t =    55.40s Find the "放大" Button
+    t =    56.17s Find the Application 'com.apple.mobilesafari'
+    t =    56.44s Find the Application 'com.apple.mobilesafari'
+    t =    56.71s Find the Application 'com.apple.mobilesafari'
+    t =    56.98s Find the Application 'com.apple.mobilesafari'
+    t =    57.32s Press Application 'com.apple.mobilesafari'[0.00, 0.00] -> (163.0, 707.4) for 0.0 seconds, then drag to Application 'com.apple.mobilesafari'[0.00, 0.00] -> (163.0, 511.0) with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =    57.32s     Wait for com.apple.mobilesafari to idle
+    t =    57.33s     Find the Application 'com.apple.mobilesafari'
+    t =    57.69s     Check for interrupting elements affecting "Safari" Application
+    t =    58.20s     Synthesize event
+    t =    58.26s         Find the Application 'com.apple.mobilesafari'
+    t =    58.74s         Find the Application 'com.apple.mobilesafari'
+    t =    59.20s         Find the Application 'com.apple.mobilesafari'
+    t =    59.66s         Find the Application 'com.apple.mobilesafari'
+    t =    60.09s         Find the Application 'com.apple.mobilesafari'
+    t =    61.34s     Wait for com.apple.mobilesafari to idle
+PASS M02 單指從收合的面板往上滑：頁面捲動，面板不打開 捲動 447.0（第 1 下），面板展開 false
+    t =    64.63s Swipe down Application 'com.apple.mobilesafari'
+    t =    64.63s     Wait for com.apple.mobilesafari to idle
+    t =    64.64s     Find the Application 'com.apple.mobilesafari'
+    t =    64.90s     Check for interrupting elements affecting "Safari" Application
+    t =    65.18s     Synthesize event
+    t =    65.68s     Wait for com.apple.mobilesafari to idle
+    t =    68.54s Waiting 20.0s for "放大" Button to exist
+    t =    69.59s     Checking `Expect predicate `existsNoRetry == 1` for object "放大" Button`
+    t =    69.59s         Checking existence of `"放大" Button`
+    t =    70.61s Find the "放大" Button
+    t =    79.56s Find the Application 'com.apple.mobilesafari'
+    t =    80.24s Find the Application 'com.apple.mobilesafari'
+    t =    80.55s Find the Application 'com.apple.mobilesafari'
+    t =    80.87s Find the Application 'com.apple.mobilesafari'
+    t =    81.19s Press Application 'com.apple.mobilesafari'[0.00, 0.00] -> (110.6, 531.0) for 0.0 seconds, then drag to Application 'com.apple.mobilesafari'[0.00, 0.00] -> (260.6, 531.0) with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =    81.19s     Wait for com.apple.mobilesafari to idle
+    t =    81.19s     Find the Application 'com.apple.mobilesafari'
+    t =    81.60s     Check for interrupting elements affecting "Safari" Application
+    t =    81.87s     Synthesize event
+    t =    81.91s         Find the Application 'com.apple.mobilesafari'
+    t =    82.15s         Find the Application 'com.apple.mobilesafari'
+    t =    82.43s         Find the Application 'com.apple.mobilesafari'
+    t =    82.68s         Find the Application 'com.apple.mobilesafari'
+    t =    82.94s         Find the Application 'com.apple.mobilesafari'
+    t =    83.76s     Wait for com.apple.mobilesafari to idle
+PASS M02 單指橫滑：提示用兩指操作，頁面不動 提示：用兩指移動或縮放地圖
+    t =    85.43s Checking existence of `Any (First Match)`
+    t =    85.91s Pinch with scale 2.4, velocity 2 in Any (First Match)
+    t =    85.91s     Wait for com.apple.mobilesafari to idle
+    t =    85.92s     Find the Any (First Match)
+    t =    86.54s     Check for interrupting elements affecting "互動地圖。方向鍵平移，加號與減號縮放，Esc 回上一層；也可以用縣市列表選擇。" Other
+    t =    86.95s     Synthesize event
+    t =    87.43s         Pinching with rect {{50, 387}, {302, 360}}
+    t =    88.98s     Wait for com.apple.mobilesafari to idle
+    t =    90.20s Checking existence of `"互動地圖。方向鍵平移，加號與減號縮放，Esc 回上一層；也可以用縣市列表選擇。" Other`
+PASS M02 雙指張開：地圖放大，整頁不縮放、不捲動 地圖 0.2384→0.9542，頁面縮放 1.0，捲動 0.0→0.0，目標 true
+    t =    91.13s Pinch with scale 0.4, velocity -2 in "互動地圖。方向鍵平移，加號與減號縮放，Esc 回上一層；也可以用縣市列表選擇。" Other
+    t =    91.13s     Wait for com.apple.mobilesafari to idle
+    t =    91.14s     Find the "互動地圖。方向鍵平移，加號與減號縮放，Esc 回上一層；也可以用縣市列表選擇。" Other
+    t =    91.73s     Check for interrupting elements affecting "互動地圖。方向鍵平移，加號與減號縮放，Esc 回上一層；也可以用縣市列表選擇。" Other
+    t =    92.04s     Synthesize event
+    t =    92.44s         Pinching with rect {{50, 387}, {302, 360}}
+    t =    93.01s     Wait for com.apple.mobilesafari to idle
+PASS M02 雙指捏合：地圖縮小，整頁不縮放 0.9542→0.387，手指紀錄 放-20 201,28 w8 k=0.238；點擊 w8；按-19 170,487 ml ld k=0.238；touch×1；移動×2；取消-19 0,0 ml ld k=0.238；按-18 201,274 SPAN k=0.238；touch×1（不可取消）；移動×1；取消-18 0,0 SPAN k=0.238；按-17 163,645 a k=0.238；touch×1；移動×2；取消-17 0,0 a k=0.238；按-16 201,274 SPAN k=0.238；touch×1（不可取消）；移動×1；取消-16 0,0 SPAN k=0.238；按-15 110,469 m8 k=0.238；touch×1；移動×15；放-15 260,469 m8 k=0.238；按-14 203,507 path k=0.238；touch×2；按-13 198,503 path k=0.238；touch×2；gesturestart；gesturestart；移動×33；放-14 212,517 path k=0.954；放-13 189,492 path k=0.954；按-12 57,333 path k=0.954；touch×2；按-11 344,677 wsPk k=0.954；touch×2；gesturestart；gesturestart；移動×27；放-12 142,435 path k=0.387；放-11 259,574 wsPk k=0.387，面板展開 false
+    t =    94.22s Opening default application for URL http://127.0.0.1:8765/risk-map-preview/?from=2
+    t =    94.37s     Wait for com.apple.mobilesafari to idle
+    t =    95.07s Wait for com.apple.mobilesafari to become Running Foreground
+    t =    98.33s Waiting 20.0s for "放大" Button to exist
+    t =    99.33s     Checking `Expect predicate `existsNoRetry == 1` for object "放大" Button`
+    t =    99.33s         Checking existence of `"放大" Button`
+    t =   100.61s Find the "放大" Button
+PASS M01 首屏看得到底部面板的摘要 面板 [11.0, 619.0, 380.0, 66.0]，可視高 678.0
+    t =   102.10s Find the Application 'com.apple.mobilesafari'
+    t =   102.54s Find the Application 'com.apple.mobilesafari'
+    t =   102.88s Tap Application 'com.apple.mobilesafari'[0.00, 0.00] -> (201.0, 714.0)
+    t =   102.88s     Wait for com.apple.mobilesafari to idle
+    t =   102.89s     Find the Application 'com.apple.mobilesafari'
+    t =   103.24s     Check for interrupting elements affecting "Safari" Application
+    t =   103.53s     Synthesize event
+    t =   103.56s         Find the Application 'com.apple.mobilesafari'
+    t =   103.81s         Find the Application 'com.apple.mobilesafari'
+    t =   104.13s         Find the Application 'com.apple.mobilesafari'
+    t =   104.77s     Wait for com.apple.mobilesafari to idle
+PASS M02 點面板：拉起，頁面不跳動 高 350.0，捲動 0.0（第 1 下），網頁載入次數 1.0→1.0，手指紀錄 按-10 201,652 a k=0.238；touch×1；放-10 201,652 a k=0.238；點擊 a
+    t =   106.44s Find the Application 'com.apple.mobilesafari'
+    t =   107.02s Find the Application 'com.apple.mobilesafari'
+    t =   107.31s Tap Application 'com.apple.mobilesafari'[0.00, 0.00] -> (201.0, 572.0)
+    t =   107.31s     Wait for com.apple.mobilesafari to idle
+    t =   107.32s     Find the Application 'com.apple.mobilesafari'
+    t =   107.58s     Check for interrupting elements affecting "Safari" Application
+    t =   107.91s     Synthesize event
+    t =   107.95s         Find the Application 'com.apple.mobilesafari'
+    t =   108.27s         Find the Application 'com.apple.mobilesafari'
+    t =   108.60s         Find the Application 'com.apple.mobilesafari'
+    t =   109.22s     Wait for com.apple.mobilesafari to idle
+    t =   112.01s Get number of matches for: Descendants matching type Keyboard
+PASS M02 點面板裡的搜尋：不會自動放大，欄位沒有被鍵盤蓋住 鍵盤 true，焦點 llQ，縮放 1.0，欄位 [25.0, 183.0, 352.0, 44.0]，可視範圍 268.0–678.0，捲動 305.0
+    t =   112.71s Type '東勢' into Application 'com.apple.mobilesafari'
+    t =   112.71s     Wait for com.apple.mobilesafari to idle
+    t =   112.72s     Find the Application 'com.apple.mobilesafari'
+    t =   113.11s     Check for interrupting elements affecting "Safari" Application
+    t =   113.46s     Synthesize event
+    t =   115.46s     Wait for com.apple.mobilesafari to idle
+PASS M02 輸入中文：列表跟著變 東勢 → 2.0 列
+    t =   117.98s Opening default application for URL http://127.0.0.1:8765/risk-map-preview/map/
+    t =   118.16s     Wait for com.apple.mobilesafari to idle
+    t =   118.81s Wait for com.apple.mobilesafari to become Running Foreground
+PASS G01 完整地圖：街道底圖載入，或說明原因後退回 gl=0 瀏覽器停止了 3D 繪圖，已改用行政區分色。
+重試
+
+    t =   144.61s Waiting 20.0s for "放大" Button to exist
+    t =   145.64s     Checking `Expect predicate `existsNoRetry == 1` for object "放大" Button`
+    t =   145.64s         Checking existence of `"放大" Button`
+    t =   145.91s Find the "放大" Button
+    t =   146.21s Find the Application 'com.apple.mobilesafari'
+    t =   146.29s Find the Application 'com.apple.mobilesafari'
+    t =   146.36s Find the Application 'com.apple.mobilesafari'
+    t =   146.43s Find the Application 'com.apple.mobilesafari'
+    t =   146.50s Press Application 'com.apple.mobilesafari'[0.00, 0.00] -> (201.0, 436.4) for 0.0 seconds, then drag to Application 'com.apple.mobilesafari'[0.00, 0.00] -> (111.0, 366.4) with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =   146.50s     Wait for com.apple.mobilesafari to idle
+    t =   146.51s     Find the Application 'com.apple.mobilesafari'
+    t =   146.59s     Check for interrupting elements affecting "Safari" Application
+    t =   146.68s     Synthesize event
+    t =   146.69s         Find the Application 'com.apple.mobilesafari'
+    t =   146.77s         Find the Application 'com.apple.mobilesafari'
+    t =   146.85s         Find the Application 'com.apple.mobilesafari'
+    t =   146.93s         Find the Application 'com.apple.mobilesafari'
+    t =   147.02s         Find the Application 'com.apple.mobilesafari'
+    t =   147.61s     Wait for com.apple.mobilesafari to idle
+PASS M02 完整地圖：單指拖曳移動地圖，頁面不捲動 (963.9,1081.1)→(1205.9,1269.3)，捲動 0.0（第 1 下），手指紀錄 按-8 201,374 z3 k=0.372；touch×1；移動×12；放-8 111,304 z3 k=0.372
+    t =   149.03s Checking existence of `Any (First Match)`
+    t =   149.33s Pinch with scale 2.2, velocity 2 in Any (First Match)
+    t =   149.33s     Wait for com.apple.mobilesafari to idle
+    t =   149.34s     Find the Any (First Match)
+    t =   149.59s     Check for interrupting elements affecting "互動地圖。方向鍵平移，加號與減號縮放，Esc 回上一層；也可以用縣市列表選擇。" Other
+    t =   149.74s     Synthesize event
+    t =   150.33s         Pinching with rect {{50, 234}, {302, 506}}
+    t =   151.97s     Wait for com.apple.mobilesafari to idle
+PASS M02 完整地圖：雙指放大，整頁不縮放 0.3719→1.4483
+    t =   153.86s Checking existence of `"互動地圖。方向鍵平移，加號與減號縮放，Esc 回上一層；也可以用縣市列表選擇。" Other`
+    t =   154.17s Pinch with scale 0.4, velocity -2 in "互動地圖。方向鍵平移，加號與減號縮放，Esc 回上一層；也可以用縣市列表選擇。" Other
+    t =   154.17s     Wait for com.apple.mobilesafari to idle
+    t =   154.18s     Find the "互動地圖。方向鍵平移，加號與減號縮放，Esc 回上一層；也可以用縣市列表選擇。" Other
+    t =   154.46s     Check for interrupting elements affecting "互動地圖。方向鍵平移，加號與減號縮放，Esc 回上一層；也可以用縣市列表選擇。" Other
+    t =   154.59s     Synthesize event
+    t =   154.84s         Pinching with rect {{50, 234}, {302, 506}}
+    t =   155.46s     Wait for com.apple.mobilesafari to idle
+PASS M02 完整地圖：雙指捏合，地圖縮小、面板不動 1.4483→0.5874，手指紀錄 按-8 201,374 z3 k=0.372；touch×1；移動×12；放-8 111,304 z3 k=0.372；按-7 198,423 m8 k=0.372；按-6 204,426 m8 k=0.372；touch×2；gesturestart；移動×30；放-7 191,412 m8 k=1.448；放-6 210,437 m8 k=1.448；按-5 57,180 glN k=1.448；touch×2；按-4 345,669 d k=1.448；touch×2；gesturestart；gesturestart；移動×25；放-5 141,326 glN k=0.587；放-4 260,523 wsPk k=0.587，面板展開 false
+    t =   157.11s Find the Application 'com.apple.mobilesafari'
+    t =   157.26s Find the Application 'com.apple.mobilesafari'
+    t =   157.54s Find the Application 'com.apple.mobilesafari'
+    t =   157.66s Find the Application 'com.apple.mobilesafari'
+    t =   157.77s Press Application 'com.apple.mobilesafari'[0.00, 0.00] -> (201.0, 686.0) for 0.0 seconds, then drag to Application 'com.apple.mobilesafari'[0.00, 0.00] -> (201.0, 444.0) with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =   157.77s     Wait for com.apple.mobilesafari to idle
+    t =   157.78s     Find the Application 'com.apple.mobilesafari'
+    t =   157.90s     Check for interrupting elements affecting "Safari" Application
+    t =   158.03s     Synthesize event
+    t =   158.04s         Find the Application 'com.apple.mobilesafari'
+    t =   158.13s         Find the Application 'com.apple.mobilesafari'
+    t =   158.24s         Find the Application 'com.apple.mobilesafari'
+    t =   158.34s         Find the Application 'com.apple.mobilesafari'
+    t =   158.44s         Find the Application 'com.apple.mobilesafari'
+    t =   159.36s     Wait for com.apple.mobilesafari to idle
+PASS M02 完整地圖：拖曳面板拉起，頁面不捲動 67.0→283.0（第 1 下）
+PASS E00 沒有 JavaScript 錯誤 
+    t =   160.94s Tear Down
+Test Case '-[UITests.Gestures testAll]' passed (168.710 seconds).
+Test Suite 'Gestures' passed at 2026-12-30 23:59:05.056.
+	 Executed 1 test, with 0 failures (0 unexpected) in 168.710 (168.712) seconds
+Test Suite 'UITests.xctest' passed at 2026-12-30 23:59:05.057.
+	 Executed 1 test, with 0 failures (0 unexpected) in 168.710 (168.714) seconds
+Test Suite 'All tests' passed at 2026-12-30 23:59:05.058.
+	 Executed 1 test, with 0 failures (0 unexpected) in 168.710 (168.717) seconds
+2026-12-30 23:59:06.256 xcodebuild[9576:31107] [MT] IDETestOperationsObserverDebug: 221.376 elapsed -- Testing started completed.
+2026-12-30 23:59:06.256 xcodebuild[9576:31107] [MT] IDETestOperationsObserverDebug: 0.018 sec, +0.018 sec -- start
+2026-12-30 23:59:06.256 xcodebuild[9576:31107] [MT] IDETestOperationsObserverDebug: 221.376 sec, +221.358 sec -- end
+
+Test session results, code coverage, and logs:
+	/tmp/dd/Logs/Test/Test-UITests-2026.12.30_23-55-22-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

@@ -1,0 +1,16 @@
+PASS	M01	首頁打開，沒有橫向溢出	Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5 Mobile/15E148 Safari/604.1 402.0x714.0
+PASS	M02	單指在地圖上往上滑：頁面捲動，地圖不動	捲動 395.0（第 1 下），地圖 0.2634→0.2634
+PASS	M02	單指從收合的面板往上滑：頁面捲動，面板不打開	捲動 355.0（第 1 下），面板展開 false
+PASS	M02	單指橫滑：提示用兩指操作，頁面不動	提示：用兩指移動或縮放地圖
+PASS	M02	雙指張開：地圖放大，整頁不縮放、不捲動	地圖 0.2634→0.8268，頁面縮放 1.0，捲動 0.0→0.0，目標 true
+PASS	M02	雙指捏合：地圖縮小，整頁不縮放	0.8268→0.337，手指紀錄 放95 201,28 w8 k=0.263；點擊 w8；按96 171,500 ml ld k=0.263；touch×1；移動×5；取消96 0,0 ml ld k=0.263；按97 201,275 a k=0.263；touch×1；移動×2；取消97 0,0 a k=0.263；按98 163,673 a k=0.263；touch×1；移動×3；取消98 0,0 a k=0.263；按99 201,275 m8 k=0.263；touch×1；移動×3；取消99 0,0 m8 k=0.263；按0 111,480 path k=0.263；touch×1；移動×19；放0 261,480 path k=0.263；按2 198,517 path k=0.263；touch×2；按1 204,521 path k=0.263；touch×2；gesturestart；gesturestart；移動×78；放2 190,506 path k=0.827；放1 212,532 path k=0.827；按4 57,333 path k=0.827；touch×2；按3 345,705 d k=0.827；touch×2；gesturestart；gesturestart；移動×38；放4 142,444 path k=0.337；放3 260,594 d k=0.337，面板展開 false
+PASS	M01	首屏看得到底部面板的摘要	面板 [11.0, 647.0, 380.0, 66.0]，可視高 714.0
+PASS	M02	點面板：拉起，頁面不跳動	高 378.0，捲動 0.0（第 1 下），網頁載入次數 1.0→1.0，手指紀錄 按5 201,680 a k=0.263；touch×1；放5 201,680 a k=0.263；點擊 a
+PASS	M02	點面板裡的搜尋：不會自動放大，欄位沒有被鍵盤蓋住	鍵盤 true，焦點 llQ，縮放 1.0，欄位 [25.0, 166.0, 352.0, 44.0]，可視範圍 322.0–699.0，捲動 322.0
+PASS	M02	輸入中文：列表跟著變	東勢 → 2.0 列
+PASS	G01	完整地圖：街道底圖載入，或說明原因後退回	gl=1 
+PASS	M02	完整地圖：單指拖曳移動地圖，頁面不捲動	(958.9,1073.9)→(1419.5,1432.4)，捲動 0.0（第 1 下），手指紀錄 按7 201,389 maplibregl-canvas k=0.404；touch×1；移動×7；放7 111,319 maplibregl-canvas k=0.404
+PASS	M02	完整地圖：雙指放大，整頁不縮放	0.4041→1.9572
+PASS	M02	完整地圖：雙指捏合，地圖縮小、面板不動	1.9572→0.7926，手指紀錄 按7 201,389 maplibregl-canvas k=0.404；touch×1；移動×7；放7 111,319 maplibregl-canvas k=0.404；按8 198,442 maplibregl-canvas k=0.404；按9 204,444 maplibregl-canvas k=0.404；touch×2；gesturestart；移動×72；放8 192,431 maplibregl-canvas k=1.879；放9 210,455 maplibregl-canvas k=1.879；按11 57,181 maplibregl-canvas k=1.957；touch×2；按10 345,705 d k=1.957；touch×2；gesturestart；gesturestart；移動×36；放11 142,337 maplibregl-canvas k=0.793；放10 260,549 wsPk k=0.793，面板展開 false
+PASS	M02	完整地圖：拖曳面板拉起，頁面不捲動	67.0→304.0（第 1 下）
+PASS	E00	沒有 JavaScript 錯誤	
