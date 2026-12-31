@@ -17,7 +17,7 @@ jobs:
       - run: npm i --no-save --no-audit --no-fund playwright@1.66.1 && npx playwright install --with-deps chromium && echo "CHROME_PATH=$(node -e "console.log(require('playwright').chromium.executablePath())")" >> "$GITHUB_ENV"
       - if: env.WHAT == 'live' || env.WHAT == 'shots'
         run: |
-          S="simon=https://simonhc.com/renovation/ likehouse=https://likehouse.pro/"
+          S="home=https://simonhc.com/renovation/ projects=https://simonhc.com/renovation/projects/ case=https://simonhc.com/renovation/projects/hsinchu-north-3/ check=https://simonhc.com/renovation/assessment/"
           node scripts/renovation/audit/capture.mjs out/shots $S
           [ $WHAT = shots ] || bash scripts/renovation/audit/lh.sh out/lh $S
       - if: env.WHAT == 'build'
