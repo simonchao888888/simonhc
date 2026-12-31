@@ -1,37 +1,5 @@
 [
  {
-  "at": "2026-12-25T08:44:08+08:00",
-  "stage": "events",
-  "day": "2026-12-25",
-  "ok": true,
-  "results": {
-   "events": {
-    "green": 0,
-    "yellow": 0,
-    "red": 0,
-    "ai": 0,
-    "backfill": 0
-   },
-   "calendar": {
-    "pending": 0,
-    "added": 0
-   },
-   "media": {
-    "events": 105,
-    "themes": {
-     "policy": 69,
-     "realestate": 3,
-     "banking": 21,
-     "insurance": 2,
-     "bonds": 3,
-     "stocks": 6,
-     "tech": 1
-    },
-    "changed": false
-   }
-  }
- },
- {
   "at": "2026-12-25T09:35:32+08:00",
   "stage": "indicators",
   "day": "2026-12-25",
@@ -5357,6 +5325,58 @@
      "tech": 1
     },
     "changed": false
+   }
+  }
+ },
+ {
+  "at": "2027-01-01T05:01:59+08:00",
+  "stage": "all",
+  "day": "2027-01-01",
+  "ok": true,
+  "results": {
+   "indicators": {
+    "ok": 23,
+    "bad": 0
+   },
+   "events": {
+    "green": 0,
+    "yellow": 0,
+    "red": 0,
+    "ai": 0,
+    "backfill": 0
+   },
+   "calendar": {
+    "pending": 0,
+    "added": 0
+   },
+   "media": {
+    "events": 111,
+    "themes": {
+     "policy": 71,
+     "banking": 25,
+     "realestate": 3,
+     "insurance": 2,
+     "bonds": 3,
+     "stocks": 6,
+     "tech": 1
+    },
+    "changed": false
+   },
+   "newsletter": {
+    "number": 21,
+    "mode": "knowledge_feature",
+    "subject": "Simon 金融早報 第 21 期｜今日知識專題：房屋增貸是什麼？可增貸額度怎麼算、成本與風險一次看懂"
+   },
+   "precheck": {
+    "at": "2027-01-01T05:01:42+08:00",
+    "ok": true,
+    "errors": [],
+    "links": 9
+   },
+   "probe": {
+    "9158": "ok",
+    "6019": "ok",
+    "6549": "ok"
    }
   }
  }
