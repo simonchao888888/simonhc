@@ -24,6 +24,7 @@ jobs:
         run: |
           git fetch -q --depth=1 origin reno-cases || true
           node scripts/renovation/sync_content.mjs && npx astro build > "$RUNNER_TEMP/b.log" 2>&1 || { tail -40 "$RUNNER_TEMP/b.log"; exit 1; }
+          node scripts/renovation/link_sites.mjs
           node scripts/renovation/audit/serve.mjs dist 8850 & sleep 2; U=http://localhost:8850/renovation
           node scripts/renovation/audit/capture.mjs out/shots b6=$U/ b6-projects=$U/projects/ b6-check=$U/assessment/
           bash scripts/renovation/audit/lh.sh out/lh home=$U/ projects=$U/projects/ case=$U/projects/hsinchu-north-3/ check=$U/assessment/

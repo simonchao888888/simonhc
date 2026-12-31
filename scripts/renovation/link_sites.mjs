@@ -9,4 +9,6 @@ if (existsSync(join(D, 'old-house'))) walk(join(D, 'old-house'));
 const v = (readFileSync(join(D, 'interior/index.html'), 'utf8').match(/\bb\d+(?=\/app\.js)/) || [])[0];
 put(join(D, 'interior/index.html'), '<a href="/old-house/">台灣老屋再生研究所</a>', '<a href="/renovation/">老屋價值再造：資產健檢與委託</a>');
 if (v) put(join(D, `interior/${v}/site.js`), "['/old-house/', '台灣老屋再生研究所'], ", "['/renovation/', '老屋價值再造：資產健檢與委託'], ");
+// 老屋前台的互動程式用低優先權下載，先讓文字和主照片出來
+const low = (d) => { for (const f of readdirSync(d)) { const p = join(d, f); if (statSync(p).isDirectory()) { if (f !== 'admin') low(p); } else if (f === 'index.html') { const t = readFileSync(p, 'utf8'), u = t.replaceAll('<script type="module" src="/_astro/', '<script type="module" fetchpriority="low" src="/_astro/'); if (u !== t) writeFileSync(p, u); } } }; low(join(D, 'renovation'));
 console.log(`跨站連結：更新 ${n} 個檔案`);

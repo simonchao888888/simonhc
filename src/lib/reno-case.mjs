@@ -41,7 +41,7 @@ export function caseNums(c) {
 const BIG = '(max-width: 1320px) 100vw, 1240px';
 export function pic(p, img, { sizes = BIG, eager = false, high = eager } = {}) {
   const w = [640, 1280, 1600].filter((x, i) => !i || x <= p.w * 1.25), one = img.single;
-  return `<img src="${esc(img(p, w[Math.min(1, w.length - 1)]))}"${one ? '' : ` srcset="${w.map((x) => `${esc(img(p, x))} ${x}w`).join(', ')}" sizes="${sizes}"`} width="${p.w}" height="${p.h}" alt="${esc(altOf(p))}" loading="${eager ? 'eager' : 'lazy'}"${high ? ' fetchpriority="high"' : ''} decoding="async">`;
+  return `<img src="${esc(img(p, w[Math.min(1, w.length - 1)]))}"${one ? '' : ` srcset="${w.map((x) => `${esc(img(p, x))} ${x}w`).join(', ')}" sizes="${sizes}"`} width="${p.w}" height="${p.h}" alt="${esc(altOf(p))}" loading="${eager ? 'eager' : 'lazy'}"${high ? ' fetchpriority="high"' : ''} decoding="${eager ? 'sync' : 'async'}">`;
 }
 /** 前後對照：同角度可以拖曳，不同角度就並排。拖曳行為在 scripts/reno/compare.js */
 export function compare(pair, img, o = {}) {
