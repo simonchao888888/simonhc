@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-26T18:47:50+08:00",
-  "env": "production",
-  "job": "collect",
-  "status": "error",
-  "msg": "fsc_news: ['https://www.fsc.gov.tw/RSS/Messages?serno=201202290009&language=chinese → HTTP 403', 'https://www.fsc.gov.tw/ch/home.jsp?id=96&parentpath=0,2 → HTTP 403']"
- },
- {
   "at": "2026-12-26T18:47:59+08:00",
   "env": "production",
   "job": "events",
@@ -3498,5 +3491,12 @@
   "job": "monthly",
   "status": "ok",
   "msg": "67 則事件"
+ },
+ {
+  "at": "2027-01-01T11:50:14+08:00",
+  "env": "production",
+  "job": "precheck",
+  "status": "ok",
+  "msg": "通過，9 個連結"
  }
 ]
