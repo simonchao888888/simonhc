@@ -1,0 +1,691 @@
+{
+ "kind": "monthly",
+ "date": "2027-01-01",
+ "period": [
+  "2026-12-01",
+  "2026-12-31"
+ ],
+ "built_at": "2027-01-01T11:18:54+08:00",
+ "title": "金融政策月回顧｜2026-12-01 至 2026-12-31",
+ "events": [
+  {
+   "id": "8fae97a2f64f",
+   "title": "Minutes of the Federal Open Market Committee, December 8-9, 2026",
+   "institution": "Federal Reserve Board",
+   "date": "2026-12-31",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261230a.htm",
+   "summary": null
+  },
+  {
+   "id": "67f8470f5b86",
+   "title": "115年11月銀行衍生性金融商品交易量統計",
+   "institution": "中央銀行",
+   "date": "2026-12-31",
+   "url": "https://www.cbc.gov.tw/tw/cp-302-198501-7f358-1.html",
+   "summary": null
+  },
+  {
+   "id": "6ac3cae1d9c6",
+   "title": "115年11月存款不足退票概況",
+   "institution": "中央銀行",
+   "date": "2026-12-28",
+   "url": "https://www.cbc.gov.tw/tw/cp-302-198435-3ec6a-1.html",
+   "summary": null
+  },
+  {
+   "id": "74dc37412b79",
+   "title": "115年11月全體金融機構流動準備計提情形",
+   "institution": "中央銀行",
+   "date": "2026-12-28",
+   "url": "https://www.cbc.gov.tw/tw/cp-302-198436-a3874-1.html",
+   "summary": null
+  },
+  {
+   "id": "4c66a6627a91",
+   "title": "115年9月底本國銀行國家風險統計",
+   "institution": "中央銀行",
+   "date": "2026-12-28",
+   "url": "https://www.cbc.gov.tw/tw/cp-302-198434-064f6-1.html",
+   "summary": null
+  },
+  {
+   "id": "99982e604248",
+   "title": "116年1月364天期定期存單開標結果",
+   "institution": "中央銀行",
+   "date": "2026-12-28",
+   "url": "https://www.cbc.gov.tw/tw/cp-302-198497-3e0ce-1.html",
+   "summary": null
+  },
+  {
+   "id": "44e665a4bced",
+   "title": "Isabel Schnabel: Interview with Frankfurter Allgemeine Zeitung",
+   "institution": "European Central Bank",
+   "date": "2026-12-24",
+   "url": "https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261224~e2c981aef6.en.html",
+   "summary": null
+  },
+  {
+   "id": "fbd5d43a109d",
+   "title": "115年11月消費者貸款及建築貸款餘額統計表",
+   "institution": "中央銀行",
+   "date": "2026-12-24",
+   "url": "https://www.cbc.gov.tw/tw/cp-302-197419-ca895-1.html",
+   "summary": null
+  },
+  {
+   "id": "203674f49f27",
+   "title": "中央銀行重要人事異動",
+   "institution": "中央銀行",
+   "date": "2026-12-24",
+   "url": "https://www.cbc.gov.tw/tw/cp-302-197418-f7705-1.html",
+   "summary": null
+  },
+  {
+   "id": "1820ef45d4bc",
+   "title": "115年11月金融情況",
+   "institution": "中央銀行",
+   "date": "2026-12-23",
+   "url": "https://www.cbc.gov.tw/tw/cp-302-197408-29f19-1.html",
+   "summary": null
+  },
+  {
+   "id": "1c7e627c57d0",
+   "title": "116年第1季中央銀行定期存單標售發行資訊",
+   "institution": "中央銀行",
+   "date": "2026-12-23",
+   "url": "https://www.cbc.gov.tw/tw/cp-302-197416-9bab2-1.html",
+   "summary": null
+  },
+  {
+   "id": "37fe69299412",
+   "title": "媒體報導學者對央行匯率政策及政府成立主權基金相關議題之看法，與事實不符",
+   "institution": "中央銀行",
+   "date": "2026-12-22",
+   "url": "https://www.cbc.gov.tw/tw/cp-302-197392-bdc7e-1.html",
+   "summary": null
+  },
+  {
+   "id": "436d5753c225",
+   "title": "115年11月份台北外匯市場概況",
+   "institution": "中央銀行",
+   "date": "2026-12-22",
+   "url": "https://www.cbc.gov.tw/tw/cp-302-197393-f7d4e-1.html",
+   "summary": null
+  },
+  {
+   "id": "897eef023af2",
+   "title": "發售「丁未羊年生肖紀念套幣」",
+   "institution": "中央銀行",
+   "date": "2026-12-22",
+   "url": "https://www.cbc.gov.tw/tw/cp-302-197400-03e56-1.html",
+   "summary": null
+  },
+  {
+   "id": "db2f9ecb793e",
+   "title": "ECB updates macroprudential policy strategy for banking sector focusing on build-up of releasable capital buffers",
+   "institution": "European Central Bank",
+   "date": "2026-12-21",
+   "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261221_1~3342f1c4a1.en.html",
+   "summary": null
+  },
+  {
+   "id": "f5a2e9e44257",
+   "title": "Eurosystem position paper outlines concrete proposals related to upcoming reform of EU prudential framework",
+   "institution": "European Central Bank",
+   "date": "2026-12-21",
+   "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261221~54ea4b183b.en.html",
+   "summary": null
+  },
+  {
+   "id": "b3c0dd7ff87b",
+   "title": "Decisions taken by the Governing Council of the ECB (in addition to decisions setting interest rates)",
+   "institution": "European Central Bank",
+   "date": "2026-12-18",
+   "url": "https://www.ecb.europa.eu//press/govcdec/otherdec/2026/html/ecb.gc261218~2d21328f73.en.html",
+   "summary": null
+  },
+  {
+   "id": "1034956f8fa3",
+   "title": "ECB wage tracker at 2.7% in 2027",
+   "institution": "European Central Bank",
+   "date": "2026-12-18",
+   "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261218~93a5f27344.en.html",
+   "summary": null
+  },
+  {
+   "id": "1908d4b44d84",
+   "title": "Federal Reserve Board issues enforcement action with former employee of Heritage State Bank",
+   "institution": "Federal Reserve Board",
+   "date": "2026-12-18",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261217a.htm",
+   "summary": null
+  },
+  {
+   "id": "716d09a45ee6",
+   "title": "Federal Reserve Board announces termination of enforcement action with Peoples-Marion Bancorp, Inc. and The Peoples Bank",
+   "institution": "Federal Reserve Board",
+   "date": "2026-12-18",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261217b.htm",
+   "summary": null
+  },
+  {
+   "id": "a2a00f4f65a9",
+   "title": "115年12月17日央行理監事會後記者會簡報及外界關心之議題",
+   "institution": "中央銀行",
+   "date": "2026-12-17",
+   "url": "https://www.cbc.gov.tw/tw/cp-302-197374-51b32-1.html",
+   "summary": null
+  },
+  {
+   "id": "17755fc3c49b",
+   "title": "116年中央銀行理監事聯席會議預定日期",
+   "institution": "中央銀行",
+   "date": "2026-12-17",
+   "url": "https://www.cbc.gov.tw/tw/cp-302-197354-6795d-1.html",
+   "summary": null
+  },
+  {
+   "id": "c0fa3e6b0889",
+   "title": "115年12月17日央行理監事會後記者會參考資料",
+   "institution": "中央銀行",
+   "date": "2026-12-17",
+   "url": "https://www.cbc.gov.tw/tw/cp-302-197350-43673-1.html",
+   "summary": null
+  },
+  {
+   "id": "bfa4318791ef",
+   "title": "金管會呼籲消費者勿購買未經主管機關核准之境外保險商品",
+   "institution": "金融監督管理委員會",
+   "date": "2026-12-17",
+   "url": "https://www.fsc.gov.tw/ch/home.jsp?id=96&parentpath=0,2&mcustomize=news_view.jsp&dataserno=202612170002&dtable=News",
+   "summary": null
+  },
+  {
+   "id": "db8b2a627fd3",
+   "title": "本國銀行115年10月底辦理中小企業放款情形",
+   "institution": "金融監督管理委員會",
+   "date": "2026-12-17",
+   "url": "https://www.fsc.gov.tw/ch/home.jsp?id=96&parentpath=0,2&mcustomize=news_view.jsp&dataserno=202612170001&dtable=News",
+   "summary": null
+  },
+  {
+   "id": "9c8d4e8a9569",
+   "title": "勿信來路不明免費短劇App！數發部攜手金管會提醒民眾防範手機遠端盜轉，守......",
+   "institution": "金融監督管理委員會",
+   "date": "2026-12-16",
+   "url": "https://www.fsc.gov.tw/ch/home.jsp?id=96&parentpath=0,2&mcustomize=news_view.jsp&dataserno=202612160002&dtable=News",
+   "summary": null
+  },
+  {
+   "id": "523dbfcb1fce",
+   "title": "中央銀行理監事聯席會議決議新聞稿",
+   "institution": "中央銀行",
+   "date": "2026-12-16",
+   "url": "https://www.cbc.gov.tw/tw/cp-302-197347-b0c83-1.html",
+   "summary": null
+  },
+  {
+   "id": "aca7c17a38d8",
+   "title": "ECB selects design for new euro banknotes",
+   "institution": "European Central Bank",
+   "date": "2026-12-15",
+   "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261214~b573aaf2f2.en.html",
+   "summary": null
+  },
+  {
+   "id": "4764ccb000d9",
+   "title": "金融監督管理委員會召開本國銀行總經理第62次業務聯繫會議",
+   "institution": "金融監督管理委員會",
+   "date": "2026-12-15",
+   "url": "https://www.fsc.gov.tw/ch/home.jsp?id=96&parentpath=0,2&mcustomize=news_view.jsp&dataserno=202612150003&dtable=News",
+   "summary": null
+  },
+  {
+   "id": "717c3e36920b",
+   "title": "金管會與美國證管會共同舉辦「SEC區域交流訓練計畫」圓滿閉幕",
+   "institution": "金融監督管理委員會",
+   "date": "2026-12-15",
+   "url": "https://www.fsc.gov.tw/ch/home.jsp?id=96&parentpath=0,2&mcustomize=news_view.jsp&dataserno=202612150002&dtable=News",
+   "summary": null
+  },
+  {
+   "id": "6aab92ab9a75",
+   "title": "金管會督導投保中心落實投資人保護，提醒團體訴訟已獲得賠償款之投資人洽該中......",
+   "institution": "金融監督管理委員會",
+   "date": "2026-12-15",
+   "url": "https://www.fsc.gov.tw/ch/home.jsp?id=96&parentpath=0,2&mcustomize=news_view.jsp&dataserno=202612150001&dtable=News",
+   "summary": null
+  },
+  {
+   "id": "fbd667346a6a",
+   "title": "財115-7期（364天期）國庫券開標結果",
+   "institution": "中央銀行",
+   "date": "2026-12-15",
+   "url": "https://www.cbc.gov.tw/tw/cp-302-197334-fb69d-1.html",
+   "summary": null
+  },
+  {
+   "id": "bd59b28eca8e",
+   "title": "金融監督管理委員會證券期貨局每日新聞（115年12月16日）",
+   "institution": "金融監督管理委員會",
+   "date": "2026-12-15",
+   "url": "https://www.fsc.gov.tw/ch/home.jsp?id=96&parentpath=0,2&mcustomize=news_view.jsp&dataserno=202612160001&dtable=News",
+   "summary": null
+  },
+  {
+   "id": "18002c828e01",
+   "title": "ECB adopts opinions on appointment of its future President and two Executive Board members",
+   "institution": "European Central Bank",
+   "date": "2026-12-14",
+   "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261214_1~0cab69b29f.en.html",
+   "summary": null
+  },
+  {
+   "id": "f1228848a4fa",
+   "title": "115年11月銀行辦理人民幣業務概況",
+   "institution": "中央銀行",
+   "date": "2026-12-14",
+   "url": "https://www.cbc.gov.tw/tw/cp-302-197330-86dd0-1.html",
+   "summary": null
+  },
+  {
+   "id": "0a82cc59f42b",
+   "title": "Federal Reserve Board issues enforcement actions with former employee of BancFirst, former employee of Bank of Hawaii, and former employee of Frost Bank",
+   "institution": "Federal Reserve Board",
+   "date": "2026-12-12",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261211a.htm",
+   "summary": null
+  },
+  {
+   "id": "0c138dd2cd58",
+   "title": "115年11月份許可之外匯業務",
+   "institution": "中央銀行",
+   "date": "2026-12-11",
+   "url": "https://www.cbc.gov.tw/tw/cp-302-197321-df2ce-1.html",
+   "summary": null
+  },
+  {
+   "id": "898dac2897b8",
+   "title": "金融監督管理委員會證券期貨局每日新聞（115年12月14日）",
+   "institution": "金融監督管理委員會",
+   "date": "2026-12-11",
+   "url": "https://www.fsc.gov.tw/ch/home.jsp?id=96&parentpath=0,2&mcustomize=news_view.jsp&dataserno=202612140002&dtable=News",
+   "summary": null
+  },
+  {
+   "id": "2b86f50090df",
+   "title": "Frank Elderson: Interview with Milano Finanza",
+   "institution": "European Central Bank",
+   "date": "2026-12-10",
+   "url": "https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261209~58445ec832.en.html",
+   "summary": null
+  },
+  {
+   "id": "8855bc9babf2",
+   "title": "Federal Reserve issues FOMC statement",
+   "institution": "Federal Reserve Board",
+   "date": "2026-12-10",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+   "summary": null
+  },
+  {
+   "id": "94000af7f011",
+   "title": "Frank Elderson: Bank resilience in the age of AI and emerging risks to cryptography",
+   "institution": "European Central Bank",
+   "date": "2026-12-10",
+   "url": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261209~e64049f200.en.html",
+   "summary": null
+  },
+  {
+   "id": "7b609cbc0727",
+   "title": "金管會對15家銀行行員因涉嫌收受地政士回扣所涉缺失之行政處分",
+   "institution": "金融監督管理委員會",
+   "date": "2026-12-10",
+   "url": "https://www.fsc.gov.tw/ch/home.jsp?id=96&parentpath=0,2&mcustomize=news_view.jsp&dataserno=202612100004&dtable=News",
+   "summary": null
+  },
+  {
+   "id": "e9fddf7b95f7",
+   "title": "金管會對臺灣新光商業銀行辦理不動產授信業務相關徵授信及貸後管理作業所涉缺......",
+   "institution": "金融監督管理委員會",
+   "date": "2026-12-10",
+   "url": "https://www.fsc.gov.tw/ch/home.jsp?id=96&parentpath=0,2&mcustomize=news_view.jsp&dataserno=202612100003&dtable=News",
+   "summary": null
+  },
+  {
+   "id": "bb330752790e",
+   "title": "115年10月份信用卡、現金卡及電子支付機構業務資訊",
+   "institution": "金融監督管理委員會",
+   "date": "2026-12-10",
+   "url": "https://www.fsc.gov.tw/ch/home.jsp?id=96&parentpath=0,2&mcustomize=news_view.jsp&dataserno=202612100006&dtable=News",
+   "summary": null
+  },
+  {
+   "id": "94b2dad1b023",
+   "title": "115年11月準備貨幣",
+   "institution": "中央銀行",
+   "date": "2026-12-10",
+   "url": "https://www.cbc.gov.tw/tw/cp-302-197316-64749-1.html",
+   "summary": null
+  },
+  {
+   "id": "dc1c965fdf38",
+   "title": "金管會召開115年壽險業負責人業務聯繫會議暨表揚典禮",
+   "institution": "金融監督管理委員會",
+   "date": "2026-12-10",
+   "url": "https://www.fsc.gov.tw/ch/home.jsp?id=96&parentpath=0,2&mcustomize=news_view.jsp&dataserno=202612110001&dtable=News",
+   "summary": null
+  },
+  {
+   "id": "e9e0ceba2687",
+   "title": "115年10月底本國銀行逾期放款情形",
+   "institution": "金融監督管理委員會",
+   "date": "2026-12-09",
+   "url": "https://www.fsc.gov.tw/ch/home.jsp?id=96&parentpath=0,2&mcustomize=news_view.jsp&dataserno=202612100005&dtable=News",
+   "summary": null
+  },
+  {
+   "id": "7547f1ebafbf",
+   "title": "Philip R. Lane: Interview with Le Monde",
+   "institution": "European Central Bank",
+   "date": "2026-12-08",
+   "url": "https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261208~e1478da05e.en.html",
+   "summary": null
+  },
+  {
+   "id": "5e76729b8b2c",
+   "title": "金管會公布 116年度金融檢查重點",
+   "institution": "金融監督管理委員會",
+   "date": "2026-12-08",
+   "url": "https://www.fsc.gov.tw/ch/home.jsp?id=96&parentpath=0,2&mcustomize=news_view.jsp&dataserno=202612080002&dtable=News",
+   "summary": null
+  },
+  {
+   "id": "7441bd175b32",
+   "title": "115年11月金融業拆款市場及商業本票市場統計",
+   "institution": "中央銀行",
+   "date": "2026-12-07",
+   "url": "https://www.cbc.gov.tw/tw/cp-302-195293-c62f3-1.html",
+   "summary": null
+  },
+  {
+   "id": "55ad9ec93e2c",
+   "title": "因應近期金融資安事件，金管會督促業者加速檢視防護並加快應變步調",
+   "institution": "金融監督管理委員會",
+   "date": "2026-12-07",
+   "url": "https://www.fsc.gov.tw/ch/home.jsp?id=96&parentpath=0,2&mcustomize=news_view.jsp&dataserno=202612070004&dtable=News",
+   "summary": null
+  },
+  {
+   "id": "71f93db73c4d",
+   "title": "金管會與美國證券管理委員會(SEC)合作舉辦「SEC區域交流訓練計畫」",
+   "institution": "金融監督管理委員會",
+   "date": "2026-12-07",
+   "url": "https://www.fsc.gov.tw/ch/home.jsp?id=96&parentpath=0,2&mcustomize=news_view.jsp&dataserno=202612070001&dtable=News",
+   "summary": null
+  },
+  {
+   "id": "03b633438189",
+   "title": "楊金龍總裁115年12月10日出席財金公司115年度金融資訊系統年會專題演講—代幣化金融與央行貨幣的角色",
+   "institution": "中央銀行",
+   "date": "2026-12-07",
+   "url": "https://www.cbc.gov.tw/tw/cp-302-195309-35210-1.html",
+   "summary": null
+  },
+  {
+   "id": "f2cef3cdd1ef",
+   "title": "Federal Reserve Board announces approval of application by First Bancorp",
+   "institution": "Federal Reserve Board",
+   "date": "2026-12-05",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/orders20261204a.htm",
+   "summary": null
+  },
+  {
+   "id": "0483f1ea5f67",
+   "title": "Boris Vujčić: The AI opportunity for the euro area and the ECB",
+   "institution": "European Central Bank",
+   "date": "2026-12-04",
+   "url": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261204~b7cc128979.en.html",
+   "summary": null
+  },
+  {
+   "id": "bdb25a560cde",
+   "title": "增額發行115年甲類第9期（10年期）中央政府建設公債開標結果",
+   "institution": "中央銀行",
+   "date": "2026-12-04",
+   "url": "https://www.cbc.gov.tw/tw/cp-302-195288-2cc71-1.html",
+   "summary": null
+  },
+  {
+   "id": "792166ebb4f7",
+   "title": "金融監督管理委員會證券期貨局每日新聞（115年12月7日）",
+   "institution": "金融監督管理委員會",
+   "date": "2026-12-04",
+   "url": "https://www.fsc.gov.tw/ch/home.jsp?id=96&parentpath=0,2&mcustomize=news_view.jsp&dataserno=202612070003&dtable=News",
+   "summary": null
+  },
+  {
+   "id": "8b8076f20ed9",
+   "title": "Boris Vujčić: Effective macroprudential policy in an uncertain world",
+   "institution": "European Central Bank",
+   "date": "2026-12-03",
+   "url": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261202_2~0eb24b6429.en.html",
+   "summary": null
+  },
+  {
+   "id": "f9fae77e678e",
+   "title": "115年11月底外匯存底",
+   "institution": "中央銀行",
+   "date": "2026-12-03",
+   "url": "https://www.cbc.gov.tw/tw/cp-302-195283-18c6a-1.html",
+   "summary": null
+  },
+  {
+   "id": "8cbb50bae1cb",
+   "title": "延長公開發行公司116年1月份營運情形之公告申報期限",
+   "institution": "金融監督管理委員會",
+   "date": "2026-12-03",
+   "url": "https://www.fsc.gov.tw/ch/home.jsp?id=96&parentpath=0,2&mcustomize=news_view.jsp&dataserno=202612030003&dtable=News",
+   "summary": null
+  },
+  {
+   "id": "01a5c416ba70",
+   "title": "Philip R. Lane: Interview with Die Zeit",
+   "institution": "European Central Bank",
+   "date": "2026-12-03",
+   "url": "https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261202~515cd68caf.en.html",
+   "summary": null
+  },
+  {
+   "id": "5070fbb0b4ec",
+   "title": "Philip R. Lane: The euro yield curve: 2026 versus 2019",
+   "institution": "European Central Bank",
+   "date": "2026-12-02",
+   "url": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261202_1~29936d0754.en.html",
+   "summary": null
+  },
+  {
+   "id": "ce3422f114bc",
+   "title": "ECB publishes new digital euro progress report",
+   "institution": "European Central Bank",
+   "date": "2026-12-02",
+   "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261202~8d3afd2a05.en.html",
+   "summary": null
+  },
+  {
+   "id": "6b888ae63706",
+   "title": "Christine Lagarde: Why financial literacy matters for Europe’s future",
+   "institution": "European Central Bank",
+   "date": "2026-12-02",
+   "url": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261202~325cf9f695.en.html",
+   "summary": null
+  },
+  {
+   "id": "ced38aab4798",
+   "title": "Piero Cipollone: Interview with The Banker",
+   "institution": "European Central Bank",
+   "date": "2026-12-01",
+   "url": "https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261201~8bea2e3164.en.html",
+   "summary": null
+  },
+  {
+   "id": "6cb52f3bf3d5",
+   "title": "115年12月364天期定期存單開標結果",
+   "institution": "中央銀行",
+   "date": "2026-12-01",
+   "url": "https://www.cbc.gov.tw/tw/cp-302-195275-8418e-1.html",
+   "summary": null
+  },
+  {
+   "id": "08c9c274fe51",
+   "title": "金管會發布「金融知識普及工作第八期推動計畫」 擴大金融教育推動量能 深耕......",
+   "institution": "金融監督管理委員會",
+   "date": "2026-12-01",
+   "url": "https://www.fsc.gov.tw/ch/home.jsp?id=96&parentpath=0,2&mcustomize=news_view.jsp&dataserno=202612010002&dtable=News",
+   "summary": null
+  }
+ ],
+ "indicators": [
+  {
+   "name": "美國聯邦基金目標利率區間",
+   "value": [
+    4.0,
+    4.25
+   ],
+   "unit": "%",
+   "period": "2026-12-31"
+  },
+  {
+   "name": "台灣央行重貼現率",
+   "value": 2.125,
+   "unit": "%",
+   "period": "2026-12-18"
+  },
+  {
+   "name": "美國 CPI 年增率",
+   "value": 3.73,
+   "unit": "%",
+   "period": "2026-11-01"
+  },
+  {
+   "name": "美國 PCE 物價年增率",
+   "value": 3.75,
+   "unit": "%",
+   "period": "2026-11-01"
+  },
+  {
+   "name": "美國失業率",
+   "value": 4.0,
+   "unit": "%",
+   "period": "2026-11-01"
+  },
+  {
+   "name": "美國非農就業月增",
+   "value": -6.0,
+   "unit": "千人",
+   "period": "2026-11-01"
+  },
+  {
+   "name": "美國 10 年期公債殖利率",
+   "value": 5.21,
+   "unit": "%",
+   "period": "2026-12-31"
+  },
+  {
+   "name": "台灣 CPI 年增率",
+   "value": 2.53,
+   "unit": "%",
+   "period": "2026-11"
+  },
+  {
+   "name": "五大銀行新承做購屋貸款利率",
+   "value": 2.357,
+   "unit": "%",
+   "period": "2026-11"
+  },
+  {
+   "name": "台灣購置住宅貸款餘額",
+   "value": 121394.0,
+   "unit": "億元",
+   "period": "2026-11"
+  },
+  {
+   "name": "美元兌新台幣匯率",
+   "value": 33.088,
+   "unit": "新台幣／美元",
+   "period": "2026-12-31"
+  },
+  {
+   "name": "美國 3 個月期公債殖利率",
+   "value": 4.46,
+   "unit": "%",
+   "period": "2026-12-31"
+  },
+  {
+   "name": "美國 2 年期公債殖利率",
+   "value": 4.98,
+   "unit": "%",
+   "period": "2026-12-31"
+  },
+  {
+   "name": "美國 30 年期公債殖利率",
+   "value": 5.59,
+   "unit": "%",
+   "period": "2026-12-31"
+  },
+  {
+   "name": "美國 1 年期公債殖利率",
+   "value": 4.82,
+   "unit": "%",
+   "period": "2026-12-31"
+  },
+  {
+   "name": "美國 5 年期公債殖利率",
+   "value": 5.04,
+   "unit": "%",
+   "period": "2026-12-31"
+  },
+  {
+   "name": "美國 20 年期公債殖利率",
+   "value": 5.62,
+   "unit": "%",
+   "period": "2026-12-31"
+  },
+  {
+   "name": "美國有效聯邦基金利率（EFFR）",
+   "value": 4.14,
+   "unit": "%",
+   "period": "2026-12-30"
+  },
+  {
+   "name": "美債 10 年減 2 年利差",
+   "value": 0.23,
+   "unit": "百分點",
+   "period": "2026-12-31"
+  },
+  {
+   "name": "台灣金融業隔夜拆款利率（月均）",
+   "value": 0.812,
+   "unit": "%",
+   "period": "2026-11"
+  },
+  {
+   "name": "台灣 M2 貨幣總計數年增率",
+   "value": 6.1,
+   "unit": "%",
+   "period": "2026-11"
+  },
+  {
+   "name": "本國銀行逾放比率",
+   "value": 0.15,
+   "unit": "%",
+   "period": "2026-10"
+  },
+  {
+   "name": "台灣 10 年期政府公債殖利率（月）",
+   "value": 2.001,
+   "unit": "%",
+   "period": "2026-10"
+  }
+ ]
+}

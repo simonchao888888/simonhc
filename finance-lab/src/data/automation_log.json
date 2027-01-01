@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-26T18:47:47+08:00",
-  "env": "production",
-  "job": "indicators",
-  "status": "ok",
-  "msg": "成功 23、失敗 0"
- },
- {
   "at": "2026-12-26T18:47:50+08:00",
   "env": "production",
   "job": "collect",
@@ -3498,5 +3491,12 @@
   "job": "media",
   "status": "ok",
   "msg": "新聞圖片配對 111 則：banking 25、bonds 3、insurance 2、policy 71、realestate 3、stocks 6、tech 1"
+ },
+ {
+  "at": "2027-01-01T11:18:54+08:00",
+  "env": "production",
+  "job": "monthly",
+  "status": "ok",
+  "msg": "67 則事件"
  }
 ]
