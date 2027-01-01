@@ -1,52 +1,5 @@
 [
  {
-  "at": "2026-12-25T18:02:01+08:00",
-  "stage": "daily",
-  "day": "2026-12-25",
-  "ok": true,
-  "results": {
-   "indicators": {
-    "ok": 23,
-    "bad": 0
-   },
-   "events": {
-    "green": 0,
-    "yellow": 0,
-    "red": 0,
-    "ai": 0,
-    "backfill": 0
-   },
-   "calendar": {
-    "pending": 0,
-    "added": 0
-   },
-   "media": {
-    "events": 105,
-    "themes": {
-     "policy": 69,
-     "realestate": 3,
-     "banking": 21,
-     "insurance": 2,
-     "bonds": 3,
-     "stocks": 6,
-     "tech": 1
-    },
-    "changed": false
-   },
-   "newsletter": {
-    "number": 14,
-    "mode": "daily",
-    "subject": "Simon 金融早報 第 14 期：115年11月消費者貸款及建築貸款餘額統計表"
-   },
-   "precheck": {
-    "at": "2026-12-25T18:02:01+08:00",
-    "ok": true,
-    "errors": [],
-    "links": 11
-   }
-  }
- },
- {
   "at": "2026-12-25T19:01:08+08:00",
   "stage": "events",
   "day": "2026-12-25",
@@ -6062,6 +6015,53 @@
   "results": {
    "precheck": {
     "at": "2027-01-01T11:50:14+08:00",
+    "ok": true,
+    "errors": [],
+    "links": 9
+   }
+  }
+ },
+ {
+  "at": "2027-01-01T12:01:41+08:00",
+  "stage": "daily",
+  "day": "2027-01-01",
+  "ok": true,
+  "results": {
+   "indicators": {
+    "ok": 23,
+    "bad": 0
+   },
+   "events": {
+    "green": 0,
+    "yellow": 0,
+    "red": 0,
+    "ai": 0,
+    "backfill": 0
+   },
+   "calendar": {
+    "pending": 0,
+    "added": 0
+   },
+   "media": {
+    "events": 111,
+    "themes": {
+     "policy": 71,
+     "banking": 25,
+     "realestate": 3,
+     "insurance": 2,
+     "bonds": 3,
+     "stocks": 6,
+     "tech": 1
+    },
+    "changed": false
+   },
+   "newsletter": {
+    "number": 21,
+    "mode": "knowledge_feature",
+    "subject": "Simon 金融早報 第 21 期｜今日知識專題：房屋增貸是什麼？可增貸額度怎麼算、成本與風險一次看懂"
+   },
+   "precheck": {
+    "at": "2027-01-01T12:01:41+08:00",
     "ok": true,
     "errors": [],
     "links": 9
