@@ -1,10 +1,10 @@
 {
- "generated_at": "2027-01-01T14:03:12+08:00",
- "data_as_of": "2027-01-01",
- "version": "d4bdeaad891d",
+ "generated_at": "2027-01-02T14:01:22+08:00",
+ "data_as_of": "2027-01-02",
+ "version": "64576bdcb6ef",
  "inputs": {
   "official_rows": 1465,
-  "news_items": 3557,
+  "news_items": 3559,
   "registry_events": 306
  },
  "merged_pairs": [
@@ -213,7 +213,7 @@
   "tw-2026-04-banqiao-home"
  ],
  "verification_changes": {},
- "published": 5266,
+ "published": 5268,
  "review_queue": 16,
  "review_reasons": [
   "nfa-H22L09Q1: 未核准事件不得進入公開資料",
@@ -359,13 +359,13 @@
   "司法資料：待授權確認"
  ],
  "totals": {
-  "events": 5266,
-  "verified": 4114,
+  "events": 5268,
+  "verified": 4116,
   "A": 1769,
-  "B": 2345,
+  "B": 2347,
   "C": 1152,
   "official": 1463,
-  "news": 4589,
+  "news": 4591,
   "registry": 306,
   "judicial": 0,
   "deaths_official": 1957,
@@ -373,12 +373,12 @@
   "counties": 22,
   "districts_with_events": 329,
   "districts": 368,
-  "located_road": 3310,
+  "located_road": 3311,
   "located_address": 306,
-  "new_this_month": 2,
+  "new_this_month": 4,
   "month": "2027-01",
   "merged": 46,
-  "view_residential": 4316,
+  "view_residential": 4318,
   "view_unknown_use": 508,
   "view_non_residential": 442,
   "judicial_cases": 0
