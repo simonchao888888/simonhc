@@ -1,0 +1,2 @@
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["_astro/vacancy.CbI5S20t.js","_astro/reno-calc.BRm7E158.js"])))=>i.map(i=>d[i]);
+import{t as e}from"./preload-helper.DygEbaNj.js";var t=()=>{e(()=>import(`./compare.DV1IZqwV.js`),[]),e(()=>import(`./cases.DoKRDvtS.js`),[]),document.getElementById(`vac`)&&e(()=>import(`./vacancy.CbI5S20t.js`),__vite__mapDeps([0,1]))};document.readyState===`complete`?t():window.addEventListener(`load`,t);

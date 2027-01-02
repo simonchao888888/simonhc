@@ -1,0 +1,1 @@
+import"./cases.DoKRDvtS.js";var e=document.querySelectorAll(`[data-f]`);e.forEach(t=>t.addEventListener(`click`,()=>{e.forEach(e=>e.setAttribute(`aria-pressed`,String(e===t))),document.querySelectorAll(`.cv`).forEach(e=>{e.hidden=!!t.dataset.f&&e.dataset.cat!==t.dataset.f})}));
