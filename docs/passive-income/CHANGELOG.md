@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 2027-01-02 15:41 維護模式（第 16 次）
+- 進度：QA_FAILED 0 → 0、BLOCKED 0 → 0、HUMAN_REVIEW_REQUIRED 209 → 209；警示 最低資金未知 2、試算 3（沒有變）。沒有派子代理。
+- 更新 9 頁（patches/p_104）、新增來源 0 個、更新事實 9 筆、案例 0 筆：租賃專法「最快 2026 年底前再送行政院」的時間點已過，12/31、1/1、1/2 都沒有查到送院報導，改寫為「到 2027/1/2 沒有查到已送出」，仍未三讀。whole-unit-rental、social-housing-lease、public-interest-landlord、student-housing、co-living、townhouse-split-rental（法規段與事實）、suite-subletting、sublease-master、room-rental（事實）。
+- 核對後不用改：0050、0056 的 2027 年 1 月配息金額與除息日仍待公告（工商時報 12/29），market-cap-etf 頁已照寫；郵局 12/23 新利率頁面已更新。
+- 查不到：租賃專法草案送行政院的消息。
+- 留待下次：證交稅延長案總統公布日期 1/6 後再查。
+- 斷連結：外部網址的連線狀態仍為未測（網路白名單）。
+
 ## 2027-01-01 15:41 維護模式（第 15 次）
 - 進度：QA_FAILED 0 → 0、BLOCKED 0 → 0、HUMAN_REVIEW_REQUIRED 209 → 209；警示 最低資金未知 2、試算 3（沒有變）。沒有派子代理。
 - 跨年過期日期，更新 6 頁（patches/p_103）、新增來源 3 個、更新事實 6 筆、案例 0 筆：
