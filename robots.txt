@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+Disallow: /newsletter/confirm/
+Disallow: /newsletter/preferences/
+Disallow: /newsletter/unsubscribe/
+Sitemap: https://finance.simonhc.com/sitemap-index.xml
