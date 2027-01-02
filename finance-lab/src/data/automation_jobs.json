@@ -1,17 +1,5 @@
 [
  {
-  "at": "2026-12-27T02:39:26+08:00",
-  "stage": "indicators",
-  "day": "2026-12-27",
-  "ok": true,
-  "results": {
-   "indicators": {
-    "ok": 23,
-    "bad": 0
-   }
-  }
- },
- {
   "at": "2026-12-27T02:39:37+08:00",
   "stage": "events",
   "day": "2026-12-27",
@@ -6070,6 +6058,38 @@
  },
  {
   "at": "2027-01-02T21:01:25+08:00",
+  "stage": "events",
+  "day": "2027-01-02",
+  "ok": true,
+  "results": {
+   "events": {
+    "green": 0,
+    "yellow": 0,
+    "red": 0,
+    "ai": 0,
+    "backfill": 0
+   },
+   "calendar": {
+    "pending": 0,
+    "added": 0
+   },
+   "media": {
+    "events": 111,
+    "themes": {
+     "policy": 71,
+     "banking": 25,
+     "realestate": 3,
+     "insurance": 2,
+     "bonds": 3,
+     "stocks": 6,
+     "tech": 1
+    },
+    "changed": false
+   }
+  }
+ },
+ {
+  "at": "2027-01-02T22:01:12+08:00",
   "stage": "events",
   "day": "2027-01-02",
   "ok": true,
